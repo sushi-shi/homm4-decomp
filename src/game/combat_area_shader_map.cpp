@@ -5,7 +5,7 @@
 
 t_map_rect_2d const t_combat_area_shader_map::k_no_bounds(-1, -1, -1, -1);
 
-t_combat_area_shader_map::t_combat_area_shader_map(int size)
+t_combat_area_shader_map::t_combat_area_shader_map(i32 size)
 	: m_bounds(k_no_bounds), m_cells(size, k_combat_tile_height, k_battlefield_size, 0)
 {
 	m_colors.push_back(0);
@@ -13,7 +13,7 @@ t_combat_area_shader_map::t_combat_area_shader_map(int size)
 
 // Retail bug: the rectangle gets the opposite corner in place of its size and grows with the
 // distance of the cell from the origin. The shader cuts it to the battlefield.
-void t_combat_area_shader_map::set(t_map_point_2d const& point, unsigned char color)
+void t_combat_area_shader_map::set(t_map_point_2d const& point, u8 color)
 {
 	m_cells.get(point) = color;
 

@@ -12,7 +12,7 @@
 namespace
 {
 	// Larger sounds stay on the disk while they play.
-	int const k_maximum_size_in_memory = 0x19000;
+	i32 const k_maximum_size_in_memory = 0x19000;
 
 	// Ours, not proven: the place of this class.
 	class t_sound_cache_data : public t_abstract_resource_cache_data<t_sound>
@@ -33,7 +33,7 @@ namespace
 	public:
 		t_wave_disk_stream(t_shared_ptr<std::streambuf> stream);
 
-		virtual int read(void* data, u32 size);
+		virtual i32 read(void* data, u32 size);
 
 	protected:
 		t_shared_ptr<std::streambuf> m_stream;
@@ -44,7 +44,7 @@ namespace
 	{
 	}
 
-	int t_wave_disk_stream::read(void* data, u32 size)
+	i32 t_wave_disk_stream::read(void* data, u32 size)
 	{
 		return ::read(*m_stream, data, size);
 	}
@@ -52,7 +52,7 @@ namespace
 	class t_wave : public t_abstract_sound
 	{
 	public:
-		t_wave(t_counted_ptr<t_abstract_resource_file> file, int offset);
+		t_wave(t_counted_ptr<t_abstract_resource_file> file, i32 offset);
 
 		virtual char const*                   get_extension() const;
 		virtual t_counted_ptr<t_sound_stream> get_stream() const;
@@ -62,10 +62,10 @@ namespace
 	protected:
 		t_counted_ptr<t_abstract_resource_file> m_file;
 		t_shared_array<char>                    m_data; // 0 if the sound stays on the disk
-		int                                     m_offset;
+		i32                                     m_offset;
 	};
 
-	t_wave::t_wave(t_counted_ptr<t_abstract_resource_file> file, int offset)
+	t_wave::t_wave(t_counted_ptr<t_abstract_resource_file> file, i32 offset)
 		: m_file(file)
 	{
 		m_offset = offset;
@@ -84,7 +84,7 @@ namespace
 		t_shared_ptr<std::streambuf> stream = m_file->get_stream(m_offset);
 		t_sound_header               header;
 
-		get<unsigned char>(*stream);
+		get<u8>(*stream);
 		header.read(*stream);
 		return new t_wave_disk_stream(stream);
 	}
@@ -109,7 +109,7 @@ namespace
 	class t_mp3 : public t_abstract_sound
 	{
 	public:
-		t_mp3(t_counted_ptr<t_abstract_resource_file> file, int offset);
+		t_mp3(t_counted_ptr<t_abstract_resource_file> file, i32 offset);
 
 		virtual char const*                   get_extension() const;
 		virtual t_counted_ptr<t_sound_stream> get_stream() const;
@@ -118,11 +118,11 @@ namespace
 
 	protected:
 		t_counted_ptr<t_abstract_resource_file> m_file;
-		int                                     m_compressed_size;
-		int                                     m_offset;
+		i32                                     m_compressed_size;
+		i32                                     m_offset;
 	};
 
-	t_mp3::t_mp3(t_counted_ptr<t_abstract_resource_file> file, int offset)
+	t_mp3::t_mp3(t_counted_ptr<t_abstract_resource_file> file, i32 offset)
 		: m_file(file)
 	{
 		m_offset = offset;
@@ -136,12 +136,12 @@ namespace
 	class t_mp3_data_stream : public t_mp3_data
 	{
 	public:
-		t_mp3_data_stream(t_shared_ptr<std::streambuf> stream, int size);
+		t_mp3_data_stream(t_shared_ptr<std::streambuf> stream, i32 size);
 
 		virtual i32 read(void* data, i32 size);
 
 	protected:
-		int                          m_size; // what is left
+		i32                          m_size; // what is left
 		t_shared_ptr<std::streambuf> m_stream;
 	};
 
@@ -153,7 +153,7 @@ namespace
 		t_shared_ptr<std::streambuf> stream = m_file->get_stream(m_offset);
 		t_sound_header               header;
 
-		get<unsigned char>(*stream);
+		get<u8>(*stream);
 		header.read(*stream);
 		get<u32>(*stream);
 		return new t_mp3_stream(new t_mp3_data_stream(stream, m_size), *this);
@@ -179,7 +179,7 @@ namespace
 
 	t_sound* t_sound_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 	{
-		bool is_mp3 = get<unsigned char>(stream) != 0;
+		bool is_mp3 = get<u8>(stream) != 0;
 
 		if (is_mp3)
 		{
@@ -205,7 +205,7 @@ t_sound_cache::t_sound_cache(std::string const& name)
 
 namespace
 {
-	t_mp3_data_stream::t_mp3_data_stream(t_shared_ptr<std::streambuf> stream, int size)
+	t_mp3_data_stream::t_mp3_data_stream(t_shared_ptr<std::streambuf> stream, i32 size)
 		: m_stream(stream)
 	{
 		m_size = size;
@@ -218,7 +218,7 @@ namespace
 		if (size > m_size)
 			size = m_size;
 
-		int result = ::read(*m_stream, data, size);
+		i32 result = ::read(*m_stream, data, size);
 
 		m_size -= result;
 		return result;

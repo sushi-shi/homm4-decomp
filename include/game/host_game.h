@@ -2,6 +2,7 @@
 #ifndef HOST_GAME_H
 #define HOST_GAME_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -22,7 +23,7 @@ class t_host_game : public t_window
 {
 public:
 	// The results of the modal dialog, 0 after a cancel.
-	enum t_result : int
+	enum t_result : i32
 	{
 		k_result_new_game = 1,
 		k_result_load_game
@@ -40,7 +41,7 @@ protected:
 	t_screen_rect  find_rect(std::string const& name) const;
 	void           load_saved_game_clicked(t_button* button);
 	void           ok_clicked(t_button* button);
-	void           scrollbar_move(t_scrollbar* scrollbar, int position);
+	void           scrollbar_move(t_scrollbar* scrollbar, i32 position);
 
 	t_counted_ptr<t_window>            m_background;
 	t_cached_ptr<t_bitmap_group>       m_bitmaps;

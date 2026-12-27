@@ -2,13 +2,14 @@
 #ifndef RANDOM_MONSTER_EXPERIENCE_H
 #define RANDOM_MONSTER_EXPERIENCE_H
 
+#include "fixed_ints.h"
 #include "difficulty.h"
 
 // The factor for the number of monsters.
 double get_monster_difficulty(t_difficulty difficulty);
 
 // How much experience the monsters of a level, 1 to 4, are worth together.
-int  get_random_monster_experience(int level);
-void get_random_monster_experience_range(int level, int& minimum, int& maximum);
+i32  get_random_monster_experience(i32 level);
+void get_random_monster_experience_range(i32 level, i32& minimum, i32& maximum);
 
 #endif

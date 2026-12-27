@@ -11,21 +11,21 @@ static t_external_string const k_luck_text("luck.dialog");
 static t_external_string const k_neutral_luck_text("neutral_luck.dialog");
 static t_external_string const k_luck_help("luck.help");
 
-static t_cached_ptr<t_bitmap_group> get_icons(int size)
+static t_cached_ptr<t_bitmap_group> get_icons(i32 size)
 {
 	if (size < 44)
 		return k_morale_icons_34.get();
 	return k_morale_icons_44.get();
 }
 
-t_luck_icon_display::t_luck_icon_display(t_screen_rect const& rect, t_window* parent, int luck)
+t_luck_icon_display::t_luck_icon_display(t_screen_rect const& rect, t_window* parent, i32 luck)
 	: t_bitmap_group_window(get_icons(rect.height()), rect.top_left(), 0, parent)
 {
 	set_value(luck);
 	set_right_click_text(k_luck_help);
 }
 
-void t_luck_icon_display::set_value(int luck)
+void t_luck_icon_display::set_value(i32 luck)
 {
 	std::string text;
 

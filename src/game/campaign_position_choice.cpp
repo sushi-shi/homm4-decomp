@@ -5,7 +5,7 @@
 #include "enum_operators.h"
 #include "streambuf_operators.h"
 
-static unsigned short const k_version = 1;
+static u16 const k_version = 1;
 
 t_campaign_position_choice::t_campaign_position_choice()
 {
@@ -23,26 +23,26 @@ bool t_campaign_position_choice::read(std::streambuf& stream)
 {
 	clear();
 
-	unsigned short version = get<unsigned short>(stream);
+	u16 version = get<u16>(stream);
 
 	if (version > k_version)
 		return false;
-	m_is_enabled = get<unsigned char>(stream) != 0;
+	m_is_enabled = get<u8>(stream) != 0;
 	if (!m_is_enabled)
 		return true;
 	if (!read_string16(stream, m_text))
 		return false;
-	m_maximum_count = get<unsigned char>(stream);
+	m_maximum_count = get<u8>(stream);
 	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
 		clear_custom_text(color);
-		m_positions[color].is_enabled = get<unsigned char>(stream) != 0;
+		m_positions[color].is_enabled = get<u8>(stream) != 0;
 		if (m_positions[color].is_enabled)
 		{
-			m_positions[color].portrait = get<int>(stream);
+			m_positions[color].portrait = get<i32>(stream);
 			if (version >= 1)
 			{
-				m_positions[color].has_custom_text = get<unsigned char>(stream) != 0;
+				m_positions[color].has_custom_text = get<u8>(stream) != 0;
 				if (m_positions[color].has_custom_text)
 				{
 					if (!read_string16(stream, m_positions[color].name))
@@ -90,7 +90,7 @@ void t_campaign_position_choice::set_custom_text(t_player_color color, std::stri
 }
 
 // Never called.
-void t_campaign_position_choice::set_maximum_count(unsigned char count)
+void t_campaign_position_choice::set_maximum_count(u8 count)
 {
 	m_maximum_count = count;
 }
@@ -102,7 +102,7 @@ void t_campaign_position_choice::set_enabled(t_player_color color, bool is_enabl
 }
 
 // Never called.
-void t_campaign_position_choice::set_portrait(t_player_color color, int portrait)
+void t_campaign_position_choice::set_portrait(t_player_color color, i32 portrait)
 {
 	m_positions[color].portrait = portrait;
 }
@@ -111,7 +111,7 @@ void t_campaign_position_choice::set_portrait(t_player_color color, int portrait
 bool t_campaign_position_choice::write(std::streambuf& stream) const
 {
 	put(stream, k_version);
-	put<unsigned char>(stream, m_is_enabled);
+	put<u8>(stream, m_is_enabled);
 	if (!m_is_enabled)
 		return true;
 	if (!write_string16(stream, m_text))
@@ -119,11 +119,11 @@ bool t_campaign_position_choice::write(std::streambuf& stream) const
 	put(stream, m_maximum_count);
 	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
-		put<unsigned char>(stream, is_enabled(color));
+		put<u8>(stream, is_enabled(color));
 		if (is_enabled(color))
 		{
-			put<int>(stream, get_portrait(color));
-			put<unsigned char>(stream, has_custom_text(color));
+			put<i32>(stream, get_portrait(color));
+			put<u8>(stream, has_custom_text(color));
 			if (has_custom_text(color))
 			{
 				if (!write_string16(stream, get_name(color)))

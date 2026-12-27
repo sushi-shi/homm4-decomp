@@ -2,6 +2,7 @@
 #ifndef TURN_DURATION_TIMER_H
 #define TURN_DURATION_TIMER_H
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "idle_processor.h"
@@ -27,9 +28,9 @@ protected:
 	t_counted_ptr<t_text_window> m_window;
 	t_adventure_frame*           m_frame;
 	t_adventure_map*             m_map;
-	int                          m_seconds; // what the window shows
-	u32                          m_last_time; // when the time was counted for the last time
-	int                          m_suspend_count;
+	i32                          m_seconds; // what the window shows
+	u32                m_last_time; // when the time was counted for the last time
+	i32                          m_suspend_count;
 };
 
 // The time stands still while one of these exists.

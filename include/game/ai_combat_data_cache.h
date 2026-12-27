@@ -6,6 +6,7 @@
 #include <map>
 #include <set>
 
+#include "fixed_ints.h"
 #include "area_effect_point.h"
 #include "attack_angle.h"
 #include "combat_creature_list.h"
@@ -31,20 +32,20 @@ public:
 	{
 		m_terrain_maps.clear();
 	}
-	int                           get_approximate_battle_length() // in turns
+	i32                           get_approximate_battle_length() // in turns
 	{
 		if (m_approximate_battle_length == -1)
 			calculate_approximate_battle_length();
 		return m_approximate_battle_length;
 	}
-	int                           get_approximate_first_casualty_time(t_combat_creature const& creature);
-	int                           get_approximate_lifespan(t_combat_creature const& creature);
+	i32                           get_approximate_first_casualty_time(t_combat_creature const& creature);
+	i32                           get_approximate_lifespan(t_combat_creature const& creature);
 	// How many of the creatures die until the end of the predicted combat.
-	int                           get_approximate_losses(t_combat_creature const& creature);
+	i32                           get_approximate_losses(t_combat_creature const& creature);
 	t_attack_angle_list const&    get_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
-	                                                bool ignores_targets);
+                                                 bool ignores_targets);
 	// False if the creature cannot reach the target. The time is in turns.
-	bool                           get_attack_time(t_combat_creature const& creature, t_combat_creature const& target, int& time);
+	bool                           get_attack_time(t_combat_creature const& creature, t_combat_creature const& target, i32& time);
 	t_area_effect_point_set const& get_base_area_effect_point_set(t_area_effect_shape shape, bool is_fire)
 	{
 		assert(shape >= 0);
@@ -58,9 +59,9 @@ public:
 	double                        get_influence_weight(t_map_point_2d const& point); // 0 or less
 	// The enemies that keep the creature from shooting.
 	t_combat_creature_list const& get_interferes_with_creature_list(t_combat_creature const& creature);
-	t_combat_path_map const&      get_obstacle_map(int footprint_size);
+	t_combat_path_map const&      get_obstacle_map(i32 footprint_size);
 	double                        get_retaliation_weight_reduction(t_combat_creature const& creature, bool ranged);
-	t_combat_terrain_map const&   get_terrain_map(int footprint_size);
+	t_combat_terrain_map const&   get_terrain_map(i32 footprint_size);
 	double                        get_total_combat_value(bool defender)
 	{
 		if (m_total_combat_values[0] < 0.0)
@@ -96,14 +97,14 @@ private:
 	// The maps that would keep them stay empty, so that nothing shows what the numbers were.
 	struct t_best_damage_data
 	{
-		int unknown_0; // Unused
-		int unknown_4; // Unused
+		i32 unknown_0; // Unused
+		i32 unknown_4; // Unused
 	};
 
 	struct t_creature_effect_key
 	{
 		t_combat_creature const* creature;
-		int                      effect;
+		i32                      effect;
 	};
 
 	struct t_creature_effect_predicate
@@ -125,21 +126,21 @@ private:
 	typedef std::map<t_attacker_defender_key, t_attack_angle_list>          t_attack_angle_map;
 	typedef std::map<t_combat_creature const*, t_best_damage_data>          t_best_damage_map;
 	typedef std::map<t_creature_effect_key, t_best_damage_data, t_creature_effect_predicate> t_creature_effect_map;
-	typedef std::map<t_combat_creature const* const, int>                   t_creature_number_map;
+	typedef std::map<t_combat_creature const* const, i32>                   t_creature_number_map;
 	typedef std::map<t_combat_creature const*, t_combat_creature_list>      t_interference_map;
-	typedef std::map<int, t_combat_path_map>                                t_obstacle_map_map;
-	typedef std::map<int, t_combat_terrain_map>                             t_terrain_map_map;
-	typedef std::map<t_turns_to_combat_key, int, t_turns_to_combat_predicate> t_turns_to_combat_map;
+	typedef std::map<i32, t_combat_path_map>                                t_obstacle_map_map;
+	typedef std::map<i32, t_combat_terrain_map>                             t_terrain_map_map;
+	typedef std::map<t_turns_to_combat_key, i32, t_turns_to_combat_predicate> t_turns_to_combat_map;
 
 	void calculate_approximate_battle_length();
 	void compute_retaliation_weight_reductions(bool defender, bool ranged);
 	void create_influence_map();
 	void generate_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
-	                            t_combat_path_finder& path_finder, t_attack_angle_list& result);
+                             t_combat_path_finder& path_finder, t_attack_angle_list& result);
 	void generate_base_area_effect_point_set(t_area_effect_shape shape, bool is_fire, t_area_effect_point_set& result);
 	void generate_total_combat_values();
 
-	i32                                     m_approximate_battle_length; // -1 if it is not known
+	i32                                    m_approximate_battle_length; // -1 if it is not known
 	t_area_effect_point_set                 m_area_effect_points[k_num_area_effect_shapes][2];
 	t_attack_angle_map                      m_attack_angles;
 	double                                  m_unknown_0f8[2]; // Never read: new_action sets them to -1
@@ -147,9 +148,9 @@ private:
 	t_best_damage_map                       m_unknown_10c; // Never read: new_action clears these three
 	t_creature_effect_map                   m_unknown_11c; // Never read
 	t_creature_effect_map                   m_unknown_12c; // Never read
-	int                                     m_unknown_13c[2]; // Never read: new_action sets these four to -1
-	int                                     m_unknown_144[2]; // Never read
-	int                                     m_losses_without_spells[2]; // the dead of both sides if this side casts no spells and the other does
+	i32                                     m_unknown_13c[2]; // Never read: new_action sets these four to -1
+	i32                                     m_unknown_144[2]; // Never read
+	i32                                     m_losses_without_spells[2]; // the dead of both sides if this side casts no spells and the other does
 	t_interference_map                      m_creature_interferes_with;
 	t_isometric_map<double>                 m_influence_map;
 	bool                                    m_influence_map_is_valid;

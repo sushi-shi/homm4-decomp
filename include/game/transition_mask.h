@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "resource_traits.h"
 #include "tile_size.h"
 
@@ -17,35 +18,35 @@ class t_transition_mask
 {
 public:
 	// The first and the last row of each column.
-	static int const k_column_start[];
-	static int const k_column_stop[];
+	static i32 const k_column_start[];
+	static i32 const k_column_stop[];
 
 	t_transition_mask();
 	t_transition_mask(t_transition_mask const& other);
 	~t_transition_mask();
 	t_transition_mask& operator=(t_transition_mask const& other);
 
-	void create(int bits);
+	void create(i32 bits);
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 
 	// Which sides and corners of the tile the mask is made for.
-	int get_code() const
+	i32 get_code() const
 	{
 		return m_code;
 	}
 	// The bits of a pixel, 1 or 4.
-	int get_bits() const
+	i32 get_bits() const
 	{
 		return m_bits;
 	}
-	unsigned char const* get_column(int column) const
+	u8 const* get_column(i32 column) const
 	{
 		return m_data + k_offsets[m_bits == 4][column];
 	}
 	// The pixels of a column, one bit for each; the lowest is the topmost pixel. Only a
 	// mask of one bit has them.
-	u32 get_column_mask(int column) const
+	u32 get_column_mask(i32 column) const
 	{
 		// The last columns have only a byte each, and nothing stands behind them.
 		if (column > 60)
@@ -55,17 +56,17 @@ public:
 
 protected:
 	void copy(t_transition_mask const& other);
-	int  get_data_size() const
+	i32  get_data_size() const
 	{
 		return k_offsets[m_bits == 4][k_adventure_tile_width - 1] + 1;
 	}
 
 	// Where each column starts in the data, for one bit and for four bits.
-	static int const k_offsets[][k_adventure_tile_width];
+	static i32 const k_offsets[][k_adventure_tile_width];
 
-	int            m_code;
-	unsigned char  m_bits;
-	unsigned char* m_data;
+	i32            m_code;
+	u8  m_bits;
+	u8* m_data;
 };
 
 // The masks of one kind, for example "road 1".

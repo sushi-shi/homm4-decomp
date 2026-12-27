@@ -27,8 +27,8 @@ t_combat_saveable_object::~t_combat_saveable_object()
 
 t_combat_saveable_object* t_combat_reader::read_object()
 {
-	int                       index = get<u32>(m_stream);
-	int                       type;
+	i32                       index = get<u32>(m_stream);
+	i32                       type;
 	t_combat_saveable_object* result;
 
 	if (index == 0)
@@ -39,7 +39,7 @@ t_combat_saveable_object* t_combat_reader::read_object()
 	assert(index == m_objects.size());
 	if (index != m_objects.size())
 		return 0;
-	type = get<short>(m_stream);
+	type = get<i16>(m_stream);
 	if (type < 0 || type >= k_combat_object_type_count)
 		return 0;
 	result = create_combat_object(m_battlefield, t_combat_object_type(type));
@@ -100,16 +100,16 @@ bool t_combat_writer::write(t_combat_saveable_object const* object)
 	}
 
 	t_counted_const_ptr<t_combat_saveable_object>                          pointer = object;
-	std::map<t_counted_const_ptr<t_combat_saveable_object>, int>::iterator position;
+	std::map<t_counted_const_ptr<t_combat_saveable_object>, i32>::iterator position;
 
 	position = m_objects.find(pointer);
 	if (position == m_objects.end())
 	{
-		int index = m_objects.size() + 1;
+		i32 index = m_objects.size() + 1;
 
 		m_objects.insert(std::make_pair(pointer, index));
 		put<u32>(m_stream, index);
-		put<short>(m_stream, object->get_object_type());
+		put<i16>(m_stream, object->get_object_type());
 		return object->write(*this);
 	}
 	put<u32>(m_stream, position->second);

@@ -15,7 +15,7 @@ t_adventure_event_set_owner::t_adventure_event_set_owner()
 	m_new_owner = -1;
 }
 
-t_adventure_event_set_owner::t_adventure_event_set_owner(t_owned_adv_object* object, int player_number)
+t_adventure_event_set_owner::t_adventure_event_set_owner(t_owned_adv_object* object, i32 player_number)
 	: t_adventure_event_base(k_adventure_event_set_owner)
 {
 	m_object_id = object->get_global_id();
@@ -25,7 +25,7 @@ t_adventure_event_set_owner::t_adventure_event_set_owner(t_owned_adv_object* obj
 }
 
 // Never called.
-t_adventure_event_set_owner::t_adventure_event_set_owner(t_army* army, int player_number)
+t_adventure_event_set_owner::t_adventure_event_set_owner(t_army* army, i32 player_number)
 	: t_adventure_event_base(k_adventure_event_set_owner)
 {
 	m_object_id = army->get_global_id();
@@ -49,7 +49,7 @@ void t_adventure_event_set_owner::undo_event(t_adventure_map* map, t_saved_game_
 	set_owner(object, m_old_owner);
 }
 
-void t_adventure_event_set_owner::set_owner(t_adventure_object* object, int player_number)
+void t_adventure_event_set_owner::set_owner(t_adventure_object* object, i32 player_number)
 {
 	if (object == 0)
 		return;
@@ -78,11 +78,11 @@ void t_adventure_event_set_owner::set_owner(t_adventure_object* object, int play
 	}
 }
 
-bool t_adventure_event_set_owner::read(std::streambuf& stream, int version)
+bool t_adventure_event_set_owner::read(std::streambuf& stream, i32 version)
 {
-	m_kind = get<int>(stream);
-	m_new_owner = get<int>(stream);
-	m_old_owner = get<int>(stream);
+	m_kind = get<i32>(stream);
+	m_new_owner = get<i32>(stream);
+	m_old_owner = get<i32>(stream);
 	return t_adventure_event_base::read(stream, version);
 }
 

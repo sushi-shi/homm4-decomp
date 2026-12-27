@@ -2,6 +2,7 @@
 #ifndef MORALE_ICON_WINDOW_H
 #define MORALE_ICON_WINDOW_H
 
+#include "fixed_ints.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_group_window.h"
 #include "screen_rect.h"
@@ -16,9 +17,9 @@ extern t_bitmap_group_cache const k_morale_icons_34;
 class t_morale_icon_display : public t_bitmap_group_window
 {
 public:
-	t_morale_icon_display(t_screen_rect const& rect, t_window* parent, int morale);
+	t_morale_icon_display(t_screen_rect const& rect, t_window* parent, i32 morale);
 
-	void set_value(int morale);
+	void set_value(i32 morale);
 };
 
 // Shows the morale of one stack of an army.

@@ -12,7 +12,7 @@ public:
 	t_adv_trading_post(std::string const& model_name);
 
 	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                              t_adventure_frame* frame);
+                               t_adventure_frame* frame);
 };
 
 #endif

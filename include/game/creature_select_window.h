@@ -2,6 +2,7 @@
 #ifndef CREATURE_SELECT_WINDOW_H
 #define CREATURE_SELECT_WINDOW_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "button_group.h"
@@ -27,18 +28,18 @@ public:
 	t_creature_select_window(t_screen_point point, bool select_one, t_window* parent);
 
 	void add(t_creature_stack const* creature, bool released_only, bool as_living);
-	void enable(int index, bool enabled);
-	int  get_count() const
+	void enable(i32 index, bool enabled);
+	i32  get_count() const
 	{
 		return m_buttons.size();
 	}
-	t_creature_stack* get_creature(int index) const
+	t_creature_stack* get_creature(i32 index) const
 	{
 		return m_creatures[index];
 	}
-	bool is_enabled(int index) const;
-	bool is_selected(int index) const;
-	void select(int index);
+	bool is_enabled(i32 index) const;
+	bool is_selected(i32 index) const;
+	void select(i32 index);
 	void select_all();
 	void select_first();
 	void select_none();
@@ -46,7 +47,7 @@ public:
 	{
 		m_handler = handler;
 	}
-	void set_help_text(int index, std::string const& text);
+	void set_help_text(i32 index, std::string const& text);
 
 protected:
 	void button_click(t_button* button, t_creature_stack* creature);

@@ -6,13 +6,13 @@
 #include "player.h"
 #include "streambuf_operators.h"
 
-bool t_script_set_player_message::read_from_map(std::streambuf& stream, int version)
+bool t_script_set_player_message::read_from_map(std::streambuf& stream, i32 version)
 {
 	return t_script_player_action::read_from_map(stream, version) && read_string16(stream, m_text);
 }
 
 // The files before version 6 have no text.
-bool t_script_set_player_message::read(std::streambuf& stream, int version)
+bool t_script_set_player_message::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_player_action::read(stream, version))
 		return false;

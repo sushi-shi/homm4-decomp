@@ -6,10 +6,10 @@
 
 namespace
 {
-	inline int do_compare(char const* left, unsigned int left_length, char const* right, unsigned int right_length)
+	inline i32 do_compare(char const* left, u32 left_length, char const* right, u32 right_length)
 	{
-		unsigned int length = left_length < right_length ? left_length : right_length;
-		int          result = platform::memicmp(left, right, length);
+		u32 length = left_length < right_length ? left_length : right_length;
+		i32          result = platform::memicmp(left, right, length);
 
 		if (result != 0)
 			return result;
@@ -17,12 +17,12 @@ namespace
 	}
 }
 
-int string_insensitive_compare(std::string const& left, std::string const& right)
+i32 string_insensitive_compare(std::string const& left, std::string const& right)
 {
 	return do_compare(left.c_str(), left.length(), right.c_str(), right.length());
 }
 
-int string_insensitive_compare(std::string const& left, char const* right)
+i32 string_insensitive_compare(std::string const& left, char const* right)
 {
 	return do_compare(left.c_str(), left.length(), right, strlen(right));
 }

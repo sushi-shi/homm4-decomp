@@ -5,6 +5,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "creature_type.h"
@@ -17,7 +18,7 @@ public:
 	{
 	}
 	t_high_score_entry(std::string const& days, std::string const& map_name, std::string const& player_name,
-	                   t_creature_type portrait_type, std::string const& score);
+                    t_creature_type portrait_type, std::string const& score);
 
 	std::string const& get_days() const;
 	std::string const& get_map_name() const;
@@ -30,7 +31,7 @@ public:
 	}
 
 	void set(std::string const& days, std::string const& map_name, std::string const& player_name,
-	         t_creature_type portrait_type, std::string const& score);
+          t_creature_type portrait_type, std::string const& score);
 	void set_days(std::string const& days);
 	void set_highlighted(bool highlighted)
 	{
@@ -56,18 +57,18 @@ public:
 	t_high_scores();
 
 	void                      build_default_scores_table();
-	bool                      check_high_scores(std::string const& map_name, int days, int score,
-	                                            std::string const& player_name, bool is_standard,
-	                                            t_creature_type portrait_type);
-	t_high_score_entry const* get_campaign_entry(int index);
-	t_high_score_entry const* get_standard_entry(int index);
+	bool                      check_high_scores(std::string const& map_name, i32 days, i32 score,
+                                             std::string const& player_name, bool is_standard,
+                                             t_creature_type portrait_type);
+	t_high_score_entry const* get_campaign_entry(i32 index);
+	t_high_score_entry const* get_standard_entry(i32 index);
 	bool                      read(std::streambuf& stream);
-	void                      set_campaign_entry(int index, std::string const& days, std::string const& map_name,
-	                                             std::string const& player_name, t_creature_type portrait_type,
-	                                             std::string const& score);
-	void                      set_standard_entry(int index, std::string const& days, std::string const& map_name,
-	                                             std::string const& player_name, t_creature_type portrait_type,
-	                                             std::string const& score);
+	void                      set_campaign_entry(i32 index, std::string const& days, std::string const& map_name,
+                                              std::string const& player_name, t_creature_type portrait_type,
+                                              std::string const& score);
+	void                      set_standard_entry(i32 index, std::string const& days, std::string const& map_name,
+                                              std::string const& player_name, t_creature_type portrait_type,
+                                              std::string const& score);
 	bool                      write(std::streambuf& stream) const;
 
 private:

@@ -5,7 +5,9 @@
 #ifndef SCRIPT_CONTEXT_TYPE_H
 #define SCRIPT_CONTEXT_TYPE_H
 
-enum t_script_context : int
+#include "fixed_ints.h"
+
+enum t_script_context : i32
 {
 	k_script_context_hero,
 	k_script_context_hero_and_enemy,

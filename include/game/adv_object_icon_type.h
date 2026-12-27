@@ -3,7 +3,9 @@
 #ifndef ADV_OBJECT_ICON_TYPE_H
 #define ADV_OBJECT_ICON_TYPE_H
 
-enum t_adv_object_icon_type : int
+#include "fixed_ints.h"
+
+enum t_adv_object_icon_type : i32
 {
 	k_adv_object_icon_none = -1,
 	k_adv_object_icon_alchemist_lab,

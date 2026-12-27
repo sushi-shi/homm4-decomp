@@ -87,12 +87,12 @@ t_external_string::~t_external_string()
 }
 
 // Writes the names of the texts that no table has into a file.
-int t_external_string::load_all()
+i32 t_external_string::load_all()
 {
 	t_shared_ptr<t_list>   list = get_list();
 	t_list::const_iterator i = list->begin();
 	t_list::const_iterator end = list->end();
-	int                    result = 0;
+	i32                    result = 0;
 	std::fstream           stream;
 	t_external_string*     string;
 

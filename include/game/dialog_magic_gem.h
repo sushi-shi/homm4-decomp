@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -19,7 +20,7 @@ class t_hero;
 class t_stationary_adventure_object;
 
 // The names are those of the kinds of the adventure object.
-enum t_magic_gem_type : int
+enum t_magic_gem_type : i32
 {
 	k_opal_of_magic,
 	k_sapphire_of_health,
@@ -47,11 +48,11 @@ protected:
 	t_creature_select_window*    m_hero_window;
 	t_hero*                      m_hero;
 	std::string                  m_text;
-	int                          m_unknown_f0; // Unused
-	int                          m_hero_index;
+	i32                          m_unknown_f0; // Unused
+	i32                          m_hero_index;
 };
 
-void add_to_spell_points(t_hero* hero, int amount); // to the highest number that the hero can have
+void add_to_spell_points(t_hero* hero, i32 amount); // to the highest number that the hero can have
 void give_hero_gem_bonus(t_hero* hero, t_magic_gem_type type, t_basic_dialog* dialog);
 
 #endif

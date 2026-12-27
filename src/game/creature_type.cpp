@@ -83,7 +83,7 @@ namespace
 		{ k_creature_frenzied_gnasher, "frenzied gnasher" },
 		{ k_creature_mega_dragon, "mega dragon" },
 	};
-	int const k_creature_keyword_count = ELEMENTS_OF(k_creature_keywords);
+	i32 const k_creature_keyword_count = ELEMENTS_OF(k_creature_keywords);
 
 	t_enum_map<t_creature_type> k_creature_keyword_map(
 		k_creature_keywords, k_creature_keywords + k_creature_keyword_count, k_creature_count, k_creature_none);

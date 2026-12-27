@@ -63,7 +63,7 @@ namespace
 		}
 
 	protected:
-		int                                  m_unknown; // Unused
+		i32                                  m_unknown; // Unused
 		t_counted_ptr<t_artifact_definition> m_definition;
 	};
 
@@ -145,7 +145,7 @@ t_trait_base t_trait_base::operator<<(t_trait_base const& other)
 }
 
 // Adds the spells that have one of the properties.
-void add_spells(t_spell_list_effect* effect, int properties)
+void add_spells(t_spell_list_effect* effect, i32 properties)
 {
 	for (t_spell spell = t_spell(0); spell != k_spell_count; enum_incr(spell))
 		if (spell_is(spell, properties))
@@ -153,7 +153,7 @@ void add_spells(t_spell_list_effect* effect, int properties)
 }
 
 // The spells of a level.
-static t_artifact_effect* get_spell_book(int level)
+static t_artifact_effect* get_spell_book(i32 level)
 {
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_spell_book>(k_artifact_target_owner, 0);
@@ -177,24 +177,24 @@ static t_artifact_effect* get_spell_book(t_town_type alignment)
 	return effect;
 }
 
-static t_artifact_effect* get_health(int amount)
+static t_artifact_effect* get_health(i32 amount)
 {
 	return new t_effect<t_artifact_effect, k_artifact_effect_health>(k_artifact_target_owner, amount);
 }
 
-static t_artifact_effect* get_armor(int amount)
+static t_artifact_effect* get_armor(i32 amount)
 {
 	return new t_effect<t_combat, k_artifact_effect_defense>(true, true, k_artifact_target_owner, amount);
 }
 
 // For the creatures of the hero.
-static t_artifact_effect* get_defense(int amount)
+static t_artifact_effect* get_defense(i32 amount)
 {
 	return new t_effect<t_combat, k_artifact_effect_defense>(
 		true, true, k_artifact_target_friendly_creatures, amount);
 }
 
-static t_artifact_trait<t_artifact_type> get_shield(int amount)
+static t_artifact_trait<t_artifact_type> get_shield(i32 amount)
 {
 	t_artifact_trait<t_artifact_type> result;
 
@@ -204,12 +204,12 @@ static t_artifact_trait<t_artifact_type> get_shield(int amount)
 }
 
 // The spell works on the target in each combat.
-static t_artifact_effect* get_spell_effect(t_spell spell, t_artifact_target target, int amount = 0)
+static t_artifact_effect* get_spell_effect(t_spell spell, t_artifact_target target, i32 amount = 0)
 {
 	return new t_effect<t_single_spell, k_artifact_effect_spell>(spell, target, amount);
 }
 
-static t_artifact_effect* get_cast_once_in_combat(t_spell spell, t_artifact_target target, int amount)
+static t_artifact_effect* get_cast_once_in_combat(t_spell spell, t_artifact_target target, i32 amount)
 {
 	t_effect<t_cast_once_in_combat_base, k_artifact_effect_cast_once_in_combat>* effect =
 		new t_effect<t_cast_once_in_combat_base, k_artifact_effect_cast_once_in_combat>;
@@ -229,18 +229,18 @@ static t_trait_base get_magic_shield(t_spell spell)
 }
 
 // More creatures of all levels.
-static t_artifact_effect* get_statue(int amount)
+static t_artifact_effect* get_statue(i32 amount)
 {
 	t_creature_growth* effect = new t_creature_growth;
 
-	for (int level = 0; level < t_creature_growth::k_level_count; level++)
+	for (i32 level = 0; level < t_creature_growth::k_level_count; level++)
 		effect->set_bonus(level, amount);
 	return effect;
 }
 
 // Retail bug: the text says that the four pieces can be joined to the Statue of Legion. Nothing in
 // the game asks for t_fragment, so they stay four pieces.
-static t_artifact_trait<t_artifact_type> get_statue_piece(int level, int amount)
+static t_artifact_trait<t_artifact_type> get_statue_piece(i32 level, i32 amount)
 {
 	t_artifact_trait<t_artifact_type> result;
 
@@ -267,13 +267,13 @@ static t_artifact_trait<t_artifact_type> get_badge_of_courage()
 	return result;
 }
 
-static t_artifact_effect* get_income(t_material material, int amount)
+static t_artifact_effect* get_income(t_material material, i32 amount)
 {
 	return new t_income(material, amount);
 }
 
 // All spells cost less.
-t_artifact_effect* get_spell_cost_effect(t_artifact_target target, int amount, int percentage)
+t_artifact_effect* get_spell_cost_effect(t_artifact_target target, i32 amount, i32 percentage)
 {
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_cost_base, k_artifact_effect_spell_cost>(target, amount, percentage);
@@ -336,7 +336,7 @@ static t_artifact_trait<t_artifact_type> get_caduceus()
 	return result;
 }
 
-static t_artifact_trait<t_artifact_type> get_mana(int amount, int recovery)
+static t_artifact_trait<t_artifact_type> get_mana(i32 amount, i32 recovery)
 {
 	t_artifact_trait<t_artifact_type> result;
 
@@ -346,22 +346,22 @@ static t_artifact_trait<t_artifact_type> get_mana(int amount, int recovery)
 	return result;
 }
 
-static t_artifact_effect* get_movement(int amount, bool land, bool sea)
+static t_artifact_effect* get_movement(i32 amount, bool land, bool sea)
 {
 	return new t_effect<t_movement, k_artifact_effect_movement>(amount, land, sea);
 }
 
-static t_artifact_effect* get_weapon(bool melee, bool ranged, int amount)
+static t_artifact_effect* get_weapon(bool melee, bool ranged, i32 amount)
 {
 	return new t_effect<t_combat, k_artifact_effect_weapon>(melee, ranged, k_artifact_target_owner, amount);
 }
 
-static t_artifact_effect* get_defense(bool melee, bool ranged, t_artifact_target target, int amount)
+static t_artifact_effect* get_defense(bool melee, bool ranged, t_artifact_target target, i32 amount)
 {
 	return new t_effect<t_combat, k_artifact_effect_defense>(melee, ranged, target, amount);
 }
 
-static t_artifact_trait<t_artifact_type> get_sword(int damage, int defense)
+static t_artifact_trait<t_artifact_type> get_sword(i32 damage, i32 defense)
 {
 	t_artifact_trait<t_artifact_type> result;
 
@@ -370,14 +370,14 @@ static t_artifact_trait<t_artifact_type> get_sword(int damage, int defense)
 	return result;
 }
 
-static t_artifact_effect* get_magic_weapon(int amount, int additional_bonus, int levels_per_bonus, bool melee,
+static t_artifact_effect* get_magic_weapon(i32 amount, i32 additional_bonus, i32 levels_per_bonus, bool melee,
                                            bool ranged, t_damage_type type)
 {
 	return new t_effect<t_damage_bonus_base, k_artifact_effect_magic_weapon>(
 		amount, additional_bonus, levels_per_bonus, melee, ranged, type);
 }
 
-static t_artifact_effect* get_spell_charges(t_spell spell, int charges, int points_per_round)
+static t_artifact_effect* get_spell_charges(t_spell spell, i32 charges, i32 points_per_round)
 {
 	return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, charges, points_per_round);
 }
@@ -387,39 +387,39 @@ static t_artifact_effect* get_potion(t_spell spell)
 	return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, 1, 0);
 }
 
-static t_artifact_effect* get_spell_attack(t_spell spell, bool melee, bool ranged, int chance)
+static t_artifact_effect* get_spell_attack(t_spell spell, bool melee, bool ranged, i32 chance)
 {
 	return new t_effect<t_spell_with_attack_base, k_artifact_effect_spell_with_attack>(spell, melee, ranged, chance);
 }
 
-static t_artifact_effect* get_skill(t_skill_type skill, int amount)
+static t_artifact_effect* get_skill(t_skill_type skill, i32 amount)
 {
 	return new t_effect<t_skill_effect, k_artifact_effect_skill>(skill, amount);
 }
 
-static t_artifact_effect* get_speed(t_artifact_target target, int amount)
+static t_artifact_effect* get_speed(t_artifact_target target, i32 amount)
 {
 	return new t_effect<t_artifact_effect, k_artifact_effect_speed>(target, amount);
 }
 
 // For the creatures of the hero.
-static t_artifact_effect* get_damage(int amount)
+static t_artifact_effect* get_damage(i32 amount)
 {
 	return new t_effect<t_artifact_effect, k_artifact_effect_creature_attack>(
 		k_artifact_target_friendly_creatures, amount);
 }
 
-static t_artifact_effect* get_resistance(t_artifact_target target, int amount)
+static t_artifact_effect* get_resistance(t_artifact_target target, i32 amount)
 {
 	return new t_effect<t_artifact_effect, k_artifact_effect_magic_resistance>(target, amount);
 }
 
-static t_artifact_effect* get_combat_movement(t_artifact_target target, int amount)
+static t_artifact_effect* get_combat_movement(t_artifact_target target, i32 amount)
 {
 	return new t_effect<t_artifact_effect, k_artifact_effect_combat_movement>(target, amount);
 }
 
-static t_artifact_trait<t_artifact_type> get_morale(int amount)
+static t_artifact_trait<t_artifact_type> get_morale(i32 amount)
 {
 	t_artifact_trait<t_artifact_type> result;
 
@@ -429,7 +429,7 @@ static t_artifact_trait<t_artifact_type> get_morale(int amount)
 	return result;
 }
 
-static t_artifact_trait<t_artifact_type> get_luck(int amount)
+static t_artifact_trait<t_artifact_type> get_luck(i32 amount)
 {
 	t_artifact_trait<t_artifact_type> result;
 
@@ -439,7 +439,7 @@ static t_artifact_trait<t_artifact_type> get_luck(int amount)
 	return result;
 }
 
-static t_artifact_effect* get_scouting(int amount)
+static t_artifact_effect* get_scouting(i32 amount)
 {
 	return new t_effect<t_artifact_effect, k_artifact_effect_scouting>(k_artifact_target_owner, amount);
 }
@@ -636,7 +636,7 @@ static t_artifact_trait<t_artifact_type> get_logbook()
 }
 
 // What a hero gets who wears all the artifacts of a set.
-static t_artifact_effect* get_combined_effect(int set)
+static t_artifact_effect* get_combined_effect(i32 set)
 {
 	t_effect<t_combined_effect, k_artifact_effect_combined>* result =
 		new t_effect<t_combined_effect, k_artifact_effect_combined>;
@@ -832,7 +832,7 @@ static t_artifact_trait<t_artifact_type> get_ring_of_flares()
 	return result;
 }
 
-static t_artifact_effect* get_demonary(int amount)
+static t_artifact_effect* get_demonary(i32 amount)
 {
 	t_spell_list_effect* effect =
 		new t_effect<t_spell_list_effect, k_artifact_effect_spell_power>(k_artifact_target_owner, amount);
@@ -845,7 +845,7 @@ static t_artifact_effect* get_demonary(int amount)
 	return effect;
 }
 
-static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
+static t_artifact_trait<t_artifact_type> const* get_definitions(i32& count)
 {
 	static t_artifact_trait<t_artifact_type> const k_definitions[] = {
 		t_artifact_trait<t_artifact_type>(k_artifact_adamantine_armor, get_armor(500)),
@@ -1206,11 +1206,11 @@ t_artifact_effect_list const& get_effects(t_artifact_type artifact)
 
 	if (!initialized)
 	{
-		int                                      count;
+		i32                                      count;
 		t_artifact_trait<t_artifact_type> const* definitions = get_definitions(count);
 
 		initialized = true;
-		for (int i = 0; i < count; i++)
+		for (i32 i = 0; i < count; i++)
 			effects[definitions[i].get_type()] = definitions[i].get_effects();
 	}
 	return effects[artifact];
@@ -1243,7 +1243,7 @@ t_artifact get_scroll_artifact(t_spell spell)
 	t_artifact                        result;
 	t_artifact_trait<t_artifact_type> trait = get_scroll(spell);
 	char const*                       spell_name = get_spell_name(spell).c_str();
-	int                               level = get_spell_level(spell);
+	i32                               level = get_spell_level(spell);
 	t_keyword_replacer                replacer;
 
 	replacer.add_keyword("%spell_name", spell_name);
@@ -1262,7 +1262,7 @@ t_artifact get_parchment(t_spell spell)
 	t_artifact                        result;
 	t_artifact_trait<t_artifact_type> trait;
 	char const*                       spell_name = get_spell_name(spell).c_str();
-	int                               level = get_spell_level(spell);
+	i32                               level = get_spell_level(spell);
 	t_keyword_replacer                replacer;
 
 	replacer.add_keyword("%spell_name", spell_name);
@@ -1280,13 +1280,13 @@ t_artifact get_parchment(t_spell spell)
 // Retail bug: the number of the artifacts and that of the spells pass the test too.
 bool read_from_map(std::streambuf& stream, t_artifact& artifact)
 {
-	int type = get<unsigned short>(stream);
+	i32 type = get<u16>(stream);
 
 	if (type < 0 || type > k_artifact_type_count)
 		return false;
 	if (type == k_artifact_scroll || type == k_artifact_parchment)
 	{
-		int spell = get<unsigned short>(stream);
+		i32 spell = get<u16>(stream);
 
 		if (spell < 0 || spell > k_spell_count)
 			return false;
@@ -1402,7 +1402,7 @@ static t_trait_base get_enchanter_ability()
 	return effect;
 }
 
-static t_artifact_trait<t_hero_class> const* get_class_definitions(int& count)
+static t_artifact_trait<t_hero_class> const* get_class_definitions(i32& count)
 {
 	static t_artifact_trait<t_hero_class> const k_class_definitions[] = {
 		t_artifact_trait<t_hero_class>(k_hero_class_general, get_morale(1)),
@@ -1463,11 +1463,11 @@ t_artifact_effect_list const& get_class_effects(t_hero_class hero_class)
 
 	if (!class_initialized)
 	{
-		int                                   count;
+		i32                                   count;
 		t_artifact_trait<t_hero_class> const* definitions = get_class_definitions(count);
 
 		class_initialized = true;
-		for (int i = 0; i < count; i++)
+		for (i32 i = 0; i < count; i++)
 			class_effects[definitions[i].get_type()] = definitions[i].get_effects();
 	}
 	return class_effects[hero_class];

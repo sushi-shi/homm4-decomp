@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "artifact.h"
 #include "artifact_set.h"
 #include "counted_object.h"
@@ -36,8 +37,8 @@ private:
 
 struct t_scenario_score
 {
-	int score;
-	int days;
+	i32 score;
+	i32 days;
 };
 
 // A hero between two maps of a campaign.
@@ -46,7 +47,7 @@ class t_hero_carryover_data : public t_counted_object
 public:
 	t_hero_carryover_data();
 
-	bool read(std::streambuf& stream, int forced_version); // the file's own version counts if it is negative
+	bool read(std::streambuf& stream, i32 forced_version); // the file's own version counts if it is negative
 	bool write(std::streambuf& stream) const;
 
 	t_town_type get_alignment() const
@@ -66,16 +67,16 @@ public:
 	{
 		return m_biography;
 	}
-	int get_biography_id() const
+	i32 get_biography_id() const
 	{
 		return m_biography_id;
 	}
-	int get_bonus(t_stat_type stat_type) const
+	i32 get_bonus(t_stat_type stat_type) const
 	{
 		assert(stat_type >= 0 && stat_type < k_stat_type_count);
 		return m_bonuses[stat_type];
 	}
-	int get_experience() const
+	i32 get_experience() const
 	{
 		return m_experience;
 	}
@@ -96,7 +97,7 @@ public:
 	{
 		return m_player_color;
 	}
-	int get_portrait_id() const
+	i32 get_portrait_id() const
 	{
 		return m_portrait_id;
 	}
@@ -130,15 +131,15 @@ public:
 	{
 		m_biography = biography;
 	}
-	void set_biography_id(int biography_id)
+	void set_biography_id(i32 biography_id)
 	{
 		m_biography_id = biography_id;
 	}
-	void set_bonuses(int const (&bonuses)[k_stat_type_count])
+	void set_bonuses(i32 const (&bonuses)[k_stat_type_count])
 	{
 		std::copy(bonuses, bonuses + k_stat_type_count, m_bonuses);
 	}
-	void set_experience(int experience)
+	void set_experience(i32 experience)
 	{
 		m_experience = experience;
 	}
@@ -159,7 +160,7 @@ public:
 	{
 		m_is_named_by_map = is_named_by_map;
 	}
-	void set_portrait_id(int portrait_id)
+	void set_portrait_id(i32 portrait_id)
 	{
 		m_portrait_id = portrait_id;
 	}
@@ -191,15 +192,15 @@ private:
 	t_artifact                 m_artifacts[k_artifact_slot_hero_count];
 	std::vector<t_artifact>    m_backpack;
 	std::string                m_biography;
-	int                        m_biography_id;
-	int                        m_bonuses[k_stat_type_count];
-	int                        m_experience;
+	i32                        m_biography_id;
+	i32                        m_bonuses[k_stat_type_count];
+	i32                        m_experience;
 	t_hero_class               m_class;
 	bool                       m_is_male;
 	std::string                m_name;
 	bool                       m_is_named_by_map;
 	t_player_color             m_player_color; // of the player that had the hero
-	int                        m_portrait_id;
+	i32                        m_portrait_id;
 	t_skill_mastery            m_skills[k_skill_type_count];
 	std::bitset<k_spell_count> m_spellbook;
 	bool                       m_use_spellcaster_model;
@@ -216,7 +217,7 @@ public:
 	void add(t_artifact const& artifact, t_player_color color);
 	void add(t_counted_ptr<t_hero_carryover_data> hero, t_player_color color);
 	void add_for_human(t_counted_ptr<t_hero_carryover_data> hero);
-	void add_scenario_score(int score, int days)
+	void add_scenario_score(i32 score, i32 days)
 	{
 		t_scenario_score scenario_score;
 
@@ -226,13 +227,13 @@ public:
 	}
 	bool             append(std::streambuf& stream); // adds what another campaign has kept
 	void             distribute_human_heroes();
-	t_scenario_score get_scenario_score(int scenario_num) const
+	t_scenario_score get_scenario_score(i32 scenario_num) const
 	{
 		assert(scenario_num >= 0 && scenario_num < m_scenario_scores.size());
 		return m_scenario_scores[scenario_num];
 	}
 	// Never called: only asserts ask.
-	int get_scenario_score_count() const
+	i32 get_scenario_score_count() const
 	{
 		return m_scenario_scores.size();
 	}

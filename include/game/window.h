@@ -3,6 +3,7 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 
+#include "fixed_ints.h"
 #include "clip_list.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
@@ -24,7 +25,7 @@ struct t_mouse_event;
 class t_window : public t_counted_object, private t_uncopyable
 {
 public:
-	enum t_transparency : int
+	enum t_transparency : i32
 	{
 		k_opaque,
 		k_transparent, // shows what lies behind it in places
@@ -51,7 +52,7 @@ public:
 	t_screen_rect                         get_client_rect() const;
 	t_mouse_window*                       get_cursor(bool even_if_dragging) const;
 	static t_drag_object*                 get_drag_object();
-	int                                   get_height() const;
+	i32                                   get_height() const;
 	std::string                           get_help_balloon_text() const;
 	virtual std::string                   get_help_text(t_screen_point point) const;
 	static t_window*                      get_keyboard_focus();
@@ -62,7 +63,7 @@ public:
 	std::string                           get_right_click_text() const;
 	t_screen_rect const&                  get_screen_rect() const;
 	t_transparency                        get_transparency() const;
-	int                                   get_width() const;
+	i32                                   get_width() const;
 	static t_window*                      get_window(t_screen_point point);
 	void                                  invalidate();
 	void                                  invalidate(t_screen_rect const& rect);
@@ -78,7 +79,7 @@ public:
 	virtual void                          left_button_down(t_mouse_event const& event);
 	virtual void                          left_button_up(t_mouse_event const& event);
 	virtual void                          left_double_click(t_mouse_event const& event);
-	virtual bool                          menu_click(int item);
+	virtual bool                          menu_click(i32 item);
 	virtual void                          mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event);
 	virtual void                          mouse_move(t_mouse_event const& event);
 	void                                  move(t_screen_point point);
@@ -102,7 +103,7 @@ public:
 	virtual void                          right_button_down(t_mouse_event const& event);
 	virtual void                          right_button_up(t_mouse_event const& event);
 	virtual void                          right_double_click(t_mouse_event const& event);
-	int                                   run_modal(bool keep_handlers = false);
+	i32                                   run_modal(bool keep_handlers = false);
 	void                                  set_cursor(t_mouse_window* cursor, bool for_children = true);
 	void                                  set_drop_shadow(bool enabled);
 	void                                  set_help_balloon_text(std::string const& text);
@@ -143,7 +144,7 @@ private:
 
 protected:
 	t_transparency m_transparency;
-	int            m_modal_result; // what run_modal returns
+	i32            m_modal_result; // what run_modal returns
 
 private:
 	t_clip_list                   m_invalid_region;
@@ -192,7 +193,7 @@ inline t_window* t_window::get_parent() const
 	return m_parent;
 }
 
-inline int t_window::get_height() const
+inline i32 t_window::get_height() const
 {
 	return m_screen_rect.height();
 }
@@ -222,7 +223,7 @@ inline t_window::t_transparency t_window::get_transparency() const
 	return m_transparency;
 }
 
-inline int t_window::get_width() const
+inline i32 t_window::get_width() const
 {
 	return m_screen_rect.width();
 }

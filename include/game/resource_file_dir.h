@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "compression.h"
 
 struct t_resource_dir_entry
@@ -33,7 +34,7 @@ struct t_resource_dir_entry
 		return *this;
 	}
 
-	int get_length() const
+	i32 get_length() const
 	{
 		return m_length;
 	}
@@ -41,7 +42,7 @@ struct t_resource_dir_entry
 	{
 		return m_uncompressed_size;
 	}
-	void set_length(int length)
+	void set_length(i32 length)
 	{
 		m_length = length;
 	}
@@ -50,32 +51,32 @@ struct t_resource_dir_entry
 		m_uncompressed_size = size;
 	}
 
-	int         m_offset;
-	i32         m_date;
+	i32         m_offset;
+	i32        m_date;
 	std::string m_name;
 	std::string m_directory;
 	std::string m_alias;                 // of an entry that has no data of its own: the name of the one it stands for
-	i32         m_compression;
+	i32        m_compression;
 
 private:
-	int           m_length;
-	u32           m_uncompressed_size;
+	i32           m_length;
+	u32 m_uncompressed_size;
 };
 
 class t_resource_file_dir
 {
 public:
-	static int const k_version;
+	static i32 const k_version;
 
 	t_resource_file_dir();
 
 	void add(t_resource_dir_entry& entry);
 	void clear();
-	int  get_size() const
+	i32  get_size() const
 	{
 		return m_entries.size();
 	}
-	t_resource_dir_entry& operator[](int index)
+	t_resource_dir_entry& operator[](i32 index)
 	{
 		return m_entries[index];
 	}
@@ -89,17 +90,17 @@ public:
 protected:
 	struct t_empty_block
 	{
-		int m_offset;
-		int m_length;
+		i32 m_offset;
+		i32 m_length;
 	};
 
-	int  allocate(int length);
-	void allocate(int offset, int length);
-	void dispose(int offset, int length);
+	i32  allocate(i32 length);
+	void allocate(i32 offset, i32 length);
+	void dispose(i32 offset, i32 length);
 
-	int                               m_offset;         // of the directory in the file
-	int                               m_length;
-	int                               m_version;
+	i32                               m_offset;         // of the directory in the file
+	i32                               m_length;
+	i32                               m_version;
 	std::vector<t_resource_dir_entry> m_entries;
 	std::list<t_empty_block>          m_empty_blocks;   // in the order of their offsets
 };

@@ -4,6 +4,8 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
+
 class t_adventure_frame;
 class t_artifact_list;
 class t_combat_context;
@@ -11,7 +13,7 @@ class t_creature_array;
 class t_saved_combat;
 struct t_combat_escape_data;
 
-enum t_combat_result : int;
+enum t_combat_result : i32;
 
 // False if the other computer does not answer.
 bool send_combat_start(u32 player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, i32 seed,

@@ -6,10 +6,10 @@
 #include "random.h"
 
 // How many numbers follow each seed that is kept.
-int const k_numbers_per_seed = 128;
+i32 const k_numbers_per_seed = 128;
 // The purposes from this one on ask for places. A row or a column is always below 200.
 t_combat_random_purpose const k_first_place_purpose = k_combat_random_path_bend;
-int const k_place_count = 200;
+i32 const k_place_count = 200;
 
 bool t_combat_random_number_generator::t_key::operator<(t_key const& other) const
 {
@@ -34,9 +34,9 @@ t_combat_random_number_generator::t_combat_random_number_generator(i32 seed, t_b
 // ((2 * 44 + 3) * 20 + 7) * 20 + 5 = 36545. So the order in which the numbers are asked for does
 // not matter. To come to a place the generator runs from the start; the seed after every 128
 // numbers is kept, so that the next time it has at most 127 to go.
-int t_combat_random_number_generator::operator()(int id_1, int id_2, int purpose)
+i32 t_combat_random_number_generator::operator()(i32 id_1, i32 id_2, i32 purpose)
 {
-	unsigned int id_count = purpose < k_first_place_purpose ? m_battlefield->get_last_battlefield_id() : k_place_count;
+	u32 id_count = purpose < k_first_place_purpose ? m_battlefield->get_last_battlefield_id() : k_place_count;
 
 	id_2 %= id_count;
 	id_1 %= id_count;
@@ -45,16 +45,16 @@ int t_combat_random_number_generator::operator()(int id_1, int id_2, int purpose
 
 	result = m_counts.insert(t_counts::value_type(t_key(id_1, id_2, purpose), 0));
 
-	int count = ++result.first->second;
+	i32 count = ++result.first->second;
 
 	// The place in the sequence, and the last seed that is kept before it.
-	unsigned int number = ((count * k_combat_random_purpose_count + purpose) * id_count + id_2) * id_count + id_1;
+	u32 number = ((count * k_combat_random_purpose_count + purpose) * id_count + id_2) * id_count + id_1;
 	t_random_number_generator generator(m_seed);
-	int                       block = number / k_numbers_per_seed - 1;
+	i32                       block = number / k_numbers_per_seed - 1;
 
 	if (block >= m_seeds.size())
 	{
-		int size = block + 1;
+		i32 size = block + 1;
 
 		block = m_seeds.size() - 1;
 		m_seeds.resize(size);
@@ -62,7 +62,7 @@ int t_combat_random_number_generator::operator()(int id_1, int id_2, int purpose
 	if (block >= 0)
 		generator.set_seed(m_seeds[block]);
 
-	int i = (block + 1) * k_numbers_per_seed;
+	i32 i = (block + 1) * k_numbers_per_seed;
 
 	while (i < number)
 	{
@@ -81,7 +81,7 @@ void t_combat_random_number_generator::set_seed(i32 seed)
 	m_seeds.clear();
 }
 
-double t_combat_random_number_generator::operator()(double maximum, int id_1, int id_2, int purpose)
+double t_combat_random_number_generator::operator()(double maximum, i32 id_1, i32 id_2, i32 purpose)
 {
 	double div = (*this)(id_1, id_2, purpose) / 32767.0;
 

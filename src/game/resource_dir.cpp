@@ -41,7 +41,7 @@ t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 	return file;
 }
 
-int find_resource_offset(std::string name)
+i32 find_resource_offset(std::string name)
 {
 	t_resource_entry const* entry = find_resource(name);
 
@@ -77,7 +77,7 @@ static void add_alias(std::string name, std::string alias, t_resource_directory&
 void add_resource_folder(char const* folder)
 {
 	t_resource_entry                                                entry;
-	std::map<std::string, int, t_string_insensitive_less>::iterator found;
+	std::map<std::string, i32, t_string_insensitive_less>::iterator found;
 	platform::t_file_search*                                        handle;
 	t_directory_changer                                             directory_changer(folder);
 	platform::t_found_file                                          file_struct;
@@ -122,7 +122,7 @@ void add_resource_folder(char const* folder)
 			}
 			entry.m_file = new t_external_resource(folder, file_struct.name);
 
-			int index = g_directory.m_entries.size();
+			i32 index = g_directory.m_entries.size();
 
 			g_directory.m_entries.push_back(entry);
 			g_directory.m_indices.insert(std::make_pair(entry.m_name, index));
@@ -149,9 +149,9 @@ bool add_resource_file(char const* file_name, t_resource_directory& directory)
 
 	t_resource_file_dir                                             file_dir;
 	t_resource_entry                                                entry;
-	std::map<std::string, int, t_string_insensitive_less>::iterator found;
-	int                                                             i;
-	int                                                             index;
+	std::map<std::string, i32, t_string_insensitive_less>::iterator found;
+	i32                                                             i;
+	i32                                                             index;
 
 	if (!file_dir.read(*stream))
 		return false;
@@ -196,7 +196,7 @@ t_resource_entry const* find_resource(std::string name, t_resource_directory& di
 		alias = directory.m_aliases.find(name);
 	}
 
-	std::map<std::string, int, t_string_insensitive_less>::iterator index = directory.m_indices.find(name);
+	std::map<std::string, i32, t_string_insensitive_less>::iterator index = directory.m_indices.find(name);
 
 	if (index == directory.m_indices.end())
 		return 0;
@@ -204,13 +204,13 @@ t_resource_entry const* find_resource(std::string name, t_resource_directory& di
 }
 
 // Never called: only the editor calls it.
-t_resource_entry const* get_resource(int index)
+t_resource_entry const* get_resource(i32 index)
 {
 	return &g_directory.m_entries[index];
 }
 
 // Never called: only the editor calls it.
-int get_resource_count()
+i32 get_resource_count()
 {
 	return g_directory.m_entries.size();
 }

@@ -2,6 +2,7 @@
 #ifndef BUTTON_GROUP_H
 #define BUTTON_GROUP_H
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "handler.h"
 #include "toggle_button.h"
@@ -19,10 +20,10 @@ public:
 		m_buttons.clear();
 	}
 	void enable(bool enabled);
-	void enable(int index, bool enabled);
-	void select(int index);
+	void enable(i32 index, bool enabled);
+	void select(i32 index);
 	void set_visible(bool visible);
-	void set_visible(int index, bool visible);
+	void set_visible(i32 index, bool visible);
 
 protected:
 	void clicked(t_button* button, t_handler_1<t_button*> handler);

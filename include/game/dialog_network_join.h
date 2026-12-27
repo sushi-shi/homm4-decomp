@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
@@ -30,16 +31,16 @@ struct t_server_info
 	t_server_info();
 
 	t_network_address address;
-	int               players;
+	i32               players;
 	bool              has_password;
-	int               ping; // in thousandths of a second
+	i32               ping; // in thousandths of a second
 	std::string       description;
-	int               map_difficulty;
-	int               id; // a number of the dialog
+	i32               map_difficulty;
+	i32               id; // a number of the dialog
 	std::string       server_name;
 	std::string       map_name;
 	GUID              session_id;
-	int               expansion; // the addition to the game that the map needs
+	i32               expansion; // the addition to the game that the map needs
 };
 
 class t_network_join : public t_window, public t_network_message_processor
@@ -69,44 +70,44 @@ private:
 	void           enumerate_servers();
 	t_screen_point find_location(std::string const& name) const;
 	t_screen_rect  find_rect(std::string const& name) const;
-	t_server_info  get_server(int id) const;
+	t_server_info  get_server(i32 id) const;
 	void           internet_clicked(t_button* button);
 	void           join_clicked(t_button* button);
 	void           lan_clicked(t_button* button);
-	void           map_name_clicked(int id);
-	void           ping_clicked(int id);
+	void           map_name_clicked(i32 id);
+	void           ping_clicked(i32 id);
 	void           players_clicked(t_button* button);
 	void           refresh_clicked(t_button* button);
-	void           scrollbar_move(t_scrollbar* scrollbar, int position);
-	void           select_server(int row);
-	void           server_double_clicked(int row);
-	void           server_name_clicked(int id);
-	void           show_server(t_server_info const& server, int row);
+	void           scrollbar_move(t_scrollbar* scrollbar, i32 position);
+	void           select_server(i32 row);
+	void           server_double_clicked(i32 row);
+	void           server_name_clicked(i32 id);
+	void           show_server(t_server_info const& server, i32 row);
 	void           show_password(bool is_visible);
-	void           show_servers(int first);
+	void           show_servers(i32 first);
 	void           specific_ip_clicked(t_button* button);
 	void           update_servers();
 
 	t_owned_ptr<t_network_address>       m_address; // where the games are looked for
 	t_counted_ptr<t_bitmap_layer_window> m_background;
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;
-	int                                  m_first_server; // the number of the one in the first row, from 1
+	i32                                  m_first_server; // the number of the one in the first row, from 1
 	t_text_window*                       m_description_window;
-	int                                  m_unknown_e0; // Unused: only the places of these two are known
-	int                                  m_unknown_e4; // Unused
+	i32                                  m_unknown_e0; // Unused: only the places of these two are known
+	i32                                  m_unknown_e4; // Unused
 	std::vector<t_bitmap_group_window*>  m_difficulty_windows;
 	bool                                 m_is_tcp_ip;
-	std::vector<int>                     m_server_ids; // of the rows, 0 in an empty one
+	std::vector<i32>                     m_server_ids; // of the rows, 0 in an empty one
 	t_screen_point                       m_offset;     // from the pictures to the dialog
 	std::string                          m_password;
 	t_text_edit_window*                  m_password_edit;
 	t_bitmap_layer_window*               m_password_background;
 	t_text_window*                       m_password_label;
 	t_text_edit_window*                  m_name_edit;
-	int                                  m_unknown_134; // Unused: only its place is known
+	i32                                  m_unknown_134; // Unused: only its place is known
 	t_scrollbar*                         m_scrollbar;
-	int                                  m_selected_row; // 0 if the selected game is not visible
-	int                                  m_selected_id;
+	i32                                  m_selected_row; // 0 if the selected game is not visible
+	i32                                  m_selected_id;
 	t_counted_ptr<t_bitmap_layer_window> m_selection;
 	std::vector<t_screen_point>          m_row_positions;
 	std::vector<t_server_info>           m_servers;

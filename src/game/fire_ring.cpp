@@ -67,11 +67,11 @@ bool t_fire_ring::can_cast(t_screen_point const& point) const
 	return can_cast(point, creature, cell, targets, 0);
 }
 
-bool t_fire_ring::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
+bool t_fire_ring::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power,
                           bool mirrored)
 {
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
-	int                     damage = target->modify_spell_damage(caster, power, m_spell);
+	i32                     damage = target->modify_spell_damage(caster, power, m_spell);
 
 	target->add_damage(damage, caster, false, false, message);
 	target->check_flinch(message);
@@ -90,7 +90,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 
 	pay_cost();
 
-	int power = m_caster->get_spell_power(m_spell);
+	i32 power = m_caster->get_spell_power(m_spell);
 
 	play_sound();
 	for (; iterator != end; iterator++)
@@ -113,8 +113,8 @@ void t_fire_ring::execute(t_combat_creature& target)
 	model = s_fire_ring_cache.get(m_battlefield.get_model_scale());
 	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_cast_spell, k_direction_northeast);
 
-	int half_size = actor->get_half_footprint_size();
-	int radius;
+	i32 half_size = actor->get_half_footprint_size();
+	i32 radius;
 
 	if (m_creature == 0)
 	{
@@ -131,18 +131,18 @@ void t_fire_ring::execute(t_combat_creature& target)
 	offset.row = half_size;
 	offset.column = half_size;
 
-	int                                    circumference = static_cast<int>(radius * k_pi * 2.0);
-	int                                    count = circumference / actor->get_footprint_size() >> 4;
+	i32                                    circumference = static_cast<i32>(radius * k_pi * 2.0);
+	i32                                    count = circumference / actor->get_footprint_size() >> 4;
 	t_map_point_2d                         position;
 	t_combat_action_message                message(target, get_action_text(false), k_combat_action_message_priority_2);
 	t_counted_ptr<t_spell_actor_animation> animation;
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		double angle = i * 2 * k_pi / count + k_pi * 0.25;
 
-		position.row = static_cast<int>(sin(angle) * radius);
-		position.column = static_cast<int>(cos(angle) * radius);
+		position.row = static_cast<i32>(sin(angle) * radius);
+		position.column = static_cast<i32>(cos(angle) * radius);
 		position += center;
 		position -= offset;
 		if (m_battlefield.off_map(*actor, get_cell(position)))
@@ -156,7 +156,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 	m_battlefield.set_spell(0);
 }
 
-void t_fire_ring::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power)
+void t_fire_ring::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, i32 power)
 {
 	play_sound();
 	cast_on(target, m_caster, power, true);
@@ -170,7 +170,7 @@ void t_fire_ring::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, 
 	model = s_fire_ring_cache.get(m_battlefield.get_model_scale());
 	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_cast_spell, k_direction_northeast);
 
-	int half_size = actor->get_half_footprint_size();
+	i32 half_size = actor->get_half_footprint_size();
 
 	position = m_caster->get_footprint_center();
 	position.row -= half_size;
@@ -243,12 +243,12 @@ t_mouse_window* t_fire_ring::mouse_move(t_screen_point const& point, std::string
 
 // Everybody that the spell can affect up to three cells from the edge of the middle, which is
 // `size` cells wide. Positions and distances are in parts of a cell, 16 for each.
-t_combat_creature_list t_fire_ring::get_targets(t_map_point_2d const& position, t_combat_creature* center, int size) const
+t_combat_creature_list t_fire_ring::get_targets(t_map_point_2d const& position, t_combat_creature* center, i32 size) const
 {
 	t_combat_creature_list           targets;
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
-	int                              distance = size * 8;
+	i32                              distance = size * 8;
 
 	distance += 48;
 
@@ -285,14 +285,14 @@ t_combat_creature_list t_fire_ring::get_targets(t_map_point_2d const& cell) cons
 
 // The same without the question whether the spell can affect them.
 void t_fire_ring::get_basic_target_list(t_battlefield& battlefield, t_map_point_2d const& position,
-                                        t_combat_creature const* center, int size, t_combat_creature_list& targets)
+                                        t_combat_creature const* center, i32 size, t_combat_creature_list& targets)
 {
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 
 	targets.clear();
 
-	int distance = size * 8;
+	i32 distance = size * 8;
 
 	distance += 48;
 

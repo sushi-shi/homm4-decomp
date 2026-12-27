@@ -20,13 +20,13 @@ void t_combat_ai_ranged_area_action::weigh_action(t_combat_ai const& ai)
 	t_combat_creature const&              actor = ai.get_actor();
 	t_combat_creature_set const&          creatures = m_target->get_affected_list();
 	double                                weight = 0.0;
-	unsigned int                          target_ids = 0;
+	u32                          target_ids = 0;
 	t_combat_creature_set::const_iterator iter = creatures.begin();
 
 	for (; iter != creatures.end(); iter++)
 	{
 		t_combat_creature const& target = **iter;
-		int                      damage = actor.get_ranged_damage(target, 0, 0);
+		i32                      damage = actor.get_ranged_damage(target, 0, 0);
 		double                   value = target.get_ai_value(damage);
 
 		value += t_combat_ai::get_zoc_change_weight(damage, target, false, 0);
@@ -43,7 +43,7 @@ void t_combat_ai_ranged_area_action::perform_action()
 {
 	t_battlefield&                      battlefield = m_battlefield;
 	t_map_point_2d                      point;
-	int                                 count = 0;
+	i32                                 count = 0;
 	t_map_point_2d_list const&          points = m_target->get_point_list();
 
 	assert(!points.empty());
@@ -54,7 +54,7 @@ void t_combat_ai_ranged_area_action::perform_action()
 	{
 		count++;
 		if (battlefield.get_random()(count, (*iter).column ^ (*iter).row,
-		                             battlefield.get_acting_creature()->get_battlefield_id(), k_combat_random_ai_point) == 0)
+                               battlefield.get_acting_creature()->get_battlefield_id(), k_combat_random_ai_point) == 0)
 			point = *iter;
 	}
 	battlefield.begin_ranged_attack(point);

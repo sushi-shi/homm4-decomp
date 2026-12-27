@@ -19,9 +19,9 @@ public:
 	typedef t_abstract_script_expression_factory<t_expression> t_factory;
 	typedef t_script_expression_type_type_traits<t_type>       t_traits;
 
-	static t_counted_ptr<t_expression> reconstruct(std::streambuf& stream, int version);
+	static t_counted_ptr<t_expression> reconstruct(std::streambuf& stream, i32 version);
 	static t_counted_ptr<t_expression> reconstruct_from_map(std::streambuf& stream);
-	static t_counted_ptr<t_expression> reconstruct_from_map(std::streambuf& stream, int version);
+	static t_counted_ptr<t_expression> reconstruct_from_map(std::streambuf& stream, i32 version);
 	static void                        register_factory(t_type type, t_factory const& factory);
 
 private:
@@ -42,7 +42,7 @@ t_abstract_script_expression_factory<t_expression> const*
 
 template <class t_expression>
 inline t_counted_ptr<t_expression> t_expression_type_details<t_expression>::reconstruct(std::streambuf& stream,
-                                                                                        int             version)
+                                                                                        i32             version)
 {
 	std::string keyword;
 
@@ -63,7 +63,7 @@ inline t_counted_ptr<t_expression> t_expression_type_details<t_expression>::reco
 
 template <class t_expression>
 inline t_counted_ptr<t_expression> t_expression_type_details<t_expression>::reconstruct_from_map(
-	std::streambuf& stream, int version)
+	std::streambuf& stream, i32 version)
 {
 	std::string keyword;
 
@@ -86,7 +86,7 @@ template <class t_expression>
 inline t_counted_ptr<t_expression> t_expression_type_details<t_expression>::reconstruct_from_map(
 	std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	return reconstruct_from_map(stream, version);
 }
@@ -131,13 +131,13 @@ t_counted_ptr<t_abstract_script_numeric_expression> t_abstract_script_numeric_ex
 }
 
 t_counted_ptr<t_abstract_script_numeric_expression> t_abstract_script_numeric_expression::reconstruct_from_map(
-	std::streambuf& stream, int version)
+	std::streambuf& stream, i32 version)
 {
 	return t_expression_type_details<t_abstract_script_numeric_expression>::reconstruct_from_map(stream, version);
 }
 
 t_counted_ptr<t_abstract_script_numeric_expression> t_abstract_script_numeric_expression::reconstruct(
-	std::streambuf& stream, int version)
+	std::streambuf& stream, i32 version)
 {
 	return t_expression_type_details<t_abstract_script_numeric_expression>::reconstruct(stream, version);
 }
@@ -155,13 +155,13 @@ t_counted_ptr<t_abstract_script_boolean_expression> t_abstract_script_boolean_ex
 }
 
 t_counted_ptr<t_abstract_script_boolean_expression> t_abstract_script_boolean_expression::reconstruct_from_map(
-	std::streambuf& stream, int version)
+	std::streambuf& stream, i32 version)
 {
 	return t_expression_type_details<t_abstract_script_boolean_expression>::reconstruct_from_map(stream, version);
 }
 
 t_counted_ptr<t_abstract_script_boolean_expression> t_abstract_script_boolean_expression::reconstruct(
-	std::streambuf& stream, int version)
+	std::streambuf& stream, i32 version)
 {
 	return t_expression_type_details<t_abstract_script_boolean_expression>::reconstruct(stream, version);
 }

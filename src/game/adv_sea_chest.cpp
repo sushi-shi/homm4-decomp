@@ -115,7 +115,7 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 void t_adv_sea_chest::initialize(t_adventure_map& map)
 {
-	int roll = random(10);
+	i32 roll = random(10);
 
 	switch (roll)
 	{
@@ -147,18 +147,18 @@ void t_adv_sea_chest::initialize(t_adventure_map& map)
 bool t_adv_sea_chest::write(std::streambuf& stream) const
 {
 	put<t_artifact_type>(stream, m_artifact);
-	put<int>(stream, m_gold);
+	put<i32>(stream, m_gold);
 	return true;
 }
 
-bool t_adv_sea_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_sea_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	m_artifact = get<t_artifact_type>(stream);
-	m_gold = get<int>(stream);
+	m_gold = get<i32>(stream);
 	return true;
 }
 
-float t_adv_sea_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_sea_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	t_player* player = army.get_owner();
 	float     gold_value = player->get_material_value(k_gold) * 1500.0f * 0.9f;

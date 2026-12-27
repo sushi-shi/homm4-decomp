@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "bool_array.h"
 #include "owned_adv_object.h"
 
@@ -13,9 +14,9 @@ public:
 	t_adv_sign(std::string const& model_name);
 
 	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                              t_adventure_frame* frame);
-	virtual int  get_version() const;
-	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+                               t_adventure_frame* frame);
+	virtual i32  get_version() const;
+	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual void right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual bool write(std::streambuf& stream) const;

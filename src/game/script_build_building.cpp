@@ -5,7 +5,7 @@
 #include "owned_adv_object.h"
 #include "streambuf_operators.h"
 
-bool t_script_build_building::read(std::streambuf& stream, int version)
+bool t_script_build_building::read(std::streambuf& stream, i32 version)
 {
 	if (!t_abstract_script_action::read(stream, version))
 		return false;
@@ -13,9 +13,9 @@ bool t_script_build_building::read(std::streambuf& stream, int version)
 	return true;
 }
 
-bool t_script_build_building::read_from_map(std::streambuf& stream, int version)
+bool t_script_build_building::read_from_map(std::streambuf& stream, i32 version)
 {
-	m_building = static_cast<t_town_building>(get<unsigned char>(stream));
+	m_building = static_cast<t_town_building>(get<u8>(stream));
 	return m_building >= 0 && m_building < k_town_building_count;
 }
 

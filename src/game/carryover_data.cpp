@@ -12,13 +12,13 @@
 
 namespace
 {
-	short const k_artifact_version = 0;
-	int const   k_hero_version = 3;
-	int const   k_version = 5;
+	i16 const k_artifact_version = 0;
+	i32 const   k_hero_version = 3;
+	i32 const   k_version = 5;
 
-	int get_power(t_hero_carryover_data const& hero)
+	i32 get_power(t_hero_carryover_data const& hero)
 	{
-		int          result = 0;
+		i32          result = 0;
 		t_skill_type skill;
 
 		for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))
@@ -29,18 +29,18 @@ namespace
 	struct t_sort_by_power
 	{
 		bool operator()(t_counted_ptr<t_hero_carryover_data> const& left,
-		                t_counted_ptr<t_hero_carryover_data> const& right)
+                  t_counted_ptr<t_hero_carryover_data> const& right)
 		{
 			return get_power(*left) < get_power(*right);
 		}
 	};
 
-	inline unsigned int compute_parent_index(unsigned int index)
+	inline u32 compute_parent_index(u32 index)
 	{
 		return (index + 1) / 2 - 1;
 	}
 
-	inline unsigned int compute_child_index(unsigned int index)
+	inline u32 compute_child_index(u32 index)
 	{
 		return index * 2 + 1;
 	}
@@ -50,11 +50,11 @@ namespace
 	{
 		assert(begin <= iter);
 
-		unsigned int index = iter - begin;
+		u32 index = iter - begin;
 
 		while (index > 0)
 		{
-			unsigned int parent_index = compute_parent_index(index);
+			u32 parent_index = compute_parent_index(index);
 			t_iterator   parent = begin + parent_index;
 
 			if (!predicate(*parent, *iter))
@@ -70,19 +70,19 @@ namespace
 	{
 		assert(begin <= iter && iter < end);
 
-		unsigned int size = end - begin;
-		unsigned int index = iter - begin;
+		u32 size = end - begin;
+		u32 index = iter - begin;
 
 		while (true)
 		{
-			unsigned int left_index = compute_child_index(index);
+			u32 left_index = compute_child_index(index);
 
 			if (left_index >= size)
 				break;
 
-			unsigned int right_index = left_index + 1;
+			u32 right_index = left_index + 1;
 			t_iterator   left = begin + left_index;
-			unsigned int child_index;
+			u32 child_index;
 			t_iterator   child;
 
 			if (right_index >= size)
@@ -119,7 +119,7 @@ namespace
 	{
 		assert(begin <= iter && iter < end);
 
-		unsigned int index = iter - begin;
+		u32 index = iter - begin;
 
 		if (index > 0 && predicate(begin[compute_parent_index(index)], *iter))
 			up_heap(begin, iter, predicate);
@@ -139,9 +139,9 @@ namespace
 		adjust_heap(begin, end, iter, predicate);
 	}
 
-	bool read_hero_pool(std::streambuf& stream, std::vector< t_counted_ptr<t_hero_carryover_data> >& pool, int forced_version)
+	bool read_hero_pool(std::streambuf& stream, std::vector< t_counted_ptr<t_hero_carryover_data> >& pool, i32 forced_version)
 	{
-		int count = get<unsigned short>(stream);
+		i32 count = get<u16>(stream);
 
 		pool.reserve(pool.size() + count);
 		while (count > 0)
@@ -158,7 +158,7 @@ namespace
 
 	bool write_hero_pool(std::streambuf& stream, std::vector< t_counted_ptr<t_hero_carryover_data> > const& pool)
 	{
-		put<unsigned short>(stream, pool.size());
+		put<u16>(stream, pool.size());
 
 		std::vector< t_counted_ptr<t_hero_carryover_data> >::const_iterator i = pool.begin();
 		std::vector< t_counted_ptr<t_hero_carryover_data> >::const_iterator end = pool.end();
@@ -236,15 +236,15 @@ t_hero_carryover_data::t_hero_carryover_data()
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
 }
 
-bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
+bool t_hero_carryover_data::read(std::streambuf& stream, i32 forced_version)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_hero_version)
 		return false;
 	if (forced_version >= 0)
 		version = forced_version;
-	m_alignment = static_cast<t_town_type>(get<signed char>(stream));
+	m_alignment = static_cast<t_town_type>(get<i8>(stream));
 	if (m_alignment < 0 || m_alignment >= k_town_type_count)
 		return false;
 
@@ -256,7 +256,7 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 			return false;
 	}
 
-	int                     count = get<unsigned short>(stream);
+	i32                     count = get<u16>(stream);
 	std::vector<t_artifact> backpack;
 
 	backpack.reserve(count);
@@ -272,16 +272,16 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 	m_backpack.swap(backpack);
 	if (!read_string16(stream, m_biography))
 		return false;
-	m_biography_id = get<short>(stream);
+	m_biography_id = get<i16>(stream);
 	m_experience = get<u32>(stream);
-	m_class = static_cast<t_hero_class>(get<unsigned char>(stream));
+	m_class = static_cast<t_hero_class>(get<u8>(stream));
 	if (m_class < 0 || m_class >= k_hero_class_count)
 		return false;
-	m_is_male = get<signed char>(stream) != 0;
+	m_is_male = get<i8>(stream) != 0;
 	if (!read_string16(stream, m_name))
 		return false;
-	m_is_named_by_map = get<signed char>(stream) != 0;
-	m_portrait_id = get<unsigned short>(stream);
+	m_is_named_by_map = get<i8>(stream) != 0;
+	m_portrait_id = get<u16>(stream);
 	if (version >= 1)
 		m_use_spellcaster_model = get<bool>(stream);
 	else
@@ -291,7 +291,7 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 
 	for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))
 	{
-		int mastery = get<signed char>(stream);
+		i32 mastery = get<i8>(stream);
 
 		if (mastery < k_mastery_none || mastery >= k_skill_mastery_count)
 			return false;
@@ -310,7 +310,7 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 	else
 		std::fill(m_bonuses, m_bonuses + k_stat_type_count, 0);
 	if (version >= 3)
-		m_player_color = static_cast<t_player_color>(get<unsigned char>(stream));
+		m_player_color = static_cast<t_player_color>(get<u8>(stream));
 	else
 		m_player_color = k_player_none;
 	return true;
@@ -324,14 +324,14 @@ bool t_hero_carryover_data::write(std::streambuf& stream) const
 	std::vector<t_artifact>::const_iterator artifact;
 	std::vector<t_artifact>::const_iterator end;
 
-	put<unsigned short>(stream, k_hero_version);
-	put<signed char>(stream, m_alignment);
+	put<u16>(stream, k_hero_version);
+	put<i8>(stream, m_alignment);
 	for (slot = static_cast<t_artifact_slot>(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		if (!m_artifacts[slot].write(stream))
 			return false;
 	}
-	put<unsigned short>(stream, m_backpack.size());
+	put<u16>(stream, m_backpack.size());
 	end = m_backpack.end();
 	for (artifact = m_backpack.begin(); artifact != end; artifact++)
 	{
@@ -340,22 +340,22 @@ bool t_hero_carryover_data::write(std::streambuf& stream) const
 	}
 	if (!write_string16(stream, m_biography))
 		return false;
-	put<short>(stream, m_biography_id);
+	put<i16>(stream, m_biography_id);
 	put<u32>(stream, m_experience);
-	put<unsigned char>(stream, m_class);
-	put<signed char>(stream, m_is_male);
+	put<u8>(stream, m_class);
+	put<i8>(stream, m_is_male);
 	if (!write_string16(stream, m_name))
 		return false;
-	put<signed char>(stream, m_is_named_by_map);
-	put<unsigned short>(stream, m_portrait_id);
+	put<i8>(stream, m_is_named_by_map);
+	put<u16>(stream, m_portrait_id);
 	put(stream, m_use_spellcaster_model);
 	for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))
-		put<signed char>(stream, m_skills[skill]);
+		put<i8>(stream, m_skills[skill]);
 	if (!::write(stream, m_spellbook))
 		return false;
 	for (stat = static_cast<t_stat_type>(0); stat < k_stat_type_count; enum_incr(stat))
 		put<i32>(stream, m_bonuses[stat]);
-	put<unsigned char>(stream, m_player_color);
+	put<u8>(stream, m_player_color);
 	return true;
 }
 
@@ -376,16 +376,16 @@ t_player_color t_carryover_artifact::get_player_color() const
 
 bool t_carryover_artifact::read(std::streambuf& stream)
 {
-	if (get<unsigned short>(stream) > k_artifact_version)
+	if (get<u16>(stream) > k_artifact_version)
 		return false;
-	m_player_color = static_cast<t_player_color>(get<unsigned char>(stream));
+	m_player_color = static_cast<t_player_color>(get<u8>(stream));
 	return t_artifact::read(stream);
 }
 
 bool t_carryover_artifact::write(std::streambuf& stream) const
 {
 	put(stream, k_artifact_version);
-	put<unsigned char>(stream, m_player_color);
+	put<u8>(stream, m_player_color);
 	return t_artifact::write(stream);
 }
 
@@ -423,7 +423,7 @@ void t_carryover_data::add(t_artifact const& artifact, t_player_color color)
 
 bool t_carryover_data::read(std::streambuf& stream)
 {
-	for (unsigned int i = 0; i < k_artifact_type_count; i++)
+	for (u32 i = 0; i < k_artifact_type_count; i++)
 		m_artifacts[i].clear();
 	m_scenario_scores.clear();
 	for (t_player_color color = static_cast<t_player_color>(0); color < k_max_players; enum_incr(color))
@@ -437,14 +437,14 @@ bool t_carryover_data::read(std::streambuf& stream)
 // two campaigns of the game that take heroes from others ask for each of them by name.
 bool t_carryover_data::append(std::streambuf& stream)
 {
-	int            version = get<unsigned short>(stream);
-	int            count;
-	int            hero_version;
+	i32            version = get<u16>(stream);
+	i32            count;
+	i32            hero_version;
 	t_player_color color;
 
 	if (version < 0 || version > k_version)
 		return false;
-	count = get<unsigned short>(stream);
+	count = get<u16>(stream);
 	while (count > 0)
 	{
 		t_carryover_artifact artifact;
@@ -477,7 +477,7 @@ bool t_carryover_data::append(std::streambuf& stream)
 		return false;
 	if (version >= 3)
 	{
-		int count = get<unsigned short>(stream);
+		i32 count = get<u16>(stream);
 
 		m_scenario_scores.reserve(m_scenario_scores.size() + count);
 		while (count > 0)
@@ -506,7 +506,7 @@ void t_carryover_data::take_artifacts_from_heroes(t_artifact_set const& artifact
 	for (i = m_human_heroes.begin(); i != m_human_heroes.end(); i++)
 	{
 		t_counted_ptr<t_hero_carryover_data> hero = *i;
-		int                                  slot;
+		i32                                  slot;
 
 		for (slot = 0; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
@@ -522,7 +522,7 @@ void t_carryover_data::take_artifacts_from_heroes(t_artifact_set const& artifact
 
 		std::vector<t_artifact> backpack = hero->get_backpack();
 		bool                    changed = false;
-		int                     index = 0;
+		i32                     index = 0;
 
 		while (index < backpack.size())
 		{
@@ -546,7 +546,7 @@ void t_carryover_data::take_artifacts_from_heroes(t_artifact_set const& artifact
 std::vector<t_carryover_artifact> t_carryover_data::retrieve_artifacts(t_artifact_set const& artifacts)
 {
 	t_artifact_type type;
-	int             count = 0;
+	i32             count = 0;
 
 	for (type = static_cast<t_artifact_type>(0); type < k_artifact_type_count; enum_incr(type))
 	{
@@ -600,15 +600,15 @@ t_counted_ptr<t_hero_carryover_data> t_carryover_data::retrieve_named_hero(std::
 
 bool t_carryover_data::write(std::streambuf& stream, bool with_scores) const
 {
-	put<unsigned short>(stream, k_version);
+	put<u16>(stream, k_version);
 
-	int             count = 0;
+	i32             count = 0;
 	t_artifact_type type;
 	t_player_color  color;
 
 	for (type = static_cast<t_artifact_type>(0); type < k_artifact_type_count; enum_incr(type))
 		count += m_artifacts[type].size();
-	put<unsigned short>(stream, count);
+	put<u16>(stream, count);
 	for (type = static_cast<t_artifact_type>(0); type < k_artifact_type_count; enum_incr(type))
 	{
 		std::vector<t_carryover_artifact> const&          list = m_artifacts[type];
@@ -633,7 +633,7 @@ bool t_carryover_data::write(std::streambuf& stream, bool with_scores) const
 		std::vector<t_scenario_score>::const_iterator score;
 		std::vector<t_scenario_score>::const_iterator end;
 
-		put<unsigned short>(stream, m_scenario_scores.size());
+		put<u16>(stream, m_scenario_scores.size());
 		end = m_scenario_scores.end();
 		for (score = m_scenario_scores.begin(); score != end; score++)
 		{
@@ -642,7 +642,7 @@ bool t_carryover_data::write(std::streambuf& stream, bool with_scores) const
 		}
 	}
 	else
-		put<unsigned short>(stream, 0);
+		put<u16>(stream, 0);
 	return true;
 }
 
@@ -663,7 +663,7 @@ bool t_carryover_data::write_without_scores(std::streambuf& stream) const
 // append.
 void t_carryover_data::distribute_human_heroes()
 {
-	int i = 0;
+	i32 i = 0;
 
 	while (i < m_human_heroes.size())
 	{

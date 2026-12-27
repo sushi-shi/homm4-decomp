@@ -10,25 +10,25 @@
 //      .         .     below the top one when the ground is flat.
 //  left           right
 //
-void draw_terrain_details::draw_grid(t_quad<int> const& elevations, t_abstract_bitmap<unsigned short>& dest,
+void draw_terrain_details::draw_grid(t_quad<i32> const& elevations, t_abstract_bitmap<u16>& dest,
                                      t_screen_point const& pos, t_screen_rect const& draw_rect)
 {
-	int left_y = pos.y - elevations.left + k_adventure_tile_width / 4;
-	int top_y = pos.y - elevations.top;
-	int right_y = pos.y - elevations.right + k_adventure_tile_width / 4;
-	int start_x = draw_rect.left;
+	i32 left_y = pos.y - elevations.left + k_adventure_tile_width / 4;
+	i32 top_y = pos.y - elevations.top;
+	i32 right_y = pos.y - elevations.right + k_adventure_tile_width / 4;
+	i32 start_x = draw_rect.left;
 
 	if (start_x < pos.x)
 		start_x = pos.x;
 
-	int stop_x = draw_rect.right;
+	i32 stop_x = draw_rect.right;
 
 	if (stop_x > pos.x + k_adventure_tile_width)
 		stop_x = pos.x + k_adventure_tile_width;
 
-	for (int x = start_x; x < stop_x; x++)
+	for (i32 x = start_x; x < stop_x; x++)
 	{
-		int y = x < pos.x + k_adventure_tile_width / 2
+		i32 y = x < pos.x + k_adventure_tile_width / 2
 		            ? (left_y - top_y) * (pos.x - x + k_adventure_tile_width / 2 - 1) / (k_adventure_tile_width / 2) + top_y
 		            : (right_y - top_y) * (x - pos.x - k_adventure_tile_width / 2) / (k_adventure_tile_width / 2) + top_y;
 

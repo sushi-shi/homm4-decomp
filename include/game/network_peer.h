@@ -13,6 +13,7 @@
 #include <ostream>
 #include <string>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "data_lock.h"
 #include "network_application_description.h"
@@ -44,7 +45,7 @@ public:
 
 	bool cancel_async_operation(u32 operation);
 	bool connect(t_network_application_description const& description, t_network_address const& address,
-	             u32* operation) const;
+              u32* operation) const;
 	bool set_player_name(std::string const& name);
 	bool host(t_network_application_description const& description, t_network_address const& address) const;
 	// A message in pieces is put together again by the manager of the receiver.
@@ -59,14 +60,14 @@ public:
 	std::unique_ptr<t_network_application_description> get_session_description() const;
 	void                                             destroy_peer(u32 player_id);
 	void                                             set_host_player_id(u32 player_id);
-	u32                                              get_host_player_id() const;
+	u32                                    get_host_player_id() const;
 	t_host_list const&                               get_hosts() const;
 
 private:
-	t_host_list   m_hosts;
-	u32           m_host_player_id;
-	t_data_lock   m_lock;
-	t_player_map  m_players;
+	t_host_list                   m_hosts;
+	u32                 m_host_player_id;
+	t_data_lock                   m_lock;
+	t_player_map                  m_players;
 };
 
 #endif

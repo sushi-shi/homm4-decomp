@@ -60,13 +60,13 @@ void t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* p
 	m_skill = skill;
 	primary_skill.type = m_skill;
 	primary_skill.mastery = k_mastery_basic;
-	for (int i = 0; i < heroes.size(); i++)
+	for (i32 i = 0; i < heroes.size(); i++)
 	{
 		m_hero_window->add(heroes[i], false, false);
 		if (heroes[i]->can_learn(primary_skill) && hero_can_learn_more_skill(primary_skill.type, heroes[i]) != k_skill_none)
 			m_hero_window->enable(i, true);
 		else if (!heroes[i]->can_learn(primary_skill)
-		         && heroes[i]->get_primary_skill_count() < k_primary_skill_limit)
+           && heroes[i]->get_primary_skill_count() < k_primary_skill_limit)
 			m_hero_window->enable(i, true);
 		else
 			m_hero_window->enable(i, false);
@@ -123,7 +123,7 @@ void t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* p
 
 void t_dialog_altar::hero_selection_change(t_creature_select_window* window, t_creature_stack* creature)
 {
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (m_hero_window->is_enabled(i) && m_hero_window->is_selected(i))
 		{
@@ -172,7 +172,7 @@ void t_dialog_altar::close_click(t_button* button)
 	}
 
 	std::vector<t_skill> all_skills = skills;
-	int                  index = 0;
+	i32                  index = 0;
 
 	while (index < skills.size())
 	{

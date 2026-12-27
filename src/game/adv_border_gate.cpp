@@ -30,7 +30,7 @@ void t_adv_border_gate::activate_trigger(t_army* army, t_adv_map_point const& po
                                          t_adventure_frame* frame)
 {
 	t_player* player = army->get_owner();
-	int       color = get_major_subtype();
+	i32       color = get_major_subtype();
 
 	if (!player->has_key(color))
 	{
@@ -79,13 +79,13 @@ bool t_adv_border_gate::is_triggered_by(t_creature_array const& army) const
 
 bool t_adv_border_gate::write(std::streambuf& stream) const
 {
-	put<int>(stream, 0); // nothing reads it back
+	put<i32>(stream, 0); // nothing reads it back
 	return true;
 }
 
-bool t_adv_border_gate::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_border_gate::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	int gate_version = get<int>(stream); // Never read
+	i32 gate_version = get<i32>(stream); // Never read
 
 	return true;
 }

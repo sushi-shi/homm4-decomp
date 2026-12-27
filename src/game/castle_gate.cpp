@@ -18,11 +18,11 @@
 #include "streambuf_operators.h"
 #include "town.h"
 
-static int const k_file_version = 0;
+static i32 const k_file_version = 0;
 
-static int const k_hit_points[k_town_image_level_count] = {0, 50, 100, 150};
+static i32 const k_hit_points[k_town_image_level_count] = {0, 50, 100, 150};
 // The most that a single blow takes off.
-static int const k_maximum_damage[k_town_image_level_count] = {0, 50, 50, 50};
+static i32 const k_maximum_damage[k_town_image_level_count] = {0, 50, 50, 50};
 
 static char const* k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
 
@@ -55,7 +55,7 @@ namespace
 	t_gate_sound_set::t_gate_sound_set(std::string const& name)
 	{
 		std::string sound_name;
-		int         i;
+		i32         i;
 
 		sound_name = "castle.garrison.";
 		sound_name += name;
@@ -89,7 +89,7 @@ t_castle_gate::t_castle_gate(t_battlefield& battlefield, t_combat_object_model_c
 	m_animation = k_gate_animation_none;
 }
 
-static t_combat_object_model_cache get_gate_cache(t_town_type town_type, t_town_image_level level, int state, double scale)
+static t_combat_object_model_cache get_gate_cache(t_town_type town_type, t_town_image_level level, i32 state, double scale)
 {
 	std::string name;
 
@@ -110,7 +110,7 @@ static t_combat_object_model_cache get_gate_cache(t_town_type town_type, t_town_
 
 void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
 {
-	int maximum = k_maximum_damage[m_level];
+	i32 maximum = k_maximum_damage[m_level];
 
 	if (maximum > m_hit_points - m_wounds)
 		maximum = m_hit_points - m_wounds;
@@ -120,8 +120,8 @@ void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
 		return;
 
 	std::string text = format_string("-%i", m_new_damage);
-	int         old_state = ((m_hit_points - m_wounds) * 3 + m_hit_points - 1) / m_hit_points;
-	int         state;
+	i32         old_state = ((m_hit_points - m_wounds) * 3 + m_hit_points - 1) / m_hit_points;
+	i32         state;
 
 	m_wounds += m_new_damage;
 	m_new_damage = 0;
@@ -165,8 +165,8 @@ void t_castle_gate::on_idle()
 		return;
 	}
 
-	int frame = m_segments[0]->get_frame();
-	int i;
+	i32 frame = m_segments[0]->get_frame();
+	i32 i;
 
 	if (m_animation == k_gate_animation_close)
 	{
@@ -180,7 +180,7 @@ void t_castle_gate::on_idle()
 	}
 	else
 	{
-		int frame_count = m_model->get_frame_count();
+		i32 frame_count = m_model->get_frame_count();
 
 		frame++;
 		if (frame >= frame_count)
@@ -200,7 +200,7 @@ void t_castle_gate::on_idle()
 void t_castle_gate::change_model(t_combat_object_model_cache const& cache)
 {
 	t_counted_ptr<t_compound_object> reference(this);
-	int                              i;
+	i32                              i;
 
 	remove(m_battlefield);
 	m_segments.clear();
@@ -233,7 +233,7 @@ bool t_castle_gate::is_open() const
 	if (m_wounds >= m_hit_points)
 		return true;
 
-	int frame = m_segments[0]->get_frame();
+	i32 frame = m_segments[0]->get_frame();
 
 	return frame == m_model->get_frame_count() - 1;
 }
@@ -251,14 +251,14 @@ t_combat_object_type t_castle_gate::get_object_type() const
 bool t_castle_gate::read(t_combat_reader& reader)
 {
 	std::streambuf& stream = reader.get_stream();
-	int             version = get<unsigned short>(stream);
+	i32             version = get<u16>(stream);
 
 	if (version < 0 || version > k_file_version)
 		return false;
 	if (!t_attackable_obstacle::read(reader))
 		return false;
-	m_level = t_town_image_level(get<signed char>(stream));
-	m_town_type = t_town_type(get<signed char>(stream));
+	m_level = t_town_image_level(get<i8>(stream));
+	m_town_type = t_town_type(get<i8>(stream));
 	::read(stream, &m_place_position, sizeof(m_place_position));
 	m_hit_points = k_hit_points[m_level];
 	return true;
@@ -268,11 +268,11 @@ bool t_castle_gate::write(t_combat_writer& writer) const
 {
 	std::streambuf& stream = writer.get_stream();
 
-	put<unsigned short>(stream, k_file_version);
+	put<u16>(stream, k_file_version);
 	if (!t_attackable_obstacle::write(writer))
 		return false;
-	put<signed char>(stream, m_level);
-	put<signed char>(stream, m_town_type);
+	put<i8>(stream, m_level);
+	put<i8>(stream, m_town_type);
 	::write(stream, &m_place_position, sizeof(m_place_position));
 	return true;
 }
@@ -286,7 +286,7 @@ void t_castle_gate::remove(t_battlefield& battlefield)
 
 	t_counted_ptr<t_compound_object> reference(this);
 	t_segment_list                   segments;
-	int                              i;
+	i32                              i;
 
 	for (i = 0; i < m_segments.size(); i++)
 		segments.push_back(m_segments[i]);

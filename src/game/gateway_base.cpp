@@ -26,7 +26,7 @@
 
 namespace
 {
-	int const k_map_version = 1;
+	i32 const k_map_version = 1;
 }
 
 std::string t_gateway_base::get_balloon_help() const
@@ -43,7 +43,7 @@ std::string t_gateway_base::get_name() const
 	return m_name;
 }
 
-int t_gateway_base::get_version() const
+i32 t_gateway_base::get_version() const
 {
 	return 1;
 }
@@ -55,14 +55,14 @@ void t_gateway_base::initialize(t_adventure_map& map)
 		m_name = map.get_random_name(get_model_type());
 }
 
-bool t_gateway_base::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_gateway_base::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	return version < 1 || read_string16(stream, m_name);
 }
 
 bool t_gateway_base::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -153,7 +153,7 @@ namespace
 	void t_exit_scanner::scan_callback(t_adv_map_point const& trigger_point, t_adv_map_point const& point, bool& stop)
 	{
 		t_adventure_tile const& tile = m_map.get_adv_tile(trigger_point);
-		int const*              object;
+		i32 const*              object;
 
 		for (object = tile.triggers_begin(trigger_point.on_bridge); object != tile.triggers_end(trigger_point.on_bridge); object++)
 		{
@@ -264,10 +264,10 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 				return;
 			}
 			if (blocking_army->get_owner() != 0 && !blocking_army->get_owner()->is_computer()
-			    && !blocking_army->get_owner()->is_local())
+       && !blocking_army->get_owner()->is_local())
 				send_battle_message(blocking_army, exit.get_name());
 			if (map->get_local_player_number() == army->get_owner_number()
-			    || map->get_local_player_number() == blocking_army->get_owner_number())
+       || map->get_local_player_number() == blocking_army->get_owner_number())
 			{
 				assert(!map->get_local_player().is_computer());
 				get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume());
@@ -281,8 +281,8 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 				get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume());
 			}
 			blocking_army->touch_armies(army, army->get_position(),
-			                            get_direction(get_angle(blocking_army->get_position() - trigger_point)), frame,
-			                            blocking_army->get_position());
+                               get_direction(get_angle(blocking_army->get_position() - trigger_point)), frame,
+                               blocking_army->get_position());
 			if (!map->is_game_over() && map->get_local_player_number() == army->get_owner_number())
 				frame->get_map_window()->center_view(army->get_position());
 		}

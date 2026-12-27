@@ -2,6 +2,7 @@
 #ifndef SPELL_EFFECT_WINDOW_H
 #define SPELL_EFFECT_WINDOW_H
 
+#include "fixed_ints.h"
 #include "animated_window.h"
 #include "counted_animation.h"
 #include "counted_ptr.h"
@@ -13,7 +14,7 @@ class t_spell_effect_window : public t_animated_window, public t_counted_animati
 {
 public:
 	t_spell_effect_window(t_combat_creature* creature, t_cached_ptr<t_animation> const& animation, t_screen_point point,
-	                      int speed, t_window* parent);
+                       i32 speed, t_window* parent);
 
 	virtual void on_animation_end();
 

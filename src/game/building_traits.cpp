@@ -42,7 +42,7 @@ namespace
 		{ k_building_blacksmith, "blacksmith" },
 		{ k_building_grail, "grail" },
 	};
-	int const                 k_common_layer_count = ELEMENTS_OF(k_common_layer_names);
+	i32 const                 k_common_layer_count = ELEMENTS_OF(k_common_layer_names);
 
 	t_layout_layer_name const k_life_layer_names[] = {
 		{ k_building_mage_guild_1, "mage guild 1" },
@@ -64,7 +64,7 @@ namespace
 		{ k_building_dwelling_7, "knight chapter" },
 		{ k_building_dwelling_8, "altar of light" },
 	};
-	int const                 k_life_layer_count = ELEMENTS_OF(k_life_layer_names);
+	i32 const                 k_life_layer_count = ELEMENTS_OF(k_life_layer_names);
 
 	t_layout_layer_name const k_order_layer_names[] = {
 		{ k_building_mage_guild_1, "mage guild 1" },
@@ -85,7 +85,7 @@ namespace
 		{ k_building_dwelling_7, "dragon factory" },
 		{ k_building_dwelling_8, "cloud castle" },
 	};
-	int const                 k_order_layer_count = ELEMENTS_OF(k_order_layer_names);
+	i32 const                 k_order_layer_count = ELEMENTS_OF(k_order_layer_names);
 
 	t_layout_layer_name const k_death_layer_names[] = {
 		{ k_building_mage_guild_1, "mage guild 1" },
@@ -106,7 +106,7 @@ namespace
 		{ k_building_dwelling_7, "dragon graveyard" },
 		{ k_building_dwelling_8, "temple of the damned" },
 	};
-	int const                 k_death_layer_count = ELEMENTS_OF(k_death_layer_names);
+	i32 const                 k_death_layer_count = ELEMENTS_OF(k_death_layer_names);
 
 	t_layout_layer_name const k_chaos_layer_names[] = {
 		{ k_building_mage_guild_1, "mage guild 1" },
@@ -128,7 +128,7 @@ namespace
 		{ k_building_dwelling_7, "hydra pond" },
 		{ k_building_dwelling_8, "dragon cave" },
 	};
-	int const                 k_chaos_layer_count = ELEMENTS_OF(k_chaos_layer_names);
+	i32 const                 k_chaos_layer_count = ELEMENTS_OF(k_chaos_layer_names);
 
 	t_layout_layer_name const k_nature_layer_names[] = {
 		{ k_building_mage_guild_1, "mage guild 1" },
@@ -150,7 +150,7 @@ namespace
 		{ k_building_dwelling_7, "funeral pyre" },
 		{ k_building_dwelling_8, "magic forest" },
 	};
-	int const                 k_nature_layer_count = ELEMENTS_OF(k_nature_layer_names);
+	i32 const                 k_nature_layer_count = ELEMENTS_OF(k_nature_layer_names);
 
 	t_layout_layer_name const k_might_layer_names[] = {
 		{ k_building_breeding_pit, "breeding pit" },
@@ -166,7 +166,7 @@ namespace
 		{ k_building_dwelling_7, "cliff nest" },
 		{ k_building_dwelling_8, "behemoth crag" },
 	};
-	int const                 k_might_layer_count = ELEMENTS_OF(k_might_layer_names);
+	i32 const                 k_might_layer_count = ELEMENTS_OF(k_might_layer_names);
 
 	// Those that a creature portal can bring.
 	t_creature_type const k_portal_creatures[] = {
@@ -179,11 +179,11 @@ namespace
 		k_creature_waspwort,
 		k_creature_mantis,
 	};
-	int const             k_portal_creature_count = ELEMENTS_OF(k_portal_creatures);
+	i32 const             k_portal_creature_count = ELEMENTS_OF(k_portal_creatures);
 
-	int const k_name_column = 1;
-	int const k_cost_column = 2;
-	int const k_help_column = 9;
+	i32 const k_name_column = 1;
+	i32 const k_cost_column = 2;
+	i32 const k_help_column = 9;
 }
 
 static char const* k_town_image_keywords[k_town_image_level_count] = {
@@ -240,13 +240,13 @@ std::vector<t_creature_type> const& get_portal_creature_types()
 	if (!s_portal_initialized)
 	{
 		s_portal_initialized = true;
-		for (unsigned int i = 0; i < k_portal_creature_count; i++)
+		for (u32 i = 0; i < k_portal_creature_count; i++)
 			s_portal_types.push_back(k_portal_creatures[i]);
 	}
 	return s_portal_types;
 }
 
-static void init_layer_names(t_town_type town, t_layout_layer_name const* names, int count)
+static void init_layer_names(t_town_type town, t_layout_layer_name const* names, i32 count)
 {
 	while (count--)
 	{
@@ -257,8 +257,8 @@ static void init_layer_names(t_town_type town, t_layout_layer_name const* names,
 
 static void init_layer_names()
 {
-	int town;
-	int building;
+	i32 town;
+	i32 building;
 
 	// Retail bug: the second loop counts towns instead of buildings. Nothing has a name yet, so it
 	// does no harm.
@@ -280,7 +280,7 @@ static void init_layer_names()
 // 0 if the town has no building of this name.
 static t_building_traits* find_traits(t_town_type town, std::string const& name)
 {
-	for (int i = 0; i < k_town_building_count; i++)
+	for (i32 i = 0; i < k_town_building_count; i++)
 	{
 		if (k_building_traits[town][i].layer_name != 0 && platform::stricmp(k_building_traits[town][i].layer_name, name.c_str()) == 0)
 			return &k_building_traits[town][i];
@@ -290,7 +290,7 @@ static t_building_traits* find_traits(t_town_type town, std::string const& name)
 
 static void set_creature_dwellings()
 {
-	for (int i = 0; i < k_creature_count; i++)
+	for (i32 i = 0; i < k_creature_count; i++)
 	{
 		t_creature_traits const& traits = get_traits(t_creature_type(i));
 		t_town_type              town = traits.alignment;
@@ -315,7 +315,7 @@ static void read_traits()
 	t_cached_ptr<t_table> table = g_building_table.get();
 	std::string           keyword;
 	bool                  in_block = false;
-	int                   town = 0;
+	i32                   town = 0;
 	t_table::iterator     row = table->begin();
 
 	for (row++; row != table->end(); row++)
@@ -341,7 +341,7 @@ static void read_traits()
 		if (traits == 0)
 			continue;
 		traits->name = (*row)[k_name_column];
-		for (int i = 0; i < k_material_count; i++)
+		for (i32 i = 0; i < k_material_count; i++)
 			traits->cost[i] = atoi((*row)[k_cost_column + i].c_str());
 		traits->help_text = (*row)[k_help_column];
 		traits->creature = k_creature_none;

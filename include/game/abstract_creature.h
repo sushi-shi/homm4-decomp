@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "cached_ptr.h"
 #include "creature_type.h"
 #include "spell.h"
@@ -14,11 +15,11 @@ class t_artifact;
 class t_bitmap_layer;
 class t_hero;
 
-enum t_artifact_slot : int;
-enum t_creature_ability : int;
-enum t_skill_mastery : int;
-enum t_skill_type : int;
-enum t_terrain_type : int;
+enum t_artifact_slot : i32;
+enum t_creature_ability : i32;
+enum t_skill_mastery : i32;
+enum t_skill_type : i32;
+enum t_terrain_type : i32;
 
 class t_has_defense
 {
@@ -37,33 +38,33 @@ public:
 	virtual bool              can_cast(t_spell spell) const = 0;
 	virtual t_town_type       get_alignment() const = 0;
 	virtual t_artifact const& get_artifact(t_artifact_slot slot) const = 0;
-	virtual int               get_backpack_count() const = 0;
-	virtual t_artifact const& get_backpack_slot(int index) const = 0;
+	virtual i32               get_backpack_count() const = 0;
+	virtual t_artifact const& get_backpack_slot(i32 index) const = 0;
 	virtual t_hero const*     get_const_hero() const = 0;
-	virtual int               get_combat_movement() const = 0;
+	virtual i32               get_combat_movement() const = 0;
 	virtual t_creature_type   get_creature_type() const = 0;
-	virtual int               get_damage_high() const = 0;
-	virtual int               get_damage_low() const = 0;
+	virtual i32               get_damage_high() const = 0;
+	virtual i32               get_damage_low() const = 0;
 	virtual float             get_defense_reduction(bool ranged) const = 0;
-	virtual int               get_experience_value(int count) const = 0;
-	virtual int               get_hit_points() const = 0;
-	virtual int               get_luck() const = 0;
-	virtual std::string       get_name(bool with_article, int count = -1) const = 0;
-	virtual int               get_maximum_spell_points() const = 0;
-	virtual int               get_number() const = 0;
+	virtual i32               get_experience_value(i32 count) const = 0;
+	virtual i32               get_hit_points() const = 0;
+	virtual i32               get_luck() const = 0;
+	virtual std::string       get_name(bool with_article, i32 count = -1) const = 0;
+	virtual i32               get_maximum_spell_points() const = 0;
+	virtual i32               get_number() const = 0;
 	virtual float             get_offense(bool ranged) const = 0;
 	// With as_living a dead hero does not look dead.
-	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool as_living) const = 0;
-	virtual int                          get_shots() const = 0;
+	virtual t_cached_ptr<t_bitmap_layer> get_portrait(i32 size, bool as_living) const = 0;
+	virtual i32                          get_shots() const = 0;
 	virtual t_skill_mastery              get_skill(t_skill_type skill) const = 0;
-	virtual int                          get_speed() const = 0;
-	virtual int                          get_spell_cost(t_spell spell) const = 0;
-	virtual int        get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const = 0;
-	virtual int        get_spell_points() const = 0;
+	virtual i32                          get_speed() const = 0;
+	virtual i32                          get_spell_cost(t_spell spell) const = 0;
+	virtual i32        get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, i32 number) const = 0;
+	virtual i32        get_spell_points() const = 0;
 	virtual bool       is_native_terrain(t_terrain_type terrain) const;
 	virtual bool       has_ability(t_creature_ability ability) const = 0;
 	virtual bool       knows_spell(t_spell spell) const = 0;
-	virtual t_artifact remove_backpack(int index) = 0;
+	virtual t_artifact remove_backpack(i32 index) = 0;
 
 	bool  can_cast_spells() const;
 	float get_damage_modifier(t_has_defense const& target, bool ranged) const
@@ -71,7 +72,7 @@ public:
 		return get_damage_modifier(target, ranged, get_offense(ranged));
 	}
 	float get_damage_modifier(t_has_defense const& defender, bool ranged, float attack_factor) const;
-	int   get_range_effect(int range, bool is_obscured) const;
+	i32   get_range_effect(i32 range, bool is_obscured) const;
 
 	t_hero* get_hero() // 0 for creatures
 	{

@@ -4,6 +4,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "counted_object.h"
 #include "creature_array.h"
@@ -14,9 +15,9 @@ class t_ownable_garrisonable_adv_object;
 class t_saved_combat;
 class t_town;
 
-enum t_combat_result : int;
+enum t_combat_result : i32;
 
-enum t_combat_context_type : int
+enum t_combat_context_type : i32
 {
 	k_combat_context_adv_object,
 	k_combat_context_army,
@@ -86,10 +87,10 @@ protected:
 		m_was_cursor_visible = true;
 	}
 	t_combat_context(t_creature_array* attacker, t_creature_array* defender, t_adv_map_point const& location, t_town* town,
-	                 t_ownable_garrisonable_adv_object const* garrison);
+                  t_ownable_garrisonable_adv_object const* garrison);
 
 	// What all kinds of combats store. The second reads the version itself.
-	bool base_read(std::streambuf& stream, t_adventure_map& map, int version, t_saved_combat& saved_combat);
+	bool base_read(std::streambuf& stream, t_adventure_map& map, i32 version, t_saved_combat& saved_combat);
 	bool base_read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat);
 
 	t_creature_array*                        m_attacker;

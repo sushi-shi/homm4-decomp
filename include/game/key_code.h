@@ -2,7 +2,9 @@
 #ifndef KEY_CODE_H
 #define KEY_CODE_H
 
-enum t_key_code : int
+#include "fixed_ints.h"
+
+enum t_key_code : i32
 {
 	k_key_none = -1,
 	k_key_backspace = 8,

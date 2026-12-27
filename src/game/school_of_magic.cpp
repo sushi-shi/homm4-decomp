@@ -24,11 +24,11 @@
 
 namespace
 {
-	int const k_price = 2000;
-	int const k_school_of_magic_subtype = 2;
-	int const k_school_of_war_subtype = 3;
-	int const k_map_version = 1;
-	int const k_version = 2;
+	i32 const k_price = 2000;
+	i32 const k_school_of_magic_subtype = 2;
+	i32 const k_school_of_war_subtype = 3;
+	i32 const k_map_version = 1;
+	i32 const k_version = 2;
 
 	t_object_registration<t_school_of_magic> k_registration(k_adv_object_school, k_school_of_magic_subtype);
 	t_object_registration<t_school_of_war>   k_school_of_war_registration(k_adv_object_school, k_school_of_war_subtype);
@@ -47,12 +47,12 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 	bool                 are_dead = true;
 	t_creature_array*    creatures = &army->get_creatures();
 	std::string          name; // Unused
-	int const            price = k_price;
+	i32 const            price = k_price;
 	t_hero*              hero;
 	bool                 has_heroes;
-	int                  i;
+	i32                  i;
 	// Ours, not proven.
-	int                  count;
+	i32                  count;
 
 	if (army->get_owner_number() >= 0)
 		m_visited_players[army->get_owner_number()] = true;
@@ -162,12 +162,12 @@ t_skill_set const& t_school_of_magic::get_default_available_skill_set()
 	return get_skill_set(true, false, true, false);
 }
 
-int t_school_of_magic::get_version() const
+i32 t_school_of_magic::get_version() const
 {
 	return k_version;
 }
 
-bool t_school_of_magic::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_school_of_magic::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 1)
 	{
@@ -179,19 +179,19 @@ bool t_school_of_magic::read(std::streambuf& stream, t_qualified_adv_object_type
 		t_single_use_object::read(stream, type, 0);
 	else
 	{
-		int base_version = get<int>(stream);
+		i32 base_version = get<i32>(stream);
 
 		if (!t_single_use_object::read(stream, type, base_version))
 			return false;
 	}
-	m_first_skill = static_cast<t_skill_type>(get<unsigned char>(stream));
-	m_second_skill = static_cast<t_skill_type>(get<unsigned char>(stream));
+	m_first_skill = static_cast<t_skill_type>(get<u8>(stream));
+	m_second_skill = static_cast<t_skill_type>(get<u8>(stream));
 	return m_visited_players.read(stream);
 }
 
 bool t_school_of_magic::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -246,11 +246,11 @@ void t_school_of_magic::place(t_adventure_map& map, t_adv_map_point const& point
 
 bool t_school_of_magic::write(std::streambuf& stream) const
 {
-	put<int>(stream, t_single_use_object::get_version());
+	put<i32>(stream, t_single_use_object::get_version());
 	if (!t_single_use_object::write(stream))
 		return false;
-	put<unsigned char>(stream, m_first_skill);
-	put<unsigned char>(stream, m_second_skill);
+	put<u8>(stream, m_first_skill);
+	put<u8>(stream, m_second_skill);
 	return m_visited_players.write(stream);
 }
 
@@ -270,7 +270,7 @@ void t_school_of_magic::visit(t_hero* hero)
 float t_school_of_magic::sum_available_skill_values(t_creature_array const& army) const
 {
 	float total = 0.0f;
-	int   i;
+	i32   i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -280,9 +280,9 @@ float t_school_of_magic::sum_available_skill_values(t_creature_array const& army
 			continue;
 
 		float first_value = ai_value_of_skill_increase_minus_cost(hero, t_skill(m_first_skill, k_mastery_basic), k_price, &army,
-		                                                          true);
+                                                            true);
 		float second_value = ai_value_of_skill_increase_minus_cost(hero, t_skill(m_second_skill, k_mastery_basic), k_price, &army,
-		                                                           true);
+                                                             true);
 		float value = first_value > second_value ? first_value : second_value;
 
 		if (value > 0.0f)
@@ -291,7 +291,7 @@ float t_school_of_magic::sum_available_skill_values(t_creature_array const& army
 	return total;
 }
 
-float t_school_of_magic::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_school_of_magic::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;
@@ -303,7 +303,7 @@ float t_school_of_magic::ai_value(t_adventure_ai const& ai, t_creature_array con
 void t_school_of_magic::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
 	t_skill_mastery level = get_information_level();
-	int             player = get_map()->get_local_player_number();
+	i32             player = get_map()->get_local_player_number();
 
 	if (level >= k_mastery_basic)
 		m_visited_players[player] = true;
@@ -331,7 +331,7 @@ t_skill_set const& t_school_of_war::get_default_available_skill_set()
 	return get_skill_set(true, false, false, true);
 }
 
-float t_school_of_war::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_school_of_war::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;

@@ -48,7 +48,7 @@ static t_button* create_kingdom_trade_player_button(t_screen_point const& point,
 	return button;
 }
 
-static t_button* create_kingdom_trade_material_button(t_screen_point const& point, t_window* parent, int material,
+static t_button* create_kingdom_trade_material_button(t_screen_point const& point, t_window* parent, i32 material,
                                                       std::string keyword, t_help_block const& help)
 {
 	t_screen_point               origin(0, 0);
@@ -101,7 +101,7 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 	frame_offset = point - rect.top_left();
 
 	std::string layer_name;
-	int         index;
+	i32         index;
 
 	for (index = 0; index < k_material_count; index++)
 	{
@@ -118,7 +118,7 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 	m_give_icon = new t_bitmap_layer_window(layer, rect.top_left(), this);
 
 	t_cached_ptr<t_bitmap_group> banners = g_banners_55.get();
-	int                          allied_count = 0;
+	i32                          allied_count = 0;
 
 	for (index = 0; index < m_frame->get_map()->get_player_count(); index++)
 	{
@@ -218,7 +218,7 @@ void t_dialog_kingdom_trade::show_material_amount()
 	t_material_array const&      funds = m_player->get_funds();
 	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get();
 
-	for (int i = 0; i < k_material_count; i++)
+	for (i32 i = 0; i < k_material_count; i++)
 		m_material_texts[i]->set_text(format_string("%d", funds[i]));
 	m_maximum = funds[m_material];
 	m_scrollbar->set_limits(0, m_maximum);
@@ -229,13 +229,13 @@ void t_dialog_kingdom_trade::show_material_amount()
 	m_give_icon->set_bitmap(layer, true);
 }
 
-void t_dialog_kingdom_trade::scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_dialog_kingdom_trade::scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	m_amount = position;
 	m_amount_text->set_text(format_string("%d", m_amount));
 }
 
-void t_dialog_kingdom_trade::flag_clicked(t_button* button, int number)
+void t_dialog_kingdom_trade::flag_clicked(t_button* button, i32 number)
 {
 	if (m_selected_flag == number)
 		return;
@@ -259,7 +259,7 @@ void t_dialog_kingdom_trade::give_clicked(t_button* button)
 	show_material_amount();
 }
 
-void t_dialog_kingdom_trade::material_clicked(t_button* button, int material)
+void t_dialog_kingdom_trade::material_clicked(t_button* button, i32 material)
 {
 	if (m_material == material)
 		return;

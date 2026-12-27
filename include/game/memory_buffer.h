@@ -7,6 +7,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 
@@ -14,7 +15,7 @@ class t_memory_buffer : public std::streambuf
 {
 public:
 	t_memory_buffer();
-	t_memory_buffer(int block_size);
+	t_memory_buffer(i32 block_size);
 	t_memory_buffer(t_memory_buffer* other);
 	virtual ~t_memory_buffer();
 
@@ -27,28 +28,28 @@ public:
 	bool         operator==(t_memory_buffer const& other) const;
 	virtual bool read(std::streambuf& stream);
 	void         reset_for_read();
-	void         resize_working_buffer(int size);
-	int          size();
+	void         resize_working_buffer(i32 size);
+	i32          size();
 	virtual bool write(std::streambuf& stream) const;
 
 	virtual std::streampos seekoff(std::streamoff offset, std::ios_base::seekdir direction,
-	                               std::ios_base::openmode mode);
+                                std::ios_base::openmode mode);
 	virtual std::streampos seekpos(std::streampos position, std::ios_base::openmode mode);
 
 protected:
 	typedef std::list<std::string> t_block_list;
 
 	void        flush_buffer();
-	virtual int overflow(int c);
-	void        reset_get_stream_ptrs(int size);
+	virtual i32 overflow(i32 c);
+	void        reset_get_stream_ptrs(i32 size);
 	void        reset_put_stream_ptrs();
-	virtual int sync();
-	virtual int underflow();
+	virtual i32 sync();
+	virtual i32 underflow();
 
 	std::string                  m_put_buffer;
 	std::string                  m_get_buffer;
 	t_block_list                 m_blocks;
-	int                          m_block_size;
+	i32                          m_block_size;
 	t_block_list::const_iterator m_current_block;    // the one in the get buffer
 	bool                         m_is_merged;        // all is in one block, so that seeking works
 };
@@ -57,7 +58,7 @@ class t_memory_buffer_counted : public t_memory_buffer, public t_counted_object
 {
 public:
 	t_memory_buffer_counted();
-	t_memory_buffer_counted(int block_size);
+	t_memory_buffer_counted(i32 block_size);
 	virtual ~t_memory_buffer_counted();
 
 	t_counted_ptr<t_memory_buffer_counted> clone();

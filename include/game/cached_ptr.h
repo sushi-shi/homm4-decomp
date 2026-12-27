@@ -10,6 +10,7 @@
 
 #include <assert.h>
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "data_lock.h"
@@ -23,7 +24,7 @@ class t_abstract_cache_base : public t_counted_object, private t_uncopyable
 protected:
 	friend class t_cached_ptr_base;
 
-	virtual int  get_load_cost();
+	virtual i32  get_load_cost();
 	virtual void add_reference() = 0;
 	virtual void remove_reference() = 0;
 
@@ -206,7 +207,7 @@ public:
 	bool is_valid() const;
 	// The pointer is 0 if the data cannot be made.
 	t_cached_ptr<t_type> get(t_progress_handler* handler = 0) const;
-	int                  get_load_cost() const; // what get() adds to the progress of the handler
+	i32                  get_load_cost() const; // what get() adds to the progress of the handler
 
 	bool operator==(t_abstract_cache const& other) const;
 
@@ -229,7 +230,7 @@ t_abstract_cache<t_type>::~t_abstract_cache()
 }
 
 template <class t_type>
-int t_abstract_cache<t_type>::get_load_cost() const
+i32 t_abstract_cache<t_type>::get_load_cost() const
 {
 	return m_cache->get_load_cost();
 }

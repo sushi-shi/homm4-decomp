@@ -5,6 +5,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "bitmap_group_cache.h"
@@ -69,14 +70,14 @@ protected:
 	void next_hero_click(t_button* button);
 	void next_page_click(t_button* button);
 	void next_spell_click(t_button* button);
-	void scroll_hero_list(int index);
+	void scroll_hero_list(i32 index);
 	void set_hero_list(t_creature_array const& creatures);
 	void spell_click(t_button* button, t_spell spell);
 
 	t_army const*                m_army; // the visiting one, or 0
 	t_cached_ptr<t_bitmap_group> m_background_bitmaps;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
-	int                          m_page;
+	i32                          m_page;
 	t_spell                      m_spell;
 	t_window*                    m_detail_window;
 	t_cached_ptr<t_bitmap_group> m_frame_bitmaps;
@@ -87,7 +88,7 @@ protected:
 	t_button*                    m_last_hero_button;
 	t_button*                    m_last_page_button;
 	t_button*                    m_last_spell_button;
-	int                          m_description_height;
+	i32                          m_description_height;
 	t_button*                    m_next_hero_button;
 	t_button*                    m_next_page_button;
 	t_button*                    m_next_spell_button;
@@ -100,7 +101,7 @@ protected:
 	std::vector<t_spell>         m_spells; // sorted by name
 	t_town const*                m_town;
 	std::vector<t_hero const*>   m_heroes; // who know the spell
-	int                          m_first_hero;
+	i32                          m_first_hero;
 	t_window_list                m_spell_buttons[k_page_count];
 	t_window_list                m_spell_names[k_page_count];
 	t_window_list                m_level_texts[k_page_count];

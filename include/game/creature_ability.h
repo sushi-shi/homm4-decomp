@@ -2,7 +2,9 @@
 #ifndef CREATURE_ABILITY_H
 #define CREATURE_ABILITY_H
 
-enum t_creature_ability : int
+#include "fixed_ints.h"
+
+enum t_creature_ability : i32
 {
 	k_ability_none = -1,
 	k_ability_3_headed_attack,

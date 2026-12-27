@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "combat_object_model.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
@@ -17,10 +18,10 @@
 class t_object_segment : public t_counted_object, public t_image_sequence, public t_combat_object_model_root
 {
 public:
-	t_object_segment(t_combat_object_model_root const& model, int footprint_size, t_map_point_2d const& offset,
-	                 t_image_sequence_base_base const& sequence, t_bitmap_group const& frames);
+	t_object_segment(t_combat_object_model_root const& model, i32 footprint_size, t_map_point_2d const& offset,
+                  t_image_sequence_base_base const& sequence, t_bitmap_group const& frames);
 
-	int get_footprint_size() const
+	i32 get_footprint_size() const
 	{
 		return m_footprint_size;
 	}
@@ -30,7 +31,7 @@ public:
 	}
 
 protected:
-	int            m_footprint_size;
+	i32            m_footprint_size;
 	t_map_point_2d m_segment_offset;
 };
 
@@ -48,7 +49,7 @@ public:
 	{
 		return m_segments;
 	}
-	int get_frame_count() const
+	i32 get_frame_count() const
 	{
 		return m_segments[0]->get_frame_count();
 	}

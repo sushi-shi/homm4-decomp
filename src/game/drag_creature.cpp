@@ -6,8 +6,8 @@
 #include "creature_rings.h"
 #include "portrait_size.h"
 
-t_drag_creature::t_drag_creature(t_creature_stack* stack, t_creature_array_window* source, int slot,
-                                 int transfer_charge, bool use_split_dialog)
+t_drag_creature::t_drag_creature(t_creature_stack* stack, t_creature_array_window* source, i32 slot,
+                                 i32 transfer_charge, bool use_split_dialog)
 	: t_drag_object(t_screen_point(0, 0))
 {
 	m_stack = stack;
@@ -49,7 +49,7 @@ void t_drag_creature::accepted(t_window* window)
 	close();
 }
 
-void t_drag_creature::swap(t_counted_ptr<t_creature_stack>& stack, int transfer_charge)
+void t_drag_creature::swap(t_counted_ptr<t_creature_stack>& stack, i32 transfer_charge)
 {
 	t_counted_ptr<t_creature_stack> old_stack = stack;
 

@@ -3,6 +3,7 @@
 #ifndef WINDOWS_GAME_H
 #define WINDOWS_GAME_H
 
+#include "fixed_ints.h"
 #include "game_application.h"
 #include "handler.h"
 #include "key_code.h"
@@ -16,16 +17,16 @@ class t_windows_game : public t_game_application
 {
 public:
 	// The numbers are those of the resources: the icon, and the accelerators with the menu.
-	t_windows_game(std::string const& name, int icon, int menu);
+	t_windows_game(std::string const& name, i32 icon, i32 menu);
 
 	void                create_window();
 	virtual std::string get_main_window_caption() const = 0;
-	void                load_menu(int id);
+	void                load_menu(i32 id);
 
 protected:
 	std::string m_name; // of the class of the main window
-	int         m_icon;
-	int         m_menu;
+	i32         m_icon;
+	i32         m_menu;
 };
 
 // A handler sees the event before the windows do and sets the bool to keep it from them.
@@ -50,10 +51,10 @@ void get_right_button_handlers(t_mouse_event_handler& down, t_mouse_event_handle
 t_key_pressed_handler  get_key_pressed_handler();
 t_char_pressed_handler get_char_pressed_handler();
 
-void        check_menu_item(int id, bool checked);
+void        check_menu_item(i32 id, bool checked);
 void        close_game();
 void        create_empty_file(std::string const& name);
-void        enable_menu_item(int id, bool enabled);
+void        enable_menu_item(i32 id, bool enabled);
 void        fatal_error(std::string const& message);
 std::string get_current_folder();
 std::string get_product_version();

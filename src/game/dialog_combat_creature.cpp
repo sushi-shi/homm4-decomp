@@ -53,8 +53,8 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
 
-	int x = (area.right - rect.right) / 3;
-	int y = (area.bottom - rect.bottom) / 2;
+	i32 x = (area.right - rect.right) / 3;
+	i32 y = (area.bottom - rect.bottom) / 2;
 
 	rect += t_screen_point(x, y);
 	init(rect);
@@ -176,7 +176,7 @@ void t_dialog_combat_creature::create_stats_icons()
 	position = layer->get_rect().top_left();
 	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, creature_help, "blessed_spells");
-	for (int i = 0; i < k_skill_count; i++)
+	for (i32 i = 0; i < k_skill_count; i++)
 	{
 		rect = t_screen_rect(0, 0, 52, 52);
 		position = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
@@ -192,7 +192,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 {
 	std::string       text;
 	t_creature_stack* stack = creature->get_creature_stack();
-	int               i;
+	i32               i;
 
 	text = capitalize_words(creature->get_name(false));
 
@@ -217,15 +217,15 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 		create_text_window("alignment", text, 0, k_justify_center, "");
 	}
 
-	int base_hit_points = stack->get_hit_points();
-	int hit_points = creature->get_hit_points();
+	i32 base_hit_points = stack->get_hit_points();
+	i32 hit_points = creature->get_hit_points();
 
 	if (creature->is_active(k_spell_celestial_armor))
 		hit_points += creature->get_effect_power(k_spell_celestial_armor);
 	if (creature->is_active(k_spell_life_drain))
 		hit_points += creature->get_effect_power(k_spell_life_drain);
 
-	int percentage = (hit_points - base_hit_points) * 100 / base_hit_points;
+	i32 percentage = (hit_points - base_hit_points) * 100 / base_hit_points;
 
 	text = format_string("%i", hit_points);
 	if (percentage != 0)
@@ -236,13 +236,13 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 
 	float melee_attack = creature->get_offense(false);
 	float ranged_attack = creature->get_offense(true);
-	int   low_damage = creature->get_damage_low();
-	int   high_damage = creature->get_damage_high();
-	int   bonus = 0;
+	i32   low_damage = creature->get_damage_low();
+	i32   high_damage = creature->get_damage_high();
+	i32   bonus = 0;
 
 	if (creature->is_active(k_spell_firebreathing))
 		bonus = creature->get_effect_power(k_spell_firebreathing);
-	text = format_string("%i", static_cast<int>(melee_attack * 10.0f + 0.5f));
+	text = format_string("%i", static_cast<i32>(melee_attack * 10.0f + 0.5f));
 	if (bonus != 0)
 		text += format_string(" (%+i)", bonus);
 	create_text_window("melee_attack_value", text, 0, k_justify_center, "");
@@ -263,7 +263,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 			shots = format_string(" %i ", creature->get_shots());
 			shots += k_text_shots;
 		}
-		text = format_string("%i", static_cast<int>(ranged_attack * 10.0f + 0.5f));
+		text = format_string("%i", static_cast<i32>(ranged_attack * 10.0f + 0.5f));
 		create_text_window("ranged_attack_value", text, 0, k_justify_center, "");
 		create_text_window("shots_value", shots, 0, k_justify_center, "");
 	}
@@ -276,14 +276,14 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 	float melee_defense = creature->get_defense_basic(false) * creature->get_defense_bonus(false);
 	float ranged_defense = creature->get_defense_basic(true) * creature->get_defense_bonus(true);
 
-	text = format_string("%i", static_cast<int>(melee_defense * 10.0f + 0.5f));
+	text = format_string("%i", static_cast<i32>(melee_defense * 10.0f + 0.5f));
 	create_text_window("melee_defense_value", text, 0, k_justify_center, "");
-	text = format_string("%i", static_cast<int>(ranged_defense * 10.0f + 0.5f));
+	text = format_string("%i", static_cast<i32>(ranged_defense * 10.0f + 0.5f));
 	create_text_window("ranged_defense_value", text, 0, k_justify_center, "");
 
 	// One point is three cells of the battlefield, as in the texts of the artifacts. The windows
 	// that sell creatures show the cells: 27 for a Bandit, here 9.
-	int movement = creature->get_combat_movement() / 300;
+	i32 movement = creature->get_combat_movement() / 300;
 
 	bonus = movement - stack->get_combat_movement() / 300;
 	text = format_string("%i", movement);
@@ -291,7 +291,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 		text += format_string(" (%+i)", bonus);
 	create_text_window("movement_value", text, 0, k_justify_center, "");
 
-	int speed = creature->get_speed();
+	i32 speed = creature->get_speed();
 
 	bonus = speed - creature->get_creature_stack()->get_speed();
 	if (bonus != 0)
@@ -300,12 +300,12 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 		text = format_string("%i", speed);
 	create_text_window("speed_value", text, 0, k_justify_center, "");
 
-	int spell_points = creature->get_spell_points();
+	i32 spell_points = creature->get_spell_points();
 
 	text = format_string("%i", spell_points);
 	create_text_window("spell_points_value", text, 0, k_justify_center, "");
 
-	int morale = creature->get_morale();
+	i32 morale = creature->get_morale();
 
 	if (morale == 0)
 		text = "0";
@@ -313,7 +313,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 		text = format_string("%+i", morale);
 	create_text_window("morale_text", text, 0, k_justify_center, "");
 
-	int luck = creature->get_luck();
+	i32 luck = creature->get_luck();
 
 	if (luck == 0)
 		text = "0";
@@ -323,7 +323,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 	if (hero != 0)
 	{
 		std::vector<t_skill> skills = hero->get_skills();
-		int                  count = skills.size();
+		i32                  count = skills.size();
 
 		if (count > k_skill_count)
 			count = k_skill_count;
@@ -357,9 +357,9 @@ void t_dialog_combat_creature::close_click(t_button* button)
 	close();
 }
 
-void t_dialog_combat_creature::show_cursed_spells(t_scrollbar* scrollbar, int row)
+void t_dialog_combat_creature::show_cursed_spells(t_scrollbar* scrollbar, i32 row)
 {
-	int i;
+	i32 i;
 
 	row *= k_spell_icon_count;
 	for (i = 0; i < k_spell_icon_count && i + row < m_cursed_spells.size(); i++)
@@ -371,9 +371,9 @@ void t_dialog_combat_creature::show_cursed_spells(t_scrollbar* scrollbar, int ro
 	}
 }
 
-void t_dialog_combat_creature::show_blessed_spells(t_scrollbar* scrollbar, int row)
+void t_dialog_combat_creature::show_blessed_spells(t_scrollbar* scrollbar, i32 row)
 {
-	int i;
+	i32 i;
 
 	row *= k_spell_icon_count;
 	for (i = 0; i < k_spell_icon_count && i + row < m_blessed_spells.size(); i++)
@@ -390,7 +390,7 @@ void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
 	t_screen_rect rect;
 	std::string   name;
 	t_spell       spell;
-	int           i;
+	i32           i;
 
 	m_cursed_spells.clear();
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
@@ -411,12 +411,12 @@ void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
 	}
 	if (m_cursed_spells.size() > k_spell_icon_count)
 	{
-		t_handler_2<t_scrollbar*, int> handler;
+		t_handler_2<t_scrollbar*, i32> handler;
 		t_scrollbar*                   scrollbar;
 
 		rect = m_bitmaps->find("curse_scrollbar")->get_rect() - m_origin;
 		scrollbar = new t_scrollbar(rect.top_left(), rect.height(), m_background, 0,
-		                            (m_cursed_spells.size() - 1) / k_spell_icon_count, true);
+                              (m_cursed_spells.size() - 1) / k_spell_icon_count, true);
 		handler = bound_handler(*this, &t_dialog_combat_creature::show_cursed_spells);
 		scrollbar->set_handler(handler);
 	}
@@ -442,12 +442,12 @@ void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
 	}
 	if (m_blessed_spells.size() > k_spell_icon_count)
 	{
-		t_handler_2<t_scrollbar*, int> handler;
+		t_handler_2<t_scrollbar*, i32> handler;
 		t_scrollbar*                   scrollbar;
 
 		rect = m_bitmaps->find("blessing_scrollbar")->get_rect() - m_origin;
 		scrollbar = new t_scrollbar(rect.top_left(), rect.height(), m_background, 0,
-		                            (m_blessed_spells.size() - 1) / k_spell_icon_count, true);
+                              (m_blessed_spells.size() - 1) / k_spell_icon_count, true);
 		handler = bound_handler(*this, &t_dialog_combat_creature::show_blessed_spells);
 		scrollbar->set_handler(handler);
 	}
@@ -465,11 +465,11 @@ void t_dialog_combat_creature::create_text(char const* name, std::string const& 
 	window->set_justification(justification);
 }
 
-void t_dialog_combat_creature::create_text_window(char const* name, std::string const& text, int height,
+void t_dialog_combat_creature::create_text_window(char const* name, std::string const& text, i32 height,
                                                   t_justification justification, std::string const& help)
 {
 	t_screen_rect  rect;
-	int            font_height;
+	i32            font_height;
 	t_text_window* window;
 
 	rect = m_bitmaps->find(name)->get_rect();

@@ -2,7 +2,9 @@
 #ifndef MATERIAL_H
 #define MATERIAL_H
 
-enum t_material : int
+#include "fixed_ints.h"
+
+enum t_material : i32
 {
 	k_gold,
 	k_wood,
@@ -15,6 +17,6 @@ enum t_material : int
 };
 
 // What one of each is worth in gold. For gold itself this is 1.
-extern int const k_material_value[k_material_count];
+extern i32 const k_material_value[k_material_count];
 
 #endif

@@ -6,6 +6,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "obelisk_color.h"
 #include "owned_adv_object.h"
@@ -30,7 +31,7 @@ public:
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 
 private:
-	unsigned short m_radius;
+	u16 m_radius;
 };
 
 #endif

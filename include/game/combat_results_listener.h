@@ -3,6 +3,7 @@
 #ifndef COMBAT_RESULTS_LISTENER_H
 #define COMBAT_RESULTS_LISTENER_H
 
+#include "fixed_ints.h"
 #include "army.h"
 #include "artifact.h"
 #include "basic_dialog.h"
@@ -43,7 +44,7 @@ private:
 	t_counted_ptr<t_network_message> m_message;   // with the results
 	t_counted_ptr<t_army>            m_new_army;
 	bool                             m_player_left;
-	u32                              m_player_id; // of the defender, whose computer has the combat
+	u32                    m_player_id; // of the defender, whose computer has the combat
 	t_combat_escape_data const&      m_escape_data;
 	t_combat_result                  m_result;
 	t_counted_ptr<t_basic_dialog>    m_dialog;

@@ -2,6 +2,7 @@
 #ifndef AREA_EFFECT_POINT_H
 #define AREA_EFFECT_POINT_H
 
+#include "fixed_ints.h"
 #include "combat_creature_set.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
@@ -9,7 +10,7 @@
 #include "map_point_3d.h"
 #include "uncopyable.h"
 
-enum t_area_effect_shape : int
+enum t_area_effect_shape : i32
 {
 	k_area_effect_shape_unknown_0,
 	k_area_effect_shape_unknown_1,
@@ -33,15 +34,15 @@ public:
 	void                         add_creature(t_counted_ptr<t_combat_creature> creature);
 	void                         add_point(t_map_point_2d const& point);
 	t_combat_creature_set const& get_affected_list() const;
-	void                         set_range_factor(int factor);
-	int                          get_range_factor() const;
+	void                         set_range_factor(i32 factor);
+	i32                          get_range_factor() const;
 	t_map_point_2d_list const&   get_point_list() const;
 
 private:
 	t_map_point_2d_list   m_point_list;
 	t_combat_creature_set m_affected_list;
-	int                   m_unknown_24; // Never read: always 0
-	int                   m_range_factor;
+	i32                   m_unknown_24; // Never read: always 0
+	i32                   m_range_factor;
 };
 
 inline void t_area_effect_point::add_creature(t_counted_ptr<t_combat_creature> creature)
@@ -59,12 +60,12 @@ inline t_combat_creature_set const& t_area_effect_point::get_affected_list() con
 	return m_affected_list;
 }
 
-inline void t_area_effect_point::set_range_factor(int factor)
+inline void t_area_effect_point::set_range_factor(i32 factor)
 {
 	m_range_factor = factor;
 }
 
-inline int t_area_effect_point::get_range_factor() const
+inline i32 t_area_effect_point::get_range_factor() const
 {
 	return m_range_factor;
 }

@@ -3,6 +3,7 @@
 #ifndef COMBAT_MODEL_WINDOW_H
 #define COMBAT_MODEL_WINDOW_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -32,7 +33,7 @@ public:
 
 protected:
 	void initialize();
-	void set(t_cached_ptr<t_combat_actor_model> model, int count);
+	void set(t_cached_ptr<t_combat_actor_model> model, i32 count);
 
 	std::vector<t_counted_ptr<t_combat_actor_display> > m_actors;
 	t_cached_ptr<t_bitmap_group>                        m_backdrop;

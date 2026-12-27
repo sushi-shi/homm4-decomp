@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "isometric_map.h"
 #include "map_rect_2d.h"
 
@@ -12,7 +13,7 @@ class t_combat_creature;
 
 // The kinds of terrain under a creature follow each other, first the bare ones,
 // then those with brush.
-enum t_terrain_bit : int
+enum t_terrain_bit : i32
 {
 	k_terrain_bit_water          = 0x1,
 	k_terrain_bit_grass          = 0x2,
@@ -38,7 +39,7 @@ enum t_terrain_bit : int
 class t_combat_terrain_map : public t_isometric_map<u32>
 {
 public:
-	t_combat_terrain_map(int footprint_size, t_battlefield& battlefield);
+	t_combat_terrain_map(i32 footprint_size, t_battlefield& battlefield);
 
 	void refresh(t_combat_creature const* creature); // where the creature stands
 	void refresh(t_map_rect_2d const& rect, t_combat_creature const* creature);
@@ -46,19 +47,19 @@ public:
 protected:
 	void set_points(t_map_rect_2d const& rect, t_combat_creature const* creature);
 
-	int            m_footprint_size;
+	i32            m_footprint_size;
 	t_battlefield& m_battlefield;
 };
 
 struct t_terrain_bit_cost
 {
-	t_terrain_bit_cost(u32 new_bits = 0, int new_cost = 100)
+	t_terrain_bit_cost(u32 new_bits = 0, i32 new_cost = 100)
 		: bits(new_bits), cost(new_cost)
 	{
 	}
 
-	u32           bits;
-	int           cost; // of a step, 100 on good ground
+	u32 bits;
+	i32           cost; // of a step, 100 on good ground
 };
 
 inline bool operator<(t_terrain_bit_cost const& left, t_terrain_bit_cost const& right)

@@ -32,7 +32,7 @@
 
 float const k_ai_creature_value_modifier = 1.0f;
 
-int const k_ai_mine_value_multiplier = 3;
+i32 const k_ai_mine_value_multiplier = 3;
 
 static float const k_value_of_experience = 0.001f;
 
@@ -70,9 +70,9 @@ static float const k_pathfinding_values[k_skill_mastery_count] = { 0.125f, 0.15f
 
 static float const k_seamanship_values[k_skill_mastery_count] = { 0.125f, 0.15f, 0.2f, 0.2f, 0.2f };
 
-static int const   k_stealth_values[k_skill_mastery_count] = { 155, 155, 129, 181, 621 };
+static i32 const   k_stealth_values[k_skill_mastery_count] = { 155, 155, 129, 181, 621 };
 
-static int const   k_estates_values[k_skill_mastery_count] = { 700, 1050, 1400, 1750, 2100 };
+static i32 const   k_estates_values[k_skill_mastery_count] = { 700, 1050, 1400, 1750, 2100 };
 
 static float const k_charm_maximums[k_skill_mastery_count] = { 60, 120, 180, 240, 300 };
 
@@ -87,7 +87,7 @@ bool ai_is_hero_ranged(t_hero const* hero)
 	return hero->ai_get_total_offense(k_offense_ranged) > hero->ai_get_total_offense(k_offense_melee);
 }
 
-bool player_can_afford(t_creature_array const* army, int gold)
+bool player_can_afford(t_creature_array const* army, i32 gold)
 {
 	t_player const* player = army->get_owner();
 	assert(player != 0);
@@ -102,7 +102,7 @@ bool ai_wants_primary_skill(t_hero const* hero, t_skill_type skill, t_creature_a
 	return true;
 }
 
-int get_player_number(t_creature_array const& army)
+i32 get_player_number(t_creature_array const& army)
 {
 	return army.get_map()->get_player_number(army.get_owner()->get_color());
 }
@@ -125,23 +125,23 @@ float ai_get_spell_power_bonus(t_spell spell, t_hero const* hero)
 	{
 	case k_town_life:
 		return (hero->get_skill(k_skill_spirit) + hero->get_skill(k_skill_healing) + 2
-		        + get_artifact_spell_power_modifier(*hero, spell))
+          + get_artifact_spell_power_modifier(*hero, spell))
 		     / 10.0f;
 	case k_town_order:
 		return (hero->get_skill(k_skill_mind) + hero->get_skill(k_skill_enchantment) + 2
-		        + get_artifact_spell_power_modifier(*hero, spell))
+          + get_artifact_spell_power_modifier(*hero, spell))
 		     / 10.0f;
 	case k_town_death:
 		return (hero->get_skill(k_skill_demonology) + hero->get_skill(k_skill_black) + 2
-		        + get_artifact_spell_power_modifier(*hero, spell))
+          + get_artifact_spell_power_modifier(*hero, spell))
 		     / 10.0f;
 	case k_town_chaos:
 		return (hero->get_skill(k_skill_pyromancy) + hero->get_skill(k_skill_conjuration)
-		        + (hero->get_skill(k_skill_sorcery) + 1) * 2 + 2 + get_artifact_spell_power_modifier(*hero, spell))
+          + (hero->get_skill(k_skill_sorcery) + 1) * 2 + 2 + get_artifact_spell_power_modifier(*hero, spell))
 		     / 10.0f;
 	case k_town_nature:
 		return (hero->get_skill(k_skill_meditation) + hero->get_skill(k_skill_herbalism) + 2
-		        + get_artifact_spell_power_modifier(*hero, spell))
+          + get_artifact_spell_power_modifier(*hero, spell))
 		     / 10.0f;
 	default:
 		assert(false);
@@ -163,17 +163,17 @@ float ai_get_spell_damage(t_spell spell, t_hero const* hero)
 	return get_basic_spell_power(spell, hero->get_level(), (bonus + 1.0f) * 100.0f);
 }
 
-float ai_bonus_for_speed(int speed)
+float ai_bonus_for_speed(i32 speed)
 {
 	return (speed * 0.01f);
 }
 
-float ai_bonus_for_move_speed(int speed)
+float ai_bonus_for_move_speed(i32 speed)
 {
 	return speed * 0.01f;
 }
 
-float ai_bonus_for_luck(int luck)
+float ai_bonus_for_luck(i32 luck)
 {
 	if (luck == 0)
 		return 0;
@@ -184,7 +184,7 @@ float ai_bonus_for_luck(int luck)
 	return k_value_of_luck * (luck / 10.0f);
 }
 
-float ai_bonus_for_morale(int morale)
+float ai_bonus_for_morale(i32 morale)
 {
 	if (morale == 0)
 		return 0;
@@ -195,77 +195,77 @@ float ai_bonus_for_morale(int morale)
 	return k_value_of_morale * (morale / 10.0f);
 }
 
-float ai_bonus_for_luck_change(int old_luck, int new_luck)
+float ai_bonus_for_luck_change(i32 old_luck, i32 new_luck)
 {
 	if (old_luck == new_luck)
 		return 0;
 	return ai_bonus_for_luck(new_luck) - ai_bonus_for_luck(old_luck);
 }
 
-float ai_bonus_for_morale_change(int old_morale, int new_morale)
+float ai_bonus_for_morale_change(i32 old_morale, i32 new_morale)
 {
 	if (old_morale == new_morale)
 		return 0;
 	return ai_bonus_for_morale(new_morale) - ai_bonus_for_morale(old_morale);
 }
 
-float ai_value_of_luck_change(t_creature_array const& army, t_qualified_adv_object_type const& source, int change)
+float ai_value_of_luck_change(t_creature_array const& army, t_qualified_adv_object_type const& source, i32 change)
 {
 	float result = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const& stack = army[i];
 
 		if (stack.get_number() == 0 || stack.has_temporary_bonus(source))
 			continue;
 
-		int luck = stack.get_luck();
+		i32 luck = stack.get_luck();
 
 		result += stack.ai_value() * ai_bonus_for_luck_change(luck, luck + change);
 	}
 	return result;
 }
 
-float ai_value_of_morale_change(t_creature_array const& army, t_qualified_adv_object_type const& source, int change)
+float ai_value_of_morale_change(t_creature_array const& army, t_qualified_adv_object_type const& source, i32 change)
 {
 	float result = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const& stack = army[i];
 
 		if (stack.get_number() == 0 || stack.has_temporary_bonus(source))
 			continue;
 
-		int morale = stack.get_morale();
+		i32 morale = stack.get_morale();
 
 		result += stack.ai_value() * ai_bonus_for_morale_change(morale, morale + change);
 	}
 	return result;
 }
 
-float ai_value_of_xp(t_creature_array const* army, int experience)
+float ai_value_of_xp(t_creature_array const* army, i32 experience)
 {
 	if (army->get_living_hero_count() == 0)
 		return 0;
 	return experience * k_value_of_experience;
 }
 
-float ai_value_of_xp_for_army(t_creature_array const* army, int experience)
+float ai_value_of_xp_for_army(t_creature_array const* army, i32 experience)
 {
 	return ai_value_of_xp(army, experience);
 }
 
 // Never called, as the two for an army below.
-float ai_value_of_additional_move_speed(t_creature_stack const* stack, int speed)
+float ai_value_of_additional_move_speed(t_creature_stack const* stack, i32 speed)
 {
 	float bonus = ai_bonus_for_move_speed(speed);
 
 	return bonus * stack->ai_value();
 }
 
-float ai_value_of_additional_speed(t_creature_stack const* stack, int speed)
+float ai_value_of_additional_speed(t_creature_stack const* stack, i32 speed)
 {
 	float bonus = ai_bonus_for_speed(speed);
 
@@ -273,20 +273,20 @@ float ai_value_of_additional_speed(t_creature_stack const* stack, int speed)
 }
 
 // Never called.
-float ai_value_of_additional_speed(t_creature_array const* army, int speed)
+float ai_value_of_additional_speed(t_creature_array const* army, i32 speed)
 {
 	return ai_bonus_for_speed(speed) * army->ai_value();
 }
 
 // Never called.
-float ai_value_of_additional_move_speed(t_creature_array const* army, int speed)
+float ai_value_of_additional_move_speed(t_creature_array const* army, i32 speed)
 {
 	return ai_bonus_for_move_speed(speed) * army->ai_value();
 }
 
-float ai_value_of_additional_spell_points(t_hero const* hero, int spell_points)
+float ai_value_of_additional_spell_points(t_hero const* hero, i32 spell_points)
 {
-	int maximum = hero->get_maximum_spell_points();
+	i32 maximum = hero->get_maximum_spell_points();
 
 	if (maximum == 0 || hero->is_dead())
 		return 0;
@@ -305,7 +305,7 @@ float ai_value_of_additional_hit_points(float additional_defense, float defense,
 	return sqrt(additional_defense / defense) * value;
 }
 
-float ai_value_of_additional_hit_points(t_creature_stack const* stack, int hit_points)
+float ai_value_of_additional_hit_points(t_creature_stack const* stack, i32 hit_points)
 {
 	float defense = stack->ai_get_total_defense();
 	float additional_defense = hit_points * stack->ai_get_average_defense();
@@ -313,7 +313,7 @@ float ai_value_of_additional_hit_points(t_creature_stack const* stack, int hit_p
 	return sqrt(additional_defense / defense) * sqrt(stack->ai_get_total_offense() * defense);
 }
 
-float ai_value_of_additional_damage(t_hero const* hero, int damage, t_offense_type type)
+float ai_value_of_additional_damage(t_hero const* hero, i32 damage, t_offense_type type)
 {
 	float offense = hero->ai_get_total_offense(type);
 	float additional_offense = damage * 2;
@@ -323,7 +323,7 @@ float ai_value_of_additional_damage(t_hero const* hero, int damage, t_offense_ty
 	return sqrt(additional_offense / offense) * sqrt(hero->ai_get_total_defense() * offense);
 }
 
-float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, int low, int high)
+float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, i32 low, i32 high)
 {
 	float offense = stack->ai_get_total_offense(ranged);
 	float additional_offense = (low + high) * stack->get_offense(ranged);
@@ -332,7 +332,7 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, 
 }
 
 // Never called.
-float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, int damage)
+float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, i32 damage)
 {
 	float offense = stack->ai_get_total_offense(ranged);
 	float additional_offense = damage * 2 * stack->get_offense(ranged);
@@ -340,17 +340,17 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, 
 	return sqrt(additional_offense / offense) * sqrt(stack->ai_get_total_defense() * offense);
 }
 
-float ai_value_of_additional_damage(t_creature_stack const* stack, int damage)
+float ai_value_of_additional_damage(t_creature_stack const* stack, i32 damage)
 {
 	float offense = maximum(stack->ai_get_total_offense(true), stack->ai_get_total_offense(false));
 
 	return sqrt(damage * 2 / offense) * sqrt(stack->ai_get_total_defense() * offense);
 }
 
-float ai_value_of_additional_damage(t_creature_stack const* stack, int low, int high)
+float ai_value_of_additional_damage(t_creature_stack const* stack, i32 low, i32 high)
 {
-	int melee = stack->ai_get_total_offense(false);
-	int ranged = stack->ai_get_total_offense(true);
+	i32 melee = stack->ai_get_total_offense(false);
+	i32 ranged = stack->ai_get_total_offense(true);
 
 	if (ranged > melee)
 		return sqrt((low + high) * stack->get_offense(true) / ranged)
@@ -387,7 +387,7 @@ float ai_bonus_for_generalship_skills(t_creature_array const* army, bool includi
 	t_skill_mastery leader_tactics = k_mastery_none;
 	t_skill_mastery best_tactics = k_mastery_none;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
@@ -439,9 +439,9 @@ float ai_value_of_related_skills(t_skill skill, t_hero const* hero, t_creature_a
 
 	float                       result = 0;
 	std::vector<t_skill> const& requirements = get_requirements(skill);
-	int                         count = requirements.size();
+	i32                         count = requirements.size();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		t_skill const& requirement = requirements[i];
 
@@ -459,7 +459,7 @@ float ai_value_of_tactics_increase(t_hero const* hero, t_skill_mastery mastery, 
 	float speed_value = army->ai_value() * 0.01f * change;
 	// Retail bug: only the defense is divided.
 	float bonus = (hero->get_skill(k_skill_offense) + (hero->get_skill(k_skill_defense) + 2) / 20
-	               + ai_bonus_for_morale(hero->get_skill(k_skill_leadership) + 1))
+                + ai_bonus_for_morale(hero->get_skill(k_skill_leadership) + 1))
 	            * change;
 
 	return army->ai_value_creatures(true) * bonus + speed_value;
@@ -508,7 +508,7 @@ float ai_value_of_nobility_increase(t_hero const* hero, t_skill_mastery mastery,
 		if (town->has(building))
 		{
 			t_creature_type creature = get_traits(town->get_type(), building).creature;
-			int             growth = get_traits(creature).growth; // Never read
+			i32             growth = get_traits(creature).growth; // Never read
 
 			experience += get_traits(creature).experience;
 		}
@@ -595,7 +595,7 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 		return 0;
 
 	t_adventure_ai const& ai = army->get_map()->get_ai(); // Never read
-	int                   mastery = hero->get_skill(t_skill_type(k_skill_life + alignment)) + 1;
+	i32                   mastery = hero->get_skill(t_skill_type(k_skill_life + alignment)) + 1;
 	float                 bonus = ai_get_spell_power_bonus(k_generic_spells[alignment], hero);
 	float                 power = mastery * 10 + 30 + (mastery + 3) * hero->get_level();
 	float                 defense = hero->ai_get_total_defense(); // Never read
@@ -744,7 +744,7 @@ float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_a
 	return result;
 }
 
-float ai_value_of_skill_increase_minus_cost(t_hero const* hero, t_skill skill, int cost, t_creature_array const* army,
+float ai_value_of_skill_increase_minus_cost(t_hero const* hero, t_skill skill, i32 cost, t_creature_array const* army,
                                             bool including_related)
 {
 	float value = ai_value_of_skill_increase(hero, skill, army, including_related);
@@ -759,7 +759,7 @@ float ai_average_skill_value(float cost, t_skill_type first, t_skill_type last, 
 {
 	float result = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
@@ -767,7 +767,7 @@ float ai_average_skill_value(float cost, t_skill_type first, t_skill_type last, 
 			continue;
 
 		float sum = 0;
-		int   count = 0;
+		i32   count = 0;
 
 		for (t_skill_type type = first; type <= last; enum_incr(type, 1))
 		{
@@ -796,7 +796,7 @@ float ai_average_of_upgradable_skill_value(float cost, t_skill_type first, t_ski
 {
 	float result = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
@@ -804,7 +804,7 @@ float ai_average_of_upgradable_skill_value(float cost, t_skill_type first, t_ski
 			continue;
 
 		float sum = 0;
-		int   count = 0;
+		i32   count = 0;
 
 		for (t_skill_type type = first; type <= last; enum_incr(type, 1))
 		{
@@ -835,7 +835,7 @@ float ai_average_of_upgradable_skill_value(t_hero const* hero, float cost, t_ski
 	assert(hero != 0);
 
 	float sum = 0;
-	int   count = 0;
+	i32   count = 0;
 
 	for (t_skill_type type = first; type <= last; enum_incr(type, 1))
 	{
@@ -862,7 +862,7 @@ float ai_summed_skill_value(float cost, t_skill_type first, t_skill_type last, t
 {
 	float result = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
@@ -904,15 +904,15 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 
 	float result = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
 		if (hero == 0 || hero->get_primary_skill_count() >= k_primary_skill_limit
-		    || (object != 0 && hero->has_visited(*object)))
+      || (object != 0 && hero->has_visited(*object)))
 			continue;
 
-		int   count = 0;
+		i32   count = 0;
 		float sum = 0;
 
 		for (t_skill_type type = first; type <= last; enum_incr(type, 1))
@@ -934,10 +934,10 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 }
 
 // The later in the game, the more of the enemies are strong monsters: from a tenth to six tenths.
-float ai_get_slayer_value_multiplier(int day)
+float ai_get_slayer_value_multiplier(i32 day)
 {
 	float result = 0.1f;
-	int   week = day / k_days_in_week;
+	i32   week = day / k_days_in_week;
 
 	if (week > 2)
 	{
@@ -953,7 +953,7 @@ float ai_value_of_evil_hour(t_hero const* hero, t_creature_array const* army, fl
 	float loss = 0;
 	float modifier = ai_bonus_for_generalship_skills(army, false);
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const& stack = (*army)[i];
 
@@ -976,7 +976,7 @@ float ai_value_of_prayer_spell(t_hero const* hero, t_creature_array const* army)
 
 	float factor = 0.25f;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const& stack = (*army)[i];
 		t_town_type             alignment = stack.get_alignment(); // Never read
@@ -996,7 +996,7 @@ float ai_value_of_drain_life_spell(t_hero const* hero, t_creature_array const* a
 	float modifier = ai_bonus_for_generalship_skills(army, false);
 	float damage = ai_get_spell_damage(k_spell_life_drain, hero);
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const& stack = (*army)[i];
 		t_town_type             alignment = stack.get_alignment();
@@ -1018,7 +1018,7 @@ float ai_value_of_drain_life_spell(t_hero const* hero, t_creature_array const* a
 
 	float result = ai_value_of_additional_hit_points(hero, damage * 2);
 	float enemy_value = army_value * 0.2f;
-	int   hit_points = ai_extract_hit_points(enemy_value);
+	i32   hit_points = ai_extract_hit_points(enemy_value);
 
 	// Retail bug: a spell that does more damage than the enemy has hit points gets nothing for the
 	// enemy.
@@ -1044,7 +1044,7 @@ float ai_value_of_vampiric_touch(t_hero const* hero, t_creature_array const* arm
 	return ai_value_of_additional_damage(stack, damage);
 }
 
-float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army, t_town_type alignment, int level)
+float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army, t_town_type alignment, i32 level)
 {
 	t_skill_mastery mastery = hero->get_skill(t_skill_type(k_skill_life + alignment));
 
@@ -1058,7 +1058,7 @@ float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army
 	return maximum<float>(army->ai_value() * k_minimum_magic_value, value);
 }
 
-float ai_value_of_generic_damage_spell_amount(t_hero const* hero, int amount)
+float ai_value_of_generic_damage_spell_amount(t_hero const* hero, i32 amount)
 {
 	float value = sqrt(float(amount * 2 * hero->ai_get_total_defense()));
 
@@ -1067,16 +1067,16 @@ float ai_value_of_generic_damage_spell_amount(t_hero const* hero, int amount)
 
 float ai_value_of_generic_damage_spell(t_hero const* hero, t_spell spell, float factor)
 {
-	int amount = ai_get_spell_damage(spell, hero) * factor;
+	i32 amount = ai_get_spell_damage(spell, hero) * factor;
 
 	return ai_value_of_generic_damage_spell_amount(hero, amount);
 }
 
 float ai_value_of_augmented_attack_spell(t_hero const* hero, t_creature_array const* army)
 {
-	int   i;
+	i32   i;
 	float best = 0;
-	int   damage = ai_get_spell_damage(k_spell_firebreathing, hero);
+	i32   damage = ai_get_spell_damage(k_spell_firebreathing, hero);
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -1091,13 +1091,13 @@ float ai_value_of_augmented_attack_spell(t_hero const* hero, t_creature_array co
 
 float ai_value_of_generic_healing_spell(t_hero const* hero, t_spell spell, t_creature_array const* army)
 {
-	int                     most_hit_points = 0;
+	i32                     most_hit_points = 0;
 	t_creature_stack const* best = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const& stack = (*army)[i];
-		int                     hit_points = stack.get_hit_points();
+		i32                     hit_points = stack.get_hit_points();
 
 		if (hit_points > most_hit_points)
 		{
@@ -1106,8 +1106,8 @@ float ai_value_of_generic_healing_spell(t_hero const* hero, t_spell spell, t_cre
 		}
 	}
 
-	int amount = ai_get_spell_damage(spell, hero);
-	int hit_points = best->get_hit_points(); // Never read
+	i32 amount = ai_get_spell_damage(spell, hero);
+	i32 hit_points = best->get_hit_points(); // Never read
 
 	if (amount > most_hit_points)
 		amount = most_hit_points;
@@ -1122,13 +1122,13 @@ float ai_value_of_generic_healing_spell(t_hero const* hero, t_spell spell, t_cre
 float ai_value_of_generic_mass_healing_spell(t_hero const* hero, t_spell spell, t_creature_array const* army)
 {
 	float result = 0;
-	int   amount = ai_get_spell_damage(spell, hero);
+	i32   amount = ai_get_spell_damage(spell, hero);
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const& stack = (*army)[i];
-		int                     hit_points = stack.get_hit_points();
-		int                     healing; // Unused
+		i32                     hit_points = stack.get_hit_points();
+		i32                     healing; // Unused
 
 		if (amount < hit_points)
 			healing = amount;
@@ -1214,7 +1214,7 @@ float ai_value_of_curse_spell(t_hero const* hero, t_spell spell, t_creature_arra
 		return half_value * 0.09f;
 	case k_spell_despair:
 	{
-		int morale = 2;
+		i32 morale = 2;
 
 		return half_value * (k_value_of_morale * (morale / 10.0f)) * 1.15f;
 	}
@@ -1380,14 +1380,14 @@ float ai_value_of_spell(t_hero const* hero, t_spell spell, t_creature_array cons
 
 // Never called: the spell of the hero that does the most damage, and how much that is. The computer
 // player keeps the list of such spells for it.
-t_spell ai_get_best_spell(t_hero const* hero, t_creature_array const* army, int& value)
+t_spell ai_get_best_spell(t_hero const* hero, t_creature_array const* army, i32& value)
 {
 	float                       best_damage = 0;
 	t_spell                     best_spell = k_spell_none;
 	std::vector<t_spell> const& spells = army->get_map()->get_ai().get_damage_spells();
-	int                         count = spells.size();
+	i32                         count = spells.size();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		t_spell spell = spells[i];
 
@@ -1585,8 +1585,8 @@ bool t_artifact_value_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base
 	if (hero == 0)
 		return false;
 
-	int  bonuses = hero->get_level() / effect.get_levels_per_bonus();
-	int  damage = effect.get_amount() + effect.get_additional_bonus() * bonuses;
+	i32  bonuses = hero->get_level() / effect.get_levels_per_bonus();
+	i32  damage = effect.get_amount() + effect.get_additional_bonus() * bonuses;
 	bool ranged = false;
 
 	ranged = effect.affects_ranged();
@@ -1602,9 +1602,9 @@ bool t_artifact_value_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base
 // these artifacts were cut.
 bool t_artifact_value_visitor::visit_growth(t_artifact_prop::t_creature_growth& effect)
 {
-	for (int level = 0; level < t_artifact_prop::t_creature_growth::k_level_count; level++)
+	for (i32 level = 0; level < t_artifact_prop::t_creature_growth::k_level_count; level++)
 	{
-		int bonus = effect.get_bonus(level);
+		i32 bonus = effect.get_bonus(level);
 
 		if (bonus != 0)
 			m_value += m_player->get_weekly_creature_growth(level) * (bonus / 100);
@@ -1768,7 +1768,7 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	{
 		std::set<t_spell> const           spells = effect.get_spells();
 		std::set<t_spell>::const_iterator spell;
-		int                               levels = 0;
+		i32                               levels = 0;
 
 		spell = spells.begin();
 		while (spell != spells.end())
@@ -1781,7 +1781,7 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 			levels += get_spell_level(current);
 		}
 
-		int   total = m_army->get_map()->get_ai().get_spell_immunity_levels();
+		i32   total = m_army->get_map()->get_ai().get_spell_immunity_levels();
 		float value;
 
 		if (effect.get_target() == k_artifact_target_owner)
@@ -1875,7 +1875,7 @@ float ai_value_of_artifact(t_artifact_value_query& query)
 	}
 	case k_artifact_slot_miscellaneous:
 	{
-		int  i;
+		i32  i;
 		bool has_place = false;
 
 		for (i = 0; i < 4; i++)
@@ -1938,9 +1938,9 @@ float ai_value_of_artifact(t_artifact_value_query& query)
 	}
 	case k_artifact_slot_potion:
 	{
-		int count = hero->get_backpack_count();
+		i32 count = hero->get_backpack_count();
 
-		for (int i = 0; i < count; i++)
+		for (i32 i = 0; i < count; i++)
 		{
 			if (hero->get_backpack_slot(i).get_icon() == query.artifact.get_icon())
 			{
@@ -1965,7 +1965,7 @@ float ai_value_of_artifact_simple(t_creature_array const& army, t_artifact_type 
 {
 	float best = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = army[i].get_const_hero();
 
@@ -1989,8 +1989,8 @@ float ai_value_of_artifact_simple(t_creature_array const& army, t_artifact_type 
 float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifact)
 {
 	float                   result = 0;
-	int                     count = 0;
-	int                     loop_count = 0; // Unused
+	i32                     count = 0;
+	i32                     loop_count = 0; // Unused
 	std::vector<t_artifact> artifacts;
 
 	artifacts.push_back(artifact);
@@ -2006,7 +2006,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		t_creature_stack*      best_stack = 0;
 		t_artifact_value_query best_query;
 
-		int i;
+		i32 i;
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_creature_stack& stack = army[i];
@@ -2026,7 +2026,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		}
 		result += best_query.get_value();
 
-		int num_slots = best_query.slots.size();
+		i32 num_slots = best_query.slots.size();
 
 		for (i = 0; i < num_slots; i++)
 		{
@@ -2039,7 +2039,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 
 		// It is always the first artifact that goes into the backpack.
 		if (hero != 0 && next_artifact.get_slot() != k_artifact_slot_none
-		    && next_artifact.get_slot() != k_artifact_slot_potion && !best_query.is_rejected)
+      && next_artifact.get_slot() != k_artifact_slot_potion && !best_query.is_rejected)
 		{
 			if (!hero->equip(next_artifact))
 				best_stack->add_to_backpack(artifact, 32000);
@@ -2056,7 +2056,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		{
 			float best_value = 0;
 
-			for (int i = 0; i < t_creature_array::k_size; i++)
+			for (i32 i = 0; i < t_creature_array::k_size; i++)
 			{
 				float value = army[i].ai_value();
 

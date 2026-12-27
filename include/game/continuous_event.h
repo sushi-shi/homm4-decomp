@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "script_event.h"
 
 class t_continuous_event : public t_script_event
@@ -12,7 +13,7 @@ public:
 	virtual ~t_continuous_event() = 0;
 
 protected:
-	bool read_from_map(std::streambuf& stream, int map_format_version);
+	bool read_from_map(std::streambuf& stream, i32 map_format_version);
 
 private:
 	std::string m_name;

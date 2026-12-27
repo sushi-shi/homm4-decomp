@@ -4,6 +4,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 
 class t_abstract_script_action;
@@ -21,8 +22,8 @@ public:
 	void                            set_script(t_counted_ptr<t_abstract_script_action> script);
 
 protected:
-	bool read(std::streambuf& stream, int version);
-	bool read_from_map(std::streambuf& stream, int map_format_version);
+	bool read(std::streambuf& stream, i32 version);
+	bool read_from_map(std::streambuf& stream, i32 map_format_version);
 	bool write(std::streambuf& stream) const;
 
 private:

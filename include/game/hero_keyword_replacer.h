@@ -2,6 +2,7 @@
 #ifndef HERO_KEYWORD_REPLACER_H
 #define HERO_KEYWORD_REPLACER_H
 
+#include "fixed_ints.h"
 #include "keyword_replacer.h"
 #include "spell.h"
 
@@ -35,16 +36,16 @@ public:
 	void add_heroes(std::vector<t_hero*> const& heroes);
 	void add_skill(t_skill const& skill);
 	void add_spell(t_abstract_creature const* caster, t_spell spell, t_abstract_grail_data_source const& grail_data,
-	               t_artifact const* artifact);
+                t_artifact const* artifact);
 	void add_spell(t_abstract_creature const* caster, t_spell spell, t_artifact const* artifact);
 
-	virtual void add_material(int amount, t_material material);
+	virtual void add_material(i32 amount, t_material material);
 
 private:
-	int m_hero_count; // in the lists of the names so far
-	int m_artifact_count;
-	int m_skill_count;
-	int m_spell_count;
+	i32 m_hero_count; // in the lists of the names so far
+	i32 m_artifact_count;
+	i32 m_skill_count;
+	i32 m_spell_count;
 };
 
 #endif

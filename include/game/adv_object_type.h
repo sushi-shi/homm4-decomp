@@ -4,7 +4,9 @@
 
 #include <streambuf>
 
-enum t_adv_object_type : int
+#include "fixed_ints.h"
+
+enum t_adv_object_type : i32
 {
 	k_adv_object_abandoned_mine,
 	k_adv_object_abbey,
@@ -118,17 +120,17 @@ class t_qualified_adv_object_type
 {
 public:
 	t_qualified_adv_object_type(); // k_adv_object_nothing
-	t_qualified_adv_object_type(t_adv_object_type type, int major_subtype = 0, int minor_subtype = 0);
+	t_qualified_adv_object_type(t_adv_object_type type, i32 major_subtype = 0, i32 minor_subtype = 0);
 
 	t_adv_object_type get() const
 	{
 		return m_type;
 	}
-	int major_subtype() const
+	i32 major_subtype() const
 	{
 		return m_major_subtype;
 	}
-	int minor_subtype() const
+	i32 minor_subtype() const
 	{
 		return m_minor_subtype;
 	}
@@ -139,8 +141,8 @@ public:
 
 private:
 	t_adv_object_type m_type;
-	int               m_major_subtype;
-	int               m_minor_subtype;
+	i32               m_major_subtype;
+	i32               m_minor_subtype;
 };
 
 inline bool operator==(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right)

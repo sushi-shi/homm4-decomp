@@ -2,6 +2,7 @@
 #ifndef THREAD_H
 #define THREAD_H
 
+#include "fixed_ints.h"
 #include "owned_ptr.h"
 
 class t_thread
@@ -12,7 +13,7 @@ public:
 
 	virtual u32 run() = 0;
 
-	u32           get_exit_code() const;
+	u32 get_exit_code() const;
 	bool          is_running() const;
 	void          start();
 	void          stop(bool wait);

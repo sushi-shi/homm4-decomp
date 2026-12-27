@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "format_string.h"
 
 class t_profile_marker
@@ -35,8 +36,8 @@ public:
 private:
 	std::string m_file_line;
 	std::string m_label;
-	i32         m_hits;
-	i32         m_time_total; // in milliseconds
+	i32        m_hits;
+	i32        m_time_total; // in milliseconds
 };
 
 class t_profile_timer
@@ -50,7 +51,7 @@ public:
 
 private:
 	t_profile_marker& m_marker;
-	u32               m_start_time;
+	u32     m_start_time;
 	bool              m_is_running;
 };
 

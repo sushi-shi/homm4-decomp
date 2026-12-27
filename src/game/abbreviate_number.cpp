@@ -8,9 +8,9 @@
 
 static char const* const k_suffixes[] = { "", "k", "M", "G" };
 
-int const k_suffix_count = ELEMENTS_OF(k_suffixes);
+i32 const k_suffix_count = ELEMENTS_OF(k_suffixes);
 
-static std::string insert_commas(int number)
+static std::string insert_commas(i32 number)
 {
 	std::string result;
 
@@ -26,11 +26,11 @@ static std::string insert_commas(int number)
 
 // Shortens the number until its text has at most max_length characters: 1234567 is tried as
 // 1,234,567, 1,234.5k, 1,234k and 1.2M, and 1M is the end. What is cut off is not rounded.
-std::string abbreviate_number(int number, int max_length)
+std::string abbreviate_number(i32 number, i32 max_length)
 {
 	std::string sign;
 	std::string result;
-	int         i;
+	i32         i;
 
 	if (number < 0)
 	{
@@ -52,11 +52,11 @@ std::string abbreviate_number(int number, int max_length)
 }
 
 // Shortens the number until its text is at most max_width pixels wide.
-std::string abbreviate_number(int number, t_font const& font, int max_width)
+std::string abbreviate_number(i32 number, t_font const& font, i32 max_width)
 {
 	std::string sign;
 	std::string result;
-	int         i;
+	i32         i;
 
 	if (number < 0)
 	{

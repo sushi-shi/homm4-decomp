@@ -7,7 +7,7 @@
 
 #include <assert.h>
 
-int const k_steps = 15;
+i32 const k_steps = 15;
 
 t_translation_animation::t_translation_animation(t_combat_creature& creature, t_map_point_3d const& end)
 	: t_counted_idle_processor(100), t_counted_animation(creature.get_battlefield()), m_creature(creature)

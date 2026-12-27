@@ -22,7 +22,7 @@ static t_abstract_combat_object* get_attackable_obstacle(t_combat_creature const
 {
 	t_battlefield&            battlefield = creature.get_battlefield();
 	t_combat_footprint const& footprint = creature.get_footprint();
-	int                       size = footprint.get_size();
+	i32                       size = footprint.get_size();
 	t_map_point_2d            offset;
 	t_map_point_2d            point;
 	bool const*               cell = footprint.get();
@@ -52,20 +52,20 @@ static t_abstract_combat_object* get_attackable_obstacle(t_combat_creature const
 }
 
 // Returns the turns that the creature needs if it destroys what stands in its way.
-static int get_alternate_move_time(t_combat_creature const& creature, t_map_point_2d const& position,
+static i32 get_alternate_move_time(t_combat_creature const& creature, t_map_point_2d const& position,
                                    t_counted_ptr<t_abstract_combat_object>& obstacle, t_map_point_2d& move_target)
 {
 	if (creature.get_cell_position() == position)
 		return 1;
 
-	int                   movement = creature.get_combat_movement();
+	i32                   movement = creature.get_combat_movement();
 	t_combat_path_finder& path_finder = creature.get_path_finder(false);
 	t_combat_path_finder& alternate_path_finder = creature.get_path_finder(true);
 	t_combat_path         path;
 
 	alternate_path_finder.get_path(position, path);
 
-	int i;
+	i32 i;
 
 	for (i = 0; i < path.size(); i++)
 	{
@@ -80,7 +80,7 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 		return (path[0].cost + movement - 1) / movement;
 	}
 
-	int turns = path.size(); // Never read
+	i32 turns = path.size(); // Never read
 
 	if (i == path.size())
 	{
@@ -91,12 +91,12 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 	{
 		move_target = path[i];
 
-		int rest = path[0].cost - path[i].cost;
+		i32 rest = path[0].cost - path[i].cost;
 
 		assert(rest >= 0);
 		turns = (rest + movement - 1) / movement;
 
-		int cost = path[i].cost;
+		i32 cost = path[i].cost;
 
 		assert(cost >= 0);
 		turns += (cost + movement - 1) / movement;
@@ -107,7 +107,7 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 		if (obstacle != 0)
 		{
 			t_attackable_object& object = *obstacle->get_attackable_object();
-			int                  damage = creature.get_melee_damage(object, 0) * creature.get_attacks(false);
+			i32                  damage = creature.get_melee_damage(object, 0) * creature.get_attacks(false);
 
 			turns += (object.get_total_hits() - 1) / damage;
 			// With an obstacle in the way it counts as nine turns at most.
@@ -124,7 +124,7 @@ t_combat_ai_melee_action::t_combat_ai_melee_action(t_battlefield& battlefield, t
 	: t_abstract_combat_ai_action(battlefield), m_attack_angle(attack_angle), m_target(target), m_unreachable(unreachable)
 {
 	t_combat_creature& creature = *battlefield.get_acting_creature();
-	int                movement = creature.get_combat_movement();
+	i32                movement = creature.get_combat_movement();
 
 	m_is_obstructed = m_unreachable;
 	m_move_target = attack_angle.position;
@@ -160,7 +160,7 @@ t_combat_ai_melee_action::t_combat_ai_melee_action(t_battlefield& battlefield, t
 		{
 			t_counted_ptr<t_abstract_combat_object> obstacle;
 			t_map_point_2d                          move_target;
-			int                                     turns
+			i32                                     turns
 				= get_alternate_move_time(creature, m_attack_angle.position, obstacle, move_target);
 
 			if (m_turns > turns)
@@ -184,7 +184,7 @@ void t_combat_ai_melee_action::weigh_action(t_combat_ai const& ai)
 	                         && m_battlefield.get_difficulty() >= k_difficulty_intermediate;
 
 	set_weight(get_action_weight(ai, target_retaliates), m_target->get_battlefield_id(), actor.get_battlefield_id(),
-	           k_combat_random_ai_melee);
+            k_combat_random_ai_melee);
 }
 
 static bool contains_other_members(t_combat_creature_list const& creatures, t_combat_creature const* creature)
@@ -205,7 +205,7 @@ static double get_zoc_removal_value(t_combat_creature const& creature)
 {
 	t_battlefield& battlefield = creature.get_battlefield();
 	double         value = 0.0;
-	int            hits = creature.get_total_hits();
+	i32            hits = creature.get_total_hits();
 
 	assert(hits > 0);
 
@@ -268,7 +268,7 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 	direction = creature.get_wait_direction(direction, angle.position);
 	if (target_retaliates)
 	{
-		int opposite_angle = (angle.angle + 180) % 360;
+		i32 opposite_angle = (angle.angle + 180) % 360;
 
 		target_direction = get_direction(opposite_angle);
 		target_direction = target.get_wait_direction(target_direction);
@@ -297,7 +297,7 @@ static double get_zoc_change(t_combat_creature const& creature, t_combat_creatur
 		}
 	}
 
-	int damage = effects[&target];
+	i32 damage = effects[&target];
 
 	creatures.clear();
 	if (damage < target.get_total_hits())
@@ -334,8 +334,8 @@ double t_combat_ai_melee_action::get_action_weight(t_combat_ai const& ai, bool t
 {
 	t_combat_creature const& actor = ai.get_actor();
 	t_battlefield&           battlefield = actor.get_battlefield();
-	int                      distance = m_attack_angle.path_cost;
-	int                      movement = actor.get_combat_movement();
+	i32                      distance = m_attack_angle.path_cost;
+	i32                      movement = actor.get_combat_movement();
 
 	if (distance > movement || m_unreachable)
 		distance = movement;
@@ -357,7 +357,7 @@ double t_combat_ai_melee_action::get_action_weight(t_combat_ai const& ai, bool t
 			weight += change;
 	}
 
-	int damage = effects[&actor];
+	i32 damage = effects[&actor];
 
 	if (damage > 0)
 	{
@@ -387,7 +387,7 @@ static void attack(t_battlefield& battlefield, t_abstract_combat_object* target,
 		return;
 	}
 	battlefield.move_to_attack(target, angle.position,
-	                           battlefield.get_acting_creature()->has_ability(k_ability_strike_and_return));
+                            battlefield.get_acting_creature()->has_ability(k_ability_strike_and_return));
 }
 
 static bool attack_obstacle(t_combat_creature const& creature, t_abstract_combat_object& obstacle)
@@ -429,7 +429,7 @@ static double gate_destruction_value(t_battlefield& battlefield, bool defender)
 			double value = creature.get_combat_value();
 
 			if (creature.get_ai_melee_value_per_hit() > creature.get_ai_ranged_value_per_hit()
-			    && creature.get_ai_melee_value_per_hit() > creature.get_ai_spellcasting_value_per_hit())
+       && creature.get_ai_melee_value_per_hit() > creature.get_ai_spellcasting_value_per_hit())
 				melee_value += value;
 			total_value += value;
 		}
@@ -467,10 +467,10 @@ static bool attack_gate(t_combat_creature const& creature, t_combat_creature con
 		return false;
 
 	t_attackable_object* gate = battlefield.get_gate();
-	int                  low = creature.get_damage_low();
-	int                  high = creature.get_damage_high();
-	int                  damage = (low + high) * creature.get_number() / 2;
-	int                  hits = gate->get_total_hits();
+	i32                  low = creature.get_damage_low();
+	i32                  high = creature.get_damage_high();
+	i32                  damage = (low + high) * creature.get_number() / 2;
+	i32                  hits = gate->get_total_hits();
 
 	damage = creature.adjust_attack_damage(damage, *gate, false, 0, k_wall_bonus_none);
 	if (damage > hits)
@@ -487,7 +487,7 @@ static void mark_path_cell(t_isometric_map<bool>& map, t_combat_creature const& 
 {
 	t_battlefield&            battlefield = creature.get_battlefield(); // Never read
 	t_combat_footprint const& footprint = creature.get_footprint();
-	int                       size = footprint.get_size();
+	i32                       size = footprint.get_size();
 	t_map_point_2d            offset;
 	t_map_point_2d            point;
 	bool const*               cell = footprint.get();
@@ -508,7 +508,7 @@ static void mark_path_area(t_isometric_map<bool>& map, t_combat_creature const& 
 {
 	t_combat_path_finder& path_finder = creature.get_path_finder(true);
 	t_combat_path         path;
-	int                   i;
+	i32                   i;
 
 	if (!path_finder.get_path(position, path))
 		return;
@@ -555,7 +555,7 @@ static bool contains_path(t_isometric_map<bool>& map, t_combat_creature const& c
 	t_map_point_2d            offset;
 	t_map_point_2d            point;
 	t_combat_footprint const& footprint = creature.get_footprint();
-	int                       size = footprint.get_size();
+	i32                       size = footprint.get_size();
 	bool const*               cell = footprint.get();
 
 	for (offset.row = 0; offset.row < size; offset.row++)
@@ -588,16 +588,16 @@ static bool unblock_paths(t_combat_creature& creature)
 	t_map_point_2d        point;
 	t_map_point_2d        vector;
 	t_map_point_2d        best_point;
-	int                   best_distance;
+	i32                   best_distance;
 	bool                  found = false;
 	t_combat_path_finder& path_finder = creature.get_path_finder(false);
-	int                   size = path_finder.get_size();
+	i32                   size = path_finder.get_size();
 
 	for (point.row = 0; point.row < size; point.row++)
 	{
 		point.column = path_finder.get_row_start(point.row);
 
-		int end = path_finder.get_row_end(point.row);
+		i32 end = path_finder.get_row_end(point.row);
 
 		for (; point.column < end; point.column++)
 		{
@@ -609,7 +609,7 @@ static bool unblock_paths(t_combat_creature& creature)
 				continue;
 			vector = point - position;
 
-			int distance = vector.row * vector.row + vector.column * vector.column;
+			i32 distance = vector.row * vector.row + vector.column * vector.column;
 
 			if (found && distance >= best_distance)
 				continue;
@@ -631,7 +631,7 @@ static void nudge_creatures(t_combat_creature const& creature, t_map_point_2d co
 {
 	t_battlefield&            battlefield = creature.get_battlefield();
 	t_combat_footprint const& footprint = creature.get_footprint();
-	int                       size = footprint.get_size();
+	i32                       size = footprint.get_size();
 	t_map_point_2d            offset;
 	t_map_point_2d            point;
 	bool const*               cell = footprint.get();
@@ -672,7 +672,7 @@ static void nudge_creatures_on_path(t_combat_creature const& creature, t_map_poi
 
 	if (!path_finder.get_path(position, path))
 		return;
-	for (int i = 0; i < path.size(); i++)
+	for (i32 i = 0; i < path.size(); i++)
 		nudge_creatures(creature, path[i]);
 }
 
@@ -684,8 +684,8 @@ void t_combat_ai_melee_action::perform_action()
 	assert(&actor.get_battlefield() == &battlefield);
 
 	if (!actor.is_waiting() && !actor.get_ai_data().is_nudged && !actor.has_ability(k_ability_berserk)
-	    && battlefield.get_difficulty() >= k_difficulty_advanced
-	    && (m_unreachable || m_turns > 1 || !threatens_enemies(*m_target)))
+     && battlefield.get_difficulty() >= k_difficulty_advanced
+     && (m_unreachable || m_turns > 1 || !threatens_enemies(*m_target)))
 	{
 		if (m_is_obstructed && !m_unreachable)
 		{
@@ -757,8 +757,8 @@ bool less_than(t_combat_ai_melee_action& left, t_combat_ai_melee_action& right, 
 		if (right.get_unreachable())
 			return false;
 
-		int left_turns = left.get_turns();
-		int right_turns = right.get_turns();
+		i32 left_turns = left.get_turns();
+		i32 right_turns = right.get_turns();
 
 		if (left_turns > 1)
 		{
@@ -772,9 +772,9 @@ bool less_than(t_combat_ai_melee_action& left, t_combat_ai_melee_action& right, 
 }
 
 // The turns after which the creature can attack.
-static int get_move_time(int distance, t_combat_creature const& creature)
+static i32 get_move_time(i32 distance, t_combat_creature const& creature)
 {
-	int turns = (distance - 1) / creature.get_combat_movement() + 1;
+	i32 turns = (distance - 1) / creature.get_combat_movement() + 1;
 
 	if (turns < 1)
 		turns = 1;
@@ -801,14 +801,14 @@ static t_counted_ptr<t_combat_ai_melee_action> generate_melee_action(t_combat_cr
 	}
 	angle = *angles.get_closest();
 
-	int turns = get_move_time(angle.path_cost, actor);
+	i32 turns = get_move_time(angle.path_cost, actor);
 
 	if (stay_in_castle && !battlefield.is_in_castle(angle.position))
 		return 0;
 	if (turns > 1)
 		return new t_combat_ai_melee_action(battlefield, target, angle, false);
 
-	int                                     movement = actor.get_combat_movement();
+	i32                                     movement = actor.get_combat_movement();
 	t_counted_ptr<t_combat_ai_melee_action> best;
 	t_counted_ptr<t_combat_ai_melee_action> action;
 	t_attack_angle_list::iterator           iter;

@@ -9,14 +9,14 @@
 #include <assert.h>
 
 // Retail bug: the opacity is lost, the object is always drawn as if it were 15.
-void t_overlay_adv_object_subimage::draw_to(int frame_num, t_screen_rect const& rect,
-                                            t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
-                                            int opacity) const
+void t_overlay_adv_object_subimage::draw_to(i32 frame_num, t_screen_rect const& rect,
+                                            t_abstract_bitmap<u16>& bitmap, t_screen_point const& point,
+                                            i32 opacity) const
 {
 	get_image().draw_column_to(get_column(), frame_num, rect, bitmap, point, k_opaque_alpha);
 }
 
-void t_overlay_adv_object_subimage::draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap,
+void t_overlay_adv_object_subimage::draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap,
                                             t_screen_point const& point) const
 {
 	get_image().draw_column_to(get_column(), frame_num, bitmap, point);
@@ -24,14 +24,14 @@ void t_overlay_adv_object_subimage::draw_to(int frame_num, t_abstract_bitmap<uns
 
 t_overlay_adv_object_image_base_base::t_overlay_adv_object_image_base_base(t_screen_rect const& rect)
 {
-	int left = get_left_col(rect.left);
-	int right = get_right_col(rect.right);
+	i32 left = get_left_col(rect.left);
+	i32 right = get_right_col(rect.right);
 
 	m_column_depth_offsets.resize(right - left, 0);
 }
 
 // The columns at the ends count for everything beyond them.
-int t_overlay_adv_object_image_base_base::get_column_depth_offset(int column) const
+i32 t_overlay_adv_object_image_base_base::get_column_depth_offset(i32 column) const
 {
 	column -= get_left_column();
 	if (column < 0)
@@ -42,14 +42,14 @@ int t_overlay_adv_object_image_base_base::get_column_depth_offset(int column) co
 }
 
 // Never called.
-void t_overlay_adv_object_image_base_base::set_column_depth_offset(int column, int depth_offset)
+void t_overlay_adv_object_image_base_base::set_column_depth_offset(i32 column, i32 depth_offset)
 {
 	column -= get_left_column();
 	assert(column >= 0 && column < m_column_depth_offsets.size());
 	m_column_depth_offsets[column] = depth_offset;
 }
 
-t_screen_rect t_overlay_adv_object_image_base_base::get_column_rect(int column) const
+t_screen_rect t_overlay_adv_object_image_base_base::get_column_rect(i32 column) const
 {
 	t_screen_rect image_rect = get_image_rect();
 	t_screen_rect column_rect;
@@ -62,27 +62,27 @@ t_screen_rect t_overlay_adv_object_image_base_base::get_column_rect(int column) 
 }
 
 // Before version 2 there is a depth for the columns under the shadow as well.
-bool t_overlay_adv_object_image_base_base::read_version(std::streambuf& stream, int version,
+bool t_overlay_adv_object_image_base_base::read_version(std::streambuf& stream, i32 version,
                                                         t_screen_rect const& old_rect)
 {
 	try
 	{
-		int             count = get<u32>(stream);
-		std::deque<int> column_depth_offsets(count);
+		i32             count = get<u32>(stream);
+		std::deque<i32> column_depth_offsets(count);
 
-		for (std::deque<int>::iterator offset = column_depth_offsets.begin(); offset != column_depth_offsets.end(); ++offset)
-			*offset = get<short>(stream);
+		for (std::deque<i32>::iterator offset = column_depth_offsets.begin(); offset != column_depth_offsets.end(); ++offset)
+			*offset = get<i16>(stream);
 		if (version < 2)
 		{
-			int old_left = get_left_col(old_rect.left);
-			int old_right = get_right_col(old_rect.right);
+			i32 old_left = get_left_col(old_rect.left);
+			i32 old_right = get_right_col(old_rect.right);
 
 			if (column_depth_offsets.size() != old_right - old_left)
 				return false;
 
 			t_screen_rect rect = get_image_rect();
-			int           left = get_left_col(rect.left);
-			int           right = get_right_col(rect.right);
+			i32           left = get_left_col(rect.left);
+			i32           right = get_right_col(rect.right);
 
 			if (right < old_right)
 				column_depth_offsets.erase(column_depth_offsets.end() - (old_right - right), column_depth_offsets.end());
@@ -106,8 +106,8 @@ bool t_overlay_adv_object_image_base_base::write(std::streambuf& stream) const
 	try
 	{
 		put<u32>(stream, m_column_depth_offsets.size());
-		for (std::deque<int>::const_iterator offset = m_column_depth_offsets.begin(); offset != m_column_depth_offsets.end(); ++offset)
-			put<short>(stream, *offset);
+		for (std::deque<i32>::const_iterator offset = m_column_depth_offsets.begin(); offset != m_column_depth_offsets.end(); ++offset)
+			put<i16>(stream, *offset);
 	}
 	catch (t_streambuf_write_failure const&)
 	{
@@ -119,10 +119,10 @@ bool t_overlay_adv_object_image_base_base::write(std::streambuf& stream) const
 // Columns that stay keep their depth, the others get 0.
 void t_overlay_adv_object_image_base_base::on_rect_changed(t_screen_rect const& old_rect, t_screen_rect const& new_rect)
 {
-	int old_left = get_left_col(old_rect.left);
-	int old_right = get_right_col(old_rect.right);
-	int new_left = get_left_col(new_rect.left);
-	int new_right = get_right_col(new_rect.right);
+	i32 old_left = get_left_col(old_rect.left);
+	i32 old_right = get_right_col(old_rect.right);
+	i32 new_left = get_left_col(new_rect.left);
+	i32 new_right = get_right_col(new_rect.right);
 
 	if (old_left >= new_right || new_left >= old_right)
 	{
@@ -180,11 +180,11 @@ std::unique_ptr<t_adv_object_image> t_overlay_adv_object_image_24::clone_as_16()
 
 bool t_overlay_adv_object_image_24::read(std::streambuf& stream)
 {
-	int version;
+	i32 version;
 
 	try
 	{
-		version = get<unsigned short>(stream);
+		version = get<u16>(stream);
 	}
 	catch (t_streambuf_read_failure const&)
 	{
@@ -194,7 +194,7 @@ bool t_overlay_adv_object_image_24::read(std::streambuf& stream)
 }
 
 // Before version 1 there is the body of a simple image of version 0.
-bool t_overlay_adv_object_image_24::read_version(std::streambuf& stream, int version)
+bool t_overlay_adv_object_image_24::read_version(std::streambuf& stream, i32 version)
 {
 	bool ok;
 
@@ -213,7 +213,7 @@ bool t_overlay_adv_object_image_24::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, 2);
+		put<u16>(stream, 2);
 	}
 	catch (t_streambuf_write_failure const&)
 	{
@@ -261,9 +261,9 @@ std::unique_ptr<t_adv_object_image> t_overlay_adv_object_image::clone() const
 	return std::unique_ptr<t_adv_object_image>(new t_overlay_adv_object_image(*this));
 }
 
-void t_overlay_adv_object_image::draw_column_to(int column, int frame_num, t_screen_rect const& rect,
-                                                t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
-                                                int opacity) const
+void t_overlay_adv_object_image::draw_column_to(i32 column, i32 frame_num, t_screen_rect const& rect,
+                                                t_abstract_bitmap<u16>& bitmap, t_screen_point const& point,
+                                                i32 opacity) const
 {
 	assert(column >= get_left_column() && column < get_right_column());
 
@@ -275,7 +275,7 @@ void t_overlay_adv_object_image::draw_column_to(int column, int frame_num, t_scr
 		draw_to(frame_num, intersection(column_rect, rect), bitmap, point, opacity);
 }
 
-void t_overlay_adv_object_image::draw_column_to(int column, int frame_num, t_abstract_bitmap<unsigned short>& bitmap,
+void t_overlay_adv_object_image::draw_column_to(i32 column, i32 frame_num, t_abstract_bitmap<u16>& bitmap,
                                                 t_screen_point const& point) const
 {
 	assert(column >= get_left_column() && column < get_right_column());

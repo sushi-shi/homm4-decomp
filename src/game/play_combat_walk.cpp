@@ -10,8 +10,8 @@
 
 #include <assert.h>
 
-static int const k_step_distance = 16;          // from a cell to the next one
-static int const k_diagonal_step_distance = 24; // the same if the direction has an odd number
+static i32 const k_step_distance = 16;          // from a cell to the next one
+static i32 const k_diagonal_step_distance = 24; // the same if the direction has an odd number
 
 t_play_combat_walk::t_play_combat_walk(t_combat_creature& creature, t_combat_path const& path,
                                        t_handler_1<t_combat_creature&> handler)
@@ -42,12 +42,12 @@ t_play_combat_walk::~t_play_combat_walk()
 
 void t_play_combat_walk::begin_move()
 {
-	int prewalk_distance = m_creature.get_prewalk_distance();
-	int postwalk_distance = m_creature.get_postwalk_distance();
-	int walk_distance = m_creature.get_walk_distance();
+	i32 prewalk_distance = m_creature.get_prewalk_distance();
+	i32 postwalk_distance = m_creature.get_postwalk_distance();
+	i32 walk_distance = m_creature.get_walk_distance();
 
 	m_path_distance = 0;
-	for (int i = 0; i <= m_path_index; i++)
+	for (i32 i = 0; i <= m_path_index; i++)
 	{
 		if (m_path[i].direction & 1)
 			m_path_distance += k_diagonal_step_distance;
@@ -68,7 +68,7 @@ void t_play_combat_walk::begin_move()
 
 	m_remainder = m_step;
 
-	int distance = m_remainder / m_threshold;
+	i32 distance = m_remainder / m_threshold;
 
 	m_remainder %= m_threshold;
 	m_cell_distance = k_step_distance - distance;
@@ -80,7 +80,7 @@ void t_play_combat_walk::begin_move()
 
 void t_play_combat_walk::calculate_threshold(t_combat_actor_action_id action)
 {
-	int         frame_count = m_creature.get_frame_count(action);
+	i32         frame_count = m_creature.get_frame_count(action);
 	t_direction direction = m_creature.get_current_direction();
 
 	switch (action)
@@ -149,8 +149,8 @@ void t_play_combat_walk::enter_tower()
 
 void t_play_combat_walk::on_idle()
 {
-	u32            now = get_time();
-	u32            time = get_next_time() - get_delay();
+	u32  now = get_time();
+	u32  time = get_next_time() - get_delay();
 	t_battlefield& battlefield = m_battlefield;
 
 	while (elapsed_time(now, time) >= 0)
@@ -192,7 +192,7 @@ void t_play_combat_walk::on_idle()
 			}
 			m_remainder += m_step;
 
-			int distance = m_remainder / m_threshold;
+			i32 distance = m_remainder / m_threshold;
 
 			m_remainder %= m_threshold;
 
@@ -221,8 +221,8 @@ void t_play_combat_walk::on_idle()
 			m_battlefield.move_object(m_creature, position);
 		}
 
-		int frame = m_creature.get_current_frame_num();
-		int frame_count = m_creature.get_frame_count();
+		i32 frame = m_creature.get_current_frame_num();
+		i32 frame_count = m_creature.get_frame_count();
 
 		frame++;
 		if (frame == frame_count && action == k_combat_actor_action_prewalk)

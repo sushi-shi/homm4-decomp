@@ -4,6 +4,7 @@
 
 #include <cassert>
 
+#include "fixed_ints.h"
 #include "abstract_tile.h"
 #include "map_point_2d.h"
 #include "skill_type.h"
@@ -28,8 +29,8 @@ public:
 	}
 
 private:
-	short m_visibility;
-	short m_anti_stealth;
+	i16 m_visibility;
+	i16 m_anti_stealth;
 };
 
 #endif

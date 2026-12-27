@@ -35,9 +35,9 @@ namespace
 	char const k_carryover_file_name[] = "data/carryover.dat";
 	char const k_signature[] = "H4CAMPAIGN";
 
-	int const k_signature_length = sizeof(k_signature) - 1;
-	int const k_minimum_version = 21;
-	int const k_current_version = 22;
+	i32 const k_signature_length = sizeof(k_signature) - 1;
+	i32 const k_minimum_version = 21;
+	i32 const k_current_version = 22;
 
 	class t_campaign_file_opener : private t_campaign_file_ref_accessor
 	{
@@ -173,12 +173,12 @@ void t_campaign_file_opener::open_resource(std::string const& name)
 
 namespace
 {
-	bool read_signature_and_version(std::streambuf& stream, int& version)
+	bool read_signature_and_version(std::streambuf& stream, i32& version)
 	{
 		char signature[k_signature_length];
 
 		if (::read(stream, signature, sizeof(signature)) != sizeof(signature)
-		    || memcmp(signature, k_signature, sizeof(signature)) != 0)
+      || memcmp(signature, k_signature, sizeof(signature)) != 0)
 			return false;
 		version = get<i32>(stream);
 		return version >= k_minimum_version && version <= k_current_version;
@@ -241,24 +241,24 @@ t_counted_ptr<t_carryover_data> t_single_scenario_campaign_file_header::create_c
 	return 0;
 }
 
-int t_single_scenario_campaign_file_header::get_map_count() const
+i32 t_single_scenario_campaign_file_header::get_map_count() const
 {
 	return 1;
 }
 
-std::streampos t_single_scenario_campaign_file_header::get_map_data_end(int map_num) const
+std::streampos t_single_scenario_campaign_file_header::get_map_data_end(i32 map_num) const
 {
 	assert(map_num == 0);
 	return m_map_data_end;
 }
 
-std::streampos t_single_scenario_campaign_file_header::get_map_data_start(int map_num) const
+std::streampos t_single_scenario_campaign_file_header::get_map_data_start(i32 map_num) const
 {
 	assert(map_num == 0);
 	return m_map_data_start;
 }
 
-t_map_header const& t_single_scenario_campaign_file_header::get_map_header(int map_num) const
+t_map_header const& t_single_scenario_campaign_file_header::get_map_header(i32 map_num) const
 {
 	assert(map_num == 0);
 	return *m_map_header;
@@ -309,9 +309,9 @@ bool t_single_scenario_campaign_file_header::can_choose_position() const
 	if (m_map_header.get() == 0)
 		return false;
 
-	int human_count = 0;
+	i32 human_count = 0;
 
-	for (int i = 0; i < k_max_players; i++)
+	for (i32 i = 0; i < k_max_players; i++)
 	{
 		if (m_map_header->can_be_human[i])
 			human_count++;
@@ -347,24 +347,24 @@ void t_multi_scenario_campaign_file_header::accept(t_campaign_file_header_visito
 	visitor.visit(*this);
 }
 
-int t_multi_scenario_campaign_file_header::get_map_count() const
+i32 t_multi_scenario_campaign_file_header::get_map_count() const
 {
 	return m_map_info.size();
 }
 
-std::streampos t_multi_scenario_campaign_file_header::get_map_data_end(int map_num) const
+std::streampos t_multi_scenario_campaign_file_header::get_map_data_end(i32 map_num) const
 {
 	assert(map_num >= 0 && map_num < m_map_info.size());
 	return m_map_info[map_num].end;
 }
 
-std::streampos t_multi_scenario_campaign_file_header::get_map_data_start(int map_num) const
+std::streampos t_multi_scenario_campaign_file_header::get_map_data_start(i32 map_num) const
 {
 	assert(map_num >= 0 && map_num < m_map_info.size());
 	return m_map_info[map_num].start;
 }
 
-t_map_header const& t_multi_scenario_campaign_file_header::get_map_header(int map_num) const
+t_map_header const& t_multi_scenario_campaign_file_header::get_map_header(i32 map_num) const
 {
 	assert(map_num >= 0 && map_num < m_map_info.size());
 	return *m_map_info[map_num].header;
@@ -399,8 +399,8 @@ bool t_multi_scenario_campaign_file_header::has_been_completed() const
 
 bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progress_handler* handler)
 {
-	int const k_current_version = 3;
-	int       version = get<unsigned short>(stream);
+	i32 const k_current_version = 3;
+	i32       version = get<u16>(stream);
 
 	if (version < 0 || version > k_current_version)
 		return false;
@@ -433,14 +433,14 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	else if (!m_position_choice.read(stream))
 		return false;
 
-	int map_count = get<unsigned short>(stream);
+	i32 map_count = get<u16>(stream);
 
 	if (map_count <= 0)
 		return false;
 
-	std::vector<i32>        map_lengths(map_count);
+	std::vector<i32>       map_lengths(map_count);
 	std::vector<t_map_info> map_info(map_count);
-	int                     i;
+	i32                     i;
 
 	for (i = 0; i < map_count; i++)
 		map_lengths[i] = get<u32>(stream);
@@ -579,14 +579,14 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 		t_resource_dir_entry  new_entry;
 		t_resource_dir_entry* entry;
 		char                  bytes[2];
-		int                   count = file.sgetn(bytes, 1);
+		i32                   count = file.sgetn(bytes, 1);
 		bool                  is_empty = count == 0;
 
 		if (!is_empty && !directory.read(file))
 			throw t_streambuf_read_failure();
 		file.pubseekoff(0, std::ios_base::beg);
 
-		int i;
+		i32 i;
 
 		for (i = 0; i < directory.get_size(); i++)
 		{
@@ -651,12 +651,12 @@ t_counted_ptr<t_campaign_file_header> create_campaign_file_header(t_campaign_fil
 	if (stream.get() == 0)
 		return t_counted_ptr<t_campaign_file_header>();
 
-	int version;
+	i32 version;
 
 	if (!read_signature_and_version(*stream, version))
 		return t_counted_ptr<t_campaign_file_header>();
 
-	bool is_multi_scenario = get<unsigned char>(*stream) != 0;
+	bool is_multi_scenario = get<u8>(*stream) != 0;
 
 	if (is_multi_scenario)
 		return create_and_read<t_multi_scenario_campaign_file_header>(*stream, handler);
@@ -671,12 +671,12 @@ create_single_scenario_campaign_file_header(t_campaign_file_ref const& ref, t_pr
 	if (stream.get() == 0)
 		return t_counted_ptr<t_single_scenario_campaign_file_header>();
 
-	int version;
+	i32 version;
 
 	if (!read_signature_and_version(*stream, version))
 		return t_counted_ptr<t_single_scenario_campaign_file_header>();
 
-	bool is_multi_scenario = get<unsigned char>(*stream) != 0;
+	bool is_multi_scenario = get<u8>(*stream) != 0;
 
 	if (is_multi_scenario)
 		return t_counted_ptr<t_single_scenario_campaign_file_header>();
@@ -691,12 +691,12 @@ create_multi_scenario_campaign_file_header(t_campaign_file_ref const& ref, t_pro
 	if (stream.get() == 0)
 		return t_counted_ptr<t_multi_scenario_campaign_file_header>();
 
-	int version;
+	i32 version;
 
 	if (!read_signature_and_version(*stream, version))
 		return t_counted_ptr<t_multi_scenario_campaign_file_header>();
 
-	bool is_multi_scenario = get<unsigned char>(*stream) != 0;
+	bool is_multi_scenario = get<u8>(*stream) != 0;
 
 	if (!is_multi_scenario)
 		return t_counted_ptr<t_multi_scenario_campaign_file_header>();

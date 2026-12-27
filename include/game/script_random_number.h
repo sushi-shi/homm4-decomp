@@ -2,6 +2,7 @@
 #ifndef SCRIPT_RANDOM_NUMBER_H
 #define SCRIPT_RANDOM_NUMBER_H
 
+#include "fixed_ints.h"
 #include "abstract_script_expression.h"
 
 class t_script_random_number : public t_abstract_script_numeric_expression
@@ -12,16 +13,16 @@ public:
 	{
 	}
 
-	virtual int  evaluate(t_expression_context_global const& context) const;
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual i32  evaluate(t_expression_context_global const& context) const;
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
-	int get_min_value() const
+	i32 get_min_value() const
 	{
 		return m_min_value;
 	}
-	int get_max_value() const
+	i32 get_max_value() const
 	{
 		return m_max_value;
 	}
@@ -29,8 +30,8 @@ public:
 private:
 	bool read_values(std::streambuf& stream);
 
-	int m_min_value;
-	int m_max_value;
+	i32 m_min_value;
+	i32 m_max_value;
 };
 
 template <>

@@ -26,7 +26,7 @@ bool t_give_ability::read(std::streambuf& stream)
 {
 	if (!t_artifact_effect::read(stream))
 		return false;
-	m_ability = t_creature_ability(get<unsigned char>(stream));
+	m_ability = t_creature_ability(get<u8>(stream));
 	return true;
 }
 
@@ -34,6 +34,6 @@ bool t_give_ability::write(std::streambuf& stream) const
 {
 	if (!t_artifact_effect::write(stream))
 		return false;
-	put<unsigned char>(stream, m_ability);
+	put<u8>(stream, m_ability);
 	return true;
 }

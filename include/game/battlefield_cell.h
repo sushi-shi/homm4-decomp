@@ -4,6 +4,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "abstract_combat_object.h"
 #include "combat_creature_list.h"
 #include "combat_object_list.h"
@@ -72,8 +73,8 @@ public:
 	{
 		return m_is_quicksand != 0;
 	}
-	static unsigned short get_version(); // of the saved cells
-	bool                  read(std::streambuf& stream, unsigned short version);
+	static u16 get_version(); // of the saved cells
+	bool                  read(std::streambuf& stream, u16 version);
 	void                  remove(t_abstract_combat_object* object);
 	void                  remove_threat(t_combat_creature* creature);
 	void                  set_forbidden(bool is_forbidden)
@@ -96,21 +97,21 @@ public:
 	{
 		m_is_quicksand = value;
 	}
-	void set_terrain_type(t_terrain_type type, int subtype);
+	void set_terrain_type(t_terrain_type type, i32 subtype);
 	bool write(std::streambuf& stream) const;
 
 private:
 	void update_obstacles();
 
-	unsigned char          m_terrain_type        : 5;
-	unsigned char          m_terrain_subtype     : 3;
-	unsigned char          m_has_brush           : 1;
-	unsigned char          m_is_quicksand        : 1;
-	unsigned char          m_is_forbidden        : 1;
-	unsigned char          m_has_no_grid         : 1;
-	unsigned char          m_is_obstacle_allowed : 1;
-	unsigned char          m_is_obscured         : 1;
-	unsigned char          m_has_gate            : 1;
+	u8          m_terrain_type        : 5;
+	u8          m_terrain_subtype     : 3;
+	u8          m_has_brush           : 1;
+	u8          m_is_quicksand        : 1;
+	u8          m_is_forbidden        : 1;
+	u8          m_has_no_grid         : 1;
+	u8          m_is_obstacle_allowed : 1;
+	u8          m_is_obscured         : 1;
+	u8          m_has_gate            : 1;
 	t_combat_object_list   m_objects;
 	t_combat_creature_list m_threats; // the creatures that can strike who stands here
 };
@@ -121,14 +122,14 @@ class t_battlefield_cell_vertex
 public:
 	t_battlefield_cell_vertex();
 
-	int get_height() const
+	i32 get_height() const
 	{
 		return m_height;
 	}
-	void set_height(int height);
+	void set_height(i32 height);
 
 private:
-	unsigned char m_height;
+	u8 m_height;
 };
 
 #endif

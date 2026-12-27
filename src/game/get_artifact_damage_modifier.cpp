@@ -25,13 +25,13 @@ namespace
 
 		virtual bool visit_combat(t_artifact_prop::t_combat& effect);
 
-		int get_modifier() const
+		i32 get_modifier() const
 		{
 			return m_modifier;
 		}
 
 	protected:
-		int  m_modifier;
+		i32  m_modifier;
 		bool m_ranged;
 	};
 }
@@ -52,7 +52,7 @@ bool t_artifact_weapon_visitor::visit_combat(t_artifact_prop::t_combat& effect)
 	return false;
 }
 
-int get_artifact_damage_modifier(t_hero const& hero, bool ranged)
+i32 get_artifact_damage_modifier(t_hero const& hero, bool ranged)
 {
 	t_artifact_weapon_visitor visitor(ranged);
 
@@ -92,7 +92,7 @@ bool t_artifact_armor_visitor::visit_combat(t_artifact_prop::t_combat& effect)
 	return false;
 }
 
-int get_artifact_armor_value(t_hero const& hero, bool ranged)
+i32 get_artifact_armor_value(t_hero const& hero, bool ranged)
 {
 	t_artifact_armor_visitor visitor(ranged, k_artifact_target_owner);
 
@@ -100,7 +100,7 @@ int get_artifact_armor_value(t_hero const& hero, bool ranged)
 	return visitor.get_modifier();
 }
 
-int get_artifact_creature_defense_bonus(t_hero const& hero, bool ranged)
+i32 get_artifact_creature_defense_bonus(t_hero const& hero, bool ranged)
 {
 	t_artifact_armor_visitor visitor(ranged, k_artifact_target_friendly_creatures);
 
@@ -117,18 +117,18 @@ namespace
 
 		virtual bool visit_spell_cost(t_artifact_prop::t_spell_cost_base& effect);
 
-		int get_modifier() const
+		i32 get_modifier() const
 		{
 			return m_modifier;
 		}
-		int get_percentage() const
+		i32 get_percentage() const
 		{
 			return m_percentage;
 		}
 
 	protected:
-		int     m_modifier;
-		int     m_percentage;
+		i32     m_modifier;
+		i32     m_percentage;
 		t_spell m_spell;
 	};
 }
@@ -151,10 +151,10 @@ bool t_spell_cost_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_base& 
 	return false;
 }
 
-int get_artifact_spell_cost(t_hero const& hero, t_spell spell)
+i32 get_artifact_spell_cost(t_hero const& hero, t_spell spell)
 {
 	t_spell_cost_visitor visitor(spell);
-	int                  cost = get_spell_cost(spell);
+	i32                  cost = get_spell_cost(spell);
 
 	hero.accept(visitor);
 	cost = cost * visitor.get_percentage() / 100;
@@ -173,13 +173,13 @@ namespace
 
 		virtual bool visit_spell_list(t_artifact_prop::t_spell_list_effect& effect);
 
-		int get_modifier() const
+		i32 get_modifier() const
 		{
 			return m_modifier;
 		}
 
 	protected:
-		int     m_modifier;
+		i32     m_modifier;
 		t_spell m_spell;
 	};
 }
@@ -202,7 +202,7 @@ bool t_spell_power_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effec
 	return false;
 }
 
-int get_artifact_spell_power_modifier(t_hero const& hero, t_spell spell)
+i32 get_artifact_spell_power_modifier(t_hero const& hero, t_spell spell)
 {
 	t_spell_power_visitor visitor(spell);
 
@@ -219,13 +219,13 @@ namespace
 
 		virtual bool visit_skill(t_artifact_prop::t_skill_effect& effect);
 
-		int get_modifier() const
+		i32 get_modifier() const
 		{
 			return m_modifier;
 		}
 
 	protected:
-		int          m_modifier;
+		i32          m_modifier;
 		t_skill_type m_skill;
 	};
 }
@@ -246,7 +246,7 @@ bool t_skill_power_visitor::visit_skill(t_artifact_prop::t_skill_effect& effect)
 	return false;
 }
 
-int get_artifact_skill_modifier(t_hero const& hero, t_skill_type skill)
+i32 get_artifact_skill_modifier(t_hero const& hero, t_skill_type skill)
 {
 	t_skill_power_visitor visitor(skill);
 
@@ -269,15 +269,15 @@ namespace
 
 		virtual bool visit(t_artifact_effect& effect);
 
-		int get_modifier() const;
+		i32 get_modifier() const;
 
 	protected:
-		int                    m_modifier;
+		i32                    m_modifier;
 		t_artifact_target      m_target;
 		t_artifact_effect_type m_type;
 	};
 
-	inline int t_sum_visitor::get_modifier() const
+	inline i32 t_sum_visitor::get_modifier() const
 	{
 		return m_modifier;
 	}
@@ -293,7 +293,7 @@ bool t_sum_visitor::visit(t_artifact_effect& effect)
 	return false;
 }
 
-static int get_artifact_modifier(t_hero const& hero, t_artifact_effect_type type, t_artifact_target target)
+static i32 get_artifact_modifier(t_hero const& hero, t_artifact_effect_type type, t_artifact_target target)
 {
 	t_sum_visitor visitor(type, target);
 
@@ -301,17 +301,17 @@ static int get_artifact_modifier(t_hero const& hero, t_artifact_effect_type type
 	return visitor.get_modifier();
 }
 
-int get_artifact_speed_modifier(t_hero const& hero, t_artifact_target target)
+i32 get_artifact_speed_modifier(t_hero const& hero, t_artifact_target target)
 {
 	return get_artifact_modifier(hero, k_artifact_effect_speed, target);
 }
 
-int get_artifact_creature_attack_bonus(t_hero const& hero)
+i32 get_artifact_creature_attack_bonus(t_hero const& hero)
 {
 	return get_artifact_modifier(hero, k_artifact_effect_creature_attack, k_artifact_target_friendly_creatures);
 }
 
-int get_artifact_scouting_bonus(t_hero const& hero)
+i32 get_artifact_scouting_bonus(t_hero const& hero)
 {
 	return get_artifact_modifier(hero, k_artifact_effect_scouting, k_artifact_target_owner);
 }
@@ -352,31 +352,31 @@ namespace
 	class t_magic_weapon_visitor : public t_artifact_effect_visitor
 	{
 	public:
-		t_magic_weapon_visitor(int level, bool ranged);
+		t_magic_weapon_visitor(i32 level, bool ranged);
 
-		int          get_damage(std::vector<int>& damage);
+		i32          get_damage(std::vector<i32>& damage);
 		virtual bool visit_damage(t_artifact_prop::t_damage_bonus_base& effect);
 
 	protected:
-		int  m_damage[k_damage_type_count];
-		int  m_level; // of the hero
+		i32  m_damage[k_damage_type_count];
+		i32  m_level; // of the hero
 		bool m_ranged;
 	};
 }
 
-t_magic_weapon_visitor::t_magic_weapon_visitor(int level, bool ranged)
+t_magic_weapon_visitor::t_magic_weapon_visitor(i32 level, bool ranged)
 {
 	m_level = level;
 	m_ranged = ranged;
 	memset(m_damage, 0, sizeof(m_damage));
 }
 
-int t_magic_weapon_visitor::get_damage(std::vector<int>& damage)
+i32 t_magic_weapon_visitor::get_damage(std::vector<i32>& damage)
 {
-	int total = 0;
+	i32 total = 0;
 
 	damage.resize(k_damage_type_count);
-	for (int i = 0; i < k_damage_type_count; i++)
+	for (i32 i = 0; i < k_damage_type_count; i++)
 	{
 		damage[i] = m_damage[i];
 		total += m_damage[i];
@@ -393,26 +393,26 @@ bool t_magic_weapon_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base& 
 	if (!effect.affects(m_ranged))
 		return false;
 
-	int bonus = effect.get_amount() + effect.get_additional_bonus() * m_level / effect.get_levels_per_bonus();
+	i32 bonus = effect.get_amount() + effect.get_additional_bonus() * m_level / effect.get_levels_per_bonus();
 
 	m_damage[effect.get_damage_type()] += bonus;
 	return false;
 }
 
-int get_artifact_damage(t_hero const& hero, bool ranged, std::vector<int>& damage)
+i32 get_artifact_damage(t_hero const& hero, bool ranged, std::vector<i32>& damage)
 {
 	t_magic_weapon_visitor visitor(hero.get_level(), ranged);
 	// Ours, not proven.
-	int                    total = 0;
+	i32                    total = 0;
 
 	hero.accept(visitor);
 	return visitor.get_damage(damage);
 }
 
-int get_artifact_damage(t_creature_stack const& stack, bool ranged)
+i32 get_artifact_damage(t_creature_stack const& stack, bool ranged)
 {
 	t_hero const*    hero = stack.get_hero();
-	std::vector<int> damage;
+	std::vector<i32> damage;
 
 	if (hero == 0)
 		return 0;
@@ -462,13 +462,13 @@ namespace
 
 		virtual bool visit_movement(t_artifact_prop::t_movement& effect);
 
-		int get_modifier() const
+		i32 get_modifier() const
 		{
 			return m_modifier;
 		}
 
 	protected:
-		int  m_modifier;
+		i32  m_modifier;
 		bool m_at_sea;
 	};
 }
@@ -492,7 +492,7 @@ bool t_movement_visitor::visit_movement(t_artifact_prop::t_movement& effect)
 	return false;
 }
 
-int get_artifact_adventure_move_bonus(t_hero const& hero, bool at_sea)
+i32 get_artifact_adventure_move_bonus(t_hero const& hero, bool at_sea)
 {
 	t_movement_visitor visitor(at_sea);
 
@@ -500,22 +500,22 @@ int get_artifact_adventure_move_bonus(t_hero const& hero, bool at_sea)
 	return visitor.get_modifier();
 }
 
-int get_artifact_spell_point_modifier(t_hero const& hero)
+i32 get_artifact_spell_point_modifier(t_hero const& hero)
 {
 	return get_artifact_modifier(hero, k_artifact_effect_spell_points, k_artifact_target_owner);
 }
 
-int get_artifact_spell_point_recovery(t_hero const& hero)
+i32 get_artifact_spell_point_recovery(t_hero const& hero)
 {
 	return get_artifact_modifier(hero, k_artifact_effect_spell_point_recovery, k_artifact_target_owner);
 }
 
-int get_artifact_luck(t_hero const& hero)
+i32 get_artifact_luck(t_hero const& hero)
 {
 	return get_artifact_modifier(hero, k_artifact_effect_luck, k_artifact_target_owner);
 }
 
-int get_artifact_morale(t_hero const& hero)
+i32 get_artifact_morale(t_hero const& hero)
 {
 	return get_artifact_modifier(hero, k_artifact_effect_morale, k_artifact_target_owner);
 }
@@ -527,11 +527,11 @@ namespace
 	public:
 		t_resistance_visitor();
 
-		int          get_modifier() const;
+		i32          get_modifier() const;
 		virtual bool visit(t_artifact_effect& effect);
 
 	protected:
-		int m_modifier;
+		i32 m_modifier;
 	};
 }
 
@@ -540,7 +540,7 @@ t_resistance_visitor::t_resistance_visitor()
 {
 }
 
-int t_resistance_visitor::get_modifier() const
+i32 t_resistance_visitor::get_modifier() const
 {
 	return m_modifier;
 }
@@ -555,7 +555,7 @@ bool t_resistance_visitor::visit(t_artifact_effect& effect)
 	return false;
 }
 
-int get_artifact_magic_resistance(t_hero const& hero)
+i32 get_artifact_magic_resistance(t_hero const& hero)
 {
 	t_resistance_visitor visitor;
 
@@ -661,7 +661,7 @@ bool t_parchment_visitor::visit_spell(t_artifact_prop::t_single_spell& effect)
 	else if (!m_hero.learn_spell(spell))
 	{
 		t_town_type alignment = get_spell_alignment(spell);
-		int         level = get_spell_level(spell);
+		i32         level = get_spell_level(spell);
 		t_skill     skill;
 
 		skill.type = t_skill_type(alignment + k_skill_life);
@@ -701,13 +701,13 @@ namespace
 
 		virtual bool visit(t_artifact_effect& effect);
 
-		int get_result() const;
+		i32 get_result() const;
 
 	protected:
-		int m_result;
+		i32 m_result;
 	};
 
-	inline int t_discount_visitor::get_result() const
+	inline i32 t_discount_visitor::get_result() const
 	{
 		return m_result;
 	}
@@ -722,7 +722,7 @@ bool t_discount_visitor::visit(t_artifact_effect& effect)
 	return false;
 }
 
-int get_artifact_recruitment_discount(t_hero const& hero)
+i32 get_artifact_recruitment_discount(t_hero const& hero)
 {
 	t_discount_visitor visitor;
 
@@ -730,7 +730,7 @@ int get_artifact_recruitment_discount(t_hero const& hero)
 	return visitor.get_result();
 }
 
-int get_artifact_health_bonus(t_hero const& hero)
+i32 get_artifact_health_bonus(t_hero const& hero)
 {
 	return get_artifact_modifier(hero, k_artifact_effect_health, k_artifact_target_owner);
 }

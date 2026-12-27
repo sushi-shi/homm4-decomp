@@ -72,32 +72,32 @@ bool t_actor::do_visible_through_obstacles() const
 	return true;
 }
 
-void t_actor::draw_shadow_to(u32 time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
+void t_actor::draw_shadow_to(u32 time, t_screen_rect const& clip, t_abstract_bitmap<u16>& destination,
                              t_screen_point const& point) const
 {
 	t_adv_actor_model const& model = get_model();
 
 	model.draw_shadow_to(m_action, m_direction, get_frame(time), clip - m_frame_offset, destination,
-	                     point + m_frame_offset, k_opaque_alpha);
+                      point + m_frame_offset, k_opaque_alpha);
 }
 
-void t_actor::draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const
+void t_actor::draw_shadow_to(u32 time, t_abstract_bitmap<u16>& destination, t_screen_point const& point) const
 {
 	t_adv_actor_model const& model = get_model();
 
 	model.draw_shadow_to(m_action, m_direction, get_frame(time), destination, point + m_frame_offset, k_opaque_alpha);
 }
 
-void t_actor::do_draw_to(u32 time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
-                         t_screen_point const& point, int opacity) const
+void t_actor::do_draw_to(u32 time, t_screen_rect const& clip, t_abstract_bitmap<u16>& destination,
+                         t_screen_point const& point, i32 opacity) const
 {
 	t_adv_actor_model const& model = get_model();
 
 	model.draw_to(m_action, m_direction, get_frame(time), clip - m_frame_offset, destination, point + m_frame_offset,
-	              opacity);
+               opacity);
 }
 
-void t_actor::do_draw_to(u32 time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const
+void t_actor::do_draw_to(u32 time, t_abstract_bitmap<u16>& destination, t_screen_point const& point) const
 {
 	t_adv_actor_model const& model = get_model();
 
@@ -151,7 +151,7 @@ bool t_actor::do_needs_redrawing(u32 old_time, u32 new_time) const
 }
 
 // Only who waits moves by itself. The frames of the other actions come from set_frame.
-int t_actor::get_frame(u32 time) const
+i32 t_actor::get_frame(u32 time) const
 {
 	if (m_action == k_adv_actor_action_wait)
 		return (time - m_frame_time) / m_frame_delay % m_frame_count;
@@ -172,22 +172,22 @@ bool t_actor::write_object(std::streambuf& stream) const
 	put<bool>(stream, true); // an army
 	put(stream, m_frame_time);
 	put(stream, m_frame_delay);
-	put<unsigned short>(stream, m_frame_count);
-	put<unsigned short>(stream, m_frame);
+	put<u16>(stream, m_frame_count);
+	put<u16>(stream, m_frame);
 	put(stream, m_frame_offset);
 	put(stream, m_direction);
 	put(stream, m_action);
 	return true;
 }
 
-bool t_actor::read(std::streambuf& stream, int version)
+bool t_actor::read(std::streambuf& stream, i32 version)
 {
 	if (version == 0)
-		get<int>(stream);
-	m_frame_time = get<int>(stream);
-	m_frame_delay = get<int>(stream);
-	m_frame_count = get<unsigned short>(stream);
-	m_frame = get<unsigned short>(stream);
+		get<i32>(stream);
+	m_frame_time = get<i32>(stream);
+	m_frame_delay = get<i32>(stream);
+	m_frame_count = get<u16>(stream);
+	m_frame = get<u16>(stream);
 	m_frame_offset = get<t_screen_point>(stream);
 	if (version == 0)
 		get<t_screen_point>(stream);
@@ -203,7 +203,7 @@ void t_actor::set_frame_offset(t_screen_point const& offset)
 	on_move_end();
 }
 
-void t_actor::set_frame(int frame)
+void t_actor::set_frame(i32 frame)
 {
 	on_move_begin();
 	m_frame = frame;

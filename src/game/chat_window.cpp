@@ -62,9 +62,9 @@ namespace
 	{
 	public:
 		t_custom_text_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
-		                     t_pixel_24 const& color, bool scrolls_by_itself, bool start_at_bottom);
+                       t_pixel_24 const& color, bool scrolls_by_itself, bool start_at_bottom);
 
-		virtual void set_scroll_position(int position);
+		virtual void set_scroll_position(i32 position);
 	};
 
 	void t_hidden_button::set_click_handler(t_handler_1<t_window*> handler)
@@ -103,7 +103,7 @@ namespace
 	}
 
 	t_custom_edit_window::t_custom_edit_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent,
-	                                           t_pixel_24 color)
+                                            t_pixel_24 color)
 		: t_text_edit_window(font, rect, parent, "", color)
 	{
 	}
@@ -119,13 +119,13 @@ namespace
 	}
 
 	t_custom_text_window::t_custom_text_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent,
-	                                           std::string const& text, t_pixel_24 const& color, bool scrolls_by_itself,
-	                                           bool start_at_bottom)
+                                            std::string const& text, t_pixel_24 const& color, bool scrolls_by_itself,
+                                            bool start_at_bottom)
 		: t_text_window(font, rect, parent, text, color, scrolls_by_itself, start_at_bottom)
 	{
 	}
 
-	void t_custom_text_window::set_scroll_position(int position)
+	void t_custom_text_window::set_scroll_position(i32 position)
 	{
 		if (m_scrollbar != 0)
 			m_scrollbar->set_position(position);
@@ -160,8 +160,8 @@ void t_chat_window::initialize()
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
 
-	int x = 0;
-	int y = 0;
+	i32 x = 0;
+	i32 y = 0;
 
 	if (get_config_value("chat_window_x", x) && get_config_value("chat_window_y", y))
 		rect += t_screen_point(x, y);
@@ -249,7 +249,7 @@ void t_chat_window::change_target_click(t_window* window)
 
 			if (!info.is_local)
 				menu->add_item(info.name,
-				               add_argument(bound_handler(*this, &t_chat_window::set_target), (*player).first));
+                   add_argument(bound_handler(*this, &t_chat_window::set_target), (*player).first));
 			++player;
 		}
 
@@ -366,7 +366,7 @@ void t_chat_processor::add_message(u32 player_id, bool is_whisper, std::string c
 
 		if (is_whisper)
 			m_text += format_string("%s %s : %s\n", name.c_str(), static_cast<std::string const&>(k_text_whispering).c_str(),
-			                        text.c_str());
+                           text.c_str());
 		else
 			m_text += format_string("%s : %s\n", name.c_str(), text.c_str());
 

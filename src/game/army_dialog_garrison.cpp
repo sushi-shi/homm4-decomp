@@ -7,7 +7,7 @@
 #include "ownable_garrisonable_adv_object.h"
 
 t_army_dialog_garrison::t_army_dialog_garrison(t_ownable_garrisonable_adv_object* garrison, t_army* army,
-                                               t_adventure_frame* frame, t_creature_array* creatures, int slot)
+                                               t_adventure_frame* frame, t_creature_array* creatures, i32 slot)
 	: t_army_dialog_base(garrison, army, frame, slot), m_garrison(garrison)
 {
 	create_buttons();
@@ -36,13 +36,13 @@ void t_army_dialog_garrison::get_artifact_pile_position(t_adv_map_point&        
 	t_adv_map_point position;
 
 	if (m_garrison->get_trigger_cell(position)
-	    && t_adv_artifact_pile::is_good_creation_point(position, pile, m_garrison->get_map()))
+     && t_adv_artifact_pile::is_good_creation_point(position, pile, m_garrison->get_map()))
 	{
 		point = position;
 		return;
 	}
 	if (m_army != 0 && m_army->is_on_map()
-	    && t_adv_artifact_pile::is_good_creation_point(m_army->get_position(), pile, m_garrison->get_map()))
+     && t_adv_artifact_pile::is_good_creation_point(m_army->get_position(), pile, m_garrison->get_map()))
 	{
 		point = m_army->get_position();
 		return;

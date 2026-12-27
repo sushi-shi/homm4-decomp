@@ -6,6 +6,7 @@
 #include <bitset>
 #include <string>
 
+#include "fixed_ints.h"
 #include "linkage_data.h"
 #include "owned_adv_object.h"
 #include "skill_type.h"
@@ -19,9 +20,9 @@ public:
 	t_adv_altar(t_skill_type skill);
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                               t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
-	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+                                t_adventure_frame* frame);
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const;
+	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual bool  write(std::streambuf& stream) const;
 
 protected:
@@ -37,7 +38,7 @@ public:
 	t_random_altar(std::string const& model_name);
 
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool preplacement(t_adventure_map& map, int pass);
+	virtual bool preplacement(t_adventure_map& map, i32 pass);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 
 private:

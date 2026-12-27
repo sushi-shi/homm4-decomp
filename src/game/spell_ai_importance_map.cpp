@@ -4,25 +4,25 @@
 
 #include "streambuf_operators.h"
 
-static unsigned short const k_spell_map_version = 0;
+static u16 const k_spell_map_version = 0;
 
 bool t_spell_ai_importance_map::read(std::streambuf& stream)
 {
-	unsigned short version = get<unsigned short>(stream);
+	u16 version = get<u16>(stream);
 
 	if (version > k_spell_map_version)
 		return false;
 
-	unsigned short count = get<unsigned short>(stream);
+	u16 count = get<u16>(stream);
 
 	while (count != 0)
 	{
-		t_spell spell = t_spell(get<unsigned short>(stream));
+		t_spell spell = t_spell(get<u16>(stream));
 
 		if (spell < 0 || spell >= k_spell_count)
 			return false;
 
-		t_ai_importance importance = t_ai_importance(get<unsigned char>(stream));
+		t_ai_importance importance = t_ai_importance(get<u8>(stream));
 
 		if (importance < 0 || importance >= k_ai_importance_count)
 			return false;
@@ -41,14 +41,14 @@ bool t_spell_ai_importance_map::read(std::streambuf& stream)
 bool t_spell_ai_importance_map::write(std::streambuf& stream) const
 {
 	put(stream, k_spell_map_version);
-	put<unsigned short>(stream, size());
+	put<u16>(stream, size());
 
 	const_iterator i;
 
 	for (i = begin(); i != end(); i++)
 	{
-		put<unsigned short>(stream, i->first);
-		put<unsigned char>(stream, i->second);
+		put<u16>(stream, i->first);
+		put<u8>(stream, i->second);
 	}
 	return true;
 }

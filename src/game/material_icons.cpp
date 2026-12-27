@@ -29,7 +29,7 @@ namespace
 
 	t_material_cache::t_material_cache()
 	{
-		for (int i = 0; i < k_material_count; i++)
+		for (i32 i = 0; i < k_material_count; i++)
 			m_icons.push_back(t_bitmap_layer_cache(g_material_icons, k_material_keyword[i]));
 	}
 }

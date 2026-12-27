@@ -2,7 +2,9 @@
 #ifndef PORTRAIT_SIZE_H
 #define PORTRAIT_SIZE_H
 
-int const k_small_portrait_size = 52;
-int const k_large_portrait_size = 82;
+#include "fixed_ints.h"
+
+i32 const k_small_portrait_size = 52;
+i32 const k_large_portrait_size = 82;
 
 #endif

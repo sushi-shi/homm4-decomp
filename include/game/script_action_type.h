@@ -4,9 +4,10 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "script_context_type.h"
 
-enum t_script_action_type : int
+enum t_script_action_type : i32
 {
 	k_script_build_building,
 	k_script_change_owner,

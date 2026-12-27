@@ -31,7 +31,7 @@ bool t_signal::wait()
 	return platform::wait_for_signal(m_data->m_event, platform::k_wait_forever);
 }
 
-bool t_signal::wait(int milliseconds)
+bool t_signal::wait(i32 milliseconds)
 {
 	return platform::wait_for_signal(m_data->m_event, milliseconds);
 }

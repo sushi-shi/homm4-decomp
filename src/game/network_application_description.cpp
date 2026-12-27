@@ -19,10 +19,10 @@ t_network_application_description::t_network_application_description(std::string
 }
 
 void t_network_application_description::set_application_data(std::string const& map_name, std::string const& map_description,
-                                                             int map_difficulty, bool has_password, int expansion)
+                                                             i32 map_difficulty, bool has_password, i32 expansion)
 {
-	int name_size = map_name.length() + 1;
-	int size = offsetof(t_network_application_data, text) + name_size + map_description.length() + 1;
+	i32 name_size = map_name.length() + 1;
+	i32 size = offsetof(t_network_application_data, text) + name_size + map_description.length() + 1;
 
 	m_application_data.reset(new char[size]);
 
@@ -41,7 +41,7 @@ void t_network_application_description::set_password(std::string const& password
 	m_password = password;
 }
 
-void t_network_application_description::set_max_players(int max_players)
+void t_network_application_description::set_max_players(i32 max_players)
 {
 	m_max_players = max_players;
 }

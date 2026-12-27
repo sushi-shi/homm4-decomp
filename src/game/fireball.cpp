@@ -148,11 +148,11 @@ void t_area_spell::evaluate_target(t_map_point_2d const& position, t_ai_area_tar
 
 // The cells from which the spell reaches the creature: a square around it in parts of a cell,
 // widened to whole cells.
-static t_map_rect_2d get_target_extent(t_combat_creature const& creature, int radius)
+static t_map_rect_2d get_target_extent(t_combat_creature const& creature, i32 radius)
 {
 	t_map_rect_2d  extent;
 	t_map_point_2d center;
-	int            reach = radius + creature.get_half_footprint_size();
+	i32            reach = radius + creature.get_half_footprint_size();
 
 	center = creature.get_footprint_center();
 
@@ -175,7 +175,7 @@ void t_area_spell::evaluate_overlap(t_combat_creature const& first, t_combat_cre
 {
 	t_map_rect_2d extent;
 	t_map_rect_2d second_extent;
-	int           radius = get_radius();
+	i32           radius = get_radius();
 
 	extent = get_target_extent(first, radius);
 	second_extent = get_target_extent(second, radius);
@@ -272,7 +272,7 @@ t_combat_creature_list t_area_spell::get_targets(t_counted_ptr<t_combat_creature
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
 	t_map_point_2d                   center = get_cell_center(position);
-	int                              radius = get_radius();
+	i32                              radius = get_radius();
 
 	for (; iterator != end; iterator++)
 	{
@@ -331,7 +331,7 @@ void t_area_spell::execute(t_combat_creature& target)
 
 	targets = get_targets(m_caster, m_target);
 
-	int power = m_caster->get_spell_power(m_spell);
+	i32 power = m_caster->get_spell_power(m_spell);
 
 	iterator = targets.begin();
 	list_end = targets.end(); // Never read
@@ -351,7 +351,7 @@ void t_area_spell::execute(t_combat_creature& target)
 	cast(m_caster, m_target, m_caster->get_spell_power(m_spell), false);
 }
 
-void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, int power,
+void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, i32 power,
                           bool mirrored)
 {
 	t_map_point_3d                                                end;
@@ -390,7 +390,7 @@ void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> 
 	m_battlefield.launch_missile(type, *caster, start, end, handler, message);
 }
 
-void t_area_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power)
+void t_area_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, i32 power)
 {
 	t_map_point_2d position;
 
@@ -475,7 +475,7 @@ void t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model> model, t_map_p
 	if (!actor->has_action(k_combat_actor_action_prewalk, k_direction_northeast))
 		actor->set_current_action(k_combat_actor_action_walk);
 
-	int half_size = actor->get_half_footprint_size();
+	i32 half_size = actor->get_half_footprint_size();
 
 	position.row -= half_size;
 	position.column -= half_size;
@@ -506,7 +506,7 @@ void t_area_spell::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point
 	m_battlefield.set_spell(0);
 }
 
-int t_area_spell::get_radius() const
+i32 t_area_spell::get_radius() const
 {
 	return 0x40; // 4 cells
 }
@@ -515,9 +515,9 @@ t_fireball::t_fireball(t_battlefield& battlefield, t_spell spell) : t_area_spell
 {
 }
 
-bool t_fireball::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
+bool t_fireball::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power, bool mirrored)
 {
-	int                     damage = target->modify_spell_damage(caster, power, m_spell);
+	i32                     damage = target->modify_spell_damage(caster, power, m_spell);
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 
 	target->add_damage(damage, caster, false, false, message);
@@ -526,7 +526,7 @@ bool t_fireball::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<
 	return true;
 }
 
-void t_fireball::cast(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, int power, bool mirrored)
+void t_fireball::cast(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, i32 power, bool mirrored)
 {
 	t_missile_type type;
 
@@ -569,7 +569,7 @@ public:
 	t_inferno(t_battlefield& battlefield, t_spell spell);
 
 protected:
-	virtual int  get_radius() const;
+	virtual i32  get_radius() const;
 	virtual void show_impact(t_map_point_2d position, bool mirrored);
 };
 
@@ -579,7 +579,7 @@ t_inferno::t_inferno(t_battlefield& battlefield, t_spell spell) : t_fireball(bat
 {
 }
 
-int t_inferno::get_radius() const
+i32 t_inferno::get_radius() const
 {
 	return 0x70; // 7 cells
 }
@@ -588,14 +588,14 @@ int t_inferno::get_radius() const
 // radius of the spell.
 void t_inferno::show_impact(t_map_point_2d position, bool mirrored)
 {
-	int            distance = get_radius() - t_fireball::get_radius();
+	i32            distance = get_radius() - t_fireball::get_radius();
 	t_map_point_2d target;
 
 	place_fireball(position, mirrored);
 
 	t_direction direction = k_direction_north;
 
-	for (int i = 0; i < 4; i++)
+	for (i32 i = 0; i < 4; i++)
 	{
 		target = position + get_direction_offset(direction) * distance;
 		place_fireball(target, mirrored);
@@ -736,7 +736,7 @@ void t_armageddon::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point
 {
 	t_map_point_2d     cell = get_cell(position);
 	t_combat_creature* creature = m_battlefield.get_creature(cell);
-	int                power = attacker->get_spell_power(m_spell);
+	i32                power = attacker->get_spell_power(m_spell);
 
 	assert(!mirrored);
 	if (creature != 0)
@@ -763,7 +763,7 @@ void t_fireball_releaser::set(t_armageddon* spell)
 // the upper left and out of the sky.
 void t_fireball_releaser::on_idle()
 {
-	int                                                           count = 1;
+	i32                                                           count = 1;
 	t_map_point_2d                                                target;
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_map_point_3d                                                end;
@@ -780,7 +780,7 @@ void t_fireball_releaser::on_idle()
 
 	while (count-- != 0)
 	{
-		int index = random(m_targets.size());
+		i32 index = random(m_targets.size());
 
 		target = m_targets[index];
 		m_targets.erase(m_targets.begin() + index);
@@ -802,14 +802,14 @@ t_map_point_3d t_fireball_releaser::compute_origin(t_map_point_3d const& target,
 	t_map_point_3d result = target;
 	t_map_point_2d cell;
 	t_map_point_3d step = offset << 4;
-	int            length = abs(offset.column);
+	i32            length = abs(offset.column);
 
 	if (length < abs(offset.row))
 		length = abs(offset.row);
 
-	int count = length >> 4;
+	i32 count = length >> 4;
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		sum += step;
 
@@ -835,11 +835,11 @@ public:
 	t_cloud_of_confusion(t_battlefield& battlefield, t_spell spell);
 
 	virtual double ai_weight(t_combat_creature const& target) const;
-	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
+	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power, bool mirrored);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 
 protected:
-	virtual void cast(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, int power, bool mirrored);
+	virtual void cast(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, i32 power, bool mirrored);
 	virtual void show_impact(t_map_point_2d position, bool mirrored);
 };
 
@@ -849,7 +849,7 @@ t_cloud_of_confusion::t_cloud_of_confusion(t_battlefield& battlefield, t_spell s
 {
 }
 
-bool t_cloud_of_confusion::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
+bool t_cloud_of_confusion::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power,
                                    bool mirrored)
 {
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
@@ -877,7 +877,7 @@ double t_cloud_of_confusion::get_cancel_weight(t_combat_creature const& target) 
 	return 0.0;
 }
 
-void t_cloud_of_confusion::cast(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, int power, bool mirrored)
+void t_cloud_of_confusion::cast(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, i32 power, bool mirrored)
 {
 	t_impact_data data;
 
@@ -899,7 +899,7 @@ public:
 	t_choking_gas(t_battlefield& battlefield, t_spell spell);
 
 	virtual double ai_weight(t_combat_creature const& target) const;
-	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
+	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power, bool mirrored);
 
 protected:
 	virtual void show_impact(t_map_point_2d position, bool mirrored);
@@ -911,7 +911,7 @@ t_choking_gas::t_choking_gas(t_battlefield& battlefield, t_spell spell) : t_fire
 {
 }
 
-bool t_choking_gas::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
+bool t_choking_gas::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power, bool mirrored)
 {
 	if (!m_battlefield.check_resistance(*caster, *target, m_spell))
 		return false;

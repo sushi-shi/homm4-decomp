@@ -5,6 +5,7 @@
 #include <assert.h>
 #include <string>
 
+#include "fixed_ints.h"
 #include "abstract_script_action.h"
 #include "abstract_script_expression.h"
 #include "counted_ptr.h"
@@ -15,14 +16,14 @@ template <class t_expression>
 class t_script_set_variable : public t_abstract_script_action
 {
 public:
-	virtual bool read(std::streambuf& stream, int version)
+	virtual bool read(std::streambuf& stream, i32 version)
 	{
 		if (!read_string16(stream, m_variable_name))
 			return false;
 		m_expression_ptr = t_expression::reconstruct(stream, version);
 		return m_expression_ptr.get() != 0;
 	}
-	virtual bool read_from_map(std::streambuf& stream, int version)
+	virtual bool read_from_map(std::streambuf& stream, i32 version)
 	{
 		if (!read_string16(stream, m_variable_name))
 			return false;
@@ -59,15 +60,15 @@ class t_script_set_numeric_variable : public t_script_set_variable<t_abstract_sc
 {
 protected:
 	virtual void execute(t_script_context_hero const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_town const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_object const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_army const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_global const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
 
 template <>
@@ -80,15 +81,15 @@ class t_script_set_boolean_variable : public t_script_set_variable<t_abstract_sc
 {
 protected:
 	virtual void execute(t_script_context_hero const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_town const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_object const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_army const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_global const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
 
 template <>

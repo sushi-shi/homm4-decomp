@@ -21,7 +21,7 @@
 namespace
 {
 	// The columns of the table of creatures.
-	enum t_creature_column : int
+	enum t_creature_column : i32
 	{
 		k_column_keyword,
 		k_column_name,
@@ -53,9 +53,9 @@ namespace
 		t_abilities(t_creature_type type, t_creature_ability ability);
 		t_abilities(t_creature_type type, t_creature_ability ability_1, t_creature_ability ability_2);
 		t_abilities(t_creature_type type, t_creature_ability ability_1, t_creature_ability ability_2,
-		            t_creature_ability ability_3);
+              t_creature_ability ability_3);
 		t_abilities(t_creature_type type, t_creature_ability ability_1, t_creature_ability ability_2,
-		            t_creature_ability ability_3, t_creature_ability ability_4);
+              t_creature_ability ability_3, t_creature_ability ability_4);
 
 		t_creature_type get_type() const
 		{
@@ -123,7 +123,7 @@ namespace
 		{ k_building_dwelling_7, k_creature_thunderbird },
 		{ k_building_dwelling_8, k_creature_behemoth },
 	};
-	int const                 k_dwelling_creature_count = ELEMENTS_OF(k_dwelling_creatures);
+	i32 const                 k_dwelling_creature_count = ELEMENTS_OF(k_dwelling_creatures);
 
 	t_creature_type const k_gathering_storm_creatures[] = {
 		k_creature_goblin_knight,
@@ -131,14 +131,14 @@ namespace
 		k_creature_gargantuan,
 		k_creature_dark_champion,
 	};
-	int const             k_gathering_storm_count = ELEMENTS_OF(k_gathering_storm_creatures);
+	i32 const             k_gathering_storm_count = ELEMENTS_OF(k_gathering_storm_creatures);
 
 	t_creature_type const k_winds_of_war_creatures[] = {
 		k_creature_catapult,
 		k_creature_frenzied_gnasher,
 		k_creature_mega_dragon,
 	};
-	int const             k_winds_of_war_count = ELEMENTS_OF(k_winds_of_war_creatures);
+	i32 const             k_winds_of_war_count = ELEMENTS_OF(k_winds_of_war_creatures);
 
 	t_creature_traits k_creature_traits[k_creature_count];
 
@@ -239,7 +239,7 @@ static std::vector<t_string_pair> const& get_definitions()
 	s_definitions_made = true;
 	pair.value = 0;
 	s_definitions.reserve(k_creature_count);
-	for (int i = 0; i < k_creature_count; i++)
+	for (i32 i = 0; i < k_creature_count; i++)
 	{
 		pair.name = get_keyword(t_creature_type(i));
 		s_definitions.push_back(pair);
@@ -281,7 +281,7 @@ t_abilities::t_abilities(t_creature_type type, t_creature_ability ability_1, t_c
 
 static void set_abilities()
 {
-	for (int i = 0; i < ELEMENTS_OF(k_abilities); i++)
+	for (i32 i = 0; i < ELEMENTS_OF(k_abilities); i++)
 	{
 		t_creature_type type = k_abilities[i].get_type();
 
@@ -290,14 +290,14 @@ static void set_abilities()
 		t_creature_traits& traits = k_creature_traits[type];
 
 		traits.ability_list = k_abilities[i];
-		for (int j = 0; j < traits.ability_list.size(); j++)
+		for (i32 j = 0; j < traits.ability_list.size(); j++)
 			traits.abilities.set(traits.ability_list[j]);
 	}
 }
 
 static void set_creature_dwellings()
 {
-	for (unsigned int i = 0; i < k_dwelling_creature_count; i++)
+	for (u32 i = 0; i < k_dwelling_creature_count; i++)
 	{
 		t_creature_type creature = k_dwelling_creatures[i].creature;
 
@@ -315,7 +315,7 @@ static t_bitmap_pool& get_portraits_52()
 
 static void set_portraits()
 {
-	for (int i = 0; i < k_creature_count; i++)
+	for (i32 i = 0; i < k_creature_count; i++)
 		k_creature_traits[i].portrait = get_portraits_52().find(get_keyword(t_creature_type(i)));
 }
 
@@ -381,7 +381,7 @@ static void read_traits()
 	}
 
 	bool         enabled;
-	unsigned int i;
+	u32 i;
 
 	enabled = get_installed_expansion() >= 1;
 	for (i = 0; i < k_gathering_storm_count; i++)
@@ -411,7 +411,7 @@ t_creature_traits const& get_traits(t_creature_type type)
 	return k_creature_traits[type];
 }
 
-std::string get_creature_name(t_creature_type type, int count, bool with_article, bool capitalize)
+std::string get_creature_name(t_creature_type type, i32 count, bool with_article, bool capitalize)
 {
 	std::string              name;
 	t_creature_traits const& traits = get_traits(type);
@@ -449,7 +449,7 @@ static t_bitmap_pool& get_portraits_82()
 	return s_portraits_82;
 }
 
-t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, int size)
+t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, i32 size)
 {
 	assert(type != k_creature_none);
 	read_traits();
@@ -521,7 +521,7 @@ t_creature_spell_library::t_creature_spell_library()
 		{ k_creature_evil_sorceress, k_spell_mass_slow },
 		{ k_creature_dark_champion, k_spell_terror },
 	};
-	int                    i;
+	i32                    i;
 
 	for (i = 0; i < k_creature_count; i++)
 		m_default_spells[i] = k_spell_none;
@@ -596,7 +596,7 @@ t_missile_type get_missile_type(t_creature_type type)
 			{ k_creature_evil_sorceress, k_missile_magic },
 			{ k_creature_catapult, k_missile_fireball_2 },
 		};
-		int                      i;
+		i32                      i;
 
 		s_missiles_set = true;
 		for (i = 0; i < k_creature_count; i++)
@@ -620,7 +620,7 @@ static t_external_string const k_army_size_names[][k_article_type_count] = {
 	{ t_external_string("thousands.creatures"), t_external_string("thousands.a.creatures"), t_external_string("thousands.the.creatures") },
 };
 
-std::string get_army_size_name(int count, t_article_type article)
+std::string get_army_size_name(i32 count, t_article_type article)
 {
 	if (count < 5)
 		return k_army_size_names[0][article];

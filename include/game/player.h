@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "abstract_grail_data_source.h"
 #include "adventure_object.h"
 #include "ai_importance.h"
@@ -65,7 +66,7 @@ public:
 	};
 
 	t_player(t_adventure_map* map);
-	t_player(t_adventure_map* map, bool is_computer, int team);
+	t_player(t_adventure_map* map, bool is_computer, i32 team);
 
 	void add(t_caravan* caravan);
 	void add(t_adv_dwelling* dwelling);
@@ -98,8 +99,8 @@ public:
 	void                 eliminate();
 	void                 force_elimination(); // at the next check, whatever the player still has
 	void                 force_garrison_visits(); // the heroes in the towns learn what these teach
-	void                 fractional_gain(t_material material, int amount); // in 256ths
-	void                 gain(t_material material, int amount);
+	void                 fractional_gain(t_material material, i32 amount); // in 256ths
+	void                 gain(t_material material, i32 amount);
 	void                 gain(t_material_array const& materials);
 	t_town_type          get_alignment() const
 	{
@@ -107,12 +108,12 @@ public:
 	}
 	t_army_array*       get_armies();
 	t_army_array const* get_armies() const;
-	int                 get_battle_score() const
+	i32                 get_battle_score() const
 	{
 		return m_battle_score;
 	}
-	unsigned char       get_building_delay() const; // in days, after a town has built
-	unsigned int        get_battles_won() const
+	u8       get_building_delay() const; // in days, after a town has built
+	u32        get_battles_won() const
 	{
 		return m_battles_won;
 	}
@@ -137,17 +138,17 @@ public:
 		return m_funds;
 	}
 	t_garrison_list const&  get_garrisons() const;
-	t_material_array        get_income(int day) const;
-	void                    get_income_text(int day, int material, std::string& text);
-	unsigned int            get_last_event_tick() const;
-	int                     get_lighthouse_count() const
+	t_material_array        get_income(i32 day) const;
+	void                    get_income_text(i32 day, i32 material, std::string& text);
+	u32            get_last_event_tick() const;
+	i32                     get_lighthouse_count() const
 	{
 		return m_lighthouse_count;
 	}
-	int                      get_magic_dampener_bonus() const;
-	float                    get_material_value(int material) const;
+	i32                      get_magic_dampener_bonus() const;
+	float                    get_material_value(i32 material) const;
 	t_material_values const& get_material_values() const;
-	unsigned short           get_max_level() const
+	u16           get_max_level() const
 	{
 		return m_max_level;
 	}
@@ -155,26 +156,26 @@ public:
 	{
 		return m_name;
 	}
-	int           get_necromancy_amplifier_bonus() const;
-	u32           get_network_id() const
+	i32           get_necromancy_amplifier_bonus() const;
+	u32 get_network_id() const
 	{
 		return m_network_id;
 	}
-	int                get_obelisk_count(t_obelisk_color color) const;
+	i32                get_obelisk_count(t_obelisk_color color) const;
 	std::string const& get_password() const;
-	int                get_quests_completed_count() const
+	i32                get_quests_completed_count() const
 	{
 		return m_quests_completed;
 	}
 	t_memory_buffer&        get_replay_shroud_buffer();
 	t_memory_buffer&        get_replay_terrain_buffer();
 	t_sanctuary_list const& get_sanctuary_list() const;
-	int                     get_team() const
+	i32                     get_team() const
 	{
 		return m_team;
 	}
-	int              get_total_army_experience() const;
-	int              get_town_count() const
+	i32              get_total_army_experience() const;
+	i32              get_town_count() const
 	{
 		return m_towns->size();
 	}
@@ -184,16 +185,16 @@ public:
 	}
 	t_town_list*     get_towns();
 	t_material_array get_valued_funds(t_material_array const& funds) const;
-	float            get_weekly_creature_growth(int level) const;
+	float            get_weekly_creature_growth(i32 level) const;
 	virtual bool     gets_global_grail_effects(t_town_type town_type) const;
-	bool             has_key(int color) const;
+	bool             has_key(i32 color) const;
 	bool             has_lost() const;
 	bool             has_max_level() const
 	{
 		return m_has_max_level;
 	}
 	bool has_password() const;
-	void inc_battle_score(int score)
+	void inc_battle_score(i32 score)
 	{
 		assert(score >= 0);
 		m_battles_won++;
@@ -214,10 +215,10 @@ public:
 	{
 		return m_is_local;
 	}
-	void mark_visibility(int player_number, t_map_segment_overlay<t_tile_visibility_data>& overlay) const;
+	void mark_visibility(i32 player_number, t_map_segment_overlay<t_tile_visibility_data>& overlay) const;
 	void on_begin_turn();
 	void on_end_turn();
-	bool read(std::streambuf& stream, int map_version);
+	bool read(std::streambuf& stream, i32 map_version);
 	void record_replay_shroud();
 	bool seen_town_booster(t_town_building building) const
 	{
@@ -240,13 +241,13 @@ public:
 		m_is_computer = is_computer;
 	}
 	void set_funds(t_material_array const& funds);
-	void set_key(int color, bool value);
+	void set_key(i32 color, bool value);
 	void set_network_player_id(u32 id)
 	{
 		m_network_id = id;
 	}
 	void set_material_values(t_material_values const& values);
-	void set_max_level(unsigned short level)
+	void set_max_level(u16 level)
 	{
 		m_max_level = level;
 		m_has_max_level = true;
@@ -286,23 +287,23 @@ public:
 		m_is_computer = is_computer;
 		m_network_id = network_id;
 	}
-	void spend(t_material material, int amount);
+	void spend(t_material material, i32 amount);
 	void spend(t_material_array const& materials);
 	bool write(std::streambuf& stream) const;
 
-	void                    ai_calculate_reserved_funds(int day);
-	void                    ai_calculate_resource_demand(int day);
+	void                    ai_calculate_reserved_funds(i32 day);
+	void                    ai_calculate_resource_demand(i32 day);
 	float                   ai_get_artifact_value(t_artifact_level level) const;
-	int                     ai_get_discretionary_amount(int material) const;
+	i32                     ai_get_discretionary_amount(i32 material) const;
 	t_material_array const& ai_get_discretionary_funds() const;
-	void                    ai_set_discretionary_amount(int material, int amount);
+	void                    ai_set_discretionary_amount(i32 material, i32 amount);
 	void                    ai_set_discretionary_funds(t_material_array const& funds);
 	void                    ai_spend_discretionary(t_material_array const& materials);
 	void                    ai_start_turn(t_adventure_map& map);
 
 protected:
 	void ai_calculate_artifact_values();
-	void ai_calculate_artifact_values(t_creature_array const& army, int* counts);
+	void ai_calculate_artifact_values(t_creature_array const& army, i32* counts);
 	void common_construct();
 	void net_send_funds(); // tells the other computers
 
@@ -316,8 +317,8 @@ private:
 	t_material_array                                    m_ai_reserved_funds;
 	t_town_type                                         m_alignment;
 	t_counted_ptr<t_army_array>                         m_armies;
-	int                                                 m_battle_score;
-	unsigned int                                        m_battles_won;
+	i32                                                 m_battle_score;
+	u32                                        m_battles_won;
 	t_caravan_set                                       m_caravans;
 	t_player_color                                      m_color;
 	bool                                                m_is_computer;
@@ -333,31 +334,31 @@ private:
 	t_counted_ptr<t_army_array>                         m_graveyards;
 	bool                                                m_keys[k_key_count];
 	std::string                                         m_unknown_f4; // Unused: nothing names it, and no saved game has it
-	int                                                 m_lighthouse_count;
+	i32                                                 m_lighthouse_count;
 	bool                                                m_is_local; // plays at this computer
 	t_material_values                                   m_material_values;
-	unsigned short                                      m_max_level; // 65535 without a limit
+	u16                                      m_max_level; // 65535 without a limit
 	std::vector<t_counted_ptr<t_mine> >                 m_mines;
 	std::string                                         m_name;
-	u32                                                 m_network_id;
-	int                                                 m_quests_completed;
-	int                                                 m_obelisk_counts[k_obelisk_color_count]; // that the player visited
+	u32                                       m_network_id;
+	i32                                                 m_quests_completed;
+	i32                                                 m_obelisk_counts[k_obelisk_color_count]; // that the player visited
 	t_garrison_list                                     m_garrisons;
 	std::vector<t_counted_ptr<t_adventure_object> >     m_objects; // all of the above, too
 	std::string                                         m_password;
 	std::vector<t_counted_ptr<t_quest_origin_site> >    m_quest_origin_sites; // the quests that were taken on
 	t_memory_buffer                                     m_replay_shroud;
-	unsigned int                                        m_last_event_tick;
+	u32                                        m_last_event_tick;
 	t_memory_buffer                                     m_replay_terrain;
 	t_sanctuary_list                                    m_sanctuaries;
 	std::bitset<k_town_building_count>                  m_seen_town_boosters;
-	int                                                 m_team;
+	i32                                                 m_team;
 	t_counted_ptr<t_town_list>                          m_towns;
 };
 
 void receive_player_funds(t_adventure_frame* frame, t_network_message* message);
 
-int calculate_battle_victory_points(t_creature_array const& winner, t_creature_array const& loser,
+i32 calculate_battle_victory_points(t_creature_array const& winner, t_creature_array const& loser,
                                     t_creature_array const& winner_ally, t_creature_array const& loser_ally,
                                     t_map_size size);
 
@@ -387,6 +388,6 @@ inline bool is_ally(t_player const* left, t_player const* right)
 // then tell what was in the way.
 t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_point const& start, t_adv_map_point& destination,
                           t_creature_array* army, t_town const* excluded_town, bool* enemy_near, bool* no_space,
-                          bool avoid_enemies, int minimum_distance, bool* too_near);
+                          bool avoid_enemies, i32 minimum_distance, bool* too_near);
 
 #endif

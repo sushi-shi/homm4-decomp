@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_group_window.h"
 #include "bitmap_layer_window.h"
@@ -47,13 +48,13 @@ struct t_player_setup_controls
 	t_button*              alignment_up_button;
 	t_color_button_images  color_down_images;
 	t_color_button_images  color_up_images;
-	int                    unknown_3c[4]; // Unused
+	i32                    unknown_3c[4]; // Unused
 	t_bitmap_group_window* team_banner;
 	t_bitmap_group_window* team_number;
-	int                    unknown_54[2]; // Unused
+	i32                    unknown_54[2]; // Unused
 	t_text_edit_window*    name_window;
 	t_window*              background; // t_window is ours, not proven
-	int                    unknown_64[2]; // Unused
+	i32                    unknown_64[2]; // Unused
 	t_window*              window;        // has all the others
 };
 
@@ -74,24 +75,24 @@ public:
 	{
 		return m_setups;
 	}
-	int get_turn_duration() const;
+	i32 get_turn_duration() const;
 
 private:
 	void           begin(t_button* button);
 	void           cancel(t_button* button);
-	void           change_alignment(t_button* button, int player, int change);
-	void           change_color(t_button* button, int player, int change);
+	void           change_alignment(t_button* button, i32 player, i32 change);
+	void           change_color(t_button* button, i32 player, i32 change);
 	void           create_controls();
 	t_screen_point find_location(std::string const& name) const;
 	void           guard_clicked(t_button* button);
-	void           human_checkbox_click(t_button* button, int player);
+	void           human_checkbox_click(t_button* button, i32 player);
 	void           options_decrease_difficulty(t_button* button);
 	void           options_increase_difficulty(t_button* button);
-	void           set_alignment(int player, t_town_type alignment);
-	void           set_color(int player, t_player_color color);
+	void           set_alignment(i32 player, t_town_type alignment);
+	void           set_color(i32 player, t_player_color color);
 	void           set_controls();
 	void           set_difficulty(t_difficulty difficulty);
-	void           set_human(int player, bool human);
+	void           set_human(i32 player, bool human);
 
 	t_cached_ptr<t_bitmap_group>         m_arrow_bitmaps;
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;
@@ -114,10 +115,10 @@ private:
 	t_counted_ptr<t_text_window>         m_description_text;
 	t_player_setup                       m_setups[k_max_players];
 	t_player_setup_controls              m_controls[k_max_players];
-	int                                  m_team_numbers[k_max_players]; // from 0, in the order of the players
+	i32                                  m_team_numbers[k_max_players]; // from 0, in the order of the players
 	t_counted_ptr<t_window>              m_unknown_4b8; // Never read: only the constructor sets it to 0
 	t_counted_ptr<t_window>              m_unknown_4bc; // Never read: only the constructor sets it to 0
-	int                                  m_turn_duration_index;
+	i32                                  m_turn_duration_index;
 };
 
 extern t_external_string const k_text_player;

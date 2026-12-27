@@ -5,9 +5,10 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "script_context_type.h"
 
-enum t_script_numeric_expression_type : int
+enum t_script_numeric_expression_type : i32
 {
 	k_script_numeric_creatures_in_army,
 	k_script_numeric_day,
@@ -33,7 +34,7 @@ enum t_script_numeric_expression_type : int
 	k_script_numeric_expression_type_count
 };
 
-enum t_script_boolean_expression_type : int
+enum t_script_boolean_expression_type : i32
 {
 	k_script_boolean_and,
 	k_script_boolean_army_has_alignment,

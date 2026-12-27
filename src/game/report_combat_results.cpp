@@ -41,7 +41,7 @@ void auto_distribute_booty(t_creature_array& creatures, t_artifact_list& artifac
 		return;
 
 	t_creature_stack* taker = 0;
-	int               i;
+	i32               i;
 
 	i = 0;
 	while (i < t_creature_array::k_size && taker == 0)
@@ -90,18 +90,18 @@ t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, 
 	if (hero == 0)
 		return 0;
 
-	int percentage = hero->get_skill_power(k_skill_resurrection);
-	int i;
+	i32 percentage = hero->get_skill_power(k_skill_resurrection);
+	i32 i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (losses[i].get_creature() == 0)
 			continue;
 		if (losses[i].has_ability(k_ability_undead) || losses[i].has_ability(k_ability_mechanical)
-		    || losses[i].has_ability(k_ability_elemental))
+      || losses[i].has_ability(k_ability_elemental))
 			continue;
 
-		int count = losses[i].get_number() * percentage / 100;
+		i32 count = losses[i].get_number() * percentage / 100;
 
 		if (count < 1)
 			continue;
@@ -113,7 +113,7 @@ t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, 
 }
 
 // The experience that a hero of the first level raises, by mastery, from none on.
-static int const k_necromancy_limits[] = {40, 40, 80, 120, 160, 200};
+static i32 const k_necromancy_limits[] = {40, 40, 80, 120, 160, 200};
 
 static t_creature_type k_necromancy_creatures[] = {k_creature_skeleton, k_creature_skeleton, k_creature_skeleton,
                                                    k_creature_ghost,    k_creature_ghost,    k_creature_vampire};
@@ -128,17 +128,17 @@ static t_creature_type k_necromancy_creatures[] = {k_creature_skeleton, k_creatu
 void do_necromancy(t_creature_array& army, t_player* player, t_creature_array const& losses, t_hero** hero,
                    t_creature_array& raised)
 {
-	int experience = 0;
-	int number = 0;
+	i32 experience = 0;
+	i32 number = 0;
 
 	*hero = army.get_most_powerful_skill(k_skill_necromancy);
 	if (*hero == 0)
 		return;
 
 	t_skill_mastery mastery = (*hero)->get_skill(k_skill_necromancy);
-	int             percentage = (*hero)->get_skill_power(k_skill_necromancy);
-	int             limit = k_necromancy_limits[mastery + 1];
-	int             i;
+	i32             percentage = (*hero)->get_skill_power(k_skill_necromancy);
+	i32             limit = k_necromancy_limits[mastery + 1];
+	i32             i;
 
 	limit += limit * ((*hero)->get_level() - 1) / 10;
 	if (player != 0)
@@ -157,10 +157,10 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 		if (creature == 0)
 			continue;
 		if (creature->has_ability(k_ability_undead) || creature->has_ability(k_ability_mechanical)
-		    || creature->has_ability(k_ability_elemental))
+      || creature->has_ability(k_ability_elemental))
 			continue;
 
-		int value = creature->get_experience_value(-1) * percentage / 100;
+		i32 value = creature->get_experience_value(-1) * percentage / 100;
 
 		if (value < 1)
 			continue;
@@ -180,8 +180,8 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 		return;
 
 	t_creature_type type = k_necromancy_creatures[i];
-	int             creature_experience = get_traits(type).experience;
-	int             count = (experience + creature_experience / 2) / creature_experience;
+	i32             creature_experience = get_traits(type).experience;
+	i32             count = (experience + creature_experience / 2) / creature_experience;
 
 	if (count > number)
 		count = number;
@@ -249,7 +249,7 @@ static void strip_of_artifacts(t_creature_stack* stack, t_artifact_list& artifac
 
 void strip_artifacts(t_creature_array& army, t_artifact_list& artifacts)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -279,10 +279,10 @@ void report_combat_results(t_creature_array** armies, t_player** players, t_crea
                            t_combat_escape_data const& escape_data)
 {
 	show_combat_results(armies, players[0] == 0 || !players[0]->is_local() || players[0]->is_computer(), losses, result, window, in_town,
-	                    leaders, escape_data);
+                     leaders, escape_data);
 }
 
-void send_combat_report(t_creature_array** armies, int const* player_numbers, t_creature_array const* losses,
+void send_combat_report(t_creature_array** armies, i32 const* player_numbers, t_creature_array const* losses,
                         t_combat_result result, t_town const* town, t_counted_ptr<t_creature_stack> (&leaders)[2],
                         t_combat_escape_data const& escape_data)
 {
@@ -290,11 +290,11 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 	{
 		t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_report);
 		t_network_message*               message = message_ptr;
-		int                              i;
+		i32                              i;
 
 		for (i = 0; i < 2; i++)
 		{
-			put<signed char>(*message, player_numbers[i]);
+			put<i8>(*message, player_numbers[i]);
 
 			t_creature_array leader;
 
@@ -302,7 +302,7 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 			if (!armies[i]->write(*message) || !losses[i].write(*message) || !leader.write(*message))
 				return;
 		}
-		put<signed char>(*message, result);
+		put<i8>(*message, result);
 		put<bool>(*message, town != 0);
 		if (!escape_data.write(*message))
 			return;
@@ -332,11 +332,11 @@ void receive_combat_report(t_adventure_frame* frame, t_adventure_map* map, std::
 		t_counted_ptr<t_creature_stack>         leaders[2];
 		t_combat_escape_data                    escape_data;
 		t_creature_array*                       armies[2];
-		int                                     i;
+		i32                                     i;
 
 		for (i = 0; i < 2; i++)
 		{
-			int player_number = get<signed char>(stream);
+			i32 player_number = get<i8>(stream);
 
 			army_ptrs[i] = new t_creature_array_wrapper(map, player_number, k_creature_array_wrapper_movement);
 			armies[i] = army_ptrs[i];
@@ -348,7 +348,7 @@ void receive_combat_report(t_adventure_frame* frame, t_adventure_map* map, std::
 			leaders[i] = &leader[0];
 		}
 
-		t_combat_result result = static_cast<t_combat_result>(get<signed char>(stream));
+		t_combat_result result = static_cast<t_combat_result>(get<i8>(stream));
 		bool            in_town = get<bool>(stream);
 
 		if (!escape_data.read(stream))
@@ -366,7 +366,7 @@ static t_external_string const k_text_retreat("resurrect_heroes_post_retreat.mis
 // The creatures are gone, and the heroes are dead.
 static void kill_heroes(t_creature_array& army)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -454,7 +454,7 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 		if (resurrects[side])
 		{
 			resurrect_heroes(*armies[side], texts[side], window);
-			for (int i = 0; i < t_creature_array::k_size; i++)
+			for (i32 i = 0; i < t_creature_array::k_size; i++)
 			{
 				if (losses[side][i].get_hero() != 0)
 					losses[side].clear(i);
@@ -484,7 +484,7 @@ static void distribute_booty(t_window* window, t_creature_array* winner, t_playe
 					text = k_text_booty_plural;
 
 				t_counted_ptr<t_dialog_booty> dialog = new t_dialog_booty(window, map->get_map_window()->get_frame(), *winner,
-				                                                          artifacts, k_text_booty_title, text);
+                                                              artifacts, k_text_booty_title, text);
 
 				dialog->run_modal();
 			}
@@ -546,7 +546,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
                                 t_player* loser_player, t_adv_map_point const& location, t_town* town,
                                 t_artifact_list& artifacts, bool keeps_artifacts)
 {
-	int     i;
+	i32     i;
 	t_hero* hero;
 
 	if (!keeps_artifacts)
@@ -583,7 +583,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 			return;
 
 		double nearest_distance = 99999999.0;
-		int    nearest = 0;
+		i32    nearest = 0;
 
 		for (i = 0; i < towns->size(); i++)
 		{
@@ -600,7 +600,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 
 	t_adventure_map* map = town->get_map();
 	t_player_color   color = loser_player->get_color();
-	int              player_number = map->get_player_number(color);
+	i32              player_number = map->get_player_number(color);
 	std::string      heroes;
 	bool             is_first = true;
 	bool             has_prisoners = false;
@@ -650,7 +650,7 @@ static void grab_artifacts(t_creature_array** armies, t_artifact_list& artifacts
 // Puts what is left of the army at its town. Which town that is was settled before the combat
 // (t_combat_escape_data::find_towns).
 static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array* army, t_player* player,
-                                          t_adv_map_point const& point, unsigned int const& town_id,
+                                          t_adv_map_point const& point, u32 const& town_id,
                                           t_counted_ptr<t_army>& new_army)
 {
 	assert(army != 0);
@@ -663,7 +663,7 @@ static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array
 	new_army = new t_army(army);
 
 	t_player_color color = player->get_color();
-	int            player_number = map->get_player_number(color);
+	i32            player_number = map->get_player_number(color);
 
 	new_army->set_owner(player_number);
 	new_army->place(*map, point);
@@ -677,9 +677,9 @@ static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array
 // Only the heroes get away, all but dead, and with no more than 3.1 points of movement (the game
 // counts in hundredths).
 static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
-                         unsigned int const& town_id, t_counted_ptr<t_army>& new_army)
+                         u32 const& town_id, t_counted_ptr<t_army>& new_army)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -702,7 +702,7 @@ static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player*
 // An army that has paid keeps all that it has, and so does one that leaves by Town Gate, which
 // costs nothing.
 static void surrender_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
-                           unsigned int const& town_id, t_counted_ptr<t_army>& new_army)
+                           u32 const& town_id, t_counted_ptr<t_army>& new_army)
 {
 	transfer_army_to_nearest_town(map, &army, player, point, town_id, new_army);
 }
@@ -734,7 +734,7 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 		army_location = armies[1]->get_position();
 
 	t_adv_map_point point;
-	unsigned int    town_id;
+	u32    town_id;
 
 	switch (result)
 	{
@@ -813,7 +813,7 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	}
 	if (!keeps_artifacts)
 		distribute_booty(window, winner_army, winner_player, loser_army, loser_player, is_real_army, location, army_location,
-		                 artifacts, map);
+                   artifacts, map);
 }
 
 // The winner resurrects, raises undead and learns from the combat. For a human player the
@@ -821,7 +821,7 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 static void post_combat_victor(t_creature_array& army, t_player* player, t_creature_array const& losses,
                                t_creature_array const& enemy_losses, t_town* town, t_adventure_frame* frame)
 {
-	int              experience = enemy_losses.get_experience_value();
+	i32              experience = enemy_losses.get_experience_value();
 	t_creature_array resurrected;
 	t_creature_array undead;
 	t_hero*          necromancer = 0;
@@ -878,7 +878,7 @@ void post_process_apply_combat_results(t_creature_array** armies, t_player** pla
                                        t_town* town)
 {
 	t_adventure_map* map = armies[0]->get_map();
-	int              i;
+	i32              i;
 
 	if (map == 0)
 		map = armies[1]->get_map();

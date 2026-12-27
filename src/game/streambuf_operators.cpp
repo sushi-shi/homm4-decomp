@@ -16,7 +16,7 @@ char const* t_streambuf_write_failure::what() const noexcept
 
 bool read_string16(std::streambuf& stream, std::string& result)
 {
-	unsigned short length;
+	u16 length;
 
 	if (read(stream, &length, sizeof(length)) != sizeof(length))
 		return false;
@@ -27,7 +27,7 @@ bool read_string16(std::streambuf& stream, std::string& result)
 
 	while (length > 0)
 	{
-		unsigned short chunk_length = length > sizeof(chunk) ? sizeof(chunk) : length;
+		u16 chunk_length = length > sizeof(chunk) ? sizeof(chunk) : length;
 
 		if (read(stream, chunk, chunk_length) != chunk_length)
 			return false;

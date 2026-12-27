@@ -4,6 +4,7 @@
 
 #include <list>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "combat_action_message.h"
@@ -40,15 +41,15 @@ struct t_combat_escape_data;
 class t_combat_window : public t_window, public t_network_message_processor
 {
 public:
-	t_combat_window(t_combat_context* context, t_window* parent, t_combat_escape_data const* escape_data, int seed);
+	t_combat_window(t_combat_context* context, t_window* parent, t_combat_escape_data const* escape_data, i32 seed);
 	t_combat_window(t_saved_combat& saved_combat, t_window* parent);
-	t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses, t_combat_escape_data const* escape_data,
-	                t_town_image_level castle_level, t_town_type town_type, bool in_town, bool is_garrison,
-	                t_town_type attacker_boat_type, t_town_type defender_boat_type, int seed);
+	t_combat_window(t_combat_context* context, t_window* parent, i32 const* dampener_bonuses, t_combat_escape_data const* escape_data,
+                 t_town_image_level castle_level, t_town_type town_type, bool in_town, bool is_garrison,
+                 t_town_type attacker_boat_type, t_town_type defender_boat_type, i32 seed);
 	virtual ~t_combat_window();
 
 	virtual bool key_down(t_key_event event);
-	virtual bool menu_click(int item);
+	virtual bool menu_click(i32 item);
 	virtual void message_processed();
 	virtual void on_close();
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
@@ -159,7 +160,7 @@ private:
 	void cancel_spell_click(t_button* button);
 	void cast_spell_click(t_button* button);
 	void create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
-	                        t_town_type defender_boat_type, i32 seed);
+                         t_town_type defender_boat_type, i32 seed);
 	void create_buttons(t_window* background);
 	void create_displays(t_window* background);
 	void defend_click(t_button* button);
@@ -209,7 +210,7 @@ private:
 	t_button*                                m_options_button;
 	t_message_list                           m_messages; // that wait until the battlefield is ready
 	t_counted_const_ptr<t_combat_creature>   m_ready_creature;
-	u32                                      m_remote_opponent_player_id;
+	u32                            m_remote_opponent_player_id;
 	t_combat_result                          m_result;
 	t_button*                                m_retreat_button;
 	t_bitmap_layer_window*                   m_shots_icon;

@@ -5,6 +5,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "abstract_tile.h"
 #include "counted_object.h"
 #include "map_point_2d.h"
@@ -42,23 +43,23 @@ public:
 	void                                             establish_transitions();
 	t_metatile_map const&                            get_metatile_map() const;
 	t_screen_point                                   get_screen_point(t_map_point_2d const& point) const;
-	int                                              get_size() const;
+	i32                                              get_size() const;
 	t_battlefield_terrain_tile&                      get_tile(t_map_point_2d const& point);
 	t_battlefield_terrain_tile const&                get_tile(t_map_point_2d const& point) const;
-	int                                              get_tile_row_end(int row) const;
-	int                                              get_tile_row_start(int row) const;
+	i32                                              get_tile_row_end(i32 row) const;
+	i32                                              get_tile_row_start(i32 row) const;
 	t_battlefield_terrain_tile_vertex&               get_tile_vertex(t_map_point_2d const& point);
 	t_battlefield_terrain_tile_vertex const&         get_tile_vertex(t_map_point_2d const& point) const;
 	t_quad<t_battlefield_terrain_tile_vertex&>       get_tile_vertex_quad(t_map_point_2d const& point);
 	t_quad<t_battlefield_terrain_tile_vertex const&> get_tile_vertex_quad(t_map_point_2d const& point) const;
-	int                                              get_tile_vertex_row_end(int row) const;
-	int                                              get_tile_vertex_row_start(int row) const;
-	int                                              get_vertex_size() const;
+	i32                                              get_tile_vertex_row_end(i32 row) const;
+	i32                                              get_tile_vertex_row_start(i32 row) const;
+	i32                                              get_vertex_size() const;
 	bool                                             is_valid(t_map_point_2d const& point) const;
 	bool                                             read(std::streambuf& stream);
 	void                                             recalculate_vertex_lighting();
 	// The corners around may differ in height only a little, so they are moved too.
-	void                                             reset_height(t_map_point_2d const& point, int height);
+	void                                             reset_height(t_map_point_2d const& point, i32 height);
 	void                                             set_river_height();
 	bool                                             write(std::streambuf& stream) const;
 

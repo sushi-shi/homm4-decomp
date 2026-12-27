@@ -18,14 +18,14 @@ t_abstract_script_action::t_factory const* g_factory_ptr_table[k_script_action_t
 
 t_counted_ptr<t_abstract_script_action> t_abstract_script_action::reconstruct_from_map(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	return reconstruct_from_map(stream, version);
 }
 
 // Retail bug: an unknown keyword gives a null pointer, and the call of read_from_map crashes.
 t_counted_ptr<t_abstract_script_action> t_abstract_script_action::reconstruct_from_map(std::streambuf& stream,
-                                                                                       int             version)
+                                                                                       i32             version)
 {
 	t_counted_ptr<t_abstract_script_action> result = construct(stream);
 
@@ -38,7 +38,7 @@ t_counted_ptr<t_abstract_script_action> t_abstract_script_action::reconstruct_fr
 	return result;
 }
 
-t_counted_ptr<t_abstract_script_action> t_abstract_script_action::reconstruct(std::streambuf& stream, int version)
+t_counted_ptr<t_abstract_script_action> t_abstract_script_action::reconstruct(std::streambuf& stream, i32 version)
 {
 	t_counted_ptr<t_abstract_script_action> result = construct(stream);
 
@@ -60,12 +60,12 @@ t_counted_ptr<t_abstract_script_action> t_abstract_script_action::construct(std:
 		return 0;
 	// Every type must have entered its factory by now.
 	assert(std::find(g_factory_ptr_table, g_factory_ptr_table + k_script_action_type_count,
-	                 static_cast<t_factory const*>(0))
-	       == g_factory_ptr_table + k_script_action_type_count);
+                  static_cast<t_factory const*>(0))
+        == g_factory_ptr_table + k_script_action_type_count);
 	return g_factory_ptr_table[type]->create();
 }
 
-bool t_abstract_script_action::read(std::streambuf& stream, int version)
+bool t_abstract_script_action::read(std::streambuf& stream, i32 version)
 {
 	return true;
 }
@@ -90,7 +90,7 @@ bool t_abstract_script_action::pending_removal()
 	return m_removal_flag;
 }
 
-int t_abstract_script_action::get_version()
+i32 t_abstract_script_action::get_version()
 {
 	return 6;
 }

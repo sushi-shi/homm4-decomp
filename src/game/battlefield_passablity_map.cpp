@@ -8,7 +8,7 @@
 namespace
 {
 	// Never read: write() has it.
-	int k_version = 1;
+	i32 k_version = 1;
 }
 
 t_battlefield_passablity_map::t_battlefield_passablity_map()
@@ -16,9 +16,9 @@ t_battlefield_passablity_map::t_battlefield_passablity_map()
 }
 
 // Never called.
-t_battlefield_passablity_map::t_battlefield_passablity_map(int size, int tile_height, t_screen_point const& view_size,
-                                                           signed char const& value)
-	: t_isometric_map<signed char>(size, tile_height, view_size, value)
+t_battlefield_passablity_map::t_battlefield_passablity_map(i32 size, i32 tile_height, t_screen_point const& view_size,
+                                                           i8 const& value)
+	: t_isometric_map<i8>(size, tile_height, view_size, value)
 {
 }
 
@@ -28,11 +28,11 @@ t_battlefield_passablity_map::~t_battlefield_passablity_map()
 
 // The rows follow each other from the last to the first, and nobody checks
 // whether they are all there.
-void t_battlefield_passablity_map::read(std::streambuf& stream, int version)
+void t_battlefield_passablity_map::read(std::streambuf& stream, i32 version)
 {
-	int            map_version = ::get<int>(stream); // nobody looks at the version
-	int            size = ::get<int>(stream);
-	int            tile_height = ::get<int>(stream);
+	i32            map_version = ::get<i32>(stream); // nobody looks at the version
+	i32            size = ::get<i32>(stream);
+	i32            tile_height = ::get<i32>(stream);
 	t_screen_point view_size;
 
 	stream >> view_size;
@@ -45,7 +45,7 @@ void t_battlefield_passablity_map::read(std::streambuf& stream, int version)
 	{
 		point.column = get_row_start(point.row);
 
-		int row_end = get_row_end(point.row);
+		i32 row_end = get_row_end(point.row);
 
 		::read(stream, &get(point), row_end - point.column);
 	}
@@ -66,7 +66,7 @@ void t_battlefield_passablity_map::write(std::streambuf& stream, t_progress_hand
 	{
 		point.column = get_row_start(point.row);
 
-		int row_end = get_row_end(point.row);
+		i32 row_end = get_row_end(point.row);
 
 		::write(stream, &get(point), row_end - point.column);
 	}

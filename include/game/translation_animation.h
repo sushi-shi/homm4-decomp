@@ -2,6 +2,7 @@
 #ifndef TRANSLATION_ANIMATION_H
 #define TRANSLATION_ANIMATION_H
 
+#include "fixed_ints.h"
 #include "counted_animation.h"
 #include "counted_idle_processor.h"
 #include "map_point_3d.h"
@@ -19,7 +20,7 @@ protected:
 	t_combat_creature& m_creature;
 	t_map_point_3d     m_end;
 	t_map_point_3d     m_distance; // of the whole way
-	int                m_steps_left;
+	i32                m_steps_left;
 	t_map_point_3d     m_start;
 	t_map_point_3d     m_moved; // so far, times the number of steps
 };

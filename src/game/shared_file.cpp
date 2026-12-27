@@ -8,7 +8,7 @@
 #include "os_file.h"
 #include "standard_c_file.h"
 
-static int const k_buffer_size = 0x4000;
+static i32 const k_buffer_size = 0x4000;
 
 // Never called.
 t_shared_file::t_shared_file()
@@ -100,9 +100,9 @@ t_shared_file_buffer::t_shared_file_buffer(t_shared_file* file)
 std::streampos t_shared_file_buffer::seekoff(std::streamoff offset, std::ios_base::seekdir direction,
                                              std::ios_base::openmode mode)
 {
-	unsigned int length = egptr() - m_buffer.get();
-	unsigned int start = m_position - length;
-	unsigned int position;
+	u32 length = egptr() - m_buffer.get();
+	u32 start = m_position - length;
+	u32 position;
 
 	switch (direction)
 	{
@@ -132,8 +132,8 @@ std::streampos t_shared_file_buffer::seekoff(std::streamoff offset, std::ios_bas
 
 std::streampos t_shared_file_buffer::seekpos(std::streampos position, std::ios_base::openmode mode)
 {
-	unsigned int length;
-	unsigned int start;
+	u32 length;
+	u32 start;
 
 	if (position < 0)
 		position = 0;
@@ -151,11 +151,11 @@ std::streampos t_shared_file_buffer::seekpos(std::streampos position, std::ios_b
 	return position;
 }
 
-int t_shared_file_buffer::underflow()
+i32 t_shared_file_buffer::underflow()
 {
 	assert(gptr() >= egptr());
 
-	unsigned int count = m_size - m_position;
+	u32 count = m_size - m_position;
 
 	if (count > k_buffer_size)
 		count = k_buffer_size;
@@ -166,7 +166,7 @@ int t_shared_file_buffer::underflow()
 	m_position += count;
 	setg(m_buffer.get(), m_buffer.get(), m_buffer.get() + count);
 
-	int result;
+	i32 result;
 
 	if (egptr() > eback())
 		result = traits_type::to_int_type(*gptr());

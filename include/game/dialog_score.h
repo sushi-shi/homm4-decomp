@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -18,12 +19,12 @@ class t_text_window;
 class t_score_dialog : public t_bitmap_layer_window
 {
 public:
-	t_score_dialog(t_window* parent, t_adventure_map const& map, int team);
+	t_score_dialog(t_window* parent, t_adventure_map const& map, i32 team);
 
 protected:
 	// The font is as high as the rectangle divided by the number of lines, or the number
 	// is the size of the font.
-	t_text_window* add_text(std::string const& text, std::string const& name, int line_count, bool is_font_size, bool center);
+	t_text_window* add_text(std::string const& text, std::string const& name, i32 line_count, bool is_font_size, bool center);
 	void           create_buttons();
 	void           create_icons();
 	void           create_text();
@@ -39,7 +40,7 @@ protected:
 	t_window*                         m_owner; // the parent of the dialog, and of the table of the best results
 	t_counted_ptr<t_window>           m_unknown_e4[2]; // Never read: the constructor clears them, nothing names them
 	t_final_scores                    m_scores;
-	int                               m_team;
+	i32                               m_team;
 };
 
 #endif

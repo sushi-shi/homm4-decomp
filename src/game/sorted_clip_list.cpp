@@ -7,11 +7,11 @@
 #include <assert.h>
 #include <math.h>
 
-int const   k_max_level_count = 4;
+i32 const   k_max_level_count = 4;
 float const k_intersect_limit = 0.75f; // as a part of the whole area
 float const k_insert_limit = 0.75f;
 float const k_remove_limit = 0.75f;
-int const   k_min_tree_size = 20; // fewer rectangles are not searched with the tree
+i32 const   k_min_tree_size = 20; // fewer rectangles are not searched with the tree
 
 namespace
 {
@@ -19,14 +19,14 @@ namespace
 }
 
 // Never read.
-int g_node_searched = 0;
-int g_rects_seached = 0;
+i32 g_node_searched = 0;
+i32 g_rects_seached = 0;
 
-int calcualte_quadtree_size(int levels)
+i32 calcualte_quadtree_size(i32 levels)
 {
-	int size = 0;
+	i32 size = 0;
 
-	for (int i = 1; i <= levels; i++)
+	for (i32 i = 1; i <= levels; i++)
 		size += pow(4.0, i);
 	return size;
 }
@@ -43,7 +43,7 @@ t_sorted_clip_list::t_sorted_clip_list()
 }
 
 // Never called.
-t_sorted_clip_list::t_sorted_clip_list(int levels, t_screen_rect area)
+t_sorted_clip_list::t_sorted_clip_list(i32 levels, t_screen_rect area)
 {
 	m_free_rects = get_global_free_rect_list();
 	m_nodes.resize(0);
@@ -64,21 +64,21 @@ t_sorted_clip_list::~t_sorted_clip_list()
 
 bool t_sorted_clip_list::preallocate_quadtree_nodes(t_screen_rect area)
 {
-	int height = area.height();
-	int width = area.width();
-	int rows = height / 50;
-	int columns = width / 50;
-	int levels = sqrt((double(rows) + columns) * 0.5);
+	i32 height = area.height();
+	i32 width = area.width();
+	i32 rows = height / 50;
+	i32 columns = width / 50;
+	i32 levels = sqrt((double(rows) + columns) * 0.5);
 
 	return preallocate_quadtree_nodes(levels, area);
 }
 
-bool t_sorted_clip_list::preallocate_quadtree_nodes(int levels, t_screen_rect area)
+bool t_sorted_clip_list::preallocate_quadtree_nodes(i32 levels, t_screen_rect area)
 {
 	if (levels > k_max_level_count)
 		levels = k_max_level_count;
 
-	int count = calcualte_quadtree_size(levels);
+	i32 count = calcualte_quadtree_size(levels);
 
 	m_node_count = count;
 	m_level_count = levels;
@@ -86,8 +86,8 @@ bool t_sorted_clip_list::preallocate_quadtree_nodes(int levels, t_screen_rect ar
 	m_nodes.resize(m_node_count);
 	m_root.area = area;
 
-	int next = 0;
-	int level = 0;
+	i32 next = 0;
+	i32 level = 0;
 
 	bool result = assign_nodes(&m_root, next, level);
 
@@ -104,7 +104,7 @@ bool t_sorted_clip_list::preallocate_quadtree_nodes(int levels, t_screen_rect ar
 	return true;
 }
 
-bool t_sorted_clip_list::assign_nodes(t_quadtree_node* node, int& next, int level)
+bool t_sorted_clip_list::assign_nodes(t_quadtree_node* node, i32& next, i32 level)
 {
 	level++;
 	if (level > m_level_count)
@@ -135,8 +135,8 @@ bool t_sorted_clip_list::calcuate_quadtree_child_area(t_screen_rect& top_left, t
                                                       t_screen_rect& bottom_left, t_screen_rect& bottom_right,
                                                       t_screen_rect& area)
 {
-	int width = area.width() / 2;
-	int height = area.height() / 2;
+	i32 width = area.width() / 2;
+	i32 height = area.height() / 2;
 
 	top_left.top = area.top;
 	top_left.left = area.left;
@@ -190,7 +190,7 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect, std::list<t_screen
 	}
 	else
 	{
-		int level = 0;
+		i32 level = 0;
 
 		intersect(m_root, rect, result, level);
 	}
@@ -199,7 +199,7 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect, std::list<t_screen
 void t_sorted_clip_list::insert(t_screen_rect const& rect, bool)
 {
 	bool          is_visible = true;
-	int           level = 0;
+	i32           level = 0;
 	t_screen_rect new_rect = rect;
 
 	m_free_rects->clear_rect_list(m_new_rects);
@@ -282,7 +282,7 @@ void t_sorted_clip_list::insert(std::list<t_screen_rect> const& rects, bool unus
 // stay as they are if not.
 void t_sorted_clip_list::intersect(t_screen_rect const& rect)
 {
-	int           level = 0;
+	i32           level = 0;
 	t_screen_rect bounds = rect;
 
 	if ((rect.width() * rect.height() > m_intersect_limit || m_rects.size() < k_min_tree_size) && g_enable_flag)
@@ -314,7 +314,7 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect)
 void t_sorted_clip_list::remove(t_screen_rect const& rect)
 {
 	bool          is_visible = true; // Never read.
-	int           level = 0;
+	i32           level = 0;
 	t_screen_rect hole = rect;
 
 	m_free_rects->clear_rect_list(m_new_rects);
@@ -365,13 +365,13 @@ void t_sorted_clip_list::remove(t_screen_rect const& rect)
 bool quadnode_intersect_with_rect(t_quadtree_node& node, t_screen_rect& rect)
 {
 	if (node.area.left < rect.right && rect.left < node.area.right && node.area.top < rect.bottom
-	    && rect.top < node.area.bottom)
+     && rect.top < node.area.bottom)
 		return true;
 	return false;
 }
 
 inline void t_sorted_clip_list::intersect(t_quadtree_node& node, t_screen_rect const& rect, std::list<t_screen_rect>& result,
-                                          int level)
+                                          i32 level)
 {
 	intersect_rect(node, rect, result);
 	level++;
@@ -483,7 +483,7 @@ inline void t_sorted_clip_list::intersect_rect(t_quadtree_node& node, t_screen_r
 }
 
 inline void t_sorted_clip_list::insert_rect_into_tree(t_quadtree_node& node, t_screen_rect& rect,
-                                                      std::list<t_screen_rect>& pieces, int level, bool& is_visible)
+                                                      std::list<t_screen_rect>& pieces, i32 level, bool& is_visible)
 {
 	insert_rect(node, rect, pieces, is_visible);
 	if (!is_visible)
@@ -573,7 +573,7 @@ inline bool t_sorted_clip_list::split_rect(t_screen_rect& hole, t_screen_rect& r
 }
 
 inline void t_sorted_clip_list::split_tree_against_rect(t_quadtree_node& node, t_screen_rect& hole,
-                                                        std::list<t_screen_rect>& pieces, int level)
+                                                        std::list<t_screen_rect>& pieces, i32 level)
 {
 	split_rect(node, hole, pieces);
 	level++;
@@ -619,7 +619,7 @@ inline void t_sorted_clip_list::split_rect(t_quadtree_node& node, t_screen_rect&
 	}
 }
 
-inline t_quadtree_node* t_sorted_clip_list::find_insert_node(t_quadtree_node& node, t_screen_rect& rect, int level)
+inline t_quadtree_node* t_sorted_clip_list::find_insert_node(t_quadtree_node& node, t_screen_rect& rect, i32 level)
 {
 	level++;
 	if (level > m_level_count)
@@ -651,7 +651,7 @@ inline void t_sorted_clip_list::resort_all()
 	}
 
 	std::list<t_screen_rect>::iterator position;
-	int                                level = 0;
+	i32                                level = 0;
 
 	for (position = m_rects.begin(); position != m_rects.end(); position++)
 	{
@@ -700,16 +700,16 @@ void check_for_duplicates(std::list<t_screen_rect>& rects)
 
 	i = rects.begin();
 
-	int count = 0;
+	i32 count = 0;
 
 	DEBUG_MESSAGE(format_string("m_rect size %i\n", rects.size()).c_str());
 
 	t_screen_rect first;
-	int           intersections = 0;
-	int           width = 0;
-	int           height = 0;
+	i32           intersections = 0;
+	i32           width = 0;
+	i32           height = 0;
 	t_screen_rect overlap;
-	int           duplicates = 0;
+	i32           duplicates = 0;
 	bool          found = false;
 	bool          is_equal = false; // Never read
 
@@ -719,7 +719,7 @@ void check_for_duplicates(std::list<t_screen_rect>& rects)
 		j++;
 		count++;
 
-		int next = count + 1; // Never read
+		i32 next = count + 1; // Never read
 
 		is_equal = false;
 		while (j != rects.end())
@@ -763,23 +763,23 @@ void t_sorted_clip_list::verify_tree()
 {
 	return;
 
-	int missing = 0;
+	i32 missing = 0;
 
 	std::list<t_screen_rect>::iterator i;
 	std::list<t_screen_rect>::iterator j;
 
 	i = m_rects.begin();
 
-	int count = 0;
+	i32 count = 0;
 
 	DEBUG_MESSAGE(format_string("m_rect size %i\n", m_rects.size()).c_str());
 
 	t_screen_rect first;
-	int           intersections = 0;
-	int           width = 0;
-	int           height = 0;
+	i32           intersections = 0;
+	i32           width = 0;
+	i32           height = 0;
 	t_screen_rect overlap;
-	int           duplicates = 0;
+	i32           duplicates = 0;
 	bool          found = false;
 	bool          is_equal = false; // Never read
 
@@ -789,7 +789,7 @@ void t_sorted_clip_list::verify_tree()
 		j++;
 		count++;
 
-		int next = count + 1; // Never read
+		i32 next = count + 1; // Never read
 
 		is_equal = false;
 		while (j != m_rects.end())

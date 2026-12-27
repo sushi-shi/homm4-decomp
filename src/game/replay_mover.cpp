@@ -11,7 +11,7 @@
 
 t_replay_mover::t_replay_mover(t_adventure_map_window* window, t_army* army, t_adventure_path const& path, bool only_today)
 {
-	for (int i = path.size() - 1; i >= 0; i--)
+	for (i32 i = path.size() - 1; i >= 0; i--)
 		m_path.push_back(path[i]);
 	initialize(window, army, only_today, 0, false);
 }

@@ -26,7 +26,7 @@ void t_combat_spell_registration_base::register_spell(t_spell spell, t_spell_fac
 	get_create_functions()[spell] = factory;
 }
 
-void t_combat_spell_registration_base::register_spells(t_spell const* spells, int count, t_spell_factory_base* factory)
+void t_combat_spell_registration_base::register_spells(t_spell const* spells, i32 count, t_spell_factory_base* factory)
 {
 	while (count--)
 	{

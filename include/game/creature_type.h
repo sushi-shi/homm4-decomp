@@ -4,7 +4,9 @@
 
 #include <string>
 
-enum t_creature_type : int
+#include "fixed_ints.h"
+
+enum t_creature_type : i32
 {
 	k_creature_none = -1,
 	k_creature_air_elemental,

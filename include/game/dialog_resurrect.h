@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "window.h"
@@ -29,7 +30,7 @@ protected:
 	t_cached_ptr<t_bitmap_group> m_materials;
 	t_button*                    m_buy_button;
 	t_text_window*               m_price_window;
-	int                          m_price;
+	i32                          m_price;
 	t_creature_select_window*    m_hero_window;
 	t_player*                    m_player;
 };

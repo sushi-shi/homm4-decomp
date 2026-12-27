@@ -22,12 +22,12 @@ t_qualified_adv_object_type const& t_stationary_adventure_object::get_type() con
 	return get_model().get_qualified_type();
 }
 
-int t_stationary_adventure_object::get_major_subtype() const
+i32 t_stationary_adventure_object::get_major_subtype() const
 {
 	return get_type().major_subtype();
 }
 
-int t_stationary_adventure_object::get_minor_subtype() const
+i32 t_stationary_adventure_object::get_minor_subtype() const
 {
 	return get_type().minor_subtype();
 }
@@ -83,9 +83,9 @@ bool t_stationary_adventure_object::is_ramp() const
 	return type.get() == k_adv_object_bridge && type.major_subtype() == 1;
 }
 
-int t_stationary_adventure_object::get_subimage_depth_offset(int subimage) const
+i32 t_stationary_adventure_object::get_subimage_depth_offset(i32 subimage) const
 {
-	int result = t_abstract_stationary_adv_object::get_subimage_depth_offset(subimage);
+	i32 result = t_abstract_stationary_adv_object::get_subimage_depth_offset(subimage);
 
 	if (m_position.on_bridge)
 		result--;
@@ -105,7 +105,7 @@ bool t_stationary_adventure_object::write(std::streambuf& stream) const
 	return true;
 }
 
-bool t_stationary_adventure_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_stationary_adventure_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	return true;
 }

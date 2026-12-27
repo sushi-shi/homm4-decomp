@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_cache.h"
 #include "cached_ptr.h"
@@ -18,16 +19,16 @@ public:
 	t_bitmap_pool(t_bitmap_group_cache const* groups, t_char_ptr_pair const* begin, t_char_ptr_pair const* end);
 	t_bitmap_pool(t_bitmap_group_cache const* groups, t_string_pair const* begin, t_string_pair const* end);
 
-	int                          find(std::string const& name) const; // -1 if there is no such layer
-	t_cached_ptr<t_bitmap_layer> get(int index) const;                // 0 for a negative index
-	t_bitmap_layer_cache         get_cache(int index) const
+	i32                          find(std::string const& name) const; // -1 if there is no such layer
+	t_cached_ptr<t_bitmap_layer> get(i32 index) const;                // 0 for a negative index
+	t_bitmap_layer_cache         get_cache(i32 index) const
 	{
 		return m_layers[index];
 	}
 
 private:
 	std::vector<t_bitmap_layer_cache> m_layers;
-	std::vector<int>                  m_sorted; // the numbers of the layers in the order of their names
+	std::vector<i32>                  m_sorted; // the numbers of the layers in the order of their names
 };
 
 #endif

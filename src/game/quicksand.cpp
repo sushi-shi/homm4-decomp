@@ -34,7 +34,7 @@ static t_cached_ptr<t_combat_actor_model> get_quicksand_model(double scale)
 
 t_quicksand::t_quicksand(t_battlefield& battlefield)
 	: t_combat_actor(&battlefield, get_quicksand_model(battlefield.get_model_scale()), k_combat_actor_action_cast_spell,
-	                 k_direction_northeast),
+                  k_direction_northeast),
 	  m_battlefield(battlefield)
 {
 }
@@ -67,7 +67,7 @@ bool t_quicksand::read(t_combat_reader& reader)
 void t_quicksand::on_placed()
 {
 	t_combat_footprint const& footprint = get_footprint();
-	int                       size = footprint.get_size();
+	i32                       size = footprint.get_size();
 	t_map_point_2d            position = get_cell_position();
 	t_map_point_2d            offset;
 	t_map_point_2d            cell;
@@ -112,8 +112,8 @@ t_quicksand_creator::t_quicksand_creator(t_battlefield& battlefield, t_quicksand
 
 void t_quicksand_creator::on_idle()
 {
-	int frame = m_quicksand.get_current_frame_num();
-	int frame_count = m_quicksand.get_frame_count();
+	i32 frame = m_quicksand.get_current_frame_num();
+	i32 frame_count = m_quicksand.get_frame_count();
 
 	if (++frame < frame_count)
 	{
@@ -152,16 +152,16 @@ public:
 
 protected:
 	bool can_cast(t_map_point_2d const& point) const;
-	int  count_squares(t_map_point_2d const& cell) const; // that quicksand at the cell would add
+	i32  count_squares(t_map_point_2d const& cell) const; // that quicksand at the cell would add
 	void eliminate_extra_points();
 	bool get_map_point(t_screen_point const& point, t_map_point_2d& cell) const;
 	bool is_covered(t_map_point_2d const& cell) const;
 
 	t_counted_ptr<t_combat_area_shader> m_shader;
 	t_combat_area_shader_map            m_shader_map;
-	unsigned char                       m_color;
+	u8                       m_color;
 	bool                                m_is_drawing;
-	int                                 m_squares; // so far
+	i32                                 m_squares; // so far
 	t_screen_point                      m_last_point;
 	t_counted_ptr<t_quicksand>          m_quicksand; // only for its size
 	t_map_point_2d_list                 m_points;
@@ -279,7 +279,7 @@ bool t_quicksand_spell::is_covered(t_map_point_2d const& cell) const
 	t_map_point_2d_list::const_iterator iterator = m_points.begin();
 	t_map_point_2d_list::const_iterator end = m_points.end();
 	t_map_point_2d                      offset;
-	int                                 size = m_quicksand->get_footprint_size();
+	i32                                 size = m_quicksand->get_footprint_size();
 
 	for (; iterator != end; iterator++)
 	{
@@ -291,11 +291,11 @@ bool t_quicksand_spell::is_covered(t_map_point_2d const& cell) const
 	return false;
 }
 
-int t_quicksand_spell::count_squares(t_map_point_2d const& cell) const
+i32 t_quicksand_spell::count_squares(t_map_point_2d const& cell) const
 {
 	t_map_point_2d offset;
-	int            size = m_quicksand->get_footprint_size();
-	int            result = 0;
+	i32            size = m_quicksand->get_footprint_size();
+	i32            result = 0;
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -348,10 +348,10 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 
 	distance = point - m_last_point;
 
-	int width = m_battlefield.get_model_scale() * 32.0;
+	i32 width = m_battlefield.get_model_scale() * 32.0;
 
 	if (abs(distance.x) < width && abs(distance.y) < width / 2
-	    && (abs(distance.x) < width / 2 || abs(distance.y) < width / 4))
+     && (abs(distance.x) < width / 2 || abs(distance.y) < width / 4))
 		return m_cursor;
 	get_map_point(point, cell);
 	if (std::find(m_points.begin(), m_points.end(), cell) != m_points.end())
@@ -360,13 +360,13 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 	t_map_point_2d offset = cell - last;
 	t_map_point_2d current;
 	t_map_point_2d sum(0, 0);
-	int            steps = abs(offset.row);
+	i32            steps = abs(offset.row);
 
 	if (steps < abs(offset.column))
 		steps = abs(offset.column);
 
-	int power = m_caster->get_spell_power(m_spell);
-	int i;
+	i32 power = m_caster->get_spell_power(m_spell);
+	i32 i;
 
 	for (i = 0; i < steps; i++)
 	{
@@ -378,7 +378,7 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 		if (std::find(m_points.begin(), m_points.end(), current) != m_points.end())
 			continue;
 
-		int squares = count_squares(current);
+		i32 squares = count_squares(current);
 
 		if (squares == 0)
 			continue;
@@ -429,7 +429,7 @@ bool t_quicksand_spell::get_map_point(t_screen_point const& point, t_map_point_2
 	if (!m_battlefield.cell_hit_test(point, cell))
 		return false;
 
-	int size = m_quicksand->get_footprint_size();
+	i32 size = m_quicksand->get_footprint_size();
 
 	cell.row -= (size - 1) / 2;
 	cell.column -= (size - 1) / 2;

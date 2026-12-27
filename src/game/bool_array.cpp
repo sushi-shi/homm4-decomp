@@ -6,7 +6,7 @@
 
 bool t_bool_array::read(std::streambuf& stream)
 {
-	int count = get<unsigned short>(stream);
+	i32 count = get<u16>(stream);
 
 	resize(count);
 	if (count > 0)
@@ -16,7 +16,7 @@ bool t_bool_array::read(std::streambuf& stream)
 
 bool t_bool_array::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, size());
+	put<u16>(stream, size());
 	if (size() > 0)
 		::write(stream, begin(), size());
 	return true;

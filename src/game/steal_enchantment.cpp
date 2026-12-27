@@ -81,7 +81,7 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 	if (spells.empty())
 		return false;
 
-	int index = m_battlefield.get_random()(spells.size(), target->get_battlefield_id(), caster->get_battlefield_id(),
+	i32 index = m_battlefield.get_random()(spells.size(), target->get_battlefield_id(), caster->get_battlefield_id(),
 	                                         k_combat_random_steal_enchantment);
 
 	for (spell = spells.begin(); index-- > 0; spell++)
@@ -121,11 +121,11 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 	handler = new t_receive_spell(*creature, *spell, message);
 	target->clear_spell(*spell, message);
 	m_battlefield.launch_missile(k_missile_mana, *target, target->get_body_center(), (*creature)->get_body_center(), handler,
-	                             message);
+                              message);
 	return true;
 }
 
-bool t_steal_enchantment::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int, bool)
+bool t_steal_enchantment::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32, bool)
 {
 	t_combat_action_message message;
 

@@ -34,9 +34,9 @@ t_text_window::t_text_window(t_cached_ptr<t_font> const& font, t_screen_rect con
 
 	if (m_start_at_bottom)
 	{
-		int rows = rect.height() / m_font->get_height();
+		i32 rows = rect.height() / m_font->get_height();
 
-		for (int i = 0; i < rows; i++)
+		for (i32 i = 0; i < rows; i++)
 			wrapped_text += "\n";
 		wrapped_text += m_text;
 		m_text = wrapped_text;
@@ -93,7 +93,7 @@ t_text_window::t_text_window(t_cached_ptr<t_font> const& font, t_window* parent,
 void t_text_window::init_scrollbar()
 {
 	t_screen_rect rect = get_client_rect();
-	int           text_height = m_font->get_height() * m_wrapped_text.size();
+	i32           text_height = m_font->get_height() * m_wrapped_text.size();
 
 	m_scroll_range = 0;
 #if HOMM4_FIX_BUGS
@@ -128,8 +128,8 @@ void t_text_window::init_scrollbar()
 		m_scroll_position = 0;
 		if (!m_scrolls_by_itself)
 		{
-			int rows = rect.height() / m_font->get_height();
-			int text_rows = text_height / m_font->get_height();
+			i32 rows = rect.height() / m_font->get_height();
+			i32 text_rows = text_height / m_font->get_height();
 
 			m_scroll_range = text_rows - rows;
 			m_scrollbar->set_max_value(m_scroll_range);
@@ -178,8 +178,8 @@ void t_text_window::init_scrollbar()
 		m_scroll_position = 0;
 		if (!m_scrolls_by_itself)
 		{
-			int rows = rect.height() / m_font->get_height();
-			int text_rows = text_height / m_font->get_height();
+			i32 rows = rect.height() / m_font->get_height();
+			i32 text_rows = text_height / m_font->get_height();
 
 			m_scroll_range = text_rows - rows;
 			m_scroll_step = m_font->get_wrapped_height(m_text.c_str(), m_text_width) / m_scroll_range;
@@ -203,7 +203,7 @@ void t_text_window::init_scrollbar()
 	}
 }
 
-void t_text_window::slider_change(t_scrollbar* scrollbar, int position)
+void t_text_window::slider_change(t_scrollbar* scrollbar, i32 position)
 {
 	m_scroll_position = scrollbar->get_position();
 	invalidate();
@@ -245,7 +245,7 @@ void t_text_window::set_text(std::string const& text)
 	on_text_change();
 }
 
-void t_text_window::set_wrapped_text(t_string_vector const& text, int width)
+void t_text_window::set_wrapped_text(t_string_vector const& text, i32 width)
 {
 	std::vector<std::string>::const_iterator ptr;
 
@@ -275,7 +275,7 @@ void t_text_window::set_drop_shadow(bool enabled, t_pixel_24 const& color)
 	invalidate();
 }
 
-t_screen_point t_text_window::get_row_start(int row) const
+t_screen_point t_text_window::get_row_start(i32 row) const
 {
 	t_screen_rect  rect = get_client_rect();
 	t_screen_point result;
@@ -284,13 +284,13 @@ t_screen_point t_text_window::get_row_start(int row) const
 	result.y = row * m_font->get_height();
 	if (m_center_vertical)
 	{
-		int text_height = m_wrapped_text.size() * m_font->get_height();
+		i32 text_height = m_wrapped_text.size() * m_font->get_height();
 
 		if (text_height < rect.height())
 			result.y += (rect.height() - text_height) / 2;
 	}
 
-	int width = 0;
+	i32 width = 0;
 
 	if (m_wrapped_text.size() > row)
 		width = m_font->get_width(m_wrapped_text[row].c_str());
@@ -308,15 +308,15 @@ t_screen_point t_text_window::get_row_start(int row) const
 
 void t_text_window::paint(t_paint_surface& surface)
 {
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
+	t_shared_ptr<t_abstract_bitmap<u16> > bitmap = surface.get_bitmap();
 	t_screen_point                                   origin = -surface.get_rect().top_left();
 	t_screen_point                                   point = origin;
 	t_screen_point                                   row_point;
 	t_screen_rect                                    rect = get_client_rect();
-	int                                              text_height = m_wrapped_text.size() * m_font->get_height();
-	int                                              first_row;
-	int                                              offset;
-	int                                              width;
+	i32                                              text_height = m_wrapped_text.size() * m_font->get_height();
+	i32                                              first_row;
+	i32                                              offset;
+	i32                                              width;
 
 	if (m_center_vertical)
 	{
@@ -341,7 +341,7 @@ void t_text_window::paint(t_paint_surface& surface)
 		offset = m_scroll_position % m_font->get_height();
 		width = rect.width();
 	}
-	for (int i = first_row; i < m_wrapped_text.size(); i++)
+	for (i32 i = first_row; i < m_wrapped_text.size(); i++)
 	{
 		switch (m_justification)
 		{
@@ -369,15 +369,15 @@ void t_text_window::on_size_change(t_screen_rect const& rect)
 	on_text_change();
 }
 
-int t_text_window::get_text_height() const
+i32 t_text_window::get_text_height() const
 {
 	return m_wrapped_text.size() * m_font->get_height();
 }
 
-static int const k_minimum_delay = 50; // between two calls of on_idle
+static i32 const k_minimum_delay = 50; // between two calls of on_idle
 
 t_scrolling_text_window::t_scrolling_text_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent,
-                                                 std::string const& text, t_pixel_24 const& color, int time)
+                                                 std::string const& text, t_pixel_24 const& color, i32 time)
 	: t_text_window(font, rect, parent, text, color, true, true), t_idle_processor(0, 20), m_delay(k_minimum_delay),
 	  m_time(time)
 {

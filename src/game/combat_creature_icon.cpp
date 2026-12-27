@@ -20,7 +20,7 @@ void t_combat_creature_icon::right_button_up(t_mouse_event const& event)
 	// Never read.
 	t_dialog_combat_creature* dialog
 	    = new t_dialog_combat_creature(m_creature, m_combat_window->get_battlefield(), point, m_combat_window,
-	                                   m_combat_window->get_client_rect());
+                                    m_combat_window->get_client_rect());
 }
 
 void t_combat_creature_icon::set_creature(t_combat_creature const* creature, bool as_living)

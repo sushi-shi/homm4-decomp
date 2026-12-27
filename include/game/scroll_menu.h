@@ -2,6 +2,7 @@
 #ifndef SCROLL_MENU_H
 #define SCROLL_MENU_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -36,8 +37,8 @@ protected:
 	std::vector<t_bitmap_layer const*>   m_frames; // the roll at the lower end, which grows thinner
 	t_bitmap_layer const*                m_background;
 	t_screen_rect                        m_text_rect; // of the first item
-	int                                  m_height;    // when it is open
-	int                                  m_frame;
+	i32                                  m_height;    // when it is open
+	i32                                  m_frame;
 	t_counted_ptr<t_bitmap_layer_window> m_top_bar;
 	t_counted_ptr<t_window>              m_item_window; // the parent of the items, which shows a part of them
 	t_counted_ptr<t_window>              m_unknown_f8;  // Unused

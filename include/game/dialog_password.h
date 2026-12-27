@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -22,7 +23,7 @@ public:
 		return m_password;
 	}
 
-	void close_with_result(int result); // -1 when another player has given up
+	void close_with_result(i32 result); // -1 when another player has given up
 
 private:
 	void cancel_clicked();

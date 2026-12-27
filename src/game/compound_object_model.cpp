@@ -8,7 +8,7 @@
 #include "rational.h"
 #include "scale_bitmap.h"
 
-t_object_segment::t_object_segment(t_combat_object_model_root const& model, int footprint_size, t_map_point_2d const& offset,
+t_object_segment::t_object_segment(t_combat_object_model_root const& model, i32 footprint_size, t_map_point_2d const& offset,
                                    t_image_sequence_base_base const& sequence, t_bitmap_group const& frames)
 	: t_image_sequence(sequence, frames), t_combat_object_model_root(model)
 {
@@ -31,7 +31,7 @@ t_screen_point get_base_point(t_map_point_3d const& point, double scale)
 static void copy_bitmaps(t_bitmap_group const& source, t_bitmap_group& result, t_screen_point const& origin,
                          std::vector<t_bitmap_line> const& lines)
 {
-	for (int i = 0; i < source.size(); i++)
+	for (i32 i = 0; i < source.size(); i++)
 	{
 		t_bitmap_layer const& layer = source[i];
 		t_bitmap_layer*       copy = layer.copy(origin, lines);
@@ -74,15 +74,15 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 	}
 	m_footprint_size = model.get_footprint_size();
 
-	int segment_size;
+	i32 segment_size;
 
 	if (model.blocks_movement() || model.is_underlay() || model.get_type() == k_obstacle_special
-	    || model.get_type() == k_obstacle_castle_tower)
+     || model.get_type() == k_obstacle_castle_tower)
 		segment_size = greatest_common_divisor(m_footprint_size.row, m_footprint_size.column);
 	else
 		segment_size = 1;
 	if ((segment_size == m_footprint_size.row && segment_size == m_footprint_size.column) || m_footprint_size.row == 0
-	    || m_footprint_size.column == 0)
+     || m_footprint_size.column == 0)
 	{
 		t_object_segment* segment = new t_object_segment(model, segment_size, t_map_point_2d(0, 0), model, frames);
 
@@ -98,16 +98,16 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 	t_screen_point             segment_right;
 	t_screen_point             segment_bottom;
 	std::vector<t_bitmap_line> lines;
-	int                        image_width = rect.width();
+	i32                        image_width = rect.width();
 	t_map_point_2d             left_offset(segment_size, 0);
 	t_map_point_2d             right_offset(0, segment_size);
 	t_map_point_2d             bottom_offset(segment_size, segment_size);
 	t_bitmap_line              line;
-	int                        top_x;
-	int                        top_height;
-	int                        bottom_height;
-	int                        distance;
-	int                        i;
+	i32                        top_x;
+	i32                        top_height;
+	i32                        bottom_height;
+	i32                        distance;
+	i32                        i;
 
 	map_point.height = model.get_height();
 	for (map_point.row = 0; map_point.row < m_footprint_size.row; map_point.row += segment_size)

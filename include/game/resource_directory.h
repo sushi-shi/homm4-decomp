@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "abstract_file.h"
 #include "abstract_resource_file.h"
 #include "counted_ptr.h"
@@ -14,15 +15,15 @@
 struct t_resource_entry
 {
 	std::string                             m_name;
-	int                                     m_offset;
-	int                                     m_uncompressed_size;
+	i32                                     m_offset;
+	i32                                     m_uncompressed_size;
 	t_counted_ptr<t_abstract_resource_file> m_file;
 };
 
 struct t_resource_directory
 {
 	std::map<std::string, std::string, t_string_insensitive_less> m_aliases;
-	std::map<std::string, int, t_string_insensitive_less>         m_indices;
+	std::map<std::string, i32, t_string_insensitive_less>         m_indices;
 	std::vector<t_resource_entry>                                 m_entries;
 };
 
@@ -34,8 +35,8 @@ void                           close_resource_directory();
 t_resource_entry const*        find_resource(std::string name);
 t_resource_entry const*        find_resource(std::string name, t_resource_directory& directory);
 t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name);
-int                            find_resource_offset(std::string name);
-t_resource_entry const*        get_resource(int index);
-int                            get_resource_count();
+i32                            find_resource_offset(std::string name);
+t_resource_entry const*        get_resource(i32 index);
+i32                            get_resource_count();
 
 #endif

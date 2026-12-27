@@ -16,7 +16,7 @@
 
 namespace
 {
-	int const k_secondary_skill_count = 3; // of each primary skill
+	i32 const k_secondary_skill_count = 3; // of each primary skill
 
 	// A skill at one mastery.
 	struct t_skill_properties
@@ -81,7 +81,7 @@ namespace
 		{ k_skill_meditation, "meditation" },
 		{ k_skill_summoning, "summoning" },
 	};
-	int const             k_skill_keyword_count = ELEMENTS_OF(k_skill_keywords);
+	i32 const             k_skill_keyword_count = ELEMENTS_OF(k_skill_keywords);
 
 	t_char_ptr_pair const k_mastery_keywords[] = {
 		{ k_mastery_basic, "basic" },
@@ -90,7 +90,7 @@ namespace
 		{ k_mastery_master, "master" },
 		{ k_mastery_grandmaster, "grandmaster" },
 	};
-	int const             k_mastery_keyword_count = ELEMENTS_OF(k_mastery_keywords);
+	i32 const             k_mastery_keyword_count = ELEMENTS_OF(k_mastery_keywords);
 
 	// The mastery of another skill that a hero must have for each mastery of a skill.
 	t_skill_mastery const k_secondary_masteries[k_skill_mastery_count] =
@@ -100,7 +100,7 @@ namespace
 
 	// Magic: the first two secondary skills are also required for the higher
 	// masteries of their primary skill.
-	int const k_required_magic_count = 2;
+	i32 const k_required_magic_count = 2;
 	// Retail bug: nine skill texts say that Master is enough for a Grandmaster of the school, and
 	// four that Advanced of the second skill is enough for a Master. That of Expert Pathfinding is
 	// one mastery too low for Grandmaster Scouting, too, and that of Master Combat one too high
@@ -115,8 +115,8 @@ namespace
 	};
 
 	// What a hero pays to surrender, in percent; the first number is for a hero without the skill.
-	int const k_charm_surrender_percentages[k_skill_mastery_count + 1] = { 100, 90, 80, 75, 70, 65 };
-	int const k_diplomacy_surrender_percentages[k_skill_mastery_count + 1] = { 100, 80, 70, 60, 55, 50 };
+	i32 const k_charm_surrender_percentages[k_skill_mastery_count + 1] = { 100, 90, 80, 75, 70, 65 };
+	i32 const k_diplomacy_surrender_percentages[k_skill_mastery_count + 1] = { 100, 80, 70, 60, 55, 50 };
 
 	t_enum_map<t_skill_type> k_skill_type_keywords(k_skill_keywords, k_skill_keywords + k_skill_keyword_count,
 	                                                  k_skill_type_count, k_skill_none);
@@ -174,7 +174,7 @@ static void set_requirements(t_skill_type skill, t_skill_type required, t_skill_
 	t_skill requirement;
 
 	requirement.type = required;
-	for (int i = 0; i < k_skill_mastery_count; i++)
+	for (i32 i = 0; i < k_skill_mastery_count; i++)
 	{
 		if (masteries[i] == k_mastery_none)
 			continue;
@@ -188,7 +188,7 @@ static void set_secular_requirements(t_skill_type primary, t_skill_type const* s
 	k_primary_skill[primary] = primary;
 	k_is_magic_skill[primary] = false;
 	k_skill_alignments[primary] = k_town_might;
-	for (int i = 0; i < k_secondary_skill_count; i++)
+	for (i32 i = 0; i < k_secondary_skill_count; i++)
 	{
 		k_primary_skill[secondary[i]] = primary;
 		k_is_magic_skill[secondary[i]] = false;
@@ -199,7 +199,7 @@ static void set_secular_requirements(t_skill_type primary, t_skill_type const* s
 
 static void set_magic_requirements(t_skill_type primary, t_skill_type const* secondary)
 {
-	int i;
+	i32 i;
 
 	k_primary_skill[primary] = primary;
 	k_is_magic_skill[primary] = true;
@@ -233,7 +233,7 @@ static void set_requirements()
 		{ k_skill_chaos, k_skill_conjuration, k_skill_pyromancy, k_skill_sorcery },
 		{ k_skill_nature, k_skill_herbalism, k_skill_meditation, k_skill_summoning },
 	};
-	int                i;
+	i32                i;
 
 	for (i = 0; i < ELEMENTS_OF(k_secular_skills); i++)
 		set_secular_requirements(k_secular_skills[i][0], k_secular_skills[i] + 1);
@@ -263,7 +263,7 @@ static void set_properties(std::vector<t_skill_properties>& properties)
 	std::string mastery_keywords[k_skill_mastery_count];
 	std::string skill_keyword;
 	std::string keyword;
-	int         i;
+	i32         i;
 
 	for (i = 0; i < ELEMENTS_OF(k_mastery_keywords); i++)
 		mastery_keywords[k_mastery_keywords[i].value] = k_mastery_keywords[i].name;
@@ -420,7 +420,7 @@ std::string get_help_text(t_skill const& skill)
 	return k_skill_properties[skill.type][skill.mastery].help_text;
 }
 
-t_cached_ptr<t_bitmap_group> get_skill_icons(t_skill_type skill, int size)
+t_cached_ptr<t_bitmap_group> get_skill_icons(t_skill_type skill, i32 size)
 {
 	read_data();
 	skill = get_primary_skill(skill);
@@ -448,12 +448,12 @@ bool is_primary_skill(t_skill_type skill)
 	return get_primary_skill(skill) == skill;
 }
 
-int get_charm_surrender_percentage(t_skill_mastery mastery)
+i32 get_charm_surrender_percentage(t_skill_mastery mastery)
 {
 	return k_charm_surrender_percentages[mastery + 1];
 }
 
-int get_diplomacy_surrender_percentage(t_skill_mastery mastery)
+i32 get_diplomacy_surrender_percentage(t_skill_mastery mastery)
 {
 	return k_diplomacy_surrender_percentages[mastery + 1];
 }

@@ -10,35 +10,35 @@ class t_script_army_action : public t_script_targeted_action<t_script_army_targe
 {
 protected:
 	virtual void do_action(t_creature_array*                                 army,
-	                       t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
+                        t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
 	virtual void execute(t_script_context_hero const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const
+                      t_counted_ptr<t_script_action_execution_context>& execution) const
 	{
 		t_creature_array* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
 
 		do_action(army, execution);
 	}
 	virtual void execute(t_script_context_town const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const
+                      t_counted_ptr<t_script_action_execution_context>& execution) const
 	{
 		t_creature_array* army = select_army_by_target(get_target(), context.army, 0, context.other_army);
 
 		do_action(army, execution);
 	}
 	virtual void execute(t_script_context_object const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const
+                      t_counted_ptr<t_script_action_execution_context>& execution) const
 	{
 		assert(false);
 	}
 	virtual void execute(t_script_context_army const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const
+                      t_counted_ptr<t_script_action_execution_context>& execution) const
 	{
 		t_creature_array* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
 
 		do_action(army, execution);
 	}
 	virtual void execute(t_script_context_global const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const
+                      t_counted_ptr<t_script_action_execution_context>& execution) const
 	{
 		assert(false);
 	}

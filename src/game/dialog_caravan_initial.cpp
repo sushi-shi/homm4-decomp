@@ -27,7 +27,7 @@ namespace
 	t_bitmap_group_cache k_bitmaps("dialog.caravan_initial");
 }
 
-static int const k_text_font_size = 18; // of all texts but the title
+static i32 const k_text_font_size = 18; // of all texts but the title
 
 t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window* town_window, t_town* town)
 	: t_window(k_invisible, town_window), t_adventure_frame_listener(town_window->get_adventure_frame()), m_town(town)

@@ -24,32 +24,32 @@ bool t_animation_24::read(std::streambuf& stream, t_progress_handler* handler)
 	if (!t_bitmap_group_24::read(stream, handler))
 		return false;
 
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version > 10)
 	{
 		version = 0;
 		m_frame_delay = version;
 		m_frame_order.resize(size());
-		for (int i = 0; i < size(); i++)
+		for (i32 i = 0; i < size(); i++)
 			m_frame_order[i] = i;
 	}
 	else
 	{
-		m_frame_delay = get<unsigned short>(stream);
+		m_frame_delay = get<u16>(stream);
 
-		int count = get<int>(stream);
+		i32 count = get<i32>(stream);
 
 		if (count == 0)
 		{
 			m_frame_order.resize(size());
-			for (int i = 0; i < size(); i++)
+			for (i32 i = 0; i < size(); i++)
 				m_frame_order[i] = i;
 		}
 		else
 		{
 			m_frame_order.resize(count);
-			::read(stream, m_frame_order.data(), count * sizeof(int));
+			::read(stream, m_frame_order.data(), count * sizeof(i32));
 		}
 	}
 	if (version < 2)
@@ -73,10 +73,10 @@ bool t_animation_24::write(std::streambuf& stream) const
 {
 	if (!t_bitmap_group_24::write(stream))
 		return false;
-	put<unsigned short>(stream, 2);
-	put<unsigned short>(stream, m_frame_delay);
-	put<int>(stream, m_frame_order.size());
-	::write(stream, m_frame_order.data(), m_frame_order.size() * sizeof(int));
+	put<u16>(stream, 2);
+	put<u16>(stream, m_frame_delay);
+	put<i32>(stream, m_frame_order.size());
+	::write(stream, m_frame_order.data(), m_frame_order.size() * sizeof(i32));
 	put(stream, m_x_is_valid);
 	put(stream, m_y_is_valid);
 	put(stream, m_base_point);

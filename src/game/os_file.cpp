@@ -73,7 +73,7 @@ i32 t_os_file::filesize()
 }
 
 // As fseek: 0 when it succeeds. Any other origin than the three gives -1.
-i32 t_os_file::seek(i32 offset, int origin)
+i32 t_os_file::seek(i32 offset, i32 origin)
 {
 	FILE* handle = m_handle;
 

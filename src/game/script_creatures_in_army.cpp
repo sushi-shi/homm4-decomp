@@ -8,46 +8,46 @@
 #include "script_targeting.h"
 #include "streambuf_operators.h"
 
-int t_script_creatures_in_army::evaluate(t_expression_context_hero const& context) const
+i32 t_script_creatures_in_army::evaluate(t_expression_context_hero const& context) const
 {
 	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
 
-int t_script_creatures_in_army::evaluate(t_expression_context_town const& context) const
+i32 t_script_creatures_in_army::evaluate(t_expression_context_town const& context) const
 {
 	t_creature_array const* army = select_army_by_target(get_target(), context.army, 0, context.other_army);
 
 	return do_evaluate(army);
 }
 
-int t_script_creatures_in_army::evaluate(t_expression_context_object const& context) const
+i32 t_script_creatures_in_army::evaluate(t_expression_context_object const& context) const
 {
 	assert(false);
 	return 0;
 }
 
-int t_script_creatures_in_army::evaluate(t_expression_context_army const& context) const
+i32 t_script_creatures_in_army::evaluate(t_expression_context_army const& context) const
 {
 	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
 
-int t_script_creatures_in_army::evaluate(t_expression_context_global const& context) const
+i32 t_script_creatures_in_army::evaluate(t_expression_context_global const& context) const
 {
 	assert(false);
 	return 0;
 }
 
-int t_script_creatures_in_army::do_evaluate(t_creature_array const* army) const
+i32 t_script_creatures_in_army::do_evaluate(t_creature_array const* army) const
 {
-	int result = 0;
+	i32 result = 0;
 
 	if (army != 0)
 	{
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		for (i32 i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_creature const* creature = (*army)[i].get_creature();
 
@@ -58,15 +58,15 @@ int t_script_creatures_in_army::do_evaluate(t_creature_array const* army) const
 	return result;
 }
 
-bool t_script_creatures_in_army::read_from_map(std::streambuf& stream, int version)
+bool t_script_creatures_in_army::read_from_map(std::streambuf& stream, i32 version)
 {
 	if (!t_script_targeted_numeric_expression<t_script_army_target>::read_from_map(stream, version))
 		return false;
-	m_creature_type = static_cast<t_creature_type>(get<unsigned short>(stream));
+	m_creature_type = static_cast<t_creature_type>(get<u16>(stream));
 	return m_creature_type >= 0 && m_creature_type < k_creature_count;
 }
 
-bool t_script_creatures_in_army::read(std::streambuf& stream, int version)
+bool t_script_creatures_in_army::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_targeted_numeric_expression<t_script_army_target>::read(stream, version))
 		return false;
@@ -82,46 +82,46 @@ bool t_script_creatures_in_army::write(std::streambuf& stream) const
 	return true;
 }
 
-int t_script_total_creatures_in_army::evaluate(t_expression_context_hero const& context) const
+i32 t_script_total_creatures_in_army::evaluate(t_expression_context_hero const& context) const
 {
 	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
 
-int t_script_total_creatures_in_army::evaluate(t_expression_context_town const& context) const
+i32 t_script_total_creatures_in_army::evaluate(t_expression_context_town const& context) const
 {
 	t_creature_array const* army = select_army_by_target(get_target(), context.army, 0, context.other_army);
 
 	return do_evaluate(army);
 }
 
-int t_script_total_creatures_in_army::evaluate(t_expression_context_object const& context) const
+i32 t_script_total_creatures_in_army::evaluate(t_expression_context_object const& context) const
 {
 	assert(false);
 	return 0;
 }
 
-int t_script_total_creatures_in_army::evaluate(t_expression_context_army const& context) const
+i32 t_script_total_creatures_in_army::evaluate(t_expression_context_army const& context) const
 {
 	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
 
-int t_script_total_creatures_in_army::evaluate(t_expression_context_global const& context) const
+i32 t_script_total_creatures_in_army::evaluate(t_expression_context_global const& context) const
 {
 	assert(false);
 	return 0;
 }
 
-int t_script_total_creatures_in_army::do_evaluate(t_creature_array const* army) const
+i32 t_script_total_creatures_in_army::do_evaluate(t_creature_array const* army) const
 {
-	int result = 0;
+	i32 result = 0;
 
 	if (army != 0)
 	{
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		for (i32 i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_creature const* creature = (*army)[i].get_const_creature();
 
@@ -132,46 +132,46 @@ int t_script_total_creatures_in_army::do_evaluate(t_creature_array const* army) 
 	return result;
 }
 
-int t_script_total_heroes_in_army::evaluate(t_expression_context_hero const& context) const
+i32 t_script_total_heroes_in_army::evaluate(t_expression_context_hero const& context) const
 {
 	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
 
-int t_script_total_heroes_in_army::evaluate(t_expression_context_town const& context) const
+i32 t_script_total_heroes_in_army::evaluate(t_expression_context_town const& context) const
 {
 	t_creature_array const* army = select_army_by_target(get_target(), context.army, 0, context.other_army);
 
 	return do_evaluate(army);
 }
 
-int t_script_total_heroes_in_army::evaluate(t_expression_context_object const& context) const
+i32 t_script_total_heroes_in_army::evaluate(t_expression_context_object const& context) const
 {
 	assert(false);
 	return 0;
 }
 
-int t_script_total_heroes_in_army::evaluate(t_expression_context_army const& context) const
+i32 t_script_total_heroes_in_army::evaluate(t_expression_context_army const& context) const
 {
 	t_creature_array const* army = select_army_by_target(get_target(), 0, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
 
-int t_script_total_heroes_in_army::evaluate(t_expression_context_global const& context) const
+i32 t_script_total_heroes_in_army::evaluate(t_expression_context_global const& context) const
 {
 	assert(false);
 	return 0;
 }
 
-int t_script_total_heroes_in_army::do_evaluate(t_creature_array const* army) const
+i32 t_script_total_heroes_in_army::do_evaluate(t_creature_array const* army) const
 {
-	int result = 0;
+	i32 result = 0;
 
 	if (army != 0)
 	{
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		for (i32 i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_hero const* hero = (*army)[i].get_const_hero();
 

@@ -5,6 +5,7 @@
 #include <bitset>
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "skill_type.h"
 
 class t_skill_set : public std::bitset<k_skill_type_count>
@@ -19,7 +20,7 @@ public:
 	}
 
 	bool read(std::streambuf& stream);
-	bool read_version(std::streambuf& stream, int version);
+	bool read_version(std::streambuf& stream, i32 version);
 	bool write(std::streambuf& stream) const;
 };
 

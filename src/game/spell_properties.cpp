@@ -16,7 +16,7 @@
 namespace
 {
 	// The columns of the table of the spells.
-	enum t_spell_column : int
+	enum t_spell_column : i32
 	{
 		k_column_keyword,
 		k_column_name,
@@ -70,29 +70,29 @@ namespace
 
 		std::string     name;
 		std::string     short_name;
-		int             level;
-		int             cost;
+		i32             level;
+		i32             cost;
 		// The power is base_power, and power_increase more for each
 		// levels_per_increase levels of the hero.
-		int             base_power;
-		int             power_increase;
-		int             levels_per_increase;
+		i32             base_power;
+		i32             power_increase;
+		i32             levels_per_increase;
 		t_creature_type summoned_creature;
 		t_town_type     alignment;
-		int             properties; // the bits k_spell_property_
+		i32             properties; // the bits k_spell_property_
 		std::string     help_text;
 		std::string     flavor_text;
 		std::string     mage_guild_text;
 		std::string     spellbook_text;
 		t_ai_spell_type ai_type;
-		int             ai_value;
+		i32             ai_value;
 	};
 
 	// A column in which any mark sets a property.
 	struct t_property_column
 	{
 		t_spell_column column;
-		int            property;
+		i32            property;
 	};
 
 	t_char_ptr_pair const k_spell_keywords[] = {
@@ -315,7 +315,7 @@ namespace
 		{ k_spell_speed_potion, "speed_potion" },
 		{ k_spell_strength_potion, "strength_potion" },
 	};
-	int const k_spell_keyword_count = ELEMENTS_OF(k_spell_keywords);
+	i32 const k_spell_keyword_count = ELEMENTS_OF(k_spell_keywords);
 
 	t_char_ptr_pair const k_ai_type_keywords[] = {
 		{ k_ai_spell_blessing, "blessing" },
@@ -327,7 +327,7 @@ namespace
 		{ k_ai_spell_sacrifice, "sacrifice" },
 		{ k_ai_spell_summoning, "summoning" },
 	};
-	int const             k_ai_type_keyword_count = ELEMENTS_OF(k_ai_type_keywords);
+	i32 const             k_ai_type_keyword_count = ELEMENTS_OF(k_ai_type_keywords);
 }
 
 t_spell_properties::t_spell_properties()
@@ -350,7 +350,7 @@ namespace
 static t_enum_map<t_spell> const& get_spell_map()
 {
 	static t_enum_map<t_spell> const s_map(k_spell_keywords, k_spell_keywords + k_spell_keyword_count,
-	                                       k_spell_effect_count, k_spell_none);
+                                        k_spell_effect_count, k_spell_none);
 
 	return s_map;
 }
@@ -361,8 +361,8 @@ static t_ai_spell_type get_ai_type(std::string const& keyword)
 		return k_ai_spell_none;
 
 	static t_enum_map<t_ai_spell_type> const s_ai_type_map(k_ai_type_keywords,
-	                                                       k_ai_type_keywords + k_ai_type_keyword_count,
-	                                                       k_ai_spell_type_count, k_ai_spell_none);
+                                                        k_ai_type_keywords + k_ai_type_keyword_count,
+                                                        k_ai_spell_type_count, k_ai_spell_none);
 
 	return s_ai_type_map[keyword];
 }
@@ -439,7 +439,7 @@ t_spell_properties const& get_properties(t_spell spell)
 			properties.summoned_creature = get_creature((*row)[k_column_summoned_creature].c_str());
 			assert(properties.summoned_creature != k_creature_none || (*row)[k_column_summoned_creature].empty());
 			properties.properties = 0;
-			for (int i = 0; i < ELEMENTS_OF(columns); i++)
+			for (i32 i = 0; i < ELEMENTS_OF(columns); i++)
 			{
 				if (!(*row)[columns[i].column].empty())
 					properties.properties |= columns[i].property;
@@ -459,7 +459,7 @@ t_spell_properties const& get_properties(t_spell spell)
 	return s_properties[spell];
 }
 
-bool spell_is(t_spell spell, int properties, bool all)
+bool spell_is(t_spell spell, i32 properties, bool all)
 {
 	if (all)
 		return (get_properties(spell).properties & properties) == properties;
@@ -476,12 +476,12 @@ t_town_type get_spell_alignment(t_spell spell)
 	return get_properties(spell).alignment;
 }
 
-int get_spell_level(t_spell spell)
+i32 get_spell_level(t_spell spell)
 {
 	return get_properties(spell).level;
 }
 
-int get_spell_cost(t_spell spell)
+i32 get_spell_cost(t_spell spell)
 {
 	return get_properties(spell).cost;
 }
@@ -512,10 +512,10 @@ std::string get_spell_flavor_text(t_spell spell)
 	return get_properties(spell).flavor_text;
 }
 
-int get_basic_spell_power(t_spell spell, int level, int percentage)
+i32 get_basic_spell_power(t_spell spell, i32 level, i32 percentage)
 {
 	t_spell_properties const& properties = get_properties(spell);
-	int                       result;
+	i32                       result;
 
 	if (properties.power_increase != 0 && properties.levels_per_increase != 0)
 		result = (level * properties.power_increase + properties.base_power * properties.levels_per_increase)
@@ -548,9 +548,9 @@ t_creature_type get_summoned_creature(t_spell spell)
 	return get_properties(spell).summoned_creature;
 }
 
-int get_mage_guild_spell_count(int level, bool is_neighbor)
+i32 get_mage_guild_spell_count(i32 level, bool is_neighbor)
 {
-	static int const k_counts[2][5] = { { 3, 3, 2, 2, 1 }, { 2, 2, 2, 1, 1 } };
+	static i32 const k_counts[2][5] = { { 3, 3, 2, 2, 1 }, { 2, 2, 2, 1, 1 } };
 
 	assert(level >= 1 && level <= 5);
 	return k_counts[is_neighbor][level - 1];
@@ -561,7 +561,7 @@ t_ai_spell_type get_ai_spell_type(t_spell spell)
 	return get_properties(spell).ai_type;
 }
 
-int get_ai_spell_value(t_spell spell)
+i32 get_ai_spell_value(t_spell spell)
 {
 	return get_properties(spell).ai_value;
 }

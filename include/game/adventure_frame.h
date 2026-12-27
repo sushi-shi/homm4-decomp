@@ -7,6 +7,7 @@
 #include <map>
 #include <string>
 
+#include "fixed_ints.h"
 // Nothing here names a sound.
 #include "adventure_sounds.h"
 #include "bitmap_cursor.h"
@@ -64,13 +65,13 @@ class t_town_list_window;
 struct t_adv_map_point;
 struct t_spellbook_window_data;
 
-enum t_creature_array_window_change_type : int;
-enum t_expansion_version : int;
-enum t_direction : int;
+enum t_creature_array_window_change_type : i32;
+enum t_expansion_version : i32;
+enum t_direction : i32;
 
 extern t_external_string const k_text_marketplace;
 
-enum t_game_over_result : int
+enum t_game_over_result : i32
 {
 	k_game_over_lost,
 	k_game_over_won
@@ -113,8 +114,8 @@ public:
 	{
 		return m_playback == 0;
 	}
-	bool        cast_adventure_spell(t_creature_array& army, int caster, t_spellbook_window_data const& data,
-	                                 t_town* town);
+	bool        cast_adventure_spell(t_creature_array& army, i32 caster, t_spellbook_window_data const& data,
+                                  t_town* town);
 	void        call_listeners(void (t_adventure_frame_listener::*function)());
 	void        add_to_non_permanent_windows_list(t_counted_ptr<t_window> window);
 	void        center_view_on_selected_creature();
@@ -129,11 +130,11 @@ public:
 	void        do_town_dialog(t_town* town, t_army* army);
 	void        evaluate_victory_condition();
 	void        force_end_turn();
-	void        game_over(t_game_over_result result, int team, bool notifies_others);
+	void        game_over(t_game_over_result result, i32 team, bool notifies_others);
 	std::string get_cannot_act_text() const;
 	t_counted_ptr<t_chat_processor> get_chat_processor() const;
-	int                             get_displayed_day() const; // of the turn that is shown
-	int                             get_displayed_player_number() const;
+	i32                             get_displayed_day() const; // of the turn that is shown
+	i32                             get_displayed_player_number() const;
 	t_adventure_map*                get_map() const;
 	t_adventure_map_window*         get_map_window() const;
 	t_mini_map_window*              get_mini_map_window();
@@ -143,9 +144,9 @@ public:
 	}
 	t_army*                              get_selected_army() const;
 	t_creature_array*                    get_selected_creatures() const; // of the army or of the town
-	int                                  get_selected_creature_slot() const; // below 0 without a selection
+	i32                                  get_selected_creature_slot() const; // below 0 without a selection
 	t_creature_stack*                    get_selected_creature() const;
-	int                                  get_team_view() const; // whose shroud is drawn
+	i32                                  get_team_view() const; // whose shroud is drawn
 	t_counted_ptr<t_turn_duration_timer> get_turn_duration_timer() const; // 0 without a limit
 	void                                 hide_player_info();
 	void                                 hold_updates(bool held); // what changes meanwhile is shown afterwards
@@ -156,14 +157,14 @@ public:
 	void                                 keyboard_scroll(t_direction direction); // until the key is released
 	void                                 main_menu();
 	void                                 marketplace();
-	virtual bool                         menu_click(int item);
+	virtual bool                         menu_click(i32 item);
 	virtual void                         mouse_move(t_mouse_event const& event);
 	bool                                 net_async_drop_player(u32 player_id);
-	void                                 net_send_begin_turn(int player_number);
+	void                                 net_send_begin_turn(i32 player_number);
 	void                                 net_send_delta_update(u32 player_id, bool returns_at_once);
 	void         net_send_full_update(u32 player_id, bool returns_at_once); // to all with player_id 0
 	void         net_send_hold_updates(bool held);
-	void         net_send_player_retired(int player_number);
+	void         net_send_player_retired(i32 player_number);
 	virtual void message_processed();
 	void         move_selected_army(t_button* button);
 	virtual void on_close();
@@ -185,16 +186,16 @@ public:
 	void         resume_playback();
 	void         reset_pathfinder();
 	void         resize_view(t_screen_rect const& rect);
-	void         run_army_dialog(t_army* left_army, t_army* right_army, int selected, bool triggers_events,
-	                             t_handler handler);
+	void         run_army_dialog(t_army* left_army, t_army* right_army, i32 selected, bool triggers_events,
+                              t_handler handler);
 	void         select_army(t_army* army);
 	void         select_first_item(); // an army, or a town without armies
 	void         select_town(t_town* town, bool with_music);
-	void         set_day(int day);
+	void         set_day(i32 day);
 	void         set_in_combat(bool in_combat);
 	void         set_team_view();
-	void         set_team_view(int team);
-	void         set_view_level(int level);
+	void         set_team_view(i32 team);
+	void         set_view_level(i32 level);
 	void         show_player_info();
 	void         sleep_selected_army(bool sleeping);
 	void         start_army_moving(t_army* army);
@@ -214,27 +215,27 @@ public:
 
 protected:
 	void        autosave_game();
-	bool        cast_endurance(t_creature_array& army, int caster, t_spellbook_window_data const& data);
-	bool        cast_healing(t_creature_array& army, int caster, t_spellbook_window_data const& data);
-	bool        cast_mana(t_creature_array& army, int caster, t_spellbook_window_data const& data);
-	bool        cast_mass_healing(t_creature_array& army, int caster, t_spellbook_window_data const& data);
-	bool        cast_mire(t_creature_array& army, int caster, t_spellbook_window_data const& data, t_town* town);
-	bool        cast_pathfinding(t_creature_array& army, int caster, t_spellbook_window_data const& data);
-	bool        cast_summon_boat(t_creature_array& army, int caster, t_spellbook_window_data const& data);
-	bool        cast_targeted_adventure_spell(t_creature_array& army, int caster, t_spellbook_window_data const& data);
-	bool        cast_town_gate(t_creature_array& army, int caster, t_spellbook_window_data const& data, t_town* town);
+	bool        cast_endurance(t_creature_array& army, i32 caster, t_spellbook_window_data const& data);
+	bool        cast_healing(t_creature_array& army, i32 caster, t_spellbook_window_data const& data);
+	bool        cast_mana(t_creature_array& army, i32 caster, t_spellbook_window_data const& data);
+	bool        cast_mass_healing(t_creature_array& army, i32 caster, t_spellbook_window_data const& data);
+	bool        cast_mire(t_creature_array& army, i32 caster, t_spellbook_window_data const& data, t_town* town);
+	bool        cast_pathfinding(t_creature_array& army, i32 caster, t_spellbook_window_data const& data);
+	bool        cast_summon_boat(t_creature_array& army, i32 caster, t_spellbook_window_data const& data);
+	bool        cast_targeted_adventure_spell(t_creature_array& army, i32 caster, t_spellbook_window_data const& data);
+	bool        cast_town_gate(t_creature_array& army, i32 caster, t_spellbook_window_data const& data, t_town* town);
 	void        cheat_learn_skill();
 	void        create_adventure_map_window();
 	t_button*   create_button(char const* name, t_button_cache const& cache, t_screen_point origin);
 	void        create_buttons();
 	void        creature_array_changed(t_creature_array_window_change_type change);
-	void        creature_double_click(t_creature_array_window* window, int index);
+	void        creature_double_click(t_creature_array_window* window, i32 index);
 	void        dig();
 	void        end_turn_animation_finished(t_window* window);
 	void        end_turn_click(t_button* button);
 	void        free_experience();
 	void        game_menu(t_button* button);
-	t_direction get_scroll_direction(t_screen_point const& point, int& border_distance) const;
+	t_direction get_scroll_direction(t_screen_point const& point, i32& border_distance) const;
 	void        gold_bar_clicked(t_button* button);
 	void        initialize();
 	void        kingdom_overview();
@@ -263,12 +264,12 @@ protected:
 	void        options();
 	void        process_arriving_caravans();
 	// Each list gets the towns, and the number after it that of the caravans.
-	void        process_arriving_caravans_generate_external_armies(t_town_list& occupied_towns, int& occupied_count,
-	                                                               t_town_list& full_towns, int& full_count,
-	                                                               std::list<t_counted_ptr<t_army> >& armies);
-	void        process_arriving_caravans_list_waiting_caravans(t_town_list& full_towns, int& full_count,
-	                                                            t_town_list& ally_towns, int& ally_count,
-	                                                            t_town_list& occupied_towns, int& occupied_count) const;
+	void        process_arriving_caravans_generate_external_armies(t_town_list& occupied_towns, i32& occupied_count,
+                                                                t_town_list& full_towns, i32& full_count,
+                                                                std::list<t_counted_ptr<t_army> >& armies);
+	void        process_arriving_caravans_list_waiting_caravans(t_town_list& full_towns, i32& full_count,
+                                                             t_town_list& ally_towns, i32& ally_count,
+                                                             t_town_list& occupied_towns, i32& occupied_count) const;
 	void        process_arriving_caravans_move_to_garrisons();
 	void        quit();
 	void        resources_bar_clicked(t_button* button);
@@ -278,9 +279,9 @@ protected:
 	bool        save_game();
 	void        save_handler();
 	void        scenario_info();
-	void        select_creature(t_creature_array_window* window, int index);
+	void        select_creature(t_creature_array_window* window, i32 index);
 	void        set_army_mode(bool army_mode);
-	void        set_resolution(int resolution);
+	void        set_resolution(i32 resolution);
 	void        show_army_dialog(t_army* army);
 	void        show_player_scroll_window();
 	void        show_town_dialog(t_town* town);
@@ -292,12 +293,12 @@ protected:
 	void        unlimited_move();
 	void        view_caravan();
 	void        view_world();
-	bool        cast_visions(t_creature_array& army, int caster, t_spellbook_window_data const& data);
+	bool        cast_visions(t_creature_array& army, i32 caster, t_spellbook_window_data const& data);
 
 private:
 	typedef std::list<t_adventure_frame_listener*>                                        t_listener_list;
 	typedef std::list<t_counted_ptr<t_network_message> >                                  t_message_list;
-	typedef std::map<u32, t_message_list>                                                 t_message_map;
+	typedef std::map<u32, t_message_list>                                       t_message_map;
 	typedef std::list<t_counted_ptr<t_bitmap_layer_cache_window> >                        t_layer_window_list;
 
 	t_counted_ptr<t_adventure_map>         m_map;        // the one that is shown
@@ -312,9 +313,9 @@ private:
 	t_counted_ptr<t_chat_processor>        m_chat_processor;
 	t_counted_ptr<t_chat_window>           m_chat_window;
 	t_creature_detail_display              m_creature_details;
-	int                                    m_unknown_168; // Unused
+	i32                                    m_unknown_168; // Unused
 	t_counted_ptr<t_day_scroll_window>     m_day_window;
-	int                                    m_border_distance;
+	i32                                    m_border_distance;
 	bool                                   m_shroud_turned_on; // by this object, for a network game
 	t_cached_ptr<t_animation>              m_hourglass;
 	t_counted_ptr<t_animated_window>       m_hourglass_window;
@@ -351,7 +352,7 @@ private:
 	t_counted_ptr<t_army>                 m_selected_army;
 	t_counted_ptr<t_town>                 m_selected_town;
 	t_bitmap_cursor                       m_scroll_cursor;
-	int                                   m_scroll_step;    // in pixels
+	i32                                   m_scroll_step;    // in pixels
 	t_screen_point                        m_scroll_position; // of the small scrolls for the day and the player
 	bool                                  m_mouse_scrolls;
 	bool                                  m_keys_scroll;
@@ -361,19 +362,19 @@ private:
 	t_owned_ptr<t_memory_buffer>          m_map_image; // the last state of the map that the others know
 	t_counted_ptr<t_button>               m_surface_button;
 	bool                                  m_updates_held;
-	int                                   m_team_view;
+	i32                                   m_team_view;
 	t_town_list_window*                   m_town_list;
 	t_counted_ptr<t_scrollbar>            m_town_scrollbar;
 	char                                  m_unknown_31c[8]; // Unused
 	t_counted_ptr<t_turn_duration_timer>  m_turn_duration_timer;
 	t_counted_ptr<t_button>               m_underground_button;
 	t_game_over_result                    m_game_over_result;
-	int                                   m_winning_team;
+	i32                                   m_winning_team;
 	t_win_lose_window*                    m_win_lose_window;
 };
 
 // Asks for the artifact that a menu command of the cheats gives.
-bool create_artifact_cheat(int command, t_artifact& artifact);
+bool create_artifact_cheat(i32 command, t_artifact& artifact);
 // Leaves out the menu commands for the creatures of an addition that is not installed.
 void disable_newer_creature_cheats();
 

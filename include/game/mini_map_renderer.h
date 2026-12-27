@@ -3,6 +3,7 @@
 #ifndef MINI_MAP_RENDERER_H
 #define MINI_MAP_RENDERER_H
 
+#include "fixed_ints.h"
 #include "abstract_bitmap.h"
 #include "map_point_2d.h"
 #include "owned_ptr.h"
@@ -23,9 +24,9 @@ namespace mini_map_renderer_details
 class t_mini_map_renderer_client
 {
 public:
-	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size) = 0;
+	virtual t_shared_ptr<t_abstract_bitmap<u16> > create_back_buffer(t_screen_point const& size) = 0;
 	virtual void                                             on_rect_dirtied(t_screen_rect const& rect);
-	virtual void                                             on_view_level_changed(int level);
+	virtual void                                             on_view_level_changed(i32 level);
 	virtual void                                             on_view_resized(t_screen_point const& size);
 
 protected:
@@ -37,43 +38,43 @@ protected:
 class t_mini_map_renderer : private t_uncopyable
 {
 public:
-	t_mini_map_renderer(t_mini_map_renderer_client& client, t_abstract_adventure_map const& adventure_map, int team);
+	t_mini_map_renderer(t_mini_map_renderer_client& client, t_abstract_adventure_map const& adventure_map, i32 team);
 	virtual ~t_mini_map_renderer();
 
 	static void clear_obstacle_brush_layer_map(t_abstract_adventure_map const& adventure_map);
-	static void on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id);
-	static void on_adv_object_placed(t_abstract_adventure_map const& adventure_map, int object_id);
-	static void on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
-	static void on_removing_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
-	static void on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
-	                               t_vector_set<t_map_point_2d> const& points);
-	static void on_visibility_changed(t_abstract_adventure_map const& adventure_map, int team, int level,
-	                                  t_vector_set<t_map_point_2d> const& points);
+	static void on_adv_object_moved(t_abstract_adventure_map const& adventure_map, i32 object_id);
+	static void on_adv_object_placed(t_abstract_adventure_map const& adventure_map, i32 object_id);
+	static void on_moving_adv_object(t_abstract_adventure_map const& adventure_map, i32 object_id);
+	static void on_removing_adv_object(t_abstract_adventure_map const& adventure_map, i32 object_id);
+	static void on_terrain_changed(t_abstract_adventure_map const& adventure_map, i32 level,
+                                t_vector_set<t_map_point_2d> const& points);
+	static void on_visibility_changed(t_abstract_adventure_map const& adventure_map, i32 team, i32 level,
+                                   t_vector_set<t_map_point_2d> const& points);
 	static void refresh(t_abstract_adventure_map const& adventure_map);
 	static void set_obstacle_brush_layer_map(t_abstract_adventure_map const&   adventure_map,
-	                                         t_obstacle_brush_layer_map const& layer_map);
+                                          t_obstacle_brush_layer_map const& layer_map);
 
 	t_abstract_adventure_map const& get_adventure_map() const;
 	t_screen_rect                   get_tile_rect(t_map_point_2d const& point) const;
-	int                             get_view_level() const;
+	i32                             get_view_level() const;
 	t_screen_point                  get_view_size() const;
 	t_screen_rect const&            get_viewport_rect() const;
 	t_screen_point                  mini_to_view(t_screen_point const& point) const;
 	t_screen_rect                   mini_to_view(t_screen_rect const& rect) const;
 	void                            resize(t_screen_point const& size);
-	void                            set_team_view(int team);
-	void                            set_view_level(int level);
+	void                            set_team_view(i32 team);
+	void                            set_view_level(i32 level);
 	void                            set_viewport_rect(t_screen_rect const& rect);
 	void                            update(t_screen_rect const& rect);
 	t_screen_point                  view_to_mini(t_screen_point const& point) const;
 	t_screen_rect                   view_to_mini(t_screen_rect const& rect) const;
 
 protected:
-	t_mini_map_renderer(t_abstract_adventure_map const& adventure_map, int team);
+	t_mini_map_renderer(t_abstract_adventure_map const& adventure_map, i32 team);
 
-	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
+	virtual t_shared_ptr<t_abstract_bitmap<u16> > create_back_buffer(t_screen_point const& size);
 	virtual void                                             on_rect_dirtied(t_screen_rect const& rect);
-	virtual void                                             on_view_level_changed(int level);
+	virtual void                                             on_view_level_changed(i32 level);
 	virtual void                                             on_view_resized(t_screen_point const& size);
 
 private:

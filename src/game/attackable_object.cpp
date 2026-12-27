@@ -5,7 +5,7 @@
 #include "attack_angle.h"
 #include "battlefield_size.h"
 
-void t_attackable_object::add_poison(int damage, t_combat_creature const& attacker)
+void t_attackable_object::add_poison(i32 damage, t_combat_creature const& attacker)
 {
 }
 
@@ -38,10 +38,10 @@ bool t_attackable_object::is_gate() const
 	return false;
 }
 
-int t_attackable_object::add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_permanent,
+i32 t_attackable_object::add_damage(i32 damage, t_combat_creature* attacker, bool luck_applies, bool is_permanent,
                                     t_combat_action_message const& message)
 {
-	int hits_left = get_total_hits() - m_new_damage;
+	i32 hits_left = get_total_hits() - m_new_damage;
 
 	if (hits_left < 0)
 		hits_left = 0;
@@ -58,7 +58,7 @@ bool t_attackable_object::begin_panic(t_combat_creature const& attacker)
 	return false;
 }
 
-bool t_attackable_object::can_retaliate(t_combat_creature const& attacker, bool ranged, int time) const
+bool t_attackable_object::can_retaliate(t_combat_creature const& attacker, bool ranged, i32 time) const
 {
 	return false;
 }

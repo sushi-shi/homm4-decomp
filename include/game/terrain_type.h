@@ -3,7 +3,9 @@
 #ifndef TERRAIN_TYPE_H
 #define TERRAIN_TYPE_H
 
-enum t_terrain_type : int
+#include "fixed_ints.h"
+
+enum t_terrain_type : i32
 {
 	k_terrain_water,
 	k_terrain_grass,

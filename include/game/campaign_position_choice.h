@@ -6,6 +6,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "player_color.h"
 
 class t_campaign_position_choice
@@ -18,8 +19,8 @@ public:
 	void set_custom_text(t_player_color color, std::string const& name, std::string const& biography);
 	void set_enabled(bool is_enabled);
 	void set_enabled(t_player_color color, bool is_enabled);
-	void set_maximum_count(unsigned char count);
-	void set_portrait(t_player_color color, int portrait);
+	void set_maximum_count(u8 count);
+	void set_portrait(t_player_color color, i32 portrait);
 	void set_text(std::string const& text);
 	bool write(std::streambuf& stream) const;
 
@@ -27,7 +28,7 @@ public:
 	{
 		return m_positions[color].biography;
 	}
-	unsigned char get_maximum_count() const
+	u8 get_maximum_count() const
 	{
 		return m_maximum_count;
 	}
@@ -35,7 +36,7 @@ public:
 	{
 		return m_positions[color].name;
 	}
-	int get_portrait(t_player_color color) const
+	i32 get_portrait(t_player_color color) const
 	{
 		return m_positions[color].portrait;
 	}
@@ -64,14 +65,14 @@ private:
 		bool        has_custom_text;
 		std::string name; // these two only with custom text
 		std::string biography;
-		int         portrait;
+		i32         portrait;
 	};
 
 	void clear_custom_text(t_player_color color);
 
 	bool          m_is_enabled;
 	std::string   m_text; // of the dialog
-	unsigned char m_maximum_count; // how many positions may be chosen
+	u8 m_maximum_count; // how many positions may be chosen
 	t_position    m_positions[k_max_players];
 };
 

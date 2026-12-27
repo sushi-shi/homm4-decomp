@@ -33,7 +33,7 @@ namespace
 	t_external_string const k_text_adventure_animations("options_adventure_animations.misc");
 }
 
-static int const k_enemy_speed_off = 800; // the end of the scroll bar: the moves of others are not shown
+static i32 const k_enemy_speed_off = 800; // the end of the scroll bar: the moves of others are not shown
 
 t_options_dialog::t_options_dialog(t_window* parent)
 	: t_dialog_options_base(parent, k_options_bitmaps.get())
@@ -126,7 +126,7 @@ static t_external_string const k_text_speed_off("speed_off.options");
 void t_options_dialog::create_scrollbars()
 {
 	t_screen_rect                  rect;
-	t_handler_2<t_scrollbar*, int> handler;
+	t_handler_2<t_scrollbar*, i32> handler;
 	t_help_block const&            help = get_help_block("options_menu");
 	t_scrollbar*                   scrollbar;
 
@@ -134,7 +134,7 @@ void t_options_dialog::create_scrollbars()
 	m_army_speed_text = create_text_with_value("army_speed_text", k_text_your_armies, m_army_speed);
 	rect = m_bitmaps->find("army_animation_speed")->get_rect();
 	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, k_min_speed_position,
-	                            k_max_speed_position, false);
+                             k_max_speed_position, false);
 	scrollbar->set_position(convert_speed_from_linear(m_army_speed));
 	handler = bound_handler(*this, &t_options_dialog::army_speed_change);
 	scrollbar->set_handler(handler);
@@ -146,7 +146,7 @@ void t_options_dialog::create_scrollbars()
 		m_enemy_speed_text->set_text(k_text_speed_off);
 	rect = m_bitmaps->find("enemy_animation_speed")->get_rect();
 	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, k_min_speed_position,
-	                            k_max_speed_position, false);
+                             k_max_speed_position, false);
 	scrollbar->set_position(convert_speed_from_linear(m_enemy_speed));
 	handler = bound_handler(*this, &t_options_dialog::enemy_speed_change);
 	scrollbar->set_handler(handler);
@@ -183,18 +183,18 @@ void t_options_dialog::show_move_path_clicked(t_button* button)
 	m_show_move_path = button->is_pressed();
 }
 
-void t_options_dialog::resolution_clicked(t_button* button, int width)
+void t_options_dialog::resolution_clicked(t_button* button, i32 width)
 {
 	m_resolution = width;
 }
 
-void t_options_dialog::army_speed_change(t_scrollbar* scrollbar, int position)
+void t_options_dialog::army_speed_change(t_scrollbar* scrollbar, i32 position)
 {
 	m_army_speed = convert_speed_to_linear(position);
 	set_text_value(m_army_speed_text, position);
 }
 
-void t_options_dialog::enemy_speed_change(t_scrollbar* scrollbar, int position)
+void t_options_dialog::enemy_speed_change(t_scrollbar* scrollbar, i32 position)
 {
 	m_enemy_speed = convert_speed_to_linear(position);
 	if (position < scrollbar->get_max_value())

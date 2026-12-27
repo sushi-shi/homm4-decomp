@@ -2,6 +2,7 @@
 #ifndef BITMAP_GROUP_H
 #define BITMAP_GROUP_H
 
+#include "fixed_ints.h"
 #include "bitmap_layer.h"
 #include "resource_traits.h"
 #include "screen_point.h"
@@ -50,7 +51,7 @@ public:
 	const_iterator        find_iterator(std::string const& name) const;
 	// The greatest of the layers. An image whose layers do not all have the same
 	// rectangle has at least 1.
-	int                   get_alpha_depth() const;
+	i32                   get_alpha_depth() const;
 	t_screen_rect         get_rect() const;
 	void                  offset(t_screen_point distance);
 	void                  push_back(t_bitmap_layer* layer)
@@ -58,11 +59,11 @@ public:
 		t_bitmap_group_base::push_back(layer);
 	}
 
-	t_bitmap_layer& operator[](int index)
+	t_bitmap_layer& operator[](i32 index)
 	{
 		return *begin()[index];
 	}
-	t_bitmap_layer const& operator[](int index) const
+	t_bitmap_layer const& operator[](i32 index) const
 	{
 		return *begin()[index];
 	}

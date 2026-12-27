@@ -2,9 +2,9 @@
 
 #include "timed_window.h"
 
-int const k_idle_delay = 20;
+i32 const k_idle_delay = 20;
 
-t_timed_window::t_timed_window(t_screen_point point, t_window* parent, int duration, t_screen_point drift, int drift_delay)
+t_timed_window::t_timed_window(t_screen_point point, t_window* parent, i32 duration, t_screen_point drift, i32 drift_delay)
 	: t_window(t_screen_rect(point.x, point.y, point.x, point.y), k_invisible, parent), t_idle_processor(0, k_idle_delay)
 {
 	m_duration = duration;
@@ -37,7 +37,7 @@ void t_timed_window::add_child(t_window* child)
 // with it the other one.
 void t_timed_window::on_idle()
 {
-	int elapsed = elapsed_time(m_last_time);
+	i32 elapsed = elapsed_time(m_last_time);
 
 	m_last_time = get_time();
 	m_duration -= elapsed;

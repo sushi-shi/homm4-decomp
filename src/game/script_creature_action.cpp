@@ -46,40 +46,40 @@ namespace
 	class t_remove_creature_action_context : public t_script_action_execution_context
 	{
 	public:
-		t_remove_creature_action_context(int quantity)
+		t_remove_creature_action_context(i32 quantity)
 			: m_quantity(quantity)
 		{
 		}
 
-		int get_quantity() const
+		i32 get_quantity() const
 		{
 			return m_quantity;
 		}
 
 	private:
-		int m_quantity; // how many creatures were taken away
+		i32 m_quantity; // how many creatures were taken away
 	};
 }
 
-bool t_script_creature_action::read_from_map(std::streambuf& stream, int version)
+bool t_script_creature_action::read_from_map(std::streambuf& stream, i32 version)
 {
 	if (!t_script_army_action::read_from_map(stream, version))
 		return false;
-	m_creature_type = static_cast<t_creature_type>(get<unsigned short>(stream));
+	m_creature_type = static_cast<t_creature_type>(get<u16>(stream));
 	if (m_creature_type < 0 || m_creature_type >= k_creature_count)
 		return false;
-	m_quantity = get<unsigned short>(stream);
+	m_quantity = get<u16>(stream);
 	return true;
 }
 
-bool t_script_creature_action::read(std::streambuf& stream, int version)
+bool t_script_creature_action::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_army_action::read(stream, version))
 		return false;
 	m_creature_type = get<t_creature_type>(stream);
 	if (m_creature_type < 0 || m_creature_type >= k_creature_count)
 		return false;
-	m_quantity = get<unsigned short>(stream);
+	m_quantity = get<u16>(stream);
 	return true;
 }
 
@@ -88,7 +88,7 @@ bool t_script_creature_action::write(std::streambuf& stream) const
 	if (!t_script_army_action::write(stream))
 		return false;
 	put(stream, m_creature_type);
-	put<unsigned short>(stream, m_quantity);
+	put<u16>(stream, m_quantity);
 	return true;
 }
 
@@ -112,7 +112,7 @@ void t_script_give_creatures::do_action(t_creature_array*                       
 
 	bool can_add = false;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack& stack = (*army)[i];
 		t_creature const* creature = stack.get_creature(); // Never read
@@ -184,16 +184,16 @@ void t_script_take_creatures::do_action(t_creature_array*                       
 		return;
 	}
 
-	int quantity = get_quantity();
+	i32 quantity = get_quantity();
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack& stack = (*army)[i];
 		t_creature*       creature = stack.get_creature();
 
 		if (creature != 0 && creature->can_add(get_creature_type()))
 		{
-			int number = creature->get_number();
+			i32 number = creature->get_number();
 
 			if (number <= quantity)
 			{

@@ -18,7 +18,7 @@ static char const* k_names[] = {
 	"road 1",          "road 1",          "road 2",          "road 2",          "road 2",
 	"land 1",          "land 2",          "land 2",          "land 3",          "land 3",
 };
-int const          k_transition_set_count = ELEMENTS_OF(k_names);
+i32 const          k_transition_set_count = ELEMENTS_OF(k_names);
 
 namespace
 {
@@ -39,9 +39,9 @@ void t_transition_set_group::initialize() const
 {
 	t_cached_ptr<t_transition_set_array> sets = g_transitions.get();
 
-	for (int i = 0; i < k_transition_set_count; i++)
+	for (i32 i = 0; i < k_transition_set_count; i++)
 	{
-		for (int j = 0; j < sets->size(); j++)
+		for (i32 j = 0; j < sets->size(); j++)
 		{
 			t_transition_set const& set = (*sets)[j];
 
@@ -52,7 +52,7 @@ void t_transition_set_group::initialize() const
 	g_initialized = true;
 }
 
-t_transition_set const& t_transition_set_group::operator[](int index) const
+t_transition_set const& t_transition_set_group::operator[](i32 index) const
 {
 	if (!g_initialized)
 		initialize();

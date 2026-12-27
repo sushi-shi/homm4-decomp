@@ -7,7 +7,7 @@
 struct t_thread::t_data
 {
 	platform::t_task* m_handle;
-	bool              m_stop_requested;
+	bool   m_stop_requested;
 };
 
 u32 thread_function(void* argument)

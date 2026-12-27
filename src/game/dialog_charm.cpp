@@ -35,7 +35,7 @@ static t_external_string const k_text_charm_but_not_diplomacy("charm_but_not_dip
 static t_external_string const k_text_close_help("close_help.misc");
 
 t_dialog_charm::t_dialog_charm(t_creature_array const& diplomacy_creatures, t_creature_array const& charmed_creatures,
-                               t_skill_mastery diplomacy, t_skill_mastery charm, int funds, t_window* parent)
+                               t_skill_mastery diplomacy, t_skill_mastery charm, i32 funds, t_window* parent)
 	: t_window(k_invisible, parent)
 {
 	t_screen_rect rect;
@@ -111,7 +111,7 @@ void t_dialog_charm::set_primary_text(t_window* parent, t_screen_point const& or
                                       t_creature_array const& diplomacy_creatures, t_creature_array const& charmed_creatures)
 {
 	m_diplomacy_cost = 0;
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (diplomacy_creatures[i].get_number() == 0)
 			continue;
@@ -147,11 +147,11 @@ void t_dialog_charm::add_creatures(t_window* parent, t_screen_point const& origi
 	rect = m_bitmaps->find(name)->get_rect() - origin;
 	window = new t_creature_select_window(rect.top_left(), false, parent);
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (creatures[i].get_number() > 0)
 		{
-			int index = window->get_count();
+			i32 index = window->get_count();
 
 			window->add(&creatures[i], false, false);
 			window->set_help_text(index, creatures[i].get_name(false));
@@ -160,7 +160,7 @@ void t_dialog_charm::add_creatures(t_window* parent, t_screen_point const& origi
 }
 
 void t_dialog_charm::set_diplomacy(t_window* parent, t_screen_point const& origin, t_creature_array const& creatures,
-                                   t_skill_mastery mastery, int funds, bool has_charm)
+                                   t_skill_mastery mastery, i32 funds, bool has_charm)
 {
 	t_screen_rect          rect;
 	t_skill                skill;

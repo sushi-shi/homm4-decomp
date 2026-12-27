@@ -37,7 +37,7 @@ t_move_missile::t_move_missile(t_combat_actor& missile, t_combat_creature& creat
 		m_rise = 0;
 	else
 	{
-		int steps = (m_distance_left + m_speed - 1) / m_speed;
+		i32 steps = (m_distance_left + m_speed - 1) / m_speed;
 
 		m_rise = steps * 2;
 	}
@@ -49,7 +49,7 @@ void t_move_missile::on_idle()
 
 	if (elapsed_time(now, m_last_frame_time) >= m_frame_delay)
 	{
-		int frame = m_missile.get_current_frame_num();
+		i32 frame = m_missile.get_current_frame_num();
 
 		frame++;
 		if (frame >= m_missile.get_frame_count())
@@ -59,8 +59,8 @@ void t_move_missile::on_idle()
 	}
 
 	t_map_point_3d position;
-	u32            time = get_next_time() - get_delay();
-	int            steps = 1;
+	u32  time = get_next_time() - get_delay();
+	i32            steps = 1;
 
 	while (elapsed_time(now, time) >= 0 && steps-- > 0)
 	{
@@ -80,7 +80,7 @@ void t_move_missile::on_idle()
 
 		position = m_missile.get_position();
 
-		int distance = m_speed;
+		i32 distance = m_speed;
 
 		if (distance > m_distance_left)
 			distance = m_distance_left;

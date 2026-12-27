@@ -2,6 +2,7 @@
 #ifndef TIMED_CALLBACK_H
 #define TIMED_CALLBACK_H
 
+#include "fixed_ints.h"
 #include "handler.h"
 #include "idle_processor.h"
 

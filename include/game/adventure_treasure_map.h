@@ -3,6 +3,7 @@
 #ifndef ADVENTURE_TREASURE_MAP_H
 #define ADVENTURE_TREASURE_MAP_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "adventure_map_window.h"
 
@@ -18,13 +19,13 @@ public:
 	virtual void paint(t_paint_surface& surface);
 
 protected:
-	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
+	virtual t_shared_ptr<t_abstract_bitmap<u16> > create_back_buffer(t_screen_point const& size);
 	virtual void                                             left_button_up(t_mouse_event const& event);
 	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
-	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size);
+	virtual void on_view_moved(i32 level, t_screen_point const& pos, t_screen_point const& size);
 
 	t_path_arrow*                                m_marker; // at the place of the treasure
-	t_shared_ptr<t_dib_section<unsigned short> > m_gray_buffer;
+	t_shared_ptr<t_dib_section<u16> > m_gray_buffer;
 };
 
 #endif

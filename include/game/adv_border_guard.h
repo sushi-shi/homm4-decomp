@@ -6,6 +6,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "stationary_adventure_object.h"
 
 class t_adv_border_guard : public t_stationary_adventure_object
@@ -14,13 +15,13 @@ public:
 	t_adv_border_guard(std::string const& model_name, t_qualified_adv_object_type const& type);
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                               t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
-	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+                                t_adventure_frame* frame);
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const;
+	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual bool  write(std::streambuf& stream) const;
 
 private:
-	int m_color;
+	i32 m_color;
 };
 
 void remove_chains(t_adventure_object& object); // that hang on the object, and on each other

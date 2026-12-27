@@ -5,6 +5,8 @@
 
 #include <string>
 
+#include "fixed_ints.h"
+
 #ifdef _DEBUG
 #include <list>
 
@@ -21,7 +23,7 @@ public:
 	~t_external_string();
 
 	// Loads the texts of the whole program and returns how many of them no table has.
-	static int load_all();
+	static i32 load_all();
 #endif
 
 	static void add_table(t_string_table const& table);

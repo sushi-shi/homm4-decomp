@@ -3,6 +3,7 @@
 #ifndef COMBAT_SPELL_REGISTRATION_H
 #define COMBAT_SPELL_REGISTRATION_H
 
+#include "fixed_ints.h"
 #include "spell.h"
 
 class t_battlefield;
@@ -31,7 +32,7 @@ class t_combat_spell_registration_base
 {
 protected:
 	void register_spell(t_spell spell, t_spell_factory_base* factory);
-	void register_spells(t_spell const* spells, int count, t_spell_factory_base* factory);
+	void register_spells(t_spell const* spells, i32 count, t_spell_factory_base* factory);
 };
 
 template <class t_object>
@@ -39,7 +40,7 @@ class t_combat_spell_registration : private t_combat_spell_registration_base
 {
 public:
 	t_combat_spell_registration(t_spell spell);
-	t_combat_spell_registration(t_spell const* spells, int count);
+	t_combat_spell_registration(t_spell const* spells, i32 count);
 
 private:
 	t_spell_factory<t_object> m_factory;
@@ -52,7 +53,7 @@ t_combat_spell_registration<t_object>::t_combat_spell_registration(t_spell spell
 }
 
 template <class t_object>
-t_combat_spell_registration<t_object>::t_combat_spell_registration(t_spell const* spells, int count)
+t_combat_spell_registration<t_object>::t_combat_spell_registration(t_spell const* spells, i32 count)
 {
 	register_spells(spells, count, &m_factory);
 }

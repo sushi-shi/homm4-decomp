@@ -12,7 +12,7 @@
 namespace
 {
 	// The version of the script event inside. It has had only one.
-	inline int to_base_map_format_version(int)
+	inline i32 to_base_map_format_version(i32)
 	{
 		return 0;
 	}
@@ -39,7 +39,7 @@ void t_discrete_event::execute_effects(t_player& player, t_adventure_frame* fram
 	}
 }
 
-bool t_discrete_event::read(std::streambuf& stream, int version)
+bool t_discrete_event::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_event::read(stream, version) || !read_string16(stream, m_message))
 		return false;
@@ -48,10 +48,10 @@ bool t_discrete_event::read(std::streambuf& stream, int version)
 	return true;
 }
 
-bool t_discrete_event::read_from_map(std::streambuf& stream, int map_format_version)
+bool t_discrete_event::read_from_map(std::streambuf& stream, i32 map_format_version)
 {
 	if (!t_script_event::read_from_map(stream, to_base_map_format_version(map_format_version))
-	    || !read_string16(stream, m_message))
+     || !read_string16(stream, m_message))
 		return false;
 	for (t_material i = k_gold; i < k_material_count; enum_incr(i))
 		m_materials[i] = get<i32>(stream);

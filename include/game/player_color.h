@@ -4,7 +4,9 @@
 
 #include <string>
 
-enum t_player_color : int
+#include "fixed_ints.h"
+
+enum t_player_color : i32
 {
 	k_player_none = -1,
 	k_player_red,

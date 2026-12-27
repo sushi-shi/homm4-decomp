@@ -9,7 +9,7 @@
 #include "streambuf_operators.h"
 #include "strip_resource_name.h"
 
-static int const k_compound_object_version = 0;
+static i32 const k_compound_object_version = 0;
 
 t_compound_object::t_compound_object()
 	: t_idle_processor(1, 20)
@@ -47,7 +47,7 @@ void t_compound_object::on_idle()
 		return;
 	}
 
-	int count = m_segments.size();
+	i32 count = m_segments.size();
 
 	while (count--)
 		m_segments[count]->increment_frame();
@@ -62,7 +62,7 @@ void t_compound_object::place(t_battlefield& battlefield, t_map_point_2d const& 
 	position_3d.height = battlefield.compute_terrain_height(position_3d, size);
 	m_position = position_3d;
 
-	int count = segments.size();
+	i32 count = segments.size();
 
 	m_segments.reserve(count);
 	while (count--)
@@ -82,7 +82,7 @@ void t_compound_object::place_segment(t_battlefield& battlefield, t_stationary_c
 	t_screen_point                                       base;
 	t_screen_point                                       displacement; // Unused
 	double                                               scale = battlefield.get_model_scale();
-	int                                                  index;
+	i32                                                  index;
 
 	m_is_removed = false;
 	base = battlefield.subcell_to_screen_point(m_position);
@@ -114,7 +114,7 @@ void t_compound_object::remove(t_battlefield& battlefield)
 		return;
 
 	t_counted_ptr<t_compound_object> keep_alive = this;
-	int                              i;
+	i32                              i;
 
 	m_is_removed = true;
 	i = m_segments.size();
@@ -138,7 +138,7 @@ void t_compound_object::enable_animation(bool enable)
 
 void t_compound_object::set_underlay(t_battlefield& battlefield, bool is_underlay)
 {
-	int i;
+	i32 i;
 
 	if (m_is_underlay == is_underlay)
 		return;
@@ -150,12 +150,12 @@ void t_compound_object::set_underlay(t_battlefield& battlefield, bool is_underla
 bool t_compound_object::read(t_combat_reader& reader)
 {
 	std::streambuf& stream = reader.get_stream();
-	int             version = get<unsigned short>(stream);
+	i32             version = get<u16>(stream);
 
 	if (version < 0 || version > k_compound_object_version)
 		return false;
-	m_is_animated = get<unsigned char>(stream) != 0;
-	m_is_underlay = get<unsigned char>(stream) != 0;
+	m_is_animated = get<u8>(stream) != 0;
+	m_is_underlay = get<u8>(stream) != 0;
 	if (!read_string16(stream, m_model_name))
 		return false;
 	if (!m_model_name.empty())
@@ -176,9 +176,9 @@ bool t_compound_object::write(t_combat_writer& writer) const
 {
 	std::streambuf& stream = writer.get_stream();
 
-	put<unsigned short>(stream, k_compound_object_version);
-	put<unsigned char>(stream, m_is_animated);
-	put<unsigned char>(stream, m_is_underlay);
+	put<u16>(stream, k_compound_object_version);
+	put<u8>(stream, m_is_animated);
+	put<u8>(stream, m_is_underlay);
 
 	std::string name = m_model_name;
 
@@ -196,7 +196,7 @@ t_map_rect_2d t_compound_object::get_cell_rect() const
 		return t_map_rect_2d(0, 0, 0, 0);
 
 	t_map_rect_2d result = m_segments[0]->get_cell_rect();
-	int           i;
+	i32           i;
 
 	for (i = 1; i < m_segments.size(); i++)
 		result = get_extent(result, m_segments[i]->get_cell_rect());

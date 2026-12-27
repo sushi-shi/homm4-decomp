@@ -31,12 +31,12 @@ namespace
 	};
 }
 
-bool t_script_artifact_action::read_from_map(std::streambuf& stream, int version)
+bool t_script_artifact_action::read_from_map(std::streambuf& stream, i32 version)
 {
 	if (!t_script_stack_action::read_from_map(stream, version))
 		return false;
 
-	int count = get<unsigned short>(stream);
+	i32 count = get<u16>(stream);
 
 	m_artifacts.resize(count);
 
@@ -50,12 +50,12 @@ bool t_script_artifact_action::read_from_map(std::streambuf& stream, int version
 	return true;
 }
 
-bool t_script_artifact_action::read(std::streambuf& stream, int version)
+bool t_script_artifact_action::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_stack_action::read(stream, version))
 		return false;
 
-	int count = get<unsigned short>(stream);
+	i32 count = get<u16>(stream);
 
 	m_artifacts.resize(count);
 
@@ -73,7 +73,7 @@ bool t_script_artifact_action::write(std::streambuf& stream) const
 {
 	if (!t_script_stack_action::write(stream))
 		return false;
-	put<unsigned short>(stream, m_artifacts.size());
+	put<u16>(stream, m_artifacts.size());
 
 	t_artifact const* end = m_artifacts.data() + m_artifacts.size();
 
@@ -106,9 +106,9 @@ void t_script_give_artifact::make_adjustment(t_creature_stack* stack, t_creature
 
 	execution = new t_artifact_execution_context(artifacts);
 
-	int count = artifacts.size();
+	i32 count = artifacts.size();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 		stack->add(artifacts[i], true);
 	if (army != 0 && army->is_graveyard())
 		t_adv_artifact_pile::drop_graveyard_artifacts(*army, 0);
@@ -121,9 +121,9 @@ void t_script_give_artifact::make_adjustment(t_creature_array* army,
 
 	execution = new t_artifact_execution_context(artifacts);
 
-	int count = artifacts.size();
+	i32 count = artifacts.size();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 		army->add(artifacts[i]);
 	if (army != 0 && army->is_graveyard())
 		t_adv_artifact_pile::drop_graveyard_artifacts(*army, 0);
@@ -133,17 +133,17 @@ void t_script_take_artifact::make_adjustment(t_creature_stack* stack, t_creature
                                              t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	t_artifact_list const& artifacts = get_artifacts();
-	int                    count = artifacts.size();
+	i32                    count = artifacts.size();
 	t_artifact_list        taken;
 
 	taken.reserve(count);
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		bool            found = false;
 		t_artifact_type icon = artifacts[i].get_icon();
-		int             backpack_count = stack->get_backpack_count();
+		i32             backpack_count = stack->get_backpack_count();
 
-		for (int j = 0; !found && j < backpack_count; j++)
+		for (i32 j = 0; !found && j < backpack_count; j++)
 		{
 			if (stack->get_backpack_slot(j).get_icon() == icon)
 			{
@@ -175,15 +175,15 @@ void t_script_take_artifact::make_adjustment(t_creature_array* army,
                                              t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	t_artifact_list const& artifacts = get_artifacts();
-	int                    count = artifacts.size();
+	i32                    count = artifacts.size();
 	t_artifact_list        taken;
 
 	taken.reserve(count);
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		t_artifact_type icon = artifacts[i].get_icon();
 		bool            found = false;
-		int             j;
+		i32             j;
 
 		for (j = 0; j < t_creature_array::k_size && !found; j++)
 		{
@@ -192,9 +192,9 @@ void t_script_take_artifact::make_adjustment(t_creature_array* army,
 			if (stack == 0)
 				continue;
 
-			int backpack_count = stack->get_backpack_count();
+			i32 backpack_count = stack->get_backpack_count();
 
-			for (int k = 0; !found && k < backpack_count; k++)
+			for (i32 k = 0; !found && k < backpack_count; k++)
 			{
 				if (stack->get_backpack_slot(k).get_icon() == icon)
 				{

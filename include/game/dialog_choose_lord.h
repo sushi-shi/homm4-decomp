@@ -5,6 +5,7 @@
 #include <list>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_cache_window.h"
@@ -35,7 +36,7 @@ private:
 
 	struct t_hero_display
 	{
-		int                                                    hero; // its number, -1 if the line is empty
+		i32                                                    hero; // its number, -1 if the line is empty
 		t_counted_ptr<t_button>                                button;
 		std::list<t_counted_ptr<t_bitmap_layer_cache_window> > portraits;
 		t_counted_ptr<t_text_window>                           name;
@@ -44,14 +45,14 @@ private:
 	};
 
 	void cancel_clicked(t_button* button);
-	void hero_clicked(t_button* button, int index);
+	void hero_clicked(t_button* button, i32 index);
 	void ok_clicked(t_button* button);
-	void scrollbar_change(t_scrollbar* scrollbar, int position);
+	void scrollbar_change(t_scrollbar* scrollbar, i32 position);
 	void update_all_displays();
-	void update_display(int index);
+	void update_display(i32 index);
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
-	int                          m_selected_hero;
+	i32                          m_selected_hero;
 	t_hero_display               m_displays[k_display_count];
 	std::vector<t_hero*>         m_heroes; // the best noble comes first
 	t_counted_ptr<t_scrollbar>   m_scrollbar;

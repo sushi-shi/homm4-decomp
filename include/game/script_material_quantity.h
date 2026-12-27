@@ -2,6 +2,7 @@
 #ifndef SCRIPT_MATERIAL_QUANTITY_H
 #define SCRIPT_MATERIAL_QUANTITY_H
 
+#include "fixed_ints.h"
 #include "material.h"
 #include "script_targeted_expression.h"
 
@@ -14,13 +15,13 @@ public:
 	{
 	}
 
-	virtual int  evaluate(t_expression_context_hero const& context) const;
-	virtual int  evaluate(t_expression_context_town const& context) const;
-	virtual int  evaluate(t_expression_context_object const& context) const;
-	virtual int  evaluate(t_expression_context_army const& context) const;
-	virtual int  evaluate(t_expression_context_global const& context) const;
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual i32  evaluate(t_expression_context_hero const& context) const;
+	virtual i32  evaluate(t_expression_context_town const& context) const;
+	virtual i32  evaluate(t_expression_context_object const& context) const;
+	virtual i32  evaluate(t_expression_context_army const& context) const;
+	virtual i32  evaluate(t_expression_context_global const& context) const;
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_material get_material() const

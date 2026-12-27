@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "artifact_effect.h"
 #include "artifact_effect_visitor.h"
 #include "artifact_type.h"
@@ -105,8 +106,8 @@ inline bool t_artifact::accept(t_artifact_effect_visitor& visitor) const
 	if (m_effects.empty())
 		return false;
 
-	int i = 0;
-	int count = m_effects.size();
+	i32 i = 0;
+	i32 count = m_effects.size();
 
 	visitor.set_artifact(this);
 	while (i < count)

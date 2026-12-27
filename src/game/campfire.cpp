@@ -68,19 +68,19 @@ void t_campfire::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 
 bool t_campfire::write(std::streambuf& stream) const
 {
-	put<int>(stream, m_gold);
+	put<i32>(stream, m_gold);
 	::write(stream, &m_material, sizeof(m_material));
 	return true;
 }
 
-bool t_campfire::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_campfire::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	m_gold = get<int>(stream);
+	m_gold = get<i32>(stream);
 	::read(stream, &m_material, sizeof(m_material));
 	return true;
 }
 
-float t_campfire::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_campfire::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	t_player*                player = army.get_owner();
 	t_material_values const& values = player->get_material_values();

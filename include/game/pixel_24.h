@@ -2,12 +2,14 @@
 #ifndef PIXEL_24_H
 #define PIXEL_24_H
 
+#include "fixed_ints.h"
+
 struct t_pixel_24
 {
 	t_pixel_24()
 	{
 	}
-	t_pixel_24(unsigned char new_red, unsigned char new_green, unsigned char new_blue)
+	t_pixel_24(u8 new_red, u8 new_green, u8 new_blue)
 		: blue(new_blue), green(new_green), red(new_red)
 	{
 	}
@@ -21,9 +23,9 @@ struct t_pixel_24
 		return blue | (green << 8) | (red << 16);
 	}
 
-	unsigned char blue;
-	unsigned char green;
-	unsigned char red;
+	u8 blue;
+	u8 green;
+	u8 red;
 };
 
 #endif

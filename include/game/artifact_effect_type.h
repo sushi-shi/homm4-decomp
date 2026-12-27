@@ -2,8 +2,10 @@
 #ifndef ARTIFACT_EFFECT_TYPE_H
 #define ARTIFACT_EFFECT_TYPE_H
 
+#include "fixed_ints.h"
+
 // Files have the numbers.
-enum t_artifact_effect_type : int
+enum t_artifact_effect_type : i32
 {
 	k_artifact_effect_movement,
 	k_artifact_effect_aligned_bonus,
@@ -68,7 +70,7 @@ enum t_artifact_effect_type : int
 	k_artifact_effect_type_count
 };
 
-enum t_artifact_target : int
+enum t_artifact_target : i32
 {
 	k_artifact_target_owner, // the hero who wears it
 	k_artifact_target_enemy_creatures,

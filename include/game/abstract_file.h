@@ -5,9 +5,10 @@
 #include <stdio.h>
 #include <string>
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 
-enum t_file_state : int
+enum t_file_state : i32
 {
 	k_file_closed = 1,
 	k_file_open = 2
@@ -26,10 +27,10 @@ public:
 
 	virtual bool          open(char const* name, char const* mode) = 0;
 	virtual bool          close() = 0;
-	virtual i32           filesize() = 0;
-	virtual i32           seek(i32 offset, int origin) = 0;
-	virtual u32           read(void* data, u32 size, u32 count) = 0;
-	virtual u32           write(void const* data, u32 size, u32 count) = 0;
+	virtual i32          filesize() = 0;
+	virtual i32          seek(i32 offset, i32 origin) = 0;
+	virtual u32 read(void* data, u32 size, u32 count) = 0;
+	virtual u32 write(void const* data, u32 size, u32 count) = 0;
 	virtual FILE*         get_file_handle() = 0;
 
 	bool is_open()

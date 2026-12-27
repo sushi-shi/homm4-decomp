@@ -13,7 +13,7 @@ char const t_resource_traits<t_font>::prefix[] = "font";
 char const t_resource_traits<t_font>::extension[] = "fnt";
 
 // Never called.
-void t_font_bitmap::create(int width, int height, int leading_space, int trailing_space)
+void t_font_bitmap::create(i32 width, i32 height, i32 leading_space, i32 trailing_space)
 {
 	m_leading_space = leading_space;
 	m_trailing_space = trailing_space;
@@ -21,8 +21,8 @@ void t_font_bitmap::create(int width, int height, int leading_space, int trailin
 	init(width, height, width, m_data.data());
 }
 
-void t_font_bitmap::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, unsigned short color,
-                            bool has_drop_shadow, unsigned short drop_shadow_color) const
+void t_font_bitmap::draw_to(t_abstract_bitmap<u16>& bitmap, t_screen_point point, u16 color,
+                            bool has_drop_shadow, u16 drop_shadow_color) const
 {
 	t_screen_rect rect = intersection(get_rect() + point, bitmap.get_rect());
 
@@ -30,20 +30,20 @@ void t_font_bitmap::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_
 		return;
 
 	t_screen_point       source_point = rect.top_left() - point;
-	unsigned short*      dest = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
-	unsigned char const* source = advance_line(get_data_ptr(), source_point.y) + source_point.x;
-	int                  height = rect.height();
-	int                  width = rect.width();
-	int                  source_increment = get_pitch() - width;
-	int                  dest_increment = bitmap.get_pitch() - width * sizeof(unsigned short);
+	u16*      dest = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
+	u8 const* source = advance_line(get_data_ptr(), source_point.y) + source_point.x;
+	i32                  height = rect.height();
+	i32                  width = rect.width();
+	i32                  source_increment = get_pitch() - width;
+	i32                  dest_increment = bitmap.get_pitch() - width * sizeof(u16);
 
 	while (height--)
 	{
-		int count = width;
+		i32 count = width;
 
 		while (count--)
 		{
-			unsigned short background;
+			u16 background;
 
 			if (has_drop_shadow)
 				background = alpha_blend16(*dest, drop_shadow_color, *source & 0xf);
@@ -58,14 +58,14 @@ void t_font_bitmap::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_
 	}
 }
 
-bool t_font_bitmap::read(std::streambuf& stream, int version)
+bool t_font_bitmap::read(std::streambuf& stream, i32 version)
 {
-	int width;
-	int height;
+	i32 width;
+	i32 height;
 
 	stream >> width >> height >> m_leading_space >> m_trailing_space;
 
-	int size = width * height;
+	i32 size = width * height;
 
 	m_data.resize(size);
 	init(width, height, width, m_data.data());
@@ -73,7 +73,7 @@ bool t_font_bitmap::read(std::streambuf& stream, int version)
 	if (version == 0)
 	{
 		// The old fonts have only three colors.
-		unsigned char* ptr = m_data.data();
+		u8* ptr = m_data.data();
 
 		while (ptr != (m_data.data() + m_data.size()))
 		{
@@ -95,8 +95,8 @@ bool t_font_bitmap::read(std::streambuf& stream, int version)
 // Never called.
 bool t_font_bitmap::write(std::streambuf& stream) const
 {
-	int width = get_width();
-	int height = get_height();
+	i32 width = get_width();
+	i32 height = get_height();
 
 	stream << width << height << m_leading_space << m_trailing_space;
 	::write(stream, m_data.data(), get_width() * get_height());
@@ -110,7 +110,7 @@ t_font::t_font()
 }
 
 // Never called.
-t_font::t_font(int first_character, int height, int unknown_10, int base_line, int character_count)
+t_font::t_font(i32 first_character, i32 height, i32 unknown_10, i32 base_line, i32 character_count)
 {
 	m_first_character = first_character;
 	m_height = height;
@@ -126,8 +126,8 @@ t_font::~t_font()
 		delete[] m_characters;
 }
 
-void t_font::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, char const* text, unsigned short color,
-                     bool has_drop_shadow, unsigned short drop_shadow_color) const
+void t_font::draw_to(t_abstract_bitmap<u16>& bitmap, t_screen_point point, char const* text, u16 color,
+                     bool has_drop_shadow, u16 drop_shadow_color) const
 {
 	bool is_first = true;
 
@@ -144,9 +144,9 @@ void t_font::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point p
 	}
 }
 
-int t_font::get_width(char const* text) const
+i32 t_font::get_width(char const* text) const
 {
-	int  width = 0;
+	i32  width = 0;
 	bool is_first = true;
 
 	while (*text != 0)
@@ -164,16 +164,16 @@ int t_font::get_width(char const* text) const
 	return width;
 }
 
-int t_font::get_column(char const* text, int x) const
+i32 t_font::get_column(char const* text, i32 x) const
 {
-	int  width = 0;
-	int  column = 0;
+	i32  width = 0;
+	i32  column = 0;
 	bool is_first = true;
 
 	while (*text != 0)
 	{
 		t_font_bitmap const* character = get_character(*text);
-		int                  character_width = 0;
+		i32                  character_width = 0;
 
 		if (!is_first)
 			character_width += character->get_leading_space();
@@ -196,7 +196,7 @@ int t_font::get_column(char const* text, int x) const
 
 bool t_font::read(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	// The old fonts have no number of the version: they begin with the first
 	// character and the height.
@@ -228,7 +228,7 @@ bool t_font::read(std::streambuf& stream)
 	if (m_characters == 0)
 		return false;
 
-	for (int i = 0; i < m_character_count; i++)
+	for (i32 i = 0; i < m_character_count; i++)
 	{
 		if (!m_characters[i].read(stream, version))
 			return false;
@@ -239,13 +239,13 @@ bool t_font::read(std::streambuf& stream)
 // Never called.
 bool t_font::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, 1);
+	put<u16>(stream, 1);
 	stream.sputc(m_first_character);
 	stream.sputc(m_height);
 	stream.sputc(m_unknown_10);
 	stream.sputc(m_base_line);
 	stream.sputc(m_character_count);
-	for (int i = 0; i < m_character_count; i++)
+	for (i32 i = 0; i < m_character_count; i++)
 	{
 		if (!m_characters[i].write(stream))
 			return false;
@@ -253,13 +253,13 @@ bool t_font::write(std::streambuf& stream) const
 	return true;
 }
 
-int t_font::wrap_text(t_string_vector& result, char const* text, int width) const
+i32 t_font::wrap_text(t_string_vector& result, char const* text, i32 width) const
 {
 	std::string          line;
 	std::string          word;
-	int                  line_width = 0;
-	int                  widest = 0;
-	int                  trailing_space = 0;
+	i32                  line_width = 0;
+	i32                  widest = 0;
+	i32                  trailing_space = 0;
 	t_font_bitmap const* space = get_character(' ');
 	t_font_bitmap const* character;
 
@@ -269,8 +269,8 @@ int t_font::wrap_text(t_string_vector& result, char const* text, int width) cons
 	{
 		word = "";
 
-		int gap = trailing_space;
-		int word_width = 0;
+		i32 gap = trailing_space;
+		i32 word_width = 0;
 
 		trailing_space = 0;
 		while (*text == ' ')
@@ -355,16 +355,16 @@ int t_font::wrap_text(t_string_vector& result, char const* text, int width) cons
 	return widest;
 }
 
-int t_font::longest_word_length(char const* text) const
+i32 t_font::longest_word_length(char const* text) const
 {
-	int longest = 0;
+	i32 longest = 0;
 
 	while (*text != 0)
 	{
 		while (*text == ' ' || *text == '\n')
 			text++;
 
-		int width = 0;
+		i32 width = 0;
 
 		while (*text != 0 && *text != ' ' && *text != '\n')
 		{
@@ -381,9 +381,9 @@ int t_font::longest_word_length(char const* text) const
 	return longest;
 }
 
-int t_font::wrap_text(t_string_vector& result, char const* text, int width, int max_width) const
+i32 t_font::wrap_text(t_string_vector& result, char const* text, i32 width, i32 max_width) const
 {
-	int longest = longest_word_length(text);
+	i32 longest = longest_word_length(text);
 
 	assert(width >= 0);
 
@@ -396,13 +396,13 @@ int t_font::wrap_text(t_string_vector& result, char const* text, int width, int 
 
 	while (true)
 	{
-		int result_width = wrap_text(result, text, width);
+		i32 result_width = wrap_text(result, text, width);
 
 		// A text of nothing but line breaks has no width, and 0 would stay 0 below.
 		if (result.size() == 1 || result_width == 0)
 			return result_width;
 
-		int line_count = result.size();
+		i32 line_count = result.size();
 
 		if (width >= max_width || line_count * m_height * 4 <= width)
 			return result_width;
@@ -412,8 +412,8 @@ int t_font::wrap_text(t_string_vector& result, char const* text, int width, int 
 	}
 }
 
-void t_font::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, t_string_vector const& text,
-                     unsigned short color, bool has_drop_shadow, unsigned short drop_shadow_color) const
+void t_font::draw_to(t_abstract_bitmap<u16>& bitmap, t_screen_rect const& rect, t_string_vector const& text,
+                     u16 color, bool has_drop_shadow, u16 drop_shadow_color) const
 {
 	t_screen_point point = rect.top_left();
 
@@ -446,8 +446,8 @@ void t_font::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect co
 	}
 }
 
-void t_font::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, char const* text, unsigned short color,
-                     bool has_drop_shadow, unsigned short drop_shadow_color) const
+void t_font::draw_to(t_abstract_bitmap<u16>& bitmap, t_screen_rect const& rect, char const* text, u16 color,
+                     bool has_drop_shadow, u16 drop_shadow_color) const
 {
 	t_string_vector lines;
 
@@ -455,7 +455,7 @@ void t_font::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect co
 	draw_to(bitmap, rect, lines, color, has_drop_shadow, drop_shadow_color);
 }
 
-int t_font::get_wrapped_height(char const* text, int width) const
+i32 t_font::get_wrapped_height(char const* text, i32 width) const
 {
 	t_string_vector lines;
 

@@ -7,6 +7,7 @@
 #include <map>
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "memory_buffer.h"
@@ -21,14 +22,14 @@ public:
 	virtual ~t_caravan_memory_cache();
 
 	t_counted_ptr<t_memory_buffer_counted> const& get_data_buffer();
-	unsigned short                                get_version() const; // in which the state is written
+	u16                                get_version() const; // in which the state is written
 	bool                                          read(std::streambuf& stream);
 	bool                                          update_state(t_caravan* caravan);
 	bool                                          write(std::streambuf& stream);
 
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_data;
-	unsigned short                         m_version;
+	u16                         m_version;
 };
 
 class t_caravan_cache_manager : public t_counted_object

@@ -2,6 +2,7 @@
 #ifndef ATTACK_H
 #define ATTACK_H
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 
 class t_abstract_combat_object;
@@ -14,7 +15,7 @@ extern t_external_string const k_combat_action_cause_effect; // %spell is the ef
 class t_attack
 {
 public:
-	t_attack(t_battlefield& battlefield, t_combat_creature* attacker, t_abstract_combat_object* target, bool is_ranged, int damage);
+	t_attack(t_battlefield& battlefield, t_combat_creature* attacker, t_abstract_combat_object* target, bool is_ranged, i32 damage);
 
 	void check_vampirism();
 	void resolve();
@@ -26,9 +27,9 @@ protected:
 private:
 	t_counted_ptr<t_combat_creature>        m_attacker;
 	t_battlefield*                          m_battlefield;
-	int                                     m_damage;
+	i32                                     m_damage;
 	t_counted_ptr<t_abstract_combat_object> m_target;
-	int                                     m_attacker_count; // how many creatures the attacker has
+	i32                                     m_attacker_count; // how many creatures the attacker has
 	bool                                    m_is_ranged;
 };
 

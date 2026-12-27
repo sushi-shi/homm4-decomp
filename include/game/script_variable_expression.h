@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "abstract_script_expression.h"
 #include "streambuf_operators.h"
 
@@ -11,8 +12,8 @@ template <class t_expression>
 class t_script_variable_expression : public t_expression
 {
 public:
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	std::string const& get_name() const;
@@ -22,13 +23,13 @@ private:
 };
 
 template <class t_expression>
-inline bool t_script_variable_expression<t_expression>::read(std::streambuf& stream, int version)
+inline bool t_script_variable_expression<t_expression>::read(std::streambuf& stream, i32 version)
 {
 	return read_string16(stream, m_name);
 }
 
 template <class t_expression>
-inline bool t_script_variable_expression<t_expression>::read_from_map(std::streambuf& stream, int version)
+inline bool t_script_variable_expression<t_expression>::read_from_map(std::streambuf& stream, i32 version)
 {
 	return read_string16(stream, m_name);
 }
@@ -50,7 +51,7 @@ inline std::string const& t_script_variable_expression<t_expression>::get_name()
 class t_script_numeric_variable : public t_script_variable_expression<t_abstract_script_numeric_expression>
 {
 public:
-	virtual int evaluate(t_expression_context_global const& context) const;
+	virtual i32 evaluate(t_expression_context_global const& context) const;
 };
 
 template <>

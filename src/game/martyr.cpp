@@ -23,8 +23,8 @@ public:
 
 	virtual double          ai_weight(t_combat_creature const& target) const;
 	virtual void            begin_remote_casting(t_combat_target_list const& targets);
-	virtual bool            cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
-	                                bool mirrored);
+	virtual bool            cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power,
+                                 bool mirrored);
 	virtual t_action_list   generate_combat_ai_action_list(t_combat_ai& ai);
 	virtual double          get_cancel_weight(t_combat_creature const& target) const;
 	virtual t_mouse_window* get_spell_cursor() const;
@@ -63,7 +63,7 @@ double t_spell_martyr::get_cancel_weight(t_combat_creature const&) const
 	return 0.0;
 }
 
-bool t_spell_martyr::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature>, int, bool mirrored)
+bool t_spell_martyr::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature>, i32, bool mirrored)
 {
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 
@@ -111,7 +111,7 @@ t_mouse_window* t_spell_martyr::mouse_move(t_screen_point const& point, std::str
 		return cursor;
 	}
 	help_text = replace_keywords(k_text_protect_creatures, "%the_client", creature->get_name(true), "%the_creatures",
-	                             m_target->get_name(true));
+                              m_target->get_name(true));
 	return m_client_cursor.window;
 }
 
@@ -159,7 +159,7 @@ void t_spell_martyr::initiate_remote_casting()
 	net_send_spell(targets);
 }
 
-t_martyr_action::t_martyr_action(t_counted_ptr<t_combat_creature> client, t_counted_ptr<t_combat_creature> martyr, int damage,
+t_martyr_action::t_martyr_action(t_counted_ptr<t_combat_creature> client, t_counted_ptr<t_combat_creature> martyr, i32 damage,
                                  bool is_permanent)
 {
 	m_client = client;

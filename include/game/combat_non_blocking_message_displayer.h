@@ -2,6 +2,7 @@
 #ifndef COMBAT_NON_BLOCKING_MESSAGE_DISPLAYER_H
 #define COMBAT_NON_BLOCKING_MESSAGE_DISPLAYER_H
 
+#include "fixed_ints.h"
 #include "combat_action_message_displayer.h"
 #include "idle_processor.h"
 

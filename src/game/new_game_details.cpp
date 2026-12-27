@@ -48,7 +48,7 @@ t_new_game_details_dialog::t_new_game_details_dialog(bool show_size, bool show_d
 	rect = bitmaps->find("title_text")->get_rect();
 
 	t_text_window* text_window = new t_text_window(get_font(rect.height()), rect, this, k_text_title,
-	                                               t_pixel_24(0, 0, 0));
+                                                t_pixel_24(0, 0, 0));
 
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	add_item("size", &m_show_size, k_text_size, bitmaps.get());
@@ -70,7 +70,7 @@ t_new_game_details_dialog::t_new_game_details_dialog(bool show_size, bool show_d
 	add_close_button(button, 0);
 	set_help(button, help, "cancel");
 	window_rect += t_screen_point((get_parent()->get_width() - window_rect.width()) / 2,
-	                              (get_parent()->get_height() - window_rect.height()) / 2);
+                               (get_parent()->get_height() - window_rect.height()) / 2);
 	init(window_rect);
 }
 

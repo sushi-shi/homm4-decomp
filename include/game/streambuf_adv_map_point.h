@@ -3,6 +3,7 @@
 #ifndef STREAMBUF_ADV_MAP_POINT_H
 #define STREAMBUF_ADV_MAP_POINT_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "streambuf_map_point_2d.h"
 

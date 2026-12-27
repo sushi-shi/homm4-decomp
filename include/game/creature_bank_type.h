@@ -4,7 +4,9 @@
 
 #include <string>
 
-enum t_creature_bank_type : int
+#include "fixed_ints.h"
+
+enum t_creature_bank_type : i32
 {
 	k_bank_pirate_islands,
 	k_bank_dragon_city,

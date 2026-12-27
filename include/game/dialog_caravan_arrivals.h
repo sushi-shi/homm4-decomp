@@ -2,6 +2,7 @@
 #ifndef DIALOG_CARAVAN_ARRIVALS_H
 #define DIALOG_CARAVAN_ARRIVALS_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -34,11 +35,11 @@ private:
 	};
 
 	void move_garrison_clicked();
-	void move_to_garrison_clicked(int index);
-	void move_to_visiting_clicked(int index);
+	void move_to_garrison_clicked(i32 index);
+	void move_to_visiting_clicked(i32 index);
 	void move_visiting_clicked();
 	void ok_clicked(t_button* button);
-	void scroll(t_scrollbar* scrollbar, int position);
+	void scroll(t_scrollbar* scrollbar, i32 position);
 
 	t_cached_ptr<t_bitmap_group>           m_bitmaps;
 	std::vector<t_counted_ptr<t_caravan> > m_caravans;

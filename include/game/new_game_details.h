@@ -12,7 +12,7 @@ class t_new_game_details_dialog : public t_dialog_box
 {
 public:
 	t_new_game_details_dialog(bool show_size, bool show_difficulty, bool show_players, bool show_human_players,
-	                          bool show_allies, bool show_map_type, t_window* parent);
+                           bool show_allies, bool show_map_type, t_window* parent);
 
 	bool size_checked() const
 	{

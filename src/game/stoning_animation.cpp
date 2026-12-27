@@ -10,7 +10,7 @@
 #include "sound.h"
 #include "sound_configurations.h"
 
-t_stoning_animation::t_stoning_animation(t_combat_creature& creature, int count)
+t_stoning_animation::t_stoning_animation(t_combat_creature& creature, i32 count)
 	: t_counted_idle_processor(10000 / get_combat_animation_speed()), t_counted_animation(creature.get_battlefield()),
 	  m_creature(creature)
 {
@@ -20,7 +20,7 @@ t_stoning_animation::t_stoning_animation(t_combat_creature& creature, int count)
 
 void t_stoning_animation::on_idle()
 {
-	int saturation = m_creature.get_saturation();
+	i32 saturation = m_creature.get_saturation();
 
 	if (saturation == 0)
 	{
@@ -66,14 +66,14 @@ t_freeze_animation::t_freeze_animation(t_combat_creature& creature)
 
 void t_freeze_animation::on_idle()
 {
-	int       hue_delta = m_creature.get_hue_delta();
-	int       brightness = m_creature.get_brightness();
-	int       saturation = m_creature.get_saturation();
-	int const k_frozen_hue = 430;
-	int const k_frozen_hue_delta = 256;
-	int const k_frozen_saturation = 400;
-	int const k_frozen_brightness = 500; // in parts of k_normal_brightness
-	int const k_step_count = 16;
+	i32       hue_delta = m_creature.get_hue_delta();
+	i32       brightness = m_creature.get_brightness();
+	i32       saturation = m_creature.get_saturation();
+	i32 const k_frozen_hue = 430;
+	i32 const k_frozen_hue_delta = 256;
+	i32 const k_frozen_saturation = 400;
+	i32 const k_frozen_brightness = 500; // in parts of k_normal_brightness
+	i32 const k_step_count = 16;
 
 	if (hue_delta == k_frozen_hue_delta && saturation == k_frozen_saturation)
 	{

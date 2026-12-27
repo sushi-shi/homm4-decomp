@@ -15,7 +15,7 @@ namespace
 		{
 		}
 
-		bool operator()(int left, int right) const
+		bool operator()(i32 left, i32 right) const
 		{
 			t_bitmap_layer_cache left_layer = pool.get_cache(left);
 			t_bitmap_layer_cache right_layer = pool.get_cache(right);
@@ -33,7 +33,7 @@ namespace
 		{
 		}
 
-		bool operator()(int index, std::string const& name) const
+		bool operator()(i32 index, std::string const& name) const
 		{
 			t_bitmap_layer_cache layer = pool.get_cache(index);
 
@@ -51,7 +51,7 @@ t_bitmap_pool::t_bitmap_pool()
 t_bitmap_pool::t_bitmap_pool(t_bitmap_group_cache const* groups, t_char_ptr_pair const* begin,
                              t_char_ptr_pair const* end)
 {
-	int index = 0;
+	i32 index = 0;
 
 	while (begin != end)
 	{
@@ -66,7 +66,7 @@ t_bitmap_pool::t_bitmap_pool(t_bitmap_group_cache const* groups, t_char_ptr_pair
 
 t_bitmap_pool::t_bitmap_pool(t_bitmap_group_cache const* groups, t_string_pair const* begin, t_string_pair const* end)
 {
-	int index = 0;
+	i32 index = 0;
 
 	while (begin != end)
 	{
@@ -79,9 +79,9 @@ t_bitmap_pool::t_bitmap_pool(t_bitmap_group_cache const* groups, t_string_pair c
 	std::sort(m_sorted.begin(), m_sorted.end(), t_sort(*this));
 }
 
-int t_bitmap_pool::find(std::string const& name) const
+i32 t_bitmap_pool::find(std::string const& name) const
 {
-	std::vector<int>::const_iterator index = std::lower_bound(m_sorted.begin(), m_sorted.end(), name, t_find(*this));
+	std::vector<i32>::const_iterator index = std::lower_bound(m_sorted.begin(), m_sorted.end(), name, t_find(*this));
 
 	if (index == m_sorted.end())
 		return -1;
@@ -93,7 +93,7 @@ int t_bitmap_pool::find(std::string const& name) const
 	return *index;
 }
 
-t_cached_ptr<t_bitmap_layer> t_bitmap_pool::get(int index) const
+t_cached_ptr<t_bitmap_layer> t_bitmap_pool::get(i32 index) const
 {
 	if (index < 0)
 		return t_cached_ptr<t_bitmap_layer>();

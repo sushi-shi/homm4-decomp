@@ -13,7 +13,7 @@ t_network_player_map::t_network_player_map(t_player_setup const* setups)
 {
 	u32 local_id = get_network_manager()->get_local_player_id();
 
-	for (int i = 0; i < k_max_players; i++)
+	for (i32 i = 0; i < k_max_players; i++)
 	{
 		if (setups[i].network_id == 0 || setups[i].network_id == local_id)
 			continue;

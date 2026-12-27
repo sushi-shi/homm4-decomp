@@ -24,11 +24,11 @@
 
 namespace
 {
-int const k_map_version = 2;
-int const k_version = 5;
+i32 const k_map_version = 2;
+i32 const k_version = 5;
 
 // The version of the base object that belongs to a version of this one.
-inline int to_owned_version(int version)
+inline i32 to_owned_version(i32 version)
 {
 	return 0;
 }
@@ -37,7 +37,7 @@ inline int to_owned_version(int version)
 t_ownable_garrisonable_adv_object::t_ownable_garrisonable_adv_object(std::string const& model_name)
 	: t_owned_adv_object(model_name), m_can_remove_garrison(true)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_garrison_scriptable_event_count; i++)
 		m_built_in_events[i] = t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event);
@@ -50,7 +50,7 @@ bool t_ownable_garrisonable_adv_object::is_deleted_by_deletion_marker() const
 
 bool t_ownable_garrisonable_adv_object::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	unsigned short version = get<unsigned short>(stream);
+	u16 version = get<u16>(stream);
 
 	return read_data_from_map(stream, version);
 }
@@ -60,16 +60,16 @@ bool t_ownable_garrisonable_adv_object::is_triggered_by(t_creature_array const& 
 	return !army.is_boat();
 }
 
-bool t_ownable_garrisonable_adv_object::read_data_from_map(std::streambuf& stream, unsigned short version)
+bool t_ownable_garrisonable_adv_object::read_data_from_map(std::streambuf& stream, u16 version)
 {
 	if (version > k_map_version)
 		return false;
 
-	int color;
+	i32 color;
 
 	if (version >= 1)
 	{
-		color = get<unsigned char>(stream);
+		color = get<u8>(stream);
 		if (color < 0 || color >= k_player_color_count)
 			return false;
 	}
@@ -77,7 +77,7 @@ bool t_ownable_garrisonable_adv_object::read_data_from_map(std::streambuf& strea
 		color = k_player_gray;
 	set_player_color(t_player_color(color));
 	if (version >= 2 && color != k_player_gray)
-		m_can_remove_garrison = get<unsigned char>(stream) != 0;
+		m_can_remove_garrison = get<u8>(stream) != 0;
 	else
 		m_can_remove_garrison = true;
 	return read_built_in_events_from_map(stream, version) && read_continuous_events_from_map(stream, version)
@@ -85,9 +85,9 @@ bool t_ownable_garrisonable_adv_object::read_data_from_map(std::streambuf& strea
 	       && read_garrison_from_map(stream, version);
 }
 
-bool t_ownable_garrisonable_adv_object::read_built_in_events_from_map(std::streambuf& stream, unsigned short version)
+bool t_ownable_garrisonable_adv_object::read_built_in_events_from_map(std::streambuf& stream, u16 version)
 {
-	int i;
+	i32 i;
 
 	if (version < 2)
 		return true;
@@ -99,14 +99,14 @@ bool t_ownable_garrisonable_adv_object::read_built_in_events_from_map(std::strea
 	return true;
 }
 
-bool t_ownable_garrisonable_adv_object::read_continuous_events_from_map(std::streambuf& stream, unsigned short version)
+bool t_ownable_garrisonable_adv_object::read_continuous_events_from_map(std::streambuf& stream, u16 version)
 {
-	unsigned short count;
+	u16 count;
 
 	m_continuous_events.clear();
 	if (version < 2)
 		return true;
-	count = get<unsigned short>(stream);
+	count = get<u16>(stream);
 	m_continuous_events.reserve(count);
 	while (count != 0)
 	{
@@ -120,14 +120,14 @@ bool t_ownable_garrisonable_adv_object::read_continuous_events_from_map(std::str
 	return true;
 }
 
-bool t_ownable_garrisonable_adv_object::read_garrison_from_map(std::streambuf& stream, unsigned short version)
+bool t_ownable_garrisonable_adv_object::read_garrison_from_map(std::streambuf& stream, u16 version)
 {
 	bool has_garrison;
 
 	if (version < 2)
 		has_garrison = false;
 	else
-		has_garrison = get<unsigned char>(stream) != 0;
+		has_garrison = get<u8>(stream) != 0;
 	if (has_garrison)
 	{
 		if (!t_creature_array::read_from_map(stream))
@@ -138,14 +138,14 @@ bool t_ownable_garrisonable_adv_object::read_garrison_from_map(std::streambuf& s
 	return true;
 }
 
-bool t_ownable_garrisonable_adv_object::read_timed_events_from_map(std::streambuf& stream, unsigned short version)
+bool t_ownable_garrisonable_adv_object::read_timed_events_from_map(std::streambuf& stream, u16 version)
 {
-	unsigned short count;
+	u16 count;
 
 	m_timed_events.clear();
 	if (version < 2)
 		return true;
-	count = get<unsigned short>(stream);
+	count = get<u16>(stream);
 	m_timed_events.reserve(count);
 	while (count != 0)
 	{
@@ -159,14 +159,14 @@ bool t_ownable_garrisonable_adv_object::read_timed_events_from_map(std::streambu
 	return true;
 }
 
-bool t_ownable_garrisonable_adv_object::read_triggerable_events_from_map(std::streambuf& stream, unsigned short version)
+bool t_ownable_garrisonable_adv_object::read_triggerable_events_from_map(std::streambuf& stream, u16 version)
 {
-	unsigned short count;
+	u16 count;
 
 	m_triggerable_events.clear();
 	if (version < 2)
 		return true;
-	count = get<unsigned short>(stream);
+	count = get<u16>(stream);
 	m_triggerable_events.reserve(count);
 	while (count != 0)
 	{
@@ -182,12 +182,12 @@ bool t_ownable_garrisonable_adv_object::read_triggerable_events_from_map(std::st
 
 bool t_ownable_garrisonable_adv_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	return read_version(stream, type, version);
 }
 
-bool t_ownable_garrisonable_adv_object::read_version(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_ownable_garrisonable_adv_object::read_version(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 0 || version > k_version)
 		return false;
@@ -211,16 +211,16 @@ bool t_ownable_garrisonable_adv_object::read_version(std::streambuf& stream, t_q
 	if (version >= 2 && !read_events(stream, version))
 		return false;
 	if (version >= 3)
-		m_can_remove_garrison = get<unsigned char>(stream) != 0;
+		m_can_remove_garrison = get<u8>(stream) != 0;
 	else
 		m_can_remove_garrison = true;
 	return true;
 }
 
-bool t_ownable_garrisonable_adv_object::read_events(std::streambuf& stream, int version)
+bool t_ownable_garrisonable_adv_object::read_events(std::streambuf& stream, i32 version)
 {
-	int                                                      count;
-	int                                                      script_version;
+	i32                                                      count;
+	i32                                                      script_version;
 	t_garrison_scriptable_event                              event_type;
 	std::vector<t_counted_ptr<t_ownable_timed_event> >       timed_events;
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > triggerable_events;
@@ -228,7 +228,7 @@ bool t_ownable_garrisonable_adv_object::read_events(std::streambuf& stream, int 
 
 	if (version >= 1)
 	{
-		script_version = get<unsigned short>(stream);
+		script_version = get<u16>(stream);
 		for (event_type = k_garrison_event_begin_combat; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 		{
 			t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
@@ -237,7 +237,7 @@ bool t_ownable_garrisonable_adv_object::read_events(std::streambuf& stream, int 
 				return false;
 			m_built_in_events[event_type] = event;
 		}
-		count = get<unsigned short>(stream);
+		count = get<u16>(stream);
 		timed_events.reserve(count);
 		while (count > 0)
 		{
@@ -248,7 +248,7 @@ bool t_ownable_garrisonable_adv_object::read_events(std::streambuf& stream, int 
 			timed_events.push_back(event);
 			count--;
 		}
-		count = get<unsigned short>(stream);
+		count = get<u16>(stream);
 		triggerable_events.reserve(count);
 		while (count > 0)
 		{
@@ -259,7 +259,7 @@ bool t_ownable_garrisonable_adv_object::read_events(std::streambuf& stream, int 
 			triggerable_events.push_back(event);
 			count--;
 		}
-		count = get<unsigned short>(stream);
+		count = get<u16>(stream);
 		continuous_events.reserve(count);
 		while (count > 0)
 		{
@@ -279,41 +279,41 @@ bool t_ownable_garrisonable_adv_object::read_events(std::streambuf& stream, int 
 
 bool t_ownable_garrisonable_adv_object::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, k_version);
+	put<u16>(stream, k_version);
 	if (!t_owned_adv_object::write(stream) || !t_creature_array::write(stream) || !write_events(stream))
 		return false;
-	put<unsigned char>(stream, m_can_remove_garrison);
+	put<u8>(stream, m_can_remove_garrison);
 	return true;
 }
 
 bool t_ownable_garrisonable_adv_object::write_events(std::streambuf& stream) const
 {
 	t_garrison_scriptable_event event_type;
-	int                         i;
-	int                         count;
+	i32                         i;
+	i32                         count;
 
-	put<unsigned short>(stream, t_abstract_script_action::get_version());
+	put<u16>(stream, t_abstract_script_action::get_version());
 	for (event_type = k_garrison_event_begin_combat; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 	{
 		if (!m_built_in_events[event_type]->write(stream))
 			return false;
 	}
 	count = m_timed_events.size();
-	put<unsigned short>(stream, count);
+	put<u16>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_timed_events[i]->write(stream))
 			return false;
 	}
 	count = m_triggerable_events.size();
-	put<unsigned short>(stream, count);
+	put<u16>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_triggerable_events[i]->write(stream))
 			return false;
 	}
 	count = m_continuous_events.size();
-	put<unsigned short>(stream, count);
+	put<u16>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_continuous_events[i]->write(stream))
@@ -322,7 +322,7 @@ bool t_ownable_garrisonable_adv_object::write_events(std::streambuf& stream) con
 	return true;
 }
 
-bool t_ownable_garrisonable_adv_object::preplacement(t_adventure_map& map, int pass)
+bool t_ownable_garrisonable_adv_object::preplacement(t_adventure_map& map, i32 pass)
 {
 	bool      result = t_owned_adv_object::preplacement(map, pass);
 	t_player* player = map.get_player(get_player_color());
@@ -350,7 +350,7 @@ void t_ownable_garrisonable_adv_object::process_new_day()
 	t_owned_adv_object::process_new_day();
 }
 
-void t_ownable_garrisonable_adv_object::set_owner(int player_number)
+void t_ownable_garrisonable_adv_object::set_owner(i32 player_number)
 {
 	if (get_owner() != 0)
 		get_owner()->remove_garrison(this);
@@ -385,10 +385,10 @@ void t_ownable_garrisonable_adv_object::place(t_adventure_map& map, t_adv_map_po
 	map.add(this);
 }
 
-int t_ownable_garrisonable_adv_object::compute_scouting_range() const
+i32 t_ownable_garrisonable_adv_object::compute_scouting_range() const
 {
-	int result = t_owned_adv_object::compute_scouting_range();
-	int garrison_range = t_creature_array::compute_scouting_range();
+	i32 result = t_owned_adv_object::compute_scouting_range();
+	i32 garrison_range = t_creature_array::compute_scouting_range();
 
 	if (garrison_range > result)
 		return garrison_range;
@@ -448,15 +448,15 @@ void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_eve
 bool t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map& map, bool new_day)
 {
 	bool result = false;
-	int  count = m_timed_events.size();
-	int  i;
+	i32  count = m_timed_events.size();
+	i32  i;
 
 	for (i = 0; i < count; i++)
 	{
 		t_counted_ptr<t_ownable_timed_event>& event = m_timed_events[i];
 
 		if (event->is_active_on_day(map.get_day()) && &map.get_current_player() == get_owner()
-		    && event->ownership_test(get_owner()))
+      && event->ownership_test(get_owner()))
 		{
 			if (new_day || !event->has_executed())
 			{
@@ -500,15 +500,15 @@ bool t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map& ma
 bool t_ownable_garrisonable_adv_object::process_continuous_events(t_adventure_map& map)
 {
 	bool result = false;
-	int  count = m_continuous_events.size();
-	int  i;
+	i32  count = m_continuous_events.size();
+	i32  i;
 
 	for (i = 0; i < count; i++)
 	{
 		t_counted_ptr<t_ownable_continuous_event>& event = m_continuous_events[i];
 
 		if ((!event->get_run_only_during_owners_turn() || &map.get_current_player() == get_owner())
-		    && event->ownership_test(get_owner()))
+      && event->ownership_test(get_owner()))
 		{
 			result = true;
 
@@ -543,8 +543,8 @@ bool t_ownable_garrisonable_adv_object::process_continuous_events(t_adventure_ma
 bool t_ownable_garrisonable_adv_object::process_triggerable_events(t_adventure_map& map, std::string const& name)
 {
 	bool result = false;
-	int  count = m_triggerable_events.size();
-	int  i;
+	i32  count = m_triggerable_events.size();
+	i32  i;
 
 	for (i = 0; i < count; i++)
 	{
@@ -590,7 +590,7 @@ void t_ownable_garrisonable_adv_object::copy_events(
 	std::vector<t_counted_ptr<t_ownable_timed_event> > const&      timed_events,
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > const& triggerable_events)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_garrison_scriptable_event_count; i++)
 		m_built_in_events[i] = built_in_events[i];

@@ -4,6 +4,7 @@
 
 #include <assert.h>
 
+#include "fixed_ints.h"
 #include "actor_model.h"
 #include "actor_sequence.h"
 #include "bitmap_layer.h"
@@ -15,24 +16,24 @@ t_actor_model<t_definition>::t_actor_model(t_cached_ptr<t_definition> definition
 }
 
 template <class t_definition>
-void t_actor_model<t_definition>::draw_to(t_bitmap_layer const* layer, t_abstract_bitmap<unsigned short>& bitmap,
-                                          t_screen_point const& point, int opacity) const
+void t_actor_model<t_definition>::draw_to(t_bitmap_layer const* layer, t_abstract_bitmap<u16>& bitmap,
+                                          t_screen_point const& point, i32 opacity) const
 {
 	layer->draw_to(bitmap, adjust_outgoing(point), opacity);
 }
 
 template <class t_definition>
 void t_actor_model<t_definition>::draw_to(t_bitmap_layer const* layer, t_screen_rect const& rect,
-                                          t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
-                                          int opacity) const
+                                          t_abstract_bitmap<u16>& bitmap, t_screen_point const& point,
+                                          i32 opacity) const
 {
 	layer->draw_to(adjust_incoming(rect), bitmap, adjust_outgoing(point), opacity);
 }
 
 template <class t_definition>
-void t_actor_model<t_definition>::draw_to(t_action_id action, t_direction direction, int frame,
-                                          t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
-                                          int opacity) const
+void t_actor_model<t_definition>::draw_to(t_action_id action, t_direction direction, i32 frame,
+                                          t_abstract_bitmap<u16>& bitmap, t_screen_point const& point,
+                                          i32 opacity) const
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
@@ -41,9 +42,9 @@ void t_actor_model<t_definition>::draw_to(t_action_id action, t_direction direct
 }
 
 template <class t_definition>
-void t_actor_model<t_definition>::draw_to(t_action_id action, t_direction direction, int frame, t_screen_rect const& rect,
-                                          t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
-                                          int opacity) const
+void t_actor_model<t_definition>::draw_to(t_action_id action, t_direction direction, i32 frame, t_screen_rect const& rect,
+                                          t_abstract_bitmap<u16>& bitmap, t_screen_point const& point,
+                                          i32 opacity) const
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
@@ -52,9 +53,9 @@ void t_actor_model<t_definition>::draw_to(t_action_id action, t_direction direct
 }
 
 template <class t_definition>
-void t_actor_model<t_definition>::draw_shadow_to(t_action_id action, t_direction direction, int frame,
-                                                 t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
-                                                 int opacity) const
+void t_actor_model<t_definition>::draw_shadow_to(t_action_id action, t_direction direction, i32 frame,
+                                                 t_abstract_bitmap<u16>& bitmap, t_screen_point const& point,
+                                                 i32 opacity) const
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
@@ -63,15 +64,15 @@ void t_actor_model<t_definition>::draw_shadow_to(t_action_id action, t_direction
 }
 
 template <class t_definition>
-void t_actor_model<t_definition>::draw_shadow_to(t_action_id action, t_direction direction, int frame,
-                                                 t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-                                                 t_screen_point const& point, int opacity) const
+void t_actor_model<t_definition>::draw_shadow_to(t_action_id action, t_direction direction, i32 frame,
+                                                 t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                                                 t_screen_point const& point, i32 opacity) const
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
 	if (sequence.get() != 0)
 		sequence->draw_shadow_to(frame, adjust_incoming(rect), bitmap, adjust_outgoing(point),
-		                         opacity);
+                           opacity);
 }
 
 template <class t_definition>
@@ -81,19 +82,19 @@ t_definition const& t_actor_model<t_definition>::get_definition() const
 }
 
 template <class t_definition>
-int t_actor_model<t_definition>::get_footprint_size() const
+i32 t_actor_model<t_definition>::get_footprint_size() const
 {
 	return m_definition->get_footprint_size();
 }
 
 template <class t_definition>
-int t_actor_model<t_definition>::get_frames_per_second(t_action_id action) const
+i32 t_actor_model<t_definition>::get_frames_per_second(t_action_id action) const
 {
 	return m_definition->get_frames_per_second(action);
 }
 
 template <class t_definition>
-int t_actor_model<t_definition>::get_frame_count(t_action_id action, t_direction direction) const
+i32 t_actor_model<t_definition>::get_frame_count(t_action_id action, t_direction direction) const
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
@@ -109,7 +110,7 @@ t_screen_point t_actor_model<t_definition>::get_offset(t_action_id action, t_dir
 }
 
 template <class t_definition>
-t_screen_rect t_actor_model<t_definition>::get_rect(t_action_id action, t_direction direction, int frame) const
+t_screen_rect t_actor_model<t_definition>::get_rect(t_action_id action, t_direction direction, i32 frame) const
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
@@ -134,7 +135,7 @@ t_abstract_cache<t_actor_sequence> t_actor_model<t_definition>::get_sequence_cac
 	if (!m_sequences[action_id][direction].is_valid())
 	{
 		std::string const& name = m_definition->get_sequence_name(action_id, direction);
-		int                y = get_definition().get_footprint_size() * t_definition::k_cell_height >> 1;
+		i32                y = get_definition().get_footprint_size() * t_definition::k_cell_height >> 1;
 		t_screen_point     offset(0, y);
 
 		m_sequences[action_id][direction] = get_cache(name, offset);
@@ -143,7 +144,7 @@ t_abstract_cache<t_actor_sequence> t_actor_model<t_definition>::get_sequence_cac
 }
 
 template <class t_definition>
-t_screen_rect t_actor_model<t_definition>::get_shadow_rect(t_action_id action, t_direction direction, int frame) const
+t_screen_rect t_actor_model<t_definition>::get_shadow_rect(t_action_id action, t_direction direction, i32 frame) const
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);
 
@@ -165,7 +166,7 @@ bool t_actor_model<t_definition>::has_action(t_action_id action, t_direction dir
 }
 
 template <class t_definition>
-bool t_actor_model<t_definition>::hit_test(t_action_id action, t_direction direction, int frame,
+bool t_actor_model<t_definition>::hit_test(t_action_id action, t_direction direction, i32 frame,
                                            t_screen_point const& point) const
 {
 	t_cached_ptr<t_actor_sequence> sequence = get_sequence_ptr(action, direction);

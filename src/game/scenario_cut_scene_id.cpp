@@ -10,14 +10,14 @@ namespace
 {
 	struct t_properties
 	{
-		t_properties(std::string const& new_keyword, std::string const& new_resource_name, int new_expansion = 0)
+		t_properties(std::string const& new_keyword, std::string const& new_resource_name, i32 new_expansion = 0)
 			: keyword(new_keyword), resource_name(new_resource_name), expansion(new_expansion)
 		{
 		}
 
 		std::string keyword;
 		std::string resource_name;
-		int         expansion; // the first one that has it
+		i32         expansion; // the first one that has it
 	};
 
 	std::string const& get_empty_string()

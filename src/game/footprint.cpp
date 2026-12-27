@@ -39,7 +39,7 @@ bool t_footprint::are_any_cells_impassable() const
 	return false;
 }
 
-int t_footprint::get_vertex_height(t_map_point_2d const& point) const
+i32 t_footprint::get_vertex_height(t_map_point_2d const& point) const
 {
 	return 0;
 }

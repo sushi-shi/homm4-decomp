@@ -9,7 +9,7 @@
 
 static t_bitmap_group_cache const k_scroll_bitmaps("adventure.day_scroll");
 
-static int const k_step = 20;
+static i32 const k_step = 20;
 
 t_clickable_text::t_clickable_text(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
                                    t_pixel_24 const& color)
@@ -51,7 +51,7 @@ void t_scroll_window::set_click_handler(t_handler handler)
 		m_text_window->set_click_handler(handler);
 }
 
-void t_scroll_window::init(t_screen_point const& point, t_window* parent, int closed_width)
+void t_scroll_window::init(t_screen_point const& point, t_window* parent, i32 closed_width)
 {
 	t_screen_rect  rect;
 	t_screen_point origin;
@@ -89,8 +89,8 @@ void t_scroll_window::on_idle()
 	}
 
 	t_screen_rect rect;
-	int           width;
-	int           change;
+	i32           width;
+	i32           change;
 
 	rect = m_background->get_screen_rect();
 	if (m_state == k_state_closing)

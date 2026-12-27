@@ -26,7 +26,7 @@ t_bitmap_group_cache k_teleporter_bitmaps("dialog.teleporter");
 t_bitmap_group_cache k_teleporter_icons("icons.teleporter"); // Unused
 } // namespace
 
-int const k_exits_shown = 3;
+i32 const k_exits_shown = 3;
 
 t_mini_map_marker_window::t_mini_map_marker_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
                                                    t_adventure_map_window* adventure_map_window, t_window* parent)
@@ -44,9 +44,9 @@ void t_mini_map_marker_window::paint(t_paint_surface& surface)
 	surface.draw_direct(t_screen_point(0, 0), *m_back_buffer, m_back_buffer->get_rect());
 }
 
-t_shared_ptr<t_abstract_bitmap<unsigned short> > t_mini_map_marker_window::create_back_buffer(t_screen_point const& size)
+t_shared_ptr<t_abstract_bitmap<u16> > t_mini_map_marker_window::create_back_buffer(t_screen_point const& size)
 {
-	m_back_buffer = new t_dib_section<unsigned short>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
+	m_back_buffer = new t_dib_section<u16>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
 	return m_back_buffer;
 }
 
@@ -60,7 +60,7 @@ void t_mini_map_marker_window::on_size_change(t_screen_rect const& rect)
 	resize(rect.size());
 }
 
-void t_mini_map_marker_window::on_view_level_changed(int level)
+void t_mini_map_marker_window::on_view_level_changed(i32 level)
 {
 }
 
@@ -87,7 +87,7 @@ t_dialog_teleporter_entrance::t_dialog_teleporter_entrance(t_adventure_frame* fr
 {
 }
 
-void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, std::vector<std::string> names, int selected,
+void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, std::vector<std::string> names, i32 selected,
                                                std::string const& title, std::string const& text)
 {
 	t_screen_point          offset(0, 0);
@@ -154,7 +154,7 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 
 	if (exits.size() > k_exits_shown)
 	{
-		t_handler_2<t_scrollbar*, int> handler; // Unused
+		t_handler_2<t_scrollbar*, i32> handler; // Unused
 
 		rect = m_bitmaps->find("slide_bar")->get_rect();
 		m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);
@@ -168,7 +168,7 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 
 	m_frame_positions.clear();
 	m_buttons.clear();
-	for (int i = 0; i < k_exits_shown; i++)
+	for (i32 i = 0; i < k_exits_shown; i++)
 	{
 		sprintf(name, "mini_map_%d", i + 1);
 		rect = m_bitmaps->find(name)->get_rect();
@@ -227,9 +227,9 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	init(rect);
 }
 
-void t_dialog_teleporter_entrance::show_exits(int first)
+void t_dialog_teleporter_entrance::show_exits(i32 first)
 {
-	int i = 0;
+	i32 i = 0;
 
 	m_first_exit = first;
 	do
@@ -252,7 +252,7 @@ void t_dialog_teleporter_entrance::show_exits(int first)
 	}
 }
 
-void t_dialog_teleporter_entrance::map_scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_dialog_teleporter_entrance::map_scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	m_first_exit = position;
 	show_exits(m_first_exit);
@@ -260,7 +260,7 @@ void t_dialog_teleporter_entrance::map_scrollbar_move(t_scrollbar* scrollbar, in
 
 // Retail bug: after a cancel this is -1 only while the first exits are shown. Otherwise it is the
 // exit before the first one shown, and the army is sent there.
-int t_dialog_teleporter_entrance::get_selected_exit()
+i32 t_dialog_teleporter_entrance::get_selected_exit()
 {
 #if HOMM4_FIX_BUGS
 	if (m_selected_map < 0)
@@ -273,7 +273,7 @@ void t_dialog_teleporter_entrance::left_button_down(t_mouse_event const& event)
 {
 }
 
-void t_dialog_teleporter_entrance::map_clicked(t_button* button, int index)
+void t_dialog_teleporter_entrance::map_clicked(t_button* button, i32 index)
 {
 	m_frame_window->move(m_frame_positions[index]);
 	m_selected_map = index;

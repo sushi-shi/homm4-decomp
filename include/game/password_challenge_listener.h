@@ -6,6 +6,7 @@
 #include <map>
 #include <string>
 
+#include "fixed_ints.h"
 #include "basic_dialog.h"
 #include "counted_ptr.h"
 #include "network_message_processor.h"
@@ -25,7 +26,7 @@ private:
 	struct t_entry
 	{
 		std::string   password;
-		u32           network_id;
+		u32 network_id;
 		bool          has_answered; // with the right password
 	};
 

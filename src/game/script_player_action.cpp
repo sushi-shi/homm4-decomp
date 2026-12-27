@@ -18,7 +18,7 @@ void t_script_player_action::execute(t_script_context_town const& context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	t_player* player = select_player_by_target(get_target(), context.adventure_map, context.object,
-	                                           context.army != 0 ? context.army->get_owner() : 0, context.other_player);
+                                            context.army != 0 ? context.army->get_owner() : 0, context.other_player);
 
 	if (player != 0)
 		do_action(context.adventure_map, player, execution);

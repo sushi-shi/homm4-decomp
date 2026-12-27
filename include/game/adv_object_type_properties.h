@@ -3,6 +3,7 @@
 #ifndef ADV_OBJECT_TYPE_PROPERTIES_H
 #define ADV_OBJECT_TYPE_PROPERTIES_H
 
+#include "fixed_ints.h"
 #include "adv_object_type.h"
 #include "string_insensitive_compare.h"
 
@@ -10,7 +11,7 @@
 #include <map>
 #include <string>
 
-typedef std::map<std::string, int, t_string_insensitive_less> t_adv_object_subtype_map;
+typedef std::map<std::string, i32, t_string_insensitive_less> t_adv_object_subtype_map;
 
 class t_adv_object_minor_subtype_properties
 {
@@ -39,8 +40,8 @@ public:
 		: m_keyword(keyword), m_subtype_count(0), m_subtypes(0)
 	{
 	}
-	t_adv_object_major_subtype_properties(std::string const& keyword, int subtype_count,
-	                                      t_adv_object_minor_subtype_properties const* subtypes);
+	t_adv_object_major_subtype_properties(std::string const& keyword, i32 subtype_count,
+                                       t_adv_object_minor_subtype_properties const* subtypes);
 
 	std::string const& get_keyword() const
 	{
@@ -50,20 +51,20 @@ public:
 	{
 		return m_subtype_count > 0;
 	}
-	t_adv_object_minor_subtype_properties const& get_subtype_properties(int subtype) const
+	t_adv_object_minor_subtype_properties const& get_subtype_properties(i32 subtype) const
 	{
 		assert(subtype >= 0 && subtype < m_subtype_count);
 		return m_subtypes[subtype];
 	}
-	int get_subtype_value(std::string const& keyword) const; // -1 without one of this keyword
-	int get_subtype_count() const
+	i32 get_subtype_value(std::string const& keyword) const; // -1 without one of this keyword
+	i32 get_subtype_count() const
 	{
 		return m_subtype_count;
 	}
 
 private:
 	std::string                                  m_keyword;
-	int                                          m_subtype_count;
+	i32                                          m_subtype_count;
 	t_adv_object_subtype_map                     m_subtype_map;
 	t_adv_object_minor_subtype_properties const* m_subtypes; // a static array of adv_object_type.cpp
 };
@@ -76,8 +77,8 @@ public:
 		: m_keyword(keyword), m_subtype_count(0), m_subtypes(0), m_type(type)
 	{
 	}
-	t_adv_object_type_properties(t_adv_object_type type, std::string const& keyword, int subtype_count,
-	                             t_adv_object_major_subtype_properties const* subtypes);
+	t_adv_object_type_properties(t_adv_object_type type, std::string const& keyword, i32 subtype_count,
+                              t_adv_object_major_subtype_properties const* subtypes);
 
 	std::string const& get_keyword() const
 	{
@@ -87,24 +88,24 @@ public:
 	{
 		return m_subtype_count > 0;
 	}
-	t_adv_object_major_subtype_properties const& get_subtype_properties(int subtype) const
+	t_adv_object_major_subtype_properties const& get_subtype_properties(i32 subtype) const
 	{
 		assert(subtype >= 0 && subtype < m_subtype_count);
 		return m_subtypes[subtype];
 	}
-	int               get_subtype_value(std::string const& keyword) const; // -1 without one of this keyword
+	i32               get_subtype_value(std::string const& keyword) const; // -1 without one of this keyword
 	t_adv_object_type get_type() const
 	{
 		return m_type;
 	}
-	int get_subtype_count() const
+	i32 get_subtype_count() const
 	{
 		return m_subtype_count;
 	}
 
 private:
 	std::string                                  m_keyword;
-	int                                          m_subtype_count;
+	i32                                          m_subtype_count;
 	t_adv_object_subtype_map                     m_subtype_map; // the numbers of the subtypes by their keywords
 	t_adv_object_major_subtype_properties const* m_subtypes; // a static array of adv_object_type.cpp
 	t_adv_object_type                            m_type;

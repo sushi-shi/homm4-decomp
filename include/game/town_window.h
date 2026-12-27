@@ -3,6 +3,7 @@
 #ifndef TOWN_WINDOW_H
 #define TOWN_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "army.h"
 #include "bitmap_group.h"
@@ -67,7 +68,7 @@ public:
 		return m_frame;
 	}
 	t_counted_ptr<t_army> get_trading_army(t_town* town); // the visiting one
-	virtual bool          menu_click(int item);
+	virtual bool          menu_click(i32 item);
 	virtual bool          process_message(t_counted_ptr<t_network_message> message);
 	void                  set_trading_army(t_town* town, t_counted_ptr<t_army> army);
 	void                  trigger_temporary_army_events(); // of all armies that visited a town while the window was open
@@ -100,14 +101,14 @@ protected:
 	void           close_click(t_button* button);
 	void           close_garrison_window();
 	void           create_army(); // of the creatures that visit the town
-	void           create_building_image(t_town_building building, int height);
+	void           create_building_image(t_town_building building, i32 height);
 	void           create_building_windows();
 	void           create_buildings();
 	void           create_buttons();
 	void           create_creature_detail();
 	void           create_dwelling_icons();
 	void           create_garrison_window();
-	void           creature_double_click(t_creature_array_window* window, int slot);
+	void           creature_double_click(t_creature_array_window* window, i32 slot);
 	void           creature_portal_click(t_button* button);
 	void           describe_building(t_button* button, t_town_building building);
 	void           describe_treasury(t_button* button);
@@ -117,8 +118,8 @@ protected:
 	void           enter_town();
 	void           fade_in(t_town_building building, bool at_once);
 	t_screen_point get_interface_origin() const; // in this window
-	int            get_load_time(t_town* town);
-	int            get_recruitment_discount() const; // in percent
+	i32            get_load_time(t_town* town);
+	i32            get_recruitment_discount() const; // in percent
 	void           hire_hero(t_button* button);
 	virtual bool   key_down(t_key_event event);
 	bool           local_player_owns_town() const;

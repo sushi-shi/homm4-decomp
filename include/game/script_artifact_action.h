@@ -2,14 +2,15 @@
 #ifndef SCRIPT_ARTIFACT_ACTION_H
 #define SCRIPT_ARTIFACT_ACTION_H
 
+#include "fixed_ints.h"
 #include "artifact.h"
 #include "script_stack_action.h"
 
 class t_script_artifact_action : public t_script_stack_action
 {
 public:
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_artifact_list const& get_artifacts() const
@@ -28,9 +29,9 @@ class t_script_give_artifact : public t_script_artifact_action
 {
 protected:
 	virtual void make_adjustment(t_creature_stack* stack, t_creature_array* army,
-	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
+                              t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void make_adjustment(t_creature_array*                                 army,
-	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
+                              t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
 
 template <>
@@ -42,9 +43,9 @@ class t_script_take_artifact : public t_script_artifact_action
 {
 protected:
 	virtual void make_adjustment(t_creature_stack* stack, t_creature_array* army,
-	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
+                              t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void make_adjustment(t_creature_array*                                 army,
-	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
+                              t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
 
 template <>

@@ -10,19 +10,19 @@
 #include "string_insensitive_compare.h"
 #include "table.h"
 
-static int const k_level_count = 5;
+static i32 const k_level_count = 5;
 
 static t_pointer_cache<t_table> g_cost_table("spell_artifact_costs");
 static std::string const k_scroll_name("scroll");
 static std::string const k_parchment_name("parchment");
 
-static int  g_parchment_costs[k_level_count] = { 0 };
-static int  g_scroll_costs[k_level_count] = { 0 };
+static i32  g_parchment_costs[k_level_count] = { 0 };
+static i32  g_scroll_costs[k_level_count] = { 0 };
 static bool g_is_initialized = false;
 
-static void fill_gaps(int* costs)
+static void fill_gaps(i32* costs)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_level_count; i++)
 	{
@@ -51,7 +51,7 @@ void initialize()
 	while (row != table->end())
 	{
 		std::string name = (*row)[0];
-		int*        costs = 0;
+		i32*        costs = 0;
 
 		if (string_insensitive_compare(name, k_scroll_name) == 0)
 			costs = g_scroll_costs;
@@ -59,7 +59,7 @@ void initialize()
 			costs = g_parchment_costs;
 		if (costs != 0)
 		{
-			int level = atoi((*row)[1].c_str());
+			i32 level = atoi((*row)[1].c_str());
 
 			if (level >= 1 && level <= k_level_count)
 				costs[level - 1] = atoi((*row)[2].c_str());
@@ -70,7 +70,7 @@ void initialize()
 	fill_gaps(g_parchment_costs);
 }
 
-int get_spell_artifact_cost(t_artifact_type artifact, int spell_level)
+i32 get_spell_artifact_cost(t_artifact_type artifact, i32 spell_level)
 {
 	if (!g_is_initialized)
 		initialize();

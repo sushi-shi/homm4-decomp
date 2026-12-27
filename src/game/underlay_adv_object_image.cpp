@@ -6,14 +6,14 @@
 #include "streambuf_operators.h"
 
 // Retail bug: the opacity is lost, the ground is always drawn as if it were 15.
-void t_underlay_adv_object_subimage::draw_to(int frame_num, t_screen_rect const& rect,
-                                             t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
-                                             int opacity) const
+void t_underlay_adv_object_subimage::draw_to(i32 frame_num, t_screen_rect const& rect,
+                                             t_abstract_bitmap<u16>& bitmap, t_screen_point const& point,
+                                             i32 opacity) const
 {
 	get_image().draw_to(frame_num, rect, bitmap, point, k_opaque_alpha);
 }
 
-void t_underlay_adv_object_subimage::draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap,
+void t_underlay_adv_object_subimage::draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap,
                                              t_screen_point const& point) const
 {
 	get_image().draw_to(frame_num, bitmap, point);
@@ -59,11 +59,11 @@ std::unique_ptr<t_adv_object_image> t_underlay_adv_object_image_24::clone_as_16(
 
 bool t_underlay_adv_object_image_24::read(std::streambuf& stream)
 {
-	int version;
+	i32 version;
 
 	try
 	{
-		version = get<unsigned short>(stream);
+		version = get<u16>(stream);
 	}
 	catch (t_streambuf_read_failure const&)
 	{
@@ -73,7 +73,7 @@ bool t_underlay_adv_object_image_24::read(std::streambuf& stream)
 }
 
 // Before version 1 there is the body of a simple image of version 0.
-bool t_underlay_adv_object_image_24::read_version(std::streambuf& stream, int version)
+bool t_underlay_adv_object_image_24::read_version(std::streambuf& stream, i32 version)
 {
 	if (version < 1)
 		return t_simple_adv_object_image_24::read_version(stream, 0);
@@ -85,7 +85,7 @@ bool t_underlay_adv_object_image_24::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, 1);
+		put<u16>(stream, 1);
 	}
 	catch (t_streambuf_write_failure const&)
 	{

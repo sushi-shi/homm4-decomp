@@ -87,9 +87,9 @@ static t_external_string const k_text_cant_affect_heroes("cant_affect_heroes.mis
 bool check_illusion(t_abstract_combat_creature const& caster, t_spell spell, t_abstract_combat_creature const& target,
                     std::string* help)
 {
-	int power = caster.get_spell_power(spell);
-	int hit_points = target.get_hit_points();
-	int count = (power + hit_points - 1) / hit_points;
+	i32 power = caster.get_spell_power(spell);
+	i32 hit_points = target.get_hit_points();
+	i32 count = (power + hit_points - 1) / hit_points;
 
 	if (target.get_hero() != 0)
 	{
@@ -271,7 +271,7 @@ static bool check_ownership(t_abstract_combat_creature const& caster, t_spell sp
 		return false;
 	}
 	if (!caster.is_friendly(target) && caster.is_active(k_spell_song_of_peace)
-	    && (is_curse(spell) || is_damage(spell) || is_summoning(spell)))
+     && (is_curse(spell) || is_damage(spell) || is_summoning(spell)))
 	{
 		set_help(help, caster, k_text_is_peaceful, k_text_are_peaceful);
 		return false;
@@ -300,7 +300,7 @@ inline bool check_cancellation(t_abstract_combat_creature const& target, std::st
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
 		if (target.is_active(spell) && !is_physical(spell) && target.can_remove(spell)
-		    && spell_is(spell, k_spell_property_blessing | k_spell_property_summoning))
+      && spell_is(spell, k_spell_property_blessing | k_spell_property_summoning))
 			return true;
 	}
 	set_help(help, target, k_text_has_no_blessings, k_text_have_no_blessings);
@@ -471,7 +471,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 		if (caster != 0)
 		{
 			if (target.get_hit_points()
-			    > target.modify_spell_damage(caster, caster->get_spell_power(spell), spell))
+       > target.modify_spell_damage(caster, caster->get_spell_power(spell), spell))
 			{
 				set_help(help, k_text_banish_too_weak);
 				return false;
@@ -579,7 +579,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 	case k_spell_heal:
 	case k_spell_mass_healing:
 		if (target.get_wounds() == 0 && !target.is_active(k_spell_poison) && !target.is_active(k_spell_stun)
-		    && !target.is_active(k_spell_plague))
+      && !target.is_active(k_spell_plague))
 		{
 			set_help(help, target, k_text_is_not_wounded, k_text_are_not_wounded);
 			return false;
@@ -671,11 +671,11 @@ static bool check_resistance(t_abstract_combat_creature const* caster, t_spell s
 	if (target.has_ability(k_ability_spell_vulnerability))
 		return true;
 	if (caster != 0 && caster->has_ability(k_ability_ignore_magic_resistance)
-	    && !target.has_ability(k_ability_magic_immunity))
+     && !target.has_ability(k_ability_magic_immunity))
 		return true;
 	if (can_resist(spell) || is_damage(spell)
-	    || (can_resist_if_enemy(spell) && caster != 0
-	        && caster->controlled_by(false) != target.controlled_by(false)))
+     || (can_resist_if_enemy(spell) && caster != 0
+         && caster->controlled_by(false) != target.controlled_by(false)))
 	{
 		if (target.get_magic_resistance(spell) >= 100)
 		{
@@ -762,8 +762,8 @@ static bool can_affect(t_combat_creature const* caster, t_spell spell, t_combat_
 		return false;
 	}
 	if ((spell == k_spell_dispel || spell == k_spell_cancellation)
-	    && (target.is_active(k_spell_animate_dead) || target.is_active(k_spell_death_call)
-	        || target.is_active(k_spell_illusionary_ally) || target.is_active(k_spell_clone)))
+     && (target.is_active(k_spell_animate_dead) || target.is_active(k_spell_death_call)
+         || target.is_active(k_spell_illusionary_ally) || target.is_active(k_spell_clone)))
 		return true;
 
 	bool result = can_affect_target(caster, spell, target, help);

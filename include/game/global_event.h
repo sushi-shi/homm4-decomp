@@ -5,6 +5,7 @@
 #include <bitset>
 #include <string>
 
+#include "fixed_ints.h"
 #include "continuous_event.h"
 #include "discrete_event.h"
 #include "player_color.h"
@@ -30,8 +31,8 @@ protected:
 	{
 	}
 
-	bool read(std::streambuf& stream, int version);
-	bool read_from_map(std::streambuf& stream, int map_format_version);
+	bool read(std::streambuf& stream, i32 version);
+	bool read_from_map(std::streambuf& stream, i32 map_format_version);
 	bool write(std::streambuf& stream) const;
 
 private:
@@ -43,7 +44,7 @@ private:
 class t_global_timed_event : public t_timed_event, public t_global_player_filtered_event
 {
 public:
-	bool read(std::streambuf& stream, int version);
+	bool read(std::streambuf& stream, i32 version);
 	bool read_from_map(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 };
@@ -51,7 +52,7 @@ public:
 class t_global_triggerable_event : public t_triggerable_event
 {
 public:
-	bool read(std::streambuf& stream, int version)
+	bool read(std::streambuf& stream, i32 version)
 	{
 		return t_triggerable_event::read(stream, version);
 	}
@@ -65,7 +66,7 @@ public:
 class t_global_continuous_event : public t_continuous_event
 {
 public:
-	bool read(std::streambuf& stream, int version)
+	bool read(std::streambuf& stream, i32 version)
 	{
 		return t_continuous_event::read(stream, version);
 	}
@@ -84,7 +85,7 @@ public:
 	{
 		return m_name;
 	}
-	bool read(std::streambuf& stream, int version);
+	bool read(std::streambuf& stream, i32 version);
 	bool read_from_map(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 

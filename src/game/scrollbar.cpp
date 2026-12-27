@@ -58,7 +58,7 @@ namespace
 	}
 }
 
-t_scrollbar::t_scrollbar(t_screen_point point, int length, t_window* parent, int min_value, int max_value, bool is_vertical)
+t_scrollbar::t_scrollbar(t_screen_point point, i32 length, t_window* parent, i32 min_value, i32 max_value, bool is_vertical)
 	: t_window(k_opaque, parent), t_idle_processor(1, k_first_delay), m_pressed_button(k_no_button)
 {
 	if (is_vertical)
@@ -68,7 +68,7 @@ t_scrollbar::t_scrollbar(t_screen_point point, int length, t_window* parent, int
 }
 
 // Never called.
-t_scrollbar::t_scrollbar(t_screen_point point, int length, t_window* parent, int min_value, int max_value, bool is_vertical,
+t_scrollbar::t_scrollbar(t_screen_point point, i32 length, t_window* parent, i32 min_value, i32 max_value, bool is_vertical,
                          t_cached_ptr<t_scrollbar_bitmaps> const& bitmaps)
 	: t_window(k_opaque, parent), t_idle_processor(1, k_first_delay), m_pressed_button(k_no_button)
 {
@@ -137,7 +137,7 @@ void t_scrollbar::mouse_move(t_mouse_event const& event)
 // click beside the thumb does nothing: the files to load, the quest log, the prison, the
 // marketplace, the trade with a kingdom, the backpack, the heroes for hire, the exits of a
 // teleporter and the kingdom overview.
-void t_scrollbar::set_limits(int min_value, int max_value)
+void t_scrollbar::set_limits(i32 min_value, i32 max_value)
 {
 	m_min_value = min_value;
 	m_max_value = max_value;
@@ -155,9 +155,9 @@ void t_scrollbar::set_limits(int min_value, int max_value)
 	set_position(m_position);
 }
 
-void t_scrollbar::set_position(int position)
+void t_scrollbar::set_position(i32 position)
 {
-	int old_position = m_position;
+	i32 old_position = m_position;
 
 	if (position < m_min_value)
 		position = m_min_value;
@@ -167,11 +167,11 @@ void t_scrollbar::set_position(int position)
 	if (m_thumb != 0)
 	{
 		t_screen_point point = to_client(m_thumb->get_screen_rect().top_left());
-		int            range = m_max_value - m_min_value;
+		i32            range = m_max_value - m_min_value;
 
 		if (m_is_vertical)
 		{
-			int space = m_rect.height() - m_thumb->get_height();
+			i32 space = m_rect.height() - m_thumb->get_height();
 
 			if (space <= 0)
 				return;
@@ -182,7 +182,7 @@ void t_scrollbar::set_position(int position)
 		}
 		else
 		{
-			int space = m_rect.width() - m_thumb->get_width();
+			i32 space = m_rect.width() - m_thumb->get_width();
 
 			if (space <= 0)
 				return;
@@ -237,15 +237,15 @@ void t_scrollbar::drag(t_screen_point point)
 	t_screen_point distance = point - m_drag_point;
 	t_screen_point old_position = to_client(m_thumb->get_screen_rect().top_left());
 	t_screen_point new_position = old_position + distance;
-	int            range = m_max_value - m_min_value;
-	int            position;
+	i32            range = m_max_value - m_min_value;
+	i32            position;
 
 	if (range <= 0)
 		return;
 	if (m_is_vertical)
 	{
-		int space = m_rect.height() - m_thumb->get_height();
-		int offset;
+		i32 space = m_rect.height() - m_thumb->get_height();
+		i32 offset;
 
 		if (space <= 0)
 			return;
@@ -258,8 +258,8 @@ void t_scrollbar::drag(t_screen_point point)
 	}
 	else
 	{
-		int space = m_rect.width() - m_thumb->get_width();
-		int offset;
+		i32 space = m_rect.width() - m_thumb->get_width();
+		i32 offset;
 
 		if (space <= 0)
 			return;
@@ -284,7 +284,7 @@ static void set_button_images(t_button* button, t_bitmap_layer const* released, 
 	button->set_pressed_image(new t_bitmap_layer_window(pressed, -origin, button));
 }
 
-void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_value, bool is_vertical,
+void t_scrollbar::init(t_screen_point point, i32 length, i32 min_value, i32 max_value, bool is_vertical,
                        t_cached_ptr<t_scrollbar_bitmaps> const& bitmaps)
 {
 	t_screen_rect         rect;
@@ -309,7 +309,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 	down_button->set_mouse_leaving_handler(bound_handler(*this, &t_scrollbar::button_released));
 	// Redundant: both branches below set it for every scrollbar.
 	if (up_button->get_transparency() != k_opaque || down_button->get_transparency() != k_opaque
-	    || background->get_alpha_depth() > 0)
+     || background->get_alpha_depth() > 0)
 		m_transparency = k_invisible;
 
 	m_min_value = min_value;
@@ -325,8 +325,8 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 	up_button->move(up_origin);
 	if (is_vertical)
 	{
-		int width = to_client(up_button->get_screen_rect()).right;
-		int other_width = to_client(down_button->get_screen_rect()).right;
+		i32 width = to_client(up_button->get_screen_rect()).right;
+		i32 other_width = to_client(down_button->get_screen_rect()).right;
 
 		if (other_width > width)
 			width = other_width;
@@ -341,7 +341,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 		m_rect.bottom = rect.height() - down_button->get_height();
 
 		t_screen_point position(0, 0);
-		int            height = m_rect.height();
+		i32            height = m_rect.height();
 		t_window*      window = new t_window(m_rect, k_invisible, this);
 
 		while (position.y < height)
@@ -359,8 +359,8 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 	}
 	else
 	{
-		int height = up_button->get_height();
-		int other_height = down_button->get_height();
+		i32 height = up_button->get_height();
+		i32 other_height = down_button->get_height();
 
 		if (other_height > height)
 			height = other_height;
@@ -375,7 +375,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 		m_rect.bottom = background->get_rect().bottom;
 
 		t_screen_point position(0, 0);
-		int            width = m_rect.width();
+		i32            width = m_rect.width();
 		t_window*      window = new t_window(m_rect, k_invisible, this);
 
 		while (position.x < width)

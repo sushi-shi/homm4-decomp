@@ -4,7 +4,9 @@
 
 #include <string>
 
-enum t_obstacle_type : int
+#include "fixed_ints.h"
+
+enum t_obstacle_type : i32
 {
 	k_obstacle_none = -1,
 	k_obstacle_autumn_tree,

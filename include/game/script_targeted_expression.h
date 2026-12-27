@@ -2,6 +2,7 @@
 #ifndef SCRIPT_TARGETED_EXPRESSION_H
 #define SCRIPT_TARGETED_EXPRESSION_H
 
+#include "fixed_ints.h"
 #include "abstract_script_expression.h"
 #include "script_target_type.h"
 #include "streambuf_operators.h"
@@ -14,8 +15,8 @@ public:
 
 	t_target get_target() const;
 
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 private:
@@ -29,14 +30,14 @@ inline t_script_targeted_expression<t_expression, t_target>::t_script_targeted_e
 }
 
 template <class t_expression, class t_target>
-inline bool t_script_targeted_expression<t_expression, t_target>::read(std::streambuf& stream, int version)
+inline bool t_script_targeted_expression<t_expression, t_target>::read(std::streambuf& stream, i32 version)
 {
 	m_target = get<t_target>(stream);
 	return true;
 }
 
 template <class t_expression, class t_target>
-inline bool t_script_targeted_expression<t_expression, t_target>::read_from_map(std::streambuf& stream, int version)
+inline bool t_script_targeted_expression<t_expression, t_target>::read_from_map(std::streambuf& stream, i32 version)
 {
 	return read_script_target_from_map(stream, version, m_target);
 }

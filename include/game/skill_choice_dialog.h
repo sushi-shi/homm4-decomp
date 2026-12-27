@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "button_group.h"
 #include "cached_ptr.h"
@@ -34,7 +35,7 @@ protected:
 		k_column_count = 4
 	};
 
-	void choose_skill(t_button* button, int index);
+	void choose_skill(t_button* button, i32 index);
 	void close_click(t_button* button);
 	void set_skill(t_skill const& skill);
 	void set_skill_icons(t_skill_mastery const* skills);

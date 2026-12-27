@@ -2,6 +2,7 @@
 #ifndef LUCK_OBJECT_H
 #define LUCK_OBJECT_H
 
+#include "fixed_ints.h"
 #include "stationary_adventure_object.h"
 
 class t_basic_dialog;
@@ -10,15 +11,15 @@ class t_creature_stack;
 class t_luck_object : public t_stationary_adventure_object
 {
 public:
-	t_luck_object(t_stationary_adventure_object const& object, int bonus);
+	t_luck_object(t_stationary_adventure_object const& object, i32 bonus);
 
 	bool visited(t_army const* army) const; // every creature of the army has the bonus
 
 	virtual void        activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
-	virtual float       ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
+	virtual float       ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const;
 	virtual std::string get_balloon_help() const;
-	virtual int         get_version() const;
-	virtual bool        read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual i32         get_version() const;
+	virtual bool        read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual void        right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual bool        write(std::streambuf& stream) const;
 
@@ -26,18 +27,18 @@ protected:
 	virtual void add_bonus(t_creature_stack& creature);
 	virtual void add_icons(t_basic_dialog* dialog);
 
-	int m_bonus;
+	i32 m_bonus;
 };
 
 class t_morale_object : public t_luck_object
 {
 public:
-	t_morale_object(t_stationary_adventure_object const& object, int bonus)
+	t_morale_object(t_stationary_adventure_object const& object, i32 bonus)
 		: t_luck_object(object, bonus)
 	{
 	}
 
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const;
 
 protected:
 	virtual void add_bonus(t_creature_stack& creature);
@@ -53,7 +54,7 @@ public:
 	{
 	}
 
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const;
 
 protected:
 	virtual void add_bonus(t_creature_stack& creature);
@@ -70,7 +71,7 @@ public:
 	}
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const;
 
 protected:
 	virtual void add_bonus(t_creature_stack& creature);

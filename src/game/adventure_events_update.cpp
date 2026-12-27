@@ -11,7 +11,7 @@
 namespace
 {
 	// How long a new model is shown longer than any other change.
-	int const k_new_model_duration = 0;
+	i32 const k_new_model_duration = 0;
 }
 
 t_adventure_event_update::t_adventure_event_update()
@@ -63,17 +63,17 @@ bool t_adventure_event_update::is_unchanged() const
 	return *m_old_state == *m_new_state;
 }
 
-bool t_adventure_event_update::read(std::streambuf& stream, int version)
+bool t_adventure_event_update::read(std::streambuf& stream, i32 version)
 {
 	m_old_state->clear_buffer();
 	m_new_state->clear_buffer();
 
-	int has_old_state = get<u32>(stream);
+	i32 has_old_state = get<u32>(stream);
 
 	if (has_old_state != 0)
 		m_old_state->read(stream);
 
-	int has_new_state = get<u32>(stream);
+	i32 has_new_state = get<u32>(stream);
 
 	if (has_new_state != 0)
 		m_new_state->read(stream);

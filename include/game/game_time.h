@@ -2,7 +2,9 @@
 #ifndef GAME_TIME_H
 #define GAME_TIME_H
 
-u32           get_time();
+#include "fixed_ints.h"
+
+u32 get_time();
 void          sleep_for(u32 milliseconds);
 
 // The clock starts again at 0 after 49 days: compare two times only by their difference.

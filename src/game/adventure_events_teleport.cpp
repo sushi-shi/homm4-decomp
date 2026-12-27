@@ -50,7 +50,7 @@ void t_adventure_event_teleport::undo_event(t_adventure_map* map, t_saved_game_h
 	army->teleport(m_from);
 }
 
-bool t_adventure_event_teleport::read(std::streambuf& stream, int version)
+bool t_adventure_event_teleport::read(std::streambuf& stream, i32 version)
 {
 	if (version >= 30)
 		stream >> m_from;

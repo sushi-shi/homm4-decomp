@@ -43,7 +43,7 @@ void t_combat_context_army::on_combat_end(t_combat_result result)
 
 bool t_combat_context_army::read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > 0)
 		return false;
@@ -58,7 +58,7 @@ bool t_combat_context_army::read(std::streambuf& stream, t_adventure_map& map, t
 
 bool t_combat_context_army::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, 0);
+	put<u16>(stream, 0);
 	if (!t_combat_context_adv_object::write(stream))
 		return false;
 	::write(stream, &m_origin, sizeof(m_origin));

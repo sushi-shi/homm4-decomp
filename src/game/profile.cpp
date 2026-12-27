@@ -84,12 +84,12 @@ public:
 
 void dump_profile_markers()
 {
-	int i;
+	i32 i;
 
 	std::sort(g_markers.begin(), g_markers.end(), t_compare_profiles());
 	for (i = 0; i < g_markers.size(); i++)
 		platform::debug_output(format_string("%50s : %7i msec, %5i hits %7i msec each: %s\n", g_markers[i]->get_file_line(), g_markers[i]->get_time_total(),
-		                                g_markers[i]->get_hits(),
-		                                g_markers[i]->get_time_total() / g_markers[i]->get_hits(), g_markers[i]->get_label())
+                                  g_markers[i]->get_hits(),
+                                  g_markers[i]->get_time_total() / g_markers[i]->get_hits(), g_markers[i]->get_label())
 		                      .c_str());
 }

@@ -12,7 +12,7 @@
 #include "replace_keywords.h"
 #include "spell_properties.h"
 
-t_mirror_spell_action::t_mirror_spell_action(t_counted_ptr<t_combat_creature> creature, t_combat_spell* spell, int power)
+t_mirror_spell_action::t_mirror_spell_action(t_counted_ptr<t_combat_creature> creature, t_combat_spell* spell, i32 power)
 {
 	m_creature = creature;
 	m_spell = spell;
@@ -29,7 +29,7 @@ void t_mirror_spell_action::operator()()
 	battlefield.start_animation(*m_creature, k_spell_magic_mirror, handler, message);
 }
 
-t_mirror_spell_handler::t_mirror_spell_handler(t_counted_ptr<t_combat_creature> creature, t_combat_spell* spell, int power)
+t_mirror_spell_handler::t_mirror_spell_handler(t_counted_ptr<t_combat_creature> creature, t_combat_spell* spell, i32 power)
 {
 	m_creature = creature;
 	m_spell = spell;
@@ -58,10 +58,10 @@ void cast_and_mirror(t_combat_creature* caster, t_combat_creature* target, t_spe
 	t_combat_action_message message(*caster, text, k_combat_action_message_priority_2);
 	bool                    is_mirrored = target->has_magic_mirror();
 	t_battlefield&          battlefield = caster->get_battlefield();
-	int                     power = caster->get_spell_power(spell);
+	i32                     power = caster->get_spell_power(spell);
 
 	if (battlefield.cast_spell(*caster, *target, spell, message, power) && is_mirrored && caster->get_number() > 0
-	    && can_affect(spell, *caster))
+     && can_affect(spell, *caster))
 	{
 		t_counted_ptr<t_combat_spell> combat_spell = create_combat_spell(battlefield, spell);
 

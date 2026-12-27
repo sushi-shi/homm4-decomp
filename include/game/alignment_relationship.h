@@ -3,9 +3,10 @@
 #ifndef ALIGNMENT_RELATIONSHIP_H
 #define ALIGNMENT_RELATIONSHIP_H
 
+#include "fixed_ints.h"
 #include "town_type.h"
 
-enum t_alignment_relationship : int
+enum t_alignment_relationship : i32
 {
 	k_alignment_same,
 	k_alignment_adjacent, // neighbors in the circle

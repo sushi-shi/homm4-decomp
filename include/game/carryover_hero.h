@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "creature_array.h"
 #include "carryover_data.h"
@@ -21,7 +22,7 @@ public:
 	t_carryover_hero(std::string const& model_name);
 
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool preplacement(t_adventure_map& map, int pass);
+	virtual bool preplacement(t_adventure_map& map, i32 pass);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 
 private:
@@ -30,7 +31,7 @@ private:
 	std::vector<t_counted_ptr<t_ownable_continuous_event> >  m_continuous_events;
 	std::string                                              m_name; // empty for the most powerful hero that is left
 	t_player_color                                           m_owner_color;
-	int                                                      m_patrol_radius; // -1 without a limit
+	i32                                                      m_patrol_radius; // -1 without a limit
 	t_patrol_type                                            m_patrol_type;
 	std::vector<t_counted_ptr<t_ownable_timed_event> >       m_timed_events;
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > m_triggerable_events;

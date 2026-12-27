@@ -4,7 +4,7 @@
 
 #include "resource_directory.h"
 
-int t_abstract_cache_base::get_load_cost()
+i32 t_abstract_cache_base::get_load_cost()
 {
 	return 0;
 }
@@ -53,7 +53,7 @@ bool t_abstract_resource_cache_base::find_resource(t_resource_directory* directo
 	return true;
 }
 
-int t_abstract_resource_cache_base::get_size()
+i32 t_abstract_resource_cache_base::get_size()
 {
 	find_resource(0);
 	return m_data_size;

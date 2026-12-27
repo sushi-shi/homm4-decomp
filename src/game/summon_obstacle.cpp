@@ -30,7 +30,7 @@ public:
 
 protected:
 	virtual bool can_cast_here(t_map_point_2d const& cell, std::string* reason) const;
-	virtual int  get_footprint_size() const;
+	virtual i32  get_footprint_size() const;
 };
 
 static t_combat_spell_registration<t_summon_obstacle> const k_rock_growth_registration(k_spell_rock_growth);
@@ -62,7 +62,7 @@ bool t_summon_obstacle::can_cast_here(t_map_point_2d const& cell, std::string* r
 		if (m_caster->is_friendly(**iterator))
 			continue;
 
-		int distance = (*iterator)->get_edge_distance(cell);
+		i32 distance = (*iterator)->get_edge_distance(cell);
 
 		if (distance < 5)
 			break;
@@ -84,19 +84,19 @@ double t_summon_obstacle::get_cancel_weight(t_combat_creature const& target) con
 //
 // Retail bug: the wider square is cut at the end of the rows and of the map, but not where they
 // begin. There it counts cells of the row before, or memory in front of the map.
-static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size)
+static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, i32 size)
 {
-	int            total = 0;
+	i32            total = 0;
 	t_map_point_2d point;
 	t_map_point_2d end;
-	int            counts[k_basic_terrain_count];
+	i32            counts[k_basic_terrain_count];
 	t_terrain_type result;
 	t_terrain_type i;
 
 	memset(counts, 0, sizeof(counts));
 	while (total == 0)
 	{
-		int limit;
+		i32 limit;
 
 		point.row = position.row;
 		end.row = position.row + size;
@@ -139,13 +139,13 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 {
 	std::vector<t_combat_header_obstacle_data> const& obstacles = get_obstacle_data();
 	std::list<t_obstacle_weight>                      choices;
-	int                                               total = 0;
+	i32                                               total = 0;
 	t_map_point_2d                                    position = m_target_cell - t_map_point_2d(1, 1);
 	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 	t_terrain_type          terrain = get_nearby_terrain(m_battlefield, position, get_footprint_size());
 	t_obstacle_weight       choice;
 	t_obstacle_type         type;
-	int                     i;
+	i32                     i;
 
 	for (i = 0; i < obstacles.size(); i++)
 	{
@@ -167,7 +167,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	// list comes one time in `total` too often and the last one too seldom: 6 and 4 times in 15 on
 	// grass, where each of the three should have 5. (A last one of weight 1 would never come, but
 	// no table has it: the weights are 5, 10, 20 and 30.)
-	int roll = m_battlefield.get_random()(total, 0, caster.get_battlefield_id(), k_combat_random_summon_obstacle);
+	i32 roll = m_battlefield.get_random()(total, 0, caster.get_battlefield_id(), k_combat_random_summon_obstacle);
 
 	for (std::list<t_obstacle_weight>::iterator iterator = choices.begin(); iterator != choices.end(); iterator++)
 	{
@@ -180,7 +180,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	std::string                 name = choice.data->name;
 	double                      scale = m_battlefield.get_model_scale();
 	t_combat_object_model_cache model = get_combat_object_model_cache(name, scale);
-	int                         power = m_caster->get_spell_power(m_spell);
+	i32                         power = m_caster->get_spell_power(m_spell);
 	t_attackable_obstacle*      obstacle = new t_attackable_obstacle(model, power);
 
 	obstacle->place(m_battlefield, position << 4);
@@ -194,7 +194,7 @@ t_combat_spell::t_action_list t_summon_obstacle::generate_combat_ai_action_list(
 	return t_action_list();
 }
 
-int t_summon_obstacle::get_footprint_size() const
+i32 t_summon_obstacle::get_footprint_size() const
 {
 	return 3;
 }
@@ -213,7 +213,7 @@ public:
 
 protected:
 	virtual bool can_cast_here(t_map_point_2d const& cell, std::string* reason) const;
-	virtual int  get_footprint_size() const;
+	virtual i32  get_footprint_size() const;
 
 	void impact(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position);
 	void place_smoke();
@@ -266,7 +266,7 @@ bool t_summon_smoke::can_cast_here(t_map_point_2d const& cell, std::string* reas
 	return !m_battlefield.off_map(get_footprint_size(), cell);
 }
 
-int t_summon_smoke::get_footprint_size() const
+i32 t_summon_smoke::get_footprint_size() const
 {
 	return m_model->get_footprint_size().row;
 }
@@ -282,13 +282,13 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 	// Unused.
 	t_map_point_2d                         cell;
 	// Ours, not proven.
-	int                                    count;
+	i32                                    count;
 	t_battlefield&                         battlefield = m_battlefield;
 	t_handler                              handler;
 	static t_combat_actor_model_cache_set  models("spells.smoke");
 	t_map_point_2d                         corner;
-	int                                    size = get_footprint_size();
-	int                                    half_size = (size - 1) / 2;
+	i32                                    size = get_footprint_size();
+	i32                                    half_size = (size - 1) / 2;
 	t_combat_action_message                message(*caster, get_action_text(false), k_combat_action_message_priority_2);
 	t_counted_ptr<t_spell_actor_animation> animation;
 
@@ -310,8 +310,8 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 void t_summon_smoke::place_smoke()
 {
 	t_map_point_2d corner;
-	int            size = get_footprint_size();
-	int            half_size = (size - 1) / 2;
+	i32            size = get_footprint_size();
+	i32            half_size = (size - 1) / 2;
 
 	corner = m_target_cell;
 	corner.row -= half_size;

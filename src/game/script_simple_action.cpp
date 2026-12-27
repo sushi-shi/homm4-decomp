@@ -4,12 +4,12 @@
 
 #include "adventure_object.h"
 
-bool t_script_simple_action::read_from_map(std::streambuf& stream, int version)
+bool t_script_simple_action::read_from_map(std::streambuf& stream, i32 version)
 {
 	return true;
 }
 
-bool t_script_simple_action::read(std::streambuf& stream, int version)
+bool t_script_simple_action::read(std::streambuf& stream, i32 version)
 {
 	return true;
 }

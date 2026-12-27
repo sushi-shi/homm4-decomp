@@ -4,14 +4,14 @@
 
 #include <string.h>
 
-t_wave_stream::t_wave_stream(t_shared_array<char> const& data, int size)
+t_wave_stream::t_wave_stream(t_shared_array<char> const& data, i32 size)
 	: m_data(data)
 {
 	m_position = 0;
 	m_size = size;
 }
 
-int t_wave_stream::read(void* data, u32 size)
+i32 t_wave_stream::read(void* data, u32 size)
 {
 	if (m_position + size > m_size)
 		size = m_size - m_position;

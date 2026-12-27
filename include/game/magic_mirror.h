@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "handler.h"
 #include "spell.h"
@@ -16,13 +17,13 @@ class t_window;
 class t_mirror_spell_action : public t_handler_base
 {
 public:
-	t_mirror_spell_action(t_counted_ptr<t_combat_creature> creature, t_combat_spell* spell, int power);
+	t_mirror_spell_action(t_counted_ptr<t_combat_creature> creature, t_combat_spell* spell, i32 power);
 
 	virtual void operator()();
 
 protected:
 	t_counted_ptr<t_combat_creature> m_creature;
-	int                              m_power;
+	i32                              m_power;
 	t_counted_ptr<t_combat_spell>    m_spell;
 };
 
@@ -30,13 +31,13 @@ protected:
 class t_mirror_spell_handler : public t_handler_base_1<t_window*>
 {
 public:
-	t_mirror_spell_handler(t_counted_ptr<t_combat_creature> creature, t_combat_spell* spell, int power);
+	t_mirror_spell_handler(t_counted_ptr<t_combat_creature> creature, t_combat_spell* spell, i32 power);
 
 	virtual void operator()(t_window*);
 
 protected:
 	t_counted_ptr<t_combat_creature> m_creature;
-	int                              m_power;
+	i32                              m_power;
 	t_counted_ptr<t_combat_spell>    m_spell;
 };
 

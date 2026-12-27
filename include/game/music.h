@@ -2,17 +2,18 @@
 #ifndef MUSIC_H
 #define MUSIC_H
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "sound_cache.h"
 
 class t_playing_sound;
 
-enum t_terrain_type : int;
+enum t_terrain_type : i32;
 
 t_sound_cache                  get_music_playing();
 t_counted_ptr<t_playing_sound> get_music_playing_pointer();
-int                            get_music_volume();
-void                           set_music_volume(int volume);
+i32                            get_music_volume();
+void                           set_music_volume(i32 volume);
 void                           play_sound(t_sound& sound);
 void                           clear_music_cache();
 void                           play_music(t_sound_cache const& music);

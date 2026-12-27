@@ -5,6 +5,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "artifact.h"
 #include "artifact_type.h"
 #include "counted_object.h"
@@ -26,8 +27,8 @@ public:
 	static t_counted_ptr<t_obelisk_reward> read_from_map(std::streambuf& stream);
 
 protected:
-	virtual bool read_data(std::streambuf& stream, int version) = 0;
-	virtual bool read_data_from_map(std::streambuf& stream, int version) = 0;
+	virtual bool read_data(std::streambuf& stream, i32 version) = 0;
+	virtual bool read_data_from_map(std::streambuf& stream, i32 version) = 0;
 };
 
 class t_obelisk_reward_artifact : public t_obelisk_reward
@@ -41,12 +42,12 @@ public:
 	virtual bool write(std::streambuf& stream) const;
 
 protected:
-	virtual bool read_data(std::streambuf& stream, int version);
-	virtual bool read_data_from_map(std::streambuf& stream, int version);
+	virtual bool read_data(std::streambuf& stream, i32 version);
+	virtual bool read_data_from_map(std::streambuf& stream, i32 version);
 
 private:
 	t_artifact    m_artifact;
-	u32           m_count;
+	u32 m_count;
 };
 
 class t_obelisk_reward_material : public t_obelisk_reward
@@ -60,11 +61,11 @@ public:
 	virtual bool write(std::streambuf& stream) const;
 
 protected:
-	virtual bool read_data(std::streambuf& stream, int version);
-	virtual bool read_data_from_map(std::streambuf& stream, int version);
+	virtual bool read_data(std::streambuf& stream, i32 version);
+	virtual bool read_data_from_map(std::streambuf& stream, i32 version);
 
 private:
-	u32           m_amount;
+	u32 m_amount;
 	t_material    m_material;
 };
 

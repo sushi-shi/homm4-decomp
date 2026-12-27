@@ -2,7 +2,7 @@
 
 #include "direct_surface_16.h"
 
-t_direct_surface_16::t_direct_surface_16(int width, int height)
+t_direct_surface_16::t_direct_surface_16(i32 width, i32 height)
 	: m_surface(width, height)
 {
 	m_width = width;
@@ -13,7 +13,7 @@ t_direct_surface_16::~t_direct_surface_16()
 {
 }
 
-t_surface_adaptor_16::t_surface_adaptor_16(t_abstract_bitmap<unsigned short>* surface, t_screen_point size)
+t_surface_adaptor_16::t_surface_adaptor_16(t_abstract_bitmap<u16>* surface, t_screen_point size)
 {
 	if (size.x > surface->get_width())
 		size.x = surface->get_width();

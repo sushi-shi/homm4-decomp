@@ -17,7 +17,7 @@
 
 namespace
 {
-	int const k_maximum_targets = 5;
+	i32 const k_maximum_targets = 5;
 
 	t_combat_spell_registration<t_chain_lightning> const k_registration(k_spell_chain_lightning);
 
@@ -26,7 +26,7 @@ namespace
 	{
 	public:
 		t_chain_bolt(t_battlefield& battlefield, t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target,
-		             int power, t_combat_action_message const& message);
+               i32 power, t_combat_action_message const& message);
 
 		virtual void operator()(t_window*);
 
@@ -39,12 +39,12 @@ namespace
 		t_combat_creature_list           m_targets; // so far
 		t_battlefield&                   m_battlefield;
 		t_counted_ptr<t_combat_creature> m_caster;
-		int                              m_power;
+		i32                              m_power;
 	};
 }
 
 t_chain_bolt::t_chain_bolt(t_battlefield& battlefield, t_counted_ptr<t_combat_creature> caster,
-                           t_counted_ptr<t_combat_creature> target, int power, t_combat_action_message const& message)
+                           t_counted_ptr<t_combat_creature> target, i32 power, t_combat_action_message const& message)
 	: m_message(message), m_battlefield(battlefield)
 {
 	m_caster = caster;
@@ -67,7 +67,7 @@ static void get_next_target_list(t_battlefield& battlefield, t_combat_creature c
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	t_map_point_2d                   offset;
 	t_map_point_2d                   center = last_target->get_footprint_center();
-	int                              best_distance;
+	i32                              best_distance;
 
 	targets.clear();
 
@@ -82,7 +82,7 @@ static void get_next_target_list(t_battlefield& battlefield, t_combat_creature c
 			continue;
 		offset = (*iterator)->get_footprint_center() - center;
 
-		int distance = offset.row * offset.row + offset.column * offset.column;
+		i32 distance = offset.row * offset.row + offset.column * offset.column;
 
 		if (!targets.empty())
 		{
@@ -123,7 +123,7 @@ void t_chain_bolt::get_next_target()
 		return;
 	}
 
-	int index = m_battlefield.get_random()(targets.size(), target->get_battlefield_id(), m_caster->get_battlefield_id(),
+	i32 index = m_battlefield.get_random()(targets.size(), target->get_battlefield_id(), m_caster->get_battlefield_id(),
 	                                         k_combat_random_chain_lightning);
 	t_combat_creature_list::iterator iterator;
 
@@ -139,13 +139,13 @@ void t_chain_bolt::get_next_target()
 	handler = add_3rd_argument(function_3_handler(bolt_impact), t_counted_ptr<t_chain_bolt>(this));
 	m_targets.push_back(next_target);
 	m_battlefield.launch_missile(k_missile_chain_lightning, *target, target->get_body_center(), next_target->get_body_center(),
-	                             handler, m_message);
+                              handler, m_message);
 }
 
 void t_chain_bolt::impact()
 {
 	t_counted_ptr<t_combat_creature> target = m_targets.back();
-	int                              damage = target->modify_spell_damage(m_caster, m_power, k_spell_lightning);
+	i32                              damage = target->modify_spell_damage(m_caster, m_power, k_spell_lightning);
 
 	target->add_damage(damage, m_caster, false, false, m_message);
 	target->check_flinch(m_message);
@@ -156,10 +156,10 @@ t_chain_lightning::t_chain_lightning(t_battlefield& battlefield, t_spell spell) 
 {
 }
 
-static double ai_weight_recurse(t_battlefield& battlefield, t_combat_creature const& caster, t_combat_creature* target, int power,
+static double ai_weight_recurse(t_battlefield& battlefield, t_combat_creature const& caster, t_combat_creature* target, i32 power,
                                 t_combat_creature_list old_targets)
 {
-	int damage = target->modify_spell_damage(&caster, power, k_spell_lightning);
+	i32 damage = target->modify_spell_damage(&caster, power, k_spell_lightning);
 
 	if (damage > target->get_total_hits())
 		damage = target->get_total_hits();
@@ -191,7 +191,7 @@ static double ai_weight_recurse(t_battlefield& battlefield, t_combat_creature co
 
 double t_chain_lightning::ai_weight(t_combat_creature const& target) const
 {
-	int power = m_caster->get_spell_power(m_spell);
+	i32 power = m_caster->get_spell_power(m_spell);
 
 	return ai_weight_recurse(m_battlefield, *m_caster, const_cast<t_combat_creature*>(&target), power, t_combat_creature_list());
 }
@@ -201,7 +201,7 @@ double t_chain_lightning::get_cancel_weight(t_combat_creature const&) const
 	return 0.0;
 }
 
-bool t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
+bool t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power,
                                 bool mirrored)
 {
 	t_handler_1<t_window*>  handler;
@@ -209,7 +209,7 @@ bool t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature> caster, t_count
 
 	handler = new t_chain_bolt(m_battlefield, m_caster, target, power, message);
 
-	int damage = target->modify_spell_damage(caster, power, k_spell_lightning);
+	i32 damage = target->modify_spell_damage(caster, power, k_spell_lightning);
 
 	target->add_damage(damage, caster, false, false, message);
 	m_battlefield.start_animation(*target, k_spell_lightning, handler, message);

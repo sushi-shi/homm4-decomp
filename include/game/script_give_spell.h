@@ -2,6 +2,7 @@
 #ifndef SCRIPT_GIVE_SPELL_H
 #define SCRIPT_GIVE_SPELL_H
 
+#include "fixed_ints.h"
 #include "script_hero_action.h"
 #include "spell.h"
 
@@ -13,8 +14,8 @@ public:
 	{
 	}
 
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_spell get_spell() const

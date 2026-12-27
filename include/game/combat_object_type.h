@@ -2,7 +2,9 @@
 #ifndef COMBAT_OBJECT_TYPE_H
 #define COMBAT_OBJECT_TYPE_H
 
-enum t_combat_object_type : int
+#include "fixed_ints.h"
+
+enum t_combat_object_type : i32
 {
 	k_combat_object_none,
 	k_combat_object_compound,

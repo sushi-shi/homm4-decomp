@@ -7,6 +7,7 @@
 #include <list>
 #include <string>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
@@ -83,7 +84,7 @@ private:
 	t_text_window*                       m_target_text;
 	bool                                 m_is_dragged;
 	t_screen_point                       m_drag_point; // where the mouse was, on the screen
-	u32                                  m_target;     // the player who gets the messages, or 0 for all
+	u32                        m_target;               // the player who gets the messages, or 0 for all
 };
 
 #endif

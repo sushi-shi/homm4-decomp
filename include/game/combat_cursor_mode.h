@@ -5,7 +5,9 @@
 #ifndef COMBAT_CURSOR_MODE_H
 #define COMBAT_CURSOR_MODE_H
 
-enum t_combat_cursor_mode : int
+#include "fixed_ints.h"
+
+enum t_combat_cursor_mode : i32
 {
 	k_combat_cursor_mode_none = -1,
 	k_combat_cursor_mode_ranged,

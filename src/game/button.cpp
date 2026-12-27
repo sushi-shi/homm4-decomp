@@ -52,7 +52,7 @@ t_button::t_button(t_cached_ptr<t_button_bitmaps> const& bitmaps, t_screen_point
 	{
 		t_cached_ptr<t_font> font = get_font(rect.height());
 		add_text(text, font, t_pixel_24(0, 0, 0), t_pixel_24(0, 0, 0), t_pixel_24(100, 100, 100), true,
-		         t_pixel_24(200, 200, 200));
+           t_pixel_24(200, 200, 200));
 	}
 	set_image();
 }
@@ -342,7 +342,7 @@ void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_p
 			font = get_font(rect.height());
 		}
 		m_highlighted_text = new t_text_window(font, m_highlighted_image->to_client(rect), m_highlighted_image, text.c_str(),
-		                                       highlighted_color);
+                                         highlighted_color);
 		m_highlighted_text->set_drop_shadow(has_drop_shadow, drop_shadow_color);
 		m_highlighted_text->set_center_vertical();
 		m_highlighted_text->set_center_horizontal();
@@ -355,7 +355,7 @@ void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_p
 			font = get_font(rect.height());
 		}
 		m_highlighted_pressed_text = new t_text_window(font, m_highlighted_pressed_image->to_client(rect), m_highlighted_pressed_image,
-		                                               text.c_str(), highlighted_color);
+                                                 text.c_str(), highlighted_color);
 		m_highlighted_pressed_text->set_drop_shadow(has_drop_shadow, drop_shadow_color);
 		m_highlighted_pressed_text->set_center_vertical();
 		m_highlighted_pressed_text->set_center_horizontal();

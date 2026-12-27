@@ -3,6 +3,7 @@
 #ifndef ADV_MAGES_CHEST_H
 #define ADV_MAGES_CHEST_H
 
+#include "fixed_ints.h"
 #include "artifact_type.h"
 #include "owned_adv_object.h"
 
@@ -12,10 +13,10 @@ public:
 	t_adv_mages_chest(std::string const& model_name);
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                               t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
+                                t_adventure_frame* frame);
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const;
 	virtual void  initialize(t_adventure_map& map);
-	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual void  right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual bool  write(std::streambuf& stream) const;
 
@@ -31,10 +32,10 @@ public:
 	{
 	}
 
-	virtual int  get_version() const;
+	virtual i32  get_version() const;
 	virtual void initialize(t_adventure_map& map);
 	// The first version of the saved games has nothing.
-	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 };
 
 class t_adv_skeleton : public t_adv_mages_chest

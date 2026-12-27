@@ -127,7 +127,7 @@ t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell)
 	backpack_index = -1;
 }
 
-t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, int new_spell_points, int new_max_spell_points,
+t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, i32 new_spell_points, i32 new_max_spell_points,
                                                  t_artifact_slot new_slot)
 {
 	spell = new_spell;
@@ -139,8 +139,8 @@ t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, int new_spel
 	backpack_index = -1;
 }
 
-t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, int new_spell_points, int new_max_spell_points,
-                                                 int new_backpack_index)
+t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, i32 new_spell_points, i32 new_max_spell_points,
+                                                 i32 new_backpack_index)
 {
 	spell = new_spell;
 	is_artifact = true;
@@ -199,10 +199,10 @@ t_spellbook_window::t_spellbook_window(t_abstract_creature const* creature, t_wi
 
 	layer = m_bitmaps->find("spell_details");
 	m_detail_windows[0] = new t_spellbook_detail_window(layer->get_rect().top_left() - origin, m_creature, window, this,
-	                                                    m_grail_data, m_detail_backgrounds[0], m_detail_names[0]);
+                                                     m_grail_data, m_detail_backgrounds[0], m_detail_names[0]);
 	layer = m_bitmaps->find("spell_details2");
 	m_detail_windows[1] = new t_spellbook_detail_window(layer->get_rect().top_left() - origin, m_creature, window, this,
-	                                                    m_grail_data, m_detail_backgrounds[1], m_detail_names[1]);
+                                                     m_grail_data, m_detail_backgrounds[1], m_detail_names[1]);
 
 	layer = m_bitmaps->find("top");
 	window = new t_bitmap_layer_window(layer, position, this);
@@ -265,9 +265,9 @@ void t_spellbook_window::adventure_spells_click(t_button* button)
 void t_spellbook_window::all_spells_click(t_button* button)
 {
 	// Ours, not proven.
-	int first;
-	int last;
-	int count;
+	i32 first;
+	i32 last;
+	i32 count;
 
 	if (button != 0 && !button->is_pressed())
 		return;
@@ -329,8 +329,8 @@ void t_spellbook_window::cast_spell_click(t_button* button, t_spellbook_window_d
 // and a pressed one takes no click: the way back to its page is over another tab.
 void t_spellbook_window::cycle_spell_tabs(bool backward)
 {
-	int tab;
-	int i;
+	i32 tab;
+	i32 i;
 
 	if (backward)
 	{
@@ -376,7 +376,7 @@ void t_spellbook_window::cycle_spell_tabs(bool backward)
 	// The button of the new tab is pressed. That releases the others and shows the page, as a
 	// click does. The tabs stand in the group in the order of their numbers, without those that
 	// the book does not have.
-	int index = 0;
+	i32 index = 0;
 
 	for (i = 0; i < m_tab; i++)
 	{
@@ -486,7 +486,7 @@ static bool has_spell_items(t_abstract_creature const* creature)
 			return true;
 	}
 
-	int i = creature->get_backpack_count();
+	i32 i = creature->get_backpack_count();
 
 	while (i--)
 	{
@@ -532,7 +532,7 @@ void t_spellbook_window::create_buttons(t_screen_point origin)
 	};
 	std::string         layer_name;
 	t_toggle_button*    tab;
-	int                 i;
+	i32                 i;
 
 	memset(m_has_tab, 0, sizeof(m_has_tab));
 	for (i = 0; i < ELEMENTS_OF(tab_info); i++)
@@ -619,8 +619,8 @@ void t_spellbook_window::create_labels(t_screen_point origin)
 	rect = m_bitmaps->find("points")->get_rect() - layer->get_rect().top_left();
 
 	t_text_window* points = new t_text_window(get_font(rect.height() / 2), rect, frame,
-	                                          format_string("%i", m_creature->get_spell_points()),
-	                                          t_pixel_24(255, 255, 255));
+                                           format_string("%i", m_creature->get_spell_points()),
+                                           t_pixel_24(255, 255, 255));
 
 	points->set_center_horizontal();
 	points->set_center_vertical();
@@ -642,11 +642,11 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	std::string    row_name;
 	t_screen_rect  icon_bounds;
 	t_screen_rect  image_rect; // Unused
-	int            i;
+	i32            i;
 	// Ours, not proven.
-	int            size;
-	int            row;
-	int            col;
+	i32            size;
+	i32            row;
+	i32            col;
 
 	t_help_block const&   help = get_help_block("spellbook");
 	t_bitmap_layer const* name_background = m_bitmaps->find("name_background");
@@ -685,10 +685,10 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 
 			position = rows[row] + columns[col];
 			m_name_backgrounds[i] = new t_bitmap_layer_window(name_background, position + name_background_bounds.top_left(),
-			                                                  m_page, false);
+                                                     m_page, false);
 			m_name_backgrounds[i]->set_visible(false);
 			m_cost_backgrounds[i] = new t_bitmap_layer_window(cost_background, position + cost_background_rect.top_left(),
-			                                                  m_page, false);
+                                                     m_page, false);
 			m_cost_backgrounds[i]->set_visible(false);
 			m_charge_windows[i] = new t_bitmap_layer_window(charge_background, position + cost_rect.top_left(), m_page, false);
 			m_charge_windows[i]->set_visible(false);
@@ -700,12 +700,12 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 			entry.artifact_icon = new t_artifact_icon(artifact_offset + icon_bounds.top_left(), entry.button);
 			entry.button->set_released_image(entry.spell_icon);
 			entry.name = new t_text_window(get_font(name_rect.height() / 4), name_rect, entry.window, "",
-			                               t_pixel_24(0, 0, 0));
+                                  t_pixel_24(0, 0, 0));
 			entry.name->set_center_horizontal();
 			entry.name->set_center_vertical();
 			entry.name->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 			entry.cost = new t_text_window(get_font(cost_rect.height() / 2), cost_rect + t_screen_point(0, 2), entry.window,
-			                               "", t_pixel_24(0, 0, 0));
+                                  "", t_pixel_24(0, 0, 0));
 			entry.cost->set_center_horizontal();
 			entry.cost->set_center_vertical();
 			entry.cost->set_drop_shadow(true, t_pixel_24(200, 200, 200));
@@ -730,7 +730,7 @@ void t_spellbook_window::index_click(t_button* button)
 	scroll_spells(m_first_spell);
 }
 
-void t_spellbook_window::add_artifact(t_artifact const& artifact, t_artifact_slot slot, int backpack_index,
+void t_spellbook_window::add_artifact(t_artifact const& artifact, t_artifact_slot slot, i32 backpack_index,
                                       t_spell_tester const& tester)
 {
 	if (!artifact.has_effect(k_artifact_effect_spell_charges))
@@ -739,7 +739,7 @@ void t_spellbook_window::add_artifact(t_artifact const& artifact, t_artifact_slo
 	bool                          is_potion = artifact.is_potion();
 	t_artifact_effect_list const& effects = artifact.get_effects();
 
-	for (int i = effects.size() - 1; i >= 0; i--)
+	for (i32 i = effects.size() - 1; i >= 0; i--)
 	{
 		t_artifact_effect const* effect = effects[i];
 
@@ -752,12 +752,12 @@ void t_spellbook_window::add_artifact(t_artifact const& artifact, t_artifact_slo
 			continue;
 
 		t_spell spell = charges->get_spell();
-		int     spell_points = charges->get_spell_points();
-		int     max_spell_points = charges->get_max_spell_points();
+		i32     spell_points = charges->get_spell_points();
+		i32     max_spell_points = charges->get_max_spell_points();
 
 		if (!tester(spell))
 			continue;
-		for (int j = 0; j < m_spells.size(); j++)
+		for (i32 j = 0; j < m_spells.size(); j++)
 		{
 			if (m_spells[j].spell == spell && m_spells[j].is_artifact)
 			{
@@ -799,7 +799,7 @@ void t_spellbook_window::add_artifacts(t_spell_tester const& tester)
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		add_artifact(m_creature->get_artifact(slot), slot, -1, tester);
 
-	int i = m_creature->get_backpack_count();
+	i32 i = m_creature->get_backpack_count();
 
 	while (i--)
 		if (m_creature->get_backpack_slot(i).is_potion())
@@ -878,7 +878,7 @@ static t_external_string const k_text_potions("potions.spellbook");
 // Unused.
 static t_external_string const k_text_charge("charge.spellbook");
 
-static int get_spell_cost(t_spellbook_window_data const& data, t_abstract_creature const& creature)
+static i32 get_spell_cost(t_spellbook_window_data const& data, t_abstract_creature const& creature)
 {
 	if (!data.is_artifact)
 		return creature.get_spell_cost(data.spell);
@@ -887,14 +887,14 @@ static int get_spell_cost(t_spellbook_window_data const& data, t_abstract_creatu
 	return get_spell_cost(data.spell);
 }
 
-static int get_spell_points(t_spellbook_window_data const& data, t_abstract_creature const& creature)
+static i32 get_spell_points(t_spellbook_window_data const& data, t_abstract_creature const& creature)
 {
 	if (!data.is_artifact)
 		return creature.get_spell_points();
 	return data.spell_points;
 }
 
-static std::string get_cost_string(t_spellbook_window_data const& data, int cost)
+static std::string get_cost_string(t_spellbook_window_data const& data, i32 cost)
 {
 	if (!data.is_artifact)
 		return k_text_cost.get() + format_string(" %i", cost);
@@ -909,12 +909,12 @@ static std::string get_cost_string(t_spellbook_window_data const& data, int cost
 // its full width again. So a wand with half of its points shows a half, then a quarter, then an
 // eighth, each time that a page is shown. Another wand that comes to the same place starts with
 // what is left of the bar.
-void t_spellbook_window::scroll_spells(int index)
+void t_spellbook_window::scroll_spells(i32 index)
 {
 	std::string   name_format;
 	std::string   help_format;
 	t_screen_rect rect;
-	int           i;
+	i32           i;
 
 	m_type_icon->set_visible(true);
 	name_format = get_element_name("spellbook", "cast_spell");
@@ -1001,8 +1001,8 @@ void t_spellbook_window::scroll_spells(int index)
 		text += replace_keywords(get_spellbook_text(spell), m_creature, spell, m_grail_data, artifact);
 		entry.name->set_text(text);
 
-		int cost = get_spell_cost(data, *m_creature);
-		int spell_points = get_spell_points(data, *m_creature);
+		i32 cost = get_spell_cost(data, *m_creature);
+		i32 spell_points = get_spell_points(data, *m_creature);
 
 		cost_text = get_cost_string(data, cost);
 		entry.cost->set_text(cost_text);
@@ -1036,7 +1036,7 @@ void t_spellbook_window::scroll_spells(int index)
 	m_next_button->set_visible(m_first_spell + k_spells_per_page < m_spells.size());
 }
 
-void t_spellbook_window::spell_click(t_button* button, int index)
+void t_spellbook_window::spell_click(t_button* button, i32 index)
 {
 	m_type_icon->set_visible(false);
 	m_page->set_visible(false);
@@ -1130,7 +1130,7 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 	// The spell of an artifact is another entry than the hero's own, and than that of another
 	// artifact.
 	if (data.spell == m_spell.spell && data.is_artifact == m_spell.is_artifact && data.slot == m_spell.slot
-	    && data.backpack_index == m_spell.backpack_index)
+     && data.backpack_index == m_spell.backpack_index)
 		return;
 #else
 	if (data.spell == m_spell.spell)
@@ -1165,8 +1165,8 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 	m_first_line = 0;
 	m_spell = data;
 
-	int cost = get_spell_cost(data, *m_creature);
-	int spell_points = get_spell_points(data, *m_creature);
+	i32 cost = get_spell_cost(data, *m_creature);
+	i32 spell_points = get_spell_points(data, *m_creature);
 
 	help += "\n\n";
 	help += get_cost_string(data, cost);
@@ -1186,7 +1186,7 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 
 	flavor_font->wrap_text(m_flavor_lines, flavor_text.c_str(), m_text_width);
 
-	int height = font->get_height() * m_help_lines.size() + flavor_font->get_height() * m_flavor_lines.size() + 20;
+	i32 height = font->get_height() * m_help_lines.size() + flavor_font->get_height() * m_flavor_lines.size() + 20;
 
 	if (height > m_text_height)
 	{
@@ -1219,7 +1219,7 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 	t_handler_1<t_button*> handler;
 
 	handler = add_2nd_argument(bound_handler(*m_spellbook, &t_spellbook_window::cast_spell_click),
-	                           static_cast<t_spellbook_window_data const*>(&m_spell));
+                            static_cast<t_spellbook_window_data const*>(&m_spell));
 	m_cast_button->set_click_handler(handler);
 	help = get_element_name("spellbook", "cast_spell");
 	m_cast_button->set_help_balloon_text(replace_keywords(help, "%spell_name", spell_name));
@@ -1255,7 +1255,7 @@ void t_spellbook_detail_window::set_text_windows()
 
 	t_screen_rect               rect = m_help_text->get_screen_rect();
 	t_cached_ptr<t_font> const& font = m_help_text->get_font();
-	int                         height;
+	i32                         height;
 
 	if (m_first_line >= m_help_lines.size())
 	{
@@ -1301,15 +1301,15 @@ void t_spellbook_detail_window::set_text_windows()
 		text_rect.bottom = rect.top + m_text_height;
 		m_flavor_text->move_screen_rect(text_rect, true);
 
-		int count = text_rect.height() / flavor_font->get_height();
+		i32 count = text_rect.height() / flavor_font->get_height();
 
 #if HOMM4_FIX_BUGS
 		// Once the help text and the gap below it are gone, each further click moves the flavor
 		// text by a line, and the button to go down stops at its last one. Without this a flavor
 		// text with more lines than the window never shows its end, and the clicks only count.
-		int line_count = m_flavor_lines.size();
-		int gap_clicks = (20 + font->get_height() - 1) / font->get_height();
-		int first_line = m_first_line - static_cast<int>(m_help_lines.size()) - gap_clicks;
+		i32 line_count = m_flavor_lines.size();
+		i32 gap_clicks = (20 + font->get_height() - 1) / font->get_height();
+		i32 first_line = m_first_line - static_cast<i32>(m_help_lines.size()) - gap_clicks;
 
 		if (first_line < 0)
 			first_line = 0;

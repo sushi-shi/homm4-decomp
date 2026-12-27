@@ -17,7 +17,7 @@ GUID const& get_application_guid()
 	{
 		std::string version = get_product_version();
 		char*       end;
-		i32         major = strtol(version.c_str(), &end, 10);
+		i32        major = strtol(version.c_str(), &end, 10);
 
 		end++;
 

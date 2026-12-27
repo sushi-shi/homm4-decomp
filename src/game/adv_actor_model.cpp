@@ -36,7 +36,7 @@ t_adv_actor_model& t_adv_actor_model::operator=(t_adv_actor_model const& other)
 
 t_map_point_2d t_adv_actor_model::get_size() const
 {
-	int size = get_footprint_size();
+	i32 size = get_footprint_size();
 
 	return t_map_point_2d(size, size);
 }

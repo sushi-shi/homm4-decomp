@@ -12,7 +12,7 @@
 
 namespace
 {
-	int const k_block_size = 200;
+	i32 const k_block_size = 200;
 }
 
 t_adventure_event_update_caravan::t_adventure_event_update_caravan()
@@ -24,7 +24,7 @@ t_adventure_event_update_caravan::t_adventure_event_update_caravan()
 
 t_adventure_event_update_caravan::t_adventure_event_update_caravan(t_caravan* caravan,
                                                                    t_counted_ptr<t_memory_buffer_counted> old_state,
-                                                                   unsigned short old_version)
+                                                                   u16 old_version)
 	: t_adventure_event_base(k_adventure_event_update_caravan)
 {
 	m_new_state = new t_memory_buffer_counted(k_block_size);
@@ -91,13 +91,13 @@ bool t_adventure_event_update_caravan::is_unchanged() const
 	return *m_old_state == *m_new_state;
 }
 
-bool t_adventure_event_update_caravan::read(std::streambuf& stream, int version)
+bool t_adventure_event_update_caravan::read(std::streambuf& stream, i32 version)
 {
 	if (!m_new_state->read(stream) || !m_old_state->read(stream))
 		return false;
 	m_caravan_id = get<u32>(stream);
-	m_new_version = get<unsigned short>(stream);
-	m_old_version = get<unsigned short>(stream);
+	m_new_version = get<u16>(stream);
+	m_old_version = get<u16>(stream);
 	return t_adventure_event_base::read(stream, version);
 }
 

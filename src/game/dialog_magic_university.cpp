@@ -23,7 +23,7 @@ void display_skill(t_skill const& skill, t_window* parent, std::vector<t_hero*> 
 	if (text != "")
 		dialog->set_text(text);
 	dialog->add_skill(skill, false);
-	for (int i = 0; i < heroes.size(); i++)
+	for (i32 i = 0; i < heroes.size(); i++)
 	{
 		t_window*               window = new t_window(t_screen_rect(0, 0, 0, 0), t_window::k_invisible, dialog);
 		t_creature_icon_window* icon = new t_creature_icon_window(rect, window, heroes[i], false);

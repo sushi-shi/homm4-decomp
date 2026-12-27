@@ -13,7 +13,7 @@
 namespace
 {
 	// One bit for each context of a list. Only available() uses it.
-	std::bitset<k_script_context_count> build_script_context_mask(t_script_context const* contexts, unsigned int count)
+	std::bitset<k_script_context_count> build_script_context_mask(t_script_context const* contexts, u32 count)
 	{
 		std::bitset<k_script_context_count> mask;
 

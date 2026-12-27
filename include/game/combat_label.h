@@ -5,6 +5,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "abstract_combat_object.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -20,17 +21,17 @@ public:
 	t_combat_label(t_battlefield& battlefield); // for a saved game
 	t_combat_label(t_combat_creature& creature, t_player_color color, double scale);
 
-	virtual void                 draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
-	                                            t_screen_point const& position) const;
-	virtual void                 draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
-	                                            t_screen_point const& position) const;
-	virtual void                 draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
-	                                     t_screen_point const& position) const;
-	virtual void                 draw_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const;
+	virtual void                 draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
+                                             t_screen_point const& position) const;
+	virtual void                 draw_shadow_to(u32 time, t_abstract_bitmap<u16>& bitmap,
+                                             t_screen_point const& position) const;
+	virtual void                 draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
+                                      t_screen_point const& position) const;
+	virtual void                 draw_to(u32 time, t_abstract_bitmap<u16>& bitmap, t_screen_point const& position) const;
 	virtual bool                 blocks_movement() const;
-	virtual int                  get_depth() const;
-	virtual int                  get_footprint_size() const;
-	virtual int                  get_height() const;
+	virtual i32                  get_depth() const;
+	virtual i32                  get_footprint_size() const;
+	virtual i32                  get_height() const;
 	virtual t_combat_object_type get_object_type() const;
 	virtual t_screen_rect        get_rect() const;
 	virtual t_screen_rect        get_rect(u32 time) const;
@@ -54,19 +55,19 @@ public:
 	}
 
 private:
-	void draw_status_bar(int value, int maximum, t_bitmap_layer const* bar, t_screen_rect const& source,
-	                     t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const;
+	void draw_status_bar(i32 value, i32 maximum, t_bitmap_layer const* bar, t_screen_rect const& source,
+                      t_abstract_bitmap<u16>& bitmap, t_screen_point const& position) const;
 	void set_creature(t_combat_creature const* creature, t_player_color color, double scale);
-	void set_frame(int frame);
+	void set_frame(i32 frame);
 
 	t_combat_creature const*     m_creature;
 	t_battlefield&               m_battlefield;
 	t_cached_ptr<t_bitmap_group> m_bitmaps; // in the color of the player
-	int                          m_layer;   // of the picture that is shown now
-	unsigned short               m_text_color;
-	int                          m_frame;
+	i32                          m_layer;   // of the picture that is shown now
+	u16               m_text_color;
+	i32                          m_frame;
 	t_cached_ptr<t_font>         m_font;
-	std::vector<int>             m_frames[2];      // the layers, for a creature that is not selected and for one that is
+	std::vector<i32>             m_frames[2];      // the layers, for a creature that is not selected and for one that is
 	t_cached_ptr<t_bitmap_group> m_status_bitmaps; // for a hero, who has bars instead of a number
 	t_bitmap_layer const*        m_background;
 	t_bitmap_layer const*        m_health_bar;

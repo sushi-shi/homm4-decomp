@@ -69,7 +69,7 @@ private:
 	t_adventure_map*                m_map;
 	t_creature_array*               m_creatures;
 	bool                            m_has_failed;
-	u32                             m_player_id;
+	u32                   m_player_id;
 	t_turn_duration_timer_suspender m_timer_suspender;
 	t_counted_ptr<t_basic_dialog>   m_dialog;
 };
@@ -162,16 +162,16 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 
 	layer = m_bitmaps->find("creature_rings");
 	m_creature_window = new t_creature_array_window(layer->get_rect().top_left(), m_creatures,
-	                                                t_creature_array_window::k_layout_single, 0, background, frame, true);
+                                                 t_creature_array_window::k_layout_single, 0, background, frame, true);
 	m_creature_window->set_allow_drags(false);
 
-	int                            count = minimum<int>(k_max_display, m_artifacts->size());
+	i32                            count = minimum<i32>(k_max_display, m_artifacts->size());
 	t_cached_ptr<t_button_bitmaps> frame_bitmaps = k_item_frame.get();
 	t_screen_rect                  icon_rect = frame_bitmaps->find("icon")->get_rect();
 	t_bitmap_layer const*          released = frame_bitmaps->find("released");
 	t_bitmap_layer const*          highlighted = frame_bitmaps->find("highlighted");
 
-	for (int i = 0; i < k_max_display; i++)
+	for (i32 i = 0; i < k_max_display; i++)
 	{
 		if (k_place_used[count - 1][i])
 		{
@@ -241,11 +241,11 @@ void t_dialog_booty::update_booty_display()
 		close();
 		return;
 	}
-	m_first = minimum(m_first, maximum<int>(m_artifacts->size() - k_max_display, 0));
+	m_first = minimum(m_first, maximum<i32>(m_artifacts->size() - k_max_display, 0));
 
-	int index = m_first;
+	i32 index = m_first;
 
-	for (int i = 0; i < k_max_display; i++)
+	for (i32 i = 0; i < k_max_display; i++)
 	{
 		if (m_displays[i].m_source)
 		{
@@ -284,7 +284,7 @@ void t_dialog_booty::accept_artifact_drag(t_drag_artifact* drag, t_drag_artifact
 
 void t_dialog_booty::begin_artifact_drag(t_drag_artifact_source* source)
 {
-	int i = 0;
+	i32 i = 0;
 
 	while (i < k_max_display && source != m_displays[i].m_source)
 		i++;
@@ -331,7 +331,7 @@ bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& 
 
 		if (!creatures.write(*message))
 			return false;
-		put<unsigned short>(*message, artifacts.size());
+		put<u16>(*message, artifacts.size());
 		for (t_artifact_list::iterator artifact = artifacts.begin(); artifact != artifacts.end(); artifact++)
 		{
 			if (!artifact->write(*message))
@@ -363,7 +363,7 @@ void receive_booty(t_adventure_frame* frame, t_adventure_map* map, t_network_mes
 			return;
 
 		t_artifact_list artifacts;
-		unsigned short  count = get<unsigned short>(*message);
+		u16  count = get<u16>(*message);
 
 		while (count != 0)
 		{

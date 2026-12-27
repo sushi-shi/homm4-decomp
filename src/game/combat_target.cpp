@@ -49,7 +49,7 @@ t_abstract_combat_object* t_combat_target::get_object() const
 
 bool t_combat_target::read(std::streambuf& stream, t_battlefield& battlefield)
 {
-	m_type = static_cast<t_combat_target_type>(get<unsigned char>(stream));
+	m_type = static_cast<t_combat_target_type>(get<u8>(stream));
 	if (m_type < 0 || m_type >= k_combat_target_type_count)
 		return false;
 	switch (m_type)
@@ -73,7 +73,7 @@ bool t_combat_target::read(std::streambuf& stream, t_battlefield& battlefield)
 
 bool t_combat_target::write(std::streambuf& stream) const
 {
-	put<unsigned char>(stream, m_type);
+	put<u8>(stream, m_type);
 	switch (m_type)
 	{
 	case k_combat_target_position:

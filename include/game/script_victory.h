@@ -9,28 +9,28 @@ class t_script_win_game : public t_script_player_action
 {
 protected:
 	virtual void do_action(t_adventure_map* map, t_player* player,
-	                       t_counted_ptr<t_script_action_execution_context>& execution) const;
+                        t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
 
 class t_script_lose_game : public t_script_player_action
 {
 protected:
 	virtual void do_action(t_adventure_map* map, t_player* player,
-	                       t_counted_ptr<t_script_action_execution_context>& execution) const;
+                        t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
 
 class t_script_action_disable_std_victory_condition : public t_script_player_action
 {
 protected:
 	virtual void do_action(t_adventure_map* map, t_player* player,
-	                       t_counted_ptr<t_script_action_execution_context>& execution) const;
+                        t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
 
 class t_script_action_enable_std_victory_condition : public t_script_player_action
 {
 protected:
 	virtual void do_action(t_adventure_map* map, t_player* player,
-	                       t_counted_ptr<t_script_action_execution_context>& execution) const;
+                        t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
 
 template <>

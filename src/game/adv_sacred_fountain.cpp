@@ -10,7 +10,7 @@
 
 namespace
 {
-	int const k_bonus = 3;
+	i32 const k_bonus = 3;
 
 	t_object_registration<t_adv_sacred_fountain> const k_registration(k_adv_object_sacred_grove);
 }

@@ -2,8 +2,10 @@
 #ifndef SKILL_TYPE_H
 #define SKILL_TYPE_H
 
+#include "fixed_ints.h"
+
 // The first nine are the primary skills; each of the others belongs to one of them, three to each.
-enum t_skill_type : int
+enum t_skill_type : i32
 {
 	k_skill_none = -1,
 	k_skill_tactics,
@@ -47,7 +49,7 @@ enum t_skill_type : int
 	k_skill_type_count
 };
 
-enum t_skill_mastery : int
+enum t_skill_mastery : i32
 {
 	k_mastery_none = -1,
 	k_mastery_basic,

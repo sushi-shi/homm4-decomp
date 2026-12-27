@@ -28,8 +28,8 @@
 #include "sound_configurations.h"
 #include "town.h"
 
-int const k_step_distance = 32;          // from a square to the next one
-int const k_diagonal_step_distance = 48; // the same if the direction has an odd number
+i32 const k_step_distance = 32;          // from a square to the next one
+i32 const k_diagonal_step_distance = 48; // the same if the direction has an odd number
 
 t_army_mover::t_army_mover(t_adventure_map_window* window, t_army* army, bool only_today,
                            t_adventure_path_finder const* path_finder)
@@ -43,11 +43,11 @@ t_army_mover::t_army_mover()
 {
 }
 
-static int compute_overall_distance(t_adventure_path const& path, int start)
+static i32 compute_overall_distance(t_adventure_path const& path, i32 start)
 {
-	int distance = 0;
+	i32 distance = 0;
 
-	for (int i = start; i < path.size(); i++)
+	for (i32 i = start; i < path.size(); i++)
 	{
 		if (path[i].direction & 1)
 			distance += k_diagonal_step_distance;
@@ -76,7 +76,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 	if (find_path)
 	{
 		t_adventure_path  path = army->get_path();
-		int               movement = army->get_movement();
+		i32               movement = army->get_movement();
 		bool              is_boat = army->is_boat();
 		bool              enemy_has_seen_army = false;
 		t_creature_array* enemy = 0;
@@ -86,7 +86,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 		bool              builds_ship = false;
 		bool              stops_here = false;
 
-		for (int i = path.size() - 1; i >= 0; i--)
+		for (i32 i = path.size() - 1; i >= 0; i--)
 		{
 			t_adventure_path_point& point = path[i];
 
@@ -94,13 +94,13 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 			// it stops in front of this cell. If one level of stealth is missing for that, or if
 			// the enemy is neutral, the army stops on this cell.
 			if (path_finder != 0 && point.enemy_near && point.enemy_distance > 0
-			    && (!point.visible_enemy_near || point.enemy_direction != point.visible_enemy_direction
-			        || point.enemy_distance != point.visible_enemy_distance))
+       && (!point.visible_enemy_near || point.enemy_direction != point.visible_enemy_direction
+           || point.enemy_distance != point.visible_enemy_distance))
 			{
 				enemy = find_enemy(map, *path_finder, point, *m_army, 0);
 				if (enemy != 0)
 				{
-					int difference = enemy->get_stealth_level() - m_army->get_anti_stealth_level();
+					i32 difference = enemy->get_stealth_level() - m_army->get_anti_stealth_level();
 
 					if (difference <= 0)
 						break;
@@ -150,15 +150,15 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 
 				if (map.has_empty_boat(*m_army->get_owner()))
 				{
-					int best_points = 0;
+					i32 best_points = 0;
 
-					for (int j = 0; j < t_creature_array::k_size; j++)
+					for (i32 j = 0; j < t_creature_array::k_size; j++)
 					{
 						t_hero* hero = (*m_army)[j].get_hero();
 
 						if (hero != 0 && hero->can_cast(k_spell_summon_boat))
 						{
-							int points = hero->get_spell_points();
+							i32 points = hero->get_spell_points();
 
 							if (caster == 0 || points > best_points)
 							{
@@ -272,27 +272,27 @@ void t_army_mover::start_new_square()
 // and the postwalk. Each has a length in the model; the steps are stretched so that the way ends
 // with the last picture. Then the next steps are counted, to the next square or to the end of the
 // animation. Until then the distances are kept as multiples of m_scale, so that no step rounds.
-void t_army_mover::prepare_move(int frame)
+void t_army_mover::prepare_move(i32 frame)
 {
 	t_adventure_map&                    map = *m_army->get_map();
 	t_screen_point                      start;
 	t_screen_point                      end;
-	int                                 distance = m_distance + m_square_distance;
+	i32                                 distance = m_distance + m_square_distance;
 	t_adv_actor_model const&            model = m_army->get_model();
 	t_adv_actor_model_definition const& definition = model.get_definition();
-	int                                 prewalk_length = 0;
-	int                                 walk_length = definition.get_walk_length();
-	int                                 postwalk_length = definition.get_postwalk_length();
+	i32                                 prewalk_length = 0;
+	i32                                 walk_length = definition.get_walk_length();
+	i32                                 postwalk_length = definition.get_postwalk_length();
 	t_adv_actor_action_id               action = m_army->get_action();
-	int                                 frame_count = m_army->get_frame_count();
+	i32                                 frame_count = m_army->get_frame_count();
 
 	if (action == k_adv_actor_action_prewalk && frame < frame_count)
 		prewalk_length = definition.get_prewalk_length() * (frame_count - frame) / frame_count;
 
-	int walk_count;
-	int walk_distance;
-	int total;
-	int length = 0;
+	i32 walk_count;
+	i32 walk_distance;
+	i32 total;
+	i32 length = 0;
 
 	if (action == k_adv_actor_action_postwalk)
 	{
@@ -384,9 +384,9 @@ void t_army_mover::prepare_move(int frame)
 		set_delay(frame_delay * 100 / get_army_animation_speed());
 }
 
-void t_army_mover::expend_movement(int amount)
+void t_army_mover::expend_movement(i32 amount)
 {
-	int change = amount - m_movement_used;
+	i32 change = amount - m_movement_used;
 
 	m_movement_used = amount;
 	m_army->change_movement(-change);
@@ -469,7 +469,7 @@ void t_army_mover::do_hidden_move()
 
 	t_adventure_map& map = *m_army->get_map();
 	t_player&        player = map.get_local_player();
-	int              team = player.get_team();
+	i32              team = player.get_team();
 
 #line 565
 	PROFILE_BLOCK("do_hidden_movement");
@@ -511,11 +511,11 @@ void t_army_mover::do_hidden_move()
 // Takes all the steps that are due: several at once if the last picture took too long.
 void t_army_mover::do_movement()
 {
-	int                              frame = m_army->get_frame();
-	int                              frame_count = m_army->get_frame_count();
+	i32                              frame = m_army->get_frame();
+	i32                              frame_count = m_army->get_frame_count();
 	t_adv_actor_action_id            action = m_army->get_action();
-	u32                              time = get_time();
-	u32                              next_time = get_next_time() - get_delay();
+	u32                    time = get_time();
+	u32                    next_time = get_next_time() - get_delay();
 	t_counted_ptr<t_army_mover>      self = this;
 	t_counted_ptr<t_adventure_frame> adventure_frame = m_window->get_frame();
 	bool                             new_square = false;
@@ -645,7 +645,7 @@ void t_army_mover::mark_eluded_army(t_army const& army)
 
 	if (m_army->get_owner() != 0 && !m_army->get_owner()->is_computer())
 		divisor = get_monster_difficulty(m_army->get_map()->get_player_difficulty()) * 4.0;
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = (*m_army)[i].get_hero();
 
@@ -654,11 +654,11 @@ void t_army_mover::mark_eluded_army(t_army const& army)
 		if (!hero->mark_eluded(army))
 			continue;
 
-		int experience = army.get_experience_value() / divisor + 0.5;
+		i32 experience = army.get_experience_value() / divisor + 0.5;
 
 		hero->add_experience(experience);
 
-		int index;
+		i32 index;
 
 		for (index = 0; index < m_stealth_experience.size(); index++)
 			if (hero == m_stealth_experience[index].hero)
@@ -708,9 +708,9 @@ void t_army_mover::mark_eluded_armies()
 			if (!tile.is_trigger(point.on_bridge))
 				continue;
 
-			int const* end = tile.triggers_end(point.on_bridge);
+			i32 const* end = tile.triggers_end(point.on_bridge);
 
-			for (int const* i = tile.triggers_begin(point.on_bridge); i != end; ++i)
+			for (i32 const* i = tile.triggers_begin(point.on_bridge); i != end; ++i)
 			{
 				t_adventure_object& object = map.get_adv_object(*i);
 				t_army*             army = dynamic_cast<t_army*>(&object);
@@ -740,7 +740,7 @@ void t_army_mover::report_stealth()
 		t_hero_keyword_replacer       replacer;
 
 		dialog = new t_basic_dialog(0);
-		for (int i = 0; i < m_stealth_experience.size(); i++)
+		for (i32 i = 0; i < m_stealth_experience.size(); i++)
 		{
 			dialog->add_experience(m_stealth_experience[i].experience, m_stealth_experience[i].hero);
 			replacer.add_hero(m_stealth_experience[i].hero);
@@ -878,7 +878,7 @@ t_enemy_army_mover::~t_enemy_army_mover()
 {
 }
 
-void t_enemy_army_mover::expend_movement(int amount)
+void t_enemy_army_mover::expend_movement(i32 amount)
 {
 }
 
@@ -897,7 +897,7 @@ void t_enemy_army_mover::on_end()
 		return;
 
 	t_direction direction = m_army->get_direction();
-	int         southwest_turn = (direction - k_direction_southwest) & (k_direction_count - 1);
+	i32         southwest_turn = (direction - k_direction_southwest) & (k_direction_count - 1);
 
 #if HOMM4_FIX_BUGS
 	if (southwest_turn > k_direction_count / 2)
@@ -907,7 +907,7 @@ void t_enemy_army_mover::on_end()
 		southwest_turn = k_direction_count / 2 - southwest_turn;
 #endif
 
-	int southeast_turn = (direction - k_direction_southeast) & (k_direction_count - 1);
+	i32 southeast_turn = (direction - k_direction_southeast) & (k_direction_count - 1);
 
 #if HOMM4_FIX_BUGS
 	if (southeast_turn > k_direction_count / 2)
@@ -939,7 +939,7 @@ void t_enemy_army_attack::activate_trigger()
 		return;
 	m_in_event = true;
 
-	int         angle = get_angle(m_target->get_position(), m_army->get_position());
+	i32         angle = get_angle(m_target->get_position(), m_army->get_position());
 	t_direction direction = get_direction(angle);
 
 	m_army->touch_armies(m_target, m_army->get_position(), direction, m_window->get_frame(), m_start);

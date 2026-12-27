@@ -5,11 +5,12 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 
 class t_combat_creature;
 
-enum t_combat_action_message_priority : int
+enum t_combat_action_message_priority : i32
 {
 	k_combat_action_message_priority_0 = 0, // of a creature that defends or waits
 	k_combat_action_message_priority_1 = 1, // of an attack

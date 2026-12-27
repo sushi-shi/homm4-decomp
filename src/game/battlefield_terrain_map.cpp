@@ -13,10 +13,10 @@
 #include "streambuf_operators.h"
 #include "transition_calculator.h"
 
-static int const k_tile_height = 32;
-static int const k_file_version = 0;
-static int const k_tile_version = 4; // of t_abstract_tile
-static int const k_river_height = 30;
+static i32 const k_tile_height = 32;
+static i32 const k_file_version = 0;
+static i32 const k_tile_version = 4; // of t_abstract_tile
+static i32 const k_river_height = 30;
 
 namespace
 {
@@ -36,15 +36,15 @@ public:
 
 	t_impl();
 
-	int get_row_end(int row) const
+	i32 get_row_end(i32 row) const
 	{
 		return m_tiles.get_row_end(row);
 	}
-	int get_row_start(int row) const
+	i32 get_row_start(i32 row) const
 	{
 		return m_tiles.get_row_start(row);
 	}
-	int get_size() const
+	i32 get_size() const
 	{
 		return m_tiles.get_size();
 	}
@@ -65,8 +65,8 @@ public:
 		return m_tiles.is_valid(t_level_map_point_2d(point, 0));
 	}
 
-	virtual void get_size(int& row_count, int& level_count) const;
-	virtual void get_row_bounds(int row, int& start_column, int& stop_column) const;
+	virtual void get_size(i32& row_count, i32& level_count) const;
+	virtual void get_row_bounds(i32 row, i32& start_column, i32& stop_column) const;
 
 	t_tile_map                   m_tiles;
 	t_vertex_map                 m_vertices;
@@ -79,13 +79,13 @@ t_battlefield_terrain_map::t_impl::t_impl()
 	m_metatile_map = new t_metatile_map(*this, rand());
 }
 
-void t_battlefield_terrain_map::t_impl::get_size(int& row_count, int& level_count) const
+void t_battlefield_terrain_map::t_impl::get_size(i32& row_count, i32& level_count) const
 {
 	row_count = m_tiles.get_size();
 	level_count = 1;
 }
 
-void t_battlefield_terrain_map::t_impl::get_row_bounds(int row, int& start_column, int& stop_column) const
+void t_battlefield_terrain_map::t_impl::get_row_bounds(i32 row, i32& start_column, i32& stop_column) const
 {
 	assert(row >= 0 && row < m_tiles.get_size());
 	start_column = m_tiles.get_row_start(row);
@@ -116,13 +116,13 @@ void t_battlefield_terrain_map::establish_transitions()
 {
 	t_impl&                 impl = *m_impl;
 	t_transition_calculator calculator;
-	int                     size = impl.m_tiles.get_size();
+	i32                     size = impl.m_tiles.get_size();
 	t_level_map_point_2d    point;
 
 	for (point.row = 0; point.row < size; point.row++)
 	{
-		int start = impl.m_tiles.get_row_start(point.row);
-		int stop = impl.m_tiles.get_row_end(point.row);
+		i32 start = impl.m_tiles.get_row_start(point.row);
+		i32 stop = impl.m_tiles.get_row_end(point.row);
 
 		for (point.column = start; point.column < stop; point.column++)
 			calculator.set_transitions(impl, point);
@@ -139,12 +139,12 @@ t_screen_point t_battlefield_terrain_map::get_screen_point(t_map_point_2d const&
 	return m_impl->m_tiles.get_screen_point(point);
 }
 
-int t_battlefield_terrain_map::get_size() const
+i32 t_battlefield_terrain_map::get_size() const
 {
 	return m_impl->m_tiles.get_size();
 }
 
-int t_battlefield_terrain_map::get_vertex_size() const
+i32 t_battlefield_terrain_map::get_vertex_size() const
 {
 	return m_impl->m_vertices.get_size();
 }
@@ -159,12 +159,12 @@ t_battlefield_terrain_tile const& t_battlefield_terrain_map::get_tile(t_map_poin
 	return m_impl->m_tiles.get(t_level_map_point_2d(point, 0));
 }
 
-int t_battlefield_terrain_map::get_tile_row_end(int row) const
+i32 t_battlefield_terrain_map::get_tile_row_end(i32 row) const
 {
 	return m_impl->m_tiles.get_row_end(row);
 }
 
-int t_battlefield_terrain_map::get_tile_row_start(int row) const
+i32 t_battlefield_terrain_map::get_tile_row_start(i32 row) const
 {
 	return m_impl->m_tiles.get_row_start(row);
 }
@@ -221,12 +221,12 @@ t_quad<t_battlefield_terrain_tile_vertex const&> t_battlefield_terrain_map::get_
 	return t_quad<t_battlefield_terrain_tile_vertex const&>(left, top, right, bottom);
 }
 
-int t_battlefield_terrain_map::get_tile_vertex_row_end(int row) const
+i32 t_battlefield_terrain_map::get_tile_vertex_row_end(i32 row) const
 {
 	return m_impl->m_vertices.get_row_end(row);
 }
 
-int t_battlefield_terrain_map::get_tile_vertex_row_start(int row) const
+i32 t_battlefield_terrain_map::get_tile_vertex_row_start(i32 row) const
 {
 	return m_impl->m_vertices.get_row_start(row);
 }
@@ -243,25 +243,25 @@ void t_battlefield_terrain_map::recalculate_vertex_lighting()
 
 	for (point.row = 0; point.row < impl.m_vertices.get_size(); point.row++)
 	{
-		int start = impl.m_vertices.get_row_start(point.row);
-		int stop = impl.m_vertices.get_row_end(point.row);
+		i32 start = impl.m_vertices.get_row_start(point.row);
+		i32 stop = impl.m_vertices.get_row_end(point.row);
 
 		for (point.column = start; point.column < stop; point.column++)
 		{
 			t_battlefield_terrain_tile_vertex& vertex = impl.m_vertices.get(t_level_map_point_2d(point, 0));
-			int                                light;
+			i32                                light;
 
 			if (point.column > start)
 			{
 				t_level_map_point_2d left_point(point.row, point.column - 1, 0);
-				int                  left_height = impl.m_vertices.get(left_point).get_height();
+				i32                  left_height = impl.m_vertices.get(left_point).get_height();
 
 				if (point.column < stop - 1)
 				{
-					int                  left_light = compute_edge_light(left_height, vertex.get_height());
+					i32                  left_light = compute_edge_light(left_height, vertex.get_height());
 					t_level_map_point_2d right_point(point.row, point.column + 1, 0);
-					int                  right_height = impl.m_vertices.get(right_point).get_height();
-					int                  right_light = compute_edge_light(vertex.get_height(), right_height);
+					i32                  right_height = impl.m_vertices.get(right_point).get_height();
+					i32                  right_light = compute_edge_light(vertex.get_height(), right_height);
 
 					light = (left_light + right_light) / 2;
 				}
@@ -273,7 +273,7 @@ void t_battlefield_terrain_map::recalculate_vertex_lighting()
 				assert(point.column < stop - 1);
 
 				t_level_map_point_2d right_point(point.row, point.column + 1, 0);
-				int                  right_height = impl.m_vertices.get(right_point).get_height();
+				i32                  right_height = impl.m_vertices.get(right_point).get_height();
 
 				light = compute_edge_light(vertex.get_height(), right_height);
 			}
@@ -289,7 +289,7 @@ t_battlefield_terrain_map& t_battlefield_terrain_map::operator=(t_battlefield_te
 	return *this;
 }
 
-void t_battlefield_terrain_map::reset_height(t_map_point_2d const& point, int height)
+void t_battlefield_terrain_map::reset_height(t_map_point_2d const& point, i32 height)
 {
 	t_map_point_2d_list                points;
 	t_map_point_2d                     neighbor;
@@ -304,7 +304,7 @@ void t_battlefield_terrain_map::reset_height(t_map_point_2d const& point, int he
 	{
 		current = points.front();
 
-		int         current_height = get_tile_vertex(current).get_height();
+		i32         current_height = get_tile_vertex(current).get_height();
 		t_direction direction;
 
 		points.pop_front();
@@ -315,9 +315,9 @@ void t_battlefield_terrain_map::reset_height(t_map_point_2d const& point, int he
 				continue;
 
 			t_battlefield_terrain_tile_vertex& other = get_tile_vertex(neighbor);
-			int                                other_height = other.get_height();
-			int                                difference = other_height - current_height;
-			int                                maximum;
+			i32                                other_height = other.get_height();
+			i32                                difference = other_height - current_height;
+			i32                                maximum;
 
 			// The cells east, south, west and north of a cell on the screen touch it only at a
 			// corner: they are farther away.
@@ -344,11 +344,11 @@ void t_battlefield_terrain_map::set_river_height()
 	t_map_point_2d point;
 	t_map_point_2d corner;
 	t_map_point_2d offset;
-	int            size = get_size();
+	i32            size = get_size();
 
 	for (point.row = 0; point.row < size; point.row++)
 	{
-		int stop = get_tile_row_end(point.row);
+		i32 stop = get_tile_row_end(point.row);
 
 		for (point.column = get_tile_row_start(point.row); point.column < stop; point.column++)
 		{
@@ -374,10 +374,10 @@ bool t_battlefield_terrain_map::read(std::streambuf& stream)
 	t_map_point_2d point;
 	t_map_point_2d corner; // Unused
 	t_map_point_2d offset; // Unused
-	int            size = get_size();
-	int            version = get<short>(stream);
-	int            tile_version = get<short>(stream);
-	int            count;
+	i32            size = get_size();
+	i32            version = get<i16>(stream);
+	i32            tile_version = get<i16>(stream);
+	i32            count;
 
 	if (version < 0 || version > k_file_version)
 		return false;
@@ -405,7 +405,7 @@ bool t_battlefield_terrain_map::read(std::streambuf& stream)
 
 		while (count--)
 		{
-			vertex->set_height(get<unsigned char>(stream));
+			vertex->set_height(get<u8>(stream));
 			vertex++;
 		}
 	}
@@ -418,11 +418,11 @@ bool t_battlefield_terrain_map::write(std::streambuf& stream) const
 	t_map_point_2d point;
 	t_map_point_2d corner; // Unused
 	t_map_point_2d offset; // Unused
-	int            size = get_size();
-	int            count;
+	i32            size = get_size();
+	i32            count;
 
-	put<short>(stream, k_file_version);
-	put<short>(stream, k_tile_version);
+	put<i16>(stream, k_file_version);
+	put<i16>(stream, k_tile_version);
 	for (point.row = 0; point.row < size; point.row++)
 	{
 		point.column = get_tile_row_start(point.row);
@@ -447,7 +447,7 @@ bool t_battlefield_terrain_map::write(std::streambuf& stream) const
 
 		while (count--)
 		{
-			put<unsigned char>(stream, vertex->get_height());
+			put<u8>(stream, vertex->get_height());
 			vertex++;
 		}
 	}

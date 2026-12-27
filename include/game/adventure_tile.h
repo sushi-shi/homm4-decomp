@@ -7,12 +7,13 @@
 #include <algorithm>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "abstract_adventure_map.h"
 
 class t_adventure_map;
 class t_creature_array;
 
-enum t_path_search_type : int;
+enum t_path_search_type : i32;
 
 // A corner of the tiles.
 class t_adventure_tile_vertex : public t_abstract_adventure_tile_vertex
@@ -23,17 +24,17 @@ public:
 	{
 	}
 
-	int get_bridge_height() const
+	i32 get_bridge_height() const
 	{
 		return m_bridge_height;
 	}
-	void set_bridge_height(int height)
+	void set_bridge_height(i32 height)
 	{
 		m_bridge_height = height;
 	}
 
 private:
-	unsigned short m_bridge_height; // of the ground where there is no bridge
+	u16 m_bridge_height; // of the ground where there is no bridge
 };
 
 class t_adventure_tile : public t_abstract_adventure_tile
@@ -60,11 +61,11 @@ public:
 	{
 		return m_can_build_ship;
 	}
-	int ai_get_shipyard_id() const // the number of the town or shipyard
+	i32 ai_get_shipyard_id() const // the number of the town or shipyard
 	{
 		return m_shipyard_id;
 	}
-	void ai_set_can_build_ship(bool can_build_ship, int shipyard_id)
+	void ai_set_can_build_ship(bool can_build_ship, i32 shipyard_id)
 	{
 		m_can_build_ship = can_build_ship;
 		m_shipyard_id = shipyard_id;
@@ -111,23 +112,23 @@ public:
 	{
 		return m_right_trigger_counts[on_bridge] > 0;
 	}
-	void change_bridge_count(int change)
+	void change_bridge_count(i32 change)
 	{
 		m_bridge_count += change;
 	}
-	void change_ramp_count(int change)
+	void change_ramp_count(i32 change)
 	{
 		m_ramp_count += change;
 	}
-	void change_ramp_open_count(bool is_second_edge, int change)
+	void change_ramp_open_count(bool is_second_edge, i32 change)
 	{
 		m_ramp_open_counts[is_second_edge] += change;
 	}
-	void add_trigger(int object_id, bool on_bridge)
+	void add_trigger(i32 object_id, bool on_bridge)
 	{
 		m_triggers[on_bridge].push_back(object_id);
 	}
-	void change_edge_block_count(bool is_second_edge, bool on_bridge, int change)
+	void change_edge_block_count(bool is_second_edge, bool on_bridge, i32 change)
 	{
 		m_edge_block_counts[is_second_edge][on_bridge] += change;
 	}
@@ -139,9 +140,9 @@ public:
 	{
 		m_right_trigger_counts[on_bridge]++;
 	}
-	void remove_trigger(int object_id, bool on_bridge)
+	void remove_trigger(i32 object_id, bool on_bridge)
 	{
-		std::vector<int>::iterator i = std::find(m_triggers[on_bridge].begin(), m_triggers[on_bridge].end(), object_id);
+		std::vector<i32>::iterator i = std::find(m_triggers[on_bridge].begin(), m_triggers[on_bridge].end(), object_id);
 
 		m_triggers[on_bridge].erase(i);
 	}
@@ -165,11 +166,11 @@ public:
 	{
 		m_is_dangerous[on_bridge] = is_dangerous;
 	}
-	int const* triggers_begin(bool on_bridge) const // the numbers of the objects that an army here sets off
+	i32 const* triggers_begin(bool on_bridge) const // the numbers of the objects that an army here sets off
 	{
 		return m_triggers[on_bridge].data();
 	}
-	int const* triggers_end(bool on_bridge) const
+	i32 const* triggers_end(bool on_bridge) const
 	{
 		return m_triggers[on_bridge].data() + m_triggers[on_bridge].size();
 	}
@@ -177,15 +178,15 @@ public:
 private:
 	bool             m_can_build_ship;
 	bool             m_is_dangerous[2]; // on the ground and on a bridge
-	int              m_shipyard_id;
-	unsigned char    m_block_count;
-	unsigned char    m_bridge_count;
-	unsigned char    m_edge_block_counts[2][2]; // by edge, on the ground and on a bridge
-	unsigned char    m_left_trigger_counts[2]; // objects that are set off over this edge, on the ground and on a bridge
-	unsigned char    m_ramp_count;
-	unsigned char    m_ramp_open_counts[2]; // by edge
-	unsigned char    m_right_trigger_counts[2];
-	std::vector<int> m_triggers[2]; // on the ground and on a bridge
+	i32              m_shipyard_id;
+	u8    m_block_count;
+	u8    m_bridge_count;
+	u8    m_edge_block_counts[2][2]; // by edge, on the ground and on a bridge
+	u8    m_left_trigger_counts[2]; // objects that are set off over this edge, on the ground and on a bridge
+	u8    m_ramp_count;
+	u8    m_ramp_open_counts[2]; // by edge
+	u8    m_right_trigger_counts[2];
+	std::vector<i32> m_triggers[2]; // on the ground and on a bridge
 };
 
 #endif

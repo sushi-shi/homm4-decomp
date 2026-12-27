@@ -2,7 +2,9 @@
 #ifndef TOWN_BUILDING_H
 #define TOWN_BUILDING_H
 
-enum t_town_building : int
+#include "fixed_ints.h"
+
+enum t_town_building : i32
 {
 	k_building_none = -1,
 	k_building_village_hall,

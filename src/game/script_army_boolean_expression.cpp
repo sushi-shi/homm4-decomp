@@ -14,15 +14,15 @@ std::string const& t_script_army_has_hero::get_hero_name() const
 	return m_hero_name;
 }
 
-bool t_script_army_has_alignment::read_from_map(std::streambuf& stream, int version)
+bool t_script_army_has_alignment::read_from_map(std::streambuf& stream, i32 version)
 {
 	if (!t_script_army_boolean_expression::read_from_map(stream, version))
 		return false;
-	m_alignment = static_cast<t_town_type>(get<unsigned char>(stream));
+	m_alignment = static_cast<t_town_type>(get<u8>(stream));
 	return m_alignment >= 0 && m_alignment < k_town_type_count;
 }
 
-bool t_script_army_has_alignment::read(std::streambuf& stream, int version)
+bool t_script_army_has_alignment::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_army_boolean_expression::read(stream, version))
 		return false;
@@ -75,7 +75,7 @@ bool t_script_army_has_alignment::do_evaluate(t_creature_array const* army) cons
 {
 	if (army == 0)
 		return false;
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if ((*army)[i].get_alignment() == get_alignment())
 			return true;
@@ -83,12 +83,12 @@ bool t_script_army_has_alignment::do_evaluate(t_creature_array const* army) cons
 	return false;
 }
 
-bool t_script_army_has_hero::read_from_map(std::streambuf& stream, int version)
+bool t_script_army_has_hero::read_from_map(std::streambuf& stream, i32 version)
 {
 	return t_script_army_boolean_expression::read_from_map(stream, version) && read_string16(stream, m_hero_name);
 }
 
-bool t_script_army_has_hero::read(std::streambuf& stream, int version)
+bool t_script_army_has_hero::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_army_boolean_expression::read(stream, version))
 		return false;
@@ -139,7 +139,7 @@ bool t_script_army_has_hero::do_evaluate(t_creature_array const* army) const
 {
 	if (army == 0)
 		return false;
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = (*army)[i].get_hero();
 

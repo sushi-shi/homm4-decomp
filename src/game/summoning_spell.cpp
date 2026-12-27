@@ -48,7 +48,7 @@ static t_spell const k_summoning_spells[] = {
 	k_spell_summon_wolf
 };
 
-int const k_summoning_spell_count = ELEMENTS_OF(k_summoning_spells);
+i32 const k_summoning_spell_count = ELEMENTS_OF(k_summoning_spells);
 
 static t_combat_spell_registration<t_summoning_spell> const k_summoning_registration(k_summoning_spells, k_summoning_spell_count);
 
@@ -74,7 +74,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 
 	t_map_point_2d_list::iterator iterator;
 	t_map_point_2d_list::iterator current;
-	int                           best = 7;
+	i32                           best = 7;
 
 	for (iterator = points.begin(); iterator != points.end(); iterator++)
 	{
@@ -82,7 +82,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 		position = cell << 4;
 		position += offset;
 
-		int difference = abs(get_direction(center, position) - direction);
+		i32 difference = abs(get_direction(center, position) - direction);
 
 #if HOMM4_FIX_BUGS
 		// The eight directions go round.
@@ -94,7 +94,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 			best = difference;
 	}
 
-	int count = 0;
+	i32 count = 0;
 
 	iterator = points.begin();
 	while (iterator != points.end())
@@ -105,7 +105,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 		position = cell << 4;
 		position += offset;
 
-		int difference = abs(get_direction(center, position) - direction);
+		i32 difference = abs(get_direction(center, position) - direction);
 
 #if HOMM4_FIX_BUGS
 		// The eight directions go round.
@@ -119,7 +119,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 			count++;
 	}
 
-	int index = battlefield.get_random()(count, creature->get_battlefield_id(), caster.get_battlefield_id(), k_combat_random_summon_place);
+	i32 index = battlefield.get_random()(count, creature->get_battlefield_id(), caster.get_battlefield_id(), k_combat_random_summon_place);
 
 	for (iterator = points.begin(); iterator != points.end(); iterator++)
 	{
@@ -150,7 +150,7 @@ bool t_summoning_spell::begin_casting()
 {
 	t_combat_creature* caster = get_caster();
 	t_creature_type    type = get_summoned_creature(m_spell);
-	int                number = caster->get_spell_power(m_spell);
+	i32                number = caster->get_spell_power(m_spell);
 	t_battlefield&     battlefield = m_battlefield;
 
 	assert(type != k_creature_none);
@@ -217,12 +217,12 @@ void t_summoning_spell::execute(t_combat_creature& caster)
 }
 
 // The distance of the next enemy, 1 if there is none.
-static int get_closest_enemy(t_combat_creature const& creature, t_map_point_2d const& position)
+static i32 get_closest_enemy(t_combat_creature const& creature, t_map_point_2d const& position)
 {
 	t_battlefield&                   battlefield = creature.get_battlefield();
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	int                              result = 1;
+	i32                              result = 1;
 	bool                             is_first = true;
 
 	for (; iterator != end; ++iterator)
@@ -234,7 +234,7 @@ static int get_closest_enemy(t_combat_creature const& creature, t_map_point_2d c
 		if (other->belongs_to_defender() == creature.get_controller())
 			continue;
 
-		int distance = other->get_edge_distance(position);
+		i32 distance = other->get_edge_distance(position);
 
 		if (!is_first && distance >= result)
 			continue;
@@ -244,7 +244,7 @@ static int get_closest_enemy(t_combat_creature const& creature, t_map_point_2d c
 	return result;
 }
 
-double get_summoning_value(t_combat_creature const& caster, t_combat_creature const& target, t_creature_type type, int number)
+double get_summoning_value(t_combat_creature const& caster, t_combat_creature const& target, t_creature_type type, i32 number)
 {
 	t_battlefield&                   battlefield = caster.get_battlefield();
 	t_creature_traits const&         traits = get_traits(type); // Never read
@@ -258,9 +258,9 @@ double get_summoning_value(t_combat_creature const& caster, t_combat_creature co
 
 	double                           damage = (creature->get_damage_low() + creature->get_damage_high()) * 0.5;
 	double                           value = (creature->get_attacks(false) + 1) * damage * creature->get_offense(false) * 0.5;
-	int                              nearest = get_closest_enemy(*creature, target.get_cell_position());
-	int                              movement = creature->get_combat_movement();
-	int                              turns = (nearest * 100 + movement - 1) / movement;
+	i32                              nearest = get_closest_enemy(*creature, target.get_cell_position());
+	i32                              movement = creature->get_combat_movement();
+	i32                              turns = (nearest * 100 + movement - 1) / movement;
 
 	if (turns > 1)
 		value /= turns;
@@ -280,7 +280,7 @@ t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(
 	t_action_list      list;
 	t_combat_creature* caster = get_caster();
 	t_creature_type    type = get_summoned_creature(m_spell);
-	int                number = caster->get_spell_power(m_spell);
+	i32                number = caster->get_spell_power(m_spell);
 	t_battlefield&     battlefield = m_battlefield;
 
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
@@ -301,7 +301,7 @@ t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(
 	return list;
 }
 
-bool t_summoning_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
+bool t_summoning_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power,
                                 bool mirrored)
 {
 	return true;
@@ -326,7 +326,7 @@ public:
 	t_summon_phantom(t_battlefield& battlefield, t_spell spell);
 
 	virtual double ai_weight(t_combat_creature const& target) const;
-	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 };
 
@@ -335,7 +335,7 @@ t_combat_spell_registration<t_summon_phantom> const k_phantom_registration(k_spe
 t_combat_spell_registration<t_summon_phantom> const k_clone_registration(k_spell_clone);
 }
 
-static int const k_phantom_alpha = 10; // one can see through it a little
+static i32 const k_phantom_alpha = 10; // one can see through it a little
 
 t_summon_phantom::t_summon_phantom(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
 {
@@ -344,7 +344,7 @@ t_summon_phantom::t_summon_phantom(t_battlefield& battlefield, t_spell spell) : 
 double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 {
 	t_combat_creature* caster = get_caster();
-	int                power = caster->get_spell_power(m_spell);
+	i32                power = caster->get_spell_power(m_spell);
 	t_battlefield&     battlefield = m_battlefield;
 
 	if (target.get_hero() != 0)
@@ -382,7 +382,7 @@ double t_summon_phantom::get_cancel_weight(t_combat_creature const& target) cons
 	return value;
 }
 
-void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power)
 {
 	t_combat_creature*                     caster = get_caster();
 	t_direction                            direction = caster->get_current_direction(); // Unused
@@ -394,7 +394,7 @@ void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 	t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 	t_counted_ptr<t_translation_animation> animation;
 	t_combat_creature*                     summoned = battlefield.find_summoned_creature(m_spell, target->get_creature_type(),
-	                                                                                     caster->get_controller());
+                                                                                      caster->get_controller());
 
 	if (summoned != 0)
 	{

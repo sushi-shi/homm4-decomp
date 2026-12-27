@@ -9,6 +9,7 @@
 #include <streambuf>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "artifact_effect_type.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
@@ -23,11 +24,11 @@ public:
 	virtual bool                   accept(t_artifact_effect_visitor& visitor);
 	virtual t_artifact_effect*     clone() const = 0;
 	virtual t_artifact_effect_type get_effect() const = 0;
-	virtual int                    get_level() const; // of the spell that it has; decides where a shop sells it
+	virtual i32                    get_level() const; // of the spell that it has; decides where a shop sells it
 	virtual bool                   read(std::streambuf& stream);
 	virtual bool                   write(std::streambuf& stream) const;
 
-	int get_amount() const
+	i32 get_amount() const
 	{
 		return m_amount;
 	}
@@ -43,14 +44,14 @@ protected:
 		m_amount = 0;
 	}
 
-	void init(t_artifact_target target, int amount)
+	void init(t_artifact_target target, i32 amount)
 	{
 		m_target = target;
 		m_amount = amount;
 	}
 
 	t_artifact_target m_target;
-	int               m_amount;
+	i32               m_amount;
 };
 
 class t_artifact_effect_list : public std::vector<t_counted_ptr<t_artifact_effect> >

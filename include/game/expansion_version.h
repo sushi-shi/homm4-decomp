@@ -2,7 +2,9 @@
 #ifndef EXPANSION_VERSION_H
 #define EXPANSION_VERSION_H
 
-enum t_expansion_version : int
+#include "fixed_ints.h"
+
+enum t_expansion_version : i32
 {
 	k_original_game,
 	k_gathering_storm,

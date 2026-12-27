@@ -68,9 +68,9 @@ public:
 
 	void                  free_materials();
 	virtual std::string   get_main_window_caption() const;
-	virtual u32           idle();
+	virtual u32 idle();
 	virtual void          initialize();
-	virtual bool          menu_click(int item);
+	virtual bool          menu_click(i32 item);
 
 private:
 	t_counted_ptr<t_gray_window> m_window;
@@ -82,7 +82,7 @@ static t_gray_window* s_window = 0;
 
 void t_gray_window::paint(t_paint_surface& surface)
 {
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
+	t_shared_ptr<t_abstract_bitmap<u16> > bitmap = surface.get_bitmap();
 	t_pixel_24                                       black;
 	t_screen_rect                                    rect = surface.get_rect();
 
@@ -90,13 +90,13 @@ void t_gray_window::paint(t_paint_surface& surface)
 	black.green = 0;
 	black.blue = 0;
 
-	unsigned short  color = convert_to_16_bit(black);
-	int             skip = bitmap->get_pitch() - rect.width() * sizeof(unsigned short);
-	unsigned short* dest = bitmap->get_data_ptr();
+	u16  color = convert_to_16_bit(black);
+	i32             skip = bitmap->get_pitch() - rect.width() * sizeof(u16);
+	u16* dest = bitmap->get_data_ptr();
 
-	for (int y = 0; y < rect.height(); y++)
+	for (i32 y = 0; y < rect.height(); y++)
 	{
-		for (int x = 0; x < rect.width(); x++)
+		for (i32 x = 0; x < rect.width(); x++)
 			*dest++ = color;
 		dest = bitmap->byte_increment(dest, skip);
 	}
@@ -121,7 +121,7 @@ void t_game::free_materials()
 {
 }
 
-bool t_game::menu_click(int item)
+bool t_game::menu_click(i32 item)
 {
 	switch (item)
 	{
@@ -166,7 +166,7 @@ void t_game::initialize()
 	if (!platform::change_folder("data"))
 	{
 		std::string buffer;
-		char const* name = "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0";
+		char const*   name = "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0";
 
 		if (!platform::read_setting(platform::k_settings_computer, name, "apppath", buffer))
 			exit(1);
@@ -251,9 +251,9 @@ void t_game::initialize()
 	t_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
 	m_window->set_cursor(cursor);
 
-	int width;
-	int height;
-	int full_screen;
+	i32 width;
+	i32 height;
+	i32 full_screen;
 
 	if (!get_config_value("resolution", width))
 		width = 1024;
@@ -305,7 +305,7 @@ void t_game::initialize()
 
 	bool        is_x2 = get_installed_expansion() == 2;
 	bool        is_storm = get_installed_expansion() == 1;
-	int         was_shown = 0;
+	i32         was_shown = 0;
 	char const* name;
 
 	if (is_x2)
@@ -321,7 +321,7 @@ void t_game::initialize()
 		set_config_value(name, was_shown);
 
 		bool selects_sound_track = false;
-		int  sound_track = 0;
+		i32  sound_track = 0;
 
 		if (k_text_cinematic_sound_track.c_str() != 0)
 		{
@@ -331,13 +331,13 @@ void t_game::initialize()
 		window = new t_cinematic_window(t_window::get_main_window());
 		if (is_x2)
 			window->init_bink(window, "wow_intro", std::string(), k_text_wow_intro_movie,
-			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
+                     k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
 		else if (is_storm)
 			window->init_bink(window, "storm_intro", std::string(), k_text_storm_intro_movie,
-			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
+                     k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
 		else
 			window->init_bink(window, "intro", std::string(), k_text_cinematic_voice_over, k_cinematic_frame_prologue,
-			                  selects_sound_track, sound_track);
+                     selects_sound_track, sound_track);
 		window->run_modal(true);
 	}
 	play_music(music);

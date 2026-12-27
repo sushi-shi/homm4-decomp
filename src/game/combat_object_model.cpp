@@ -21,33 +21,33 @@ t_combat_object_model_root::~t_combat_object_model_root()
 
 bool t_combat_object_model_base::read(std::streambuf& stream)
 {
-	int  rows;
-	int  columns;
-	int  height;
-	int  frames_per_second;
+	i32  rows;
+	i32  columns;
+	i32  height;
+	i32  frames_per_second;
 	bool is_underlay;
 
 	try
 	{
-		int version = get<unsigned short>(stream);
+		i32 version = get<u16>(stream);
 
 		if (version < 0 || version > 2)
 			return false;
 
 		if (version < 2)
 		{
-			rows = get<unsigned char>(stream);
+			rows = get<u8>(stream);
 			columns = rows;
 		}
 		else
 		{
-			rows = get<unsigned char>(stream);
-			columns = get<unsigned char>(stream);
+			rows = get<u8>(stream);
+			columns = get<u8>(stream);
 		}
 
-		height = get<unsigned char>(stream);
-		frames_per_second = get<unsigned char>(stream);
-		is_underlay = get<unsigned char>(stream) != 0;
+		height = get<u8>(stream);
+		frames_per_second = get<u8>(stream);
+		is_underlay = get<u8>(stream) != 0;
 
 		if (version < 1)
 		{
@@ -67,7 +67,7 @@ bool t_combat_object_model_base::read(std::streambuf& stream)
 			m_can_be_summoned = get<bool>(stream);
 			m_hinders_movement = get<bool>(stream);
 			m_obscures_vision = get<bool>(stream);
-			m_type = t_obstacle_type(get<short>(stream));
+			m_type = t_obstacle_type(get<i16>(stream));
 			if (m_type < 0 || m_type >= k_obstacle_type_count)
 				m_type = k_obstacle_special;
 
@@ -100,18 +100,18 @@ bool t_combat_object_model_base::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, 2);
-		put<unsigned char>(stream, m_footprint_size.row);
-		put<unsigned char>(stream, m_footprint_size.column);
-		put<unsigned char>(stream, get_height());
-		put<unsigned char>(stream, get_frames_per_second());
-		put<unsigned char>(stream, is_underlay());
+		put<u16>(stream, 2);
+		put<u8>(stream, m_footprint_size.row);
+		put<u8>(stream, m_footprint_size.column);
+		put<u8>(stream, get_height());
+		put<u8>(stream, get_frames_per_second());
+		put<u8>(stream, is_underlay());
 		put<bool>(stream, m_blocks_movement);
 		put<bool>(stream, m_can_be_destroyed);
 		put<bool>(stream, m_can_be_summoned);
 		put<bool>(stream, m_hinders_movement);
 		put<bool>(stream, m_obscures_vision);
-		put<short>(stream, m_type);
+		put<i16>(stream, m_type);
 		write_string16(stream, get_obstacle_keyword(m_type));
 	}
 	catch (t_streambuf_write_failure const&)

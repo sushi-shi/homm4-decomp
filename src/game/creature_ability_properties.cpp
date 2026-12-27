@@ -98,7 +98,7 @@ namespace
 		{ k_ability_arc_breath_attack, "arc_breath_attack" },
 		{ k_ability_no_ranged_penalties, "no_ranged_penalties" },
 	};
-	int const k_ability_keyword_count = ELEMENTS_OF(k_ability_keywords);
+	i32 const k_ability_keyword_count = ELEMENTS_OF(k_ability_keywords);
 
 	t_enum_map<t_creature_ability> const k_ability_map(
 		k_ability_keywords, k_ability_keywords + k_ability_keyword_count, k_ability_count, k_ability_none);
@@ -175,7 +175,7 @@ std::string get_ability_help(t_creature_ability ability)
 	return get_properties(ability).help;
 }
 
-t_cached_ptr<t_bitmap_group> get_ability_icons(int size)
+t_cached_ptr<t_bitmap_group> get_ability_icons(i32 size)
 {
 	return k_ability_icons.get();
 }

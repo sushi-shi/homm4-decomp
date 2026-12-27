@@ -4,14 +4,15 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "map_point_2d.h"
 
 struct t_attack_angle
 {
-	int            angle; // in degrees
+	i32            angle; // in degrees
 	t_map_point_2d position;
-	int            distance;  // between the centers of the two footprints, in 16ths of a cell
-	int            path_cost; // of the way to the position, 0 if the creature stands there
+	i32            distance;  // between the centers of the two footprints, in 16ths of a cell
+	i32            path_cost; // of the way to the position, 0 if the creature stands there
 };
 
 inline bool operator<(t_attack_angle const& left, t_attack_angle const& right)

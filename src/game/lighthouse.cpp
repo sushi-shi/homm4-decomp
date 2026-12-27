@@ -15,7 +15,7 @@ namespace
 {
 	t_object_registration<t_lighthouse> g_lighthouse_registration(k_adv_object_lighthouse);
 
-	inline int to_base_map_format_version(int version)
+	inline i32 to_base_map_format_version(i32 version)
 	{
 		return version;
 	}
@@ -23,8 +23,8 @@ namespace
 
 bool t_lighthouse::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int const k_map_version = 2;
-	int       version = get<unsigned short>(stream);
+	i32 const k_map_version = 2;
+	i32       version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -54,7 +54,7 @@ void t_lighthouse::activate_trigger(t_army* army, t_adv_map_point const& point, 
 
 // The more water the map has, the more it is worth: up to 2/15 of the value of the army on a map
 // without land. A friend's lighthouse is worth nothing, and only a living hero can take one.
-float t_lighthouse::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_lighthouse::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	if (get_owner() == army.get_owner())
 		return 0;
@@ -72,7 +72,7 @@ void t_lighthouse::place(t_adventure_map& map, t_adv_map_point const& point)
 		get_owner()->add_lighthouse(this);
 }
 
-void t_lighthouse::set_owner(int player_number)
+void t_lighthouse::set_owner(i32 player_number)
 {
 	if (get_owner() != 0)
 		get_owner()->remove_lighthouse(this);

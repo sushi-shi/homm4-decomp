@@ -2,6 +2,7 @@
 #ifndef COMBAT_FOOTPRINT_H
 #define COMBAT_FOOTPRINT_H
 
+#include "fixed_ints.h"
 #include "bool_vector.h"
 
 struct t_map_point_2d;
@@ -9,16 +10,16 @@ struct t_map_point_2d;
 class t_combat_footprint
 {
 public:
-	t_combat_footprint(int size);
+	t_combat_footprint(i32 size);
 	// The positions of the second one, seen from the first, at which the two overlap. They begin at
 	// 1 - the size of the second one.
 	t_combat_footprint(t_combat_footprint const& left, t_combat_footprint const& right);
 
-	bool const* operator[](int row) const
+	bool const* operator[](i32 row) const
 	{
 		return m_cells.begin() + row * m_size;
 	}
-	int get_size() const
+	i32 get_size() const
 	{
 		return m_size;
 	}
@@ -32,11 +33,11 @@ public:
 protected:
 	t_combat_footprint();
 
-	int               m_size;
+	i32               m_size;
 	t_bool_vector     m_cells; // row after row, true for a cell that is covered
 };
 
-t_combat_footprint const& get_combat_footprint(int size);
-t_combat_footprint const& get_footprint_overlap(int left_size, int right_size);
+t_combat_footprint const& get_combat_footprint(i32 size);
+t_combat_footprint const& get_footprint_overlap(i32 left_size, i32 right_size);
 
 #endif

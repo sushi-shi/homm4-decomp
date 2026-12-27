@@ -10,19 +10,19 @@
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
 
-static int const k_version = 2;
+static i32 const k_version = 2;
 
 void t_owned_scriptable_adv_object::copy_events(t_owned_scriptable_adv_object& destination, t_owned_scriptable_adv_object const& source)
 {
 	destination.m_events = source.m_events;
 }
 
-int t_owned_scriptable_adv_object::get_version() const
+i32 t_owned_scriptable_adv_object::get_version() const
 {
 	return k_version;
 }
 
-bool t_owned_scriptable_adv_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_owned_scriptable_adv_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	assert(version >= 0 && version <= k_version);
 	if (version < 1)
@@ -37,14 +37,14 @@ bool t_owned_scriptable_adv_object::write(std::streambuf& stream) const
 	return t_owned_adv_object::write(stream) && write_events(stream);
 }
 
-bool t_owned_scriptable_adv_object::read_from_map(std::streambuf& stream, t_progress_handler* handler, int version)
+bool t_owned_scriptable_adv_object::read_from_map(std::streambuf& stream, t_progress_handler* handler, i32 version)
 {
-	int color;
+	i32 color;
 
 	assert(version >= 0 && version <= k_version);
 	if (version >= 1)
 	{
-		color = get<unsigned char>(stream);
+		color = get<u8>(stream);
 		if (color < 0 || color >= k_player_color_count)
 			return false;
 	}
@@ -54,14 +54,14 @@ bool t_owned_scriptable_adv_object::read_from_map(std::streambuf& stream, t_prog
 	return version < 2 || read_events_from_map(stream, version);
 }
 
-bool t_owned_scriptable_adv_object::read_events(std::streambuf& stream, int version)
+bool t_owned_scriptable_adv_object::read_events(std::streambuf& stream, i32 version)
 {
-	int script_version = get<unsigned short>(stream);
+	i32 script_version = get<u16>(stream);
 
 	if (script_version < 0 || script_version > t_abstract_script_action::get_version())
 		return false;
 
-	int            count = get<unsigned short>(stream);
+	i32            count = get<u16>(stream);
 	t_event_vector events;
 
 	events.reserve(count);
@@ -78,9 +78,9 @@ bool t_owned_scriptable_adv_object::read_events(std::streambuf& stream, int vers
 	return true;
 }
 
-bool t_owned_scriptable_adv_object::read_events_from_map(std::streambuf& stream, int version)
+bool t_owned_scriptable_adv_object::read_events_from_map(std::streambuf& stream, i32 version)
 {
-	int            count = get<unsigned short>(stream);
+	i32            count = get<u16>(stream);
 	t_event_vector events;
 
 	events.reserve(count);
@@ -99,8 +99,8 @@ bool t_owned_scriptable_adv_object::read_events_from_map(std::streambuf& stream,
 
 bool t_owned_scriptable_adv_object::write_events(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, t_abstract_script_action::get_version());
-	put<unsigned short>(stream, m_events.size());
+	put<u16>(stream, t_abstract_script_action::get_version());
+	put<u16>(stream, m_events.size());
 
 	t_event_vector::const_iterator i;
 	t_event_vector::const_iterator end = m_events.end();
@@ -116,8 +116,8 @@ bool t_owned_scriptable_adv_object::write_events(std::streambuf& stream) const
 bool t_owned_scriptable_adv_object::process_triggerable_events(t_adventure_map& map, std::string const& name)
 {
 	bool result = false;
-	int  count = m_events.size();
-	int  i;
+	i32  count = m_events.size();
+	i32  i;
 
 	for (i = 0; i < count; i++)
 	{

@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "cached_ptr.h"
 
 class t_bitmap_group;
@@ -27,8 +28,8 @@ protected:
 	t_abstract_cache<t_bitmap_group> m_group;
 	std::string                      m_name;
 	t_cached_ptr<t_bitmap_group>     m_bitmaps; // only while the layer is in use
-	int                              m_index;   // of the layer in the group, -1 until it is known
-	int                              m_reference_count;
+	i32                              m_index;   // of the layer in the group, -1 until it is known
+	i32                              m_reference_count;
 	t_bitmap_layer*                  m_layer;
 };
 

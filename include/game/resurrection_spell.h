@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "combat_creature_list.h"
 #include "combat_spell_single_target.h"
 #include "counted_ptr.h"
@@ -17,7 +18,7 @@ public:
 
 	virtual double                 ai_weight(t_combat_creature const& target) const;
 	virtual bool                   can_cast(t_screen_point const& point) const;
-	virtual void                   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual void                   cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power);
 	virtual double                 get_cancel_weight(t_combat_creature const& target) const;
 	virtual t_mouse_window*        mouse_move(t_screen_point const& point, std::string& help_text);
 	virtual bool                   left_click(t_screen_point const& point);
@@ -26,8 +27,8 @@ public:
 	virtual t_combat_creature_list get_targets(t_screen_point const& point) const;
 
 protected:
-	virtual int         get_basic_health_power() const;
-	virtual int         get_health_power(t_combat_creature const& target) const; // not more than the target can use
+	virtual i32         get_basic_health_power() const;
+	virtual i32         get_health_power(t_combat_creature const& target) const; // not more than the target can use
 	virtual std::string get_text(t_combat_creature* creature);
 	virtual void        resurrect(t_counted_ptr<t_combat_creature> creature);
 

@@ -8,13 +8,13 @@
 
 #include <string.h>
 
-int const k_match_size = 16;    // as many equal bytes end a difference
-int const k_search_window = 64;
+i32 const k_match_size = 16;    // as many equal bytes end a difference
+i32 const k_search_window = 64;
 
 // How a part begins.
-unsigned char const k_diff_same = 0;
-unsigned char const k_diff_changed = 1;
-unsigned char const k_diff_end = 2;
+u8 const k_diff_same = 0;
+u8 const k_diff_changed = 1;
+u8 const k_diff_end = 2;
 
 struct t_diff_state
 {
@@ -24,15 +24,15 @@ struct t_diff_state
 	}
 
 	char* old_buffer;
-	int   old_size;
+	i32   old_size;
 	char* new_buffer;
-	int   new_size;
-	int   old_position;
-	int   new_position;
+	i32   new_size;
+	i32   old_position;
+	i32   new_position;
 };
 
 // Finds the next place where both are equal again, and how far it is in each.
-bool find_match(t_diff_state const& start, int& old_count, int& new_count)
+bool find_match(t_diff_state const& start, i32& old_count, i32& new_count)
 {
 	old_count = 1;
 	new_count = 1;
@@ -43,16 +43,16 @@ bool find_match(t_diff_state const& start, int& old_count, int& new_count)
 	state.new_position++;
 	while (true)
 	{
-		for (int i = 0; i < k_search_window; i++)
+		for (i32 i = 0; i < k_search_window; i++)
 		{
-			for (int j = 0; j < k_search_window; j++)
+			for (i32 j = 0; j < k_search_window; j++)
 			{
 				if (state.old_position + j + k_match_size >= state.old_size)
 					return false;
 				if (state.new_position + i + k_match_size >= state.new_size)
 					return false;
 				if (memcmp(state.new_buffer + state.new_position + i, state.old_buffer + state.old_position + j,
-				           k_match_size) == 0)
+               k_match_size) == 0)
 				{
 					new_count += i;
 					old_count += j;
@@ -68,17 +68,17 @@ bool find_match(t_diff_state const& start, int& old_count, int& new_count)
 }
 
 // Retail bug: it reads the byte behind the end before it looks at the size.
-int count_equal(t_diff_state const& state)
+i32 count_equal(t_diff_state const& state)
 {
-	int count = 0;
+	i32 count = 0;
 
 #if HOMM4_FIX_BUGS
 	while (state.old_position + count < state.old_size && state.new_position + count < state.new_size
-	       && state.old_buffer[state.old_position + count] == state.new_buffer[state.new_position + count])
+        && state.old_buffer[state.old_position + count] == state.new_buffer[state.new_position + count])
 		count++;
 #else
 	while (state.old_buffer[state.old_position + count] == state.new_buffer[state.new_position + count]
-	       && state.old_position + count < state.old_size && state.new_position + count < state.new_size)
+        && state.old_position + count < state.old_size && state.new_position + count < state.new_size)
 		count++;
 #endif
 	return count;
@@ -94,12 +94,12 @@ void create_diff(t_memory_buffer& old_buffer, t_memory_buffer& new_buffer, std::
 	state.new_size = new_buffer.size();
 	while (true)
 	{
-		int count = count_equal(state);
+		i32 count = count_equal(state);
 
 		if (count == 0)
 		{
-			int old_count = 0;
-			int new_count = 0;
+			i32 old_count = 0;
+			i32 new_count = 0;
 
 			stream << k_diff_changed;
 			if (find_match(state, old_count, new_count))
@@ -113,7 +113,7 @@ void create_diff(t_memory_buffer& old_buffer, t_memory_buffer& new_buffer, std::
 			}
 			else
 			{
-				int size = state.new_size - state.new_position;
+				i32 size = state.new_size - state.new_position;
 
 				stream << size;
 				stream << 0;
@@ -135,18 +135,18 @@ void create_diff(t_memory_buffer& old_buffer, t_memory_buffer& new_buffer, std::
 
 void apply_diff(char const* old_buffer, t_memory_buffer& result, std::streambuf& stream)
 {
-	int                 buffer_size = 0;
+	i32                 buffer_size = 0;
 	t_owned_array<char> buffer;
-	int                 position = 0;
+	i32                 position = 0;
 
 	for (;;)
 	{
-		unsigned char type = 0;
+		u8 type = 0;
 
 		stream >> type;
 		if (type == k_diff_same)
 		{
-			int count = 0;
+			i32 count = 0;
 
 			stream >> count;
 			write(result, old_buffer + position, count);
@@ -154,8 +154,8 @@ void apply_diff(char const* old_buffer, t_memory_buffer& result, std::streambuf&
 		}
 		else if (type == k_diff_changed)
 		{
-			int new_count = 0;
-			int old_count = 0;
+			i32 new_count = 0;
+			i32 old_count = 0;
 
 			stream >> new_count;
 			stream >> old_count;

@@ -45,7 +45,7 @@ void t_creature_select_window::add(t_creature_stack const* creature, bool releas
 
 	std::string name;
 
-	for (int i = 0; i < m_buttons.size(); i++)
+	for (i32 i = 0; i < m_buttons.size(); i++)
 	{
 		name = format_string("hero_%i_of_%i", i + 1, m_buttons.size());
 		point = m_bitmaps->find(name)->get_rect().top_left();
@@ -53,7 +53,7 @@ void t_creature_select_window::add(t_creature_stack const* creature, bool releas
 	}
 }
 
-void t_creature_select_window::enable(int index, bool enabled)
+void t_creature_select_window::enable(i32 index, bool enabled)
 {
 	if (index < 0 || index >= m_buttons.size())
 		return;
@@ -62,21 +62,21 @@ void t_creature_select_window::enable(int index, bool enabled)
 		m_buttons[index]->set_pressed(false);
 }
 
-bool t_creature_select_window::is_enabled(int index) const
+bool t_creature_select_window::is_enabled(i32 index) const
 {
 	if (index < 0 || index >= m_buttons.size())
 		return false;
 	return m_buttons[index]->is_enabled();
 }
 
-bool t_creature_select_window::is_selected(int index) const
+bool t_creature_select_window::is_selected(i32 index) const
 {
 	if (index < 0 || index >= m_buttons.size())
 		return false;
 	return m_buttons[index]->is_pressed();
 }
 
-void t_creature_select_window::set_help_text(int index, std::string const& text)
+void t_creature_select_window::set_help_text(i32 index, std::string const& text)
 {
 	if (index < 0 || index >= m_buttons.size())
 		return;
@@ -91,7 +91,7 @@ void t_creature_select_window::button_click(t_button* button, t_creature_stack* 
 	m_handler(this, creature);
 }
 
-void t_creature_select_window::select(int index)
+void t_creature_select_window::select(i32 index)
 {
 	if (m_buttons[index]->is_enabled())
 		m_buttons[index]->set_pressed(true);
@@ -99,7 +99,7 @@ void t_creature_select_window::select(int index)
 
 void t_creature_select_window::select_first()
 {
-	for (int i = 0; i < m_buttons.size(); i++)
+	for (i32 i = 0; i < m_buttons.size(); i++)
 	{
 		if (m_buttons[i]->is_enabled())
 		{
@@ -111,7 +111,7 @@ void t_creature_select_window::select_first()
 
 void t_creature_select_window::select_all()
 {
-	for (int i = 0; i < m_buttons.size(); i++)
+	for (i32 i = 0; i < m_buttons.size(); i++)
 	{
 		if (m_buttons[i]->is_enabled())
 			m_buttons[i]->set_pressed(true);
@@ -120,7 +120,7 @@ void t_creature_select_window::select_all()
 
 void t_creature_select_window::select_none()
 {
-	for (int i = 0; i < m_buttons.size(); i++)
+	for (i32 i = 0; i < m_buttons.size(); i++)
 	{
 		if (m_buttons[i]->is_enabled())
 			m_buttons[i]->set_pressed(false);
@@ -136,7 +136,7 @@ t_creature_toggle_window::t_creature_toggle_window(t_screen_point point, t_windo
 // group releases the others.
 void t_creature_toggle_window::button_click(t_button* button, t_creature_stack* creature)
 {
-	for (int i = 0; i < m_buttons.size(); i++)
+	for (i32 i = 0; i < m_buttons.size(); i++)
 	{
 		if (m_buttons[i]->is_pressed() && m_buttons[i] != button)
 			m_buttons[i]->set_pressed(false);

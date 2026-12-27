@@ -65,7 +65,7 @@ void t_dialog_options_base::create_text(char const* name, std::string text)
 	window->set_justification(k_justify_left);
 }
 
-t_text_window* t_dialog_options_base::create_text_with_value(char const* name, std::string text, int value)
+t_text_window* t_dialog_options_base::create_text_with_value(char const* name, std::string text, i32 value)
 {
 	t_text_window* window;
 	t_screen_rect  rect;
@@ -77,18 +77,18 @@ t_text_window* t_dialog_options_base::create_text_with_value(char const* name, s
 
 	rect = m_bitmaps->find(name)->get_rect();
 	window = new t_text_window(get_font(rect.height()), rect, m_background,
-	                           format_string("%d", convert_speed_from_linear(value)), t_pixel_24(0, 0, 0));
+                            format_string("%d", convert_speed_from_linear(value)), t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	window->set_justification(k_justify_right);
 	return window;
 }
 
-void t_dialog_options_base::set_text_value(t_text_window* window, int value)
+void t_dialog_options_base::set_text_value(t_text_window* window, i32 value)
 {
 	window->set_text(format_string("%d", value));
 }
 
-int t_dialog_options_base::convert_speed_from_linear(int speed)
+i32 t_dialog_options_base::convert_speed_from_linear(i32 speed)
 {
 	double position = log(speed * 0.01) * 2.0 / k_logarithm_of_2;
 
@@ -97,7 +97,7 @@ int t_dialog_options_base::convert_speed_from_linear(int speed)
 	return position - 0.5;
 }
 
-int t_dialog_options_base::convert_speed_to_linear(int position)
+i32 t_dialog_options_base::convert_speed_to_linear(i32 position)
 {
 	return exp(position * k_logarithm_of_2 * 0.5) * 100.0 + 0.5;
 }
@@ -111,10 +111,10 @@ static t_external_string const k_text_combat("Combat.dialog");
 void t_dialog_options_base::create_scrollbars()
 {
 	t_screen_rect                  rect;
-	t_handler_2<t_scrollbar*, int> handler;
+	t_handler_2<t_scrollbar*, i32> handler;
 	t_help_block const&            help = get_help_block("options_menu");
 	t_scrollbar*                   scrollbar;
-	int                            position;
+	i32                            position;
 
 	m_old_sound_volume = get_sound_volume();
 	m_sound_volume = m_old_sound_volume;
@@ -141,7 +141,7 @@ void t_dialog_options_base::create_scrollbars()
 	m_combat_speed_text = create_text_with_value("combat_speed_text", k_text_combat, m_combat_speed);
 	rect = m_bitmaps->find("combat_animation_speed")->get_rect();
 	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, k_min_speed_position,
-	                            k_max_speed_position, false);
+                             k_max_speed_position, false);
 	position = convert_speed_from_linear(m_combat_speed);
 	scrollbar->set_position(position);
 	handler = bound_handler(*this, &t_dialog_options_base::combat_speed_change);
@@ -149,20 +149,20 @@ void t_dialog_options_base::create_scrollbars()
 	set_help(scrollbar, help, "combat_speed");
 }
 
-void t_dialog_options_base::sound_change(t_scrollbar* scrollbar, int position)
+void t_dialog_options_base::sound_change(t_scrollbar* scrollbar, i32 position)
 {
 	set_sound_volume(get_millibel_volume(position));
 	set_text_value(m_sound_text, position);
 	m_sound_volume = position;
 }
 
-void t_dialog_options_base::music_change(t_scrollbar* scrollbar, int position)
+void t_dialog_options_base::music_change(t_scrollbar* scrollbar, i32 position)
 {
 	set_music_volume(get_millibel_volume(position));
 	set_text_value(m_music_text, position);
 }
 
-void t_dialog_options_base::combat_speed_change(t_scrollbar* scrollbar, int position)
+void t_dialog_options_base::combat_speed_change(t_scrollbar* scrollbar, i32 position)
 {
 	m_combat_speed = convert_speed_to_linear(position);
 	set_text_value(m_combat_speed_text, position);

@@ -28,9 +28,9 @@ void t_cloud_animation::end_animation()
 
 void t_cloud_animation::on_idle()
 {
-	int           frame = m_actor.get_current_frame_num();
-	int           frame_count = m_actor.get_frame_count();
-	u32           time = get_next_time() - get_delay();
+	i32           frame = m_actor.get_current_frame_num();
+	i32           frame_count = m_actor.get_frame_count();
+	u32 time = get_next_time() - get_delay();
 	u32 now = get_time();
 
 	while (elapsed_time(now, time) >= 0)
@@ -83,7 +83,7 @@ t_cloud_animation* start_cloud_animation(t_combat_creature* creature, t_battlefi
 	if (!actor->has_action(k_combat_actor_action_prewalk, k_direction_northeast))
 		actor->set_current_action(k_combat_actor_action_walk);
 
-	int half_size = actor->get_half_footprint_size();
+	i32 half_size = actor->get_half_footprint_size();
 
 	position -= t_map_point_2d(half_size, half_size);
 	if (battlefield.off_map(*actor, get_cell(position)))
@@ -128,9 +128,9 @@ void t_boulder_animation::end_animation()
 
 void t_boulder_animation::on_idle()
 {
-	int           frame = m_actor.get_current_frame_num();
-	int           frame_count = m_actor.get_frame_count();
-	u32           time = get_next_time() - get_delay();
+	i32           frame = m_actor.get_current_frame_num();
+	i32           frame_count = m_actor.get_frame_count();
+	u32 time = get_next_time() - get_delay();
 	u32 now = get_time();
 
 	while (elapsed_time(now, time) >= 0)
@@ -156,9 +156,9 @@ void start_boulder_animation(t_combat_creature* creature, t_battlefield& battlef
 	static t_combat_actor_model_cache_set boulder_puff_models("missile.Boulder_Puff");
 
 	t_counted_ptr<t_combat_actor> actor(new t_unsaved_combat_actor(&battlefield,
-	                                                               boulder_puff_models.get(battlefield.get_model_scale()),
-	                                                               k_combat_actor_action_cast_spell, k_direction_northeast));
-	int                           half_size = actor->get_half_footprint_size();
+                                                                boulder_puff_models.get(battlefield.get_model_scale()),
+                                                                k_combat_actor_action_cast_spell, k_direction_northeast));
+	i32                           half_size = actor->get_half_footprint_size();
 
 	position.row -= half_size;
 	position.column -= half_size;

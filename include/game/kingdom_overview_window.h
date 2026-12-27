@@ -2,6 +2,7 @@
 #ifndef KINGDOM_OVERVIEW_WINDOW_H
 #define KINGDOM_OVERVIEW_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
@@ -44,18 +45,18 @@ protected:
 		k_skill_columns = 4
 	};
 
-	void army_leader_clicked(t_button* button, t_army* army, int index);
+	void army_leader_clicked(t_button* button, t_army* army, i32 index);
 	void army_leader_double_clicked(t_button* button, t_army* army);
 	void army_list_click(t_button* button);
-	void army_list_scrollbar_move(t_scrollbar* scrollbar, int position);
+	void army_list_scrollbar_move(t_scrollbar* scrollbar, i32 position);
 	void clear_army_list();
 	void clear_hero_list();
 	void clear_town_list();
 	void close_click(t_button* button);
-	void create_army_frame(t_army* army, int index);
+	void create_army_frame(t_army* army, i32 index);
 	void create_army_leader_frame(t_window* frame, t_army* army);
 	void create_army_list_screen();
-	void create_hero_frame(t_hero* hero, t_level_map_point_2d position, int index);
+	void create_hero_frame(t_hero* hero, t_level_map_point_2d position, i32 index);
 	void create_hero_list_screen();
 	void create_skill_frames();
 	void create_town_frame(t_town* town);
@@ -63,21 +64,21 @@ protected:
 	void display_hero_stats(t_hero const* hero, t_creature_array* army);
 	void hero_bio_clicked(t_button* button);
 	void hero_list_click(t_button* button);
-	void hero_list_scrollbar_move(t_scrollbar* scrollbar, int position);
-	void hero_portrait_clicked(t_button* button, int index);
-	void hero_portrait_double_clicked(t_button* button, int index);
+	void hero_list_scrollbar_move(t_scrollbar* scrollbar, i32 position);
+	void hero_portrait_clicked(t_button* button, i32 index);
+	void hero_portrait_double_clicked(t_button* button, i32 index);
 	void hero_spellbook_clicked(t_button* button);
 	void hide_army_list_screen();
 	void hide_hero_list_screen();
 	void hide_town_list_screen();
-	void show_army_list_screen(int position);
-	void show_hero_list_screen(int position);
+	void show_army_list_screen(i32 position);
+	void show_hero_list_screen(i32 position);
 	void show_skill_frames(t_hero const* hero);
-	void show_town_list_screen(int position);
+	void show_town_list_screen(i32 position);
 	void town_image_clicked(t_button* button, t_town* town);
 	void town_image_double_clicked(t_button* button, t_town* town);
 	void town_list_click(t_button* button);
-	void town_list_scrollbar_move(t_scrollbar* scrollbar, int position);
+	void town_list_scrollbar_move(t_scrollbar* scrollbar, i32 position);
 
 	virtual void close_dialog();
 	virtual void on_armies_changed();
@@ -87,8 +88,8 @@ protected:
 	t_counted_ptr<t_bitmap_layer_window> m_army_highlight;
 	t_window*                            m_army_list_window;
 	t_cached_ptr<t_bitmap_group>         m_army_layout;
-	int                                  m_first_visible_army;
-	int                                  m_selected_army;
+	i32                                  m_first_visible_army;
+	i32                                  m_selected_army;
 	std::vector<t_window*>               m_army_frames;
 	t_cached_ptr<t_bitmap_group>         m_layout;
 	t_counted_ptr<t_skill_icon>          m_skill_icons[k_skill_rows][k_skill_columns];
@@ -98,8 +99,8 @@ protected:
 	t_cached_ptr<t_bitmap_group>         m_hero_layout;
 	std::vector<t_level_map_point_2d>    m_hero_positions;
 	t_window*                            m_hero_list_window;
-	int                                  m_selected_hero;
-	int                                  m_first_visible_hero;
+	i32                                  m_selected_hero;
+	i32                                  m_first_visible_hero;
 	std::vector<t_window*>               m_hero_frames;
 	t_luck_icon_window*                  m_luck_window;
 	t_morale_icon_window*                m_morale_window;
@@ -108,7 +109,7 @@ protected:
 	t_scrollbar*                         m_scrollbar;
 	t_window*                            m_town_list_window;
 	t_cached_ptr<t_bitmap_group>         m_town_layout;
-	int                                  m_first_visible_town;
+	i32                                  m_first_visible_town;
 	std::vector<t_window*>               m_town_frames;
 	t_text_window*                       m_damage_text;
 	t_text_window*                       m_experience_text;

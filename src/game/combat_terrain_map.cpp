@@ -17,10 +17,10 @@
 struct t_terrain_bit_data
 {
 	t_terrain_type terrain;
-	int            bit;
+	i32            bit;
 };
 
-static int get_terrain_bit(t_terrain_type terrain)
+static i32 get_terrain_bit(t_terrain_type terrain)
 {
 	static t_terrain_bit_data const k_bits[] = {
 		{k_terrain_water, k_terrain_bit_water},
@@ -33,12 +33,12 @@ static int get_terrain_bit(t_terrain_type terrain)
 		{k_terrain_dirt, k_terrain_bit_dirt},
 		{k_terrain_subterranean, k_terrain_bit_subterranean},
 	};
-	static int                      bits[k_terrain_count];
+	static i32                      bits[k_terrain_count];
 	static bool                     is_initialized = false;
 
 	if (!is_initialized)
 	{
-		int            i;
+		i32            i;
 		t_terrain_type type;
 
 		memset(bits, 0, sizeof(bits));
@@ -51,7 +51,7 @@ static int get_terrain_bit(t_terrain_type terrain)
 	return bits[terrain];
 }
 
-static int get_brush_terrain_bit(t_terrain_type terrain)
+static i32 get_brush_terrain_bit(t_terrain_type terrain)
 {
 	static t_terrain_bit_data const k_brush_bits[] = {
 		{k_terrain_grass, k_terrain_brush_grass},
@@ -63,12 +63,12 @@ static int get_brush_terrain_bit(t_terrain_type terrain)
 		{k_terrain_dirt, k_terrain_brush_dirt},
 		{k_terrain_subterranean, k_terrain_brush_subterranean},
 	};
-	static int                      bits[k_terrain_count];
+	static i32                      bits[k_terrain_count];
 	static bool                     is_initialized = false;
 
 	if (!is_initialized)
 	{
-		int            i;
+		i32            i;
 		t_terrain_type type;
 
 		memset(bits, 0, sizeof(bits));
@@ -84,11 +84,11 @@ static int get_brush_terrain_bit(t_terrain_type terrain)
 static u32 get_terrain_flags(t_battlefield& battlefield, t_map_point_2d const& position,
                              t_combat_footprint const& footprint, t_combat_creature const* creature)
 {
-	int            size = footprint.get_size();
+	i32            size = footprint.get_size();
 	t_map_point_2d offset;
 	t_map_point_2d point;
 	bool const*    cells = footprint.get();
-	u32            result = 0;
+	u32  result = 0;
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -121,7 +121,7 @@ static u32 get_terrain_flags(t_battlefield& battlefield, t_map_point_2d const& p
 	return result;
 }
 
-t_combat_terrain_map::t_combat_terrain_map(int footprint_size, t_battlefield& battlefield)
+t_combat_terrain_map::t_combat_terrain_map(i32 footprint_size, t_battlefield& battlefield)
 	: t_isometric_map<u32>(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0),
 	  m_battlefield(battlefield)
 {
@@ -132,7 +132,7 @@ t_combat_terrain_map::t_combat_terrain_map(int footprint_size, t_battlefield& ba
 	point.row = get_size();
 	while (point.row--)
 	{
-		int            end;
+		i32            end;
 		u32* flags;
 
 		point.column = get_row_start(point.row);
@@ -151,7 +151,7 @@ void t_combat_terrain_map::set_points(t_map_rect_2d const& rect, t_combat_creatu
 {
 	t_combat_footprint const& footprint = get_combat_footprint(m_footprint_size);
 	t_map_point_2d            point;
-	int                       bottom;
+	i32                       bottom;
 
 	point.row = rect.top();
 	if (point.row < 0)
@@ -161,8 +161,8 @@ void t_combat_terrain_map::set_points(t_map_rect_2d const& rect, t_combat_creatu
 		bottom = get_size();
 	for (; point.row < bottom; point.row++)
 	{
-		int            start = get_row_start(point.row);
-		int            end = get_row_end(point.row);
+		i32            start = get_row_start(point.row);
+		i32            end = get_row_end(point.row);
 		u32* flags;
 
 		point.column = rect.left();
@@ -184,7 +184,7 @@ void t_combat_terrain_map::set_points(t_map_rect_2d const& rect, t_combat_creatu
 void t_combat_terrain_map::refresh(t_combat_creature const* creature)
 {
 	t_map_rect_2d rect;
-	int           size = creature->get_footprint_size(); // Never read
+	i32           size = creature->get_footprint_size(); // Never read
 
 	rect.top_left = creature->get_cell_position();
 	rect.bottom_right.column = rect.top_left.column + m_footprint_size;
@@ -203,7 +203,7 @@ void t_combat_terrain_map::refresh(t_map_rect_2d const& rect, t_combat_creature 
 }
 
 // Of a step, by the type of the terrain.
-static int const k_terrain_costs[] = {100, 100, 125, 150, 125, 150, 150, 100, 100};
+static i32 const k_terrain_costs[] = {100, 100, 125, 150, 125, 150, 150, 100, 100};
 
 void t_terrain_bit_cost_array::compute(t_combat_creature const& creature)
 {
@@ -214,7 +214,7 @@ void t_terrain_bit_cost_array::compute(t_combat_creature const& creature)
 
 	t_skill_mastery pathfinding = k_mastery_none;
 	t_hero const*   hero = creature.get_hero();
-	int             movement;
+	i32             movement;
 
 	if (hero != 0)
 		pathfinding = hero->get_skill(k_skill_pathfinding);

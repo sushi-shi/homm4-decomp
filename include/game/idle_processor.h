@@ -2,6 +2,7 @@
 #ifndef IDLE_PROCESSOR_H
 #define IDLE_PROCESSOR_H
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "game_time.h"
 
@@ -32,7 +33,7 @@ public:
 	void resume_idle_processing();
 	// Calls the processor that is due next. Returns how long the caller may wait
 	// before the next call.
-	static u32           run();
+	static u32 run();
 	void                 set_delay(u32 delay)
 	{
 		set_next_time(m_next_time - m_delay + delay);
@@ -50,12 +51,12 @@ protected:
 	virtual void on_idle() = 0;
 	void         remove();
 
-	u32                                    m_delay;
+	u32                          m_delay;
 	t_counted_ptr<t_idle_list>             m_active_processors; // sorted by their next times
 	t_counted_ptr<t_idle_list>             m_running_processors;
 	std::list<t_idle_processor*>::iterator m_position; // among the active ones; iterator() while it is not one of them
-	u32                                    m_next_time;
-	u32                                    m_suspend_count;
+	u32                          m_next_time;
+	u32                          m_suspend_count;
 };
 
 // One that is called whenever the game is idle.

@@ -38,14 +38,14 @@ public:
 
 // The first element that is not less than the key.
 template <class t_iterator, class t_key, class t_compare>
-t_iterator binary_find(t_iterator first, int count, t_key key, t_compare is_less)
+t_iterator binary_find(t_iterator first, i32 count, t_key key, t_compare is_less)
 {
-	int high = count;
-	int low = 0;
+	i32 high = count;
+	i32 low = 0;
 
 	while (true)
 	{
-		int middle = (low + high) >> 1;
+		i32 middle = (low + high) >> 1;
 
 		if (high <= low)
 			return first + middle;
@@ -88,7 +88,7 @@ bool t_bitmap_group_24::read(std::streambuf& stream, t_progress_handler* handler
 {
 	iterator ptr;
 
-	resize(get<unsigned short>(stream));
+	resize(get<u16>(stream));
 	if (handler != 0)
 		handler->increment(2);
 	for (ptr = begin(); ptr != end(); ptr++)
@@ -105,7 +105,7 @@ bool t_bitmap_group_24::write(std::streambuf& stream) const
 {
 	const_iterator ptr;
 
-	put<unsigned short>(stream, size());
+	put<u16>(stream, size());
 	for (ptr = begin(); ptr != end(); ptr++)
 	{
 		if (!ptr->write(stream))
@@ -151,9 +151,9 @@ void t_bitmap_group::offset(t_screen_point distance)
 	}
 }
 
-int t_bitmap_group::get_alpha_depth() const
+i32 t_bitmap_group::get_alpha_depth() const
 {
-	int            result = 0;
+	i32            result = 0;
 	const_iterator ptr = begin();
 	t_screen_rect  rect = (*ptr)->get_rect();
 

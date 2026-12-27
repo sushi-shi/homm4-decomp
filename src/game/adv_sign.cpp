@@ -18,8 +18,8 @@
 
 namespace
 {
-	int const k_map_version = 1;
-	int const k_version = 2;
+	i32 const k_map_version = 1;
+	i32 const k_version = 2;
 
 	t_object_registration<t_adv_sign> k_registration(k_adv_object_sign);
 
@@ -54,14 +54,14 @@ void t_adv_sign::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	play_music(music);
 }
 
-int t_adv_sign::get_version() const
+i32 t_adv_sign::get_version() const
 {
 	return k_version;
 }
 
 bool t_adv_sign::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -70,7 +70,7 @@ bool t_adv_sign::read_from_map(std::streambuf& stream, t_progress_handler* handl
 	return true;
 }
 
-bool t_adv_sign::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_sign::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version >= 1)
 		read_string16(stream, m_text);
@@ -89,7 +89,7 @@ bool t_adv_sign::write(std::streambuf& stream) const
 void t_adv_sign::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
 	t_skill_mastery level = get_information_level();
-	int             player_number = get_map()->get_local_player_number();
+	i32             player_number = get_map()->get_local_player_number();
 
 	if (level >= k_mastery_basic)
 		m_was_read[player_number] = true;

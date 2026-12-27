@@ -2,6 +2,7 @@
 #ifndef RECRUIT_DIALOG_H
 #define RECRUIT_DIALOG_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
@@ -26,10 +27,10 @@ class t_recruit_dialog : public t_bitmap_layer_window, public t_adventure_frame_
 {
 public:
 	// The price in gold is that of the creature if cost is negative.
-	t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, int available,
-	                 t_material_array const& funds, int cost);
+	t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, i32 available,
+                  t_material_array const& funds, i32 cost);
 
-	int get_amount() const
+	i32 get_amount() const
 	{
 		return m_count;
 	}
@@ -50,32 +51,32 @@ protected:
 		k_ability_icon_count = 4
 	};
 
-	t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, int available,
-	                 t_material_array const& funds, t_cached_ptr<t_bitmap_group> bitmaps, int cost);
+	t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, i32 available,
+                  t_material_array const& funds, t_cached_ptr<t_bitmap_group> bitmaps, i32 cost);
 
 	void           add_ability_icons();
 	void           add_cost_icons(std::string const& name, t_window_list& icons, std::vector<t_text_window*>& texts,
-	                              std::string const& keyword);
-	t_text_window* add_text(std::string const& text, std::string const& name, int lines, int line);
-	t_text_window* add_text(std::string const& text, std::string const& name, int lines);
-	t_text_window* add_text(int number, std::string const& name, int lines);
+                               std::string const& keyword);
+	t_text_window* add_text(std::string const& text, std::string const& name, i32 lines, i32 line);
+	t_text_window* add_text(std::string const& text, std::string const& name, i32 lines);
+	t_text_window* add_text(i32 number, std::string const& name, i32 lines);
 	void           cancel_clicked(t_button* button);
 	void           create_buttons();
 	void           create_icons();
 	void           create_text();
-	void           initialize(t_creature_type type, int available, t_material_array const& funds,
-	                          t_cached_ptr<t_bitmap_group> bitmaps, int cost);
+	void           initialize(t_creature_type type, i32 available, t_material_array const& funds,
+                           t_cached_ptr<t_bitmap_group> bitmaps, i32 cost);
 	void           maximum_clicked(t_button* button);
 	void           purchase_clicked(t_button* button);
 	void           set_ability_icons();
 	void           set_cost_windows(std::vector<t_text_window*>& texts, t_material_array const& cost);
-	void           set_creature(t_creature_type type, int available, int cost);
+	void           set_creature(t_creature_type type, i32 available, i32 cost);
 	void           set_stats();
-	void           slider_change(t_scrollbar* scrollbar, int position);
+	void           slider_change(t_scrollbar* scrollbar, i32 position);
 
 	t_counted_ptr<t_skill_icon>  m_ability_icons[k_ability_icon_count];
-	int                          m_count;
-	int                          m_available;
+	i32                          m_count;
+	i32                          m_available;
 	t_counted_ptr<t_text_window> m_available_text;
 	t_material_array             m_funds;
 	t_material_array             m_cost; // of one creature
@@ -85,7 +86,7 @@ protected:
 	t_creature_type              m_creature_type;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_cached_ptr<t_bitmap_group> m_material_icons;
-	int                          m_maximum; // that are there and can be paid
+	i32                          m_maximum; // that are there and can be paid
 	t_button*                    m_purchase_button;
 	t_counted_ptr<t_text_window> m_count_text;
 	t_counted_ptr<t_scrollbar>   m_scrollbar;
@@ -98,7 +99,7 @@ protected:
 	t_text_window*               m_movement_text;
 	t_text_window*               m_attack_text;
 	t_text_window*               m_defense_text;
-	int                          m_unknown_1a0[3]; // Unused
+	i32                          m_unknown_1a0[3]; // Unused
 	t_text_window*               m_speed_text;
 	t_counted_ptr<t_window>      m_unknown_1b0[4]; // Unused: the constructor shows them, nothing names them
 };

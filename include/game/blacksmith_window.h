@@ -2,6 +2,7 @@
 #ifndef BLACKSMITH_WINDOW_H
 #define BLACKSMITH_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "artifact.h"
 #include "artifact_type.h"
@@ -35,9 +36,9 @@ struct t_blacksmith_item_struct
 	t_button*               m_button; // the picture of the artifact: it buys one more
 	t_text_window*          m_count_window;
 	t_counted_ptr<t_window> m_unknown_70; // Unused
-	int                     m_count;
+	i32                     m_count;
 	t_counted_ptr<t_window> m_unknown_78; // Unused
-	int                     m_unknown_7c; // Unused
+	i32                     m_unknown_7c; // Unused
 	bool                    m_is_used;
 	t_button*               m_up_button;
 };
@@ -58,18 +59,18 @@ public:
 	virtual void on_materials_changed(); // the materials of the player have changed
 
 protected:
-	void              add_to_total_cost(int amount);
+	void              add_to_total_cost(i32 amount);
 	void              buy_click(t_button* button);
 	bool              check_buy_button_disable(); // true if the button is disabled
 	void              close_click(t_button* button);
 	void              create_creature_windows();
 	void              create_item_display(t_artifact_type artifact, t_window* parent, t_blacksmith_item_struct* item);
 	t_creature_stack* get_selected_creature();
-	void              hero_select(t_creature_array_window* window, int slot);
+	void              hero_select(t_creature_array_window* window, i32 slot);
 	void              item_clicked_down(t_button* button, t_blacksmith_item_struct* item);
 	void              item_clicked_up(t_button* button, t_blacksmith_item_struct* item);
 	void              show_current_creature();
-	void              subtract_from_total_cost(int amount);
+	void              subtract_from_total_cost(i32 amount);
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_cached_ptr<t_bitmap_group> m_town_bitmaps;
@@ -82,8 +83,8 @@ protected:
 	t_creature_array_window*     m_selected_window;
 	t_bitmap_layer_window*       m_portrait;
 	t_player*                    m_player;
-	int                          m_gold;
-	int                          m_total_cost;
+	i32                          m_gold;
+	i32                          m_total_cost;
 	t_text_window*               m_total_cost_window;
 	t_text_window*               m_gold_window;
 	t_button*                    m_buy_button;
@@ -94,7 +95,7 @@ class t_blacksmith_button : public t_button
 {
 public:
 	t_blacksmith_button(t_button* item_button, t_cached_ptr<t_button_bitmaps> const& bitmaps, t_screen_point point,
-	                    t_window* parent, std::string const& text);
+                     t_window* parent, std::string const& text);
 
 	virtual void left_button_down(t_mouse_event const& event);
 	virtual void left_button_up(t_mouse_event const& event);

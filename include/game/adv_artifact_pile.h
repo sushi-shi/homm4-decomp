@@ -5,6 +5,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "artifact.h"
 #include "bool_array.h"
@@ -29,17 +30,17 @@ public:
 	static bool is_good_creation_point(t_adv_map_point point, t_counted_ptr<t_adv_artifact_pile>& pile, t_adventure_map* map);
 	// Finds a cell next to the object, best one with a pile.
 	static bool scan_for_good_creation_point(t_adventure_object const& object, t_creature_array const& army,
-	                                         t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile);
+                                          t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile);
 
 	void add_artifacts(t_artifact_list const& artifacts, t_player* player, t_player* enemy);
 
 	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                              t_adventure_frame* frame);
+                               t_adventure_frame* frame);
 	virtual bool can_be_hidden() const;
-	virtual int  get_version() const;
+	virtual i32  get_version() const;
 	virtual bool is_deleted_by_deletion_marker() const;
-	virtual bool is_visible_to(int team) const;
-	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual bool is_visible_to(i32 team) const;
+	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 private:

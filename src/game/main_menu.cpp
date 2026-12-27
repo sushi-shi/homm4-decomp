@@ -204,9 +204,9 @@ t_external_string const k_text_campaign_carryin_data_not_available("campaign.car
 t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups,
                                         t_player_color color)
 {
-	int count = map->get_player_count();
+	i32 count = map->get_player_count();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		t_player_setup const& setup = setups[i];
 
@@ -220,13 +220,13 @@ t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_pl
 // human player before it, or by that of the first human if there is none before it.
 void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
 {
-	u32                   local_id = get_network_manager()->get_local_player_id();
-	int                   count = map->get_player_count();
+	u32         local_id = get_network_manager()->get_local_player_id();
+	i32                   count = map->get_player_count();
 	t_player_setup const* setup;
-	int                   i;
+	i32                   i;
 
 	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
-	u32                                          last_id = 0;
+	u32                                last_id = 0;
 
 	for (i = 0; i < count; i++)
 	{
@@ -244,7 +244,7 @@ void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup 
 		setup = find_player_setup(map, setups, player.get_color());
 
 		bool          is_computer = !setup->is_human;
-		u32           id = is_computer ? last_id : setup->network_id;
+		u32 id = is_computer ? last_id : setup->network_id;
 		bool          is_local = id == local_id;
 
 		if (!is_computer)
@@ -262,11 +262,11 @@ void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup 
 
 void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
 {
-	int count = map->get_player_count();
-	int i;
+	i32 count = map->get_player_count();
+	i32 i;
 
 	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
-	u32                                          last_id = 0;
+	u32                                last_id = 0;
 
 	for (i = 0; i < count; i++)
 	{
@@ -274,7 +274,7 @@ void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup con
 
 		if (player.is_computer())
 			break;
-		for (int j = 0; j < count; j++)
+		for (i32 j = 0; j < count; j++)
 		{
 			t_player_setup const& setup = setups[j];
 
@@ -293,7 +293,7 @@ void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup con
 
 	bool is_local = last_id == get_network_manager()->get_local_player_id();
 
-	for (int j = i; j < count; j++)
+	for (i32 j = i; j < count; j++)
 	{
 		t_player& player = *players[j];
 
@@ -305,9 +305,9 @@ void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup con
 // Every person of the new game chooses a password. Returns false if somebody has cancelled.
 bool request_player_passwords(t_adventure_map* map)
 {
-	int                       count = map->get_player_count();
+	i32                       count = map->get_player_count();
 	t_password_entry_listener listener;
-	int                       i;
+	i32                       i;
 
 	for (i = 0; i < count; i++)
 	{
@@ -320,7 +320,7 @@ bool request_player_passwords(t_adventure_map* map)
 
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_choose_password);
 
-		put(*message, static_cast<unsigned char>(color));
+		put(*message, static_cast<u8>(color));
 		if (!get_network_manager()->send(player.get_network_id(), message))
 			listener.remove_player(color);
 	}
@@ -420,9 +420,9 @@ void file_open_failure(t_campaign_file_ref const& file)
 void verify_external_strings()
 {
 #ifdef _DEBUG
-	int missing_count = t_external_string::load_all();
+	i32 missing_count = t_external_string::load_all();
 #else
-	int missing_count = 0;
+	i32 missing_count = 0;
 #endif
 
 	if (missing_count == 0)
@@ -437,17 +437,17 @@ namespace
 class t_item_locker
 {
 public:
-	t_item_locker(t_main_menu::t_item* items, int index);
+	t_item_locker(t_main_menu::t_item* items, i32 index);
 	~t_item_locker();
 
 private:
 	t_main_menu::t_item* m_items;
 };
 
-t_item_locker::t_item_locker(t_main_menu::t_item* items, int index)
+t_item_locker::t_item_locker(t_main_menu::t_item* items, i32 index)
 	: m_items(items)
 {
-	for (int i = 0; i < t_main_menu::k_item_count; i++)
+	for (i32 i = 0; i < t_main_menu::k_item_count; i++)
 	{
 		items[i].set_selected(i == index);
 		items[i].lock(true);
@@ -456,7 +456,7 @@ t_item_locker::t_item_locker(t_main_menu::t_item* items, int index)
 
 t_item_locker::~t_item_locker()
 {
-	for (int i = 0; i < t_main_menu::k_item_count; i++)
+	for (i32 i = 0; i < t_main_menu::k_item_count; i++)
 	{
 		m_items[i].lock(false);
 		m_items[i].set_selected(false);
@@ -467,19 +467,19 @@ t_item_locker::~t_item_locker()
 class t_menu_button : public t_button
 {
 public:
-	t_menu_button(t_screen_point point, int index, t_main_menu* menu);
+	t_menu_button(t_screen_point point, i32 index, t_main_menu* menu);
 
 	virtual void mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event);
 	virtual void mouse_move(t_mouse_event const& event);
 
 private:
 	t_main_menu* m_menu;
-	int          m_index;
+	i32          m_index;
 };
 }
 
 t_menu_button* create_menu_button(t_cached_ptr<t_bitmap_group> bitmaps, std::string name, t_main_menu* menu,
-                                  t_screen_point offset, int index)
+                                  t_screen_point offset, i32 index)
 {
 	t_screen_rect   rect;
 	t_bitmap_layer* layer = bitmaps->find(name + "_released");
@@ -541,7 +541,7 @@ void t_main_menu::t_item::set_selected(bool is_selected)
 	m_button->set_highlighted(is_selected);
 }
 
-t_menu_button::t_menu_button(t_screen_point point, int index, t_main_menu* menu)
+t_menu_button::t_menu_button(t_screen_point point, i32 index, t_main_menu* menu)
 	: t_button(point, menu)
 	, m_menu(menu)
 	, m_index(index)
@@ -618,7 +618,7 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 		dialog->add_close_button(saved_button, t_host_game::k_result_load_game);
 		dialog->open();
 
-		int result = dialog->run_modal();
+		i32 result = dialog->run_modal();
 
 		if (result == 0)
 			return;
@@ -646,14 +646,14 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 	}
 }
 
-void t_main_menu::select(int index)
+void t_main_menu::select(i32 index)
 {
-	for (int i = 0; i < k_item_count; i++)
+	for (i32 i = 0; i < k_item_count; i++)
 		m_items[i].set_selected(i == index);
 }
 
 // Never called: clicks a line of the menu.
-void t_main_menu::click(int index)
+void t_main_menu::click(i32 index)
 {
 	if (index >= 0)
 		m_items[index].click();
@@ -661,7 +661,7 @@ void t_main_menu::click(int index)
 		assert(false);
 }
 
-void t_main_menu::set_resolution(int width)
+void t_main_menu::set_resolution(i32 width)
 {
 	t_window_list::iterator it;
 
@@ -691,7 +691,7 @@ void t_main_menu::set_resolution(int width)
 }
 
 t_button* t_main_menu::create_group(std::string const& button_name, std::string const& text_layer, std::string const& text,
-                                    t_item& item, int index, t_handler_1<t_button*> handler, std::string help)
+                                    t_item& item, i32 index, t_handler_1<t_button*> handler, std::string help)
 {
 	t_help_block const& block = get_help_block("main_menu");
 	t_screen_rect       rect(0, 0, 100, 100);
@@ -715,21 +715,21 @@ t_button* t_main_menu::create_group(std::string const& button_name, std::string 
 	return button;
 }
 
-void t_main_menu::create_buttons(int width)
+void t_main_menu::create_buttons(i32 width)
 {
 	m_new_game_button = create_group("new_game", "new_game_text", k_text_new_game, m_items[k_item_new_game],
-	                                 k_item_new_game, bound_handler(*this, &t_main_menu::new_game_clicked), "new_game");
+                                  k_item_new_game, bound_handler(*this, &t_main_menu::new_game_clicked), "new_game");
 	create_group("load_game", "load_game_text", k_text_load_game, m_items[k_item_load_game], k_item_load_game,
-	             bound_handler(*this, &t_main_menu::load_game_clicked), "load_game");
+              bound_handler(*this, &t_main_menu::load_game_clicked), "load_game");
 	create_group("options", "options_text", k_text_options, m_items[k_item_options], k_item_options,
-	             bound_handler(*this, &t_main_menu::options_clicked), "options");
+              bound_handler(*this, &t_main_menu::options_clicked), "options");
 	create_group("quit", "quit_text", k_text_quit, m_items[k_item_quit], k_item_quit,
-	             bound_handler(*this, &t_main_menu::quit_clicked), "quit");
+              bound_handler(*this, &t_main_menu::quit_clicked), "quit");
 	m_multiplayer_button = create_group("network", "network_text", k_text_multiplayer, m_items[k_item_multiplayer],
-	                                    k_item_multiplayer, bound_handler(*this, &t_main_menu::multiplayer_clicked),
-	                                    "multiplayer");
+                                     k_item_multiplayer, bound_handler(*this, &t_main_menu::multiplayer_clicked),
+                                     "multiplayer");
 
-	int           font_size;
+	i32           font_size;
 	t_screen_rect rect;
 
 	if (width == 800)
@@ -773,13 +773,13 @@ void t_main_menu::new_game_clicked(t_button* button)
 		menu->add_item(k_text_campaign, add_argument(bound_handler(*this, &t_main_menu::start_campaign), k_original_game));
 	else
 	{
-		for (int i = get_installed_expansion(); i >= 0; i--)
+		for (i32 i = get_installed_expansion(); i >= 0; i--)
 		{
 			t_expansion_version version = static_cast<t_expansion_version>(i);
 
 			if (are_campaigns_available(version))
 				menu->add_item(k_text_new_campaigns[i],
-				               add_argument(bound_handler(*this, &t_main_menu::start_campaign), version));
+                   add_argument(bound_handler(*this, &t_main_menu::start_campaign), version));
 		}
 	}
 	menu->add_item(k_text_tutorial, bound_handler(*this, &t_main_menu::start_tutorial));
@@ -830,7 +830,7 @@ void t_main_menu::start_tutorial()
 	t_counted_ptr<t_new_map_options_dialog> dialog;
 
 	setups.resize(map_header.player_count);
-	for (int i = 0; i < map_header.player_count; i++)
+	for (i32 i = 0; i < map_header.player_count; i++)
 	{
 		if (map_header.can_be_human[i])
 		{
@@ -852,7 +852,7 @@ void t_main_menu::start_tutorial()
 		return;
 
 	t_counted_ptr<t_adventure_map> map = read_game_file(parent, file_header, ref, 0, k_difficulty_novice, setups.data(), 0,
-	                                                    t_counted_ptr<t_carryover_data>(), true, false);
+                                                     t_counted_ptr<t_carryover_data>(), true, false);
 
 #if HOMM4_FIX_BUGS
 	if (map.get() == 0)
@@ -881,7 +881,7 @@ bool start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version
 		if (!check_carryin_data(*header))
 			return false;
 		map = read_game_file(parent, *header, id, 0, difficulty, &setups[0], 0, header->create_carryover_data(),
-		                     guards_can_move, false);
+                       guards_can_move, false);
 #if HOMM4_FIX_BUGS
 		return map.get() != 0;
 #else
@@ -924,8 +924,8 @@ void t_main_menu::start_new_game(bool)
 }
 
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
-                                              t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
-                                              t_player_setup* setups, int turn_duration,
+                                              t_campaign_file_ref const& file, i32 scenario, t_difficulty difficulty,
+                                              t_player_setup* setups, i32 turn_duration,
                                               t_counted_const_ptr<t_carryover_data> carryover, bool guards_can_move,
                                               bool is_password_protected)
 {
@@ -951,7 +951,7 @@ t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_
 		// The size of the map stands behind its data.
 		stream->pubseekpos(header.get_map_data_end(scenario) - std::streamoff(4));
 
-		int data_size = get<int>(*stream);
+		i32 data_size = get<i32>(*stream);
 
 		stream->pubseekpos(header.get_map_data_start(scenario));
 
@@ -1015,7 +1015,7 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 	try
 	{
 		map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration,
-		                          header.guards_can_move, header.expansion);
+                            header.guards_can_move, header.expansion);
 		result = map->read(filter, handler, players);
 	}
 	catch (t_adventure_map::t_read_failure_no_message&)
@@ -1060,7 +1060,7 @@ void set_local_player(u32 player_id, t_counted_ptr<t_adventure_map> map)
 		return;
 	std::vector<t_counted_ptr<t_player> > const& players = adventure_map->get_players();
 
-	for (int i = 0; i < players.size(); i++)
+	for (i32 i = 0; i < players.size(); i++)
 	{
 		t_player& player = *players[i];
 
@@ -1087,7 +1087,7 @@ t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, u32 player_id
 
 	t_progress_bar_dialog* progress = new t_progress_bar_dialog(parent, k_text_receiving_label);
 	t_progress_handler*    handler = progress->get_handler();
-	int                    size = 0;
+	i32                    size = 0;
 
 	stream >> size;
 
@@ -1164,7 +1164,7 @@ t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure
 	}
 	assert(!setups.empty());
 	return read_game_file(parent, *header, file, map->get_map_number(), map->get_player_difficulty(), &setups[0],
-	                      map->get_turn_duration_index(), map->get_carry_in_data(), map->guards_can_move(), false);
+                       map->get_turn_duration_index(), map->get_carry_in_data(), map->guards_can_move(), false);
 }
 
 // The map after the one that was won. Unset after the last one, and also after "Cancel" in the
@@ -1195,7 +1195,7 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 		dialog->run_modal();
 	}
 
-	int scenario = map.get_map_number() + 1;
+	i32 scenario = map.get_map_number() + 1;
 
 	if (scenario >= header->get_map_count())
 	{
@@ -1220,7 +1220,7 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 	{
 		t_map_header const& next_header = header->get_map_header(scenario);
 		bool                has_human = false;
-		int                 i;
+		i32                 i;
 
 		for (i = 0; !has_human && i < k_max_players; i++)
 		{
@@ -1250,7 +1250,7 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 		}
 	}
 	return read_game_file(parent, *header, file, scenario, map.get_player_difficulty(), &setups[0], 0,
-	                      map.build_carry_out_data(), map.guards_can_move(), map.is_password_protected());
+                       map.build_carry_out_data(), map.guards_can_move(), map.is_password_protected());
 }
 
 void launch_saved_game(t_counted_ptr<t_adventure_map> map)
@@ -1380,7 +1380,7 @@ void t_main_menu::net_join(std::string const& player_name, t_network_address con
 	m_message_dialog->add_cancel_button();
 	m_message_dialog->open();
 
-	int                                     result = m_message_dialog->run_modal();
+	i32                                     result = m_message_dialog->run_modal();
 	t_owned_ptr<t_connection_result_holder> holder(new t_connection_result_holder);
 
 	switch (result)
@@ -1441,7 +1441,7 @@ void t_main_menu::host_game(bool is_lan)
 {
 	t_counted_ptr<t_main_menu> self = this;
 	t_counted_ptr<t_host_game> dialog = new t_host_game(this, is_lan);
-	int                        result = dialog->run_modal();
+	i32                        result = dialog->run_modal();
 
 	if (result == 0)
 		return;
@@ -1562,7 +1562,7 @@ void t_main_menu::net_host(bool is_new_game)
 				return;
 			}
 			description.set_application_data(header.map_name, header.description, header.map_difficulty, has_password,
-			                                 header.expansion);
+                                    header.expansion);
 			if (!manager->start_host(m_game_info->m_player_name, description, *address))
 			{
 				terminate_network();
@@ -1608,7 +1608,7 @@ void t_main_menu::replay_intro_clicked(t_expansion_version version)
 
 	t_cinematic_window* window = new t_cinematic_window(t_window::get_main_window());
 	bool                selects_sound_track = false;
-	int                 sound_track = 0;
+	i32                 sound_track = 0;
 
 	if (k_text_cinematic_sound_track.c_str() != 0)
 	{
@@ -1616,7 +1616,7 @@ void t_main_menu::replay_intro_clicked(t_expansion_version version)
 		selects_sound_track = true;
 	}
 	window->init_bink(window, k_intro_names[version], std::string(), *k_intro_texts[version], k_intro_frames[version],
-	                  selects_sound_track, sound_track);
+                   selects_sound_track, sound_track);
 	window->run_modal(true);
 	set_visible(true);
 	play_music(music);
@@ -1629,16 +1629,16 @@ void t_main_menu::options_clicked(t_button* button)
 	menu->add_item(k_text_settings, bound_handler(*this, &t_main_menu::settings_clicked));
 	menu->add_item(k_text_high_score, bound_handler(*this, &t_main_menu::high_score_clicked));
 	menu->add_item(k_text_replay_intro,
-	               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_original_game));
+                add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_original_game));
 
-	int expansion = get_installed_expansion();
+	i32 expansion = get_installed_expansion();
 
 	if (expansion >= k_gathering_storm && cinematic_exists(k_intro_names[k_gathering_storm]))
 		menu->add_item(k_text_replay_storm_intro,
-		               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_gathering_storm));
+                 add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_gathering_storm));
 	if (expansion >= k_winds_of_war && cinematic_exists(k_intro_names[k_winds_of_war]))
 		menu->add_item(k_text_replay_x2_intro,
-		               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_winds_of_war));
+                 add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_winds_of_war));
 	menu->add_item(k_text_credits, bound_handler(*this, &t_main_menu::credits_clicked));
 	menu->open(to_client(button->get_screen_rect()).top_left());
 }
@@ -1690,7 +1690,7 @@ void t_main_menu::credits_clicked()
 {
 	t_screen_rect const& rect = m_bitmaps->find("credits")->get_rect();
 	t_cinematic_window*  window = new t_cinematic_window(this);
-	int                  i;
+	i32                  i;
 
 	window->init_text_only(k_text_game_credits, rect, 90000, t_pixel_24(255, 255, 255), true, t_pixel_24(0, 0, 0));
 	for (i = 0; i < k_item_count; i++)
@@ -1724,7 +1724,7 @@ void t_main_menu::quit_clicked(t_button* button)
 	}
 }
 
-bool t_main_menu::menu_click(int item)
+bool t_main_menu::menu_click(i32 item)
 {
 	switch (item)
 	{
@@ -1792,10 +1792,10 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 	switch (get<t_network_message_type>(*message))
 	{
 	case k_message_connected:
-		net_async_connected(get<int>(*message));
+		net_async_connected(get<i32>(*message));
 		return true;
 	case k_message_disconnected:
-		net_async_disconnected(get<int>(*message));
+		net_async_disconnected(get<i32>(*message));
 		return true;
 	case k_message_map_replaced:
 		net_start_receive_game(message);
@@ -1858,14 +1858,14 @@ void t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message> messag
 
 void t_main_menu::net_choose_password(t_network_message* message)
 {
-	t_player_color color = static_cast<t_player_color>(get<unsigned char>(*message));
+	t_player_color color = static_cast<t_player_color>(get<u8>(*message));
 
 	m_password_dialog = new t_dialog_password(true, color, 0);
 
 	bool                             has_password = m_password_dialog->run_modal() != 0;
 	t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_chosen);
 
-	put(*answer, static_cast<unsigned char>(color));
+	put(*answer, static_cast<u8>(color));
 	put(*answer, has_password);
 	if (has_password)
 		write_string16(*answer, m_password_dialog->get_password());
@@ -1874,17 +1874,17 @@ void t_main_menu::net_choose_password(t_network_message* message)
 
 void t_main_menu::net_enter_password(t_network_message* message)
 {
-	t_player_color color = static_cast<t_player_color>(get<unsigned char>(*message));
+	t_player_color color = static_cast<t_player_color>(get<u8>(*message));
 
 	m_password_dialog = new t_dialog_password(false, color, 0);
 
-	int result = m_password_dialog->run_modal();
+	i32 result = m_password_dialog->run_modal();
 
 	if (result == 0)
 	{
 		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_cancelled);
 
-		put(*answer, static_cast<unsigned char>(color));
+		put(*answer, static_cast<u8>(color));
 		get_network_manager()->send(0, answer);
 		if (m_message_dialog)
 			m_message_dialog->close_click_result(0, 0);
@@ -1893,7 +1893,7 @@ void t_main_menu::net_enter_password(t_network_message* message)
 	{
 		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_entered);
 
-		put(*answer, static_cast<unsigned char>(color));
+		put(*answer, static_cast<u8>(color));
 		write_string16(*answer, m_password_dialog->get_password());
 		get_network_manager()->send(message->get_sender_id(), answer);
 	}
@@ -1908,7 +1908,7 @@ void t_main_menu::net_password_cancelled(t_network_message* message)
 	if (m_password_dialog != 0)
 		m_password_dialog->close_with_result(-1);
 
-	t_player_color color = static_cast<t_player_color>(get<unsigned char>(*message));
+	t_player_color color = static_cast<t_player_color>(get<u8>(*message));
 
 	ok_dialog(replace_keywords(k_text_password_entry_cancelled, "%color", get_player_color_name(color)));
 }

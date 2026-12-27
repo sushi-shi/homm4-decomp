@@ -20,7 +20,7 @@
 #include "town_type.h"
 
 // A random artifact on the map is at most a major one.
-int const k_random_artifact_level_count = k_artifact_major + 1;
+i32 const k_random_artifact_level_count = k_artifact_major + 1;
 
 namespace
 {
@@ -65,7 +65,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_random_shrine, "random_shrine",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_bridge_properties()
@@ -102,7 +102,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_conservatory, "conservatory", ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_coliseum_properties()
@@ -113,7 +113,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_coliseum, "coliseum", ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_mine_properties()
@@ -152,7 +152,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_abandoned_mine, "abandoned_mine",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_vein_properties()
@@ -191,7 +191,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_exhausted_mine, "exhausted_mine",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_material_pile_properties()
@@ -207,7 +207,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_material_pile, "material_pile",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_weekly_material_generator_properties()
@@ -223,8 +223,8 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_weekly_material_generator, "weekly_material_generator",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array),
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_decorative_properties()
@@ -390,7 +390,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_decorative, "decorative", ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_teacher_properties()
@@ -408,7 +408,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_teacher, "teacher", ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_magic_gem_properties()
@@ -421,7 +421,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_magic_gem, "magic_gem", ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_fountain_properties()
@@ -436,7 +436,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_fountain, "fountain", ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_school_properties()
@@ -465,7 +465,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_movement_booster, "movement_booster",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_pathfinder_properties()
@@ -479,7 +479,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_pathfinder, "pathfinder", ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_mana_recharger_properties()
@@ -494,7 +494,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_mana_recharger, "mana_recharger",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_creature_bank_properties()
@@ -524,7 +524,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_creature_bank, "creature_bank",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_tower_properties()
@@ -596,7 +596,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_keymaster_tent, "keymaster_tent",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_obelisk_properties(t_adv_object_type type, std::string const& keyword)
@@ -655,7 +655,7 @@ namespace
 				k_major_subtype_properties_array[type] = t_major(get_keyword(type));
 		}
 		return t_adv_object_type_properties(k_adv_object_artifact, "artifact", k_artifact_type_count,
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_artifact_pile_properties()
@@ -666,7 +666,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_artifact_pile, "artifact_pile",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_random_artifact_properties()
@@ -681,7 +681,7 @@ namespace
 				k_major_subtype_properties_array[level] = t_major(get_keyword(level));
 		}
 		return t_adv_object_type_properties(k_adv_object_random_artifact, "random_artifact",
-		                                    k_random_artifact_level_count, k_major_subtype_properties_array);
+                                      k_random_artifact_level_count, k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_creature_dwelling_properties()
@@ -764,7 +764,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_creature_dwelling, "creature_dwelling",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array), k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_random_creature_dwelling_properties()
@@ -777,8 +777,8 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_random_creature_dwelling, "random_creature_dwelling",
-		                                    ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      ELEMENTS_OF(k_major_subtype_properties_array),
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_hut_of_the_magi_properties(t_adv_object_type type, std::string const& keyword)
@@ -793,7 +793,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(type, keyword, ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_treasure_properties()
@@ -806,7 +806,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_treasure, "treasure", ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_seers_hut_properties()
@@ -835,7 +835,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_seers_hut, "seers_hut", ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	// The last one, for a flag that no player owns, has no keyword.
@@ -851,7 +851,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_victory_flag, "victory_flag", ELEMENTS_OF(k_major_subtype_properties_array),
-		                                    k_major_subtype_properties_array);
+                                      k_major_subtype_properties_array);
 	}
 
 	t_adv_object_type_properties get_chain_properties()
@@ -882,7 +882,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_garrison, "garrison", ELEMENTS_OF(k_major_subtype_properties),
-		                                    k_major_subtype_properties);
+                                      k_major_subtype_properties);
 	}
 
 	t_adv_object_type_properties get_random_monster_properties()
@@ -895,7 +895,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_random_monster, "random_monster",
-		                                    ELEMENTS_OF(k_major_subtype_properties), k_major_subtype_properties);
+                                      ELEMENTS_OF(k_major_subtype_properties), k_major_subtype_properties);
 	}
 
 	t_adv_object_type_properties get_subterranean_gate_properties()
@@ -906,7 +906,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_subterranean_gate, "subterranean_gate",
-		                                    ELEMENTS_OF(k_major_subtype_properties), k_major_subtype_properties);
+                                      ELEMENTS_OF(k_major_subtype_properties), k_major_subtype_properties);
 	}
 
 	t_adv_object_type_properties get_system_adv_object_properties()
@@ -916,7 +916,7 @@ namespace
 		};
 
 		return t_adv_object_type_properties(k_adv_object_system_adv_object, "system_object",
-		                                    ELEMENTS_OF(k_major_subtype_properties), k_major_subtype_properties);
+                                      ELEMENTS_OF(k_major_subtype_properties), k_major_subtype_properties);
 	}
 
 	// By number.
@@ -925,7 +925,7 @@ namespace
 	public:
 		t_properties_array();
 
-		t_adv_object_type_properties const& operator[](int type) const
+		t_adv_object_type_properties const& operator[](i32 type) const
 		{
 			return m_properties[type];
 		}
@@ -1018,7 +1018,7 @@ namespace
 			t_adv_object_type_properties(k_adv_object_random_tome, "random_tome"),
 			get_random_town_properties(k_adv_object_random_town, "random_town"),
 			t_adv_object_type_properties(k_adv_object_random_weekly_material_generator,
-			                             "random_weekly_material_generator"),
+                                "random_weekly_material_generator"),
 			t_adv_object_type_properties(k_adv_object_rainbow, "rainbow"),
 			t_adv_object_type_properties(k_adv_object_sacred_grove, "sacred_grove"),
 			t_adv_object_type_properties(k_adv_object_sanctuary, "sanctuary"),
@@ -1053,7 +1053,7 @@ namespace
 			t_adv_object_type_properties(k_adv_object_whirlpool, "whirlpool")
 		};
 
-		for (int i = 0; i < ELEMENTS_OF(k_properties_array); i++)
+		for (i32 i = 0; i < ELEMENTS_OF(k_properties_array); i++)
 			m_properties[k_properties_array[i].get_type()] = k_properties_array[i];
 #ifndef NDEBUG
 		for (i = 0; i < k_adv_object_type_count; i++)
@@ -1063,10 +1063,10 @@ namespace
 }
 
 t_adv_object_major_subtype_properties::t_adv_object_major_subtype_properties(
-	std::string const& keyword, int subtype_count, t_adv_object_minor_subtype_properties const* subtypes)
+	std::string const& keyword, i32 subtype_count, t_adv_object_minor_subtype_properties const* subtypes)
 	: m_keyword(keyword), m_subtype_count(subtype_count), m_subtypes(subtypes)
 {
-	int i;
+	i32 i;
 
 	assert(m_subtype_count >= 0);
 	assert(m_subtype_count == 0 || m_subtypes != 0);
@@ -1074,7 +1074,7 @@ t_adv_object_major_subtype_properties::t_adv_object_major_subtype_properties(
 		m_subtype_map[m_subtypes[i].get_keyword()] = i;
 }
 
-int t_adv_object_major_subtype_properties::get_subtype_value(std::string const& keyword) const
+i32 t_adv_object_major_subtype_properties::get_subtype_value(std::string const& keyword) const
 {
 	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);
 
@@ -1090,11 +1090,11 @@ t_adv_object_type_properties::t_adv_object_type_properties()
 }
 
 t_adv_object_type_properties::t_adv_object_type_properties(t_adv_object_type type, std::string const& keyword,
-                                                           int                                          subtype_count,
+                                                           i32                                          subtype_count,
                                                            t_adv_object_major_subtype_properties const* subtypes)
 	: m_keyword(keyword), m_subtype_count(subtype_count), m_subtypes(subtypes), m_type(type)
 {
-	int i;
+	i32 i;
 
 	assert(m_subtype_count >= 0);
 	assert(m_subtype_count == 0 || m_subtypes != 0);
@@ -1102,7 +1102,7 @@ t_adv_object_type_properties::t_adv_object_type_properties(t_adv_object_type typ
 		m_subtype_map[subtypes[i].get_keyword()] = i;
 }
 
-int t_adv_object_type_properties::get_subtype_value(std::string const& keyword) const
+i32 t_adv_object_type_properties::get_subtype_value(std::string const& keyword) const
 {
 	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);
 
@@ -1153,7 +1153,7 @@ t_qualified_adv_object_type::t_qualified_adv_object_type()
 {
 }
 
-t_qualified_adv_object_type::t_qualified_adv_object_type(t_adv_object_type type, int major_subtype, int minor_subtype)
+t_qualified_adv_object_type::t_qualified_adv_object_type(t_adv_object_type type, i32 major_subtype, i32 minor_subtype)
 	: m_type(type), m_major_subtype(major_subtype), m_minor_subtype(minor_subtype)
 {
 #ifndef NDEBUG
@@ -1223,13 +1223,13 @@ bool operator<=(t_qualified_adv_object_type const& left, t_qualified_adv_object_
 // of the letters does not matter.
 bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 {
-	int type_num;
-	int major_subtype;
-	int minor_subtype;
+	i32 type_num;
+	i32 major_subtype;
+	i32 minor_subtype;
 
 	try
 	{
-		int version = get<unsigned short>(stream);
+		i32 version = get<u16>(stream);
 
 		if (version < 0 || version > 0)
 			return false;
@@ -1238,11 +1238,11 @@ bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 		std::string major_keyword;
 		std::string minor_keyword;
 
-		type_num = get<unsigned short>(stream);
+		type_num = get<u16>(stream);
 		stream >> type_keyword;
-		major_subtype = get<unsigned short>(stream);
+		major_subtype = get<u16>(stream);
 		stream >> major_keyword;
-		minor_subtype = get<unsigned short>(stream);
+		minor_subtype = get<u16>(stream);
 		stream >> minor_keyword;
 		if (type_num < 0 || type_num >= k_adv_object_type_count)
 		{
@@ -1277,7 +1277,7 @@ bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 
 			if (major_keyword != major_properties->get_keyword())
 			{
-				int value = properties->get_subtype_value(major_keyword);
+				i32 value = properties->get_subtype_value(major_keyword);
 
 				if (value >= 0)
 				{
@@ -1295,7 +1295,7 @@ bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 
 				if (minor_keyword != minor_properties.get_keyword())
 				{
-					int value = major_properties->get_subtype_value(minor_keyword);
+					i32 value = major_properties->get_subtype_value(minor_keyword);
 
 					if (value >= 0)
 						minor_subtype = value;
@@ -1324,7 +1324,7 @@ bool write(std::streambuf& stream, t_qualified_adv_object_type const& type)
 {
 	try
 	{
-		put<unsigned short>(stream, 0);
+		put<u16>(stream, 0);
 
 		t_adv_object_type_properties const& properties = get_adv_object_type_properties(type.get());
 		std::string                         type_keyword = properties.get_keyword();
@@ -1345,11 +1345,11 @@ bool write(std::streambuf& stream, t_qualified_adv_object_type const& type)
 				minor_keyword = minor_properties.get_keyword();
 			}
 		}
-		put<unsigned short>(stream, type.get());
+		put<u16>(stream, type.get());
 		stream << type_keyword;
-		put<unsigned short>(stream, type.major_subtype());
+		put<u16>(stream, type.major_subtype());
 		stream << major_keyword;
-		put<unsigned short>(stream, type.minor_subtype());
+		put<u16>(stream, type.minor_subtype());
 		stream << minor_keyword;
 	}
 	catch (t_streambuf_write_failure const&)

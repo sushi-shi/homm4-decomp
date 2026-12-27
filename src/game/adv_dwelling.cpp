@@ -38,11 +38,11 @@
 
 namespace
 {
-	int const          k_map_version = 2;
-	int const          k_random_map_version = 3;
-	int const          k_version = 6;
-	int const          k_creature_level_count = 5;
-	unsigned int const k_old_population_unit = 256; // of a creature
+	i32 const          k_map_version = 2;
+	i32 const          k_random_map_version = 3;
+	i32 const          k_version = 6;
+	i32 const          k_creature_level_count = 5;
+	u32 const k_old_population_unit = 256; // of a creature
 
 	// The names of the models, by the creatures that live there.
 	char const* const k_model_names[k_creature_count] = {
@@ -122,7 +122,7 @@ namespace
 		"",
 	};
 
-	static int g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
+	static i32 g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
 
 	t_register_with_type<t_adv_dwelling> g_dwelling_registration(k_adv_object_creature_dwelling);
 	t_object_registration<t_random_adv_dwelling> g_random_dwelling_registration(k_adv_object_random_creature_dwelling);
@@ -137,15 +137,15 @@ namespace
 
 	// The addition that brought the dwelling of the creature. Those of the first
 	// one came with the second.
-	int get_dwelling_expansion(t_creature_type type)
+	i32 get_dwelling_expansion(t_creature_type type)
 	{
-		int expansion = get_traits(type).expansion;
+		i32 expansion = get_traits(type).expansion;
 
 		return expansion == 1 ? 2 : expansion;
 	}
 
 	// Any creature of the level that has a dwelling.
-	t_creature_type pick_creature_type(int level)
+	t_creature_type pick_creature_type(i32 level)
 	{
 		assert(level > 0 && level <= k_creature_level_count);
 
@@ -164,7 +164,7 @@ namespace
 				if (get_dwelling_expansion(type) > get_installed_expansion())
 					continue;
 
-				int creature_level = get_traits(type).level;
+				i32 creature_level = get_traits(type).level;
 
 				assert(creature_level > 0 && creature_level <= k_creature_level_count);
 				creatures[creature_level - 1].push_back(type);
@@ -178,12 +178,12 @@ namespace
 		return choices[random(choices.size())];
 	}
 
-	inline int to_base_class_map_format_version(int version)
+	inline i32 to_base_class_map_format_version(i32 version)
 	{
 		return version;
 	}
 
-	inline int to_base_class_save_format_version(int version)
+	inline i32 to_base_class_save_format_version(i32 version)
 	{
 		if (version == 0)
 			return 0;
@@ -192,7 +192,7 @@ namespace
 		return 2;
 	}
 
-	inline int random_to_base_class_map_format_version(int version)
+	inline i32 random_to_base_class_map_format_version(i32 version)
 	{
 		if (version == 0)
 			return 0;
@@ -214,7 +214,7 @@ t_adv_dwelling::t_adv_dwelling(std::string const& model_name, t_qualified_adv_ob
 {
 	set_initial_values(static_cast<t_creature_type>(type.major_subtype()));
 	if (get_installed_expansion() < 2
-	    && get_traits(static_cast<t_creature_type>(type.major_subtype())).expansion > 0)
+     && get_traits(static_cast<t_creature_type>(type.major_subtype())).expansion > 0)
 	{
 		ok_dialog(k_map_needs_second_addition);
 		throw t_adventure_map::t_read_failure_no_message();
@@ -223,7 +223,7 @@ t_adv_dwelling::t_adv_dwelling(std::string const& model_name, t_qualified_adv_ob
 
 bool t_adv_dwelling::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -235,12 +235,12 @@ bool t_adv_dwelling::read_from_map(std::streambuf& stream, t_progress_handler* h
 	return true;
 }
 
-int t_adv_dwelling::get_version() const
+i32 t_adv_dwelling::get_version() const
 {
 	return k_version;
 }
 
-bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 1)
 		return true;
@@ -253,21 +253,21 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 	}
 	if (version < 4)
 	{
-		int creature_type = get<short>(stream); // only to get past it in the file
-		int creature_count = get<int>(stream); // only to get past it in the file
+		i32 creature_type = get<i16>(stream); // only to get past it in the file
+		i32 creature_count = get<i32>(stream); // only to get past it in the file
 
 		if (get_owner_number() < 0)
 			set_initial_values(static_cast<t_creature_type>(type.major_subtype()));
 	}
 	else if (version < 6)
 	{
-		int army_version = get<signed char>(stream);
+		i32 army_version = get<i8>(stream);
 
 		t_creature_array::read_version(stream, army_version);
 	}
 	else
 		t_creature_array::read(stream);
-	m_population = get<int>(stream);
+	m_population = get<i32>(stream);
 	if (version < 5)
 		m_population = m_population * k_population_unit / k_old_population_unit;
 	return true;
@@ -280,14 +280,14 @@ bool t_adv_dwelling::write(std::streambuf& stream) const
 	if (!t_owned_scriptable_adv_object::write(stream))
 		return false;
 	t_creature_array::write(stream);
-	put<int>(stream, m_population);
+	put<i32>(stream, m_population);
 	return true;
 }
 
 void t_adv_dwelling::set_initial_values(t_creature_type type)
 {
 	t_creature_traits const& traits = get_traits(type);
-	int                      experience = g_guard_experience[traits.level - 1];
+	i32                      experience = g_guard_experience[traits.level - 1];
 
 	clear();
 	if (get_owner_number() < 0 && experience > 0)
@@ -295,7 +295,7 @@ void t_adv_dwelling::set_initial_values(t_creature_type type)
 	m_population = traits.growth * k_population_unit;
 }
 
-void t_adv_dwelling::grow(int population)
+void t_adv_dwelling::grow(i32 population)
 {
 	m_population += population;
 }
@@ -306,7 +306,7 @@ void t_adv_dwelling::process_new_day()
 		t_creature_array::process_new_day(true);
 	else
 	{
-		int growth = get_traits(get_creature_type()).growth;
+		i32 growth = get_traits(get_creature_type()).growth;
 
 		grow(growth);
 	}
@@ -328,7 +328,7 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 	std::string              text;
 	t_creature_type          type = get_creature_type();
 	t_creature_traits const& traits = get_traits(type); // Never read
-	int                      player_number = army->get_owner_number();
+	i32                      player_number = army->get_owner_number();
 
 	if (player_number >= 0)
 		m_visited[player_number] = true;
@@ -402,7 +402,7 @@ void t_adv_dwelling::on_combat_end(t_army* army, t_combat_result result, t_creat
 
 void t_adv_dwelling::visit(t_army* army, t_adventure_frame* frame)
 {
-	int       player_number = army->get_owner_number();
+	i32       player_number = army->get_owner_number();
 	t_player* player = army->get_owner();
 
 	if (player_number != get_owner_number())
@@ -455,8 +455,8 @@ void t_adv_dwelling::run_recruit_dialog(t_window* parent, t_adventure_frame* fra
 {
 	t_creature_type          type = get_creature_type();
 	t_creature_traits const& traits = get_traits(type);
-	int                      count = m_population / k_population_unit;
-	int                      cost = traits.cost[k_gold] * count;
+	i32                      count = m_population / k_population_unit;
+	i32                      cost = traits.cost[k_gold] * count;
 
 	cost /= count;
 	cost = (cost * (100 - army.get_recruitment_discount()) + 50) / 100;
@@ -479,7 +479,7 @@ void t_adv_dwelling::run_recruit_dialog(t_window* parent, t_adventure_frame* fra
 
 void t_adv_dwelling::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
-	int                           player_number = get_map()->get_local_player_number();
+	i32                           player_number = get_map()->get_local_player_number();
 	std::string                   text;
 	t_window*                     main_window = t_window::get_main_window();
 	t_screen_point                point = event.screen_point;
@@ -505,13 +505,13 @@ void t_adv_dwelling::right_click(t_mouse_event const& event, t_adventure_frame* 
 		text = get_text("help_visited");
 	else
 	{
-		int         count = 0;
+		i32         count = 0;
 		std::string guards;
 		bool        approximate = level < k_mastery_advanced;
 
 		text = get_text("help_guarded");
 		dialog->add_creatures(*this, approximate);
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		for (i32 i = 0; i < t_creature_array::k_size; i++)
 			count += (*this)[i].get_number();
 		if (approximate)
 			guards = get_army_size_name(count, k_article_indefinite) + " " + get_creature_name(type, 2, false, false);
@@ -530,7 +530,7 @@ void t_adv_dwelling::right_click(t_mouse_event const& event, t_adventure_frame* 
 	popup->fit_to_parent_rect();
 }
 
-void t_adv_dwelling::set_owner(int player_number)
+void t_adv_dwelling::set_owner(i32 player_number)
 {
 	if (get_owner() != 0)
 		get_owner()->remove(this);
@@ -574,7 +574,7 @@ void t_adv_dwelling::destroy()
 	t_owned_scriptable_adv_object::destroy();
 }
 
-bool t_adv_dwelling::preplacement(t_adventure_map& map, int pass)
+bool t_adv_dwelling::preplacement(t_adventure_map& map, i32 pass)
 {
 	t_player* player = map.get_player(get_player_color());
 
@@ -591,7 +591,7 @@ void t_adv_dwelling::place(t_adventure_map& map, t_adv_map_point const& point)
 // Retail bug: a week brings half of the growth in creatures, but `count` is that in the units of
 // the population, 14 for a creature. So a dwelling that is not the player's own is worth what it
 // gives in 14 weeks. A mine counts for three days.
-float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	t_player* player = army.get_owner();
 
@@ -616,8 +616,8 @@ float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const&
 			value -= lost_value;
 		}
 
-		int        growth = get_traits(get_creature_type()).growth;
-		int        count = growth * k_population_unit / 2;
+		i32        growth = get_traits(get_creature_type()).growth;
+		i32        count = growth * k_population_unit / 2;
 		t_creature creature(get_creature_type(), count);
 		float      result = (creature.ai_value() + value) * scale;
 
@@ -660,7 +660,7 @@ t_random_adv_dwelling::t_random_adv_dwelling(std::string const& model_name)
 
 bool t_random_adv_dwelling::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_random_map_version)
 		return false;
@@ -686,7 +686,7 @@ void t_random_adv_dwelling::place(t_adventure_map& map, t_adv_map_point const& p
 	dwelling->place(map, point);
 }
 
-bool t_random_adv_dwelling::preplacement(t_adventure_map& map, int pass)
+bool t_random_adv_dwelling::preplacement(t_adventure_map& map, i32 pass)
 {
 	if (t_owned_scriptable_adv_object::preplacement(map, pass))
 		return true;
@@ -702,8 +702,8 @@ bool t_random_adv_dwelling::preplacement(t_adventure_map& map, int pass)
 	{
 		m_creature_type = pick_creature_type(get_creature_level());
 		if ((alignment == t_linkage_data::k_link_random
-		     || get_traits(m_creature_type).alignment == t_linkage_data::link_alignment_to_town_type(alignment))
-		    && get_dwelling_expansion(m_creature_type) <= map.get_expansion_version())
+       || get_traits(m_creature_type).alignment == t_linkage_data::link_alignment_to_town_type(alignment))
+      && get_dwelling_expansion(m_creature_type) <= map.get_expansion_version())
 			found = true;
 	}
 	return false;

@@ -29,7 +29,7 @@
 
 #include <assert.h>
 
-enum t_temple_result : int
+enum t_temple_result : i32
 {
 	k_temple_negative, // nobody can pray here
 	k_temple_empty,    // all have done it
@@ -39,7 +39,7 @@ enum t_temple_result : int
 
 namespace
 {
-	int const k_random_map_version = 1;
+	i32 const k_random_map_version = 1;
 
 	char const* k_model_name[] =
 	{
@@ -64,7 +64,7 @@ t_adv_temple::t_adv_temple(t_town_type alignment)
 {
 }
 
-static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_object_type const& type, t_basic_dialog* dialog)
+static void show_bonus(t_creature_stack& stack, i32 amount, t_qualified_adv_object_type const& type, t_basic_dialog* dialog)
 {
 	t_screen_rect  rect;
 	t_screen_point center;
@@ -79,8 +79,8 @@ static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_obje
 	center.x = icon->get_width() / 2;
 	center.y = icon->get_height() + 5;
 
-	int const     k_text_width = 34;
-	int const     k_text_height = 18;
+	i32 const     k_text_width = 34;
+	i32 const     k_text_height = 18;
 	std::string   text;
 	t_screen_rect text_rect(-k_text_width / 2, 0, k_text_width / 2, k_text_height);
 
@@ -119,7 +119,7 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	t_creature_array& creatures = army->get_creatures();
 	std::string       text;
 	t_basic_dialog*   dialog = new t_basic_dialog(0); // Retail bug: for an army of the computer it is never deleted
-	int               i;
+	i32               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -131,7 +131,7 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 		t_alignment_relationship relationship = get_alignment_relationship(creatures[i].get_alignment(), get_alignment());
 
 		if (!creatures[i].has_temporary_bonus(get_type()) && !creatures[i].has_ability(k_ability_mechanical)
-		    && !creatures[i].has_ability(k_ability_undead))
+      && !creatures[i].has_ability(k_ability_undead))
 		{
 			switch (relationship)
 			{
@@ -176,7 +176,7 @@ static t_temple_result get_result(t_army const* army, t_town_type alignment, t_q
 	bool                    is_refused = true;
 	bool                    has_unaffected = false;
 	t_creature_array const& creatures = army->get_creatures();
-	int                     i;
+	i32                     i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -189,7 +189,7 @@ static t_temple_result get_result(t_army const* army, t_town_type alignment, t_q
 		{
 			is_refused = false;
 			if (!creatures[i].has_temporary_bonus(type) && !creatures[i].has_ability(k_ability_mechanical)
-			    && !creatures[i].has_ability(k_ability_undead))
+       && !creatures[i].has_ability(k_ability_undead))
 				has_effect = true;
 		}
 		else
@@ -261,7 +261,7 @@ t_random_temple::t_random_temple(std::string const& model_name)
 
 bool t_random_temple::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_random_map_version)
 		return false;
@@ -275,7 +275,7 @@ bool t_random_temple::read_from_map(std::streambuf& stream, t_progress_handler* 
 	return true;
 }
 
-bool t_random_temple::preplacement(t_adventure_map& map, int pass)
+bool t_random_temple::preplacement(t_adventure_map& map, i32 pass)
 {
 	if (t_stationary_adventure_object::preplacement(map, pass))
 		return true;

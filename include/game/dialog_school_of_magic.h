@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "button_group.h"
@@ -36,24 +37,24 @@ public:
 
 protected:
 	void buy_clicked(t_button* button);
-	void choose_skill(t_button* button, int index);
+	void choose_skill(t_button* button, i32 index);
 	void close_clicked(t_button* button);
-	void create_skill_toggle_buttons(t_screen_rect rect, t_skill skill, t_window* parent, int index);
+	void create_skill_toggle_buttons(t_screen_rect rect, t_skill skill, t_window* parent, i32 index);
 	void hero_selection_change(t_creature_select_window* window, t_creature_stack* creature);
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_button*                    m_buy_button;
 	t_text_window*               m_price_window;
-	int                          m_price;
+	i32                          m_price;
 	t_creature_select_window*    m_hero_window;
 	t_single_use_object const*   m_object;
-	int                          m_funds; // the gold of the player
+	i32                          m_funds; // the gold of the player
 	t_player*                    m_player;
 	std::string                  m_rejected_text; // Unused
 	t_skill_type                 m_skills[2];
 	t_button_group               m_skill_buttons;
 	t_cached_ptr<t_bitmap_group> m_skill_frames;
-	int                          m_skill_index; // of the chosen one
+	i32                          m_skill_index; // of the chosen one
 };
 
 #endif

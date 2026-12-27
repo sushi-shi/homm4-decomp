@@ -15,12 +15,12 @@ bool read(std::streambuf& stream, t_adv_actor_model_definition& definition)
 {
 	try
 	{
-		int version = get<unsigned short>(stream);
+		i32 version = get<u16>(stream);
 
 		if (version < 0 || version > 3)
 			return false;
 
-		definition.set_footprint_size(get<unsigned char>(stream));
+		definition.set_footprint_size(get<u8>(stream));
 		if (version < 2)
 		{
 			definition.set_prewalk_length(t_adv_actor_model_definition::k_default_prewalk_length);
@@ -29,20 +29,20 @@ bool read(std::streambuf& stream, t_adv_actor_model_definition& definition)
 		}
 		else
 		{
-			definition.set_prewalk_length(get<unsigned short>(stream));
-			definition.set_walk_length(get<unsigned short>(stream));
-			definition.set_postwalk_length(get<unsigned short>(stream));
+			definition.set_prewalk_length(get<u16>(stream));
+			definition.set_walk_length(get<u16>(stream));
+			definition.set_postwalk_length(get<u16>(stream));
 		}
 
 		std::string action_name;
-		int         action_count = get<unsigned short>(stream);
+		i32         action_count = get<u16>(stream);
 
 		while (action_count > 0)
 		{
 			action_count--;
 			stream >> action_name;
 
-			int         frames_per_second = get<unsigned char>(stream);
+			i32         frames_per_second = get<u8>(stream);
 			std::string sequence_names[k_direction_count];
 			t_direction direction;
 
@@ -82,12 +82,12 @@ bool write(std::streambuf& stream, t_adv_actor_model_definition const& definitio
 {
 	try
 	{
-		put<unsigned short>(stream, 3);
-		put<unsigned char>(stream, definition.get_footprint_size());
-		put<unsigned short>(stream, definition.get_prewalk_length());
-		put<unsigned short>(stream, definition.get_walk_length());
-		put<unsigned short>(stream, definition.get_postwalk_length());
-		put<unsigned short>(stream, k_adv_actor_action_count);
+		put<u16>(stream, 3);
+		put<u8>(stream, definition.get_footprint_size());
+		put<u16>(stream, definition.get_prewalk_length());
+		put<u16>(stream, definition.get_walk_length());
+		put<u16>(stream, definition.get_postwalk_length());
+		put<u16>(stream, k_adv_actor_action_count);
 
 		t_adv_actor_action_id action;
 		t_direction           direction;
@@ -95,7 +95,7 @@ bool write(std::streambuf& stream, t_adv_actor_model_definition const& definitio
 		for (action = t_adv_actor_action_id(0); action < k_adv_actor_action_count; enum_incr(action))
 		{
 			stream << get_adv_action_name(action);
-			put<unsigned char>(stream, definition.get_frames_per_second(action));
+			put<u8>(stream, definition.get_frames_per_second(action));
 			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 				stream << definition.get_sequence_name(action, direction);
 		}

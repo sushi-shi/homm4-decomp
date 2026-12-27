@@ -26,15 +26,15 @@
 static t_bitmap_group_cache const k_bitmaps("dialog.recruit");
 t_button_cache g_max_button("button.max");
 
-t_recruit_dialog::t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, int available,
-                                   t_material_array const& funds, int cost)
+t_recruit_dialog::t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, i32 available,
+                                   t_material_array const& funds, i32 cost)
 	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0), t_adventure_frame_listener(frame)
 {
 	initialize(type, available, funds, k_bitmaps.get(), cost);
 }
 
-t_recruit_dialog::t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, int available,
-                                   t_material_array const& funds, t_cached_ptr<t_bitmap_group> bitmaps, int cost)
+t_recruit_dialog::t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, i32 available,
+                                   t_material_array const& funds, t_cached_ptr<t_bitmap_group> bitmaps, i32 cost)
 	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0), t_adventure_frame_listener(frame)
 {
 	initialize(type, available, funds, bitmaps, cost);
@@ -42,7 +42,7 @@ t_recruit_dialog::t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t
 
 void t_recruit_dialog::add_ability_icons()
 {
-	for (int i = 0; i < k_ability_icon_count; i++)
+	for (i32 i = 0; i < k_ability_icon_count; i++)
 	{
 		t_screen_rect  rect = t_screen_rect(0, 0, 52, 52);
 		t_screen_point origin = m_bitmaps->find(format_string("ability_%i", i + 1))->get_rect().top_left();
@@ -55,7 +55,7 @@ void t_recruit_dialog::add_ability_icons()
 void t_recruit_dialog::set_ability_icons()
 {
 	std::vector<t_creature_ability> const& abilities = m_traits->ability_list;
-	int                                    i;
+	i32                                    i;
 
 	for (i = 0; i < k_ability_icon_count; i++)
 		m_ability_icons[i]->set_ability(k_ability_none);
@@ -67,7 +67,7 @@ void t_recruit_dialog::set_ability_icons()
 }
 
 // One of several lines of text that share a rectangle.
-t_text_window* t_recruit_dialog::add_text(std::string const& text, std::string const& name, int lines, int line)
+t_text_window* t_recruit_dialog::add_text(std::string const& text, std::string const& name, i32 lines, i32 line)
 {
 	t_screen_rect        rect;
 	t_cached_ptr<t_font> font;
@@ -76,11 +76,11 @@ t_text_window* t_recruit_dialog::add_text(std::string const& text, std::string c
 
 	rect = layer->get_rect();
 
-	int size = rect.height() / lines;
+	i32 size = rect.height() / lines;
 
 	font = get_font(size);
 
-	int height = font->get_height();
+	i32 height = font->get_height();
 
 	rect.top += height * line;
 	rect.bottom = rect.top + height;
@@ -92,7 +92,7 @@ t_text_window* t_recruit_dialog::add_text(std::string const& text, std::string c
 	return window;
 }
 
-t_text_window* t_recruit_dialog::add_text(std::string const& text, std::string const& name, int lines)
+t_text_window* t_recruit_dialog::add_text(std::string const& text, std::string const& name, i32 lines)
 {
 	t_screen_rect        rect;
 	t_cached_ptr<t_font> font;
@@ -109,7 +109,7 @@ t_text_window* t_recruit_dialog::add_text(std::string const& text, std::string c
 	return window;
 }
 
-t_text_window* t_recruit_dialog::add_text(int number, std::string const& name, int lines)
+t_text_window* t_recruit_dialog::add_text(i32 number, std::string const& name, i32 lines)
 {
 	t_screen_rect        rect;
 	t_cached_ptr<t_font> font;
@@ -131,10 +131,10 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
                                       std::vector<t_text_window*>& texts, std::string const& keyword)
 {
 	t_material_array const& cost = m_traits->cost;
-	int                     count = cost.get_count(); // Never read
+	i32                     count = cost.get_count(); // Never read
 	t_cached_ptr<t_font>    font = get_font(16);
 	t_screen_rect           material_rect = m_material_icons->get_rect();
-	int                     height = font->get_height() + material_rect.height(); // Never read
+	i32                     height = font->get_height() + material_rect.height(); // Never read
 	t_help_block const&     help_block = get_help_block("creature_purchase");
 	t_bitmap_layer const*   layer;
 
@@ -161,9 +161,9 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 	t_screen_point         point;
 	t_screen_rect          text_rect; // Unused
 	t_bitmap_layer_window* window;
-	int                    place = 0;
+	i32                    place = 0;
 
-	for (int i = 0; i < k_material_count; i++)
+	for (i32 i = 0; i < k_material_count; i++)
 	{
 		if (cost[i] == 0 && i != 0)
 			continue;
@@ -271,7 +271,7 @@ static t_external_string const k_text_available("Available.recruit");
 static t_external_string const k_text_total_cost("Total_Cost.recruit");
 static t_external_string const k_text_recruit("Recruit.recruit");
 
-static int const k_creature_font_size = 14; // of the statistics of the creature
+static i32 const k_creature_font_size = 14; // of the statistics of the creature
 
 void t_recruit_dialog::create_text()
 {
@@ -327,17 +327,17 @@ void t_recruit_dialog::set_stats()
 	m_hit_points_text->set_text(format_string("%i", m_traits->hit_points));
 	m_movement_text->set_text(format_string("%i", m_traits->combat_movement));
 #if HOMM4_FIX_BUGS
-	m_attack_text->set_text(format_string("%i", int(m_traits->offense * 10.0f + 0.5f)));
-	m_defense_text->set_text(format_string("%i", int(m_traits->defense * 10.0f + 0.5f)));
+	m_attack_text->set_text(format_string("%i", i32(m_traits->offense * 10.0f + 0.5f)));
+	m_defense_text->set_text(format_string("%i", i32(m_traits->defense * 10.0f + 0.5f)));
 #else
-	m_attack_text->set_text(format_string("%i", int(m_traits->offense * 10)));
-	m_defense_text->set_text(format_string("%i", int(m_traits->defense * 10)));
+	m_attack_text->set_text(format_string("%i", i32(m_traits->offense * 10)));
+	m_defense_text->set_text(format_string("%i", i32(m_traits->defense * 10)));
 #endif
 	m_speed_text->set_text(format_string("%i", m_traits->speed));
 }
 
-void t_recruit_dialog::initialize(t_creature_type type, int available, t_material_array const& funds,
-                                  t_cached_ptr<t_bitmap_group> bitmaps, int cost)
+void t_recruit_dialog::initialize(t_creature_type type, i32 available, t_material_array const& funds,
+                                  t_cached_ptr<t_bitmap_group> bitmaps, i32 cost)
 {
 	m_count = 0;
 	m_funds = funds;
@@ -352,7 +352,7 @@ void t_recruit_dialog::initialize(t_creature_type type, int available, t_materia
 
 	set_bitmap(layer, false);
 	rect += t_screen_point((m_parent->get_screen_rect().width() - rect.width()) / 2,
-	                       (m_parent->get_screen_rect().height() - rect.height()) / 2);
+                        (m_parent->get_screen_rect().height() - rect.height()) / 2);
 	move(rect);
 	set_drop_shadow(true);
 
@@ -392,9 +392,9 @@ void t_recruit_dialog::purchase_clicked(t_button* button)
 
 void t_recruit_dialog::set_cost_windows(std::vector<t_text_window*>& texts, t_material_array const& cost)
 {
-	int place = 0;
+	i32 place = 0;
 
-	for (int i = 0; i < k_material_count; i++)
+	for (i32 i = 0; i < k_material_count; i++)
 	{
 		if (m_cost[i] == 0 && i != 0)
 			continue;
@@ -408,7 +408,7 @@ void t_recruit_dialog::set_cost_windows(std::vector<t_text_window*>& texts, t_ma
 static t_external_string const k_text_recruit_creatures("recruit_creatures.recruit");
 static t_external_string const k_text_cost_per("cost_per.recruit"); // Never read
 
-void t_recruit_dialog::set_creature(t_creature_type type, int available, int cost)
+void t_recruit_dialog::set_creature(t_creature_type type, i32 available, i32 cost)
 {
 	m_traits = &get_traits(type);
 	m_maximum = available;
@@ -437,8 +437,8 @@ void t_recruit_dialog::set_creature(t_creature_type type, int available, int cos
 	set_stats();
 	set_ability_icons();
 
-	int minimum = 1;
-	int affordable = m_funds / m_cost;
+	i32 minimum = 1;
+	i32 affordable = m_funds / m_cost;
 
 	if (affordable < m_maximum)
 		m_maximum = affordable;
@@ -448,7 +448,7 @@ void t_recruit_dialog::set_creature(t_creature_type type, int available, int cos
 	m_count_text->set_text(format_string("%i", m_count));
 
 	t_window_list::iterator icon;
-	int                     i;
+	i32                     i;
 
 	for (icon = m_cost_icons.begin(); icon != m_cost_icons.end(); icon++)
 		(*icon)->close();
@@ -480,7 +480,7 @@ void t_recruit_dialog::set_creature(t_creature_type type, int available, int cos
 	m_purchase_button->enable(m_available > 0 && m_count > 0);
 }
 
-void t_recruit_dialog::slider_change(t_scrollbar* scrollbar, int position)
+void t_recruit_dialog::slider_change(t_scrollbar* scrollbar, i32 position)
 {
 	m_count_text->set_text(format_string("%i", position));
 

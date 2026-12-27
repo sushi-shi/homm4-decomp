@@ -3,6 +3,7 @@
 #ifndef ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 #define ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 
+#include "fixed_ints.h"
 #include "abstract_combat_ai_action.h"
 #include "counted_ptr.h"
 
@@ -13,7 +14,7 @@ class t_abstract_combat_ai_spell_action : public t_abstract_combat_ai_action
 public:
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight);
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight,
-	                                  double unknown);
+                                   double unknown);
 	// Ours, not proven: a constructor without a weight.
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell)
 		: t_abstract_combat_ai_action(battlefield), m_spell(spell), m_unknown_28(std::numeric_limits<double>::quiet_NaN())
@@ -76,12 +77,12 @@ inline bool spellcasting_is_worthwhile(t_battlefield& battlefield, bool defender
 	return battlefield.get_data_cache().spellcasting_is_worthwhile(defender);
 }
 
-inline int get_approximate_lifespan(t_battlefield& battlefield, t_combat_creature const& creature)
+inline i32 get_approximate_lifespan(t_battlefield& battlefield, t_combat_creature const& creature)
 {
 	return battlefield.get_data_cache().get_approximate_lifespan(creature);
 }
 
-inline int get_approximate_battle_length(t_battlefield& battlefield)
+inline i32 get_approximate_battle_length(t_battlefield& battlefield)
 {
 	return battlefield.get_data_cache().get_approximate_battle_length();
 }

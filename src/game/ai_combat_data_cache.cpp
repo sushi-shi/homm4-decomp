@@ -39,13 +39,13 @@ namespace
 typedef std::list<t_simulated_creature_index> t_simulated_creature_list;
 
 static t_spell const  k_area_effect_spells[] = { k_spell_fireball, k_spell_inferno, k_spell_fire_ring };
-static unsigned const k_area_effect_spell_count = ELEMENTS_OF(k_area_effect_spells);
+static u32 const k_area_effect_spell_count = ELEMENTS_OF(k_area_effect_spells);
 
 t_ai_combat_data_cache::t_ai_combat_data_cache()
 	: m_approximate_battle_length(-1)
 {
 	m_influence_map_is_valid = false;
-	for (int i = 0; i < 2; i++)
+	for (i32 i = 0; i < 2; i++)
 	{
 		m_unknown_144[i] = -1;
 		m_unknown_13c[i] = -1;
@@ -83,14 +83,14 @@ void t_ai_combat_data_cache::new_action()
 	m_creature_interferes_with.clear();
 	m_influence_map_is_valid = false;
 	m_interferes_with_creature.clear();
-	for (int i = 0; i < 2; i++)
+	for (i32 i = 0; i < 2; i++)
 	{
 		m_unknown_144[i] = -1;
 		m_unknown_13c[i] = -1;
 		m_total_combat_values[i] = -1.0;
 		m_unknown_0f8[i] = -1.0;
 		m_losses_without_spells[i] = -1;
-		for (int shape = 0; shape < k_num_area_effect_shapes; shape++)
+		for (i32 shape = 0; shape < k_num_area_effect_shapes; shape++)
 			m_area_effect_points[shape][i].clear();
 	}
 }
@@ -113,15 +113,15 @@ t_attack_angle_list const& t_ai_combat_data_cache::get_attack_angles(t_combat_cr
 }
 
 // Returns the turns that the combat takes.
-static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells, bool defender_casts_spells,
+static i32 predict_combat(t_battlefield& battlefield, bool attacker_casts_spells, bool defender_casts_spells,
                           t_simulated_creature_list& creatures)
 {
 	t_combat_window*                 window = battlefield.get_combat_window();
 	t_combat_context const&          context = *window->get_context();
 	t_simulated_combat               combat(battlefield.get_armies(), battlefield.get_players(), context.get_town(),
-	                                        context.get_location(), battlefield.is_sea_battle(), battlefield.get_grail_data(false),
-	                                        battlefield.get_magic_dampener_bonus(false), battlefield.get_grail_data(true),
-	                                        battlefield.get_magic_dampener_bonus(true), battlefield.get_escape_data());
+                                         context.get_location(), battlefield.is_sea_battle(), battlefield.get_grail_data(false),
+                                         battlefield.get_magic_dampener_bonus(false), battlefield.get_grail_data(true),
+                                         battlefield.get_magic_dampener_bonus(true), battlefield.get_escape_data());
 	t_simulated_creature_index       data;
 	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
@@ -189,21 +189,21 @@ bool t_ai_combat_data_cache::spellcasting_is_worthwhile(bool defender)
 	return m_losses_without_spells[defender] > 0;
 }
 
-int t_ai_combat_data_cache::get_approximate_lifespan(t_combat_creature const& creature)
+i32 t_ai_combat_data_cache::get_approximate_lifespan(t_combat_creature const& creature)
 {
 	if (m_approximate_battle_length == -1)
 		calculate_approximate_battle_length();
 	return creature.get_ai_data().approximate_lifespan;
 }
 
-int t_ai_combat_data_cache::get_approximate_losses(t_combat_creature const& creature)
+i32 t_ai_combat_data_cache::get_approximate_losses(t_combat_creature const& creature)
 {
 	if (m_approximate_battle_length == -1)
 		calculate_approximate_battle_length();
 	return creature.get_ai_data().approximate_losses;
 }
 
-int t_ai_combat_data_cache::get_approximate_first_casualty_time(t_combat_creature const& creature)
+i32 t_ai_combat_data_cache::get_approximate_first_casualty_time(t_combat_creature const& creature)
 {
 	if (m_approximate_battle_length < 0)
 		calculate_approximate_battle_length();
@@ -212,18 +212,18 @@ int t_ai_combat_data_cache::get_approximate_first_casualty_time(t_combat_creatur
 
 // Keeps the angles that need the fewest turns, and no two that are nearly the same: of two that
 // differ by less than 12 degrees the one farther from the target stays.
-static void trim(t_attack_angle_list& angles, int movement)
+static void trim(t_attack_angle_list& angles, i32 movement)
 {
 	if (angles.size() < 2)
 		return;
 
-	int best_time = 100;
-	int i;
+	i32 best_time = 100;
+	i32 i;
 
 	for (i = angles.size() - 1; i >= 0; i--)
 	{
 		t_attack_angle& angle = angles[i];
-		int             time = (angle.path_cost - 1) / movement;
+		i32             time = (angle.path_cost - 1) / movement;
 
 		if (time < best_time)
 			best_time = time;
@@ -231,14 +231,14 @@ static void trim(t_attack_angle_list& angles, int movement)
 	for (i = angles.size() - 1; i >= 0; i--)
 	{
 		t_attack_angle& angle = angles[i];
-		int             time = (angle.path_cost - 1) / movement;
+		i32             time = (angle.path_cost - 1) / movement;
 
 		if (time > best_time)
 			angles.erase(angles.begin() + i);
 	}
 	for (i = angles.size() - 1; i >= 0; i--)
 	{
-		int next = (i + 1) % angles.size();
+		i32 next = (i + 1) % angles.size();
 
 		if (i == next)
 			continue;
@@ -273,7 +273,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 		return;
 
 	t_battlefield&                 battlefield = *m_battlefield;
-	int                            range = creature.get_attack_range();
+	i32                            range = creature.get_attack_range();
 	t_combat_object_list           objects(target.get_objects());
 	t_attack_angle                 angle;
 	t_map_point_2d                 vector;
@@ -281,19 +281,19 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	t_map_point_2d                 point;
 	t_map_point_2d                 half;
 	t_combat_object_list::iterator iter;
-	int                            distance;
-	int                            stop;
-	int                            half_object_size;
-	int                            maximum_distance;
+	i32                            distance;
+	i32                            stop;
+	i32                            half_object_size;
+	i32                            maximum_distance;
 
 	if (target.is_gate())
 		range = 0;
 
 	t_map_point_2d start; // Unused
-	int            start_row = -creature.get_footprint_size();
-	int            start_column = start_row;
+	i32            start_row = -creature.get_footprint_size();
+	i32            start_column = start_row;
 
-	int half_size = creature.get_half_footprint_size();
+	i32 half_size = creature.get_half_footprint_size();
 
 	half.row = half_size;
 	half.column = half_size;
@@ -393,8 +393,8 @@ t_combat_creature_list const& t_ai_combat_data_cache::get_interferes_with_creatu
 
 namespace
 {
-	void add_creatures_for_point(t_battlefield& battlefield, t_map_point_2d center, int radius, bool is_fire,
-	                             t_area_effect_point& result)
+	void add_creatures_for_point(t_battlefield& battlefield, t_map_point_2d center, i32 radius, bool is_fire,
+                              t_area_effect_point& result)
 	{
 		t_combat_creature_list           targets = battlefield.get_area_targets(center, radius, is_fire);
 		t_combat_creature_list::iterator iter;
@@ -408,10 +408,10 @@ namespace
 	class t_circle_point_generator
 	{
 	public:
-		t_circle_point_generator(t_battlefield& battlefield, t_combat_creature const& creature, int radius)
+		t_circle_point_generator(t_battlefield& battlefield, t_combat_creature const& creature, i32 radius)
 			: m_battlefield(battlefield),
 			  m_calculator(creature.get_footprint_center() >> 3, creature.get_footprint_size() * 2 - 3,
-			               (creature.get_footprint_size() + radius) * 2 + 4)
+                  (creature.get_footprint_size() + radius) * 2 + 4)
 		{
 		}
 
@@ -440,7 +440,7 @@ namespace
 void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_shape shape, bool is_fire,
                                                                  t_area_effect_point_set& result)
 {
-	int radius; // in halves of a cell
+	i32 radius; // in halves of a cell
 
 	result.clear();
 
@@ -471,7 +471,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 		return;
 	}
 
-	int               size = battlefield.get_size();
+	i32               size = battlefield.get_size();
 	std::vector<bool> is_done;
 
 	is_done.resize(size * size, false);
@@ -490,7 +490,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 		t_map_point_2d            origin = target->get_cell_position();
 		t_combat_footprint const& footprint = target->get_footprint();
 		bool const*               cell = footprint.get();
-		int                       footprint_size = footprint.get_size();
+		i32                       footprint_size = footprint.get_size();
 		t_map_point_2d            offset;
 
 		for (offset.row = 0; offset.row < footprint_size; offset.row++)
@@ -512,7 +512,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 
 			t_fire_ring::get_basic_target_list(*m_battlefield, target, targets);
 
-			int count = targets.size();
+			i32 count = targets.size();
 
 			if (count != 0)
 			{
@@ -536,7 +536,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 					if (!footprint[offset.row][offset.column])
 						continue;
 					// Only the edge counts.
-					int is_inside = offset.row != 0 && offset.row != footprint_size - 1 && offset.column != 0
+					i32 is_inside = offset.row != 0 && offset.row != footprint_size - 1 && offset.column != 0
 					    && offset.column != footprint_size - 1 && footprint[offset.row - 1][offset.column - 1]
 					    && footprint[offset.row - 1][offset.column] && footprint[offset.row - 1][offset.column + 1]
 					    && footprint[offset.row][offset.column - 1] && footprint[offset.row][offset.column + 1]
@@ -570,7 +570,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 		{
 			assert(point.row < size && point.column < size);
 
-			int index = point.row * size + point.column;
+			i32 index = point.row * size + point.column;
 
 			if (is_done[index])
 				continue;
@@ -616,7 +616,7 @@ void t_ai_combat_data_cache::generate_total_combat_values()
 		m_total_combat_values[(*iter)->get_controller()] += (*iter)->get_combat_value();
 }
 
-t_combat_path_map const& t_ai_combat_data_cache::get_obstacle_map(int footprint_size)
+t_combat_path_map const& t_ai_combat_data_cache::get_obstacle_map(i32 footprint_size)
 {
 	t_obstacle_map_map::iterator iter = m_obstacle_maps.find(footprint_size);
 
@@ -628,7 +628,7 @@ t_combat_path_map const& t_ai_combat_data_cache::get_obstacle_map(int footprint_
 
 		if (m_blockage_map.get() == 0)
 		{
-			int                    size = battlefield.get_size();
+			i32                    size = battlefield.get_size();
 			t_combat_path_blockage blockage;
 
 			blockage.is_obstacle = false;
@@ -643,7 +643,7 @@ t_combat_path_map const& t_ai_combat_data_cache::get_obstacle_map(int footprint_
 	return iter->second;
 }
 
-t_combat_terrain_map const& t_ai_combat_data_cache::get_terrain_map(int footprint_size)
+t_combat_terrain_map const& t_ai_combat_data_cache::get_terrain_map(i32 footprint_size)
 {
 	t_terrain_map_map::iterator iter = m_terrain_maps.find(footprint_size);
 
@@ -656,14 +656,14 @@ t_combat_terrain_map const& t_ai_combat_data_cache::get_terrain_map(int footprin
 	return iter->second;
 }
 
-bool t_ai_combat_data_cache::get_attack_time(t_combat_creature const& creature, t_combat_creature const& target, int& time)
+bool t_ai_combat_data_cache::get_attack_time(t_combat_creature const& creature, t_combat_creature const& target, i32& time)
 {
 	t_attack_angle_list const& angles = get_attack_angles(creature, target, false);
 
 	if (angles.empty())
 		return false;
 
-	int            movement = creature.get_combat_movement();
+	i32            movement = creature.get_combat_movement();
 	t_attack_angle angle = angles.front();
 
 	time = (angle.path_cost + movement - 1) / movement;
@@ -688,7 +688,7 @@ static double get_lowest_melee_retaliation(t_battlefield& battlefield, t_combat_
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	bool                             defender = creature.belongs_to_defender();
 	double                           lowest_value;
-	int                              best_time;
+	i32                              best_time;
 
 	for (iter = battlefield.creatures_begin(); iter != end; ++iter)
 	{
@@ -699,7 +699,7 @@ static double get_lowest_melee_retaliation(t_battlefield& battlefield, t_combat_
 		if (target->get_number() == 0)
 			continue;
 
-		int time;
+		i32 time;
 
 		if (!cache.get_attack_time(creature, *target, time))
 			continue;
@@ -720,8 +720,8 @@ static double get_lowest_melee_retaliation(t_battlefield& battlefield, t_combat_
 			if (!angles.empty())
 			{
 				t_attack_angle                  angle = *angles.get_farthest();
-				int                             distance = angle.path_cost;
-				int                             movement = creature.get_combat_movement();
+				i32                             distance = angle.path_cost;
+				i32                             movement = creature.get_combat_movement();
 				t_combat_creature::t_effect_map effects;
 
 				if (distance > movement)
@@ -763,7 +763,7 @@ static double get_lowest_ranged_retaliation(t_battlefield& battlefield, t_combat
 			value = 0.0;
 		else
 		{
-			int                      damage;
+			i32                      damage;
 			t_combat_creature const* damaged_creature;
 
 			creature.project_ranged_damage(*target, damage, damaged_creature);
@@ -845,7 +845,7 @@ void t_ai_combat_data_cache::compute_retaliation_weight_reductions(bool defender
 static double get_lowest_value(t_isometric_map<double> const& map, t_combat_footprint const& footprint,
                                t_map_point_2d const& position)
 {
-	int            size = footprint.get_size();
+	i32            size = footprint.get_size();
 	t_map_point_2d offset;
 	bool const*    cell = footprint.get();
 	double         result = 0.0;
@@ -875,7 +875,7 @@ double t_ai_combat_data_cache::get_influence_weight(t_map_point_2d const& point)
 
 	t_battlefield&     battlefield = *m_battlefield;
 	t_combat_creature* creature = battlefield.get_acting_creature();
-	int                hits = creature->get_total_hits();
+	i32                hits = creature->get_total_hits();
 	double             value = creature->get_ai_value(hits);
 	double             result = get_lowest_value(m_influence_map, creature->get_footprint(), point);
 
@@ -916,7 +916,7 @@ static void mark_melee_ranges(t_battlefield& battlefield, t_isometric_map<double
 		angle.position = enemy->get_cell_position();
 		angle.angle = 0;
 		enemy->get_melee_exchange_effect(creature, enemy->get_combat_movement(), effects, angle, creature.get_cell_position(),
-		                                 retaliates);
+                                   retaliates);
 
 		value = enemy->get_ai_value(effects[enemy]) - creature.get_ai_value(effects[&creature]);
 		if (value >= 0.0)
@@ -929,7 +929,7 @@ static void mark_melee_ranges(t_battlefield& battlefield, t_isometric_map<double
 		{
 			point.column = map.get_row_start(point.row);
 
-			int                       count = map.get_row_size(point.row);
+			i32                       count = map.get_row_size(point.row);
 			double*                   cell = &map.get(point);
 			t_combat_path_data const* data = &enemy->get_path_finder(false).get_data(point);
 
@@ -952,7 +952,7 @@ static double get_area_effect_weight(t_battlefield& battlefield, t_combat_creatu
 
 	if (creature.has_area_effect_attack() && battlefield.can_shoot(creature))
 	{
-		int damage = creature.get_ranged_damage(target, 0, 0) * creature.get_attacks(true);
+		i32 damage = creature.get_ranged_damage(target, 0, 0) * creature.get_attacks(true);
 
 		result = target.get_ai_value(damage);
 	}
@@ -960,7 +960,7 @@ static double get_area_effect_weight(t_battlefield& battlefield, t_combat_creatu
 	{
 		double value = 0.0;
 
-		for (int i = 0; i < k_area_effect_spell_count; i++)
+		for (i32 i = 0; i < k_area_effect_spell_count; i++)
 		{
 			t_spell spell = k_area_effect_spells[i];
 
@@ -969,7 +969,7 @@ static double get_area_effect_weight(t_battlefield& battlefield, t_combat_creatu
 			if (!can_affect(creature, spell, target))
 				continue;
 
-			int damage = creature.get_spell_damage(target, spell);
+			i32 damage = creature.get_spell_damage(target, spell);
 
 			value = target.get_ai_value(damage);
 			if (result < value)
@@ -982,7 +982,7 @@ static double get_area_effect_weight(t_battlefield& battlefield, t_combat_creatu
 static void mark_footprint(t_combat_footprint const& footprint, t_map_point_2d const& position, t_isometric_map<double>& map,
                            t_isometric_map<bool>& is_marked, double value, double repeated_value)
 {
-	int            size = footprint.get_size();
+	i32            size = footprint.get_size();
 	t_map_point_2d offset;
 	bool const*    cell = footprint.get();
 	t_map_point_2d point;
@@ -1012,7 +1012,7 @@ static void mark_footprint(t_combat_footprint const& footprint, t_map_point_2d c
 // less the size of the friend behind its edge, and at least `minimum_radius`, all in cells. For a
 // cell in several circles each one after the first counts a tenth.
 static void mark_circles(t_battlefield& battlefield, t_isometric_map<double>& map, t_combat_creature const& creature,
-                         double value, int radius, int minimum_radius)
+                         double value, i32 radius, i32 minimum_radius)
 {
 	t_combat_creature_list::const_iterator iter = battlefield.creatures_begin();
 	t_combat_creature_list::const_iterator end = battlefield.creatures_end();
@@ -1031,7 +1031,7 @@ static void mark_circles(t_battlefield& battlefield, t_isometric_map<double>& ma
 		if (friendly_creature == &creature)
 			continue;
 
-		int actual_radius = radius - friendly_creature->get_footprint_size();
+		i32 actual_radius = radius - friendly_creature->get_footprint_size();
 
 		if (actual_radius < minimum_radius)
 			actual_radius = minimum_radius;
@@ -1039,7 +1039,7 @@ static void mark_circles(t_battlefield& battlefield, t_isometric_map<double>& ma
 		position.row -= actual_radius;
 		position.column -= actual_radius;
 
-		int                       size = friendly_creature->get_footprint_size() + actual_radius * 2;
+		i32                       size = friendly_creature->get_footprint_size() + actual_radius * 2;
 		t_combat_footprint const& footprint = get_combat_footprint(size);
 
 		mark_footprint(footprint, position, map, is_marked, value, repeated_value);
@@ -1071,15 +1071,15 @@ static void mark_area_effects(t_battlefield& battlefield, t_isometric_map<double
 			mark_circles(battlefield, map, creature, value, 0, 6);
 		if (enemy->has_ability(k_ability_breath_attack))
 		{
-			int minimum_radius = k_breath_range - creature.get_footprint_size();
-			int radius = k_breath_range;
+			i32 minimum_radius = k_breath_range - creature.get_footprint_size();
+			i32 radius = k_breath_range;
 
 			// Retail bug: breath does not hurt a creature with fire resistance, but the smallest
 			// radius stays as it is, so the creature keeps as far away as others or nearly so.
 			if (creature.has_ability(k_ability_fire_resistance))
 				radius = 0;
 
-			int damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
+			i32 damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
 
 			value = -creature.get_ai_value(damage);
 			mark_circles(battlefield, map, creature, value, radius, minimum_radius);
@@ -1102,11 +1102,11 @@ static void mark_multi_headed_attacks(t_battlefield& battlefield, t_isometric_ma
 	t_combat_creature_list::const_iterator iter = battlefield.creatures_begin();
 	t_combat_creature_list::const_iterator end = battlefield.creatures_end();
 	t_map_point_2d                         position;
-	int                                    movement = enemy.get_combat_movement();
-	int                                    arc = enemy.get_arc_attack();
-	int                                    range
+	i32                                    movement = enemy.get_combat_movement();
+	i32                                    arc = enemy.get_arc_attack();
+	i32                                    range
 		= enemy.get_attack_range() + enemy.has_ability(k_ability_arc_breath_attack) ? k_breath_range : 2;
-	int                                    size = enemy.get_footprint_size() + range * 2;
+	i32                                    size = enemy.get_footprint_size() + range * 2;
 	t_attack_angle_list                    angles;
 	t_isometric_map<bool>                  is_marked(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, false);
 
@@ -1125,7 +1125,7 @@ static void mark_multi_headed_attacks(t_battlefield& battlefield, t_isometric_ma
 			continue;
 		if (angles.front().path_cost > movement)
 			continue;
-		for (int i = 0; i < angles.size(); i++)
+		for (i32 i = 0; i < angles.size(); i++)
 		{
 			t_direction               direction = get_direction(angles[i].angle);
 			t_threat_footprint const& footprint = get_threat_footprint(size, direction, arc);
@@ -1155,10 +1155,10 @@ static void mark_all_multi_headed_attacks(t_battlefield& battlefield, t_isometri
 		if (enemy->is_active(k_spell_song_of_peace))
 			continue;
 		if (!enemy->has_ability(k_ability_hydra_strike) && !enemy->has_ability(k_ability_3_headed_attack)
-		    && !enemy->has_ability(k_ability_arc_breath_attack))
+      && !enemy->has_ability(k_ability_arc_breath_attack))
 			continue;
 
-		int    damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
+		i32    damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
 		double value = -creature.get_ai_value(damage);
 
 		mark_multi_headed_attacks(battlefield, map, creature, *enemy, value, cache);
@@ -1186,7 +1186,7 @@ void t_ai_combat_data_cache::create_influence_map()
 	{
 		point.column = m_influence_map.get_row_start(point.row);
 
-		int     count = m_influence_map.get_row_size(point.row);
+		i32     count = m_influence_map.get_row_size(point.row);
 		double* cell = &m_influence_map.get(point);
 
 		while (count--)

@@ -4,7 +4,9 @@
 
 #include <string>
 
-enum t_combat_actor_action_id : int
+#include "fixed_ints.h"
+
+enum t_combat_actor_action_id : i32
 {
 	k_combat_actor_action_block,
 	k_combat_actor_action_cast_spell,

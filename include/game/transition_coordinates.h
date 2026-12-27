@@ -6,15 +6,17 @@
 #ifndef TRANSITION_COORDINATES_H
 #define TRANSITION_COORDINATES_H
 
-int const k_transition_code_count = 260;
+#include "fixed_ints.h"
+
+i32 const k_transition_code_count = 260;
 
 // The masks in the pictures of a set: the column and the row of the upper left corner, and the
 // code. The last one has -1.
-extern int const k_transition_coordinates[][3];
+extern i32 const k_transition_coordinates[][3];
 
-int  translate_transition_code(int code);
-bool is_land_transition_code(int code);
-bool is_ocean_transition_code(int code);
-bool is_river_transition_code(int code);
+i32  translate_transition_code(i32 code);
+bool is_land_transition_code(i32 code);
+bool is_ocean_transition_code(i32 code);
+bool is_river_transition_code(i32 code);
 
 #endif

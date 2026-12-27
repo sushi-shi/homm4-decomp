@@ -4,6 +4,7 @@
 #ifndef ADV_OBJECT_MAP_INFO_H
 #define ADV_OBJECT_MAP_INFO_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 
 class t_adventure_ai;
@@ -16,7 +17,7 @@ class t_ownable_garrisonable_adv_object;
 class t_player;
 class t_town;
 
-enum t_town_image_level : int;
+enum t_town_image_level : i32;
 
 class t_adv_object_map_info
 {
@@ -30,7 +31,7 @@ public:
 	virtual t_creature_array*                  get_creature_array();
 	virtual t_adventure_map*                   get_map() const;
 	virtual t_ownable_garrisonable_adv_object* get_ownable_garrison();
-	virtual int                                get_owner_number() const;
+	virtual i32                                get_owner_number() const;
 	virtual t_adv_map_point                    get_position() const;
 	virtual t_town*                            get_town();
 	virtual bool                               get_virtual_position(t_adv_map_point& result) const;

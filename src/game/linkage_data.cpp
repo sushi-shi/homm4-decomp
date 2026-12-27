@@ -9,9 +9,9 @@
 
 namespace
 {
-	int const k_oldest_version = 0;
-	int const k_version_with_town = 0;
-	int const k_version_without_town = 0;
+	i32 const k_oldest_version = 0;
+	i32 const k_version_with_town = 0;
+	i32 const k_version_without_town = 0;
 }
 
 t_linkage_data::t_link_alignment t_linkage_data::town_type_to_link_alignment(t_town_type type)
@@ -60,7 +60,7 @@ t_linkage_data::t_linkage_data(bool allow_town)
 	reset();
 }
 
-t_linkage_data::t_link_alignment t_linkage_data::get_link_alignment(t_adventure_map& map, int pass) const
+t_linkage_data::t_link_alignment t_linkage_data::get_link_alignment(t_adventure_map& map, i32 pass) const
 {
 	switch (m_link_type)
 	{
@@ -97,7 +97,7 @@ t_linkage_data::t_link_alignment t_linkage_data::get_link_alignment(t_adventure_
 
 bool t_linkage_data::read_from_map(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (m_allow_town)
 	{
@@ -112,7 +112,7 @@ bool t_linkage_data::read_from_map(std::streambuf& stream)
 
 	// Ours, not proven.
 	bool old_version = version < k_version_with_town;
-	int  count = 0;
+	i32  count = 0;
 
 	std::string keyword;
 
@@ -127,7 +127,7 @@ bool t_linkage_data::read_from_map(std::streambuf& stream)
 		break;
 
 	case k_link_player:
-		m_player_color = t_player_color(get<unsigned char>(stream));
+		m_player_color = t_player_color(get<u8>(stream));
 		m_town_name.erase();
 		break;
 

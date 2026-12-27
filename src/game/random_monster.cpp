@@ -15,7 +15,7 @@
 
 namespace
 {
-	int const k_map_version = 4;
+	i32 const k_map_version = 4;
 
 	t_object_registration<t_random_random_monster> k_registration(k_adv_object_random_random_monster);
 	t_object_registration<t_random_monster>        k_level_registration(k_adv_object_random_monster);
@@ -24,10 +24,10 @@ namespace
 // One of those that fit, each with the same chance; k_creature_none if there is none.
 //
 // The leader of the army may be chosen again, but nothing else that is worth exactly the maximum.
-static t_creature_type choose_creature(t_town_type alignment, bool in_water, int maximum_experience, t_creature_type leader,
-                                       int minimum_level, int maximum_level, int expansion)
+static t_creature_type choose_creature(t_town_type alignment, bool in_water, i32 maximum_experience, t_creature_type leader,
+                                       i32 minimum_level, i32 maximum_level, i32 expansion)
 {
-	int             count = 0;
+	i32             count = 0;
 	t_creature_type result = k_creature_none;
 
 	for (t_creature_type type = t_creature_type(0); type < k_creature_count; enum_incr(type))
@@ -52,17 +52,17 @@ static t_creature_type choose_creature(t_town_type alignment, bool in_water, int
 	return result;
 }
 
-void add_random_helpers(t_army* army, bool in_water, int experience, int expansion)
+void add_random_helpers(t_army* army, bool in_water, i32 experience, i32 expansion)
 {
 	t_creature_stack& leader = army->get_leader();
 	t_creature_type   leader_type = leader.get_creature_type();
-	int               maximum_experience;
-	int               minimum_level;
-	int               maximum_level;
+	i32               maximum_experience;
+	i32               minimum_level;
+	i32               maximum_level;
 
 	if (leader_type != k_creature_none)
 	{
-		int level = get_traits(leader_type).level;
+		i32 level = get_traits(leader_type).level;
 
 		minimum_level = level - 1;
 		maximum_level = level;
@@ -76,12 +76,12 @@ void add_random_helpers(t_army* army, bool in_water, int experience, int expansi
 	}
 
 	t_creature_type type = choose_creature(leader.get_alignment(), in_water, maximum_experience, leader_type, minimum_level,
-	                                       maximum_level, expansion);
+                                        maximum_level, expansion);
 
 	if (type != k_creature_none)
 	{
 		t_creature_traits const& traits = get_traits(type);
-		int                      count = experience / traits.experience;
+		i32                      count = experience / traits.experience;
 
 		if (count > 0)
 			army->get_creatures().add(type, count);
@@ -96,14 +96,14 @@ t_random_monster_base::t_random_monster_base(std::string const& model_name)
 
 bool t_random_monster_base::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 3 && get<signed char>(stream))
+	if (version >= 3 && get<i8>(stream))
 	{
-		m_patrol_type = static_cast<t_patrol_type>(get<signed char>(stream) + 1);
-		m_patrol_radius = get<signed char>(stream);
+		m_patrol_type = static_cast<t_patrol_type>(get<i8>(stream) + 1);
+		m_patrol_radius = get<i8>(stream);
 	}
 	else
 		m_patrol_type = k_patrol_guard;
@@ -132,14 +132,14 @@ bool t_random_monster_base::read_from_map(std::streambuf& stream, t_progress_han
 
 void t_random_monster_base::place(t_adventure_map& map, t_adv_map_point const& point)
 {
-	int minimum_experience;
-	int maximum_experience;
+	i32 minimum_experience;
+	i32 maximum_experience;
 
 	if (m_minimum_strength > 0)
 	{
 		assert(m_minimum_strength <= m_maximum_strength);
 
-		static int const peasant_experience = get_traits(k_creature_peasant).experience;
+		static i32 const peasant_experience = get_traits(k_creature_peasant).experience;
 
 		minimum_experience = m_minimum_strength * peasant_experience;
 		maximum_experience = m_maximum_strength * peasant_experience;
@@ -147,21 +147,21 @@ void t_random_monster_base::place(t_adventure_map& map, t_adv_map_point const& p
 	else
 		get_default_experience_range(minimum_experience, maximum_experience);
 
-	int minimum_level;
-	int maximum_level;
+	i32 minimum_level;
+	i32 maximum_level;
 
 	get_valid_creatue_levels(minimum_level, maximum_level);
 
-	int experience = random(minimum_experience, maximum_experience) * get_monster_difficulty(map.get_player_difficulty());
+	i32 experience = random(minimum_experience, maximum_experience) * get_monster_difficulty(map.get_player_difficulty());
 	t_creature_type type = choose_creature(m_alignment, map.is_ocean(point), experience, k_creature_none, minimum_level,
-	                                       maximum_level, map.get_expansion_version());
+                                        maximum_level, map.get_expansion_version());
 
 	if (type == k_creature_none)
 		return;
 
-	int                   creature_experience = get_traits(type).experience;
+	i32                   creature_experience = get_traits(type).experience;
 	t_counted_ptr<t_army> army;
-	int                   count;
+	i32                   count;
 
 	// Two thirds of the experience go to the leading creatures, the rest to their company.
 	if (type != k_creature_sea_monster && type != k_creature_mermaid)
@@ -184,7 +184,7 @@ void t_random_monster_base::place(t_adventure_map& map, t_adv_map_point const& p
 	army->place(map, point);
 }
 
-bool t_random_monster_base::preplacement(t_adventure_map& map, int pass)
+bool t_random_monster_base::preplacement(t_adventure_map& map, i32 pass)
 {
 	t_linkage_data::t_link_alignment alignment = m_linkage_data.get_link_alignment(map, pass);
 
@@ -196,23 +196,23 @@ bool t_random_monster_base::preplacement(t_adventure_map& map, int pass)
 	return false;
 }
 
-void t_random_random_monster::get_default_experience_range(int& minimum, int& maximum) const
+void t_random_random_monster::get_default_experience_range(i32& minimum, i32& maximum) const
 {
 	get_random_monster_experience_range(3, minimum, maximum);
 }
 
-void t_random_random_monster::get_valid_creatue_levels(int& minimum, int& maximum) const
+void t_random_random_monster::get_valid_creatue_levels(i32& minimum, i32& maximum) const
 {
 	minimum = 0;
 	maximum = 5;
 }
 
-void t_random_monster::get_default_experience_range(int& minimum, int& maximum) const
+void t_random_monster::get_default_experience_range(i32& minimum, i32& maximum) const
 {
 	get_random_monster_experience_range(get_creature_level(), minimum, maximum);
 }
 
-void t_random_monster::get_valid_creatue_levels(int& minimum, int& maximum) const
+void t_random_monster::get_valid_creatue_levels(i32& minimum, i32& maximum) const
 {
 	minimum = get_creature_level();
 	maximum = get_creature_level();

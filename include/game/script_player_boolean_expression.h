@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "player_color.h"
 #include "script_targeted_expression.h"
 #include "town_type.h"
@@ -65,8 +66,8 @@ public:
 	{
 	}
 
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_town_type get_alignment() const
@@ -95,8 +96,8 @@ public:
 	{
 	}
 
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_player_color get_color() const
@@ -120,8 +121,8 @@ class t_script_boolean_expression<k_script_boolean_player_is_color>
 class t_script_player_owns_hero : public t_script_player_boolean_expression
 {
 public:
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 protected:
@@ -140,8 +141,8 @@ class t_script_boolean_expression<k_script_boolean_player_owns_hero>
 class t_script_player_owns_town : public t_script_player_boolean_expression
 {
 public:
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 protected:

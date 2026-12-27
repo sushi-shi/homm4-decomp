@@ -12,7 +12,7 @@
 
 namespace
 {
-	int const k_experience = 1000;
+	i32 const k_experience = 1000;
 
 	t_object_registration<t_academy> const k_registration(k_adv_object_academy);
 }
@@ -28,7 +28,7 @@ bool t_academy::are_all_heroes_ineligible(t_army* army) const
 	bool              has_heroes = false;
 	t_player*         player = army->get_owner();
 	bool              has_learner = false;
-	int               i;
+	i32               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -57,11 +57,11 @@ void t_academy::visit(t_hero* hero)
 	hero->add_experience(k_experience);
 }
 
-float t_academy::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_academy::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	float result = 0.0f;
-	int   i;
-	int   experience = k_experience;
+	i32   i;
+	i32   experience = k_experience;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{

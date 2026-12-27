@@ -2,7 +2,9 @@
 #ifndef TWO_WAY_FACING_H
 #define TWO_WAY_FACING_H
 
-enum t_two_way_facing : int
+#include "fixed_ints.h"
+
+enum t_two_way_facing : i32
 {
 	k_facing_left,
 	k_facing_right,

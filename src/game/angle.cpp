@@ -9,17 +9,17 @@
 #include <math.h>
 #include <stdlib.h>
 
-int get_angle(t_map_point_2d const& vector)
+i32 get_angle(t_map_point_2d const& vector)
 {
-	int angle = atan2(double(vector.column), double(-vector.row)) * 180.0 / k_pi;
+	i32 angle = atan2(double(vector.column), double(-vector.row)) * 180.0 / k_pi;
 
 	return (angle + 360) % 360;
 }
 
 // How far two directions are apart, 0 to 180.
-int get_difference(int angle_1, int angle_2)
+i32 get_difference(i32 angle_1, i32 angle_2)
 {
-	int result = abs(angle_1 - angle_2) % 360;
+	i32 result = abs(angle_1 - angle_2) % 360;
 
 	if (result > 180)
 		result = 360 - result;
@@ -28,7 +28,7 @@ int get_difference(int angle_1, int angle_2)
 
 // The nearest direction. The angle is doubled because half of 45 is no whole number: 23 degrees are
 // (46 + 45) / 90 = 1, the east.
-t_direction get_direction(int angle)
+t_direction get_direction(i32 angle)
 {
 	assert(angle >= 0);
 	angle *= 2;
@@ -38,12 +38,12 @@ t_direction get_direction(int angle)
 
 t_direction get_direction(t_map_point_2d const& start, t_map_point_2d const& end)
 {
-	int angle = get_angle(end - start);
+	i32 angle = get_angle(end - start);
 
 	return get_direction(angle);
 }
 
-int get_angle(t_map_point_2d const& start, t_map_point_2d const& end)
+i32 get_angle(t_map_point_2d const& start, t_map_point_2d const& end)
 {
 	return get_angle(end - start);
 }
@@ -53,10 +53,10 @@ int get_angle(t_map_point_2d const& start, t_map_point_2d const& end)
 //
 // Retail bug: the height has to be doubled for that and not halved. From (0, 0) to (100, 50) the
 // screen shows a row of cells, southeast on the map, and the result is 59 instead of 90 degrees.
-int get_map_angle(t_screen_point const& start, t_screen_point const& end)
+i32 get_map_angle(t_screen_point const& start, t_screen_point const& end)
 {
 	t_screen_point distance = end - start;
-	int            angle = atan2(double(distance.y / 2), double(distance.x)) * 180.0 / k_pi;
+	i32            angle = atan2(double(distance.y / 2), double(distance.x)) * 180.0 / k_pi;
 
 	angle += 360;
 	return (angle + 45) % 360;

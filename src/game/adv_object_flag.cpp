@@ -61,7 +61,7 @@ t_screen_rect const& t_adv_object_flag::get_flag_extent()
 	return extent;
 }
 
-t_adv_object_flag::t_adv_object_flag(t_player_color color, t_screen_point const& position, int depth_offset)
+t_adv_object_flag::t_adv_object_flag(t_player_color color, t_screen_point const& position, i32 depth_offset)
 	: m_animation(get_flag_animation(color)), m_color(color), m_base_point(get_base_point(*m_animation)),
 	  m_position(position), m_depth_offset(depth_offset), m_time_offset(pick_time_offset())
 {
@@ -71,15 +71,15 @@ t_adv_object_flag::~t_adv_object_flag()
 {
 }
 
-int t_adv_object_flag::compute_frame(u32 time) const
+i32 t_adv_object_flag::compute_frame(u32 time) const
 {
 	t_animation const& animation = *m_animation;
 
 	return (time + m_time_offset) / animation.get_frame_delay() % animation.get_frame_count();
 }
 
-void t_adv_object_flag::draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-                                t_screen_point const& point, int opacity) const
+void t_adv_object_flag::draw_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                                t_screen_point const& point, i32 opacity) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
 	assert(m_animation->get_frame(frame_num) != 0);
@@ -95,7 +95,7 @@ void t_adv_object_flag::draw_to(int frame_num, t_screen_rect const& rect, t_abst
 	layer.draw_to(clip_rect, bitmap, point + offset + clip_rect.top_left(), opacity);
 }
 
-void t_adv_object_flag::draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const
+void t_adv_object_flag::draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
 	assert(m_animation->get_frame(frame_num) != 0);
@@ -103,12 +103,12 @@ void t_adv_object_flag::draw_to(int frame_num, t_abstract_bitmap<unsigned short>
 	m_animation->get_frame(frame_num)->draw_to(bitmap, point + m_position - m_base_point);
 }
 
-int t_adv_object_flag::get_depth_offset() const
+i32 t_adv_object_flag::get_depth_offset() const
 {
 	return m_depth_offset;
 }
 
-int t_adv_object_flag::get_frame_count() const
+i32 t_adv_object_flag::get_frame_count() const
 {
 	return m_animation->get_frame_count();
 }
@@ -120,7 +120,7 @@ t_screen_rect t_adv_object_flag::get_rect() const
 	return extent + m_position;
 }
 
-t_screen_rect t_adv_object_flag::get_rect(int frame_num) const
+t_screen_rect t_adv_object_flag::get_rect(i32 frame_num) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
 	assert(m_animation->get_frame(frame_num) != 0);
@@ -128,7 +128,7 @@ t_screen_rect t_adv_object_flag::get_rect(int frame_num) const
 	return m_animation->get_frame(frame_num)->get_rect() + m_position - m_base_point;
 }
 
-bool t_adv_object_flag::hit_test(int frame_num, t_screen_point const& point) const
+bool t_adv_object_flag::hit_test(i32 frame_num, t_screen_point const& point) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
 	assert(m_animation->get_frame(frame_num) != 0);

@@ -49,7 +49,7 @@ static t_external_string const    k_not_enough_creatures("not_enough_creatures.c
 static t_external_string const    k_weekly_growth("weekly_growth.castle_window");
 static t_external_string const    k_creatures_recruited("creatures_recruited.castle_window");
 
-t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int discount)
+t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, i32 discount)
 	: t_window(k_invisible, town_window), t_adventure_frame_listener(town_window->get_adventure_frame())
 {
 	t_screen_rect    rect;
@@ -59,7 +59,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	t_bitmap_layer*  creature_layer;
 	t_window*        window; // Never read
 	t_button*        button;
-	int              i;
+	i32              i;
 	t_town_building  building;
 
 	m_town_window = town_window;
@@ -91,7 +91,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	t_screen_point  frame_origin(0, 0);
 	t_bitmap_layer* blank_layer;
 	t_town_type     town_type = m_town->get_type();
-	int             index;
+	i32             index;
 
 	monster_origin = m_bitmaps->find("monster_1")->get_rect().top_left();
 	creature_layer = m_bitmaps->find("creature_background");
@@ -118,7 +118,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 		create_creature_window(rect, traits.creature, building, m_town->get_population(traits.creature), index);
 		m_creature_count++;
 		m_creature_buttons[index]->set_click_handler(add_2nd_argument(bound_handler(*this, &t_castle_window::recruit_creatures),
-		                                                              index));
+                                                                index));
 		index++;
 	}
 	while (index < k_portal_window)
@@ -138,7 +138,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 		rect = m_bitmaps->find("monster_6_of_6")->get_rect();
 		window = new t_bitmap_layer_window(creature_layer, rect.top_left() + frame_origin, this);
 		create_creature_window(rect, m_town->get_portal_creature(), k_building_creature_portal,
-		                       m_town->get_portal_population(), k_portal_window);
+                         m_town->get_portal_population(), k_portal_window);
 		m_creature_buttons[k_portal_window]->set_click_handler(bound_handler(*this, &t_castle_window::recruit_portal));
 	}
 	layer = m_bitmaps->find("resource_layer");
@@ -175,7 +175,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 void t_castle_window::material_update()
 {
 	t_material_array const& funds = m_player->get_funds();
-	int                     i;
+	i32                     i;
 
 	for (i = 0; i < k_material_count; i++)
 	{
@@ -187,10 +187,10 @@ void t_castle_window::material_update()
 	m_town_window->update_materials();
 }
 
-static int const k_statistic_font_size = 12; // of the growth, the statistics and the costs of a creature
+static i32 const k_statistic_font_size = 12; // of the growth, the statistics and the costs of a creature
 
 void t_castle_window::create_creature_window(t_screen_rect& position, t_creature_type type, t_town_building building,
-                                             int quantity, int index)
+                                             i32 quantity, i32 index)
 {
 	t_screen_rect  rect;
 	t_screen_rect  monster_rect = m_bitmaps->find("Monster_1")->get_rect();
@@ -201,7 +201,7 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 	t_castle_creature_window& window = m_creature_windows[index];
 	t_bitmap_layer*           layer;
 	t_window*                 icon;
-	int                       i;
+	i32                       i;
 
 	m_creature_windows[index].m_creature_type = type;
 	rect = m_bitmaps->find("creature_name")->get_rect() + origin;
@@ -322,7 +322,7 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 }
 
 // Retail bug: the color was meant for the text window, the text has no place for it.
-void t_castle_window::update_creature_quantity(t_castle_creature_window& window, t_creature_type type, int quantity)
+void t_castle_window::update_creature_quantity(t_castle_creature_window& window, t_creature_type type, i32 quantity)
 {
 	std::string text;
 
@@ -339,27 +339,27 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 	std::string              text;
 	t_owned_ptr<t_creature>  creature(new t_creature(type, 1));
 	t_creature_traits const& traits = get_traits(type);
-	int                      i;
+	i32                      i;
 	float                    value;
 
 	window.m_creature_type = type;
 
-	int damage_low = creature->get_damage_low();
-	int damage_high = creature->get_damage_high();
+	i32 damage_low = creature->get_damage_low();
+	i32 damage_high = creature->get_damage_high();
 
 	window.m_damage_text->set_text(format_string("%i-%i", damage_low, damage_high));
 	value = creature->get_offense(false);
-	text = format_string("%i", int(value * 10.0f + 0.5f));
+	text = format_string("%i", i32(value * 10.0f + 0.5f));
 	window.m_melee_attack_text->set_text(text);
 	value = creature->get_defense_basic(false);
-	text = format_string("%i", int(value * 10.0f + 0.5f));
+	text = format_string("%i", i32(value * 10.0f + 0.5f));
 	window.m_melee_defense_text->set_text(text);
 	window.m_hit_points_text->set_text(format_string("%i", creature->get_hit_points()));
 	value = creature->get_offense(true);
-	text = format_string("%i", int(value * 10.0f + 0.5f));
+	text = format_string("%i", i32(value * 10.0f + 0.5f));
 	window.m_ranged_attack_text->set_text(text);
 	value = creature->get_defense_basic(true);
-	text = format_string("%i", int(value * 10.0f + 0.5f));
+	text = format_string("%i", i32(value * 10.0f + 0.5f));
 	window.m_ranged_defense_text->set_text(text);
 	if (creature->has_ability(k_ability_unlimited_shots))
 		window.m_shots_text->set_text(k_text_infinity_abbreviation);
@@ -382,12 +382,12 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 			window.m_ability_icons[i]->set_ability(k_ability_none);
 	}
 
-	int count = 0;
-	int material;
+	i32 count = 0;
+	i32 material;
 
 	for (material = 0; material < k_material_count; material++)
 	{
-		int cost = traits.cost[material];
+		i32 cost = traits.cost[material];
 
 		if (material == k_gold)
 			cost = (cost * (100 - m_discount) + 50) / 100;
@@ -409,9 +409,9 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 	}
 
 #if HOMM4_FIX_BUGS
-	int growth = (m_town->get_growth(building) + k_population_scale / 2) / k_population_scale;
+	i32 growth = (m_town->get_growth(building) + k_population_scale / 2) / k_population_scale;
 #else
-	int growth = m_town->get_growth(building) / k_population_scale;
+	i32 growth = m_town->get_growth(building) / k_population_scale;
 #endif
 
 	if (growth < 1)
@@ -420,7 +420,7 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 	window.m_growth_text->set_text(text);
 }
 
-void t_castle_window::recruit_creatures(t_button* button, int index)
+void t_castle_window::recruit_creatures(t_button* button, i32 index)
 {
 	if (!m_frame->can_act())
 	{
@@ -428,7 +428,7 @@ void t_castle_window::recruit_creatures(t_button* button, int index)
 		return;
 	}
 
-	int player_number = m_town->get_map()->get_local_player_number();
+	i32 player_number = m_town->get_map()->get_local_player_number();
 
 	if (m_town->get_owner_number() != player_number)
 	{
@@ -438,13 +438,13 @@ void t_castle_window::recruit_creatures(t_button* button, int index)
 
 	t_counted_ptr<t_recruit_dialog> dialog;
 	t_creature_type                 type = m_creature_windows[index].m_creature_type;
-	int                             population = m_town->get_population(type);
+	i32                             population = m_town->get_population(type);
 	t_material_array const&         funds = m_player->get_funds();
 
 	if (!check_garrison_space(m_town, type))
 		return;
 
-	int cost = (get_traits(type).cost[k_gold] * (100 - m_discount) + 50) / 100;
+	i32 cost = (get_traits(type).cost[k_gold] * (100 - m_discount) + 50) / 100;
 
 	dialog = new t_recruit_dialog(this, m_frame, type, population, funds, cost);
 
@@ -474,7 +474,7 @@ void t_castle_window::recruit_portal(t_button* button)
 	t_counted_ptr<t_dialog_creature_portal> dialog;
 	t_material_array const&                 funds = m_player->get_funds();
 	t_creature_type                         type = m_town->get_portal_creature();
-	int                                     player_number = m_town->get_map()->get_local_player_number();
+	i32                                     player_number = m_town->get_map()->get_local_player_number();
 
 	if (m_town->get_owner_number() != player_number)
 	{
@@ -490,14 +490,14 @@ void t_castle_window::recruit_portal(t_button* button)
 
 		if (check_garrison_space(m_town, selected_type))
 		{
-			int cost = (get_traits(selected_type).cost[k_gold] * (100 - m_discount) + 50) / 100;
+			i32 cost = (get_traits(selected_type).cost[k_gold] * (100 - m_discount) + 50) / 100;
 
 			m_town->use_portal(dialog->get_amount(), cost);
 		}
 	}
 
 	t_creature_type portal_type = m_town->get_portal_creature();
-	int             population = m_town->get_portal_population();
+	i32             population = m_town->get_portal_population();
 
 	update_creature_quantity(m_creature_windows[k_portal_window], portal_type, population);
 	update_creature_stats(m_creature_windows[k_portal_window], m_town->get_portal_creature(), k_building_creature_portal);
@@ -507,15 +507,15 @@ void t_castle_window::recruit_portal(t_button* button)
 void t_castle_window::purchase_all_click(t_button* button)
 {
 	t_material_array const&      funds = m_player->get_funds(); // Never read
-	int                          gold = m_player->get_funds()[k_gold]; // Never read
-	int                          total_cost = 0; // Never read
-	int                          count = 0;
+	i32                          gold = m_player->get_funds()[k_gold]; // Never read
+	i32                          total_cost = 0; // Never read
+	i32                          count = 0;
 	bool                         has_bought = false;
 	bool                         has_creatures = false;
 	bool                         has_space = false;
 	std::vector<t_creature_type> types;
-	std::vector<int>             counts;
-	int                          i;
+	std::vector<i32>             counts;
+	i32                          i;
 	t_creature_type              type;
 
 	if (!m_frame->can_act())
@@ -525,7 +525,7 @@ void t_castle_window::purchase_all_click(t_button* button)
 	}
 
 	t_adventure_map* map = m_town->get_map();
-	int              player_number = map->get_local_player_number();
+	i32              player_number = map->get_local_player_number();
 
 	if (m_town->get_owner_number() != player_number)
 	{
@@ -547,7 +547,7 @@ void t_castle_window::purchase_all_click(t_button* button)
 			continue;
 		has_space = true;
 
-		int cost = traits.cost[k_gold] * (100 - m_discount);
+		i32 cost = traits.cost[k_gold] * (100 - m_discount);
 
 		cost = (cost + 50) / 100;
 		count = m_town->hire_creatures(type, count, cost);
@@ -573,7 +573,7 @@ void t_castle_window::purchase_all_click(t_button* button)
 			{
 				has_space = true;
 
-				int cost = traits.cost[k_gold] * (100 - m_discount);
+				i32 cost = traits.cost[k_gold] * (100 - m_discount);
 
 				cost = (cost + 50) / 100;
 				count = m_town->use_portal(count, cost);

@@ -9,8 +9,8 @@ namespace
 {
 	// A number that no artifact has. The first version added the name with its article,
 	// the second m_is_combined.
-	int const k_version_article = 10000;
-	int const k_version = 10001;
+	i32 const k_version_article = 10000;
+	i32 const k_version = 10001;
 }
 
 t_artifact::t_artifact()
@@ -20,7 +20,7 @@ t_artifact::t_artifact()
 
 bool t_artifact::read(std::streambuf& stream)
 {
-	int version = get<short>(stream);
+	i32 version = get<i16>(stream);
 
 	if (version < k_version_article)
 	{
@@ -31,21 +31,21 @@ bool t_artifact::read(std::streambuf& stream)
 	{
 		if (version > k_version)
 			return false;
-		m_icon = t_artifact_type(get<short>(stream));
+		m_icon = t_artifact_type(get<i16>(stream));
 	}
 	if (m_icon == k_artifact_none)
 		return true;
 	if (m_icon >= k_artifact_type_count)
 		return false;
-	m_level = t_artifact_level(get<unsigned char>(stream));
+	m_level = t_artifact_level(get<u8>(stream));
 
-	int count = get<unsigned short>(stream);
+	i32 count = get<u16>(stream);
 
 	m_effects.clear();
 	m_effects.reserve(count);
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
-		t_artifact_effect_type           type = t_artifact_effect_type(get<unsigned char>(stream));
+		t_artifact_effect_type           type = t_artifact_effect_type(get<u8>(stream));
 		t_counted_ptr<t_artifact_effect> effect = create_effect(type);
 
 		if (!effect->read(stream))
@@ -59,21 +59,21 @@ bool t_artifact::read(std::streambuf& stream)
 	else
 		m_name_with_article = m_name;
 	read_string16(stream, m_pickup_text);
-	m_is_combined = version >= k_version ? get<unsigned char>(stream) != 0 : false;
+	m_is_combined = version >= k_version ? get<u8>(stream) != 0 : false;
 	return true;
 }
 
 bool t_artifact::write(std::streambuf& stream) const
 {
-	put<short>(stream, k_version);
-	put<short>(stream, m_icon);
+	put<i16>(stream, k_version);
+	put<i16>(stream, m_icon);
 	if (m_icon == k_artifact_none)
 		return true;
-	put<unsigned char>(stream, m_level);
-	put<unsigned short>(stream, m_effects.size());
-	for (int i = 0; i < m_effects.size(); i++)
+	put<u8>(stream, m_level);
+	put<u16>(stream, m_effects.size());
+	for (i32 i = 0; i < m_effects.size(); i++)
 	{
-		put<unsigned char>(stream, m_effects[i]->get_effect());
+		put<u8>(stream, m_effects[i]->get_effect());
 		if (!m_effects[i]->write(stream))
 			return false;
 	}
@@ -81,13 +81,13 @@ bool t_artifact::write(std::streambuf& stream) const
 	write_string16(stream, m_name);
 	write_string16(stream, m_name_with_article);
 	write_string16(stream, m_pickup_text);
-	put<unsigned char>(stream, m_is_combined != 0);
+	put<u8>(stream, m_is_combined != 0);
 	return true;
 }
 
 bool t_artifact::has_effect(t_artifact_effect_type type) const
 {
-	for (int i = 0; i < m_effects.size(); i++)
+	for (i32 i = 0; i < m_effects.size(); i++)
 	{
 		if (m_effects[i]->get_effect() == type)
 			return true;

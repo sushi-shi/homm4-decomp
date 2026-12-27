@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "list_viewer.h"
 
 template <class t_type>
@@ -61,7 +62,7 @@ t_viewed_list<t_type>::~t_viewed_list()
 template <class t_type>
 void t_viewed_list<t_type>::erase(iterator position)
 {
-	int                                   index = position - this->begin();
+	i32                                   index = position - this->begin();
 	std::vector<t_list_viewer*>::iterator i;
 
 	t_base::erase(position);
@@ -72,7 +73,7 @@ void t_viewed_list<t_type>::erase(iterator position)
 template <class t_type>
 void t_viewed_list<t_type>::insert(iterator position, t_type const& value)
 {
-	int                                   index = position - this->begin();
+	i32                                   index = position - this->begin();
 	std::vector<t_list_viewer*>::iterator i;
 
 	t_base::insert(position, value);

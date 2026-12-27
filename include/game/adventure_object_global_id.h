@@ -4,22 +4,24 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
+
 class t_adventure_global_id_factory
 {
 public:
 	t_adventure_global_id_factory();
 
-	unsigned int get_id_counter();
-	unsigned int get_new_id();
+	u32 get_id_counter();
+	u32 get_new_id();
 	void         read(std::streambuf& stream);
-	void         set_id_counter(unsigned int const& counter);
+	void         set_id_counter(u32 const& counter);
 	void         write(std::streambuf& stream);
 
 private:
-	unsigned int m_counter;
+	u32 m_counter;
 };
 
-unsigned int read_adventure_global_id(std::streambuf& stream);
-void         write_adventure_global_id(std::streambuf& stream, unsigned int id);
+u32 read_adventure_global_id(std::streambuf& stream);
+void         write_adventure_global_id(std::streambuf& stream, u32 id);
 
 #endif

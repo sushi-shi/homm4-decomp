@@ -9,17 +9,17 @@
 t_script_sequence::t_script_sequence(t_script_sequence const& other)
 	: t_abstract_script_action(other)
 {
-	int count = other.m_subactions.size();
-	int i;
+	i32 count = other.m_subactions.size();
+	i32 i;
 
 	m_subactions.reserve(count);
 	for (i = 0; i < count; i++)
 		m_subactions.push_back(other.m_subactions[i]->clone());
 }
 
-bool t_script_sequence::read_from_map(std::streambuf& stream, int version)
+bool t_script_sequence::read_from_map(std::streambuf& stream, i32 version)
 {
-	int                                                   count = get<unsigned short>(stream);
+	i32                                                   count = get<u16>(stream);
 	std::vector<t_counted_ptr<t_abstract_script_action> > subactions;
 
 	subactions.reserve(count);
@@ -34,9 +34,9 @@ bool t_script_sequence::read_from_map(std::streambuf& stream, int version)
 	return true;
 }
 
-bool t_script_sequence::read(std::streambuf& stream, int version)
+bool t_script_sequence::read(std::streambuf& stream, i32 version)
 {
-	int                                                   count = get<unsigned short>(stream);
+	i32                                                   count = get<u16>(stream);
 	std::vector<t_counted_ptr<t_abstract_script_action> > subactions;
 
 	subactions.reserve(count);
@@ -56,10 +56,10 @@ bool t_script_sequence::write(std::streambuf& stream) const
 	if (!t_abstract_script_action::write(stream))
 		return false;
 
-	int count = m_subactions.size();
-	int i;
+	i32 count = m_subactions.size();
+	i32 i;
 
-	put<unsigned short>(stream, count);
+	put<u16>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_subactions[i]->write(stream))
@@ -71,8 +71,8 @@ bool t_script_sequence::write(std::streambuf& stream) const
 void t_script_sequence::execute(t_script_context_hero const&                      context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	int i = 0;
-	int count = get_subaction_count();
+	i32 i = 0;
+	i32 count = get_subaction_count();
 
 	for (i = 0; i < count; i++)
 	{
@@ -91,8 +91,8 @@ void t_script_sequence::execute(t_script_context_hero const&                    
 void t_script_sequence::execute(t_script_context_town const&                      context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	int count = get_subaction_count();
-	int i;
+	i32 count = get_subaction_count();
+	i32 i;
 
 	for (i = 0; i < count; i++)
 	{
@@ -111,8 +111,8 @@ void t_script_sequence::execute(t_script_context_town const&                    
 void t_script_sequence::execute(t_script_context_object const&                    context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	int count = get_subaction_count();
-	int i;
+	i32 count = get_subaction_count();
+	i32 i;
 
 	for (i = 0; i < count; i++)
 	{
@@ -131,8 +131,8 @@ void t_script_sequence::execute(t_script_context_object const&                  
 void t_script_sequence::execute(t_script_context_army const&                      context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	int count = get_subaction_count();
-	int i;
+	i32 count = get_subaction_count();
+	i32 i;
 
 	for (i = 0; i < count; i++)
 	{
@@ -151,8 +151,8 @@ void t_script_sequence::execute(t_script_context_army const&                    
 void t_script_sequence::execute(t_script_context_global const&                    context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	int count = get_subaction_count();
-	int i;
+	i32 count = get_subaction_count();
+	i32 i;
 
 	for (i = 0; i < count; i++)
 	{

@@ -5,6 +5,7 @@
 #include <assert.h>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "abstract_tile.h"
 #include "copy_on_write_ptr.h"
 #include "isometric_map.h"
@@ -15,11 +16,11 @@
 class t_shroud_transition
 {
 public:
-	unsigned get_id() const // of the mask in its set
+	u32 get_id() const // of the mask in its set
 	{
 		return m_id;
 	}
-	unsigned get_mask_set() const
+	u32 get_mask_set() const
 	{
 		return m_mask_set;
 	}
@@ -27,11 +28,11 @@ public:
 	{
 		return static_cast<t_tile_visibility>(m_visibility);
 	}
-	void set_id(unsigned id)
+	void set_id(u32 id)
 	{
 		m_id = id;
 	}
-	void set_mask_set(unsigned mask_set)
+	void set_mask_set(u32 mask_set)
 	{
 		m_mask_set = mask_set;
 	}
@@ -42,15 +43,15 @@ public:
 	}
 
 private:
-	unsigned short m_visibility : 2;
-	unsigned short m_id : 9;
-	unsigned short m_mask_set : 5;
+	u16 m_visibility : 2;
+	u16 m_id : 9;
+	u16 m_mask_set : 5;
 };
 
 class t_shroud_transition_map : private t_uncopyable
 {
 public:
-	t_shroud_transition_map(int size, int level_count)
+	t_shroud_transition_map(i32 size, i32 level_count)
 		: m_impl(size, level_count, k_adventure_tile_height, t_copy_on_write_ptr<std::vector<t_shroud_transition> >())
 	{
 	}

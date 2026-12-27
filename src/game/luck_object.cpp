@@ -21,11 +21,11 @@
 #include "stat_type.h"
 #include "streambuf_operators.h"
 
-static int const k_version = 1;
+static i32 const k_version = 1;
 
 // The numbers of two of the six fountains.
-static int const k_fountain_of_fortune_subtype = 4;
-static int const k_fountain_of_youth_subtype = 5;
+static i32 const k_fountain_of_fortune_subtype = 4;
+static i32 const k_fountain_of_youth_subtype = 5;
 
 namespace
 {
@@ -34,40 +34,40 @@ namespace
 	class t_bonus_factory : public t_object_factory_base
 	{
 	public:
-		t_bonus_factory(int bonus)
+		t_bonus_factory(i32 bonus)
 		{
 			m_bonus = bonus;
 		}
 
 		virtual t_stationary_adventure_object* create(std::string const&                 model_name,
-		                                              t_qualified_adv_object_type const& type) const
+                                                t_qualified_adv_object_type const& type) const
 		{
 			return new t_object(model_name, m_bonus);
 		}
 
 	private:
-		int m_bonus;
+		i32 m_bonus;
 	};
 
 	template <class t_object>
 	class t_register_object : public t_object_registration_base
 	{
 	public:
-		t_register_object(int bonus, t_adv_object_type type);
-		t_register_object(int bonus, t_adv_object_type type, int major_subtype);
+		t_register_object(i32 bonus, t_adv_object_type type);
+		t_register_object(i32 bonus, t_adv_object_type type, i32 major_subtype);
 
 	private:
 		t_bonus_factory<t_object> m_factory;
 	};
 
 	template <class t_object>
-	t_register_object<t_object>::t_register_object(int bonus, t_adv_object_type type)
+	t_register_object<t_object>::t_register_object(i32 bonus, t_adv_object_type type)
 		: t_object_registration_base(type, &m_factory), m_factory(bonus)
 	{
 	}
 
 	template <class t_object>
-	t_register_object<t_object>::t_register_object(int bonus, t_adv_object_type type, int major_subtype)
+	t_register_object<t_object>::t_register_object(i32 bonus, t_adv_object_type type, i32 major_subtype)
 		: t_object_registration_base(type, major_subtype, &m_factory), m_factory(bonus)
 	{
 	}
@@ -77,18 +77,18 @@ namespace
 	t_register_object<t_luck_object> const k_dolphin_school_registration(2, k_adv_object_dolphin_school);
 	t_register_object<t_luck_object> const k_faerie_ring_registration(1, k_adv_object_faerie_ring);
 	t_register_object<t_luck_object> const k_fountain_of_fortune_registration(1, k_adv_object_fountain,
-	                                                                          k_fountain_of_fortune_subtype);
+                                                                           k_fountain_of_fortune_subtype);
 	t_register_object<t_luck_object> const k_rainbow_registration(2, k_adv_object_rainbow);
 	// Retail bug: the texts of the Buoy and of the Idol of Fortune promise luck and morale. The
 	// Buoy gives morale alone, and the idol one of the two.
 	t_register_object<t_morale_object> const k_buoy_registration(1, k_adv_object_buoy);
 	t_register_object<t_morale_object> const k_fountain_of_youth_registration(1, k_adv_object_fountain,
-	                                                                          k_fountain_of_youth_subtype);
+                                                                           k_fountain_of_youth_subtype);
 	t_object_registration<t_adv_blattner_stone> const k_blattner_stone_registration(k_adv_object_blattner_stone);
 	t_object_registration<t_adv_idol_of_fortune> const k_idol_of_fortune_registration(k_adv_object_idol_of_fortune);
 }
 
-t_luck_object::t_luck_object(t_stationary_adventure_object const& object, int bonus)
+t_luck_object::t_luck_object(t_stationary_adventure_object const& object, i32 bonus)
 	: t_stationary_adventure_object(object)
 {
 	m_bonus = bonus;
@@ -109,7 +109,7 @@ void t_luck_object::activate_trigger(t_army* army, t_adv_map_point const& point,
 	bool              has_effect = false;
 	t_creature_array& creatures = army->get_creatures();
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (creatures[i].get_number() == 0)
 			continue;
@@ -152,7 +152,7 @@ bool t_luck_object::visited(t_army const* army) const
 
 	t_creature_array const& creatures = army->get_creatures();
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (creatures[i].get_number() == 0)
 			continue;
@@ -162,7 +162,7 @@ bool t_luck_object::visited(t_army const* army) const
 	return true;
 }
 
-float t_luck_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_luck_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	return ai_value_of_luck_change(army, get_type(), m_bonus);
 }
@@ -184,17 +184,17 @@ std::string t_luck_object::get_balloon_help() const
 	return get_name();
 }
 
-int t_luck_object::get_version() const
+i32 t_luck_object::get_version() const
 {
 	return k_version;
 }
 
-bool t_luck_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_luck_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 1)
 		m_bonus = 1;
 	else
-		m_bonus = get<unsigned char>(stream);
+		m_bonus = get<u8>(stream);
 	return true;
 }
 
@@ -212,7 +212,7 @@ void t_luck_object::right_click(t_mouse_event const& event, t_adventure_frame* f
 
 bool t_luck_object::write(std::streambuf& stream) const
 {
-	put<unsigned char>(stream, m_bonus);
+	put<u8>(stream, m_bonus);
 	return true;
 }
 
@@ -226,7 +226,7 @@ void t_morale_object::add_icons(t_basic_dialog* dialog)
 	dialog->add_morale(m_bonus);
 }
 
-float t_morale_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_morale_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	return ai_value_of_morale_change(army, get_type(), m_bonus);
 }
@@ -243,7 +243,7 @@ void t_adv_blattner_stone::add_icons(t_basic_dialog* dialog)
 	dialog->add_luck(m_bonus);
 }
 
-float t_adv_blattner_stone::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_blattner_stone::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	return ai_value_of_morale_change(army, get_type(), m_bonus) + ai_value_of_luck_change(army, get_type(), m_bonus);
 }
@@ -271,7 +271,7 @@ void t_adv_idol_of_fortune::add_icons(t_basic_dialog* dialog)
 		dialog->add_morale(m_bonus);
 }
 
-float t_adv_idol_of_fortune::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_idol_of_fortune::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	return (ai_value_of_morale_change(army, get_type(), m_bonus) + ai_value_of_luck_change(army, get_type(), m_bonus)) * 0.5f;
 }

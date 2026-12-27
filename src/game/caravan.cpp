@@ -9,10 +9,10 @@
 #include "streambuf_operators.h"
 #include "town.h"
 
-static unsigned short const k_caravan_version = 3;
+static u16 const k_caravan_version = 3;
 
-t_caravan::t_caravan(t_adventure_map* map, int arrival_day, t_adventure_object* origin, t_counted_ptr<t_town> destination,
-                     int owner_number)
+t_caravan::t_caravan(t_adventure_map* map, i32 arrival_day, t_adventure_object* origin, t_counted_ptr<t_town> destination,
+                     i32 owner_number)
 	: m_arrival_day(arrival_day), m_destination(destination), m_id(0), m_map(map),
 	  m_origin_name(origin != 0 ? origin->get_name() : ""), m_owner_number(owner_number)
 {
@@ -28,14 +28,14 @@ bool t_caravan::add_caravan_to_army(t_creature_array& army)
 {
 	t_creature_array* source = this;
 
-	for (int pass = 0; pass < 2 && !source->empty(); pass++)
+	for (i32 pass = 0; pass < 2 && !source->empty(); pass++)
 	{
-		for (int i = 0; i < k_size; i++)
+		for (i32 i = 0; i < k_size; i++)
 		{
 			if ((*source)[i].get_number() == 0)
 				continue;
 
-			int slot;
+			i32 slot;
 
 			if (army[i].can_add((*source)[i]))
 				slot = i;
@@ -65,7 +65,7 @@ bool t_caravan::add_caravan_to_army(t_creature_array& army)
 	return false;
 }
 
-unsigned short t_caravan::get_caravan_version()
+u16 t_caravan::get_caravan_version()
 {
 	return k_caravan_version;
 }
@@ -77,8 +77,8 @@ t_adventure_map* t_caravan::get_map() const
 
 bool t_caravan::has_arrived() const
 {
-	int                day;
-	int                player_number;
+	i32                day;
+	i32                player_number;
 	t_adventure_frame* frame = 0;
 
 	if (m_map->get_map_window() != 0)
@@ -102,7 +102,7 @@ void t_caravan::process_new_day()
 	m_map->record_update_event(this);
 }
 
-bool t_caravan::read(std::streambuf& stream, unsigned short version)
+bool t_caravan::read(std::streambuf& stream, u16 version)
 {
 	if (version > k_caravan_version)
 		return false;
@@ -113,18 +113,18 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 	}
 	else if (!t_creature_array::read(stream))
 		return false;
-	m_arrival_day = get<int>(stream);
-	m_owner_number = get<unsigned char>(stream);
+	m_arrival_day = get<i32>(stream);
+	m_owner_number = get<u8>(stream);
 	if (version == 0)
 	{
 		t_level_map_point_2d map_point;
 
-		map_point.row = get<int>(stream);
-		map_point.column = get<int>(stream);
-		map_point.level = get<unsigned char>(stream);
+		map_point.row = get<i32>(stream);
+		map_point.column = get<i32>(stream);
+		map_point.level = get<u8>(stream);
 
 		t_adventure_tile const* tile = &m_map->get_adv_tile(t_level_map_point_2d(map_point));
-		int const*              trigger;
+		i32 const*              trigger;
 
 		for (trigger = tile->triggers_begin(false); m_destination.get() == 0 && trigger != tile->triggers_end(false); ++trigger)
 		{
@@ -139,9 +139,9 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 
 		t_adventure_object* origin = 0;
 
-		map_point.row = get<int>(stream);
-		map_point.column = get<int>(stream);
-		map_point.level = get<unsigned char>(stream);
+		map_point.row = get<i32>(stream);
+		map_point.column = get<i32>(stream);
+		map_point.level = get<u8>(stream);
 
 		tile = &m_map->get_adv_tile(t_level_map_point_2d(map_point));
 
@@ -179,7 +179,7 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 	}
 	else
 	{
-		unsigned int id = read_adventure_global_id(stream);
+		u32 id = read_adventure_global_id(stream);
 
 		m_destination = dynamic_cast<t_town*>(m_map->get_object_by_global_id(id));
 		if (m_destination.get() == 0)
@@ -198,8 +198,8 @@ bool t_caravan::write(std::streambuf& stream) const
 {
 	if (!t_creature_array::write(stream))
 		return false;
-	put<int>(stream, m_arrival_day);
-	put<unsigned char>(stream, m_owner_number);
+	put<i32>(stream, m_arrival_day);
+	put<u8>(stream, m_owner_number);
 	write_adventure_global_id(stream, m_destination->get_global_id());
 	if (!write_string16(stream, m_origin_name))
 		return false;

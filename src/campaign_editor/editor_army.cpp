@@ -62,7 +62,12 @@ void t_stack_model_name_getter::visit(t_editor_hero const& hero)
 	if (hero_class == k_random_hero_class || gender == k_gender_unknown)
 		m_name = "hero.Random Hero";
 	else
-		get_adv_model_name(get_alignment(hero_class), gender == k_gender_male, is_spellcaster(hero_class)).swap(m_name);
+	{
+		t_town_type alignment = get_alignment(hero_class);
+		bool        is_caster = is_spellcaster(hero_class);
+
+		get_adv_model_name(alignment, gender == k_gender_male, is_caster).swap(m_name);
+	}
 }
 
 VA(0x0055fb20, 0x1b8)
@@ -77,7 +82,7 @@ static t_cached_ptr<t_adv_actor_model> get_model(std::string const& name)
 
 // Version 4 always has the patrol and says with the values of a new one that there is none.
 VA(0x0055fce0, 0x194)
-static std::auto_ptr<t_editor_patrol_info> read_patrol_info(std::streambuf& stream, int version)
+std::auto_ptr<t_editor_patrol_info> read_patrol_info(std::streambuf& stream, int version)
 {
 	std::auto_ptr<t_editor_patrol_info> result;
 
@@ -117,11 +122,13 @@ inline std::string get_model_name(t_editor_army_troops const& troops, t_town_typ
 	if (boat_type != k_town_none)
 		return std::string("ships.") + k_town_keyword[boat_type];
 
-	int slot = 0;
+	for (t_owned_ptr<t_editor_army_stack> const* slot = troops.begin();; slot++)
+	{
+		t_editor_army_stack const* stack = slot->get();
 
-	while (troops.get_stack(slot) == 0)
-		slot++;
-	return get_model_name(*troops.get_stack(slot));
+		if (stack != 0)
+			return get_model_name(*stack);
+	}
 }
 
 class t_editor_army::t_impl
@@ -137,6 +144,23 @@ public:
 	t_impl(t_editor_army* owner, std::streambuf& stream, int version); // throws t_read_failure
 	t_impl(t_editor_army* owner, t_impl const& other);
 
+	// Chosen for the match, not proven: that the constructor from a map has the first statement of
+	// create_model() itself and the second one in load_model(). With create_model() there, or with
+	// both statements, the compiler copies other members into it.
+	void create_model()
+	{
+		get_model_name(m_troops, m_boat_type).swap(m_model_name);
+		m_model = ::get_model(m_model_name);
+	}
+	void load_model()
+	{
+		m_model = ::get_model(m_model_name);
+	}
+	void set_boat_type(t_town_type boat_type)
+	{
+		m_boat_type = boat_type;
+		update_model();
+	}
 	void update_highlight();
 	void update_model();
 
@@ -155,9 +179,8 @@ VA(0x0055fe80, 0x185)
 t_editor_army::t_impl::t_impl(t_editor_army* owner)
 	: m_owner(owner), m_boat_type(k_town_none)
 {
-	m_troops.set_stack(0, std::auto_ptr<t_editor_army_stack>(new t_editor_creature_stack));
-	get_model_name(m_troops, m_boat_type).swap(m_model_name);
-	m_model = ::get_model(m_model_name);
+	m_troops.set_stack(0, std::auto_ptr<t_editor_army_stack>(new t_editor_creature_stack(t_creature_type(0), 0)));
+	create_model();
 	m_ai_importance = k_ai_importance_normal;
 	m_add_start_creatures = false;
 }
@@ -167,8 +190,7 @@ t_editor_army::t_impl::t_impl(t_editor_army* owner, std::auto_ptr<t_editor_army_
 	: m_owner(owner), m_boat_type(k_town_none)
 {
 	m_troops.set_stack(0, stack);
-	get_model_name(m_troops, m_boat_type).swap(m_model_name);
-	m_model = ::get_model(m_model_name);
+	create_model();
 	m_ai_importance = k_ai_importance_normal;
 	m_add_start_creatures = false;
 }
@@ -177,8 +199,7 @@ VA(0x005602d0, 0x104)
 t_editor_army::t_impl::t_impl(t_editor_army* owner, t_town_type boat_type)
 	: m_owner(owner), m_boat_type(boat_type)
 {
-	get_model_name(m_troops, m_boat_type).swap(m_model_name);
-	m_model = ::get_model(m_model_name);
+	create_model();
 	m_ai_importance = k_ai_importance_normal;
 	m_add_start_creatures = false;
 }
@@ -196,19 +217,20 @@ t_editor_army::t_impl::t_impl(t_editor_army* owner, std::streambuf& stream, int 
 		}
 		else
 		{
-			switch (get<unsigned char>(stream))
+			int type = get<unsigned char>(stream);
+
+			if (type == 0)
 			{
-			case 0:
 				if (!m_troops.read(stream))
 					throw t_read_failure();
-				break;
-			case 1:
+			}
+			else if (type == 1)
+			{
 				if (!m_troops.read_stack(stream))
 					throw t_read_failure();
-				break;
-			default:
-				throw t_read_failure();
 			}
+			else
+				throw t_read_failure();
 		}
 		m_patrol_info = read_patrol_info(stream, version);
 		if (version >= 6)
@@ -239,7 +261,7 @@ t_editor_army::t_impl::t_impl(t_editor_army* owner, std::streambuf& stream, int 
 		throw t_read_failure();
 	}
 	get_model_name(m_troops, m_boat_type).swap(m_model_name);
-	m_model = ::get_model(m_model_name);
+	load_model();
 }
 
 VA(0x005607b0, 0x120)
@@ -258,7 +280,7 @@ void t_editor_army::t_impl::update_model()
 	std::string name;
 
 	get_model_name(m_troops, m_boat_type).swap(name);
-	if (string_insensitive_compare(m_model_name, name) != 0)
+	if (string_insensitive_compare(name, m_model_name) != 0)
 	{
 		m_model = ::get_model(name);
 		m_model_name.swap(name);
@@ -503,8 +525,7 @@ void t_editor_army::set_patrol_info(std::auto_ptr<t_editor_patrol_info> info)
 VA(0x00561cd0, 0x12)
 void t_editor_army::set_boat_type(t_town_type boat_type)
 {
-	m_impl->m_boat_type = boat_type;
-	m_impl->update_model();
+	m_impl->set_boat_type(boat_type);
 }
 
 VA(0x00561cf0, 0x205)

@@ -15,6 +15,10 @@ public:
 		: m_creature_type(k_creature_none), m_count(0)
 	{
 	}
+	t_editor_creature_stack(t_creature_type type, int count)
+		: m_creature_type(type), m_count(count)
+	{
+	}
 
 	virtual void accept(t_editor_army_stack_visitor& visitor)
 	{

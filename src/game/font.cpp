@@ -217,8 +217,13 @@ bool t_font::read(std::streambuf& stream)
 
 	// Retail bug: this frees an array as if it were one object. The game reads each font once, so
 	// that it never gets here.
+#if HOMM4_FIX_BUGS
+	if (m_characters != 0)
+		delete[] m_characters;
+#else
 	if (m_characters != 0)
 		delete m_characters;
+#endif
 	m_characters = new t_font_bitmap[m_character_count];
 	if (m_characters == 0)
 		return false;

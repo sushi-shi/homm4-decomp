@@ -53,6 +53,9 @@ t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_screen_point point, t
                              t_pixel_24 const& color)
 	: t_window(k_transparent, parent), m_font(font), m_text(text), m_start_at_bottom(false), m_scrollbar_is_visible(false)
 {
+#if HOMM4_FIX_BUGS
+	m_scrolls_by_itself = false;
+#endif
 	m_scroll_position = 0;
 	m_color = convert_to_16_bit(color);
 	m_drop_shadow_color = 0;
@@ -69,6 +72,9 @@ t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_screen_point point, t
 t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_window* parent, char const* text, t_pixel_24 color)
 	: t_window(k_transparent, parent), m_font(font), m_text(text), m_start_at_bottom(false), m_scrollbar_is_visible(false)
 {
+#if HOMM4_FIX_BUGS
+	m_scrolls_by_itself = false;
+#endif
 	m_scroll_position = 0;
 	m_color = convert_to_16_bit(color);
 	m_justification = k_justify_left;

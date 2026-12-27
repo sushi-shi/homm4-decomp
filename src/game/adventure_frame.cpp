@@ -2557,7 +2557,12 @@ void t_adventure_frame::select_army(t_army* army)
 {
 	if (army != 0 && (army->get_owner() == 0 || army->get_owner()->is_computer()))
 		army = 0;
+#if HOMM4_FIX_BUGS
+	// With a town selected the army from before is still remembered, and has to go as well.
+	if (get_selected_army() != army || m_selected_army.get() != army)
+#else
 	if (get_selected_army() != army)
+#endif
 	{
 		m_selected_army = army;
 		if (m_army_list != 0)

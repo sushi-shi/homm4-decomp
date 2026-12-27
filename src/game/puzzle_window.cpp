@@ -168,8 +168,13 @@ void t_puzzle_window::display_artifact_location()
 {
 	int i;
 
+#if HOMM4_FIX_BUGS
+	if (m_color < 0 || m_color >= k_obelisk_color_count)
+		return;
+#else
 	if (m_color < 0 || m_color > k_obelisk_color_count)
 		return;
+#endif
 
 	t_level_map_point_2d position = m_map->get_obelisk_artifact_position(static_cast<t_obelisk_color>(m_color));
 
@@ -226,8 +231,13 @@ void t_puzzle_window::on_idle()
 // display_artifact_location. No caller gives it.
 void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 {
+#if HOMM4_FIX_BUGS
+	if (color < 0 || color >= k_obelisk_color_count)
+		return;
+#else
 	if (color < 0 || color > k_obelisk_color_count)
 		return;
+#endif
 	if (button != 0 && color == m_color)
 		return;
 

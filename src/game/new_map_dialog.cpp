@@ -868,6 +868,9 @@ void t_new_map_dialog::read_directory(std::string const& path)
 						files.push_back(new t_campaign_file_info(data.name, header));
 				}
 			} while (_findnext(handle, &data) == 0);
+#if HOMM4_FIX_BUGS
+			_findclose(handle);
+#endif
 		}
 		m_folder_entries.swap(files);
 	}

@@ -91,7 +91,11 @@ static inline int find_next_color(bool const* is_present, int color)
 {
 	if (color >= k_player_color_count)
 		return -1;
+#if HOMM4_FIX_BUGS
+	for (int i = color + 1; i < k_player_gray; i++)
+#else
 	for (int i = color + 1; i < k_player_color_count; i++)
+#endif
 	{
 		if (is_present[i] == true)
 			return i;

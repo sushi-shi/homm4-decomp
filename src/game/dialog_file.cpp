@@ -321,6 +321,9 @@ void t_dialog_file::read_directory(std::string const& path)
 			}
 			file.close();
 		} while (_findnext(handle, &find_data) == 0);
+#if HOMM4_FIX_BUGS
+		_findclose(handle);
+#endif
 	}
 	m_scrollbar->set_limits(0, m_files.size() - m_file_buttons.size());
 

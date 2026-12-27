@@ -114,6 +114,9 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Attack and defense when hiring | Compare the attack of a bandit in the window for [hiring](../src/game/recruit_dialog.cpp) with the castle window. | The tenths are cut off, so 31 creatures show one less: 8 and 8. | Rounded: 9 and 9. |
 | Income bars | Open the [thieves' guild](../src/game/thieves_guild_window.cpp) with players who own mines. | A material is divided by its price in gold, so the bar shows hardly more than the gold. | Multiplied. |
 | Clock of a turn | Open and close windows during a turn with a time limit ([t_turn_duration_timer](../src/game/turn_duration_timer.cpp)). | Each stop of the clock takes the time since the last count away, up to half a second. | Adds it. |
+| Army of the player before | End a hot seat turn with a town selected, and let the next player have a town but no army ([select_army](../src/game/adventure_frame.cpp)). | The army that the first player had selected before is still remembered, and the next player can move it with the button and the arrow keys. | It is forgotten. |
+| Text windows | Give a [text window](../src/game/text_window.cpp) made without a scrollbar a text that is too high for it. | Reads a flag that two of its constructors never set. | The flag says that the text does not scroll by itself. |
+| Obelisk colors | Ask the [puzzle window](../src/game/puzzle_window.cpp) for the color behind the last one. | The test lets it pass. No caller does that. | Refused. |
 
 ## Network
 
@@ -121,6 +124,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | --- | --- | --- | --- |
 | Host's map | Host a new game with a map that cannot be read ([net_host](../src/game/main_menu.cpp)). | Goes on without a map and crashes. | Closes the session after the message. |
 | Unreadable game | Join a game whose map cannot be read ([net_start_receive_game](../src/game/main_menu.cpp)). | The message that something went wrong comes twice. | Once. |
+| Colors of the setup | Look for the next color in the [setup of a network game](../src/game/dialog_network_setup.cpp). | The search goes on to the gray of no player and reads the byte behind the array. The callers stop before that. | Stops at the last color. |
 
 ## Files
 
@@ -133,3 +137,20 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Unknown script action | Load a map with an action that the game does not know ([abstract_script_action.cpp](../src/game/abstract_script_action.cpp)). | Reads through a null pointer and crashes. | Refuses the map like any other that cannot be read. |
 | Damaged campaign | Start a campaign or the tutorial from a file that cannot be read ([main_menu.cpp](../src/game/main_menu.cpp)). | Says so and then opens the adventure window without a map, which crashes. | Returns to the menu after the message. |
 | Patch files | Compare two buffers that are equal up to their end ([count_equal](../src/game/diff.cpp)). | Reads the byte behind the end before it looks at the size. | Looks at the size first. |
+| Folder searches | Open the lists of maps and of saved games many times ([dialog_file.cpp](../src/game/dialog_file.cpp), [new_map_dialog.cpp](../src/game/new_map_dialog.cpp), [resource_dir.cpp](../src/game/resource_dir.cpp)). | No search of a folder is closed, so each one leaves a handle open. | Closed. |
+| Font read twice | Read a [font](../src/game/font.cpp) into an object that has one. | Frees the array of characters as one object. The game never does that. | Frees it as an array. |
+
+## What stays
+
+The source marks 515 places with `Retail bug:`. The tables above fix 103 of them. The others stay as the original has them, also
+with the option on. The numbers are rounded.
+
+| Kind | Places | Why it stays |
+| --- | --- | --- |
+| How the computer values things | 110 | Skills, artifacts, spells and places that it rates too low or not at all ([ai_value.cpp](../src/game/ai_value.cpp), [adventure_ai.cpp](../src/game/adventure_ai.cpp), the weights of the combat spells). Each correction makes it play differently, and the game was balanced with these values. Among them: it buys for nothing in its towns, the daily share of the difficulty goes to the wrong teams, and none of its heroes learns at a War Institute. |
+| A text and a number that disagree | 25 | The artifacts of [default_artifacts.cpp](../src/game/default_artifacts.cpp), the texts of skills and of some places. Either could be the mistake, and a new text needs the files of the game. |
+| Saved games and messages | 15 | Things that are not saved (a sleeping army, the cheater's mark, who visited a dwelling) or are saved too narrow (script numbers, adjustments). A fix changes the file or the message. |
+| Quick combat | 12 | What it leaves out against a fight that is played. [Quick combat](quick-combat.md) lists it. |
+| Nothing to see, or open to argument | 93 | Functions that nobody calls, cut artifacts and spells, values that are computed and not used, and rules that could be meant either way, such as Sorrow over the Crusader's Mirth. |
+| Network play | 45 | Most need both computers to do the same, and a game between two of them to try it. |
+| Not written yet | 112 | Plain mistakes whose fix needs more than a few lines or a look at the running game. Some of them: the days left to a team with all towns, the Great Library in the player's other towns, a fight at the end of a day that skips the next player's start, a creature bank that fills up for one guard, a ship that digs (it needs a text), the cloud potion at the edge of the battlefield, the models of ten artifacts that a random draw can ask for, the keys of the number pad. |

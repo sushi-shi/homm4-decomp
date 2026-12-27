@@ -128,6 +128,9 @@ void add_resource_folder(char const* folder)
 			g_directory.m_indices.insert(std::make_pair(entry.m_name, index));
 		}
 		while (_findnext(handle, &file_struct) == 0);
+#if HOMM4_FIX_BUGS
+		_findclose(handle);
+#endif
 	}
 }
 

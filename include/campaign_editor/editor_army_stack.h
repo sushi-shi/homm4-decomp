@@ -49,6 +49,10 @@ public:
 	void set_artifacts(t_artifact_vector const& artifacts); // takes copies
 
 	bool read(std::streambuf& stream);
+	void swap(t_editor_army_stack& other)
+	{
+		m_artifacts.swap(other.m_artifacts);
+	}
 	bool write(std::streambuf& stream) const;
 
 private:

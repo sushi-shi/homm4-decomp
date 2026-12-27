@@ -84,6 +84,19 @@ public:
 	{
 		return get();
 	}
+	void reset() // to the default value
+	{
+		t_body* new_body = get_default_body();
+
+		new_body->count++;
+		if (--m_body->count == 0)
+			delete m_body;
+		m_body = new_body;
+	}
+	void swap(t_copy_on_write_ptr& other)
+	{
+		std::swap(m_body, other.m_body);
+	}
 
 private:
 	typedef copy_on_write_ptr_details::t_body<t_type> t_body;

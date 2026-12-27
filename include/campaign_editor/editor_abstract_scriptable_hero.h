@@ -57,6 +57,11 @@ private:
 	t_owned_ptr<t_data> m_data;
 }; // SIZE(t_editor_hero_events, 0x4)
 
+inline bool operator!=(t_editor_hero_events const& left, t_editor_hero_events const& right)
+{
+	return !(left == right);
+}
+
 class t_editor_abstract_scriptable_hero : public t_editor_scriptable_object
 {
 public:

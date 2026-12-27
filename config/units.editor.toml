@@ -439,6 +439,16 @@ source = "src/campaign_editor/editor_army_stack.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_army_stack_equivalent"
+source = "src/campaign_editor/editor_army_stack_equivalent.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_army_troops"
+source = "src/campaign_editor/editor_army_troops.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_artifact"
 source = "src/campaign_editor/editor_artifact.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -479,6 +489,11 @@ source = "src/campaign_editor/editor_discrete_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_garrisoned_adv_object"
+source = "src/campaign_editor/editor_garrisoned_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_gateway"
 source = "src/campaign_editor/editor_gateway.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -486,6 +501,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_global_event"
 source = "src/campaign_editor/editor_global_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_hero"
+source = "src/campaign_editor/editor_hero.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -546,6 +566,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_placed_event_trigger"
 source = "src/campaign_editor/editor_placed_event_trigger.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_prison"
+source = "src/campaign_editor/editor_prison.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

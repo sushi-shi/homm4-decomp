@@ -63,75 +63,75 @@ LIB32=link.exe -lib
 # Name "haw32m - Win32 Debug"
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\shmaljmp.c
+SOURCE=.\shmaljmp.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\shnew.cpp
+SOURCE=.\shnew.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\defpool.c
+SOURCE=.\defpool.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\heap.c
+SOURCE=.\heap.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\info.c
+SOURCE=.\info.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\shmalloc.c
+SOURCE=.\shmalloc.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\shi_new.cpp
+SOURCE=.\shi_new.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\syswin32.c
+SOURCE=.\syswin32.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\pool.c
+SOURCE=.\pool.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\defsizfs.c
+SOURCE=.\defsizfs.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\defpagsz.c
+SOURCE=.\defpagsz.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\defflags.c
+SOURCE=.\defflags.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\task.c
+SOURCE=.\task.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\error.c
+SOURCE=.\error.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\region.c
+SOURCE=.\region.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\shnewhnd.cpp
+SOURCE=.\shnewhnd.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\check.c
+SOURCE=.\check.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\smartheap-6.01\iowinapi.c
+SOURCE=.\iowinapi.c
 # End Source File
 # End Target
 # End Project

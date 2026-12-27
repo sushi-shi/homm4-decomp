@@ -28,7 +28,7 @@ Package=<4>
 
 ###############################################################################
 
-Project: "zlib"=.\zlib\zlib.dsp - Package Owner=<4>
+Project: "zlib"=..\vendor\zlib-1.1.3\zlib.dsp - Package Owner=<4>
 
 Package=<5>
 {{{
@@ -40,7 +40,7 @@ Package=<4>
 
 ###############################################################################
 
-Project: "haw32m"=.\libraries\haw32m.dsp - Package Owner=<4>
+Project: "haw32m"=..\vendor\smartheap-6.01\haw32m.dsp - Package Owner=<4>
 
 Package=<5>
 {{{
@@ -52,7 +52,7 @@ Package=<4>
 
 ###############################################################################
 
-Project: "binkw32"=.\libraries\binkw32.dsp - Package Owner=<4>
+Project: "binkw32"=..\vendor\bink-1.0j\binkw32.dsp - Package Owner=<4>
 
 Package=<5>
 {{{
@@ -64,7 +64,7 @@ Package=<4>
 
 ###############################################################################
 
-Project: "mss32"=.\libraries\mss32.dsp - Package Owner=<4>
+Project: "mss32"=..\vendor\miles-6.1c\mss32.dsp - Package Owner=<4>
 
 Package=<5>
 {{{

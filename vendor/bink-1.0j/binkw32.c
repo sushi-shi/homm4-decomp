@@ -1,3 +1,8 @@
+/* The exports of binkw32.dll 1.0j, for its import library: LINK writes the library beside a DLL that has
+   these functions, as it did for the maker of Bink. Nothing here is code of Bink. The names and the bytes
+   of the arguments are those of the DLL that came with the game, in the order of the DLL's code.
+   A name's place in the sorted table of the exports is its hint, which the import table of the game has. */
+
 #define EXPORT __declspec(dllexport) void
 
 EXPORT __stdcall radmalloc(int a) {}

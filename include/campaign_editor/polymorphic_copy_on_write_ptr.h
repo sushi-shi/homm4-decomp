@@ -59,11 +59,16 @@ public:
 		return m_body->value.get();
 	}
 	// The members that are not constant give this pointer an object of its own first.
-	t_type*       get();
-	void          reset(std::auto_ptr<t_type> value);
-	void          swap(t_polymorphic_copy_on_write_ptr& other)
+	t_type*                          get();
+	t_polymorphic_copy_on_write_ptr& operator=(t_polymorphic_copy_on_write_ptr const& other);
+	void                             reset(std::auto_ptr<t_type> value);
+	void                             swap(t_polymorphic_copy_on_write_ptr& other)
 	{
 		std::swap(m_body, other.m_body);
+	}
+	t_type& operator*()
+	{
+		return *get();
 	}
 	t_type const& operator*() const
 	{
@@ -112,6 +117,17 @@ inline t_polymorphic_copy_on_write_ptr<t_type, t_copier>::~t_polymorphic_copy_on
 {
 	if (--m_body->count == 0)
 		delete m_body;
+}
+
+template <class t_type, class t_copier>
+inline t_polymorphic_copy_on_write_ptr<t_type, t_copier>& t_polymorphic_copy_on_write_ptr<t_type, t_copier>::operator=(
+    t_polymorphic_copy_on_write_ptr const& other)
+{
+	other.m_body->count++;
+	if (--m_body->count == 0)
+		delete m_body;
+	m_body = other.m_body;
+	return *this;
 }
 
 template <class t_type, class t_copier>

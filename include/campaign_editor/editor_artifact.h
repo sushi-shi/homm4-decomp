@@ -97,4 +97,9 @@ std::auto_ptr<t_editor_artifact> read_artifact(std::streambuf& stream); // null 
 bool                             write_artifact(std::streambuf& stream, t_editor_artifact const& artifact);
 bool                             operator==(t_editor_artifact const& left, t_editor_artifact const& right);
 
+inline bool operator!=(t_editor_artifact const& left, t_editor_artifact const& right)
+{
+	return !(left == right);
+}
+
 #endif

@@ -591,8 +591,18 @@ source = "src/campaign_editor/editor_obelisk.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_obelisk_data"
+source = "src/campaign_editor/editor_obelisk_data.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_obelisk_marker"
 source = "src/campaign_editor/editor_obelisk_marker.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_obelisk_reward"
+source = "src/campaign_editor/editor_obelisk_reward.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -676,6 +686,11 @@ source = "src/campaign_editor/editor_rock_terrain_wall.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_scenario_cut_scene_info"
+source = "src/campaign_editor/editor_scenario_cut_scene_info.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_school_of_magic"
 source = "src/campaign_editor/editor_school_of_magic.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -688,6 +703,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_script_action_io"
 source = "src/campaign_editor/editor_script_action_io.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_crawler"
+source = "src/campaign_editor/editor_script_crawler.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -723,6 +743,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_system_adv_object"
 source = "src/campaign_editor/editor_system_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_team_list"
+source = "src/campaign_editor/editor_team_list.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

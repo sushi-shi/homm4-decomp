@@ -20,9 +20,13 @@ public:
 	}
 	t_editor_script_sequence_base(t_editor_script_sequence_base const& other);
 
-	t_action_vector const& get_actions() const
+	t_editor_script_action const& get_action(int index) const
 	{
-		return m_actions;
+		return *m_actions[index];
+	}
+	int get_action_count() const
+	{
+		return m_actions.size();
 	}
 
 protected:

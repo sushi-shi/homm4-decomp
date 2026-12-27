@@ -9770,15 +9770,15 @@ rva	tier	kind	unit	name	proof
 0x17e590	B	inline	editor_obelisk	?$t_editor_adv_object_type_factory@Vt_editor_obelisk::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x17e680	B	inline	editor_obelisk	?$t_editor_adv_object_type_factory@Vt_editor_obelisk::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x17e770	A	init	editor_obelisk	editor_obelisk$tinit1	the table of initializers; of template statics
-0x17e790	A	ordinary	unit_17e790	t_editor_obelisk::{deleting destructor}	type information: a slot of its table
-0x17e7a0	A	inline	unit_17e790	t_editor_obelisk::{deleting destructor}	type information: a slot of its table
-0x17e7d0	-	inline	unit_17e790	-	-
-0x17e820	B	ordinary	unit_17e790	t_editor_obelisk::virtual_5_at_20	type information: slot 5 of the table at offset 20; the member's name is ours
-0x17e830	C	ordinary	unit_17e790	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x17ea90	-	ordinary	unit_17e790	-	-
-0x17ebf0	-	ordinary	unit_17e790	-	-
-0x17ecf0	-	inline	unit_17e790	-	-
-0x17ed30	A	init	unit_17e790	unit_17e790$tinit1	the table of initializers; of template statics
+0x17e790	A	ordinary	editor_obelisk	t_editor_obelisk::{deleting destructor}	type information: a slot of its table
+0x17e7a0	A	inline	editor_obelisk	t_editor_obelisk::{deleting destructor}	type information: a slot of its table
+0x17e7d0	-	inline	editor_obelisk	-	-
+0x17e820	B	ordinary	editor_obelisk	t_editor_obelisk::virtual_5_at_20	type information: slot 5 of the table at offset 20; the member's name is ours
+0x17e830	C	ordinary	editor_obelisk_data	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x17ea90	-	ordinary	editor_obelisk_data	-	-
+0x17ebf0	-	ordinary	editor_obelisk_data	-	-
+0x17ecf0	-	inline	editor_obelisk_data	-	-
+0x17ed30	A	init	editor_obelisk_data	editor_obelisk_data$tinit1	the table of initializers; of template statics
 0x17ed50	A	init	editor_obelisk_marker	editor_obelisk_marker$init1	the table of initializers
 0x17ed70	-	init	editor_obelisk_marker	-	-
 0x17ed80	-	init	editor_obelisk_marker	-	-
@@ -9791,15 +9791,15 @@ rva	tier	kind	unit	name	proof
 0x17f150	B	inline	editor_obelisk_marker	?$t_editor_adv_object_type_factory@Vt_editor_obelisk_marker::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x17f250	B	inline	editor_obelisk_marker	?$t_editor_adv_object_type_factory@Vt_editor_obelisk_marker::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x17f350	A	init	editor_obelisk_marker	editor_obelisk_marker$tinit1	the table of initializers; of template statics
-0x17f370	A	ordinary	unit_17f370	t_editor_obelisk_marker::{deleting destructor}	type information: a slot of its table
-0x17f380	A	inline	unit_17f370	t_editor_obelisk_marker::{deleting destructor}	type information: a slot of its table
-0x17f3b0	-	ordinary	unit_17f370	-	-
-0x17f400	B	ordinary	unit_17f370	t_editor_obelisk_marker::virtual_5_at_24	type information: slot 5 of the table at offset 24; the member's name is ours
-0x17f410	C	ordinary	unit_17f370	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x17f6e0	-	ordinary	unit_17f370	-	-
-0x17f810	-	ordinary	unit_17f370	-	-
-0x17fb70	-	ordinary	unit_17f370	-	-
-0x17fd00	A	init	unit_17f370	unit_17f370$tinit1	the table of initializers; of template statics
+0x17f370	A	ordinary	editor_obelisk_marker	t_editor_obelisk_marker::{deleting destructor}	type information: a slot of its table
+0x17f380	A	inline	editor_obelisk_marker	t_editor_obelisk_marker::{deleting destructor}	type information: a slot of its table
+0x17f3b0	-	ordinary	editor_obelisk_marker	-	-
+0x17f400	B	ordinary	editor_obelisk_marker	t_editor_obelisk_marker::virtual_5_at_24	type information: slot 5 of the table at offset 24; the member's name is ours
+0x17f410	C	ordinary	editor_obelisk_reward	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x17f6e0	-	ordinary	editor_obelisk_reward	-	-
+0x17f810	-	ordinary	editor_obelisk_reward	-	-
+0x17fb70	-	ordinary	editor_obelisk_reward	-	-
+0x17fd00	A	init	editor_obelisk_reward	editor_obelisk_reward$tinit1	the table of initializers; of template statics
 0x17fd20	A	init	editor_outpost	editor_outpost$init1	the table of initializers
 0x17fd40	-	init	editor_outpost	-	-
 0x17fd50	-	init	editor_outpost	-	-
@@ -10192,13 +10192,13 @@ rva	tier	kind	unit	name	proof
 0x18ac20	B	inline	editor_rock_terrain_wall	?$t_editor_adv_object_type_factory@Vt_editor_rock_terrain_wall::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x18ad30	B	inline	editor_rock_terrain_wall	?$t_editor_adv_object_type_factory@Vt_editor_rock_terrain_wall::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x18ae40	A	init	editor_rock_terrain_wall	editor_rock_terrain_wall$tinit1	the table of initializers; of template statics
-0x18ae60	A	ordinary	editor_scenario_cut_scene_info	t_editor_system_adv_object::{deleting destructor}	type information: a slot of its table
-0x18ae70	A	inline	editor_scenario_cut_scene_info	t_editor_system_adv_object::{deleting destructor}	type information: a slot of its table
-0x18aea0	-	inline	editor_scenario_cut_scene_info	-	-
-0x18aef0	A	ordinary	editor_scenario_cut_scene_info	t_editor_rock_terrain_wall::{deleting destructor}	type information: a slot of its table
-0x18af00	A	inline	editor_scenario_cut_scene_info	t_editor_rock_terrain_wall::{deleting destructor}	type information: a slot of its table
-0x18af30	-	inline	editor_scenario_cut_scene_info	-	-
-0x18af80	B	ordinary	editor_scenario_cut_scene_info	t_editor_rock_terrain_wall::virtual_5_at_20	type information: slot 5 of the table at offset 20; the member's name is ours
+0x18ae60	A	ordinary	editor_rock_terrain_wall	t_editor_system_adv_object::{deleting destructor}	type information: a slot of its table
+0x18ae70	A	inline	editor_rock_terrain_wall	t_editor_system_adv_object::{deleting destructor}	type information: a slot of its table
+0x18aea0	-	inline	editor_rock_terrain_wall	-	-
+0x18aef0	A	ordinary	editor_rock_terrain_wall	t_editor_rock_terrain_wall::{deleting destructor}	type information: a slot of its table
+0x18af00	A	inline	editor_rock_terrain_wall	t_editor_rock_terrain_wall::{deleting destructor}	type information: a slot of its table
+0x18af30	-	inline	editor_rock_terrain_wall	-	-
+0x18af80	B	ordinary	editor_rock_terrain_wall	t_editor_rock_terrain_wall::virtual_5_at_20	type information: slot 5 of the table at offset 20; the member's name is ours
 0x18af90	C	ordinary	editor_scenario_cut_scene_info	t_editor_scenario_cut_scene_info::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
 0x18b070	C	inline	editor_scenario_cut_scene_info	t_editor_scenario_cut_scene_info::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
 0x18b090	-	ordinary	editor_scenario_cut_scene_info	-	-
@@ -11141,9 +11141,9 @@ rva	tier	kind	unit	name	proof
 0x1b5fd0	B	ordinary	editor_system_adv_object	t_editor_system_adv_object::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x1b6000	B	ordinary	editor_system_adv_object	t_editor_system_adv_object::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x1b6030	A	init	editor_system_adv_object	editor_system_adv_object$tinit1	the table of initializers; of template statics
-0x1b6050	-	ordinary	unit_1b6050	-	-
-0x1b61b0	-	ordinary	unit_1b6050	-	-
-0x1b62c0	A	init	unit_1b6050	unit_1b6050$tinit1	the table of initializers; of template statics
+0x1b6050	-	ordinary	editor_team_list	-	-
+0x1b61b0	-	ordinary	editor_team_list	-	-
+0x1b62c0	A	init	editor_team_list	editor_team_list$tinit1	the table of initializers; of template statics
 0x1b62e0	-	ordinary	editor_timed_event	-	-
 0x1b6450	-	ordinary	editor_timed_event	-	-
 0x1b65f0	-	ordinary	editor_timed_event	-	-

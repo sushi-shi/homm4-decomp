@@ -167,9 +167,9 @@ editor_lighthouse	0x17ced0	-	ours
 editor_linked_object	0x17d870	-	ours
 editor_named_event	0x17e110	-	ours
 editor_obelisk	0x17e350	-	ours
-unit_17e790	0x17e790	-	-
+editor_obelisk_data	0x17e830	-	ours
 editor_obelisk_marker	0x17ed50	-	ours
-unit_17f370	0x17f370	-	-
+editor_obelisk_reward	0x17f410	-	ours
 editor_outpost	0x17fd20	-	ours
 editor_ownable_adv_object	0x180470	-	ours
 editor_ownable_event	0x1804e0	-	ours
@@ -186,7 +186,7 @@ editor_random_altar	0x187cd0	-	ours
 editor_random_monster	0x1888c0	-	ours
 editor_random_temple	0x18a040	-	ours
 editor_rock_terrain_wall	0x18a9b0	-	ours
-editor_scenario_cut_scene_info	0x18ae60	-	ours
+editor_scenario_cut_scene_info	0x18af90	-	ours
 editor_school_of_magic	0x195750	-	ours
 editor_script_action_factory	0x198700	-	ours
 editor_script_action_io	0x198880	-	ours
@@ -200,7 +200,7 @@ editor_shrine	0x1b3b40	-	ours
 editor_sign	0x1b5370	-	ours
 editor_stationary_adv_object	0x1b5d10	-	ours
 editor_system_adv_object	0x1b5fd0	-	ours
-unit_1b6050	0x1b6050	-	-
+editor_team_list	0x1b6050	-	ours
 editor_timed_event	0x1b62e0	-	ours
 editor_town	0x1b6a60	-	ours
 editor_triggerable_event	0x1bbc40	-	ours

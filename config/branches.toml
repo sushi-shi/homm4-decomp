@@ -1,0 +1,71 @@
+# Start a change on the branch that owns it. `homm4 ripple` carries it
+# downstream (docs/tooling/ripple.md, .agents/skills/ripple/SKILL.md).
+#
+#   decomp --export--> source --merge--> engine --merge--> new-world*
+#
+# An asterisk marks a planned branch.
+# A branch is `ref = "<branch name>"`, or `planned = true` until it exists.
+# An edge's kind says how its downstream branch takes the upstream's work:
+#   export  generated from the upstream (`homm4 clean --publish`)
+#   merge   merges the upstream tip
+#   none    shares history but is not kept in step; reported only
+# A check runs in a fresh checkout of the result: `run` is the command
+# (`{exe:KEY}` is the staged executable `[inputs.KEY]` of config/project.toml
+# pins), `needs` a path the tree must have for the check to apply, `output`
+# and `sha256` a file the command must write and its digest.
+
+remote = "origin"
+
+[branch.decomp]
+ref = "decomp-complete-3.0"
+about = "Byte-exact Complete 3.0 reconstruction, evidence and matching tools"
+
+[branch.source]
+ref = "source-complete-3.0"
+about = "Generated C++ that reproduces the original game link. Never edit by hand."
+
+[branch.engine]
+ref = "engine-complete-3.0"
+about = "Small C++ improvements and optional bug fixes. Keep Complete behavior, bugs and file formats by default. Bytes may change."
+
+[branch.new-world]
+planned = true
+about = "Large-scale refactoring and cross-platform support. Preserve the original gameplay."
+
+[[edge]]
+from = "decomp"
+to = "source"
+kind = "export"
+
+# The exact build ends with its own comparison; the digest is that of
+# [inputs.retail] in config/project.toml.
+[[edge.check]]
+name = "byte-exact game"
+run = ["nix", "run", ".#exact", "--", "{exe:retail}"]
+output = "build/exact/src/game/heroes4-gog.exe"
+sha256 = "b7c2f6caeeba640b1c5f1d812b172938bb4dd4ec62e34ec93ad827bd1ffaec87"
+
+[[edge.check]]
+name = "default build"
+run = ["nix", "run", ".", "--", "{exe:retail}"]
+
+[[edge]]
+from = "source"
+to = "engine"
+kind = "merge"
+
+# Check that the game still builds as the engine evolves. Only the generated
+# source above must reproduce the original game link.
+[[edge.check]]
+name = "engine build"
+run = ["nix", "run", ".", "--", "{exe:retail}"]
+
+[[edge.check]]
+name = "C++17 build"
+run = ["nix", "run", ".#cxx17", "--", "{exe:retail}"]
+needs = "cmake/clang-cl.cmake"
+
+[[edge]]
+from = "engine"
+to = "new-world"
+kind = "merge"

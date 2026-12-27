@@ -18,21 +18,21 @@ authoritative. Supply your own executables.
 
 **Windows `heroes4.exe`: 100.00% matched (MAX)**
 
-- Functions exact: 23,570 / 23,570 (100.00%), 100.00% of the code by size
+- Functions exact: 23,711 / 23,711 (100.00%), 100.00% of the code by size
 - Not solved: 4 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
-- Linked executable: 16.85% of the file identical to the original at the same offsets (1,160,601 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-26 from eadc9242d
-- Exact link: the same objects with [what only chance decided told to a copy of LINK](docs/reference/exact-link.md). Recovered structure goes into the source and shortens its tables (543 choices among equal functions, 16 checksums, 418 blocks of sections moved inside their objects, 14 marks of the type information): no byte is wrong, linked 2026-12-27 from eadc9242d. 25,632 bytes of SmartHeap and Miles come out of the original here, too, and placeholders stand for GameSpy
+- Linked executable: 16.26% of the file identical to the original at the same offsets (1,119,771 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-27 from 432e7f90b with changes
+- Exact link: the same objects with [what only chance decided told to a copy of LINK](docs/reference/exact-link.md). Recovered structure goes into the source and shortens its tables (498 choices among equal functions, 16 checksums, 418 blocks of sections moved inside their objects, 14 marks of the type information): no byte is wrong, linked 2026-12-27 from 432e7f90b with changes
 
 <details><summary>Details</summary>
 
-Weighted by size over 4,898,594 bytes of code. A function that is not exact counts with the part of it that is equal.
+Weighted by size over 4,921,875 bytes of code. A function that is not exact counts with the part of it that is equal.
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,570 |  100.00% | last measured score                            |
-| MAX   |          23,570 |  100.00% | best result for each function's current source |
+| CUR   |          23,711 |  100.00% | last measured score                            |
+| MAX   |          23,711 |  100.00% | best result for each function's current source |
 
-**Linked executable and the original** (linked 2026-12-26 from eadc9242d): each section byte for byte at the same file offset, so one
+**Linked executable and the original** (linked 2026-12-27 from 432e7f90b with changes): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
 original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was
 changed in the file later. GOG also wrote `.rsrc` anew; there the section of the disc copy counts, whose SHA-256 is known.
@@ -40,11 +40,11 @@ changed in the file later. GOG also wrote `.rsrc` anew; there the section of the
 | Section    |       Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
 | :--------- | --------------------: | --------: | ---------------------------------: | -------------------------------: |
 | headers    |         4,092 / 4,096 |    99.90% |                      4,096 / 4,096 |                                  |
-| `.text`    |   305,799 / 5,697,536 |     5.36% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,226 (differs) |
-| `.rdata`   |     763,549 / 876,544 |    87.10% |                  876,544 / 876,544 |                873,690 / 873,690 |
-| `.data`    |      74,873 / 294,912 |    25.38% |                  294,912 / 294,912 |      587,557 / 587,525 (differs) |
+| `.text`    |   264,955 / 5,697,536 |     4.65% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,242 (differs) |
+| `.rdata`   |     762,682 / 876,544 |    87.01% |                  876,544 / 876,544 |                873,690 / 873,690 |
+| `.data`    |      75,754 / 294,912 |    25.68% |                  294,912 / 294,912 |      587,557 / 587,525 (differs) |
 | `.rsrc`    |       12,288 / 12,288 |   100.00% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 1,160,601 / 6,885,376 |    16.85% |              6,885,376 / 6,885,376 |                                  |
+| whole file | 1,119,771 / 6,885,376 |    16.26% |              6,885,376 / 6,885,376 |                                  |
 
 The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
 is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
@@ -52,31 +52,31 @@ counts as different with all its bytes. Unknown is what refers to something that
 libraries. Type information without a name there is equal if all that it holds is, down to the names of the classes. What
 nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.
 
-Stand-ins are not recovered and count as equal in neither table: code and data of SmartHeap and Miles that `homm4 link` cuts
-out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). Seven small C files stand for GameSpy's library,
+Nothing of the program is copied from the original. Seven small C files stand for GameSpy's library,
 whose functions LINK dropped: its data, 2,876 bytes of `.bss`, the lengths of 47 functions, and the names of what they
 called. What of this is proven, what only GameSpy's own kit shows and what is chosen stands in
 [docs/cleanup/levers.md](docs/cleanup/levers.md#placeholders-of-the-link).
 
-| Section  |              Equal |         Unknown |     Different |      Stand-ins |
-| :------- | -----------------: | --------------: | ------------: | -------------: |
-| `.text`  | 5,556,370 (97.57%) | 106,299 (1.86%) | 7,157 (0.12%) | 24,368 (0.42%) |
-| `.rdata` |   863,801 (98.86%) |   8,634 (0.98%) | 1,107 (0.12%) |    148 (0.01%) |
-| `.data`  |   277,786 (94.19%) |  15,264 (5.17%) |   746 (0.25%) |  1,116 (0.37%) |
+| Section  |              Equal |         Unknown |     Different |
+| :------- | -----------------: | --------------: | ------------: |
+| `.text`  | 5,580,734 (98.00%) | 106,314 (1.86%) | 7,146 (0.12%) |
+| `.rdata` |   863,953 (98.88%) |   8,634 (0.98%) | 1,103 (0.12%) |
+| `.data`  |   278,902 (94.57%) |  15,264 (5.17%) |   746 (0.25%) |
 
-| Module       | Units |       Functions exact MAX | Fuzzy MAX |
-| :----------- | ----: | ------------------------: | --------: |
-| `game`       |   643 | 23,512 / 23,512 (100.00%) |   100.00% |
-| `zlib-1.1.3` |    13 |         58 / 58 (100.00%) |   100.00% |
+| Module           | Units |       Functions exact MAX | Fuzzy MAX |
+| :--------------- | ----: | ------------------------: | --------: |
+| `game`           |   643 | 23,512 / 23,512 (100.00%) |   100.00% |
+| `smartheap-6.01` |    14 |       141 / 141 (100.00%) |   100.00% |
+| `zlib-1.1.3`     |    13 |         58 / 58 (100.00%) |   100.00% |
 
 Libraries (outside the scores):
 
-| Library            | Functions | Code (B) | Where it comes from                                                  |
-| :----------------- | --------: | -------: | :------------------------------------------------------------------- |
-| C and C++ runtime  |       952 |  117,147 | linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`          |
-| SmartHeap 6.01     |       141 |   23,281 | not on the compiler's disc: cut out of the program                   |
-| Miles Sound System |         6 |       45 | one object, cut out of the program                                   |
-| DirectX 8          |         2 |       12 | linked from the SDK's own `ddraw.lib`, `dsound.lib` and `dxguid.lib` |
+| Library            | Functions | Code (B) | Where it comes from                                                              |
+| :----------------- | --------: | -------: | :------------------------------------------------------------------------------- |
+| C and C++ runtime  |       952 |  117,147 | linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`                      |
+| Miles Sound System |         3 |       27 | [reconstructed](vendor/miles-6.1c/README.md), but for the jumps into `Mss32.dll` |
+| Windows            |         3 |       18 | linked from Visual C++'s own `VERSION.LIB`                                       |
+| DirectX 8          |         2 |       12 | linked from the SDK's own `ddraw.lib`, `dsound.lib` and `dxguid.lib`             |
 
 The scores of each function are in [config/match_baseline.tsv](config/match_baseline.tsv).
 

@@ -3,6 +3,7 @@
 
 #include <emscripten/fiber.h>
 
+#include <cstdint>
 #include <utility>
 #include <vector>
 
@@ -50,7 +51,13 @@ t_flow::t_flow(std::function<void()> body, t_flow& back)
 	m_state->back = back.m_state.get();
 	m_state->stack.resize(k_stack);
 	m_state->unwound.resize(k_unwound);
-	emscripten_fiber_init(&m_state->fiber, t_state::enter, m_state.get(), m_state->stack.data(), m_state->stack.size(),
+
+	// A C stack starts at its top, and the compiler takes the top for a multiple of 16: it then adds a small number
+	// to an address on the stack by setting bits. The memory of a vector lies at a multiple of 8 only.
+	char* const       top = m_state->stack.data() + m_state->stack.size();
+	std::size_t const size = top - m_state->stack.data() - (reinterpret_cast<std::uintptr_t>(top) & 15);
+
+	emscripten_fiber_init(&m_state->fiber, t_state::enter, m_state.get(), m_state->stack.data(), size,
                        m_state->unwound.data(), m_state->unwound.size());
 }
 

@@ -5,7 +5,7 @@ operand is an address. For the runtime the library objects say it. Elsewhere:
 
     displacement                   an address, when it lies in a section
     immediate in .rdata or .data   an address (no number of the game falls there; of the editor
-                                   one does, `NUMBERS`)
+                                   some do: `NUMBERS`, and the fields of numbers.tsv, kept by hand)
     immediate in .text             an address only where a function, funclet or
                                    stub starts, or where a catch block returns to
                                    (0x800000 is a flag, `and edx, offset _adler32`
@@ -17,6 +17,7 @@ Relative branches need no rows: the instruction gives them.
 from __future__ import annotations
 
 from homm4.census.functions import MOV_EAX, Census
+from homm4.core import tables
 
 #: Numbers of Windows that an image pushes and that lie in its data: SRCAND, the raster operation of BitBlt.
 NUMBERS = {0x008800C6}
@@ -46,4 +47,4 @@ def sites(census: Census) -> dict[int, str]:
                     good = True
                 if good:
                     found[at + offset] = "code"
-    return found
+    return {site: kind for site, kind in found.items() if site not in tables.numbers()}

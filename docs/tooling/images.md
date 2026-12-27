@@ -92,6 +92,13 @@ A function of a shared source that only the editor has, or that it compiled from
    refer to: `homm4 --image editor placements --write` names them from the functions that are claimed and exact (functions of
    MFC, `messageMap`, variables), then the build again.
 
+6. Two things that no line of the source can say go into tables of `config/retail/editor/`, kept by hand:
+   - `numbers.tsv` (`site_rva value why`): a field whose number only looks like an address, a grey `0x808080` where a variable
+     of the editor stands at `0x808080`. The census takes it for an address, so the function could never be equal. The build
+     reads the table at once.
+   - `names.tsv` also names the functions that the compiler numbers, `_$E206` for the destructor of a static local, with the
+     unit in its third column. The number moves when a header changes; the build says so then.
+
 What is chosen and not proven says so in the files: the name `stdafx.h`, what it includes, and that own units read it precompiled.
 The trial unit comes out the same with and without the precompiled header.
 

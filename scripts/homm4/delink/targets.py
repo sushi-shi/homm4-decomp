@@ -31,6 +31,33 @@ RAW = ROOT / image.path("build/objdiff/raw")
 FUNCLETS = ROOT / image.path("build/gen/funclets.tsv")
 
 
+def numbers(objects: dict[str, coff.Coff], image: Pe) -> set[str]:
+    """Take the relocations out of the fields that hold a number, and put the number back; the units that changed.
+
+    The delinker takes a number for the variable that stands at that address. Which fields these are say numbers.tsv and, in
+    a function of a library, the library's own object: the census has no relocation there (WS_BORDER, 0x800000, in MFC).
+    """
+    functions, runtime, wanted = tables.functions(), tables.runtime(), set(tables.relocs())
+    starts, changed = [function.rva for function in functions], set()
+    for unit, object_ in objects.items():
+        for number, section in enumerate(object_.sections, 1):
+            if not section.code:
+                continue
+            places = object_.defined(number)
+            offsets = [symbol.value for symbol in places]
+            for fixup in list(section.relocations):
+                if fixup.kind != coff.DIR32:
+                    continue
+                symbol = places[bisect_right(offsets, fixup.offset) - 1]
+                site = int(symbol.name.removeprefix("fn_"), 16) - 0x400000 + fixup.offset - symbol.value
+                if site in wanted or not (site in tables.numbers() or functions[bisect_right(starts, site) - 1].rva in runtime):
+                    continue
+                section.relocations.remove(fixup)
+                section.data = section.data[:fixup.offset] + image.read(site, 4) + section.data[fixup.offset + 4:]
+                changed.add(unit)
+    return changed
+
+
 def check_relocations(objects: dict[str, coff.Coff]) -> int:
     """Every field of relocs.tsv inside a function has to be relocated in its target, and no other."""
     functions, sites = tables.functions(), tables.relocs()
@@ -71,8 +98,10 @@ def main(argv: list[str] | None = None) -> int:
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     units = [unit.unit for unit in tables.link_order()]
     objects = {unit: coff.Coff.read(WORK / f"{unit}.c.obj") for unit in units}
+    plain = numbers(objects, image)
     count = check_relocations(objects)
-    changed = sum(tsv.write_if_changed(RAW / f"{unit}.obj", (WORK / f"{unit}.c.obj").read_bytes()) for unit in units)
+    changed = sum(tsv.write_if_changed(RAW / f"{unit}.obj", objects[unit].write() if unit in plain else
+                                       (WORK / f"{unit}.c.obj").read_bytes()) for unit in units)
     for stale in RAW.glob("*.obj"):
         if stale.stem not in objects:
             stale.unlink()

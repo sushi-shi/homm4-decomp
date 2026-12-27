@@ -3707,8 +3707,8 @@ rva	size	kind	name	unit	evidence
 0x262a4c	0x2f	function	_fread	-	referent
 0x262b70	0xf1	function	__memicmp	-	referent
 0x262b70	0xf1	function	_memicmp	-	referent
-0x274664	0x5a	function	?_Xlen@std@@YAXXZ	-	referent
-0x27474c	0x5a	function	?_Xran@std@@YAXXZ	-	referent
+0x274664	0x97	function	?_Xlen@std@@YAXXZ	-	referent
+0x27474c	0x84	function	?_Xran@std@@YAXXZ	-	referent
 0x2747e8	0x7e	function	??0_Lockit@std@@QAE@XZ	-	referent
 0x274884	0x15	function	??1_Lockit@std@@QAE@XZ	-	referent
 0x2748ba	0x56	function	?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z	-	referent

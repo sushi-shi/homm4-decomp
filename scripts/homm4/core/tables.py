@@ -16,6 +16,7 @@ RUNTIME_MAP = RETAIL / "runtime-map.tsv"
 LINK_ORDER = RETAIL / "link-order.tsv"
 UNIT_NAMES = RETAIL / "unit-names.tsv"
 FOLDS = RETAIL / "folds.tsv"
+NUMBERS = RETAIL / "numbers.tsv"
 BY_HAND = RETAIL / "names.tsv"
 SMARTHEAP = RETAIL / "smartheap.tsv"
 VENDOR_OBJECTS = RETAIL / "vendor-objects.tsv"
@@ -113,9 +114,16 @@ def functions() -> list[Function]:
 
 
 @cache
+def numbers() -> set[int]:
+    """Fields of .text whose number only looks like an address of the image, a grey 0x808080 where a variable stands at 0x808080:
+    kept by hand, each with its reason (`site_rva value why`). The census cannot tell these from an address."""
+    return {int(row["site_rva"], 16) for row in tsv.read(NUMBERS)} if NUMBERS.is_file() else set()
+
+
+@cache
 def relocs() -> list[int]:
     """The RVA of each absolute 4-byte field of .text, in order."""
-    return [int(row["site_rva"], 16) for row in tsv.read(RELOCS)]
+    return [site for row in tsv.read(RELOCS) if (site := int(row["site_rva"], 16)) not in numbers()]
 
 
 @cache

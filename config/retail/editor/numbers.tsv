@@ -1,0 +1,5 @@
+# Fields of the editor's code whose number only looks like an address: the value lies inside the program, where a variable
+# stands, so the census takes the field for an address. Each row needs its reason: our source that gives the function's
+# other bytes has a plain number there. `homm4 --image editor build --fast` reads this at once; no census is needed.
+site_rva	value	why
+0xda31d	0x808080	a grey: mov eax, RGB(128, 128, 128) in the drawing of t_disabled_check_listbox, as in CCheckListBox::DrawItem

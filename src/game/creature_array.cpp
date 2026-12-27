@@ -492,6 +492,10 @@ int t_creature_array::get_morale(t_town_type alignment) const
 	{
 		if (m_stacks[i]->get_number() == 0)
 			continue;
+#if HOMM4_FIX_BUGS
+		if (m_stacks[i]->is_dead())
+			continue;
+#endif
 		present[m_stacks[i]->get_alignment()] = true;
 		if (m_stacks[i]->is_undead())
 			undead = true;
@@ -1406,6 +1410,10 @@ t_skill_mastery t_creature_array::get_anti_stealth_level() const
 	{
 		if (m_stacks[i]->get_number() <= 0)
 			continue;
+#if HOMM4_FIX_BUGS
+		if (m_stacks[i]->is_dead())
+			continue;
+#endif
 
 		t_skill_mastery level = m_stacks[i]->get_anti_stealth_level();
 

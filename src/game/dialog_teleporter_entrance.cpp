@@ -262,6 +262,10 @@ void t_dialog_teleporter_entrance::map_scrollbar_move(t_scrollbar* scrollbar, in
 // exit before the first one shown, and the army is sent there.
 int t_dialog_teleporter_entrance::get_selected_exit()
 {
+#if HOMM4_FIX_BUGS
+	if (m_selected_map < 0)
+		return -1;
+#endif
 	return m_first_exit + m_selected_map;
 }
 

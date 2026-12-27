@@ -50,7 +50,11 @@ t_script_combat::t_script_combat()
 // Retail bug: the base is not copied, so the copy has neither of the two actions
 // that follow the combat.
 t_script_combat::t_script_combat(t_script_combat const& other)
+#if HOMM4_FIX_BUGS
+	: t_script_branch_action(other), m_target(other.m_target), m_opponents(other.m_opponents)
+#else
 	: m_target(other.m_target), m_opponents(other.m_opponents)
+#endif
 {
 }
 
@@ -130,6 +134,9 @@ t_combat_context_script::t_combat_context_script(t_creature_array* attacker, t_c
                                                  t_ownable_garrisonable_adv_object const* garrison)
 	: t_combat_context(attacker, defender, location, town, garrison)
 {
+#if HOMM4_FIX_BUGS
+	m_result = k_combat_result_none;
+#endif
 }
 
 t_combat_context_type t_combat_context_script::get_type() const
@@ -198,5 +205,12 @@ bool t_script_combat::do_action(t_adventure_map* map, t_creature_array* army, t_
 
 	context = new t_combat_context_script(&opponents, army, point, 0, 0);
 	run_combat(*context, false, false);
+#if HOMM4_FIX_BUGS
+	// The army of the script defends. It is victorious when the other side has lost, not when
+	// both have.
+	return context->get_result() >= k_combat_result_attacker_defeated
+	    && context->get_result() <= k_combat_result_attacker_used_town_gate;
+#else
 	return false;
+#endif
 }

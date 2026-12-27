@@ -82,6 +82,10 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 			// Retail bug: a dead hero learns, too. The heroes of a person must be alive.
 			if (hero == 0 || hero->get_primary_skill_count() >= k_primary_skill_limit || hero->get_skill(m_skill) >= k_mastery_basic)
 				continue;
+#if HOMM4_FIX_BUGS
+			if (hero->is_dead())
+				continue;
+#endif
 			if (ai_wants_primary_skill(hero, m_skill, army))
 			{
 				hero->learn_skill(t_skill(m_skill, k_mastery_basic));

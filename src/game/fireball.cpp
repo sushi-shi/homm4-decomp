@@ -338,7 +338,12 @@ void t_area_spell::execute(t_combat_creature& target)
 	pay_cost();
 	for (; iterator != targets.end(); iterator++)
 	{
+#if HOMM4_FIX_BUGS
+		// Only an enemy's mirror throws the spell back.
+		if ((*iterator)->has_magic_mirror() && (*iterator)->get_controller() != m_caster->get_controller())
+#else
 		if ((*iterator)->has_magic_mirror())
+#endif
 			m_battlefield.add_action(new t_mirror_spell_action(*iterator, this, power), false);
 	}
 	if (!m_is_from_artifact)
@@ -702,6 +707,9 @@ void t_armageddon::execute(t_combat_creature& target)
 			m_releaser.add(position);
 		}
 	}
+#if HOMM4_FIX_BUGS
+	pay_cost();
+#endif
 	play_sound();
 	m_releaser.start();
 }

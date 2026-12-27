@@ -84,6 +84,12 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 
 		int difference = abs(get_direction(center, position) - direction);
 
+#if HOMM4_FIX_BUGS
+		// The eight directions go round.
+		if (difference > k_direction_count / 2)
+			difference = k_direction_count - difference;
+#endif
+
 		if (difference < best)
 			best = difference;
 	}
@@ -100,6 +106,12 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 		position += offset;
 
 		int difference = abs(get_direction(center, position) - direction);
+
+#if HOMM4_FIX_BUGS
+		// The eight directions go round.
+		if (difference > k_direction_count / 2)
+			difference = k_direction_count - difference;
+#endif
 
 		if (difference > best)
 			points.erase(current);
@@ -121,7 +133,13 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	destination.height = battlefield.compute_terrain_height_under_object(*creature, destination);
 	creature->move(battlefield, destination);
 	// Retail bug: the center is in parts of a cell, the other point in cells.
+#if HOMM4_FIX_BUGS
+	position = chosen_cell << 4;
+	position += offset;
+	direction = get_direction(center, position);
+#else
 	direction = get_direction(center, chosen_cell);
+#endif
 	direction = creature->get_wait_direction(direction, chosen_cell);
 	creature->set_current_direction(direction);
 	creature->set_alpha(battlefield, 0);

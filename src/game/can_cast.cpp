@@ -352,9 +352,16 @@ inline bool check_divine_intervention(t_abstract_combat_creature const& target)
 	{
 		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 		{
+#if HOMM4_FIX_BUGS
+			if (target.is_active(spell) && is_curse(spell))
+				return true;
+		}
+		return false;
+#else
 			if (target.is_active(spell) && is_curse(spell))
 				return false;
 		}
+#endif
 	}
 	return true;
 }
@@ -696,7 +703,11 @@ static bool check_existing(t_abstract_combat_creature const* caster, t_spell spe
 	{
 		if (effect == k_spell_acid && target.get_number() == 0)
 			return true;
+#if HOMM4_FIX_BUGS
+		if (caster != 0 && caster->get_spell_power(effect) > target.get_effect_power(effect))
+#else
 		if (caster != 0 && caster->get_spell_power(effect) > target.get_effect_power(spell))
+#endif
 			return true;
 		set_help(help, k_text_exists);
 		return false;

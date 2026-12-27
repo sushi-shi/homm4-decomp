@@ -57,6 +57,9 @@ void t_battlefield_cell::update_obstacles()
 
 	m_is_quicksand = false;
 	m_has_brush = false;
+#if HOMM4_FIX_BUGS
+	m_is_obscured = false;
+#endif
 	for (position = m_objects.begin(); position != m_objects.end(); position++)
 	{
 		if ((*position)->is_quicksand())

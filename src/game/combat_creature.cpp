@@ -2775,7 +2775,11 @@ void t_combat_creature::kill_permanently(int count, t_combat_action_message cons
 	// Retail bug: this is what remains, not what was lost; the guardian angel brings
 	// back up to that many. If nobody remains, it brings back 0, and with older dead
 	// there an empty group stands up.
+#if HOMM4_FIX_BUGS
+	m_last_losses = count;
+#else
 	m_last_losses = m_number;
+#endif
 	if (m_number > 0)
 	{
 		set_animation(k_combat_actor_action_flinch, message);

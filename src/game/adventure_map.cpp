@@ -4482,8 +4482,16 @@ bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool igno
 	{
 		t_adv_map_point neighbor = point + offsets[direction];
 
+#if HOMM4_FIX_BUGS
+		if (!is_valid(neighbor))
+		{
+			blocked[direction] = true;
+			continue;
+		}
+#else
 		if (!is_valid(neighbor))
 			blocked[direction] = true;
+#endif
 		if (is_land(neighbor))
 		{
 			blocked[direction] = true;

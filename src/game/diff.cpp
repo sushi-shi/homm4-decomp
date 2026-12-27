@@ -72,9 +72,15 @@ int count_equal(t_diff_state const& state)
 {
 	int count = 0;
 
+#if HOMM4_FIX_BUGS
+	while (state.old_position + count < state.old_size && state.new_position + count < state.new_size
+	       && state.old_buffer[state.old_position + count] == state.new_buffer[state.new_position + count])
+		count++;
+#else
 	while (state.old_buffer[state.old_position + count] == state.new_buffer[state.new_position + count]
 	       && state.old_position + count < state.old_size && state.new_position + count < state.new_size)
 		count++;
+#endif
 	return count;
 }
 

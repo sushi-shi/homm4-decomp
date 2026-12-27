@@ -132,7 +132,11 @@ std::string t_resurrection_spell::get_text(t_combat_creature* creature)
 	std::string name;
 	// Retail bug: one too many if the hit points come out even, and they do whenever the spell can
 	// raise all the dead. t_combat_creature::resurrect rounds up.
+#if HOMM4_FIX_BUGS
+	int         number = (power - creature->get_wounds() - 1) / creature->get_hit_points() + 1;
+#else
 	int         number = (power - creature->get_wounds()) / creature->get_hit_points() + 1;
+#endif
 
 	name = get_name_text(creature, number);
 	return replace_keywords(k_text_resurrect, "%creatures", name);

@@ -46,7 +46,11 @@ int t_script_expression_times::do_evaluation(int left, int right) const
 // 0. It still divides by 0. 7 / 2 gives 2, and 1 / 2 gives 1.
 int t_script_expression_divided_by::do_evaluation(int left, int right) const
 {
+#if HOMM4_FIX_BUGS
+	return left / (right ? right : 1);
+#else
 	return left / right ? right : 1;
+#endif
 }
 
 // Retail bug: the same as with the division. In the contest map "Who First" a script
@@ -54,7 +58,11 @@ int t_script_expression_divided_by::do_evaluation(int left, int right) const
 // ones, so they sleep for ever.
 int t_script_expression_remainder::do_evaluation(int left, int right) const
 {
+#if HOMM4_FIX_BUGS
+	return left % (right ? right : 1);
+#else
 	return left % right ? right : 1;
+#endif
 }
 
 int t_script_unary_arithmetic_expression::evaluate(t_expression_context_hero const& context) const
@@ -85,5 +93,9 @@ int t_script_unary_arithmetic_expression::evaluate(t_expression_context_global c
 // Retail bug: this is 1 for 0 and 0 for all other numbers, not the negative number. No map uses it.
 int t_script_expression_negate::do_evaluation(int value) const
 {
+#if HOMM4_FIX_BUGS
+	return -value;
+#else
 	return !value;
+#endif
 }

@@ -143,6 +143,10 @@ float t_creature::get_offense(bool ranged, t_creature_array const& army) const
 
 		if (hero == 0)
 			continue;
+#if HOMM4_FIX_BUGS
+		if (hero->is_dead())
+			continue;
+#endif
 
 		int bonus = get_artifact_creature_attack_bonus(*hero) + hero->get_tactics_offense_bonus(army.is_boat());
 
@@ -178,6 +182,10 @@ float t_creature::get_defense(bool ranged, t_creature_array const& army) const
 
 		if (hero == 0)
 			continue;
+#if HOMM4_FIX_BUGS
+		if (hero->is_dead())
+			continue;
+#endif
 
 		int bonus = get_artifact_creature_defense_bonus(*hero, ranged) + hero->get_tactics_defense_bonus(army.is_boat());
 
@@ -301,6 +309,10 @@ int t_creature::get_speed(t_creature_array const& army) const
 
 		if (hero == 0)
 			continue;
+#if HOMM4_FIX_BUGS
+		if (hero->is_dead())
+			continue;
+#endif
 
 		int bonus = get_artifact_speed_modifier(*hero, k_artifact_target_friendly_creatures)
 		            + hero->get_tactics_speed_bonus(army.is_boat());

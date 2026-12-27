@@ -394,7 +394,12 @@ bool t_adventure_frame::cast_mass_healing(t_creature_array& army, int caster, t_
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
+#if HOMM4_FIX_BUGS
+		// A dead hero is not healed below, so it is no reason to cast.
+		if (army[i].get_number() > 0 && army[i].get_wounds() > 0 && army[i].get_hero() != 0 && !army[i].get_hero()->is_dead())
+#else
 		if (army[i].get_number() > 0 && army[i].get_wounds() > 0)
+#endif
 			heroes.push_back(army[i].get_hero());
 	}
 	if (heroes.empty())
@@ -623,6 +628,11 @@ bool t_adventure_frame::cast_visions(t_creature_array& army, int caster, t_spell
 
 	t_creature_stack& stack = army[caster];
 
+#if HOMM4_FIX_BUGS
+	// As Pathfinding answers when everybody has it already.
+	if (stack.is_spell_active(k_spell_visions))
+		return fail_to_cast_spell(k_text_no_spell_targets, data);
+#endif
 	stack.set_spell(k_spell_visions, true);
 	pay_cost(stack, data);
 	play_sound(data.spell);

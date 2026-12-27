@@ -349,7 +349,11 @@ void t_attack::resolve()
 		{
 			int damage = (m_damage + 3) >> 2;
 
+#if HOMM4_FIX_BUGS
+			if (m_attacker->has_ability(k_ability_chaos_protection))
+#else
 			if (target->has_ability(k_ability_chaos_protection))
+#endif
 				damage = (damage + 1) >> 1;
 			m_battlefield->add_action(new t_fire_shield(*m_battlefield, m_attacker, target, damage, k_spell_fire_shield), true);
 		}

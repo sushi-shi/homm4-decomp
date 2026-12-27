@@ -70,6 +70,10 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 
 			if (hero == 0)
 				continue;
+#if HOMM4_FIX_BUGS
+			if (hero->is_dead())
+				continue;
+#endif
 
 			t_skill_type skill = get_best_compatible_skill(hero, army);
 

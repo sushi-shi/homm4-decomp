@@ -2367,7 +2367,11 @@ bool t_battlefield::begin_ranged_attack(t_combat_target const& target)
 // who is stunned by the answer to its first shot still shoots a second time.
 void t_battlefield::end_ranged_attack(int attacks)
 {
+#if HOMM4_FIX_BUGS
+	if (attacks <= 0 || m_acting_creature->get_number() <= 0 || !m_acting_creature->is_awake())
+#else
 	if (attacks <= 0 || m_acting_creature->get_number() <= 0)
+#endif
 	{
 		m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
 		return;
@@ -2422,6 +2426,10 @@ void t_battlefield::begin_ranged_retaliation()
 		check_ranged_retaliation(&target, creature);
 		add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks), false);
 	}
+#if HOMM4_FIX_BUGS
+	else
+		creature->clear_spell(k_spell_berserk, t_combat_action_message());
+#endif
 }
 
 void t_battlefield::create_missile(t_combat_creature& creature, t_map_point_3d target, bool is_retaliation)
@@ -3344,8 +3352,17 @@ void t_battlefield::begin_melee_retaliation(bool returns)
 	t_combat_creature& target = dynamic_cast<t_combat_creature&>(*m_target);
 	int                attacks = creature->get_attacks(false) - 1;
 
+#if HOMM4_FIX_BUGS
+	// The attack goes on without an answer, as a shooter's does.
+	if (!target.is_awake())
+	{
+		end_melee_attack(attacks, returns);
+		return;
+	}
+#else
 	if (!target.is_awake())
 		return;
+#endif
 	m_target_has_struck = true;
 	target.set_retaliated(!target.has_ability(k_ability_unlimited_retaliation));
 	add_action(m_resolve_attacks_handler, false);
@@ -4383,6 +4400,9 @@ void t_battlefield::end_combat()
 	// filled. A wand that was used before begins the next combat with what was left. The artifacts
 	// and the losses below are done for both lists.
 	reset_wands(m_creatures);
+#if HOMM4_FIX_BUGS
+	reset_wands(m_removed_creatures);
+#endif
 
 	t_artifact_list artifacts;
 

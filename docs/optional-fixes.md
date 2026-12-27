@@ -27,17 +27,37 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Blacksmith's weapon | Start a map that forbids some weapons and visit a [blacksmith](../src/game/adv_blacksmith.cpp). | Asks whether the item of that number is allowed, not the weapon. A forbidden weapon can be on sale, and the game can hang when the map starts. | Asks for the weapon. The number of random draws at the start of the map can differ. |
 | Conservatory | Give a [conservatory](../src/game/adv_blacksmith.cpp) fewer spells of a level than it has places. | Divides by zero when the map starts. | Fills the places that are left with the other spells of that level and school. |
 | No hero left | Forbid every hero of one class and sex, then let a town hire, or place a random hero of that class ([get_unused](../src/game/default_heroes.cpp)). | Chooses from an empty list and divides by zero. | Takes the heroes of that class and sex as if none were forbidden. |
+| Dead heroes at school | Visit a [Magic University](../src/game/magic_university.cpp), a [Witch's Hut](../src/game/beastmaster_hut.cpp) or a town's [seminary](../src/game/seminary_window.cpp) with a dead hero in the army. | The dead hero is offered a skill beside the living ones, and a dead hero of the computer learns. | Only the living learn. |
+| Healing on the map | Cast Heal or a spell like it on the [adventure map](../src/game/adventure_spell.cpp) when only a dead hero has wounds. | Takes the spell points and heals nobody. | Says that there is nobody to heal. |
+| Visions twice | Cast [Visions](../src/game/adventure_spell.cpp) a second time on the same day. | Takes the spell points for nothing. | Refuses, as Pathfinding does. |
 
 ## Armies and computer players
 
 | Fix | Trigger | Off | On |
 | --- | --- | --- | --- |
+| Dead heroes in an army | Look at the attack, defense and speed of creatures in an army whose hero with Tactics or a fitting artifact is dead ([creature.cpp](../src/game/creature.cpp)). | The window still counts the bonus, which the fight will not give. | Counts living heroes only. |
+| Dead hero's alignment | Keep a dead hero of another alignment in an army ([get_morale](../src/game/creature_array.cpp)). | The dead hero still lowers the morale of the others, in combat too. | Does not count. Morale in combat can differ, the number of random draws does not. |
+| Dead hero's eyes | Hide an army from one whose only hero with Scouting is dead ([get_anti_stealth_level](../src/game/creature_array.cpp)). | The dead hero still sees it. | Does not. |
 
 ## Battles
 
 | Fix | Trigger | Off | On |
 | --- | --- | --- | --- |
 | Coliseum | Save during a fight in a [coliseum](../src/game/combat_context_coliseum.cpp) and load that game. | The two sides are missing, and loading breaks off. | Sets them as at the start of the fight. |
+| Armageddon | Cast [Armageddon](../src/game/fireball.cpp). | Costs no spell points, and a scroll or potion of it is not used up. | Costs what the book says. |
+| Magic Mirror | Cast Fireball, Ring of Fire, Sparks or another area spell so that it touches a friend with [Magic Mirror](../src/game/fireball.cpp). | The friend throws the spell back at its own caster. | Only an enemy's mirror throws it back. |
+| Fire shield | Strike an Efreet with a creature that is protected from Chaos ([t_attack::resolve](../src/game/attack.cpp)). | Halves the fire damage if the Efreet is protected, not if the attacker is. | Asks the attacker, who takes the damage. |
+| Second shot when stunned | Let a shooter with two shots be stunned by the answer to its first ([end_ranged_attack](../src/game/battlefield.cpp)). | Shoots again. | Does not, as in hand to hand combat. |
+| Berserk after a kill | Kill the target with the first shot of a creature under Berserk ([begin_ranged_retaliation](../src/game/battlefield.cpp)). | Berserk stays, although the creature has attacked. | Berserk ends. |
+| Two strikes at a stunned enemy | Attack a stunned or frozen enemy, or kill it with the first strike, with a creature that strikes twice or strikes and returns ([begin_melee_retaliation](../src/game/battlefield.cpp)). | The attack ends after the first strike: no second one, no return, and Berserk stays. | Goes on as a shooter's attack does. |
+| Wands after Town Gate | Use a wand, leave the fight by Town Gate and fight again ([end_combat](../src/game/battlefield.cpp)). | The wand begins the next fight with what was left. | Fills it like the wands of those who stayed. |
+| Cover that is gone | Shoot across the cells of a destroyed gate ([update_obstacles](../src/game/battlefield_cell.cpp)). | The cells go on halving the damage. | They stop when nothing stands there. |
+| Divine Intervention | Aim [Divine Intervention](../src/game/can_cast.cpp) at a creature without a wound. | Allowed if the creature has no curse, refused if it has one. | The other way round: there must be a curse to take away. |
+| Immortality over Guardian Angel | Cast Immortality on a creature with a stronger Guardian Angel ([check_existing](../src/game/can_cast.cpp)). | Compares with the power under the wrong number, finds 0 and replaces the stronger spell. | Compares with the spell that is there. |
+| Guardian Angel | Lose part of a group under [Guardian Angel](../src/game/combat_creature.cpp). | Brings back as many as are left standing, not as many as fell. If all fell and older dead lie there, an empty group stands up. | Brings back those who fell, up to the spell's power. |
+| Resurrection's forecast | Point Resurrection at a group where it raises a whole number of creatures ([resurrection_spell.cpp](../src/game/resurrection_spell.cpp)). | The line of help names one creature too many. | Names the number that will rise. |
+| Summoned creatures | Summon with a caster that looks northeast and has no room there ([place_summoned_creature](../src/game/summoning_spell.cpp)). | Takes north for the direction farthest away, so the creature comes to the east. It also looks the wrong way. | Counts the directions round. Which cell the same draw chooses can differ. |
+| Potion of Immortality | Drink a [Potion of Immortality](../src/game/artifact_properties.cpp) in a fight. | Shows the blue flask of the Potion of Mana. | Shows its own grey one. |
 
 ## The map
 
@@ -46,6 +66,11 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | No obelisks needed | Let a map ask for 0 obelisks of a color and visit one ([puzzle window](../src/game/puzzle_window.cpp)). | Divides by zero. | Shows the whole map. |
 | Scripts that remove objects | Let the script of one object remove the object that comes next in the map's list ([process_timed_events](../src/game/adventure_map.cpp) and the two loops below it). | Goes on with an object that is gone. | Goes on behind the object whose script ran. If that one is gone too, the other objects wait for the next time. |
 | Events that remove armies | Close an army window when an event of one army takes an army of the player off the map ([check_for_event_triggers](../src/game/adventure_frame.cpp)). | Leaves the next army out, or runs past the end of the list. | Asks every army that is still there. |
+| Boats at the edge | Summon or build a boat at a cell on the [edge of the map](../src/game/adventure_map.cpp). | Asks for the ground of cells outside the map. | Counts them as blocked and asks no further. |
+| Enemy marker | Let an army attack one that stands still ([adventure_enemy_marker.cpp](../src/game/adventure_enemy_marker.cpp)). | The direction of the enemy's own cell is never set, and the mover reads a table with it. | Sets it. |
+| Teleporter | Scroll the list of exits of a [teleporter](../src/game/dialog_teleporter_entrance.cpp), a ferry or a gateway and cancel. | Sends the army to the exit above the first one shown. | Sends it nowhere. |
+| Scripts: division | Use `/`, `%` or a negative sign in a [script](../src/game/script_arithmetic_expression.cpp). | `7 / 2` is 2 and `1 / 2` is 1, `x % 2` is 2 or 1, `-x` is 1 or 0, and a division by 0 ends the game. | Divides, with 1 in place of a divisor 0, and negates. Maps whose scripts were tried out with the old results behave differently. |
+| Scripts: combat | Give a combat [script](../src/game/script_combat.cpp) an action for victory and one for defeat. | Runs the action for defeat whoever wins. | Runs the one that fits. A map that put its reward under defeat on purpose gives it only after a defeat. |
 
 ## Interface
 
@@ -77,3 +102,4 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Cut map | Put a map that ends inside its header into the folder ([read_directory](../src/game/new_map_dialog.cpp)). | Nothing catches the failed read, and the game ends when the list opens. | Leaves that file out of the list. |
 | Unknown script action | Load a map with an action that the game does not know ([abstract_script_action.cpp](../src/game/abstract_script_action.cpp)). | Reads through a null pointer and crashes. | Refuses the map like any other that cannot be read. |
 | Damaged campaign | Start a campaign or the tutorial from a file that cannot be read ([main_menu.cpp](../src/game/main_menu.cpp)). | Says so and then opens the adventure window without a map, which crashes. | Returns to the menu after the message. |
+| Patch files | Compare two buffers that are equal up to their end ([count_equal](../src/game/diff.cpp)). | Reads the byte behind the end before it looks at the size. | Looks at the size first. |

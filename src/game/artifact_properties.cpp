@@ -353,6 +353,9 @@ t_spell get_potion_effect(t_artifact_type artifact)
 			{ k_artifact_vial_of_blinding_smoke,    k_spell_smoke_potion },
 			{ k_artifact_potion_of_speed,           k_spell_speed_potion },
 			{ k_artifact_potion_of_strength,        k_spell_strength_potion },
+#if HOMM4_FIX_BUGS
+			{ k_artifact_potion_of_precognition,    k_spell_precognition_potion },
+#endif
 		};
 		int const potion_count = ELEMENTS_OF(potions);
 		int       i;

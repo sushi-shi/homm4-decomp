@@ -279,6 +279,16 @@ source = "src/campaign_editor/editor_adv_object_visitor.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_deletion_marker"
+source = "src/campaign_editor/editor_deletion_marker.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_stationary_adv_object"
+source = "src/campaign_editor/editor_stationary_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "enum_map"
 source = "src/game/enum_map.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

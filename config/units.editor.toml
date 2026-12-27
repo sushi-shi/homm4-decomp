@@ -571,6 +571,11 @@ source = "src/campaign_editor/editor_prison.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_quest_origin_site"
+source = "src/campaign_editor/editor_quest_origin_site.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_random_altar"
 source = "src/campaign_editor/editor_random_altar.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

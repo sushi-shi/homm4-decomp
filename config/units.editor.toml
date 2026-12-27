@@ -409,6 +409,11 @@ source = "src/campaign_editor/editor_triggerable_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_weekly_material_generator"
+source = "src/campaign_editor/editor_weekly_material_generator.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_windmill"
 source = "src/campaign_editor/editor_windmill.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

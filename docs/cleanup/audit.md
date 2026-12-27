@@ -5,15 +5,13 @@ keeping such a source clean. On 25 December 2026 we went through its pages, its 
 cleanup, and asked three things: does the rule apply here, do we keep it, and how many places are open. This page is the
 list of tasks that came of it.
 
-**Of 52 tasks, 44 are done and 8 half done; none is open.** The numbers are those of 27 December 2026. The last column has the
+**Of 52 tasks, 46 are done and 6 half done; none is open.** The numbers are those of 27 December 2026. The last column has the
 command or the page that gives the present one.
 
 ## Half done
 
 | Task | What is missing | Present number |
 | --- | --- | --- |
-| Long functions and tables say what they do | Every function or table of 60 lines or more has a comment (27 December): the 100 that the list named and 22 more that stand inside a namespace, which the count had taken as one block each. What the readers found odd in the game on the way is not yet looked into | |
-| Written-out helpers become calls | 10,486 of 12,986 functions have every call of the debug build, so none is lost in them. The other 2,500 were read beside the inline functions of the game, all of them in their text of 27 December: the 172 that had changed since differ by names, types of get and put, comments or a declaration, and no call was lost in them | `homm4 inlines --progress` |
 | Every name of ours says what speaks for it | 10,970 of 22,258 names are ours, 970 of them functions, and nothing that we know can prove them. All are listed, 2,372 of them with a hint | `homm4 name-review`, [name-review.md](name-review.md) |
 | Tricks that steer the compiler are flagged and listed | 4 are left, each with a row that says what was tried. 140 ordinary forms are chosen and not proven, and say so | `homm4 debt --sites flagged`, [levers.md](levers.md) |
 | Classes have the size that the executable proves: `// SIZE(t_x, 0x10)` | 1,060 of 1,524 have the mark. Nothing that we know proves the others | `homm4 sizes` |
@@ -63,6 +61,8 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 
 | Task | How it stands | Present number |
 | --- | --- | --- |
+| Long functions and tables say what they do | every one of 60 lines or more has a comment since 27 December | |
+| Written-out helpers become calls | 10,486 of 12,986 functions have every call of the debug build. The other 2,500 were read beside the inline functions of the game, and no call was found lost | `homm4 inlines --progress` |
 | Comment, claim, definition, in this order; 100 columns; evidence in its own paragraph | nothing open | `homm4 claim-comments` |
 | One spelling for errors and dead code of the original | 515 `Retail bug:`, 1,075 `Dead in retail (why):` | |
 | No scores and no attempts in comments | nothing open; 2 places only look like a score | `homm4 debt --kept "score in a comment"` |

@@ -40,7 +40,7 @@ class t_editor_abstract_playable_adv_object
 public:
 	typedef std::bitset<k_town_type_count> t_alignment_set;
 
-	virtual t_alignment_set            get_alignments() const = 0; // of the creatures and heroes in it, or its own
+	virtual void                       get_alignments(t_alignment_set& result) const = 0; // of what is in it, or its own
 	virtual t_editor_adv_object&       get_object() = 0;
 	virtual t_editor_adv_object const& get_object() const = 0;
 	virtual t_player_color             get_owner() const = 0;

@@ -80,7 +80,7 @@ The order that came out of the first 15 objects:
 | `edit_placed_event_trigger` | `0x52c030` | 8 | 1,065 | 6 | 1,003 | 0 | 0 | 3 |
 | `editor_adv_actor` (our name) | `0x53dea0` | 15 | 1,080 | 13 | 1,027 | 0 | 0 | 0 |
 | `edit_ownable_adv_object` | `0x528440` | 8 | 1,100 | 6 | 1,038 | 0 | 0 | 3 |
-| `editor_rock_terrain_wall` (our name) | `0x58a990` | 12 | 1,132 | 5 | 379 | 2 | 536 | 3 |
+| `editor_rock_terrain_wall` (our name) | `0x58a9b0` | 12 | 1,132 | 5 | 379 | 2 | 536 | 3 |
 | `edit_sign` | `0x532cf0` | 7 | 1,145 | 5 | 1,083 | 0 | 0 | 1 |
 | `editor_adv_artifact` (our name) | `0x53e330` | 13 | 1,149 | 4 | 376 | 2 | 472 | 3 |
 | `eraser_tool_options_dialog` (our name) | `0x5bf0f0` | 12 | 1,156 | 9 | 748 | 1 | 346 | 4 |
@@ -110,8 +110,8 @@ The order that came out of the first 15 objects:
 | `editor_army_stack` (our name) | `0x5621f0` | 46 | 2,343 | 19 | 2,048 | 0 | 0 | 5 |
 | `linked_object_link_pane` (our name) | `0x5ca640` | 13 | 2,385 | 10 | 2,027 | 0 | 0 | 3 |
 | `edit_random_dwelling` | `0x52f5d0` | 15 | 2,490 | 10 | 2,188 | 1 | 180 | 3 |
-| `editor_sign` (our name) | `0x5b50e0` | 50 | 2,529 | 13 | 840 | 4 | 1,163 | 7 |
-| `editor_random_temple` (our name) | `0x589e60` | 47 | 2,531 | 14 | 1,166 | 3 | 921 | 4 |
+| `editor_sign` (our name) | `0x5b5370` | 50 | 2,529 | 13 | 840 | 4 | 1,163 | 7 |
+| `editor_random_temple` (our name) | `0x58a040` | 47 | 2,531 | 14 | 1,166 | 3 | 921 | 4 |
 | `editor_global_event` (our name) | `0x57a320` | 17 | 2,600 | 12 | 2,327 | 2 | 148 | 8 |
 | `editor_adv_object_visitor` (our name) | `0x544210` | 64 | 2,675 | 55 | 1,878 | 2 | 541 | 5 |
 | `editor_ownable_garrisoned_adv_object` (our name) | `0x580a90` | 26 | 2,989 | 13 | 1,625 | 4 | 928 | 7 |
@@ -126,11 +126,11 @@ The order that came out of the first 15 objects:
 | `bad_type_dialog` | `0x454ac0` | 18 | 3,796 | 10 | 3,104 | 1 | 40 | 5 |
 | `create_editor_artifact` | `0x499010` | 20 | 3,843 | 16 | 3,328 | 1 | 423 | 6 |
 | `patrol_info_pane` (our name) | `0x615c50` | 15 | 3,931 | 12 | 3,523 | 1 | 346 | 6 |
-| `editor_random_altar` (our name) | `0x587650` | 60 | 4,214 | 22 | 2,566 | 3 | 979 | 7 |
+| `editor_random_altar` (our name) | `0x587cd0` | 60 | 4,214 | 22 | 2,566 | 3 | 979 | 7 |
 | `adv_object_palette_metagroup_page` (our name) | `0x430390` | 32 | 4,704 | 26 | 3,623 | 2 | 969 | 4 |
-| `editor_conservatory` (our name) | `0x572530` | 42 | 4,947 | 22 | 2,705 | 7 | 1,669 | 8 |
-| `editor_shrine` (our name) | `0x5b3b20` | 36 | 5,267 | 21 | 3,166 | 5 | 1,671 | 9 |
-| `editor_random_monster` (our name) | `0x5888a0` | 38 | 5,285 | 21 | 3,100 | 5 | 1,671 | 9 |
+| `editor_conservatory` (our name) | `0x5725d0` | 42 | 4,947 | 22 | 2,705 | 7 | 1,669 | 8 |
+| `editor_shrine` (our name) | `0x5b3b40` | 36 | 5,267 | 21 | 3,166 | 5 | 1,671 | 9 |
+| `editor_random_monster` (our name) | `0x5888c0` | 38 | 5,285 | 21 | 3,100 | 5 | 1,671 | 9 |
 | `campaign_editor` | `0x4700a0` | 62 | 8,842 | 19 | 3,915 | 8 | 2,654 | 14 |
 | `editor_adv_object_type_factory` (our name) | `0x5404e0` | 62 | 15,128 | 4 | 261 | 12 | 2,658 | 51 |
 | `dialog_template_data` (our name) | `0x4d5e50` | 55 | 15,138 | 37 | 11,285 | 7 | 2,300 | 42 |

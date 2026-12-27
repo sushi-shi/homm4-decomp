@@ -329,6 +329,16 @@ source = "src/campaign_editor/edit_sign.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_adv_actor"
+source = "src/campaign_editor/editor_adv_actor.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_adv_artifact"
+source = "src/campaign_editor/editor_adv_artifact.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_adv_object"
 source = "src/campaign_editor/editor_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -339,8 +349,23 @@ source = "src/campaign_editor/editor_adv_object_visitor.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_coliseum"
+source = "src/campaign_editor/editor_coliseum.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_conservatory"
+source = "src/campaign_editor/editor_conservatory.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_continuous_event"
 source = "src/campaign_editor/editor_continuous_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_creature_dwelling"
+source = "src/campaign_editor/editor_creature_dwelling.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -379,6 +404,21 @@ source = "src/campaign_editor/editor_named_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_obelisk"
+source = "src/campaign_editor/editor_obelisk.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_obelisk_marker"
+source = "src/campaign_editor/editor_obelisk_marker.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_outpost"
+source = "src/campaign_editor/editor_outpost.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_ownable_adv_object"
 source = "src/campaign_editor/editor_ownable_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -409,6 +449,21 @@ source = "src/campaign_editor/editor_placed_event_trigger.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_random_altar"
+source = "src/campaign_editor/editor_random_altar.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_random_temple"
+source = "src/campaign_editor/editor_random_temple.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_rock_terrain_wall"
+source = "src/campaign_editor/editor_rock_terrain_wall.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_script_action_factory"
 source = "src/campaign_editor/editor_script_action_factory.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -434,8 +489,23 @@ source = "src/campaign_editor/editor_shipyard.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_shrine"
+source = "src/campaign_editor/editor_shrine.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_sign"
+source = "src/campaign_editor/editor_sign.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_stationary_adv_object"
 source = "src/campaign_editor/editor_stationary_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_system_adv_object"
+source = "src/campaign_editor/editor_system_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

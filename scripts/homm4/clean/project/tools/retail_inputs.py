@@ -4,8 +4,8 @@
     retail_inputs.py [heroes4.exe] [--out FOLDER] [--exact]
 
     heroes4.ico, hand.cur     the pictures of src/game/heroes4.rc: those of your heroes4.exe, or grey ones without it
-    *.obj                     with --exact: SmartHeap, and one function of Miles, cut out of your heroes4.exe. Neither is free, and this
-                              repository has no part of them. cmake/stand-ins/ says where they lie and what they refer to
+
+--exact: only from heroes4.exe of the English Complete 3.0 of GOG, which the exact build is compared with.
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from heroes4 import coff, resources, tsv
+from heroes4 import resources, tsv
 from heroes4.pe import Pe
 from heroes4.project import ROOT, SPEC
 
@@ -61,29 +61,6 @@ def grey_pictures() -> dict[str, bytes]:
     return found
 
 
-def cut_out(image: Pe) -> dict[str, bytes]:
-    """The objects of cmake/stand-ins with the bytes of the executable."""
-    found, tables = {}, {name: defaultdict(list) for name in ("sections", "symbols", "fixups")}
-    for name, rows in tables.items():
-        for row in tsv.read(ROOT / f"cmake/stand-ins/{name}.tsv"):
-            rows[row["object"]].append(row)
-    for name, rows in tables["sections"].items():
-        symbols = [coff.Symbol(row["name"], int(row["value"]), int(row["section"]), int(row["type"]), int(row["storage"]), b"" if row["aux"] == "-" else bytes.fromhex(row["aux"]))
-                   for row in tables["symbols"][name]]
-        sections = []
-        for row in rows:
-            size = int(row["size"])
-            # A function that LINK dropped has no place in the executable, and no code here.
-            data = b"" if row["name"] == ".bss" else b"\xCC" * size if row["start"] == "-" else image.read(int(row["start"], 16), size)
-            sections.append(coff.Section(row["name"], int(row["flags"], 16), bytearray(data), size))
-        for row in tables["fixups"][name]:
-            section, offset = sections[int(row["section"]) - 1], int(row["offset"])
-            struct.pack_into("<I", section.data, offset, int(row["value"]))
-            section.relocations.append(coff.Relocation(offset, symbols[int(row["symbol"])], int(row["kind"])))
-        found[f"{name}.obj"] = coff.Coff(sections, symbols).write()
-    return found
-
-
 def write(executable: Path | None, exact: bool, out: Path) -> None:
     if exact and executable is None:
         raise SystemExit("--exact needs your heroes4.exe")
@@ -92,7 +69,7 @@ def write(executable: Path | None, exact: bool, out: Path) -> None:
         raise SystemExit(f"{executable} is not heroes4.exe of the English Complete 3.0 of GOG (SHA-256 {SPEC['inputs']['retail']['sha256']})")
     files = pictures(image) if image else grey_pictures()
     out.mkdir(parents=True, exist_ok=True)
-    for name, data in (files | cut_out(image) if exact else files).items():
+    for name, data in files.items():
         (out / name).write_bytes(data)
 
 

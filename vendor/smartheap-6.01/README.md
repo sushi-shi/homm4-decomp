@@ -66,12 +66,14 @@ Tried without a hit, so that nobody tries it twice:
   declarations](#the-number-of-declarations)); every switch of the compiler; the file as C++;
 - the rounded length in the parameter `size`, `needed` in a statement of its own, 40 orders of the locals, the first extent looked at
   in front of the loop, `unsigned int` for `unsigned long` in every local and field, 30 spellings of the rounding, the search as a
-  function of its own, and about 25,000 combinations of the spellings that 6.02 allows and of others.
+  function of its own, and about 39,000 combinations of the spellings that 6.02 allows and of others;
+- what a macro of a debug build may leave behind: tests with an empty body, values that nobody reads, `do ... while (0)`, unused labels,
+  at eleven places. The compiler drops all of it before it gives out the registers.
 
 Two things give `ring` the register, and neither can be the source: a rounded length with two uses fewer between the growth of the
 pool and the next call, and a copy `first = ring` inside of the loop. With the copy all but four instructions are those of the
 program, and two of the four are there because of the copy. So the two values are close, and the program's compiler saw a little less
-of the one or a little more of the other.
+of the one or a little more of the other. One more test behind the rounding does it, too, but its code stays.
 
 What made `_shi_resizeVar` exact may help with it: the structure, not the spelling. The part that makes a block shorter jumps
 into the middle of the part that makes it longer (`goto split`), the segment is a local that each part sets for itself, and what

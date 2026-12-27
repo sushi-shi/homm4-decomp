@@ -4,35 +4,33 @@
     projects.py ------------------------->  src/heroes4.dsw  src/game/heroes4.dsp, and a project for each library
     config/retail/*.tsv ----------------->  cmake/*.tsv
     the executable ---------------------->  cmake/pictures.tsv, the format of each picture without the picture
-    stand-ins.tsv  relocs.tsv  names ---->  cmake/stand-ins/, where in the original they lie and what refers to what
-    gamespy.tsv ------------------------->  cmake/stand-ins/gamespy.tsv
+    gamespy.tsv ------------------------->  cmake/gamespy.tsv
     config/exact/*.tsv ------------------>  cmake/exact-link/, what the exact link tells the linker
     scripts/homm4/core ------------------>  tools/heroes4/
 
-None of them holds a part of the original: SmartHeap and the pictures come out of the reader's own executable.
+None of them holds a part of the original: the pictures come out of the reader's own executable.
 """
 from __future__ import annotations
 
 import re
 import struct
 from collections import Counter
-from itertools import groupby
 from pathlib import Path
 
-from homm4.build import link, projects, stand_ins, vendor
-from homm4.core import coff, exact_link, resources, tables, tsv
+from homm4.build import link, projects, rebuilt, stand_ins, vendor
+from homm4.core import coff, exact_link, not_exact, resources, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import EDITS, VIEW
 from homm4.core.project import ROOT, SPEC, includes, sources
 
 WRITTEN = "Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost."
 #: What the tools of the source branch take over from ours, and how the package is called there.
-CORE, PACKAGE = ("coff", "exact_link", "pe", "placeholders", "resources", "tsv"), "heroes4"
+CORE, PACKAGE = ("coff", "exact_link", "not_exact", "pe", "placeholders", "resources", "tsv"), "heroes4"
 #: The tables of `homm4 link --exact`, and where the source branch has them.
 EXACT, EXACT_THERE = ROOT / "config/exact", "cmake/exact-link"
-#: Two files of ours for what the vendors' libraries would supply (project/src/libraries).
-OWN_LIBRARIES = ("smartheap.cpp", "miles.cpp")
-ZLIB = "zlib"
+ZLIB, SMARTHEAP, MILES = "zlib", "haw32m", "mss32"
+#: The compiler that signed the object of Miles: that of the Processor Pack.
+SIGNED = next(part.compiler for part in stand_ins.ranges()[MILES] if part.compiler)
 #: The flags of link.compile_c.
 C_FLAGS = ("/O2", "/MT", "/DNDEBUG")
 OPTIONS_OF_LINK = [option.lower() for option in link.OPTIONS if option not in ("/NOLOGO", "/MACHINE:IX86")]
@@ -71,22 +69,24 @@ def compile_calls(target: str, names: list[str], folder: Path) -> list[str]:
 def cmake() -> dict[str, bytes]:
     game, zlib = linked()
     folders = (path.relative_to(ROOT) for path in includes())
+    open_ = sorted({Path(projects.os.path.relpath(sources()[row[0]].path, ROOT / "src")).as_posix() for row in borrowed()})
     top = [f"# {WRITTEN}", "", "set(HEROES4_INCLUDES", *(f'  "${{PROJECT_SOURCE_DIR}}/{folder}"' for folder in folders), ")", "",
            "# zlib 1.1.3. The original was compiled with Service Pack 3, the game with Service Pack 5.",
-           "add_library(zlib STATIC)", *compile_calls("zlib", zlib, ROOT / "src"), "heroes4_compiler(zlib HOMM4_MSVC_SP3_DIR)", "",
+           "add_library(zlib STATIC)", *compile_calls("zlib", zlib, ROOT / "src"), "heroes4_compiler(zlib HOMM4_MSVC_SP3_DIR msvc6-sp3)", "",
+           "# SmartHeap 6.01, the memory manager. The game's makers got it compiled, by Visual C++ 5.0.",
+           f"add_library({SMARTHEAP} STATIC)", *compile_calls(SMARTHEAP, list(tables.library_units(SMARTHEAP)), ROOT / "src"),
+           f"heroes4_compiler({SMARTHEAP} HOMM4_MSVC5_DIR msvc5.0-rtm)",
+           *([f"heroes4_not_exact({SMARTHEAP} {' '.join(open_)})"] if open_ else []), "",
+           "# The one function of the Miles Sound System that is not in its DLL. It stands in mss32.lib, behind the imports.",
+           f"add_library({MILES} OBJECT)", *compile_calls(MILES, list(tables.library_units(MILES)), ROOT / "src"),
+           f"heroes4_sign({MILES} {SIGNED[0]} {SIGNED[1]})", "",
            "add_subdirectory(game)", ""]
-    libraries = [ZLIB if name == ZLIB else f"{name}.lib" for name in link.LIBRARIES]
+    libraries = [name if name in (ZLIB, SMARTHEAP) else f"{name}.lib" for name in link.LIBRARIES]
     lines = [f"# {WRITTEN}", "",
-             "# Only the exact build has these: they stand for what the linker met of SmartHeap and of the GameSpy library.",
+             "# Only the exact build has these: they stand for what the linker met of the GameSpy library.",
              "heroes4_exact_only(", *(f"  {name}.c" for name in link.C_FILES), ")", "",
              "# The sources in the order in which the original was linked.", "add_executable(Heroes4)",
              *compile_calls("Heroes4", game, projects.PROJECT.parent), "",
-             "# SmartHeap and a part of the Miles Sound System are not free. The usual build has two small files for them; the exact one",
-             "# takes both out of your heroes4.exe.",
-             "if(NOT HOMM4_EXACT)",
-             f"  heroes4_compile(Heroes4 FLAGS {' '.join(C_FLAGS)}",
-             "    SOURCES " + " ".join(f"../libraries/{name}" for name in OWN_LIBRARIES), "  )",
-             "endif()", "",
              "heroes4_resources(Heroes4 heroes4.rc)", "heroes4_link(Heroes4",
              "  OPTIONS " + " ".join(OPTIONS_OF_LINK), "  LIBRARIES", *(f"    {name}" for name in libraries), ")", ""]
     return {"src/CMakeLists.txt": "\n".join(top).encode(), "src/game/CMakeLists.txt": "\n".join(lines).encode()}
@@ -125,11 +125,10 @@ def library_project(name: str, kind: tuple[str, str], files: list[str], flags: s
     return "\r\n".join([*lines, "# End Target", "# End Project", ""])
 
 
-def zlib_project() -> str:
-    units = linked()[1]
+def static_project(name: str, units: list[str], folder: str) -> str:
     flags, = {sources()[unit].flags for unit in units}
-    files = [projects.os.path.relpath(sources()[unit].path, ROOT / "src/zlib").replace("/", "\\") for unit in units]
-    return library_project("zlib", ("Win32 (x86) Static Library", "0x0104"), files,
+    files = [projects.os.path.relpath(sources()[unit].path, ROOT / folder).replace("/", "\\") for unit in units]
+    return library_project(name, ("Win32 (x86) Static Library", "0x0104"), files,
                            " ".join(flag for flag in flags if flag not in ("/c", "/TC")), ["LIB32 /nologo"])
 
 
@@ -155,15 +154,15 @@ def workspace() -> dict[str, bytes]:
             raise SystemExit(f"[clean] projects.py writes no {text!r} any more")
     game = game.replace(banner, f"# {WRITTEN}").replace(folder, r"..\..\retail")
     # Developer Studio links the library of each project that the game depends on by itself.
-    for name in ("zlib", "haw32m", *stems):
+    for name in (ZLIB, SMARTHEAP, *stems):
         game = game.replace(f"{name}.lib ", "")
     game = re.sub(r"/l 0x409 (?=/d)", lambda found: found[0] + r'/i "..\..\retail" ', game)
     game = game.replace(source_block(projects.source_line(ROOT / "include/game/va.h")[7:], []), "")
-    own = "".join(source_block(rf"..\libraries\{name}", ["# SUBTRACT CPP /YX /Yc /Yu"]) for name in OWN_LIBRARIES)
+    own = "".join(source_block(projects.source_line(sources()[unit].path)[7:], ["# SUBTRACT CPP /YX /Yc /Yu"]) for unit in tables.library_units(MILES))
     game = game.replace(headers, own + headers, 1)
     line, empty = "#" * 79, ["{{{", "}}}", ""]
-    needs = [text for name in ("zlib", *stems) for text in ("    Begin Project Dependency", f"    Project_Dep_Name {name}", "    End Project Dependency")]
-    places = {"heroes4": r".\game\heroes4.dsp", "zlib": r".\zlib\zlib.dsp", **{stem: rf".\libraries\{stem}.dsp" for stem in stems}}
+    needs = [text for name in (ZLIB, SMARTHEAP, *stems) for text in ("    Begin Project Dependency", f"    Project_Dep_Name {name}", "    End Project Dependency")]
+    places = {"heroes4": r".\game\heroes4.dsp", "zlib": r".\zlib\zlib.dsp", SMARTHEAP: rf".\libraries\{SMARTHEAP}.dsp", **{stem: rf".\libraries\{stem}.dsp" for stem in stems}}
     both = ["Microsoft Developer Studio Workspace File, Format Version 6.00", "# WARNING: DO NOT EDIT OR DELETE THIS WORKSPACE FILE!",
             f"# {WRITTEN}", ""]
     for name, place in places.items():
@@ -171,7 +170,8 @@ def workspace() -> dict[str, bytes]:
                  *(needs if name == "heroes4" else []), "}}}", ""]
     both += [line, "", "Global:", "", "Package=<5>", *empty, "Package=<3>", *empty, line, "", ""]
     return {"src/heroes4.dsw": "\r\n".join(both).encode(), "src/game/heroes4.dsp": game.encode("latin-1"),
-            "src/zlib/zlib.dsp": zlib_project().encode(),
+            "src/zlib/zlib.dsp": static_project(ZLIB, linked()[1], "src/zlib").encode(),
+            f"src/libraries/{SMARTHEAP}.dsp": static_project(SMARTHEAP, list(tables.library_units(SMARTHEAP)), "src/libraries").encode(),
             **{f"src/libraries/{dll.partition('.')[0]}.dsp": import_project(dll).encode() for dll in vendor.DLLS}}
 
 
@@ -188,11 +188,31 @@ def retail_tables() -> dict[str, bytes]:
             "When the original was compiled and linked, in seconds since 1970. The compiler makes names from the time where a source has an\n"
             "unnamed namespace, so those sources need theirs. All others take the midnight before, 1040688000. The two DLLs have the time\n"
             "when their makers linked them, which the linker writes into their import libraries."),
-        "cmake/stand-ins/gamespy.tsv": table(list(dropped[0]), [tuple(row.values()) for row in dropped],
+        "cmake/gamespy.tsv": table(list(dropped[0]), [tuple(row.values()) for row in dropped],
             "Functions of three C files of the GameSpy library that the linker dropped, and that we do not have. The exact build puts them\n"
             "without code behind the data of gamespy_query.c, gamespy_md5.c and gamespy_platform.c: tools/heroes4/placeholders.py. Until the\n"
             "linker drops them again they stand in the list from which it chooses among equal functions, and it loads what they name.\n"
             "length and relocs, the number of the relocations: measured on the published library, compiled with this compiler.")}
+
+
+def borrowed() -> list[tuple]:
+    """The functions of SmartHeap whose source is not exact: where the exact build finds them in the reader's executable."""
+    found = []
+    for one in rebuilt.objects(SMARTHEAP):
+        object_ = coff.Coff.parse(one.data, one.file)
+        for part in one.cut:
+            section = object_.sections[rebuilt.section_of(object_, part.function) - 1]
+            refers = [f"{field.offset:#x}:{field.kind}:{not_exact.unnumbered(field.symbol.name)}:{struct.unpack_from('<I', section.data, field.offset)[0]}"
+                      for field in section.relocations]
+            found.append((one.file.partition(".")[0], part.function, f"{part.start:#x}", section.size, " ".join(refers)))
+    return found
+
+
+def not_exact_table() -> dict[str, bytes]:
+    rows = borrowed()
+    return {"cmake/not-exact.tsv": table(["object", "name", "rva", "size", "refers_to"], rows,
+        "Functions of SmartHeap whose source does not give the original's code yet. The exact build takes them out of your executable:\n"
+        "tools/heroes4/not_exact.py. refers_to: the places that the linker fills in, each as offset:kind:symbol:distance.")} if rows else {}
 
 
 def exact_tables() -> dict[str, bytes]:
@@ -249,46 +269,6 @@ def lines(moved: list[tuple[str, int, str]]) -> bytes:
                  + ("" if moved else "\nNo file needs it at present: the objects are the same without."))
 
 
-def imported() -> dict[str, str]:
-    """What homm4.build.stand_ins needs: the exports of the two DLLs, out of the import libraries that LINK writes."""
-    found = {}
-    for dll in vendor.DLLS:
-        stem = dll.partition(".")[0]
-        made, source = link.FOLDER / f"imports/{stem}.lib", vendor.IMPORTS / f"{stem}.c"
-        if not made.is_file() or made.stat().st_mtime_ns < source.stat().st_mtime_ns:
-            vendor.import_library(dll, link.FOLDER)
-        found |= stand_ins.imported(made)
-    return found
-
-
-def stand_in_tables() -> dict[str, bytes]:
-    """How to cut SmartHeap and one object of Miles out of an executable: the objects of homm4.build.stand_ins without their bytes."""
-    sections, symbols, fixups, names = [], [], [], imported()
-    for library in stand_ins.ranges():
-        objects = [list(group) for _, group in groupby(stand_ins.pieces(library), key=lambda piece: piece.object)]
-        for count, (pieces, data) in enumerate(zip(objects, stand_ins.stand_in(library, names), strict=True), 1):
-            name = f"{library}_{count}"
-            object_ = coff.Coff.parse(data, name)
-            number = {symbol: at for at, symbol in enumerate(object_.symbols)}
-            symbols += [(name, symbol.name, symbol.value, symbol.section, symbol.type, symbol.storage, symbol.aux.hex() or "-")
-                        for symbol in object_.symbols]
-            held = [piece for piece in pieces if piece.section != "common"]
-            for at, (section, piece) in enumerate(zip(object_.sections, held, strict=True), 1):
-                start = "-" if isinstance(piece, stand_ins.Placeholder) else f"{piece.start:#x}"
-                sections.append((library, name, section.name, f"{section.flags:#x}", start, section.size))
-                fixups += [(name, at, fixup.offset, number[fixup.symbol], fixup.kind, struct.unpack_from("<I", section.data, fixup.offset)[0])
-                           for fixup in section.relocations]
-    return {
-        "cmake/stand-ins/sections.tsv": table(["library", "object", "name", "flags", "start", "size"], sections,
-            "The parts of heroes4.exe that the exact build cuts out, since neither their source nor their library is free: SmartHeap\n"
-            "(haw32m) and one function of Miles (mss32). tools/retail_inputs.py makes the objects. start: relative to the image, or `-`: a\n"
-            "function of SmartHeap that LINK dropped. It stands there without code, since its size has a part in which functions LINK merges."),
-        "cmake/stand-ins/symbols.tsv": table(["object", "name", "value", "section", "type", "storage", "aux"], symbols,
-            "The names in these objects, as the COFF format has them."),
-        "cmake/stand-ins/fixups.tsv": table(["object", "section", "offset", "symbol", "kind", "value"], fixups,
-            "Where the cut out parts refer to something: the number of its line in symbols.tsv, from 0 for each object, and what to add.")}
-
-
 # Tools
 
 def tools() -> dict[str, bytes]:
@@ -300,18 +280,17 @@ def tools() -> dict[str, bytes]:
     known = {key: retail[key] for key in ("size", "sha256", "resources_sha256")}
     text = (f'"""{PACKAGE}.project - the original that this source belongs to. {WRITTEN}"""\n'
             "from pathlib import Path\n\nROOT = Path(__file__).resolve().parents[2]\n"
-            f"#: heroes4.exe of the English Complete 3.0 of GOG; `resources_sha256` is that of the linker's own .rsrc.\nSPEC = {{'inputs': {{'retail': {known!r}}}}}\n"
-            f"SECTIONS_CUT_OUT = {dict(stand_ins.cut_out())!r}\n")
+            f"#: heroes4.exe of the English Complete 3.0 of GOG; `resources_sha256` is that of the linker's own .rsrc.\nSPEC = {{'inputs': {{'retail': {known!r}}}}}\n")
     return found | {f"tools/{PACKAGE}/project.py": text.encode(), f"tools/{PACKAGE}/__init__.py": b""}
 
 
 def filled(text: str) -> str:
     """A file of project/ with the addresses and checksums of the toolchain: `@SP5_URL@`, `@SP5_SHA256@`."""
     media = {name: SPEC["toolchain"]["media"][key] for name, key in
-             {"SP5": "vc6-sp5", "SP3": "vc6-sp3", "DIRECTX": "directx", "MSVCRT": "runtime"}.items()}
+             {"SP5": "vc6-sp5", "SP3": "vc6-sp3", "VC5": "vc5-rtm", "DIRECTX": "directx", "MSVCRT": "runtime"}.items()}
     return re.sub(r"@([A-Z0-9]+)_(URL|SHA256)@", lambda place: media[place[1]][place[2].lower()], text)
 
 
 def files(moved: list[tuple[str, int, str]]) -> dict[str, bytes]:
-    return {**cmake(), **workspace(), **retail_tables(), "cmake/exact-lines.tsv": lines(moved), "cmake/pictures.tsv": pictures(), **stand_in_tables(), **exact_tables(),
-            **tools()}
+    return {**cmake(), **workspace(), **retail_tables(), "cmake/exact-lines.tsv": lines(moved), "cmake/pictures.tsv": pictures(), **exact_tables(),
+            **not_exact_table(), **tools()}

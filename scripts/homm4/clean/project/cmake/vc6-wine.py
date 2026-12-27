@@ -8,6 +8,9 @@ cmake/vc6-wine.cmake writes one script for each tool into the build directory, w
     VC6WINE_MSVC_DIR      the folder of Visual C++ with bin/, include/ and lib/
     VC6WINE_DIRECTX_DIR   the folder of the DirectX SDK with include/ and lib/, which comes first
     VC6WINE_FAKETIME, VC6WINE_RUNTIME, WINEPREFIX     only for the exact build
+    VC6WINE_HOME, VC6WINE_SIGNATURE                   only there, for a library: where its compiler stands on drive C:, and the number of
+                                                      the compiler (product/build) that signed the original's objects
+    VC6WINE_ORIGINAL                                  only there, for a library with a function that is not exact yet: heroes4.exe
 
 The usual build. The tools cannot read Linux paths, so an argument that is one, or an option followed by one (`/Fo/home/...`, `-I/nix/...`),
 also inside a response file, gets the name that Wine has for it: Z:\\home\\...
@@ -17,7 +20,7 @@ The exact build. The result depends on more than the sources (docs/exact-build.m
     folder names    the compiler sees C:\\Work\\game\\x.cpp and C:\\Work\\game\\x.h, links in a Wine prefix of the build
     lines           most files are read from a copy with some lines more: cmake/exact-lines.tsv
     clock           it stands still, for each source at the second of cmake/build-times.tsv
-    lost functions  three objects get functions without code, which the linker drops again: cmake/stand-ins/gamespy.tsv
+    lost functions  three objects get functions without code, which the linker drops again: cmake/gamespy.tsv
     C runtime       the linker runs on Microsoft's MSVCRT.DLL, all other tools on Wine's
     the link        a copy of the linker reads copies of some objects, in which the tables of cmake/exact-link are written
 
@@ -172,8 +175,8 @@ def copies(prefix: Path) -> dict[str, Path]:
 
 
 def home() -> str:
-    """The folder of this Visual C++ on drive C:, the usual one or that of the older compiler for zlib."""
-    return "Program Files/Microsoft Visual Studio" if "VC6WINE_OLDER" not in os.environ else "msvc6-sp3"
+    """The folder of this Visual C++ on drive C:, the usual one or that of an older compiler for a library."""
+    return os.environ.get("VC6WINE_HOME", "Program Files/Microsoft Visual Studio")
 
 
 def prepare(prefix: Path, msvc: Path, directx: Path, environment: dict[str, str]) -> None:
@@ -246,6 +249,7 @@ def exact_link(arguments: list[str], environment: dict[str, str], msvc: Path, fo
         x.cpp.obj --+-- no table names it ------------------------------> x.cpp.obj
                     +-- order, mark, fold, checksum --> exact-link/x.cpp.obj     the same code and data, other numbers in its tables
         LIBCMT.LIB, LIBCPMT.LIB ----- fold ----------> exact-link/*.LIB         found first, by LIB
+        haw32m.lib ------------------ fold ----------> exact-link/haw32m.lib
         LINK.EXE -------------------------------------> exact-link/link.exe      moves the functions of fold.tsv to the front
 
     The objects of the build and the compiler's files stay as they are (tools/heroes4/exact_link.py)."""
@@ -260,6 +264,9 @@ def exact_link(arguments: list[str], environment: dict[str, str], msvc: Path, fo
             if data is not None:
                 (folder / path.name).write_bytes(data)
                 arguments[at] = str(folder / path.name)
+        elif path.stem in told.VENDORS and path.suffix.lower() == ".lib":
+            (folder / path.name).write_bytes(told.library(path.stem, path, decisions, doubts))
+            arguments[at] = str(folder / path.name)
     for name in told.RUNTIME:
         library = find(msvc / "lib", f"{name}.lib")
         (folder / library.name).write_bytes(told.library(name, library, decisions, doubts))
@@ -321,7 +328,17 @@ def main() -> int:
     if code == 0 and tool == "cl" and expected and exact and Path(given[-1]).parent == ROOT / "src/game" and given[-1].endswith(".c"):
         sys.path.insert(0, str(ROOT / "tools"))
         from heroes4 import placeholders
-        placeholders.add(expected[0], ROOT / "cmake/stand-ins/gamespy.tsv")
+        placeholders.add(expected[0], ROOT / "cmake/gamespy.tsv")
+    if code == 0 and tool == "cl" and expected and "VC6WINE_ORIGINAL" in os.environ:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from heroes4 import not_exact
+        not_exact.replace(expected[0], ROOT / "cmake/not-exact.tsv", Path(os.environ["VC6WINE_ORIGINAL"]))
+    if code == 0 and tool == "cl" and expected and "VC6WINE_SIGNATURE" in os.environ:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from heroes4 import coff
+        object_ = coff.Coff.read(expected[0])
+        coff.sign(object_, tuple(map(int, os.environ["VC6WINE_SIGNATURE"].split("/"))))
+        expected[0].write_bytes(object_.write())
     if code == 0 and tool == "cl" and expected:
         write_depfile(expected[0], Path(given[-1]), [Path(argument[2:]) for argument in given if argument.startswith(("-I", "/I"))])
     return code

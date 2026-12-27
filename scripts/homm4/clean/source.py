@@ -30,7 +30,9 @@ PROJECT = Path(__file__).parent / "project"
 FOLDERS = ("src", "include", "vendor")
 #: And what stands elsewhere there.
 IMPORTS = {str(path.relative_to(ROOT)): f"src/libraries/{path.name}" for path in sorted(vendor.IMPORTS.iterdir())}
-LEFT_OUT = {"include/game/va.h", "src/heroes4.dsw", "src/game/heroes4.dsp", "vendor/README.md"}
+LEFT_OUT = {"include/game/va.h", "src/heroes4.dsw", "src/game/heroes4.dsp", "vendor/README.md", "vendor/smartheap-6.01/README.md"}
+#: What of vendor/ is our source and has claims and comments about the work. All else there is a maker's file.
+RECONSTRUCTED = ("vendor/smartheap-6.01/", "vendor/miles-6.1c/cleanup.c")
 CODE = (".cpp", ".c", ".h", ".rc")
 #: Nothing of it may be left in the text of a file.
 RESIDUE = re.compile(r"\b(?:VA|DATA_AT|SIZE)\(|\bva\.h\b|\bEvidence\b|\bhomm4 |(?<!complete-[34]\.0/)\bdocs/|FLAGGED|\bDead in retail\b|\b0x00[4-9a]\w{5}\b"
@@ -161,7 +163,7 @@ def generate(lines: bool = True) -> Count:
         if file in LEFT_OUT:
             continue
         name, data = IMPORTS.get(file, file), (ROOT / file).read_bytes()
-        if not name.startswith("vendor/") and name.endswith(CODE):
+        if (not name.startswith("vendor/") or name.startswith(RECONSTRUCTED)) and name.endswith(CODE):
             ours, text = data.decode("latin-1"), code(name, data.decode("latin-1"), count)
             wrong += check(name, text)
             moved += [(name, *row) for row in exact_lines.rows(name, ours, text)]

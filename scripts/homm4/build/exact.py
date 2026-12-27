@@ -80,7 +80,6 @@ side in ours and in the original, in the same order. rva is the place of the fir
 CHECKSUM_HEAD = HEAD + "The functions at the places where LINK merges more or less of ours than in the original: rva is the place there."
 MARK_HEAD = HEAD + """The descriptors (??_R3) whose attributes in our object are not the original's: this kind changes a byte in the copy of
 the object, no order. rva is the place in the original, ours and original are the attributes: 5 calls a base ambiguous, 1 does not."""
-SMARTHEAP = "haw32m"
 ADVICE = "`homm4 link --exact --write` renews the tables"
 
 
@@ -122,7 +121,7 @@ def timed(what: str) -> Iterator[None]:
 def runtime() -> dict[str, Path]:
     """The libraries that have several equal functions of their own: Microsoft's, and SmartHeap, which `homm4 link` builds."""
     found = {name: find_ci(toolchain(SPEC["toolchain"]["default"]) / "lib", f"{name}.lib") for name in exact_link.RUNTIME}
-    return found | ({path.stem: path} if (path := FOLDER.parent / f"{SMARTHEAP}.lib").is_file() else {})
+    return found | {name: path for name in exact_link.VENDORS if (path := FOLDER.parent / f"{name}.lib").is_file()}
 
 
 def objects(images: link_diff.Images) -> Iterator[tuple[str, coff.Coff]]:

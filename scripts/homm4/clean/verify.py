@@ -88,7 +88,8 @@ def run(measure: set[str] | None = None) -> int:
     if old := link.stale():
         print(f"[clean] {len(old)} of our objects are older than their sources, `homm4 build` first: {' '.join(old[:8])}")
         return 1
-    compile_tree(BUILD, GAME, HOMM4_EXACT="ON", HOMM4_MSVC_SP3_DIR=toolchain("msvc6-sp3"), HOMM4_MSVCRT=trees() / "runtime/MSVCRT.DLL",
+    compile_tree(BUILD, GAME, HOMM4_EXACT="ON", HOMM4_MSVC_SP3_DIR=toolchain("msvc6-sp3"), HOMM4_MSVC5_DIR=toolchain("msvc5.0-rtm"),
+                 HOMM4_MSVCRT=trees() / "runtime/MSVCRT.DLL",
                  HOMM4_FAKETIME_LIB=os.environ["HOMM4_FAKETIME_LIB"])
     made = {path.name.split(".")[0]: path for path in BUILD.rglob("*.obj") if "CMakeFiles" in path.parts}
     found: dict[str, list[str]] = {}

@@ -25,8 +25,8 @@ rely on it.
 
 The program's Rich header counts one object of the C compiler with the number 48/9044, the one of the Processor Pack for Visual C++ 6.0.
 No other object is left for it. The compiler of Service Pack 5, which the project uses, writes the same code. So the file is compiled
-with that one, and `homm4 link` writes the maker's number into the copy of the object that goes into `mss32.lib`
-(`scripts/homm4/build/rebuilt.py`). The number changes nothing but the header of the program.
+with that one, and the exact link writes the maker's number into the copy of the object that goes into `mss32.lib`. The number
+changes nothing but the header of the program.
 
 It calls `AIL_shutdown` through the library's thunk and not through the import table, so the maker did not declare it there as `Mss.h`
 does, with `__declspec(dllimport)`.

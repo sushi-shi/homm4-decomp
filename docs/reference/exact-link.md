@@ -93,8 +93,8 @@ same two functions as in the original, and is not if it stands between others.
 ## What it does not prove
 
 - **The decisions are not explained.** They say what the original's order is, not why.
-- **It contains bytes of the original**, as the stock link does: those functions of SmartHeap whose
-  [reconstructed source](../../vendor/smartheap-6.01/README.md) is not exact yet. `homm4 link` names them.
+- **It contains 624 bytes of the original**, as the stock link does: the one function of SmartHeap whose
+  [reconstructed source](../../vendor/smartheap-6.01/README.md) is not exact yet. `homm4 link` names it.
 - **One number is told**: the one object of [Miles](../../vendor/miles-6.1c/README.md) came from a later compiler. Ours writes the same
   code, and the object gets the maker's number for the Rich header.
 - **Placeholders stand for GameSpy's library** ([levers.md](../cleanup/levers.md#placeholders-of-the-link)). SmartHeap has none:

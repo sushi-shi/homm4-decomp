@@ -28,7 +28,7 @@ from homm4.core.project import ROOT, includes, sources
 LONG = 128
 LINE = re.compile(r"[ \t]*#[ \t]*line[ \t]+(\d+)")
 #: The header of the claims, `VA(address, size)` and `DATA_AT(address)`. Only the exact build has a copy, cmake/va.h.
-VA_H = re.compile(r'[ \t]*#[ \t]*include[ \t]*"va\.h"[ \t]*')
+VA_H = re.compile(r'[ \t]*#[ \t]*include[ \t]*"(?:\.\./\.\./include/game/)?va\.h"[ \t]*')
 CLAIM = re.compile(r"([ \t]*)(?:VA|DATA_AT)\([^()\n]*\)[ \t]*")
 INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*[<"]([^>"]+)[>"]', re.M)
 NEEDED = ROOT / "config/exact/clean-lines.tsv"

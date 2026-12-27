@@ -29,7 +29,8 @@ from homm4 import model
 from homm4.build import stand_ins
 from homm4.build.stand_ins import Range
 from homm4.compile import cc
-from homm4.core import coff, tables, tsv
+from homm4.core import coff, not_exact, tables, tsv
+from homm4.core.not_exact import Field
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 
@@ -114,20 +115,12 @@ def cut(names: Names, image: Pe, part: Range) -> list[Range]:
     leads = {to: (anchor_of(object_, at), 0) for to, at in zip(tables_, owned)}
     leads |= {to: names.target(to, new) for _, _, to in sites if to not in leads}
 
-    def fill(at: int, start: int, size: int, fields: list[tuple[int, coff.Symbol, int, int]]) -> None:
-        data = bytearray(image.read(start, size))
-        for offset, _, _, value in fields:
-            struct.pack_into("<I", data, offset, value)
-        section, anchor = object_.sections[at - 1], anchor_of(object_, at)
-        section.data, section.size, section.lines = bytes(data), size, []
-        section.relocations = [coff.Relocation(offset, symbol, kind) for offset, symbol, kind, _ in fields]
-        anchor.aux = struct.pack("<IH", size, len(fields)) + bytes(6) + anchor.aux[PARENT:]
-
-    fill(number, part.start, part.end - part.start, [(site - part.start, leads[to][0], kind, leads[to][1]) for site, kind, to in sites])
+    not_exact.put(object_, number, image.read(part.start, part.end - part.start),
+                  [Field(site - part.start, kind, *leads[to]) for site, kind, to in sites])
     for table, at in zip(tables_, owned):
         size = object_.sections[at - 1].size
         inside = [(place, image.dword(table + place) - image.base) for place in range(0, size, 4)]
-        fill(at, table, size, [(place, function, coff.DIR32, to - part.start) for place, to in inside if to in part])
+        not_exact.put(object_, at, image.read(table, size), [Field(place, coff.DIR32, function, to - part.start) for place, to in inside if to in part])
         ranges.append(Range(part.object, ".rdata", table, table + size, None))
     keep = {anchor_of(object_, number), function}
     object_.symbols = [symbol for symbol in object_.symbols if symbol.section != number or symbol in keep]
@@ -136,22 +129,13 @@ def cut(names: Names, image: Pe, part: Range) -> list[Range]:
     return ranges
 
 
-def stamp(object_: coff.Coff, compiler: tuple[int, int] | None) -> bool:
-    """Give the object the number of the maker's compiler; whether it had another."""
-    ours, theirs = [symbol for symbol in object_.symbols if symbol.name == stand_ins.COMPILER], stand_ins.identity(compiler)
-    if [symbol.value for symbol in ours] == [symbol.value for symbol in theirs]:
-        return False
-    object_.symbols = [*theirs, *(symbol for symbol in object_.symbols if symbol not in ours)]
-    return True
-
-
 def rebuild(library: str, unit: str, functions: list[Range], compiler: tuple[int, int] | None, image: Pe) -> Rebuilt:
     path = cc.BASE / f"{unit}.obj"
     if not path.is_file():
         raise SystemExit(f"[link] {path} is missing: homm4 build --fast {unit}")
     data = path.read_bytes()
     object_ = coff.Coff.parse(data, unit)
-    names, cuts, stamped = Names(library, unit, object_, image), [], stamp(object_, compiler)
+    names, cuts, signed = Names(library, unit, object_, image), [], coff.sign(object_, compiler)
     for part in functions:
         part = part._replace(function=names.called(part.start))
         number = section_of(object_, part.function)
@@ -159,7 +143,7 @@ def rebuild(library: str, unit: str, functions: list[Range], compiler: tuple[int
             raise SystemExit(f"[link] {unit}: the source has no {part.function}")
         if not is_exact(object_.sections[number - 1], image, part):
             cuts += cut(names, image, part)
-    return Rebuilt(path.name, object_.write() if cuts or stamped else data, cuts)
+    return Rebuilt(path.name, object_.write() if cuts or signed else data, cuts)
 
 
 def functions_of(part: Range) -> list[Range]:

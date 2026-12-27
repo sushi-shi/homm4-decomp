@@ -58,10 +58,15 @@ longer the original (`CLAIMS` in [source.py](../../scripts/homm4/clean/source.py
 
 ## Libraries
 
-Bink's and Miles's import libraries are made as here. SmartHeap and one function of Miles are not free. The usual build has two small
-files for them, `src/libraries/smartheap.cpp` on top of the C runtime and `miles.cpp`. The exact build cuts them out of the reader's own
-executable, by the tables of `cmake/stand-ins/`: places, names and relocations of the objects, without a byte of them. The
-[reconstructed source of SmartHeap](../../vendor/smartheap-6.01/README.md) is not a part of the export yet. A function that LINK dropped has `-` for its place, and `tools/retail_inputs.py` writes it without code, as `homm4 link` does.
+Bink's and Miles's import libraries are made as here. SmartHeap and the one function of Miles that is not in its DLL are compiled
+from our source, which goes over without its claims like the game's (`RECONSTRUCTED` in
+[source.py](../../scripts/homm4/clean/source.py)); SmartHeap gets [a page of its own](../../scripts/homm4/clean/project/vendor/smartheap-6.01/README.md)
+there. In the usual build the game's compiler takes both. The exact build has the compiler of each library: `heroes4_compiler()` in
+`cmake/heroes4.cmake` names it, and `cmake/vc6-wine.py` puts it on drive C: under the name that it has with us, since the folder of
+the headers is a part of what it reads. A function of SmartHeap that is not exact yet comes out of the reader's executable
+(`cmake/not-exact.tsv`, by the same [not_exact.py](../../scripts/homm4/core/not_exact.py) as in `homm4 link`). Miles' object gets the signature of the maker's compiler (`heroes4_sign()`), as `homm4 link`
+writes it.
+
 The dropped functions of GameSpy go into the objects of three C files right after the compiler, in `cmake/vc6-wine.py`. Both branches use
 [placeholders.py](../../scripts/homm4/core/placeholders.py) for that, so they cannot differ.
 

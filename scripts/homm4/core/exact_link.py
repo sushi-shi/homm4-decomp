@@ -44,7 +44,8 @@ AFTER_SORT = bytes.fromhex(
     "ffc340c3")
 ROOM = 0x1000                                   # of that section, in the file and in memory
 MARK = 0xFFFF
-RUNTIME = ("libcmt", "libcpmt")                 # the libraries that have several equal functions of their own
+RUNTIME = ("libcmt", "libcpmt")                 # the libraries that have several equal functions of their own,
+VENDORS = ("haw32m",)                           # and the one of them that the build makes: SmartHeap
 INITIALIZER = "_$E"                             # of a variable: LINK never merges these
 CHECKSUM = 8                                    # its offset in what the symbol of a section says of it
 ASSOCIATIVE = 5                                 # a section that LINK takes only behind another one: the exception parts of a function
@@ -246,9 +247,13 @@ def changed(unit: str, data: bytes, decisions: Decisions, doubts: Doubts) -> byt
 
 def library(name: str, path: Path, decisions: Decisions, doubts: Doubts) -> bytes:
     """A library of the runtime (`libcmt`) with the choices among equal functions in its members."""
-    data = bytearray(path.read_bytes())
-    for member, body in coff.members(path):
-        if names := decisions.kept.get(f"{name}/{member.removesuffix('.obj')}"):
-            at = data.index(body)
-            data[at:at + len(body)] = told(member, body, names, {}, doubts)
+    data, members = bytearray(path.read_bytes()), {member.partition(".")[0]: body for member, body in coff.members(path)}
+    for unit, names in decisions.kept.items():
+        library_, _, member = unit.partition("/")
+        if member and library_ == name:
+            if member not in members:
+                doubts.add("the library has no such object", FOLD, unit, " ".join(sorted(names)))
+                continue
+            at = data.index(members[member])
+            data[at:at + len(members[member])] = told(unit, members[member], names, {}, doubts)
     return bytes(data)

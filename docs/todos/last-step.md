@@ -64,8 +64,8 @@ The numbers are those of 26 December 2026, 11:00, calculated with a copy of the 
 | 32 bytes of filler too many | .text | LINK's choice among equal functions. With it they are gone, with the right order alone they stay |
 | 32 bytes too few in memory | .data | type information in another order needs less filler. In main bd5e080c2 four units, 8 bytes each: `adv_abandoned_mine`, `adv_artifact_pile`, `combat_actor_model_cache`, `scrollbar` |
 
-**Nothing else is left**, but for the two functions of [SmartHeap](../../vendor/smartheap-6.01/README.md#what-is-not-exact) that are not
-exact; `homm4 link` puts the original's bytes in their places. Exact links of main
+**Nothing else is left**, but for the one function of [SmartHeap](../../vendor/smartheap-6.01/README.md#what-is-not-exact) that is not
+exact; `homm4 link` puts the original's bytes in its place. Exact links of main
 bd5e080c2, with one kind of decision left out after the other:
 
 | As in the original | .text | .data | Bytes wrong at the same offset |

@@ -234,6 +234,8 @@ void t_bink_wrapper::reset_vars()
 	m_bitmap.reset();
 	m_is_finished = false;
 	m_is_new_frame = false;
+	// The original left this unset until the first step of a film.
+	m_is_frame_due = false;
 	m_loops = false;
 	m_direct_sound = 0;
 	m_volume = 0;

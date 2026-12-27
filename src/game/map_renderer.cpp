@@ -1839,7 +1839,7 @@ public:
 	t_counted_ptr<t_internal_map_data_map>             m_internal_map_list; // which must live as long as we do
 	u32                                      m_last_update_time;
 	t_vector_set<i32>                                  m_animating_object_ids;
-	bool                                               m_is_animation_enabled; // the owner sets it first, not the constructor
+	bool                                               m_is_animation_enabled;
 	bool                                               m_view_grid;
 	i32                                                m_view_level;
 	t_screen_point                                     m_view_pos;
@@ -1891,6 +1891,9 @@ t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_clie
 	  m_last_update_time(get_time()), m_view_grid(false), m_view_level(0), m_view_pos(0, -k_max_tile_height), m_view_size(0, 0),
 	  m_origin(0, 0), m_team_view(-1), m_view_passability(false)
 {
+	// The original left this unset, and the owner's first call, which turns the animation off, compared with whatever
+	// the memory held. With true that call always takes effect.
+	m_is_animation_enabled = true;
 	m_internal_map_list = get_internal_map_list();
 
 	t_internal_map_data_map::iterator internal_map = m_internal_map_list->find(&adventure_map);

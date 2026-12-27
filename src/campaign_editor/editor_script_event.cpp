@@ -5,7 +5,6 @@
 #include "editor_script_action_io.h"
 #include "editor_script_sequence.h"
 #include "streambuf_operators.h"
-#include "string_import_export.h"
 
 VA(0x005a7730, 0x11)
 bool operator==(t_editor_script_event const& left, t_editor_script_event const& right)
@@ -65,7 +64,7 @@ void t_editor_script_event::import_text(std::istream& stream)
 	}
 	catch (t_typed_import_text_error<t_editor_script_action, t_import_text_error> const&)
 	{
-		throw t_typed_import_text_error<t_editor_script_event, t_import_text_error>();
+		throw t_import_error();
 	}
 }
 

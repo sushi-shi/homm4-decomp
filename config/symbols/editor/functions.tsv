@@ -9353,44 +9353,44 @@ rva	tier	kind	unit	name	proof
 0x1737c0	B	inline	editor_conservatory	?$t_editor_adv_object_type_factory@Vt_editor_random_conservatory::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x173900	B	ordinary	editor_conservatory	t_editor_stationary_adv_object::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
 0x1739b0	A	init	editor_conservatory	editor_conservatory$tinit1	the table of initializers; of template statics
-0x1739d0	A	ordinary	unit_1739d0	t_editor_conservatory_base::{deleting destructor}	type information: a slot of its table
-0x1739e0	A	inline	unit_1739d0	t_editor_conservatory_base::{deleting destructor}	type information: a slot of its table
-0x173a10	B	ordinary	unit_1739d0	t_editor_conservatory_base::virtual_5_at_68	type information: slot 5 of the table at offset 68; the member's name is ours
-0x173a20	A	ordinary	unit_1739d0	t_editor_conservatory::{deleting destructor}	type information: a slot of its table
-0x173a30	A	inline	unit_1739d0	t_editor_conservatory::{deleting destructor}	type information: a slot of its table
-0x173a60	-	ordinary	unit_1739d0	-	-
-0x173ab0	B	ordinary	unit_1739d0	t_editor_conservatory::virtual_5_at_68	type information: slot 5 of the table at offset 68; the member's name is ours
-0x173ac0	A	ordinary	unit_1739d0	t_editor_random_conservatory::{deleting destructor}	type information: a slot of its table
-0x173ad0	A	thunk	unit_1739d0	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd760
-0x173ae0	A	thunk	unit_1739d0	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd740
-0x173af0	A	thunk	unit_1739d0	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{76}'	a thunk: it jumps to the function at 0xd780
-0x173b00	B	ordinary	unit_1739d0	t_editor_random_conservatory::virtual_5_at_96	type information: slot 5 of the table at offset 96; the member's name is ours
-0x173b10	A	thunk	unit_1739d0	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd820
-0x173b20	A	thunk	unit_1739d0	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd7c0
-0x173b30	A	thunk	unit_1739d0	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd910
-0x173b40	A	thunk	unit_1739d0	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd880
-0x173b50	A	thunk	unit_1739d0	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xda20
-0x173b60	A	thunk	unit_1739d0	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd990
-0x173b70	C	thunk	unit_1739d0	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{76}'	a thunk: it jumps to the function at 0xdaa0
-0x173b80	A	thunk	unit_1739d0	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{76}'	a thunk: it jumps to the function at 0xdea0
-0x173b90	A	thunk	unit_1739d0	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{76}'	a thunk: it jumps to the function at 0xde00
-0x173ba0	A	thunk	unit_1739d0	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{76}'	a thunk: it jumps to the function at 0xdfa0
-0x173bb0	A	thunk	unit_1739d0	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{76}'	a thunk: it jumps to the function at 0xdf80
-0x173bc0	A	thunk	unit_1739d0	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{76}'	a thunk: it jumps to the function at 0xe000
-0x173bd0	A	thunk	unit_1739d0	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe020
-0x173be0	A	thunk	unit_1739d0	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe0b0
-0x173bf0	A	thunk	unit_1739d0	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe060
-0x173c00	A	thunk	unit_1739d0	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe130
-0x173c10	A	thunk	unit_1739d0	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{76}'	a thunk: it jumps to the function at 0xe1c0
-0x173c20	A	thunk	unit_1739d0	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe1d0
-0x173c30	A	thunk	unit_1739d0	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe250
-0x173c40	A	thunk	unit_1739d0	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe290
-0x173c50	A	thunk	unit_1739d0	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe2d0
-0x173c60	-	ordinary	unit_1739d0	-	-
-0x173dd0	C	ordinary	unit_1739d0	t_editor_script_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x173e90	C	ordinary	unit_1739d0	t_editor_script_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x173fe0	-	ordinary	unit_1739d0	-	-
-0x174010	A	init	unit_1739d0	unit_1739d0$tinit1	the table of initializers; of template statics
+0x1739d0	A	ordinary	editor_conservatory	t_editor_conservatory_base::{deleting destructor}	type information: a slot of its table
+0x1739e0	A	inline	editor_conservatory	t_editor_conservatory_base::{deleting destructor}	type information: a slot of its table
+0x173a10	B	ordinary	editor_conservatory	t_editor_conservatory_base::virtual_5_at_68	type information: slot 5 of the table at offset 68; the member's name is ours
+0x173a20	A	ordinary	editor_conservatory	t_editor_conservatory::{deleting destructor}	type information: a slot of its table
+0x173a30	A	inline	editor_conservatory	t_editor_conservatory::{deleting destructor}	type information: a slot of its table
+0x173a60	-	ordinary	editor_conservatory	-	-
+0x173ab0	B	ordinary	editor_conservatory	t_editor_conservatory::virtual_5_at_68	type information: slot 5 of the table at offset 68; the member's name is ours
+0x173ac0	A	ordinary	editor_conservatory	t_editor_random_conservatory::{deleting destructor}	type information: a slot of its table
+0x173ad0	A	thunk	editor_conservatory	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd760
+0x173ae0	A	thunk	editor_conservatory	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd740
+0x173af0	A	thunk	editor_conservatory	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{76}'	a thunk: it jumps to the function at 0xd780
+0x173b00	B	ordinary	editor_conservatory	t_editor_random_conservatory::virtual_5_at_96	type information: slot 5 of the table at offset 96; the member's name is ours
+0x173b10	A	thunk	editor_conservatory	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd820
+0x173b20	A	thunk	editor_conservatory	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd7c0
+0x173b30	A	thunk	editor_conservatory	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd910
+0x173b40	A	thunk	editor_conservatory	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd880
+0x173b50	A	thunk	editor_conservatory	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xda20
+0x173b60	A	thunk	editor_conservatory	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xd990
+0x173b70	C	thunk	editor_conservatory	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{76}'	a thunk: it jumps to the function at 0xdaa0
+0x173b80	A	thunk	editor_conservatory	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{76}'	a thunk: it jumps to the function at 0xdea0
+0x173b90	A	thunk	editor_conservatory	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{76}'	a thunk: it jumps to the function at 0xde00
+0x173ba0	A	thunk	editor_conservatory	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{76}'	a thunk: it jumps to the function at 0xdfa0
+0x173bb0	A	thunk	editor_conservatory	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{76}'	a thunk: it jumps to the function at 0xdf80
+0x173bc0	A	thunk	editor_conservatory	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{76}'	a thunk: it jumps to the function at 0xe000
+0x173bd0	A	thunk	editor_conservatory	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe020
+0x173be0	A	thunk	editor_conservatory	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe0b0
+0x173bf0	A	thunk	editor_conservatory	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe060
+0x173c00	A	thunk	editor_conservatory	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe130
+0x173c10	A	thunk	editor_conservatory	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{76}'	a thunk: it jumps to the function at 0xe1c0
+0x173c20	A	thunk	editor_conservatory	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe1d0
+0x173c30	A	thunk	editor_conservatory	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe250
+0x173c40	A	thunk	editor_conservatory	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe290
+0x173c50	A	thunk	editor_conservatory	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{76}'	a thunk: it jumps to the function at 0xe2d0
+0x173c60	-	ordinary	editor_continuous_event	-	-
+0x173dd0	C	ordinary	editor_continuous_event	t_editor_script_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x173e90	C	ordinary	editor_continuous_event	t_editor_script_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x173fe0	-	ordinary	editor_continuous_event	-	-
+0x174010	A	init	editor_continuous_event	unit_1739d0$tinit1	the table of initializers; of template statics
 0x174030	A	init	editor_creature_dwelling	editor_creature_dwelling$init1	the table of initializers
 0x174050	-	init	editor_creature_dwelling	-	-
 0x174060	-	init	editor_creature_dwelling	-	-
@@ -9571,48 +9571,48 @@ rva	tier	kind	unit	name	proof
 0x176c70	B	inline	editor_deletion_marker	?$t_editor_adv_object_type_factory@Vt_editor_deletion_marker::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x176d70	B	inline	editor_deletion_marker	?$t_editor_adv_object_type_factory@Vt_editor_deletion_marker::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x176e70	A	init	editor_deletion_marker	editor_deletion_marker$tinit1	the table of initializers; of template statics
-0x176e90	A	ordinary	unit_176e90	t_editor_deletion_marker::{deleting destructor}	type information: a slot of its table
-0x176ea0	A	inline	unit_176e90	t_editor_deletion_marker::{deleting destructor}	type information: a slot of its table
-0x176ed0	-	inline	unit_176e90	-	-
-0x176f50	A	thunk	unit_176e90	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd760
-0x176f60	A	thunk	unit_176e90	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd740
-0x176f70	A	thunk	unit_176e90	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{16}'	a thunk: it jumps to the function at 0xd780
-0x176f80	B	ordinary	unit_176e90	t_editor_deletion_marker::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x176f90	A	thunk	unit_176e90	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd820
-0x176fa0	A	thunk	unit_176e90	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd7c0
-0x176fb0	A	thunk	unit_176e90	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd910
-0x176fc0	A	thunk	unit_176e90	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd880
-0x176fd0	A	thunk	unit_176e90	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xda20
-0x176fe0	A	thunk	unit_176e90	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd990
-0x176ff0	C	thunk	unit_176e90	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{16}'	a thunk: it jumps to the function at 0xdaa0
-0x177000	A	thunk	unit_176e90	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{16}'	a thunk: it jumps to the function at 0xdea0
-0x177010	A	thunk	unit_176e90	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{16}'	a thunk: it jumps to the function at 0xde00
-0x177020	A	thunk	unit_176e90	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{16}'	a thunk: it jumps to the function at 0xdfa0
-0x177030	A	thunk	unit_176e90	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{16}'	a thunk: it jumps to the function at 0xdf80
-0x177040	A	thunk	unit_176e90	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{16}'	a thunk: it jumps to the function at 0xe000
-0x177050	A	thunk	unit_176e90	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe020
-0x177060	A	thunk	unit_176e90	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe0b0
-0x177070	A	thunk	unit_176e90	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe060
-0x177080	A	thunk	unit_176e90	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe130
-0x177090	A	thunk	unit_176e90	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{16}'	a thunk: it jumps to the function at 0xe1c0
-0x1770a0	A	thunk	unit_176e90	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe1d0
-0x1770b0	A	thunk	unit_176e90	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe250
-0x1770c0	A	thunk	unit_176e90	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe290
-0x1770d0	A	thunk	unit_176e90	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe2d0
-0x1770e0	-	ordinary	unit_176e90	-	-
-0x177240	-	ordinary	unit_176e90	-	-
-0x177250	-	ordinary	unit_176e90	-	-
-0x177260	-	ordinary	unit_176e90	-	-
-0x177290	-	ordinary	unit_176e90	-	-
-0x1772b0	C	inline	unit_176e90	?$t_typed_import_text_error@Vt_editor_discrete_event@@V?$t_typed_import_text_error@Vt_editor_script_event@@Vt_import_text_error::{constructor or destructor}	type information: it sets the table of the class
-0x1773a0	-	ordinary	unit_176e90	-	-
-0x1774a0	C	ordinary	unit_176e90	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
-0x1775b0	-	ordinary	unit_176e90	-	-
-0x1775f0	-	ordinary	unit_176e90	-	-
-0x177630	-	ordinary	unit_176e90	-	-
-0x177660	-	ordinary	unit_176e90	-	-
-0x177670	-	ordinary	unit_176e90	-	-
-0x177680	A	init	unit_176e90	unit_176e90$tinit1	the table of initializers; of template statics
+0x176e90	A	ordinary	editor_deletion_marker	t_editor_deletion_marker::{deleting destructor}	type information: a slot of its table
+0x176ea0	A	inline	editor_deletion_marker	t_editor_deletion_marker::{deleting destructor}	type information: a slot of its table
+0x176ed0	-	inline	editor_deletion_marker	-	-
+0x176f50	A	thunk	editor_deletion_marker	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd760
+0x176f60	A	thunk	editor_deletion_marker	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd740
+0x176f70	A	thunk	editor_deletion_marker	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{16}'	a thunk: it jumps to the function at 0xd780
+0x176f80	B	ordinary	editor_deletion_marker	t_editor_deletion_marker::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x176f90	A	thunk	editor_deletion_marker	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd820
+0x176fa0	A	thunk	editor_deletion_marker	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd7c0
+0x176fb0	A	thunk	editor_deletion_marker	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd910
+0x176fc0	A	thunk	editor_deletion_marker	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd880
+0x176fd0	A	thunk	editor_deletion_marker	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xda20
+0x176fe0	A	thunk	editor_deletion_marker	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xd990
+0x176ff0	C	thunk	editor_deletion_marker	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{16}'	a thunk: it jumps to the function at 0xdaa0
+0x177000	A	thunk	editor_deletion_marker	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{16}'	a thunk: it jumps to the function at 0xdea0
+0x177010	A	thunk	editor_deletion_marker	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{16}'	a thunk: it jumps to the function at 0xde00
+0x177020	A	thunk	editor_deletion_marker	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{16}'	a thunk: it jumps to the function at 0xdfa0
+0x177030	A	thunk	editor_deletion_marker	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{16}'	a thunk: it jumps to the function at 0xdf80
+0x177040	A	thunk	editor_deletion_marker	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{16}'	a thunk: it jumps to the function at 0xe000
+0x177050	A	thunk	editor_deletion_marker	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe020
+0x177060	A	thunk	editor_deletion_marker	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe0b0
+0x177070	A	thunk	editor_deletion_marker	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe060
+0x177080	A	thunk	editor_deletion_marker	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe130
+0x177090	A	thunk	editor_deletion_marker	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{16}'	a thunk: it jumps to the function at 0xe1c0
+0x1770a0	A	thunk	editor_deletion_marker	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe1d0
+0x1770b0	A	thunk	editor_deletion_marker	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe250
+0x1770c0	A	thunk	editor_deletion_marker	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe290
+0x1770d0	A	thunk	editor_deletion_marker	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{16}'	a thunk: it jumps to the function at 0xe2d0
+0x1770e0	-	ordinary	editor_discrete_event	-	-
+0x177240	-	ordinary	editor_discrete_event	-	-
+0x177250	-	ordinary	editor_discrete_event	-	-
+0x177260	-	ordinary	editor_discrete_event	-	-
+0x177290	-	ordinary	editor_discrete_event	-	-
+0x1772b0	C	inline	editor_discrete_event	?$t_typed_import_text_error@Vt_editor_discrete_event@@V?$t_typed_import_text_error@Vt_editor_script_event@@Vt_import_text_error::{constructor or destructor}	type information: it sets the table of the class
+0x1773a0	-	ordinary	editor_discrete_event	-	-
+0x1774a0	C	ordinary	editor_discrete_event	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x1775b0	-	ordinary	editor_discrete_event	-	-
+0x1775f0	-	ordinary	editor_discrete_event	-	-
+0x177630	-	ordinary	editor_discrete_event	-	-
+0x177660	-	ordinary	editor_discrete_event	-	-
+0x177670	-	ordinary	editor_discrete_event	-	-
+0x177680	A	init	editor_discrete_event	unit_176e90$tinit1	the table of initializers; of template statics
 0x1776a0	A	init	editor_garrisoned_adv_object	editor_garrisoned_adv_object$init1	the table of initializers
 0x1776c0	-	init	editor_garrisoned_adv_object	-	-
 0x1776d0	-	init	editor_garrisoned_adv_object	-	-
@@ -9756,10 +9756,10 @@ rva	tier	kind	unit	name	proof
 0x17ded0	-	ordinary	editor_linked_object_no_town	-	-
 0x17e030	-	ordinary	editor_linked_object_no_town	-	-
 0x17e0f0	A	init	editor_linked_object_no_town	editor_linked_object_no_town$tinit1	the table of initializers; of template statics
-0x17e110	-	ordinary	unit_17e110	-	-
-0x17e260	-	ordinary	unit_17e110	-	-
-0x17e2d0	-	ordinary	unit_17e110	-	-
-0x17e330	A	init	unit_17e110	unit_17e110$tinit1	the table of initializers; of template statics
+0x17e110	-	ordinary	editor_named_event	-	-
+0x17e260	-	ordinary	editor_named_event	-	-
+0x17e2d0	-	ordinary	editor_named_event	-	-
+0x17e330	A	init	editor_named_event	unit_17e110$tinit1	the table of initializers; of template statics
 0x17e350	A	init	editor_obelisk	editor_obelisk$init1	the table of initializers
 0x17e370	-	init	editor_obelisk	-	-
 0x17e380	-	init	editor_obelisk	-	-
@@ -9820,14 +9820,14 @@ rva	tier	kind	unit	name	proof
 0x180480	C	ordinary	editor_ownable_adv_object	t_editor_playable_adv_object::{constructor or destructor}	type information: it sets the table of the class
 0x1804b0	B	ordinary	editor_ownable_adv_object	t_editor_playable_adv_object::virtual_3_at_8	type information: slot 3 of the table at offset 8; the member's name is ours
 0x1804c0	A	init	editor_ownable_adv_object	editor_ownable_adv_object$tinit1	the table of initializers; of template statics
-0x1804e0	-	ordinary	unit_1804e0	-	-
-0x180500	C	ordinary	unit_1804e0	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x180680	C	ordinary	unit_1804e0	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
-0x1807d0	-	ordinary	unit_1804e0	-	-
-0x180880	-	ordinary	unit_1804e0	-	-
-0x180970	C	ordinary	unit_1804e0	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
-0x180a10	B	inline	unit_1804e0	?set@?$bitset@$06@std@@QAEAAV12@I_N@Z	shared with the game: the same code as its function
-0x180a70	A	init	unit_1804e0	unit_1804e0$tinit1	the table of initializers; of template statics
+0x1804e0	-	ordinary	editor_ownable_event	-	-
+0x180500	C	ordinary	editor_ownable_event	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x180680	C	ordinary	editor_ownable_event	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x1807d0	-	ordinary	editor_ownable_event	-	-
+0x180880	-	ordinary	editor_ownable_event	-	-
+0x180970	C	ordinary	editor_ownable_event	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x180a10	B	inline	editor_ownable_event	?set@?$bitset@$06@std@@QAEAAV12@I_N@Z	shared with the game: the same code as its function
+0x180a70	A	init	editor_ownable_event	unit_1804e0$tinit1	the table of initializers; of template statics
 0x180a90	A	init	editor_ownable_garrisoned_adv_object	editor_ownable_garrisoned_adv_object$init1	the table of initializers
 0x180ab0	-	init	editor_ownable_garrisoned_adv_object	-	-
 0x180ac0	-	init	editor_ownable_garrisoned_adv_object	-	-
@@ -9874,9 +9874,9 @@ rva	tier	kind	unit	name	proof
 0x181f20	A	ordinary	editor_ownable_scriptable_stationary_adv_object_events_page	t_editor_ownable_scriptable_stationary_adv_object_events_page::OnOK	type information: slot 49 of the table, CPropertyPage's OnOK by MFC's table
 0x182090	-	ordinary	editor_ownable_scriptable_stationary_adv_object_events_page	-	-
 0x1820f0	A	init	editor_ownable_scriptable_stationary_adv_object_events_page	editor_ownable_scriptable_stationary_adv_object_events_page$tinit1	the table of initializers; of template statics
-0x182110	A	ordinary	unit_182110	t_editor_ownable_stationary_adv_object::get_depth_offset	type information: slot 13 of the table at offset 28, which the game's t_abstract_adv_object has too
-0x182120	-	ordinary	unit_182110	-	-
-0x182140	A	init	unit_182110	unit_182110$tinit1	the table of initializers; of template statics
+0x182110	A	ordinary	editor_ownable_stationary_adv_object	t_editor_ownable_stationary_adv_object::get_depth_offset	type information: slot 13 of the table at offset 28, which the game's t_abstract_adv_object has too
+0x182120	-	ordinary	editor_ownable_stationary_adv_object	-	-
+0x182140	A	init	editor_ownable_stationary_adv_object	unit_182110$tinit1	the table of initializers; of template statics
 0x182160	B	ordinary	editor_placed_event_trigger	t_streambuf_read_failure::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
 0x182260	C	ordinary	editor_placed_event_trigger	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
 0x182330	A	init	editor_placed_event_trigger	editor_placed_event_trigger$init1	the table of initializers
@@ -10531,15 +10531,15 @@ rva	tier	kind	unit	name	proof
 0x1987c0	-	ordinary	editor_script_action_factory	-	-
 0x198840	-	init	editor_script_action_factory	-	-
 0x198860	A	init	editor_script_action_factory	editor_script_action_factory$tinit1	the table of initializers; of template statics
-0x198880	-	inline	unit_198880	-	-
-0x1988a0	-	ordinary	unit_198880	-	-
-0x1988b0	-	inline	unit_198880	-	-
-0x1988d0	-	ordinary	unit_198880	-	-
-0x1988e0	C	ordinary	unit_198880	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x1989b0	C	ordinary	unit_198880	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
-0x198a50	C	ordinary	unit_198880	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x198b20	C	ordinary	unit_198880	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
-0x198bc0	A	init	unit_198880	unit_198880$tinit1	the table of initializers; of template statics
+0x198880	-	inline	editor_script_action_io	-	-
+0x1988a0	-	ordinary	editor_script_action_io	-	-
+0x1988b0	-	inline	editor_script_action_io	-	-
+0x1988d0	-	ordinary	editor_script_action_io	-	-
+0x1988e0	C	ordinary	editor_script_action_io	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x1989b0	C	ordinary	editor_script_action_io	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x198a50	C	ordinary	editor_script_action_io	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x198b20	C	ordinary	editor_script_action_io	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x198bc0	A	init	editor_script_action_io	unit_198880$tinit1	the table of initializers; of template statics
 0x198be0	-	ordinary	editor_script_action_subtypes	-	-
 0x198da0	A	init	editor_script_action_subtypes	editor_script_action_subtypes$init1	the table of initializers
 0x198dc0	-	init	editor_script_action_subtypes	-	-
@@ -11144,12 +11144,12 @@ rva	tier	kind	unit	name	proof
 0x1b6050	-	ordinary	unit_1b6050	-	-
 0x1b61b0	-	ordinary	unit_1b6050	-	-
 0x1b62c0	A	init	unit_1b6050	unit_1b6050$tinit1	the table of initializers; of template statics
-0x1b62e0	-	ordinary	unit_1b62e0	-	-
-0x1b6450	-	ordinary	unit_1b62e0	-	-
-0x1b65f0	-	ordinary	unit_1b62e0	-	-
-0x1b6740	C	ordinary	unit_1b62e0	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
-0x1b6830	B	ordinary	unit_1b62e0	t_streambuf_read_failure::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x1b6a40	A	init	unit_1b62e0	unit_1b62e0$tinit1	the table of initializers; of template statics
+0x1b62e0	-	ordinary	editor_timed_event	-	-
+0x1b6450	-	ordinary	editor_timed_event	-	-
+0x1b65f0	-	ordinary	editor_timed_event	-	-
+0x1b6740	C	ordinary	editor_timed_event	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x1b6830	B	ordinary	editor_timed_event	t_streambuf_read_failure::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x1b6a40	A	init	editor_timed_event	unit_1b62e0$tinit1	the table of initializers; of template statics
 0x1b6a60	A	init	editor_town	editor_town$init1	the table of initializers
 0x1b6a80	-	init	editor_town	-	-
 0x1b6a90	-	init	editor_town	-	-
@@ -11266,69 +11266,69 @@ rva	tier	kind	unit	name	proof
 0x1bb800	-	ordinary	editor_town	-	-
 0x1bb820	A	init	editor_town	editor_town$tinit2	the table of initializers; of template statics
 0x1bb840	-	init	editor_town	-	-
-0x1bb890	-	thunk	unit_1bb890	-	-
-0x1bb8a0	-	thunk	unit_1bb890	-	-
-0x1bb8b0	A	ordinary	unit_1bb890	t_editor_town::{deleting destructor}	type information: a slot of its table
-0x1bb8c0	A	thunk	unit_1bb890	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd760
-0x1bb8d0	A	thunk	unit_1bb890	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd740
-0x1bb8e0	A	thunk	unit_1bb890	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{72}'	a thunk: it jumps to the function at 0xd780
-0x1bb8f0	B	ordinary	unit_1bb890	t_editor_town::virtual_5_at_92	type information: slot 5 of the table at offset 92; the member's name is ours
-0x1bb900	A	thunk	unit_1bb890	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd820
-0x1bb910	A	thunk	unit_1bb890	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd7c0
-0x1bb920	A	thunk	unit_1bb890	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd910
-0x1bb930	A	thunk	unit_1bb890	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd880
-0x1bb940	A	thunk	unit_1bb890	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xda20
-0x1bb950	A	thunk	unit_1bb890	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd990
-0x1bb960	C	thunk	unit_1bb890	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{72}'	a thunk: it jumps to the function at 0xdaa0
-0x1bb970	A	ordinary	unit_1bb890	t_editor_town::get_depth_offset	type information: slot 13 of the table at offset 92, which the game's t_abstract_adv_object has too
-0x1bb980	A	thunk	unit_1bb890	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{72}'	a thunk: it jumps to the function at 0xdea0
-0x1bb990	A	thunk	unit_1bb890	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{72}'	a thunk: it jumps to the function at 0xde00
-0x1bb9a0	A	thunk	unit_1bb890	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{72}'	a thunk: it jumps to the function at 0xdfa0
-0x1bb9b0	A	thunk	unit_1bb890	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{72}'	a thunk: it jumps to the function at 0xdf80
-0x1bb9c0	A	thunk	unit_1bb890	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{72}'	a thunk: it jumps to the function at 0xe000
-0x1bb9d0	A	thunk	unit_1bb890	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe020
-0x1bb9e0	A	thunk	unit_1bb890	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe0b0
-0x1bb9f0	A	thunk	unit_1bb890	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe060
-0x1bba00	A	thunk	unit_1bb890	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe130
-0x1bba10	A	thunk	unit_1bb890	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{72}'	a thunk: it jumps to the function at 0xe1c0
-0x1bba20	A	thunk	unit_1bb890	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe1d0
-0x1bba30	A	thunk	unit_1bb890	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe250
-0x1bba40	A	thunk	unit_1bb890	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe290
-0x1bba50	A	thunk	unit_1bb890	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe2d0
-0x1bba60	A	thunk	unit_1bb890	[thunk]: t_editor_random_town::{deleting destructor} `adjustor{24}'	a thunk: it jumps to the function at 0x1b9fb0
-0x1bba70	A	ordinary	unit_1bb890	t_editor_random_town::{deleting destructor}	type information: a slot of its table
-0x1bba80	A	thunk	unit_1bb890	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd760
-0x1bba90	A	thunk	unit_1bb890	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd740
-0x1bbaa0	A	thunk	unit_1bb890	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{36}'	a thunk: it jumps to the function at 0xd780
-0x1bbab0	B	ordinary	unit_1bb890	t_editor_random_town::virtual_5_at_56	type information: slot 5 of the table at offset 56; the member's name is ours
-0x1bbac0	A	thunk	unit_1bb890	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd820
-0x1bbad0	A	thunk	unit_1bb890	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd7c0
-0x1bbae0	A	thunk	unit_1bb890	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd910
-0x1bbaf0	A	thunk	unit_1bb890	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd880
-0x1bbb00	A	thunk	unit_1bb890	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xda20
-0x1bbb10	A	thunk	unit_1bb890	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd990
-0x1bbb20	C	thunk	unit_1bb890	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{36}'	a thunk: it jumps to the function at 0xdaa0
-0x1bbb30	A	ordinary	unit_1bb890	t_editor_random_town::get_depth_offset	type information: slot 13 of the table at offset 56, which the game's t_abstract_adv_object has too
-0x1bbb40	A	thunk	unit_1bb890	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{36}'	a thunk: it jumps to the function at 0xdea0
-0x1bbb50	A	thunk	unit_1bb890	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{36}'	a thunk: it jumps to the function at 0xde00
-0x1bbb60	A	thunk	unit_1bb890	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{36}'	a thunk: it jumps to the function at 0xdfa0
-0x1bbb70	A	thunk	unit_1bb890	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{36}'	a thunk: it jumps to the function at 0xdf80
-0x1bbb80	A	thunk	unit_1bb890	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{36}'	a thunk: it jumps to the function at 0xe000
-0x1bbb90	A	thunk	unit_1bb890	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe020
-0x1bbba0	A	thunk	unit_1bb890	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe0b0
-0x1bbbb0	A	thunk	unit_1bb890	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe060
-0x1bbbc0	A	thunk	unit_1bb890	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe130
-0x1bbbd0	A	thunk	unit_1bb890	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{36}'	a thunk: it jumps to the function at 0xe1c0
-0x1bbbe0	A	thunk	unit_1bb890	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe1d0
-0x1bbbf0	A	thunk	unit_1bb890	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe250
-0x1bbc00	A	thunk	unit_1bb890	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe290
-0x1bbc10	A	thunk	unit_1bb890	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe2d0
-0x1bbc20	A	ordinary	unit_1bb890	t_editor_town_base::{deleting destructor}	type information: a slot of its table
-0x1bbc30	A	ordinary	unit_1bb890	t_editor_town_base::get_depth_offset	type information: slot 13 of the table at offset 44, which the game's t_abstract_adv_object has too
-0x1bbc40	-	ordinary	unit_1bb890	-	-
-0x1bbdc0	C	ordinary	unit_1bb890	t_editor_script_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x1bbf60	-	ordinary	unit_1bb890	-	-
-0x1bbf90	A	init	unit_1bb890	unit_1bb890$tinit1	the table of initializers; of template statics
+0x1bb890	-	thunk	editor_town	-	-
+0x1bb8a0	-	thunk	editor_town	-	-
+0x1bb8b0	A	ordinary	editor_town	t_editor_town::{deleting destructor}	type information: a slot of its table
+0x1bb8c0	A	thunk	editor_town	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd760
+0x1bb8d0	A	thunk	editor_town	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd740
+0x1bb8e0	A	thunk	editor_town	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{72}'	a thunk: it jumps to the function at 0xd780
+0x1bb8f0	B	ordinary	editor_town	t_editor_town::virtual_5_at_92	type information: slot 5 of the table at offset 92; the member's name is ours
+0x1bb900	A	thunk	editor_town	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd820
+0x1bb910	A	thunk	editor_town	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd7c0
+0x1bb920	A	thunk	editor_town	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd910
+0x1bb930	A	thunk	editor_town	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd880
+0x1bb940	A	thunk	editor_town	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xda20
+0x1bb950	A	thunk	editor_town	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xd990
+0x1bb960	C	thunk	editor_town	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{72}'	a thunk: it jumps to the function at 0xdaa0
+0x1bb970	A	ordinary	editor_town	t_editor_town::get_depth_offset	type information: slot 13 of the table at offset 92, which the game's t_abstract_adv_object has too
+0x1bb980	A	thunk	editor_town	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{72}'	a thunk: it jumps to the function at 0xdea0
+0x1bb990	A	thunk	editor_town	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{72}'	a thunk: it jumps to the function at 0xde00
+0x1bb9a0	A	thunk	editor_town	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{72}'	a thunk: it jumps to the function at 0xdfa0
+0x1bb9b0	A	thunk	editor_town	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{72}'	a thunk: it jumps to the function at 0xdf80
+0x1bb9c0	A	thunk	editor_town	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{72}'	a thunk: it jumps to the function at 0xe000
+0x1bb9d0	A	thunk	editor_town	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe020
+0x1bb9e0	A	thunk	editor_town	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe0b0
+0x1bb9f0	A	thunk	editor_town	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe060
+0x1bba00	A	thunk	editor_town	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe130
+0x1bba10	A	thunk	editor_town	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{72}'	a thunk: it jumps to the function at 0xe1c0
+0x1bba20	A	thunk	editor_town	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe1d0
+0x1bba30	A	thunk	editor_town	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe250
+0x1bba40	A	thunk	editor_town	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe290
+0x1bba50	A	thunk	editor_town	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{72}'	a thunk: it jumps to the function at 0xe2d0
+0x1bba60	A	thunk	editor_town	[thunk]: t_editor_random_town::{deleting destructor} `adjustor{24}'	a thunk: it jumps to the function at 0x1b9fb0
+0x1bba70	A	ordinary	editor_town	t_editor_random_town::{deleting destructor}	type information: a slot of its table
+0x1bba80	A	thunk	editor_town	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd760
+0x1bba90	A	thunk	editor_town	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd740
+0x1bbaa0	A	thunk	editor_town	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{36}'	a thunk: it jumps to the function at 0xd780
+0x1bbab0	B	ordinary	editor_town	t_editor_random_town::virtual_5_at_56	type information: slot 5 of the table at offset 56; the member's name is ours
+0x1bbac0	A	thunk	editor_town	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd820
+0x1bbad0	A	thunk	editor_town	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd7c0
+0x1bbae0	A	thunk	editor_town	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd910
+0x1bbaf0	A	thunk	editor_town	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd880
+0x1bbb00	A	thunk	editor_town	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xda20
+0x1bbb10	A	thunk	editor_town	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xd990
+0x1bbb20	C	thunk	editor_town	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{36}'	a thunk: it jumps to the function at 0xdaa0
+0x1bbb30	A	ordinary	editor_town	t_editor_random_town::get_depth_offset	type information: slot 13 of the table at offset 56, which the game's t_abstract_adv_object has too
+0x1bbb40	A	thunk	editor_town	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{36}'	a thunk: it jumps to the function at 0xdea0
+0x1bbb50	A	thunk	editor_town	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{36}'	a thunk: it jumps to the function at 0xde00
+0x1bbb60	A	thunk	editor_town	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{36}'	a thunk: it jumps to the function at 0xdfa0
+0x1bbb70	A	thunk	editor_town	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{36}'	a thunk: it jumps to the function at 0xdf80
+0x1bbb80	A	thunk	editor_town	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{36}'	a thunk: it jumps to the function at 0xe000
+0x1bbb90	A	thunk	editor_town	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe020
+0x1bbba0	A	thunk	editor_town	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe0b0
+0x1bbbb0	A	thunk	editor_town	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe060
+0x1bbbc0	A	thunk	editor_town	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe130
+0x1bbbd0	A	thunk	editor_town	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{36}'	a thunk: it jumps to the function at 0xe1c0
+0x1bbbe0	A	thunk	editor_town	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe1d0
+0x1bbbf0	A	thunk	editor_town	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe250
+0x1bbc00	A	thunk	editor_town	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe290
+0x1bbc10	A	thunk	editor_town	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{36}'	a thunk: it jumps to the function at 0xe2d0
+0x1bbc20	A	ordinary	editor_town	t_editor_town_base::{deleting destructor}	type information: a slot of its table
+0x1bbc30	A	ordinary	editor_town	t_editor_town_base::get_depth_offset	type information: slot 13 of the table at offset 44, which the game's t_abstract_adv_object has too
+0x1bbc40	-	ordinary	editor_triggerable_event	-	-
+0x1bbdc0	C	ordinary	editor_triggerable_event	t_editor_script_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x1bbf60	-	ordinary	editor_triggerable_event	-	-
+0x1bbf90	A	init	editor_triggerable_event	unit_1bb890$tinit1	the table of initializers; of template statics
 0x1bbfb0	A	init	editor_weekly_material_generator	editor_weekly_material_generator$init1	the table of initializers
 0x1bbfd0	-	init	editor_weekly_material_generator	-	-
 0x1bbfe0	-	init	editor_weekly_material_generator	-	-

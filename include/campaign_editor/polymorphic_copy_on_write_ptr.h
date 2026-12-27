@@ -61,6 +61,10 @@ public:
 	// The members that are not constant give this pointer an object of its own first.
 	t_type*       get();
 	void          reset(std::auto_ptr<t_type> value);
+	void          swap(t_polymorphic_copy_on_write_ptr& other)
+	{
+		std::swap(m_body, other.m_body);
+	}
 	t_type const& operator*() const
 	{
 		return *get();

@@ -12,6 +12,7 @@
 
 #include "editor_script_action.h"
 #include "polymorphic_copy_on_write_ptr.h"
+#include "string_import_export.h"
 
 class t_editor_script_event
 {
@@ -19,6 +20,7 @@ public:
 	class t_read_failure : public std::exception
 	{
 	};
+	typedef t_typed_import_text_error<t_editor_script_event, t_import_text_error> t_import_error;
 
 	t_editor_script_event();
 	t_editor_script_event(std::streambuf& stream, int version);
@@ -35,7 +37,7 @@ public:
 	void set_script(std::auto_ptr<t_editor_script_action> script);
 	void swap(t_editor_script_event& other)
 	{
-		std::swap(m_script, other.m_script);
+		m_script.swap(other.m_script);
 	}
 	bool write(std::streambuf& stream) const;
 

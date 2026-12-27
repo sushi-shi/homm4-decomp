@@ -46,7 +46,9 @@ public:
 	virtual void export_text(std::ostream& stream) const;
 	virtual bool has_text() const;
 	virtual void import_text(std::istream& stream);
-	virtual bool write(std::streambuf& stream) const;
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const;
 }; // SIZE(t_editor_script_sequence, 0x14)
 
 #endif

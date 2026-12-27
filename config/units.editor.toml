@@ -344,8 +344,23 @@ source = "src/campaign_editor/editor_placed_event_trigger.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_script_action_factory"
+source = "src/campaign_editor/editor_script_action_factory.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_action_io"
+source = "src/campaign_editor/editor_script_action_io.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_script_event"
 source = "src/campaign_editor/editor_script_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_expression_factory"
+source = "src/campaign_editor/editor_script_expression_factory.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

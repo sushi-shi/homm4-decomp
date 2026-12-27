@@ -186,12 +186,12 @@ editor_random_temple	0x189e60	-	ours
 editor_rock_terrain_wall	0x18a990	-	ours
 editor_scenario_cut_scene_info	0x18ae60	-	ours
 editor_school_of_magic	0x195750	-	ours
-editor_script_action_factory	0x198160	-	ours
+editor_script_action_factory	0x198700	-	ours
 editor_script_action_io	0x198880	-	ours
 editor_script_action_subtypes	0x198be0	-	class
 editor_script_crawler	0x1a7470	-	ours
 editor_script_event	0x1a7730	-	ours
-unit_1a7e70	0x1a7e70	-	-
+editor_script_expression_factory	0x1a7e70	-	ours
 editor_script_expression_subtypes	0x1a8150	-	class
 editor_shipyard	0x1b32b0	-	ours
 editor_shrine	0x1b3b20	-	ours

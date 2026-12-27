@@ -33,7 +33,13 @@ public:
 	virtual t_script_action_type get_type() const = 0;
 	virtual bool                 has_text() const;
 	virtual void                 import_text(std::istream& stream);
-	virtual bool                 write(std::streambuf& stream) const = 0;
+
+	// The keyword of an action in front of what belongs to it. Both functions stand in editor_script_action_factory.cpp.
+	static std::auto_ptr<t_editor_script_action> read(std::streambuf& stream, int version);
+	bool                                         write(std::streambuf& stream) const;
+
+protected:
+	virtual bool write_data(std::streambuf& stream) const = 0;
 }; // SIZE(t_editor_script_action, 0x4)
 
 #endif

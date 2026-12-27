@@ -234,7 +234,7 @@ The order that came out of the first 15 objects:
 
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
-| `editor_script_action_factory` (our name) | `0x598160` | 40 | 1,576 | 20 | 451 | 9 | 666 | 12 |
+| `editor_script_action_factory` (our name) | `0x598700` | 40 | 1,576 | 20 | 451 | 9 | 666 | 12 |
 | `editor_script_event` (our name) | `0x5a7730` | 18 | 1,698 | 13 | 1,158 | 4 | 508 | 13 |
 | `editor_script_expression_subtypes` | `0x5a8150` | 184 | 43,804 | 60 | 15,769 | 103 | 25,253 | 118 |
 | `editor_script_action_subtypes` | `0x598be0` | 269 | 57,454 | 130 | 29,721 | 114 | 24,101 | 134 |
@@ -276,7 +276,7 @@ The order that came out of the first 15 objects:
 | `unit_2056e0` | `0x6056e0` | 2 | 624 | 1 | 592 | 0 | 0 | 1 |
 | `unit_1b6050` | `0x5b6050` | 3 | 643 | 2 | 611 | 0 | 0 | 2 |
 | `unit_dd1c0` | `0x4dd1c0` | 4 | 665 | 3 | 633 | 0 | 0 | 2 |
-| `unit_1a7e70` | `0x5a7e70` | 7 | 684 | 4 | 608 | 0 | 0 | 6 |
+| `editor_script_expression_factory` (our name) | `0x5a7e70` | 7 | 684 | 4 | 608 | 0 | 0 | 6 |
 | `unit_218310` | `0x618310` | 4 | 766 | 2 | 704 | 0 | 0 | 3 |
 | `editor_script_action_io` (our name) | `0x598880` | 9 | 808 | 6 | 732 | 2 | 44 | 4 |
 | `unit_20d360` | `0x60d360` | 10 | 989 | 8 | 911 | 0 | 0 | 7 |

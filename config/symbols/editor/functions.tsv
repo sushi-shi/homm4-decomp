@@ -10491,42 +10491,42 @@ rva	tier	kind	unit	name	proof
 0x197ec0	B	inline	editor_school_of_magic	?$t_editor_adv_object_type_factory@Vt_editor_beastmasters_hut::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x198000	B	inline	editor_school_of_magic	?$t_editor_adv_object_type_factory@Vt_editor_beastmasters_hut::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x198140	A	init	editor_school_of_magic	editor_school_of_magic$tinit1	the table of initializers; of template statics
-0x198160	A	ordinary	editor_script_action_factory	t_editor_magic_university::{deleting destructor}	type information: a slot of its table
-0x198170	A	inline	editor_script_action_factory	t_editor_magic_university::{deleting destructor}	type information: a slot of its table
-0x1981a0	-	inline	editor_script_action_factory	-	-
-0x1981f0	B	ordinary	editor_script_action_factory	t_editor_magic_university::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x198200	A	ordinary	editor_script_action_factory	t_editor_library::{deleting destructor}	type information: a slot of its table
-0x198210	A	inline	editor_script_action_factory	t_editor_library::{deleting destructor}	type information: a slot of its table
-0x198240	-	inline	editor_script_action_factory	-	-
-0x198290	B	ordinary	editor_script_action_factory	t_editor_library::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x1982a0	A	ordinary	editor_script_action_factory	t_editor_war_college::{deleting destructor}	type information: a slot of its table
-0x1982b0	A	inline	editor_script_action_factory	t_editor_war_college::{deleting destructor}	type information: a slot of its table
-0x1982e0	-	inline	editor_script_action_factory	-	-
-0x198330	B	ordinary	editor_script_action_factory	t_editor_war_college::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x198340	A	ordinary	editor_script_action_factory	t_editor_war_institute::{deleting destructor}	type information: a slot of its table
-0x198350	A	inline	editor_script_action_factory	t_editor_war_institute::{deleting destructor}	type information: a slot of its table
-0x198380	-	inline	editor_script_action_factory	-	-
-0x1983d0	B	ordinary	editor_script_action_factory	t_editor_war_institute::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x1983e0	A	ordinary	editor_script_action_factory	t_editor_school_of_war::{deleting destructor}	type information: a slot of its table
-0x1983f0	A	inline	editor_script_action_factory	t_editor_school_of_war::{deleting destructor}	type information: a slot of its table
-0x198420	-	inline	editor_script_action_factory	-	-
-0x198470	B	ordinary	editor_script_action_factory	t_editor_school_of_war::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x198480	A	ordinary	editor_script_action_factory	t_editor_witchs_hut::{deleting destructor}	type information: a slot of its table
-0x198490	A	inline	editor_script_action_factory	t_editor_witchs_hut::{deleting destructor}	type information: a slot of its table
-0x1984c0	-	inline	editor_script_action_factory	-	-
-0x198510	B	ordinary	editor_script_action_factory	t_editor_witchs_hut::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x198520	A	ordinary	editor_script_action_factory	t_editor_beastmasters_hut::{deleting destructor}	type information: a slot of its table
-0x198530	A	inline	editor_script_action_factory	t_editor_beastmasters_hut::{deleting destructor}	type information: a slot of its table
-0x198560	-	inline	editor_script_action_factory	-	-
-0x1985b0	B	ordinary	editor_script_action_factory	t_editor_beastmasters_hut::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x1985c0	A	ordinary	editor_script_action_factory	t_editor_school_base::{deleting destructor}	type information: a slot of its table
-0x1985d0	A	inline	editor_script_action_factory	t_editor_school_base::{deleting destructor}	type information: a slot of its table
-0x198600	-	inline	editor_script_action_factory	-	-
-0x198650	B	ordinary	editor_script_action_factory	t_editor_school_base::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x198660	A	ordinary	editor_script_action_factory	t_editor_school_of_magic::{deleting destructor}	type information: a slot of its table
-0x198670	A	inline	editor_script_action_factory	t_editor_school_of_magic::{deleting destructor}	type information: a slot of its table
-0x1986a0	-	inline	editor_script_action_factory	-	-
-0x1986f0	B	ordinary	editor_script_action_factory	t_editor_school_of_magic::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x198160	A	ordinary	editor_school_of_magic	t_editor_magic_university::{deleting destructor}	type information: a slot of its table
+0x198170	A	inline	editor_school_of_magic	t_editor_magic_university::{deleting destructor}	type information: a slot of its table
+0x1981a0	-	inline	editor_school_of_magic	-	-
+0x1981f0	B	ordinary	editor_school_of_magic	t_editor_magic_university::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x198200	A	ordinary	editor_school_of_magic	t_editor_library::{deleting destructor}	type information: a slot of its table
+0x198210	A	inline	editor_school_of_magic	t_editor_library::{deleting destructor}	type information: a slot of its table
+0x198240	-	inline	editor_school_of_magic	-	-
+0x198290	B	ordinary	editor_school_of_magic	t_editor_library::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x1982a0	A	ordinary	editor_school_of_magic	t_editor_war_college::{deleting destructor}	type information: a slot of its table
+0x1982b0	A	inline	editor_school_of_magic	t_editor_war_college::{deleting destructor}	type information: a slot of its table
+0x1982e0	-	inline	editor_school_of_magic	-	-
+0x198330	B	ordinary	editor_school_of_magic	t_editor_war_college::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x198340	A	ordinary	editor_school_of_magic	t_editor_war_institute::{deleting destructor}	type information: a slot of its table
+0x198350	A	inline	editor_school_of_magic	t_editor_war_institute::{deleting destructor}	type information: a slot of its table
+0x198380	-	inline	editor_school_of_magic	-	-
+0x1983d0	B	ordinary	editor_school_of_magic	t_editor_war_institute::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x1983e0	A	ordinary	editor_school_of_magic	t_editor_school_of_war::{deleting destructor}	type information: a slot of its table
+0x1983f0	A	inline	editor_school_of_magic	t_editor_school_of_war::{deleting destructor}	type information: a slot of its table
+0x198420	-	inline	editor_school_of_magic	-	-
+0x198470	B	ordinary	editor_school_of_magic	t_editor_school_of_war::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x198480	A	ordinary	editor_school_of_magic	t_editor_witchs_hut::{deleting destructor}	type information: a slot of its table
+0x198490	A	inline	editor_school_of_magic	t_editor_witchs_hut::{deleting destructor}	type information: a slot of its table
+0x1984c0	-	inline	editor_school_of_magic	-	-
+0x198510	B	ordinary	editor_school_of_magic	t_editor_witchs_hut::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x198520	A	ordinary	editor_school_of_magic	t_editor_beastmasters_hut::{deleting destructor}	type information: a slot of its table
+0x198530	A	inline	editor_school_of_magic	t_editor_beastmasters_hut::{deleting destructor}	type information: a slot of its table
+0x198560	-	inline	editor_school_of_magic	-	-
+0x1985b0	B	ordinary	editor_school_of_magic	t_editor_beastmasters_hut::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x1985c0	A	ordinary	editor_school_of_magic	t_editor_school_base::{deleting destructor}	type information: a slot of its table
+0x1985d0	A	inline	editor_school_of_magic	t_editor_school_base::{deleting destructor}	type information: a slot of its table
+0x198600	-	inline	editor_school_of_magic	-	-
+0x198650	B	ordinary	editor_school_of_magic	t_editor_school_base::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x198660	A	ordinary	editor_school_of_magic	t_editor_school_of_magic::{deleting destructor}	type information: a slot of its table
+0x198670	A	inline	editor_school_of_magic	t_editor_school_of_magic::{deleting destructor}	type information: a slot of its table
+0x1986a0	-	inline	editor_school_of_magic	-	-
+0x1986f0	B	ordinary	editor_school_of_magic	t_editor_school_of_magic::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
 0x198700	-	ordinary	editor_script_action_factory	-	-
 0x1987c0	-	ordinary	editor_script_action_factory	-	-
 0x198840	-	init	editor_script_action_factory	-	-
@@ -10838,13 +10838,13 @@ rva	tier	kind	unit	name	proof
 0x1a7dc0	-	inline	editor_script_event	-	-
 0x1a7e30	A	init	editor_script_event	editor_script_event$tinit1	the table of initializers; of template statics
 0x1a7e50	-	ordinary	editor_script_event	-	-
-0x1a7e70	-	ordinary	unit_1a7e70	-	-
-0x1a7f30	-	ordinary	unit_1a7e70	-	-
-0x1a7fb0	-	init	unit_1a7e70	-	-
-0x1a7fd0	-	ordinary	unit_1a7e70	-	-
-0x1a8090	-	ordinary	unit_1a7e70	-	-
-0x1a8110	-	init	unit_1a7e70	-	-
-0x1a8130	A	init	unit_1a7e70	unit_1a7e70$tinit1	the table of initializers; of template statics
+0x1a7e70	-	ordinary	editor_script_expression_factory	-	-
+0x1a7f30	-	ordinary	editor_script_expression_factory	-	-
+0x1a7fb0	-	init	editor_script_expression_factory	-	-
+0x1a7fd0	-	ordinary	editor_script_expression_factory	-	-
+0x1a8090	-	ordinary	editor_script_expression_factory	-	-
+0x1a8110	-	init	editor_script_expression_factory	-	-
+0x1a8130	A	init	editor_script_expression_factory	unit_1a7e70$tinit1	the table of initializers; of template statics
 0x1a8150	A	init	editor_script_expression_subtypes	editor_script_expression_subtypes$init1	the table of initializers
 0x1a8170	-	init	editor_script_expression_subtypes	-	-
 0x1a8180	-	init	editor_script_expression_subtypes	-	-

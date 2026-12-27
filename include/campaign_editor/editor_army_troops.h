@@ -1,6 +1,7 @@
 // The seven stacks of an army or a garrison on the editor's map. A slot may be empty.
 //
-// Evidence: the type information has the name of the file; those of the class and its members are ours.
+// Evidence: the type information has the name of the file; those of the class
+// and its members are ours.
 #ifndef EDITOR_ARMY_TROOPS_H
 #define EDITOR_ARMY_TROOPS_H
 

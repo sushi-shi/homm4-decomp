@@ -1,8 +1,9 @@
 // A hero in an army on the editor's map. What the maker of the map did not choose, the game
 // chooses when the map starts.
 //
-// Evidence: the type information has the class; its functions do not have their names in the
-// editor, so those are ours. The numbers of the skills, the ranks and the faces are those of the game.
+// Evidence: the type information has the class; its functions do not have their names
+// in the editor, so those are ours. The numbers of the skills, the ranks and the
+// faces are those of the game.
 #ifndef EDITOR_HERO_H
 #define EDITOR_HERO_H
 
@@ -129,7 +130,8 @@ public:
 private:
 	typedef t_static_vector<t_owned_ptr<t_editor_artifact>, k_artifact_slot_hero_count> t_artifacts;
 
-	// These throw t_streambuf_read_failure, or an error of their own if a number is out of its range.
+	// These throw t_streambuf_read_failure, or an error of their own if a number
+	// is out of its range.
 	void read_artifacts(std::streambuf& stream, int version);
 	void read_biography(std::streambuf& stream);
 	void read_bonuses(std::streambuf& stream, int version);
@@ -161,7 +163,8 @@ bool is_valid_hero_biography(std::string const& biography);
 
 std::vector<t_skill> get_skills(t_skill_masteries const& masteries);
 
-// The class of a hero who starts in that class and has these skills, or none of the choice of the map's maker.
+// The class of a hero who starts in that class and has these skills, or none of the
+// choice of the map's maker.
 t_hero_class get_hero_class(t_hero_class hero_class, t_skill_masteries const* masteries);
 
 #endif

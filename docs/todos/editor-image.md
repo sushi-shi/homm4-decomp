@@ -65,7 +65,5 @@ Not begun. The plan, in the order in which each step can be checked:
   (`?%C:\Work\campaign_editor\terrain.cpp189819903`) is not the editor's, and the variables of such a namespace stand in another
   order in `.bss` than in the editor. The comparison does not see it; the link will. The numbers stand in the editor's type
   information, as the game's do.
-- Whether the editor's own units read `stdafx.h` precompiled is chosen, not proven. The order of the uninitialized variables of
-  a larger own unit decides it ([What .bss says](../matching/README.md#what-bss-says)).
 - The census of the editor's funclets is in the build (`build/editor/gen/funclets.tsv`: 15,958 funclets, 4,999 stubs); no table
   of it is tracked, as for the game.

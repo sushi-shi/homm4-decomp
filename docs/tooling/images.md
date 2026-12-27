@@ -85,8 +85,7 @@ A function of a shared source that only the editor has, or that it compiled from
    `#include "stdafx.h"`: MFC's headers, `<string>` and `va.h`. Headers of the game are included by their bare names,
    `#include "handler.h"`: the compiler sees all four folders as one.
 3. A row in `config/units.editor.toml`, in the alphabet: `unit`, `source` and `flags = "editor_own_o2_ob2_mt_gx_gr"`. These are
-   the flags of the shared units, `/Gr` among them, and `stdafx.h` precompiled (`stdafx` is the unit that makes it). MFC's headers
-   are found by `toolchain_includes` of that file.
+   the flags of the shared units, `/Gr` among them and without a precompiled header. MFC's headers are found by `toolchain_includes` of that file.
 4. Above each function stands `VA(0x005cb000, 0x27)`: address and size in the editor, as
    `config/retail/editor/functions.tsv` has them. A function that a macro of MFC writes cannot carry a line, `GetMessageMap` of
    `BEGIN_MESSAGE_MAP`: it gets a row in `config/retail/editor/names.tsv` (`rva kind unit name`, the name as the compiler
@@ -102,8 +101,8 @@ A function of a shared source that only the editor has, or that it compiled from
    - `names.tsv` also names the functions that the compiler numbers, `_$E206` for the destructor of a static local, with the
      unit in its third column. The number moves when a header changes; the build says so then.
 
-What is chosen and not proven says so in the files: the name `stdafx.h`, what it includes, and that own units read it precompiled.
-The trial unit comes out the same with and without the precompiled header.
+What is chosen and not proven says so in the files: the name `stdafx.h` and what it includes.
+That no source of the editor reads it precompiled is proven: `config/units.editor.toml` says by what.
 
 [What is open](../todos/editor-image.md): the functions of the shared units that differ, the borders, and the plan of the link.
 

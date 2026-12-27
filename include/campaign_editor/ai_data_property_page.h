@@ -1,7 +1,8 @@
 // The page of the properties of an army, a hero or a town that says how important the object is to
 // the computer's players.
 //
-// Evidence: the class is in the type information. The names of the members and of the file are ours.
+// Evidence: the class is in the type information. The names of the members and
+// of the file are ours.
 #ifndef AI_DATA_PROPERTY_PAGE_H
 #define AI_DATA_PROPERTY_PAGE_H
 

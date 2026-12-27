@@ -4,8 +4,8 @@
 // Evidence: the type information has the template, its four instances, the four structures of
 // traits and t_editor_ownable_continuous_event_base, through the errors of their texts and the
 // windows of their lists. The base with the players has no type information: its name is ours, and
-// so are those of the members. The copy constructor of the base is a function that the editor has at
-// 0x005026a0, so it was written out.
+// so are those of the members. The copy constructor of the base is a function that the editor has
+// at 0x005026a0, so it was written out.
 #ifndef EDITOR_OWNABLE_EVENT_H
 #define EDITOR_OWNABLE_EVENT_H
 

@@ -137,7 +137,8 @@ void t_editor_random_conservatory::import_text(std::istream& stream)
 	}
 }
 
-// The link came with version 1 and the spells with version 2. Nobody looks whether the spells could be read.
+// The link came with version 1 and the spells with version 2. Nobody looks whether
+// the spells could be read.
 VA(0x005730e0, 0x11d)
 bool t_editor_random_conservatory::read(std::streambuf& stream)
 {

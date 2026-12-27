@@ -11,23 +11,29 @@ namespaces).
 
 ## Where it stands
 
-On 27 December 2026 5,193 of 14,161 functions were exact, 39.79% of the code: 2,840 in the units shared with the game, 2,353 in the
+On 27 December 2026 6,572 of 14,161 functions were exact, 44.64% of the code: 2,842 in the units shared with the game, 3,730 in the
 editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`, one short function for each.
 
 | the editor's own | objects | begun | functions | exact |
 |:--|--:|--:|--:|--:|
-| small own objects without templates | 77 | 40 | 1,389 | 620 |
+| small own objects without templates | 77 | 61 | 1,382 | 947 |
 | common bases and controls | 2 | 1 | 39 | 23 |
 | dialogs | 15 | 2 | 1,463 | 45 |
-| the editor's map objects | 24 | 9 | 2,569 | 326 |
+| the editor's map objects | 24 | 16 | 2,571 | 1,358 |
 | map window, its tools and palettes | 13 | 0 | 1,101 | 0 |
 | program, document and frames | 4 | 1 | 1,745 | 1,253 |
 | script editor | 6 | 2 | 2,124 | 22 |
-| without a name | 57 | 10 | 700 | 62 |
-| **all** | **198** | **65** | **11,130** | **2,351** |
+| without a name | 57 | 13 | 705 | 80 |
+| **all** | **198** | **96** | **11,130** | **3,728** |
 
 [13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
 object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.
+
+**Open before this goes into the game's branch:** `choose_next_month_creature` of `adventure_map` (0x4d8ef0) is at 99.97 with what the
+editor's sources need in `include/game/static_vector.h` (`at()`, `==`, `!=`) and `include/game/copy_on_write_ptr.h` (`reset()`, `swap()`).
+It depends on how many names stand in front of it, like `dig` of `adventure_frame` and `set` of `new_map_dialog`. Measured on 27 December:
+11 spellings of the first header and 14 places in the second; each leaves at least one of the three. Every function that the editor
+still shows in a header of the game moves the number again, so count once when they are all there.
 
 ## How to go on
 

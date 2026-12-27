@@ -5,6 +5,8 @@
 #include <algorithm>
 #include <map>
 #include <memory>
+#include <stdlib.h>
+#include <typeinfo>
 #include <utility>
 
 #include "enum_operators.h"
@@ -25,6 +27,7 @@
 #include "external_string.h"
 #include "handler.h"
 #include "hero_portrait.h"
+#include "installed_expansion.h"
 #include "isometric_map.h"
 #include "owned_ptr.h"
 #include "polymorphic_copy_on_write_ptr.h"
@@ -33,6 +36,8 @@
 #include "static_vector.h"
 #include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
+#include "string_import_export.h"
+#include "text_tag.h"
 #include "tile_size.h"
 #include "town_type_set.h"
 
@@ -44,6 +49,8 @@ static t_external_string const k_default_victory_condition("default_victory_cond
 namespace
 {
 	int const k_no_object = -1;
+	int const k_first_version = 20;
+	int const k_version = 29;
 
 	// The tiles in blocks of 4 by 4, so that a copy of a map shares all but what has changed.
 	class t_tile_map
@@ -81,13 +88,17 @@ namespace
 	VA(0x00545190, 0xaa)
 	t_editor_adventure_tile& t_tile_map::get(t_level_map_point_2d const& point)
 	{
-		return (*m_blocks->get(get_block_point(point)))[point.column % k_block_size][point.row % k_block_size];
+		t_block& block = *m_blocks->get(t_level_map_point_2d(point / k_block_size, point.level));
+
+		return block[point.column % k_block_size][point.row % k_block_size];
 	}
 
 	VA(0x00545240, 0x77)
 	t_editor_adventure_tile const& t_tile_map::get(t_level_map_point_2d const& point) const
 	{
-		return (*m_blocks->get(get_block_point(point)))[point.column % k_block_size][point.row % k_block_size];
+		t_block const& block = *m_blocks->get(t_level_map_point_2d(point / k_block_size, point.level));
+
+		return block[point.column % k_block_size][point.row % k_block_size];
 	}
 
 	// The corners of the tiles in blocks of 12 by 12. There is one more of them than of the
@@ -127,10 +138,18 @@ namespace
 			std::vector<t_block_ptr> values;
 		};
 
+		static t_level_map_point_2d get_block_point(t_level_map_point_2d const& point)
+		{
+			return t_level_map_point_2d(point.row / k_block_size, point.column / k_block_size, point.level);
+		}
+
 		int get_block_index(t_level_map_point_2d const& block_point) const
 		{
-			return block_point.row + block_point.column * m_blocks->count_per_row + block_point.level * m_blocks->count_per_level;
+			t_blocks const& blocks = *m_blocks;
+
+			return block_point.row + block_point.column * blocks.count_per_row + block_point.level * blocks.count_per_level;
 		}
+
 
 		t_copy_on_write_ptr<t_blocks> m_blocks;
 	};
@@ -144,16 +163,32 @@ namespace
 
 	t_abstract_adventure_tile_vertex& t_vertex_map::get(t_level_map_point_2d const& point)
 	{
-		return (*m_blocks->values[get_block_index(t_level_map_point_2d(
-			point.row / k_block_size, point.column / k_block_size, point.level))])[point.column % k_block_size][point.row % k_block_size];
+		t_blocks& blocks = *m_blocks;
+		t_block&  block = *blocks.values[get_block_index(get_block_point(point))];
+
+		return block[point.column % k_block_size][point.row % k_block_size];
 	}
 
 	VA(0x00545460, 0x79)
 	t_abstract_adventure_tile_vertex const& t_vertex_map::get(t_level_map_point_2d const& point) const
 	{
-		return (*m_blocks->values[get_block_index(t_level_map_point_2d(
-			point.row / k_block_size, point.column / k_block_size, point.level))])[point.column % k_block_size][point.row % k_block_size];
+		t_blocks const& blocks = *m_blocks;
+		t_block const&  block = *blocks.values[get_block_index(get_block_point(point))];
+
+		return block[point.column % k_block_size][point.row % k_block_size];
 	}
+
+	// The objects copy themselves as what the game knows of them.
+	class t_adv_object_cloner
+	{
+	public:
+		std::auto_ptr<t_editor_adv_object> operator()(t_editor_adv_object const* object) const
+		{
+			return std::auto_ptr<t_editor_adv_object>(dynamic_cast<t_editor_adv_object*>(object->clone().release()));
+		}
+	};
+
+	typedef t_polymorphic_copy_on_write_ptr<t_editor_adv_object, t_adv_object_cloner> t_adv_object_ptr;
 
 	struct t_object_info
 	{
@@ -162,18 +197,21 @@ namespace
 		{
 		}
 
-		int                                                  next_id;
-		int                                                  previous_id;
-		bool                                                 is_floating;
-		t_level_map_point_2d                                 pos;
-		t_polymorphic_copy_on_write_ptr<t_editor_adv_object> object;
+		int                  next_id;
+		int                  previous_id;
+		bool                 is_floating;
+		t_level_map_point_2d pos;
+		t_adv_object_ptr     object;
 	}; // SIZE(t_object_info, 0x1c)
 
 	// The objects in blocks of 16, these in blocks of 16, and so on.
 	class t_object_info_array
 	{
 	public:
-		t_object_info_array();
+		t_object_info_array()
+			: m_count(0)
+		{
+		}
 
 		t_object_info&       append_new();
 		t_object_info&       get(int index);
@@ -323,7 +361,19 @@ namespace
 		{
 			return m_tiles.get(point);
 		}
-		void set(t_level_map_point_2d const& point, bool value);
+		void set(t_level_map_point_2d const& point, bool value)
+		{
+			bool& flag = m_tiles.get(point);
+
+			if (flag != value)
+			{
+				if (flag)
+					m_tile_count--;
+				else
+					m_tile_count++;
+				flag = value;
+			}
+		}
 		void set_num_levels(int num_levels);
 
 	private:
@@ -672,114 +722,130 @@ namespace
 	}
 }
 
-class t_editor_adventure_map::t_impl
+namespace
 {
-public:
-	struct t_names
+	class t_editor_adventure_map_impl
 	{
-		t_copy_on_write_ptr<t_editor_name_set> m_hero_names;
-		t_copy_on_write_ptr<t_editor_name_set> m_town_names;
-		t_copy_on_write_ptr<t_editor_name_set> m_deletion_marker_names;
-		t_copy_on_write_ptr<t_editor_name_set> m_triggerable_event_names;
-		t_copy_on_write_ptr<t_editor_name_set> m_placed_event_names;
-		t_copy_on_write_ptr<t_editor_name_set> m_numeric_variable_names;
-		t_copy_on_write_ptr<t_editor_name_set> m_boolean_variable_names;
-	}; // SIZE(t_names, 0x1c)
+	public:
+		typedef t_editor_adventure_map::t_continuous_event_list  t_continuous_event_list;
+		typedef t_editor_adventure_map::t_placed_event_list      t_placed_event_list;
+		typedef t_editor_adventure_map::t_timed_event_list       t_timed_event_list;
+		typedef t_editor_adventure_map::t_triggerable_event_list t_triggerable_event_list;
+		typedef t_editor_adventure_map::t_spell_set              t_spell_set;
 
-	typedef std::map<t_player_color, t_internal_player_info> t_player_map;
+		struct t_names
+		{
+			t_copy_on_write_ptr<t_editor_name_set> m_hero_names;
+			t_copy_on_write_ptr<t_editor_name_set> m_town_names;
+			t_copy_on_write_ptr<t_editor_name_set> m_deletion_marker_names;
+			t_copy_on_write_ptr<t_editor_name_set> m_triggerable_event_names;
+			t_copy_on_write_ptr<t_editor_name_set> m_placed_event_names;
+			t_copy_on_write_ptr<t_editor_name_set> m_numeric_variable_names;
+			t_copy_on_write_ptr<t_editor_name_set> m_boolean_variable_names;
+		}; // SIZE(t_names, 0x1c)
 
-	struct t_properties
-	{
-		t_copy_on_write_ptr<t_player_map>                 m_players;
-		t_copy_on_write_ptr<t_editor_obelisk_data>        m_obelisk_data[k_obelisk_color_count];
-		t_copy_on_write_ptr<t_timed_event_list>           m_timed_events;
-		t_copy_on_write_ptr<t_triggerable_event_list>     m_triggerable_events;
-		t_copy_on_write_ptr<t_continuous_event_list>      m_continuous_events;
-		t_copy_on_write_ptr<t_placed_event_list>          m_placed_events;
-		t_copy_on_write_ptr<t_editor_team_list>           m_teams;
-		t_copy_on_write_ptr<t_artifact_set>               m_allowed_artifacts;
-		t_copy_on_write_ptr<t_bool_array>                 m_allowed_heroes;
-		t_copy_on_write_ptr<t_skill_set>                  m_allowed_skills;
-		t_copy_on_write_ptr<t_spell_set>                  m_allowed_spells;
-		t_copy_on_write_ptr<std::string>                  m_loss_condition;
-		t_copy_on_write_ptr<std::string>                  m_victory_condition;
-		t_shared_ptr<t_editor_scenario_cut_scene_info>    m_prologue;
-		t_shared_ptr<t_editor_scenario_cut_scene_info>    m_epilogue;
-		t_copy_on_write_ptr<t_artifact_set>               m_carryover_in_artifacts;
-		t_copy_on_write_ptr<t_artifact_set>               m_carryover_out_artifacts;
-		t_copy_on_write_ptr<t_artifact_ai_importance_map> m_artifact_importance;
-		t_copy_on_write_ptr<t_spell_ai_importance_map>    m_parchment_importance;
-		t_copy_on_write_ptr<t_spell_ai_importance_map>    m_scroll_importance;
-		t_copy_on_write_ptr<std::string>                  m_carryover_description;
-		bool                                              m_is_map_name_set : 1;
-		bool                                              m_has_custom_artifacts : 1;
-		bool                                              m_has_custom_heroes : 1;
-		bool                                              m_has_custom_skills : 1;
-		bool                                              m_has_custom_spells : 1;
-		bool                                              m_has_custom_loss_condition : 1;
-		bool                                              m_has_custom_victory_condition : 1;
-		bool                                              m_standard_victory_enabled : 1;
-		bool                                              m_is_multiplayer : 1;
-	}; // SIZE(t_properties, 0x94)
+		typedef std::map<t_player_color, t_internal_player_info> t_player_map;
 
-	void add_player(t_player_color color);
-	void initialize(int size, int num_levels);
-	void move_object_to_end(int id); // of the list
-	void on_adding_object(int id);
-	void on_removing_object(int id);
-	void read_ai_importance_maps(std::streambuf& stream, int version); // these throw t_load_failure
-	void read_allowed_heroes(std::streambuf& stream, int version);
-	void read_allowed_spells(std::streambuf& stream, int version);
-	void read_conditions(std::streambuf& stream, int version);
-	void read_continuous_events(std::streambuf& stream);
-	void read_cut_scenes(std::streambuf& stream, int version);
-	void read_player_data(std::streambuf& stream, int version);
-	void read_players(std::streambuf& stream, int version);
-	void read_script_events(std::streambuf& stream, int version); // the triggerable and the continuous ones
-	void read_teams(std::streambuf& stream, int version);
-	void read_timed_events(std::streambuf& stream, int version);
-	void read_triggerable_events(std::streambuf& stream);
-	void remove_player(t_player_color color);
-	bool teams_are_valid() const;
-	void write_allowed_spells(std::streambuf& stream) const; // these throw t_streambuf_write_failure
-	void write_conditions(std::streambuf& stream) const;
-	void write_cut_scenes(std::streambuf& stream) const;
-	void write_player_data(std::streambuf& stream) const;
-	void write_players(std::streambuf& stream) const;
-	bool has_player(t_player_color color) const
-	{
-		t_player_map const& players = *m_properties->m_players;
+		struct t_properties
+		{
+			t_copy_on_write_ptr<t_player_map>                 m_players;
+			t_copy_on_write_ptr<t_editor_obelisk_data>        m_obelisk_data[k_obelisk_color_count];
+			t_copy_on_write_ptr<t_timed_event_list>           m_timed_events;
+			t_copy_on_write_ptr<t_triggerable_event_list>     m_triggerable_events;
+			t_copy_on_write_ptr<t_continuous_event_list>      m_continuous_events;
+			t_copy_on_write_ptr<t_placed_event_list>          m_placed_events;
+			t_copy_on_write_ptr<t_editor_team_list>           m_teams;
+			t_copy_on_write_ptr<t_artifact_set>               m_allowed_artifacts;
+			t_copy_on_write_ptr<t_bool_array>                 m_allowed_heroes;
+			t_copy_on_write_ptr<t_skill_set>                  m_allowed_skills;
+			t_copy_on_write_ptr<t_spell_set>                  m_allowed_spells;
+			t_copy_on_write_ptr<std::string>                  m_loss_condition;
+			t_copy_on_write_ptr<std::string>                  m_victory_condition;
+			t_shared_ptr<t_editor_scenario_cut_scene_info>    m_prologue;
+			t_shared_ptr<t_editor_scenario_cut_scene_info>    m_epilogue;
+			t_copy_on_write_ptr<t_artifact_set>               m_carryover_in_artifacts;
+			t_copy_on_write_ptr<t_artifact_set>               m_carryover_out_artifacts;
+			t_copy_on_write_ptr<t_artifact_ai_importance_map> m_artifact_importance;
+			t_copy_on_write_ptr<t_spell_ai_importance_map>    m_parchment_importance;
+			t_copy_on_write_ptr<t_spell_ai_importance_map>    m_scroll_importance;
+			t_copy_on_write_ptr<std::string>                  m_carryover_description;
+			bool                                              m_is_map_name_set : 1;
+			bool                                              m_has_custom_artifacts : 1;
+			bool                                              m_has_custom_heroes : 1;
+			bool                                              m_has_custom_skills : 1;
+			bool                                              m_has_custom_spells : 1;
+			bool                                              m_has_custom_loss_condition : 1;
+			bool                                              m_has_custom_victory_condition : 1;
+			bool                                              m_standard_victory_enabled : 1;
+			bool                                              m_is_multiplayer : 1;
+		}; // SIZE(t_properties, 0x94)
 
-		return players.find(color) != players.end();
-	}
-	t_editor_adv_object const& get_object(int id) const
-	{
-		return *m_object_infos[id].object;
-	}
-	t_internal_player_info& get_player_info(t_player_color color)
-	{
-		return m_properties->m_players->find(color)->second;
-	}
+		void add_player(t_player_color color);
+		void initialize(int size, int num_levels);
+		void move_object_to_end(int id); // of the list
+		void on_adding_object(int id);
+		void on_removing_object(int id);
+		void read_ai_importance_maps(std::streambuf& stream, int version); // these throw t_load_failure
+		void read_allowed_heroes(std::streambuf& stream, int version);
+		void read_allowed_spells(std::streambuf& stream, int version);
+		void read_conditions(std::streambuf& stream, int version);
+		void read_continuous_events(std::streambuf& stream);
+		void read_cut_scenes(std::streambuf& stream, int version);
+		void read_player_data(std::streambuf& stream, int version);
+		void read_players(std::streambuf& stream, int version);
+		void read_script_events(std::streambuf& stream, int version); // the triggerable and the continuous ones
+		void read_teams(std::streambuf& stream, int version);
+		void read_timed_events(std::streambuf& stream, int version);
+		void read_triggerable_events(std::streambuf& stream);
+		void remove_player(t_player_color color);
+		bool teams_are_valid() const;
+		void write_allowed_spells(std::streambuf& stream) const; // these throw t_streambuf_write_failure
+		void write_conditions(std::streambuf& stream) const;
+		void write_cut_scenes(std::streambuf& stream) const;
+		void write_player_data(std::streambuf& stream) const;
+		void write_players(std::streambuf& stream) const;
+		bool has_player(t_player_color color) const
+		{
+			t_player_map const& players = *m_properties->m_players;
 
-	t_tile_map                                m_tiles;
-	t_vertex_map                              m_vertices;
-	t_object_info_array                       m_object_infos;
-	int                                       m_first_object_id;
-	int                                       m_last_object_id;
-	int                                       m_free_object_id; // the first of a list of the unused ones
-	t_copy_on_write_ptr<t_names>              m_names;
-	t_copy_on_write_ptr<t_properties>         m_properties;
-	t_copy_on_write_ptr<t_obstacle_area>      m_obstacle_area;          // marked and not filled yet
-	t_copy_on_write_ptr<t_obstacle_area>      m_previous_obstacle_area; // the last one that was filled
-	t_copy_on_write_ptr<std::vector<int> >    m_recorded_obstacles;     // that it was filled with
-}; // SIZE(t_editor_adventure_map::t_impl, 0x30)
+			return players.find(color) != players.end();
+		}
+		t_editor_adv_object const& get_object(int id) const
+		{
+			return *m_object_infos[id].object;
+		}
+		t_internal_player_info& get_player_info(t_player_color color)
+		{
+			return m_properties->m_players->find(color)->second;
+		}
+
+		t_tile_map                                m_tiles;
+		t_vertex_map                              m_vertices;
+		t_object_info_array                       m_object_infos;
+		int                                       m_first_object_id;
+		int                                       m_last_object_id;
+		int                                       m_free_object_id; // the first of a list of the unused ones
+		t_copy_on_write_ptr<t_names>              m_names;
+		t_copy_on_write_ptr<t_properties>         m_properties;
+		t_copy_on_write_ptr<t_obstacle_area>      m_obstacle_area;          // marked and not filled yet
+		t_copy_on_write_ptr<t_obstacle_area>      m_previous_obstacle_area; // the last one that was filled
+		t_copy_on_write_ptr<std::vector<int> >    m_recorded_obstacles;     // that it was filled with
+	}; // SIZE(t_editor_adventure_map_impl, 0x30)
+}
+
+// Evidence: there are two copy constructors for the same members, 0x0055bc70 and 0x0055c070, and
+// the destructor of the map copies one level less than without this class. The header can only
+// name a class of its own; what it consists of comes from the unnamed namespace.
+class t_editor_adventure_map::t_impl : public t_editor_adventure_map_impl
+{
+};
 
 namespace
 {
 	class t_hero_name_inserter
 	{
 	public:
-		t_hero_name_inserter(t_editor_adventure_map::t_impl& impl)
+		t_hero_name_inserter(t_editor_adventure_map_impl& impl)
 			: m_impl(impl)
 		{
 		}
@@ -790,13 +856,13 @@ namespace
 		}
 
 	private:
-		t_editor_adventure_map::t_impl& m_impl;
+		t_editor_adventure_map_impl& m_impl;
 	};
 
 	class t_hero_name_eraser
 	{
 	public:
-		t_hero_name_eraser(t_editor_adventure_map::t_impl& impl)
+		t_hero_name_eraser(t_editor_adventure_map_impl& impl)
 			: m_impl(impl)
 		{
 		}
@@ -807,13 +873,13 @@ namespace
 		}
 
 	private:
-		t_editor_adventure_map::t_impl& m_impl;
+		t_editor_adventure_map_impl& m_impl;
 	};
 
 	class t_script_variable_name_inserter
 	{
 	public:
-		t_script_variable_name_inserter(t_editor_adventure_map::t_impl& impl)
+		t_script_variable_name_inserter(t_editor_adventure_map_impl& impl)
 			: m_impl(impl)
 		{
 		}
@@ -828,13 +894,13 @@ namespace
 		}
 
 	private:
-		t_editor_adventure_map::t_impl& m_impl;
+		t_editor_adventure_map_impl& m_impl;
 	};
 
 	class t_script_variable_name_eraser
 	{
 	public:
-		t_script_variable_name_eraser(t_editor_adventure_map::t_impl& impl)
+		t_script_variable_name_eraser(t_editor_adventure_map_impl& impl)
 			: m_impl(impl)
 		{
 		}
@@ -849,13 +915,13 @@ namespace
 		}
 
 	private:
-		t_editor_adventure_map::t_impl& m_impl;
+		t_editor_adventure_map_impl& m_impl;
 	};
 
 	class t_triggerable_event_name_inserter
 	{
 	public:
-		t_triggerable_event_name_inserter(t_editor_adventure_map::t_impl& impl)
+		t_triggerable_event_name_inserter(t_editor_adventure_map_impl& impl)
 			: m_impl(impl)
 		{
 		}
@@ -866,13 +932,13 @@ namespace
 		}
 
 	private:
-		t_editor_adventure_map::t_impl& m_impl;
+		t_editor_adventure_map_impl& m_impl;
 	};
 
 	class t_triggerable_event_name_eraser
 	{
 	public:
-		t_triggerable_event_name_eraser(t_editor_adventure_map::t_impl& impl)
+		t_triggerable_event_name_eraser(t_editor_adventure_map_impl& impl)
 			: m_impl(impl)
 		{
 		}
@@ -883,7 +949,7 @@ namespace
 		}
 
 	private:
-		t_editor_adventure_map::t_impl& m_impl;
+		t_editor_adventure_map_impl& m_impl;
 	};
 
 	template <class t_client>
@@ -985,7 +1051,7 @@ namespace
 	}
 
 	template <class t_event>
-	void read_events(t_editor_adventure_map::t_impl& impl, std::streambuf& stream, std::vector<t_event>& events)
+	void read_events(t_editor_adventure_map_impl& impl, std::streambuf& stream, std::vector<t_event>& events)
 	{
 		int count = get<unsigned short>(stream);
 
@@ -1016,7 +1082,7 @@ namespace
 }
 
 VA(0x00546530, 0x19f)
-void t_editor_adventure_map::t_impl::add_player(t_player_color color)
+void t_editor_adventure_map_impl::add_player(t_player_color color)
 {
 	t_properties& properties = *m_properties;
 
@@ -1025,7 +1091,7 @@ void t_editor_adventure_map::t_impl::add_player(t_player_color color)
 }
 
 VA(0x005466e0, 0x39b)
-void t_editor_adventure_map::t_impl::initialize(int size, int num_levels)
+void t_editor_adventure_map_impl::initialize(int size, int num_levels)
 {
 	m_tiles = t_tile_map(size, num_levels);
 	m_vertices = t_vertex_map(size, num_levels);
@@ -1056,7 +1122,7 @@ void t_editor_adventure_map::t_impl::initialize(int size, int num_levels)
 }
 
 VA(0x00546c70, 0x223)
-void t_editor_adventure_map::t_impl::move_object_to_end(int id)
+void t_editor_adventure_map_impl::move_object_to_end(int id)
 {
 	if (m_last_object_id == id)
 		return;
@@ -1078,7 +1144,7 @@ void t_editor_adventure_map::t_impl::move_object_to_end(int id)
 }
 
 VA(0x00546ea0, 0x30e)
-void t_editor_adventure_map::t_impl::on_adding_object(int id)
+void t_editor_adventure_map_impl::on_adding_object(int id)
 {
 	t_editor_adv_object const& object = get_object(id);
 
@@ -1112,7 +1178,7 @@ void t_editor_adventure_map::t_impl::on_adding_object(int id)
 }
 
 VA(0x005471f0, 0x322)
-void t_editor_adventure_map::t_impl::on_removing_object(int id)
+void t_editor_adventure_map_impl::on_removing_object(int id)
 {
 	t_editor_adv_object const& object = get_object(id);
 
@@ -1164,7 +1230,7 @@ namespace
 }
 
 VA(0x00547550, 0x26a)
-void t_editor_adventure_map::t_impl::read_allowed_heroes(std::streambuf& stream, int version)
+void t_editor_adventure_map_impl::read_allowed_heroes(std::streambuf& stream, int version)
 {
 	t_properties& properties = *m_properties;
 
@@ -1177,7 +1243,7 @@ void t_editor_adventure_map::t_impl::read_allowed_heroes(std::streambuf& stream,
 	if (properties.m_has_custom_heroes)
 	{
 		if (!properties.m_allowed_heroes->read(stream))
-			throw t_load_failure();
+			throw t_editor_adventure_map::t_load_failure();
 		if (properties.m_allowed_heroes->size() < get_hero_portrait_count())
 		{
 			properties.m_allowed_heroes->reserve(get_hero_portrait_count());
@@ -1185,12 +1251,12 @@ void t_editor_adventure_map::t_impl::read_allowed_heroes(std::streambuf& stream,
 				properties.m_allowed_heroes->push_back(hero_allowed_by_default(properties.m_allowed_heroes->size()));
 		}
 		else if (properties.m_allowed_heroes->size() > get_hero_portrait_count())
-			throw t_load_failure();
+			throw t_editor_adventure_map::t_load_failure();
 	}
 }
 
 VA(0x005477e0, 0x33d)
-void t_editor_adventure_map::t_impl::read_allowed_spells(std::streambuf& stream, int version)
+void t_editor_adventure_map_impl::read_allowed_spells(std::streambuf& stream, int version)
 {
 	t_properties& properties = *m_properties;
 
@@ -1206,13 +1272,13 @@ void t_editor_adventure_map::t_impl::read_allowed_spells(std::streambuf& stream,
 		unsigned short bit_count = get<unsigned short>(stream);
 
 		if (bit_count > properties.m_allowed_spells->size())
-			throw t_load_failure();
+			throw t_editor_adventure_map::t_load_failure();
 
 		unsigned short               byte_count = (bit_count + 7) / 8;
 		t_owned_array<unsigned char> buffer(new unsigned char[byte_count]);
 
 		if (::read(stream, buffer.get(), byte_count) == 0)
-			throw t_load_failure();
+			throw t_editor_adventure_map::t_load_failure();
 		for (i = 0; i < bit_count; i++)
 			properties.m_allowed_spells->set(i, (buffer[i / 8] >> i % 8) & 1);
 		for (; i < properties.m_allowed_spells->size(); i++)
@@ -1221,7 +1287,7 @@ void t_editor_adventure_map::t_impl::read_allowed_spells(std::streambuf& stream,
 }
 
 VA(0x00547b20, 0x142)
-void t_editor_adventure_map::t_impl::read_ai_importance_maps(std::streambuf& stream, int version)
+void t_editor_adventure_map_impl::read_ai_importance_maps(std::streambuf& stream, int version)
 {
 	t_properties& properties = *m_properties;
 
@@ -1233,12 +1299,12 @@ void t_editor_adventure_map::t_impl::read_ai_importance_maps(std::streambuf& str
 	}
 	else if (!properties.m_artifact_importance->read(stream) || !properties.m_parchment_importance->read(stream)
 	         || !properties.m_scroll_importance->read(stream))
-		throw t_load_failure();
+		throw t_editor_adventure_map::t_load_failure();
 }
 
 // The scenes had no place of their own in the file at first.
 VA(0x00547c70, 0x20d)
-void t_editor_adventure_map::t_impl::read_cut_scenes(std::streambuf& stream, int version)
+void t_editor_adventure_map_impl::read_cut_scenes(std::streambuf& stream, int version)
 {
 	if (version < 21)
 		return;
@@ -1254,12 +1320,12 @@ void t_editor_adventure_map::t_impl::read_cut_scenes(std::streambuf& stream, int
 	}
 	catch (t_editor_scenario_cut_scene_info::t_read_failure const&)
 	{
-		throw t_load_failure();
+		throw t_editor_adventure_map::t_load_failure();
 	}
 }
 
 VA(0x00547e80, 0x332)
-void t_editor_adventure_map::t_impl::read_players(std::streambuf& stream, int version)
+void t_editor_adventure_map_impl::read_players(std::streambuf& stream, int version)
 {
 	if (version < 7)
 		return;
@@ -1268,13 +1334,13 @@ void t_editor_adventure_map::t_impl::read_players(std::streambuf& stream, int ve
 	int           count = get<unsigned char>(stream);
 
 	if (count < 0 || count > k_max_players)
-		throw t_load_failure();
+		throw t_editor_adventure_map::t_load_failure();
 	while (count > 0)
 	{
 		t_player_color color = static_cast<t_player_color>(get<unsigned char>(stream));
 
 		if (color < 0 || color >= k_max_players)
-			throw t_load_failure();
+			throw t_editor_adventure_map::t_load_failure();
 
 		t_player_map::iterator iterator = players.insert(std::make_pair(color, t_internal_player_info(color))).first;
 
@@ -1291,7 +1357,7 @@ void t_editor_adventure_map::t_impl::read_players(std::streambuf& stream, int ve
 			t_town_type_set alignments;
 
 			if (!alignments.read(stream))
-				throw t_load_failure();
+				throw t_editor_adventure_map::t_load_failure();
 			if (is_customized)
 				player.set_alignments(alignments);
 			else
@@ -1302,7 +1368,7 @@ void t_editor_adventure_map::t_impl::read_players(std::streambuf& stream, int ve
 }
 
 VA(0x005481c0, 0x1bf)
-void t_editor_adventure_map::t_impl::read_player_data(std::streambuf& stream, int version)
+void t_editor_adventure_map_impl::read_player_data(std::streambuf& stream, int version)
 {
 	if (version < 16)
 		return;
@@ -1315,7 +1381,7 @@ void t_editor_adventure_map::t_impl::read_player_data(std::streambuf& stream, in
 		t_player_color color = static_cast<t_player_color>(get<unsigned char>(stream));
 
 		if (color < 0 || color >= k_max_players)
-			throw t_load_failure();
+			throw t_editor_adventure_map::t_load_failure();
 
 		t_internal_player_info& player = players.find(color)->second;
 
@@ -1332,7 +1398,7 @@ void t_editor_adventure_map::t_impl::read_player_data(std::streambuf& stream, in
 }
 
 VA(0x00548380, 0x22b)
-void t_editor_adventure_map::t_impl::read_timed_events(std::streambuf& stream, int version)
+void t_editor_adventure_map_impl::read_timed_events(std::streambuf& stream, int version)
 {
 	if (version < 9)
 		return;
@@ -1352,17 +1418,17 @@ void t_editor_adventure_map::t_impl::read_timed_events(std::streambuf& stream, i
 		else
 			is_read = event->read(stream);
 		if (!is_read)
-			throw t_load_failure();
+			throw t_editor_adventure_map::t_load_failure();
 	}
 	enumerate_script_variables(events, t_script_variable_name_inserter(*this));
 }
 
-inline void t_editor_adventure_map::t_impl::read_continuous_events(std::streambuf& stream)
+inline void t_editor_adventure_map_impl::read_continuous_events(std::streambuf& stream)
 {
 	read_events(*this, stream, *m_properties->m_continuous_events);
 }
 
-inline void t_editor_adventure_map::t_impl::read_triggerable_events(std::streambuf& stream)
+inline void t_editor_adventure_map_impl::read_triggerable_events(std::streambuf& stream)
 {
 	t_triggerable_event_list& events = *m_properties->m_triggerable_events;
 
@@ -1372,7 +1438,7 @@ inline void t_editor_adventure_map::t_impl::read_triggerable_events(std::streamb
 
 // Version 10 had one list for both kinds of events.
 VA(0x005485b0, 0x4d4)
-void t_editor_adventure_map::t_impl::read_script_events(std::streambuf& stream, int version)
+void t_editor_adventure_map_impl::read_script_events(std::streambuf& stream, int version)
 {
 	if (version < 10)
 		return;
@@ -1391,18 +1457,18 @@ void t_editor_adventure_map::t_impl::read_script_events(std::streambuf& stream, 
 			int event_version = get<unsigned short>(stream);
 
 			if (event_version != 0)
-				throw t_load_failure();
+				throw t_editor_adventure_map::t_load_failure();
 
 			std::string name;
 
 			if (!read_string16(stream, name))
-				throw t_load_failure();
+				throw t_editor_adventure_map::t_load_failure();
 
 			bool                                  is_continuous = get<unsigned char>(stream) != 0;
 			std::auto_ptr<t_editor_script_action> script(read_script_action(stream));
 
 			if (script.get() == 0)
-				throw t_load_failure();
+				throw t_editor_adventure_map::t_load_failure();
 			if (is_continuous)
 			{
 				if (!is_valid_event_name(name))
@@ -1444,7 +1510,7 @@ void t_editor_adventure_map::t_impl::read_script_events(std::streambuf& stream, 
 }
 
 VA(0x00548a90, 0x1a6)
-void t_editor_adventure_map::t_impl::read_teams(std::streambuf& stream, int version)
+void t_editor_adventure_map_impl::read_teams(std::streambuf& stream, int version)
 {
 	t_editor_team_list& teams = *m_properties->m_teams;
 
@@ -1458,13 +1524,13 @@ void t_editor_adventure_map::t_impl::read_teams(std::streambuf& stream, int vers
 		teams.swap(new_teams);
 	}
 	else if (!teams.read(stream))
-		throw t_load_failure();
+		throw t_editor_adventure_map::t_load_failure();
 	if (!teams_are_valid())
-		throw t_load_failure();
+		throw t_editor_adventure_map::t_load_failure();
 }
 
 VA(0x00548c40, 0x154)
-void t_editor_adventure_map::t_impl::read_conditions(std::streambuf& stream, int version)
+void t_editor_adventure_map_impl::read_conditions(std::streambuf& stream, int version)
 {
 	t_properties& properties = *m_properties;
 
@@ -1477,15 +1543,15 @@ void t_editor_adventure_map::t_impl::read_conditions(std::streambuf& stream, int
 	{
 		properties.m_has_custom_loss_condition = get<unsigned char>(stream) != 0;
 		if (properties.m_has_custom_loss_condition && !read_string16(stream, *properties.m_loss_condition))
-			throw t_load_failure();
+			throw t_editor_adventure_map::t_load_failure();
 		properties.m_has_custom_victory_condition = get<unsigned char>(stream) != 0;
 		if (properties.m_has_custom_victory_condition && !read_string16(stream, *properties.m_victory_condition))
-			throw t_load_failure();
+			throw t_editor_adventure_map::t_load_failure();
 	}
 }
 
 VA(0x00548da0, 0x163)
-void t_editor_adventure_map::t_impl::remove_player(t_player_color color)
+void t_editor_adventure_map_impl::remove_player(t_player_color color)
 {
 	t_properties& properties = *m_properties;
 
@@ -1509,7 +1575,7 @@ void t_editor_adventure_map::t_impl::remove_player(t_player_color color)
 
 // Each player belongs to one team, and only players belong to them.
 VA(0x00548f10, 0x144)
-bool t_editor_adventure_map::t_impl::teams_are_valid() const
+bool t_editor_adventure_map_impl::teams_are_valid() const
 {
 	t_player_color                     color;
 	bool                               has_team[k_max_players];
@@ -1532,7 +1598,7 @@ bool t_editor_adventure_map::t_impl::teams_are_valid() const
 }
 
 VA(0x00549060, 0x1db)
-void t_editor_adventure_map::t_impl::write_allowed_spells(std::streambuf& stream) const
+void t_editor_adventure_map_impl::write_allowed_spells(std::streambuf& stream) const
 {
 	t_properties const& properties = *m_properties;
 
@@ -1556,7 +1622,7 @@ void t_editor_adventure_map::t_impl::write_allowed_spells(std::streambuf& stream
 }
 
 VA(0x00549240, 0x133)
-void t_editor_adventure_map::t_impl::write_cut_scenes(std::streambuf& stream) const
+void t_editor_adventure_map_impl::write_cut_scenes(std::streambuf& stream) const
 {
 	t_properties const& properties = *m_properties;
 
@@ -1579,7 +1645,7 @@ void t_editor_adventure_map::t_impl::write_cut_scenes(std::streambuf& stream) co
 }
 
 VA(0x00549380, 0x157)
-void t_editor_adventure_map::t_impl::write_players(std::streambuf& stream) const
+void t_editor_adventure_map_impl::write_players(std::streambuf& stream) const
 {
 	t_player_map const& players = *m_properties->m_players;
 
@@ -1605,7 +1671,7 @@ void t_editor_adventure_map::t_impl::write_players(std::streambuf& stream) const
 }
 
 VA(0x005494e0, 0x12d)
-void t_editor_adventure_map::t_impl::write_player_data(std::streambuf& stream) const
+void t_editor_adventure_map_impl::write_player_data(std::streambuf& stream) const
 {
 	t_player_map const&                players = *m_properties->m_players;
 	t_player_map::const_iterator const end = players.end();
@@ -1624,7 +1690,7 @@ void t_editor_adventure_map::t_impl::write_player_data(std::streambuf& stream) c
 }
 
 VA(0x00549610, 0x169)
-void t_editor_adventure_map::t_impl::write_conditions(std::streambuf& stream) const
+void t_editor_adventure_map_impl::write_conditions(std::streambuf& stream) const
 {
 	t_properties const& properties = *m_properties;
 
@@ -1641,4 +1707,1010 @@ bool t_editor_adventure_tile::is_blocked() const
 {
 	return m_blocking_object_count > 0 || get_rock_terrain_type() != k_rock_none || get_terrain() == k_terrain_water
 	    || get_terrain() == k_terrain_swamp;
+}
+
+VA(0x005497b0, 0x26)
+t_editor_adventure_map::t_editor_adventure_map(t_editor_adventure_map const& other)
+	: t_abstract_adventure_map(other), m_impl(other.m_impl)
+{
+}
+
+namespace
+{
+	t_abstract_adventure_map::t_params make_params(int size, int num_levels)
+	{
+		t_abstract_adventure_map::t_params result;
+
+		result.size = size;
+		result.num_levels = num_levels;
+		result.terrain_random_seed = rand();
+		return result;
+	}
+
+}
+
+VA(0x00549800, 0x26d)
+t_editor_adventure_map::t_editor_adventure_map(int size, int num_levels)
+	: t_abstract_adventure_map(make_params(size, num_levels))
+{
+	int const level_count = get_num_levels();
+
+	m_impl->initialize(get_size(), level_count);
+
+	t_level_map_point_2d point;
+
+	for (point.level = 0; point.level < level_count; point.level++)
+	{
+		t_terrain_type const terrain = point.level == 0 ? k_terrain_grass : k_terrain_subterranean;
+		int const            map_size = get_size();
+
+		for (point.row = 0; point.row < map_size; point.row++)
+		{
+			int row_start = get_row_start(point.row);
+			int row_end = get_row_end(point.row);
+
+			for (point.column = row_start; point.column < row_end; point.column++)
+				t_editor_adventure_map::get_tile(point).set_terrain(terrain);
+		}
+	}
+}
+
+VA(0x00549a70, 0x24c)
+t_editor_adventure_map::t_editor_adventure_map(std::streambuf& stream)
+{
+	int version;
+
+	try
+	{
+		version = get<unsigned short>(stream);
+		if (version < k_first_version || version > k_version)
+			throw t_load_failure();
+		if (version >= 28)
+		{
+			int expansion = get<unsigned short>(stream);
+
+			if (expansion > get_installed_expansion())
+				throw t_unsupported_campaign_version(expansion);
+		}
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+		throw t_load_failure();
+	}
+	init(read_params(stream, version));
+	m_impl->initialize(get_size(), get_num_levels());
+	read(stream, version, std::string());
+}
+
+VA(0x00549d00, 0x1cb)
+t_editor_adventure_map::t_editor_adventure_map(std::streambuf& stream, int version, std::string const& name)
+	: t_abstract_adventure_map(read_params(stream, version))
+{
+	m_impl->initialize(get_size(), get_num_levels());
+	read(stream, version, name);
+}
+
+VA(0x00549f40, 0x1ad)
+t_editor_adventure_map::~t_editor_adventure_map()
+{
+}
+
+VA(0x0054a0f0, 0x26)
+void t_editor_adventure_map::add_player(t_player_color color)
+{
+	m_impl->add_player(color);
+}
+
+VA(0x0054a120, 0x38)
+void t_editor_adventure_map::clear_allowed_artifacts()
+{
+	m_impl->m_properties->m_has_custom_artifacts = false;
+}
+
+VA(0x0054a160, 0x38)
+void t_editor_adventure_map::clear_allowed_heroes()
+{
+	m_impl->m_properties->m_has_custom_heroes = false;
+}
+
+VA(0x0054a1a0, 0x38)
+void t_editor_adventure_map::clear_allowed_skills()
+{
+	m_impl->m_properties->m_has_custom_skills = false;
+}
+
+VA(0x0054a1e0, 0x38)
+void t_editor_adventure_map::clear_allowed_spells()
+{
+	m_impl->m_properties->m_has_custom_spells = false;
+}
+
+VA(0x0054a220, 0x38)
+void t_editor_adventure_map::clear_custom_loss_condition()
+{
+	m_impl->m_properties->m_has_custom_loss_condition = false;
+}
+
+VA(0x0054a260, 0x38)
+void t_editor_adventure_map::clear_custom_victory_condition()
+{
+	m_impl->m_properties->m_has_custom_victory_condition = false;
+}
+
+VA(0x0054a2a0, 0x44)
+void t_editor_adventure_map::enable_standard_victory_condition(bool enabled)
+{
+	m_impl->m_properties->m_standard_victory_enabled = enabled;
+}
+
+VA(0x0054a2f0, 0x32)
+void t_editor_adventure_map::erase_obstacle_area()
+{
+	m_impl->m_obstacle_area->clear();
+}
+
+VA(0x0054a330, 0x32)
+void t_editor_adventure_map::erase_previous_obstacle_area()
+{
+	m_impl->m_previous_obstacle_area->clear();
+}
+
+namespace
+{
+	inline void write_object_text_tag(std::ostream& stream, t_editor_adv_object const& object, t_level_map_point_2d const& pos, t_text_tag parent)
+	{
+		t_text_tag tag = make_text_tag(typeid(object).name(), parent);
+
+		tag = make_text_tag(pos.row, tag);
+		tag = make_text_tag(pos.column, tag);
+		tag = make_text_tag(pos.level, tag);
+		write_text_tag(stream, tag);
+	}
+
+
+
+
+	template <class t_event>
+	inline void export_events(std::ostream& stream, t_text_tag tag, std::vector<t_event> const& events)
+	{
+		std::vector<t_event>::const_iterator const end = events.end();
+
+		for (std::vector<t_event>::const_iterator event = events.begin(); event != end; ++event)
+			if (event->has_text())
+			{
+				write_text_tag(stream, make_text_tag(event->get_name(), tag));
+				event->export_text(stream);
+			}
+	}
+}
+
+VA(0x0054a370, 0x417)
+void t_editor_adventure_map::export_text(std::ostream& stream, t_text_tag tag) const
+{
+	std::string const& map_name = get_map_name();
+
+	if (!map_name.empty())
+	{
+		write_text_tag(stream, make_text_tag("map_name", tag));
+		::export_text(stream, map_name);
+	}
+	std::string const& map_description = get_map_description();
+
+	if (!map_description.empty())
+	{
+		write_text_tag(stream, make_text_tag("map_description", tag));
+		::export_text(stream, map_description);
+	}
+	std::string const& carryover_description = get_carryover_description();
+
+	if (!carryover_description.empty())
+	{
+		write_text_tag(stream, make_text_tag("carryover_description", tag));
+		::export_text(stream, carryover_description);
+	}
+
+	t_impl::t_properties const& properties = *m_impl->m_properties;
+
+	export_events(stream, make_text_tag("timed_event", tag), *properties.m_timed_events);
+	export_events(stream, make_text_tag("triggerable_event", tag), *properties.m_triggerable_events);
+	export_events(stream, make_text_tag("continuous_event", tag), *properties.m_continuous_events);
+	export_events(stream, make_text_tag("placed_event", tag), *properties.m_placed_events);
+	std::string const& loss_condition = *properties.m_loss_condition;
+
+	if (!loss_condition.empty())
+	{
+		write_text_tag(stream, make_text_tag("loss_condition", tag));
+		::export_text(stream, loss_condition);
+	}
+	std::string const& victory_condition = *properties.m_victory_condition;
+
+	if (!victory_condition.empty())
+	{
+		write_text_tag(stream, make_text_tag("victory_condition", tag));
+		::export_text(stream, victory_condition);
+	}
+	if (properties.m_prologue.get() != 0 && properties.m_prologue->has_text())
+	{
+		write_text_tag(stream, make_text_tag("prologue_info", tag));
+		properties.m_prologue->export_text(stream);
+	}
+	if (properties.m_epilogue.get() != 0 && properties.m_epilogue->has_text())
+	{
+		write_text_tag(stream, make_text_tag("epilogue_info", tag));
+		properties.m_epilogue->export_text(stream);
+	}
+	for (int id = get_first_object_id(); id != k_no_object; id = get_next_object_id(id))
+	{
+		t_editor_adv_object const& object = *m_impl->m_object_infos[id].object;
+
+		if (object.has_text())
+		{
+			write_object_text_tag(stream, object, get_object_pos(id), tag);
+			object.export_text(stream);
+		}
+	}
+}
+
+VA(0x0054a790, 0xae)
+void t_editor_adventure_map::float_object(int object_id)
+{
+	on_floating_object(object_id);
+	m_impl->m_object_infos[object_id].is_floating = true;
+}
+
+VA(0x0054a840, 0xf0)
+t_artifact_set const& t_editor_adventure_map::get_allowed_artifacts() const
+{
+	t_impl::t_properties const& properties = *m_impl->m_properties;
+
+	if (properties.m_has_custom_artifacts)
+		return *properties.m_allowed_artifacts;
+
+	static t_artifact_set default_artifacts;
+	static bool           is_initialized = false;
+
+	if (!is_initialized)
+	{
+		is_initialized = true;
+		for (int i = 0; i < k_artifact_type_count; i++)
+		{
+			t_artifact_type artifact = static_cast<t_artifact_type>(i);
+
+			default_artifacts.set(i, !is_cut(artifact) && allowed_by_default(artifact));
+		}
+	}
+	return default_artifacts;
+}
+
+VA(0x0054a940, 0x11)
+bool t_editor_adventure_map::get_allowed_artifacts_customized() const
+{
+	return m_impl->m_properties->m_has_custom_artifacts;
+}
+
+VA(0x0054a960, 0x10c)
+t_bool_array const& t_editor_adventure_map::get_allowed_heroes() const
+{
+	t_impl::t_properties const& properties = *m_impl->m_properties;
+
+	if (properties.m_has_custom_heroes)
+		return *properties.m_allowed_heroes;
+
+	static t_bool_array default_heroes;
+	static bool         is_initialized = false;
+
+	if (!is_initialized)
+	{
+		is_initialized = true;
+		default_heroes.resize(get_hero_portrait_count());
+		for (int i = 0; i < default_heroes.size(); i++)
+			default_heroes[i] = hero_allowed_by_default(i);
+	}
+	return default_heroes;
+}
+
+VA(0x0054aa80, 0x12)
+bool t_editor_adventure_map::get_allowed_heroes_customized() const
+{
+	return m_impl->m_properties->m_has_custom_heroes;
+}
+
+VA(0x0054aaa0, 0x9a)
+t_skill_set const& t_editor_adventure_map::get_allowed_skills() const
+{
+	t_impl::t_properties const& properties = *m_impl->m_properties;
+
+	if (properties.m_has_custom_skills)
+		return *properties.m_allowed_skills;
+
+	static t_skill_set const all_skills = ~t_skill_set();
+
+	return all_skills;
+}
+
+VA(0x0054ab50, 0x12)
+bool t_editor_adventure_map::get_allowed_skills_customized() const
+{
+	return m_impl->m_properties->m_has_custom_skills;
+}
+
+VA(0x0054ab70, 0xa5)
+t_editor_adventure_map::t_spell_set const& t_editor_adventure_map::get_allowed_spells() const
+{
+	t_impl::t_properties const& properties = *m_impl->m_properties;
+
+	if (properties.m_has_custom_spells)
+		return *properties.m_allowed_spells;
+
+	static t_spell_set const all_spells = ~t_spell_set();
+
+	return all_spells;
+}
+
+VA(0x0054ac30, 0x12)
+bool t_editor_adventure_map::get_allowed_spells_customized() const
+{
+	return m_impl->m_properties->m_has_custom_spells;
+}
+
+VA(0x0054ac50, 0x10)
+t_artifact_ai_importance_map const& t_editor_adventure_map::get_artifact_ai_importance_map() const
+{
+	return *m_impl->m_properties->m_artifact_importance;
+}
+
+VA(0x0054ac60, 0xd)
+t_editor_name_set const& t_editor_adventure_map::get_boolean_variable_names() const
+{
+	return *m_impl->m_names->m_boolean_variable_names;
+}
+
+VA(0x0054ac70, 0x10)
+std::string const& t_editor_adventure_map::get_carryover_description() const
+{
+	return *m_impl->m_properties->m_carryover_description;
+}
+
+VA(0x0054ac80, 0xd)
+t_artifact_set const& t_editor_adventure_map::get_carryover_in_artifacts() const
+{
+	return *m_impl->m_properties->m_carryover_in_artifacts;
+}
+
+VA(0x0054ac90, 0x10)
+t_artifact_set const& t_editor_adventure_map::get_carryover_out_artifacts() const
+{
+	return *m_impl->m_properties->m_carryover_out_artifacts;
+}
+
+VA(0x0054aca0, 0x7b)
+t_editor_adventure_tile const& t_editor_adventure_map::get_const_tile(t_level_map_point_2d const& point) const
+{
+	return m_impl->m_tiles.get(point);
+}
+
+VA(0x0054ad20, 0x75)
+t_abstract_adventure_tile_vertex const& t_editor_adventure_map::get_const_tile_vertex(t_level_map_point_2d const& point) const
+{
+	return m_impl->m_vertices.get(point);
+}
+
+VA(0x0054ada0, 0xd)
+t_editor_adventure_map::t_continuous_event_list const& t_editor_adventure_map::get_continuous_events() const
+{
+	return *m_impl->m_properties->m_continuous_events;
+}
+
+VA(0x0054adb0, 0x12)
+bool t_editor_adventure_map::get_custom_loss_condition_enabled() const
+{
+	return m_impl->m_properties->m_has_custom_loss_condition;
+}
+
+VA(0x0054add0, 0x12)
+bool t_editor_adventure_map::get_custom_victory_condition_enabled() const
+{
+	return m_impl->m_properties->m_has_custom_victory_condition;
+}
+
+VA(0x0054adf0, 0xd)
+t_editor_name_set const& t_editor_adventure_map::get_deletion_marker_names() const
+{
+	return *m_impl->m_names->m_deletion_marker_names;
+}
+
+VA(0x0054ae00, 0xcb)
+t_editor_adv_object& t_editor_adventure_map::get_editor_object(int object_id)
+{
+	return *m_impl->m_object_infos[object_id].object;
+}
+
+VA(0x0054aed0, 0x52)
+t_editor_adv_object const& t_editor_adventure_map::get_editor_object(int object_id) const
+{
+	return *m_impl->m_object_infos[object_id].object;
+}
+
+VA(0x0054af30, 0xa)
+t_editor_scenario_cut_scene_info const* t_editor_adventure_map::get_epilogue() const
+{
+	return m_impl->m_properties->m_epilogue.get();
+}
+
+VA(0x0054af40, 0x7)
+int t_editor_adventure_map::get_first_object_id() const
+{
+	return m_impl->m_first_object_id;
+}
+
+VA(0x0054af50, 0xd)
+t_editor_name_set const& t_editor_adventure_map::get_hero_names() const
+{
+	return *m_impl->m_names->m_hero_names;
+}
+
+VA(0x0054af60, 0xf)
+bool t_editor_adventure_map::get_is_multiplayer() const
+{
+	return m_impl->m_properties->m_is_multiplayer;
+}
+
+VA(0x0054af70, 0x7)
+int t_editor_adventure_map::get_last_object_id() const
+{
+	return m_impl->m_last_object_id;
+}
+
+VA(0x0054af80, 0x18c)
+std::string t_editor_adventure_map::get_loss_condition() const
+{
+	t_impl::t_properties const& properties = *m_impl->m_properties;
+
+	if (properties.m_has_custom_loss_condition)
+		return *properties.m_loss_condition;
+	return k_default_loss_condition;
+}
+
+VA(0x0054b110, 0x4e)
+int t_editor_adventure_map::get_next_object_id(int object_id) const
+{
+	return m_impl->m_object_infos[object_id].next_id;
+}
+
+VA(0x0054b160, 0xd)
+t_editor_name_set const& t_editor_adventure_map::get_numeric_variable_names() const
+{
+	return *m_impl->m_names->m_numeric_variable_names;
+}
+
+VA(0x0054b170, 0x49)
+t_editor_obelisk_data& t_editor_adventure_map::get_obelisk_data(t_obelisk_color color)
+{
+	return *m_impl->m_properties->m_obelisk_data[color];
+}
+
+VA(0x0054b1c0, 0x14)
+t_editor_obelisk_data const& t_editor_adventure_map::get_obelisk_data(t_obelisk_color color) const
+{
+	return *m_impl->m_properties->m_obelisk_data[color];
+}
+
+VA(0x0054b1e0, 0x10)
+t_spell_ai_importance_map const& t_editor_adventure_map::get_parchment_ai_importance_map() const
+{
+	return *m_impl->m_properties->m_parchment_importance;
+}
+
+VA(0x0054b1f0, 0xd)
+t_editor_adventure_map::t_placed_event_list const& t_editor_adventure_map::get_placed_events() const
+{
+	return *m_impl->m_properties->m_placed_events;
+}
+
+VA(0x0054b200, 0xd)
+t_editor_name_set const& t_editor_adventure_map::get_placed_event_names() const
+{
+	return *m_impl->m_names->m_placed_event_names;
+}
+
+VA(0x0054b210, 0xd)
+int t_editor_adventure_map::get_player_count() const
+{
+	return m_impl->m_properties->m_players->size();
+}
+
+VA(0x0054b220, 0x81)
+t_editor_player_info& t_editor_adventure_map::get_player_info(t_player_color color)
+{
+	return m_impl->m_properties->m_players->find(color)->second;
+}
+
+VA(0x0054b2b0, 0x50)
+t_editor_player_info const& t_editor_adventure_map::get_player_info(t_player_color color) const
+{
+	return m_impl->m_properties->m_players->find(color)->second;
+}
+
+VA(0x0054b300, 0xa)
+t_editor_scenario_cut_scene_info const* t_editor_adventure_map::get_prologue() const
+{
+	return m_impl->m_properties->m_prologue.get();
+}
+
+VA(0x0054b310, 0xca)
+t_abstract_adv_object& t_editor_adventure_map::get_object(int object_id)
+{
+	return *m_impl->m_object_infos[object_id].object;
+}
+
+VA(0x0054b3e0, 0x63)
+t_abstract_adv_object const& t_editor_adventure_map::get_object(int object_id) const
+{
+	return *m_impl->m_object_infos[object_id].object;
+}
+
+VA(0x0054b450, 0x69)
+t_level_map_point_2d t_editor_adventure_map::get_object_pos(int object_id) const
+{
+	return m_impl->m_object_infos[object_id].pos;
+}
+
+VA(0x0054b4c0, 0x4f)
+int t_editor_adventure_map::get_prev_object_id(int object_id) const
+{
+	return m_impl->m_object_infos[object_id].previous_id;
+}
+
+VA(0x0054b510, 0xa)
+std::vector<int> const& t_editor_adventure_map::get_recorded_obstacles() const
+{
+	return *m_impl->m_recorded_obstacles;
+}
+
+VA(0x0054b520, 0x10)
+t_spell_ai_importance_map const& t_editor_adventure_map::get_scroll_ai_importance_map() const
+{
+	return *m_impl->m_properties->m_scroll_importance;
+}
+
+VA(0x0054b530, 0xd)
+t_editor_team_list const& t_editor_adventure_map::get_teams() const
+{
+	return *m_impl->m_properties->m_teams;
+}
+
+VA(0x0054b540, 0xbc)
+t_abstract_adventure_tile& t_editor_adventure_map::get_tile(t_level_map_point_2d point)
+{
+	return m_impl->m_tiles.get(point);
+}
+
+VA(0x0054b600, 0x80)
+t_abstract_adventure_tile const& t_editor_adventure_map::get_tile(t_level_map_point_2d point) const
+{
+	return m_impl->m_tiles.get(point);
+}
+
+VA(0x0054b680, 0xa5)
+t_abstract_adventure_tile_vertex& t_editor_adventure_map::get_tile_vertex(t_level_map_point_2d point)
+{
+	return m_impl->m_vertices.get(point);
+}
+
+VA(0x0054b730, 0x73)
+t_abstract_adventure_tile_vertex const& t_editor_adventure_map::get_tile_vertex(t_level_map_point_2d point) const
+{
+	return m_impl->m_vertices.get(point);
+}
+
+VA(0x0054b7b0, 0x225)
+t_quad<t_abstract_adventure_tile_vertex&> t_editor_adventure_map::get_tile_vertex_quad(t_level_map_point_2d point)
+{
+	t_impl&                           impl = *m_impl;
+	t_abstract_adventure_tile_vertex& left = impl.m_vertices.get(t_level_map_point_2d(point.row + 1, point.column, point.level));
+	t_abstract_adventure_tile_vertex& top = impl.m_vertices.get(point);
+	t_abstract_adventure_tile_vertex& right = impl.m_vertices.get(t_level_map_point_2d(point.row, point.column + 1, point.level));
+	t_abstract_adventure_tile_vertex& bottom
+	    = impl.m_vertices.get(t_level_map_point_2d(point.row + 1, point.column + 1, point.level));
+
+	return t_quad<t_abstract_adventure_tile_vertex&>(left, top, right, bottom);
+}
+
+VA(0x0054ba30, 0x201)
+t_quad<t_abstract_adventure_tile_vertex const&> t_editor_adventure_map::get_tile_vertex_quad(t_level_map_point_2d point) const
+{
+	t_impl const&                           impl = *m_impl;
+	t_abstract_adventure_tile_vertex const& left
+	    = impl.m_vertices.get(t_level_map_point_2d(point.row + 1, point.column, point.level));
+	t_abstract_adventure_tile_vertex const& top = impl.m_vertices.get(point);
+	t_abstract_adventure_tile_vertex const& right
+	    = impl.m_vertices.get(t_level_map_point_2d(point.row, point.column + 1, point.level));
+	t_abstract_adventure_tile_vertex const& bottom
+	    = impl.m_vertices.get(t_level_map_point_2d(point.row + 1, point.column + 1, point.level));
+
+	return t_quad<t_abstract_adventure_tile_vertex const&>(left, top, right, bottom);
+}
+
+VA(0x0054bc40, 0xd)
+t_editor_adventure_map::t_timed_event_list const& t_editor_adventure_map::get_timed_events() const
+{
+	return *m_impl->m_properties->m_timed_events;
+}
+
+VA(0x0054bc50, 0xd)
+t_editor_name_set const& t_editor_adventure_map::get_town_names() const
+{
+	return *m_impl->m_names->m_town_names;
+}
+
+VA(0x0054bc60, 0xd)
+t_editor_adventure_map::t_triggerable_event_list const& t_editor_adventure_map::get_triggerable_events() const
+{
+	return *m_impl->m_properties->m_triggerable_events;
+}
+
+VA(0x0054bc70, 0xd)
+t_editor_name_set const& t_editor_adventure_map::get_triggerable_event_names() const
+{
+	return *m_impl->m_names->m_triggerable_event_names;
+}
+
+VA(0x0054bc80, 0x18c)
+std::string t_editor_adventure_map::get_victory_condition() const
+{
+	t_impl::t_properties const& properties = *m_impl->m_properties;
+
+	if (properties.m_has_custom_victory_condition)
+		return *properties.m_victory_condition;
+	return k_default_victory_condition;
+}
+
+VA(0x0054be10, 0x11)
+bool t_editor_adventure_map::has_obstacle_area() const
+{
+	return !m_impl->m_obstacle_area->empty();
+}
+
+VA(0x0054be30, 0x36)
+bool t_editor_adventure_map::has_player_teams() const
+{
+	t_impl::t_properties const& properties = *m_impl->m_properties;
+
+	return properties.m_teams->size() < properties.m_players->size();
+}
+
+VA(0x0054be70, 0x11)
+bool t_editor_adventure_map::has_previous_obstacle_area() const
+{
+	return !m_impl->m_previous_obstacle_area->empty();
+}
+
+VA(0x0054c9e0, 0x4f)
+bool t_editor_adventure_map::is_floating(int object_id) const
+{
+	return m_impl->m_object_infos[object_id].is_floating;
+}
+
+VA(0x0054ca30, 0x36)
+bool t_editor_adventure_map::is_in_obstacle_area(t_level_map_point_2d const& point) const
+{
+	return m_impl->m_obstacle_area->get(point);
+}
+
+VA(0x0054ca70, 0xf)
+bool t_editor_adventure_map::is_map_name_set() const
+{
+	return m_impl->m_properties->m_is_map_name_set;
+}
+
+VA(0x0054ca80, 0x6a)
+bool t_editor_adventure_map::is_player_present(t_player_color color) const
+{
+	return m_impl->has_player(color);
+}
+
+VA(0x0054caf0, 0x36)
+bool t_editor_adventure_map::is_previous_obstacle_area(t_level_map_point_2d const& point) const
+{
+	return m_impl->m_previous_obstacle_area->get(point);
+}
+
+VA(0x0054cb30, 0x10)
+bool t_editor_adventure_map::is_standard_victory_condition_enabled() const
+{
+	return m_impl->m_properties->m_standard_victory_enabled;
+}
+
+VA(0x0054cb40, 0x6c)
+void t_editor_adventure_map::keep_obstacle_area()
+{
+	t_impl& impl = *m_impl;
+
+	impl.m_previous_obstacle_area = impl.m_obstacle_area;
+	impl.m_obstacle_area->clear();
+}
+
+VA(0x0054cbb0, 0xdb)
+void t_editor_adventure_map::move_object(int object_id, t_level_map_point_2d const& pos)
+{
+	on_moving_object(object_id);
+
+	t_impl& impl = *m_impl;
+
+	impl.move_object_to_end(object_id);
+	impl.m_object_infos[object_id].pos = pos;
+	on_object_moved(object_id);
+}
+
+VA(0x0054cc90, 0x241)
+int t_editor_adventure_map::place_object(std::auto_ptr<t_editor_adv_object> object, t_level_map_point_2d const& pos)
+{
+	t_impl&        impl = *m_impl;
+	int            id = impl.m_free_object_id;
+	t_object_info* info;
+
+	if (id == k_no_object)
+	{
+		id = impl.m_object_infos.get_count();
+		info = &impl.m_object_infos.append_new();
+	}
+	else
+	{
+		info = &impl.m_object_infos[id];
+		impl.m_free_object_id = info->next_id;
+	}
+	info->next_id = k_no_object;
+	info->previous_id = impl.m_last_object_id;
+	if (impl.m_last_object_id != k_no_object)
+		impl.m_object_infos[impl.m_last_object_id].next_id = id;
+	else
+		impl.m_first_object_id = id;
+	impl.m_last_object_id = id;
+	info->pos = pos;
+	info->object = t_adv_object_ptr(object);
+	on_object_placed(id);
+	impl.on_adding_object(id);
+	return id;
+}
+
+VA(0x0054cee0, 0x26)
+void t_editor_adventure_map::record_obstacles(std::vector<int> const& object_ids)
+{
+	m_impl->m_recorded_obstacles.reset(object_ids);
+}
+
+VA(0x0054cf10, 0x210)
+std::auto_ptr<t_editor_adv_object> t_editor_adventure_map::remove_object(int object_id)
+{
+	t_impl& impl = *m_impl;
+
+	impl.on_removing_object(object_id);
+	on_floating_object(object_id);
+
+	t_object_info& info = impl.m_object_infos[object_id];
+
+	if (info.next_id != k_no_object)
+		impl.m_object_infos[info.next_id].previous_id = info.previous_id;
+	else
+		impl.m_last_object_id = info.previous_id;
+	if (info.previous_id != k_no_object)
+		impl.m_object_infos[info.previous_id].next_id = info.next_id;
+	else
+		impl.m_first_object_id = info.next_id;
+	info.next_id = impl.m_free_object_id;
+	impl.m_free_object_id = object_id;
+	return info.object.release();
+}
+
+VA(0x0054d120, 0x26)
+void t_editor_adventure_map::remove_player(t_player_color color)
+{
+	m_impl->remove_player(color);
+}
+
+VA(0x0054d150, 0x14d)
+std::auto_ptr<t_editor_adv_object> t_editor_adventure_map::replace_object(int                                object_id,
+                                                                          std::auto_ptr<t_editor_adv_object> object)
+{
+	t_impl& impl = *m_impl;
+
+	impl.on_removing_object(object_id);
+	on_floating_object(object_id);
+
+	t_object_info&                     info = impl.m_object_infos[object_id];
+	std::auto_ptr<t_editor_adv_object> old_object = info.object.release();
+
+	info.object.reset(object);
+	on_object_placed(object_id);
+	impl.on_adding_object(object_id);
+	return old_object;
+}
+
+VA(0x0054d2a0, 0x8d)
+void t_editor_adventure_map::reset_carryover_artifacts()
+{
+	t_impl::t_properties& properties = *m_impl->m_properties;
+
+	properties.m_carryover_in_artifacts->set();
+	properties.m_carryover_out_artifacts->reset();
+}
+
+VA(0x0054d330, 0x61)
+void t_editor_adventure_map::set_allowed_artifacts(t_artifact_set const& artifacts)
+{
+	t_impl::t_properties& properties = *m_impl->m_properties;
+
+	properties.m_has_custom_artifacts = true;
+	*properties.m_allowed_artifacts = artifacts;
+}
+
+VA(0x0054d3a0, 0x1aa)
+void t_editor_adventure_map::set_allowed_heroes(t_bool_array const& heroes)
+{
+	t_impl::t_properties& properties = *m_impl->m_properties;
+
+	properties.m_has_custom_heroes = true;
+	*properties.m_allowed_heroes = heroes;
+}
+
+VA(0x0054d550, 0x60)
+void t_editor_adventure_map::set_allowed_skills(t_skill_set const& skills)
+{
+	t_impl::t_properties& properties = *m_impl->m_properties;
+
+	properties.m_has_custom_skills = true;
+	*properties.m_allowed_skills = skills;
+}
+
+VA(0x0054d5b0, 0x61)
+void t_editor_adventure_map::set_allowed_spells(t_spell_set const& spells)
+{
+	t_impl::t_properties& properties = *m_impl->m_properties;
+
+	properties.m_has_custom_spells = true;
+	*properties.m_allowed_spells = spells;
+}
+
+VA(0x0054d620, 0x14d)
+void t_editor_adventure_map::set_artifact_ai_importance_map(t_artifact_ai_importance_map const& importance_map)
+{
+	*m_impl->m_properties->m_artifact_importance = importance_map;
+}
+
+VA(0x0054d770, 0x170)
+void t_editor_adventure_map::set_carryover_description(std::string const& description)
+{
+	*m_impl->m_properties->m_carryover_description = description;
+}
+
+VA(0x0054d8e0, 0x4f)
+void t_editor_adventure_map::set_carryover_in_artifacts(t_artifact_set const& artifacts)
+{
+	*m_impl->m_properties->m_carryover_in_artifacts = artifacts;
+}
+
+VA(0x0054d930, 0x52)
+void t_editor_adventure_map::set_carryover_out_artifacts(t_artifact_set const& artifacts)
+{
+	*m_impl->m_properties->m_carryover_out_artifacts = artifacts;
+}
+
+VA(0x0054d990, 0x6b)
+void t_editor_adventure_map::set_epilogue(std::auto_ptr<t_editor_scenario_cut_scene_info> epilogue)
+{
+	m_impl->m_properties->m_epilogue = epilogue;
+}
+
+VA(0x0054da00, 0x74)
+void t_editor_adventure_map::set_in_obstacle_area(t_level_map_point_2d const& point, bool is_in_area)
+{
+	m_impl->m_obstacle_area->set(point, is_in_area);
+}
+
+VA(0x0054da80, 0x45)
+void t_editor_adventure_map::set_is_multiplayer(bool is_multiplayer)
+{
+	m_impl->m_properties->m_is_multiplayer = is_multiplayer;
+}
+
+VA(0x0054dad0, 0x1b7)
+void t_editor_adventure_map::set_num_levels(int num_levels)
+{
+	if (get_num_levels() == num_levels)
+		return;
+	t_abstract_adventure_map::set_num_levels(num_levels);
+	t_abstract_adventure_map::set_num_levels(num_levels);
+	m_impl->m_tiles.set_num_levels(num_levels);
+	m_impl->m_vertices.set_num_levels(num_levels);
+	m_impl->m_obstacle_area->set_num_levels(num_levels);
+	m_impl->m_previous_obstacle_area->set_num_levels(num_levels);
+	if (num_levels == 2)
+	{
+		t_level_map_point_2d point;
+		int const            size = get_size();
+
+		point.level = 1;
+		for (point.row = 0; point.row < size; point.row++)
+		{
+			int row_start = get_row_start(point.row);
+			int row_end = get_row_end(point.row);
+
+			for (point.column = row_start; point.column < row_end; point.column++)
+				t_editor_adventure_map::get_tile(point).set_terrain(k_terrain_subterranean);
+		}
+	}
+}
+
+namespace
+{
+	VA(0x0054dcb0, 0x1ae)
+	void t_tile_map::set_num_levels(int num_levels)
+	{
+		m_blocks->set_levels(num_levels);
+	}
+
+	VA(0x0054df60, 0x1c7)
+	void t_vertex_map::set_num_levels(int num_levels)
+	{
+		m_blocks->values.resize(m_blocks->count_per_level * num_levels);
+	}
+}
+
+VA(0x0054e130, 0x17f)
+void t_editor_adventure_map::set_loss_condition(std::string const& loss_condition)
+{
+	t_impl::t_properties& properties = *m_impl->m_properties;
+
+	properties.m_has_custom_loss_condition = true;
+	*properties.m_loss_condition = loss_condition;
+}
+
+VA(0x0054e2b0, 0x46)
+void t_editor_adventure_map::set_map_name(std::string const& name)
+{
+	t_abstract_adventure_map::set_map_name(name);
+	m_impl->m_properties->m_is_map_name_set = true;
+}
+
+VA(0x0054e300, 0x14d)
+void t_editor_adventure_map::set_parchment_ai_importance_map(t_spell_ai_importance_map const& importance_map)
+{
+	*m_impl->m_properties->m_parchment_importance = importance_map;
+}
+
+VA(0x0054e450, 0x6b)
+void t_editor_adventure_map::set_prologue(std::auto_ptr<t_editor_scenario_cut_scene_info> prologue)
+{
+	m_impl->m_properties->m_prologue = prologue;
+}
+
+VA(0x0054e4c0, 0x14d)
+void t_editor_adventure_map::set_scroll_ai_importance_map(t_spell_ai_importance_map const& importance_map)
+{
+	*m_impl->m_properties->m_scroll_importance = importance_map;
+}
+
+VA(0x0054e610, 0x198)
+void t_editor_adventure_map::set_teams(t_editor_team_list const& teams)
+{
+	*m_impl->m_properties->m_teams = teams;
+}
+
+VA(0x0054e7b0, 0x17f)
+void t_editor_adventure_map::set_victory_condition(std::string const& victory_condition)
+{
+	t_impl::t_properties& properties = *m_impl->m_properties;
+
+	properties.m_has_custom_victory_condition = true;
+	*properties.m_victory_condition = victory_condition;
+}
+
+VA(0x0054e930, 0xc2)
+void t_editor_adventure_map::sink_object(int object_id)
+{
+	t_impl& impl = *m_impl;
+
+	impl.move_object_to_end(object_id);
+	impl.m_object_infos[object_id].is_floating = false;
+	on_object_placed(object_id);
 }

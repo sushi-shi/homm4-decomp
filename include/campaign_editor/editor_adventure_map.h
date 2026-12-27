@@ -34,6 +34,7 @@
 #include "skill_set.h"
 #include "spell.h"
 #include "spell_ai_importance_map.h"
+#include "text_tag.h"
 #include "town_type.h"
 
 class t_editor_adv_object;
@@ -95,7 +96,7 @@ public:
 	{
 	};
 
-	// The map belongs to a campaign that a later editor wrote.
+	// The map needs an addition to the game that is not there.
 	class t_unsupported_campaign_version : public std::exception
 	{
 	public:
@@ -138,7 +139,7 @@ public:
 	void enable_standard_victory_condition(bool enabled);
 	void erase_obstacle_area();
 	void erase_previous_obstacle_area();
-	void export_text(std::ostream& stream, std::string const& prefix) const;
+	void export_text(std::ostream& stream, t_text_tag tag) const;
 	void float_object(int object_id); // takes it off the tiles until it is moved or sinks again
 
 	t_artifact_set const&               get_allowed_artifacts() const;
@@ -209,7 +210,7 @@ public:
 	bool         has_obstacle_area() const;
 	bool         has_player_teams() const; // two players are allies
 	bool         has_previous_obstacle_area() const;
-	void         import_text(std::istream& stream); // throw( t_import_text_error )
+	void         import_text(std::istream& stream, t_text_tag tag); // throw( t_import_text_error )
 	virtual bool is_floating(int object_id) const;
 	bool         is_in_obstacle_area(t_level_map_point_2d const& point) const;
 	bool         is_map_name_set() const;

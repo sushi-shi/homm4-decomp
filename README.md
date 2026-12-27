@@ -60,6 +60,7 @@ cmake --build --preset linux
 | [include/platform](include/platform) | What the game asks of the system: window, sound, films, files |
 | [src/platform](src/platform) | The answers: common ones, and those of Linux and the browser |
 | [vendor](vendor) | zlib |
+| [map-scripts](map-scripts/README.md) | What the events and quests of the game's 156 maps do, one folder for each map |
 
 - [How the port works](docs/porting.md)
 - [Errors in the original game](docs/bugs.md) and [the ones this version fixes](docs/optional-fixes.md)

@@ -1,0 +1,20 @@
+at 5 0x0000227c
+placed "Gavin's Second Reply" for red blue green orange purple teal humans
+    message <text, 1492 letters>
+rem_event
+
+at 5 0x00002895
+placed "Solymr Enlists Genies" for red blue green orange purple teal humans
+    message <text, 2236 letters>
+{
+    if (is_color(current, purple)) gosub("Genies")
+    rem_event
+}
+
+at 5 0x000031c4
+placed "Solymr Meets Emilia" for red blue green orange purple teal humans
+{
+    text(<text, 1447 letters>)
+    win(purple)
+    rem_event
+}

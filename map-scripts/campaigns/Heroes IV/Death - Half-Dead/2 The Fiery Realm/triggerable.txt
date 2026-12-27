@@ -1,0 +1,14 @@
+# object 2598, carryover_hero, row 90, column 16, level 0
+
+at 1 0x00031098
+triggerable "Angel's Blade" for everybody
+if (exp_level(this) == 18) {
+    set_bool($Made_Level, true)
+    text(<text, 116 letters>)
+    give_artifact(this, demon_slayer)
+    rem_event
+} else {
+    if ($First_Run) {
+        text(<text, 73 letters>)
+    } else set_bool($First_Run, true)
+}

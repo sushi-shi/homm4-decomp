@@ -1,0 +1,78 @@
+# object 661, quest_guard, row 29, column 26, level 0
+
+at 1 0x0000f5ec
+quest "Trial of Strength"
+    log <text, 43 letters>
+    proposal <text, 688 letters>
+    progress <text, 56 letters>
+    triggered {}
+    condition has_artifact(this_army, sword_of_the_gods)
+    question <text, 553 letters>
+    completion {
+        rem_artifact(this_army, sword_of_the_gods)
+        rem_event
+    }
+
+# object 746, quest_guard, row 65, column 36, level 1
+
+at 1 0x00011240
+quest "Trial of Spirit"
+    log <text, 46 letters>
+    proposal <text, 361 letters>
+    progress <text, 43 letters>
+    triggered {}
+    condition has_hero(this_army, "Lysander") and creatures(this_army, archangel) >= 1
+    question <text, 199 letters>
+    completion {}
+
+# object 1784, quest_guard, row 35, column 44, level 1
+
+at 1 0x0002395a
+quest "Trial of Power"
+    log <text, 41 letters>
+    proposal <text, 939 letters>
+    progress <text, 55 letters>
+    triggered {}
+    condition has_artifact(this_army, caduceus)
+    question ""
+    completion {
+        text(<text, 1204 letters>)
+        rem_artifact(this_army, caduceus)
+        set_num($After_Quest_3, day)
+        set_bool($Boolean2, true)
+        rem_event
+    }
+
+# object 1788, quest_guard, row 8, column 37, level 0
+
+at 1 0x000243da
+quest "Test of Greed"
+    log <text, 29 letters>
+    proposal <text, 809 letters>
+    progress <text, 127 letters>
+    triggered {}
+    condition materials(current, gold) >= 10000
+    question ""
+    completion {
+        take_material(current, gold 10000)
+        text(<text, 360 letters>)
+        set_bool($Boolean1, true)
+        set_num($After_Quest_1, day)
+        rem_event
+    }
+
+# object 2205, seers_hut, row 44, column 33, level 0
+
+at 1 0x0002c419
+quest "Oracle of the Dawn"
+    log <text, 32 letters>
+    proposal ""
+    progress ""
+    triggered {
+        text(<text, 3654 letters>)
+        win(current)
+    }
+    condition false
+    question ""
+    completion {}
+    completed ""

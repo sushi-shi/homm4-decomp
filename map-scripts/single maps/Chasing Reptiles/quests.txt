@@ -1,0 +1,31 @@
+# object 719, seers_hut, row 26, column 14, level 0
+
+at 0 0x0000cfdf
+quest "Lilysic Alchemist"
+    log <text, 32 letters>
+    proposal <text, 229 letters>
+    progress <text, 214 letters>
+    triggered {}
+    condition is_color(current, red) and materials(current, mercury) >= 20
+    question <text, 156 letters>
+    completion {
+        take_material(current, sulfur 20)
+        give_material(current, gold 8000)
+    }
+    completed <text, 54 letters>
+
+# object 952, seers_hut, row 16, column 22, level 0
+
+at 0 0x00011603
+quest "Gothree Alchemist"
+    log <text, 32 letters>
+    proposal <text, 229 letters>
+    progress <text, 214 letters>
+    triggered {}
+    condition is_color(current, blue) and materials(current, sulfur) >= 20
+    question <text, 156 letters>
+    completion {
+        take_material(current, sulfur 20)
+        give_material(current, gold 8000)
+    }
+    completed ""

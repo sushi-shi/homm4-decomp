@@ -1,0 +1,14 @@
+# object 2275, town, row 20, column 74, level 0
+
+at 1 0x00027043
+lose_combat for everybody humans
+{
+    text(<text, 256 letters>)
+    rem_event
+}
+
+# object 3618, army, row 76, column 8, level 0
+
+at 1 0x00040980
+lose_combat for everybody
+set_bool($Acorns_Army_defeat, true)

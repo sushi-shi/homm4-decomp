@@ -1,0 +1,28 @@
+at 1 0x00000f51
+triggerable "Catapult event check"
+if ($visited_today == 0) {
+    set_num($visited_today, 1)
+    gosub("Start of catapult quest")
+}
+
+at 1 0x00000ffd
+triggerable "Start of catapult quest"
+if ($hill_visits == 0) {
+    text(<text, 536 letters>)
+    set_num($hill_visits, 1)
+} else text(<text, 107 letters>)
+
+at 1 0x00001318
+triggerable "Win/loss condition change w/time limit"
+{
+    clear_vc_text(red)
+    clear_lc_text(red)
+    set_vc_text(red, <text, 170 letters>)
+    set_lc_text(red, <text, 124 letters>)
+}
+
+# object 150, town, row 18, column 69, level 0
+
+at 1 0x00005477
+triggerable "Catapult quest reward" for red humans
+give_creature(garrison, catapult, 2)

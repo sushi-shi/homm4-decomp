@@ -1,0 +1,11 @@
+version 27, expansion 0, 152 x 152 x 1, seed of the terrain 0x6e33
+name The First Step of Many
+difficulty 1, standard victory false, for several people false
+  colour 0: computer 0, towns [0]
+  colour 1: computer 0, towns [0]
+  colour 3: computer 0, towns [0]
+  colour 4: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 5: computer 0, towns [0]
+  team [0, 1, 3, 5]
+  team [4]
+events: 5 timed, 0 triggerable, 1 continuous, 5 placed

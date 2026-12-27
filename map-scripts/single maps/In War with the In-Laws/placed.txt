@@ -1,0 +1,35 @@
+at 0 0x0000074d
+placed "Before underground." for red blue green orange purple teal
+if (has_hero(this_army, "Sir Edward Dactyl")) {
+    text(<text, 321 letters>)
+    rem_event
+}
+
+at 0 0x0000090c
+placed "Brothers castle event." for red blue green orange purple teal humans
+if (has_hero(this_army, "Sir Edward Dactyl")) {
+    text(<text, 703 letters>)
+    rem_event
+}
+
+at 0 0x00000c4c
+placed "Evil Cousin." for red blue green orange purple teal
+if (has_hero(this_army, "Sir Edward Dactyl")) {
+    text(<text, 507 letters>)
+    rem_event
+}
+
+at 0 0x00000ebe
+placed "Just entering swamp with fight." for red blue green orange purple teal
+if (has_hero(this_army, "Sir Edward Dactyl")) {
+    text(<text, 589 letters>)
+    combat(this_army, none, none, none, troglodyte 80) {}
+    rem_event
+}
+
+at 0 0x000011bd
+placed "Sisters castle event." for red blue green orange purple teal
+if (has_hero(this_army, "Sir Edward Dactyl")) {
+    text(<text, 595 letters>)
+    rem_event
+}

@@ -1,0 +1,3 @@
+at 0 0x000001b6
+timed "Starting text" day 1 for red blue green orange purple teal
+text(<text, 373 letters>)

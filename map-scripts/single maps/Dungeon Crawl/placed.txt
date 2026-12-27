@@ -1,0 +1,13 @@
+at 0 0x0000039d
+placed "Scouts report." for red blue green orange purple teal
+{
+    text(<text, 293 letters>)
+    rem_event
+}
+
+at 0 0x00000512
+placed "Sending out scouts." for red blue green orange purple teal
+{
+    text(<text, 182 letters>)
+    rem_event
+}

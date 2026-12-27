@@ -1,0 +1,15 @@
+# object 894, seers_hut, row 85, column 111, level 0
+
+at 2 0x000120db
+quest "Ancient Library"
+    log <text, 132 letters>
+    proposal <text, 881 letters>
+    progress <text, 352 letters>
+    triggered {}
+    condition has_hero(this_army, "Kozuss") and has_artifact(this_army, flame_of_chaos)
+    question ""
+    completion {
+        text(<text, 951 letters>)
+        give_artifact(this_army, ice_scales)
+    }
+    completed <text, 326 letters>

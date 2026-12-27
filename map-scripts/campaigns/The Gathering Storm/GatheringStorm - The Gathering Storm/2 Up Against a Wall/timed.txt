@@ -1,0 +1,48 @@
+at 1 0x000002f0
+timed "Intro" day 1 for blue humans
+    message <text, 729 letters>
+{}
+
+at 1 0x000005ff
+timed "Wierd Things" day 8 for blue humans
+    message <text, 300 letters>
+{}
+
+at 1 0x00000768
+timed "More Wierd Things" day 15 for blue humans
+    message <text, 372 letters>
+{}
+
+at 1 0x0000091e
+timed "Even More Wierd Things" day 22 for blue humans
+    message <text, 407 letters>
+{}
+
+at 1 0x00000afc
+timed "The Warning (repeating)" day 29 every 28 for blue humans
+    message <text, 292 letters>
+{}
+
+# object 1, town, row 111, column 65, level 0
+
+at 1 0x000010dd
+timed "Weekly creatures for Green (computer only)" day 8 every 7 for red green orange computers
+give_creature(garrison, gargantuan, 3)
+
+# object 2, town, row 72, column 122, level 0
+
+at 1 0x00001291
+timed "Weekly creatures for Red (computer only)" day 8 every 7 for red green orange computers
+give_creature(garrison, dark_champion, 3)
+
+# object 2, town, row 72, column 122, level 0
+
+at 1 0x000012f7
+timed "More weekly creatures for Red (computer only)" day 8 every 7 for red green orange computers
+give_creature(garrison, gargantuan, 1)
+
+# object 322, town, row 43, column 88, level 0
+
+at 1 0x00007654
+timed "Weekly creatures for Orange (computer only)" day 8 every 7 for red green orange computers
+give_creature(garrison, gargantuan, 3)

@@ -1,0 +1,8 @@
+version 27, expansion 0, 76 x 76 x 2, seed of the terrain 0x31d3
+name The Beowulf Tales: Part One
+difficulty 4, standard victory false, for several people false
+  colour 0: human 0, towns [5]
+  colour 1: computer 0, towns [3]
+  team [0]
+  team [1]
+events: 2 timed, 2 triggerable, 0 continuous, 2 placed

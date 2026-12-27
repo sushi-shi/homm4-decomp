@@ -1,0 +1,48 @@
+# object 3911, quest_gate, row 100, column 63, level 0
+
+at 3 0x00047dd2
+quest "Deaths Gate"
+    log <text, 34 letters>
+    proposal <text, 169 letters>
+    progress <text, 54 letters>
+    triggered {}
+    condition has_hero(this_army, "Gauldoth Half-Dead")
+
+# object 3934, seers_hut, row 53, column 60, level 0
+
+at 3 0x000484e9
+quest "The Shrine of Korbert"
+    log <text, 73 letters>
+    proposal <text, 1888 letters>
+    progress <text, 276 letters>
+    triggered {}
+    condition has_hero(this_army, "Gauldoth Half-Dead") and has_artifact(this_army, armor_of_darkness)
+    question ""
+    completion {
+        text(<text, 1663 letters>) with {
+            rem_artifact(this_army, armor_of_darkness)
+        }
+        give_artifact(this_army, shield_of_light)
+        set_bool($Life_Shield, true)
+    }
+    completed <text, 105 letters>
+
+# object 3946, quest_gate, row 62, column 93, level 1
+
+at 3 0x00049883
+quest "First Passage"
+    log <text, 29 letters>
+    proposal <text, 79 letters>
+    progress <text, 59 letters>
+    triggered {}
+    condition not is_color(current, teal)
+
+# object 4384, quest_gate, row 97, column 116, level 1
+
+at 3 0x000517d7
+quest "First Passage"
+    log <text, 29 letters>
+    proposal <text, 79 letters>
+    progress <text, 59 letters>
+    triggered {}
+    condition not is_color(current, teal)

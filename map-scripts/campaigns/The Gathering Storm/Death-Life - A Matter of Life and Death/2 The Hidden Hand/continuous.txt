@@ -1,0 +1,6 @@
+at 1 0x0000046a
+continuous "Finding the Ring of Light and winning."
+if (owns_hero(current, "Alita Eventide") and owns_hero(current, "Allenvale") and has_artifact(current, ring_of_light)) {
+    text(<text, 219 letters>)
+    win(current)
+}

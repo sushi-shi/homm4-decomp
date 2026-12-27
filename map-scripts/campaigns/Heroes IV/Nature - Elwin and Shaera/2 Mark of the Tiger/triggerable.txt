@@ -1,0 +1,6 @@
+at 1 0x00001281
+triggerable "Player kills white tiger lose text"
+{
+    text(<text, 285 letters>)
+    lose(current)
+}

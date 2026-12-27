@@ -1,0 +1,18 @@
+at 0 0x00000c17
+placed "Adram's gone hiding." for red blue green orange purple teal humans
+{
+    text(<text, 182 letters>)
+    rem_event
+}
+
+at 0 0x00000d23
+placed "Ambush if no Dogwoggle." for red blue green orange purple teal humans
+if (has_hero(this_army, "Dogwoggle")) {
+    {
+        text(<text, 173 letters>)
+        rem_event
+    }
+} else {
+    text(<text, 112 letters>)
+    combat(this_army, none, none, none, black_dragon 50) {}
+}

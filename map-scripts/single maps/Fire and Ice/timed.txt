@@ -1,0 +1,32 @@
+at 0 0x00000093
+timed "Comp Bonus." day 7 every 7 for red blue green orange purple teal computers
+    gives gold 2000 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{}
+
+at 0 0x000000cf
+timed "Blue ownership change." day 40 for blue computers
+gosub("Blue Ownership change.")
+
+at 0 0x0000012e
+timed "Red ownership change." day 40 for red computers
+gosub("Red ownership change.")
+
+# object 138, random_town, row 7, column 75, level 0
+
+at 0 0x00002803
+timed "Ice Queen starting event." day 1 for blue humans
+    message <text, 200 letters>
+{}
+
+# object 544, random_town, row 89, column 20, level 0
+
+at 0 0x00009ecb
+timed "Fire side starting event." day 1 for red humans
+    message <text, 182 letters>
+{}
+
+# object 744, random_town, row 71, column 139, level 0
+
+at 0 0x0000e65b
+timed "Comp bonus." day 50 for everybody
+if (not owns_town(blue, "Icy Dale") and not owns_town(owner, "Fire Spire")) change_owner(blue)

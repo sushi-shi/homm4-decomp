@@ -1,0 +1,5 @@
+# object 297, town, row 126, column 70, level 0
+
+at 1 0x00006991
+triggerable "Change Ownership to Alita." for everybody
+change_owner(blue)

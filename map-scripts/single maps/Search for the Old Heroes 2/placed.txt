@@ -1,0 +1,31 @@
+at 0 0x000008f6
+placed "Angels join." for red blue green orange purple teal humans
+{
+    text(<text, 177 letters>)
+    give_creature(this_army, archangel, 7)
+    rem_event
+}
+
+at 0 0x00000a09
+placed "Barbarian troops join." for blue humans
+{
+    text(<text, 196 letters>)
+    give_creature(this_army, berserker, 75)
+    give_creature(this_army, nomad, 50)
+    rem_event
+}
+
+at 0 0x00000b4d
+placed "Making it to Tethyra and winning the game." for blue humans
+if (has_hero(this_army, "Pratath") and has_hero(this_army, "Ryanthis") and has_hero(this_army, "Timin")) {
+    text(<text, 452 letters>)
+    win(current)
+}
+
+at 0 0x00000dc8
+placed "Sea monster attack." for red blue green orange purple teal humans
+    message <text, 47 letters>
+{
+    combat(this_army, none, none, none, sea_monster 1) {}
+    rem_event
+}

@@ -1,0 +1,51 @@
+at 0 0x00000400
+timed "Intro" day 1 for red humans
+    message <text, 1391 letters>
+{}
+
+at 0 0x000009a5
+timed "Good news, bad news" day 4 for red humans
+    message <text, 402 letters>
+{}
+
+at 0 0x00000b7b
+timed "Missing shipment" day 8 for red humans
+    message <text, 317 letters>
+{}
+
+at 0 0x00000cf9
+timed "A rival?" day 15 for red humans
+    message <text, 381 letters>
+{}
+
+at 0 0x00000eaf
+timed "A rival indeed!" day 22 for red humans
+{
+    text(<text, 631 letters>)
+    gosub("Changing of the victory condition")
+}
+
+at 0 0x0000119a
+timed "The peace offer" day 28 for red humans
+    message <text, 322 letters>
+{}
+
+at 0 0x0000131c
+timed "The reply" day 29 for red humans
+    message <text, 167 letters>
+{}
+
+at 0 0x000013fd
+timed "Six weeks gone by" day 43 for red humans
+    message <text, 160 letters>
+{}
+
+at 0 0x000014df
+timed "Two months gone by" day 57 for red humans
+    message <text, 64 letters>
+{}
+
+at 0 0x00001562
+timed "Still no results (repeating)" day 71 every 14 for red humans
+    message <text, 210 letters>
+{}

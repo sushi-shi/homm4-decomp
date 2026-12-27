@@ -1,0 +1,14 @@
+at 0 0x0000019f
+timed "Starting text." day 1 for red blue green orange purple teal
+    message <text, 642 letters>
+{}
+
+at 0 0x00000460
+timed "Pirate taunt." day 8 for red blue green orange purple teal
+text(<text, 224 letters>)
+
+# object 1459, town, row 31, column 31, level 1
+
+at 0 0x00019aa0
+timed "Add Pirates to garrison." day 1 every 7 for everybody
+give_creature(garrison, pirate, 20)

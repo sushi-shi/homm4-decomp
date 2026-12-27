@@ -1,0 +1,20 @@
+at 3 0x000027d1
+placed "Menathat brings Harke's answer" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 1949 letters>)
+    rem_event
+}
+
+at 3 0x00002feb
+placed "Mirilass revealed at last - battle ensues" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 1179 letters>)
+    combat(this_army, elf 45, waspwort 20, faerie_dragon 2, sprite 120, fire_elemental 26, air_elemental 25, elf 45) {
+        lose(purple)
+    } else {
+        text(<text, 1881 letters>)
+        gosub("Set day that Elwin receives support (2 after Mirilass' capture)")
+        rem_event
+    }
+    rem_event
+}

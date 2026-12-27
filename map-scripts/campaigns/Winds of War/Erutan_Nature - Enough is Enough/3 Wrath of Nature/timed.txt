@@ -1,0 +1,61 @@
+at 2 0x000004b3
+timed "Starting event." day 1 for red blue green orange purple teal
+    message <text, 332 letters>
+{}
+
+at 2 0x0000063f
+timed "Elves report." day 2 for red blue green orange purple teal
+    message <text, 176 letters>
+{}
+
+at 2 0x0000072d
+timed "They're getting closer." day 112 for red blue green orange purple teal humans
+    message <text, 87 letters>
+{}
+
+at 2 0x000007cc
+timed "Reinforcements arrive, you lose." day 140 for red blue green orange purple teal humans
+    message <text, 155 letters>
+lose(current)
+
+# object 460, town, row 34, column 35, level 0
+
+at 2 0x00008644
+timed "Comp Bonus" day 7 every 7 for everybody computers
+    gives gold 3000 wood 8 ore 8 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    give_creature(garrison, monk, 6)
+    give_creature(garrison, archangel, 2)
+    give_creature(garrison, crossbowman, 35)
+    give_creature(garrison, ballista, 25)
+}
+
+# object 575, town, row 33, column 67, level 0
+
+at 2 0x0000b0e3
+timed "Forest creatures hear the call." day 7 every 7 for green humans
+    message <text, 58 letters>
+{
+    give_creature(garrison, sprite, 40)
+    give_creature(garrison, wolf, 40)
+    give_creature(garrison, elf, 20)
+    give_creature(garrison, unicorn, 10)
+    give_creature(garrison, phoenix, 2)
+    give_creature(garrison, gargantuan, 1)
+}
+
+# object 575, town, row 33, column 67, level 0
+
+at 2 0x0000b1e5
+timed "Comp Bonus." day 7 every 7 for purple computers
+    gives gold 10000
+give_creature(garrison, catapult, 2)
+
+# object 1023, army, row 50, column 38, level 0
+
+at 2 0x00014081
+timed "Army bonus" day 7 every 7 for everybody
+{
+    give_creature(this_army, monk, 3)
+    give_creature(this_army, pikeman, 15)
+}

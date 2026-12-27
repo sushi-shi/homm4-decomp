@@ -1,0 +1,51 @@
+# object 672, town, row 16, column 51, level 0
+
+at 0 0x0000c3b8
+lose_combat for everybody
+{
+    set_bool($chaos_town_captured, true)
+    rem_event
+}
+
+# object 677, town, row 47, column 28, level 0
+
+at 0 0x0000c673
+lose_combat for everybody
+{
+    give_artifact(opposing_army, four_leaf_clover)
+    rem_event
+}
+
+# object 934, town, row 36, column 3, level 0
+
+at 0 0x00010fd4
+lose_combat for everybody
+{
+    set_bool($might_town_captured, true)
+    rem_event
+}
+
+# object 1005, army, row 57, column 43, level 0
+
+at 0 0x000123c9
+begin_combat for everybody
+{
+    text(<text, 207 letters>)
+    rem_event
+}
+
+# object 1005, army, row 57, column 43, level 0
+
+at 0 0x000124d8
+lose_combat for everybody
+    message <text, 118 letters>
+set_bool($skeletons_defeated, true)
+
+# hero "Biggun" of object 1592, army, row 18, column 51, level 1
+
+at 0 0x0001de35
+lose_combat for everybody
+{
+    text(<text, 734 letters>)
+    win(opposing)
+}

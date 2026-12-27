@@ -1,0 +1,114 @@
+at 0 0x00000dca
+placed "Blacksmith" for red blue green orange purple teal humans
+    message <text, 96 letters>
+rem_event
+
+at 0 0x00000e65
+placed "Clover Field" for red blue green orange purple teal humans
+    message <text, 107 letters>
+rem_event
+
+at 0 0x00000f0d
+placed "Creature Banks" for red blue green orange purple teal humans
+    message <text, 361 letters>
+rem_event
+
+at 0 0x000010b5
+placed "Dwarven Mines" for red blue green orange purple teal humans
+    message <text, 134 letters>
+rem_event
+
+at 0 0x00001179
+placed "Fountain of Strength" for red blue green orange purple teal humans
+    message <text, 117 letters>
+rem_event
+
+at 0 0x00001233
+placed "Golem Factory" for red blue green orange purple teal humans
+    message <text, 390 letters>
+rem_event
+
+at 0 0x000013f7
+placed "Hydras ahead" for red blue green orange purple teal humans
+    message <text, 436 letters>
+rem_event
+
+at 0 0x000015e8
+placed "Learning Stone" for red blue green orange purple teal humans
+    message <text, 227 letters>
+rem_event
+
+at 0 0x0000170a
+placed "Level 1 Order Shrine" for red blue green orange purple teal humans
+    message <text, 289 letters>
+rem_event
+
+at 0 0x00001870
+placed "Mage Tower" for red blue green orange purple teal humans
+    message <text, 294 letters>
+rem_event
+
+at 0 0x000019d1
+placed "Medicine Wagon" for red blue green orange purple teal humans
+    message <text, 204 letters>
+rem_event
+
+at 0 0x00001adc
+placed "Movement" for red blue green orange purple teal humans
+    message <text, 827 letters>
+rem_event
+
+at 0 0x00001e50
+placed "Orcs ahead" for red blue green orange purple teal humans
+    message <text, 362 letters>
+rem_event
+
+at 0 0x00001ff5
+placed "Pikemen Ahead" for red blue green orange purple teal
+    message <text, 1199 letters>
+rem_event
+
+at 0 0x000024e2
+placed "Portals" for red blue green orange purple teal humans
+    message <text, 320 letters>
+rem_event
+
+at 0 0x0000265a
+placed "Sacred Fountain" for red blue green orange purple teal humans
+    message <text, 197 letters>
+rem_event
+
+at 0 0x0000275f
+placed "Sanctuary" for red blue green orange purple teal humans
+    message <text, 182 letters>
+rem_event
+
+at 0 0x0000284f
+placed "School of Magic" for red blue green orange purple teal humans
+    message <text, 363 letters>
+rem_event
+
+at 0 0x000029fa
+placed "Splitting an Army" for red blue green orange purple teal humans
+    message <text, 1338 letters>
+rem_event
+
+at 0 0x00002f76
+placed "Temple of Order" for red blue green orange purple teal humans
+    message <text, 164 letters>
+rem_event
+
+at 0 0x0000305a
+placed "Treasure Chest" for red blue green orange purple teal humans
+    message <text, 344 letters>
+rem_event
+
+at 0 0x000031f1
+placed "Wet Log Inn" for red blue green orange purple teal humans
+    message <text, 227 letters>
+rem_event
+
+at 0 0x00003310
+placed "Windmill" for red blue green orange purple teal humans
+    message <text, 293 letters>
+rem_event

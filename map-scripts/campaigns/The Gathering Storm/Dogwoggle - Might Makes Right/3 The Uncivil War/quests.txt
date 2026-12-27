@@ -1,0 +1,37 @@
+# object 1999, quest_guard, row 86, column 18, level 0
+
+at 2 0x00024c9e
+quest "Dogwoggle gate."
+    log <text, 80 letters>
+    proposal <text, 374 letters>
+    progress <text, 90 letters>
+    triggered {}
+    condition has_hero(this_army, "Dogwoggle") and is_imprisoned("Pratlan Blacksword")
+    question ""
+    completion text(<text, 176 letters>)
+
+# object 2375, quest_gate, row 90, column 32, level 1
+
+at 2 0x0002c386
+quest "Lone Dogwoggle gate."
+    log <text, 55 letters>
+    proposal <text, 64 letters>
+    progress <text, 104 letters>
+    triggered {}
+    condition has_hero(this_army, "Dogwoggle") and total_heroes(this_army) == 1
+
+# object 2446, seers_hut, row 126, column 58, level 0
+
+at 2 0x0002dda2
+quest "Dwarf quest"
+    log <text, 33 letters>
+    proposal <text, 178 letters>
+    progress <text, 35 letters>
+    triggered {}
+    condition materials(current, ore) >= 40
+    question <text, 103 letters>
+    completion {
+        take_material(current, ore 40)
+        give_artifact(this_army, fireproof_boots)
+    }
+    completed <text, 86 letters>

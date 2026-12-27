@@ -1,0 +1,15 @@
+# object 807, seers_hut, row 63, column 45, level 0
+
+at 0 0x0000f94e
+quest "Supply the farmer"
+    log <text, 54 letters>
+    proposal <text, 189 letters>
+    progress <text, 93 letters>
+    triggered {}
+    condition materials(current, gold) >= 5000 and materials(current, wood) >= 20 and materials(current, ore) >= 20
+    question <text, 90 letters>
+    completion {
+        take_material(current, gold 5000 wood 20 ore 20)
+        give_artifact(this_army, boots_of_speed)
+    }
+    completed <text, 47 letters>

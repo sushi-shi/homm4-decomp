@@ -1,0 +1,12 @@
+version 29, expansion 1, 152 x 152 x 2, seed of the terrain 0x71ca
+name Knight's Gauntlet
+difficulty 3, standard victory true, for several people false
+  colour 2: computer 0, towns [0, 1, 2, 3, 4, 5]
+  colour 3: computer 0, towns [0, 1, 2, 3, 4, 5]
+  colour 4: human 0, towns [0]
+  colour 5: computer 0, towns [0, 1, 2, 3, 4, 5]
+  team [2]
+  team [4]
+  team [5]
+  team [3]
+events: 1 timed, 0 triggerable, 0 continuous, 0 placed

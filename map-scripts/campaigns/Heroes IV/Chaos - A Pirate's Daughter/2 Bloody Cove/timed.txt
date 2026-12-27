@@ -1,0 +1,54 @@
+at 1 0x00000430
+timed "Opening Text" day 1 for red blue green orange purple teal
+text(<text, 4226 letters>)
+
+at 1 0x000014f2
+timed "Disable Standard Victory Condition" day 1 for red blue green orange purple teal humans
+{
+    disable_vc(orange)
+}
+
+at 1 0x00001552
+timed "Event 2 (Starting Text 2)" day 2 for red blue green orange purple teal
+text(<text, 1360 letters>)
+
+at 1 0x00001aef
+timed "Resources" day 7 every 14 for red blue green orange purple teal computers
+    gives gold 10000 wood 20 ore 20 crystal 20 sulfur 20 mercury 20 gems 20
+{}
+
+at 1 0x00001b29
+timed "Event 3" day 14 for red blue green orange purple teal
+text(<text, 1100 letters>)
+
+at 1 0x00001fb0
+timed "Event 4" day 19 for red blue green orange purple teal
+text(<text, 5083 letters>)
+
+at 1 0x000033c6
+timed "Event 5" day 21 for red blue green orange purple teal
+text(<text, 1338 letters>)
+
+at 1 0x0000393b
+timed "Event 6" day 24 for red blue green orange purple teal
+text(<text, 2012 letters>)
+
+at 1 0x00004152
+timed "Event 7" day 25 for red blue green orange purple teal
+text(<text, 2135 letters>)
+
+at 1 0x000049e4
+timed "Event 8" day 30 for red blue green orange purple teal
+text(<text, 1542 letters>)
+
+at 1 0x00005025
+timed "Event 9" day 32 for red blue green orange purple teal
+text(<text, 438 letters>)
+
+at 1 0x00005216
+timed "Event 10" day 37 for red blue green orange purple teal
+text(<text, 2372 letters>)
+
+at 1 0x00005b96
+timed "Event 11" day 40 for red blue green orange purple teal
+text(<text, 4293 letters>)

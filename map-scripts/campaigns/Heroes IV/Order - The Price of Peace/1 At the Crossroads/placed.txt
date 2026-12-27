@@ -1,0 +1,31 @@
+at 0 0x00001e9e
+placed "Dwarves Join" for red blue green orange purple teal humans
+{
+    text(<text, 307 letters>)
+    give_creature(this_army, dwarf, 18)
+    rem_event
+}
+
+at 0 0x00002033
+placed "Halflings Join" for red blue green orange purple teal humans
+{
+    text(<text, 433 letters>)
+    give_creature(this_army, halfling, 15)
+    rem_event
+}
+
+at 0 0x00002248
+placed "Joklut's Threat" for red blue green orange purple teal humans
+    message <text, 721 letters>
+rem_event
+
+at 0 0x00002559
+placed "Lorne's Bribe" for purple humans
+    message <text, 1940 letters>
+    gives gold 1000
+rem_event
+
+at 0 0x00002d2b
+placed "Over My Head" for red blue green orange purple teal humans
+    message <text, 634 letters>
+rem_event

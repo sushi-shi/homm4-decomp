@@ -1,0 +1,3 @@
+at 4 0x00002756
+triggerable "Gramin fence bomb"
+detonate("Gramin release bomb")

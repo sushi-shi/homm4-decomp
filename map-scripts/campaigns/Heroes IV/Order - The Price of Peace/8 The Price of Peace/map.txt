@@ -1,0 +1,13 @@
+version 27, expansion 0, 228 x 228 x 1, seed of the terrain 0x221f
+name The Price of Peace
+difficulty 1, standard victory false, for several people false
+  colour 0: computer 0, towns [5]
+  colour 1: computer 0, towns [1]
+  colour 2: computer 0, towns [3]
+  colour 4: human 0, towns [1]
+  colour 5: computer 0, towns [1]
+  team [4, 5]
+  team [1]
+  team [0]
+  team [2]
+events: 3 timed, 1 triggerable, 2 continuous, 4 placed

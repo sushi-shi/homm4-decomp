@@ -1,0 +1,105 @@
+# object 2553, quest_gate, row 103, column 54, level 0
+
+at 3 0x0002fae1
+quest "Blue Teleporter Gate"
+    log <text, 43 letters>
+    proposal <text, 114 letters>
+    progress <text, 88 letters>
+    triggered {}
+    condition is_color(current, blue)
+
+# object 3005, quest_gate, row 104, column 67, level 0
+
+at 3 0x00037731
+quest "Green Teleporter Gate"
+    log <text, 43 letters>
+    proposal <text, 109 letters>
+    progress <text, 77 letters>
+    triggered {}
+    condition is_color(current, blue)
+
+# object 3706, quest_gate, row 182, column 94, level 0
+
+at 3 0x000445f9
+quest "Purple Teleporter Gate"
+    log <text, 45 letters>
+    proposal <text, 116 letters>
+    progress <text, 88 letters>
+    triggered {}
+    condition is_color(current, purple)
+
+# object 3715, quest_gate, row 149, column 110, level 0
+
+at 3 0x00044f0b
+quest "Red Teleporter Gate"
+    log <text, 45 letters>
+    proposal <text, 111 letters>
+    progress <text, 77 letters>
+    triggered {}
+    condition is_color(current, purple)
+
+# object 5877, quest_guard, row 133, column 87, level 0
+
+at 3 0x0006a79a
+quest "Mermaid Guard"
+    log <text, 58 letters>
+    proposal <text, 440 letters>
+    progress <text, 125 letters>
+    triggered {}
+    condition is_eliminated(teal)
+    question ""
+    completion text(<text, 168 letters>)
+
+# object 6154, quest_gate, row 104, column 132, level 1
+
+at 3 0x00072334
+quest "The Medusa Warren"
+    log <text, 37 letters>
+    proposal <text, 198 letters>
+    progress <text, 110 letters>
+    triggered {}
+    condition has_hero(this_army, "Cyrca") and total_heroes(this_army) == 1 and total_creatures(this_army) == creatures(this_army, medusa)
+
+# object 6212, quest_gate, row 177, column 149, level 1
+
+at 3 0x0007368a
+quest "Underground Gate 3"
+    log <text, 21 letters>
+    proposal <text, 180 letters>
+    progress <text, 64 letters>
+    triggered {}
+    condition has_hero(this_army, "Cyrca")
+
+# object 6250, quest_gate, row 22, column 117, level 1
+
+at 3 0x00074544
+quest "Underground Gate"
+    log <text, 21 letters>
+    proposal <text, 156 letters>
+    progress <text, 54 letters>
+    triggered {}
+    condition has_hero(this_army, "Cyrca")
+
+# object 6535, quest_guard, row 105, column 11, level 0
+
+at 3 0x000797fe
+quest "Sea Guard"
+    log <text, 22 letters>
+    proposal <text, 139 letters>
+    progress <text, 130 letters>
+    triggered {}
+    condition has_hero(this_army, "Tawni Balfour")
+    question ""
+    completion {
+        text(<text, 248 letters>)
+    }
+
+# object 6723, quest_gate, row 149, column 101, level 1
+
+at 3 0x0007d4b6
+quest "Underground Gate 2"
+    log <text, 21 letters>
+    proposal <text, 156 letters>
+    progress <text, 54 letters>
+    triggered {}
+    condition has_hero(this_army, "Cyrca")

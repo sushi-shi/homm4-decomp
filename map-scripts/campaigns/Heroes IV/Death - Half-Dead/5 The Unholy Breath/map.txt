@@ -1,0 +1,8 @@
+version 27, expansion 0, 76 x 76 x 2, seed of the terrain 0x4f76
+name The Unholy Breath
+difficulty 3, standard victory true, for several people false
+  colour 0: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 4: human 0, towns [2]
+  team [4]
+  team [0]
+events: 6 timed, 0 triggerable, 4 continuous, 6 placed

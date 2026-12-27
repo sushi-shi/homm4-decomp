@@ -1,0 +1,9 @@
+# object 1558, quest_gate, row 121, column 207, level 0
+
+at 1 0x000221ad
+quest "Southeast Gate"
+    log <text, 85 letters>
+    proposal <text, 153 letters>
+    progress <text, 107 letters>
+    triggered {}
+    condition has_hero(this_army, "Tawni Balfour") and is_eliminated(blue) and is_eliminated(green) and is_eliminated(purple)

@@ -1,0 +1,36 @@
+at 4 0x000049c5
+placed "5 Days" for red blue green orange purple teal humans
+{
+    if (not ($Mer_Queen_First == -32767)) {} else {
+        set_bool($Monster_First, true)
+        set_num($MonsterFirst, day)
+    }
+    rem_event
+}
+
+at 4 0x00004a78
+placed "Mer-Queen" for red blue green orange purple teal humans
+{
+    text(<text, 2004 letters>) with {
+        take_material(current, gold 5000)
+    }
+    set_num($Mer_Queen_First, day)
+    set_bool($OtherEvent, true)
+    rem_event
+}
+
+at 4 0x000052fe
+placed "Relics" for red blue green orange purple teal humans
+{
+    text(<text, 609 letters>)
+    rem_event
+}
+
+at 4 0x000055a7
+placed "Sea Monster" for red blue green orange purple teal humans
+{
+    if ($OtherEvent) {} else {
+        text(<text, 719 letters>)
+    }
+    rem_event
+}

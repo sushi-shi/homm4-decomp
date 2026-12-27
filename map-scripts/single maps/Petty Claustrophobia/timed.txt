@@ -1,0 +1,23 @@
+at 0 0x0000015d
+timed "Starting Nature text" day 1 for red blue green orange purple teal
+if (is_color(current, teal)) text(<text, 627 letters>)
+
+at 0 0x0000042f
+timed "Starting Death text" day 1 for red blue green orange purple teal
+if (is_color(current, red)) text(<text, 404 letters>)
+
+at 0 0x00000621
+timed "Starting Life text" day 1 for red blue green orange purple teal
+if (is_color(current, blue)) text(<text, 467 letters>)
+
+# object 190, town, row 43, column 30, level 0
+
+at 0 0x00004136
+timed "Starting text" day 1 for everybody
+text(<text, 467 letters>)
+
+# object 190, town, row 43, column 30, level 0
+
+at 0 0x0000434a
+timed "Give 25 ore" day 1 for everybody
+give_material(owner, ore 25)

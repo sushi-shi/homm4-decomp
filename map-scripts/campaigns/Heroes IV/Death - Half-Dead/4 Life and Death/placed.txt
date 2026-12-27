@@ -1,0 +1,16 @@
+at 3 0x00002f7e
+placed "Ambush" for red humans
+{
+    if (is_color(current, red)) {
+        text(<text, 218 letters>)
+        combat(this_army, venom_spawn 10, none, vampire 15, archdevil 4, vampire 15, none, venom_spawn 10) text(<text, 234 letters>)
+        rem_event
+    }
+}
+
+at 3 0x000031f3
+placed "Life Shield" for red humans
+if ($Life_Shield) {
+    text(<text, 442 letters>)
+    rem_event
+}

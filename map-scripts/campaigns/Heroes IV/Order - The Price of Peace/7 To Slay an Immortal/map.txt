@@ -1,0 +1,11 @@
+version 27, expansion 0, 152 x 152 x 2, seed of the terrain 0xd17
+name To Slay an Immortal
+difficulty 1, standard victory false, for several people false
+  colour 0: computer 0, towns [2]
+  colour 1: computer 0, towns [5]
+  colour 2: computer 0, towns [3]
+  colour 4: human 0, towns [1]
+  colour 5: computer 0, towns [3]
+  team [4]
+  team [0, 1, 2, 5]
+events: 2 timed, 0 triggerable, 1 continuous, 9 placed

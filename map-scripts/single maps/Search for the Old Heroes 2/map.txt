@@ -1,0 +1,15 @@
+version 28, expansion 1, 152 x 152 x 2, seed of the terrain 0xf9b
+name Search for the Old Heroes 2
+difficulty 3, standard victory false, for several people false
+  colour 0: computer 0, towns [5]
+  colour 1: human 0, towns [0, 1, 5]
+  colour 2: computer 0, towns [4]
+  colour 3: computer 0, towns [3]
+  colour 4: computer 0, towns [1, 2]
+  colour 5: computer 0, towns [1]
+  team [4]
+  team [1]
+  team [0, 2]
+  team [3]
+  team [5]
+events: 4 timed, 1 triggerable, 1 continuous, 4 placed

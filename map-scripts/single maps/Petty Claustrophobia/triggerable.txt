@@ -1,0 +1,4 @@
+at 0 0x00000853
+triggerable "Loss message - all"
+    message <text, 151 letters>
+{}

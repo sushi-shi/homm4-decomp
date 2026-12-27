@@ -1,0 +1,6 @@
+at 0 0x00000933
+placed "Exiting southern pass - winning the game." for red blue green orange purple teal humans
+if (has_hero(this_army, "Agraynel") and has_hero(this_army, "Alita Eventide") and has_hero(this_army, "Bohb") and has_hero(this_army, "Dogwoggle") and has_hero(this_army, "Kozuss")) {
+    text(<text, 181 letters>)
+    win(current)
+}

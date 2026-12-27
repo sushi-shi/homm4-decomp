@@ -1,0 +1,15 @@
+at 0 0x00001d33
+continuous "Loss Condition"
+set_vc_text(current, <text, 23 letters>)
+
+at 0 0x00001d6e
+continuous "Loss Message"
+set_l_msg(current, <text, 65 letters>)
+
+at 0 0x00001dcf
+continuous "Victory Condition"
+set_vc_text(current, <text, 25 letters>)
+
+at 0 0x00001e0f
+continuous "Victory Message"
+set_v_msg(current, <text, 106 letters>)

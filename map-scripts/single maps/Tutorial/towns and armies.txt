@@ -1,0 +1,43 @@
+# object 53, mine, row 34, column 16, level 0
+
+at 0 0x000044be
+entered for everybody humans
+{
+    text(<text, 616 letters>)
+    rem_event
+}
+
+# object 820, mine, row 50, column 15, level 0
+
+at 0 0x0001167c
+entered for everybody humans
+{
+    text(<text, 508 letters>)
+    rem_event
+}
+
+# object 957, army, row 56, column 23, level 0
+
+at 0 0x0001437f
+begin_combat for everybody humans
+{
+    text(<text, 1179 letters>)
+    rem_event
+}
+
+# object 1003, army, row 25, column 28, level 0
+
+at 0 0x00015520
+begin_combat for everybody humans
+    message <text, 295 letters>
+rem_event
+
+# object 1093, army, row 14, column 28, level 0
+
+at 0 0x00016e00
+lose_combat for everybody
+{
+    text(<text, 7 letters>)
+    win(blue)
+    rem_event
+}

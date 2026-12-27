@@ -1,0 +1,81 @@
+# object 7042, seers_hut, row 93, column 73, level 0
+
+at 0 0x000807a5
+quest "Foreign recruiter quest"
+    log <text, 53 letters>
+    proposal <text, 237 letters>
+    progress <text, 79 letters>
+    triggered {}
+    condition creatures(this_army, elf) >= 30
+    question <text, 181 letters>
+    completion {
+        take_creature(this_army, elf, 30)
+        give_material(current, gold 6000 mercury 20 gems 20)
+    }
+    completed <text, 43 letters>
+
+# object 7071, seers_hut, row 88, column 181, level 0
+
+at 0 0x00081406
+quest "Foreign recruiter quest"
+    log <text, 53 letters>
+    proposal <text, 237 letters>
+    progress <text, 79 letters>
+    triggered {}
+    condition creatures(this_army, elf) >= 30
+    question <text, 181 letters>
+    completion {
+        take_creature(this_army, elf, 30)
+        give_material(current, gold 6000 mercury 20 gems 20)
+    }
+    completed <text, 43 letters>
+
+# object 7129, seers_hut, row 213, column 197, level 0
+
+at 0 0x00082873
+quest "Social Science Quest"
+    log <text, 56 letters>
+    proposal <text, 252 letters>
+    progress <text, 89 letters>
+    triggered {}
+    condition creatures(this_army, centaur) >= 40
+    question <text, 186 letters>
+    completion {
+        take_creature(this_army, centaur, 40)
+        give_material(current, gold 6000 crystal 20 gems 20)
+    }
+    completed <text, 21 letters>
+
+# object 7876, seers_hut, row 146, column 126, level 0
+
+at 0 0x00091461
+quest "Trader Quest."
+    log <text, 53 letters>
+    proposal <text, 280 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition creatures(this_army, mage) >= 25
+    question <text, 143 letters>
+    completion {
+        take_creature(this_army, mage, 25)
+        give_material(current, gold 5000)
+        give_artifact(this_army, snipers_crossbow)
+    }
+    completed <text, 29 letters>
+
+# object 7929, seers_hut, row 200, column 163, level 0
+
+at 0 0x00092a98
+quest "Cave quest."
+    log <text, 51 letters>
+    proposal <text, 193 letters>
+    progress <text, 59 letters>
+    triggered {}
+    condition creatures(this_army, cerberus) >= 18
+    question <text, 135 letters>
+    completion {
+        take_creature(this_army, cerberus, 18)
+        give_material(current, gold 5000)
+        give_artifact(this_army, wand_of_fire)
+    }
+    completed <text, 19 letters>

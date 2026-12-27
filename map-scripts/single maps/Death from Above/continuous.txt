@@ -1,0 +1,20 @@
+at 0 0x000000f5
+continuous "orange death"
+{
+    if (is_eliminated(orange)) set_num($Deaths, $Deaths + 1)
+    if (is_eliminated(orange)) rem_event
+}
+
+at 0 0x00000179
+continuous "purple death"
+{
+    if (is_eliminated(purple)) set_num($Deaths, $Deaths + 1)
+    if (is_eliminated(purple)) rem_event
+}
+
+at 0 0x000001fd
+continuous "red death"
+{
+    if (is_eliminated(red)) set_num($Deaths, $Deaths + 1)
+    if (is_eliminated(red)) rem_event
+}

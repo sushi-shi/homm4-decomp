@@ -1,0 +1,8 @@
+at 0 0x00002ef6
+continuous "Win"
+{
+    if (owns_town(orange, "Frigiston") and owns_town(orange, "Yanathrae")) {
+        text(<text, 680 letters>)
+        win(orange)
+    }
+}

@@ -1,0 +1,60 @@
+# object 736, quest_guard, row 75, column 142, level 0
+
+at 0 0x0000dba1
+quest "Alita Gate"
+    log <text, 29 letters>
+    proposal <text, 111 letters>
+    progress <text, 74 letters>
+    triggered {}
+    condition has_hero(this_army, "Alita Eventide")
+    question ""
+    completion text(<text, 168 letters>)
+
+# object 787, quest_gate, row 136, column 82, level 0
+
+at 0 0x0000ee43
+quest "Hero Gate."
+    log <text, 57 letters>
+    proposal <text, 124 letters>
+    progress <text, 67 letters>
+    triggered {}
+    condition has_hero(this_army, "Allenvale") and has_hero(this_army, "Alita Eventide")
+
+# object 976, seers_hut, row 67, column 115, level 0
+
+at 0 0x0001298d
+quest "Dwarven Farmer."
+    log <text, 113 letters>
+    proposal <text, 226 letters>
+    progress <text, 72 letters>
+    triggered {}
+    condition has_artifact(this_army, dwarven_hammer) and has_artifact(this_army, dwarven_shield)
+    question <text, 81 letters>
+    completion {
+        rem_artifact(this_army, dwarven_shield, dwarven_hammer)
+        give_material(current, gold 8000 crystal 5 sulfur 5 mercury 5 gems 5)
+    }
+    completed <text, 54 letters>
+
+# object 1115, quest_gate, row 84, column 15, level 0
+
+at 0 0x0001508e
+quest "Guard Gate."
+    log <text, 66 letters>
+    proposal <text, 125 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition has_hero(this_army, "Alita Eventide") and has_hero(this_army, "Allenvale") and total_creatures(this_army) == 0
+
+# object 1572, seers_hut, row 75, column 87, level 0
+
+at 0 0x0001e0de
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""

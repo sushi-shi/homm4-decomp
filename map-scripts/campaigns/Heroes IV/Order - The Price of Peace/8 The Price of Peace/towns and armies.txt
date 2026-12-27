@@ -1,0 +1,37 @@
+# object 3957, carryover_hero, row 103, column 207, level 0
+
+at 7 0x00049764
+lose_combat for everybody
+lose(purple)
+
+# object 3958, carryover_hero, row 112, column 208, level 0
+
+at 7 0x00049893
+lose_combat for everybody
+lose(purple)
+
+# object 3963, army, row 9, column 114, level 0
+
+at 7 0x00049a85
+lose_combat for everybody
+{
+    give_artifact(opposing_army, mind_shield)
+    text(<text, 1750 letters>)
+    rem_event
+}
+
+# hero "Gavin Magnus" of object 4510, army, row 160, column 66, level 0
+
+at 7 0x00053cb7
+begin_combat for everybody
+if (has_artifact(opposing_army, mind_shield)) {} else lose(opposing)
+
+# hero "Gavin Magnus" of object 4510, army, row 160, column 66, level 0
+
+at 7 0x00053cff
+lose_combat for everybody
+if (is_color(opposing, purple)) {
+    text(<text, 3731 letters>)
+    win(purple)
+    rem_event
+}

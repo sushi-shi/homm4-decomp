@@ -1,0 +1,23 @@
+at 0 0x00000789
+placed "Allenvale rumor" for red blue green orange purple teal humans
+{
+    text(<text, 184 letters>)
+    rem_event
+}
+
+at 0 0x00000892
+placed "Bandit Ambush." for red blue green orange purple teal
+{
+    text(<text, 156 letters>)
+    combat(this_army, none, none, none, bandit 150) {
+        text(<text, 81 letters>)
+        lose(blue)
+    } else no_op
+}
+
+at 0 0x000009fd
+placed "Win" for red blue green orange purple teal humans
+if (has_hero(this_army, "Alita Eventide") and has_hero(this_army, "Allenvale")) {
+    text(<text, 338 letters>)
+    win(current)
+}

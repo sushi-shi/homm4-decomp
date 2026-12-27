@@ -1,0 +1,12 @@
+# object 967, random_town, row 36, column 6, level 0
+
+at 0 0x00011e13
+timed "Gothree tribe start." day 1 for everybody
+    message <text, 582 letters>
+text("")
+
+# object 1051, random_town, row 7, column 35, level 0
+
+at 0 0x00013c4e
+timed "Lilysic start." day 1 for everybody
+text(<text, 448 letters>)

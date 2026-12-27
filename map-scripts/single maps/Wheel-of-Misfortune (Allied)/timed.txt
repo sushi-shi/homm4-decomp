@@ -1,0 +1,4 @@
+at 0 0x000000ca
+timed "Starting Event." day 1 for red blue green orange purple teal
+    message <text, 95 letters>
+{}

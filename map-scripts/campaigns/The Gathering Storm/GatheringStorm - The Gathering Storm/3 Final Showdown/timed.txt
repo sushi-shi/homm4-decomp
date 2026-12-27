@@ -1,0 +1,20 @@
+at 2 0x00000432
+timed "Timed Event" day 1 for red blue green orange purple teal
+    message <text, 289 letters>
+{}
+
+at 2 0x0000058f
+timed "Timed Event" day 57 for red blue green orange purple teal
+    message <text, 287 letters>
+{}
+
+# object 964, army, row 80, column 50, level 0
+
+at 2 0x00012bf9
+timed "Creature buffer" day 2 every 2 for red computers
+{
+    give_creature(this_army, goblin_knight, 2)
+    give_creature(this_army, evil_sorceress, 1)
+    give_creature(this_army, gargantuan, 1)
+    give_creature(this_army, dark_champion, 1)
+}

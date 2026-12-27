@@ -1,0 +1,6 @@
+at 0 0x000009be
+continuous "Find the Frost Hammer and win."
+if (owns_hero(current, "Dogwoggle") and has_artifact(current, frost_hammer)) {
+    text(<text, 483 letters>)
+    win(current)
+}

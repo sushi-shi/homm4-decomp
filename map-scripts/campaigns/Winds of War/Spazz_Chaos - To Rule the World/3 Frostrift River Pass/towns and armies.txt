@@ -1,0 +1,5 @@
+# object 1691, town, row 92, column 35, level 0
+
+at 2 0x0001cb1c
+lose_combat for orange humans
+win(orange)

@@ -1,0 +1,6 @@
+# object 2326, army, row 77, column 16, level 0
+
+at 0 0x0002b391
+win_combat for everybody
+    message <text, 146 letters>
+lose(orange)

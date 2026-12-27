@@ -1,0 +1,19 @@
+at 7 0x00000432
+timed "Starting Text." day 1 for red blue green orange purple teal humans
+    message <text, 1782 letters>
+rem_event
+
+at 7 0x00000b6b
+timed "Initialize variable" day 1 for red blue green orange purple teal
+set_bool($Tharjisdead, false)
+
+at 7 0x00000bc6
+timed "Emilia musing." day 2 for red blue green orange purple teal humans
+    message <text, 851 letters>
+rem_event
+
+# object 3957, carryover_hero, row 103, column 207, level 0
+
+at 7 0x000497bc
+timed "Give Sword of the Gods." day 1 for everybody
+give_artifact(this, sword_of_the_gods)

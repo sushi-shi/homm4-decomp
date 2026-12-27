@@ -1,0 +1,5 @@
+at 1 0x000010b9
+triggerable "Mountains"
+{
+    detonate("Mountains")
+}

@@ -1,0 +1,16 @@
+version 29, expansion 2, 152 x 152 x 1, seed of the terrain 0x64f6
+name Six Lords at War
+difficulty 1, standard victory true, for several people true
+  colour 0: human 0, towns [2]
+  colour 1: human 0, towns [0]
+  colour 2: human 0, towns [4]
+  colour 3: human 0, towns [5]
+  colour 4: human 0, towns [3]
+  colour 5: human 0, towns [1]
+  team [2]
+  team [1]
+  team [0]
+  team [3]
+  team [4]
+  team [5]
+events: 1 timed, 0 triggerable, 0 continuous, 0 placed

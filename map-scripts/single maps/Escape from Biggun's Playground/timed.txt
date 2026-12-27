@@ -1,0 +1,16 @@
+at 0 0x000001c9
+timed "Disable standard victory" day 1 for red blue green orange purple teal
+disable_vc(current)
+
+at 0 0x00000218
+timed "Starting text" day 1 for red blue green orange purple teal
+    message <text, 627 letters>
+{}
+
+# object 1541, town, row 66, column 32, level 0
+
+at 0 0x0001c9c4
+timed "Give extra gold, ore, and wood" day 1 for everybody
+{
+    give_material(owner, gold 5000 wood 10 ore 10)
+}

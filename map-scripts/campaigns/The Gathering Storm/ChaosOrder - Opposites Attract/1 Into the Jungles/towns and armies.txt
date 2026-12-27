@@ -1,0 +1,5 @@
+# object 784, army, row 43, column 107, level 0
+
+at 0 0x000101e7
+begin_combat for everybody
+if (is_human(opposing)) change_owner(red)

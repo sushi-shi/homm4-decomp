@@ -1,0 +1,28 @@
+# object 138, seers_hut, row 88, column 119, level 0
+
+at 1 0x0000325f
+quest "High Druid abode."
+    log <text, 109 letters>
+    proposal <text, 201 letters>
+    progress <text, 89 letters>
+    triggered {}
+    condition materials(current, gold) >= 12000 and has_hero(this_army, "Erutan Revol") and materials(current, gems) >= 20
+    question <text, 110 letters>
+    completion {
+        take_material(current, gold 12000 gems 20)
+        give_artifact(this_army, emerald_longbow)
+    }
+    completed <text, 58 letters>
+
+# object 1858, seers_hut, row 33, column 93, level 0
+
+at 1 0x00023e98
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""

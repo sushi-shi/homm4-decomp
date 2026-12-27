@@ -1,0 +1,12 @@
+version 27, expansion 0, 228 x 228 x 1, seed of the terrain 0x434a
+name Unhappy Times
+difficulty 3, standard victory true, for several people false
+  colour 0: computer 0, towns [0, 1, 2, 3, 4, 5]
+  colour 1: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 2: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 3: human 0, towns [0, 1, 2, 3, 4, 5]
+  team [0]
+  team [1]
+  team [2]
+  team [3]
+events: 4 timed, 0 triggerable, 4 continuous, 0 placed

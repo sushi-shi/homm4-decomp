@@ -1,0 +1,68 @@
+# hero "Joklut Jawbreaker" of object 2348, army, row 35, column 94, level 0
+
+at 0 0x0002bbff
+lose_combat for everybody
+{
+    text(<text, 1555 letters>)
+    rem_event
+}
+
+# object 3274, army, row 104, column 84, level 0
+
+at 0 0x0003d6e0
+begin_combat for everybody humans
+    message <text, 469 letters>
+rem_event
+
+# object 3274, army, row 104, column 84, level 0
+
+at 0 0x0003d8e4
+lose_combat for everybody
+{
+    give_artifact(opposing_army, leprechauns_ring)
+    rem_event
+}
+
+# object 3445, army, row 10, column 76, level 0
+
+at 0 0x00040a02
+lose_combat for everybody
+rem_event
+
+# hero "Gurt" of object 3446, army, row 112, column 71, level 0
+
+at 0 0x00040b04
+lose_combat for everybody
+{
+    text(<text, 528 letters>)
+    rem_event
+}
+
+# object 3446, army, row 112, column 71, level 0
+
+at 0 0x00040dca
+lose_combat for everybody
+rem_event
+
+# object 3473, town, row 77, column 132, level 0
+
+at 0 0x000415ea
+lose_combat for everybody
+{
+    text(<text, 605 letters>)
+    set_num($Purpletaketown, day)
+    if (is_color(owner, purple)) rem_event
+}
+
+# hero "Emilia" of object 3508, army, row 70, column 136, level 0
+
+at 0 0x0004284c
+lose_combat for everybody
+lose(owner)
+
+# object 3537, army, row 86, column 107, level 0
+
+at 0 0x00043494
+begin_combat for everybody humans
+    message <text, 261 letters>
+{}

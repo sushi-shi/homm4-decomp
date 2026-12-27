@@ -1,0 +1,20 @@
+# object 84, town, row 62, column 23, level 0
+
+at 0 0x00001b06
+entered for teal computers
+    gives gold 5000 wood 50 ore 50 crystal 55 sulfur 70 mercury 50 gems 50
+{}
+
+# object 85, town, row 115, column 89, level 0
+
+at 0 0x00001c41
+entered for red computers
+    gives gold 5000 wood 11 ore 16 crystal 10 sulfur 5 mercury 13 gems 35
+{}
+
+# object 86, town, row 72, column 95, level 0
+
+at 0 0x00001d7c
+entered for teal computers
+    gives gold 2500 wood 40 ore 40 crystal 44 sulfur 50 mercury 40 gems 40
+{}

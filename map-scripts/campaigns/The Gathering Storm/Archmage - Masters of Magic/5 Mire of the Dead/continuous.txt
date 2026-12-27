@@ -1,0 +1,3 @@
+at 4 0x0000062b
+continuous "Continuous Event - check for win"
+if (has_artifact(blue, staff_of_disruption)) win(blue)

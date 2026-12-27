@@ -1,0 +1,38 @@
+at 0 0x000001b0
+timed "Starting text - both players" day 1 for red blue green orange purple teal
+    message <text, 371 letters>
+{}
+
+at 0 0x00000370
+timed "Set loss message for both red and blue players" day 1 for red blue green orange purple teal
+set_l_msg(current, <text, 335 letters>)
+
+at 0 0x00000525
+timed "Set Red win condition description" day 1 for red blue green orange purple teal
+set_vc_text(red, <text, 26 letters>)
+
+at 0 0x0000059a
+timed "Set Blue win condition description" day 1 for red blue green orange purple teal
+set_vc_text(blue, <text, 25 letters>)
+
+at 0 0x0000060f
+timed "Set Blue loss condition description" day 1 for red blue green orange purple teal
+set_lc_text(blue, <text, 63 letters>)
+
+at 0 0x000006ab
+timed "Set Red loss condition description" day 1 for red blue green orange purple teal
+set_lc_text(red, <text, 62 letters>)
+
+# object 1319, town, row 69, column 81, level 0
+
+at 0 0x00019143
+timed "Spy info" day 3 for everybody
+    message <text, 353 letters>
+{}
+
+# object 1420, town, row 83, column 66, level 0
+
+at 0 0x0001c329
+timed "Spy info" day 3 for everybody
+    message <text, 355 letters>
+{}

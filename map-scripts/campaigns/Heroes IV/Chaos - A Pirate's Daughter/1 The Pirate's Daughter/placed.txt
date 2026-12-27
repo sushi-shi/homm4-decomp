@@ -1,0 +1,13 @@
+at 0 0x00003205
+placed "Landing" for red blue green orange purple teal humans
+{
+    text(<text, 1624 letters>)
+    rem_event
+}
+
+at 0 0x000038a6
+placed "Yanathrae" for red blue green orange purple teal humans
+{
+    text(<text, 2065 letters>)
+    rem_event
+}

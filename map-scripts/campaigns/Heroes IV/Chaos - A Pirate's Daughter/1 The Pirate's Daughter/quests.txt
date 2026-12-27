@@ -1,0 +1,31 @@
+# object 1093, quest_gate, row 144, column 161, level 0
+
+at 0 0x00016efc
+quest "Eastern Hillside"
+    log <text, 43 letters>
+    proposal <text, 109 letters>
+    progress <text, 77 letters>
+    triggered {}
+    condition is_color(current, blue)
+
+# object 1603, quest_guard, row 88, column 134, level 0
+
+at 0 0x00021503
+quest "Ocean"
+    log <text, 29 letters>
+    proposal <text, 188 letters>
+    progress <text, 64 letters>
+    triggered {}
+    condition has_hero(this_army, "Tawni Balfour")
+    question <text, 131 letters>
+    completion {}
+
+# object 5109, quest_gate, row 160, column 154, level 0
+
+at 0 0x0005f903
+quest "Western Hillside"
+    log <text, 43 letters>
+    proposal <text, 114 letters>
+    progress <text, 88 letters>
+    triggered {}
+    condition is_color(current, blue)

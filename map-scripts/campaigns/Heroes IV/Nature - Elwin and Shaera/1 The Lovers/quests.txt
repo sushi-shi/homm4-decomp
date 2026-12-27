@@ -1,0 +1,37 @@
+# object 215, seers_hut, row 77, column 94, level 0
+
+at 0 0x00009e98
+quest "Desert Hut"
+    log <text, 92 letters>
+    proposal <text, 219 letters>
+    progress <text, 63 letters>
+    triggered {}
+    condition is_dead("Ruvian") and has_artifact(this_army, ring_of_strength)
+    question ""
+    completion {
+        rem_artifact(this_army, ring_of_strength)
+        text(<text, 62 letters>) with {
+            give_artifact(this_army, arrow_of_stunning)
+        }
+    }
+    completed <text, 56 letters>
+
+# object 1540, quest_gate, row 26, column 62, level 0
+
+at 0 0x0002093f
+quest "Dolphin Jump Gate"
+    log <text, 32 letters>
+    proposal <text, 94 letters>
+    progress <text, 61 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin")
+
+# object 2279, quest_gate, row 53, column 74, level 0
+
+at 0 0x0002da67
+quest "Dolphin Jump Gate"
+    log <text, 32 letters>
+    proposal <text, 94 letters>
+    progress <text, 61 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin")

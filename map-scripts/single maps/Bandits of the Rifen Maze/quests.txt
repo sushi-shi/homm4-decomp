@@ -1,0 +1,13 @@
+# object 4188, quest_guard, row 104, column 121, level 0
+
+at 0 0x0004dc5b
+quest "Two hero gate."
+    log <text, 65 letters>
+    proposal <text, 162 letters>
+    progress <text, 86 letters>
+    triggered {}
+    condition has_hero(this_army, "Eckens") and has_hero(this_army, "Severasta")
+    question ""
+    completion {
+        text(<text, 120 letters>)
+    }

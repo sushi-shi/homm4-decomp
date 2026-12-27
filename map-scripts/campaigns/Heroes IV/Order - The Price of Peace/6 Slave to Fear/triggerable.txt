@@ -1,0 +1,10 @@
+# object 1561, creature_dwelling, row 67, column 137, level 0
+
+at 5 0x0001deb1
+triggerable "Genies" for everybody
+{
+    {
+        change_owner(purple)
+        rem_event
+    }
+}

@@ -1,0 +1,7 @@
+at 0 0x000002db
+triggerable "Beowulf Arrives in Underworld"
+text(<text, 195 letters>)
+
+at 0 0x000003e9
+triggerable "Beowulf Lands"
+text(<text, 189 letters>)

@@ -1,0 +1,38 @@
+at 2 0x00000463
+timed "Intro" day 1 for red humans
+    message <text, 1078 letters>
+{}
+
+at 2 0x000008cf
+timed "More than one war" day 8 for red humans
+    message <text, 402 letters>
+{}
+
+at 2 0x00000aa3
+timed "A call to arms" day 15 for red humans
+    message <text, 207 letters>
+{}
+
+at 2 0x00000bb1
+timed "Heroes on the hunt" day 22 for red humans
+    message <text, 316 letters>
+{}
+
+at 2 0x00000d30
+timed "The enemy is weak" day 29 for red humans
+    message <text, 479 letters>
+{}
+
+at 2 0x00000f51
+timed "Reminder of objectives (repeating)" day 43 every 14 for red humans
+    message <text, 274 letters>
+{}
+
+# object 5107, army, row 101, column 37, level 0
+
+at 2 0x00058677
+timed "Weekly troops for hero party" day 8 every 7 for purple
+{
+    give_creature(this_army, catapult, 1)
+    give_creature(this_army, champion, 1)
+}

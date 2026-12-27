@@ -1,0 +1,61 @@
+# object 302, quest_guard, row 23, column 27, level 0
+
+at 3 0x00005f92
+quest "Defeat Dragon Quest."
+    log <text, 63 letters>
+    proposal <text, 206 letters>
+    progress <text, 92 letters>
+    triggered {}
+    condition $DefeatedDragons
+    question ""
+    completion text(<text, 155 letters>)
+
+# object 332, quest_guard, row 48, column 28, level 0
+
+at 3 0x00006995
+quest "Behemoth Quest."
+    log <text, 51 letters>
+    proposal <text, 178 letters>
+    progress <text, 43 letters>
+    triggered {}
+    condition $DefeatedBehemoths
+    question ""
+    completion text(<text, 120 letters>)
+
+# object 871, quest_gate, row 41, column 37, level 1
+
+at 3 0x0001088a
+quest "Death's Head Cult Gate"
+    log <text, 47 letters>
+    proposal ""
+    progress ""
+    triggered {}
+    condition is_computer(current)
+
+# object 1137, quest_guard, row 69, column 34, level 1
+
+at 3 0x00016065
+quest "Impress the guards."
+    log <text, 86 letters>
+    proposal <text, 212 letters>
+    progress <text, 64 letters>
+    triggered {}
+    condition has_hero(this_army, "Alita Eventide") and has_artifact(this_army, ring_of_light) and has_artifact(this_army, cloak_of_darkness)
+    question ""
+    completion text(<text, 116 letters>)
+
+# object 1174, seers_hut, row 12, column 36, level 0
+
+at 3 0x00016e18
+quest "Retired Necromancer offer."
+    log <text, 74 letters>
+    proposal <text, 412 letters>
+    progress <text, 130 letters>
+    triggered {}
+    condition has_artifact(this_army, demonary)
+    question <text, 77 letters>
+    completion {
+        rem_artifact(this_army, demonary)
+        give_artifact(this_army, cloak_of_darkness)
+    }
+    completed <text, 47 letters>

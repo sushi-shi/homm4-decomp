@@ -1,0 +1,22 @@
+at 2 0x00002965
+placed "Elwin is being followed after leaving glen" for red blue green orange purple teal
+{
+    text(<text, 1668 letters>)
+    give_creature(this_army, white_tiger, 8)
+    rem_event
+}
+
+at 2 0x00003069
+placed "Elwin leaves glen" for red blue green orange purple teal
+{
+    text(<text, 291 letters>)
+    set_num($Elwin_leaves_glen, day)
+    rem_event
+}
+
+at 2 0x00003200
+placed "Message from Aranorn - Elwin a criminal?" for red blue green orange purple teal
+{
+    text(<text, 1614 letters>)
+    rem_event
+}

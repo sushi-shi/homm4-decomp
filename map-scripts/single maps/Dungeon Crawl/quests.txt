@@ -1,0 +1,9 @@
+# object 2390, quest_gate, row 38, column 66, level 0
+
+at 0 0x0002d2b7
+quest "Deep Dead Gate."
+    log <text, 54 letters>
+    proposal <text, 70 letters>
+    progress <text, 47 letters>
+    triggered {}
+    condition is_computer(blue)

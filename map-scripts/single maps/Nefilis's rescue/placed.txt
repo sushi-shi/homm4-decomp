@@ -1,0 +1,6 @@
+at 0 0x0000036b
+placed "Spotting Nefilis." for red blue green orange purple teal humans
+{
+    text(<text, 123 letters>)
+    rem_event
+}

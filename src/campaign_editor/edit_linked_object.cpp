@@ -32,7 +32,7 @@ namespace
 
 	private:
 		t_edit_adv_object_context const&       m_context;
-		t_owned_ptr<DLGTEMPLATE>               m_template;
+		t_dialog_template                      m_template;
 		bool                                   m_changed;
 		t_editor_linked_object&                m_object;
 		t_owned_ptr<t_linked_object_link_pane> m_link_pane;

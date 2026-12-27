@@ -982,6 +982,7 @@ rva	size	kind	name	unit	evidence
 0x358e0	0xa	function	??1?$t_owned_array@Ut_point@t_tile_info@t_metatile_map@@@@QAE@XZ	-	referent
 0x358e0	0xa	function	??1?$t_owned_ptr@D@@QAE@XZ	-	referent
 0x358e0	0xa	function	??1?$t_owned_ptr@UDLGTEMPLATE@@@@QAE@XZ	-	referent
+0x358e0	0xa	function	??1t_dialog_template@@QAE@XZ	-	referent
 0x358e0	0xa	function	??1t_tile_info@t_metatile_map@@QAE@XZ	-	referent
 0x35e80	0x69	function	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z	-	body
 0x35ef0	0x2e	function	?_Ucopy@?$vector@HV?$allocator@H@std@@@std@@IAEPAHPBH0PAH@Z	-	body
@@ -3297,13 +3298,13 @@ rva	size	kind	name	unit	evidence
 0x11e370	0x20	function	_$E219	edit_gateway	body
 0x1211e0	0xdc	function	?_Xran@?$bitset@$01@std@@ABEXXZ	-	referent
 0x127b00	0x1e	function	??_Gt_linked_object_properties_dialog@?%c:\work\campaign_editor\edit_linked_object.cpp@@UAEPAXI@Z	-	referent
-0x127b20	0x5e	function	??1t_linked_object_properties_dialog@?%c:\work\campaign_editor\edit_linked_object.cpp@@UAE@XZ	-	referent
+0x127b20	0x5e	function	??1t_linked_object_properties_dialog@?%c:\work\campaign_editor\edit_linked_object.cpp@@UAE@XZ	-	body
 0x127c40	0x99	function	?edit_linked_object@@YI_NPAVCWnd@@AAVt_editor_linked_object@@ABVt_edit_adv_object_context@@@Z	-	referent
 0x127ce0	0x20	function	_$E218	edit_linked_object	body
 0x127d00	0x23b	function	?edit_obelisk@@YI_NPAVCWnd@@AAVt_editor_obelisk@@ABVt_edit_adv_object_context@@@Z	-	referent
 0x128360	0xc0	function	?edit_obelisk_marker@@YI_NPAVCWnd@@AAVt_editor_obelisk_marker@@ABVt_edit_adv_object_context@@@Z	-	referent
 0x128670	0x1e	function	??_Gt_ownable_properties_dialog@?%c:\work\campaign_editor\edit_ownable_adv_object.cpp@@UAEPAXI@Z	-	referent
-0x128690	0x5e	function	??1t_ownable_properties_dialog@?%c:\work\campaign_editor\edit_ownable_adv_object.cpp@@UAE@XZ	-	referent
+0x128690	0x5e	function	??1t_ownable_properties_dialog@?%c:\work\campaign_editor\edit_ownable_adv_object.cpp@@UAE@XZ	-	body
 0x1287e0	0xa5	function	?edit_ownable_adv_object@@YI_NPAVCWnd@@AAVt_editor_ownable_adv_object@@ABVt_edit_adv_object_context@@@Z	-	referent
 0x128890	0x20	function	_$E216	edit_ownable_adv_object	body
 0x12aec0	0x12	function	?_Tidy@?$bitset@$06@std@@AAEXK@Z	-	body

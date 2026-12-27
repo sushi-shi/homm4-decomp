@@ -199,7 +199,7 @@ namespace
 		{
 			DLGITEMTEMPLATE           plain;
 			t_dialog_item_template_ex extended;
-		} m_header;
+		}                 m_header;
 		bool              m_class_is_string;
 		WORD              m_class_ordinal;
 		std::wstring      m_class_name;
@@ -317,18 +317,18 @@ struct t_dialog_template_data::t_impl
 	{
 		DLGTEMPLATE          plain;
 		t_dialog_template_ex extended;
-	} m_header;
-	bool                                m_menu_is_string;
-	WORD                                m_menu_ordinal;
-	std::wstring                        m_menu_name;
-	bool                                m_class_is_string;
-	WORD                                m_class_ordinal;
-	std::wstring                        m_class_name;
-	std::string                         m_title;
-	WORD                                m_font_size;
-	WORD                                m_font_weight;
-	WORD                                m_font_italic_and_charset;
-	std::wstring                        m_font_name;
+	}                                  m_header;
+	bool                               m_menu_is_string;
+	WORD                               m_menu_ordinal;
+	std::wstring                       m_menu_name;
+	bool                               m_class_is_string;
+	WORD                               m_class_ordinal;
+	std::wstring                       m_class_name;
+	std::string                        m_title;
+	WORD                               m_font_size;
+	WORD                               m_font_weight;
+	WORD                               m_font_italic_and_charset;
+	std::wstring                       m_font_name;
 	std::vector<t_shared_ptr<t_item> > m_items;
 };
 
@@ -436,7 +436,7 @@ t_dialog_template_data::~t_dialog_template_data()
 }
 
 VA(0x004d7880, 0x487)
-void t_dialog_template_data::create_template(t_owned_ptr<DLGTEMPLATE>& result) const
+void t_dialog_template_data::create_template(t_dialog_template& result) const
 {
 	t_impl const&     impl = *m_impl;
 	bool              extended = impl.is_extended();
@@ -494,8 +494,8 @@ void t_dialog_template_data::create_template(t_owned_ptr<DLGTEMPLATE>& result) c
 		impl.m_items[i]->write(buffer, extended);
 	}
 
-	void*                    memory = malloc(buffer.size());
-	t_owned_ptr<DLGTEMPLATE> new_template(static_cast<DLGTEMPLATE*>(memory));
+	void*             memory = malloc(buffer.size());
+	t_dialog_template new_template(memory);
 
 	if (memory == NULL)
 		throw std::bad_alloc();
@@ -581,7 +581,7 @@ void translate(t_dialog_template_data& data, std::string const& table_name)
 }
 
 VA(0x004d8340, 0x1d9)
-void create_dialog_template(UINT id, std::string const& table_name, t_owned_ptr<DLGTEMPLATE>& result)
+void create_dialog_template(UINT id, std::string const& table_name, t_dialog_template& result)
 {
 	t_dialog_template_data data(id);
 

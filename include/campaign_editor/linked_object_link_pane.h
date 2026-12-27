@@ -1,7 +1,7 @@
 #ifndef LINKED_OBJECT_LINK_PANE_H
 #define LINKED_OBJECT_LINK_PANE_H
 
-#include "owned_ptr.h"
+#include "dialog_template_data.h"
 
 class t_edit_adv_object_context;
 class t_editor_linked_object;
@@ -29,7 +29,7 @@ protected:
 
 private:
 	t_edit_adv_object_context const& m_context;
-	t_owned_ptr<DLGTEMPLATE>         m_template;
+	t_dialog_template                m_template;
 	CButton                          m_none_button;
 	CComboBox                        m_town_box;
 	CButton                          m_town_button;

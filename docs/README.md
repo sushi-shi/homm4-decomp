@@ -18,6 +18,7 @@ These notes follow the English Complete 3.0 for Windows.
 | What did the add-ons change in the rules and the program? | [What changed since the first release](versions.md) |
 | Which code is older than Heroes IV? | [What Heroes IV took from Heroes III](heroes3.md) |
 | How large can a map, an army or a number be? | [Limits of the engine](engine-limits.md) |
+| How are the integers named, and how does a branch with `long` come in? | [Integer types](integer-types.md) |
 | Where does a map or a saved game keep something? | [File formats](formats/README.md) |
 | Which heroes and artifacts come into the next map of a campaign? | [From one scenario to the next](formats/campaigns.md) |
 | What do the computers of a network game send each other? | [Messages of the network game](formats/network.md) |

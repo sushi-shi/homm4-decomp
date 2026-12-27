@@ -19,6 +19,8 @@ release. Machine code may change.
   divides by a constant, and the quotient differs in the last bit. In new
   code, calculate in `double`, use `float` only for what is stored, and take
   a number that can pass the range of `int` through a 64-bit integer first.
+- Name integers by size, `i32`, `u8` and so on ([Integer types](docs/integer-types.md)).
+  Merge a branch that has the original types with `tools/fixed_ints.py merge`.
 - Keep documented bugs in the default build. Use `#if HOMM4_FIX_BUGS` for all
   optional fixes. Document each trigger in
   [Optional fixes](docs/optional-fixes.md) and check both settings. The switch

@@ -18,6 +18,11 @@ class t_editor_script_action_enumeration_client
 {
 public:
 	virtual void receive(t_editor_script_action const& action, t_script_context context) = 0;
+
+protected:
+	~t_editor_script_action_enumeration_client()
+	{
+	}
 };
 
 class t_editor_script_expression_enumeration_client
@@ -25,6 +30,11 @@ class t_editor_script_expression_enumeration_client
 public:
 	virtual void receive(t_editor_script_boolean_expression const& expression, t_script_context context) = 0;
 	virtual void receive(t_editor_script_numeric_expression const& expression, t_script_context context) = 0;
+
+protected:
+	~t_editor_script_expression_enumeration_client()
+	{
+	}
 };
 
 class t_editor_triggerable_event_name_enumeration_client
@@ -37,6 +47,11 @@ class t_editor_hero_name_enumeration_client
 {
 public:
 	virtual void receive(std::string const& name) = 0;
+
+protected:
+	~t_editor_hero_name_enumeration_client()
+	{
+	}
 };
 
 #endif

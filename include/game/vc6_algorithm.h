@@ -29,7 +29,7 @@ int const k_vc6_sort_insertion_limit = 16;
 //
 //   2 4 7 9 [5]  ->  2 4 5 7 9
 template <class t_iterator, class t_value, class t_less>
-inline void vc6_insert_before(t_iterator position, t_value const& value, t_less less)
+inline void vc6_insert_before(t_iterator position, t_value value, t_less less)
 {
 	t_iterator previous = position;
 
@@ -63,7 +63,7 @@ inline void vc6_insertion_sort(t_iterator first, t_iterator last, t_less less)
 
 // The middle one of three values.
 template <class t_value, class t_less>
-inline t_value vc6_median(t_value const& left, t_value const& middle, t_value const& right, t_less less)
+inline t_value vc6_median(t_value left, t_value middle, t_value right, t_less less)
 {
 	if (less(left, middle))
 	{
@@ -86,8 +86,9 @@ void vc6_sort_parts(t_iterator first, t_iterator last, t_less less)
 {
 	while (last - first > k_vc6_sort_insertion_limit)
 	{
-		typename std::iterator_traits<t_iterator>::value_type pivot
-			= vc6_median(*first, *(first + (last - first) / 2), *(last - 1), less);
+		typedef typename std::iterator_traits<t_iterator>::value_type t_value;
+
+		t_value    pivot = vc6_median<t_value, t_less>(*first, *(first + (last - first) / 2), *(last - 1), less);
 		t_iterator low = first;
 		t_iterator high = last;
 
@@ -149,7 +150,7 @@ inline void vc6_sort(t_iterator first, t_iterator last)
 
 // Moves the value up from the hole towards the top while its parent is less.
 template <class t_iterator, class t_value, class t_less>
-inline void vc6_heap_move_up(t_iterator first, int hole, int top, t_value const& value, t_less less)
+inline void vc6_heap_move_up(t_iterator first, int hole, int top, t_value value, t_less less)
 {
 	for (int parent = (hole - 1) / 2; top < hole && less(*(first + parent), value); parent = (hole - 1) / 2)
 	{

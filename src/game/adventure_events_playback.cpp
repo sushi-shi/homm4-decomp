@@ -43,7 +43,7 @@ void t_adventure_event_playback::stop()
 
 	t_event_list const& events = m_map->get_events_list();
 
-	if (m_event != events.end() && m_event != 0)
+	if (m_event != events.end() && m_event != t_event_list::const_iterator())
 		m_event->get()->cancel_event();
 	m_event = events.end();
 }

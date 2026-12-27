@@ -572,10 +572,10 @@ void t_requires_building::ai_distribute_value(t_town const* town, float value, f
 	{
 		values[m_building] += value;
 
-		t_counted_ptr<t_requires> requires = k_requirements[town->get_type()][m_building];
+		t_counted_ptr<t_requires> required = k_requirements[town->get_type()][m_building];
 
-		if (requires)
-			requires->ai_distribute_value(town, value, values);
+		if (required)
+			required->ai_distribute_value(town, value, values);
 	}
 }
 
@@ -744,10 +744,10 @@ void ai_distribute_value_to_requirements(t_town* town, t_town_building building,
 	if (!town->is_legal(building) || town->has(building))
 		return;
 
-	t_counted_ptr<t_requires> requires = k_requirements[town->get_type()][building];
+	t_counted_ptr<t_requires> required = k_requirements[town->get_type()][building];
 
-	if (requires != 0)
-		requires->ai_distribute_value(town, values[building], result);
+	if (required != 0)
+		required->ai_distribute_value(town, values[building], result);
 }
 
 static void init_requirements()
@@ -846,11 +846,11 @@ bool t_town::can_build(t_town_building building) const
 	if (!is_legal(building) || m_buildings[building])
 		return false;
 
-	t_counted_ptr<t_requires> requires = k_requirements[m_type][building];
+	t_counted_ptr<t_requires> required = k_requirements[m_type][building];
 
-	if (requires == 0)
+	if (required == 0)
 		return true;
-	return requires->test(this);
+	return required->test(this);
 }
 
 void t_town::buy_building(t_town_building building)
@@ -2733,12 +2733,12 @@ void t_town::setup_school_skills(t_skill_set allowed_skills, t_skill_set require
 		unsigned int number = random(skills->count());
 		t_skill_type skill = static_cast<t_skill_type>(0);
 
-		while (!skills->at(skill))
+		while (!skills->test(skill))
 			enum_incr(skill);
 		while (number != 0)
 		{
 			enum_incr(skill);
-			while (!skills->at(skill))
+			while (!skills->test(skill))
 				enum_incr(skill);
 			number--;
 		}

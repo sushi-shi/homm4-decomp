@@ -128,7 +128,7 @@ namespace
 	void t_bitmap16_scaler::accumulate_src_row(unsigned short const* src, int height)
 	{
 		int           dest_x = 0;
-		t_work_pixel* work_pixel = m_work_row.begin();
+		t_work_pixel* work_pixel = m_work_row.data();
 		int           x = 0;
 		int           next_x;
 		int           width;
@@ -168,7 +168,7 @@ namespace
 		unsigned short* pixel = dest;
 		t_work_pixel*   work_pixel;
 
-		for (work_pixel = m_work_row.begin(); work_pixel != m_work_row.end(); work_pixel++)
+		for (work_pixel = m_work_row.data(); work_pixel != m_work_row.data() + m_work_row.size(); work_pixel++)
 		{
 			t_work_pixel& sum = *work_pixel;
 			unsigned char red = sum.red / m_dest_area;
@@ -345,7 +345,7 @@ static void insert_in_draw_order(t_battlefield& battlefield, t_abstract_combat_o
 			continue;
 		object_position = object->get_list_position();
 		other_position = other->get_list_position();
-		if (other_position == 0)
+		if (other_position == t_combat_object_list::iterator())
 			continue;
 		objects_end = battlefield.objects_end();
 		object_position++;

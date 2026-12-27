@@ -1,41 +1,46 @@
-# Complete 3.0 engine
+# New World
 
-This is the hand-edited `engine-complete-3.0` branch. Keep changes small
-and reviewable. The default game should behave like the English Complete 3.0
-release. Machine code may change.
+This is the hand-edited `new-world` branch: Heroes IV Complete for Linux and
+the browser, with one build (CMake, Ninja, Clang, C++20). It must feel like
+the original, but it need not do the same to the last digit.
+[Porting](docs/porting.md) has the design.
 
-## Compatibility
+## What must stay
 
-- Prefer clearer control flow, safer interfaces and incremental C++17
-  migration. Keep the Visual C++ 6.0 and Clang C++17 builds working. Both use
-  the standard library of Visual C++ 6.0.
-- Preserve file layouts, numeric IDs, maps, campaigns, saved games, network
-  messages and random number consumption. For example, an early return that
-  skips a random draw can change every later battle roll. Keep the results of
-  floating-point arithmetic, which the computer players compare.
-- Floating point: the original works every float expression out in double and
-  rounds it only where it stores the value. Keep a multiplication by a
-  reciprocal (`x * 0.01f`, `x * (1.0 / 200.0)`) as it is: the original never
-  divides by a constant, and the quotient differs in the last bit. In new
-  code, calculate in `double`, use `float` only for what is stored, and take
-  a number that can pass the range of `int` through a 64-bit integer first.
-- Name integers by size, `i32`, `u8` and so on ([Integer types](docs/integer-types.md)).
-  Merge a branch that has the original types with `tools/fixed_ints.py merge`.
-- Keep documented bugs in the default build. Use `#if HOMM4_FIX_BUGS` for all
-  optional fixes. Document each trigger in
-  [Optional fixes](docs/optional-fixes.md) and check both settings. The switch
-  defaults to off.
-- Build with the commands in [README.md](README.md). Exercise the changed
-  behavior against the reference where possible.
-- Change only the lines that a change needs. Each export of the generated
-  branch is merged in here, and reformatted code conflicts with it.
+- The rules a player knows: costs, damage, growth, what a skill, a spell or
+  a place does, and how strong the computer players are.
+- Maps, campaigns and saved games of the original open and play on. Preserve
+  file layouts and numeric IDs, and check a record that goes into a file at
+  compile time ([tests/engine_types.cpp](tests/engine_types.cpp)).
+- Two runs of one recorded session are equal. The tests rest on it.
+
+The last digits of a calculation, the order of equal things and the exact
+random sequence may differ from Complete 3.0. A number that no longer fits
+its type may not: a player would see it.
+
+## How to work here
+
+- A system's name, header or `#if` stands only in its folder below
+  `src/platform`. The game asks through `include/platform`; the test
+  `one_door` checks it.
+- What the port cannot do yet is reported, never skipped in silence.
+- `HOMM4_FIX_BUGS` is on. Add a fix that Windows can use on the engine
+  branch, with its entry in [Optional fixes](docs/optional-fixes.md).
+- Name integers by size, `i32`, `u8` and so on
+  ([Integer types](docs/integer-types.md)). In new code, calculate in
+  `double` and use `float` only for what is stored.
+- Change only the lines that a change needs. The engine branch is merged in
+  here, and reformatted code conflicts with it.
+- Test without a window and without sound, with a time limit:
+  [Build and run](docs/porting.md#build-and-run).
 
 ## Where changes go
 
-Base compatible engine PRs on `engine-complete-3.0`. Correct a mistake in
-the reconstruction on `decomp-complete-3.0` first. The generated
-`source-complete-3.0` is the byte-exact reference.
+Small improvements and fixes that Windows can use belong on
+`engine-complete-3.0`. Correct a mistake in the reconstruction on
+`decomp-complete-3.0` first. The generated `source-complete-3.0` is the
+byte-exact reference.
 
 The [publication commands](https://github.com/sushi-shi/homm4-decomp/blob/decomp-complete-3.0/docs/tooling/ripple.md)
-run from a checkout of `decomp-complete-3.0`. Merge source into engine and
-adapt incoming fixes to the hand-edited code. Never regenerate this branch.
+run from a checkout of `decomp-complete-3.0`. The engine branch comes in with
+`tools/standard_cxx.py merge` and `tools/after_merge.sh`.

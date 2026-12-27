@@ -129,6 +129,12 @@ inline std::streambuf& operator<<(std::streambuf& stream, i32 const& value)
 	return stream;
 }
 
+inline std::streambuf& operator<<(std::streambuf& stream, u32 const& value)
+{
+	if (write(stream, &value, sizeof(value)) != sizeof(value))
+		throw t_streambuf_write_failure();
+	return stream;
+}
 
 inline std::streambuf& operator<<(std::streambuf& stream, bool const& value)
 {
@@ -140,13 +146,6 @@ inline std::streambuf& operator<<(std::streambuf& stream, bool const& value)
 inline std::streambuf& operator<<(std::streambuf& stream, std::string const& value)
 {
 	if (!write_string16(stream, value))
-		throw t_streambuf_write_failure();
-	return stream;
-}
-
-inline std::streambuf& operator<<(std::streambuf& stream, u32 const& value)
-{
-	if (write(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_write_failure();
 	return stream;
 }

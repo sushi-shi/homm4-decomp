@@ -203,7 +203,12 @@ void send_necromancy_results(t_player* player, t_hero* healer, t_creature_array 
 	{
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_necromancy_results);
 
+#if HOMM4_FIX_BUGS
+		// A skill without a result is left out, as at the computer of the victor.
+		if (healer != 0 && !resurrected.empty())
+#else
 		if (healer != 0)
+#endif
 		{
 			put<bool>(*message, true);
 			if (!healer->write(*message) || !resurrected.write(*message))
@@ -211,7 +216,11 @@ void send_necromancy_results(t_player* player, t_hero* healer, t_creature_array 
 		}
 		else
 			put<bool>(*message, false);
+#if HOMM4_FIX_BUGS
+		if (necromancer != 0 && !undead.empty())
+#else
 		if (necromancer != 0)
+#endif
 		{
 			put<bool>(*message, true);
 			if (!necromancer->write(*message) || !undead.write(*message))

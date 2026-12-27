@@ -287,6 +287,15 @@ protected:
 	void        show_town_dialog(t_town* town);
 	void        spellbook_click(t_button* button);
 	void        show_local_player();
+#if HOMM4_FIX_BUGS
+public:
+	void show_new_local_player() // for request_player(), which is no member
+	{
+		show_local_player();
+	}
+
+protected:
+#endif
 	void        start_human_turn();
 	void        system_menu(t_button* button);
 	void        thieves_guild();

@@ -189,6 +189,10 @@ void t_castle_window::material_update()
 
 static i32 const k_statistic_font_size = 12; // of the growth, the statistics and the costs of a creature
 
+// The panel of one creature in the castle window: name, growth, the model, which is a button,
+// the icons and numbers of the statistics, three places for the cost and four for abilities.
+// The layers describe the first panel, "Monster_1"; the others are shifted from it to
+// `position`. The quantity and the statistics are filled in at the end.
 void t_castle_window::create_creature_window(t_screen_rect& position, t_creature_type type, t_town_building building,
                                              i32 quantity, i32 index)
 {

@@ -14,8 +14,6 @@
 #include "owned_adv_object.h"
 #include "player_color.h"
 
-class t_abstract_adventure_map;
-
 class t_quest_origin_site : public t_stationary_adventure_object
 {
 public:

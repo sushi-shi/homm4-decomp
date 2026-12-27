@@ -198,6 +198,10 @@ bool t_abstract_tile::write(std::streambuf& stream) const
 	return true;
 }
 
+// Reads the tile into temporary values and changes the tile only if all of them were valid.
+// Version 1 brings the rock terrain, version 2 the new numbers of the terrains (older ones are
+// translated), version 3 what each team sees with two bits a team, and version 4 the wider form
+// that also holds how well a team sees through stealth.
 bool t_abstract_tile::read(std::streambuf& stream, i32 version)
 {
 	assert(version >= 0 && version <= 4);

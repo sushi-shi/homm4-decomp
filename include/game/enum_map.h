@@ -30,7 +30,8 @@ class t_enum_map : public t_enum_map_base
 public:
 	t_enum_map(t_char_ptr_pair const* begin, t_char_ptr_pair const* end, t_enum size, t_enum default_value);
 
-	std::string operator[](t_enum value) const;
+	// The name itself, not a copy: get_keyword() gives out a pointer to its letters.
+	std::string const& operator[](t_enum value) const;
 	// The default if no value has that name. Case does not matter.
 	t_enum operator[](std::string name) const;
 	bool   find(std::string name, t_enum& value) const;
@@ -57,7 +58,7 @@ t_enum t_enum_map<t_enum>::operator[](std::string name) const
 }
 
 template <class t_enum>
-std::string t_enum_map<t_enum>::operator[](t_enum value) const
+std::string const& t_enum_map<t_enum>::operator[](t_enum value) const
 {
 	return m_names[value];
 }

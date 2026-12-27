@@ -63,6 +63,14 @@ t_map_point_3d t_play_combat_flight::advance()
 	return result;
 }
 
+// Moves the flying creature one frame for every delay that has passed. While the creature still
+// stands, a step either ends the flight, if it is at the goal (its influence returns, the gate
+// may close, it goes into a tower that stands there, and the handler is called), or starts the
+// take-off towards the first waypoint; a creature without the ability to fly then gets a
+// separate shadow on the ground, "flight." and the size of its footprint, in place of its own.
+// In the air the walk animation repeats and the other two hold their last frame; when the
+// frames of a stretch are used up the next waypoint is taken, or at the goal the creature
+// stands again, the separate shadow goes and the sound stops.
 void t_play_combat_flight::on_idle()
 {
 	u32  now = get_time();
@@ -240,6 +248,13 @@ void t_play_combat_flight::compute_next_waypoint()
 	}
 }
 
+// Plans the frames up to the next waypoint. A flight is the take-off, whole turns of the walk
+// animation and the landing, each of which covers a fixed distance; the number of turns is what
+// fits into the rest of the way, one more if what is left over is more than twice take-off and
+// landing together, and the distances are then scaled to the real length. Under the Flight
+// spell a turn covers at least 80. If the part the present animation covers ends before the
+// waypoint, the waypoint is pulled back to there; if it would pass a waypoint that is not the
+// goal, the frames are cut in proportion, and the obstacle of that waypoint counts as passed.
 void t_play_combat_flight::compute_distances(i32 frame)
 {
 	i32                      prewalk_distance = 0;

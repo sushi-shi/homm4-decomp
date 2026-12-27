@@ -883,6 +883,10 @@ void t_town::create_building(t_town_building building)
 	update_state();
 	update_spells();
 	learn_spells(this);
+#if HOMM4_FIX_BUGS
+	if (building == k_building_grail)
+		update_spells_of_order_towns(true);
+#endif
 	switch (building)
 	{
 	case k_building_academy:
@@ -2422,6 +2426,11 @@ void t_town::set_owner(i32 player_number)
 		get_owner()->add_town(this);
 	t_adventure_map* map = get_map();
 
+#if HOMM4_FIX_BUGS
+	// A town of Order that changes hands comes to a Great Library, or brings its own.
+	if (map != 0)
+		update_spells_of_order_towns(true);
+#endif
 	if (map != 0 && map->get_current_player().is_local())
 		process_timed_events(*get_map(), false);
 	m_treasury_income = 0;
@@ -2456,6 +2465,9 @@ void t_town::initialize(t_adventure_map& map)
 	assert(m_school_skills.empty() || get_type() == k_town_order || get_type() == k_town_life);
 	assert(m_spells.empty() || get_type() != k_town_might);
 	update_spells();
+#if HOMM4_FIX_BUGS
+	update_spells_of_order_towns(false);
+#endif
 	if (m_legal_buildings[k_building_shipyard])
 	{
 		t_adv_map_point point;
@@ -2697,6 +2709,34 @@ void t_town::update_spells()
 		m_spells[i].is_available = true;
 	}
 }
+
+#if HOMM4_FIX_BUGS
+// The Great Library opens all levels in every town of Order that its owner has. update_spells()
+// asks for it, so the other towns are told when the Library is built or a town changes hands, and
+// when a map begins with the Library in a town that comes after them. The heroes in the garrisons
+// learn the new spells as those of a town do when something is built there, but not when the map
+// begins: no garrison learns then.
+void t_town::update_spells_of_order_towns(bool teach)
+{
+	t_player* owner = get_owner();
+
+	if (m_type != k_town_order || owner == 0 || !owner->gets_global_grail_effects(k_town_order))
+		return;
+
+	t_town_list* towns = owner->get_towns();
+
+	for (t_town_list::iterator i = towns->begin(); i != towns->end(); i++)
+	{
+		t_town* town = i->get();
+
+		if (town->m_type != k_town_order || town->m_spells.empty())
+			continue;
+		town->update_spells();
+		if (teach)
+			town->learn_spells(town);
+	}
+}
+#endif
 
 // The skills that the seminary or the university of the town teaches.
 void t_town::setup_school_skills(t_skill_set allowed_skills, t_skill_set required_skills, t_skill_set map_skills)
@@ -3237,6 +3277,11 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 	{
 		if (!same_team(get_owner(), finder.get_army()->get_owner()))
 		{
+#if HOMM4_FIX_BUGS
+			// Without a hero the army cannot take the town, as a shipyard knows.
+			if (finder.get_army()->get_living_hero_count() == 0)
+				return;
+#endif
 			t_adventure_tile& tile = get_map()->get_adv_tile(point); // Never read: only get_map() is called
 			t_adv_map_point   position;
 

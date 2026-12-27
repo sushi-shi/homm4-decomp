@@ -181,6 +181,11 @@ void t_army_dialog_base::get_transfer_costs(i32& creature_cost, i32& army_cost) 
 	army_cost = 0;
 }
 
+// The ring of slots for the creatures that the dialog is about, and below it one for a second
+// army if there is one. Alone, the ring takes the single layout, moves down by half of the room
+// left under it, and the buttons that move a stack between the rings are hidden. With two, the
+// button upwards is a tombstone if the lower army has only dead; the one downwards is a
+// tombstone if the upper creatures are all dead, and else differs by whether they are an army.
 void t_army_dialog_base::create_creature_windows()
 {
 	t_screen_point                    origin(0, 0);
@@ -327,6 +332,10 @@ t_toggle_button* t_army_dialog_base::create_toggle_button(std::string const& nam
 	return button;
 }
 
+// The icons of the statistics, each at its layer in the bitmaps of the dialog. The four for
+// attack and defense take their help from the block of the army screen, the others from the
+// shared block. Then the windows for morale and luck, the portrait, which is a button, the
+// icons of artifacts and skills, and the scrollbar, which starts without a range.
 void t_army_dialog_base::create_icons()
 {
 	t_screen_point         origin(0, 0);
@@ -393,6 +402,11 @@ void t_army_dialog_base::create_icons()
 	m_scrollbar->set_handler(bound_handler(*this, &t_army_dialog_base::scrollbar_move));
 }
 
+// The buttons of the dialog and their keys: Enter closes, the three formations, dismissing and
+// the spellbook have keys from the texts of the game, and the arrow keys up and down move a
+// stack between the two armies. Each of these two moves has its looks on one spot (plain,
+// tombstone, and downwards also garrison), as the potions have their two buttons; which of
+// them shows depends on the state of the dialog.
 void t_army_dialog_base::create_buttons()
 {
 	t_screen_rect       rect;
@@ -627,6 +641,11 @@ void t_army_dialog_base::create_skill_icons()
 
 static i32 const k_statistic_font_size = 14; // of the spell points and all that follows them
 
+// The text windows for the name, the class and the statistics, black with a light grey shadow,
+// each in the rectangle of its layer. Name and class are 16 high, the text of a creature 20 and
+// the statistics 14; experience, morale and luck take the height of their rectangle as the size
+// of the font. Class, spell points and experience show only for a hero, the creature's text
+// only without one.
 void t_army_dialog_base::create_text_boxes()
 {
 	t_screen_rect rect;

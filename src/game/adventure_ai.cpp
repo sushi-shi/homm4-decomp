@@ -289,6 +289,10 @@ void request_player(t_adventure_map& map, t_player const* player, bool always)
 	map.clear_selection();
 	ok_dialog(replace_keywords(k_next_player, "%player_name", player->get_name()));
 	map.set_local_player(number);
+#if HOMM4_FIX_BUGS
+	// The gold, the materials and the lists of towns and armies are those of the new player.
+	frame->show_new_local_player();
+#endif
 	frame->update();
 }
 
@@ -1052,6 +1056,12 @@ bool t_adventure_ai::get_next_army()
 	return best != 0;
 }
 
+// One move of the computer's current army. An alternate destination noted before is tried first
+// and nothing else. Otherwise the army looks for the best destination within the movement it
+// has left, and after a failure looks farther by twice its full movement, in five searches at
+// most and four if it has moved already; the last army that has not moved yet, an army in
+// danger and a player about to lose look without a limit at once. An army that finds nothing,
+// or that has moved before and now stays where it was, sleeps.
 void t_adventure_ai::move_current_army()
 {
 	assert(m_army != 0);
@@ -1256,7 +1266,7 @@ float t_adventure_ai::calculate_value_of_location(t_adv_map_point const& point)
 
 	if (!m_urgent_destinations.empty()
      && std::find(m_urgent_destinations.begin(), m_urgent_destinations.end(), point) != m_urgent_destinations.end())
-		return data.value - data.move_cost / 10000.0f;
+		return data.value - data.move_cost * 0.0001f;
 
 	float danger = (*m_danger_map)[danger_index];
 	float total_danger = danger + data.danger;
@@ -1529,6 +1539,11 @@ void t_adventure_ai::mark_army_on_distance_map(t_army* army)
 	}
 }
 
+// Builds the map of the danger for the current army: every army, every garrison of a town and
+// every garrison of a player of another team adds what the current army would lose in a fight
+// with it to the cells that it can reach. Those of the own team, of an eliminated player and
+// the dead add nothing. The first pass of a turn also raises the bounty on each of them for
+// the objects of the player that lie within its reach.
 void t_adventure_ai::build_danger_map()
 {
 #line 1636
@@ -2691,7 +2706,7 @@ float t_adventure_ai::get_product_value(t_town* town, t_town_building building)
 	case k_building_fort:
 	case k_building_citadel:
 	case k_building_castle:
-		result += town->ai_value(true) / 100.0f;
+		result += town->ai_value(true) * 0.01f;
 		break;
 	case k_building_dwelling_1:
 	case k_building_dwelling_2:
@@ -3120,6 +3135,13 @@ t_ai_army_builder::t_ai_army_builder(t_adventure_ai const& ai, t_creature_array 
 	build_initial_armies(army, other);
 }
 
+// The division to start from. An army with a patrol radius or with an importance other than
+// normal is fixed: two such armies cannot change at all. With one of them, or with an army of
+// only dead, both stay as they are, and the fixed army or the one beside the dead is locked
+// stack by stack; both also stay as they are, without a lock, if they have more than two
+// heroes together. Otherwise the stacks of both are put together, the best first; if they are
+// more than seven, those in front go to the weak army, and the seven that follow to the
+// strong one.
 void t_ai_army_builder::build_initial_armies(t_creature_array const& army, t_creature_array const& other)
 {
 	m_strong_army.clear();
@@ -3539,6 +3561,11 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 	return result.first->second;
 }
 
+// The cells that take the value of the object on the map of the values, worked out once for
+// each object and kept. The search for them starts at the object if it fills one cell. For a
+// larger one it starts at every open cell beside a trigger cell from which a step in that
+// direction sets something off, and the place of the object itself comes into the list too.
+// From there the search goes on without a limit of movement.
 std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_adventure_map* map, t_adventure_object const* object,
                                                                         t_player* player)
 {

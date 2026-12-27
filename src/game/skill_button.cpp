@@ -80,7 +80,11 @@ void create_frame_button(t_button* button, t_cached_ptr<t_bitmap_group> const& f
 	layer = frames->find("highlighted");
 	image = new t_bitmap_layer_window(layer, t_screen_point(0, 0), window);
 	window->set_size_from_children();
+#if HOMM4_FIX_BUGS
+	button->set_highlighted_image(window);
+#else
 	button->set_pressed_image(window);
+#endif
 }
 
 void create_framed_skill(t_skill const& skill, t_screen_point const& point, t_cached_ptr<t_bitmap_group> const& frames,

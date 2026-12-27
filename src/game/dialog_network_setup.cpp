@@ -235,6 +235,10 @@ t_screen_rect t_network_setup::find_rect(std::string const& name) const
 	return layer->get_rect();
 }
 
+// Shows a map that was chosen for a new game: its name, the two conditions, and one panel for
+// each colour that takes part, sorted by team. Every panel starts as a computer, so the seat of
+// the local player is given up too, and the panels that are left over are hidden. A map
+// without players hides them all.
 void t_network_setup::set_map_header(t_map_header const& header)
 {
 	m_local_panel = 0;
@@ -429,6 +433,11 @@ void t_network_setup::create_game_type_icon()
 	}
 }
 
+// The player panels, numbered from one, and the game settings below them. Only the host of a
+// new game gets working difficulty arrows, guard and password switches and the scrollbar for
+// the turn limit; for a guest or for a loaded game the arrows are hidden, the two switches are
+// locked and there is no scrollbar. A guest sees the icon for a new or a loaded game instead,
+// and a host who shows addresses gets the own IP address as a first line in the chat.
 void t_network_setup::create_controls()
 {
 	t_help_block const& shared_help = get_help_block("shared");
@@ -707,6 +716,11 @@ void t_network_setup::ready_clicked(i32 index, t_button* button)
 {
 	bool is_ready = button->is_pressed();
 
+#if HOMM4_FIX_BUGS
+	// A name that was typed without the enter key is sent now, before the game can begin.
+	if (is_ready && m_local_panel != 0)
+		name_edited(index, m_local_panel->get_name_window());
+#endif
 	m_local_panel->set_ready(is_ready);
 
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_ready);
@@ -886,7 +900,11 @@ void t_network_setup::add_chat_line(std::string const& line)
 		text += *it;
 	m_chat_window->set_start_at_bottom(true);
 	m_chat_window->set_text(text);
+#if HOMM4_FIX_BUGS
+	if (m_chat_window->get_row_count() > m_visible_chat_lines)
+#else
 	if (m_chat_lines.size() > m_visible_chat_lines)
+#endif
 		m_chat_window->set_scroll_position(m_chat_window->get_row_count() - m_visible_chat_lines);
 }
 
@@ -1311,6 +1329,17 @@ void t_network_setup::receive_position_request(t_counted_ptr<t_network_message> 
 
 	t_player_panel& panel = m_panels[index];
 
+#if HOMM4_FIX_BUGS
+	// Who has a line already gets no second one.
+	for (i32 i = 1; i <= k_last_panel; i++)
+	{
+		if (m_panels[i].is_taken() && m_panels[i].get_network_id() == message->get_sender_id())
+		{
+			update_begin_button();
+			return;
+		}
+	}
+#endif
 	if (panel.can_be_human() && !panel.is_taken())
 	{
 		panel.set_network_id(message->get_sender_id());

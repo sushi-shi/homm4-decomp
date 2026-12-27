@@ -378,10 +378,21 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 			dialog->set_title(get_name());
 			dialog->open(get_dialog_bottom(point));
 
+#if HOMM4_FIX_BUGS
+			// For a human at this computer the sound was played above, and `music` is what it
+			// stopped.
+			if (!army->is_local_human())
+			{
+				music = get_music_playing();
+				stop_music();
+				get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume());
+			}
+#else
 			t_sound_cache music = get_music_playing();
 
 			stop_music();
 			get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume());
+#endif
 			if (dialog->run_modal() == 0)
 				return;
 			play_music(music);

@@ -697,6 +697,10 @@ All of this is since 2.0, the patch that brought the network game.
   quarter, then an eighth. Click to and fro between two tabs that show the wand. Closing the book puts it right. (read)
 - **After Page Up or Page Down in the spell book the wrong tab is pressed, and it takes no click.** Click on "Combat", press Page
   Down, and click on "Combat" again: nothing happens until you have clicked on another tab. (read)
+- **A long story below a spell cannot be read to its end.** In the window with the details of a spell the description scrolls
+  away, but the story below it always begins with its first line. If the story alone has more lines than the window, the arrow
+  down stays on and changes nothing, and the arrow up then needs as many clicks before the text moves again. We have not looked
+  for a spell whose story is that long. (read)
 - **The kingdom overview moves the map to your first hero.** Scroll the map away from all heroes, open the overview and close it again.
   (read)
 - **The kingdom overview leaves out what heroes in towns bring in, and the Treasury.** It counts mines, towns, armies and

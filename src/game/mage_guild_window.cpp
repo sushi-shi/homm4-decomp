@@ -616,6 +616,11 @@ void t_mage_guild_window::change_spell_set_visibility(bool visible)
 	i = 0;
 	// Retail bug: the second page begins with the texts of level 3, but they are
 	// counted from 0 here too.
+#if HOMM4_FIX_BUGS
+	// The second page goes on where the first one ends.
+	if (m_page > 0)
+		i = m_level_texts[0].size();
+#endif
 	for (window = m_level_texts[m_page].begin(); window != m_level_texts[m_page].end(); ++window, i++)
 	{
 		if (visible && i >= max_level)
@@ -623,6 +628,10 @@ void t_mage_guild_window::change_spell_set_visibility(bool visible)
 		(*window)->set_visible(visible);
 	}
 	i = 0;
+#if HOMM4_FIX_BUGS
+	if (m_page > 0)
+		i = m_level_backgrounds[0].size();
+#endif
 	for (window = m_level_backgrounds[m_page].begin(); window != m_level_backgrounds[m_page].end(); ++window, i++)
 	{
 		if (visible && i >= max_level)

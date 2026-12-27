@@ -142,7 +142,13 @@ void t_sanctuary::dump_visitors()
 	army->set_owner(get_owner_number());
 	army->place(*m_map, point);
 	set_owner(-1);
+#if HOMM4_FIX_BUGS
+	// Only the player whose turn it is at this computer sees the army selected.
+	if (army->is_local_human() && army->get_owner() == &m_map->get_current_player())
+		get_adventure_frame()->select_army(army);
+#else
 	get_adventure_frame()->select_army(army);
+#endif
 	get_adventure_frame()->update();
 	army->trigger_events();
 	update_state();

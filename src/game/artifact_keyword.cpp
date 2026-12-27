@@ -7,6 +7,8 @@
 
 namespace
 {
+	// The name of each artifact in the data of the game. The table of the artifacts finds its
+	// rows by these and leaves out a row whose name is not here; case does not matter.
 	t_char_ptr_pair const k_type_keywords[] = {
 		{ k_artifact_adamantine_armor, "adamantine_armor" },
 		{ k_artifact_adamantine_shield, "adamantine_shield" },
@@ -270,6 +272,8 @@ namespace
 	};
 	i32 const             k_level_keyword_count = ELEMENTS_OF(k_level_keywords);
 
+	// The names of the slots. Unlike those of the artifacts they have spaces, except "misc_1" to
+	// "misc_4".
 	t_char_ptr_pair const k_slot_keywords[] = {
 		{ k_artifact_slot_bow, "bow" },
 		{ k_artifact_slot_feet, "feet" },
@@ -317,8 +321,8 @@ t_enum_map<t_artifact_level> const& get_level_map()
 	return level_map;
 }
 
-// The three functions that return a pointer take it from a copy of the name that dies here.
-// It stays good because the copy shares its letters with the string in the map.
+// The three functions that return a pointer take it from the name in the map, which stays. In the original the map
+// gave out a copy that died here, and the pointer was good only because the copy shared its letters with that name.
 char const* get_keyword(t_artifact_slot slot)
 {
 	return get_slot_map()[slot].c_str();

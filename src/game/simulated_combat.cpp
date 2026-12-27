@@ -984,7 +984,7 @@ i32 t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 	switch (type)
 	{
 	case k_ai_spell_blessing:
-		enchantment_value = static_cast<i32>(target.get_total_hits() * get_ai_spell_value(spell) / 200.0);
+		enchantment_value = static_cast<i32>(target.get_total_hits() * get_ai_spell_value(spell) * (1.0 / 200.0));
 		return get_enchantment_value(caster, spell, target, enchantment_value, m_has_casters);
 	case k_ai_spell_curse:
 	{

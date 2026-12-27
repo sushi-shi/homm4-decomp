@@ -8,7 +8,7 @@
 #include <string>
 #endif
 
-// i32 and u32, which the sources say for the original's long.
+// The names of the integers, i8 to u64, for every source file.
 #include "fixed_ints.h"
 
 #endif

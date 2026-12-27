@@ -279,6 +279,12 @@ static void mark_path_map(t_combat_path_map& map, t_combat_creature const* creat
 	}
 }
 
+// Fills the map for the paths of the creature, once, when it is first needed: the obstacles
+// for its footprint, the start at its cell or at the way out of its tower, and the cost of
+// every cell. A cell costs one step and a tower 400; for a creature that walks, ground that
+// slows it costs what the last fitting entry of its list of costs says, while one that flies
+// or teleports pays a step everywhere. For a walking defender on the castle's side of the
+// first row outside, a closed gate counts as open while the ground is looked up.
 void t_combat_path_finder::initialize()
 {
 	if (m_is_initialized || m_creature == 0)

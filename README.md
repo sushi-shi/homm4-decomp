@@ -32,6 +32,7 @@ maps, graphics and sound.
 - [What came from Heroes III](docs/heroes3.md)
 - [What changed since the first release](docs/versions.md)
 - [Limits of the engine](docs/engine-limits.md)
+- [Integer types](docs/integer-types.md): `i32`, `u8` and the other names by size
 - [File formats](docs/formats/README.md), [what goes along in a campaign](docs/formats/campaigns.md) and the [messages of the network game](docs/formats/network.md)
 
 The names of classes, functions and global variables are nearly all the

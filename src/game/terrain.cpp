@@ -138,6 +138,11 @@ namespace
 
 	typedef t_terrain_type_properties const t_terrain_type_properties_array[k_terrain_count];
 
+	// For every terrain the names and descriptions of its subtypes and the basic terrain it counts
+	// as, which decides its music and its battlefield among other things. The nine grounds have two
+	// subtypes and are their own basic terrain. Rivers and special grounds have one subtype and
+	// stand for a ground: the water river for water, the ice river for snow, the lava river and the
+	// grounds of death and chaos magic for volcanic, all other special grounds for grass.
 	t_terrain_type_properties_array& get_terrain_type_properties_array()
 	{
 		static t_terrain_type_properties_base const k_water_subtype_properties_array[] = {

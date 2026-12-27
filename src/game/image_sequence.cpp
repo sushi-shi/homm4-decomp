@@ -387,6 +387,11 @@ void t_image_sequence_base_base::caluate_frame_rect_lists()
 {
 }
 
+// Builds the sequence from the layers of a bitmap group. A layer whose name gives frame numbers
+// is the picture or the shadow of those frames; a layer whose name begins with "base_frame" or
+// "base_shadow" lies under all frames and makes the sequence one of type 2; any other layer is
+// left out. It fails when two layers want to be the picture, or the shadow, of the same frame,
+// and when no layer names a frame.
 bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 {
 	t_bitmap_group_24::const_iterator layer;

@@ -102,6 +102,12 @@ void t_caravan::process_new_day()
 	m_map->record_update_event(this);
 }
 
+// Reads a caravan from a saved game. Version 0 has the cells of the destination and of the
+// origin: the destination is the town with a trigger on the first cell, and the name of the
+// origin comes from an object on the second, a town before any object with an owner and that
+// before any other. Later versions have the id of the town and the name itself. Before
+// version 2 the creatures are in their format of version 1, and before version 3 the caravan
+// gets a new number.
 bool t_caravan::read(std::streambuf& stream, u16 version)
 {
 	if (version > k_caravan_version)

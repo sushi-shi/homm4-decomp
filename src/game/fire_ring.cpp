@@ -197,6 +197,10 @@ bool t_fire_ring::left_click(t_screen_point const& point)
 {
 	if (!can_cast(point, m_creature, m_cell, m_targets, 0))
 		return false;
+#if HOMM4_FIX_BUGS
+	if (!m_is_from_artifact)
+		m_caster->set_default_spell(m_spell);
+#endif
 	if (m_creature == 0)
 		m_battlefield.begin_spell(m_cell);
 	else

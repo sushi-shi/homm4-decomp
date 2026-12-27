@@ -92,6 +92,10 @@ void t_portrait_window::mouse_leaving(t_window* old_window, t_window* new_window
 {
 }
 
+// Builds the seven portraits of an army, each in a ring picture chosen by layout and slot from the
+// three by three set of ring pieces. The slots stand side by side, except in the double layout:
+// there they fill columns of two from the top, and the seventh stands alone in a fourth column. The
+// window takes its size from what was placed.
 t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_creature_array const* army,
                                                t_skill_mastery scouting_level, t_layout layout, t_window* parent)
 	: t_window(t_screen_rect(point.x, point.y, point.x, point.y), k_invisible, parent), m_army(army)

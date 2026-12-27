@@ -238,8 +238,8 @@ bool t_spell_displacement::left_click(t_screen_point const& point)
 	t_screen_point center = m_battlefield.subcell_to_screen_point(position);
 	i32            angle = get_map_angle(point, center);
 
-	m_direction.row = -cos(angle * k_pi / 180.0) * 10.0;
-	m_direction.column = sin(angle * k_pi / 180.0) * 10.0;
+	m_direction.row = -cos(angle * k_pi * (1.0 / 180.0)) * 10.0;
+	m_direction.column = sin(angle * k_pi * (1.0 / 180.0)) * 10.0;
 	m_target = target;
 	if (!m_is_from_artifact)
 		get_caster()->set_default_spell(m_spell);

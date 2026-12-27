@@ -324,6 +324,11 @@ source = "src/campaign_editor/edit_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_creature_stack"
+source = "src/campaign_editor/edit_creature_stack.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_deletion_marker"
 source = "src/campaign_editor/edit_deletion_marker.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -356,6 +361,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "edit_random_altar"
 source = "src/campaign_editor/edit_random_altar.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_school"
+source = "src/campaign_editor/edit_school.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

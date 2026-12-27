@@ -1,0 +1,198 @@
+#include "stdafx.h"
+
+#include "edit_creature_stack.h"
+
+#include "artifact_backpack_dialog.h"
+#include "creature_traits.h"
+#include "dialog_template_data.h"
+#include "installed_expansion.h"
+#include "mfc_control_item_insert_failure.h"
+#include "owned_ptr.h"
+#include "resource.h"
+
+namespace
+{
+	int const k_maximum_quantity = 0x7fff;
+
+	// Evidence: the class's name stands in the type information. The names of the members are ours.
+	class t_creature_stack_properties_dialog : public CDialog
+	{
+	public:
+		t_creature_stack_properties_dialog(CWnd* parent, t_editor_creature_stack& stack);
+
+		bool is_changed() const
+		{
+			return m_is_changed;
+		}
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual void OnOK();
+		afx_msg void on_custom_quantity_clicked();
+		afx_msg void on_quantity_kill_focus();
+		afx_msg void OnDestroy();
+		DECLARE_MESSAGE_MAP()
+
+	private:
+		void create_backpack_dialog();
+		void disable_quantity();
+
+		t_editor_creature_stack&                m_stack;
+		t_dialog_template                       m_template;
+		bool                                    m_is_changed;
+		bool                                    m_has_custom_quantity; // or the game chooses it
+		CComboBox                               m_type_box;
+		CEdit                                   m_quantity_edit;
+		CSpinButtonCtrl                         m_quantity_spin;
+		CButton                                 m_custom_quantity_button;
+		t_owned_ptr<t_artifact_backpack_dialog> m_backpack_dialog;
+	};
+}
+
+BEGIN_MESSAGE_MAP(t_creature_stack_properties_dialog, CDialog)
+	ON_BN_CLICKED(IDC_CREATURE_CUSTOM_QUANTITY, on_custom_quantity_clicked)
+	ON_EN_KILLFOCUS(IDC_CREATURE_QUANTITY, on_quantity_kill_focus)
+	ON_WM_DESTROY()
+END_MESSAGE_MAP()
+
+VA(0x005195b0, 0x52)
+void t_creature_stack_properties_dialog::DoDataExchange(CDataExchange* pDX)
+{
+	DDX_Control(pDX, IDC_CREATURE_TYPE, m_type_box);
+	DDX_Control(pDX, IDC_CREATURE_QUANTITY, m_quantity_edit);
+	DDX_Control(pDX, IDC_CREATURE_QUANTITY_SPIN, m_quantity_spin);
+	DDX_Control(pDX, IDC_CREATURE_CUSTOM_QUANTITY, m_custom_quantity_button);
+}
+
+VA(0x00519610, 0x16f)
+t_creature_stack_properties_dialog::t_creature_stack_properties_dialog(CWnd* parent, t_editor_creature_stack& stack)
+	: m_stack(stack), m_is_changed(false)
+{
+	create_dialog_template(IDD_CREATURE_STACK_PROPERTIES, "creature_stack_properties", m_template);
+	InitModalIndirect(m_template.get(), parent);
+}
+
+VA(0x00519840, 0x117)
+BOOL t_creature_stack_properties_dialog::OnInitDialog()
+{
+	int type;
+	int index;
+
+	m_is_changed = false;
+	m_has_custom_quantity = m_stack.get_count() > 0;
+	CDialog::OnInitDialog();
+	for (type = 0; type < k_creature_count; type++)
+	{
+		if (get_traits(t_creature_type(type)).expansion <= get_installed_expansion())
+			insert_item(m_type_box, get_traits(t_creature_type(type)).name, type);
+	}
+	index = find_item(m_type_box, m_stack.get_creature_type());
+	if (index == CB_ERR)
+		index = 0;
+	m_type_box.SetCurSel(index);
+	m_quantity_edit.LimitText(5);
+	m_quantity_spin.SetRange(1, k_maximum_quantity);
+	m_custom_quantity_button.SetCheck(m_has_custom_quantity);
+	if (m_has_custom_quantity)
+		set_window_int(m_quantity_edit, m_stack.get_count());
+	else
+		disable_quantity();
+	create_backpack_dialog();
+	return true;
+}
+
+VA(0x00519960, 0xbc)
+void t_creature_stack_properties_dialog::OnOK()
+{
+	CDialog::OnOK();
+	m_backpack_dialog->apply();
+
+	t_creature_type type = t_creature_type(m_type_box.GetItemData(m_type_box.GetCurSel()));
+	int             count;
+
+	if (!m_has_custom_quantity)
+		count = 0;
+	else
+	{
+		count = get_window_int(m_quantity_edit);
+		if (count < 1)
+			count = 1;
+		else if (count > k_maximum_quantity)
+			count = k_maximum_quantity;
+	}
+	m_is_changed = m_is_changed || m_backpack_dialog->is_changed() || type != m_stack.get_creature_type()
+	               || count != m_stack.get_count();
+	m_stack.set_creature_type(type);
+	m_stack.set_count(count);
+}
+
+VA(0x00519a20, 0x9b)
+void t_creature_stack_properties_dialog::on_custom_quantity_clicked()
+{
+	m_has_custom_quantity = !m_has_custom_quantity;
+	m_custom_quantity_button.SetCheck(m_has_custom_quantity);
+	if (m_has_custom_quantity)
+	{
+		set_window_int(m_quantity_edit, 1);
+		m_quantity_edit.EnableWindow(true);
+		m_quantity_spin.EnableWindow(true);
+		GotoDlgCtrl(&m_quantity_edit);
+	}
+	else
+		disable_quantity();
+}
+
+VA(0x00519ac0, 0x35)
+void t_creature_stack_properties_dialog::on_quantity_kill_focus()
+{
+	int count = get_window_int(m_quantity_edit);
+
+	if (count < 1 || count > k_maximum_quantity)
+	{
+		if (count < 1)
+			set_window_int(m_quantity_edit, 1);
+		else
+			set_window_int(m_quantity_edit, k_maximum_quantity);
+	}
+}
+
+VA(0x00519b00, 0x27)
+void t_creature_stack_properties_dialog::OnDestroy()
+{
+	m_backpack_dialog.reset();
+	CDialog::OnDestroy();
+}
+
+VA(0x00519b30, 0x8d)
+void t_creature_stack_properties_dialog::create_backpack_dialog()
+{
+	m_backpack_dialog.reset(new t_artifact_backpack_dialog(IDD_ARTIFACT_BACKPACK, this, m_stack));
+	replace_dlg_item(*this, IDC_PANE, *m_backpack_dialog);
+}
+
+void t_creature_stack_properties_dialog::disable_quantity()
+{
+	m_quantity_spin.EnableWindow(false);
+	m_quantity_edit.EnableWindow(false);
+	m_quantity_edit.SetWindowText("");
+}
+
+VA(0x00519bc0, 0x21d)
+std::auto_ptr<t_editor_creature_stack> create_creature_stack(CWnd* parent)
+{
+	std::auto_ptr<t_editor_creature_stack> stack(new t_editor_creature_stack);
+	t_creature_stack_properties_dialog     dialog(parent, *stack);
+
+	if (dialog.DoModal() != IDOK)
+		return std::auto_ptr<t_editor_creature_stack>();
+	return stack;
+}
+
+VA(0x00519de0, 0xf1)
+bool edit_creature_stack(CWnd* parent, t_editor_creature_stack& stack)
+{
+	t_creature_stack_properties_dialog dialog(parent, stack);
+
+	return dialog.DoModal() == IDOK && dialog.is_changed();
+}

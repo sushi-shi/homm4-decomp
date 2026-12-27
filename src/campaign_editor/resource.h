@@ -16,10 +16,13 @@
 #define IDD_OWNABLE_PROPERTIES                       258
 #define IDD_SELECT_SPELL                             260
 #define IDD_CREATE_ARTIFACT                          261
+#define IDD_CREATURE_STACK_PROPERTIES                262
+#define IDD_ARTIFACT_BACKPACK                        263
 #define IDD_SELECT_SKILL                             270
 #define IDD_GATEWAY_PROPERTIES                       319
 #define IDD_DELETION_MARKER_PROPERTIES               320
 #define IDD_SIGN_PROPERTIES                          355
+#define IDD_SCHOOL_PROPERTIES                        357
 #define IDD_PLACED_EVENT_TRIGGER_PROPERTIES          358
 #define IDD_RANDOM_SHRINE_PROPERTIES                 359
 #define IDD_LINKED_OBJECT_PROPERTIES                 360
@@ -46,9 +49,13 @@
 #define IDC_OWNER_TEAL                               1026
 #define IDC_NAME                                     1028
 #define IDC_ARTIFACT_LIST                            1032
+#define IDC_CREATURE_TYPE                            1033
+#define IDC_CREATURE_QUANTITY                        1034
+#define IDC_CREATURE_QUANTITY_SPIN                   1035
 #define IDC_NEW_BUTTON                                1037
 #define IDC_REMOVE_BUTTON                             1038
 #define IDC_REMOVE_ALL_BUTTON                        1039
+#define IDC_CREATURE_CUSTOM_QUANTITY                 1040
 #define IDC_PANE                                     1041
 #define IDC_SELECT_SKILL_SKILLS                      1067
 #define IDC_SELECT_SKILL_BASIC                       1068
@@ -69,6 +76,7 @@
 #define IDC_EVENT_LIST                               1194
 #define IDC_EVENT_NAME                               1195
 #define IDC_MESSAGE                                  1251
+#define IDC_SCHOOL_SKILLS                            1252
 #define IDC_LINK_TOWN_NAME                           1256
 #define IDC_LINK_NONE                                1257
 #define IDC_LINK_TOWN                                1258

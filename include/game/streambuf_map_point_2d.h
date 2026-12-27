@@ -9,16 +9,16 @@ inline std::streambuf& operator>>(std::streambuf& stream, t_map_point_2d& point)
 {
 	t_map_point_2d result;
 
-	result.row = get<long>(stream);
-	result.column = get<long>(stream);
+	result.row = get<i32>(stream);
+	result.column = get<i32>(stream);
 	point = result;
 	return stream;
 }
 
 inline std::streambuf& operator<<(std::streambuf& stream, t_map_point_2d const& point)
 {
-	put<long>(stream, point.row);
-	put<long>(stream, point.column);
+	put<i32>(stream, point.row);
+	put<i32>(stream, point.column);
 	return stream;
 }
 

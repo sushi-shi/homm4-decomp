@@ -23,12 +23,12 @@ class t_image_sequence_frame_info
 {
 public:
 	t_image_sequence_frame_info()
-		: frame(std::numeric_limits<unsigned long>::max()), shadow(std::numeric_limits<unsigned long>::max())
+		: frame(std::numeric_limits<u32>::max()), shadow(std::numeric_limits<u32>::max())
 	{
 	}
 
-	unsigned long frame;
-	unsigned long shadow;
+	u32 frame;
+	u32 shadow;
 };
 
 // Switches to look at a part of the pictures alone. Nothing sets them.
@@ -51,9 +51,9 @@ public:
 	void duplicate_frame(int frame_num);
 	void duplicate_shadow(int frame_num);
 	// Stands for a frame without a layer.
-	static unsigned long empty_frame_index()
+	static u32 empty_frame_index()
 	{
-		return std::numeric_limits<unsigned long>::max();
+		return std::numeric_limits<u32>::max();
 	}
 	// The layer below all frames, or -1.
 	short get_base_frame() const
@@ -69,7 +69,7 @@ public:
 		return m_frame_info_vector.size();
 	}
 	// The layer of a frame.
-	unsigned long get_frame_index(int frame_num) const
+	u32 get_frame_index(int frame_num) const
 	{
 		assert(frame_num >= 0 && frame_num < m_frame_info_vector.size());
 		return m_frame_info_vector[frame_num].frame;
@@ -86,7 +86,7 @@ public:
 	// Around a frame, together with the base frame.
 	t_screen_rect get_rect(int frame_num) const
 	{
-		unsigned long index = get_frame_index(frame_num);
+		u32 index = get_frame_index(frame_num);
 
 		if (index == empty_frame_index())
 			return t_screen_rect(0, 0, 0, 0);
@@ -103,7 +103,7 @@ public:
 	{
 		return m_sequence_type;
 	}
-	unsigned long get_shadow_index(int frame_num) const
+	u32 get_shadow_index(int frame_num) const
 	{
 		assert(frame_num >= 0 && frame_num < m_frame_info_vector.size());
 		return m_frame_info_vector[frame_num].shadow;
@@ -115,7 +115,7 @@ public:
 	}
 	t_screen_rect get_shadow_rect(int frame_num) const
 	{
-		unsigned long index = get_shadow_index(frame_num);
+		u32 index = get_shadow_index(frame_num);
 
 		if (index == empty_frame_index())
 			return t_screen_rect(0, 0, 0, 0);
@@ -130,7 +130,7 @@ public:
 	// Whether the frame or the base frame has something at that place.
 	bool hit_test(int frame_num, t_screen_point const& point) const
 	{
-		unsigned long index = get_frame_index(frame_num);
+		u32 index = get_frame_index(frame_num);
 
 		if (m_sequence_type == 1 || m_base_frame == -1)
 			return index != empty_frame_index() && get_layer_base(index).contains(point - get_offset());
@@ -157,14 +157,14 @@ public:
 
 protected:
 	void                                            caluate_frame_rect_lists();
-	virtual void                                    delete_layer(unsigned long layer_index) = 0;
+	virtual void                                    delete_layer(u32 layer_index) = 0;
 	std::vector<t_image_sequence_frame_info> const& get_frame_info_vector() const
 	{
 		return m_frame_info_vector;
 	}
-	virtual t_bitmap_layer&       get_layer_base(unsigned long layer_index) = 0;
-	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const = 0;
-	virtual unsigned long         get_layer_count() const = 0;
+	virtual t_bitmap_layer&       get_layer_base(u32 layer_index) = 0;
+	virtual t_bitmap_layer const& get_layer_base(u32 layer_index) const = 0;
+	virtual u32                   get_layer_count() const = 0;
 	void                          resync_frames();
 
 	std::vector<t_image_sequence_frame_info> m_frame_info_vector;
@@ -188,7 +188,7 @@ public:
 	// 0 for a frame without a layer.
 	t_bitmap_layer const* get_frame_ptr(int frame_num) const
 	{
-		unsigned long index = get_frame_index(frame_num);
+		u32 index = get_frame_index(frame_num);
 
 		if (index == empty_frame_index())
 			return 0;
@@ -196,18 +196,18 @@ public:
 	}
 
 protected:
-	virtual void          delete_layer(unsigned long layer_index);
+	virtual void          delete_layer(u32 layer_index);
 	t_bitmap_layer const* get_frame_shadow_ptr(int frame_num) const
 	{
-		unsigned long index = get_shadow_index(frame_num);
+		u32 index = get_shadow_index(frame_num);
 
 		if (index == empty_frame_index())
 			return 0;
 		return &m_frames[index];
 	}
-	virtual t_bitmap_layer&       get_layer_base(unsigned long layer_index);
-	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const;
-	virtual unsigned long         get_layer_count() const;
+	virtual t_bitmap_layer&       get_layer_base(u32 layer_index);
+	virtual t_bitmap_layer const& get_layer_base(u32 layer_index) const;
+	virtual u32                   get_layer_count() const;
 
 	t_group m_frames;
 };
@@ -232,28 +232,28 @@ t_image_sequence_base<t_group>::t_image_sequence_base(t_image_sequence_base_base
 }
 
 template <class t_group>
-void t_image_sequence_base<t_group>::delete_layer(unsigned long layer_index)
+void t_image_sequence_base<t_group>::delete_layer(u32 layer_index)
 {
 	assert(layer_index >= 0 && layer_index < m_frames.size());
 	m_frames.erase(m_frames.begin() + layer_index);
 }
 
 template <class t_group>
-t_bitmap_layer& t_image_sequence_base<t_group>::get_layer_base(unsigned long layer_index)
+t_bitmap_layer& t_image_sequence_base<t_group>::get_layer_base(u32 layer_index)
 {
 	assert(layer_index >= 0 && layer_index < m_frames.size());
 	return m_frames[layer_index];
 }
 
 template <class t_group>
-t_bitmap_layer const& t_image_sequence_base<t_group>::get_layer_base(unsigned long layer_index) const
+t_bitmap_layer const& t_image_sequence_base<t_group>::get_layer_base(u32 layer_index) const
 {
 	assert(layer_index >= 0 && layer_index < m_frames.size());
 	return m_frames[layer_index];
 }
 
 template <class t_group>
-unsigned long t_image_sequence_base<t_group>::get_layer_count() const
+u32 t_image_sequence_base<t_group>::get_layer_count() const
 {
 	return m_frames.size();
 }

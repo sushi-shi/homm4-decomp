@@ -4,7 +4,6 @@
 
 #include <string>
 #include <vector>
-#include <windows.h>
 
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"

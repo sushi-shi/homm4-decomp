@@ -10,7 +10,7 @@
 #include "resource_traits.h"
 
 // How the data is packed in carryover.dat, see compression.h.
-extern long const k_carryover_compression;
+extern i32 const k_carryover_compression;
 
 class t_cross_campaign_carryover
 {

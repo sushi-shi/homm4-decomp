@@ -17,7 +17,7 @@ class t_respawn_point;
 
 // The standard events of an army in the campaign editor: Encountered, Defeated, Victorious. The
 // names follow the keywords of its texts (army_event_begin_combat_str).
-enum t_army_scriptable_event
+enum t_army_scriptable_event : int
 {
 	k_army_event_begin_combat, // for both armies, before they fight
 	k_army_event_lose_combat,

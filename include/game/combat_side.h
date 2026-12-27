@@ -2,7 +2,7 @@
 #ifndef COMBAT_SIDE_H
 #define COMBAT_SIDE_H
 
-enum t_combat_side
+enum t_combat_side : int
 {
 	k_combat_side_attacker,
 	k_combat_side_defender,

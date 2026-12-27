@@ -72,7 +72,7 @@ namespace
 	};
 
 	// What the combat window has to know about the place.
-	enum t_combat_place
+	enum t_combat_place : int
 	{
 		k_place_town,
 		k_place_garrison,
@@ -141,7 +141,7 @@ namespace
 	}
 }
 
-bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, long seed,
+bool send_combat_start(u32 player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, i32 seed,
                        t_saved_combat const* saved_combat)
 {
 	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_start);
@@ -247,7 +247,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		boat_types[i] = static_cast<t_town_type>(get<short>(stream));
 	}
 
-	long               seed = get<long>(stream);
+	i32                seed = get<i32>(stream);
 	int                place = get<unsigned char>(stream);
 	t_town_image_level castle_level;
 	t_town_type        town_type;
@@ -297,7 +297,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 	return true;
 }
 
-bool send_combat_results(unsigned long player_id, t_creature_array** armies, t_creature_array const* losses, t_combat_result result,
+bool send_combat_results(u32 player_id, t_creature_array** armies, t_creature_array const* losses, t_combat_result result,
                          t_artifact_list const& artifacts)
 {
 	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_results);
@@ -311,7 +311,7 @@ bool send_combat_results(unsigned long player_id, t_creature_array** armies, t_c
 			return false;
 	}
 	put<signed char>(*message, result);
-	put<unsigned long>(*message, artifacts.size());
+	put<u32>(*message, artifacts.size());
 
 	t_artifact_list::const_iterator artifact;
 
@@ -340,7 +340,7 @@ bool receive_combat_results(t_combat_context& context, std::streambuf& stream, t
 	}
 	result = static_cast<t_combat_result>(get<signed char>(stream));
 
-	int count = get<unsigned long>(stream);
+	int count = get<u32>(stream);
 
 	while (count != 0)
 	{

@@ -58,12 +58,12 @@ bool t_combat_target::read(std::streambuf& stream, t_battlefield& battlefield)
 		stream >> m_position;
 		break;
 	case k_combat_target_creature:
-		m_creature = battlefield.get_creature(get<unsigned long>(stream));
+		m_creature = battlefield.get_creature(get<u32>(stream));
 		if (m_creature == 0)
 			return false;
 		break;
 	case k_combat_target_object:
-		m_object = battlefield.get_stationary_object(get<unsigned long>(stream));
+		m_object = battlefield.get_stationary_object(get<u32>(stream));
 		if (m_object == 0)
 			return false;
 		break;
@@ -80,10 +80,10 @@ bool t_combat_target::write(std::streambuf& stream) const
 		stream << m_position;
 		break;
 	case k_combat_target_creature:
-		put<unsigned long>(stream, m_creature->get_battlefield_id());
+		put<u32>(stream, m_creature->get_battlefield_id());
 		break;
 	case k_combat_target_object:
-		put<unsigned long>(stream, m_object->get_id());
+		put<u32>(stream, m_object->get_id());
 		break;
 	}
 	return true;

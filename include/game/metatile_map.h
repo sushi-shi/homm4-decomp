@@ -46,7 +46,7 @@ public:
 	class t_metatile_info;
 	class t_tile_info;
 
-	t_metatile_map(t_abstract_tile_map const& tile_map, long seed);
+	t_metatile_map(t_abstract_tile_map const& tile_map, i32 seed);
 	t_metatile_map(t_metatile_map const& other);
 	virtual ~t_metatile_map();
 	t_metatile_map& operator=(t_metatile_map const& other);

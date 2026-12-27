@@ -100,7 +100,7 @@ namespace
 		stop_column = m_map.get_row_end(row);
 	}
 
-	enum t_map_margin_type
+	enum t_map_margin_type : int
 	{
 		k_map_margin_none,
 		k_map_margin_top,
@@ -1162,7 +1162,7 @@ namespace
 		}
 	}
 
-	enum t_passability_color
+	enum t_passability_color : int
 	{
 		k_passability_color_none,
 		k_passability_color_impassable,
@@ -1774,13 +1774,13 @@ public:
 	void           draw_top_right_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
 	void           enable_animation(bool enable);
 	t_screen_point get_adv_object_screen_point(int object_id) const;
-	unsigned long  get_last_update_time(int object_id) const;
-	unsigned long  get_last_update_time(int object_id, t_abstract_adv_object const& object) const;
+	u32            get_last_update_time(int object_id) const;
+	u32            get_last_update_time(int object_id, t_abstract_adv_object const& object) const;
 	void           invalidate(std::map<int, int> const& height_changes, t_clip_list& clip_list);
-	void           invalidate_object(t_abstract_adv_object const& object, t_level_map_point_3d const& point, unsigned long time,
+	void           invalidate_object(t_abstract_adv_object const& object, t_level_map_point_3d const& point, u32 time,
 	                                 t_clip_list& clip_list);
-	void           invalidate_object(int object_id, unsigned long time, t_clip_list& clip_list);
-	void           invalidate_object_if_visible(int object_id, unsigned long time, t_clip_list& clip_list);
+	void           invalidate_object(int object_id, u32 time, t_clip_list& clip_list);
+	void           invalidate_object_if_visible(int object_id, u32 time, t_clip_list& clip_list);
 	void           on_adv_object_moved(int object_id);
 	void           on_adv_object_moved(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
 	                                   std::map<int, int> const& height_changes, std::map<int, int> const& top_margin_changes,
@@ -1838,7 +1838,7 @@ public:
 	t_abstract_adventure_map const&                    m_map;
 	t_internal_map_data_map::iterator                  m_internal_map;
 	t_counted_ptr<t_internal_map_data_map>             m_internal_map_list; // which must live as long as we do
-	unsigned long                                      m_last_update_time;
+	u32                                                m_last_update_time;
 	t_vector_set<int>                                  m_animating_object_ids;
 	bool                                               m_is_animation_enabled; // the owner sets it first, not the constructor
 	bool                                               m_view_grid;
@@ -2663,7 +2663,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(object_id);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long time = get_last_update_time(object_id, object);
+				u32           time = get_last_update_time(object_id, object);
 				t_screen_rect object_rect = object.get_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
@@ -2683,7 +2683,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(*shadow);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long time = get_last_update_time(*shadow, object);
+				u32           time = get_last_update_time(*shadow, object);
 				t_screen_rect object_rect = object.get_shadow_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
@@ -2703,7 +2703,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(object_id);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long time = get_last_update_time(object_id, object);
+				u32           time = get_last_update_time(object_id, object);
 				t_screen_rect object_rect = object.get_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
@@ -2731,7 +2731,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(object_id);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long time = get_last_update_time(object_id, object);
+				u32           time = get_last_update_time(object_id, object);
 				t_screen_rect object_rect = object.get_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
@@ -3249,14 +3249,14 @@ t_screen_point t_map_renderer::t_impl::get_adv_object_screen_point(int object_id
 	return point;
 }
 
-unsigned long t_map_renderer::t_impl::get_last_update_time(int object_id, t_abstract_adv_object const& object) const
+u32 t_map_renderer::t_impl::get_last_update_time(int object_id, t_abstract_adv_object const& object) const
 {
 	if (!object.animates() || m_animating_object_ids.find(object_id) == m_animating_object_ids.end())
 		return 0;
 	return m_last_update_time;
 }
 
-unsigned long t_map_renderer::t_impl::get_last_update_time(int object_id) const
+u32 t_map_renderer::t_impl::get_last_update_time(int object_id) const
 {
 	if (m_animating_object_ids.find(object_id) == m_animating_object_ids.end())
 		return 0;
@@ -3286,7 +3286,7 @@ void t_map_renderer::t_impl::invalidate(std::map<int, int> const& height_changes
 
 		pos.y -= height;
 
-		unsigned long time = get_last_update_time(object_id, object);
+		u32           time = get_last_update_time(object_id, object);
 		t_screen_rect rect = object.get_rect(time) + pos;
 		t_screen_rect shadow_rect = object.get_shadow_rect(time) + pos;
 
@@ -3306,7 +3306,7 @@ void t_map_renderer::t_impl::invalidate(std::map<int, int> const& height_changes
 }
 
 void t_map_renderer::t_impl::invalidate_object(t_abstract_adv_object const& object, t_level_map_point_3d const& point,
-                                               unsigned long time, t_clip_list& clip_list)
+                                               u32 time, t_clip_list& clip_list)
 {
 	assert(point.level == m_view_level);
 
@@ -3330,7 +3330,7 @@ void t_map_renderer::t_impl::invalidate_object(t_abstract_adv_object const& obje
 	}
 }
 
-void t_map_renderer::t_impl::invalidate_object(int object_id, unsigned long time, t_clip_list& clip_list)
+void t_map_renderer::t_impl::invalidate_object(int object_id, u32 time, t_clip_list& clip_list)
 {
 	t_level_map_point_2d pos = m_map.get_object_pos(object_id);
 
@@ -3339,7 +3339,7 @@ void t_map_renderer::t_impl::invalidate_object(int object_id, unsigned long time
 	invalidate_object(m_map.get_object(object_id), t_level_map_point_3d(pos, m_map.get_object_height(object_id)), time, clip_list);
 }
 
-void t_map_renderer::t_impl::invalidate_object_if_visible(int object_id, unsigned long time, t_clip_list& clip_list)
+void t_map_renderer::t_impl::invalidate_object_if_visible(int object_id, u32 time, t_clip_list& clip_list)
 {
 	if (m_team_view == k_team_view_nothing)
 		return;
@@ -3419,7 +3419,7 @@ void t_map_renderer::t_impl::on_adv_object_removed(t_abstract_adv_object const& 
 // Draws again the objects that move, where they were and where they are now.
 void t_map_renderer::t_impl::on_idle()
 {
-	unsigned long current_time = get_time();
+	u32 current_time = get_time();
 
 	m_terrain_dirty_list.clear();
 

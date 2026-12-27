@@ -3,7 +3,7 @@
 #define ARTIFACT_EFFECT_TYPE_H
 
 // Files have the numbers.
-enum t_artifact_effect_type
+enum t_artifact_effect_type : int
 {
 	k_artifact_effect_movement,
 	k_artifact_effect_aligned_bonus,
@@ -68,7 +68,7 @@ enum t_artifact_effect_type
 	k_artifact_effect_type_count
 };
 
-enum t_artifact_target
+enum t_artifact_target : int
 {
 	k_artifact_target_owner, // the hero who wears it
 	k_artifact_target_enemy_creatures,

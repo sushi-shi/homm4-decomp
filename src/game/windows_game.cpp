@@ -329,7 +329,7 @@ void process_message()
 
 	paint_windows();
 
-	unsigned long time = g_windows_game->idle();
+	u32 time = g_windows_game->idle();
 
 	if (!processed)
 		platform::wait_for_event(time);

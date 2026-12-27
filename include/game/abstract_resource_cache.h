@@ -19,6 +19,15 @@
 class t_progress_handler;
 struct t_resource_directory;
 
+// read(stream, data) of the type that a cache holds. The caches below have a read of their own, and the
+// global ones are declared after this header, so a call from there finds them here: by the type of the data,
+// where the cache is used.
+template <class t_type>
+inline bool read_resource(std::streambuf& stream, t_type& data)
+{
+	return read(stream, data);
+}
+
 class t_abstract_resource_cache_base : public t_cache_base
 {
 public:
@@ -178,7 +187,7 @@ t_type* t_conversion_cache_data<t_file_type, t_type>::do_read(std::streambuf& st
 	t_type*     result = 0;
 	t_file_type data;
 
-	if (::read(stream, data))
+	if (read_resource(stream, data))
 		result = new t_type(data);
 	return result;
 }
@@ -197,13 +206,13 @@ protected:
 template <class t_file_type, class t_type>
 t_conversion_cache<t_file_type, t_type>::t_conversion_cache(std::string const& name)
 {
-	set(new t_conversion_cache_data<t_file_type, t_type>(name));
+	this->set(new t_conversion_cache_data<t_file_type, t_type>(name));
 }
 
 template <class t_file_type, class t_type>
 t_conversion_cache<t_file_type, t_type>::t_conversion_cache(t_conversion_cache_data<t_file_type, t_type>* data)
 {
-	set(data);
+	this->set(data);
 }
 
 #endif

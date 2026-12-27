@@ -26,6 +26,7 @@
 #include "string_vector.h"
 #include "table.h"
 #include "terrain.h"
+#include "platform/runtime.h"
 
 int const k_start_distance = 3;    // around the places where the armies stand
 int const k_obstacle_distance = 3; // how far an obstacle reaches to change the weights of others
@@ -40,7 +41,7 @@ int const k_chance_beside_others = 200;
 namespace
 {
 
-enum t_frequency_type
+enum t_frequency_type : int
 {
 	k_frequency_none = -1,
 	k_frequency_never,
@@ -67,7 +68,7 @@ static int const k_terrain_weights[k_frequency_count] = {0, 5, 10, 20, 30};
 static int const k_adjacent_weights[k_frequency_count] = {k_never, 0, 10, 30, 100};
 static int const k_overlap_weights[k_frequency_count] = {k_never, 0, 10, 30, 30};
 
-enum t_weight_section
+enum t_weight_section : int
 {
 	k_section_terrain,
 	k_section_adjacent,
@@ -202,7 +203,7 @@ static void read_weights(t_obstacle_weighting* weights)
 		{
 			for (i = 0; i < k_section_count; i++)
 			{
-				if (stricmp((*row)[0].c_str(), k_section_keywords[i]) == 0)
+				if (platform::stricmp((*row)[0].c_str(), k_section_keywords[i]) == 0)
 				{
 					section = i;
 					break;

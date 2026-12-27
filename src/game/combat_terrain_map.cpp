@@ -81,14 +81,14 @@ static int get_brush_terrain_bit(t_terrain_type terrain)
 	return bits[terrain];
 }
 
-static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2d const& position,
-                                       t_combat_footprint const& footprint, t_combat_creature const* creature)
+static u32 get_terrain_flags(t_battlefield& battlefield, t_map_point_2d const& position,
+                             t_combat_footprint const& footprint, t_combat_creature const* creature)
 {
 	int            size = footprint.get_size();
 	t_map_point_2d offset;
 	t_map_point_2d point;
 	bool const*    cells = footprint.get();
-	unsigned long  result = 0;
+	u32            result = 0;
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -122,7 +122,7 @@ static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2
 }
 
 t_combat_terrain_map::t_combat_terrain_map(int footprint_size, t_battlefield& battlefield)
-	: t_isometric_map<unsigned long>(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0),
+	: t_isometric_map<u32>(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0),
 	  m_battlefield(battlefield)
 {
 	t_combat_footprint const& footprint = get_combat_footprint(footprint_size);
@@ -133,7 +133,7 @@ t_combat_terrain_map::t_combat_terrain_map(int footprint_size, t_battlefield& ba
 	while (point.row--)
 	{
 		int            end;
-		unsigned long* flags;
+		u32* flags;
 
 		point.column = get_row_start(point.row);
 		end = get_row_end(point.row);
@@ -163,7 +163,7 @@ void t_combat_terrain_map::set_points(t_map_rect_2d const& rect, t_combat_creatu
 	{
 		int            start = get_row_start(point.row);
 		int            end = get_row_end(point.row);
-		unsigned long* flags;
+		u32* flags;
 
 		point.column = rect.left();
 		if (point.column < start)

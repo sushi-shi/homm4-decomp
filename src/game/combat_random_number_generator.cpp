@@ -24,7 +24,7 @@ bool t_combat_random_number_generator::t_key::operator<(t_key const& other) cons
 	return id_2 < other.id_2;
 }
 
-t_combat_random_number_generator::t_combat_random_number_generator(long seed, t_battlefield const* battlefield)
+t_combat_random_number_generator::t_combat_random_number_generator(i32 seed, t_battlefield const* battlefield)
 	: m_battlefield(battlefield), m_seed(seed)
 {
 }
@@ -74,7 +74,7 @@ int t_combat_random_number_generator::operator()(int id_1, int id_2, int purpose
 	return generator();
 }
 
-void t_combat_random_number_generator::set_seed(long seed)
+void t_combat_random_number_generator::set_seed(i32 seed)
 {
 	m_seed = seed;
 	m_counts.clear();

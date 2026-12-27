@@ -20,7 +20,7 @@ enum
 	k_reserved = 0xe0
 };
 
-t_deflate_filter::t_deflate_filter(std::streambuf& stream, long compression)
+t_deflate_filter::t_deflate_filter(std::streambuf& stream, i32 compression)
 	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, 0, 0)), m_is_open(false)
 {
 	int   level;
@@ -55,12 +55,12 @@ t_deflate_filter::t_deflate_filter(std::streambuf& stream, long compression)
 	if (m_compression == k_uncompressed)
 	{
 		setg(0, 0, 0);
-		setp(buffer, buffer, buffer + 2 * k_buffer_size);
+		setp(buffer, buffer + 2 * k_buffer_size);
 	}
 	else
 	{
 		setg(0, 0, 0);
-		setp(buffer, buffer, buffer + k_buffer_size);
+		setp(buffer, buffer + k_buffer_size);
 		m_zlib.next_in = reinterpret_cast<unsigned char*>(buffer);
 		m_zlib.avail_in = 0;
 		m_zlib.next_out = reinterpret_cast<unsigned char*>(get_output_buffer());
@@ -141,7 +141,7 @@ int t_deflate_filter::close()
 }
 
 // The lowest byte first.
-int t_deflate_filter::put(unsigned long value)
+int t_deflate_filter::put(u32 value)
 {
 	if (m_stream.sputc(value & 0xff) == traits_type::eof())
 		return -1;
@@ -170,7 +170,7 @@ int t_deflate_filter::sync_raw()
 		return -1;
 	if (m_stream.pubsync() == -1)
 		return -1;
-	setp(buffer, buffer, buffer + 2 * k_buffer_size);
+	setp(buffer, buffer + 2 * k_buffer_size);
 	return 0;
 }
 
@@ -200,7 +200,7 @@ int t_deflate_filter::sync_compressed()
 	m_zlib.avail_out = k_buffer_size;
 	if (m_stream.pubsync() == -1)
 		return -1;
-	setp(input, input, input + k_buffer_size);
+	setp(input, input + k_buffer_size);
 	return 0;
 }
 
@@ -223,7 +223,7 @@ int t_deflate_filter::overflow_raw(int c)
 	{
 		if (m_stream.sputn(buffer, 2 * k_buffer_size) < 2 * k_buffer_size)
 			return traits_type::eof();
-		setp(buffer, buffer, buffer + 2 * k_buffer_size);
+		setp(buffer, buffer + 2 * k_buffer_size);
 		*buffer = traits_type::to_char_type(c);
 		pbump(1);
 	}
@@ -250,7 +250,7 @@ int t_deflate_filter::overflow_compress(int c)
 		m_zlib.avail_out = k_buffer_size;
 	}
 	assert(m_zlib.avail_in == 0 && (result == Z_OK || result == Z_BUF_ERROR));
-	setp(input, input, input + k_buffer_size);
+	setp(input, input + k_buffer_size);
 	*input = traits_type::to_char_type(c);
 	pbump(1);
 	return traits_type::not_eof(c);
@@ -293,7 +293,7 @@ void t_inflate_filter::put_back_char(char c)
 }
 
 // A stream without the two bytes of a .gz file is read as it is.
-t_inflate_filter::t_inflate_filter(std::streambuf& stream, long compression)
+t_inflate_filter::t_inflate_filter(std::streambuf& stream, i32 compression)
 	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, 0, 0)), m_compression(compression),
 	  m_is_compressed(true), m_at_end(false), m_is_inflating(false), m_is_open(false)
 {
@@ -302,14 +302,14 @@ t_inflate_filter::t_inflate_filter(std::streambuf& stream, long compression)
 		char* buffer = get_input_buffer();
 
 		setg(buffer, buffer, buffer);
-		setp(0, 0, 0);
+		setp(0, 0);
 	}
 	else
 	{
 		char* output = get_output_buffer();
 
 		setg(output, output, output);
-		setp(0, 0, 0);
+		setp(0, 0);
 		m_zlib.next_in = reinterpret_cast<unsigned char*>(get_input_buffer());
 		m_zlib.avail_in = 0;
 		m_zlib.next_out = reinterpret_cast<unsigned char*>(output);

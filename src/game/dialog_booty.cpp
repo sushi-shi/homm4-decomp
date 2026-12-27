@@ -69,7 +69,7 @@ private:
 	t_adventure_map*                m_map;
 	t_creature_array*               m_creatures;
 	bool                            m_has_failed;
-	unsigned long                   m_player_id;
+	u32                             m_player_id;
 	t_turn_duration_timer_suspender m_timer_suspender;
 	t_counted_ptr<t_basic_dialog>   m_dialog;
 };
@@ -98,7 +98,7 @@ bool t_booty_answer_listener::process_message(t_counted_ptr<t_network_message> m
 	switch (message->get_type())
 	{
 	case k_message_player_left:
-		if (get<unsigned long>(*message) == m_player_id)
+		if (get<u32>(*message) == m_player_id)
 		{
 			m_has_failed = true;
 			m_dialog->close();

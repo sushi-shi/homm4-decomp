@@ -20,7 +20,7 @@ class t_scrollbar;
 
 extern t_bitmap_group_cache const k_arrow_button_bitmaps; // up and down, beside a scroll bar
 
-enum t_justification
+enum t_justification : int
 {
 	k_justify_left,
 	k_justify_center,

@@ -90,7 +90,7 @@ void t_network_setup::t_player_panel::get_setup(t_player_setup& setup) const
 	setup.network_id = m_network_id;
 }
 
-unsigned long t_network_setup::t_player_panel::get_network_id() const
+u32 t_network_setup::t_player_panel::get_network_id() const
 {
 	return m_network_id;
 }
@@ -185,7 +185,7 @@ bool t_network_setup::t_player_panel::write(std::streambuf& stream) const
 
 bool t_network_setup::t_player_panel::read(std::streambuf& stream)
 {
-	unsigned long network_id = get<unsigned long>(stream);
+	u32 network_id = get<u32>(stream);
 
 	set_network_id(network_id);
 	stream >> m_can_be_human;
@@ -440,7 +440,7 @@ void t_network_setup::t_player_panel::set_human_button_locked(bool locked)
 	m_human_button->set_locked(locked);
 }
 
-void t_network_setup::t_player_panel::set_network_id(unsigned long id)
+void t_network_setup::t_player_panel::set_network_id(u32 id)
 {
 	m_network_id = id;
 	m_is_local = get_network_manager()->get_local_player_id() == id;

@@ -10,7 +10,7 @@
 #include "town_type.h"
 
 // What the gate is doing.
-enum t_gate_animation
+enum t_gate_animation : int
 {
 	k_gate_animation_none,
 	k_gate_animation_open,

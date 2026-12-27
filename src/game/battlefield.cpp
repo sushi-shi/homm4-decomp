@@ -889,7 +889,7 @@ void t_battlefield::remove(t_combat_creature* creature)
 	}
 }
 
-bool t_battlefield::object_hit_test(t_abstract_combat_object const& object, unsigned long time, t_screen_point const& point) const
+bool t_battlefield::object_hit_test(t_abstract_combat_object const& object, u32 time, t_screen_point const& point) const
 {
 	t_screen_point position = subcell_to_screen_point(object.get_position());
 
@@ -1160,7 +1160,7 @@ void t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object> object,
 {
 	object->move(*this, position);
 	assert(object->get_position() == position);
-	assert(object->get_list_position() == 0);
+	assert(object->get_list_position() == t_combat_object_list::iterator());
 
 	int                            depth = object->get_depth();
 	t_combat_object_list::iterator place = m_objects.begin();
@@ -1183,7 +1183,7 @@ void t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object> object,
 
 void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 {
-	assert(object.get_list_position() != 0);
+	assert(object.get_list_position() != t_combat_object_list::iterator());
 
 	int                                                 depth = object.get_depth();
 	t_combat_object_list::iterator                      position = object.get_list_position();
@@ -1213,7 +1213,7 @@ void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 
 void t_battlefield::change_model(t_combat_creature& creature, t_cached_ptr<t_combat_actor_model> model)
 {
-	assert(creature.get_list_position() != 0);
+	assert(creature.get_list_position() != t_combat_object_list::iterator());
 	invalidate(creature);
 
 	int old_size = creature.get_footprint_size();
@@ -1246,7 +1246,7 @@ void t_battlefield::change_model(t_combat_creature& creature, t_cached_ptr<t_com
 
 void t_battlefield::move_object(t_abstract_combat_object& object, t_map_point_3d const& position)
 {
-	assert(object.get_list_position() != 0);
+	assert(object.get_list_position() != t_combat_object_list::iterator());
 	if (position == object.get_position())
 		return;
 
@@ -1278,10 +1278,10 @@ void t_battlefield::move_object(t_abstract_combat_object& object, t_map_point_3d
 
 void t_battlefield::remove_object(t_counted_ptr<t_abstract_combat_object> object)
 {
-	if (object->get_list_position() == 0)
+	if (object->get_list_position() == t_combat_object_list::iterator())
 		return;
 	m_objects.erase(object->get_list_position());
-	object->set_list_position(0);
+	object->set_list_position(t_combat_object_list::iterator());
 	unstamp(object, object->get_footprint(), object->get_cell_position());
 	object->on_removed();
 	invalidate(*object);
@@ -1430,7 +1430,7 @@ t_screen_point t_battlefield::subcell_to_screen_point(t_map_point_3d const& posi
 
 // Never called.
 std::list<t_counted_ptr<t_abstract_combat_object> >::iterator
-t_battlefield::object_hit_test(unsigned long time, t_screen_point const& point)
+t_battlefield::object_hit_test(u32 time, t_screen_point const& point)
 {
 	std::list<t_counted_ptr<t_abstract_combat_object> >::iterator position = m_objects.begin();
 	std::list<t_counted_ptr<t_abstract_combat_object> >::iterator stop = m_objects.end();
@@ -1445,7 +1445,7 @@ t_battlefield::object_hit_test(unsigned long time, t_screen_point const& point)
 
 bool t_battlefield::cell_hit_test(t_screen_point const& point, t_map_point_2d& cell) const
 {
-	unsigned long                                time = get_time();
+	u32                                          time = get_time();
 	t_combat_object_list const&                  objects = m_window->get_objects(point);
 	t_combat_object_list::const_reverse_iterator position;
 	t_combat_object_list::const_reverse_iterator stop;
@@ -1482,7 +1482,7 @@ t_abstract_combat_object* t_battlefield::attackable_hit_test(t_screen_point cons
 			return object;
 	}
 
-	unsigned long time = get_time();
+	u32 time = get_time();
 
 	position = m_objects.rbegin();
 	stop = m_objects.rend();
@@ -1498,7 +1498,7 @@ t_abstract_combat_object* t_battlefield::attackable_hit_test(t_screen_point cons
 
 // Never called.
 std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator
-t_battlefield::object_hit_test(unsigned long time, t_screen_point const& point) const
+t_battlefield::object_hit_test(u32 time, t_screen_point const& point) const
 {
 	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator position = m_objects.begin();
 	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator stop = m_objects.end();
@@ -2008,7 +2008,7 @@ void t_battlefield::animation_ended(t_counted_animation* animation)
 	m_animations.remove(animation);
 }
 
-void t_battlefield::remote_action_started(unsigned long action_id)
+void t_battlefield::remote_action_started(u32 action_id)
 {
 	t_counted_ptr<t_battlefield> reference = this;
 
@@ -2886,7 +2886,7 @@ t_combat_creature* t_battlefield::creature_hit_test(t_screen_point const& point)
 
 	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
 	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
-	unsigned long                                  time = get_time();
+	u32                                            time = get_time();
 
 	for (; position != stop; ++position)
 	{
@@ -3431,9 +3431,9 @@ bool t_battlefield::show_bad_morale()
 }
 
 // Lets the game go on for some time, in milliseconds.
-static void pause(unsigned long time)
+static void pause(u32 time)
 {
-	unsigned long start = get_time();
+	u32 start = get_time();
 
 	while (elapsed_time(start) < time)
 		process_message();
@@ -5469,7 +5469,7 @@ t_combat_creature_list t_battlefield::get_creatures_with_casualties(t_screen_poi
 	t_combat_creature_list                         result;
 	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
 	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
-	unsigned long                                  time = get_time();
+	u32                                            time = get_time();
 	bool                                           is_on_map = cell_hit_test(point, cell);
 
 	for (; position != stop; ++position)
@@ -5635,17 +5635,17 @@ t_abstract_grail_data_source const& t_battlefield::get_grail_data(bool defender)
 	return *m_grail_data[defender];
 }
 
-long t_battlefield::get_new_battlefield_id()
+i32 t_battlefield::get_new_battlefield_id()
 {
 	return m_next_battlefield_id++;
 }
 
-long t_battlefield::get_last_battlefield_id() const
+i32 t_battlefield::get_last_battlefield_id() const
 {
 	return m_next_battlefield_id - 1;
 }
 
-long t_battlefield::get_new_stationary_object_id()
+i32 t_battlefield::get_new_stationary_object_id()
 {
 	return m_next_stationary_object_id++;
 }
@@ -5758,7 +5758,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 {
 	int            version = get<unsigned short>(stream);
 	unsigned short object_version;
-	long           count = 0;
+	i32            count = 0;
 	int            i;
 
 	if (version < 0 || version > k_battlefield_version)
@@ -5787,22 +5787,22 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		memset(m_retreat_checked, 0, sizeof(m_retreat_checked));
 	if (version < 5)
 	{
-		get<long>(stream);
+		get<i32>(stream);
 		m_next_battlefield_id = 1;
 		m_next_stationary_object_id = 1;
 		object_version = 0;
 	}
 	else
 	{
-		m_next_battlefield_id = get<unsigned long>(stream);
-		m_next_stationary_object_id = get<unsigned long>(stream);
+		m_next_battlefield_id = get<u32>(stream);
+		m_next_stationary_object_id = get<u32>(stream);
 		object_version = get<unsigned short>(stream);
 	}
 
 	t_combat_reader reader(*this, stream, object_version);
 
 	m_objects.clear();
-	count = get<long>(stream);
+	count = get<i32>(stream);
 	while (count-- != 0)
 	{
 		t_abstract_combat_object* object = reader.read_abstract_object();
@@ -5812,7 +5812,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		object->place_during_read(*this);
 	}
 	m_acting_creature = reader.read_creature();
-	count = get<unsigned long>(stream);
+	count = get<u32>(stream);
 	while (count-- != 0)
 	{
 		t_attackable_obstacle* obstacle = reader.read_attackable_obstacle();
@@ -5822,7 +5822,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	m_gate = reader.read_gate();
 	::read(stream, m_initial_hits, sizeof(m_initial_hits));
 	assert(m_animation_count == 0);
-	count = get<long>(stream);
+	count = get<i32>(stream);
 	while (count-- != 0)
 	{
 		t_combat_creature* creature = reader.read_creature();
@@ -5830,8 +5830,8 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		m_selected_creatures.push_back(creature);
 	}
 	m_state = k_combat_state_none;
-	m_turn = get<unsigned long>(stream);
-	count = get<long>(stream);
+	m_turn = get<u32>(stream);
+	count = get<i32>(stream);
 	m_castle_objects.clear();
 	while (count-- != 0)
 	{
@@ -5961,14 +5961,14 @@ bool t_battlefield::write(std::streambuf& stream) const
 
 	stop = m_objects.end();
 
-	long count = m_objects.size();
+	i32 count = m_objects.size();
 
 	for (object = m_objects.begin(); object != stop; ++object)
 	{
 		if ((*object)->get_object_type() == k_combat_object_unsaved)
 			count--;
 	}
-	put<long>(stream, count);
+	put<i32>(stream, count);
 	for (object = m_objects.begin(); object != stop; ++object)
 	{
 		if ((*object)->get_object_type() != k_combat_object_unsaved)
@@ -5978,7 +5978,7 @@ bool t_battlefield::write(std::streambuf& stream) const
 
 	std::list<t_counted_ptr<t_attackable_obstacle> >::const_iterator obstacle = m_attackable_obstacles.begin();
 
-	put<unsigned long>(stream, m_attackable_obstacles.size());
+	put<u32>(stream, m_attackable_obstacles.size());
 	for (; obstacle != m_attackable_obstacles.end(); ++obstacle)
 		writer.write(*obstacle);
 	writer.write(m_gate);
@@ -5987,12 +5987,12 @@ bool t_battlefield::write(std::streambuf& stream) const
 
 	t_combat_creature_list::const_iterator creature = m_selected_creatures.begin();
 
-	put<unsigned long>(stream, m_selected_creatures.size());
+	put<u32>(stream, m_selected_creatures.size());
 	for (; creature != m_selected_creatures.end(); ++creature)
 		writer.write(*creature);
 	assert(m_state == k_combat_state_player_turn);
-	put<unsigned long>(stream, m_turn);
-	put<unsigned long>(stream, m_castle_objects.size());
+	put<u32>(stream, m_turn);
+	put<u32>(stream, m_castle_objects.size());
 
 	t_stationary_combat_object_list::const_iterator stationary_object;
 

@@ -96,6 +96,10 @@ void t_text_window::init_scrollbar()
 	int           text_height = m_font->get_height() * m_wrapped_text.size();
 
 	m_scroll_range = 0;
+#if HOMM4_FIX_BUGS
+	// A text that fits begins at its beginning, too. The two cases below set it themselves.
+	m_scroll_position = 0;
+#endif
 	if (rect.height() < text_height && rect.height() >= 100 && rect.width() >= 40)
 	{
 		if (!m_scrolls_by_itself)

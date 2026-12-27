@@ -70,7 +70,7 @@ t_screen_rect t_placed_event_trigger::get_shadow_rect() const
 	return t_screen_rect(0, 0, 0, 0);
 }
 
-t_screen_rect t_placed_event_trigger::get_shadow_rect(unsigned long time) const
+t_screen_rect t_placed_event_trigger::get_shadow_rect(u32 time) const
 {
 	return t_screen_rect(0, 0, 0, 0);
 }

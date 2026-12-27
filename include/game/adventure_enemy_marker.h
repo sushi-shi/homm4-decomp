@@ -16,8 +16,8 @@ class t_adventure_map;
 class t_army;
 class t_creature_array;
 
-enum t_path_search_type;
-enum t_skill_mastery;
+enum t_path_search_type : int;
+enum t_skill_mastery : int;
 
 // 16 rows and 16 columns of the map.
 class t_adv_path_sector : public t_counted_object

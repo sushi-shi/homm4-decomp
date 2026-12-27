@@ -101,7 +101,7 @@ bool t_network_manager::start_join(std::string const& player_name, t_network_app
 	return m_peer->connect(description, address, &m_operation);
 }
 
-bool t_network_manager::send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
+bool t_network_manager::send(u32 player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
                              bool returns_at_once)
 {
 	if (m_peer.get() == 0)
@@ -109,7 +109,7 @@ bool t_network_manager::send(unsigned long player_id, t_counted_ptr<t_network_me
 	return m_peer->send(player_id, message, in_one_piece, returns_at_once);
 }
 
-void t_network_manager::connected(long result)
+void t_network_manager::connected(i32 result)
 {
 	t_network_message* message = new t_network_message(k_message_connected);
 
@@ -117,7 +117,7 @@ void t_network_manager::connected(long result)
 	add_message(message);
 }
 
-void t_network_manager::disconnected(long result)
+void t_network_manager::disconnected(i32 result)
 {
 	t_network_message* message = new t_network_message(k_message_disconnected);
 
@@ -125,7 +125,7 @@ void t_network_manager::disconnected(long result)
 	add_message(message);
 }
 
-void t_network_manager::create_player(unsigned long player_id)
+void t_network_manager::create_player(u32 player_id)
 {
 	t_network_player_info info = m_peer->add_player(player_id);
 
@@ -138,7 +138,7 @@ void t_network_manager::create_player(unsigned long player_id)
 	add_message(message);
 }
 
-void t_network_manager::destroy_player(unsigned long player_id, unsigned long reason)
+void t_network_manager::destroy_player(u32 player_id, u32 reason)
 {
 	if (m_peer.get() == 0)
 		return;
@@ -151,13 +151,13 @@ void t_network_manager::destroy_player(unsigned long player_id, unsigned long re
 	add_message(message);
 }
 
-void t_network_manager::receive(unsigned long player_id, unsigned char* data, unsigned long size, unsigned long handle)
+void t_network_manager::receive(u32 player_id, unsigned char* data, u32 size, u32 handle)
 {
 	bool is_piece = *data++ != 0;
 
 	if (!is_piece)
 	{
-		unsigned long message_size = *reinterpret_cast<unsigned long const*>(data);
+		u32 message_size = *reinterpret_cast<u32 const*>(data);
 
 		data += sizeof(message_size);
 
@@ -186,10 +186,10 @@ void t_network_manager::receive(unsigned long player_id, unsigned char* data, un
 
 		if (position.second == true)
 		{
-			partial_message.bytes_left = *reinterpret_cast<unsigned long const*>(data);
-			data += sizeof(unsigned long);
-			partial_message.size = *reinterpret_cast<unsigned long const*>(data);
-			data += sizeof(unsigned long);
+			partial_message.bytes_left = *reinterpret_cast<u32 const*>(data);
+			data += sizeof(u32);
+			partial_message.size = *reinterpret_cast<u32 const*>(data);
+			data += sizeof(u32);
 			partial_message.buffer = std::auto_ptr<t_memory_buffer>(new t_memory_buffer);
 			if (g_network_log_enabled)
 			{
@@ -324,7 +324,7 @@ void t_network_manager::terminate()
 	disconnect();
 }
 
-bool t_network_manager::get_player_name(unsigned long player_id, std::string& result) const
+bool t_network_manager::get_player_name(u32 player_id, std::string& result) const
 {
 	t_network_player_info info;
 
@@ -350,7 +350,7 @@ t_network_peer* t_network_manager::get_peer() const
 	return m_peer.get();
 }
 
-unsigned long t_network_manager::get_host_player_id() const
+u32 t_network_manager::get_host_player_id() const
 {
 	if (m_peer.get() != 0)
 		return m_peer->get_host_player_id();
@@ -363,7 +363,7 @@ bool t_network_manager::get_local_ip_address(std::string& result) const
 	return false;
 }
 
-void t_network_manager::kick_player(unsigned long player_id)
+void t_network_manager::kick_player(u32 player_id)
 {
 	if (m_peer.get() != 0)
 		m_peer->destroy_peer(player_id);

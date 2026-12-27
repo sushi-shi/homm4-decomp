@@ -948,7 +948,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 	}
 	for (int column = start_column; column < stop_column; column++)
 	{
-		unsigned long column_mask = mask.get_column_mask(column);
+		u32 column_mask = mask.get_column_mask(column);
 
 		if (column_mask == 0)
 			continue;
@@ -1017,7 +1017,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_til
 	}
 	for (int column = start_column; column < stop_column; column++)
 	{
-		unsigned long column_mask = mask.get_column_mask(column);
+		u32 column_mask = mask.get_column_mask(column);
 
 		if (column_mask == 0)
 			continue;
@@ -1368,7 +1368,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 
 		for (int column = start_column; column < stop_column; column++)
 		{
-			unsigned long column_mask = mask.get_column_mask(column);
+			u32 column_mask = mask.get_column_mask(column);
 
 			if (column_mask != 0)
 			{
@@ -1506,7 +1506,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 
 		for (int column = start_column; column < stop_column; column++)
 		{
-			unsigned long column_mask = mask.get_column_mask(column + 32);
+			u32 column_mask = mask.get_column_mask(column + 32);
 
 			if (column_mask != 0)
 			{
@@ -1864,7 +1864,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 		for (int column = start_column; column < stop_column; column++)
 		{
-			unsigned long column_mask = mask.get_column_mask(column);
+			u32 column_mask = mask.get_column_mask(column);
 
 			if (column_mask != 0)
 			{
@@ -1960,7 +1960,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 		for (int column = start_column; column < stop_column; column++)
 		{
-			unsigned long column_mask = mask.get_column_mask(column + 32);
+			u32 column_mask = mask.get_column_mask(column + 32);
 
 			if (column_mask != 0)
 			{

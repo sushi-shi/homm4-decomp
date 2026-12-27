@@ -59,25 +59,25 @@ t_combat_object_type t_stationary_combat_object::get_object_type() const
 	return k_combat_object_stationary;
 }
 
-void t_stationary_combat_object::draw_shadow_to(unsigned long time, t_screen_rect const& source,
+void t_stationary_combat_object::draw_shadow_to(u32 time, t_screen_rect const& source,
                                                 t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const
 {
 	m_segment->draw_shadow_to(m_frame, source, bitmap, position, get_alpha());
 }
 
-void t_stationary_combat_object::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_stationary_combat_object::draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
                                                 t_screen_point const& position) const
 {
 	m_segment->draw_shadow_to(m_frame, bitmap, position, get_alpha());
 }
 
-void t_stationary_combat_object::draw_to(unsigned long time, t_screen_rect const& source,
+void t_stationary_combat_object::draw_to(u32 time, t_screen_rect const& source,
                                          t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const
 {
 	m_segment->draw_to(m_frame, source, bitmap, position, get_alpha());
 }
 
-void t_stationary_combat_object::draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_stationary_combat_object::draw_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
                                          t_screen_point const& position) const
 {
 	m_segment->draw_to(m_frame, bitmap, position, get_alpha());
@@ -126,7 +126,7 @@ t_screen_rect t_stationary_combat_object::get_rect() const
 	return m_segment->get_rect();
 }
 
-t_screen_rect t_stationary_combat_object::get_rect(unsigned long time) const
+t_screen_rect t_stationary_combat_object::get_rect(u32 time) const
 {
 	return m_segment->get_rect(m_frame);
 }
@@ -136,12 +136,12 @@ t_screen_rect t_stationary_combat_object::get_shadow_rect() const
 	return m_segment->get_shadow_rect();
 }
 
-t_screen_rect t_stationary_combat_object::get_shadow_rect(unsigned long time) const
+t_screen_rect t_stationary_combat_object::get_shadow_rect(u32 time) const
 {
 	return m_segment->get_shadow_rect(m_frame);
 }
 
-bool t_stationary_combat_object::hit_test(unsigned long time, t_screen_point const& point) const
+bool t_stationary_combat_object::hit_test(u32 time, t_screen_point const& point) const
 {
 	return m_segment->hit_test(m_frame, point);
 }
@@ -168,7 +168,7 @@ bool t_stationary_combat_object::obscures_vision() const
 	return m_segment->obscures_vision();
 }
 
-bool t_stationary_combat_object::needs_redrawing(unsigned long old_time, unsigned long new_time) const
+bool t_stationary_combat_object::needs_redrawing(u32 old_time, u32 new_time) const
 {
 	return false;
 }
@@ -256,7 +256,7 @@ bool t_stationary_combat_object::read(t_combat_reader& reader)
 	if (version < 1)
 		m_id = m_battlefield.get_new_stationary_object_id();
 	else
-		m_id = get<unsigned long>(stream);
+		m_id = get<u32>(stream);
 	return true;
 }
 

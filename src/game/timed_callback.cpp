@@ -12,7 +12,7 @@ void t_timed_callback::stop()
 		suspend_idle_processing();
 }
 
-void t_timed_callback::start(unsigned long delay, t_handler handler)
+void t_timed_callback::start(u32 delay, t_handler handler)
 {
 	set_delay(delay);
 	m_handler = handler;

@@ -220,13 +220,13 @@ t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_pl
 // human player before it, or by that of the first human if there is none before it.
 void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
 {
-	unsigned long         local_id = get_network_manager()->get_local_player_id();
+	u32                   local_id = get_network_manager()->get_local_player_id();
 	int                   count = map->get_player_count();
 	t_player_setup const* setup;
 	int                   i;
 
 	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
-	unsigned long                                last_id = 0;
+	u32                                          last_id = 0;
 
 	for (i = 0; i < count; i++)
 	{
@@ -244,7 +244,7 @@ void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup 
 		setup = find_player_setup(map, setups, player.get_color());
 
 		bool          is_computer = !setup->is_human;
-		unsigned long id = is_computer ? last_id : setup->network_id;
+		u32           id = is_computer ? last_id : setup->network_id;
 		bool          is_local = id == local_id;
 
 		if (!is_computer)
@@ -266,7 +266,7 @@ void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup con
 	int i;
 
 	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
-	unsigned long                                last_id = 0;
+	u32                                          last_id = 0;
 
 	for (i = 0; i < count; i++)
 	{
@@ -949,7 +949,7 @@ t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_
 	try
 	{
 		// The size of the map stands behind its data.
-		stream->pubseekpos(header.get_map_data_end(scenario) - 4L);
+		stream->pubseekpos(header.get_map_data_end(scenario) - 4);
 
 		int data_size = get<int>(*stream);
 
@@ -1052,7 +1052,7 @@ t_counted_ptr<t_adventure_map> read_saved_game(t_window* parent)
 	return read_saved_game_file(parent, dialog->get_header(), dialog->get_full_name(), &players);
 }
 
-void set_local_player(unsigned long player_id, t_counted_ptr<t_adventure_map> map)
+void set_local_player(u32 player_id, t_counted_ptr<t_adventure_map> map)
 {
 	t_adventure_map* adventure_map = map.get();
 
@@ -1075,7 +1075,7 @@ void set_local_player(unsigned long player_id, t_counted_ptr<t_adventure_map> ma
 	}
 }
 
-t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long player_id, std::streambuf& stream,
+t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, u32 player_id, std::streambuf& stream,
                                                  t_owned_ptr<t_memory_buffer>& buffer)
 {
 	bool                           shows_error = true;
@@ -1758,7 +1758,7 @@ bool t_main_menu::key_press(char key)
 	return t_window::key_press(key);
 }
 
-bool t_main_menu::net_async_connected(long result)
+bool t_main_menu::net_async_connected(i32 result)
 {
 	DEBUG_MESSAGE("net_async_connected\n");
 	if (m_message_dialog)
@@ -1773,7 +1773,7 @@ bool t_main_menu::net_async_connected(long result)
 	return true;
 }
 
-bool t_main_menu::net_async_disconnected(long reason)
+bool t_main_menu::net_async_disconnected(i32 reason)
 {
 	DEBUG_MESSAGE("net_async_disconnected\n");
 	if (m_message_dialog)

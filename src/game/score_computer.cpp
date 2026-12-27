@@ -52,7 +52,7 @@ static int const k_points_per_quest[k_map_size_count] = { 48, 24, 12, 8 };
 
 static int const k_maximum_artifact_score = 76;
 
-enum t_artifact_points_column
+enum t_artifact_points_column : int
 {
 	k_points_treasure,
 	k_points_minor,
@@ -253,11 +253,11 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 
 	int town_count = scores.town_count;
 
-	scores.town_score = std::_cpp_min(town_count * k_points_per_town[map_size], k_maximum_town_score);
+	scores.town_score = std::min(town_count * k_points_per_town[map_size], k_maximum_town_score);
 	scores.army_score = scores.total_army_value * k_points_per_army_value[map_size];
-	scores.army_score = std::_cpp_min(scores.army_score, k_maximum_army_score);
-	scores.quest_score = std::_cpp_min(scores.quests_completed * k_points_per_quest[map_size], k_maximum_quest_score);
-	scores.artifact_score = std::_cpp_min(scores.artifact_score, k_maximum_artifact_score);
+	scores.army_score = std::min(scores.army_score, k_maximum_army_score);
+	scores.quest_score = std::min(scores.quests_completed * k_points_per_quest[map_size], k_maximum_quest_score);
+	scores.artifact_score = std::min(scores.artifact_score, k_maximum_artifact_score);
 	if (scores.strongest_hero != 0)
 	{
 		int size;
@@ -270,9 +270,9 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 		int levels = scores.strongest_hero->get_level() - k_free_hero_levels[size];
 
 		if (levels > 0)
-			scores.hero_score = std::_cpp_min(levels * k_points_per_hero_level[size], k_maximum_hero_score);
+			scores.hero_score = std::min(levels * k_points_per_hero_level[size], k_maximum_hero_score);
 	}
-	scores.battle_score = std::_cpp_min(scores.battle_score, k_maximum_battle_score);
+	scores.battle_score = std::min(scores.battle_score, k_maximum_battle_score);
 
 	int value = 0;
 
@@ -282,7 +282,7 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	if (value < 0)
 		value = 0;
 	scores.resource_value = value;
-	scores.wealth_score = std::_cpp_min(int(value * k_points_per_gold[map_size]), k_maximum_wealth_score);
+	scores.wealth_score = std::min(int(value * k_points_per_gold[map_size]), k_maximum_wealth_score);
 	scores.explored_fraction = map.get_percent_explored(team);
 	scores.exploration_score = scores.explored_fraction * 12.0f;
 	scores.map_difficulty_percent = k_map_difficulty_score_percentages[map_difficulty];

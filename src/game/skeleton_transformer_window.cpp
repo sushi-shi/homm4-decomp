@@ -30,7 +30,7 @@ namespace
 	class t_creature_select_array_window : public t_window
 	{
 	public:
-		enum t_layout
+		enum t_layout : int
 		{
 			k_layout_single, // a row that stands alone
 			k_layout_upper,  // the upper one of two rows

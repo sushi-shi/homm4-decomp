@@ -14,6 +14,7 @@
 #include "pointer_cache.h"
 #include "streambuf_operators.h"
 #include "table.h"
+#include "platform/runtime.h"
 
 namespace
 {
@@ -76,8 +77,8 @@ namespace
 			biography.keyword = (*row)[0];
 			biography.portrait_id = find_hero_portrait(biography.keyword);
 			biography.name = (*row)[1];
-			biography.is_male = stricmp((*row)[2].c_str(), "male") == 0;
-			biography.is_generic = stricmp((*row)[3].c_str(), "generic") == 0;
+			biography.is_male = platform::stricmp((*row)[2].c_str(), "male") == 0;
+			biography.is_generic = platform::stricmp((*row)[3].c_str(), "generic") == 0;
 			biography.hero_class = get_hero_class((*row)[3]);
 			biography.text = (*row)[4];
 
@@ -299,9 +300,9 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 bool t_default_hero_list::write(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, m_portrait_count.size());
-	::write(stream, m_portrait_count.begin(), m_portrait_count.size() * sizeof(int));
+	::write(stream, m_portrait_count.data(), m_portrait_count.size() * sizeof(int));
 	put<unsigned short>(stream, m_biography_count.size());
-	::write(stream, m_biography_count.begin(), m_biography_count.size() * sizeof(int));
+	::write(stream, m_biography_count.data(), m_biography_count.size() * sizeof(int));
 	return true;
 }
 
@@ -311,10 +312,10 @@ bool t_default_hero_list::read(std::streambuf& stream)
 
 	size = get<unsigned short>(stream);
 	m_portrait_count.resize(size);
-	::read(stream, m_portrait_count.begin(), size * sizeof(int));
+	::read(stream, m_portrait_count.data(), size * sizeof(int));
 	size = get<unsigned short>(stream);
 	m_biography_count.resize(size);
-	::read(stream, m_biography_count.begin(), size * sizeof(int));
+	::read(stream, m_biography_count.data(), size * sizeof(int));
 	return true;
 }
 

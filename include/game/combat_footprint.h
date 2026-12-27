@@ -2,7 +2,7 @@
 #ifndef COMBAT_FOOTPRINT_H
 #define COMBAT_FOOTPRINT_H
 
-#include <vector>
+#include "bool_vector.h"
 
 struct t_map_point_2d;
 
@@ -33,7 +33,7 @@ protected:
 	t_combat_footprint();
 
 	int               m_size;
-	std::vector<bool> m_cells; // row after row, true for a cell that is covered
+	t_bool_vector     m_cells; // row after row, true for a cell that is covered
 };
 
 t_combat_footprint const& get_combat_footprint(int size);

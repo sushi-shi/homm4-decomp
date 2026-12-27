@@ -71,13 +71,13 @@ bool t_combat_header_table::read(std::streambuf& stream)
 {
 	try
 	{
-		m_month = get<unsigned long>(stream);
-		m_day = get<unsigned long>(stream);
-		m_year = get<unsigned long>(stream);
-		m_hour = get<unsigned long>(stream);
-		m_minute = get<unsigned long>(stream);
+		m_month = get<u32>(stream);
+		m_day = get<u32>(stream);
+		m_year = get<u32>(stream);
+		m_hour = get<u32>(stream);
+		m_minute = get<u32>(stream);
 
-		long count = get<unsigned long>(stream);
+		i32 count = get<u32>(stream);
 
 		m_obstacles.resize(count);
 
@@ -98,7 +98,7 @@ bool t_combat_header_table::read(std::streambuf& stream)
 
 void t_combat_header_table::read_string(std::streambuf& stream, std::string& text)
 {
-	long length = get<unsigned long>(stream);
+	i32 length = get<u32>(stream);
 
 	text.resize(length);
 
@@ -109,7 +109,7 @@ void t_combat_header_table::read_string(std::streambuf& stream, std::string& tex
 }
 
 // Never called.
-void t_combat_header_table::set_date(long month, long day, long year, long hour, long minute)
+void t_combat_header_table::set_date(i32 month, i32 day, i32 year, i32 hour, i32 minute)
 {
 	m_month = month;
 	m_day = day;
@@ -119,7 +119,7 @@ void t_combat_header_table::set_date(long month, long day, long year, long hour,
 }
 
 // Never called.
-long t_combat_header_table::size() const
+i32 t_combat_header_table::size() const
 {
 	return m_obstacles.size();
 }
@@ -129,12 +129,12 @@ bool t_combat_header_table::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<long>(stream, m_month);
-		put<long>(stream, m_day);
-		put<long>(stream, m_year);
-		put<long>(stream, m_hour);
-		put<long>(stream, m_minute);
-		put<long>(stream, m_obstacles.size());
+		put<i32>(stream, m_month);
+		put<i32>(stream, m_day);
+		put<i32>(stream, m_year);
+		put<i32>(stream, m_hour);
+		put<i32>(stream, m_minute);
+		put<i32>(stream, m_obstacles.size());
 
 		std::vector<t_combat_header_obstacle_data>::const_iterator obstacle;
 
@@ -154,7 +154,7 @@ bool t_combat_header_table::write(std::streambuf& stream) const
 // Never called.
 void t_combat_header_table::write_string(std::streambuf& stream, std::string const& text) const
 {
-	put<long>(stream, text.length());
+	put<i32>(stream, text.length());
 
 	std::string::const_iterator character;
 

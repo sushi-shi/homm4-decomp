@@ -10,7 +10,7 @@ struct t_thread::t_data
 	bool              m_stop_requested;
 };
 
-unsigned long thread_function(void* argument)
+u32 thread_function(void* argument)
 {
 	t_thread* thread = static_cast<t_thread*>(argument);
 
@@ -32,7 +32,7 @@ t_thread::~t_thread()
 }
 
 // Never called: Retail bug: returns whether the exit code could be read, not the code.
-unsigned long t_thread::get_exit_code() const
+u32 t_thread::get_exit_code() const
 {
 	if (m_data->m_handle == 0)
 		return 0;

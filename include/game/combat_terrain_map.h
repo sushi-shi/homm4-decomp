@@ -12,7 +12,7 @@ class t_combat_creature;
 
 // The kinds of terrain under a creature follow each other, first the bare ones,
 // then those with brush.
-enum t_terrain_bit
+enum t_terrain_bit : int
 {
 	k_terrain_bit_water          = 0x1,
 	k_terrain_bit_grass          = 0x2,
@@ -35,7 +35,7 @@ enum t_terrain_bit
 	k_terrain_brush_subterranean = 0x40000
 };
 
-class t_combat_terrain_map : public t_isometric_map<unsigned long>
+class t_combat_terrain_map : public t_isometric_map<u32>
 {
 public:
 	t_combat_terrain_map(int footprint_size, t_battlefield& battlefield);
@@ -52,12 +52,12 @@ protected:
 
 struct t_terrain_bit_cost
 {
-	t_terrain_bit_cost(unsigned long new_bits = 0, int new_cost = 100)
+	t_terrain_bit_cost(u32 new_bits = 0, int new_cost = 100)
 		: bits(new_bits), cost(new_cost)
 	{
 	}
 
-	unsigned long bits;
+	u32           bits;
 	int           cost; // of a step, 100 on good ground
 };
 

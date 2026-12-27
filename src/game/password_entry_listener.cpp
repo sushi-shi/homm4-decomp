@@ -86,7 +86,7 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 		{
 		case k_message_player_left:
 		{
-			unsigned long player_id = get<unsigned long>(*message);
+			u32 player_id = get<u32>(*message);
 
 			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
 			{

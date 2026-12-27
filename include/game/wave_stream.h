@@ -10,7 +10,7 @@ class t_wave_stream : public t_sound_stream
 public:
 	t_wave_stream(t_shared_array<char> const& data, int size);
 
-	virtual int read(void* data, unsigned long size);
+	virtual int read(void* data, u32 size);
 
 protected:
 	int                  m_position;

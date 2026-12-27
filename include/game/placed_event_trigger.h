@@ -41,7 +41,7 @@ public:
 
 	virtual bool          blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual t_screen_rect get_shadow_rect() const;
-	virtual t_screen_rect get_shadow_rect(unsigned long time) const;
+	virtual t_screen_rect get_shadow_rect(u32 time) const;
 	virtual int           get_subimage_count() const;
 	virtual bool          is_triggered_by(t_creature_array const& army) const;
 };

@@ -139,7 +139,7 @@ bool t_transition_set::write(std::streambuf& stream) const
 
 	if (!write_string16(stream, m_name))
 		return false;
-	stream << size();
+	stream << u32(size());
 	for (ptr = begin(); ptr != end(); ptr++)
 	{
 		if (!ptr->write(stream))

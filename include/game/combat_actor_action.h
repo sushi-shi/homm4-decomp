@@ -4,7 +4,7 @@
 
 #include <string>
 
-enum t_combat_actor_action_id
+enum t_combat_actor_action_id : int
 {
 	k_combat_actor_action_block,
 	k_combat_actor_action_cast_spell,

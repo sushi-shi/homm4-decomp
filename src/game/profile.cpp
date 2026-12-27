@@ -34,7 +34,7 @@ t_profile_marker::t_profile_marker(std::string const& label, std::string const& 
 	m_time_total = 0;
 }
 
-void t_profile_marker::update(long time)
+void t_profile_marker::update(i32 time)
 {
 	if (!g_profiling_is_enabled)
 		return;

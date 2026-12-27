@@ -38,7 +38,7 @@ t_color_cube::t_color_cube()
 
 // Finds the value of the axis at which a cut leaves the least variance: the colors below it
 // are best_sum. Never called.
-int t_color_cube::find_best_cut(int axis, t_color_sum& best_sum, __int64& best_delta) const
+int t_color_cube::find_best_cut(int axis, t_color_sum& best_sum, long long& best_delta) const
 {
 	t_color_sum                                              left;
 	t_color_sum                                              right = m_sum;
@@ -60,7 +60,7 @@ int t_color_cube::find_best_cut(int axis, t_color_sum& best_sum, __int64& best_d
 		if (right.get_count() == 0)
 			break;
 
-		__int64 delta = left.get_delta() + right.get_delta();
+		long long delta = left.get_delta() + right.get_delta();
 
 		if (delta > best_delta)
 		{

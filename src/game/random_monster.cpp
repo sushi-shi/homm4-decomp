@@ -66,7 +66,7 @@ void add_random_helpers(t_army* army, bool in_water, int experience, int expansi
 
 		minimum_level = level - 1;
 		maximum_level = level;
-		maximum_experience = std::_cpp_min(experience, get_traits(leader_type).experience);
+		maximum_experience = std::min(experience, get_traits(leader_type).experience);
 	}
 	else
 	{
@@ -120,10 +120,10 @@ bool t_random_monster_base::read_from_map(std::streambuf& stream, t_progress_han
 		m_linkage_data.reset();
 	if (version >= 4)
 	{
-		m_minimum_strength = get<unsigned long>(stream);
+		m_minimum_strength = get<u32>(stream);
 		if (m_minimum_strength < 0)
 			return false;
-		m_maximum_strength = get<unsigned long>(stream);
+		m_maximum_strength = get<u32>(stream);
 		if (m_maximum_strength < m_minimum_strength || (m_minimum_strength > 0) != (m_maximum_strength > 0))
 			return false;
 	}

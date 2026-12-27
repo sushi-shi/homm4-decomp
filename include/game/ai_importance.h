@@ -6,7 +6,7 @@
 // importance of towns, heroes, players, artifacts and spells is read and saved, and nobody asks.
 //
 // The names are those of the texts in the campaign editor (ai_importance_normal, _high, _vital).
-enum t_ai_importance
+enum t_ai_importance : int
 {
 	k_ai_importance_normal,
 	k_ai_importance_high,

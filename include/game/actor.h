@@ -16,13 +16,13 @@ class t_actor : public t_abstract_adv_actor, public t_adventure_object
 public:
 	t_actor();
 
-	virtual void           draw_shadow_to(unsigned long time, t_screen_rect const& clip,
+	virtual void           draw_shadow_to(u32 time, t_screen_rect const& clip,
 	                                      t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
-	virtual void           draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination,
+	virtual void           draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& destination,
 	                                      t_screen_point const& point) const;
 	virtual t_screen_point get_frame_offset() const;
 	virtual t_screen_rect  get_shadow_rect() const;
-	virtual t_screen_rect  get_shadow_rect(unsigned long time) const;
+	virtual t_screen_rect  get_shadow_rect(u32 time) const;
 	virtual bool           is_actor() const;
 	virtual bool           read(std::streambuf& stream, int version);
 	virtual bool           write_object(std::streambuf& stream) const;
@@ -39,7 +39,7 @@ public:
 	{
 		return m_frame;
 	}
-	int get_frame(unsigned long time) const;
+	int get_frame(u32 time) const;
 	int get_frame_count() const
 	{
 		return m_frame_count;
@@ -60,13 +60,13 @@ protected:
 
 private:
 	virtual bool do_animates() const;
-	virtual void do_draw_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
+	virtual void do_draw_to(u32 time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
 	                        t_screen_point const& point, int opacity) const;
-	virtual void do_draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
+	virtual void do_draw_to(u32 time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
 	virtual t_screen_rect do_get_rect() const;
-	virtual t_screen_rect do_get_rect(unsigned long time) const;
-	virtual bool          do_hit_test(unsigned long time, t_screen_point const& point) const;
-	virtual bool          do_needs_redrawing(unsigned long old_time, unsigned long new_time) const;
+	virtual t_screen_rect do_get_rect(u32 time) const;
+	virtual bool          do_hit_test(u32 time, t_screen_point const& point) const;
+	virtual bool          do_needs_redrawing(u32 old_time, u32 new_time) const;
 	virtual bool          do_visible_through_obstacles() const;
 
 	t_adv_actor_action_id          m_action;

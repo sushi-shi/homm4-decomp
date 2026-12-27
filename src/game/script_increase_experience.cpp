@@ -76,7 +76,7 @@ t_player* get_hero_owner(t_hero const* hero, t_creature_array const* army, t_pla
 void t_script_increase_experience::execute(t_script_context_hero const& context,
                                            t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_script_hero_adjustment_action<unsigned long>::execute(context, execution);
+	t_script_hero_adjustment_action<u32>::execute(context, execution);
 
 	t_increase_experience_execution_context* experience_context = dynamic_cast<t_increase_experience_execution_context*>(execution.get());
 
@@ -93,7 +93,7 @@ void t_script_increase_experience::execute(t_script_context_hero const& context,
 void t_script_increase_experience::execute(t_script_context_town const& context,
                                            t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_script_hero_adjustment_action<unsigned long>::execute(context, execution);
+	t_script_hero_adjustment_action<u32>::execute(context, execution);
 
 	t_increase_experience_execution_context* experience_context = dynamic_cast<t_increase_experience_execution_context*>(execution.get());
 
@@ -109,7 +109,7 @@ void t_script_increase_experience::execute(t_script_context_town const& context,
 void t_script_increase_experience::execute(t_script_context_army const& context,
                                            t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_script_hero_adjustment_action<unsigned long>::execute(context, execution);
+	t_script_hero_adjustment_action<u32>::execute(context, execution);
 
 	t_increase_experience_execution_context* experience_context = dynamic_cast<t_increase_experience_execution_context*>(execution.get());
 

@@ -36,7 +36,7 @@ void t_adventure_event_place::undo_event(t_adventure_map* map, t_saved_game_head
 bool t_adventure_event_place::read(std::streambuf& stream, int version)
 {
 	m_object->clear_buffer();
-	int size = get<unsigned long>(stream);
+	int size = get<u32>(stream);
 
 	if (size != 0)
 		m_object->read(stream);
@@ -47,10 +47,10 @@ bool t_adventure_event_place::write(std::streambuf& stream)
 {
 	if (m_object.get() != 0)
 	{
-		put<unsigned long>(stream, 1);
+		put<u32>(stream, 1);
 		m_object->write(stream);
 	}
 	else
-		put<unsigned long>(stream, 0);
+		put<u32>(stream, 0);
 	return t_adventure_event_base::write(stream);
 }

@@ -18,7 +18,7 @@ t_combat_spell_cell_target::t_combat_spell_cell_target(t_battlefield& battlefiel
 
 t_combat_spell_cell_target::~t_combat_spell_cell_target()
 {
-	if (m_shadow.get() != 0 && m_shadow->get_list_position() != 0)
+	if (m_shadow.get() != 0 && m_shadow->get_list_position() != t_combat_object_list::iterator())
 		m_battlefield.remove_object(m_shadow);
 }
 
@@ -76,7 +76,7 @@ t_mouse_window* t_combat_spell_cell_target::mouse_move(t_screen_point const& poi
 	int            offset = (size - 1) / 2;
 	t_map_point_2d corner = cell - t_map_point_2d(offset, offset);
 
-	if (m_shadow->get_list_position() == 0)
+	if (m_shadow->get_list_position() == t_combat_object_list::iterator())
 		m_battlefield.place_object(m_shadow, corner << 4);
 	else if (corner != m_shadow->get_cell_position())
 		m_battlefield.move_object(*m_shadow, corner << 4);

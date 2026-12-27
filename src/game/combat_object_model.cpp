@@ -6,6 +6,7 @@
 
 #include "resource_traits.h"
 #include "streambuf_operators.h"
+#include "platform/runtime.h"
 
 bool t_combat_object_model_root::m_combat_has_changed;
 
@@ -72,7 +73,7 @@ bool t_combat_object_model_base::read(std::streambuf& stream)
 
 			// The number alone would be wrong after a change of the enumeration.
 			read_string16(stream, keyword);
-			if (stricmp(get_obstacle_keyword(m_type).c_str(), keyword.c_str()) != 0)
+			if (platform::stricmp(get_obstacle_keyword(m_type).c_str(), keyword.c_str()) != 0)
 			{
 				t_obstacle_type type = get_obstacle_type(keyword);
 

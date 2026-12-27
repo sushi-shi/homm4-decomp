@@ -13,11 +13,11 @@ class t_external_string;
 class t_hero;
 class t_material_array;
 
-enum t_creature_type;
-enum t_material;
-enum t_skill_mastery;
-enum t_skill_type;
-enum t_spell;
+enum t_creature_type : int;
+enum t_material : int;
+enum t_skill_mastery : int;
+enum t_skill_type : int;
+enum t_spell : int;
 
 extern t_external_string const k_text_and;
 

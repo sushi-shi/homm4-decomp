@@ -10,7 +10,7 @@
 #include "skill.h"
 #include "town_type.h"
 
-enum t_hero_combat_model_type
+enum t_hero_combat_model_type : int
 {
 	k_hero_model_fighter,
 	k_hero_model_archer,

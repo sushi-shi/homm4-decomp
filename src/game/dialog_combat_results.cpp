@@ -27,7 +27,7 @@
 
 namespace
 {
-enum t_combat_cinematic_result
+enum t_combat_cinematic_result : int
 {
 	k_cinematic_unused,
 	k_cinematic_lose_battle,
@@ -323,7 +323,11 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 		case k_combat_result_defender_surrendered:
 			if (won)
 			{
+#if HOMM4_FIX_BUGS
+				text = k_enemy_surrenders;
+#else
 				text = k_enemy_retreats;
+#endif
 				cinematic = k_cinematic_win_battle;
 			}
 			else

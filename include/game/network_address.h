@@ -8,7 +8,7 @@
 
 #include <string>
 
-enum t_network_protocol
+enum t_network_protocol : int
 {
 	k_network_protocol_ipx,
 	k_network_protocol_tcp_ip

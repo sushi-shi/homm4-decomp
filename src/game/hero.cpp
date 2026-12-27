@@ -180,7 +180,7 @@ namespace
 class t_level_up_listener : private t_network_message_processor
 {
 public:
-	t_level_up_listener(t_window* parent, t_adventure_frame* frame, unsigned long player_id);
+	t_level_up_listener(t_window* parent, t_adventure_frame* frame, u32 player_id);
 	~t_level_up_listener();
 
 	t_basic_dialog* get_dialog() const
@@ -201,13 +201,13 @@ public:
 private:
 	t_skill                         m_skill;
 	bool                            m_has_failed;
-	unsigned long                   m_player_id;
+	u32                             m_player_id;
 	t_turn_duration_timer_suspender m_timer_suspender;
 	t_counted_ptr<t_basic_dialog>   m_dialog;
 };
 } // namespace
 
-t_level_up_listener::t_level_up_listener(t_window* parent, t_adventure_frame* frame, unsigned long player_id)
+t_level_up_listener::t_level_up_listener(t_window* parent, t_adventure_frame* frame, u32 player_id)
 	: m_has_failed(false), m_player_id(player_id), m_timer_suspender(frame->get_turn_duration_timer())
 {
 	m_dialog = new t_basic_dialog(parent);
@@ -228,7 +228,7 @@ bool t_level_up_listener::process_message(t_counted_ptr<t_network_message> messa
 	switch (message->get_type())
 	{
 	case k_message_player_left:
-		if (get<unsigned long>(*message) == m_player_id)
+		if (get<u32>(*message) == m_player_id)
 		{
 			m_has_failed = true;
 			m_dialog->close();
@@ -1488,7 +1488,7 @@ bool t_hero::write(std::streambuf& stream) const
 	put<short>(stream, m_biography_id);
 	put(stream, get_class());
 	put(stream, m_uses_spellcaster_model);
-	put<unsigned long>(stream, m_experience);
+	put<u32>(stream, m_experience);
 	put(stream, is_male());
 	put<unsigned short>(stream, m_level);
 	write_string16(stream, m_name);
@@ -1498,7 +1498,7 @@ bool t_hero::write(std::streambuf& stream) const
 
 	for (t_university_diploma_array::const_iterator diploma = m_diplomas.begin(); diploma != m_diplomas.end(); ++diploma)
 	{
-		put<unsigned long>(stream, diploma->first);
+		put<u32>(stream, diploma->first);
 		::write(stream, &diploma->second, sizeof(diploma->second));
 	}
 	::write(stream, m_known_spells);
@@ -1506,12 +1506,12 @@ bool t_hero::write(std::streambuf& stream) const
 	put<unsigned short>(stream, m_summoning_points);
 	put(stream, m_is_dead);
 	put<unsigned short>(stream, m_wounds);
-	put<unsigned long>(stream, m_visited.size());
+	put<u32>(stream, m_visited.size());
 	::write(stream, m_visited.begin(), m_visited.size());
-	put<unsigned long>(stream, m_eluded_armies.size());
+	put<u32>(stream, m_eluded_armies.size());
 
 	for (std::set<int>::const_iterator army = m_eluded_armies.begin(); army != m_eluded_armies.end(); ++army)
-		put<unsigned long>(stream, *army);
+		put<u32>(stream, *army);
 	put<unsigned char>(stream, m_well_recharge_level);
 	put<unsigned char>(stream, m_sphinx_count);
 	put<unsigned char>(stream, m_is_imprisoned);
@@ -1554,7 +1554,7 @@ bool t_hero::read(std::streambuf& stream)
 		m_uses_spellcaster_model = get<bool>(stream);
 	else
 		m_uses_spellcaster_model = is_spellcaster(get_class());
-	m_experience = get<unsigned long>(stream);
+	m_experience = get<u32>(stream);
 	m_gender = get<bool>(stream) ? k_gender_male : k_gender_female;
 	m_level = get<unsigned short>(stream);
 	if (!read_string16(stream, m_name))
@@ -1568,7 +1568,7 @@ bool t_hero::read(std::streambuf& stream)
 
 		while (count--)
 		{
-			int university = get<unsigned long>(stream);
+			int university = get<u32>(stream);
 
 			::read(stream, &diploma, sizeof(diploma));
 			m_diplomas.insert(std::make_pair(university, diploma));
@@ -1597,17 +1597,17 @@ bool t_hero::read(std::streambuf& stream)
 		m_wounds = get<unsigned short>(stream);
 	}
 
-	int visited_count = get<unsigned long>(stream);
+	int visited_count = get<u32>(stream);
 
 	m_visited.resize(visited_count);
 	::read(stream, m_visited.begin(), m_visited.size());
 	if (version >= 19)
 	{
-		int count = get<unsigned long>(stream);
+		int count = get<u32>(stream);
 
 		m_eluded_armies.clear();
 		while (count--)
-			m_eluded_armies.insert(get<unsigned long>(stream));
+			m_eluded_armies.insert(get<u32>(stream));
 	}
 	m_well_recharge_level = get<unsigned char>(stream);
 	m_sphinx_count = get<unsigned char>(stream);
@@ -2831,8 +2831,8 @@ namespace
 template <class t_bonus>
 void subtract_temporary_bonuses(int (&bonuses)[k_stat_type_count], std::vector<t_bonus> const& temporary_bonuses)
 {
-	std::vector<t_bonus>::const_iterator end = temporary_bonuses.end();
-	std::vector<t_bonus>::const_iterator bonus = temporary_bonuses.begin();
+	typename std::vector<t_bonus>::const_iterator end = temporary_bonuses.end();
+	typename std::vector<t_bonus>::const_iterator bonus = temporary_bonuses.begin();
 
 	for (; bonus != end; ++bonus)
 	{

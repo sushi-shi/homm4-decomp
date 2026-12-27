@@ -22,7 +22,7 @@ static bool g_cursor_is_visible = true;
 
 static t_game_application* g_application = 0;
 
-static unsigned long g_help_balloon_time = 0; // the last time that no help balloon was wanted
+static u32 g_help_balloon_time = 0; // the last time that no help balloon was wanted
 
 t_game_application::t_game_application()
 {
@@ -120,7 +120,7 @@ void t_game_application::close_help_balloon()
 	g_help_balloon_time = get_time();
 }
 
-unsigned long t_game_application::idle()
+u32 t_game_application::idle()
 {
 	int time_left = k_help_balloon_delay - elapsed_time(g_help_balloon_time);
 

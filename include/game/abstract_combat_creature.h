@@ -19,7 +19,7 @@ class t_combat_action_message;
 class t_creature_array;
 class t_creature_stack;
 
-enum t_spell_source
+enum t_spell_source : int
 {
 	k_spell_source_cast,
 	k_spell_source_artifact, // check_artifacts gives it

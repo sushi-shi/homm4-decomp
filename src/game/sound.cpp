@@ -57,7 +57,7 @@ namespace
 	class t_sound_thread : public t_thread
 	{
 	public:
-		virtual unsigned long run();
+		virtual u32 run();
 	};
 }
 
@@ -130,7 +130,7 @@ namespace
 		int                                  m_buffer_size;
 		bool                                 m_is_finished;  // the half that was filled last holds only silence
 		int                                  m_last_position; // where the sound ends in the buffer
-		unsigned long                        m_fade_time;
+		u32                                  m_fade_time;
 		IDirectSoundNotify*                  m_notify;       // always 0
 		int                                  m_half_size;
 		bool                                 m_is_streamed;
@@ -291,7 +291,7 @@ t_direct_sound_wrapper_base& get_directsound_wrapper()
 
 namespace
 {
-	unsigned long t_sound_thread::run()
+	u32 t_sound_thread::run()
 	{
 		while (!stop_requested())
 		{
@@ -320,8 +320,8 @@ bool t_sound_header::read(std::streambuf& stream)
 		return false;
 	m_bits_per_sample = get<unsigned char>(stream);
 	m_channels = get<unsigned char>(stream);
-	m_samples_per_second = get<unsigned long>(stream);
-	m_size = get<unsigned long>(stream);
+	m_samples_per_second = get<u32>(stream);
+	m_size = get<u32>(stream);
 	m_unknown_c = get<unsigned short>(stream);
 	return true;
 }
@@ -347,7 +347,7 @@ namespace
 			return;
 		for (int i = 0; i < m_events.size(); i++)
 		{
-			unsigned long result = WaitForSingleObject(m_events[i], 0);
+			u32 result = WaitForSingleObject(m_events[i], 0);
 
 			if (result == WAIT_OBJECT_0)
 				m_handlers[i]();
@@ -464,7 +464,7 @@ namespace
 			return 0;
 
 		t_data_locker locker(get_direct_sound().get_data_lock());
-		long          balance;
+		i32           balance;
 
 		m_buffer->GetPan(&balance);
 		return balance;
@@ -483,7 +483,7 @@ namespace
 		t_data_locker locker(get_direct_sound().get_data_lock());
 
 #ifdef _DEBUG
-		long volume;
+		i32  volume;
 
 		m_buffer->GetVolume(&volume);
 		assert(volume == m_volume);
@@ -626,8 +626,8 @@ namespace
 		t_data_locker locker(get_direct_sound().get_data_lock());
 		void*         data_1;
 		void*         data_2;
-		unsigned long size_1;
-		unsigned long size_2;
+		u32           size_1;
+		u32 size_2;
 
 		m_buffer->Lock(start, size, &data_1, &size_1, &data_2, &size_2, 0);
 		assert(size_2 == 0);
@@ -710,9 +710,9 @@ namespace
 			m_buffer->SetVolume(m_volume);
 		}
 
-		unsigned long play_position;
-		unsigned long write_position;
-		unsigned long status;
+		u32 play_position;
+		u32 write_position;
+		u32 status;
 
 		if (m_is_streamed)
 		{

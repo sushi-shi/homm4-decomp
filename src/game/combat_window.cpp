@@ -103,7 +103,7 @@ static int const k_arrange_order[2][t_creature_array::k_size] = {{2, 4, 0, 6, 3,
 
 namespace
 {
-	enum t_combat_type
+	enum t_combat_type : int
 	{
 		k_combat_lower_ship, // the ship of the attacker
 		k_combat_upper_ship,
@@ -325,7 +325,7 @@ namespace
 	class t_surrender_request_listener : public t_network_message_processor
 	{
 	public:
-		t_surrender_request_listener(unsigned long player_id)
+		t_surrender_request_listener(u32 player_id)
 			: m_is_answered(false), m_player_id(player_id)
 		{
 			get_network_manager()->add_message_processor(this);
@@ -352,7 +352,7 @@ namespace
 	private:
 		bool                          m_is_accepted;
 		bool                          m_is_answered;
-		unsigned long                 m_player_id;
+		u32                           m_player_id;
 		t_counted_ptr<t_basic_dialog> m_dialog;
 	};
 
@@ -374,7 +374,7 @@ namespace
 					m_dialog->close();
 				return true;
 			case k_message_player_left:
-				if (get<unsigned long>(*message) == m_player_id)
+				if (get<u32>(*message) == m_player_id)
 				{
 					m_is_accepted = true;
 					m_is_answered = true;
@@ -1446,7 +1446,7 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 }
 
 void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
-                                         t_town_type defender_boat_type, long seed)
+                                         t_town_type defender_boat_type, i32 seed)
 {
 	t_adventure_map*           adventure_map = m_context->get_adventure_map();
 	t_creature_array*          attacker = m_context->get_attacker(); // Never read
@@ -2391,11 +2391,18 @@ void t_combat_window::retreat_click(t_button*)
 {
 	bool        is_defender = m_battlefield->get_acting_side();
 	std::string text;
+#if HOMM4_FIX_BUGS
+	t_counted_ptr<t_combat_window> self = this; // the window may close while the question stands
+#endif
 
 	if (m_battlefield->can_retreat(is_defender, &text))
 	{
 		if (yes_no_dialog(text, true))
 		{
+#if HOMM4_FIX_BUGS
+			if (!is_open())
+				return;
+#endif
 			net_send_retreat();
 			if (is_defender)
 				force_combat_termination(k_combat_result_defender_retreated);
@@ -2417,8 +2424,15 @@ void t_combat_window::surrender_click(t_button*)
 		ok_dialog(text);
 		return;
 	}
+#if HOMM4_FIX_BUGS
+	t_counted_ptr<t_combat_window> self = this; // the window may close while the question stands
+#endif
 	if (yes_no_dialog(text, true))
 	{
+#if HOMM4_FIX_BUGS
+		if (!is_open())
+			return;
+#endif
 		if (is_network_game() && !net_request_surrender())
 			return;
 		m_battlefield->surrender();
@@ -2842,7 +2856,7 @@ static t_external_string const k_text_networked_opponent_dropped("networked_comb
 
 void t_combat_window::net_drop_player(t_network_message* message)
 {
-	unsigned long                  player_id = get<unsigned long>(*message);
+	u32                            player_id = get<u32>(*message);
 	t_counted_ptr<t_combat_window> self = this;
 
 	if (player_id != m_remote_opponent_player_id)
@@ -2863,7 +2877,7 @@ void t_combat_window::net_drop_player(t_network_message* message)
 	}
 }
 
-void t_combat_window::net_send_action_started(unsigned long action_id)
+void t_combat_window::net_send_action_started(u32 action_id)
 {
 	if (!m_is_network_game)
 		return;
@@ -2873,7 +2887,7 @@ void t_combat_window::net_send_action_started(unsigned long action_id)
 
 		put(*message, action_id);
 		if (action_id != 1 && is_local(m_battlefield->get_acting_creature()->get_controller()))
-			put<long>(*message, m_battlefield->get_random().get_seed());
+			put<i32>(*message, m_battlefield->get_random().get_seed());
 		if (!get_network_manager()->send(get_remote_opponent_player_id(), message))
 			show_communications_failure();
 	}
@@ -2886,13 +2900,13 @@ void t_combat_window::net_send_action_started(unsigned long action_id)
 
 void t_combat_window::net_action_started(t_network_message* message)
 {
-	unsigned long action_id = get<unsigned long>(*message);
+	u32 action_id = get<u32>(*message);
 
 	if (action_id == 1)
 		net_send_first_action_received();
 	else if (!is_local(m_battlefield->get_acting_creature()->get_controller()))
 	{
-		long seed = get<long>(*message);
+		i32 seed = get<i32>(*message);
 
 		m_battlefield->set_random_seed(seed);
 	}

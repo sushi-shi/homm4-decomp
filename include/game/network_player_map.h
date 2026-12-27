@@ -8,14 +8,14 @@
 
 struct t_player_setup;
 
-class t_network_player_map : public std::map<t_player_color, unsigned long>
+class t_network_player_map : public std::map<t_player_color, u32>
 {
 public:
 	t_network_player_map();
 	t_network_player_map(t_player_setup const* setups); // the players at other computers than this one
 
 	bool          contains(t_player_color color) const;
-	unsigned long get_network_id(t_player_color color) const; // -1 if the player is not in the map
+	u32           get_network_id(t_player_color color) const; // -1 if the player is not in the map
 };
 
 #endif

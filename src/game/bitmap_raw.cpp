@@ -24,10 +24,10 @@ t_bitmap_raw_24::~t_bitmap_raw_24()
 
 bool t_bitmap_raw_24::read(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<long>(stream); // nobody looks at the version
-	int height = get<long>(stream);
-	int width = get<long>(stream);
-	int size = get<long>(stream);
+	int version = get<i32>(stream); // nobody looks at the version
+	int height = get<i32>(stream);
+	int width = get<i32>(stream);
+	int size = get<i32>(stream);
 
 	t_pixel_24* data = get_data_ptr();
 
@@ -45,10 +45,10 @@ bool t_bitmap_raw_24::write(std::streambuf& stream) const
 	int width = get_width();
 	int size = width * height * sizeof(t_pixel_24);
 
-	put<unsigned long>(stream, k_bitmap_24_version);
-	put<unsigned long>(stream, height);
-	put<unsigned long>(stream, width);
-	put<unsigned long>(stream, size);
+	put<u32>(stream, k_bitmap_24_version);
+	put<u32>(stream, height);
+	put<u32>(stream, width);
+	put<u32>(stream, size);
 
 	t_pixel_24 const* data = get_data_ptr();
 

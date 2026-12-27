@@ -2,7 +2,7 @@
 #ifndef DIFFICULTY_H
 #define DIFFICULTY_H
 
-enum t_difficulty
+enum t_difficulty : int
 {
 	k_difficulty_novice,
 	k_difficulty_intermediate,

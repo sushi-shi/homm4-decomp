@@ -63,7 +63,11 @@ bool t_script_has_artifact::evaluate(t_expression_context_object const& context)
 {
 	if (m_is_player_target)
 	{
+#if HOMM4_FIX_BUGS
+		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, context.object, 0, 0);
+#else
 		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, 0, 0, 0);
+#endif
 
 		return do_evaluate(player);
 	}

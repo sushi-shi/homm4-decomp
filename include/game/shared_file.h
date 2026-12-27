@@ -11,7 +11,7 @@
 #include "data_lock.h"
 #include "owned_ptr.h"
 
-enum t_derived_file_systems
+enum t_derived_file_systems : int
 {
 	k_standard_c_file_system = 0,
 	k_os_file_system = 1

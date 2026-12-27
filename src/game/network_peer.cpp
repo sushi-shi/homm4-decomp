@@ -16,13 +16,13 @@ t_network_peer::t_network_peer()
 	throw t_constructor_failure<t_network_peer>();
 }
 
-bool t_network_peer::cancel_async_operation(unsigned long operation)
+bool t_network_peer::cancel_async_operation(u32 operation)
 {
 	return false;
 }
 
 bool t_network_peer::connect(t_network_application_description const& description, t_network_address const& address,
-                             unsigned long* operation) const
+                             u32* operation) const
 {
 	return false;
 }
@@ -37,13 +37,13 @@ bool t_network_peer::host(t_network_application_description const& description, 
 	return false;
 }
 
-bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
+bool t_network_peer::send(u32 player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
                           bool returns_at_once)
 {
 	return false;
 }
 
-bool t_network_peer::get_player_info(unsigned long player_id, t_network_player_info& result) const
+bool t_network_peer::get_player_info(u32 player_id, t_network_player_info& result) const
 {
 	return false;
 }
@@ -53,7 +53,7 @@ bool t_network_peer::set_session_description(t_network_application_description c
 	return false;
 }
 
-bool t_network_peer::enumerate_hosts(t_network_address const& address, unsigned long* operation)
+bool t_network_peer::enumerate_hosts(t_network_address const& address, u32* operation)
 {
 	m_hosts.clear();
 	return false;
@@ -61,7 +61,7 @@ bool t_network_peer::enumerate_hosts(t_network_address const& address, unsigned 
 
 // Retail bug: the name is that of the moment of joining. Nobody hears of a changed name, so who
 // takes another name in the setup keeps the old one in the list for kicking and in the chat menu.
-t_network_player_info t_network_peer::add_player(unsigned long player_id)
+t_network_player_info t_network_peer::add_player(u32 player_id)
 {
 	t_network_player_info info;
 
@@ -75,7 +75,7 @@ t_network_player_info t_network_peer::add_player(unsigned long player_id)
 	return info;
 }
 
-void t_network_peer::remove_player(unsigned long player_id)
+void t_network_peer::remove_player(u32 player_id)
 {
 	m_lock.lock();
 
@@ -104,16 +104,16 @@ std::auto_ptr<t_network_application_description> t_network_peer::get_session_des
 	return std::auto_ptr<t_network_application_description>();
 }
 
-void t_network_peer::destroy_peer(unsigned long player_id)
+void t_network_peer::destroy_peer(u32 player_id)
 {
 }
 
-void t_network_peer::set_host_player_id(unsigned long player_id)
+void t_network_peer::set_host_player_id(u32 player_id)
 {
 	m_host_player_id = player_id;
 }
 
-unsigned long t_network_peer::get_host_player_id() const
+u32 t_network_peer::get_host_player_id() const
 {
 	return m_host_player_id;
 }

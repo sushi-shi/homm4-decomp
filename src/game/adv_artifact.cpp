@@ -421,7 +421,7 @@ bool t_adv_artifact::read(std::streambuf& stream, t_qualified_adv_object_type co
 
 float t_adv_artifact::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
-	return std::_cpp_max(ai_value_of_artifact_simple(army, m_artifact.get_icon()), k_minimum_value);
+	return std::max(ai_value_of_artifact_simple(army, m_artifact.get_icon()), k_minimum_value);
 }
 
 t_adv_spell_artifact::t_adv_spell_artifact(std::string const& model_name, t_qualified_adv_object_type const& type)

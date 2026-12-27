@@ -19,7 +19,7 @@ class t_adventure_map;
 class t_adventure_object;
 class t_army;
 
-enum t_direction;
+enum t_direction : int;
 
 struct t_path_step;
 

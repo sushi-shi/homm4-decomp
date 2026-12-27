@@ -105,7 +105,7 @@ public:
 
 	unsigned short const* get_palette() const
 	{
-		return m_palette.begin();
+		return m_palette.data();
 	}
 
 protected:

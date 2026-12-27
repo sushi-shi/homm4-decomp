@@ -16,7 +16,7 @@
 #include <vector>
 
 // Whether the object lies flat on the ground.
-enum t_adv_object_flatness
+enum t_adv_object_flatness : int
 {
 	k_adv_object_flat_nowhere,
 	k_adv_object_flat_where_impassable,

@@ -11,7 +11,7 @@ struct t_screen_point;
 struct t_screen_rect;
 struct t_window_rect;
 
-enum t_game_key
+enum t_game_key : int
 {
 	k_game_key_up,
 	k_game_key_down,

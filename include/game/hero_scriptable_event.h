@@ -4,7 +4,7 @@
 #ifndef HERO_SCRIPTABLE_EVENT_H
 #define HERO_SCRIPTABLE_EVENT_H
 
-enum t_hero_scriptable_event
+enum t_hero_scriptable_event : int
 {
 	k_hero_event_begin_combat,
 	k_hero_event_lose_combat,

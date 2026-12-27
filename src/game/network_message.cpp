@@ -21,12 +21,12 @@ int t_network_message::get_type()
 	return get<t_network_message_type>(*this);
 }
 
-unsigned long t_network_message::get_sender_id() const
+u32 t_network_message::get_sender_id() const
 {
 	return m_sender_id;
 }
 
-void t_network_message::set_sender_id(unsigned long sender_id)
+void t_network_message::set_sender_id(u32 sender_id)
 {
 	m_sender_id = sender_id;
 }

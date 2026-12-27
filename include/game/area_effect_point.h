@@ -9,7 +9,7 @@
 #include "map_point_3d.h"
 #include "uncopyable.h"
 
-enum t_area_effect_shape
+enum t_area_effect_shape : int
 {
 	k_area_effect_shape_unknown_0,
 	k_area_effect_shape_unknown_1,

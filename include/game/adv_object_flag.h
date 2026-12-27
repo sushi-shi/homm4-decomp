@@ -18,7 +18,7 @@ public:
 
 	static t_screen_rect const& get_flag_extent(); // around the flags of all colors
 
-	int  compute_frame(unsigned long time) const;
+	int  compute_frame(u32 time) const;
 	int  get_frame_count() const;
 	bool hit_test(int frame_num, t_screen_point const& point) const;
 	void set_color(t_player_color color);
@@ -32,14 +32,14 @@ public:
 	virtual bool          is_underlay() const;
 
 private:
-	unsigned long pick_time_offset() const;
+	u32 pick_time_offset() const;
 
 	t_cached_ptr<t_animation> m_animation;
 	t_player_color            m_color;
 	t_screen_point            m_base_point; // of the animation
 	t_screen_point            m_position;
 	int                       m_depth_offset;
-	unsigned long             m_time_offset; // so that not all flags move in step
+	u32                       m_time_offset; // so that not all flags move in step
 };
 
 #endif

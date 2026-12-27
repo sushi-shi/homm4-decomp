@@ -220,6 +220,9 @@ void receive_prisoner_message(t_adventure_frame* frame, t_network_message* messa
 	catch (std::exception& error)
 	{
 		DEBUG_MESSAGE(error.what());
+#if HOMM4_FIX_BUGS
+		return;
+#endif
 	}
 	show_prisoner_message(heroes, town);
 }

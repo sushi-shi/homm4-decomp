@@ -12,7 +12,7 @@
 char const t_resource_traits<t_cross_campaign_carryover>::prefix[] = "cross_campaign_carryover";
 char const t_resource_traits<t_cross_campaign_carryover>::extension[] = "ccc";
 
-long const k_carryover_compression = k_default_compression;
+i32 const k_carryover_compression = k_default_compression;
 
 static unsigned short g_version = 1;
 

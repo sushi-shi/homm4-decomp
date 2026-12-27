@@ -4,7 +4,7 @@
 
 #include <streambuf>
 
-enum t_adv_object_type
+enum t_adv_object_type : int
 {
 	k_adv_object_abandoned_mine,
 	k_adv_object_abbey,

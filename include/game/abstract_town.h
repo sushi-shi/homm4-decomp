@@ -18,7 +18,7 @@
 
 // The standard events of a town in the campaign editor: Attacked, Captured, Victorious, Entered.
 // The names follow the keywords of its texts (town_event_begin_combat_str).
-enum t_town_scriptable_event
+enum t_town_scriptable_event : int
 {
 	k_town_event_begin_combat,
 	k_town_event_lose_combat,

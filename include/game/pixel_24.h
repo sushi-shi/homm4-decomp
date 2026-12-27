@@ -12,11 +12,11 @@ struct t_pixel_24
 	{
 	}
 	// Red stands in the bits 16 to 23, as in Direct Draw.
-	t_pixel_24(unsigned long color)
+	t_pixel_24(u32 color)
 		: blue(color), green(color >> 8), red(color >> 16)
 	{
 	}
-	operator unsigned long() const
+	operator u32() const
 	{
 		return blue | (green << 8) | (red << 16);
 	}

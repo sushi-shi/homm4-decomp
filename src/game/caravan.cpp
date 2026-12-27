@@ -190,7 +190,7 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 	if (version < 3)
 		m_id = m_map->get_new_caravan_id();
 	else
-		m_id = get<unsigned long>(stream);
+		m_id = get<u32>(stream);
 	return true;
 }
 

@@ -68,7 +68,7 @@ public:
 
 	void                  free_materials();
 	virtual std::string   get_main_window_caption() const;
-	virtual unsigned long idle();
+	virtual u32           idle();
 	virtual void          initialize();
 	virtual bool          menu_click(int item);
 
@@ -132,10 +132,10 @@ bool t_game::menu_click(int item)
 	return false;
 }
 
-unsigned long t_game::idle()
+u32 t_game::idle()
 {
-	unsigned long delay = t_game_application::idle();
-	unsigned long next_delay = t_idle_processor::run();
+	u32 delay = t_game_application::idle();
+	u32 next_delay = t_idle_processor::run();
 
 	if (next_delay < delay)
 		return next_delay;

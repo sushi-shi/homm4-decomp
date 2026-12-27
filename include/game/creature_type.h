@@ -4,7 +4,7 @@
 
 #include <string>
 
-enum t_creature_type
+enum t_creature_type : int
 {
 	k_creature_none = -1,
 	k_creature_air_elemental,

@@ -10,10 +10,10 @@
 namespace
 {
 
-unsigned long const k_minimum_free_list_size = 2000 * 1024;
+u32 const k_minimum_free_list_size = 2000 * 1024;
 
 // How many bytes the unused objects may keep.
-static unsigned long g_maximum_size = get_total_physical_memory() / 8 < k_minimum_free_list_size
+static u32 g_maximum_size = get_total_physical_memory() / 8 < k_minimum_free_list_size
 	? k_minimum_free_list_size
 	: get_total_physical_memory() / 8;
 
@@ -47,7 +47,7 @@ t_cache_base_list::~t_cache_base_list()
 
 	while (position != end())
 	{
-		(*position)->m_position = 0;
+		(*position)->m_position = std::list<t_cache_base*>::iterator();
 		(*position)->release_memory();
 		position++;
 	}
@@ -70,7 +70,7 @@ t_cache_base::t_cache_base()
 {
 	m_reference_count = 0;
 	m_is_destroyed = false;
-	m_position = 0;
+	m_position = std::list<t_cache_base*>::iterator();
 	m_size = 0;
 }
 
@@ -93,7 +93,7 @@ void t_cache_base::check_memory()
 		t_cache_base* object = free_list.back();
 
 		free_list.pop_back();
-		object->m_position = 0;
+		object->m_position = std::list<t_cache_base*>::iterator();
 		g_free_list_cache_size -= object->get_size();
 		object->release_memory();
 	}
@@ -102,7 +102,7 @@ void t_cache_base::check_memory()
 
 void t_cache_base::add_to_free_list()
 {
-	assert(m_position == 0);
+	assert(m_position == std::list<t_cache_base*>::iterator());
 
 	if (g_list_destroyed)
 		return;
@@ -125,10 +125,10 @@ void t_cache_base::remove_from_free_list()
 	t_cache_base_list& free_list = get_free_list();
 
 	free_list.lock();
-	if (m_position != 0)
+	if (m_position != std::list<t_cache_base*>::iterator())
 	{
 		free_list.erase(m_position);
-		m_position = 0;
+		m_position = std::list<t_cache_base*>::iterator();
 		g_free_list_cache_size -= m_size;
 	}
 	free_list.unlock();

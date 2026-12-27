@@ -16,7 +16,7 @@ class t_dialog_charm : public t_window
 {
 public:
 	// The results of run_modal.
-	enum t_result
+	enum t_result : int
 	{
 		k_result_close,
 		k_result_ok, // takes the charmed creatures only

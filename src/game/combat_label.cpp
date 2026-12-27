@@ -14,6 +14,7 @@
 #include "convert_16_bit.h"
 #include "standard_fonts.h"
 #include "streambuf_operators.h"
+#include "platform/runtime.h"
 
 int const k_label_height = 52;    // above the creature
 int const k_label_depth = 10000;  // in front of all that stands on the battlefield
@@ -80,9 +81,9 @@ void t_combat_label::set_creature(t_combat_creature const* creature, t_player_co
 	m_is_selected = false;
 	for (i = 0; i < m_bitmaps->size(); i++)
 	{
-		if (strnicmp((*m_bitmaps)[i].get_name().c_str(), "frame", 5) == 0)
+		if (platform::strnicmp((*m_bitmaps)[i].get_name().c_str(), "frame", 5) == 0)
 			m_frames[0].push_back(i);
-		if (strnicmp((*m_bitmaps)[i].get_name().c_str(), "selected", 8) == 0)
+		if (platform::strnicmp((*m_bitmaps)[i].get_name().c_str(), "selected", 8) == 0)
 			m_frames[1].push_back(i);
 	}
 	m_offset.x = 0;
@@ -108,12 +109,12 @@ bool t_combat_label::is_animated() const
 	return true;
 }
 
-void t_combat_label::draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_label::draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
                                     t_screen_point const& position) const
 {
 }
 
-void t_combat_label::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_label::draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
                                     t_screen_point const& position) const
 {
 }
@@ -154,7 +155,7 @@ void t_combat_label::draw_status_bar(int value, int maximum, t_bitmap_layer cons
 		bar->draw_to(rect - m_status_offset, bitmap, position + rect.top_left() + m_offset, get_alpha());
 }
 
-void t_combat_label::draw_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_label::draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
                              t_screen_point const& position) const
 {
 	t_screen_rect         text_rect;
@@ -189,7 +190,7 @@ void t_combat_label::draw_to(unsigned long time, t_screen_rect const& source, t_
 	}
 }
 
-void t_combat_label::draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const
+void t_combat_label::draw_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const
 {
 	t_screen_rect rect = get_rect(time);
 
@@ -216,7 +217,7 @@ t_screen_rect t_combat_label::get_rect() const
 	return result + m_offset;
 }
 
-t_screen_rect t_combat_label::get_rect(unsigned long time) const
+t_screen_rect t_combat_label::get_rect(u32 time) const
 {
 	return (*m_bitmaps)[m_layer].get_rect() + m_offset;
 }
@@ -226,12 +227,12 @@ t_screen_rect t_combat_label::get_shadow_rect() const
 	return t_screen_rect(0, 0, 0, 0);
 }
 
-t_screen_rect t_combat_label::get_shadow_rect(unsigned long time) const
+t_screen_rect t_combat_label::get_shadow_rect(u32 time) const
 {
 	return t_screen_rect(0, 0, 0, 0);
 }
 
-bool t_combat_label::hit_test(unsigned long time, t_screen_point const& point) const
+bool t_combat_label::hit_test(u32 time, t_screen_point const& point) const
 {
 	return false;
 }
@@ -241,7 +242,7 @@ bool t_combat_label::is_underlay() const
 	return false;
 }
 
-bool t_combat_label::needs_redrawing(unsigned long old_time, unsigned long new_time) const
+bool t_combat_label::needs_redrawing(u32 old_time, u32 new_time) const
 {
 	return false;
 }

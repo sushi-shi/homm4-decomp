@@ -71,13 +71,13 @@ public:
 	t_abstract_combat_object(t_battlefield* battlefield);
 
 	virtual bool                 blocks_movement() const;
-	virtual void                 draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+	virtual void                 draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
 	                                            t_screen_point const& position) const = 0;
-	virtual void                 draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+	virtual void                 draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
 	                                            t_screen_point const& position) const = 0;
-	virtual void                 draw_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+	virtual void                 draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
 	                                     t_screen_point const& position) const = 0;
-	virtual void                 draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+	virtual void                 draw_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
 	                                     t_screen_point const& position) const = 0;
 	virtual t_attackable_object* get_attackable_object();
 	virtual t_compound_object*   get_compound_object() const;
@@ -85,11 +85,11 @@ public:
 	virtual int                  get_height() const = 0;
 	virtual int                  get_normal_alpha() const;
 	virtual t_screen_rect        get_rect() const = 0;
-	virtual t_screen_rect        get_rect(unsigned long time) const = 0;
+	virtual t_screen_rect        get_rect(u32 time) const = 0;
 	virtual t_screen_rect        get_shadow_rect() const = 0;
-	virtual t_screen_rect        get_shadow_rect(unsigned long time) const = 0;
+	virtual t_screen_rect        get_shadow_rect(u32 time) const = 0;
 	virtual bool                 hinders_movement() const;
-	virtual bool                 hit_test(unsigned long time, t_screen_point const& point) const = 0;
+	virtual bool                 hit_test(u32 time, t_screen_point const& point) const = 0;
 	virtual bool                 is_animated() const = 0;
 	virtual bool                 is_elevated() const;
 	virtual bool                 is_quicksand() const;
@@ -103,7 +103,7 @@ public:
 	virtual void                 on_turned();
 	virtual void                 on_turning();
 	virtual void                 place_during_read(t_battlefield& battlefield);
-	virtual bool                 needs_redrawing(unsigned long old_time, unsigned long new_time) const = 0;
+	virtual bool                 needs_redrawing(u32 old_time, u32 new_time) const = 0;
 	virtual void                 set_alpha(t_battlefield& battlefield, int alpha);
 
 	void clear_fader();
@@ -177,7 +177,7 @@ protected:
 private:
 	int                                  m_alpha; // 0 to 15
 	t_counted_ptr<t_combat_object_fader> m_fader;
-	t_combat_object_list::iterator       m_list_position; // among the objects of the battlefield; 0 while it is not there
+	t_combat_object_list::iterator       m_list_position; // among the objects of the battlefield; iterator() while it is not there
 	int                                  m_maximum_alpha; // 15, goes into a saved game behind the alpha
 	bool                                 m_is_on_draw_list;
 	t_screen_point                       m_screen_position;

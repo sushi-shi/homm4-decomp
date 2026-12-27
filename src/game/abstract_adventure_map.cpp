@@ -323,9 +323,10 @@ int const* t_adventure_map_view_cell::shadow_insert(int object_id)
 		int               index = position - shadows.begin();
 		std::vector<int>& new_shadows = *m_shadows;
 
-		position = new_shadows.insert(new_shadows.begin() + index, object_id);
+		new_shadows.insert(new_shadows.begin() + index, object_id);
+		return new_shadows.data() + index;
 	}
-	return position;
+	return shadows.data() + (position - shadows.begin());
 }
 
 // Which sides and corners of the tile the other terrain reaches into.
@@ -409,7 +410,7 @@ public:
 		t_screen_point          m_view_size;
 		std::vector<t_row_info> m_rows;
 		std::vector<t_row_info> m_vertex_rows;
-		long                    m_terrain_random_seed;
+		i32                     m_terrain_random_seed;
 		std::string             m_map_name;
 		std::string             m_map_description;
 		t_difficulty            m_map_difficulty;
@@ -447,7 +448,7 @@ t_abstract_adventure_map::t_abstract_adventure_map(t_params const& params)
 }
 
 // Never called.
-t_abstract_adventure_map::t_abstract_adventure_map(int size, int num_levels, long terrain_random_seed)
+t_abstract_adventure_map::t_abstract_adventure_map(int size, int num_levels, i32 terrain_random_seed)
 {
 	t_params params;
 
@@ -690,7 +691,7 @@ int t_abstract_adventure_map::get_row_end(int row) const
 	return m_impl->m_properties->m_rows[row].end;
 }
 
-long t_abstract_adventure_map::get_terrain_random_seed() const
+i32 t_abstract_adventure_map::get_terrain_random_seed() const
 {
 	return m_impl->m_properties->m_terrain_random_seed;
 }

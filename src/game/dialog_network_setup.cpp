@@ -175,10 +175,10 @@ void t_network_setup::begin(t_button* button)
 
 	t_network_peer::t_player_map const&          players = peer->get_players();
 	// Never read.
-	unsigned long                                local_id = get_network_manager()->get_local_player_id();
+	u32                                          local_id = get_network_manager()->get_local_player_id();
 	t_network_peer::t_player_map::const_iterator it = players.begin();
 	t_network_peer::t_player_map::const_iterator end = players.end();
-	std::vector<unsigned long>                   unready_players;
+	std::vector<u32>                             unready_players;
 
 	for (; it != end; it++)
 	{
@@ -851,14 +851,14 @@ void t_network_setup::set_guards_move(bool guards_move)
 	}
 }
 
-void t_network_setup::add_player(unsigned long id)
+void t_network_setup::add_player(u32 id)
 {
 	if (id == get_network_manager()->get_local_player_id())
 		return;
 	update_player_list();
 }
 
-void t_network_setup::drop_player(unsigned long id)
+void t_network_setup::drop_player(u32 id)
 {
 	if (id == get_network_manager()->get_local_player_id())
 		return;
@@ -1019,7 +1019,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 
 	case k_message_player_joined:
 	{
-		unsigned long id = get<unsigned long>(*message);
+		u32 id = get<u32>(*message);
 
 		add_player(id);
 		if (m_is_host && id != get_network_manager()->get_local_player_id())
@@ -1029,7 +1029,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 
 	case k_message_player_left:
 	{
-		unsigned long id = get<unsigned long>(*message);
+		u32 id = get<u32>(*message);
 
 		drop_player(id);
 		if (id == m_host_id)
@@ -1090,7 +1090,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 	}
 }
 
-t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned long id)
+t_network_setup::t_player_panel* t_network_setup::find_panel(u32 id)
 {
 	for (int i = 0; i < m_player_count; i++)
 	{
@@ -1104,7 +1104,7 @@ t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned long id)
 
 void t_network_setup::receive_name(t_counted_ptr<t_network_message> message)
 {
-	unsigned long   id = message->get_sender_id();
+	u32             id = message->get_sender_id();
 	t_player_panel* panel = find_panel(id);
 
 	if (panel == 0)
@@ -1118,7 +1118,7 @@ void t_network_setup::receive_name(t_counted_ptr<t_network_message> message)
 
 // Retail bug: nothing calls update_begin_button() here. If the only player who was not ready
 // leaves or is kicked, the host still cannot begin until somebody clicks on "ready" again.
-void t_network_setup::remove_player(unsigned long id)
+void t_network_setup::remove_player(u32 id)
 {
 	for (int i = 0; i < m_player_count; i++)
 	{
@@ -1132,6 +1132,9 @@ void t_network_setup::remove_player(unsigned long id)
 		}
 	}
 	lock_free_panels(m_local_panel != 0);
+#if HOMM4_FIX_BUGS
+	update_begin_button();
+#endif
 }
 
 void t_network_setup::update_player_list()
@@ -1143,7 +1146,7 @@ void t_network_setup::update_player_list()
 	peer->lock(true);
 
 	t_network_peer::t_player_map const&          players = peer->get_players();
-	unsigned long                                local_id = get_network_manager()->get_local_player_id();
+	u32                                          local_id = get_network_manager()->get_local_player_id();
 	t_network_peer::t_player_map::const_iterator it = players.begin();
 	t_network_peer::t_player_map::const_iterator end = players.end();
 	int                                          i = 0;
@@ -1171,7 +1174,7 @@ void t_network_setup::update_player_list()
 
 void t_network_setup::store_player_setup()
 {
-	unsigned long local_id = get_network_manager()->get_local_player_id();
+	u32 local_id = get_network_manager()->get_local_player_id();
 
 	for (int i = 0; i < k_max_players; i++)
 	{
@@ -1213,7 +1216,7 @@ t_difficulty t_network_setup::get_difficulty() const
 	return m_difficulty;
 }
 
-bool t_network_setup::send_setup(unsigned long id)
+bool t_network_setup::send_setup(u32 id)
 {
 	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_setup);
 	t_network_message*               message = message_ptr;
@@ -1327,7 +1330,7 @@ void t_network_setup::receive_position(t_counted_ptr<t_network_message> message)
 {
 	int           index;
 	bool          taken;
-	unsigned long id;
+	u32           id;
 
 	*message >> index;
 	*message >> taken;

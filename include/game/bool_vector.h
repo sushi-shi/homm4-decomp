@@ -1,0 +1,126 @@
+// A vector of flags with a byte for each, whose elements have addresses. That is what std::vector<bool>
+// was in the library of Visual C++ 6.0, with pointers as iterators. The standard one packs eight flags
+// into a byte.
+#ifndef BOOL_VECTOR_H
+#define BOOL_VECTOR_H
+
+#include <algorithm>
+#include <memory>
+#include <vector>
+
+class t_bool_vector
+{
+public:
+	typedef bool*       iterator;
+	typedef bool const* const_iterator;
+
+	t_bool_vector()
+		: m_size(0), m_capacity(0)
+	{
+	}
+	explicit t_bool_vector(int count, bool value = false)
+		: m_size(0), m_capacity(0)
+	{
+		resize(count, value);
+	}
+	t_bool_vector(t_bool_vector const& other)
+		: m_size(0), m_capacity(0)
+	{
+		*this = other;
+	}
+	t_bool_vector& operator=(t_bool_vector const& other)
+	{
+		if (this != &other)
+		{
+			m_size = 0;
+			resize(other.m_size);
+			std::copy(other.begin(), other.end(), begin());
+		}
+		return *this;
+	}
+
+	bool* begin()
+	{
+		return m_flags.get();
+	}
+	bool const* begin() const
+	{
+		return m_flags.get();
+	}
+	bool* end()
+	{
+		return m_flags.get() + m_size;
+	}
+	bool const* end() const
+	{
+		return m_flags.get() + m_size;
+	}
+	int size() const
+	{
+		return m_size;
+	}
+	bool empty() const
+	{
+		return m_size == 0;
+	}
+	bool& operator[](int index)
+	{
+		return m_flags[index];
+	}
+	bool const& operator[](int index) const
+	{
+		return m_flags[index];
+	}
+	void clear()
+	{
+		m_size = 0;
+	}
+	// New elements get the value, the others keep theirs.
+	void resize(int count, bool value = false)
+	{
+		if (count > m_capacity)
+		{
+			int                     capacity = std::max(count, m_capacity * 2);
+			std::unique_ptr<bool[]> flags(new bool[capacity]);
+
+			std::copy(begin(), end(), flags.get());
+			m_flags.swap(flags);
+			m_capacity = capacity;
+		}
+		if (count > m_size)
+			std::fill(begin() + m_size, begin() + count, value);
+		m_size = count;
+	}
+	void push_back(bool value)
+	{
+		resize(m_size + 1, value);
+	}
+	void insert(bool* position, int count, bool value)
+	{
+		int index = position - begin();
+
+		resize(m_size + count);
+		std::copy_backward(begin() + index, end() - count, end());
+		std::fill(begin() + index, begin() + index + count, value);
+	}
+
+private:
+	std::unique_ptr<bool[]> m_flags;
+	int                     m_size;
+	int                     m_capacity;
+};
+
+// The vector of a template that is also used with bool and refers to its elements.
+template <class t_type>
+struct t_vector_with_addresses
+{
+	typedef std::vector<t_type> t_vector;
+};
+
+template <>
+struct t_vector_with_addresses<bool>
+{
+	typedef t_bool_vector t_vector;
+};
+
+#endif

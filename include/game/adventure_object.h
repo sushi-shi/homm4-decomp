@@ -24,11 +24,11 @@ class t_tile_visibility_data;
 template <class t_type>
 class t_map_segment_overlay;
 
-enum t_combat_result;
-enum t_direction;
-enum t_path_search_type;
-enum t_adv_object_icon_type;
-enum t_skill_mastery;
+enum t_combat_result : int;
+enum t_direction : int;
+enum t_path_search_type : int;
+enum t_adv_object_icon_type : int;
+enum t_skill_mastery : int;
 
 class t_adventure_object : virtual public t_abstract_adv_object, virtual public t_adv_object_map_info,
                        public t_counted_object, public t_adventure_object_memory_cache_refrence

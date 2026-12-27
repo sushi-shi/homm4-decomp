@@ -44,7 +44,7 @@ namespace
 	t_bitmap_group_cache g_layout_cache("dialog.view_world");
 	t_bitmap_group_cache g_zoom_button_cache("button.magnify");
 
-	enum t_icon_layer_id
+	enum t_icon_layer_id : int
 	{
 		k_icon_layer_army,
 		k_icon_layer_artifacts,
@@ -287,7 +287,7 @@ namespace
 	class t_map_pane : public t_window
 	{
 	public:
-		enum t_zoom_level
+		enum t_zoom_level : int
 		{
 			k_zoom_4,
 			k_zoom_2,

@@ -292,14 +292,24 @@ bool t_town_list_window::key_down(t_key_event event)
 {
 	if (event.check_key_event(k_key_page_up))
 	{
+#if HOMM4_FIX_BUGS
+		if (m_towns->size() > 0)
+			move_selection_and_select(-1, false);
+#else
 		if (m_towns->size() > 0)
 			move_selection(-1, false);
+#endif
 		return true;
 	}
 	if (event.check_key_event(k_key_page_down))
 	{
+#if HOMM4_FIX_BUGS
+		if (m_towns->size() > 0)
+			move_selection_and_select(1, false);
+#else
 		if (m_towns->size() > 0)
 			move_selection(1, false);
+#endif
 		return true;
 	}
 	return t_window::key_down(event);

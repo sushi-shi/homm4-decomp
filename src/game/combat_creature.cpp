@@ -805,7 +805,7 @@ void t_combat_creature::on_placed()
 	if (get_number() > 0)
 	{
 		m_battlefield.add_threat(this);
-		if (m_label != 0 && m_label->get_list_position() == 0)
+		if (m_label != 0 && m_label->get_list_position() == t_combat_object_list::iterator())
 			m_battlefield.place_object(t_counted_ptr<t_abstract_combat_object>(m_label), m_label->compute_position(true));
 	}
 }
@@ -2709,7 +2709,7 @@ void t_combat_creature::resurrect(int hit_points, bool show)
 	hit_points += count * maximum;
 	if (hit_points > 0 && show)
 		m_battlefield.add_text(*this, format_string("+%i", hit_points), get_message_color(), k_message_icon_heal);
-	if (m_label->get_list_position() == 0)
+	if (m_label->get_list_position() == t_combat_object_list::iterator())
 		m_battlefield.place_object(t_counted_ptr<t_abstract_combat_object>(m_label), m_label->get_position());
 	m_battlefield.invalidate(*m_label);
 }
@@ -2815,7 +2815,7 @@ void t_combat_creature::check_blocking()
 void t_combat_creature::set_underlay(bool underlay)
 {
 	m_is_underlay = underlay;
-	if (get_list_position() != 0)
+	if (get_list_position() != t_combat_object_list::iterator())
 		m_battlefield.set_drawing_order(*this);
 }
 
@@ -3009,7 +3009,7 @@ void t_combat_creature::show_resurrection(t_combat_action_message const& message
 	animation->display_action_message(message);
 	t_combat_actor::set_animation(animation);
 	set_underlay(false);
-	if (m_label->get_list_position() == 0)
+	if (m_label->get_list_position() == t_combat_object_list::iterator())
 		m_battlefield.place_object(t_counted_ptr<t_abstract_combat_object>(m_label), m_label->compute_position(true));
 	set_influence();
 }
@@ -4308,7 +4308,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	if (place < 0)
 	{
 		t_creature_type type = t_creature_type(get<short>(stream));
-		int             number = get<unsigned long>(stream);
+		int             number = get<u32>(stream);
 
 		m_creature_stack = new t_creature(type, number);
 	}
@@ -4350,7 +4350,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	if (version < 2)
 		m_battlefield_id = m_battlefield.get_new_battlefield_id();
 	else
-		m_battlefield_id = get<unsigned long>(stream);
+		m_battlefield_id = get<u32>(stream);
 
 	read_abilities(stream, m_abilities);
 	m_is_underlay = get<unsigned char>(stream) != 0;
@@ -4381,7 +4381,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_plague_checked = get<unsigned char>(stream) != 0;
 	m_poison_checked = get<unsigned char>(stream) != 0;
 	m_preferred_action = t_combat_cursor_mode(get<signed char>(stream));
-	m_retaliation_time = get<long>(stream);
+	m_retaliation_time = get<i32>(stream);
 	m_robe_blocked_damage = false;
 	m_is_selected = get<unsigned char>(stream) != 0;
 	m_selection_shadow = reader.read_abstract_object();
@@ -4479,7 +4479,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	if (place < 0)
 	{
 		put<short>(stream, get_creature_type());
-		put<unsigned long>(stream, get_original_number());
+		put<u32>(stream, get_original_number());
 	}
 	else
 		put<unsigned char>(stream, defender);
@@ -4523,7 +4523,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	put<unsigned char>(stream, m_plague_checked);
 	put<unsigned char>(stream, m_poison_checked);
 	put<signed char>(stream, m_preferred_action);
-	put<long>(stream, m_retaliation_time);
+	put<i32>(stream, m_retaliation_time);
 	put<unsigned char>(stream, m_is_selected);
 	writer.write(m_selection_shadow.get());
 	put<short>(stream, m_speed_bonus);

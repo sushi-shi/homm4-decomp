@@ -9,7 +9,7 @@
 #include "counted_ptr.h"
 #include "quest_origin_site.h"
 
-enum t_path_search_type;
+enum t_path_search_type : int;
 
 // An army passes when the condition is true. The script of the gate runs in both cases, when an
 // army goes through and when it is stopped.

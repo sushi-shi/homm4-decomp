@@ -48,7 +48,7 @@ namespace
 	double const k_value_of_experience = 3.0;
 
 	// The artifacts of a reward in the order of their values.
-	enum t_reward_artifact_type
+	enum t_reward_artifact_type : int
 	{
 		k_reward_parchment_1,
 		k_reward_parchment_2,
@@ -757,7 +757,7 @@ bool t_creature_bank::write(std::streambuf& stream) const
 	put<unsigned char>(stream, m_growth.size());
 	for (i = 0; i < m_growth.size(); i++)
 		::write(stream, &m_growth[i], sizeof(t_creature_pair));
-	put<unsigned long>(stream, m_value);
+	put<u32>(stream, m_value);
 	put<unsigned char>(stream, m_visited.size());
 	if (m_visited.size() > 0)
 		::write(stream, m_visited.begin(), m_visited.size());
@@ -801,7 +801,7 @@ bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type c
 		m_growth.push_back(get<t_creature_pair>(stream));
 	if (version >= 2)
 	{
-		m_value = get<unsigned long>(stream);
+		m_value = get<u32>(stream);
 		count = get<unsigned char>(stream);
 		m_visited.resize(count);
 		if (count > 0)

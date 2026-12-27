@@ -2,7 +2,7 @@
 #ifndef OBELISK_COLOR_H
 #define OBELISK_COLOR_H
 
-enum t_obelisk_color
+enum t_obelisk_color : int
 {
 	k_obelisk_gold,
 	k_obelisk_red,

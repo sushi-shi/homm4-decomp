@@ -53,7 +53,7 @@ t_combat_actor::~t_combat_actor()
 {
 }
 
-void t_combat_actor::draw_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_actor::draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
                              t_screen_point const& position) const
 {
 	if (m_adjusted_frame.get() != 0)
@@ -62,7 +62,7 @@ void t_combat_actor::draw_to(unsigned long time, t_screen_rect const& source, t_
 		m_model->draw_to(m_current_action, m_current_direction, m_current_frame, source, bitmap, position, get_alpha());
 }
 
-void t_combat_actor::draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_actor::draw_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
                              t_screen_point const& position) const
 {
 	if (m_adjusted_frame.get() != 0)
@@ -71,7 +71,7 @@ void t_combat_actor::draw_to(unsigned long time, t_abstract_bitmap<unsigned shor
 		m_model->draw_to(m_current_action, m_current_direction, m_current_frame, bitmap, position, get_alpha());
 }
 
-void t_combat_actor::draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_actor::draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
                                     t_screen_point const& position) const
 {
 	if (!m_is_shadow_enabled)
@@ -79,7 +79,7 @@ void t_combat_actor::draw_shadow_to(unsigned long time, t_screen_rect const& sou
 	m_model->draw_shadow_to(m_current_action, m_current_direction, m_current_frame, source, bitmap, position, get_alpha());
 }
 
-void t_combat_actor::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_actor::draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
                                     t_screen_point const& position) const
 {
 	if (!m_is_shadow_enabled)
@@ -147,7 +147,7 @@ t_screen_rect t_combat_actor::get_rect() const
 	return m_model->get_rect(m_current_action, m_current_direction, m_current_frame);
 }
 
-t_screen_rect t_combat_actor::get_rect(unsigned long time) const
+t_screen_rect t_combat_actor::get_rect(u32 time) const
 {
 	return m_model->get_rect(m_current_action, m_current_direction, m_current_frame);
 }
@@ -158,7 +158,7 @@ t_screen_rect t_combat_actor::get_shadow_rect() const
 	return m_model->get_rect(m_current_action, m_current_direction, m_current_frame);
 }
 
-t_screen_rect t_combat_actor::get_shadow_rect(unsigned long time) const
+t_screen_rect t_combat_actor::get_shadow_rect(u32 time) const
 {
 	return m_model->get_shadow_rect(m_current_action, m_current_direction, m_current_frame);
 }
@@ -168,7 +168,7 @@ bool t_combat_actor::has_action(t_combat_actor_action_id action, t_direction dir
 	return m_model->has_action(action, direction);
 }
 
-bool t_combat_actor::hit_test(unsigned long time, t_screen_point const& point) const
+bool t_combat_actor::hit_test(u32 time, t_screen_point const& point) const
 {
 	return m_model->hit_test(m_current_action, m_current_direction, m_current_frame, point);
 }
@@ -183,7 +183,7 @@ bool t_combat_actor::is_underlay() const
 	return false;
 }
 
-bool t_combat_actor::needs_redrawing(unsigned long old_time, unsigned long new_time) const
+bool t_combat_actor::needs_redrawing(u32 old_time, u32 new_time) const
 {
 	return false;
 }

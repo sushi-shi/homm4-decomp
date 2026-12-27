@@ -163,7 +163,7 @@ editor_global_event	0x17a320	-	ours
 editor_hero	0x17ace0	-	ours
 unit_17cd80	0x17cd80	-	-
 editor_lighthouse	0x17ced0	-	ours
-editor_linked_object_no_town	0x17d850	-	ours
+editor_linked_object	0x17d870	-	ours
 editor_named_event	0x17e110	-	ours
 editor_obelisk	0x17e350	-	ours
 unit_17e790	0x17e790	-	-

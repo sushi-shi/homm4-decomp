@@ -103,7 +103,7 @@ The order that came out of the first 15 objects:
 | `select_skill` | `0x62b280` | 12 | 1,946 | 10 | 1,884 | 0 | 0 | 5 |
 | `edit_ownable_scriptable_stationary_adv_object` | `0x52b830` | 12 | 1,990 | 7 | 1,724 | 1 | 144 | 3 |
 | `edit_random_altar` | `0x52ed60` | 11 | 2,106 | 8 | 1,824 | 1 | 220 | 3 |
-| `editor_linked_object_no_town` (our name) | `0x57d850` | 15 | 2,112 | 12 | 1,480 | 2 | 600 | 7 |
+| `editor_linked_object` (our name) | `0x57d870` | 15 | 2,112 | 12 | 1,480 | 2 | 600 | 7 |
 | `editor_prison` (our name) | `0x582ce0` | 17 | 2,144 | 9 | 1,003 | 3 | 931 | 3 |
 | `ownable_owner_pane` (our name) | `0x615360` | 7 | 2,208 | 4 | 1,800 | 1 | 346 | 2 |
 | `edit_creature_stack` | `0x5195a0` | 14 | 2,312 | 12 | 2,250 | 0 | 0 | 4 |

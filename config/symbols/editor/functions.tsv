@@ -9741,21 +9741,21 @@ rva	tier	kind	unit	name	proof
 0x17d5a0	B	inline	editor_lighthouse	?$t_editor_adv_object_type_factory@Vt_editor_lighthouse::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x17d6f0	B	inline	editor_lighthouse	?$t_editor_adv_object_type_factory@Vt_editor_lighthouse::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x17d830	A	init	editor_lighthouse	editor_lighthouse$tinit1	the table of initializers; of template statics
-0x17d850	A	ordinary	editor_linked_object_no_town	t_editor_lighthouse::{deleting destructor}	type information: a slot of its table
-0x17d860	B	ordinary	editor_linked_object_no_town	t_editor_lighthouse::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
-0x17d870	B	ordinary	editor_linked_object_no_town	t_editor_linked_object_no_town::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x17d890	-	ordinary	editor_linked_object_no_town	-	-
-0x17d910	C	ordinary	editor_linked_object_no_town	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x17da50	-	ordinary	editor_linked_object_no_town	-	-
-0x17da60	-	ordinary	editor_linked_object_no_town	-	-
-0x17dac0	C	ordinary	editor_linked_object_no_town	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
-0x17dc30	-	ordinary	editor_linked_object_no_town	-	-
-0x17dc50	-	ordinary	editor_linked_object_no_town	-	-
-0x17dc60	C	inline	editor_linked_object_no_town	?$t_typed_import_text_error@Vt_editor_linked_object@@Vt_import_text_error::{constructor or destructor}	type information: it sets the table of the class
-0x17dd60	C	inline	editor_linked_object_no_town	?$t_typed_import_text_error@Vt_editor_linked_object@@Vt_import_text_error::{constructor or destructor}	type information: it sets the table of the class
-0x17ded0	-	ordinary	editor_linked_object_no_town	-	-
-0x17e030	-	ordinary	editor_linked_object_no_town	-	-
-0x17e0f0	A	init	editor_linked_object_no_town	editor_linked_object_no_town$tinit1	the table of initializers; of template statics
+0x17d850	A	ordinary	editor_lighthouse	t_editor_lighthouse::{deleting destructor}	type information: a slot of its table
+0x17d860	B	ordinary	editor_lighthouse	t_editor_lighthouse::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
+0x17d870	B	ordinary	editor_linked_object	t_editor_linked_object_no_town::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x17d890	-	ordinary	editor_linked_object	-	-
+0x17d910	C	ordinary	editor_linked_object	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x17da50	-	ordinary	editor_linked_object	-	-
+0x17da60	-	ordinary	editor_linked_object	-	-
+0x17dac0	C	ordinary	editor_linked_object	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x17dc30	-	ordinary	editor_linked_object	-	-
+0x17dc50	-	ordinary	editor_linked_object	-	-
+0x17dc60	C	inline	editor_linked_object	?$t_typed_import_text_error@Vt_editor_linked_object@@Vt_import_text_error::{constructor or destructor}	type information: it sets the table of the class
+0x17dd60	C	inline	editor_linked_object	?$t_typed_import_text_error@Vt_editor_linked_object@@Vt_import_text_error::{constructor or destructor}	type information: it sets the table of the class
+0x17ded0	-	ordinary	editor_linked_object	-	-
+0x17e030	-	ordinary	editor_linked_object	-	-
+0x17e0f0	A	init	editor_linked_object	editor_linked_object_no_town$tinit1	the table of initializers; of template statics
 0x17e110	-	ordinary	editor_named_event	-	-
 0x17e260	-	ordinary	editor_named_event	-	-
 0x17e2d0	-	ordinary	editor_named_event	-	-

@@ -982,7 +982,7 @@ class	unit	bases	size	proof	tables	handlers
 ?$t_typed_import_text_error@Vt_editor_gateway@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error	editor_gateway	?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@0	0x1c	throw at 0x7b43d0	0:3	0
 ?$t_typed_import_text_error@Vt_editor_hero@@V?$t_typed_import_text_error@Vt_editor_army_stack@@Vt_import_text_error	editor_hero	?$t_typed_import_text_error@Vt_editor_army_stack@@Vt_import_text_error@0	0x1c	throw at 0x7b4b80	0:3	0
 ?$t_typed_import_text_error@Vt_editor_hero_events@@Vt_import_text_error	editor_abstract_scriptable_hero	t_import_text_error@0	0x1c	throw at 0x7adbe8	0:3	0
-?$t_typed_import_text_error@Vt_editor_linked_object@@Vt_import_text_error	editor_linked_object_no_town	t_import_text_error@0	0x1c	throw at 0x7b5208	0:3	0
+?$t_typed_import_text_error@Vt_editor_linked_object@@Vt_import_text_error	editor_linked_object	t_import_text_error@0	0x1c	throw at 0x7b5208	0:3	0
 ?$t_typed_import_text_error@Vt_editor_ownable_scriptable_stationary_adv_object@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error	editor_creature_dwelling	?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@0	0x1c	throw at 0x7b3668	0:3	0
 ?$t_typed_import_text_error@Vt_editor_prison@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error	editor_prison	?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@0	0x1c	throw at 0x7b62b0	0:3	0
 ?$t_typed_import_text_error@Vt_editor_quest_origin_site@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error	editor_quest_origin_site	?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@0	0x1c	throw at 0x7b6838	0:3	0

@@ -1467,7 +1467,7 @@ t_random_town_general_page@`edit_town`	edit_town	t_general_page_base@`edit_town`
 t_random_town_sheet@`edit_town`	edit_town	t_town_sheet_base@`edit_town`@0	-	at least 0x8c: its tables and bases	0:49 136:2	2
 t_random_town_skills_page@`edit_town`	edit_town	t_skills_page_base@`edit_town`@0	-	at least 0x4: its tables and bases	0:61	2
 t_editor_army_events::t_read_failure	editor_abstract_scriptable_army	exception@0	0xd8	new at 0x53a53e	0:2	0
-t_editor_global_player_filtered_event::t_read_failure	editor_global_player_filtered_event	exception@0	0xc	throw at 0x7b4640	0:2	0
+t_editor_global_player_filtered_event::t_read_failure	editor_global_event	exception@0	0xc	throw at 0x7b4640	0:2	0
 t_editor_hero_events::t_read_failure	editor_abstract_scriptable_hero	exception@0	0xd8	new at 0x53cd2e	0:2	0
 t_editor_scenario_cut_scene_info::t_read_failure	editor_scenario_cut_scene_info	exception@0	0xc	throw at 0x7b8140	0:2	0
 t_editor_script_event::t_read_failure	editor_continuous_event	exception@0	0xc	throw at 0x7ad398	0:2	0

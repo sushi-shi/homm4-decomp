@@ -9674,23 +9674,23 @@ rva	tier	kind	unit	name	proof
 0x17a030	B	inline	editor_gateway	?$t_editor_adv_object_type_factory@Vt_editor_gateway::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x17a130	B	inline	editor_gateway	?$t_editor_adv_object_type_factory@Vt_editor_gateway::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x17a230	A	init	editor_gateway	editor_gateway$tinit1	the table of initializers; of template statics
-0x17a250	A	ordinary	editor_global_player_filtered_event	t_editor_gateway::{deleting destructor}	type information: a slot of its table
-0x17a260	A	inline	editor_global_player_filtered_event	t_editor_gateway::{deleting destructor}	type information: a slot of its table
-0x17a290	-	inline	editor_global_player_filtered_event	-	-
-0x17a310	B	ordinary	editor_global_player_filtered_event	t_editor_gateway::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x17a320	-	ordinary	editor_global_player_filtered_event	-	-
-0x17a4c0	C	inline	editor_global_player_filtered_event	t_editor_global_player_filtered_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x17a4e0	-	ordinary	editor_global_player_filtered_event	-	-
-0x17a560	C	ordinary	editor_global_player_filtered_event	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
-0x17a6b0	C	ordinary	editor_global_player_filtered_event	t_editor_script_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x17a860	B	inline	editor_global_player_filtered_event	?write@t_ownable_triggerable_event@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	shared with the game: the same code as its function
-0x17a890	-	ordinary	editor_global_player_filtered_event	-	-
-0x17a8a0	-	ordinary	editor_global_player_filtered_event	-	-
-0x17a970	C	ordinary	editor_global_player_filtered_event	t_editor_script_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x17aa90	-	ordinary	editor_global_player_filtered_event	-	-
-0x17ac10	-	ordinary	editor_global_player_filtered_event	-	-
-0x17ac50	-	ordinary	editor_global_player_filtered_event	-	-
-0x17acc0	A	init	editor_global_player_filtered_event	editor_global_player_filtered_event$tinit1	the table of initializers; of template statics
+0x17a250	A	ordinary	editor_gateway	t_editor_gateway::{deleting destructor}	type information: a slot of its table
+0x17a260	A	inline	editor_gateway	t_editor_gateway::{deleting destructor}	type information: a slot of its table
+0x17a290	-	inline	editor_gateway	-	-
+0x17a310	B	ordinary	editor_gateway	t_editor_gateway::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x17a320	-	ordinary	editor_global_event	-	-
+0x17a4c0	C	inline	editor_global_event	t_editor_global_player_filtered_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x17a4e0	-	ordinary	editor_global_event	-	-
+0x17a560	C	ordinary	editor_global_event	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x17a6b0	C	ordinary	editor_global_event	t_editor_script_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x17a860	B	inline	editor_global_event	?write@t_ownable_triggerable_event@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	shared with the game: the same code as its function
+0x17a890	-	ordinary	editor_global_event	-	-
+0x17a8a0	-	ordinary	editor_global_event	-	-
+0x17a970	C	ordinary	editor_global_event	t_editor_script_event::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x17aa90	-	ordinary	editor_global_event	-	-
+0x17ac10	-	ordinary	editor_global_event	-	-
+0x17ac50	-	ordinary	editor_global_event	-	-
+0x17acc0	A	init	editor_global_event	editor_global_player_filtered_event$tinit1	the table of initializers; of template statics
 0x17ace0	-	ordinary	editor_hero	-	-
 0x17ad40	-	ordinary	editor_hero	-	-
 0x17ada0	B	ordinary	editor_hero	t_editor_hero::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first

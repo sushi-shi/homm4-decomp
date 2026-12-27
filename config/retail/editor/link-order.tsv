@@ -159,7 +159,7 @@ editor_deletion_marker	0x1767a0	-	ours
 editor_discrete_event	0x1770e0	-	ours
 editor_garrisoned_adv_object	0x1776a0	-	ours
 editor_gateway	0x179870	-	ours
-editor_global_player_filtered_event	0x17a250	-	ours
+editor_global_event	0x17a320	-	ours
 editor_hero	0x17ace0	-	ours
 unit_17cd80	0x17cd80	-	-
 editor_lighthouse	0x17ced0	-	ours

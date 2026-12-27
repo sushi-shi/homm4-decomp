@@ -112,7 +112,7 @@ The order that came out of the first 15 objects:
 | `edit_random_dwelling` | `0x52f5d0` | 15 | 2,490 | 10 | 2,188 | 1 | 180 | 3 |
 | `editor_sign` (our name) | `0x5b50e0` | 50 | 2,529 | 13 | 840 | 4 | 1,163 | 7 |
 | `editor_random_temple` (our name) | `0x589e60` | 47 | 2,531 | 14 | 1,166 | 3 | 921 | 4 |
-| `editor_global_player_filtered_event` (our name) | `0x57a250` | 17 | 2,600 | 12 | 2,327 | 2 | 148 | 8 |
+| `editor_global_event` (our name) | `0x57a320` | 17 | 2,600 | 12 | 2,327 | 2 | 148 | 8 |
 | `editor_adv_object_visitor` (our name) | `0x544210` | 64 | 2,675 | 55 | 1,878 | 2 | 541 | 5 |
 | `editor_ownable_garrisoned_adv_object` (our name) | `0x580a90` | 26 | 2,989 | 13 | 1,625 | 4 | 928 | 7 |
 | `enter_string` | `0x5bdf60` | 13 | 3,237 | 11 | 3,175 | 0 | 0 | 6 |

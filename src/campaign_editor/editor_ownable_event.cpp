@@ -93,3 +93,67 @@ bool t_editor_ownable_continuous_event_base::write(std::streambuf& stream) const
 	}
 	return true;
 }
+
+// Evidence for the traits: LINK folded them. Eleven of the twelve return 0 and stand at 0x005f2bb0 for all; the version of the
+// continuous event's base is that of the event, a function that editor_global_event has at 0x0057a890. Whether the others say 0 or
+// a number of the version cannot be seen as long as every version is 0. Their place here is ours.
+
+int t_editor_ownable_built_in_event_traits::get_version()
+{
+	return 0;
+}
+
+int t_editor_ownable_built_in_event_traits::get_base_version(int version)
+{
+	return 0;
+}
+
+int t_editor_ownable_built_in_event_traits::get_ownable_version(int version)
+{
+	return 0;
+}
+
+int t_editor_ownable_timed_event_traits::get_version()
+{
+	return 0;
+}
+
+int t_editor_ownable_timed_event_traits::get_base_version(int version)
+{
+	return 0;
+}
+
+int t_editor_ownable_timed_event_traits::get_ownable_version(int version)
+{
+	return 0;
+}
+
+int t_editor_ownable_triggerable_event_traits::get_version()
+{
+	return 0;
+}
+
+int t_editor_ownable_triggerable_event_traits::get_base_version(int version)
+{
+	return 0;
+}
+
+int t_editor_ownable_triggerable_event_traits::get_ownable_version(int version)
+{
+	return 0;
+}
+
+int t_editor_ownable_continuous_event_traits::get_version()
+{
+	return 0;
+}
+
+int t_editor_ownable_continuous_event_traits::get_base_version(int version)
+{
+	return version;
+}
+
+int t_editor_ownable_continuous_event_traits::get_ownable_version(int version)
+{
+	return 0;
+}

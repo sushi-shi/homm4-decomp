@@ -324,6 +324,11 @@ source = "src/campaign_editor/editor_gateway.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_global_event"
+source = "src/campaign_editor/editor_global_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_named_event"
 source = "src/campaign_editor/editor_named_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

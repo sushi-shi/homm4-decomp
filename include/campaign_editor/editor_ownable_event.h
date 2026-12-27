@@ -14,16 +14,9 @@
 #include "editor_discrete_event.h"
 #include "editor_timed_event.h"
 #include "editor_triggerable_event.h"
+#include "event_player_type.h"
 #include "player_color.h"
 #include "streambuf_operators.h"
-
-enum t_event_player_type
-{
-	k_event_player_human,
-	k_event_player_computer,
-
-	k_event_player_type_count
-};
 
 // The owners for whom an event happens.
 class t_editor_ownable_event_base
@@ -33,6 +26,9 @@ public:
 	typedef std::bitset<k_event_player_type_count> t_player_type_set;
 
 	t_editor_ownable_event_base();
+	~t_editor_ownable_event_base()
+	{
+	}
 
 	t_player_set const& get_players() const
 	{

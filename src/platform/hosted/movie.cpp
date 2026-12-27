@@ -70,9 +70,12 @@ namespace
 struct platform::t_movie
 {
 	std::unique_ptr<film::t_decoder> decoder;
-	// The picture that is decoded next, from 1.
+	// The picture that is decoded next, from 1, and how often the film came to its first picture again.
 	int  frame_number = 1;
+	int  rounds = 0;
 	bool has_picture = false;
+	// Whether the last picture decoded.
+	bool is_changed = false;
 
 	// The film's clock: it started at `start` on the game's clock, and `decoded` pictures were decoded since. A
 	// pause moves the start on by its length.
@@ -108,6 +111,22 @@ struct platform::t_movie
 		has_started = true;
 		start = now;
 		decoded = 0;
+	}
+
+	// A round's sound lasts a few hundredths of a second longer than its pictures. What is over is cut off, so that
+	// the next round's sound starts with its first picture.
+	void end_round()
+	{
+		int          channels = format().sound_channels;
+		std::int64_t waiting = samples.size() / channels;
+		std::int64_t end = static_cast<std::int64_t>(++rounds) * format().frame_count * format().rate_divisor
+		                 * format().samples_per_second / format().rate;
+		std::int64_t over = std::max<std::int64_t>(written + waiting - end, 0);
+		std::int64_t cut = std::min(over, waiting);
+
+		// What is in the buffer already is written over; it is well ahead of the place that plays.
+		samples.resize((waiting - cut) * channels);
+		written -= over - cut;
 	}
 
 	// Writes decoded sound into the buffer, as far ahead of the place that plays as half the buffer.
@@ -214,7 +233,10 @@ namespace platform
 
 	void decode_movie_frame(t_movie* movie)
 	{
-		if (movie->decoder->decode_picture(movie->samples))
+		if (movie->sound != nullptr && movie->frame_number == 1 && movie->has_started)
+			movie->end_round();
+		movie->is_changed = movie->decoder->decode_picture(movie->samples);
+		if (movie->is_changed)
 			movie->has_picture = true;
 		if (!movie->has_started)
 		{
@@ -263,7 +285,7 @@ namespace platform
 	// FFmpeg's decoder does not say what a picture changed, so it is all of it.
 	int movie_changed_rect_count(t_movie* movie)
 	{
-		return movie->has_picture ? 1 : 0;
+		return movie->is_changed ? 1 : 0;
 	}
 
 	t_movie_rect movie_changed_rect(t_movie* movie, int)

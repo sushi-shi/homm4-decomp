@@ -173,7 +173,7 @@ namespace
 		std::size_t          left;
 	};
 
-	long read_mp3_data(void* user, void* data, long size)
+	int read_mp3_data(void* user, void* data, int size)
 	{
 		t_mp3_data& mp3 = *static_cast<t_mp3_data*>(user);
 		std::size_t count = std::min<std::size_t>(size, mp3.left);

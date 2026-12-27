@@ -97,7 +97,7 @@ struct platform::t_mp3_decoder
 			}
 			data.resize(size + k_piece);
 
-			long read = reader(user, &data[size], k_piece);
+			int read = reader(user, &data[size], k_piece);
 
 			data.resize(size + (read > 0 ? read : 0));
 			reader_ended = read <= 0;

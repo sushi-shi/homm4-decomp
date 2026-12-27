@@ -77,6 +77,36 @@ object, its kind and, for 9,137 of 14,102, a name and what proves it.
   with the text key of the control where a dialog resource gives one).
 - A name that is ours says so in the proof. Tier A is proved, B strong, C likely, as in the game's table.
 
+## The other builds
+
+| build | linked | compiler | own functions | bytes | objects with a post |
+|:--|:--|:--|--:|--:|--:|
+| German 1.0 | 6 March 2002 | 8966 | 13,833 | 2,099,750 | 249 |
+| Russian 1.0 | 19 May 2002 | 9044 | 12,857 | 2,074,597 | 249 |
+| Russian 1.3 | 25 June 2002 | 9044 | 12,881 | 2,075,585 | 275 |
+| Gathering Storm 2.0 | 5 September 2002 | 8966 | 13,275 | 2,147,110 | 281 |
+| US 2.1 | 16 September 2002 | 8966 | 13,261 | 2,147,073 | 281 |
+| Traditional Chinese 2.1 | 23 July 2003 | 8168 | 13,197 | 2,159,085 | 278 |
+| Complete 3.0 | 20 December 2002 | 8966 | 14,102 | 2,302,810 | 311 |
+
+They were paired by code and order, as the game is paired with its second program. From 2.1 to 3.0 1,593 functions are new
+(209,387 bytes) and 752 are gone (66,731); from 1.0 to 2.0 1,431 are new and 1,989 gone; 2.0 and 2.1 differ in about 200.
+
+- **Objects that 3.0 added** (14): `adv_object_listing_window_base`, `campaign_position_choice`, `edit_conservatory`,
+  `object_thumbnail_cache`, `portrait_control`, and the brushes for obstacles: `obstacle_brush_layer_colors`,
+  `obstacle_brush_layer_window`, `obstacle_brush_properties_dialog`, `obstacle_tool_options_dialog` and five without a name
+  between them.
+- **Objects that 2.0 added** (5): `editor_coliseum`, `editor_conservatory`, `enter_string`, `listbox_with_delete_handler`,
+  `transition_coordinates`.
+- **Another inliner.** The Traditional Chinese editor of 2.1 has the same code as the US one in 11,718 of 12,423 pairs, and 69
+  functions that stand alone only there and have a caller in both; the Russian editor of 1.0 has 328 such against the German one.
+  [`config/retail/editor/other-builds.tsv`](../../config/retail/editor/other-builds.tsv) lists them with their callers as 3.0 has
+  them: helpers that 3.0 may have only inside of their callers. The Russian 1.3 has none against the Russian 1.0.
+- **The Mac editor** (2.2.2, CodeWarrior) has its own windows; of 215 classes that both editors have, 118 have as many virtual
+  functions, and 370 of those belong to the editor alone. They call 23 small functions that have no call in ours: few, since the
+  Mac shares the map's objects and not the dialogs.
+- The UK editor of 1.3 exists only as a patch for a program that is not run here, so it was not read.
+
 ## The groups of objects
 
 | group | objects | functions | bytes | ordinary, editor only | bytes | copies of templates, editor only | bytes | shared with the game | bytes |

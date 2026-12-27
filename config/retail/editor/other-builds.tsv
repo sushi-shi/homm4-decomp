@@ -1,0 +1,403 @@
+# Functions that stand alone in an editor of another compiler and that the editor of the same version by the game's compiler does
+# not have: there the inliner decided otherwise, so they can be helpers that our program has only inside of their callers.
+# A list of suggestions. `build`: tc-2.1 = the Traditional Chinese editor of 2.1 (compiler build 8168, linked 23 July 2003), compared
+# with the US editor of 2.1; ru-1.0 = the Russian editor of 1.0 (build 9044), compared with the German one of 1.0.
+# The callers and the functions called are given as Complete 3.0 has them: address and name, `?` where the chain of pairs ends.
+build	rva_there	size	callers	callers_in_3.0	calls	called_in_3.0
+tc-2.1	0x1ac0	371	2	0x403850 ?draw_subimage_to@t_abstract_adv_actor@@UBEXHKABUt_screen_rect@@AAV?$t | 0x562320 [thunk]: ?draw_subimage_to@t_abstract_adv_actor@@UBEXHKABUt_screen_rec	2	0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z | ?
+tc-2.1	0x1c40	254	1	0x403840 ?draw_subimage_to@t_abstract_adv_actor@@UBEXHKAAV?$t_abstract_bitmap@G	1	0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z
+tc-2.1	0x1d40	380	1	0x403870 ?draw_to@t_abstract_adv_actor@@UBEXKABUt_screen_rect@@AAV?$t_abstract_	3	0x401ef0 ??Zt_screen_rect@@QAEAAU0@ABUt_screen_point@@@Z | 0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z | ?
+tc-2.1	0x1f00	241	1	0x403860 ?draw_to@t_abstract_adv_actor@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_scr	1	0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z
+tc-2.1	0x2610	252	1	0x4038d0 ?get_subimage_rect@t_abstract_adv_actor@@UBE?AUt_screen_rect@@HK@Z$jum	1	0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z
+tc-2.1	0x6e30	78	1	?	0	
+tc-2.1	0x7630	277	1	0x5d9d30 ?record_animating_object_ids_in_rect@t_impl@t_map_renderer@@QAEXABUt_s	1	0x40eaf0 ?get_visibility@t_abstract_tile@@QBE?AW4t_tile_visibility@@H@Z
+tc-2.1	0x7890	108	1	0x464c00 campaign_doc	1	?
+tc-2.1	0x7c80	303	1	0x464c00 campaign_doc	3	? | 0x408e30 ?_Erase@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$a | ?
+tc-2.1	0x8df0	205	1	0x405430 ??0?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@QAE@ABV01@@Z	1	0x408da0 ?_Copy@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$al
+tc-2.1	0xc510	278	1	?	2	0x406fe0 ??Yt_screen_rect@@QAEAAU0@ABUt_screen_point@@@Z | ?
+tc-2.1	0xe1e0	63	1	?	0	
+tc-2.1	0xe300	94	1	?	0	
+tc-2.1	0x103c0	301	1	0x414b00 ?do_read@?$t_conversion_cache_data@Vt_actor_sequence_24@@Vt_actor_sequ	4	? | ? | 0x4126a0 actor_sequence
+tc-2.1	0x11280	83	1	0x61a4e0 ?find_resource@@YAPBUt_resource_entry@@V?$basic_string@DU?$char_traits	2	0x411870 ?_Lbound@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D | 0x638930 ?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@st
+tc-2.1	0x134e0	108	1	0x412fb0 ?scaled_sequence_cache_ptr_map@?1??get_scaled_sequence_cache_ptr_map@?	1	?
+tc-2.1	0x2ed50	17	1	?	0	
+tc-2.1	0x2fba0	65	1	?	0	
+tc-2.1	0x33690	313	1	0x4618e0 t_internal_edit_context@`campaign_doc`::virtual_0	4	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ? | 0x4353f0 adv_object_palette_window
+tc-2.1	0x34ab0	71	1	0x435380 adv_object_palette_window	0	
+tc-2.1	0x34bc0	167	3	0x4a0050 t_trigger_event_dialog@`create_script_action`::OnInitDialog | 0x4c4ef0 ?$t_targeted_specific_hero_boolean_expression_dialog@$0BE@W4t_script_p | 0x4c5340 ?$t_variable_dialog@V?$t_expression_dialog@Vt_editor_script_boolean_ex	0	
+tc-2.1	0x351e0	243	3	0x4618e0 t_internal_edit_context@`campaign_doc`::virtual_0 | 0x554380 ?$t_editor_script_variable_enumerator@Vt_script_variable_name_inserter | 0x554e90 editor_adventure_map	4	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ?
+tc-2.1	0x357e0	170	1	0x4618e0 t_internal_edit_context@`campaign_doc`::virtual_0	0	
+tc-2.1	0x375b0	311	1	0x439260 ?fill@std@@YAXPAVt_minor_type_strings@?%c:\work\game\adv_object_string	4	? | ? | ?
+tc-2.1	0x376f0	83	1	0x61a4e0 ?find_resource@@YAPBUt_resource_entry@@V?$basic_string@DU?$char_traits	2	? | 0x638930 ?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@st
+tc-2.1	0x38b20	135	1	?	1	0x638930 ?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@st
+tc-2.1	0x38d80	167	1	?	0	
+tc-2.1	0x39c10	367	1	0x437d90 ?insert@?$vector@Vt_minor_type_strings@?%c:\work\game\adv_object_strin	3	0x4389a0 ?_Init@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2 | ? | 0x43a6b0 ?_Copy@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2
+tc-2.1	0x3a3a0	52	1	0x439260 ?fill@std@@YAXPAVt_minor_type_strings@?%c:\work\game\adv_object_string	2	0x4379c0 ?erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2 | 0x43a6b0 ?_Copy@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2
+tc-2.1	0x3a3e0	364	1	0x439260 ?fill@std@@YAXPAVt_minor_type_strings@?%c:\work\game\adv_object_string	2	0x439d20 ?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@st | ?
+tc-2.1	0x3a8a0	79	1	0x439260 ?fill@std@@YAXPAVt_minor_type_strings@?%c:\work\game\adv_object_string	2	0x4379c0 ?erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2 | 0x43a6b0 ?_Copy@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2
+tc-2.1	0x4da70	183	1	?	0	
+tc-2.1	0x66c00	218	2	0x48f010 t_campaign_window@`campaign_view`::~ | 0x5e6240 map_window_details::t_internal_map_data::{constructor or destructor}	2	? | ?
+tc-2.1	0x6c000	364	1	0x4618e0 t_internal_edit_context@`campaign_doc`::virtual_0	2	? | 0x46e1e0 campaign_doc
+tc-2.1	0x6c8a0	170	1	0x464c00 campaign_doc	0	
+tc-2.1	0xe6890	347	1	0x5392f0 ?$t_complex_scriptable_properties_events_page@Vt_editor_town_base::OnO	3	? | ? | 0x5a7730 editor_script_event
+tc-2.1	0xf0430	99	1	0x4f22c0 t_teams_page@`edit_adventure_map`::OnOK	1	0x4f78e0 ?_Xran@?$bitset@$05@std@@ABEXXZ
+tc-2.1	0xf4040	167	1	0x4edf00 edit_adventure_map	0	
+tc-2.1	0x1024a0	129	1	0x51bbc0 ?$t_complex_scriptable_properties_events_page@Vt_editor_garrisoned_adv	1	0x5a7730 editor_script_event
+tc-2.1	0x1320b0	275	1	0x5392f0 ?$t_complex_scriptable_properties_events_page@Vt_editor_town_base::OnO	2	? | 0x5a7730 editor_script_event
+tc-2.1	0x138970	272	3	0x583300 editor_prison | 0x589b50 editor_random_monster | 0x5baec0 editor_town	1	0x5409d0 editor_adv_object_type_factory
+tc-2.1	0x139340	311	1	0x542780 editor_adv_object_type_factory	4	? | 0x541e30 editor_adv_object_type_factory | ?
+tc-2.1	0x139d60	170	1	?	0	
+tc-2.1	0x13b610	167	1	0x542780 editor_adv_object_type_factory	0	
+tc-2.1	0x13c850	364	1	?	2	? | 0x5440d0 editor_adv_object_type_factory
+tc-2.1	0x14a3e0	71	2	0x54b220 editor_adventure_map | 0x552370 editor_adventure_map	0	
+tc-2.1	0x14a550	71	1	0x552370 editor_adventure_map	0	
+tc-2.1	0x153310	109	1	0x55d040 editor_adventure_map	1	?
+tc-2.1	0x193c70	167	1	?	0	
+tc-2.1	0x19c430	108	1	0x5ab300 editor_script_expression_subtypes	1	?
+tc-2.1	0x1b0220	53	1	0x5ccc90 main_frame	0	
+tc-2.1	0x1b7410	201	4	0x610750 ??1?$t_simple_adv_object_image_base@Vt_adv_object_image@@Vt_simple_adv | 0x610a10 ??1t_overlay_adv_object_image@@UAE@XZ | 0x6133e0 ??1?$t_simple_adv_object_image_base@Vt_adv_object_image@@Vt_simple_adv	2	? | ?
+tc-2.1	0x1bfa50	37	1	0x5d5c90 ?draw_bottom_margin_column_shroud_mask@t_impl@t_map_renderer@@QAEXHABU	1	0x405860 ?get_size@t_abstract_adventure_map@@QBEHXZ
+tc-2.1	0x1c3160	153	1	0x5d9d30 ?record_animating_object_ids_in_rect@t_impl@t_map_renderer@@QAEXABUt_s	3	? | ? | 0x5c6500 ?resume_idle_processing@t_idle_processor@@QAEXXZ
+tc-2.1	0x1c8780	380	1	0x5d9b30 ?on_terrain_changed_helper@t_impl@t_map_renderer@@QAEXABV?$t_vector_se	7	? | 0x493040 ??0t_clip_list@@QAE@XZ | 0x493530 ??1t_clip_list@@QAE@XZ
+tc-2.1	0x1c9e90	184	2	0x5dcce0 ?on_moving_adv_object@t_map_renderer@@SAXABVt_abstract_adventure_map@@ | 0x5dcd20 ?on_removing_multiple_adv_objects@t_map_renderer@@SAXABVt_abstract_adv	2	0x5d2b70 ?get_internal_map_list@?%c:\work\game\map_renderer.cpp@@YA?AV?$t_count | 0x5dfee0 ?find@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adven
+tc-2.1	0x1d00e0	217	1	0x5d96a0 ?on_moving_adv_object@t_impl@t_map_renderer@@QAEXH@Z	0	
+tc-2.1	0x1d3870	153	1	0x5e4360 map_window_details::t_drop_target::OnDragLeave	3	0x405bf0 ?get_screen_point@t_abstract_adventure_map@@QBE?AUt_screen_point@@Ut_m | 0x5dc9d0 ?get_view_level@t_map_renderer@@QBEHXZ | 0x5dc9f0 ?get_view_pos@t_map_renderer@@QBE?AUt_screen_point@@XZ
+tc-2.1	0x1d8e90	82	1	0x4912e0 campaign_view	2	0x5dc9f0 ?get_view_pos@t_map_renderer@@QBE?AUt_screen_point@@XZ | 0x5dca10 ?get_view_size@t_map_renderer@@QBE?AUt_screen_point@@XZ
+tc-2.1	0x1e7540	145	2	0x5fd1a0 ?on_adv_object_moved@t_mini_map_renderer@@SAXABVt_abstract_adventure_m | 0x5fd2e0 ?refresh@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@@Z	3	? | 0x5faff0 ?get_map_data_map_ptr@?%c:\work\game\mini_map_renderer.cpp@@YA?AV?$t_c | ?
+tc-2.1	0x1f5e80	325	1	0x619090 resource_dir	4	0x403170 ?remove_reference@t_counted_object@@ABEXXZ | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ?
+tc-2.1	0x1f6130	108	1	0x437d60 ?_Destroy@?$vector@Vt_string_map@?%c:\work\game\adv_object_strings.cpp	1	0x4379c0 ?erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2
+tc-2.1	0x1f7940	21	1	0x61a4e0 ?find_resource@@YAPBUt_resource_entry@@V?$basic_string@DU?$char_traits	1	?
+tc-2.1	0x1f7d00	135	1	?	1	0x638930 ?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@st
+tc-2.1	0x1fb620	156	1	0x5d9d30 ?record_animating_object_ids_in_rect@t_impl@t_map_renderer@@QAEXABUt_s	1	?
+tc-2.1	0x2025d0	313	1	?	4	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ? | 0x627880 ?_Erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@
+tc-2.1	0x204ec0	313	1	?	4	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ? | 0x62a830 ?_Erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@
+tc-2.1	0x206340	135	1	0x629500 ?get_script_numeric_expression_type@@YA?AW4t_script_numeric_expression	1	0x638930 ?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@st
+tc-2.1	0x210b00	321	1	0x6328c0 ??0t_sorted_clip_list@@QAE@XZ	5	? | ? | ?
+ru-1.0	0x1a80	91	1	0x5622d0 [thunk]: ?animates@t_abstract_adv_actor@@UBE_NXZ `adjustor{28}'	1	0x41af90 ?get_frame_count@t_adv_object_flag@@QBEHXZ
+ru-1.0	0x1ae0	368	2	0x403850 ?draw_subimage_to@t_abstract_adv_actor@@UBEXHKABUt_screen_rect@@AAV?$t | 0x562320 [thunk]: ?draw_subimage_to@t_abstract_adv_actor@@UBEXHKABUt_screen_rec	2	? | 0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z
+ru-1.0	0x1c50	253	1	0x403840 ?draw_subimage_to@t_abstract_adv_actor@@UBEXHKAAV?$t_abstract_bitmap@G	1	0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z
+ru-1.0	0x1f10	253	1	0x403860 ?draw_to@t_abstract_adv_actor@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_scr	1	0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z
+ru-1.0	0x21e0	298	1	0x4038a0 ?get_rect@t_abstract_adv_actor@@UBE?AUt_screen_rect@@XZ$jump	0	
+ru-1.0	0x25b0	231	1	0x4038d0 ?get_subimage_rect@t_abstract_adv_actor@@UBE?AUt_screen_rect@@HK@Z$jum	1	0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z
+ru-1.0	0x26a0	359	1	0x4038f0 ?hit_test@t_abstract_adv_actor@@UBE_NKABUt_screen_point@@@Z$jump	3	0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z | 0x41b080 ?hit_test@t_adv_object_flag@@QBE_NHABUt_screen_point@@@Z | 0x457c20 ?contains@t_bitmap_layer@@QBE_NUt_screen_point@@@Z
+ru-1.0	0x2d10	280	60	0x401060 abstract_adv_actor#2$ctor | 0x436600 ?add@t_major_type_strings@?%c:\work\game\adv_object_strings.cpp@@QAEXA | 0x438190 ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QA	1	0x402e40 ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x2e30	263	3	0x409700 ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A | 0x438190 ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QA | 0x57ded0 editor_linked_object_no_town	0	
+ru-1.0	0x3b50	61	11	0x4760d0 campaign_editor_strings | 0x476620 campaign_editor_strings | 0x545180 editor_adventure_map	0	
+ru-1.0	0x6cb0	51	2	? | 0x5d86a0 ?invalidate@t_impl@t_map_renderer@@QAEXABV?$map@HHU?$less@H@std@@V?$al	0	
+ru-1.0	0x79f0	71	111	0x409700 ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A | 0x410270 ?read@t_actor_sequence_24@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D | 0x411a60 ?_Construct@std@@YAXPAVt_bitmap_layer_24@@ABV2@@Z	0	
+ru-1.0	0x84e0	17	34	0x436600 ?add@t_major_type_strings@?%c:\work\game\adv_object_strings.cpp@@QAEXA | 0x438190 ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QA | 0x4623d0 t_text_file_import_failure@`campaign_doc`::virtual_6	0	
+ru-1.0	0x9df0	109	1	0x40a150 ??_Gt_adventure_map_view_cell@@UAEPAXI@Z	0	
+ru-1.0	0xa280	98	1	0x4062b0 ?on_object_placed@t_abstract_adventure_map@@IAEXH@Z	0	
+ru-1.0	0xa4d0	182	1	0x4062b0 ?on_object_placed@t_abstract_adventure_map@@IAEXH@Z	0	
+ru-1.0	0xa590	182	1	0x4062b0 ?on_object_placed@t_abstract_adventure_map@@IAEXH@Z	0	
+ru-1.0	0xc0b0	359	2	0x41b230 ??0?$t_conversion_cache@Vt_animation_24@@Vt_animation@@@@QAE@ABV?$basi | 0x62d160 g_skill_table$ctor	5	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0xc240	302	1	0x40e720 ?get_name@?$t_resource_cache@Vt_adv_object_model@@@@QBE?AV?$basic_stri	5	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0xc710	196	2	0x59d940 t_keyword_replacer::{constructor or destructor} | 0x5a8b40 editor_script_expression_subtypes	2	0x402e40 ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0xc7e0	222	3	0x59d940 t_keyword_replacer::{constructor or destructor} | 0x5a8b40 editor_script_expression_subtypes | 0x5c32a0 t_description_getter@`get_editor_army_stack_description`::virtual_2	2	0x402e40 ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0xcad0	384	1	?	6	0x4011a0 ??4t_counted_ptr_base@@QAEAAV0@PBVt_counted_object@@@Z | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0xcdf0	75	2	0x570c00 t_editor_carryover_hero::{constructor or destructor} | 0x5b8310 t_editor_town_base::{constructor or destructor}	0	
+ru-1.0	0xcfe0	344	2	0x5717a0 ?$t_editor_adv_object_type_factory@Vt_editor_carryover_hero::virtual_0 | 0x597900 ?$t_editor_adv_object_type_factory@Vt_editor_war_institute::virtual_0	5	0x4011a0 ??4t_counted_ptr_base@@QAEAAV0@PBVt_counted_object@@@Z | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x40cfe0 ??0t_impl@abstract_stationary_adv_object_details@@QAE@ABV01@@Z
+ru-1.0	0xd140	236	8	0x40e8e0 ??_Et_abstract_stationary_adv_object@@UAEPAXI@Z | 0x570de0 editor_carryover_hero | 0x574db0 editor_creature_dwelling	3	0x403170 ?remove_reference@t_counted_object@@ABEXXZ | 0x4d2360 ?lock@t_data_lock@@QAEXXZ | 0x4d2370 ?unlock@t_data_lock@@QAEXXZ
+ru-1.0	0xd230	18	2	0x40e920 ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object | ?	0	
+ru-1.0	0xd250	18	3	0x40e910 ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object | ? | 0x5bba80 [thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_a	0	
+ru-1.0	0xd500	113	2	0x571b50 [thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstra | 0x5bbb00 [thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstra	0	
+ru-1.0	0xd960	212	1	?	1	0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z
+ru-1.0	0xdbf0	140	3	0x40ea30 ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@ | ? | ?	2	0x41ad60 ?compute_frame@t_adv_object_flag@@QBEHK@Z | 0x41b080 ?hit_test@t_adv_object_flag@@QBE_NHABUt_screen_point@@@Z
+ru-1.0	0xe1d0	194	1	0x40e880 ?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@abstract_stationary_	2	0x4d2360 ?lock@t_data_lock@@QAEXXZ | 0x4d2370 ?unlock@t_data_lock@@QAEXXZ
+ru-1.0	0x10150	284	17	0x410270 ?read@t_actor_sequence_24@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D | 0x43d640 ?get_vein_properties@?%c:\work\game\adv_object_type.cpp@@YA?AVt_adv_ob | 0x43db60 ?get_exhausted_mine_properties@?%c:\work\game\adv_object_type.cpp@@YA?	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE | 0x409700 ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A
+ru-1.0	0x10c50	131	1	0x451350 ?get_artifact_slot@@YA?AW4t_artifact_slot@@V?$basic_string@DU?$char_tr	1	0x638930 ?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@st
+ru-1.0	0x12ff0	144	1	0x4150a0 ??_G?$pair@$$CBUt_sequence_cache_key@?%c:\work\game\actor_sequence_cac	0	
+ru-1.0	0x147d0	131	1	0x413f80 ?_Insert@?$_Tree@Ut_sequence_cache_key@?%c:\work\game\actor_sequence_c	1	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q
+ru-1.0	0x14f80	157	34	0x430b30 t_adv_object_palette_metagroup_page::virtual_1_at_140 | 0x43d640 ?get_vein_properties@?%c:\work\game\adv_object_type.cpp@@YA?AVt_adv_ob | 0x43db60 ?get_exhausted_mine_properties@?%c:\work\game\adv_object_type.cpp@@YA?	2	0x402e40 ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x150f0	162	1	0x4157d0 ??_G?$t_actor_model@Vt_adv_actor_model_definition@@@@UAEPAXI@Z	2	0x4d2360 ?lock@t_data_lock@@QAEXXZ | 0x4d2370 ?unlock@t_data_lock@@QAEXXZ
+ru-1.0	0x15410	222	1	0x415680 ??_Gt_adv_actor_model@@UAEPAXI@Z	3	0x4d2360 ?lock@t_data_lock@@QAEXXZ | 0x4d2370 ?unlock@t_data_lock@@QAEXXZ | 0x5c2950 ??1t_footprint@@UAE@XZ
+ru-1.0	0x15ab0	30	1	?	0	
+ru-1.0	0x15dc0	32	1	?	0	
+ru-1.0	0x17ee0	151	1	0x497a60 create_default_army	2	0x4197e0 ??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0 | 0x5c4950 ?get_type_keyword@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$alloc
+ru-1.0	0x1bc10	144	1	0x423c80 ??_Gt_adv_object_model@@UAEPAXI@Z	1	0x5c2950 ??1t_footprint@@UAE@XZ
+ru-1.0	0x1dee0	203	1	0x4263c0 ??_G?$t_abstract_resource_cache_data@Vt_adv_object_model@@@@UAEPAXI@Z	2	0x4612f0 ??1t_cache_base@@UAE@XZ | 0x4d2340 ??1t_data_lock@@QAE@XZ
+ru-1.0	0x1e650	146	1	?	0	
+ru-1.0	0x1f870	151	1	0x430b30 t_adv_object_palette_metagroup_page::virtual_1_at_140	2	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x1fb10	103	1	0x433160 adv_object_palette_window	1	?
+ru-1.0	0x1fcd0	200	1	0x433160 adv_object_palette_window	2	? | ?
+ru-1.0	0x21af0	354	1	0x430b30 t_adv_object_palette_metagroup_page::virtual_1_at_140	6	? | ? | ?
+ru-1.0	0x224a0	351	1	0x42dfb0 t_streambuf_write_failure::{constructor or destructor}	1	?
+ru-1.0	0x23e90	369	4	0x431f00 adv_object_palette_metagroup_window | 0x471500 t_campaign_editor_app::InitInstance | 0x4c33e0 ?$t_editor_script_specific_hero_boolean_expression@$09::virtual_9	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x27770	392	1	0x431f00 adv_object_palette_metagroup_window	3	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ? | ?
+ru-1.0	0x281f0	40	1	0x431f00 adv_object_palette_metagroup_window	0	
+ru-1.0	0x29050	72	1	?	0	
+ru-1.0	0x290a0	122	1	?	0	
+ru-1.0	0x2a0d0	108	1	0x433160 adv_object_palette_window	1	?
+ru-1.0	0x2a700	69	1	?	0	
+ru-1.0	0x2b010	176	1	0x435c40 adv_object_palette_window	2	? | 0x4358f0 ?$t_abstract_cache@V?$t_abstract_bitmap@G::~
+ru-1.0	0x2b470	29	1	?	0	
+ru-1.0	0x2bb60	47	2	? | ?	0	
+ru-1.0	0x333f0	349	1	0x62ef80 ?get_help_text@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocato	5	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x33b20	296	2	0x436600 ?add@t_major_type_strings@?%c:\work\game\adv_object_strings.cpp@@QAEXA | 0x59d940 t_keyword_replacer::{constructor or destructor}	3	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x4382b0 ?insert@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@
+ru-1.0	0x33ef0	131	2	0x5c9750 ?replace_word@t_keyword_replacer@@IBE?AV?$basic_string@DU?$char_traits | 0x61a4e0 ?find_resource@@YAPBUt_resource_entry@@V?$basic_string@DU?$char_traits	1	0x638930 ?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@st
+ru-1.0	0x361b0	323	1	0x439b70 ?_Construct@std@@YAXPAVt_string_map@?%c:\work\game\adv_object_strings.	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x36c80	134	1	0x439b70 ?_Construct@std@@YAXPAVt_string_map@?%c:\work\game\adv_object_strings.	2	0x439d20 ?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@st | 0x43a7f0 ?_Copy@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2
+ru-1.0	0x37390	221	1	0x43aea0 ??_G?$t_ptr_cache_data@Vt_table@@@@UAEPAXI@Z	4	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x43b180 ??1t_table_row@@QAE@XZ | 0x4612f0 ??1t_cache_base@@UAE@XZ
+ru-1.0	0x3a1e0	399	1	0x43e080 ?get_material_pile_properties@?%c:\work\game\adv_object_type.cpp@@YA?A	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x47cd0	365	2	0x43d640 ?get_vein_properties@?%c:\work\game\adv_object_type.cpp@@YA?AVt_adv_ob | 0x43db60 ?get_exhausted_mine_properties@?%c:\work\game\adv_object_type.cpp@@YA?	4	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x410940 ?insert@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@
+ru-1.0	0x47fc0	364	3	0x43d640 ?get_vein_properties@?%c:\work\game\adv_object_type.cpp@@YA?AVt_adv_ob | 0x43db60 ?get_exhausted_mine_properties@?%c:\work\game\adv_object_type.cpp@@YA? | 0x43e080 ?get_material_pile_properties@?%c:\work\game\adv_object_type.cpp@@YA?A	4	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x410940 ?insert@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@
+ru-1.0	0x48b80	190	8	0x43d640 ?get_vein_properties@?%c:\work\game\adv_object_type.cpp@@YA?AVt_adv_ob | 0x43db60 ?get_exhausted_mine_properties@?%c:\work\game\adv_object_type.cpp@@YA? | 0x43e080 ?get_material_pile_properties@?%c:\work\game\adv_object_type.cpp@@YA?A	2	0x402e40 ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x48cf0	202	2	0x43d640 ?get_vein_properties@?%c:\work\game\adv_object_type.cpp@@YA?AVt_adv_ob | 0x43db60 ?get_exhausted_mine_properties@?%c:\work\game\adv_object_type.cpp@@YA?	2	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x410940 ?insert@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@
+ru-1.0	0x4a570	57	1	0x44ebe0 ??_Gt_animation@@UAEPAXI@Z	1	0x455e70 ??1t_bitmap_group@@UAE@XZ
+ru-1.0	0x4b450	291	1	0x44fa80 t_army_troops_dialog::on_1042_dbl_clk	2	0x44ed70 ?get_biography@t_hero@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$ | 0x5fa440 mfc_control_item_insert_failure
+ru-1.0	0x4b5b0	370	1	0x44fa80 t_army_troops_dialog::on_1042_dbl_clk	4	0x450480 army_troops_dialog | 0x4506d0 army_troops_dialog | 0x519bc0 t_editor_creature_stack::{constructor or destructor}
+ru-1.0	0x4be30	350	1	0x44fdd0 t_army_troops_dialog::on_32839_clicked	4	0x44ed70 ?get_biography@t_hero@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$ | 0x450770 army_troops_dialog | 0x5fa440 mfc_control_item_insert_failure
+ru-1.0	0x4d130	303	1	0x451590 ?get_keyword@@YAPBDW4t_artifact_level@@@Z	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x4e8a0	283	1	0x4534d0 ?get_artifact_type_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?	6	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x4ead0	119	1	0x5c9750 ?replace_word@t_keyword_replacer@@IBE?AV?$basic_string@DU?$char_traits	2	0x402e40 ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x51270	101	2	? | 0x64cb30 ??1t_underlay_adv_object_image@@UAE@XZ	0	
+ru-1.0	0x52180	187	1	0x458120 ?adjust_brightness@t_bitmap_layer_16@@UBEPAVt_bitmap_layer@@H@Z	1	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q
+ru-1.0	0x5a750	295	1	0x45f4f0 ?get_name@t_bitmap_layer_cache@@QBE?AV?$basic_string@DU?$char_traits@D	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x5e430	400	1	0x464760 ?$t_terrain_map_adapter@Vt_editor_adventure_map@@@transition_calculato	7	0x4052d0 ??M@YA_NABUt_map_point_2d@@0@Z | ? | ?
+ru-1.0	0x5e980	188	1	0x467100 campaign_doc	3	0x54b2b0 editor_adventure_map | 0x54cf10 editor_adventure_map | 0x54d120 editor_adventure_map
+ru-1.0	0x5f160	239	1	0x46b090 campaign_doc	2	0x402e40 ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x60dd0	372	1	0x5e7cf0 map_window	5	0x4052d0 ??M@YA_NABUt_map_point_2d@@0@Z | ? | ?
+ru-1.0	0x61530	395	1	0x5e7cf0 map_window	5	0x4052d0 ??M@YA_NABUt_map_point_2d@@0@Z | ? | ?
+ru-1.0	0x61c90	27	1	0x467100 campaign_doc	0	
+ru-1.0	0x61cb0	201	3	0x48ffc0 campaign_view | 0x5e44a0 map_window_details::t_internal_map_data::{constructor or destructor} | 0x5eebc0 map_window_details::t_internal_map_data::{constructor or destructor}	2	? | ?
+ru-1.0	0x632b0	144	1	0x46b090 campaign_doc	1	0x469590 campaign_doc
+ru-1.0	0x65330	201	1	0x48ffc0 campaign_view	2	? | ?
+ru-1.0	0x66740	160	1	0x469590 campaign_doc	0	
+ru-1.0	0x671d0	74	1	0x4a92e0 create_script_action	0	
+ru-1.0	0x67410	159	1	0x469590 campaign_doc	0	
+ru-1.0	0x677f0	284	7	0x471500 t_campaign_editor_app::InitInstance | 0x58d1c0 editor_scenario_cut_scene_info | 0x58d6b0 editor_scenario_cut_scene_info	2	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q
+ru-1.0	0x68250	249	1	0x469590 campaign_doc	0	
+ru-1.0	0x68500	88	1	0x429fb0 unit_29b80	0	
+ru-1.0	0x68890	118	1	0x471500 t_campaign_editor_app::InitInstance	0	
+ru-1.0	0x6a940	134	5	0x474ef0 campaign_editor_strings | 0x475990 campaign_editor_strings | 0x476100 campaign_editor_strings	1	0x46e7a0 ??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0
+ru-1.0	0x88c80	174	1	0x6330d0 ?intersect@t_sorted_clip_list@@QAEXABUt_screen_rect@@AAV?$list@Ut_scre	0	
+ru-1.0	0x88d30	86	1	0x6330d0 ?intersect@t_sorted_clip_list@@QAEXABUt_screen_rect@@AAV?$list@Ut_scre	0	
+ru-1.0	0x8e710	209	1	0x4af1b0 ?$t_action_subtype_dialog_factory@$0CH@@`create_script_action`::virtua	2	? | ?
+ru-1.0	0x8f220	227	1	0x49b7b0 t_question_dialog@`create_script_action`::{deleting destructor}	0	
+ru-1.0	0x8fef0	281	1	0x49cf60 t_sequence_dialog_base@`create_script_action`::on_message_2b	0	
+ru-1.0	0x90eb0	214	1	0x49d480 t_sequence_dialog@`create_script_action`::{deleting destructor}	1	?
+ru-1.0	0x927c0	179	1	0x49ed90 t_give_spell_dialog@`create_script_action`::OnInitDialog	4	0x5f9c00 mfc_control_item_insert_failure | ? | 0x636ab0 ?spell_is@@YA_NW4t_spell@@H_N@Z
+ru-1.0	0x93480	167	1	0x49f9f0 create_script_action	3	0x4d0bd0 ?get_creature_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allo | 0x5f9c00 mfc_control_item_insert_failure | ?
+ru-1.0	0x94150	322	1	0x4a1330 create_script_action	2	0x415530 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | ?
+ru-1.0	0x94380	302	1	0x4a09c0 t_combat_subaction_dialog@`create_script_action`::on_edit_button_no_ho	4	0x496ca0 unit_96ca0 | 0x49af80 create_script_action | 0x4a2490 create_script_action
+ru-1.0	0x953c0	318	1	0x4a2200 t_create_action_dialog@`create_script_action`::OnInitDialog	2	0x415530 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | ?
+ru-1.0	0x95850	286	1	0x4a2490 create_script_action	2	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ?
+ru-1.0	0x97980	164	1	?	4	0x5b2db0 editor_script_expression_subtypes | 0x5f9c00 mfc_control_item_insert_failure | ?
+ru-1.0	0x97a30	164	2	0x49ed90 t_give_spell_dialog@`create_script_action`::OnInitDialog | ?	4	0x5b2ee0 editor_script_expression_subtypes | 0x5f9c00 mfc_control_item_insert_failure | ?
+ru-1.0	0x97ae0	164	1	0x49f9f0 create_script_action	4	0x5b3010 editor_script_expression_subtypes | 0x5f9c00 mfc_control_item_insert_failure | ?
+ru-1.0	0xa59c0	175	1	0x4b24c0 ?$t_set_player_message_dialog@$0CN@@`create_script_action`::{deleting 	0	
+ru-1.0	0xa75a0	80	1	?	0	
+ru-1.0	0xaa910	291	1	0x4b72f0 t_player_owns_town_dialog@`create_script_expression`::DoDataExchange	4	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x5c0bd0 ?load_string@t_external_string@@AAEXXZ
+ru-1.0	0xbed30	371	1	0x4be210 ?$t_numeric_expression_subtype_dialog_factory@$0P@@`create_script_expr	4	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x415530 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | ?
+ru-1.0	0xbf200	164	1	0x4b6750 t_material_quantity_dialog@`create_script_expression`::OnInitDialog	4	0x5b3140 editor_script_expression_subtypes | 0x5f9c00 mfc_control_item_insert_failure | ?
+ru-1.0	0xbf630	371	2	0x4bb220 ?$t_boolean_expression_subtype_dialog_factory@$05@`create_script_expre | 0x4bd240 ?$t_boolean_expression_subtype_dialog_factory@$0M@@`create_script_expr	4	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x415530 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | ?
+ru-1.0	0xc0420	164	1	0x4c27f0 ?$t_targeted_specific_hero_boolean_expression_dialog@$01W4t_script_arm	4	0x5b3010 editor_script_expression_subtypes | 0x5f9c00 mfc_control_item_insert_failure | ?
+ru-1.0	0xc0580	291	1	0x4c26e0 ?$t_targeted_specific_hero_boolean_expression_dialog@$01W4t_script_arm	4	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x5c0bd0 ?load_string@t_external_string@@AAEXXZ
+ru-1.0	0xc3fc0	216	1	0x5363b0 t_spells_page@`edit_town`::on_1107_code_28	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0xc43a0	27	1	0x467100 campaign_doc	0	
+ru-1.0	0xc4640	26	2	0x4178d0 ??0t_abstract_cache_base@@QAE@XZ | 0x41b230 ??0?$t_conversion_cache@Vt_animation_24@@Vt_animation@@@@QAE@ABV?$basi	0	
+ru-1.0	0xc66e0	107	1	0x4d4520 ??1?$vector@Ut_default_hero@@V?$allocator@Ut_default_hero@@@std@@@std@	0	
+ru-1.0	0xc6fb0	320	1	0x521d50 edit_hero	5	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0xc7d80	189	1	0x4d49e0 ?_Ufill@?$vector@Ut_hero_biography@?%c:\work\game\default_heroes.cpp@@	1	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q
+ru-1.0	0xc82a0	351	1	0x4d4a10 ?_Ufill@?$vector@Ut_default_hero@@V?$allocator@Ut_default_hero@@@std@@	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0xca3b0	309	3	0x5278d0 t_linked_object_properties_dialog@`edit_linked_object`::{constructor o | 0x52ed70 edit_random_altar | 0x615360 ownable_owner_pane	1	0x4d96f0 ??_G?$t_shared_ptr@Vt_adventure_path_finder@@@@QAEPAXI@Z
+ru-1.0	0xca980	320	1	0x615360 ownable_owner_pane	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE | 0x409700 ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A
+ru-1.0	0xcaac0	306	2	0x5278d0 t_linked_object_properties_dialog@`edit_linked_object`::{constructor o | 0x52ed70 edit_random_altar	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE | 0x409700 ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A
+ru-1.0	0xcac00	96	1	0x615360 ownable_owner_pane	0	
+ru-1.0	0xcff70	172	1	0x4dd600 g_pixel_mask_viewer$init	1	0x496960 ??0t_pixel_mask_viewer@@QAE@XZ
+ru-1.0	0xd9a40	180	1	0x5e3010 ??R?$t_draw_tile_func@Vt_draw_terrain_map_adapter@t_impl@t_map_rendere	0	
+ru-1.0	0xda510	338	1	0x430aa0 t_adv_object_palette_metagroup_page::virtual_0_at_140	2	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ?
+ru-1.0	0xdfc30	304	1	0x4ed1b0 edit_adventure_map	5	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0xdfd70	394	1	0x4eef50 t_obelisk_page@`edit_adventure_map`::on_add_material_clicked	7	0x415530 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x4d7180 ?$t_constructor_failure@Vt_dialog_template_data@@Vruntime_error@std::{ | 0x4d7740 unit_d5e50
+ru-1.0	0xe8e10	276	1	0x4eea10 t_obelisk_page@`edit_adventure_map`::OnOK	3	0x4fcbe0 edit_adventure_map | 0x4fd790 edit_adventure_map | ?
+ru-1.0	0xe98f0	67	4	0x4fc640 ?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_global_ | 0x5396d0 edit_town | 0x5bb470 editor_town	1	0x5a7940 editor_script_event
+ru-1.0	0xe9a60	38	1	0x4eef50 t_obelisk_page@`edit_adventure_map`::on_add_material_clicked	0	
+ru-1.0	0xe9fb0	216	3	0x5200c0 t_placed_event_general_page@`edit_global_event`::OnInitDialog | 0x5748a0 t_editor_creature_dwelling::virtual_0_at_44 | 0x6480b0 ?read@t_town_type_set@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0xea090	76	1	0x4eea10 t_obelisk_page@`edit_adventure_map`::OnOK	1	0x4fcbe0 edit_adventure_map
+ru-1.0	0xea0e0	78	1	0x4eea10 t_obelisk_page@`edit_adventure_map`::OnOK	1	0x4eef20 edit_adventure_map
+ru-1.0	0xea150	216	1	0x647e30 ?get_possible_town_school_skills@@YAABVt_skill_set@@W4t_town_type@@@Z	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0xeb040	302	1	0x4eef50 t_obelisk_page@`edit_adventure_map`::on_add_material_clicked	6	0x4f85c0 edit_adventure_map | 0x4f9c60 edit_adventure_map | 0x4f9f80 edit_adventure_map
+ru-1.0	0xec9a0	181	1	0x4eef50 t_obelisk_page@`edit_adventure_map`::on_add_material_clicked	1	?
+ru-1.0	0xed0f0	133	6	0x5104f0 edit_campaign_properties | 0x5748f0 t_editor_creature_dwelling::draw_shadow_to | 0x574db0 editor_creature_dwelling	1	0x5a7940 editor_script_event
+ru-1.0	0xed2e0	315	1	0x4faa60 ?$t_timed_event_list_dialog@V?$t_editor_global_event@Vt_editor_global_	6	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ? | 0x4fa850 edit_adventure_map
+ru-1.0	0xed800	102	1	0x5104f0 edit_campaign_properties	1	?
+ru-1.0	0xede70	326	1	0x4ffbe0 edit_adventure_map	6	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x4a30d0 create_script_action
+ru-1.0	0xef390	165	1	0x4f8340 edit_adventure_map	3	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x4a30d0 create_script_action | 0x5a7930 editor_script_event
+ru-1.0	0xefda0	146	1	0x4fd0f0 ?$t_timed_event_list_dialog@V?$t_editor_global_event@Vt_editor_global_	0	
+ru-1.0	0xf0d30	207	1	0x57fb70 unit_17f370	2	? | ?
+ru-1.0	0xf0ea0	30	1	0x51c840 edit_garrisoned_adv_object	0	
+ru-1.0	0xf2a30	19	1	0x500070 edit_adventure_map	1	0x4f7120 edit_adventure_map
+ru-1.0	0xf3780	329	1	0x5104f0 edit_campaign_properties	6	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0xf6440	294	1	0x503e70 edit_adventure_map	5	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x501930 edit_adventure_map | ?
+ru-1.0	0xf6ac0	347	1	0x500070 edit_adventure_map	5	? | 0x4fd750 edit_adventure_map | 0x504d20 edit_adventure_map
+ru-1.0	0xf6f10	129	1	0x500070 edit_adventure_map	2	0x4f7120 edit_adventure_map | 0x638930 ?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@st
+ru-1.0	0xf77f0	361	1	0x503e70 edit_adventure_map	7	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x4f6d50 edit_adventure_map | 0x503d10 edit_adventure_map
+ru-1.0	0xfb0d0	132	1	0x578cb0 editor_garrisoned_adv_object	2	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x5a7930 editor_script_event
+ru-1.0	0xfca20	80	2	0x503e70 edit_adventure_map | 0x50aec0 ?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownabl	1	0x5a7940 editor_script_event
+ru-1.0	0xfcc20	315	1	0x5b9760 editor_town	6	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ? | 0x4fa850 edit_adventure_map
+ru-1.0	0xfcd60	283	1	0x581f20 t_editor_ownable_scriptable_stationary_adv_object_events_page::OnOK	6	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ? | 0x4fa850 edit_adventure_map
+ru-1.0	0xfce80	253	1	0x50aec0 ?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownabl	4	0x503110 ??0t_adv_actor_action_properties@?%C:\work\game\adv_actor_action.cpp26 | ? | 0x5a7930 editor_script_event
+ru-1.0	0xfd8c0	168	1	0x51c840 edit_garrisoned_adv_object	2	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | ?
+ru-1.0	0xfd970	168	1	0x51c840 edit_garrisoned_adv_object	2	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | ?
+ru-1.0	0x1066a0	141	1	0x519840 t_creature_stack_properties_dialog@`edit_creature_stack`::OnInitDialog	2	0x451010 t_artifact_backpack_dialog::{constructor or destructor} | 0x5fa8f0 mfc_control_item_insert_failure
+ru-1.0	0x1091d0	301	1	0x579190 editor_garrisoned_adv_object	6	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x508c20 ??0?$t_static_vector@M$06@@QAE@ABM@Z | ?
+ru-1.0	0x109300	195	1	0x5ba020 t_editor_random_town::draw_shadow_to	1	0x5a7940 editor_script_event
+ru-1.0	0x109ef0	196	1	0x578d50 editor_garrisoned_adv_object	1	0x5a7940 editor_script_event
+ru-1.0	0x10a260	168	1	0x51c840 edit_garrisoned_adv_object	2	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | ?
+ru-1.0	0x10a310	35	1	0x51c840 edit_garrisoned_adv_object	1	0x460d70 built_in_event_list_dialog
+ru-1.0	0x10d240	245	1	?	3	0x4daf10 ??1t_surface_adaptor_16@@UAE@XZ | 0x4dafb0 discrete_event_properties_sheet | 0x51eea0 edit_global_event
+ru-1.0	0x10dc70	216	1	0x5200c0 t_placed_event_general_page@`edit_global_event`::OnInitDialog	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x10fa40	179	1	0x5222c0 t_general_page@`edit_hero`::on_custom_portrait_clicked	4	? | ? | 0x5c0bd0 ?load_string@t_external_string@@AAEXXZ
+ru-1.0	0x1107a0	289	1	0x5222c0 t_general_page@`edit_hero`::on_custom_portrait_clicked	7	? | 0x4d3eb0 ?get_default_biography@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$ | 0x4d4000 ?get_default_biography_id_from_portrait_id@@YAHH@Z
+ru-1.0	0x112e20	269	1	0x524290 t_skills_page@`edit_hero`::on_32843_clicked	3	0x524ec0 edit_hero | 0x5258f0 edit_hero | 0x6300c0 ?get_requirements@@YAABV?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std
+ru-1.0	0x113e20	116	1	0x524290 t_skills_page@`edit_hero`::on_32843_clicked	2	0x525e90 edit_hero | 0x6300c0 ?get_requirements@@YAABV?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std
+ru-1.0	0x1154d0	51	1	0x525960 edit_hero	0	
+ru-1.0	0x1165f0	130	1	0x5288b0 t_built_in_event_general_page@`edit_ownable_event`::{deleting destruct	0	
+ru-1.0	0x117f40	43	1	0x581f20 t_editor_ownable_scriptable_stationary_adv_object_events_page::OnOK	0	
+ru-1.0	0x1193c0	216	1	0x580a10 ?set@?$bitset@$06@std@@QAEAAV12@I_N@Z	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x1194e0	286	1	0x52bad0 edit_ownable_scriptable_stationary_adv_object	2	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ?
+ru-1.0	0x11f940	26	3	0x596be0 ?$t_editor_adv_object_type_factory@Vt_editor_magic_university::virtual | 0x596ec0 ?$t_editor_adv_object_type_factory@Vt_editor_war_college::virtual_1 | 0x597900 ?$t_editor_adv_object_type_factory@Vt_editor_war_institute::virtual_0	0	
+ru-1.0	0x1244a0	165	1	0x536210 t_spells_page@`edit_town`::OnInitDialog	3	? | 0x5f9c00 mfc_control_item_insert_failure | ?
+ru-1.0	0x124550	151	1	0x536210 t_spells_page@`edit_town`::OnInitDialog	3	0x535e30 edit_town | 0x5f9c00 mfc_control_item_insert_failure | ?
+ru-1.0	0x126210	144	1	0x538670 t_random_town_sheet@`edit_town`::{constructor or destructor}	1	0x5331b0 edit_town
+ru-1.0	0x126400	357	1	0x538670 t_random_town_sheet@`edit_town`::{constructor or destructor}	5	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x536dd0 edit_town
+ru-1.0	0x127dd0	193	2	0x5603e0 editor_army | 0x589890 ?$t_editor_adv_object_type_factory@Vt_editor_random_monster::virtual_0	1	0x508ae0 edit_army
+ru-1.0	0x127ea0	97	1	0x5603e0 editor_army	1	0x53a2e0 t_editor_army_events::t_read_failure::{constructor or destructor}
+ru-1.0	0x12a420	193	1	0x5717a0 ?$t_editor_adv_object_type_factory@Vt_editor_carryover_hero::virtual_0	1	0x508ae0 edit_army
+ru-1.0	0x12b850	108	1	?	3	0x4165c0 ?draw_shadow_to@?$t_actor_model@Vt_adv_actor_model_definition@@@@QBEXW | 0x416a90 ?get_frames_per_second@?$t_actor_model@Vt_adv_actor_model_definition@@ | 0x416ab0 ?get_frame_count@?$t_actor_model@Vt_adv_actor_model_definition@@@@QBEH
+ru-1.0	0x12bdd0	57	1	0x570c00 t_editor_carryover_hero::{constructor or destructor}	0	
+ru-1.0	0x12c100	18	1	0x5b5d40 t_editor_stationary_adv_object::{deleting destructor}	0	
+ru-1.0	0x12e760	240	1	0x4e7990 edit_adv_object_palette_dialog	3	0x541350 editor_adv_object_type_factory | 0x541630 editor_adv_object_type_factory | 0x5418e0 editor_adv_object_type_factory
+ru-1.0	0x131870	134	2	0x5436f0 editor_adv_object_type_factory | 0x543c00 editor_adv_object_type_factory	2	0x543880 editor_adv_object_type_factory | 0x544160 editor_adv_object_type_factory
+ru-1.0	0x132290	57	4	0x5717a0 ?$t_editor_adv_object_type_factory@Vt_editor_carryover_hero::virtual_0 | 0x596be0 ?$t_editor_adv_object_type_factory@Vt_editor_magic_university::virtual | 0x596ec0 ?$t_editor_adv_object_type_factory@Vt_editor_war_college::virtual_1	0	
+ru-1.0	0x13a040	134	1	0x56e850 t_editor_single_scenario_campaign::{constructor or destructor}	3	? | 0x558ba0 editor_adventure_map | 0x559370 editor_adventure_map
+ru-1.0	0x13f700	150	1	0x5535c0 editor_adventure_map	0	
+ru-1.0	0x142230	90	1	0x55ccb0 editor_adventure_map	2	? | 0x5a7940 editor_script_event
+ru-1.0	0x142710	132	2	0x54a2a0 editor_adventure_map | 0x54d5b0 editor_adventure_map	0	
+ru-1.0	0x142d20	62	1	0x5535c0 editor_adventure_map	0	
+ru-1.0	0x143080	182	1	0x553960 editor_adventure_map	0	
+ru-1.0	0x143d50	66	1	?	0	
+ru-1.0	0x143e90	66	1	0x54d5b0 editor_adventure_map	0	
+ru-1.0	0x147b40	61	2	0x55c330 editor_adventure_map | 0x55f5a0 editor_adventure_map	0	
+ru-1.0	0x147b80	229	1	0x55d040 editor_adventure_map	4	? | 0x450d80 ?_Inc@const_iterator@?$_Tree@W4t_artifact_type@@U?$pair@$$CBW4t_artifa | 0x4f8b90 edit_adventure_map
+ru-1.0	0x14a500	202	1	0x5603e0 editor_army	3	0x415530 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x46e7a0 ??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0 | 0x5600e0 t_stack_model_name_getter@`editor_army`::{constructor or destructor}
+ru-1.0	0x14caa0	101	1	0x583620 editor_quest_origin_site	0	
+ru-1.0	0x14d970	147	1	0x561480 t_editor_army::virtual_0_at_28	0	
+ru-1.0	0x14dcc0	368	1	0x5603e0 editor_army	2	? | 0x562f70 t_editor_creature_stack::{constructor or destructor}
+ru-1.0	0x14e680	221	1	0x4eef50 t_obelisk_page@`edit_adventure_map`::on_add_material_clicked	1	0x564960 editor_artifact
+ru-1.0	0x159220	339	1	0x4630b0 t_campaign_saver@`campaign_doc`::virtual_3	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE | 0x409700 ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A
+ru-1.0	0x15ae40	381	1	0x50aca0 ?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownabl	6	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x15b980	179	1	0x5747a0 t_editor_ownable_scriptable_stationary_adv_object::{deleting destructo	3	0x40d650 ??1t_abstract_stationary_adv_object@@UAE@XZ | ? | 0x580470 t_editor_ownable_adv_object::{constructor or destructor}
+ru-1.0	0x15bdc0	350	1	?	2	? | 0x574590 t_editor_ownable_scriptable_stationary_adv_object::{constructor or des
+ru-1.0	0x15c960	276	1	0x575630 ?$t_editor_adv_object_type_factory@Vt_editor_creature_dwelling::virtua	2	0x40d4f0 ??0t_abstract_stationary_adv_object@@QAE@ABV?$t_resource_cache@Vt_adv_ | 0x544bc0 t_editor_adv_object::{constructor or destructor}
+ru-1.0	0x15cb90	276	1	0x575860 ?$t_editor_adv_object_type_factory@Vt_editor_creature_dwelling::virtua	2	0x40d360 ??0t_abstract_stationary_adv_object@@QAE@ABV?$basic_string@DU?$char_tr | 0x544bc0 t_editor_adv_object::{constructor or destructor}
+ru-1.0	0x1618a0	215	1	0x4fc640 ?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_global_	6	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x4f78c0 edit_adventure_map | 0x508c20 ??0?$t_static_vector@M$06@@QAE@ABM@Z
+ru-1.0	0x161ce0	93	1	0x521ee0 t_general_page@`edit_hero`::on_1061_change	0	
+ru-1.0	0x162df0	50	1	0x525960 edit_hero	0	
+ru-1.0	0x164240	249	1	0x5bd160 t_editor_windmill::{constructor or destructor}	1	0x40d310 ??0t_abstract_stationary_adv_object@@QAE@ABV0@@Z
+ru-1.0	0x164720	164	1	0x589890 ?$t_editor_adv_object_type_factory@Vt_editor_random_monster::virtual_0	1	0x40d4f0 ??0t_abstract_stationary_adv_object@@QAE@ABV?$t_resource_cache@Vt_adv_
+ru-1.0	0x164a00	23	1	0x589890 ?$t_editor_adv_object_type_factory@Vt_editor_random_monster::virtual_0	0	
+ru-1.0	0x164aa0	315	1	0x57ded0 editor_linked_object_no_town	2	0x5ca5e0 ?get_link_type@@YA?AW4t_random_object_link_type@@ABV?$basic_string@DU? | 0x637970 ?read_string16@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@
+ru-1.0	0x164df0	246	1	0x574f40 t_editor_random_creature_dwelling::virtual_5	2	? | 0x637c60 t_import_text_error::{constructor or destructor}
+ru-1.0	0x1651a0	179	1	0x5754f0 t_editor_random_creature_dwelling::virtual_7	2	0x40ef10 ??0t_streambuf_write_failure@@QAE@XZ | 0x57dac0 t_streambuf_write_failure::{constructor or destructor}
+ru-1.0	0x167580	21	1	0x570de0 editor_carryover_hero	0	
+ru-1.0	0x1675d0	40	1	0x50aca0 ?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownabl	0	
+ru-1.0	0x168b10	192	1	0x574f40 t_editor_random_creature_dwelling::virtual_5	4	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ?
+ru-1.0	0x168bd0	206	1	0x5754f0 t_editor_random_creature_dwelling::virtual_7	1	0x53bec0 t_streambuf_write_failure::{constructor or destructor}
+ru-1.0	0x16b710	304	1	0x52ccd0 t_general_page@`edit_quest_site`::OnOK	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE | 0x409700 ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A
+ru-1.0	0x16bac0	307	1	0x52ccd0 t_general_page@`edit_quest_site`::OnOK	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE | 0x409700 ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A
+ru-1.0	0x16bcf0	202	1	0x5879a0 t_editor_seers_hut::virtual_5_at_64	1	0x584050 t_editor_quest_origin_site::{constructor or destructor}
+ru-1.0	0x16c520	224	2	0x587190 ?$t_editor_adv_object_type_factory@Vt_editor_quest_guard::virtual_0 | 0x587360 ?$t_editor_adv_object_type_factory@Vt_editor_seers_hut::virtual_0	1	0x583f40 t_editor_quest_origin_site::{constructor or destructor}
+ru-1.0	0x16c9d0	220	1	0x586730 t_editor_seers_hut::virtual_5	3	? | 0x584470 t_editor_quest_origin_site::virtual_5 | 0x637c60 t_import_text_error::{constructor or destructor}
+ru-1.0	0x16d670	366	1	0x586730 t_editor_seers_hut::virtual_5	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x179670	155	1	0x5988a0 unit_198880	1	0x5987c0 editor_script_action_factory
+ru-1.0	0x17a050	395	4	0x59ad70 editor_script_action_subtypes | 0x59b370 editor_script_action_subtypes | 0x59d520 editor_script_action_subtypes	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x17ed10	226	1	0x5a67d0 ?$t_action_subtype_factory@$0CG@@`editor_script_action_subtypes`::virt	0	
+ru-1.0	0x1804b0	106	1	?	1	0x59e200 t_streambuf_write_failure::{constructor or destructor}
+ru-1.0	0x182520	258	1	0x4a1120 t_combat_dialog@`create_script_action`::virtual_52	3	? | 0x563290 editor_army_troops | ?
+ru-1.0	0x188790	10	1	0x54a370 editor_adventure_map	0	
+ru-1.0	0x188d40	128	1	?	1	0x629670 ?get_keyword@@YAABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@
+ru-1.0	0x189a00	378	1	0x5a98b0 editor_script_expression_subtypes	6	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x18a590	168	1	?	2	0x415530 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x5a8d90 editor_script_expression_subtypes
+ru-1.0	0x18a640	168	1	?	2	0x415530 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x5a8d90 editor_script_expression_subtypes
+ru-1.0	0x18a7a0	168	1	?	2	0x415530 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x5a8d90 editor_script_expression_subtypes
+ru-1.0	0x18ac60	253	1	0x4c48e0 ?$t_editor_script_boolean_expression_subtype_base@$0BD::virtual_6	4	0x415530 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x5b3140 editor_script_expression_subtypes | 0x5c0bd0 ?load_string@t_external_string@@AAEXXZ
+ru-1.0	0x18c1d0	216	1	?	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE | 0x5a90d0 editor_script_expression_subtypes
+ru-1.0	0x18e2e0	271	1	0x5b2780 ?$t_boolean_expression_subtype_factory@$0BF@@`editor_script_expression	3	0x40eab0 ??0t_streambuf_read_failure@@QAE@XZ | ? | 0x637970 ?read_string16@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@
+ru-1.0	0x18f260	51	1	0x5a9310 editor_script_expression_subtypes	0	
+ru-1.0	0x18f2e0	145	1	0x5a9310 editor_script_expression_subtypes	0	
+ru-1.0	0x193830	259	1	0x5b2900 ?$t_boolean_expression_subtype_factory@$0BD@@`editor_script_expression	1	0x40eab0 ??0t_streambuf_read_failure@@QAE@XZ
+ru-1.0	0x193cb0	304	2	0x59d940 t_keyword_replacer::{constructor or destructor} | 0x5aad90 editor_script_expression_subtypes	5	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x1941d0	179	1	0x5b3500 t_editor_shipyard::{deleting destructor}	3	0x40d650 ??1t_abstract_stationary_adv_object@@UAE@XZ | ? | 0x580470 t_editor_ownable_adv_object::{constructor or destructor}
+ru-1.0	0x196830	226	2	? | ?	1	0x40d310 ??0t_abstract_stationary_adv_object@@QAE@ABV0@@Z
+ru-1.0	0x197620	271	1	0x5ba020 t_editor_random_town::draw_shadow_to	2	0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x51c630 edit_garrisoned_adv_object
+ru-1.0	0x19aa40	34	1	0x5b9fb0 t_editor_random_town::{deleting destructor}	1	0x5b8760 t_editor_town_base::~
+ru-1.0	0x19bae0	14	1	0x5ba020 t_editor_random_town::draw_shadow_to	0	
+ru-1.0	0x19c560	357	1	0x559fe0 editor_adventure_map	6	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x438190 ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QA
+ru-1.0	0x19c6d0	398	1	0x559fe0 editor_adventure_map	7	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | ?
+ru-1.0	0x1a02f0	309	17	0x474ef0 campaign_editor_strings | 0x475990 campaign_editor_strings | 0x476100 campaign_editor_strings	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x1a23f0	160	3	0x46adc0 t_multi_scenario_campaign_doc_body::virtual_22 | 0x5ab400 editor_script_expression_subtypes | 0x5c32a0 t_description_getter@`get_editor_army_stack_description`::virtual_2	2	0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x5c2a90 ?format_string_va_list@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$
+ru-1.0	0x1a3230	149	1	0x59d940 t_keyword_replacer::{constructor or destructor}	1	0x5c30f0 get_editor_army_stack_description
+ru-1.0	0x1a40a0	64	1	0x497a60 create_default_army	0	
+ru-1.0	0x1a43c0	28	6	0x429fb0 unit_29b80 | 0x464760 ?$t_terrain_map_adapter@Vt_editor_adventure_map@@@transition_calculato | 0x467100 campaign_doc	0	
+ru-1.0	0x1a4580	45	4	? | 0x614450 ??0?$t_simple_adv_object_image_base@Vt_adv_object_image_24@@Vt_simple_ | 0x614670 ??0?$t_simple_adv_object_image_base@Vt_adv_object_image@@Vt_simple_adv	0	
+ru-1.0	0x1a45d0	33	1	0x631380 ?copy_backward@std@@YAPAUt_skill_properties@?%c:\work\game\skill_prope	0	
+ru-1.0	0x1a4f90	284	1	0x458120 ?adjust_brightness@t_bitmap_layer_16@@UBEPAVt_bitmap_layer@@H@Z	0	
+ru-1.0	0x1a52f0	186	1	0x5c61b0 ??0t_idle_processor@@QAE@KK@Z	0	
+ru-1.0	0x1a5440	186	1	0x5c61b0 ??0t_idle_processor@@QAE@KK@Z	0	
+ru-1.0	0x1a5910	140	1	0x5c61b0 ??0t_idle_processor@@QAE@KK@Z	0	
+ru-1.0	0x1a5c50	189	2	? | 0x64cb30 ??1t_underlay_adv_object_image@@UAE@XZ	2	? | ?
+ru-1.0	0x1a96a0	399	1	0x5c9750 ?replace_word@t_keyword_replacer@@IBE?AV?$basic_string@DU?$char_traits	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x1b1b80	264	1	?	2	? | 0x633360 ?insert@t_sorted_clip_list@@QAEXABUt_screen_rect@@_N@Z
+ru-1.0	0x1b4ec0	304	1	?	7	? | 0x493040 ??0t_clip_list@@QAE@XZ | 0x493530 ??1t_clip_list@@QAE@XZ
+ru-1.0	0x1b7f00	321	1	0x5e6730 map_window	1	0x405ab0 ?get_view_size@t_abstract_adventure_map@@QBE?AUt_screen_point@@XZ
+ru-1.0	0x1b81b0	174	1	?	2	0x5d2b70 ?get_internal_map_list@?%c:\work\game\map_renderer.cpp@@YA?AV?$t_count | 0x5dfee0 ?find@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adven
+ru-1.0	0x1b9f60	163	1	0x5ec700 map_window	3	? | 0x5d9d30 ?record_animating_object_ids_in_rect@t_impl@t_map_renderer@@QAEXABUt_s | 0x5de8e0 ?refresh@t_map_renderer@@QAEXXZ
+ru-1.0	0x1bdf90	35	1	?	0	
+ru-1.0	0x1c0660	364	1	0x5e7cf0 map_window	5	0x4052d0 ??M@YA_NABUt_map_point_2d@@0@Z | ? | ?
+ru-1.0	0x1c6e10	130	2	0x490e20 t_campaign_view::t_impl::virtual_3 | 0x491380 campaign_view	1	0x5dd440 ?move_view@t_map_renderer@@QAEXABUt_screen_point@@0@Z
+ru-1.0	0x1cb080	288	1	0x5ebff0 map_window	3	0x429ae0 adv_object_palette | ? | ?
+ru-1.0	0x1ce020	136	1	0x5e3010 ??R?$t_draw_tile_func@Vt_draw_terrain_map_adapter@t_impl@t_map_rendere	0	
+ru-1.0	0x1ce0b0	167	1	0x5f3040 ?randomize_metatile_data@t_impl@t_metatile_map@@QAEXJ@Z	0	
+ru-1.0	0x1cea50	101	1	0x5f3040 ?randomize_metatile_data@t_impl@t_metatile_map@@QAEXJ@Z	0	
+ru-1.0	0x1d2930	60	1	0x5f3040 ?randomize_metatile_data@t_impl@t_metatile_map@@QAEXJ@Z	1	0x5f57a0 ?get_terrain_texture_info_array@?%c:\work\game\metatile_texture_cache.
+ru-1.0	0x1d3e90	84	1	0x519840 t_creature_stack_properties_dialog@`edit_creature_stack`::OnInitDialog	0	
+ru-1.0	0x1d3fd0	90	4	0x4a4010 create_script_action | 0x4b6230 create_script_expression | 0x4b6750 t_material_quantity_dialog@`create_script_expression`::OnInitDialog	0	
+ru-1.0	0x1d4320	212	1	0x49cf60 t_sequence_dialog_base@`create_script_action`::on_message_2b	1	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x1d4400	84	2	0x524290 t_skills_page@`edit_hero`::on_32843_clicked | 0x5363b0 t_spells_page@`edit_town`::on_1107_code_28	0	
+ru-1.0	0x1d44c0	274	4	0x4dac80 t_discrete_event_properties_effects_page::OnOK | 0x4f4e70 t_cut_scene_info_page_base@`edit_adventure_map`::OnOK | 0x521ee0 t_general_page@`edit_hero`::on_1061_change	2	0x402e40 ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x1d4600	139	5	0x49f9f0 create_script_action | 0x519840 t_creature_stack_properties_dialog@`edit_creature_stack`::OnInitDialog | 0x524290 t_skills_page@`edit_hero`::on_32843_clicked	1	?
+ru-1.0	0x1d4760	93	1	0x4a2200 t_create_action_dialog@`create_script_action`::OnInitDialog	0	
+ru-1.0	0x1d6ba0	243	2	0x5ff5f0 t_mini_map_inner_window@`mini_map_window`::virtual_14_at_60 | 0x5ff630 t_mini_map_inner_window@`mini_map_window`::virtual_15_at_60	3	0x4941b0 ??Yt_clip_list@@QAEAAV0@ABUt_screen_rect@@@Z | 0x5faf70 ?get_map_data_ptr@?%c:\work\game\mini_map_renderer.cpp@@YAPAVt_interna | 0x5fccd0 ?get_object_extent@t_impl@t_mini_map_renderer@@QBE?AUt_screen_rect@@H@
+ru-1.0	0x1d6ca0	55	1	0x5ff630 t_mini_map_inner_window@`mini_map_window`::virtual_15_at_60	2	0x5faf70 ?get_map_data_ptr@?%c:\work\game\mini_map_renderer.cpp@@YAPAVt_interna | ?
+ru-1.0	0x1d6ce0	95	1	?	2	0x4941b0 ??Yt_clip_list@@QAEAAV0@ABUt_screen_rect@@@Z | 0x5faf70 ?get_map_data_ptr@?%c:\work\game\mini_map_renderer.cpp@@YAPAVt_interna
+ru-1.0	0x1d9da0	209	1	?	2	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x5c0a90 ??0t_external_string@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$
+ru-1.0	0x1dc800	159	1	0x60f290 ?read_version@t_overlay_adv_object_image_base_base@@IAE_NAAV?$basic_st	0	
+ru-1.0	0x1ddea0	73	1	0x60f290 ?read_version@t_overlay_adv_object_image_base_base@@IAE_NAAV?$basic_st	0	
+ru-1.0	0x1ddf30	321	1	0x611ad0 ??0?$deque@HV?$allocator@H@std@@@std@@QAE@ABV01@@Z	0	
+ru-1.0	0x1decf0	126	1	0x60f290 ?read_version@t_overlay_adv_object_image_base_base@@IAE_NAAV?$basic_st	0	
+ru-1.0	0x1ded70	127	1	0x60f290 ?read_version@t_overlay_adv_object_image_base_base@@IAE_NAAV?$basic_st	0	
+ru-1.0	0x1e4880	67	1	0x61a4e0 ?find_resource@@YAPBUt_resource_entry@@V?$basic_string@DU?$char_traits	1	0x638930 ?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@st
+ru-1.0	0x1e48d0	67	1	0x61a4e0 ?find_resource@@YAPBUt_resource_entry@@V?$basic_string@DU?$char_traits	1	0x638930 ?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@st
+ru-1.0	0x1e79f0	145	1	0x61d980 unit_21c650	0	
+ru-1.0	0x1e8790	237	1	0x61e840 unit_21c650	5	? | 0x61dfe0 unit_21c650 | 0x61e410 unit_21c650
+ru-1.0	0x1e8b70	57	1	?	0	
+ru-1.0	0x1ec880	82	2	0x58d6b0 editor_scenario_cut_scene_info | 0x58eab0 editor_scenario_cut_scene_info	1	0x620400 ?get_properties@?%c:\work\game\scenario_cut_scene_id.cpp@@YAABUt_prope
+ru-1.0	0x1ec8f0	82	4	0x58d1c0 editor_scenario_cut_scene_info | 0x58d8b0 editor_scenario_cut_scene_info | 0x58e8b0 editor_scenario_cut_scene_info	1	0x6232f0 ?get_properties@?%c:\work\game\scenario_cut_scene_id.cpp@@YAABUt_prope
+ru-1.0	0x1ed9d0	216	1	0x629580 ?available@@YA_NW4t_script_numeric_expression_type@@W4t_script_context	3	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x1f1610	316	1	0x410270 ?read@t_actor_sequence_24@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x1f3840	172	1	0x62ef80 ?get_help_text@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocato	0	
+ru-1.0	0x1f7500	360	1	0x62ef80 ?get_help_text@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocato	7	? | 0x630f40 ?_Destroy@?$vector@Ut_skill_properties@?%c:\work\game\skill_properties | 0x630fa0 ?_Ucopy@?$vector@Ut_skill_properties@?%c:\work\game\skill_properties.c
+ru-1.0	0x1fd500	292	1	0x5368f0 edit_town	5	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x408980 ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE
+ru-1.0	0x1fe3e0	142	3	0x46adc0 t_multi_scenario_campaign_doc_body::virtual_22 | 0x54a370 editor_adventure_map | 0x570fd0 t_editor_carryover_hero::virtual_2	2	0x4d26e0 ??6std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@PBD@Z | 0x5bf7a0 unit_1bf5c0
+ru-1.0	0x200690	400	1	0x4e7990 edit_adv_object_palette_dialog	4	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x407c50 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q | 0x407e50 ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA
+ru-1.0	0x202450	209	1	?	2	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x5c0a90 ??0t_external_string@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$
+ru-1.0	0x203aa0	209	1	?	2	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x5c0a90 ??0t_external_string@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$
+ru-1.0	0x204430	209	1	?	2	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x5c0a90 ??0t_external_string@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$
+ru-1.0	0x204ba0	209	1	?	2	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x5c0a90 ??0t_external_string@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$
+ru-1.0	0x205530	209	1	?	2	0x402d20 ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA | 0x5c0a90 ??0t_external_string@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$
+ru-1.0	0x207bd0	34	1	0x46adc0 t_multi_scenario_campaign_doc_body::virtual_22	2	0x4966e0 unit_966e0 | ?
+ru-1.0	0x20d190	168	2	0x644df0 ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::d | 0x645320 ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::d	0	
+ru-1.0	0x20f2d0	286	1	0x464760 ?$t_terrain_map_adapter@Vt_editor_adventure_map@@@transition_calculato	2	? | 0x64a7d0 ?translate_transition_code@@YAHH@Z
+ru-1.0	0x20f3f0	61	1	0x464760 ?$t_terrain_map_adapter@Vt_editor_adventure_map@@@transition_calculato	0	
+ru-1.0	0x211200	111	1	0x64c440 ??1?$t_ptr_cache_data@Vt_transition_set_array@@@@UAE@XZ	0	

@@ -48,6 +48,7 @@ of each function are in [config/match_baseline.tsv](../config/match_baseline.tsv
 - [Versions of the game](reference/retail-versions.md)
 - [The campaign editor](reference/campaign-editor.md): the second program, its objects, sizes and names; [what to match, and in which order](todos/editor.md)
 - [Objects by compiler](reference/linked-objects.md): which libraries our link still lacks
+- [The libraries inside the campaign editor](reference/editor-libraries.md): zlib, SmartHeap, MFC, the runtime and the toolkit, stretch by stretch
 - [The exact link](reference/exact-link.md): our objects with what only chance decided told to LINK, the byte-identical executable
 - [Vendor dependencies](../vendor/README.md)
 - [The Visual C++ 6 project files](reference/vc6-projects.md)

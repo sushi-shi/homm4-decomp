@@ -59,6 +59,7 @@ GROUPS = (
     ("Tables and files of the game", (
         ("census",         "census.run",               "function bounds and relocations",                 "--write: config/retail/"),
         ("link-order",     "census.link_order",        "which unit owns which addresses",                 "--write: config/retail/"),
+        ("library-objects", "census.library_objects",  "the libraries' objects behind the own code",      "--write: config/retail/"),
         ("import-symbols", "census.import_symbols",    "names from homm4-symbols at a commit",            "config/symbols/"),
         ("parity",         "parity",                   "the game's readers against those in Rust",        "build/parity/"),
     )),
@@ -66,7 +67,7 @@ GROUPS = (
 MODULES = {name: module for _, verbs in GROUPS for name, module, _, _ in verbs}
 #: The commands that work on any image (homm4.core.image). The others read tables that only the game has.
 IMAGES = {"configure", "build", "status", "cc", "claims", "model", "delink", "normalize", "report", "census", "link-view",
-          "placements"}
+          "placements", "library-objects"}
 #: An option that is a module of its own, because it needs layers behind that of its command.
 OPTIONS = {("order", "--states"): "vc6.order_states"}
 #: What homm3-decomp calls the same thing.

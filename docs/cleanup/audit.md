@@ -17,7 +17,7 @@ command or the page that gives the present one.
 | Classes have the size that the executable proves: `// SIZE(t_x, 0x10)` | 1,060 of 1,524 have the mark. Nothing that we know proves the others | `homm4 sizes` |
 | No constant, type or declaration that nobody uses | 69 constants of the original that nobody uses all say that they are dead, 5 of them since 27 December. Two forward declarations went out, since no object changes without them; the typedef `t_result_type` stays as chosen, since four objects have another order without it. Not tried, because the whole tree reads their headers: the typedef `t_layer_window_list` in adventure_frame.h and two forward declarations in abstract_stationary_adv_object.h | [leads.md](../todos/leads.md) |
 | One order of the includes | 326 files have the standard headers first, 356 those of the game. Heroes III is no better | [code-form.md](code-form.md) |
-| A page for each tool | each of the 36 commands is explained somewhere, most of them on one page | [data-flow.md](../tooling/data-flow.md) |
+| A page for each tool | each of the 37 commands is explained somewhere, most of them on one page | [data-flow.md](../tooling/data-flow.md) |
 
 Nobody changes the order of includes for its look alone. It can move code, and an exact function is worth more.
 

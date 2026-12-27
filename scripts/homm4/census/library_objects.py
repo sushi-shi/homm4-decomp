@@ -1,0 +1,233 @@
+"""homm4.census.library_objects - which objects of which library stand behind a program's own code: `homm4 library-objects`.
+
+    the program + the libraries of its row in config/project.toml  -->  config/retail/KEY/library-objects.tsv
+
+A row is a stretch of .text that one object of a library fills with the sections of one name, as LINK laid them down:
+
+    start     end       library     member       compiler  segment          functions  bytes  by_bytes
+    0x2bbd7e  0x2bc3ab  NAFXCW.LIB  strex.obj    11/8569   .text$AFX_AUX    12         1581   12
+
+`by_bytes` of the functions were found by their bytes alone, the others by their place (homm4.census.libraries). A row of the
+library `-` is a stretch that no section of these libraries fits: code of another library, which library-zones.tsv names. A
+section that stands alone between two such stretches has a library's bytes and is that other library's code; the counts keep
+those apart.
+
+It also holds every relocation of the placed sections against the program: a name that two sections use must stand at one
+address. Where it does not, the bytes are those of the library, but the function is another one's copy: the toolkit compiles MFC's
+status bar anew for a class of its own. Those rows are printed, and the names with one address are counted.
+
+Prints the counts by library and compiler beside those of the program's Rich header; `--write` replaces the table.
+
+`--classes` writes the classes of the library that library-zones.tsv calls `toolkit`, from what the program says of them:
+
+    the type information    name, direct bases, the virtual table      (homm4.census.rtti)
+    MFC's CRuntimeClass     the size of an object, for a class with DECLARE_DYNAMIC
+    library-zones.tsv       which of the table's functions are the toolkit's own code
+
+    class        size  bases          slots  own  first     derived
+    SECWorkbook  524   SECMDIFrameWnd  209    60   0x285876  t_main_frame
+
+`own` of the `slots` functions of its first table stand in the toolkit's stretches, the others are MFC's; `derived` are the
+classes of the program itself that name it as a base.
+"""
+from __future__ import annotations
+
+import argparse
+import struct
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from homm4.census import eh, libraries
+from homm4.census.rtti import Types
+from homm4.core import coff, image, tables, tsv
+from homm4.core.pe import Pe
+from homm4.core.project import ROOT
+
+TABLE = tables.RETAIL / "library-objects.tsv"
+ZONES = tables.RETAIL / "library-zones.tsv"
+CLASSES = tables.RETAIL / "toolkit-classes.tsv"
+TOOLKIT = "toolkit"
+#: How the toolkit's classes begin, also inside a namespace or another class: `Splitter@SECDockBar@@`.
+PREFIXES = ("SEC", "Scx")
+#: The record of MFC's DECLARE_DYNAMIC in a static link: name, size, schema, creator, base, next.
+RUNTIME_CLASS = struct.Struct("<6I")
+HEADER = ["start", "end", "library", "member", "compiler", "segment", "functions", "bytes", "by_bytes"]
+BANNER = (f"Written by `homm4 library-objects --write` from {Path(image.pin()['path']).name} and the libraries of its row in "
+          "config/project.toml. Do not edit.\n\n"
+          "A stretch of .text that one object of a library fills with its sections of one name. `by_bytes` of its functions were\n"
+          "found by their bytes alone, the others by their place. The library `-` is a stretch that no section of these libraries\n"
+          "fits; library-zones.tsv says what stands there.")
+REL32 = 0x14
+#: In the counts: sections of a library that stand alone inside code of no library.
+ALONE = "(alone)"
+
+
+def stretches(found: list[libraries.Placed], functions: list[tables.Function], end: int) -> list[list]:
+    """Rows of the table, by address. The functions between the placed sections are the unknown ones."""
+    rows, at = [], found[0].at
+    inside = iter(sorted(function.rva for function in functions if function.rva >= at))
+    start = next(inside, end)
+    for place in found:
+        section = place.section
+        count = 0
+        while start < place.at:                 # functions in front of this section that no section covers
+            count, start = count + 1, next(inside, end)
+        if count:
+            rows.append([at, place.at, "-", "-", "-", "-", count, place.at - at, 0])
+        while start < place.at + section.section.size:
+            start = next(inside, end)
+        key = [section.library, section.member, section.compiler, section.section.name]
+        if rows and rows[-1][2:6] == key and not count:
+            row = rows[-1]
+        else:
+            row = [place.at, 0, *key, 0, 0, 0]
+            rows.append(row)
+        row[1] = at = place.at + section.section.size
+        row[6] += len(section.parts)
+        row[7] += section.section.size
+        row[8] += len(section.parts) * (place.how == libraries.BYTES)
+    count = 1 if start < end else 0
+    count += sum(1 for _ in inside)
+    if count:
+        rows.append([at, end, "-", "-", "-", "-", count, end - at, 0])
+    return rows
+
+
+def zones(end: int) -> list[tuple[str, int, int]]:
+    """(lib, start, end) of the stretches that library-zones.tsv names."""
+    rows = [(row["lib"], int(row["start"], 16)) for row in tables.rows(ZONES)]
+    return [(lib, start, stop) for (lib, start), (_, stop) in zip(rows, [*rows[1:], ("-", end)]) if lib != "-"]
+
+
+def of_toolkit(class_: str) -> bool:
+    return not class_.startswith("?$") and any(scope.startswith(PREFIXES) for scope in class_.rstrip("@").split("@"))
+
+
+def runtime_classes(program: Pe) -> dict[str, tuple[int, str]]:
+    """Class -> (size of an object, base), from the records of MFC's DECLARE_DYNAMIC."""
+    records = {}
+    for name in (".rdata", ".data"):
+        section = program.section(name)
+        data = program.read(section.rva, section.stored & ~3)
+        for offset in range(0, len(data) - RUNTIME_CLASS.size + 1, 4):
+            text, size, schema, create, base, _ = RUNTIME_CLASS.unpack_from(data, offset)
+            if not (0 < size < 0x4000 and (schema == 0xFFFF or schema < 0x100)) or (create and not program.in_text(create - program.base)):
+                continue
+            if any(not (found := program.section_at(rva - program.base)) or found.name not in (".rdata", ".data")
+                   for rva in (text, *([base] if base else []))):
+                continue
+            word = program.cstring(text - program.base, 80)
+            if len(word) >= 3 and word.isascii() and word.decode().isidentifier():
+                records[section.rva + offset] = (word.decode(), size, base - program.base if base else 0)
+    return {name: (size, records[base][0] if base in records else "-") for name, size, base in records.values()}
+
+
+def classes(program: Pe, end: int) -> list[list]:
+    """Rows of toolkit-classes.tsv."""
+    types, sizes = Types(program), runtime_classes(program)
+    stretches = [(start, stop) for lib, start, stop in zones(end) if lib == TOOLKIT]
+    slots, derived = {}, defaultdict(list)
+    for rva in sorted(types.tables):
+        table = types.tables[rva]
+        if table.offset == 0 and table.class_ not in slots:
+            found, at = [], rva
+            while program.in_text(program.dword(at) - program.base) and (at == rva or at not in types.tables):
+                found.append(program.dword(at) - program.base)
+                at += 4
+            slots[table.class_] = found
+    for class_ in types.bases:
+        if not of_toolkit(class_):
+            for base in types.direct(class_):
+                if of_toolkit(base.class_):
+                    derived[base.class_].append(class_.rstrip("@"))
+    rows = []
+    typed = set(filter(of_toolkit, types.names.values()))
+    # MFC's record has the name without its namespace; a class with a record alone has no virtual table of its own in the program.
+    untyped = {name for name in sizes if of_toolkit(name)} - {class_.partition("@")[0] for class_ in typed}
+    for class_ in sorted(typed | untyped):
+        plain = class_.rstrip("@")
+        size, base = sizes.get(class_.partition("@")[0], ("-", "-"))
+        bases = " ".join(found.class_.rstrip("@") for found in types.direct(class_)) if class_ in types.bases else base
+        own = [rva for rva in slots.get(class_, ()) if any(start <= rva < stop for start, stop in stretches)]
+        rows.append([plain, size, bases or "-", len(slots.get(class_, ())), len(own), f"{min(own):#x}" if own else "-",
+                     " ".join(sorted(derived[class_])) or "-"])
+    return rows
+
+
+def targets(program: Pe, found: list[libraries.Placed]) -> dict[str, Counter]:
+    """Name of a relocation -> the addresses that the program has there, with the sections that say so."""
+    where = defaultdict(Counter)
+    for place in found:
+        section = place.section.section
+        for fixup in section.relocations:
+            if fixup.symbol.storage != coff.EXTERNAL or fixup.kind not in (coff.DIR32, REL32):
+                continue
+            there, = struct.unpack("<i", program.read(place.at + fixup.offset, 4))
+            here, = struct.unpack_from("<i", section.data, fixup.offset)
+            target = there - program.base - here if fixup.kind == coff.DIR32 else place.at + fixup.offset + 4 + there - here
+            where[fixup.symbol.name][target & 0xFFFFFFFF] += 1
+    return where
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="homm4 library-objects", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--write", action="store_true", help=f"replace {TABLE.relative_to(ROOT)}")
+    parser.add_argument("--classes", action="store_true", help=f"write {CLASSES.relative_to(ROOT)} instead")
+    parser.add_argument("--copies", action="store_true", help="print the sections whose relocations go elsewhere than the others'")
+    args = parser.parse_args(argv)
+    program = Pe(ROOT / image.pin()["path"])
+    end = eh.Band(program).start
+    if args.classes:
+        rows = classes(program, end)
+        tsv.write(CLASSES, ["class", "size", "bases", "slots", "own", "first", "derived"], rows,
+                  f"Written by `homm4 library-objects --classes` from {Path(image.pin()['path']).name}. Do not edit.\n\n"
+                  "The classes of the toolkit, as the program's type information, MFC's records of DECLARE_DYNAMIC (`size`) and\n"
+                  "library-zones.tsv show them. `own` of the `slots` functions of the class's first virtual table stand in the\n"
+                  "toolkit's stretches, the lowest at `first`. `derived`: the classes of the program itself that name it as a base.")
+        used = [row for row in rows if row[6] != "-"]
+        print(f"[library-objects] wrote {CLASSES.relative_to(ROOT)}: {len(rows)} classes, {sum(row[1] != '-' for row in rows)} with a "
+              f"size, {len(used)} with a class of the program derived from them")
+        return 0
+    found = libraries.placed(program, program.text.rva, end)
+    rows = stretches(found, tables.functions(), end)
+    objects, functions, size, sure = defaultdict(set), Counter(), Counter(), Counter()
+    for before, row, after in zip([None, *rows], rows, [*rows[1:], None]):
+        # A section of a library between two stretches without one is that other library's code with the same bytes.
+        alone = row[2] != "-" and before and after and before[2] == after[2] == "-"
+        key = (ALONE, "-") if alone else (row[2], row[4])
+        objects[key].add(row[3])
+        functions[key] += row[6]
+        size[key] += row[7]
+        sure[key] += row[8]
+    rich = Counter({f"{product}/{build}": count for product, build, count in program.rich()})
+    print(f"[library-objects] {image.KEY}: libraries from {found[0].at:#x} to the exception band at {end:#x}, {end - found[0].at:,} bytes")
+    for library, compiler in sorted(objects):
+        note = f"; the Rich header counts {rich[compiler]} objects of {compiler}" if compiler in rich else ""
+        members = f"{len(objects[library, compiler]):>4} objects, " if library not in ("-", ALONE) else " " * 14
+        alone = f" ({sure[library, compiler]:,} by their bytes alone)" if library not in ("-", ALONE) else ""
+        print(f"[library-objects]   {library:<12} {compiler:<8} {members}{functions[library, compiler]:>5,} functions{alone}, "
+              f"{size[library, compiler]:>7,} bytes{note}")
+    for zone, start, stop in zones(end):
+        inside = [function for function in tables.functions() if start <= function.rva < stop]
+        ours = Counter()
+        for place in found:
+            if start <= place.at < stop:
+                ours[place.section.library] += place.section.section.size
+        fits = ", ".join(f"{library} {count:,}" for library, count in ours.most_common()) or "none"
+        print(f"[library-objects]   {start:#x} {zone:<9} {len(inside):>5,} functions, {sum(f.size for f in inside):>7,} bytes of "
+              f"{stop - start:>7,}; sections that fit: {fits}")
+    where = targets(program, found)
+    apart = {name: places for name, places in where.items() if len(places) > 1}
+    print(f"[library-objects] {len(where) - len(apart):,} names of relocations stand at one address each, {len(apart)} at several")
+    if args.copies:
+        for name, places in sorted(apart.items()):
+            print(f"[library-objects]   {name}: " + ", ".join(f"{rva:#x} ({count})" for rva, count in places.most_common()))
+    if args.write:
+        tsv.write(TABLE, HEADER, ([f"{row[0]:#x}", f"{row[1]:#x}", *row[2:]] for row in rows), BANNER)
+        print(f"[library-objects] wrote {TABLE.relative_to(ROOT)}: {len(rows)} rows")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

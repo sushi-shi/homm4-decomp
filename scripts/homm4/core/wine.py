@@ -27,13 +27,16 @@ from datetime import datetime, timezone
 from functools import cache
 from pathlib import Path
 
+from homm4.core import image
 from homm4.core.project import ROOT, SPEC, directx, find_ci, includes, toolchain
 
 PREFIX = ROOT / "build/wineprefix"
 #: The folder on drive C: that the game was compiled in, and the two folders of ours that it was: the original
 #: headers stood beside the sources (docs/matching/README.md, "The folder of the headers").
-GAME = "Work/game"
-GAME_FOLDERS = (ROOT / "src/game", ROOT / "include/game")
+#: Another image has a folder of its own there, with its own sources beside those that it shares with the game.
+GAME = image.pin().get("folder", "Work/game")
+GAME_FOLDERS = (ROOT / "src/game", ROOT / "include/game") + (() if image.IS_GAME else tuple(
+    folder for top in ("src", "include") if (folder := ROOT / top / image.pin()["sources"]).is_dir()))
 #: Name of a file of the game -> the one that the compiler sees in its place, for a trial: homm4.sema.forms.
 INSTEAD: dict[str, str] = {}
 #: The C runtime of the 32-bit programs in the prefix.
@@ -78,7 +81,7 @@ def gather() -> None:
     """Bring `GAME` up to date: a folder with a link to each source and each header of the game. Several compiles use it at
     once, so one at a time looks at our folders and changes only what differs; a link that is right is never touched."""
     folder = PREFIX / "drive_c" / GAME
-    with (PREFIX / "game.lock").open("w") as lock:
+    with (PREFIX / f"{Path(GAME).name}.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         wanted: dict[str, str] = {}
         for ours in GAME_FOLDERS:

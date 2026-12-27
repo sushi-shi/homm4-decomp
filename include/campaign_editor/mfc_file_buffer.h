@@ -1,6 +1,7 @@
 // A stream buffer over a file of MFC, for the functions of the game that read and write streams.
 //
-// Evidence: the class is in the type information. The names of the members and of the file are ours.
+// Evidence: the class is in the type information. The names of the members and
+// of the file are ours.
 #ifndef MFC_FILE_BUFFER_H
 #define MFC_FILE_BUFFER_H
 

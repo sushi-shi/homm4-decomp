@@ -77,8 +77,8 @@ void t_editor_creature_dwelling::get_alignments(t_alignment_set& result) const
 
 // The owner came with version 1, the events with version 2.
 //
-// Retail bug: nobody catches t_state::t_read_failure here, as the lighthouse does. A map that ends in the events of a dwelling is not
-// refused; the exception goes on to whoever loads the map.
+// Retail bug: nobody catches t_state::t_read_failure here, as the lighthouse does. A map that ends
+// in the events of a dwelling is not refused; the exception goes on to whoever loads the map.
 VA(0x005748f0, 0x150)
 bool t_editor_creature_dwelling::read(std::streambuf& stream)
 {
@@ -192,8 +192,8 @@ void t_editor_random_creature_dwelling::import_text(std::istream& stream)
 	}
 }
 
-// The owner came with version 1, the link with version 2, the events with version 3. Nothing is read of a map of version 0. The error
-// of the events goes on here, too.
+// The owner came with version 1, the link with version 2, the events with version 3. Nothing is
+// read of a map of version 0. The error of the events goes on here, too.
 VA(0x005752d0, 0x21f)
 bool t_editor_random_creature_dwelling::read(std::streambuf& stream)
 {

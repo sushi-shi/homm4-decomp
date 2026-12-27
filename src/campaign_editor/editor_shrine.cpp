@@ -172,8 +172,8 @@ void t_editor_random_shrine::import_text(std::istream& stream)
 	}
 }
 
-// The spells came with version 1, more of them with version 2 and the link with version 3. Nobody looks whether the spells could be
-// read.
+// The spells came with version 1, more of them with version 2 and the link with version 3. Nobody
+// looks whether the spells could be read.
 VA(0x005b47a0, 0x243)
 bool t_editor_random_shrine::read(std::streambuf& stream)
 {

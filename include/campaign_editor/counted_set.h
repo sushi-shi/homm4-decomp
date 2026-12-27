@@ -1,7 +1,7 @@
 // A set that counts how often each key was inserted: the key goes away with the last erase.
 //
-// Evidence: 0x422060 inserts a key with the number one or adds one to its number and then
-// always answers true; 0x554680 takes one away and erases the key at zero. Both have a std::map inside,
+// Evidence: 0x422060 inserts a key with the number one or adds one to its number and then always
+// answers true; 0x554680 takes one away and erases the key at zero. Both have a std::map inside,
 // whose empty node (0x81e448) is not that of the maps from a text to an int. The names of the file
 // and of the class are ours, and so is the unsigned type of the numbers.
 #ifndef COUNTED_SET_H

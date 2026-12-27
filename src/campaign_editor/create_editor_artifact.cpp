@@ -14,7 +14,8 @@
 #include "resource.h"
 #include "select_spell.h"
 
-// Evidence: the names of the four classes stand in the type information, those of the members are ours.
+// Evidence: the names of the four classes stand in the type information, those
+// of the members are ours.
 namespace
 {
 	// Asks for what the new artifact needs beside its type.

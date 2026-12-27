@@ -34,7 +34,8 @@ public:
 	virtual bool                                              unknown_10() const;
 	virtual void                                              import_text(std::istream& stream);
 
-	// The keyword of an expression in front of what belongs to it. Both stand in editor_script_expression_factory.cpp.
+	// The keyword of an expression in front of what belongs to it. Both stand in
+	// editor_script_expression_factory.cpp.
 	static std::auto_ptr<t_editor_script_numeric_expression> read(std::streambuf& stream, int version);
 	bool                                                     write(std::streambuf& stream) const;
 

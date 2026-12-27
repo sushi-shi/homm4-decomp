@@ -4,10 +4,11 @@
 
 #include "streambuf_operators.h"
 
-// How much of each material an event may take or give: up to 9,999,999 gold and 99,999 of the others.
+// How much of each material an event may take or give: up to 9,999,999 gold and
+// 99,999 of the others.
 //
-// Evidence: the table is made at its first use by constructors that call each other: 0x005775b0 sets
-// the ranges of the materials 3 to 0 and calls 0x00577630, which sets 6 to 4. So one class for
+// Evidence: the table is made at its first use by constructors that call each other: 0x005775b0
+// sets the ranges of the materials 3 to 0 and calls 0x00577630, which sets 6 to 4. So one class for
 // each material stands on top of that for the next one. All names in here are ours.
 namespace
 {

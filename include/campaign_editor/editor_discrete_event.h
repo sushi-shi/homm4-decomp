@@ -2,8 +2,8 @@
 // materials and shows a message.
 //
 // Evidence: the class is in the type information; the names of the members are ours. That the copy
-// constructor and the comparison were written out, with the members and not their getters, follows from
-// what the compiler copied in the events of armies and heroes.
+// constructor and the comparison were written out, with the members and not their getters, follows
+// from what the compiler copied in the events of armies and heroes.
 #ifndef EDITOR_DISCRETE_EVENT_H
 #define EDITOR_DISCRETE_EVENT_H
 

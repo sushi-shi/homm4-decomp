@@ -1,7 +1,7 @@
 // The artifacts that the maker of a map gives to heroes, creatures and scripts.
 //
-// Evidence: t_editor_artifact, t_editor_simple_artifact, t_editor_spell_artifact and the visitor are
-// in the type information. The names of the members and of the functions are ours.
+// Evidence: t_editor_artifact, t_editor_simple_artifact, t_editor_spell_artifact and the visitor
+// are in the type information. The names of the members and of the functions are ours.
 #ifndef EDITOR_ARTIFACT_H
 #define EDITOR_ARTIFACT_H
 

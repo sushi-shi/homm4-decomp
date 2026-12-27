@@ -17,8 +17,8 @@ namespace
 
 // The owner came with version 1, the events with version 2.
 //
-// Retail bug: nobody catches t_state::t_read_failure here, as the lighthouse does. A map that ends in the events of such a place is not
-// refused; the exception goes on to whoever loads the map.
+// Retail bug: nobody catches t_state::t_read_failure here, as the lighthouse does. A map that ends
+// in the events of such a place is not refused; the exception goes on to whoever loads the map.
 VA(0x005bc0b0, 0x150)
 bool t_editor_weekly_material_generator_base::read(std::streambuf& stream)
 {

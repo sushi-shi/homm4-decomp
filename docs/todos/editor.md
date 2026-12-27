@@ -80,7 +80,7 @@ The order that came out of the first 15 objects:
 | `edit_placed_event_trigger` | `0x52c030` | 8 | 1,065 | 6 | 1,003 | 0 | 0 | 3 |
 | `editor_adv_actor` (our name) | `0x53dea0` | 15 | 1,080 | 13 | 1,027 | 0 | 0 | 0 |
 | `edit_ownable_adv_object` | `0x528440` | 8 | 1,100 | 6 | 1,038 | 0 | 0 | 3 |
-| `editor_rock_terrain_wall` (our name) | `0x58a990` | 12 | 1,132 | 5 | 379 | 2 | 536 | 3 |
+| `editor_rock_terrain_wall` (our name) | `0x58a9b0` | 12 | 1,132 | 5 | 379 | 2 | 536 | 3 |
 | `edit_sign` | `0x532cf0` | 7 | 1,145 | 5 | 1,083 | 0 | 0 | 1 |
 | `editor_adv_artifact` (our name) | `0x53e330` | 13 | 1,149 | 4 | 376 | 2 | 472 | 3 |
 | `eraser_tool_options_dialog` (our name) | `0x5bf0f0` | 12 | 1,156 | 9 | 748 | 1 | 346 | 4 |
@@ -110,7 +110,7 @@ The order that came out of the first 15 objects:
 | `editor_army_stack` (our name) | `0x5621f0` | 46 | 2,343 | 19 | 2,048 | 0 | 0 | 5 |
 | `linked_object_link_pane` (our name) | `0x5ca640` | 13 | 2,385 | 10 | 2,027 | 0 | 0 | 3 |
 | `edit_random_dwelling` | `0x52f5d0` | 15 | 2,490 | 10 | 2,188 | 1 | 180 | 3 |
-| `editor_sign` (our name) | `0x5b50e0` | 50 | 2,529 | 13 | 840 | 4 | 1,163 | 7 |
+| `editor_sign` (our name) | `0x5b5370` | 50 | 2,529 | 13 | 840 | 4 | 1,163 | 7 |
 | `editor_random_temple` (our name) | `0x589e60` | 47 | 2,531 | 14 | 1,166 | 3 | 921 | 4 |
 | `editor_global_event` (our name) | `0x57a320` | 17 | 2,600 | 12 | 2,327 | 2 | 148 | 8 |
 | `editor_adv_object_visitor` (our name) | `0x544210` | 64 | 2,675 | 55 | 1,878 | 2 | 541 | 5 |

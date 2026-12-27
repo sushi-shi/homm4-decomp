@@ -23,6 +23,8 @@ class t_editor_adv_object_type_entry
 {
 public:
 	t_editor_adv_object_type_entry(t_abstract_editor_adv_object_type_factory const& factory, t_adv_object_type type);
+	t_editor_adv_object_type_entry(t_abstract_editor_adv_object_type_factory const& factory, t_adv_object_type type,
+	                               int major_subtype);
 	~t_editor_adv_object_type_entry();
 };
 
@@ -69,6 +71,10 @@ class t_editor_adv_object_type_registration
 public:
 	t_editor_adv_object_type_registration(t_adv_object_type type)
 		: m_entry(m_factory, type)
+	{
+	}
+	t_editor_adv_object_type_registration(t_adv_object_type type, int major_subtype)
+		: m_entry(m_factory, type, major_subtype)
 	{
 	}
 

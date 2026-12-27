@@ -10180,8 +10180,8 @@ rva	tier	kind	unit	name	proof
 0x18a730	B	inline	editor_random_temple	?$t_editor_adv_object_type_factory@Vt_editor_random_temple::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x18a850	B	inline	editor_random_temple	?$t_editor_adv_object_type_factory@Vt_editor_random_temple::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x18a970	A	init	editor_random_temple	editor_random_temple$tinit1	the table of initializers; of template statics
-0x18a990	A	ordinary	editor_rock_terrain_wall	t_editor_random_temple::{deleting destructor}	type information: a slot of its table
-0x18a9a0	B	ordinary	editor_rock_terrain_wall	t_editor_random_temple::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
+0x18a990	A	ordinary	editor_random_temple	t_editor_random_temple::{deleting destructor}	type information: a slot of its table
+0x18a9a0	B	ordinary	editor_random_temple	t_editor_random_temple::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
 0x18a9b0	A	init	editor_rock_terrain_wall	editor_rock_terrain_wall$init1	the table of initializers
 0x18a9d0	-	init	editor_rock_terrain_wall	-	-
 0x18a9e0	-	init	editor_rock_terrain_wall	-	-
@@ -11079,39 +11079,39 @@ rva	tier	kind	unit	name	proof
 0x1b4e00	B	inline	editor_shrine	?$t_editor_adv_object_type_factory@Vt_editor_random_shrine::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x1b4f60	B	inline	editor_shrine	?$t_editor_adv_object_type_factory@Vt_editor_random_shrine::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x1b50c0	A	init	editor_shrine	editor_shrine$tinit1	the table of initializers; of template statics
-0x1b50e0	A	ordinary	editor_sign	t_editor_shrine_base::{deleting destructor}	type information: a slot of its table
-0x1b50f0	A	inline	editor_sign	t_editor_shrine_base::{deleting destructor}	type information: a slot of its table
-0x1b5120	A	thunk	editor_sign	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd760
-0x1b5130	A	thunk	editor_sign	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd740
-0x1b5140	A	thunk	editor_sign	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{24}'	a thunk: it jumps to the function at 0xd780
-0x1b5150	-	ordinary	editor_sign	-	-
-0x1b5160	A	thunk	editor_sign	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd820
-0x1b5170	A	thunk	editor_sign	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd7c0
-0x1b5180	A	thunk	editor_sign	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd910
-0x1b5190	A	thunk	editor_sign	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd880
-0x1b51a0	A	thunk	editor_sign	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xda20
-0x1b51b0	A	thunk	editor_sign	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd990
-0x1b51c0	C	thunk	editor_sign	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{24}'	a thunk: it jumps to the function at 0xdaa0
-0x1b51d0	A	thunk	editor_sign	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{24}'	a thunk: it jumps to the function at 0xdea0
-0x1b51e0	A	thunk	editor_sign	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{24}'	a thunk: it jumps to the function at 0xde00
-0x1b51f0	A	thunk	editor_sign	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{24}'	a thunk: it jumps to the function at 0xdfa0
-0x1b5200	A	thunk	editor_sign	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{24}'	a thunk: it jumps to the function at 0xdf80
-0x1b5210	A	thunk	editor_sign	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{24}'	a thunk: it jumps to the function at 0xe000
-0x1b5220	A	thunk	editor_sign	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe020
-0x1b5230	A	thunk	editor_sign	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe0b0
-0x1b5240	A	thunk	editor_sign	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe060
-0x1b5250	A	thunk	editor_sign	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe130
-0x1b5260	A	thunk	editor_sign	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{24}'	a thunk: it jumps to the function at 0xe1c0
-0x1b5270	A	thunk	editor_sign	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe1d0
-0x1b5280	A	thunk	editor_sign	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe250
-0x1b5290	A	thunk	editor_sign	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe290
-0x1b52a0	A	thunk	editor_sign	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe2d0
-0x1b52b0	A	ordinary	editor_sign	t_editor_shrine::{deleting destructor}	type information: a slot of its table
-0x1b52c0	A	inline	editor_sign	t_editor_shrine::{deleting destructor}	type information: a slot of its table
-0x1b52f0	-	ordinary	editor_sign	-	-
-0x1b5340	B	ordinary	editor_sign	t_editor_shrine::virtual_5_at_44	type information: slot 5 of the table at offset 44; the member's name is ours
-0x1b5350	A	ordinary	editor_sign	t_editor_random_shrine::{deleting destructor}	type information: a slot of its table
-0x1b5360	B	ordinary	editor_sign	t_editor_random_shrine::virtual_5_at_72	type information: slot 5 of the table at offset 72; the member's name is ours
+0x1b50e0	A	ordinary	editor_shrine	t_editor_shrine_base::{deleting destructor}	type information: a slot of its table
+0x1b50f0	A	inline	editor_shrine	t_editor_shrine_base::{deleting destructor}	type information: a slot of its table
+0x1b5120	A	thunk	editor_shrine	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd760
+0x1b5130	A	thunk	editor_shrine	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd740
+0x1b5140	A	thunk	editor_shrine	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{24}'	a thunk: it jumps to the function at 0xd780
+0x1b5150	-	ordinary	editor_shrine	-	-
+0x1b5160	A	thunk	editor_shrine	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd820
+0x1b5170	A	thunk	editor_shrine	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd7c0
+0x1b5180	A	thunk	editor_shrine	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd910
+0x1b5190	A	thunk	editor_shrine	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd880
+0x1b51a0	A	thunk	editor_shrine	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xda20
+0x1b51b0	A	thunk	editor_shrine	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xd990
+0x1b51c0	C	thunk	editor_shrine	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{24}'	a thunk: it jumps to the function at 0xdaa0
+0x1b51d0	A	thunk	editor_shrine	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{24}'	a thunk: it jumps to the function at 0xdea0
+0x1b51e0	A	thunk	editor_shrine	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{24}'	a thunk: it jumps to the function at 0xde00
+0x1b51f0	A	thunk	editor_shrine	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{24}'	a thunk: it jumps to the function at 0xdfa0
+0x1b5200	A	thunk	editor_shrine	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{24}'	a thunk: it jumps to the function at 0xdf80
+0x1b5210	A	thunk	editor_shrine	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{24}'	a thunk: it jumps to the function at 0xe000
+0x1b5220	A	thunk	editor_shrine	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe020
+0x1b5230	A	thunk	editor_shrine	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe0b0
+0x1b5240	A	thunk	editor_shrine	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe060
+0x1b5250	A	thunk	editor_shrine	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe130
+0x1b5260	A	thunk	editor_shrine	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{24}'	a thunk: it jumps to the function at 0xe1c0
+0x1b5270	A	thunk	editor_shrine	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe1d0
+0x1b5280	A	thunk	editor_shrine	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe250
+0x1b5290	A	thunk	editor_shrine	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe290
+0x1b52a0	A	thunk	editor_shrine	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{24}'	a thunk: it jumps to the function at 0xe2d0
+0x1b52b0	A	ordinary	editor_shrine	t_editor_shrine::{deleting destructor}	type information: a slot of its table
+0x1b52c0	A	inline	editor_shrine	t_editor_shrine::{deleting destructor}	type information: a slot of its table
+0x1b52f0	-	ordinary	editor_shrine	-	-
+0x1b5340	B	ordinary	editor_shrine	t_editor_shrine::virtual_5_at_44	type information: slot 5 of the table at offset 44; the member's name is ours
+0x1b5350	A	ordinary	editor_shrine	t_editor_random_shrine::{deleting destructor}	type information: a slot of its table
+0x1b5360	B	ordinary	editor_shrine	t_editor_random_shrine::virtual_5_at_72	type information: slot 5 of the table at offset 72; the member's name is ours
 0x1b5370	A	init	editor_sign	editor_sign$init1	the table of initializers
 0x1b5390	-	init	editor_sign	-	-
 0x1b53a0	-	init	editor_sign	-	-

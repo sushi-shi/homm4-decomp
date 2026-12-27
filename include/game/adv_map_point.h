@@ -51,7 +51,7 @@ inline bool operator!=(t_level_map_point_2d const& left, t_level_map_point_2d co
 namespace std
 {
 template <>
-struct less<t_level_map_point_2d> : public binary_function<t_level_map_point_2d, t_level_map_point_2d, bool>
+struct less<t_level_map_point_2d>
 {
 	bool operator()(t_level_map_point_2d const& left, t_level_map_point_2d const& right) const
 	{

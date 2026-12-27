@@ -2272,7 +2272,7 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 	m_alignment = ::get_alignment(get_class());
 
 	bool has_skills = std::find_if(m_skills, m_skills + k_skill_type_count,
-                                std::bind2nd(std::not_equal_to<t_skill_mastery>(), k_mastery_none))
+                                [](t_skill_mastery mastery) { return mastery != k_mastery_none; })
 	                  != m_skills + k_skill_type_count;
 
 	if (!has_skills)

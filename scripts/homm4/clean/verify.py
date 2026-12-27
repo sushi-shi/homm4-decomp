@@ -17,6 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 from homm4.build import exact, link
+from homm4.clean import exact_lines
 from homm4.clean.source import OUT
 from homm4.compile import cc
 from homm4.core import coff
@@ -80,7 +81,9 @@ def compared(ours: Path, theirs: Path) -> str:
     return "the sections in another order" if Counter(sections) == Counter(other_sections) else "other code or data"
 
 
-def run() -> int:
+def run(measure: set[str] | None = None) -> int:
+    """`measure`: the tree has no empty lines, and these files would have some. Then the units whose objects differ say which files
+    need them (config/exact/clean-lines.tsv)."""
     if old := link.stale():
         print(f"[clean] {len(old)} of our objects are older than their sources, `homm4 build` first: {' '.join(old[:8])}")
         return 1
@@ -92,6 +95,14 @@ def run() -> int:
         found.setdefault(compared(cc.BASE / f"{unit}.obj", made[unit]) if unit in made else "no object", []).append(unit)
     for verdict, units in sorted(found.items()):
         print(f"[clean] {len(units)} of {len(sources())} objects: {verdict}" + ("" if verdict == "the same" else f": {' '.join(units[:12])}"))
+    if measure is not None:
+        differ = sorted(unit for verdict, units in found.items() if verdict != "the same" for unit in units)
+        exact_lines.measured(differ, measure)
+        rows = len(exact_lines.needed())
+        print(f"[clean] {exact_lines.NEEDED.relative_to(ROOT)}: {rows} of {len(measure)} files need their lines"
+              + (": `homm4 clean --verify` once more, with them" if rows else ", and the tree of `homm4 clean` is this one from now on"))
+        if rows:
+            return 1
     image, ours = BUILD / "src/game/heroes4.exe", exact.FOLDER / "heroes4.exe"
     if not ours.is_file() or ours.stat().st_mtime < max((cc.BASE / f"{unit}.obj").stat().st_mtime for unit in sources()):
         print("[clean] heroes4.exe is not compared: `homm4 link --exact` writes ours")

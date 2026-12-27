@@ -4,6 +4,8 @@
     homm4 clean --sentences [RULE]   list the sentences of comments that were left out
     homm4 clean --verify             compile and link build/clean as the exact build, and compare every object and the image with ours
     homm4 clean --usual              compile and link build/clean as the usual build, which has to link and tells LINK nothing
+    homm4 clean --without-lines --verify    the same check on a tree without the empty lines of the exact build; it notes which
+                                     files need them, and from then on only these get them
     homm4 clean --publish BRANCH     commit build/clean on the local branch; nothing is pushed
 
 docs/tooling/clean-source.md has the rules. The branch is never edited by hand: what is wrong there is put right here.
@@ -25,8 +27,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.publish:
         publish.check(args.publish)
-    if args.without_lines and args.publish:
-        raise SystemExit("[clean] a tree without the empty lines is for measuring: it is not published")
+    if args.without_lines and (args.publish or not args.verify):
+        raise SystemExit("[clean] --without-lines measures, with --verify: it writes a tree without the empty lines, compares its "
+                         "objects and notes the files that need lines")
     count = source.generate(not args.without_lines)
     if args.sentences is not None:
         for rule, place, sentence in count.sentences:
@@ -37,7 +40,7 @@ def main(argv: list[str] | None = None) -> int:
     print("[clean] comments: " + ", ".join(f"{number:,} {what}" for what, number in count.comments.most_common()))
     print("[clean] left out: " + ", ".join(f"{number:,} {rule}" for rule, number in count.rules.most_common()))
     if args.verify or args.usual:
-        return (verify.run() if args.verify else 0) or (verify.usual() if args.usual else 0)
+        return (verify.run(count.moved if args.without_lines else None) if args.verify else 0) or (verify.usual() if args.usual else 0)
     if args.publish:
         publish.publish(args.publish)
     return 0

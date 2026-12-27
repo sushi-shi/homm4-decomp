@@ -45,6 +45,7 @@ class Count:
     rules: Counter[str] = field(default_factory=Counter)            # rule -> sentences and paragraphs that went
     lines: Counter[str] = field(default_factory=Counter)            # before, after, claims
     sentences: list[tuple[str, str, str]] = field(default_factory=list)     # (rule, place, sentence)
+    moved: set[str] = field(default_factory=set)                    # the files that have a line behind 127 or read va.h
 
 
 def tracked(*folders: str) -> list[str]:
@@ -154,7 +155,7 @@ def sync(tree: dict[str, bytes]) -> None:
 
 
 def generate(lines: bool = True) -> Count:
-    """`lines`: with the empty lines of the exact build. Without them the tree is one to measure with, not one to publish."""
+    """`lines`: with the empty lines of the exact build, in the files that need them. Without them the tree is one to measure with."""
     count, wrong, tree, moved = Count(), [], {}, []
     for file in tracked(*FOLDERS, *IMPORTS):
         if file in LEFT_OUT:
@@ -170,7 +171,8 @@ def generate(lines: bool = True) -> Count:
     for path in sorted(PROJECT.rglob("*")):
         if path.is_file() and "__pycache__" not in path.parts:
             tree[{"gitignore": ".gitignore"}.get(path.name, str(path.relative_to(PROJECT)))] = build_files.filled(path.read_text()).encode()
-    tree |= build_files.files(moved if lines else [row for row in moved if not row[2].isdigit()])
+    count.moved, wanted = {row[0] for row in moved}, exact_lines.needed() if lines else set()
+    tree |= build_files.files([row for row in moved if wanted is None or row[0] in wanted])
     for name, text in guide.pages().items():
         wrong += check(name, text)
         tree[name] = text.encode()

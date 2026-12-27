@@ -10,6 +10,7 @@ homm4 clean                                  # write build/clean and say what wa
 homm4 clean --sentences evidence             # list the sentences that one rule left out; without a name those of all rules
 homm4 clean --verify                         # its exact build: compare every object and the image with ours, then with the original
 homm4 clean --usual                          # its usual build, which has to link
+homm4 clean --without-lines --verify         # the same check without the empty lines of the exact build: which files need them
 homm4 clean --publish source-complete-3.0    # commit it on the local branch; nothing is pushed
 ```
 
@@ -85,6 +86,13 @@ Before the link, clean files give almost the same code as ours, but in some obje
 
 `cmake/exact-lines.tsv` says where the exact build puts empty lines into its own copies of the files, and `#include "va.h"` into that of
 `precompiled.h`. The usual build does without.
+
+Which files need this is measured, not assumed. `homm4 clean --without-lines --verify` builds the tree without any of it and writes
+`config/exact/clean-lines.tsv`: the files with such a line that a unit reads whose object came out as another one. From then on only
+these files have rows, and a table without rows means that the exact build compiles the files as they are. As long as the table is
+missing, every file with a line behind 127 gets its rows, 413 of them. On 27 December 2026 a sample said that none may be needed:
+35 units compiled without the empty lines and without `va.h`, among them `compressed_filter` and the units of the two functions that
+`va.h` moved, gave the same objects as ours. The table is written when all units have been asked.
 
 `homm4 clean --verify` needs up-to-date objects (`homm4 build`) and compares the image with that of `homm4 link --exact` if that
 was run after them; then it lets the branch's build run to its end, the comparison with the original. It leaves out

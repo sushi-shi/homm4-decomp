@@ -245,7 +245,8 @@ def lines(moved: list[tuple[str, int, str]]) -> bytes:
     return table(["file", "line", "insert"], moved,
                  "What the exact build puts in front of a line of its copy of a file: empty lines, or the include of va.h. The compiler gives the\n"
                  "same code without them, but in another order. It needs one byte for the number of a line up to 127 and three from 128 on, and\n"
-                 "one file more moves two functions. The source that this one was made from has more comments, and va.h in its precompiled header.")
+                 "one file more moves two functions. The source that this one was made from has more comments, and va.h in its precompiled header."
+                 + ("" if moved else "\nNo file needs it at present: the objects are the same without."))
 
 
 def imported() -> dict[str, str]:

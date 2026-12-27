@@ -40,7 +40,7 @@ exact build adds what the sources do not say:
 | | Usual build | Exact build |
 | --- | --- | --- |
 | Folders and clock | yours | those of the original build: `C:\Work\game`, December 2002 |
-| Lines | the files as they are | copies with some empty lines, by [a table](../cmake/exact-lines.tsv) |
+| Lines | the files as they are | copies with empty lines, where [a table](../cmake/exact-lines.tsv) asks for them |
 | SmartHeap, one function of Miles | two small files in [src/libraries](../src/libraries) | cut out of your executable |
 | GameSpy's library | left out | a few C files with its data, and its lost functions without code |
 | Linker | the linker of Visual C++, which reads the objects of the compiler | a copy of it, which reads copies of some objects: [four tables](#what-the-linker-is-told) are written into them |

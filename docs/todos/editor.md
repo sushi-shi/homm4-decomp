@@ -5,9 +5,51 @@ The numbers are functions and bytes of the editor's alone: ordinary functions, t
 functions of the object that have no name in [the table](../../config/symbols/editor/functions.tsv) yet (rows with `-`, the largest
 first when sorted by size). A worker takes one group, or one large object of it.
 
-Order: the small objects without templates, then the bases and controls that the dialogs need, the dialogs and the editor's map
-objects, the map window with its tools and palettes, the program with its document (the undo actions are classes of `campaign_doc`),
-the script editor last: its two large files are mostly templates (139 and 165 class names in their unnamed namespaces).
+The groups go from the small objects to the large ones; [how to go on](#how-to-go-on) says what to take first. The undo actions are
+classes of `campaign_doc`, and the two large files of the script editor are mostly templates (139 and 165 class names in their unnamed
+namespaces).
+
+## Where it stands
+
+On 27 December 2026 4,274 of 14,161 functions were exact, 35.1% of the code: 2,811 in the units shared with the game, 1,463 in the
+editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`, one short function for each.
+
+| the editor's own | objects | begun | functions | exact |
+|:--|--:|--:|--:|--:|
+| small own objects without templates | 77 | 9 | 1,389 | 115 |
+| common bases and controls | 2 | 1 | 39 | 23 |
+| dialogs | 15 | 1 | 1,463 | 33 |
+| the editor's map objects | 24 | 3 | 2,569 | 39 |
+| map window, its tools and palettes | 13 | 0 | 1,101 | 0 |
+| program, document and frames | 4 | 1 | 1,745 | 1,253 |
+| script editor | 6 | 0 | 2,124 | 0 |
+| without a name | 57 | 0 | 700 | 0 |
+| **all** | **198** | **15** | **11,130** | **1,463** |
+
+[13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
+object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.
+
+## How to go on
+
+1. **Set up.** `homm4 init --editor-exe FILE` with the `campaign_editor.exe` of Complete 3.0, then `homm4 --image editor build`
+   once. After that `homm4 --image editor build --fast UNIT` is enough. [Steps for an own unit](../tooling/images.md).
+2. **Read a function.** `homm4 --image editor sema disasm 0xADDR` shows the editor's code with its names, `sema diff` ours beside
+   it, `sema xref` the callers. The bases, tables and sizes of a class are in `config/retail/editor/classes.tsv`, the controls and
+   members of a dialog in `dialogs.tsv` there.
+3. **Read [the leads](leads.md#the-campaign-editor)** before a new object: they say what was tried and what a class is known to hold.
+
+The order that came out of the first 15 objects:
+
+1. **The events of the script editor**, headers first: `t_editor_script_event` and `t_editor_ownable_event<...>`. The scriptable
+   map objects hold a vector of them, so shipyard, windmill, lighthouse, hero, army and town wait for these headers.
+2. **The bases of the map objects**: ownable, ownable stationary, scriptable. Then the small map objects, which share one pattern.
+3. **The factory function of a class with a string** (89.9% in three objects). It comes back in every such class, so one answer
+   settles many functions.
+4. **The loops of `dialog_template_data`**: one cause for three functions. Every dialog is built by this object.
+5. **The dialogs**, `edit_gateway` first (read already, see the leads). Each needs its map object in front of it.
+6. **The map window and the program with its document**, then the two large files of the script editor, which are mostly templates.
+7. **The link** can begin at any time: [its plan](editor-image.md) takes from the player's own file what has no source yet. The
+   toolkit, a bought library of 1,983 functions, [is a job of its own](objective-toolkit.md).
 
 ## small own objects without templates
 

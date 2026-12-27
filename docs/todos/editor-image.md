@@ -67,7 +67,5 @@ Not begun. The plan, in the order in which each step can be checked:
   information, as the game's do.
 - Whether the editor's own units read `stdafx.h` precompiled is chosen, not proven. The order of the uninitialized variables of
   a larger own unit decides it ([What .bss says](../matching/README.md#what-bss-says)).
-- `homm4 --image editor status update` has not run: `config/match_baseline.editor.tsv` does not exist yet. It needs a build of
-  all units of the editor, `homm4 --image editor build`.
 - The census of the editor's funclets is in the build (`build/editor/gen/funclets.tsv`: 15,958 funclets, 4,999 stubs); no table
   of it is tracked, as for the game.

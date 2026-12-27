@@ -488,8 +488,18 @@ void t_kingdom_overview_window::show_army_list_screen(int position)
 		m_scrollbar->set_limits(0, limit);
 		m_scrollbar->set_visible(true);
 	}
+#if HOMM4_FIX_BUGS
+	else
+	{
+		// The scrollbar belongs to this list now, also while it is not shown.
+		m_scrollbar->set_handler(bound_handler(*this, &t_kingdom_overview_window::army_list_scrollbar_move));
+		m_scrollbar->set_limits(0, 0);
+		m_scrollbar->set_visible(false);
+	}
+#else
 	else
 		m_scrollbar->set_visible(false);
+#endif
 }
 
 void t_kingdom_overview_window::hide_army_list_screen()
@@ -889,8 +899,18 @@ void t_kingdom_overview_window::show_hero_list_screen(int position)
 		m_scrollbar->set_limits(0, limit);
 		m_scrollbar->set_visible(true);
 	}
+#if HOMM4_FIX_BUGS
+	else
+	{
+		// The scrollbar belongs to this list now, also while it is not shown.
+		m_scrollbar->set_handler(bound_handler(*this, &t_kingdom_overview_window::hero_list_scrollbar_move));
+		m_scrollbar->set_limits(0, 0);
+		m_scrollbar->set_visible(false);
+	}
+#else
 	else
 		m_scrollbar->set_visible(false);
+#endif
 }
 
 void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creature_array* army)
@@ -1138,8 +1158,18 @@ void t_kingdom_overview_window::show_town_list_screen(int position)
 		m_scrollbar->set_limits(0, limit);
 		m_scrollbar->set_visible(true);
 	}
+#if HOMM4_FIX_BUGS
+	else
+	{
+		// The scrollbar belongs to this list now, also while it is not shown.
+		m_scrollbar->set_handler(bound_handler(*this, &t_kingdom_overview_window::town_list_scrollbar_move));
+		m_scrollbar->set_limits(0, 0);
+		m_scrollbar->set_visible(false);
+	}
+#else
 	else
 		m_scrollbar->set_visible(false);
+#endif
 }
 
 void t_kingdom_overview_window::town_list_scrollbar_move(t_scrollbar* scrollbar, int position)

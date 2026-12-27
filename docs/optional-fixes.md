@@ -91,6 +91,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Events after loading | Load a game and close the window of an army that stands on a place with an event ([t_army](../src/game/army.cpp)). | The army sets the event off once more. | The army remembers that it stands there. |
 | Enemy's last look | Watch an enemy army end its move looking southeast ([t_enemy_army_mover::on_end](../src/game/army_mover.cpp)). | It is turned to the southwest. | It looks to the nearer of the two sides. |
 | Ramps | Remove a ramp and put another one at the same edge ([unstamp_object](../src/game/adventure_map.cpp)). | The open ends on the far sides are counted up once more when the ramp goes, so the edge stays open for ever, and armies pass where the new ramp is closed. | They are counted down. |
+| Fountains and springs | Visit a [Fountain of Strength](../src/game/adv_fountain.cpp) or a place like it with two heroes, the second of whom has its gift already. | Only the last hero decides the text: it says that nobody got anything. | It says so only if nobody did. |
 
 ## Interface
 
@@ -131,6 +132,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Page keys in the list of towns | Press Page Up or Page Down in the [list of towns](../src/game/town_list_window.cpp). | Only the frame moves, and the town under it is not chosen. | The town is chosen. |
 | Text after a scrolled one | Give a [text window](../src/game/text_window.cpp) a long text, scroll down, and then a text that fits. | The new text stands too high by as many pixels as the old one was scrolled by rows. | It begins at its beginning. |
 | Texts that drift one way | Watch a text over the battlefield that is to move only up or only across ([t_timed_window](../src/game/timed_window.cpp)). | It stays where it is. | It moves. |
+| Lists of the kingdom overview | Scroll one list of the [kingdom overview](../src/game/kingdom_overview_window.cpp) down and change to a list that needs no scrollbar. | The scrollbar still belongs to the list before, which is shown again over the new one. | The scrollbar belongs to the list that is shown. |
 
 ## Network
 
@@ -170,15 +172,15 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 
 ## What stays
 
-The source marks 515 places with `Retail bug:`. The tables above fix 134 of them. The others stay as the original has them, also
+The source marks 515 places with `Retail bug:`. The tables above fix 137 of them. The others stay as the original has them, also
 with the option on. The numbers are rounded.
 
 | Kind | Places | Why it stays |
 | --- | --- | --- |
-| How the computer values things | 110 | Skills, artifacts, spells and places that it rates too low or not at all ([ai_value.cpp](../src/game/ai_value.cpp), [adventure_ai.cpp](../src/game/adventure_ai.cpp), the weights of the combat spells). Each correction makes it play differently, and the game was balanced with these values. Three of them a player can notice. What the computer buys at once in a town costs it nothing: it pays before the price is known. The share of its income that the difficulty adds or takes goes to the computer players of team 0 or 1, by where the humans are, and not to all who have no human in their team. And none of its heroes learns at a War Institute or a library, because the value of every skill there comes out as no number. |
+| How the computer values things and what it buys | 114 | Skills, artifacts, spells and places that it rates too low or not at all ([ai_value.cpp](../src/game/ai_value.cpp), [adventure_ai.cpp](../src/game/adventure_ai.cpp), the weights of the combat spells). Each correction makes it play differently, and the game was balanced with these values. Three of them a player can notice. What the computer buys at once in a town costs it nothing: it pays before the price is known. The share of its income that the difficulty adds or takes goes to the computer players of team 0 or 1, by where the humans are, and not to all who have no human in their team. And none of its heroes learns at a War Institute or a library, because the value of every skill there comes out as no number. In four places it buys or builds only if it has more than the price of every material, also of those that cost nothing, so with no gems at all it buys nothing. |
 | A text and a number that disagree | 25 | The artifacts of [default_artifacts.cpp](../src/game/default_artifacts.cpp), the texts of skills and of some places. Either could be the mistake, and a new text needs the files of the game. |
 | Saved games and messages | 15 | Things that are not saved (a sleeping army, the cheater's mark, who visited a dwelling) or are saved too narrow (script numbers, adjustments). A fix changes the file or the message. |
 | Quick combat | 12 | What it leaves out against a fight that is played. [Quick combat](quick-combat.md) lists it. |
 | Nothing to see, or open to argument | 93 | Functions that nobody calls, cut artifacts and spells, values that are computed and not used, and rules that could be meant either way, such as Sorrow over the Crusader's Mirth. |
 | Network play | 32 | Most need both computers to do the same, and a game between two of them to try it. |
-| Not written yet | 94 | Plain mistakes whose fix needs more than a few lines or a look at the running game. Some of them: the days left to a team with all towns, the Great Library in the player's other towns, a fight at the end of a day that skips the next player's start, a creature bank that fills up for one guard, a ship that digs (it needs a text), the cloud potion at the edge of the battlefield, the models of ten artifacts that a random draw can ask for, the keys of the number pad. |
+| Not written yet | 87 | Plain mistakes whose fix needs more than a few lines or a look at the running game. Some of them: the days left to a team with all towns, the Great Library in the player's other towns, a fight at the end of a day that skips the next player's start, a creature bank that fills up for one guard, a ship that digs (it needs a text), the cloud potion at the edge of the battlefield, the models of ten artifacts that a random draw can ask for, the keys of the number pad. |

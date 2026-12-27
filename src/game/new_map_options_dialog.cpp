@@ -325,6 +325,16 @@ void t_new_map_options_dialog::change_color(t_button* button, int player, int ch
 	set_alignment(i, setup.alignment);
 	set_color(player, static_cast<t_player_color>(color));
 	set_alignment(player, alignment);
+#if HOMM4_FIX_BUGS
+	// The arrows of the alignment go with the color, as set_controls() set them.
+	bool has_choice = m_header->alignments[m_setups[i].color].count() != 1;
+
+	m_controls[i].alignment_down_button->enable(has_choice);
+	m_controls[i].alignment_up_button->enable(has_choice);
+	has_choice = m_header->alignments[color].count() != 1;
+	m_controls[player].alignment_down_button->enable(has_choice);
+	m_controls[player].alignment_up_button->enable(has_choice);
+#endif
 }
 
 // Retail bug: these loops look at the gray of no player too, and so behind the arrays.

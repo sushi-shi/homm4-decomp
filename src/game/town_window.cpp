@@ -2601,9 +2601,22 @@ void t_town_window::caravan_view()
 
 // Retail bug: the arrows to the left and right do not know which row the mouse has chosen. After a
 // click on a creature of the visiting army they go on in the garrison.
+#if HOMM4_FIX_BUGS
+static bool has_creatures(t_creature_array_window* window)
+{
+	return window != 0 && window->get_army() != 0 && !window->get_army()->empty();
+}
+#endif
+
 bool t_town_window::key_down(t_key_event event)
 {
 	assert(m_town != 0);
+#if HOMM4_FIX_BUGS
+	// While a creature hangs on the mouse the window takes no key, as its buttons take no click.
+	// The place that the creature came from stays free for it.
+	if (get_drag_object() != 0)
+		return true;
+#endif
 	if (event.check_key_event(g_chat_key))
 	{
 		t_counted_ptr<t_chat_processor> processor = m_frame->get_chat_processor();
@@ -2683,6 +2696,24 @@ bool t_town_window::key_down(t_key_event event)
 	{
 		if (g_game_keys[k_game_key_right])
 		{
+#if HOMM4_FIX_BUGS
+			// The row that holds the selection is the one that the keys go on in, whoever chose
+			// it, and a row without creatures is passed over.
+			m_army_is_selected = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
+			if (m_army_is_selected)
+			{
+				if (m_army_window->select_next() && has_creatures(m_garrison_window.get()))
+				{
+					m_army_is_selected = false;
+					m_garrison_window->select_first_valid(0, false);
+				}
+			}
+			else if (m_garrison_window->select_next() && has_creatures(m_army_window.get()))
+			{
+				m_army_is_selected = true;
+				m_army_window->select_first_valid(0, false);
+			}
+#else
 			if (m_army_window != 0 && m_army_is_selected)
 			{
 				if (m_army_window->select_next())
@@ -2696,6 +2727,7 @@ bool t_town_window::key_down(t_key_event event)
 				m_army_is_selected = true;
 				m_army_window->select_first_valid(0, false);
 			}
+#endif
 		}
 		return true;
 	}
@@ -2703,6 +2735,22 @@ bool t_town_window::key_down(t_key_event event)
 	{
 		if (g_game_keys[k_game_key_left])
 		{
+#if HOMM4_FIX_BUGS
+			m_army_is_selected = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
+			if (m_army_is_selected)
+			{
+				if (m_army_window->select_prev() && has_creatures(m_garrison_window.get()))
+				{
+					m_army_is_selected = false;
+					m_garrison_window->select_first_valid(t_creature_array::k_size - 1, true);
+				}
+			}
+			else if (m_garrison_window->select_prev() && has_creatures(m_army_window.get()))
+			{
+				m_army_is_selected = true;
+				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
+			}
+#else
 			if (m_army_window != 0 && m_army_is_selected)
 			{
 				if (m_army_window->select_prev())
@@ -2716,6 +2764,7 @@ bool t_town_window::key_down(t_key_event event)
 				m_army_is_selected = true;
 				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
 			}
+#endif
 		}
 		return true;
 	}

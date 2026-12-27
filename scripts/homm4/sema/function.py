@@ -126,6 +126,12 @@ class Index:
     def title(self, rva: int) -> str:
         return self.names.get(rva) or f"fn_{rva + self.image.base:x}"
 
+    def imported(self, title: str) -> str:
+        """The title of a function, or for `fn_<va>` the name that config/symbols/ has for the address, with its tier. In the
+        editor most names stand there alone: nothing of ours claims them yet."""
+        name = tables.names().get(int(title[3:], 16) - self.image.base) if re.fullmatch(r"fn_[0-9a-f]+", title) else None
+        return f"{name.name} [{name.tier}]" if name and name.name != "-" else title
+
     def owner(self, rva: int) -> int | None:
         """The function that holds an address of .text."""
         at = bisect.bisect_right(self.starts, rva) - 1

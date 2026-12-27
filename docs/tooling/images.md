@@ -12,8 +12,10 @@ homm4 --image editor census --write
 
 `--image KEY` stands in front of the command. It sets `HOMM4_IMAGE`, which every step of the build inherits (`homm4.core.image`).
 Without it every command works on the game as before, and writes what it wrote before. The commands that know another image are
-`configure`, `build`, `status`, `cc`, `claims`, `model`, `delink`, `normalize`, `report`, `census`, `link-view` and `placements`;
-the others read tables that only the game has, and refuse.
+`configure`, `build`, `status`, `sema`, `cc`, `claims`, `model`, `delink`, `normalize`, `report`, `census`, `link-view`,
+`placements` and `library-objects`; the others read tables that only the game has, and refuse. Of `sema` the views `diff`,
+`disasm`, `read`, `find`, `xref` and `rva` work; a function that nothing of ours claims yet appears there with its name from
+`config/symbols/<image>/` and the tier of that name. The other views need a debug build, which only the game has.
 
 | Image | Program | Flags of its own objects |
 | --- | --- | --- |

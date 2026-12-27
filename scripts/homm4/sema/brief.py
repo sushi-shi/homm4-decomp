@@ -51,6 +51,7 @@ def condensed(function: Function, sites: frozenset[int]) -> str:
             end()
             line.append(f"{offset:x}:")
         text = NAME.sub(lambda match: names[match[0]], text)
+        text = re.sub(r"\bfn_[0-9a-f]+\b", lambda match: function.index.imported(match[0]), text)
         after = rows[number + 1][0] if number + 1 < len(rows) else function.size
         for site in range(function.rva + offset, function.rva + after - 3):
             if site in sites and (words := literal(image, image.dword(site) - image.base)):
@@ -115,8 +116,11 @@ def find(args: argparse.Namespace) -> int:
     index = Index()
     rows = [(f"{rva + index.image.base:#x} {index.functions[rva].size:#6x} {tables.unit_of(rva)}", name)
             for rva, name in sorted(index.names.items()) if rva in index.functions]
-    rows += [(f"  inline {int(row['size'], 0):#6x} {row['unit']}", row["name"])
-             for row in tsv.read(tables.SYMBOLS / "shapes.tsv") if row["kind"] == "inline"]
+    rows += [(f"{rva + index.image.base:#x} {index.functions[rva].size:#6x} {name.unit}", f"{name.name} [{name.tier}]")
+             for rva, name in sorted(tables.names().items()) if rva in index.functions and rva not in index.names and name.name != "-"]
+    if (shapes := tables.SYMBOLS / "shapes.tsv").is_file():             # the game alone has a debug build
+        rows += [(f"  inline {int(row['size'], 0):#6x} {row['unit']}", row["name"])
+                 for row in tsv.read(shapes) if row["kind"] == "inline"]
     # Undecorating 40,000 names takes a second, so the pattern has to match the decorated name, or `class::name` as a pair.
     rows = [(place, name) for place, name in rows if any(
         pattern.search(name) or pattern.search("::".join(reversed(name.lstrip("?").split("@")[:2]))) for pattern in wanted)]

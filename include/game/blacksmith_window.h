@@ -93,7 +93,7 @@ protected:
 class t_blacksmith_button : public t_button
 {
 public:
-	t_blacksmith_button(t_button* item_button, t_cached_ptr<t_button_bitmaps>& bitmaps, t_screen_point point,
+	t_blacksmith_button(t_button* item_button, t_cached_ptr<t_button_bitmaps> const& bitmaps, t_screen_point point,
 	                    t_window* parent, std::string const& text);
 
 	virtual void left_button_down(t_mouse_event const& event);

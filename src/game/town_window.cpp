@@ -1407,7 +1407,8 @@ bool t_town_window::add_animation(t_town_building building)
 	m_animations[building] = window;
 	if (window != m_building_images[building])
 		button->set_released_image(window);
-	window = create_animation_window(&get_highlight_animation(type, building), button, m_highlights[building], -position);
+	t_adjusted_animation_cache highlight_cache = get_highlight_animation(type, building);
+	window = create_animation_window(&highlight_cache, button, m_highlights[building], -position);
 	m_highlight_animations[building] = window;
 	if (window != m_highlights[building])
 		button->set_highlighted_image(window);

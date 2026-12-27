@@ -416,7 +416,8 @@ void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_eve
 
 	t_abstract_script_action const& script = trigger->get_script();
 
-	script.execute(t_script_context_town(map.get(), 0, this, army, army->get_owner(), &army->get_position(), 0));
+	t_adv_map_point map_position = army->get_position();
+	script.execute(t_script_context_town(map.get(), 0, this, army, army->get_owner(), &map_position, 0));
 	if (map->is_game_over())
 		return;
 	frame->update();
@@ -462,7 +463,8 @@ bool t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map& ma
 
 				t_abstract_script_action const& script = event->get_script();
 
-				script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
+				t_adv_map_point map_position = get_position();
+				script.execute(t_script_context_town(&map, this, this, 0, 0, &map_position, 0));
 				if (map.is_game_over())
 					return false;
 				get_adventure_frame()->update();
@@ -497,7 +499,8 @@ bool t_ownable_garrisonable_adv_object::process_continuous_events(t_adventure_ma
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
+			t_adv_map_point map_position = get_position();
+			script.execute(t_script_context_town(&map, this, this, 0, 0, &map_position, 0));
 			if (map.is_game_over())
 				return false;
 			get_adventure_frame()->update();
@@ -530,7 +533,8 @@ bool t_ownable_garrisonable_adv_object::process_triggerable_events(t_adventure_m
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
+			t_adv_map_point map_position = get_position();
+			script.execute(t_script_context_town(&map, this, this, 0, 0, &map_position, 0));
 			if (map.is_game_over())
 				return false;
 			get_adventure_frame()->update();

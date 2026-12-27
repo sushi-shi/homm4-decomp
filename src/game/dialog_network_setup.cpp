@@ -1270,7 +1270,8 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr
 		}
 		return true;
 	}
-	for (int i = 0; i < m_player_count; i++)
+	int i;
+	for (i = 0; i < m_player_count; i++)
 	{
 		t_player_panel& panel = m_panels[i + 1];
 

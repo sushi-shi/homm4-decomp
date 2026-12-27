@@ -615,7 +615,7 @@ void t_blacksmith_window::on_materials_changed()
 	check_buy_button_disable();
 }
 
-t_blacksmith_button::t_blacksmith_button(t_button* item_button, t_cached_ptr<t_button_bitmaps>& bitmaps,
+t_blacksmith_button::t_blacksmith_button(t_button* item_button, t_cached_ptr<t_button_bitmaps> const& bitmaps,
                                          t_screen_point point, t_window* parent, std::string const& text)
 	: t_button(bitmaps, point, parent, text), m_item_button(item_button)
 {

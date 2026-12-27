@@ -71,7 +71,8 @@ void t_combat_creature_ai_data::clear()
 	melee_value_per_hit = -1.0;
 	spellcasting_value_per_hit = -1.0;
 	tactics_value_per_hit = -1.0;
-	for (int i = 0; i < 2; i++)
+	int i;
+	for (i = 0; i < 2; i++)
 		path_finders[i].reset();
 	for (i = 0; i < 2; i++)
 	{

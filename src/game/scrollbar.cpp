@@ -69,7 +69,7 @@ t_scrollbar::t_scrollbar(t_screen_point point, int length, t_window* parent, int
 
 // Never called.
 t_scrollbar::t_scrollbar(t_screen_point point, int length, t_window* parent, int min_value, int max_value, bool is_vertical,
-                         t_cached_ptr<t_scrollbar_bitmaps>& bitmaps)
+                         t_cached_ptr<t_scrollbar_bitmaps> const& bitmaps)
 	: t_window(k_opaque, parent), t_idle_processor(1, k_first_delay), m_pressed_button(k_no_button)
 {
 	init(point, length, min_value, max_value, is_vertical, bitmaps);
@@ -276,7 +276,7 @@ static void set_button_images(t_button* button, t_bitmap_layer const* released, 
 }
 
 void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_value, bool is_vertical,
-                       t_cached_ptr<t_scrollbar_bitmaps>& bitmaps)
+                       t_cached_ptr<t_scrollbar_bitmaps> const& bitmaps)
 {
 	t_screen_rect         rect;
 	t_bitmap_layer const* thumb = bitmaps->get_thumb();

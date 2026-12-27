@@ -32,8 +32,8 @@ class t_dialog_magic_gem : public t_window, public t_adventure_frame_listener
 public:
 	t_dialog_magic_gem(t_adventure_frame* frame);
 
-	// Without a result type in the original too, so that it returns int.
-	init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type, t_stationary_adventure_object& object);
+	// Without a result type in the original too, where it was int: it sets no result, and nothing reads one.
+	void init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type, t_stationary_adventure_object& object);
 
 	virtual void close_dialog();
 

@@ -142,7 +142,8 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 		t_cached_ptr<t_table>    table = cache.get();
 
 		s_properties_read = true;
-		for (t_artifact_type type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
+		t_artifact_type type;
+		for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 		{
 			t_artifact_properties& properties = s_properties[type];
 

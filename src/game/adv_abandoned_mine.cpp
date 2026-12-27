@@ -640,7 +640,8 @@ void t_adv_abandoned_mine::execute_script(t_garrison_scriptable_event event, t_a
 
 	t_abstract_script_action const& script = trigger->get_script();
 
-	script.execute(t_script_context_town(get_map(), 0, this, army, army->get_owner(), &army->get_position(), 0));
+	t_adv_map_point map_position = army->get_position();
+	script.execute(t_script_context_town(get_map(), 0, this, army, army->get_owner(), &map_position, 0));
 	if (get_map()->is_game_over())
 		return;
 	frame->update();
@@ -679,7 +680,8 @@ bool t_adv_abandoned_mine::process_timed_events(t_adventure_map& map, bool new_d
 
 				t_abstract_script_action const& script = event->get_script();
 
-				script.execute(t_script_context_town(&map, 0, this, 0, 0, &get_position(), 0));
+				t_adv_map_point map_position = get_position();
+				script.execute(t_script_context_town(&map, 0, this, 0, 0, &map_position, 0));
 				if (map.is_game_over())
 					return false;
 				get_adventure_frame()->update();
@@ -714,7 +716,8 @@ bool t_adv_abandoned_mine::process_continuous_events(t_adventure_map& map)
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_town(&map, 0, this, 0, 0, &get_position(), 0));
+			t_adv_map_point map_position = get_position();
+			script.execute(t_script_context_town(&map, 0, this, 0, 0, &map_position, 0));
 			if (map.is_game_over())
 				return false;
 			get_adventure_frame()->update();
@@ -747,7 +750,8 @@ bool t_adv_abandoned_mine::process_triggerable_events(t_adventure_map& map, std:
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_town(&map, 0, this, 0, 0, &get_position(), 0));
+			t_adv_map_point map_position = get_position();
+			script.execute(t_script_context_town(&map, 0, this, 0, 0, &map_position, 0));
 			if (map.is_game_over())
 				return false;
 			get_adventure_frame()->update();

@@ -2995,7 +2995,8 @@ void t_town::execute_script(t_town_scriptable_event event, t_army* army)
 
 	t_abstract_script_action const& script = trigger->get_script();
 
-	script.execute(t_script_context_town(get_map(), this, this, army, army->get_owner(), &army->get_position(), this));
+	t_adv_map_point map_position = army->get_position();
+	script.execute(t_script_context_town(get_map(), this, this, army, army->get_owner(), &map_position, this));
 	if (get_map()->is_game_over())
 		return;
 	frame->update();
@@ -3039,7 +3040,8 @@ bool t_town::process_timed_events(t_adventure_map& map, bool new_day)
 
 				t_abstract_script_action const& script = event->get_script();
 
-				script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
+				t_adv_map_point map_position = get_position();
+				script.execute(t_script_context_town(&map, this, this, 0, 0, &map_position, this));
 				if (map.is_game_over())
 					return false;
 				if (frame)
@@ -3059,7 +3061,8 @@ bool t_town::process_timed_events(t_adventure_map& map, bool new_day)
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
-		if (hero != 0 && hero->process_timed_events(map, this, get_owner(), &get_position(), new_day))
+		t_adv_map_point map_position = get_position();
+		if (hero != 0 && hero->process_timed_events(map, this, get_owner(), &map_position, new_day))
 			result = true;
 	}
 	return result;
@@ -3083,7 +3086,8 @@ bool t_town::process_continuous_events(t_adventure_map& map)
 
 				t_abstract_script_action const& script = event->get_script();
 
-				script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
+				t_adv_map_point map_position = get_position();
+				script.execute(t_script_context_town(&map, this, this, 0, 0, &map_position, this));
 				if (map.is_game_over())
 					return false;
 				get_adventure_frame()->update();
@@ -3100,7 +3104,8 @@ bool t_town::process_continuous_events(t_adventure_map& map)
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
-		if (hero != 0 && hero->process_continuous_events(map, &get_garrison(), get_owner(), &get_position()))
+		t_adv_map_point map_position = get_position();
+		if (hero != 0 && hero->process_continuous_events(map, &get_garrison(), get_owner(), &map_position))
 			result = true;
 	}
 	return result;
@@ -3124,7 +3129,8 @@ bool t_town::process_triggerable_events(t_adventure_map& map, std::string const&
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
+			t_adv_map_point map_position = get_position();
+			script.execute(t_script_context_town(&map, this, this, 0, 0, &map_position, this));
 			if (map.is_game_over())
 				return false;
 			get_adventure_frame()->update();
@@ -3140,7 +3146,8 @@ bool t_town::process_triggerable_events(t_adventure_map& map, std::string const&
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
-		if (hero != 0 && hero->process_triggerable_events(map, name, this, get_owner(), &get_position()))
+		t_adv_map_point map_position = get_position();
+		if (hero != 0 && hero->process_triggerable_events(map, name, this, get_owner(), &map_position))
 			result = true;
 	}
 	return result;

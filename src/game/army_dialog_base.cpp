@@ -596,12 +596,14 @@ void t_army_dialog_base::create_skill_icons()
 	x[0] = rect.left;
 	y[0] = rect.top;
 	rect -= rect.top_left();
-	for (int column = 1; column < k_skill_columns; column++)
+	int column;
+	for (column = 1; column < k_skill_columns; column++)
 	{
 		name = format_string("skill_%i", column + 1);
 		x[column] = m_bitmaps->find(name)->get_rect().left;
 	}
-	for (int row = 1; row < k_skill_rows; row++)
+	int row;
+	for (row = 1; row < k_skill_rows; row++)
 	{
 		name = format_string("skill_row_%i", row + 1);
 		y[row] = m_bitmaps->find(name)->get_rect().top;

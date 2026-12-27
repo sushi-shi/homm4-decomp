@@ -70,7 +70,7 @@ t_dialog_magic_gem::t_dialog_magic_gem(t_adventure_frame* frame)
 {
 }
 
-t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type,
+void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type,
                                 t_stationary_adventure_object& object)
 {
 	t_screen_point        origin(0, 0);

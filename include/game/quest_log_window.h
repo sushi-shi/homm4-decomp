@@ -26,7 +26,7 @@ public:
 protected:
 	struct t_quest_entry
 	{
-		char const*     text;
+		std::string     text; // its own copy: the name that it comes from is a temporary
 		t_adv_map_point position;
 	};
 

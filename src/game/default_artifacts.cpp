@@ -1236,13 +1236,13 @@ t_artifact get_default_artifact(t_artifact_type type)
 	return result;
 }
 
-// spell_name comes from a copy of the name that dies in the same line, here and in get_parchment().
-// It stays good because the copy shares its letters with the string in the table of the spells.
+// spell_name was a pointer into a copy of the name that dies in the same line, here and in get_parchment(). That
+// was good only because the copy shared its letters with the string in the table of the spells, so it is a string now.
 t_artifact get_scroll_artifact(t_spell spell)
 {
 	t_artifact                        result;
 	t_artifact_trait<t_artifact_type> trait = get_scroll(spell);
-	char const*                       spell_name = get_spell_name(spell).c_str();
+	std::string                       spell_name = get_spell_name(spell);
 	int                               level = get_spell_level(spell);
 	t_keyword_replacer                replacer;
 
@@ -1261,7 +1261,7 @@ t_artifact get_parchment(t_spell spell)
 {
 	t_artifact                        result;
 	t_artifact_trait<t_artifact_type> trait;
-	char const*                       spell_name = get_spell_name(spell).c_str();
+	std::string                       spell_name = get_spell_name(spell);
 	int                               level = get_spell_level(spell);
 	t_keyword_replacer                replacer;
 

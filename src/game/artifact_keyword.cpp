@@ -317,8 +317,8 @@ t_enum_map<t_artifact_level> const& get_level_map()
 	return level_map;
 }
 
-// The three functions that return a pointer take it from a copy of the name that dies here.
-// It stays good because the copy shares its letters with the string in the map.
+// The three functions that return a pointer take it from the name in the map, which stays. In the original the map
+// gave out a copy that died here, and the pointer was good only because the copy shared its letters with that name.
 char const* get_keyword(t_artifact_slot slot)
 {
 	return get_slot_map()[slot].c_str();

@@ -58,8 +58,9 @@ ARRAYS = re.compile(rb"\xf6(?:[\xc0-\xc7]|\x44\x24.)\x02", re.S)
 #: How LINK chooses among COMDAT sections of one name: any of them, the mark of an inline function and of a template's copy.
 ANY = 2
 #: The voices of a piece that was found by its body or in the table, and the rounds after which the voices have to agree.
-SEED, ROUNDS = 1000, 60
-#: The round from which a place that still changes is taken for one that never settles.
+SEED, ROUNDS = 1000, 200
+#: The round from which a place that still changes is taken for one that never settles. A first place is no change: in
+#: editor_artifact each function that fills the table names the next, and the last of them is found many rounds later.
 SETTLED = 12
 
 Key = tuple[str, int, int]                      # unit, number of the section, where the piece begins in it
@@ -291,7 +292,7 @@ class Placer:
                 break
             if count >= SETTLED:
                 for old, new in ((places, new_places), (names, new_names)):
-                    swinging |= {key for key in old.keys() | new.keys() if old.get(key) != new.get(key)}
+                    swinging |= {key for key, rva in old.items() if new.get(key) != rva}
             places, names = new_places, new_names
         else:
             raise SystemExit(f"[placements] the places still move after {ROUNDS} rounds")

@@ -72,6 +72,10 @@ namespace
 	}
 }
 
+// The list of heroes who can govern a town. The heroes are sorted before anything is built: the
+// better nobility first, then the town's present governor, then the higher nobility priority.
+// Only as many rows are built as there are heroes, up to the rows of the layout; the rest are
+// marked empty, and the scrollbar shows only when the heroes do not fit.
 t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t_abstract_town* town, t_town_window* parent)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(parent->get_adventure_frame()), m_heroes(heroes),
 	  m_town(town)

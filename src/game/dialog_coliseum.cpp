@@ -19,6 +19,10 @@
 
 static t_bitmap_group_cache k_coliseum_bitmaps("dialog.coliseum");
 
+// The arena's dialog: the heroes passed in stand in a row of rings, each with the help text that
+// came with the hero, and those who cannot fight are disabled. The highest hero who can fight is
+// selected at the start (the first of equals), and the opponent shown, with its number, is the
+// one the arena gives for that hero.
 t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* coliseum,
                                      std::vector<t_coliseum_hero> const& heroes)
 	: t_window(k_invisible, frame), t_adventure_frame_listener(frame)

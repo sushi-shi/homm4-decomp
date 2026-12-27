@@ -64,6 +64,11 @@ namespace
 
 	t_local_pixel_mask_viewer g_pixel_mask_viewer;
 
+	// Blends the flat tile of a terrain into a composite tile through a mask of four bits a
+	// pixel, 15 covering what is there. The tile is the diamond drawn above the
+	// draw_adventure_tile that sends such a mask here, and a column is walked by its runs as
+	// there. The mask has two pixels in a byte, the low half first, and moves on through the
+	// transparent runs as well.
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
 	                                    t_composite_tile_texture& dest, int start_column, int stop_column,
 	                                    t_transition_mask const& mask)
@@ -656,6 +661,11 @@ namespace
 		}
 	}
 
+	// Tints the left half of a tile on the map, the right half or both: every pixel becomes
+	// half the colour and half of what is there. The tile hangs between its four corners as
+	// drawn above the masked draw_adventure_tile onto a bitmap. A column of a half runs from
+	// the upper edge down to the lower one, is cut to clip_rect, and is left out if the lower
+	// edge is not below the upper one there.
 	void shade_adventure_tile_helper(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
 	                                 t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool right)
 	{
@@ -935,6 +945,24 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 	}
 }
 
+// Copies the flat tile of a terrain into a composite tile where a transition mask allows it. A
+// mask of four bits a pixel goes to the blending variant. With one bit a pixel the mask word of
+// a column is shifted down along with the rows, bit 0 being the first row of that column and
+// not of the tile, and the column ends as soon as no bit is left. The texture of a column is a
+// list of runs, transparent and opaque in turns and transparent first; a transparent run moves
+// on in the destination and in the mask without drawing.
+//
+//      column 0            31 32            63
+//                            ##                     row  0: columns 30 to 33
+//                       ############                row  5
+//                  ######################           row 10
+//             ################################      row 15: all 64 columns
+//                  ######################           row 20
+//                       ############                row 25
+//                            ##                     row 30
+//
+// A column is walked downwards from its first row. Two columns next to each other, an even one
+// and the odd one after it, share that row and the number of rows.
 void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short const* palette,
                          t_composite_tile_texture& dest, int start_column, int stop_column, t_transition_mask const& mask)
 {
@@ -1330,6 +1358,31 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 	}
 }
 
+// Draws the tile of a terrain on the map through a transition mask of one bit a pixel; a mask
+// of four bits goes to the blending variant. The tile hangs between its four corners, and each
+// column of the texture is stretched or pressed to the rows that column has on the screen. The
+// mask belongs to the texture and not to the screen: its bits move on with the pixels of the
+// texture, a column without bits is skipped, and one ends when no bit is left. The light is
+// carried along the upper and the lower edge and from one to the other down each column.
+//
+//                       top
+//                       /|\
+//     +---------------/--|--\---------------+
+//     |             /#   |    \             |
+//     |    left   /  #   |      \   right   |
+//     |           \  #   |      /           |
+//     |             \#   |    /             |
+//     +---------------\--|--/---------------+
+//                       \|/
+//                      bottom
+//             pos.x     + 32     + 64
+//
+// The y of a corner is pos.y less its height, with 16 more for left and right and 32 more for
+// bottom. `#` is one column: it runs from start_y on the upper edge to stop_y on the lower edge
+// and is left out when stop_y is not below start_y. `|` parts the two halves of 32 columns,
+// which are clipped and walked one after the other. The box is clip_rect: a column that begins
+// above it starts at the top of the box, and the pixels of the texture that fall above are
+// passed over.
 void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short const* palette,
                          t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
                          t_screen_rect const& clip_rect, t_quad<int> const& heights, t_quad<int> const& light,
@@ -1627,6 +1680,13 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 	}
 }
 
+// Blends a composite tile onto the map through a mask of four bits a pixel, in the shape drawn
+// above the variant that takes a palette and a mask of one bit. A composite tile has every
+// pixel of the diamond, so a column has no runs: after each row of the screen the texture and
+// the mask move on by as many pixels as the stretch asks, the mask a nibble at a time, the low
+// one of a byte first. A pixel is lit first and then mixed into what the map holds, 15 covering
+// it. The depth of the mask is not looked at: one of one bit a pixel would be read as nibbles
+// as well.
 void draw_adventure_tile(t_composite_tile_texture const& source,
                          t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
                          t_screen_rect const& clip_rect, t_quad<int> const& heights, t_quad<int> const& light,
@@ -1832,6 +1892,11 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 	}
 }
 
+// Draws a composite tile onto the map where the composite mask has a bit, in the shape drawn
+// above the variant that takes a palette and a transition mask of one bit. Nothing is blended:
+// a pixel of the tile is lit and written, or the map keeps what it has. As there, the bits of a
+// column move on with the pixels of the texture and not with the rows of the screen, a column
+// without bits is skipped and one ends when no bit is left.
 void draw_adventure_tile(t_composite_tile_texture const& source,
                          t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
                          t_screen_rect const& clip_rect, t_quad<int> const& heights, t_quad<int> const& light,
@@ -2039,6 +2104,12 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 	}
 }
 
+// Writes the opacity of the darkness for one tile into the map of opacities, for the first
+// transition of that tile: every pixel becomes `background`, the tile's own opacity, mixed with
+// `alpha` by the four bits of the mask, 15 giving `alpha` alone, and what the bitmap held before
+// is lost. The tile has the shape drawn above the masked draw_adventure_tile onto a bitmap, and
+// the mask is stretched down a column as a texture is there; no light and no parity of rows
+// take part.
 void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char background, t_abstract_bitmap<unsigned char>& bitmap,
                                     t_screen_point const& pos, t_screen_rect const& clip_rect,
                                     t_quad<int> const& heights, t_transition_mask const& mask)
@@ -2206,6 +2277,9 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 	}
 }
 
+// The further transitions of a tile's darkness: as fill_adventure_tile_alpha_mask, with the
+// same walk over the same shape, but each pixel of the mask mixes the opacity into what the
+// bitmap already holds there, so the transitions pile up in the order they are given.
 void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<unsigned char>& bitmap,
                                        t_screen_point const& pos, t_screen_rect const& clip_rect,
                                        t_quad<int> const& heights, t_transition_mask const& mask)
@@ -2385,6 +2459,17 @@ void shade_adventure_tile_half(unsigned short color, t_abstract_bitmap<unsigned 
 	shade_adventure_tile_helper(color, bitmap, pos, clip_rect, heights, left, !left);
 }
 
+// Tints one quarter of a tile on the map, half the color and half of what is there. The tile
+// has the shape drawn above the masked draw_adventure_tile onto a bitmap; `left` picks the
+// half, and `top` the upper or the lower part of every column of that half, parted at the
+// middle of the rows the column has, the odd row going to the lower part.
+//
+//                 /|\
+//               /  |  \           T upper quarter of a half: start_y to the middle
+//             / T  |  T \         B lower quarter of a half: the middle to stop_y
+//             \ B  |  B /
+//               \  |  /           The parting line runs from the left corner to the middle
+//                 \|/             between top and bottom and on to the right corner.
 void shade_adventure_tile_quarter(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
                                   t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool top)
 {

@@ -7,6 +7,8 @@
 
 namespace
 {
+	// The name of each artifact in the data of the game. The table of the artifacts finds its
+	// rows by these and leaves out a row whose name is not here; case does not matter.
 	t_char_ptr_pair const k_type_keywords[] = {
 		{ k_artifact_adamantine_armor, "adamantine_armor" },
 		{ k_artifact_adamantine_shield, "adamantine_shield" },
@@ -270,6 +272,8 @@ namespace
 	};
 	int const             k_level_keyword_count = ELEMENTS_OF(k_level_keywords);
 
+	// The names of the slots. Unlike those of the artifacts they have spaces, except "misc_1" to
+	// "misc_4".
 	t_char_ptr_pair const k_slot_keywords[] = {
 		{ k_artifact_slot_bow, "bow" },
 		{ k_artifact_slot_feet, "feet" },

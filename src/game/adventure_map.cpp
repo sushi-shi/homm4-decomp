@@ -806,6 +806,10 @@ void t_adventure_map::remove_object(unsigned int const& global_id)
 
 namespace
 {
+	// Reads the objects of a map with their places. A flag tells an army from an object that
+	// stands, which is made from the name of its model; from version 14 the type follows the name
+	// and must be the type of that model, or the map is refused. An army of a map before version
+	// 5 is skipped, and before version 4 no object has data of its own.
 	bool read_objects(std::streambuf& stream, t_object_position_list& objects, t_progress_handler* handler, int version)
 	{
 		int                  count = get<unsigned long>(stream);

@@ -13,8 +13,6 @@
 #include "owned_adv_object.h"
 #include "player_color.h"
 
-class t_hero;
-
 class t_carryover_hero : public t_stationary_adventure_object
 {
 public:

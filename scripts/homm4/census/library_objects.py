@@ -17,6 +17,18 @@ address. Where it does not, the bytes are those of the library, but the function
 status bar anew for a class of its own. Those rows are printed, and the names with one address are counted.
 
 Prints the counts by library and compiler beside those of the program's Rich header; `--write` replaces the table.
+
+`--classes` writes the classes of the library that library-zones.tsv calls `toolkit`, from what the program says of them:
+
+    the type information    name, direct bases, the virtual table      (homm4.census.rtti)
+    MFC's CRuntimeClass     the size of an object, for a class with DECLARE_DYNAMIC
+    library-zones.tsv       which of the table's functions are the toolkit's own code
+
+    class        size  bases          slots  own  first     derived
+    SECWorkbook  524   SECMDIFrameWnd  209    60   0x285876  t_main_frame
+
+`own` of the `slots` functions of its first table stand in the toolkit's stretches, the others are MFC's; `derived` are the
+classes of the program itself that name it as a base.
 """
 from __future__ import annotations
 
@@ -26,12 +38,19 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from homm4.census import eh, libraries
+from homm4.census.rtti import Types
 from homm4.core import coff, image, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.project import ROOT
 
 TABLE = tables.RETAIL / "library-objects.tsv"
 ZONES = tables.RETAIL / "library-zones.tsv"
+CLASSES = tables.RETAIL / "toolkit-classes.tsv"
+TOOLKIT = "toolkit"
+#: How the toolkit's classes begin, also inside a namespace or another class: `Splitter@SECDockBar@@`.
+PREFIXES = ("SEC", "Scx")
+#: The record of MFC's DECLARE_DYNAMIC in a static link: name, size, schema, creator, base, next.
+RUNTIME_CLASS = struct.Struct("<6I")
 HEADER = ["start", "end", "library", "member", "compiler", "segment", "functions", "bytes", "by_bytes"]
 BANNER = (f"Written by `homm4 library-objects --write` from {Path(image.pin()['path']).name} and the libraries of its row in "
           "config/project.toml. Do not edit.\n\n"
@@ -80,6 +99,61 @@ def zones(end: int) -> list[tuple[str, int, int]]:
     return [(lib, start, stop) for (lib, start), (_, stop) in zip(rows, [*rows[1:], ("-", end)]) if lib != "-"]
 
 
+def of_toolkit(class_: str) -> bool:
+    return not class_.startswith("?$") and any(scope.startswith(PREFIXES) for scope in class_.rstrip("@").split("@"))
+
+
+def runtime_classes(program: Pe) -> dict[str, tuple[int, str]]:
+    """Class -> (size of an object, base), from the records of MFC's DECLARE_DYNAMIC."""
+    records = {}
+    for name in (".rdata", ".data"):
+        section = program.section(name)
+        data = program.read(section.rva, section.stored & ~3)
+        for offset in range(0, len(data) - RUNTIME_CLASS.size + 1, 4):
+            text, size, schema, create, base, _ = RUNTIME_CLASS.unpack_from(data, offset)
+            if not (0 < size < 0x4000 and (schema == 0xFFFF or schema < 0x100)) or (create and not program.in_text(create - program.base)):
+                continue
+            if any(not (found := program.section_at(rva - program.base)) or found.name not in (".rdata", ".data")
+                   for rva in (text, *([base] if base else []))):
+                continue
+            word = program.cstring(text - program.base, 80)
+            if len(word) >= 3 and word.isascii() and word.decode().isidentifier():
+                records[section.rva + offset] = (word.decode(), size, base - program.base if base else 0)
+    return {name: (size, records[base][0] if base in records else "-") for name, size, base in records.values()}
+
+
+def classes(program: Pe, end: int) -> list[list]:
+    """Rows of toolkit-classes.tsv."""
+    types, sizes = Types(program), runtime_classes(program)
+    stretches = [(start, stop) for lib, start, stop in zones(end) if lib == TOOLKIT]
+    slots, derived = {}, defaultdict(list)
+    for rva in sorted(types.tables):
+        table = types.tables[rva]
+        if table.offset == 0 and table.class_ not in slots:
+            found, at = [], rva
+            while program.in_text(program.dword(at) - program.base) and (at == rva or at not in types.tables):
+                found.append(program.dword(at) - program.base)
+                at += 4
+            slots[table.class_] = found
+    for class_ in types.bases:
+        if not of_toolkit(class_):
+            for base in types.direct(class_):
+                if of_toolkit(base.class_):
+                    derived[base.class_].append(class_.rstrip("@"))
+    rows = []
+    typed = set(filter(of_toolkit, types.names.values()))
+    # MFC's record has the name without its namespace; a class with a record alone has no virtual table of its own in the program.
+    untyped = {name for name in sizes if of_toolkit(name)} - {class_.partition("@")[0] for class_ in typed}
+    for class_ in sorted(typed | untyped):
+        plain = class_.rstrip("@")
+        size, base = sizes.get(class_.partition("@")[0], ("-", "-"))
+        bases = " ".join(found.class_.rstrip("@") for found in types.direct(class_)) if class_ in types.bases else base
+        own = [rva for rva in slots.get(class_, ()) if any(start <= rva < stop for start, stop in stretches)]
+        rows.append([plain, size, bases or "-", len(slots.get(class_, ())), len(own), f"{min(own):#x}" if own else "-",
+                     " ".join(sorted(derived[class_])) or "-"])
+    return rows
+
+
 def targets(program: Pe, found: list[libraries.Placed]) -> dict[str, Counter]:
     """Name of a relocation -> the addresses that the program has there, with the sections that say so."""
     where = defaultdict(Counter)
@@ -99,10 +173,22 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 library-objects", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write", action="store_true", help=f"replace {TABLE.relative_to(ROOT)}")
+    parser.add_argument("--classes", action="store_true", help=f"write {CLASSES.relative_to(ROOT)} instead")
     parser.add_argument("--copies", action="store_true", help="print the sections whose relocations go elsewhere than the others'")
     args = parser.parse_args(argv)
     program = Pe(ROOT / image.pin()["path"])
     end = eh.Band(program).start
+    if args.classes:
+        rows = classes(program, end)
+        tsv.write(CLASSES, ["class", "size", "bases", "slots", "own", "first", "derived"], rows,
+                  f"Written by `homm4 library-objects --classes` from {Path(image.pin()['path']).name}. Do not edit.\n\n"
+                  "The classes of the toolkit, as the program's type information, MFC's records of DECLARE_DYNAMIC (`size`) and\n"
+                  "library-zones.tsv show them. `own` of the `slots` functions of the class's first virtual table stand in the\n"
+                  "toolkit's stretches, the lowest at `first`. `derived`: the classes of the program itself that name it as a base.")
+        used = [row for row in rows if row[6] != "-"]
+        print(f"[library-objects] wrote {CLASSES.relative_to(ROOT)}: {len(rows)} classes, {sum(row[1] != '-' for row in rows)} with a "
+              f"size, {len(used)} with a class of the program derived from them")
+        return 0
     found = libraries.placed(program, program.text.rva, end)
     rows = stretches(found, tables.functions(), end)
     objects, functions, size, sure = defaultdict(set), Counter(), Counter(), Counter()

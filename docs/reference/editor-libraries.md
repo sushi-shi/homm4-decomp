@@ -72,7 +72,7 @@ own, and a destructor of 28 bytes fits a hundred classes; such a one is taken wh
 object, in the object's order. So all of MFC's and the runtime's stretches are covered, except:
 
 - **The toolkit's status bar, 10 functions and 1,241 bytes among MFC's named sections** (0x2cefe0 to 0x2cf341 and 0x2db7cc to
-  0x2dbb42). The program has no class `CStatusBar`, `CControlBar` or `CToolBar`: the virtual tables with these functions belong to
+  0x2dbb42). The program has no class `CStatusBar` or `CToolBar`: the virtual tables with these functions belong to
   `SECStatusBar` and `SECStatusCmdUI`. The toolkit compiles MFC's source of the status bar anew for a class of its own that derives
   from `SECControlBar`, with MFC's section names. Most of its functions have the bytes of `barstat.obj`, so the table lists
   them under that name, and the ten that differ call into the toolkit. Small pieces of `bartool.obj`, `viewform.obj` and
@@ -99,9 +99,64 @@ Each function of the game's zlib and SmartHeap objects was looked for in the edi
 
 Both are units of [our source](../../vendor/README.md), so the editor's link takes them from there.
 
+## The toolkit
+
+**It is Stingray's.** The program registers a window message under the name `Stingray::WM_SYSCOMMANDEX`, and two of the classes
+stand in the namespace `stingray::foundation`. The classes begin with `SEC`, as those of Stingray's Objective Toolkit do, whose
+published class reference describes the same classes with the same bases (`SECControlBar` from `CControlBar`, `SECWorkbook`,
+`SECShortcutBar`, `SECMDIMenuBar`). The product's name and the version are nowhere in the program: no text, no version
+resource of its own. Compiler build 8447 is Visual C++ 6.0 with Service Pack 3, as for zlib, so the library was built once
+by the game's developers and not with the editor; the toolkit is sold with its source and built by its user. The Russian Winds
+of War editor of April 2003 has no object of that build: there the library was built anew with the editor's compiler, and its
+classes stand in the same order.
+
+**What the program has of it**: 2,040 functions and 242,758 bytes in the two stretches, half of them short (the median is 56
+bytes, 689 are under 32), 76 over 500 bytes with a quarter of the code. 1,047 are virtual functions of its classes. The
+editor's own code calls 70 of them directly, at 123 places; everything else is reached through virtual tables and message maps.
+
+[toolkit-classes.tsv](../../config/retail/editor/toolkit-classes.tsv) lists the 104 classes: 99 with type information, 55
+with the size of an object from MFC's record of `DECLARE_DYNAMIC`, each with its bases, the length of its virtual table and how many
+of the table's functions are the toolkit's own. Its resources came whole: 12 dialogs for toolbars, shortcut keys, workspaces and
+windows, 9 of other parts that the editor never shows, and about 340 texts with numbers from 20526.
+
+**Nine classes of the editor derive from it**:
+
+| Class of the editor | Base | Size of the base | What it is |
+| --- | --- | ---: | --- |
+| `t_main_frame` | `SECWorkbook` | 524 | the main window with a tab for each open map |
+| `t_child_frame` | `SECWorksheet` | 244 | the window of one map |
+| `t_docking_frame`, `t_fixed_size_control_bar` | `SECControlBar` | 308 | windows that dock at a border |
+| `t_dock_bar` | `SECDockBar` | 280 | the border they dock at |
+| `t_mini_dock_frame_window` | `SECMiniDockFrameWnd` | 648 | the frame of a floating one |
+| `t_dock_context` | `SECDockContext` | | dragging one |
+| `t_adv_object_palette_group_window` | `SECShortcutBar` | 184 | the palette of objects, in groups |
+| `t_adv_object_palette_group_listbox`, `t_adv_object_palette_listbox` | `SECListBoxEditor` | | the lists in it |
+
+Beside these the editor creates the toolkit's toolbars, menu bar and status bar as they are.
+
+## What a reconstruction of the toolkit would take
+
+The exact link of the editor needs every byte of the toolkit, and nothing of it may be copied from the program or from the
+vendor's source. So it is the task that SmartHeap was for the game ([vendor/smartheap-6.01](../../vendor/smartheap-6.01/README.md)),
+ten times as large: 2,040 functions against 141, in C++ on MFC against C, a seventh of what the editor's own code is.
+
+- **What is known without the vendor**: the names, sizes and bases of the classes, the virtual tables, the message maps, the
+  texts and keys that the code names, the resources, and from the published class reference the public members and the names of
+  the header files. Names of private functions and of all variables would be ours, and say so.
+- **What comes almost free**: the status bar is MFC's own source file compiled for another base class, and MFC's source is part
+  of Visual C++; the collections are MFC's templates; each class with `DECLARE_DYNCREATE` has three functions that a macro
+  writes.
+- **The compiler** is the one of Heroes III, Service Pack 3, with optimization for size: the functions are packed without
+  padding. The second stretch, two classes of the namespace `stingray::foundation`, is compiled for speed.
+- **The order of work**: the editor's own code first. It shows how the nine base classes are used, and the 70 functions that it
+  calls give parameters and return types. Then the docking classes that the editor derives from, then toolbars and the menu bar.
+- **The model** is `vendor/smartheap-6.01`: one file for each object of the library, a README that says what is the program's and
+  what is ours, the library made by LIB and taken by LINK as the original was. The 48 objects are not yet told apart: the
+  library is packed, so no padding marks a border.
+
 ## What is not known
 
-- The toolkit's name and version, its objects and their borders.
+- The toolkit's version, its objects and their borders.
 - Which 8 objects of MFC and 33 of the runtime the Rich header counts beyond those with code here.
 - The twelfth C object of build 8447, and how the 106 objects without a compiler divide.
 - The three functions of SmartHeap that the game does not have.

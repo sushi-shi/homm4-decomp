@@ -426,6 +426,11 @@ source = "src/campaign_editor/editor_adv_object_visitor.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_army"
+source = "src/campaign_editor/editor_army.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_army_stack"
 source = "src/campaign_editor/editor_army_stack.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -643,6 +648,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_timed_event"
 source = "src/campaign_editor/editor_timed_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_town"
+source = "src/campaign_editor/editor_town.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

@@ -120,19 +120,20 @@ VA(0x008de060, 0x26e)
 void* _shi_sysAllocPool1(t_pool* pool, t_extent** ring, unsigned long size, unsigned long flags, int in_place)
 {
 	t_segment* segment = 0;
-	unsigned long needed = size + SEGMENT_HEADER;
 	unsigned long length;
 
-	if (flags & REGION_ONE_PAGE && needed > LARGEST_PAGE)
-		needed = LARGEST_PAGE;
-	needed = ROUND_TO_PAGE(needed);
-	length = ROUND_TO_SEGMENT(needed);
-	if (needed < shi_largeBlock || in_place || pool)
+	size += SEGMENT_HEADER;
+	if (flags & REGION_ONE_PAGE && size > LARGEST_PAGE)
+		size = LARGEST_PAGE;
+	size = ROUND_TO_PAGE(size);
+	length = ROUND_TO_SEGMENT(size);
+	if (size < shi_largeBlock || in_place || pool)
 	{
 		t_extent* at = *ring;
 		t_extent* extent;
 		t_segment* next;
 		t_segment* rest;
+		unsigned long kept;
 		unsigned long committed;
 
 		for (;;)
@@ -140,7 +141,7 @@ void* _shi_sysAllocPool1(t_pool* pool, t_extent** ring, unsigned long size, unsi
 			extent = &shi_noExtent;
 			do
 			{
-				if (at->size >= needed)
+				if (at->size >= size)
 				{
 					extent = at;
 					break;
@@ -153,24 +154,30 @@ void* _shi_sysAllocPool1(t_pool* pool, t_extent** ring, unsigned long size, unsi
 				extent = 0;
 				break;
 			}
-			if (extent->segment->committed >= needed
-				|| shi_commitSegment(extent->segment, extent->segment->committed, needed, 1))
+			if (extent->segment->committed >= size
+				|| shi_commitSegment(extent->segment, extent->segment->committed, size, 1))
 				break;
 			at = extent->next;
 		}
-		if (!extent)
-			extent = shi_growRegion(pool, 0, 0, needed, flags & ~REGION_TOP_DOWN);
+		extent = extent ? extent : shi_growRegion(pool, 0, 0, size, flags & ~REGION_TOP_DOWN);
 		if (extent)
 		{
+			/* Chosen for the match, not proven: a variable each for the segment and for the rest. */
+			kept = extent->segment->committed;
+			committed = extent->segment->committed;
 			segment = extent->segment;
-			committed = segment->committed;
 			segment->is.size = length | SEGMENT_USED;
-			segment->committed = min(committed, length);
+			segment->committed = min(kept, ROUND_TO_SEGMENT(size));
 			next = SEGMENT_AFTER(segment, extent->size);
 			if (next)
 				next->previous = extent->size - length;
-			if (segment->committed > needed && !shi_decommitSegment(pool, segment, needed, 1))
-				needed = segment->committed;
+			if (segment->committed > size)
+			{
+				int done = shi_decommitSegment(pool, segment, size, 1);
+
+				if (!done)
+					size = segment->committed;
+			}
 			rest = SEGMENT_AT(segment, length);
 			if (extent->size > length && (committed > length || shi_commitSegment(rest, 0, SYSTEM_PAGE, 1)))
 			{
@@ -196,9 +203,9 @@ void* _shi_sysAllocPool1(t_pool* pool, t_extent** ring, unsigned long size, unsi
 	}
 	if (!segment && !pool)
 	{
-		unsigned long got = needed;
+		unsigned long got = size;
 
-		segment = shi_commitOrReserve(0, 0, needed, &got, flags | REGION_TOP_DOWN);
+		segment = shi_commitOrReserve(0, 0, size, &got, flags | REGION_TOP_DOWN);
 		if (segment)
 		{
 			segment->is.free = 0;
@@ -212,7 +219,7 @@ void* _shi_sysAllocPool1(t_pool* pool, t_extent** ring, unsigned long size, unsi
 	{
 		segment++;
 		if (flags & REGION_ZERO)
-			memset(segment, 0, needed - SEGMENT_HEADER);
+			memset(segment, 0, size - SEGMENT_HEADER);
 	}
 	return segment;
 }

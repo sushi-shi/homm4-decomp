@@ -87,7 +87,7 @@ writes the same file as the linker itself.
 A row says what the original has, not why. Each one is an open question to
 the source, and a row goes away when the order of a source or of a header is
 found. The
-[branch of the decompilation](https://github.com/sushi-shi/homm4-decomp/blob/decomp-complete-3.0/docs/reference/exact-link.md)
+[branch of the decompilation](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0)
 says how the tables are made and what would shorten each.
 
 ## What else is ours

@@ -80,7 +80,7 @@ notice:
 grep -rn "Retail bug:" src include
 ```
 
-The branch of the decompilation has a program that writes [small maps](https://github.com/sushi-shi/homm4-decomp/blob/decomp-complete-3.0/docs/tooling/error-maps.md)
+The [branch of the decompilation](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) has a program that writes small maps
 on which some of these errors show themselves on the first or second day.
 """, leave=("Where it comes from",)),
     "docs/computer-players.md": Page("docs/research/computer-players.md", "", drop=("The number at the end is the",)),
@@ -163,7 +163,7 @@ game:
 The game makes an object for each part: `t_abstract_script_action::reconstruct_from_map` finds the class of an action by its word,
 and `read_from_map` of the class reads the arguments. The game crashes on a word that it does not know. Saved games hold the same
 trees in another form.
-""", leave=("The text form",),
+""", leave=("From a map to a text and back",),
         drop=("Found by comparing names",)),
     "docs/formats/saved-games.md": Page("docs/formats/saved-games.md", """# Saved games
 

@@ -222,9 +222,8 @@ no digest of the original: machine code may change there.
   puts the common ancestor and the upstream into the engine's names first, so
   that only real changes meet, and the command commits the result. Its first
   check is `SCRIPT check`, which finds types that somebody wrote in the old
-  way, also while resolving a conflict. The engine's
-  [notes](https://github.com/sushi-shi/homm4-decomp/blob/engine-complete-3.0/docs/integer-types.md)
-  explain the script. A branch without it is merged as usual.
+  way, also while resolving a conflict. `docs/integer-types.md` on the engine
+  branch explains the script. A branch without it is merged as usual.
 - **Failed check.** The checkout and merge stay local for inspection.
   Correct the problem on the branch that owns it and run the step again.
 

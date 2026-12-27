@@ -139,14 +139,15 @@ tutorial and {single} single maps. Each map has a folder:
 
 [Scripts](../docs/formats/scripts.md) explains the language. `<text, 312 letters>` stands where the game shows a text to the
 player: these texts are the game's own and are not here. Such a file is for reading. To get the whole text from your own copy of
-the game, and a map back from a text that you changed:
+the game, and a map back from a text that you changed, use `homm4-oracle`, a tool of the branch `decomp-complete-3.0`:
 
 ```sh
 homm4-oracle scripts maps/Name.h4c > name.txt
 homm4-oracle compile name.txt New.h4c maps/Name.h4c
 ```
 
-`homm4 map-scripts` writes this folder. The contest maps are not in it, because players made them.
+That branch also has the command that writes this folder, `homm4 map-scripts`. The contest maps are not here, because players
+made them.
 """
 
 

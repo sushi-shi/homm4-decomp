@@ -17,15 +17,8 @@ of the other army's player and of the colors were one lower; before version 1 a 
 
 ## The text form
 
-`homm4-oracle` writes scripts as text and turns the text into the same bytes again:
-
-    homm4-oracle scripts maps/Name.h4c > name.txt                a campaign outside the archives
-    homm4-oracle scripts DATA/x2.h4r NAME > name.txt              a member `game_maps`
-    homm4-oracle compile name.txt New.h4c maps/Name.h4c           the campaign with the scripts of the text
-    homm4-oracle scripts --check DATA maps                        every script there and back
-
-[map-scripts](../../map-scripts/README.md) has those of the game's own maps, one folder for each. They were written with
-`--without-texts`, which leaves `<text, 312 letters>` of what the player reads.
+[map-scripts](../../map-scripts/README.md) has the scripts of the game's own maps as text, one folder for each map. Where a
+player reads something, it has only the length: `<text, 312 letters>`.
 
 A text has one block for each event or quest. `at` says where its bytes lie: in which map of the campaign, and at which
 offset of the unpacked map. The other lines are the event:
@@ -64,6 +57,17 @@ offset of the unpacked map. The other lines are the event:
   comparisons, `+ -`, `* / %`. Chains of `and` and `or` nest to the right, those of numbers to the left.
 - What is usual is left out: an empty `else`, version 2, amounts of 0, an empty message.
 - `#` begins a comment. A `?` stands for something that no map of the game has and the text cannot say.
+
+## From a map to a text and back
+
+`homm4-oracle` writes scripts as text and turns the text into the same bytes again:
+
+    homm4-oracle scripts maps/Name.h4c > name.txt                a campaign outside the archives
+    homm4-oracle scripts DATA/x2.h4r NAME > name.txt              a member `game_maps`
+    homm4-oracle compile name.txt New.h4c maps/Name.h4c           the campaign with the scripts of the text
+    homm4-oracle scripts --check DATA maps                        every script there and back
+
+`scripts --without-texts` leaves only the lengths of what the player reads, as in `map-scripts/`.
 
 The first lines of `tools/homm4-map/src/print.rs` have the whole form. A text for some of the events is enough to build a
 campaign; the others stay as they are.

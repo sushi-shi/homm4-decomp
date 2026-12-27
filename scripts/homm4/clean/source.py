@@ -1,6 +1,7 @@
 """homm4.clean.source - the tree of the source branch, made from this checkout.
 
     src/ include/ vendor/  --comments, claims, blank lines-->  build/clean/{src,include,vendor}
+    map-scripts/           --------- as it is ----------->     build/clean/map-scripts
     project/               --------- as they are ---------->   build/clean/{README.md, flake.nix, CMakeLists.txt, cmake/, tools/, docs/}
     the tables of the build  --build_files-->                  build/clean/{src/CMakeLists.txt, src/game/heroes4.dsp, cmake/*.tsv, ...}
     docs/                  --------- guide -------------->     build/clean/docs/
@@ -16,6 +17,7 @@ import subprocess
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import unquote
 
 from homm4.clean import build_files, comments, exact_lines, guide
 from homm4.cleanliness import levers
@@ -26,13 +28,15 @@ from homm4.match import ledger, link_state, page
 OUT = ROOT / "build/clean"
 PROJECT = Path(__file__).parent / "project"
 #: The folders that go over, and what in them does not.
-FOLDERS = ("src", "include", "vendor")
+FOLDERS = ("src", "include", "vendor", "map-scripts")
 LEFT_OUT = {"include/game/va.h", "src/heroes4.dsw", "src/game/heroes4.dsp", "vendor/README.md", "vendor/smartheap-6.01/README.md"}
 #: The campaign editor and its libraries. They go over when the editor is a whole program: a reader could not build a part of it.
 UNFINISHED = ("src/campaign_editor/", "include/campaign_editor/", "vendor/objective-toolkit/")
 #: What of vendor/ is our source and has claims and comments about the work. All else there is a maker's file.
 RECONSTRUCTED = ("vendor/smartheap-6.01/", "vendor/miles-6.1c/cleanup.c")
 CODE = (".cpp", ".c", ".h", ".rc")
+#: A link into another branch. The branch as a whole may be linked.
+OTHER_BRANCH = re.compile(r"/homm4-decomp/(?:tree|blob|raw)/[^/]+/.")
 #: Nothing of it may be left in the text of a file.
 RESIDUE = re.compile(r"\b(?:VA|DATA_AT|SIZE)\(|\bva\.h\b|\bEvidence\b|\bhomm4 |(?<!complete-[34]\.0/)\bdocs/|FLAGGED|\bDead in retail\b|\b0x00[4-9a]\w{5}\b"
                      r"|/home/|/tmp/|\b[Tt]he debug (?:build|map)\b|\btuples?\b")
@@ -109,7 +113,9 @@ def links(tree: dict[str, bytes]) -> list[str]:
     found = []
     for name, text in pages.items():
         for target, place in re.findall(r"\]\(([^)#\s]*)(?:#([^)\s]+))?\)", text):
-            full = os.path.normpath(os.path.join(os.path.dirname(name), target)) if target else name
+            full = os.path.normpath(os.path.join(os.path.dirname(name), unquote(target))) if target else name
+            if OTHER_BRANCH.search(target):
+                found.append(f"{name}: {target} leads into another branch; link the branch, or name the file")
             if "://" in target:
                 continue
             if full not in tree and not any(other.startswith(f"{full}/") for other in tree):

@@ -22,6 +22,11 @@ whatever its cost. An ordinary function is kept below 175 (`inlineSaveLimit`), a
 inline one.
 An example on each side in adventure_map: a cost of 173 was copied, 178 was a call.
 
+A `static` function is kept whatever its cost, like an `inline` one; a function in an unnamed namespace is not, because its name is
+external for this compiler. Seen in the campaign editor's editor_army: `read_patrol_info` costs 349. As a `static` function it was
+listed and took 349 from the budget of `t_editor_army::t_impl::t_impl(…, std::streambuf&, int)` 0x005603e0, although it stayed a
+call. In the unnamed namespace it takes nothing, and only then the calls behind it are the ones of the original.
+
 ## What follows from them
 
 - **One more call late in a function changes the calls before it.** Rule 5 divides by the number of sites left, so every nested

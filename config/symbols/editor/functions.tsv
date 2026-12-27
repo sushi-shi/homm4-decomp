@@ -11043,8 +11043,8 @@ rva	tier	kind	unit	name	proof
 0x1b3870	B	inline	editor_shipyard	?$t_editor_adv_object_type_factory@Vt_editor_shipyard::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x1b39c0	B	inline	editor_shipyard	?$t_editor_adv_object_type_factory@Vt_editor_shipyard::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x1b3b00	A	init	editor_shipyard	editor_shipyard$tinit1	the table of initializers; of template statics
-0x1b3b20	A	ordinary	editor_shrine	t_editor_shipyard::{deleting destructor}	type information: a slot of its table
-0x1b3b30	B	ordinary	editor_shrine	t_editor_shipyard::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
+0x1b3b20	A	ordinary	editor_shipyard	t_editor_shipyard::{deleting destructor}	type information: a slot of its table
+0x1b3b30	B	ordinary	editor_shipyard	t_editor_shipyard::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
 0x1b3b40	A	init	editor_shrine	editor_shrine$init1	the table of initializers
 0x1b3b60	-	init	editor_shrine	-	-
 0x1b3b70	-	init	editor_shrine	-	-

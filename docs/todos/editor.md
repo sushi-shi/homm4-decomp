@@ -129,7 +129,7 @@ The order that came out of the first 15 objects:
 | `editor_random_altar` (our name) | `0x587cd0` | 60 | 4,214 | 22 | 2,566 | 3 | 979 | 7 |
 | `adv_object_palette_metagroup_page` (our name) | `0x430390` | 32 | 4,704 | 26 | 3,623 | 2 | 969 | 4 |
 | `editor_conservatory` (our name) | `0x572530` | 42 | 4,947 | 22 | 2,705 | 7 | 1,669 | 8 |
-| `editor_shrine` (our name) | `0x5b3b20` | 36 | 5,267 | 21 | 3,166 | 5 | 1,671 | 9 |
+| `editor_shrine` (our name) | `0x5b3b40` | 36 | 5,267 | 21 | 3,166 | 5 | 1,671 | 9 |
 | `editor_random_monster` (our name) | `0x5888c0` | 38 | 5,285 | 21 | 3,100 | 5 | 1,671 | 9 |
 | `campaign_editor` | `0x4700a0` | 62 | 8,842 | 19 | 3,915 | 8 | 2,654 | 14 |
 | `editor_adv_object_type_factory` (our name) | `0x5404e0` | 62 | 15,128 | 4 | 261 | 12 | 2,658 | 51 |

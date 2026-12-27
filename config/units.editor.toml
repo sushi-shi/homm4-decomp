@@ -449,6 +449,11 @@ source = "src/campaign_editor/editor_shipyard.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_shrine"
+source = "src/campaign_editor/editor_shrine.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_sign"
 source = "src/campaign_editor/editor_sign.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

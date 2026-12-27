@@ -22,6 +22,24 @@ void t_editor_adv_object::accept(t_editor_adv_object_visitor& visitor) const
 	visitor.visit(*this);
 }
 
+// An object has no text of its own.
+//
+// Evidence: the classes that have texts call these three, so they are no inline functions. LINK
+// folded them with equal functions of other objects (0x004326e0, 0x00576510), so where they
+// stand among the functions of this file is not known.
+void t_editor_adv_object::export_text(std::ostream& stream) const
+{
+}
+
+bool t_editor_adv_object::has_text() const
+{
+	return false;
+}
+
+void t_editor_adv_object::import_text(std::istream& stream)
+{
+}
+
 // Only the version stands in the file.
 VA(0x0053e990, 0x96)
 bool t_editor_adv_object::read(std::streambuf& stream)

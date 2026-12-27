@@ -20,17 +20,10 @@ class t_editor_adv_object : public virtual t_abstract_adv_object
 public:
 	virtual void        accept(t_editor_adv_object_visitor& visitor);
 	virtual void        accept(t_editor_adv_object_visitor& visitor) const;
-	virtual void        export_text(std::ostream& stream) const
-	{
-	}
+	virtual void        export_text(std::ostream& stream) const;
 	virtual std::string get_name() const = 0;
-	virtual bool        has_text() const
-	{
-		return false;
-	}
-	virtual void        import_text(std::istream& stream)
-	{
-	}
+	virtual bool        has_text() const;
+	virtual void        import_text(std::istream& stream);
 	virtual bool        read(std::streambuf& stream);
 	virtual bool        write(std::streambuf& stream) const;
 };

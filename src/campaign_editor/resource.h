@@ -64,6 +64,7 @@
 #define IDD_PATROL_INFO                              400
 #define IDD_NEW_MAP                                  403
 #define IDD_RANDOM_MONSTER_STRENGTH                  404
+#define IDD_CARRYOVER_HERO_PROPERTIES                406
 #define IDD_AI_DATA_PROPERTY_PAGE                    408
 #define IDD_ENTER_STRING                             412
 #define IDD_RANDOM_CONSERVATORY_PROPERTIES           422
@@ -136,6 +137,7 @@
 #define IDC_EVENT_CATEGORY                           1193
 #define IDC_EVENT_LIST                               1194
 #define IDC_EVENT_NAME                               1195
+#define IDC_HERO_NAME                                1198
 #define IDC_RED_PLAYER_CHECKBOX                      1210
 #define IDC_BLUE_PLAYER_CHECKBOX                     1211
 #define IDC_GREEN_PLAYER_CHECKBOX                    1212
@@ -198,6 +200,8 @@
 #define IDC_MINIMUM_STRENGTH_SPIN                    1368
 #define IDC_MAXIMUM_STRENGTH_SPIN                    1369
 #define IDC_STRENGTH_CONFIGURATIONS                  1370
+#define IDC_ANY_HERO                                 1376
+#define IDC_SPECIFIC_HERO                            1377
 #define IDC_AI_IMPORTANCE                            1380
 #define IDC_ADD_START_CREATURES                      1387
 #define IDC_ENTER_STRING_PROMPT                      1398

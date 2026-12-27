@@ -356,6 +356,11 @@ source = "src/campaign_editor/edit_army.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_carryover_hero"
+source = "src/campaign_editor/edit_carryover_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_conservatory"
 source = "src/campaign_editor/edit_conservatory.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

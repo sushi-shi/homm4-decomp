@@ -106,6 +106,7 @@ private:
 	typedef std::vector<t_editor_ownable_triggerable_event>                          t_triggerable_event_vector;
 	typedef std::vector<t_editor_ownable_continuous_event>                           t_continuous_event_vector;
 
+	void apply_built_in_events();
 	void create_event_lists();
 	void fill_category_box();
 	void select_category(t_event_category category);
@@ -222,16 +223,7 @@ void t_complex_scriptable_properties_events_page<t_object>::OnOK()
 	CPropertyPage::OnOK();
 	for (i = 0; i < k_event_category_count; i++)
 		m_event_lists[i]->UpdateData();
-	for (i = 0; i < k_built_in_event_count; i++)
-	{
-		if (!(m_built_in_events[i] == m_object.get_built_in_event(i)))
-		{
-			m_changed = true;
-			for (i = 0; i < k_built_in_event_count; i++)
-				m_object.set_built_in_event(i, m_built_in_events[i]);
-			break;
-		}
-	}
+	apply_built_in_events();
 	if (m_timed_events != m_object.get_timed_events())
 	{
 		m_changed = true;
@@ -246,6 +238,31 @@ void t_complex_scriptable_properties_events_page<t_object>::OnOK()
 	{
 		m_changed = true;
 		m_object.set_continuous_events(m_continuous_events);
+	}
+}
+
+// Chosen for the match, not proven: that this is a member function of its own, and its references.
+template <class t_object>
+void t_complex_scriptable_properties_events_page<t_object>::apply_built_in_events()
+{
+	int i;
+
+	for (i = 0; i < k_built_in_event_count; i++)
+	{
+		t_editor_ownable_built_in_event const& event     = m_built_in_events[i];
+		t_editor_ownable_built_in_event const& old_event = m_object.get_built_in_event(i);
+
+		if (!(event == old_event))
+		{
+			m_changed = true;
+			for (i = 0; i < k_built_in_event_count; i++)
+			{
+				t_editor_ownable_built_in_event const& new_event = m_built_in_events[i];
+
+				m_object.set_built_in_event(i, new_event);
+			}
+			break;
+		}
 	}
 }
 

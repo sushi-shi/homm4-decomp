@@ -383,10 +383,15 @@ These commands make tracked tables. They are run by hand, with `--write`, when t
  homm4-symbols -- import-symbols ----------> symbols/*.tsv
  functions.tsv, symbols/*.tsv, relocs -----> link-order --> link-order.tsv
  unit-names.tsv ---------------------------/
+ the program, NAFXCW.LIB -- library-objects --> editor/library-objects.tsv     (the campaign editor only)
 ```
 
 `homm4 delink` checks the census: every byte of `.text` must lie in exactly one function, piece of padding,
 exception funclet, handler stub or switch table. It prints the sums and fails when a byte is left over.
+
+`homm4 --image editor library-objects` says which objects of Visual C++'s libraries stand behind the campaign editor's own code, which
+is linked with the static MFC ([editor-libraries.md](../reference/editor-libraries.md)). The game has only the runtime there, which
+the census names.
 
 ## Between the branches
 

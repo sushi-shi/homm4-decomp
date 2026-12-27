@@ -84,6 +84,9 @@ option = "--editor-exe"
 image_base = 0x400000
 flags_more = ["/Gr"]
 flags_less = ["/Yu", "/Fp"]
+# The libraries of Visual C++ that it was linked with besides the game's two, as [compiler, path]: homm4.census.libraries looks for
+# their functions behind the editor's own code. docs/reference/editor-libraries.md has what else stands there.
+libraries = [["msvc6-sp5", "mfc/LIB/NAFXCW.LIB"]]
 
 # --------------------------------------------------------------- toolchain
 # scripts/create-toolchain-release.nix takes the archives of the releases and lays out one tree

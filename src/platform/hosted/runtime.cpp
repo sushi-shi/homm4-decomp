@@ -5,7 +5,7 @@
 
 namespace
 {
-	int lower(int value)
+	i32 lower(i32 value)
 	{
 		return value >= 'A' && value <= 'Z' ? value - 'A' + 'a' : value;
 	}
@@ -13,42 +13,42 @@ namespace
 
 // The runtime's loop of the "C" locale: the difference of the first pair of lowered bytes that differ, or of the
 // zeros at the ends.
-int platform::stricmp(char const* left, char const* right)
+i32 platform::stricmp(char const* left, char const* right)
 {
-	int l;
-	int r;
+	i32 l;
+	i32 r;
 
 	do
 	{
-		l = lower(static_cast<unsigned char>(*left++));
-		r = lower(static_cast<unsigned char>(*right++));
+		l = lower(static_cast<u8>(*left++));
+		r = lower(static_cast<u8>(*right++));
 	} while (l != 0 && l == r);
 	return l - r;
 }
 
-int platform::strnicmp(char const* left, char const* right, size_t count)
+i32 platform::strnicmp(char const* left, char const* right, size_t count)
 {
-	int l = 0;
-	int r = 0;
+	i32 l = 0;
+	i32 r = 0;
 
 	for (; count > 0; --count)
 	{
-		l = lower(static_cast<unsigned char>(*left++));
-		r = lower(static_cast<unsigned char>(*right++));
+		l = lower(static_cast<u8>(*left++));
+		r = lower(static_cast<u8>(*right++));
 		if (l == 0 || l != r)
 			break;
 	}
 	return count != 0 ? l - r : 0;
 }
 
-int platform::memicmp(void const* left, void const* right, size_t count)
+i32 platform::memicmp(void const* left, void const* right, size_t count)
 {
-	unsigned char const* l = static_cast<unsigned char const*>(left);
-	unsigned char const* r = static_cast<unsigned char const*>(right);
+	u8 const* l = static_cast<u8 const*>(left);
+	u8 const* r = static_cast<u8 const*>(right);
 
 	for (; count > 0; --count)
 	{
-		int difference = lower(*l++) - lower(*r++);
+		i32 difference = lower(*l++) - lower(*r++);
 
 		if (difference != 0)
 			return difference;
@@ -59,7 +59,7 @@ int platform::memicmp(void const* left, void const* right, size_t count)
 char* platform::strlwr(char* text)
 {
 	for (char* at = text; *at != 0; ++at)
-		*at = static_cast<char>(lower(static_cast<unsigned char>(*at)));
+		*at = static_cast<char>(lower(static_cast<u8>(*at)));
 	return text;
 }
 
@@ -73,11 +73,11 @@ char* platform::strupr(char* text)
 	return text;
 }
 
-char* platform::itoa(int value, char* buffer, int radix)
+char* platform::itoa(i32 value, char* buffer, i32 radix)
 {
 	char     digits[33];
-	int      count = 0;
-	unsigned rest = static_cast<unsigned>(value);
+	i32      count = 0;
+	u32 rest = static_cast<u32>(value);
 	char*    at = buffer;
 
 	if (radix == 10 && value < 0)
@@ -87,10 +87,10 @@ char* platform::itoa(int value, char* buffer, int radix)
 	}
 	do
 	{
-		unsigned digit = rest % static_cast<unsigned>(radix);
+		u32 digit = rest % static_cast<u32>(radix);
 
 		digits[count++] = static_cast<char>(digit < 10 ? '0' + digit : 'a' + digit - 10);
-		rest /= static_cast<unsigned>(radix);
+		rest /= static_cast<u32>(radix);
 	} while (rest != 0);
 	while (count > 0)
 		*at++ = digits[--count];
@@ -98,13 +98,13 @@ char* platform::itoa(int value, char* buffer, int radix)
 	return buffer;
 }
 
-int platform::vsnprintf(char* buffer, size_t size, char const* format, va_list arguments)
+i32 platform::vsnprintf(char* buffer, size_t size, char const* format, va_list arguments)
 {
 	va_list copy;
 
 	va_copy(copy, arguments);
 
-	int length = std::vsnprintf(nullptr, 0, format, copy);
+	i32 length = std::vsnprintf(nullptr, 0, format, copy);
 
 	va_end(copy);
 	if (length < 0)
@@ -124,13 +124,13 @@ int platform::vsnprintf(char* buffer, size_t size, char const* format, va_list a
 	return static_cast<size_t>(length) == size ? length : -1;
 }
 
-int platform::snprintf(char* buffer, size_t size, char const* format, ...)
+i32 platform::snprintf(char* buffer, size_t size, char const* format, ...)
 {
 	va_list arguments;
 
 	va_start(arguments, format);
 
-	int result = platform::vsnprintf(buffer, size, format, arguments);
+	i32 result = platform::vsnprintf(buffer, size, format, arguments);
 
 	va_end(arguments);
 	return result;

@@ -41,7 +41,7 @@ namespace
 		return true;
 	}
 
-	bool number(std::string const& word, long long& value)
+	bool number(std::string const& word, i64& value)
 	{
 		char* end = nullptr;
 
@@ -110,7 +110,7 @@ bool parse_replay(std::string const& text, std::vector<t_replay_action>& actions
 {
 	std::istringstream input(text);
 	std::string        line;
-	int                line_number = 0;
+	i32                line_number = 0;
 	std::uint32_t      previous = 0;
 
 	actions.clear();
@@ -132,7 +132,7 @@ bool parse_replay(std::string const& text, std::vector<t_replay_action>& actions
 		if (parts.size() < 2)
 			return fail("a time and an action are needed");
 
-		long long  time;
+		i64  time;
 		bool const relative = parts[0][0] == '+';
 
 		if (!number(relative ? parts[0].substr(1) : parts[0], time) || time < 0)
@@ -177,13 +177,13 @@ bool parse_replay(std::string const& text, std::vector<t_replay_action>& actions
 			break;
 		case t_verb::point:
 		{
-			long long x;
-			long long y;
+			i64 x;
+			i64 y;
 
 			if (parts.size() != 4 || !number(parts[2], x) || !number(parts[3], y))
 				return fail("x and y are expected");
-			action.x = static_cast<int>(x);
-			action.y = static_cast<int>(y);
+			action.x = static_cast<i32>(x);
+			action.y = static_cast<i32>(y);
 			break;
 		}
 		case t_verb::name_of:
@@ -205,15 +205,15 @@ bool parse_replay(std::string const& text, std::vector<t_replay_action>& actions
 			break;
 		case t_verb::amount:
 		{
-			long long amount = 0;
+			i64 amount = 0;
 
 			if (parts.size() > 3 || (parts.size() == 3 && !number(parts[2], amount)) || amount < 0
-			    || (parts.size() == 2 && verb->kind != t_kind::exit))
+       || (parts.size() == 2 && verb->kind != t_kind::exit))
 				return fail("a number is expected");
 			if (verb->kind == t_kind::date && at != 0)
 				return fail("the date belongs at time 0");
 			action.amount = amount;
-			action.status = static_cast<int>(amount);
+			action.status = static_cast<i32>(amount);
 			break;
 		}
 		}
@@ -246,7 +246,7 @@ std::string format_action(t_replay_action const& action)
 		{
 			char typed[16];
 
-			std::snprintf(typed, sizeof(typed), " U+%04X", static_cast<unsigned>(action.typed));
+			std::snprintf(typed, sizeof(typed), " U+%04X", static_cast<u32>(action.typed));
 			line += typed;
 		}
 		break;

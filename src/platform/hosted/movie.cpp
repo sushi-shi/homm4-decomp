@@ -32,24 +32,24 @@ namespace
 	};
 
 	// The sound's buffer holds four seconds and is written at most half of that ahead.
-	int const k_buffer_seconds = 4;
-	int const k_full_volume = 32768;
-	int const k_silence = -10000;
+	i32 const k_buffer_seconds = 4;
+	i32 const k_full_volume = 32768;
+	i32 const k_silence = -10000;
 
 	// A picture's luminance and colour differences as red, green and blue, with the arithmetic of binkw32.dll: each
 	// term has 15 bits behind the point and is cut off towards zero, and the colour of a pixel is that of the nearest
 	// of the half as many colour samples.
 	struct t_colours
 	{
-		int luminance[256];
-		int red_of_red_difference[256];
-		int green_of_red_difference[256];
-		int green_of_blue_difference[256];
-		int blue_of_blue_difference[256];
+		i32 luminance[256];
+		i32 red_of_red_difference[256];
+		i32 green_of_red_difference[256];
+		i32 green_of_blue_difference[256];
+		i32 blue_of_blue_difference[256];
 
 		t_colours()
 		{
-			for (int i = 0; i < 256; i++)
+			for (i32 i = 0; i < 256; i++)
 			{
 				luminance[i] = std::max(i - 16, 0) * 0x950a / 32768;
 				red_of_red_difference[i] = (i - 128) * 0xcc4b / 32768;
@@ -61,7 +61,7 @@ namespace
 	};
 
 	// Five bits of red, six of green, five of blue.
-	std::uint16_t pixel(int red, int green, int blue)
+	std::uint16_t pixel(i32 red, i32 green, i32 blue)
 	{
 		return std::clamp(red, 0, 255) >> 3 << 11 | std::clamp(green, 0, 255) >> 2 << 5 | std::clamp(blue, 0, 255) >> 3;
 	}
@@ -71,8 +71,8 @@ struct platform::t_movie
 {
 	std::unique_ptr<film::t_decoder> decoder;
 	// The picture that is decoded next, from 1, and how often the film came to its first picture again.
-	int  frame_number = 1;
-	int  rounds = 0;
+	i32  frame_number = 1;
+	i32  rounds = 0;
 	bool has_picture = false;
 	// Whether the last picture decoded.
 	bool is_changed = false;
@@ -117,7 +117,7 @@ struct platform::t_movie
 	// the next round's sound starts with its first picture.
 	void end_round()
 	{
-		int          channels = format().sound_channels;
+		i32          channels = format().sound_channels;
 		std::int64_t waiting = samples.size() / channels;
 		std::int64_t end = static_cast<std::int64_t>(++rounds) * format().frame_count * format().rate_divisor
 		                 * format().samples_per_second / format().rate;
@@ -135,8 +135,8 @@ struct platform::t_movie
 		if (sound == nullptr || !has_started)
 			return;
 
-		int          channels = format().sound_channels;
-		int          frame_size = channels * sizeof(std::int16_t);
+		i32          channels = format().sound_channels;
+		i32          frame_size = channels * sizeof(std::int16_t);
 		std::int64_t buffer_frames = k_buffer_seconds * format().samples_per_second;
 		std::int64_t playing = static_cast<std::int64_t>(elapsed(host::clock_unread())) * format().samples_per_second / 1000;
 		std::int64_t waiting = samples.size() / channels;
@@ -163,10 +163,10 @@ struct platform::t_movie
 
 namespace platform
 {
-	t_movie* open_movie(FILE* file, bool selects_sound_track, int sound_track)
+	t_movie* open_movie(FILE* file, bool selects_sound_track, i32 sound_track)
 	{
 		std::unique_ptr<film::t_decoder> decoder
-			= film::t_decoder::open(file, selects_sound_track ? std::optional<int>(sound_track) : std::nullopt);
+			= film::t_decoder::open(file, selects_sound_track ? std::optional<i32>(sound_track) : std::nullopt);
 
 		if (decoder == nullptr)
 			return nullptr;
@@ -177,7 +177,7 @@ namespace platform
 		movie->decoder = std::move(decoder);
 		if (format.sound_channels != 0)
 			movie->sound.reset(create_sound_buffer(format.sound_channels, format.samples_per_second, 8 * sizeof(std::int16_t),
-			                                       k_buffer_seconds * format.samples_per_second * format.sound_channels
+                                          k_buffer_seconds * format.samples_per_second * format.sound_channels
 			                                           * sizeof(std::int16_t)));
 		return movie;
 	}
@@ -187,27 +187,27 @@ namespace platform
 		delete movie;
 	}
 
-	int movie_width(t_movie* movie)
+	i32 movie_width(t_movie* movie)
 	{
 		return movie->format().width;
 	}
 
-	int movie_height(t_movie* movie)
+	i32 movie_height(t_movie* movie)
 	{
 		return movie->format().height;
 	}
 
-	int movie_frame_count(t_movie* movie)
+	i32 movie_frame_count(t_movie* movie)
 	{
 		return movie->format().frame_count;
 	}
 
-	int movie_frame_number(t_movie* movie)
+	i32 movie_frame_number(t_movie* movie)
 	{
 		return movie->frame_number;
 	}
 
-	int movie_frame_rate(t_movie* movie)
+	i32 movie_frame_rate(t_movie* movie)
 	{
 		return movie->format().rate;
 	}
@@ -251,7 +251,7 @@ namespace platform
 		movie->write_sound();
 	}
 
-	void copy_movie_frame(t_movie* movie, std::uint16_t* pixels, int pitch, int height)
+	void copy_movie_frame(t_movie* movie, std::uint16_t* pixels, i32 pitch, i32 height)
 	{
 		static t_colours const colours;
 
@@ -259,36 +259,36 @@ namespace platform
 			return;
 
 		film::t_picture const& picture = movie->decoder->picture();
-		int                    width = movie->format().width;
+		i32                    width = movie->format().width;
 
 		height = std::min(height, movie->format().height);
-		for (int y = 0; y < height; y++)
+		for (i32 y = 0; y < height; y++)
 		{
 			std::uint8_t const* luminance = picture.luminance.data + y * picture.luminance.pitch;
 			std::uint8_t const* blue_difference = picture.blue_difference.data + y / 2 * picture.blue_difference.pitch;
 			std::uint8_t const* red_difference = picture.red_difference.data + y / 2 * picture.red_difference.pitch;
 			std::uint16_t*      row = reinterpret_cast<std::uint16_t*>(reinterpret_cast<char*>(pixels) + y * pitch);
 
-			for (int x = 0; x < width; x++)
+			for (i32 x = 0; x < width; x++)
 			{
-				int light = colours.luminance[luminance[x]];
-				int blue = blue_difference[x / 2];
-				int red = red_difference[x / 2];
+				i32 light = colours.luminance[luminance[x]];
+				i32 blue = blue_difference[x / 2];
+				i32 red = red_difference[x / 2];
 
 				row[x] = pixel(light + colours.red_of_red_difference[red],
-				               light - colours.green_of_red_difference[red] - colours.green_of_blue_difference[blue],
-				               light + colours.blue_of_blue_difference[blue]);
+                   light - colours.green_of_red_difference[red] - colours.green_of_blue_difference[blue],
+                   light + colours.blue_of_blue_difference[blue]);
 			}
 		}
 	}
 
 	// FFmpeg's decoder does not say what a picture changed, so it is all of it.
-	int movie_changed_rect_count(t_movie* movie)
+	i32 movie_changed_rect_count(t_movie* movie)
 	{
 		return movie->is_changed ? 1 : 0;
 	}
 
-	t_movie_rect movie_changed_rect(t_movie* movie, int)
+	t_movie_rect movie_changed_rect(t_movie* movie, i32)
 	{
 		return { 0, 0, movie->format().width, movie->format().height };
 	}
@@ -318,11 +318,11 @@ namespace platform
 			play_sound_buffer(movie->sound.get(), true);
 	}
 
-	void set_movie_volume(t_movie* movie, int volume)
+	void set_movie_volume(t_movie* movie, i32 volume)
 	{
 		if (movie->sound == nullptr)
 			return;
 		set_sound_buffer_volume(movie->sound.get(),
-		                        volume <= 0 ? k_silence : std::lround(2000.0 * std::log10(volume / double(k_full_volume))));
+                          volume <= 0 ? k_silence : std::lround(2000.0 * std::log10(volume / double(k_full_volume))));
 	}
 }

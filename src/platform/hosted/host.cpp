@@ -38,10 +38,10 @@ namespace
 	std::uint32_t const k_clock_start = 1000000;
 	// A task that reads the clock this often without waiting is polling it; the clock moves on by a millisecond so
 	// that it can finish.
-	int const k_reads_per_millisecond = 10000;
+	i32 const k_reads_per_millisecond = 10000;
 
 	std::uint32_t g_now = k_clock_start;
-	int           g_reads = 0;
+	i32           g_reads = 0;
 	// Each wait also lasts that long on the host.
 	bool g_paced = true;
 	// The host's time that the clock's start stands for. When the game computes, the host gets ahead. With a

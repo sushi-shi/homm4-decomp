@@ -15,13 +15,15 @@
 #include <optional>
 #include <vector>
 
+#include "fixed_ints.h"
+
 namespace platform::film
 {
 	// One of the three parts of a picture. The rows are pitch bytes apart.
 	struct t_plane
 	{
 		std::uint8_t const* data;
-		int                 pitch;
+		i32                 pitch;
 	};
 
 	// The colour differences have half the width and half the height: one value for four pixels.
@@ -34,15 +36,15 @@ namespace platform::film
 
 	struct t_format
 	{
-		int width;
-		int height;
-		int frame_count;
+		i32 width;
+		i32 height;
+		i32 frame_count;
 		// Pictures a second, as two numbers of the file: 15 and 1.
-		int rate;
-		int rate_divisor;
+		i32 rate;
+		i32 rate_divisor;
 		// 0 channels: the film is silent, or has no track of the wanted number.
-		int sound_channels;
-		int samples_per_second;
+		i32 sound_channels;
+		i32 samples_per_second;
 	};
 
 	class t_decoder
@@ -51,7 +53,7 @@ namespace platform::film
 		// Null, with a report, if no Bink film starts where the file stands. The file stays the caller's and must
 		// stay open as long as the decoder. With a number the sound is the track of that number, otherwise the
 		// first.
-		static std::unique_ptr<t_decoder> open(FILE* file, std::optional<int> sound_track);
+		static std::unique_ptr<t_decoder> open(FILE* file, std::optional<i32> sound_track);
 		~t_decoder();
 		t_decoder(t_decoder const&) = delete;
 		t_decoder& operator=(t_decoder const&) = delete;

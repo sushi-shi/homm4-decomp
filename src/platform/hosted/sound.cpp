@@ -32,9 +32,9 @@
 
 struct platform::t_sound_buffer
 {
-	int                       channels;
-	int                       frames_per_second;
-	int                       bytes_per_sample;
+	i32                       channels;
+	i32                       frames_per_second;
+	i32                       bytes_per_sample;
 	std::vector<std::uint8_t> bytes;
 
 	// --- On the game's clock ---
@@ -44,8 +44,8 @@ struct platform::t_sound_buffer
 	// The clock when it began to play at the frame `origin`. While it does not play it stands at `origin`.
 	std::uint32_t started = 0;
 	std::int64_t  origin = 0;
-	int           volume = 0;
-	int           balance = 0;
+	i32           volume = 0;
+	i32           balance = 0;
 	// The frame behind the part that the game writes between lock and unlock, counted on through the laps of the
 	// buffer.
 	std::int64_t locked_end = 0;
@@ -68,10 +68,10 @@ struct platform::t_sound_buffer
 	std::vector<std::uint8_t> kept;
 	std::int64_t              kept_first = 0;
 	// 65536 is the full volume.
-	int left_gain = 0;
-	int right_gain = 0;
+	i32 left_gain = 0;
+	i32 right_gain = 0;
 
-	int frame_size() const
+	i32 frame_size() const
 	{
 		return channels * bytes_per_sample;
 	}
@@ -105,9 +105,9 @@ namespace
 	};
 
 	std::int64_t const k_whole_buffer = std::numeric_limits<std::int64_t>::max();
-	int const          k_full_gain = 65536;
-	int const          k_silence = -10000; // DirectSound's DSBVOLUME_MIN
-	int const          k_wave_header_size = 44;
+	i32 const          k_full_gain = 65536;
+	i32 const          k_silence = -10000; // DirectSound's DSBVOLUME_MIN
+	i32 const          k_wave_header_size = 44;
 
 	t_output                             g_output = k_output_none;
 	std::unique_ptr<FILE, t_close_file>  g_file;
@@ -154,7 +154,7 @@ namespace
 	}
 
 	// Hundredths of a decibel below the full volume, as a factor.
-	int gain(int millibels)
+	i32 gain(i32 millibels)
 	{
 		if (millibels <= k_silence)
 			return 0;
@@ -187,7 +187,7 @@ namespace
 	}
 
 	// One sample of a frame as 16 bits: from what was kept of it, or from the buffer.
-	int sample(t_sound_buffer const& buffer, std::int64_t frame, int channel)
+	i32 sample(t_sound_buffer const& buffer, std::int64_t frame, i32 channel)
 	{
 		std::uint8_t const* bytes = frame < buffer.kept_end()
 		                              ? &buffer.kept[(frame - buffer.kept_first) * buffer.frame_size()]
@@ -205,11 +205,11 @@ namespace
 	}
 
 	// Adds the next frames of a buffer to the mix. False when the device has played it to its end.
-	bool add(t_sound_buffer& buffer, std::int32_t* sum, int frames)
+	bool add(t_sound_buffer& buffer, std::int32_t* sum, i32 frames)
 	{
 		std::int64_t end = buffer.loops ? buffer.written_end : std::min(buffer.written_end, buffer.frame_count());
 
-		for (int i = 0; i < frames; i++)
+		for (i32 i = 0; i < frames; i++)
 		{
 			if (!buffer.loops && buffer.heard_frame >= buffer.frame_count())
 				return false;
@@ -221,14 +221,14 @@ namespace
 
 			// Between two frames the sample lies on the line from one to the other.
 			std::int64_t next = buffer.heard_frame + 1 < end ? buffer.heard_frame + 1 : buffer.heard_frame;
-			int          values[audio::k_channels];
+			i32          values[audio::k_channels];
 
-			for (int channel = 0; channel < buffer.channels; channel++)
+			for (i32 channel = 0; channel < buffer.channels; channel++)
 			{
-				int here = sample(buffer, buffer.heard_frame, channel);
-				int there = sample(buffer, next, channel);
+				i32 here = sample(buffer, buffer.heard_frame, channel);
+				i32 there = sample(buffer, next, channel);
 
-				values[channel] = here + (there - here) * static_cast<int>(buffer.heard_fraction >> 1) / 32768;
+				values[channel] = here + (there - here) * static_cast<i32>(buffer.heard_fraction >> 1) / 32768;
 			}
 			if (buffer.channels == 1)
 				values[1] = values[0];
@@ -243,14 +243,14 @@ namespace
 
 	void put_32(std::uint8_t* bytes, std::uint32_t value)
 	{
-		for (int i = 0; i < 4; i++)
+		for (i32 i = 0; i < 4; i++)
 			bytes[i] = value >> 8 * i;
 	}
 
 	// The header of a WAV file with so many bytes of samples.
 	void write_wave_header(std::uint32_t size)
 	{
-		int const    frame_size = audio::k_channels * sizeof(std::int16_t);
+		i32 const    frame_size = audio::k_channels * sizeof(std::int16_t);
 		std::uint8_t header[k_wave_header_size] = { 'R', 'I', 'F', 'F', 0, 0, 0, 0, 'W', 'A', 'V', 'E', 'f', 'm', 't', ' ',
 			                                        16, 0, 0, 0, 1, 0, audio::k_channels, 0 };
 
@@ -267,7 +267,7 @@ namespace
 	}
 }
 
-void audio::mix(std::int16_t* samples, int frames)
+void audio::mix(std::int16_t* samples, i32 frames)
 {
 	// Never given back, as the block of the device that asks for the mix (sdl3/audio.cpp).
 	static std::vector<std::int32_t>& sum = *new std::vector<std::int32_t>;
@@ -287,7 +287,7 @@ void audio::mix(std::int16_t* samples, int frames)
 			delete buffer;
 	}
 	// What is louder than 16 bits hold is held there, as a sound card does.
-	for (int i = 0; i < frames * k_channels; i++)
+	for (i32 i = 0; i < frames * k_channels; i++)
 		samples[i] = std::clamp(sum[i], -32768, 32767);
 }
 
@@ -351,7 +351,7 @@ void close_sound()
 	g_heard.clear();
 }
 
-t_sound_buffer* create_sound_buffer(int channels, int samples_per_second, int bits_per_sample, int size)
+t_sound_buffer* create_sound_buffer(i32 channels, i32 samples_per_second, i32 bits_per_sample, i32 size)
 {
 	t_sound_buffer* buffer = new t_sound_buffer;
 
@@ -376,7 +376,7 @@ void release_sound_buffer(t_sound_buffer* buffer)
 		delete buffer;
 }
 
-void* lock_sound_buffer(t_sound_buffer* buffer, int offset, int size)
+void* lock_sound_buffer(t_sound_buffer* buffer, i32 offset, i32 size)
 {
 	audio::render();
 	settle(*buffer);
@@ -411,7 +411,7 @@ void* lock_sound_buffer(t_sound_buffer* buffer, int offset, int size)
 
 	if (ahead > count / 2)
 		ahead -= count;
-	buffer->locked_end = size == static_cast<int>(buffer->bytes.size()) ? k_whole_buffer
+	buffer->locked_end = size == static_cast<i32>(buffer->bytes.size()) ? k_whole_buffer
 	                                                                     : now + ahead + size / buffer->frame_size();
 	return &buffer->bytes[offset];
 }
@@ -471,13 +471,13 @@ bool sound_buffer_is_playing(t_sound_buffer* buffer)
 	return buffer->is_playing;
 }
 
-int sound_buffer_position(t_sound_buffer* buffer)
+i32 sound_buffer_position(t_sound_buffer* buffer)
 {
 	settle(*buffer);
 	return frame_now(*buffer) % buffer->frame_count() * buffer->frame_size();
 }
 
-void set_sound_buffer_volume(t_sound_buffer* buffer, int volume)
+void set_sound_buffer_volume(t_sound_buffer* buffer, i32 volume)
 {
 	audio::render();
 
@@ -487,7 +487,7 @@ void set_sound_buffer_volume(t_sound_buffer* buffer, int volume)
 	set_gains(*buffer);
 }
 
-void set_sound_buffer_balance(t_sound_buffer* buffer, int balance)
+void set_sound_buffer_balance(t_sound_buffer* buffer, i32 balance)
 {
 	audio::render();
 
@@ -497,7 +497,7 @@ void set_sound_buffer_balance(t_sound_buffer* buffer, int balance)
 	set_gains(*buffer);
 }
 
-int sound_buffer_balance(t_sound_buffer* buffer)
+i32 sound_buffer_balance(t_sound_buffer* buffer)
 {
 	return buffer->balance;
 }

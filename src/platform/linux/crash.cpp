@@ -14,7 +14,7 @@
 
 namespace
 {
-	void put(int descriptor, char const* text)
+	void put(i32 descriptor, char const* text)
 	{
 		std::size_t length = std::strlen(text);
 
@@ -29,7 +29,7 @@ namespace
 		}
 	}
 
-	void put_number(int descriptor, std::uint64_t value, unsigned base)
+	void put_number(i32 descriptor, std::uint64_t value, u32 base)
 	{
 		char  text[32];
 		char* at = text + sizeof(text) - 1;
@@ -55,11 +55,11 @@ namespace
 	char g_stack[1 << 16];
 
 	// The executable mappings place the addresses of the backtrace.
-	void describe_addresses(int descriptor)
+	void describe_addresses(i32 descriptor)
 	{
 		put(descriptor, "Executable mappings:\n");
 
-		int const   maps = open("/proc/self/maps", O_RDONLY);
+		i32 const   maps = open("/proc/self/maps", O_RDONLY);
 		static char line[1024];
 		std::size_t length = 0;
 
@@ -79,15 +79,15 @@ namespace
 		put(descriptor, "\naddr2line -f -C -e heroes4 <offset> names the lines.\n");
 	}
 
-	void on_signal(int signal, siginfo_t* info, void*)
+	void on_signal(i32 signal, siginfo_t* info, void*)
 	{
 		bool const fault = signal != SIGTERM && signal != SIGINT && signal != SIGHUP;
-		int const  descriptor = open(g_report_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+		i32 const  descriptor = open(g_report_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 
 		if (descriptor >= 0)
 		{
 			put(descriptor, fault ? "Heroes IV crashed: signal " : "Heroes IV was stopped: signal ");
-			put_number(descriptor, static_cast<unsigned>(signal), 10);
+			put_number(descriptor, static_cast<u32>(signal), 10);
 			put(descriptor, " (");
 			put(descriptor, strsignal(signal));
 			put(descriptor, ")");
@@ -147,9 +147,9 @@ void platform::system::install_crash_handler(std::string const& report_path, std
 	sigemptyset(&action.sa_mask);
 	// AddressSanitizer reports faults itself.
 #if !defined(__has_feature) || !__has_feature(address_sanitizer)
-	for (int signal : { SIGSEGV, SIGBUS, SIGFPE, SIGILL, SIGABRT })
+	for (i32 signal : { SIGSEGV, SIGBUS, SIGFPE, SIGILL, SIGABRT })
 		sigaction(signal, &action, nullptr);
 #endif
-	for (int signal : { SIGTERM, SIGINT, SIGHUP })
+	for (i32 signal : { SIGTERM, SIGINT, SIGHUP })
 		sigaction(signal, &action, nullptr);
 }

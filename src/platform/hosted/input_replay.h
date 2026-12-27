@@ -28,6 +28,8 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
+
 namespace platform
 {
 	struct t_replay_action
@@ -53,16 +55,16 @@ namespace platform
 
 		std::uint32_t time = 0;
 		t_kind        kind = t_kind::move;
-		int           x = 0;
-		int           y = 0;
+		i32           x = 0;
+		i32           y = 0;
 		// The name of the key or of the screenshot, or the typed text.
 		std::string name;
 		// The character a key-down types, in Unicode; 0 for none.
 		std::uint32_t typed = 0;
-		int           status = 0;
+		i32           status = 0;
 		// The seconds of a date or the milliseconds of an advance.
 		std::int64_t amount = 0;
-		int          line = 0;
+		i32          line = 0;
 	};
 
 	// Reads a script. On failure returns false and describes the first bad line in error.

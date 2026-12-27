@@ -1,5 +1,7 @@
 #include "../hosted/writer.h"
 
+#include "fixed_ints.h"
+
 #include <chrono>
 #include <condition_variable>
 #include <mutex>
@@ -84,7 +86,7 @@ void t_writer::flush()
 
 void t_writer::finish()
 {
-	for (int i = 0; i < 1000; ++i)
+	for (i32 i = 0; i < 1000; ++i)
 	{
 		if (m_state->mutex.try_lock())
 		{

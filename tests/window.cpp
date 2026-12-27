@@ -131,8 +131,8 @@ i32 game_main(char const* command_line)
 {
 	uint32_t const start = platform::milliseconds();
 
-	std::printf("arguments [%s], time of day %lld, random %d\n", command_line,
-             static_cast<i64>(platform::current_time()), platform::msvc_rand());
+	std::printf("arguments [%s], time of day %jd, random %d\n", command_line,
+             static_cast<intmax_t>(platform::current_time()), platform::msvc_rand());
 	try_files_and_settings();
 	platform::open_window("Heroes IV: the platform's window");
 	platform::open_screen(k_width, k_height, std::strstr(command_line, "full") != nullptr);

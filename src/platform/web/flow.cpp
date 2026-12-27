@@ -51,7 +51,7 @@ t_flow::t_flow(std::function<void()> body, t_flow& back)
 	m_state->stack.resize(k_stack);
 	m_state->unwound.resize(k_unwound);
 	emscripten_fiber_init(&m_state->fiber, t_state::enter, m_state.get(), m_state->stack.data(), m_state->stack.size(),
-	                      m_state->unwound.data(), m_state->unwound.size());
+                       m_state->unwound.data(), m_state->unwound.size());
 }
 
 t_flow::~t_flow() = default;

@@ -17,10 +17,12 @@
 #include <optional>
 #include <string>
 
+#include "fixed_ints.h"
+
 namespace platform::session
 {
 	// How many sessions the player's folder keeps, the new one included.
-	int const k_kept_sessions = 5;
+	i32 const k_kept_sessions = 5;
 
 	// Opens a new session folder in the player's folder, removes the oldest beyond k_kept_sessions and installs the
 	// crash handler. Gives the path of the recording to write, or nothing if there can be no folder.

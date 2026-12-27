@@ -92,7 +92,7 @@ std::optional<std::string> startup(std::string const& user_root)
 	std::string const name = stamp("%Y-%m-%d_%H-%M-%S");
 	fs::path          folder = sessions / name;
 
-	for (int suffix = 2; fs::exists(folder, error); ++suffix)
+	for (i32 suffix = 2; fs::exists(folder, error); ++suffix)
 		folder = sessions / (name + "-" + std::to_string(suffix));
 	if (!fs::create_directories(folder / "start", error))
 	{
@@ -121,7 +121,7 @@ void describe_host()
 	char const* video = SDL_GetCurrentVideoDriver();
 
 	host::log("SDL %d.%d.%d, video driver %s", SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_MICRO_VERSION,
-	          video != nullptr ? video : "none");
+           video != nullptr ? video : "none");
 }
 
 void log(char const* line)

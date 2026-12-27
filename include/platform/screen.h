@@ -10,6 +10,8 @@
 
 #include <stdint.h>
 
+#include "fixed_ints.h"
+
 namespace platform
 {
 	uint16_t const k_red_mask = 0xf800;
@@ -18,10 +20,10 @@ namespace platform
 
 	// The game's three sizes are 800x600, 1024x768 and 1280x1024. Called again, it changes the size or the kind;
 	// the screen is black afterwards. full_screen: without a frame, over the whole monitor.
-	void open_screen(int width, int height, bool full_screen);
+	void open_screen(i32 width, i32 height, bool full_screen);
 
 	// Copies a rectangle that lies inside the screen. The rows of the source are pitch bytes apart.
-	void copy_to_screen(int x, int y, int width, int height, uint16_t const* pixels, int pitch);
+	void copy_to_screen(i32 x, i32 y, i32 width, i32 height, uint16_t const* pixels, i32 pitch);
 }
 
 #endif

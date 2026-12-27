@@ -37,7 +37,7 @@ namespace
 	struct t_key
 	{
 		SDL_Scancode scancode;
-		int          virtual_key;
+		i32          virtual_key;
 	};
 
 	// The keys of a US keyboard. Letters and digits follow below the table.
@@ -109,7 +109,7 @@ namespace
 	};
 
 	// 0 for a key that the game has no number for.
-	int virtual_key_of(SDL_Scancode scancode)
+	i32 virtual_key_of(SDL_Scancode scancode)
 	{
 		if (scancode >= SDL_SCANCODE_A && scancode <= SDL_SCANCODE_Z)
 			return 'A' + (scancode - SDL_SCANCODE_A);
@@ -173,7 +173,7 @@ namespace
 		case SDLK_DELETE:
 			return SDL_SCANCODE_DELETE;
 		}
-		for (int i = 0; k_signs[i] != 0; ++i)
+		for (i32 i = 0; k_signs[i] != 0; ++i)
 		{
 			if (k_signs[i] == character)
 				return k_sign_keys[i];
@@ -225,11 +225,11 @@ namespace
 	};
 
 	// 0 if the game's code page has no such character.
-	int in_code_page(std::uint32_t character)
+	i32 in_code_page(std::uint32_t character)
 	{
 		if (character < 0x80 || (character >= 0xa0 && character <= 0xff))
-			return static_cast<int>(character);
-		for (int i = 0; i < 32; ++i)
+			return static_cast<i32>(character);
+		for (i32 i = 0; i < 32; ++i)
 		{
 			if (k_code_page_80[i] == character)
 				return 0x80 + i;
@@ -243,8 +243,8 @@ namespace
 	SDL_Renderer* g_renderer = nullptr;
 	SDL_Texture*  g_texture = nullptr;
 	std::string   g_title;
-	int           g_width = 0;
-	int           g_height = 0;
+	i32           g_width = 0;
+	i32           g_height = 0;
 	// The pixels that the player sees, and the handler of a crash writes: never moved while the size stays.
 	std::vector<std::uint16_t> g_screen;
 	bool                       g_dirty = false;
@@ -255,8 +255,8 @@ namespace
 
 	std::deque<t_event> g_events;
 	bool                g_down[256];
-	int                 g_mouse_x = 0;
-	int                 g_mouse_y = 0;
+	i32                 g_mouse_x = 0;
+	i32                 g_mouse_y = 0;
 	bool                g_left_down = false;
 	bool                g_right_down = false;
 	bool                g_active = false;
@@ -269,8 +269,8 @@ namespace
 	{
 		bool          is_right;
 		std::uint32_t time;
-		int           x;
-		int           y;
+		i32           x;
+		i32           y;
 	};
 
 	// The press that the next one can double.
@@ -308,7 +308,7 @@ namespace
 	{
 		if (g_recording->packed != nullptr)
 		{
-			gzwrite(g_recording->packed, const_cast<char*>(text.data()), static_cast<unsigned>(text.size()));
+			gzwrite(g_recording->packed, const_cast<char*>(text.data()), static_cast<u32>(text.size()));
 			gzflush(g_recording->packed, Z_SYNC_FLUSH);
 		}
 		else
@@ -339,7 +339,7 @@ namespace
 		return event;
 	}
 
-	void key_event(t_event_kind kind, int key)
+	void key_event(t_event_kind kind, i32 key)
 	{
 		t_event event = {};
 
@@ -348,14 +348,14 @@ namespace
 		g_events.push_back(event);
 	}
 
-	void mouse_move(int x, int y)
+	void mouse_move(i32 x, i32 y)
 	{
 		g_mouse_x = x;
 		g_mouse_y = y;
 		g_events.push_back(mouse_event(k_event_mouse_move));
 	}
 
-	void mouse_button(bool is_right, bool is_down, int x, int y)
+	void mouse_button(bool is_right, bool is_down, i32 x, i32 y)
 	{
 		g_mouse_x = x;
 		g_mouse_y = y;
@@ -382,7 +382,7 @@ namespace
 	// control character of Return, Backspace, Tab, Escape and of a letter with Ctrl. With Alt it types nothing.
 	void key_change(SDL_Scancode scancode, bool is_down, std::uint32_t typed)
 	{
-		int const key = virtual_key_of(scancode);
+		i32 const key = virtual_key_of(scancode);
 
 		if (key == 0)
 			return;
@@ -391,10 +391,10 @@ namespace
 		if (!is_down || g_down[VK_MENU])
 			return;
 
-		int character = in_code_page(typed);
+		i32 character = in_code_page(typed);
 
 		if (typed != 0 && character == 0)
-			report("character", "the game's code page has no U+%04X", static_cast<unsigned>(typed));
+			report("character", "the game's code page has no U+%04X", static_cast<u32>(typed));
 		if (key == VK_RETURN || key == VK_BACK || key == VK_TAB || key == VK_ESCAPE)
 			character = key;
 		else if (g_down[VK_CONTROL] && key >= 'A' && key <= 'Z')
@@ -431,7 +431,7 @@ namespace
 			if (action.x != g_mouse_x || action.y != g_mouse_y)
 				mouse_move(action.x, action.y);
 			mouse_button(action.kind == t_kind::right_down || action.kind == t_kind::right_up,
-			             action.kind == t_kind::left_down || action.kind == t_kind::right_down, action.x, action.y);
+                action.kind == t_kind::left_down || action.kind == t_kind::right_down, action.x, action.y);
 			break;
 		case t_kind::key_down:
 		case t_kind::key_up:
@@ -445,7 +445,7 @@ namespace
 		}
 		case t_kind::type:
 			for (char character : action.name)
-				key_event(k_event_character, static_cast<unsigned char>(character));
+				key_event(k_event_character, static_cast<u8>(character));
 			break;
 		case t_kind::shot:
 		{
@@ -560,7 +560,7 @@ namespace
 		pending.push_back(action);
 	}
 
-	t_replay_action host_action(t_kind kind, int x = 0, int y = 0)
+	t_replay_action host_action(t_kind kind, i32 x = 0, i32 y = 0)
 	{
 		t_replay_action action;
 
@@ -642,8 +642,8 @@ namespace
 				}
 				SDL_ConvertEventToRenderCoordinates(g_renderer, &event);
 
-				int const x = static_cast<int>(SDL_floorf(is_motion ? event.motion.x : event.button.x));
-				int const y = static_cast<int>(SDL_floorf(is_motion ? event.motion.y : event.button.y));
+				i32 const x = static_cast<i32>(SDL_floorf(is_motion ? event.motion.x : event.button.x));
+				i32 const y = static_cast<i32>(SDL_floorf(is_motion ? event.motion.y : event.button.y));
 
 				if (is_motion)
 					host_input(host_action(t_kind::move, x, y));
@@ -654,7 +654,7 @@ namespace
 
 					host_input(host_action(is_right ? (is_down ? t_kind::right_down : t_kind::right_up)
 					                                : (is_down ? t_kind::left_down : t_kind::left_up),
-					                       x, y));
+                            x, y));
 				}
 				break;
 			}
@@ -673,7 +673,7 @@ namespace
 			return false;
 
 		char buffer[65536];
-		int  got;
+		i32  got;
 
 		while ((got = gzread(file, buffer, sizeof(buffer))) > 0)
 			text.append(buffer, static_cast<std::size_t>(got));
@@ -709,12 +709,12 @@ namespace
 	}
 
 	// The header of a 24-bit BMP of the screen's size.
-	void bmp_header(unsigned char* header)
+	void bmp_header(u8* header)
 	{
 		std::uint32_t const image_bytes = static_cast<std::uint32_t>(g_width * 3 * g_height);
-		auto                put32 = [&](int at, std::uint32_t value) {
-            for (int i = 0; i < 4; ++i)
-                header[at + i] = static_cast<unsigned char>(value >> (8 * i));
+		auto                put32 = [&](i32 at, std::uint32_t value) {
+            for (i32 i = 0; i < 4; ++i)
+                header[at + i] = static_cast<u8>(value >> (8 * i));
         };
 
 		std::memset(header, 0, 54);
@@ -731,23 +731,23 @@ namespace
 	}
 
 	// One row of the screen as the BMP has it: blue, green, red.
-	void bmp_row(int y, unsigned char* row)
+	void bmp_row(i32 y, u8* row)
 	{
 		std::uint16_t const* pixels = &g_screen[static_cast<std::size_t>(y * g_width)];
 
-		for (int x = 0; x < g_width; ++x)
+		for (i32 x = 0; x < g_width; ++x)
 		{
-			int const r = (pixels[x] >> 11) & 0x1f;
-			int const g = (pixels[x] >> 5) & 0x3f;
-			int const b = pixels[x] & 0x1f;
+			i32 const r = (pixels[x] >> 11) & 0x1f;
+			i32 const g = (pixels[x] >> 5) & 0x3f;
+			i32 const b = pixels[x] & 0x1f;
 
-			row[x * 3 + 0] = static_cast<unsigned char>((b << 3) | (b >> 2));
-			row[x * 3 + 1] = static_cast<unsigned char>((g << 2) | (g >> 4));
-			row[x * 3 + 2] = static_cast<unsigned char>((r << 3) | (r >> 2));
+			row[x * 3 + 0] = static_cast<u8>((b << 3) | (b >> 2));
+			row[x * 3 + 1] = static_cast<u8>((g << 2) | (g >> 4));
+			row[x * 3 + 2] = static_cast<u8>((r << 3) | (r >> 2));
 		}
 	}
 
-	int const k_widest_screen = 1280;
+	i32 const k_widest_screen = 1280;
 
 	bool save_screen(std::string const& path)
 	{
@@ -756,12 +756,12 @@ namespace
 		if (file == nullptr)
 			return false;
 
-		unsigned char header[54];
-		unsigned char row[k_widest_screen * 3];
+		u8 header[54];
+		u8 row[k_widest_screen * 3];
 
 		bmp_header(header);
 		std::fwrite(header, 1, sizeof(header), file);
-		for (int y = g_height - 1; y >= 0; --y)
+		for (i32 y = g_height - 1; y >= 0; --y)
 		{
 			bmp_row(y, row);
 			std::fwrite(row, 1, static_cast<std::size_t>(g_width * 3), file);
@@ -904,7 +904,7 @@ void present()
 	}
 	g_dirty = false;
 	if (!SDL_UpdateTexture(g_texture, nullptr, g_screen.data(), g_width * 2) || !SDL_RenderClear(g_renderer)
-	    || !SDL_RenderTexture(g_renderer, g_texture, nullptr, nullptr) || !SDL_RenderPresent(g_renderer))
+     || !SDL_RenderTexture(g_renderer, g_texture, nullptr, nullptr) || !SDL_RenderPresent(g_renderer))
 		report("screen", "cannot be shown: %s", SDL_GetError());
 }
 
@@ -916,20 +916,20 @@ void present_standing()
 
 void save_screen_in_handler(char const* path)
 {
-	static unsigned char row[k_widest_screen * 3];
-	unsigned char        header[54];
+	static u8 row[k_widest_screen * 3];
+	u8        header[54];
 
 	if (g_width == 0)
 		return;
 
-	int const descriptor = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+	i32 const descriptor = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 
 	if (descriptor < 0)
 		return;
 	bmp_header(header);
 	if (write(descriptor, header, sizeof(header)) == static_cast<ssize_t>(sizeof(header)))
 	{
-		for (int y = g_height - 1; y >= 0; --y)
+		for (i32 y = g_height - 1; y >= 0; --y)
 		{
 			bmp_row(y, row);
 			if (write(descriptor, row, static_cast<std::size_t>(g_width * 3)) != static_cast<ssize_t>(g_width * 3))
@@ -973,13 +973,13 @@ void platform::wait_for_event(uint32_t milliseconds)
 	host::wait_for_event(milliseconds);
 }
 
-void platform::get_mouse_position(int& x, int& y)
+void platform::get_mouse_position(i32& x, i32& y)
 {
 	x = window::g_mouse_x;
 	y = window::g_mouse_y;
 }
 
-bool platform::is_key_down(int key)
+bool platform::is_key_down(i32 key)
 {
 	return window::g_down[key];
 }
@@ -987,7 +987,7 @@ bool platform::is_key_down(int key)
 // --- platform/screen.h ---------------------------------------------------------------------------------------------
 
 // The window is made with the first screen. A replay never fills the host's screen.
-void platform::open_screen(int width, int height, bool full_screen)
+void platform::open_screen(i32 width, i32 height, bool full_screen)
 {
 	using namespace window;
 
@@ -1003,7 +1003,7 @@ void platform::open_screen(int width, int height, bool full_screen)
 			return;
 		}
 		host::log("window %dx%d%s, renderer %s", width, height, fills ? " on the full screen" : "",
-		          SDL_GetRendererName(g_renderer));
+            SDL_GetRendererName(g_renderer));
 		// The window comes to the front, as Windows tells a program whose window is shown.
 		activate(true);
 	}
@@ -1039,15 +1039,15 @@ void platform::open_screen(int width, int height, bool full_screen)
 	g_changed_at = SDL_GetTicksNS();
 }
 
-void platform::copy_to_screen(int x, int y, int width, int height, uint16_t const* pixels, int pitch)
+void platform::copy_to_screen(i32 x, i32 y, i32 width, i32 height, uint16_t const* pixels, i32 pitch)
 {
 	using namespace window;
 
 	present_standing();
-	for (int row = 0; row < height; ++row)
+	for (i32 row = 0; row < height; ++row)
 	{
 		std::memcpy(&g_screen[static_cast<std::size_t>((y + row) * g_width + x)],
-		            reinterpret_cast<char const*>(pixels) + row * pitch, static_cast<std::size_t>(width) * 2);
+              reinterpret_cast<char const*>(pixels) + row * pitch, static_cast<std::size_t>(width) * 2);
 	}
 	if (!g_dirty)
 		g_changed_at = SDL_GetTicksNS();

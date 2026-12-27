@@ -94,7 +94,7 @@ std::optional<std::string> platform::system::installed_game()
 	return std::nullopt;
 }
 
-unsigned long platform::system::allocated_memory()
+u32 platform::system::allocated_memory()
 {
 	struct mallinfo2 const info = mallinfo2();
 

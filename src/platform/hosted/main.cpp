@@ -6,7 +6,7 @@
 #include <cstdlib>
 #include <string>
 
-int main(int argc, char** argv)
+i32 main(i32 argc, char** argv)
 {
 	if (!platform::host::startup())
 		return 1;
@@ -16,7 +16,7 @@ int main(int argc, char** argv)
 	// between them.
 	std::string command_line;
 
-	for (int i = 1; i < argc; ++i)
+	for (i32 i = 1; i < argc; ++i)
 	{
 		if (i > 1)
 			command_line += ' ';

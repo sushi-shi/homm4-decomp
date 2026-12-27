@@ -8,6 +8,8 @@
 #include <optional>
 #include <string>
 
+#include "fixed_ints.h"
+
 namespace platform::host
 {
 	// Reads HOMM4_DATA, HOMM4_USER_DATA, HOMM4_INPUT_REPLAY, HOMM4_INPUT_RECORD, HOMM4_REPLAY_PACE and
@@ -24,7 +26,7 @@ namespace platform::host
 
 	// platform::report of notice.h.
 	bool      reported();
-	int const k_reported_status = 70;
+	i32 const k_reported_status = 70;
 
 	// --- The clock ---------------------------------------------------------------------------------------------
 	//

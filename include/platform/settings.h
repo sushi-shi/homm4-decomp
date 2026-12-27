@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "fixed_ints.h"
+
 namespace platform
 {
 	enum t_settings_root
@@ -16,10 +18,10 @@ namespace platform
 	};
 
 	// False, with the value unchanged, if there is no such setting or it is of the other kind.
-	bool read_setting(t_settings_root root, char const* key, char const* name, int& value);
+	bool read_setting(t_settings_root root, char const* key, char const* name, i32& value);
 	bool read_setting(t_settings_root root, char const* key, char const* name, std::string& value);
 
-	void write_setting(t_settings_root root, char const* key, char const* name, int value);
+	void write_setting(t_settings_root root, char const* key, char const* name, i32 value);
 	void write_setting(t_settings_root root, char const* key, char const* name, char const* value);
 }
 

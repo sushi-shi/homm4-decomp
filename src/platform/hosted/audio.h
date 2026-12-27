@@ -8,16 +8,18 @@
 
 #include <cstdint>
 
+#include "fixed_ints.h"
+
 namespace platform::audio
 {
 	// A frame is one sample for each channel. The mix has 44100 frames a second of two samples of 16 bits, left
 	// and right.
-	int const k_frames_per_second = 44100;
-	int const k_channels = 2;
+	i32 const k_frames_per_second = 44100;
+	i32 const k_channels = 2;
 
 	// The next frames of the mix. The device calls it when it wants them: on Linux from a thread of the system,
 	// in a browser between two turns of the game.
-	void mix(std::int16_t* samples, int frames);
+	void mix(std::int16_t* samples, i32 frames);
 
 	// The system's device. False, with a line in the log, if there is none.
 	bool open_device();

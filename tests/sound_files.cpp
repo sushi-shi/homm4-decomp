@@ -394,16 +394,16 @@ i32 main(i32 argument_count, char** arguments)
 	for (fs::path const& archive : archives)
 		check_archive(archive, totals);
 
-	std::printf("%d sounds, %d of MP3 data, %d films with %lld pictures in %zu archives\n", totals.sounds, totals.music,
-             totals.films, static_cast<i64>(totals.pictures), archives.size());
+	std::printf("%d sounds, %d of MP3 data, %d films with %jd pictures in %zu archives\n", totals.sounds, totals.music,
+             totals.films, static_cast<intmax_t>(totals.pictures), archives.size());
 	std::printf("%d films have sound, %d of them only silence\n", totals.film_sounds, totals.silent_film_sounds);
 	if (totals.film_sounds != 0 && totals.silent_film_sounds == totals.film_sounds)
 		fail("films", "silent film", "the sound of every film is silent");
-	std::printf("%lld bytes of samples, hash %016llx; pictures, hash %016llx\n", static_cast<i64>(totals.sound_bytes),
-             static_cast<u64>(totals.sound_hash.value),
-             static_cast<u64>(totals.picture_hash.value));
+	std::printf("%jd bytes of samples, hash %016jx; pictures, hash %016jx\n", static_cast<intmax_t>(totals.sound_bytes),
+             static_cast<uintmax_t>(totals.sound_hash.value),
+             static_cast<uintmax_t>(totals.picture_hash.value));
 	for (auto const& [bytes, count] : totals.longer)
-		std::printf("%d MP3 sounds decode to %lld bytes more than their header says\n", count, static_cast<i64>(bytes));
+		std::printf("%d MP3 sounds decode to %jd bytes more than their header says\n", count, static_cast<intmax_t>(bytes));
 	if (platform::host::reported())
 	{
 		std::printf("FAILED: the platform reported what it cannot do, see the lines with NOT SUPPORTED\n");

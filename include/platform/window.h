@@ -12,6 +12,8 @@
 
 #include <stdint.h>
 
+#include "fixed_ints.h"
+
 namespace platform
 {
 	enum t_event_kind
@@ -34,10 +36,10 @@ namespace platform
 	struct t_event
 	{
 		t_event_kind kind;
-		int          key;
+		i32          key;
 		// For the events of the mouse: where it is, and what is held down.
-		int  x;
-		int  y;
+		i32  x;
+		i32  y;
 		bool left_button;
 		bool right_button;
 		bool middle_button;
@@ -54,13 +56,13 @@ namespace platform
 	// shown, and under a replay the clock moves on.
 	void wait_for_event(uint32_t milliseconds);
 
-	void get_mouse_position(int& x, int& y);
+	void get_mouse_position(i32& x, i32& y);
 	// A key of keys.h.
-	bool is_key_down(int key);
+	bool is_key_down(i32 key);
 }
 
 // The game's entry, in windows_game.cpp. The platform's main calls it when the system is ready, with the arguments
 // of the command line in one text, as WinMain got them.
-int game_main(char const* command_line);
+i32 game_main(char const* command_line);
 
 #endif

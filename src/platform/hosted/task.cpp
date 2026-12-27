@@ -17,7 +17,7 @@ struct platform::t_task_lock
 {
 	// 0 while nobody has it.
 	host::t_task_id owner;
-	int             count;
+	i32             count;
 };
 
 platform::t_task* platform::start_task(uint32_t (*run)(void* argument), void* argument)
@@ -53,7 +53,7 @@ void platform::set_signal(t_task_signal* signal)
 bool platform::wait_for_signal(t_task_signal* signal, uint32_t milliseconds)
 {
 	bool const is_set = host::wait_until([signal] { return signal->is_set; },
-	                                     milliseconds == k_wait_forever ? std::nullopt : std::optional(milliseconds));
+                                      milliseconds == k_wait_forever ? std::nullopt : std::optional(milliseconds));
 
 	signal->is_set = false;
 	return is_set;

@@ -18,6 +18,8 @@
 #include <optional>
 #include <string>
 
+#include "fixed_ints.h"
+
 namespace platform::system
 {
 	// --- Time --------------------------------------------------------------------------------------------------
@@ -90,7 +92,7 @@ namespace platform::system
 	void install_crash_handler(std::string const& report_path, std::string const& screen_path);
 
 	// The bytes that the program has taken from the system.
-	unsigned long allocated_memory();
+	u32 allocated_memory();
 }
 
 #endif

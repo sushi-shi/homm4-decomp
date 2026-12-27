@@ -10,46 +10,48 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#include "fixed_ints.h"
+
 namespace platform
 {
 	struct t_movie;
 
 	struct t_movie_rect
 	{
-		int left;
-		int top;
-		int width;
-		int height;
+		i32 left;
+		i32 top;
+		i32 width;
+		i32 height;
 	};
 
 	// Null if the file holds no film there. The file stays the caller's and must stay open as long as the film.
 	// With selects_sound_track the film plays that track of its sound, otherwise the first.
-	t_movie* open_movie(FILE* file, bool selects_sound_track, int sound_track);
+	t_movie* open_movie(FILE* file, bool selects_sound_track, i32 sound_track);
 	void     close_movie(t_movie* movie);
 
-	int movie_width(t_movie* movie);
-	int movie_height(t_movie* movie);
-	int movie_frame_count(t_movie* movie);
+	i32 movie_width(t_movie* movie);
+	i32 movie_height(t_movie* movie);
+	i32 movie_frame_count(t_movie* movie);
 	// The picture that decode_movie_frame decodes next, counted from 1 as Bink does.
-	int movie_frame_number(t_movie* movie);
+	i32 movie_frame_number(t_movie* movie);
 	// The first of the two numbers of the film's rate, which Bink's summary calls the frame rate: 15 of 15 / 1,
 	// but 50000 of 50000 / 3333.
-	int movie_frame_rate(t_movie* movie);
+	i32 movie_frame_rate(t_movie* movie);
 
 	// True while the time of the next picture has not come (BinkWait).
 	bool movie_frame_is_early(t_movie* movie);
 	void decode_movie_frame(t_movie* movie);
 	// The decoded picture as pixels of screen.h. The rows are pitch bytes apart; height is that of the destination.
-	void copy_movie_frame(t_movie* movie, uint16_t* pixels, int pitch, int height);
+	void copy_movie_frame(t_movie* movie, uint16_t* pixels, i32 pitch, i32 height);
 	// What the last decoded picture changed.
-	int          movie_changed_rect_count(t_movie* movie);
-	t_movie_rect movie_changed_rect(t_movie* movie, int index);
+	i32          movie_changed_rect_count(t_movie* movie);
+	t_movie_rect movie_changed_rect(t_movie* movie, i32 index);
 	// Goes on to the next picture; after the last one to the first.
 	void next_movie_frame(t_movie* movie);
 
 	void pause_movie(t_movie* movie, bool paused);
 	// 0 to 32768, the full volume.
-	void set_movie_volume(t_movie* movie, int volume);
+	void set_movie_volume(t_movie* movie, i32 volume);
 }
 
 #endif

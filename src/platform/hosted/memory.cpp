@@ -2,12 +2,12 @@
 
 #include "system.h"
 
-unsigned long platform::total_memory()
+u32 platform::total_memory()
 {
-	return 1ul << 30;
+	return 1u << 30;
 }
 
-unsigned long platform::allocated_memory()
+u32 platform::allocated_memory()
 {
 	return system::allocated_memory();
 }

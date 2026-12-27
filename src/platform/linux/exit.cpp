@@ -5,11 +5,13 @@
 // program here (platform.cmake).
 #include "../hosted/window.h"
 
+#include "fixed_ints.h"
+
 extern "C"
 {
-	[[noreturn]] void __real_exit(int status);
+	[[noreturn]] void __real_exit(i32 status);
 
-	[[noreturn]] void __wrap_exit(int status)
+	[[noreturn]] void __wrap_exit(i32 status)
 	{
 		platform::window::take_down();
 		__real_exit(status);

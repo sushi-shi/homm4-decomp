@@ -9,12 +9,14 @@
 #ifndef PLATFORM_RANDOM_H
 #define PLATFORM_RANDOM_H
 
+#include "fixed_ints.h"
+
 namespace platform
 {
-	int const k_msvc_rand_max = 0x7fff;
+	i32 const k_msvc_rand_max = 0x7fff;
 
-	int  msvc_rand();
-	void msvc_srand(unsigned int seed);
+	i32  msvc_rand();
+	void msvc_srand(u32 seed);
 }
 
 #endif

@@ -85,7 +85,7 @@ namespace
 		if (listing == nullptr)
 			return false;
 
-		int         matches = 0;
+		i32         matches = 0;
 		std::string match;
 
 		while (dirent const* item = readdir(listing))
@@ -173,7 +173,7 @@ namespace
 			path.erase(0, 2);
 			from_top = true;
 			if (path.size() >= top.size() && same_name(path.substr(0, top.size()), top.c_str())
-			    && (path.size() == top.size() || path[top.size()] == '/'))
+       && (path.size() == top.size() || path[top.size()] == '/'))
 				path.erase(0, top.size());
 		}
 		if (!from_top)
@@ -538,7 +538,7 @@ bool platform::find_next(t_file_search* search, t_found_file& found)
 	snprintf(found.name, sizeof(found.name), "%s", entry.name.c_str());
 	found.is_folder = entry.is_folder;
 	found.time_write = entry.modified;
-	found.size = static_cast<unsigned>(entry.size);
+	found.size = static_cast<u32>(entry.size);
 	return true;
 }
 

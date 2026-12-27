@@ -21,31 +21,31 @@
 
 namespace
 {
-	int const k_header_size = 4;
-	int const k_tag_header_size = 10;
+	i32 const k_header_size = 4;
+	i32 const k_tag_header_size = 10;
 
 	// The length of the frame that these four bytes start, in bytes, or 0 if they are no header of MPEG audio
 	// layer 3.
 	//
 	//     11111111 111vvll. bbbbrrp. ........     v version, l layer, b bit rate, r sample rate, p one byte more
-	int frame_length(std::uint8_t const* header)
+	i32 frame_length(std::uint8_t const* header)
 	{
-		static int const version_1_rates[16] = { 0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0 };
-		static int const version_2_rates[16] = { 0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0 };
-		static int const sample_rates[4] = { 44100, 48000, 32000, 0 };
-		int const        k_version_1 = 3;
-		int const        k_version_2 = 2;
-		int const        k_no_version = 1;
-		int const        k_layer_3 = 1;
+		static i32 const version_1_rates[16] = { 0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0 };
+		static i32 const version_2_rates[16] = { 0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0 };
+		static i32 const sample_rates[4] = { 44100, 48000, 32000, 0 };
+		i32 const        k_version_1 = 3;
+		i32 const        k_version_2 = 2;
+		i32 const        k_no_version = 1;
+		i32 const        k_layer_3 = 1;
 
-		int version = header[1] >> 3 & 3;
-		int layer = header[1] >> 1 & 3;
-		int bit_rate = (version == k_version_1 ? version_1_rates : version_2_rates)[header[2] >> 4];
-		int sample_rate = sample_rates[header[2] >> 2 & 3];
-		int padding = header[2] >> 1 & 1;
+		i32 version = header[1] >> 3 & 3;
+		i32 layer = header[1] >> 1 & 3;
+		i32 bit_rate = (version == k_version_1 ? version_1_rates : version_2_rates)[header[2] >> 4];
+		i32 sample_rate = sample_rates[header[2] >> 2 & 3];
+		i32 padding = header[2] >> 1 & 1;
 
 		if (header[0] != 0xff || (header[1] & 0xe0) != 0xe0 || version == k_no_version || layer != k_layer_3
-		    || bit_rate == 0 || sample_rate == 0)
+      || bit_rate == 0 || sample_rate == 0)
 			return 0;
 		if (version == k_version_1)
 			return 144000 * bit_rate / sample_rate + padding;
@@ -97,7 +97,7 @@ struct platform::t_mp3_decoder
 			}
 			data.resize(size + k_piece);
 
-			int read = reader(user, &data[size], k_piece);
+			i32 read = reader(user, &data[size], k_piece);
 
 			data.resize(size + (read > 0 ? read : 0));
 			reader_ended = read <= 0;
@@ -129,7 +129,7 @@ struct platform::t_mp3_decoder
 				return false;
 
 			std::uint8_t const* header = &data[next];
-			int                 length = frame_length(header);
+			i32                 length = frame_length(header);
 
 			if (length == 0 || (has_first_header && !same_sound(header, first_header)))
 			{
@@ -148,8 +148,8 @@ struct platform::t_mp3_decoder
 			memcpy(packet->data, &data[next], length);
 			next += length;
 
-			int  channels = (first_header[3] >> 6) == 3 ? 1 : 2;
-			int  frame_samples = (first_header[1] >> 3 & 3) == 3 ? 1152 : 576;
+			i32  channels = (first_header[3] >> 6) == 3 ? 1 : 2;
+			i32  frame_samples = (first_header[1] >> 3 & 3) == 3 ? 1152 : 576;
 			bool decoded = avcodec_send_packet(codec.get(), packet.get()) == 0
 			            && avcodec_receive_frame(codec.get(), frame.get()) == 0;
 
@@ -161,11 +161,11 @@ struct platform::t_mp3_decoder
 				report("MP3 frame", "a frame of %d bytes does not decode", length);
 				return true;
 			}
-			for (int channel = 0; channel < channels; channel++)
+			for (i32 channel = 0; channel < channels; channel++)
 			{
 				std::int16_t const* decoded_samples = reinterpret_cast<std::int16_t const*>(frame->extended_data[channel]);
 
-				for (int i = 0; i < frame->nb_samples; i++)
+				for (i32 i = 0; i < frame->nb_samples; i++)
 					samples[i * channels + channel] = decoded_samples[i];
 			}
 			return true;
@@ -198,10 +198,10 @@ namespace platform
 		return decoder;
 	}
 
-	int decode_mp3(t_mp3_decoder* decoder, void* data, int size)
+	i32 decode_mp3(t_mp3_decoder* decoder, void* data, i32 size)
 	{
 		char* bytes = static_cast<char*>(data);
-		int   filled = 0;
+		i32   filled = 0;
 
 		while (filled < size)
 		{

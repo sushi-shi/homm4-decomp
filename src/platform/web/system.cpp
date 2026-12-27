@@ -62,7 +62,7 @@ void sleep_until(std::chrono::steady_clock::time_point moment)
 		turn();
 		return;
 	}
-	emscripten_sleep(static_cast<unsigned>(std::ceil(left.count())));
+	emscripten_sleep(static_cast<u32>(std::ceil(left.count())));
 	g_last_turn = emscripten_get_now();
 }
 
@@ -95,7 +95,7 @@ void install_crash_handler(std::string const&, std::string const&)
 {
 }
 
-unsigned long allocated_memory()
+u32 allocated_memory()
 {
 	return emscripten_get_heap_size();
 }

@@ -25,19 +25,19 @@ namespace platform::film
 {
 namespace
 {
-	int const k_header_size = 36;
-	int const k_read_size = 32768;
+	i32 const k_header_size = 36;
+	i32 const k_read_size = 32768;
 
 	// The film's bytes: a part of the game's file, from where it stood.
 	struct t_source
 	{
 		FILE*        file;
-		long         start;
+		i32         start;
 		std::int64_t size;
 		std::int64_t position;
 	};
 
-	int read_source(void* opaque, std::uint8_t* bytes, int size)
+	i32 read_source(void* opaque, std::uint8_t* bytes, i32 size)
 	{
 		t_source& source = *static_cast<t_source*>(opaque);
 
@@ -54,7 +54,7 @@ namespace
 		return read;
 	}
 
-	std::int64_t seek_source(void* opaque, std::int64_t offset, int whence)
+	std::int64_t seek_source(void* opaque, std::int64_t offset, i32 whence)
 	{
 		t_source& source = *static_cast<t_source*>(opaque);
 
@@ -100,15 +100,15 @@ struct t_decoder::t_state
 	std::unique_ptr<AVFormatContext, t_close_reader> reader;
 	ffmpeg::t_codec                                  pictures;
 	ffmpeg::t_codec                                  sound;
-	int                                              picture_stream = -1;
-	int                                              sound_stream = -1;
+	i32                                              picture_stream = -1;
+	i32                                              sound_stream = -1;
 	ffmpeg::t_packet                                 packet;
 	ffmpeg::t_frame                                  decoded;
 	ffmpeg::t_frame                                  shown;
 	t_format                                         format;
 	t_picture                                        picture;
 	// The number of the picture that was asked for last, from 1; 0 before the first.
-	int picture_number = 0;
+	i32 picture_number = 0;
 
 	// The samples of a piece of the sound track, as 16 bits, the channels in turn.
 	void decode_sound(std::vector<std::int16_t>& samples)
@@ -122,19 +122,19 @@ struct t_decoder::t_state
 		{
 			// One of Bink's two sound codecs gives the channels one after the other, the other in turn.
 			bool        in_turn = !av_sample_fmt_is_planar(static_cast<AVSampleFormat>(decoded->format));
-			int         channels = format.sound_channels;
+			i32         channels = format.sound_channels;
 			std::size_t size = samples.size();
 
 			samples.resize(size + decoded->nb_samples * channels);
-			for (int channel = 0; channel < channels; channel++)
+			for (i32 channel = 0; channel < channels; channel++)
 			{
 				float const* values = reinterpret_cast<float const*>(decoded->extended_data[in_turn ? 0 : channel]);
 
-				for (int i = 0; i < decoded->nb_samples; i++)
+				for (i32 i = 0; i < decoded->nb_samples; i++)
 				{
 					float value = in_turn ? values[i * channels + channel] : values[i];
 
-					samples[size + i * channels + channel] = std::clamp(std::lrintf(value * 32768.0f), -32768l, 32767l);
+					samples[size + i * channels + channel] = std::clamp<i32>(static_cast<i32>(std::lrintf(value * 32768.0f)), -32768, 32767);
 				}
 			}
 			av_frame_unref(decoded.get());
@@ -151,13 +151,13 @@ struct t_decoder::t_state
 	}
 };
 
-std::unique_ptr<t_decoder> t_decoder::open(FILE* file, std::optional<int> sound_track)
+std::unique_ptr<t_decoder> t_decoder::open(FILE* file, std::optional<i32> sound_track)
 {
 	ffmpeg::send_errors_to_log();
 
 	std::unique_ptr<t_state> state(new t_state);
 	std::uint8_t             header[k_header_size];
-	long                     start = ftell(file);
+	i32                     start = ftell(file);
 
 	if (fread(header, 1, sizeof(header), file) != sizeof(header) || memcmp(header, "BIK", 3) != 0)
 	{
@@ -173,7 +173,7 @@ std::unique_ptr<t_decoder> t_decoder::open(FILE* file, std::optional<int> sound_
 	state->format.rate_divisor = little_32(header + 32);
 
 	AVIOContext*     bytes = avio_alloc_context(static_cast<std::uint8_t*>(av_malloc(k_read_size)), k_read_size, 0,
-	                                            &state->source, read_source, nullptr, seek_source);
+                                             &state->source, read_source, nullptr, seek_source);
 	AVFormatContext* reader = avformat_alloc_context();
 
 	reader->pb = bytes;
@@ -187,14 +187,14 @@ std::unique_ptr<t_decoder> t_decoder::open(FILE* file, std::optional<int> sound_
 		return nullptr;
 	}
 	state->reader.reset(reader);
-	for (unsigned i = 0; i < reader->nb_streams; i++)
+	for (u32 i = 0; i < reader->nb_streams; i++)
 	{
 		AVStream const* stream = reader->streams[i];
 
 		if (stream->codecpar->codec_type == AVMEDIA_TYPE_VIDEO && state->picture_stream < 0)
 			state->picture_stream = i;
 		if (stream->codecpar->codec_type == AVMEDIA_TYPE_AUDIO && state->sound_stream < 0
-		    && (!sound_track || stream->id == *sound_track))
+      && (!sound_track || stream->id == *sound_track))
 			state->sound_stream = i;
 	}
 	if (state->picture_stream < 0)

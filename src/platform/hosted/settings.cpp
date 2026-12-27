@@ -111,7 +111,7 @@ namespace
 				{
 					char hex[16];
 
-					std::snprintf(hex, sizeof(hex), "dword:%08x", static_cast<unsigned>(*number));
+					std::snprintf(hex, sizeof(hex), "dword:%08x", static_cast<u32>(*number));
 					file << hex;
 				}
 				else if (std::string const* text = std::get_if<std::string>(&entry.second))
@@ -157,7 +157,7 @@ namespace
 		std::string   line;
 		t_key*        key = nullptr;
 
-		for (int count = 1; std::getline(file, line); ++count)
+		for (i32 count = 1; std::getline(file, line); ++count)
 		{
 			if (!line.empty() && line.back() == '\r')
 				line.pop_back();
@@ -224,13 +224,13 @@ namespace
 	}
 }
 
-bool platform::read_setting(t_settings_root root, char const* key, char const* name, int& value)
+bool platform::read_setting(t_settings_root root, char const* key, char const* name, i32& value)
 {
 	t_value const* found = find(root, key, name);
 
 	if (found == nullptr || !std::holds_alternative<std::uint32_t>(*found))
 		return false;
-	value = static_cast<int>(std::get<std::uint32_t>(*found));
+	value = static_cast<i32>(std::get<std::uint32_t>(*found));
 	return true;
 }
 
@@ -244,7 +244,7 @@ bool platform::read_setting(t_settings_root root, char const* key, char const* n
 	return true;
 }
 
-void platform::write_setting(t_settings_root root, char const* key, char const* name, int value)
+void platform::write_setting(t_settings_root root, char const* key, char const* name, i32 value)
 {
 	store(root, key, name, static_cast<std::uint32_t>(value));
 }

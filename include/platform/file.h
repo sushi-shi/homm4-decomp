@@ -17,6 +17,8 @@
 
 #include <string>
 
+#include "fixed_ints.h"
+
 namespace platform
 {
 	// fopen of a game path, with fopen's modes. A mode that writes ("w", "a", "w+") makes the file in the player's
@@ -49,7 +51,7 @@ namespace platform
 		char     name[260];
 		bool     is_folder;
 		time_t   time_write;
-		unsigned size;
+		u32 size;
 	};
 
 	struct t_file_search;

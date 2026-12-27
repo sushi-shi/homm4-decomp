@@ -67,7 +67,7 @@ t_flow::t_flow(std::function<void()> body, t_flow& back)
 	pthread_attr_init(&attributes);
 	pthread_attr_setstacksize(&attributes, k_thread_stack);
 
-	int const error = pthread_create(&thread, &attributes, t_state::enter, m_state.get());
+	i32 const error = pthread_create(&thread, &attributes, t_state::enter, m_state.get());
 
 	pthread_attr_destroy(&attributes);
 	if (error != 0)

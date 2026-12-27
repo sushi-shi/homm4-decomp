@@ -10,7 +10,7 @@ namespace platform::ffmpeg
 {
 namespace
 {
-	void log_error(void*, int level, char const* format, va_list arguments)
+	void log_error(void*, i32 level, char const* format, va_list arguments)
 	{
 		if (level > AV_LOG_ERROR)
 			return;

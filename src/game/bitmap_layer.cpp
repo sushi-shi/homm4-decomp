@@ -247,7 +247,10 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 
 	i32 size = get_data_size();
 
-	rows.reserve(height);
+	// The lines can lie wholly beside the picture. The original asked for a negative number of rows there, which its
+	// library took for a small one after the multiplication wrapped.
+	if (height > 0)
+		rows.reserve(height);
 	data.resize(size);
 	alpha_mask.resize((size + 1) >> 1);
 
@@ -826,7 +829,10 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 
 	i32 size = get_data_size();
 
-	rows.reserve(height);
+	// The lines can lie wholly beside the picture. The original asked for a negative number of rows there, which its
+	// library took for a small one after the multiplication wrapped.
+	if (height > 0)
+		rows.reserve(height);
 	data.resize(size);
 	alpha_mask.resize((size + 1) >> 1);
 

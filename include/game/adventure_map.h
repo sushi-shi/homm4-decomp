@@ -35,6 +35,7 @@
 #include "obelisk_marker.h"
 #include "owned_ptr.h"
 #include "path_search_type.h"
+#include "player.h" // its inline functions hand out the players, and a pointer to one needs the whole class
 #include "respawn_point.h"
 #include "saved_game_header.h"
 #include "scenario_cut_scene_info.h"

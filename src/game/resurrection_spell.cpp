@@ -24,6 +24,7 @@
 #include "simple_dialog.h"
 #include "spell_properties.h"
 #include "summoning_spell.h"
+#include "mouse_window.h"
 
 namespace
 {

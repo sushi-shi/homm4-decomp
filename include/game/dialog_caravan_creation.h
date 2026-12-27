@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "fixed_ints.h"
+#include "adv_dwelling.h"
 #include "adv_object_list_image.h"
 #include "adventure_frame_listener.h"
 #include "adventure_map.h"

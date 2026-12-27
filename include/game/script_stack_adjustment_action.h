@@ -33,13 +33,13 @@ inline void t_script_stack_adjustment_action<t_number>::execute(
 	t_script_context_hero const&                      context,
 	t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (get_target() == k_script_stack_target_this)
+	if (this->get_target() == k_script_stack_target_this)
 	{
 		make_adjustment(context.hero, execution);
 		return;
 	}
 
-	t_creature_array* army = select_creature_array_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array* army = select_creature_array_by_target(this->get_target(), 0, context.army, context.other_army);
 
 	make_adjustment(army, execution);
 }
@@ -49,7 +49,7 @@ inline void t_script_stack_adjustment_action<t_number>::execute(
 	t_script_context_town const&                      context,
 	t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_creature_array* army = select_creature_array_by_target(get_target(), context.army, 0, context.other_army);
+	t_creature_array* army = select_creature_array_by_target(this->get_target(), context.army, 0, context.other_army);
 
 	make_adjustment(army, execution);
 }
@@ -67,7 +67,7 @@ inline void t_script_stack_adjustment_action<t_number>::execute(
 	t_script_context_army const&                      context,
 	t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_creature_array* army = select_creature_array_by_target(get_target(), 0, context.army, context.other_army);
+	t_creature_array* army = select_creature_array_by_target(this->get_target(), 0, context.army, context.other_army);
 
 	make_adjustment(army, execution);
 }

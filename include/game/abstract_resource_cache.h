@@ -197,13 +197,13 @@ protected:
 template <class t_file_type, class t_type>
 t_conversion_cache<t_file_type, t_type>::t_conversion_cache(std::string const& name)
 {
-	set(new t_conversion_cache_data<t_file_type, t_type>(name));
+	this->set(new t_conversion_cache_data<t_file_type, t_type>(name));
 }
 
 template <class t_file_type, class t_type>
 t_conversion_cache<t_file_type, t_type>::t_conversion_cache(t_conversion_cache_data<t_file_type, t_type>* data)
 {
-	set(data);
+	this->set(data);
 }
 
 #endif

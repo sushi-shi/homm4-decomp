@@ -17,6 +17,8 @@
 #define IDD_SIGN_PROPERTIES                          355
 #define IDD_PLACED_EVENT_TRIGGER_PROPERTIES          358
 #define IDD_LINKED_OBJECT_PROPERTIES                 360
+#define IDD_RANDOM_ALTAR_PROPERTIES                  361
+#define IDD_OBELISK_MARKER_PROPERTIES                364
 #define IDD_OWNABLE_OWNER                            383
 #define IDD_LINKED_OBJECT_LINK                       392
 #define IDD_PATROL_INFO                              400
@@ -49,6 +51,8 @@
 #define IDC_LINK_TOWN                                1258
 #define IDC_LINK_PLAYER                              1259
 #define IDC_LINK_PLAYER_COLOR                        1260
+#define IDC_SKILLS                                   1261
+#define IDC_OBELISK_MARKER_RADIUS                    1264
 
 #define ID_VIEW_TILE_GRID                            32771
 #define ID_TOOLS_SELECTION_TOOL                      32786

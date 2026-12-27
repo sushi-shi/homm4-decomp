@@ -314,6 +314,11 @@ source = "src/campaign_editor/edit_linked_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_obelisk_marker"
+source = "src/campaign_editor/edit_obelisk_marker.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_ownable_adv_object"
 source = "src/campaign_editor/edit_ownable_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -321,6 +326,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "edit_placed_event_trigger"
 source = "src/campaign_editor/edit_placed_event_trigger.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_random_altar"
+source = "src/campaign_editor/edit_random_altar.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

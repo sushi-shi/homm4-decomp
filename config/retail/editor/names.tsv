@@ -10,3 +10,5 @@ rva	kind	unit	name
 0x132d10	function	edit_sign	?GetMessageMap@t_sign_properties_dialog@?%C:\Work\campaign_editor\edit_sign.cpp150149474@@MBEPBUAFX_MSGMAP@@XZ
 0x1ca640	function	linked_object_link_pane	?GetMessageMap@t_linked_object_link_pane@@MBEPBUAFX_MSGMAP@@XZ
 0x215dc0	function	patrol_info_pane	?GetMessageMap@t_patrol_info_pane@@MBEPBUAFX_MSGMAP@@XZ
+0x127f60	function	edit_obelisk_marker	?GetMessageMap@t_marker_properties_dialog@?%C:\Work\campaign_editor\edit_obelisk_marker.cpp161764614@@MBEPBUAFX_MSGMAP@@XZ
+0x12ed60	function	edit_random_altar	?GetMessageMap@t_random_altar_properties_dialog@?%C:\Work\campaign_editor\edit_random_altar.cpp298241553@@MBEPBUAFX_MSGMAP@@XZ

@@ -69,12 +69,12 @@ called. What of this is proven, what only GameSpy's own kit shows and what is ch
 
 Libraries (outside the scores):
 
-| Library            | Functions | Code (B) | Where it comes from                                                              |
-| :----------------- | --------: | -------: | :------------------------------------------------------------------------------- |
-| C and C++ runtime  |       952 |  117,147 | linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`                      |
+| Library            | Functions | Code (B) | Where it comes from                                                                 |
+| :----------------- | --------: | -------: | :---------------------------------------------------------------------------------- |
+| C and C++ runtime  |       952 |  117,147 | linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`                         |
 | Miles Sound System |         3 |       27 | [reconstructed](../vendor/miles-6.1c/README.md), but for the jumps into `Mss32.dll` |
-| Windows            |         3 |       18 | linked from Visual C++'s own `VERSION.LIB`                                       |
-| DirectX 8          |         2 |       12 | linked from the SDK's own `ddraw.lib`, `dsound.lib` and `dxguid.lib`             |
+| Windows            |         3 |       18 | linked from Visual C++'s own `VERSION.LIB`                                          |
+| DirectX 8          |         2 |       12 | linked from the SDK's own `ddraw.lib`, `dsound.lib` and `dxguid.lib`                |
 
 The scores of each function are in [config/match_baseline.tsv](../config/match_baseline.tsv).
 

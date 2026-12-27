@@ -344,8 +344,13 @@ void t_spellbook_window::cycle_spell_tabs(bool backward)
 				break;
 			}
 		}
+#if HOMM4_FIX_BUGS
+		if (i == k_tab_count)
+			return;
+#else
 		if (tab == k_tab_count)
 			return;
+#endif
 	}
 	else
 	{
@@ -358,9 +363,28 @@ void t_spellbook_window::cycle_spell_tabs(bool backward)
 				break;
 			}
 		}
+#if HOMM4_FIX_BUGS
+		if (i == k_tab_count)
+			return;
+#else
 		if (tab == k_tab_count)
 			return;
+#endif
 	}
+#if HOMM4_FIX_BUGS
+	// The button of the new tab is pressed. That releases the others and shows the page, as a
+	// click does. The tabs stand in the group in the order of their numbers, without those that
+	// the book does not have.
+	int index = 0;
+
+	for (i = 0; i < m_tab; i++)
+	{
+		if (m_has_tab[i])
+			index++;
+	}
+	m_tabs.select(index);
+	return;
+#endif
 	switch (m_tab)
 	{
 	case k_tab_damage:
@@ -954,7 +978,12 @@ void t_spellbook_window::scroll_spells(int index)
 				charge_rect.top = window_rect.top;
 				charge_rect.right = charge_rect.left + window_rect.width();
 				charge_rect.bottom = charge_rect.top + window_rect.height();
+#if HOMM4_FIX_BUGS
+				// The share is of the whole bar, not of what the page before left of it.
+				charge_rect.right = m_bitmaps->find("charges")->get_width() * part + window_rect.left;
+#else
 				charge_rect.right = window_rect.width() * part + window_rect.left;
+#endif
 				m_charge_windows[i]->move(charge_rect);
 				m_charge_windows[i]->set_visible(true);
 			}
@@ -1096,8 +1125,16 @@ t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point point, t_abs
 // with the hero's own spell when that of an artifact is chosen, and the other way round.
 void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 {
+#if HOMM4_FIX_BUGS
+	// The spell of an artifact is another entry than the hero's own, and than that of another
+	// artifact.
+	if (data.spell == m_spell.spell && data.is_artifact == m_spell.is_artifact && data.slot == m_spell.slot
+	    && data.backpack_index == m_spell.backpack_index)
+		return;
+#else
 	if (data.spell == m_spell.spell)
 		return;
+#endif
 
 	std::string help = get_spell_help(data.spell);
 	std::string flavor_text = get_spell_flavor_text(data.spell);
@@ -1265,6 +1302,28 @@ void t_spellbook_detail_window::set_text_windows()
 
 		int count = text_rect.height() / flavor_font->get_height();
 
+#if HOMM4_FIX_BUGS
+		// Once the help text and the gap below it are gone, each further click moves the flavor
+		// text by a line, and the button to go down stops at its last one. Without this a flavor
+		// text with more lines than the window never shows its end, and the clicks only count.
+		int line_count = m_flavor_lines.size();
+		int gap_clicks = (20 + font->get_height() - 1) / font->get_height();
+		int first_line = m_first_line - static_cast<int>(m_help_lines.size()) - gap_clicks;
+
+		if (first_line < 0)
+			first_line = 0;
+		if (first_line > line_count)
+			first_line = line_count;
+		if (count > line_count - first_line)
+			count = line_count - first_line;
+
+		t_string_vector lines;
+		std::string*    first = m_flavor_lines.begin() + first_line;
+
+		lines.assign(first, first + count);
+		m_flavor_text->set_wrapped_text(lines, m_text_width);
+		m_down_button->enable(first_line + count < line_count);
+#else
 		if (count > m_flavor_lines.size())
 			count = m_flavor_lines.size();
 
@@ -1274,6 +1333,7 @@ void t_spellbook_detail_window::set_text_windows()
 		lines.assign(m_flavor_lines.begin(), last);
 		m_flavor_text->set_wrapped_text(lines, m_text_width);
 		m_down_button->enable(count < m_flavor_lines.size());
+#endif
 	}
 	m_up_button->enable(m_first_line > 0);
 }

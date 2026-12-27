@@ -186,7 +186,8 @@ namespace
 	// The player's settings, read when the game first asks for one.
 	t_keys& stored()
 	{
-		static t_keys keys = load();
+		// Never given back: the game's global objects go after the platform's local ones would, and may still ask.
+		static t_keys& keys = *new t_keys(load());
 
 		return keys;
 	}

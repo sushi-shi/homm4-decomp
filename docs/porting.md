@@ -337,6 +337,23 @@ Each start of the Linux game makes a folder in the player's folder with
 the log, the recorded input, a copy of the files it found, and after a
 crash a backtrace and the last screen. The five newest stay.
 
+### The beginning and the end of the program
+
+The game has global objects that ask the system before its entry runs (the
+random numbers start from the time of day) and after its last line (the
+music's list goes when the C library ends the program, and waits for the
+sound thread while it goes). On Windows the system is there before and
+after. So the platform's own objects are linked in front of the game's:
+they are made first and given back last. What the platform makes inside a
+function and keeps is never given back.
+
+The game ends with `exit()`, from deep inside its loops. The window is
+taken down at that call, before the C library runs what was registered
+for the end: the libraries that draw for SDL end themselves there, and
+nothing may be shown after them. On Linux the link sends every `exit()`
+through `src/platform/linux/exit.cpp`; in the browser
+`src/platform/web/page.cpp` has the same place.
+
 ## The browser
 
 The game never returns to its caller: `run_modal` nests a loop for each
@@ -558,16 +575,27 @@ SDL_VIDEODRIVER=offscreen SDL_AUDIODRIVER=dummy HOMM4_DATA=... HOMM4_USER_DATA=/
    the files, the settings, the window, the input, the screen, the sound,
    MP3 and the films behind `include/platform`. The tests `platform`,
    `window` and `one_door` pass; `tests/window.cpp` also links for the
-   browser. The linked game has not been started yet.
-4. The main menu without a window, with a screenshot. Then a new game, the
-   end of a turn, a fight, save and load, by recorded input under the
-   virtual clock. Not begun.
+   browser.
+4. The main menu without a window. Done for the menu: on an installed
+   Heroes IV Complete the game shows the two logos and the film of Winds
+   of War, to their ends or cut short by Escape, then the main menu at
+   1024x768 with its pointer; a button opens its list, Quit asks and ends
+   the program with status 0. Two runs of one replay give the same
+   screenshots, and the rendered sound is not silent. Still to come: a
+   new game, the end of a turn, a fight, save and load, by recorded input
+   under the virtual clock.
 5. The browser: `src/platform/web` and `web/library.js` are there and
    link with the window's test program; the game itself, the page, its
    server and its test are not there yet.
 
 Open, and known:
 
+- At the main menu a click on the picture of a line presses it; a click
+  on its words does nothing. The source says so (the text lies over the
+  button and hands the click to the menu), but the original has to be
+  watched for it.
+- The first two seconds of the rendered sound, the first logo's, reach
+  the limit of 16 bits.
 - `-ffp-eval-method=double` is honoured by Clang for x86_64 and by
   Emscripten for wasm32 alike (`FLT_EVAL_METHOD` is 1, and a sum of three
   floats keeps the bit that single precision loses). But Clang gives a

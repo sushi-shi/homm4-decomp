@@ -16,7 +16,12 @@ namespace platform::window
 
 	// The date that the replay's script gives, if there is a replay and it has one.
 	std::optional<std::int64_t> replay_date();
+	// The end of the recording, among the last things of the program.
 	void shutdown();
+
+	// Takes the window down, when the game says that the program ends (system.h, the end of the program). Nothing is
+	// shown after it: the game's global objects, which go later, may still wait for a task.
+	void take_down();
 
 	// Whether next_event has one. Takes in what the host and the replay have up to the clock's time, and the
 	// screenshots that the replay asks for.

@@ -8,6 +8,7 @@ add_test(NAME one_door
 add_executable(homm4_platform_tests platform.cpp)
 target_link_libraries(homm4_platform_tests PRIVATE platform)
 heroes4_port(homm4_platform_tests)
+heroes4_program(homm4_platform_tests)
 
 # The window, the screen, the input of a replay, the clock, the tasks, the files and the settings, through the same
 # door as the game: a small program in the game's place, without a window on the host's screen.
@@ -34,6 +35,7 @@ add_executable(homm4_sound_files sound_files.cpp)
 target_link_libraries(homm4_sound_files PRIVATE platform zlib)
 target_include_directories(homm4_sound_files PRIVATE "${PROJECT_SOURCE_DIR}/src/platform/hosted")
 heroes4_port(homm4_sound_files)
+heroes4_program(homm4_sound_files)
 if(HOMM4_DATA)
   add_test(NAME sound_files COMMAND homm4_sound_files "${HOMM4_DATA}")
 endif()

@@ -269,7 +269,8 @@ namespace
 
 void audio::mix(std::int16_t* samples, int frames)
 {
-	static std::vector<std::int32_t> sum;
+	// Never given back, as the block of the device that asks for the mix (sdl3/audio.cpp).
+	static std::vector<std::int32_t>& sum = *new std::vector<std::int32_t>;
 
 	sum.assign(frames * k_channels, 0);
 	for (std::size_t i = 0; i < g_heard.size();)

@@ -5,7 +5,7 @@
 #   HOMM4_PLATFORM_CXX         options for all C++ of the build
 #   heroes4_program(<target>)  makes a target a program of that system
 
-add_library(platform STATIC
+add_library(platform OBJECT
   hosted/files.cpp
   hosted/host.cpp
   hosted/input_replay.cpp

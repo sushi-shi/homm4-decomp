@@ -522,7 +522,7 @@ void platform::report(char const* kind, char const* format, ...)
 {
 	{
 		// The sound device's thread can report beside the game.
-		static std::mutex guard;
+		static std::mutex& guard = *new std::mutex;
 		std::lock_guard<std::mutex> lock(guard);
 
 		if (!host::g_reported.insert(kind).second)

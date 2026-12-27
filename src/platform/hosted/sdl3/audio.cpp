@@ -18,7 +18,9 @@ namespace
 
 	void SDLCALL give_block(void*, SDL_AudioStream* stream, int wanted_bytes, int)
 	{
-		static std::vector<std::int16_t> block;
+		// Never given back: the device asks for blocks until the game closes the sound, among the last things of the
+		// program, when a local object of this kind would be gone already.
+		static std::vector<std::int16_t>& block = *new std::vector<std::int16_t>;
 		int                              frames = wanted_bytes / (k_channels * static_cast<int>(sizeof(std::int16_t)));
 
 		block.resize(frames * k_channels);

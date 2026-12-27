@@ -1,4 +1,6 @@
 // What the page sees of the program in the browser.
+#include "fixed_ints.h"
+
 #include <emscripten.h>
 #include <wasi/api.h>
 

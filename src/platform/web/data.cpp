@@ -9,6 +9,8 @@
 //     library.js    homm4_data_missing: are the pieces there?
 //                   homm4_data_fetch: wait for them (Asyncify)
 //     file system   H4DATA's read: a copy out of the pieces
+#include "fixed_ints.h"
+
 #include <wasi/api.h>
 
 #include <cstddef>

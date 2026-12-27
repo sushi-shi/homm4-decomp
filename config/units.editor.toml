@@ -234,6 +234,11 @@ source = "src/game/convert_16_bit.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "convert_newlines"
+source = "src/campaign_editor/convert_newlines.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "creature_traits"
 source = "src/game/creature_traits.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -259,6 +264,11 @@ source = "src/game/dib_section.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "disabled_check_listbox"
+source = "src/campaign_editor/disabled_check_listbox.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "draw_adventure_tile"
 source = "src/game/draw_adventure_tile.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -267,6 +277,36 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "draw_terrain"
 source = "src/game/draw_terrain.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_adv_object"
+source = "src/campaign_editor/editor_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_adv_object_visitor"
+source = "src/campaign_editor/editor_adv_object_visitor.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_deletion_marker"
+source = "src/campaign_editor/editor_deletion_marker.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_gateway"
+source = "src/campaign_editor/editor_gateway.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_placed_event_trigger"
+source = "src/campaign_editor/editor_placed_event_trigger.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_stationary_adv_object"
+source = "src/campaign_editor/editor_stationary_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "enum_map"
@@ -282,6 +322,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "external_string"
 source = "src/game/external_string.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "focus_rect_static"
+source = "src/campaign_editor/focus_rect_static.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "footprint"

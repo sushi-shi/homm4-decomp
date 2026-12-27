@@ -4,6 +4,11 @@
 #ifndef RESOURCE_H
 #define RESOURCE_H
 
+// The three states of a check box in t_disabled_check_listbox.
+#define IDI_CHECK_LISTBOX_UNCHECKED                  278
+#define IDI_CHECK_LISTBOX_CHECKED                    279
+#define IDI_CHECK_LISTBOX_DISABLED                   280
+
 #define ID_VIEW_TILE_GRID                            32771
 #define ID_TOOLS_SELECTION_TOOL                      32786
 #define ID_TOOLS_TERRAIN_TOOL                        32787

@@ -42,9 +42,9 @@ or cannot be told from a neighbour.
 |--:|:--|:--|
 | 102 | `name` | units of the game: their ordinary functions are found |
 | 58 | `class` | a class of an unnamed namespace has the path of its file in the type information |
-| 80 | `ours` | our name: the main class of the object without `t_`, between its neighbours in the alphabet |
+| 81 | `ours` | our name: the main class of the object without `t_`, between its neighbours in the alphabet |
 | 8 | `order` | a unit of the game that fits between the neighbours in the alphabet, and little else: a guess |
-| 59 | `-` | nothing; some of them are one initializer of 32 bytes: a file of which LINK kept nothing else |
+| 58 | `-` | nothing; some of them are one initializer of 32 bytes: a file of which LINK kept nothing else |
 
 The posts between objects are the initializers of `<locale>`'s template statics: every object that reads the header has one behind
 its first round of functions, and the table of initializers lists them in the order of the link. What an object still needs from
@@ -112,14 +112,14 @@ They were paired by code and order, as the game is paired with its second progra
 
 | group | objects | functions | bytes | ordinary, editor only | bytes | copies of templates, editor only | bytes | shared with the game | bytes |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| 1 small own objects without templates (taken out of the groups below) | 75 | 1,331 | 165,250 | 762 | 110,934 | 109 | 28,305 | 67 | 5,862 |
+| 1 small own objects without templates (taken out of the groups below) | 76 | 1,334 | 166,626 | 764 | 112,278 | 109 | 28,305 | 67 | 5,862 |
 | common bases and controls | 2 | 39 | 8,430 | 27 | 6,485 | 6 | 1,754 | 2 | 62 |
 | dialogs | 15 | 1,463 | 302,928 | 964 | 239,513 | 293 | 54,318 | 41 | 3,737 |
 | the editor's map objects | 24 | 2,569 | 319,577 | 1,306 | 214,487 | 854 | 90,961 | 32 | 2,162 |
 | map window, its tools and palettes | 13 | 1,101 | 190,329 | 734 | 150,025 | 191 | 32,829 | 63 | 4,300 |
 | program, document and frames | 4 | 1,745 | 194,121 | 350 | 79,792 | 63 | 6,663 | 35 | 2,639 |
 | script editor | 6 | 2,124 | 303,883 | 709 | 97,415 | 1,189 | 193,876 | 7 | 1,007 |
-| without a name | 59 | 758 | 123,419 | 290 | 71,694 | 101 | 26,972 | 114 | 17,765 |
+| without a name | 58 | 755 | 122,043 | 288 | 70,350 | 101 | 26,972 | 114 | 17,765 |
 | the 102 units shared with the game | 110 | 2,972 | 694,873 | 57 | 1,471 | 20 | 2,215 | 2,838 | 689,623 |
 | all | 308 | 14,102 | 2,302,810 | 5,199 | 971,816 | 2,826 | 437,893 | 3,199 | 727,157 |
 

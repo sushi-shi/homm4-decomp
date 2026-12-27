@@ -104,7 +104,7 @@ draw_adventure_tile	0xdd470	-	name
 draw_terrain	0xe7090	-	name
 edit_adv_object	0xe71d0	-	class
 edit_adv_object_palette_dialog	0xe77e0	-	class
-unit_e9af0	0xe9af0	-	-
+edit_adv_spell_artifact	0xe9af0	-	ours
 edit_adventure_map	0xe9bc0	-	class
 edit_army	0x107060	-	class
 edit_campaign_properties	0x10b530	-	class

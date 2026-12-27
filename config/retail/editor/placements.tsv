@@ -3440,6 +3440,7 @@ rva	size	kind	name	unit	evidence
 0xe7720	0x1c	function	?visit@t_adv_object_editor@?%c:\work\campaign_editor\edit_adv_object.cpp@@UAE_NAAVt_editor_witchs_hut@@@Z	-	referent
 0xe77c0	0x20	function	_$E211	edit_adv_object	body
 0xe9af0	0xa9	function	?edit_adv_spell_artifact@@YI_NPAVCWnd@@AAVt_editor_adv_spell_artifact@@ABVt_edit_adv_object_context@@@Z	-	referent
+0xe9ba0	0x20	function	_$E224	edit_adv_spell_artifact	body
 0xea320	0x7	function	??1t_abstract_resource_file@@UAE@XZ	-	referent
 0xea320	0x7	function	??1t_counted_object@@UAE@XZ	-	referent
 0xec170	0x80	function	??1?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@QAE@XZ	-	body

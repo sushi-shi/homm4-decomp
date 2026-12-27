@@ -351,6 +351,11 @@ source = "src/campaign_editor/edit_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_adv_spell_artifact"
+source = "src/campaign_editor/edit_adv_spell_artifact.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_army"
 source = "src/campaign_editor/edit_army.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

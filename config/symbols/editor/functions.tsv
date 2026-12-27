@@ -5827,8 +5827,8 @@ rva	tier	kind	unit	name	proof
 0xe96e0	-	ordinary	edit_adv_object_palette_dialog	-	-
 0xe9860	-	ordinary	edit_adv_object_palette_dialog	-	-
 0xe99c0	-	ordinary	edit_adv_object_palette_dialog	-	-
-0xe9af0	-	ordinary	unit_e9af0	-	-
-0xe9ba0	A	init	unit_e9af0	unit_e9af0$tinit1	the table of initializers; of template statics
+0xe9af0	-	ordinary	edit_adv_spell_artifact	-	-
+0xe9ba0	A	init	edit_adv_spell_artifact	edit_adv_spell_artifact$tinit1	the table of initializers; of template statics
 0xe9bc0	A	init	edit_adventure_map	edit_adventure_map$init1	the table of initializers
 0xe9be0	A	ordinary	edit_adventure_map	t_artifact_ai_importance_dialog@`edit_adventure_map`::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
 0xe9bf0	-	ordinary	edit_adventure_map	-	-

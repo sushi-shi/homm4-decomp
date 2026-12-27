@@ -54,7 +54,7 @@ inline t_type get(std::streambuf& stream)
 template <>
 inline bool get<bool>(std::streambuf& stream)
 {
-	return get<unsigned char>(stream) != 0;
+	return get<u8>(stream) != 0;
 }
 
 template <class t_type>

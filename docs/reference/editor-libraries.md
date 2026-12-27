@@ -101,14 +101,28 @@ Both are units of [our source](../../vendor/README.md), so the editor's link tak
 
 ## The toolkit
 
-**It is Stingray's.** The program registers a window message under the name `Stingray::WM_SYSCOMMANDEX`, and two of the classes
-stand in the namespace `stingray::foundation`. The classes begin with `SEC`, as those of Stingray's Objective Toolkit do, whose
-published class reference has classes of these names with the bases that the program shows (`SECControlBar` from `CControlBar`,
-`SECShortcutBar` from `CWnd`, `SECBar` from `CObject`, `SECToolBarManager` from `SECControlBarManager`). The product's name and
-the version are nowhere in the program: no text, no version resource of its own. Compiler build 8447 is Visual C++ 6.0 with Service Pack 3, as for zlib, so the library was built once
-by the game's developers and not with the editor; the toolkit is sold with its source and built by its user. The Russian Winds
-of War editor of April 2003 has no object of that build: there the library was built anew with the editor's compiler, and its
-classes stand in the same order.
+**It is Stingray's Objective Toolkit, the Pro edition of a version 7.0.** The program registers a window message under the
+name `Stingray::WM_SYSCOMMANDEX`, two of the classes stand in the namespace `stingray::foundation`, and the others begin with
+`SEC`. The product's name and the version are nowhere in the program: no text, no version resource of its own. The version follows
+from what released DLLs of the toolkit show, which other programs of that time shipped, and from the maker's own pages of 2000 to 2002:
+
+| Evidence | What it says |
+| --- | --- |
+| `SECWndPlugIn` stands in `stingray::foundation` | 7.0 or later: with 7.0 the Stingray Foundation Library replaced the older common library, where a released DLL of 6.1 has the class without a namespace |
+| the sizes of 47 classes, from MFC's records in the program and in the DLLs | all as in a released DLL of 6.03; 7.1 has `SECCustomToolBar`, `SECMenuBar` and `SECMDIMenuBar` 4 bytes larger and `SECMultiDocTemplate` 16; 6.02 has `SECDockBar` and three more smaller |
+| docking views, the scripted forms and Microsoft Agent are there | the Pro edition: the maker gave these to the plain edition only with 7.11, of September 2001 |
+| the editor of March 2002 has the same 48 objects | not 8.0, which came in June 2002 |
+
+Whether it is 7.0 or 7.01 is open: no DLL of either was found, and class sizes may not tell them apart. The second stretch,
+with `SECWndPlugIn` and `SECMemDC`, is the Foundation Library that belongs to it, a library of its own, 1.0 by the count.
+
+Compiler build 8447 is Visual C++ 6.0 with Service Pack 3, which the maker names as the least it supports; its installation offered
+libraries built in advance, and the developers could build them themselves, since the toolkit is sold with its source. The Russian
+Winds of War editor of April 2003 has no object of that build: there the library was built anew with the editor's compiler, and
+its classes stand in the same order.
+
+The released DLLs export their functions by number, as MFC's do, so they give no names of members. What they give is the
+classes, the sizes and the virtual tables of each version.
 
 **What the program has of it**: 2,040 functions and 242,758 bytes in the two stretches, half of them short (the median is 56
 bytes, 689 are under 32), 76 over 500 bytes with a quarter of the code. 1,047 are virtual functions of its classes. The
@@ -116,7 +130,10 @@ editor's own code calls 70 of them directly, at 123 places; everything else is r
 
 [toolkit-classes.tsv](../../config/retail/editor/toolkit-classes.tsv) lists the 104 classes: 99 with type information, 55
 with the size of an object from MFC's record of `DECLARE_DYNAMIC`, each with its bases, the length of its virtual table and how many
-of the table's functions are the toolkit's own. Its resources came whole: 21 dialogs (toolbars, shortcut keys, workspaces, the
+of the table's functions are the toolkit's own.
+[toolkit-virtuals.tsv](../../config/retail/editor/toolkit-virtuals.tsv) has the 4,308 slots of their virtual tables: 1,815 are
+slots of an MFC class, named by MFC's own table in the library, and 2,481 are slots that the toolkit introduced, which have no
+name in the program. Its resources came whole: 21 dialogs (toolbars, shortcut keys, workspaces, the
 list of windows, a tip of the day, and those of parts such as scripted forms and Microsoft Agent) and 270 texts, numbered from
 20526 and from 43004.
 
@@ -157,7 +174,7 @@ ten times as large: 2,040 functions against 141, in C++ on MFC against C, a seve
 
 ## What is not known
 
-- The toolkit's version, its objects and their borders.
+- Whether the toolkit is 7.0 or 7.01, its objects and their borders, and the names of the virtual functions that it introduced.
 - Which 8 objects of MFC and 33 of the runtime the Rich header counts beyond those with code here.
 - How the 106 objects without a compiler divide.
 - The three functions of SmartHeap that the game does not have.

@@ -28,7 +28,7 @@
 #include <utility>
 #include <vector>
 
-// Functions that this file defines are linked by names that hold their access.
+// These keep their access: the decorated name of a function holds it, and this file calls some of them.
 #include "abstract_resource_cache.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -80,156 +80,18 @@
 #undef protected
 
 // Its private functions are linked by names that hold their access.
+#include "va.h" // the claims in it
 #include "draw_adventure_tile.h"
 
-// high_scores.obj also holds what the game does with the scores, and that needs units without source yet. Only the first
-// scores come here, which the constructor writes and the reader replaces. A definition goes as soon as its unit is there:
-// the linker then finds it twice.
-t_external_string const k_text_open_failure("");
+// Both stand in actor_sequence.cpp.
+#include "string_insensitive_compare.h"
+typedef std::map<std::string, int, t_string_insensitive_less> t_owner_map;
 
-t_external_string::t_external_string(std::string const& name)
-	: m_text(name), m_is_loaded(true), m_is_found(false)
+class t_actor_sequence_24::t_impl
 {
-}
-
-void t_external_string::load_string()
-{
-	throw std::logic_error("load_string");
-}
-
-std::string format_string(char const*, ...)
-{
-	return "";
-}
-
-std::string get_current_folder()
-{
-	throw std::logic_error("get_current_folder");
-}
-
-t_creature_type get_rank_creature(int, int)
-{
-	return k_creature_none;
-}
-
-// campaign_file_header.obj also opens the campaigns that are resources by their names, and holds what a campaign takes
-// from those that were won before.
-int t_abstract_cache_base::get_load_cost()
-{
-	throw std::logic_error("get_load_cost");
-}
-
-t_abstract_resource_cache_base::t_abstract_resource_cache_base(std::string const& name)
-	: m_offset(0), m_name(name), m_data_size(0), m_is_valid(false)
-{
-}
-
-bool t_abstract_resource_cache_base::create(t_progress_handler*)
-{
-	throw std::logic_error("create");
-}
-
-bool t_abstract_resource_cache_base::find_resource(t_resource_directory const*)
-{
-	throw std::logic_error("find_resource");
-}
-
-int t_abstract_resource_cache_base::get_size()
-{
-	throw std::logic_error("get_size");
-}
-
-// The limit of the caches is made from it when the program starts.
-unsigned long get_total_physical_memory()
-{
-	return 0x10000000;
-}
-
-int get_installed_expansion()
-{
-	throw std::logic_error("get_installed_expansion");
-}
-
-char const t_resource_traits<t_cross_campaign_carryover>::prefix[] = "cross_campaign_carryover";
-
-bool add_resource_file(char const*, t_resource_directory&)
-{
-	throw std::logic_error("add_resource_file");
-}
-
-bool t_carryover_data::append(std::streambuf&)
-{
-	throw std::logic_error("append");
-}
-
-t_cross_campaign_carryover::t_cross_campaign_carryover(bool)
-{
-	throw std::logic_error("t_cross_campaign_carryover");
-}
-
-t_cross_campaign_carryover::~t_cross_campaign_carryover()
-{
-}
-
-bool t_cross_campaign_carryover::read(std::streambuf&)
-{
-	throw std::logic_error("read");
-}
-
-// sound.obj has the player next to the header of a sound, and mp3_stream.obj has Miles. No sound is played here, and
-// neither of the two libraries is linked.
-extern "C"
-{
-	long __stdcall AIL_startup()
-	{
-		throw std::logic_error("AIL_startup");
-	}
-
-	void __stdcall AIL_shutdown()
-	{
-		throw std::logic_error("AIL_shutdown");
-	}
-
-	void* __stdcall RIB_find_files_provider(char const*, char const*, char const*, char const*, char const*)
-	{
-		throw std::logic_error("RIB_find_files_provider");
-	}
-
-	long __stdcall RIB_request_interface(void*, char const*, long, void const*)
-	{
-		throw std::logic_error("RIB_request_interface");
-	}
-
-	int MSS_auto_cleanup()
-	{
-		throw std::logic_error("MSS_auto_cleanup");
-	}
-
-	long __stdcall DirectSoundCreate(void*, void**, void*)
-	{
-		throw std::logic_error("DirectSoundCreate");
-	}
-
-	DWORD __stdcall timeGetTime()
-	{
-		throw std::logic_error("timeGetTime");
-	}
-}
-
-HWND t_operating_system_interface::get_game_windows_handle()
-{
-	throw std::logic_error("get_game_windows_handle");
-}
-
-void ok_dialog(std::string const&, bool, std::string const&, bool)
-{
-	throw std::logic_error("ok_dialog");
-}
-
-std::string replace_keywords(std::string const&, std::string const&, std::string const&)
-{
-	throw std::logic_error("replace_keywords");
-}
+public:
+	t_owner_map m_owners;
+};
 
 namespace
 {
@@ -446,11 +308,11 @@ namespace
 		number("base shadow", sequence.m_base_shadow);
 		show(sequence.m_frames);
 		numbers("offset", 2, &sequence.m_offset.x);
-		number("frames", sequence.m_frame_info.size());
-		for (int i = 0; i < sequence.m_frame_info.size(); i++)
+		number("frames", sequence.m_frame_info_vector.size());
+		for (int i = 0; i < sequence.m_frame_info_vector.size(); i++)
 		{
-			number("frame", sequence.m_frame_info[i].frame);
-			number("shadow", sequence.m_frame_info[i].shadow);
+			number("frame", sequence.m_frame_info_vector[i].frame);
+			number("shadow", sequence.m_frame_info_vector[i].shadow);
 		}
 		numbers("frame extent", 4, &sequence.m_frame_extent.left);
 		numbers("shadow extent", 4, &sequence.m_shadow_extent.left);
@@ -465,10 +327,10 @@ namespace
 			return false;
 		show(sequence);
 
-		t_actor_sequence_24::t_owner_map const& owners = sequence.m_impl.get_const()->m_owners;
+		t_owner_map const& owners = sequence.m_impl.get_const()->m_owners;
 
 		number("owners", owners.size());
-		for (t_actor_sequence_24::t_owner_map::const_iterator owner = owners.begin(); owner != owners.end(); ++owner)
+		for (t_owner_map::const_iterator owner = owners.begin(); owner != owners.end(); ++owner)
 		{
 			text("owner", (*owner).first);
 			number("uses", (*owner).second);
@@ -910,7 +772,7 @@ namespace
 		text("victory condition", header.victory_condition);
 		text("loss condition", header.loss_condition);
 		flag("standard victory", header.standard_victory_condition);
-		for (int color = 0; color < k_player_color_count; color++)
+		for (int color = 0; color < k_max_players; color++)
 		{
 			number("color", color);
 			flag("present", header.is_present[color]);
@@ -931,7 +793,7 @@ namespace
 			return;
 		text("question", choice.get_text());
 		number("positions to choose", choice.get_maximum_count());
-		for (int i = 0; i < k_player_color_count; i++)
+		for (int i = 0; i < k_max_players; i++)
 		{
 			t_player_color color = t_player_color(i);
 
@@ -1170,8 +1032,13 @@ namespace
 		else
 		{
 			std::string         name = get_name(path);
-			t_external_resource file(path.substr(0, length - name.length() - 1).c_str(), name.c_str());
+			std::string         folder = path.substr(0, length - name.length() - 1);
+			t_external_resource file(folder.c_str(), name.c_str());
 
+			// A new table of scores is filled with names and creatures from these.
+			if (reader->read == read_high_scores
+			    && !(add_resource_file((folder + "\\updates.h4r").c_str()) && add_resource_file((folder + "\\text.h4r").c_str())))
+				throw std::runtime_error("no archives beside " + path);
 			show_resource(*reader, name, file, 0);
 		}
 	}

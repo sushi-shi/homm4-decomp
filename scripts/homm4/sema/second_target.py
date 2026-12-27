@@ -46,7 +46,7 @@ from homm4.build import build
 from homm4.census import second_program
 from homm4.compare import normalize, report
 from homm4.compile import cc
-from homm4.core import coff, hold, tsv, wine
+from homm4.core import coff, tsv, wine
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import SPEC, find_ci, sources
@@ -298,8 +298,6 @@ def main(argv: list[str] | None = None) -> int:
     units = args.unit
     if strangers := [unit for unit in units if unit not in sources()]:
         raise SystemExit(f"[second-target] config/units.toml has no unit {', '.join(strangers)}")
-    if len(units) > hold.MANY:
-        raise SystemExit(f"[second-target] {len(units)} units: name at most {hold.MANY}")
     if args.editor:
         for unit in units:
             editor_order.show(unit) if args.order else editor_target.show(unit, args.find)

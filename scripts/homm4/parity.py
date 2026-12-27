@@ -1,7 +1,7 @@
 """homm4.parity - do the game's own readers and the ones in Rust find the same in every file of the game?
 
     archives --homm4-oracle fields--> build/parity/<kind>.rust, and the files that have the kind
-             --parity.exe-->          build/parity/<kind>.cxx     the objects of build/objdiff/base, linked
+             --parity.exe-->          build/parity/<kind>.cxx     the objects of build/objdiff/base, linked with the game's libraries
              compared as text, line by line; the files stay when something differs
 
 `cargo build --release` in tools/ comes first. The kinds are those of tools/parity/parity.cpp.
@@ -9,13 +9,16 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from itertools import zip_longest
 from pathlib import Path
 
+from homm4.build import link as game
+from homm4.build import vendor
 from homm4.compile import cc
-from homm4.core import hold, tables, wine
+from homm4.core import tables, wine
 from homm4.core.project import ROOT
 
 OUT = ROOT / "build/parity"
@@ -36,11 +39,16 @@ def link() -> None:
     inputs = [SOURCE, *cc.headers(SOURCE), *objects]
     if PROGRAM.is_file() and all(path.stat().st_mtime < PROGRAM.stat().st_mtime for path in inputs):
         return
+    libraries = vendor.command(game.LIBRARIES, {"zlib", *vendor.libraries(OUT)})
+    for dll in vendor.DLLS:                 # Windows wants the DLLs of Bink and Miles beside the program. These have empty functions.
+        shutil.copyfile(OUT / "imports" / dll, OUT / dll)
     (OUT / "game.rsp").write_text("\n".join(wine.windows(path) for path in objects))
     wine.tool("lib.exe", ["/out:game.lib", "@game.rsp"], OUT / "game.lib")
     wine.tool("cl.exe", ["/c", "/O2", "/GX", "/GR", "/MT", "/DNDEBUG", "/Foparity.obj", wine.windows(SOURCE)],
               OUT / "parity.obj")
-    wine.tool("link.exe", ["/out:parity.exe", "parity.obj", "game.lib"], PROGRAM)
+    (OUT / "parity.rsp").write_text("\n".join(["/subsystem:console", "/out:parity.exe", "parity.obj", "game.lib",
+                                                *(name for name in libraries if name != "zlib.lib")]))
+    wine.tool("link.exe", ["@parity.rsp"], PROGRAM)
 
 
 def program(arguments: list[str], outputs: list[Path]) -> str:
@@ -96,7 +104,6 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("data", nargs="+", type=Path, help="files of the game, or folders with them")
     parser.add_argument("--kind", action="append", help="only this kind; can be repeated")
     args = parser.parse_args(argv)
-    hold.refuse("`homm4 parity`", "build the unit you work on, `homm4 build --fast UNIT`, and commit it.")
     if not ORACLE.is_file():
         raise SystemExit("[parity] `cargo build --release` in tools/ makes homm4-oracle")
     link()

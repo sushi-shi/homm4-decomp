@@ -184,7 +184,7 @@ def tool(name: str, arguments: list[str], output: Path, clock: int | None = None
     tree = toolchain(SPEC["toolchain"]["default"])
     output.unlink(missing_ok=True)
     code, text = run([str(find_ci(tree / "bin", name)), "/nologo", *arguments], cwd=output.parent, outputs=[output], clock=clock,
-                     INCLUDE=";".join(map(windows, [*includes(), directx() / "include", tree / "include"])), LIB=windows(tree / "lib"))
+                     INCLUDE=";".join(map(windows, [*includes(), directx() / "include", tree / "include"])), LIB=";".join(map(windows, [directx() / "lib", tree / "lib"])))
     if code:
         raise SystemExit(f"[{name}] {output.name}:\n{text}")
 

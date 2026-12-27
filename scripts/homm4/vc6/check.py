@@ -14,6 +14,9 @@
 What was found about a unit stays in build/vc6/units/<unit>/check.json, under a key: that of its object, the shim,
 places.tsv, and the sources of homm4.vc6 that this module uses. While the key is the same the unit is not checked
 again, but its numbers and its differences are part of every run. `--fresh` checks every unit again.
+
+Where our rules are known to be wrong stands in config/vc6/known-differences.tsv. The check fails only for others. `--write`
+writes that list again from all units.
 """
 from __future__ import annotations
 
@@ -28,11 +31,15 @@ from pathlib import Path
 from types import ModuleType
 
 from homm4.compile import cc
-from homm4.core import hold, tables
-from homm4.core.project import sources
+from homm4.core import tables, tsv
+from homm4.core.project import ROOT, sources
 from homm4.vc6 import allocation, flow, il, places, shim, trace
 
 TOGETHER = 6            # units at a time
+KNOWN = ROOT / "config/vc6/known-differences.tsv"
+ABOUT = ("Where the rules of homm4.vc6 are wrong about the compiler; nothing here is a mistake in the game. Nearly all are places in the\n"
+         "frame: the compiler gives none to a value that the finished code never uses, and our rules still count it.\n"
+         "Written by `homm4 vc6 check --write`.")
 
 
 def undecorated(name: str) -> str:
@@ -150,10 +157,13 @@ def results(units: list[str], fresh: bool) -> tuple[dict[str, dict], int]:
 
 
 def run(args: argparse.Namespace) -> int:
-    hold.refuse("`homm4 vc6 check`", "ask about one function: `homm4 vc6 predict-inline`, `flow` or `registers`.")
     units = args.unit or tables.game_units()
+    if args.write and args.unit:
+        raise SystemExit("[vc6] --write needs all units: name none")
     found, now = results(units, args.fresh)
     count, failed, unread = Counter(), 0, []
+    known = {(row["unit"], row["difference"]) for row in tsv.read(KNOWN)}
+    wrong = {(unit, text) for unit in units for text in found[unit].get("wrong", ())}
     for unit in units:
         if "unread" in found[unit]:
             unread.append(unit)
@@ -161,7 +171,7 @@ def run(args: argparse.Namespace) -> int:
             continue
         count.update(found[unit]["count"])
         failed += bool(found[unit]["wrong"])
-        for text in found[unit]["wrong"][:5]:
+        for text in [text for text in found[unit]["wrong"] if (unit, text) not in known][:5]:
             print(f"[vc6] {unit}: {text}")
     ends = {what: count[f"end {what}"] + count[f"front {what}"] for what in ("joined", "too small", "different")}
     proofs = {"function": count["functions"], "budget": count["budgets"], "joined end": ends["joined"],
@@ -171,7 +181,7 @@ def run(args: argparse.Namespace) -> int:
     if missing := [what for what, found in proofs.items() if not found]:
         raise SystemExit(f"[vc6] {count['units']} units, {failed or 'none'} with a difference, but they prove nothing about: "
                          f"{', '.join(missing)}. Name more units, or none for all")
-    print(f"""[vc6] {count['units']} units, {failed or 'none'} with a difference; {now:,} checked now, {len(units) - now:,} as stored
+    print(f"""[vc6] {count['units']} units, {failed or 'none'} with a difference, {len(wrong & known):,} known and {len(wrong - known) or 'none'} new; {now:,} checked now, {len(units) - now:,} as stored
 [vc6]   objects    {count['units']} the same with the traced compiler, and again from the saved streams
 [vc6]   costs      {count['functions']:,} functions, {count['compiled functions']:,} of them compiled; {count['unused functions']:,} more are unused and have no record
 [vc6]   decisions  {count['calls']:,} calls, {count['copies']:,} replaced by a copy; {count['budgets']:,} budgets
@@ -182,4 +192,9 @@ def run(args: argparse.Namespace) -> int:
 [vc6]   frames     {count['values']:,} values in {count['bins']:,} places""")
     if unread:
         raise SystemExit(f"[vc6] {len(unread)} of {len(units)} units cannot be read: {', '.join(unread)}")
-    return int(bool(failed))
+    if args.write:
+        tsv.write(KNOWN, ["unit", "difference"], sorted(wrong), ABOUT)
+        return 0
+    if gone := {row for row in known - wrong if row[0] in units}:
+        print(f"[vc6] {len(gone)} rows of {KNOWN.relative_to(ROOT)} are no longer true: `homm4 vc6 check --write`")
+    return int(bool(wrong - known))

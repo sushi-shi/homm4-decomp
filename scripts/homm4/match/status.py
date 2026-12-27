@@ -28,7 +28,7 @@ from homm4 import model
 from homm4.cleanliness import scan
 from homm4.compare import normalize, report
 from homm4.compile.claims import CLAIMS
-from homm4.core import hold, image, tables, tsv
+from homm4.core import image, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
@@ -243,7 +243,6 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "diff":
         return diff(args)
     if args.command == "check":
-        hold.refuse(f"`homm4 status {args.command}`", "`homm4 status functions --unit UNIT` shows the scores of a unit.")
         return check(args.baseline_ref)
     return update() if args.command == "update" else summary()
 

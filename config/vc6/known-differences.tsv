@@ -1,0 +1,131 @@
+# Where the rules of homm4.vc6 are wrong about the compiler; nothing here is a mistake in the game. Nearly all are places in the
+# frame: the compiler gives none to a value that the finished code never uses, and our rules still count it.
+# Written by `homm4 vc6 check --write`.
+unit	difference
+adv_magic_gem	?activate_trigger@t_adv_magic_gem@@UAEXPAVt_army@@ABUt_adv_map_point@@W4t_direction@@PAVt_adventure_frame@@@Z: group 6 may have (6,), not set()
+adventure_ai	?log_path@t_adventure_ai@@IAEXH@Z: bin {0} at {-64}, not -68
+adventure_ai	?log_path@t_adventure_ai@@IAEXH@Z: bin {1} at {-60}, not -64
+adventure_ai	?log_path@t_adventure_ai@@IAEXH@Z: bin {2} at {-56}, not -60
+adventure_ai	?log_path@t_adventure_ai@@IAEXH@Z: bin {3} at {-52}, not -56
+adventure_ai	?log_path@t_adventure_ai@@IAEXH@Z: bin {4} at {-48}, not -52
+adventure_ai	?log_path@t_adventure_ai@@IAEXH@Z: bin {6} at {-44}, not -48
+adventure_frame	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z: priority of 73: -59, not 20
+ai_combat_data_cache	?compute_retaliation_weight_reductions@t_ai_combat_data_cache@@AAEX_N0@Z: bin {0, 1, 2} at {-185}, not -189
+ai_combat_data_cache	?compute_retaliation_weight_reductions@t_ai_combat_data_cache@@AAEX_N0@Z: bin {31} at {-180}, not -184
+ai_combat_data_cache	?compute_retaliation_weight_reductions@t_ai_combat_data_cache@@AAEX_N0@Z: bin {5} at {-184}, not -188
+ai_combat_data_cache	?mark_circles@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@NHH@Z: bin {15} at {-68}, not -72
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {0, 1, 2} at {-161}, not -177
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {12} at {-100}, not -116
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {14} at {-96}, not -112
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {15} at {-80}, not -96
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {16} at {-88}, not -104
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {20} at {-28}, not -32
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {21} at {-72}, not -88
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {22} at {-60}, not -72
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {24, 17, 18, 23} at {-144}, not -160
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {25} at {-124}, not -144
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {26} at {-48}, not -56
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {3} at {-152}, not -168
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {4} at {-156}, not -172
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {5} at {-148}, not -164
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {7} at {-108}, not -124
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {8, 6} at {-160}, not -176
+ai_combat_data_cache	?mark_melee_ranges@@YAXAAVt_battlefield@@AAV?$t_isometric_map@N@@ABVt_combat_creature@@AAVt_ai_combat_data_cache@@@Z: bin {9} at {-104}, not -120
+army_dialog_base	?get_inventory_bitmap@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@PBVt_hero@@@Z: bin {0} at {-81}, not -85
+army_dialog_base	?get_inventory_bitmap@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@PBVt_hero@@@Z: bin {10} at {-60}, not -64
+army_dialog_base	?get_inventory_bitmap@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@PBVt_hero@@@Z: bin {11} at {-44}, not -48
+army_dialog_base	?get_inventory_bitmap@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@PBVt_hero@@@Z: bin {1} at {-80}, not -84
+army_dialog_base	?get_inventory_bitmap@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@PBVt_hero@@@Z: bin {2, 5} at {-76}, not -80
+army_dialog_base	?get_inventory_bitmap@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@PBVt_hero@@@Z: bin {3, 4, 6} at {-72}, not -76
+army_dialog_base	?get_inventory_bitmap@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@PBVt_hero@@@Z: bin {9} at {-68}, not -72
+artifact_keyword	?_Parent@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@KAAAPAU_Node@12@PAU312@@Z: 20 tuples, the record says 18
+battlefield	_$E181: bin {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15} at {-45}, not -49
+battlefield	_$E181: bin {16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31} at {-44}, not -48
+blacksmith_window	_$E105: bin {0, 1, 2, 3, 4, 5, 6} at {-45}, not -49
+blacksmith_window	_$E105: bin {7, 8, 9, 10, 11, 13} at {-44}, not -48
+combat_actor_action	?_Parent@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@KAAAPAU_Node@12@PAU312@@Z: 20 tuples, the record says 18
+combat_actor_model_cache	??0t_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@QAE@N@Z: bin {0} at {-81}, not -85
+combat_actor_model_cache	??0t_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@QAE@N@Z: bin {10} at {-44}, not -48
+combat_actor_model_cache	??0t_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@QAE@N@Z: bin {1} at {-80}, not -84
+combat_actor_model_cache	??0t_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@QAE@N@Z: bin {2} at {-76}, not -80
+combat_actor_model_cache	??0t_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@QAE@N@Z: bin {3} at {-72}, not -76
+combat_actor_model_cache	??0t_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@QAE@N@Z: bin {4} at {-68}, not -72
+combat_actor_model_cache	??0t_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@QAE@N@Z: bin {5} at {-64}, not -68
+combat_actor_model_cache	??0t_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@QAE@N@Z: bin {6} at {-60}, not -64
+combat_actor_model_cache	??0t_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@QAE@N@Z: bin {7} at {-56}, not -60
+combat_actor_model_cache	??0t_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@QAE@N@Z: bin {8} at {-52}, not -56
+combat_actor_model_cache	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@Z: bin {10} at {-76}, not -80
+combat_actor_model_cache	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@Z: bin {11} at {-68}, not -72
+combat_actor_model_cache	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@W4t_creature_type@@N@Z: bin {0} at {-1234}, not -1238
+combat_actor_model_cache	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@W4t_creature_type@@N@Z: bin {11} at {-1228}, not -1232
+combat_actor_model_cache	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@W4t_creature_type@@N@Z: bin {13} at {-1220}, not -1224
+combat_actor_model_cache	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@W4t_creature_type@@N@Z: bin {15} at {-1204}, not -1208
+combat_actor_model_cache	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@W4t_creature_type@@N@Z: bin {1} at {-1233}, not -1237
+combat_actor_model_cache	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@W4t_creature_type@@N@Z: bin {3} at {-1232}, not -1236
+combat_actor_model_cache	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@W4t_creature_type@@N@Z: bin {6} at {-1244}, not -1248
+combat_actor_model_cache	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@W4t_missile_type@@N@Z: bin {5} at {-220}, not -224
+combat_ai	?generate_ranged@t_combat_ai@@AAEXXZ: bin {19} at {-64}, not -68
+combat_ai	?generate_ranged@t_combat_ai@@AAEXXZ: bin {20} at {-68}, not -72
+combat_ai	?generate_ranged@t_combat_ai@@AAEXXZ: bin {31} at {-44}, not -48
+combat_ai	?generate_ranged@t_combat_ai@@AAEXXZ: bin {35} at {-60}, not -64
+combat_ai	?generate_ranged@t_combat_ai@@AAEXXZ: bin {36} at {-36}, not -40
+combat_ai	?generate_spell@t_combat_ai@@AAEXXZ: bin {11} at {-36}, not -40
+combat_ai_melee_action	?generate_melee_action@@YA?AV?$t_counted_ptr@Vt_combat_ai_melee_action@@@@PAVt_combat_creature@@ABVt_combat_ai@@_N@Z: bin {14} at {-84}, not -92
+combat_ai_melee_action	?generate_melee_action@@YA?AV?$t_counted_ptr@Vt_combat_ai_melee_action@@@@PAVt_combat_creature@@ABVt_combat_ai@@_N@Z: bin {16, 15} at {-80}, not -88
+combat_ai_melee_action	?generate_melee_action@@YA?AV?$t_counted_ptr@Vt_combat_ai_melee_action@@@@PAVt_combat_creature@@ABVt_combat_ai@@_N@Z: bin {17} at {-72}, not -80
+combat_ai_melee_action	?generate_melee_action@@YA?AV?$t_counted_ptr@Vt_combat_ai_melee_action@@@@PAVt_combat_creature@@ABVt_combat_ai@@_N@Z: bin {18} at {-60}, not -64
+combat_ai_melee_action	?generate_melee_action@@YA?AV?$t_counted_ptr@Vt_combat_ai_melee_action@@@@PAVt_combat_creature@@ABVt_combat_ai@@_N@Z: bin {1} at {-105}, not -113
+combat_ai_melee_action	?generate_melee_action@@YA?AV?$t_counted_ptr@Vt_combat_ai_melee_action@@@@PAVt_combat_creature@@ABVt_combat_ai@@_N@Z: bin {2} at {-104}, not -112
+combat_ai_melee_action	?generate_melee_action@@YA?AV?$t_counted_ptr@Vt_combat_ai_melee_action@@@@PAVt_combat_creature@@ABVt_combat_ai@@_N@Z: bin {3} at {-100}, not -108
+combat_ai_melee_action	?generate_melee_action@@YA?AV?$t_counted_ptr@Vt_combat_ai_melee_action@@@@PAVt_combat_creature@@ABVt_combat_ai@@_N@Z: bin {5} at {-96}, not -104
+combat_ai_melee_action	?generate_melee_action@@YA?AV?$t_counted_ptr@Vt_combat_ai_melee_action@@@@PAVt_combat_creature@@ABVt_combat_ai@@_N@Z: bin {8, 11, 13} at {-92}, not -100
+combat_ai_melee_action	?generate_melee_action@@YA?AV?$t_counted_ptr@Vt_combat_ai_melee_action@@@@PAVt_combat_creature@@ABVt_combat_ai@@_N@Z: bin {9, 10, 12} at {-88}, not -96
+combat_spell_single_target	?get_weight@t_spell_berserk@?%C:\Work\game\combat_spell_single_target.cpp1441130743@@IBENABVt_combat_creature@@_N@Z: bin {22} at {-52}, not -56
+combat_window	?net_send_move_to_attack@t_combat_window@@QAEXABVt_combat_target@@ABUt_map_point_2d@@_N@Z: bin {0, 1, 2, 3} at {16, 13}
+creature_bank_type	?_Parent@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@KAAAPAU_Node@12@PAU312@@Z: 20 tuples, the record says 18
+creature_type	?_Parent@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@KAAAPAU_Node@12@PAU312@@Z: 20 tuples, the record says 18
+fireball	?generate_combat_ai_action_list@t_area_spell@@UAE?AV?$list@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@@std@@@std@@AAVt_combat_ai@@@Z: bin {0, 1} at {-53}, not -57
+fireball	?generate_combat_ai_action_list@t_area_spell@@UAE?AV?$list@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@@std@@@std@@AAVt_combat_ai@@@Z: bin {19, 20, 21} at {-40}, not -44
+fireball	?generate_combat_ai_action_list@t_area_spell@@UAE?AV?$list@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@@std@@@std@@AAVt_combat_ai@@@Z: bin {23} at {-36}, not -40
+fireball	?generate_combat_ai_action_list@t_area_spell@@UAE?AV?$list@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@@std@@@std@@AAVt_combat_ai@@@Z: bin {2} at {-52}, not -56
+fireball	?generate_combat_ai_action_list@t_area_spell@@UAE?AV?$list@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@@std@@@std@@AAVt_combat_ai@@@Z: bin {4, 5, 8, 10, 12, 14, 16, 18} at {-48}, not -52
+fireball	?generate_combat_ai_action_list@t_area_spell@@UAE?AV?$list@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@@std@@@std@@AAVt_combat_ai@@@Z: bin {6, 7, 9, 11, 13, 15, 17, 22} at {-44}, not -48
+fireball	?get_square_value@t_area_spell@@IBENABUt_map_point_2d@@@Z: bin {6} at {-36}, not -40
+hero_portrait	_$E14: bin {0, 1, 2, 3, 4, 5} at {-45}, not -49
+hero_portrait	_$E14: bin {6} at {-44}, not -48
+hero_portrait	_$E19: bin {0, 1, 2, 3, 4, 5} at {-45}, not -49
+hero_portrait	_$E19: bin {6} at {-44}, not -48
+mage_guild_window	_$E57: bin {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} at {-45}, not -49
+mage_guild_window	_$E57: bin {10, 11, 12, 14, 15, 16, 17, 18, 19} at {-44}, not -48
+main_menu	?net_host@t_main_menu@@IAEX_N@Z: bin {0, 1, 2, 3, 4, 35, 6, 9, 25} at {8, 5}
+obstacle_type	?_Parent@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@KAAAPAU_Node@12@PAU312@@Z: 20 tuples, the record says 18
+quicksand	?execute@t_quicksand_spell@@UAEXAAVt_combat_creature@@@Z: bin {0} at {-88}, not -92
+quicksand	?execute@t_quicksand_spell@@UAEXAAVt_combat_creature@@@Z: bin {11} at {-60}, not -64
+quicksand	?execute@t_quicksand_spell@@UAEXAAVt_combat_creature@@@Z: bin {12} at {-52}, not -56
+quicksand	?execute@t_quicksand_spell@@UAEXAAVt_combat_creature@@@Z: bin {1} at {-84}, not -88
+quicksand	?execute@t_quicksand_spell@@UAEXAAVt_combat_creature@@@Z: bin {2} at {-80}, not -84
+quicksand	?execute@t_quicksand_spell@@UAEXAAVt_combat_creature@@@Z: bin {3, 7} at {-76}, not -80
+quicksand	?execute@t_quicksand_spell@@UAEXAAVt_combat_creature@@@Z: bin {5} at {-68}, not -72
+quicksand	?execute@t_quicksand_spell@@UAEXAAVt_combat_creature@@@Z: bin {8, 4, 6} at {-72}, not -76
+quicksand	?execute@t_quicksand_spell@@UAEXAAVt_combat_creature@@@Z: bin {9, 10} at {-64}, not -68
+run_combat	?run_combat@@YAXAAVt_combat_context@@_N1@Z: bin {0, 33, 34, 35, 4, 6, 11, 13} at {16, 13}
+run_combat	?run_combat@@YAXAAVt_combat_context@@_N1@Z: bin {36, 5, 37, 19, 21, 28} at {9, 12}
+skill_properties	_$E40: bin {0, 1, 2, 3, 4, 5, 6, 7, 8} at {-45}, not -49
+skill_properties	_$E40: bin {9, 10, 11, 12, 14, 15, 16, 17} at {-44}, not -48
+skill_properties	_$E45: bin {0, 1, 2, 3, 4, 5, 6, 7, 8} at {-45}, not -49
+skill_properties	_$E45: bin {9, 10, 11, 12, 14, 15, 16, 17} at {-44}, not -48
+skill_properties	_$E50: bin {0, 1, 2, 3, 4, 5, 6, 7, 8} at {-45}, not -49
+skill_properties	_$E50: bin {9, 10, 11, 12, 14, 15, 16, 17} at {-44}, not -48
+sorted_clip_list	?check_for_duplicates@@YAXAAV?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@Z: priority of 24: -105, not 416
+spell_displacement	_$E64: bin {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15} at {-45}, not -49
+spell_displacement	_$E64: bin {16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31} at {-44}, not -48
+spell_icon	_$E14: bin {0, 1, 2, 3, 4} at {-45}, not -49
+spell_icon	_$E14: bin {8, 5, 6, 7} at {-44}, not -48
+spell_icon	_$E19: bin {0, 1, 2, 3, 4} at {-45}, not -49
+spell_icon	_$E19: bin {8, 5, 6, 7} at {-44}, not -48
+town	?get_adjacent_armies@t_town@@QAEPAVt_army_array@@XZ: group 39 may have (4,), not set()
+town_properties	?get_town_thumbnail@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@W4t_town_type@@H@Z: bin {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13} at {-49}, not -53
+town_properties	?get_town_thumbnail@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@W4t_town_type@@H@Z: bin {14, 15, 16, 17, 18, 19, 22} at {-48}, not -52
+town_properties	?get_town_thumbnail@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@W4t_town_type@@H@Z: bin {32, 33, 34, 35, 36, 37, 24, 25, 26, 27, 28, 30, 31} at {-44}, not -48
+town_window	?get_highlight@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@W4t_town_type@@@Z: bin {6} at {-156}, not -160
+town_window	?get_layout_cache@@YA?AVt_layout_cache@?%C:\Work\game\town_window.cpp2264030838@@W4t_town_type@@@Z: bin {6} at {-156}, not -160

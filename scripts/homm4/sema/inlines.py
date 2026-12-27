@@ -68,12 +68,13 @@ from homm4.build import debug_link
 from homm4.cleanliness import patterns, scan, trees
 from homm4.compare import report
 from homm4.compile import claims
-from homm4.core import cpp_tokens, hold, tables, tsv
+from homm4.core import cpp_tokens, tables, tsv
 from homm4.core.project import ROOT
 from homm4.sema import brief, calls, listing, shape
 from homm4.sema.calls import ALONE, DIFFERS, SETTLED, STATES, UNKNOWN, Debug, beside
 from homm4.sema.function import Function, Index, die
 
+NAMED = 12              # units in a message
 TABLES = ROOT / "config/inlines"
 GAME = TABLES / "game.tsv"
 LEDGER = TABLES / "read"
@@ -880,7 +881,7 @@ def write(args: argparse.Namespace) -> int:
     lacking = [unit for unit in scan.units() if (nearest := debug_link.nearest(unit)) is None or nearest[1]]
     if lacking:
         die(f"{len(lacking)} units have no debug object that was made from the source as it is, so their functions would lose the proof of "
-            f"2002: {' '.join(lacking[:hold.MANY])}{' ...' * (len(lacking) > hold.MANY)}. `homm4 debug-map UNIT...` makes some here, "
+            f"2002: {' '.join(lacking[:NAMED])}{' ...' * (len(lacking) > NAMED)}. `homm4 debug-map UNIT...` makes some here, "
             f"`homm4 debug-map --renew` all of them in the checkout of the main branch")
     units = trees.every(list(scan.units()))
     with ProcessPoolExecutor(scan.JOBS) as pool:

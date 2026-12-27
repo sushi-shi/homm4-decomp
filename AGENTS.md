@@ -26,8 +26,7 @@ Lasting rules only: no assignments, queues, dates or percentages in this file.
 
 The project's owner decides the order. Four lines of work run side by side:
 
-1. **Matching.** Give a function that is not exact two or three informed attempts, commit the unit and take the next one. No checks:
-   they would take minutes of a shared machine after each change.
+1. **Matching.** Give a function that is not exact two or three informed attempts, commit the unit and take the next one.
 2. **The link.** Our objects in the original order, compared with the executable by section: first the order of the functions, then
    the libraries, then `.rdata`, `.data` and `.bss`. It uses the best objects there are and does not wait for the last function.
 3. **Lost helpers.** The release build expanded most inline functions. The debug map names them and the object that needed each one
@@ -35,9 +34,14 @@ The project's owner decides the order. Four lines of work run side by side:
 4. **Cleanup.** As in the Heroes III project, starting with the units that nobody matches any more: names, enums, `bool`, casts,
    comments, helpers in their proper header.
 
-Switched off, until the project's owner says otherwise: the tests, `homm4 parity`, `homm4 vc6 check`, `homm4 status check` and
-`check`, builds of all units with their report, and work that only serves to bring CUR back to MAX. `scripts/homm4/core/hold.py` lists the commands
-that refuse to start.
+While you work, build only the units you change. Whoever merges the branches runs the checks, once for each upload and not after
+each change, because they take minutes of a shared machine:
+
+    homm4 build                   every unit, with the report
+    homm4 status check            no function lost its best score without a change of its text
+    homm4 vc6 check               our model of the compiler still says what the compiler does
+    homm4 parity DATA MAPS        the game's readers against those in Rust; after a change to a reader or a format crate
+    PYTHONPATH=scripts python3 -m unittest discover -s scripts/homm4 -t scripts      the tools
 
 ## Matching loop
 
@@ -53,13 +57,12 @@ that refuse to start.
 
 - The goal is CUR 100% for every function. CUR is what the tree compiles to now, MAX the best score of
   this source text. CUR <= MAX.
-- MAX counts for now. If an edit elsewhere moved the state of the compiler and a function fell, exact or not, leave it alone:
-  its MAX stays. CUR 100% is later work.
+- If an edit elsewhere moved the state of the compiler and a function fell, its MAX stays, and the fall is work: name what
+  changed for the compiler, then look for the natural source.
 - A lower score does not refute a proven helper, type or declaration.
 - `unnamed`, `handler` and `constant` lines of a build say why a reference does not match. Settle
   them by a claim or a row with a reason. Never settle them by guessing.
-- Build only the units you change. Whole builds, the tests, `homm4 parity`, `homm4 vc6 check` and
-  `homm4 status check` are switched off and refuse to start: see [the order of the work](#the-order-of-the-work).
+- Build only the units you change. When the other checks run is in [the order of the work](#the-order-of-the-work).
 - If the logic of a body is unproven, compare its behaviour with the retail code before you blame the
   compiler.
 - The [match](.agents/skills/match/SKILL.md) skill goes through the loop step by step, and

@@ -199,6 +199,8 @@ Every value without a register gets a place, and values that do not live at the 
    This sort does not keep the order of equal ones.
 4. The first place is the nearest to the register that the frame is addressed by: the lowest one by ESP, the highest one by EBP.
    A place begins at a multiple of its size, and of 4 at most; in a frame that is aligned for doubles (`and esp, -8`), of 8.
+   A value that the finished code never uses gets no place. The command still counts it, so in 30 units the places behind such a
+   value are 4 or 8 bytes off: `config/vc6/known-differences.tsv`.
 
 **An object whose address is taken lives as long as its scope**, not from its first use to its last. One that is declared in the
 outermost scope of the function shares its place with nothing, not even with a string that is gone before it is built. So a

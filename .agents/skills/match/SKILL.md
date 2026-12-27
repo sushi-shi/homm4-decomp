@@ -22,10 +22,8 @@ compiles the units that this one refers to. After a change of source, header,
 flags, claim or a merge, build the unit again before you use its score. Read the
 actual cause of a failing command and repair only what that build needs.
 
-Whole builds, tests and the other checks are held: see
-[The order of the work](../../../AGENTS.md#the-order-of-the-work). Reading the
-machine code and asking the compiler about one function are part of matching and
-stay allowed.
+Whole builds, tests and the other checks run once for each upload, not after each
+change: see [The order of the work](../../../AGENTS.md#the-order-of-the-work).
 
 ## Evidence and reconstruction
 

@@ -29,9 +29,10 @@ hash fits the merged source, or read the function again with
 `homm4 sema inlines <function> --read --note ...`.
 
 After the merge, build the units that the merge touched with
-`homm4 build --fast <unit>`; at most twelve at once, as long as the checks are held.
+`homm4 build --fast <unit>`. Before an upload run the checks in
+[The order of the work](../../../AGENTS.md#the-order-of-the-work).
 `homm4 debug-map --renew` in the main checkout brings the shared debug objects up to
-date. The scores are banked with `homm4 status update` when the checks run. It needs
+date. `homm4 status update` banks the scores. It needs
 a complete and fresh build, and refuses while a source is newer.
 
 A function that fell without a change of its own text keeps its MAX. That is no

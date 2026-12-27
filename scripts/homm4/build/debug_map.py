@@ -84,7 +84,7 @@ from homm4.build import (
 from homm4.build.debug_link import MAP
 from homm4.compare import order
 from homm4.compile import cc
-from homm4.core import coff, hold, linker_map, tables, tsv
+from homm4.core import coff, linker_map, tables, tsv
 from homm4.core.project import ROOT, sources
 from homm4.core.tables import Place, Shape
 
@@ -725,8 +725,6 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if strangers := [unit for unit in args.unit if unit not in sources()]:
         raise SystemExit(f"[debug-map] config/units.toml has no unit {', '.join(strangers)}")
-    if len(args.unit) > hold.MANY:
-        raise SystemExit(f"[debug-map] {len(args.unit)} units: name at most {hold.MANY}")
     if args.numbers:
         print("\n".join(line for unit in args.unit for line in debug_numbers.show(unit)))
         return 0

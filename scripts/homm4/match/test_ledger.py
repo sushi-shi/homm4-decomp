@@ -3,10 +3,7 @@ from __future__ import annotations
 
 import unittest
 
-from homm4.core import hold
 from homm4.match.ledger import Row, update_rows
-
-hold.refuse("a run of the unit tests", "build the unit you work on, `homm4 build --fast UNIT`, and commit it.")
 
 
 def after(score: float | None, text: str, old: Row | None) -> Row:

@@ -15,9 +15,7 @@ import unittest
 
 from homm4 import ripple
 from homm4.clean import publish
-from homm4.core import hold
 
-hold.refuse("a run of the unit tests", "build the unit you work on, `homm4 build --fast UNIT`, and commit it.")
 
 CONFIG = """
 remote = "origin"

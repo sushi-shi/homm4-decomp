@@ -20,8 +20,8 @@ authoritative. Supply your own executables.
 
 - Functions exact: 23,711 / 23,711 (100.00%), 100.00% of the code by size
 - Not solved: 4 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
-- Linked executable: 16.26% of the file identical to the original at the same offsets (1,119,771 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-27 from 432e7f90b with changes
-- Exact link: the same objects with [what only chance decided told to a copy of LINK](docs/reference/exact-link.md). Recovered structure goes into the source and shortens its tables (498 choices among equal functions, 16 checksums, 418 blocks of sections moved inside their objects, 14 marks of the type information): no byte is wrong, linked 2026-12-27 from 432e7f90b with changes
+- Linked executable: 16.26% of the file identical to the original at the same offsets (1,119,771 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-27 from 3bb329b45
+- Exact link: the same objects with [what only chance decided told to a copy of LINK](docs/reference/exact-link.md). Recovered structure goes into the source and shortens its tables (498 choices among equal functions, 16 checksums, 418 blocks of sections moved inside their objects, 14 marks of the type information): no byte is wrong, linked 2026-12-27 from 3bb329b45
 
 <details><summary>Details</summary>
 
@@ -32,7 +32,7 @@ Weighted by size over 4,921,875 bytes of code. A function that is not exact coun
 | CUR   |          23,711 |  100.00% | last measured score                            |
 | MAX   |          23,711 |  100.00% | best result for each function's current source |
 
-**Linked executable and the original** (linked 2026-12-27 from 432e7f90b with changes): each section byte for byte at the same file offset, so one
+**Linked executable and the original** (linked 2026-12-27 from 3bb329b45): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
 original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was
 changed in the file later. GOG also wrote `.rsrc` anew; there the section of the disc copy counts, whose SHA-256 is known.

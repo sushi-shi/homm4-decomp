@@ -10,8 +10,8 @@ compiled without `/Gr`, and it calls `@inflate@8`, so its declarations must say 
 not proven. `orig/zconf.h` is the file of the release, and `zconf.h.patch` the difference.
 
 `smartheap-6.01/` is the part of SmartHeap that the game contains, **reconstructed** from the program: C files of ours that Visual
-C++ 5.0 compiles to the same bytes. Nothing of the vendor is in it. [Its README](smartheap-6.01/README.md) says what is proven and
-which functions are not exact yet.
+C++ 5.0 compiles to the same bytes, all 141 functions. Nothing of the vendor is in it. [Its README](smartheap-6.01/README.md) says
+what is proven and what is chosen.
 
 Bink and the Miles Sound System came with the game as DLLs. The folder has the version that the game used, and holds:
 

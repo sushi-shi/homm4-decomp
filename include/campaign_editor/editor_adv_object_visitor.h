@@ -61,6 +61,10 @@ class t_editor_witchs_hut;
 class t_editor_adv_object_visitor
 {
 public:
+	~t_editor_adv_object_visitor()
+	{
+	}
+
 	virtual bool visit(t_editor_adv_actor& object);
 	virtual bool visit(t_editor_adv_actor const& object)
 	{

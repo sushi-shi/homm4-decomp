@@ -14,8 +14,9 @@ public:
 	// The names of the heroes on all maps of the campaign.
 	virtual t_editor_name_set const& get_campaign_hero_names() const = 0;
 	virtual t_editor_name_set const& get_placed_event_names() const = 0;
-	// Evidence: the document of a campaign answers true, the window that lists objects false.
-	virtual bool                     is_campaign() const = 0;
+	// False where no player can own an object. Evidence: the document of a campaign answers true,
+	// the window that lists objects false, and the pane of the owner disables its buttons at false.
+	virtual bool                     has_players() const = 0;
 };
 
 #endif

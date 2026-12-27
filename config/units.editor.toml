@@ -224,6 +224,11 @@ source = "src/game/campaign_position_choice.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "capitalize"
+source = "src/campaign_editor/capitalize.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "clip_list"
 source = "src/game/clip_list.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -301,6 +306,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "edit_gateway"
 source = "src/campaign_editor/edit_gateway.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_ownable_adv_object"
+source = "src/campaign_editor/edit_ownable_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -557,6 +567,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "overlay_adv_object_image"
 source = "src/game/overlay_adv_object_image.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "ownable_owner_pane"
+source = "src/campaign_editor/ownable_owner_pane.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "player_color"

@@ -70,7 +70,7 @@ campaign_editor	0x700a0	-	class
 campaign_editor_strings	0x724d0	-	ours
 campaign_position_choice	0x8e090	-	name
 campaign_view	0x8efd0	-	class
-unit_92660	0x92660	-	-
+capitalize	0x92660	-	ours
 child_frame	0x928a0	-	ours
 clip_list	0x92e50	-	name
 unit_94d10	0x94d10	-	-

@@ -3693,8 +3693,8 @@ rva	tier	kind	unit	name	proof
 0x925f0	A	init	campaign_view	campaign_view$tinit1	the table of initializers; of template statics
 0x92610	A	init	campaign_view	campaign_view$tinit2	the table of initializers; of template statics
 0x92650	B	thunk	campaign_view	[thunk]: t_multi_scenario_campaign_window@`campaign_view`::virtual_6_at_68 `adjustor{24}'	a thunk: it jumps to the function at 0x90760
-0x92660	-	ordinary	unit_92660	-	-
-0x92880	A	init	unit_92660	unit_92660$tinit1	the table of initializers; of template statics
+0x92660	-	ordinary	capitalize	-	-
+0x92880	A	init	capitalize	unit_92660$tinit1	the table of initializers; of template statics
 0x928a0	A	init	child_frame	child_frame$init1	the table of initializers
 0x928c0	A	ordinary	child_frame	t_child_frame::GetRuntimeClass	type information: slot 0 of the table, CMDIChildWnd's GetRuntimeClass by MFC's table
 0x928d0	A	ordinary	child_frame	t_child_frame::GetMessageMap	type information: slot 10 of the table, CMDIChildWnd's GetMessageMap by MFC's table

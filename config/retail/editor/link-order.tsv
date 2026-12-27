@@ -91,7 +91,7 @@ creature_type	0xd1fc0	-	name
 data_lock	0xd2320	-	name
 debug_message	0xd23a0	-	order
 default_heroes	0xd2aa0	-	name
-unit_d5e50	0xd5e50	-	-
+dialog_template_data	0xd5e50	-	ours
 dib_section	0xd9b20	-	name
 direction	0xd9be0	-	order
 disabled_check_listbox	0xd9ff0	-	ours

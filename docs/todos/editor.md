@@ -11,7 +11,7 @@ the script editor last: its two large files are mostly templates (139 and 165 cl
 
 ## small own objects without templates
 
-76 objects, 1,334 functions, 166,626 bytes; of the editor's alone 764 ordinary functions (112,278 bytes) and 109 copies of templates (28,305 bytes).
+77 objects, 1,389 functions, 181,764 bytes; of the editor's alone 801 ordinary functions (123,563 bytes) and 116 copies of templates (30,605 bytes).
 
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
@@ -91,6 +91,7 @@ the script editor last: its two large files are mostly templates (139 and 165 cl
 | `editor_random_monster` (our name) | `0x5888a0` | 38 | 5,285 | 21 | 3,100 | 5 | 1,671 | 9 |
 | `campaign_editor` | `0x4700a0` | 62 | 8,842 | 19 | 3,915 | 8 | 2,654 | 14 |
 | `editor_adv_object_type_factory` (our name) | `0x5404e0` | 62 | 15,128 | 4 | 261 | 12 | 2,658 | 51 |
+| `dialog_template_data` (our name) | `0x4d5e50` | 55 | 15,138 | 37 | 11,285 | 7 | 2,300 | 42 |
 
 ## common bases and controls
 
@@ -200,7 +201,7 @@ the script editor last: its two large files are mostly templates (139 and 165 cl
 
 ## without a name
 
-58 objects, 755 functions, 122,043 bytes; of the editor's alone 288 ordinary functions (70,350 bytes) and 101 copies of templates (26,972 bytes).
+57 objects, 700 functions, 106,905 bytes; of the editor's alone 251 ordinary functions (59,065 bytes) and 94 copies of templates (24,672 bytes).
 
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
@@ -260,6 +261,5 @@ the script editor last: its two large files are mostly templates (139 and 165 cl
 | `unit_20b640` | `0x60b640` | 22 | 7,315 | 14 | 6,913 | 0 | 0 | 14 |
 | `unit_21c650` | `0x61c650` | 51 | 10,023 | 21 | 5,514 | 20 | 3,162 | 37 |
 | `unit_2cf80` | `0x42cf80` | 69 | 12,932 | 15 | 3,744 | 18 | 4,217 | 30 |
-| `unit_d5e50` | `0x4d5e50` | 55 | 15,138 | 37 | 11,285 | 7 | 2,300 | 42 |
 | `unit_241590` | `0x641590` | 72 | 23,232 | 21 | 4,937 | 18 | 11,410 | 21 |
 

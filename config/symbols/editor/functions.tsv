@@ -5595,61 +5595,61 @@ rva	tier	kind	unit	name	proof
 0xd5ca0	A	inline	default_heroes	?_Sort@std@@YAXPAH0Vt_sort_biography@?%c:\work\game\default_heroes.cpp@@0@Z	shared with the game: our source gives its bytes with the editor's flags
 0xd5de0	A	ordinary	default_heroes	?_Unguarded_insert@std@@YAXPAHHVt_sort_biography@?%c:\work\game\default_heroes.cpp@@@Z	shared with the game: our source gives its bytes with the editor's flags
 0xd5e30	A	init	default_heroes	default_heroes$tinit2	the table of initializers; of template statics
-0xd5e50	-	ordinary	unit_d5e50	-	-
-0xd6110	-	ordinary	unit_d5e50	-	-
-0xd6200	B	inline	unit_d5e50	??Dt_string_table_const_iterator@@QBE?BU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@XZ	shared with the game: the same code as its function
-0xd6390	B	inline	unit_d5e50	??1?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@QAE@XZ	shared with the game: the same code as its function
-0xd6400	-	ordinary	unit_d5e50	-	-
-0xd6440	-	ordinary	unit_d5e50	-	-
-0xd6450	-	ordinary	unit_d5e50	-	-
-0xd6550	-	ordinary	unit_d5e50	-	-
-0xd6750	-	ordinary	unit_d5e50	-	-
-0xd6970	-	ordinary	unit_d5e50	-	-
-0xd6a70	-	ordinary	unit_d5e50	-	-
-0xd6b70	-	ordinary	unit_d5e50	-	-
-0xd6e20	-	ordinary	unit_d5e50	-	-
-0xd7180	C	inline	unit_d5e50	?$t_constructor_failure@Vt_dialog_template_data@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0xd75b0	-	ordinary	unit_d5e50	-	-
-0xd75e0	C	inline	unit_d5e50	?$t_constructor_failure@Vt_dialog_template_data@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0xd7740	-	ordinary	unit_d5e50	-	-
-0xd7880	-	ordinary	unit_d5e50	-	-
-0xd7d10	-	ordinary	unit_d5e50	-	-
-0xd7d20	-	ordinary	unit_d5e50	-	-
-0xd7e70	-	ordinary	unit_d5e50	-	-
-0xd7fb0	-	ordinary	unit_d5e50	-	-
-0xd8020	-	ordinary	unit_d5e50	-	-
-0xd8140	-	ordinary	unit_d5e50	-	-
-0xd8340	-	ordinary	unit_d5e50	-	-
-0xd8520	-	ordinary	unit_d5e50	-	-
-0xd8710	-	ordinary	unit_d5e50	-	-
-0xd89e0	-	ordinary	unit_d5e50	-	-
-0xd8a20	-	ordinary	unit_d5e50	-	-
-0xd8ab0	-	ordinary	unit_d5e50	-	-
-0xd8bd0	B	inline	unit_d5e50	??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z	shared with the game: the same code as its function
-0xd8c30	-	ordinary	unit_d5e50	-	-
-0xd8e40	-	ordinary	unit_d5e50	-	-
-0xd8e90	C	ordinary	unit_d5e50	?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEX_N@Z	shared with the game: like its function (0.77)
-0xd8ee0	-	inline	unit_d5e50	-	-
-0xd90a0	-	inline	unit_d5e50	-	-
-0xd9100	-	ordinary	unit_d5e50	-	-
-0xd9120	-	ordinary	unit_d5e50	-	-
-0xd9250	-	ordinary	unit_d5e50	-	-
-0xd9260	C	ordinary	unit_d5e50	?_Copy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXI@Z	shared with the game: like its function (0.67)
-0xd9370	-	ordinary	unit_d5e50	-	-
-0xd9450	-	inline	unit_d5e50	-	-
-0xd9470	B	inline	unit_d5e50	??0?$t_cached_ptr@Vt_bitmap_layer@@@@QAE@XZ	shared with the game: the same code as its function
-0xd94b0	-	ordinary	unit_d5e50	-	-
-0xd9560	-	inline	unit_d5e50	-	-
-0xd95a0	-	inline	unit_d5e50	-	-
-0xd9630	-	inline	unit_d5e50	-	-
-0xd96d0	-	ordinary	unit_d5e50	-	-
-0xd96f0	B	inline	unit_d5e50	??_G?$t_shared_ptr@Vt_adventure_path_finder@@@@QAEPAXI@Z	shared with the game: the same code as its function
-0xd9750	-	ordinary	unit_d5e50	-	-
-0xd9870	-	ordinary	unit_d5e50	-	-
-0xd9900	C	inline	unit_d5e50	?insert@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_NAB_N@Z	shared with the game: like its function (0.88)
-0xd9a90	B	inline	unit_d5e50	?_Ufill@?$vector@Vt_battlefield_cell_vertex@@V?$allocator@Vt_battlefield_cell_vertex@@@std@@@std@@IAEXPAVt_battlefield_cell_vertex@@IABV3@@Z	shared with the game: the same code as its function
-0xd9ac0	A	init	unit_d5e50	unit_d5e50$tinit1	the table of initializers; of template statics
-0xd9ae0	-	ordinary	unit_d5e50	-	-
+0xd5e50	-	ordinary	dialog_template_data	-	-
+0xd6110	-	ordinary	dialog_template_data	-	-
+0xd6200	B	inline	dialog_template_data	??Dt_string_table_const_iterator@@QBE?BU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@XZ	shared with the game: the same code as its function
+0xd6390	B	inline	dialog_template_data	??1?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@QAE@XZ	shared with the game: the same code as its function
+0xd6400	-	ordinary	dialog_template_data	-	-
+0xd6440	-	ordinary	dialog_template_data	-	-
+0xd6450	-	ordinary	dialog_template_data	-	-
+0xd6550	-	ordinary	dialog_template_data	-	-
+0xd6750	-	ordinary	dialog_template_data	-	-
+0xd6970	-	ordinary	dialog_template_data	-	-
+0xd6a70	-	ordinary	dialog_template_data	-	-
+0xd6b70	-	ordinary	dialog_template_data	-	-
+0xd6e20	-	ordinary	dialog_template_data	-	-
+0xd7180	C	inline	dialog_template_data	?$t_constructor_failure@Vt_dialog_template_data@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0xd75b0	-	ordinary	dialog_template_data	-	-
+0xd75e0	C	inline	dialog_template_data	?$t_constructor_failure@Vt_dialog_template_data@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0xd7740	-	ordinary	dialog_template_data	-	-
+0xd7880	-	ordinary	dialog_template_data	-	-
+0xd7d10	-	ordinary	dialog_template_data	-	-
+0xd7d20	-	ordinary	dialog_template_data	-	-
+0xd7e70	-	ordinary	dialog_template_data	-	-
+0xd7fb0	-	ordinary	dialog_template_data	-	-
+0xd8020	-	ordinary	dialog_template_data	-	-
+0xd8140	-	ordinary	dialog_template_data	-	-
+0xd8340	-	ordinary	dialog_template_data	-	-
+0xd8520	-	ordinary	dialog_template_data	-	-
+0xd8710	-	ordinary	dialog_template_data	-	-
+0xd89e0	-	ordinary	dialog_template_data	-	-
+0xd8a20	-	ordinary	dialog_template_data	-	-
+0xd8ab0	-	ordinary	dialog_template_data	-	-
+0xd8bd0	B	inline	dialog_template_data	??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z	shared with the game: the same code as its function
+0xd8c30	-	ordinary	dialog_template_data	-	-
+0xd8e40	-	ordinary	dialog_template_data	-	-
+0xd8e90	C	ordinary	dialog_template_data	?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEX_N@Z	shared with the game: like its function (0.77)
+0xd8ee0	-	inline	dialog_template_data	-	-
+0xd90a0	-	inline	dialog_template_data	-	-
+0xd9100	-	ordinary	dialog_template_data	-	-
+0xd9120	-	ordinary	dialog_template_data	-	-
+0xd9250	-	ordinary	dialog_template_data	-	-
+0xd9260	C	ordinary	dialog_template_data	?_Copy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXI@Z	shared with the game: like its function (0.67)
+0xd9370	-	ordinary	dialog_template_data	-	-
+0xd9450	-	inline	dialog_template_data	-	-
+0xd9470	B	inline	dialog_template_data	??0?$t_cached_ptr@Vt_bitmap_layer@@@@QAE@XZ	shared with the game: the same code as its function
+0xd94b0	-	ordinary	dialog_template_data	-	-
+0xd9560	-	inline	dialog_template_data	-	-
+0xd95a0	-	inline	dialog_template_data	-	-
+0xd9630	-	inline	dialog_template_data	-	-
+0xd96d0	-	ordinary	dialog_template_data	-	-
+0xd96f0	B	inline	dialog_template_data	??_G?$t_shared_ptr@Vt_adventure_path_finder@@@@QAEPAXI@Z	shared with the game: the same code as its function
+0xd9750	-	ordinary	dialog_template_data	-	-
+0xd9870	-	ordinary	dialog_template_data	-	-
+0xd9900	C	inline	dialog_template_data	?insert@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NPA_NAB_N@Z	shared with the game: like its function (0.88)
+0xd9a90	B	inline	dialog_template_data	?_Ufill@?$vector@Vt_battlefield_cell_vertex@@V?$allocator@Vt_battlefield_cell_vertex@@@std@@@std@@IAEXPAVt_battlefield_cell_vertex@@IABV3@@Z	shared with the game: the same code as its function
+0xd9ac0	A	init	dialog_template_data	dialog_template_data$tinit1	the table of initializers; of template statics
+0xd9ae0	-	ordinary	dialog_template_data	-	-
 0xd9b20	A	ordinary	dib_section	?construct_dib_section@@YAXHHIAAPAUHBITMAP__@@AAPAXAAH@Z	shared with the game: our source gives its bytes with the editor's flags
 0xd9bc0	A	init	dib_section	dib_section$tinit1	the table of initializers; of template statics
 0xd9be0	-	ordinary	direction	-	-

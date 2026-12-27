@@ -259,6 +259,11 @@ source = "src/game/default_heroes.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "dialog_template_data"
+source = "src/campaign_editor/dialog_template_data.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "dib_section"
 source = "src/game/dib_section.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

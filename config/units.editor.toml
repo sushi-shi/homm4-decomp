@@ -309,6 +309,11 @@ source = "src/campaign_editor/editor_continuous_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_creature_dwelling"
+source = "src/campaign_editor/editor_creature_dwelling.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_deletion_marker"
 source = "src/campaign_editor/editor_deletion_marker.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

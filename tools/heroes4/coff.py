@@ -11,6 +11,7 @@ DIR32, DIR32NB, SECTION, SECREL, REL32 = 6, 7, 10, 11, 20
 EXTERNAL, STATIC, LABEL, FUNCTION, FILE, SECTION_CLASS, WEAK = 2, 3, 6, 101, 103, 104, 105
 FUNCTION_TYPE = 0x20
 ALIAS = 3                   # of a weak symbol: LINK takes the other name and looks no further
+COMPILER = "@comp.id"       # the symbol in which a compiler signs: product << 16 | build
 
 
 @dataclass(slots=True)
@@ -195,3 +196,17 @@ def archive(path: Path, files: list[tuple[str, bytes]]) -> None:
     second = (struct.pack(f"<I{len(files)}I", len(files), *starts)
               + struct.pack(f"<I{len(public)}H", len(public), *(at + 1 for _, at in ordered)) + texts[1])
     path.write_bytes(b"!<arch>\n" + member("/", first) + member("/", second) + b"".join(bodies))
+
+
+def signature(compiler: tuple[int, int] | None) -> list[Symbol]:
+    """The symbol of a compiler (product, build). Visual C++ 5.0 and older ones write none."""
+    return [Symbol(COMPILER, compiler[0] << 16 | compiler[1], -1, 0, STATIC)] if compiler else []
+
+
+def sign(object_: Coff, compiler: tuple[int, int] | None) -> bool:
+    """Give the object the number of another compiler, which LINK counts in the Rich header of the program; whether it had another one."""
+    ours, theirs = [symbol for symbol in object_.symbols if symbol.name == COMPILER], signature(compiler)
+    if [symbol.value for symbol in ours] == [symbol.value for symbol in theirs]:
+        return False
+    object_.symbols = [*theirs, *(symbol for symbol in object_.symbols if symbol not in ours)]
+    return True

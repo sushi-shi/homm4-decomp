@@ -20,8 +20,8 @@ This branch is generated. To change something, see
 | --- | --- |
 | [src/game](src/game) | The game: adventure map, towns, combat, computer players, campaigns, network play |
 | [include/game](include/game) | Its headers |
-| [src/libraries](src/libraries) | Small files for what the original took from libraries that are not free |
-| [vendor](vendor) | zlib and the headers of Bink and Miles |
+| [src/libraries](src/libraries) | What Bink and Miles export, for their import libraries |
+| [vendor](vendor) | The libraries: zlib, [SmartHeap](vendor/smartheap-6.01/README.md) (reconstructed, like the game), and the headers of Bink and Miles |
 
 - [Errors in the original game](docs/bugs.md)
 - [How a hero grows](docs/heroes.md)

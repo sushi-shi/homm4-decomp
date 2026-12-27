@@ -2696,13 +2696,7 @@ SOURCE=.\heroes4.rc
 # End Source File
 # Begin Source File
 
-SOURCE=..\libraries\smartheap.cpp
-
-# SUBTRACT CPP /YX /Yc /Yu
-# End Source File
-# Begin Source File
-
-SOURCE=..\libraries\miles.cpp
+SOURCE=..\..\vendor\miles-6.1c\cleanup.c
 
 # SUBTRACT CPP /YX /Yc /Yu
 # End Source File

@@ -4,6 +4,7 @@
 #   HOMM4_MSVC_DIR       Visual C++ 6.0 SP5: the folder with bin/, include/ and lib/
 #   HOMM4_DIRECTX_DIR    the DirectX 8.0 SDK: the folder with include/ and lib/, searched ahead of Visual C++
 #   HOMM4_MSVC_SP3_DIR   Visual C++ 6.0 SP3 for zlib. Only the exact build needs it
+#   HOMM4_MSVC5_DIR      Visual C++ 5.0 for SmartHeap. Only the exact build needs it
 #   HOMM4_MSVCRT         MSVCRT.DLL 6.00.8797, exact build only
 #   HOMM4_FAKETIME_LIB   libfaketime.so.1, exact build only
 #
@@ -21,6 +22,7 @@ if(NOT HOMM4_VC6WINE_SHIMS)
   set(HOMM4_MSVC_DIR "$ENV{HOMM4_MSVC_DIR}" CACHE PATH "Visual C++ 6.0 SP5 (bin, include, lib)")
   set(HOMM4_DIRECTX_DIR "$ENV{HOMM4_DIRECTX_DIR}" CACHE PATH "The DirectX 8.0 SDK (include, lib)")
   set(HOMM4_MSVC_SP3_DIR "$ENV{HOMM4_MSVC_SP3_DIR}" CACHE PATH "Visual C++ 6.0 SP3, which compiled zlib")
+  set(HOMM4_MSVC5_DIR "$ENV{HOMM4_MSVC5_DIR}" CACHE PATH "Visual C++ 5.0, which compiled SmartHeap")
   foreach(_homm4_folder "${HOMM4_MSVC_DIR}/bin" "${HOMM4_DIRECTX_DIR}/include")
     if(NOT IS_DIRECTORY "${_homm4_folder}")
       message(FATAL_ERROR "There is no ${_homm4_folder}: pass -DHOMM4_MSVC_DIR=... and -DHOMM4_DIRECTX_DIR=...")

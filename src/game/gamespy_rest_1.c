@@ -13,4 +13,4 @@
 #pragma comment(linker, "/include:_recv@16")
 #pragma comment(linker, "/include:___WSAFDIsSet@8")
 
-char g_rest[1820] = {0};
+char g_rest[1824] = {0};

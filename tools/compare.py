@@ -4,8 +4,7 @@
     compare.py BUILT ORIGINAL [--gog FILE]
 
 ORIGINAL is heroes4.exe of the English Complete 3.0 of GOG. GOG and the copy protection of the disc changed it after the linker had
-written it; cmake/post-link-edits.tsv lists these changes, and they are undone first. In the table, what the exact build cuts out of
-the original proves nothing and counts as different.
+written it; cmake/post-link-edits.tsv lists these changes, and they are undone first.
 
 --gog makes the same changes to BUILT and writes the result to FILE: GOG's own heroes4.exe, if the build is identical to what the
 linker wrote. If it is not, the changes have no place in it, and nothing is written.
@@ -20,7 +19,7 @@ from pathlib import Path
 
 from heroes4 import resources, tsv
 from heroes4.pe import Pe
-from heroes4.project import ROOT, SECTIONS_CUT_OUT
+from heroes4.project import ROOT
 
 EDITS = ROOT / "cmake/post-link-edits.tsv"
 
@@ -55,10 +54,6 @@ def report(original: Pe, built: Pe) -> bool:
     theirs = as_linked(original, built)
     # One number for each byte: 1 where both are equal, 0 where not.
     equal = bytearray(x == y for x, y in zip(theirs, built.data))
-    for name, ranges in SECTIONS_CUT_OUT.items():
-        raw = original.section(name).raw - original.section(name).rva
-        for start, end in ranges:
-            equal[start + raw:end + raw] = bytes(end - start)
     first = min(section.raw for section in original.sections if section.raw_size)
     parts = [("headers", 0, first), *((section.name, section.raw, section.raw_size) for section in original.sections),
              ("whole file", 0, len(theirs))]
@@ -66,9 +61,8 @@ def report(original: Pe, built: Pe) -> bool:
     for name, start, size in parts:
         same = sum(equal[start:start + size])
         print(f"{name:12}{same:>12,}{size:>12,}{100 * same / size:>10.2f}%")
-    cut = sum(end - start for ranges in SECTIONS_CUT_OUT.values() for start, end in ranges)
     if theirs == built.data:
-        print(f"The file is identical to what the original linker wrote. {cut:,} bytes of it were taken out of your executable.")
+        print("The file is identical to what the original linker wrote.")
         return True
     print("Each byte is compared with the one at the same place, so one function of another length moves all that follow.")
     return False

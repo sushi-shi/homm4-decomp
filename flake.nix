@@ -22,10 +22,13 @@
       directx = unpack "homm4-toolchain-directx-8.0" "https://github.com/sushi-shi/homm4-decomp/releases/download/toolchain-vc6-sp5/homm4-toolchain-directx-8.0.tar.xz"
         "81179a65b486280e64227ab80f683b97baea3d76d32e31a85a6729989613d56d";
 
-      # For the exact build: the compiler of zlib, and the C runtime that the linker ran on.
+      # For the exact build: the compilers of zlib and of SmartHeap, and the C runtime that the linker ran on.
       sp3 = unpack "homm3-toolchain-vc6-sp3"
         "https://github.com/sushi-shi/homm3-decomp/releases/download/toolchain-vc6-sp3/homm3-toolchain-vc6-sp3.tar.xz"
         "9fd1b3b3df143b03a5f9f50184058b9d2edfc02d0520a71164e9d1866ed61bc9";
+      vc5 = unpack "homm4-toolchain-vc5-rtm"
+        "https://github.com/sushi-shi/homm4-decomp/releases/download/toolchain-vc6-sp5/homm4-toolchain-vc5-rtm.tar.xz"
+        "4ba8f8f6e5ccccc9aa2367c314cc3451863a2307ec911090203b2d8f4c8206e7";
       msvcrt = pkgs.fetchurl {
         url = "https://github.com/sushi-shi/homm4-decomp/releases/download/toolchain-vc6-sp5/MSVCRT-6.00.8797.DLL";
         sha256 = "887eb5ce93edb7192ca3e9220f07f9ca0f94db02af5862ebcbdfcb852db99fd1";
@@ -87,13 +90,13 @@
       # The original, byte for byte, into build/exact/; the build ends with the comparison (docs/exact-build.md).
       exact = command "homm4-exact" ''
           if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
-            echo "homm4-exact: needs your heroes4.exe, because a part of its code is not free: nix run .#exact -- /path/to/heroes4.exe" >&2
+            echo "homm4-exact: needs your heroes4.exe, for its pictures and to compare with it: nix run .#exact -- /path/to/heroes4.exe" >&2
             exit 2
           fi
           exe=$(realpath "$1")
           cmake -S . -B build/exact -G Ninja -DHOMM4_EXACT=ON -DHOMM4_GAME_EXE="$exe" \
             -DHOMM4_MSVC_DIR="$HOMM4_MSVC_DIR" -DHOMM4_DIRECTX_DIR="$HOMM4_DIRECTX_DIR" -DHOMM4_MSVC_SP3_DIR="${sp3}/msvc" \
-            -DHOMM4_MSVCRT="${msvcrt}" -DHOMM4_FAKETIME_LIB="${pkgs.libfaketime}/lib/libfaketime.so.1"
+            -DHOMM4_MSVC5_DIR="${vc5}/msvc" -DHOMM4_MSVCRT="${msvcrt}" -DHOMM4_FAKETIME_LIB="${pkgs.libfaketime}/lib/libfaketime.so.1"
           code=0
           cmake --build build/exact || code=$?
           WINEPREFIX="$PWD/build/exact/vc6-wine/prefix" wineserver -k >/dev/null 2>&1 || true

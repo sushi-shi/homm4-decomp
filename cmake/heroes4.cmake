@@ -1,10 +1,8 @@
 # The functions that src/CMakeLists.txt and src/game/CMakeLists.txt call. `homm4 clean` writes those two files from the tables
 # that the decompilation is built with: every source with its own flags, in the order in which the original was linked.
 
-# What the build takes out of heroes4.exe: the pictures of the resource script, and for the exact build the parts of the original
-# that have neither a source nor a free library.
+# What the build takes out of heroes4.exe: the pictures of the resource script.
 set(HEROES4_PICTURES "${HOMM4_RETAIL_DIR}/heroes4.ico" "${HOMM4_RETAIL_DIR}/hand.cur")
-set(_heroes4_objects "")
 set(_heroes4_arguments --out "${HOMM4_RETAIL_DIR}")
 if(HOMM4_GAME_EXE)
   if(NOT EXISTS "${HOMM4_GAME_EXE}")
@@ -16,23 +14,13 @@ else()
 endif()
 if(HOMM4_EXACT)
   if(NOT HOMM4_GAME_EXE)
-    message(FATAL_ERROR "HOMM4_EXACT needs HOMM4_GAME_EXE: a part of the original's code is taken out of it.")
+    message(FATAL_ERROR "HOMM4_EXACT needs HOMM4_GAME_EXE: the original's pictures, and the original to compare with.")
   endif()
   list(APPEND _heroes4_arguments --exact)
-  file(STRINGS "${PROJECT_SOURCE_DIR}/cmake/stand-ins/sections.tsv" _heroes4_sections REGEX "^[a-z0-9]+\t[a-z0-9_]+\t[.]")
-  foreach(_heroes4_section IN LISTS _heroes4_sections)
-    string(REGEX REPLACE "^[^\t]+\t([^\t]+)\t.*" "${HOMM4_RETAIL_DIR}/\\1.obj" _heroes4_object "${_heroes4_section}")
-    string(REGEX REPLACE "\t.*" "" _heroes4_library "${_heroes4_section}")
-    list(APPEND _heroes4_objects "${_heroes4_object}")
-    list(APPEND _heroes4_objects_of_${_heroes4_library} "${_heroes4_object}")
-    list(REMOVE_DUPLICATES _heroes4_objects_of_${_heroes4_library})
-  endforeach()
-  list(REMOVE_DUPLICATES _heroes4_objects)
 endif()
-file(GLOB _heroes4_inputs CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/tools/heroes4/*.py" "${PROJECT_SOURCE_DIR}/cmake/pictures.tsv"
-     "${PROJECT_SOURCE_DIR}/cmake/stand-ins/*.tsv")
+file(GLOB _heroes4_inputs CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/tools/heroes4/*.py" "${PROJECT_SOURCE_DIR}/cmake/pictures.tsv")
 add_custom_command(
-  OUTPUT ${HEROES4_PICTURES} ${_heroes4_objects}
+  OUTPUT ${HEROES4_PICTURES}
   COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tools/retail_inputs.py" ${_heroes4_arguments}
   DEPENDS "${PROJECT_SOURCE_DIR}/tools/retail_inputs.py" ${_heroes4_inputs} ${HOMM4_GAME_EXE}
   COMMENT "Writing the pictures" VERBATIM)
@@ -64,19 +52,15 @@ foreach(_heroes4_library binkw32 mss32)
   set(HEROES4_FILE_${_heroes4_library}.lib "${_heroes4_out}/${_heroes4_library}.lib")
 endforeach()
 
-# The exact build puts the objects that were cut out into libraries: SmartHeap's into its own, that of Miles behind the imports.
-if(HOMM4_EXACT)
-  foreach(_heroes4_library haw32m mss32)
-    set(_heroes4_file "${HOMM4_RETAIL_DIR}/${_heroes4_library}.lib")
-    add_custom_command(
-      OUTPUT "${_heroes4_file}"
-      COMMAND "${CMAKE_AR}" /nologo "/out:${_heroes4_file}" ${HEROES4_FILE_${_heroes4_library}.lib} ${_heroes4_objects_of_${_heroes4_library}}
-      DEPENDS ${HEROES4_FILE_${_heroes4_library}.lib} ${_heroes4_objects_of_${_heroes4_library}}
-      COMMENT "Putting together ${_heroes4_library}.lib" VERBATIM)
-    set(HEROES4_FILE_${_heroes4_library}.lib "${_heroes4_file}")
-  endforeach()
-  list(APPEND HEROES4_MADE_LIBRARIES haw32m.lib)
-endif()
+# The maker's mss32.lib has one object more, behind the imports: that of the target mss32.
+set(_heroes4_file "${CMAKE_BINARY_DIR}/libraries/with-objects/mss32.lib")
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/libraries/with-objects")
+add_custom_command(
+  OUTPUT "${_heroes4_file}"
+  COMMAND "${CMAKE_AR}" /nologo "/out:${_heroes4_file}" "${HEROES4_FILE_mss32.lib}" "$<TARGET_OBJECTS:mss32>"
+  DEPENDS "${HEROES4_FILE_mss32.lib}" "$<TARGET_OBJECTS:mss32>"
+  COMMENT "Putting together mss32.lib" COMMAND_EXPAND_LISTS VERBATIM)
+set(HEROES4_FILE_mss32.lib "${_heroes4_file}")
 set(_heroes4_libraries "")
 foreach(_heroes4_library IN LISTS HEROES4_MADE_LIBRARIES)
   list(APPEND _heroes4_libraries "${HEROES4_FILE_${_heroes4_library}}")
@@ -88,7 +72,7 @@ if(HOMM4_EXACT)
   set(HEROES4_EXACT_INPUTS vc6-wine.py exact-lines.tsv va.h build-times.tsv)
   list(TRANSFORM HEROES4_EXACT_INPUTS PREPEND "${PROJECT_SOURCE_DIR}/cmake/")
   # The sources of heroes4_exact_only() stand for vendors' files, and get functions without code (cmake/vc6-wine.py).
-  set(HEROES4_DROPPED cmake/stand-ins/gamespy.tsv tools/heroes4/placeholders.py)
+  set(HEROES4_DROPPED cmake/gamespy.tsv tools/heroes4/placeholders.py)
   list(TRANSFORM HEROES4_DROPPED PREPEND "${PROJECT_SOURCE_DIR}/")
   # What its link reads besides the objects: the tables of the decisions, and what writes them into copies of the objects.
   file(GLOB HEROES4_EXACT_LINK CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/cmake/exact-link/*.tsv")
@@ -136,10 +120,11 @@ function(heroes4_compile target)
   target_include_directories(${target} PRIVATE ${HEROES4_INCLUDES})
 endfunction()
 
-# heroes4_compiler(<target> <variable>)
+# heroes4_compiler(<target> <variable> <folder>)
 #
-# The target was compiled with another compiler. Where the variable is empty it takes the usual one: only the exact build needs both.
-function(heroes4_compiler target variable)
+# The target was compiled with another compiler, which the variable names. Where it is empty the target takes the usual one: only the
+# exact build needs all of them. There the compiler stands in this folder of drive C:.
+function(heroes4_compiler target variable folder)
   if(NOT ${variable})
     if(HOMM4_EXACT)
       message(FATAL_ERROR "HOMM4_EXACT needs ${variable} for ${target}.")
@@ -147,7 +132,18 @@ function(heroes4_compiler target variable)
     return()
   endif()
   if(HOMM4_VC6WINE_SHIMS)
-    set(launcher "${CMAKE_COMMAND}" -E env "VC6WINE_MSVC_DIR=${${variable}}" "VC6WINE_OLDER=1")
+    set(launcher "${CMAKE_COMMAND}" -E env "VC6WINE_MSVC_DIR=${${variable}}" "VC6WINE_HOME=${folder}")
+    set_target_properties(${target} PROPERTIES C_COMPILER_LAUNCHER "${launcher}" CXX_COMPILER_LAUNCHER "${launcher}")
+  endif()
+endfunction()
+
+# heroes4_sign(<target> <product> <build>)
+#
+# Another compiler made the original's objects and signed them. Ours writes the same code, so the exact build only writes the other
+# signature into its objects: the linker counts them in the header of the program.
+function(heroes4_sign target product build)
+  if(HOMM4_EXACT)
+    set(launcher "${CMAKE_COMMAND}" -E env "VC6WINE_SIGNATURE=${product}/${build}")
     set_target_properties(${target} PROPERTIES C_COMPILER_LAUNCHER "${launcher}" CXX_COMPILER_LAUNCHER "${launcher}")
   endif()
 endfunction()
@@ -163,9 +159,6 @@ function(heroes4_link target)
   cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "OPTIONS;LIBRARIES")
   set_target_properties(${target} PROPERTIES OUTPUT_NAME heroes4 LINKER_LANGUAGE CXX)
   add_dependencies(${target} heroes4_libraries)
-  if(NOT HOMM4_EXACT)
-    list(REMOVE_ITEM arg_LIBRARIES haw32m.lib)      # SmartHeap: src/libraries stands in for it
-  endif()
   foreach(library IN LISTS arg_LIBRARIES)
     if(library IN_LIST HEROES4_MADE_LIBRARIES)
       set(library "${HEROES4_FILE_${library}}")

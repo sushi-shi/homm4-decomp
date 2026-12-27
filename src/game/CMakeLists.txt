@@ -1,6 +1,6 @@
 # Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
 
-# Only the exact build has these: they stand for what the linker met of SmartHeap and of the GameSpy library.
+# Only the exact build has these: they stand for what the linker met of the GameSpy library.
 heroes4_exact_only(
   smart_heap_first.c
   smart_heap.c
@@ -700,14 +700,6 @@ heroes4_compile(Heroes4 FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Ycprecompiled.h
     precompiled.cpp
 )
 
-# SmartHeap and a part of the Miles Sound System are not free. The usual build has two small files for them; the exact one
-# takes both out of your heroes4.exe.
-if(NOT HOMM4_EXACT)
-  heroes4_compile(Heroes4 FLAGS /O2 /MT /DNDEBUG
-    SOURCES ../libraries/smartheap.cpp ../libraries/miles.cpp
-  )
-endif()
-
 heroes4_resources(Heroes4 heroes4.rc)
 heroes4_link(Heroes4
   OPTIONS /subsystem:windows /incremental:no /opt:ref
@@ -733,5 +725,5 @@ heroes4_link(Heroes4
     binkw32.lib
     mss32.lib
     version.lib
-    haw32m.lib
+    haw32m
 )

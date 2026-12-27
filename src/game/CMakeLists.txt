@@ -1,6 +1,6 @@
 # The sources in the order in which the original was linked.
 add_executable(Heroes4)
-heroes4_compile(Heroes4 FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Yuprecompiled.h
+heroes4_sources(Heroes4
   SOURCES
     abbreviate_number.cpp
     abstract_adv_actor.cpp
@@ -646,51 +646,7 @@ heroes4_compile(Heroes4 FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Yuprecompiled.h
     unit_4d3e30.cpp
     unit_4d3e50.cpp
 )
-
-heroes4_compile(Heroes4 FLAGS /O2 /MT /DNDEBUG
-  SOURCES
-)
-
-heroes4_compile(Heroes4 FLAGS /O2 /Ob1 /GX /GR /MT /DNDEBUG /Yuprecompiled.h
-  SOURCES
-    creature_array.cpp
-)
-
-heroes4_compile(Heroes4 FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG
-  SOURCES
-    dialog_booty.cpp
-    main_menu.cpp
-)
-
-heroes4_compile(Heroes4 FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Ycprecompiled.h
-  SOURCES
-    precompiled.cpp
-)
-
-heroes4_resources(Heroes4 heroes4.rc)
-heroes4_link(Heroes4
-  OPTIONS /subsystem:windows /incremental:no /opt:ref
-  LIBRARIES
-    wsock32.lib
-    kernel32.lib
-    user32.lib
-    gdi32.lib
-    winspool.lib
-    comdlg32.lib
-    advapi32.lib
-    shell32.lib
-    ole32.lib
-    oleaut32.lib
-    uuid.lib
-    odbc32.lib
-    odbccp32.lib
-    zlib
-    ddraw.lib
-    winmm.lib
-    dsound.lib
-    dxguid.lib
-    binkw32.lib
-    mss32.lib
-    version.lib
-    haw32m
-)
+heroes4_game(Heroes4)
+set_target_properties(Heroes4 PROPERTIES OUTPUT_NAME heroes4)
+target_sources(Heroes4 PRIVATE $<TARGET_OBJECTS:platform_main>)
+heroes4_program(Heroes4)

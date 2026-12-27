@@ -248,8 +248,8 @@ def git(*arguments: str, data: bytes | None = None, index: str | None = None) ->
     return run.stdout.decode().strip()
 
 
-def converted_commit(commit: str, *parents: str) -> str:
-    """A loose commit that holds the tree of `commit` after convert."""
+def converted_commit(commit: str, *parents: str, skipped: frozenset[str] = frozenset()) -> str:
+    """A loose commit that holds the tree of `commit` after convert, but for the skipped files."""
     with tempfile.TemporaryDirectory() as folder:
         index = os.path.join(folder, "index")
         git("read-tree", commit, index=index)
@@ -258,7 +258,7 @@ def converted_commit(commit: str, *parents: str) -> str:
         for line in listing.splitlines():
             entry, path = line.split("\t", 1)
             mode, blob, _ = entry.split()
-            if not path.endswith(SUFFIXES):
+            if not path.endswith(SUFFIXES) or path in skipped:
                 continue
             before = subprocess.run(["git", "cat-file", "blob", blob], stdout=subprocess.PIPE, check=True).stdout
             after = convert_bytes(path, before)
@@ -287,14 +287,13 @@ def merge(ref: str) -> int:
     if base == theirs:
         print(f"standard_cxx: {ref} is merged already")
         return 0
-    old = converted_commit(base)
-    new = converted_commit(theirs, old)
-    ours = converted_commit("HEAD", old)
-    # Files that only this branch has take no part in the merge.
-    shared = git("ls-tree", "-r", "--name-only", base, "--", *FOLDERS).splitlines()
-    left = set(git("diff", "--name-only", "HEAD", ours).splitlines()).intersection(shared)
+    # A file that this branch has not converted yet is merged as it is on every side.
+    left = frozenset(git("diff", "--name-only", "HEAD", converted_commit("HEAD")).splitlines())
     if left:
-        raise SystemExit("standard_cxx: convert and commit these files first:\n  " + "\n  ".join(sorted(left)))
+        print(f"standard_cxx: {len(left)} file(s) of this branch are not converted and merge as they are",
+              file=sys.stderr)
+    old = converted_commit(base, skipped=left)
+    new = converted_commit(theirs, old, skipped=left)
     # Record the merge without its changes, then apply them from the copies.
     git("merge", "--no-commit", "--no-ff", "-s", "ours", theirs)
     result = subprocess.run(["git", "merge-recursive", old, "--", "HEAD", new]).returncode

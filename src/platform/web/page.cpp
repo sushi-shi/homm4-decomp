@@ -10,7 +10,7 @@
 
 extern "C"
 {
-	void homm4_exited(i32 status);
+	void homm4_exited(i32 status, i32 at_once);
 	void __funcs_on_exit(void);
 	[[noreturn]] void __real___wasi_proc_exit(__wasi_exitcode_t status);
 
@@ -22,7 +22,7 @@ extern "C"
 	{
 		__funcs_on_exit();
 		std::fflush(nullptr);
-		homm4_exited(status);
+		homm4_exited(status, 0);
 		emscripten_force_exit(status);
 		__builtin_unreachable();
 	}
@@ -31,7 +31,7 @@ extern "C"
 	// hears of it too.
 	[[noreturn]] void __wrap___wasi_proc_exit(__wasi_exitcode_t status)
 	{
-		homm4_exited(static_cast<i32>(status));
+		homm4_exited(static_cast<i32>(status), 1);
 		__real___wasi_proc_exit(status);
 	}
 

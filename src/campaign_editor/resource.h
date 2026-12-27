@@ -9,6 +9,9 @@
 #define IDI_CHECK_LISTBOX_CHECKED                    279
 #define IDI_CHECK_LISTBOX_DISABLED                   280
 
+// Pictures.
+#define IDB_PORTRAIT_FRAME                           266
+
 // Dialogs, and the controls that the sources name. Developer Studio counts them on by itself, so a
 // number can belong to controls of several dialogs.
 #define IDD_NEW_CAMPAIGN                             252

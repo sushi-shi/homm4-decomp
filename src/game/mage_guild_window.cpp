@@ -2,6 +2,8 @@
 
 #include "mage_guild_window.h"
 
+// Ours, not proven: the header of t_adventure_frame, which the constructor names and hands on.
+#include "adventure_frame.h"
 #include "army.h"
 #include "bitmap_layer_cache_window.h"
 #include "bitmap_layer_window.h"
@@ -65,6 +67,8 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	t_bitmap_layer* layer;
 	t_window*       window;
 	int             i;
+	// Ours, not proven.
+	t_button*       button;
 
 	m_page = 0;
 	m_town = town;
@@ -289,7 +293,7 @@ static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3]
 
 void t_mage_guild_window::create_spell_icons()
 {
-	t_town_type     town_type = m_town->get_type(); // Never read
+	t_town_type     town_type = m_town->get_type(); // Never read: for the message below
 	std::string     layer_name;
 	int             column_counts[k_spell_level_count][k_guild_column_count];
 	t_screen_rect   rect;
@@ -330,8 +334,9 @@ void t_mage_guild_window::create_spell_icons()
 		layer = m_bitmaps->find(layer_name);
 		if (layer == 0)
 		{
+			assert(false);
 			DEBUG_MESSAGE(format_string("Could not find layer %s for a spell of %s in a town of %s\n",
-			                            layer_name.c_str(), k_town_keyword[alignment], k_town_keyword[m_town->get_type()]).c_str());
+			                            layer_name.c_str(), k_town_keyword[alignment], k_town_keyword[town_type]).c_str());
 			continue;
 		}
 		rect = layer->get_rect();

@@ -90,6 +90,10 @@ if(HOMM4_EXACT)
   # The sources of heroes4_exact_only() stand for vendors' files, and get functions without code (cmake/vc6-wine.py).
   set(HEROES4_DROPPED cmake/stand-ins/gamespy.tsv tools/heroes4/placeholders.py)
   list(TRANSFORM HEROES4_DROPPED PREPEND "${PROJECT_SOURCE_DIR}/")
+  # What its link reads besides the objects: the tables of the decisions, and what writes them into copies of the objects.
+  file(GLOB HEROES4_EXACT_LINK CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/cmake/exact-link/*.tsv")
+  list(APPEND HEROES4_EXACT_LINK "${PROJECT_SOURCE_DIR}/cmake/vc6-wine.py" "${PROJECT_SOURCE_DIR}/cmake/build-times.tsv"
+       "${PROJECT_SOURCE_DIR}/tools/heroes4/exact_link.py")
 endif()
 
 # heroes4_exact_only(<file>...)
@@ -172,5 +176,18 @@ function(heroes4_link target)
   set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS ${_heroes4_libraries})
   if(HOMM4_LINK_MAP OR HOMM4_EXACT)
     target_link_options(${target} PRIVATE "/map:$<TARGET_FILE_DIR:${target}>/heroes4.map")
+  endif()
+  if(HOMM4_EXACT)
+    set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS ${HEROES4_EXACT_LINK})
+    # The exact build ends with the comparison. It fails unless the program is your executable as the linker wrote it, and then
+    # writes heroes4-gog.exe, which is your executable itself.
+    set(gog "${CMAKE_CURRENT_BINARY_DIR}/heroes4-gog.exe")
+    add_custom_command(
+      OUTPUT "${gog}"
+      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tools/compare.py" "$<TARGET_FILE:${target}>" "${HOMM4_GAME_EXE}"
+              --gog "${gog}"
+      DEPENDS ${target} "${PROJECT_SOURCE_DIR}/tools/compare.py" "${PROJECT_SOURCE_DIR}/cmake/post-link-edits.tsv" "${HOMM4_GAME_EXE}"
+      COMMENT "Comparing heroes4.exe with the original" VERBATIM)
+    add_custom_target(heroes4_compared ALL DEPENDS "${gog}")
   endif()
 endfunction()

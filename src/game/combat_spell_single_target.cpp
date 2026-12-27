@@ -1,5 +1,4 @@
 #include "precompiled.h"
-#include "combat_spell_single_target.h"
 #include "adv_object_strings.h"
 #include "army.h"
 #include "attack_angle.h"
@@ -9,6 +8,8 @@
 #include "combat_ai_spell_single_action.h"
 #include "combat_escape_data.h"
 #include "combat_spell_registration.h"
+// Ours, not proven: the place of this line among the others.
+#include "combat_spell_single_target.h"
 #include "combat_target.h"
 #include "creature_stack.h"
 #include "elements_of.h"
@@ -17,6 +18,8 @@
 #include "format_string.h"
 #include "function_handler.h"
 #include "magic_mirror.h"
+// Ours, not proven: this file names t_mouse_window and read the header through nothing.
+#include "mouse_window.h"
 #include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"
@@ -411,10 +414,7 @@ double t_spell_berserk::get_weight(t_combat_creature const& target, bool defende
 	int                     count = 0;
 
 	battlefield.get_berserk_targets(target, targets);
-
-	int size = targets.size();
-
-	if (size == 0)
+	if (targets.empty())
 		return 0.0;
 
 	t_combat_creature_list::iterator iterator = targets.begin();

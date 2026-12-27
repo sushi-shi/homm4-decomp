@@ -70,6 +70,9 @@
 #include "saved_game_header.h"
 #include "scroll_menu.h"
 #include "simple_dialog.h"
+// Ours, not proven: the header of t_sound, whose cache this file defines for its music. 55 of the
+// 61 sources that name t_sound_cache read it themselves.
+#include "sound.h"
 #include "sound_cache.h"
 #include "standard_fonts.h"
 #include "streambuf_operators.h"

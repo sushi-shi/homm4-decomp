@@ -24,18 +24,6 @@ namespace
 		return k_equal;
 	}
 
-	inline t_compare compare_players(t_counted_ptr<t_caravan> const& left, t_counted_ptr<t_caravan> const& right)
-	{
-		int left_player = left->get_owner_number();
-		int right_player = right->get_owner_number();
-
-		if (left_player < right_player)
-			return k_less;
-		if (left_player > right_player)
-			return k_greater;
-		return k_equal;
-	}
-
 	inline t_compare compare_objects(t_adventure_object const* left, t_adventure_object const* right)
 	{
 		if (left == 0)
@@ -77,6 +65,18 @@ namespace
 			return k_greater;
 		else
 			return k_equal;
+	}
+
+	inline t_compare compare_players(t_counted_ptr<t_caravan> const& left, t_counted_ptr<t_caravan> const& right)
+	{
+		int left_player = left->get_owner_number();
+		int right_player = right->get_owner_number();
+
+		if (left_player < right_player)
+			return k_less;
+		if (left_player > right_player)
+			return k_greater;
+		return k_equal;
 	}
 }
 

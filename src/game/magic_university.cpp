@@ -55,6 +55,8 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 	int const            price = k_price;
 	t_hero*              hero;
 	int                  i;
+	// Ours, not proven.
+	int                  count;
 
 	if (army->get_owner_number() >= 0)
 		m_visited_players[army->get_owner_number()] = true;

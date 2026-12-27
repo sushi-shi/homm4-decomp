@@ -118,9 +118,9 @@ void t_army::init()
 	m_destination.on_bridge = false;
 	m_partial_movement = 0;
 	m_owner_number = -1;
+	m_is_graveyard = false;
 	m_boat_type = k_town_none;
 	m_initial_color = k_player_gray;
-	m_is_graveyard = false;
 	m_in_owner_army_list = false;
 	m_in_owner_graveyard_list = false;
 	m_in_owner_object_list = false;
@@ -521,6 +521,9 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 	int mastery = hero.get_skill(k_skill_charm) + 1;
 	int experience = k_charm_experience[mastery];
 	int i;
+	// Ours, not proven.
+	int size;
+	int total;
 
 	experience += experience * (hero.get_level() - 1) / 10;
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -556,15 +559,18 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 static void get_diplomacy_creatures(t_creature_array& result, t_creature_array const& creatures, t_creature_array const& army,
                                     int power, t_hero const& hero)
 {
+	// Ours, not proven.
+	t_hero const* leader = &hero;
+
 	assert(power > 0);
 	assert(power <= 100);
 
-	int  mastery = hero.get_skill(k_skill_diplomacy) + 1;
+	int  mastery = leader->get_skill(k_skill_diplomacy) + 1;
 	int  experience = k_diplomacy_experience[mastery];
 	bool is_possible[k_town_type_count];
 	int  i;
 
-	experience += experience * (hero.get_level() - 1) / 10;
+	experience += experience * (leader->get_level() - 1) / 10;
 	for (i = 0; i < k_town_type_count; i++)
 		is_possible[i] = true;
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -1569,10 +1575,13 @@ bool t_army::write_built_in_events(std::streambuf& stream) const
 
 void t_army::execute_script(t_army_scriptable_event event_type, t_army* other_army)
 {
+	// Ours, not proven.
+	int index = event_type;
+
 	assert(event_type >= 0);
 	assert(event_type < k_army_scriptable_event_count);
 
-	t_counted_ptr<t_ownable_built_in_event>& event = m_built_in_events[event_type];
+	t_counted_ptr<t_ownable_built_in_event>& event = m_built_in_events[index];
 
 	if (!event->ownership_test(get_owner()))
 		return;
@@ -1752,7 +1761,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 		if (is_graveyard())
 		{
 			if (!army.can_add_hero() && army.get_hero_count() != 0)
-				value = 0.0f;
+				return 0.0f;
 			else
 			{
 				value = ai_value_including_dead() * 3.0f;
@@ -1765,7 +1774,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 			float army_value = army.ai_value();
 
 			if (own_value == 0.0f || army_value == 0.0f)
-				value = 0.0f;
+				return 0.0f;
 			else
 			{
 				value = ai.get_cache().value_of_creature_swap(ai, *this, army);
@@ -1786,23 +1795,25 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 		}
 		return value;
 	}
-
-	t_adventure_map const*  map = get_map();
-	t_adventure_tile const& tile = (*map)[get_position()];
-	int                     team;
-
-	if (army.get_owner() == 0)
-		team = -1;
 	else
-		team = army.get_owner()->get_team();
-	if (get_stealth_level() > tile.get_anti_stealth(team))
-		return 0.0f;
+	{
+		t_adventure_map const*  map = get_map();
+		t_adventure_tile const& tile = (*map)[get_position()];
+		int                     team;
 
-	float scale = ai.scale_for_combat_aggression(army.get_owner(), get_owner());
+		if (army.get_owner() == 0)
+			team = -1;
+		else
+			team = army.get_owner()->get_team();
+		if (get_stealth_level() > tile.get_anti_stealth(team))
+			return 0.0f;
 
-	if (scale == 0.0f)
-		return 0.0f;
-	return value_of_combat(&army, &get_creatures()) * scale + m_ai_data_cache->get_bounty();
+		float scale = ai.scale_for_combat_aggression(army.get_owner(), get_owner());
+
+		if (scale == 0.0f)
+			return 0.0f;
+		return value_of_combat(&army, &get_creatures()) * scale + m_ai_data_cache->get_bounty();
+	}
 }
 
 void t_army::on_begin_turn()
@@ -1876,6 +1887,9 @@ void t_army::trigger_events()
 
 bool t_army::trigger_event(t_army& army)
 {
+	// Ours, not proven.
+	int count = 0;
+
 	if (m_is_graveyard)
 	{
 		t_player* player = army.get_owner();

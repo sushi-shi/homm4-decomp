@@ -100,10 +100,10 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	m_selected_slot = -1;
 	m_scouting_level = scouting_level;
 
-	t_bitmap_layer const* rings[k_ring_rows][k_ring_columns];
+	t_bitmap_layer const* ring_images[k_ring_rows][k_ring_columns];
 	t_bitmap_layer const* highlighted_rings[k_ring_rows][k_ring_columns];
-	t_screen_point        position;
-	std::string           name;
+	t_screen_point        portrait_position;
+	std::string           ring_name;
 	int                   row;
 	int                   column;
 
@@ -111,15 +111,15 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	{
 		for (column = 0; column < k_ring_columns; column++)
 		{
-			name = k_ring_names[row][column];
-			rings[row][column] = m_ring_bitmaps->find(name);
-			name += "_highlight";
-			highlighted_rings[row][column] = m_ring_bitmaps->find(name);
+			ring_name = k_ring_names[row][column];
+			ring_images[row][column] = m_ring_bitmaps->find(ring_name);
+			ring_name += "_highlight";
+			highlighted_rings[row][column] = m_ring_bitmaps->find(ring_name);
 		}
 	}
 
 	t_screen_rect         portrait_rect = m_ring_bitmaps->find("portrait")->get_rect();
-	t_screen_point        ring_origin;
+	t_screen_point        ring_point;
 	t_bitmap_layer const* inset = m_ring_bitmaps->find("inset");
 	t_bitmap_layer const* inset_text = m_ring_bitmaps->find("inset_text");
 	t_screen_point        inset_origin = inset->get_rect().top_left();
@@ -128,8 +128,8 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	t_screen_rect         number_rect = m_ring_bitmaps->find("number_text")->get_rect();
 	int                   i;
 
-	position.x = 0;
-	position.y = 0;
+	portrait_position.x = 0;
+	portrait_position.y = 0;
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_window*                   window = 0;
@@ -138,33 +138,33 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 
 		row = k_layouts[layout][i].row;
 		column = k_layouts[layout][i].column;
-		ring = rings[row][column];
+		ring = ring_images[row][column];
 
-		ring_origin = -ring->get_rect().top_left();
-		window = new t_portrait_window(portrait_rect + position + ring_origin, this, i);
+		ring_point = -ring->get_rect().top_left();
+		window = new t_portrait_window(portrait_rect + portrait_position + ring_point, this, i);
 
 		portrait.m_portrait =
 			new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), window, true);
-		portrait.m_ring = new t_bitmap_layer_window(ring, position + ring_origin, this);
+		portrait.m_ring = new t_bitmap_layer_window(ring, portrait_position + ring_point, this);
 		portrait.m_highlighted_ring =
-			new t_bitmap_layer_window(highlighted_rings[row][column], position + ring_origin, this);
+			new t_bitmap_layer_window(highlighted_rings[row][column], portrait_position + ring_point, this);
 		portrait.m_highlighted_ring->set_visible(false);
 		portrait.m_inset_text =
 			new t_text_window(font, inset_rect, this, "", t_pixel_24(0, 0, 0));
 		portrait.m_inset_text->set_center_horizontal();
 		portrait.m_inset_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		portrait.m_number_text = new t_text_window(get_font(number_rect.height()), number_rect + position + ring_origin,
+		portrait.m_number_text = new t_text_window(get_font(number_rect.height()), number_rect + portrait_position + ring_point,
 		                                           this, "", t_pixel_24(0, 0, 0));
 		portrait.m_number_text->set_center_horizontal();
 		portrait.m_number_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		if (layout != k_layout_double)
-			position.x += ring->get_width();
+			portrait_position.x += ring->get_width();
 		else if (row == 0)
-			position.y += ring->get_rect().height();
+			portrait_position.y += ring->get_rect().height();
 		else
 		{
-			position.x += m_portraits[i - 1].m_ring->get_width();
-			position.y -= rings[0][0]->get_rect().height();
+			portrait_position.x += m_portraits[i - 1].m_ring->get_width();
+			portrait_position.y -= ring_images[0][0]->get_rect().height();
 		}
 	}
 	set_size_from_children();

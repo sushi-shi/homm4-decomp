@@ -3,6 +3,7 @@
 #include "creature_detail_display.h"
 
 #include "basic_dialog.h"
+#include "bitmap_group.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
 #include "creature.h"
@@ -18,8 +19,11 @@
 #include "luck_icon_window.h"
 #include "morale_icon_window.h"
 #include "replace_keywords.h"
+#include "skill_icon.h"
 #include "skill_properties.h"
 #include "standard_fonts.h"
+#include "text_window.h"
+#include "window.h"
 
 #include <algorithm>
 #include <vector>

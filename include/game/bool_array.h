@@ -8,10 +8,6 @@
 class t_bool_array : public std::vector<bool>
 {
 public:
-	t_bool_array()
-	{
-	}
-
 	// The array grows until it has the element.
 	bool& operator[](int index)
 	{

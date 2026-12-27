@@ -9,7 +9,6 @@
 
 #include "abstract_grail_data_source.h"
 #include "abstract_script_action.h"
-#include "abstract_town.h"
 #include "adv_actor_model.h"
 #include "adv_actor_model_cache.h"
 #include "adventure_ai.h"
@@ -936,12 +935,13 @@ bool t_hero::update_class()
 	std::vector<t_skill> skills = get_skills();
 	t_hero_class         best = get_best_class(skills);
 
-	if (best == m_class)
+	if (best == get_class())
 		return false;
 
-	int weight = get_class_weight(m_class, skills);
+	int weight = get_class_weight(get_class(), skills);
+	int new_weight = get_class_weight(best, skills);
 
-	if (get_class_weight(best, skills) <= weight)
+	if (new_weight <= weight)
 		return false;
 	if (best < k_hero_class_basic_count)
 		return false;
@@ -1040,7 +1040,7 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 	if (player != 0 && player->has_max_level() && level > player->get_max_level())
 		level = player->get_max_level();
 
-	bool ask = player != 0 && !player->is_computer() && window != 0 && frame != 0 && !get_max_experience_flag();
+	bool ask = player != 0 && !player->is_computer() && window != 0 && frame != 0 && !m_max_experience_flag;
 
 	if (ask && level > m_level && frame->get_map_window() != 0)
 		frame->get_map_window()->halt_movement();
@@ -1102,7 +1102,7 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 		m_level++;
 		if (skill.type != k_skill_none)
 			learn_skill(skill, player, ask);
-		m_wounds = get_hit_points() - get_hit_points() * health / 100;
+		set_wounds(get_hit_points() - get_hit_points() * health / 100);
 	}
 	if (player != 0 && player->has_max_level() && m_experience > get_experience(player->get_max_level()))
 	{
@@ -2112,18 +2112,16 @@ void t_hero::learn_skill(t_skill const& skill, t_player* player, bool update)
 		spells.push_back(set.spells[random(set.spells.size())]);
 	}
 	m_skills[skill.type] = skill.mastery;
-	for (int k = 0; k < spells.size(); k++)
-		learn_spell(spells[k]);
+	for (i = 0; i < spells.size(); i++)
+		learn_spell(spells[i]);
 	if (update)
-	{
 		update_class(player);
-		if (player != 0 && !spells.empty() && !player->is_computer())
-		{
-			if (player->is_local())
-				show_learned_spells(0, this, skill, spells);
-			else
-				send_learned_spells(player, this, skill, spells);
-		}
+	if (update && player != 0 && !spells.empty() && !player->is_computer())
+	{
+		if (player->is_local())
+			show_learned_spells(0, this, skill, spells);
+		else
+			send_learned_spells(player, this, skill, spells);
 	}
 }
 
@@ -2676,7 +2674,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 {
 	if (m_was_named_by_map)
 		map.add_mapped_name(get_name(false), this);
-	assert(!(m_nobility_town_location == k_nobility_town_position_not_in_use));
+	assert(m_nobility_town_location != k_nobility_town_position_not_in_use);
 	if (m_nobility_town_id != 0)
 	{
 		t_adventure_object* object = map.get_object_by_global_id(m_nobility_town_id);
@@ -2689,7 +2687,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 		if (town != 0)
 			town->add_hero_to_nobility_list(this);
 	}
-	else if (!(m_nobility_town_location == k_nobility_town_position_none))
+	else if (m_nobility_town_location != k_nobility_town_position_none)
 	{
 		// Older games have the place of the town.
 		t_level_map_point_2d location = m_nobility_town_location;
@@ -2732,7 +2730,7 @@ void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 {
 	bool should_move;
 
-	if (!(m_nobility_town_location == k_nobility_town_position_not_in_use) || m_nobility_town_id != 0)
+	if (m_nobility_town_location != k_nobility_town_position_not_in_use || m_nobility_town_id != 0)
 		should_move = false;
 	else if (town->get_owner_number() != army.get_owner_number())
 		should_move = false;

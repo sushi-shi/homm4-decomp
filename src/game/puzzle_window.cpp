@@ -72,6 +72,8 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	t_text_window*        text_window;
 	t_button*             button;
 	int                   i;
+	// Ours, not proven.
+	int                   index;
 	t_help_block const&   help = get_help_block("puzzle_map");
 
 	m_player = player;

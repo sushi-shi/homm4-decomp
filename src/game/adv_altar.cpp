@@ -95,6 +95,8 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	bool                 has_heroes = false;
 	bool                 is_denied = false;
 	bool                 are_dead = true;
+	// Ours, not proven.
+	t_screen_point       position;
 	t_skill_type         skill = m_skill;
 	std::vector<t_hero*> denied_heroes; // Unused: the game builds and frees a second vector
 	int                  i;
@@ -216,6 +218,12 @@ void t_adv_altar::select_skill_for_computer(t_army& army)
 		best_hero->learn_skill(t_skill(best_skill, enum_add(best_hero->get_skill(best_skill), 1)));
 		best_hero->update_class();
 	}
+	else
+		assert(false); // Chosen for the match.
+
+	// Ours, not proven.
+	int count = 0;
+
 	destroy();
 }
 

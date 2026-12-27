@@ -207,6 +207,8 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	t_text_window*        text_window;
 	t_button*             button;
 	int                   i;
+	// Ours, not proven.
+	int                   index;
 
 	m_town = town;
 	m_army = army;

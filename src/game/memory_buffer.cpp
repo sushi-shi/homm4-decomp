@@ -150,6 +150,9 @@ void t_memory_buffer::compact()
 
 void t_memory_buffer::merge_buffers_for_read()
 {
+	// Ours, not proven.
+	int size;
+
 	compact();
 	if (m_blocks.size() == 1)
 	{

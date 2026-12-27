@@ -19,7 +19,6 @@
 
 #include "abstract_adv_object.h"
 #include "abstract_adventure_map.h"
-#include "adventure_map_view_cell.h"
 #include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
@@ -41,6 +40,8 @@
 #include "owned_ptr.h"
 #include "shroud_transition_map.h"
 #include "sorted_clip_list.h"
+// Ours, not proven: nothing here needs this header.
+#include "surface_description.h"
 #include "tile_size.h"
 #include "transitions.h"
 #include "uncopyable.h"
@@ -473,7 +474,7 @@ namespace map_renderer_details
 	                                                    std::map<int, int>& top_margin_changes,
 	                                                    std::map<int, int>& bottom_margin_changes)
 	{
-		assert(level >= 0 && level < m_margin_point_heights.size());
+		assert(level >= 0 && level < m_adventure_map.get_num_levels());
 
 		int size = m_adventure_map.get_size();
 		int half_size = size / 2;

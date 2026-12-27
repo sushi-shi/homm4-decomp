@@ -65,6 +65,8 @@ void t_adventure_event_mover::preprocess_path(t_adventure_path const& path, t_le
 {
 	int size = path.size();
 	int index = -1;
+	// Ours, not proven.
+	int width = k_tile_size.x;
 	int i;
 
 	for (i = 0; i < size; i++)

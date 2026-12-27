@@ -3,6 +3,7 @@
 #define ABSTRACT_ADVENTURE_MAP_H
 
 #include <assert.h>
+#include <iterator>
 #include <map>
 #include <string>
 #include <vector>
@@ -20,7 +21,6 @@
 
 // The order of the templates there puts the isometric map in front of the view cells.
 #include "isometric_map.h"
-#include "adventure_map_view_cell.h"
 
 class t_abstract_adv_object;
 class t_shroud_transition_map;
@@ -56,6 +56,82 @@ private:
 	void remove_intersecting_object_id(int object_id);
 
 	t_copy_on_write_ptr<std::vector<int> > m_intersecting_object_ids; // sorted
+};
+
+// A cell of the view of the map, 32 pixels wide and high, with the images that reach into it.
+class t_adventure_map_view_cell
+{
+public:
+	// One of the parts that an object is drawn in.
+	struct t_object_subimage_info
+	{
+		t_object_subimage_info(int new_object_id, int new_subimage)
+			: object_id(new_object_id), subimage(new_subimage)
+		{
+		}
+
+		int object_id;
+		int subimage;
+	};
+	typedef std::vector<t_object_subimage_info>::const_reverse_iterator t_const_reverse_iterator;
+
+	virtual ~t_adventure_map_view_cell()
+	{
+	}
+
+	// From the farthest to the nearest.
+	t_object_subimage_info const* object_subimage_begin() const
+	{
+		return m_object_subimages->begin();
+	}
+	t_object_subimage_info const* object_subimage_end() const
+	{
+		return m_object_subimages->end();
+	}
+	bool object_subimage_empty() const
+	{
+		return m_object_subimages->empty();
+	}
+	t_const_reverse_iterator object_subimage_rbegin() const
+	{
+		return m_object_subimages->rbegin();
+	}
+	t_const_reverse_iterator object_subimage_rend() const
+	{
+		return m_object_subimages->rend();
+	}
+	t_object_subimage_info* object_subimage_begin()
+	{
+		return m_object_subimages->begin();
+	}
+	t_object_subimage_info* object_subimage_end()
+	{
+		return m_object_subimages->end();
+	}
+	t_object_subimage_info* object_subimage_erase(t_object_subimage_info* position)
+	{
+		return m_object_subimages->erase(position);
+	}
+	t_object_subimage_info* object_subimage_insert(t_object_subimage_info* position, t_object_subimage_info info)
+	{
+		return m_object_subimages->insert(position, info);
+	}
+
+	// The numbers of the objects whose shadows reach into the cell.
+	int const* shadow_begin() const
+	{
+		return m_shadows->begin();
+	}
+	int const* shadow_end() const
+	{
+		return m_shadows->end();
+	}
+	void       shadow_erase(int object_id);
+	int const* shadow_insert(int object_id); // each object is there once
+
+private:
+	t_copy_on_write_ptr<std::vector<t_object_subimage_info> > m_object_subimages;
+	t_copy_on_write_ptr<std::vector<int> >                    m_shadows;
 };
 
 class t_abstract_adventure_map
@@ -115,6 +191,10 @@ public:
 	t_abstract_adventure_tile_vertex const& get_const_tile_vertex(t_level_map_point_2d point) const
 	{
 		return get_tile_vertex(point);
+	}
+	t_quad<t_abstract_adventure_tile_vertex const&> get_const_tile_vertex_quad(t_level_map_point_2d point) const
+	{
+		return get_tile_vertex_quad(point);
 	}
 	t_apply_height_map_result        apply_height_map(int level, std::map<t_map_point_2d, int> const& heights);
 	void                             apply_height_map(t_isometric_vertex_map<int> const& heights);

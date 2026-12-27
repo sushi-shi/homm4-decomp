@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "combat_ai.h"
-
 #include <map>
 
 #include "abstract_combat_ai_spell_action.h"
@@ -10,6 +8,8 @@
 #include "angle.h"
 #include "area_effect_point.h"
 #include "battlefield.h"
+// Ours, not proven: the place of this line among the others.
+#include "combat_ai.h"
 #include "combat_ai_defend_action.h"
 #include "combat_ai_melee_action.h"
 #include "combat_ai_move_action.h"
@@ -140,7 +140,7 @@ void t_abstract_combat_ai_action::set_weight(double weight, int id_1, int id_2, 
 
 t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell,
                                                                      bool never_use, double weight)
-	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_creature_id(),
+	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_battlefield_id(),
                                   k_combat_random_ai_spell),
 	  m_spell(spell), m_unknown_28(std::numeric_limits<double>::quiet_NaN())
 {
@@ -148,7 +148,7 @@ t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefie
 
 t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell,
                                                                      bool never_use, double weight, double unknown)
-	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_creature_id(),
+	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_battlefield_id(),
                                   k_combat_random_ai_spell),
 	  m_spell(spell), m_unknown_28(unknown)
 {
@@ -463,14 +463,22 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 			t_combat_creature const* other_creature = *other;
 
 			if (other_creature != &target)
-				remaining += other_creature->get_total_hits();
+			{
+				int other_hits = other_creature->get_total_hits();
+
+				remaining += other_hits;
+			}
 		}
 
 		int total = remaining + hits;
 
 		if (damage < hits && (!is_melee || would_interfere(target, creature, angle, true) != 0.0))
 			remaining += hits - damage;
-		weight += (1.0 - static_cast<double>(remaining) / total) * bonus;
+
+		double ratio = static_cast<double>(remaining) / total;
+		double value = (1.0 - ratio) * bonus;
+
+		weight += value;
 	}
 	return weight;
 }

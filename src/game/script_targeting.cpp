@@ -122,7 +122,9 @@ t_creature_array const* select_army_by_target(t_script_army_target target, t_cre
 	case k_script_army_target_this:
 		if (army != 0)
 			return army;
-		return garrison != 0 ? other_army : 0;
+		if (garrison != 0)
+			return other_army;
+		return 0;
 	case k_script_army_target_garrison:
 		return garrison;
 	case k_script_army_target_opposing:
@@ -166,35 +168,37 @@ void execute_hero_script(t_hero_scriptable_event event, t_script_context_hero co
 	{
 		t_hero* hero = (*context.army)[i].get_hero();
 
-		if (hero == 0)
-			continue;
-		if (hero->is_dead())
+		if (hero != 0)
 		{
-			// Those who were dead before the battle are left alone.
-			if (losses != 0)
+			assert(!hero->is_imprisoned());
+			if (hero->is_dead())
 			{
-				bool was_dead = true;
-				int  j;
-
-				for (j = 0; was_dead && j < t_creature_array::k_size; j++)
+				// Those who were dead before the battle are left alone.
+				if (losses != 0)
 				{
-					if (losses[0][j].get_const_hero() == hero || losses[1][j].get_const_hero() == hero)
-						was_dead = false;
+					bool was_dead = true;
+					int  j;
+
+					for (j = 0; was_dead && j < t_creature_array::k_size; j++)
+					{
+						if (losses[0][j].get_const_hero() == hero || losses[1][j].get_const_hero() == hero)
+							was_dead = false;
+					}
+					if (was_dead)
+						continue;
 				}
-				if (was_dead)
-					continue;
 			}
+			else if (event == k_hero_event_lose_combat)
+				continue;
+
+			t_script_context_hero hero_context = context;
+
+			hero_context.hero = hero;
+			hero->execute_script(event, hero_context);
+			executed = true;
+			if (context.adventure_map->is_game_over())
+				return;
 		}
-		else if (event == k_hero_event_lose_combat)
-			continue;
-
-		t_script_context_hero hero_context = context;
-
-		hero_context.hero = hero;
-		hero->execute_script(event, hero_context);
-		executed = true;
-		if (context.adventure_map->is_game_over())
-			return;
 	}
 	if (executed)
 	{

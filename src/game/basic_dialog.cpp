@@ -92,6 +92,10 @@ void t_basic_dialog::add_display_window(t_window* window, std::string const& cap
 
 		rect.left = 0;
 		rect.top = 0;
+
+		// Never read.
+		int length = caption.length();
+
 		rect.right = m_font->wrap_text(rows, caption.c_str(), 40, 160);
 		rect.bottom = rows.size() * m_font->get_height();
 
@@ -479,6 +483,7 @@ void t_basic_dialog::set_text(std::string const& text, t_justification justifica
 	{
 		t_string_vector rows;
 		t_screen_rect   rect;
+		int             length = text.length(); // Never read
 		int             max_width = get_main_window()->get_width() - 150;
 		int             max_height = get_main_window()->get_height() - 200;
 

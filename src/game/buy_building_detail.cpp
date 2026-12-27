@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "buy_building_detail.h"
-
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
@@ -9,9 +7,10 @@
 #include "building_traits.h"
 #include "button.h"
 #include "button_cache.h"
+// Ours, not proven: the place of this line among the others.
+#include "buy_building_detail.h"
 #include "buy_building_window.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
 #include "material_icons.h"

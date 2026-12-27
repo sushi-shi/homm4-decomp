@@ -62,6 +62,13 @@ void set_music_volume(int volume)
 	set_bink_volume(g_music_volume);
 }
 
+// Never called.
+void play_sound(t_sound& sound)
+{
+	if (g_music_volume > k_silent)
+		sound.play(g_music_volume);
+}
+
 void clear_music_cache()
 {
 	t_sound_pair pair;

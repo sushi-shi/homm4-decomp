@@ -80,7 +80,7 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 		return (path[0].cost + movement - 1) / movement;
 	}
 
-	int turns;
+	int turns = path.size(); // Never read
 
 	if (i == path.size())
 	{
@@ -183,7 +183,7 @@ void t_combat_ai_melee_action::weigh_action(t_combat_ai const& ai)
 	bool                     target_retaliates = m_target->can_retaliate(actor, false, m_turns)
 	                         && m_battlefield.get_difficulty() >= k_difficulty_intermediate;
 
-	set_weight(get_action_weight(ai, target_retaliates), m_target->get_creature_id(), actor.get_creature_id(),
+	set_weight(get_action_weight(ai, target_retaliates), m_target->get_battlefield_id(), actor.get_battlefield_id(),
 	           k_combat_random_ai_melee);
 }
 
@@ -680,6 +680,8 @@ void t_combat_ai_melee_action::perform_action()
 {
 	t_battlefield&     battlefield = m_battlefield;
 	t_combat_creature& actor = *battlefield.get_acting_creature();
+
+	assert(&actor.get_battlefield() == &battlefield);
 
 	if (!actor.is_waiting() && !actor.get_ai_data().is_nudged && !actor.has_ability(k_ability_berserk)
 	    && battlefield.get_difficulty() >= k_difficulty_advanced

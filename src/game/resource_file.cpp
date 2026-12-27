@@ -3,6 +3,7 @@
 #include "resource_file.h"
 
 #include "compressed_buffer.h"
+#include "shared_file.h"
 
 t_resource_file::t_resource_file(t_counted_ptr<t_shared_file> file)
 	: m_file(file)

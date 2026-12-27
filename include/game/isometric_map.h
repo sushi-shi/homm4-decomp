@@ -278,7 +278,7 @@ public:
 	t_isometric_map()
 	{
 	}
-	t_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value);
+	t_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value = t_type());
 };
 
 template <class t_type>
@@ -310,7 +310,7 @@ public:
 	t_isometric_vertex_map()
 	{
 	}
-	t_isometric_vertex_map(t_screen_point const& view_size, int tile_height, t_type const& value);
+	t_isometric_vertex_map(t_screen_point const& view_size, int tile_height, t_type const& value = t_type());
 };
 
 template <class t_type>

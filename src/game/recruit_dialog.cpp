@@ -135,7 +135,7 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 	t_cached_ptr<t_font>    font = get_font(16);
 	t_screen_rect           material_rect = m_material_icons->get_rect();
 	int                     height = font->get_height() + material_rect.height(); // Never read
-	t_help_block const&     help = get_help_block("creature_purchase");
+	t_help_block const&     help_block = get_help_block("creature_purchase");
 	t_bitmap_layer const*   layer;
 
 	assert(count > 0 && count <= 3);
@@ -158,9 +158,10 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 	layer = m_bitmaps->find(name + "_text_3");
 	text_rects[2] = layer->get_rect();
 
-	t_screen_point point;
-	t_screen_rect  rect; // Unused
-	int            place = 0;
+	t_screen_point         point;
+	t_screen_rect          text_rect; // Unused
+	t_bitmap_layer_window* window;
+	int                    place = 0;
 
 	for (int i = 0; i < k_material_count; i++)
 	{
@@ -169,12 +170,10 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 		layer = m_material_icons->find(k_material_keyword[i]);
 		point.x = (icon_rects[place].width() - layer->get_width()) / 2 + icon_rects[place].left;
 		point.y = (icon_rects[place].height() - layer->get_height()) / 2 + icon_rects[place].top;
+		window = new t_bitmap_layer_window(layer, point, this);
+		set_help(window, help_block, keyword);
 
-		t_bitmap_layer_window* window = new t_bitmap_layer_window(layer, point, this);
-
-		set_help(window, help, keyword);
-
-		std::string text = help.get_help(keyword);
+		std::string text = help_block.get_help(keyword);
 
 		text = replace_keywords(text, "%material", k_material_name[i]);
 		window->set_right_click_text(text);
@@ -185,7 +184,7 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 
 		text_window->set_justification(k_justify_center);
 		text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		set_help(text_window, help, "total_cost");
+		set_help(text_window, help_block, "total_cost");
 		text_window->set_right_click_text(text);
 		texts.push_back(text_window);
 		place++;

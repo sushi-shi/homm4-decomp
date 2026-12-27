@@ -6,6 +6,38 @@
 
 #include <assert.h>
 
+// Never called: the campaign editor uses it.
+void construct_dib_section(int width, int height, unsigned int pixel_size, HBITMAP& handle, void*& data_ptr,
+                           int& pitch)
+{
+	assert(width > 0);
+	assert(height > 0);
+
+	BITMAPINFO        info;
+	BITMAPINFOHEADER& header = info.bmiHeader;
+
+	header.biSize = sizeof(header);
+	header.biWidth = width;
+	header.biHeight = -height; // the first line is the upper one
+	header.biPlanes = 1;
+	header.biBitCount = pixel_size * 8;
+	header.biCompression = BI_RGB;
+	header.biSizeImage = 0;
+	header.biXPelsPerMeter = 0;
+	header.biYPelsPerMeter = 0;
+	header.biClrUsed = 0;
+	header.biClrImportant = 0;
+
+	t_client_dc dc(0);
+
+	handle = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &data_ptr, 0, 0);
+
+	int bytes_per_line = width * pixel_size;
+
+	pitch = bytes_per_line + 3;
+	pitch -= pitch & 3;
+}
+
 void construct_dib_section16(int width, int height, int red_mask, int green_mask, int blue_mask, HBITMAP& handle,
                              void*& data_ptr, int& pitch)
 {

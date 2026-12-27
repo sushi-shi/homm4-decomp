@@ -1,11 +1,11 @@
 #include "precompiled.h"
 
-#include "progress_bar.h"
-
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "game_time.h"
 #include "main_window.h"
+// Ours, not proven: the place of this line among the others.
+#include "progress_bar.h"
 
 #include <assert.h>
 

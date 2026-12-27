@@ -75,6 +75,9 @@ t_transition_mask::~t_transition_mask()
 // Never called: only a tool that makes masks needs it.
 void t_transition_mask::create(int bits)
 {
+	// Ours, not proven.
+	int size;
+
 	if (m_bits == bits && m_data != 0)
 		return;
 	m_bits = bits;

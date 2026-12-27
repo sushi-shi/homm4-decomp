@@ -1,9 +1,9 @@
 #include "precompiled.h"
-#include "battlefield_terrain_map.h"
-
 #include <stdlib.h>
 
 #include "battlefield_size.h"
+// Ours, not proven: the place of this line among the others.
+#include "battlefield_terrain_map.h"
 #include "direction.h"
 #include "enum_operators.h"
 #include "isometric_map.h"
@@ -74,8 +74,7 @@ public:
 };
 
 t_battlefield_terrain_map::t_impl::t_impl()
-	: m_tiles(internal_get_view_size(), k_tile_height, t_battlefield_terrain_tile()),
-	  m_vertices(internal_get_view_size(), k_tile_height, t_battlefield_terrain_tile_vertex())
+	: m_tiles(internal_get_view_size(), k_tile_height), m_vertices(internal_get_view_size(), k_tile_height)
 {
 	m_metatile_map = new t_metatile_map(*this, rand());
 }

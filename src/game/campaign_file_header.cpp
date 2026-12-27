@@ -1,5 +1,7 @@
 #include "precompiled.h"
 
+// Ours, not proven: <assert.h> for the assert() below.
+#include <assert.h>
 #include <fstream>
 #include <iostream>
 #include <string.h>
@@ -8,7 +10,6 @@
 #include "campaign_file_header.h"
 
 #include "campaign_file.h"
-#include "campaign_file_ref.h"
 #include "compressed_filter.h"
 #include "cross_campaign_carryover.h"
 #include "external_string.h"

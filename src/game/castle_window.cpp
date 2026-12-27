@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "castle_window.h"
-
 #include "abbreviate_number.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
@@ -14,6 +12,8 @@
 #include "building_traits.h"
 #include "button.h"
 #include "button_cache.h"
+// Ours, not proven: the place of this line among the others.
+#include "castle_window.h"
 #include "combat_model_window.h"
 #include "creature.h"
 #include "creature_traits.h"

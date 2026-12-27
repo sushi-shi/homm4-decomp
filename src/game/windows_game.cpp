@@ -289,7 +289,7 @@ void paint_windows()
 	g_paint_origin.x = 0;
 	g_paint_origin.y = 0;
 
-	t_screen_rect rect;
+	t_screen_rect rect(0, 0, 0, 0);
 
 	if (g_primary_surface->IsLost() != DD_OK)
 		result = g_primary_surface->Restore();
@@ -692,9 +692,9 @@ static void create_back_buffer()
 	}
 	else
 	{
-		GetClientRect(g_main_window, &rect);
-		DEBUG_MESSAGE(format_string("create_back_buffer: %i, %i, %i, %i\n", rect.left, rect.top, rect.right,
-		                            rect.bottom).c_str());
+		if (GetClientRect(g_main_window, &rect))
+			DEBUG_MESSAGE(format_string("create_back_buffer: %i, %i, %i, %i\n", rect.left, rect.top, rect.right,
+			                            rect.bottom).c_str());
 	}
 	set_capabilities(description, DDSCAPS_OFFSCREENPLAIN | DDSCAPS_VIDEOMEMORY);
 	set_size(description, rect.right, rect.bottom);
@@ -972,9 +972,9 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			}
 			if (g_changing_resolutions)
 				break;
-			g_desktop_color_bits = w_param;
 			g_desktop_size.x = LOWORD(l_param);
 			g_desktop_size.y = HIWORD(l_param);
+			g_desktop_color_bits = w_param;
 			break;
 	}
 	return DefWindowProc(window, message, w_param, l_param);
@@ -989,10 +989,10 @@ static ATOM register_window_class(HINSTANCE instance, char const* name, int icon
 	if (cursor == 0)
 	{
 #ifdef _DEBUG
-		void* message;
+		void* message = 0;
 
 		FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, 0,
-		              GetLastError(), MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), reinterpret_cast<char*>(&message), 0, 0);
+		              GetLastError(), 0, reinterpret_cast<char*>(&message), 0, 0);
 
 		std::string text("LoadImage: ");
 
@@ -1084,22 +1084,22 @@ static void read_product_version()
 // Notes which of the resolutions of the game exist, and what the pixels look like there.
 static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* context)
 {
-	if ((mode->dwWidth == 800 && mode->dwHeight == 600) || (mode->dwWidth == 1024 && mode->dwHeight == 768)
-	    || (mode->dwWidth == 1280 && mode->dwHeight == 1024))
+	if ((mode->dwWidth != 800 || mode->dwHeight != 600) && (mode->dwWidth != 1024 || mode->dwHeight != 768)
+	    && (mode->dwWidth != 1280 || mode->dwHeight != 1024))
+		return DDENUMRET_OK;
+
+	DDPIXELFORMAT format = mode->ddpfPixelFormat;
+
+	if (format.dwRGBBitCount != 16)
+		return DDENUMRET_OK;
+
+	int i;
+
+	set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
+	for (i = 0; i < k_game_graphics_mode_count; i++)
 	{
-		DDPIXELFORMAT format = mode->ddpfPixelFormat;
-
-		if (format.dwRGBBitCount == 16)
-		{
-			int i;
-
-			set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
-			for (i = 0; i < k_game_graphics_mode_count; i++)
-			{
-				if (mode->dwWidth == g_game_graphics_modes[i].width && mode->dwHeight == g_game_graphics_modes[i].height)
-					g_game_graphics_modes[i].is_available = true;
-			}
-		}
+		if (mode->dwWidth == g_game_graphics_modes[i].width && mode->dwHeight == g_game_graphics_modes[i].height)
+			g_game_graphics_modes[i].is_available = true;
 	}
 	return DDENUMRET_OK;
 }

@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "text_window.h"
-
 #include "abstract_bitmap.h"
 #include "bitmap_group_cache.h"
 #include "blacksmith_window.h"
@@ -11,6 +9,8 @@
 #include "paint_surface.h"
 #include "scrollbar.h"
 #include "shared_ptr.h"
+// Ours, not proven: the place of this line among the others.
+#include "text_window.h"
 
 t_bitmap_group_cache const k_arrow_button_bitmaps("control.button_scroll");
 

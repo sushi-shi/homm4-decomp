@@ -40,20 +40,8 @@ public:
 	void set_column_depth_offset(int column, int depth_offset);
 
 protected:
-	// The column in which a left edge lies.
-	static int get_left_col(int x)
-	{
-		if (x >= 0)
-			return x / k_column_width;
-		return (x - (k_column_width - 1)) / k_column_width;
-	}
-	// The column behind the one in which a right edge lies.
-	static int get_right_col(int x)
-	{
-		if (x >= 0)
-			return (x + (k_column_width - 1)) / k_column_width;
-		return x / k_column_width;
-	}
+	static int get_left_col(int x);  // the column in which a left edge lies
+	static int get_right_col(int x); // the column behind the one in which a right edge lies
 	void on_rect_changed(t_screen_rect const& old_rect, t_screen_rect const& new_rect);
 	bool read_version(std::streambuf& stream, int version, t_screen_rect const& old_rect);
 	bool write(std::streambuf& stream) const;
@@ -68,6 +56,20 @@ private:
 
 	std::deque<int> m_column_depth_offsets;
 };
+
+inline int t_overlay_adv_object_image_base_base::get_left_col(int x)
+{
+	if (x >= 0)
+		return x / k_column_width;
+	return (x - (k_column_width - 1)) / k_column_width;
+}
+
+inline int t_overlay_adv_object_image_base_base::get_right_col(int x)
+{
+	if (x >= 0)
+		return (x + (k_column_width - 1)) / k_column_width;
+	return x / k_column_width;
+}
 
 template <class t_base, class t_image> class t_overlay_adv_object_subimage_base : public t_base
 {

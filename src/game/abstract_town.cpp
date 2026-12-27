@@ -1,5 +1,7 @@
 #include "precompiled.h"
 
+#include "map_point_2d_list.h"
+#include "adv_object_model_cache.h"
 #include "abstract_town.h"
 
 #include "abstract_script_action.h"

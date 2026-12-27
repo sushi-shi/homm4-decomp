@@ -1,5 +1,7 @@
 #include "precompiled.h"
 
+// Ours, not proven: the place of this line, in front of the own header.
+#include "adventure_frame_listener.h"
 #include "adventure_frame.h"
 
 #include <algorithm>
@@ -13,7 +15,6 @@
 #include "adventure_ai.h"
 #include "adventure_event_playback_base.h"
 #include "adventure_events_playback.h"
-#include "adventure_frame_listener.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "adventure_path_finder.h"
@@ -170,24 +171,27 @@ extern t_external_string const k_text_cancel_quit("cancel");
 extern t_external_string const k_text_quit_button("quit");
 static t_external_string const k_text_game_menu("game_menu"); // Never read
 static t_external_string const k_text_system_menu("system_menu"); // Never read
+// The help texts of six buttons, each named after its button: k_spell_button, k_spell_help.
+//
 // Never read.
-static t_external_string const k_text_move_army("move_army.adventure_frame");
+static t_external_string const k_move_army_help("move_army.adventure_frame");
 // Never read.
-static t_external_string const k_text_next_army("next_army.adventure_frame");
+static t_external_string const k_next_army_help("next_army.adventure_frame");
 // Never read.
-static t_external_string const k_text_overview("overview.adventure_frame");
+static t_external_string const k_overview_help("overview.adventure_frame");
 // Never read.
-static t_external_string const k_text_cast_spell("cast_spell.adventure_frame");
+static t_external_string const k_spell_help("cast_spell.adventure_frame");
 // Never read.
-static t_external_string const k_text_view_surface("view_surface.adventure_frame");
+static t_external_string const k_surface_help("view_surface.adventure_frame");
 // Never read.
-static t_external_string const k_text_view_underground("view_underground.adventure_frame");
+static t_external_string const k_underground_help("view_underground.adventure_frame");
 static t_external_string const k_text_player_turn("player_turn.adventure_frame");
 static t_external_string const k_new_month_message("new_month.message");
 static t_external_string const k_new_month_title("new_month.title");
 // Never read.
 static t_animation_cache g_animated_cursor("sample_animated_cursor");
-static t_animation_cache const k_hourglass("hourglass.flip");
+// The hourglass that turns when the turn ends.
+static t_animation_cache g_end_turn_animation("hourglass.flip");
 // Never read.
 static t_external_string const k_text_army_list("army_list.adventure_frame");
 // Never read.
@@ -434,7 +438,7 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	m_is_replaying = false;
 	m_in_combat = false;
 	m_path_finder = 0;
-	m_hourglass = k_hourglass.get();
+	m_hourglass = g_end_turn_animation.get();
 	m_updates_held = false;
 	m_update_needed = false;
 	m_is_out_of_game.reset();
@@ -459,7 +463,10 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	init(parent->get_client_rect());
 	m_scroll_cursor.create(k_scroll_cursor.get());
 	m_sample_cursor = new t_mouse_window(t_screen_point(0, 0));
-	new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, m_sample_cursor);
+	// Ours, not proven.
+	t_animated_window* animation =
+		new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, m_sample_cursor);
+
 	set_cursor(m_sample_cursor);
 	suspend_idle_processing();
 }
@@ -1384,14 +1391,15 @@ void t_adventure_frame::set_resolution(int resolution)
 		m_resources_bar = new t_button(origin, this);
 		m_resources_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::resources_bar_clicked));
 		resources_layer = m_bitmaps->find("resources_background");
-		m_resources_bar->set_released_image(
-			new t_bitmap_layer_window(resources_layer, origin, m_resources_bar.get()));
+		window = new t_bitmap_layer_window(resources_layer, origin, m_resources_bar);
+		m_resources_bar->set_released_image(window);
 		m_resources_bar->set_visible(false);
 		m_non_permanent_windows.push_back(m_resources_bar);
 		m_gold_bar = new t_button(origin, this);
 		m_gold_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::gold_bar_clicked));
 		gold_layer = m_bitmaps->find("gold_background");
-		m_gold_bar->set_released_image(new t_bitmap_layer_window(gold_layer, origin, m_gold_bar.get()));
+		window = new t_bitmap_layer_window(gold_layer, origin, m_gold_bar);
+		m_gold_bar->set_released_image(window);
 		m_non_permanent_windows.push_back(m_gold_bar);
 	}
 	window = new t_bitmap_layer_window(m_bitmaps->find("top"), origin, this);
@@ -1413,11 +1421,11 @@ void t_adventure_frame::set_resolution(int resolution)
 	m_non_permanent_windows.push_back(window);
 	create_adventure_map_window();
 
-	t_screen_point right_origin;
-
-	right_origin = to_client(m_right_window->get_screen_rect().top_left());
+	// From here on origin is that of the right window, which is why the icons below are placed
+	// with a point of their own.
+	origin = to_client(m_right_window->get_screen_rect().top_left());
 	create_buttons();
-	m_creature_details.create(m_bitmaps, m_right_window, right_origin, m_right_window, right_origin);
+	m_creature_details.create(m_bitmaps, m_right_window, origin, m_right_window, origin);
 
 	t_help_block const& help = get_help_block("shared");
 
@@ -1441,9 +1449,9 @@ void t_adventure_frame::set_resolution(int resolution)
 	if (resolution == 800)
 	{
 		set_visible_materials(m_materials, false);
-		m_materials.init(m_bitmaps, &m_map->get_local_player(), resources_layer->get_rect().top_left(), m_resources_bar.get());
+		m_materials.init(m_bitmaps, &m_map->get_local_player(), resources_layer->get_rect().top_left(), m_resources_bar);
 		set_visible_materials(m_gold, true);
-		m_gold.init(m_bitmaps, &m_map->get_local_player(), gold_layer->get_rect().top_left(), m_gold_bar.get());
+		m_gold.init(m_bitmaps, &m_map->get_local_player(), gold_layer->get_rect().top_left(), m_gold_bar);
 	}
 	else
 		m_materials.init(m_bitmaps, &m_map->get_local_player(), right_layer->get_rect().top_left(), m_right_window);
@@ -1452,16 +1460,16 @@ void t_adventure_frame::set_resolution(int resolution)
 	t_screen_rect frame_rect;
 
 	rect = m_bitmaps->find("town_scrollbar")->get_rect();
-	m_town_scrollbar = new t_scrollbar(rect.top_left() - right_origin, rect.height(), m_right_window, 0, 0, true);
+	m_town_scrollbar = new t_scrollbar(rect.top_left() - origin, rect.height(), m_right_window, 0, 0, true);
 	rect = m_bitmaps->find("army_scrollbar")->get_rect();
-	m_army_scrollbar = new t_scrollbar(rect.top_left() - right_origin, rect.height(), m_right_window, 0, 0, true);
+	m_army_scrollbar = new t_scrollbar(rect.top_left() - origin, rect.height(), m_right_window, 0, 0, true);
 
 	t_player& player = m_map->get_local_player();
 
 	rect = m_bitmaps->find("town_list")->get_rect();
 	frame_rect = g_small_town_list_bitmaps.get()->find("frame")->get_rect();
 	rect.right = rect.left + frame_rect.width();
-	m_town_list = new t_town_list_window(rect - right_origin, m_right_window, true);
+	m_town_list = new t_town_list_window(rect - origin, m_right_window, true);
 	m_town_list->set_select_handler(add_2nd_argument(bound_handler(*this, &t_adventure_frame::select_town), true));
 	m_town_list->set_double_click_handler(bound_handler(*this, &t_adventure_frame::show_town_dialog));
 	m_town_list->set_map(*m_map);
@@ -1484,7 +1492,7 @@ void t_adventure_frame::set_resolution(int resolution)
 		m_army_window->set_double_click_handler(bound_handler(*this, &t_adventure_frame::creature_double_click));
 		m_army_window->set_change_handler(bound_handler(*this, &t_adventure_frame::creature_array_changed));
 	}
-	m_scroll_position = m_bitmaps->find("day_scroll")->get_rect().top_left() - right_origin;
+	m_scroll_position = m_bitmaps->find("day_scroll")->get_rect().top_left() - origin;
 	m_day_window = new t_day_scroll_window;
 	m_day_window->init(m_scroll_position, m_right_window, m_map->get_day());
 	if (m_player_window != 0)
@@ -1503,7 +1511,7 @@ void t_adventure_frame::set_resolution(int resolution)
 	rect = m_bitmaps->find("hero_list")->get_rect();
 	frame_rect = g_army_rings.get()->find("army_frame")->get_rect();
 	rect.right = rect.left + frame_rect.width();
-	m_army_list = new t_army_list_window(rect - right_origin, m_right_window, false);
+	m_army_list = new t_army_list_window(rect - origin, m_right_window, false);
 	m_army_list->set_select_handler(bound_handler(*this, &t_adventure_frame::select_army));
 	m_army_list->set_double_click_handler(bound_handler(*this, &t_adventure_frame::show_army_dialog));
 	m_army_list->set_army_array(player.get_armies());
@@ -1582,7 +1590,7 @@ void t_adventure_frame::process_arriving_caravans_move_to_garrisons()
 
 		if (town->get_owner_number() == player_number && (*i)->add_caravan_to_army(*town))
 		{
-			player.remove((*i).get());
+			player.remove(i->get());
 			map->remove_caravan(*i);
 			town->t_creature_array::visit_town(town);
 			town->check_bonus_buildings(0, 0, true);
@@ -1686,9 +1694,9 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 			else
 				can_create_army = true;
 
-			if (place_outside_town(*map, (*i).get(), town, player_number, army, can_create_army, cannot_make_army, armies))
+			if (place_outside_town(*map, i->get(), town, player_number, army, can_create_army, cannot_make_army, armies))
 			{
-				player.remove((*i).get());
+				player.remove(i->get());
 				map->remove_caravan(*i);
 				(*count)++;
 				if (!is_listed)
@@ -1795,103 +1803,103 @@ void t_adventure_frame::process_arriving_caravans()
 {
 	t_counted_ptr<t_adventure_map>    map = get_map();
 	t_player&                         player = map->get_current_player();
-	t_town_list                       arrived_occupied_towns;
-	t_town_list                       arrived_full_dropped_towns;
-	t_town_list                       failed_occupied_towns;
-	t_town_list                       arrived_full_towns;
-	t_town_list                       arrived_ally_towns;
-	int                               arrived_occupied_count;
-	int                               arrived_full_dropped_count;
+	t_town_list                       occupied_list;
+	t_town_list                       dropped_full_list;
+	t_town_list                       failed_occupied_list;
+	t_town_list                       full_list;
+	t_town_list                       ally_list;
+	int                               occupied_count;
+	int                               dropped_full_count;
 	int                               failed_occupied_count;
-	int                               arrived_full_count;
-	int                               arrived_ally_count;
-	std::list<t_counted_ptr<t_army> > armies;
+	int                               full_count;
+	int                               ally_count;
+	std::list<t_counted_ptr<t_army> > external_armies;
 
 	process_arriving_caravans_move_to_garrisons();
-	process_arriving_caravans_generate_external_armies(arrived_occupied_towns, arrived_occupied_count,
-	                                                   arrived_full_dropped_towns, arrived_full_dropped_count, armies);
+	process_arriving_caravans_generate_external_armies(occupied_list, occupied_count,
+	                                                   dropped_full_list, dropped_full_count, external_armies);
 	if (player.is_local() && !player.is_computer())
 	{
-		process_arriving_caravans_list_waiting_caravans(arrived_full_towns, arrived_full_count, arrived_ally_towns,
-		                                                arrived_ally_count, failed_occupied_towns, failed_occupied_count);
+		process_arriving_caravans_list_waiting_caravans(full_list, full_count, ally_list,
+		                                                ally_count, failed_occupied_list, failed_occupied_count);
 
 		std::string text;
 
-		if (!arrived_occupied_towns.empty())
+		if (!occupied_list.empty())
 		{
 			t_keyword_replacer replacer;
 
-			for (int i = 0; i < arrived_occupied_towns.size(); i++)
-				replacer.add_to_list("%town_list", i + 1, arrived_occupied_towns[i]->get_name());
-			replacer.add_keyword("%count", format_string("%d", arrived_occupied_count));
-			if (arrived_occupied_count == 1)
+			for (int i = 0; i < occupied_list.size(); i++)
+				replacer.add_to_list("%town_list", i + 1, occupied_list[i]->get_name());
+			replacer.add_keyword("%count", format_string("%d", occupied_count));
+			if (occupied_count == 1)
 				text += replacer(k_caravan_arrived_occupied_singular);
-			else if (arrived_occupied_towns.size() == 1)
+			else if (occupied_list.size() == 1)
 				text += replacer(k_caravan_arrived_occupied_plural_1_town);
 			else
 				text += replacer(k_caravan_arrived_occupied_plural_multiple_towns);
 		}
-		if (!failed_occupied_towns.empty())
+		if (!failed_occupied_list.empty())
 		{
 			if (!text.empty())
 				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
-			for (int i = 0; i < failed_occupied_towns.size(); i++)
-				replacer.add_to_list("%town_list", i + 1, failed_occupied_towns[i]->get_name());
+			for (int i = 0; i < failed_occupied_list.size(); i++)
+				replacer.add_to_list("%town_list", i + 1, failed_occupied_list[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", failed_occupied_count));
 			if (failed_occupied_count == 1)
 				text += replacer(k_caravan_failed_occupied_singular);
-			else if (failed_occupied_towns.size() == 1)
+			else if (failed_occupied_list.size() == 1)
 				text += replacer(k_caravan_failed_occupied_plural_1_town);
 			else
 				text += replacer(k_caravan_failed_occupied_plural_multiple_towns);
 		}
-		if (!arrived_full_dropped_towns.empty())
+		if (!dropped_full_list.empty())
 		{
 			t_keyword_replacer replacer;
 
-			for (int i = 0; i < arrived_full_dropped_towns.size(); i++)
-				replacer.add_to_list("%town_list", i + 1, arrived_full_dropped_towns[i]->get_name());
-			replacer.add_keyword("%count", format_string("%d", arrived_full_dropped_count));
-			if (arrived_full_dropped_count == 1)
+			for (int i = 0; i < dropped_full_list.size(); i++)
+				replacer.add_to_list("%town_list", i + 1, dropped_full_list[i]->get_name());
+			replacer.add_keyword("%count", format_string("%d", dropped_full_count));
+			if (dropped_full_count == 1)
 				text += replacer(k_caravan_arrived_full_dropped_singular);
-			else if (arrived_full_dropped_towns.size() == 1)
+			else if (dropped_full_list.size() == 1)
 				text += replacer(k_caravan_arrived_full_dropped_plural_1_town);
 			else
 				text += replacer(k_caravan_arrived_full_dropped_plural_multiple_towns);
 		}
-		if (!arrived_full_towns.empty())
+		if (!full_list.empty())
 		{
 			if (!text.empty())
 				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
-			for (int i = 0; i < arrived_full_towns.size(); i++)
-				replacer.add_to_list("%town_list", i + 1, arrived_full_towns[i]->get_name());
-			replacer.add_keyword("%count", format_string("%d", arrived_full_count));
-			if (arrived_full_count == 1)
+			for (int i = 0; i < full_list.size(); i++)
+				replacer.add_to_list("%town_list", i + 1, full_list[i]->get_name());
+			replacer.add_keyword("%count", format_string("%d", full_count));
+			if (full_count == 1)
 				text += replacer(k_caravan_arrived_full_singular);
-			else if (arrived_full_towns.size() == 1)
+			else if (full_list.size() == 1)
 				text += replacer(k_caravan_arrived_full_plural_1_town);
 			else
 				text += replacer(k_caravan_arrived_full_plural_multiple_towns);
 		}
-		if (!arrived_ally_towns.empty())
+		if (!ally_list.empty())
 		{
 			if (!text.empty())
 				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
-			for (int i = 0; i < arrived_ally_towns.size(); i++)
-				replacer.add_to_list("%town_list", i + 1, arrived_ally_towns[i]->get_name());
-			replacer.add_keyword("%count", format_string("%d", arrived_ally_count));
-			if (arrived_ally_count == 1)
+			for (int i = 0; i < ally_list.size(); i++)
+				replacer.add_to_list("%town_list", i + 1, ally_list[i]->get_name());
+			replacer.add_keyword("%count", format_string("%d", ally_count));
+			if (ally_count == 1)
 				text += replacer(k_caravan_arrived_occupied_by_ally_singular);
-			else if (arrived_ally_towns.size() == 1)
+			else if (ally_list.size() == 1)
 				text += replacer(k_caravan_arrived_occupied_by_ally_plural_1_town);
 			else
 				text += replacer(k_caravan_arrived_occupied_by_ally_plural_multiple_towns);
@@ -1902,7 +1910,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 	std::list<t_counted_ptr<t_army> >::iterator i;
 
-	for (i = armies.begin(); i != armies.end(); i++)
+	for (i = external_armies.begin(); i != external_armies.end(); i++)
 	{
 		(*i)->trigger_events();
 		if (map->is_game_over())
@@ -2223,14 +2231,14 @@ bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* co
 	if (dialog->run_modal() == 0)
 		return false;
 
-	std::string  file_name = dialog->get_file_name();
+	std::string  name = dialog->get_file_name();
 	std::filebuf file;
-	std::string  text;
+	std::string  message;
 
-	if (file.open(file_name.c_str(), std::ios::out | std::ios::binary) == 0)
+	if (file.open(name.c_str(), std::ios::out | std::ios::binary) == 0)
 	{
-		text = replace_keywords(k_text_open_failure, "%file_name", file_name);
-		ok_dialog(text);
+		message = replace_keywords(k_text_open_failure, "%file_name", name);
+		ok_dialog(message);
 		return false;
 	}
 	map->clear_path();
@@ -2250,7 +2258,7 @@ bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* co
 	{
 		// Retail bug: the text has the keyword %file_name, so the player reads that word and not
 		// the name.
-		ok_dialog(replace_keywords(k_text_open_failure, "%file", file_name));
+		ok_dialog(replace_keywords(k_text_open_failure, "%file", name));
 	}
 	progress->close();
 	t_game_application::set_cursor_visible(true);
@@ -2291,32 +2299,32 @@ static t_external_string const k_text_autosave_title("autosaving.dialog");
 void t_adventure_frame::autosave_game()
 {
 	std::string  directory = "games/";
-	std::string  this_turn = directory + k_text_autosave_this_turn.c_str();
-	std::string  last_turn = directory + k_text_autosave_last_turn.c_str();
+	std::string  current_turn = directory + k_text_autosave_this_turn.c_str();
+	std::string  previous_turn = directory + k_text_autosave_last_turn.c_str();
 	std::filebuf file;
-	FILE*        old_file;
+	FILE*        test_file;
 
-	old_file = fopen(last_turn.c_str(), "r");
-	if (old_file != 0)
+	test_file = fopen(previous_turn.c_str(), "r");
+	if (test_file != 0)
 	{
-		fclose(old_file);
-		if (::remove(last_turn.c_str()) != 0)
+		fclose(test_file);
+		if (::remove(previous_turn.c_str()) != 0)
 		{
 			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
-	old_file = fopen(this_turn.c_str(), "r");
-	if (old_file != 0)
+	test_file = fopen(current_turn.c_str(), "r");
+	if (test_file != 0)
 	{
-		fclose(old_file);
-		if (rename(this_turn.c_str(), last_turn.c_str()) != 0)
+		fclose(test_file);
+		if (rename(current_turn.c_str(), previous_turn.c_str()) != 0)
 		{
 			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
-	if (file.open(this_turn.c_str(), std::ios::out | std::ios::binary) == 0)
+	if (file.open(current_turn.c_str(), std::ios::out | std::ios::binary) == 0)
 	{
 		ok_dialog(k_text_autosave_failure);
 		return;
@@ -2532,15 +2540,14 @@ void t_adventure_frame::select_army(t_army* army)
 		t_level_map_point_2d const& army_position = m_selected_army->get_creatures().get_position();
 
 		update_active_sounds(army_position, *get_map());
-		update_buttons();
 	}
 	else
 	{
 		m_map->clear_selection();
 		if (m_army_window != 0)
 			m_army_window->set_army(0);
-		update_buttons();
 	}
+	update_buttons();
 }
 
 void t_adventure_frame::select_town(t_town* town, bool with_music)
@@ -2738,10 +2745,7 @@ void t_adventure_frame::do_save_and_quit(t_button* button)
 {
 	g_quit_dialog->close();
 	if (save_game())
-	{
-		net_drop(0);
-		t_game_application::exit(0);
-	}
+		do_quit(0);
 }
 
 void t_adventure_frame::quit()
@@ -3010,8 +3014,8 @@ static t_external_string const k_text_view_puzzle("view_puzzle");
 static t_external_string const k_text_dig_treasure("dig_treasure");
 static t_external_string const k_text_replay_turn("replay_turn");
 static t_external_string const k_text_view_caravans("view_caravans");
-static t_external_string const k_text_view_quests("view_quests.misc");
-static t_external_string const k_text_trade_resources("trade_resources.misc");
+static t_external_string const k_text_quest_log_help("view_quests.misc");
+static t_external_string const k_text_marketplace_help("trade_resources.misc");
 static t_external_string const k_text_thieves_guild_help("thieves_guild_help.misc");
 static t_external_string const k_text_trade_help("trade_help.misc");
 static t_external_string const k_text_puzzle_help("puzzle_help.misc");
@@ -3028,8 +3032,8 @@ void t_adventure_frame::game_menu(t_button* button)
 
 	menu->add_item(k_text_scenario_information, bound_handler(*this, &t_adventure_frame::scenario_info));
 	menu->add_item(k_text_kingdom_overview, bound_handler(*this, &t_adventure_frame::kingdom_overview));
-	menu->add_item(k_text_quests, bound_handler(*this, &t_adventure_frame::quest_log_window), k_text_view_quests);
-	menu->add_item(k_text_marketplace, bound_handler(*this, &t_adventure_frame::marketplace), k_text_trade_resources);
+	menu->add_item(k_text_quests, bound_handler(*this, &t_adventure_frame::quest_log_window), k_text_quest_log_help);
+	menu->add_item(k_text_marketplace, bound_handler(*this, &t_adventure_frame::marketplace), k_text_marketplace_help);
 	menu->add_item(k_text_thieves_guild, bound_handler(*this, &t_adventure_frame::thieves_guild), k_text_thieves_guild_help);
 	menu->add_item(k_text_trade, bound_handler(*this, &t_adventure_frame::kingdom_trade), k_text_trade_help);
 	menu->add_item(k_text_view_world, bound_handler(*this, &t_adventure_frame::view_world));
@@ -3617,6 +3621,9 @@ t_adventure_map_window* t_adventure_frame::get_map_window() const
 
 void t_adventure_frame::set_army_mode(bool army_mode)
 {
+	// Unused.
+	std::list<t_counted_ptr<t_army> >::iterator i;
+
 	m_army_mode = army_mode;
 	if (army_mode)
 	{
@@ -5234,15 +5241,15 @@ void t_adventure_frame::do_end_game_dialogs()
 
 			t_window*                      window = get_main_window();
 			bool                           campaign_is_won;
-			t_counted_ptr<t_adventure_map> map = read_next_scenario(window, *m_map, &campaign_is_won);
+			t_counted_ptr<t_adventure_map> new_game = read_next_scenario(window, *m_map, &campaign_is_won);
 
-			if (map.get() != 0)
+			if (new_game.get() != 0)
 			{
 				m_win_lose_window->close();
 
-				t_counted_ptr<t_adventure_frame> frame = new t_adventure_frame(map.get(), window);
+				t_counted_ptr<t_adventure_frame> frame = new t_adventure_frame(new_game.get(), window);
 
-				frame->start_new_game(map);
+				frame->start_new_game(new_game);
 				return;
 			}
 			if (campaign_is_won)

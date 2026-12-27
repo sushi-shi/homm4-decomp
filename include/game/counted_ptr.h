@@ -155,9 +155,7 @@ template <class t_type>
 class t_counted_const_ptr : public t_counted_ptr_base
 {
 public:
-	t_counted_const_ptr()
-	{
-	}
+	t_counted_const_ptr();
 	t_counted_const_ptr(t_type const* object);
 	t_counted_const_ptr(t_counted_ptr<t_type> const& other);
 	t_counted_const_ptr(t_counted_const_ptr const& other);
@@ -172,6 +170,11 @@ public:
 	t_type const* operator->() const;
 	t_type const& operator*() const;
 };
+
+template <class t_type>
+t_counted_const_ptr<t_type>::t_counted_const_ptr()
+{
+}
 
 template <class t_type>
 t_counted_const_ptr<t_type>::t_counted_const_ptr(t_type const* object)

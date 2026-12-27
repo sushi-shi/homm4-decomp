@@ -6,8 +6,8 @@
 #include <streambuf>
 #include <vector>
 
-#include "abstract_combat_object.h"
 #include "battlefield_metrics.h"
+#include "abstract_combat_object.h"
 #include "ai_combat_data_cache.h"
 #include "animation.h"
 #include "attack.h"

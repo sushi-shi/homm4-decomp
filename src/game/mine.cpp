@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "mine.h"
-
 #include "adv_object_model.h"
 #include "adv_object_type.h"
 #include "adventure_ai.h"
@@ -19,6 +17,8 @@
 #include "hero_keyword_replacer.h"
 #include "material_names.h"
 #include "material_values.h"
+// Ours, not proven: the place of this line among the others.
+#include "mine.h"
 #include "object_registration.h"
 #include "player.h"
 #include "replace_keywords.h"

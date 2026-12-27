@@ -321,7 +321,8 @@ bool t_adventure_path_finder::push(t_path_step& step)
 			step.to.adjusted_move_cost += k_enemy_penalty;
 	}
 	assert(step.to.previous == step.from);
-	assert(!(step.to.previous == step.to));
+	assert(m_path_type == k_path_search_caravan
+	       || step.to.adjusted_move_cost >= m_path_map.get(step.from, true).adjusted_move_cost);
 	data = step.to;
 	if (!step.to.is_reached)
 		return false;
@@ -518,8 +519,8 @@ bool t_adventure_path_finder::check_danger(t_path_step& step) const
 void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsigned int limit,
                                         t_handler_2<t_adventure_path_point const&, bool&> handler)
 {
-	bool is_simple = m_path_type == k_path_search_visible || m_path_type == k_path_search_enemy_attack;
-	bool is_computer_search = m_path_type == k_path_search_destinations; // Never read.
+	bool simple_search = m_path_type == k_path_search_visible || m_path_type == k_path_search_enemy_attack;
+	bool computer_search = m_path_type == k_path_search_destinations; // Never read.
 	bool at_sea = m_army->is_boat() || m_army->is_aquatic();
 #line 688
 	static t_profile_marker marker("search to", format_string("%s(%d)", __FILE__, __LINE__));
@@ -544,8 +545,8 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 	bool                       blocked[k_direction_count];
 	bool                       valid[k_direction_count];
 	t_player const*            owner = m_army->get_owner();
-	bool                       is_computer = owner != 0 ? owner->is_computer() : false; // Never read
-	std::list<t_adv_map_point> beyond_limit;
+	bool                       is_owned_by_computer = owner != 0 ? owner->is_computer() : false; // Never read
+	std::list<t_adv_map_point> too_far;
 	t_adventure_ai const&      ai = m_map->get_ai(); // Never read
 	t_path_step                step;
 	int                        terrain_costs[k_terrain_count];
@@ -566,10 +567,11 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 		// a shorter way to the cell was found since
 		if (step.from.adjusted_move_cost > data.adjusted_move_cost)
 			continue;
+		// Its tests are 3 and 9 bytes shorter than these, 12 and 8 bytes.
 		assert(data.is_reached);
 		assert(step.from.adjusted_move_cost == data.adjusted_move_cost);
 		step.from = t_adventure_path_point(step.from, data);
-		if (!is_simple && m_path_type != k_path_search_wandering && m_path_type != k_path_search_guarding)
+		if (!simple_search && m_path_type != k_path_search_wandering && m_path_type != k_path_search_guarding)
 			at_sea = step.from.state == k_army_path_at_sea;
 		if (at_sea == (step.from.on_bridge || m_map->is_land(step.from)))
 			continue;
@@ -580,7 +582,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			continue;
 		if (limit < step.from.move_cost)
 		{
-			beyond_limit.push_back(step.from);
+			too_far.push_back(step.from);
 			continue;
 		}
 
@@ -597,8 +599,8 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			if ((m_path_type == k_path_search_visible || (m_path_type == k_path_search_value && step.from.step_count > 1))
 			    && step.from.visible_enemy_can_attack && step.from.visible_enemy_direction != step.direction)
 				continue;
-			step.to = points[step.direction];
-			if (!is_simple && m_start == step.to)
+			step.to = t_adventure_path_point(points[step.direction]);
+			if (!simple_search && m_start == step.to)
 				continue;
 			step.trigger_is_known = false;
 			step.trigger = 0;
@@ -652,7 +654,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			step.to.blocked_by_enemy = step.from.blocked_by_enemy;
 			step.to.step_count = step.from.step_count + 1;
 			assert(step.to.adjusted_move_cost >= step.from.adjusted_move_cost);
-			if (is_simple)
+			if (simple_search)
 				push(step);
 			else if (validate_point(step.to) && push(step))
 			{
@@ -664,14 +666,14 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 		}
 	}
 	// The next search can go on from here.
-	while (!beyond_limit.empty())
+	while (!too_far.empty())
 	{
-		t_adv_map_point              point = beyond_limit.back();
+		t_adv_map_point              point = too_far.back();
 		t_adventure_path_data const& data = m_path_map.get(point, true);
 		t_adventure_path_point       path_point(point, data);
 
 		m_queue.push(path_point);
-		beyond_limit.pop_back();
+		too_far.pop_back();
 	}
 }
 
@@ -762,7 +764,7 @@ bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& 
 	while (data.previous.column >= 0)
 	{
 		path.push_back(t_adventure_path_point(point, data));
-		assert(!(data.previous == point));
+		assert(data.previous != point);
 		if (data.previous == point)
 			return false;
 		point = data.previous;
@@ -871,10 +873,6 @@ namespace
 	// How the oldest saved games have a path.
 	struct t_adventure_path_data_old
 	{
-		t_adventure_path_data_old()
-		{
-		}
-
 		unsigned          is_reached : 1;
 		t_direction       direction : 5;
 		unsigned          blocked_by_enemy : 1;
@@ -900,9 +898,6 @@ namespace
 
 	struct t_adventure_path_point_old : public t_adventure_path_data_old, public t_adv_map_point
 	{
-		t_adventure_path_point_old()
-		{
-		}
 	};
 } // namespace
 

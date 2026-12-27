@@ -413,6 +413,10 @@ bool t_adv_object_model_base_base::write_footprint(std::streambuf& stream) const
 		put<unsigned short>(stream, k_footprint_version);
 		put<unsigned short>(stream, m_size.row);
 		put<unsigned short>(stream, m_size.column);
+
+		// Ours, not proven.
+		int i = 0;
+
 		if (!write_bool_array(stream, m_cells_impassable))
 			return false;
 		if (!write_bool_array(stream, m_left_edge_triggers))

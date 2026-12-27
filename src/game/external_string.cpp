@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <assert.h>
+#include <fstream>
 #include <utility>
 #include <vector>
 
@@ -45,6 +46,15 @@ void t_external_string::add_table(t_string_table const& table)
 	merged.swap(strings);
 }
 
+#ifdef _DEBUG
+t_shared_ptr<t_external_string::t_list> t_external_string::get_list()
+{
+	static t_shared_ptr<t_list> s_list(new t_list);
+
+	return s_list;
+}
+#endif
+
 t_external_string::t_external_string(std::string const& name)
 	: m_text(name), m_is_loaded(false)
 {
@@ -54,35 +64,6 @@ t_external_string::t_external_string(std::string const& name)
 	m_list->push_front(this);
 #endif
 }
-
-#ifdef _DEBUG
-t_shared_ptr<t_external_string::t_list> t_external_string::get_list()
-{
-	static t_shared_ptr<t_list> s_list(new t_list);
-
-	return s_list;
-}
-
-t_external_string::~t_external_string()
-{
-	m_list->remove(this);
-}
-
-int t_external_string::load_all()
-{
-	t_shared_ptr<t_list>   list = get_list();
-	t_list::const_iterator i = list->begin();
-	int                    missing_count = 0;
-
-	while (i != list->end())
-	{
-		if (!(*i)->is_found())
-			missing_count++;
-		++i;
-	}
-	return missing_count;
-}
-#endif
 
 void t_external_string::load_string()
 {
@@ -98,3 +79,34 @@ void t_external_string::load_string()
 	}
 	m_is_loaded = true;
 }
+
+#ifdef _DEBUG
+t_external_string::~t_external_string()
+{
+	m_list->remove(this);
+}
+
+// Writes the names of the texts that no table has into a file.
+int t_external_string::load_all()
+{
+	t_shared_ptr<t_list>   list = get_list();
+	t_list::const_iterator i = list->begin();
+	t_list::const_iterator end = list->end();
+	int                    result = 0;
+	std::fstream           stream;
+	t_external_string*     string;
+
+	for (; i != end; ++i)
+	{
+		string = *i;
+		string->get();
+		if (string->m_is_found)
+			continue;
+		if (result == 0)
+			stream.open("missing_strings.txt", std::ios::out);
+		result++;
+		stream << "External string " << string->m_text << " is missing.\n";
+	}
+	return result;
+}
+#endif

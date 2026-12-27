@@ -3,6 +3,7 @@
 #ifndef UNDERLAY_ADV_OBJECT_IMAGE_H
 #define UNDERLAY_ADV_OBJECT_IMAGE_H
 
+// That it is included here is ours, not proven.
 #include "adv_object_image_visitor.h"
 #include "simple_adv_object_image.h"
 #include "uncopyable.h"

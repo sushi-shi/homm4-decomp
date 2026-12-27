@@ -1,11 +1,11 @@
 #include "precompiled.h"
 
-#include "sound_cache.h"
-
 #include "abstract_resource_cache.h"
 #include "abstract_resource_file.h"
 #include "mp3_stream.h"
 #include "shared_ptr.h"
+// Ours, not proven: the place of this line among the others.
+#include "sound_cache.h"
 #include "streambuf_operators.h"
 #include "wave_stream.h"
 
@@ -13,6 +13,20 @@ namespace
 {
 	// Larger sounds stay on the disk while they play.
 	int const k_maximum_size_in_memory = 0x19000;
+
+	// Ours, not proven: the place of this class.
+	class t_sound_cache_data : public t_abstract_resource_cache_data<t_sound>
+	{
+	public:
+		t_sound_cache_data(std::string const& name)
+			: t_abstract_resource_cache_data<t_sound>(name)
+		{
+		}
+
+	protected:
+		virtual char const* get_prefix() const;
+		virtual t_sound*    do_read(std::streambuf& stream, t_progress_handler* handler);
+	};
 
 	class t_wave_disk_stream : public t_sound_stream
 	{
@@ -157,19 +171,6 @@ namespace
 		m_compressed_size = get<unsigned long>(stream);
 		return true;
 	}
-
-	class t_sound_cache_data : public t_abstract_resource_cache_data<t_sound>
-	{
-	public:
-		t_sound_cache_data(std::string const& name)
-			: t_abstract_resource_cache_data<t_sound>(name)
-		{
-		}
-
-	protected:
-		virtual char const* get_prefix() const;
-		virtual t_sound*    do_read(std::streambuf& stream, t_progress_handler* handler);
-	};
 
 	char const* t_sound_cache_data::get_prefix() const
 	{

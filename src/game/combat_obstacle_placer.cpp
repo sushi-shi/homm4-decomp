@@ -1,4 +1,5 @@
 #include "precompiled.h"
+
 #include "combat_obstacle_placer.h"
 
 #include <assert.h>
@@ -526,6 +527,8 @@ void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_poi
 	t_obstacle_type                       type = model->get_type();
 	t_obstacle_weighting const&           weighting = get_weighting(type);
 	t_map_rect_2d                         rect;
+	t_obstacle_placer_data*               data;
+	int                                   i;
 
 	start.row -= (size.row - 1) / 2;
 	start.column -= (size.column - 1) / 2;
@@ -541,29 +544,32 @@ void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_poi
 			if (!m_map.is_valid(point))
 				continue;
 
-			t_obstacle_placer_data& data = m_map.get(point);
+			data = &m_map.get(point);
 
-			for (int i = 0; i < k_obstacle_type_count; i++)
-				data.overlap[i] += weighting.overlap[i];
+			for (i = 0; i < k_obstacle_type_count; i++)
+				data->overlap[i] += weighting.overlap[i];
 		}
 	}
-	for (offset.row = -k_obstacle_distance; offset.row < size.row + k_obstacle_distance; offset.row++)
+
+	int distance = k_obstacle_distance;
+
+	for (offset.row = -distance; offset.row < size.row + distance; offset.row++)
 	{
-		for (offset.column = -k_obstacle_distance; offset.column < size.column + k_obstacle_distance; offset.column++)
+		for (offset.column = -distance; offset.column < size.column + distance; offset.column++)
 		{
 			point = start + offset;
 			if (!m_map.is_valid(point))
 				continue;
 
-			t_obstacle_placer_data& data = m_map.get(point);
+			data = &m_map.get(point);
 
-			for (int i = 0; i < k_obstacle_type_count; i++)
-				data.adjacent[i] += weighting.adjacent[i];
+			for (i = 0; i < k_obstacle_type_count; i++)
+				data->adjacent[i] += weighting.adjacent[i];
 		}
 	}
 
 	// Obstacles come in groups, the larger ones in larger groups.
-	int distance = (size.row + size.column - 2) / 3;
+	distance = (size.row + size.column - 2) / 3;
 
 	if (distance <= 0)
 		return;
@@ -575,11 +581,11 @@ void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_poi
 			if (!m_map.is_valid(point))
 				continue;
 
-			t_obstacle_placer_data& data = m_map.get(point);
+			data = &m_map.get(point);
 
 			// Redundant: the loop sets the same number each time.
-			for (int i = 0; i < k_obstacle_type_count; i++)
-				data.chance = k_chance_beside_others;
+			for (i = 0; i < k_obstacle_type_count; i++)
+				data->chance = k_chance_beside_others;
 		}
 	}
 }
@@ -597,7 +603,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	}
 
 	std::vector<t_combat_header_obstacle_data> const& obstacles = get_obstacle_data();
-	std::list<t_obstacle_weight>                      weights;
+	std::list<t_obstacle_weight>                      choices;
 	t_obstacle_weight                                 choice;
 	int                                               counts[k_obstacle_type_count];
 	int                                               total = 0;
@@ -611,27 +617,29 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 		if (choice.weight <= 0)
 			continue;
 		counts[choice.data->model.get_type()]++;
-		weights.push_back(choice);
+		choices.push_back(choice);
 	}
 
-	std::list<t_obstacle_weight>::iterator stop = weights.end();
-	std::list<t_obstacle_weight>::iterator place = weights.begin();
-	int                                    maximum = 0;
+	std::list<t_obstacle_weight>::iterator stop = choices.end();
+	std::list<t_obstacle_weight>::iterator place = choices.begin();
+	int                                    max_count = 0;
 
 	for (i = 0; i < k_obstacle_type_count; i++)
 	{
-		if (counts[i] > maximum)
-			maximum = counts[i];
+		if (counts[i] > max_count)
+			max_count = counts[i];
 	}
+
+	t_obstacle_weight* entry;
+
 	// A kind with few obstacles comes as often as one with many.
 	for (; place != stop; ++place)
 	{
-		t_obstacle_weight& weight = *place;
-
-		weight.weight = weight.weight * maximum / counts[weight.data->model.get_type()];
-		if (weight.weight < 1)
-			weight.weight = 1;
-		total += weight.weight;
+		entry = &*place;
+		entry->weight = entry->weight * max_count / counts[entry->data->model.get_type()];
+		if (entry->weight < 1)
+			entry->weight = 1;
+		total += entry->weight;
 	}
 	if (total == 0)
 	{
@@ -643,7 +651,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	// comes one time in `total` too often and the last one too seldom.
 	int number = m_battlefield.get_random()(total, point.row, point.column, k_combat_random_obstacle);
 
-	for (place = weights.begin(); place != stop; place++)
+	for (place = choices.begin(); place != stop; place++)
 	{
 		choice = *place;
 		number -= choice.weight;
@@ -685,19 +693,19 @@ void t_combat_obstacle_placer::execute()
 		return;
 
 	t_combat_obstruction_finder finder(m_battlefield, m_is_siege);
-	// Unused: offset and last_offset.
+	// Unused: offset and old_offset.
 	t_map_point_2d              offset;
-	t_map_point_2d              last_point(-1, -1);
-	t_map_point_2d              last_offset(-1, -1);
+	t_map_point_2d              old_point(-1, -1);
+	t_map_point_2d              old_offset(-1, -1);
 
 	while (finder.find_obstruction(point))
 	{
 		t_combat_path path;
 
-		assert(!(point == last_point));
-		if (point == last_point)
+		assert(point != old_point);
+		if (point == old_point)
 			break;
-		last_point = point;
+		old_point = point;
 		finder.get_path(point, path);
 		if (path.empty())
 			return;

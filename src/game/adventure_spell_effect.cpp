@@ -7,6 +7,7 @@
 #include "adventure_map.h"
 #include "animation_cache.h"
 #include "army.h"
+#include "float_object.h"
 #include "main_window.h"
 #include "override_input_handler.h"
 #include "tile_size.h"
@@ -294,13 +295,14 @@ void t_adventure_animation_spell_effect::on_idle()
 	unsigned long time = get_time() - m_start_time;
 	int           frame = time / m_animation->get_frame_delay();
 
-	if (frame == m_frame)
-		return;
-	on_move_begin();
-	m_frame = frame;
-	if (m_frame >= m_animation->get_frame_count())
-		finish();
-	on_move_end();
+	if (frame != m_frame)
+	{
+		t_float_object float_object(this);
+
+		m_frame = frame;
+		if (m_frame >= m_animation->get_frame_count())
+			finish();
+	}
 }
 
 t_adv_magic_resistance_effect::t_adv_magic_resistance_effect(t_army const& army)

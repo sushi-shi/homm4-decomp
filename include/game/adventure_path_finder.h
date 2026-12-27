@@ -10,6 +10,7 @@
 #include "adventure_enemy_marker.h"
 #include "adventure_path.h"
 #include "counted_ptr.h"
+#include "creature_array.h"
 #include "danger_map.h"
 #include "handler.h"
 #include "path_search_type.h"
@@ -17,7 +18,6 @@
 class t_adventure_map;
 class t_adventure_object;
 class t_army;
-class t_creature_array;
 
 enum t_direction;
 

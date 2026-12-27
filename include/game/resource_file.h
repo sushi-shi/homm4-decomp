@@ -4,7 +4,8 @@
 
 #include "abstract_resource_file.h"
 #include "counted_ptr.h"
-#include "shared_file.h"
+
+class t_shared_file;
 
 class t_resource_file : public t_abstract_resource_file
 {

@@ -316,6 +316,10 @@ void handle_adventure_sound_minimization(bool minimized)
 		else if (sound->get_sound_ptr())
 			sound->get_sound_ptr()->set_volume(sound->get_former_volume(), false);
 	}
+
+	// Ours, not proven.
+	bool is_playing = false;
+	bool is_muted = false;
 }
 
 void stop_owner_sound(t_adventure_object const* object)

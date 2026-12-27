@@ -96,7 +96,7 @@ class Coff:
             for i in range(fixups):
                 offset, index, kind = struct.unpack_from("<IIH", data, relocations + 10 * i)
                 section.relocations.append(Relocation(offset, symbols[index], kind))
-            section.lines = [struct.unpack_from("<IH", data, lines + 6 * i) for i in range(numbers)]
+            section.lines = [struct.unpack_from("<IH", data, lines + 6 * i) for i in range(numbers if lines else 0)]
             sections.append(section)
         result = cls(sections, list(symbols.values()), stamp)
         result.by_index = symbols

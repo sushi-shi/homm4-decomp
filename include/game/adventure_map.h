@@ -16,7 +16,6 @@
 #include "adv_obelisk.h"
 #include "adventure_events_playback.h"
 #include "adventure_object_global_id.h"
-#include "adventure_tile.h"
 #include "artifact_ai_importance_map.h"
 #include "artifact_set.h"
 #include "bool_array.h"
@@ -45,6 +44,7 @@
 #include "string_insensitive_compare.h"
 #include "uncopyable.h"
 #include "vector_set.h"
+#include "adventure_tile.h"
 
 class t_actor;
 class t_adv_ferry;
@@ -478,6 +478,18 @@ public:
 	t_adventure_object& get_adv_object(int number)
 	{
 		return *m_objects[number].object;
+	}
+	// Never called.
+	t_adventure_object const* get_object_by_global_id(unsigned int id) const
+	{
+		if (id == 0)
+			return 0;
+
+		t_global_id_map::const_iterator result = m_global_ids.find(id);
+
+		if (result == m_global_ids.end())
+			return 0;
+		return result->second;
 	}
 	t_adventure_object* get_object_by_global_id(unsigned int id)
 	{

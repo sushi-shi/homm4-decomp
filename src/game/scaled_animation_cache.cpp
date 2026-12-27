@@ -1,10 +1,10 @@
 #include "precompiled.h"
 
-#include "scaled_animation_cache.h"
-
 #include "animation.h"
 #include "main_window.h"
 #include "scale_bitmap.h"
+// Ours, not proven: the place of this line among the others.
+#include "scaled_animation_cache.h"
 
 t_animation* t_scaled_animation_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 {

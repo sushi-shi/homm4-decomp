@@ -1,10 +1,11 @@
 #include "precompiled.h"
 
+// Ours, not proven: the place of this line, in front of the own header.
+#include "adventure_ai.h"
 #include "adv_dwelling.h"
 
 #include <vector>
 
-#include "adventure_ai.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"

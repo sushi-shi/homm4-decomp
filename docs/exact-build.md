@@ -1,11 +1,11 @@
-# Building the closest version to the original
+# Building the original, byte for byte
 
 [Source guide](README.md)
 
-You do not need this to build or play the game. It is for checking how
-complete and correct the source is. The result is not the original
-`heroes4.exe` yet. It will be, byte for byte, when the decompilation is
-finished. It works on Linux only.
+You do not need this to build or play the game. The exact build is the proof
+that the source is complete: it gives `heroes4.exe` as the original linker
+wrote it, byte for byte, and from that the file that GOG sells. It works on
+Linux only.
 
 ## With Nix
 
@@ -17,47 +17,108 @@ The path is your English GOG executable. A part of the original's code is not
 free, so the build takes it from there. The command writes to
 `build/exact/src/game`:
 
-- `heroes4.exe`, the closest version, and `heroes4.map`, which says where
-  each function and variable is. The same source gives the same file each
-  time.
+- `heroes4.exe`, the program as the linker wrote it in December 2002, and
+  `heroes4.map`, which says where each function and variable is.
 - `heroes4-gog.exe`, the same file with [the changes](#changes-after-the-link)
-  that GOG's file has. It is written only when all of them have their place,
-  so not yet.
+  that GOG's file has: your executable itself.
 
-Then it says how many bytes of each section are identical to the original.
-It compares the bytes at the same place in both files. So where the linker kept
-another function than in the original, nearly all bytes behind it count as
-different, although the code there is the same.
+The build ends with the comparison, [tools/compare.py](../tools/compare.py).
+It prints how many bytes of each section are identical to the original, and
+the build fails if a byte of one of the two files differs. The parts that were
+cut out of your executable prove nothing, so the table counts them as
+different. You can run the comparison on any `heroes4.exe` that was built from
+this source. It compares the bytes at the same place in both files, so one
+function of another length moves all that follow.
 
-## What is missing
+## The usual build and the exact build
 
-Every function compiles to the machine code of the original. What still
-differs is the finished file. The
-[state of the work](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0#match-status)
-says how much.
+Both compile the same sources with the same compiler and the same options.
+The usual build stops there: the linker gets the objects as the compiler wrote
+them and is told nothing. Its program is the same game with other bytes. The
+exact build adds what the sources do not say:
 
-- **The linker's choice among equal functions.** Of functions with equal code
-  the linker keeps only one. Which one depends on the sizes of all functions,
-  also of those that nothing calls and that it drops. These left no code in the
-  original, and we do not have the right list of them yet. So the linker often
-  keeps another copy than in the original, and what comes behind it stands at
-  another address.
+| | Usual build | Exact build |
+| --- | --- | --- |
+| Folders and clock | yours | those of the original build: `C:\Work\game`, December 2002 |
+| Lines | the files as they are | copies with empty lines, where [a table](../cmake/exact-lines.tsv) asks for them |
+| SmartHeap, one function of Miles | two small files in [src/libraries](../src/libraries) | cut out of your executable |
+| GameSpy's library | left out | a few C files with its data, and its lost functions without code |
+| Linker | the linker of Visual C++, which reads the objects of the compiler | a copy of it, which reads copies of some objects: [four tables](#what-the-linker-is-told) are written into them |
+| Result | a game that runs | the original file |
+
+## What the linker is told
+
+Two things decided bytes of the original that no source says:
+
+- **Which of several equal functions stays.** Of functions with the same code
+  the linker keeps one. It takes the first one of a list that it sorts, and
+  that sort does not keep the order of equal entries. So one function more or
+  fewer anywhere in the program changes the choice everywhere. The original's
+  list also held functions that nothing calls and that left no code, among
+  them those of GameSpy's library, which we do not have.
+- **Where the memory of the compiler lay.** The order of some functions and
+  tables inside an object, and one mark in the type information, follow from
+  the addresses at which the compiler happened to keep its notes about the
+  classes.
+
+The tables in [cmake/exact-link](../cmake/exact-link) list these decisions.
+They hold names and numbers, and no byte of the original. The exact build
+writes them into copies, in the folder `exact-link` beside the program. The
+objects of the build and the files of the compiler stay as they are.
+
+| Table | What it says | How the copy says it |
+| --- | --- | --- |
+| [fold.tsv](../cmake/exact-link/fold.tsv) | which copy of an equal function the original kept, where the linker by itself keeps another one | the section of that function gets 65,535 as its number of source lines, where the compiler wrote 0 |
+| [checksum.tsv](../cmake/exact-link/checksum.tsv) | which of the small functions that correct `this` become one | those get the same number as their checksum: the linker merges only what has the same checksum |
+| [order.tsv](../cmake/exact-link/order.tsv) | where a block of functions, strings, tables or type information stands inside its object | the copy of the object has its sections in that order |
+| [mark.tsv](../cmake/exact-link/mark.tsv) | which class of an object is called ambiguous in its type information | **one number in the data of the object** is 1 or 5 in the copy |
+
+The first three change numbers and the order in the tables of an object, and
+none of its code or data. `mark.tsv` is the one table that changes something
+the compiler wrote: one number of four bytes in the type information of a
+class. No code and no string changes with it.
+
+The linker is a copy of your `LINK.EXE`, version 6.00.8447, with one change.
+Where it sorts its list of functions, the copy calls 126 bytes of ours, which
+stand in a new section behind the linker's own three. They sort as the linker
+does, with its own comparison, and then move each function of `fold.tsv` in
+front of the others of its length. Everything else is the linker's work: it
+merges, lays out, pads and fills in the addresses. With empty tables the copy
+writes the same file as the linker itself.
+
+A row says what the original has, not why. Each one is an open question to
+the source, and a row goes away when the order of a source or of a header is
+found. The
+[branch of the decompilation](https://github.com/sushi-shi/homm4-decomp/blob/decomp-complete-3.0/docs/reference/exact-link.md)
+says how the tables are made and what would shorten each.
+
+## What else is ours
+
+Every function compiles to the machine code of the original. A few things in
+the source are known to be ours, in both builds:
+
 - **Two blocks of ours** stand under `if (false)` in `t_adventure_ai::do_turn`.
   They make no code, but without them the compiler writes other code for the
   function. What the original had there is not known.
+- **A few includes of ours.** Some files in [src/game](../src/game) read a
+  header that they do not need. Its names move what the compiler keeps in
+  memory, and the code of one function depends on that. Which names the
+  original had in front is not known.
+
+And two things are missing, which only the exact build replaces:
+
 - **SmartHeap 6.01**, the original's memory manager, and one function of the
   Miles Sound System. Neither is free. The exact build cuts them out of your
   executable, and [cmake/stand-ins](../cmake/stand-ins) says where they are.
-  These bytes prove nothing, so they count as different. The linker dropped
-  those functions of SmartHeap that nothing calls. They stand in the objects
-  without code, because their sizes have a part in which functions the linker
-  merges.
-  The usual build has two small files in [src/libraries](../src/libraries).
+  The linker dropped those functions of SmartHeap that nothing calls. They
+  stand in the objects without code, because their sizes have a part in which
+  functions the linker merges. The usual build has two small files in
+  [src/libraries](../src/libraries).
 - **A few C files.** The original was linked with the network library of
   GameSpy, but never calls it, so only some data of it is left. The files
   `gamespy_*.c` in [src/game](../src/game) have that data. The lost functions
-  still count while the linker works: it loads what they name, and it chooses
-  among equal functions from a list in which they stand. So the exact build
+  still count while the linker works: it loads what they name, and they stand
+  in the list from which it chooses among equal functions. So the exact build
   puts them into three of these files without code, by
   [a table](../cmake/stand-ins/gamespy.tsv) of names and lengths. Which other
   files of the library there were is not known. `gamespy_rest_1.c` stands for
@@ -67,7 +128,8 @@ says how much.
 
 The file that GOG sells is not what the linker wrote. The copy protection of
 the discs changed it first and then GOG did. The comparison undoes this, with
-[a list of all changes](../cmake/post-link-edits.tsv):
+[a list of all changes](../cmake/post-link-edits.tsv), and makes the same
+changes to the built program for `heroes4-gog.exe`:
 
 | Kind | What was changed |
 | --- | --- |
@@ -85,11 +147,11 @@ build used two versions of the compiler. These options repeat that:
 
 | Option | What it is for |
 | --- | --- |
-| `HOMM4_EXACT=ON` | Uses the original folder names, line numbers and build times, and the parts out of your executable. |
+| `HOMM4_EXACT=ON` | Uses the original folder names, line numbers and build times, the parts out of your executable and the tables of the link, and compares at the end. |
 | `HOMM4_GAME_EXE` | Your executable. |
 | `HOMM4_FAKETIME_LIB` | [libfaketime](https://github.com/wolfcw/libfaketime), which shows the compiler and the linker the original date and time. The compiler makes up some names from the current time, and they decide where data ends up in the file. Most distributions have a package for it. |
 | `HOMM4_MSVC_SP3_DIR` | Visual C++ 6.0 SP3, which compiled zlib: [`homm3-toolchain-vc6-sp3.tar.xz`](https://github.com/sushi-shi/homm3-decomp/releases/tag/toolchain-vc6-sp3). |
-| `HOMM4_MSVCRT` | `MSVCRT-6.00.8797.DLL` from the [toolchain](https://github.com/sushi-shi/homm4-decomp/releases/tag/toolchain-vc6-sp5). The linker runs on it, and it decides the order of the imports. |
+| `HOMM4_MSVCRT` | `MSVCRT-6.00.8797.DLL` from the [toolchain](https://github.com/sushi-shi/homm4-decomp/releases/tag/toolchain-vc6-sp5). The linker runs on it, and it decides the order of the imports and of the linker's list of functions. |
 
 ```sh
 cmake -S . -B build/exact -G Ninja -DHOMM4_EXACT=ON \
@@ -100,5 +162,10 @@ cmake -S . -B build/exact -G Ninja -DHOMM4_EXACT=ON \
   -DHOMM4_FAKETIME_LIB=/path/to/libfaketime.so.1 \
   -DHOMM4_GAME_EXE=/path/to/heroes4.exe
 cmake --build build/exact
-python3 tools/compare.py build/exact/src/game/heroes4.exe /path/to/heroes4.exe
+```
+
+To compare another file with the original:
+
+```sh
+python3 tools/compare.py build/src/game/heroes4.exe /path/to/heroes4.exe
 ```

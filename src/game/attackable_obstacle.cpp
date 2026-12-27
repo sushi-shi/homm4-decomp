@@ -1,6 +1,6 @@
 #include "precompiled.h"
-#include "attackable_obstacle.h"
 
+#include "attackable_obstacle.h"
 #include "battlefield.h"
 #include "battlefield_size.h"
 #include "combat_reader.h"
@@ -92,11 +92,20 @@ void t_attackable_obstacle::place(t_battlefield& battlefield, t_map_point_2d con
 
 	t_compound_object::place(battlefield, position);
 	size = m_model->get_footprint_size();
-	segment_size = m_segments[0]->get_footprint_size();
-	if (size.column / segment_size & 1)
+	// Ours, not proven.
+	int length = m_segments[0]->get_footprint_size();
+
+	segment_size = length;
+
+	int columns = size.column / segment_size;
+
+	if (columns & 1)
 		size.column -= segment_size;
 	center.column = cell.column + (size.column >> 1);
-	if (size.row / segment_size & 1)
+
+	int rows = size.row / segment_size;
+
+	if (rows & 1)
 		size.row -= segment_size;
 	center.row = cell.row + (size.row >> 1);
 	for (i = 0; i < m_segments.size(); i++)

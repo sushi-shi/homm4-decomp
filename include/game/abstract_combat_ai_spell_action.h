@@ -4,7 +4,6 @@
 #define ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 
 #include "abstract_combat_ai_action.h"
-#include "battlefield.h"
 #include "counted_ptr.h"
 
 class t_combat_spell;
@@ -15,6 +14,11 @@ public:
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight);
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight,
 	                                  double unknown);
+	// Ours, not proven: a constructor without a weight.
+	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell)
+		: t_abstract_combat_ai_action(battlefield), m_spell(spell), m_unknown_28(std::numeric_limits<double>::quiet_NaN())
+	{
+	}
 
 protected:
 	t_counted_ptr<t_combat_spell> m_spell;
@@ -33,6 +37,8 @@ public:
 	virtual void perform_action();
 	virtual void weigh_action(t_combat_ai const& ai);
 };
+
+#include "battlefield.h"
 
 // What the end of all these spells is worth to the caster.
 double get_cancel_value(t_battlefield& battlefield, t_combat_creature const& creature, t_spell_list const& spells);

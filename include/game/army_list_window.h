@@ -10,7 +10,6 @@
 #include "counted_ptr.h"
 #include "handler.h"
 #include "list_viewer.h"
-#include "scrollbar.h"
 #include "window.h"
 
 #include <vector>
@@ -19,6 +18,7 @@ class t_army;
 class t_bitmap_group;
 class t_bitmap_group_cache;
 class t_bitmap_layer;
+class t_scrollbar;
 
 class t_army_list_window : public t_window, public t_list_viewer
 {
@@ -38,9 +38,9 @@ public:
 	virtual void removed(int index);
 	void         select_army(t_army* army);
 	void         set_army_array(t_army_array* armies);
+	void         set_double_click_handler(t_handler_1<t_army*> handler);
 	void         set_limit_handler(t_handler_1<int> handler);
 	void         set_select_handler(t_handler_1<t_army*> handler);
-	void         set_double_click_handler(t_handler_1<t_army*> handler);
 	void         update();
 
 protected:

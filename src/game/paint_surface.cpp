@@ -1,11 +1,11 @@
 #include "precompiled.h"
 
-#include "paint_surface.h"
-
 #include "abstract_bitmap.h"
 #include "device_context.h"
 #include "dib_section.h"
 #include "direct_device_context.h"
+// Ours, not proven: the place of this line among the others.
+#include "paint_surface.h"
 #include "shared_ptr.h"
 
 t_paint_surface::t_paint_surface(t_screen_point surface_origin, IDirectDrawSurface7* surface, t_screen_point window_origin,

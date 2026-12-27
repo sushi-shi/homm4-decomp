@@ -7,7 +7,6 @@
 #include "button.h"
 #include "button_cache.h"
 #include "campaign_file_header.h"
-#include "dialog_campaign.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "handler.h"
@@ -29,6 +28,8 @@
 #include "text_window.h"
 #include "tile_size.h"
 #include "toggle_button.h"
+// Ours, not proven: the place of the own header.
+#include "dialog_campaign.h"
 
 namespace
 {

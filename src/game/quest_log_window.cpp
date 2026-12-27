@@ -37,6 +37,8 @@ t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* fram
 	t_window*             window; // the parent keeps each of them
 	t_button*             button;
 	t_text_window*        text_window;
+	// Ours, not proven.
+	int                   i;
 
 	m_map = frame->get_map();
 	m_bitmaps = k_quest_log_bitmaps.get();

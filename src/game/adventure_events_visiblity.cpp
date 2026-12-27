@@ -7,7 +7,6 @@
 #include "army.h"
 #include "game_time.h"
 #include "shroud_removers.h"
-#include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
 

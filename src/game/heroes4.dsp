@@ -2780,6 +2780,10 @@ SOURCE=..\..\include\game\abstract_script_expression.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\abstract_sound.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\abstract_stationary_adv_object.h
 # End Source File
 # Begin Source File
@@ -3157,10 +3161,6 @@ SOURCE=..\..\include\game\adventure_frame_listener.h
 # Begin Source File
 
 SOURCE=..\..\include\game\adventure_map.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\..\include\game\adventure_map_view_cell.h
 # End Source File
 # Begin Source File
 

@@ -11,13 +11,13 @@
 #include "adv_object_map_info.h"
 #include "adventure_object_memory_cache.h"
 #include "counted_object.h"
-#include "creature_array.h"
 #include "handler.h"
 
 class t_adventure_path_finder;
 struct t_adventure_path_point;
 class t_adventure_map_window;
 struct t_bitmap_cursor;
+class t_creature_array;
 struct t_mouse_event;
 class t_progress_handler;
 class t_tile_visibility_data;
@@ -111,10 +111,7 @@ public:
 	{
 		return m_is_floating;
 	}
-	bool is_on_map() const
-	{
-		return m_map_id >= 0;
-	}
+	bool is_on_map() const;
 	t_adventure_map_window* get_map_window() const; // 0 if the object is not on a map or nobody sees it
 	// Whether the team does not see the object now, or never saw it.
 	bool hidden_by_fog_of_war(int team) const;
@@ -156,6 +153,11 @@ protected:
 	t_adv_map_point  m_position;
 	int              m_move_count;
 };
+
+inline bool t_adventure_object::is_on_map() const
+{
+	return m_map_id >= 0;
+}
 
 // Retail bug, or never finished: a computer player goes only where this is more than 0, and many
 // kinds of objects have no function of their own: temples, the Tree of Knowledge, magic wells,

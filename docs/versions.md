@@ -88,6 +88,9 @@ Nearly all of it is later than version 1.1 of July 2002.
   whether a hero in the town or next to it has it. Before, it paid in full. `reinforce_threatened_town` (2.0)
 - **What a fight will cost** it reckons with the numbers of quick combat above. In the first release it took 0.85 of its
   own damage and 1.15 of the other's for every fight. `set_combat_effectiveness` (2.2)
+- **A shot that hits an area**, such as that of the gargantuan. The computer now counts the harm to its own creatures twice, so it
+  shoots into a melee when the enemy loses more than that. In the first release that harm was multiplied by itself: one friend in
+  the area, and the shot was as good as ruled out. `t_combat_ai_ranged_area_action::weigh_action` (2.2)
 - **A grave on the way.** It takes the creatures out of it. Before, the two were mixed as two armies are, so that some of
   its own could stay in the grave. `t_army::touch_armies` (Winds of War)
 - **Its income** still has the error of the first release: the difficulty counts only if all humans are in the first team.
@@ -121,6 +124,8 @@ Nearly all of it is later than version 1.1 of July 2002.
   since Winds of War its own opening film to see again. `t_campaign_file_ref::read`
 - **Heroes go on into another campaign.** What they carry is kept in a file of its own, and there are messages if it is
   missing or cannot be written (`campaign.carryin_data_not_available`, `campaign.carryout_data_save_failed`). (2.2)
+- **"Change owner" in a script of an army** takes the army from whoever has it. In the first release and in 1.1 it did
+  nothing to an army that had an owner. `t_script_change_owner::execute` (2.2)
 - **A choice of the color** in front of a scenario, for campaigns that offer it. (Winds of War)
 - **Whether guards may move** is chosen in front of the first scenario of a campaign, and no longer in front of the
   others. (1.3)
@@ -175,6 +180,7 @@ and nearly all of the errors are there, too: no patch found them. This section h
 | the spells of the guild do not come when one learns the skill at the University | 2.0 |
 | a summoned creature that finds no room fails without a word | 2.2 |
 | the treasure of the Oracles can lie where nobody can dig | 2.2 |
+| once Enter has moved an army, each later release of the key on the map moves the army again, also when Enter only closed a window. | 2.2 |
 | a double shot with one shot left | Winds of War |
 | the illusion of a Phoenix rises | Winds of War |
 | a Guardian Angel brings back those whom Disintegrate has destroyed | Winds of War |
@@ -251,6 +257,9 @@ The column for spells that only an enemy resists is new. Displacement and Telepo
 Mail always promised 8 points of attack or defense. The program gave 7.5, still so in 2.2 (October 2002), and gives 8 since
 Complete. These numbers stand in the code, where no other number has changed since the first release. The tables
 of numbers inside the program are the same in 2.2 and Complete.
+
+**The Brimstone Breastplate** gave the spell Fire Shield in 1.0 and 1.1, as the armors against the four kinds of magic give their
+wards. Since The Gathering Storm its wearer has the ability of that name instead. The armor of 200 points stayed. (2.2)
 
 **What came.** Nothing that a player sees went away.
 

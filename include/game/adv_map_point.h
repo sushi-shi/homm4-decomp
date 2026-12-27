@@ -5,6 +5,7 @@
 #include <functional>
 #include "map_point_2d.h"
 #include "map_point_3d.h"
+#include "streambuf_operators.h"
 
 struct t_level_map_point_2d : public t_map_point_2d
 {
@@ -41,7 +42,6 @@ inline bool operator==(t_level_map_point_2d const& left, t_level_map_point_2d co
 	return static_cast<t_map_point_2d const&>(left) == right && left.level == right.level;
 }
 
-// Unused.
 inline bool operator!=(t_level_map_point_2d const& left, t_level_map_point_2d const& right)
 {
 	return !(left == right);
@@ -152,6 +152,26 @@ inline t_adv_map_point operator-(t_adv_map_point const& left, t_level_map_point_
 
 	result -= right;
 	return result;
+}
+
+// Binary reading and writing: row, column and level as integers of 32 bits, and
+// if it is on a bridge.
+inline std::streambuf& operator<<(std::streambuf& stream, t_adv_map_point const& point)
+{
+	put<long>(stream, point.row);
+	put<long>(stream, point.column);
+	put<long>(stream, point.level);
+	put(stream, point.on_bridge);
+	return stream;
+}
+
+inline std::streambuf& operator>>(std::streambuf& stream, t_adv_map_point& point)
+{
+	point.row = get<long>(stream);
+	point.column = get<long>(stream);
+	point.level = get<long>(stream);
+	point.on_bridge = get<bool>(stream);
+	return stream;
 }
 
 #endif

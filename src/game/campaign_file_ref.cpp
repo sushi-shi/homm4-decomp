@@ -1,7 +1,6 @@
 #include "precompiled.h"
 
 #include "campaign_file_ref.h"
-
 #include "streambuf_operators.h"
 
 namespace

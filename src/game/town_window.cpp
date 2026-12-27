@@ -546,6 +546,8 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	t_bitmap_group_cache const* interface_cache;
 	t_bitmap_layer const*       layer;
 	t_bitmap_layer_window*      border;
+	// Ours, not proven.
+	int                         i;
 
 	close_active_sounds();
 	m_temporary_army = new t_army;
@@ -2065,6 +2067,8 @@ static t_external_string const k_text_buy_boat("town_buy_boat.misc");
 static t_external_string const k_text_ship_built("town_ship_built.misc");
 static t_external_string const k_cannot_build_boat_in_enemy("town_cannot_build_boat_in_enemy.misc");
 
+// Retail bug: the player whose turn it is pays and gets the ship, which can be an ally of the
+// owner.
 void t_town_window::build_ship(t_button* button)
 {
 	t_material_array              cost;

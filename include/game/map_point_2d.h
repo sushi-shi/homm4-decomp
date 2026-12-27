@@ -109,7 +109,8 @@ inline t_map_point_2d operator|(t_map_point_2d const& left, t_map_point_2d const
 	return result;
 }
 
-inline t_map_point_2d operator&(t_map_point_2d const& point, int const& mask)
+template <class t_type>
+inline t_map_point_2d operator&(t_map_point_2d const& point, t_type const& mask)
 {
 	t_map_point_2d result(point);
 

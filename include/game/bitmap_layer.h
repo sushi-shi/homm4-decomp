@@ -49,36 +49,13 @@ public:
 	bool                    contains(t_screen_point point) const;
 	// A layer of its own from what lies on the lines, the first of which is at the origin.
 	virtual t_bitmap_layer* copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const = 0;
-	void                    draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
-	{
-		draw(rect, bitmap, point);
-	}
-	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap) const
-	{
-		draw(rect, bitmap, t_screen_point(0, 0));
-	}
-	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
-	{
-		if (opacity == 0)
-			return;
-		if (opacity == k_opaque_alpha)
-			draw(rect, bitmap, point);
-		else
-			draw(rect, bitmap, point, opacity);
-	}
+	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const;
+	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap) const;
+	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
 	// All of it, from its own place.
-	void draw_to(t_abstract_bitmap<unsigned short>& bitmap) const
-	{
-		draw(m_rect, bitmap, m_rect.top_left());
-	}
-	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
-	{
-		draw(m_rect, bitmap, point + m_rect.top_left());
-	}
-	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
-	{
-		draw_to(m_rect, bitmap, point + m_rect.top_left(), opacity);
-	}
+	void draw_to(t_abstract_bitmap<unsigned short>& bitmap) const;
+	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const;
+	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
 	int get_alpha_depth() const
 	{
 		return m_alpha_depth;
@@ -130,6 +107,41 @@ protected:
 	t_shared_array<unsigned char> m_alpha_mask;  // 4 bits for a pixel, the first one in the lower half of a byte
 	t_shared_array<unsigned char> m_block_alpha; // 2 bits for 32 pixels: what set_block_alpha found
 };
+
+inline void t_bitmap_layer::draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
+{
+	draw(rect, bitmap, point);
+}
+
+inline void t_bitmap_layer::draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap) const
+{
+	draw(rect, bitmap, t_screen_point(0, 0));
+}
+
+inline void t_bitmap_layer::draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
+{
+	if (opacity == 0)
+		return;
+	if (opacity == k_opaque_alpha)
+		draw(rect, bitmap, point);
+	else
+		draw(rect, bitmap, point, opacity);
+}
+
+inline void t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short>& bitmap) const
+{
+	draw(m_rect, bitmap, m_rect.top_left());
+}
+
+inline void t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
+{
+	draw(m_rect, bitmap, point + m_rect.top_left());
+}
+
+inline void t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
+{
+	draw_to(m_rect, bitmap, point + m_rect.top_left(), opacity);
+}
 
 // In the colors of the screen. Its transparency has 0 or 4 bits: no color stands for "transparent".
 class t_bitmap_layer_16 : public t_bitmap_layer

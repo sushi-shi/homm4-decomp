@@ -502,6 +502,9 @@ void t_player::get_income_text(int day, int material, std::string& text)
 	t_material_array creature_income;
 	t_material_array garrison_income;
 	int              i;
+	// Ours, not proven.
+	int              count;
+	int              total;
 
 	for (i = 0; i < k_material_count; i++)
 	{
@@ -996,6 +999,8 @@ void t_player::ai_calculate_resource_demand(int day)
 	t_town_list::iterator                      end = m_towns->end();
 	t_town_building                            building;
 	int                                        material;
+	// Ours, not proven.
+	int                                        count;
 
 	while (i != end)
 	{

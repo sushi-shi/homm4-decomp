@@ -1,12 +1,12 @@
 #include "precompiled.h"
 
-#include "new_game_details.h"
-
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "button_cache.h"
 #include "external_string.h"
 #include "interface_help.h"
+// Ours, not proven: the place of this line among the others.
+#include "new_game_details.h"
 #include "new_map_dialog.h"
 #include "options_dialog.h"
 #include "standard_fonts.h"

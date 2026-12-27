@@ -4,12 +4,12 @@
 
 #include "cached_ptr.h"
 #include "counted_ptr.h"
-#include "mouse_window.h"
 
 #include <string>
 
 class t_bitmap_group;
 class t_bitmap_group_window;
+class t_mouse_window;
 
 struct t_bitmap_cursor
 {

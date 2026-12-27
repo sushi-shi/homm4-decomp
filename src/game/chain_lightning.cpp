@@ -117,20 +117,21 @@ void t_chain_bolt::get_next_target()
 
 	get_next_target_list(m_battlefield, m_caster, target, m_targets, targets);
 
-	unsigned int count = targets.size();
-
-	if (count == 0)
+	if (targets.empty())
 	{
 		m_battlefield.update_state();
 		return;
 	}
 
-	int index = m_battlefield.get_random()(count, target->get_creature_id(), m_caster->get_creature_id(),
+	int index = m_battlefield.get_random()(targets.size(), target->get_battlefield_id(), m_caster->get_battlefield_id(),
 	                                         k_combat_random_chain_lightning);
-	t_combat_creature_list::iterator iterator = targets.begin();
+	t_combat_creature_list::iterator iterator;
 
-	while (iterator != targets.end() && index-- > 0)
-		iterator++;
+	for (iterator = targets.begin(); iterator != targets.end(); iterator++)
+	{
+		if (index-- <= 0)
+			break;
+	}
 
 	t_combat_creature*                                            next_target = *iterator;
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
@@ -213,9 +214,12 @@ bool t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature> caster, t_count
 	target->add_damage(damage, caster, false, false, message);
 	m_battlefield.start_animation(*target, k_spell_lightning, handler, message);
 
-	t_combat_actor_action_id action
-	    = damage >= target->get_total_hits() ? k_combat_actor_action_die : k_combat_actor_action_flinch;
+	t_combat_actor_action_id action;
 
+	if (damage >= target->get_total_hits())
+		action = k_combat_actor_action_die;
+	else
+		action = k_combat_actor_action_flinch;
 	target->set_animation(action, message);
 	return true;
 }

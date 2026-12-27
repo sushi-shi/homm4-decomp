@@ -1,4 +1,5 @@
 #include "precompiled.h"
+
 #include "dialog_caravan_initial.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"

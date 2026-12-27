@@ -1,7 +1,6 @@
 #include "precompiled.h"
 #include "dialog_booty.h"
 
-#include <assert.h>
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "artifact.h"

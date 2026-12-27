@@ -15,6 +15,7 @@
 #include "combat_target.h"
 #include "direction.h"
 #include "handler.h"
+#include "mouse_window.h"
 #include "spell_actor_animation.h"
 #include "translation_animation.h"
 

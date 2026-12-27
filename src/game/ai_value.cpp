@@ -298,7 +298,8 @@ float ai_value_of_additional_spell_points(t_hero const* hero, int spell_points)
 	return (float(maximum + spell_points) / maximum - 1.0f) * value;
 }
 
-// Never called: what the function below computes, with the numbers of any creature.
+// Never read: what the function below computes, with the numbers of any creature.
+// ai_value_of_magic_skill_increase calls it and does not read the answer.
 float ai_value_of_additional_hit_points(float additional_defense, float defense, float value)
 {
 	return sqrt(additional_defense / defense) * value;
@@ -601,6 +602,11 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 
 	if (is_primary_skill(skill.type))
 	{
+		// Never read: what a level more is worth by its hit points.
+		//
+		// By the length the other two arguments are a constant kept in memory and an integer; these
+		// two are ours, not proven.
+		float value_of_hit_points = ai_value_of_additional_hit_points(k_ai_creature_value_modifier, defense, mastery);
 		float additional_bonus = ai_get_value_of_additional_level(skill.type) + bonus;
 		float additional_power = hero->get_level() + 10 + power;
 		float value = ai_value_of_generic_damage_spell_amount(hero, additional_power * additional_bonus);

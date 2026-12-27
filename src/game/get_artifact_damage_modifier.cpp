@@ -402,6 +402,8 @@ bool t_magic_weapon_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base& 
 int get_artifact_damage(t_hero const& hero, bool ranged, std::vector<int>& damage)
 {
 	t_magic_weapon_visitor visitor(hero.get_level(), ranged);
+	// Ours, not proven.
+	int                    total = 0;
 
 	hero.accept(visitor);
 	return visitor.get_damage(damage);

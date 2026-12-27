@@ -5,9 +5,9 @@
 
 #include <set>
 
-#include "caravan.h"
 #include "counted_ptr.h"
 
+class t_caravan;
 class t_town;
 
 class t_caravan_sorting_predicate
@@ -22,6 +22,11 @@ public:
 	t_caravan_set(t_caravan_sorting_predicate const& predicate = t_caravan_sorting_predicate(),
 	              std::allocator<t_counted_ptr<t_caravan> > const& allocator = std::allocator<t_counted_ptr<t_caravan> >())
 		: std::multiset<t_counted_ptr<t_caravan>, t_caravan_sorting_predicate>(predicate, allocator)
+	{
+	}
+	// Ours, not proven: this constructor.
+	t_caravan_set(std::multiset<t_counted_ptr<t_caravan>, t_caravan_sorting_predicate> const& right)
+		: std::multiset<t_counted_ptr<t_caravan>, t_caravan_sorting_predicate>(right)
 	{
 	}
 	iterator       get_lower_bound_of_destination(t_town* town);

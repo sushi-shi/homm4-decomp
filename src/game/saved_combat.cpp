@@ -66,8 +66,9 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 		return false;
 
 	t_counted_ptr<t_combat_context> context;
+	int                             type = get<signed char>(stream);
 
-	switch (get<signed char>(stream))
+	switch (type)
 	{
 	case k_combat_context_adv_object:
 		context = new t_combat_context_adv_object;
@@ -411,6 +412,7 @@ bool t_combat_context_adv_object::write(std::streambuf& stream) const
 	unsigned int id = m_army->get_adventure_object()->get_global_id();
 
 	write_adventure_global_id(stream, id);
+	assert(m_army == m_attacker);
 	id = m_defender->get_adventure_object()->get_global_id();
 	write_adventure_global_id(stream, id);
 	return true;

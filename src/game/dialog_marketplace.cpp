@@ -214,6 +214,8 @@ void t_dialog_marketplace::player_material_clicked(t_button* button, int materia
 
 void t_dialog_marketplace::market_material_clicked(t_button* button, int material)
 {
+	if (m_market_selected)
+		can_buy();
 	if (m_market_material == material)
 		return;
 	m_market_selected = true;

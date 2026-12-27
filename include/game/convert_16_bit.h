@@ -74,10 +74,44 @@ inline t_pixel_24 convert_to_24_bit(unsigned short color)
 	return t_pixel_24(red_channel(color), green_channel(color), blue_channel(color));
 }
 
+// Mixes a color into another one, each of the three parts by itself.
+//
+// Never called.
+inline int alpha_blend16_by_channel(int background, int color, int opacity)
+{
+	int blue = background & g_blue_16_bit_mask;
+	int green = background & g_green_16_bit_mask;
+	int red = background & g_red_16_bit_mask;
+	int blue_difference = (color & g_blue_16_bit_mask) - blue;
+	int green_difference = (color & g_green_16_bit_mask) - green;
+	int red_difference = (color & g_red_16_bit_mask) - red;
+
+	blue = (blue_difference * opacity + (blue << 4)) & g_blue_16_bit_mask_shifted;
+	green = (green_difference * opacity + (green << 4)) & g_green_16_bit_mask_shifted;
+	red = (red_difference * opacity + (red << 4)) & g_red_16_bit_mask_shifted;
+	return (blue | green | red) >> 4;
+}
+
 // What is left of an opacity when another one, or the one of the whole, comes on top.
 inline int multiply_alpha16(int left, int right)
 {
 	return left * right / 15;
+}
+
+// A color with a sixteenth of its brightness.
+//
+// Never called.
+inline int alpha_1(int color)
+{
+	return (color & g_alpha_16th_mask) >> 4;
+}
+
+// A color with an eighth of its brightness, 2 of 16 parts.
+//
+// Never called.
+inline int alpha_2(int color)
+{
+	return (color & g_alpha_8th_mask) >> 3;
 }
 
 // A color with a quarter of its brightness, 4 of 16 parts.

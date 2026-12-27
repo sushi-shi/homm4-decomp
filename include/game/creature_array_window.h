@@ -98,6 +98,8 @@ public:
 	void set_double_click_handler(t_handler_2<t_creature_array_window*, int> handler);
 	void set_drag_validate_handler(t_handler_2<t_drag_drop_validate_data const&, bool&> handler);
 	bool is_slot_highlighted(int slot);
+	// Never called, so its body is not known. Only this can have shown m_disabled.
+	void set_disabled(int slot, bool disabled);
 	void set_highlight(int slot, bool highlighted);
 	void set_select_handler(t_handler_2<t_creature_array_window*, int> handler);
 	void set_split_min_max_handler(t_handler_1<t_split_min_max_data&> handler);

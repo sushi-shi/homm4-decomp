@@ -13,6 +13,7 @@ t_sound_cache                  get_music_playing();
 t_counted_ptr<t_playing_sound> get_music_playing_pointer();
 int                            get_music_volume();
 void                           set_music_volume(int volume);
+void                           play_sound(t_sound& sound);
 void                           clear_music_cache();
 void                           play_music(t_sound_cache const& music);
 void                           stop_music();

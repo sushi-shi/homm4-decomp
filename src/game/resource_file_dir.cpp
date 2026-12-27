@@ -16,11 +16,6 @@ static int const k_signature_size = 3;
 static int const k_header_size = 8;                  // the signature, the version and the offset of the directory
 static int const k_unlimited = 1000000000;
 
-inline int tell(std::streambuf& stream)
-{
-	return stream.pubseekoff(0, std::ios_base::cur);
-}
-
 t_resource_file_dir::t_resource_file_dir()
 {
 	clear();

@@ -1,9 +1,9 @@
 #include "precompiled.h"
-#include "compound_object.h"
-
 #include "battlefield.h"
 #include "battlefield_size.h"
 #include "combat_reader.h"
+// Ours, not proven: the place of this line among the others.
+#include "compound_object.h"
 #include "compound_object_model.h"
 #include "stationary_combat_object.h"
 #include "streambuf_operators.h"

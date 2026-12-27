@@ -507,6 +507,10 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 {
 	t_cached_ptr<t_battlefield_preset_map_in_game> attacker_map;
 	t_cached_ptr<t_battlefield_preset_map_in_game> defender_map;
+	// Ours, not proven.
+	int                                            i = 0;
+	int                                            count = 0;
+	bool                                           is_found = false;
 
 	if (attacker_boat_type != k_town_none && defender_boat_type != k_town_none)
 	{
@@ -703,6 +707,8 @@ void t_combat_window::start()
 
 void t_combat_window::quit()
 {
+	assert(m_context);
+	assert(m_context->get_adventure_frame());
 	if (yes_no_dialog(k_text_do_you_want_to_quit))
 		m_context->get_adventure_frame()->do_quit(0);
 }
@@ -763,22 +769,30 @@ static int get_alternate_texture(t_terrain_type terrain)
 {
 	int          textures[k_basic_terrain_count];
 	unsigned int i;
+	// Ours, not proven.
+	int const    size = sizeof(textures);
+	int const    count = k_terrain_texture_count;
+	int          index = terrain;
 
-	memset(textures, 0, sizeof(textures));
-	for (i = 0; i < k_terrain_texture_count; i++)
+	memset(textures, 0, size);
+	for (i = 0; i < count; i++)
 		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].alternate;
-	return textures[terrain];
+	return textures[index];
 }
 
 static int get_preferred_texture(t_terrain_type terrain)
 {
 	int          textures[k_basic_terrain_count];
 	unsigned int i;
+	// Ours, not proven.
+	int const    size = sizeof(textures);
+	int const    count = k_terrain_texture_count;
+	int          index = terrain;
 
-	memset(textures, 0, sizeof(textures));
-	for (i = 0; i < k_terrain_texture_count; i++)
+	memset(textures, 0, size);
+	for (i = 0; i < count; i++)
 		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].preferred;
-	return textures[terrain];
+	return textures[index];
 }
 
 static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& point, t_map_point_2d const& size,
@@ -869,6 +883,8 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 // of the nearest land has.
 static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_2d const& location)
 {
+	int const terrain_count = k_basic_terrain_count;
+
 	if (map.is_valid(location))
 	{
 		t_terrain_type terrain = map.get_tile(location).get_terrain();
@@ -881,7 +897,7 @@ static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_
 	t_map_point_2d       offset;
 	int                  radius = 1;
 	int                  count = 0;
-	int                  counts[k_basic_terrain_count];
+	int                  counts[terrain_count];
 
 	memset(counts, 0, sizeof(counts));
 	while (count == 0)
@@ -909,7 +925,7 @@ static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_
 
 	t_terrain_type best = k_terrain_grass;
 
-	for (t_terrain_type terrain = k_terrain_grass; terrain < k_basic_terrain_count; enum_incr(terrain))
+	for (t_terrain_type terrain = k_terrain_grass; terrain < terrain_count; enum_incr(terrain))
 	{
 		if (counts[terrain] > counts[best])
 			best = terrain;
@@ -1179,6 +1195,10 @@ static bool is_all_snow(t_battlefield_terrain_map& map, t_map_point_2d const& po
 {
 	t_map_point_2d position;
 	t_map_point_2d end;
+	// Ours, not proven.
+	int            row;
+	int            column;
+	int            count;
 
 	position.row = point.row;
 	end.row = point.row + size;
@@ -1612,8 +1632,8 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 				extra_count--;
 			}
 		}
-		is_handled[i] = true;
 		row_stack_counts[back_row]--;
+		is_handled[i] = true;
 	}
 }
 
@@ -1741,6 +1761,8 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 	t_map_point_2d                   offset; // Unused
 	t_combat_creature*               creatures[t_creature_array::k_size];
 	int                              i;
+	// Ours, not proven.
+	int                              distance;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{

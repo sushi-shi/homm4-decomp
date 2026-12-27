@@ -543,7 +543,8 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
                                 t_player* loser_player, t_adv_map_point const& location, t_town* town,
                                 t_artifact_list& artifacts, bool keeps_artifacts)
 {
-	int i;
+	int     i;
+	t_hero* hero;
 
 	if (!keeps_artifacts)
 	{
@@ -559,7 +560,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
-			t_hero* hero = loser[i].get_hero();
+			hero = loser[i].get_hero();
 
 			if (hero != 0)
 				loser.clear(i);
@@ -575,7 +576,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 
 		t_town_list* towns = winner_player->get_towns();
 
-		if (towns->empty())
+		if (towns->size() == 0)
 			return;
 
 		double nearest_distance = 99999999.0;
@@ -603,7 +604,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = loser[i].get_hero();
+		hero = loser[i].get_hero();
 
 		if (hero == 0)
 			continue;
@@ -821,8 +822,10 @@ static void post_combat_victor(t_creature_array& army, t_player* player, t_creat
 	t_creature_array resurrected;
 	t_creature_array undead;
 	t_hero*          necromancer = 0;
-	t_hero*          healer = do_resurrection(army, losses, resurrected, true);
+	t_hero*          healer = 0;
+	t_army*          visitor = 0;
 
+	healer = do_resurrection(army, losses, resurrected, true);
 	do_necromancy(army, player, enemy_losses, &necromancer, undead);
 	if (frame != 0 && player != 0 && !player->is_computer())
 	{
@@ -859,9 +862,9 @@ static void post_combat_victor(t_creature_array& army, t_player* player, t_creat
 	if (town != 0)
 	{
 		army.visit_town(town);
+		visitor = army.get_army();
 
-		t_army* visitor = army.get_army();
-		bool    is_garrison = &town->get_garrison() == &army;
+		bool is_garrison = &town->get_garrison() == &army;
 
 		town->check_bonus_buildings(visitor, 0, is_garrison);
 	}

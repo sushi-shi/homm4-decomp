@@ -225,7 +225,7 @@ public:
 		diploma = m_diplomas.find(university);
 		if (diploma == m_diplomas.end())
 			return 0;
-		return &(*diploma).second;
+		return &diploma->second;
 	}
 	t_counted_ptr<t_abstract_town> get_nobility_town() const // that the hero governs
 	{

@@ -1,4 +1,5 @@
 #include "precompiled.h"
+
 #include "fireball.h"
 
 #include <math.h>

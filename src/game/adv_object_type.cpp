@@ -9,6 +9,8 @@
 
 #include "adv_object_type_properties.h"
 
+// Ours, not proven: nothing here needs this header.
+#include "adv_object_strings.h"
 #include "artifact_keyword.h"
 #include "artifact_type.h"
 #include "elements_of.h"

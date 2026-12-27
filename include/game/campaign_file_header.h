@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "campaign_file_ref.h"
 #include "campaign_position_choice.h"
 #include "carryover_data.h"
 #include "counted_object.h"
@@ -19,7 +20,6 @@
 #include "uncopyable.h"
 
 class t_campaign_file_header;
-class t_campaign_file_ref;
 class t_multi_scenario_campaign_file_header;
 class t_progress_handler;
 class t_single_scenario_campaign_file_header;

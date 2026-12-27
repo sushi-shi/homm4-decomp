@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "school_of_magic.h"
-
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
@@ -15,6 +13,8 @@
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+// Ours, not proven: the place of this line among the others.
+#include "school_of_magic.h"
 #include "select_skill_from_set.h"
 #include "simple_dialog.h"
 #include "skill.h"
@@ -51,6 +51,8 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 	t_hero*              hero;
 	bool                 has_heroes;
 	int                  i;
+	// Ours, not proven.
+	int                  count;
 
 	if (army->get_owner_number() >= 0)
 		m_visited_players[army->get_owner_number()] = true;

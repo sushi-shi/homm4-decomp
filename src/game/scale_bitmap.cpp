@@ -91,6 +91,9 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 			weight = max_weight - dest_weight;
 
 		int alpha_weight = weight * alpha;
+
+		assert(alpha_weight >= 0);
+
 		int color_weight = alpha_weight / k_opaque_alpha;
 
 		dest->red += color.red * color_weight;

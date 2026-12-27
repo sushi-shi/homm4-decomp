@@ -235,12 +235,15 @@ void clamp_to_map(int size, t_screen_point const& view_size, t_map_point_2d& poi
 {
 	int sum = point.row + point.column;
 	int difference = point.column - point.row;
-	int top = (size * k_adventure_tile_height - view_size.y) / 2;
+	// Ours, not proven.
+	int map_height = size * k_adventure_tile_height;
+	int top = (map_height - view_size.y) / 2;
 	int first = top / k_half_tile_height - 1;
 
 	if (sum < first)
 	{
-		int distance = (first - sum + 1) / 2;
+		int excess = first - sum;
+		int distance = (excess + 1) / 2;
 
 		point.row += distance;
 		point.column += distance;
@@ -251,7 +254,8 @@ void clamp_to_map(int size, t_screen_point const& view_size, t_map_point_2d& poi
 
 		if (sum > last)
 		{
-			int distance = (sum - last + 1) / 2;
+			int excess = sum - last;
+			int distance = (excess + 1) / 2;
 
 			point.row -= distance;
 			point.column -= distance;
@@ -263,7 +267,8 @@ void clamp_to_map(int size, t_screen_point const& view_size, t_map_point_2d& poi
 	first = (left - (k_half_tile_width - 1)) / k_half_tile_width;
 	if (difference < first)
 	{
-		int distance = (first - difference + 1) / 2;
+		int excess = first - difference;
+		int distance = (excess + 1) / 2;
 
 		point.row -= distance;
 		point.column += distance;
@@ -274,7 +279,8 @@ void clamp_to_map(int size, t_screen_point const& view_size, t_map_point_2d& poi
 
 		if (difference > last)
 		{
-			int distance = (difference - last + 1) / 2;
+			int excess = difference - last;
+			int distance = (excess + 1) / 2;
 
 			point.row += distance;
 			point.column -= distance;

@@ -1,0 +1,110 @@
+# Written by `homm4 library-objects --classes` from campaign_editor.exe. Do not edit.
+#
+# The classes of the toolkit, as the program's type information, MFC's records of DECLARE_DYNAMIC (`size`) and
+# library-zones.tsv show them. `own` of the `slots` functions of the class's first virtual table stand in the
+# toolkit's stretches, the lowest at `first`. `derived`: the classes of the program itself that name it as a base.
+class	size	bases	slots	own	first	derived
+CGroupArray@SECToolBarCmdPage	-	CObArray	3	1	0x29d99e	-
+ClientEdge@SECDockBar	-	CObject	4	2	0x28bc15	-
+Descriptor@SECMsgFilter	-	-	1	1	0x28b872	-
+DescriptorTable@SECMsgFilter	-	?$CArray@PAUDescriptor@SECMsgFilter@@PAU12	3	2	0x28b8d2	-
+IArrayInterface@SECArrayIteratorTypes	-	-	0	0	-	?$SECCArrayIterator@PAVSECBar@@PAV1@@SECArrayIteratorTypes
+ListDropTarget@SECShortcutListCtrl	-	COleDropTarget	27	5	0x2a1162	-
+SECBar	136	CObject	14	13	0x281f84	-
+SECBmpMenuItemInfo	16	CObject	3	2	0x2a8981	-
+SECBmpMenuPlugIn	164	SECWndPlugIn@foundation@stingray	57	17	0x29c4e4	-
+SECBmpMgr	80	CObject	6	5	0x2a50f6	-
+SECBtnArray@SECCustomToolBar	-	CPtrArray	3	1	0x292531	-
+SECBtnCaption	-	SECStdBtn	35	35	0x287717	-
+SECBtnGroup	-	CObject	6	3	0x29e390	-
+SECBtnInfo	-	-	1	1	0x296451	-
+SECBtnInfoArray	-	CPtrArray	3	1	0x29649c	-
+SECCapConLstMDIMaxChildMsgFilter	60	SECCaptionControlListMsgFilter	18	17	0x2a38c1	-
+SECCapMenuBtn	-	SECTBMenuBtn	37	37	0x287717	-
+SECCaptionControlListMsgFilter	60	SECCaptionMsgFilter	18	17	0x2a38c1	-
+SECCaptionControlMsgFilter	76	SECCaptionMsgFilter	30	29	0x2a38c1	-
+SECCaptionControlMsgFilterTimer	-	CWnd	46	2	0x2a4850	-
+SECCaptionMsgFilter	40	SECNcMsgFilter	17	16	0x2a38c1	-
+SECComboBtn	-	CComboBox SECWndBtn	51	4	0x299a09	-
+SECComboBtnEdit	-	CEdit	46	2	0x299bcc	-
+SECControlBar	308	CControlBar	88	32	0x287717	t_docking_frame t_fixed_size_control_bar
+SECControlBarInfo	-	CControlBarInfo	9	9	0x2a6d0d	-
+SECControlBarInfoEx	4	CObject	8	6	0x28bc15	-
+SECControlBarMDIChildWnd	512	SECMDIChildWnd	65	12	0x2876f5	-
+SECControlBarManager	8	CObject	11	7	0x287717	-
+SECControlBarWorksheet	524	SECWorksheet	65	12	0x2858b1	-
+SECCustomToolBar	420	SECControlBar	132	78	0x287717	-
+SECCustomToolBarInfoEx	28	SECControlBarInfoEx	8	7	0x292331	-
+SECCustomToolCmdUI	-	CCmdUI	4	3	0x287717	-
+SECCustomizeToolBar	420	SECCustomToolBar	133	79	0x287717	-
+SECDialogBar	328	SECControlBar	88	33	0x287717	-
+SECDocTemplateUtils	-	-	12	12	0x289c88	-
+SECDockBar	280	CDockBar	82	32	0x28baec	t_dock_bar
+SECDockContext	-	CDockContext	4	4	0x2966d9	t_dock_context@?%C:\Work\campaign_editor\fixed_size_control_bar.cpp2427624969
+SECDockState	80	CDockState	15	15	0x2a6006	-
+SECDockableFrame	312	SECFrameWnd	80	32	0x287c49	-
+SECFakeButton	-	CWnd	46	2	0x28301e	-
+SECFrameBar	308	SECControlBar	89	34	0x287717	-
+SECFrameWnd	284	CFrameWnd	78	26	0x287c49	-
+SECGripperInfo	-	CObject	5	3	0x29223d	-
+SECIcon	16	CObject	7	6	0x2a1a14	-
+SECListBar	136	SECBar	14	13	0x2820e6	-
+SECListBaseC	-	CWnd SECListClient	269	226	0x287717	-
+SECListBoxDragWnd	-	CWnd	46	2	0x282d2a	-
+SECListBoxEdit	-	CEdit	46	2	0x2832ba	-
+SECListBoxEditor	-	CWnd	71	27	0x283cbf	t_adv_object_palette_group_listbox t_adv_object_palette_listbox
+SECListBoxEditorHelper	-	CListBox	52	3	0x28388e	-
+SECListClient	-	-	17	16	0x29c4f3	-
+SECListCtrl	368	SECListBaseC	269	228	0x287717	-
+SECListEdit	-	CEdit	46	2	0x2b714e	-
+SECListItem	-	-	1	1	0x2b64d9	-
+SECListPaintContext	-	-	1	1	0x2b65a6	-
+SECListSubItem	-	-	1	1	0x2b6411	-
+SECListTip	-	CWnd	48	5	0x2b71e3	-
+SECMDIChildWnd	232	CMDIChildWnd	65	8	0x2876ba	-
+SECMDIFrameWnd	396	CMDIFrameWnd	94	46	0x28767f	-
+SECMDIMenuBar	616	SECMenuBar	138	85	0x287717	-
+SECMemDC@foundation@stingray	-	CDC	29	1	0x2bbcc0	-
+SECMenuBar	492	SECCustomToolBar	136	83	0x287717	-
+SECMenuBarFeature	188	SECBmpMenuPlugIn SECMenuBarMessages	57	19	0x29c1db	-
+SECMenuBarMessages	-	-	20	19	0x29b7e8	-
+SECMenuBtnGroup	-	SECBtnGroup	6	4	0x29e46b	-
+SECMenuListBox	68	CListBox	52	3	0x29e7fc	-
+SECMiniDockFrameWnd	648	CMiniDockFrameWnd	63	6	0x28fda0	t_mini_dock_frame_window
+SECMsgFilter	40	CObject	13	12	0x2a38c1	-
+SECMultiDocTemplate	176	CMultiDocTemplate	0	0	-	-
+SECNcMsgFilter	40	SECMsgFilter	13	12	0x2a38c1	-
+SECNewToolBar	-	CDialog	52	4	0x29f949	-
+SECPTNFactory	-	-	1	1	0x2ad2f4	-
+SECPersTreeNodeKeyValuePair@SECPersistentTreeNode	-	CObject	4	2	0x2ac555	-
+SECPersistentTreeNode	104	CObject	19	18	0x2ac243	-
+SECReBar	120	CReBar	0	0	-	-
+SECRegistry	80	CObject	0	0	-	-
+SECShortcutBar	184	CWnd	83	37	0x28007a	t_adv_object_palette_group_window
+SECShortcutListCtrl	400	SECListCtrl	284	243	0x287717	-
+SECStatusBar	312	SECControlBar	89	28	0x287717	-
+SECStatusCmdUI	-	CCmdUI	4	0	-	-
+SECStdBtn	-	-	35	35	0x287717	-
+SECTBBtnGroup	-	SECBtnGroup	6	4	0x29e46b	-
+SECTBMenuBtn	-	SECStdBtn	37	37	0x287717	-
+SECToolBar	356	SECControlBar	0	0	-	-
+SECToolBarCmdPage	172	CPropertyPage	60	7	0x29d885	-
+SECToolBarManager	220	SECControlBarManager	16	15	0x29c55e	-
+SECToolBarRectTracker	-	CRectTracker	6	2	0x2abed7	-
+SECToolBarSheet	-	CPropertySheet	49	1	0x29d8f6	-
+SECToolBarsBase	-	-	1	1	0x29eb96	-
+SECToolBarsPage	-	CPropertyPage SECToolBarsBase	60	9	0x29f629	-
+SECWndBtn	-	SECStdBtn	38	36	0x287717	-
+SECWndPlugIn@foundation@stingray	80	CWnd	50	10	0x29c4e4	-
+SECWorkbook	524	SECMDIFrameWnd	107	60	0x285876	t_main_frame
+SECWorkbookClient	76	CWnd	46	4	0x28583b	-
+SECWorksheet	244	SECMDIChildWnd	65	9	0x285803	t_child_frame
+ScrollButton@SECShortcutListCtrl	-	-	1	1	0x2a1849	-
+ScxButtonMDIChildMsgFilter@nsSysCommandEx	76	ScxButtonMsgFilter@nsSysCommandEx	30	29	0x2a1c91	-
+ScxButtonMDIMaxChildMsgFilter@nsSysCommandEx	76	ScxButtonMsgFilter@nsSysCommandEx	31	30	0x2a1c91	-
+ScxButtonMsgFilter@nsSysCommandEx	76	SECCaptionControlMsgFilter	30	29	0x2a1c25	-
+ScxCaptionNCRDBLClkFilter@nsSysCommandEx	40	SECCaptionMsgFilter	17	16	0x2a25d7	-
+ScxContextMenuFilter@nsSysCommandEx	40	SECMsgFilter	13	12	0x2a2863	-
+ScxMsgFilter@nsSysCommandEx	44	SECMsgFilter	32	31	0x2a299a	-
+ScxNCRDBLClkMDIMaxChildMsgFilter@nsSysCommandEx	40	SECNcMsgFilter	13	12	0x2a26e2	-
+Splitter@SECDockBar	-	CObject	4	2	0x28bc15	-

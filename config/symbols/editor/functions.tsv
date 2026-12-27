@@ -77,29 +77,29 @@ rva	tier	kind	unit	name	proof
 0x3750	B	init	abstract_adv_actor	abstract_adv_actor$tinit2	shared with the game: the same code as its function
 0x3770	A	init	abstract_adv_actor	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@abstract_adv_actor_details@@@@$E	shared with the game: our source gives its bytes with the editor's flags
 0x37c0	C	thunk	abstract_adv_actor	??_G?$t_conversion_cache_data@Vt_animation_24@@Vt_animation@@@@UAEPAXI@Z$adjustor0x10	shared with the game: the same code as its function, a short one
-0x37d0	C	ordinary	abstract_adv_object	??_Et_abstract_adv_actor@@UAEPAXI@Z$jump	shared with the game: the same code as its function, a short one
-0x37e0	B	inline	abstract_adv_object	??_Et_abstract_adv_actor@@UAEPAXI@Z	shared with the game: the same code as its function
-0x3810	C	ordinary	abstract_adv_object	?accept@t_abstract_adv_actor@@UBEXAAVt_abstract_adv_object_visitor@@@Z$jump	shared with the game: the same code as its function, a short one
-0x3820	C	ordinary	abstract_adv_object	?accept@t_abstract_adv_actor@@UAEXAAVt_abstract_adv_object_visitor@@@Z$jump	shared with the game: the same code as its function, a short one
-0x3830	C	ordinary	abstract_adv_object	?animates@t_abstract_adv_actor@@UBE_NXZ$jump	shared with the game: the same code as its function, a short one
-0x3840	C	ordinary	abstract_adv_object	?draw_subimage_to@t_abstract_adv_actor@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump	shared with the game: the same code as its function, a short one
-0x3850	C	ordinary	abstract_adv_object	?draw_subimage_to@t_abstract_adv_actor@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z$jump	shared with the game: the same code as its function, a short one
-0x3860	C	ordinary	abstract_adv_object	?draw_to@t_abstract_adv_actor@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump	shared with the game: the same code as its function, a short one
-0x3870	C	ordinary	abstract_adv_object	?draw_to@t_abstract_adv_actor@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump	shared with the game: the same code as its function, a short one
-0x3880	C	ordinary	abstract_adv_object	?get_footprint@t_abstract_adv_actor@@UBEABVt_footprint@@XZ$jump	shared with the game: the same code as its function, a short one
-0x3890	C	ordinary	abstract_adv_object	?get_rect@t_abstract_adv_actor@@UBE?AUt_screen_rect@@K@Z$jump	shared with the game: the same code as its function, a short one
-0x38a0	C	ordinary	abstract_adv_object	?get_rect@t_abstract_adv_actor@@UBE?AUt_screen_rect@@XZ$jump	shared with the game: the same code as its function, a short one
-0x38b0	C	ordinary	abstract_adv_object	?get_subimage_count@t_abstract_adv_actor@@UBEHXZ$jump	shared with the game: the same code as its function, a short one
-0x38c0	C	ordinary	abstract_adv_object	?get_subimage_depth_offset@t_abstract_adv_actor@@UBEHH@Z$jump	shared with the game: the same code as its function, a short one
-0x38d0	C	ordinary	abstract_adv_object	?get_subimage_rect@t_abstract_adv_actor@@UBE?AUt_screen_rect@@HK@Z$jump	shared with the game: the same code as its function, a short one
-0x38e0	C	ordinary	abstract_adv_object	?get_subimage_rect@t_abstract_adv_actor@@UBE?AUt_screen_rect@@H@Z$jump	shared with the game: the same code as its function, a short one
-0x38f0	C	ordinary	abstract_adv_object	?hit_test@t_abstract_adv_actor@@UBE_NKABUt_screen_point@@@Z$jump	shared with the game: the same code as its function, a short one
-0x3900	C	ordinary	abstract_adv_object	?needs_redrawing@t_abstract_adv_actor@@UBE_NKK@Z$jump	shared with the game: the same code as its function, a short one
-0x3910	C	ordinary	abstract_adv_object	?subimage_animates@t_abstract_adv_actor@@UBE_NH@Z$jump	shared with the game: the same code as its function, a short one
-0x3920	C	inline	abstract_adv_object	?subimage_is_underlay@t_abstract_adv_actor@@$4PPPPPPPM@A@BE_NH@Z	shared with the game: the same code as its function, a short one
-0x3930	C	ordinary	abstract_adv_object	?subimage_needs_redrawing@t_abstract_adv_actor@@UBE_NHKK@Z$jump	shared with the game: the same code as its function, a short one
-0x3940	C	ordinary	abstract_adv_object	?visible_through_obstacles@t_abstract_adv_actor@@UBE_NH@Z$jump	shared with the game: the same code as its function, a short one
-0x3950	A	thunk	abstract_adv_object	[thunk]: ??_G?$t_abstract_resource_cache_data@Vt_animation@@@@UAEPAXI@Z `adjustor{16}'	a thunk: it jumps to the function at 0x3510
+0x37d0	C	ordinary	abstract_adv_actor	??_Et_abstract_adv_actor@@UAEPAXI@Z$jump	shared with the game: the same code as its function, a short one
+0x37e0	B	inline	abstract_adv_actor	??_Et_abstract_adv_actor@@UAEPAXI@Z	shared with the game: the same code as its function
+0x3810	C	ordinary	abstract_adv_actor	?accept@t_abstract_adv_actor@@UBEXAAVt_abstract_adv_object_visitor@@@Z$jump	shared with the game: the same code as its function, a short one
+0x3820	C	ordinary	abstract_adv_actor	?accept@t_abstract_adv_actor@@UAEXAAVt_abstract_adv_object_visitor@@@Z$jump	shared with the game: the same code as its function, a short one
+0x3830	C	ordinary	abstract_adv_actor	?animates@t_abstract_adv_actor@@UBE_NXZ$jump	shared with the game: the same code as its function, a short one
+0x3840	C	ordinary	abstract_adv_actor	?draw_subimage_to@t_abstract_adv_actor@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump	shared with the game: the same code as its function, a short one
+0x3850	C	ordinary	abstract_adv_actor	?draw_subimage_to@t_abstract_adv_actor@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z$jump	shared with the game: the same code as its function, a short one
+0x3860	C	ordinary	abstract_adv_actor	?draw_to@t_abstract_adv_actor@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump	shared with the game: the same code as its function, a short one
+0x3870	C	ordinary	abstract_adv_actor	?draw_to@t_abstract_adv_actor@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z$jump	shared with the game: the same code as its function, a short one
+0x3880	C	ordinary	abstract_adv_actor	?get_footprint@t_abstract_adv_actor@@UBEABVt_footprint@@XZ$jump	shared with the game: the same code as its function, a short one
+0x3890	C	ordinary	abstract_adv_actor	?get_rect@t_abstract_adv_actor@@UBE?AUt_screen_rect@@K@Z$jump	shared with the game: the same code as its function, a short one
+0x38a0	C	ordinary	abstract_adv_actor	?get_rect@t_abstract_adv_actor@@UBE?AUt_screen_rect@@XZ$jump	shared with the game: the same code as its function, a short one
+0x38b0	C	ordinary	abstract_adv_actor	?get_subimage_count@t_abstract_adv_actor@@UBEHXZ$jump	shared with the game: the same code as its function, a short one
+0x38c0	C	ordinary	abstract_adv_actor	?get_subimage_depth_offset@t_abstract_adv_actor@@UBEHH@Z$jump	shared with the game: the same code as its function, a short one
+0x38d0	C	ordinary	abstract_adv_actor	?get_subimage_rect@t_abstract_adv_actor@@UBE?AUt_screen_rect@@HK@Z$jump	shared with the game: the same code as its function, a short one
+0x38e0	C	ordinary	abstract_adv_actor	?get_subimage_rect@t_abstract_adv_actor@@UBE?AUt_screen_rect@@H@Z$jump	shared with the game: the same code as its function, a short one
+0x38f0	C	ordinary	abstract_adv_actor	?hit_test@t_abstract_adv_actor@@UBE_NKABUt_screen_point@@@Z$jump	shared with the game: the same code as its function, a short one
+0x3900	C	ordinary	abstract_adv_actor	?needs_redrawing@t_abstract_adv_actor@@UBE_NKK@Z$jump	shared with the game: the same code as its function, a short one
+0x3910	C	ordinary	abstract_adv_actor	?subimage_animates@t_abstract_adv_actor@@UBE_NH@Z$jump	shared with the game: the same code as its function, a short one
+0x3920	C	inline	abstract_adv_actor	?subimage_is_underlay@t_abstract_adv_actor@@$4PPPPPPPM@A@BE_NH@Z	shared with the game: the same code as its function, a short one
+0x3930	C	ordinary	abstract_adv_actor	?subimage_needs_redrawing@t_abstract_adv_actor@@UBE_NHKK@Z$jump	shared with the game: the same code as its function, a short one
+0x3940	C	ordinary	abstract_adv_actor	?visible_through_obstacles@t_abstract_adv_actor@@UBE_NH@Z$jump	shared with the game: the same code as its function, a short one
+0x3950	A	thunk	abstract_adv_actor	[thunk]: ??_G?$t_abstract_resource_cache_data@Vt_animation@@@@UAEPAXI@Z `adjustor{16}'	a thunk: it jumps to the function at 0x3510
 0x3960	C	ordinary	abstract_adv_object	??1t_abstract_adv_object@@UAE@XZ	shared with the game: like its function (0.57)
 0x3970	A	ordinary	abstract_adv_object	?draw_shadow_to@t_abstract_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z	shared with the game: our source gives its bytes with the editor's flags
 0x39b0	A	ordinary	abstract_adv_object	?draw_subimage_to@t_abstract_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z	shared with the game: our source gives its bytes with the editor's flags

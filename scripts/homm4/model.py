@@ -31,13 +31,13 @@ from pathlib import Path
 
 from homm4.compile import cc
 from homm4.compile.claims import CLAIMS
-from homm4.core import tables, tsv
+from homm4.core import image, tables, tsv
 from homm4.core.exact_link import plain  # noqa: F401  the exact link of the source branch needs it, too
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
 
-OUTPUT = ROOT / "build/gen/symbol_names.tsv"
+OUTPUT = ROOT / image.path("build/gen/symbol_names.tsv")
 #: A deleting destructor, and what only one for arrays has: test bl, 2.
 DELETING = re.compile(r"\?\?_E.*@@[A-Z]AEPAXI@Z$")
 ARRAYS = re.compile(rb"\xf6(?:[\xc0-\xc7]|\x44\x24.)\x02", re.S)

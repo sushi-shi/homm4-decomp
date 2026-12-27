@@ -24,12 +24,12 @@ import struct
 from functools import cache
 from pathlib import Path
 
-from homm4.core import tsv, wine
+from homm4.core import image, tsv, wine
 from homm4.core.project import ROOT, directx, find_ci, includes, sources, toolchain
 
-BASE = ROOT / "build/objdiff/base"
+BASE = ROOT / image.path("build/objdiff/base")
 DEBUG = ROOT / "build/debug"
-TIMES = ROOT / "config/retail/source-times.tsv"
+TIMES = ROOT / image.path("config/retail/source-times.tsv")
 #: The clock for a source whose own second is not known: 2002-12-24 00:00:00 UTC.
 CLOCK = 1040688000
 INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*[<"]([^>"]+)[>"]', re.M)

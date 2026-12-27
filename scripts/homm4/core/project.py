@@ -7,8 +7,12 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
+from homm4.core import image
+
 ROOT = Path(__file__).resolve().parents[3]
 SPEC = tomllib.loads((ROOT / "config/project.toml").read_text())
+#: The units of the selected image, with their flags.
+MANIFEST = ROOT / image.path("config/units.toml")
 
 
 def trees() -> Path:
@@ -46,7 +50,7 @@ class Source:
 
 @cache
 def sources() -> dict[str, Source]:
-    table = tomllib.loads((ROOT / "config/units.toml").read_text())
+    table = tomllib.loads(MANIFEST.read_text())
     found = {}
     for row in table.get("unit", []):
         if row["unit"] in found:
@@ -63,7 +67,7 @@ def sources() -> dict[str, Source]:
 @cache
 def includes() -> list[Path]:
     """The project's include directories, in the order the compiler searches them."""
-    table = tomllib.loads((ROOT / "config/units.toml").read_text())
+    table = tomllib.loads(MANIFEST.read_text())
     return [ROOT / path for path in table["build"]["includes"]]
 
 

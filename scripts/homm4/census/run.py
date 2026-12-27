@@ -9,14 +9,15 @@ Prints the counts; `--write` replaces the tables. Takes about a minute.
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 
 from homm4.census import relocs
 from homm4.census.functions import Census
-from homm4.core import tables, tsv
+from homm4.core import image, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 
-BANNER = "Written by `homm4 census --write` from the link view of heroes4.exe. Do not edit.\n\n"
+BANNER = f"Written by `homm4 census --write` from the link view of {Path(image.pin()["path"]).name}. Do not edit.\n\n"
 
 
 def main(argv: list[str] | None = None) -> int:

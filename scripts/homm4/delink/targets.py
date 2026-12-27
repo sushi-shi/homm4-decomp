@@ -15,19 +15,20 @@ from __future__ import annotations
 import argparse
 import shutil
 import subprocess
+from pathlib import Path
 from bisect import bisect_right
 
 from homm4.census.eh import Band
-from homm4.core import coff, tables, tsv
+from homm4.core import coff, image, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT
 from homm4.delink import eh_band, partition, synth_pdb
 
-PDB = ROOT / "build/pdb/heroes4.pdb"
-WORK = ROOT / "build/delink"
-RAW = ROOT / "build/objdiff/raw"
-FUNCLETS = ROOT / "build/gen/funclets.tsv"
+PDB = ROOT / image.path("build/pdb") / f"{Path(image.pin()['path']).stem}.pdb"
+WORK = ROOT / image.path("build/delink")
+RAW = ROOT / image.path("build/objdiff/raw")
+FUNCLETS = ROOT / image.path("build/gen/funclets.tsv")
 
 
 def check_relocations(objects: dict[str, coff.Coff]) -> int:

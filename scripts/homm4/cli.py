@@ -9,6 +9,8 @@ import importlib
 import os
 import sys
 
+from homm4.core import image
+
 GROUPS = (
     # name             module                      help                                              writes
     ("Setup", (
@@ -60,6 +62,9 @@ GROUPS = (
     )),
 )
 MODULES = {name: module for _, verbs in GROUPS for name, module, _, _ in verbs}
+#: The commands that work on any image (homm4.core.image). The others read tables that only the game has.
+IMAGES = {"configure", "build", "status", "cc", "claims", "model", "delink", "normalize", "report", "census", "link-order", "link-view",
+          "placements"}
 #: An option that is a module of its own, because it needs layers behind that of its command.
 OPTIONS = {("order", "--states"): "vc6.order_states"}
 #: What homm3-decomp calls the same thing.
@@ -67,7 +72,7 @@ ALIASES = {("labels",): ["claims"], ("verify", "link-diff"): ["link-diff"]}
 
 
 def usage() -> str:
-    lines = [__doc__.strip(), "", "usage: homm4 COMMAND [ARGUMENTS]"]
+    lines = [__doc__.strip(), "", "usage: homm4 [--image KEY] COMMAND [ARGUMENTS]        KEY: " + ", ".join(image.pins())]
     for title, verbs in GROUPS:
         lines += ["", f"{title}:"] + [f"  {name:<16}{text:<52}{writes}" for name, _, text, writes in verbs]
     also = ", ".join(f"`{' '.join(theirs)}` = `{' '.join(ours)}`" for theirs, ours in ALIASES.items())
@@ -76,6 +81,7 @@ def usage() -> str:
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
+    argv = image.select(argv)
     if not argv or argv[0] in ("-h", "--help", "help"):
         print(usage())
         return 0
@@ -89,6 +95,9 @@ def main(argv: list[str] | None = None) -> int:
             argv = [argument for argument in argv if argument != option]
     if module is None:
         print(f"homm4: no command {argv[0]!r}; `homm4 --help` lists them", file=sys.stderr)
+        return 2
+    if not image.IS_GAME and argv[0] not in IMAGES:
+        print(f"homm4: `{argv[0]}` knows the game alone; with --image {image.KEY} there are: {', '.join(sorted(IMAGES))}", file=sys.stderr)
         return 2
     try:
         return importlib.import_module(f"homm4.{module}").main(argv[1:])

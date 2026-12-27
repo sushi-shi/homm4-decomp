@@ -32,14 +32,14 @@ from homm4 import model
 from homm4.census import eh
 from homm4.compile import claims
 from homm4.compile.cc import BASE
-from homm4.core import coff, tables, tsv
+from homm4.core import coff, image, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT
 from homm4.delink.targets import FUNCLETS, RAW
 
-NORMALIZED = ROOT / "build/objdiff/normalized"
-FINDINGS = ROOT / "build/objdiff/findings"
+NORMALIZED = ROOT / image.path("build/objdiff/normalized")
+FINDINGS = ROOT / image.path("build/objdiff/findings")
 PRIVATE = re.compile(r"\$[EST]G?\d+")
 LITERAL = re.compile(r"\?\?_C@|__real@")
 #: The end of a finding that proves no difference.

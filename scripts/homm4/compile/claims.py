@@ -29,12 +29,12 @@ from typing import Callable, NamedTuple
 
 from homm4.census.link_order import initializers
 from homm4.compile.cc import BASE, headers
-from homm4.core import coff, cpp_tokens, line_numbers, tables, tsv, wine
+from homm4.core import coff, cpp_tokens, image, line_numbers, tables, tsv, wine
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
 
-CLAIMS = ROOT / "build/gen/claims"
+CLAIMS = ROOT / image.path("build/gen/claims")
 HEADER = ["rva", "size", "name", "kind", "file", "line", "hash"]
 #: Macros of include/game/va.h that stand above a definition.
 MACROS = {"VA", "DATA_AT"}

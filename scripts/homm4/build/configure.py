@@ -34,13 +34,13 @@ from homm4 import layers, model
 from homm4.build import ninja_syntax
 from homm4.compare import normalize, report
 from homm4.compile import cc, claims
-from homm4.core import coff, post_link, project, tables, tsv
+from homm4.core import coff, image, post_link, project, tables, tsv
 from homm4.core.project import ROOT
 from homm4.delink import targets
 
-GRAPH = ROOT / "build.ninja"
-FAST = ROOT / "build/fast.ninja"
-OBJDIFF = ROOT / "build/objdiff/objdiff.json"
+GRAPH = ROOT / image.path("build.ninja")
+FAST = ROOT / image.path("build/fast.ninja")
+OBJDIFF = ROOT / image.path("build/objdiff/objdiff.json")
 #: Rule -> the module whose command it runs, with its option.
 STAGES = {"link-view": "homm4.core.post_link", "delink": "homm4.delink.targets", "cc": "homm4.compile.cc",
           "cc-debug": "homm4.compile.cc --debug",
@@ -89,7 +89,7 @@ def graph(units: list[str]) -> str:
                     variables={"unit": unit} if unit else None)
 
     raw = [targets.RAW / f"{unit.unit}.obj" for unit in tables.link_order()]
-    stage("link-view", [post_link.VIEW], [ROOT / project.SPEC["inputs"]["retail"]["path"], post_link.EDITS])
+    stage("link-view", [post_link.VIEW], [ROOT / image.pin()["path"], post_link.EDITS])
     stage("delink", [targets.FUNCLETS, *raw], [post_link.VIEW, tables.FUNCTIONS, tables.RELOCS, tables.LINK_ORDER])
     headers = {cc.header_of(cc.flags_of(unit), "/Yu") for unit in units} - {None}
     for unit in dict.fromkeys([*units, *map(cc.maker, sorted(headers))]):
@@ -97,7 +97,7 @@ def graph(units: list[str]) -> str:
             read, written = (list(filter(None, [cc.header_of(cc.flags_of(unit, rule == "cc-debug"), option)]))
                              for option in ("/Yu", "/Yc"))
             stage(rule, [place / f"{unit}.obj", place / f"{unit}.obj.key", *written],
-                  [project.sources()[unit].path, *read, ROOT / "config/units.toml", ROOT / "config/project.toml",
+                  [project.sources()[unit].path, *read, project.MANIFEST, ROOT / "config/project.toml",
                    cc.TIMES, ROOT / "flake.nix", ROOT / "flake.lock"], unit)
     for unit in units:
         object_, record = cc.BASE / f"{unit}.obj", cc.BASE / f"{unit}.obj.key"

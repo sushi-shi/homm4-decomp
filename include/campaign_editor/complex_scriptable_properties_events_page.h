@@ -108,7 +108,7 @@ private:
 
 	void apply_built_in_events();
 	void create_event_lists();
-	void fill_category_box();
+	void read_built_in_events();
 	void select_category(t_event_category category);
 
 	t_object&                         m_object;
@@ -152,25 +152,25 @@ template <class t_object>
 BOOL t_complex_scriptable_properties_events_page<t_object>::OnInitDialog()
 {
 	m_changed = false;
-	for (int i = 0; i < k_built_in_event_count; i++)
-		m_built_in_events[i] = m_object.get_built_in_event(i);
+	read_built_in_events();
 	m_timed_events = m_object.get_timed_events();
 	m_triggerable_events = m_object.get_triggerable_events();
 	m_continuous_events = m_object.get_continuous_events();
 
 	BOOL result = CPropertyPage::OnInitDialog();
 
-	fill_category_box();
+	for (int i = 0; i < k_event_category_count; i++)
+		insert_item(m_category_box, get_event_category_name(static_cast<t_event_category>(i)), i);
 	select_category(k_event_category_built_in);
 	create_event_lists();
 	return result;
 }
 
 template <class t_object>
-void t_complex_scriptable_properties_events_page<t_object>::fill_category_box()
+void t_complex_scriptable_properties_events_page<t_object>::read_built_in_events()
 {
-	for (int i = 0; i < k_event_category_count; i++)
-		insert_item(m_category_box, get_event_category_name(static_cast<t_event_category>(i)), i);
+	for (int i = 0; i < k_built_in_event_count; i++)
+		m_built_in_events[i] = m_object.get_built_in_event(i);
 }
 
 template <class t_object>

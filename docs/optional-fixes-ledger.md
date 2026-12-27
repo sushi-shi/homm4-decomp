@@ -2,11 +2,11 @@
 
 [Optional engine fixes](optional-fixes.md) | [Errors in the original game](bugs.md)
 
-Each of the 515 places that the source marked when the list of optional fixes was made, by the file it stands in and the beginning of its comment. A fixed one is in a row of [the tables](optional-fixes.md) that names its file; the others are in the groups of ["What stays"](optional-fixes.md#what-stays). Places that were marked later are not here.
+Each of the 516 places that the source marks, by the file it stands in and the beginning of its comment. A fixed one is in a row of [the tables](optional-fixes.md) that names its file; the others are in the groups of ["What stays"](optional-fixes.md#what-stays).
 
 ## Fixed with `HOMM4_FIX_BUGS`
 
-200 places.
+201 places.
 
 | File | The comment begins |
 | --- | --- |
@@ -190,6 +190,7 @@ Each of the 515 places that the source marked when the list of optional fixes wa
 | [spellbook_window.cpp](../src/game/spellbook_window.cpp) | The buttons of the tabs do not change. The one that was clicked last stays pressed, and a pressed one takes ... |
 | [spellbook_window.cpp](../src/game/spellbook_window.cpp) | The bar of a wand is measured with the width that it had before, and nothing gives it its full width again. ... |
 | [spellbook_window.cpp](../src/game/spellbook_window.cpp) | The same spell of an artifact counts as the same. So the page and its button can stay with the hero's own ... |
+| [spellbook_window.cpp](../src/game/spellbook_window.cpp) | The flavor text always starts with its own first line. If it has more lines than the whole window holds, its ... |
 | [summoning_spell.cpp](../src/game/summoning_spell.cpp) | North and northeast are neighbors, but their numbers differ by 7. So if a caster that looks northeast has no ... |
 | [summoning_spell.cpp](../src/game/summoning_spell.cpp) | The center is in parts of a cell, the other point in cells. |
 | [text_edit_window.cpp](../src/game/text_edit_window.cpp) | The keys 4 and 6 of the number pad move the caret, and Windows sends their digit after that. So "14" typed ... |

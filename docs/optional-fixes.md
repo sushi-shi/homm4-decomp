@@ -228,7 +228,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 
 ## What stays
 
-The source marked 515 places with `Retail bug:` when this list was made. The tables above fix 200 of them, and one more that was found later (the long flavor text of a spell). The other 315 stay as the original has them, also with the option on. [The ledger](optional-fixes-ledger.md) names each of the 515 with its group.
+The source marks 516 places with `Retail bug:`. The tables above fix 201 of them. The other 315 stay as the original has them, also with the option on. [The ledger](optional-fixes-ledger.md) names each place with its group.
 
 | Kind | Places | Why it stays |
 | --- | --- | --- |

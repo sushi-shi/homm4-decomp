@@ -1,0 +1,6 @@
+# LINK /OPT:ICF keeps one copy of functions with equal bytes and equal references: the form of config/retail/folds.tsv.
+# `rva` is the copy that the editor kept, `name` a further function of our source that has these bytes.
+rva	name	reason
+0x63a0	?visit@t_editor_adv_object_visitor@@UAE_NAAVt_editor_shipyard@@@Z	equal bodies: a call of the slot behind its own, as far away from the table as the kept one
+0x163d20	?visit@t_editor_adv_object_visitor@@UAE_NAAVt_editor_windmill@@@Z	equal bodies: a call of the slot behind its own
+0x163d30	?visit@t_editor_adv_object_visitor@@UAE_NAAVt_editor_witchs_hut@@@Z	equal bodies: a call of the slot behind its own

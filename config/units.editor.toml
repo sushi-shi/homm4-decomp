@@ -269,6 +269,16 @@ source = "src/game/draw_terrain.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_adv_object"
+source = "src/campaign_editor/editor_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_adv_object_visitor"
+source = "src/campaign_editor/editor_adv_object_visitor.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "enum_map"
 source = "src/game/enum_map.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -576,14 +586,4 @@ flags = "editor_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "underlay_adv_object_image"
 source = "src/game/underlay_adv_object_image.cpp"
-flags = "editor_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "editor_adv_object"
-source = "src/campaign_editor/editor_adv_object.cpp"
-flags = "editor_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "editor_adv_object_visitor"
-source = "src/campaign_editor/editor_adv_object_visitor.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

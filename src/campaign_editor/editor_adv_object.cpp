@@ -1,8 +1,9 @@
+#include "stdafx.h"
+
 #include "editor_adv_object.h"
 
 #include "editor_adv_object_visitor.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {
@@ -32,7 +33,7 @@ bool t_editor_adv_object::read(std::streambuf& stream)
 		if (version < 0 || version > k_version)
 			return false;
 	}
-	catch (...)
+	catch (t_streambuf_read_failure const&)
 	{
 		return false;
 	}
@@ -46,7 +47,7 @@ bool t_editor_adv_object::write(std::streambuf& stream) const
 	{
 		put<unsigned short>(stream, k_version);
 	}
-	catch (...)
+	catch (t_streambuf_write_failure const&)
 	{
 		return false;
 	}

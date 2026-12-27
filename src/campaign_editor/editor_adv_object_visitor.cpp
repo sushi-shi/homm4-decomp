@@ -1,6 +1,7 @@
+#include "stdafx.h"
+
 #include "editor_adv_object_visitor.h"
 
-#include "va.h"
 
 // A visitor that does not tell the two apart takes an object that it may change as one that it
 // may not.

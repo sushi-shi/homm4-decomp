@@ -103,9 +103,9 @@ Both are units of [our source](../../vendor/README.md), so the editor's link tak
 
 **It is Stingray's.** The program registers a window message under the name `Stingray::WM_SYSCOMMANDEX`, and two of the classes
 stand in the namespace `stingray::foundation`. The classes begin with `SEC`, as those of Stingray's Objective Toolkit do, whose
-published class reference describes the same classes with the same bases (`SECControlBar` from `CControlBar`, `SECWorkbook`,
-`SECShortcutBar`, `SECMDIMenuBar`). The product's name and the version are nowhere in the program: no text, no version
-resource of its own. Compiler build 8447 is Visual C++ 6.0 with Service Pack 3, as for zlib, so the library was built once
+published class reference has classes of these names with the bases that the program shows (`SECControlBar` from `CControlBar`,
+`SECShortcutBar` from `CWnd`, `SECBar` from `CObject`, `SECToolBarManager` from `SECControlBarManager`). The product's name and
+the version are nowhere in the program: no text, no version resource of its own. Compiler build 8447 is Visual C++ 6.0 with Service Pack 3, as for zlib, so the library was built once
 by the game's developers and not with the editor; the toolkit is sold with its source and built by its user. The Russian Winds
 of War editor of April 2003 has no object of that build: there the library was built anew with the editor's compiler, and its
 classes stand in the same order.

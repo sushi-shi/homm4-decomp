@@ -43,7 +43,8 @@ or cannot be told from a neighbour.
 | 102 | `name` | units of the game: their ordinary functions are found |
 | 58 | `class` | a class of an unnamed namespace has the path of its file in the type information |
 | 80 | `ours` | our name: the main class of the object without `t_`, between its neighbours in the alphabet |
-| 68 | `-` | nothing; 13 of them are one initializer of 32 bytes: a file of which LINK kept nothing else |
+| 8 | `order` | a unit of the game that fits between the neighbours in the alphabet, and little else: a guess |
+| 60 | `-` | nothing; some of them are one initializer of 32 bytes: a file of which LINK kept nothing else |
 
 The posts between objects are the initializers of `<locale>`'s template statics: every object that reads the header has one behind
 its first round of functions, and the table of initializers lists them in the order of the link. What an object still needs from
@@ -58,11 +59,11 @@ its classes so that all names rise and the votes are greatest.
 ## The names
 
 [`config/symbols/editor/functions.tsv`](../../config/symbols/editor/functions.tsv) has every function of the own code with its
-object, its kind and, for 9,137 of 14,102, a name and what proves it.
+object, its kind and, for 9,181 of 14,102, a name and what proves it.
 
 | functions | proof |
 |--:|:--|
-| 4,448 | type information |
+| 4,492 | type information |
 | 3,172 | shared with the game |
 | 799 | the table of initializers |
 | 384 | a thunk |
@@ -118,9 +119,13 @@ They were paired by code and order, as the game is paired with its second progra
 | map window, its tools and palettes | 13 | 1,101 | 190,329 | 734 | 150,025 | 191 | 32,829 | 63 | 4,300 |
 | program, document and frames | 4 | 1,745 | 194,121 | 350 | 79,792 | 63 | 6,663 | 35 | 2,639 |
 | script editor | 6 | 2,124 | 303,883 | 709 | 97,415 | 1,189 | 193,876 | 7 | 1,007 |
-| without a name | 68 | 794 | 126,582 | 298 | 72,669 | 103 | 27,047 | 136 | 19,752 |
-| the 102 units shared with the game | 102 | 2,937 | 691,742 | 49 | 496 | 18 | 2,140 | 2,816 | 687,636 |
+| without a name | 60 | 759 | 123,451 | 290 | 71,694 | 101 | 26,972 | 114 | 17,765 |
+| the 102 units shared with the game | 110 | 2,972 | 694,873 | 57 | 1,471 | 20 | 2,215 | 2,838 | 689,623 |
 | all | 308 | 14,102 | 2,302,810 | 5,199 | 971,816 | 2,826 | 437,893 | 3,199 | 727,157 |
+
+A class of the editor with its bases, its tables and the size that the program proves stands in
+[`config/retail/editor/classes.tsv`](../../config/retail/editor/classes.tsv): 1,555 classes, 630 with a size (487 through
+`operator new`, 143 through the record of a `throw`); a dialog that only ever stands in a frame has none yet.
 
 The first row takes the small objects (at most 80 functions, at most 4 KB of ordinary code, hardly a template) out of the groups
 below it. [The order in which to match them](../todos/editor.md) lists every object.

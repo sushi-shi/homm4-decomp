@@ -5,6 +5,7 @@
 #        class  a class of its unnamed namespace names the file (C:\Work\campaign_editor\<unit>.cpp in the type information)
 #        ours   our name, after the main class of the object (without t_), where it stands in the alphabet between its neighbours;
 #               campaign_editor_strings after what it holds
+#        order  a unit of the game that fits between the neighbours in the alphabet, and little else: a guess
 #        -      nothing names it: unit_<rva>
 #        lib    a library behind the editor's objects; the borders between the libraries are approximate
 #
@@ -19,8 +20,8 @@ abstract_adventure_map	0x3a50	-	name
 abstract_bitmap	0xc160	-	name
 unit_c3c0	0xc3c0	-	-
 abstract_resource_cache	0xc3e0	-	name
-unit_cdc0	0xcdc0	-	-
-unit_cde0	0xcde0	-	-
+abstract_script_action	0xcdc0	-	order
+abstract_script_expression	0xcde0	-	order
 abstract_stationary_adv_object	0xce00	-	name
 abstract_tile	0xe8d0	-	name
 actor_sequence	0xfed0	-	name
@@ -31,7 +32,7 @@ adv_actor_model_cache	0x176a0	-	name
 adv_actor_model_definition	0x1a120	-	name
 adv_object_flag	0x1a630	-	name
 adv_object_listing_window_base	0x1b320	-	class
-unit_22c90	0x22c90	-	-
+adv_object_map_info	0x22c90	-	order
 adv_object_model	0x22d10	-	name
 adv_object_model_cache	0x24760	-	name
 adv_object_palette	0x261b0	-	class
@@ -77,7 +78,7 @@ unit_94d30	0x94d30	-	-
 unit_94d50	0x94d50	-	-
 unit_94d70	0x94d70	-	-
 compressed_filter	0x94db0	-	name
-unit_966e0	0x966e0	-	-
+configuration	0x966e0	-	order
 convert_16_bit	0x96720	-	name
 unit_96ca0	0x96ca0	-	-
 create_default_army	0x97210	-	class
@@ -88,11 +89,11 @@ create_script_expression	0xb56c0	-	class
 creature_traits	0xcdd70	-	name
 creature_type	0xd1fc0	-	name
 data_lock	0xd2320	-	name
-unit_d23a0	0xd23a0	-	-
+debug_message	0xd23a0	-	order
 default_heroes	0xd2aa0	-	name
 unit_d5e50	0xd5e50	-	-
 dib_section	0xd9b20	-	name
-unit_d9be0	0xd9be0	-	-
+direction	0xd9be0	-	order
 disabled_check_listbox	0xd9ff0	-	ours
 discrete_event_properties_effects_page	0xda6f0	-	ours
 discrete_event_properties_sheet	0xdae50	-	ours
@@ -267,7 +268,7 @@ patrol_info_pane	0x215c50	-	ours
 player_color	0x216c20	-	name
 portrait_control	0x217010	-	ours
 unit_218310	0x218310	-	-
-unit_218620	0x218620	-	-
+profile	0x218620	-	order
 unit_218690	0x218690	-	-
 unit_2186b0	0x2186b0	-	-
 unit_218ac0	0x218ac0	-	-
@@ -283,7 +284,7 @@ script_action_type	0x2260a0	-	name
 script_event_properties_script_page	0x228060	-	ours
 script_event_properties_sheet	0x2283a0	-	ours
 script_expression_type	0x228730	-	name
-unit_22b210	0x22b210	-	-
+script_target_type	0x22b210	-	order
 select_skill	0x22b280	-	class
 select_spell	0x22ba80	-	class
 shared_file	0x22bef0	-	name

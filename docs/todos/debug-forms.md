@@ -8,13 +8,13 @@ The notes come from the ledger, `config/inlines/read/FILE.tsv`. Write one with `
 | Functions that 2002 has too | |
 | --- | ---: |
 | equal to 2002: the size and every call | 10,399 |
-| changed by Complete: compiled without the change it was equal, or a release or a class proves it | 1,198 |
-| [explained](#explained): equal to 2002 with something of the debug build alone, so it is not in our source | 22 |
-| open: looked at, with an idea that nobody compiled | 8 |
+| changed by Complete: compiled without the change it was equal, or a release or a class proves it | 1,188 |
+| [explained](#explained): equal to 2002 with something of the debug build alone, so it is not in our source | 21 |
+| open: looked at, with an idea that nobody compiled | 10 |
 | open: never looked at | 0 |
-| open: tried out, no idea left | 25 |
+| open: tried out, no idea left | 34 |
 | of those that Complete changed, 1.1 of July 2002 has the code to the byte: [doubt](#doubt-called-a-change-of-complete-but-11-has-the-code) | 11 |
-| of all these, with other parameters or another result in 2002: 82 equal, 262 changed by Complete, 1 explained, 2 open (0 never looked at) | 347 |
+| of all these, with other parameters or another result in 2002: 82 equal, 259 changed by Complete, 0 explained, 6 open (0 never looked at) | 347 |
 | made by the compiler for a class that differs, [no reason written](#made-by-the-compiler) | 4 |
 | initializers of variables that differ, most often tables with other entries; not looked at one by one | 3 |
 | of 2002, not in our source, and not explained | 6 |
@@ -27,9 +27,9 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 
 | Clue | What to try first | Open functions |
 | --- | --- | ---: |
-| param | 10 bytes more, or 6 with a short jump, in a condition: one more `&& param != 0`. The release drops it where the function has returned for it | 5 |
+| param | 10 bytes more, or 6 with a short jump, in a condition: one more `&& param != 0`. The release drops it where the function has returned for it | 6 |
 | nesting | 1 byte at the first condition that differs. Fewer: the body stands inside the condition (`je` over it, 6 bytes). More: the test ends in return or continue (`jne` and `jmp`, 7 bytes) | 0 |
-| local | 3 bytes in front of the first call: one local more or fewer, often one variable for two loops | 0 |
+| local | 3 bytes in front of the first call: one local more or fewer, often one variable for two loops | 1 |
 | rows | 7 bytes more where a loop begins: `offset.column = 0;` in front of `for (offset.column = 0; ...)` | 0 |
 | constant | 7 bytes more elsewhere: `int const k_x = N;` in the function | 4 |
 | players | two calls more of 7 bytes at get_player(i): `*m_map->get_players()[i]` | 0 |
@@ -38,19 +38,25 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 
 | Unit | Equal | Changed by Complete | Open | Ideas | Never | Tried |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [adventure_frame](#adventure_frame) | 78 | 60 | 3 | 1 | 0 | 2 |
 | [town_window](#town_window) | 70 | 30 | 3 | 1 | 0 | 2 |
 | [adventure_ai](#adventure_ai) | 138 | 26 | 2 | 0 | 0 | 2 |
 | [adventure_path_finder](#adventure_path_finder) | 29 | 0 | 2 | 0 | 0 | 2 |
+| [battlefield](#battlefield) | 205 | 66 | 2 | 1 | 0 | 1 |
 | [map_renderer](#map_renderer) | 205 | 11 | 2 | 0 | 0 | 2 |
+| [adv_altar](#adv_altar) | 10 | 1 | 1 | 0 | 0 | 1 |
 | [adv_blacksmith](#adv_blacksmith) | 1 | 2 | 1 | 0 | 0 | 1 |
 | [army_mover](#army_mover) | 21 | 12 | 1 | 0 | 0 | 1 |
-| [battlefield](#battlefield) | 205 | 67 | 1 | 1 | 0 | 0 |
 | [bink_wrapper](#bink_wrapper) | 18 | 0 | 1 | 1 | 0 | 0 |
+| [blacksmith_window](#blacksmith_window) | 10 | 8 | 1 | 0 | 0 | 1 |
+| [combat_ai_move_action](#combat_ai_move_action) | 4 | 3 | 1 | 0 | 0 | 1 |
+| [combat_ai_ranged_area_action](#combat_ai_ranged_area_action) | 0 | 1 | 1 | 0 | 0 | 1 |
 | [combat_path_finder](#combat_path_finder) | 6 | 1 | 1 | 0 | 0 | 1 |
 | [combat_spell_single_target](#combat_spell_single_target) | 221 | 3 | 1 | 0 | 0 | 1 |
 | [combat_window](#combat_window) | 45 | 35 | 1 | 1 | 0 | 0 |
 | [creature_bank](#creature_bank) | 19 | 3 | 1 | 0 | 0 | 1 |
 | [creature_info_window](#creature_info_window) | 14 | 1 | 1 | 0 | 0 | 1 |
+| [dialog_choose_lord](#dialog_choose_lord) | 7 | 2 | 1 | 0 | 0 | 1 |
 | [dialog_file](#dialog_file) | 14 | 4 | 1 | 0 | 0 | 1 |
 | [dialog_garrison](#dialog_garrison) | 9 | 4 | 1 | 0 | 0 | 1 |
 | [draw_terrain](#draw_terrain) | 20 | 0 | 1 | 1 | 0 | 0 |
@@ -60,8 +66,10 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 | [gateway_base](#gateway_base) | 10 | 0 | 1 | 0 | 0 | 1 |
 | [mage_guild_window](#mage_guild_window) | 19 | 2 | 1 | 1 | 0 | 0 |
 | [main_menu](#main_menu) | 28 | 29 | 1 | 0 | 0 | 1 |
+| [options_dialog](#options_dialog) | 14 | 0 | 1 | 1 | 0 | 0 |
 | [player](#player) | 82 | 25 | 1 | 0 | 0 | 1 |
 | [random_town](#random_town) | 3 | 0 | 1 | 0 | 0 | 1 |
+| [report_combat_results](#report_combat_results) | 8 | 9 | 1 | 0 | 0 | 1 |
 | [simulated_combat](#simulated_combat) | 58 | 6 | 1 | 0 | 0 | 1 |
 | [sorted_clip_list](#sorted_clip_list) | 27 | 2 | 1 | 1 | 0 | 0 |
 | [stationary_combat_object](#stationary_combat_object) | 29 | 7 | 1 | 0 | 0 | 1 |
@@ -75,6 +83,12 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 - `t_artifact_set::t_artifact_set(bitset<232> const &)` in adventure_map: the place that had it is not known
 - `t_abstract_function_1<void, t_adventure_event_base *>::t_abstract_function_1<void, t_adventure_event_base *>()` in adventure_map: the place that had it is not known
 - `t_counted_const_ptr<t_combat_creature>::operator*() const` in combat_creature: the variable or member of this type is not known
+
+## adventure_frame
+
+- **tried** `t_adventure_frame::t_adventure_frame(t_adventure_map *, t_window *)`<br>adventure_frame.cpp; 0x7f0 bytes, there 0x651; 94 calls, there 74; other parameters in 2002; frame, ?, registers; clue: local; unchanged in: 2.2<br>read again: the text is as it was read, only a declaration that it uses has changed
+- **tried** `t_adventure_frame::kingdom_trade()`<br>adventure_frame.cpp; 0x243 bytes, there 0x1ca; 31 calls, there 24; ?, signature; unchanged in: 2.2<br>read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands
+- **ideas** `t_adventure_frame::process_arriving_caravans_generate_external_armies(t_town_list &, int &, t_town_list &, int &, std::list<t_counted_ptr<t_army> > &)`<br>adventure_frame.cpp; 0x481 bytes, there 0x47e; 55 calls; ?; unchanged in: 2.2<br>read again: the caravans are reached through operator-> of the iterator, which the debug build has in this unit; nothing else changed
 
 ## town_window
 
@@ -92,10 +106,19 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 - **tried** `find_enemy(t_adventure_map &, const t_adventure_enemy_marker &, t_adv_map_point, const t_creature_array &, t_direction *)`<br>adventure_path_finder.cpp; 0x216 bytes, there 0x26a; 14 calls, there 20; ?, frame, registers; clue: constant, param; unchanged in: -<br>tried 2026-12-25: compiled with get_direction_offset() and assert(army.X() == marker.get_army()->X()), X an unnamed member function without arguments: the assert, the ramp, the step and the four calls at the end are equal, the && from there. Left: 10 bytes of the prologue (more locals), 4 before is_ramp_open, 36 after the step, where 2002 does not ask for the data again, and three calls (15 35 22) between the first and the last iterator. Read 2026-12-26: the 4 before is_ramp_open are no statement: the jump out of the while is the near one (6 for 2), since the body is longer than 127 bytes with the 36. The program of January 2003 (0x4e9a50) has the body of Complete but for get_direction_offset(direction) in the place of the table: nothing of the 36 bytes and of the three calls is left in a release, so they are assertions or values that nobody reads. The order of the inline functions in the debug object says the same as the assert found: get_army() const of the marker is first needed here; untried: none
 - **tried** `t_adventure_path_finder::check_water(t_path_step &)`<br>adventure_path_finder.cpp; 0x467 bytes, there 0x468; 21 calls, there 22; ?, registers; unchanged in: -<br>read 2026-12-26 with the count of register loads: no place of 1 byte, so the count is the same as ours or has no witness. Two facts. (1) The two places are one: 19 bytes in front of each virtual call. The 4 more of the second (23) are its jump over the block of is_boat, which is long in 2002 because the block grew past 127 bytes, and short here. (2) The program of January 2003, of the branch of the debug build, has the code of Complete at 0x4ea560: the trigger is stored in the step, loaded from there once, and is_actor is called through it, and it calls get_direction_offset() for each direction. So the 19 bytes leave nothing in a release of the same branch. Counted: all four mentions of the trigger through step.trigger with its test give 27 more, the answer kept as a pointer to the virtual base 16 (3 short); the 2 bytes less behind the first call are a jump of an else that 2002 does not have; untried: none
 
+## battlefield
+
+- **tried** `t_battlefield::t_battlefield(t_creature_array *, t_creature_array *, const t_combat_escape_data &, int)`<br>battlefield.cpp; 0x46c bytes, there 0x3ee; 56 calls, there 50; other parameters in 2002; ?, signature; unchanged in: offsets in 2.2<br>read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands
+- **ideas** `t_battlefield::get_placement_points(const t_map_point_2d &, t_combat_creature &, int)`<br>battlefield.cpp; 0x2e7 bytes, there 0x2e8; 32 calls; ?; unchanged in: offsets in 1.0, 2.2<br>tried 2026-12-26: 240 forms of the last loop (for, while, for without a condition; eight texts of the comparison; the answer of erase put into current, place or nothing; place++ and ++place; braces): the flag of the returned list stays in EAX, 1 byte short. The registers go round in the order of their use, so 2002 used one or two more, or fewer, somewhere behind the last answer of a call and in code of the same length; untried: the first loop with the same length and another number of registers
+
 ## map_renderer
 
 - **tried** `t_map_renderer::t_impl::on_terrain_changed_helper(const t_vector_set<t_map_point_2d> &, const std::map<int, int> &, const std::map<int, int> &, t_clip_list &)`<br>map_renderer.cpp; 0x260 bytes, there 0x2ea; 24 calls, there 30; ?; unchanged in: - (no address in Complete)<br>tried 2026-12-26: the editors of 1.0 and 2.2 have the code of Complete here, so no program shows the five calls of 2002 between the height of the column and the clip list (distances 20, 6, 27, 67 and 58 or 61); untried: none
 - **tried** `t_map_renderer::subtile_hit_test(const t_screen_point &, t_map_point_2d &) const`<br>map_renderer.cpp; 0x260 bytes, there 0x293; 18 calls, there 19; ?; unchanged in: - (no address in Complete)<br>tried 2026-12-25: open, only the editor calls it: 2002 has one assertion more, behind y. Compiled with assert(y >= 0 && y &lt; k_adventure_tile_height - level_top_y * 2): all 19 calls, the one distance in front of the assertion 5 bytes short, so its condition is another one (28 bytes, three comparisons or a longer one); within the bounds tile_top_y and tile_bottom_y it is 11 or 12 short; untried: none
+
+## adv_altar
+
+- **tried** `t_adv_altar::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)`<br>adv_altar.cpp; 0x692 bytes, there 0x678; 74 calls, there 73; signature, ?; unchanged in: 2.2<br>read again: since the note only comments and the layout changed
 
 ## adv_blacksmith
 
@@ -105,13 +128,21 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 
 - **tried** `t_army_mover::enter_new_square()`<br>army_mover.cpp; 0x546 bytes, there 0x822; 42 calls, there 69; ?, frame, registers; unchanged in: 2.2<br>tried 2026-12-26: with a second assertion (m_steps_left > 0 or another int against 0), a third point without a value behind start and end, the steps written out as in the 1.1 of July 2002 (0x532cc0) and t_level_map_point_2d const& position in front of them, which update_active_sounds gets: 69 calls, all distances but two of 3 bytes: difference lies far in the frame there, though all named locals together take 0x74 bytes. (end - start) * m_scale without the local is wrong (the factor is loaded too early), t_screen_point const& difference has the first 3 bytes and then 3 too many; all of them are exact in Complete. Changed by Complete: play_walking_sound
 
-## battlefield
-
-- **ideas** `t_battlefield::get_placement_points(const t_map_point_2d &, t_combat_creature &, int)`<br>battlefield.cpp; 0x2e7 bytes, there 0x2e8; 32 calls; ?; unchanged in: offsets in 1.0, 2.2<br>tried 2026-12-26: 240 forms of the last loop (for, while, for without a condition; eight texts of the comparison; the answer of erase put into current, place or nothing; place++ and ++place; braces): the flag of the returned list stays in EAX, 1 byte short. The registers go round in the order of their use, so 2002 used one or two more, or fewer, somewhere behind the last answer of a call and in code of the same length; untried: the first loop with the same length and another number of registers
-
 ## bink_wrapper
 
 - **ideas** `t_bink_wrapper::write(std::streambuf &) const`<br>bink_wrapper.cpp; 0x10e bytes, there 0x257; 11 calls, there 13; ?; clue: constant; unchanged in: - (no address in Complete)<br>tried 2026-12-26: read by the lengths, nothing compiled: the calls at 90 and 96 are c_str() and fopen(c_str(), "rb") (6 bytes apart), those at e3 and f2 fseek(file, 0, SEEK_END) and ftell(file), and file lies beyond 0x80 (15 bytes from one to the other, 12 if near), so a buffer lies on the stack. The call at c2 has 14 bytes of arguments, as a function that gets the stream and m_resource_name. Not known: the first call with 45 bytes in front of it and 52 behind, and what stands from 133 on; untried: a head with memset or a put of a version, and a loop with fread and sputn over the buffer
+
+## blacksmith_window
+
+- **tried** `t_blacksmith_window::t_blacksmith_window(const t_town *, const t_army *, t_adventure_frame *, t_window *)`<br>blacksmith_window.cpp; 0x1593 bytes, there 0x1562; 176 calls, there 175; ?, registers, frame, class; unchanged in: -<br>read again: the local of 4 bytes that nothing reads, which the note asks for, stands in the source now; nothing else changed
+
+## combat_ai_move_action
+
+- **tried** `generate_hide_in_castle_action(const t_combat_creature &)`<br>combat_ai_move_action.cpp; 0x32f bytes, there 0x32c; 27 calls, there 26; frame, signature, ?; unchanged in: -<br>read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands
+
+## combat_ai_ranged_area_action
+
+- **tried** `t_combat_ai_ranged_area_action::weigh_action(const t_combat_ai &)`<br>combat_ai_ranged_area_action.cpp; 0x1a0 bytes, there 0x16f; 19 calls, there 17; ?; unchanged in: 2.2<br>read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands
 
 ## combat_path_finder
 
@@ -132,6 +163,10 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 ## creature_info_window
 
 - **tried** `t_creature_info_window::t_creature_info_window(const t_screen_point &, const t_creature_array *, t_skill_mastery, t_layout, t_window *)`<br>creature_info_window.cpp; 0xb9f bytes, there 0xbae; 106 calls, there 108; ?, registers; unchanged in: 1.0, 2.2<br>tried 2026-12-26: all calls and all distances of 2002 but one byte (0xbad, there 0xbae: or al, 1 for or ecx, 1 at the portrait, a register) with four differences: an unused point at the top in place of portrait_position, t_screen_point portrait_position(0, 0) in front of ring_point and no zeros in front of the loop, ring = 0, and an unused point behind it in the loop. 1.0 to Complete have the zeros at the top and in front of the loop, so 2002 stood on a branch of its own; the form gives 90 in Complete. The register wants two loads more (or one less) of the same length anywhere between m_ring_bitmaps and the portrait; the guess ring = 0 has 10 bytes and no load, and ring = ring_images[0][i] there gives the register, but is 6 bytes too long. Eleven other spellings of the loops, the tables, the points and the reference: the register stays; untried: none
+
+## dialog_choose_lord
+
+- **tried** `t_dialog_choose_lord::t_dialog_choose_lord(const std::vector<t_hero *> &, t_abstract_town *, t_town_window *)`<br>dialog_choose_lord.cpp; 0x1bcb bytes, there 0x1b72; 253 calls, there 251; other parameters in 2002; ?, registers, frame; unchanged in: -<br>read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands
 
 ## dialog_file
 
@@ -169,6 +204,10 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 
 - **tried** `t_main_menu::net_join(const std::string &, const t_network_address &, const std::string &)`<br>main_menu.cpp; 0x65c bytes, there 0x4b2; 87 calls, there 53; other parameters in 2002; ?, registers, signature; unchanged in: 2.2<br>tried 2026-12-26: written after the 1.1 of July 2002 (0x708b80): the session as in net_host with start_join, two dialogs new t_basic_dialog(this) with title, text and cancel button, the answer in one int, m_message_dialog = 0 behind the first, net_drop("Join Abandoned") at the end: 52 of 53 calls at their distances. Left: between the last run_modal and net_drop 2002 has 33 bytes, a call on a member of the menu with an answer that is tested (as if (m_session) would be) and 10 to 15 bytes in front of it that 1.1 does not have. The function is Complete's own by now
 
+## options_dialog
+
+- **ideas** `t_options_dialog::create_checkboxes()`<br>options_dialog.cpp; 0xc56 bytes, there 0xc44; 119 calls; signature; unchanged in: -<br>read again: the text is as it was read, only a declaration that it uses has changed
+
 ## player
 
 - **tried** `t_player::write(std::streambuf &) const`<br>player.cpp; 0x2ca bytes, there 0x1ee; 23 calls, there 17; ?, class, registers; unchanged in: 2.2<br>tried 2026-12-26: 15 forms more of the loops and the first two statements on the text without the part of Complete: i in each loop, unsigned, short or unsigned char, ++i, i += 1, i != k, a while loop, *(m_keys + i), the version in a local, the cast in the argument, the name with a return: none moves the register; untried: none
@@ -176,6 +215,10 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 ## random_town
 
 - **tried** `t_random_town::preplacement(t_adventure_map &, int)`<br>random_town.cpp; 0x332 bytes, there 0x34d; 33 calls, there 34; ?, registers; unchanged in: 2.2<br>tried 2026-12-26: 449 single changes and their sums: none. Behind get_alignment() stand 15 bytes, a call, then 12 and the known 39: either add esp and the store of the answer (3 + 9), so a cdecl function that gives a town type, or a member of another object and the store of a local (12). No function of 2002 that the map names fits: of those that give a town type and are cdecl, link_alignment_to_town_type takes a link alignment, get_alignment a class, get_town_type a string; untried: none
+
+## report_combat_results
+
+- **tried** `post_combat_victor(t_creature_array &, t_player *, const t_creature_array &, const t_creature_array &, t_town *, t_adventure_frame *)`<br>report_combat_results.cpp; 0x3c8 bytes, there 0x441; 43 calls, there 50; other parameters in 2002; frame, ?, registers, signature; clue: param; unchanged in: 2.2<br>read again: the two pointers that the debug build sets to 0 stand in the source at the head, healer and visitor; nothing else changed
 
 ## simulated_combat
 
@@ -201,7 +244,6 @@ The debug build has a call, a block or a version of its own that the releases be
 - `t_adv_move_booster::ai_value(const t_adventure_ai &, const t_creature_array &, int) const` (adv_move_booster): another formula, though 1.1 of July 2002 has Complete's code: 13 forms with days as a float or an int behind ai_value() and both factors in the last line are equal to 2002, none of them is exact in 1.1; the factors are the same ones, so apart from rounding the value is the same
 - `t_adventure_event_set_owner::t_adventure_event_set_owner(t_army *, int)` (adventure_events_set_owner): compiled with one bool member set in front of m_object_id: equal to 2002 (0xca, 4 calls). Nobody calls the constructor in Complete, so which member it was has no witness and it is not in the source
 - `t_adventure_frame::replay_turn()` (adventure_frame): compiled 2026-12-26 in the form of 2002 with stand-ins: the size (0x26b) and all 29 calls at their distances. What 2002 has: no test of can_act; select_town(0) of one argument; in the block of m_replay_map only attach_replay_adventure_map() and one function of the map without arguments (2002 has t_adventure_map::start_event_playback()); behind the block (1) a local with a destructor that one call fills, with 17 bytes in front: the answer of a function of a member object with one local as argument, or of a function of the frame with more arguments: the list of the events; (2) one call with 5 bytes in front and nothing behind: a function of a global object without arguments, or one of a near pointer with a small constant; (3) m_playback = new t_adventure_event_playback(events), the object of 128 bytes or more, its constructor with the address of the local as only argument, which is the constructor of the map of 2002 (a list of events by reference); (4) t_handler finish = bound_handler(*this, &t_adventure_frame::replay_turn_finish) as a named local (as a temporary in the argument it is 9 bytes longer), handed by reference to a function that is called through m_playback->; (5) the destructors of the two locals. No start(), no set_allow_drags, no update(): Complete has another playback class behind a base class. Unknown calls: the function of (1), the one of (2), and the function of the playback that takes the handler
-- `t_adventure_frame::t_adventure_frame(t_adventure_map *, t_window *)` (adventure_frame): compiled 2026-12-26 in the form of 2002 as a class of its own behind the source, with stand-ins for what is not known: the size (0x651) and all 74 calls at their distances. What 2002 has: (1) three base classes with a table of virtual functions, the third with a destructor (the callback of the session, by the destructor of 2002); (2) 37 members with a constructor, all with a destructor; the 19th takes a parameter (m_session(session), the member of t_counted_thread_safe_ptr&lt;t_network_session> that the order of the inline functions shows behind the mini map), the 20th an allocator (a list), the 25th a small constant; (3) the body begins with one call that has 5 bytes in front and nothing behind: a member function of the frame, the map, the parent or the session with one small constant, or one of a global object without arguments; which, is not known; (4) then m_team_view and m_map, and the text of Complete without m_cheat_menu_removed, m_shroud_turned_on, m_full_update_needed, m_in_combat, m_updates_held, m_update_needed and the whole block of the network; (5) in front of m_path_finder = 0 three stores of 36 bytes: one bool and two numbers, or three pointers; (6) behind the hourglass one bool and a function of the frame without arguments, or a number and a plain function; then move_memory_window_to_front; (7) the animated window of the sample cursor is kept in a local of 4 bytes that nothing reads: that makes the 13 bytes and the frame larger than 0x80, which the prologue of 2002 has. (7) stands in the source of Complete now, exact with both compilers; the rest is what Complete changed (another network layer) or names an unknown function. Unknown calls: (3) and the function of (6)
 - `t_adventure_map::set_current_player(int)` (adventure_map): compiled with one more question in the condition (0x11 bytes, a call without arguments that returns a bool): equal, 6 calls; by its length it is asked of player or of this. Which one cannot be told; 2.2 has the code of Complete
 - `t_adventure_path_finder::search_to(const t_adv_map_point *, unsigned int, t_handler_2<const t_adventure_path_point &, bool &>)` (adventure_path_finder): compiled 2026-12-26 with other words in the three places that were left: equal to 2002, the size and every call. (1) The condition of the trigger has one test of 12 bytes and one of 11: with m_path_type != k_path_search_wandering and step.to.move_cost &lt;= limit (a far local against a near parameter) it is equal, in either order; a global bool has 12 here (no eax), and the bools that nothing reads do not fit. So Complete changed this condition, or 2002 compares something else of this shape; which, the sizes do not say. (2) The two assertions: their tests have 12 and 8 bytes and load one register together, counted by the instructions behind them that are a byte longer or shorter with another register (check_water, get_terrain, the operator of the map, push). The test of 8 bytes always loads one, so the test of 12 loads none: it is no bool of the frame and no member behind the pointer data (one load each, compiled: the places behind move), and no bit behind a near pointer (two). It compares values of the frame with numbers: two near ones against a small number, joined (destination == 0 \|\| limit == 0 is equal, so is destination against destination_data), or one far number against a large one (step.from.adjusted_move_cost &lt; 1000000 is equal). The test of 8 is two near values against each other or the first member behind a near pointer. The words in the source stay the guess they were (15 and 17 bytes): no natural sentence of 8 bytes was found, so nothing is changed there. Not known: what the assertions say and what the 11 bytes compare
 - `ai_value_of_bless_spell(const t_hero *, t_spell, const t_creature_array *)` (ai_value): 2002 has four case blocks more with values that stand elsewhere too (two in front of the health boost, one behind it, one in front of vampiric touch); with divine aura, divine protection, holy armor and stoneskin apart it is equal, but Complete's blocks then stand in another order: Complete's grouping is the present one; compiled so: equal
@@ -222,7 +264,7 @@ The debug build has a call, a block or a version of its own that the releases be
 
 ## Doubt: called a change of Complete, but 1.1 has the code
 
-In 11 of the 1,198 functions that Complete changed by their notes, the program of July 2002 has Complete's code to the byte. So the release did not change. Either the difference leaves no trace in a release, as an assertion or a test that the call makes itself, or the branch of 2002 changed the function and Complete does not descend from that, or the form is ours to find.
+In 11 of the 1,188 functions that Complete changed by their notes, the program of July 2002 has Complete's code to the byte. So the release did not change. Either the difference leaves no trace in a release, as an assertion or a test that the call makes itself, or the branch of 2002 changed the function and Complete does not descend from that, or the form is ours to find.
 
 - `t_adventure_event_update::write(std::streambuf &)` (adventure_events_update): m_has_new_model is Complete's, else equal to 2002; compiled so: equal
 - `t_saved_combat::get_battlefield()` (adventure_map): changed: as in 2002, only the member's place differs

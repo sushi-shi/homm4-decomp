@@ -310,6 +310,12 @@ void t_button::set_pressed(bool pressed)
 	set_image();
 }
 
+// Writes the text, centred, on every picture that the button has: on the disabled one in its
+// own colour, on the two highlighted ones in the highlighted colour, on the released and the
+// pressed one in the plain colour. A picture whose bitmaps give a rectangle for the text gets
+// it there in a font as high as the rectangle. A picture without one takes over the rectangle
+// and the font of the picture before it, and the first starts with the whole released picture
+// and the font of the caller, which is changed along the way.
 VA(0x005a1380, 0xa81)
 void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_pixel_24 const& color,
                         t_pixel_24 const& highlighted_color, t_pixel_24 const& disabled_color, bool has_drop_shadow,

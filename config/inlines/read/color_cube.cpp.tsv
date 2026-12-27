@@ -1,2 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+-::t_color_order::operator()(t_color_count *, t_color_count *)	e9d87ec2d7be	read: dead in retail, the names are the debug build's; one comparison
+-::t_color_order::t_color_order(int)	ffd5f1fa6e8d	read: dead in retail, the names are the debug build's; one member set

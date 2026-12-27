@@ -195,7 +195,16 @@ class Census:
         bounds: dict[int, int | None] = {start: None}
         switches: set[int] = set()
         front: Instruction | None = None
-        while work:
+        held: set[int] = set()              # behind a call, where only a dword of the data says that a function starts
+        while work or held:
+            if not work:
+                # Such a dword is a number when the function goes on behind it: a grey, 0x606060, in the editor.
+                inside = {at for at in held if at < body.end}
+                held -= inside
+                if not inside:
+                    break
+                for at in inside:
+                    heapq.heappush(work, (at, "branch"))
             at, how = heapq.heappop(work)
             if at in body.sites:
                 continue
@@ -242,6 +251,8 @@ class Census:
                 if step.flow in ("jump", "end"):
                     break
                 if self.gap(following) or (step.flow == "call" and following in self.starts):
+                    if self.starts.get(following) == "data":
+                        held.add(following)
                     break               # code behind a call that never returns
                 at = following
                 if at >= limit:

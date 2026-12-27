@@ -101,6 +101,10 @@ bool t_combat_context_coliseum::allows_auto_arrange(bool is_defender) const
 	return !is_defender;
 }
 
+// The hero goes back from the fight into its place in the army. After a win the coliseum counts
+// as visited by the hero, who gets as much experience as its present level is long; a player
+// is told so, and after a loss sees the text for that. If the army is left with only dead, its
+// artifacts go into a pile at its place, one that lies there already or a new one.
 VA(0x005ea0e0, 0x7ce)
 void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 {

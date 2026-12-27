@@ -23,7 +23,7 @@ recharge_wands(t_combat_creature &)	30827ff1fda9	equal to 2002
 set_shadow(bool, const char *, t_counted_ptr<t_abstract_combat_object> &, t_combat_creature &)	6d0b1b87be02	the third argument of t_stationary_combat_object is Complete's (two bytes); compiled without it: equal, 28 calls
 t_abstract_combat_creature::t_spell_effect::t_spell_effect()	b6290ddeab9a	equal to 2002
 t_combat_creature::add_creatures(int)	a1f8273152d4	equal to 2002
-t_combat_creature::add_damage(int, t_combat_creature *, bool, bool, const t_combat_action_message &)	d1d82302b3fe	compiled with random(10) < get_luck() and random(10) < -get_luck() for the generator of the battlefield, and damage -= damage >> 2 for good luck: equal. One variable hits serves the protector and the creature itself; before: 2002 rolls twice, random(10) < get_luck() and random(10) < -get_luck(); left with that: 2 bytes less where good luck changes the damage, 9 bytes less in front of the t_handler of t_martyr_action, both not known
+t_combat_creature::add_damage(int, t_combat_creature *, bool, bool, const t_combat_action_message &)	212dee6f06cb	read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands; before: compiled with random(10) < get_luck() and random(10) < -get_luck() for the generator of the battlefield, and damage -= damage >> 2 for good luck: equal. One variable hits serves the protector and the creature itself; before: 2002 rolls twice, random(10) < get_luck() and random(10) < -get_luck(); left with that: 2 bytes less where good luck changes the damage, 9 bytes less in front of the t_handler of t_martyr_action, both not known
 t_combat_creature::add_influence(t_combat_creature *, const t_creature_influence_bonus &)	a8d230611057	equal to 2002
 t_combat_creature::add_martyr_client(t_counted_ptr<t_combat_creature>)	f4e5c4704c84	equal to 2002
 t_combat_creature::add_poison(int, const t_combat_creature &)	0c43a2b80027	equal to 2002
@@ -38,13 +38,13 @@ t_combat_creature::can_retaliate(const t_combat_creature &, bool, int) const	ff6
 t_combat_creature::can_use_rebirth() const	a92e275e7a01	can_affect(k_spell_rebirth, *this) is Complete's; compiled without it: equal, 7 calls
 t_combat_creature::change_active_spell_effect()	39fb677d4799	equal to 2002
 t_combat_creature::change_spell_points(int)	eaa6225218e8	equal to 2002
-t_combat_creature::check_blocking()	0e03e0c4b69a	compiled without the battlefield's generator and its ids, with random(100): equal
+t_combat_creature::check_blocking()	34eccbc84251	read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands; before: compiled without the battlefield's generator and its ids, with random(100): equal
 t_combat_creature::check_cowardice(const t_combat_creature &) const	5c86bd3a0fc2	equal to 2002
 t_combat_creature::check_flinch(const t_combat_action_message &)	903591ac5a87	equal to 2002
 t_combat_creature::check_guardian_robe()	258a12de7535	equal to 2002
 t_combat_creature::check_influence(t_combat_creature *)	32742cae948b	equal to 2002
 t_combat_creature::check_influences()	77ec2e0eb915	equal to 2002 and exact: m_spell_effects[spell] written out each time; that it needed two references is out of date; before: 2002 has m_spell_effects[spell] written out, exact with RTM; SP5 needs the two references (85.64 without them); compiled so: equal, 46 calls
-t_combat_creature::check_morale()	2150f5128568	compiled without the battlefield's generator and its ids, with random(1, 10): equal
+t_combat_creature::check_morale()	2f46c1df1c59	read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands; before: compiled without the battlefield's generator and its ids, with random(1, 10): equal
 t_combat_creature::clear_ai_variables()	0e265e981c49	equal to 2002
 t_combat_creature::clear_all_spells(const t_combat_action_message &)	7ab26bfa784b	equal to 2002
 t_combat_creature::clear_bindings()	d0bb27fc7c19	equal to 2002
@@ -84,7 +84,7 @@ t_combat_creature::get_combat_movement() const	2e38d7095d52	equal to 2002
 t_combat_creature::get_combat_value() const	b86da97c46d8	equal to 2002
 t_combat_creature::get_const_object() const	53dedd0ef0a7	equal to 2002
 t_combat_creature::get_controller() const	7409e32b1a09	equal to 2002
-t_combat_creature::get_damage(const t_attackable_object &, bool, int, t_wall_bonus) const	c07264cc01ad	compiled without the battlefield's generator and its ids, with random(low, high): equal
+t_combat_creature::get_damage(const t_attackable_object &, bool, int, t_wall_bonus) const	458d1270c92c	read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands; before: compiled without the battlefield's generator and its ids, with random(low, high): equal
 t_combat_creature::get_damage_decrease_ai_value(double) const	ef481693cc6e	equal to 2002
 t_combat_creature::get_damage_decrease_ai_value(double, bool) const	b9eaf8a28735	equal to 2002
 t_combat_creature::get_damage_done_limit(bool) const	445d721ef7ff	equal to 2002
@@ -160,7 +160,7 @@ t_combat_creature::has_missile_spells() const	b43315539e72	equal to 2002
 t_combat_creature::has_nonmissile_damage_spells() const	2a88a1188138	equal to 2002
 t_combat_creature::increase_permanent_death_count(int)	f3acdb09e328	compiled with the test of the guardian angel that stood here up to version 2.2 (its power or count comes off again, whichever is less): equal, 0x78 bytes
 t_combat_creature::increase_spell_points(int)	eaa6225218e8	equal to 2002
-t_combat_creature::initialize()	19cd0e3925ba	m_battlefield_id = 0 is Complete's (13 bytes); compiled without it: equal
+t_combat_creature::initialize()	d7b26b0fb138	read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands; before: m_battlefield_id = 0 is Complete's (13 bytes); compiled without it: equal
 t_combat_creature::interferes(const t_combat_creature &) const	288ab2f5b107	equal to 2002
 t_combat_creature::interferes(const t_map_point_2d &, int, const t_combat_creature &, const t_map_point_2d &) const	1e283d4d8fc8	equal to 2002
 t_combat_creature::is_alive() const	283a2e3ca49a	equal to 2002
@@ -191,7 +191,7 @@ t_combat_creature::preload_flinch(const t_combat_creature &)	96fb3c2a6eb4	equal 
 t_combat_creature::process_new_turn()	c17446ab28bf	equal to 2002
 t_combat_creature::project_interference_bonus(int) const	5a2dd3c755b4	equal to 2002
 t_combat_creature::project_ranged_damage(const t_combat_creature &, int &, const t_combat_creature *&) const	1bf6f77b3536	equal to 2002
-t_combat_creature::read(t_combat_reader &)	ed5d0e48de83	compiled without the creature id and without the repair of the sanctuary for old saved games, both of Complete: equal
+t_combat_creature::read(t_combat_reader &)	53d44eea358f	read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands; before: compiled without the creature id and without the repair of the sanctuary for old saved games, both of Complete: equal
 t_combat_creature::refresh_label_position(bool)	2f324a44fe02	equal to 2002
 t_combat_creature::remove_from_map()	667765811ee0	equal to 2002
 t_combat_creature::remove_from_tower()	f82fb0a7c5c1	equal to 2002
@@ -218,11 +218,11 @@ t_combat_creature::show_angels(t_window *, int)	93834552bdf3	equal to 2002
 t_combat_creature::show_morale_animation()	26f4988f479c	equal to 2002
 t_combat_creature::show_resurrection(const t_combat_action_message &)	8ff98d21511d	equal to 2002
 t_combat_creature::t_combat_creature(t_battlefield &)	af7a8151b28f	equal to 2002
-t_combat_creature::t_combat_creature(t_battlefield &, t_creature_stack *, int, const t_creature_array *, double, bool)	a657847a64ce	compiled with the player as last argument, handed on to the base class in the place of the magic dampener, and without the creature id: equal
+t_combat_creature::t_combat_creature(t_battlefield &, t_creature_stack *, int, const t_creature_array *, double, bool)	56f128c2f19d	read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands; before: compiled with the player as last argument, handed on to the base class in the place of the magic dampener, and without the creature id: equal
 t_combat_creature::transfer_spells(t_creature_stack *)	a9af69e426eb	equal to 2002
 t_combat_creature::update_retaliation(int)	79e7b7c051e7	equal to 2002
 t_combat_creature::use_guardian_angel()	217a25129f99	equal to 2002
-t_combat_creature::write(t_combat_writer &) const	6d15fe9b6045	the creature's id is Complete's; compiled without it: equal, 73 calls
+t_combat_creature::write(t_combat_writer &) const	7bea565bbe45	read again: the creature's number is m_battlefield_id now, and m_is_defending is written as signed char; no call came or went; before: the creature's id is Complete's; compiled without it: equal, 73 calls
 t_combat_creature_ai_data::clear()	c391fcfdb9fa	equal to 2002
 t_combat_creature_ai_data::t_combat_creature_ai_data()	260165dd344e	equal to 2002
 t_creature_influence::t_creature_influence(const t_creature_influence_bonus &, t_combat_creature *)	c518177f4d3b	equal to 2002

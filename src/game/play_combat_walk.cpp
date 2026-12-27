@@ -152,6 +152,13 @@ void t_play_combat_walk::enter_tower()
 		begin_move();
 }
 
+// Walks the creature along its path, one frame for every delay that has passed. The path is
+// kept backwards: the index counts down and the first entry is the goal. A point with another
+// direction takes one call in which the creature only turns, and a point inside a tower hands
+// over to enter_tower(). The start-up, the counted turns of the walk animation and the stop
+// each move the creature by their share of the path; after the last frame of the stop it is set
+// exactly on the goal, and the next call, which finds it standing, returns its influence, lets
+// the gate close and calls the handler.
 VA(0x007defd0, 0x3de)
 void t_play_combat_walk::on_idle()
 {

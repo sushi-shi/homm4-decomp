@@ -236,6 +236,11 @@ t_creature_bank::t_creature_bank(t_stationary_adventure_object const& other)
 	}
 }
 
+// A visit by an owned army: the bank is marked as visited by that player, and an empty one only
+// says so. A human is asked whether to attack; the guards are named with rough numbers unless the
+// player's information about the bank is advanced or better, and from expert on the estimated
+// outcome of the fight is added. A computer player is not asked and fights at once. The music stops
+// for the bank's sound and comes back after the question.
 VA(0x00648980, 0x8ba)
 void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                        t_adventure_frame* frame)
@@ -593,6 +598,10 @@ int t_creature_bank::create_artifacts(int value)
 	return value - rest;
 }
 
+// Makes the stored artifacts agree with the wanted number of each kind of reward. Artifacts the
+// bank already holds are kept as long as their kind still has room; the others go back to the map's
+// pool. Then the missing ones are drawn at random. A scroll of level N is drawn like a parchment of
+// level N; only the artifact made from the spell differs.
 VA(0x0064a140, 0xcf0)
 void t_creature_bank::create_artifacts(int* counts)
 {

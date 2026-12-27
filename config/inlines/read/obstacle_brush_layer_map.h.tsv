@@ -1,3 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_obstacle_brush_layer_map::get_max_layer() const	466d39d5fd8a	new in Complete
+t_obstacle_brush_layer_map::get_layers() const	0dc1ae2cef14	read: one statement, nothing that could be a helper written out
+t_obstacle_brush_layer_map::get_max_layer() const	44c84e9a82b4	read again: a getter of one member; new in Complete; before: new in Complete
+t_obstacle_brush_layer_map::set_layer(const t_level_map_point_2d &, int)	2582723116ba	read: one statement, nothing that could be a helper written out
+t_obstacle_brush_layer_map::t_obstacle_brush_layer_map(int, int, int)	092a17679491	read: one statement, nothing that could be a helper written out

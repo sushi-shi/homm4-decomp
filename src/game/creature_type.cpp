@@ -7,6 +7,10 @@
 
 namespace
 {
+	// The keyword of every creature, as the game's tables, the adventure object types and the saved
+	// script actions spell it. Looking one up ignores case, and an unknown keyword gives no
+	// creature. The order of the rows has no effect; they follow the alphabet except for a few,
+	// among them the seven at the end.
 	DATA_AT(0x00985570)
 	t_char_ptr_pair const k_creature_keywords[] = {
 		{ k_creature_air_elemental, "air elemental" },

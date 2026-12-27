@@ -92,6 +92,11 @@ void t_host_game::load_saved_game_clicked(t_button* button)
 		close();
 }
 
+// Takes the host's entries into a new game description, or says what is wrong and puts the
+// cursor into that field: the session name, then the player name, must have something after
+// their leading spaces, and the port, when the dialog shows one, must be a number other than
+// zero (a hidden port is stored as zero). Only a valid set is remembered in the configuration,
+// and there with the texts as typed, leading spaces included.
 VA(0x006cb3c0, 0x6f7)
 bool t_host_game::create_game_info()
 {
@@ -194,6 +199,10 @@ t_screen_rect t_host_game::find_rect(std::string const& name) const
 	return layer->get_rect();
 }
 
+// Builds the dialog for hosting a game. Every field starts with what the configuration
+// remembers from the last time; without that the port is 4377, the number of players the
+// maximum, the names are their own captions and the password is empty. The port field and its
+// background are left out when the port is hidden.
 VA(0x006cbf00, 0x1ff9)
 void t_host_game::create_windows(t_window* parent)
 {

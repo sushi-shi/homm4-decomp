@@ -185,6 +185,11 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 	set_size_from_children();
 }
 
+// Builds the window of the town's transformer. With a visiting army the army's row stands one
+// ring's height below the place of the garrison's row and the two join as an upper and a lower
+// row; without one the garrison has a single row and a picture covers the empty place. A slot
+// can be chosen only if it holds creatures of the local player that are not heroes and not
+// mechanical, undead or elemental.
 VA(0x0084bab0, 0xe07)
 t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* parent, t_town* town, t_army* army)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(parent->get_adventure_frame())

@@ -201,8 +201,8 @@ def debug_units() -> list[tuple[str, str, bool]]:
 @cache
 def shapes() -> list[Shape]:
     """The game's functions of the debug build, in the order of its objects."""
-    rows, found = rows(SYMBOLS / "shapes.tsv"), []
-    for row, after in zip(rows, [*rows[1:], None]):
+    table, found = rows(SYMBOLS / "shapes.tsv"), []
+    for row, after in zip(table, [*table[1:], None]):
         # Ordinary functions of an object follow each other without a gap. Behind the last one, and behind
         # each inline function, the linker filled up to the next multiple of 16.
         last = row["kind"] == "inline" or after is None or after["kind"] == "inline" or after["unit"] != row["unit"]

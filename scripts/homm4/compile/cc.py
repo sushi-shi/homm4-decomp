@@ -24,8 +24,8 @@ import struct
 from functools import cache
 from pathlib import Path
 
-from homm4.core import image, tsv, wine
-from homm4.core.project import ROOT, directx, find_ci, includes, sources, toolchain
+from homm4.core import image, tables, tsv, wine
+from homm4.core.project import ROOT, directx, find_ci, includes, sources, toolchain, toolchain_includes
 
 BASE = ROOT / image.path("build/objdiff/base")
 DEBUG = ROOT / "build/debug"
@@ -61,7 +61,7 @@ def headers(source: Path) -> list[Path]:
 
 def clock(unit: str) -> int:
     """The second at which the unit was compiled, where an unnamed namespace proves it."""
-    return next((int(row["second"]) for row in tsv.read(TIMES) if row["unit"] == unit), CLOCK)
+    return next((int(row["second"]) for row in tables.rows(TIMES) if row["unit"] == unit), CLOCK)
 
 
 def key(unit: str, files: list[Path], command: list[str], second: int) -> str:
@@ -79,7 +79,8 @@ def search(compiler: str) -> str:
     """INCLUDE: the DirectX SDK in front of Visual C++, as the SDK's own dxsetenv.bat has it. The game's headers are not in it: they
     stand beside the sources, where `#include "x.h"` looks first."""
     folders = [folder for folder in includes() if folder not in wine.GAME_FOLDERS]
-    return ";".join(map(wine.drive, [*folders, directx() / "include", toolchain(compiler) / "include"]))
+    return ";".join(map(wine.drive, [*folders, directx() / "include", toolchain(compiler) / "include",
+                                     *(toolchain(compiler) / folder for folder in toolchain_includes())]))
 
 
 def inputs(unit: str) -> list[Path]:

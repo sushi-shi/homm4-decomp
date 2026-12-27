@@ -1,2 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+get_differing_points(const t_isometric_map<int> &, const t_isometric_map<int> &)	dffb06eb7030	read: only the editor calls it; the loops ask get_row_start and get_row_end, nothing written out

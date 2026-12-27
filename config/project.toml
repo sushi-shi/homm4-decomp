@@ -75,6 +75,10 @@ image_base = 0x400000
 [inputs.editor-3_0]
 name = "Campaign editor of Complete 3.0 (English GOG)"
 image = "editor"
+# Where its makers compiled it, and the folders of ours with its own sources and headers beside those of the game: the copies of
+# the game's files stood in the same folder (the names of its unnamed namespaces, C:\Work\campaign_editor\x.cpp).
+folder = "Work/campaign_editor"
+sources = "campaign_editor"
 optional = true
 path = "build/orig/editor-3.0/campaign_editor.exe"
 size = 4513792

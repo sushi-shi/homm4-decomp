@@ -227,6 +227,10 @@ void t_center_map_window::center_view(t_screen_point point)
 	m_adventure_map_window->center_view(point);
 }
 
+// Builds the kingdom overview of a player, centred in the parent. Each resource shows what the
+// kingdom owns and, as "amount/day", what it earns on the present day, both shortened to fit; a
+// right click on its icon gives the text of that income. The lists of armies, heroes and towns
+// are all built here, and the window opens on the towns.
 VA(0x00752180, 0x1739)
 t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventure_frame* frame, t_player* player)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame)
@@ -346,6 +350,10 @@ void t_kingdom_overview_window::create_army_list_screen()
 	m_army_highlight = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_army_list_window);
 }
 
+// One row of the army list: the leader's portrait, the seven creature slots, in which stacks
+// can be dragged only if the player may act now, and a small map of the army's level with a
+// marker on its tile. Every row is made at the place of "army_1". Portrait and small map share
+// the click that selects the army; only the portrait has a double click.
 VA(0x00753db0, 0xa43)
 void t_kingdom_overview_window::create_army_frame(t_army* army, int index)
 {
@@ -699,6 +707,10 @@ void t_kingdom_overview_window::create_hero_list_screen()
 		hero_portrait_clicked(0, 0);
 }
 
+// One row of the hero list, made at the place of "hero_1": the portrait with the biography on
+// right click, the name and the hero's primary skills as icons of 52 pixels, as many as the
+// layout has rows for. The toggle button around the portrait only shows the selection and takes
+// no clicks. The position passed in is kept beside the row.
 VA(0x00756ec0, 0xc3b)
 void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_point_2d position, int index)
 {

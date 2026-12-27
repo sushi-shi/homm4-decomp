@@ -17,7 +17,7 @@ from homm4.build import configure, marks
 from homm4.cleanliness import debt
 from homm4.compare import normalize
 from homm4.compile import claim_comments
-from homm4.core import hold, tables, tsv
+from homm4.core import hold, image, tables, tsv
 from homm4.core.project import ROOT
 from homm4.delink import targets
 from homm4.match import status
@@ -79,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     status.movements(units)
     for unit in units:
         findings(unit)
-        for line in marks.wrong(unit):
+        for line in marks.wrong(unit) if image.IS_GAME else ():     # that table is the game's
             print(f"[build]   {line}")
     for line in debt.devices(units):
         print(f"[build] {line}")

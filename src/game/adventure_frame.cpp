@@ -264,6 +264,9 @@ static t_external_string const k_text_eliminated("eliminated.adventure_map");
 
 namespace
 {
+	// The keys of the commands of the adventure map. Each is the first character of a text of the
+	// game, so a translation can change it. New scenario, new campaign, load, save, options,
+	// quit, restart and the main menu want Alt held; the others are plain keys.
 	DATA_AT(0x00a98f00)
 	t_external_string const k_hot_key_new_scenario("new_scenario.hot_keys");
 	DATA_AT(0x00a98ee8)
@@ -900,6 +903,12 @@ static t_external_string const k_text_retire_confirm_password("retire_confirm_pa
 DATA_AT(0x00a98b10)
 static t_external_string const k_text_retire_error_one_human("retire_error_one_human");
 
+// The current player gives up and the computer takes the side over. Refused if no other human
+// is left in the game. If the next human plays at another machine, the sides with the network
+// id of the one who retires become computer players under the id of that machine and the turn
+// is handed over; otherwise the next human takes the seat here, the computer plays the rest of
+// the retired side's turn and the turn ends. If no other human plays at this machine, the game
+// ends here and goes to the main menu.
 VA(0x004a7f80, 0x56d)
 void t_adventure_frame::retire()
 {
@@ -1249,6 +1258,11 @@ t_button* t_adventure_frame::create_button(char const* name, t_button_cache cons
 	return button;
 }
 
+// The buttons of the right panel. Except for the system menu, each one stands where the frame's
+// bitmaps have a layer of its name and is left out if they have none; the game menu button is
+// made at "gold_background" and again at "game_menu_button". The surface button starts hidden,
+// and the underground button is disabled on a map with one level. The hourglass, hidden at
+// first, goes to the place of the end turn button, or of the last layer found if there is none.
 VA(0x004aa200, 0x1a9d)
 void t_adventure_frame::create_buttons()
 {
@@ -1805,6 +1819,11 @@ static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town*
 	return result;
 }
 
+// Sets the caravans that have arrived and are still left down as armies beside their towns. In
+// one round the caravans to a town share one new army; those that do not fit wait for the next
+// round, which starts another army, until all stand there, no place near the town is free or
+// the player has the most armies allowed. That limit does not count at a town that is no longer
+// the player's. Towns and counts come back in two groups: the player's own and the others.
 VA(0x004af740, 0x50b)
 void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_town_list& occupied_towns, int& occupied_count,
                                                                            t_town_list& full_towns, int& full_count,
@@ -2211,6 +2230,12 @@ void t_adventure_frame::set_day(int day)
 	m_day_window->new_day(day);
 }
 
+// Passes the turn on until a human at this machine is to play. The turns of the computer run
+// here one after another (caravans, timed events, then its moves), and for a player at another
+// machine the turn is handed over and the frame starts to play back what that player does.
+// With is_resumed the first round leaves out the end of the previous turn, the change of the
+// player and the start of the new turn. The game saves itself at the start of a human's turn,
+// and after a computer's turn only in auto play.
 VA(0x004b2ce0, 0x4cb)
 void t_adventure_frame::do_end_turn(bool is_resumed)
 {
@@ -3148,6 +3173,11 @@ static bool possible_skill_cheat(t_hero* hero, t_skill_type primary_skill)
 	return false;
 }
 
+// The cheat that teaches the hero in the slot a skill: a menu of the nine primary skills, then
+// of the skills under the chosen one, then of the levels above the hero's. A primary skill is
+// left out if all its skills are at grandmaster, or if the hero lacks it and has the most
+// primary skills allowed. The first two menus are skipped if they have one entry. The nine
+// names here are fixed English and no texts of the game.
 VA(0x004b7440, 0xfe8)
 void learn_skill_cheat(t_army* army, int slot, t_window* window)
 {
@@ -3667,6 +3697,8 @@ void disable_newer_creature_cheats()
 	}
 }
 
+// Turns a command of the cheat menu into the artifact that it gives, in its default form. The
+// adventure map and the army dialogs both ask here. False if the command is none of these.
 VA(0x004bbc50, 0x19c1)
 bool create_artifact_cheat(int command, t_artifact& artifact)
 {

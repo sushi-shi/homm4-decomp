@@ -29,6 +29,8 @@ release. Machine code may change.
   behavior against the reference where possible.
 - Change only the lines that a change needs. Each export of the generated
   branch is merged in here, and reformatted code conflicts with it.
+- A page links to files of this branch only. Link another branch as a whole, and
+  only where the text is about that branch.
 
 ## Where changes go
 
@@ -36,6 +38,7 @@ Base compatible engine PRs on `engine-complete-3.0`. Correct a mistake in
 the reconstruction on `decomp-complete-3.0` first. The generated
 `source-complete-3.0` is the byte-exact reference.
 
-The [publication commands](https://github.com/sushi-shi/homm4-decomp/blob/decomp-complete-3.0/docs/tooling/ripple.md)
-run from a checkout of `decomp-complete-3.0`. Merge source into engine and
-adapt incoming fixes to the hand-edited code. Never regenerate this branch.
+`homm4 ripple` carries changes between the branches. It runs from a checkout of
+`decomp-complete-3.0`, which has its description in `docs/tooling/ripple.md`.
+Merge source into engine and adapt incoming fixes to the hand-edited code.
+Never regenerate this branch.

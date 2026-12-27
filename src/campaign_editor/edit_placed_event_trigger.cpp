@@ -31,7 +31,7 @@ namespace
 		virtual void OnOK();
 
 	private:
-		t_owned_ptr<DLGTEMPLATE>         m_template;
+		t_dialog_template                m_template;
 		t_editor_placed_event_trigger&   m_object;
 		t_edit_adv_object_context const& m_context;
 		bool                             m_changed;

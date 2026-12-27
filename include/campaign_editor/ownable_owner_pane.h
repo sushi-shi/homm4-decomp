@@ -1,7 +1,7 @@
 #ifndef OWNABLE_OWNER_PANE_H
 #define OWNABLE_OWNER_PANE_H
 
-#include "owned_ptr.h"
+#include "dialog_template_data.h"
 #include "player_color.h"
 
 class t_edit_adv_object_context;
@@ -22,7 +22,7 @@ protected:
 private:
 	t_player_color&                  m_owner; // follows the buttons with each UpdateData
 	t_edit_adv_object_context const& m_context;
-	t_owned_ptr<DLGTEMPLATE>         m_template;
+	t_dialog_template                m_template;
 	CButton                          m_no_player_button;
 	CButton                          m_red_button;
 	CButton                          m_blue_button;

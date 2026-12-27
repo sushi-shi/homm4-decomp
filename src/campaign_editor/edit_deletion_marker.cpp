@@ -35,7 +35,7 @@ namespace
 		t_editor_deletion_marker&        m_object;
 		t_edit_adv_object_context const& m_context;
 		bool                             m_changed;
-		t_owned_ptr<DLGTEMPLATE>         m_template;
+		t_dialog_template                m_template;
 		CComboBox                        m_name_box;
 	};
 }

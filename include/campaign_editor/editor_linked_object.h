@@ -38,6 +38,7 @@ public:
 	}
 	void set_linked_player(t_player_color player)
 	{
+		m_link_type = k_link_player;
 		m_linked_player = player;
 	}
 	bool write(std::streambuf& stream) const;
@@ -59,7 +60,7 @@ public:
 	}
 
 	void               export_text(std::ostream& stream) const;
-	std::string const& get_linked_town_name() const
+	std::string        get_linked_town_name() const
 	{
 		return m_linked_town_name;
 	}
@@ -73,6 +74,7 @@ public:
 	}
 	void set_linked_town_name(std::string const& name)
 	{
+		set_link_type(k_link_town);
 		m_linked_town_name = name;
 	}
 	bool write(std::streambuf& stream) const;

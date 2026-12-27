@@ -36,15 +36,15 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
-		t_editor_gateway&        m_object;
-		bool                     m_changed;
-		t_owned_ptr<DLGTEMPLATE> m_template;
-		bool                     m_is_custom;
-		bool                     m_ok_enabled;
-		CButton                  m_ok_button;
-		CButton                  m_random_button;
-		CButton                  m_custom_button;
-		CEdit                    m_name_edit;
+		t_editor_gateway& m_object;
+		bool              m_changed;
+		t_dialog_template m_template;
+		bool              m_is_custom;
+		bool              m_ok_enabled;
+		CButton           m_ok_button;
+		CButton           m_random_button;
+		CButton           m_custom_button;
+		CEdit             m_name_edit;
 	};
 }
 

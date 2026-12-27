@@ -8,3 +8,11 @@ rva	kind	unit	name
 0x252730	function	-	_malloc
 0x11d8f0	function	edit_gateway	?GetMessageMap@t_gateway_properties_dialog@?%C:\Work\campaign_editor\edit_gateway.cpp456826267@@MBEPBUAFX_MSGMAP@@XZ
 0x132d10	function	edit_sign	?GetMessageMap@t_sign_properties_dialog@?%C:\Work\campaign_editor\edit_sign.cpp150149474@@MBEPBUAFX_MSGMAP@@XZ
+0x1ca640	function	linked_object_link_pane	?GetMessageMap@t_linked_object_link_pane@@MBEPBUAFX_MSGMAP@@XZ
+0x215dc0	function	patrol_info_pane	?GetMessageMap@t_patrol_info_pane@@MBEPBUAFX_MSGMAP@@XZ
+0x127f60	function	edit_obelisk_marker	?GetMessageMap@t_marker_properties_dialog@?%C:\Work\campaign_editor\edit_obelisk_marker.cpp161764614@@MBEPBUAFX_MSGMAP@@XZ
+0x12ed60	function	edit_random_altar	?GetMessageMap@t_random_altar_properties_dialog@?%C:\Work\campaign_editor\edit_random_altar.cpp298241553@@MBEPBUAFX_MSGMAP@@XZ
+0x131ec0	function	edit_shrine	?GetMessageMap@t_shrine_properties_dialog_base@?%C:\Work\campaign_editor\edit_shrine.cpp1706419519@@MBEPBUAFX_MSGMAP@@XZ
+0x22ba80	function	select_spell	?GetMessageMap@t_select_spell_dialog@?%C:\Work\campaign_editor\select_spell.cpp2526116668@@MBEPBUAFX_MSGMAP@@XZ
+0x22b610	function	select_skill	?GetMessageMap@t_select_skill_dialog@?%C:\Work\campaign_editor\select_skill.cpp1791619065@@MBEPBUAFX_MSGMAP@@XZ
+0x1be3e0	function	enter_string	?GetMessageMap@t_enter_string_dialog@?%C:\Work\campaign_editor\enter_string.cpp233909932@@MBEPBUAFX_MSGMAP@@XZ

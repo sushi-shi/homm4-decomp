@@ -151,7 +151,7 @@ editor_campaign	0x16e7d0	-	ours
 editor_carryover_hero	0x170b80	-	ours
 unit_171ac0	0x171ac0	-	-
 editor_coliseum	0x1720f0	-	ours
-editor_conservatory	0x172530	-	ours
+editor_conservatory	0x1725d0	-	ours
 editor_continuous_event	0x173c60	-	ours
 editor_creature_dwelling	0x174030	-	ours
 editor_creature_stack	0x175d80	-	ours
@@ -181,10 +181,10 @@ editor_placed_event_trigger	0x182330	-	ours
 unit_182a50	0x182a50	-	-
 editor_prison	0x182ce0	-	ours
 editor_quest_origin_site	0x1835d0	-	ours
-editor_random_altar	0x187650	-	ours
-editor_random_monster	0x1888a0	-	ours
-editor_random_temple	0x189e60	-	ours
-editor_rock_terrain_wall	0x18a990	-	ours
+editor_random_altar	0x187cd0	-	ours
+editor_random_monster	0x1888c0	-	ours
+editor_random_temple	0x18a040	-	ours
+editor_rock_terrain_wall	0x18a9b0	-	ours
 editor_scenario_cut_scene_info	0x18ae60	-	ours
 editor_school_of_magic	0x195750	-	ours
 editor_script_action_factory	0x198700	-	ours
@@ -195,8 +195,8 @@ editor_script_event	0x1a7730	-	ours
 editor_script_expression_factory	0x1a7e70	-	ours
 editor_script_expression_subtypes	0x1a8150	-	class
 editor_shipyard	0x1b32b0	-	ours
-editor_shrine	0x1b3b20	-	ours
-editor_sign	0x1b50e0	-	ours
+editor_shrine	0x1b3b40	-	ours
+editor_sign	0x1b5370	-	ours
 editor_stationary_adv_object	0x1b5d10	-	ours
 editor_system_adv_object	0x1b5fd0	-	ours
 unit_1b6050	0x1b6050	-	-

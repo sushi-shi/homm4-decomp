@@ -31,10 +31,10 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
-		CString                  m_text;
-		t_owned_ptr<DLGTEMPLATE> m_template;
-		t_editor_sign&           m_object;
-		bool                     m_changed;
+		CString           m_text;
+		t_dialog_template m_template;
+		t_editor_sign&    m_object;
+		bool              m_changed;
 	};
 }
 

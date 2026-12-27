@@ -1,0 +1,40 @@
+#include "stdafx.h"
+
+#include "editor_adv_artifact.h"
+
+#include "editor_adv_object_type_factory.h"
+#include "editor_adv_object_visitor.h"
+#include "artifact_properties.h"
+
+namespace
+{
+	t_editor_adv_object_type_registration<t_editor_adv_artifact> const k_registration(k_adv_object_artifact);
+}
+
+VA(0x0053e3b0, 0x24)
+void t_editor_adv_artifact::accept(t_editor_adv_object_visitor& visitor)
+{
+	if (!visitor.visit(*this))
+		t_editor_stationary_adv_object::accept(visitor);
+}
+
+VA(0x0053e3e0, 0x24)
+void t_editor_adv_artifact::accept(t_editor_adv_object_visitor& visitor) const
+{
+	if (!visitor.visit(*this))
+		t_editor_stationary_adv_object::accept(visitor);
+}
+
+VA(0x0053e410, 0x105)
+std::auto_ptr<t_abstract_adv_object> t_editor_adv_artifact::clone() const
+{
+	std::auto_ptr<t_abstract_adv_object> result(new t_editor_adv_artifact(*this));
+
+	return result;
+}
+
+VA(0x0053e590, 0x2b)
+std::string t_editor_adv_artifact::get_name() const
+{
+	return ::get_name(get_artifact_type(), false);
+}

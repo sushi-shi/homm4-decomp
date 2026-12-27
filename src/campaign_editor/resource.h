@@ -11,13 +11,24 @@
 
 // Dialogs, and the controls that the sources name. Developer Studio counts them on by itself, so a
 // number can belong to controls of several dialogs.
+#define IDD_SHRINE_PROPERTIES                        257
 #define IDD_OWNABLE_PROPERTIES                       258
+#define IDD_SELECT_SPELL                             260
+#define IDD_SELECT_SKILL                             270
 #define IDD_GATEWAY_PROPERTIES                       319
 #define IDD_DELETION_MARKER_PROPERTIES               320
 #define IDD_SIGN_PROPERTIES                          355
 #define IDD_PLACED_EVENT_TRIGGER_PROPERTIES          358
+#define IDD_RANDOM_SHRINE_PROPERTIES                 359
+#define IDD_LINKED_OBJECT_PROPERTIES                 360
+#define IDD_RANDOM_ALTAR_PROPERTIES                  361
+#define IDD_OBELISK_MARKER_PROPERTIES                364
 #define IDD_OWNABLE_OWNER                            383
+#define IDD_LINKED_OBJECT_LINK                       392
+#define IDD_PATROL_INFO                              400
+#define IDD_ENTER_STRING                             412
 
+#define IDC_SPELLS                                   1017
 #define IDC_OWNER_NO_PLAYER                          1020
 #define IDC_OWNER_RED                                1021
 #define IDC_OWNER_BLUE                               1022
@@ -27,11 +38,31 @@
 #define IDC_OWNER_TEAL                               1026
 #define IDC_NAME                                     1028
 #define IDC_PANE                                     1041
+#define IDC_SELECT_SKILL_SKILLS                      1067
+#define IDC_SELECT_SKILL_BASIC                       1068
+#define IDC_PATROL_GUARD                             1093
+#define IDC_PATROL_WANDER                            1094
+#define IDC_PATROL_RADIUS_SLIDER                     1095
+#define IDC_PATROL_RADIUS                            1096
+#define IDC_PATROL_MIN_RADIUS                        1097
+#define IDC_PATROL_MAX_RADIUS                        1098
+#define IDC_CUSTOM_PATROL                            1099
+#define IDC_PATROL_TYPE_LABEL                        1100
+#define IDC_PATROL_RADIUS_LABEL                      1101
 #define IDC_RANDOM_NAME                              1182
 #define IDC_CUSTOM_NAME                              1183
 #define IDC_DELETION_MARKER_NAME                     1185
 #define IDC_EVENT_NAME                               1195
 #define IDC_MESSAGE                                  1251
+#define IDC_LINK_TOWN_NAME                           1256
+#define IDC_LINK_NONE                                1257
+#define IDC_LINK_TOWN                                1258
+#define IDC_LINK_PLAYER                              1259
+#define IDC_LINK_PLAYER_COLOR                        1260
+#define IDC_SKILLS                                   1261
+#define IDC_OBELISK_MARKER_RADIUS                    1264
+#define IDC_ENTER_STRING_PROMPT                      1398
+#define IDC_ENTER_STRING_TEXT                        1399
 
 #define ID_VIEW_TILE_GRID                            32771
 #define ID_TOOLS_SELECTION_TOOL                      32786

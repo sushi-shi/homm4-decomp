@@ -1,4 +1,4 @@
-// A sign of the editor's map with its text, or an ocean bottle.
+// A sign or a bottle in the sea of the editor's map, with the text that its maker gave it.
 #ifndef EDITOR_SIGN_H
 #define EDITOR_SIGN_H
 
@@ -20,23 +20,21 @@ public:
 	virtual void                                 accept(t_editor_adv_object_visitor& visitor) const;
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
 	virtual void                                 export_text(std::ostream& stream) const;
-	virtual bool                                 has_text() const;
-	virtual void                                 import_text(std::istream& stream);
-	virtual bool                                 read(std::streambuf& stream);
-	virtual bool                                 write(std::streambuf& stream) const;
-
-	// Empty for a random text.
-	std::string const& get_text() const
+	std::string const&                           get_text() const
 	{
 		return m_text;
 	}
-	void set_text(std::string const& text)
+	virtual bool has_text() const;
+	virtual void import_text(std::istream& stream);
+	virtual bool read(std::streambuf& stream);
+	void         set_text(std::string const& text)
 	{
 		m_text = text;
 	}
+	virtual bool write(std::streambuf& stream) const;
 
 private:
 	std::string m_text;
-};
+}; // SIZE(t_editor_sign, 0x28)
 
 #endif

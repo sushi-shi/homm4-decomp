@@ -9,6 +9,10 @@
 
 #define VC_EXTRALEAN
 
+// Evidence: the editor's own sources read headers of the game that call
+// std::numeric_limits<>::max(), and the headers of Windows would make a macro of it.
+#define NOMINMAX
+
 #include <afxwin.h>
 #include <afxext.h>
 #include <afxcmn.h>

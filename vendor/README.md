@@ -22,7 +22,8 @@ Bink and the Miles Sound System came with the game as DLLs. The folder has the v
 
 - `orig/`: the closest public headers of the vendor, unmodified;
 - `include/`: the copy that the game is compiled with;
-- `*.patch`: the difference between the two, only what is proven for the version of the game; and
+- `*.patch`: the difference between the two, only what is proven for the version of the game;
+- `binkw32.c`, `mss32.c` and `mss32.def`: ours, the exports of the DLL as empty functions; and
 - `README.md`: the versions, how they were proven, where the copy was published and under which terms.
 
 | Library | Version of the game | Headers | Used by |
@@ -64,5 +65,5 @@ on.
 Of Miles' import library the program has one object with code, `miles-6.1c/cleanup.c`, reconstructed.
 
 The import libraries of Bink and Miles are not here either. `homm4 link` makes them as their maker did: LINK 6.00.8447 writes one
-beside a DLL. `config/retail/imports/` has such a DLL for each, with the vendor's exports and empty functions. The same was done
+beside a DLL. `bink-1.0j/binkw32.c` and `miles-6.1c/mss32.c` are such a DLL, with the vendor's exports and empty functions. The same was done
 for Bink 1.0p, whose own library came with the source of Jedi Outcast, and the result is that library, byte for byte.

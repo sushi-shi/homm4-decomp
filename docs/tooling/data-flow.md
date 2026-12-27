@@ -74,7 +74,7 @@ one object of Miles gets the signature of its maker's compiler (`vendor-objects.
  objdiff/base/  link-order.tsv --------------------------+
  objdiff/base/, SmartHeap and Miles -----------+         |
  vendor-objects.tsv ---------------------------+         |
- retail/imports/*.c --> CL --> LINK /IMPLIB ---+--> *.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
+ vendor/*/mss32.c, binkw32.c --CL, LINK /DLL---+--> *.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
                                                          |                  |
  src/game/gamespy_*.c, smart_heap*.c --> link/*.obj -----+                  |
                           gamespy.tsv -----^             |                  |

@@ -16,7 +16,6 @@ homm4 clean --publish source-complete-3.0    # commit it on the local branch; no
 
 ```
  src/  include/  vendor/ ------- comments, claims, blank lines --+
- config/retail/imports/ ----------------> src/libraries/ --------+
  units.toml  link-order.tsv  link.py  vendor.py --> CMakeLists --+--> build/clean/ --publish--> source-complete-3.0
  config/exact/*.tsv -------------------> cmake/exact-link/ ------+         |
  projects.py --------------------------> *.dsw, *.dsp -----------+         |

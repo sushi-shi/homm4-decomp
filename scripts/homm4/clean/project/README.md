@@ -20,8 +20,7 @@ This branch is generated. To change something, see
 | --- | --- |
 | [src/game](src/game) | The game: adventure map, towns, combat, computer players, campaigns, network play |
 | [include/game](include/game) | Its headers |
-| [src/libraries](src/libraries) | What Bink and Miles export, for their import libraries |
-| [vendor](vendor) | The libraries: zlib, [SmartHeap](vendor/smartheap-6.01/README.md) (reconstructed, like the game), and the headers of Bink and Miles |
+| [vendor](vendor) | The libraries: zlib, [SmartHeap](vendor/smartheap-6.01/README.md) (reconstructed, like the game), and of Bink and Miles the headers and the names that their DLLs export |
 
 - [Errors in the original game](docs/bugs.md)
 - [How a hero grows](docs/heroes.md)
@@ -36,6 +35,7 @@ This branch is generated. To change something, see
 - [What came from Heroes III](docs/heroes3.md)
 - [What changed since the first release](docs/versions.md)
 - [Limits of the engine](docs/engine-limits.md)
+- [Scripts of the game's 156 maps](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0/map-scripts)
 - [File formats](docs/formats/README.md), [what goes along in a campaign](docs/formats/campaigns.md) and the [messages of the network game](docs/formats/network.md)
 - [How to build the original file, byte for byte](docs/exact-build.md)
 

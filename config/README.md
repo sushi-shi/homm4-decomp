@@ -44,7 +44,6 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `retail/smartheap.tsv` | the functions of SmartHeap's 18 objects with the vendor's names: those of the program, and those that LINK dropped with a length and what they name | hand, from other versions of the library |
 | `retail/gamespy.tsv` | the functions of three files of GameSpy's library, all dropped by LINK: `object position name state length relocs refers_to` | hand, measured on the published kit |
 | `retail/folds.tsv` | further names of functions that the linker folded, with the reason | hand |
-| `retail/imports/*.c`, `*.def` | the exports of the DLLs of Bink and Miles as empty functions: LINK makes the import libraries from them | from the two DLLs of the game |
 | `retail/vendor-objects.tsv` | the ranges of SmartHeap's 18 objects, with the unit of our source for each, and of one object of Miles | hand |
 | `retail/bss-order.tsv` | the variables of each unit in the order that they have in `.bss` of the programs without a precompiled header, each by its address in Complete: `unit program namespace variables`; read by `homm4 name-guess` | a script, from the pairs of the functions |
 | `retail/gaps.tsv` | data of the executable for which our source has no variable: `section start end before after read conclusion` | hand |
@@ -56,6 +55,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `vc6/builds.toml` | the compiler's DLLs that `homm4 vc6` knows, by hash | hand |
 | `vc6/names.tsv` | names of places in these DLLs, with the address in one build | hand |
 | `vc6/tuples.tsv` | names of the operations in the compiler's intermediate files | hand |
+| `vc6/known-differences.tsv` | where `homm4 vc6 check` finds our rules about the compiler wrong; it fails only for others | `homm4 vc6 check --write` |
 | `vc6/adjustor-blocks.tsv` | which of two blocks of adjustors came first in the original, where no name tells it | hand |
 
 Tables use RVAs. `VA()` and `DATA_AT()` in the source use virtual addresses, which are `0x400000` higher.

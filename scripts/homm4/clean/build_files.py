@@ -123,9 +123,16 @@ def library_project(name: str, kind: tuple[str, str], files: list[str], flags: s
     return "\r\n".join([*lines, "# End Target", "# End Project", ""])
 
 
+def folder_of(units: list[str]) -> str:
+    """The one folder in which the sources of a library stand."""
+    folder, = {str(sources()[unit].path.parent.relative_to(ROOT)) for unit in units}
+    return folder
+
+
 def static_project(name: str, units: list[str], folder: str) -> str:
     flags, = {sources()[unit].flags for unit in units}
     files = [projects.os.path.relpath(sources()[unit].path, ROOT / folder).replace("/", "\\") for unit in units]
+    files = [file if "\\" in file else f".\\{file}" for file in files]
     return library_project(name, ("Win32 (x86) Static Library", "0x0104"), files,
                            " ".join(flag for flag in flags if flag not in ("/c", "/TC")), ["LIB32 /nologo"])
 
@@ -133,7 +140,7 @@ def static_project(name: str, units: list[str], folder: str) -> str:
 def import_project(dll: str) -> str:
     """The DLL that nobody uses: LINK writes the import library beside it, into the folder where the game's project looks."""
     stem = dll.partition(".")[0]
-    names = [rf'/def:".\{stem}.def"'] if (vendor.IMPORTS / f"{stem}.def").exists() else []
+    names = [rf'/def:".\{stem}.def"'] if vendor.EXPORTS[stem].with_suffix(".def").exists() else []
     linker = ["/nologo", "/dll", "/noentry", "/link50compat", "/machine:I386", *names, rf'/out:"..\..\retail\{dll}"',
               rf'/implib:"..\..\retail\{stem}.lib"']
     return library_project(stem, ("Win32 (x86) Dynamic-Link Library", "0x0102"), [f".\\{stem}.c"], "/nologo /Zl",
@@ -160,7 +167,10 @@ def workspace() -> dict[str, bytes]:
     game = game.replace(headers, own + headers, 1)
     line, empty = "#" * 79, ["{{{", "}}}", ""]
     needs = [text for name in (ZLIB, SMARTHEAP, *stems) for text in ("    Begin Project Dependency", f"    Project_Dep_Name {name}", "    End Project Dependency")]
-    places = {"heroes4": r".\game\heroes4.dsp", "zlib": r".\zlib\zlib.dsp", SMARTHEAP: rf".\libraries\{SMARTHEAP}.dsp", **{stem: rf".\libraries\{stem}.dsp" for stem in stems}}
+    # A library's project stands beside its sources.
+    folders = {ZLIB: folder_of(linked()[1]), SMARTHEAP: folder_of(list(tables.library_units(SMARTHEAP))),
+               **{stem: str(vendor.EXPORTS[stem].parent.relative_to(ROOT)) for stem in stems}}
+    places = {"heroes4": r".\game\heroes4.dsp", **{name: f"../{there}/{name}.dsp".replace("/", "\\") for name, there in folders.items()}}
     both = ["Microsoft Developer Studio Workspace File, Format Version 6.00", "# WARNING: DO NOT EDIT OR DELETE THIS WORKSPACE FILE!",
             f"# {WRITTEN}", ""]
     for name, place in places.items():
@@ -168,9 +178,9 @@ def workspace() -> dict[str, bytes]:
                  *(needs if name == "heroes4" else []), "}}}", ""]
     both += [line, "", "Global:", "", "Package=<5>", *empty, "Package=<3>", *empty, line, "", ""]
     return {"src/heroes4.dsw": "\r\n".join(both).encode(), "src/game/heroes4.dsp": game.encode("latin-1"),
-            "src/zlib/zlib.dsp": static_project(ZLIB, linked()[1], "src/zlib").encode(),
-            f"src/libraries/{SMARTHEAP}.dsp": static_project(SMARTHEAP, list(tables.library_units(SMARTHEAP)), "src/libraries").encode(),
-            **{f"src/libraries/{dll.partition('.')[0]}.dsp": import_project(dll).encode() for dll in vendor.DLLS}}
+            f"{folders[ZLIB]}/{ZLIB}.dsp": static_project(ZLIB, linked()[1], folders[ZLIB]).encode(),
+            f"{folders[SMARTHEAP]}/{SMARTHEAP}.dsp": static_project(SMARTHEAP, list(tables.library_units(SMARTHEAP)), folders[SMARTHEAP]).encode(),
+            **{f"{folders[dll.partition('.')[0]]}/{dll.partition('.')[0]}.dsp": import_project(dll).encode() for dll in vendor.DLLS}}
 
 
 # Tables

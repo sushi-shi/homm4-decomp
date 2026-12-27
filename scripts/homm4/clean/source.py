@@ -17,7 +17,6 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from homm4.build import vendor
 from homm4.clean import build_files, comments, exact_lines, guide
 from homm4.cleanliness import levers
 from homm4.core import tsv
@@ -28,8 +27,6 @@ OUT = ROOT / "build/clean"
 PROJECT = Path(__file__).parent / "project"
 #: The folders that go over, and what in them does not.
 FOLDERS = ("src", "include", "vendor")
-#: And what stands elsewhere there.
-IMPORTS = {str(path.relative_to(ROOT)): f"src/libraries/{path.name}" for path in sorted(vendor.IMPORTS.iterdir())}
 LEFT_OUT = {"include/game/va.h", "src/heroes4.dsw", "src/game/heroes4.dsp", "vendor/README.md", "vendor/smartheap-6.01/README.md"}
 #: The campaign editor and its libraries. They go over when the editor is a whole program: a reader could not build a part of it.
 UNFINISHED = ("src/campaign_editor/", "include/campaign_editor/", "vendor/objective-toolkit/")
@@ -160,10 +157,10 @@ def sync(tree: dict[str, bytes]) -> None:
 def generate(lines: bool = True) -> Count:
     """`lines`: with the empty lines of the exact build, in the files that need them. Without them the tree is one to measure with."""
     count, wrong, tree, moved = Count(), [], {}, []
-    for file in tracked(*FOLDERS, *IMPORTS):
+    for file in tracked(*FOLDERS):
         if file in LEFT_OUT or file.startswith(UNFINISHED):
             continue
-        name, data = IMPORTS.get(file, file), (ROOT / file).read_bytes()
+        name, data = file, (ROOT / file).read_bytes()
         if (not name.startswith("vendor/") or name.startswith(RECONSTRUCTED)) and name.endswith(CODE):
             ours, text = data.decode("latin-1"), code(name, data.decode("latin-1"), count)
             wrong += check(name, text)

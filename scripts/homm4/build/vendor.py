@@ -1,6 +1,7 @@
 """homm4.build.vendor - the libraries of other makers that the game was linked with.
 
-    config/retail/imports/*.c, *.def   Bink and Miles: only the DLLs hold code
+    vendor/bink-1.0j/binkw32.c         Bink and Miles: only the DLLs hold code
+    vendor/miles-6.1c/mss32.c, mss32.def
         --> build/link/binkw32.lib, mss32.lib       import libraries, written by LINK
     vendor/smartheap-6.01              SmartHeap, reconstructed
         --> build/link/haw32m.lib                   by LIB
@@ -38,9 +39,10 @@ from pathlib import Path
 
 from homm4.compile import cc
 from homm4.core import coff, tables, wine
-from homm4.core.project import SPEC, directx, toolchain
+from homm4.core.project import ROOT, SPEC, directx, toolchain
 
-IMPORTS = tables.RETAIL / "imports"
+#: Library -> what its DLL exports, as a source file and, where the names are plain, a list of them beside it.
+EXPORTS = {"binkw32": ROOT / "vendor/bink-1.0j/binkw32.c", "mss32": ROOT / "vendor/miles-6.1c/mss32.c"}
 #: DLL -> the time when its maker linked it. LINK writes it into the library.
 DLLS = {"binkw32.dll": 957406694, "mss32.dll": 1003272951}
 GAMESPY = tables.RETAIL / "gamespy.tsv"
@@ -50,7 +52,7 @@ def import_library(dll: str, folder: Path) -> Path:
     """The library that LINK writes beside a DLL with the exports of the maker's."""
     stem, folder = dll.partition(".")[0], folder / "imports"
     folder.mkdir(parents=True, exist_ok=True)
-    source, names, made = IMPORTS / f"{stem}.c", IMPORTS / f"{stem}.def", folder / f"{stem}.lib"
+    source, names, made = EXPORTS[stem], EXPORTS[stem].with_suffix(".def"), folder / f"{stem}.lib"
     wine.tool("cl.exe", ["/c", "/Zl", f"/Fo{stem}.obj", wine.windows(source)], folder / f"{stem}.obj")
     wine.tool("link.exe", ["/dll", "/noentry", "/link50compat", *([f"/def:{wine.windows(names)}"] if names.exists() else []),
                            f"/out:{dll}", f"/implib:{stem}.lib", f"{stem}.obj"], made, clock=DLLS[dll])

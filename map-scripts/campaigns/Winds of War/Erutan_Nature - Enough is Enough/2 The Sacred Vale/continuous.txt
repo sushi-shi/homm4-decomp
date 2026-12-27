@@ -1,0 +1,6 @@
+at 1 0x00000586
+continuous "Rescue Esmerelda."
+if (owns_hero(green, "Esmerelda")) {
+    text(<text, 242 letters>)
+    rem_event
+}

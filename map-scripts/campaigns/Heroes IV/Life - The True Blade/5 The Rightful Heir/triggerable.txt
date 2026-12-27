@@ -1,0 +1,30 @@
+# object 8, town, row 70, column 58, level 0
+
+at 4 0x00004a41
+triggerable "Barrington" for everybody
+    message <text, 212 letters>
+{
+    change_owner(purple)
+    detonate("Barrington")
+    rem_event
+}
+
+# object 510, town, row 4, column 74, level 0
+
+at 4 0x0000df7e
+triggerable "Rasan Hill" for everybody
+{
+    change_owner(purple)
+    rem_event
+}
+
+# object 1048, town, row 78, column 10, level 0
+
+at 4 0x00017218
+triggerable "Muldroon" for everybody
+    message <text, 237 letters>
+{
+    change_owner(purple)
+    detonate("Muldroon")
+    rem_event
+}

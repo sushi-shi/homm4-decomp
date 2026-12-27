@@ -1,0 +1,24 @@
+at 1 0x000018bb
+placed "Elwin gets \"the mark\"" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 3468 letters>)
+    set_lc_text(current, <text, 59 letters>)
+    rem_event
+}
+
+at 1 0x00002706
+placed "Elwin is attacked by Undead army" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 1086 letters>)
+    combat(this_army, zombie 40, ghost 20, mummy 11, vampire 5, skeleton 52) {}
+    set_num($Elwin_defeats_undead_army, day)
+    rem_event
+}
+
+at 1 0x00002c34
+placed "Elwin receives letter from Shaera - gains Breeze" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 1666 letters>)
+    give_artifact(this_army, breeze_the_falcon)
+    rem_event
+}

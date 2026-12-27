@@ -1,0 +1,8 @@
+at 0 0x000004a6
+placed "Pandora's box - fight dragon army for huge treasure trove" for red blue green orange purple teal
+{
+    combat(this_army, black_dragon 1, bone_dragon 1, dragon_golem 1, faerie_dragon 1) no_op else {
+        give_artifact(this_army, adamantine_armor, neeners_invulnerable_cloak)
+        rem_this
+    }
+}

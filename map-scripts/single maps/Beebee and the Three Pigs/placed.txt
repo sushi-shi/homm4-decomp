@@ -1,0 +1,40 @@
+at 0 0x00000948
+placed "Event 2" for red blue green orange purple teal humans
+    message <text, 533 letters>
+rem_event
+
+at 0 0x00000b95
+placed "Event 3" for red blue green orange purple teal humans
+    message <text, 1109 letters>
+rem_event
+
+at 0 0x00001022
+placed "Event 4" for red blue green orange purple teal humans
+    message <text, 890 letters>
+{
+    detonate("Teleporter")
+    rem_event
+}
+
+at 0 0x000013f1
+placed "Event 5" for red blue green orange purple teal humans
+    message <text, 992 letters>
+rem_event
+
+at 0 0x00001809
+placed "Event 8" for red blue green orange purple teal humans
+    message <text, 1170 letters>
+rem_event
+
+at 0 0x00001cd3
+placed "Outside" for red blue green orange purple teal humans
+    message <text, 1014 letters>
+rem_event
+
+at 0 0x00002101
+placed "Ring" for red blue green orange purple teal humans
+    message <text, 780 letters>
+{
+    give_artifact(this_army, ring_of_elementals)
+    rem_event
+}

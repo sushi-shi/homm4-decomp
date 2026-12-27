@@ -1,0 +1,27 @@
+at 1 0x000017ae
+placed "Failed Rescue" for red blue green orange purple teal humans
+    message <text, 2126 letters>
+rem_event
+
+at 1 0x0000203a
+placed "Letter from Solymr" for red blue green orange purple teal humans
+    message <text, 1982 letters>
+rem_event
+
+at 1 0x0000283b
+placed "Parlay" for red blue green orange purple teal humans
+{
+    text(<text, 2888 letters>)
+    detonate("To Solymr's Land")
+    rem_event
+}
+
+at 1 0x000033e7
+placed "Quartermaster" for red blue green orange purple teal humans
+    message <text, 821 letters>
+rem_event
+
+at 1 0x0000375a
+placed "Solymr's Visit" for red blue green orange purple teal humans
+    message <text, 3021 letters>
+rem_event

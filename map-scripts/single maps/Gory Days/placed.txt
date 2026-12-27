@@ -1,0 +1,27 @@
+at 0 0x00000278
+placed "1st comp bonus" for red blue green orange purple teal computers
+{
+    inc_level(this_army_any, 2)
+    rem_event
+}
+
+at 0 0x000002cb
+placed "2nd Comp bonus." for red blue green orange purple teal computers
+{
+    inc_level(this_army_any, 2)
+    rem_event
+}
+
+at 0 0x0000031f
+placed "3rd Comp bonus" for red blue green orange purple teal computers
+{
+    inc_level(this_army_any, 2)
+    rem_event
+}
+
+at 0 0x00000372
+placed "4rth Comp bonus" for red blue green orange purple teal computers
+{
+    inc_level(this_army_any, 2)
+    rem_event
+}

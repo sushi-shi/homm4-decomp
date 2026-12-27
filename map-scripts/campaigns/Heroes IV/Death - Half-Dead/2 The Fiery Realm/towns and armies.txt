@@ -1,0 +1,7 @@
+# object 2598, carryover_hero, row 90, column 16, level 0
+
+at 1 0x00031037
+lose_combat for everybody
+{
+    lose(red)
+}

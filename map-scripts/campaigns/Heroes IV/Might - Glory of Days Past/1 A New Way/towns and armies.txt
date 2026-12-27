@@ -1,0 +1,43 @@
+# hero "Waerjak" of object 733, army, row 39, column 7, level 1
+
+at 0 0x00010166
+lose_combat for everybody
+    message <text, 62 letters>
+lose(red)
+
+# object 769, army, row 20, column 50, level 0
+
+at 0 0x0001193c
+begin_combat for everybody
+if (has_hero(opposing_army, "Waerjak")) {
+    text(<text, 1638 letters>)
+    rem_event
+}
+
+# object 769, army, row 20, column 50, level 0
+
+at 0 0x00012001
+lose_combat for everybody
+if (has_hero(this_army, "Waerjak")) text(<text, 1597 letters>)
+
+# object 819, army, row 20, column 55, level 1
+
+at 0 0x0001364e
+begin_combat for everybody
+{
+    if (has_hero(opposing_army, "Waerjak")) {
+        text(<text, 676 letters>)
+        rem_event
+    }
+}
+
+# hero "Screaming Tom" of object 1838, army, row 5, column 39, level 1
+
+at 0 0x00023db7
+begin_combat for everybody
+{
+    if (owns_hero(opposing, "Waerjak")) {
+        text(<text, 884 letters>)
+        rem_event
+    }
+}

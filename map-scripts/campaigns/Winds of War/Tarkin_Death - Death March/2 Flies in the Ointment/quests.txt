@@ -1,0 +1,25 @@
+# object 3205, seers_hut, row 57, column 24, level 0
+
+at 1 0x00038668
+quest "Rich recluse quest"
+    log <text, 159 letters>
+    proposal <text, 288 letters>
+    progress <text, 90 letters>
+    triggered detonate("Defeat High Druid quest")
+    condition has_hero(this_army, "Baron Von Tarkin") and materials(current, gold) >= 12000 and $Acorns_Army_defeat
+    question <text, 83 letters>
+    completion {
+        take_material(current, gold 12000)
+        give_artifact(this_army, flaming_sword)
+    }
+    completed <text, 81 letters>
+
+# object 3691, quest_gate, row 96, column 26, level 0
+
+at 1 0x00041fb3
+quest "Road guards"
+    log <text, 92 letters>
+    proposal <text, 268 letters>
+    progress <text, 95 letters>
+    triggered {}
+    condition is_eliminated(green) and is_eliminated(purple)

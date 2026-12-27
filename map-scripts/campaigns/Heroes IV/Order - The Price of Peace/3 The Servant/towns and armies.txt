@@ -1,0 +1,48 @@
+# object 2228, army, row 85, column 89, level 1
+
+at 2 0x000297bc
+lose_combat for everybody
+win(opposing)
+
+# object 2388, army, row 83, column 9, level 0
+
+at 2 0x0002c5f5
+begin_combat for everybody humans
+    message <text, 231 letters>
+{}
+
+# hero "Bloth the Hatcher" of object 3146, army, row 14, column 78, level 0
+
+at 2 0x0003a8e6
+lose_combat for everybody
+{
+    text(<text, 1085 letters>)
+    rem_event
+}
+
+# object 3228, town, row 53, column 85, level 0
+
+at 2 0x0003c5b8
+lose_combat for everybody
+{
+    text(<text, 1464 letters>)
+    rem_event
+}
+
+# object 3488, town, row 57, column 34, level 0
+
+at 2 0x00041758
+lose_combat for everybody humans
+{
+    if (not is_imprisoned("Bloth the Hatcher")) text(<text, 1486 letters>)
+    rem_event
+}
+
+# hero "Solymr" of object 3503, army, row 87, column 121, level 0
+
+at 2 0x000425d4
+lose_combat for everybody
+{
+    text(<text, 119 letters>)
+    lose(owner)
+}

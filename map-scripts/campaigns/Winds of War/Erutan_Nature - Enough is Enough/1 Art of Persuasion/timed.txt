@@ -1,0 +1,61 @@
+at 0 0x0000039e
+timed "Starting event." day 1 for red blue green orange purple teal
+    message <text, 344 letters>
+{}
+
+at 0 0x00000536
+timed "Scrounging for wood." day 7 every 7 for red blue green orange purple teal humans
+    message <text, 136 letters>
+    gives wood 14
+{}
+
+# object 110, town, row 29, column 61, level 0
+
+at 0 0x000029f9
+timed "Comp Bonus." day 7 every 7 for everybody computers
+    gives gold 2500 wood 8 ore 8 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, wolf, 20)
+    give_creature(garrison, sprite, 20)
+    inc_level(garrison_any, 1)
+}
+
+# object 140, town, row 104, column 49, level 0
+
+at 0 0x000033bb
+timed "Unicorn wanders in." day 9 every 9 for everybody humans
+    message <text, 92 letters>
+give_creature(garrison, unicorn, 1)
+
+# object 807, army, row 37, column 97, level 0
+
+at 0 0x0000e6a9
+timed "Creature bonus." day 28 every 28 for everybody
+{
+    give_creature(this_army, catapult, 1)
+    give_creature(this_army, crossbowman, 25)
+}
+
+# object 932, town, row 117, column 82, level 0
+
+at 0 0x00010aa0
+timed "Tiger addition." day 8 every 8 for everybody humans
+    message <text, 86 letters>
+give_creature(garrison, white_tiger, 4)
+
+# object 2246, town, row 76, column 13, level 0
+
+at 0 0x00027f40
+timed "Elves Join" day 7 every 7 for everybody humans
+    message <text, 101 letters>
+give_creature(garrison, elf, 15)
+
+# object 2464, town, row 81, column 114, level 0
+
+at 0 0x0002c072
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2000 wood 6 ore 6 crystal 4 sulfur 4 mercury 4 gems 4
+{
+    give_creature(garrison, wolf, 10)
+    give_creature(garrison, sprite, 10)
+}

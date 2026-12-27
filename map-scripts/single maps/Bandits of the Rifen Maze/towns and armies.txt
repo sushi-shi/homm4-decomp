@@ -1,0 +1,17 @@
+# object 4423, army, row 79, column 76, level 0
+
+at 0 0x00052c9f
+lose_combat for everybody
+set_bool($Horuj_and_army_is_Defeated, true)
+
+# object 4425, army, row 74, column 72, level 0
+
+at 0 0x00052f4e
+lose_combat for everybody
+set_bool($Senrod_and_army_are_defeated, true)
+
+# object 4595, army, row 75, column 79, level 0
+
+at 0 0x0005683c
+lose_combat for everybody
+set_bool($Tuloc_and_army_are_defeated, true)

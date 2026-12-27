@@ -1,0 +1,29 @@
+at 4 0x00003564
+placed "Ambush" for red blue green orange purple teal
+{
+    text(<text, 1707 letters>)
+    rem_artifact(this_army, tynans_dagger_of_despair, minotaurs_battleax, axe, false_gryphonheart_blade, flaming_sword, sword_of_swiftness, thunder_hammer, giant_slayer, staff_of_death, soul_stealer, staff_of_the_witch_king, monks_mace, sword_of_the_gods, halberd_of_speed, staff_of_power, staff_of_summoning, staff_of_enchantment, wand_of_animate_dead, wand_of_bless, wand_of_curse, wand_of_fire, wand_of_fireball, wand_of_haste, wand_of_healing, wand_of_ice, wand_of_illusion, wand_of_weakness, logbook_of_the_master_sailor, demonary, deadwood_staff, apprentices_handbook, archmages_spellbook, demon_slayer, journeymans_notebook, masters_journal, guildmasters_compendium)
+    give_artifact(this_army, true_gryphonheart_blade)
+    rem_event
+}
+
+at 4 0x00003cc4
+placed "Milton Retires" for green purple humans
+    message <text, 1746 letters>
+rem_event
+
+at 4 0x000043d5
+placed "Pandora 1" for red blue green orange purple teal
+    message <text, 95 letters>
+    gives gold 1500 crystal 6 gems 6
+rem_this
+
+at 4 0x0000446d
+placed "Rasan Hill" for purple humans
+    message <text, 237 letters>
+{
+    set_bool($Boolean1, true)
+    set_num($RasanHill, day)
+    gosub("Rasan Hill")
+    rem_event
+}

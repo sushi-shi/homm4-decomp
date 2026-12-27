@@ -1,0 +1,48 @@
+at 4 0x00001d84
+continuous "Event 5"
+if ($First_Might_Town + 1 == day) {
+    text(<text, 3412 letters>)
+    rem_event
+}
+
+at 4 0x00002b38
+continuous "Event 6"
+if ($First_Might_Town + 3 == day) {
+    text(<text, 1858 letters>)
+    rem_event
+}
+
+at 4 0x000032da
+continuous "Event 7"
+if ($First_Might_Town + 12 == day) {
+    text(<text, 2227 letters>)
+    rem_event
+}
+
+at 4 0x00003bed
+continuous "Event 8"
+if ($First_Might_Town + 14 == day) {
+    {
+        text(<text, 2409 letters>)
+        rem_event
+    }
+}
+
+at 4 0x000045bd
+continuous "Mermaid Queen First"
+{
+    if (not ($Mer_Queen_First == -32767)) if (day == $Mer_Queen_First + 5) lose(orange) else no_op
+}
+
+at 4 0x0000464d
+continuous "Monster First"
+if (not ($MonsterFirst == -32767)) if (day == $MonsterFirst + 5) lose(orange)
+
+at 4 0x000046ca
+continuous "Win"
+{
+    if ($Defeated_Both == 2) {
+        text(<text, 678 letters>)
+        win(orange)
+    }
+}

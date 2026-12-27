@@ -1,0 +1,54 @@
+at 0 0x00003e58
+continuous "Blue Lose"
+if (is_imprisoned("Mysterio the Magnificent") and is_human(blue)) {
+    text(<text, 57 letters>)
+    lose(blue)
+}
+
+at 0 0x00003efc
+continuous "Blue Win"
+if (owns_town(blue, "Rylos") and ((is_imprisoned("Mongo") or is_eliminated(red)) and (is_imprisoned("Baron Von Tarkin") or is_eliminated(teal))) and (is_imprisoned("Spazz Maticus") or is_eliminated(orange)) and (is_imprisoned("Erutan Revol") or is_eliminated(green))) win(blue)
+
+at 0 0x00004004
+continuous "Green Lose"
+if (is_imprisoned("Erutan Revol") and is_human(green)) {
+    text(<text, 45 letters>)
+    lose(green)
+}
+
+at 0 0x00004091
+continuous "Green Win"
+if (owns_town(green, "Rylos") and ((is_imprisoned("Mongo") or is_eliminated(red)) and (is_imprisoned("Mysterio the Magnificent") or is_eliminated(blue))) and (is_imprisoned("Baron Von Tarkin") or is_eliminated(teal)) and (is_imprisoned("Spazz Maticus") or is_eliminated(orange))) win(green)
+
+at 0 0x000041a6
+continuous "Orange Lose"
+if (is_imprisoned("Spazz Maticus") and is_human(orange)) {
+    text(<text, 46 letters>)
+    lose(orange)
+}
+
+at 0 0x00004236
+continuous "Orange Win"
+if (owns_town(orange, "Rylos") and ((is_imprisoned("Mongo") or is_eliminated(red)) and (is_imprisoned("Mysterio the Magnificent") or is_eliminated(blue))) and (is_imprisoned("Baron Von Tarkin") or is_eliminated(teal)) and (is_imprisoned("Erutan Revol") or is_eliminated(green))) win(orange)
+
+at 0 0x0000434b
+continuous "Red Lose"
+if (is_imprisoned("Mongo") and is_human(red)) {
+    text(<text, 38 letters>)
+    lose(red)
+}
+
+at 0 0x000043c8
+continuous "Red Win"
+if (owns_town(red, "Rylos") and ((is_imprisoned("Mysterio the Magnificent") or is_eliminated(blue)) and (is_imprisoned("Baron Von Tarkin") or is_eliminated(teal))) and (is_imprisoned("Spazz Maticus") or is_eliminated(orange)) and (is_imprisoned("Erutan Revol") or is_eliminated(green))) win(red)
+
+at 0 0x000044e2
+continuous "Teal Lose"
+if (is_imprisoned("Baron Von Tarkin") and is_human(teal)) {
+    text(<text, 49 letters>)
+    lose(teal)
+}
+
+at 0 0x00004576
+continuous "Teal Win"
+if (owns_town(teal, "Rylos") and ((is_imprisoned("Mongo") or is_eliminated(red)) and (is_imprisoned("Mysterio the Magnificent") or is_eliminated(blue))) and (is_imprisoned("Spazz Maticus") or is_eliminated(orange)) and (is_imprisoned("Erutan Revol") or is_eliminated(green))) win(teal)

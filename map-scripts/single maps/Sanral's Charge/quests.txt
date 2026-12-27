@@ -1,0 +1,35 @@
+# object 4542, quest_gate, row 157, column 135, level 1
+
+at 0 0x00050fde
+quest "Underground Gate"
+    log <text, 43 letters>
+    proposal <text, 114 letters>
+    progress <text, 87 letters>
+    triggered {}
+    condition is_color(current, green)
+
+# object 6661, seers_hut, row 144, column 52, level 0
+
+at 0 0x0007bad7
+quest "Barnyard"
+    log <text, 51 letters>
+    proposal <text, 276 letters>
+    progress <text, 62 letters>
+    triggered {}
+    condition materials(current, gold) >= 7500
+    question <text, 253 letters>
+    completion {
+        take_material(current, gold 7500)
+        give_artifact(this_army, equestrians_gloves)
+    }
+    completed <text, 109 letters>
+
+# object 8036, quest_gate, row 43, column 154, level 0
+
+at 0 0x00094eed
+quest "Sanral's Gate"
+    log <text, 69 letters>
+    proposal <text, 491 letters>
+    progress <text, 153 letters>
+    triggered {}
+    condition not has_hero(this_army, "Lord Sanral") and ($Deaths >= 3 or is_color(current, green))

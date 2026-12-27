@@ -1,0 +1,29 @@
+at 1 0x00002e95
+placed "Beginning" for purple humans
+    message <text, 1085 letters>
+{
+    rem_event
+}
+
+at 1 0x00003313
+placed "Mountain" for red blue green orange purple teal
+{
+    gosub("Mountains")
+    rem_event
+}
+
+at 1 0x00003365
+placed "Pandora's Box" for purple humans
+{
+    text(<text, 1339 letters>)
+    give_creature(this_army, archangel, 1)
+    rem_this
+    rem_event
+}
+
+at 1 0x0000390d
+placed "St. Ranan's Staff" for blue purple humans
+if (has_hero(this_army, "Lysander") and has_hero(this_army, "Proetho") and has_artifact(this_army, caduceus)) {
+    text(<text, 1566 letters>)
+    rem_event
+}

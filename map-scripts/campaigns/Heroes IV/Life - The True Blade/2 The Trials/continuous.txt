@@ -1,0 +1,40 @@
+at 1 0x00001104
+continuous "After_Quest_1"
+{
+    if ($Boolean1 and day == $After_Quest_1 + 1) {
+        text(<text, 1017 letters>)
+        rem_event
+    }
+}
+
+at 1 0x0000157b
+continuous "After_Quest_1A"
+{
+    if ($Boolean1 and day == $After_Quest_1 + 3) {
+        text(<text, 1734 letters>)
+        rem_event
+    }
+}
+
+at 1 0x00001cc0
+continuous "After_Quest_1B"
+if ($Boolean1 and day == $After_Quest_1 + 4) {
+    text(<text, 1406 letters>)
+    rem_event
+}
+
+at 1 0x000022b6
+continuous "After_Quest_3"
+{
+    if ($Boolean2 and day == $After_Quest_3 + 1) {
+        text(<text, 2193 letters>)
+        rem_event
+    }
+}
+
+at 1 0x00002bc5
+continuous "After_Quest_3a"
+if ($Boolean2 and day == $After_Quest_3 + 3) {
+    text(<text, 598 letters>)
+    rem_event
+}

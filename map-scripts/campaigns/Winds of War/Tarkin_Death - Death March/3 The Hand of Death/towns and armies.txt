@@ -1,0 +1,36 @@
+# object 2087, town, row 61, column 100, level 0
+
+at 2 0x00025630
+lose_combat for everybody humans
+{
+    text(<text, 183 letters>)
+    give_creature(garrison, skeleton, 75)
+    give_creature(garrison, vampire, 1)
+    rem_event
+}
+
+# object 2242, army, row 72, column 138, level 0
+
+at 2 0x000288ae
+begin_combat for everybody
+{
+    text(<text, 294 letters>)
+    rem_event
+}
+
+# object 2246, army, row 91, column 126, level 0
+
+at 2 0x00028b96
+lose_combat for everybody
+    message <text, 49 letters>
+    gives gold 2000
+{}
+
+# hero "Rictis Iblemen" of object 2618, army, row 67, column 42, level 0
+
+at 2 0x000306f3
+win_combat for everybody
+{
+    text(<text, 276 letters>)
+    lose(teal)
+}

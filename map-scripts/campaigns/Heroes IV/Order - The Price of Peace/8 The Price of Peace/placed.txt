@@ -1,0 +1,26 @@
+at 7 0x00001df0
+placed "Bomb Route" for red blue green orange purple teal
+{
+    detonate("Magnus route")
+    rem_event
+}
+
+at 7 0x00001e4a
+placed "Open Mind Shield" for red blue green orange purple teal humans
+if (is_color(current, purple)) {
+    detonate("Open Mind Shield")
+    rem_event
+}
+
+at 7 0x00001ec5
+placed "Titans approach" for red blue green orange purple teal humans
+    message <text, 365 letters>
+rem_event
+
+at 7 0x00002072
+placed "Treasure Island" for red blue green orange purple teal
+    message <text, 95 letters>
+{
+    give_material(current, gold 20000 crystal 40 gems 40)
+    rem_this
+}

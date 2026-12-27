@@ -1,0 +1,12 @@
+at 3 0x00001fb9
+continuous "2 days after Mirilass is captured, give Elwin support every week"
+if (not ($mirilass_captured == 0) and dow == $mirilass_captured) {
+    give_material(teal, gold 3000 wood 5 ore 5)
+}
+
+at 3 0x0000208d
+continuous "Give Elwin message of support"
+if (not ($mirilass_captured == 0) and dow == $mirilass_captured) {
+    text(<text, 1704 letters>)
+    rem_event
+}

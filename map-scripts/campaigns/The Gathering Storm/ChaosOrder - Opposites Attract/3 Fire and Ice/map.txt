@@ -1,0 +1,10 @@
+version 29, expansion 1, 152 x 152 x 1, seed of the terrain 0x4a2e
+name Fire and Ice
+difficulty 2, standard victory false, for several people false
+  colour 0: human 0, towns [3]
+  colour 1: human 0, towns [1]
+  colour 4: human 0, towns [1]
+  colour 5: human 0, towns [1]
+  team [0]
+  team [1, 4, 5]
+events: 7 timed, 0 triggerable, 3 continuous, 0 placed

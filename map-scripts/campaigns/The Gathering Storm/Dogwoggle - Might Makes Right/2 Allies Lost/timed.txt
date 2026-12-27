@@ -1,0 +1,91 @@
+at 1 0x000002ed
+timed "Starting Event." day 1 for red blue green orange purple teal
+    message <text, 371 letters>
+{}
+
+at 1 0x000004a0
+timed "Carsas's treachery." day 3 for red blue green orange purple teal
+    message <text, 346 letters>
+{}
+
+# object 1311, town, row 44, column 55, level 1
+
+at 1 0x00017128
+timed "Ownership change." day 3 for everybody humans
+change_owner(blue)
+
+# object 1311, town, row 44, column 55, level 1
+
+at 1 0x00017172
+timed "Comp reinforcements." day 4 for everybody computers
+{
+    give_creature(garrison, mummy, 70)
+    give_creature(garrison, vampire, 5)
+    build(tavern)
+}
+
+# object 2193, town, row 67, column 125, level 0
+
+at 1 0x000278bb
+timed "Ownership change." day 3 for everybody
+change_owner(blue)
+
+# object 2193, town, row 67, column 125, level 0
+
+at 1 0x00027905
+timed "Comp reinforcements." day 4 for everybody computers
+{
+    give_creature(garrison, berserker, 40)
+    give_creature(garrison, centaur, 10)
+    build(tavern)
+}
+
+# object 2612, town, row 122, column 78, level 1
+
+at 1 0x0002fc17
+timed "Ownership change." day 3 for everybody
+change_owner(blue)
+
+# object 2612, town, row 122, column 78, level 1
+
+at 1 0x0002fc61
+timed "Creature Reinforcements." day 4 for everybody computers
+{
+    give_creature(garrison, vampire, 6)
+    give_creature(garrison, ghost, 65)
+    build(tavern)
+}
+
+# object 2646, town, row 75, column 8, level 0
+
+at 1 0x000307de
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 1500 wood 5 ore 5 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    give_creature(garrison, bandit, 10)
+    give_creature(garrison, medusa, 5)
+    give_creature(garrison, beholder, 3)
+}
+
+# object 2657, town, row 75, column 49, level 0
+
+at 1 0x00030ce8
+timed "Comp bonus." day 7 every 7 for everybody
+    gives gold 1000 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, bandit, 10)
+    give_creature(garrison, orc, 10)
+    give_creature(garrison, minotaur, 2)
+}
+
+# hero "Carsas Blacksword" of object 2826, army, row 71, column 15, level 0
+
+at 1 0x00033ecc
+timed "Carsas bonus." day 14 every 7 for everybody
+{
+    give_creature(this_army, bandit, 20)
+    give_creature(this_army, beholder, 10)
+    give_creature(this_army, minotaur, 5)
+    inc_exp(this, 1500)
+    give_creature(this_army, hydra, 1)
+}

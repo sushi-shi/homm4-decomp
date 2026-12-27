@@ -1,0 +1,19 @@
+at 0 0x00001b77
+placed "Cursed Ground" for purple humans
+    message <text, 501 letters>
+{
+    rem_event
+}
+
+at 0 0x00001db1
+placed "Pandora 1" for red blue green orange purple teal
+    message <text, 95 letters>
+    gives gold 6000 wood 12 ore 11 crystal 5 sulfur 5 mercury 5 gems 5
+rem_this
+
+at 0 0x00001e49
+placed "Venom Spawn" for purple humans
+    message <text, 309 letters>
+{
+    rem_event
+}

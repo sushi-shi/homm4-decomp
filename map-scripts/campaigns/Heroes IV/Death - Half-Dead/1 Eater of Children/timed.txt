@@ -1,0 +1,30 @@
+at 0 0x0000039b
+timed "Opening Text" day 1 for red blue green orange purple teal humans
+    message <text, 3332 letters>
+{}
+
+at 0 0x000010dc
+timed "Follow Up" day 1 for red blue green orange purple teal humans
+    message <text, 2050 letters>
+{}
+
+at 0 0x00001918
+timed "Disable Standard Victory Condition" day 1 for red blue green orange purple teal humans
+{
+    disable_vc(red)
+}
+
+at 0 0x00001978
+timed "Event 3" day 3 for red blue green orange purple teal humans
+    message <text, 1398 letters>
+{}
+
+at 0 0x00001f26
+timed "Event 4" day 5 for red blue green orange purple teal
+    message <text, 517 letters>
+{}
+
+at 0 0x00002163
+timed "Event 5" day 9 for red blue green orange purple teal
+    message <text, 676 letters>
+{}

@@ -1,14 +1,55 @@
-# Heroes of Might and Magic IV Complete, engine branch
+# Heroes of Might and Magic IV: New World
 
-The C++ source of Heroes IV Complete 3.0 with small improvements. The game
-plays the same as the original and uses the same maps, saved games and network
-messages. Compared with the
-[original source](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0),
-this branch can fix some of the original bugs when you turn on
-[`HOMM4_FIX_BUGS`](docs/optional-fixes.md).
+Heroes IV Complete 3.0 for Linux and the browser, built from the
+reconstructed C++ source. It should feel like the original and uses the same
+maps, campaigns and saved games, and it fixes
+[many of its mistakes](docs/optional-fixes.md).
 
-It is a 32-bit Windows program. You need your own copy of the game for the
-maps, graphics and sound.
+**This version is not ready to play yet.** On Linux the game starts, shows its
+films and reaches the main menu; games, fights and saving are being tested now.
+In the browser only a test page runs. Network games do not work.
+[What is done and what is open](docs/porting.md#stages)
+
+For Windows, take the
+[engine branch](https://github.com/sushi-shi/homm4-decomp/tree/engine-complete-3.0).
+
+You need your own copy of Heroes IV Complete, for example from GOG. The maps,
+graphics and sound come from there.
+
+## Run it on Linux
+
+With [Nix](https://nixos.org/download):
+
+```sh
+nix run .#play -- /path/to/heroes4
+```
+
+The path is the installed game's folder, the one with `Data` and `Maps`. It is
+remembered, so the next time `nix run .#play` is enough.
+
+Saved games and settings are in `~/.local/share/homm4`. When something goes
+wrong, the newest folder in `~/.local/share/homm4/sessions` has a log and a
+recording of what you did. Please attach it to your report.
+`nix run .#play -- --replay <that folder>` plays it again.
+
+If Nix says that `nix-command` or `flakes` is disabled, add
+`--extra-experimental-features 'nix-command flakes'` after `nix`.
+
+## Build
+
+| Command | Result |
+| --- | --- |
+| `nix run .` | Linux: `build/linux/heroes4`, and its tests |
+| `nix run .#web` | Browser: `build/web`, and its test |
+
+Without Nix you need Clang, CMake 3.25 or newer, Ninja, SDL3 and FFmpeg:
+
+```sh
+cmake --preset linux
+cmake --build --preset linux
+```
+
+[More about building and running](docs/porting.md#build-and-run)
 
 ## Reading the source
 
@@ -16,10 +57,13 @@ maps, graphics and sound.
 | --- | --- |
 | [src/game](src/game) | The game: adventure map, towns, combat, computer players, campaigns, network play |
 | [include/game](include/game) | Its headers |
-| [src/libraries](src/libraries) | What Bink and Miles export, for their import libraries |
-| [vendor](vendor) | The libraries: zlib, [SmartHeap](vendor/smartheap-6.01/README.md) (reconstructed, like the game), and the headers of Bink and Miles |
+| [include/platform](include/platform) | What the game asks of the system: window, sound, films, files |
+| [src/platform](src/platform) | The answers: common ones, and those of Linux and the browser |
+| [vendor](vendor) | zlib |
+| [map-scripts](map-scripts/README.md) | What the events and quests of the game's 156 maps do, one folder for each map |
 
-- [Errors in the original game](docs/bugs.md) and [the ones this branch can fix](docs/optional-fixes.md)
+- [How the port works](docs/porting.md)
+- [Errors in the original game](docs/bugs.md) and [the ones this version fixes](docs/optional-fixes.md)
 - [How a hero grows](docs/heroes.md)
 - [What the places on the map give](docs/places.md)
 - [What a town brings, and what it costs](docs/towns.md)
@@ -39,105 +83,13 @@ The names of classes, functions and global variables are nearly all the
 original ones. Most names of headers, members, parameters and local variables
 are not known, so they are ours.
 
-## Build
-
-On Linux with [Nix](https://nixos.org/download):
-
-| Command | Compiler | Folder |
-| --- | --- | --- |
-| `nix run .` | Visual C++ 6.0 SP5 under Wine | `build` |
-| `nix run .#cxx17` | Clang 21 | `build/cxx17` |
-
-Both write `src/game/heroes4.exe` in the folder from the table. Add the path
-of your English GOG executable to get its icon and its cursor. Without it they
-are grey.
-
-```sh
-nix run .#cxx17 -- /path/to/heroes4.exe
-```
-
-The first run downloads Visual C++ 6.0. If Nix says that `nix-command` or
-`flakes` is disabled, add `--extra-experimental-features 'nix-command flakes'`
-after `nix`.
-
-## Run
-
-Rename the `heroes4.exe` in your game folder, copy the built one there and
-start it. If Windows misses a DLL, copy `binkw32.dll`, `Mss32.dll` and
-`Mp3dec.asi` from the folder `Data` to the game folder. The game does not ask
-for its CD.
-
-On Linux, start the game in a virtual desktop of Wine:
-
-```sh
-wine explorer /desktop=heroes4,1024x768 heroes4.exe
-```
-
-The original keeps its settings in the registry, and so does the built game.
-
-The Clang build also needs `VCRUNTIME140.dll`. On Windows, install the x86
-Visual C++ Redistributable. On Linux, Wine has its own version.
-
-## Build without Nix
-
-You need CMake 3.20 or newer, Ninja, Python 3.11 or newer and two archives of
-the [toolchain](https://github.com/sushi-shi/homm4-decomp/releases/tag/toolchain-vc6-sp5):
-Visual C++ 6.0 SP5 and the DirectX 8.0 SDK. `nix develop` opens a shell that
-has all of this, with the two variables set.
-
-```sh
-export HOMM4_MSVC_DIR=/path/to/homm4-toolchain-vc6-sp5/msvc
-export HOMM4_DIRECTX_DIR=/path/to/homm4-toolchain-directx-8.0/directx
-
-# Visual C++ 6.0. On Linux this needs Wine with 32-bit support.
-cmake -S . -B build -G Ninja
-cmake --build build
-
-# Clang. This needs clang-cl, lld-link and the other LLVM 21 tools, but not Wine.
-cmake -S . -B build/cxx17 -G Ninja -DHOMM4_CXX17=ON
-cmake --build build/cxx17
-```
-
-With Visual C++ 6.0, linking comes last and can take some minutes without a
-word. Wine uses its normal folder, `~/.wine`, unless you set `WINEPREFIX`.
-
-On Windows, run the Visual C++ 6.0 commands in its own command prompt with the
-DirectX SDK in front on `INCLUDE` and `LIB`, and leave out the two variables.
-
-| Option | Meaning |
-| --- | --- |
-| `-DHOMM4_GAME_EXE=...` | Take the icon and the cursor from your executable. |
-| `-DHOMM4_FIX_BUGS=ON` | Fix [these bugs](docs/optional-fixes.md). |
-| `-DHOMM4_LINK_MAP=ON` | Write `heroes4.map` beside the program. |
-
-The Clang build uses the C++17 language with the standard library of
-Visual C++ 6.0, so newer library headers are not available. It checks at
-compile time that what goes into saved games and network messages has the
-sizes that Visual C++ 6.0 gives it ([tests/engine_types.cpp](tests/engine_types.cpp)).
-
-### Visual C++ 6.0
-
-Write the icon and the cursor first. Without the path they are grey:
-
-```sh
-python3 tools/retail_inputs.py /path/to/heroes4.exe
-```
-
-In Visual C++ 6.0 with the DirectX 8.0 SDK, open
-[src/heroes4.dsw](src/heroes4.dsw) and choose `Win32 Release`. The project
-files were not tried in Developer Studio yet.
-
 ## Contributing
 
-Send small C++ improvements and optional bug fixes to this branch, and say how
-you checked that the game still behaves the same. For example, an integer that
-becomes an enum must keep the numbers used in maps and saved games, and a
-rewritten combat loop must draw the same random numbers in the same order.
-
-Put a bug fix inside `#if HOMM4_FIX_BUGS` and add it to
-[the list](docs/optional-fixes.md). [AGENTS.md](AGENTS.md) has the rules.
+Send here what only another system needs, and larger changes to the source.
+[AGENTS.md](AGENTS.md) has the rules.
 
 | Branch | What to send there |
 | --- | --- |
 | [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | Mistakes in the reconstruction. They reach this branch from there. |
 | [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | Nothing. It is generated from the first branch. |
+| [`engine-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/engine-complete-3.0) | Small C++ improvements and bug fixes that the Windows game can use, too |

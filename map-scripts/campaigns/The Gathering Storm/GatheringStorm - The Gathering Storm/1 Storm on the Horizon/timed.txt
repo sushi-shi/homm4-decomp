@@ -1,0 +1,26 @@
+at 0 0x00000398
+timed "Intro" day 1 for blue humans
+    message <text, 592 letters>
+{
+    take_material(current, gold 15000 wood 15 ore 15 crystal 5 sulfur 5 mercury 5 gems 5)
+}
+
+at 0 0x0000064a
+timed "Refugees report pass blocked." day 3 for blue humans
+    message <text, 267 letters>
+{}
+
+at 0 0x000007a3
+timed "Chaos lord event." day 8 for blue humans
+    message <text, 328 letters>
+{}
+
+# object 499, town, row 86, column 105, level 0
+
+at 0 0x0000a35e
+timed "Comp bonus." day 7 every 7 for everybody computers
+    gives gold 3000 wood 7 ore 7 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, goblin_knight, 15)
+    give_creature(garrison, dark_champion, 8)
+}

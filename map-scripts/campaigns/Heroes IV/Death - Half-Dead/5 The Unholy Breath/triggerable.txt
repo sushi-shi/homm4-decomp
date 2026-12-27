@@ -1,0 +1,10 @@
+# object 1515, army, row 29, column 35, level 0
+
+at 4 0x0001e307
+triggerable "ChangeOwner" for everybody humans
+{
+    {
+        change_owner(red)
+        rem_event
+    }
+}

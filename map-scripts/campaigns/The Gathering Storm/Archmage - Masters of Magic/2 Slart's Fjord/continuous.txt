@@ -1,0 +1,3 @@
+at 1 0x0000043f
+continuous "Continuous Event - check for win"
+if (has_artifact(blue, archmages_hat)) win(blue)

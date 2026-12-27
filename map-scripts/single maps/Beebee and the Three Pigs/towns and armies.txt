@@ -1,0 +1,47 @@
+# hero "Puffen" of object 1595, town, row 63, column 75, level 0
+
+at 0 0x0001f689
+lose_combat for everybody
+{
+    text(<text, 1111 letters>) with {
+        give_material(blue, gold 3333)
+    }
+}
+
+# hero "Beebee Wolfe" of object 1657, army, row 133, column 66, level 0
+
+at 0 0x00020f3b
+lose_combat for everybody
+{
+    lose(blue)
+}
+
+# hero "Blewenhausen" of object 1932, town, row 77, column 57, level 0
+
+at 0 0x00026dee
+lose_combat for everybody humans
+    message <text, 1625 letters>
+{}
+
+# object 5598, army, row 86, column 98, level 0
+
+at 0 0x00066096
+begin_combat for everybody
+    message <text, 209 letters>
+rem_event
+
+# object 5598, army, row 86, column 98, level 0
+
+at 0 0x00066196
+lose_combat for everybody
+set_num($Gold_Golems, player(opposing))
+
+# hero "Huffen" of object 5634, town, row 70, column 110, level 0
+
+at 0 0x00066e3a
+lose_combat for everybody
+{
+    set_num($Huffen, day)
+    set_bool($HuffenTrue, true)
+    rem_event
+}

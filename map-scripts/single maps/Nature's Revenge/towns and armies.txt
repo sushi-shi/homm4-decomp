@@ -1,0 +1,55 @@
+# object 0, town, row 81, column 116, level 0
+
+at 0 0x000002a2
+entered for green humans
+    gives gold 3000 wood 10 ore 10 mercury 5 gems 5
+{}
+
+# object 51, town, row 210, column 109, level 0
+
+at 0 0x00001d2c
+entered for red computers
+    gives gold 5000 wood 15 ore 20 crystal 10 sulfur 18 mercury 8 gems 10
+{}
+
+# object 63, town, row 170, column 61, level 0
+
+at 0 0x00002b9d
+entered for orange computers
+    gives gold 5000 wood 40 ore 30 crystal 20 gems 10
+{}
+
+# object 1420, town, row 157, column 145, level 0
+
+at 0 0x0001be91
+entered for blue computers
+    gives gold 5000 wood 18 ore 15 crystal 5 sulfur 5 mercury 18 gems 11
+{}
+
+# object 1838, town, row 64, column 165, level 0
+
+at 0 0x000232c8
+entered for teal computers
+    gives gold 5000 wood 14 ore 16 crystal 5 sulfur 3 mercury 4 gems 15
+{}
+
+# object 4253, town, row 107, column 205, level 0
+
+at 0 0x00049eee
+entered for purple computers
+    gives gold 5000 wood 15 ore 17 crystal 8 sulfur 20 mercury 15 gems 10
+{}
+
+# object 4391, town, row 49, column 68, level 0
+
+at 0 0x0004c575
+entered for teal computers
+    gives gold 3000 wood 10 ore 15 gems 10
+{}
+
+# object 5550, town, row 106, column 85, level 0
+
+at 0 0x0005f0d6
+entered for green humans
+    gives gold 3000 wood 7 ore 5 crystal 3 sulfur 3 mercury 5 gems 5
+{}

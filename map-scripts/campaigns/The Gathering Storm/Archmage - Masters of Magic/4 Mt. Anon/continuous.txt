@@ -1,0 +1,3 @@
+at 3 0x000004ad
+continuous "Continuous Event - check for win"
+if (has_artifact(blue, ring_of_flares)) win(blue)

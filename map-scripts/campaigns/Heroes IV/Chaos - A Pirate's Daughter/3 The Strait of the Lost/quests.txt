@@ -1,0 +1,78 @@
+# object 2606, quest_gate, row 110, column 217, level 0
+
+at 2 0x00030c14
+quest "Southeast Gate"
+    log <text, 29 letters>
+    proposal <text, 164 letters>
+    progress <text, 54 letters>
+    triggered {}
+    condition has_hero(this_army, "Tawni Balfour")
+
+# object 5562, quest_guard, row 127, column 108, level 0
+
+at 2 0x00067e30
+quest "Abandoned Tower"
+    log <text, 21 letters>
+    proposal <text, 261 letters>
+    progress <text, 65 letters>
+    triggered {}
+    condition has_hero(this_army, "Tawni Balfour")
+    question ""
+    completion {
+        text(<text, 332 letters>)
+        detonate("Tree")
+    }
+
+# object 6173, quest_guard, row 190, column 83, level 0
+
+at 2 0x00073266
+quest "The Medusa Gate"
+    log <text, 49 letters>
+    proposal <text, 502 letters>
+    progress <text, 75 letters>
+    triggered {}
+    condition has_hero(this_army, "Tawni Balfour") and has_hero(this_army, "Cyrca")
+    question ""
+    completion {
+        text(<text, 345 letters>)
+    }
+
+# object 6174, quest_gate, row 126, column 161, level 0
+
+at 2 0x000736d9
+quest "Red Guard"
+    log <text, 29 letters>
+    proposal <text, 188 letters>
+    progress <text, 64 letters>
+    triggered {}
+    condition has_hero(this_army, "Tawni Balfour")
+
+# object 6175, quest_guard, row 200, column 91, level 0
+
+at 2 0x0007386d
+quest "Giant Slayer Guard"
+    log <text, 61 letters>
+    proposal <text, 98 letters>
+    progress <text, 88 letters>
+    triggered {}
+    condition has_hero(this_army, "Tawni Balfour") and has_artifact(this_army, steadfast_shield)
+    question ""
+    completion {
+        text(<text, 97 letters>)
+        rem_artifact(this_army, steadfast_shield)
+        rem_event
+    }
+
+# object 6264, quest_guard, row 121, column 137, level 0
+
+at 2 0x000766a0
+quest "Over the Bridge"
+    log <text, 44 letters>
+    proposal <text, 161 letters>
+    progress <text, 30 letters>
+    triggered {}
+    condition $BombTower
+    question <text, 93 letters>
+    completion {
+        text(<text, 94 letters>)
+    }

@@ -1,0 +1,49 @@
+at 4 0x000027ae
+placed "Elwin approaches cliff - doesn't see Shaera" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 794 letters>)
+    rem_event
+}
+
+at 4 0x00002b52
+placed "Elwin may now enter one-way portal back to Aranorn" for red blue green orange purple teal
+{
+    detonate("Remove rock blocking green portal")
+    rem_event
+}
+
+at 4 0x00002be9
+placed "Elwin reaches landing point on shore" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 2284 letters>)
+    rem_event
+}
+
+at 4 0x00003558
+placed "Elwin sails the red ship - LOSER!" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 409 letters>)
+    lose(current)
+}
+
+at 4 0x0000376d
+placed "Elwin sees Shaera, wins!" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 563 letters>)
+    win(purple)
+}
+
+at 4 0x00003a12
+placed "Elwin steps ashore onto island" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 1087 letters>)
+    rem_event
+}
+
+at 4 0x00003ece
+placed "Gramin joins Elwin" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 1268 letters>)
+    gosub("Gramin fence bomb")
+    rem_event
+}

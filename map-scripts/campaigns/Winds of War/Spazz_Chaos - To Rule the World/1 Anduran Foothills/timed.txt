@@ -1,0 +1,24 @@
+at 0 0x00000306
+timed "Computer Resource Bonus" day 1 every 1 for green computers
+    gives gold 500 wood 2 ore 2 crystal 1 sulfur 1 mercury 1 gems 1
+{}
+
+at 0 0x0000034e
+timed "Landing Message" day 1 for orange humans
+    message <text, 356 letters>
+{}
+
+at 0 0x000004f2
+timed "Warning" day 22 for red blue green orange purple teal
+    message <text, 173 letters>
+{}
+
+at 0 0x000005d7
+timed "Timed Event" day 36 for red blue green orange purple teal
+    message <text, 232 letters>
+detonate("Attack of the Warder!")
+
+at 0 0x00000715
+timed "Oddness" day 57 for red blue green orange purple teal humans
+    message <text, 323 letters>
+{}

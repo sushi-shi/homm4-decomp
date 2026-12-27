@@ -1,0 +1,43 @@
+# object 3632, seers_hut, row 101, column 50, level 0
+
+at 4 0x00044614
+quest "Leprechaun's hut"
+    log <text, 79 letters>
+    proposal <text, 206 letters>
+    progress <text, 102 letters>
+    triggered {}
+    condition has_artifact(this_army, four_leaf_clover)
+    question <text, 73 letters>
+    completion {
+        rem_artifact(this_army, four_leaf_clover)
+        give_material(current, gold 7777)
+    }
+    completed <text, 103 letters>
+
+# object 6226, quest_gate, row 196, column 107, level 0
+
+at 4 0x00071fe3
+quest "West Gate"
+    log <text, 66 letters>
+    proposal <text, 137 letters>
+    progress <text, 65 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin") and $Harke_defeated
+
+# object 6280, seers_hut, row 131, column 74, level 0
+
+at 4 0x000731b8
+quest "Haunted House"
+    log <text, 51 letters>
+    proposal <text, 156 letters>
+    progress <text, 74 letters>
+    triggered {}
+    condition materials(current, gold) >= 5000
+    question <text, 101 letters>
+    completion {
+        text(<text, 55 letters>)
+        take_material(current, gold 5000)
+        give_artifact(this_army, spiders_silk_arrow)
+        rem_event
+    }
+    completed <text, 110 letters>

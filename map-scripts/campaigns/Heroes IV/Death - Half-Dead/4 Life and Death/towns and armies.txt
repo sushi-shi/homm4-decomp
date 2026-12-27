@@ -1,0 +1,14 @@
+# object 3982, carryover_hero, row 4, column 76, level 0
+
+at 3 0x0004a589
+lose_combat for everybody
+lose(red)
+
+# hero "Malvich" of object 3984, town, row 96, column 110, level 1
+
+at 3 0x0004a747
+lose_combat for everybody
+{
+    text(<text, 1237 letters>)
+    win(red)
+}

@@ -1,0 +1,5 @@
+at 2 0x0000130f
+continuous "Continuous Event - Check for win"
+{
+    if (has_artifact(green, aiffes_mandolin)) win(green) else no_op
+}

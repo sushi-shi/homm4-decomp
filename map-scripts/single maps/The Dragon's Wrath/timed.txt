@@ -1,0 +1,4 @@
+at 0 0x000000b6
+timed "Starting Event." day 1 for red blue green orange purple teal
+    message <text, 185 letters>
+rem_event

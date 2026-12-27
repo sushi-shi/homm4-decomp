@@ -1,0 +1,48 @@
+# object 1235, seers_hut, row 31, column 104, level 0
+
+at 0 0x00015f38
+quest "Seer's Hut"
+    log <text, 44 letters>
+    proposal <text, 481 letters>
+    progress <text, 46 letters>
+    triggered {}
+    condition materials(current, gems) >= 10
+    question <text, 44 letters>
+    completion {
+        text(<text, 56 letters>)
+        take_material(current, gems 10)
+        give_creature(this_army, cyclops, 6)
+        rem_event
+    }
+    completed <text, 24 letters>
+
+# object 2247, quest_guard, row 38, column 72, level 0
+
+at 0 0x000294b5
+quest "Guard Tower"
+    log <text, 21 letters>
+    proposal ""
+    progress ""
+    triggered if (has_hero(this_army, "Gorn")) {
+        text(<text, 263 letters>)
+    }
+    condition has_hero(this_army, "Gorn")
+    question ""
+    completion {}
+
+# object 3099, seers_hut, row 117, column 59, level 0
+
+at 0 0x00039ea1
+quest "Witch's Hut"
+    log <text, 57 letters>
+    proposal <text, 368 letters>
+    progress <text, 85 letters>
+    triggered {}
+    condition creatures(this_army, cerberus) >= 10
+    question <text, 42 letters>
+    completion {
+        text(<text, 175 letters>)
+        take_creature(this_army, cerberus, 10)
+        detonate("Chasm bomb")
+    }
+    completed <text, 27 letters>

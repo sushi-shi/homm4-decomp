@@ -23,8 +23,7 @@ Files and network messages use the fixed sizes only. `size_t` and
 with `%d` and `u32` with `%u`.
 
 The original types remain where another interface fixes them: functions with
-a Windows calling convention, `vendor/`, `include/smrtheap.h` and
-`src/libraries`.
+a Windows calling convention, `vendor/` and `include/smrtheap.h`.
 
 Bink's header defines macros named `u8`, `u16` and `u32`. `fixed_ints.h`
 removes them, so include it after that header.

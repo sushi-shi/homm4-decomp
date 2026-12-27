@@ -1,0 +1,60 @@
+# object 101, garrison, row 77, column 106, level 0
+
+at 1 0x000025af
+lose_combat for everybody
+if (is_color(owner, green)) set_bool($Green_Take_Town, true)
+
+# object 165, town, row 108, column 99, level 0
+
+at 1 0x00003e5d
+lose_combat for everybody
+{
+    gosub("Catapault removal")
+    rem_event
+}
+
+# object 291, town, row 44, column 49, level 0
+
+at 1 0x000061fc
+lose_combat for everybody
+{
+    gosub("Catapault removal")
+    rem_event
+}
+
+# object 363, town, row 113, column 84, level 0
+
+at 1 0x0000766a
+lose_combat for everybody
+{
+    gosub("Catapault removal")
+    rem_event
+}
+
+# object 1320, town, row 31, column 64, level 0
+
+at 1 0x00019a61
+lose_combat for everybody
+{
+    gosub("Catapault removal")
+    rem_event
+}
+
+# object 1945, town, row 42, column 104, level 0
+
+at 1 0x00025759
+lose_combat for everybody
+{
+    gosub("Catapault removal")
+    rem_event
+}
+
+# object 2124, town, row 83, column 77, level 0
+
+at 1 0x00028a9b
+lose_combat for everybody humans
+if (is_human(owner)) {
+    give_creature(garrison, elf, 45)
+    give_creature(garrison, white_tiger, 15)
+    rem_event
+}

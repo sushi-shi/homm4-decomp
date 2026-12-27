@@ -1,0 +1,59 @@
+# object 1976, quest_guard, row 73, column 89, level 0
+
+at 1 0x000246a3
+quest "Bone Dragon Guard"
+    log <text, 55 letters>
+    proposal <text, 171 letters>
+    progress <text, 106 letters>
+    triggered {}
+    condition creatures(this_army, bone_dragon) >= 4
+    question <text, 199 letters>
+    completion {
+        take_creature(this_army, bone_dragon, 8)
+    }
+
+# object 2549, quest_guard, row 143, column 80, level 0
+
+at 1 0x0002fb8e
+quest "The Nexus Point"
+    log <text, 56 letters>
+    proposal <text, 335 letters>
+    progress <text, 82 letters>
+    triggered {}
+    condition has_artifact(this_army, demon_slayer)
+    question <text, 54 letters>
+    completion {
+        text(<text, 476 letters>)
+        rem_artifact(this_army, demon_slayer)
+    }
+
+# object 2557, quest_gate, row 79, column 85, level 1
+
+at 1 0x0003023e
+quest "Gauldoth Only"
+    log <text, 92 letters>
+    proposal <text, 232 letters>
+    progress <text, 200 letters>
+    triggered {}
+    condition is_color(current, red) and has_hero(this_army, "Gauldoth Half-Dead") and total_heroes(this_army) == 1
+
+# object 2700, seers_hut, row 83, column 140, level 0
+
+at 1 0x00032f22
+quest "The Angel's Blade"
+    log <text, 73 letters>
+    proposal <text, 356 letters>
+    progress ""
+    triggered {
+        if (not $Made_Level) {
+            if (has_hero(this_army, "Gauldoth Half-Dead")) {
+                gosub("Angel's Blade")
+            }
+        } else {
+            text(<text, 16 letters>)
+        }
+    }
+    condition false
+    question ""
+    completion {}
+    completed <text, 1 letter>

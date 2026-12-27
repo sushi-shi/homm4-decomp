@@ -1,0 +1,6 @@
+at 2 0x000006ad
+continuous "Find the Tiger helm and finishing the game."
+if (owns_hero(current, "Dogwoggle") and has_artifact(current, tiger_helm)) {
+    text(<text, 630 letters>)
+    win(current)
+}

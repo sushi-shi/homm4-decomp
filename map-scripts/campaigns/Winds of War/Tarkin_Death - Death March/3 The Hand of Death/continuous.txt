@@ -1,0 +1,8 @@
+# object 2683, town, row 64, column 36, level 0
+
+at 2 0x00032536
+continuous "Comp bonus 2" own_turn for everybody computers
+if (is_eliminated(blue) and is_eliminated(red)) {
+    give_creature(garrison, archangel, 12)
+    rem_event
+}

@@ -1,0 +1,28 @@
+at 0 0x0000011c
+timed "Day 1 Text." day 1 for red blue green orange purple teal
+    message <text, 154 letters>
+{}
+
+# object 6, random_town, row 127, column 70, level 0
+
+at 0 0x00000565
+timed "Comp Stuff." day 7 every 7 for blue computers
+    gives gold 4000 wood 10 ore 10 crystal 6 sulfur 6 mercury 6 gems 6
+{}
+
+# object 2772, random_town, row 71, column 15, level 0
+
+at 0 0x0003474f
+timed "Comp Event." day 7 every 7 for red computers
+    gives gold 4000 wood 10 ore 10 crystal 6 sulfur 6 mercury 6 gems 6
+no_op
+
+# object 2780, town, row 110, column 42, level 0
+
+at 0 0x00034aad
+timed "Comp event." day 7 every 7 for orange computers
+    gives gold 2000 wood 5 ore 5 crystal 2 sulfur 2 mercury 2 gems 2
+{
+    give_creature(garrison, orc, 20)
+    give_creature(garrison, medusa, 6)
+}

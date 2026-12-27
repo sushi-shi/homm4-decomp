@@ -1,0 +1,15 @@
+at 0 0x0000017b
+timed "Starting Event" day 1 for red humans
+    message <text, 186 letters>
+rem_event
+
+at 0 0x00000278
+timed "Timed Event" day 7 every 7 for blue computers
+give_material(blue, gold 3000 wood 20 ore 20 crystal 10 sulfur 10 mercury 10 gems 10)
+
+# object 1218, town, row 41, column 56, level 0
+
+at 0 0x00015f60
+timed "Give Resources (COMPUTER ONLY)" day 6 every 7 for blue computers
+    gives gold 7500 wood 15 ore 15 crystal 10 sulfur 10 mercury 10 gems 10
+rem_event

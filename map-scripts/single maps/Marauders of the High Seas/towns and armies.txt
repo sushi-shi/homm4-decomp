@@ -1,0 +1,15 @@
+# hero "Dalin Skyshon" of object 816, army, row 20, column 56, level 0
+
+at 0 0x0000e5d4
+lose_combat for everybody
+    message <text, 346 letters>
+lose(owner)
+
+# object 1459, town, row 31, column 31, level 1
+
+at 0 0x000198a5
+lose_combat for everybody
+{
+    text(<text, 360 letters>)
+    win(opposing)
+}

@@ -1,0 +1,8 @@
+version 27, expansion 0, 76 x 76 x 1, seed of the terrain 0xdd9
+name Manifestations
+difficulty 2, standard victory false, for several people false
+  colour 4: human 0, towns [0]
+  colour 5: human 0, towns [2]
+  team [4]
+  team [5]
+events: 1 timed, 0 triggerable, 0 continuous, 0 placed

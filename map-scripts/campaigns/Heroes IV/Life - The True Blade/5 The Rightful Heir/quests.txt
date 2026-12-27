@@ -1,0 +1,63 @@
+# object 340, seers_hut, row 44, column 52, level 0
+
+at 4 0x0000ad4e
+quest "Troubles with Peasants"
+    log <text, 117 letters>
+    proposal <text, 353 letters>
+    progress <text, 83 letters>
+    triggered {}
+    condition is_eliminated(blue)
+    question ""
+    completion {
+        text(<text, 227 letters>)
+        give_artifact(this_army, potion_of_healing, potion_of_healing, potion_of_healing, potion_of_healing, potion_of_healing, potion_of_healing, potion_of_healing, potion_of_healing)
+        rem_event
+    }
+    completed <text, 120 letters>
+
+# object 3771, quest_gate, row 68, column 134, level 0
+
+at 4 0x000451c5
+quest "Worton's Gate"
+    log <text, 56 letters>
+    proposal <text, 130 letters>
+    progress <text, 99 letters>
+    triggered {}
+    condition (has_hero(this_army, "Lysander") and owns_town(current, "Paledon")) and total_creatures(this_army) == 0 and total_heroes(this_army) == 1
+
+# object 3799, quest_guard, row 23, column 80, level 0
+
+at 4 0x00045aff
+quest "Proof Positive"
+    log <text, 75 letters>
+    proposal <text, 169 letters>
+    progress <text, 154 letters>
+    triggered {}
+    condition has_hero(this_army, "Desette") and has_hero(this_army, "Sir Kentaine")
+    question <text, 385 letters>
+    completion {}
+
+# object 4368, quest_gate, row 71, column 110, level 0
+
+at 4 0x0004fa0a
+quest "Paleadra's Border"
+    log <text, 25 letters>
+    proposal <text, 194 letters>
+    progress <text, 42 letters>
+    triggered {}
+    condition has_hero(this_army, "Lysander")
+
+# object 5833, quest_guard, row 27, column 65, level 0
+
+at 4 0x0006ba77
+quest "Rusted Lock"
+    log <text, 96 letters>
+    proposal <text, 180 letters>
+    progress <text, 85 letters>
+    triggered {}
+    condition (has_artifact(this_army, vial_of_acid) and has_artifact(this_army, vial_of_acid)) and has_artifact(this_army, vial_of_acid)
+    question <text, 75 letters>
+    completion {
+        rem_artifact(this_army, vial_of_acid, vial_of_acid, vial_of_acid)
+        rem_event
+    }

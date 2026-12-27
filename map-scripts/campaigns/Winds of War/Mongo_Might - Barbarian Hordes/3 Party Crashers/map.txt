@@ -1,0 +1,8 @@
+version 29, expansion 2, 152 x 152 x 1, seed of the terrain 0x5fe0
+name Party Crashers
+difficulty 1, standard victory true, for several people false
+  colour 0: human 0, towns [5]
+  colour 4: computer 0, towns [0]
+  team [4]
+  team [0]
+events: 6 timed, 0 triggerable, 2 continuous, 0 placed

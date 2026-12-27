@@ -1,0 +1,6 @@
+at 3 0x000013ec
+placed "Trigger dragon cave event" for red humans
+{
+    gosub("Give dragon cave to player")
+    rem_event
+}

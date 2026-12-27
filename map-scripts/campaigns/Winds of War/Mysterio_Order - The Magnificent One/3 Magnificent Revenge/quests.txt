@@ -1,0 +1,28 @@
+# object 1643, seers_hut, row 65, column 44, level 0
+
+at 2 0x0001e86e
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""
+
+# object 2004, seers_hut, row 59, column 32, level 0
+
+at 2 0x00025a56
+quest "Hideous Mask trade"
+    log <text, 63 letters>
+    proposal <text, 239 letters>
+    progress <text, 120 letters>
+    triggered {}
+    condition has_artifact(this_army, hideous_mask)
+    question <text, 80 letters>
+    completion {
+        rem_artifact(this_army, hideous_mask)
+        give_artifact(this_army, shield_of_order)
+    }
+    completed <text, 27 letters>

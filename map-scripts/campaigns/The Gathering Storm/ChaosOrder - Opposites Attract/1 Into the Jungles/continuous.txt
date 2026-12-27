@@ -1,0 +1,7 @@
+at 0 0x00000d85
+continuous "Check for Summon Boat Scroll"
+if (has_artifact(red, scroll(summon_boat))) {
+    text(<text, 240 letters>)
+    gosub("Give ship to player")
+    rem_event
+}

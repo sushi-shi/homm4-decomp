@@ -1,0 +1,26 @@
+at 0 0x000003b9
+timed "Opening Text" day 1 for red blue green orange purple teal
+text(<text, 3514 letters>)
+
+at 0 0x000011b3
+timed "Disable Standard Victory Condition" day 1 for red blue green orange purple teal humans
+{
+    disable_vc(orange)
+}
+
+at 0 0x00001213
+timed "Resources" day 1 every 21 for red blue green orange purple teal computers
+    gives gold 20000 wood 20 ore 20 crystal 15 sulfur 15 mercury 15 gems 15
+{}
+
+at 0 0x0000124d
+timed "Event 2" day 2 for red blue green orange purple teal
+text(<text, 1736 letters>)
+
+at 0 0x00001950
+timed " Event 3" day 7 for red blue green orange purple teal
+text(<text, 2934 letters>)
+
+at 0 0x00002502
+timed "Event 4" day 11 for red blue green orange purple teal
+text(<text, 2485 letters>)

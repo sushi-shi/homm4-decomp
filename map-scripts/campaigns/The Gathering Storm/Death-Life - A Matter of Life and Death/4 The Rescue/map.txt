@@ -1,0 +1,8 @@
+version 29, expansion 1, 76 x 76 x 2, seed of the terrain 0x7682
+name The Rescue
+difficulty 2, standard victory false, for several people false
+  colour 1: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 4: computer 0, towns [2]
+  team [1]
+  team [4]
+events: 1 timed, 0 triggerable, 3 continuous, 1 placed

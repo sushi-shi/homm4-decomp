@@ -1,0 +1,9 @@
+# object 231, quest_gate, row 69, column 172, level 0
+
+at 0 0x000049d2
+quest "Red Tent Gate"
+    log <text, 84 letters>
+    proposal <text, 84 letters>
+    progress <text, 67 letters>
+    triggered {}
+    condition $Deaths >= 3

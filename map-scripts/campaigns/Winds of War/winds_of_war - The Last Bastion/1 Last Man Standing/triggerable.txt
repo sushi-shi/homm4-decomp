@@ -1,0 +1,49 @@
+at 0 0x000035b5
+triggerable "Lose - Erutan"
+    message <text, 118 letters>
+{}
+
+at 0 0x00003663
+triggerable "Lose - Mongo"
+    message <text, 120 letters>
+{}
+
+at 0 0x00003712
+triggerable "Lose - Mysterio"
+    message <text, 129 letters>
+{}
+
+at 0 0x000037cd
+triggerable "Lose - Spazz"
+    message <text, 132 letters>
+{}
+
+at 0 0x00003888
+triggerable "Lose - Tarkin"
+    message <text, 133 letters>
+{}
+
+at 0 0x00003945
+triggerable "Win - Erutan"
+    message <text, 243 letters>
+{}
+
+at 0 0x00003a6f
+triggerable "Win - Mongo"
+    message <text, 199 letters>
+{}
+
+at 0 0x00003b6c
+triggerable "Win - Mysterio"
+    message <text, 216 letters>
+{}
+
+at 0 0x00003c7d
+triggerable "Win - Spazz"
+    message <text, 187 letters>
+{}
+
+at 0 0x00003d6e
+triggerable "Win - Tarkin"
+    message <text, 177 letters>
+{}

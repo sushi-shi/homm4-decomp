@@ -1,0 +1,27 @@
+at 0 0x00000dc2
+continuous "2nd town captures"
+if ($Town_capture_count == 2) {
+    text(<text, 396 letters>)
+    rem_event
+}
+
+at 0 0x00000fb2
+continuous "3rd town captured"
+if ($Town_capture_count == 3) {
+    text(<text, 185 letters>)
+    rem_event
+}
+
+at 0 0x000010cf
+continuous "4rth town captured."
+if ($Town_capture_count == 4) {
+    text(<text, 458 letters>)
+    rem_event
+}
+
+at 0 0x000012ff
+continuous "First town captured."
+if ($Town_capture_count == 1) {
+    text(<text, 275 letters>)
+    rem_event
+}

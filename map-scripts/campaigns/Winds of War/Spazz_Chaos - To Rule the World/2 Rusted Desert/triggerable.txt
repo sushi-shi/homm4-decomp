@@ -1,0 +1,4 @@
+at 1 0x000008e8
+triggerable "Win Event"
+    message <text, 327 letters>
+win(orange)

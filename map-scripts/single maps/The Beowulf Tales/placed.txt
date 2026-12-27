@@ -1,0 +1,12 @@
+at 0 0x000004e5
+placed "Beowulf Arrives in Underworld" for red blue green orange purple teal
+    message <text, 195 letters>
+rem_event
+
+at 0 0x000005f6
+placed "Beowulf Lands" for red blue green orange purple teal
+{
+    text(<text, 189 letters>)
+    set_bool($ownership, true)
+    rem_event
+}

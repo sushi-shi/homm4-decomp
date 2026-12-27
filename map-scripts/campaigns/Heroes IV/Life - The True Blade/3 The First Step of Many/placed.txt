@@ -1,0 +1,37 @@
+at 2 0x00003745
+placed "Bawdo and Mott" for purple humans
+    message <text, 2760 letters>
+    gives gold -2000
+{
+    set_num($BawdoandMottareHired, day)
+    set_bool($Boolean, true)
+    rem_event
+}
+
+at 2 0x00004290
+placed "Glen Garrsion" for red blue green orange purple teal
+    message <text, 158 letters>
+rem_event
+
+at 2 0x0000436c
+placed "pandora 1" for red blue green orange purple teal
+    message <text, 95 letters>
+    gives gold 6000 crystal 15
+{
+    rem_this
+}
+
+at 2 0x0000440b
+placed "Shrine" for purple humans
+    message <text, 272 letters>
+{
+    rem_event
+}
+
+at 2 0x00004559
+placed "Tavern" for purple humans
+    message <text, 1803 letters>
+    gives gold -25
+{
+    rem_event
+}

@@ -1,0 +1,11 @@
+# object 494, quest_guard, row 38, column 65, level 0
+
+at 0 0x0000bc0f
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}

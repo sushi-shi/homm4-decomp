@@ -1,0 +1,8 @@
+version 29, expansion 1, 152 x 152 x 1, seed of the terrain 0x6e5d
+name Storm on the Horizon
+difficulty 1, standard victory false, for several people false
+  colour 0: computer 0, towns [3]
+  colour 1: human 0, towns [0, 1, 2, 3, 4, 5]
+  team [0]
+  team [1]
+events: 3 timed, 0 triggerable, 0 continuous, 1 placed

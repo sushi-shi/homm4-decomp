@@ -1,0 +1,117 @@
+# object 860, quest_guard, row 29, column 27, level 1
+
+at 0 0x00010556
+quest "Ferry's Guard"
+    log <text, 30 letters>
+    proposal <text, 190 letters>
+    progress <text, 64 letters>
+    triggered {}
+    condition has_hero(this_army, "George DeGnome")
+    question ""
+    completion {
+        text(<text, 99 letters>)
+    }
+
+# object 1085, seers_hut, row 40, column 49, level 0
+
+at 0 0x00014daf
+quest "Houseboat"
+    log <text, 54 letters>
+    proposal <text, 264 letters>
+    progress <text, 67 letters>
+    triggered {}
+    condition has_hero(this_army, "George DeGnome")
+    question ""
+    completion {
+        text(<text, 168 letters>) with {
+            give_artifact(this_army, scale_mail_of_strength)
+        }
+    }
+    completed <text, 83 letters>
+
+# object 1302, seers_hut, row 16, column 31, level 0
+
+at 0 0x000190a6
+quest "Igloo"
+    log <text, 54 letters>
+    proposal <text, 199 letters>
+    progress <text, 89 letters>
+    triggered {}
+    condition has_hero(this_army, "George DeGnome")
+    question ""
+    completion {
+        text(<text, 198 letters>) with {
+            give_artifact(this_army, dragon_scale_shield)
+        }
+    }
+    completed <text, 110 letters>
+
+# object 1404, quest_guard, row 18, column 50, level 0
+
+at 0 0x0001af51
+quest "Meeting Place"
+    log <text, 30 letters>
+    proposal <text, 162 letters>
+    progress <text, 162 letters>
+    triggered {}
+    condition has_artifact(this_army, marantheas_mug)
+    question ""
+    completion {
+        text(<text, 755 letters>) with {
+            rem_artifact(this_army, marantheas_mug)
+        }
+        gosub("Bomb the chain")
+    }
+
+# object 1433, quest_gate, row 12, column 44, level 0
+
+at 0 0x0001bbd9
+quest "Blue Teleporter Gate"
+    log <text, 44 letters>
+    proposal <text, 110 letters>
+    progress <text, 77 letters>
+    triggered {}
+    condition is_color(current, green)
+
+# object 1515, quest_gate, row 4, column 37, level 0
+
+at 0 0x0001d444
+quest "Northeastern Gate"
+    log <text, 44 letters>
+    proposal <text, 131 letters>
+    progress <text, 82 letters>
+    triggered {}
+    condition is_color(current, green)
+
+# object 1995, seers_hut, row 64, column 46, level 0
+
+at 0 0x000255b2
+quest "Southwestern Swampland"
+    log <text, 46 letters>
+    proposal <text, 200 letters>
+    progress <text, 72 letters>
+    triggered {}
+    condition has_hero(this_army, "George DeGnome")
+    question ""
+    completion {
+        text(<text, 221 letters>) with {
+            give_artifact(this_army, greatsword)
+        }
+    }
+    completed <text, 97 letters>
+
+# object 2412, seers_hut, row 42, column 11, level 0
+
+at 0 0x0002cd93
+quest "A Loving Mother"
+    log <text, 103 letters>
+    proposal <text, 851 letters>
+    progress <text, 102 letters>
+    triggered {}
+    condition has_artifact(this_army, greatsword) and has_artifact(this_army, dragon_scale_shield) and has_artifact(this_army, scale_mail_of_strength)
+    question <text, 266 letters>
+    completion {
+        rem_artifact(this_army, greatsword, dragon_scale_shield, scale_mail_of_strength)
+        give_artifact(this_army, marantheas_mug)
+    }
+    completed <text, 83 letters>

@@ -1,0 +1,57 @@
+# object 1496, random_town, row 69, column 107, level 0
+
+at 0 0x0001b19e
+lose_combat for blue humans
+{
+    text(<text, 71 letters>)
+    rem_event
+}
+
+# object 1798, town, row 114, column 86, level 0
+
+at 0 0x000205a5
+lose_combat for blue humans
+{
+    text(<text, 549 letters>)
+    give_creature(opposing_army, nomad, 35)
+    give_creature(opposing_army, cyclops, 10)
+    rem_event
+}
+
+# object 2126, random_town, row 38, column 111, level 0
+
+at 0 0x00026c58
+lose_combat for blue humans
+{
+    text(<text, 119 letters>)
+    rem_event
+}
+
+# object 2313, random_town, row 86, column 25, level 0
+
+at 0 0x0002aaa8
+lose_combat for everybody
+{
+    text(<text, 306 letters>)
+    rem_event
+}
+
+# object 2788, army, row 49, column 91, level 0
+
+at 0 0x000339bc
+lose_combat for red blue
+text(<text, 135 letters>)
+
+# object 2788, army, row 49, column 91, level 0
+
+at 0 0x00033a71
+win_combat for everybody
+    message <text, 79 letters>
+text("")
+
+# object 2861, town, row 46, column 84, level 0
+
+at 0 0x0003576d
+lose_combat for everybody
+    message <text, 77 letters>
+set_v_msg(blue, "")

@@ -1,0 +1,67 @@
+# object 896, seers_hut, row 58, column 30, level 0
+
+at 0 0x00011047
+quest "Mysterious House"
+    log <text, 46 letters>
+    proposal <text, 259 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition materials(current, gold) >= 5000
+    question <text, 55 letters>
+    completion {
+        text(<text, 52 letters>)
+        take_material(current, gold 5000)
+        give_artifact(this_army, horseshoe)
+    }
+    completed <text, 69 letters>
+
+# object 1340, seers_hut, row 41, column 96, level 0
+
+at 0 0x00019a95
+quest "Mysterious House"
+    log <text, 46 letters>
+    proposal <text, 259 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition materials(current, gold) >= 5000
+    question <text, 55 letters>
+    completion {
+        text(<text, 52 letters>)
+        take_material(current, gold 5000)
+        give_artifact(this_army, four_leaf_clover)
+    }
+    completed <text, 69 letters>
+
+# object 1345, seers_hut, row 107, column 52, level 0
+
+at 0 0x00019ee0
+quest "Mysterious House"
+    log <text, 46 letters>
+    proposal <text, 259 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition materials(current, gold) >= 5000
+    question <text, 55 letters>
+    completion {
+        text(<text, 52 letters>)
+        take_material(current, gold 5000)
+        give_artifact(this_army, leprechauns_ring)
+    }
+    completed <text, 69 letters>
+
+# object 2326, seers_hut, row 78, column 142, level 0
+
+at 0 0x0002efe1
+quest "Mysterious House"
+    log <text, 46 letters>
+    proposal <text, 259 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition materials(current, gold) >= 5000
+    question <text, 55 letters>
+    completion {
+        text(<text, 52 letters>)
+        take_material(current, gold 5000)
+        give_artifact(this_army, gamblers_deck)
+    }
+    completed <text, 69 letters>

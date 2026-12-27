@@ -1,0 +1,10 @@
+# object 1268, town, row 119, column 66, level 0
+
+at 2 0x00016ac2
+triggerable "Alarm sounding with added troops." for everybody computers
+{
+    give_creature(garrison, catapult, 5)
+    give_creature(garrison, champion, 5)
+    give_creature(garrison, archangel, 3)
+    give_creature(garrison, squire, 250)
+}

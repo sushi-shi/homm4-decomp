@@ -1,0 +1,9 @@
+version 29, expansion 1, 152 x 152 x 2, seed of the terrain 0x6518
+name Harpy Horde (Allied)
+difficulty 1, standard victory true, for several people true
+  colour 0: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 1: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 3: computer 0, towns [3]
+  team [0, 1]
+  team [3]
+events: 1 timed, 0 triggerable, 0 continuous, 0 placed

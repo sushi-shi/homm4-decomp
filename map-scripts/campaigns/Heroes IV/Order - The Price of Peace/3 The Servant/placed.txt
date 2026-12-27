@@ -1,0 +1,14 @@
+at 2 0x0000222e
+placed "Dragon Graveyard" for red blue green orange purple teal humans
+    message <text, 217 letters>
+rem_event
+
+at 2 0x00002348
+placed "Eddwil's Letter" for red blue green orange purple teal humans
+    message <text, 1193 letters>
+rem_event
+
+at 2 0x00002831
+placed "Starting Event 2" for red blue green orange purple teal humans
+    message <text, 460 letters>
+rem_event

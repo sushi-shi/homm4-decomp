@@ -9,8 +9,6 @@ cmake/vc6-wine.py
 cmake/windows-rules.cmake
 include/smrtheap.h
 src/heroes4.dsw
-src/libraries
-src/zlib
 src/game/clang_vc6.cpp
 src/game/heroes4.dsp
 src/game/heroes4.rc
@@ -22,6 +20,7 @@ tools/retail_inputs.py
 vendor/bink-1.0j
 vendor/miles-6.1c
 vendor/smartheap-6.01
+vendor/zlib-1.1.3/zlib.dsp
 include/game/device_context.h
 include/game/direct_device_context.h
 include/game/network_lobby.h

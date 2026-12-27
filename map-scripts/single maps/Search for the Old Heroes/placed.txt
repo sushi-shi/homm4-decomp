@@ -1,0 +1,20 @@
+at 0 0x000009fd
+placed "Ryanthis meeting." for red blue green orange purple teal
+if (has_hero(this_army, "Davith Bothain")) {
+    text(<text, 1918 letters>)
+    rem_event
+}
+
+at 0 0x000011f4
+placed "Talking to Pratath." for red blue green orange purple teal
+if (has_hero(this_army, "Davith Bothain")) {
+    text(<text, 979 letters>)
+    rem_event
+}
+
+at 0 0x00001642
+placed "Talking to Timin to win the game." for red blue green orange purple teal
+if (has_hero(this_army, "Davith Bothain")) {
+    text(<text, 1334 letters>)
+    win(current)
+}

@@ -1,0 +1,9 @@
+at 2 0x00000360
+timed "Starting text 1 - Harke consoles Elwin?" day 1 for red blue green orange purple teal
+    message <text, 3853 letters>
+{}
+
+at 2 0x000012c5
+timed "Starting text 2 - Mirilass betrays Elwin" day 1 for red blue green orange purple teal
+    message <text, 2941 letters>
+{}

@@ -1,0 +1,42 @@
+at 0 0x00000130
+timed "Day 1 text" day 1 for red blue green orange purple teal
+    message <text, 217 letters>
+{}
+
+at 0 0x00000244
+timed "Lose message - all" day 1 for red blue green orange purple teal
+set_l_msg(current, <text, 215 letters>)
+
+at 0 0x00000365
+timed "Win message - all" day 1 for red blue green orange purple teal
+set_v_msg(current, <text, 242 letters>)
+
+# object 25, town, row 36, column 4, level 0
+
+at 0 0x000010f8
+timed "Give computer stuff" day 1 for everybody computers
+{
+    give_material(owner, gold 10000 wood 10 ore 10 sulfur 10 mercury 10 gems 10)
+    give_creature(garrison, naga, 10)
+    rem_event
+}
+
+# object 32, town, row 4, column 36, level 0
+
+at 0 0x000017da
+timed "Give computer stuff" day 1 for everybody computers
+{
+    give_material(owner, gold 10000 wood 10 ore 10 sulfur 10 mercury 10 gems 10)
+    give_creature(garrison, venom_spawn, 10)
+    rem_event
+}
+
+# object 898, town, row 49, column 48, level 0
+
+at 0 0x0001212c
+timed "Give computer stuff" day 1 for everybody computers
+{
+    give_material(owner, gold 10000 wood 10 ore 10 sulfur 10 mercury 10 gems 10)
+    give_creature(garrison, ogre_mage, 10)
+    rem_event
+}

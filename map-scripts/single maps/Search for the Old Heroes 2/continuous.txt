@@ -1,0 +1,6 @@
+at 0 0x000007be
+continuous "Lose: Loosing all three heroes."
+if ((is_dead("Pratath") or is_imprisoned("Pratath")) and (is_dead("Ryanthis") or is_imprisoned("Ryanthis")) and (is_dead("Timin") or is_imprisoned("Timin"))) {
+    text(<text, 92 letters>)
+    lose(blue)
+}

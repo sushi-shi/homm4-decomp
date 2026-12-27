@@ -1,0 +1,24 @@
+at 3 0x000014f4
+placed "Entering the Underworld" for red blue green orange purple teal humans
+    message <text, 1235 letters>
+rem_event
+
+at 3 0x00001a0f
+placed "Event 6" for red blue green orange purple teal humans
+    message <text, 2370 letters>
+rem_event
+
+at 3 0x00002389
+placed "Event 7" for red blue green orange purple teal humans
+    message <text, 542 letters>
+rem_event
+
+at 3 0x000025df
+placed "Rainbow Crystal's Powers" for red blue green orange purple teal humans
+    message <text, 575 letters>
+rem_event
+
+at 3 0x00002867
+placed "Starting Event 2" for red blue green orange purple teal humans
+    message <text, 871 letters>
+rem_event

@@ -1,0 +1,14 @@
+at 1 0x0000038c
+timed "Starting Event" day 1 for red blue green orange purple teal
+    message <text, 1386 letters>
+rem_event
+
+at 1 0x00000939
+timed "Going off the war" day 6 for red blue green orange purple teal
+    message <text, 741 letters>
+{}
+
+at 1 0x00000c60
+timed "Bad News" day 8 for red blue green orange purple teal humans
+    message <text, 1052 letters>
+rem_event

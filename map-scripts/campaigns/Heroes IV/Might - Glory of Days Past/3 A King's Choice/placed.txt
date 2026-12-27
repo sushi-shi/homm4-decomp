@@ -1,0 +1,13 @@
+at 2 0x00002d81
+placed "Point of no return" for red blue green orange purple teal humans
+{
+    if (has_hero(this_army, "Waerjak") and is_human(current)) {
+        text(<text, 1085 letters>) with {
+            give_creature(this_army, berserker, 40)
+            give_creature(this_army, centaur, 25)
+            give_creature(this_army, nomad, 16)
+        }
+        set_bool($Point_of_no_Return, true)
+        rem_event
+    }
+}

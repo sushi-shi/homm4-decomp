@@ -1,0 +1,6 @@
+at 1 0x00000c2f
+continuous "Check for Artifact (win)"
+if (has_artifact(current, flame_of_chaos)) {
+    text(<text, 278 letters>)
+    win(current)
+}

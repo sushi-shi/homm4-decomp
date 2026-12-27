@@ -1,0 +1,3 @@
+at 0 0x000026c9
+continuous "Win message"
+set_v_msg(current, <text, 1538 letters>)

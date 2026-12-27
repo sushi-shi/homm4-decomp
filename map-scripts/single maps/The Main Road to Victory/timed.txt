@@ -1,0 +1,9 @@
+at 0 0x00000080
+timed "Starting Event." day 1 for red blue green orange purple teal
+    message <text, 153 letters>
+{}
+
+at 0 0x00000159
+timed "Comp Bonus." day 7 every 7 for red blue green orange purple teal computers
+    gives gold 1500 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{}

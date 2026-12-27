@@ -1,0 +1,16 @@
+version 27, expansion 0, 152 x 152 x 2, seed of the terrain 0x6512
+name Last Man Standing
+difficulty 1, standard victory true, for several people false
+  colour 0: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 1: computer 0, towns [0]
+  colour 2: computer 0, towns [4]
+  colour 3: computer 0, towns [1]
+  colour 4: computer 0, towns [1]
+  colour 5: computer 0, towns [4]
+  team [4]
+  team [0]
+  team [3]
+  team [2]
+  team [1]
+  team [5]
+events: 2 timed, 0 triggerable, 0 continuous, 0 placed

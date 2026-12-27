@@ -1,0 +1,28 @@
+# object 1, town, row 69, column 47, level 0
+
+at 0 0x00000a27
+triggerable "Gargantuan comming through." for teal nobody computers
+{
+    build(citadel)
+    give_creature(garrison, unicorn, 6)
+    give_creature(garrison, elf, 15)
+    change_owner(teal)
+}
+
+# object 110, town, row 29, column 61, level 0
+
+at 0 0x00002a6c
+triggerable "Bonus if Gargantuan attacks 2." for everybody computers
+{
+    give_creature(garrison, unicorn, 6)
+    give_creature(garrison, elf, 30)
+}
+
+# object 1310, town, row 83, column 91, level 0
+
+at 0 0x0001770a
+triggerable "Player comming through." for everybody computers
+{
+    give_creature(garrison, elf, 25)
+    give_creature(garrison, unicorn, 5)
+}

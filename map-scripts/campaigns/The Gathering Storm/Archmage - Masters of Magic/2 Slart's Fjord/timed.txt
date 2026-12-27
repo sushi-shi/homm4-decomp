@@ -1,0 +1,4 @@
+at 1 0x0000026b
+timed "Timed Event" day 1 for red blue green orange purple teal humans
+    message <text, 404 letters>
+{}

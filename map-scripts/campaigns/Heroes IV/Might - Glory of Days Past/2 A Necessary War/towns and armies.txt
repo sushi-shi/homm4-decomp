@@ -1,0 +1,21 @@
+# object 2180, garrison, row 61, column 80, level 0
+
+at 1 0x0002a26a
+begin_combat for everybody computers
+if (is_color(opposing, red) and is_color(owner, orange)) {
+    text(<text, 715 letters>)
+    lose(red)
+}
+
+# object 2180, garrison, row 61, column 80, level 0
+
+at 1 0x0002a599
+lose_combat for everybody
+set_bool($Boars_Hoof_Capture, true)
+
+# object 3059, carryover_hero, row 94, column 26, level 0
+
+at 1 0x0003a7fa
+lose_combat for everybody
+    message <text, 62 letters>
+lose(red)

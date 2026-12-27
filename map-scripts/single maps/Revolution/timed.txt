@@ -1,0 +1,26 @@
+at 0 0x0000016b
+timed "Starting text - both players" day 1 for red blue green orange purple teal
+text(<text, 466 letters>)
+
+at 0 0x0000038d
+timed "Give computer resources" day 1 for red blue green orange purple teal computers
+    gives gold 12000 wood 20 ore 20 crystal 10 sulfur 10 mercury 10 gems 10
+{}
+
+# object 305, town, row 31, column 21, level 0
+
+at 0 0x00005cd7
+timed "Give critters" day 1 every 30 for everybody computers
+{
+    give_creature(garrison, crossbowman, 30)
+    give_creature(garrison, pikeman, 20)
+}
+
+# object 1521, town, row 10, column 29, level 0
+
+at 0 0x0001bd7f
+timed "give critters" day 1 every 30 for everybody computers
+{
+    give_creature(garrison, crossbowman, 30)
+    give_creature(garrison, pikeman, 20)
+}

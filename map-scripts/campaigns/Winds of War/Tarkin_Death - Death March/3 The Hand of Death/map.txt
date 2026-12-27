@@ -1,0 +1,10 @@
+version 29, expansion 2, 152 x 152 x 2, seed of the terrain 0xe4c
+name The Hand of Death
+difficulty 2, standard victory true, for several people false
+  colour 0: computer 0, towns [0]
+  colour 1: computer 0, towns [0]
+  colour 4: computer 0, towns [0]
+  colour 5: human 0, towns [0, 1, 2, 3, 4, 5]
+  team [5]
+  team [0, 1, 4]
+events: 4 timed, 0 triggerable, 0 continuous, 1 placed

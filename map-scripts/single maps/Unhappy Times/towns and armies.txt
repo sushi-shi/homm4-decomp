@@ -1,0 +1,7 @@
+# object 7782, army, row 124, column 15, level 0
+
+at 0 0x0008aa4d
+lose_combat for everybody
+{
+    set_num($Sea_Monster, player(opposing))
+}

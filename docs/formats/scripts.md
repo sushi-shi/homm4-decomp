@@ -14,6 +14,49 @@ The game makes an object for each part: `t_abstract_script_action::reconstruct_f
 and `read_from_map` of the class reads the arguments. The game crashes on a word that it does not know. Saved games hold the same
 trees in another form.
 
+## The text form
+
+map-scripts has the scripts of the game's own maps as text, one folder for each map. Where a
+player reads something, it has only the length: `<text, 312 letters>`.
+
+A text has one block for each event or quest. `at` says where its bytes lie: in which map of the campaign, and at which
+offset of the unpacked map. The other lines are the event:
+
+    # object 1862, seers_hut, row 86, column 79, level 0
+
+    at 0 0x0002276a
+    quest "Name"
+        log "The line in the list of quests."
+        proposal "Shown at the first visit."
+        progress "Shown until it is fulfilled."
+        triggered {}
+        condition creatures(this_army, peasant) >= 10 and not $done
+        question "Hand them over?"
+        completion {
+            take_creature(this_army, peasant, 10)
+            if (day > 28) give_material(owner, gold 500) else {
+                give_artifact(this_army, potion_of_healing)
+                gosub("Late reward")
+            }
+        }
+        completed "Shown after that."
+
+    at 0 0x00000425
+    timed "Name" day 8 every 7 for red blue humans
+        message "Shown with the gifts."
+        gives gold 500 wood 5
+    rem_event
+
+- An event begins with its sort: `timed`, `triggerable`, `continuous`, `placed`, or for the ones that every army, town, mine and
+  garrison has, `begin_combat`, `lose_combat`, `win_combat` and `entered`.
+- Words of actions, conditions and numbers are those of the file. So are the names of creatures, artifacts, skills, spells,
+  colors, materials and kinds of towns, which come from the tables of the game with `_` for blanks. Targets have the names that
+  the campaign editor gives to its texts. The words for buildings are those of the game but for dwellings and libraries.
+- `seq` is `{ ... }`; `lit` is the number; `var` is `$name`. Operators bind from the weakest to the strongest: `or`, `and`,
+  comparisons, `+ -`, `* / %`. Chains of `and` and `or` nest to the right, those of numbers to the left.
+- What is usual is left out: an empty `else`, version 2, amounts of 0, an empty message.
+- `#` begins a comment. A `?` stands for something that no map of the game has and the text cannot say.
+
 ## Words
 
 The numbers are how often a word is used and in how many maps. They leave out the six campaigns of `heroes4.h4r` that

@@ -1,0 +1,59 @@
+at 3 0x00000589
+timed "Intro" day 1 for red humans
+    message <text, 1057 letters>
+{}
+
+at 3 0x000009e0
+timed "Unwitting ally" day 8 for red humans
+    message <text, 513 letters>
+{}
+
+at 3 0x00000c20
+timed "A matter of time" day 15 for red humans
+    message <text, 545 letters>
+{}
+
+at 3 0x00000e82
+timed "Talk of Suldrin" day 29 for red humans
+    message <text, 385 letters>
+{}
+
+at 3 0x00001043
+timed "Good and bad news" day 43 for red humans
+    message <text, 413 letters>
+{}
+
+at 3 0x00001222
+timed "Time running out (repeating)" day 57 every 28 for red humans
+    message <text, 275 letters>
+{}
+
+# object 2932, army, row 16, column 75, level 0
+
+at 3 0x00035d16
+timed "Weekly creatures - titans (computer only)" day 8 every 7 for green computers
+give_creature(this_army, titan, 2)
+
+# object 2932, army, row 16, column 75, level 0
+
+at 3 0x00035d7d
+timed "Weekly creatures - nagas (computer only)" day 8 every 7 for green computers
+give_creature(this_army, naga, 4)
+
+# object 2932, army, row 16, column 75, level 0
+
+at 3 0x00035de3
+timed "Weekly creatures - genies (computer only)" day 8 every 7 for green computers
+give_creature(this_army, genie, 6)
+
+# object 2932, army, row 16, column 75, level 0
+
+at 3 0x00035e4a
+timed "Weekly creatures - magi (computer only)" day 8 every 7 for green computers
+give_creature(this_army, mage, 8)
+
+# object 2932, army, row 16, column 75, level 0
+
+at 3 0x00035eaf
+timed "Weekly creatures - evil sorceresses (computer only)" day 8 every 7 for green computers
+give_creature(this_army, evil_sorceress, 2)

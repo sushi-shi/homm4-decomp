@@ -17,7 +17,7 @@ notice:
 grep -rn "Retail bug:" src include
 ```
 
-The branch of the decompilation has a program that writes [small maps](https://github.com/sushi-shi/homm4-decomp/blob/decomp-complete-3.0/docs/tooling/error-maps.md)
+The [branch of the decompilation](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) has a program that writes small maps
 on which some of these errors show themselves on the first or second day.
 
 ## The short version

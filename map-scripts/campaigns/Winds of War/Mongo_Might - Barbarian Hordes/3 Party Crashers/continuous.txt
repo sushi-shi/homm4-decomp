@@ -1,0 +1,13 @@
+at 2 0x000010ba
+continuous "Check for loss condition"
+if (is_imprisoned("Mongo")) {
+    text(<text, 115 letters>)
+    lose(red)
+}
+
+at 2 0x00001184
+continuous "Check for win condition"
+if (owns_town(red, "Riverview Castle")) {
+    text(<text, 386 letters>)
+    win(red)
+}

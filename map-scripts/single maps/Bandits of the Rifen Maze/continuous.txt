@@ -1,0 +1,6 @@
+at 0 0x000003cd
+continuous "Win event."
+if ($Horuj_and_army_is_Defeated and $Senrod_and_army_are_defeated and $Tuloc_and_army_are_defeated) {
+    text(<text, 192 letters>)
+    win(current)
+}

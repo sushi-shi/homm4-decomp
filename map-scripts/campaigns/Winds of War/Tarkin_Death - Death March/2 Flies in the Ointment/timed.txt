@@ -1,0 +1,55 @@
+at 1 0x0000032d
+timed "First day event." day 1 for red blue green orange purple teal
+    message <text, 1037 letters>
+{}
+
+# object 2158, town, row 137, column 71, level 0
+
+at 1 0x00024b0d
+timed "Comp bonus." day 7 every 7 for everybody computers
+    gives gold 3000 wood 8 ore 8 crystal 6 sulfur 6 mercury 6 gems 6
+{
+    give_creature(garrison, crossbowman, 20)
+    give_creature(garrison, squire, 40)
+    give_creature(garrison, crusader, 5)
+    inc_level(garrison_any, 1)
+}
+
+# object 2273, town, row 97, column 83, level 0
+
+at 1 0x00026e23
+timed "Comp Bonus" day 7 every 7 for everybody computers
+    gives gold 2000 wood 8 ore 8 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    give_creature(garrison, crossbowman, 25)
+    give_creature(garrison, ballista, 5)
+}
+
+# object 2275, town, row 20, column 74, level 0
+
+at 1 0x000271db
+timed "Necromancer's call" day 7 every 7 for everybody humans
+{
+    text(<text, 70 letters>)
+    give_creature(garrison, mummy, 25)
+    give_creature(garrison, zombie, 40)
+    give_creature(garrison, dark_champion, 1)
+}
+
+# object 2275, town, row 20, column 74, level 0
+
+at 1 0x000272aa
+timed "Computer bonus" day 7 every 7 for green purple computers
+{
+    give_creature(garrison, phoenix, 2)
+    give_creature(garrison, unicorn, 6)
+}
+
+# object 3618, army, row 76, column 8, level 0
+
+at 1 0x000409f5
+timed "Druid Bonus" day 7 every 7 for everybody computers
+{
+    give_creature(this_army, wolf, 7)
+    give_creature(this_army, white_tiger, 1)
+}

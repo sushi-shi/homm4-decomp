@@ -1,0 +1,8 @@
+version 27, expansion 0, 76 x 76 x 2, seed of the terrain 0x66b
+name Escape From Biggun's Playground
+difficulty 0, standard victory true, for several people false
+  colour 0: computer 0, towns [3, 4, 5]
+  colour 1: human 0, towns [1]
+  team [0]
+  team [1]
+events: 2 timed, 0 triggerable, 0 continuous, 9 placed

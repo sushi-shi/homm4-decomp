@@ -1,0 +1,57 @@
+# object 1692, quest_gate, row 137, column 77, level 0
+
+at 2 0x0001cbe6
+quest "Frostrift River Outpost Gate"
+    log ""
+    proposal <text, 67 letters>
+    progress <text, 67 letters>
+    triggered {}
+    condition is_color(current, purple)
+
+# object 1716, seers_hut, row 109, column 86, level 0
+
+at 2 0x0001d5f3
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""
+
+# object 1723, seers_hut, row 73, column 6, level 0
+
+at 2 0x0001d7ad
+quest "Hall of the Dwarf Lord"
+    log <text, 72 letters>
+    proposal <text, 390 letters>
+    progress <text, 150 letters>
+    triggered {}
+    condition is_eliminated(teal)
+    question ""
+    completion {
+        text(<text, 202 letters>)
+        detonate("Mountain Boom 1")
+        rem_event
+    }
+    completed <text, 145 letters>
+
+# object 2299, seers_hut, row 124, column 63, level 1
+
+at 2 0x0002858d
+quest "Dwarven Work Camp"
+    log <text, 64 letters>
+    proposal <text, 212 letters>
+    progress <text, 43 letters>
+    triggered {}
+    condition owns_town(orange, "Rimewood")
+    question ""
+    completion {
+        detonate("Mountain Boom 2")
+        text(<text, 91 letters>)
+        combat(this_army, dragon_golem 10, dwarf 300) {}
+        rem_event
+    }
+    completed ""

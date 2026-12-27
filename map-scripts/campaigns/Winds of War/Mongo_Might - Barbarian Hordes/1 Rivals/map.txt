@@ -1,0 +1,10 @@
+version 29, expansion 2, 152 x 152 x 1, seed of the terrain 0x1d0d
+name Rivals
+difficulty 1, standard victory true, for several people false
+  colour 0: human 0, towns [5]
+  colour 3: computer 0, towns [5]
+  colour 4: computer 0, towns [0]
+  team [0]
+  team [3]
+  team [4]
+events: 10 timed, 1 triggerable, 4 continuous, 0 placed

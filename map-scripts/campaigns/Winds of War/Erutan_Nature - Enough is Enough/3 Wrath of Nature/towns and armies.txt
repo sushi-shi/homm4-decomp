@@ -1,0 +1,26 @@
+# object 460, town, row 34, column 35, level 0
+
+at 2 0x000083c5
+lose_combat for everybody
+{
+    {
+        text(<text, 298 letters>)
+        win(green)
+    }
+}
+
+# object 460, town, row 34, column 35, level 0
+
+at 2 0x00008531
+win_combat for everybody
+    message <text, 187 letters>
+lose(green)
+
+# object 575, town, row 33, column 67, level 0
+
+at 2 0x0000af58
+lose_combat for everybody humans
+{
+    text(<text, 243 letters>)
+    rem_event
+}

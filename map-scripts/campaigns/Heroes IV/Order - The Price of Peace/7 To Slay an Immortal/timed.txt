@@ -1,0 +1,9 @@
+at 6 0x000004ff
+timed "Starting Event." day 1 for red blue green orange purple teal humans
+    message <text, 1829 letters>
+rem_event
+
+at 6 0x00000c68
+timed "Emilia - After 2 weeks" day 16 for red blue green orange purple teal humans
+    message <text, 2063 letters>
+rem_event

@@ -1,0 +1,44 @@
+at 4 0x00001e75
+placed "Destroy Gate" for red blue green orange purple teal
+{
+    detonate("Gate")
+    rem_event
+}
+
+at 4 0x00001ec9
+placed "Destroy Tree 1" for red humans
+{
+    detonate("Tree")
+    detonate("Second_Tree")
+    rem_event
+}
+
+at 4 0x00001f36
+placed "Directions" for red blue green orange purple teal humans
+{
+    text(<text, 79 letters>)
+    rem_event
+}
+
+at 4 0x00001fd1
+placed "Enemy" for red blue green orange purple teal humans
+if (is_color(current, purple)) {
+    set_bool($Enemy_Coming, true)
+    rem_event
+}
+
+at 4 0x00002043
+placed "One-Way" for red blue green orange purple teal humans
+{
+    text(<text, 341 letters>)
+    rem_event
+}
+
+at 4 0x000021e1
+placed "Real World" for red blue green orange purple teal humans
+{
+    text(<text, 1827 letters>)
+    set_num($Event_4, day)
+    detonate("Tele 2")
+    rem_event
+}

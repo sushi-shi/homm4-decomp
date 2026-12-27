@@ -1,0 +1,35 @@
+# object 569, quest_guard, row 73, column 24, level 0
+
+at 0 0x0000aa24
+quest "Bandit's quest."
+    log <text, 52 letters>
+    proposal <text, 256 letters>
+    progress <text, 103 letters>
+    triggered detonate("Bandit rocks")
+    condition has_artifact(this_army, golden_plate_mail) and has_artifact(this_army, hideous_mask)
+    question <text, 87 letters>
+    completion {
+        text(<text, 373 letters>)
+        rem_artifact(this_army, hideous_mask, golden_plate_mail, demonary)
+        set_vc_text(current, <text, 59 letters>)
+    }
+
+# object 1429, quest_gate, row 57, column 76, level 0
+
+at 0 0x0001a62d
+quest "Hero gate."
+    log <text, 40 letters>
+    proposal <text, 94 letters>
+    progress <text, 36 letters>
+    triggered {}
+    condition has_hero(this_army, "Talbot")
+
+# object 2142, quest_gate, row 21, column 68, level 0
+
+at 0 0x00027f26
+quest "Chaos guard."
+    log <text, 51 letters>
+    proposal <text, 129 letters>
+    progress <text, 41 letters>
+    triggered {}
+    condition is_computer(current)

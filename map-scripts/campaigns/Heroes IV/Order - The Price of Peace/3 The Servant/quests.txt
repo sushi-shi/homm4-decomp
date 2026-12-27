@@ -1,0 +1,38 @@
+# object 2533, seers_hut, row 74, column 114, level 0
+
+at 2 0x0002f263
+quest "Lost War Sling"
+    log <text, 61 letters>
+    proposal <text, 237 letters>
+    progress <text, 112 letters>
+    triggered {}
+    condition has_artifact(this_army, tavins_sling)
+    question <text, 164 letters>
+    completion {
+        rem_artifact(this_army, tavins_sling)
+        give_artifact(this_army, golden_plate_mail)
+        rem_event
+    }
+    completed <text, 35 letters>
+
+# object 3499, quest_gate, row 91, column 89, level 1
+
+at 2 0x00042184
+quest "Graveyard Gate"
+    log <text, 58 letters>
+    proposal <text, 204 letters>
+    progress <text, 68 letters>
+    triggered {}
+    condition has_hero(this_army, "Solymr") and has_artifact(this_army, dragon_scale_armor)
+
+# object 3632, quest_guard, row 7, column 81, level 0
+
+at 2 0x00044b0d
+quest "Bloth's Guard"
+    log <text, 52 letters>
+    proposal <text, 177 letters>
+    progress <text, 57 letters>
+    triggered {}
+    condition has_hero(this_army, "Solymr") and (is_dead("Bloth the Hatcher") or is_imprisoned("Bloth the Hatcher"))
+    question <text, 141 letters>
+    completion {}

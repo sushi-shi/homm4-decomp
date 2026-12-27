@@ -1,0 +1,34 @@
+# object 2748, town, row 71, column 137, level 1
+
+at 6 0x00034077
+lose_combat for everybody
+{
+    lose(red)
+    rem_event
+}
+
+# object 3140, town, row 10, column 82, level 1
+
+at 6 0x0003b1ac
+lose_combat for everybody
+    message <text, 1659 letters>
+rem_event
+
+# object 3753, carryover_hero, row 67, column 11, level 1
+
+at 6 0x00046bc7
+lose_combat for everybody
+lose(purple)
+
+# object 3880, army, row 99, column 102, level 1
+
+at 6 0x00049156
+begin_combat for everybody humans
+    message <text, 815 letters>
+rem_event
+
+# object 5309, carryover_hero, row 38, column 105, level 0
+
+at 6 0x00065eb5
+lose_combat for everybody
+lose(purple)

@@ -19,7 +19,7 @@ VA(0x006284b0, 0x103)
 t_script_event_properties_sheet::t_script_event_properties_sheet(CWnd* parent, std::string const& type_name,
                                                                  t_editor_script_event& event,
                                                                  t_script_context script_context,
-                                                                 t_edit_script_context const& context)
+                                                                 t_edit_script_context_info const& context)
 	: CPropertySheet(get_title(type_name).c_str(), parent),
 	  m_script_page(new t_script_event_properties_script_page(event, script_context, context))
 {

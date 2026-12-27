@@ -11,20 +11,20 @@ namespaces).
 
 ## Where it stands
 
-On 27 December 2026 6,572 of 14,161 functions were exact, 44.64% of the code: 2,842 in the units shared with the game, 3,730 in the
+On 27 December 2026 7,020 of 14,161 functions were exact, 47.30% of the code: 2,842 in the units shared with the game, 4,178 in the
 editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`, one short function for each.
 
 | the editor's own | objects | begun | functions | exact |
 |:--|--:|--:|--:|--:|
-| small own objects without templates | 77 | 61 | 1,382 | 947 |
-| common bases and controls | 2 | 1 | 39 | 23 |
-| dialogs | 15 | 2 | 1,463 | 45 |
-| the editor's map objects | 24 | 16 | 2,571 | 1,358 |
+| small own objects without templates | 78 | 65 | 1,385 | 982 |
+| common bases and controls | 2 | 2 | 39 | 39 |
+| dialogs | 15 | 4 | 1,463 | 177 |
+| the editor's map objects | 24 | 18 | 2,571 | 1,622 |
 | map window, its tools and palettes | 13 | 0 | 1,101 | 0 |
 | program, document and frames | 4 | 1 | 1,745 | 1,253 |
 | script editor | 6 | 2 | 2,124 | 22 |
-| without a name | 57 | 13 | 705 | 80 |
-| **all** | **198** | **96** | **11,130** | **3,728** |
+| without a name | 57 | 13 | 705 | 81 |
+| **all** | **199** | **105** | **11,133** | **4,176** |
 
 [13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
 object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.
@@ -107,6 +107,7 @@ with a string (the order in which the template's members are defined), the loops
 | `edit_random_altar` | `0x52ed60` | 11 | 2,106 | 8 | 1,824 | 1 | 220 | 3 |
 | `editor_linked_object` (our name) | `0x57d870` | 15 | 2,112 | 12 | 1,480 | 2 | 600 | 7 |
 | `editor_prison` (our name) | `0x582ce0` | 17 | 2,144 | 9 | 1,003 | 3 | 931 | 3 |
+| `ownable_event_properties_general_page` (our name) | `0x615300` | 3 | 56 | 2 | 48 | 0 | 0 | 3 |
 | `ownable_owner_pane` (our name) | `0x615360` | 7 | 2,208 | 4 | 1,800 | 1 | 346 | 2 |
 | `edit_creature_stack` | `0x5195a0` | 14 | 2,312 | 12 | 2,250 | 0 | 0 | 4 |
 | `editor_army_stack` (our name) | `0x562450` | 46 | 2,343 | 19 | 2,048 | 0 | 0 | 5 |

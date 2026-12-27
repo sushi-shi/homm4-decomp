@@ -29,7 +29,7 @@ class t_script_event_properties_sheet : public CPropertySheet, public t_event_pr
 {
 public:
 	t_script_event_properties_sheet(CWnd* parent, std::string const& type_name, t_editor_script_event& event,
-	                                t_script_context script_context, t_edit_script_context const& context);
+	                                t_script_context script_context, t_edit_script_context_info const& context);
 	~t_script_event_properties_sheet();
 
 	void add_pages(); // behind those of the derived class

@@ -264,6 +264,7 @@ obstacle_tool_options_dialog	0x20de50	-	ours
 os_file	0x20ed50	-	name
 overlay_adv_object_image	0x20f0a0	-	name
 unit_214d50	0x214d50	-	-
+ownable_event_properties_general_page	0x215300	-	ours
 ownable_owner_pane	0x215360	-	ours
 unit_215c30	0x215c30	-	-
 patrol_info_pane	0x215c50	-	ours

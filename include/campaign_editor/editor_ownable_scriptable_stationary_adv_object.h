@@ -38,6 +38,11 @@ public:
 	}
 	virtual bool has_text() const;
 	virtual void import_text(std::istream& stream);
+	void         set_triggerable_events(t_triggerable_event_vector& events) // the vector is empty then
+	{
+		m_triggerable_events.swap(events);
+		events.clear();
+	}
 
 protected:
 	// What a derived class reads before it changes the object. The object itself holds the vector:

@@ -13,7 +13,7 @@ BEGIN_MESSAGE_MAP(t_built_in_event_list_dialog_base, CDialog)
 END_MESSAGE_MAP()
 
 VA(0x00460d70, 0x75)
-t_built_in_event_list_dialog_base::t_built_in_event_list_dialog_base(t_edit_script_context const& context)
+t_built_in_event_list_dialog_base::t_built_in_event_list_dialog_base(t_edit_script_context_info const& context)
 	: m_context(context)
 {
 }
@@ -48,7 +48,7 @@ void t_built_in_event_list_dialog_base::on_edit_clicked()
 	int index = m_event_list.GetItemData(m_event_list.GetCurSel());
 	t_editor_ownable_built_in_event& event = get_event(index);
 
-	edit_ownable_event(this, event, get_script_context(index), m_context);
+	edit_event(this, event, get_script_context(index), m_context);
 }
 
 VA(0x00460fb0, 0x2c)

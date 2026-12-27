@@ -62,7 +62,7 @@ with a string (the order in which the template's members are defined), the loops
 | `expansion_version_visitor` | `0x5bfdc0` | 9 | 445 | 8 | 413 | 0 | 0 | 1 |
 | `editor_adv_object` (our name) | `0x53e810` | 13 | 607 | 8 | 355 | 2 | 130 | 2 |
 | `editor_script_crawler` (our name) | `0x5a7470` | 11 | 629 | 10 | 597 | 0 | 0 | 0 |
-| `timed_event_listbox` (our name) | `0x647240` | 7 | 773 | 6 | 741 | 0 | 0 | 2 |
+| `timed_event_list_dialog` (our name) | `0x647240` | 7 | 773 | 6 | 741 | 0 | 0 | 2 |
 | `script_event_properties_script_page` (our name) | `0x628060` | 8 | 781 | 6 | 719 | 0 | 0 | 2 |
 | `ai_data_property_page` (our name) | `0x44e400` | 8 | 782 | 5 | 690 | 0 | 0 | 2 |
 | `built_in_event_list_dialog` (our name) | `0x460d60` | 11 | 785 | 8 | 631 | 1 | 92 | 3 |
@@ -90,7 +90,7 @@ with a string (the order in which the template's members are defined), the loops
 | `convert_newlines` (our name) | `0x496ca0` | 3 | 1,376 | 2 | 1,344 | 0 | 0 | 2 |
 | `mfc_file_buffer` (our name) | `0x5fa970` | 9 | 1,454 | 6 | 1,357 | 0 | 0 | 0 |
 | `editor_obelisk_marker` (our name) | `0x57ed50` | 12 | 1,467 | 5 | 773 | 2 | 484 | 3 |
-| `elevation_tool_options_dialog_client` (our name) | `0x5bd8f0` | 20 | 1,531 | 12 | 967 | 2 | 378 | 4 |
+| `elevation_tool_options_dialog` (our name) | `0x5bd910` | 18 | 1,531 | 12 | 967 | 2 | 378 | 4 |
 | `disabled_check_listbox` (our name) | `0x4d9ff0` | 14 | 1,701 | 11 | 1,663 | 0 | 0 | 8 |
 | `editor_outpost` (our name) | `0x57fd20` | 14 | 1,718 | 6 | 883 | 2 | 583 | 4 |
 | `edit_school` | `0x5317a0` | 13 | 1,740 | 9 | 1,551 | 0 | 0 | 3 |
@@ -172,7 +172,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_deletion_marker` (our name) | `0x5767a0` | 12 | 1,685 | 2 | 72 | 5 | 1,403 | 3 |
 | `editor_creature_stack` (our name) | `0x576490` | 118 | 1,691 | 18 | 867 | 0 | 0 | 3 |
 | `editor_shipyard` (our name) | `0x5b32b0` | 14 | 2,055 | 2 | 66 | 6 | 1,737 | 3 |
-| `editor_windmill` (our name) | `0x5bd080` | 19 | 2,104 | 7 | 115 | 6 | 1,737 | 3 |
+| `editor_windmill` (our name) | `0x5bd080` | 21 | 2,104 | 7 | 115 | 6 | 1,737 | 3 |
 | `editor_placed_event_trigger` (our name) | `0x582160` | 16 | 2,160 | 4 | 513 | 5 | 1,403 | 4 |
 | `editor_lighthouse` (our name) | `0x57ced0` | 15 | 2,316 | 4 | 663 | 5 | 1,401 | 3 |
 | `editor_gateway` (our name) | `0x5796d0` | 23 | 2,763 | 7 | 684 | 6 | 1,756 | 7 |
@@ -271,7 +271,7 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_182a50` | `0x582a50` | 6 | 624 | 3 | 424 | 1 | 123 | 2 |
 | `unit_2056e0` | `0x6056e0` | 2 | 624 | 1 | 592 | 0 | 0 | 1 |
 | `unit_1b6050` | `0x5b6050` | 3 | 643 | 2 | 611 | 0 | 0 | 2 |
-| `unit_dd1c0` | `0x4dd1c0` | 4 | 665 | 3 | 633 | 0 | 0 | 2 |
+| `drag_listbox` (our name) | `0x4dd1c0` | 4 | 665 | 3 | 633 | 0 | 0 | 2 |
 | `editor_script_expression_factory` (our name) | `0x5a7e70` | 7 | 684 | 4 | 608 | 0 | 0 | 6 |
 | `unit_218310` | `0x618310` | 4 | 766 | 2 | 704 | 0 | 0 | 3 |
 | `editor_script_action_io` (our name) | `0x598880` | 9 | 808 | 6 | 732 | 2 | 44 | 4 |

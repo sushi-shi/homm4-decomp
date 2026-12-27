@@ -99,7 +99,7 @@ discrete_event_properties_effects_page	0xda6f0	-	ours
 discrete_event_properties_sheet	0xdae50	-	ours
 dock_bar	0xdb000	-	ours
 docking_frame	0xdcc20	-	ours
-unit_dd1c0	0xdd1c0	-	-
+drag_listbox	0xdd1c0	-	ours
 draw_adventure_tile	0xdd470	-	name
 draw_terrain	0xe7090	-	name
 edit_adv_object	0xe71d0	-	class
@@ -205,7 +205,7 @@ editor_town	0x1b6a60	-	ours
 editor_triggerable_event	0x1bbc40	-	ours
 editor_weekly_material_generator	0x1bbfb0	-	ours
 editor_windmill	0x1bd080	-	ours
-elevation_tool_options_dialog_client	0x1bd8f0	-	ours
+elevation_tool_options_dialog	0x1bd910	-	ours
 enter_string	0x1bdf60	-	class
 enum_map	0x1bec50	-	name
 eraser_tool_options_dialog	0x1bf0f0	-	ours
@@ -311,7 +311,7 @@ unit_23aa80	0x23aa80	-	-
 terrain	0x23ac20	-	name
 terrain_tool_options_dialog	0x23ff60	-	class
 unit_241590	0x241590	-	-
-timed_event_listbox	0x247240	-	ours
+timed_event_list_dialog	0x247240	-	ours
 town_properties	0x247570	-	name
 town_school_skills	0x247e30	-	name
 town_type	0x248040	-	name

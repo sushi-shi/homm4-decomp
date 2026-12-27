@@ -12,6 +12,8 @@
 // Dialogs, and the controls that the sources name. Developer Studio counts them on by itself, so a
 // number can belong to controls of several dialogs.
 #define IDD_NEW_CAMPAIGN                             252
+#define IDD_TERRAIN_TOOL                             255
+#define IDD_ELEVATION_TOOL                           256
 #define IDD_SHRINE_PROPERTIES                        257
 #define IDD_OWNABLE_PROPERTIES                       258
 #define IDD_SELECT_SPELL                             260
@@ -41,7 +43,15 @@
 #define IDC_NEW_MAP_LARGE                            1002
 #define IDC_NEW_MAP_EXTRA_LARGE                      1003
 #define IDC_NEW_MAP_TWO_LEVEL                        1004
+#define IDC_TERRAIN_TYPE                             1010
+#define IDC_SMALL_BRUSH                              1012
+#define IDC_MEDIUM_BRUSH                             1013
+#define IDC_LARGE_BRUSH                              1014
+#define IDC_EXTRA_LARGE_BRUSH                        1015
+#define IDC_ELEVATION_DISTANCE                       1016
 #define IDC_SPELLS                                   1017
+#define IDC_ELEVATION_BRUSH_SIZE                     1017
+#define IDC_TERRAIN_TYPE_LABEL                       1018
 #define IDC_OWNER_NO_PLAYER                          1020
 #define IDC_OWNER_RED                                1021
 #define IDC_OWNER_BLUE                               1022

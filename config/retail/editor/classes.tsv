@@ -291,7 +291,7 @@ class	unit	bases	size	proof	tables	handlers
 ?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std	main_frame	std::runtime_error@0	0x1c	throw at 0x7c47b8	0:3	0
 ?$t_constructor_failure@Vt_docking_frame@@Vruntime_error@std	docking_frame	std::runtime_error@0	0x1c	throw at 0x7a2bd8	0:3	0
 ?$t_constructor_failure@Vt_editor_hero@@Vruntime_error@std	editor_hero	std::runtime_error@0	0x1c	throw at 0x7b49d8	0:3	0
-?$t_constructor_failure@Vt_elevation_tool_options_dialog@@Vruntime_error@std	elevation_tool_options_dialog_client	std::runtime_error@0	0x1c	throw at 0x7c33a0	0:3	0
+?$t_constructor_failure@Vt_elevation_tool_options_dialog@@Vruntime_error@std	elevation_tool_options_dialog	std::runtime_error@0	0x1c	throw at 0x7c33a0	0:3	0
 ?$t_constructor_failure@Vt_eraser_tool_options_dialog@@Vruntime_error@std	eraser_tool_options_dialog	std::runtime_error@0	0x1c	throw at 0x7c3700	0:3	0
 ?$t_constructor_failure@Vt_fixed_size_control_bar@@Vruntime_error@std	fixed_size_control_bar	std::runtime_error@0	0x1c	throw at 0x7c3a08	0:3	0
 ?$t_constructor_failure@Vt_fixed_size_docking_frame@@Vruntime_error@std	fixed_size_docking_frame	std::runtime_error@0	0x1c	throw at 0x7c3ad0	0:3	0
@@ -1292,8 +1292,8 @@ t_editor_weekly_material_generator	editor_weekly_material_generator	t_editor_wee
 t_editor_weekly_material_generator_base	editor_weekly_material_generator	t_editor_ownable_scriptable_stationary_adv_object@0	-	at least 0x38: its tables and bases	0:9 16:4 24:3 48:31	0
 t_editor_windmill	editor_windmill	t_editor_ownable_scriptable_stationary_adv_object@0	-	at least 0x38: its tables and bases	0:9 16:4 24:3 48:31	0
 t_editor_witchs_hut	editor_school_of_magic	t_editor_school_base@0	-	at least 0x28: its tables and bases	0:11 36:31	0
-t_elevation_tool_options_dialog	elevation_tool_options_dialog_client	CDialog@0	-	at least 0x4: its tables and bases	0:52	0
-t_elevation_tool_options_dialog_client	elevation_tool_options_dialog_client	-	-	at least 0x4: its tables and bases	0:3	0
+t_elevation_tool_options_dialog	elevation_tool_options_dialog	CDialog@0	-	at least 0x4: its tables and bases	0:52	0
+t_elevation_tool_options_dialog_client	elevation_tool_options_dialog	-	-	at least 0x4: its tables and bases	0:3	0
 t_enter_string_dialog@`enter_string`	enter_string	CDialog@0	-	at least 0x4: its tables and bases	0:52	1
 t_epilogue_info_page@`edit_adventure_map`	edit_adventure_map	t_cut_scene_info_page_base@`edit_adventure_map`@0	-	at least 0x4: its tables and bases	0:62	2
 t_equivalence_tester@`editor_artifact`	editor_artifact	t_editor_artifact_visitor@0	-	at least 0x4: its tables and bases	0:4	0
@@ -1542,7 +1542,7 @@ t_thumbnail_cache_data@`object_thumbnail_cache`	object_thumbnail_cache	?$t_abstr
 t_timed_event_general_page@`edit_global_event`	edit_global_event	?$t_player_filtered_event_properties_general_page@V?$t_timed_event_properties_general_page@V?$t_named_event_properties_general_page@Vt_script_event_properties_general_page@@@@@@@`edit_global_event`@0	-	at least 0x4: its tables and bases	0:60	0
 t_timed_event_general_page@`edit_ownable_event`	edit_ownable_event	?$t_timed_event_properties_general_page@V?$t_named_event_properties_general_page@V?$t_ownable_event_properties_general_page@Vt_script_event_properties_general_page@0	-	at least 0x4: its tables and bases	0:60	0
 t_timed_event_list_dialog_base	edit_adventure_map	CDialog@0	0x128	new at 0x4ecc2e	0:59	0
-t_timed_event_listbox	timed_event_listbox	t_drag_listbox@0	-	at least 0x4: its tables and bases	0:57	0
+t_timed_event_listbox	timed_event_list_dialog	t_drag_listbox@0	-	at least 0x4: its tables and bases	0:57	0
 t_timed_event_listbox_client	edit_adventure_map	-	-	at least 0x4: its tables and bases	0:2	0
 t_timed_event_properties_sheet@`edit_global_event`	edit_global_event	t_discrete_event_properties_sheet@0	-	at least 0x8c: its tables and bases	0:49 136:2	0
 t_timed_event_properties_sheet@`edit_ownable_event`	edit_ownable_event	t_discrete_event_properties_sheet@0	-	at least 0x8c: its tables and bases	0:49 136:2	0

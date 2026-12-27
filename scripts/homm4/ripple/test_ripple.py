@@ -291,9 +291,7 @@ class ConfigTests(unittest.TestCase):
         graph = ripple.load_file(root)
         self.assertEqual(graph.only("export").down.ref, SOURCE)
         self.assertEqual(graph.edge_into("engine", "merge").up.ref, SOURCE)
-        self.assertTrue(graph.branch("new-world").planned)
-        with self.assertRaisesRegex(ripple.RippleError, "is planned"):
-            graph.edge_into("new-world", "merge")
+        self.assertEqual(graph.edge_into("new-world", "merge").up.key, "engine")
         digest = __import__("tomllib").loads((root / "config/project.toml").read_text())
         exact = graph.only("export").checks[0]
         self.assertEqual(exact.sha256, digest["inputs"]["retail"]["sha256"])

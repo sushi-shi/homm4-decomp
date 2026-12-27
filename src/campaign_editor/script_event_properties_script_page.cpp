@@ -8,7 +8,7 @@
 VA(0x00628060, 0x129)
 t_script_event_properties_script_page::t_script_event_properties_script_page(t_editor_script_event& event,
                                                                              t_script_context script_context,
-                                                                             t_edit_script_context const& context)
+                                                                             t_edit_script_context_info const& context)
 	: m_script_context(script_context), m_context(context), m_event(event), m_changed(false)
 {
 	create_dialog_template(IDD_EVENT_SCRIPT, "script_event_properties_script", m_template);

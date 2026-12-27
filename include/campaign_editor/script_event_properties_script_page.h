@@ -13,7 +13,7 @@ class t_script_event_properties_script_page : public CPropertyPage
 {
 public:
 	t_script_event_properties_script_page(t_editor_script_event& event, t_script_context script_context,
-	                                      t_edit_script_context const& context);
+	                                      t_edit_script_context_info const& context);
 	~t_script_event_properties_script_page();
 
 	bool is_changed() const
@@ -28,7 +28,7 @@ protected:
 
 private:
 	t_script_context                  m_script_context;
-	t_edit_script_context const&      m_context;
+	t_edit_script_context_info const& m_context;
 	t_editor_script_event&            m_event;
 	bool                              m_changed;
 	t_owned_ptr<t_script_action_pane> m_script_pane;

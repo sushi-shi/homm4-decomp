@@ -37,6 +37,11 @@
 #define IDD_OBELISK_MARKER_PROPERTIES                364
 #define IDD_BAD_TYPE                                 374
 #define IDD_OWNABLE_OWNER                            383
+#define IDD_OWNABLE_SCRIPTABLE_GENERAL               384
+#define IDD_OWNABLE_SCRIPTABLE_EVENTS                385
+#define IDD_NAMED_EVENT_LIST                         388
+#define IDD_RANDOM_DWELLING_OWNER                    390
+#define IDD_RANDOM_DWELLING_LINKAGE                  391
 #define IDD_LINKED_OBJECT_LINK                       392
 #define IDD_PATROL_INFO                              400
 #define IDD_NEW_MAP                                  403

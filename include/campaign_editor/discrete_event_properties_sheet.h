@@ -11,7 +11,7 @@ class t_discrete_event_properties_sheet : public t_script_event_properties_sheet
 {
 public:
 	t_discrete_event_properties_sheet(CWnd* parent, std::string const& type_name, t_editor_discrete_event& event,
-	                                  t_script_context script_context, t_edit_script_context const& context);
+	                                  t_script_context script_context, t_edit_script_context_info const& context);
 	~t_discrete_event_properties_sheet();
 
 	void add_pages();

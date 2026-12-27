@@ -6,7 +6,7 @@ VA(0x004dae50, 0x97)
 t_discrete_event_properties_sheet::t_discrete_event_properties_sheet(CWnd* parent, std::string const& type_name,
                                                                      t_editor_discrete_event& event,
                                                                      t_script_context script_context,
-                                                                     t_edit_script_context const& context)
+                                                                     t_edit_script_context_info const& context)
 	: t_script_event_properties_sheet(parent, type_name, event, script_context, context),
 	  m_effects_page(new t_discrete_event_properties_effects_page(event))
 {

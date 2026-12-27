@@ -10,12 +10,12 @@
 #include "editor_ownable_event.h"
 #include "script_context_type.h"
 
-class t_edit_script_context;
+class t_edit_script_context_info;
 
 class t_built_in_event_list_dialog_base : public CDialog
 {
 public:
-	t_built_in_event_list_dialog_base(t_edit_script_context const& context);
+	t_built_in_event_list_dialog_base(t_edit_script_context_info const& context);
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
@@ -34,16 +34,16 @@ private:
 	void enable_controls();
 	void fill_list();
 
-	t_edit_script_context const& m_context;
-	CListBox                     m_event_list;
-	CButton                      m_edit_button;
+	t_edit_script_context_info const& m_context;
+	CListBox                          m_event_list;
+	CButton                           m_edit_button;
 }; // SIZE(t_built_in_event_list_dialog_base, 0xd8)
 
 template <int t_count>
 class t_built_in_event_list_dialog : public t_built_in_event_list_dialog_base
 {
 public:
-	t_built_in_event_list_dialog(t_edit_script_context const& context, t_editor_ownable_built_in_event* events)
+	t_built_in_event_list_dialog(t_edit_script_context_info const& context, t_editor_ownable_built_in_event* events)
 		: t_built_in_event_list_dialog_base(context), m_events(events)
 	{
 	}

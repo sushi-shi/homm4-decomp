@@ -52,7 +52,7 @@ namespace
 	class t_custom_edit_window : public t_text_edit_window
 	{
 	public:
-		t_custom_edit_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, t_pixel_24 color);
+		t_custom_edit_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent, t_pixel_24 color);
 
 		virtual bool key_down(t_key_event event);
 	};
@@ -61,7 +61,7 @@ namespace
 	class t_custom_text_window : public t_text_window
 	{
 	public:
-		t_custom_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
+		t_custom_text_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
 		                     t_pixel_24 const& color, bool scrolls_by_itself, bool start_at_bottom);
 
 		virtual void set_scroll_position(int position);
@@ -102,7 +102,7 @@ namespace
 		}
 	}
 
-	t_custom_edit_window::t_custom_edit_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent,
+	t_custom_edit_window::t_custom_edit_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent,
 	                                           t_pixel_24 color)
 		: t_text_edit_window(font, rect, parent, "", color)
 	{
@@ -118,7 +118,7 @@ namespace
 		return t_text_edit_window::key_down(event);
 	}
 
-	t_custom_text_window::t_custom_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent,
+	t_custom_text_window::t_custom_text_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent,
 	                                           std::string const& text, t_pixel_24 const& color, bool scrolls_by_itself,
 	                                           bool start_at_bottom)
 		: t_text_window(font, rect, parent, text, color, scrolls_by_itself, start_at_bottom)

@@ -137,7 +137,7 @@ protected:
 	};
 
 	// The windows of which only one can have a selection.
-	class t_linked_windows : public t_counted_object, public t_uncopyable
+	class t_linked_windows : public t_counted_object, public ::t_uncopyable
 	{
 	public:
 		t_linked_windows(t_creature_array_window* window);

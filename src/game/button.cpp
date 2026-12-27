@@ -15,7 +15,7 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-t_button::t_button(t_cached_ptr<t_button_bitmaps>& bitmaps, t_screen_point point, t_window* parent, std::string const& text)
+t_button::t_button(t_cached_ptr<t_button_bitmaps> const& bitmaps, t_screen_point point, t_window* parent, std::string const& text)
 	: t_window(k_opaque, parent), m_bitmaps(bitmaps)
 {
 	m_is_pressed = false;
@@ -49,8 +49,11 @@ t_button::t_button(t_cached_ptr<t_button_bitmaps>& bitmaps, t_screen_point point
 	rect.top = 0;
 	init(rect + point);
 	if (!text.empty())
-		add_text(text, get_font(rect.height()), t_pixel_24(0, 0, 0), t_pixel_24(0, 0, 0), t_pixel_24(100, 100, 100), true,
+	{
+		t_cached_ptr<t_font> font = get_font(rect.height());
+		add_text(text, font, t_pixel_24(0, 0, 0), t_pixel_24(0, 0, 0), t_pixel_24(100, 100, 100), true,
 		         t_pixel_24(200, 200, 200));
+	}
 	set_image();
 }
 

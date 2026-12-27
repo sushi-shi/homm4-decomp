@@ -47,16 +47,16 @@ extern t_bitmap_group_cache const k_frame_bitmaps("icons.spellbook_frames");
 // town that has a mage guild.
 static t_bitmap_group_cache const k_backgrounds[] =
 {
-	"dialog.mage_guild.life_1024",
-	"dialog.mage_guild.life_1280",
-	"dialog.mage_guild.order_1024",
-	"dialog.mage_guild.order_1280",
-	"dialog.mage_guild.death_1024",
-	"dialog.mage_guild.death_1280",
-	"dialog.mage_guild.chaos_1024",
-	"dialog.mage_guild.chaos_1280",
-	"dialog.mage_guild.nature_1024",
-	"dialog.mage_guild.nature_1280",
+	t_bitmap_group_cache("dialog.mage_guild.life_1024"),
+	t_bitmap_group_cache("dialog.mage_guild.life_1280"),
+	t_bitmap_group_cache("dialog.mage_guild.order_1024"),
+	t_bitmap_group_cache("dialog.mage_guild.order_1280"),
+	t_bitmap_group_cache("dialog.mage_guild.death_1024"),
+	t_bitmap_group_cache("dialog.mage_guild.death_1280"),
+	t_bitmap_group_cache("dialog.mage_guild.chaos_1024"),
+	t_bitmap_group_cache("dialog.mage_guild.chaos_1280"),
+	t_bitmap_group_cache("dialog.mage_guild.nature_1024"),
+	t_bitmap_group_cache("dialog.mage_guild.nature_1280"),
 };
 
 t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army, t_window* parent, t_adventure_frame* frame)

@@ -7,38 +7,22 @@ cmake/vc6-wine.cmake writes one script for each tool into the build directory, w
 
     VC6WINE_MSVC_DIR      the folder of Visual C++ with bin/, include/ and lib/
     VC6WINE_DIRECTX_DIR   the folder of the DirectX SDK with include/ and lib/, which comes first
-    VC6WINE_FAKETIME, VC6WINE_RUNTIME, WINEPREFIX     only for the exact build
-    VC6WINE_HOME, VC6WINE_SIGNATURE                   only there, for a library: where its compiler stands on drive C:, and the number of
-                                                      the compiler (product/build) that signed the original's objects
 
-The usual build. The tools cannot read Linux paths, so an argument that is one, or an option followed by one (`/Fo/home/...`, `-I/nix/...`),
-also inside a response file, gets the name that Wine has for it: Z:\\home\\...
-
-The exact build. The result depends on more than the sources (docs/exact-build.md):
-
-    folder names    the compiler sees C:\\Work\\game\\x.cpp and C:\\Work\\game\\x.h, links in a Wine prefix of the build
-    lines           most files are read from a copy with some lines more: cmake/exact-lines.tsv
-    clock           it stands still, for each source at the second of cmake/build-times.tsv
-    lost functions  three objects get functions without code, which the linker drops again: cmake/gamespy.tsv
-    C runtime       the linker runs on Microsoft's MSVCRT.DLL, all other tools on Wine's
-    the link        a copy of the linker reads copies of some objects, in which the tables of cmake/exact-link are written
+The tools cannot read Linux paths, so an argument that is one, or an option followed by one (`/Fo/home/...`, `-I/nix/...`), also
+inside a response file, gets the name that Wine has for it: Z:\\home\\...
 
 Under load Wine sometimes loses a run without a word: success without the file, or failure without text. Only such a run is repeated.
 """
 from __future__ import annotations
 
-import fcntl
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
 from functools import cache
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
 TOOLS = {"cl": "cl.exe", "link": "link.exe", "lib": "lib.exe", "rc": "rc.exe"}
 OPTION_WITH_PATH = re.compile(r"([-/][A-Za-z]+:?)(/.+)")
 #: What Wine prints around a program's own output.
@@ -46,13 +30,6 @@ NOISE = re.compile(r"libEGL warning:|pci id for fd|MESA-LOADER:|wine:|(?:[0-9a-f
 INCLUDE = re.compile(rb'^[ \t]*#[ \t]*include[ \t]*[<"]([^>"]+)[>"]', re.M)
 #: Windows takes 32,767 characters. What is longer goes into a response file.
 LONGEST = 16000
-#: The clock of a source without a time of its own: midnight of 24 December 2002, UTC.
-CLOCK = 1040688000
-#: The program whose link is told what cmake/exact-link says, and the folder beside it for the copies that this link reads.
-GAME_EXE, TOLD = "heroes4.exe", "exact-link"
-#: Folder of the source tree -> its place on drive C:. The original had the headers beside the sources.
-GAME = "Work/game"
-PLACES = {"src/game": GAME, "include/game": GAME, "include": "Work/include", "vendor": "Work/vendor"}
 
 
 def find(folder: Path, name: str) -> Path:
@@ -136,148 +113,6 @@ def write_depfile(object_: Path, source: Path, folders: list[Path]) -> None:
     Path(f"{object_}.d").write_text(names[0] + ": " + " ".join(names[1:]) + "\n")
 
 
-# The exact build
-
-def link_to(place: Path, target: Path) -> None:
-    if place.is_symlink() and os.readlink(place) == str(target):
-        return
-    place.parent.mkdir(parents=True, exist_ok=True)
-    fresh = place.with_name(f"{place.name}.new")
-    fresh.unlink(missing_ok=True)
-    fresh.symlink_to(target)
-    fresh.replace(place)
-
-
-def copies(prefix: Path) -> dict[str, Path]:
-    """File of the source tree -> its copy with what cmake/exact-lines.tsv puts into it."""
-    table, found = ROOT / "cmake/exact-lines.tsv", {}
-    for row in table.read_text().splitlines():
-        if not row.startswith(("#", "file\t")):
-            name, line, insert = row.split("\t")
-            found.setdefault(name, []).append((int(line), insert))
-    made = {}
-    for name, places in found.items():
-        source, made[name] = ROOT / name, prefix.parent / "copies" / name
-        if not source.is_file():
-            continue
-        newest = max(source.stat().st_mtime_ns, table.stat().st_mtime_ns)
-        if made[name].is_file() and made[name].stat().st_mtime_ns >= newest:
-            continue
-        lines = source.read_bytes().split(b"\n")
-        for line, insert in reversed(places):
-            lines[line - 1:line - 1] = [b""] * int(insert) if insert.isdigit() else [b'#include "%s"' % insert.encode()]
-        made[name].parent.mkdir(parents=True, exist_ok=True)
-        fresh = made[name].with_name(f"{made[name].name}.new")
-        fresh.write_bytes(b"\n".join(lines))
-        fresh.replace(made[name])
-    return made
-
-
-def home() -> str:
-    """The folder of this Visual C++ on drive C:, the usual one or that of an older compiler for a library."""
-    return os.environ.get("VC6WINE_HOME", "Program Files/Microsoft Visual Studio")
-
-
-def prepare(prefix: Path, msvc: Path, directx: Path, environment: dict[str, str]) -> None:
-    """Have a prefix with the names on drive C: and a running server. One tool at a time looks at it."""
-    prefix.mkdir(parents=True, exist_ok=True)
-    with (prefix.parent / "prefix.lock").open("w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        quiet = {"env": environment, "stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
-        if not (prefix / "system.reg").is_file():
-            subprocess.run(["wineboot", "-i"], check=True, **quiet)
-            subprocess.run(["wineserver", "-w"], check=True, **quiet)
-            runtime = prefix / "drive_c/windows/syswow64/msvcrt.dll"
-            runtime.unlink()
-            shutil.copyfile(os.environ["VC6WINE_RUNTIME"], runtime)
-        drive, made = prefix / "drive_c", copies(prefix)
-        for folder, place in PLACES.items():
-            if place != GAME:
-                link_to(drive / place, ROOT / folder)
-                continue
-            for name in os.listdir(ROOT / folder):
-                link_to(drive / place / name, made.get(f"{folder}/{name}", ROOT / folder / name))
-        link_to(drive / GAME / "va.h", ROOT / "cmake/va.h")
-        link_to(drive / "mssdk/include", directx / "include")
-        link_to(drive / home() / "VC98/Include", msvc / "include")
-        # A new server starts its services with the first program, which must not have a clock that stands still.
-        if subprocess.run(["wineserver", "-p120"], check=False, **quiet).returncode != 2:
-            subprocess.run(["wine", "cmd", "/c", "exit"], check=True, **quiet)
-
-
-def on_drive_c(path: Path) -> str | None:
-    """The name on drive C: of a file or folder of the tree. A file that CMake tries the compiler with has none."""
-    folder = next((folder for folder in PLACES if path.resolve().is_relative_to(ROOT / folder)), None)
-    return folder and "\\".join(["C:", *PLACES[folder].split("/"), *path.resolve().relative_to(ROOT / folder).parts])
-
-
-def second(name: str) -> int:
-    rows = [line.split("\t") for line in (ROOT / "cmake/build-times.tsv").read_text().splitlines() if not line.startswith("#")]
-    return next((int(row[1]) for row in rows if row[0] == name), CLOCK)
-
-
-def stop_clock(environment: dict[str, str], name: str) -> None:
-    now = datetime.fromtimestamp(second(name), timezone.utc)
-    environment |= {"LD_PRELOAD": os.environ["VC6WINE_FAKETIME"], "FAKETIME": now.strftime("%Y-%m-%d %H:%M:%S"),
-                    "FAKETIME_DONT_FAKE_MONOTONIC": "1", "NO_FAKE_STAT": "1"}
-
-
-def exact_compile(arguments: list[str], environment: dict[str, str], msvc: Path) -> tuple[list[str], Path]:
-    """The command as the original build could have had it, and the folder to run it in: that of the object."""
-    source, flags, folders, object_ = Path(arguments[-1]), [], [], None
-    for argument in arguments[:-1]:
-        if argument.startswith(("-I", "/I")):
-            folders.append(Path(argument[2:]))
-        elif argument.startswith("/Fo"):
-            object_ = Path(argument[3:]).resolve()
-        elif argument.startswith("/Fp"):
-            flags.append(f"/Fp{Path(argument[3:]).name}")
-        elif not argument.startswith(("/Fd", "/FS", "-c", "/nologo")):
-            flags.append(argument)
-    # The game's own headers are not in INCLUDE: they stand beside the sources, where `#include "x.h"` looks first.
-    names = [on_drive_c(folder) for folder in folders]
-    environment["INCLUDE"] = ";".join([*(name for name in names if name != on_drive_c(ROOT / "src/game")), r"C:\mssdk\include",
-                                       "\\".join(["C:", *home().split("/"), "VC98", "Include"])])
-    stop_clock(environment, source.name)
-    return ["/nologo", "/c", *flags, f"/Fo{object_.name}", on_drive_c(source)], object_.parent
-
-
-def exact_link(arguments: list[str], environment: dict[str, str], msvc: Path, folder: Path) -> tuple[list[str], Path]:
-    """The link of the game with what the tables of cmake/exact-link say, and the linker to run.
-
-        x.cpp.obj --+-- no table names it ------------------------------> x.cpp.obj
-                    +-- order, mark, fold, checksum --> exact-link/x.cpp.obj     the same code and data, other numbers in its tables
-        LIBCMT.LIB, LIBCPMT.LIB ----- fold ----------> exact-link/*.LIB         found first, by LIB
-        haw32m.lib ------------------ fold ----------> exact-link/haw32m.lib
-        LINK.EXE -------------------------------------> exact-link/link.exe      moves the functions of fold.tsv to the front
-
-    The objects of the build and the compiler's files stay as they are (tools/heroes4/exact_link.py)."""
-    sys.path.insert(0, str(ROOT / "tools"))
-    from heroes4 import exact_link as told
-    decisions, doubts = told.read(ROOT / "cmake" / TOLD), told.Doubts()
-    folder.mkdir(parents=True, exist_ok=True)
-    for at, argument in enumerate(arguments):
-        path = Path(argument.strip('"'))
-        if path.suffix.lower() == ".obj":
-            data = told.changed(path.name.partition(".")[0], path.read_bytes(), decisions, doubts)
-            if data is not None:
-                (folder / path.name).write_bytes(data)
-                arguments[at] = str(folder / path.name)
-        elif path.stem in told.VENDORS and path.suffix.lower() == ".lib":
-            (folder / path.name).write_bytes(told.library(path.stem, path, decisions, doubts))
-            arguments[at] = str(folder / path.name)
-    for name in told.RUNTIME:
-        library = find(msvc / "lib", f"{name}.lib")
-        (folder / library.name).write_bytes(told.library(name, library, decisions, doubts))
-    for name in told.PARTS:
-        shutil.copyfile(find(msvc / "bin", name), folder / name)
-    (folder / TOOLS["link"]).write_bytes(told.linker(find(msvc / "bin", TOOLS["link"]).read_bytes()))
-    environment["LIB"] = f"{windows(folder)};{environment['LIB']}"
-    for line in doubts.lines:           # a table that does not fit the objects: the program will differ, and the comparison says where
-        print(f"vc6-wine: cmake/{TOLD}: {line}", file=sys.stderr)
-    return arguments, folder / TOOLS["link"]
-
-
 # Running
 
 def run(command: list[str], environment: dict[str, str], folder: Path) -> tuple[int, str]:
@@ -291,31 +126,18 @@ def run(command: list[str], environment: dict[str, str], folder: Path) -> tuple[
 def main() -> int:
     tool, arguments = sys.argv[1], sys.argv[2:]
     msvc, directx = Path(os.environ["VC6WINE_MSVC_DIR"]), Path(os.environ["VC6WINE_DIRECTX_DIR"])
-    folder, expected, given, program = Path.cwd(), outputs(arguments), arguments, find(msvc / "bin", TOOLS[tool])
+    expected, given = outputs(arguments), arguments
     environment = {"WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml=", **os.environ,
                    "INCLUDE": f"{windows(directx)}\\include;{windows(msvc)}\\include",
                    "LIB": f"{windows(directx)}\\lib;{windows(msvc)}\\lib"}
-    if exact := "VC6WINE_FAKETIME" in os.environ:
-        environment["TZ"] = "UTC"       # already when the prefix is made: the linker asks Windows for the local time and the zone
-        prepare(Path(os.environ["WINEPREFIX"]), msvc, directx, environment)
     with tempfile.TemporaryDirectory(prefix="vc6wine-") as scratch:
-        if exact and tool == "cl" and on_drive_c(Path(arguments[-1])):
-            arguments, folder = exact_compile(arguments, environment, msvc)
-        elif exact and tool == "link" and expected and expected[0].name == GAME_EXE:
-            arguments = [word for argument in arguments for word in (words(argument) if argument.startswith("@") else [argument])]
-            arguments, program = exact_link(arguments, environment, msvc, expected[0].resolve().parent / TOLD)
-            arguments = list(map(translate, arguments))
-        else:
-            arguments = [response_file(argument, Path(scratch)) if argument.startswith("@") else translate(argument) for argument in arguments]
+        arguments = [response_file(argument, Path(scratch)) if argument.startswith("@") else translate(argument) for argument in arguments]
         if sum(map(len, arguments)) > LONGEST:
             arguments = [listed(arguments, Path(scratch) / "arguments.rsp")]
-        if exact and tool == "link":
-            stop_clock(environment, expected[0].name)
-            environment["WINEDLLOVERRIDES"] += ";msvcrt=n,b"
         for _attempt in range(3):
             for path in expected if tool == "cl" else ():
                 path.unlink(missing_ok=True)
-            code, text = run(["wine", str(program), *arguments], environment, folder)
+            code, text = run(["wine", str(find(msvc / "bin", TOOLS[tool])), *arguments], environment, Path.cwd())
             said = "".join(line for line in text.splitlines(True) if not NOISE.match(line))
             written = all(path.is_file() for path in expected)
             if (code == 0 and written) or (code != 0 and said):
@@ -324,16 +146,6 @@ def main() -> int:
         if code == 0 and not written:
             print(f"vc6-wine: {TOOLS[tool]} wrote no {', '.join(map(str, expected))}", file=sys.stderr)
             return 1
-    if code == 0 and tool == "cl" and expected and exact and Path(given[-1]).parent == ROOT / "src/game" and given[-1].endswith(".c"):
-        sys.path.insert(0, str(ROOT / "tools"))
-        from heroes4 import placeholders
-        placeholders.add(expected[0], ROOT / "cmake/gamespy.tsv")
-    if code == 0 and tool == "cl" and expected and "VC6WINE_SIGNATURE" in os.environ:
-        sys.path.insert(0, str(ROOT / "tools"))
-        from heroes4 import coff
-        object_ = coff.Coff.read(expected[0])
-        coff.sign(object_, tuple(map(int, os.environ["VC6WINE_SIGNATURE"].split("/"))))
-        expected[0].write_bytes(object_.write())
     if code == 0 and tool == "cl" and expected:
         write_depfile(expected[0], Path(given[-1]), [Path(argument[2:]) for argument in given if argument.startswith(("-I", "/I"))])
     return code

@@ -1,23 +1,7 @@
-# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
-
-# Only the exact build has these: they stand for what the linker met of the GameSpy library.
-heroes4_exact_only(
-  smart_heap_first.c
-  smart_heap.c
-  gamespy_rest_1.c
-  gamespy_rest_2.c
-  gamespy_rest_3.c
-  gamespy_rest_4.c
-  gamespy_query.c
-  gamespy_md5.c
-  gamespy_platform.c
-)
-
 # The sources in the order in which the original was linked.
 add_executable(Heroes4)
 heroes4_compile(Heroes4 FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Yuprecompiled.h
   SOURCES
-    smart_heap_first.c
     abbreviate_number.cpp
     abstract_adv_actor.cpp
     abstract_adv_object.cpp
@@ -589,7 +573,6 @@ heroes4_compile(Heroes4 FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Yuprecompiled.h
     skill_icon.cpp
     skill_properties.cpp
     skill_set.cpp
-    smart_heap.c
     sorted_clip_list.cpp
     sound.cpp
     sound_cache.cpp
@@ -662,26 +645,10 @@ heroes4_compile(Heroes4 FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Yuprecompiled.h
     windows_game.cpp
     unit_4d3e30.cpp
     unit_4d3e50.cpp
-    gamespy_rest_1.c
-    gamespy_rest_2.c
-    gamespy_rest_3.c
-    gamespy_rest_4.c
-    gamespy_query.c
-    gamespy_md5.c
-    gamespy_platform.c
 )
 
 heroes4_compile(Heroes4 FLAGS /O2 /MT /DNDEBUG
   SOURCES
-    smart_heap_first.c
-    smart_heap.c
-    gamespy_rest_1.c
-    gamespy_rest_2.c
-    gamespy_rest_3.c
-    gamespy_rest_4.c
-    gamespy_query.c
-    gamespy_md5.c
-    gamespy_platform.c
 )
 
 heroes4_compile(Heroes4 FLAGS /O2 /Ob1 /GX /GR /MT /DNDEBUG /Yuprecompiled.h

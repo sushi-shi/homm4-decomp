@@ -21,7 +21,6 @@ These notes follow the English Complete 3.0 for Windows.
 | Where does a map or a saved game keep something? | [File formats](formats/README.md) |
 | Which heroes and artifacts come into the next map of a campaign? | [From one scenario to the next](formats/campaigns.md) |
 | What do the computers of a network game send each other? | [Messages of the network game](formats/network.md) |
-| Does this source give the original file? | [Building the original, byte for byte](exact-build.md) |
 
 The [project README](../README.md) covers building and running the game.
 

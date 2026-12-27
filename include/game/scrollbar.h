@@ -19,7 +19,7 @@ class t_scrollbar : public t_window, public t_idle_processor
 public:
 	t_scrollbar(t_screen_point point, int length, t_window* parent, int min_value, int max_value, bool is_vertical);
 	t_scrollbar(t_screen_point point, int length, t_window* parent, int min_value, int max_value, bool is_vertical,
-	            t_cached_ptr<t_scrollbar_bitmaps>& bitmaps);
+	            t_cached_ptr<t_scrollbar_bitmaps> const& bitmaps);
 
 	void down_button_down_clicked(t_button* button);
 	int  get_max_value() const
@@ -62,7 +62,7 @@ protected:
 	void         button_released(t_button* button);
 	void         drag(t_screen_point point);
 	void         init(t_screen_point point, int length, int min_value, int max_value, bool is_vertical,
-	                  t_cached_ptr<t_scrollbar_bitmaps>& bitmaps);
+	                  t_cached_ptr<t_scrollbar_bitmaps> const& bitmaps);
 
 	t_cached_ptr<t_scrollbar_bitmaps> m_bitmaps;
 	t_screen_rect                     m_rect; // where the thumb moves

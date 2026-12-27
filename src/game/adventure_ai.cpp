@@ -1370,7 +1370,8 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 
 	bool seeks_safety = m_current_danger > 0.2f;
 
-	for (std::list<t_adv_map_point>::iterator iter = points.begin(); iter != points.end(); ++iter)
+	std::list<t_adv_map_point>::iterator iter;
+	for (iter = points.begin(); iter != points.end(); ++iter)
 	{
 		t_adv_map_point const& point = *iter;
 		t_adventure_path_data& data = m_path_finder.get_existing_data(point);

@@ -36,7 +36,7 @@ t_dialog_marketplace::t_dialog_marketplace(t_window* parent, t_adventure_frame* 
 	m_player_amount = 0;
 }
 
-static t_button* create_marketplace_player_button(t_screen_point& point, t_window* parent, int material,
+static t_button* create_marketplace_player_button(t_screen_point const& point, t_window* parent, int material,
                                                   std::string keyword, t_help_block const& help)
 {
 	t_screen_point               origin(0, 0);

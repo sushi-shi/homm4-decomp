@@ -2006,7 +2006,8 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		t_creature_stack*      best_stack = 0;
 		t_artifact_value_query best_query;
 
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		int i;
+		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_creature_stack& stack = army[i];
 

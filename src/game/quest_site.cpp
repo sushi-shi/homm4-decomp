@@ -395,8 +395,9 @@ bool t_quest_origin_site::is_completed(t_creature_array const& army) const
 {
 	if (army.get_owner() == 0)
 		return false;
+	t_adv_map_point map_position = army.get_position();
 	return m_completion_condition->evaluate(
-		t_expression_context_army(army.get_map(), &army, army.get_owner(), 0, 0, &army.get_position()));
+		t_expression_context_army(army.get_map(), &army, army.get_owner(), 0, 0, &map_position));
 }
 
 void t_quest_origin_site::update_state()
@@ -460,8 +461,9 @@ bool t_quest_gate::trigger_event(t_army& army)
 	if (owner == 0)
 		return false;
 
+	t_adv_map_point map_position = army.get_position();
 	t_script_context_army context(army.get_map(), &army.get_creatures(), army.get_owner(), 0, 0,
-	                              &army.get_position(), 0);
+	                              &map_position, 0);
 
 	m_triggered_script->execute(context);
 	if (m_triggered_script->pending_removal())
@@ -563,9 +565,10 @@ void t_quest_site::on_complete(t_army* army, t_level_map_point_2d point, t_direc
 		if (!yes_no_dialog(text))
 			return;
 	}
+	t_adv_map_point map_position = army->get_position();
 	get_completion_script().execute(
 		t_script_context_army(army->get_map(), &army->get_creatures(), army->get_owner(), 0, 0,
-		                      &army->get_position(), 0));
+		                      &map_position, 0));
 	if (get_completion_script().pending_removal())
 		get_completion_script().clear_removal();
 	if (army->get_map()->is_game_over())

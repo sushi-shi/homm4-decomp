@@ -23,8 +23,8 @@
 
 namespace
 {
-	t_external_string const k_text_retry_carryout_save = "campaign.retry_carryout_save_text";
-	t_external_string const k_text_carryout_data_save_failed = "campaign.carryout_data_save_failed";
+	t_external_string const k_text_retry_carryout_save("campaign.retry_carryout_save_text");
+	t_external_string const k_text_carryout_data_save_failed("campaign.carryout_data_save_failed");
 
 	// Between the name of the folder and the name of the campaign, in the names of the
 	// resources of carryover.dat.

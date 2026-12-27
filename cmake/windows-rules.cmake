@@ -3,7 +3,8 @@
 # profile (heroes4_compile in cmake/heroes4.cmake) and every link exactly its
 # project's options, as the .dsp files beside the sources hold them: no
 # default flags or libraries, no /MD runtime selection, no /machine, no
-# subsystem other than the project's own.
+# subsystem other than the project's own. CMake's default /MD would mix
+# different heaps in a single program.
 
 foreach(_homm4_lang C CXX RC)
   set(CMAKE_${_homm4_lang}_FLAGS_INIT "")

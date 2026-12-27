@@ -29,8 +29,8 @@ public:
 	std::vector<t_hero*> get_selected_heroes();
 	// The tree takes gems if the kind of its price is not 0, else gold. The last text is
 	// the help for a hero who cannot learn here. Without a result type in the original
-	// too, so that it returns int.
-	init_dialog(std::vector<t_hero*> const& heroes, std::string const& title, std::string const& text,
+	// too, where it was int: it sets no result, and nothing reads one.
+	void init_dialog(std::vector<t_hero*> const& heroes, std::string const& title, std::string const& text,
 	            std::string const& disabled_help, t_single_use_object const& object, t_army* army, int price_type);
 
 	virtual void close_dialog();

@@ -92,7 +92,7 @@ int t_creature_array::find(t_hero const* hero) const
 {
 	for (int i = 0; i < k_size; i++)
 	{
-		if (m_stacks[i] == hero)
+		if (m_stacks[i].get() == static_cast<t_creature_stack const*>(hero))
 			return i;
 	}
 	return -1;

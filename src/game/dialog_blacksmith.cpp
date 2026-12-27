@@ -33,7 +33,7 @@ t_dialog_blacksmith::t_dialog_blacksmith(t_adventure_frame* frame)
 {
 }
 
-t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
+void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
                                  t_artifact const* special_item, std::string const& title)
 {
 	t_screen_rect         rect;

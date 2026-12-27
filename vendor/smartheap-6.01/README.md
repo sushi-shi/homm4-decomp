@@ -26,7 +26,6 @@ library.
 - `Dropped:` stands above a function that the original's linker left out,
   because nothing calls it. `Dropped here:` names more of them.
 - The original's library was compiled with Visual C++ 5.0, and so it is in the
-  [exact build](../../docs/exact-build.md). The usual build takes Visual C++
-  6.0 for it. The number of names in front of a function decides some of its
-  instructions with Visual C++ 5.0, so the exact build needs every
-  declaration of the headers, also those that nobody uses.
+  exact build of the
+  [source branch](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0).
+  This branch takes the compiler of the game for it.

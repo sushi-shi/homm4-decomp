@@ -122,5 +122,6 @@ that fits:
 | --- | --- |
 | [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | Corrections to this source, its comments and these pages. It also has the evidence behind each name and each function, and the tools that compare them with the original. |
 | [`engine-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/engine-complete-3.0) | Small C++ improvements and optional bug fixes. The game plays the same, and saves and maps stay compatible. |
+| [`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world) | What only Linux or the browser needs. |
 
-Each branch is merged into the next: decomp, this one, engine.
+Each branch is merged into the next: decomp, this one, engine, new-world.

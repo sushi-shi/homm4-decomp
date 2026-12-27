@@ -10,7 +10,7 @@ and checks. See [the tool guide](../../../docs/tooling/ripple.md) for all
 edges.
 
 ```text
-decomp --export--> source --merge--> engine --merge--> new-world*
+decomp --export--> source --merge--> engine --merge--> new-world
 ```
 
 Start a reconstruction, matching tool or export fix on `decomp-complete-3.0`.
@@ -20,13 +20,14 @@ bug fixes and C++17 work go directly to `engine-complete-3.0`. Keep Complete
 behavior, file formats, network compatibility and original bugs by default.
 Gate targeted fixes behind opt-in compile-time switches and build both
 settings. Send a mistake of the reconstruction that is found downstream to
-decomp. `new-world` is planned: nothing is made for it.
+decomp. What only Linux or the browser needs goes to `new-world`.
 
 ## Order
 
 1. Run `homm4 ripple status --fetch` in the matching checkout.
 2. Publish the change on its owning branch. For decomp work, run `export`,
-   then `merge engine`. Each step needs its upstream pushed before `--push`.
+   then `merge engine`, then `merge new-world`. Each step needs its upstream
+   pushed before `--push`.
 3. Report a planned branch without acting on it.
 4. Finish with `homm4 ripple status --fetch`. It exits 0 when all branches
    are level.

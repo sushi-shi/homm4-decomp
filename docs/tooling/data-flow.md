@@ -408,7 +408,7 @@ the census names.
 names the branches, how each takes the work of the one before it, and the checks of each step:
 
 ```
- decomp-complete-3.0 --export--> source-complete-3.0 --merge--> engine-complete-3.0 --merge--> new-world (planned)
+ decomp-complete-3.0 --export--> source-complete-3.0 --merge--> engine-complete-3.0 --merge--> new-world
         |                              |                               |
    homm4 clean --publish        a fresh clone:                  build/ripple/merge-engine:
                                 nix run .#exact = the original  nix run .

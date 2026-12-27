@@ -22,14 +22,14 @@ difference and build both settings. A mistake of the reconstruction is not
 repaired there: correct it on decomp and run the full sequence.
 
 ```text
-decomp --export--> source --merge--> engine --merge--> new-world*
+decomp --export--> source --merge--> engine --merge--> new-world
 ```
 
-An asterisk marks a planned branch: `new-world`, for large refactors and
-other platforms, stands in the file and nothing is made for it yet. It will
-have one build with a modern compiler, without Visual C++ 6.0 and Wine. The
-engine branch keeps both compilers, so that a change can be compared with the
-original there before it goes on.
+`new-world` is the game for Linux and the browser. It has one build with a
+modern compiler, without Visual C++ 6.0 and Wine, and keeps the feel and the
+rules of the original rather than its last digits. The engine branch keeps
+both compilers, so that a change can be compared with the original there
+before it goes on.
 [config/branches.toml](../../config/branches.toml) defines each step. The
 [ripple skill](../../.agents/skills/ripple/SKILL.md) covers the publication
 procedure.
@@ -38,6 +38,7 @@ procedure.
 homm4 ripple status --fetch
 homm4 ripple export --push            # decomp to source
 homm4 ripple merge engine --push      # source to engine
+homm4 ripple merge new-world --push   # engine to new-world
 homm4 ripple status --fetch
 ```
 

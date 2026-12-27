@@ -1,9 +1,8 @@
 # Start a change on the branch that owns it. `homm4 ripple` carries it
 # downstream (docs/tooling/ripple.md, .agents/skills/ripple/SKILL.md).
 #
-#   decomp --export--> source --merge--> engine --merge--> new-world*
+#   decomp --export--> source --merge--> engine --merge--> new-world
 #
-# An asterisk marks a planned branch.
 # A branch is `ref = "<branch name>"`, or `planned = true` until it exists.
 # An edge's kind says how its downstream branch takes the upstream's work:
 #   export  generated from the upstream (`homm4 clean --publish`)
@@ -31,8 +30,8 @@ ref = "engine-complete-3.0"
 about = "Small C++ improvements and optional bug fixes. Keep Complete behavior, bugs and file formats by default. Bytes may change."
 
 [branch.new-world]
-planned = true
-about = "Large-scale refactoring and cross-platform support, with one modern build and without Visual C++ 6.0. Preserve the original gameplay."
+ref = "new-world"
+about = "Linux and the browser, with one modern build and without Visual C++ 6.0. Keep the feel and the rules of the original, and its maps and saves."
 
 [[edge]]
 from = "decomp"
@@ -73,3 +72,9 @@ needs = "cmake/clang-cl.cmake"
 from = "engine"
 to = "new-world"
 kind = "merge"
+# That branch is standard C++20 (docs/porting.md there).
+merge_with = "tools/standard_cxx.py"
+
+[[edge.check]]
+name = "Linux build and its tests"
+run = ["nix", "run", "."]

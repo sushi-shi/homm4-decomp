@@ -17,17 +17,20 @@ namespace platform
 
 	// False if the system cannot play sound. Then the game plays none.
 	bool open_sound();
+	void close_sound();
 
 	// PCM samples of 8 bits (unsigned) or 16 bits (signed), one or two channels. size is in bytes.
 	t_sound_buffer* create_sound_buffer(int channels, int samples_per_second, int bits_per_sample, int size);
 	void            release_sound_buffer(t_sound_buffer* buffer);
 
-	// The bytes from offset on, to write samples into; then unlock. The mixer leaves the buffer alone between the
-	// two.
+	// The bytes from offset on, to write samples into; then unlock. A part of a buffer that plays is heard when the
+	// buffer next comes to it, and a buffer is never heard further than it was written: one that is written whole
+	// plays round and round, one that is written in parts is silent behind the last part until the next is there.
 	void* lock_sound_buffer(t_sound_buffer* buffer, int offset, int size);
 	void  unlock_sound_buffer(t_sound_buffer* buffer);
 
-	// From the start of the buffer. Without loop it stops at the end.
+	// From where the buffer stands: at its start, or where it was stopped. Without loop it stops at the end and
+	// stands at the start again.
 	void play_sound_buffer(t_sound_buffer* buffer, bool loop);
 	void stop_sound_buffer(t_sound_buffer* buffer);
 	bool sound_buffer_is_playing(t_sound_buffer* buffer);
@@ -41,15 +44,14 @@ namespace platform
 	int  sound_buffer_balance(t_sound_buffer* buffer);
 
 	// A decoder of MP3 data, where the original has the one of the Miles Sound System. It asks the reader for
-	// the data as it needs them and gives samples of the wanted kind.
+	// the data as it needs them and gives samples of 16 bits, with the channels and the rate of the data.
 	struct t_mp3_decoder;
 
 	// Returns the number of bytes read, 0 at the end.
 	typedef long (*t_mp3_reader)(void* user, void* data, long size);
 
-	// Null if the data are not MP3.
-	t_mp3_decoder* open_mp3_decoder(t_mp3_reader reader, void* user, int samples_per_second, int bits_per_sample,
-	                                int channels);
+	// Null if the system has no decoder.
+	t_mp3_decoder* open_mp3_decoder(t_mp3_reader reader, void* user);
 	// Fills data with samples and returns the number of bytes, less than size only at the end of the sound.
 	int  decode_mp3(t_mp3_decoder* decoder, void* data, int size);
 	void close_mp3_decoder(t_mp3_decoder* decoder);

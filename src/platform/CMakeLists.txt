@@ -11,13 +11,19 @@ add_library(platform STATIC
   hosted/host.cpp
   hosted/input_replay.cpp
   hosted/memory.cpp
+  hosted/movie.cpp
   hosted/notice.cpp
   hosted/random.cpp
   hosted/runtime.cpp
   hosted/session.cpp
   hosted/settings.cpp
+  hosted/sound.cpp
   hosted/task.cpp
+  hosted/sdl3/audio.cpp
   hosted/sdl3/window.cpp
+  hosted/ffmpeg/bink.cpp
+  hosted/ffmpeg/library.cpp
+  hosted/ffmpeg/mp3.cpp
   ${HOMM4_PLATFORM_SOURCES})
 target_include_directories(platform PUBLIC "${PROJECT_SOURCE_DIR}/include")
 # The game sees none of these: it has the one door, include/platform.

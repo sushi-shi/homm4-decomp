@@ -1,0 +1,37 @@
+// The numbers of the editor's own commands. The names are ours: the original header is lost. A command of a menu has the name
+// of its item; the commands of MFC's own range have MFC's names, from afxres.h. Dialogs and controls still stand as numbers in
+// the script.
+#ifndef RESOURCE_H
+#define RESOURCE_H
+
+#define ID_VIEW_TILE_GRID                            32771
+#define ID_TOOLS_SELECTION_TOOL                      32786
+#define ID_TOOLS_TERRAIN_TOOL                        32787
+#define ID_VIEW_UNDERGROUND                          32798
+#define ID_VIEW_MINI_MAP                             32801
+#define ID_VIEW_OBJECT_PALETTES                      32802
+#define ID_EDIT_DELETE                               32815
+#define ID_VIEW_TOOL_OPTIONS                         32816
+#define ID_TOOLS_ELEVATION_TOOL                      32817
+#define ID_TOOLS_ROAD_TOOL                           32818
+#define ID_EDIT_PROPERTIES                           32819
+#define ID_VIEW_ANIMATION                            32821
+#define ID_TOOLS_ROCK_TERRAIN_TOOL                   32823
+#define ID_TOOLS_ERASER                              32828
+#define ID_VIEW_PASSABILITY                          32860
+#define ID_CAMPAIGN_REMOVE_SCENARIO                  32862
+#define ID_CAMPAIGN_NEW_SCENARIO                     32865
+#define ID_CAMPAIGN_MAP_PROPERTIES                   32866
+#define ID_CAMPAIGN_MOVE_SCENARIO_FORWARD            32867
+#define ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD           32868
+#define ID_CAMPAIGN_IMPORT_SCENARIO                  32869
+#define ID_CAMPAIGN_EXPORT_SCENARIO                  32870
+#define ID_CAMPAIGN_CAMPAIGN_PROPERTIES              32873
+#define ID_FILE_IMPORT_TEXT                          32874
+#define ID_FILE_EXPORT_TEXT                          32875
+#define ID_CAMPAIGN_ADD_SECOND_LEVEL                 32883
+#define ID_EDIT_FIND_PREVIOUS                        32885
+#define ID_EDIT_FIND_NEXT                            32887
+#define ID_TOOLS_FOREST_MOUNTAIN_TOOL                32889
+
+#endif

@@ -1,10 +1,11 @@
 # Porting
 
 New World moves the game from Win32 to Linux (x86_64) and the browser
-(wasm32). Both play the same game as Complete 3.0: the same random
-sequence, file formats, saved games and campaigns, and the same order of
-everything a player can notice. This page is the plan. What is done says
-so under [Stages](#stages).
+(wasm32). Both play Complete 3.0 as a player knows it: its feel, the rules
+a player sees, and its maps, campaigns and saved games, which open here.
+The last digit of a number, the order of equal things and the results of
+the random generator need not be the original's. This page is the plan.
+What is done says so under [Stages](#stages).
 
 There is one build: CMake, Ninja and Clang, C++20, the host's own standard
 library. Visual C++ 6.0, Wine, clang-cl and the 1998 library are not part of
@@ -379,9 +380,19 @@ No threads of the browser are used, so the page needs no special headers.
 
 ## The original's behaviour
 
-The source keeps what the original's compiler and library decided where a
-player can notice it; [the game's source](#the-games-source) lists how.
-The platform's part:
+The port keeps the feel of the game, the rules that a player sees, and the
+files: maps, campaigns and saved games of Complete 3.0 open, and a game
+saved here opens again. It does not keep equal last digits, the order of
+equal things or equal random results. Where the old source only copied a
+quirk of Visual C++ 6.0, or read beside a table, the game has a plain form
+here; [Divergences of the source](#divergences-of-the-source) has the list.
+
+`HOMM4_FIX_BUGS` is ON by default on this branch: the bugs of the original
+that the engine branch repairs behind that switch are repaired in the game
+that is built here. `-DHOMM4_FIX_BUGS=OFF` builds the game with them.
+
+[The game's source](#the-games-source) lists what the source still keeps
+of the original's compiler and library. The platform's part:
 
 - every `rand()` is the Microsoft runtime's generator, and the game's own
   generator is seeded from `platform::current_time`;
@@ -591,15 +602,27 @@ this port's addition.
 - Tasks not begun: sizes of what goes into files with 64-bit pointers
   ([engine_types.cpp](../tests/engine_types.cpp) is still the 32-bit one:
   its checks of library classes, pointers to members and `long` have to
-  go, the records stay), `get<bool>` of a byte that is neither 0 nor 1,
-  bit-fields and `-mms-bitfields`, `%ld` in texts of the data, code pages
-  and the case of letters.
+  go, the records stay), a `bool` inside a record that is read whole
+  (`::read(stream, &record, sizeof(record))`) and holds a byte that is
+  neither 0 nor 1, bit-fields and `-mms-bitfields`, `%ld` in texts of the
+  data, code pages and the case of letters.
 
 ### Divergences of the source
 
 | Behaviour | Original | Here | Why |
 | --- | --- | --- | --- |
 | The weight the combat AI gives to freeing its creatures from an enemy (`t_combat_ai::get_zoc_change_weight`) | starts from a variable that was never set: the address of the target, another number in each run | starts from 16,777,216 | an address has 64 bits here, and a combat has to go the same way each time it is replayed |
+| The order of the keys of the combat AI's attack angles (`t_attacker_defender_key`) | two attackers of one target are each smaller than the other | the smaller address is the smaller key | that is no order: the map of today's library lost entries, handed out its own head as an entry, and the angles were written over the battlefield. The game ended when the computer weighed a ranged attack |
+| The factories of the scripts' actions and expressions (`k_factory`) | made because Visual C++ 6.0 read every virtual function of a class it saw | each class names its factory in a type ([names_static_member.h](../include/game/names_static_member.h)) | standard C++ makes a static member of a template only where something uses it. Without the factories no script could be read: a saved game or a map with one ended the program |
+| The table of the values of Tactics, read by the computer players from one place in front of it to five behind it (ai_value.cpp) | finds the numbers that stand beside the table in the program: 0.25, 0.3 and five that read as almost 0 | `tactics_value` gives 0.25, 0.3 and 0 | what stands beside a table is another thing in each build |
+| The growth of the creatures of level 4 (`t_player::m_weekly_creature_growth`) | written one place behind the array | written to the place of its level | behind the array stands another member here. Nothing that is left in the game reads the value |
+| An empty place of an army in `t_army::compute_initial_alignment_and_xp` | adds its 0 one place in front of a table | adds nothing | the same |
+| A byte of a file that stands for a `bool` and is neither 0 nor 1 | true | true, made 1 on the way in (`get<bool>`) | a `bool` of today's compilers holds 0 or 1, and code made for it reads anything from another byte |
+| Four members that are read before anything sets them (the adventure frame's mode, the map renderer's animation flag, a film's due flag, the enemy marker's army) | whatever the memory held | false, true, false and no army | with a byte that was neither 0 nor 1 the adventure frame read 190 places beside its two selections |
+| The copy of a picture whose lines lie wholly beside it (`t_bitmap_layer_16::copy`) | asks its vector for a negative number of rows, which the library takes for a small one | asks for none | today's library ends the program. It did when the computer attacked a town |
+| The cast in `t_counted_ptr` | a C cast, which Visual C++ 6.0 made with the class it had seen in full | `static_cast`, and the headers that were missing | where the class was only declared, Clang took the address as it was, 8 bytes off: the town hall showed wrong materials |
+| The buffer of a shared file | an array freed as one object | freed as an array | the two are different calls |
+| The logarithm of a speed of 0 in the options dialog | the smallest integer, by the conversion of x86 | the smallest integer, said so | no integer holds it; the text it goes to is replaced at once |
 
 ## Build and run
 
@@ -611,7 +634,10 @@ nix run .#web                           # builds build/web: heroes4.html, .js, .
 
 By hand: `nix develop`, then `cmake --preset linux` and `cmake --build
 --preset linux`; `nix develop .#web` and `emcmake cmake --preset web` for
-the browser. `HOMM4_DATA` names the installed game.
+the browser. `HOMM4_DATA` names the installed game. The preset
+`linux-asan` builds the same game with the sanitizers for addresses,
+undefined behaviour and conversions of a number with a point that no
+integer holds.
 
 A run without a window, as the tests do it (here the program that stands in the game's place; the game takes the
 same variables):
@@ -620,6 +646,14 @@ same variables):
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy HOMM4_DATA=... HOMM4_USER_DATA=/tmp/player \
   HOMM4_INPUT_REPLAY=tests/replay/window.replay HOMM4_SCREENSHOT=out/ build/linux/homm4_window
 ```
+
+A replay runs on the game's clock alone and opens no sound device, so two
+runs of one replay show the same pictures; `HOMM4_AUDIO_RENDER` still
+writes its sound to a file. SDL's `dummy` video driver is the one to use:
+on the machine of this work its `offscreen` driver went through the NVIDIA
+OpenGL driver and grew by the size of a frame, 3 MB, with every picture
+shown, in the game and in a program of 40 lines without the game alike.
+Whether a window on a screen grows too is not known.
 
 ## Stages
 
@@ -637,10 +671,21 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy HOMM4_DATA=... HOMM4_USER_DATA=/tmp/
    of War, to their ends or cut short by Escape, then the main menu at
    1024x768 with its pointer; a button opens its list, Quit asks and ends
    the program with status 0. Two runs of one replay give the same
-   screenshots, and the rendered sound is not silent. Still to come: a
-   new game, the end of a turn, a fight, save and load, by recorded input
-   under the virtual clock.
-5. The browser: `src/platform/web` and `web/library.js` are there and
+   screenshots, and the rendered sound is not silent.
+5. The game itself, by recorded input without a window. Done on Linux,
+   with `HOMM4_FIX_BUGS` on, and each replay also in the `linux-asan`
+   build, where the sanitizers report nothing after the repairs:
+   - a new game on a single map: the map opens, a hero leaves the town,
+     walks and picks up gold, the town builds and recruits, and 31 turns
+     end with the computer players' moves and the dialog of the new month;
+   - a fight when the computer attacks the town, played by hand and then
+     by the computer to the results, and the same fight by Quick Combat;
+   - a game saved here opens again from the main menu and plays on; a
+     game saved by the Windows game opens and plays on; the autosaves of a
+     turn are written;
+   - the first map of the first campaign with its opening text and a text
+     that a script shows on day 3, and the tutorial with its texts.
+6. The browser: `src/platform/web` and `web/library.js` are there and
    link with the window's test program; the game itself, the page, its
    server and its test are not there yet.
 
@@ -662,9 +707,34 @@ Open, and known:
   26 kinds of expression, which is to be run here for x86_64 and wasm32.
 - The sound thread refills its buffers when the main task waits. A load
   that takes longer than about 1.7 s without a wait would leave a gap in
-  the music. To be measured on the running game.
+  the music. Measured on a busy machine: a single map, the first map of a
+  campaign, the tutorial and a saved game each load in 0.1 to 0.4 s, and
+  in a run at the host's pace with the sound device open no buffer ran
+  dry. On the adventure map the game shows 45 pictures in a second of its
+  clock, and one costs about 1 ms.
 - The loader of a fight's animations loads everything in one turn
-  (Threads, above). To be measured as well.
+  (Threads, above). The fight at a town's walls opened without a pause
+  that the measurements show.
+- The course of a game depends on where its memory lies: with one heap
+  arena instead of several the computer players moved otherwise from the
+  fourth week on. Something is ordered by its address. Random results
+  need not repeat, so that stays. Two runs of one build repeat; another
+  build can play another game from the same replay, as the fight at the
+  town's walls did after a change elsewhere.
+- One round of valgrind's memcheck over a new game and the end of a turn:
+  besides what is repaired above, a saved game holds the bytes between the
+  members of records that are written whole, which nothing sets (the
+  original's saves hold such bytes too), and a scaled picture has points
+  that nothing sets and that the change of its colours reads
+  (scale_bitmap.cpp, hue_pixel.cpp). Fights, films and the campaign were
+  not run under memcheck.
+- A game that went on and the same game saved and loaded show the same
+  day, the same gold and the same map after six turns; their pictures
+  differ in the steps of animations, and their saves of the seventh day
+  differ in size by 2 %. Saving a loaded game at once gives the file that
+  was loaded but for 71 places: four bytes in its head, one number of two
+  bytes in 54 records, a place on the map in a dozen records that had
+  none before, two counters, and eight bytes more.
 - Clang works out the arguments of a call from left to right, the original
   from right to left.
 - Names of saved games with letters outside ASCII: Linux takes the bytes

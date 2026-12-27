@@ -234,6 +234,11 @@ source = "src/game/convert_16_bit.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "convert_newlines"
+source = "src/campaign_editor/convert_newlines.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "creature_traits"
 source = "src/game/creature_traits.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -257,6 +262,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "dib_section"
 source = "src/game/dib_section.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "disabled_check_listbox"
+source = "src/campaign_editor/disabled_check_listbox.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "draw_adventure_tile"
@@ -302,6 +312,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "external_string"
 source = "src/game/external_string.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "focus_rect_static"
+source = "src/campaign_editor/focus_rect_static.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "footprint"

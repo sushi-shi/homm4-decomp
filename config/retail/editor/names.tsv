@@ -3,3 +3,4 @@
 # unit: the unit of a static, or `-` for a name that every unit may use.
 rva	kind	unit	name
 0x1caff0	function	-	?GetMessageMap@t_listbox_with_delete_handler@@MBEPBUAFX_MSGMAP@@XZ
+0x1c2850	function	-	?GetMessageMap@t_focus_rect_static@@MBEPBUAFX_MSGMAP@@XZ

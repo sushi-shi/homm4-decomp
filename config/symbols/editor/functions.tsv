@@ -3777,9 +3777,9 @@ rva	tier	kind	unit	name	proof
 0x96a10	A	inline	convert_16_bit	??_Gt_pixel_mask_viewer@@UAEPAXI@Z	shared with the game: our source gives its bytes with the editor's flags
 0x96b50	A	ordinary	convert_16_bit	??1t_pixel_mask_viewer@@UAE@XZ	shared with the game: our source gives its bytes with the editor's flags
 0x96c80	A	init	convert_16_bit	convert_16_bit$tinit1	the table of initializers; of template statics
-0x96ca0	-	ordinary	unit_96ca0	-	-
-0x96f50	-	ordinary	unit_96ca0	-	-
-0x971f0	A	init	unit_96ca0	unit_96ca0$tinit1	the table of initializers; of template statics
+0x96ca0	-	ordinary	convert_newlines	-	-
+0x96f50	-	ordinary	convert_newlines	-	-
+0x971f0	A	init	convert_newlines	convert_newlines$tinit1	the table of initializers; of template statics
 0x97210	A	init	create_default_army	create_default_army$init1	the table of initializers
 0x97220	B	ordinary	create_default_army	t_creature_stack_factory@`create_default_army`::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x97280	A	inline	create_default_army	t_editor_creature_stack::{deleting destructor}	type information: a slot of its table

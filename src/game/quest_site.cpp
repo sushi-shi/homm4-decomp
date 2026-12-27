@@ -25,6 +25,11 @@
 
 namespace
 {
+	// The newest version each quest object has in a map file (k_map_version) and in a saved game
+	// (k_version). The first pair belongs to the part all of them share, which a quest gate
+	// extends directly; a quest guard and a seer's hut extend the quest site, which extends that
+	// shared part. An object reads its base from a map with the base's version number, and
+	// to_base_map_format_version() gives the one that goes with a version of the object.
 	int const k_site_map_version = 1;
 	int const k_site_version = 3;
 

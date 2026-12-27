@@ -91,6 +91,10 @@ void t_adv_treasure_chest::give_gold(t_player* player, t_level_map_point_2d poin
 	play_music(music);
 }
 
+// A chest without gold holds an artifact. Otherwise the choice is the gold or experience, which
+// is 500 less than the gold. An army without a living hero that may still gain experience gets
+// the gold unasked, and the computer takes the gold only if it is worth more to it than the
+// experience.
 void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                             t_adventure_frame* frame)
 {

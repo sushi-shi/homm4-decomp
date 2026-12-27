@@ -127,6 +127,10 @@ t_high_scores::t_high_scores()
 	build_default_scores_table();
 }
 
+// The table before anybody has played: ten entries for single maps, with scores from 294 down
+// to 118, and ten for campaigns, from 1455 down to 555. The names of players and maps are texts
+// of the game, and the creature of an entry is the rank its score earns, out of 1000 for a map
+// and out of 5000 for a campaign.
 void t_high_scores::build_default_scores_table()
 {
 	t_creature_type portraits[k_entry_count];

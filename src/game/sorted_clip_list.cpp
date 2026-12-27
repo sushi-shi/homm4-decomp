@@ -196,6 +196,12 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect, std::list<t_screen
 	}
 }
 
+// Adds a rectangle to the region so that no two rectangles overlap: one that already covers it
+// makes the call do nothing, those it covers are dropped, and those it overlaps are replaced by
+// the pieces that stick out, which are then joined to it where they share an edge. A large
+// rectangle or a short list is handled by a walk through the whole list, after which the tree
+// is sorted anew; otherwise the tree finds the neighbours, and the rectangle and the pieces are
+// put into their nodes one by one, empty ones left out. The second argument is not used.
 void t_sorted_clip_list::insert(t_screen_rect const& rect, bool)
 {
 	bool          is_visible = true;

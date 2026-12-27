@@ -362,6 +362,10 @@ int t_creature_array_window::get_frame_height() const
 	return m_windows[0].m_ring->get_height();
 }
 
+// Refreshes the seven slots from the army. A hero shows health and mana bars and "name, hit points,
+// spell points" in the balloon, creatures show their count, shortened to fit. In divide mode only
+// stacks of two or more get the divide cursor. A selection left on an emptied slot is dropped,
+// except while dragging.
 void t_creature_array_window::update(bool dragging)
 {
 	std::string text;

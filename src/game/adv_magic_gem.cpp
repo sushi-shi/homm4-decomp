@@ -56,6 +56,10 @@ t_adv_magic_gem::t_adv_magic_gem(std::string const& model_name, t_qualified_adv_
 	m_type = static_cast<t_magic_gem_type>(type.major_subtype());
 }
 
+// An army has stepped on the gem. The player picks the hero in a dialog, and the gem goes only
+// if the dialog is confirmed; an army without a hero gets a yes or no question, and yes removes
+// the gem. For the computer the hero to whom the gem is worth most gets it; if it is worth
+// nothing to any of them, the gem stays.
 void t_adv_magic_gem::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                        t_adventure_frame* frame)
 {

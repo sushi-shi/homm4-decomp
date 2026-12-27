@@ -614,7 +614,7 @@ Each of the 516 places that the source marks, by the file it stands in and the b
 | [threat_footprint.cpp](../src/game/threat_footprint.cpp) | With an arc of 360 degrees the directions of the threatened cells never get a value. It does no harm, because ... |
 | [weekly_generator.cpp](../src/game/weekly_generator.cpp) | Get_production() and get_material() do not belong together in a week that brings gold instead: the amount is ... |
 
-## Left alone on request
+## Left alone on purpose
 
 4 places.
 

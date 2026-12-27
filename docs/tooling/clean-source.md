@@ -1,13 +1,15 @@
 # The source branch
 
 `source-complete-3.0` is the C++ of the game for readers who do not know the executable: ordinary source without the marks of the
-decompilation, with a build of its own that gives the same program. It follows the source branch of Heroes III, from its folders to the
+decompilation, with two builds of its own: the usual one, which tells LINK nothing, and the exact one, which ends with the
+[exact link](../reference/exact-link.md) and gives the byte-identical executable. It follows the source branch of Heroes III, from its folders to the
 names of its commands. `homm4 clean` makes it from this branch, and nobody edits it by hand: what is wrong there is put right here.
 
 ```sh
 homm4 clean                                  # write build/clean and say what was left out
 homm4 clean --sentences evidence             # list the sentences that one rule left out; without a name those of all rules
-homm4 clean --verify                         # build it and compare every object and the image with ours
+homm4 clean --verify                         # its exact build: compare every object and the image with ours, then with the original
+homm4 clean --usual                          # its usual build, which has to link
 homm4 clean --publish source-complete-3.0    # commit it on the local branch; nothing is pushed
 ```
 
@@ -15,6 +17,7 @@ homm4 clean --publish source-complete-3.0    # commit it on the local branch; no
  src/  include/  vendor/ ------- comments, claims, blank lines --+
  config/retail/imports/ ----------------> src/libraries/ --------+
  units.toml  link-order.tsv  link.py  vendor.py --> CMakeLists --+--> build/clean/ --publish--> source-complete-3.0
+ config/exact/*.tsv -------------------> cmake/exact-link/ ------+         |
  projects.py --------------------------> *.dsw, *.dsp -----------+         |
  docs/ --------------------------------> guide pages ------------+       verify --> build/clean-exact/
  scripts/homm4/clean/project/ ---------- as it is ---------------+
@@ -48,9 +51,9 @@ when too few words of a page go over, and it names each page of ours that no pag
 exact build, `flake.nix`, the CMake files and the tools of the branch are in [project/](../../scripts/homm4/clean/project).
 
 The branch has no figures of the match, so none can be old: `tools/compare.py` measures what the reader has built. A few sentences say
-what is done and what is not. The command compares them with `config/match_baseline.tsv`, `config/link_state.tsv` and the table of
-[levers](../cleanup/levers.md), and stops when one is no longer so, also when a function that was exact falls (`CLAIMS` in
-[source.py](../../scripts/homm4/clean/source.py)).
+what is done and what is not. The command compares them with `config/match_baseline.tsv`, `config/exact/link_state.tsv` and the table
+of [levers](../cleanup/levers.md), and stops when one is no longer so, also when a function that was exact falls or the exact link is no
+longer the original (`CLAIMS` in [source.py](../../scripts/homm4/clean/source.py)).
 
 ## Libraries
 
@@ -63,8 +66,17 @@ The dropped functions of GameSpy go into the objects of three C files right afte
 
 ## The exact build
 
-It repeats what our build has and the sources do not show: folder names, the clock of each source, the C runtime of the linker, and
-some lines. Clean files give almost the same code as ours, but in some objects in another order, for two reasons:
+It repeats what our build has and the sources do not show: folder names, the clock of each source, the C runtime of the linker,
+some lines, and at its end the exact link.
+
+The link is the one of `homm4 link --exact`, by the same code: [exact_link.py](../../scripts/homm4/core/exact_link.py) of the core
+goes over as it is, as `tools/heroes4/exact_link.py`, and `cmake/vc6-wine.py` calls it where the game is linked. The four tables of
+`config/exact` go over as `cmake/exact-link/`, with the columns that the link reads: the places in the original and the column `was`
+stay here, and only `checksum.tsv` keeps its `rva`, since that is the number the link writes. The usual build has no part of this:
+its LINK is the stock one and reads the objects as the compiler wrote them. After the link the exact build runs `tools/compare.py`,
+which fails unless the program is the original as LINK wrote it and `heroes4-gog.exe` the original itself.
+
+Before the link, clean files give almost the same code as ours, but in some objects in another order, for two reasons:
 
 - Behind line 127 the compiler needs two bytes more for the number of a line. A clean file has fewer lines. This seldom matters: of 167
   units compiled without the empty lines only `compressed_filter` was different.
@@ -74,11 +86,13 @@ some lines. Clean files give almost the same code as ours, but in some objects i
 `cmake/exact-lines.tsv` says where the exact build puts empty lines into its own copies of the files, and `#include "va.h"` into that of
 `precompiled.h`. The usual build does without.
 
-`homm4 clean --verify` needs up-to-date objects (`homm4 build`) and compares the image if `homm4 link` was run after them. It leaves out
+`homm4 clean --verify` needs up-to-date objects (`homm4 build`) and compares the image with that of `homm4 link --exact` if that
+was run after them; then it lets the branch's build run to its end, the comparison with the original. It leaves out
 what LINK does not read: line numbers, which ours have from `/Zd`, the time in the header, and the numbers of the compiler's labels.
+`homm4 clean --usual` builds the tree as a reader does without options, in `build/clean-usual`.
 
 ## Publishing
 
 `--publish` wants a checkout without changes. It commits on top of the last commit of the branch and names the commit that the tree was
 made from. It refuses a branch that is checked out or that has a commit of another origin. `decomp-complete-3.0` stays the default
-branch until the program is identical.
+branch.

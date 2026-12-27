@@ -2,7 +2,8 @@
 
     homm4 clean                      write build/clean and say what was left out
     homm4 clean --sentences [RULE]   list the sentences of comments that were left out
-    homm4 clean --verify             compile and link build/clean, and compare every object and the image with ours
+    homm4 clean --verify             compile and link build/clean as the exact build, and compare every object and the image with ours
+    homm4 clean --usual              compile and link build/clean as the usual build, which has to link and tells LINK nothing
     homm4 clean --publish BRANCH     commit build/clean on the local branch; nothing is pushed
 
 docs/tooling/clean-source.md has the rules. The branch is never edited by hand: what is wrong there is put right here.
@@ -18,11 +19,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 clean", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--sentences", nargs="?", const="", metavar="RULE")
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--usual", action="store_true")
+    parser.add_argument("--without-lines", action="store_true")
     parser.add_argument("--publish", metavar="BRANCH")
     args = parser.parse_args(argv)
     if args.publish:
         publish.check(args.publish)
-    count = source.generate()
+    if args.without_lines and args.publish:
+        raise SystemExit("[clean] a tree without the empty lines is for measuring: it is not published")
+    count = source.generate(not args.without_lines)
     if args.sentences is not None:
         for rule, place, sentence in count.sentences:
             if args.sentences in ("", rule):
@@ -31,8 +36,8 @@ def main(argv: list[str] | None = None) -> int:
           f"{count.lines['after']:,}; {count.lines['claims']:,} claims left out")
     print("[clean] comments: " + ", ".join(f"{number:,} {what}" for what, number in count.comments.most_common()))
     print("[clean] left out: " + ", ".join(f"{number:,} {rule}" for rule, number in count.rules.most_common()))
-    if args.verify:
-        return verify.run()
+    if args.verify or args.usual:
+        return (verify.run() if args.verify else 0) or (verify.usual() if args.usual else 0)
     if args.publish:
         publish.publish(args.publish)
     return 0

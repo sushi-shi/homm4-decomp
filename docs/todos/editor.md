@@ -107,6 +107,7 @@ with a string (the order in which the template's members are defined), the loops
 | `edit_random_altar` | `0x52ed60` | 11 | 2,106 | 8 | 1,824 | 1 | 220 | 3 |
 | `editor_linked_object` (our name) | `0x57d870` | 15 | 2,112 | 12 | 1,480 | 2 | 600 | 7 |
 | `editor_prison` (our name) | `0x582ce0` | 17 | 2,144 | 9 | 1,003 | 3 | 931 | 3 |
+| `ownable_event_properties_general_page` (our name) | `0x615300` | 3 | 56 | 2 | 48 | 0 | 0 | 3 |
 | `ownable_owner_pane` (our name) | `0x615360` | 7 | 2,208 | 4 | 1,800 | 1 | 346 | 2 |
 | `edit_creature_stack` | `0x5195a0` | 14 | 2,312 | 12 | 2,250 | 0 | 0 | 4 |
 | `editor_army_stack` (our name) | `0x562450` | 46 | 2,343 | 19 | 2,048 | 0 | 0 | 5 |

@@ -346,6 +346,11 @@ source = "src/campaign_editor/edit_gateway.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_global_event"
+source = "src/campaign_editor/edit_global_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_linked_object"
 source = "src/campaign_editor/edit_linked_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -358,6 +363,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "edit_ownable_adv_object"
 source = "src/campaign_editor/edit_ownable_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_ownable_event"
+source = "src/campaign_editor/edit_ownable_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -844,6 +854,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "overlay_adv_object_image"
 source = "src/game/overlay_adv_object_image.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "ownable_event_properties_general_page"
+source = "src/campaign_editor/ownable_event_properties_general_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "ownable_owner_pane"

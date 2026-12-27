@@ -13059,9 +13059,9 @@ rva	tier	kind	unit	name	proof
 0x2152d0	C	thunk	unit_214d50	??_E?$t_overlay_adv_object_image_base@Vt_simple_adv_object_image@@Vt_overlay_adv_object_image@@Vt_overlay_adv_object_subimage@@@@WGM@AEPAXI@Z	shared with the game: the same code as its function, a short one
 0x2152e0	C	thunk	unit_214d50	??_Et_overlay_adv_object_image_24@@WGI@AEPAXI@Z	shared with the game: the same code as its function, a short one
 0x2152f0	C	thunk	unit_214d50	??_Et_overlay_adv_object_image@@WGM@AEPAXI@Z	shared with the game: the same code as its function, a short one
-0x215300	-	ordinary	unit_214d50	-	-
-0x215320	-	ordinary	unit_214d50	-	-
-0x215340	A	init	unit_214d50	unit_214d50$tinit1	the table of initializers; of template statics
+0x215300	-	ordinary	ownable_event_properties_general_page	-	-
+0x215320	-	ordinary	ownable_event_properties_general_page	-	-
+0x215340	A	init	ownable_event_properties_general_page	ownable_event_properties_general_page$tinit1	the table of initializers; of template statics
 0x215360	-	ordinary	ownable_owner_pane	-	-
 0x215880	A	inline	ownable_owner_pane	t_ownable_owner_pane::{deleting destructor}	type information: a slot of its table
 0x2158a0	C	inline	ownable_owner_pane	?$t_constructor_failure@Vt_ownable_owner_pane@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class

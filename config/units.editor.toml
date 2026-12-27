@@ -764,6 +764,11 @@ source = "src/campaign_editor/mfc_control_item_insert_failure.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "mfc_file_buffer"
+source = "src/campaign_editor/mfc_file_buffer.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "mini_map_renderer"
 source = "src/game/mini_map_renderer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

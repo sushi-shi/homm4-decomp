@@ -994,7 +994,7 @@ rva	size	kind	name	unit	evidence
 0x358e0	0xa	function	??1?$t_owned_array@E@@QAE@XZ	-	referent
 0x358e0	0xa	function	??1?$t_owned_array@G@@QAE@XZ	-	referent
 0x358e0	0xa	function	??1?$t_owned_array@Ut_point@t_tile_info@t_metatile_map@@@@QAE@XZ	-	referent
-0x358e0	0xa	function	??1?$t_owned_ptr@D@@QAE@XZ	-	referent
+0x358e0	0xa	function	??1?$t_owned_ptr@D@@QAE@XZ	-	name
 0x358e0	0xa	function	??1?$t_owned_ptr@UDLGTEMPLATE@@@@QAE@XZ	-	referent
 0x358e0	0xa	function	??1?$t_owned_ptr@Vt_editor_patrol_info@@@@QAE@XZ	-	referent
 0x358e0	0xa	function	??1t_dialog_template@@QAE@XZ	-	referent
@@ -6518,6 +6518,8 @@ rva	size	kind	name	unit	evidence
 0x1fa210	0xb2	function	??0?$t_mfc_control_item_insert_failure@VCListBox@@@@QAE@XZ	-	referent
 0x1fa2d0	0x161	function	??0?$t_mfc_control_item_insert_failure@VCListBox@@@@QAE@ABV0@@Z	-	referent
 0x1fa950	0x20	function	_$E210	mfc_control_item_insert_failure	body
+0x1faa40	0x1e	function	??_Gt_mfc_file_buffer@@UAEPAXI@Z	-	referent
+0x1faf30	0x20	function	_$E210	mfc_file_buffer	body
 0x1faf50	0x15	function	_$E16	mini_map_renderer	body
 0x1faf70	0x7e	function	?get_map_data_ptr@?%c:\work\campaign_editor\mini_map_renderer.cpp@@YIPAVt_internal_map_data@mini_map_renderer_details@@ABVt_abstract_adventure_map@@@Z	-	body
 0x1faff0	0x137	function	?get_map_data_map_ptr@?%c:\work\campaign_editor\mini_map_renderer.cpp@@YI?AV?$t_counted_ptr@Vt_map_data_map@?%c:\work\campaign_editor\mini_map_renderer.cpp@@@@XZ	-	body
@@ -7780,6 +7782,7 @@ rva	size	kind	name	unit	evidence
 0x2c3d5e	0x19	function	?OnOK@CDialog@@MAEXXZ	-	referent
 0x2c3d77	0x8	function	?OnCancel@CDialog@@MAEXXZ	-	referent
 0x2c3d7f	0x7c	function	?CheckAutoCenter@CDialog@@UAEHXZ	-	referent
+0x2c3e76	0x12	function	?Delete@CException@@QAEXXZ	-	referent
 0x2c3fbf	0x3	function	?GetTypeInfoCount@CCmdTarget@@UAEIXZ	-	referent
 0x2c3fbf	0x3	function	?GetTypeLibCache@CCmdTarget@@UAEPAVCTypeLibCache@@XZ	-	referent
 0x2c3fbf	0x3	function	?IsFrameWnd@CWnd@@UBEHXZ	-	referent
@@ -8757,6 +8760,7 @@ rva	size	kind	name	unit	evidence
 0x348010	0x0	data	??_7t_mfc_control_item_insert_failure_base@@6B@	-	referent
 0x348020	0x0	data	??_7?$t_mfc_control_item_insert_failure@VCComboBox@@@@6B@	-	referent
 0x348030	0x0	data	??_7?$t_mfc_control_item_insert_failure@VCListBox@@@@6B@	-	referent
+0x348040	0x0	data	??_7t_mfc_file_buffer@@6B@	-	referent
 0x348080	0x0	data	_?color_table@?1??get_terrain_color_source_table@?%c:\work\campaign_editor\mini_map_renderer.cpp@@YIAAY0BD@QBUt_pixel_24@@XZ@4QBQBU3@B	mini_map_renderer	referent
 0x3480d0	0x0	data	??_7t_map_data_map@?%c:\work\campaign_editor\mini_map_renderer.cpp@@6B@	-	referent
 0x3480d8	0x0	data	??_7t_terrain_color_table_maintainer@?%c:\work\campaign_editor\mini_map_renderer.cpp@@6B@	-	referent
@@ -11199,6 +11203,11 @@ rva	size	kind	name	unit	evidence
 0x37f658	0x0	data	??_R2?$t_mfc_control_item_insert_failure@VCListBox@@@@8	-	referent
 0x37f670	0x0	data	??_R3?$t_mfc_control_item_insert_failure@VCListBox@@@@8	-	referent
 0x37f680	0x0	data	??_R4?$t_mfc_control_item_insert_failure@VCListBox@@@@6B@	-	referent
+0x37f698	0x0	data	??_R1DI@?0A@8t_uncopyable@@8	-	referent
+0x37f6b0	0x0	data	??_R1A@?0A@A@t_mfc_file_buffer@@8	-	referent
+0x37f6c8	0x0	data	??_R2t_mfc_file_buffer@@8	-	referent
+0x37f6d8	0x0	data	??_R3t_mfc_file_buffer@@8	-	referent
+0x37f6e8	0x0	data	??_R4t_mfc_file_buffer@@6B@	-	referent
 0x37f700	0x0	data	??_R17?0A@A@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@4@@std@@8	-	referent
 0x37f718	0x0	data	??_R1A@?0A@A@t_map_data_map@?%c:\work\campaign_editor\mini_map_renderer.cpp@@8	-	referent
 0x37f730	0x0	data	??_R2t_map_data_map@?%c:\work\campaign_editor\mini_map_renderer.cpp@@8	-	referent
@@ -12494,6 +12503,7 @@ rva	size	kind	name	unit	evidence
 0x3e3020	0x0	data	??_C@_0N@ILGK@village?5hall?$AA@	-	referent
 0x3e3030	0x0	data	??_C@_09MJGE@buildings?$AA@	-	referent
 0x3e3040	0x0	data	??_R0?AVt_built_in_event_list_dialog_base@@@8	-	referent
+0x3e3570	0x0	data	??_R0PAVCException@@@8	-	referent
 0x3e36e0	0x0	data	??_R0?AVt_data_error@t_inflate_filter@@@8	-	referent
 0x3e38c0	0x0	data	??_R0?AVt_editor_army_stack@@@8	-	referent
 0x3e38e8	0x0	data	??_R0?AVt_editor_creature_stack@@@8	-	referent
@@ -13963,6 +13973,8 @@ rva	size	kind	name	unit	evidence
 0x40fac8	0x0	data	??_R0?AVt_mfc_control_item_insert_failure_base@@@8	-	referent
 0x40fb00	0x0	data	??_R0?AV?$t_mfc_control_item_insert_failure@VCComboBox@@@@@8	-	referent
 0x40fb40	0x0	data	??_R0?AV?$t_mfc_control_item_insert_failure@VCListBox@@@@@8	-	referent
+0x40fb80	0x0	data	??_R0?AVt_mfc_file_buffer@@@8	-	referent
+0x40fba0	0x0	data	??_R0PAVCFileException@@@8	-	referent
 0x40fbc0	0x0	data	??_R0?AV?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@4@@std@@@8	-	referent
 0x40fcb8	0x0	data	??_R0?AVt_map_data_map@?%c:\work\campaign_editor\mini_map_renderer.cpp@@@8	-	referent
 0x40fd10	0x0	data	??_R0?AVt_terrain_color_table_maintainer@?%c:\work\campaign_editor\mini_map_renderer.cpp@@@8	-	referent

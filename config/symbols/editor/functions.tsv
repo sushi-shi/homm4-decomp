@@ -12463,7 +12463,7 @@ rva	tier	kind	unit	name	proof
 0x1faa40	A	inline	mfc_file_buffer	t_mfc_file_buffer::{deleting destructor}	type information: a slot of its table
 0x1faa60	B	ordinary	mfc_file_buffer	t_mfc_file_buffer::~	type information: it sets the table of the class, and a deleting destructor calls it
 0x1fab40	A	ordinary	mfc_file_buffer	t_mfc_file_buffer::seekoff	type information: slot 8 of the table, which the game's ?$basic_streambuf@DU?$char_traits@D@std@@@std has too
-0x1facd0	B	ordinary	mfc_file_buffer	?seekpos@t_memory_buffer@@UAE?AV?$fpos@H@std@@V23@H@Z	shared with the game: the same code as its function
+0x1facd0	B	ordinary	mfc_file_buffer	t_mfc_file_buffer::seekpos	shared with the game: the same code as its function
 0x1fad00	A	ordinary	mfc_file_buffer	t_mfc_file_buffer::get_effect	type information: slot 11 of the table, which the game's ?$basic_streambuf@DU?$char_traits@D@std@@@std has too
 0x1fadb0	A	ordinary	mfc_file_buffer	t_mfc_file_buffer::get_boat_type	type information: slot 4 of the table, which the game's ?$basic_streambuf@DU?$char_traits@D@std@@@std has too
 0x1fae50	A	ordinary	mfc_file_buffer	t_mfc_file_buffer::pbackfail	type information: slot 1 of the table, which the game's ?$basic_streambuf@DU?$char_traits@D@std@@@std has too

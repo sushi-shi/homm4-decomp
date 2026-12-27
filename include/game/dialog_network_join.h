@@ -9,6 +9,7 @@
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
+#include "get_application_guid.h"
 #include "network_address.h"
 #include "network_message_processor.h"
 #include "owned_ptr.h"

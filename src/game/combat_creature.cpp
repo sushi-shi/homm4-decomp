@@ -46,6 +46,7 @@
 #include "spell_properties.h"
 #include "stationary_combat_object.h"
 #include "threat_footprint.h"
+#include <string.h>
 
 t_abstract_combat_creature::t_spell_effect::t_spell_effect()
 {
@@ -1968,7 +1969,7 @@ t_creature_influence_bonus::t_creature_influence_bonus()
 t_creature_influence::t_creature_influence(t_creature_influence_bonus const& bonus, t_combat_creature* new_creature)
 	: t_creature_influence_bonus(bonus), creature(new_creature)
 {
-	position = 0;
+	position = t_influence_list::iterator();
 }
 
 void t_combat_creature::add_influence(t_combat_creature* target, t_creature_influence_bonus const& bonus)

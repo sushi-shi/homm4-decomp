@@ -176,7 +176,7 @@ t_attack_angle const* t_attack_angle_list::get_closest() const
 	for (angle = begin(); angle != end(); ++angle)
 	{
 		if (result == 0 || angle->path_cost < result->path_cost)
-			result = angle;
+			result = &*angle;
 	}
 	return result;
 }
@@ -189,7 +189,7 @@ t_attack_angle const* t_attack_angle_list::get_farthest() const
 	for (angle = begin(); angle != end(); ++angle)
 	{
 		if (result == 0 || angle->path_cost > result->path_cost)
-			result = angle;
+			result = &*angle;
 	}
 	return result;
 }

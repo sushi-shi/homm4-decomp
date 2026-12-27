@@ -839,17 +839,8 @@ void shutdown()
 			std::fclose(g_recording->plain);
 		g_recording.reset();
 	}
-	if (g_texture != nullptr)
-		SDL_DestroyTexture(g_texture);
-	if (g_renderer != nullptr)
-		SDL_DestroyRenderer(g_renderer);
-	if (g_window != nullptr)
-		SDL_DestroyWindow(g_window);
-	g_texture = nullptr;
-	g_renderer = nullptr;
-	g_window = nullptr;
-	if (g_sdl_video)
-		SDL_Quit();
+	// The window goes with the program. This runs among the last things of the program, when the libraries that
+	// draw for SDL have ended themselves already: SDL must not ask them to take the window down.
 	g_sdl_video = false;
 }
 

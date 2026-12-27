@@ -5,3 +5,14 @@ add_executable(homm4_platform_tests platform.cpp)
 target_link_libraries(homm4_platform_tests PRIVATE platform)
 heroes4_port(homm4_platform_tests)
 add_test(NAME platform COMMAND homm4_platform_tests)
+
+# The window, the screen, the input of a replay, the clock, the tasks, the files and the settings, through the same
+# door as the game: a small program in the game's place, without a window on the host's screen.
+add_executable(homm4_window window.cpp $<TARGET_OBJECTS:platform_main>)
+target_link_libraries(homm4_window PRIVATE platform)
+heroes4_port(homm4_window)
+add_test(NAME window
+  COMMAND "${CMAKE_COMMAND}" "-DPROGRAM=$<TARGET_FILE:homm4_window>"
+          "-DREPLAY=${CMAKE_CURRENT_SOURCE_DIR}/replay/window.replay" "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/window"
+          "-DEXPECTED=${CMAKE_CURRENT_SOURCE_DIR}/replay/window.txt" "-DARGUMENTS=one;two=2"
+          -P "${CMAKE_CURRENT_SOURCE_DIR}/replay.cmake")

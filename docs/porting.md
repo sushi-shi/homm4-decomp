@@ -537,15 +537,40 @@ float one in four places of hero.cpp and ai_value.cpp and says
 `sqrt(double(float(x)))` now. No other function of `<math.h>` is called
 with a float (the objects name the functions they call).
 
+### The values of numbers with a point
+
+Measured, not changed yet. The engine's test of 26 kinds of float
+expression (its numbers are those of Visual C++ 6.0) was run with the
+game's options on x86_64 and as wasm32:
+
+| Source | x86_64 | wasm32 |
+| --- | --- | --- |
+| as the game writes it | 13 of 26 kinds differ | 14 |
+| spelled out (`double` where the original kept a value unrounded) | 1 | 2 |
+| that, with `sqrt(double(x))` and `u32(i64(x))` | 0 | 0 |
+
+So the options alone do not give the original's numbers; the source has
+to say what the original did. What that needs, counted in the syntax
+tree of the game and in the original's code:
+
+| What | Where | Needs |
+| --- | --- | --- |
+| A float function returns what a calculation left, unrounded | 78 of the 199 float functions (122 `return` statements, 81 of them in ai_value.cpp), and 17 more that return what one of those returned; in the original 66 of its 155 float functions that are not inlined | the result type `double`. It follows from the source alone and can be done by a script; a virtual function changes with all its versions; a caller that gives the result to a template says `<float>`, which is where the original rounded |
+| A float local that the original kept in a register | 333 float locals in 154 functions, 114 of them fed by a calculation. By the original's code, roughly: 60 functions (109 locals) keep no float in their frame, 25 (36) store as many as they have, 41 (138) fewer, 28 (50) are inlined | `double` for the local. Only the old code says which: the 60 by a script, the 41 one by one, the 28 with the function they are inlined into |
+| A number too large for an `int` or below 0 for an unsigned | 157 conversions to a signed integer, 5 to an unsigned one (sorted_clip_list.cpp, town.cpp, adventure_path_finder.cpp) | the original keeps the low 32 bits. x86_64 gives -2147483648 for a signed one and the same as the original for an unsigned one; wasm32 gives the nearest limit for both. `i32(i64(x))` and `u32(i64(x))` are right everywhere: the 5 at once, the signed ones where a run with `-fsanitize=float-cast-overflow` reports one |
+| `<math.h>` | `log` 10 calls, `atan2` 5, `sin` 4, `pow` 4, `cos` 3, `exp` 2 | `sqrt`, `pow`, `floor` and `ceil` agree with the original on the test's values with glibc and with musl. The others are not in the test yet |
+
+A division by a constant is a multiplication by the reciprocal on the
+engine already. The test and its numbers are the engine's
+(decomp-notes); the two spellings of the last row of the first table are
+this port's addition.
+
 ### Open
 
 - The browser build: 127 of 638 sources passed the syntax check with
   libc++ before `auto_ptr` went; the rest was that and what follows from
   it. Left: `binary_function` (adv_map_point.h), `std::bind2nd` (hero.cpp),
   and a new pass.
-- The engine's float work (functions that return a float unrounded, float
-  locals that the original kept in a register, numbers too large for an
-  `int`) and its test of 26 kinds of expression come by a merge.
 - Tasks not begun: sizes of what goes into files with 64-bit pointers
   ([engine_types.cpp](../tests/engine_types.cpp) is still the 32-bit one:
   its checks of library classes, pointers to members and `long` have to

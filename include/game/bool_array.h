@@ -3,9 +3,10 @@
 #define BOOL_ARRAY_H
 
 #include <streambuf>
-#include <vector>
 
-class t_bool_array : public std::vector<bool>
+#include "bool_vector.h"
+
+class t_bool_array : public t_bool_vector
 {
 public:
 	// The array grows until it has the element.

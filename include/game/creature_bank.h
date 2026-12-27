@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "artifact.h"
+#include "bool_vector.h"
 #include "creature_array.h"
 #include "creature_bank_type.h"
 #include "creature_type.h"
@@ -56,7 +57,7 @@ private:
 	int                          m_empty_days; // so long it does not grow after a defeat
 	int                          m_value;      // of the whole reward, in gold
 	t_creature_bank_type         m_type;
-	std::vector<bool>            m_visited; // by the players, who then know the creatures
+	t_bool_vector                m_visited; // by the players, who then know the creatures
 };
 
 #endif

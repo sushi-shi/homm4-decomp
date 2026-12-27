@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "artifact.h"
+#include "bool_vector.h"
 #include "counted_ptr.h"
 #include "creature_stack.h"
 #include "hero_class.h"
@@ -390,7 +391,7 @@ private:
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > m_triggerable_events;
 	t_university_diploma_array                               m_diplomas;
 	bool                                                     m_uses_spellcaster_model;
-	std::vector<bool>                                        m_visited; // by the numbers of the single use objects
+	t_bool_vector                                            m_visited; // by the numbers of the single use objects
 	// The spell points that wells have given today, in percent of the maximum.
 	int                                                      m_well_recharge_level;
 	int                                                      m_wounds;

@@ -19,7 +19,7 @@ t_combat_footprint::t_combat_footprint(int size)
 	int                         maximum;
 	int                         x;
 	int                         y;
-	std::vector<bool>::iterator cell;
+	t_bool_vector::iterator     cell;
 
 	m_size = size;
 	m_cells.resize(size * size);
@@ -47,7 +47,7 @@ t_combat_footprint::t_combat_footprint(t_combat_footprint const& left, t_combat_
 	int                         left_size = left.get_size();
 	int                         right_size = right.get_size();
 	t_map_point_2d              position;
-	std::vector<bool>::iterator cell;
+	t_bool_vector::iterator     cell;
 
 	m_size = left_size + right_size - 1;
 	m_cells.resize(m_size * m_size);

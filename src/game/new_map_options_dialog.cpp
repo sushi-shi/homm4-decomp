@@ -330,7 +330,11 @@ void t_new_map_options_dialog::change_color(t_button* button, int player, int ch
 // Retail bug: these loops look at the gray of no player too, and so behind the arrays.
 static bool has_human_members(t_map_header const& header, int team)
 {
+#if HOMM4_FIX_BUGS
+	for (t_player_color color = k_player_red; color < k_player_gray; enum_incr(color))
+#else
 	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
+#endif
 	{
 		if (header.is_present[color] && header.can_be_human[color] && header.team[color] == team)
 			return true;
@@ -342,7 +346,11 @@ static t_player_color get_first_color(t_map_header const& header, int team)
 {
 	t_player_color color;
 
+#if HOMM4_FIX_BUGS
+	for (color = k_player_red; color < k_player_gray; enum_incr(color))
+#else
 	for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+#endif
 	{
 		if (header.is_present[color] && header.team[color] == team)
 			return color;

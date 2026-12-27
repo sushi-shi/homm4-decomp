@@ -294,7 +294,11 @@ void t_adv_blacksmith::create_items_list()
 		// Retail bug: this looks up the item of that number, not the weapon. So a weapon that the
 		// map forbids can be on sale, and if all the items looked up are forbidden and a weapon is
 		// not, the loop never ends.
+#if HOMM4_FIX_BUGS
+	} while (allowed[weapon_vector[choice]] == false && count > 0);
+#else
 	} while (allowed[item_vector[choice]] == false && count > 0);
+#endif
 	m_weapons[0] = get_default_artifact(weapon_vector[choice]);
 }
 
@@ -370,6 +374,9 @@ void t_adv_conservatory::create_items_list()
 			choices = spells[i];
 
 		std::bitset<k_spell_count> required = spells[i] & m_required_spells;
+#if HOMM4_FIX_BUGS
+		std::bitset<k_spell_count> taken;
+#endif
 
 		if (required.count() != 0)
 		{
@@ -380,6 +387,9 @@ void t_adv_conservatory::create_items_list()
 					count++;
 					add_item(item, spell);
 					choices[spell] = false;
+#if HOMM4_FIX_BUGS
+					taken.set(spell);
+#endif
 				}
 			}
 		}
@@ -390,6 +400,22 @@ void t_adv_conservatory::create_items_list()
 		{
 			// Retail bug: if the map allows fewer spells of a level than there are places,
 			// remaining is 0 and random(0) divides by 0.
+#if HOMM4_FIX_BUGS
+			// The places that are left get the other spells of the level, as above where the
+			// map as a whole allows too few.
+			if (remaining == 0)
+			{
+				for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
+				{
+					if (get_spell_alignment(spell) == alignment && is_teachable(spell)
+					    && get_spell_level(spell) == i + 1 && !taken[spell])
+						choices.set(spell);
+				}
+				remaining = choices.count();
+				if (remaining == 0)
+					break;
+			}
+#endif
 			int number = random(remaining);
 
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
@@ -405,6 +431,9 @@ void t_adv_conservatory::create_items_list()
 			add_item(item, spell);
 			choices.reset(spell);
 			remaining--;
+#if HOMM4_FIX_BUGS
+			taken.set(spell);
+#endif
 		}
 	}
 }

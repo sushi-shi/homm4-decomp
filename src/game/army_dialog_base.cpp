@@ -1512,6 +1512,10 @@ static t_external_string const k_text_dismiss_creature("dismiss_creature.misc");
 // key. So the key dismisses the hero, after the question about "these creatures".
 void t_army_dialog_base::dismiss_creature(t_button* button)
 {
+#if HOMM4_FIX_BUGS
+	if (button != 0 && !button->is_visible())
+		return;
+#endif
 	if (!yes_no_dialog(k_text_dismiss_creature, true, false))
 		return;
 

@@ -29,6 +29,10 @@ t_counted_ptr<t_abstract_script_action> t_abstract_script_action::reconstruct_fr
 {
 	t_counted_ptr<t_abstract_script_action> result = construct(stream);
 
+#if HOMM4_FIX_BUGS
+	if (!result)
+		return 0;
+#endif
 	if (!result->read_from_map(stream, version))
 		return 0;
 	return result;

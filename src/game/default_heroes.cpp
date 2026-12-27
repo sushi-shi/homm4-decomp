@@ -200,6 +200,24 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 	int                         i;
 	t_hero_biography const*     biography;
 
+#if HOMM4_FIX_BUGS
+	// If the map forbids them all, it gets them as if it had forbidden none.
+	for (i = 0; i < g_default_heroes.size(); i++)
+	{
+		biography = &g_default_heroes[i];
+		if (biography->hero_class == hero_class && biography->is_male == is_male && !biography->is_generic
+		    && biography->is_available && biography->portrait_id >= 0
+		    && !(biography->portrait_id < m_allowed_portraits.size() && !m_allowed_portraits[biography->portrait_id]))
+			break;
+	}
+	if (i == g_default_heroes.size() && !m_allowed_portraits.empty())
+	{
+		t_default_hero_list all(*this);
+
+		all.m_allowed_portraits.clear();
+		return all.get_unused(hero_class, is_male);
+	}
+#endif
 	for (i = 0; i < g_default_heroes.size(); i++)
 	{
 		biography = &g_default_heroes[i];

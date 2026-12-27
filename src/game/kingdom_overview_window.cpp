@@ -1315,8 +1315,21 @@ void t_kingdom_overview_window::on_armies_changed()
 		if (position > m_army_frames.size() - k_visible_armies)
 			position = m_army_frames.size() - k_visible_armies;
 		m_scrollbar->set_position(position);
+#if HOMM4_FIX_BUGS
+		// The list can be shorter now, and the army must be one of those that are shown.
+		if (m_army_frames.size() > 0 && m_player->get_armies()->size() > 0)
+		{
+			if (selected_army > static_cast<int>(m_player->get_armies()->size()) - 1)
+				selected_army = m_player->get_armies()->size() - 1;
+			if (selected_army < m_first_visible_army || selected_army >= m_first_visible_army + k_visible_armies)
+				selected_army = m_first_visible_army;
+			if (selected_army >= 0 && selected_army < m_player->get_armies()->size())
+				army_leader_clicked(0, (*m_player->get_armies())[selected_army], selected_army);
+		}
+#else
 		if (m_army_frames.size() > 0)
 			army_leader_clicked(0, (*m_player->get_armies())[selected_army], selected_army);
+#endif
 	}
 	else if (hero_list_is_visible)
 	{
@@ -1326,7 +1339,14 @@ void t_kingdom_overview_window::on_armies_changed()
 		if (position > m_heroes.size() - k_visible_heroes)
 			position = m_heroes.size() - k_visible_heroes;
 		m_scrollbar->set_position(position);
+#if HOMM4_FIX_BUGS
+		if (selected_hero > static_cast<int>(m_heroes.size()) - 1)
+			selected_hero = m_heroes.size() - 1;
+		if (selected_hero >= 0)
+			hero_portrait_clicked(0, selected_hero);
+#else
 		hero_portrait_clicked(0, selected_hero);
+#endif
 	}
 
 	t_window* modal_window = get_modal_window();
@@ -1369,7 +1389,14 @@ void t_kingdom_overview_window::on_towns_changed()
 		if (position > m_heroes.size() - k_visible_heroes)
 			position = m_heroes.size() - k_visible_heroes;
 		m_scrollbar->set_position(position);
+#if HOMM4_FIX_BUGS
+		if (selected_hero > static_cast<int>(m_heroes.size()) - 1)
+			selected_hero = m_heroes.size() - 1;
+		if (selected_hero >= 0)
+			hero_portrait_clicked(0, selected_hero);
+#else
 		hero_portrait_clicked(0, selected_hero);
+#endif
 	}
 
 	t_window* modal_window = get_modal_window();

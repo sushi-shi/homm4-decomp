@@ -1093,6 +1093,10 @@ void t_town_window::move_down_click(t_button* button)
 {
 	assert(m_garrison_window != 0);
 
+#if HOMM4_FIX_BUGS
+	if (m_army == 0)
+		return;
+#endif
 	t_army* army = m_army;
 	bool    is_foreign = army->get_owner_number() != m_frame->get_map()->get_local_player_number();
 

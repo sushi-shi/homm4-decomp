@@ -850,7 +850,19 @@ void t_new_map_dialog::read_directory(std::string const& path)
 
 					// Retail bug: a map that breaks off inside its header throws a
 					// t_streambuf_read_failure here, and nothing catches it.
+#if HOMM4_FIX_BUGS
+					t_counted_ptr<t_campaign_file_header> header;
+
+					try
+					{
+						header = create_campaign_file_header(std::string(data.name), 0);
+					}
+					catch (...)
+					{
+					}
+#else
 					t_counted_ptr<t_campaign_file_header> header = create_campaign_file_header(std::string(data.name), 0);
+#endif
 
 					if (header.get() != 0)
 						files.push_back(new t_campaign_file_info(data.name, header));
@@ -1062,6 +1074,12 @@ void t_new_map_dialog::file_double_clicked(int line)
 
 void t_new_map_dialog::begin(t_button* button)
 {
+#if HOMM4_FIX_BUGS
+	// A folder is no map. The button stays on for it where read_directory has chosen the line.
+	if (m_selected_item < 0 || m_selected_item >= m_folder_entries.size()
+	    || m_folder_entries[m_selected_item]->is_folder())
+		return;
+#endif
 	int expansion = get_map_header(*m_folder_entries[m_selected_item]).expansion;
 
 	if (expansion > get_installed_expansion())

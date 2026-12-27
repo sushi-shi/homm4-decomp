@@ -853,6 +853,10 @@ void t_main_menu::start_tutorial()
 	t_counted_ptr<t_adventure_map> map = read_game_file(parent, file_header, ref, 0, k_difficulty_novice, setups.begin(), 0,
 	                                                    t_counted_ptr<t_carryover_data>(), true, false);
 
+#if HOMM4_FIX_BUGS
+	if (map.get() == 0)
+		return;
+#endif
 	launch_game(map);
 }
 
@@ -877,7 +881,11 @@ bool start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version
 			return false;
 		map = read_game_file(parent, *header, id, 0, difficulty, &setups[0], 0, header->create_carryover_data(),
 		                     guards_can_move, false);
+#if HOMM4_FIX_BUGS
+		return map.get() != 0;
+#else
 		return true;
+#endif
 	}
 	return false;
 }
@@ -1522,6 +1530,13 @@ void t_main_menu::net_host(bool is_new_game)
 			setup->get_player_setup(), setup->get_turn_time_limit(), dialog->get_file_header().create_carryover_data(),
 			setup->get_guards_move(), setup->is_password_checked());
 
+#if HOMM4_FIX_BUGS
+		if (map.get() == 0)
+		{
+			terminate_network();
+			return;
+		}
+#endif
 		set_new_game_players(map, setup->get_player_setup());
 		if (setup->is_password_checked() && !request_player_passwords(map.get()))
 		{

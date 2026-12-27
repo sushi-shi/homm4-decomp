@@ -4268,6 +4268,12 @@ void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 		t_counted_ptr<t_adventure_object> object = &get_adv_object(object_id);
 
 		object_id = get_next_object_id(object_id);
+#if HOMM4_FIX_BUGS
+		t_counted_ptr<t_adventure_object> next;
+
+		if (object_id != -1)
+			next = &get_adv_object(object_id);
+#endif
 
 		bool is_changed = object->process_timed_events(*this, true);
 
@@ -4275,6 +4281,12 @@ void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 			return;
 		if (is_changed)
 			object->update_state();
+#if HOMM4_FIX_BUGS
+		// The script may have taken the next object off the map. Then go on behind this one, and
+		// stop if this one is gone as well.
+		if (next != 0 && next->get_map_id() != object_id)
+			object_id = object->get_map_id() >= 0 ? get_next_object_id(object->get_map_id()) : -1;
+#endif
 	}
 	process_continuous_events(frame);
 }
@@ -4308,8 +4320,20 @@ void t_adventure_map::process_continuous_events(t_adventure_frame* frame)
 		t_counted_ptr<t_adventure_object> object = &get_adv_object(object_id);
 
 		object_id = get_next_object_id(object_id);
+#if HOMM4_FIX_BUGS
+		t_counted_ptr<t_adventure_object> next;
+
+		if (object_id != -1)
+			next = &get_adv_object(object_id);
+#endif
 		if (object->process_continuous_events(*this))
 			object->update_state();
+#if HOMM4_FIX_BUGS
+		// The script may have taken the next object off the map. Then go on behind this one, and
+		// stop if this one is gone as well.
+		if (next != 0 && next->get_map_id() != object_id)
+			object_id = object->get_map_id() >= 0 ? get_next_object_id(object->get_map_id()) : -1;
+#endif
 	}
 }
 
@@ -4349,8 +4373,20 @@ void t_adventure_map::process_triggerable_events(std::string const& name, t_adve
 		t_counted_ptr<t_adventure_object> object = &get_adv_object(object_id);
 
 		object_id = get_next_object_id(object_id);
+#if HOMM4_FIX_BUGS
+		t_counted_ptr<t_adventure_object> next;
+
+		if (object_id != -1)
+			next = &get_adv_object(object_id);
+#endif
 		if (object->process_triggerable_events(*this, name))
 			object->update_state();
+#if HOMM4_FIX_BUGS
+		// The script may have taken the next object off the map. Then go on behind this one, and
+		// stop if this one is gone as well.
+		if (next != 0 && next->get_map_id() != object_id)
+			object_id = object->get_map_id() >= 0 ? get_next_object_id(object->get_map_id()) : -1;
+#endif
 	}
 }
 

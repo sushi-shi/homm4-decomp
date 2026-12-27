@@ -757,6 +757,10 @@ void t_adventure_frame::new_expansion_campaign(t_expansion_version version)
 		m_map_window->enable_animation(show_adventure_animations());
 		start_new_game(map);
 	}
+#if HOMM4_FIX_BUGS
+	else
+		m_map_window->enable_animation(show_adventure_animations());
+#endif
 }
 
 static t_external_string const k_text_retire_confirm_no_password("retire_confirm_no_password");
@@ -1950,6 +1954,15 @@ void t_adventure_frame::force_end_turn()
 
 	t_player& player = m_map->get_current_player();
 
+#if HOMM4_FIX_BUGS
+	// An enemy is on its way to an army of this player, and end_turn_click would give up. Come
+	// again when it has arrived.
+	if (player.is_local() && !player.is_computer() && !m_map_window->halt_movement())
+	{
+		m_end_turn_callback.start(0, bound_handler(*this, &t_adventure_frame::force_end_turn));
+		return;
+	}
+#endif
 	if (player.is_local() && !player.is_computer())
 	{
 		t_army_array const* armies = player.get_armies();
@@ -1974,6 +1987,10 @@ void t_adventure_frame::end_turn_click(t_button* button)
 	t_counted_ptr<t_window> frame = this;
 	t_player&                        player = get_map()->get_current_player();
 
+#if HOMM4_FIX_BUGS
+	if (button != 0 && !button->is_visible())
+		return;
+#endif
 	if (!player.is_local() || player.is_computer())
 		return;
 	if (!m_map_window->halt_movement())
@@ -2258,7 +2275,11 @@ bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* co
 	{
 		// Retail bug: the text has the keyword %file_name, so the player reads that word and not
 		// the name.
+#if HOMM4_FIX_BUGS
+		ok_dialog(replace_keywords(k_text_open_failure, "%file_name", name));
+#else
 		ok_dialog(replace_keywords(k_text_open_failure, "%file", name));
+#endif
 	}
 	progress->close();
 	t_game_application::set_cursor_visible(true);
@@ -2337,9 +2358,26 @@ void t_adventure_frame::autosave_game()
 	t_deflate_filter       filter(file);
 
 	t_game_application::set_cursor_visible(false);
+#if HOMM4_FIX_BUGS
+	bool failed = false;
+
+	try
+	{
+		m_map->write(filter, handler, 0);
+	}
+	catch (...)
+	{
+		failed = true;
+	}
+	progress->close();
+	t_game_application::set_cursor_visible(true);
+	if (failed)
+		ok_dialog(k_text_autosave_failure);
+#else
 	m_map->write(filter, handler, 0);
 	progress->close();
 	t_game_application::set_cursor_visible(true);
+#endif
 	refresh_path();
 }
 
@@ -2633,12 +2671,27 @@ void t_adventure_frame::check_for_event_triggers()
 
 	t_counted_ptr<t_army_array> armies = get_map()->get_local_player().get_armies();
 
+#if HOMM4_FIX_BUGS
+	// An event can take armies out of the list, so this goes over a copy and asks whether the
+	// army is still there.
+	std::vector<t_counted_ptr<t_army> > copy(armies->begin(), armies->end());
+
+	for (int j = 0; j < copy.size(); j++)
+	{
+		if (std::find(armies->begin(), armies->end(), copy[j]) == armies->end())
+			continue;
+		copy[j]->trigger_events();
+		if (map->is_game_over())
+			return;
+	}
+#else
 	for (t_army_array::iterator i = armies->begin(); i != armies->end(); i++)
 	{
 		(*i)->trigger_events();
 		if (map->is_game_over())
 			return;
 	}
+#endif
 }
 
 void t_adventure_frame::do_town_dialog(t_town* town, t_army* army)

@@ -392,7 +392,21 @@ t_counted_ptr<t_high_scores> read_high_scores_file()
 	{
 		t_inflate_filter stream(file);
 
+#if HOMM4_FIX_BUGS
+		// A file that ends too early counts as none.
+		try
+		{
+			success = result->read(stream);
+		}
+		catch (...)
+		{
+			success = false;
+		}
+		if (!success)
+			result = new t_high_scores;
+#else
 		success = result->read(stream);
+#endif
 	}
 	return result;
 }

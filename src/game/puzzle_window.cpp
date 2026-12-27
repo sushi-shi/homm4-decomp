@@ -240,7 +240,12 @@ void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 
 	int         required = m_map->get_required_obelisks(color);
 	int         visited = m_player->get_obelisk_count(color);
+#if HOMM4_FIX_BUGS
+	// With nothing to find, the map is shown whole.
+	int         visible = required > 0 ? visited * k_piece_count / required : k_piece_count;
+#else
 	int         visible = visited * k_piece_count / required;
+#endif
 	std::string text = replace_keywords(k_text_puzzle_visit, "%visited", format_string("%d", visited), "%required",
 	                                    format_string("%d", required));
 

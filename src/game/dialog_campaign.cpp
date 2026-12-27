@@ -517,7 +517,11 @@ void t_scenario_dialog::pause_clicked(t_button* button)
 		{
 			if (m_voice_over)
 				m_voice_over->stop(false);
+#if HOMM4_FIX_BUGS
+			if (m_voice_text != 0 && m_voice_text->is_active())
+#else
 			if (m_voice_text->is_active())
+#endif
 				m_voice_text->suspend_idle_processing();
 			m_is_paused = true;
 		}
@@ -530,7 +534,11 @@ void t_scenario_dialog::pause_clicked(t_button* button)
 		{
 			if (m_voice_over && !m_voice_over->is_playing())
 				m_voice_over->play(0, false, false);
+#if HOMM4_FIX_BUGS
+			if (m_voice_text != 0 && !m_voice_text->is_active())
+#else
 			if (!m_voice_text->is_active())
+#endif
 				m_voice_text->resume_idle_processing();
 			m_is_paused = false;
 		}
@@ -543,10 +551,20 @@ void t_scenario_dialog::replay_clicked(t_button* button)
 {
 	if (m_is_pause_pressed)
 		return;
+#if HOMM4_FIX_BUGS
+	if (m_voice_text != 0)
+	{
+		m_voice_text->set_scroll_position(20);
+		m_voice_text->set_elapsed_time(0);
+		if (!m_voice_text->is_active())
+			m_voice_text->resume_idle_processing();
+	}
+#else
 	m_voice_text->set_scroll_position(20);
 	m_voice_text->set_elapsed_time(0);
 	if (!m_voice_text->is_active())
 		m_voice_text->resume_idle_processing();
+#endif
 	if (m_voice_over)
 		m_voice_over->stop(true);
 	play_voice_over_sound();

@@ -50,6 +50,7 @@ GROUPS = (
     ("Steps of a build", (
         ("cc",             "compile.cc",               "compile one unit",                                "build/objdiff/base/"),
         ("claims",         "compile.claims",           "source macros -> claims of one unit",             "build/gen/claims/"),
+        ("placements",     "compile.placements",       "--image KEY: where our objects stand in an image", "--write: config/retail/KEY/"),
         ("model",          "model",                    "the one label join of claims and imported names", "build/gen/"),
         ("delink",         "delink.targets",           "cut the executable into one object per unit",     "build/objdiff/raw/"),
         ("normalize",      "compare.normalize",        "give both objects of a unit the same names",      "build/objdiff/"),
@@ -64,7 +65,7 @@ GROUPS = (
 )
 MODULES = {name: module for _, verbs in GROUPS for name, module, _, _ in verbs}
 #: The commands that work on any image (homm4.core.image). The others read tables that only the game has.
-IMAGES = {"configure", "build", "status", "cc", "claims", "model", "delink", "normalize", "report", "census", "link-order", "link-view",
+IMAGES = {"configure", "build", "status", "cc", "claims", "model", "delink", "normalize", "report", "census", "link-view",
           "placements"}
 #: An option that is a module of its own, because it needs layers behind that of its command.
 OPTIONS = {("order", "--states"): "vc6.order_states"}

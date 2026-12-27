@@ -77,6 +77,14 @@ def path(game: str) -> str:
     return game
 
 
+def own(file: Path) -> bool:
+    """Whether the claims of a source or header are the selected image's: for the game every file, for another image those of its own
+    folders. A file that it shares with the game spells the game's addresses."""
+    if IS_GAME:
+        return True
+    return any(Path(file).resolve().is_relative_to(_ROOT / top / pin()["sources"]) for top in ("src", "include"))
+
+
 def select(argv: list[str]) -> list[str]:
     """Take `--image KEY` from the front of a command line and put it into the environment; the rest of the line."""
     key = None

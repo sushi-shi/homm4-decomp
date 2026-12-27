@@ -56,7 +56,7 @@ class Total:
         scored, size = [(rows[rva], sizes[rva]) for rva in rvas if rva in rows], sum(sizes[rva] for rva in rvas)
         return cls(len(rvas), size, {key: sum(exact(getattr(row, key)) for row, _ in scored) for key in ("cur", "max")},
                    sum(part for row, part in scored if exact(row.max)),
-                   {key: sum((getattr(row, key) or 0.0) * part for row, part in scored) / size for key in ("cur", "max")})
+                   {key: sum((getattr(row, key) or 0.0) * part for row, part in scored) / (size or 1) for key in ("cur", "max")})
 
 
 def totals(rows: dict[int, Row]) -> tuple[Total, dict[str, Total], dict[str, Total]]:

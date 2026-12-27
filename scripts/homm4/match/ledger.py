@@ -64,6 +64,8 @@ def parse(text: str, where: str) -> dict[int, Row]:
 
 
 def read(path: Path = LEDGER) -> dict[int, Row]:
+    if not image.IS_GAME and not path.is_file():        # an image whose scores nobody has banked yet
+        return {}
     return parse(path.read_text(), str(path))
 
 

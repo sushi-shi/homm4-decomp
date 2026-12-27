@@ -29,15 +29,16 @@ from collections import Counter, defaultdict
 from functools import cache
 from pathlib import Path
 
-from homm4.compile import cc
+from homm4.compile import cc, placements
 from homm4.compile.claims import CLAIMS
-from homm4.core import image, tables, tsv
+from homm4.core import tables, tsv
+from homm4.core.image import own as of_image, path as image_path
 from homm4.core.exact_link import plain  # noqa: F401  the exact link of the source branch needs it, too
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
 
-OUTPUT = ROOT / image.path("build/gen/symbol_names.tsv")
+OUTPUT = ROOT / image_path("build/gen/symbol_names.tsv")
 #: A deleting destructor, and what only one for arrays has: test bl, 2.
 DELETING = re.compile(r"\?\?_E.*@@[A-Z]AEPAXI@Z$")
 ARRAYS = re.compile(rb"\xf6(?:[\xc0-\xc7]|\x44\x24.)\x02", re.S)
@@ -143,18 +144,27 @@ def main(argv: list[str] | None = None) -> int:
     data: dict[int, tuple[str, str, str]] = {}
     owner: dict[int, str] = {}
     compiled = [unit for unit in sources() if (CLAIMS / f"{unit}.tsv").is_file()]
+    # Another image: a function that LINK folded with another has several of our names there. The first is the name of the
+    # address, the others are folds.
+    folded_here: list[tuple[int, str, str]] = []
+    placed = placements.read()
     for unit in compiled:
         for row in tsv.read(CLAIMS / f"{unit}.tsv"):
             if row["rva"] == "-":
                 continue
             rva, where = int(row["rva"], 16), f"{row['file']}:{row['line']}"
-            if row["file"] != "-" and rva not in claims_of(ROOT / row["file"]):
+            if row["file"] != "-" and of_image(ROOT / row["file"]) and rva not in claims_of(ROOT / row["file"]):
                 continue                    # a fast build leaves the tables of the other units as they are
-            private = row["kind"] in ("init", "static") or row["name"].startswith("_$") or rva in own
+            private = (row["kind"] in ("init", "static") or row["name"].startswith("_$") or rva in own
+                       or (unit, plain(row["name"])) in placed)       # a static of the unit, by the table of another image
             entry = (unit if private else "-", row["name"], where)
             table = data if row["kind"] in ("data", "static") else claimed
             # Only the line differs: a header has changed since one of the two tables was made.
             if rva in table and (*table[rva][:2], table[rva][2].split(":")[0]) != (*entry[:2], row["file"]):
+                if table is claimed and row["file"] != "-" and not of_image(ROOT / row["file"]):
+                    if entry[:2] != table[rva][:2]:
+                        folded_here.append((rva, *entry[:2]))
+                    continue
                 if is_old(unit):
                     continue
                 if not is_old(owner[rva]):
@@ -198,6 +208,16 @@ def main(argv: list[str] | None = None) -> int:
                              + ("no function" if kind == "function" else f"a function, not {kind}"))
         rows.append((rva, kind, unit, "retail", name))
     taken |= {rva for rva, *_ in rows}
+    # Another image: what its table of placements knows of the things that no claim of a compiled unit names.
+    named = {(row[2], plain(row[4])) for row in rows} | {(scope, plain(name)) for _, scope, name in folded_here}
+    for (scope, name), (rva, _, kind) in sorted(placed.items(), key=lambda item: (item[1][0], item[0])):
+        if (scope, name) in named:
+            continue
+        if rva not in taken:
+            rows.append((rva, kind, scope, "placement", name))
+            taken.add(rva)
+        elif kind == "function":
+            folded_here.append((rva, scope, name))
     rows += [(rva, "function", tables.unit_of(rva) if rva in statics else "-", "symbols", name)
              for rva, name in imported.items() if rva in functions and rva not in taken]
     taken |= imported.keys()
@@ -216,6 +236,8 @@ def main(argv: list[str] | None = None) -> int:
     dropped = sum((scope, plain(name)) in twice for _, _, scope, _, name in rows)
     rows = [row for row in rows if (row[2], plain(row[4])) not in twice]
     rows += [(rva, "fold", "-", "retail", name) for rva, name in tables.folds()]
+    rows += [(rva, "fold", scope, "placement", name) for rva, scope, name in dict.fromkeys(folded_here)
+             if (scope, plain(name)) not in twice]
     tsv.write(OUTPUT, ["rva", "kind", "scope", "origin", "name"],
               ((f"{rva:#x}", *rest) for rva, *rest in sorted(rows)))
 

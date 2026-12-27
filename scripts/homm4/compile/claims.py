@@ -28,8 +28,10 @@ from pathlib import Path
 from typing import Callable, NamedTuple
 
 from homm4.census.link_order import initializers
+from homm4.compile import placements
 from homm4.compile.cc import BASE, headers
 from homm4.core import coff, cpp_tokens, image, line_numbers, tables, tsv, wine
+from homm4.core.exact_link import plain
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
@@ -279,6 +281,7 @@ def main(argv: list[str] | None = None) -> int:
     unit = args.unit or args.option
     object_ = coff.Coff.read(BASE / f"{unit}.obj")
     rows, files, used = [], {sources()[unit].path}, set()
+    placed = placements.read()
     for symbol, path, line in functions(object_):
         if path is None:
             continue                        # a header of the compiler
@@ -288,7 +291,11 @@ def main(argv: list[str] | None = None) -> int:
             rows.append(["-", "-", symbol.name, "function", path.relative_to(ROOT), line, "-"])
             continue
         rva = size = "-"
-        for macro, *arguments in found.claims:
+        if not image.own(path):             # a file of the game: the table says where the image has the function
+            at, room, kind = placed.get((unit if symbol.storage == coff.STATIC else "-", plain(symbol.name)), (0, 0, ""))
+            if kind == "function":
+                rva, size = f"{at:#x}", f"{room:#x}"
+        for macro, *arguments in found.claims if image.own(path) else ():
             if macro == "VA":
                 rva, size = f"{int(arguments[0], 16) - 0x400000:#x}", f"{int(arguments[1], 16):#x}"
                 if (path, line) in used:
@@ -298,10 +305,10 @@ def main(argv: list[str] | None = None) -> int:
         rows.append([rva, size, symbol.name, "function", path.relative_to(ROOT), found.line, found.hash])
     own = sources()[unit].path
     claimed = sum(1 for path, _ in used if path == own)
-    if claimed != len(tokens(own).of("VA")):
+    if image.own(own) and claimed != len(tokens(own).of("VA")):
         raise SystemExit(f"[claims] {own.relative_to(ROOT)} has {len(tokens(own).of('VA'))} VA lines, but only "
                          f"{claimed} stand directly above a function that the object holds")
-    rows += initializer_rows(unit, object_) + data_rows(object_, files, set(headers(own)))
+    rows += initializer_rows(unit, object_) + data_rows(object_, set(filter(image.own, files)), set(filter(image.own, headers(own))))
     tsv.write(CLAIMS / f"{unit}.tsv", HEADER, rows)
     return 0
 

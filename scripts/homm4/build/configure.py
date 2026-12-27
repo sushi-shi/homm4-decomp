@@ -33,7 +33,7 @@ from pathlib import Path
 from homm4 import layers, model
 from homm4.build import ninja_syntax
 from homm4.compare import normalize, report
-from homm4.compile import cc, claims
+from homm4.compile import cc, claims, placements
 from homm4.core import coff, image, post_link, project, tables, tsv
 from homm4.core.project import ROOT
 from homm4.delink import targets
@@ -79,12 +79,17 @@ def graph(units: list[str]) -> str:
     folder = {"cc": cc.BASE, "cc-debug": cc.DEBUG}
 
     ninja.comment("Written by `homm4 configure`; do not edit.")
-    ninja.variable("builddir", "build")
+    ninja.variable("builddir", "build" if image.IS_GAME else f"build/{image.KEY}")
+    chosen = "" if image.IS_GAME else f"{image.ENV}={image.KEY} "
     for rule, module in STAGES.items():
         extra = {"depfile": f"{name(folder[rule])}/$unit.obj.d", "deps": "gcc"} if rule in folder else {}
-        ninja.rule(rule, f"PYTHONPATH=scripts python3 -m {module} $unit", description=f"{rule} $unit", restat=True, **extra)
+        ninja.rule(rule, f"{chosen}PYTHONPATH=scripts python3 -m {module} $unit", description=f"{rule} $unit", restat=True, **extra)
+    # Tables that somebody keeps by hand or imports: another image may not have them yet (homm4.core.tables.rows).
+    optional = set() if image.IS_GAME else {post_link.EDITS, cc.TIMES, tables.BY_HAND, tables.SMARTHEAP, tables.FOLDS,
+                                            tables.SYMBOLS / "functions.tsv", tables.SYMBOLS / "data.tsv", placements.TABLE}
 
     def stage(rule: str, outputs: list[Path], inputs: list[Path], unit: str = "") -> None:
+        inputs = [path for path in inputs if path not in optional or path.is_file()]
         ninja.build([name(path) for path in outputs], rule, [name(path) for path in inputs], implicit=code[rule],
                     variables={"unit": unit} if unit else None)
 
@@ -102,11 +107,12 @@ def graph(units: list[str]) -> str:
     for unit in units:
         object_, record = cc.BASE / f"{unit}.obj", cc.BASE / f"{unit}.obj.key"
         stage("claims", [claims.CLAIMS / f"{unit}.tsv"],
-              [object_, record, post_link.VIEW, tables.FUNCTIONS, tables.LINK_ORDER], unit)
+              [object_, record, post_link.VIEW, tables.FUNCTIONS, tables.LINK_ORDER, *([] if image.IS_GAME else [placements.TABLE])], unit)
     known = [unit for unit in project.sources() if unit in units or is_compiled(unit)]
     stage("model", [model.OUTPUT], [*(claims.CLAIMS / f"{unit}.tsv" for unit in known), post_link.VIEW, tables.FUNCTIONS,
                                     tables.LINK_ORDER, tables.RUNTIME_MAP, tables.BY_HAND, tables.SMARTHEAP, tables.FOLDS,
-                                    tables.SYMBOLS / "functions.tsv", tables.SYMBOLS / "data.tsv"])
+                                    tables.SYMBOLS / "functions.tsv", tables.SYMBOLS / "data.tsv",
+                                    *([] if image.IS_GAME else [placements.TABLE])])
     for unit in units:
         if not tables.has_code(unit):
             ninja.build(unit, "phony", name(claims.CLAIMS / f"{unit}.tsv"))

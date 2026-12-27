@@ -127,7 +127,10 @@ BOOL t_bad_type_in_file_dialog::OnInitDialog()
 		message = k_bad_type_load_from_brush_import_message_str;
 	else
 		message = k_bad_type_paste_message_str;
-	m_message.SetWindowText(replace_type_keywords(message, file_type, model_type, m_model_name).c_str());
+
+	std::string text = replace_type_keywords(message, file_type, model_type, m_model_name);
+
+	m_message.SetWindowText(text.c_str());
 	m_icon.SetIcon(LoadIcon(NULL, IDI_ERROR));
 	return true;
 }
@@ -150,8 +153,9 @@ t_bad_type_answer ask_bad_type(t_qualified_adv_object_type const& file_type, t_q
 					return k_bad_type_change;
 				case IDC_YES_ALL:
 					return k_bad_type_change_all;
+				default:
+					return k_bad_type_skip;
 			}
-			return k_bad_type_skip;
 		}
 		case k_adv_object_source_palette:
 		case k_adv_object_source_brush:
@@ -164,13 +168,14 @@ t_bad_type_answer ask_bad_type(t_qualified_adv_object_type const& file_type, t_q
 				message = k_bad_type_load_from_aop_message_str;
 			else
 				message = k_bad_type_load_from_brush_message_str;
-			AfxMessageBox(replace_type_keywords(message, file_type_name, model_type_name, model_name).c_str(),
-			              MB_ICONEXCLAMATION);
+
+			std::string text = replace_type_keywords(message, file_type_name, model_type_name, model_name);
+
+			AfxMessageBox(text.c_str(), MB_ICONEXCLAMATION);
 			return k_bad_type_change_all;
 		}
 		case k_adv_object_source_5:
 			return k_bad_type_change_all;
-		default:
-			return k_bad_type_skip;
 	}
+	return k_bad_type_skip;
 }

@@ -7764,6 +7764,7 @@ rva	size	kind	name	unit	evidence
 0x2ca723	0x52	function	?DDX_Text@@YGXPAVCDataExchange@@HAAVCString@@@Z	-	referent
 0x2ca7c7	0x91	function	?DDX_Radio@@YGXPAVCDataExchange@@HAAH@Z	-	referent
 0x2ca858	0x4c	function	?DDX_Control@@YGXPAVCDataExchange@@HAAVCWnd@@@Z	-	referent
+0x2ca9b9	0x38	function	?AfxMessageBox@@YGHPBDII@Z	-	referent
 0x2d0735	0x6	function	?GetMessageMap@CPropertyPage@@MBEPBUAFX_MSGMAP@@XZ	-	referent
 0x2d07a6	0x49	function	??0CPropertyPage@@QAE@XZ	-	referent
 0x2d088a	0x58	function	??1CPropertyPage@@UAE@XZ	-	referent
@@ -7844,6 +7845,7 @@ rva	size	kind	name	unit	evidence
 0x31e638	0x0	data	__imp__GetDC@4	-	referent
 0x31e63c	0x0	data	__imp__ReleaseDC@8	-	referent
 0x31e648	0x0	data	__imp__UnionRect@12	-	referent
+0x31e668	0x0	data	__imp__LoadIconA@8	-	referent
 0x31e674	0x0	data	__imp__GetWindowRect@8	-	referent
 0x31e684	0x0	data	__imp__SendMessageA@16	-	referent
 0x31e68c	0x0	data	__imp__EnableWindow@8	-	referent

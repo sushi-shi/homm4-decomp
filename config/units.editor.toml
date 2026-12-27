@@ -429,6 +429,11 @@ source = "src/campaign_editor/editor_army_stack_equivalent.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_army_troops"
+source = "src/campaign_editor/editor_army_troops.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_artifact"
 source = "src/campaign_editor/editor_artifact.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

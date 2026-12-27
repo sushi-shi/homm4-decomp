@@ -754,6 +754,7 @@ rva	size	kind	name	unit	evidence
 0x222e0	0xd	function	??1?$t_owned_ptr@V?$t_memory_bitmap@G@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_adv_actor_model_definition@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_adv_object_flag@@@@QAE@XZ	-	referent
+0x222e0	0xd	function	??1?$t_owned_ptr@Vt_editor_army_stack@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_editor_artifact@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_highlight_subimage@?%c:\work\campaign_editor\abstract_adv_actor.cpp@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_metatile_map@@@@QAE@XZ	-	referent
@@ -1227,8 +1228,11 @@ rva	size	kind	name	unit	evidence
 0x4f200	0x1e	function	??_GCButton@@UAEPAXI@Z	-	referent
 0x4fc10	0x7	function	??1?$t_second_equivalency_tester@Vt_editor_creature_stack@@@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@QAE@XZ	-	referent
 0x4fc10	0x7	function	??1?$t_second_equivalency_tester@Vt_editor_hero@@@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@QAE@XZ	-	referent
+0x4fc10	0x7	function	??1t_alignments_getter@?%c:\work\campaign_editor\editor_army_troops.cpp@@QAE@XZ	-	referent
 0x4fc10	0x7	function	??1t_equivalency_tester@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@QAE@XZ	-	referent
+0x4fc10	0x7	function	??1t_stack_writer@?%c:\work\campaign_editor\editor_army_troops.cpp@@QAE@XZ	-	referent
 0x506e0	0x82	function	?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z	-	body
+0x50770	0x60	function	??4?$t_owned_ptr@Vt_editor_army_stack@@@@QAEAAV0@V?$auto_ptr@Vt_editor_army_stack@@@std@@@Z	-	referent
 0x507f0	0x213	function	?read@t_artifact_ai_importance_map@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	-	body
 0x50a10	0xfc	function	?write@t_artifact_ai_importance_map@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	-	body
 0x50b10	0x264	function	?_Insert@?$_Tree@W4t_artifact_type@@U?$pair@$$CBW4t_artifact_type@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_artifact_type@@W4t_ai_importance@@U?$less@W4t_artifact_type@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_artifact_type@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBW4t_artifact_type@@W4t_ai_importance@@@2@@Z	-	referent
@@ -2941,8 +2945,10 @@ rva	size	kind	name	unit	evidence
 0xb3410	0x13	function	??1?$auto_ptr@Vt_abstract_adv_object@@@std@@QAE@XZ	-	body
 0xb3410	0x13	function	??1?$auto_ptr@Vt_adv_object_flag@@@std@@QAE@XZ	-	body
 0xb3410	0x13	function	??1?$auto_ptr@Vt_adv_object_image_24@@@std@@QAE@XZ	-	body
+0xb3410	0x13	function	??1?$auto_ptr@Vt_editor_army_stack@@@std@@QAE@XZ	-	body
 0xb3410	0x13	function	??1?$auto_ptr@Vt_editor_artifact@@@std@@QAE@XZ	-	body
 0xb3410	0x13	function	??1?$auto_ptr@Vt_editor_creature_stack@@@std@@QAE@XZ	-	body
+0xb3410	0x13	function	??1?$auto_ptr@Vt_editor_hero@@@std@@QAE@XZ	-	body
 0xb3410	0x13	function	??1?$auto_ptr@Vt_editor_script_action@@@std@@QAE@XZ	-	body
 0xb3410	0x13	function	??1?$auto_ptr@Vt_overlay_adv_object_image_24@@@std@@QAE@XZ	-	body
 0xb3410	0x13	function	??1?$auto_ptr@Vt_underlay_adv_object_image_24@@@std@@QAE@XZ	-	body
@@ -3212,6 +3218,7 @@ rva	size	kind	name	unit	evidence
 0xec970	0x152	function	??8@YI_NABV?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@0@Z	-	body
 0xf27a0	0x1e	function	??_GCCheckListBox@@UAEPAXI@Z	-	referent
 0xf27a0	0x1e	function	??_Gt_disabled_check_listbox@@UAEPAXI@Z	-	referent
+0xf4260	0x7	function	??_F?$t_owned_ptr@Vt_editor_army_stack@@@@QAEXXZ	-	referent
 0xf6600	0x16	function	??0?$auto_ptr@Vt_adv_object_image_24@@@std@@QAE@ABV01@@Z	-	body
 0xf6600	0x16	function	??0?$auto_ptr@Vt_editor_script_action@@@std@@QAE@ABV01@@Z	-	body
 0xf6620	0x5d	function	?set@?$bitset@$05@std@@QAEAAV12@I_N@Z	-	body
@@ -3693,6 +3700,14 @@ rva	size	kind	name	unit	evidence
 0x162da0	0x46	function	?visit@?$t_second_equivalency_tester@Vt_editor_creature_stack@@@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@UAEXABVt_editor_creature_stack@@@Z	-	body
 0x162df0	0x16	function	?visit@?$t_second_equivalency_tester@Vt_editor_hero@@@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@UAEXABVt_editor_hero@@@Z	-	referent
 0x162e10	0x20	function	_$E216	editor_army_stack_equivalent	body
+0x162f30	0x16	function	_$E214	editor_army_troops	referent
+0x162f50	0xa	function	_$E212	editor_army_troops	referent
+0x162f60	0x9	function	??0t_stack_writer@?%c:\work\campaign_editor\editor_army_troops.cpp@@QAE@XZ	-	referent
+0x163210	0x1d	function	??0t_editor_army_stack@@QAE@XZ	-	referent
+0x163680	0xb	function	??_F?$auto_ptr@Vt_editor_army_stack@@@std@@QAEXXZ	-	body
+0x163ba0	0x95	function	?write_stack@@YI_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_editor_creature_stack@@@Z	-	body
+0x163c40	0x98	function	?write_stack@@YI_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_editor_hero@@@Z	-	body
+0x163ce0	0x20	function	_$E221	editor_army_troops	body
 0x163d00	0x20	function	??_Gt_editor_artifact@@UAEPAXI@Z	-	referent
 0x163d20	0xd	function	?visit@t_editor_adv_object_visitor@@UAE_NAAVt_editor_windmill@@@Z	-	referent
 0x163d20	0xd	function	?visit@t_editor_army_stack_visitor@@UAEXAAVt_editor_creature_stack@@@Z	-	referent
@@ -7507,6 +7522,7 @@ rva	size	kind	name	unit	evidence
 0x260b18	0x27	function	__ftol	-	referent
 0x260b3f	0x80	function	??_M@YGXPAXIHP6EX0@Z@Z	-	referent
 0x260c33	0x82	function	??_L@YGXPAXIHP6EX0@Z1@Z	-	referent
+0x260e07	0x117	function	___RTDynamicCast	-	referent
 0x2612ee	0x31	function	_fclose	-	referent
 0x26136b	0x2f	function	_fwrite	-	referent
 0x2614a4	0x3b	function	_fputc	-	referent
@@ -7994,6 +8010,8 @@ rva	size	kind	name	unit	evidence
 0x33eec8	0x0	data	??_7t_equivalency_tester@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@6B@	-	referent
 0x33eedc	0x0	data	??_7?$t_second_equivalency_tester@Vt_editor_creature_stack@@@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@6B@	-	referent
 0x33eef0	0x0	data	??_7?$t_second_equivalency_tester@Vt_editor_hero@@@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@6B@	-	referent
+0x33ef04	0x0	data	??_7t_stack_writer@?%c:\work\campaign_editor\editor_army_troops.cpp@@6B@	-	referent
+0x33ef18	0x0	data	??_7t_alignments_getter@?%c:\work\campaign_editor\editor_army_troops.cpp@@6B@	-	referent
 0x33ef2c	0x0	data	??_7t_editor_artifact@@6B@	-	referent
 0x33ef50	0x0	data	??_7t_equivalence_tester@?%c:\work\campaign_editor\editor_artifact.cpp@@6B@	-	referent
 0x33ef64	0x0	data	??_7?$t_second_equivalence_tester@Vt_editor_simple_artifact@@@?%c:\work\campaign_editor\editor_artifact.cpp@@6B@	-	referent
@@ -9444,6 +9462,14 @@ rva	size	kind	name	unit	evidence
 0x372d08	0x0	data	??_R2?$t_second_equivalency_tester@Vt_editor_hero@@@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@8	-	referent
 0x372d18	0x0	data	??_R3?$t_second_equivalency_tester@Vt_editor_hero@@@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@8	-	referent
 0x372d28	0x0	data	??_R4?$t_second_equivalency_tester@Vt_editor_hero@@@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@6B@	-	referent
+0x372d40	0x0	data	??_R1A@?0A@A@t_stack_writer@?%c:\work\campaign_editor\editor_army_troops.cpp@@8	-	referent
+0x372d58	0x0	data	??_R2t_stack_writer@?%c:\work\campaign_editor\editor_army_troops.cpp@@8	-	referent
+0x372d68	0x0	data	??_R3t_stack_writer@?%c:\work\campaign_editor\editor_army_troops.cpp@@8	-	referent
+0x372d78	0x0	data	??_R4t_stack_writer@?%c:\work\campaign_editor\editor_army_troops.cpp@@6B@	-	referent
+0x372d90	0x0	data	??_R1A@?0A@A@t_alignments_getter@?%c:\work\campaign_editor\editor_army_troops.cpp@@8	-	referent
+0x372da8	0x0	data	??_R2t_alignments_getter@?%c:\work\campaign_editor\editor_army_troops.cpp@@8	-	referent
+0x372db8	0x0	data	??_R3t_alignments_getter@?%c:\work\campaign_editor\editor_army_troops.cpp@@8	-	referent
+0x372dc8	0x0	data	??_R4t_alignments_getter@?%c:\work\campaign_editor\editor_army_troops.cpp@@6B@	-	referent
 0x372de0	0x0	data	??_R1A@?0A@A@t_editor_artifact@@8	-	referent
 0x372df8	0x0	data	??_R2t_editor_artifact@@8	-	referent
 0x372e00	0x0	data	??_R3t_editor_artifact@@8	-	referent
@@ -12952,6 +12978,7 @@ rva	size	kind	name	unit	evidence
 0x3f9fe0	0x0	data	??_R0?AVt_adv_object_editor@?%c:\work\campaign_editor\edit_adv_object.cpp@@@8	-	referent
 0x3fa298	0x0	data	??_R0?AVt_editor_artifact@@@8	-	referent
 0x3fa2b8	0x0	data	??_R0?AVt_editor_spell_artifact@@@8	-	referent
+0x3faaa0	0x0	data	??_C@_0BB@NCJF@?$AA?$AB?$AB?$AC?$AB?$AC?$AC?$AD?$AB?$AC?$AC?$AD?$AC?$AD?$AD?$AE?$AA@	-	referent
 0x3fab54	0x0	data	??_C@_06LEE@?$CFcolor?$AA@	-	referent
 0x3fbc14	0x0	data	??_C@_04DEGL@?$CFmax?$AA@	-	referent
 0x3fc018	0x0	data	??_R0?AV?$t_constructor_failure@Vt_linked_object_link_pane@@Vruntime_error@std@@@@@8	-	referent
@@ -13007,6 +13034,8 @@ rva	size	kind	name	unit	evidence
 0x400f88	0x0	data	??_R0?AVt_equivalency_tester@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@@8	-	referent
 0x400ff0	0x0	data	??_R0?AV?$t_second_equivalency_tester@Vt_editor_creature_stack@@@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@@8	-	referent
 0x401080	0x0	data	??_R0?AV?$t_second_equivalency_tester@Vt_editor_hero@@@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@@8	-	referent
+0x401108	0x0	data	??_R0?AVt_stack_writer@?%c:\work\campaign_editor\editor_army_troops.cpp@@@8	-	referent
+0x401160	0x0	data	??_R0?AVt_alignments_getter@?%c:\work\campaign_editor\editor_army_troops.cpp@@@8	-	referent
 0x4011c0	0x0	data	??_R0?AVt_editor_hero@@@8	-	referent
 0x4011e0	0x0	data	??_R0?AVt_equivalence_tester@?%c:\work\campaign_editor\editor_artifact.cpp@@@8	-	referent
 0x401240	0x0	data	??_R0?AV?$t_second_equivalence_tester@Vt_editor_simple_artifact@@@?%c:\work\campaign_editor\editor_artifact.cpp@@@8	-	referent
@@ -15282,6 +15311,7 @@ rva	size	kind	name	unit	evidence
 0x43a1c0	0x0	data	?_Nil@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_spell@@W4t_ai_importance@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A	-	referent
 0x43a208	0x0	data	_k_tile_size	editor_adv_actor	referent
 0x43a210	0x0	data	_k_registration	editor_adv_artifact	referent
+0x43a320	0x0	data	?g_stack_writer@?%c:\work\campaign_editor\editor_army_troops.cpp@@3Vt_stack_writer@1@A	-	referent
 0x43a32c	0x0	data	_?s_table@?1??create_artifact@@YI?AV?$auto_ptr@Vt_editor_artifact@@@std@@W4t_artifact_type@@@Z@4PAP6I?AV23@XZA	editor_artifact	referent
 0x43a70c	0x0	data	_?s_is_initialized@?1??create_artifact@@YI?AV?$auto_ptr@Vt_editor_artifact@@@std@@W4t_artifact_type@@@Z@4_NA	editor_artifact	referent
 0x43a728	0x0	data	_k_registration	editor_coliseum	referent

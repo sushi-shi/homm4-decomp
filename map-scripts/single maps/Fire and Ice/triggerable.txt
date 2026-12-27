@@ -1,0 +1,11 @@
+# object 625, random_town, row 132, column 68, level 0
+
+at 0 0x0000b9d4
+triggerable "Red ownership change." for everybody
+if (is_color(owner, nobody)) change_owner(red)
+
+# object 744, random_town, row 71, column 139, level 0
+
+at 0 0x0000e6e9
+triggerable "Blue Ownership change." for everybody
+if (is_color(owner, nobody)) change_owner(blue)

@@ -1,0 +1,122 @@
+# object 1775, army, row 66, column 122, level 0
+
+at 1 0x000221e2
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")
+
+# object 1858, army, row 61, column 53, level 0
+
+at 1 0x00024098
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")
+
+# object 2034, army, row 121, column 105, level 0
+
+at 1 0x000276c3
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")
+
+# object 2050, army, row 61, column 113, level 0
+
+at 1 0x00027b9a
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")
+
+# object 2676, army, row 89, column 137, level 0
+
+at 1 0x00033395
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")
+
+# object 2853, carryover_hero, row 33, column 66, level 0
+
+at 1 0x00036d0c
+lose_combat for everybody
+lose(purple)
+
+# object 2886, army, row 42, column 63, level 0
+
+at 1 0x000375fc
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")
+
+# object 2909, army, row 35, column 81, level 0
+
+at 1 0x00037c9d
+begin_combat for everybody
+{
+    text(<text, 865 letters>)
+    rem_event
+}
+
+# object 2909, army, row 35, column 81, level 0
+
+at 1 0x0003803e
+lose_combat for everybody
+{
+    text(<text, 580 letters>)
+    disable_vc(purple)
+    set_vc_text(purple, <text, 57 letters>)
+    rem_event
+}
+
+# object 2932, army, row 131, column 88, level 0
+
+at 1 0x00038aa2
+begin_combat for everybody
+{
+    text(<text, 457 letters>)
+    rem_event
+}
+
+# object 2932, army, row 131, column 88, level 0
+
+at 1 0x00038cab
+lose_combat for everybody
+    message <text, 744 letters>
+{}
+
+# hero "Worllarc" of object 3361, army, row 112, column 105, level 1
+
+at 1 0x000415fc
+lose_combat for everybody
+{
+    text(<text, 1239 letters>)
+    win(purple)
+}
+
+# object 3406, army, row 84, column 50, level 0
+
+at 1 0x000429fb
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")
+
+# object 3438, army, row 99, column 88, level 0
+
+at 1 0x000433a0
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")
+
+# object 3441, army, row 98, column 111, level 0
+
+at 1 0x00043518
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")
+
+# object 3445, army, row 46, column 86, level 0
+
+at 1 0x00043735
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")
+
+# object 3467, army, row 13, column 86, level 0
+
+at 1 0x00043e7b
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")
+
+# object 3492, army, row 100, column 31, level 0
+
+at 1 0x000446a5
+begin_combat for everybody
+if (is_color(opposing, purple)) gosub("Player kills white tiger lose text")

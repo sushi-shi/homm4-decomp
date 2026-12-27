@@ -1,0 +1,29 @@
+at 0 0x00002cec
+placed "Elwin discovers Fae Tree" for red blue green orange purple teal
+if (is_color(current, purple)) {
+    text(<text, 1459 letters>)
+    give_creature(this_army, sprite, 15)
+    rem_event
+}
+
+at 0 0x00003324
+placed "Elwin discovers Wolf Den" for red blue green orange purple teal
+if (is_color(current, purple)) {
+    text(<text, 2572 letters>)
+    give_creature(this_army, wolf, 8)
+    rem_event
+}
+
+at 0 0x00003db5
+placed "Elwin reaches Dolphin Jump - wins" for red blue green orange purple teal
+if (is_color(current, purple)) {
+    text(<text, 1538 letters>)
+    win(purple)
+}
+
+at 0 0x0000442c
+placed "Near stream - Shaera's kiss" for red blue green orange purple teal
+if (has_hero(this_army, "Elwin")) {
+    text(<text, 3703 letters>)
+    rem_event
+}

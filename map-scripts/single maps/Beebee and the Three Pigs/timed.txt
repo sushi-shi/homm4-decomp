@@ -1,0 +1,12 @@
+at 0 0x000001ee
+timed "Opening Text" day 1 for red blue green orange purple teal
+    message <text, 492 letters>
+{
+    set_num($Gold_Golems, -1)
+}
+
+at 0 0x00000436
+timed "Disable Standard Victory Condition" day 1 for red blue green orange purple teal humans
+{
+    disable_vc(green)
+}

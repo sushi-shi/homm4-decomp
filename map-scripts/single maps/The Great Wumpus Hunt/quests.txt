@@ -1,0 +1,89 @@
+# object 335, seers_hut, row 72, column 56, level 0
+
+at 0 0x000069b9
+quest "Wumpus 1"
+    log <text, 51 letters>
+    proposal <text, 179 letters>
+    progress ""
+    triggered {}
+    condition is_human(current)
+    question ""
+    completion set_bool($Found_Wumpus_1, true)
+    completed <text, 60 letters>
+
+# object 1527, seers_hut, row 74, column 16, level 1
+
+at 0 0x0001c066
+quest "Wumpus number 5"
+    log <text, 34 letters>
+    proposal <text, 299 letters>
+    progress ""
+    triggered {}
+    condition is_human(current)
+    question ""
+    completion set_bool($Captured_number_5_wumpus, true)
+    completed ""
+
+# object 1537, seers_hut, row 42, column 51, level 1
+
+at 0 0x0001c4d8
+quest "Wumpus 3 "
+    log <text, 34 letters>
+    proposal <text, 161 letters>
+    progress ""
+    triggered {}
+    condition is_human(current)
+    question ""
+    completion set_bool($Found_Wumpus_3, true)
+    completed ""
+
+# object 1538, seers_hut, row 48, column 77, level 1
+
+at 0 0x0001c623
+quest "Wumpus number 4"
+    log <text, 34 letters>
+    proposal <text, 323 letters>
+    progress ""
+    triggered {}
+    condition is_human(current)
+    question ""
+    completion set_bool($Wumpus_number_4, true)
+    completed <text, 87 letters>
+
+# object 1662, seers_hut, row 50, column 108, level 1
+
+at 0 0x0001ee3e
+quest "Wumpus number 2 "
+    log <text, 34 letters>
+    proposal <text, 253 letters>
+    progress ""
+    triggered {}
+    condition is_human(current)
+    question ""
+    completion set_bool($Capture_wumpus_2, true)
+    completed <text, 78 letters>
+
+# object 1857, quest_guard, row 16, column 78, level 1
+
+at 0 0x00022cfb
+quest "Wumpus hunter guards"
+    log <text, 69 letters>
+    proposal <text, 219 letters>
+    progress <text, 80 letters>
+    triggered {}
+    condition $Found_Wumpus_1 and $Capture_wumpus_2 and $Found_Wumpus_3 and $Wumpus_number_4 and $Captured_number_5_wumpus
+    question <text, 78 letters>
+    completion {}
+
+# object 2032, seers_hut, row 16, column 70, level 1
+
+at 0 0x000267f8
+quest "Albino Wumpus capture"
+    log <text, 44 letters>
+    proposal <text, 227 letters>
+    progress ""
+    triggered {}
+    condition is_human(current)
+    question ""
+    completion win(current)
+    completed ""

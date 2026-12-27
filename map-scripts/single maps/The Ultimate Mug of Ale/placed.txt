@@ -1,0 +1,6 @@
+at 0 0x00000f4f
+placed "Pandora" for red blue green orange purple teal
+{
+    combat(this_army, none, cyclops 1, none, archangel 1, none, cyclops 1) give_material(current, gold 10000 wood 15 ore 15 crystal 8 sulfur 8 mercury 8 gems 8)
+    rem_this
+}

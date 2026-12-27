@@ -1,0 +1,49 @@
+# object 4240, town, row 158, column 101, level 0
+
+at 4 0x0004d8f9
+lose_combat for everybody humans
+{
+    text(<text, 3611 letters>)
+    set_num($First_Might_Town, day)
+    rem_event
+}
+
+# object 6057, army, row 75, column 147, level 0
+
+at 4 0x0007094d
+lose_combat for everybody
+    message <text, 816 letters>
+{
+    set_num($Defeated_Both, $Defeated_Both + 1)
+    rem_event
+}
+
+# object 6104, carryover_hero, row 114, column 6, level 0
+
+at 4 0x00071a93
+lose_combat for everybody
+{
+    lose(orange)
+}
+
+# object 6105, carryover_hero, row 118, column 8, level 0
+
+at 4 0x00071b73
+lose_combat for everybody
+lose(orange)
+
+# object 6362, town, row 137, column 130, level 0
+
+at 4 0x00076d76
+lose_combat for everybody humans
+    message <text, 1099 letters>
+rem_event
+
+# object 6417, army, row 138, column 94, level 0
+
+at 4 0x00078e6f
+lose_combat for everybody
+{
+    set_num($Defeated_Both, $Defeated_Both + 1)
+    rem_event
+}

@@ -1,0 +1,10 @@
+# object 6735, carryover_hero, row 86, column 32, level 0
+
+at 3 0x0007e834
+triggerable "Levels" for everybody computers
+{
+    if (exp_level(this) <= 28) {
+        inc_level(this, 1)
+        gosub("Levels")
+    } else no_op
+}

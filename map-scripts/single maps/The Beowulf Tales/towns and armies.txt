@@ -1,0 +1,37 @@
+# object 1216, town, row 66, column 33, level 0
+
+at 0 0x00015bbe
+lose_combat for everybody
+    message <text, 195 letters>
+rem_event
+
+# object 1218, town, row 41, column 56, level 0
+
+at 0 0x00015e11
+lose_combat for everybody
+    message <text, 200 letters>
+rem_event
+
+# hero "Beowulf" of object 1292, army, row 41, column 14, level 0
+
+at 0 0x000178b7
+lose_combat for everybody
+{
+    text(<text, 201 letters>)
+    lose(red)
+    rem_event
+}
+
+# hero "Grendel" of object 1293, army, row 49, column 36, level 1
+
+at 0 0x00017b40
+lose_combat for everybody
+    message <text, 434 letters>
+win(opposing)
+
+# object 1313, town, row 30, column 17, level 0
+
+at 0 0x00018723
+entered for everybody
+    message <text, 417 letters>
+rem_event

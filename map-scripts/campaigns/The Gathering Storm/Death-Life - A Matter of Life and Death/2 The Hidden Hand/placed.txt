@@ -1,0 +1,14 @@
+at 1 0x000005e4
+placed "Elven help." for red blue green orange purple teal
+{
+    text(<text, 94 letters>)
+    gosub("Change Ownership to Alita.")
+    rem_event
+}
+
+at 1 0x000006b2
+placed "Meeting the Leader of the Hand." for red blue green orange purple teal
+if (has_hero(this_army, "Alita Eventide")) {
+    text(<text, 510 letters>)
+    rem_event
+}

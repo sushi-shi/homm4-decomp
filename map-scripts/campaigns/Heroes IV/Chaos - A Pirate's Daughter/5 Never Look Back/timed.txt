@@ -1,0 +1,29 @@
+at 4 0x0000053f
+timed "Starting Text" day 1 for red blue green orange purple teal
+    message <text, 2018 letters>
+{
+    set_num($First_Might_Town, -32767)
+    set_num($Mer_Queen_First, -32767)
+    set_num($MonsterFirst, -32767)
+}
+
+at 4 0x00000dc6
+timed "Follow Up" day 1 for red blue green orange purple teal humans
+    message <text, 2586 letters>
+{}
+
+at 4 0x0000181a
+timed "Disable Standard Victory Condition" day 1 for red blue green orange purple teal humans
+{
+    disable_vc(orange)
+}
+
+at 4 0x0000187a
+timed "Resources" day 1 every 14 for red blue green orange purple teal computers
+    gives gold 15000 wood 10 ore 10 crystal 10 sulfur 10 mercury 10 gems 10
+{}
+
+at 4 0x000018b4
+timed "Event 3" day 5 for red blue green orange purple teal humans
+    message <text, 1168 letters>
+rem_event

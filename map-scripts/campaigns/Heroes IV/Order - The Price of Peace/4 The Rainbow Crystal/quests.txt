@@ -1,0 +1,33 @@
+# object 1920, seers_hut, row 46, column 47, level 0
+
+at 3 0x00026395
+quest "Witch's Farm"
+    log <text, 71 letters>
+    proposal <text, 1109 letters>
+    progress <text, 276 letters>
+    triggered {}
+    condition has_artifact(this_army, cap_of_knowledge)
+    question <text, 707 letters>
+    completion {
+        rem_artifact(this_army, cap_of_knowledge)
+        detonate("Witch opens way to Red tent")
+        rem_event
+    }
+    completed <text, 25 letters>
+
+# object 1938, seers_hut, row 39, column 17, level 0
+
+at 3 0x00027a60
+quest "The Sapper Brothers"
+    log <text, 74 letters>
+    proposal <text, 781 letters>
+    progress <text, 418 letters>
+    triggered {}
+    condition materials(current, gold) >= 6500 and materials(current, mercury) >= 20
+    question <text, 272 letters>
+    completion {
+        take_material(current, gold 6500 mercury 20)
+        detonate("Mountain Pass")
+        rem_event
+    }
+    completed <text, 25 letters>

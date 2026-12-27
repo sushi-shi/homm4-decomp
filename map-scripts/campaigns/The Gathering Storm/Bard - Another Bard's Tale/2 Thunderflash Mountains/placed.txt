@@ -1,0 +1,31 @@
+at 1 0x00000b62
+placed "Death's Gate" for red blue green orange purple teal humans
+    message <text, 316 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 1 0x00000cec
+placed "Going to Blightwood" for red blue green orange purple teal humans
+    message <text, 386 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 1 0x00000ec3
+placed "In view of the mts" for red blue green orange purple teal humans
+    message <text, 583 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 1 0x0000115e
+placed "Second Nature Town" for red blue green orange purple teal humans
+    message <text, 421 letters>
+{
+    rem_event
+    rem_this
+}

@@ -1,0 +1,42 @@
+at 4 0x000003f8
+timed "Starting Text 1." day 1 for red blue green orange purple teal
+    message <text, 792 letters>
+rem_event
+
+at 4 0x00000755
+timed "Purpletakestown" day 1 every 1 for red blue green orange purple teal
+if ((not ($Purpletaketown == 0) and is_color(current, purple)) and $Purpletaketown + 5 == day) {
+    text(<text, 807 letters>)
+    rem_event
+}
+
+at 4 0x00000b43
+timed "Purpletaketown2" day 1 every 1 for red blue green orange purple teal
+if (is_color(current, purple) and not ($Purpletaketown2 == 0) and day == $Purpletaketown2) {
+    text(<text, 337 letters>)
+    rem_event
+}
+
+at 4 0x00000d51
+timed "Sir Landrew" day 2 for red blue green orange purple teal
+    message <text, 1624 letters>
+rem_event
+
+at 4 0x000013e9
+timed "Scout report." day 5 for red blue green orange purple teal
+    message <text, 526 letters>
+rem_event
+
+at 4 0x00001639
+timed "Fishermens Tale" day 8 for red blue green orange purple teal
+    message <text, 1468 letters>
+rem_event
+
+at 4 0x00001c39
+timed "Discussion with Tharj" day 10 for red blue green orange purple teal
+    message <text, 1032 letters>
+rem_event
+
+at 4 0x0000208b
+timed "Note from Solymr." day 14 for red blue green orange purple teal
+text(<text, 958 letters>)

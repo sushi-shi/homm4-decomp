@@ -1,0 +1,21 @@
+at 3 0x000004dd
+timed "Starting Event - Allenvale captured." day 1 for red blue green orange purple teal
+    message <text, 308 letters>
+{}
+
+# object 1625, town, row 38, column 29, level 1
+
+at 3 0x0001eb62
+timed "Comp bonus 1." day 7 every 7 for everybody
+    gives gold 3000 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{}
+
+# object 1625, town, row 38, column 29, level 1
+
+at 3 0x0001eba0
+timed "Comp Bonus 2." day 14 every 14 for everybody
+if (owns_town(blue, "Garishar") and owns_town(blue, "Sombern") and owns_town(blue, "Velebone")) {
+    give_creature(garrison, gargantuan, 10)
+    give_creature(garrison, skeleton, 155)
+    give_creature(garrison, cerberus, 45)
+}

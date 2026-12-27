@@ -1,0 +1,17 @@
+# object 2, town, row 28, column 93, level 0
+
+at 0 0x00000baa
+win_combat for purple computers
+{
+    text(<text, 146 letters>)
+    lose(opposing)
+}
+
+# object 2246, town, row 76, column 13, level 0
+
+at 0 0x00027eaa
+lose_combat for everybody humans
+{
+    build(creature_portal)
+    rem_event
+}

@@ -1,0 +1,29 @@
+at 2 0x00000592
+timed "Timed Event" day 1 for red blue green orange purple teal humans
+    message <text, 949 letters>
+{}
+
+at 2 0x00000983
+timed "Timed Event" day 8 for red blue green orange purple teal humans
+    message <text, 473 letters>
+{}
+
+at 2 0x00000b98
+timed "Timed Event" day 22 for red blue green orange purple teal
+    message <text, 503 letters>
+{}
+
+at 2 0x00000dcb
+timed "Timed Event" day 50 for red blue green orange purple teal humans
+    message <text, 567 letters>
+{}
+
+at 2 0x0000103e
+timed "Timed Event" day 106 for red blue green orange purple teal humans
+    message <text, 399 letters>
+{}
+
+at 2 0x00001209
+timed "Timed Event" day 134 for red blue green orange purple teal humans
+    message <text, 198 letters>
+lose(green)

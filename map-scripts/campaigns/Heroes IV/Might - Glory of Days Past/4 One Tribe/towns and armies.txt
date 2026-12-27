@@ -1,0 +1,15 @@
+# hero "Vogel" of object 2494, army, row 26, column 96, level 1
+
+at 3 0x0002f705
+lose_combat for everybody
+{
+    text(<text, 2848 letters>)
+    win(opposing)
+}
+
+# object 2655, carryover_hero, row 81, column 15, level 0
+
+at 3 0x00033338
+lose_combat for everybody
+    message <text, 62 letters>
+lose(red)

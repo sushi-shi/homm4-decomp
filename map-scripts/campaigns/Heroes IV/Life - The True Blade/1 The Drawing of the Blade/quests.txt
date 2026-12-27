@@ -1,0 +1,102 @@
+# object 1862, seers_hut, row 86, column 79, level 0
+
+at 0 0x0002276a
+quest "Stressed-Out Woman"
+    log <text, 84 letters>
+    proposal <text, 304 letters>
+    progress <text, 212 letters>
+    triggered {}
+    condition creatures(this_army, peasant) >= 10
+    question <text, 113 letters>
+    completion {
+        take_creature(this_army, peasant, 10)
+        give_artifact(this_army, potion_of_healing, potion_of_healing, potion_of_healing, potion_of_healing, potion_of_healing)
+    }
+    completed <text, 110 letters>
+
+# object 2350, seers_hut, row 106, column 115, level 0
+
+at 0 0x0002acf2
+quest "Farmer's Revenge"
+    log <text, 57 letters>
+    proposal <text, 802 letters>
+    progress <text, 111 letters>
+    triggered {}
+    condition is_eliminated(orange)
+    question ""
+    completion {
+        text(<text, 237 letters>)
+        give_artifact(this_army, dwarven_hammer)
+        rem_event
+    }
+    completed ""
+
+# object 3042, seers_hut, row 85, column 105, level 0
+
+at 0 0x00038195
+quest "Clodman the Builder"
+    log <text, 69 letters>
+    proposal <text, 758 letters>
+    progress <text, 41 letters>
+    triggered {}
+    condition has_artifact(this_army, dwarven_hammer)
+    question ""
+    completion {
+        text(<text, 238 letters>)
+        detonate("Clodman's Wall")
+        rem_artifact(this_army, dwarven_hammer)
+        rem_event
+    }
+    completed <text, 42 letters>
+
+# object 3075, seers_hut, row 81, column 44, level 0
+
+at 0 0x000391ca
+quest "Adamus' Retreat"
+    log <text, 71 letters>
+    proposal ""
+    progress <text, 158 letters>
+    triggered {
+        if (has_hero(this_army, "Lysander")) rem_event else text(<text, 196 letters>)
+        if (has_hero(this_army, "Lysander")) {
+            text(<text, 3405 letters>)
+            rem_event
+        }
+    }
+    condition has_artifact(this_army, ankh_of_life) and has_hero(this_army, "Lysander")
+    question ""
+    completion {
+        text(<text, 1725 letters>)
+        rem_artifact(this_army, ankh_of_life)
+        detonate("Proetho's Gate")
+        gosub("Change Proetho's Owner")
+    }
+    completed <text, 42 letters>
+
+# object 3913, seers_hut, row 38, column 56, level 0
+
+at 0 0x00049807
+quest "Old Fisherman"
+    log <text, 122 letters>
+    proposal <text, 381 letters>
+    progress <text, 123 letters>
+    triggered {}
+    condition is_eliminated(green)
+    question ""
+    completion {
+        text(<text, 414 letters>)
+        give_artifact(this_army, seamans_hat)
+    }
+    completed ""
+
+# object 5920, quest_guard, row 129, column 93, level 0
+
+at 0 0x0006a6d9
+quest "Gold Mine Guard"
+    log <text, 37 letters>
+    proposal <text, 598 letters>
+    progress <text, 153 letters>
+    triggered {}
+    condition has_hero(this_army, "Lysander") and has_hero(this_army, "Proetho")
+    question <text, 225 letters>
+    completion {}

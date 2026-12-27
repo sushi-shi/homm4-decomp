@@ -1,0 +1,8 @@
+version 29, expansion 2, 152 x 152 x 1, seed of the terrain 0x49e8
+name The Great Wall
+difficulty 1, standard victory true, for several people false
+  colour 0: human 0, towns [5]
+  colour 4: computer 0, towns [0]
+  team [0]
+  team [4]
+events: 9 timed, 3 triggerable, 14 continuous, 1 placed

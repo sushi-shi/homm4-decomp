@@ -1,0 +1,64 @@
+# object 1131, seers_hut, row 153, column 113, level 0
+
+at 0 0x00019d56
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""
+
+# object 1188, seers_hut, row 157, column 128, level 0
+
+at 0 0x0001aa34
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""
+
+# object 1502, seers_hut, row 130, column 72, level 0
+
+at 0 0x0001fa7a
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""
+
+# object 3072, seers_hut, row 86, column 162, level 0
+
+at 0 0x0003a6c5
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""
+
+# object 3130, seers_hut, row 92, column 163, level 0
+
+at 0 0x0003b3a9
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""

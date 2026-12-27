@@ -1,0 +1,17 @@
+# object 821, town, row 31, column 14, level 0
+
+at 0 0x0001208f
+lose_combat for everybody
+{
+    text(<text, 2467 letters>)
+    win(red)
+    rem_event
+}
+
+# hero "Gauldoth Half-Dead" of object 852, army, row 38, column 69, level 0
+
+at 0 0x00013611
+lose_combat for everybody
+{
+    lose(red)
+}

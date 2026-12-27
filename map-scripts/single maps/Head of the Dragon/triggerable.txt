@@ -1,0 +1,10 @@
+# object 1430, town, row 95, column 107, level 0
+
+at 0 0x0001a9e9
+triggerable "Breach at the gate." for everybody
+{
+    text(<text, 155 letters>)
+    give_creature(garrison, black_dragon, 6)
+    give_creature(garrison, orc, 65)
+    rem_event
+}

@@ -1,0 +1,28 @@
+at 4 0x0000180e
+continuous "Event 4"
+if ($Event_4 + 1 == day) {
+    text(<text, 267 letters>)
+    rem_event
+}
+
+at 4 0x00001970
+continuous "Event 5"
+if ($Enemy_Coming) {
+    text(<text, 553 letters>)
+    rem_event
+}
+
+at 4 0x00001be0
+continuous "Lose"
+{
+    if (month == 4) {
+        text(<text, 508 letters>)
+        lose(red)
+    }
+}
+
+at 4 0x00001e24
+continuous "Win"
+{
+    if (owns_town(red, "Nekorrum") and $DefeatedHero) win(red)
+}

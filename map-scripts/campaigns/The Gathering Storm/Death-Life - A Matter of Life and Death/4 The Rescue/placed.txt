@@ -1,0 +1,8 @@
+at 3 0x000008d9
+placed "Rebels Join." for blue humans
+{
+    text(<text, 97 letters>)
+    give_creature(this_army, crusader, 6)
+    give_creature(this_army, crossbowman, 25)
+    rem_event
+}

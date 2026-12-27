@@ -1,0 +1,42 @@
+at 3 0x00001d9f
+placed "Berserker, Harpy, Cyclops Ambush." for red blue green orange purple teal
+if (has_hero(this_army, "Waerjak")) {
+    text(<text, 298 letters>)
+    combat(this_army, none, none, berserker 65, harpy 28, cyclops 8) {}
+    rem_event
+}
+
+at 3 0x00001f83
+placed "Berserkers join." for red blue green orange purple teal humans
+if (has_hero(this_army, "Waerjak")) {
+    text(<text, 948 letters>)
+    give_creature(this_army, berserker, 18)
+    rem_event
+}
+
+at 3 0x000023bc
+placed "Berserkers, Centaurs, Nomads join." for red blue green orange purple teal humans
+if (has_hero(this_army, "Waerjak")) {
+    text(<text, 872 letters>)
+    give_material(current, wood 10 ore 10)
+    give_creature(this_army, berserker, 24)
+    give_creature(this_army, centaur, 24)
+    give_creature(this_army, nomad, 12)
+    rem_event
+}
+
+at 3 0x0000280f
+placed "Cyclops join." for red blue green orange purple teal humans
+if (has_hero(this_army, "Waerjak")) {
+    text(<text, 1082 letters>)
+    give_creature(this_army, cyclops, 6)
+    rem_event
+}
+
+at 3 0x00002ccb
+placed "Harpy ambush." for red blue green orange purple teal humans
+if (has_hero(this_army, "Waerjak")) {
+    text(<text, 142 letters>)
+    combat(this_army, harpy 70) {}
+    rem_event
+}

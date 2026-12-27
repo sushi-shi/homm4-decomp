@@ -1,0 +1,41 @@
+# object 218, seers_hut, row 95, column 38, level 1
+
+at 1 0x000046de
+quest "Troglodyte alchemist quest"
+    log <text, 32 letters>
+    proposal <text, 109 letters>
+    progress <text, 75 letters>
+    triggered {}
+    condition creatures(this_army, skeleton) >= 55
+    question <text, 72 letters>
+    completion {
+        take_creature(this_army, skeleton, 55)
+        give_material(current, gold 9000)
+    }
+    completed <text, 71 letters>
+
+# object 2647, quest_gate, row 74, column 14, level 0
+
+at 1 0x000308a0
+quest "Hero gate."
+    log <text, 24 letters>
+    proposal <text, 71 letters>
+    progress <text, 50 letters>
+    triggered {}
+    condition has_hero(this_army, "Dogwoggle")
+
+# object 2929, seers_hut, row 50, column 43, level 1
+
+at 1 0x00036253
+quest "Troll quest"
+    log <text, 42 letters>
+    proposal <text, 132 letters>
+    progress <text, 60 letters>
+    triggered {}
+    condition creatures(this_army, zombie) >= 25
+    question <text, 121 letters>
+    completion {
+        take_creature(this_army, zombie, 25)
+        give_material(current, gold 4000 gems 20)
+    }
+    completed <text, 59 letters>

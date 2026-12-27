@@ -24,6 +24,9 @@ of the other army's player and of the colors were one lower; before version 1 a 
     homm4-oracle compile name.txt New.h4c maps/Name.h4c           the campaign with the scripts of the text
     homm4-oracle scripts --check DATA maps                        every script there and back
 
+[map-scripts](../../map-scripts/README.md) has those of the game's own maps, one folder for each. They were written with
+`--without-texts`, which leaves `<text, 312 letters>` of what the player reads.
+
 A text has one block for each event or quest. `at` says where its bytes lie: in which map of the campaign, and at which
 offset of the unpacked map. The other lines are the event:
 

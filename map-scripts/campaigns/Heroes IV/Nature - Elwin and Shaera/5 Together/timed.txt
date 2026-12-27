@@ -1,0 +1,30 @@
+at 4 0x000004c0
+timed "Starting text 1" day 1 for red blue green orange purple teal
+    message <text, 2463 letters>
+{}
+
+at 4 0x00000e9f
+timed "Starting text 2" day 1 for red blue green orange purple teal
+    message <text, 3474 letters>
+{}
+
+at 4 0x00001c71
+timed "Week 4 text - Breeze poops on Elwin" day 27 for red blue green orange purple teal
+    message <text, 796 letters>
+{}
+
+at 4 0x00001fe1
+timed "Week 6 text - Elwin considers strategy against Harke" day 40 for red blue green orange purple teal
+    message <text, 1307 letters>
+{}
+
+at 4 0x00002561
+timed "Week 7 text - Elwin thinks of Shaera" day 47 for red blue green orange purple teal
+    message <text, 414 letters>
+{}
+
+# object 6265, carryover_hero, row 106, column 53, level 0
+
+at 4 0x00072dbd
+timed "Give Elwin the Bow of the Elf King" day 1 for everybody
+give_artifact(this, hawkins_bow_of_speed)

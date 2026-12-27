@@ -1,0 +1,34 @@
+# object 366, town, row 146, column 40, level 0
+
+at 4 0x0000a24a
+lose_combat for everybody
+if (is_color(owner, purple)) {
+    set_num($Purpletaketown, day)
+    rem_event
+}
+
+# object 3486, carryover_hero, row 13, column 115, level 0
+
+at 4 0x00040bda
+lose_combat for everybody
+lose(purple)
+
+# object 4463, town, row 121, column 178, level 0
+
+at 4 0x00052537
+lose_combat for everybody
+{
+    set_num($Purpletaketown2, day + 3)
+    rem_event
+}
+
+# hero "Lord Landrew" of object 7231, army, row 208, column 121, level 0
+
+at 4 0x00084d4f
+lose_combat for everybody
+{
+    text(<text, 1837 letters>)
+    win(opposing)
+    lose(owner)
+    rem_event
+}

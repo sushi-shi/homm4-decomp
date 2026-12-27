@@ -1,0 +1,6 @@
+at 0 0x000004ec
+continuous "Alita Eventide and Allenvale met."
+if (owns_hero(current, "Alita Eventide") and owns_hero(current, "Allenvale")) {
+    text(<text, 533 letters>)
+    rem_event
+}

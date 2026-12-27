@@ -1,0 +1,24 @@
+at 0 0x000002e0
+timed "Intro" day 1 for red humans
+    message <text, 702 letters>
+rem_event
+
+at 0 0x000005d8
+timed "Talk about the idols" day 15 for red humans
+    message <text, 745 letters>
+rem_event
+
+at 0 0x0000090a
+timed "Location of the Oracle" day 29 for red humans
+    message <text, 510 letters>
+rem_event
+
+at 0 0x00000b53
+timed "Truth about the idols" day 43 for red humans
+    message <text, 295 letters>
+rem_event
+
+at 0 0x00000cc4
+timed "Taking too long (repeats monthly)" day 57 every 28 for red humans
+    message <text, 107 letters>
+{}

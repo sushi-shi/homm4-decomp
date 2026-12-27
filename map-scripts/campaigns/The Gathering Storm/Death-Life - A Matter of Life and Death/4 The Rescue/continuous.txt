@@ -1,0 +1,20 @@
+at 3 0x0000066a
+continuous "Alita Captured lose event."
+if (is_imprisoned("Alita Eventide")) {
+    text(<text, 148 letters>)
+    lose(current)
+}
+
+at 3 0x00000760
+continuous "Losing Cloak of Darkness."
+if (has_artifact(purple, neeners_invulnerable_cloak)) {
+    text(<text, 110 letters>)
+    lose(blue)
+}
+
+at 3 0x00000822
+continuous "Losing Ring of light."
+if (has_artifact(purple, greater_ring_of_vulnerability)) {
+    text(<text, 101 letters>)
+    lose(blue)
+}

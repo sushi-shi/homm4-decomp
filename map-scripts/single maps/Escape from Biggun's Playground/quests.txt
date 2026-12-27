@@ -1,0 +1,53 @@
+# object 1060, quest_gate, row 9, column 39, level 0
+
+at 0 0x000137e3
+quest "Rugged Gate"
+    log <text, 36 letters>
+    proposal <text, 391 letters>
+    progress <text, 95 letters>
+    triggered if ($chaos_town_captured) {
+        text(<text, 135 letters>)
+        rem_event
+    }
+    condition $chaos_town_captured
+
+# object 1061, quest_gate, row 41, column 61, level 0
+
+at 0 0x00013b26
+quest "Swamp Gate"
+    log <text, 43 letters>
+    proposal <text, 317 letters>
+    progress <text, 160 letters>
+    triggered if ($skeletons_defeated) {
+        text(<text, 150 letters>)
+        rem_event
+    }
+    condition $skeletons_defeated
+
+# object 1070, quest_gate, row 52, column 24, level 0
+
+at 0 0x000140fa
+quest "Snow Gate"
+    log <text, 36 letters>
+    proposal <text, 314 letters>
+    progress <text, 75 letters>
+    triggered if ($might_town_captured) {
+        text(<text, 183 letters>)
+        rem_event
+    }
+    condition $might_town_captured
+
+# object 1558, quest_guard, row 34, column 24, level 0
+
+at 0 0x0001cf19
+quest "Lava Gate"
+    log <text, 72 letters>
+    proposal <text, 530 letters>
+    progress <text, 149 letters>
+    triggered {}
+    condition (has_artifact(this_army, four_leaf_clover) and has_artifact(this_army, horseshoe)) and has_artifact(this_army, leprechauns_ring)
+    question ""
+    completion {
+        text(<text, 179 letters>)
+        rem_artifact(this_army, four_leaf_clover, horseshoe, leprechauns_ring)
+    }

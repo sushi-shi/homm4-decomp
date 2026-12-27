@@ -1,0 +1,14 @@
+at 1 0x0000202a
+placed "Between Stavgard and Vogels territory." for red blue green orange purple teal
+if (has_hero(this_army, "Waerjak") and is_human(current)) {
+    text(<text, 1964 letters>)
+    rem_event
+}
+
+at 1 0x0000286d
+placed "In front of Boar's Hoof Garrison." for red blue green orange purple teal
+if (is_human(current) and not $Boars_Hoof_Capture) {
+    text(<text, 1212 letters>)
+    set_lc_text(red, <text, 43 letters>)
+    rem_event
+}

@@ -1,0 +1,16 @@
+# object 753, seers_hut, row 35, column 70, level 0
+
+at 0 0x0000cca1
+quest "Pirates Treasure"
+    log <text, 51 letters>
+    proposal <text, 135 letters>
+    progress <text, 63 letters>
+    triggered {}
+    condition exp_level(this_army_any) >= 8
+    question ""
+    completion {
+        text(<text, 100 letters>) with {
+            give_artifact(this_army, seamans_hat)
+        }
+    }
+    completed <text, 31 letters>

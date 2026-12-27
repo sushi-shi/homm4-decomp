@@ -1,0 +1,52 @@
+# object 1190, quest_guard, row 15, column 49, level 0
+
+at 0 0x00014ffd
+quest "Swamp Gate"
+    log <text, 68 letters>
+    proposal <text, 138 letters>
+    progress <text, 78 letters>
+    triggered {}
+    condition has_hero(this_army, "Beowulf") and owns_town(current, "Hrothgar's Hall") and owns_town(current, "Heorot Hall")
+    question <text, 64 letters>
+    completion {}
+
+# object 1191, quest_guard, row 21, column 49, level 1
+
+at 0 0x0001521d
+quest "Lurker's Gate"
+    log <text, 44 letters>
+    proposal <text, 199 letters>
+    progress <text, 75 letters>
+    triggered {}
+    condition owns_hero(current, "Beowulf") and owns_town(current, "Blackbog")
+    question <text, 115 letters>
+    completion {}
+
+# object 1295, quest_guard, row 39, column 47, level 1
+
+at 0 0x00017e90
+quest "Grendel's Gate"
+    log <text, 48 letters>
+    proposal <text, 203 letters>
+    progress <text, 79 letters>
+    triggered {}
+    condition has_hero(this_army, "Beowulf") and owns_town(current, "Lurker's Den")
+    question <text, 115 letters>
+    completion {}
+
+# object 1570, seers_hut, row 25, column 44, level 1
+
+at 0 0x0001eb01
+quest "Hut of Many Eyes"
+    log <text, 39 letters>
+    proposal <text, 205 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition has_artifact(this_army, gias_gems)
+    question <text, 270 letters>
+    completion {
+        rem_artifact(this_army, gias_gems)
+        give_creature(this_army, cyclops, 10)
+        rem_event
+    }
+    completed <text, 35 letters>

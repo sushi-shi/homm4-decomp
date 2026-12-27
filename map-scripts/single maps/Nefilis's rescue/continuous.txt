@@ -1,0 +1,6 @@
+at 0 0x000002bc
+continuous "Losing Nefilis."
+if (is_imprisoned("Nefilis")) {
+    text(<text, 93 letters>)
+    lose(red)
+}

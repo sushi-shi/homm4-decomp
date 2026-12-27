@@ -60,6 +60,81 @@ pub fn show(file: &[u8]) -> Result<String, Failure> {
     Ok(lines.join("\n"))
 }
 
+/// What the text form writes in front of the name of something: an event, a hero, a town, a map or a variable.
+const NAMES: [&str; 14] = [
+    "timed ",
+    "triggerable ",
+    "continuous ",
+    "placed ",
+    "quest ",
+    "has_hero(",
+    "is_dead(",
+    "is_imprisoned(",
+    "owns_hero(",
+    "owns_town(",
+    "detonate(",
+    "gosub(",
+    "hero ",
+    "$",
+];
+
+/// The text form without what the maker of the map wrote for the players. Only the names stay, because scripts find things
+/// by them. All else between quotation marks becomes its length:
+///
+/// ```text
+/// message "They work on it."      message <text, 16 letters>
+/// has_hero(this_army, "Emilia")   has_hero(this_army, "Emilia")
+/// ```
+pub fn without_texts(text: &str) -> String {
+    let mut new = String::with_capacity(text.len());
+    for line in text.split_inclusive('\n') {
+        let mut rest = line;
+        while let Some(start) = rest.find('"') {
+            let (before, quoted) = rest.split_at(start);
+            let (letters, length) = quoted_length(quoted);
+            new.push_str(before);
+            if letters == 0 || is_name(before) || line.starts_with("# map ") {
+                new.push_str(&quoted[..length]);
+            } else {
+                new.push_str(&format!("<text, {letters} letter{}>", if letters == 1 { "" } else { "s" }));
+            }
+            rest = &quoted[length..];
+        }
+        new.push_str(rest);
+    }
+    new
+}
+
+/// Whether the text behind these words is a name: the last argument of a condition or action of [`NAMES`], or the word itself.
+fn is_name(before: &str) -> bool {
+    NAMES.iter().any(|word| {
+        before.rfind(word).is_some_and(|at| {
+            let (front, between) = (&before[..at], &before[at + word.len()..]);
+            let whole = !front.ends_with(|letter: char| letter.is_ascii_alphanumeric() || letter == '_');
+            // A player or an army can stand in between: `owns_town(red, "Stronghold")`.
+            let argument = word.ends_with('(')
+                && between.strip_suffix(", ").is_some_and(|one| !one.contains(['(', ')', ',', '"']));
+            whole && (between.is_empty() || argument)
+        })
+    })
+}
+
+/// How many letters stand between the quotation marks at the start of a text, and how long they are with them.
+fn quoted_length(text: &str) -> (usize, usize) {
+    let (mut letters, mut at) = (0, 1);
+    let bytes = text.as_bytes();
+    while let Some(&byte) = bytes.get(at) {
+        at += match (byte, bytes.get(at + 1)) {
+            (b'"', _) => return (letters, at + 1),
+            (b'\\', Some(b'x')) => 4,
+            (b'\\', _) => 2,
+            _ => 1,
+        };
+        letters += 1;
+    }
+    (letters, text.len())
+}
+
 fn describe(holder: &Holder<'_>, objects: &[Object<'_>]) -> String {
     let (number, hero) = match holder {
         Holder::Map => return "the map".to_owned(),

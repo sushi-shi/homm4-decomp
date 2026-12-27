@@ -1,0 +1,6 @@
+at 0 0x0000026d
+continuous "Win event."
+if (owns_town(current, "North Ford") and owns_town(current, "South Bend")) {
+    text(<text, 150 letters>)
+    win(current)
+}

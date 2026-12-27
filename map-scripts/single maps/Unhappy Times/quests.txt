@@ -1,0 +1,100 @@
+# object 326, seers_hut, row 100, column 191, level 0
+
+at 0 0x000067f3
+quest "Igloo"
+    log <text, 123 letters>
+    proposal <text, 233 letters>
+    progress <text, 144 letters>
+    triggered {}
+    condition materials(current, gold) >= 20000 and materials(current, wood) >= 20 and materials(current, ore) >= 20
+    question <text, 187 letters>
+    completion {
+        give_material(current, crystal 20 sulfur 20 mercury 20 gems 20)
+    }
+    completed <text, 97 letters>
+
+# object 2070, seers_hut, row 32, column 144, level 0
+
+at 0 0x000248dc
+quest "Rebel's Hidehout"
+    log <text, 79 letters>
+    proposal <text, 245 letters>
+    progress <text, 79 letters>
+    triggered {}
+    condition creatures(this_army, waspwort) >= 3 and creatures(this_army, mantis) >= 3
+    question <text, 135 letters>
+    completion {
+        take_creature(this_army, waspwort, 3)
+        take_creature(this_army, mantis, 3)
+        give_material(current, gold 30000 gems 10)
+    }
+    completed <text, 97 letters>
+
+# object 2081, quest_gate, row 53, column 124, level 0
+
+at 0 0x00024f1e
+quest "Northestern Gate"
+    log <text, 30 letters>
+    proposal <text, 177 letters>
+    progress <text, 46 letters>
+    triggered {}
+    condition exp_level(this_army_any) >= 18
+
+# object 2123, seers_hut, row 96, column 22, level 0
+
+at 0 0x00025be5
+quest "Sleeping at Sea"
+    log <text, 100 letters>
+    proposal <text, 225 letters>
+    progress <text, 60 letters>
+    triggered {}
+    condition player(current) == $Sea_Monster
+    question ""
+    completion {
+        text(<text, 142 letters>) with {
+            inc_max_mana(this_army_any, 25, lasting)
+        }
+    }
+    completed <text, 97 letters>
+
+# object 4737, seers_hut, row 121, column 32, level 0
+
+at 0 0x00055ee7
+quest "Northeast Swamp"
+    log <text, 66 letters>
+    proposal <text, 248 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition creatures(this_army, waspwort) >= 6
+    question <text, 185 letters>
+    completion {
+        take_creature(this_army, waspwort, 6)
+        give_material(current, gold 45000 gems 40)
+    }
+    completed <text, 110 letters>
+
+# object 6085, seers_hut, row 192, column 111, level 0
+
+at 0 0x0006c6fb
+quest "Mushrooms Galore"
+    log <text, 64 letters>
+    proposal <text, 260 letters>
+    progress <text, 89 letters>
+    triggered {}
+    condition creatures(this_army, mantis) >= 6
+    question <text, 189 letters>
+    completion {
+        take_creature(this_army, mantis, 6)
+        give_material(current, gold 40000 gems 20)
+    }
+    completed <text, 83 letters>
+
+# object 6607, quest_gate, row 174, column 67, level 0
+
+at 0 0x00075aa3
+quest "WesternPlains"
+    log <text, 31 letters>
+    proposal <text, 120 letters>
+    progress <text, 47 letters>
+    triggered {}
+    condition exp_level(this_army_most_powerful) >= 12

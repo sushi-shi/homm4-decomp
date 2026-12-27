@@ -1,0 +1,66 @@
+at 0 0x000000ce
+timed "Starting event." day 1 for red blue green orange purple teal
+    message <text, 125 letters>
+{}
+
+# object 465, town, row 79, column 22, level 0
+
+at 0 0x00007816
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2000 wood 5 ore 5 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    {
+        give_creature(garrison, squire, 15)
+        give_creature(garrison, ballista, 5)
+    }
+}
+
+# object 468, town, row 20, column 80, level 0
+
+at 0 0x00007a44
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2000 wood 5 ore 5 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    give_creature(garrison, imp, 20)
+    give_creature(garrison, cerberus, 5)
+}
+
+# object 482, town, row 65, column 129, level 0
+
+at 0 0x00007f1b
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2000 wood 5 ore 5 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    give_creature(garrison, berserker, 15)
+    give_creature(garrison, nomad, 3)
+}
+
+# object 483, town, row 114, column 66, level 0
+
+at 0 0x000080b7
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2000 wood 5 ore 5 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    give_creature(garrison, dwarf, 15)
+    give_creature(garrison, mage, 5)
+}
+
+# object 484, town, row 64, column 50, level 0
+
+at 0 0x00008252
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2000 wood 5 ore 5 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    give_creature(garrison, wolf, 15)
+    give_creature(garrison, elf, 7)
+}
+
+# object 564, town, row 86, column 83, level 0
+
+at 0 0x0000a06f
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2000 wood 5 ore 5 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    give_creature(garrison, orc, 15)
+    give_creature(garrison, medusa, 5)
+}

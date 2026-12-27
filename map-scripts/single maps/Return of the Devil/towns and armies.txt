@@ -1,0 +1,8 @@
+# hero "Mephisto" of object 659, army, row 33, column 68, level 1
+
+at 0 0x0000c99d
+lose_combat for everybody
+{
+    text(<text, 337 letters>)
+    win(opposing)
+}

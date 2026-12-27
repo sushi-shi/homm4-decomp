@@ -1,0 +1,17 @@
+# object 1795, carryover_hero, row 5, column 39, level 0
+
+at 1 0x00024bff
+lose_combat for everybody
+{
+    text(<text, 71 letters>)
+    lose(owner)
+}
+
+# object 1797, carryover_hero, row 5, column 40, level 0
+
+at 1 0x00024d7d
+lose_combat for everybody
+{
+    text(<text, 70 letters>)
+    lose(owner)
+}

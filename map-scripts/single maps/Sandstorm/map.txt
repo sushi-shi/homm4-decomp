@@ -1,0 +1,10 @@
+version 29, expansion 2, 152 x 152 x 1, seed of the terrain 0x4cad
+name Sandstorm
+difficulty 1, standard victory false, for several people false
+  colour 0: computer 0, towns [5]
+  colour 1: human 0, towns [1]
+  colour 5: computer 0, towns [3]
+  team [0]
+  team [5]
+  team [1]
+events: 0 timed, 0 triggerable, 2 continuous, 0 placed

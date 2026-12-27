@@ -1,0 +1,35 @@
+at 0 0x000002d9
+timed "Timed Event" day 1 for red blue green orange purple teal humans
+    message <text, 577 letters>
+{}
+
+at 0 0x00000556
+timed "Timed Event" day 8 for red blue green orange purple teal humans
+    message <text, 481 letters>
+{}
+
+at 0 0x00000773
+timed "Timed Event" day 15 for red blue green orange purple teal humans
+    message <text, 587 letters>
+    gives gold -5
+{}
+
+at 0 0x000009fa
+timed "Timed Event" day 22 for red blue green orange purple teal humans
+    message <text, 630 letters>
+{}
+
+at 0 0x00000cac
+timed "Timed Event" day 50 for red blue green orange purple teal humans
+    message <text, 594 letters>
+{}
+
+at 0 0x00000f3a
+timed "Timed Event" day 78 for red blue green orange purple teal humans
+    message <text, 357 letters>
+{}
+
+at 0 0x000010db
+timed "Timed Event" day 106 for red blue green orange purple teal humans
+    message <text, 243 letters>
+{}

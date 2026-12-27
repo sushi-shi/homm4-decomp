@@ -1,0 +1,45 @@
+# object 364, quest_guard, row 107, column 58, level 0
+
+at 3 0x00009818
+quest "Barbarian Toll gate 2"
+    log <text, 24 letters>
+    proposal <text, 126 letters>
+    progress <text, 85 letters>
+    triggered {}
+    condition materials(current, gold) >= 6000
+    question <text, 47 letters>
+    completion take_material(current, gold 6000)
+
+# object 2497, quest_gate, row 33, column 99, level 1
+
+at 3 0x0003041b
+quest "Waerjak gate"
+    log <text, 22 letters>
+    proposal ""
+    progress <text, 45 letters>
+    triggered {}
+    condition has_hero(this_army, "Waerjak") and total_heroes(this_army) == 1
+
+# object 2691, quest_guard, row 81, column 66, level 0
+
+at 3 0x00033e77
+quest "Wizard gate"
+    log <text, 22 letters>
+    proposal <text, 137 letters>
+    progress <text, 64 letters>
+    triggered {}
+    condition creatures(this_army, orc) >= 40
+    question <text, 56 letters>
+    completion take_creature(this_army, orc, 40)
+
+# object 2781, quest_guard, row 59, column 39, level 0
+
+at 3 0x00035893
+quest "Broke Barbarian gate"
+    log <text, 35 letters>
+    proposal <text, 129 letters>
+    progress <text, 40 letters>
+    triggered {}
+    condition materials(current, gold) >= 5000 and materials(current, gold) >= 12
+    question <text, 91 letters>
+    completion take_material(current, gold 5000 wood 12)

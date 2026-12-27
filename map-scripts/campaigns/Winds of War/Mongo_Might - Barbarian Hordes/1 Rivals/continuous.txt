@@ -1,0 +1,27 @@
+at 0 0x00001802
+continuous "Check for computer win 1"
+if (owns_town(orange, "South Landing") or owns_town(purple, "South Landing")) {
+    text(<text, 125 letters>)
+    lose(red)
+}
+
+at 0 0x000018fa
+continuous "Check for computer win 2"
+if (owns_town(orange, "Northaven") and owns_town(orange, "Pine River")) {
+    text(<text, 214 letters>)
+    lose(red)
+}
+
+at 0 0x00001a45
+continuous "Check for ownership of Outpost"
+if (owns_town(red, "Outpost")) {
+    text(<text, 249 letters>)
+    rem_event
+}
+
+at 0 0x00001b9e
+continuous "Check for player win"
+if ((owns_town(red, "Northaven") and owns_town(red, "Pine River")) and is_eliminated(orange)) {
+    text(<text, 307 letters>)
+    win(red)
+}

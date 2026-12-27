@@ -1,0 +1,9 @@
+at 0 0x00000181
+timed "Starting event." day 1 for red blue green orange purple teal
+    message <text, 580 letters>
+text("")
+
+at 0 0x00000408
+timed "Note from Tor brother." day 2 for red blue green orange purple teal
+    message <text, 756 letters>
+rem_event

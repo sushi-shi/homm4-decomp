@@ -1,0 +1,8 @@
+# hero "Cronx" of object 598, army, row 67, column 39, level 0
+
+at 0 0x0000b91c
+lose_combat for everybody
+if (is_color(opposing, purple)) {
+    text(<text, 248 letters>)
+    win(opposing)
+}

@@ -1,0 +1,35 @@
+# object 83, garrison, row 64, column 126, level 0
+
+at 2 0x00006638
+begin_combat for everybody
+{
+    text(<text, 211 letters>)
+    lose(opposing)
+}
+
+# object 2325, town, row 55, column 52, level 0
+
+at 2 0x0002c0ee
+lose_combat for everybody
+{
+    give_material(opposing, gold 2000 wood 10 ore 10 crystal 5 sulfur 5)
+    rem_event
+}
+
+# object 2344, carryover_hero, row 91, column 17, level 0
+
+at 2 0x0002c737
+lose_combat for everybody
+{
+    text(<text, 71 letters>)
+    lose(owner)
+}
+
+# object 2345, carryover_hero, row 90, column 18, level 0
+
+at 2 0x0002c86a
+lose_combat for everybody
+{
+    text(<text, 70 letters>)
+    lose(owner)
+}

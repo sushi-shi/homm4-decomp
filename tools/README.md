@@ -50,6 +50,7 @@ target/release/homm4-oracle show DATA/text.h4r table.skills.h4d              # a
 target/release/homm4-oracle extract DATA/text.h4r table.skills.h4d skills.h4d
 target/release/homm4-oracle dump DATA/heroes4.h4r terrain.grass.1.1.h4d grass.png
 target/release/homm4-oracle scripts MAPS/Name.h4c > name.txt                 # the scripts of a campaign as text
+target/release/homm4-oracle scripts --without-texts MAPS/Name.h4c            # only the logic; map-scripts/ is written like this
 target/release/homm4-oracle compile name.txt New.h4c MAPS/Name.h4c           # the campaign with the scripts of a text
 target/release/homm4-oracle scripts --check DATA MAPS                        # every script as text and back
 target/release/homm4-oracle rebuild DATA MAPS                                # everything taken apart, put together and compared

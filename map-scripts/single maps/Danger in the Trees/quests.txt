@@ -1,0 +1,25 @@
+# object 543, seers_hut, row 19, column 36, level 0
+
+at 0 0x0000ac8d
+quest "Zodiac Tower"
+    log <text, 69 letters>
+    proposal <text, 198 letters>
+    progress <text, 122 letters>
+    triggered {}
+    condition player(current) == $Faerie_Dragons
+    question <text, 189 letters>
+    completion inc_damage(this_army_any, 35, lasting)
+    completed <text, 97 letters>
+
+# object 1217, seers_hut, row 45, column 39, level 0
+
+at 0 0x0001728d
+quest "Mysterious Growth"
+    log <text, 52 letters>
+    proposal <text, 220 letters>
+    progress <text, 79 letters>
+    triggered {}
+    condition player(current) == $Black_Dragons
+    question <text, 162 letters>
+    completion inc_max_hp(this_army_any, 50, lasting)
+    completed <text, 110 letters>

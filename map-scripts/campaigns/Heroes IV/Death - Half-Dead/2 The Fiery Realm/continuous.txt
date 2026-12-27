@@ -1,0 +1,5 @@
+at 1 0x00003051
+continuous "Win"
+{
+    if (owns_hero(current, "Kalibarr")) win(red)
+}

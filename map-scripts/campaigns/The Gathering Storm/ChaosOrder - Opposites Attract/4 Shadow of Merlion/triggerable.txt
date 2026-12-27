@@ -1,0 +1,9 @@
+# object 1026, creature_dwelling, row 52, column 118, level 0
+
+at 3 0x0001396a
+triggerable "Give dragon cave to player" for nobody
+    message <text, 482 letters>
+{
+    change_owner(red)
+    rem_event
+}

@@ -1,0 +1,10 @@
+at 0 0x0000047f
+placed "Reinforcements" for red blue green orange purple teal humans
+gosub("Breach at the gate.")
+
+at 0 0x000004cf
+placed "Spies!" for red blue green orange purple teal
+{
+    text(<text, 125 letters>)
+    rem_event
+}

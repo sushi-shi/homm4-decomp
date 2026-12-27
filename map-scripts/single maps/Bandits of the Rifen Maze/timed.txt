@@ -1,0 +1,58 @@
+at 0 0x000001f5
+timed "Starting event" day 1 for red blue green orange purple teal
+    message <text, 167 letters>
+{}
+
+at 0 0x000002db
+timed "Lose event" day 121 for red blue green orange purple teal
+{
+    text(<text, 162 letters>)
+    lose(current)
+}
+
+# object 3600, town, row 73, column 9, level 0
+
+at 0 0x00040372
+timed "Comp bonus" day 7 every 7 for red orange computers
+    gives gold 2000 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, orc, 15)
+    give_creature(garrison, bandit, 25)
+}
+
+# object 3604, town, row 72, column 141, level 0
+
+at 0 0x00040a46
+timed "Comp bonus." day 7 every 7 for red orange computers
+    gives gold 2000 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, medusa, 5)
+    give_creature(garrison, orc, 10)
+}
+
+# object 4423, army, row 79, column 76, level 0
+
+at 0 0x00052d1c
+timed "Creature bonus" day 28 every 28 for everybody computers
+{
+    give_creature(this_army, black_dragon, 2)
+    give_creature(this_army, bandit, 40)
+}
+
+# object 4425, army, row 74, column 72, level 0
+
+at 0 0x00052fcd
+timed "Bonus Creatures." day 28 every 28 for everybody computers
+{
+    give_creature(this_army, frenzied_gnasher, 2)
+    give_creature(this_army, bandit, 50)
+}
+
+# object 4595, army, row 75, column 79, level 0
+
+at 0 0x000568ba
+timed "Bonus Creatures." day 28 every 28 for everybody computers
+{
+    give_creature(this_army, hydra, 3)
+    give_creature(this_army, medusa, 13)
+}

@@ -1,0 +1,24 @@
+# object 2, town, row 111, column 41, level 0
+
+at 0 0x00005565
+lose_combat for everybody
+if (is_color(opposing, purple)) {
+    text(<text, 954 letters>)
+    rem_event
+}
+
+# object 4, town, row 92, column 65, level 0
+
+at 0 0x00005bdd
+lose_combat for everybody
+if (is_color(opposing, purple)) {
+    text(<text, 1592 letters>)
+    detonate("Chaos town bomb")
+    rem_event
+}
+
+# hero "Elwin" of object 3397, army, row 146, column 75, level 0
+
+at 0 0x00041541
+lose_combat for everybody
+lose(purple)

@@ -1,0 +1,19 @@
+at 0 0x00000432
+timed "Starting text 1" day 1 for red blue green orange purple teal
+    message <text, 1554 letters>
+{}
+
+at 0 0x00000a84
+timed "Starting text 2" day 1 for red blue green orange purple teal
+    message <text, 3017 letters>
+{}
+
+at 0 0x0000168d
+timed "Elwin's \"apple\" test" day 5 for red blue green orange purple teal
+    message <text, 1727 letters>
+{}
+
+at 0 0x00001d91
+timed "Dolphin Jump - the place to be" day 7 for red blue green orange purple teal
+    message <text, 2277 letters>
+{}

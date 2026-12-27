@@ -1,0 +1,33 @@
+# object 3878, quest_guard, row 93, column 128, level 0
+
+at 6 0x00048ee1
+quest "Emilia's Gate"
+    log <text, 23 letters>
+    proposal <text, 92 letters>
+    progress <text, 16 letters>
+    triggered {}
+    condition has_hero(this_army, "Emilia")
+    question <text, 98 letters>
+    completion {}
+
+# object 5103, quest_gate, row 48, column 108, level 1
+
+at 6 0x0005fd2c
+quest "Mazzak Gate"
+    log <text, 50 letters>
+    proposal <text, 58 letters>
+    progress <text, 50 letters>
+    triggered {}
+    condition has_hero(this_army, "Solymr") and owns_town(current, "Mazzak")
+
+# object 5117, quest_guard, row 77, column 19, level 1
+
+at 6 0x0006090b
+quest "Ghostly Woman's Tower"
+    log <text, 63 letters>
+    proposal <text, 1774 letters>
+    progress <text, 540 letters>
+    triggered {}
+    condition has_hero(this_army, "Solymr") and creatures(this_army, earth_elemental) >= 6
+    question <text, 133 letters>
+    completion rem_event

@@ -1,0 +1,71 @@
+# object 542, quest_gate, row 134, column 77, level 0
+
+at 0 0x0000ba4e
+quest "Barbarian Gate."
+    log <text, 44 letters>
+    proposal <text, 120 letters>
+    progress <text, 71 letters>
+    triggered {}
+    condition has_hero(this_army, "Pratath") and has_hero(this_army, "Ryanthis") and has_hero(this_army, "Timin") or is_computer(current)
+
+# object 635, quest_gate, row 55, column 102, level 1
+
+at 0 0x0000d74c
+quest "Old Heroes Gate."
+    log <text, 64 letters>
+    proposal <text, 126 letters>
+    progress <text, 71 letters>
+    triggered {}
+    condition has_hero(this_army, "Pratath") and has_hero(this_army, "Ryanthis") and has_hero(this_army, "Timin") and total_creatures(this_army) == 0
+
+# object 704, seers_hut, row 85, column 115, level 0
+
+at 0 0x0000eba8
+quest "Angry Farmer."
+    log <text, 76 letters>
+    proposal <text, 208 letters>
+    progress <text, 47 letters>
+    triggered {}
+    condition owns_town(blue, "Dark Forest") and owns_town(blue, "Green Grass")
+    question ""
+    completion {
+        text(<text, 132 letters>)
+        give_artifact(this_army, armor_of_light)
+    }
+    completed <text, 39 letters>
+
+# object 958, quest_gate, row 53, column 47, level 0
+
+at 0 0x00013db8
+quest "Barbarian Gate."
+    log <text, 44 letters>
+    proposal <text, 120 letters>
+    progress <text, 71 letters>
+    triggered {}
+    condition has_hero(this_army, "Pratath") and has_hero(this_army, "Ryanthis") and has_hero(this_army, "Timin")
+
+# object 2254, quest_gate, row 13, column 75, level 0
+
+at 0 0x0002d72a
+quest "Tethyra gate."
+    log <text, 83 letters>
+    proposal <text, 242 letters>
+    progress <text, 107 letters>
+    triggered {}
+    condition (has_hero(this_army, "Pratath") and has_hero(this_army, "Ryanthis") and has_hero(this_army, "Timin")) and is_eliminated(purple)
+
+# object 2282, seers_hut, row 67, column 20, level 0
+
+at 0 0x0002e575
+quest "Old Pirate request."
+    log <text, 100 letters>
+    proposal <text, 196 letters>
+    progress <text, 53 letters>
+    triggered {}
+    condition creatures(this_army, pirate) >= 16
+    question <text, 44 letters>
+    completion {
+        take_creature(this_army, pirate, 16)
+        detonate("Back way in.")
+    }
+    completed <text, 53 letters>

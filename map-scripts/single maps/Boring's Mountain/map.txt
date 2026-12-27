@@ -1,0 +1,8 @@
+version 27, expansion 0, 152 x 152 x 2, seed of the terrain 0x64d4
+name Boring's Mountain
+difficulty 1, standard victory true, for several people false
+  colour 0: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 1: human 0, towns [0, 1, 2, 3, 4, 5]
+  team [0]
+  team [1]
+events: 1 timed, 0 triggerable, 0 continuous, 0 placed

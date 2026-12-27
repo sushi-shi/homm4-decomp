@@ -1,0 +1,13 @@
+at 7 0x00001568
+continuous "Tharj tried to assasinate."
+if ($tharj + 3 == day) {
+    text(<text, 1291 letters>)
+    rem_event
+}
+
+at 7 0x00001adb
+continuous "Troops Morn Tharj."
+if ($tharj + 5 == day) {
+    text(<text, 691 letters>)
+    rem_event
+}

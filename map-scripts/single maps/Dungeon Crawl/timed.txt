@@ -1,0 +1,41 @@
+at 0 0x00000143
+timed "First day event." day 1 for red blue green orange purple teal
+    message <text, 263 letters>
+{}
+
+at 0 0x0000028b
+timed "Volcanic Eruption." day 15 for red blue green orange purple teal
+    message <text, 171 letters>
+{
+    detonate("Volcanic eruption.")
+}
+
+# object 1132, town, row 22, column 82, level 0
+
+at 0 0x00014fd8
+timed "Comp bonus." day 7 every 7 for blue computers
+    gives gold 1000 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{}
+
+# object 2599, town, row 48, column 62, level 1
+
+at 0 0x0003149d
+timed "Comp bonus." day 7 every 7 for everybody humans
+    gives gold 2000 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{}
+
+# object 2724, town, row 65, column 115, level 0
+
+at 0 0x00034444
+timed "Comp Bonus." day 7 every 14 for blue computers
+{
+    give_creature(garrison, ghost, 10)
+    give_creature(garrison, vampire, 2)
+}
+
+# object 3049, random_town, row 109, column 44, level 0
+
+at 0 0x00039c18
+timed "Reinforcements." day 14 every 14 for red humans
+    message <text, 85 letters>
+give_creature(garrison, champion, 3)

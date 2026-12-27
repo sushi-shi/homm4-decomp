@@ -1,0 +1,67 @@
+at 0 0x000013fd
+placed "Barrow one found" for red blue green orange purple teal humans
+{
+    text(<text, 34 letters>)
+    set_bool($Barrow_number_one, true)
+    rem_event
+}
+
+at 0 0x00001494
+placed "Barrow three found" for red blue green orange purple teal humans
+{
+    text(<text, 34 letters>)
+    set_bool($Burrow_three_found, true)
+    rem_event
+}
+
+at 0 0x0000152e
+placed "Barrow two found" for red blue green orange purple teal humans
+{
+    text(<text, 34 letters>)
+    set_bool($Barrow_two_found, true)
+    rem_event
+}
+
+at 0 0x000015c4
+placed "Burrow five found" for red blue green orange purple teal humans
+{
+    text(<text, 34 letters>)
+    set_bool($Found_fifth_barrow, true)
+    rem_event
+}
+
+at 0 0x0000165d
+placed "Burrow four found" for red blue green orange purple teal humans
+{
+    text(<text, 34 letters>)
+    set_bool($Burrow_four_found, true)
+    rem_event
+}
+
+at 0 0x000016f5
+placed "First gate blowup" for red blue green orange purple teal humans
+if (is_human(current) and has_artifact(this_army, amulet_of_fear)) {
+    detonate("First Gate Blowup")
+    rem_event
+}
+
+at 0 0x00001788
+placed "Fourth Gate Blowup" for red blue green orange purple teal humans
+if (is_human(current) and has_artifact(this_army, hideous_mask) and has_artifact(this_army, wand_of_animate_dead)) {
+    detonate("Fourth Gate Blowup")
+    rem_event
+}
+
+at 0 0x00001834
+placed "Second Gate Blowup" for red blue green orange purple teal humans
+if (is_human(current) and has_artifact(this_army, amulet_of_the_undertaker)) {
+    detonate("Second Gate Blowup")
+    rem_event
+}
+
+at 0 0x000018c9
+placed "Third Gate Blowup" for red blue green orange purple teal humans
+if (is_human(current) and has_artifact(this_army, wand_of_curse)) {
+    detonate("Third Gate Blowup")
+    rem_event
+}

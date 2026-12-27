@@ -1,0 +1,8 @@
+# object 5571, town, row 42, column 44, level 1
+
+at 6 0x0006ade8
+triggerable "Solymr gets town" for everybody
+{
+    change_owner(purple)
+    rem_event
+}

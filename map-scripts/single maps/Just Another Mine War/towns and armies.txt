@@ -1,0 +1,95 @@
+# object 137, mine, row 35, column 71, level 0
+
+at 0 0x000033c5
+lose_combat for everybody
+if ((is_color(opposing, red) or is_color(opposing, green)) or is_color(opposing, orange)) {
+    text(<text, 61 letters>)
+    set_num($captured_crystal_mine_counter, $captured_crystal_mine_counter + 1)
+} else {
+    text(<text, 61 letters>)
+    set_num($captured_crystal_mine_counter, $captured_crystal_mine_counter - 1)
+}
+
+# object 1360, mine, row 92, column 31, level 0
+
+at 0 0x0001a798
+lose_combat for everybody
+if (is_color(opposing, blue) or is_color(opposing, teal) or is_color(opposing, purple)) {
+    text(<text, 60 letters>)
+    set_num($captured_sulfur_mine_counter, $captured_sulfur_mine_counter + 1)
+} else {
+    text(<text, 59 letters>)
+    set_num($captured_sulfur_mine_counter, $captured_sulfur_mine_counter - 1)
+}
+
+# object 1445, mine, row 109, column 76, level 0
+
+at 0 0x0001d241
+lose_combat for everybody
+if (is_color(opposing, blue) or is_color(opposing, teal) or is_color(opposing, purple)) {
+    text(<text, 60 letters>)
+    set_num($captured_sulfur_mine_counter, $captured_sulfur_mine_counter + 1)
+} else {
+    text(<text, 59 letters>)
+    set_num($captured_sulfur_mine_counter, $captured_sulfur_mine_counter - 1)
+}
+
+# object 1451, mine, row 130, column 89, level 0
+
+at 0 0x0001d6ce
+lose_combat for everybody
+if (is_color(opposing, blue) or is_color(opposing, teal) or is_color(opposing, purple)) {
+    text(<text, 60 letters>)
+    set_num($captured_sulfur_mine_counter, $captured_sulfur_mine_counter + 1)
+} else {
+    text(<text, 59 letters>)
+    set_num($captured_sulfur_mine_counter, $captured_sulfur_mine_counter - 1)
+}
+
+# object 1668, mine, row 48, column 79, level 0
+
+at 0 0x00021aee
+lose_combat for everybody
+if ((is_color(opposing, red) or is_color(opposing, green)) or is_color(opposing, orange)) {
+    text(<text, 61 letters>)
+    set_num($captured_crystal_mine_counter, $captured_crystal_mine_counter + 1)
+} else {
+    text(<text, 61 letters>)
+    set_num($captured_crystal_mine_counter, $captured_crystal_mine_counter - 1)
+}
+
+# object 2247, mine, row 88, column 124, level 0
+
+at 0 0x0002d1fc
+lose_combat for everybody
+if ((is_color(opposing, red) or is_color(opposing, green)) or is_color(opposing, orange)) {
+    text(<text, 61 letters>)
+    set_num($captured_crystal_mine_counter, $captured_crystal_mine_counter + 1)
+} else {
+    text(<text, 61 letters>)
+    set_num($captured_crystal_mine_counter, $captured_crystal_mine_counter - 1)
+}
+
+# object 2306, mine, row 69, column 122, level 0
+
+at 0 0x0002e783
+lose_combat for everybody
+if ((is_color(opposing, red) or is_color(opposing, green)) or is_color(opposing, orange)) {
+    text(<text, 61 letters>)
+    set_num($captured_crystal_mine_counter, $captured_crystal_mine_counter + 1)
+} else {
+    text(<text, 61 letters>)
+    set_num($captured_crystal_mine_counter, $captured_crystal_mine_counter - 1)
+}
+
+# object 2684, mine, row 66, column 24, level 0
+
+at 0 0x00035481
+lose_combat for everybody
+if (is_color(opposing, blue) or is_color(opposing, teal) or is_color(opposing, purple)) {
+    text(<text, 60 letters>)
+    set_num($captured_sulfur_mine_counter, $captured_sulfur_mine_counter + 1)
+} else {
+    text(<text, 59 letters>)
+    set_num($captured_sulfur_mine_counter, $captured_sulfur_mine_counter - 1)
+}

@@ -1,0 +1,10 @@
+version 29, expansion 1, 76 x 76 x 2, seed of the terrain 0x16f9
+name Three Queens
+difficulty 2, standard victory true, for several people false
+  colour 0: human 0, towns [1]
+  colour 1: human 0, towns [5]
+  colour 2: human 0, towns [2]
+  team [1]
+  team [0]
+  team [2]
+events: 3 timed, 0 triggerable, 0 continuous, 1 placed

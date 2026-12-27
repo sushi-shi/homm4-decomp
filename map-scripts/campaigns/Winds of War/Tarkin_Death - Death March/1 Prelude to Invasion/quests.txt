@@ -1,0 +1,71 @@
+# object 2805, seers_hut, row 100, column 91, level 0
+
+at 0 0x00033890
+quest "Carryover trade"
+    log <text, 263 letters>
+    proposal <text, 625 letters>
+    progress <text, 46 letters>
+    triggered {}
+    condition has_artifact(this_army, wand_of_animate_dead) and has_artifact(this_army, hideous_mask) and has_artifact(this_army, wand_of_curse) and has_artifact(this_army, amulet_of_the_undertaker) and has_artifact(this_army, amulet_of_fear) and has_hero(this_army, "Baron Von Tarkin")
+    question <text, 133 letters>
+    completion {
+        rem_artifact(this_army, hideous_mask, wand_of_curse, amulet_of_the_undertaker, wand_of_animate_dead, amulet_of_fear)
+        give_artifact(this_army, dwarven_hammer, dwarven_shield, ring_of_protection)
+    }
+    completed <text, 115 letters>
+
+# object 3260, quest_gate, row 34, column 56, level 0
+
+at 0 0x0003d09a
+quest "Hero Gate"
+    log <text, 43 letters>
+    proposal <text, 128 letters>
+    progress <text, 80 letters>
+    triggered {}
+    condition is_human(current) and total_creatures(this_army) == 0
+
+# object 3308, seers_hut, row 56, column 92, level 0
+
+at 0 0x0003e179
+quest "Hermit with a friend"
+    log <text, 92 letters>
+    proposal <text, 119 letters>
+    progress <text, 76 letters>
+    triggered {}
+    condition materials(current, gold) >= 3000 and materials(current, ore) >= 20
+    question <text, 78 letters>
+    completion {
+        take_material(current, gold 3000 ore 20)
+        give_creature(this_army, dark_champion, 1)
+    }
+    completed <text, 39 letters>
+
+# object 3386, quest_gate, row 95, column 37, level 0
+
+at 0 0x00040144
+quest "Hero Gate"
+    log <text, 43 letters>
+    proposal <text, 128 letters>
+    progress <text, 80 letters>
+    triggered {}
+    condition is_human(current) and total_creatures(this_army) == 0
+
+# object 3387, quest_gate, row 76, column 22, level 0
+
+at 0 0x000402cc
+quest "Hero Gate"
+    log <text, 43 letters>
+    proposal <text, 128 letters>
+    progress <text, 80 letters>
+    triggered {}
+    condition is_human(current) and total_creatures(this_army) == 0
+
+# object 3388, quest_gate, row 15, column 83, level 0
+
+at 0 0x00040452
+quest "Hero Gate"
+    log <text, 43 letters>
+    proposal <text, 128 letters>
+    progress <text, 80 letters>
+    triggered {}
+    condition is_human(current) and total_creatures(this_army) == 0

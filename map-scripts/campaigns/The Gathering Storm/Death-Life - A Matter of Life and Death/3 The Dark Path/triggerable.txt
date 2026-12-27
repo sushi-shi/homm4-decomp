@@ -1,0 +1,3 @@
+at 2 0x0000044d
+triggerable "Clear way to the Life shield"
+detonate("Open way to Life Shield")

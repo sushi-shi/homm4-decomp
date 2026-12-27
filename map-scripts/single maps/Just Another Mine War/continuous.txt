@@ -1,0 +1,13 @@
+at 0 0x00000749
+continuous "Blue/allies controls all sulfur mines - wins"
+if ($captured_sulfur_mine_counter == 4) {
+    text(<text, 17 letters>)
+    win(blue)
+}
+
+at 0 0x000007de
+continuous "Red/allies controls all crystal mines - wins"
+if ($captured_crystal_mine_counter == 4) {
+    text(<text, 16 letters>)
+    win(red)
+}

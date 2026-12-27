@@ -1,0 +1,70 @@
+# object 1305, quest_guard, row 82, column 20, level 0
+
+at 1 0x00017fb6
+quest "Magical pool of power gate"
+    log <text, 55 letters>
+    proposal <text, 280 letters>
+    progress <text, 93 letters>
+    triggered {}
+    condition $Destroyed_fountain_1 and $Pool_2_is_destroyed and $Pool_3_is_destroyed and $Pool_4_is_destroyed and $Pool_5_is_destroyed
+    question ""
+    completion text(<text, 98 letters>)
+
+# object 1351, quest_gate, row 88, column 15, level 0
+
+at 1 0x000191ae
+quest "Chaos forces gate"
+    log <text, 61 letters>
+    proposal <text, 216 letters>
+    progress <text, 83 letters>
+    triggered {}
+    condition is_eliminated(red) and is_eliminated(orange)
+
+# object 1552, seers_hut, row 80, column 14, level 0
+
+at 1 0x0001db8e
+quest "Secret Tower"
+    log <text, 51 letters>
+    proposal <text, 171 letters>
+    progress <text, 82 letters>
+    triggered {}
+    condition has_hero(this_army, "Mysterio the Magnificent")
+    question ""
+    completion {
+        text(<text, 1252 letters>)
+        win(current)
+    }
+    completed ""
+
+# object 1939, seers_hut, row 97, column 73, level 0
+
+at 1 0x000255e1
+quest "Troglodyte quest"
+    log <text, 107 letters>
+    proposal <text, 369 letters>
+    progress <text, 127 letters>
+    triggered {}
+    condition materials(current, sulfur) >= 60
+    question <text, 73 letters>
+    completion {
+        take_material(current, sulfur 60)
+        give_artifact(this_army, hideous_mask)
+    }
+    completed <text, 187 letters>
+
+# object 2164, seers_hut, row 35, column 104, level 0
+
+at 1 0x00029afa
+quest "Sun worshiper trade deal"
+    log <text, 104 letters>
+    proposal <text, 247 letters>
+    progress <text, 147 letters>
+    triggered {}
+    condition has_artifact(this_army, horseshoe) and has_artifact(this_army, tavins_sling)
+    question <text, 115 letters>
+    completion {
+        rem_artifact(this_army, horseshoe, tavins_sling)
+        give_material(current, gold 3000 wood 10 ore 10)
+        give_creature(this_army, naga, 3)
+    }
+    completed <text, 116 letters>

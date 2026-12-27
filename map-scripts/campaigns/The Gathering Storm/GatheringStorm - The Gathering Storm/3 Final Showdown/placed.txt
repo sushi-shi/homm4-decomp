@@ -1,0 +1,9 @@
+at 2 0x000006f0
+placed "Choices" for red blue green orange purple teal
+    message <text, 288 letters>
+{}
+
+at 2 0x00000844
+placed "Citadel" for red blue green orange purple teal
+    message <text, 216 letters>
+{}

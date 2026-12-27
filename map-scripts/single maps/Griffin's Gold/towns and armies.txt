@@ -1,0 +1,71 @@
+# object 1436, town, row 74, column 110, level 0
+
+at 0 0x0001ac7f
+entered for orange computers
+{
+    give_creature(this_army, efreet, 11)
+    rem_event
+}
+
+# object 1437, town, row 38, column 38, level 0
+
+at 0 0x0001add6
+entered for green computers
+{
+    give_creature(this_army, monk, 12)
+    rem_event
+}
+
+# object 1438, town, row 18, column 76, level 0
+
+at 0 0x0001af33
+entered for red computers
+{
+    give_creature(this_army, vampire, 8)
+    rem_event
+}
+
+# object 1549, town, row 100, column 73, level 0
+
+at 0 0x0001d9aa
+entered for purple computers
+{
+    give_creature(this_army, genie, 6)
+    rem_event
+}
+
+# object 1566, army, row 83, column 114, level 0
+
+at 0 0x0001df8a
+begin_combat for orange computers
+{
+    inc_level(this_army_any, 10)
+    rem_event
+}
+
+# object 1567, army, row 22, column 84, level 0
+
+at 0 0x0001e12f
+begin_combat for red computers
+{
+    inc_level(this_army_any, 10)
+    rem_event
+}
+
+# object 1584, army, row 40, column 46, level 0
+
+at 0 0x0001ead0
+begin_combat for green computers
+{
+    inc_level(this_army_any, 10)
+    rem_event
+}
+
+# object 1590, army, row 101, column 80, level 0
+
+at 0 0x0001ef09
+begin_combat for purple computers
+{
+    inc_level(this_army_any, 10)
+    rem_event
+}

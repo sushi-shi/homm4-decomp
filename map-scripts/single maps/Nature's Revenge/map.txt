@@ -1,0 +1,16 @@
+version 29, expansion 2, 228 x 228 x 1, seed of the terrain 0x5d29
+name Nature's Revenge
+difficulty 3, standard victory true, for several people false
+  colour 0: computer 0, towns [2]
+  colour 1: computer 0, towns [5]
+  colour 2: human 0, towns [4]
+  colour 3: computer 0, towns [0]
+  colour 4: computer 0, towns [3]
+  colour 5: computer 0, towns [1]
+  team [2]
+  team [4]
+  team [1]
+  team [0]
+  team [5]
+  team [3]
+events: 0 timed, 0 triggerable, 0 continuous, 0 placed

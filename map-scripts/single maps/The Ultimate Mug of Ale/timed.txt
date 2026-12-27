@@ -1,0 +1,15 @@
+at 0 0x0000024e
+timed "Opening Text" day 1 for red blue green orange purple teal
+    message <text, 792 letters>
+{}
+
+at 0 0x000005a3
+timed "Disable Standard Victory Condition" day 1 for red blue green orange purple teal humans
+{
+    disable_vc(blue)
+}
+
+at 0 0x00000603
+timed "Event 2" day 6 for red blue green orange purple teal
+    message <text, 943 letters>
+set_bool($Devils, true)

@@ -1,0 +1,75 @@
+# object 538, quest_guard, row 45, column 58, level 1
+
+at 0 0x0000aade
+quest "Frunag Gate"
+    log <text, 56 letters>
+    proposal <text, 909 letters>
+    progress <text, 197 letters>
+    triggered {}
+    condition has_hero(this_army, "Waerjak") and is_eliminated(orange)
+    question ""
+    completion {
+        text(<text, 254 letters>)
+        gosub("Waerjak Town 2")
+    }
+
+# object 553, quest_guard, row 54, column 42, level 0
+
+at 0 0x0000b50b
+quest "Battlepeak Gate"
+    log <text, 58 letters>
+    proposal <text, 1169 letters>
+    progress <text, 161 letters>
+    triggered {}
+    condition has_hero(this_army, "Waerjak") and is_eliminated(purple)
+    question ""
+    completion {
+        text(<text, 739 letters>)
+        gosub("Waerjak Town 3")
+    }
+
+# object 580, quest_gate, row 25, column 51, level 0
+
+at 0 0x0000c4ba
+quest "Etched Gate"
+    log <text, 22 letters>
+    proposal <text, 122 letters>
+    progress <text, 54 letters>
+    triggered {}
+    condition has_hero(this_army, "Waerjak")
+
+# object 678, quest_guard, row 43, column 22, level 1
+
+at 0 0x0000e7ef
+quest "Kilmar Gate"
+    log <text, 53 letters>
+    proposal <text, 897 letters>
+    progress <text, 271 letters>
+    triggered {}
+    condition has_artifact(this_army, cart_of_ore) and has_hero(this_army, "Waerjak")
+    question ""
+    completion {
+        text(<text, 790 letters>)
+        gosub("Waerjak Town 1")
+        rem_artifact(this_army, cart_of_ore)
+    }
+
+# object 724, quest_gate, row 7, column 37, level 1
+
+at 0 0x0000fcc9
+quest "Etched Gate"
+    log <text, 22 letters>
+    proposal <text, 122 letters>
+    progress <text, 54 letters>
+    triggered {}
+    condition has_hero(this_army, "Waerjak")
+
+# object 730, quest_gate, row 26, column 56, level 1
+
+at 0 0x0000ff6a
+quest "Etched Gate"
+    log <text, 22 letters>
+    proposal <text, 122 letters>
+    progress <text, 54 letters>
+    triggered {}
+    condition has_hero(this_army, "Waerjak")

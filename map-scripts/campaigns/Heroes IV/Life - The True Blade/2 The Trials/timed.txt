@@ -1,0 +1,12 @@
+at 1 0x000003e1
+timed "Beginning" day 1 for red blue green orange purple teal
+    gives gold -10000
+{
+    text(<text, 1735 letters>)
+    rem_event
+}
+
+at 1 0x00000af7
+timed "Future for squire" day 12 for red blue green orange purple humans
+    message <text, 1406 letters>
+{}

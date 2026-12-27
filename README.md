@@ -82,6 +82,8 @@ wherever both projects have them.
 - [Fields whose purpose is unknown](docs/todos/unresolved-data-fields.md)
 - [Errors in the original game](docs/research/bugs.md) and its
   [file formats](docs/formats/README.md)
+- [Scripts of the game's 156 maps](map-scripts/README.md), without the texts
+  that the player reads
 
 ## Pinned executables
 

@@ -1,0 +1,3 @@
+at 0 0x00000767
+triggerable "Pirate mutiny event."
+gosub("Switching to Purple.")

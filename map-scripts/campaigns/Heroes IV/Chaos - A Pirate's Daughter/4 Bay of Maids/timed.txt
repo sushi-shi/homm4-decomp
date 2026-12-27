@@ -1,0 +1,44 @@
+at 3 0x00000406
+timed "Starting Text" day 1 for red blue green orange purple teal humans
+    message <text, 1271 letters>
+{}
+
+at 3 0x0000093b
+timed "Disable Standard Victory Condition" day 1 for red blue green orange purple teal humans
+{
+    disable_vc(orange)
+}
+
+at 3 0x0000099b
+timed "EnemyPlayerResources" day 1 every 14 for blue purple computers
+    gives gold 25000 wood 20 ore 20 crystal 20 sulfur 20 mercury 20 gems 20
+{}
+
+at 3 0x000009e0
+timed "Event 2" day 4 for red blue green orange purple teal humans
+    message <text, 4847 letters>
+rem_event
+
+at 3 0x00001d0b
+timed "Event 3" day 6 for red blue green orange purple teal humans
+    message <text, 3796 letters>
+rem_event
+
+# object 6735, carryover_hero, row 86, column 32, level 0
+
+at 3 0x0007e73d
+timed "Troops" day 1 for everybody
+{
+    give_creature(this_army, minotaur, 200)
+    give_creature(this_army, pirate, 350)
+    give_creature(this_army, hydra, 100)
+    give_creature(this_army, beholder, 200)
+}
+
+# object 6735, carryover_hero, row 86, column 32, level 0
+
+at 3 0x0007e7c4
+timed "Level" day 1 for everybody
+{
+    if (not (exp_level(this) == 28)) gosub("Levels")
+}

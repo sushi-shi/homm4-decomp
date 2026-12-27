@@ -1,0 +1,56 @@
+at 1 0x000002dd
+timed "Starting event." day 1 for red blue green orange purple teal humans
+    message <text, 255 letters>
+{}
+
+at 1 0x0000041c
+timed "Garrison guarding the sacred valley." day 2 for red blue green orange purple teal
+    message <text, 273 letters>
+{}
+
+# object 0, town, row 102, column 37, level 0
+
+at 1 0x00000a05
+timed "Sprites join." day 7 every 7 for everybody humans
+    message <text, 108 letters>
+give_creature(garrison, sprite, 50)
+
+# object 134, carryover_hero, row 105, column 44, level 0
+
+at 1 0x000030db
+timed "Bonus Elves and Wolves." day 1 for everybody
+{
+    give_creature(this_army, elf, 10)
+    give_creature(this_army, wolf, 20)
+}
+
+# object 1320, town, row 31, column 64, level 0
+
+at 1 0x00019b09
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2500 wood 8 ore 8 crystal 6 sulfur 6 mercury 6 gems 6
+{
+    give_creature(garrison, harpy, 8)
+    give_creature(garrison, berserker, 35)
+    inc_level(garrison_any, 1)
+}
+
+# object 1945, town, row 42, column 104, level 0
+
+at 1 0x00025801
+timed "Comp Bonus" day 7 every 7 for everybody computers
+    gives gold 4000 wood 8 ore 8 crystal 4 sulfur 4 mercury 4 gems 4
+{
+    give_creature(garrison, pikeman, 15)
+    give_creature(garrison, squire, 20)
+    give_creature(garrison, monk, 4)
+}
+
+# object 2124, town, row 83, column 77, level 0
+
+at 1 0x00028b67
+timed "Phoenix adds support." day 18 every 10 for green humans
+{
+    text(<text, 74 letters>)
+    give_creature(garrison, phoenix, 1)
+}

@@ -1,0 +1,12 @@
+version 27, expansion 0, 228 x 228 x 2, seed of the terrain 0x399b
+name The Strait of the Lost
+difficulty 2, standard victory true, for several people false
+  colour 0: computer 0, towns [5]
+  colour 1: computer 0, towns [5]
+  colour 2: computer 0, towns [3]
+  colour 3: human 0, towns [0, 1, 2, 3, 4, 5]
+  team [1]
+  team [2]
+  team [3]
+  team [0]
+events: 3 timed, 0 triggerable, 6 continuous, 8 placed

@@ -1,0 +1,33 @@
+at 3 0x000003be
+timed "Elwin loses Mirilass in the woods" day 1 for red blue green orange purple teal
+    message <text, 1263 letters>
+{}
+
+at 3 0x000008ff
+timed "Set who_killed_medusas to -1" day 1 for red blue green orange purple teal
+set_num($who_killed_medusas, -1)
+
+at 3 0x0000096b
+timed "Elwin learns of Splitoak" day 3 for red blue green orange purple teal
+    message <text, 518 letters>
+{}
+
+at 3 0x00000bba
+timed "Scout returns" day 5 for red blue green orange purple teal
+    message <text, 3921 letters>
+{}
+
+at 3 0x00001b49
+timed "White Tigers pledge their allegiance to Elwin" day 12 for red blue green orange purple teal
+    message <text, 828 letters>
+{}
+
+# object 2423, town, row 75, column 6, level 0
+
+at 3 0x0002f023
+timed "Aranorn supports Harke Manor" day 1 every 7 for everybody
+if ($mirilass_captured == 0) {
+    give_material(owner, gold 500 wood 5 ore 5)
+    give_creature(garrison, centaur, 10)
+    give_creature(garrison, satyr, 5)
+}

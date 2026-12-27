@@ -1,0 +1,31 @@
+# object 130, town, row 132, column 69, level 0
+
+at 0 0x000039ff
+lose_combat for everybody
+{
+    text(<text, 288 letters>)
+    detonate("Tear down the gate.")
+    rem_event
+}
+
+# object 489, town, row 73, column 127, level 0
+
+at 0 0x0000aa3c
+lose_combat for everybody humans
+{
+    text(<text, 69 letters>)
+    give_creature(garrison, elf, 70)
+    give_creature(garrison, sprite, 100)
+    give_creature(garrison, faerie_dragon, 3)
+    rem_event
+}
+
+# object 2263, town, row 101, column 93, level 0
+
+at 0 0x0002dc98
+lose_combat for everybody humans
+{
+    text(<text, 119 letters>)
+    give_creature(garrison, behemoth, 2)
+    rem_event
+}

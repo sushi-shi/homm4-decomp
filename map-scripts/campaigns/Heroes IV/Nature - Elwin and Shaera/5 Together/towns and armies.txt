@@ -1,0 +1,17 @@
+# hero "Lord Harke" of object 2788, army, row 212, column 113, level 0
+
+at 4 0x000341e9
+lose_combat for everybody
+    message <text, 2531 letters>
+{
+    set_vc_text(purple, <text, 19 letters>)
+    set_lc_text(purple, <text, 20 letters>)
+    set_bool($Harke_defeated, true)
+    rem_event
+}
+
+# object 6265, carryover_hero, row 106, column 53, level 0
+
+at 4 0x00072d65
+lose_combat for everybody
+lose(owner)

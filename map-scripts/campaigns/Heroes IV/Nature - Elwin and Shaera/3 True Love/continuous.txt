@@ -1,0 +1,29 @@
+at 2 0x00001e9f
+continuous "10 days after Elwin takes first nature town"
+if (not ($Elwin_takes_first_town == 0) and day == $Elwin_takes_first_town + 10) {
+    text(<text, 740 letters>)
+    rem_event
+}
+
+at 2 0x00002241
+continuous "16 days after Elwin takes first nature town"
+if (not ($Elwin_takes_first_town == 0) and day == $Elwin_takes_first_town + 16) {
+    text(<text, 442 letters>)
+    rem_event
+}
+
+at 2 0x000024b9
+continuous "3 days after Elwin takes first nature town"
+if (not ($Elwin_takes_first_town == 0) and day == $Elwin_takes_first_town + 3) {
+    text(<text, 1005 letters>)
+    rem_event
+}
+
+# object 2330, carryover_hero, row 138, column 72, level 0
+
+at 2 0x0002f5d5
+continuous "Black dragon dies, Elwin loses." own_turn for everybody
+if ($Elwin_has_dragon and creatures(this_army, black_dragon) < 1) {
+    text(<text, 241 letters>)
+    lose(purple)
+}

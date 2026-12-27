@@ -1,0 +1,47 @@
+# object 521, random_town, row 37, column 55, level 0
+
+at 0 0x0000a574
+lose_combat for blue
+{
+    text(<text, 185 letters>)
+    rem_event
+}
+
+# object 576, random_town, row 8, column 38, level 0
+
+at 0 0x0000bb7d
+lose_combat for red
+{
+    text(<text, 185 letters>)
+    rem_event
+}
+
+# object 833, army, row 33, column 6, level 0
+
+at 0 0x0001061f
+lose_combat for everybody
+set_num($Black_Dragons, player(opposing))
+
+# object 940, random_town, row 34, column 10, level 0
+
+at 0 0x000122f0
+lose_combat for orange
+{
+    text(<text, 185 letters>)
+    rem_event
+}
+
+# object 1125, random_town, row 59, column 33, level 0
+
+at 0 0x0001580f
+lose_combat for green
+{
+    text(<text, 185 letters>)
+    rem_event
+}
+
+# object 1608, army, row 37, column 74, level 0
+
+at 0 0x0001e179
+lose_combat for everybody
+set_num($Faerie_Dragons, player(opposing))

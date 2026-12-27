@@ -1,0 +1,103 @@
+# object 1259, quest_gate, row 82, column 37, level 0
+
+at 0 0x00018a23
+quest "Only Red"
+    log <text, 42 letters>
+    proposal <text, 108 letters>
+    progress <text, 77 letters>
+    triggered {}
+    condition is_color(current, red)
+
+# object 1415, quest_gate, row 17, column 71, level 0
+
+at 0 0x0001b6c8
+quest "Red Gate"
+    log <text, 41 letters>
+    proposal <text, 113 letters>
+    progress <text, 88 letters>
+    triggered {}
+    condition is_color(current, red)
+
+# object 1708, quest_guard, row 70, column 64, level 0
+
+at 0 0x00021ef4
+quest "Troll Booth"
+    log <text, 65 letters>
+    proposal <text, 639 letters>
+    progress <text, 60 letters>
+    triggered {}
+    condition creatures(this_army, satyr) >= 3 and has_hero(this_army, "Beebee Wolfe")
+    question <text, 280 letters>
+    completion {
+        take_creature(this_army, satyr, 3)
+    }
+
+# object 1709, seers_hut, row 80, column 104, level 0
+
+at 0 0x000223be
+quest "The Apprentice's Hut"
+    log <text, 87 letters>
+    proposal <text, 808 letters>
+    progress <text, 85 letters>
+    triggered {}
+    condition player(current) == $Gold_Golems
+    question ""
+    completion {
+        text(<text, 583 letters>)
+        if (mastery(this_army_most_powerful, nature) == 0) inc_skill(this_army_most_powerful, 1, nature) else give_skill(this_army_most_powerful, nature, basic)
+    }
+    completed <text, 109 letters>
+
+# object 1728, quest_guard, row 108, column 56, level 0
+
+at 0 0x00023015
+quest "Treasure Guard"
+    log <text, 53 letters>
+    proposal <text, 143 letters>
+    progress <text, 64 letters>
+    triggered {}
+    condition materials(current, gold) >= 10000
+    question <text, 52 letters>
+    completion {
+        take_material(current, gold 10000)
+    }
+
+# object 1901, quest_guard, row 91, column 121, level 0
+
+at 0 0x00026137
+quest "The Tower of Straw"
+    log <text, 42 letters>
+    proposal <text, 346 letters>
+    progress <text, 129 letters>
+    triggered {}
+    condition creatures(this_army, fire_elemental) >= 5 and has_hero(this_army, "Beebee Wolfe")
+    question ""
+    completion {
+        text(<text, 193 letters>) with {
+            take_creature(this_army, fire_elemental, 5)
+        }
+    }
+
+# object 1935, quest_guard, row 51, column 81, level 0
+
+at 0 0x000276a6
+quest "The Tower of Sticks"
+    log <text, 64 letters>
+    proposal <text, 433 letters>
+    progress <text, 80 letters>
+    triggered {}
+    condition creatures(this_army, air_elemental) >= 15 and has_hero(this_army, "Beebee Wolfe")
+    question <text, 285 letters>
+    completion {
+        take_creature(this_army, air_elemental, 15)
+    }
+
+# object 3846, quest_gate, row 86, column 59, level 0
+
+at 0 0x0004862a
+quest "Blewenhausen"
+    log <text, 41 letters>
+    proposal <text, 163 letters>
+    progress <text, 54 letters>
+    triggered {}
+    condition not has_hero(this_army, "Blewenhausen") and has_hero(this_army, "Beebee Wolfe") and is_color(current, green)

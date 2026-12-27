@@ -1,0 +1,20 @@
+at 2 0x00000f47
+continuous "Message for capturing Tullarn but not owning Ice Scales"
+if (owns_town(red, "Tullarn") and not has_artifact(red, ice_scales)) {
+    text(<text, 688 letters>)
+    rem_event
+}
+
+at 2 0x0000128c
+continuous "Message for having Ice Scales but not owning Tullarn"
+if (has_artifact(red, ice_scales) and not owns_town(red, "Tullarn")) {
+    text(<text, 601 letters>)
+    rem_event
+}
+
+at 2 0x00001577
+continuous "Win condition - have both artifacts and own city of Tullarn"
+if ((has_artifact(red, ice_scales) and has_artifact(red, flame_of_chaos)) and owns_town(red, "Tullarn")) {
+    text(<text, 335 letters>)
+    win(red)
+}

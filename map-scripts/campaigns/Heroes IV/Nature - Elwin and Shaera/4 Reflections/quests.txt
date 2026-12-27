@@ -1,0 +1,25 @@
+# object 2647, seers_hut, row 65, column 104, level 0
+
+at 3 0x00033d4a
+quest "Medusa Hunter"
+    log <text, 76 letters>
+    proposal <text, 208 letters>
+    progress <text, 122 letters>
+    triggered {}
+    condition player(current) == $who_killed_medusas
+    question ""
+    completion {
+        text(<text, 130 letters>)
+        give_artifact(this_army, dwarven_shield)
+    }
+    completed <text, 83 letters>
+
+# object 3332, quest_gate, row 142, column 76, level 0
+
+at 3 0x000407db
+quest "Southwest Gate"
+    log <text, 20 letters>
+    proposal <text, 20 letters>
+    progress <text, 18 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin")

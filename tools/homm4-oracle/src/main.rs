@@ -11,6 +11,7 @@
 //! homm4-oracle compare [--all] FILE.h4s FILE.h4s       what is different in two saved games
 //! homm4-oracle fields  KIND FIELDS FILE|FOLDER...      what the readers find in all files of a kind
 //! homm4-oracle scripts CAMPAIGN                        the scripts of a campaign as text
+//! homm4-oracle scripts --without-texts CAMPAIGN        the same, but what players read is only a length
 //! homm4-oracle scripts --check FILE|FOLDER...          all scripts of all campaigns as text and back
 //! homm4-oracle compile TEXT FILE.h4c CAMPAIGN          a campaign with the scripts of a text
 //! homm4-oracle unpack  ARCHIVE FOLDER                  an archive as a new folder with a file for each member
@@ -62,6 +63,7 @@ const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle compare [--all] FILE.h4s FILE.h4s
        homm4-oracle fields KIND FIELDS FILE|FOLDER...
        homm4-oracle scripts FILE.h4c|ARCHIVE NAME
+       homm4-oracle scripts --without-texts FILE.h4c|ARCHIVE NAME
        homm4-oracle scripts --check FILE|FOLDER...
        homm4-oracle compile TEXT FILE.h4c FILE.h4c|ARCHIVE NAME
        homm4-oracle unpack ARCHIVE FOLDER
@@ -110,6 +112,10 @@ fn main() -> ExitCode {
         ["scripts", "--check", ref paths @ ..] if !paths.is_empty() => {
             Input::open(paths).and_then(|input| check_scripts(&input))
         }
+        ["scripts", "--without-texts", ref campaign @ ..] => campaign_file(campaign).and_then(|file| {
+            print!("{}", scripts::without_texts(&scripts::show(&file)?));
+            Ok(true)
+        }),
         ["scripts", ref campaign @ ..] => campaign_file(campaign).and_then(|file| {
             print!("{}", scripts::show(&file)?);
             Ok(true)

@@ -1,0 +1,20 @@
+at 0 0x0000037c
+placed "Friend tells about scruffy men." for red blue green orange purple teal humans
+{
+    text(<text, 451 letters>)
+    rem_event
+}
+
+at 0 0x000005a0
+placed "Seeing the Pit of Doom." for red blue green orange purple teal humans
+{
+    text(<text, 140 letters>)
+    rem_event
+}
+
+at 0 0x00000685
+placed "Throwing the Demonary into the lavapit" for red blue green orange purple teal
+if (has_hero(this_army, "Talbot") and has_artifact(this_army, demonary)) {
+    text(<text, 279 letters>)
+    win(current)
+}

@@ -1,0 +1,19 @@
+at 0 0x0000019f
+timed "Introduction" day 1 for red blue green orange purple teal humans
+    message <text, 725 letters>
+rem_event
+
+at 0 0x000004b5
+timed "Starting Event 2" day 1 for red blue green orange purple teal humans
+    message <text, 1016 letters>
+rem_event
+
+at 0 0x000008f2
+timed "Starting Event 3" day 1 for red blue green orange purple teal
+    message <text, 787 letters>
+rem_event
+
+at 0 0x00000c4a
+timed "Your Goal" day 1 for red blue green orange purple teal humans
+    message <text, 316 letters>
+rem_event

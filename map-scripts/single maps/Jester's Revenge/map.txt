@@ -1,0 +1,10 @@
+version 29, expansion 0, 152 x 152 x 2, seed of the terrain 0x71ca
+name Jester's Revenge
+difficulty 3, standard victory true, for several people true
+  colour 0: human 0, towns [1]
+  colour 1: computer 0, towns [4]
+  colour 2: human 0, towns [0]
+  team [0]
+  team [1]
+  team [2]
+events: 0 timed, 0 triggerable, 0 continuous, 0 placed

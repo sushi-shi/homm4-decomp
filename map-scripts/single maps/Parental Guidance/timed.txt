@@ -1,0 +1,28 @@
+at 0 0x000001f8
+timed "Timed Event" day 120 for red blue green orange purple teal
+    message <text, 86 letters>
+lose(current)
+
+# object 1289, town, row 4, column 75, level 0
+
+at 0 0x00017329
+timed "Day 1, starting text" day 1 for everybody
+text(<text, 463 letters>)
+
+# object 1289, town, row 4, column 75, level 0
+
+at 0 0x00017540
+timed "Timed Event" day 9 for everybody
+text(<text, 179 letters>)
+
+# object 1289, town, row 4, column 75, level 0
+
+at 0 0x00017632
+timed "Timed Event" day 90 for everybody
+text(<text, 83 letters>)
+
+# object 1289, town, row 4, column 75, level 0
+
+at 0 0x000176c4
+timed "Timed Event" day 112 for blue humans
+text(<text, 30 letters>)

@@ -62,6 +62,7 @@ GROUPS = (
         ("library-objects", "census.library_objects",  "the libraries' objects behind the own code",      "--write: config/retail/"),
         ("import-symbols", "census.import_symbols",    "names from homm4-symbols at a commit",            "config/symbols/"),
         ("parity",         "parity",                   "the game's readers against those in Rust",        "build/parity/"),
+        ("map-scripts",    "map_scripts",              "what the events and quests of the game's maps do", "--write: map-scripts/"),
     )),
 )
 MODULES = {name: module for _, verbs in GROUPS for name, module, _, _ in verbs}

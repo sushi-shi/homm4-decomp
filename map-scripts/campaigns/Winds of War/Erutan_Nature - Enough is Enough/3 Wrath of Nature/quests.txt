@@ -1,0 +1,31 @@
+# object 544, seers_hut, row 9, column 39, level 0
+
+at 2 0x0000a2c8
+quest "Back Door Tavern"
+    log <text, 105 letters>
+    proposal <text, 421 letters>
+    progress <text, 62 letters>
+    triggered detonate("Blocking of Werther's town")
+    condition owns_town(current, "Werther's Town")
+    question ""
+    completion {
+        text(<text, 183 letters>)
+        detonate("Back Door")
+    }
+    completed <text, 41 letters>
+
+# object 660, seers_hut, row 39, column 59, level 0
+
+at 2 0x0000cfcd
+quest "Arrow Vendor."
+    log <text, 71 letters>
+    proposal <text, 138 letters>
+    progress <text, 59 letters>
+    triggered {}
+    condition materials(current, gold) >= 12000 and materials(current, gems) >= 25
+    question <text, 74 letters>
+    completion {
+        take_material(current, gold 12000 gems 25)
+        give_artifact(this_army, arrow_of_stunning, poison_arrow)
+    }
+    completed <text, 23 letters>

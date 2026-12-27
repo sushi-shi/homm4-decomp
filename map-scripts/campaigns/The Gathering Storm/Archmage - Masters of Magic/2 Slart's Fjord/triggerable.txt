@@ -1,0 +1,11 @@
+# object 436, town, row 99, column 52, level 0
+
+at 1 0x00007deb
+triggerable "Phoenix1" for everybody
+build(dwelling_7)
+
+# object 753, town, row 121, column 75, level 0
+
+at 1 0x0000f9e2
+triggerable "Phoenix2" for everybody
+build(dwelling_7)

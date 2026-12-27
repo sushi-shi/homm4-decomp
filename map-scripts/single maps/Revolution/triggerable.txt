@@ -1,0 +1,4 @@
+at 0 0x000003d7
+triggerable "Loss message - both"
+    message <text, 258 letters>
+{}

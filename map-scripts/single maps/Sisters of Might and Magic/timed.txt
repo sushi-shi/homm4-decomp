@@ -1,0 +1,23 @@
+at 0 0x000001a3
+timed "Sisters learn of Gravebone's betrayal (both sisters)" day 3 for red humans
+text(<text, 506 letters>)
+
+# hero "Gretchen Springmoon" of object 6126, army, row 10, column 114, level 0
+
+at 0 0x0006a9ff
+timed "Starting text, day 1" day 1 for everybody
+text(<text, 678 letters>)
+
+# object 6126, army, row 10, column 114, level 0
+
+at 0 0x0006ad7c
+timed "Timed Event" day 1 for everybody
+text("") with {
+    no_op
+}
+
+# hero "Sylph Springmoon" of object 8307, army, row 114, column 13, level 0
+
+at 0 0x0009264f
+timed "Starting text, day 1" day 1 for everybody
+{}

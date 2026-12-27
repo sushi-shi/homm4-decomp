@@ -1,0 +1,20 @@
+at 0 0x000001b0
+timed "General Win/Loss Descriptions" day 1 for red blue green orange purple teal
+{
+    set_vc_text(purple, <text, 25 letters>)
+    set_lc_text(purple, <text, 23 letters>)
+    set_vc_text(teal, <text, 25 letters>)
+    set_lc_text(teal, <text, 23 letters>)
+}
+
+# hero "Ramador" of object 725, army, row 48, column 63, level 0
+
+at 0 0x0000d7e7
+timed "Starting - Text" day 1 for everybody
+text(<text, 383 letters>)
+
+# hero "Cassius" of object 780, army, row 56, column 19, level 0
+
+at 0 0x0000ee38
+timed "Starting - Text" day 1 for everybody
+text(<text, 570 letters>)

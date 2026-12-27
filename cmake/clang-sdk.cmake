@@ -42,6 +42,10 @@ add_compile_options(
 # (-fno-strict-aliasing), and an enum can hold every number of its size (no -fstrict-enums).
 add_compile_options(/clang:-fno-delete-null-pointer-checks /clang:-fwrapv /clang:-fno-strict-return
                     /clang:-ftrivial-auto-var-init=zero)
+# The original computes on the x87 with 53 bits: a float expression is worked out in double and rounded only when it is
+# stored. /arch:IA32 makes Clang do the same; with SSE2, its default, half of the kinds of expression that the game has
+# give other last bits (measured on 3000 values each, against Visual C++ 6.0).
+add_compile_options(/arch:IA32)
 # Extensions of Visual C++ that the whole source uses and that change nothing: an enum is named before it is defined.
 add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-Wno-microsoft-enum-forward-reference>")
 add_link_options("/LIBPATH:${HOMM4_SDK}/lib")

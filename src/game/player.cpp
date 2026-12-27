@@ -984,10 +984,10 @@ void t_player::ai_start_turn(t_adventure_map& map)
 					factor += 1.0;
 				else if (has_might_grail)
 					factor += 0.25;
-				// Retail bug: the level counts from 1 here, and from 0 where the value is asked
-				// for. That of level 4 goes behind the array, into bytes that nothing uses. Nothing
-				// comes of it: only the artifacts of Legion ask, and they were cut.
-				m_weekly_creature_growth[traits.level] += factor * (traits.growth * traits.experience);
+				// The level counts from 1 here, and from 0 where the value is asked for. The original
+				// wrote with the level as it is, so that level 4 went behind the array, into bytes that
+				// nothing used there. Only the artifacts of Legion ask for the value, and they were cut.
+				m_weekly_creature_growth[traits.level - 1] += factor * (traits.growth * traits.experience);
 			}
 		}
 	}

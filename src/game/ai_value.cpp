@@ -45,6 +45,21 @@ static float const k_tactics_values[k_skill_mastery_count] = { 0.2f, 0.4f, 0.6f,
 
 static float const k_value_of_ranged_attack = 0.3f;
 
+// The original read k_tactics_values from one place in front of it to five places behind it, and found the numbers
+// that stood beside the table in the program: the 0.25 of k_value_of_luck in front, the 0.3 of
+// k_value_of_ranged_attack behind, and then the spells of k_generic_spells, whose numbers read as almost 0. The notes
+// at the callers say what comes of that. This gives the same numbers without reading beside the table.
+static float tactics_value(i32 index)
+{
+	if (index < 0)
+		return k_value_of_luck;
+	if (index < k_skill_mastery_count)
+		return k_tactics_values[index];
+	if (index == k_skill_mastery_count)
+		return k_value_of_ranged_attack;
+	return 0;
+}
+
 // The spell that stands for all spells of an alignment.
 static t_spell const k_generic_spells[5] = {
 	k_spell_holy_word, k_spell_magic_fist, k_spell_poison, k_spell_firebreathing, k_spell_strength
@@ -363,12 +378,12 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, i32 low, i32 
 // gets the 0.3 of k_value_of_ranged_attack in place of 1.0.
 inline float ai_bonus_for_leadership_skill(t_skill_mastery leadership, t_skill_mastery tactics)
 {
-	return ai_bonus_for_morale(leadership + 1) * k_tactics_values[tactics + 1];
+	return ai_bonus_for_morale(leadership + 1) * tactics_value(tactics + 1);
 }
 
 inline float ai_bonus_for_tactics_skill(t_skill_mastery tactics)
 {
-	return ai_bonus_for_speed(tactics + 1) * k_tactics_values[tactics + 1];
+	return ai_bonus_for_speed(tactics + 1) * tactics_value(tactics + 1);
 }
 
 // Retail bug: a leader counts only with a mastery above the best defense, not above the best
@@ -422,8 +437,8 @@ float ai_bonus_for_generalship_skills(t_creature_array const* army, bool includi
 			best_tactics = tactics;
 	}
 
-	float offense_bonus = (best_offense + 1) / 20 * k_tactics_values[best_offense];
-	float defense_bonus = (best_defense + 1) / 20 * k_tactics_values[best_defense];
+	float offense_bonus = (best_offense + 1) / 20 * tactics_value(best_offense);
+	float defense_bonus = (best_defense + 1) / 20 * tactics_value(best_defense);
 
 	result = offense_bonus + defense_bonus + ai_bonus_for_leadership_skill(best_leadership, leader_tactics)
 	       + ai_bonus_for_tactics_skill(best_tactics);
@@ -455,7 +470,7 @@ float ai_value_of_related_skills(t_skill skill, t_hero const* hero, t_creature_a
 // k_value_of_luck. So the first level of Tactics changes the bonus by -0.05 and not by 0.2.
 float ai_value_of_tactics_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
-	float change = k_tactics_values[mastery] - k_tactics_values[mastery - 1];
+	float change = tactics_value(mastery) - tactics_value(mastery - 1);
 	float speed_value = army->ai_value() * 0.01f * change;
 	// Retail bug: only the defense is divided.
 	float bonus = (hero->get_skill(k_skill_offense) + (hero->get_skill(k_skill_defense) + 2) / 20
@@ -526,7 +541,7 @@ float ai_value_of_nobility_increase(t_hero const* hero, t_skill_mastery mastery,
 // Leadership is worth nothing. The table belongs to Tactics.
 float ai_value_of_leadership_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
-	return ai_bonus_for_morale(hero->get_skill(k_skill_leadership) + 1) * k_tactics_values[mastery]
+	return ai_bonus_for_morale(hero->get_skill(k_skill_leadership) + 1) * tactics_value(mastery)
 	       * army->ai_value_creatures(true);
 }
 
@@ -638,10 +653,10 @@ float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_a
 		// Retail bug: the table is read with the skill instead of the mastery. The numbers of both
 		// skills lie behind the table, where the spells of k_generic_spells read as almost 0. So
 		// the first level is worth nothing, and each further one counts as a loss.
-		float bonus = k_tactics_values[skill.type];
+		float bonus = tactics_value(skill.type);
 
 		if (skill.mastery > k_mastery_basic)
-			bonus -= k_tactics_values[enum_subtract(skill.mastery, 1)];
+			bonus -= tactics_value(enum_subtract(skill.mastery, 1));
 		result = bonus * 0.05f * army->ai_value_creatures(false);
 		break;
 	}

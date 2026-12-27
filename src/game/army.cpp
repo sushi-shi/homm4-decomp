@@ -1671,7 +1671,9 @@ void t_army::compute_initial_alignment_and_xp()
 	{
 		t_creature_stack& stack = (*this)[i];
 
-		experience[stack.get_alignment()] += stack.get_experience_value(-1);
+		// An empty place has no alignment. The original added its 0 one place in front of the table.
+		if (stack.get_alignment() >= 0)
+			experience[stack.get_alignment()] += stack.get_experience_value(-1);
 		if (stack.get_hero() != 0)
 			m_initial_hero_experience += stack.get_experience_value(-1);
 		else

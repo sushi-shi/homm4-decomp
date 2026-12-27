@@ -2,10 +2,11 @@
 #ifndef PATH_ARROW_H
 #define PATH_ARROW_H
 
+#include "fixed_ints.h"
 #include "direction.h"
 #include "stationary_adventure_object.h"
 
-enum t_path_arrow_color : int
+enum t_path_arrow_color : i32
 {
 	k_path_arrow_green,
 	k_path_arrow_yellow,

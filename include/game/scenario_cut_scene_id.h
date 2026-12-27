@@ -4,9 +4,11 @@
 
 #include <string>
 
+#include "fixed_ints.h"
+
 // The first 24 are of the game itself, the next 28 of The Gathering Storm, the
 // last 22 of Winds of War.
-enum t_scenario_cut_scene_image_id : int
+enum t_scenario_cut_scene_image_id : i32
 {
 	k_scenario_cut_scene_image_none = -1,
 	k_scenario_cut_scene_image_ambush,
@@ -88,7 +90,7 @@ enum t_scenario_cut_scene_image_id : int
 
 // The first 38 are of the game itself, the next 12 of The Gathering Storm, the
 // last 22 of Winds of War.
-enum t_scenario_cut_scene_voice_over_id : int
+enum t_scenario_cut_scene_voice_over_id : i32
 {
 	k_scenario_cut_scene_voice_over_none = -1,
 	k_scenario_cut_scene_voice_over_chaos_a_prologue,

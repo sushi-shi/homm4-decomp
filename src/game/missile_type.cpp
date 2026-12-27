@@ -33,7 +33,7 @@ namespace
 		{ k_missile_thorn, "thorn" },
 		{ k_missile_fireball_2, "fireball" },
 	};
-	int const              k_missile_keyword_count = ELEMENTS_OF(k_missile_keywords);
+	i32 const              k_missile_keyword_count = ELEMENTS_OF(k_missile_keywords);
 }
 
 std::string get_keyword(t_missile_type type)
@@ -55,10 +55,10 @@ bool is_parabolic(t_missile_type type)
 			k_missile_arrow,  k_missile_axe,   k_missile_boulder, k_missile_heavy_bolt, k_missile_pebble,
 			k_missile_potion, k_missile_spear, k_missile_spittle, k_missile_thorn,      k_missile_fireball_2,
 		};
-		int const            k_parabolic_count = ELEMENTS_OF(k_parabolic);
+		i32 const            k_parabolic_count = ELEMENTS_OF(k_parabolic);
 
 		memset(s_parabolic, 0, sizeof(s_parabolic));
-		for (int i = 0; i < k_parabolic_count; i++)
+		for (i32 i = 0; i < k_parabolic_count; i++)
 			s_parabolic[k_parabolic[i]] = true;
 		s_initialized = true;
 	}

@@ -5,6 +5,7 @@
 
 #include <list>
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "artifact.h"
 #include "combat_result.h"
@@ -31,13 +32,13 @@ class t_simulated_combat_creature_list : public std::list< t_counted_ptr<t_simul
 class t_simulated_combat
 {
 public:
-	t_simulated_combat(t_creature_array& attacker, t_player* attacking_player, int attacker_magic_dampener,
-	                   t_creature_array& defender, t_player* defending_player, int defender_magic_dampener, t_adventure_map& map,
-	                   t_adv_map_point const& location, t_town* town, t_combat_escape_data const& escape_data);
+	t_simulated_combat(t_creature_array& attacker, t_player* attacking_player, i32 attacker_magic_dampener,
+                    t_creature_array& defender, t_player* defending_player, i32 defender_magic_dampener, t_adventure_map& map,
+                    t_adv_map_point const& location, t_town* town, t_combat_escape_data const& escape_data);
 	t_simulated_combat(t_creature_array** armies, t_player** players, t_town* town, t_adv_map_point const& location, bool at_sea,
-	                   t_abstract_grail_data_source const& attacker_grail_data, int attacker_magic_dampener,
-	                   t_abstract_grail_data_source const& defender_grail_data, int defender_magic_dampener,
-	                   t_combat_escape_data const& escape_data);
+                    t_abstract_grail_data_source const& attacker_grail_data, i32 attacker_magic_dampener,
+                    t_abstract_grail_data_source const& defender_grail_data, i32 defender_magic_dampener,
+                    t_combat_escape_data const& escape_data);
 	~t_simulated_combat();
 
 	void add(t_simulated_combat_creature* creature);
@@ -51,7 +52,7 @@ public:
 	{
 		return m_result;
 	}
-	int get_turns() const
+	i32 get_turns() const
 	{
 		return m_turns;
 	}
@@ -67,20 +68,20 @@ public:
 protected:
 	void cast_damage(t_simulated_combat_creature& caster, t_spell spell, t_simulated_combat_creature& target);
 	void cast_spell(t_simulated_combat_creature& caster, t_spell spell, t_simulated_combat_creature* target,
-	                t_simulated_combat_creature* second_target);
+                 t_simulated_combat_creature* second_target);
 	void cast_summoning(t_simulated_combat_creature& caster, t_spell spell);
 	bool choose_action(t_simulated_combat_creature& creature);
-	int  choose_damage_target(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature*& target);
-	int  choose_sacrifice_target(t_simulated_combat_creature const& caster, t_simulated_combat_creature*& target,
-	                             t_simulated_combat_creature*& second_target);
-	int  choose_spell(t_simulated_combat_creature const& caster, t_spell& spell, t_simulated_combat_creature*& target,
-	                  t_simulated_combat_creature*& second_target);
-	int  choose_spell_target(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature*& target);
-	int  choose_spell_target(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature*& target,
-	                         t_simulated_combat_creature*& second_target);
-	int  get_mass_spell_value(t_simulated_combat_creature const& caster, t_spell spell) const;
-	int  get_spell_target_value(t_simulated_combat_creature const& caster, t_spell spell,
-	                            t_simulated_combat_creature const& target) const;
+	i32  choose_damage_target(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature*& target);
+	i32  choose_sacrifice_target(t_simulated_combat_creature const& caster, t_simulated_combat_creature*& target,
+                              t_simulated_combat_creature*& second_target);
+	i32  choose_spell(t_simulated_combat_creature const& caster, t_spell& spell, t_simulated_combat_creature*& target,
+                   t_simulated_combat_creature*& second_target);
+	i32  choose_spell_target(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature*& target);
+	i32  choose_spell_target(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature*& target,
+                          t_simulated_combat_creature*& second_target);
+	i32  get_mass_spell_value(t_simulated_combat_creature const& caster, t_spell spell) const;
+	i32  get_spell_target_value(t_simulated_combat_creature const& caster, t_spell spell,
+                             t_simulated_combat_creature const& target) const;
 	void initialize();
 	t_simulated_combat_creature* select_next_creature(bool last_defender);
 
@@ -94,7 +95,7 @@ protected:
 	bool                                      m_keeps_artifacts; // those who lose do
 	t_adv_map_point                           m_location;
 	t_creature_array                          m_losses[2];
-	int                                       m_magic_dampener[2];
+	i32                                       m_magic_dampener[2];
 	t_player*                                 m_players[2];
 	t_combat_escape_data const&               m_escape_data;
 	t_combat_result                           m_result;
@@ -103,7 +104,7 @@ protected:
 	double                                    m_defense[2]; // factors for each side
 	double                                    m_offense[2];
 	t_town*                                   m_town;
-	int                                       m_turns;
+	i32                                       m_turns;
 };
 
 #endif

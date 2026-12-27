@@ -4,9 +4,11 @@
 
 #include <string>
 
+#include "fixed_ints.h"
+
 class t_font;
 
-std::string abbreviate_number(int number, int max_length);
-std::string abbreviate_number(int number, t_font const& font, int max_width);
+std::string abbreviate_number(i32 number, i32 max_length);
+std::string abbreviate_number(i32 number, t_font const& font, i32 max_width);
 
 #endif

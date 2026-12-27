@@ -3,6 +3,7 @@
 #ifndef ARMY_LIST_WINDOW_H
 #define ARMY_LIST_WINDOW_H
 
+#include "fixed_ints.h"
 #include "army_array.h"
 #include "bitmap_layer_cache_window.h"
 #include "button.h"
@@ -28,18 +29,18 @@ public:
 
 	void         attach(t_scrollbar* scrollbar);
 	virtual void detach();
-	int          get_num_rings();
-	int          get_num_armies();
-	virtual void inserted(int index);
+	i32          get_num_rings();
+	i32          get_num_armies();
+	virtual void inserted(i32 index);
 	virtual bool key_down(t_key_event event);
-	void         move_list(int distance);
-	t_army*      move_selection(int distance, bool wrap); // the army that is selected then
-	void         move_selection_over_sleepers(int distance, bool wrap);
-	virtual void removed(int index);
+	void         move_list(i32 distance);
+	t_army*      move_selection(i32 distance, bool wrap); // the army that is selected then
+	void         move_selection_over_sleepers(i32 distance, bool wrap);
+	virtual void removed(i32 index);
 	void         select_army(t_army* army);
 	void         set_army_array(t_army_array* armies);
 	void         set_double_click_handler(t_handler_1<t_army*> handler);
-	void         set_limit_handler(t_handler_1<int> handler);
+	void         set_limit_handler(t_handler_1<i32> handler);
 	void         set_select_handler(t_handler_1<t_army*> handler);
 	void         update();
 
@@ -62,47 +63,47 @@ protected:
 	};
 
 	void add_item(t_screen_point point, t_bitmap_layer const* move_image, t_bitmap_layer const* strength_image,
-	              t_screen_point portrait_point, t_bitmap_layer const* frame, t_bitmap_layer const* highlight,
-	              t_bitmap_layer const* background);
-	void         double_click(t_button* button, int index);
-	int          get_max_index();
-	void         on_scroll(t_scrollbar* scrollbar, int position);
+               t_screen_point portrait_point, t_bitmap_layer const* frame, t_bitmap_layer const* highlight,
+               t_bitmap_layer const* background);
+	void         double_click(t_button* button, i32 index);
+	i32          get_max_index();
+	void         on_scroll(t_scrollbar* scrollbar, i32 position);
 	virtual void on_visibility_change();
-	void         select(t_button* button, int index);
-	void         set_first_visible(int index);
-	void         set_highlight(int index); // among all armies
+	void         select(t_button* button, i32 index);
+	void         set_first_visible(i32 index);
+	void         set_highlight(i32 index); // among all armies
 	void         set_scrollbar();
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	bool                         m_hide_empty_rings; // all but the first
 	std::vector<t_item>          m_items;
 	t_counted_ptr<t_army_array>  m_armies;
-	int                          m_first_visible;
-	t_handler_1<int>             m_limit_handler; // gets a flag for each end that is in sight
-	int                          m_selected;      // -1 for none
+	i32                          m_first_visible;
+	t_handler_1<i32>             m_limit_handler; // gets a flag for each end that is in sight
+	i32                          m_selected;      // -1 for none
 	t_handler_1<t_army*>         m_select_handler;
 	t_handler_1<t_army*>         m_double_click_handler;
 	t_counted_ptr<t_scrollbar>   m_scrollbar; // 0 if there is none
 };
 
-inline int t_army_list_window::get_num_rings()
+inline i32 t_army_list_window::get_num_rings()
 {
 	return m_items.size();
 }
 
-inline int t_army_list_window::get_num_armies()
+inline i32 t_army_list_window::get_num_armies()
 {
 	if (m_armies)
 		return m_armies->size();
 	return 0;
 }
 
-inline void t_army_list_window::move_list(int distance)
+inline void t_army_list_window::move_list(i32 distance)
 {
 	set_first_visible(m_first_visible + distance);
 }
 
-inline void t_army_list_window::set_limit_handler(t_handler_1<int> handler)
+inline void t_army_list_window::set_limit_handler(t_handler_1<i32> handler)
 {
 	m_limit_handler = handler;
 }
@@ -117,9 +118,9 @@ inline void t_army_list_window::set_double_click_handler(t_handler_1<t_army*> ha
 	m_double_click_handler = handler;
 }
 
-inline int t_army_list_window::get_max_index()
+inline i32 t_army_list_window::get_max_index()
 {
-	int result = get_num_armies() - get_num_rings();
+	i32 result = get_num_armies() - get_num_rings();
 
 	if (result < 0)
 		return 0;

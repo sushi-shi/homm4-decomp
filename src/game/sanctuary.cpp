@@ -25,8 +25,8 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-static int const k_version = 3;
-static int const k_cost = 200; // in gold, for each day
+static i32 const k_version = 3;
+static i32 const k_cost = 200; // in gold, for each day
 
 namespace
 {
@@ -45,7 +45,7 @@ namespace
 		void set_title(std::string const& title);
 
 	protected:
-		void close_click(t_button* button, int result);
+		void close_click(t_button* button, i32 result);
 
 		t_cached_ptr<t_bitmap_group> m_bitmaps;
 		t_button*                    m_enter_button;
@@ -121,7 +121,7 @@ bool t_sanctuary::is_triggered_by(t_creature_array const& army) const
 	return !army.is_boat();
 }
 
-int t_sanctuary::get_version() const
+i32 t_sanctuary::get_version() const
 {
 	return k_version;
 }
@@ -164,7 +164,7 @@ void t_sanctuary::process_new_day()
 		return;
 	t_creature_array::process_new_day(false);
 	t_owned_adv_object::process_new_day();
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
@@ -195,7 +195,7 @@ void t_sanctuary::left_double_click(t_mouse_event const& event, t_adventure_fram
 	dump_visitors();
 }
 
-bool t_sanctuary::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_sanctuary::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 1)
 		return true;
@@ -223,10 +223,10 @@ bool t_sanctuary::write(std::streambuf& stream) const
 	return t_creature_array::write(stream);
 }
 
-int t_sanctuary::compute_scouting_range() const
+i32 t_sanctuary::compute_scouting_range() const
 {
-	int result = t_owned_adv_object::compute_scouting_range();
-	int visitor_range = t_creature_array::compute_scouting_range();
+	i32 result = t_owned_adv_object::compute_scouting_range();
+	i32 visitor_range = t_creature_array::compute_scouting_range();
 
 	if (visitor_range > result)
 		return visitor_range;
@@ -270,7 +270,7 @@ void t_sanctuary::on_end_turn()
 	t_owned_adv_object::on_end_turn();
 }
 
-void t_sanctuary::set_owner(int player_number)
+void t_sanctuary::set_owner(i32 player_number)
 {
 	if (get_owner() != 0)
 		get_owner()->remove(this);
@@ -365,7 +365,7 @@ void t_dialog_sanctuary::set_title(std::string const& title)
 	m_title_window->set_text(title);
 }
 
-void t_dialog_sanctuary::close_click(t_button* button, int result)
+void t_dialog_sanctuary::close_click(t_button* button, i32 result)
 {
 	m_modal_result = result;
 	close();

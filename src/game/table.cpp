@@ -9,9 +9,9 @@ char const t_resource_traits<t_table>::prefix[] = "table";
 char const t_resource_traits<t_table>::extension[] = "txt";
 
 // Never called.
-int t_table::get_column_count() const
+i32 t_table::get_column_count() const
 {
-	int            result = 0;
+	i32            result = 0;
 	const_iterator row;
 
 	for (row = begin(); row < end(); row++)
@@ -25,7 +25,7 @@ int t_table::get_column_count() const
 // The number of rows in 32 bits, then each row as a list of strings.
 bool t_table::read(std::streambuf& stream)
 {
-	int      count = get<int>(stream);
+	i32      count = get<i32>(stream);
 	iterator row;
 
 	resize(count);
@@ -42,10 +42,10 @@ bool t_table::read(std::streambuf& stream)
 // Never called.
 bool t_table::write(std::streambuf& stream) const
 {
-	int            count = size();
+	i32            count = size();
 	const_iterator row = begin();
 
-	put<int>(stream, count);
+	put<i32>(stream, count);
 	while (row != end())
 	{
 		if (!::write(stream, *row))

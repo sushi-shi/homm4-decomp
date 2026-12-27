@@ -2,6 +2,7 @@
 #ifndef ANIMATION_H
 #define ANIMATION_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "resource_traits.h"
 #include "screen_point.h"
@@ -19,17 +20,17 @@ public:
 	{
 		return m_base_point;
 	}
-	int get_frame_count() const
+	i32 get_frame_count() const
 	{
 		return m_frame_order.size();
 	}
 	// In milliseconds.
-	int get_frame_delay() const
+	i32 get_frame_delay() const
 	{
 		return m_frame_delay;
 	}
 	// The numbers of the layers, sorted by name, in the order in which they are shown.
-	std::vector<int> const& get_frame_order() const
+	std::vector<i32> const& get_frame_order() const
 	{
 		return m_frame_order;
 	}
@@ -37,11 +38,11 @@ public:
 	{
 		m_base_point = point;
 	}
-	void set_frame_order(std::vector<int> const& order)
+	void set_frame_order(std::vector<i32> const& order)
 	{
 		m_frame_order = order;
 	}
-	void set_frame_delay(int delay)
+	void set_frame_delay(i32 delay)
 	{
 		m_frame_delay = delay;
 	}
@@ -61,8 +62,8 @@ public:
 
 protected:
 	t_screen_point   m_base_point;
-	int              m_frame_delay;
-	std::vector<int> m_frame_order;
+	i32              m_frame_delay;
+	std::vector<i32> m_frame_order;
 	bool             m_x_is_valid;
 	bool             m_y_is_valid;
 };
@@ -98,7 +99,7 @@ public:
 	}
 	t_animation(t_animation_24 const& animation);
 
-	t_bitmap_layer const* get_frame(int frame) const
+	t_bitmap_layer const* get_frame(i32 frame) const
 	{
 		return begin()[m_frame_order[frame]].get();
 	}

@@ -5,6 +5,7 @@
 #include <bitset>
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "artifact_type.h"
 #include "handler.h"
 
@@ -27,7 +28,7 @@ public:
 
 private:
 	// count: how many artifacts the file knows.
-	bool read_impl(std::streambuf& stream, int& count);
+	bool read_impl(std::streambuf& stream, i32& count);
 };
 
 #endif

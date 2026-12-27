@@ -30,7 +30,7 @@ namespace
 	class t_creature_select_array_window : public t_window
 	{
 	public:
-		enum t_layout : int
+		enum t_layout : i32
 		{
 			k_layout_single, // a row that stands alone
 			k_layout_upper,  // the upper one of two rows
@@ -39,8 +39,8 @@ namespace
 		};
 
 		t_creature_select_array_window(t_screen_rect const& rect, t_creature_array* army, t_layout layout,
-		                               t_skeleton_transformer_window* parent, std::vector<t_transformer_window_item>& items,
-		                               int player_number);
+                                 t_skeleton_transformer_window* parent, std::vector<t_transformer_window_item>& items,
+                                 i32 player_number);
 
 	protected:
 		t_cached_ptr<t_bitmap_group> m_rings;
@@ -100,12 +100,12 @@ static void create_creature_button(t_button* button, t_screen_point& point, std:
 t_creature_select_array_window::t_creature_select_array_window(t_screen_rect const& rect, t_creature_array* army,
                                                                t_layout layout, t_skeleton_transformer_window* parent,
                                                                std::vector<t_transformer_window_item>& items,
-                                                               int player_number)
+                                                               i32 player_number)
 	: t_window(k_invisible, parent)
 {
 	t_screen_rect  portrait_rect;
 	t_screen_point point;
-	int            i;
+	i32            i;
 
 	m_rings = g_creature_rings.get();
 	init(rect);
@@ -126,8 +126,8 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 		t_cached_ptr<t_bitmap_layer> portrait = creature->get_portrait(k_small_portrait_size, false);
 		t_toggle_button*             button = new t_toggle_button(point, this, false);
 
-		int row = k_ring_places[layout][i].row;
-		int column = k_ring_places[layout][i].column;
+		i32 row = k_ring_places[layout][i].row;
+		i32 column = k_ring_places[layout][i].column;
 
 		name = k_ring_names[row][column];
 
@@ -186,7 +186,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	t_button*             button;
 	t_text_window*        text_window;
 	t_window*             window;
-	int                   i;
+	i32                   i;
 
 	m_bitmaps = k_skeleton_transformer_bitmaps.get();
 	m_army = army;
@@ -213,7 +213,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 		layer = rings->find("top");
 		rect += t_screen_point(0, layer->get_height());
 		window = new t_creature_select_array_window(rect, m_army, t_creature_select_array_window::k_layout_lower, this,
-		                                            m_army_items, map->get_local_player_number());
+                                              m_army_items, map->get_local_player_number());
 		layout = t_creature_select_array_window::k_layout_upper;
 	}
 	else
@@ -224,7 +224,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	}
 	rect = m_bitmaps->find("garrison_rings")->get_rect();
 	window = new t_creature_select_array_window(rect, m_garrison, layout, this, m_garrison_items,
-	                                            map->get_local_player_number());
+                                             map->get_local_player_number());
 
 	rect = m_bitmaps->find("close_button")->get_rect();
 	button = new t_button(k_close_button.get(), rect.top_left(), this, "");
@@ -263,18 +263,18 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 // Retail bug: the new name goes to the balloon of the button, and so does the reason why too few
 // creatures stay as they are. But the picture covers the button and has a balloon of its own, which
 // keeps the old name.
-void t_skeleton_transformer_window::do_transform(t_creature_array* army, int index,
+void t_skeleton_transformer_window::do_transform(t_creature_array* army, i32 index,
                                                  std::vector<t_transformer_window_item>& items)
 {
 	t_creature_stack*               creature = &(*army)[index];
 	t_counted_ptr<t_creature_stack> reference = creature;
-	int                             number = creature->get_number();
-	int                             experience = creature->get_experience_value(-1);
+	i32                             number = creature->get_number();
+	i32                             experience = creature->get_experience_value(-1);
 	t_creature_type                 type = creature->get_creature_type();
 	t_creature_type                 new_type;
-	int                             new_experience;
-	int                             new_number;
-	int                             level = get_traits(type).level;
+	i32                             new_experience;
+	i32                             new_number;
+	i32                             level = get_traits(type).level;
 
 	switch (level)
 	{
@@ -305,7 +305,7 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 
 		t_creature_stack& new_creature = (*army)[index];
 
-		for (int i = 0; i < creature->get_backpack_count(); i++)
+		for (i32 i = 0; i < creature->get_backpack_count(); i++)
 			new_creature.add(creature->get_backpack_slot(i), true);
 		items[index].portrait->set_bitmap(get_creature_portrait(new_type, k_small_portrait_size), false);
 		items[index].button->set_help_balloon_text(get_creature_name(new_type, new_number, false, false));
@@ -318,7 +318,7 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 
 void t_skeleton_transformer_window::transform_click(t_button* button)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < m_garrison_items.size(); i++)
 	{
@@ -334,7 +334,7 @@ void t_skeleton_transformer_window::transform_click(t_button* button)
 
 void t_skeleton_transformer_window::max_click(t_button* button)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < m_garrison_items.size(); i++)
 	{

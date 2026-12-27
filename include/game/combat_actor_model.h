@@ -2,6 +2,7 @@
 #ifndef COMBAT_ACTOR_MODEL_H
 #define COMBAT_ACTOR_MODEL_H
 
+#include "fixed_ints.h"
 #include "actor_model.h"
 #include "combat_actor_model_definition.h"
 
@@ -12,11 +13,11 @@ public:
 	t_combat_actor_model(t_cached_ptr<t_combat_actor_model_definition> definition, double scale);
 	virtual ~t_combat_actor_model();
 
-	int get_height() const
+	i32 get_height() const
 	{
 		return get_definition().get_height();
 	}
-	int get_key_frame(t_combat_actor_action_id action) const
+	i32 get_key_frame(t_combat_actor_action_id action) const
 	{
 		return get_definition().get_key_frame(action);
 	}
@@ -24,16 +25,16 @@ public:
 	{
 		return get_definition().get_missile_origin(direction);
 	}
-	int get_postwalk_distance() const
+	i32 get_postwalk_distance() const
 	{
 		return get_definition().get_postwalk_length();
 	}
-	int get_prewalk_distance() const
+	i32 get_prewalk_distance() const
 	{
 		return get_definition().get_prewalk_length();
 	}
 	virtual t_cached_ptr<t_actor_sequence> get_sequence_ptr(t_combat_actor_action_id action, t_direction direction) const;
-	int                                    get_walk_distance() const
+	i32                                    get_walk_distance() const
 	{
 		return get_definition().get_walk_length();
 	}

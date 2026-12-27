@@ -31,7 +31,7 @@ namespace
 	t_external_string const k_text_puzzle_obelisk("puzzle_obelisk.misc");
 }
 
-static int const k_piece_count = 30;
+static i32 const k_piece_count = 30;
 
 namespace
 {
@@ -63,7 +63,7 @@ static std::string const k_obelisk_color_keywords[k_obelisk_color_count] = {
 
 // There is a button for each color that the map has obelisks of. A window that opens without a
 // color (-1, from the menu) shows no piece at first, only the introduction.
-t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_player* player, int color)
+t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_player* player, i32 color)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame)
 {
 	t_screen_rect         rect;
@@ -71,9 +71,9 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	t_window*             window;
 	t_text_window*        text_window;
 	t_button*             button;
-	int                   i;
+	i32                   i;
 	// Ours, not proven.
-	int                   index;
+	i32                   index;
 	t_help_block const&   help = get_help_block("puzzle_map");
 
 	m_player = player;
@@ -152,9 +152,9 @@ t_puzzle_window::~t_puzzle_window()
 	delete m_fader;
 }
 
-void t_puzzle_window::reveal_picture(int count, int* order)
+void t_puzzle_window::reveal_picture(i32 count, i32* order)
 {
-	for (int i = 0; i < m_pieces.size(); i++)
+	for (i32 i = 0; i < m_pieces.size(); i++)
 	{
 		if (i < count)
 			m_pieces[i]->set_visible(true);
@@ -166,7 +166,7 @@ void t_puzzle_window::reveal_picture(int count, int* order)
 // Shows the land around the artifact below the pieces, which then fade away in 15 steps (on_idle).
 void t_puzzle_window::display_artifact_location()
 {
-	int i;
+	i32 i;
 
 #if HOMM4_FIX_BUGS
 	if (m_color < 0 || m_color >= k_obelisk_color_count)
@@ -209,7 +209,7 @@ void t_puzzle_window::display_artifact_location()
 
 void t_puzzle_window::on_idle()
 {
-	int i;
+	i32 i;
 
 	if (m_alpha > 0)
 	{
@@ -248,16 +248,16 @@ void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 	m_alpha = 0;
 	m_color = color;
 
-	int         required = m_map->get_required_obelisks(color);
-	int         visited = m_player->get_obelisk_count(color);
+	i32         required = m_map->get_required_obelisks(color);
+	i32         visited = m_player->get_obelisk_count(color);
 #if HOMM4_FIX_BUGS
 	// With nothing to find, the map is shown whole.
-	int         visible = required > 0 ? visited * k_piece_count / required : k_piece_count;
+	i32         visible = required > 0 ? visited * k_piece_count / required : k_piece_count;
 #else
-	int         visible = visited * k_piece_count / required;
+	i32         visible = visited * k_piece_count / required;
 #endif
 	std::string text = replace_keywords(k_text_puzzle_visit, "%visited", format_string("%d", visited), "%required",
-	                                    format_string("%d", required));
+                                     format_string("%d", required));
 
 	m_text_window->set_text(text);
 	if (visited >= m_map->get_required_obelisks(color))

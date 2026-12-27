@@ -2,6 +2,7 @@
 #ifndef COMBAT_AI_MELEE_ACTION_H
 #define COMBAT_AI_MELEE_ACTION_H
 
+#include "fixed_ints.h"
 #include "abstract_combat_ai_action.h"
 #include "abstract_combat_object.h"
 #include "attack_angle.h"
@@ -14,7 +15,7 @@ class t_combat_ai_melee_action : public t_abstract_combat_ai_action
 {
 public:
 	t_combat_ai_melee_action(t_battlefield& battlefield, t_counted_ptr<t_combat_creature> target, t_attack_angle const& attack_angle,
-	                         bool unreachable);
+                          bool unreachable);
 
 	virtual void perform_action();
 	virtual void weigh_action(t_combat_ai const& ai);
@@ -23,7 +24,7 @@ public:
 	{
 		return m_attack_angle;
 	}
-	int                   get_turns() const
+	i32                   get_turns() const
 	{
 		return m_turns;
 	}
@@ -40,7 +41,7 @@ private:
 	t_map_point_2d                          m_move_target;   // how far the creature can go until then
 	t_counted_ptr<t_abstract_combat_object> m_obstacle;      // that it can destroy itself, or 0
 	t_counted_ptr<t_combat_creature>        m_target;
-	int                                     m_turns;         // until the attack
+	i32                                     m_turns;         // until the attack
 	bool                                    m_unreachable;
 };
 

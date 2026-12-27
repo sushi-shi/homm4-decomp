@@ -120,11 +120,11 @@ void remove_chains(t_adventure_object& object)
 					continue;
 
 				t_adventure_tile& tile = map->get_adv_tile(neighbor);
-				int               i = tile.get_intersecting_object_count();
+				i32               i = tile.get_intersecting_object_count();
 
 				while (i--)
 				{
-					int                            id = tile.get_intersecting_object_id(i);
+					i32                            id = tile.get_intersecting_object_id(i);
 					t_adventure_object&            adv_object = map->get_adv_object(id);
 					t_stationary_adventure_object* link = dynamic_cast<t_stationary_adventure_object*>(&adv_object);
 
@@ -143,18 +143,18 @@ void remove_chains(t_adventure_object& object)
 
 bool t_adv_border_guard::write(std::streambuf& stream) const
 {
-	put<int>(stream, 0); // nothing reads it
+	put<i32>(stream, 0); // nothing reads it
 	return true;
 }
 
-bool t_adv_border_guard::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_border_guard::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	int unused = get<int>(stream); // Never read: the 0 of write
+	i32 unused = get<i32>(stream); // Never read: the 0 of write
 
 	return true;
 }
 
-float t_adv_border_guard::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_border_guard::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	if (army.get_owner()->has_key(m_color))
 		return k_value_with_key;

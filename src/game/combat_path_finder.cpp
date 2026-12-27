@@ -15,9 +15,9 @@
 #include "map_rect_2d.h"
 #include "stationary_combat_object.h"
 
-int const k_tower_cost = 400;       // to climb onto a tower or down from it
-int const k_attack_only_cost = 500; // of a step that only an attack can make
-int const k_cost_beside_wall = 200; // what a flier has left in a turn for the cells beside a wall
+i32 const k_tower_cost = 400;       // to climb onto a tower or down from it
+i32 const k_attack_only_cost = 500; // of a step that only an attack can make
+i32 const k_cost_beside_wall = 200; // what a flier has left in a turn for the cells beside a wall
 
 t_combat_path_finder::t_combat_path_finder(t_combat_creature const& creature, bool ignores_targets)
 	: t_combat_path_finder_base(creature.get_battlefield().get_size())
@@ -40,7 +40,7 @@ bool t_combat_path_finder::contains_water(t_map_point_2d const& position) const
 		return false;
 
 	t_combat_footprint const& footprint = m_creature->get_footprint();
-	int                       size = footprint.get_size();
+	i32                       size = footprint.get_size();
 	t_map_point_2d            offset;
 	t_map_point_2d            point;
 	bool const*               cell = footprint.get();
@@ -74,7 +74,7 @@ bool t_combat_path_finder::contains_quicksand(t_map_point_2d const& position) co
 		return false;
 
 	t_combat_footprint const& footprint = m_creature->get_footprint();
-	int                       size = footprint.get_size();
+	i32                       size = footprint.get_size();
 	t_map_point_2d            offset;
 	t_map_point_2d            point;
 	bool const*               cell = footprint.get();
@@ -157,14 +157,14 @@ void t_combat_path_finder::tower_initialization()
 {
 	t_map_point_2d position;
 	t_battlefield& battlefield = m_creature->get_battlefield(); // Never read.
-	int            size = m_creature->get_footprint_size();
+	i32            size = m_creature->get_footprint_size();
 	t_map_rect_2d  rect;
 	t_map_point_2d step;
 
 	m_queue.clear();
 
 	t_stationary_combat_object* tower = m_creature->get_tower();
-	int                         tower_size;
+	i32                         tower_size;
 
 	assert(tower != 0);
 	assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
@@ -241,7 +241,7 @@ static void mark_path_map(t_combat_path_map& map, t_combat_creature const* creat
 			{
 				t_map_point_2d center;
 				t_map_point_2d position;
-				int            half_size;
+				i32            half_size;
 
 				position = stationary_object->get_cell_position();
 				half_size = stationary_object->get_footprint_size() >> 1;
@@ -251,9 +251,9 @@ static void mark_path_map(t_combat_path_map& map, t_combat_creature const* creat
 				t_combat_creature* defender = battlefield.get_creature(center);
 
 				if (defender == 0
-				    || (ignores_targets
-				        && (!defender->is_hostile(*creature) || creature->check_cowardice(*defender)
-				            || defender->is_active(k_spell_sanctuary))))
+        || (ignores_targets
+            && (!defender->is_hostile(*creature) || creature->check_cowardice(*defender)
+                || defender->is_active(k_spell_sanctuary))))
 					map.mark_obstacle(*object, tower_blockage);
 				continue;
 			}
@@ -287,7 +287,7 @@ void t_combat_path_finder::initialize()
 
 	t_battlefield&          battlefield = m_creature->get_battlefield();
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
-	int                     size = m_creature->get_footprint_size();
+	i32                     size = m_creature->get_footprint_size();
 
 	m_map = cache.get_obstacle_map(size);
 	mark_path_map(m_map, m_creature, m_ignores_targets);
@@ -317,7 +317,7 @@ void t_combat_path_finder::initialize()
 	terrain_map.refresh(m_creature);
 
 	u32           all_bits = 0;
-	int           i = costs.size();
+	i32           i = costs.size();
 
 	while (i--)
 		all_bits |= costs[i].bits;
@@ -326,7 +326,7 @@ void t_combat_path_finder::initialize()
 	{
 		point.column = m_map.get_row_start(point.row);
 
-		int                 end = m_map.get_row_end(point.row);
+		i32                 end = m_map.get_row_end(point.row);
 		t_combat_path_data* data = &m_map.get(point);
 
 		while (point.column < end)
@@ -377,9 +377,9 @@ void t_combat_path_finder::generate_paths()
 	initialize();
 
 	t_combat_path_point          point;
-	int                          maximum_attack_distance = m_creature->get_attack_range() * 2;
-	int                          movement = m_creature->get_combat_movement();
-	int                          impeded_cost = movement >> 2;
+	i32                          maximum_attack_distance = m_creature->get_attack_range() * 2;
+	i32                          movement = m_creature->get_combat_movement();
+	i32                          impeded_cost = movement >> 2;
 	bool                         can_fly = m_creature->is_flying();
 	t_battlefield const&         battlefield = m_creature->get_battlefield();
 	static t_map_point_2d const* offsets = get_direction_offsets();
@@ -390,7 +390,7 @@ void t_combat_path_finder::generate_paths()
 		m_queue.clear();
 
 	bool is_impeded[k_direction_count];
-	int  wall_cost;
+	i32  wall_cost;
 
 	memset(is_impeded, 0, sizeof(is_impeded));
 	if (m_is_teleporting)
@@ -429,7 +429,7 @@ void t_combat_path_finder::generate_paths()
 					continue;
 				assert(old_data.is_in_attack_reach);
 
-				int distance = old_data.attack_distance + (direction & 1) + 2;
+				i32 distance = old_data.attack_distance + (direction & 1) + 2;
 
 				if (distance > maximum_attack_distance)
 					continue;
@@ -460,8 +460,8 @@ void t_combat_path_finder::generate_paths()
 				continue;
 			}
 
-			int cost;
-			int blocked_cost;
+			i32 cost;
+			i32 blocked_cost;
 
 			if (old_data.is_tower)
 			{

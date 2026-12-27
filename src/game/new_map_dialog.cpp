@@ -46,8 +46,8 @@ t_bitmap_group_cache g_difficulty_icons("difficulty_icons");
 static t_bitmap_group_cache const k_map_type_icons("icons.map_type");
 extern t_external_string const k_map_needs_second_addition("x2_required_error");
 
-static int const k_line_count = 10;
-static int const k_drop_shadow_size = 5;
+static i32 const k_line_count = 10;
+static i32 const k_drop_shadow_size = 5;
 
 namespace
 {
@@ -66,7 +66,7 @@ public:
 	virtual std::string const&            get_file_name() const;
 	virtual std::string const&            get_loss_condition() const;
 	virtual std::string const&            get_name() const;
-	virtual int                           get_number_of_maps() const;
+	virtual i32                           get_number_of_maps() const;
 	virtual std::string const&            get_victory_condition() const;
 
 private:
@@ -84,7 +84,7 @@ public:
 	virtual std::string const&            get_file_name() const;
 	virtual std::string const&            get_loss_condition() const;
 	virtual std::string const&            get_name() const;
-	virtual int                           get_number_of_maps() const;
+	virtual i32                           get_number_of_maps() const;
 	virtual std::string const&            get_victory_condition() const;
 
 private:
@@ -117,7 +117,7 @@ std::string const& t_subfolder_info::get_description() const
 	return m_name;
 }
 
-int t_subfolder_info::get_number_of_maps() const
+i32 t_subfolder_info::get_number_of_maps() const
 {
 	return 0;
 }
@@ -164,7 +164,7 @@ std::string const& t_campaign_file_info::get_description() const
 	return m_header->get_map_header(0).description;
 }
 
-int t_campaign_file_info::get_number_of_maps() const
+i32 t_campaign_file_info::get_number_of_maps() const
 {
 	return m_header->get_map_count();
 }
@@ -202,7 +202,7 @@ public:
 		if (right_is_folder && !left_is_folder)
 			return false;
 
-		int result = string_insensitive_compare(left->get_name(), right->get_name());
+		i32 result = string_insensitive_compare(left->get_name(), right->get_name());
 
 		return result < 0
 		       || (result == 0 && string_insensitive_compare(left->get_file_name(), right->get_file_name()) < 0);
@@ -217,8 +217,8 @@ public:
 		if (left->is_folder() || right->is_folder())
 			return t_sort_name::operator()(left, right);
 
-		int left_value = get_map_header(*left).human_team_count;
-		int right_value = get_map_header(*right).human_team_count;
+		i32 left_value = get_map_header(*left).human_team_count;
+		i32 right_value = get_map_header(*right).human_team_count;
 
 		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
@@ -232,8 +232,8 @@ public:
 		if (left->is_folder() || right->is_folder())
 			return t_sort_name::operator()(left, right);
 
-		int left_value = get_map_header(*left).difficulty;
-		int right_value = get_map_header(*right).difficulty;
+		i32 left_value = get_map_header(*left).difficulty;
+		i32 right_value = get_map_header(*right).difficulty;
 
 		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
@@ -247,8 +247,8 @@ public:
 		if (left->is_folder() || right->is_folder())
 			return t_sort_name::operator()(left, right);
 
-		int left_value = get_map_header(*left).human_player_count;
-		int right_value = get_map_header(*right).human_player_count;
+		i32 left_value = get_map_header(*left).human_player_count;
+		i32 right_value = get_map_header(*right).human_player_count;
 
 		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
@@ -262,8 +262,8 @@ public:
 		if (left->is_folder() || right->is_folder())
 			return t_sort_name::operator()(left, right);
 
-		int left_value = get_map_header(*left).player_count;
-		int right_value = get_map_header(*right).player_count;
+		i32 left_value = get_map_header(*left).player_count;
+		i32 right_value = get_map_header(*right).player_count;
 
 		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
@@ -277,8 +277,8 @@ public:
 		if (left->is_folder() || right->is_folder())
 			return t_sort_name::operator()(left, right);
 
-		int left_value = get_map_header(*left).size;
-		int right_value = get_map_header(*right).size;
+		i32 left_value = get_map_header(*left).size;
+		i32 right_value = get_map_header(*right).size;
 
 		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
@@ -295,8 +295,8 @@ public:
 
 		t_map_header const& left_header = get_map_header(*left);
 		t_map_header const& right_header = get_map_header(*right);
-		int                 left_expansion = left_header.expansion;
-		int                 right_expansion = right_header.expansion;
+		i32                 left_expansion = left_header.expansion;
+		i32                 right_expansion = right_header.expansion;
 
 		if (left_expansion < right_expansion)
 			return false;
@@ -343,14 +343,14 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		if (campaign_header->get_position_choice().is_enabled())
 		{
 			if (!do_campaign_position_choice_dialog(campaign_header->get_position_choice(),
-			                                        campaign_header->get_map_header(0), setups))
+                                           campaign_header->get_map_header(0), setups))
 				return 0;
 		}
 		else
 			create_default_player_setup_vector(campaign_header->get_map_header(0)).swap(setups);
 		return read_game_file(t_window::get_main_window(), *campaign_header, file, 0, scenario_dialog->get_difficulty(),
-		                      &setups[0], 0, campaign_header->create_carryover_data(), scenario_dialog->guards_can_move(),
-		                      false);
+                        &setups[0], 0, campaign_header->create_carryover_data(), scenario_dialog->guards_can_move(),
+                        false);
 	}
 	else
 	{
@@ -365,8 +365,8 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		t_campaign_file_ref file(file_name);
 
 		return read_game_file(t_window::get_main_window(), header, file, 0, options_dialog->get_player_difficulty(),
-		                      options_dialog->get_player_setup(), options_dialog->get_turn_duration(),
-		                      header.create_carryover_data(), options_dialog->get_guards_move(), false);
+                        options_dialog->get_player_setup(), options_dialog->get_turn_duration(),
+                        header.create_carryover_data(), options_dialog->get_guards_move(), false);
 	}
 }
 
@@ -389,7 +389,7 @@ std::string get_map_type_help_name(t_map_header const& header)
 }
 
 // Puts a window into the middle of its column.
-static void move_column(t_window* window, int x, int width, bool is_centered)
+static void move_column(t_window* window, i32 x, i32 width, bool is_centered)
 {
 	if (x < 0)
 		window->set_visible(false);
@@ -407,8 +407,8 @@ static void move_column(t_window* window, int x, int width, bool is_centered)
 	}
 }
 
-void t_new_map_line::set_columns(int name_width, int size_x, int players_x, int humans_x, int allies_x, int difficulty_x,
-                                 int map_type_x, int column_width)
+void t_new_map_line::set_columns(i32 name_width, i32 size_x, i32 players_x, i32 humans_x, i32 allies_x, i32 difficulty_x,
+                                 i32 map_type_x, i32 column_width)
 {
 	t_window*     parent = name->get_parent();
 	t_screen_rect rect = parent->to_client(name->get_screen_rect());
@@ -427,11 +427,11 @@ inline t_new_map_item::t_new_map_item(t_new_map_dialog* dialog, t_cached_ptr<t_b
 {
 }
 
-void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group& group, t_screen_rect rect, int name_x,
-                          int index, t_handler_1<int> click_handler, t_handler_1<int> double_click_handler,
-                          int column_width)
+void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group& group, t_screen_rect rect, i32 name_x,
+                          i32 index, t_handler_1<i32> click_handler, t_handler_1<i32> double_click_handler,
+                          i32 column_width)
 {
-	int                   width = rect.width();
+	i32                   width = rect.width();
 	t_screen_rect         window_rect(0, 0, width, rect.height());
 	t_cached_ptr<t_font>  font = get_font(rect.height());
 	t_help_block const&   help_block = get_help_block("campaign");
@@ -517,16 +517,16 @@ void t_new_map_item::double_clicked(t_button* button)
 		m_double_click_handler(m_index);
 }
 
-void t_new_map_item::set_columns(int name_width, int size_x, int players_x, int humans_x, int allies_x, int difficulty_x,
-                                 int map_type_x, int column_width)
+void t_new_map_item::set_columns(i32 name_width, i32 size_x, i32 players_x, i32 humans_x, i32 allies_x, i32 difficulty_x,
+                                 i32 map_type_x, i32 column_width)
 {
 	// The texts lie on the button, the pictures beside it.
-	int offset = -m_button->to_parent(m_button->get_screen_rect().top_left()).x;
+	i32 offset = -m_button->to_parent(m_button->get_screen_rect().top_left()).x;
 
 	m_normal_line.set_columns(name_width, size_x + offset, players_x + offset, humans_x + offset, allies_x + offset,
-	                          difficulty_x + offset, map_type_x + offset, column_width);
+                           difficulty_x + offset, map_type_x + offset, column_width);
 	m_highlighted_line.set_columns(name_width, size_x + offset, players_x + offset, humans_x + offset, allies_x + offset,
-	                               difficulty_x + offset, map_type_x + offset, column_width);
+                                difficulty_x + offset, map_type_x + offset, column_width);
 	// Retail bug: this shows the pictures of the empty lines as well. After a folder with more maps
 	// they are those of the maps that stood there.
 	move_column(m_difficulty_window.get(), difficulty_x, column_width, true);
@@ -672,7 +672,7 @@ t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
 	m_column_width = m_bitmaps->find("column_width")->get_width();
 
 	t_button* button = new t_button(g_large_button.get(), find_location("back_button"), m_background.get(),
-	                                k_text_cancel);
+                                 k_text_cancel);
 
 	button->set_click_handler(bound_handler(*this, &t_new_map_dialog::cancel));
 	set_help(button, help_block, "cancel");
@@ -685,7 +685,7 @@ t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
 	init(rect);
 }
 
-t_bitmap_layer const* t_new_map_dialog::get_difficulty_icon(int difficulty) const
+t_bitmap_layer const* t_new_map_dialog::get_difficulty_icon(i32 difficulty) const
 {
 	return m_difficulty_icons->find(k_difficulty_icon_names[difficulty]);
 }
@@ -714,7 +714,7 @@ t_toggle_button* t_new_map_dialog::create_toggle_button(std::string const& name,
 
 // Never read: the game constructs them.
 static t_screen_point const k_title_margin(8, 4);
-static int const            k_title_height = k_title_margin.y + 44;
+static i32 const            k_title_height = k_title_margin.y + 44;
 
 static t_external_string const k_text_details("details");
 static t_external_string const k_text_details_help("details_help"); // Never read
@@ -741,7 +741,7 @@ void t_new_map_dialog::create_controls()
 #endif
 
 	t_text_window* title = new t_text_window(get_font(40), t_screen_rect(0, 0, layer->get_width() - 8, 44),
-	                                         m_name_button.get(), k_text_map_name, t_pixel_24(0, 0, 0));
+                                          m_name_button.get(), k_text_map_name, t_pixel_24(0, 0, 0));
 
 	title->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	title->set_center_vertical();
@@ -760,7 +760,7 @@ void t_new_map_dialog::create_controls()
 	m_show_map_type = true;
 
 	t_screen_point position;
-	int            i = 0;
+	i32            i = 0;
 	std::string    name;
 
 	point = layer->get_rect().top_left();
@@ -770,23 +770,23 @@ void t_new_map_dialog::create_controls()
 		name = format_string("map_%d", i + 1);
 		position = m_bitmaps->find(name)->get_rect().top_left() - point;
 
-		int name_x = position.x - m_line_rect.left;
+		i32 name_x = position.x - m_line_rect.left;
 
 		position.x = m_line_rect.left;
 		m_items.push_back(t_new_map_item(this, m_map_type_icons));
 		m_items[i].init(position, m_grid.get(), m_file_buttons, m_line_rect, name_x, i,
-		                bound_handler(*this, &t_new_map_dialog::file_clicked),
-		                bound_handler(*this, &t_new_map_dialog::file_double_clicked), m_column_width);
+                  bound_handler(*this, &t_new_map_dialog::file_clicked),
+                  bound_handler(*this, &t_new_map_dialog::file_double_clicked), m_column_width);
 		i++;
 	}
 
 	t_bitmap_layer const* line_layer = m_bitmaps->find("vertical_line");
-	int                   line_width = line_layer->get_width();
+	i32                   line_width = line_layer->get_width();
 
 	position.x = m_grid->get_width() - line_width * 2 - m_column_width;
 	position.y = line_layer->get_rect().top - layer->get_rect().top;
 	position -= line_layer->get_rect().top_left();
-	for (int column = 0; column < 7; column++)
+	for (i32 column = 0; column < 7; column++)
 	{
 		m_vertical_lines.push_back(new t_bitmap_layer_window(line_layer, position, m_grid.get()));
 		position.x -= m_column_width + line_width;
@@ -895,7 +895,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 	m_items[0].set_highlighted(true);
 	m_last_sort_order = k_sort_order_count;
 	sort_maps(0, m_sort_order);
-	for (int i = 0; i < m_folder_entries.size(); i++)
+	for (i32 i = 0; i < m_folder_entries.size(); i++)
 	{
 		if (!m_folder_entries[i]->is_folder())
 		{
@@ -915,14 +915,14 @@ void t_new_map_dialog::read_directory(std::string const& path)
 
 void t_new_map_dialog::set_columns()
 {
-	int line_width = m_vertical_lines.front()->get_width();
-	int x = m_line_rect.right;
-	int size_x = -100;
-	int difficulty_x = -100;
-	int players_x = -100;
-	int humans_x = -100;
-	int allies_x = -100;
-	int map_type_x = -100;
+	i32 line_width = m_vertical_lines.front()->get_width();
+	i32 x = m_line_rect.right;
+	i32 size_x = -100;
+	i32 difficulty_x = -100;
+	i32 players_x = -100;
+	i32 humans_x = -100;
+	i32 allies_x = -100;
+	i32 map_type_x = -100;
 
 	if (m_show_map_type)
 	{
@@ -965,7 +965,7 @@ void t_new_map_dialog::set_columns()
 
 	rect.right = rect.left + x;
 	m_name_button->move(rect);
-	for (int i = 0; i < m_items.size(); i++)
+	for (i32 i = 0; i < m_items.size(); i++)
 		m_items[i].set_columns(x, size_x, players_x, humans_x, allies_x, difficulty_x, map_type_x, m_column_width);
 
 	t_window_list::iterator line;
@@ -973,21 +973,21 @@ void t_new_map_dialog::set_columns()
 	for (line = m_vertical_lines.begin(); line != m_vertical_lines.end(); line++)
 	{
 		t_window* window = line->get();
-		int       left = m_grid->to_client(window->get_screen_rect()).left;
+		i32       left = m_grid->to_client(window->get_screen_rect()).left;
 
 		(*line)->set_visible(x - line_width <= left);
 	}
 }
 
-void t_new_map_dialog::set_top_line(int line)
+void t_new_map_dialog::set_top_line(i32 line)
 {
-	int i = m_selected_item - m_top_line;
+	i32 i = m_selected_item - m_top_line;
 
 	if (i >= 0 && i < m_items.size())
 		m_items[i].set_highlighted(false);
 	m_top_line = line;
 	i = 0;
-	for (int index = line; index < m_folder_entries.size() && i < m_items.size(); index++, i++)
+	for (i32 index = line; index < m_folder_entries.size() && i < m_items.size(); index++, i++)
 	{
 		m_items[i].set(*m_folder_entries[index]);
 		m_items[i].set_visible(true);
@@ -1002,14 +1002,14 @@ void t_new_map_dialog::set_top_line(int line)
 		m_items[i].set_highlighted(true);
 }
 
-void t_new_map_dialog::file_scroll(t_scrollbar* scrollbar, int position)
+void t_new_map_dialog::file_scroll(t_scrollbar* scrollbar, i32 position)
 {
 	set_top_line(position);
 }
 
-void t_new_map_dialog::set_highlight(int line)
+void t_new_map_dialog::set_highlight(i32 line)
 {
-	int old_selected = m_selected_item;
+	i32 old_selected = m_selected_item;
 
 	m_selected_item = m_top_line + line;
 	// Retail bug: read_directory selects the first line before it presses it, and this
@@ -1032,9 +1032,9 @@ void t_new_map_dialog::set_highlight(int line)
 	}
 }
 
-void t_new_map_dialog::file_clicked(int line)
+void t_new_map_dialog::file_clicked(i32 line)
 {
-	int index = m_top_line + line;
+	i32 index = m_top_line + line;
 
 	if (index >= m_folder_entries.size())
 		return;
@@ -1049,9 +1049,9 @@ void t_new_map_dialog::file_clicked(int line)
 	m_description_window->set_text(text);
 }
 
-void t_new_map_dialog::file_double_clicked(int line)
+void t_new_map_dialog::file_double_clicked(i32 line)
 {
-	int index = m_top_line + line;
+	i32 index = m_top_line + line;
 
 	if (index >= m_folder_entries.size())
 		return;
@@ -1065,7 +1065,7 @@ void t_new_map_dialog::file_double_clicked(int line)
 		return;
 	}
 
-	int expansion = get_map_header(*m_folder_entries[m_selected_item]).expansion;
+	i32 expansion = get_map_header(*m_folder_entries[m_selected_item]).expansion;
 
 	if (expansion > get_installed_expansion())
 	{
@@ -1093,10 +1093,10 @@ void t_new_map_dialog::begin(t_button* button)
 #if HOMM4_FIX_BUGS
 	// A folder is no map. The button stays on for it where read_directory has chosen the line.
 	if (m_selected_item < 0 || m_selected_item >= m_folder_entries.size()
-	    || m_folder_entries[m_selected_item]->is_folder())
+     || m_folder_entries[m_selected_item]->is_folder())
 		return;
 #endif
-	int expansion = get_map_header(*m_folder_entries[m_selected_item]).expansion;
+	i32 expansion = get_map_header(*m_folder_entries[m_selected_item]).expansion;
 
 	if (expansion > get_installed_expansion())
 	{
@@ -1188,8 +1188,8 @@ void t_new_map_dialog::sort_maps(t_button* button, t_sort_order order)
 		m_last_sort_order = order;
 
 	std::string const& name = selected->get_file_name();
-	int                count = m_folder_entries.size();
-	int                i;
+	i32                count = m_folder_entries.size();
+	i32                i;
 
 	for (i = 0; i < count && string_insensitive_compare(name, m_folder_entries[i]->get_file_name()) != 0; i++)
 		;

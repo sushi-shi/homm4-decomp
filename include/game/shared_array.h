@@ -2,6 +2,7 @@
 #ifndef SHARED_ARRAY_H
 #define SHARED_ARRAY_H
 
+#include "fixed_ints.h"
 #include "shared_ptr.h"
 
 template <class t_type>
@@ -16,7 +17,7 @@ public:
 	t_type*         get() const;
 	t_shared_array& operator=(t_shared_array const& other);
 	t_shared_array& operator=(t_type* ptr);
-	t_type&         operator[](int index) const;
+	t_type&         operator[](i32 index) const;
 	bool            operator!=(t_type const* ptr) const
 	{
 		return get() != ptr;
@@ -109,7 +110,7 @@ t_type* t_shared_array<t_type>::get() const
 }
 
 template <class t_type>
-t_type& t_shared_array<t_type>::operator[](int index) const
+t_type& t_shared_array<t_type>::operator[](i32 index) const
 {
 	return get()[index];
 }

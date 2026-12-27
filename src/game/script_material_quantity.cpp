@@ -9,15 +9,15 @@
 #include "streambuf_operators.h"
 #include "town.h"
 
-bool t_script_material_quantity::read_from_map(std::streambuf& stream, int version)
+bool t_script_material_quantity::read_from_map(std::streambuf& stream, i32 version)
 {
 	if (!t_script_targeted_numeric_expression<t_script_player_target>::read_from_map(stream, version))
 		return false;
-	m_material = static_cast<t_material>(get<unsigned char>(stream));
+	m_material = static_cast<t_material>(get<u8>(stream));
 	return m_material >= 0 && m_material < k_material_count;
 }
 
-bool t_script_material_quantity::read(std::streambuf& stream, int version)
+bool t_script_material_quantity::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_targeted_numeric_expression<t_script_player_target>::read(stream, version))
 		return false;
@@ -37,22 +37,22 @@ bool t_script_material_quantity::write(std::streambuf& stream) const
 	return true;
 }
 
-int t_script_material_quantity::evaluate(t_expression_context_hero const& context) const
+i32 t_script_material_quantity::evaluate(t_expression_context_hero const& context) const
 {
 	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, context.player, context.other_player);
 
 	return player != 0 ? player->get_funds()[get_material()] : 0;
 }
 
-int t_script_material_quantity::evaluate(t_expression_context_town const& context) const
+i32 t_script_material_quantity::evaluate(t_expression_context_town const& context) const
 {
 	t_player const* player = select_player_by_target(get_target(), context.adventure_map, context.object,
-	                                                 context.army != 0 ? context.army->get_owner() : 0, context.other_player);
+                                                  context.army != 0 ? context.army->get_owner() : 0, context.other_player);
 
 	return player != 0 ? player->get_funds()[get_material()] : 0;
 }
 
-int t_script_material_quantity::evaluate(t_expression_context_object const& context) const
+i32 t_script_material_quantity::evaluate(t_expression_context_object const& context) const
 {
 #if HOMM4_FIX_BUGS
 	t_player const* player = select_player_by_target(get_target(), context.adventure_map, context.object, 0, 0);
@@ -63,14 +63,14 @@ int t_script_material_quantity::evaluate(t_expression_context_object const& cont
 	return player != 0 ? player->get_funds()[get_material()] : 0;
 }
 
-int t_script_material_quantity::evaluate(t_expression_context_army const& context) const
+i32 t_script_material_quantity::evaluate(t_expression_context_army const& context) const
 {
 	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, context.player, context.other_player);
 
 	return player != 0 ? player->get_funds()[get_material()] : 0;
 }
 
-int t_script_material_quantity::evaluate(t_expression_context_global const& context) const
+i32 t_script_material_quantity::evaluate(t_expression_context_global const& context) const
 {
 	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, 0, 0);
 

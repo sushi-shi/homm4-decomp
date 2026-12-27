@@ -6,6 +6,7 @@
 #include <cassert>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "map_rect_2d.h"
 
 template <class t_type>
@@ -19,7 +20,7 @@ public:
 	t_type& operator[](t_map_point_2d const& point);
 
 private:
-	unsigned compute_index(t_map_point_2d point) const;
+	u32 compute_index(t_map_point_2d point) const;
 
 	t_map_rect_2d       m_extent;
 	std::vector<t_type> m_data;
@@ -44,7 +45,7 @@ t_type& t_map_segment_overlay<t_type>::operator[](t_map_point_2d const& point)
 }
 
 template <class t_type>
-unsigned t_map_segment_overlay<t_type>::compute_index(t_map_point_2d point) const
+u32 t_map_segment_overlay<t_type>::compute_index(t_map_point_2d point) const
 {
 	assert(point.row >= m_extent.top_left.row);
 	assert(point.column >= m_extent.top_left.column);

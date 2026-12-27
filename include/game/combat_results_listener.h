@@ -3,6 +3,7 @@
 #ifndef COMBAT_RESULTS_LISTENER_H
 #define COMBAT_RESULTS_LISTENER_H
 
+#include "fixed_ints.h"
 #include "army.h"
 #include "artifact.h"
 #include "basic_dialog.h"

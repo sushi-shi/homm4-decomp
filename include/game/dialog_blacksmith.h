@@ -2,6 +2,7 @@
 #ifndef DIALOG_BLACKSMITH_H
 #define DIALOG_BLACKSMITH_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "blacksmith_window.h"
 #include "bitmap_group.h"
@@ -40,21 +41,21 @@ public:
 	virtual void on_materials_changed();
 
 protected:
-	void              add_to_total_cost(int amount);
+	void              add_to_total_cost(i32 amount);
 	void              buy_click(t_button* button);
 	bool              check_buy_button_disable(); // true if the button is disabled
 	void              close_click(t_button* button);
 	void              create_creature_windows();
 	void              create_item_display(t_artifact const& artifact, char* kind, t_window* parent,
-	                                      t_blacksmith_item_struct* item, int index);
-	void              creature_double_click(t_creature_array_window* window, int slot);
+                                       t_blacksmith_item_struct* item, i32 index);
+	void              creature_double_click(t_creature_array_window* window, i32 slot);
 	void              enemy_attack_handler();
 	t_creature_stack* get_selected_creature();
-	void              hero_select(t_creature_array_window* window, int slot);
+	void              hero_select(t_creature_array_window* window, i32 slot);
 	void              item_clicked_down(t_button* button, t_blacksmith_item_struct* item);
 	void              item_clicked_up(t_button* button, t_blacksmith_item_struct* item);
 	void              show_current_creature();
-	void              subtract_from_total_cost(int amount);
+	void              subtract_from_total_cost(i32 amount);
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_cached_ptr<t_bitmap_group> m_item_bitmaps;
@@ -64,12 +65,12 @@ protected:
 	t_bitmap_layer_window*       m_portrait;
 	t_blacksmith_item_struct     m_items[k_item_count];
 	t_blacksmith_item_struct     m_potions[k_potion_count];
-	int                          m_gold;
-	int                          m_total_cost;
+	i32                          m_gold;
+	i32                          m_total_cost;
 	t_text_window*               m_total_cost_window;
 	t_text_window*               m_gold_window;
 	t_button*                    m_buy_button;
-	int                          m_selected_slot;
+	i32                          m_selected_slot;
 	bool                         m_army_was_shown; // the army may have changed in its dialog
 };
 

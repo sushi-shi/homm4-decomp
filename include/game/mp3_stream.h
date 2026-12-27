@@ -2,6 +2,7 @@
 #ifndef MP3_STREAM_H
 #define MP3_STREAM_H
 
+#include "fixed_ints.h"
 #include "abstract_sound.h"
 #include "owned_ptr.h"
 
@@ -27,7 +28,7 @@ public:
 	t_mp3_stream(t_mp3_data* data, t_sound_header const& header);
 	virtual ~t_mp3_stream();
 
-	virtual int read(void* data, u32 size);
+	virtual i32 read(void* data, u32 size);
 
 	static bool get_mp3_stream(t_mp3_stream* stream, t_sound_header const& header);
 	static bool intitialize_asi_interface();
@@ -39,7 +40,7 @@ protected:
 	platform::t_mp3_decoder* m_stream; // of the decoder, 0 without one
 
 private:
-	static int stream_callback(void* user, void* data, int size);
+	static i32 stream_callback(void* user, void* data, i32 size);
 
 	static bool g_Miles_is_initialized;
 	static bool g_ASI_is_intitalized;

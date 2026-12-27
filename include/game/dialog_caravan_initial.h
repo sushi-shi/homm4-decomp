@@ -2,6 +2,7 @@
 #ifndef DIALOG_CARAVAN_INITIAL_H
 #define DIALOG_CARAVAN_INITIAL_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -15,7 +16,7 @@ class t_town_window;
 class t_dialog_caravan_initial : public t_window, public t_adventure_frame_listener
 {
 public:
-	enum t_result : int // what run_modal() returns
+	enum t_result : i32 // what run_modal() returns
 	{
 		k_result_close,
 		k_result_create,

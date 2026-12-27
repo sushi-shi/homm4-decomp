@@ -4,6 +4,7 @@
 
 #include <assert.h>
 
+#include "fixed_ints.h"
 #include "adventure_object.h"
 #include "player_color.h"
 #include "stationary_adventure_object.h"
@@ -20,21 +21,21 @@ public:
 	}
 
 	virtual void           destroy();
-	virtual int            get_owner_number() const
+	virtual i32            get_owner_number() const
 	{
 		return m_owner;
 	}
 	virtual t_player_color get_player_color() const;
-	virtual int            get_scouting_range() const;
+	virtual i32            get_scouting_range() const;
 	virtual void           initialize(t_adventure_map& map);
 	virtual void           place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool           read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
-	virtual void           set_owner(int player_number); // less than 0 for nobody
+	virtual bool           read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
+	virtual void           set_owner(i32 player_number); // less than 0 for nobody
 	virtual void           update_state();
 	virtual bool           write(std::streambuf& stream) const;
 
 protected:
-	virtual int compute_scouting_range() const;
+	virtual i32 compute_scouting_range() const;
 	void        set_player_color(t_player_color new_player_color)
 	{
 		assert(new_player_color >= 0 && new_player_color < k_player_color_count);
@@ -43,9 +44,9 @@ protected:
 	}
 	void setup_flag_color();
 
-	int            m_owner;
+	i32            m_owner;
 	t_player_color m_initial_color; // the owner that the map gives, until the map is ready to number the players
-	int            m_scouting_range;
+	i32            m_scouting_range;
 };
 
 #endif

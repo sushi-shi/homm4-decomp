@@ -4,6 +4,7 @@
 
 #include <map>
 
+#include "fixed_ints.h"
 #include "player_color.h"
 
 struct t_player_setup;

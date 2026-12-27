@@ -2,6 +2,8 @@
 #ifndef FOOTPRINT_H
 #define FOOTPRINT_H
 
+#include "fixed_ints.h"
+
 struct t_map_point_2d;
 
 class t_footprint
@@ -11,7 +13,7 @@ public:
 
 	virtual bool           are_any_cells_flat() const;
 	virtual bool           are_any_cells_impassable() const;
-	virtual int            get_vertex_height(t_map_point_2d const& point) const;
+	virtual i32            get_vertex_height(t_map_point_2d const& point) const;
 	virtual t_map_point_2d get_size() const = 0;
 	virtual bool           is_cell_flat(t_map_point_2d const& point) const = 0;
 	virtual bool           is_cell_impassable(t_map_point_2d const& point) const = 0;

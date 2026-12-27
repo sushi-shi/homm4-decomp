@@ -13,26 +13,26 @@ char const t_resource_traits<t_metatile_texture_24>::prefix[] = "terrain";
 char const t_resource_traits<t_metatile_texture_24>::extension[] = "psd";
 
 // Never called.
-t_adventure_tile_texture::t_adventure_tile_texture(std::vector<unsigned char>& data,
-                                                   int const (&offsets)[k_adventure_tile_width])
+t_adventure_tile_texture::t_adventure_tile_texture(std::vector<u8>& data,
+                                                   i32 const (&offsets)[k_adventure_tile_width])
 {
 	set_data(data, offsets);
 }
 
 bool t_adventure_tile_texture::read(std::streambuf& stream)
 {
-	std::vector<unsigned char> data;
-	int                        offsets[k_adventure_tile_width];
+	std::vector<u8> data;
+	i32                        offsets[k_adventure_tile_width];
 
 	try
 	{
-		int size = get<int>(stream);
+		i32 size = get<i32>(stream);
 
 		data.resize(size);
 		if (::read(stream, &data[0], size) != size)
 			return false;
-		for (int i = 0; i < k_adventure_tile_width; i++)
-			offsets[i] = get<int>(stream);
+		for (i32 i = 0; i < k_adventure_tile_width; i++)
+			offsets[i] = get<i32>(stream);
 	}
 	catch (t_streambuf_read_failure const&)
 	{
@@ -51,9 +51,9 @@ bool t_adventure_tile_texture::write(std::streambuf& stream) const
 		stream << u32(m_data.size());
 		if (::write(stream, &m_data[0], m_data.size()) != m_data.size())
 			return false;
-		for (int i = 0; i < k_adventure_tile_width; i++)
+		for (i32 i = 0; i < k_adventure_tile_width; i++)
 		{
-			int offset = m_offsets[i];
+			i32 offset = m_offsets[i];
 
 			stream << offset;
 		}
@@ -65,7 +65,7 @@ bool t_adventure_tile_texture::write(std::streambuf& stream) const
 	return true;
 }
 
-void t_adventure_tile_texture::set_data(std::vector<unsigned char>& data, int const (&offsets)[k_adventure_tile_width])
+void t_adventure_tile_texture::set_data(std::vector<u8>& data, i32 const (&offsets)[k_adventure_tile_width])
 {
 	data.swap(m_data);
 	std::copy(offsets, offsets + k_adventure_tile_width, m_offsets);
@@ -73,8 +73,8 @@ void t_adventure_tile_texture::set_data(std::vector<unsigned char>& data, int co
 
 bool t_metatile_texture_24::read(std::streambuf& stream)
 {
-	int i;
-	int size;
+	i32 i;
+	i32 size;
 
 	for (i = 0; i < ELEMENTS_OF(m_tiles); i++)
 	{
@@ -91,7 +91,7 @@ bool t_metatile_texture_24::read(std::streambuf& stream)
 // Never called.
 bool t_metatile_texture_24::write(std::streambuf& stream) const
 {
-	for (int i = 0; i < ELEMENTS_OF(m_tiles); i++)
+	for (i32 i = 0; i < ELEMENTS_OF(m_tiles); i++)
 	{
 		if (!m_tiles[i].write(stream))
 			return false;
@@ -111,7 +111,7 @@ t_metatile_texture::t_metatile_texture(t_metatile_texture_24 const& other)
 	m_palette.resize(palette.size());
 
 	std::vector<t_pixel_24>::const_iterator  source = palette.begin();
-	std::vector<unsigned short>::iterator    dest = m_palette.begin();
+	std::vector<u16>::iterator    dest = m_palette.begin();
 
 	while (source != palette.end())
 		*dest++ = convert_to_16_bit(*source++);

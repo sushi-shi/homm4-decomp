@@ -56,7 +56,7 @@
 namespace
 {
 	// Never read.
-	int k_max_army_windows = 5;
+	i32 k_max_army_windows = 5;
 }
 
 t_bitmap_group_cache g_army_layout("dialog.army.layout");
@@ -81,7 +81,7 @@ t_external_string const k_hot_key_biography("biography.hot_keys");
 struct t_sorted_artifacts_index
 {
 	t_artifact artifact;
-	int        index;
+	i32        index;
 };
 }
 
@@ -130,7 +130,7 @@ t_button* create_dialog_button(std::string const& name, t_cached_ptr<t_bitmap_gr
 	return button;
 }
 
-t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int selected_slot)
+t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, i32 selected_slot)
 	: t_bitmap_layer_window(0, t_screen_point(0, 0), frame), t_adventure_frame_listener(frame)
 {
 	m_bitmaps = g_army_layout.get();
@@ -175,7 +175,7 @@ void t_army_dialog_base::on_close()
 	cancel_drag();
 }
 
-void t_army_dialog_base::get_transfer_costs(int& creature_cost, int& army_cost) const
+void t_army_dialog_base::get_transfer_costs(i32& creature_cost, i32& army_cost) const
 {
 	creature_cost = 0;
 	army_cost = 0;
@@ -213,12 +213,12 @@ void t_army_dialog_base::create_creature_windows()
 	m_ring_background->move_to_back();
 	m_split_button->add_hotkey(t_key_event(k_hot_key_split_creatures_army.c_str()[0]));
 
-	int creature_cost = 0;
-	int army_cost = 0;
+	i32 creature_cost = 0;
+	i32 army_cost = 0;
 
 	get_transfer_costs(creature_cost, army_cost);
 	m_creature_window = new t_creature_array_window(rect.top_left(), m_creatures, layout, creature_cost, this, m_frame,
-	                                                true);
+                                                 true);
 	m_creature_window->set_select_handler(bound_handler(*this, &t_army_dialog_base::select));
 	m_army_window = 0;
 
@@ -262,7 +262,7 @@ void t_army_dialog_base::create_creature_windows()
 		}
 	}
 	m_army_window = new t_creature_array_window(point, &m_army->get_creatures(), t_creature_array_window::k_layout_lower,
-	                                            army_cost, this, m_frame, true);
+                                             army_cost, this, m_frame, true);
 	m_army_window->set_select_handler(bound_handler(*this, &t_army_dialog_base::select));
 	m_army_window->move_before(m_creature_window);
 	m_army_window->link_selection(m_creature_window);
@@ -378,7 +378,7 @@ void t_army_dialog_base::create_icons()
 	rect = m_bitmaps->find("creature_portrait")->get_rect();
 	m_portrait_button = new t_button(rect.top_left(), this);
 	m_portrait_window = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0),
-	                                                    m_portrait_button, false);
+                                                     m_portrait_button, false);
 	layer = m_bitmaps->find("portrait_border");
 	window = new t_bitmap_layer_window(layer, origin, this);
 	m_portrait_button->set_released_image(m_portrait_window);
@@ -509,7 +509,7 @@ void t_army_dialog_base::move_down_clicked(t_button* button)
 		assert(!is_restricted(false));
 
 		t_adventure_map* map = m_frame->get_map();
-		int              player_number = map->get_local_player_number();
+		i32              player_number = map->get_local_player_number();
 		bool             is_foreign = m_army->get_owner_number() != player_number;
 		bool             is_graveyard = m_army->is_graveyard();
 
@@ -524,7 +524,7 @@ void t_army_dialog_base::move_up_clicked(t_button* button)
 		assert(!is_restricted(true));
 
 		t_adventure_map* map = m_frame->get_map();
-		int              player_number = map->get_local_player_number();
+		i32              player_number = map->get_local_player_number();
 		bool             is_foreign = m_creatures->get_owner_number() != player_number;
 		bool             is_graveyard = m_creatures->is_graveyard();
 
@@ -545,7 +545,7 @@ void t_army_dialog_base::create_artifact_icons()
 {
 	t_screen_rect rect;
 
-	for (int i = 0; i < k_backpack_size; i++)
+	for (i32 i = 0; i < k_backpack_size; i++)
 	{
 		std::string name = format_string("backpack %i slot", i + 1);
 
@@ -587,8 +587,8 @@ void t_army_dialog_base::create_skill_icons()
 {
 	t_screen_rect          rect;
 	std::string            name;
-	int                    x[k_skill_columns];
-	int                    y[k_skill_rows];
+	i32                    x[k_skill_columns];
+	i32                    y[k_skill_rows];
 	t_bitmap_layer_window* window;
 	t_bitmap_layer*        layer;
 
@@ -596,13 +596,13 @@ void t_army_dialog_base::create_skill_icons()
 	x[0] = rect.left;
 	y[0] = rect.top;
 	rect -= rect.top_left();
-	int column;
+	i32 column;
 	for (column = 1; column < k_skill_columns; column++)
 	{
 		name = format_string("skill_%i", column + 1);
 		x[column] = m_bitmaps->find(name)->get_rect().left;
 	}
-	int row;
+	i32 row;
 	for (row = 1; row < k_skill_rows; row++)
 	{
 		name = format_string("skill_row_%i", row + 1);
@@ -625,7 +625,7 @@ void t_army_dialog_base::create_skill_icons()
 	m_hero_windows.push_back(window);
 }
 
-static int const k_statistic_font_size = 14; // of the spell points and all that follows them
+static i32 const k_statistic_font_size = 14; // of the spell points and all that follows them
 
 void t_army_dialog_base::create_text_boxes()
 {
@@ -731,9 +731,9 @@ static t_cached_ptr<t_bitmap_group> get_inventory_bitmap(t_hero const* hero)
 
 		for (t_town_type type = k_town_life; type < k_town_type_count; enum_incr(type))
 		{
-			for (int is_male = 0; is_male < 2; is_male++)
+			for (i32 is_male = 0; is_male < 2; is_male++)
 			{
-				for (int is_magic = 0; is_magic < 2; is_magic++)
+				for (i32 is_magic = 0; is_magic < 2; is_magic++)
 				{
 					name = "dialog.army."
 						   + get_type_keyword(type, is_male != 0, is_magic != 0);
@@ -759,18 +759,18 @@ void t_army_dialog_base::update_statistics()
 
 	t_hero const* hero = stack.get_hero();
 	bool          is_ranged = stack.has_ability(k_ability_ranged);
-	int           low_damage = stack.get_damage_low();
-	int           high_damage = stack.get_damage_high();
+	i32           low_damage = stack.get_damage_low();
+	i32           high_damage = stack.get_damage_high();
 
 	if (hero != 0)
 	{
 		std::string      text;
-		std::vector<int> damage;
+		std::vector<i32> damage;
 
 		m_spell_points_text->set_text(
 			format_string("%i\n(%i)", hero->get_spell_points(), hero->get_maximum_spell_points()));
 
-		int artifact_damage = get_artifact_damage(*hero, is_ranged, damage);
+		i32 artifact_damage = get_artifact_damage(*hero, is_ranged, damage);
 
 		low_damage += artifact_damage;
 		high_damage += artifact_damage;
@@ -801,15 +801,15 @@ void t_army_dialog_base::update_statistics()
 		text = format_string("%i", stack.get_hit_points());
 	m_hit_points_text->set_text(text);
 
-	int max_movement = army.get_max_movement(stack);
-	int movement = army.get_movement(stack);
+	i32 max_movement = army.get_max_movement(stack);
+	i32 movement = army.get_movement(stack);
 
 	m_move_text->set_text(format_string("%i\n(%i)", movement / 100, max_movement / 100));
 	m_speed_text->set_text(format_string("%i", stack.get_speed(army)));
 
-	int shots = stack.get_shots();
-	int morale = stack.get_morale(army);
-	int luck = stack.get_luck(army);
+	i32 shots = stack.get_shots();
+	i32 morale = stack.get_morale(army);
+	i32 luck = stack.get_luck(army);
 
 	if (stack.has_ability(k_ability_unlimited_shots))
 		m_shots_text->set_text(k_text_infinity_abbreviation);
@@ -833,18 +833,18 @@ void t_army_dialog_base::update_statistics()
 
 	float melee_offense = stack.get_offense(false, army);
 
-	text = format_string("%i", static_cast<int>(melee_offense * 10.0f + 0.5f));
+	text = format_string("%i", static_cast<i32>(melee_offense * 10.0f + 0.5f));
 	m_melee_attack_text->set_text(text);
 
 	float melee_defense = stack.get_defense(false, army);
 
-	text = format_string("%i", static_cast<int>(melee_defense * 10.0f + 0.5f));
+	text = format_string("%i", static_cast<i32>(melee_defense * 10.0f + 0.5f));
 	m_melee_defense_text->set_text(text);
 	if (stack.has_ability(k_ability_ranged))
 	{
 		float ranged_offense = stack.get_offense(true, army);
 
-		text = format_string("%i", static_cast<int>(ranged_offense * 10.0f + 0.5f));
+		text = format_string("%i", static_cast<i32>(ranged_offense * 10.0f + 0.5f));
 		m_ranged_attack_text->set_text(text);
 	}
 	else
@@ -852,14 +852,14 @@ void t_army_dialog_base::update_statistics()
 
 	float ranged_defense = stack.get_defense(true, army);
 
-	text = format_string("%i", static_cast<int>(ranged_defense * 10.0f + 0.5f));
+	text = format_string("%i", static_cast<i32>(ranged_defense * 10.0f + 0.5f));
 	m_ranged_defense_text->set_text(text);
 }
 
 // Retail bug: the backpack of another hero is shown from its beginning, but the scrollbar stays
 // where it was. If that was the lower end, its button leads no further down, and the rest of the
 // backpack is out of reach until it has moved up once.
-void t_army_dialog_base::select(t_creature_array_window* window, int slot)
+void t_army_dialog_base::select(t_creature_array_window* window, i32 slot)
 {
 	t_window_list::iterator it;
 	t_creature_array*       army = window->get_army();
@@ -878,7 +878,7 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 	else
 	{
 		t_adventure_map*  map = m_frame->get_map();
-		int               player_number = map->get_local_player_number(); // Never read
+		i32               player_number = map->get_local_player_number(); // Never read
 		t_creature_stack& stack = (*army)[slot];
 
 		if (stack.get_number() == 0)
@@ -911,21 +911,21 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 				std::string text;
 
 				text = replace_keywords(k_text_hero_level, "%level", format_string("%i", hero->get_level()), "%class_name",
-				                        hero->get_class_name());
+                            hero->get_class_name());
 				m_class_text->set_text(text);
 				m_class_text->set_right_click_text(hero->get_class_description());
 				set_skill_icons(hero);
 				m_name_text->set_text(stack.get_name(false));
 				m_experience_text->set_text(abbreviate_number(hero->get_experience(), *m_experience_text->get_font(),
-				                                              m_experience_text->get_width()));
+                                                  m_experience_text->get_width()));
 
 				std::string help_text;
 
-				int needed_experience = hero->get_experience_needed_for_next_level();
+				i32 needed_experience = hero->get_experience_needed_for_next_level();
 
 				if (needed_experience != 0)
 					help_text = replace_keywords(get_element_help("shared", "show_experience"), "%amount",
-					                             format_string("%d", hero->get_experience_needed_for_next_level()));
+                                  format_string("%d", hero->get_experience_needed_for_next_level()));
 				else
 					help_text = get_element_help("shared", "show_experience_full");
 				m_experience_icon->set_right_click_text(help_text);
@@ -973,10 +973,10 @@ static t_external_string const k_nobility_string_overruled("nobility_string_over
 // Every primary skill gets a row of its own, with its secondary skills behind it.
 void t_army_dialog_base::set_skill_icons(t_hero const* hero)
 {
-	int          columns[k_skill_rows];
-	int          rows[k_primary_skill_count];
-	int          row;
-	int          column;
+	i32          columns[k_skill_rows];
+	i32          rows[k_primary_skill_count];
+	i32          row;
+	i32          column;
 	t_skill_type type;
 
 	memset(columns, 0, sizeof(columns));
@@ -984,7 +984,7 @@ void t_army_dialog_base::set_skill_icons(t_hero const* hero)
 		rows[type] = -1;
 	if (hero != 0)
 	{
-		int row_count = 0;
+		i32 row_count = 0;
 
 		for (type = t_skill_type(0); type < k_skill_type_count; enum_incr(type))
 		{
@@ -1054,10 +1054,10 @@ void t_army_dialog_base::set_skill_icons(t_hero const* hero)
 
 void t_army_dialog_base::set_artifact_icons(t_creature_stack& stack)
 {
-	int                                   i;
-	int                                   index;
+	i32                                   i;
+	i32                                   index;
 	t_hero*                               hero = stack.get_hero();
-	int                                   artifact_count = 0; // Never read
+	i32                                   artifact_count = 0; // Never read
 	t_artifact_slot                       slot;
 	t_stack_with_backpack&                backpack = dynamic_cast<t_stack_with_backpack&>(stack);
 	std::vector<t_sorted_artifacts_index> artifacts;
@@ -1115,7 +1115,7 @@ void t_army_dialog_base::set_artifact_icons(t_creature_stack& stack)
 		}
 	}
 
-	int count = backpack.get_backpack_count();
+	i32 count = backpack.get_backpack_count();
 
 	if (count > k_backpack_size)
 	{
@@ -1145,10 +1145,10 @@ void t_army_dialog_base::artifact_accepted(t_drag_artifact_source* source, t_win
 void t_army_dialog_base::set_skill_icons(t_creature_type type)
 {
 	t_creature_traits const& traits = get_traits(type);
-	int                      row = 0;
-	int                      column = 0;
+	i32                      row = 0;
+	i32                      column = 0;
 
-	for (int i = 0; i < traits.ability_list.size(); i++)
+	for (i32 i = 0; i < traits.ability_list.size(); i++)
 	{
 		m_skill_icons[row][column]->set_ability(traits.ability_list[i]);
 		m_skill_icons[row][column]->set_visible(true);
@@ -1193,7 +1193,7 @@ void t_army_dialog_base::biography_click(t_button* button)
 		ok_dialog(hero->get_biography(), true, "", true);
 }
 
-bool t_army_dialog_base::menu_click(int command)
+bool t_army_dialog_base::menu_click(i32 command)
 {
 	if (m_selected_army == 0)
 		return false;
@@ -1336,7 +1336,7 @@ bool t_army_dialog_base::can_accept(t_drag_artifact* drag, t_drag_artifact_sourc
 		if (artifact_slot == k_artifact_slot_both_hands)
 		{
 			if (hero->get_artifact(k_artifact_slot_right_hand).get_icon() != k_artifact_none
-			    || hero->get_artifact(k_artifact_slot_left_hand).get_icon() != k_artifact_none)
+       || hero->get_artifact(k_artifact_slot_left_hand).get_icon() != k_artifact_none)
 				return false;
 		}
 		else if (slot == k_artifact_slot_left_hand)
@@ -1396,7 +1396,7 @@ t_stack_with_backpack* t_army_dialog_base::get_selected_stack()
 	return dynamic_cast<t_stack_with_backpack*>(&(*m_selected_army)[m_selected_slot]);
 }
 
-void t_army_dialog_base::scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_army_dialog_base::scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	t_stack_with_backpack* stack = get_selected_stack();
 
@@ -1435,10 +1435,10 @@ bool t_army_dialog_base::key_down(t_key_event event)
 	if (event.check_key_event(' '))
 	{
 		t_adventure_map* map = m_frame->get_map();
-		int              player_number = map->get_local_player_number(); // Never read
+		i32              player_number = map->get_local_player_number(); // Never read
 
 		if (m_creature_window && m_creature_window->get_army() && m_army_window && m_army_window->get_army()
-		    && !is_restricted(false) && !is_restricted(true))
+      && !is_restricted(false) && !is_restricted(true))
 			m_creature_window->swap(m_army_window);
 		return true;
 	}
@@ -1665,7 +1665,7 @@ bool t_army_dialog_base::is_restricted(bool army) const
 		return true;
 
 	t_adventure_map* map = m_frame->get_map();
-	int              player_number = map->get_local_player_number();
+	i32              player_number = map->get_local_player_number();
 
 	if (army)
 		return m_army != 0 && m_army->get_owner_number() != player_number;
@@ -1686,7 +1686,7 @@ void t_army_dialog_base::close_dialog()
 bool t_army_dialog_base::check_for_allied()
 {
 	t_adventure_map* map = m_frame->get_map();
-	int              player_number = map->get_local_player_number(); // Unused
+	i32              player_number = map->get_local_player_number(); // Unused
 
 	if (is_restricted(true) || is_restricted(false))
 	{
@@ -1738,7 +1738,7 @@ void t_army_dialog_base::select_leader()
 }
 
 t_army_dialog_town::t_army_dialog_town(t_creature_array* creatures, t_army* army, t_adventure_frame* frame,
-                                       t_creature_array* selected, t_town* town, int slot)
+                                       t_creature_array* selected, t_town* town, i32 slot)
 	: t_army_dialog_base(creatures, army, frame, slot)
 {
 	m_town = town;

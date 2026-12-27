@@ -22,7 +22,7 @@
 namespace
 {
 	// The resource files with the pictures of the artifacts.
-	enum t_artifact_file : int
+	enum t_artifact_file : i32
 	{
 		k_file_none = -1,
 		k_file_armor,
@@ -38,14 +38,14 @@ namespace
 		std::string      name;
 		std::string      name_with_article;
 		t_artifact_slot  slot;
-		int              cost;
+		i32              cost;
 		t_artifact_level level;
 		std::string      help_text;
 		std::string      pickup_text;
 		std::string      history_text; // Never read: only get_history_text() asks for it
 		bool             allowed_by_default;
 		bool             is_cut;
-		int              expansion; // 0: the first game, 1: The Gathering Storm
+		i32              expansion; // 0: the first game, 1: The Gathering Storm
 	};
 
 	char const* k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };
@@ -156,7 +156,7 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 			properties.expansion = 0;
 		}
 
-		unsigned int i;
+		u32 i;
 
 		for (i = 0; i < ELEMENTS_OF(k_cut_artifacts); i++)
 			s_properties[k_cut_artifacts[i]].is_cut = true;
@@ -200,7 +200,7 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 
 			// Any mark in the last column allows it.
 			std::string  text = (*row)[10];
-			unsigned int position;
+			u32 position;
 
 			for (position = 0; position < text.size() && isspace(text[position]); position++)
 				;
@@ -262,7 +262,7 @@ t_artifact_level get_level(t_artifact_type artifact)
 	return get_properties(artifact).level;
 }
 
-int get_cost(t_artifact_type artifact)
+i32 get_cost(t_artifact_type artifact)
 {
 	assert(!is_cut(artifact));
 	return get_properties(artifact).cost;
@@ -359,8 +359,8 @@ t_spell get_potion_effect(t_artifact_type artifact)
 			{ k_artifact_potion_of_precognition,    k_spell_precognition_potion },
 #endif
 		};
-		int const potion_count = ELEMENTS_OF(potions);
-		int       i;
+		i32 const potion_count = ELEMENTS_OF(potions);
+		i32       i;
 
 		s_effects_ready = true;
 		for (i = 0; i < k_artifact_type_count; i++)
@@ -377,7 +377,7 @@ bool is_cut(t_artifact_type artifact)
 	return get_properties(artifact).is_cut;
 }
 
-int get_expansion_version(t_artifact_type artifact)
+i32 get_expansion_version(t_artifact_type artifact)
 {
 	return get_properties(artifact).expansion;
 }

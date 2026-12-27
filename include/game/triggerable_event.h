@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "discrete_event.h"
 
 class t_triggerable_event : public t_discrete_event
@@ -15,8 +16,8 @@ public:
 	void               set_name(std::string const& name);
 
 protected:
-	bool read(std::streambuf& stream, int version);
-	bool read_from_map(std::streambuf& stream, int map_format_version);
+	bool read(std::streambuf& stream, i32 version);
+	bool read_from_map(std::streambuf& stream, i32 map_format_version);
 	bool write(std::streambuf& stream) const;
 
 private:

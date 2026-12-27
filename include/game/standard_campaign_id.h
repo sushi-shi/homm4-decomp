@@ -4,7 +4,9 @@
 
 #include <string>
 
-enum t_standard_campaign_id : int
+#include "fixed_ints.h"
+
+enum t_standard_campaign_id : i32
 {
 	k_standard_campaign_none = -1,
 	k_standard_campaign_tutorial,

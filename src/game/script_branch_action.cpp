@@ -31,7 +31,7 @@ namespace
 	};
 }
 
-bool t_script_branch_action::read_from_map(std::streambuf& stream, int version)
+bool t_script_branch_action::read_from_map(std::streambuf& stream, i32 version)
 {
 	m_true_subaction_ptr = reconstruct_from_map(stream, version);
 	if (m_true_subaction_ptr.get() == 0)
@@ -40,7 +40,7 @@ bool t_script_branch_action::read_from_map(std::streambuf& stream, int version)
 	return m_false_subaction_ptr.get() != 0;
 }
 
-bool t_script_branch_action::read(std::streambuf& stream, int version)
+bool t_script_branch_action::read(std::streambuf& stream, i32 version)
 {
 	m_true_subaction_ptr = reconstruct(stream, version);
 	if (m_true_subaction_ptr.get() == 0)

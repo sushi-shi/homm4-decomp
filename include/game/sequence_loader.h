@@ -4,6 +4,7 @@
 
 #include <list>
 
+#include "fixed_ints.h"
 #include "cached_ptr.h"
 #include "data_lock.h"
 #include "signal.h"

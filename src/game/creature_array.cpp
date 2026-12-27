@@ -26,12 +26,12 @@
 #include "streambuf_operators.h"
 #include "terrain_type.h"
 
-int const k_version = 3;
+i32 const k_version = 3;
 
 t_creature_array::t_creature_array()
 	: m_importance(k_ai_importance_normal), m_patrol_type(k_patrol_none), m_patrol_radius(-1)
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 		m_stacks[i] = new t_creature_stack;
 	m_initial_location.row = -1;
 	m_initial_location.column = -1;
@@ -45,7 +45,7 @@ t_creature_array::t_creature_array(t_creature_array* other)
 	: m_initial_location(other->m_initial_location), m_patrol_type(other->m_patrol_type),
 	  m_patrol_radius(other->m_patrol_radius)
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 		m_stacks[i] = other->m_stacks[i];
 	other->clear();
 	m_importance = other->m_importance;
@@ -57,7 +57,7 @@ t_creature_array::t_creature_array(t_creature_array* other)
 // Never called.
 void t_creature_array::move_creatures_from(t_creature_array& other)
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (other.m_stacks[i]->get_number() != 0)
 		{
@@ -73,7 +73,7 @@ t_creature_array::~t_creature_array()
 
 void t_creature_array::clear()
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() != 0)
 			m_stacks[i] = new t_creature_stack;
@@ -81,16 +81,16 @@ void t_creature_array::clear()
 	post_change();
 }
 
-void t_creature_array::clear(int index)
+void t_creature_array::clear(i32 index)
 {
 	if (m_stacks[index]->get_number() != 0)
 		m_stacks[index] = new t_creature_stack;
 	post_change();
 }
 
-int t_creature_array::find(t_hero const* hero) const
+i32 t_creature_array::find(t_hero const* hero) const
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i].get() == static_cast<t_creature_stack const*>(hero))
 			return i;
@@ -98,9 +98,9 @@ int t_creature_array::find(t_hero const* hero) const
 	return -1;
 }
 
-int t_creature_array::find(t_creature_type type) const
+i32 t_creature_array::find(t_creature_type type) const
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_creature() != 0 && m_stacks[i]->get_creature()->get_creature_type() == type)
 			return i;
@@ -117,11 +117,11 @@ t_abstract_grail_data_source const& t_creature_array::get_grail_data() const
 	return t_null_grail_data_source::get();
 }
 
-int t_creature_array::get_hero_count() const
+i32 t_creature_array::get_hero_count() const
 {
-	int result = 0;
+	i32 result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_hero() != 0)
 			result++;
@@ -129,11 +129,11 @@ int t_creature_array::get_hero_count() const
 	return result;
 }
 
-int t_creature_array::get_living_hero_count() const
+i32 t_creature_array::get_living_hero_count() const
 {
-	int result = 0;
+	i32 result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_hero() != 0 && !m_stacks[i]->is_dead())
 			result++;
@@ -141,7 +141,7 @@ int t_creature_array::get_living_hero_count() const
 	return result;
 }
 
-int t_creature_array::get_magic_dampener_bonus() const
+i32 t_creature_array::get_magic_dampener_bonus() const
 {
 	t_player* owner = get_owner();
 
@@ -150,7 +150,7 @@ int t_creature_array::get_magic_dampener_bonus() const
 	return 0;
 }
 
-bool t_creature_array::add(t_counted_ptr<t_creature_stack> stack, int index)
+bool t_creature_array::add(t_counted_ptr<t_creature_stack> stack, i32 index)
 {
 	if (index < 0)
 	{
@@ -180,7 +180,7 @@ bool t_creature_array::add(t_counted_ptr<t_creature_stack> stack, int index)
 	return true;
 }
 
-void t_creature_array::remove(int count, int index)
+void t_creature_array::remove(i32 count, i32 index)
 {
 	if (m_stacks[index]->get_number() == count)
 		clear(index);
@@ -191,7 +191,7 @@ void t_creature_array::remove(int count, int index)
 
 bool t_creature_array::can_add(t_creature_type type) const
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->can_add(type))
 			return true;
@@ -201,7 +201,7 @@ bool t_creature_array::can_add(t_creature_type type) const
 
 bool t_creature_array::can_add_hero() const
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() == 0)
 			return true;
@@ -211,7 +211,7 @@ bool t_creature_array::can_add_hero() const
 
 bool t_creature_array::empty() const
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() > 0)
 			return false;
@@ -220,11 +220,11 @@ bool t_creature_array::empty() const
 }
 
 // Never called.
-int t_creature_array::get_empty_slot_count() const
+i32 t_creature_array::get_empty_slot_count() const
 {
-	int result = 0;
+	i32 result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() == 0)
 			result++;
@@ -232,18 +232,18 @@ int t_creature_array::get_empty_slot_count() const
 	return result;
 }
 
-int t_creature_array::get_fastest_raw_move() const
+i32 t_creature_array::get_fastest_raw_move() const
 {
-	int result = 0;
+	i32 result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack const& stack = *m_stacks[i];
 
 		if (stack.get_creature() == 0)
 			continue;
 
-		int movement = stack.get_raw_adventure_movement();
+		i32 movement = stack.get_raw_adventure_movement();
 
 		if (movement > result)
 			result = movement;
@@ -253,7 +253,7 @@ int t_creature_array::get_fastest_raw_move() const
 
 void t_creature_array::expend_all_movement()
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() == 0)
 			continue;
@@ -261,14 +261,14 @@ void t_creature_array::expend_all_movement()
 	}
 }
 
-void t_creature_array::expend_most_movement(int remaining)
+void t_creature_array::expend_most_movement(i32 remaining)
 {
 	bool  at_sea = is_boat();
 	float bonus = get_move_bonus(at_sea);
 	float multiplier = get_move_multiplier(at_sea);
 	float fastest_movement = get_fastest_raw_move();
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack& stack = *m_stacks[i];
 
@@ -276,7 +276,7 @@ void t_creature_array::expend_most_movement(int remaining)
 			continue;
 
 		float modifier = stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
-		int   movement = stack.get_raw_adventure_movement_left() * modifier;
+		i32   movement = stack.get_raw_adventure_movement_left() * modifier;
 
 		if (movement > remaining && modifier > 0.0)
 			stack.set_raw_adventure_movement(remaining / modifier);
@@ -285,11 +285,11 @@ void t_creature_array::expend_most_movement(int remaining)
 
 // The creature that is slowest on this terrain decides. A hero with Pathfinding or with an artifact
 // for this terrain can lead the whole army over it for less.
-int t_creature_array::get_move_cost(t_terrain_type terrain) const
+i32 t_creature_array::get_move_cost(t_terrain_type terrain) const
 {
-	int                     result = 0;
-	int                     cost;
-	int                     i;
+	i32                     result = 0;
+	i32                     cost;
+	i32                     i;
 	t_creature_stack const* stack;
 
 	for (i = 0; i < k_size; i++)
@@ -317,13 +317,13 @@ int t_creature_array::get_move_cost(t_terrain_type terrain) const
 	return result;
 }
 
-int t_creature_array::get_leader_index() const
+i32 t_creature_array::get_leader_index() const
 {
-	int                     result = 0;
+	i32                     result = 0;
 	t_creature_stack const* leader = &*m_stacks[0];
 	t_hero const*           leading_hero = leader->get_hero();
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() == 0)
 			continue;
@@ -346,7 +346,7 @@ int t_creature_array::get_leader_index() const
 				else if (hero == 0)
 				{
 					if (get_traits(leader->get_creature()->get_creature_type()).experience
-					    >= get_traits(m_stacks[i]->get_creature()->get_creature_type()).experience)
+         >= get_traits(m_stacks[i]->get_creature()->get_creature_type()).experience)
 						continue;
 				}
 			}
@@ -361,19 +361,19 @@ int t_creature_array::get_leader_index() const
 t_hero* t_creature_array::get_strongest_hero()
 {
 	t_hero* result = 0;
-	int     best_strength = -1;
+	i32     best_strength = -1;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_hero* hero = m_stacks[i]->get_hero();
 
 		if (hero != 0 && !hero->is_dead())
 		{
-			int                         strength = 0;
+			i32                         strength = 0;
 			std::vector<t_skill> const& skills = hero->get_skills();
-			int                         count = skills.size();
+			i32                         count = skills.size();
 
-			for (int j = 0; j < count; j++)
+			for (i32 j = 0; j < count; j++)
 				strength += skills[j].mastery + 1;
 			if (strength > best_strength)
 			{
@@ -393,19 +393,19 @@ t_hero const* t_creature_array::get_strongest_hero() const
 t_hero* t_creature_array::get_weakest_hero()
 {
 	t_hero* result = 0;
-	int     lowest_strength = -1;
+	i32     lowest_strength = -1;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_hero* hero = m_stacks[i]->get_hero();
 
 		if (hero != 0 && !hero->is_dead())
 		{
-			int                         strength = 0;
+			i32                         strength = 0;
 			std::vector<t_skill> const& skills = hero->get_skills();
-			int                         count = skills.size();
+			i32                         count = skills.size();
 
-			for (int j = 0; j < count; j++)
+			for (i32 j = 0; j < count; j++)
 				strength += skills[j].mastery + 1;
 			if (strength < lowest_strength || lowest_strength == -1)
 			{
@@ -424,7 +424,7 @@ t_hero const* t_creature_array::get_weakest_hero() const
 
 t_hero* t_creature_array::get_any_hero()
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_hero* hero = m_stacks[i]->get_hero();
 
@@ -448,12 +448,12 @@ void t_creature_array::process_new_day(bool creatures_grow)
 {
 	t_adventure_map* map = get_map();
 	t_player*        owner = get_owner();
-	int              day = 0;
+	i32              day = 0;
 	bool             at_sea = is_boat(); // Never read
 
 	if (map != 0)
 		day = map->get_day();
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() == 0)
 			continue;
@@ -473,19 +473,19 @@ bool t_creature_array::add(t_artifact const& artifact)
 
 void t_creature_array::learn_spells(t_town const* town)
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 		m_stacks[i]->learn_spells(town);
 }
 
 // Retail bug: a dead hero counts for the mixture, too, also in combat.
-int t_creature_array::get_morale(t_town_type alignment) const
+i32 t_creature_array::get_morale(t_town_type alignment) const
 {
-	static int k_adjustments[] = { 0, -1, -2, -5 };
+	static i32 k_adjustments[] = { 0, -1, -2, -5 };
 
 	bool present[k_town_type_count];
 	bool undead = false;
-	int  result = 1;
-	int  i;
+	i32  result = 1;
+	i32  i;
 
 	memset(present, 0, sizeof(present));
 	for (i = 0; i < k_size; i++)
@@ -512,14 +512,14 @@ int t_creature_array::get_morale(t_town_type alignment) const
 
 bool t_creature_array::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, k_version);
-	for (int i = 0; i < k_size; i++)
+	put<u16>(stream, k_version);
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature const* creature = m_stacks[i]->get_creature();
 
 		if (creature != 0)
 		{
-			put<unsigned char>(stream, 1);
+			put<u8>(stream, 1);
 			creature->write(stream);
 			continue;
 		}
@@ -528,26 +528,26 @@ bool t_creature_array::write(std::streambuf& stream) const
 
 		if (hero != 0)
 		{
-			put<unsigned char>(stream, 2);
+			put<u8>(stream, 2);
 			hero->write(stream);
 			continue;
 		}
-		put<unsigned char>(stream, 0);
+		put<u8>(stream, 0);
 	}
 	put<i32>(stream, m_initial_location.row);
 	put<i32>(stream, m_initial_location.column);
-	put<signed char>(stream, m_initial_location.level);
-	put<unsigned char>(stream, m_initial_location.on_bridge);
-	put<unsigned char>(stream, m_patrol_type);
-	put<unsigned char>(stream, m_patrol_radius);
-	put<signed char>(stream, m_formation);
+	put<i8>(stream, m_initial_location.level);
+	put<u8>(stream, m_initial_location.on_bridge);
+	put<u8>(stream, m_patrol_type);
+	put<u8>(stream, m_patrol_radius);
+	put<i8>(stream, m_formation);
 	put<t_ai_importance>(stream, m_importance);
 	return true;
 }
 
-bool t_creature_array::read_version(std::streambuf& stream, int version)
+bool t_creature_array::read_version(std::streambuf& stream, i32 version)
 {
-	int i;
+	i32 i;
 
 	if (version < 0 || version > k_version)
 		return false;
@@ -555,7 +555,7 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 	{
 		t_counted_ptr<t_creature_stack> old_stack = m_stacks[i];
 
-		switch (get<unsigned char>(stream))
+		switch (get<u8>(stream))
 		{
 		case 0:
 			m_stacks[i] = new t_creature_stack;
@@ -579,10 +579,10 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 	{
 		m_initial_location.row = get<i32>(stream);
 		m_initial_location.column = get<i32>(stream);
-		m_initial_location.level = get<signed char>(stream);
-		m_initial_location.on_bridge = get<unsigned char>(stream) != 0;
-		m_patrol_type = t_patrol_type(get<unsigned char>(stream));
-		m_patrol_radius = get<unsigned char>(stream);
+		m_initial_location.level = get<i8>(stream);
+		m_initial_location.on_bridge = get<u8>(stream) != 0;
+		m_patrol_type = t_patrol_type(get<u8>(stream));
+		m_patrol_radius = get<u8>(stream);
 	}
 	else
 	{
@@ -594,7 +594,7 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 	if (version < 2)
 		m_formation = k_formation_loose;
 	else
-		m_formation = t_formation_type(get<signed char>(stream));
+		m_formation = t_formation_type(get<i8>(stream));
 	if (version < 3)
 		m_importance = k_ai_importance_normal;
 	else
@@ -605,7 +605,7 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 
 bool t_creature_array::read(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	return read_version(stream, version);
 }
@@ -614,7 +614,7 @@ void t_creature_array::read_postplacement(t_adventure_map& map)
 {
 	if (m_initial_location.level == -1)
 		m_initial_location = get_position();
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 		m_stacks[i]->read_postplacement(map);
 }
 
@@ -624,7 +624,7 @@ namespace
 	{
 		t_counted_ptr<t_creature_stack> result;
 
-		int kind = get<signed char>(stream);
+		i32 kind = get<i8>(stream);
 
 		switch (kind)
 		{
@@ -648,15 +648,15 @@ namespace
 
 bool t_creature_array::read_from_map(std::streambuf& stream)
 {
-	int const k_map_version = 0;
-	int       version = get<unsigned short>(stream);
+	i32 const k_map_version = 0;
+	i32       version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
 
 	t_counted_ptr<t_creature_stack> stacks[k_size];
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_counted_ptr<t_creature_stack>& stack = stacks[i];
 
@@ -671,8 +671,8 @@ bool t_creature_array::read_from_map(std::streambuf& stream)
 
 bool t_creature_array::read_summary_from_map(std::streambuf& stream)
 {
-	int const k_map_version = 0;
-	int       version = get<unsigned short>(stream);
+	i32 const k_map_version = 0;
+	i32       version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -682,7 +682,7 @@ bool t_creature_array::read_summary_from_map(std::streambuf& stream)
 	stacks[0] = reconstruct_stack_from_map(stream);
 	if (stacks[0].get() == 0)
 		return false;
-	for (int i = 1; i < k_size; i++)
+	for (i32 i = 1; i < k_size; i++)
 		stacks[i] = new t_creature_stack;
 	std::copy(stacks, stacks + k_size, m_stacks);
 	post_change();
@@ -694,7 +694,7 @@ void t_creature_array::initialize()
 	m_initial_location = get_position();
 }
 
-bool t_creature_array::add(t_creature_type type, int count, int index)
+bool t_creature_array::add(t_creature_type type, i32 count, i32 index)
 {
 	t_counted_ptr<t_creature_stack> stack;
 
@@ -703,11 +703,11 @@ bool t_creature_array::add(t_creature_type type, int count, int index)
 	return add(stack, index);
 }
 
-int t_creature_array::get_experience_value() const
+i32 t_creature_array::get_experience_value() const
 {
-	int result = 0;
+	i32 result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 		result += m_stacks[i]->get_experience_value(-1);
 	return result;
 }
@@ -716,11 +716,11 @@ static t_external_string const k_max_level_reached_multiple("max_level_reached_m
 
 // A hero above the limit loses what is too much, and the others get it. That happens only if a map
 // sets such a hero, or a hero brings a higher level from the map before.
-void t_creature_array::add_experience(int experience, t_adventure_frame* frame, bool equally)
+void t_creature_array::add_experience(i32 experience, t_adventure_frame* frame, bool equally)
 {
-	int weights[k_size];
-	int total_weight = 0;
-	int i;
+	i32 weights[k_size];
+	i32 total_weight = 0;
+	i32 i;
 
 	for (i = 0; i < k_size; i++)
 	{
@@ -742,7 +742,7 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 
 	bool      any_at_limit = false;
 	t_player* owner = get_owner();
-	int       gains[k_size];
+	i32       gains[k_size];
 	t_hero*   heroes[k_size];
 	bool      at_limit[k_size];
 
@@ -757,7 +757,7 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 
 	while (experience > 0 && again)
 	{
-		int weight_left = total_weight;
+		i32 weight_left = total_weight;
 
 		for (i = 0; i < k_size; i++)
 		{
@@ -768,8 +768,8 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 			if (at_limit[i])
 				continue;
 
-			int weight = weights[i];
-			int gain = float(weight) * experience / weight_left + 0.5;
+			i32 weight = weights[i];
+			i32 gain = float(weight) * experience / weight_left + 0.5;
 
 			gains[i] += gain;
 			experience -= gain;
@@ -787,8 +787,8 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 				if (at_limit[i])
 					continue;
 
-				int limit = t_hero::get_experience(owner->get_max_level());
-				int new_experience = gains[i] + heroes[i]->get_experience();
+				i32 limit = t_hero::get_experience(owner->get_max_level());
+				i32 new_experience = gains[i] + heroes[i]->get_experience();
 
 				if (new_experience > limit)
 				{
@@ -846,14 +846,14 @@ void t_creature_array::consolidate()
 {
 	t_counted_ptr<t_creature_stack> stack;
 
-	for (int i = 1; i < k_size; i++)
+	for (i32 i = 1; i < k_size; i++)
 	{
 		stack = m_stacks[i];
 		if (stack->get_number() == 0)
 			continue;
 		if (stack->get_creature_type() == k_creature_none)
 			continue;
-		for (int j = 0; j < i; j++)
+		for (i32 j = 0; j < i; j++)
 		{
 			if (m_stacks[j]->get_creature_type() == stack->get_creature_type())
 			{
@@ -869,14 +869,14 @@ void t_creature_array::consolidate()
 bool can_combine(t_creature_array const& left, t_creature_array const& right)
 {
 	std::bitset<k_creature_count> types;
-	int                           hero_count = 0;
+	i32                           hero_count = 0;
 
 	types.reset();
-	for (int i = 0; i < 2; i++)
+	for (i32 i = 0; i < 2; i++)
 	{
 		t_creature_array const& army = i == 0 ? left : right;
 
-		for (int j = 0; j < t_creature_array::k_size; j++)
+		for (i32 j = 0; j < t_creature_array::k_size; j++)
 		{
 			t_creature_stack const& stack = army[j];
 
@@ -897,11 +897,11 @@ bool can_combine(t_creature_array const& left, t_creature_array const& right)
 	return hero_count + types.count() <= t_creature_array::k_size;
 }
 
-bool t_creature_array::preplacement(t_adventure_map& map, int pass, t_player* player)
+bool t_creature_array::preplacement(t_adventure_map& map, i32 pass, t_player* player)
 {
 	bool result = false;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 		result = m_stacks[i]->preplacement(map, pass, player) || result;
 	return result;
 }
@@ -933,7 +933,7 @@ t_skill_mastery t_creature_array::get_skill(t_skill_type skill, t_hero** hero) c
 
 	if (hero != 0)
 		*hero = 0;
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() == 0 || m_stacks[i]->is_dead())
 			continue;
@@ -955,10 +955,10 @@ t_skill_mastery t_creature_array::get_skill(t_skill_type skill, t_hero** hero) c
 t_hero const* t_creature_array::get_most_powerful_skill_const(t_skill_type skill) const
 {
 	t_hero const* result = 0;
-	int           best_power = 0;
-	int           power = 0;
+	i32           best_power = 0;
+	i32           power = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_hero const* hero = m_stacks[i]->get_hero();
 
@@ -978,7 +978,7 @@ t_hero const* t_creature_array::get_most_powerful_skill_const(t_skill_type skill
 	return result;
 }
 
-int t_creature_array::get_most_powerful_skill_power(t_skill_type skill) const
+i32 t_creature_array::get_most_powerful_skill_power(t_skill_type skill) const
 {
 	t_hero const* hero = get_most_powerful_skill(skill);
 
@@ -987,9 +987,9 @@ int t_creature_array::get_most_powerful_skill_power(t_skill_type skill) const
 	return hero->get_skill_power(skill);
 }
 
-void t_creature_array::add_bonus(t_stat_type stat, int amount)
+void t_creature_array::add_bonus(t_stat_type stat, i32 amount)
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack* stack = m_stacks[i].get();
 
@@ -998,18 +998,18 @@ void t_creature_array::add_bonus(t_stat_type stat, int amount)
 	}
 }
 
-int t_creature_array::get_recruitment_discount() const
+i32 t_creature_array::get_recruitment_discount() const
 {
-	int result = 0;
+	i32 result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_hero const* hero = m_stacks[i]->get_hero();
 
 		if (hero == 0)
 			continue;
 
-		int discount = get_artifact_recruitment_discount(*hero);
+		i32 discount = get_artifact_recruitment_discount(*hero);
 
 		if (result < discount)
 			result = discount;
@@ -1019,7 +1019,7 @@ int t_creature_array::get_recruitment_discount() const
 
 bool t_creature_array::has_seamans_hat() const
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_hero const* hero = m_stacks[i]->get_hero();
 
@@ -1031,14 +1031,14 @@ bool t_creature_array::has_seamans_hat() const
 	return false;
 }
 
-void t_creature_array::change_movement(int amount)
+void t_creature_array::change_movement(i32 amount)
 {
 	bool  at_sea = is_boat();
 	float bonus = get_move_bonus(at_sea);
 	float multiplier = get_move_multiplier(at_sea);
 	float fastest_movement = get_fastest_raw_move();
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack& stack = *m_stacks[i];
 
@@ -1051,15 +1051,15 @@ void t_creature_array::change_movement(int amount)
 	}
 }
 
-int t_creature_array::get_movement(bool at_sea) const
+i32 t_creature_array::get_movement(bool at_sea) const
 {
 	float bonus = get_move_bonus(at_sea);
 	float multiplier = get_move_multiplier(at_sea);
 	float fastest_movement = get_fastest_raw_move();
 	bool  first = true;
-	int   result = 0;
+	i32   result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack const& stack = *m_stacks[i];
 
@@ -1068,7 +1068,7 @@ int t_creature_array::get_movement(bool at_sea) const
 
 		float modifier = stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
 		float raw_movement = stack.get_raw_adventure_movement_left();
-		int   movement = raw_movement * modifier + 0.5;
+		i32   movement = raw_movement * modifier + 0.5;
 
 		if (first || result > movement)
 			result = movement;
@@ -1077,15 +1077,15 @@ int t_creature_array::get_movement(bool at_sea) const
 	return result;
 }
 
-int t_creature_array::get_max_movement(bool at_sea) const
+i32 t_creature_array::get_max_movement(bool at_sea) const
 {
 	float bonus = get_move_bonus(at_sea);
 	float multiplier = get_move_multiplier(at_sea);
 	float fastest_movement = get_fastest_raw_move();
 	bool  first = true;
-	int   result = 0;
+	i32   result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack const& stack = *m_stacks[i];
 
@@ -1094,7 +1094,7 @@ int t_creature_array::get_max_movement(bool at_sea) const
 
 		float modifier = stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
 		float raw_movement = stack.get_raw_adventure_movement();
-		int   movement = raw_movement * modifier + 0.5;
+		i32   movement = raw_movement * modifier + 0.5;
 
 		if (first || result > movement)
 			result = movement;
@@ -1103,18 +1103,18 @@ int t_creature_array::get_max_movement(bool at_sea) const
 	return result;
 }
 
-bool t_creature_array::add_move_bonus(int amount, t_qualified_adv_object_type const& source, int time)
+bool t_creature_array::add_move_bonus(i32 amount, t_qualified_adv_object_type const& source, i32 time)
 {
 	bool result = false;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack& stack = *m_stacks[i];
 
 		if (stack.get_number() == 0)
 			continue;
 
-		int old_time = stack.get_bonus_time(source);
+		i32 old_time = stack.get_bonus_time(source);
 
 		if (old_time == 0)
 			stack.change_raw_adventure_movement(amount);
@@ -1124,19 +1124,19 @@ bool t_creature_array::add_move_bonus(int amount, t_qualified_adv_object_type co
 	return result;
 }
 
-int t_creature_array::get_shortest_bonus(t_qualified_adv_object_type const& source) const
+i32 t_creature_array::get_shortest_bonus(t_qualified_adv_object_type const& source) const
 {
-	int  result = 0;
+	i32  result = 0;
 	bool found = false;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack const& stack = *m_stacks[i];
 
 		if (stack.get_number() == 0)
 			continue;
 
-		int time = stack.get_bonus_time(source);
+		i32 time = stack.get_bonus_time(source);
 
 		if (found && time > result)
 			continue;
@@ -1152,7 +1152,7 @@ void t_creature_array::post_change()
 
 void t_creature_array::visit_town(t_abstract_town* town)
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_hero* hero = m_stacks[i]->get_hero();
 
@@ -1161,7 +1161,7 @@ void t_creature_array::visit_town(t_abstract_town* town)
 	}
 }
 
-void t_creature_array::set_patrol_radius(signed char radius)
+void t_creature_array::set_patrol_radius(i8 radius)
 {
 	m_patrol_radius = radius;
 }
@@ -1175,8 +1175,8 @@ bool t_creature_array::is_in_patrol_radius(t_adv_map_point const& point) const
 {
 	if (m_patrol_radius != -1)
 	{
-		int rows = point.row - m_initial_location.row;
-		int columns = point.column - m_initial_location.column;
+		i32 rows = point.row - m_initial_location.row;
+		i32 columns = point.column - m_initial_location.column;
 
 		return rows * rows + columns * columns <= m_patrol_radius * m_patrol_radius;
 	}
@@ -1188,7 +1188,7 @@ float t_creature_array::ai_value() const
 	float modifier = ai_bonus_for_generalship_skills(this, false) + 1.0f;
 	float result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack const& stack = *m_stacks[i];
 		float                   value = stack.ai_value(this);
@@ -1205,7 +1205,7 @@ float t_creature_array::ai_value_including_dead() const
 	float modifier = ai_bonus_for_generalship_skills(this, true) + 1.0f;
 	float result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack const& stack = *m_stacks[i];
 		t_hero const*           hero = stack.get_const_hero();
@@ -1227,7 +1227,7 @@ float t_creature_array::ai_value_creatures(bool) const
 	float modifier = ai_bonus_for_generalship_skills(this, false) + 1.0f;
 	float result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack const& stack = *m_stacks[i];
 
@@ -1244,7 +1244,7 @@ t_creature_stack const* t_creature_array::ai_get_most_powerful(float& best, floa
 
 	total = 0;
 	best = 0;
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack const& stack = *m_stacks[i];
 		float                   value = stack.ai_value();
@@ -1261,13 +1261,13 @@ t_creature_stack const* t_creature_array::ai_get_most_powerful(float& best, floa
 	return result;
 }
 
-int t_creature_array::compute_scouting_range() const
+i32 t_creature_array::compute_scouting_range() const
 {
-	int result = 0;
+	i32 result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
-		int range = m_stacks[i]->compute_scouting_range();
+		i32 range = m_stacks[i]->compute_scouting_range();
 
 		if (range > result)
 			result = range;
@@ -1278,7 +1278,7 @@ int t_creature_array::compute_scouting_range() const
 // Never called.
 bool t_creature_array::is_full_army() const
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() == 0)
 			return false;
@@ -1289,7 +1289,7 @@ bool t_creature_array::is_full_army() const
 void t_creature_array::ai_start_turn()
 {
 	m_ai_data_cache->start_turn();
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 		m_stacks[i]->ai_start_turn();
 }
 
@@ -1326,7 +1326,7 @@ void t_creature_array::on_begin_turn()
 {
 	t_player* owner = get_owner();
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 		(*this)[i].on_begin_turn(owner, this);
 }
 
@@ -1334,7 +1334,7 @@ void t_creature_array::on_end_turn()
 {
 	t_player* owner = get_owner();
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 		(*this)[i].on_end_turn(owner, this);
 }
 
@@ -1354,13 +1354,13 @@ float t_creature_array::get_movement_modifier(t_creature_stack const& stack, boo
 	return stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
 }
 
-int t_creature_array::get_move_bonus(bool at_sea) const
+i32 t_creature_array::get_move_bonus(bool at_sea) const
 {
-	int result = 0;
+	i32 result = 0;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
-		int bonus = m_stacks[i]->get_army_move_bonus(at_sea);
+		i32 bonus = m_stacks[i]->get_army_move_bonus(at_sea);
 
 		if (result < bonus)
 			result = bonus;
@@ -1380,7 +1380,7 @@ float t_creature_array::get_move_multiplier(bool at_sea) const
 
 	float result = 1.0f;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		float multiplier = m_stacks[i]->get_army_move_multiplier(at_sea);
 
@@ -1392,7 +1392,7 @@ float t_creature_array::get_move_multiplier(bool at_sea) const
 
 bool t_creature_array::is_alive() const
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() > 0 && !m_stacks[i]->is_dead())
 			return true;
@@ -1406,7 +1406,7 @@ t_skill_mastery t_creature_array::get_anti_stealth_level() const
 {
 	t_skill_mastery result = k_mastery_none;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() <= 0)
 			continue;
@@ -1428,7 +1428,7 @@ t_skill_mastery t_creature_array::get_stealth_level() const
 	t_skill_mastery result = k_mastery_grandmaster;
 	bool            found = false;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_creature_stack const& stack = *m_stacks[i];
 
@@ -1457,7 +1457,7 @@ bool t_creature_array::is_aquatic() const
 
 	bool result = false;
 
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_const_hero() != 0)
 			return false;
@@ -1476,7 +1476,7 @@ bool t_creature_array::is_aquatic() const
 
 void t_creature_array::check_hero_levels(bool show_dialogs)
 {
-	for (int i = 0; i < k_size; i++)
+	for (i32 i = 0; i < k_size; i++)
 	{
 		t_hero* hero = m_stacks[i]->get_hero();
 
@@ -1498,12 +1498,12 @@ bool t_creature_array::select_on_map()
 
 // The best places first: who shoots stands behind in the loose formation, the others in front, both
 // from the middle outwards.
-static int const k_ranged_slots[] = { 3, 1, 5 };
-static int const k_melee_slots[] = { 2, 4, 0, 6 };
+static i32 const k_ranged_slots[] = { 3, 1, 5 };
+static i32 const k_melee_slots[] = { 2, 4, 0, 6 };
 
-static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count)
+static i32 choose_slot(t_creature_array const& army, t_creature_type type, i32 const* slots, i32 count)
 {
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		if (army[slots[i]].can_add(type))
 			return slots[i];
@@ -1516,8 +1516,8 @@ void add_start_creature(t_creature_array& army, t_town_type town, t_town_buildin
 	t_building_traits const& building_traits = get_traits(town, building);
 	t_creature_type          type = building_traits.creature;
 	t_creature_traits const& traits = get_traits(type);
-	int                      count = traits.growth;
-	int                      slot;
+	i32                      count = traits.growth;
+	i32                      slot;
 
 	if (traits.has_ability(k_ability_ranged))
 	{

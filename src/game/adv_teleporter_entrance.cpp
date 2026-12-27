@@ -48,8 +48,8 @@ void t_adv_teleporter_entrance::activate_trigger(t_army* army, t_adv_map_point c
 
 	t_level_map_point_2d_list points;
 	std::vector<std::string>  names;
-	unsigned int              i;
-	int                       selected = 0;
+	u32              i;
+	i32                       selected = 0;
 
 	if (exits.empty())
 	{
@@ -83,7 +83,7 @@ void t_adv_teleporter_entrance::activate_trigger(t_army* army, t_adv_map_point c
 void t_adv_teleporter_entrance::pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const
 {
 	std::vector<t_counted_ptr<t_adv_teleporter_exit> > exits = m_map->get_teleporter_exits(get_teleporter_type());
-	int                                                i;
+	i32                                                i;
 
 	for (i = 0; i < exits.size(); i++)
 	{

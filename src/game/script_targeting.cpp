@@ -53,7 +53,7 @@ t_hero* select_hero_by_target(t_script_hero_target target, t_creature_array* gar
                               t_creature_array* army, t_creature_array* other_army)
 {
 	return const_cast<t_hero*>(select_hero_by_target(target, const_cast<t_creature_array const*>(garrison), hero, army,
-	                                                 other_army));
+                                                  other_army));
 }
 
 t_player const* select_player_by_target(t_script_player_target target, t_adventure_map const* map,
@@ -81,7 +81,7 @@ t_player* select_player_by_target(t_script_player_target target, t_adventure_map
                                   t_player* player, t_player* other_player)
 {
 	return const_cast<t_player*>(select_player_by_target(target, const_cast<t_adventure_map const*>(map), object, player,
-	                                                     other_player));
+                                                      other_player));
 }
 
 t_creature_array const* select_creature_array_by_target(t_script_stack_target target, t_creature_array const* garrison,
@@ -161,7 +161,7 @@ void execute_hero_script(t_hero_scriptable_event event, t_script_context_hero co
 		return;
 
 	bool executed = false;
-	int  i;
+	i32  i;
 
 	assert(context.army != 0 && context.adventure_map != 0);
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -177,7 +177,7 @@ void execute_hero_script(t_hero_scriptable_event event, t_script_context_hero co
 				if (losses != 0)
 				{
 					bool was_dead = true;
-					int  j;
+					i32  j;
 
 					for (j = 0; was_dead && j < t_creature_array::k_size; j++)
 					{

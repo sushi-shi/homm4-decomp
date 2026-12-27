@@ -4,6 +4,7 @@
 
 #include <assert.h>
 
+#include "fixed_ints.h"
 #include "discrete_event.h"
 
 class t_timed_event : public t_discrete_event
@@ -15,43 +16,43 @@ public:
 	}
 	virtual ~t_timed_event() = 0;
 
-	int  get_first_occurrence() const;
-	int  get_recurrence_interval() const;
-	bool is_active_on_day(int day) const;
-	void set_first_occurrence(int new_first_occurrence);
-	void set_recurrence_interval(int new_recurrence_interval);
+	i32  get_first_occurrence() const;
+	i32  get_recurrence_interval() const;
+	bool is_active_on_day(i32 day) const;
+	void set_first_occurrence(i32 new_first_occurrence);
+	void set_recurrence_interval(i32 new_recurrence_interval);
 
 protected:
-	bool read(std::streambuf& stream, int version);
-	bool read_from_map(std::streambuf& stream, int map_format_version);
+	bool read(std::streambuf& stream, i32 version);
+	bool read_from_map(std::streambuf& stream, i32 map_format_version);
 	bool write(std::streambuf& stream) const;
 
 private:
-	int m_first_occurrence;    // counted from 1; 0 for never
-	int m_recurrence_interval; // 0 if it happens only once
+	i32 m_first_occurrence;    // counted from 1; 0 for never
+	i32 m_recurrence_interval; // 0 if it happens only once
 };
 
 inline t_timed_event::~t_timed_event()
 {
 }
 
-inline int t_timed_event::get_first_occurrence() const
+inline i32 t_timed_event::get_first_occurrence() const
 {
 	return m_first_occurrence;
 }
 
-inline int t_timed_event::get_recurrence_interval() const
+inline i32 t_timed_event::get_recurrence_interval() const
 {
 	return m_recurrence_interval;
 }
 
-inline void t_timed_event::set_first_occurrence(int new_first_occurrence)
+inline void t_timed_event::set_first_occurrence(i32 new_first_occurrence)
 {
 	assert(new_first_occurrence >= 1);
 	m_first_occurrence = new_first_occurrence;
 }
 
-inline void t_timed_event::set_recurrence_interval(int new_recurrence_interval)
+inline void t_timed_event::set_recurrence_interval(i32 new_recurrence_interval)
 {
 	assert(new_recurrence_interval >= 0);
 	m_recurrence_interval = new_recurrence_interval;

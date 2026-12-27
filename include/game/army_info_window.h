@@ -2,6 +2,7 @@
 #ifndef ARMY_INFO_WINDOW_H
 #define ARMY_INFO_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -34,7 +35,7 @@ public:
 	virtual void close_dialog();
 
 protected:
-	void army_select(t_creature_info_window* window, int slot);
+	void army_select(t_creature_info_window* window, i32 slot);
 	void close_click(t_button* button);
 	void create_buttons();
 	void create_icons();
@@ -69,13 +70,13 @@ protected:
 	t_text_window*                       m_ranged_attack_text;
 	t_text_window*                       m_ranged_defense_text;
 	t_skill_mastery                      m_information_level;
-	int                                  m_selected; // the place of the creature, -1 for none
+	i32                                  m_selected; // the place of the creature, -1 for none
 	t_text_window*                       m_shots_text;
 	t_text_window*                       m_spell_points_text;
 	t_text_window*                       m_speed_text;
 	t_text_window*                       m_unknown_144; // Unused
 	t_counted_ptr<t_skill_icon>          m_skills[k_skill_count];
-	int                                  m_unknown_15c[3]; // Unused
+	i32                                  m_unknown_15c[3]; // Unused
 	t_text_window*                       m_outcome_text; // of a battle against the army that the player has selected
 };
 

@@ -29,8 +29,8 @@ public:
 	// If the image says where the text goes, the height of that place gives the font, and the one
 	// of the caller changes.
 	void add_text(std::string const& text, t_cached_ptr<t_font>& font, t_pixel_24 const& color,
-	              t_pixel_24 const& highlighted_color, t_pixel_24 const& disabled_color, bool has_drop_shadow,
-	              t_pixel_24 const& drop_shadow_color);
+               t_pixel_24 const& highlighted_color, t_pixel_24 const& disabled_color, bool has_drop_shadow,
+               t_pixel_24 const& drop_shadow_color);
 	void                   enable(bool enabled);
 	virtual t_window*      get_child(t_screen_point point, bool even_if_hidden);
 	t_handler_1<t_button*> get_click_handler() const;

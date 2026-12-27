@@ -39,7 +39,7 @@ void t_combat_header_table::fill_obstacle_array(std::vector<t_combat_header_obst
 // "3/14/2002   2:05 PM".
 void t_combat_header_table::get_date_string(std::string& text) const
 {
-	int hour = m_hour % 12;
+	i32 hour = m_hour % 12;
 
 	if (m_hour / 12 == 0)
 	{

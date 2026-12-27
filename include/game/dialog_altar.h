@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -41,7 +42,7 @@ protected:
 	t_player*                      m_player;
 	std::string                    m_skill_text;
 	t_stationary_adventure_object* m_altar;
-	int                            m_hero_index;
+	i32                            m_hero_index;
 	t_skill_type                   m_skill;
 };
 

@@ -17,7 +17,7 @@ static u32 g_maximum_size = get_total_physical_memory() / 8 < k_minimum_free_lis
 	? k_minimum_free_list_size
 	: get_total_physical_memory() / 8;
 
-unsigned int g_free_list_cache_size = 0;
+u32 g_free_list_cache_size = 0;
 
 bool g_list_destroyed = false;
 

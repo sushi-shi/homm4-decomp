@@ -5,6 +5,7 @@
 #include <assert.h>
 #include <memory>
 
+#include "fixed_ints.h"
 #include "uncopyable.h"
 
 template <class t_type>
@@ -106,7 +107,7 @@ public:
 	t_type* get() const;
 	void    reset(t_type* new_array = 0);
 	void    swap(t_owned_array& other);
-	t_type& operator[](int index) const;
+	t_type& operator[](i32 index) const;
 
 private:
 	t_type* m_array;
@@ -145,7 +146,7 @@ void t_owned_array<t_type>::swap(t_owned_array& other)
 }
 
 template <class t_type>
-t_type& t_owned_array<t_type>::operator[](int index) const
+t_type& t_owned_array<t_type>::operator[](i32 index) const
 {
 	return m_array[index];
 }

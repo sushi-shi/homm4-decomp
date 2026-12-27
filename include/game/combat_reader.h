@@ -7,6 +7,7 @@
 #include <streambuf>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "combat_saveable_object.h"
 #include "counted_ptr.h"
 
@@ -23,7 +24,7 @@ class t_stationary_combat_object;
 class t_combat_reader
 {
 public:
-	t_combat_reader(t_battlefield& battlefield, std::streambuf& stream, unsigned short version)
+	t_combat_reader(t_battlefield& battlefield, std::streambuf& stream, u16 version)
 		: m_version(version), m_battlefield(battlefield), m_stream(stream)
 	{
 	}
@@ -36,7 +37,7 @@ public:
 	{
 		return m_stream;
 	}
-	unsigned short get_version() const
+	u16 get_version() const
 	{
 		return m_version;
 	}
@@ -52,7 +53,7 @@ public:
 private:
 	t_combat_saveable_object* read_object();
 
-	unsigned short                                        m_version; // of the saved combat
+	u16                                        m_version; // of the saved combat
 	t_battlefield&                                        m_battlefield;
 	std::vector<t_counted_ptr<t_combat_saveable_object> > m_objects; // that were read already, the first has the number 1
 	std::streambuf&                                       m_stream;
@@ -78,7 +79,7 @@ public:
 
 private:
 	t_battlefield const&                                         m_battlefield;
-	std::map<t_counted_const_ptr<t_combat_saveable_object>, int> m_objects; // that are stored already, and their numbers
+	std::map<t_counted_const_ptr<t_combat_saveable_object>, i32> m_objects; // that are stored already, and their numbers
 	std::streambuf&                                              m_stream;
 };
 

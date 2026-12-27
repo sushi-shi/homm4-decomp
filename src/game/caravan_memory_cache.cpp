@@ -7,7 +7,7 @@
 #include "caravan_set.h"
 #include "streambuf_operators.h"
 
-static int const k_version = 0;
+static i32 const k_version = 0;
 
 t_caravan_memory_cache::t_caravan_memory_cache()
 {
@@ -33,7 +33,7 @@ t_counted_ptr<t_memory_buffer_counted> const& t_caravan_memory_cache::get_data_b
 	return m_data;
 }
 
-unsigned short t_caravan_memory_cache::get_version() const
+u16 t_caravan_memory_cache::get_version() const
 {
 	return m_version;
 }
@@ -47,7 +47,7 @@ bool t_caravan_memory_cache::read(std::streambuf& stream)
 		m_data = new t_memory_buffer_counted(200);
 		if (!m_data->read(stream))
 			return false;
-		m_version = get<unsigned short>(stream);
+		m_version = get<u16>(stream);
 	}
 	else
 		m_data = 0;
@@ -124,7 +124,7 @@ void t_caravan_cache_manager::update(t_caravan* caravan)
 
 bool t_caravan_cache_manager::read(std::streambuf& stream)
 {
-	if (get<unsigned short>(stream) > k_version)
+	if (get<u16>(stream) > k_version)
 		return false;
 
 	u32 count = get<u32>(stream);
@@ -148,7 +148,7 @@ bool t_caravan_cache_manager::read(std::streambuf& stream)
 
 bool t_caravan_cache_manager::write(std::streambuf& stream)
 {
-	put<unsigned short>(stream, k_version);
+	put<u16>(stream, k_version);
 	put<u32>(stream, m_caches.size());
 	for (t_cache_map::const_iterator cache = m_caches.begin(); cache != m_caches.end(); cache++)
 	{

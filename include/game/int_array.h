@@ -4,6 +4,8 @@
 
 #include <stddef.h>
 
+#include "fixed_ints.h"
+
 template <size_t t_size>
 class t_int_array
 {
@@ -11,19 +13,19 @@ public:
 	t_int_array();
 
 	// How many of them are not zero.
-	int        get_count() const;
-	int        get_sum() const;
-	int&       operator[](int index);
-	int        operator[](int index) const;
-	int const* get() const;
+	i32        get_count() const;
+	i32        get_sum() const;
+	i32&       operator[](i32 index);
+	i32        operator[](i32 index) const;
+	i32 const* get() const;
 
 	t_int_array& operator+=(t_int_array const& other);
 	t_int_array& operator-=(t_int_array const& other);
-	t_int_array& operator*=(int factor);
-	void         set(int value);
+	t_int_array& operator*=(i32 factor);
+	void         set(i32 value);
 
 protected:
-	int m_data[t_size];
+	i32 m_data[t_size];
 };
 
 template <size_t t_size>
@@ -33,11 +35,11 @@ t_int_array<t_size>::t_int_array()
 }
 
 template <size_t t_size>
-int t_int_array<t_size>::get_count() const
+i32 t_int_array<t_size>::get_count() const
 {
-	int        result = 0;
-	int const* ptr = m_data;
-	int        count = t_size;
+	i32        result = 0;
+	i32 const* ptr = m_data;
+	i32        count = t_size;
 
 	while (count--)
 	{
@@ -48,11 +50,11 @@ int t_int_array<t_size>::get_count() const
 }
 
 template <size_t t_size>
-int t_int_array<t_size>::get_sum() const
+i32 t_int_array<t_size>::get_sum() const
 {
-	int const* ptr = m_data;
-	int        result = 0;
-	int        count = t_size;
+	i32 const* ptr = m_data;
+	i32        result = 0;
+	i32        count = t_size;
 
 	while (count--)
 		result += *ptr++;
@@ -60,19 +62,19 @@ int t_int_array<t_size>::get_sum() const
 }
 
 template <size_t t_size>
-int t_int_array<t_size>::operator[](int index) const
+i32 t_int_array<t_size>::operator[](i32 index) const
 {
 	return m_data[index];
 }
 
 template <size_t t_size>
-int& t_int_array<t_size>::operator[](int index)
+i32& t_int_array<t_size>::operator[](i32 index)
 {
 	return m_data[index];
 }
 
 template <size_t t_size>
-int const* t_int_array<t_size>::get() const
+i32 const* t_int_array<t_size>::get() const
 {
 	return m_data;
 }
@@ -80,9 +82,9 @@ int const* t_int_array<t_size>::get() const
 template <size_t t_size>
 t_int_array<t_size>& t_int_array<t_size>::operator+=(t_int_array const& other)
 {
-	int*       ptr = m_data;
-	int const* other_ptr = other.m_data;
-	int        count = t_size;
+	i32*       ptr = m_data;
+	i32 const* other_ptr = other.m_data;
+	i32        count = t_size;
 
 	while (count--)
 		*ptr++ += *other_ptr++;
@@ -92,9 +94,9 @@ t_int_array<t_size>& t_int_array<t_size>::operator+=(t_int_array const& other)
 template <size_t t_size>
 t_int_array<t_size>& t_int_array<t_size>::operator-=(t_int_array const& other)
 {
-	int const* other_ptr = other.m_data;
-	int*       ptr = m_data;
-	int        count = t_size;
+	i32 const* other_ptr = other.m_data;
+	i32*       ptr = m_data;
+	i32        count = t_size;
 
 	while (count--)
 		*ptr++ -= *other_ptr++;
@@ -102,10 +104,10 @@ t_int_array<t_size>& t_int_array<t_size>::operator-=(t_int_array const& other)
 }
 
 template <size_t t_size>
-t_int_array<t_size>& t_int_array<t_size>::operator*=(int factor)
+t_int_array<t_size>& t_int_array<t_size>::operator*=(i32 factor)
 {
-	int* ptr = m_data;
-	int  count = t_size;
+	i32* ptr = m_data;
+	i32  count = t_size;
 
 	while (count--)
 		*ptr++ *= factor;
@@ -113,10 +115,10 @@ t_int_array<t_size>& t_int_array<t_size>::operator*=(int factor)
 }
 
 template <size_t t_size>
-void t_int_array<t_size>::set(int value)
+void t_int_array<t_size>::set(i32 value)
 {
-	int* ptr = m_data;
-	int  count = t_size;
+	i32* ptr = m_data;
+	i32  count = t_size;
 
 	while (count--)
 		*ptr++ = value;

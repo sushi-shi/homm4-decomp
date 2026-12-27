@@ -20,7 +20,7 @@
 namespace
 {
 
-u32 pick_time_offset(int frames_per_second, int frame_count)
+u32 pick_time_offset(i32 frames_per_second, i32 frame_count)
 {
 	return rand() % (1000 / frames_per_second * frame_count);
 }
@@ -34,10 +34,10 @@ std::unique_ptr<t_adv_object_flag> create_flag_subimage(t_adv_object_model const
 	t_screen_point            position = model.get_flag_offset();
 	t_screen_rect             rect = t_adv_object_flag::get_flag_extent() + position;
 	bool                      is_covered = false;
-	int                       depth_offset = std::numeric_limits<int>::max();
+	i32                       depth_offset = std::numeric_limits<i32>::max();
 	t_adv_object_image const& image = model.get_image();
-	int                       count = image.get_subimage_count();
-	int                       i;
+	i32                       count = image.get_subimage_count();
+	i32                       i;
 
 	for (i = 0; i < count; i++)
 	{
@@ -47,7 +47,7 @@ std::unique_ptr<t_adv_object_flag> create_flag_subimage(t_adv_object_model const
 			continue;
 		is_covered = true;
 
-		int subimage_offset = subimage.get_depth_offset();
+		i32 subimage_offset = subimage.get_depth_offset();
 
 		if (subimage_offset < depth_offset)
 			depth_offset = subimage_offset;
@@ -70,18 +70,18 @@ public:
 
 	t_impl& operator=(t_impl const& other);
 
-	int                          compute_frame(u32 time) const;
+	i32                          compute_frame(u32 time) const;
 	// The flag comes after the subimages of the model.
-	t_adv_object_subimage const& get_subimage(int subimage) const;
-	t_adv_object_subimage const& get_subimage(int subimage, u32 time, int& frame) const;
-	int                          get_subimage_count() const
+	t_adv_object_subimage const& get_subimage(i32 subimage) const;
+	t_adv_object_subimage const& get_subimage(i32 subimage, u32 time, i32& frame) const;
+	i32                          get_subimage_count() const
 	{
 		return m_flag_subimage + (m_flag.get() != 0);
 	}
 	void                         set_model(t_resource_cache<t_adv_object_model> const& model);
 
 	t_cached_ptr<t_adv_object_model> m_model;
-	int                              m_flag_subimage;
+	i32                              m_flag_subimage;
 	std::string                      m_model_name; // of the resource
 	u32                              m_time_offset; // so that not all objects of a kind move in step
 	t_player_color                   m_flag_color;
@@ -101,22 +101,22 @@ t_impl::t_impl(t_impl const& other)
 		m_flag.reset(new t_adv_object_flag(*other.m_flag));
 }
 
-int t_impl::compute_frame(u32 time) const
+i32 t_impl::compute_frame(u32 time) const
 {
 	t_adv_object_model const& model = *m_model;
-	int                       frame_count = model.get_image().get_frame_count();
+	i32                       frame_count = model.get_image().get_frame_count();
 
 	return (time + m_time_offset) * model.get_frames_per_second() / 1000 % frame_count;
 }
 
-t_adv_object_subimage const& t_impl::get_subimage(int subimage) const
+t_adv_object_subimage const& t_impl::get_subimage(i32 subimage) const
 {
 	if (m_flag.get() != 0 && subimage == m_flag_subimage)
 		return *m_flag;
 	return m_model->get_image().get_subimage(subimage);
 }
 
-t_adv_object_subimage const& t_impl::get_subimage(int subimage, u32 time, int& frame) const
+t_adv_object_subimage const& t_impl::get_subimage(i32 subimage, u32 time, i32& frame) const
 {
 	if (m_flag.get() != 0 && subimage == m_flag_subimage)
 	{
@@ -201,7 +201,7 @@ bool t_abstract_stationary_adv_object::animates() const
 }
 
 void t_abstract_stationary_adv_object::draw_shadow_to(u32 time, t_screen_rect const& clip,
-                                                      t_abstract_bitmap<unsigned short>& destination,
+                                                      t_abstract_bitmap<u16>& destination,
                                                       t_screen_point const& point) const
 {
 	t_impl const& impl = *m_impl;
@@ -209,7 +209,7 @@ void t_abstract_stationary_adv_object::draw_shadow_to(u32 time, t_screen_rect co
 	impl.m_model->get_image().draw_shadow_to(impl.compute_frame(time), clip, destination, point);
 }
 
-void t_abstract_stationary_adv_object::draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& destination,
+void t_abstract_stationary_adv_object::draw_shadow_to(u32 time, t_abstract_bitmap<u16>& destination,
                                                       t_screen_point const& point) const
 {
 	t_impl const& impl = *m_impl;
@@ -218,21 +218,21 @@ void t_abstract_stationary_adv_object::draw_shadow_to(u32 time, t_abstract_bitma
 }
 
 // The opacity is not used: only an actor can be drawn with less.
-void t_abstract_stationary_adv_object::draw_subimage_to(int subimage, u32 time, t_screen_rect const& clip,
-                                                        t_abstract_bitmap<unsigned short>& destination,
-                                                        t_screen_point const& point, int opacity) const
+void t_abstract_stationary_adv_object::draw_subimage_to(i32 subimage, u32 time, t_screen_rect const& clip,
+                                                        t_abstract_bitmap<u16>& destination,
+                                                        t_screen_point const& point, i32 opacity) const
 {
-	int                          frame;
+	i32                          frame;
 	t_adv_object_subimage const& image = m_impl->get_subimage(subimage, time, frame);
 
 	image.draw_to(frame, clip, destination, point, k_opaque_alpha);
 }
 
-void t_abstract_stationary_adv_object::draw_subimage_to(int subimage, u32 time,
-                                                        t_abstract_bitmap<unsigned short>& destination,
+void t_abstract_stationary_adv_object::draw_subimage_to(i32 subimage, u32 time,
+                                                        t_abstract_bitmap<u16>& destination,
                                                         t_screen_point const& point) const
 {
-	int                          frame;
+	i32                          frame;
 	t_adv_object_subimage const& image = m_impl->get_subimage(subimage, time, frame);
 
 	image.draw_to(frame, destination, point);
@@ -240,7 +240,7 @@ void t_abstract_stationary_adv_object::draw_subimage_to(int subimage, u32 time,
 
 // The flag does not wave here and in the function below: it always has its first frame.
 void t_abstract_stationary_adv_object::draw_to(u32 time, t_screen_rect const& clip,
-                                               t_abstract_bitmap<unsigned short>& destination,
+                                               t_abstract_bitmap<u16>& destination,
                                                t_screen_point const& point) const
 {
 	t_impl const& impl = *m_impl;
@@ -250,7 +250,7 @@ void t_abstract_stationary_adv_object::draw_to(u32 time, t_screen_rect const& cl
 		impl.m_flag->draw_to(0, clip, destination, point, k_opaque_alpha);
 }
 
-void t_abstract_stationary_adv_object::draw_to(u32 time, t_abstract_bitmap<unsigned short>& destination,
+void t_abstract_stationary_adv_object::draw_to(u32 time, t_abstract_bitmap<u16>& destination,
                                                t_screen_point const& point) const
 {
 	t_impl const& impl = *m_impl;
@@ -322,26 +322,26 @@ t_screen_rect t_abstract_stationary_adv_object::get_shadow_rect(u32 time) const
 	return impl.m_model->get_image().get_shadow_rect(impl.compute_frame(time));
 }
 
-int t_abstract_stationary_adv_object::get_subimage_count() const
+i32 t_abstract_stationary_adv_object::get_subimage_count() const
 {
 	t_impl const& impl = *m_impl;
 
 	return impl.m_flag_subimage + (impl.m_flag.get() != 0);
 }
 
-int t_abstract_stationary_adv_object::get_subimage_depth_offset(int subimage) const
+i32 t_abstract_stationary_adv_object::get_subimage_depth_offset(i32 subimage) const
 {
 	return m_impl->get_subimage(subimage).get_depth_offset();
 }
 
-t_screen_rect t_abstract_stationary_adv_object::get_subimage_rect(int subimage) const
+t_screen_rect t_abstract_stationary_adv_object::get_subimage_rect(i32 subimage) const
 {
 	return m_impl->get_subimage(subimage).get_rect();
 }
 
-t_screen_rect t_abstract_stationary_adv_object::get_subimage_rect(int subimage, u32 time) const
+t_screen_rect t_abstract_stationary_adv_object::get_subimage_rect(i32 subimage, u32 time) const
 {
-	int                          frame;
+	i32                          frame;
 	t_adv_object_subimage const& image = m_impl->get_subimage(subimage, time, frame);
 
 	return image.get_rect(frame);
@@ -385,7 +385,7 @@ void t_abstract_stationary_adv_object::set_model(t_resource_cache<t_adv_object_m
 	m_impl->set_model(model);
 }
 
-bool t_abstract_stationary_adv_object::subimage_animates(int subimage) const
+bool t_abstract_stationary_adv_object::subimage_animates(i32 subimage) const
 {
 	t_impl const& impl = *m_impl;
 
@@ -398,12 +398,12 @@ bool t_abstract_stationary_adv_object::subimage_animates(int subimage) const
 	return impl.m_model->get_image().get_frame_count() > 1;
 }
 
-bool t_abstract_stationary_adv_object::subimage_is_underlay(int subimage) const
+bool t_abstract_stationary_adv_object::subimage_is_underlay(i32 subimage) const
 {
 	return m_impl->get_subimage(subimage).is_underlay();
 }
 
-bool t_abstract_stationary_adv_object::subimage_needs_redrawing(int subimage, u32 old_time,
+bool t_abstract_stationary_adv_object::subimage_needs_redrawing(i32 subimage, u32 old_time,
                                                                 u32 new_time) const
 {
 	t_impl const& impl = *m_impl;

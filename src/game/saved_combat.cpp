@@ -45,7 +45,7 @@ t_saved_combat::t_saved_combat(t_combat_window& window)
 	m_is_remote = false;
 }
 
-t_saved_combat::t_saved_combat(t_counted_ptr<t_combat_context> context, t_combat_escape_data const& escape_data, int seed)
+t_saved_combat::t_saved_combat(t_counted_ptr<t_combat_context> context, t_combat_escape_data const& escape_data, i32 seed)
 	: m_seed(seed), m_context(context), m_is_remote(true), m_escape_data(escape_data)
 {
 }
@@ -60,13 +60,13 @@ static t_external_string const k_no_humans_in_combat("no_humans_in_combat.error"
 
 bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > 2)
 		return false;
 
 	t_counted_ptr<t_combat_context> context;
-	int                             type = get<signed char>(stream);
+	i32                             type = get<i8>(stream);
 
 	switch (type)
 	{
@@ -117,8 +117,8 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 
 bool t_saved_combat::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, 2);
-	put<unsigned char>(stream, m_context->get_type());
+	put<u16>(stream, 2);
+	put<u8>(stream, m_context->get_type());
 	if (!m_context->write(stream))
 		return false;
 	if (!m_terrain_map->write(stream))
@@ -277,9 +277,9 @@ bool const* t_combat_context::get_are_real_armies() const
 	return k_are_real_armies;
 }
 
-bool t_combat_context::base_read(std::streambuf& stream, t_adventure_map& map, int version, t_saved_combat& saved_combat)
+bool t_combat_context::base_read(std::streambuf& stream, t_adventure_map& map, i32 version, t_saved_combat& saved_combat)
 {
-	unsigned int        id;
+	u32        id;
 	t_adventure_object* object;
 
 	id = read_adventure_global_id(stream);
@@ -297,14 +297,14 @@ bool t_combat_context::base_read(std::streambuf& stream, t_adventure_map& map, i
 	if (version < 1)
 		m_was_cursor_visible = true;
 	else
-		m_was_cursor_visible = get<unsigned char>(stream) != 0;
+		m_was_cursor_visible = get<u8>(stream) != 0;
 	::read(stream, &m_location, sizeof(m_location));
 	return true;
 }
 
 bool t_combat_context::base_read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > 1)
 		return false;
@@ -328,9 +328,9 @@ bool t_combat_context::allows_auto_arrange(bool is_defender) const
 
 bool t_combat_context::write(std::streambuf& stream) const
 {
-	unsigned int id;
+	u32 id;
 
-	put<unsigned short>(stream, 1);
+	put<u16>(stream, 1);
 	if (m_garrison == 0)
 		id = 0;
 	else
@@ -341,7 +341,7 @@ bool t_combat_context::write(std::streambuf& stream) const
 	else
 		id = m_town->get_global_id();
 	write_adventure_global_id(stream, id);
-	put<unsigned char>(stream, m_was_cursor_visible);
+	put<u8>(stream, m_was_cursor_visible);
 	::write(stream, &m_location, sizeof(m_location));
 	return true;
 }
@@ -374,8 +374,8 @@ void t_combat_context_adv_object::on_combat_end(t_combat_result result)
 
 bool t_combat_context_adv_object::read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat)
 {
-	int                 version = get<unsigned short>(stream);
-	unsigned int        id;
+	i32                 version = get<u16>(stream);
+	u32        id;
 	t_adventure_object* object;
 
 	if (version < 0 || version > 1)
@@ -405,11 +405,11 @@ bool t_combat_context_adv_object::read(std::streambuf& stream, t_adventure_map& 
 
 bool t_combat_context_adv_object::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, 1);
+	put<u16>(stream, 1);
 	if (!t_combat_context::write(stream))
 		return false;
 
-	unsigned int id = m_army->get_adventure_object()->get_global_id();
+	u32 id = m_army->get_adventure_object()->get_global_id();
 
 	write_adventure_global_id(stream, id);
 	assert(m_army == m_attacker);

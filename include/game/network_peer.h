@@ -13,6 +13,7 @@
 #include <ostream>
 #include <string>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "data_lock.h"
 #include "network_application_description.h"
@@ -44,7 +45,7 @@ public:
 
 	bool cancel_async_operation(u32 operation);
 	bool connect(t_network_application_description const& description, t_network_address const& address,
-	             u32* operation) const;
+              u32* operation) const;
 	bool set_player_name(std::string const& name);
 	bool host(t_network_application_description const& description, t_network_address const& address) const;
 	// A message in pieces is put together again by the manager of the receiver.

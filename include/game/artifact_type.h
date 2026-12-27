@@ -2,7 +2,9 @@
 #ifndef ARTIFACT_TYPE_H
 #define ARTIFACT_TYPE_H
 
-enum t_artifact_level : int
+#include "fixed_ints.h"
+
+enum t_artifact_level : i32
 {
 	k_artifact_item,
 	k_artifact_treasure,
@@ -15,7 +17,7 @@ enum t_artifact_level : int
 };
 
 // The slots of a hero, then the kinds of slots that only the tables of artifacts name.
-enum t_artifact_slot : int
+enum t_artifact_slot : i32
 {
 	k_artifact_slot_none = -1,
 	k_artifact_slot_bow,
@@ -42,7 +44,7 @@ enum t_artifact_slot : int
 	k_artifact_slot_keyword_count
 };
 
-enum t_artifact_type : int
+enum t_artifact_type : i32
 {
 	k_artifact_none = -1,
 	k_artifact_adamantine_armor,

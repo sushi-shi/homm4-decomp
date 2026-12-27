@@ -11,8 +11,8 @@ t_scenario_cut_scene_voice_over_id const t_scenario_cut_scene_info::k_voice_over
 
 namespace
 {
-	int const k_oldest_version = 0;
-	int const k_current_version = 0;
+	i32 const k_oldest_version = 0;
+	i32 const k_current_version = 0;
 
 	template <class t_id>
 	struct t_id_count;
@@ -78,7 +78,7 @@ namespace
 
 bool t_scenario_cut_scene_info::read(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < k_oldest_version || version > k_current_version)
 		return false;
@@ -89,7 +89,7 @@ bool t_scenario_cut_scene_info::read(std::streambuf& stream)
 // A map stores the same as a saved game.
 bool t_scenario_cut_scene_info::read_from_map(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < k_oldest_version || version > k_current_version)
 		return false;
@@ -99,7 +99,7 @@ bool t_scenario_cut_scene_info::read_from_map(std::streambuf& stream)
 
 bool t_scenario_cut_scene_info::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, k_current_version);
+	put<u16>(stream, k_current_version);
 	return write_string16(stream, text) && write_string16(stream, get_keyword(image_id))
 	    && write_string16(stream, get_keyword(voice_over_id));
 }

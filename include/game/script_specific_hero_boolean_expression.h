@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "abstract_script_expression.h"
 
 class t_script_specific_hero_boolean_expression : public t_abstract_script_boolean_expression
@@ -14,8 +15,8 @@ public:
 	virtual bool evaluate(t_expression_context_object const& context) const;
 	virtual bool evaluate(t_expression_context_army const& context) const;
 	virtual bool evaluate(t_expression_context_global const& context) const;
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 	virtual bool do_evaluate(t_hero const* hero) const = 0;
 

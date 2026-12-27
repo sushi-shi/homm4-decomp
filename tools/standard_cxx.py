@@ -10,16 +10,15 @@ still compile. These are the changes that touch many files and that no person ha
 to think about. Running convert again changes nothing. docs/porting.md, "The
 game's source", says why each rule is there.
 
-  enum t_x                 ->  enum t_x : int      every named enum, declared or defined
-  long, unsigned long      ->  i32, u32            (fixed_ints.h), and 1L -> 1
-  __int64                  ->  long long
+  enum t_x                 ->  enum t_x : i32      every named enum, declared or defined
   std::_cpp_min, _cpp_max  ->  std::min, std::max
   stricmp(...)             ->  platform::stricmp(...), and so strnicmp, memicmp, _vsnprintf,
                                with platform/runtime.h
   std::auto_ptr<t_x>       ->  std::unique_ptr<t_x>, and std::auto_ptr<t_x>(0) -> std::unique_ptr<t_x>()
 
-Preprocessor lines, comments and texts stay as they are, and so do the columns of
-declarations that stand in a block.
+Then it names the integers by size (int -> i32, unsigned long -> u32 ...) with the engine's
+tools/fixed_ints.py, so that a file is converted in the same way on both branches.
+Preprocessor lines, comments and texts stay as they are.
 """
 from __future__ import annotations
 
@@ -31,10 +30,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-FOLDERS = ("include/game", "src/game", "tests")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fixed_ints  # noqa: E402
+
+FOLDERS = fixed_ints.FOLDERS
 SUFFIXES = (".h", ".cpp")
-# fixed_ints.h defines the names.
-SKIPPED = {"fixed_ints.h"}
 
 TOKEN = re.compile(r"""
     (?P<directive>^[ \t]*\#(?:\\\r?\n|/\*.*?\*/|//[^\n]*|[^\n])*)
@@ -46,14 +46,6 @@ TOKEN = re.compile(r"""
   | (?P<other>.)
 """, re.VERBOSE | re.DOTALL | re.MULTILINE)
 
-# The words of a built-in type in sorted order. `long` has 64 bits on 64-bit Linux, so it gets the name of its
-# size. The other types have the same size everywhere and keep their names; `long double` stays too.
-TYPE_WORDS = {"signed", "unsigned", "short", "long", "int", "char", "double", "__int64"}
-TYPES = {
-    "long": "i32", "long signed": "i32", "int long": "i32", "int long signed": "i32",
-    "long unsigned": "u32", "int long unsigned": "u32",
-    "__int64": "long long", "__int64 signed": "long long", "__int64 unsigned": "unsigned long long",
-}
 WORDS = {"_cpp_min": "min", "_cpp_max": "max"}
 # Functions that only the Microsoft runtime has. The platform has them with the same results.
 RUNTIME = {"stricmp": "stricmp", "_stricmp": "stricmp", "_strcmpi": "stricmp", "strnicmp": "strnicmp",
@@ -77,24 +69,6 @@ def previous_code(tokens, index: int) -> int:
     while index >= 0 and is_gap(tokens[index]):
         index -= 1
     return index
-
-
-def type_run(tokens, index: int) -> tuple[int, str | None]:
-    """The end of the built-in type that starts at index, and its new name if it has one."""
-    words = []
-    end = index
-    while index < len(tokens) and tokens[index][1] in TYPE_WORDS:
-        words.append(tokens[index][1])
-        end = index + 1
-        index = next_code(tokens, index)
-    return end, TYPES.get(" ".join(sorted(words)))
-
-
-def shorter_literal(text: str) -> str:
-    """1UL is 64 bits wide on 64-bit Linux, so drop the L: 1U."""
-    if text[:2].lower() != "0x" and re.search(r"[.eE]", text):
-        return text  # long double
-    return re.sub(r"^((?:0[xX][0-9a-fA-F]+|\d+)[uU]?)[lL]([uU]?)$", r"\1\2", text)
 
 
 def null_arguments(tokens) -> set[int]:
@@ -132,8 +106,6 @@ def rename(tokens) -> tuple[list[tuple[str, str, str]], bool]:
         new = value
         if index in nulls:
             new = ""
-        elif kind == "number":
-            new = shorter_literal(value)
         elif kind == "word":
             if value == "enum":
                 # enum t_x;   enum t_x {   but not `enum {`, `enum t_x : int` or `enum t_x value;`
@@ -143,11 +115,6 @@ def rename(tokens) -> tuple[list[tuple[str, str, str]], bool]:
                     end = name + 1
                     value = "".join(text for _, text in tokens[index:end])
                     new = value + " : int"
-            elif value in TYPE_WORDS:
-                end, name = type_run(tokens, index)
-                value = "".join(text for _, text in tokens[index:end])
-                comments = "".join(text for part, text in tokens[index:end] if part == "comment")
-                new = name + comments if name else value
             elif value in WORDS:
                 new = WORDS[value]
             elif value == "auto_ptr" and [tokens[i][1] for i in range(max(0, index - 3), index)] == ["std", ":", ":"]:
@@ -170,44 +137,15 @@ def column(before: int, text: str) -> int:
     return before + len(text) if line < 0 else len(text) - line - 1
 
 
-def in_a_block(lines: list[str], changed: list[set[int]], line: int, at: int) -> bool:
-    """Whether the word at this column stands in a column of words, as the names of aligned declarations do.
-
-        unsigned long m_count;      a neighbour has a word in the same column behind two spaces, or behind
-        int           m_size;       one space and nothing to its left changes
-    """
-    for other in (line - 1, line + 1):
-        if 0 <= other < len(lines):
-            text = lines[other]
-            if len(text) > at and at >= 2 and text[at] not in " \t" and text[at - 1] == " ":
-                if text[at - 2] == " " or not any(position < at for position in changed[other]):
-                    return True
-    return False
-
-
 def convert(source: str) -> str:
-    """The text of one file after all rules.
+    """The text of one file after the rules of this script.
 
-    A shorter type keeps the columns behind it, and lines that were aligned with the parenthesis above stay so:
-
-        unsigned long m_count; //       u32           m_count; //
-        int           m_size;           int           m_size;
-        unsigned long sum(long a,       u32 sum(i32 a,
-                          long b);              i32 b);
+    Lines that were aligned with the parenthesis above stay so, and a comment behind the code keeps its column.
     """
     parts, runtime = rename([(match.lastgroup, match.group()) for match in TOKEN.finditer(source)])
-    lines = source.split("\n")
-    # The columns of each line where a token gets shorter or longer.
-    changed = [set() for _ in lines]
-    line = at = 0
-    for kind, before, after in parts:
-        if before != after:
-            changed[line].add(at)
-        line += before.count("\n")
-        at = column(at, before)
     result = []
     opened = []  # The old and new column behind each open parenthesis.
-    line = old = new = 0
+    old = new = 0
     for index, (kind, before, after) in enumerate(parts):
         if kind == "space":
             if "\n" in before:
@@ -215,12 +153,10 @@ def convert(source: str) -> str:
                 if opened and len(indent) == opened[-1][0]:
                     tabs = len(indent) - len(indent.lstrip("\t"))
                     after = start + "\t" * tabs + " " * (opened[-1][1] - tabs)
-            elif old > new and (len(before) > 1 or (not opened and parts[index - 1][1] != parts[index - 1][2]
-                                                    and in_a_block(lines, changed, line, old + 1))):
+            elif old > new and len(before) > 1:
                 after = before + " " * (old - new)
             elif old < new and len(before) > new - old and index + 1 < len(parts) and parts[index + 1][0] == "comment":
                 after = before[:len(before) - (new - old)]
-        line += before.count("\n")
         old, new = column(old, before), column(new, after)
         if before == "(":
             opened.append((old, new))
@@ -236,10 +172,11 @@ def convert(source: str) -> str:
 
 
 def convert_bytes(path: str, data: bytes) -> bytes:
-    if Path(path).name in SKIPPED:
+    if Path(path).name in fixed_ints.SKIPPED:
         return data
-    # The files are Windows-1252: keep every byte that is not rewritten.
-    return convert(data.decode("latin-1")).encode("latin-1")
+    # The files are Windows-1252: keep every byte that is not rewritten. The enums get `: int` here and the
+    # integers their names there, so an enum ends as `enum t_x : i32`.
+    return fixed_ints.convert_bytes(path, convert(data.decode("latin-1")).encode("latin-1"))
 
 
 def files(paths: list[str]) -> list[Path]:

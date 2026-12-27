@@ -5,6 +5,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -29,7 +30,7 @@ public:
 	// The heroes of the second list can learn here; the others are shown too, but
 	// cannot be selected.
 	void init_dialog(std::vector<t_hero*> const& heroes, std::vector<t_hero*> const& accepted_heroes,
-	                 t_single_use_object const& object, t_army* army);
+                  t_single_use_object const& object, t_army* army);
 
 	virtual void close_dialog();
 
@@ -41,10 +42,10 @@ protected:
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_button*                    m_buy_button;
 	t_text_window*               m_price_window;
-	int                          m_price;
+	i32                          m_price;
 	std::vector<t_hero*>         m_heroes; // Unused
 	t_creature_select_window*    m_hero_window;
-	int                          m_funds; // the gold of the player
+	i32                          m_funds; // the gold of the player
 	t_player*                    m_player;
 	t_single_use_object const*   m_object;
 	std::vector<t_hero*>         m_selected_heroes;

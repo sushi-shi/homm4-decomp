@@ -9,7 +9,7 @@ class t_bitmap_layer_cache_window : public t_bitmap_layer_window
 {
 public:
 	t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer> const& bitmap, t_screen_point point, t_window* parent,
-	                            bool use_layer_origin);
+                             bool use_layer_origin);
 
 	void set_bitmap(t_cached_ptr<t_bitmap_layer> const& bitmap, bool use_layer_origin);
 	void set_bitmap(t_cached_ptr<t_bitmap_layer> const& bitmap, t_screen_point point);

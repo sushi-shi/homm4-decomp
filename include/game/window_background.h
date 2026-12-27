@@ -2,6 +2,7 @@
 #ifndef WINDOW_BACKGROUND_H
 #define WINDOW_BACKGROUND_H
 
+#include "fixed_ints.h"
 #include "cached_ptr.h"
 #include "dialog_box_bitmaps.h"
 #include "window.h"
@@ -16,22 +17,22 @@ public:
 
 	// The button closes the window with that result. Escape presses the button with the result 0
 	// and enter the one with 1.
-	void add_close_button(t_button* button, int result);
+	void add_close_button(t_button* button, i32 result);
 	void close_click(t_button* button);
-	void close_click_result(t_button* button, int result);
-	int  get_bottom_border() const
+	void close_click_result(t_button* button, i32 result);
+	i32  get_bottom_border() const
 	{
 		return m_border.bottom;
 	}
-	int get_left_border() const
+	i32 get_left_border() const
 	{
 		return m_border.left;
 	}
-	int get_right_border() const
+	i32 get_right_border() const
 	{
 		return m_border.right;
 	}
-	int get_top_border() const
+	i32 get_top_border() const
 	{
 		return m_border.top;
 	}

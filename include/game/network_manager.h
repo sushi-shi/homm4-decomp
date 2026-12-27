@@ -7,6 +7,7 @@
 #include <memory>
 #include <string>
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "data_lock.h"
@@ -28,7 +29,7 @@ public:
 	virtual void disconnected(i32 result) = 0;
 	virtual void create_player(u32 player_id) = 0;
 	virtual void destroy_player(u32 player_id, u32 reason) = 0;
-	virtual void receive(u32 player_id, unsigned char* data, u32 size, u32 handle) = 0;
+	virtual void receive(u32 player_id, u8* data, u32 size, u32 handle) = 0;
 };
 
 class t_network_manager : public t_notification_handler, public t_counted_object, public t_idle_processor
@@ -46,7 +47,7 @@ public:
 	{
 		return m_local_player_id;
 	}
-	int  get_max_payload() const
+	i32  get_max_payload() const
 	{
 		return m_max_payload;
 	}
@@ -57,16 +58,16 @@ public:
 	void            remove_message_processor(t_network_message_processor* processor);
 	// A message goes in one piece, or in pieces that DirectPlay can send at once.
 	bool send(u32 player_id, t_counted_ptr<t_network_message> message, bool in_one_piece = false,
-	          bool returns_at_once = true);
+           bool returns_at_once = true);
 	void set_accepting_players(bool accepting_players);
-	void set_max_payload(int max_payload)
+	void set_max_payload(i32 max_payload)
 	{
 		m_max_payload = max_payload;
 	}
 	bool start_host(std::string const& player_name, t_network_application_description const& description,
-	                t_network_address const& address);
+                 t_network_address const& address);
 	bool start_join(std::string const& player_name, t_network_application_description const& description,
-	                t_network_address const& address);
+                 t_network_address const& address);
 	void suspend_messages(bool suspended);
 	void terminate();
 
@@ -74,7 +75,7 @@ public:
 	virtual void disconnected(i32 result);
 	virtual void create_player(u32 player_id);
 	virtual void destroy_player(u32 player_id, u32 reason);
-	virtual void receive(u32 player_id, unsigned char* data, u32 size, u32 handle);
+	virtual void receive(u32 player_id, u8* data, u32 size, u32 handle);
 
 protected:
 	virtual void on_idle();
@@ -105,7 +106,7 @@ private:
 	t_partial_message_map          m_partial_messages; // by the number of the sender
 	u32                            m_local_player_id;
 	t_data_lock                    m_lock;        // of the messages
-	int                            m_max_payload; // the bytes in one piece of a message
+	i32                            m_max_payload; // the bytes in one piece of a message
 	bool                           m_is_suspended;
 	t_owned_ptr<t_network_peer>    m_peer;
 	t_message_list                 m_messages;

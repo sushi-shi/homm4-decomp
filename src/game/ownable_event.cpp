@@ -9,46 +9,46 @@ namespace
 {
 
 // All four kinds of events have had only one version in the map files.
-int const k_map_format_version = 0;
+i32 const k_map_format_version = 0;
 
 // The versions of the two parts of an event, by the version of the event.
 
-inline int to_built_in_event_special_base_map_format_version(int)
+inline i32 to_built_in_event_special_base_map_format_version(i32)
 {
 	return 0;
 }
 
-inline int to_built_in_event_standard_base_map_format_version(int)
+inline i32 to_built_in_event_standard_base_map_format_version(i32)
 {
 	return 0;
 }
 
-inline int to_timed_event_special_base_map_format_version(int)
+inline i32 to_timed_event_special_base_map_format_version(i32)
 {
 	return 0;
 }
 
-inline int to_timed_event_standard_base_map_format_version(int)
+inline i32 to_timed_event_standard_base_map_format_version(i32)
 {
 	return 0;
 }
 
-inline int to_triggerable_event_special_base_map_format_version(int)
+inline i32 to_triggerable_event_special_base_map_format_version(i32)
 {
 	return 0;
 }
 
-inline int to_triggerable_event_standard_base_map_format_version(int)
+inline i32 to_triggerable_event_standard_base_map_format_version(i32)
 {
 	return 0;
 }
 
-inline int to_continuous_event_special_base_map_format_version(int)
+inline i32 to_continuous_event_special_base_map_format_version(i32)
 {
 	return 0;
 }
 
-inline int to_continuous_event_standard_base_map_format_version(int)
+inline i32 to_continuous_event_standard_base_map_format_version(i32)
 {
 	return 0;
 }
@@ -72,15 +72,15 @@ bool t_ownable_event::ownership_test(t_player const* owner) const
 	return m_players.test(owner->get_color());
 }
 
-bool t_ownable_event::read(std::streambuf& stream, int version)
+bool t_ownable_event::read(std::streambuf& stream, i32 version)
 {
 	m_players = get_bitset<k_player_color_count>(stream);
-	m_human_players = get<signed char>(stream) != 0;
-	m_computer_players = get<signed char>(stream) != 0;
+	m_human_players = get<i8>(stream) != 0;
+	m_computer_players = get<i8>(stream) != 0;
 	return true;
 }
 
-bool t_ownable_event::read_from_map(std::streambuf& stream, int map_format_version)
+bool t_ownable_event::read_from_map(std::streambuf& stream, i32 map_format_version)
 {
 	m_players = get_bitset<k_player_color_count>(stream);
 
@@ -94,14 +94,14 @@ bool t_ownable_event::read_from_map(std::streambuf& stream, int map_format_versi
 bool t_ownable_event::write(std::streambuf& stream) const
 {
 	put_bitset(stream, m_players);
-	put<signed char>(stream, m_human_players);
-	put<signed char>(stream, m_computer_players);
+	put<i8>(stream, m_human_players);
+	put<i8>(stream, m_computer_players);
 	return true;
 }
 
 bool t_ownable_built_in_event::read_from_map(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_format_version)
 		return false;
@@ -109,17 +109,17 @@ bool t_ownable_built_in_event::read_from_map(std::streambuf& stream)
 	    && t_ownable_event::read_from_map(stream, to_built_in_event_special_base_map_format_version(version));
 }
 
-bool t_ownable_timed_event::read(std::streambuf& stream, int version)
+bool t_ownable_timed_event::read(std::streambuf& stream, i32 version)
 {
 	if (!t_timed_event::read(stream, version) || !t_ownable_event::read(stream, version))
 		return false;
-	m_has_executed = get<signed char>(stream) != 0;
+	m_has_executed = get<i8>(stream) != 0;
 	return true;
 }
 
 bool t_ownable_timed_event::read_from_map(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_format_version)
 		return false;
@@ -131,13 +131,13 @@ bool t_ownable_timed_event::write(std::streambuf& stream) const
 {
 	if (!t_timed_event::write(stream) || !t_ownable_event::write(stream))
 		return false;
-	put<signed char>(stream, m_has_executed);
+	put<i8>(stream, m_has_executed);
 	return true;
 }
 
 bool t_ownable_triggerable_event::read_from_map(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_format_version)
 		return false;
@@ -145,23 +145,23 @@ bool t_ownable_triggerable_event::read_from_map(std::streambuf& stream)
 	    && t_ownable_event::read_from_map(stream, to_triggerable_event_special_base_map_format_version(version));
 }
 
-bool t_ownable_continuous_event::read(std::streambuf& stream, int version)
+bool t_ownable_continuous_event::read(std::streambuf& stream, i32 version)
 {
 	if (!t_continuous_event::read(stream, version) || !t_ownable_event::read(stream, version))
 		return false;
-	m_run_only_during_owners_turn = get<signed char>(stream) != 0;
+	m_run_only_during_owners_turn = get<i8>(stream) != 0;
 	return true;
 }
 
 bool t_ownable_continuous_event::read_from_map(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_format_version)
 		return false;
 	if (!t_continuous_event::read_from_map(stream, to_continuous_event_standard_base_map_format_version(version)))
 		return false;
-	m_run_only_during_owners_turn = get<unsigned char>(stream) != 0;
+	m_run_only_during_owners_turn = get<u8>(stream) != 0;
 	return t_ownable_event::read_from_map(stream, to_continuous_event_special_base_map_format_version(version));
 }
 
@@ -169,6 +169,6 @@ bool t_ownable_continuous_event::write(std::streambuf& stream) const
 {
 	if (!t_continuous_event::write(stream) || !t_ownable_event::write(stream))
 		return false;
-	put<signed char>(stream, m_run_only_during_owners_turn);
+	put<i8>(stream, m_run_only_during_owners_turn);
 	return true;
 }

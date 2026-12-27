@@ -2,6 +2,7 @@
 #ifndef CASTLE_GATE_H
 #define CASTLE_GATE_H
 
+#include "fixed_ints.h"
 #include "attackable_obstacle.h"
 #include "handler.h"
 #include "map_point_2d.h"
@@ -10,7 +11,7 @@
 #include "town_type.h"
 
 // What the gate is doing.
-enum t_gate_animation : int
+enum t_gate_animation : i32
 {
 	k_gate_animation_none,
 	k_gate_animation_open,

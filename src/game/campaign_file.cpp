@@ -13,7 +13,7 @@ char const t_resource_traits<t_campaign_file>::extension[] = "h4c";
 
 namespace
 {
-	unsigned short k_campaign_file_version = 1;
+	u16 k_campaign_file_version = 1;
 }
 
 t_campaign_file::t_campaign_file()
@@ -27,7 +27,7 @@ t_campaign_file::~t_campaign_file()
 
 bool t_campaign_file::read(std::streambuf& stream)
 {
-	int version = get<i32>(stream); // nobody looks at the version
+	i32 version = get<i32>(stream); // nobody looks at the version
 
 	m_data_buffer->read(stream);
 	return true;
@@ -38,7 +38,7 @@ bool t_campaign_file::write(std::streambuf& stream) const
 {
 	char version = k_campaign_file_version;
 
-	put<int>(stream, version);
+	put<i32>(stream, version);
 	m_data_buffer->write(stream);
 	return true;
 }
@@ -67,8 +67,8 @@ void t_campaign_file::load_campaign_file(std::streambuf& stream)
 {
 	m_data_buffer->clear_buffer();
 
-	int  size = 4096;
-	int  count = 0;
+	i32  size = 4096;
+	i32  count = 0;
 	char buffer[4097] = "";
 
 	m_data_buffer->resize_working_buffer(size);

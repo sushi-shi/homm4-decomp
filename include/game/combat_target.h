@@ -6,6 +6,7 @@
 #include <list>
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "abstract_combat_object.h"
 #include "combat_creature.h"
 #include "counted_ptr.h"
@@ -14,7 +15,7 @@
 
 class t_battlefield;
 
-enum t_combat_target_type : int
+enum t_combat_target_type : i32
 {
 	k_combat_target_none,
 	k_combat_target_position,

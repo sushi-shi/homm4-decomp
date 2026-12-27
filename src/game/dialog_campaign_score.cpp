@@ -22,7 +22,7 @@
 #include "text_window.h"
 #include "platform/runtime.h"
 
-static int const k_score_multiplier = 5;
+static i32 const k_score_multiplier = 5;
 
 static t_bitmap_group_cache const k_bitmaps("dialog.campaign_score");
 static t_external_string const k_text_title("title.campaign_score");
@@ -43,13 +43,13 @@ t_dialog_campaign_score::t_dialog_campaign_score(t_adventure_map* map, std::stri
 	set_bitmap(layer, false);
 	rect = layer->get_rect();
 	rect += t_screen_point((get_parent()->get_width() - rect.width()) / 2,
-	                       (get_parent()->get_height() - rect.height()) / 2);
+                        (get_parent()->get_height() - rect.height()) / 2);
 	move(rect);
 	set_drop_shadow(true);
 	create_title();
 	create_buttons();
 
-	int hidden_lines = m_lines.size() - m_displays.size();
+	i32 hidden_lines = m_lines.size() - m_displays.size();
 
 	if (hidden_lines > 0)
 	{
@@ -83,7 +83,7 @@ void t_dialog_campaign_score::gather_data(t_adventure_map const* map)
 
 	m_days = 0;
 	m_score = 0;
-	int i;
+	i32 i;
 	for (i = 0; i < header->get_map_count(); i++)
 	{
 		t_line_data         line;
@@ -139,7 +139,7 @@ void t_dialog_campaign_score::create_buttons()
 	window = new t_bitmap_layer_window(background, position - origin, this);
 	text_window = new t_text_window(get_font(name_rect.height()), name_rect, window, k_text_average, color);
 	text_window = new t_text_window(get_font(score_rect.height()), score_rect, window, format_string("%i", m_average),
-	                                color);
+                                 color);
 	text_window->set_right_justified(true);
 	position = m_bitmaps->find("multiplier")->get_rect().top_left();
 	window = new t_bitmap_layer_window(background, position - origin, this);
@@ -155,7 +155,7 @@ void t_dialog_campaign_score::create_buttons()
 
 	text_window = new t_text_window(get_font(score_rect.height()), score_rect, window, text, color);
 	text_window->set_right_justified(true);
-	for (int i = 0; i < m_bitmaps->size(); i++)
+	for (i32 i = 0; i < m_bitmaps->size(); i++)
 	{
 		t_bitmap_layer const& layer = (*m_bitmaps)[i];
 
@@ -173,10 +173,10 @@ void t_dialog_campaign_score::create_buttons()
 	}
 }
 
-void t_dialog_campaign_score::scroll(t_scrollbar* scrollbar, int position)
+void t_dialog_campaign_score::scroll(t_scrollbar* scrollbar, i32 position)
 {
-	int i;
-	int line;
+	i32 i;
+	i32 line;
 
 	m_position = position;
 	for (i = 0, line = position; line < m_lines.size() && i < m_displays.size(); i++, line++)

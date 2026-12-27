@@ -2,13 +2,14 @@
 #ifndef ADJUSTED_BITMAP_CACHE_H
 #define ADJUSTED_BITMAP_CACHE_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 
 class t_adjusted_bitmap_cache_data : public t_abstract_cache_data<t_bitmap_group>
 {
 public:
-	t_adjusted_bitmap_cache_data(t_abstract_cache<t_bitmap_group> const& source, int brightness);
+	t_adjusted_bitmap_cache_data(t_abstract_cache<t_bitmap_group> const& source, i32 brightness);
 	virtual ~t_adjusted_bitmap_cache_data();
 
 protected:
@@ -17,8 +18,8 @@ protected:
 	virtual void            remove_reference();
 
 	t_abstract_cache<t_bitmap_group> m_source;
-	int                              m_brightness;
-	int                              m_reference_count;
+	i32                              m_brightness;
+	i32                              m_reference_count;
 	t_bitmap_group*                  m_data;
 };
 
@@ -29,10 +30,10 @@ public:
 		: t_abstract_cache<t_bitmap_group>(0)
 	{
 	}
-	t_adjusted_bitmap_cache(t_abstract_cache<t_bitmap_group> const& source, int brightness);
+	t_adjusted_bitmap_cache(t_abstract_cache<t_bitmap_group> const& source, i32 brightness);
 };
 
-inline t_adjusted_bitmap_cache::t_adjusted_bitmap_cache(t_abstract_cache<t_bitmap_group> const& source, int brightness)
+inline t_adjusted_bitmap_cache::t_adjusted_bitmap_cache(t_abstract_cache<t_bitmap_group> const& source, i32 brightness)
 	: t_abstract_cache<t_bitmap_group>(new t_adjusted_bitmap_cache_data(source, brightness))
 {
 }

@@ -15,7 +15,7 @@ namespace
 {
 	struct t_texture_info
 	{
-		int                           count;
+		i32                           count;
 		t_texture_cache const* const* caches;
 	};
 
@@ -183,7 +183,7 @@ namespace
 		return road_info_array[type - 1];
 	}
 
-	inline t_texture_info const& get_terrain_texture_info(t_terrain_type type, int subtype)
+	inline t_texture_info const& get_terrain_texture_info(t_terrain_type type, i32 subtype)
 	{
 		static t_terrain_texture_info_array& k_terrain_texture_info_array = get_terrain_texture_info_array();
 
@@ -240,11 +240,11 @@ namespace
 		{
 			for (t_terrain_type type = k_terrain_water; type < k_terrain_count; enum_incr(type))
 			{
-				int subtype_count = get_terrain_subtype_count(type);
+				i32 subtype_count = get_terrain_subtype_count(type);
 
-				for (int subtype = 0; subtype < subtype_count; subtype++)
+				for (i32 subtype = 0; subtype < subtype_count; subtype++)
 				{
-					int texture_count = get_terrain_texture_info(type, subtype).count;
+					i32 texture_count = get_terrain_texture_info(type, subtype).count;
 
 					terrain_textures[type][subtype].resize(texture_count);
 				}
@@ -264,7 +264,7 @@ namespace
 		{
 			for (t_road_type type = k_road_gravel; type < k_road_type_count; enum_incr(type))
 			{
-				int texture_count = get_road_texture_info(type).count;
+				i32 texture_count = get_road_texture_info(type).count;
 
 				road_texture_ptr_array[type - 1].resize(texture_count);
 			}
@@ -273,14 +273,14 @@ namespace
 		return road_texture_ptr_array;
 	}
 
-	inline t_cached_ptr<t_metatile_texture>& get_road_texture_ptr(t_road_type type, int texture_num)
+	inline t_cached_ptr<t_metatile_texture>& get_road_texture_ptr(t_road_type type, i32 texture_num)
 	{
 		static t_road_texture_ptr_array& road_texture_ptr_array = get_road_texture_ptr_array();
 
 		return road_texture_ptr_array[type - 1][texture_num];
 	}
 
-	inline t_cached_ptr<t_metatile_texture>& get_terrain_texture_ptr(t_terrain_type type, int subtype, int texture_num)
+	inline t_cached_ptr<t_metatile_texture>& get_terrain_texture_ptr(t_terrain_type type, i32 subtype, i32 texture_num)
 	{
 		static t_terrain_texture_ptr_array& terrain_texture_ptr_array = get_terrain_texture_ptr_array();
 
@@ -288,21 +288,21 @@ namespace
 	}
 }
 
-int get_metatile_texture_count(t_road_type road_type)
+i32 get_metatile_texture_count(t_road_type road_type)
 {
 	assert(road_type >= 0 && road_type < k_road_type_count);
 	assert(road_type != k_road_none);
 	return get_road_texture_info(road_type).count;
 }
 
-int get_metatile_texture_count(t_terrain_type terrain, int terrain_subtype)
+i32 get_metatile_texture_count(t_terrain_type terrain, i32 terrain_subtype)
 {
 	assert(terrain >= 0 && terrain < k_terrain_count);
 	assert(terrain_subtype >= 0 && terrain_subtype < get_terrain_subtype_count(terrain));
 	return get_terrain_texture_info(terrain, terrain_subtype).count;
 }
 
-t_cached_ptr<t_metatile_texture> get_metatile_texture(t_road_type road_type, int texture_num)
+t_cached_ptr<t_metatile_texture> get_metatile_texture(t_road_type road_type, i32 texture_num)
 {
 	assert(road_type >= 0 && road_type < k_road_type_count);
 	assert(road_type != k_road_none);
@@ -315,7 +315,7 @@ t_cached_ptr<t_metatile_texture> get_metatile_texture(t_road_type road_type, int
 	return texture;
 }
 
-t_cached_ptr<t_metatile_texture> get_metatile_texture(t_terrain_type terrain, int terrain_subtype, int texture_num)
+t_cached_ptr<t_metatile_texture> get_metatile_texture(t_terrain_type terrain, i32 terrain_subtype, i32 texture_num)
 {
 	assert(terrain >= 0 && terrain < k_terrain_count);
 	assert(terrain_subtype >= 0 && terrain_subtype < get_terrain_subtype_count(terrain));

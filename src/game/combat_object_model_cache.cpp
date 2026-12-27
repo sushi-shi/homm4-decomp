@@ -54,7 +54,7 @@ namespace
 	{
 		bool operator<(t_key const& other) const
 		{
-			int result = platform::stricmp(name.c_str(), other.name.c_str());
+			i32 result = platform::stricmp(name.c_str(), other.name.c_str());
 
 			if (result < 0)
 				return true;

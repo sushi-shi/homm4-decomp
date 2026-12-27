@@ -3,7 +3,9 @@
 #ifndef HERO_CLASS_H
 #define HERO_CLASS_H
 
-enum t_hero_class : int
+#include "fixed_ints.h"
+
+enum t_hero_class : i32
 {
 	k_hero_class_none = -1,
 	k_hero_class_knight,

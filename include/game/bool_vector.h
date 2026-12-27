@@ -8,6 +8,8 @@
 #include <memory>
 #include <vector>
 
+#include "fixed_ints.h"
+
 class t_bool_vector
 {
 public:
@@ -18,7 +20,7 @@ public:
 		: m_size(0), m_capacity(0)
 	{
 	}
-	explicit t_bool_vector(int count, bool value = false)
+	explicit t_bool_vector(i32 count, bool value = false)
 		: m_size(0), m_capacity(0)
 	{
 		resize(count, value);
@@ -55,7 +57,7 @@ public:
 	{
 		return m_flags.get() + m_size;
 	}
-	int size() const
+	i32 size() const
 	{
 		return m_size;
 	}
@@ -63,11 +65,11 @@ public:
 	{
 		return m_size == 0;
 	}
-	bool& operator[](int index)
+	bool& operator[](i32 index)
 	{
 		return m_flags[index];
 	}
-	bool const& operator[](int index) const
+	bool const& operator[](i32 index) const
 	{
 		return m_flags[index];
 	}
@@ -75,9 +77,9 @@ public:
 	{
 		m_size = 0;
 	}
-	void reserve(int count)
+	void reserve(i32 count)
 	{
-		int size = m_size;
+		i32 size = m_size;
 
 		if (count > size)
 		{
@@ -86,11 +88,11 @@ public:
 		}
 	}
 	// New elements get the value, the others keep theirs.
-	void resize(int count, bool value = false)
+	void resize(i32 count, bool value = false)
 	{
 		if (count > m_capacity)
 		{
-			int                     capacity = std::max(count, m_capacity * 2);
+			i32                     capacity = std::max(count, m_capacity * 2);
 			std::unique_ptr<bool[]> flags(new bool[capacity]);
 
 			std::copy(begin(), end(), flags.get());
@@ -105,9 +107,9 @@ public:
 	{
 		resize(m_size + 1, value);
 	}
-	void insert(bool* position, int count, bool value)
+	void insert(bool* position, i32 count, bool value)
 	{
-		int index = position - begin();
+		i32 index = position - begin();
 
 		resize(m_size + count);
 		std::copy_backward(begin() + index, end() - count, end());
@@ -116,8 +118,8 @@ public:
 
 private:
 	std::unique_ptr<bool[]> m_flags;
-	int                     m_size;
-	int                     m_capacity;
+	i32                     m_size;
+	i32                     m_capacity;
 };
 
 // The vector of a template that is also used with bool and refers to its elements.

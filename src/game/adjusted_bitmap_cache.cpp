@@ -5,7 +5,7 @@
 #include "bitmap_layer.h"
 #include "profile.h"
 
-t_adjusted_bitmap_cache_data::t_adjusted_bitmap_cache_data(t_abstract_cache<t_bitmap_group> const& source, int brightness)
+t_adjusted_bitmap_cache_data::t_adjusted_bitmap_cache_data(t_abstract_cache<t_bitmap_group> const& source, i32 brightness)
 	: m_source(source)
 {
 	m_brightness = brightness;

@@ -120,13 +120,13 @@ void run_result_scripts(t_combat_context& context, t_creature_array const* losse
 
 	if (attacking_player != 0 && attacker_won(result))
 	{
-		int score = calculate_battle_victory_points(*attacker, *defender, losses[0], losses[1], size);
+		i32 score = calculate_battle_victory_points(*attacker, *defender, losses[0], losses[1], size);
 
 		attacking_player->inc_battle_score(score);
 	}
 	else if (defending_player != 0 && defender_won(result))
 	{
-		int score = calculate_battle_victory_points(*defender, *attacker, losses[1], losses[0], size);
+		i32 score = calculate_battle_victory_points(*defender, *attacker, losses[1], losses[0], size);
 
 		defending_player->inc_battle_score(score);
 	}
@@ -212,7 +212,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 	context.set_cursor_visible(t_game_application::is_cursor_visible());
 
 	t_creature_array* armies[2] = {attacker, defender};
-	int               i;
+	i32               i;
 
 	for (i = 0; i < 2; i++)
 		armies[i]->set_in_combat(true);
@@ -222,7 +222,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 	escape_data.find_towns(context.get_adventure_map(), armies, context.get_location(), context.get_town(), context.get_garrison());
 
-	int             seed = random();
+	i32             seed = random();
 	t_combat_result result;
 
 	if (defender->empty() || defender_gives_up)
@@ -240,10 +240,10 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 			strip_artifacts(*defender, artifacts);
 		defender->clear();
 		post_process_apply_combat_results(armies, players, context.get_losses(), result, context.get_location(), frame,
-		                                  context.get_town());
+                                    context.get_town());
 		post_process_apply_combat_surrender(armies, players, context.get_losses(), result, context.get_location(), frame,
-		                                    context.get_town(), artifacts, context.keeps_artifacts(),
-		                                    context.get_are_real_armies(), new_army, escape_data);
+                                      context.get_town(), artifacts, context.keeps_artifacts(),
+                                      context.get_are_real_armies(), new_army, escape_data);
 	}
 	else
 	{
@@ -314,11 +314,11 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 		if (is_quick_combat)
 		{
 			t_simulated_combat combat(*attacker, attacking_player, attacker->get_magic_dampener_bonus(), *defender,
-			                          defending_player, defender->get_magic_dampener_bonus(), *map, location, town, escape_data);
+                             defending_player, defender->get_magic_dampener_bonus(), *map, location, town, escape_data);
 
 			combat.set_keeps_artifacts(context.keeps_artifacts());
 			if (!is_attacker_human && !is_defender_human
-			    && ((attacking_player == 0 && defending_player != 0) || (attacking_player != 0 && defending_player == 0)))
+       && ((attacking_player == 0 && defending_player != 0) || (attacking_player != 0 && defending_player == 0)))
 			{
 				// A computer player does more damage to neutral armies the higher
 				// the difficulty is.
@@ -364,7 +364,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 			t_player*         players[2] = {attacking_player, defending_player};
 
 			post_process_apply_combat_results(armies, players, combat.get_losses(), result, context.get_location(), frame,
-			                                  context.get_town());
+                                     context.get_town());
 			run_result_scripts(context, combat.get_losses(), result);
 			if (!map->is_game_over())
 				combat.finalize_combat(frame, context.get_are_real_armies(), new_army);

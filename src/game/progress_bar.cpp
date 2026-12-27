@@ -45,7 +45,7 @@ t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char cons
 void t_progress_bar::update_progress()
 {
 	t_screen_rect rect = to_client(m_bar->get_screen_rect());
-	int           width;
+	i32           width;
 
 	if (m_maximum == 0 || m_progress <= 0)
 		width = 0;

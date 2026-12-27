@@ -11,7 +11,7 @@
 
 static t_external_string const k_text_player("multiplayer_player_scroll");
 
-static int const k_border_width = 20;
+static i32 const k_border_width = 20;
 
 t_player_scroll_window::t_player_scroll_window()
 {

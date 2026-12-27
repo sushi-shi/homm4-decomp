@@ -17,15 +17,15 @@
 
 namespace
 {
-	int const k_map_version = 2;
-	int const k_version = 1;
-	int const k_gold_instead = 500; // in a week that brings gold instead, which has an even chance
-	int const k_daily_income = 75;  // that the materials other than gold count for
+	i32 const k_map_version = 2;
+	i32 const k_version = 1;
+	i32 const k_gold_instead = 500; // in a week that brings gold instead, which has an even chance
+	i32 const k_daily_income = 75;  // that the materials other than gold count for
 
 	t_register_with_type<t_weekly_generator>         k_registration(k_adv_object_weekly_material_generator);
 	t_object_registration<t_random_weekly_generator> k_random_registration(k_adv_object_random_weekly_material_generator);
 
-	int const k_production[k_material_count] = { 1000, 10, 10, 5, 5, 5, 5 };
+	i32 const k_production[k_material_count] = { 1000, 10, 10, 5, 5, 5, 5 };
 
 	static char const* k_model_names[k_material_count] =
 	{
@@ -38,19 +38,19 @@ namespace
 		"mine.weekly.leprechaun"
 	};
 
-	inline int to_base_class_save_format_version(int version)
+	inline i32 to_base_class_save_format_version(i32 version)
 	{
 		if (version == 0)
 			return 1;
 		return 2;
 	}
 
-	inline int to_base_class_map_format_version(int version)
+	inline i32 to_base_class_map_format_version(i32 version)
 	{
 		return version;
 	}
 
-	inline int random_to_base_class_map_format_version(int version)
+	inline i32 random_to_base_class_map_format_version(i32 version)
 	{
 		return version;
 	}
@@ -140,14 +140,14 @@ void t_weekly_generator::right_click(t_mouse_event const& event, t_adventure_fra
 	show_popup_text(text, event.screen_point);
 }
 
-int t_weekly_generator::get_production(t_material material)
+i32 t_weekly_generator::get_production(t_material material)
 {
 	return k_production[material];
 }
 
 void t_weekly_generator::place(t_adventure_map& map, t_adv_map_point const& point)
 {
-	int income;
+	i32 income;
 
 	t_owned_scriptable_adv_object::place(map, point);
 	if (get_major_subtype() == k_gold)
@@ -169,20 +169,20 @@ void t_weekly_generator::process_new_day()
 	}
 }
 
-void t_weekly_generator::set_owner(int player_number)
+void t_weekly_generator::set_owner(i32 player_number)
 {
 	t_owned_scriptable_adv_object::set_owner(player_number);
 }
 
-int t_weekly_generator::get_version() const
+i32 t_weekly_generator::get_version() const
 {
 	return k_version;
 }
 
-bool t_weekly_generator::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_weekly_generator::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	t_owned_scriptable_adv_object::read(stream, type, to_base_class_save_format_version(version));
-	m_days_left = get<unsigned char>(stream);
+	m_days_left = get<u8>(stream);
 	return true;
 }
 
@@ -190,13 +190,13 @@ bool t_weekly_generator::read(std::streambuf& stream, t_qualified_adv_object_typ
 bool t_weekly_generator::write(std::streambuf& stream) const
 {
 	t_owned_scriptable_adv_object::write(stream);
-	put<unsigned char>(stream, m_days_left);
+	put<u8>(stream, m_days_left);
 	return true;
 }
 
 bool t_weekly_generator::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -205,7 +205,7 @@ bool t_weekly_generator::read_from_map(std::streambuf& stream, t_progress_handle
 	return true;
 }
 
-float t_weekly_generator::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_weekly_generator::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	if (army.get_living_hero_count() == 0)
 		return 0.0f;
@@ -233,7 +233,7 @@ void t_random_weekly_generator::place(t_adventure_map& map, t_adv_map_point cons
 
 bool t_random_weekly_generator::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;

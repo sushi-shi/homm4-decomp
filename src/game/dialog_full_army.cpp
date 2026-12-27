@@ -37,7 +37,7 @@ public:
 	t_dialog_full_army(t_window* parent, t_adventure_frame* frame, t_creature_array& army, t_creature_array& creatures);
 	// For the army of a player at another computer.
 	t_dialog_full_army(t_window* parent, t_adventure_frame* frame, bool can_create, t_creature_array* army,
-	                   t_creature_array* creatures);
+                    t_creature_array* creatures);
 
 	void init_dialog();
 
@@ -49,7 +49,7 @@ private:
 	t_adventure_frame*           m_frame;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	bool                         m_can_create_army;
-	int                          m_unknown_d4; // Unused
+	i32                          m_unknown_d4; // Unused
 	t_creature_array*            m_army;
 	t_creature_array_window*     m_army_window;
 	bool                         m_is_remote;
@@ -157,10 +157,10 @@ void t_dialog_full_army::create_full_army_window()
 	position = rect.top_left();
 	position.y += 72; // the other creatures stand above it
 	m_army_window = new t_creature_array_window(position, m_army, t_creature_array_window::k_layout_lower, 0, this,
-	                                            m_frame, true);
+                                             m_frame, true);
 	m_army_window->set_split_can_be_interrupted(false);
 	m_creature_window = new t_creature_array_window(rect.top_left(), m_creatures,
-	                                                t_creature_array_window::k_layout_upper, 0, this, m_frame, true);
+                                                 t_creature_array_window::k_layout_upper, 0, this, m_frame, true);
 	m_creature_window->set_split_can_be_interrupted(false);
 	m_army_window->link_selection(m_creature_window);
 	m_creature_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_full_army::check_drag_drop));
@@ -211,7 +211,7 @@ void t_dialog_full_army::close_click(t_button* button)
 	}
 	else
 	{
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		for (i32 i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_artifact_list artifacts;
 
@@ -316,10 +316,10 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 			// failure only if one is left.
 #if HOMM4_FIX_BUGS
 			if (!army.write(*message) || !creatures.write(*message)
-			    || !get_network_manager()->send(player->get_network_id(), message) || !listener.wait_for_answer())
+       || !get_network_manager()->send(player->get_network_id(), message) || !listener.wait_for_answer())
 #else
 			if (!army.write(*message) || !creatures.write(*message)
-			    || !get_network_manager()->send(player->get_network_id(), message) || listener.wait_for_answer())
+       || !get_network_manager()->send(player->get_network_id(), message) || listener.wait_for_answer())
 #endif
 				failed = true;
 			else if (!creatures.empty())
@@ -354,7 +354,7 @@ void receive_full_army(t_adventure_frame* frame, t_adventure_map* map, t_network
 {
 	try
 	{
-		int player_number = map->get_local_player_number();
+		i32 player_number = map->get_local_player_number();
 
 		t_counted_ptr<t_creature_array_wrapper> army
 			= new t_creature_array_wrapper(map, player_number, k_creature_array_wrapper_movement);

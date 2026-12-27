@@ -5,6 +5,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "adv_object_type.h"
 
 class t_stationary_adventure_object;
@@ -13,7 +14,7 @@ class t_object_factory_base
 {
 public:
 	virtual t_stationary_adventure_object* create(std::string const&                 model_name,
-	                                              t_qualified_adv_object_type const& type) const = 0;
+                                               t_qualified_adv_object_type const& type) const = 0;
 };
 
 template <class t_object>
@@ -21,7 +22,7 @@ class t_object_factory : public t_object_factory_base
 {
 public:
 	virtual t_stationary_adventure_object* create(std::string const&                 model_name,
-	                                              t_qualified_adv_object_type const& type) const;
+                                               t_qualified_adv_object_type const& type) const;
 };
 
 template <class t_object>
@@ -38,7 +39,7 @@ class t_object_factory_with_type : public t_object_factory_base
 {
 public:
 	virtual t_stationary_adventure_object* create(std::string const&                 model_name,
-	                                              t_qualified_adv_object_type const& type) const;
+                                               t_qualified_adv_object_type const& type) const;
 };
 
 template <class t_object>
@@ -52,9 +53,9 @@ class t_object_registration_base
 {
 public:
 	t_object_registration_base(t_adv_object_type type, t_object_factory_base const* factory);
-	t_object_registration_base(t_adv_object_type type, int major_subtype, t_object_factory_base const* factory);
-	t_object_registration_base(t_adv_object_type type, int major_subtype, int minor_subtype,
-	                           t_object_factory_base const* factory);
+	t_object_registration_base(t_adv_object_type type, i32 major_subtype, t_object_factory_base const* factory);
+	t_object_registration_base(t_adv_object_type type, i32 major_subtype, i32 minor_subtype,
+                            t_object_factory_base const* factory);
 };
 
 template <class t_object>
@@ -62,7 +63,7 @@ class t_object_registration : public t_object_registration_base
 {
 public:
 	t_object_registration(t_adv_object_type type);
-	t_object_registration(t_adv_object_type type, int major_subtype);
+	t_object_registration(t_adv_object_type type, i32 major_subtype);
 
 private:
 	t_object_factory<t_object> m_factory;
@@ -75,7 +76,7 @@ t_object_registration<t_object>::t_object_registration(t_adv_object_type type)
 }
 
 template <class t_object>
-t_object_registration<t_object>::t_object_registration(t_adv_object_type type, int major_subtype)
+t_object_registration<t_object>::t_object_registration(t_adv_object_type type, i32 major_subtype)
 	: t_object_registration_base(type, major_subtype, &m_factory)
 {
 }
@@ -85,7 +86,7 @@ class t_register_with_type : public t_object_registration_base
 {
 public:
 	t_register_with_type(t_adv_object_type type);
-	t_register_with_type(t_adv_object_type type, int major_subtype);
+	t_register_with_type(t_adv_object_type type, i32 major_subtype);
 
 private:
 	t_object_factory_with_type<t_object> m_factory;
@@ -98,7 +99,7 @@ t_register_with_type<t_object>::t_register_with_type(t_adv_object_type type)
 }
 
 template <class t_object>
-t_register_with_type<t_object>::t_register_with_type(t_adv_object_type type, int major_subtype)
+t_register_with_type<t_object>::t_register_with_type(t_adv_object_type type, i32 major_subtype)
 	: t_object_registration_base(type, major_subtype, &m_factory)
 {
 }

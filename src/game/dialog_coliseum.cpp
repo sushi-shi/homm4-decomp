@@ -61,8 +61,8 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 	rect = m_bitmaps->find("hero_rings")->get_rect();
 
 	t_creature_select_window* hero_window = new t_creature_select_window(rect.top_left(), true, window);
-	int                       best = -1;
-	int                       i;
+	i32                       best = -1;
+	i32                       i;
 
 	for (i = 0; i < heroes.size(); i++)
 	{

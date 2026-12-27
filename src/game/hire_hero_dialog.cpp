@@ -27,12 +27,12 @@ static t_external_string const k_text_title("tavern.misc");
 static t_external_string const k_text_male("tavern_male.text");
 static t_external_string const k_text_female("tavern_female.text");
 
-t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_map const& map, t_window* parent,
+t_hire_hero_dialog::t_hire_hero_dialog(i32 const* costs, i32 gold, t_adventure_map const& map, t_window* parent,
                                        t_adventure_frame* frame)
 	: t_dialog_box(parent), t_adventure_frame_listener(frame), m_map(map)
 {
 	t_help_block const& help = get_help_block("tavern");
-	int                 i;
+	i32                 i;
 
 	for (i = 0; i < k_hero_class_basic_count; i++)
 		m_hero_data[i].cost = costs[i];
@@ -141,7 +141,7 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	t_screen_rect window_rect = m_bitmaps->get_rect();
 
 	window_rect += t_screen_point((parent->get_width() - window_rect.width()) / 2,
-	                              (parent->get_height() - window_rect.height()) / 2);
+                               (parent->get_height() - window_rect.height()) / 2);
 	init(window_rect);
 }
 
@@ -157,7 +157,7 @@ void t_hire_hero_dialog::create_class_buttons()
 	std::vector<t_default_hero> men;
 	std::vector<t_default_hero> women;
 	std::vector<t_hero_class>   cheapest_classes;
-	int                         lowest_cost = 0x7fff;
+	i32                         lowest_cost = 0x7fff;
 	t_hero_class                hero_class;
 
 	for (hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
@@ -201,7 +201,7 @@ void t_hire_hero_dialog::class_selected(t_button* button, t_hero_class hero_clas
 	std::string  text;
 
 	text = format_string("%s  %s", get_class_name(hero_class).c_str(),
-	                     get_alignment_name(get_alignment(hero_class)).c_str());
+                      get_alignment_name(get_alignment(hero_class)).c_str());
 	m_hero.hero_class = hero_class;
 	m_hero.is_male = data.is_male;
 	m_class_window->set_text(text.c_str());
@@ -227,7 +227,7 @@ void t_hire_hero_dialog::class_selected(t_button* button, t_hero_class hero_clas
 	change_portrait();
 
 	std::vector<t_skill> const& skills = get_starting_skills(hero_class);
-	int                         i;
+	i32                         i;
 
 	for (i = 0; i < skills.size(); i++)
 	{
@@ -258,7 +258,7 @@ void t_hire_hero_dialog::change_portrait()
 	m_name_window->set_text(m_hero.name);
 	m_biography_window->set_text(m_hero.biography);
 
-	int position = data.selected; // the limits move the scrollbar, which selects another hero
+	i32 position = data.selected; // the limits move the scrollbar, which selects another hero
 
 	m_scrollbar->set_limits(0, data.heroes.size() - 1);
 	m_scrollbar->set_position(position);
@@ -275,7 +275,7 @@ void t_hire_hero_dialog::name_change(t_text_edit_window* window)
 	m_hero.biography = "";
 	while (!biography.empty())
 	{
-		int position = biography.find(old_name);
+		i32 position = biography.find(old_name);
 
 		if (position == std::string::npos)
 		{
@@ -298,7 +298,7 @@ void t_hire_hero_dialog::on_close()
 	name_change(m_name_window);
 }
 
-void t_hire_hero_dialog::portrait_change(t_scrollbar* scrollbar, int position)
+void t_hire_hero_dialog::portrait_change(t_scrollbar* scrollbar, i32 position)
 {
 	t_hero_data& data = m_hero_data[m_hero.hero_class];
 

@@ -6,18 +6,19 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "string_insensitive_compare.h"
 #include "string_pair.h"
 
 class t_enum_map_base
 {
 public:
-	t_enum_map_base(t_char_ptr_pair const* begin, t_char_ptr_pair const* end, int size);
-	t_enum_map_base(t_string_pair const* begin, t_string_pair const* end, int size);
+	t_enum_map_base(t_char_ptr_pair const* begin, t_char_ptr_pair const* end, i32 size);
+	t_enum_map_base(t_string_pair const* begin, t_string_pair const* end, i32 size);
 	~t_enum_map_base();
 
 protected:
-	typedef std::map<std::string, int, t_string_insensitive_less> t_value_map;
+	typedef std::map<std::string, i32, t_string_insensitive_less> t_value_map;
 
 	t_value_map              m_values;
 	std::vector<std::string> m_names;

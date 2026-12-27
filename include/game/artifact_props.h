@@ -7,6 +7,7 @@
 #include <streambuf>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "artifact_effect.h"
 #include "artifact_effect_type.h"
 #include "artifact_type.h"
@@ -28,43 +29,43 @@ namespace t_artifact_prop
 		t_effect()
 		{
 		}
-		t_effect(t_artifact_target target, int amount)
+		t_effect(t_artifact_target target, i32 amount)
 		{
 			this->init(target, amount);
 		}
-		t_effect(t_artifact_target target, int amount, int percentage)
+		t_effect(t_artifact_target target, i32 amount, i32 percentage)
 		{
 			this->init(target, amount, percentage);
 		}
-		t_effect(int amount, bool land, bool sea)
+		t_effect(i32 amount, bool land, bool sea)
 		{
 			this->init(amount, land, sea);
 		}
-		t_effect(int amount, int additional_bonus, int levels_per_bonus, bool melee, bool ranged, t_damage_type type)
+		t_effect(i32 amount, i32 additional_bonus, i32 levels_per_bonus, bool melee, bool ranged, t_damage_type type)
 		{
 			this->init(amount, additional_bonus, levels_per_bonus, melee, ranged, type);
 		}
-		t_effect(bool melee, bool ranged, t_artifact_target target, int amount)
+		t_effect(bool melee, bool ranged, t_artifact_target target, i32 amount)
 		{
 			this->init(melee, ranged, target, amount);
 		}
-		t_effect(t_skill_type skill, int amount)
+		t_effect(t_skill_type skill, i32 amount)
 		{
 			this->init(skill, amount);
 		}
-		t_effect(t_spell spell, bool melee, bool ranged, int amount)
+		t_effect(t_spell spell, bool melee, bool ranged, i32 amount)
 		{
 			this->init(spell, melee, ranged, amount);
 		}
-		t_effect(t_spell spell, int charges, int points_per_round)
+		t_effect(t_spell spell, i32 charges, i32 points_per_round)
 		{
 			this->init(spell, charges, points_per_round);
 		}
-		t_effect(t_spell spell, t_artifact_target target, int amount)
+		t_effect(t_spell spell, t_artifact_target target, i32 amount)
 		{
 			this->init(spell, target, amount);
 		}
-		t_effect(t_town_type alignment, int damage, int hit_points, int speed, t_artifact_target target)
+		t_effect(t_town_type alignment, i32 damage, i32 hit_points, i32 speed, t_artifact_target target)
 		{
 			this->init(alignment, damage, hit_points, speed, target);
 		}
@@ -103,7 +104,7 @@ namespace t_artifact_prop
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
 
-		void init(t_town_type alignment, int damage, int hit_points, int speed, t_artifact_target target)
+		void init(t_town_type alignment, i32 damage, i32 hit_points, i32 speed, t_artifact_target target)
 		{
 			t_artifact_effect::init(target, damage);
 			m_alignment = alignment;
@@ -113,15 +114,15 @@ namespace t_artifact_prop
 
 	protected:
 		t_town_type m_alignment;
-		int         m_hit_points; // in percent
-		int         m_speed;
+		i32         m_hit_points; // in percent
+		i32         m_speed;
 	};
 
 	// Five kinds have a function that makes one of them. Nothing in the game calls these functions.
 	//
 	// Ours, not proven: that this happens in functions, and their names.
 	inline t_artifact_effect* create_aligned_bonus(
-		t_town_type alignment, int damage, int hit_points, int speed, t_artifact_target target)
+		t_town_type alignment, i32 damage, i32 hit_points, i32 speed, t_artifact_target target)
 	{
 		return new t_effect<t_aligned_bonus_base, k_artifact_effect_aligned_bonus>(
 			alignment, damage, hit_points, speed, target);
@@ -165,10 +166,10 @@ namespace t_artifact_prop
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
 
-		void init(bool melee, bool ranged, t_artifact_target target, int amount);
+		void init(bool melee, bool ranged, t_artifact_target target, i32 amount);
 	};
 
-	inline void t_combat::init(bool melee, bool ranged, t_artifact_target target, int amount)
+	inline void t_combat::init(bool melee, bool ranged, t_artifact_target target, i32 amount)
 	{
 		t_artifact_effect::init(target, amount);
 		m_melee = melee;
@@ -183,7 +184,7 @@ namespace t_artifact_prop
 		t_fragment()
 		{
 		}
-		t_fragment(t_artifact_type artifact, int count)
+		t_fragment(t_artifact_type artifact, i32 count)
 		{
 			m_artifact = artifact;
 			m_count = count;
@@ -198,7 +199,7 @@ namespace t_artifact_prop
 
 	protected:
 		t_artifact_type m_artifact; // the whole
-		int             m_count;    // how many parts it has
+		i32             m_count;    // how many parts it has
 	};
 
 	// More creatures of each level grow in the towns.
@@ -217,17 +218,17 @@ namespace t_artifact_prop
 		virtual bool               read(std::streambuf& stream);
 		virtual bool               write(std::streambuf& stream) const;
 
-		int get_bonus(int level) const
+		i32 get_bonus(i32 level) const
 		{
 			return m_bonus[level];
 		}
-		void set_bonus(int level, int bonus)
+		void set_bonus(i32 level, i32 bonus)
 		{
 			m_bonus[level] = bonus;
 		}
 
 	protected:
-		int m_bonus[k_level_count];
+		i32 m_bonus[k_level_count];
 	};
 
 	// A weapon that does damage of its own kind, more of it for heroes of higher levels.
@@ -238,7 +239,7 @@ namespace t_artifact_prop
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
 
-		int get_additional_bonus() const
+		i32 get_additional_bonus() const
 		{
 			return m_additional_bonus;
 		}
@@ -246,12 +247,12 @@ namespace t_artifact_prop
 		{
 			return m_damage_type;
 		}
-		int get_levels_per_bonus() const
+		i32 get_levels_per_bonus() const
 		{
 			return m_levels_per_bonus;
 		}
 
-		void init(int amount, int additional_bonus, int levels_per_bonus, bool melee, bool ranged, t_damage_type type)
+		void init(i32 amount, i32 additional_bonus, i32 levels_per_bonus, bool melee, bool ranged, t_damage_type type)
 		{
 			m_amount = amount;
 			m_additional_bonus = additional_bonus;
@@ -262,9 +263,9 @@ namespace t_artifact_prop
 		}
 
 	protected:
-		int           m_additional_bonus;
+		i32           m_additional_bonus;
 		t_damage_type m_damage_type;
-		int           m_levels_per_bonus;
+		i32           m_levels_per_bonus;
 	};
 
 	class t_income : public t_base<k_artifact_effect_income>
@@ -273,7 +274,7 @@ namespace t_artifact_prop
 		t_income()
 		{
 		}
-		t_income(t_material material, int amount)
+		t_income(t_material material, i32 amount)
 		{
 			m_bonus[material] = amount;
 		}
@@ -315,7 +316,7 @@ namespace t_artifact_prop
 		}
 
 	protected:
-		void init(int amount, bool land, bool sea)
+		void init(i32 amount, bool land, bool sea)
 		{
 			m_amount = amount;
 			m_land = land;
@@ -326,7 +327,7 @@ namespace t_artifact_prop
 		bool m_sea;
 	};
 
-	inline t_artifact_effect* create_movement(int amount, bool land, bool sea)
+	inline t_artifact_effect* create_movement(i32 amount, bool land, bool sea)
 	{
 		return new t_effect<t_movement, k_artifact_effect_movement>(amount, land, sea);
 	}
@@ -335,7 +336,7 @@ namespace t_artifact_prop
 	{
 	public:
 		virtual bool accept(t_artifact_effect_visitor& visitor);
-		virtual int  get_level() const;
+		virtual i32  get_level() const;
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
 
@@ -344,7 +345,7 @@ namespace t_artifact_prop
 			return m_spell;
 		}
 
-		void init(t_spell spell, t_artifact_target target, int amount)
+		void init(t_spell spell, t_artifact_target target, i32 amount)
 		{
 			t_artifact_effect::init(target, amount);
 			m_spell = spell;
@@ -372,7 +373,7 @@ namespace t_artifact_prop
 			return m_skill;
 		}
 
-		void init(t_skill_type skill, int amount)
+		void init(t_skill_type skill, i32 amount)
 		{
 			m_skill = skill;
 			m_amount = amount;
@@ -382,7 +383,7 @@ namespace t_artifact_prop
 		t_skill_type m_skill;
 	};
 
-	inline t_artifact_effect* create_skill(t_skill_type skill, int amount)
+	inline t_artifact_effect* create_skill(t_skill_type skill, i32 amount)
 	{
 		return new t_effect<t_skill_effect, k_artifact_effect_skill>(skill, amount);
 	}
@@ -395,7 +396,7 @@ namespace t_artifact_prop
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
 
-		void init(t_spell spell, bool melee, bool ranged, int amount)
+		void init(t_spell spell, bool melee, bool ranged, i32 amount)
 		{
 			t_single_spell::init(spell, k_artifact_target_owner, amount);
 			m_melee = melee;
@@ -403,7 +404,7 @@ namespace t_artifact_prop
 		}
 	};
 
-	inline t_artifact_effect* create_spell_with_attack(t_spell spell, bool melee, bool ranged, int amount)
+	inline t_artifact_effect* create_spell_with_attack(t_spell spell, bool melee, bool ranged, i32 amount)
 	{
 		return new t_effect<t_spell_with_attack_base, k_artifact_effect_spell_with_attack>(
 			spell, melee, ranged, amount);
@@ -415,24 +416,24 @@ namespace t_artifact_prop
 	{
 	public:
 		// Rounded up to what a whole number of rounds gives back.
-		int get_max_spell_points() const;
+		i32 get_max_spell_points() const;
 
 		virtual bool accept(t_artifact_effect_visitor& visitor);
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
 
-		int get_spell_points() const
+		i32 get_spell_points() const
 		{
 			return m_spell_points;
 		}
 
-		void init(t_spell spell, int charges, int points_per_round)
+		void init(t_spell spell, i32 charges, i32 points_per_round)
 		{
 			t_single_spell::init(spell, k_artifact_target_owner, charges);
 			m_points_per_round = points_per_round;
 			reset_spell_points();
 		}
-		void use_spell_points(int amount)
+		void use_spell_points(i32 amount)
 		{
 			m_spell_points -= amount;
 			if (m_spell_points < 0)
@@ -450,11 +451,11 @@ namespace t_artifact_prop
 		}
 
 	protected:
-		int m_spell_points;
-		int m_points_per_round; // 0: nothing comes back during the combat
+		i32 m_spell_points;
+		i32 m_points_per_round; // 0: nothing comes back during the combat
 	};
 
-	inline t_artifact_effect* create_spell_charges(t_spell spell, int charges, int points_per_round)
+	inline t_artifact_effect* create_spell_charges(t_spell spell, i32 charges, i32 points_per_round)
 	{
 		return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, charges, points_per_round);
 	}
@@ -468,7 +469,7 @@ namespace t_artifact_prop
 		{
 			return m_artifacts;
 		}
-		int get_set() const
+		i32 get_set() const
 		{
 			return m_set;
 		}
@@ -480,12 +481,12 @@ namespace t_artifact_prop
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
 
-		void init(int set, std::vector<t_artifact_type> artifacts, t_artifact_effect_list effects);
+		void init(i32 set, std::vector<t_artifact_type> artifacts, t_artifact_effect_list effects);
 
 	protected:
 		std::vector<t_artifact_type> m_artifacts;
 		t_artifact_effect_list       m_effects;
-		int                          m_set;
+		i32                          m_set;
 	};
 
 	class t_spell_list_effect : public t_artifact_effect
@@ -522,19 +523,19 @@ namespace t_artifact_prop
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
 
-		int get_percentage() const
+		i32 get_percentage() const
 		{
 			return m_percentage;
 		}
 
-		void init(t_artifact_target target, int amount, int percentage)
+		void init(t_artifact_target target, i32 amount, i32 percentage)
 		{
 			t_artifact_effect::init(target, amount);
 			m_percentage = percentage;
 		}
 
 	protected:
-		int m_percentage;
+		i32 m_percentage;
 	};
 
 }

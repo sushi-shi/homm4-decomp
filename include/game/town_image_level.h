@@ -2,7 +2,9 @@
 #ifndef TOWN_IMAGE_LEVEL_H
 #define TOWN_IMAGE_LEVEL_H
 
-enum t_town_image_level : int
+#include "fixed_ints.h"
+
+enum t_town_image_level : i32
 {
 	k_town_image_village,
 	k_town_image_fort,

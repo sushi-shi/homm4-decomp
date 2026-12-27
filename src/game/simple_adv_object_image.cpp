@@ -43,11 +43,11 @@ bool t_simple_adv_object_image_24::set_frames(t_bitmap_group_24 const& frames, t
 
 bool t_simple_adv_object_image_24::read(std::streambuf& stream)
 {
-	int version;
+	i32 version;
 
 	try
 	{
-		version = get<unsigned short>(stream);
+		version = get<u16>(stream);
 	}
 	catch (t_streambuf_read_failure const&)
 	{
@@ -57,7 +57,7 @@ bool t_simple_adv_object_image_24::read(std::streambuf& stream)
 }
 
 // Before version 1 there is the body of an image sequence of version 0.
-bool t_simple_adv_object_image_24::read_version(std::streambuf& stream, int version)
+bool t_simple_adv_object_image_24::read_version(std::streambuf& stream, i32 version)
 {
 	t_screen_rect old_rect = m_sequence.get_rect();
 	bool          result;
@@ -81,7 +81,7 @@ bool t_simple_adv_object_image_24::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, 1);
+		put<u16>(stream, 1);
 	}
 	catch (t_streambuf_write_failure const&)
 	{
@@ -90,25 +90,25 @@ bool t_simple_adv_object_image_24::write(std::streambuf& stream) const
 	return m_sequence.write(stream);
 }
 
-void t_simple_adv_object_image::draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-                                        t_screen_point const& point, int opacity) const
+void t_simple_adv_object_image::draw_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                                        t_screen_point const& point, i32 opacity) const
 {
 	m_sequence.draw_to(frame_num, rect, bitmap, point, opacity);
 }
 
-void t_simple_adv_object_image::draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap,
+void t_simple_adv_object_image::draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap,
                                         t_screen_point const& point) const
 {
 	m_sequence.draw_to(frame_num, bitmap, point, k_opaque_alpha);
 }
 
-void t_simple_adv_object_image::draw_shadow_to(int frame_num, t_screen_rect const& rect,
-                                               t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const
+void t_simple_adv_object_image::draw_shadow_to(i32 frame_num, t_screen_rect const& rect,
+                                               t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const
 {
 	m_sequence.draw_shadow_to(frame_num, rect, bitmap, point, k_opaque_alpha);
 }
 
-void t_simple_adv_object_image::draw_shadow_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap,
+void t_simple_adv_object_image::draw_shadow_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap,
                                                t_screen_point const& point) const
 {
 	m_sequence.draw_shadow_to(frame_num, bitmap, point, k_opaque_alpha);

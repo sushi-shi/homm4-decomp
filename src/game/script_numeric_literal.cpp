@@ -2,13 +2,13 @@
 
 #include "script_numeric_literal.h"
 
-bool t_script_numeric_literal::read_from_map(std::streambuf& stream, int version)
+bool t_script_numeric_literal::read_from_map(std::streambuf& stream, i32 version)
 {
 	m_value = get<i32>(stream);
 	return true;
 }
 
-bool t_script_numeric_literal::read(std::streambuf& stream, int version)
+bool t_script_numeric_literal::read(std::streambuf& stream, i32 version)
 {
 	m_value = get<i32>(stream);
 	return true;

@@ -21,7 +21,7 @@ namespace
 	public:
 		t_cache_data(std::string const& name);
 
-		virtual int get_size();
+		virtual i32 get_size();
 
 	private:
 		virtual void               add_reference();
@@ -57,7 +57,7 @@ namespace
 	}
 
 	// The sequences of the model are in caches of their own.
-	int t_cache_data::get_size()
+	i32 t_cache_data::get_size()
 	{
 		return sizeof(t_adv_actor_model);
 	}
@@ -120,8 +120,8 @@ std::string map_adv_actor_model_name(std::string const& name)
 {
 	static std::string const k_prefix = "adv_actor";
 	static std::string const k_extension = ".h4d";
-	static int const         k_prefix_size = k_prefix.size();
-	static int const         k_extension_size = k_extension.size();
+	static i32 const         k_prefix_size = k_prefix.size();
+	static i32 const         k_extension_size = k_extension.size();
 
 	std::string file_name(k_prefix);
 
@@ -135,11 +135,11 @@ std::string map_adv_actor_model_name(std::string const& name)
 		return name;
 	file_name = resource->m_name;
 
-	int size = file_name.size();
+	i32 size = file_name.size();
 
 	if (file_name.size() <= k_prefix_size + k_extension_size + 1 || file_name.c_str()[k_prefix_size] != '.'
-	    || string_insensitive_compare(k_prefix, std::string(file_name, 0, k_prefix_size)) != 0
-	    || string_insensitive_compare(k_extension, std::string(file_name, size - k_extension_size, k_extension_size)) != 0)
+     || string_insensitive_compare(k_prefix, std::string(file_name, 0, k_prefix_size)) != 0
+     || string_insensitive_compare(k_extension, std::string(file_name, size - k_extension_size, k_extension_size)) != 0)
 		return name;
 	file_name.erase(size - k_extension_size, k_extension_size);
 	file_name.erase(0, k_prefix_size + 1);
@@ -184,9 +184,9 @@ t_cached_ptr<t_adv_actor_model> get_adv_model(t_town_type alignment, bool is_mal
 
 		for (t_town_type town_type = t_town_type(0); town_type < k_town_type_count; enum_incr(town_type))
 		{
-			for (int i = 0; i < 2; i++)
+			for (i32 i = 0; i < 2; i++)
 			{
-				for (int j = 0; j < 2; j++)
+				for (i32 j = 0; j < 2; j++)
 				{
 					get_adv_model_name(town_type, i != 0, j != 0).swap(name);
 					caches[town_type][i][j] = get_adv_actor_model_cache(name);

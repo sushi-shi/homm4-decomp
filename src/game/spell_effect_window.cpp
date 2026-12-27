@@ -51,7 +51,7 @@ t_cached_ptr<t_animation> t_spell_effect_cache::get_effect(t_spell spell) const
 }
 
 t_spell_effect_window::t_spell_effect_window(t_combat_creature* creature, t_cached_ptr<t_animation> const& animation,
-                                             t_screen_point point, int speed, t_window* parent)
+                                             t_screen_point point, i32 speed, t_window* parent)
 	: t_animated_window(animation, point, speed, parent), t_counted_animation(creature->get_battlefield())
 {
 	m_creature = creature;
@@ -69,7 +69,7 @@ t_cached_ptr<t_animation> get_spell_animation(t_spell spell, double scale)
 {
 	static std::vector<t_spell_effect_cache> caches;
 
-	int i;
+	i32 i;
 
 	for (i = 0; i < caches.size(); i++)
 	{

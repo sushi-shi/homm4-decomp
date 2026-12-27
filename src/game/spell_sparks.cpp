@@ -26,17 +26,17 @@ extern t_external_string const k_text_no_enemies; // stands in can_cast
 
 t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_direction direction)
 {
-	int                       range = 3; // cells on each side
-	int const                 k_arc = 180;
+	i32                       range = 3; // cells on each side
+	i32 const                 k_arc = 180;
 	t_map_point_2d            position = creature->get_cell_position();
 	t_map_point_2d            center = creature->get_footprint_center();
-	int                       size = creature->get_footprint_size() + range * 2;
+	i32                       size = creature->get_footprint_size() + range * 2;
 	t_combat_footprint const& footprint = get_combat_footprint(size);
 	t_map_point_2d            cell;
 	t_map_point_2d            offset;
 	t_battlefield&            battlefield = creature->get_battlefield();
 	t_combat_creature_list    result;
-	int                       angle = get_angle(direction);
+	i32                       angle = get_angle(direction);
 
 	position.row -= range;
 	position.column -= range;
@@ -71,7 +71,7 @@ t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_directi
 				continue;
 			cell = (cell << 4) + k_half_battlefield_cell;
 
-			int difference = get_angle(center, cell);
+			i32 difference = get_angle(center, cell);
 
 			difference = get_difference(difference, angle);
 			if (difference * 2 > k_arc)
@@ -88,8 +88,8 @@ namespace
 class t_sparks_damage : public t_handler_base
 {
 public:
-	t_sparks_damage(t_counted_ptr<t_combat_creature> attacker, t_combat_creature_list const& targets, int power,
-	                t_combat_action_message const& message);
+	t_sparks_damage(t_counted_ptr<t_combat_creature> attacker, t_combat_creature_list const& targets, i32 power,
+                 t_combat_action_message const& message);
 
 	virtual void operator()();
 
@@ -97,11 +97,11 @@ protected:
 	t_counted_ptr<t_combat_creature> m_attacker;
 	t_combat_action_message          m_message;
 	t_combat_creature_list           m_targets;
-	int                              m_power;
+	i32                              m_power;
 };
 }
 
-t_sparks_damage::t_sparks_damage(t_counted_ptr<t_combat_creature> attacker, t_combat_creature_list const& targets, int power,
+t_sparks_damage::t_sparks_damage(t_counted_ptr<t_combat_creature> attacker, t_combat_creature_list const& targets, i32 power,
                                  t_combat_action_message const& message)
 {
 	m_attacker = attacker;
@@ -117,7 +117,7 @@ void t_sparks_damage::operator()()
 
 	for (; iterator != end; iterator++)
 	{
-		int damage = (*iterator)->modify_spell_damage(m_attacker, m_power, k_spell_burning_hands);
+		i32 damage = (*iterator)->modify_spell_damage(m_attacker, m_power, k_spell_burning_hands);
 
 		(*iterator)->add_damage(damage, m_attacker, false, false, m_message);
 		(*iterator)->check_flinch(m_message);
@@ -167,12 +167,12 @@ void t_spell_sparks::initiate_remote_casting()
 	net_send_spell(targets);
 }
 
-bool t_spell_sparks::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)
+bool t_spell_sparks::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, i32, bool)
 {
 	return true;
 }
 
-void t_spell_sparks::cast(t_counted_ptr<t_combat_creature> caster, t_direction direction, int power,
+void t_spell_sparks::cast(t_counted_ptr<t_combat_creature> caster, t_direction direction, i32 power,
                           t_combat_creature_list const& targets, bool mirrored)
 {
 	double                  scale = m_battlefield.get_model_scale();
@@ -182,11 +182,11 @@ void t_spell_sparks::cast(t_counted_ptr<t_combat_creature> caster, t_direction d
 
 	play_sound();
 	handler = new t_sparks_damage(caster, targets, power, message);
-	for (int i = -1; i <= 1; i++)
+	for (i32 i = -1; i <= 1; i++)
 	{
 		t_direction             spark_direction = static_cast<t_direction>((direction + i + 8) & 7);
 		t_unsaved_combat_actor* actor = new t_unsaved_combat_actor(&m_battlefield, k_sparks_models.get(scale),
-		                                                           k_combat_actor_action_melee, spark_direction);
+                                                             k_combat_actor_action_melee, spark_direction);
 
 		actor->move(m_battlefield, t_map_point_3d(0, 0, 0));
 		position = caster->get_footprint_center();
@@ -213,7 +213,7 @@ void t_spell_sparks::execute(t_combat_creature& target)
 	pay_cost();
 	m_battlefield.set_spell(0);
 
-	int power = target.get_spell_power(m_spell);
+	i32 power = target.get_spell_power(m_spell);
 
 	cast(m_caster, direction, power, targets, false);
 
@@ -233,7 +233,7 @@ void t_spell_sparks::execute(t_combat_creature& target)
 }
 
 // Never called.
-int t_spell_sparks::get_value(t_combat_creature*) const
+i32 t_spell_sparks::get_value(t_combat_creature*) const
 {
 	return 100;
 }
@@ -329,7 +329,7 @@ bool t_spell_sparks::left_click(t_screen_point const& point)
 	return true;
 }
 
-void t_spell_sparks::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power)
+void t_spell_sparks::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, i32 power)
 {
 	t_direction            direction = get_direction(*target, *m_caster);
 	t_combat_creature_list targets = get_sparks_targets(target, direction);

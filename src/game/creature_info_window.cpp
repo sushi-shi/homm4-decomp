@@ -20,7 +20,7 @@ namespace
 	class t_portrait_window : public t_window
 	{
 	public:
-		t_portrait_window(t_screen_rect const& rect, t_creature_info_window* window, int slot);
+		t_portrait_window(t_screen_rect const& rect, t_creature_info_window* window, i32 slot);
 
 		virtual void left_button_down(t_mouse_event const& event);
 		virtual void left_button_up(t_mouse_event const& event);
@@ -32,7 +32,7 @@ namespace
 		void select();
 
 		t_creature_info_window* m_window;
-		int                     m_slot;
+		i32                     m_slot;
 	};
 }
 
@@ -50,7 +50,7 @@ static t_ring_place const k_layouts[][t_creature_array::k_size] = {
 	{{0, 0}, {2, 0}, {0, 1}, {2, 1}, {0, 1}, {2, 2}, {1, 2}}
 };
 
-t_portrait_window::t_portrait_window(t_screen_rect const& rect, t_creature_info_window* window, int slot)
+t_portrait_window::t_portrait_window(t_screen_rect const& rect, t_creature_info_window* window, i32 slot)
 	: t_window(rect, k_transparent, window)
 {
 	m_window = window;
@@ -104,8 +104,8 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	t_bitmap_layer const* highlighted_rings[k_ring_rows][k_ring_columns];
 	t_screen_point        portrait_position;
 	std::string           ring_name;
-	int                   row;
-	int                   column;
+	i32                   row;
+	i32                   column;
 
 	for (row = 0; row < k_ring_rows; row++)
 	{
@@ -126,7 +126,7 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	t_screen_rect         inset_rect = inset_text->get_rect() - inset_origin;
 	t_cached_ptr<t_font>  font = get_font(inset_rect.height());
 	t_screen_rect         number_rect = m_ring_bitmaps->find("number_text")->get_rect();
-	int                   i;
+	i32                   i;
 
 	portrait_position.x = 0;
 	portrait_position.y = 0;
@@ -154,7 +154,7 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 		portrait.m_inset_text->set_center_horizontal();
 		portrait.m_inset_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		portrait.m_number_text = new t_text_window(get_font(number_rect.height()), number_rect + portrait_position + ring_point,
-		                                           this, "", t_pixel_24(0, 0, 0));
+                                             this, "", t_pixel_24(0, 0, 0));
 		portrait.m_number_text->set_center_horizontal();
 		portrait.m_number_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		if (layout != k_layout_double)
@@ -172,7 +172,7 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 }
 
 // Never called: nothing makes the frame any more.
-int t_creature_info_window::get_frame_height() const
+i32 t_creature_info_window::get_frame_height() const
 {
 	return m_frame->get_height();
 }
@@ -187,7 +187,7 @@ t_creature_stack const* t_creature_info_window::get_selected_army()
 void t_creature_info_window::update()
 {
 	std::string name;
-	int         i;
+	i32         i;
 
 	if (m_army == 0)
 	{
@@ -255,7 +255,7 @@ void t_creature_info_window::update()
 	}
 }
 
-void t_creature_info_window::set_highlight(int slot, bool highlight)
+void t_creature_info_window::set_highlight(i32 slot, bool highlight)
 {
 	t_creature_portrait_window& portrait = m_portraits[slot];
 
@@ -282,7 +282,7 @@ void t_creature_info_window::set_scouting_level(t_skill_mastery level)
 
 void t_creature_info_window::select_first()
 {
-	int i;
+	i32 i;
 
 	if (m_army == 0)
 		return;
@@ -296,9 +296,9 @@ void t_creature_info_window::select_first()
 	select_creature(i);
 }
 
-void t_creature_info_window::select_creature(int slot)
+void t_creature_info_window::select_creature(i32 slot)
 {
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 		set_highlight(i, i == slot);
 	m_selected_slot = slot;
 	m_select_handler(this, slot);

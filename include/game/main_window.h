@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "direction.h"
 
 class t_window;
@@ -11,7 +12,7 @@ struct t_screen_point;
 struct t_screen_rect;
 struct t_window_rect;
 
-enum t_game_key : int
+enum t_game_key : i32
 {
 	k_game_key_up,
 	k_game_key_down,
@@ -42,7 +43,7 @@ void           paint_window(t_window* window, t_screen_point origin, t_screen_re
 void           paint_window_transparency(t_window* window, t_screen_point origin, t_window_rect& rect);
 void           paint_windows(); // paints what has changed, on the screen
 void           process_message();
-void           set_resolution(int width, int height, bool repaint, bool full_screen);
+void           set_resolution(i32 width, i32 height, bool repaint, bool full_screen);
 void           toggle_fullscreen();
 
 #endif

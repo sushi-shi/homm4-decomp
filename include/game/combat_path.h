@@ -4,26 +4,27 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "direction.h"
 #include "map_point_2d.h"
 
 // What a creature would find if it stood on a cell.
 struct t_combat_path_data
 {
-	unsigned short move_cost;    // of a step onto the cell
-	unsigned short blocked_cost; // since the last cell on which the creature could stop
-	unsigned int   cost;         // since the start
+	u16 move_cost;               // of a step onto the cell
+	u16 blocked_cost; // since the last cell on which the creature could stop
+	u32   cost;                  // since the start
 
-	unsigned int is_reached      : 1;
-	unsigned int can_land        : 1; // the creature covers the cell if it stops at landing_point
-	unsigned int is_obstacle     : 1; // others stand there, so that the creature cannot stop
-	unsigned int is_blocked      : 1;
-	unsigned int is_off_map      : 1;
-	unsigned int is_tower        : 1;
-	unsigned int is_wall         : 1;
-	unsigned int is_in_attack_reach : 1; // near enough for an attack of the turn, whether or not the creature can stop there
-	unsigned int attack_distance : 5; // in halves of a cell, from the last one that is_reached
-	int          direction       : 5; // of the last step
+	u32 is_reached      : 1;
+	u32 can_land        : 1; // the creature covers the cell if it stops at landing_point
+	u32 is_obstacle     : 1; // others stand there, so that the creature cannot stop
+	u32 is_blocked      : 1;
+	u32 is_off_map      : 1;
+	u32 is_tower        : 1;
+	u32 is_wall         : 1;
+	u32 is_in_attack_reach : 1; // near enough for an attack of the turn, whether or not the creature can stop there
+	u32 attack_distance : 5; // in halves of a cell, from the last one that is_reached
+	i32          direction       : 5; // of the last step
 
 	t_map_point_2d last_point; // from which the way leads here, -1 at the start
 	t_map_point_2d landing_point;

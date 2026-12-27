@@ -7,16 +7,16 @@
 #include "sound_configurations.h"
 
 // The speeds are in percent.
-int const k_default_army_speed = 150;
-int const k_default_combat_speed = 150;
-int const k_default_enemy_speed = 200;
+i32 const k_default_army_speed = 150;
+i32 const k_default_combat_speed = 150;
+i32 const k_default_enemy_speed = 200;
 
 static bool g_army_movement_reminder = true;
-static int g_army_animation_speed = k_default_army_speed;
-static int g_combat_animation_speed = k_default_combat_speed;
+static i32 g_army_animation_speed = k_default_army_speed;
+static i32 g_combat_animation_speed = k_default_combat_speed;
 static bool g_enable_auto_play = false;
 static bool g_enable_shroud = true;
-static int g_enemy_animation_speed = k_default_enemy_speed;
+static i32 g_enemy_animation_speed = k_default_enemy_speed;
 static bool g_guard_move_preference = true;
 static bool g_show_adventure_animations = true;
 static bool g_show_adventure_coordinates = true;
@@ -30,12 +30,12 @@ static bool g_show_combat_grid = false;
 static bool g_show_other_combat_text = true;
 static bool g_show_move_path = true;
 
-int get_army_animation_speed()
+i32 get_army_animation_speed()
 {
 	return g_army_animation_speed;
 }
 
-int get_combat_animation_speed()
+i32 get_combat_animation_speed()
 {
 	return g_combat_animation_speed;
 }
@@ -50,7 +50,7 @@ bool get_enable_shroud()
 	return g_enable_shroud;
 }
 
-int get_enemy_animation_speed()
+i32 get_enemy_animation_speed()
 {
 	return g_enemy_animation_speed;
 }
@@ -85,13 +85,13 @@ bool get_show_other_combat_text()
 	return g_show_other_combat_text;
 }
 
-void set_army_animation_speed(int speed)
+void set_army_animation_speed(i32 speed)
 {
 	g_army_animation_speed = speed;
 	set_config_value("army_speed", g_army_animation_speed);
 }
 
-void set_combat_animation_speed(int speed)
+void set_combat_animation_speed(i32 speed)
 {
 	g_combat_animation_speed = speed;
 	set_config_value("combat_speed", g_combat_animation_speed);
@@ -108,7 +108,7 @@ void set_enable_shroud(bool enabled)
 	set_config_value("enable_shroud", g_enable_shroud);
 }
 
-void set_enemy_animation_speed(int speed)
+void set_enemy_animation_speed(i32 speed)
 {
 	g_enemy_animation_speed = speed;
 	set_config_value("enemy_speed", g_enemy_animation_speed);
@@ -228,21 +228,21 @@ bool show_move_path()
 
 void load_options()
 {
-	int quick_combat = 0;
-	int show_adventure_coordinates = 0;
-	int army_movement_reminder = 0;
-	int show_move_path = 0;
-	int enable_shroud = 1;
-	int show_adventure_animations = 1;
-	int show_combat_damage = 1;
-	int show_combat_deaths = 1;
-	int show_enemy_moves = 1;
-	int show_other_combat_text = 1;
-	int show_combat_movement_shading = 0;
-	int show_combat_grid = 0;
-	int enable_auto_play = 0;
-	int guard_move_preference;
-	int volume;
+	i32 quick_combat = 0;
+	i32 show_adventure_coordinates = 0;
+	i32 army_movement_reminder = 0;
+	i32 show_move_path = 0;
+	i32 enable_shroud = 1;
+	i32 show_adventure_animations = 1;
+	i32 show_combat_damage = 1;
+	i32 show_combat_deaths = 1;
+	i32 show_enemy_moves = 1;
+	i32 show_other_combat_text = 1;
+	i32 show_combat_movement_shading = 0;
+	i32 show_combat_grid = 0;
+	i32 enable_auto_play = 0;
+	i32 guard_move_preference;
+	i32 volume;
 
 	if (!get_config_value("army_speed", g_army_animation_speed))
 		g_army_animation_speed = k_default_army_speed;

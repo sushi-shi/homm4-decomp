@@ -15,7 +15,7 @@ t_network_address::t_network_address(t_network_protocol protocol)
 	throw t_constructor_failure<t_network_address>();
 }
 
-bool t_network_address::set_port(int port)
+bool t_network_address::set_port(i32 port)
 {
 	return false;
 }

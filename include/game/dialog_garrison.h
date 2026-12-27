@@ -2,6 +2,7 @@
 #ifndef DIALOG_GARRISON_H
 #define DIALOG_GARRISON_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "button.h"
@@ -24,7 +25,7 @@ public:
 
 	// The army may be 0.
 	void init_dialog(t_army* army, t_ownable_garrisonable_adv_object* garrison, std::string const& title,
-	                 std::string const& message);
+                  std::string const& message);
 
 	virtual void close_dialog();
 
@@ -34,7 +35,7 @@ protected:
 	void check_split(t_creature_array_window::t_split_min_max_data& data);
 	void close_click(t_button* button);
 	void create_garrison_window();
-	void creature_double_click(t_creature_array_window* window, int slot);
+	void creature_double_click(t_creature_array_window* window, i32 slot);
 	void move_down_clicked(t_button* button);
 	void move_up_clicked(t_button* button);
 	void split_clicked(t_button* button);
@@ -43,7 +44,7 @@ protected:
 	t_counted_ptr<t_ownable_garrisonable_adv_object> m_garrison;
 	t_counted_ptr<t_creature_array_window>           m_garrison_window;
 	bool                                             m_army_is_new; // it takes the creatures that leave the garrison
-	int                                              m_unknown_e0;  // Unused
+	i32                                              m_unknown_e0;  // Unused
 	t_counted_ptr<t_button>                          m_split_button;
 	t_counted_ptr<t_army>                            m_army;
 	t_counted_ptr<t_creature_array_window>           m_army_window;

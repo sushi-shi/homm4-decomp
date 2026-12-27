@@ -65,14 +65,14 @@ void t_basic_dialog::close_click(t_button* button)
 	close();
 }
 
-void t_basic_dialog::close_click_result(t_button* button, int result)
+void t_basic_dialog::close_click_result(t_button* button, i32 result)
 {
 	m_modal_result = result;
 	close();
 }
 
 // Escape stands for the button with the result 0, Enter for the one with 1.
-void t_basic_dialog::add_close_button(t_button* button, int result)
+void t_basic_dialog::add_close_button(t_button* button, i32 result)
 {
 	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_basic_dialog::close_click_result), result));
 	if (result == 0)
@@ -94,7 +94,7 @@ void t_basic_dialog::add_display_window(t_window* window, std::string const& cap
 		rect.top = 0;
 
 		// Never read.
-		int length = caption.length();
+		i32 length = caption.length();
 
 		rect.right = m_font->wrap_text(rows, caption.c_str(), 40, 160);
 		rect.bottom = rows.size() * m_font->get_height();
@@ -135,9 +135,9 @@ void t_basic_dialog::set_title(std::string const& title)
 	m_title->set_text(title);
 }
 
-int get_size(t_window_list::iterator begin, t_window_list::iterator end)
+i32 get_size(t_window_list::iterator begin, t_window_list::iterator end)
 {
-	int result = 0;
+	i32 result = 0;
 
 	for (; begin != end; ++begin)
 		++result;
@@ -150,7 +150,7 @@ static t_screen_point const k_caption_spacing(10, 10);
 
 static t_screen_point const k_button_spacing(10, 0);
 
-int const k_text_spacing = 10;
+i32 const k_text_spacing = 10;
 
 // The width of the widest window and the height of the highest one.
 static t_screen_point find_extent(t_window_list::const_iterator begin, t_window_list::const_iterator end)
@@ -160,8 +160,8 @@ static t_screen_point find_extent(t_window_list::const_iterator begin, t_window_
 
 	for (window = begin; window != end; window++)
 	{
-		int width = (*window)->get_width();
-		int height = (*window)->get_height();
+		i32 width = (*window)->get_width();
+		i32 height = (*window)->get_height();
 
 		if (width > result.x)
 			result.x = width;
@@ -173,14 +173,14 @@ static t_screen_point find_extent(t_window_list::const_iterator begin, t_window_
 
 // Puts the windows side by side, each into a cell of the same size, and returns
 // the width of the line.
-static int arrange(t_window_list::iterator begin, t_window_list::iterator end, t_screen_point size,
+static i32 arrange(t_window_list::iterator begin, t_window_list::iterator end, t_screen_point size,
                    t_screen_point spacing, t_screen_rect& rect, t_vertical_alignment alignment)
 {
 	if (begin == end)
 		return 0;
 
 	t_screen_point          line_size = size;
-	int                     count = get_size(begin, end);
+	i32                     count = get_size(begin, end);
 	t_window_list::iterator window;
 	t_screen_point          point = rect.top_left();
 	t_screen_rect           window_rect;
@@ -191,7 +191,7 @@ static int arrange(t_window_list::iterator begin, t_window_list::iterator end, t
 	if (alignment == k_align_bottom)
 		point.y += line_size.y;
 
-	int left = point.x;
+	i32 left = point.x;
 
 	for (window = begin; window != end; window++)
 	{
@@ -215,19 +215,19 @@ static int arrange(t_window_list::iterator begin, t_window_list::iterator end, t
 }
 
 // As above, but each cell has a width of its own.
-static int arrange_with_size(t_window_list::iterator begin, t_window_list::iterator end, t_screen_point size,
-                             std::vector<int> const& widths, t_screen_point spacing, t_screen_rect& rect,
+static i32 arrange_with_size(t_window_list::iterator begin, t_window_list::iterator end, t_screen_point size,
+                             std::vector<i32> const& widths, t_screen_point spacing, t_screen_rect& rect,
                              t_vertical_alignment alignment)
 {
 	if (begin == end)
 		return 0;
 
 	t_screen_point          line_size = size;
-	int                     count = get_size(begin, end);
+	i32                     count = get_size(begin, end);
 	t_window_list::iterator window;
 	t_screen_point          point = rect.top_left();
 	t_screen_rect           window_rect;
-	int                     i;
+	i32                     i;
 
 	line_size.x = 0;
 	for (i = 0; i < count; i++)
@@ -238,7 +238,7 @@ static int arrange_with_size(t_window_list::iterator begin, t_window_list::itera
 	if (alignment == k_align_bottom)
 		point.y += line_size.y;
 
-	int left = point.x;
+	i32 left = point.x;
 
 	i = 0;
 	for (window = begin; window != end; window++)
@@ -264,14 +264,14 @@ static int arrange_with_size(t_window_list::iterator begin, t_window_list::itera
 }
 
 // Puts the windows side by side and their captions below them.
-static int arrange_display_window_line(t_window_list::iterator begin, t_window_list::iterator end,
+static i32 arrange_display_window_line(t_window_list::iterator begin, t_window_list::iterator end,
                                        t_window_list::iterator captions_begin, t_window_list::iterator captions_end,
                                        t_screen_rect& rect, bool with_sizes)
 {
 	t_screen_point extent;
 	t_screen_point caption_extent;
-	int            result = 0;
-	int            width;
+	i32            result = 0;
+	i32            width;
 
 	extent = find_extent(begin, end);
 	caption_extent = find_extent(captions_begin, captions_end);
@@ -280,14 +280,14 @@ static int arrange_display_window_line(t_window_list::iterator begin, t_window_l
 	caption_extent.x = extent.x;
 	if (with_sizes && captions_begin != captions_end)
 	{
-		std::vector<int>        widths;
+		std::vector<i32>        widths;
 		t_window_list::iterator window;
 		t_window_list::iterator caption;
 
 		caption = captions_begin;
 		for (window = begin; window != end; window++)
 		{
-			int size = (*window)->get_width();
+			i32 size = (*window)->get_width();
 
 			if (caption != captions_end)
 			{
@@ -299,7 +299,7 @@ static int arrange_display_window_line(t_window_list::iterator begin, t_window_l
 		}
 		result = arrange_with_size(begin, end, extent, widths, k_window_spacing, rect, k_align_bottom);
 		width = arrange_with_size(captions_begin, captions_end, caption_extent, widths, k_caption_spacing, rect,
-		                          k_align_top);
+                            k_align_top);
 	}
 	else
 	{
@@ -316,13 +316,13 @@ static int arrange_display_window_line(t_window_list::iterator begin, t_window_l
 // window makes the line too wide, it goes into the next one, unless it is the only one.
 static void arrange_display_windows(t_window_list::iterator begin, t_window_list::iterator end,
                                     t_window_list::iterator captions_begin, t_window_list::iterator captions_end,
-                                    t_screen_rect& rect, bool with_sizes, int max_width)
+                                    t_screen_rect& rect, bool with_sizes, i32 max_width)
 {
 	t_screen_rect line_rect;
 
 	while (true)
 	{
-		int width;
+		i32 width;
 
 		line_rect = rect;
 		width = arrange_display_window_line(begin, end, captions_begin, captions_end, line_rect, with_sizes);
@@ -332,8 +332,8 @@ static void arrange_display_windows(t_window_list::iterator begin, t_window_list
 			return;
 		}
 
-		int                     lines = (width + max_width - 1) / max_width;
-		int                     line_width = width / lines;
+		i32                     lines = (width + max_width - 1) / max_width;
+		i32                     line_width = width / lines;
 		t_window_list::iterator line_end;
 		t_window_list::iterator caption;
 
@@ -388,7 +388,7 @@ void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_s
 			window_rect += t_screen_point((size.width() - window_rect.width()) / 2, 0);
 		m_title_window->move(window_rect);
 
-		int bottom = window_rect.bottom;
+		i32 bottom = window_rect.bottom;
 
 		if (bottom > rect.top)
 			rect.top = bottom;
@@ -406,10 +406,10 @@ void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_s
 		m_text->move(window_rect);
 		rect.top += m_text_background->get_height() + k_text_spacing;
 	}
-	int max_width = limits.width() - get_left_border() - get_right_border();
+	i32 max_width = limits.width() - get_left_border() - get_right_border();
 
 	arrange_display_windows(m_display_windows.begin(), m_display_windows.end(), m_captions.begin(), m_captions.end(),
-	                        rect, with_sizes, max_width);
+                         rect, with_sizes, max_width);
 
 	t_screen_point extent;
 	t_screen_point position; // Unused
@@ -483,9 +483,9 @@ void t_basic_dialog::set_text(std::string const& text, t_justification justifica
 	{
 		t_string_vector rows;
 		t_screen_rect   rect;
-		int             length = text.length(); // Never read
-		int             max_width = get_main_window()->get_width() - 150;
-		int             max_height = get_main_window()->get_height() - 200;
+		i32             length = text.length(); // Never read
+		i32             max_width = get_main_window()->get_width() - 150;
+		i32             max_height = get_main_window()->get_height() - 200;
 
 		rect.left = 0;
 		rect.top = 0;
@@ -538,7 +538,7 @@ void t_basic_dialog::add_cancel_button()
 	add_close_button(button, 0);
 }
 
-void t_basic_dialog::add_material(t_material material, int count, bool show_sign, bool per_day)
+void t_basic_dialog::add_material(t_material material, i32 count, bool show_sign, bool per_day)
 {
 	t_cached_ptr<t_bitmap_layer> icon = get_material_icon(material);
 	std::string                  text;
@@ -556,7 +556,7 @@ void t_basic_dialog::add_material(t_material material, int count, bool show_sign
 
 void t_basic_dialog::add_materials(t_material_array const& materials, bool show_sign)
 {
-	for (int i = 0; i < k_material_count; i++)
+	for (i32 i = 0; i < k_material_count; i++)
 	{
 		if (materials[i] != 0)
 			add_material(t_material(i), materials[i], show_sign, false);
@@ -567,14 +567,14 @@ t_external_string k_text_experience("experience.dialog");
 
 t_bitmap_group_cache k_stat_icons_82("icons.stats.82");
 
-void t_basic_dialog::add_experience(int amount)
+void t_basic_dialog::add_experience(i32 amount)
 {
 	add_statistic("experience", amount, k_text_experience, false);
 }
 
 t_bitmap_group_cache k_stat_icons_44("icons.stats.44");
 
-void t_basic_dialog::add_experience(int experience, t_hero* hero)
+void t_basic_dialog::add_experience(i32 experience, t_hero* hero)
 {
 	std::string                  text;
 	t_cached_ptr<t_bitmap_layer> portrait;
@@ -633,19 +633,19 @@ void t_basic_dialog::add_experience_icon()
 
 extern t_external_string const k_text_speed("speed.dialog");
 
-void t_basic_dialog::add_speed(int amount)
+void t_basic_dialog::add_speed(i32 amount)
 {
 	add_statistic("speed", amount, k_text_speed, false);
 }
 
-void t_basic_dialog::add_movement(int amount)
+void t_basic_dialog::add_movement(i32 amount)
 {
 	add_statistic("movement", amount, k_text_movement, false);
 }
 
 extern t_external_string const k_text_damage("damage.dialog");
 
-void t_basic_dialog::add_damage(int minimum, int maximum, bool is_percentage)
+void t_basic_dialog::add_damage(i32 minimum, i32 maximum, bool is_percentage)
 {
 	t_cached_ptr<t_bitmap_group> icons;
 	std::string                  text;
@@ -667,7 +667,7 @@ void t_basic_dialog::add_damage(int minimum, int maximum, bool is_percentage)
 	add_display_window(window, text);
 }
 
-void t_basic_dialog::add_statistic(std::string const& icon_name, int amount, std::string const& name, bool is_percentage)
+void t_basic_dialog::add_statistic(std::string const& icon_name, i32 amount, std::string const& name, bool is_percentage)
 {
 	t_cached_ptr<t_bitmap_group> icons;
 	std::string                  text;
@@ -691,39 +691,39 @@ void t_basic_dialog::add_statistic(std::string const& icon_name, int amount, std
 
 static t_external_string const k_text_attack("attack.misc");
 
-void t_basic_dialog::add_attack(int amount)
+void t_basic_dialog::add_attack(i32 amount)
 {
 	add_statistic("melee_attack", amount, k_text_attack, false);
 }
 
 static t_external_string const k_text_defense("defense.misc");
 
-void t_basic_dialog::add_defense(int amount)
+void t_basic_dialog::add_defense(i32 amount)
 {
 	add_statistic("melee_defense", amount, k_text_defense, false);
 }
 
 extern t_external_string const k_text_spell_points("spell_points.dialog");
 
-void t_basic_dialog::add_spell_points(int amount)
+void t_basic_dialog::add_spell_points(i32 amount)
 {
 	add_statistic("spell_points", amount, k_text_spell_points, false);
 }
 
 extern t_external_string const k_text_hit_points("hit_points.dialog");
 
-void t_basic_dialog::add_hit_points(int amount, bool is_percentage)
+void t_basic_dialog::add_hit_points(i32 amount, bool is_percentage)
 {
 	add_statistic("hit_points", amount, k_text_hit_points, is_percentage);
 }
 
 // Never called: the same as add_spell_points.
-void t_basic_dialog::add_mana(int amount)
+void t_basic_dialog::add_mana(i32 amount)
 {
 	add_statistic("spell_points", amount, k_text_spell_points, false);
 }
 
-void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool show_frame)
+void t_basic_dialog::add_artifact(t_artifact const& artifact, i32 count, bool show_frame)
 {
 	t_counted_ptr<t_artifact_icon> icon;
 	std::string                    name;
@@ -746,8 +746,8 @@ void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool sh
 
 	icon = new t_artifact_icon(artifact, icon_rect.top_left(), window);
 
-	int                   width = icon->get_width();
-	int                   height = icon->get_height();
+	i32                   width = icon->get_width();
+	i32                   height = icon->get_height();
 	t_bitmap_layer const* released = frames->find("released");
 	// the parent keeps it
 	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window);
@@ -840,7 +840,7 @@ void t_basic_dialog::add_creature(t_creature_stack const& stack, bool show_appro
 	add_creature_icon(stack, text, help_text);
 }
 
-void t_basic_dialog::add_creature(t_creature_type type, int count, bool show_approximate_number)
+void t_basic_dialog::add_creature(t_creature_type type, i32 count, bool show_approximate_number)
 {
 	t_creature creature(type, count);
 
@@ -849,7 +849,7 @@ void t_basic_dialog::add_creature(t_creature_type type, int count, bool show_app
 
 void t_basic_dialog::add_creatures(t_creature_array const& creatures, bool show_approximate_number)
 {
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (creatures[i].get_number() > 0)
 			add_creature(creatures[i], show_approximate_number);
@@ -882,7 +882,7 @@ void t_basic_dialog::add_spell(t_spell spell, bool show_frame)
 	add_display_window(window, get_spell_name(spell));
 }
 
-void t_basic_dialog::add_luck(int amount)
+void t_basic_dialog::add_luck(i32 amount)
 {
 	t_screen_rect rect(0, 0, 52, 52);
 	t_window*     window = new t_luck_icon_display(rect, this, amount);
@@ -890,7 +890,7 @@ void t_basic_dialog::add_luck(int amount)
 	add_display_window(window, format_string("%+i", amount));
 }
 
-void t_basic_dialog::add_morale(int amount)
+void t_basic_dialog::add_morale(i32 amount)
 {
 	t_screen_rect rect(0, 0, 52, 52);
 	t_window*     window = new t_morale_icon_display(rect, this, amount);
@@ -907,7 +907,7 @@ void t_basic_dialog::close_with_default_result()
 	}
 }
 
-void t_basic_dialog::set_default_result(int result)
+void t_basic_dialog::set_default_result(i32 result)
 {
 	m_has_default_result = true;
 	m_default_result = result;

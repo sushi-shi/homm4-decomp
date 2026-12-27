@@ -13,15 +13,15 @@ namespace
 	class t_icon_visitor : public t_artifact_effect_visitor
 	{
 	public:
-		t_cached_ptr<t_bitmap_layer> get_icon(t_artifact const& artifact, int size);
+		t_cached_ptr<t_bitmap_layer> get_icon(t_artifact const& artifact, i32 size);
 		virtual bool                 visit_spell(t_artifact_prop::t_single_spell& effect);
 
 	private:
-		int                          m_size;
+		i32                          m_size;
 		t_cached_ptr<t_bitmap_layer> m_icon;
 	};
 
-	t_cached_ptr<t_bitmap_layer> t_icon_visitor::get_icon(t_artifact const& artifact, int size)
+	t_cached_ptr<t_bitmap_layer> t_icon_visitor::get_icon(t_artifact const& artifact, i32 size)
 	{
 		m_icon = t_cached_ptr<t_bitmap_layer>();
 		m_size = size;
@@ -36,7 +36,7 @@ namespace
 	}
 }
 
-t_cached_ptr<t_bitmap_layer> get_artifact_spell_icon(t_artifact const& artifact, int size)
+t_cached_ptr<t_bitmap_layer> get_artifact_spell_icon(t_artifact const& artifact, i32 size)
 {
 	t_icon_visitor visitor;
 

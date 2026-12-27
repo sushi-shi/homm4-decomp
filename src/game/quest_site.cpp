@@ -25,15 +25,15 @@
 
 namespace
 {
-	int const k_site_map_version = 1;
-	int const k_site_version = 3;
+	i32 const k_site_map_version = 1;
+	i32 const k_site_version = 3;
 
 	namespace quest_gate_details
 	{
-		int const k_map_version = 1;
-		int const k_version = 2;
+		i32 const k_map_version = 1;
+		i32 const k_version = 2;
 
-		inline int to_base_map_format_version(int version)
+		inline i32 to_base_map_format_version(i32 version)
 		{
 			if (version < 1)
 				return 0;
@@ -43,10 +43,10 @@ namespace
 
 	namespace quest_site_details
 	{
-		int const k_map_version = 2;
-		int const k_version = 3;
+		i32 const k_map_version = 2;
+		i32 const k_version = 3;
 
-		inline int to_base_map_format_version(int version)
+		inline i32 to_base_map_format_version(i32 version)
 		{
 			if (version < 1)
 				return 0;
@@ -56,10 +56,10 @@ namespace
 
 	namespace quest_guard_details
 	{
-		int const k_map_version = 2;
-		int const k_version = 3;
+		i32 const k_map_version = 2;
+		i32 const k_version = 3;
 
-		inline int to_base_map_format_version(int version)
+		inline i32 to_base_map_format_version(i32 version)
 		{
 			if (version < 1)
 				return 0;
@@ -71,10 +71,10 @@ namespace
 
 	namespace seers_hut_details
 	{
-		int const k_map_version = 2;
-		int const k_version = 3;
+		i32 const k_map_version = 2;
+		i32 const k_version = 3;
 
-		inline int to_base_map_format_version(int version)
+		inline i32 to_base_map_format_version(i32 version)
 		{
 			if (version < 1)
 				return 0;
@@ -109,7 +109,7 @@ t_abstract_script_action const& t_quest_origin_site::get_triggered_script() cons
 	return *m_triggered_script;
 }
 
-bool t_quest_origin_site::read_version(std::streambuf& stream, int version, int* script_version)
+bool t_quest_origin_site::read_version(std::streambuf& stream, i32 version, i32* script_version)
 {
 	assert(version >= 0 && version <= k_site_version);
 	if (version < 0 || version > k_site_version)
@@ -117,17 +117,17 @@ bool t_quest_origin_site::read_version(std::streambuf& stream, int version, int*
 	if (version < 1)
 		return true;
 	if (!read_string16(stream, m_site_name) || !read_string16(stream, m_quest_log_entry)
-	    || !read_string16(stream, m_proposal_message) || !read_string16(stream, m_progress_message))
+     || !read_string16(stream, m_proposal_message) || !read_string16(stream, m_progress_message))
 		return false;
 
-	int visited;
-	int completed;
-	int i;
+	i32 visited;
+	i32 completed;
+	i32 i;
 
 	if (version < 2)
 		visited = 0;
 	else
-		visited = get<unsigned short>(stream);
+		visited = get<u16>(stream);
 	m_visited.reset();
 	for (i = 0; i < k_max_players; i++)
 	{
@@ -137,7 +137,7 @@ bool t_quest_origin_site::read_version(std::streambuf& stream, int version, int*
 	if (version < 3)
 		completed = 0;
 	else
-		completed = get<unsigned short>(stream);
+		completed = get<u16>(stream);
 	m_completed.reset();
 	for (i = 0; i < k_max_players; i++)
 	{
@@ -145,7 +145,7 @@ bool t_quest_origin_site::read_version(std::streambuf& stream, int version, int*
 			m_completed.set(i);
 	}
 
-	int                                     new_script_version = get<unsigned short>(stream);
+	i32                                     new_script_version = get<u16>(stream);
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, new_script_version);
 
 	if (script.get() == 0)
@@ -163,20 +163,20 @@ bool t_quest_origin_site::read_version(std::streambuf& stream, int version, int*
 	return true;
 }
 
-bool t_quest_origin_site::read_data(std::streambuf& stream, int* script_version)
+bool t_quest_origin_site::read_data(std::streambuf& stream, i32* script_version)
 {
-	int version = get<short>(stream);
+	i32 version = get<i16>(stream);
 
 	return read_version(stream, version, script_version);
 }
 
-bool t_quest_origin_site::read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, int version)
+bool t_quest_origin_site::read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, i32 version)
 {
 	assert(version >= 0 && version <= k_site_map_version);
 	if (version < 1)
 		return true;
 	if (!read_string16(stream, m_site_name) || !read_string16(stream, m_quest_log_entry)
-	    || !read_string16(stream, m_proposal_message) || !read_string16(stream, m_progress_message))
+     || !read_string16(stream, m_proposal_message) || !read_string16(stream, m_progress_message))
 		return false;
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct_from_map(stream);
@@ -209,28 +209,28 @@ void t_quest_origin_site::on_event_record_start()
 
 bool t_quest_origin_site::write_impl(std::streambuf& stream) const
 {
-	put<short>(stream, k_site_version);
+	put<i16>(stream, k_site_version);
 	if (!write_string16(stream, m_site_name) || !write_string16(stream, m_quest_log_entry)
-	    || !write_string16(stream, m_proposal_message) || !write_string16(stream, m_progress_message))
+     || !write_string16(stream, m_proposal_message) || !write_string16(stream, m_progress_message))
 		return false;
 
-	int visited = 0;
-	int completed = 0;
-	int i;
+	i32 visited = 0;
+	i32 completed = 0;
+	i32 i;
 
 	for (i = 0; i < k_max_players; i++)
 	{
 		if (m_visited.test(i))
 			visited |= 1 << i;
 	}
-	put<short>(stream, visited);
+	put<i16>(stream, visited);
 	for (i = 0; i < k_max_players; i++)
 	{
 		if (m_completed.test(i))
 			completed |= 1 << i;
 	}
-	put<short>(stream, completed);
-	put<short>(stream, t_abstract_script_action::get_version());
+	put<i16>(stream, completed);
+	put<i16>(stream, t_abstract_script_action::get_version());
 	return m_triggered_script->write(stream) && m_completion_condition->write(stream);
 }
 
@@ -312,7 +312,7 @@ void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& 
 	bool                  is_visited = get_visited(color);
 	bool                  is_complete = get_completed(color);
 	// Ours, not proven.
-	int                   count;
+	i32                   count;
 	t_script_context_army context(frame->get_map(), &army->get_creatures(), army->get_owner(), 0, 0, &point, 0);
 
 	m_triggered_script->execute(context);
@@ -407,12 +407,12 @@ void t_quest_origin_site::update_state()
 		m_map->record_update_event(this, false);
 }
 
-int t_quest_gate::get_version() const
+i32 t_quest_gate::get_version() const
 {
 	return quest_gate_details::k_version;
 }
 
-bool t_quest_gate::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_quest_gate::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	assert(version >= 0 && version <= quest_gate_details::k_version);
 	if (version < 1)
@@ -424,7 +424,7 @@ bool t_quest_gate::read(std::streambuf& stream, t_qualified_adv_object_type cons
 
 bool t_quest_gate::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > quest_gate_details::k_map_version)
 		return false;
@@ -463,7 +463,7 @@ bool t_quest_gate::trigger_event(t_army& army)
 
 	t_adv_map_point map_position = army.get_position();
 	t_script_context_army context(army.get_map(), &army.get_creatures(), army.get_owner(), 0, 0,
-	                              &map_position, 0);
+                               &map_position, 0);
 
 	m_triggered_script->execute(context);
 	if (m_triggered_script->pending_removal())
@@ -485,7 +485,7 @@ t_abstract_script_action const& t_quest_site::get_completion_script() const
 	return *m_completion_script;
 }
 
-bool t_quest_site::read_completion_script(std::streambuf& stream, int version)
+bool t_quest_site::read_completion_script(std::streambuf& stream, i32 version)
 {
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, version);
 
@@ -505,9 +505,9 @@ bool t_quest_site::read_completion_script_from_map(std::streambuf& stream)
 	return true;
 }
 
-bool t_quest_site::read_version(std::streambuf& stream, int version, int* script_version)
+bool t_quest_site::read_version(std::streambuf& stream, i32 version, i32* script_version)
 {
-	int new_script_version;
+	i32 new_script_version;
 
 	assert(version >= 0 && version <= quest_site_details::k_version);
 	if (version < 0 || version > quest_site_details::k_version)
@@ -532,14 +532,14 @@ bool t_quest_site::read_version(std::streambuf& stream, int version, int* script
 	       && (version < 2 || read_completion_script(stream, new_script_version));
 }
 
-bool t_quest_site::read_data(std::streambuf& stream, int* script_version)
+bool t_quest_site::read_data(std::streambuf& stream, i32* script_version)
 {
-	int version = get<short>(stream);
+	i32 version = get<i16>(stream);
 
 	return read_version(stream, version, script_version);
 }
 
-bool t_quest_site::read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, int version)
+bool t_quest_site::read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, i32 version)
 {
 	assert(version >= 0 && version <= quest_site_details::k_map_version);
 	if (!t_quest_origin_site::read_from_map_impl(stream, handler, quest_site_details::to_base_map_format_version(version)))
@@ -551,7 +551,7 @@ bool t_quest_site::read_from_map_impl(std::streambuf& stream, t_progress_handler
 
 bool t_quest_site::write_impl(std::streambuf& stream) const
 {
-	put<short>(stream, quest_site_details::k_version);
+	put<i16>(stream, quest_site_details::k_version);
 	return t_quest_origin_site::write_impl(stream) && write_string16(stream, m_completion_question)
 	       && m_completion_script->write(stream);
 }
@@ -568,7 +568,7 @@ void t_quest_site::on_complete(t_army* army, t_level_map_point_2d point, t_direc
 	t_adv_map_point map_position = army->get_position();
 	get_completion_script().execute(
 		t_script_context_army(army->get_map(), &army->get_creatures(), army->get_owner(), 0, 0,
-		                      &map_position, 0));
+                        &map_position, 0));
 	if (get_completion_script().pending_removal())
 		get_completion_script().clear_removal();
 	if (army->get_map()->is_game_over())
@@ -576,12 +576,12 @@ void t_quest_site::on_complete(t_army* army, t_level_map_point_2d point, t_direc
 	t_quest_origin_site::on_complete(army, point, direction, frame);
 }
 
-int t_quest_guard::get_version() const
+i32 t_quest_guard::get_version() const
 {
 	return quest_guard_details::k_version;
 }
 
-bool t_quest_guard::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_quest_guard::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	assert(version >= 0 && version <= quest_guard_details::k_version);
 	if (version < 3)
@@ -591,7 +591,7 @@ bool t_quest_guard::read(std::streambuf& stream, t_qualified_adv_object_type con
 
 bool t_quest_guard::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > quest_guard_details::k_map_version)
 		return false;
@@ -613,14 +613,14 @@ void t_quest_guard::on_complete(t_army* army, t_level_map_point_2d point, t_dire
 	}
 }
 
-int t_seers_hut::get_version() const
+i32 t_seers_hut::get_version() const
 {
 	return seers_hut_details::k_version;
 }
 
-bool t_seers_hut::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_seers_hut::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	int script_version;
+	i32 script_version;
 
 	assert(version >= 0 && version <= seers_hut_details::k_version);
 	if (version < 3)
@@ -637,7 +637,7 @@ bool t_seers_hut::read(std::streambuf& stream, t_qualified_adv_object_type const
 
 bool t_seers_hut::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > seers_hut_details::k_map_version)
 		return false;

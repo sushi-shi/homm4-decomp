@@ -2,7 +2,9 @@
 #ifndef COMBAT_RESULT_H
 #define COMBAT_RESULT_H
 
-enum t_combat_result : int
+#include "fixed_ints.h"
+
+enum t_combat_result : i32
 {
 	k_combat_result_none = -1, // it has not ended yet
 	k_combat_result_attacker_defeated, // up to 3 the defender has won

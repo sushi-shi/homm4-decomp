@@ -2,11 +2,12 @@
 #ifndef NETWORK_MESSAGE_H
 #define NETWORK_MESSAGE_H
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "memory_buffer.h"
 
 // The first six come from the connection.
-enum t_network_message_type : int
+enum t_network_message_type : i32
 {
 	k_message_connected = 0,              // followed by the result
 	k_message_disconnected = 1,           // followed by the reason
@@ -81,10 +82,10 @@ enum t_network_message_type : int
 class t_network_message : public t_counted_object, public t_memory_buffer
 {
 public:
-	t_network_message(void const* data, int size); // one that has arrived
+	t_network_message(void const* data, i32 size); // one that has arrived
 	t_network_message(t_network_message_type type);
 
-	int           get_type(); // reads it from the message
+	i32           get_type(); // reads it from the message
 	u32           get_sender_id() const; // the number of the computer
 	void          set_sender_id(u32 sender_id);
 

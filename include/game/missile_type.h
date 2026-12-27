@@ -4,7 +4,9 @@
 
 #include <string>
 
-enum t_missile_type : int
+#include "fixed_ints.h"
+
+enum t_missile_type : i32
 {
 	k_missile_none = -1,
 	k_missile_armageddon,

@@ -71,7 +71,7 @@ void t_battlefield_cell::update_obstacles()
 	}
 }
 
-void t_battlefield_cell::set_terrain_type(t_terrain_type type, int subtype)
+void t_battlefield_cell::set_terrain_type(t_terrain_type type, i32 subtype)
 {
 	assert(type >= 0 && type < k_terrain_count);
 	assert(subtype >= 0 && subtype < get_terrain_subtype_count(type));
@@ -195,20 +195,20 @@ bool t_battlefield_cell::is_blocked(t_combat_object_base const* object) const
 	return false;
 }
 
-unsigned short t_battlefield_cell::get_version()
+u16 t_battlefield_cell::get_version()
 {
 	return 1;
 }
 
-bool t_battlefield_cell::read(std::streambuf& stream, unsigned short version)
+bool t_battlefield_cell::read(std::streambuf& stream, u16 version)
 {
 	if (version > 1)
 		return false;
-	m_terrain_type = get<signed char>(stream);
-	m_terrain_subtype = get<signed char>(stream);
-	m_is_forbidden = get<signed char>(stream) != 0;
+	m_terrain_type = get<i8>(stream);
+	m_terrain_subtype = get<i8>(stream);
+	m_is_forbidden = get<i8>(stream) != 0;
 	if (version >= 1)
-		m_has_no_grid = get<signed char>(stream) != 0;
+		m_has_no_grid = get<i8>(stream) != 0;
 	else
 		m_has_no_grid = false;
 	assert(!m_has_brush);
@@ -221,10 +221,10 @@ bool t_battlefield_cell::read(std::streambuf& stream, unsigned short version)
 
 bool t_battlefield_cell::write(std::streambuf& stream) const
 {
-	put<signed char>(stream, m_terrain_type);
-	put<signed char>(stream, m_terrain_subtype);
-	put<signed char>(stream, m_is_forbidden);
-	put<signed char>(stream, m_has_no_grid);
+	put<i8>(stream, m_terrain_type);
+	put<i8>(stream, m_terrain_subtype);
+	put<i8>(stream, m_is_forbidden);
+	put<i8>(stream, m_has_no_grid);
 	return true;
 }
 
@@ -233,7 +233,7 @@ t_battlefield_cell_vertex::t_battlefield_cell_vertex()
 	m_height = 0;
 }
 
-void t_battlefield_cell_vertex::set_height(int height)
+void t_battlefield_cell_vertex::set_height(i32 height)
 {
 	assert(height >= 0 && height < 256);
 	m_height = height;

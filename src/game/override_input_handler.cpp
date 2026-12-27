@@ -17,7 +17,7 @@ t_override_input::t_override_input(std::vector<bool> const& flags)
 {
 	common_constructor();
 
-	int size = flags.size();
+	i32 size = flags.size();
 
 	if (size > 0 && flags[0] != true)
 		m_keys_call_handler = false;
@@ -94,7 +94,7 @@ void t_override_input::non_handled_mouse_event(t_mouse_event* event, bool* handl
 	*handled = true;
 }
 
-t_key_event::t_key_event(char character, unsigned int modifiers)
+t_key_event::t_key_event(char character, u32 modifiers)
 {
 	code = character;
 
@@ -107,7 +107,7 @@ t_key_event::t_key_event(char character, unsigned int modifiers)
 	shift_key = shift;
 }
 
-t_key_event::t_key_event(t_key_code key_code, unsigned int modifiers)
+t_key_event::t_key_event(t_key_code key_code, u32 modifiers)
 {
 	code = key_code;
 
@@ -131,12 +131,12 @@ bool t_key_event::check_key_event(t_key_event const& other) const
 	return false;
 }
 
-bool t_key_event::check_key_event(char character, unsigned int modifiers) const
+bool t_key_event::check_key_event(char character, u32 modifiers) const
 {
 	return check_key_event(static_cast<t_key_code>(character), modifiers);
 }
 
-bool t_key_event::check_key_event(t_key_code key_code, unsigned int modifiers) const
+bool t_key_event::check_key_event(t_key_code key_code, u32 modifiers) const
 {
 	bool control = (modifiers & k_control_modifier) > 0;
 	bool alt = (modifiers & k_alt_modifier) > 0;
@@ -147,9 +147,9 @@ bool t_key_event::check_key_event(t_key_code key_code, unsigned int modifiers) c
 	return false;
 }
 
-unsigned int build_extended_key_flags()
+u32 build_extended_key_flags()
 {
-	unsigned int modifiers = 0;
+	u32 modifiers = 0;
 
 	if (platform::is_key_down(VK_CONTROL))
 		modifiers |= k_control_modifier;

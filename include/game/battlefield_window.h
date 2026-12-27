@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "battlefield.h"
 #include "battlefield_preset_map_in_game.h"
 #include "cached_ptr.h"
@@ -48,8 +49,8 @@ class t_battlefield_window : public t_window
 {
 public:
 	t_battlefield_window(t_screen_point const& position, t_window* parent, t_counted_ptr<t_battlefield> battlefield,
-	                     t_battlefield_terrain_map const&                                     terrain_map,
-	                     std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool draw_ground);
+                      t_battlefield_terrain_map const&                                     terrain_map,
+                      std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool draw_ground);
 	virtual ~t_battlefield_window();
 
 	virtual std::string   get_help_text(t_screen_point point) const;
@@ -68,14 +69,14 @@ public:
 
 protected:
 	void draw_preset_background_onto(std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
-	                                 t_abstract_bitmap<unsigned short>*                                  bitmap);
+                                  t_abstract_bitmap<u16>*                                  bitmap);
 	void update_cursor(t_screen_point point);
 
 private:
 	t_counted_ptr<t_battlefield>                    m_battlefield;
 	t_counted_ptr<t_combat_area_shader>             m_area_shader;
 	u32                                             m_time; // when it was made; no object asks for it
-	t_owned_ptr<t_abstract_bitmap<unsigned short> > m_background;
+	t_owned_ptr<t_abstract_bitmap<u16> > m_background;
 	t_battle_view_cells                             m_shadow_cells;
 	t_battle_view_cells                             m_cells;
 };

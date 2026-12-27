@@ -31,10 +31,10 @@ static t_spell const k_demon_spells[] =
 };
 
 // A hero who learns the first level of the school of magic gets one of the spells.
-static void add_spells(std::vector<t_automatic_spell_set>& sets, t_skill_type type, t_spell const* spells, int count)
+static void add_spells(std::vector<t_automatic_spell_set>& sets, t_skill_type type, t_spell const* spells, i32 count)
 {
 	t_automatic_spell_set set;
-	int                   i;
+	i32                   i;
 
 	set.skills.push_back(t_skill(type, k_mastery_basic));
 	for (i = 0; i < count; i++)
@@ -56,10 +56,10 @@ std::vector<t_automatic_spell_set> const& get_automatic_spells()
 		add_spells(sets, k_skill_order, k_order_spells, ELEMENTS_OF(k_order_spells));
 
 		// The demons come with demonology, each as soon as the hero could learn it.
-		for (int i = 0; i < ELEMENTS_OF(k_demon_spells); i++)
+		for (i32 i = 0; i < ELEMENTS_OF(k_demon_spells); i++)
 		{
 			t_spell               spell = k_demon_spells[i];
-			int                   level = get_spell_level(spell);
+			i32                   level = get_spell_level(spell);
 			t_automatic_spell_set set;
 			t_skill               skill;
 

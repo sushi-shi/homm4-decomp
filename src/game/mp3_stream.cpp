@@ -21,7 +21,7 @@ void t_mp3_stream::shutdown_asi_interface()
 	g_ASI_is_intitalized = false;
 }
 
-int t_mp3_stream::stream_callback(void* user, void* data, int size)
+i32 t_mp3_stream::stream_callback(void* user, void* data, i32 size)
 {
 	t_mp3_stream* stream = static_cast<t_mp3_stream*>(user);
 
@@ -71,7 +71,7 @@ t_mp3_stream::~t_mp3_stream()
 		platform::close_mp3_decoder(m_stream);
 }
 
-int t_mp3_stream::read(void* data, u32 size)
+i32 t_mp3_stream::read(void* data, u32 size)
 {
 	if (m_stream == 0 || !is_asi_active())
 		return 0;

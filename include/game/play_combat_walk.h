@@ -2,6 +2,7 @@
 #ifndef PLAY_COMBAT_WALK_H
 #define PLAY_COMBAT_WALK_H
 
+#include "fixed_ints.h"
 #include "combat_actor_action.h"
 #include "combat_path.h"
 #include "counted_animation.h"
@@ -27,17 +28,17 @@ protected:
 	void         enter_tower();
 
 	t_combat_creature&              m_creature;
-	int                             m_animation_distance; // that the pictures show for the whole way
-	int                             m_path_distance;      // in parts of a cell
-	int                             m_cell_distance;      // that is left to the next cell of the path
+	i32                             m_animation_distance; // that the pictures show for the whole way
+	i32                             m_path_distance;      // in parts of a cell
+	i32                             m_cell_distance;      // that is left to the next cell of the path
 	t_handler_1<t_combat_creature&> m_handler;            // is called at the end
-	int                             m_step;               // of each picture, times the threshold
+	i32                             m_step;               // of each picture, times the threshold
 	t_combat_path                   m_path;               // from the end to the start
 	t_counted_ptr<t_playing_sound>  m_sound;
-	int                             m_path_index; // -1 at the end
-	int                             m_remainder;  // of the last step
-	int                             m_threshold;
-	int                             m_walk_count; // how often the pictures of the walk are shown again
+	i32                             m_path_index; // -1 at the end
+	i32                             m_remainder;  // of the last step
+	i32                             m_threshold;
+	i32                             m_walk_count; // how often the pictures of the walk are shown again
 };
 
 #endif

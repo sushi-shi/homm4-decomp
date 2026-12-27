@@ -11,7 +11,7 @@
 #include <utility>
 
 // How often each owner uses the sequence.
-typedef std::map<std::string, int, t_string_insensitive_less> t_owner_map;
+typedef std::map<std::string, i32, t_string_insensitive_less> t_owner_map;
 
 class t_actor_sequence_24::t_impl
 {
@@ -57,7 +57,7 @@ void t_actor_sequence_24::clear_owner_names()
 }
 
 // Never called.
-int t_actor_sequence_24::get_owner_name_count() const
+i32 t_actor_sequence_24::get_owner_name_count() const
 {
 	return m_impl->m_owners.size();
 }
@@ -82,7 +82,7 @@ bool t_actor_sequence_24::read(std::streambuf& stream)
 
 	try
 	{
-		int version = get<unsigned short>(stream);
+		i32 version = get<u16>(stream);
 
 		if (version < 2)
 		{
@@ -97,7 +97,7 @@ bool t_actor_sequence_24::read(std::streambuf& stream)
 			return false;
 		else
 		{
-			int count = get<unsigned short>(stream);
+			i32 count = get<u16>(stream);
 
 			while (count > 0)
 			{
@@ -107,7 +107,7 @@ bool t_actor_sequence_24::read(std::streambuf& stream)
 				if (name.empty())
 					return false;
 
-				int uses = get<unsigned short>(stream);
+				i32 uses = get<u16>(stream);
 
 				if (uses <= 0)
 					return false;
@@ -151,17 +151,17 @@ bool t_actor_sequence_24::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, 2);
+		put<u16>(stream, 2);
 		if (!t_image_sequence_24::write(stream))
 			return false;
 
 		t_owner_map const& owners = m_impl->m_owners;
 
-		put<unsigned short>(stream, owners.size());
+		put<u16>(stream, owners.size());
 		for (t_owner_map::const_iterator owner = owners.begin(); owner != owners.end(); ++owner)
 		{
 			stream << owner->first;
-			put<unsigned short>(stream, owner->second);
+			put<u16>(stream, owner->second);
 		}
 	}
 	catch (t_streambuf_write_failure const&)

@@ -23,7 +23,7 @@ namespace
 		void         set_color(t_pixel_24 color);
 
 	protected:
-		int        m_is_shown;
+		i32        m_is_shown;
 		t_pixel_24 m_color;
 	};
 }
@@ -53,7 +53,7 @@ void t_caret_window::paint(t_paint_surface& surface)
 	if (!m_is_shown)
 		return;
 
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
+	t_shared_ptr<t_abstract_bitmap<u16> > bitmap = surface.get_bitmap();
 	t_screen_rect                                    rect = surface.get_screen_rect();
 
 	rect = intersection(rect, get_screen_rect());
@@ -152,7 +152,7 @@ bool t_text_edit_window::key_press(char character)
 		return false;
 	}
 #if HOMM4_FIX_BUGS
-	if (static_cast<unsigned char>(character) < ' ')
+	if (static_cast<u8>(character) < ' ')
 		return true;
 #else
 	if (character < ' ')
@@ -211,14 +211,14 @@ void t_text_edit_window::left_button_up(t_mouse_event const& event)
 	if (!m_is_enabled)
 		return;
 
-	int row = event.point.y / m_font->get_height();
+	i32 row = event.point.y / m_font->get_height();
 
 	if (row >= m_max_rows)
 		row = m_max_rows - 1;
 
 	point = get_row_start(row);
 
-	int x = event.point.x - point.x;
+	i32 x = event.point.x - point.x;
 
 	if (row < m_wrapped_text.size())
 		m_caret_position = m_font->get_column(m_wrapped_text[row].c_str(), x);
@@ -227,7 +227,7 @@ void t_text_edit_window::left_button_up(t_mouse_event const& event)
 		row = m_wrapped_text.size();
 		m_caret_position = 0;
 	}
-	for (int i = 0; i < row; i++)
+	for (i32 i = 0; i < row; i++)
 		m_caret_position += m_wrapped_text[i].size();
 	if (m_caret_window == 0)
 		build_caret_window();
@@ -273,7 +273,7 @@ void t_text_edit_window::on_text_change()
 void t_text_edit_window::position_caret()
 {
 	t_screen_point point;
-	int            position = m_caret_position;
+	i32            position = m_caret_position;
 
 	m_caret_row = 0;
 	while (m_caret_row + 1 < m_wrapped_text.size() && position > m_wrapped_text[m_caret_row].size())

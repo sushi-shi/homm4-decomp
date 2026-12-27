@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "cached_ptr.h"
 #include "town_type.h"
 
@@ -16,6 +17,6 @@ std::string get_alignment_name(t_town_type type);
 std::string get_town_type_name(t_town_type type);
 
 // A picture for a list with rows of this height. -1 is a random town.
-t_cached_ptr<t_bitmap_group> get_town_thumbnail(t_town_type type, int size);
+t_cached_ptr<t_bitmap_group> get_town_thumbnail(t_town_type type, i32 size);
 
 #endif

@@ -7,7 +7,7 @@
 
 namespace
 {
-	int g_failures = 0;
+	i32 g_failures = 0;
 
 	void check(bool passed, char const* what)
 	{
@@ -21,9 +21,9 @@ namespace
 	// The first values of the Microsoft runtime's rand() for seed 1, which every program built with it prints.
 	void random_sequence()
 	{
-		static int const first[] = { 41, 18467, 6334, 26500, 19169, 15724, 11478, 29358, 26962, 24464 };
+		static i32 const first[] = { 41, 18467, 6334, 26500, 19169, 15724, 11478, 29358, 26962, 24464 };
 
-		for (int value : first)
+		for (i32 value : first)
 			check(platform::msvc_rand() == value, "rand() after seed 1");
 		platform::msvc_srand(0);
 		check(platform::msvc_rand() == 38, "rand() after srand(0)");
@@ -50,16 +50,16 @@ namespace
 		check(std::strcmp(platform::itoa(-1, number, 16), "ffffffff") == 0, "itoa takes a hexadecimal number as unsigned");
 		check(std::strcmp(platform::itoa(0, number, 2), "0") == 0, "itoa of zero");
 		check(platform::snprintf(small, sizeof(small), "%d", 123) == 3 && std::strcmp(small, "123") == 0,
-		      "_snprintf of a text that fits");
+        "_snprintf of a text that fits");
 		std::memset(small, 'x', sizeof(small));
 		check(platform::snprintf(small, sizeof(small), "%d", 1234) == 4 && std::memcmp(small, "1234", 4) == 0,
-		      "_snprintf of a text of the buffer's size: no zero, no failure");
+        "_snprintf of a text of the buffer's size: no zero, no failure");
 		check(platform::snprintf(small, sizeof(small), "%d", 123456) == -1 && std::memcmp(small, "1234", 4) == 0,
-		      "_snprintf of a longer text: -1 and a full buffer");
+        "_snprintf of a longer text: -1 and a full buffer");
 	}
 }
 
-int main()
+i32 main()
 {
 	random_sequence();
 	runtime_names();

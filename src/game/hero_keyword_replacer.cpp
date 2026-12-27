@@ -34,7 +34,7 @@ void t_hero_keyword_replacer::add_hero(t_hero const* hero)
 
 void t_hero_keyword_replacer::add_heroes(std::vector<t_hero*> const& heroes)
 {
-	int i;
+	i32 i;
 
 	for (i = heroes.size() - 1; i >= 0; i--)
 		add_hero(heroes[i]);
@@ -42,7 +42,7 @@ void t_hero_keyword_replacer::add_heroes(std::vector<t_hero*> const& heroes)
 
 void t_hero_keyword_replacer::add_creatures(t_creature_array const& army, bool approximate)
 {
-	unsigned int i;
+	u32 i;
 
 	for (i = t_creature_array::k_size; i-- > 0;)
 	{
@@ -73,7 +73,7 @@ void t_hero_keyword_replacer::add_spell(t_abstract_creature const* caster, t_spe
 {
 	std::string     power_text;
 	t_creature_type creature = get_summoned_creature(spell);
-	int             power = caster->get_spell_power(spell, grail_data, -1);
+	i32             power = caster->get_spell_power(spell, grail_data, -1);
 
 	power_text = format_string("%i", power);
 	add_keyword("%power", power_text);
@@ -129,17 +129,17 @@ void t_hero_keyword_replacer::add_artifact(t_artifact const& artifact)
 
 void t_hero_keyword_replacer::add_artifacts(t_artifact_list const& artifacts)
 {
-	int i;
+	i32 i;
 
 	for (i = artifacts.size() - 1; i >= 0; i--)
 		add_artifact(artifacts[i]);
 }
 
-void t_hero_keyword_replacer::add_material(int amount, t_material material)
+void t_hero_keyword_replacer::add_material(i32 amount, t_material material)
 {
 	t_keyword_replacer::add_material(amount, material);
 	add_to_list("%reward_list", m_material_count + m_artifact_count,
-	            format_string("%i ", amount) + get_material_name(material));
+             format_string("%i ", amount) + get_material_name(material));
 }
 
 std::string replace_keywords(std::string const& text, t_hero const* hero)

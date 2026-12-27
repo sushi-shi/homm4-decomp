@@ -5,6 +5,7 @@
 
 #include <map>
 
+#include "fixed_ints.h"
 #include "skill.h"
 
 struct t_university_diploma
@@ -13,7 +14,7 @@ struct t_university_diploma
 };
 
 // By the number of the university.
-class t_university_diploma_array : public std::map<int, t_university_diploma>
+class t_university_diploma_array : public std::map<i32, t_university_diploma>
 {
 };
 

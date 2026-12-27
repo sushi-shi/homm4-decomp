@@ -2,13 +2,14 @@
 #ifndef TEXT_EDIT_WINDOW_H
 #define TEXT_EDIT_WINDOW_H
 
+#include "fixed_ints.h"
 #include "text_window.h"
 
 class t_text_edit_window : public t_text_window
 {
 public:
 	t_text_edit_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
-	                   t_pixel_24 const& color);
+                    t_pixel_24 const& color);
 
 	virtual void begin_edit();
 	void         enable(bool enabled);
@@ -29,16 +30,16 @@ protected:
 	virtual void on_text_change();
 	void         position_caret();
 
-	int                              m_unknown_120; // Never read: always 0
-	int                              m_caret_row;
-	int                              m_caret_position; // in the whole text
+	i32                              m_unknown_120; // Never read: always 0
+	i32                              m_caret_row;
+	i32                              m_caret_position; // in the whole text
 	t_window*                        m_caret_window;
 	t_handler_1<t_text_edit_window*> m_change_handler;
 	t_pixel_24                       m_caret_color;
 	bool                             m_is_editing;
 	bool                             m_is_enabled;
 	t_handler_1<t_text_edit_window*> m_end_edit_handler;
-	int                              m_max_rows; // that fit into the window
+	i32                              m_max_rows; // that fit into the window
 };
 
 inline void t_text_edit_window::enable(bool enabled)

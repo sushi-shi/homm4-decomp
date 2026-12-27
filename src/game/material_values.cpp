@@ -10,7 +10,7 @@ t_material_values::t_material_values()
 t_material_array t_material_values::operator*(t_material_array const& materials) const
 {
 	t_material_array result;
-	int              i;
+	i32              i;
 
 	for (i = 0; i < k_material_count; i++)
 		result[i] = materials[i] * (*this)[i];
@@ -19,7 +19,7 @@ t_material_array t_material_values::operator*(t_material_array const& materials)
 
 t_material_array& t_material_values::adjust_material_values(t_material_array& materials) const
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_material_count; i++)
 		materials[i] *= (*this)[i];

@@ -78,9 +78,9 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	t_screen_rect          bottom_right_rect = bottom_right->get_rect();
 	t_screen_rect          bottom_rect = bottom->get_rect(); // Never read
 	t_screen_rect          right_rect = right->get_rect(); // Never read
-	int                    right_edge;
-	int                    bottom_edge;
-	int                    end;
+	i32                    right_edge;
+	i32                    bottom_edge;
+	i32                    end;
 	t_bitmap_layer const*  layer;
 	t_bitmap_layer_window* layer_window;
 
@@ -209,7 +209,7 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	t_window::init(screen_rect);
 }
 
-void t_window_background::add_close_button(t_button* button, int result)
+void t_window_background::add_close_button(t_button* button, i32 result)
 {
 	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_window_background::close_click_result), result));
 	if (result == 0)
@@ -224,7 +224,7 @@ void t_window_background::close_click(t_button* button)
 	close();
 }
 
-void t_window_background::close_click_result(t_button* button, int result)
+void t_window_background::close_click_result(t_button* button, i32 result)
 {
 	m_modal_result = result;
 	close();

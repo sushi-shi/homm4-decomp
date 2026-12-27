@@ -7,6 +7,7 @@
 #include <list>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adv_object_list_image.h"
 #include "adventure_frame_listener.h"
 #include "adventure_map.h"
@@ -75,14 +76,14 @@ private:
 		k_visible_count = 4
 	};
 
-	enum t_location_type : int
+	enum t_location_type : i32
 	{
 		k_to_town, // from other places to the town of the dialog
 		k_from_town,
 		k_location_type_count
 	};
 
-	enum t_pathfind_result : int
+	enum t_pathfind_result : i32
 	{
 		k_reachable,
 		k_blocked_by_enemy,
@@ -91,7 +92,7 @@ private:
 
 	struct t_visible_location
 	{
-		int                                  index;
+		i32                                  index;
 		t_counted_ptr<t_button>              button;
 		t_counted_ptr<t_text_window>         name;
 		t_counted_ptr<t_bitmap_layer_window> name_background;
@@ -105,30 +106,30 @@ private:
 	void cancel_clicked(t_button* button);
 	void caravan_creature_array_changed();
 	void from_town_clicked(t_button* button);
-	void location_clicked(t_button* button, int index);
+	void location_clicked(t_button* button, i32 index);
 	void move_caravan_clicked(t_button* button);
 	void move_garrison_to_caravan_clicked(t_button* button);
 	void move_single_to_caravan_clicked(t_button* button);
 	void move_visiting_to_caravan_clicked(t_button* button);
 	void ok_clicked(t_button* button);
-	void scroll(t_scrollbar* scrollbar, int position);
+	void scroll(t_scrollbar* scrollbar, i32 position);
 	void send_clicked(t_button* button);
 	void split_clicked(t_button* button);
 	void to_town_clicked(t_button* button);
 
 	void              cancel(); // gives the creatures back and closes the window
 	void              cancel_split_mode();
-	t_pathfind_result get_travel_time_from_origin(int index, int& days);
-	t_pathfind_result get_travel_time_to_destination(int index, int& days);
+	t_pathfind_result get_travel_time_from_origin(i32 index, i32& days);
+	t_pathfind_result get_travel_time_to_destination(i32 index, i32& days);
 	bool              remerge_caravan(); // gives the creatures back; false, after a message, if there is no place
 	void              send_caravan(t_counted_ptr<t_caravan> caravan);
 	void              send_current_caravan();
 	void              set_location_type(t_location_type type);
-	void              set_selection(int index);
+	void              set_selection(i32 index);
 	bool              setup_pathfinder(t_adventure_object* origin, t_adventure_path_finder& finder);
-	void              show_location(int index, bool visible);
+	void              show_location(i32 index, bool visible);
 	bool              unselect(); // false if the player keeps the caravan that is not sent yet
-	void              update_location(int index);
+	void              update_location(i32 index);
 	void              update_text_and_creators();
 
 	t_cached_ptr<t_bitmap_group>                        m_bitmaps;
@@ -161,7 +162,7 @@ private:
 	t_town_window*                                      m_town_window;
 	std::list<t_counted_ptr<t_creature_array_wrapper> > m_path_armies; // empty; one walks for each path finder
 	t_counted_ptr<t_scrollbar>                          m_scrollbar;
-	int                                                 m_selection[k_location_type_count];
+	i32                                                 m_selection[k_location_type_count];
 	t_counted_ptr<t_bitmap_layer_window>                m_single_ring_background;
 	t_counted_ptr<t_button>                             m_single_split_button;
 	t_counted_ptr<t_creature_array_window>              m_single_window;

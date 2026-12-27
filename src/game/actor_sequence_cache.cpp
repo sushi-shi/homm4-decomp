@@ -59,9 +59,9 @@ namespace
 		t_screen_point offset;
 	};
 
-	int compare_sequence_cache_key(t_sequence_cache_key const& left, t_sequence_cache_key const& right)
+	i32 compare_sequence_cache_key(t_sequence_cache_key const& left, t_sequence_cache_key const& right)
 	{
-		int result = string_insensitive_compare(left.name, right.name);
+		i32 result = string_insensitive_compare(left.name, right.name);
 
 		if (result != 0)
 			return result;
@@ -92,7 +92,7 @@ namespace
 	};
 
 	t_scaled_sequence_cache_data::t_scaled_sequence_cache_data(std::string const& name, t_screen_point const& offset,
-	                                                           double scale)
+                                                            double scale)
 		: t_conversion_cache_data<t_actor_sequence_24, t_actor_sequence>(name), m_offset(offset), m_scale(scale)
 	{
 	}
@@ -132,7 +132,7 @@ namespace
 	{
 		bool operator()(t_scaled_sequence_cache_key const& left, t_scaled_sequence_cache_key const& right) const
 		{
-			int result = compare_sequence_cache_key(left, right);
+			i32 result = compare_sequence_cache_key(left, right);
 
 			return result < 0 || (result == 0 && left.scale < right.scale);
 		}

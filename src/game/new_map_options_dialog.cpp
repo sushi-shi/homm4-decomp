@@ -48,8 +48,8 @@ static t_bitmap_group_cache const k_options_bitmaps("dialog.new_game_options");
 extern t_external_string const k_text_player("Player.new_game");
 extern t_external_string const k_text_begin("begin");
 
-static int const k_drop_shadow_size = 5;
-static int const k_turn_duration_unlimited = 10;
+static i32 const k_drop_shadow_size = 5;
+static i32 const k_turn_duration_unlimited = 10;
 
 t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_header const& header)
 	: t_window(k_invisible, parent)
@@ -61,7 +61,7 @@ t_new_map_options_dialog::t_new_map_options_dialog(t_window* parent, t_map_heade
 	t_help_block const& shared_help_block = get_help_block("shared"); // Never read
 
 	t_help_block const& help_block = get_help_block("file_open");
-	int                 i;
+	i32                 i;
 
 	for (i = 0; i < k_max_players; i++)
 		m_setups[i].is_human = false;
@@ -99,14 +99,14 @@ t_screen_point t_new_map_options_dialog::find_location(std::string const& name) 
 	return layer->get_rect().top_left();
 }
 
-int t_new_map_options_dialog::get_turn_duration() const
+i32 t_new_map_options_dialog::get_turn_duration() const
 {
 	return get_turn_time_limit(m_turn_duration_index);
 }
 
 extern t_external_string const k_text_computer_player("Computer.new_game");
 
-void t_new_map_options_dialog::set_human(int player, bool human)
+void t_new_map_options_dialog::set_human(i32 player, bool human)
 {
 	t_player_setup& setup = m_setups[player];
 
@@ -124,9 +124,9 @@ void t_new_map_options_dialog::set_human(int player, bool human)
 	{
 		if (m_names.empty())
 		{
-			int count = 0;
+			i32 count = 0;
 
-			for (int i = 0; i < m_header->player_count; i++)
+			for (i32 i = 0; i < m_header->player_count; i++)
 			{
 				if (m_setups[i].is_human)
 					count++;
@@ -147,7 +147,7 @@ void t_new_map_options_dialog::set_human(int player, bool human)
 	controls.name_window->set_text(setup.name);
 }
 
-void t_new_map_options_dialog::human_checkbox_click(t_button* button, int player)
+void t_new_map_options_dialog::human_checkbox_click(t_button* button, i32 player)
 {
 	t_player_setup& setup = m_setups[player];
 
@@ -158,7 +158,7 @@ void t_new_map_options_dialog::human_checkbox_click(t_button* button, int player
 
 	set_human(player, button->is_pressed());
 
-	int i;
+	i32 i;
 
 	for (i = 0; i < m_header->player_count; i++)
 	{
@@ -175,9 +175,9 @@ void t_new_map_options_dialog::human_checkbox_click(t_button* button, int player
 	set_human(player, true);
 }
 
-void t_new_map_options_dialog::set_color(int player, t_player_color color)
+void t_new_map_options_dialog::set_color(i32 player, t_player_color color)
 {
-	int team_number = m_team_numbers[m_header->team[color]];
+	i32 team_number = m_team_numbers[m_header->team[color]];
 
 	m_setups[player].color = color;
 	char const* keyword = k_player_color_keyword[color];
@@ -210,7 +210,7 @@ void t_new_map_options_dialog::set_color(int player, t_player_color color)
 
 static t_external_string const k_text_random_alignment("new_map_random_alignment.misc");
 
-void t_new_map_options_dialog::set_alignment(int player, t_town_type alignment)
+void t_new_map_options_dialog::set_alignment(i32 player, t_town_type alignment)
 {
 	std::string            name;
 	t_bitmap_group_window* banner = m_controls[player].alignment_banner;
@@ -278,7 +278,7 @@ void t_new_map_options_dialog::options_decrease_difficulty(t_button* button)
 	set_difficulty(m_difficulty);
 }
 
-void t_new_map_options_dialog::change_alignment(t_button* button, int player, int change)
+void t_new_map_options_dialog::change_alignment(t_button* button, i32 player, i32 change)
 {
 	t_player_setup& setup = m_setups[player];
 	t_player_color  color = setup.color;
@@ -301,11 +301,11 @@ void t_new_map_options_dialog::change_alignment(t_button* button, int player, in
 // in the line of a color that has only one alignment, and there they stay gray, also when
 // the player now has a color with a choice. The line that gets the color with one
 // alignment keeps arrows that work.
-void t_new_map_options_dialog::change_color(t_button* button, int player, int change)
+void t_new_map_options_dialog::change_color(t_button* button, i32 player, i32 change)
 {
 	t_player_setup& setup = m_setups[player];
-	int             color = setup.color;
-	int             i;
+	i32             color = setup.color;
+	i32             i;
 
 	for (i = 0; i < k_max_players; i++)
 	{
@@ -338,7 +338,7 @@ void t_new_map_options_dialog::change_color(t_button* button, int player, int ch
 }
 
 // Retail bug: these loops look at the gray of no player too, and so behind the arrays.
-static bool has_human_members(t_map_header const& header, int team)
+static bool has_human_members(t_map_header const& header, i32 team)
 {
 #if HOMM4_FIX_BUGS
 	for (t_player_color color = k_player_red; color < k_player_gray; enum_incr(color))
@@ -352,7 +352,7 @@ static bool has_human_members(t_map_header const& header, int team)
 	return false;
 }
 
-static t_player_color get_first_color(t_map_header const& header, int team)
+static t_player_color get_first_color(t_map_header const& header, i32 team)
 {
 	t_player_color color;
 
@@ -390,8 +390,8 @@ bool t_compare_setups::operator()(t_player_setup const& left, t_player_setup con
 {
 	t_player_color left_color = left.color;
 	t_player_color right_color = right.color;
-	int            left_team = m_header.team[left_color];
-	int            right_team = m_header.team[right_color];
+	i32            left_team = m_header.team[left_color];
+	i32            right_team = m_header.team[right_color];
 
 	if (left_team != right_team)
 	{
@@ -431,8 +431,8 @@ void t_new_map_options_dialog::set_controls()
 	text += m_header->victory_condition;
 	m_condition_text->set_text(text);
 
-	int            count = 0;
-	int            i;
+	i32            count = 0;
+	i32            i;
 	t_player_color color;
 
 	for (color = k_player_red; color < k_max_players; enum_incr(color))
@@ -443,7 +443,7 @@ void t_new_map_options_dialog::set_controls()
 	}
 	std::sort(m_setups, m_setups + count, t_compare_setups(*m_header));
 
-	int team_count = 0;
+	i32 team_count = 0;
 
 	for (i = 0; i < k_max_players; i++)
 		m_team_numbers[i] = -1;
@@ -451,7 +451,7 @@ void t_new_map_options_dialog::set_controls()
 	{
 		color = m_setups[i].color;
 
-		int team = m_header->team[color];
+		i32 team = m_header->team[color];
 
 		if (m_team_numbers[team] < 0)
 			m_team_numbers[team] = team_count++;
@@ -511,7 +511,7 @@ void t_new_map_options_dialog::set_controls()
 
 void t_new_map_options_dialog::begin(t_button* button)
 {
-	for (int i = 0; i < k_max_players; i++)
+	for (i32 i = 0; i < k_max_players; i++)
 		m_setups[i].name = m_controls[i].name_window->get_text();
 	set_guard_move_preference(m_guards_move);
 	m_modal_result = 1;
@@ -604,7 +604,7 @@ void t_new_map_options_dialog::create_controls()
 	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("alignment_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_alignment,
-	                                t_pixel_24(0, 0, 0));
+                                 t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("color_title")->get_rect() + origin;
@@ -613,7 +613,7 @@ void t_new_map_options_dialog::create_controls()
 	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("difficulty_text")->get_rect() + origin;
 	m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), k_text_difficulty,
-	                                      t_pixel_24(0, 0, 0));
+                                       t_pixel_24(0, 0, 0));
 	m_difficulty_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_difficulty_text->set_justification(k_justify_center);
 	m_difficulty_text->set_center_vertical();
@@ -706,7 +706,7 @@ void t_new_map_options_dialog::create_controls()
 	small_banner_bitmaps = g_banners_38.get();
 	large_banner_bitmaps = g_banners_55.get();
 	m_arrow_bitmaps = k_arrow_bitmaps.get();
-	for (int i = 0; i < k_max_players; i++)
+	for (i32 i = 0; i < k_max_players; i++)
 	{
 		t_player_setup_controls& controls = m_controls[i];
 
@@ -736,12 +736,12 @@ void t_new_map_options_dialog::create_controls()
 		handler
 			= add_2nd_argument(add_2nd_argument(bound_handler(*this, &t_new_map_options_dialog::change_color), i), -1);
 		controls.color_up_button = create_color_button(color_arrow_rect.top_left(), controls.window, "purple_up",
-		                                               m_arrow_bitmaps, &controls.color_up_images);
+                                                 m_arrow_bitmaps, &controls.color_up_images);
 		controls.color_up_button->set_click_handler(handler);
 		set_help(controls.color_up_button, file_help_block, "player_color");
 		handler = add_2nd_argument(add_2nd_argument(bound_handler(*this, &t_new_map_options_dialog::change_color), i), 1);
 		controls.color_down_button = create_color_button(color_arrow_rect.top_left(), controls.window, "purple_down",
-		                                                 m_arrow_bitmaps, &controls.color_down_images);
+                                                   m_arrow_bitmaps, &controls.color_down_images);
 		controls.color_down_button->set_click_handler(handler);
 		set_help(controls.color_down_button, file_help_block, "player_color");
 		controls.team_banner = new t_bitmap_group_window(small_banner_bitmaps, team_rect.top_left(), 0, controls.window);
@@ -750,7 +750,7 @@ void t_new_map_options_dialog::create_controls()
 		set_help(controls.team_banner, file_help_block, "team_id");
 		controls.background = new t_bitmap_layer_window(player_background_layer, background_point, controls.window);
 		controls.name_window = new t_text_edit_window(get_font(name_rect.height()), name_rect, controls.window, "",
-		                                              t_pixel_24(0, 0, 0));
+                                                t_pixel_24(0, 0, 0));
 		controls.name_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		set_help(controls.name_window, file_help_block, "player_name");
 		controls.human_checkbox

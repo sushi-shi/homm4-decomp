@@ -19,13 +19,13 @@ namespace
 
 	struct t_type_string
 	{
-		t_type_string(t_adv_object_type new_type, int new_subtype, std::string new_name)
+		t_type_string(t_adv_object_type new_type, i32 new_subtype, std::string new_name)
 			: type(new_type), subtype(new_subtype), name(new_name)
 		{
 		}
 
 		t_adv_object_type type;
-		int               subtype; // -1 for all
+		i32               subtype; // -1 for all
 		std::string       name;    // in the first column of the table
 	};
 }
@@ -43,22 +43,22 @@ static t_type_string const k_type_strings[] =
 	t_type_string(k_adv_object_ferry, -1, "Ferry"),
 	t_type_string(k_adv_object_gateway, -1, "Gateway"),
 };
-static int const k_type_string_count = ELEMENTS_OF(k_type_strings);
+static i32 const k_type_string_count = ELEMENTS_OF(k_type_strings);
 
-int get_random_name_list_index(t_qualified_adv_object_type const& type)
+i32 get_random_name_list_index(t_qualified_adv_object_type const& type)
 {
-	int i = 0;
+	i32 i = 0;
 
 	while (i < k_type_string_count
-	       && !(k_type_strings[i].type == type.get()
-	            && (k_type_strings[i].subtype == -1 || k_type_strings[i].subtype == type.major_subtype())))
+        && !(k_type_strings[i].type == type.get()
+             && (k_type_strings[i].subtype == -1 || k_type_strings[i].subtype == type.major_subtype())))
 		i++;
 	if (i == k_type_string_count)
 		return -1;
 	return i;
 }
 
-t_string_vector const& get_random_name_list(int index)
+t_string_vector const& get_random_name_list(i32 index)
 {
 	static t_string_vector s_lists[k_type_string_count];
 	static bool            s_initialized = false;
@@ -72,7 +72,7 @@ t_string_vector const& get_random_name_list(int index)
 
 		for (row = table->begin(); row != table->end(); row++)
 		{
-			for (int i = 0; i < k_type_string_count; i++)
+			for (i32 i = 0; i < k_type_string_count; i++)
 			{
 				if (string_insensitive_compare((*row)[0], k_type_strings[i].name) == 0)
 					s_lists[i].push_back((*row)[1]);

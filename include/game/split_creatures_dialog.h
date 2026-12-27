@@ -2,6 +2,7 @@
 #ifndef SPLIT_CREATURES_DIALOG_H
 #define SPLIT_CREATURES_DIALOG_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -18,11 +19,11 @@ class t_split_creatures_dialog : public t_dialog_box, public t_adventure_frame_l
 {
 public:
 	// The minima are the numbers of creatures that have to stay behind and to arrive.
-	t_split_creatures_dialog(t_creature_type type, int source_count, int dest_count, t_adventure_frame* frame,
-	                         int source_minimum, int dest_minimum);
+	t_split_creatures_dialog(t_creature_type type, i32 source_count, i32 dest_count, t_adventure_frame* frame,
+                          i32 source_minimum, i32 dest_minimum);
 
 	virtual void close_dialog();
-	int          get_amount() const
+	i32          get_amount() const
 	{
 		return m_dest_count;
 	}
@@ -33,14 +34,14 @@ public:
 
 protected:
 	t_text_window* add_text(std::string const& text, std::string const& layer_name);
-	void           slider_change(t_scrollbar* scrollbar, int position);
+	void           slider_change(t_scrollbar* scrollbar, i32 position);
 
 	bool                         m_can_be_interrupted; // by a message or the end of the turn: close_dialog does nothing without it
 	t_creature_type              m_type;
-	int                          m_dest_count;
-	int                          m_dest_maximum;
-	int                          m_dest_minimum;
-	int                          m_total;
+	i32                          m_dest_count;
+	i32                          m_dest_maximum;
+	i32                          m_dest_minimum;
+	i32                          m_total;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_counted_ptr<t_text_window> m_source_text;
 	t_counted_ptr<t_text_window> m_dest_text;

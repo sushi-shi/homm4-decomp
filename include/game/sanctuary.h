@@ -3,6 +3,7 @@
 #ifndef SANCTUARY_H
 #define SANCTUARY_H
 
+#include "fixed_ints.h"
 #include "creature_array.h"
 #include "owned_adv_object.h"
 #include "player_color.h"
@@ -14,7 +15,7 @@ public:
 
 	virtual void            activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
 	virtual t_skill_mastery get_anti_stealth_level() const;
-	virtual int             get_version() const;
+	virtual i32             get_version() const;
 	virtual void            initialize(t_adventure_map& map);
 	virtual bool            is_deleted_by_deletion_marker() const;
 	virtual bool            is_triggered_by(t_creature_array const& army) const;
@@ -24,17 +25,17 @@ public:
 	virtual void            on_event_record_start();
 	virtual void            place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual void            process_new_day();
-	virtual bool            read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual bool            read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual void            read_postplacement(t_adventure_map& map);
 	virtual void            right_click(t_mouse_event const& event, t_adventure_frame* frame);
-	virtual void            set_owner(int player_number);
+	virtual void            set_owner(i32 player_number);
 	virtual void            update_state();
 	virtual bool            write(std::streambuf& stream) const;
 
 	virtual void dump_visitors(); // the army leaves
 
 protected:
-	virtual int compute_scouting_range() const;
+	virtual i32 compute_scouting_range() const;
 
 	bool m_paid[k_max_players]; // today, for each player
 };

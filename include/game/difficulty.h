@@ -2,7 +2,9 @@
 #ifndef DIFFICULTY_H
 #define DIFFICULTY_H
 
-enum t_difficulty : int
+#include "fixed_ints.h"
+
+enum t_difficulty : i32
 {
 	k_difficulty_novice,
 	k_difficulty_intermediate,

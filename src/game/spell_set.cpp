@@ -7,14 +7,14 @@
 
 namespace
 {
-	int const k_spell_set_version = 2;
+	i32 const k_spell_set_version = 2;
 
-	int const k_spell_count_version_0 = 184;
-	int const k_spell_count_version_1 = 186;
+	i32 const k_spell_count_version_0 = 184;
+	i32 const k_spell_count_version_1 = 186;
 
 	struct t_spell_conversion
 	{
-		int     old_spell;
+		i32     old_spell;
 		t_spell spell;
 	};
 
@@ -205,7 +205,7 @@ namespace
 		{ 182, k_spell_water_walk },
 		{ 183, k_spell_weakness },
 	};
-	int const k_version_0_conversion_count = ELEMENTS_OF(k_version_0_conversion);
+	i32 const k_version_0_conversion_count = ELEMENTS_OF(k_version_0_conversion);
 
 	// Two spells came at the end. The two effects are left out.
 	static t_spell_conversion k_version_1_conversion[] = {
@@ -394,10 +394,10 @@ namespace
 		{ 184, k_spell_water_walk },
 		{ 185, k_spell_weakness },
 	};
-	int const k_version_1_conversion_count = ELEMENTS_OF(k_version_1_conversion);
+	i32 const k_version_1_conversion_count = ELEMENTS_OF(k_version_1_conversion);
 }
 
-bool read_version(std::streambuf& stream, std::bitset<k_spell_count>& spells, int version)
+bool read_version(std::streambuf& stream, std::bitset<k_spell_count>& spells, i32 version)
 {
 	size_t i;
 
@@ -432,14 +432,14 @@ bool read_version(std::streambuf& stream, std::bitset<k_spell_count>& spells, in
 
 bool read(std::streambuf& stream, std::bitset<k_spell_count>& spells)
 {
-	unsigned char version = get<unsigned char>(stream);
+	u8 version = get<u8>(stream);
 
 	return read_version(stream, spells, version);
 }
 
 bool write(std::streambuf& stream, std::bitset<k_spell_count> const& spells)
 {
-	put<unsigned char>(stream, k_spell_set_version);
+	put<u8>(stream, k_spell_set_version);
 	put_bitset(stream, spells);
 	return true;
 }

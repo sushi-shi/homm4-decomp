@@ -5,6 +5,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "external_string.h"
 #include "player_color.h"
 #include "scenario_cut_scene_info.h"
@@ -20,22 +21,22 @@ class t_map_header
 public:
 	std::string               name;
 	std::string               description;
-	int                       version;            // from 20 to 29
-	int                       expansion;          // from 28: the addition to the game that the map needs
-	int                       size;               // rows, and columns
-	int                       level_count;
+	i32                       version;            // from 20 to 29
+	i32                       expansion;          // from 28: the addition to the game that the map needs
+	i32                       size;               // rows, and columns
+	i32                       level_count;
 	i32                       terrain_random_seed;
-	int                       player_count;
-	int                       human_player_count; // the most that can be
-	int                       human_team_count;   // teams that a human can play in
-	int                       difficulty;
+	i32                       player_count;
+	i32                       human_player_count; // the most that can be
+	i32                       human_team_count;   // teams that a human can play in
+	i32                       difficulty;
 	std::string               victory_condition;
 	std::string               loss_condition;
 	bool                      standard_victory_condition;         // from 25, else true
 	bool                      is_present[k_max_players];
 	bool                      can_be_human[k_max_players];
 	t_town_type_set           alignments[k_max_players]; // to choose from
-	unsigned char             team[k_max_players];       // 255 for a color that is not present
+	u8             team[k_max_players];                  // 255 for a color that is not present
 	t_scenario_cut_scene_info prologue;           // from 24
 	t_scenario_cut_scene_info epilogue;           // from 24
 	std::string               carryover_description; // from 27

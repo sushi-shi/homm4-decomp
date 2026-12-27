@@ -4,7 +4,9 @@
 
 #include <string>
 
-enum t_obelisk_reward_type : int
+#include "fixed_ints.h"
+
+enum t_obelisk_reward_type : i32
 {
 	k_obelisk_reward_artifact,
 	k_obelisk_reward_material,

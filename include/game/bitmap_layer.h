@@ -2,6 +2,7 @@
 #ifndef BITMAP_LAYER_H
 #define BITMAP_LAYER_H
 
+#include "fixed_ints.h"
 #include "pixel_24.h"
 #include "screen_point.h"
 #include "screen_rect.h"
@@ -17,24 +18,24 @@ class t_progress_handler;
 // The pixels that a line of a layer stores, from left to right. Those outside are transparent.
 struct t_bitmap_row
 {
-	int get_width() const
+	i32 get_width() const
 	{
 		return right - left;
 	}
 
-	unsigned short left;
-	unsigned short right;
-	int            offset; // of the first pixel in the data
+	u16 left;
+	u16 right;
+	i32            offset; // of the first pixel in the data
 };
 
 // A part of a line, in the coordinates of the image.
 struct t_bitmap_line
 {
-	int left;
-	int right;
+	i32 left;
+	i32 right;
 };
 
-int const k_opaque_alpha = 15; // an opacity of so much covers what is there
+i32 const k_opaque_alpha = 15; // an opacity of so much covers what is there
 
 class t_bitmap_layer
 {
@@ -42,34 +43,34 @@ public:
 	virtual ~t_bitmap_layer();
 
 	// 256 changes nothing.
-	virtual t_bitmap_layer* adjust_brightness(int brightness) const = 0;
+	virtual t_bitmap_layer* adjust_brightness(i32 brightness) const = 0;
 	// Moves the hue toward another one: by all of the way for an amount of 256.
-	virtual t_bitmap_layer* adjust_color(int hue, int hue_amount, int saturation, int brightness) const = 0;
-	virtual t_bitmap_layer* adjust_saturation(int saturation) const = 0;
+	virtual t_bitmap_layer* adjust_color(i32 hue, i32 hue_amount, i32 saturation, i32 brightness) const = 0;
+	virtual t_bitmap_layer* adjust_saturation(i32 saturation) const = 0;
 	bool                    contains(t_screen_point point) const;
 	// A layer of its own from what lies on the lines, the first of which is at the origin.
 	virtual t_bitmap_layer* copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const = 0;
-	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const;
-	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap) const;
-	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
+	void draw_to(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point) const;
+	void draw_to(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap) const;
+	void draw_to(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const;
 	// All of it, from its own place.
-	void draw_to(t_abstract_bitmap<unsigned short>& bitmap) const;
-	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const;
-	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
-	int get_alpha_depth() const
+	void draw_to(t_abstract_bitmap<u16>& bitmap) const;
+	void draw_to(t_abstract_bitmap<u16>& bitmap, t_screen_point point) const;
+	void draw_to(t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const;
+	i32 get_alpha_depth() const
 	{
 		return m_alpha_depth;
 	}
-	unsigned char* get_alpha_mask() const
+	u8* get_alpha_mask() const
 	{
 		return m_alpha_mask.get();
 	}
-	int                get_data_size() const;
+	i32                get_data_size() const;
 	std::string const& get_name() const
 	{
 		return m_name;
 	}
-	int get_height() const
+	i32 get_height() const
 	{
 		return m_rect.height();
 	}
@@ -77,11 +78,11 @@ public:
 	{
 		return m_rect;
 	}
-	t_bitmap_row const* get_row(int row) const
+	t_bitmap_row const* get_row(i32 row) const
 	{
 		return m_rows.get() + row;
 	}
-	int get_width() const
+	i32 get_width() const
 	{
 		return m_rect.width();
 	}
@@ -96,29 +97,29 @@ public:
 	}
 
 protected:
-	virtual bool data_contains(int offset) const = 0;
-	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const = 0;
-	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const = 0;
+	virtual bool data_contains(i32 offset) const = 0;
+	virtual void draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point) const = 0;
+	virtual void draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const = 0;
 
 	std::string                   m_name;
-	int                           m_alpha_depth; // the bits of transparency for a pixel: 0, 1 or 4
+	i32                           m_alpha_depth; // the bits of transparency for a pixel: 0, 1 or 4
 	t_screen_rect                 m_rect;
 	t_shared_array<t_bitmap_row>  m_rows;
-	t_shared_array<unsigned char> m_alpha_mask;  // 4 bits for a pixel, the first one in the lower half of a byte
-	t_shared_array<unsigned char> m_block_alpha; // 2 bits for 32 pixels: what set_block_alpha found
+	t_shared_array<u8> m_alpha_mask;             // 4 bits for a pixel, the first one in the lower half of a byte
+	t_shared_array<u8> m_block_alpha; // 2 bits for 32 pixels: what set_block_alpha found
 };
 
-inline void t_bitmap_layer::draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
+inline void t_bitmap_layer::draw_to(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point) const
 {
 	draw(rect, bitmap, point);
 }
 
-inline void t_bitmap_layer::draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap) const
+inline void t_bitmap_layer::draw_to(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap) const
 {
 	draw(rect, bitmap, t_screen_point(0, 0));
 }
 
-inline void t_bitmap_layer::draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
+inline void t_bitmap_layer::draw_to(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const
 {
 	if (opacity == 0)
 		return;
@@ -128,17 +129,17 @@ inline void t_bitmap_layer::draw_to(t_screen_rect rect, t_abstract_bitmap<unsign
 		draw(rect, bitmap, point, opacity);
 }
 
-inline void t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short>& bitmap) const
+inline void t_bitmap_layer::draw_to(t_abstract_bitmap<u16>& bitmap) const
 {
 	draw(m_rect, bitmap, m_rect.top_left());
 }
 
-inline void t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
+inline void t_bitmap_layer::draw_to(t_abstract_bitmap<u16>& bitmap, t_screen_point point) const
 {
 	draw(m_rect, bitmap, point + m_rect.top_left());
 }
 
-inline void t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
+inline void t_bitmap_layer::draw_to(t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const
 {
 	draw_to(m_rect, bitmap, point + m_rect.top_left(), opacity);
 }
@@ -147,59 +148,59 @@ inline void t_bitmap_layer::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t
 class t_bitmap_layer_16 : public t_bitmap_layer
 {
 public:
-	t_bitmap_layer_16(std::string const& name, t_screen_rect const& rect, int alpha_depth, t_bitmap_row const rows[],
-	                  t_shared_array<unsigned short>& data, t_shared_array<unsigned char>& alpha_mask);
+	t_bitmap_layer_16(std::string const& name, t_screen_rect const& rect, i32 alpha_depth, t_bitmap_row const rows[],
+                   t_shared_array<u16>& data, t_shared_array<u8>& alpha_mask);
 
-	virtual t_bitmap_layer* adjust_brightness(int brightness) const;
-	virtual t_bitmap_layer* adjust_color(int hue, int hue_amount, int saturation, int brightness) const;
-	virtual t_bitmap_layer* adjust_saturation(int saturation) const;
+	virtual t_bitmap_layer* adjust_brightness(i32 brightness) const;
+	virtual t_bitmap_layer* adjust_color(i32 hue, i32 hue_amount, i32 saturation, i32 brightness) const;
+	virtual t_bitmap_layer* adjust_saturation(i32 saturation) const;
 	virtual t_bitmap_layer* copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const;
 
 protected:
-	virtual bool data_contains(int offset) const;
-	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const;
-	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
+	virtual bool data_contains(i32 offset) const;
+	virtual void draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point) const;
+	virtual void draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const;
 
-	t_shared_array<unsigned short> m_data;
+	t_shared_array<u16> m_data;
 };
 
 // With a table of colors. The color 0 is transparent in a layer with one bit of transparency.
 class t_paletted_layer : public t_bitmap_layer
 {
 public:
-	unsigned char* get_data() const
+	u8* get_data() const
 	{
 		return m_data.get();
 	}
 
 protected:
-	virtual bool data_contains(int offset) const;
+	virtual bool data_contains(i32 offset) const;
 
-	t_shared_array<unsigned char> m_data;
+	t_shared_array<u8> m_data;
 };
 
 // As the files store it.
 class t_bitmap_layer_24 : public t_paletted_layer
 {
 public:
-	virtual t_bitmap_layer*        adjust_brightness(int brightness) const;
-	virtual t_bitmap_layer*        adjust_color(int hue, int hue_amount, int saturation, int brightness) const;
-	virtual t_bitmap_layer*        adjust_saturation(int saturation) const;
+	virtual t_bitmap_layer*        adjust_brightness(i32 brightness) const;
+	virtual t_bitmap_layer*        adjust_color(i32 hue, i32 hue_amount, i32 saturation, i32 brightness) const;
+	virtual t_bitmap_layer*        adjust_saturation(i32 saturation) const;
 	virtual t_bitmap_layer*        copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const;
 	std::vector<t_pixel_24> const& get_palette() const
 	{
 		return m_palette;
 	}
-	void init(std::string const& name, t_screen_rect const& rect, int alpha_depth, std::vector<t_pixel_24> const& palette,
-	          t_bitmap_row const rows[], unsigned char const data[], unsigned char const alpha_mask[]);
-	void init(std::string const& name, t_screen_rect const& rect, int alpha_depth, std::vector<t_pixel_24> const& palette,
-	          t_bitmap_row const rows[], t_shared_array<unsigned char>& data, t_shared_array<unsigned char>& alpha_mask);
+	void init(std::string const& name, t_screen_rect const& rect, i32 alpha_depth, std::vector<t_pixel_24> const& palette,
+           t_bitmap_row const rows[], u8 const data[], u8 const alpha_mask[]);
+	void init(std::string const& name, t_screen_rect const& rect, i32 alpha_depth, std::vector<t_pixel_24> const& palette,
+           t_bitmap_row const rows[], t_shared_array<u8>& data, t_shared_array<u8>& alpha_mask);
 	bool read(std::streambuf& stream, t_progress_handler* handler);
 	bool write(std::streambuf& stream) const;
 
 protected:
-	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const;
-	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
+	virtual void draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point) const;
+	virtual void draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const;
 
 	std::vector<t_pixel_24> m_palette;
 };
@@ -208,20 +209,20 @@ class t_paletted_16_layer : public t_paletted_layer
 {
 public:
 	t_paletted_16_layer(t_bitmap_layer_24 const& layer);
-	t_paletted_16_layer(std::string const& name, t_screen_rect const& rect, int alpha_depth,
-	                    std::vector<unsigned short> const& palette, t_bitmap_row const rows[],
-	                    t_shared_array<unsigned char>& data, t_shared_array<unsigned char>& alpha_mask);
+	t_paletted_16_layer(std::string const& name, t_screen_rect const& rect, i32 alpha_depth,
+                     std::vector<u16> const& palette, t_bitmap_row const rows[],
+                     t_shared_array<u8>& data, t_shared_array<u8>& alpha_mask);
 
-	virtual t_bitmap_layer* adjust_brightness(int brightness) const;
-	virtual t_bitmap_layer* adjust_color(int hue, int hue_amount, int saturation, int brightness) const;
-	virtual t_bitmap_layer* adjust_saturation(int saturation) const;
+	virtual t_bitmap_layer* adjust_brightness(i32 brightness) const;
+	virtual t_bitmap_layer* adjust_color(i32 hue, i32 hue_amount, i32 saturation, i32 brightness) const;
+	virtual t_bitmap_layer* adjust_saturation(i32 saturation) const;
 	virtual t_bitmap_layer* copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const;
 
 protected:
-	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const;
-	virtual void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const;
+	virtual void draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point) const;
+	virtual void draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const;
 
-	std::vector<unsigned short> m_palette;
+	std::vector<u16> m_palette;
 };
 
 #endif

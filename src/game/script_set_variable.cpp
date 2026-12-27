@@ -7,7 +7,7 @@
 void t_script_set_numeric_variable::execute(t_script_context_hero const& context,
                                             t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	int value = get_expression().evaluate(context);
+	i32 value = get_expression().evaluate(context);
 
 	context.adventure_map->set_numeric_script_variable(get_variable_name(), value);
 }
@@ -15,7 +15,7 @@ void t_script_set_numeric_variable::execute(t_script_context_hero const& context
 void t_script_set_numeric_variable::execute(t_script_context_town const& context,
                                             t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	int value = get_expression().evaluate(context);
+	i32 value = get_expression().evaluate(context);
 
 	context.adventure_map->set_numeric_script_variable(get_variable_name(), value);
 }
@@ -23,7 +23,7 @@ void t_script_set_numeric_variable::execute(t_script_context_town const& context
 void t_script_set_numeric_variable::execute(t_script_context_object const& context,
                                             t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	int value = get_expression().evaluate(context);
+	i32 value = get_expression().evaluate(context);
 
 	context.adventure_map->set_numeric_script_variable(get_variable_name(), value);
 }
@@ -31,7 +31,7 @@ void t_script_set_numeric_variable::execute(t_script_context_object const& conte
 void t_script_set_numeric_variable::execute(t_script_context_army const& context,
                                             t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	int value = get_expression().evaluate(context);
+	i32 value = get_expression().evaluate(context);
 
 	context.adventure_map->set_numeric_script_variable(get_variable_name(), value);
 }
@@ -39,7 +39,7 @@ void t_script_set_numeric_variable::execute(t_script_context_army const& context
 void t_script_set_numeric_variable::execute(t_script_context_global const& context,
                                             t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	int value = get_expression().evaluate(context);
+	i32 value = get_expression().evaluate(context);
 
 	context.adventure_map->set_numeric_script_variable(get_variable_name(), value);
 }

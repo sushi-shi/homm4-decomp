@@ -22,8 +22,8 @@ namespace
 {
 	t_bitmap_group_cache const g_town_graph("town.graph");
 
-	int const k_small_size = 89;
-	int const k_large_size = 140;
+	i32 const k_small_size = 89;
+	i32 const k_large_size = 140;
 
 	t_town_building const k_creature_buildings[] = {
 		k_building_dwelling_1, k_building_dwelling_2, k_building_dwelling_3, k_building_dwelling_4,       k_building_dwelling_5,
@@ -53,7 +53,7 @@ t_adv_object_list_image::t_adv_object_list_image(t_mode mode)
 	m_mode = mode;
 }
 
-void t_adv_object_list_image::create_renderer(t_adventure_map const& map, int team, t_screen_point const& size,
+void t_adv_object_list_image::create_renderer(t_adventure_map const& map, i32 team, t_screen_point const& size,
                                               t_cached_ptr<t_bitmap_layer> frame)
 {
 	t_adv_map_point const& position = m_object->get_position();
@@ -62,7 +62,7 @@ void t_adv_object_list_image::create_renderer(t_adventure_map const& map, int te
 	m_renderer = new t_micro_map_renderer(map, position.level, team, size, frame, t_map_rect_2d(position, extent));
 }
 
-t_micro_map_renderer& t_adv_object_list_image::get_map_renderer(t_adventure_map const& map, int team,
+t_micro_map_renderer& t_adv_object_list_image::get_map_renderer(t_adventure_map const& map, i32 team,
                                                                 t_screen_point const& size, t_cached_ptr<t_bitmap_layer> frame)
 {
 	if (m_renderer.get() == 0)
@@ -71,15 +71,15 @@ t_micro_map_renderer& t_adv_object_list_image::get_map_renderer(t_adventure_map 
 }
 
 void t_adv_object_list_image::draw_bar(std::string area_name, std::string bar_name, t_town* town,
-                                       t_town_building const* buildings, int count, int maximum)
+                                       t_town_building const* buildings, i32 count, i32 maximum)
 {
 	t_screen_rect         area = m_thumbnail->find(area_name)->get_rect();
 	t_screen_rect         rect = area;
 	t_bitmap_layer const* bar = m_bars->find(bar_name);
 	t_bitmap_layer const* shadow = m_bars->find(bar_name + " shadow");
-	int                   built_count = 0;
-	int                   legal_count = 0;
-	int                   i;
+	i32                   built_count = 0;
+	i32                   legal_count = 0;
+	i32                   i;
 
 	for (i = 0; i < count; i++)
 	{
@@ -115,7 +115,7 @@ t_image_buffer const& t_adv_object_list_image::get_bitmap()
 
 		m_bitmap = t_image_buffer(background->get_width(), background->get_height());
 
-		t_abstract_bitmap<unsigned short>& bitmap = *m_bitmap.get_bitmap();
+		t_abstract_bitmap<u16>& bitmap = *m_bitmap.get_bitmap();
 		t_bitmap_layer const*              layer;
 
 		background->draw_to(bitmap);
@@ -131,7 +131,7 @@ t_image_buffer const& t_adv_object_list_image::get_bitmap()
 			draw_bar("misc", "misc", town, k_misc_buildings, ELEMENTS_OF(k_misc_buildings), 100);
 			draw_bar("magic", "magic", town, k_magic_buildings, ELEMENTS_OF(k_magic_buildings), 100);
 			draw_bar("creatures", "creatures", town, k_creature_buildings,
-			         ELEMENTS_OF(k_creature_buildings), 6);
+            ELEMENTS_OF(k_creature_buildings), 6);
 		}
 	}
 	return m_bitmap;

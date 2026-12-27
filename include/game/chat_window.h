@@ -7,6 +7,7 @@
 #include <list>
 #include <string>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"

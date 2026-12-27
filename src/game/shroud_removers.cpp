@@ -25,9 +25,9 @@ namespace
 {
 	float const k_ai_value = 750.0f;
 
-	int const k_cartographer_land_range = 24;
-	int const k_cartographer_water_range = 36;
-	int const k_tower_range = 24;
+	i32 const k_cartographer_land_range = 24;
+	i32 const k_cartographer_water_range = 36;
+	i32 const k_tower_range = 24;
 
 	t_object_registration<t_cartographer> const k_cartographer_registration(k_adv_object_cartographer);
 	t_object_registration<t_magi_hut> const k_magi_hut_registration(k_adv_object_hut_of_the_magi);
@@ -44,9 +44,9 @@ t_shroud_remover::t_shroud_remover(t_stationary_adventure_object const& other)
 {
 }
 
-float t_shroud_remover::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_shroud_remover::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
-	int team = army.get_owner()->get_team();
+	i32 team = army.get_owner()->get_team();
 
 	if (m_visited.test(team))
 		return 0;
@@ -72,7 +72,7 @@ void t_shroud_remover::show_dialog(bool visited, t_adv_map_point const& point)
 {
 }
 
-bool t_shroud_remover::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_shroud_remover::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version > 0)
 		m_visited = get<std::bitset<k_max_players> >(stream);
@@ -125,9 +125,9 @@ void t_cartographer::do_logic(t_army* army, t_adv_map_point const& point, t_dire
 		if (owner != 0)
 		{
 			map->increase_visibility(owner->get_team(), point, size, k_cartographer_water_range, k_tile_explored, changes,
-			                         k_increase_visibility_water);
+                            k_increase_visibility_water);
 			map->increase_visibility(owner->get_team(), point, size, k_cartographer_land_range, k_tile_explored, changes,
-			                         k_increase_visibility_land);
+                            k_increase_visibility_land);
 			map->on_visibility_changed(owner->get_team(), point.level, changes);
 		}
 	}
@@ -230,7 +230,7 @@ bool t_magi_hut::visit_next_eye(t_tile_visibility visibility)
 	if (m_team >= 0)
 	{
 		t_vector_set<t_visibility_point> changes;
-		int const                        k_eye_range = 9;
+		i32 const                        k_eye_range = 9;
 
 		if (m_is_first_eye)
 		{
@@ -253,7 +253,7 @@ bool t_magi_hut::visit_next_eye(t_tile_visibility visibility)
 		if (m_eye != get_map()->get_magi_eyes().end())
 		{
 			get_map()->increase_visibility(m_team, m_eye->get_position(), m_eye->get_footprint().get_size(), k_eye_range, visibility,
-			                               changes, k_increase_visibility_all);
+                                  changes, k_increase_visibility_all);
 			get_map()->on_visibility_changed(m_team, m_eye->get_position().level, changes);
 			if (visibility == k_tile_visible)
 			{
@@ -328,7 +328,7 @@ void t_tower::do_logic(t_army* army, t_adv_map_point const& point, t_direction d
 		if (owner != 0)
 		{
 			map->increase_visibility(owner->get_team(), point, size, k_tower_range, k_tile_explored, changes,
-			                         k_increase_visibility_all);
+                            k_increase_visibility_all);
 			map->on_visibility_changed(owner->get_team(), point.level, changes);
 		}
 	}

@@ -2,7 +2,9 @@
 #ifndef COMBAT_SIDE_H
 #define COMBAT_SIDE_H
 
-enum t_combat_side : int
+#include "fixed_ints.h"
+
+enum t_combat_side : i32
 {
 	k_combat_side_attacker,
 	k_combat_side_defender,

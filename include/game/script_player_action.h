@@ -11,17 +11,17 @@ class t_script_player_action : public t_script_targeted_action<t_script_player_t
 {
 protected:
 	virtual void do_action(t_adventure_map* map, t_player* player,
-	                       t_counted_ptr<t_script_action_execution_context>& execution) const;
+                        t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_hero const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_town const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_object const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_army const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_global const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
 
 template <>

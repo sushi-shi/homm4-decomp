@@ -5,6 +5,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_raw.h"
 #include "button.h"
@@ -34,8 +35,8 @@ class t_owned_ptr;
 struct t_network_game_info;
 struct t_player_setup;
 
-enum t_difficulty : int;
-enum t_expansion_version : int;
+enum t_difficulty : i32;
+enum t_expansion_version : i32;
 
 extern t_sound_cache const k_main_menu_music;
 
@@ -82,13 +83,13 @@ public:
 	virtual bool key_press(char key);
 	void         process_command_line(t_game_application::t_argument_map const& arguments);
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
-	void         click(int index);
-	void         select(int index); // none with -1
+	void         click(i32 index);
+	void         select(i32 index); // none with -1
 
 protected:
-	void         create_buttons(int width);
+	void         create_buttons(i32 width);
 	t_button*    create_group(std::string const& button_name, std::string const& text_layer, std::string const& text,
-	                          t_item& item, int index, t_handler_1<t_button*> handler, std::string help);
+                           t_item& item, i32 index, t_handler_1<t_button*> handler, std::string help);
 	void         credits_clicked();
 	void         high_score_clicked();
 	void         host_game(bool is_lan);
@@ -99,7 +100,7 @@ protected:
 	void         join_game_clicked();
 	void         launch_game(t_counted_ptr<t_adventure_map> map);
 	void         load_game_clicked(t_button* button);
-	virtual bool menu_click(int item);
+	virtual bool menu_click(i32 item);
 	void         multiplayer_clicked(t_button* button);
 	bool         net_async_connected(i32 result);
 	bool         net_async_disconnected(i32 reason);
@@ -115,7 +116,7 @@ protected:
 	void         options_clicked(t_button* button);
 	void         quit_clicked(t_button* button);
 	void         replay_intro_clicked(t_expansion_version version);
-	void         set_resolution(int width);
+	void         set_resolution(i32 width);
 	void         settings_clicked();
 	void         start_campaign(t_expansion_version version);
 	void         start_new_game(bool);
@@ -142,8 +143,8 @@ void launch_gamespy_arcade();
 // The result of these is 0 if the game cannot be read, or if the player closes a
 // dialog without a choice.
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
-                                              t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
-                                              t_player_setup* setups, int turn_duration,
+                                              t_campaign_file_ref const& file, i32 scenario, t_difficulty difficulty,
+                                              t_player_setup* setups, i32 turn_duration,
                                               t_counted_const_ptr<t_carryover_data> carryover, bool guards_can_move,
                                               bool is_password_protected);
 t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, u32 player_id, std::streambuf& stream,

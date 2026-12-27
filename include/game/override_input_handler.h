@@ -3,6 +3,7 @@
 #ifndef OVERRIDE_INPUT_HANDLER_H
 #define OVERRIDE_INPUT_HANDLER_H
 
+#include "fixed_ints.h"
 #include "handler.h"
 #include "key_event.h"
 #include "mouse_event.h"
@@ -35,7 +36,7 @@ private:
 };
 
 // The state of the modifier keys, as t_key_event takes it.
-unsigned int build_extended_key_flags();
+u32 build_extended_key_flags();
 bool         check_hotkeys(std::vector<t_key_event> const& hotkeys, t_key_event const& event);
 
 #endif

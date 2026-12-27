@@ -5,7 +5,7 @@
 #include "enum_operators.h"
 #include "streambuf_operators.h"
 
-static unsigned short const k_version = 0;
+static u16 const k_version = 0;
 
 t_persistant_grail_data_source::t_persistant_grail_data_source(t_abstract_grail_data_source const& source)
 {
@@ -20,7 +20,7 @@ bool t_persistant_grail_data_source::gets_global_grail_effects(t_town_type town_
 
 bool t_persistant_grail_data_source::read(std::streambuf& stream)
 {
-	unsigned short version = get<unsigned short>(stream);
+	u16 version = get<u16>(stream);
 
 	if (version > k_version)
 		return false;

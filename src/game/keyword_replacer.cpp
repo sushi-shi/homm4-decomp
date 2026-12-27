@@ -22,7 +22,7 @@ t_keyword_replacer::~t_keyword_replacer()
 {
 }
 
-void t_keyword_replacer::add_material(int amount, t_material material)
+void t_keyword_replacer::add_material(i32 amount, t_material material)
 {
 	std::string amount_text;
 
@@ -43,14 +43,14 @@ void t_keyword_replacer::add_material(int amount, t_material material)
 
 void t_keyword_replacer::add_materials(t_material_array const& materials)
 {
-	for (int i = k_material_count - 1; i >= 0; i--)
+	for (i32 i = k_material_count - 1; i >= 0; i--)
 	{
 		if (materials[i] > 0)
 			add_material(materials[i], static_cast<t_material>(i));
 	}
 }
 
-void t_keyword_replacer::add_creature(int count, t_creature_type type, bool approximate)
+void t_keyword_replacer::add_creature(i32 count, t_creature_type type, bool approximate)
 {
 	std::string name;
 	std::string text;
@@ -96,7 +96,7 @@ void t_keyword_replacer::add_hero_to_creature_list(std::string const& name)
 
 // The new name goes in front, so a list is built from its end: "ore", "wood and
 // ore", "gold, wood and ore".
-void t_keyword_replacer::add_to_list(std::string const& keyword, int count, std::string const& name)
+void t_keyword_replacer::add_to_list(std::string const& keyword, i32 count, std::string const& name)
 {
 	if (count == 1)
 	{
@@ -131,7 +131,7 @@ std::string capitalize_words(std::string const& text)
 	std::string result;
 
 	result.resize(text.size());
-	for (int i = 0; i < text.size(); i++)
+	for (i32 i = 0; i < text.size(); i++)
 	{
 		if (at_start)
 			result[i] = toupper(text[i]);
@@ -182,7 +182,7 @@ static bool is_character_part_of_word(char character)
 
 std::string t_keyword_replacer::operator()(std::string const& text) const
 {
-	for (int i = 0; i < k_capitalize.size(); i++)
+	for (i32 i = 0; i < k_capitalize.size(); i++)
 		assert(is_character_part_of_word(k_capitalize[i]));
 
 	std::string                 result;
@@ -236,7 +236,7 @@ std::string replace_keywords(std::string const& text, std::string const& keyword
 	return replacer(text);
 }
 
-std::string replace_keywords(std::string const& text, int amount, t_material material)
+std::string replace_keywords(std::string const& text, i32 amount, t_material material)
 {
 	t_keyword_replacer replacer;
 
@@ -252,7 +252,7 @@ std::string replace_keywords(std::string const& text, t_material_array const& ma
 	return replacer(text);
 }
 
-std::string replace_keywords(std::string const& text, int count, t_creature_type type, bool approximate)
+std::string replace_keywords(std::string const& text, i32 count, t_creature_type type, bool approximate)
 {
 	t_keyword_replacer replacer;
 

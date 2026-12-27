@@ -2,7 +2,9 @@
 #ifndef DAMAGE_TYPE_H
 #define DAMAGE_TYPE_H
 
-enum t_damage_type : int
+#include "fixed_ints.h"
+
+enum t_damage_type : i32
 {
 	k_damage_normal, // more of what the hero does anyway: the ring of light, the tiger helm
 	k_damage_unknown_1,

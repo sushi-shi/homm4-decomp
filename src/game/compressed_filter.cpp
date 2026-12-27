@@ -9,7 +9,7 @@
 #include <algorithm>
 
 // The header of a .gz file, as in gzio.c of zlib.
-static int const gz_magic[2] = { 0x1f, 0x8b };
+static i32 const gz_magic[2] = { 0x1f, 0x8b };
 
 enum
 {
@@ -23,8 +23,8 @@ enum
 t_deflate_filter::t_deflate_filter(std::streambuf& stream, i32 compression)
 	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, 0, 0)), m_is_open(false)
 {
-	int   level;
-	int   strategy;
+	i32   level;
+	i32   strategy;
 	char* buffer;
 
 	m_compression = compression;
@@ -61,14 +61,14 @@ t_deflate_filter::t_deflate_filter(std::streambuf& stream, i32 compression)
 	{
 		setg(0, 0, 0);
 		setp(buffer, buffer + k_buffer_size);
-		m_zlib.next_in = reinterpret_cast<unsigned char*>(buffer);
+		m_zlib.next_in = reinterpret_cast<u8*>(buffer);
 		m_zlib.avail_in = 0;
-		m_zlib.next_out = reinterpret_cast<unsigned char*>(get_output_buffer());
+		m_zlib.next_out = reinterpret_cast<u8*>(get_output_buffer());
 		m_zlib.avail_out = k_buffer_size;
 		m_zlib.zalloc = 0;
 		m_zlib.zfree = 0;
 
-		int result = deflateInit2(&m_zlib, level, Z_DEFLATED, -MAX_WBITS, DEF_MEM_LEVEL, strategy);
+		i32 result = deflateInit2(&m_zlib, level, Z_DEFLATED, -MAX_WBITS, DEF_MEM_LEVEL, strategy);
 
 		if (result != Z_OK)
 			throw t_constructor_failure<t_deflate_filter>();
@@ -97,7 +97,7 @@ t_deflate_filter::~t_deflate_filter()
 	}
 }
 
-int t_deflate_filter::close()
+i32 t_deflate_filter::close()
 {
 	if (!m_is_open)
 		return 0;
@@ -105,7 +105,7 @@ int t_deflate_filter::close()
 	if (m_compression == k_uncompressed)
 	{
 		char* buffer = get_input_buffer();
-		int   count = pptr() - pbase();
+		i32   count = pptr() - pbase();
 
 		if (m_stream.sputn(buffer, count) < count)
 			return -1;
@@ -114,10 +114,10 @@ int t_deflate_filter::close()
 	{
 		char* input = get_input_buffer();
 		char* output = get_output_buffer();
-		int   result;
+		i32   result;
 
 		assert(pptr() >= input && pptr() <= input + k_buffer_size);
-		m_zlib.next_in = reinterpret_cast<unsigned char*>(input);
+		m_zlib.next_in = reinterpret_cast<u8*>(input);
 		m_zlib.avail_in = pptr() - input;
 		m_crc = crc32(m_crc, m_zlib.next_in, m_zlib.avail_in);
 		while ((result = deflate(&m_zlib, Z_FINISH)) == Z_OK || result == Z_BUF_ERROR)
@@ -125,7 +125,7 @@ int t_deflate_filter::close()
 			assert(m_zlib.avail_out >= 0 && m_zlib.avail_out <= k_buffer_size);
 			if (m_stream.sputn(output, k_buffer_size - m_zlib.avail_out) < k_buffer_size - m_zlib.avail_out)
 				return -1;
-			m_zlib.next_out = reinterpret_cast<unsigned char*>(output);
+			m_zlib.next_out = reinterpret_cast<u8*>(output);
 			m_zlib.avail_out = k_buffer_size;
 		}
 		assert(result == Z_STREAM_END);
@@ -141,7 +141,7 @@ int t_deflate_filter::close()
 }
 
 // The lowest byte first.
-int t_deflate_filter::put(u32 value)
+i32 t_deflate_filter::put(u32 value)
 {
 	if (m_stream.sputc(value & 0xff) == traits_type::eof())
 		return -1;
@@ -154,17 +154,17 @@ int t_deflate_filter::put(u32 value)
 	return 0;
 }
 
-int t_deflate_filter::sync()
+i32 t_deflate_filter::sync()
 {
 	if (m_compression == k_uncompressed)
 		return sync_raw();
 	return sync_compressed();
 }
 
-int t_deflate_filter::sync_raw()
+i32 t_deflate_filter::sync_raw()
 {
 	char* buffer = get_input_buffer();
-	int   count = pptr() - pbase();
+	i32   count = pptr() - pbase();
 
 	if (m_stream.sputn(buffer, count) < count)
 		return -1;
@@ -174,15 +174,15 @@ int t_deflate_filter::sync_raw()
 	return 0;
 }
 
-int t_deflate_filter::sync_compressed()
+i32 t_deflate_filter::sync_compressed()
 {
 	char* input = get_input_buffer();
 	char* output = get_output_buffer();
 	// Never read: an error of zlib is not noticed
-	int   result;
+	i32   result;
 
 	assert(pptr() >= input && pptr() <= input + k_buffer_size);
-	m_zlib.next_in = reinterpret_cast<unsigned char*>(input);
+	m_zlib.next_in = reinterpret_cast<u8*>(input);
 	m_zlib.avail_in = pptr() - input;
 	m_crc = crc32(m_crc, m_zlib.next_in, m_zlib.avail_in);
 	while (result = deflate(&m_zlib, Z_SYNC_FLUSH), m_zlib.avail_in > 0)
@@ -190,13 +190,13 @@ int t_deflate_filter::sync_compressed()
 		assert(m_zlib.avail_out >= 0 && m_zlib.avail_out <= k_buffer_size);
 		if (m_stream.sputn(output, k_buffer_size - m_zlib.avail_out) < k_buffer_size - m_zlib.avail_out)
 			return -1;
-		m_zlib.next_out = reinterpret_cast<unsigned char*>(output);
+		m_zlib.next_out = reinterpret_cast<u8*>(output);
 		m_zlib.avail_out = k_buffer_size;
 	}
 	assert(m_zlib.avail_out >= 0 && m_zlib.avail_out <= k_buffer_size);
 	if (m_stream.sputn(output, k_buffer_size - m_zlib.avail_out) < k_buffer_size - m_zlib.avail_out)
 		return -1;
-	m_zlib.next_out = reinterpret_cast<unsigned char*>(output);
+	m_zlib.next_out = reinterpret_cast<u8*>(output);
 	m_zlib.avail_out = k_buffer_size;
 	if (m_stream.pubsync() == -1)
 		return -1;
@@ -204,7 +204,7 @@ int t_deflate_filter::sync_compressed()
 	return 0;
 }
 
-int t_deflate_filter::overflow(int c)
+i32 t_deflate_filter::overflow(i32 c)
 {
 	if (c != traits_type::eof())
 	{
@@ -215,7 +215,7 @@ int t_deflate_filter::overflow(int c)
 	return traits_type::not_eof(c);
 }
 
-int t_deflate_filter::overflow_raw(int c)
+i32 t_deflate_filter::overflow_raw(i32 c)
 {
 	char* buffer = get_input_buffer();
 
@@ -230,15 +230,15 @@ int t_deflate_filter::overflow_raw(int c)
 	return traits_type::not_eof(c);
 }
 
-int t_deflate_filter::overflow_compress(int c)
+i32 t_deflate_filter::overflow_compress(i32 c)
 {
 	char* input = get_input_buffer();
 	char* output = get_output_buffer();
 	// Never read
-	int   result;
+	i32   result;
 
 	assert(pptr() >= input && pptr() <= input + k_buffer_size);
-	m_zlib.next_in = reinterpret_cast<unsigned char*>(input);
+	m_zlib.next_in = reinterpret_cast<u8*>(input);
 	m_zlib.avail_in = pptr() - input;
 	m_crc = crc32(m_crc, m_zlib.next_in, m_zlib.avail_in);
 	while (result = deflate(&m_zlib, Z_NO_FLUSH), m_zlib.avail_in > 0)
@@ -246,7 +246,7 @@ int t_deflate_filter::overflow_compress(int c)
 		assert(m_zlib.avail_out >= 0 && m_zlib.avail_out <= k_buffer_size);
 		if (m_stream.sputn(output, k_buffer_size - m_zlib.avail_out) < k_buffer_size - m_zlib.avail_out)
 			return traits_type::eof();
-		m_zlib.next_out = reinterpret_cast<unsigned char*>(output);
+		m_zlib.next_out = reinterpret_cast<u8*>(output);
 		m_zlib.avail_out = k_buffer_size;
 	}
 	assert(m_zlib.avail_in == 0 && (result == Z_OK || result == Z_BUF_ERROR));
@@ -261,24 +261,24 @@ t_inflate_filter::t_data_error::t_data_error()
 {
 }
 
-int t_inflate_filter::get_char()
+i32 t_inflate_filter::get_char()
 {
 	if (m_zlib.avail_in == 0)
 	{
 		if (m_at_end)
 			return traits_type::eof();
 
-		int count = m_stream.sgetn(get_input_buffer(), k_buffer_size);
+		i32 count = m_stream.sgetn(get_input_buffer(), k_buffer_size);
 
 		if (count < k_buffer_size)
 			m_at_end = true;
-		m_zlib.next_in = reinterpret_cast<unsigned char*>(get_input_buffer());
+		m_zlib.next_in = reinterpret_cast<u8*>(get_input_buffer());
 		m_zlib.avail_in = count;
 		if (m_zlib.avail_in == 0)
 			return traits_type::eof();
 	}
 
-	int result = traits_type::to_int_type(*m_zlib.next_in++);
+	i32 result = traits_type::to_int_type(*m_zlib.next_in++);
 
 	--m_zlib.avail_in;
 	return result;
@@ -310,15 +310,15 @@ t_inflate_filter::t_inflate_filter(std::streambuf& stream, i32 compression)
 
 		setg(output, output, output);
 		setp(0, 0);
-		m_zlib.next_in = reinterpret_cast<unsigned char*>(get_input_buffer());
+		m_zlib.next_in = reinterpret_cast<u8*>(get_input_buffer());
 		m_zlib.avail_in = 0;
-		m_zlib.next_out = reinterpret_cast<unsigned char*>(output);
+		m_zlib.next_out = reinterpret_cast<u8*>(output);
 		m_zlib.avail_out = k_buffer_size;
 		m_zlib.zalloc = 0;
 		m_zlib.zfree = 0;
 		try
 		{
-			int first = get_char();
+			i32 first = get_char();
 
 			if (first == traits_type::eof())
 				throw false;
@@ -327,7 +327,7 @@ t_inflate_filter::t_inflate_filter(std::streambuf& stream, i32 compression)
 				if (first != gz_magic[0])
 					throw false;
 
-				int second = get_char();
+				i32 second = get_char();
 
 				if (second == traits_type::eof())
 					throw false;
@@ -352,15 +352,15 @@ t_inflate_filter::t_inflate_filter(std::streambuf& stream, i32 compression)
 			if (must_get_char() != Z_DEFLATED)
 				throw t_data_error();
 
-			int flags = must_get_char();
+			i32 flags = must_get_char();
 
 			if ((flags & k_reserved) != 0)
 				throw t_data_error();
-			for (int i = 6; i > 0; --i) // time, flags and system
+			for (i32 i = 6; i > 0; --i) // time, flags and system
 				must_get_char();
 			if ((flags & k_extra_field) != 0)
 			{
-				unsigned int length = must_get_char();
+				u32 length = must_get_char();
 
 				length += must_get_char() << 8;
 				while (length-- > 0)
@@ -382,7 +382,7 @@ t_inflate_filter::t_inflate_filter(std::streambuf& stream, i32 compression)
 				must_get_char();
 			}
 
-			int result = inflateInit2(&m_zlib, -MAX_WBITS);
+			i32 result = inflateInit2(&m_zlib, -MAX_WBITS);
 
 			if (result != Z_OK)
 				throw t_data_error();
@@ -405,7 +405,7 @@ t_inflate_filter::~t_inflate_filter()
 
 // Gives back what was read from the other stream and not used. When the compressed data has been
 // read to its end, nothing is given back: what follows it in the buffer is lost.
-int t_inflate_filter::close()
+i32 t_inflate_filter::close()
 {
 	if (!m_is_open)
 		return 0;
@@ -418,12 +418,12 @@ int t_inflate_filter::close()
 	else
 	{
 		if (m_zlib.avail_in > 0)
-			m_stream.pubseekoff(-static_cast<int>(m_zlib.avail_in), std::ios_base::cur, std::ios_base::in);
+			m_stream.pubseekoff(-static_cast<i32>(m_zlib.avail_in), std::ios_base::cur, std::ios_base::in);
 		if (m_is_compressed)
 		{
 			if (m_is_inflating)
 			{
-				int result = inflateEnd(&m_zlib);
+				i32 result = inflateEnd(&m_zlib);
 
 				if (result != Z_OK)
 					return -1;
@@ -438,17 +438,17 @@ int t_inflate_filter::close()
 	return 0;
 }
 
-int t_inflate_filter::underflow()
+i32 t_inflate_filter::underflow()
 {
 	if (m_compression == k_uncompressed)
 		return underflow_raw();
 	return underflow_compress();
 }
 
-int t_inflate_filter::underflow_raw()
+i32 t_inflate_filter::underflow_raw()
 {
 	char* buffer = get_input_buffer();
-	int   count = m_stream.sgetn(buffer, 2 * k_buffer_size);
+	i32   count = m_stream.sgetn(buffer, 2 * k_buffer_size);
 
 	if (count < 2 * k_buffer_size)
 		m_at_end = true;
@@ -461,7 +461,7 @@ int t_inflate_filter::underflow_raw()
 // The checksum and the size at the end are read, but nothing compares them. The checksum that is
 // counted here would often be wrong too: if a buffer of input does not fill the output, the next
 // round counts the same bytes once more.
-int t_inflate_filter::underflow_compress()
+i32 t_inflate_filter::underflow_compress()
 {
 	char* input = get_input_buffer();
 	char* output = get_output_buffer();
@@ -473,11 +473,11 @@ int t_inflate_filter::underflow_compress()
 	{
 		if (m_zlib.avail_in == 0)
 		{
-			int count = m_stream.sgetn(input, k_buffer_size);
+			i32 count = m_stream.sgetn(input, k_buffer_size);
 
 			if (count < k_buffer_size)
 				m_at_end = true;
-			m_zlib.next_in = reinterpret_cast<unsigned char*>(input);
+			m_zlib.next_in = reinterpret_cast<u8*>(input);
 			m_zlib.avail_in = count;
 		}
 		if (m_zlib.avail_in > 0)
@@ -486,7 +486,7 @@ int t_inflate_filter::underflow_compress()
 			{
 				if (m_is_inflating)
 				{
-					int result = inflate(&m_zlib, Z_SYNC_FLUSH);
+					i32 result = inflate(&m_zlib, Z_SYNC_FLUSH);
 
 					switch (result)
 					{
@@ -494,7 +494,7 @@ int t_inflate_filter::underflow_compress()
 						throw t_data_error();
 					}
 					m_crc = crc32(m_crc, m_zlib.next_out - (k_buffer_size - m_zlib.avail_out),
-					              k_buffer_size - m_zlib.avail_out);
+                   k_buffer_size - m_zlib.avail_out);
 					if (result == Z_STREAM_END)
 					{
 						result = inflateEnd(&m_zlib);
@@ -511,7 +511,7 @@ int t_inflate_filter::underflow_compress()
 			}
 			else
 			{
-				unsigned int count = m_zlib.avail_in < m_zlib.avail_out ? m_zlib.avail_in : m_zlib.avail_out;
+				u32 count = m_zlib.avail_in < m_zlib.avail_out ? m_zlib.avail_in : m_zlib.avail_out;
 
 				memcpy(m_zlib.next_out, m_zlib.next_in, count);
 				m_zlib.next_in += count;
@@ -522,7 +522,7 @@ int t_inflate_filter::underflow_compress()
 		}
 	}
 	setg(output, output, output - m_zlib.avail_out + k_buffer_size);
-	m_zlib.next_out = reinterpret_cast<unsigned char*>(output);
+	m_zlib.next_out = reinterpret_cast<u8*>(output);
 	m_zlib.avail_out = k_buffer_size;
 	return egptr() > eback() ? traits_type::to_int_type(*gptr()) : traits_type::eof();
 }

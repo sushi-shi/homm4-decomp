@@ -5,6 +5,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "memory_buffer.h"
 #include "resource_traits.h"

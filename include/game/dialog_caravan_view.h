@@ -3,6 +3,7 @@
 #ifndef DIALOG_CARAVAN_VIEW_H
 #define DIALOG_CARAVAN_VIEW_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -43,15 +44,15 @@ private:
 		t_counted_ptr<t_creature_info_window> creatures;
 	};
 
-	void add_caravans_for_town(t_town* town, int excluded_player); // -1000 excludes nobody
+	void add_caravans_for_town(t_town* town, i32 excluded_player); // -1000 excludes nobody
 	void close_clicked(t_button* button);
-	void scroll(t_scrollbar* scrollbar, int position);
-	void selection_changed(t_creature_info_window* window, int slot, int index);
-	void update_visible(int index);
+	void scroll(t_scrollbar* scrollbar, i32 position);
+	void selection_changed(t_creature_info_window* window, i32 slot, i32 index);
+	void update_visible(i32 index);
 
 	t_cached_ptr<t_bitmap_group>  m_bitmaps;
 	std::vector<t_caravan const*> m_caravans;
-	int                           m_position; // of the first caravan that is shown
+	i32                           m_position; // of the first caravan that is shown
 	t_cached_ptr<t_bitmap_group>  m_banners;
 	t_adventure_map&              m_map;
 	t_counted_ptr<t_town>         m_town;

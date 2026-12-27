@@ -5,6 +5,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 
 class t_obelisk_marker
@@ -14,7 +15,7 @@ public:
 		: m_radius(0)
 	{
 	}
-	t_obelisk_marker(t_level_map_point_2d const& position, unsigned short radius)
+	t_obelisk_marker(t_level_map_point_2d const& position, u16 radius)
 		: m_position(position), m_radius(radius)
 	{
 	}
@@ -23,7 +24,7 @@ public:
 	{
 		return m_position;
 	}
-	unsigned short get_radius() const
+	u16 get_radius() const
 	{
 		return m_radius;
 	}
@@ -32,7 +33,7 @@ public:
 
 private:
 	t_level_map_point_2d m_position;
-	unsigned short       m_radius;
+	u16       m_radius;
 };
 
 #endif

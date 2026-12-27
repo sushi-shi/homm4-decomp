@@ -48,9 +48,9 @@ namespace
 	static_assert(sizeof(void (t_window::*)()) == 8 && sizeof(void (t_hero::*)()) == 12);
 
 	// The library of Visual C++ 6.0, of which nearly every class of the game has a member.
-	static_assert(sizeof(std::string) == 16 && sizeof(std::vector<int>) == 16 && sizeof(std::list<int>) == 12);
-	static_assert(sizeof(std::map<int, int>) == 16 && sizeof(std::set<int>) == 16 && sizeof(std::deque<int>) == 48);
-	static_assert(sizeof(std::pair<char, int>) == 8 && sizeof(std::bitset<6>) == 4);
+	static_assert(sizeof(std::string) == 16 && sizeof(std::vector<i32>) == 16 && sizeof(std::list<i32>) == 12);
+	static_assert(sizeof(std::map<i32, i32>) == 16 && sizeof(std::set<i32>) == 16 && sizeof(std::deque<i32>) == 48);
+	static_assert(sizeof(std::pair<char, i32>) == 8 && sizeof(std::bitset<6>) == 4);
 
 	// get<type>(stream) and put(stream, value) copy these as they are. All other types that go through them are numbers.
 	static_assert(sizeof(t_screen_point) == 8 && sizeof(t_map_point_2d) == 8 && sizeof(t_map_point_3d) == 12);

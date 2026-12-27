@@ -2,7 +2,9 @@
 #ifndef OBELISK_COLOR_H
 #define OBELISK_COLOR_H
 
-enum t_obelisk_color : int
+#include "fixed_ints.h"
+
+enum t_obelisk_color : i32
 {
 	k_obelisk_gold,
 	k_obelisk_red,

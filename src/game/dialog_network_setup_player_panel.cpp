@@ -19,7 +19,7 @@
 #include "toggle_button.h"
 #include "town_type.h"
 
-static int const k_team_count = 6;
+static i32 const k_team_count = 6;
 
 static bool g_frame_names_ready = false;
 static t_bitmap_group_cache const k_flags("icons.flags.38");
@@ -120,7 +120,7 @@ t_button* t_network_setup::t_player_panel::get_alignment_down_button() const
 	return m_alignment_down_button;
 }
 
-int t_network_setup::t_player_panel::get_alignment() const
+i32 t_network_setup::t_player_panel::get_alignment() const
 {
 	return m_alignment;
 }
@@ -170,12 +170,12 @@ bool t_network_setup::t_player_panel::write(std::streambuf& stream) const
 	put(stream, m_color);
 	stream << m_team;
 
-	int count = m_alignments.size();
+	i32 count = m_alignments.size();
 
 	stream << count;
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
-		int alignment = m_alignments[i];
+		i32 alignment = m_alignments[i];
 
 		stream << alignment;
 	}
@@ -205,13 +205,13 @@ bool t_network_setup::t_player_panel::read(std::streambuf& stream)
 	stream >> m_team;
 	set_team(m_team);
 
-	int count;
+	i32 count;
 
 	stream >> count;
 	m_alignments.resize(count);
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
-		int alignment;
+		i32 alignment;
 
 		stream >> alignment;
 		m_alignments[i] = alignment;
@@ -354,13 +354,13 @@ void t_network_setup::t_player_panel::previous_alignment()
 }
 
 // Both tests of the number say the same. One below 0 does not pass either: size() is unsigned.
-void t_network_setup::t_player_panel::select_alignment(int index)
+void t_network_setup::t_player_panel::select_alignment(i32 index)
 {
 	if (m_alignments.size() <= index || index >= m_alignments.size())
 		return;
 	m_alignment = index;
 
-	int alignment = m_alignments[index];
+	i32 alignment = m_alignments[index];
 
 	initialize_frame_names();
 	if (alignment == k_town_none)
@@ -372,7 +372,7 @@ void t_network_setup::t_player_panel::select_alignment(int index)
 void t_network_setup::t_player_panel::set_alignments(t_town_type_set alignments)
 {
 	clear_alignments();
-	for (int i = 0; i < k_town_type_count; i++)
+	for (i32 i = 0; i < k_town_type_count; i++)
 	{
 		if (alignments.test(i))
 			m_alignments.push_back(i);
@@ -391,7 +391,7 @@ void t_network_setup::t_player_panel::set_alignments(t_town_type_set alignments)
 	}
 }
 
-void t_network_setup::t_player_panel::add_alignment(int alignment)
+void t_network_setup::t_player_panel::add_alignment(i32 alignment)
 {
 	m_alignments.push_back(alignment);
 }
@@ -418,7 +418,7 @@ void t_network_setup::t_player_panel::set_color(t_player_color color)
 }
 
 // Retail bug: the frame of the team after the last one has no name.
-void t_network_setup::t_player_panel::set_team(int team)
+void t_network_setup::t_player_panel::set_team(i32 team)
 {
 	initialize_frame_names();
 	if (team <= k_team_count)

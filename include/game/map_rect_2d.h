@@ -2,6 +2,7 @@
 #ifndef MAP_RECT_2D_H
 #define MAP_RECT_2D_H
 
+#include "fixed_ints.h"
 #include "map_point_2d.h"
 
 struct t_map_rect_2d
@@ -13,32 +14,32 @@ struct t_map_rect_2d
 		: top_left(new_top_left), bottom_right(new_top_left.row + size.row, new_top_left.column + size.column)
 	{
 	}
-	t_map_rect_2d(int new_top, int new_left, int new_bottom, int new_right)
+	t_map_rect_2d(i32 new_top, i32 new_left, i32 new_bottom, i32 new_right)
 		: top_left(new_top, new_left), bottom_right(new_bottom, new_right)
 	{
 	}
 
-	int bottom() const
+	i32 bottom() const
 	{
 		return bottom_right.row;
 	}
-	int left() const
+	i32 left() const
 	{
 		return top_left.column;
 	}
-	int right() const
+	i32 right() const
 	{
 		return bottom_right.column;
 	}
-	int top() const
+	i32 top() const
 	{
 		return top_left.row;
 	}
-	int height() const
+	i32 height() const
 	{
 		return bottom_right.row - top_left.row;
 	}
-	int width() const
+	i32 width() const
 	{
 		return bottom_right.column - top_left.column;
 	}
@@ -81,9 +82,9 @@ inline bool intersect(t_map_rect_2d const& left, t_map_rect_2d const& right)
 inline t_map_rect_2d intersection(t_map_rect_2d const& left, t_map_rect_2d const& right)
 {
 	return t_map_rect_2d(left.top() > right.top() ? left.top() : right.top(),
-	                     left.left() > right.left() ? left.left() : right.left(),
-	                     left.bottom() < right.bottom() ? left.bottom() : right.bottom(),
-	                     left.right() < right.right() ? left.right() : right.right());
+                      left.left() > right.left() ? left.left() : right.left(),
+                      left.bottom() < right.bottom() ? left.bottom() : right.bottom(),
+                      left.right() < right.right() ? left.right() : right.right());
 }
 
 // Around both.

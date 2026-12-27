@@ -7,6 +7,7 @@
 #include <utility>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "resource_traits.h"
 #include "table.h"
 
@@ -30,7 +31,7 @@ public:
 
 	t_string_table_const_iterator begin() const;
 	t_string_table_const_iterator end() const;
-	unsigned int                  size() const
+	u32                  size() const
 	{
 		return m_index.size();
 	}
@@ -38,12 +39,12 @@ public:
 private:
 	friend class t_string_table_const_iterator;
 
-	static std::vector<unsigned int> create_index_vector(t_table const& table);
+	static std::vector<u32> create_index_vector(t_table const& table);
 
-	unsigned int const* do_find(std::string const& key) const;
+	u32 const* do_find(std::string const& key) const;
 
 	t_table                   m_table;
-	std::vector<unsigned int> m_index;      // the rows in the order of their first strings
+	std::vector<u32> m_index;               // the rows in the order of their first strings
 };
 
 template <>
@@ -59,7 +60,7 @@ public:
 class t_string_table_const_iterator
 {
 public:
-	t_string_table_const_iterator(t_string_table const& table, unsigned int index)
+	t_string_table_const_iterator(t_string_table const& table, u32 index)
 		: m_table(&table), m_index(index)
 	{
 	}
@@ -69,7 +70,7 @@ public:
 		m_index++;
 		return *this;
 	}
-	t_string_table_const_iterator operator++(int)
+	t_string_table_const_iterator operator++(i32)
 	{
 		t_string_table_const_iterator result = *this;
 
@@ -88,7 +89,7 @@ public:
 
 private:
 	t_string_table const* m_table;
-	unsigned int          m_index;
+	u32          m_index;
 };
 
 inline bool operator==(t_string_table_const_iterator const& left, t_string_table_const_iterator const& right)

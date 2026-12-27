@@ -11,7 +11,7 @@
 #include "text_window.h"
 #include "tile_size.h"
 
-static int const k_line_height = 28;
+static i32 const k_line_height = 28;
 
 static t_bitmap_group_cache k_prologue_800("dialog.win_lose.prologue_800");
 static t_bitmap_group_cache k_prologue_1024("dialog.win_lose.prologue_1024");
@@ -48,7 +48,7 @@ void t_cinematic_window::end(t_window* window)
 }
 
 void t_cinematic_window::init_bink(t_window* parent, std::string name, std::string loop_name, std::string text,
-                                   t_cinematic_frame frame, bool selects_sound_track, int sound_track)
+                                   t_cinematic_frame frame, bool selects_sound_track, i32 sound_track)
 {
 	t_cached_ptr<t_bitmap_group> bitmaps;
 	t_screen_rect                rect;
@@ -125,19 +125,19 @@ void t_cinematic_window::init_bink(t_window* parent, std::string name, std::stri
 		layer = bitmaps->find("voice_over");
 		rect = layer->get_rect();
 
-		int line_count = rect.height() / k_line_height;
+		i32 line_count = rect.height() / k_line_height;
 
 		m_text_window = new t_scrolling_text_window(get_font(rect.height() / line_count), rect, this, text,
-		                                            t_pixel_24(0, 0, 0), m_bink_window->get_bink_wrapper()->get_total_time());
+                                              t_pixel_24(0, 0, 0), m_bink_window->get_bink_wrapper()->get_total_time());
 	}
 }
 
-void t_cinematic_window::init_text_only(std::string const& text, t_screen_rect const& rect, int time,
+void t_cinematic_window::init_text_only(std::string const& text, t_screen_rect const& rect, i32 time,
                                         t_pixel_24 const& color, bool has_drop_shadow, t_pixel_24 const& drop_shadow_color)
 {
 	if (!text.empty())
 	{
-		int line_count = rect.height() / k_line_height;
+		i32 line_count = rect.height() / k_line_height;
 
 		m_text_window = new t_scrolling_text_window(get_font(rect.height() / line_count), rect, this, text, color, time);
 		if (has_drop_shadow)

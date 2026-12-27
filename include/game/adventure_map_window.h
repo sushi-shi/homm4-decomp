@@ -2,6 +2,7 @@
 #ifndef ADVENTURE_MAP_WINDOW_H
 #define ADVENTURE_MAP_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "bitmap_cursor.h"
 #include "cached_ptr.h"
@@ -41,11 +42,11 @@ public:
 	virtual void paint(t_paint_surface& surface);
 
 protected:
-	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
+	virtual t_shared_ptr<t_abstract_bitmap<u16> > create_back_buffer(t_screen_point const& size);
 	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
-	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size);
+	virtual void on_view_moved(i32 level, t_screen_point const& pos, t_screen_point const& size);
 
-	t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer;
+	t_shared_ptr<t_dib_section<u16> > m_back_buffer;
 	t_adventure_frame*                           m_frame;
 	t_counted_ptr<t_adventure_map>               m_adventure_map;
 };
@@ -56,7 +57,7 @@ public:
 	t_adventure_map_window(t_screen_rect const& rect, t_adventure_frame* frame);
 	virtual ~t_adventure_map_window();
 
-	int                    adv_object_hit_test(t_screen_point const& point) const; // -1 for none
+	i32                    adv_object_hit_test(t_screen_point const& point) const; // -1 for none
 	void                   check_enemy_attack(t_army* army, t_handler handler);
 	void                   clear_enemy_attack();
 	void                   clear_spell_targeter();
@@ -117,7 +118,7 @@ public:
 	bool                   use_boat_cursors() const;
 
 protected:
-	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
+	virtual t_shared_ptr<t_abstract_bitmap<u16> > create_back_buffer(t_screen_point const& size);
 	void                                                     drag(t_screen_point point);
 	bool                   get_bridge_point(t_screen_point const& point, t_adv_map_point& result) const;
 	t_bitmap_cursor const& get_move_cursor(t_adventure_path_point const& point) const;
@@ -126,7 +127,7 @@ protected:
 	bool                   get_path_point(t_screen_point const& point, t_adventure_path_point& result) const;
 	bool                   hidden_by_fog_of_war(t_adventure_object const& object) const;
 	virtual void           on_rects_dirtied(std::vector<t_screen_rect> const& rects);
-	virtual void           on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size);
+	virtual void           on_view_moved(i32 level, t_screen_point const& pos, t_screen_point const& size);
 	void                   update_cursor(t_screen_point point);
 
 	t_bitmap_cursor                              m_activate_cursor;
@@ -134,7 +135,7 @@ protected:
 	t_bitmap_cursor                              m_anchor_cursor; // for a ship at the coast
 	t_bitmap_cursor                              m_attack_cursor;
 	t_counted_ptr<t_army>                        m_enemy_army; // that moves or attacks now
-	t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer; // hides that of the base, which stays empty here
+	t_shared_ptr<t_dib_section<u16> > m_back_buffer; // hides that of the base, which stays empty here
 	bool                                         m_is_dragging; // the mouse pulls the map
 	t_screen_point                               m_drag_point;  // on the screen
 	t_counted_ptr<t_army_mover>                  m_object_mover;

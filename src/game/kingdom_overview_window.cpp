@@ -91,7 +91,7 @@ namespace
 
 	t_ring_place const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
 
-	int const k_ring_count = ELEMENTS_OF(k_ring_positions);
+	i32 const k_ring_count = ELEMENTS_OF(k_ring_positions);
 
 	// The creatures that a town can hire, in a row of rings.
 	class t_town_creature_window : public t_window
@@ -113,9 +113,9 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 	t_screen_point               offset;
 	t_screen_point               portrait_point;
 	std::string                  ring_name;
-	int                          row;
-	int                          column;
-	int                          i;
+	i32                          row;
+	i32                          column;
+	i32                          i;
 
 	for (row = 0; row < k_ring_rows; row++)
 	{
@@ -172,9 +172,9 @@ void t_center_map_window::paint(t_paint_surface& surface)
 	surface.draw_direct(t_screen_point(0, 0), *m_back_buffer, m_back_buffer->get_rect());
 }
 
-t_shared_ptr<t_abstract_bitmap<unsigned short> > t_center_map_window::create_back_buffer(t_screen_point const& size)
+t_shared_ptr<t_abstract_bitmap<u16> > t_center_map_window::create_back_buffer(t_screen_point const& size)
 {
-	m_back_buffer = new t_dib_section<unsigned short>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
+	m_back_buffer = new t_dib_section<u16>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
 	return m_back_buffer;
 }
 
@@ -188,7 +188,7 @@ void t_center_map_window::on_size_change(t_screen_rect const& rect)
 	resize(rect.size());
 }
 
-void t_center_map_window::on_view_level_changed(int level)
+void t_center_map_window::on_view_level_changed(i32 level)
 {
 }
 
@@ -240,13 +240,13 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	text_window->set_center_horizontal();
 
 	t_adventure_map*        map = frame->get_map();
-	int                     day = map->get_day();
+	i32                     day = map->get_day();
 	std::string             name;
 	t_material_array const& funds = player->get_funds();
 	t_material_array const& income = player->get_income(day);
 	t_help_block const&     material_help = get_help_block("material_display");
 
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_material_count; i++)
 	{
@@ -270,7 +270,7 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 		rect = m_layout->find(name)->get_rect();
 		text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 		text = format_string("%s/%s", abbreviate_number(income[i], *text_window->get_font(), text_window->get_width()).c_str(),
-		                     k_text_day.c_str());
+                       k_text_day.c_str());
 		text_window->set_text(text);
 		text_window->set_center_horizontal();
 	}
@@ -306,7 +306,7 @@ void t_kingdom_overview_window::create_army_list_screen()
 {
 	t_screen_rect         rect = m_layout->find("views")->get_rect();
 	t_bitmap_layer const* layer;
-	int                   i;
+	i32                   i;
 
 	m_army_layout = k_kingdom_overview_army_list_bitmaps.get();
 	m_army_list_window = new t_window(rect, k_invisible, this);
@@ -327,7 +327,7 @@ void t_kingdom_overview_window::create_army_list_screen()
 	m_army_highlight = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_army_list_window);
 }
 
-void t_kingdom_overview_window::create_army_frame(t_army* army, int index)
+void t_kingdom_overview_window::create_army_frame(t_army* army, i32 index)
 {
 	t_screen_point         origin(0, 0);
 	t_creature_array&      creatures = army->get_creatures();
@@ -391,10 +391,10 @@ void t_kingdom_overview_window::create_army_frame(t_army* army, int index)
 }
 
 // Shows the part of the image of a bar that the value makes of the maximum.
-static void set_bar_height(int value, int maximum, t_window* bar, t_window* image, t_window* window)
+static void set_bar_height(i32 value, i32 maximum, t_window* bar, t_window* image, t_window* window)
 {
-	int           height = image->get_height();
-	int           bar_height = value * height / maximum;
+	i32           height = image->get_height();
+	i32           bar_height = value * height / maximum;
 	t_screen_rect rect = bar->get_screen_rect();
 
 	if (bar_height > height)
@@ -411,7 +411,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	t_screen_rect     rect;
 	t_screen_point    origin(0, 0);
 	t_screen_point    position; // Unused
-	int               value = army->get_movement();
+	i32               value = army->get_movement();
 
 	if (value < army->get_next_step_cost())
 		value = 0;
@@ -430,7 +430,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	// scale from 100 to 18000.
 	value = army->get_creatures().get_experience_value();
 	value = (log(value) - log(100.0)) * 1000.0;
-	int maximum = (log(18000.0) - log(100.0)) * 1000.0;
+	i32 maximum = (log(18000.0) - log(100.0)) * 1000.0;
 
 	t_bitmap_layer const* experience_layer = m_army_layout->find("mana_bar");
 
@@ -453,7 +453,7 @@ void t_kingdom_overview_window::clear_army_list()
 }
 
 // Retail bug: the frame around the selected army stays where it is when the list moves.
-void t_kingdom_overview_window::show_army_list_screen(int position)
+void t_kingdom_overview_window::show_army_list_screen(i32 position)
 {
 	t_screen_point point(0, 0);
 
@@ -463,9 +463,9 @@ void t_kingdom_overview_window::show_army_list_screen(int position)
 	m_first_visible_army = position;
 
 	std::string name;
-	int         count = 0;
+	i32         count = 0;
 
-	for (int i = 0; i < m_army_frames.size(); i++)
+	for (i32 i = 0; i < m_army_frames.size(); i++)
 	{
 		if (i >= position && count < k_visible_armies)
 		{
@@ -479,7 +479,7 @@ void t_kingdom_overview_window::show_army_list_screen(int position)
 			m_army_frames[i]->set_visible(false);
 	}
 
-	int limit = 0;
+	i32 limit = 0;
 
 	if (m_army_frames.size() > k_visible_armies)
 	{
@@ -507,7 +507,7 @@ void t_kingdom_overview_window::hide_army_list_screen()
 	m_army_list_window->set_visible(false);
 }
 
-void t_kingdom_overview_window::army_list_scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_kingdom_overview_window::army_list_scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	show_army_list_screen(position);
 }
@@ -589,9 +589,9 @@ void t_kingdom_overview_window::create_hero_list_screen()
 
 	t_army_array&  armies = *m_player->get_armies();
 	t_screen_point point(0, 0);
-	int            index = 0;
-	int            i;
-	int            slot;
+	i32            index = 0;
+	i32            i;
+	i32            slot;
 	t_hero*        hero;
 
 	for (i = 0; i < armies.size(); i++)
@@ -685,7 +685,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 		hero_portrait_clicked(0, 0);
 }
 
-void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_point_2d position, int index)
+void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_point_2d position, i32 index)
 {
 	t_screen_rect         portrait_rect = m_hero_layout->find("hero_portrait")->get_rect();
 	t_screen_rect         rect = m_hero_layout->find("hero_1")->get_rect();
@@ -697,8 +697,8 @@ void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_poin
 	t_bitmap_layer const* layer;
 	t_window*             image;
 	t_text_window*        text_window;
-	int                   count;
-	int                   i;
+	i32                   count;
+	i32                   i;
 
 	button->set_click_handler(
 		add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::hero_portrait_clicked), index));
@@ -755,10 +755,10 @@ void t_kingdom_overview_window::create_skill_frames()
 	t_screen_rect  rect;
 	std::string    name;
 	t_screen_point origin(0, 0);
-	int            columns[k_skill_columns];
-	int            rows[k_skill_rows];
-	int            row;
-	int            column;
+	i32            columns[k_skill_columns];
+	i32            rows[k_skill_rows];
+	i32            row;
+	i32            column;
 
 	rect = m_hero_layout->find("skill_1")->get_rect();
 	columns[0] = rect.left;
@@ -788,8 +788,8 @@ void t_kingdom_overview_window::create_skill_frames()
 
 void t_kingdom_overview_window::clear_hero_list()
 {
-	int row;
-	int column;
+	i32 row;
+	i32 column;
 
 	m_hero_list_window->close();
 	m_hero_list_window = 0;
@@ -817,17 +817,17 @@ void t_kingdom_overview_window::clear_hero_list()
 
 void t_kingdom_overview_window::show_skill_frames(t_hero const* hero)
 {
-	int          counts[k_skill_rows];
-	int          rows[k_primary_skill_count];
-	int          row;
-	int          column;
+	i32          counts[k_skill_rows];
+	i32          rows[k_primary_skill_count];
+	i32          row;
+	i32          column;
 	t_skill_type type;
 
 	memset(counts, 0, sizeof(counts));
 	for (type = t_skill_type(0); type < k_primary_skill_count; enum_incr(type))
 		rows[type] = -1;
 
-	int row_count = 0;
+	i32 row_count = 0;
 
 	for (type = t_skill_type(0); type < k_skill_type_count; enum_incr(type))
 	{
@@ -862,7 +862,7 @@ void t_kingdom_overview_window::show_skill_frames(t_hero const* hero)
 
 // Retail bug: a player without heroes keeps the scrollbar of the list that was open before, and it
 // still moves that list.
-void t_kingdom_overview_window::show_hero_list_screen(int position)
+void t_kingdom_overview_window::show_hero_list_screen(i32 position)
 {
 	t_screen_point point(0, 0);
 
@@ -874,9 +874,9 @@ void t_kingdom_overview_window::show_hero_list_screen(int position)
 	m_first_visible_hero = position;
 
 	std::string name;
-	int         count = 0;
+	i32         count = 0;
 
-	for (int i = 0; i < m_hero_frames.size(); i++)
+	for (i32 i = 0; i < m_hero_frames.size(); i++)
 	{
 		if (i >= position && count < k_visible_heroes)
 		{
@@ -890,7 +890,7 @@ void t_kingdom_overview_window::show_hero_list_screen(int position)
 			m_hero_frames[i]->set_visible(false);
 	}
 
-	int limit = 0;
+	i32 limit = 0;
 
 	if (m_hero_frames.size() > k_visible_heroes)
 	{
@@ -917,15 +917,15 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 {
 	std::string text;
 	bool        is_ranged = hero->has_ability(k_ability_ranged);
-	int         artifact_damage = get_artifact_damage(*hero, is_ranged);
+	i32         artifact_damage = get_artifact_damage(*hero, is_ranged);
 
 	// Retail bug: the damage is that of a hero of level 0 or 1, for a flag is taken for the level.
 #if HOMM4_FIX_BUGS
-	int damage_low = hero->get_damage_low() + artifact_damage;
-	int damage_high = hero->get_damage_high() + artifact_damage;
+	i32 damage_low = hero->get_damage_low() + artifact_damage;
+	i32 damage_high = hero->get_damage_high() + artifact_damage;
 #else
-	int damage_low = hero->get_damage_low(is_ranged) + artifact_damage;
-	int damage_high = hero->get_damage_high(is_ranged) + artifact_damage;
+	i32 damage_low = hero->get_damage_low(is_ranged) + artifact_damage;
+	i32 damage_high = hero->get_damage_high(is_ranged) + artifact_damage;
 #endif
 
 	m_damage_text->set_text(format_string("%i-%i", damage_low, damage_high));
@@ -944,31 +944,31 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 #endif
 
 	std::string help;
-	int         needed_experience = hero->get_experience_needed_for_next_level();
+	i32         needed_experience = hero->get_experience_needed_for_next_level();
 
 	if (needed_experience != 0)
 		help = replace_keywords(get_element_help("shared", "show_experience"), "%amount",
-		                        format_string("%d", needed_experience));
+                          format_string("%d", needed_experience));
 	else
 		help = get_element_help("shared", "show_experience_full");
 	m_experience_icon->set_right_click_text(help);
 	m_speed_text->set_text(format_string("%i", hero->get_speed()));
 	if (army != 0)
 	{
-		int max_movement = army->get_max_movement(*hero) / 100;
-		int movement = army->get_movement(*hero) / 100;
+		i32 max_movement = army->get_max_movement(*hero) / 100;
+		i32 movement = army->get_movement(*hero) / 100;
 
 		m_movement_text->set_text(format_string("%i\n(%i)", movement, max_movement));
 	}
 	else
 		m_movement_text->set_text("");
 
-	int luck = hero->get_luck();
+	i32 luck = hero->get_luck();
 
 	m_luck_text->set_text(format_string("%i", luck));
 	m_luck_window->set_value(luck);
 
-	int morale;
+	i32 morale;
 
 	if (army != 0)
 		morale = hero->get_morale(*army);
@@ -983,7 +983,7 @@ void t_kingdom_overview_window::hide_hero_list_screen()
 	m_hero_list_window->set_visible(false);
 }
 
-void t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	show_hero_list_screen(position);
 }
@@ -992,7 +992,7 @@ void t_kingdom_overview_window::create_town_list_screen()
 {
 	t_screen_rect  rect = m_layout->find("views")->get_rect();
 	t_screen_point point(0, 0);
-	int            i;
+	i32            i;
 
 	m_town_layout = k_kingdom_overview_town_list_bitmaps.get();
 	m_town_list_window = new t_window(rect, k_invisible, this);
@@ -1070,7 +1070,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 
 	std::string text;
 
-	int gold = town->get_gold_production();
+	i32 gold = town->get_gold_production();
 
 	text = format_string("%d", gold);
 	rect = m_town_layout->find("gold_text")->get_rect();
@@ -1123,7 +1123,7 @@ void t_kingdom_overview_window::clear_town_list()
 	m_town_frames.clear();
 }
 
-void t_kingdom_overview_window::show_town_list_screen(int position)
+void t_kingdom_overview_window::show_town_list_screen(i32 position)
 {
 	t_screen_point point(0, 0);
 
@@ -1133,9 +1133,9 @@ void t_kingdom_overview_window::show_town_list_screen(int position)
 	m_first_visible_town = position;
 
 	std::string name;
-	int         count = 0;
+	i32         count = 0;
 
-	for (int i = 0; i < m_town_frames.size(); i++)
+	for (i32 i = 0; i < m_town_frames.size(); i++)
 	{
 		if (i >= position && count < k_visible_towns)
 		{
@@ -1149,7 +1149,7 @@ void t_kingdom_overview_window::show_town_list_screen(int position)
 			m_town_frames[i]->set_visible(false);
 	}
 
-	int limit = 0;
+	i32 limit = 0;
 
 	if (m_town_frames.size() > k_visible_towns)
 	{
@@ -1172,7 +1172,7 @@ void t_kingdom_overview_window::show_town_list_screen(int position)
 #endif
 }
 
-void t_kingdom_overview_window::town_list_scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_kingdom_overview_window::town_list_scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	show_town_list_screen(position);
 }
@@ -1257,7 +1257,7 @@ void t_kingdom_overview_window::town_image_double_clicked(t_button* button, t_to
 	window->trigger_temporary_army_events();
 }
 
-void t_kingdom_overview_window::army_leader_clicked(t_button* button, t_army* army, int index)
+void t_kingdom_overview_window::army_leader_clicked(t_button* button, t_army* army, i32 index)
 {
 	t_level_map_point_2d position = army->get_position();
 	t_adventure_map*     map = m_frame->get_map();
@@ -1270,7 +1270,7 @@ void t_kingdom_overview_window::army_leader_clicked(t_button* button, t_army* ar
 	t_screen_point offset = m_army_layout->find("army_frame_highlight")->get_rect().top_left()
 	                      - m_army_layout->find("army_1")->get_rect().top_left();
 
-	int row = index - m_first_visible_army;
+	i32 row = index - m_first_visible_army;
 
 	offset += m_army_layout->find(format_string("army_%d", row + 1))->get_rect().top_left();
 	m_army_highlight->move(offset);
@@ -1282,11 +1282,11 @@ void t_kingdom_overview_window::army_leader_double_clicked(t_button* button, t_a
 	close_click(button);
 }
 
-void t_kingdom_overview_window::hero_portrait_clicked(t_button* button, int index)
+void t_kingdom_overview_window::hero_portrait_clicked(t_button* button, i32 index)
 {
 	t_creature_array* army = m_hero_armies[index];
 	t_hero*           hero = m_heroes[index];
-	int               i;
+	i32               i;
 
 	m_selected_hero = index;
 
@@ -1306,7 +1306,7 @@ void t_kingdom_overview_window::hero_portrait_clicked(t_button* button, int inde
 	show_skill_frames(hero);
 }
 
-void t_kingdom_overview_window::hero_portrait_double_clicked(t_button* button, int index)
+void t_kingdom_overview_window::hero_portrait_double_clicked(t_button* button, i32 index)
 {
 	if (m_hero_armies[index]->select_on_map())
 		close_click(button);
@@ -1336,11 +1336,11 @@ void t_kingdom_overview_window::on_armies_changed()
 
 	bool army_list_is_visible = m_army_list_window->is_visible();
 	bool hero_list_is_visible = m_hero_list_window->is_visible();
-	int  first_visible_army = m_first_visible_army;
-	int  selected_army = m_selected_army;
-	int  first_visible_hero = m_first_visible_hero;
-	int  selected_hero = m_selected_hero;
-	int  position = m_scrollbar->get_position();
+	i32  first_visible_army = m_first_visible_army;
+	i32  selected_army = m_selected_army;
+	i32  first_visible_hero = m_first_visible_hero;
+	i32  selected_hero = m_selected_hero;
+	i32  position = m_scrollbar->get_position();
 
 	clear_army_list();
 	clear_hero_list();
@@ -1358,7 +1358,7 @@ void t_kingdom_overview_window::on_armies_changed()
 		// The list can be shorter now, and the army must be one of those that are shown.
 		if (m_army_frames.size() > 0 && m_player->get_armies()->size() > 0)
 		{
-			if (selected_army > static_cast<int>(m_player->get_armies()->size()) - 1)
+			if (selected_army > static_cast<i32>(m_player->get_armies()->size()) - 1)
 				selected_army = m_player->get_armies()->size() - 1;
 			if (selected_army < m_first_visible_army || selected_army >= m_first_visible_army + k_visible_armies)
 				selected_army = m_first_visible_army;
@@ -1379,7 +1379,7 @@ void t_kingdom_overview_window::on_armies_changed()
 			position = m_heroes.size() - k_visible_heroes;
 		m_scrollbar->set_position(position);
 #if HOMM4_FIX_BUGS
-		if (selected_hero > static_cast<int>(m_heroes.size()) - 1)
+		if (selected_hero > static_cast<i32>(m_heroes.size()) - 1)
 			selected_hero = m_heroes.size() - 1;
 		if (selected_hero >= 0)
 			hero_portrait_clicked(0, selected_hero);
@@ -1402,10 +1402,10 @@ void t_kingdom_overview_window::on_towns_changed()
 
 	bool town_list_is_visible = m_town_list_window->is_visible();
 	bool hero_list_is_visible = m_hero_list_window->is_visible();
-	int  first_visible_town = m_first_visible_town;
-	int  first_visible_hero = m_first_visible_hero;
-	int  selected_hero = m_selected_hero;
-	int  position = m_scrollbar->get_position();
+	i32  first_visible_town = m_first_visible_town;
+	i32  first_visible_hero = m_first_visible_hero;
+	i32  selected_hero = m_selected_hero;
+	i32  position = m_scrollbar->get_position();
 
 	clear_town_list();
 	clear_hero_list();
@@ -1429,7 +1429,7 @@ void t_kingdom_overview_window::on_towns_changed()
 			position = m_heroes.size() - k_visible_heroes;
 		m_scrollbar->set_position(position);
 #if HOMM4_FIX_BUGS
-		if (selected_hero > static_cast<int>(m_heroes.size()) - 1)
+		if (selected_hero > static_cast<i32>(m_heroes.size()) - 1)
 			selected_hero = m_heroes.size() - 1;
 		if (selected_hero >= 0)
 			hero_portrait_clicked(0, selected_hero);

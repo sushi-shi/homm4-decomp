@@ -14,9 +14,9 @@ class t_registry_key
 public:
 	t_registry_key(bool for_user, char const* name);
 
-	bool get_int(char const* name, int& value) const;
+	bool get_int(char const* name, i32& value) const;
 	bool get_string(char const* name, std::string& value) const;
-	void set_value(char const* name, int value);
+	void set_value(char const* name, i32 value);
 	void set_value(char const* name, char const* value);
 
 protected:
@@ -33,7 +33,7 @@ t_registry_key::t_registry_key(bool for_user, char const* name)
 	m_key = name;
 }
 
-bool t_registry_key::get_int(char const* name, int& value) const
+bool t_registry_key::get_int(char const* name, i32& value) const
 {
 	return platform::read_setting(m_root, m_key.c_str(), name, value);
 }
@@ -48,7 +48,7 @@ bool t_registry_key::get_string(char const* name, std::string& value) const
 	return true;
 }
 
-void t_registry_key::set_value(char const* name, int value)
+void t_registry_key::set_value(char const* name, i32 value)
 {
 	platform::write_setting(m_root, m_key.c_str(), name, value);
 }
@@ -68,14 +68,14 @@ void set_default_configuration_key_name(std::string const& name)
 }
 
 // Never called.
-bool get_config_value(char const* key_name, char const* name, int& value, bool for_user)
+bool get_config_value(char const* key_name, char const* name, i32& value, bool for_user)
 {
 	t_registry_key key(for_user, key_name);
 
 	return key.get_int(name, value);
 }
 
-bool get_config_value(char const* name, int& value, bool for_user)
+bool get_config_value(char const* name, i32& value, bool for_user)
 {
 	t_registry_key key(for_user, g_default_key_name.c_str());
 
@@ -97,14 +97,14 @@ bool get_config_value(char const* name, std::string& value, bool for_user)
 }
 
 // Never called.
-void set_config_value(char const* key_name, char const* name, int value, bool for_user)
+void set_config_value(char const* key_name, char const* name, i32 value, bool for_user)
 {
 	t_registry_key key(for_user, key_name);
 
 	key.set_value(name, value);
 }
 
-void set_config_value(char const* name, int value, bool for_user)
+void set_config_value(char const* name, i32 value, bool for_user)
 {
 	t_registry_key key(for_user, g_default_key_name.c_str());
 

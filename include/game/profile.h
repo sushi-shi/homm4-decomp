@@ -7,6 +7,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "format_string.h"
 
 class t_profile_marker

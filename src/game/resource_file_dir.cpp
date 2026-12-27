@@ -9,13 +9,13 @@
 #include "streambuf_operators.h"
 #include "platform/runtime.h"
 
-int const t_resource_file_dir::k_version = 5;
+i32 const t_resource_file_dir::k_version = 5;
 
 static char const k_signature[] = "H4R";
 
-static int const k_signature_size = 3;
-static int const k_header_size = 8;                  // the signature, the version and the offset of the directory
-static int const k_unlimited = 1000000000;
+static i32 const k_signature_size = 3;
+static i32 const k_header_size = 8;                  // the signature, the version and the offset of the directory
+static i32 const k_unlimited = 1000000000;
 
 t_resource_file_dir::t_resource_file_dir()
 {
@@ -53,7 +53,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 {
 	char                 signature[k_signature_size];
 	t_resource_dir_entry entry;
-	int                  count;
+	i32                  count;
 
 	entry.m_compression = k_default_compression;
 	clear();
@@ -66,14 +66,14 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 		return false;
 	if (m_version < 2)
 		return false;
-	m_offset = get<int>(stream);
+	m_offset = get<i32>(stream);
 	stream.pubseekpos(m_offset);
 	stream >> count;
 	m_entries.reserve(count);
 	while (count--)
 	{
 		stream >> entry.m_offset;
-		entry.set_length(get<int>(stream));
+		entry.set_length(get<i32>(stream));
 		if (m_version < 4)
 			entry.set_uncompressed_size(0);
 		else
@@ -102,7 +102,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 	allocate(m_offset, m_length);
 	if (m_version < 4)
 	{
-		for (unsigned int i = 0; i < m_entries.size(); i++)
+		for (u32 i = 0; i < m_entries.size(); i++)
 		{
 			if (m_entries[i].m_alias.empty())
 			{
@@ -115,7 +115,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 }
 
 // Takes a range out of the empty blocks.
-void t_resource_file_dir::allocate(int offset, int length)
+void t_resource_file_dir::allocate(i32 offset, i32 length)
 {
 	if (length == 0)
 		return;
@@ -160,7 +160,7 @@ void t_resource_file_dir::allocate(int offset, int length)
 }
 
 // Never called.
-int t_resource_file_dir::allocate(int length)
+i32 t_resource_file_dir::allocate(i32 length)
 {
 	std::list<t_empty_block>::iterator i = m_empty_blocks.begin();
 
@@ -168,7 +168,7 @@ int t_resource_file_dir::allocate(int length)
 	{
 		if (i->m_length >= length)
 		{
-			int offset = i->m_offset;
+			i32 offset = i->m_offset;
 
 			i->m_length -= length;
 			i->m_offset += length;
@@ -183,7 +183,7 @@ int t_resource_file_dir::allocate(int length)
 }
 
 // Gives a range back, and joins it with its neighbors.
-void t_resource_file_dir::dispose(int offset, int length)
+void t_resource_file_dir::dispose(i32 offset, i32 length)
 {
 	if (length == 0)
 		return;
@@ -233,7 +233,7 @@ bool t_resource_file_dir::write(std::streambuf& stream)
 	t_memory_buffer buffer;
 
 	buffer << u32(m_entries.size());
-	for (unsigned int index = 0; index < m_entries.size(); index++)
+	for (u32 index = 0; index < m_entries.size(); index++)
 	{
 		buffer << m_entries[index].m_offset;
 		buffer << m_entries[index].get_length();
@@ -331,8 +331,8 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 	if (data.size() > 0 && entry.m_compression == k_uncompressed)
 		entry.set_uncompressed_size(data.size());
 	else if (data.size() > 0
-	         && (entry.m_compression == k_fastest_compression || entry.m_compression == k_default_compression
-	             || entry.m_compression == k_best_compression))
+          && (entry.m_compression == k_fastest_compression || entry.m_compression == k_default_compression
+              || entry.m_compression == k_best_compression))
 	{
 		u32 const* size = reinterpret_cast<u32 const*>(data.data() + data.size() - 4);
 
@@ -344,7 +344,7 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 	i->set_length(data.size());
 	i->m_offset = allocate(data.size());
 
-	int position = stream.pubseekpos(i->m_offset);
+	i32 position = stream.pubseekpos(i->m_offset);
 
 	assert(position == i->m_offset);
 	::write(stream, data.data(), data.size());

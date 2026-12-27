@@ -14,27 +14,27 @@ namespace
 	class t_cost_visitor : public t_artifact_effect_visitor
 	{
 	public:
-		t_cost_visitor(int cost);
+		t_cost_visitor(i32 cost);
 
 		virtual bool visit_spell(t_artifact_prop::t_single_spell& effect);
 
-		int get_cost() const
+		i32 get_cost() const
 		{
 			return m_cost;
 		}
 
 	private:
-		int m_cost;
+		i32 m_cost;
 	};
 
-	t_cost_visitor::t_cost_visitor(int cost)
+	t_cost_visitor::t_cost_visitor(i32 cost)
 		: m_cost(cost)
 	{
 	}
 
 	bool t_cost_visitor::visit_spell(t_artifact_prop::t_single_spell& effect)
 	{
-		int cost = get_spell_artifact_cost(get_artifact()->get_icon(), effect.get_level());
+		i32 cost = get_spell_artifact_cost(get_artifact()->get_icon(), effect.get_level());
 
 		if (cost > m_cost)
 			m_cost = cost;
@@ -42,7 +42,7 @@ namespace
 	}
 }
 
-int get_artifact_cost(t_artifact const& artifact)
+i32 get_artifact_cost(t_artifact const& artifact)
 {
 	t_cost_visitor visitor(get_cost(artifact.get_icon()));
 

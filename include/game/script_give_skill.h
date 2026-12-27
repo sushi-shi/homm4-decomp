@@ -3,6 +3,7 @@
 #ifndef SCRIPT_GIVE_SKILL_H
 #define SCRIPT_GIVE_SKILL_H
 
+#include "fixed_ints.h"
 #include "script_hero_action.h"
 #include "script_hero_adjustment_action.h"
 #include "script_targeted_expression.h"
@@ -11,8 +12,8 @@
 class t_script_give_skill : public t_script_hero_action
 {
 public:
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_skill const& get_skill() const
@@ -37,8 +38,8 @@ public:
 	virtual bool evaluate(t_expression_context_object const& context) const;
 	virtual bool evaluate(t_expression_context_army const& context) const;
 	virtual bool evaluate(t_expression_context_global const& context) const;
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_skill const& get_skill() const
@@ -53,7 +54,7 @@ private:
 };
 
 // This gives a hero some levels of a skill, and before them what the skill requires.
-class t_script_increase_skill : public t_script_hero_adjustment_action<unsigned char>
+class t_script_increase_skill : public t_script_hero_adjustment_action<u8>
 {
 public:
 	t_script_increase_skill()
@@ -61,8 +62,8 @@ public:
 	{
 	}
 
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_skill_type get_skill_type() const
@@ -75,7 +76,7 @@ protected:
 
 private:
 	virtual void make_adjustment(t_adventure_map* map, t_hero* hero,
-	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
+                              t_counted_ptr<t_script_action_execution_context>& execution) const;
 
 	t_skill_type m_skill_type;
 };

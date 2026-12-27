@@ -13,12 +13,12 @@ bool t_script_random_number::read_values(std::streambuf& stream)
 	return m_max_value >= m_min_value;
 }
 
-bool t_script_random_number::read_from_map(std::streambuf& stream, int version)
+bool t_script_random_number::read_from_map(std::streambuf& stream, i32 version)
 {
 	return read_values(stream);
 }
 
-bool t_script_random_number::read(std::streambuf& stream, int version)
+bool t_script_random_number::read(std::streambuf& stream, i32 version)
 {
 	return read_values(stream);
 }
@@ -32,7 +32,7 @@ bool t_script_random_number::write(std::streambuf& stream) const
 	return true;
 }
 
-int t_script_random_number::evaluate(t_expression_context_global const& context) const
+i32 t_script_random_number::evaluate(t_expression_context_global const& context) const
 {
 	return random(get_min_value(), get_max_value());
 }

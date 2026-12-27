@@ -6,22 +6,22 @@
 #include "town.h"
 
 // Retail bug: a decrease loses its sign in a saved game. After loading, -5 is 65531.
-bool t_script_adjust_population::read(std::streambuf& stream, int version)
+bool t_script_adjust_population::read(std::streambuf& stream, i32 version)
 {
 	if (!t_abstract_script_action::read(stream, version))
 		return false;
-	m_dwelling_number = get<unsigned char>(stream);
-	m_adjustment = get<unsigned short>(stream);
+	m_dwelling_number = get<u8>(stream);
+	m_adjustment = get<u16>(stream);
 	return true;
 }
 
 // The number behind the last dwelling passes too. adjust_population() then does nothing.
-bool t_script_adjust_population::read_from_map(std::streambuf& stream, int version)
+bool t_script_adjust_population::read_from_map(std::streambuf& stream, i32 version)
 {
-	m_dwelling_number = get<unsigned char>(stream);
+	m_dwelling_number = get<u8>(stream);
 	if (m_dwelling_number < 0 || m_dwelling_number > k_dwelling_count)
 		return false;
-	m_adjustment = get<unsigned short>(stream) * m_sign;
+	m_adjustment = get<u16>(stream) * m_sign;
 	return true;
 }
 
@@ -29,8 +29,8 @@ bool t_script_adjust_population::write(std::streambuf& stream) const
 {
 	if (!t_abstract_script_action::write(stream))
 		return false;
-	put<unsigned char>(stream, m_dwelling_number);
-	put<unsigned short>(stream, m_adjustment);
+	put<u8>(stream, m_dwelling_number);
+	put<u16>(stream, m_adjustment);
 	return true;
 }
 

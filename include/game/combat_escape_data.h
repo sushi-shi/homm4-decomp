@@ -5,6 +5,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "adv_object_type.h"
 
@@ -13,7 +14,7 @@ class t_creature_array;
 class t_ownable_garrisonable_adv_object;
 class t_town;
 
-enum t_town_gate_status : int
+enum t_town_gate_status : i32
 {
 	k_town_gate_possible,
 	k_town_gate_not_available,
@@ -26,7 +27,7 @@ enum t_town_gate_status : int
 };
 
 // Whether a side can retreat or surrender.
-enum t_escape_status : int
+enum t_escape_status : i32
 {
 	k_escape_possible,
 	k_escape_not_available,
@@ -54,18 +55,18 @@ struct t_combat_escape_data
 	t_combat_escape_data();
 
 	void find_towns(t_adventure_map* map, t_creature_array* const* armies, t_adv_map_point const& location, t_town const* town,
-	                t_ownable_garrisonable_adv_object const* garrison);
+                 t_ownable_garrisonable_adv_object const* garrison);
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
-	t_adv_map_point const& get_position(int index) const
+	t_adv_map_point const& get_position(i32 index) const
 	{
 		return positions[index];
 	}
-	unsigned int const& get_town_id(int index) const
+	u32 const& get_town_id(i32 index) const
 	{
 		return town_ids[index];
 	}
-	std::string const& get_town_name(int index) const
+	std::string const& get_town_name(i32 index) const
 	{
 		return town_names[index];
 	}
@@ -73,11 +74,11 @@ struct t_combat_escape_data
 	// Beside the towns, where the army goes.
 	t_adv_map_point             positions[k_escape_town_count];
 	t_qualified_adv_object_type object_type;  // of the place of the combat
-	int                         gold[2]; // what the player has; set only if a surrender is possible
+	i32                         gold[2]; // what the player has; set only if a surrender is possible
 	t_escape_status             retreat_status[2];
 	t_escape_status             surrender_status[2];
 	t_town_gate_status          town_gate_status[2]; // for the attacker and the defender
-	unsigned int                town_ids[k_escape_town_count]; // the numbers that the map gives its objects
+	u32                town_ids[k_escape_town_count]; // the numbers that the map gives its objects
 	std::string                 town_names[k_escape_town_count];
 };
 

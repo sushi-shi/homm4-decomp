@@ -8,6 +8,7 @@
 
 #include <assert.h>
 
+#include "fixed_ints.h"
 #include "abstract_bitmap.h"
 #include "abstract_tile.h"
 #include "adv_map_point.h"
@@ -26,7 +27,7 @@
 
 // The greatest height of a corner. So much space the highest tiles of a map need
 // above its upper edge.
-int const k_max_tile_height = 255;
+i32 const k_max_tile_height = 255;
 
 namespace draw_terrain_details
 {
@@ -42,21 +43,21 @@ namespace draw_terrain_details
 		return k_terrain_type_overlapped_array[terrain];
 	}
 
-	void draw_grid(t_quad<int> const& elevations, t_abstract_bitmap<unsigned short>& dest, t_screen_point const& pos,
-	               t_screen_rect const& draw_rect);
+	void draw_grid(t_quad<i32> const& elevations, t_abstract_bitmap<u16>& dest, t_screen_point const& pos,
+                t_screen_rect const& draw_rect);
 
 	// The part of a metatile that shows on the tile.
 	template <class t_map>
-	t_adventure_tile_texture const& get_terrain_texture(t_map map, t_terrain_type terrain, int terrain_subtype,
-	                                                    t_level_map_point_2d const& point,
-	                                                    t_map_point_2d const&       metatile_point,
-	                                                    unsigned short const*&      palette)
+	t_adventure_tile_texture const& get_terrain_texture(t_map map, t_terrain_type terrain, i32 terrain_subtype,
+                                                     t_level_map_point_2d const& point,
+                                                     t_map_point_2d const&       metatile_point,
+                                                     u16 const*&      palette)
 	{
 		t_level_map_point_2d                   level_metatile_point(metatile_point, point.level);
 		t_metatile_map const&                  metatile_map = map.get_metatile_map();
 		t_metatile_map::t_metatile_info const& metatile_info = metatile_map.get_metatile_info(level_metatile_point);
 		t_map_point_2d offset = is_terrain_type_overlapped(terrain) ? metatile_info.get_offset() : t_map_point_2d(1, 1);
-		int            texture_num = metatile_info.get_texture_num(terrain, terrain_subtype);
+		i32            texture_num = metatile_info.get_texture_num(terrain, terrain_subtype);
 		t_cached_ptr<t_metatile_texture> texture_ptr = get_metatile_texture(terrain, terrain_subtype, texture_num);
 		t_metatile_texture const&        texture = *texture_ptr;
 
@@ -70,13 +71,13 @@ namespace draw_terrain_details
 
 	template <class t_map>
 	t_adventure_tile_texture const& get_road_texture(t_map map, t_road_type road_type, t_level_map_point_2d const& point,
-	                                                 t_map_point_2d const& metatile_point, unsigned short const*& palette)
+                                                  t_map_point_2d const& metatile_point, u16 const*& palette)
 	{
 		t_level_map_point_2d                   level_metatile_point(metatile_point, point.level);
 		t_metatile_map const&                  metatile_map = map.get_metatile_map();
 		t_metatile_map::t_metatile_info const& metatile_info = metatile_map.get_metatile_info(level_metatile_point);
 		t_map_point_2d                         offset = metatile_info.get_offset();
-		int                                    texture_num = metatile_info.get_texture_num(road_type);
+		i32                                    texture_num = metatile_info.get_texture_num(road_type);
 		t_cached_ptr<t_metatile_texture>       texture_ptr = get_metatile_texture(road_type, texture_num);
 		t_metatile_texture const&              texture = *texture_ptr;
 
@@ -90,19 +91,19 @@ namespace draw_terrain_details
 
 	// One terrain, on the screen or into a tile that several are mixed in.
 	template <class t_map>
-	void draw_tile_layer(t_map map, t_level_map_point_2d const& point, t_terrain_type terrain, int terrain_subtype,
-	                     t_quad<int> const& heights, t_quad<int> const& light, t_abstract_bitmap<unsigned short>& dest,
-	                     t_screen_point const& pos, t_screen_rect const& clip_rect)
+	void draw_tile_layer(t_map map, t_level_map_point_2d const& point, t_terrain_type terrain, i32 terrain_subtype,
+                      t_quad<i32> const& heights, t_quad<i32> const& light, t_abstract_bitmap<u16>& dest,
+                      t_screen_point const& pos, t_screen_rect const& clip_rect)
 	{
 		if (is_terrain_type_overlapped(terrain))
 		{
 			t_metatile_map const&              metatile_map = map.get_metatile_map();
 			t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
-			int                                metatile_count = tile_info.get_intersecting_metatile_count();
+			i32                                metatile_count = tile_info.get_intersecting_metatile_count();
 
-			for (int i = 0; i < metatile_count; i++)
+			for (i32 i = 0; i < metatile_count; i++)
 			{
-				unsigned short const*           palette;
+				u16 const*           palette;
 				t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
 				t_adventure_tile_texture const& texture = get_terrain_texture<t_map>(map, terrain, terrain_subtype, point, metatile_point, palette);
 
@@ -111,7 +112,7 @@ namespace draw_terrain_details
 		}
 		else
 		{
-			unsigned short const*           palette;
+			u16 const*           palette;
 			t_map_point_2d                  metatile_point = point / k_tiles_per_metatile;
 			t_adventure_tile_texture const& texture =
 				get_terrain_texture<t_map>(map, terrain, terrain_subtype, point, metatile_point, palette);
@@ -121,15 +122,15 @@ namespace draw_terrain_details
 	}
 
 	template <class t_map>
-	void draw_tile_layer(t_map map, t_level_map_point_2d const& point, t_terrain_type terrain, int terrain_subtype,
-	                     t_composite_tile_texture& dest, t_screen_point const& pos, t_screen_rect const& clip_rect)
+	void draw_tile_layer(t_map map, t_level_map_point_2d const& point, t_terrain_type terrain, i32 terrain_subtype,
+                      t_composite_tile_texture& dest, t_screen_point const& pos, t_screen_rect const& clip_rect)
 	{
-		int start_column = clip_rect.left - pos.x;
+		i32 start_column = clip_rect.left - pos.x;
 
 		if (start_column < 0)
 			start_column = 0;
 
-		int stop_column = clip_rect.right - pos.x;
+		i32 stop_column = clip_rect.right - pos.x;
 
 		if (stop_column > k_adventure_tile_width)
 			stop_column = k_adventure_tile_width;
@@ -138,11 +139,11 @@ namespace draw_terrain_details
 		{
 			t_metatile_map const&              metatile_map = map.get_metatile_map();
 			t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
-			int                                metatile_count = tile_info.get_intersecting_metatile_count();
+			i32                                metatile_count = tile_info.get_intersecting_metatile_count();
 
-			for (int i = 0; i < metatile_count; i++)
+			for (i32 i = 0; i < metatile_count; i++)
 			{
-				unsigned short const*           palette;
+				u16 const*           palette;
 				t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
 				t_adventure_tile_texture const& texture = get_terrain_texture<t_map>(map, terrain, terrain_subtype, point, metatile_point, palette);
 
@@ -151,7 +152,7 @@ namespace draw_terrain_details
 		}
 		else
 		{
-			unsigned short const*           palette;
+			u16 const*           palette;
 			t_map_point_2d                  metatile_point = point / k_tiles_per_metatile;
 			t_adventure_tile_texture const& texture =
 				get_terrain_texture<t_map>(map, terrain, terrain_subtype, point, metatile_point, palette);
@@ -162,25 +163,25 @@ namespace draw_terrain_details
 
 	template <class t_map>
 	void draw_road_layer(t_map map, t_level_map_point_2d const& point, t_road_type road_type, t_composite_tile_texture& dest,
-	                     t_screen_point const& pos, t_screen_rect const& clip_rect)
+                      t_screen_point const& pos, t_screen_rect const& clip_rect)
 	{
-		int start_column = clip_rect.left - pos.x;
+		i32 start_column = clip_rect.left - pos.x;
 
 		if (start_column < 0)
 			start_column = 0;
 
-		int stop_column = clip_rect.right - pos.x;
+		i32 stop_column = clip_rect.right - pos.x;
 
 		if (stop_column > k_adventure_tile_width)
 			stop_column = k_adventure_tile_width;
 
 		t_metatile_map const&              metatile_map = map.get_metatile_map();
 		t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
-		int                                metatile_count = tile_info.get_intersecting_metatile_count();
+		i32                                metatile_count = tile_info.get_intersecting_metatile_count();
 
-		for (int i = 0; i < metatile_count; i++)
+		for (i32 i = 0; i < metatile_count; i++)
 		{
-			unsigned short const*           palette;
+			u16 const*           palette;
 			t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
 			t_adventure_tile_texture const& texture =
 				get_road_texture<t_map>(map, road_type, point, metatile_point, palette);
@@ -194,20 +195,20 @@ namespace draw_terrain_details
 	// they are put together first.
 	template <class t_map>
 	void draw_terrain_transitions(t_map map, t_level_map_point_2d const& point, t_abstract_tile const& tile,
-	                              t_quad<int> const& heights, t_quad<int> const& light,
-	                              t_abstract_bitmap<unsigned short>& dest, t_screen_point const& pos,
-	                              t_screen_rect const& clip_rect)
+                               t_quad<i32> const& heights, t_quad<i32> const& light,
+                               t_abstract_bitmap<u16>& dest, t_screen_point const& pos,
+                               t_screen_rect const& clip_rect)
 	{
-		int transition_count = tile.get_terrain_transition_count();
+		i32 transition_count = tile.get_terrain_transition_count();
 
 		if (transition_count <= 0)
 			return;
 
 		t_metatile_map const&              metatile_map = map.get_metatile_map();
 		t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
-		int                                metatile_count = tile_info.get_intersecting_metatile_count();
+		i32                                metatile_count = tile_info.get_intersecting_metatile_count();
 
-		for (int i = 0; i < transition_count; i++)
+		for (i32 i = 0; i < transition_count; i++)
 		{
 			t_terrain_transition const& transition = tile.get_terrain_transition(i);
 			t_transition_mask const&    mask = g_transition_masks[transition.get_mask_set()][transition.get_id()];
@@ -224,9 +225,9 @@ namespace draw_terrain_details
 				}
 				else
 				{
-					for (int j = 0; j < metatile_count; j++)
+					for (i32 j = 0; j < metatile_count; j++)
 					{
-						unsigned short const*           palette;
+						u16 const*           palette;
 						t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(j);
 						t_adventure_tile_texture const& texture =
 							get_terrain_texture<t_map>(map, terrain, transition.get_terrain_subtype(), point,
@@ -238,7 +239,7 @@ namespace draw_terrain_details
 			}
 			else
 			{
-				unsigned short const*           palette;
+				u16 const*           palette;
 				t_map_point_2d                  metatile_point = point / k_tiles_per_metatile;
 				t_adventure_tile_texture const& texture = get_terrain_texture<t_map>(
 					map, terrain, transition.get_terrain_subtype(), point, metatile_point, palette);
@@ -252,23 +253,23 @@ namespace draw_terrain_details
 	// and without the pixels where the ground shows. A tile without a road has only the
 	// ends of the roads beside it.
 	template <class t_map>
-	void draw_road(t_map map, t_level_map_point_2d const& point, t_abstract_tile const& tile, t_quad<int> const& heights,
-	               t_quad<int> const& light, t_abstract_bitmap<unsigned short>& dest, t_screen_point const& pos,
-	               t_screen_rect const& clip_rect)
+	void draw_road(t_map map, t_level_map_point_2d const& point, t_abstract_tile const& tile, t_quad<i32> const& heights,
+                t_quad<i32> const& light, t_abstract_bitmap<u16>& dest, t_screen_point const& pos,
+                t_screen_rect const& clip_rect)
 	{
 		t_road_type road_type = tile.get_road_type();
 
 		if (road_type == k_road_none)
 		{
-			int transition_count = tile.get_road_transition_count();
+			i32 transition_count = tile.get_road_transition_count();
 
 			if (transition_count > 0)
 			{
 				t_metatile_map const&              metatile_map = map.get_metatile_map();
 				t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
-				int                                metatile_count = tile_info.get_intersecting_metatile_count();
+				i32                                metatile_count = tile_info.get_intersecting_metatile_count();
 
-				for (int i = 0; i < transition_count; i++)
+				for (i32 i = 0; i < transition_count; i++)
 				{
 					t_road_transition const& transition = tile.get_road_transition(i);
 					t_transition_mask const& mask = g_transition_masks[transition.get_mask_set()][transition.get_id()];
@@ -276,9 +277,9 @@ namespace draw_terrain_details
 
 					assert(transition_road_type != k_road_none);
 					assert(mask.get_bits() == 1);
-					for (int j = 0; j < metatile_count; j++)
+					for (i32 j = 0; j < metatile_count; j++)
 					{
-						unsigned short const*           palette;
+						u16 const*           palette;
 						t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(j);
 						t_adventure_tile_texture const& texture =
 							get_road_texture<t_map>(map, transition_road_type, point, metatile_point, palette);
@@ -292,14 +293,14 @@ namespace draw_terrain_details
 		{
 			t_metatile_map const&              metatile_map = map.get_metatile_map();
 			t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
-			int                                metatile_count = tile_info.get_intersecting_metatile_count();
-			int                                transition_count = tile.get_road_transition_count();
+			i32                                metatile_count = tile_info.get_intersecting_metatile_count();
+			i32                                transition_count = tile.get_road_transition_count();
 
 			if (transition_count <= 0)
 			{
-				for (int i = 0; i < metatile_count; i++)
+				for (i32 i = 0; i < metatile_count; i++)
 				{
-					unsigned short const*           palette;
+					u16 const*           palette;
 					t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
 					t_adventure_tile_texture const& texture = get_road_texture<t_map>(map, road_type, point, metatile_point, palette);
 
@@ -311,31 +312,31 @@ namespace draw_terrain_details
 				static t_composite_tile_texture    composite_buffer;
 				static t_composite_transition_mask composite_mask;
 
-				int start_column = clip_rect.left - pos.x;
+				i32 start_column = clip_rect.left - pos.x;
 
 				if (start_column < 0)
 					start_column = 0;
 
-				int stop_column = clip_rect.right - pos.x;
+				i32 stop_column = clip_rect.right - pos.x;
 
 				if (stop_column > k_adventure_tile_width)
 					stop_column = k_adventure_tile_width;
 
-				int column;
+				i32 column;
 
 				for (column = start_column; column < stop_column; column++)
 					composite_mask.get_column_mask(column) = 0xffffffff;
 
-				for (int i = 0; i < metatile_count; i++)
+				for (i32 i = 0; i < metatile_count; i++)
 				{
-					unsigned short const*           palette;
+					u16 const*           palette;
 					t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
 					t_adventure_tile_texture const& texture = get_road_texture<t_map>(map, road_type, point, metatile_point, palette);
 
 					draw_adventure_tile(texture, palette, composite_buffer, start_column, stop_column);
 				}
 
-				for (int j = 0; j < transition_count; j++)
+				for (i32 j = 0; j < transition_count; j++)
 				{
 					t_road_transition const& transition = tile.get_road_transition(j);
 					t_transition_mask const& mask = g_transition_masks[transition.get_mask_set()][transition.get_id()];
@@ -352,9 +353,9 @@ namespace draw_terrain_details
 						}
 						else
 						{
-							for (int k = 0; k < metatile_count; k++)
+							for (i32 k = 0; k < metatile_count; k++)
 							{
-								unsigned short const*           palette;
+								u16 const*           palette;
 								t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(k);
 								t_adventure_tile_texture const& texture =
 									get_road_texture<t_map>(map, transition_road_type, point, metatile_point, palette);
@@ -376,15 +377,15 @@ namespace draw_terrain_details
 	}
 
 	template <class t_map>
-	void draw_tile(t_map map, t_level_map_point_2d const& point, t_abstract_bitmap<unsigned short>& dest,
-	               t_screen_point const& pos, t_screen_rect const& clip_rect, bool grid)
+	void draw_tile(t_map map, t_level_map_point_2d const& point, t_abstract_bitmap<u16>& dest,
+                t_screen_point const& pos, t_screen_rect const& clip_rect, bool grid)
 	{
 		t_abstract_tile const&                tile = map.get_tile(point);
 		t_quad<t_abstract_tile_vertex const&> vertices = map.get_tile_vertex_quad(point);
-		t_quad<int> heights(vertices.left.get_height(), vertices.top.get_height(), vertices.right.get_height(),
-		                    vertices.bottom.get_height());
-		t_quad<int> light(vertices.left.get_light(), vertices.top.get_light(), vertices.right.get_light(),
-		                  vertices.bottom.get_light());
+		t_quad<i32> heights(vertices.left.get_height(), vertices.top.get_height(), vertices.right.get_height(),
+                      vertices.bottom.get_height());
+		t_quad<i32> light(vertices.left.get_light(), vertices.top.get_light(), vertices.right.get_light(),
+                    vertices.bottom.get_light());
 
 		if (tile.get_rock_terrain_type() == k_rock_none || tile.has_rock_terrain_transition())
 		{
@@ -398,32 +399,32 @@ namespace draw_terrain_details
 				draw_grid(heights, dest, pos, clip_rect);
 		}
 		else
-			fill_adventure_tile(static_cast<unsigned short>(0), dest, pos, clip_rect, heights);
+			fill_adventure_tile(static_cast<u16>(0), dest, pos, clip_rect, heights);
 	}
 
 	template <class t_map>
 	class t_draw_tile_func
 	{
 	public:
-		t_draw_tile_func(t_abstract_bitmap<unsigned short>& dest, bool grid);
+		t_draw_tile_func(t_abstract_bitmap<u16>& dest, bool grid);
 
 		void operator()(t_map map, t_level_map_point_2d const& point, t_screen_point const& pos,
-		                t_screen_rect const& clip_rect) const;
+                  t_screen_rect const& clip_rect) const;
 
 	private:
-		t_abstract_bitmap<unsigned short>& m_dest;
+		t_abstract_bitmap<u16>& m_dest;
 		bool                               m_grid;
 	};
 
 	template <class t_map>
-	inline t_draw_tile_func<t_map>::t_draw_tile_func(t_abstract_bitmap<unsigned short>& dest, bool grid)
+	inline t_draw_tile_func<t_map>::t_draw_tile_func(t_abstract_bitmap<u16>& dest, bool grid)
 		: m_dest(dest), m_grid(grid)
 	{
 	}
 
 	template <class t_map>
 	inline void t_draw_tile_func<t_map>::operator()(t_map map, t_level_map_point_2d const& point, t_screen_point const& pos,
-	                                                t_screen_rect const& clip_rect) const
+                                                 t_screen_rect const& clip_rect) const
 	{
 		draw_tile<t_map>(map, point, m_dest, pos, clip_rect, m_grid);
 	}
@@ -437,7 +438,7 @@ namespace draw_terrain_details
 //      7   8   9         below the part.
 //
 template <class t_map, class t_func>
-void enumerate_tile_points_within_screen_rect(t_map map, int level, t_screen_rect const& rect, t_screen_point const& dest_pos,
+void enumerate_tile_points_within_screen_rect(t_map map, i32 level, t_screen_rect const& rect, t_screen_point const& dest_pos,
                                               t_func func)
 {
 	t_screen_point view_size = map.get_view_size();
@@ -466,13 +467,13 @@ void enumerate_tile_points_within_screen_rect(t_map map, int level, t_screen_rec
 		source_rect.bottom = map_rect.bottom;
 
 	t_screen_rect clip_rect(dest_point, source_rect.size());
-	int           size = map.get_size();
-	int           x = source_rect.left + (size * k_adventure_tile_width - view_size.x) / 2;
-	int           y = (source_rect.top > 0 ? source_rect.top : 0) + (size * k_adventure_tile_height - view_size.y) / 2;
+	i32           size = map.get_size();
+	i32           x = source_rect.left + (size * k_adventure_tile_width - view_size.x) / 2;
+	i32           y = (source_rect.top > 0 ? source_rect.top : 0) + (size * k_adventure_tile_height - view_size.y) / 2;
 
 	t_map_point_2d row_point;
-	int            row_sum = y / (k_adventure_tile_height / 2) - 1;
-	int            column = (x + (row_sum - size + 1) * (k_adventure_tile_width / 2)) / k_adventure_tile_width;
+	i32            row_sum = y / (k_adventure_tile_height / 2) - 1;
+	i32            column = (x + (row_sum - size + 1) * (k_adventure_tile_width / 2)) / k_adventure_tile_width;
 
 	row_point.row = row_sum - column;
 	row_point.column = column;
@@ -485,16 +486,16 @@ void enumerate_tile_points_within_screen_rect(t_map map, int level, t_screen_rec
 	{
 		t_map_point_2d point = row_point;
 		t_screen_point pos = row_pos;
-		int            row_top = pos.y;
+		i32            row_top = pos.y;
 
 		while (pos.x < clip_rect.right && map.is_valid(point))
 		{
 			t_level_map_point_2d                  level_point(point, level);
 			t_quad<t_abstract_tile_vertex const&> vertices = map.get_tile_vertex_quad(level_point);
-			int                                   left_y = pos.y + k_adventure_tile_height / 2 - vertices.left.get_height();
-			int                                   top_y = pos.y - vertices.top.get_height();
-			int                                   right_y = pos.y + k_adventure_tile_height / 2 - vertices.right.get_height();
-			int                                   bottom_y = pos.y + k_adventure_tile_height - vertices.bottom.get_height();
+			i32                                   left_y = pos.y + k_adventure_tile_height / 2 - vertices.left.get_height();
+			i32                                   top_y = pos.y - vertices.top.get_height();
+			i32                                   right_y = pos.y + k_adventure_tile_height / 2 - vertices.right.get_height();
+			i32                                   bottom_y = pos.y + k_adventure_tile_height - vertices.bottom.get_height();
 
 			if (left_y < top_y)
 				top_y = left_y;
@@ -529,7 +530,7 @@ void enumerate_tile_points_within_screen_rect(t_map map, int level, t_screen_rec
 }
 
 template <class t_map>
-void draw_terrain(t_map map, int level, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& dest,
+void draw_terrain(t_map map, i32 level, t_screen_rect const& rect, t_abstract_bitmap<u16>& dest,
                   t_screen_point const& dest_pos, bool grid)
 {
 	enumerate_tile_points_within_screen_rect<t_map>(map, level, rect, dest_pos, draw_terrain_details::t_draw_tile_func<t_map>(dest, grid));

@@ -6,11 +6,11 @@
 
 #include <string.h>
 
-void fill(t_abstract_bitmap<unsigned char>& bitmap, t_screen_rect const& rect, unsigned char value)
+void fill(t_abstract_bitmap<u8>& bitmap, t_screen_rect const& rect, u8 value)
 {
-	unsigned char* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
-	int            height = rect.height();
-	int            width = rect.width();
+	u8* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
+	i32            height = rect.height();
+	i32            width = rect.width();
 
 	while (height--)
 	{
@@ -19,16 +19,16 @@ void fill(t_abstract_bitmap<unsigned char>& bitmap, t_screen_rect const& rect, u
 	}
 }
 
-void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, unsigned short color)
+void fill(t_abstract_bitmap<u16>& bitmap, t_screen_rect const& rect, u16 color)
 {
-	unsigned short* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
-	int             height = rect.height();
-	int             width = rect.width();
-	int             skip = bitmap.get_pitch() - width * sizeof(unsigned short);
+	u16* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
+	i32             height = rect.height();
+	i32             width = rect.width();
+	i32             skip = bitmap.get_pitch() - width * sizeof(u16);
 
 	while (height--)
 	{
-		int count = width;
+		i32 count = width;
 
 		while (count--)
 			*ptr++ = color;
@@ -40,13 +40,13 @@ void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, 
 void fill(t_abstract_bitmap<t_pixel_24>& bitmap, t_screen_rect const& rect, t_pixel_24 color)
 {
 	t_pixel_24* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
-	int         height = rect.height();
-	int         width = rect.width();
-	int         skip = bitmap.get_pitch() - width * sizeof(t_pixel_24);
+	i32         height = rect.height();
+	i32         width = rect.width();
+	i32         skip = bitmap.get_pitch() - width * sizeof(t_pixel_24);
 
 	while (height--)
 	{
-		int count = width;
+		i32 count = width;
 
 		while (count--)
 			*ptr++ = color;
@@ -58,13 +58,13 @@ void fill(t_abstract_bitmap<t_pixel_24>& bitmap, t_screen_rect const& rect, t_pi
 void fill(t_abstract_bitmap<t_pixel_32>& bitmap, t_screen_rect const& rect, t_pixel_32 color)
 {
 	t_pixel_32* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
-	int         height = rect.height();
-	int         width = rect.width();
-	int         skip = bitmap.get_pitch() - width * sizeof(t_pixel_32);
+	i32         height = rect.height();
+	i32         width = rect.width();
+	i32         skip = bitmap.get_pitch() - width * sizeof(t_pixel_32);
 
 	while (height--)
 	{
-		int count = width;
+		i32 count = width;
 
 		while (count--)
 			*ptr++ = color;
@@ -72,16 +72,16 @@ void fill(t_abstract_bitmap<t_pixel_32>& bitmap, t_screen_rect const& rect, t_pi
 	}
 }
 
-void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, unsigned short color, int opacity)
+void fill(t_abstract_bitmap<u16>& bitmap, t_screen_rect const& rect, u16 color, i32 opacity)
 {
-	unsigned short* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
-	int             height = rect.height();
-	int             width = rect.width();
-	int             skip = bitmap.get_pitch() - width * sizeof(unsigned short);
+	u16* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
+	i32             height = rect.height();
+	i32             width = rect.width();
+	i32             skip = bitmap.get_pitch() - width * sizeof(u16);
 
 	while (height--)
 	{
-		int count = width;
+		i32 count = width;
 
 		while (count--)
 		{
@@ -92,8 +92,8 @@ void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, 
 	}
 }
 
-void draw(t_abstract_bitmap<unsigned short>& dest, t_screen_point const& dest_point,
-          t_abstract_bitmap<unsigned short> const& source, t_screen_rect const& source_rect)
+void draw(t_abstract_bitmap<u16>& dest, t_screen_point const& dest_point,
+          t_abstract_bitmap<u16> const& source, t_screen_rect const& source_rect)
 {
 	t_screen_point offset = dest_point - source_rect.top_left();
 	t_screen_rect  dest_rect = source_rect + offset;
@@ -102,15 +102,15 @@ void draw(t_abstract_bitmap<unsigned short>& dest, t_screen_point const& dest_po
 	dest_rect = intersection(dest_rect, dest.get_rect());
 	source_point = dest_rect.top_left() - offset;
 
-	int width = dest_rect.width();
-	int height = dest_rect.height();
+	i32 width = dest_rect.width();
+	i32 height = dest_rect.height();
 
 	if (height <= 0 || width <= 0)
 		return;
 
-	int                   line_size = width * sizeof(unsigned short);
-	unsigned short const* source_ptr = source.advance_line(source.get_data_ptr(), source_point.y) + source_point.x;
-	unsigned short*       dest_ptr = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                   line_size = width * sizeof(u16);
+	u16 const* source_ptr = source.advance_line(source.get_data_ptr(), source_point.y) + source_point.x;
+	u16*       dest_ptr = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 
 	while (height--)
 	{

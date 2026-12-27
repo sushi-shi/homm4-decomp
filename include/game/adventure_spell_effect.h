@@ -4,6 +4,7 @@
 
 #include <assert.h>
 
+#include "fixed_ints.h"
 #include "adventure_object.h"
 #include "cached_ptr.h"
 #include "footprint.h"
@@ -24,28 +25,28 @@ public:
 	virtual bool                                 animates() const;
 	virtual std::unique_ptr<t_abstract_adv_object> clone() const;
 	virtual void               draw_shadow_to(u32 time, t_screen_rect const& clip,
-	                                          t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
-	virtual void               draw_subimage_to(int subimage, u32 time, t_screen_rect const& clip,
-	                                            t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point,
-	                                            int opacity) const;
+                                           t_abstract_bitmap<u16>& destination, t_screen_point const& point) const;
+	virtual void               draw_subimage_to(i32 subimage, u32 time, t_screen_rect const& clip,
+                                             t_abstract_bitmap<u16>& destination, t_screen_point const& point,
+                                             i32 opacity) const;
 	virtual void               draw_to(u32 time, t_screen_rect const& clip,
-	                                   t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const = 0;
+                                    t_abstract_bitmap<u16>& destination, t_screen_point const& point) const = 0;
 	virtual t_footprint const& get_footprint() const;
 	virtual std::string        get_name() const;
 	virtual t_screen_rect      get_rect() const = 0;
 	virtual t_screen_rect      get_rect(u32 time) const;
 	virtual t_screen_rect      get_shadow_rect() const;
 	virtual t_screen_rect      get_shadow_rect(u32 time) const;
-	virtual int                get_subimage_count() const;
-	virtual int                get_subimage_depth_offset(int subimage) const;
-	virtual t_screen_rect      get_subimage_rect(int subimage) const;
-	virtual t_screen_rect      get_subimage_rect(int subimage, u32 time) const;
+	virtual i32                get_subimage_count() const;
+	virtual i32                get_subimage_depth_offset(i32 subimage) const;
+	virtual t_screen_rect      get_subimage_rect(i32 subimage) const;
+	virtual t_screen_rect      get_subimage_rect(i32 subimage, u32 time) const;
 	virtual bool               hit_test(u32 time, t_screen_point const& point) const;
 	virtual bool               needs_redrawing(u32 old_time, u32 new_time) const;
 	virtual void               run_modal(); // returns when the effect is finished
-	virtual bool               subimage_animates(int subimage) const;
-	virtual bool               subimage_is_underlay(int subimage) const;
-	virtual bool               subimage_needs_redrawing(int subimage, u32 old_time, u32 new_time) const;
+	virtual bool               subimage_animates(i32 subimage) const;
+	virtual bool               subimage_is_underlay(i32 subimage) const;
+	virtual bool               subimage_needs_redrawing(i32 subimage, u32 old_time, u32 new_time) const;
 	virtual bool               write_object(std::streambuf& stream) const;
 
 	void finish()
@@ -72,8 +73,8 @@ class t_adventure_animation_spell_effect : public t_adventure_spell_effect, priv
 public:
 	t_adventure_animation_spell_effect(t_adventure_object const& object, bool is_underlay, t_cached_ptr<t_animation> animation);
 
-	virtual void          draw_to(u32 time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
-	                              t_screen_point const& point) const;
+	virtual void          draw_to(u32 time, t_screen_rect const& clip, t_abstract_bitmap<u16>& destination,
+                               t_screen_point const& point) const;
 	virtual t_screen_rect get_rect() const;
 	virtual void          run_modal();
 
@@ -81,7 +82,7 @@ private:
 	virtual void on_idle();
 
 	t_cached_ptr<t_animation> m_animation;
-	int                       m_frame;
+	i32                       m_frame;
 	u32                       m_start_time;
 };
 

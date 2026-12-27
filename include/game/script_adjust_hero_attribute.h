@@ -5,34 +5,35 @@
 #ifndef SCRIPT_ADJUST_HERO_ATTRIBUTE_H
 #define SCRIPT_ADJUST_HERO_ATTRIBUTE_H
 
+#include "fixed_ints.h"
 #include "script_hero_adjustment_action.h"
 #include "stat_type.h"
 
-class t_script_adjust_hero_attribute : public t_script_hero_adjustment_action<unsigned short>
+class t_script_adjust_hero_attribute : public t_script_hero_adjustment_action<u16>
 {
 public:
-	t_script_adjust_hero_attribute(t_stat_type attribute, int sign)
+	t_script_adjust_hero_attribute(t_stat_type attribute, i32 sign)
 		: m_permanent(false), m_attribute(attribute), m_sign(sign)
 	{
 	}
 
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 private:
 	virtual void make_adjustment(t_adventure_map* map, t_hero* hero,
-	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
+                              t_counted_ptr<t_script_action_execution_context>& execution) const;
 
 	bool        m_permanent;
 	t_stat_type m_attribute;
-	int         m_sign;
+	i32         m_sign;
 };
 
 class t_script_adjust_hero_attack : public t_script_adjust_hero_attribute
 {
 public:
-	t_script_adjust_hero_attack(int sign)
+	t_script_adjust_hero_attack(i32 sign)
 		: t_script_adjust_hero_attribute(k_stat_attack, sign)
 	{
 	}

@@ -2,6 +2,7 @@
 #ifndef COMBAT_SPELL_SINGLE_TARGET_H
 #define COMBAT_SPELL_SINGLE_TARGET_H
 
+#include "fixed_ints.h"
 #include "combat_spell.h"
 #include "counted_ptr.h"
 #include "external_string.h"
@@ -20,10 +21,10 @@ public:
 	virtual bool            begin_casting();
 	virtual void            begin_remote_casting(std::list<t_combat_target> const& targets);
 	virtual bool            can_cast(t_screen_point const& point) const;
-	virtual bool            cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
-	virtual void            cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual bool            cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power, bool mirrored);
+	virtual void            cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power);
 	virtual void            execute(t_combat_creature& target);
-	virtual void            execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power);
+	virtual void            execute_mirror_spell(t_counted_ptr<t_combat_creature> target, i32 power);
 	virtual t_action_list   generate_combat_ai_action_list(t_combat_ai& ai);
 	virtual void            initiate_remote_casting();
 	virtual t_mouse_window* mouse_move(t_screen_point const& point, std::string& help_text);
@@ -40,8 +41,8 @@ protected:
 	t_counted_ptr<t_combat_creature> m_target;
 };
 
-double get_poison_value(t_combat_creature const& target, int poison);
+double get_poison_value(t_combat_creature const& target, i32 poison);
 // The spell points for the dearest spell that the creature can cast, at least 1.
-int    get_spell_cost_per_turn(t_combat_creature const& creature);
+i32    get_spell_cost_per_turn(t_combat_creature const& creature);
 
 #endif

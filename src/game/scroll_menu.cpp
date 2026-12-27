@@ -18,7 +18,7 @@
 
 static t_bitmap_group_cache const k_scroll_menu_bitmaps("scroll_menu");
 
-int const k_animation_step = 40; // the height that each frame of the animation adds
+i32 const k_animation_step = 40; // the height that each frame of the animation adds
 
 namespace
 {
@@ -55,7 +55,7 @@ t_scroll_menu::t_scroll_menu(t_window* parent)
 	m_item_window = new t_window(t_screen_rect(0, 0, 0, 0), k_invisible, this);
 	m_top_bar = new t_bitmap_layer_window(m_bitmaps->find("top_bar"), t_screen_point(0, 0), this);
 	m_position.x = m_text_rect.left;
-	for (int i = 0; i < m_bitmaps->size(); i++)
+	for (i32 i = 0; i < m_bitmaps->size(); i++)
 	{
 		if (platform::strnicmp((*m_bitmaps)[i].get_name().c_str(), "frame", 5) == 0)
 			m_frames.push_back(&(*m_bitmaps)[i]);
@@ -72,7 +72,7 @@ void t_scroll_menu::add_item(std::string const& text, t_handler handler, std::st
 {
 	t_button*            button = new t_button(m_position, m_item_window);
 	t_cached_ptr<t_font> font = get_font(20);
-	int                  height = font->get_wrapped_height(text.c_str(), m_text_rect.width());
+	i32                  height = font->get_wrapped_height(text.c_str(), m_text_rect.width());
 	t_screen_rect        rect(0, 0, m_text_rect.width(), height + 12);
 	t_screen_rect        text_rect(0, 0, rect.right, rect.height());
 	t_text_window*       text_window
@@ -227,19 +227,19 @@ void t_scroll_menu::open(t_screen_point point)
 
 	// Each further picture of the roll adds 40, so a high menu is partly open from the start: with
 	// 10 pictures one of 400 begins at 40, and one of 500 at 140.
-	int height = m_height - m_frames.size() * k_animation_step + k_animation_step;
+	i32 height = m_height - m_frames.size() * k_animation_step + k_animation_step;
 
 	if (height < 0)
 		height = 0;
 
-	int steps = (m_height - height + k_animation_step - 1) / k_animation_step;
+	i32 steps = (m_height - height + k_animation_step - 1) / k_animation_step;
 
 	m_frame = m_frames.size() - steps - 1;
 	assert(m_frame >= 0);
 
 	t_bitmap_layer const* left = m_bitmaps->find("left");
 	t_bitmap_layer const* right = m_bitmaps->find("right");
-	int                   width = right->get_rect().right;
+	i32                   width = right->get_rect().right;
 	t_screen_rect         window_rect(0, 0, width, m_position.y);
 	t_window*             window = new t_window(window_rect, k_invisible, m_item_window);
 	t_screen_rect         rect = m_background->get_rect();

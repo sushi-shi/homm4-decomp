@@ -35,14 +35,14 @@
 
 namespace
 {
-	int const k_version = 1;
-	int const k_map_version = 2;
-	int const k_random_map_version = 3;
+	i32 const k_version = 1;
+	i32 const k_map_version = 2;
+	i32 const k_random_map_version = 3;
 
 	t_register_with_type<t_adv_shrine>         k_shrine_registration(k_adv_object_shrine);
 	t_object_registration<t_random_adv_shrine> k_random_shrine_registration(k_adv_object_random_shrine);
 
-	std::string get_shrine_model_name(t_town_type alignment, int level)
+	std::string get_shrine_model_name(t_town_type alignment, i32 level)
 	{
 		assert(alignment >= 0 && alignment < k_town_type_count);
 		assert(alignment != k_town_might);
@@ -57,7 +57,7 @@ namespace
 	}
 
 	// If the map forbids all spells of the shrine, it teaches a forbidden one.
-	t_spell pick_spell(t_town_type alignment, int level, std::bitset<k_spell_count> const& allowed_spells, t_adventure_map& map)
+	t_spell pick_spell(t_town_type alignment, i32 level, std::bitset<k_spell_count> const& allowed_spells, t_adventure_map& map)
 	{
 		assert(alignment >= 0 && alignment < k_town_type_count);
 		assert(alignment != k_town_might);
@@ -81,7 +81,7 @@ namespace
 		}
 		choices = map.select_spells(choices);
 
-		int number = random(choices.count());
+		i32 number = random(choices.count());
 
 		for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 		{
@@ -95,7 +95,7 @@ namespace
 	}
 }
 
-t_adv_shrine::t_adv_shrine(t_town_type alignment, int level, t_spell spell)
+t_adv_shrine::t_adv_shrine(t_town_type alignment, i32 level, t_spell spell)
 	: t_stationary_adventure_object(get_shrine_model_name(alignment, level)), m_spell(spell)
 {
 	m_allowed_spells.set();
@@ -128,7 +128,7 @@ void t_adv_shrine::activate_trigger(t_army* army, t_adv_map_point const& point, 
 
 	t_creature_array& creatures = army->get_creatures();
 	t_hero*           hero;
-	int               i;
+	i32               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -193,7 +193,7 @@ std::string t_adv_shrine::replace_text(std::string text) const
 	return text;
 }
 
-int t_adv_shrine::get_version() const
+i32 t_adv_shrine::get_version() const
 {
 	return k_version;
 }
@@ -205,7 +205,7 @@ bool t_adv_shrine::write(std::streambuf& stream) const
 	return true;
 }
 
-bool t_adv_shrine::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_shrine::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	m_spell = get<t_spell>(stream);
 	if (version > 0)
@@ -215,7 +215,7 @@ bool t_adv_shrine::read(std::streambuf& stream, t_qualified_adv_object_type cons
 
 bool t_adv_shrine::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -248,7 +248,7 @@ void t_adv_shrine::right_click(t_mouse_event const& event, t_adventure_frame* fr
 {
 	std::string      text;
 	t_adventure_map* map = get_map();
-	int              player = map->get_local_player_number();
+	i32              player = map->get_local_player_number();
 
 	if (get_information_level() >= k_mastery_basic)
 		m_visited[player] = true;
@@ -281,7 +281,7 @@ void t_adv_shrine::right_click(t_mouse_event const& event, t_adventure_frame* fr
 	popup->fit_to_parent_rect();
 }
 
-float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	float value = 0;
 
@@ -291,7 +291,7 @@ float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 		// visited, even if a hero could still learn the spell there.
 		float value = 0;
 
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		for (i32 i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_hero const* hero = army[i].get_const_hero();
 
@@ -301,7 +301,7 @@ float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 	}
 	else
 	{
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		for (i32 i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_hero const* hero = army[i].get_const_hero();
 
@@ -321,7 +321,7 @@ t_random_adv_shrine::t_random_adv_shrine(std::string const& model_name)
 
 bool t_random_adv_shrine::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_random_map_version)
 		return false;
@@ -341,7 +341,7 @@ bool t_random_adv_shrine::read_from_map(std::streambuf& stream, t_progress_handl
 	return true;
 }
 
-bool t_random_adv_shrine::preplacement(t_adventure_map& map, int pass)
+bool t_random_adv_shrine::preplacement(t_adventure_map& map, i32 pass)
 {
 	if (t_stationary_adventure_object::preplacement(map, pass))
 		return true;

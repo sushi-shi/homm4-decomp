@@ -19,7 +19,7 @@
 #include "streambuf_operators.h"
 #include "terrain_type.h"
 
-int const k_map_version = 1;
+i32 const k_map_version = 1;
 
 t_creature::t_creature()
 {
@@ -28,7 +28,7 @@ t_creature::t_creature()
 	m_type = k_creature_none;
 }
 
-t_creature::t_creature(t_creature_type type, int number)
+t_creature::t_creature(t_creature_type type, i32 number)
 {
 	m_type = type;
 	m_number = number;
@@ -42,7 +42,7 @@ void t_creature::add(t_creature const& other)
 {
 	assert(m_type == other.m_type);
 
-	int i;
+	i32 i;
 
 	if (get_raw_adventure_movement_left() > other.get_raw_adventure_movement_left())
 		set_raw_adventure_movement(other.get_raw_adventure_movement_left());
@@ -59,7 +59,7 @@ void t_creature::add(t_creature const& other)
 		if (bonus.amount < 0)
 			continue;
 
-		int j = other.m_temporary_bonuses.size();
+		i32 j = other.m_temporary_bonuses.size();
 
 		while (j--)
 		{
@@ -83,7 +83,7 @@ void t_creature::add(t_creature const& other)
 		if (bonus.amount < 0)
 			continue;
 
-		int j = other.m_timed_bonuses.size();
+		i32 j = other.m_timed_bonuses.size();
 
 		while (j--)
 		{
@@ -116,7 +116,7 @@ bool t_creature::can_add(t_creature_stack const& stack) const
 	return m_type == stack.get_creature()->get_creature_type();
 }
 
-int t_creature::get_damage_high() const
+i32 t_creature::get_damage_high() const
 {
 	return get_traits().damage_high;
 }
@@ -135,9 +135,9 @@ float t_creature::get_offense(bool ranged) const
 // with it. t_creature_array::get_most_powerful_skill() leaves the dead out.
 float t_creature::get_offense(bool ranged, t_creature_array const& army) const
 {
-	int best_bonus = 0;
+	i32 best_bonus = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = army[i].get_hero();
 
@@ -148,7 +148,7 @@ float t_creature::get_offense(bool ranged, t_creature_array const& army) const
 			continue;
 #endif
 
-		int bonus = get_artifact_creature_attack_bonus(*hero) + hero->get_tactics_offense_bonus(army.is_boat());
+		i32 bonus = get_artifact_creature_attack_bonus(*hero) + hero->get_tactics_offense_bonus(army.is_boat());
 
 		if (best_bonus < bonus)
 			best_bonus = bonus;
@@ -174,9 +174,9 @@ float t_creature::get_defense_bonus(bool ranged) const
 
 float t_creature::get_defense(bool ranged, t_creature_array const& army) const
 {
-	int best_bonus = 0;
+	i32 best_bonus = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = army[i].get_hero();
 
@@ -187,7 +187,7 @@ float t_creature::get_defense(bool ranged, t_creature_array const& army) const
 			continue;
 #endif
 
-		int bonus = get_artifact_creature_defense_bonus(*hero, ranged) + hero->get_tactics_defense_bonus(army.is_boat());
+		i32 bonus = get_artifact_creature_defense_bonus(*hero, ranged) + hero->get_tactics_defense_bonus(army.is_boat());
 
 		if (best_bonus < bonus)
 			best_bonus = bonus;
@@ -200,12 +200,12 @@ float t_creature::get_defense_reduction(bool ranged) const
 	return 1.0f;
 }
 
-int t_creature::get_damage_low() const
+i32 t_creature::get_damage_low() const
 {
 	return get_traits().damage_low;
 }
 
-int t_creature::get_experience_value(int count) const
+i32 t_creature::get_experience_value(i32 count) const
 {
 	if (count < 0)
 		count = m_number;
@@ -217,31 +217,31 @@ t_creature const* t_creature::get_const_creature() const
 	return this;
 }
 
-int t_creature::get_hit_points() const
+i32 t_creature::get_hit_points() const
 {
 	return get_traits().hit_points;
 }
 
-int t_creature::get_morale(t_creature_array const& army) const
+i32 t_creature::get_morale(t_creature_array const& army) const
 {
 	if (has_ability(k_ability_undead) || has_ability(k_ability_mechanical))
 		return 0;
 	return t_creature_stack::get_morale(army);
 }
 
-int t_creature::get_morale_bonus(t_hero const& hero) const
+i32 t_creature::get_morale_bonus(t_hero const& hero) const
 {
 	return t_creature_stack::get_morale_bonus(hero) + hero.get_leadership_morale_bonus();
 }
 
-int t_creature::get_luck_bonus(t_hero const& hero) const
+i32 t_creature::get_luck_bonus(t_hero const& hero) const
 {
 	return t_creature_stack::get_luck_bonus(hero) + hero.get_leadership_luck_bonus();
 }
 
-int t_creature::get_move_cost(t_terrain_type terrain) const
+i32 t_creature::get_move_cost(t_terrain_type terrain) const
 {
-	int result = t_creature_stack::get_move_cost(terrain);
+	i32 result = t_creature_stack::get_move_cost(terrain);
 
 	if (is_native_terrain(terrain) && result > 100)
 	{
@@ -262,7 +262,7 @@ bool t_creature::is_active() const
 	return true;
 }
 
-int t_creature::get_combat_movement() const
+i32 t_creature::get_combat_movement() const
 {
 	return get_traits().combat_movement * 100;
 }
@@ -272,38 +272,38 @@ std::string t_creature::get_army_name() const
 	return get_army_size_name(m_number, k_article_indefinite) + " " + get_creature_name(m_type, 2, false, false);
 }
 
-std::string t_creature::get_name(bool with_article, int count) const
+std::string t_creature::get_name(bool with_article, i32 count) const
 {
 	if (count < 0)
 		count = m_number;
 	return get_creature_name(m_type, count, with_article, false);
 }
 
-int t_creature::get_number() const
+i32 t_creature::get_number() const
 {
 	return m_number;
 }
 
-t_cached_ptr<t_bitmap_layer> t_creature::get_portrait(int size, bool as_living) const
+t_cached_ptr<t_bitmap_layer> t_creature::get_portrait(i32 size, bool as_living) const
 {
 	return get_creature_portrait(m_type, size);
 }
 
-int t_creature::get_shots() const
+i32 t_creature::get_shots() const
 {
 	return get_traits().shots;
 }
 
-int t_creature::get_speed() const
+i32 t_creature::get_speed() const
 {
 	return get_traits().speed;
 }
 
-int t_creature::get_speed(t_creature_array const& army) const
+i32 t_creature::get_speed(t_creature_array const& army) const
 {
-	int best_bonus = 0;
+	i32 best_bonus = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = army[i].get_hero();
 
@@ -314,7 +314,7 @@ int t_creature::get_speed(t_creature_array const& army) const
 			continue;
 #endif
 
-		int bonus = get_artifact_speed_modifier(*hero, k_artifact_target_friendly_creatures)
+		i32 bonus = get_artifact_speed_modifier(*hero, k_artifact_target_friendly_creatures)
 		            + hero->get_tactics_speed_bonus(army.is_boat());
 
 		if (best_bonus < bonus)
@@ -323,17 +323,17 @@ int t_creature::get_speed(t_creature_array const& army) const
 	return get_speed() + best_bonus;
 }
 
-int t_creature::get_maximum_spell_points() const
+i32 t_creature::get_maximum_spell_points() const
 {
 	return get_traits().spell_points;
 }
 
-int t_creature::get_spell_points() const
+i32 t_creature::get_spell_points() const
 {
 	return get_traits().spell_points;
 }
 
-void t_creature::remove(int count)
+void t_creature::remove(i32 count)
 {
 	m_number -= count;
 	assert(m_number >= 0);
@@ -349,12 +349,12 @@ bool t_creature::knows_spell(t_spell spell) const
 	return ::knows_spell(m_type, spell);
 }
 
-int t_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
+i32 t_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, i32 number) const
 {
 	if (number < 0)
 		number = m_number;
 
-	int percentage = grail_data.get_grail_spell_bonus(get_spell_alignment(spell)) + 100;
+	i32 percentage = grail_data.get_grail_spell_bonus(get_spell_alignment(spell)) + 100;
 
 	if (spell == k_spell_rebirth)
 		return get_basic_spell_power(spell, 0, m_number * percentage);
@@ -404,38 +404,38 @@ bool t_creature::write(std::streambuf& stream) const
 {
 	write_header(stream);
 	put<t_creature_type>(stream, m_type);
-	put<int>(stream, m_number);
-	put<unsigned short>(stream, m_fraction);
+	put<i32>(stream, m_number);
+	put<u16>(stream, m_fraction);
 	return true;
 }
 
 bool t_creature::read(std::streambuf& stream)
 {
-	int version;
+	i32 version;
 
 	read_header(stream, version);
 	m_type = get<t_creature_type>(stream);
-	m_number = get<int>(stream);
+	m_number = get<i32>(stream);
 	if (version < 2)
 		m_fraction = 0;
 	else
-		m_fraction = get<unsigned short>(stream);
+		m_fraction = get<u16>(stream);
 	return true;
 }
 
 bool t_creature::read_from_map(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
 
-	t_creature_type type = t_creature_type(get<short>(stream));
+	t_creature_type type = t_creature_type(get<i16>(stream));
 
 	if (type != k_creature_none && (type < 0 || type >= k_creature_count))
 		return false;
 
-	int number = get<short>(stream);
+	i32 number = get<i16>(stream);
 
 	m_fraction = 0;
 	if (number == 0)
@@ -459,7 +459,7 @@ bool t_creature::read_from_map(std::streambuf& stream)
 // Retail bug: this does not ask for the pass. A hero without a portrait makes his army wait for the
 // second pass (t_hero::preplacement), and that calls the creatures beside him once more. So their
 // number is adjusted to the difficulty twice: nine times as many for a champion, 44% for a novice.
-bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
+bool t_creature::preplacement(t_adventure_map& map, i32 pass, t_player* player)
 {
 	if (t_creature_stack::preplacement(map, pass, player))
 		return true;
@@ -471,7 +471,7 @@ bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 		return false;
 #endif
 
-	int number = (m_number << 8) + m_fraction;
+	i32 number = (m_number << 8) + m_fraction;
 
 	number = number * get_monster_difficulty(map.get_player_difficulty());
 	if (number < 256)
@@ -481,13 +481,13 @@ bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 	return false;
 }
 
-void t_creature::get_income(int day, t_material_array& result) const
+void t_creature::get_income(i32 day, t_material_array& result) const
 {
 	if (m_type == k_creature_peasant)
 		result[k_gold] += m_number;
 }
 
-void t_creature::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
+void t_creature::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, i32 day)
 {
 	t_creature_stack::process_new_day(player, creatures_grow, army, day);
 	if (m_type == k_creature_peasant && player != 0)
@@ -497,8 +497,8 @@ void t_creature::process_new_day(t_player* player, bool creatures_grow, t_creatu
 
 	// Without an owner a stack grows by a tenth in a week, but not by more than a dwelling gives.
 	// Counted in 1/256 of a creature.
-	int growth = (m_number << 8) / 10;
-	int maximum = get_traits().growth << 8;
+	i32 growth = (m_number << 8) / 10;
+	i32 maximum = get_traits().growth << 8;
 
 	if (growth > maximum)
 		growth = maximum;
@@ -507,17 +507,17 @@ void t_creature::process_new_day(t_player* player, bool creatures_grow, t_creatu
 	m_fraction &= 0xff;
 }
 
-int t_creature::get_stoning_chance() const
+i32 t_creature::get_stoning_chance() const
 {
-	static int const k_chances[] = { 250, 100, 50, 20 };
+	static i32 const k_chances[] = { 250, 100, 50, 20 };
 
-	int level = get_traits().level;
+	i32 level = get_traits().level;
 
 	assert(level >= 1 && level <= 4);
 	return k_chances[level - 1];
 }
 
-int t_creature::compute_scouting_range() const
+i32 t_creature::compute_scouting_range() const
 {
 	return 9;
 }
@@ -529,7 +529,7 @@ t_counted_ptr<t_creature_stack> t_creature::clone() const
 	return result;
 }
 
-int t_creature::get_magic_resistance(int percentage, t_spell spell) const
+i32 t_creature::get_magic_resistance(i32 percentage, t_spell spell) const
 {
 	if (::has_ability(m_type, k_ability_magic_immunity))
 		return 100;

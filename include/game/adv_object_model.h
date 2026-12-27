@@ -3,6 +3,7 @@
 #ifndef ADV_OBJECT_MODEL_H
 #define ADV_OBJECT_MODEL_H
 
+#include "fixed_ints.h"
 #include "adv_object_image.h"
 #include "adv_object_type.h"
 #include "footprint.h"
@@ -16,7 +17,7 @@
 #include <vector>
 
 // Whether the object lies flat on the ground.
-enum t_adv_object_flatness : int
+enum t_adv_object_flatness : i32
 {
 	k_adv_object_flat_nowhere,
 	k_adv_object_flat_where_impassable,
@@ -46,7 +47,7 @@ public:
 		assert(m_has_flag);
 		return m_flag_offset;
 	}
-	int get_frames_per_second() const
+	i32 get_frames_per_second() const
 	{
 		return m_frames_per_second;
 	}
@@ -55,7 +56,7 @@ public:
 		return m_type;
 	}
 	virtual t_map_point_2d get_size() const;
-	virtual int            get_vertex_height(t_map_point_2d const& point) const;
+	virtual i32            get_vertex_height(t_map_point_2d const& point) const;
 	bool                   has_flag() const
 	{
 		return m_has_flag;
@@ -70,16 +71,16 @@ public:
 	void         resize(t_map_point_2d const& size);
 	void         set_left_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked);
 	void         set_right_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked);
-	void         set_vertex_height(t_map_point_2d const& point, int height);
+	void         set_vertex_height(t_map_point_2d const& point, i32 height);
 
 protected:
-	bool read(std::streambuf& stream, int version);
+	bool read(std::streambuf& stream, i32 version);
 	bool write(std::streambuf& stream) const;
 
 private:
 	bool are_any_cells_impassable_impl() const;
-	int  get_blocked_left_edge_index(t_map_point_2d const& point, bool on_ground) const;
-	int  get_blocked_right_edge_index(t_map_point_2d const& point, bool on_ground) const;
+	i32  get_blocked_left_edge_index(t_map_point_2d const& point, bool on_ground) const;
+	i32  get_blocked_right_edge_index(t_map_point_2d const& point, bool on_ground) const;
 	bool is_cell_impassable_impl(t_map_point_2d const& point) const;
 	bool is_left_edge_trigger_impl(t_map_point_2d const& point) const;
 	bool is_right_edge_trigger_impl(t_map_point_2d const& point) const;
@@ -88,7 +89,7 @@ private:
 	std::vector<bool>           m_cells_impassable;
 	t_screen_point              m_flag_offset;
 	t_adv_object_flatness       m_flatness;
-	int                         m_frames_per_second;
+	i32                         m_frames_per_second;
 	bool                        m_has_flag;
 	std::vector<bool>           m_left_edges_blocked;  // two flags for each edge
 	std::vector<bool>           m_left_edge_triggers;
@@ -96,7 +97,7 @@ private:
 	std::vector<bool>           m_right_edges_blocked; // two flags for each edge
 	std::vector<bool>           m_right_edge_triggers;
 	t_map_point_2d              m_size;
-	std::vector<unsigned char>  m_vertex_heights;
+	std::vector<u8>  m_vertex_heights;
 };
 
 inline t_adv_object_model_base_base::~t_adv_object_model_base_base()

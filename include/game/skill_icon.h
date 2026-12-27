@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
@@ -35,7 +36,7 @@ protected:
 	void initialize();
 
 	t_cached_ptr<t_bitmap_group> m_icons;
-	int                          m_size;
+	i32                          m_size;
 	t_skill                      m_skill;
 	t_creature_ability           m_ability;
 	t_bitmap_layer_window*       m_mastery_window;

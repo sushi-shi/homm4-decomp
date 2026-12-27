@@ -12,7 +12,7 @@
 #include "map_rect_2d.h"
 #include "stationary_combat_object.h"
 
-t_combat_path_map::t_combat_path_map(int size)
+t_combat_path_map::t_combat_path_map(i32 size)
 {
 	initialize(size, k_combat_tile_height, k_battlefield_size, t_combat_path_data());
 	m_footprint_size = 0;
@@ -22,14 +22,14 @@ void t_combat_path_map::init_map(t_battlefield const& battlefield, t_combat_path
                                  t_combat_footprint const& footprint)
 {
 	t_map_point_2d         point;
-	int                    size = footprint.get_size();
+	i32                    size = footprint.get_size();
 	t_combat_path_blockage blockage;
 
 	point.row = get_size();
 	m_footprint_size = size;
 	while (point.row--)
 	{
-		int end;
+		i32 end;
 
 		point.column = get_row_start(point.row);
 		end = get_row_end(point.row);
@@ -58,7 +58,7 @@ void t_combat_path_map::init_map(t_battlefield const& battlefield, t_combat_path
 
 void t_combat_path_map::mark_obstacle(t_combat_object_base const& object, t_combat_path_blockage const& blockage)
 {
-	int size = object.get_footprint_size();
+	i32 size = object.get_footprint_size();
 
 	if (size < 1)
 		return;
@@ -103,7 +103,7 @@ void t_combat_path_map::mark_obstacle(t_combat_object_base const& object, t_comb
 	}
 }
 
-t_combat_path_finder_base::t_combat_path_finder_base(int size)
+t_combat_path_finder_base::t_combat_path_finder_base(i32 size)
 	: m_map(size)
 {
 	m_is_initialized = false;
@@ -145,14 +145,14 @@ void t_combat_path_finder_base::push(t_combat_path_point const& point)
 void t_combat_path_finder_base::mark_reachable_points(t_combat_footprint const& footprint)
 {
 	t_map_point_2d point;
-	int            size = footprint.get_size();
+	i32            size = footprint.get_size();
 	t_map_point_2d offset;
 	t_map_point_2d position;
 
 	point.row = m_map.get_size();
 	while (point.row--)
 	{
-		int end;
+		i32 end;
 
 		point.column = m_map.get_row_start(point.row);
 		end = m_map.get_row_end(point.row);
@@ -163,7 +163,7 @@ void t_combat_path_finder_base::mark_reachable_points(t_combat_footprint const& 
 			if (!data.is_reached || data.is_obstacle)
 				continue;
 
-			int         cost = data.cost;
+			i32         cost = data.cost;
 			bool const* cells = footprint.get();
 
 			for (offset.row = 0; offset.row < size; offset.row++)
@@ -180,7 +180,7 @@ void t_combat_path_finder_base::mark_reachable_points(t_combat_footprint const& 
 
 					if (covered.can_land)
 					{
-						int old_cost = m_map.get(covered.landing_point).cost;
+						i32 old_cost = m_map.get(covered.landing_point).cost;
 
 						if (cost >= old_cost)
 							continue;
@@ -268,7 +268,7 @@ void t_combat_path_blockage_map::mark_obstacles(t_battlefield& battlefield)
 	point.row = get_size();
 	while (point.row--)
 	{
-		int end = get_row_end(point.row);
+		i32 end = get_row_end(point.row);
 
 		for (point.column = get_row_start(point.row); point.column < end; point.column++)
 		{
@@ -286,7 +286,7 @@ void t_combat_path_blockage_map::mark_obstacles(t_battlefield& battlefield)
 t_combat_path_blockage t_combat_path_blockage_map::can_place(t_map_point_2d const& point, t_combat_footprint const& footprint) const
 {
 	t_combat_path_blockage result;
-	int                    size = footprint.get_size();
+	i32                    size = footprint.get_size();
 	t_map_point_2d         offset;
 	t_map_point_2d         position;
 	bool const*            cells = footprint.get();
@@ -331,7 +331,7 @@ void t_combat_path_blockage_map::mark(t_map_point_2d const& point, t_combat_foot
 	t_map_point_2d position;
 	t_map_rect_2d  rect;
 	bool const*    cells = footprint.get();
-	int            size = footprint.get_size();
+	i32            size = footprint.get_size();
 
 	rect.top_left = point;
 	rect.bottom_right.row = point.row + size;

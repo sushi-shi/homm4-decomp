@@ -84,7 +84,7 @@ public:
 
 void dump_profile_markers()
 {
-	int i;
+	i32 i;
 
 	std::sort(g_markers.begin(), g_markers.end(), t_compare_profiles());
 	for (i = 0; i < g_markers.size(); i++)

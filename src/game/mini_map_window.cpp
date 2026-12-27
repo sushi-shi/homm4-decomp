@@ -26,7 +26,7 @@ t_mini_map_window::t_mini_map_window(t_abstract_adventure_map const& adventure_m
 }
 
 t_mini_map_window::t_mini_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
-                                     t_adventure_map_window* adventure_map_window, t_window* parent, int team)
+                                     t_adventure_map_window* adventure_map_window, t_window* parent, i32 team)
 	: t_window(k_opaque, parent), t_mini_map_renderer(adventure_map, team), m_adventure_map_window(adventure_map_window)
 {
 	init(rect);
@@ -41,9 +41,9 @@ void t_mini_map_window::paint(t_paint_surface& surface)
 	surface.draw_direct(t_screen_point(0, 0), *m_back_buffer, m_back_buffer->get_rect());
 }
 
-t_shared_ptr<t_abstract_bitmap<unsigned short> > t_mini_map_window::create_back_buffer(t_screen_point const& size)
+t_shared_ptr<t_abstract_bitmap<u16> > t_mini_map_window::create_back_buffer(t_screen_point const& size)
 {
-	m_back_buffer = new t_dib_section<unsigned short>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
+	m_back_buffer = new t_dib_section<u16>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
 	return m_back_buffer;
 }
 
@@ -57,7 +57,7 @@ void t_mini_map_window::on_size_change(t_screen_rect const& rect)
 	resize(rect.size());
 }
 
-void t_mini_map_window::on_view_level_changed(int level)
+void t_mini_map_window::on_view_level_changed(i32 level)
 {
 }
 

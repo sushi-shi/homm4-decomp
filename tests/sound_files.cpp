@@ -32,7 +32,7 @@ namespace
 {
 	namespace fs = std::filesystem;
 
-	std::map<std::string, int> g_failures;
+	std::map<std::string, i32> g_failures;
 
 	void fail(std::string const& member, char const* kind, std::string const& details)
 	{
@@ -47,7 +47,7 @@ namespace
 
 		void add(void const* data, std::size_t size)
 		{
-			unsigned char const* bytes = static_cast<unsigned char const*>(data);
+			u8 const* bytes = static_cast<u8 const*>(data);
 
 			for (std::size_t i = 0; i < size; i++)
 				value = (value ^ bytes[i]) * 1099511628211u;
@@ -57,14 +57,14 @@ namespace
 	// Numbers of the files, which have the low byte first.
 	struct t_reader
 	{
-		std::vector<unsigned char> const& bytes;
+		std::vector<u8> const& bytes;
 		std::size_t                       at = 0;
 
-		std::uint32_t number(int size)
+		std::uint32_t number(i32 size)
 		{
 			std::uint32_t value = 0;
 
-			for (int i = 0; i < size; i++)
+			for (i32 i = 0; i < size; i++)
 				value |= static_cast<std::uint32_t>(bytes.at(at++)) << 8 * i;
 			return value;
 		}
@@ -87,9 +87,9 @@ namespace
 		bool          is_alias;
 	};
 
-	std::vector<unsigned char> read_bytes(FILE* file, long offset, std::size_t size)
+	std::vector<u8> read_bytes(FILE* file, i32 offset, std::size_t size)
 	{
-		std::vector<unsigned char> bytes(size);
+		std::vector<u8> bytes(size);
 
 		fseek(file, offset, SEEK_SET);
 		bytes.resize(fread(bytes.data(), 1, size, file));
@@ -104,18 +104,18 @@ namespace
 	//     5  offset size unpacked time name source alias method
 	std::vector<t_member> read_directory(FILE* file)
 	{
-		std::vector<unsigned char> header = read_bytes(file, 0, 8);
+		std::vector<u8> header = read_bytes(file, 0, 8);
 		std::vector<t_member>      members;
 
 		if (header.size() != 8 || memcmp(header.data(), "H4R", 3) != 0)
 			return members;
 
-		int const k_stored = 1;
-		int       version = header[3];
+		i32 const k_stored = 1;
+		i32       version = header[3];
 
 		fseek(file, 0, SEEK_END);
 
-		std::vector<unsigned char> directory = read_bytes(file, t_reader{ header, 4 }.number(4), ftell(file));
+		std::vector<u8> directory = read_bytes(file, t_reader{ header, 4 }.number(4), ftell(file));
 		t_reader                   reader{ directory };
 
 		for (std::uint32_t left = reader.number(4); left > 0; left--)
@@ -138,11 +138,11 @@ namespace
 
 	// A packed member is a gzip file as the game's tools write them: ten bytes without a name or a time, the
 	// deflated data, a checksum and the size.
-	std::vector<unsigned char> unpack(std::vector<unsigned char> const& packed)
+	std::vector<u8> unpack(std::vector<u8> const& packed)
 	{
-		int const                  k_gzip_header_size = 10;
+		i32 const                  k_gzip_header_size = 10;
 		t_reader                   size{ packed, packed.size() - 4 };
-		std::vector<unsigned char> data(size.number(4));
+		std::vector<u8> data(size.number(4));
 		z_stream                   stream = {};
 
 		stream.next_in = const_cast<Bytef*>(packed.data()) + k_gzip_header_size;
@@ -157,9 +157,9 @@ namespace
 		return data;
 	}
 
-	bool is_silent(void const* samples, std::size_t size, int bytes_per_sample)
+	bool is_silent(void const* samples, std::size_t size, i32 bytes_per_sample)
 	{
-		unsigned char const* bytes = static_cast<unsigned char const*>(samples);
+		u8 const* bytes = static_cast<u8 const*>(samples);
 
 		for (std::size_t i = bytes_per_sample; i < size; i++)
 			if (bytes[i] != bytes[i - bytes_per_sample])
@@ -169,11 +169,11 @@ namespace
 
 	struct t_mp3_data
 	{
-		unsigned char const* bytes;
+		u8 const* bytes;
 		std::size_t          left;
 	};
 
-	int read_mp3_data(void* user, void* data, int size)
+	i32 read_mp3_data(void* user, void* data, i32 size)
 	{
 		t_mp3_data& mp3 = *static_cast<t_mp3_data*>(user);
 		std::size_t count = std::min<std::size_t>(size, mp3.left);
@@ -186,21 +186,21 @@ namespace
 
 	struct t_totals
 	{
-		int          sounds = 0;
-		int          music = 0;
-		int          films = 0;
-		int          film_sounds = 0;
-		int          silent_film_sounds = 0;
+		i32          sounds = 0;
+		i32          music = 0;
+		i32          films = 0;
+		i32          film_sounds = 0;
+		i32          silent_film_sounds = 0;
 		std::int64_t sound_bytes = 0;
 		std::int64_t pictures = 0;
 		t_hash       sound_hash;
 		t_hash       picture_hash;
 		// How many MP3 sounds decode to this many bytes more than their header says.
-		std::map<std::int64_t, int> longer;
+		std::map<std::int64_t, i32> longer;
 	};
 
 	// The header of a sound as t_sound_header::read takes it, after the byte that says whether MP3 data follow.
-	void check_sound(std::string const& name, std::vector<unsigned char> const& member, t_totals& totals)
+	void check_sound(std::string const& name, std::vector<u8> const& member, t_totals& totals)
 	{
 		std::size_t const k_header_size = 15;
 		t_reader          reader{ member };
@@ -212,10 +212,10 @@ namespace
 		}
 
 		bool          is_mp3 = reader.number(1) != 0;
-		int           version = reader.number(2);
-		int           bits = reader.number(1);
-		int           channels = reader.number(1);
-		int           rate = reader.number(4);
+		i32           version = reader.number(2);
+		i32           bits = reader.number(1);
+		i32           channels = reader.number(1);
+		i32           rate = reader.number(4);
 		std::uint32_t size = reader.number(4);
 
 		if (version != 0 || (bits != 8 && bits != 16) || (channels != 1 && channels != 2) || rate <= 0)
@@ -226,7 +226,7 @@ namespace
 		}
 		if (!is_mp3)
 		{
-			unsigned char const* samples = member.data() + k_header_size;
+			u8 const* samples = member.data() + k_header_size;
 			std::size_t          stored = member.size() - k_header_size;
 
 			totals.sounds++;
@@ -254,12 +254,12 @@ namespace
 		}
 		for (;;)
 		{
-			int count = platform::decode_mp3(decoder, piece.data(), piece.size());
+			i32 count = platform::decode_mp3(decoder, piece.data(), piece.size());
 
 			silent = silent && is_silent(piece.data(), count, sizeof(std::int16_t));
 			totals.sound_hash.add(piece.data(), count);
 			decoded += count;
-			if (count < static_cast<int>(piece.size()))
+			if (count < static_cast<i32>(piece.size()))
 				break;
 		}
 		platform::close_mp3_decoder(decoder);
@@ -273,7 +273,7 @@ namespace
 	}
 
 	// The game hands the archive over, standing at the film.
-	void check_film(std::string const& name, FILE* archive, long offset, t_totals& totals)
+	void check_film(std::string const& name, FILE* archive, i32 offset, t_totals& totals)
 	{
 		fseek(archive, offset, SEEK_SET);
 
@@ -286,12 +286,12 @@ namespace
 			return;
 		}
 
-		int                        width = platform::movie_width(movie);
-		int                        height = platform::movie_height(movie);
-		int                        frames = platform::movie_frame_count(movie);
+		i32                        width = platform::movie_width(movie);
+		i32                        height = platform::movie_height(movie);
+		i32                        frames = platform::movie_frame_count(movie);
 		std::vector<std::uint16_t> pixels(width * height);
 
-		for (int frame = 1; frame <= frames; frame++)
+		for (i32 frame = 1; frame <= frames; frame++)
 		{
 			if (platform::movie_frame_number(movie) != frame)
 				fail(name, "film picture", "picture " + std::to_string(frame) + " has the number "
@@ -316,7 +316,7 @@ namespace
 
 		if (format.sound_channels == 0)
 			return;
-		for (int frame = 0; frame < frames; frame++)
+		for (i32 frame = 0; frame < frames; frame++)
 			decoder->decode_picture(samples);
 
 		double sound_seconds = static_cast<double>(samples.size() / format.sound_channels) / format.samples_per_second;
@@ -352,7 +352,7 @@ namespace
 				continue;
 			if (begins_with(member.name, "sound."))
 			{
-				std::vector<unsigned char> bytes = read_bytes(file, member.offset, member.size);
+				std::vector<u8> bytes = read_bytes(file, member.offset, member.size);
 
 				if (member.is_packed)
 					bytes = unpack(bytes);
@@ -370,7 +370,7 @@ namespace
 	}
 }
 
-int main(int argument_count, char** arguments)
+i32 main(i32 argument_count, char** arguments)
 {
 	if (argument_count != 2)
 	{
@@ -395,15 +395,15 @@ int main(int argument_count, char** arguments)
 		check_archive(archive, totals);
 
 	std::printf("%d sounds, %d of MP3 data, %d films with %lld pictures in %zu archives\n", totals.sounds, totals.music,
-	            totals.films, static_cast<long long>(totals.pictures), archives.size());
+             totals.films, static_cast<i64>(totals.pictures), archives.size());
 	std::printf("%d films have sound, %d of them only silence\n", totals.film_sounds, totals.silent_film_sounds);
 	if (totals.film_sounds != 0 && totals.silent_film_sounds == totals.film_sounds)
 		fail("films", "silent film", "the sound of every film is silent");
-	std::printf("%lld bytes of samples, hash %016llx; pictures, hash %016llx\n", static_cast<long long>(totals.sound_bytes),
-	            static_cast<unsigned long long>(totals.sound_hash.value),
-	            static_cast<unsigned long long>(totals.picture_hash.value));
+	std::printf("%lld bytes of samples, hash %016llx; pictures, hash %016llx\n", static_cast<i64>(totals.sound_bytes),
+             static_cast<u64>(totals.sound_hash.value),
+             static_cast<u64>(totals.picture_hash.value));
 	for (auto const& [bytes, count] : totals.longer)
-		std::printf("%d MP3 sounds decode to %lld bytes more than their header says\n", count, static_cast<long long>(bytes));
+		std::printf("%d MP3 sounds decode to %lld bytes more than their header says\n", count, static_cast<i64>(bytes));
 	if (platform::host::reported())
 	{
 		std::printf("FAILED: the platform reported what it cannot do, see the lines with NOT SUPPORTED\n");

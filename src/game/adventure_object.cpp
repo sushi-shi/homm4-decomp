@@ -129,17 +129,17 @@ void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& poin
 
 	if (owner != 0)
 	{
-		int                              team = owner->get_team();
+		i32                              team = owner->get_team();
 		t_vector_set<t_visibility_point> changes;
 
 		map.increase_visibility(team, m_position, get_footprint().get_size(), get_scouting_range(), get_attack_range(),
-		                        get_anti_stealth_level(), changes);
+                          get_anti_stealth_level(), changes);
 		if (!changes.empty())
 			map.on_visibility_changed(team, m_position.level, changes);
 	}
 }
 
-bool t_adventure_object::preplacement(t_adventure_map& map, int pass)
+bool t_adventure_object::preplacement(t_adventure_map& map, i32 pass)
 {
 	return false;
 }
@@ -166,7 +166,7 @@ void t_adventure_object::on_removed()
 	{
 		assert(m_map != 0);
 
-		int                              team = owner->get_team();
+		i32                              team = owner->get_team();
 		t_vector_set<t_visibility_point> changes;
 
 		m_map->remove_visibility(team, m_position, get_footprint().get_size(), get_scouting_range(), changes);
@@ -175,12 +175,12 @@ void t_adventure_object::on_removed()
 	}
 }
 
-int t_adventure_object::get_scouting_range() const
+i32 t_adventure_object::get_scouting_range() const
 {
 	return 0;
 }
 
-int t_adventure_object::get_version() const
+i32 t_adventure_object::get_version() const
 {
 	return 0;
 }
@@ -222,7 +222,7 @@ void t_adventure_object::move(t_adv_map_point const& point)
 	{
 		assert(m_map != 0);
 
-		int                              team = owner->get_team();
+		i32                              team = owner->get_team();
 		t_map_point_2d                   size = get_footprint().get_size();
 		t_vector_set<t_visibility_point> changes;
 
@@ -233,7 +233,7 @@ void t_adventure_object::move(t_adv_map_point const& point)
 			changes.clear();
 		}
 		m_map->increase_visibility(team, m_position, size, get_scouting_range(), get_attack_range(),
-		                           get_anti_stealth_level(), changes);
+                             get_anti_stealth_level(), changes);
 		if (!changes.empty())
 			m_map->on_visibility_changed(team, m_position.level, changes);
 	}
@@ -422,12 +422,12 @@ bool t_adventure_object::find_nearby_space(t_adv_map_point& result, t_creature_a
 	t_adventure_path_finder                 finder(*m_map);
 	t_counted_ptr<t_creature_array_wrapper> army_clone
 		= new t_creature_array_wrapper(m_map, army.get_owner_number(), k_creature_array_wrapper_movement);
-	int                                     index;
+	i32                                     index;
 
 	for (index = 0; index < t_creature_array::k_size; index++)
 		army_clone->add(army[index].clone(), -1);
 	if (!start_object_adjacent_pathfind(finder, *this, *army_clone, k_path_search_nearby_space,
-	                                    bound_handler(*army_clone, &t_creature_array_wrapper::set_position)))
+                                     bound_handler(*army_clone, &t_creature_array_wrapper::set_position)))
 		return false;
 
 	t_find_nearby_space_scanner scanner;
@@ -484,7 +484,7 @@ void t_adventure_object::sink_object()
 
 bool t_adventure_object::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	unsigned short version = get<unsigned short>(stream);
+	u16 version = get<u16>(stream);
 
 	return version == 0;
 }
@@ -504,20 +504,20 @@ bool t_adventure_object::uses_bridge_heights() const
 //
 // Distances are doubled, so that the middle of each object is a whole number: that of cell 3 is
 // 3 * 2 + 1 = 7, that of the cells 3 and 4 is 3 * 2 + 2 = 8.
-void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
+void t_adventure_object::mark_visibility(i32 level, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
 {
 	assert(get_owner() != 0);
 	if (!is_on_map() || m_position.level != level)
 		return;
 	assert(m_map != 0);
 
-	int scouting_range = get_scouting_range();
+	i32 scouting_range = get_scouting_range();
 
 	if (scouting_range == 0)
 		return;
 
 	t_skill_mastery anti_stealth = get_anti_stealth_level();
-	int             range_squared = scouting_range * scouting_range * 4;
+	i32             range_squared = scouting_range * scouting_range * 4;
 	t_map_point_2d  size = get_footprint().get_size();
 	t_map_point_2d  position = m_position;
 	t_map_point_2d  center = position * 2 + size;
@@ -533,20 +533,20 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 
 		for (point.row = rect.top_left.row; point.row < rect.bottom_right.row; point.row++)
 		{
-			int start = m_map->get_row_start(point.row);
+			i32 start = m_map->get_row_start(point.row);
 
 			if (start < rect.top_left.column)
 				start = rect.top_left.column;
 
-			int end = m_map->get_row_end(point.row);
+			i32 end = m_map->get_row_end(point.row);
 
 			if (end > rect.bottom_right.column)
 				end = rect.bottom_right.column;
 			for (point.column = start; point.column < end; point.column++)
 			{
-				int row_distance = point.row * 2 - center.row + 1;
-				int column_distance = point.column * 2 - center.column + 1;
-				int distance_squared = row_distance * row_distance + column_distance * column_distance;
+				i32 row_distance = point.row * 2 - center.row + 1;
+				i32 column_distance = point.column * 2 - center.column + 1;
+				i32 distance_squared = row_distance * row_distance + column_distance * column_distance;
 
 				if (distance_squared <= range_squared)
 				{
@@ -559,7 +559,7 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 		}
 	}
 
-	int attack_range = get_attack_range();
+	i32 attack_range = get_attack_range();
 
 	if (attack_range == 0)
 		return;
@@ -573,7 +573,7 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 		rect.top_left.column = 0;
 	rect.bottom_right += t_map_point_2d(attack_range, attack_range);
 
-	int map_size = m_map->get_size();
+	i32 map_size = m_map->get_size();
 
 	if (rect.bottom_right.row > map_size)
 		rect.bottom_right.row = map_size;
@@ -587,12 +587,12 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 
 		for (point.row = rect.top_left.row; point.row < rect.bottom_right.row; point.row++)
 		{
-			int start = m_map->get_row_start(point.row);
+			i32 start = m_map->get_row_start(point.row);
 
 			if (start < rect.top_left.column)
 				start = rect.top_left.column;
 
-			int end = m_map->get_row_end(point.row);
+			i32 end = m_map->get_row_end(point.row);
 
 			if (end > rect.bottom_right.column)
 				end = rect.bottom_right.column;
@@ -607,7 +607,7 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 	}
 }
 
-void t_adventure_object::on_owner_changed(int new_player_number, int old_player_number)
+void t_adventure_object::on_owner_changed(i32 new_player_number, i32 old_player_number)
 {
 	assert(new_player_number != old_player_number);
 	if (is_on_map())
@@ -616,8 +616,8 @@ void t_adventure_object::on_owner_changed(int new_player_number, int old_player_
 
 		assert(map != 0);
 
-		int old_team;
-		int new_team;
+		i32 old_team;
+		i32 new_team;
 
 		if (old_player_number < 0)
 			old_team = -1;
@@ -630,8 +630,8 @@ void t_adventure_object::on_owner_changed(int new_player_number, int old_player_
 		if (new_team != old_team)
 		{
 			t_map_point_2d  size = get_footprint().get_size();
-			int             scouting_range = get_scouting_range();
-			int             attack_range = get_attack_range();
+			i32             scouting_range = get_scouting_range();
+			i32             attack_range = get_attack_range();
 			t_skill_mastery anti_stealth = get_anti_stealth_level();
 
 			if (old_team >= 0)
@@ -654,7 +654,7 @@ void t_adventure_object::on_owner_changed(int new_player_number, int old_player_
 	}
 }
 
-void t_adventure_object::on_scouting_range_changed(int new_range, int old_range)
+void t_adventure_object::on_scouting_range_changed(i32 new_range, i32 old_range)
 {
 	assert(new_range != old_range);
 	if (is_on_map())
@@ -667,7 +667,7 @@ void t_adventure_object::on_scouting_range_changed(int new_range, int old_range)
 
 			assert(map != 0);
 
-			int                              team = owner->get_team();
+			i32                              team = owner->get_team();
 			t_map_point_2d                   size = get_footprint().get_size();
 			t_vector_set<t_visibility_point> changes;
 
@@ -675,7 +675,7 @@ void t_adventure_object::on_scouting_range_changed(int new_range, int old_range)
 				map->remove_visibility(team, m_position, size, old_range, changes);
 			else
 				map->increase_visibility(team, m_position, size, new_range, get_attack_range(), get_anti_stealth_level(),
-				                         changes);
+                             changes);
 			if (!changes.empty())
 				map->on_visibility_changed(team, m_position.level, changes);
 		}
@@ -698,22 +698,22 @@ bool t_adventure_object::process_triggerable_events(t_adventure_map& map, std::s
 }
 
 // Never called.
-bool t_adventure_object::is_under_fog_of_war(int team) const
+bool t_adventure_object::is_under_fog_of_war(i32 team) const
 {
 	return is_on_map() && ::is_under_fog_of_war(*m_map, team, m_position, get_footprint().get_size());
 }
 
-bool t_adventure_object::is_under_shroud(int team) const
+bool t_adventure_object::is_under_shroud(i32 team) const
 {
 	return is_on_map() && ::is_under_shroud(*m_map, team, m_position, get_footprint().get_size());
 }
 
-bool t_adventure_object::hidden_by_fog_of_war(int team) const
+bool t_adventure_object::hidden_by_fog_of_war(i32 team) const
 {
 	return team >= 0 && !is_visible_to(team);
 }
 
-bool t_adventure_object::hidden_by_shroud(int team) const
+bool t_adventure_object::hidden_by_shroud(i32 team) const
 {
 	return get_enable_shroud() && team >= 0 && is_under_shroud(team);
 }
@@ -754,7 +754,7 @@ bool t_adventure_object::trigger_event(t_army& army)
 	return false;
 }
 
-int t_adventure_object::get_attack_range() const
+i32 t_adventure_object::get_attack_range() const
 {
 	return 0;
 }
@@ -776,7 +776,7 @@ t_skill_mastery t_adventure_object::get_information_level() const
 		return k_mastery_none;
 
 	t_adventure_tile& tile = map->get_adv_tile(position);
-	int               team = player.get_team();
+	i32               team = player.get_team();
 
 	if (tile.get_visibility(team) < k_tile_visible)
 		return k_mastery_none;
@@ -785,8 +785,8 @@ t_skill_mastery t_adventure_object::get_information_level() const
 
 	t_army_array const& armies = *player.get_armies();
 	t_skill_mastery     result = k_mastery_none;
-	int                 i;
-	int                 j;
+	i32                 i;
+	i32                 j;
 
 	for (i = 0; i < armies.size(); i++)
 	{

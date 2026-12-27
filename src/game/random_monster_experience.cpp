@@ -6,11 +6,11 @@
 
 #include <assert.h>
 
-int const k_monster_level_count = 4;
+i32 const k_monster_level_count = 4;
 
 static double const k_monster_difficulty[k_difficulty_count] = { 0.6667, 1.0, 1.5, 2.0, 3.0 };
 
-static int const k_experience[k_monster_level_count] = { 155, 310, 620, 1240 };
+static i32 const k_experience[k_monster_level_count] = { 155, 310, 620, 1240 };
 
 static double const k_monster_count[k_monster_level_count] = { 2.0, 2.5, 3.0, 4.0 };
 
@@ -19,7 +19,7 @@ double get_monster_difficulty(t_difficulty difficulty)
 	return k_monster_difficulty[difficulty];
 }
 
-void get_random_monster_experience_range(int level, int& minimum, int& maximum)
+void get_random_monster_experience_range(i32 level, i32& minimum, i32& maximum)
 {
 	assert(level >= 1 && level <= k_monster_level_count);
 
@@ -29,10 +29,10 @@ void get_random_monster_experience_range(int level, int& minimum, int& maximum)
 	maximum = experience * 1.2;
 }
 
-int get_random_monster_experience(int level)
+i32 get_random_monster_experience(i32 level)
 {
-	int minimum;
-	int maximum;
+	i32 minimum;
+	i32 maximum;
 
 	get_random_monster_experience_range(level, minimum, maximum);
 	return random(minimum, maximum);

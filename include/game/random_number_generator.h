@@ -3,6 +3,8 @@
 #ifndef RANDOM_NUMBER_GENERATOR_H
 #define RANDOM_NUMBER_GENERATOR_H
 
+#include "fixed_ints.h"
+
 class t_random_number_generator
 {
 public:
@@ -21,7 +23,7 @@ public:
 	}
 
 	// 0 to 32767
-	int operator()()
+	i32 operator()()
 	{
 		m_seed = m_seed * 214013 + 2531011;
 		return (m_seed >> 16) & 0x7fff;
@@ -34,7 +36,7 @@ public:
 	}
 	// Both limits are possible results.
 	template <class t_number>
-	t_number operator()(int minimum, t_number maximum)
+	t_number operator()(i32 minimum, t_number maximum)
 	{
 		return t_number((*this)() % (maximum - minimum + 1) + minimum);
 	}

@@ -23,13 +23,13 @@
 namespace
 {
 	// Never read.
-	int k_max_army_windows = 5;
+	i32 k_max_army_windows = 5;
 }
 
 // Unused.
 static t_external_string const k_text_army_right_click_text("army_right_click_text.misc");
 
-t_army_dialog::t_army_dialog(t_army* army, t_army* other_army, t_adventure_frame* frame, int slot)
+t_army_dialog::t_army_dialog(t_army* army, t_army* other_army, t_adventure_frame* frame, i32 slot)
 	: t_army_dialog_base(army, other_army, frame, slot)
 {
 	m_main_army = army;
@@ -100,7 +100,7 @@ void t_army_dialog::setup_temp_army()
 
 // The cost of a step onto the cell of each army, for the creatures that come to it; half as much
 // again if the step is diagonal.
-void t_army_dialog::get_transfer_costs(int& creature_cost, int& army_cost) const
+void t_army_dialog::get_transfer_costs(i32& creature_cost, i32& army_cost) const
 {
 	if (m_army == 0 || m_main_army->is_graveyard() || m_army->is_graveyard())
 	{
@@ -322,7 +322,7 @@ void t_army_dialog::get_artifact_pile_position(t_adv_map_point& point, t_counted
 }
 
 // 1: the first army is in sight, 2: the last one is.
-void t_army_dialog::update_scroll_buttons(int limits)
+void t_army_dialog::update_scroll_buttons(i32 limits)
 {
 	assert(m_army_up_button && m_army_down_button);
 	m_army_up_button->set_visible(!(limits & 1));

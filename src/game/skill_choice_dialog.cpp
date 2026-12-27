@@ -47,8 +47,8 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	t_window*             background;
 	t_window*             window;
 	t_text_window*        text_window;
-	int                   i;
-	int                   j;
+	i32                   i;
+	i32                   j;
 
 	get_dialog_sound(k_dialog_sound_level_up)->play(get_sound_volume());
 	m_bitmaps = k_skill_choice_bitmaps.get();
@@ -77,13 +77,13 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 
 	rect = m_bitmaps->find("hero_name")->get_rect() + offset;
 	text_window = new t_text_window(get_font(rect.height()), rect, background, hero.get_name(false),
-	                                t_pixel_24(0, 0, 0));
+                                 t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("dialog_text")->get_rect() + offset;
 	text_window = new t_text_window(get_font(rect.height()), rect, background, k_text_choose_skill,
-	                                t_pixel_24(0, 0, 0));
+                                 t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_center_horizontal();
 
@@ -99,7 +99,7 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	window = new t_bitmap_layer_window(layer, offset, background);
 	set_help(window, help, "damage");
 
-	int font_size = 20;
+	i32 font_size = 20;
 
 	rect = m_bitmaps->find("damage_text")->get_rect() + offset;
 	m_damage_window = new t_text_window(get_font(font_size), rect, background, "", t_pixel_24(0, 0, 0));
@@ -117,8 +117,8 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	m_hit_points_window->set_center_vertical();
 
 	// The skills that the hero has.
-	int column_x[k_column_count];
-	int row_y[k_row_count];
+	i32 column_x[k_column_count];
+	i32 row_y[k_row_count];
 
 	rect = m_bitmaps->find("skill_1")->get_rect() + offset;
 	row_y[0] = rect.top;
@@ -150,13 +150,13 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	frame_offset = -m_bitmaps->find("frame_1_of_3")->get_rect().top_left();
 	text_rect = m_bitmaps->find("skill_text")->get_rect() + frame_offset;
 	m_skill_frames = k_skill_frames.get();
-	for (int index = 0; index < m_choices.size(); index++)
+	for (i32 index = 0; index < m_choices.size(); index++)
 	{
 		frame_name = format_string("frame_%i_of_%i", index + 1, m_choices.size());
 		rect = m_bitmaps->find(frame_name)->get_rect() + offset;
 		window = new t_bitmap_layer_window(layer, rect.top_left() + frame_offset, background);
 		text_window = new t_text_window(get_font(text_rect.height() / 2), text_rect + rect.top_left(), background,
-		                                get_name(m_choices[index]), t_pixel_24(0, 0, 0));
+                                  get_name(m_choices[index]), t_pixel_24(0, 0, 0));
 		text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		text_window->set_center_horizontal();
 		text_window->set_center_vertical();
@@ -193,11 +193,11 @@ void t_skill_choice_dialog::close_click(t_button* button)
 // Shows the skills in rows, one for each primary skill in the order in which they come.
 void t_skill_choice_dialog::set_skill_icons(t_skill_mastery const* skills)
 {
-	int          column_counts[k_row_count];
-	int          rows[k_primary_skill_count];
-	int          row_count;
-	int          row;
-	int          column;
+	i32          column_counts[k_row_count];
+	i32          rows[k_primary_skill_count];
+	i32          row_count;
+	i32          row;
+	i32          column;
 	t_skill_type skill;
 
 	memset(column_counts, 0, sizeof(column_counts));
@@ -270,28 +270,28 @@ void t_skill_choice_dialog::set_skill(t_skill const& skill)
 
 	if (new_class != hero_class && new_class >= k_hero_class_basic_count)
 	{
-		int weight = get_class_weight(hero_class, skills);
-		int new_weight = get_class_weight(new_class, skills);
+		i32 weight = get_class_weight(hero_class, skills);
+		i32 new_weight = get_class_weight(new_class, skills);
 
 		if (new_weight > weight)
 			hero_class = new_class;
 	}
 
 	std::string text;
-	int         level = m_hero->get_level() + 1;
+	i32         level = m_hero->get_level() + 1;
 
 	text = k_text_new_class;
 	text = replace_keywords(text, "%hero_name", m_hero->get_name(false), "%level",
-	                        format_string("%i", m_hero->get_level() + 1), "%hero_class", get_class_name(hero_class));
+                         format_string("%i", m_hero->get_level() + 1), "%hero_class", get_class_name(hero_class));
 	m_level_window->set_text(text);
 	text = get_class_description(hero_class);
 	text = replace_keywords(text, m_hero);
 	m_level_window->set_right_click_text(text);
 
-	int font_height = 20;
-	int damage = get_artifact_damage(*m_hero, false);
-	int low = m_hero->get_damage_low(level) + damage;
-	int high = m_hero->get_damage_high(level) + damage;
+	i32 font_height = 20;
+	i32 damage = get_artifact_damage(*m_hero, false);
+	i32 low = m_hero->get_damage_low(level) + damage;
+	i32 high = m_hero->get_damage_high(level) + damage;
 
 	text = format_string("%i-%i", low, high);
 	if (high > 99)
@@ -299,14 +299,14 @@ void t_skill_choice_dialog::set_skill(t_skill const& skill)
 	m_damage_window->set_font(get_font(font_height));
 	m_damage_window->set_text(text);
 
-	int hit_points = m_hero->get_hit_points(level);
+	i32 hit_points = m_hero->get_hit_points(level);
 
 	text = format_string("%i", hit_points);
 	m_hit_points_window->set_text(text);
 	set_skill_icons(current_skills);
 }
 
-void t_skill_choice_dialog::choose_skill(t_button* button, int index)
+void t_skill_choice_dialog::choose_skill(t_button* button, i32 index)
 {
 	if (button->is_pressed())
 		set_skill(m_choices[index]);

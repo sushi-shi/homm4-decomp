@@ -2,6 +2,7 @@
 #ifndef CREATURE_DETAIL_DISPLAY_H
 #define CREATURE_DETAIL_DISPLAY_H
 
+#include "fixed_ints.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "screen_point.h"
@@ -33,8 +34,8 @@ public:
 	// The layers of the bitmap group tell the places. The icons can have another parent; an
 	// origin is that of the parent.
 	void create(t_cached_ptr<t_bitmap_group> bitmaps, t_window* parent, t_screen_point origin, t_window* icon_parent,
-	            t_screen_point icon_origin);
-	void select_creature(t_creature_array_window* window, int slot); // shows nothing if nobody is there
+             t_screen_point icon_origin);
+	void select_creature(t_creature_array_window* window, i32 slot); // shows nothing if nobody is there
 	void set_boat(bool is_boat)
 	{
 		m_is_boat = is_boat;
@@ -42,8 +43,8 @@ public:
 
 protected:
 	// The height of the text is that of the layer if none is given. 0 without a layer.
-	t_text_window* create_text(std::string name, std::string text, int height);
-	t_text_window* create_text(std::string name, std::string label_name, std::string label, int height);
+	t_text_window* create_text(std::string name, std::string text, i32 height);
+	t_text_window* create_text(std::string name, std::string label_name, std::string label, i32 height);
 	void           set_skills(t_creature const& creature);
 	void           set_skills(t_hero const& hero);
 

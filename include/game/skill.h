@@ -2,11 +2,12 @@
 #ifndef SKILL_H
 #define SKILL_H
 
+#include "fixed_ints.h"
 #include "skill_type.h"
 
 #include <streambuf>
 
-int const k_primary_skill_limit = 5; // that one hero can have
+i32 const k_primary_skill_limit = 5; // that one hero can have
 
 struct t_skill
 {

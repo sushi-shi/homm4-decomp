@@ -5,6 +5,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "adventure_object.h"
 #include "counted_object.h"
 
@@ -12,7 +13,7 @@ class t_adventure_event_playback_base;
 class t_adventure_map;
 struct t_saved_game_header;
 
-enum t_adventure_event_type : int
+enum t_adventure_event_type : i32
 {
 	k_adventure_event_mover = 1,
 	k_adventure_event_place,
@@ -32,47 +33,47 @@ enum t_adventure_event_type : int
 class t_adventure_event_base : public t_counted_object, public t_adventure_object_memory_cache_refrence
 {
 public:
-	t_adventure_event_base(int type);
+	t_adventure_event_base(i32 type);
 
 	virtual void cancel_event();
 	virtual void execute_event(t_adventure_map* map, t_saved_game_header const& header);
 	virtual bool finished(); // tells the playback
 	virtual bool is_valid();
 	virtual void pause();
-	virtual bool read(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream);
 	virtual void undo_event(t_adventure_map* map, t_saved_game_header const& header);
 	virtual void resume();
 	virtual void update();
 
 	bool attach_event_to_cache(t_adventure_map* map);
-	int  get_team_turn_on() // the number of the player whose turn it was
+	i32  get_team_turn_on() // the number of the player whose turn it was
 	{
 		return m_player_number;
 	}
-	unsigned int get_event_tick()
+	u32 get_event_tick()
 	{
 		return m_event_tick;
 	}
-	int  get_event_type();
-	void set_players_turn_on(int player_number)
+	i32  get_event_type();
+	void set_players_turn_on(i32 player_number)
 	{
 		m_player_number = player_number;
 	}
 	void set_playback(t_adventure_event_playback_base* playback);
-	void set_event_tick(unsigned int tick)
+	void set_event_tick(u32 tick)
 	{
 		m_event_tick = tick;
 	}
 
 protected:
 	t_adventure_event_playback_base* m_playback;
-	unsigned int                     m_event_tick;
-	int                              m_type; // a t_adventure_event_type
-	unsigned int                     m_object_id;
+	u32                     m_event_tick;
+	i32                              m_type; // a t_adventure_event_type
+	u32                     m_object_id;
 	bool                             m_is_finished;
 	bool                             m_is_valid;
-	int                              m_player_number;
+	i32                              m_player_number;
 	u32                              m_end_time; // when the event has been shown long enough
 };
 

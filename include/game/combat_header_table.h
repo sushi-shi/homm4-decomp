@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "combat_header_obstacle_data.h"
 #include "combat_object_model.h"
 #include "resource_traits.h"
@@ -31,11 +32,11 @@ public:
 private:
 	std::vector<t_combat_header_obstacle_data> m_obstacles;
 	// When the file was made. The game does not use it.
-	int m_day;
-	int m_month;
-	int m_year;
-	int m_hour;
-	int m_minute;
+	i32 m_day;
+	i32 m_month;
+	i32 m_year;
+	i32 m_hour;
+	i32 m_minute;
 };
 
 template <>

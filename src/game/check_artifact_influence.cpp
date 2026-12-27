@@ -24,8 +24,8 @@ namespace
 	class t_influence_visitor : public t_artifact_effect_visitor
 	{
 	public:
-		t_influence_visitor(t_combat_creature const& source, t_combat_creature const& target, int distance,
-		                    t_creature_influence_bonus& bonus);
+		t_influence_visitor(t_combat_creature const& source, t_combat_creature const& target, i32 distance,
+                      t_creature_influence_bonus& bonus);
 
 		virtual bool visit(t_artifact_effect& effect);
 		virtual bool visit_ability(t_artifact_prop::t_give_ability& effect);
@@ -40,7 +40,7 @@ namespace
 		t_combat_creature const&    m_source;
 		t_creature_influence_bonus& m_bonus;
 		t_combat_creature const&    m_target;
-		int                         m_distance; // Never read
+		i32                         m_distance; // Never read
 		bool                        m_friendly;
 	};
 
@@ -74,7 +74,7 @@ namespace
 	};
 }
 
-t_influence_visitor::t_influence_visitor(t_combat_creature const& source, t_combat_creature const& target, int distance,
+t_influence_visitor::t_influence_visitor(t_combat_creature const& source, t_combat_creature const& target, i32 distance,
                                          t_creature_influence_bonus& bonus)
 	: m_source(source), m_bonus(bonus), m_target(target)
 {
@@ -215,7 +215,7 @@ bool t_influence_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect&
 	return false;
 }
 
-void check_artifact_influence(t_combat_creature const& source, t_combat_creature const& target, int distance,
+void check_artifact_influence(t_combat_creature const& source, t_combat_creature const& target, i32 distance,
                               t_creature_influence_bonus& bonus)
 {
 	t_hero const* hero = source.get_hero();

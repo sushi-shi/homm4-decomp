@@ -80,7 +80,7 @@ namespace
 		t_effect<t_cast_once_in_combat_base, k_artifact_effect_cast_once_in_combat>::create,
 		t_effect<t_combined_effect, k_artifact_effect_combined>::create,
 	};
-	int const k_creator_count = ELEMENTS_OF(k_create_funcs);
+	i32 const k_creator_count = ELEMENTS_OF(k_create_funcs);
 
 	t_creator k_create_table[k_artifact_effect_type_count];
 }
@@ -93,7 +93,7 @@ t_counted_ptr<t_artifact_effect> create_effect(t_artifact_effect_type type)
 	{
 		is_ready = true;
 		memset(k_create_table, 0, sizeof(k_create_table));
-		for (unsigned int i = 0; i < k_creator_count; i++)
+		for (u32 i = 0; i < k_creator_count; i++)
 		{
 			t_counted_ptr<t_artifact_effect> effect = k_create_funcs[i]();
 
@@ -113,8 +113,8 @@ t_artifact_effect::~t_artifact_effect()
 
 bool t_artifact_effect::read(std::streambuf& stream)
 {
-	m_target = t_artifact_target(get<unsigned char>(stream));
-	get<unsigned char>(stream); // nothing asks for this byte
+	m_target = t_artifact_target(get<u8>(stream));
+	get<u8>(stream); // nothing asks for this byte
 	m_amount = get<i32>(stream);
 	return true;
 }
@@ -126,13 +126,13 @@ bool t_artifact_effect::accept(t_artifact_effect_visitor& visitor)
 
 bool t_artifact_effect::write(std::streambuf& stream) const
 {
-	put<unsigned char>(stream, m_target);
-	put<unsigned char>(stream, 0);
+	put<u8>(stream, m_target);
+	put<u8>(stream, 0);
 	put<i32>(stream, m_amount);
 	return true;
 }
 
-int t_artifact_effect::get_level() const
+i32 t_artifact_effect::get_level() const
 {
 	return 0;
 }
@@ -141,9 +141,9 @@ bool t_aligned_bonus_base::read(std::streambuf& stream)
 {
 	if (!t_artifact_effect::read(stream))
 		return false;
-	m_alignment = t_town_type(get<unsigned char>(stream));
-	m_hit_points = get<short>(stream);
-	m_speed = get<signed char>(stream);
+	m_alignment = t_town_type(get<u8>(stream));
+	m_hit_points = get<i16>(stream);
+	m_speed = get<i8>(stream);
 	return true;
 }
 
@@ -156,9 +156,9 @@ bool t_aligned_bonus_base::write(std::streambuf& stream) const
 {
 	if (!t_artifact_effect::write(stream))
 		return false;
-	put<unsigned char>(stream, m_alignment);
-	put<short>(stream, m_hit_points);
-	put<signed char>(stream, m_speed);
+	put<u8>(stream, m_alignment);
+	put<i16>(stream, m_hit_points);
+	put<i8>(stream, m_speed);
 	return true;
 }
 
@@ -265,8 +265,8 @@ bool t_fragment::read(std::streambuf& stream)
 {
 	if (!t_artifact_effect::read(stream))
 		return false;
-	m_artifact = t_artifact_type(get<unsigned short>(stream));
-	m_count = get<unsigned char>(stream);
+	m_artifact = t_artifact_type(get<u16>(stream));
+	m_count = get<u8>(stream);
 	return true;
 }
 
@@ -280,8 +280,8 @@ bool t_fragment::write(std::streambuf& stream) const
 {
 	if (!t_artifact_effect::write(stream))
 		return false;
-	put<unsigned short>(stream, m_artifact);
-	put<unsigned char>(stream, m_count);
+	put<u16>(stream, m_artifact);
+	put<u8>(stream, m_count);
 	return true;
 }
 
@@ -291,9 +291,9 @@ bool t_damage_bonus_base::read(std::streambuf& stream)
 		return false;
 	if (!t_attack::read(stream))
 		return false;
-	m_additional_bonus = get<short>(stream);
-	m_levels_per_bonus = get<unsigned char>(stream);
-	m_damage_type = t_damage_type(get<unsigned char>(stream));
+	m_additional_bonus = get<i16>(stream);
+	m_levels_per_bonus = get<u8>(stream);
+	m_damage_type = t_damage_type(get<u8>(stream));
 	return true;
 }
 
@@ -308,9 +308,9 @@ bool t_damage_bonus_base::write(std::streambuf& stream) const
 		return false;
 	if (!t_attack::write(stream))
 		return false;
-	put<short>(stream, m_additional_bonus);
-	put<unsigned char>(stream, m_levels_per_bonus);
-	put<unsigned char>(stream, m_damage_type);
+	put<i16>(stream, m_additional_bonus);
+	put<u8>(stream, m_levels_per_bonus);
+	put<u8>(stream, m_damage_type);
 	return true;
 }
 
@@ -349,7 +349,7 @@ bool t_single_spell::read(std::streambuf& stream)
 {
 	if (!t_artifact_effect::read(stream))
 		return false;
-	m_spell = t_spell(get<unsigned short>(stream));
+	m_spell = t_spell(get<u16>(stream));
 	return true;
 }
 
@@ -362,11 +362,11 @@ bool t_single_spell::write(std::streambuf& stream) const
 {
 	if (!t_artifact_effect::write(stream))
 		return false;
-	put<unsigned short>(stream, m_spell);
+	put<u16>(stream, m_spell);
 	return true;
 }
 
-int t_single_spell::get_level() const
+i32 t_single_spell::get_level() const
 {
 	return get_spell_level(m_spell);
 }
@@ -375,7 +375,7 @@ bool t_skill_effect::read(std::streambuf& stream)
 {
 	if (!t_artifact_effect::read(stream))
 		return false;
-	m_skill = t_skill_type(get<unsigned short>(stream));
+	m_skill = t_skill_type(get<u16>(stream));
 	return true;
 }
 
@@ -388,19 +388,19 @@ bool t_skill_effect::write(std::streambuf& stream) const
 {
 	if (!t_artifact_effect::write(stream))
 		return false;
-	put<unsigned short>(stream, m_skill);
+	put<u16>(stream, m_skill);
 	return true;
 }
 
-int t_spell_charges_base::get_max_spell_points() const
+i32 t_spell_charges_base::get_max_spell_points() const
 {
-	int points = get_spell_cost(m_spell) * m_amount;
-	int points_per_round = m_points_per_round;
+	i32 points = get_spell_cost(m_spell) * m_amount;
+	i32 points_per_round = m_points_per_round;
 
 	if (points_per_round < 1)
 		points_per_round = points;
 
-	int rounds = (points + points_per_round - 1) / points_per_round;
+	i32 rounds = (points + points_per_round - 1) / points_per_round;
 
 	return rounds * points_per_round;
 }
@@ -409,8 +409,8 @@ bool t_spell_charges_base::read(std::streambuf& stream)
 {
 	if (!t_single_spell::read(stream))
 		return false;
-	m_spell_points = get<short>(stream);
-	m_points_per_round = get<unsigned char>(stream);
+	m_spell_points = get<i16>(stream);
+	m_points_per_round = get<u8>(stream);
 	return true;
 }
 
@@ -423,8 +423,8 @@ bool t_spell_charges_base::write(std::streambuf& stream) const
 {
 	if (!t_single_spell::write(stream))
 		return false;
-	put<short>(stream, m_spell_points);
-	put<unsigned char>(stream, m_points_per_round);
+	put<i16>(stream, m_spell_points);
+	put<u8>(stream, m_points_per_round);
 	return true;
 }
 
@@ -433,11 +433,11 @@ bool t_spell_list_effect::read(std::streambuf& stream)
 	if (!t_artifact_effect::read(stream))
 		return false;
 
-	int count = get<unsigned short>(stream);
+	i32 count = get<u16>(stream);
 
 	m_spells.clear();
-	for (int i = 0; i < count; i++)
-		m_spells.insert(t_spell(get<unsigned short>(stream)));
+	for (i32 i = 0; i < count; i++)
+		m_spells.insert(t_spell(get<u16>(stream)));
 	return true;
 }
 
@@ -453,9 +453,9 @@ bool t_spell_list_effect::write(std::streambuf& stream) const
 
 	t_spell_list::const_iterator i;
 
-	put<unsigned short>(stream, m_spells.size());
+	put<u16>(stream, m_spells.size());
 	for (i = m_spells.begin(); i != m_spells.end(); i++)
-		put<unsigned short>(stream, *i);
+		put<u16>(stream, *i);
 	return true;
 }
 
@@ -463,7 +463,7 @@ bool t_spell_cost_base::read(std::streambuf& stream)
 {
 	if (!t_spell_list_effect::read(stream))
 		return false;
-	m_percentage = get<signed char>(stream);
+	m_percentage = get<i8>(stream);
 	return true;
 }
 
@@ -476,7 +476,7 @@ bool t_spell_cost_base::write(std::streambuf& stream) const
 {
 	if (!t_spell_list_effect::write(stream))
 		return false;
-	put<signed char>(stream, m_percentage);
+	put<i8>(stream, m_percentage);
 	return true;
 }
 
@@ -499,7 +499,7 @@ bool t_spell_with_attack_base::write(std::streambuf& stream) const
 	return t_attack::write(stream);
 }
 
-void t_combined_effect::init(int set, std::vector<t_artifact_type> artifacts, t_artifact_effect_list effects)
+void t_combined_effect::init(i32 set, std::vector<t_artifact_type> artifacts, t_artifact_effect_list effects)
 {
 	m_artifacts = artifacts;
 	m_effects = effects;
@@ -515,9 +515,9 @@ bool t_combined_effect::accept(t_artifact_effect_visitor& visitor)
 
 bool t_combined_effect::accept_effects(t_artifact_effect_visitor& visitor)
 {
-	int count = m_effects.size();
+	i32 count = m_effects.size();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		if (m_effects[i]->accept(visitor))
 			return true;
@@ -528,14 +528,14 @@ bool t_combined_effect::accept_effects(t_artifact_effect_visitor& visitor)
 // The number of the set follows from its first artifact.
 bool t_combined_effect::read(std::streambuf& stream)
 {
-	int count = get<unsigned short>(stream);
-	int i;
+	i32 count = get<u16>(stream);
+	i32 i;
 
 	m_effects.clear();
 	m_effects.reserve(count);
 	for (i = 0; i < count; i++)
 	{
-		t_artifact_effect_type           type = t_artifact_effect_type(get<unsigned char>(stream));
+		t_artifact_effect_type           type = t_artifact_effect_type(get<u8>(stream));
 		t_counted_ptr<t_artifact_effect> effect = create_effect(type);
 
 		if (!effect->read(stream))
@@ -543,12 +543,12 @@ bool t_combined_effect::read(std::streambuf& stream)
 		m_effects.push_back(effect);
 	}
 
-	count = get<unsigned short>(stream);
+	count = get<u16>(stream);
 	m_artifacts.clear();
 	m_artifacts.reserve(count);
 	for (i = 0; i < count; i++)
 	{
-		t_artifact_type artifact = t_artifact_type(get<unsigned char>(stream));
+		t_artifact_type artifact = t_artifact_type(get<u8>(stream));
 
 		m_artifacts.push_back(artifact);
 		if (i == 0)
@@ -589,22 +589,22 @@ bool t_combined_effect::read(std::streambuf& stream)
 
 bool t_combined_effect::write(std::streambuf& stream) const
 {
-	int count;
-	int i;
+	i32 count;
+	i32 i;
 
-	put<unsigned short>(stream, m_effects.size());
+	put<u16>(stream, m_effects.size());
 	count = m_effects.size();
 	for (i = 0; i < count; i++)
 	{
-		put<unsigned char>(stream, m_effects[i]->get_effect());
+		put<u8>(stream, m_effects[i]->get_effect());
 		if (!m_effects[i]->write(stream))
 			return false;
 	}
 
 	count = m_artifacts.size();
-	put<unsigned short>(stream, count);
+	put<u16>(stream, count);
 	for (i = 0; i < count; i++)
-		put<unsigned char>(stream, m_artifacts[i]);
+		put<u8>(stream, m_artifacts[i]);
 	return true;
 }
 

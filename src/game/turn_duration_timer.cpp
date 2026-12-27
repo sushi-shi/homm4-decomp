@@ -21,7 +21,7 @@ t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
 	m_map = frame->get_map();
 	m_last_time = get_time();
 
-	int           width = frame->get_parent()->get_width();
+	i32           width = frame->get_parent()->get_width();
 	t_screen_rect rect;
 
 	if (width == 800)

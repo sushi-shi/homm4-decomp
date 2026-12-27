@@ -5,6 +5,7 @@
 #include <limits>
 #include <list>
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "counted_object.h"
 
@@ -23,7 +24,7 @@ public:
 	{
 		m_has_target = false;
 	}
-	void compare_nearest_town(t_town* town, int distance)
+	void compare_nearest_town(t_town* town, i32 distance)
 	{
 		if (distance < m_nearest_town_distance)
 		{
@@ -39,7 +40,7 @@ public:
 	{
 		return m_nearest_town;
 	}
-	int get_nearest_town_distance() const
+	i32 get_nearest_town_distance() const
 	{
 		return m_nearest_town_distance;
 	}
@@ -71,7 +72,7 @@ public:
 	{
 		m_is_sleeping = is_sleeping;
 	}
-	void set_target(t_adv_map_point const& target, float value, int move_cost)
+	void set_target(t_adv_map_point const& target, float value, i32 move_cost)
 	{
 		m_has_target = true;
 		m_target = target;
@@ -93,7 +94,7 @@ public:
 		m_unknown_18 = false;
 		m_urgent_target = false;
 		m_nearest_town = 0;
-		m_nearest_town_distance = std::numeric_limits<int>::max();
+		m_nearest_town_distance = std::numeric_limits<i32>::max();
 		m_bounty = 0;
 	}
 
@@ -103,10 +104,10 @@ private:
 	bool               m_has_target; // Never read
 	bool               m_has_moved_once;
 	t_town*            m_nearest_town;
-	int                m_nearest_town_distance;
+	i32                m_nearest_town_distance;
 	bool               m_unknown_18; // Never read: always false
 	t_adv_map_point    m_target;
-	int                m_target_move_cost;
+	i32                m_target_move_cost;
 	float              m_target_value; // Never read
 	std::list<t_town*> m_threats;      // Never read: the towns that the army threatens
 	bool               m_urgent_target;

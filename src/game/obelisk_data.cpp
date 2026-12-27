@@ -10,7 +10,7 @@
 
 namespace
 {
-	unsigned short const k_version = 0;
+	u16 const k_version = 0;
 }
 
 t_obelisk_data::t_obelisk_data()
@@ -21,20 +21,20 @@ t_obelisk_data::t_obelisk_data()
 
 void t_obelisk_data::clear_needed_count()
 {
-	m_needed_count = std::numeric_limits<unsigned short>::max();
+	m_needed_count = std::numeric_limits<u16>::max();
 }
 
-bool t_obelisk_data::read(t_obelisk_color color, std::streambuf& stream, int saved_game_version)
+bool t_obelisk_data::read(t_obelisk_color color, std::streambuf& stream, i32 saved_game_version)
 {
 	if (saved_game_version >= 10)
 	{
-		unsigned short version = get<unsigned short>(stream);
+		u16 version = get<u16>(stream);
 
 		if (version > k_version)
 			return false;
-		m_needed_count = get<unsigned short>(stream);
+		m_needed_count = get<u16>(stream);
 
-		unsigned short count = get<unsigned short>(stream);
+		u16 count = get<u16>(stream);
 
 		m_rewards.clear();
 		m_rewards.reserve(count);
@@ -56,7 +56,7 @@ bool t_obelisk_data::read(t_obelisk_color color, std::streambuf& stream, int sav
 	return true;
 }
 
-bool t_obelisk_data::read_from_map(t_obelisk_color color, std::streambuf& stream, int map_format_version)
+bool t_obelisk_data::read_from_map(t_obelisk_color color, std::streambuf& stream, i32 map_format_version)
 {
 	if (map_format_version < 13)
 	{
@@ -65,17 +65,17 @@ bool t_obelisk_data::read_from_map(t_obelisk_color color, std::streambuf& stream
 		return true;
 	}
 
-	unsigned short version = get<unsigned short>(stream);
+	u16 version = get<u16>(stream);
 
 	if (version > k_version)
 		return false;
 
 	bool has_rewards = get<bool>(stream);
 
-	m_needed_count = get<unsigned short>(stream);
+	m_needed_count = get<u16>(stream);
 	if (has_rewards)
 	{
-		unsigned short count = get<unsigned short>(stream);
+		u16 count = get<u16>(stream);
 
 		m_rewards.clear();
 		m_rewards.reserve(count);
@@ -102,9 +102,9 @@ void t_obelisk_data::set_reward_list_to_defaults(t_obelisk_color color)
 
 bool t_obelisk_data::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, k_version);
-	put<unsigned short>(stream, m_needed_count);
-	put<unsigned short>(stream, m_rewards.size());
+	put<u16>(stream, k_version);
+	put<u16>(stream, m_needed_count);
+	put<u16>(stream, m_rewards.size());
 
 	std::vector<t_counted_ptr<t_obelisk_reward> >::const_iterator reward;
 

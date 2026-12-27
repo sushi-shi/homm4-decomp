@@ -2,6 +2,7 @@
 #ifndef SCREEN_RECT_H
 #define SCREEN_RECT_H
 
+#include "fixed_ints.h"
 #include "screen_point.h"
 
 struct t_screen_rect
@@ -10,7 +11,7 @@ struct t_screen_rect
 		: left(0), top(0), right(0), bottom(0)
 	{
 	}
-	t_screen_rect(int new_left, int new_top, int new_right, int new_bottom)
+	t_screen_rect(i32 new_left, i32 new_top, i32 new_right, i32 new_bottom)
 		: left(new_left), top(new_top), right(new_right), bottom(new_bottom)
 	{
 	}
@@ -23,11 +24,11 @@ struct t_screen_rect
 	{
 		return left <= other.left && right >= other.right && top <= other.top && bottom >= other.bottom;
 	}
-	int height() const
+	i32 height() const
 	{
 		return bottom - top;
 	}
-	int width() const
+	i32 width() const
 	{
 		return right - left;
 	}
@@ -68,7 +69,7 @@ struct t_screen_rect
 		bottom -= offset.y;
 		return *this;
 	}
-	t_screen_rect& operator<<=(int shift)
+	t_screen_rect& operator<<=(i32 shift)
 	{
 		left <<= shift;
 		right <<= shift;
@@ -76,7 +77,7 @@ struct t_screen_rect
 		bottom <<= shift;
 		return *this;
 	}
-	t_screen_rect& operator>>=(int shift)
+	t_screen_rect& operator>>=(i32 shift)
 	{
 		left >>= shift;
 		right >>= shift;
@@ -85,10 +86,10 @@ struct t_screen_rect
 		return *this;
 	}
 
-	int left;
-	int top;
-	int right;
-	int bottom;
+	i32 left;
+	i32 top;
+	i32 right;
+	i32 bottom;
 };
 
 inline bool operator==(t_screen_rect const& left, t_screen_rect const& right)
@@ -123,7 +124,7 @@ inline t_screen_rect operator-(t_screen_rect const& rect, t_screen_point const& 
 	return result;
 }
 
-inline t_screen_rect operator<<(t_screen_rect const& rect, int shift)
+inline t_screen_rect operator<<(t_screen_rect const& rect, i32 shift)
 {
 	t_screen_rect result(rect);
 
@@ -131,7 +132,7 @@ inline t_screen_rect operator<<(t_screen_rect const& rect, int shift)
 	return result;
 }
 
-inline t_screen_rect operator>>(t_screen_rect const& rect, int shift)
+inline t_screen_rect operator>>(t_screen_rect const& rect, i32 shift)
 {
 	t_screen_rect result(rect);
 
@@ -158,18 +159,18 @@ inline bool intersect(t_screen_rect const& left, t_screen_rect const& right)
 inline t_screen_rect intersection(t_screen_rect const& left, t_screen_rect const& right)
 {
 	return t_screen_rect(left.left > right.left ? left.left : right.left,
-	                     left.top > right.top ? left.top : right.top,
-	                     left.right < right.right ? left.right : right.right,
-	                     left.bottom < right.bottom ? left.bottom : right.bottom);
+                      left.top > right.top ? left.top : right.top,
+                      left.right < right.right ? left.right : right.right,
+                      left.bottom < right.bottom ? left.bottom : right.bottom);
 }
 
 // The smallest rectangle around both.
 inline t_screen_rect get_extent(t_screen_rect const& left, t_screen_rect const& right)
 {
 	return t_screen_rect(left.left < right.left ? left.left : right.left,
-	                     left.top < right.top ? left.top : right.top,
-	                     left.right > right.right ? left.right : right.right,
-	                     left.bottom > right.bottom ? left.bottom : right.bottom);
+                      left.top < right.top ? left.top : right.top,
+                      left.right > right.right ? left.right : right.right,
+                      left.bottom > right.bottom ? left.bottom : right.bottom);
 }
 
 #endif

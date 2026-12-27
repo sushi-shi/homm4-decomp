@@ -92,7 +92,7 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 	t_screen_rect          name_rect;
 	t_screen_rect          time_rect;
 	t_handler_1<t_button*> handler;
-	int                    i;
+	i32                    i;
 
 	position = m_bitmaps->find("line 01")->get_rect().top_left();
 	name_rect = m_bitmaps->find("file_name")->get_rect() - position;
@@ -108,7 +108,7 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 		t_file_button file_button;
 		t_window*     window;
 		t_window*     blend_window;
-		int           number;
+		i32           number;
 
 		position = layer.get_rect().top_left() + offset;
 		file_button.button = new t_toggle_button(position, parent, true);
@@ -126,12 +126,12 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 		window = new t_window(name_rect, k_invisible, file_button.button);
 		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), 8, name_rect, window);
 		file_button.selected_name = new t_text_window(get_font(name_rect.height()), name_rect - name_rect.top_left(),
-		                                              blend_window, "", t_pixel_24(255, 255, 255));
+                                                blend_window, "", t_pixel_24(255, 255, 255));
 		file_button.selected_name->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 		set_help(file_button.selected_name, menu_help, "load_game");
 		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), 8, time_rect, window);
 		file_button.selected_time = new t_text_window(get_font(time_rect.height()), time_rect - time_rect.top_left(),
-		                                              blend_window, "", t_pixel_24(255, 255, 255));
+                                                blend_window, "", t_pixel_24(255, 255, 255));
 		file_button.selected_time->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 		file_button.selected_time->set_justification(k_justify_center);
 		window->set_size_from_children();
@@ -156,10 +156,10 @@ void t_dialog_file::cancel_click(t_button* button)
 // Retail bug: while the selected file is in sight, each step of the scrollbar releases its button
 // and presses it again, and that selects the file anew. So the name that the player has typed for a
 // saved game is replaced by the one of the selected file (t_dialog_save_game::select_file).
-void t_dialog_file::file_scroll(t_scrollbar* scrollbar, int position)
+void t_dialog_file::file_scroll(t_scrollbar* scrollbar, i32 position)
 {
-	int i;
-	int file;
+	i32 i;
+	i32 file;
 
 	i = m_selected_file - m_first_file;
 	if (i >= 0 && i < m_file_buttons.size())
@@ -207,7 +207,7 @@ void t_dialog_file::file_scroll(t_scrollbar* scrollbar, int position)
 		m_file_buttons[i].button->set_pressed(true);
 }
 
-void t_dialog_file::file_selected(t_button* button, int number)
+void t_dialog_file::file_selected(t_button* button, i32 number)
 {
 	if (!button->is_pressed())
 		return;
@@ -240,7 +240,7 @@ private:
 	std::string m_old_path;
 };
 
-void t_dialog_file::double_click(t_button* button, int number)
+void t_dialog_file::double_click(t_button* button, i32 number)
 {
 	if (number + m_first_file >= m_files.size())
 		return;
@@ -335,33 +335,33 @@ void t_dialog_file::read_directory(std::string const& path)
 	file_scroll(0, 0);
 }
 
-static int const k_oldest_version = 12;
-static int const k_current_version = 58;
+static i32 const k_oldest_version = 12;
+static i32 const k_current_version = 58;
 static char const k_signature[] = "H4_SAVE_GAME";
 
 // The difficulty before version 29 and the byte before version 51 are read and replaced at once.
 bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handler* handler)
 {
 	char           signature[sizeof(k_signature)];
-	int            count;
+	i32            count;
 	t_player_color color;
 
 	read(stream, signature, sizeof(signature));
 	if (memcmp(signature, k_signature, sizeof(signature)) != 0)
 		return false;
-	header.version = get<int>(stream);
+	header.version = get<i32>(stream);
 	if (header.version < k_oldest_version || header.version > k_current_version)
 		return false;
 	if (header.version >= 57)
-		header.expansion = get<int>(stream);
+		header.expansion = get<i32>(stream);
 	else
 		header.expansion = 0;
-	header.random_seed = get<int>(stream);
+	header.random_seed = get<i32>(stream);
 	if (header.version >= 30)
 	{
 		if (!header.campaign.read(stream))
 			return false;
-		header.scenario_number = get<unsigned short>(stream);
+		header.scenario_number = get<u16>(stream);
 	}
 	else
 	{
@@ -373,31 +373,31 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		header.scenario_number = 0;
 	}
 	if (header.version >= 31)
-		header.is_multi_scenario = get<unsigned char>(stream) != 0;
+		header.is_multi_scenario = get<u8>(stream) != 0;
 	else
 		header.is_multi_scenario = false;
 	if (!read_string16(stream, header.map_name))
 		return false;
-	header.size = get<unsigned short>(stream);
-	header.level_count = get<unsigned char>(stream);
-	header.terrain_random_seed = get<int>(stream);
-	header.map_difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
+	header.size = get<u16>(stream);
+	header.level_count = get<u8>(stream);
+	header.terrain_random_seed = get<i32>(stream);
+	header.map_difficulty = static_cast<t_difficulty>(get<u8>(stream));
 	if (!read_string16(stream, header.description))
 		return false;
 	if (header.version < 22)
 		header.difficulty = k_difficulty_novice;
 	else if (header.version < 29)
 	{
-		header.difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
+		header.difficulty = static_cast<t_difficulty>(get<u8>(stream));
 		header.difficulty = k_difficulty_novice;
 	}
 	else
-		header.difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
+		header.difficulty = static_cast<t_difficulty>(get<u8>(stream));
 	if (header.version < 23)
 		header.turn_duration = 0;
 	else if (header.version < 51)
 	{
-		header.turn_duration = get<unsigned char>(stream);
+		header.turn_duration = get<u8>(stream);
 		header.turn_duration = 0;
 	}
 	else
@@ -405,7 +405,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	if (header.version < 33)
 		header.guards_can_move = true;
 	else
-		header.guards_can_move = get<unsigned char>(stream) != 0;
+		header.guards_can_move = get<u8>(stream) != 0;
 	if (header.version < 48)
 	{
 		header.is_network_game = false;
@@ -439,7 +439,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		for (color = k_player_red; color < count; enum_incr(color))
 			header.alignments[color] = get<t_town_type>(stream);
 		for (color = k_player_red; color < count; enum_incr(color))
-			header.teams[color] = get<int>(stream);
+			header.teams[color] = get<i32>(stream);
 
 		std::string loss_condition;
 		std::string victory_condition;
@@ -464,21 +464,21 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 
 	write(stream, k_signature, sizeof(k_signature));
 	put(stream, k_current_version);
-	put<int>(stream, header.expansion);
+	put<i32>(stream, header.expansion);
 	put(stream, header.random_seed);
 	if (!header.campaign.write(stream))
 		return false;
-	put<unsigned short>(stream, header.scenario_number);
-	put<unsigned char>(stream, header.is_multi_scenario);
+	put<u16>(stream, header.scenario_number);
+	put<u8>(stream, header.is_multi_scenario);
 	write_string16(stream, header.map_name);
-	put<unsigned short>(stream, header.size);
-	put<unsigned char>(stream, header.level_count);
+	put<u16>(stream, header.size);
+	put<u8>(stream, header.level_count);
 	put(stream, header.terrain_random_seed);
-	put<unsigned char>(stream, header.map_difficulty);
+	put<u8>(stream, header.map_difficulty);
 	write_string16(stream, header.description);
-	put<unsigned char>(stream, header.difficulty);
+	put<u8>(stream, header.difficulty);
 	put<u32>(stream, header.turn_duration);
-	put<unsigned char>(stream, header.guards_can_move);
+	put<u8>(stream, header.guards_can_move);
 	put(stream, header.is_network_game);
 	put(stream, k_max_players);
 	for (color = k_player_red; color < k_max_players; enum_incr(color))
@@ -497,7 +497,7 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 	return true;
 }
 
-int get_saved_game_version()
+i32 get_saved_game_version()
 {
 	return k_current_version;
 }

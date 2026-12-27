@@ -2,6 +2,7 @@
 #ifndef STREAMBUF_MAP_POINT_2D_H
 #define STREAMBUF_MAP_POINT_2D_H
 
+#include "fixed_ints.h"
 #include "map_point_2d.h"
 #include "streambuf_operators.h"
 

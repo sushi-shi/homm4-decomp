@@ -14,7 +14,7 @@ char const t_resource_traits<t_cross_campaign_carryover>::extension[] = "ccc";
 
 i32 const k_carryover_compression = k_default_compression;
 
-static unsigned short g_version = 1;
+static u16 g_version = 1;
 
 t_cross_campaign_carryover::t_cross_campaign_carryover(bool has_data)
 	: m_data_buffer(new t_memory_buffer_counted(4096)), m_has_data(has_data)
@@ -27,7 +27,7 @@ t_cross_campaign_carryover::~t_cross_campaign_carryover()
 
 bool t_cross_campaign_carryover::read(std::streambuf& stream)
 {
-	unsigned short version = get<unsigned short>(stream);
+	u16 version = get<u16>(stream);
 
 	if (version > g_version)
 		return false;

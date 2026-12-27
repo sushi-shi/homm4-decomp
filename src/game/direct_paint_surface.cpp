@@ -6,15 +6,15 @@
 #include "direct_surface_16.h"
 #include "shared_ptr.h"
 
-t_direct_paint_surface::t_direct_paint_surface(t_screen_point surface_origin, t_abstract_bitmap<unsigned short>* surface,
-                                               t_abstract_bitmap<unsigned short>* buffer, t_screen_point window_origin,
+t_direct_paint_surface::t_direct_paint_surface(t_screen_point surface_origin, t_abstract_bitmap<u16>* surface,
+                                               t_abstract_bitmap<u16>* buffer, t_screen_point window_origin,
                                                t_screen_rect const& screen_rect)
 	: t_paint_surface(surface_origin, surface, window_origin, screen_rect)
 {
 	m_buffer = buffer;
 }
 
-t_shared_ptr<t_abstract_bitmap<unsigned short> > t_direct_paint_surface::get_bitmap()
+t_shared_ptr<t_abstract_bitmap<u16> > t_direct_paint_surface::get_bitmap()
 {
 	t_shared_ptr<t_surface_adaptor_16> bitmap = new t_surface_adaptor_16(m_buffer, m_screen_rect.size());
 
@@ -35,15 +35,15 @@ void t_direct_paint_surface::copy_buffer()
 }
 
 t_buffered_direct_paint_surface::t_buffered_direct_paint_surface(t_screen_point surface_origin,
-                                                                 t_abstract_bitmap<unsigned short>* surface,
-                                                                 t_abstract_bitmap<unsigned short>* buffer,
+                                                                 t_abstract_bitmap<u16>* surface,
+                                                                 t_abstract_bitmap<u16>* buffer,
                                                                  t_screen_point window_origin,
                                                                  t_screen_rect const& screen_rect)
 	: t_direct_paint_surface(surface_origin, surface, buffer, window_origin, screen_rect)
 {
 }
 
-void t_buffered_direct_paint_surface::draw_direct(t_screen_point const& point, t_dib_section<unsigned short> const& bitmap,
+void t_buffered_direct_paint_surface::draw_direct(t_screen_point const& point, t_dib_section<u16> const& bitmap,
                                                   t_screen_rect const& rect)
 {
 	draw(point, bitmap, rect);

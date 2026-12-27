@@ -12,8 +12,8 @@ namespace
 {
 	struct t_scale_info
 	{
-		int factor;
-		int shift;
+		i32 factor;
+		i32 shift;
 	};
 }
 
@@ -31,33 +31,33 @@ static t_screen_point const k_buffer_size(256, 256);
 class t_scaled_adventure_map_drawer::t_impl : public t_map_renderer_client
 {
 public:
-	t_impl(t_abstract_adventure_map const& adventure_map, int level, int team);
+	t_impl(t_abstract_adventure_map const& adventure_map, i32 level, i32 team);
 
-	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
+	virtual t_shared_ptr<t_abstract_bitmap<u16> > create_back_buffer(t_screen_point const& size);
 	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
 
 	t_map_renderer                                   map_renderer;
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > back_buffer;
+	t_shared_ptr<t_abstract_bitmap<u16> > back_buffer;
 };
 
 namespace
 {
-	void scaled_blt(t_abstract_bitmap<unsigned short> const& source, t_screen_point const& source_pos,
-	                t_abstract_bitmap<unsigned short>& dest, t_screen_point const& dest_pos, t_screen_point const& size,
-	                t_scaled_adventure_map_drawer::t_scale scale)
+	void scaled_blt(t_abstract_bitmap<u16> const& source, t_screen_point const& source_pos,
+                 t_abstract_bitmap<u16>& dest, t_screen_point const& dest_pos, t_screen_point const& size,
+                 t_scaled_adventure_map_drawer::t_scale scale)
 	{
 		assert(scale >= 0 && scale < t_scaled_adventure_map_drawer::k_scale_count);
 
-		int                   factor = k_scale_info[scale].factor;
-		unsigned short const* source_row = source.advance_line(source.get_data_ptr(), source_pos.y) + source_pos.x;
-		unsigned short*       dest_row = dest.advance_line(dest.get_data_ptr(), dest_pos.y) + dest_pos.x;
+		i32                   factor = k_scale_info[scale].factor;
+		u16 const* source_row = source.advance_line(source.get_data_ptr(), source_pos.y) + source_pos.x;
+		u16*       dest_row = dest.advance_line(dest.get_data_ptr(), dest_pos.y) + dest_pos.x;
 
-		for (int y = 0; y < size.y; y++)
+		for (i32 y = 0; y < size.y; y++)
 		{
-			unsigned short const* source_ptr = source_row;
-			unsigned short*       dest_ptr = dest_row;
+			u16 const* source_ptr = source_row;
+			u16*       dest_ptr = dest_row;
 
-			for (int x = 0; x < size.x; x++)
+			for (i32 x = 0; x < size.x; x++)
 			{
 				*dest_ptr = *source_ptr;
 				source_ptr += factor;
@@ -69,8 +69,8 @@ namespace
 	}
 }
 
-t_scaled_adventure_map_drawer::t_impl::t_impl(t_abstract_adventure_map const& adventure_map, int level, int team)
-	: map_renderer(*this, adventure_map), back_buffer(new t_memory_bitmap<unsigned short>(k_buffer_size.x, k_buffer_size.y))
+t_scaled_adventure_map_drawer::t_impl::t_impl(t_abstract_adventure_map const& adventure_map, i32 level, i32 team)
+	: map_renderer(*this, adventure_map), back_buffer(new t_memory_bitmap<u16>(k_buffer_size.x, k_buffer_size.y))
 {
 	map_renderer.enable_animation(false);
 	map_renderer.set_view_level(level);
@@ -80,7 +80,7 @@ t_scaled_adventure_map_drawer::t_impl::t_impl(t_abstract_adventure_map const& ad
 // Always the same buffer, so t_map_renderer::move_view copies it onto itself if a block
 // overlaps the one drawn before it and has another size. bit_blt cannot do that; the blocks of
 // one picture never overlap.
-t_shared_ptr<t_abstract_bitmap<unsigned short> >
+t_shared_ptr<t_abstract_bitmap<u16> >
 t_scaled_adventure_map_drawer::t_impl::create_back_buffer(t_screen_point const& size)
 {
 	assert(size.x <= k_buffer_size.x);
@@ -97,7 +97,7 @@ void t_scaled_adventure_map_drawer::t_impl::on_rects_dirtied(std::vector<t_scree
 		map_renderer.update(*rect);
 }
 
-t_scaled_adventure_map_drawer::t_scaled_adventure_map_drawer(t_abstract_adventure_map const& adventure_map, int level, int team)
+t_scaled_adventure_map_drawer::t_scaled_adventure_map_drawer(t_abstract_adventure_map const& adventure_map, i32 level, i32 team)
 	: m_impl(new t_impl(adventure_map, level, team))
 {
 }
@@ -106,35 +106,35 @@ t_scaled_adventure_map_drawer::~t_scaled_adventure_map_drawer()
 {
 }
 
-int t_scaled_adventure_map_drawer::get_team_view() const
+i32 t_scaled_adventure_map_drawer::get_team_view() const
 {
 	return m_impl->map_renderer.get_team_view();
 }
 
-int t_scaled_adventure_map_drawer::get_view_level() const
+i32 t_scaled_adventure_map_drawer::get_view_level() const
 {
 	return m_impl->map_renderer.get_view_level();
 }
 
 // Never called.
-void t_scaled_adventure_map_drawer::set_team_view(int team)
+void t_scaled_adventure_map_drawer::set_team_view(i32 team)
 {
 	m_impl->map_renderer.set_team_view(team);
 }
 
-void t_scaled_adventure_map_drawer::set_view_level(int level)
+void t_scaled_adventure_map_drawer::set_view_level(i32 level)
 {
 	m_impl->map_renderer.set_view_level(level);
 }
 
 void t_scaled_adventure_map_drawer::operator()(t_scale scale, t_screen_rect const& rect,
-                                               t_abstract_bitmap<unsigned short>& dest, t_screen_point const& dest_pos) const
+                                               t_abstract_bitmap<u16>& dest, t_screen_point const& dest_pos) const
 {
 	assert(scale >= 0 && scale < k_scale_count);
 
 	t_impl&             impl = *m_impl;
 	t_scale_info const& info = k_scale_info[scale];
-	int                 shift = info.shift;
+	i32                 shift = info.shift;
 	t_screen_rect       unscaled_rect = rect << shift;
 	t_screen_rect       block_rect;
 
@@ -169,14 +169,14 @@ void t_scaled_adventure_map_drawer::operator()(t_scale scale, t_screen_rect cons
 }
 
 // Never called.
-int get_factor(t_scaled_adventure_map_drawer::t_scale scale)
+i32 get_factor(t_scaled_adventure_map_drawer::t_scale scale)
 {
 	assert(scale >= 0 && scale < t_scaled_adventure_map_drawer::k_scale_count);
 	return k_scale_info[scale].factor;
 }
 
 // Never called.
-int get_shift(t_scaled_adventure_map_drawer::t_scale scale)
+i32 get_shift(t_scaled_adventure_map_drawer::t_scale scale)
 {
 	assert(scale >= 0 && scale < t_scaled_adventure_map_drawer::k_scale_count);
 	return k_scale_info[scale].shift;

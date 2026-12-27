@@ -5,11 +5,12 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "abstract_script_action.h"
 #include "counted_ptr.h"
 #include "quest_origin_site.h"
 
-enum t_path_search_type : int;
+enum t_path_search_type : i32;
 
 // An army passes when the condition is true. The script of the gate runs in both cases, when an
 // army goes through and when it is stopped.
@@ -22,9 +23,9 @@ public:
 	}
 
 	virtual bool blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
-	virtual int  get_version() const;
+	virtual i32  get_version() const;
 	virtual bool is_triggered_by(t_creature_array const& army) const;
-	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual bool trigger_event(t_army& army);
 	virtual bool write(std::streambuf& stream) const;
@@ -44,11 +45,11 @@ protected:
 		return m_completion_question;
 	}
 	t_abstract_script_action const& get_completion_script() const;
-	bool                            read_completion_script(std::streambuf& stream, int version);
+	bool                            read_completion_script(std::streambuf& stream, i32 version);
 	bool                            read_completion_script_from_map(std::streambuf& stream);
-	bool                            read_data(std::streambuf& stream, int* script_version);
-	bool                            read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, int version);
-	bool                            read_version(std::streambuf& stream, int version, int* script_version);
+	bool                            read_data(std::streambuf& stream, i32* script_version);
+	bool                            read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, i32 version);
+	bool                            read_version(std::streambuf& stream, i32 version, i32* script_version);
 	bool                            write_impl(std::streambuf& stream) const;
 
 private:
@@ -64,9 +65,9 @@ public:
 	{
 	}
 
-	virtual int  get_version() const;
+	virtual i32  get_version() const;
 	virtual void on_complete(t_army* army, t_level_map_point_2d point, t_direction direction, t_adventure_frame* frame);
-	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual bool write(std::streambuf& stream) const;
 };
@@ -79,9 +80,9 @@ public:
 	{
 	}
 
-	virtual int  get_version() const;
+	virtual i32  get_version() const;
 	virtual void on_completed(t_army* army, t_level_map_point_2d point, t_direction direction, t_adventure_frame* frame);
-	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual bool write(std::streambuf& stream) const;
 

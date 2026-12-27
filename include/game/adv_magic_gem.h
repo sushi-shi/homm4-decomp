@@ -2,6 +2,7 @@
 #ifndef ADV_MAGIC_GEM_H
 #define ADV_MAGIC_GEM_H
 
+#include "fixed_ints.h"
 #include "dialog_magic_gem.h"
 #include "owned_adv_object.h"
 
@@ -13,14 +14,14 @@ public:
 	t_adv_magic_gem(std::string const& model_name, t_qualified_adv_object_type const& type);
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                               t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
-	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+                                t_adventure_frame* frame);
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const;
+	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual bool  write(std::streambuf& stream) const;
 
 private:
 	t_magic_gem_type m_type;
-	int              m_unknown_4c; // Unused: no saved game has it
+	i32              m_unknown_4c; // Unused: no saved game has it
 };
 
 extern t_bitmap_group_cache k_pick_hero_bitmaps;

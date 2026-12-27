@@ -20,7 +20,7 @@ class t_caravan_set : public std::multiset<t_counted_ptr<t_caravan>, t_caravan_s
 {
 public:
 	t_caravan_set(t_caravan_sorting_predicate const& predicate = t_caravan_sorting_predicate(),
-	              std::allocator<t_counted_ptr<t_caravan> > const& allocator = std::allocator<t_counted_ptr<t_caravan> >())
+               std::allocator<t_counted_ptr<t_caravan> > const& allocator = std::allocator<t_counted_ptr<t_caravan> >())
 		: std::multiset<t_counted_ptr<t_caravan>, t_caravan_sorting_predicate>(predicate, allocator)
 	{
 	}

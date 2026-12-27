@@ -12,7 +12,7 @@
 #include "spell_properties.h"
 #include "streambuf_operators.h"
 
-int const k_version = 1;
+i32 const k_version = 1;
 
 bool t_abstract_target::belongs_to(bool defender) const
 {
@@ -42,7 +42,7 @@ t_abstract_combat_creature::t_abstract_combat_creature()
 	m_magic_resistance = 0;
 }
 
-t_abstract_combat_creature::t_abstract_combat_creature(t_creature_stack* stack, int place, bool defender, int magic_dampener)
+t_abstract_combat_creature::t_abstract_combat_creature(t_creature_stack* stack, i32 place, bool defender, i32 magic_dampener)
 {
 	m_creature_stack = stack;
 	m_original_place = place;
@@ -96,7 +96,7 @@ t_artifact const& t_abstract_combat_creature::get_artifact(t_artifact_slot slot)
 	return m_creature_stack->get_artifact(slot);
 }
 
-int t_abstract_combat_creature::get_backpack_count() const
+i32 t_abstract_combat_creature::get_backpack_count() const
 {
 	if (is_summoned())
 		return 0;
@@ -113,12 +113,12 @@ bool t_abstract_combat_creature::get_controller() const
 	return m_belongs_to_defender;
 }
 
-t_artifact const& t_abstract_combat_creature::get_backpack_slot(int index) const
+t_artifact const& t_abstract_combat_creature::get_backpack_slot(i32 index) const
 {
 	return m_creature_stack->get_backpack_slot(index);
 }
 
-int t_abstract_combat_creature::get_combat_movement() const
+i32 t_abstract_combat_creature::get_combat_movement() const
 {
 	return m_creature_stack->get_combat_movement();
 }
@@ -133,12 +133,12 @@ t_creature_type t_abstract_combat_creature::get_creature_type() const
 	return m_creature_stack->get_creature_type();
 }
 
-int t_abstract_combat_creature::get_damage_low() const
+i32 t_abstract_combat_creature::get_damage_low() const
 {
 	return m_creature_stack->get_damage_low();
 }
 
-int t_abstract_combat_creature::get_damage_high() const
+i32 t_abstract_combat_creature::get_damage_high() const
 {
 	return m_creature_stack->get_damage_high();
 }
@@ -158,36 +158,36 @@ float t_abstract_combat_creature::get_defense_reduction(bool ranged) const
 	return m_creature_stack->get_defense_reduction(ranged);
 }
 
-int t_abstract_combat_creature::get_experience_value(int count) const
+i32 t_abstract_combat_creature::get_experience_value(i32 count) const
 {
 	if (count < 0)
 		count = m_number;
 	return m_creature_stack->get_experience_value(count);
 }
 
-int t_abstract_combat_creature::get_hit_points() const
+i32 t_abstract_combat_creature::get_hit_points() const
 {
 	return m_creature_stack->get_hit_points();
 }
 
-int t_abstract_combat_creature::get_leadership_morale_bonus() const
+i32 t_abstract_combat_creature::get_leadership_morale_bonus() const
 {
 	return m_creature_stack->get_leadership_morale_bonus();
 }
 
-int t_abstract_combat_creature::get_leadership_luck_bonus() const
+i32 t_abstract_combat_creature::get_leadership_luck_bonus() const
 {
 	return m_creature_stack->get_leadership_luck_bonus();
 }
 
-int t_abstract_combat_creature::get_luck() const
+i32 t_abstract_combat_creature::get_luck() const
 {
 	return m_creature_stack->get_luck();
 }
 
-int t_abstract_combat_creature::get_magic_resistance(t_spell spell) const
+i32 t_abstract_combat_creature::get_magic_resistance(t_spell spell) const
 {
-	int chance = 100 - m_magic_resistance; // in percent: that a spell works, or the part of its damage that gets through
+	i32 chance = 100 - m_magic_resistance; // in percent: that a spell works, or the part of its damage that gets through
 
 	if (has_ability(k_ability_spell_vulnerability))
 		return 0;
@@ -224,19 +224,19 @@ int t_abstract_combat_creature::get_magic_resistance(t_spell spell) const
 	return 100 - chance;
 }
 
-std::string t_abstract_combat_creature::get_name(bool with_article, int count) const
+std::string t_abstract_combat_creature::get_name(bool with_article, i32 count) const
 {
 	if (count < 0)
 		count = m_number;
 	return m_creature_stack->get_name(with_article, count);
 }
 
-int t_abstract_combat_creature::get_number() const
+i32 t_abstract_combat_creature::get_number() const
 {
 	return m_number;
 }
 
-int t_abstract_combat_creature::get_maximum_spell_points() const
+i32 t_abstract_combat_creature::get_maximum_spell_points() const
 {
 	return m_creature_stack->get_maximum_spell_points();
 }
@@ -246,7 +246,7 @@ float t_abstract_combat_creature::get_offense(bool ranged) const
 	return m_creature_stack->get_offense(ranged);
 }
 
-int t_abstract_combat_creature::get_original_number() const
+i32 t_abstract_combat_creature::get_original_number() const
 {
 	return m_creature_stack->get_number();
 }
@@ -257,37 +257,37 @@ t_skill_mastery t_abstract_combat_creature::get_skill(t_skill_type skill) const
 }
 
 // The flag is not handed on: a hero that is marked as dead looks dead.
-t_cached_ptr<t_bitmap_layer> t_abstract_combat_creature::get_portrait(int size, bool as_living) const
+t_cached_ptr<t_bitmap_layer> t_abstract_combat_creature::get_portrait(i32 size, bool as_living) const
 {
 	return m_creature_stack->get_portrait(size, false);
 }
 
-int t_abstract_combat_creature::get_speed() const
+i32 t_abstract_combat_creature::get_speed() const
 {
 	return m_creature_stack->get_speed();
 }
 
-int t_abstract_combat_creature::get_spell_points() const
+i32 t_abstract_combat_creature::get_spell_points() const
 {
 	return m_spell_points;
 }
 
-int t_abstract_combat_creature::get_shots() const
+i32 t_abstract_combat_creature::get_shots() const
 {
 	return m_shots;
 }
 
-int t_abstract_combat_creature::get_spell_cost(t_spell spell) const
+i32 t_abstract_combat_creature::get_spell_cost(t_spell spell) const
 {
 	return m_creature_stack->get_spell_cost(spell);
 }
 
-int t_abstract_combat_creature::get_spell_power(t_spell spell, int number) const
+i32 t_abstract_combat_creature::get_spell_power(t_spell spell, i32 number) const
 {
 	return get_spell_power(spell, get_grail_data(), number);
 }
 
-int t_abstract_combat_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
+i32 t_abstract_combat_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, i32 number) const
 {
 	return m_creature_stack->get_spell_power(spell, grail_data, m_number); // not the number that the caller gave
 }
@@ -333,9 +333,9 @@ bool t_abstract_combat_creature::knows_spell(t_spell spell) const
 	return m_creature_stack->knows_spell(spell);
 }
 
-int t_abstract_combat_creature::modify_spell_damage(t_abstract_combat_creature const* caster, int damage, t_spell spell) const
+i32 t_abstract_combat_creature::modify_spell_damage(t_abstract_combat_creature const* caster, i32 damage, t_spell spell) const
 {
-	int resistance;
+	i32 resistance;
 
 	if (caster != 0 && caster->has_ability(k_ability_ignore_magic_resistance))
 		resistance = 0;
@@ -357,7 +357,7 @@ void t_abstract_combat_creature::record_losses(t_creature_array* losses) const
 	if (is_summoned())
 		return;
 
-	int count = get_original_number() - get_number();
+	i32 count = get_original_number() - get_number();
 
 	if (count <= 0)
 		return;
@@ -371,7 +371,7 @@ void t_abstract_combat_creature::record_losses(t_creature_array* losses) const
 		army.add(get_creature_type(), count);
 }
 
-t_artifact t_abstract_combat_creature::remove_backpack(int index)
+t_artifact t_abstract_combat_creature::remove_backpack(i32 index)
 {
 	return m_creature_stack->remove_backpack(index);
 }
@@ -396,7 +396,7 @@ void t_abstract_combat_creature::redistribute_artifacts(t_creature_array** armie
 void t_abstract_combat_creature::do_update_original_army(t_creature_array** armies)
 {
 	t_creature_array& army = *armies[m_belongs_to_defender];
-	int               number = army[m_original_place].get_number();
+	i32               number = army[m_original_place].get_number();
 	t_hero*           hero = army[m_original_place].get_hero();
 
 	if (hero != 0)
@@ -414,7 +414,7 @@ void t_abstract_combat_creature::do_update_original_army(t_creature_array** armi
 	}
 	else
 	{
-		int losses = number - m_number;
+		i32 losses = number - m_number;
 
 		army.remove(losses, m_original_place);
 	}
@@ -422,15 +422,15 @@ void t_abstract_combat_creature::do_update_original_army(t_creature_array** armi
 
 static bool read_immunity_map(std::streambuf& stream, t_abstract_combat_creature::t_immunity_map& map)
 {
-	int                       count = get<unsigned short>(stream);
+	i32                       count = get<u16>(stream);
 	t_artifact_spell_immunity immunity;
 	t_spell                   spell;
 
 	map.clear();
 	while (count-- != 0)
 	{
-		spell = t_spell(get<short>(stream));
-		immunity.spell = t_spell(get<short>(stream));
+		spell = t_spell(get<i16>(stream));
+		immunity.spell = t_spell(get<i16>(stream));
 		if (!read_string16(stream, immunity.artifact_name))
 			return false;
 		map.insert(std::make_pair(spell, immunity));
@@ -443,11 +443,11 @@ static bool write_immunity_map(std::streambuf& stream, t_abstract_combat_creatur
 	t_abstract_combat_creature::t_immunity_map::const_iterator immunity = map.begin();
 	t_abstract_combat_creature::t_immunity_map::const_iterator end = map.end();
 
-	put<unsigned short>(stream, map.size());
+	put<u16>(stream, map.size());
 	for (; immunity != end; ++immunity)
 	{
-		put<short>(stream, immunity->first);
-		put<short>(stream, immunity->second.spell);
+		put<i16>(stream, immunity->first);
+		put<i16>(stream, immunity->second.spell);
 		if (!write_string16(stream, immunity->second.artifact_name))
 			return false;
 	}
@@ -456,18 +456,18 @@ static bool write_immunity_map(std::streambuf& stream, t_abstract_combat_creatur
 
 bool t_abstract_combat_creature::read(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_version)
 		return false;
-	m_belongs_to_defender = get<unsigned char>(stream) != 0;
-	m_has_moved = get<unsigned char>(stream) != 0;
-	m_has_retaliated = get<unsigned char>(stream) != 0;
-	m_magic_resistance = get<short>(stream);
+	m_belongs_to_defender = get<u8>(stream) != 0;
+	m_has_moved = get<u8>(stream) != 0;
+	m_has_retaliated = get<u8>(stream) != 0;
+	m_magic_resistance = get<i16>(stream);
 	m_number = get<u32>(stream);
-	m_original_place = get<signed char>(stream);
+	m_original_place = get<i8>(stream);
 	m_permanent_deaths = get<u32>(stream);
-	m_shots = get<unsigned short>(stream);
+	m_shots = get<u16>(stream);
 	if (!read_immunity_map(stream, m_immunities))
 		return false;
 	m_spell_points = get<u32>(stream);
@@ -484,15 +484,15 @@ bool t_abstract_combat_creature::read(std::streambuf& stream)
 // them again.
 bool t_abstract_combat_creature::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, k_version);
-	put<unsigned char>(stream, m_belongs_to_defender);
-	put<unsigned char>(stream, m_has_moved);
-	put<unsigned char>(stream, m_has_retaliated);
-	put<short>(stream, m_magic_resistance);
+	put<u16>(stream, k_version);
+	put<u8>(stream, m_belongs_to_defender);
+	put<u8>(stream, m_has_moved);
+	put<u8>(stream, m_has_retaliated);
+	put<i16>(stream, m_magic_resistance);
 	put<u32>(stream, m_number);
-	put<signed char>(stream, m_original_place);
+	put<i8>(stream, m_original_place);
 	put<u32>(stream, m_permanent_deaths);
-	put<unsigned short>(stream, m_shots);
+	put<u16>(stream, m_shots);
 	if (!write_immunity_map(stream, m_immunities))
 		return false;
 	put<u32>(stream, m_spell_points);

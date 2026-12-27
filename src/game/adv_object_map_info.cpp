@@ -23,7 +23,7 @@ t_player* t_adv_object_map_info::get_owner() const
 	if (map == 0)
 		return 0;
 
-	int owner_number = get_owner_number();
+	i32 owner_number = get_owner_number();
 
 	if (owner_number < 0)
 		return 0;
@@ -41,7 +41,7 @@ bool t_adv_object_map_info::is_local_human() const
 	return owner->is_local();
 }
 
-int t_adv_object_map_info::get_owner_number() const
+i32 t_adv_object_map_info::get_owner_number() const
 {
 	return -1;
 }

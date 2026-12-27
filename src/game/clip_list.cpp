@@ -7,7 +7,7 @@
 inline bool rect_contains(t_screen_rect const& outer, t_screen_rect const& inner)
 {
 	if (outer.left >= inner.right || inner.left >= outer.right || outer.top >= inner.bottom
-	    || inner.top >= outer.bottom)
+     || inner.top >= outer.bottom)
 		return false;
 	return outer.left <= inner.left && outer.right >= inner.right && outer.top <= inner.top
 	    && outer.bottom >= inner.bottom;

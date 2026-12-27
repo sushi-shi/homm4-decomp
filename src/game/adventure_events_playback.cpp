@@ -138,7 +138,7 @@ std::string t_adventure_event_playback::get_cannot_act_text() const
 	return k_text_cannot_act;
 }
 
-int t_adventure_event_playback::get_player_number() const
+i32 t_adventure_event_playback::get_player_number() const
 {
 	if (m_event == m_map->get_events_list().end())
 		return m_map->get_current_player_number();

@@ -75,23 +75,23 @@ namespace
 		virtual void left_button_down(t_mouse_event const& event);
 		virtual void left_button_up(t_mouse_event const& event);
 		virtual void left_double_click(t_mouse_event const& event);
-		void         set_click_handler(t_handler_1<int> const& handler)
+		void         set_click_handler(t_handler_1<i32> const& handler)
 		{
 			m_click_handler = handler;
 		}
-		void set_double_click_handler(t_handler_1<int> const& handler)
+		void set_double_click_handler(t_handler_1<i32> const& handler)
 		{
 			m_double_click_handler = handler;
 		}
-		void set_value(int value)
+		void set_value(i32 value)
 		{
 			m_value = value;
 		}
 
 	private:
-		int              m_value;
-		t_handler_1<int> m_click_handler;
-		t_handler_1<int> m_double_click_handler;
+		i32              m_value;
+		t_handler_1<i32> m_click_handler;
+		t_handler_1<i32> m_double_click_handler;
 		bool             m_is_pressed;
 	};
 
@@ -178,7 +178,7 @@ namespace
 
 inline t_server_info::t_server_info() // expansion is not set
 {
-	static int next_id = 1;
+	static i32 next_id = 1;
 
 	players = 0;
 	ping = 0;
@@ -238,7 +238,7 @@ void t_network_join::difficulty_clicked(t_button* button)
 	m_scrollbar->set_position(1);
 }
 
-void t_network_join::map_name_clicked(int id)
+void t_network_join::map_name_clicked(i32 id)
 {
 	std::sort(m_servers.begin(), m_servers.end(), t_sort_by_map_name());
 	scrollbar_move(m_scrollbar, 1);
@@ -252,14 +252,14 @@ void t_network_join::players_clicked(t_button* button)
 	m_scrollbar->set_position(1);
 }
 
-void t_network_join::ping_clicked(int id)
+void t_network_join::ping_clicked(i32 id)
 {
 	std::sort(m_servers.begin(), m_servers.end(), t_sort_by_ping());
 	scrollbar_move(m_scrollbar, 1);
 	m_scrollbar->set_position(1);
 }
 
-void t_network_join::server_name_clicked(int id)
+void t_network_join::server_name_clicked(i32 id)
 {
 	std::sort(m_servers.begin(), m_servers.end(), t_sort_by_server_name());
 	scrollbar_move(m_scrollbar, 1);
@@ -419,7 +419,7 @@ void t_network_join::show_password(bool is_visible)
 
 // Retail bug: show_password empties the field also if the game was selected before. The first click
 // of a double click does that, so whoever has typed the password can join only with "Go".
-void t_network_join::select_server(int row)
+void t_network_join::select_server(i32 row)
 {
 	m_selection->move(m_row_positions[row]);
 	m_selected_id = m_server_ids[row];
@@ -436,13 +436,13 @@ void t_network_join::select_server(int row)
 		m_description_window->set_text("");
 }
 
-void t_network_join::server_double_clicked(int row)
+void t_network_join::server_double_clicked(i32 row)
 {
 	if (m_selected_id > 0)
 		join_clicked(0);
 }
 
-void t_network_join::scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_network_join::scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	show_servers(position);
 	if (m_selected_row > 0 && m_selected_row <= k_visible_row_count)
@@ -463,7 +463,7 @@ t_screen_rect t_network_join::find_rect(std::string const& name) const
 	return layer->get_rect();
 }
 
-void t_network_join::show_servers(int first)
+void t_network_join::show_servers(i32 first)
 {
 	m_first_server = first;
 	m_selected_row = 0;
@@ -472,14 +472,14 @@ void t_network_join::show_servers(int first)
 	if (first > m_servers.size() || first < 1)
 		return;
 
-	int index = 0;
+	i32 index = 0;
 
 	for (std::vector<t_server_info>::const_iterator server = m_servers.begin(); server != m_servers.end(); server++)
 	{
 		index++;
 		if (index == first)
 		{
-			for (int row = 1; row <= k_visible_row_count; row++)
+			for (i32 row = 1; row <= k_visible_row_count; row++)
 			{
 				show_server(*server, row);
 				server++;
@@ -491,7 +491,7 @@ void t_network_join::show_servers(int first)
 	}
 }
 
-void t_network_join::show_server(t_server_info const& server, int row)
+void t_network_join::show_server(t_server_info const& server, i32 row)
 {
 	if (row <= 0 || row > k_visible_row_count)
 		return;
@@ -534,7 +534,7 @@ void t_network_join::show_server(t_server_info const& server, int row)
 
 void t_network_join::clear_servers()
 {
-	for (int row = 1; row <= k_visible_row_count; row++)
+	for (i32 row = 1; row <= k_visible_row_count; row++)
 	{
 		m_server_ids[row] = 0;
 		m_difficulty_windows[row]->set_visible(false);
@@ -545,7 +545,7 @@ void t_network_join::clear_servers()
 	}
 }
 
-t_server_info t_network_join::get_server(int id) const
+t_server_info t_network_join::get_server(i32 id) const
 {
 	std::vector<t_server_info>::const_iterator it;
 
@@ -643,7 +643,7 @@ void t_network_join::create_buttons()
 	area->set_value(6);
 	m_row_positions[6] = rect.top_left();
 
-	t_handler_2<t_scrollbar*, int> handler;
+	t_handler_2<t_scrollbar*, i32> handler;
 	t_screen_rect                  scrollbar_rect = find_rect("Scrollbar");
 
 	m_scrollbar = new t_scrollbar(scrollbar_rect.top_left(), scrollbar_rect.height(), m_background, 1, 2, true);
@@ -719,7 +719,7 @@ void t_network_join::create_server_rows()
 	std::string    prefix;
 	t_screen_rect  rect;
 	t_text_window* window;
-	int            i;
+	i32            i;
 
 	prefix = "Server_";
 	for (i = 1; i <= k_visible_row_count; i++)
@@ -817,10 +817,10 @@ void t_network_join::update_servers()
 			host++;
 			continue;
 		}
-		int  count = m_servers.size();
+		i32  count = m_servers.size();
 		bool is_known = false;
 
-		for (int i = 0; i < count; i++)
+		for (i32 i = 0; i < count; i++)
 		{
 			t_server_info const& listed = m_servers[i];
 

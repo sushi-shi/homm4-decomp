@@ -18,7 +18,7 @@ void t_material_display::init(t_cached_ptr<t_bitmap_group> bitmaps, t_player* pl
 	std::string           name;
 	t_help_block const&   help = get_help_block("material_display");
 	t_bitmap_layer const* layer;
-	int                   i;
+	i32                   i;
 
 	m_player = player;
 	for (i = 0; i < k_material_count; i++)
@@ -69,7 +69,7 @@ void t_material_display::set_visible(bool visible)
 	if (visible == m_is_visible)
 		return;
 	m_is_visible = visible;
-	for (int i = 0; i < k_material_count; i++)
+	for (i32 i = 0; i < k_material_count; i++)
 	{
 		if (!m_visible_materials[i])
 			continue;
@@ -84,7 +84,7 @@ void t_material_display::update()
 {
 	t_material_array const& funds = m_player->get_funds();
 
-	for (int i = 0; i < k_material_count; i++)
+	for (i32 i = 0; i < k_material_count; i++)
 	{
 		if (m_visible_materials.test(i))
 		{
@@ -94,7 +94,7 @@ void t_material_display::update()
 				continue;
 
 			t_font& font = *number->get_font();
-			int     width = number->get_width();
+			i32     width = number->get_width();
 
 			number->set_text(abbreviate_number(funds[i], font, width));
 		}

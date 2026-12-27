@@ -24,7 +24,7 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-static int const k_price = 2000;
+static i32 const k_price = 2000;
 
 static t_bitmap_group_cache const k_bitmaps("dialog.school_of_magic");
 
@@ -34,7 +34,7 @@ t_dialog_school_of_magic::t_dialog_school_of_magic(t_adventure_frame* frame)
 	m_skill_frames = k_skill_frames.get();
 }
 
-void t_dialog_school_of_magic::create_skill_toggle_buttons(t_screen_rect rect, t_skill skill, t_window* parent, int index)
+void t_dialog_school_of_magic::create_skill_toggle_buttons(t_screen_rect rect, t_skill skill, t_window* parent, i32 index)
 {
 	t_handler_1<t_button*> handler;
 	t_toggle_button*       button = new t_toggle_button(rect.top_left(), parent, true);
@@ -96,7 +96,7 @@ void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("text_gold")->get_rect() + origin;
 	m_price_window = new t_text_window(get_font(rect.height()), rect, background, format_string("%i", m_price),
-	                                   t_pixel_24(0, 0, 0));
+                                    t_pixel_24(0, 0, 0));
 	m_price_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_price_window->set_justification(k_justify_center);
 
@@ -124,7 +124,7 @@ void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t
 
 	position = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;
 	m_hero_window = new t_creature_select_window(position, false, background);
-	for (int i = 0; i < heroes.size(); i++)
+	for (i32 i = 0; i < heroes.size(); i++)
 	{
 		m_hero_window->add(heroes[i], false, false);
 		m_hero_window->enable(i, false);
@@ -154,7 +154,7 @@ void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t
 	hero_selection_change(0, 0);
 }
 
-void t_dialog_school_of_magic::choose_skill(t_button* button, int index)
+void t_dialog_school_of_magic::choose_skill(t_button* button, i32 index)
 {
 	if (button != 0)
 	{
@@ -168,7 +168,7 @@ void t_dialog_school_of_magic::choose_skill(t_button* button, int index)
 
 	std::string rejected_text = m_object->get_text("help.rejected");
 
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		m_hero_window->enable(i, false);
 		m_hero_window->set_help_text(i, rejected_text);
@@ -202,7 +202,7 @@ void t_dialog_school_of_magic::buy_clicked(t_button* button)
 	std::vector<t_hero*> heroes;
 	t_skill              skill = t_skill(m_skills[m_skill_index], k_mastery_basic);
 
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (m_hero_window->is_selected(i) && m_hero_window->is_enabled(i))
 		{
@@ -228,7 +228,7 @@ void t_dialog_school_of_magic::buy_clicked(t_button* button)
 void t_dialog_school_of_magic::hero_selection_change(t_creature_select_window* window, t_creature_stack* creature)
 {
 	m_price = 0;
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (m_hero_window->is_enabled(i) && m_hero_window->is_selected(i))
 		{

@@ -16,10 +16,10 @@
 
 #include <assert.h>
 
-int const k_drop_shadow_distance = 5;
-int const k_drop_shadow_opacity = 8;
+i32 const k_drop_shadow_distance = 5;
+i32 const k_drop_shadow_opacity = 8;
 
-int g_window_count;
+i32 g_window_count;
 
 static t_counted_ptr<t_help_balloon> g_help_balloon;
 
@@ -796,7 +796,7 @@ void t_window::close_help_balloon()
 
 // Runs until the window is closed. Without `keep_handlers` the handlers of the mouse and the
 // keyboard are put aside meanwhile.
-int t_window::run_modal(bool keep_handlers)
+i32 t_window::run_modal(bool keep_handlers)
 {
 	m_modal_result = 0;
 	clear_pending_messages();
@@ -1034,7 +1034,7 @@ void t_window::set_size_from_children()
 	move_screen_rect(rect, false);
 }
 
-bool t_window::menu_click(int item)
+bool t_window::menu_click(i32 item)
 {
 	if (!m_is_visible)
 		return false;

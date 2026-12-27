@@ -72,12 +72,12 @@ void t_combat_results_listener::apply_results()
 	t_creature_array* losses = m_context.get_losses();
 	t_creature_array* armies[2] = { m_context.get_attacker(), m_context.get_defender() };
 	t_player*         players[2];
-	int               i;
+	i32               i;
 
 	for (i = 0; i < 2; i++)
 		players[i] = armies[i]->get_owner();
 	post_process_apply_combat_results(armies, players, losses, m_result, m_context.get_location(), m_context.get_adventure_frame(),
-	                                  m_context.get_town());
+                                   m_context.get_town());
 	run_result_scripts(m_context, losses, m_result);
 
 	bool is_over = map->is_game_over();
@@ -86,12 +86,12 @@ void t_combat_results_listener::apply_results()
 		return;
 	for (i = 0; i < 2; i++)
 	{
-		for (int j = 0; j < t_creature_array::k_size; j++)
+		for (i32 j = 0; j < t_creature_array::k_size; j++)
 			(*armies[i])[j].clear_temporary_bonuses();
 	}
 	post_process_apply_combat_surrender(armies, players, losses, m_result, m_context.get_location(),
-	                                    m_context.get_adventure_frame(), m_context.get_town(), m_artifacts,
-	                                    m_context.keeps_artifacts(), m_context.get_are_real_armies(), m_new_army, m_escape_data);
+                                     m_context.get_adventure_frame(), m_context.get_town(), m_artifacts,
+                                     m_context.keeps_artifacts(), m_context.get_are_real_armies(), m_new_army, m_escape_data);
 }
 
 bool t_combat_results_listener::process_message(t_counted_ptr<t_network_message> message)

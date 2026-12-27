@@ -12,6 +12,7 @@
 #include <assert.h>
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "script_context.h"
 #include "script_expression_type.h"
@@ -39,8 +40,8 @@ public:
 	virtual t_result evaluate(t_expression_context_army const& context) const;
 	virtual t_result evaluate(t_expression_context_global const& context) const = 0;
 	virtual t_type   get_type() const = 0;
-	virtual bool     read(std::streambuf& stream, int version) = 0;
-	virtual bool     read_from_map(std::streambuf& stream, int version) = 0;
+	virtual bool     read(std::streambuf& stream, i32 version) = 0;
+	virtual bool     read_from_map(std::streambuf& stream, i32 version) = 0;
 	virtual bool     write(std::streambuf& stream) const = 0;
 };
 
@@ -73,7 +74,7 @@ inline t_result t_abstract_script_expression_base<t_expression, t_type, t_result
 }
 
 template <class t_expression, class t_type, class t_result>
-inline bool t_abstract_script_expression_base<t_expression, t_type, t_result>::read(std::streambuf& stream, int version)
+inline bool t_abstract_script_expression_base<t_expression, t_type, t_result>::read(std::streambuf& stream, i32 version)
 {
 	return true;
 }
@@ -98,16 +99,16 @@ protected:
 
 class t_abstract_script_numeric_expression
 	: public t_abstract_script_expression_base<t_abstract_script_numeric_expression, t_script_numeric_expression_type,
-                                               int>
+                                               i32>
 {
 public:
 	typedef t_abstract_script_expression_factory<t_abstract_script_numeric_expression> t_factory;
 
 	// These read an expression of any type; 0 if the file is wrong.
-	static t_counted_ptr<t_abstract_script_numeric_expression> reconstruct(std::streambuf& stream, int version);
+	static t_counted_ptr<t_abstract_script_numeric_expression> reconstruct(std::streambuf& stream, i32 version);
 	static t_counted_ptr<t_abstract_script_numeric_expression> reconstruct_from_map(std::streambuf& stream);
 	static t_counted_ptr<t_abstract_script_numeric_expression> reconstruct_from_map(std::streambuf& stream,
-	                                                                                int             version);
+                                                                                 i32             version);
 
 	static void register_factory(t_script_numeric_expression_type type, t_factory const& factory);
 };
@@ -119,10 +120,10 @@ class t_abstract_script_boolean_expression
 public:
 	typedef t_abstract_script_expression_factory<t_abstract_script_boolean_expression> t_factory;
 
-	static t_counted_ptr<t_abstract_script_boolean_expression> reconstruct(std::streambuf& stream, int version);
+	static t_counted_ptr<t_abstract_script_boolean_expression> reconstruct(std::streambuf& stream, i32 version);
 	static t_counted_ptr<t_abstract_script_boolean_expression> reconstruct_from_map(std::streambuf& stream);
 	static t_counted_ptr<t_abstract_script_boolean_expression> reconstruct_from_map(std::streambuf& stream,
-	                                                                                int             version);
+                                                                                 i32             version);
 
 	static void register_factory(t_script_boolean_expression_type type, t_factory const& factory);
 };

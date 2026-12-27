@@ -2,6 +2,7 @@
 #ifndef COMBAT_AREA_SHADER_H
 #define COMBAT_AREA_SHADER_H
 
+#include "fixed_ints.h"
 #include "abstract_combat_object.h"
 #include "bitmap_layer.h"
 #include "owned_ptr.h"
@@ -16,17 +17,17 @@ public:
 	virtual ~t_combat_area_shader();
 
 	virtual bool                 blocks_movement() const;
-	virtual void                 draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
-	                                            t_screen_point const& position) const;
-	virtual void                 draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
-	                                            t_screen_point const& position) const;
-	virtual void                 draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
-	                                     t_screen_point const& position) const;
-	virtual void                 draw_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
-	                                     t_screen_point const& position) const;
-	virtual int                  get_depth() const;
-	virtual int                  get_footprint_size() const;
-	virtual int                  get_height() const;
+	virtual void                 draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
+                                             t_screen_point const& position) const;
+	virtual void                 draw_shadow_to(u32 time, t_abstract_bitmap<u16>& bitmap,
+                                             t_screen_point const& position) const;
+	virtual void                 draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
+                                      t_screen_point const& position) const;
+	virtual void                 draw_to(u32 time, t_abstract_bitmap<u16>& bitmap,
+                                      t_screen_point const& position) const;
+	virtual i32                  get_depth() const;
+	virtual i32                  get_footprint_size() const;
+	virtual i32                  get_height() const;
 	virtual t_combat_object_type get_object_type() const;
 	virtual t_screen_rect        get_rect() const;
 	virtual t_screen_rect        get_rect(u32 time) const;

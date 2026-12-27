@@ -151,7 +151,7 @@ void t_network_manager::destroy_player(u32 player_id, u32 reason)
 	add_message(message);
 }
 
-void t_network_manager::receive(u32 player_id, unsigned char* data, u32 size, u32 handle)
+void t_network_manager::receive(u32 player_id, u8* data, u32 size, u32 handle)
 {
 	bool is_piece = *data++ != 0;
 
@@ -167,7 +167,7 @@ void t_network_manager::receive(u32 player_id, unsigned char* data, u32 size, u3
 		// compressed data knows its end.
 		uLongf expanded_size = message_size;
 
-		uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &expanded_size, data, size - 1);
+		uncompress(reinterpret_cast<u8*>(buffer.get()), &expanded_size, data, size - 1);
 		message_size = expanded_size;
 		if (g_network_log_enabled)
 		{
@@ -197,12 +197,12 @@ void t_network_manager::receive(u32 player_id, unsigned char* data, u32 size, u3
 			if (g_network_log_enabled)
 			{
 				g_network_receive_log << format_string("Started building msg *%d* : (%d) %d\n", get_time() / 100, player_id,
-				                                       partial_message.bytes_left);
+                                           partial_message.bytes_left);
 				g_network_receive_log.flush();
 			}
 		}
 
-		int count = partial_message.bytes_left;
+		i32 count = partial_message.bytes_left;
 
 		if (count > m_max_payload)
 			count = m_max_payload;
@@ -210,7 +210,7 @@ void t_network_manager::receive(u32 player_id, unsigned char* data, u32 size, u3
 		if (g_network_log_enabled)
 		{
 			g_network_receive_log << format_string("Received bytes *%d*: (%d) - %d %d\n", get_time() / 100, player_id, count,
-			                                       partial_message.bytes_left);
+                                          partial_message.bytes_left);
 			g_network_receive_log.flush();
 		}
 		partial_message.bytes_left -= count;
@@ -224,13 +224,13 @@ void t_network_manager::receive(u32 player_id, unsigned char* data, u32 size, u3
 			partial_message.buffer->compact();
 			partial_message.buffer->reset_for_read();
 
-			int                 compressed_size = partial_message.buffer->size();
+			i32                 compressed_size = partial_message.buffer->size();
 			t_owned_array<char> buffer(new char[partial_message.size]);
 
 			uLongf expanded_size = partial_message.size;
 
-			uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &expanded_size,
-			           reinterpret_cast<unsigned char*>(partial_message.buffer->get_buffer()), compressed_size);
+			uncompress(reinterpret_cast<u8*>(buffer.get()), &expanded_size,
+              reinterpret_cast<u8*>(partial_message.buffer->get_buffer()), compressed_size);
 			partial_message.size = expanded_size;
 
 			t_network_message* message = new t_network_message(buffer.get(), partial_message.size);

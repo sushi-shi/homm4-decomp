@@ -47,7 +47,7 @@ t_dialog_caravan_arrivals::t_dialog_caravan_arrivals(t_town_window* town_window,
 bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 {
 	t_player& player = m_map->get_local_player();
-	int       player_number = m_map->get_local_player_number();
+	i32       player_number = m_map->get_local_player_number();
 	bool      is_foreign = m_town->get_owner_number() != player_number
 	               || (visiting_army != 0 && visiting_army->get_owner_number() != player_number)
 	               || !m_frame->can_act();
@@ -60,8 +60,8 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 	t_caravan_set::const_iterator caravan_iterator;
 
 	for (caravan_iterator = caravans.get_lower_bound_of_destination(m_town);
-	     caravan_iterator != caravans.end() && (*caravan_iterator)->get_destination().get() == m_town;
-	     caravan_iterator++)
+      caravan_iterator != caravans.end() && (*caravan_iterator)->get_destination().get() == m_town;
+      caravan_iterator++)
 	{
 		if ((*caravan_iterator)->has_arrived())
 			m_caravans.push_back(*caravan_iterator);
@@ -87,12 +87,12 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 
 	layer = m_bitmaps->find("title");
 	text_window = new t_text_window(get_font(20), layer->get_rect(), background, replacer(k_text_title),
-	                                t_pixel_24(0, 0, 0));
+                                 t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_center_horizontal();
 	layer = m_bitmaps->find("text");
 	text_window = new t_text_window(get_font(16), layer->get_rect(), background, replacer(k_text_arrivals),
-	                                t_pixel_24(0, 0, 0));
+                                 t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_center_horizontal();
 
@@ -121,7 +121,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 	}
 	new t_bitmap_layer_window(army_background, t_screen_point(0, 0), background);
 	m_garrison_window = new t_creature_array_window(layer->get_rect().top_left(), m_town.get(), layout, 0, background,
-	                                                m_frame, true);
+                                                 m_frame, true);
 	if (is_foreign)
 		setup_foreign_creature_array_window_controls(*m_map, m_garrison_window);
 	if (visiting_army != 0)
@@ -130,7 +130,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 
 		position.y += m_garrison_window->get_frame_height();
 		m_visiting_window = new t_creature_array_window(position, visiting_army, t_creature_array_window::k_layout_lower,
-		                                                0, background, m_frame, true);
+                                                  0, background, m_frame, true);
 		m_visiting_window->link_selection(m_garrison_window);
 		m_visiting_window->move_before(m_garrison_window);
 		layer = m_bitmaps->find("move_garrison_button");
@@ -157,13 +157,13 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 		layer = m_bitmaps->find("scrollbar");
 
 		t_scrollbar* scrollbar = new t_scrollbar(layer->get_rect().top_left(), layer->get_height(), background, 0,
-		                                         m_caravans.size() - k_visible_count, true);
+                                           m_caravans.size() - k_visible_count, true);
 
 		scrollbar->set_page_size(k_visible_count);
 		scrollbar->set_handler(bound_handler(*this, &t_dialog_caravan_arrivals::scroll));
 	}
 
-	int count = minimum<unsigned int>(k_visible_count, m_caravans.size());
+	i32 count = minimum<u32>(k_visible_count, m_caravans.size());
 
 	layer = m_bitmaps->find("caravan_1");
 
@@ -182,7 +182,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 
 	t_screen_point caravan_rings_offset = layer->get_rect().top_left() - origin;
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		t_screen_point point;
 
@@ -238,12 +238,12 @@ void t_dialog_caravan_arrivals::move_garrison_clicked()
 		m_visiting_window->merge(m_garrison_window, true, true, true);
 }
 
-void t_dialog_caravan_arrivals::move_to_garrison_clicked(int index)
+void t_dialog_caravan_arrivals::move_to_garrison_clicked(i32 index)
 {
 	m_garrison_window->merge(m_caravan_windows[index], true, true, true);
 }
 
-void t_dialog_caravan_arrivals::move_to_visiting_clicked(int index)
+void t_dialog_caravan_arrivals::move_to_visiting_clicked(i32 index)
 {
 	assert(m_visiting_window);
 	if (m_visiting_window)
@@ -259,7 +259,7 @@ void t_dialog_caravan_arrivals::move_visiting_clicked()
 
 void t_dialog_caravan_arrivals::ok_clicked(t_button* button)
 {
-	for (int i = 0; i < m_caravans.size(); i++)
+	for (i32 i = 0; i < m_caravans.size(); i++)
 	{
 		t_counted_ptr<t_caravan>& caravan = m_caravans[i];
 
@@ -272,9 +272,9 @@ void t_dialog_caravan_arrivals::ok_clicked(t_button* button)
 	close();
 }
 
-void t_dialog_caravan_arrivals::scroll(t_scrollbar* scrollbar, int position)
+void t_dialog_caravan_arrivals::scroll(t_scrollbar* scrollbar, i32 position)
 {
-	for (int i = 0; i < k_visible_count; i++)
+	for (i32 i = 0; i < k_visible_count; i++)
 	{
 		if (m_caravan_windows[i])
 		{

@@ -27,17 +27,17 @@ char const t_resource_traits<t_sound>::mp3_extension[] = "mp3";
 // Never read: the format of the main buffer, below, has numbers of its own.
 namespace
 {
-	int k_sample_rate = 44100;
-	int k_bit_per_sample = 16;
-	int k_number_of_channels = 2;
-	int k_miles_open_ditital_driver_flags = 1;
+	i32 k_sample_rate = 44100;
+	i32 k_bit_per_sample = 16;
+	i32 k_number_of_channels = 2;
+	i32 k_miles_open_ditital_driver_flags = 1;
 }
 
 namespace
 {
 	// The limits of a volume in DirectSound, in hundredths of a decibel: silence and the full volume.
-	int const DSBVOLUME_MIN = -10000;
-	int const DSBVOLUME_MAX = 0;
+	i32 const DSBVOLUME_MIN = -10000;
+	i32 const DSBVOLUME_MAX = 0;
 
 	class t_sound_player;
 
@@ -72,8 +72,8 @@ public:
 	virtual ~t_direct_sound_object();
 
 	void                      add(t_sound_player* player);
-	platform::t_sound_buffer* create_buffer(int channels, int samples_per_second, int bits_per_sample, int size,
-	                                        int is_streamed);
+	platform::t_sound_buffer* create_buffer(i32 channels, i32 samples_per_second, i32 bits_per_sample, i32 size,
+                                         i32 is_streamed);
 	bool                      is_shut_down() const;
 	void                      remove(t_sound_player* player);
 	void                      service_sounds();
@@ -108,14 +108,14 @@ namespace
 		t_sound_player(t_sound const& sound);
 		virtual ~t_sound_player();
 
-		virtual int  get_balance() const;
-		virtual int  get_volume() const;
-		virtual int  get_type() const;
+		virtual i32  get_balance() const;
+		virtual i32  get_volume() const;
+		virtual i32  get_type() const;
 		virtual void fade_out(bool release);
 		virtual bool is_fading_out() const;
-		virtual void play(int volume, bool loop, bool fade_in);
-		virtual void set_balance(int balance);
-		virtual void set_volume(int volume, bool fade);
+		virtual void play(i32 volume, bool loop, bool fade_in);
+		virtual void set_balance(i32 balance);
+		virtual void set_volume(i32 volume, bool fade);
 		virtual void stop(bool release);
 
 		void update();
@@ -123,23 +123,23 @@ namespace
 	protected:
 		void close_buffer();
 		void create_buffer();
-		void fill_buffer(int start, int end);
+		void fill_buffer(i32 start, i32 end);
 		void fill_first_half();
 		void fill_second_half();
 		void on_stop();
 
-		int                                  m_bytes_left;
+		i32                                  m_bytes_left;
 		t_sync_list                          m_sync_list;
 		platform::t_sound_buffer*            m_buffer;
-		int                                  m_buffer_size;
+		i32                                  m_buffer_size;
 		bool                                 m_is_finished;  // the half that was filled last holds only silence
-		int                                  m_last_position; // where the sound ends in the buffer
+		i32                                  m_last_position; // where the sound ends in the buffer
 		u32                                  m_fade_time;
-		int                                  m_half_size;
+		i32                                  m_half_size;
 		bool                                 m_is_streamed;
-		int                                  m_half_size_percent; // Never read
-		int                                  m_volume;
-		int                                  m_target_volume;
+		i32                                  m_half_size_percent; // Never read
+		i32                                  m_volume;
+		i32                                  m_target_volume;
 		t_counted_ptr<t_direct_sound_object> m_direct_sound;
 	};
 }
@@ -176,7 +176,7 @@ bool t_direct_sound_object::is_shut_down() const
 void t_direct_sound_object::stop_sounds()
 {
 	m_data_lock.lock();
-	for (int i = m_players.size() - 1; i >= 0; i--)
+	for (i32 i = m_players.size() - 1; i >= 0; i--)
 		m_players[i]->stop(true);
 	m_players.clear();
 	m_data_lock.unlock();
@@ -196,7 +196,7 @@ void t_direct_sound_object::remove(t_sound_player* player)
 {
 	t_data_locker locker(m_data_lock);
 
-	for (int i = 0; i < m_players.size(); i++)
+	for (i32 i = 0; i < m_players.size(); i++)
 	{
 		if (m_players[i].get() == player)
 		{
@@ -210,13 +210,13 @@ void t_direct_sound_object::service_sounds()
 {
 	t_data_locker locker(m_data_lock);
 
-	for (int i = m_players.size() - 1; i >= 0; i--)
+	for (i32 i = m_players.size() - 1; i >= 0; i--)
 		m_players[i]->update();
 }
 
 // Never read: is_streamed.
-platform::t_sound_buffer* t_direct_sound_object::create_buffer(int channels, int samples_per_second, int bits_per_sample,
-                                                               int size, int is_streamed)
+platform::t_sound_buffer* t_direct_sound_object::create_buffer(i32 channels, i32 samples_per_second, i32 bits_per_sample,
+                                                               i32 size, i32 is_streamed)
 {
 	assert(m_is_initialized);
 	return platform::create_sound_buffer(channels, samples_per_second, bits_per_sample, size);
@@ -259,15 +259,15 @@ t_sound_header::t_sound_header()
 // A version of 16 bits, then the numbers. The game knows version 0 only.
 bool t_sound_header::read(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version > 0)
 		return false;
-	m_bits_per_sample = get<unsigned char>(stream);
-	m_channels = get<unsigned char>(stream);
+	m_bits_per_sample = get<u8>(stream);
+	m_channels = get<u8>(stream);
 	m_samples_per_second = get<u32>(stream);
 	m_size = get<u32>(stream);
-	m_unknown_c = get<unsigned short>(stream);
+	m_unknown_c = get<u16>(stream);
 	return true;
 }
 
@@ -280,7 +280,7 @@ namespace
 
 	void t_sync_list::clear()
 	{
-		for (int i = 0; i < m_events.size(); i++)
+		for (i32 i = 0; i < m_events.size(); i++)
 			platform::close_signal(m_events[i]);
 		m_events.clear();
 		m_handlers.clear();
@@ -290,7 +290,7 @@ namespace
 	{
 		if (m_events.size() == 0)
 			return;
-		for (int i = 0; i < m_events.size(); i++)
+		for (i32 i = 0; i < m_events.size(); i++)
 		{
 			if (platform::wait_for_signal(m_events[i], 0))
 				m_handlers[i]();
@@ -362,8 +362,8 @@ namespace
 
 		m_last_position = m_bytes_left % m_buffer_size;
 		m_buffer = get_direct_sound().create_buffer(m_sound.m_sound->get_channels(),
-		                                            m_sound.m_sound->get_samples_per_second(),
-		                                            m_sound.m_sound->get_bits_per_sample(), m_buffer_size, m_is_streamed);
+                                              m_sound.m_sound->get_samples_per_second(),
+                                              m_sound.m_sound->get_bits_per_sample(), m_buffer_size, m_is_streamed);
 		assert(m_buffer != 0);
 		if (m_is_streamed)
 			fill_first_half();
@@ -386,7 +386,7 @@ namespace
 		m_sync_list.clear();
 	}
 
-	int t_sound_player::get_balance() const
+	i32 t_sound_player::get_balance() const
 	{
 		if (!m_is_playing)
 			return 0;
@@ -396,12 +396,12 @@ namespace
 		return platform::sound_buffer_balance(m_buffer);
 	}
 
-	int t_sound_player::get_type() const
+	i32 t_sound_player::get_type() const
 	{
 		return m_type;
 	}
 
-	int t_sound_player::get_volume() const
+	i32 t_sound_player::get_volume() const
 	{
 		if (!m_is_playing)
 			return DSBVOLUME_MIN;
@@ -411,7 +411,7 @@ namespace
 		return m_volume;
 	}
 
-	void t_sound_player::set_balance(int balance)
+	void t_sound_player::set_balance(i32 balance)
 	{
 		if (!m_is_playing)
 			return;
@@ -421,7 +421,7 @@ namespace
 		platform::set_sound_buffer_balance(m_buffer, balance);
 	}
 
-	void t_sound_player::set_volume(int volume, bool fade)
+	void t_sound_player::set_volume(i32 volume, bool fade)
 	{
 		if (!m_is_playing)
 			return;
@@ -479,7 +479,7 @@ namespace
 			fill_buffer(m_half_size, m_buffer_size);
 	}
 
-	void t_sound_player::play(int volume, bool loop, bool fade_in)
+	void t_sound_player::play(i32 volume, bool loop, bool fade_in)
 	{
 		t_data_locker locker(get_direct_sound().get_data_lock());
 
@@ -537,9 +537,9 @@ namespace
 	}
 
 	// Writes samples into a part of the buffer, and silence behind the end of the sound.
-	void t_sound_player::fill_buffer(int start, int end)
+	void t_sound_player::fill_buffer(i32 start, i32 end)
 	{
-		int           size = end - start;
+		i32           size = end - start;
 		t_data_locker locker(get_direct_sound().get_data_lock());
 		void*         data_1 = platform::lock_sound_buffer(m_buffer, start, size);
 		u32           size_1 = size;
@@ -556,7 +556,7 @@ namespace
 		if (size < size_1)
 		{
 			char* data = static_cast<char*>(data_1) + size;
-			int   rest = size_1 - size;
+			i32   rest = size_1 - size;
 
 			if (m_loop)
 			{
@@ -588,19 +588,19 @@ namespace
 
 	// Between two steps of the volume. It is never reached: update() does one step at a time, and
 	// the thread calls it every quarter of a second. So the steps are 250 apart.
-	int const k_fade_delay = 100;
+	i32 const k_fade_delay = 100;
 
 	void t_sound_player::update()
 	{
 		t_data_locker                 locker(get_direct_sound().get_data_lock());
 		t_counted_ptr<t_sound_player> self(this); // so that this object lives until the end of the function
-		int                           difference = m_target_volume - m_volume;
+		i32                           difference = m_target_volume - m_volume;
 
 		if (difference != 0 && elapsed_time(m_fade_time) >= k_fade_delay)
 		{
 			m_fade_time += k_fade_delay;
 
-			int step = (-m_volume >> 1) + 20;
+			i32 step = (-m_volume >> 1) + 20;
 
 			if (difference > 0)
 			{
@@ -658,7 +658,7 @@ namespace
 	}
 }
 
-t_counted_ptr<t_playing_sound> t_sound::play(int volume, bool loop, bool fade_in) const
+t_counted_ptr<t_playing_sound> t_sound::play(i32 volume, bool loop, bool fade_in) const
 {
 	if (m_sound.get() == 0 || !get_direct_sound().is_open())
 		return 0;
@@ -674,7 +674,7 @@ namespace
 	double const k_log_2 = 0.69314718055994530942;
 }
 
-int get_millibel_volume(int volume)
+i32 get_millibel_volume(i32 volume)
 {
 	if (volume <= 0)
 		return DSBVOLUME_MIN;
@@ -683,7 +683,7 @@ int get_millibel_volume(int volume)
 	return log(volume * 0.01) / k_log_2 * 1000.0;
 }
 
-int get_linear_volume(int volume)
+i32 get_linear_volume(i32 volume)
 {
 	if (volume <= DSBVOLUME_MIN)
 		return 0;

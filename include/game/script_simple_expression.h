@@ -2,25 +2,26 @@
 #ifndef SCRIPT_SIMPLE_EXPRESSION_H
 #define SCRIPT_SIMPLE_EXPRESSION_H
 
+#include "fixed_ints.h"
 #include "abstract_script_expression.h"
 
 template <class t_expression>
 class t_script_simple_expression : public t_expression
 {
 public:
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 };
 
 template <class t_expression>
-inline bool t_script_simple_expression<t_expression>::read(std::streambuf& stream, int version)
+inline bool t_script_simple_expression<t_expression>::read(std::streambuf& stream, i32 version)
 {
 	return true;
 }
 
 template <class t_expression>
-inline bool t_script_simple_expression<t_expression>::read_from_map(std::streambuf& stream, int version)
+inline bool t_script_simple_expression<t_expression>::read_from_map(std::streambuf& stream, i32 version)
 {
 	return true;
 }
@@ -35,7 +36,7 @@ inline bool t_script_simple_expression<t_expression>::write(std::streambuf& stre
 class t_script_expression_day : public t_script_simple_expression<t_abstract_script_numeric_expression>
 {
 public:
-	virtual int evaluate(t_expression_context_global const& context) const;
+	virtual i32 evaluate(t_expression_context_global const& context) const;
 };
 
 template <>
@@ -48,7 +49,7 @@ class t_script_numeric_expression<k_script_numeric_day>
 class t_script_expression_day_of_week : public t_script_simple_expression<t_abstract_script_numeric_expression>
 {
 public:
-	virtual int evaluate(t_expression_context_global const& context) const;
+	virtual i32 evaluate(t_expression_context_global const& context) const;
 };
 
 template <>
@@ -61,7 +62,7 @@ class t_script_numeric_expression<k_script_numeric_day_of_week>
 class t_script_expression_week : public t_script_simple_expression<t_abstract_script_numeric_expression>
 {
 public:
-	virtual int evaluate(t_expression_context_global const& context) const;
+	virtual i32 evaluate(t_expression_context_global const& context) const;
 };
 
 template <>
@@ -74,7 +75,7 @@ class t_script_numeric_expression<k_script_numeric_week>
 class t_script_expression_week_of_month : public t_script_simple_expression<t_abstract_script_numeric_expression>
 {
 public:
-	virtual int evaluate(t_expression_context_global const& context) const;
+	virtual i32 evaluate(t_expression_context_global const& context) const;
 };
 
 template <>
@@ -87,7 +88,7 @@ class t_script_numeric_expression<k_script_numeric_week_of_month>
 class t_script_expression_month : public t_script_simple_expression<t_abstract_script_numeric_expression>
 {
 public:
-	virtual int evaluate(t_expression_context_global const& context) const;
+	virtual i32 evaluate(t_expression_context_global const& context) const;
 };
 
 template <>

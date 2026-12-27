@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
@@ -38,7 +39,7 @@ public:
 
 protected:
 	void close_click(t_button* button);
-	void do_transform(t_creature_array* army, int index, std::vector<t_transformer_window_item>& items);
+	void do_transform(t_creature_array* army, i32 index, std::vector<t_transformer_window_item>& items);
 	void max_click(t_button* button);
 	void transform_click(t_button* button);
 
@@ -47,7 +48,7 @@ protected:
 	t_cached_ptr<t_bitmap_group>           m_bitmaps;
 	t_creature_array*                      m_garrison;
 	std::vector<t_transformer_window_item> m_garrison_items;
-	int                                    m_unknown_fc;  // Unused
+	i32                                    m_unknown_fc;  // Unused
 	t_counted_ptr<t_window>                m_unknown_100; // Unused
 	t_button*                              m_transform_button;
 };

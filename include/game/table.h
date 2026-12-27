@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "resource_traits.h"
 #include "string_vector.h"
 
@@ -14,7 +15,7 @@ class t_table_row : public t_string_vector
 {
 public:
 	// A row can be shorter than its table; the rest is empty.
-	std::string operator[](int arg) const
+	std::string operator[](i32 arg) const
 	{
 		assert(arg >= 0);
 		if (arg >= size())
@@ -26,7 +27,7 @@ public:
 class t_table : public std::vector<t_table_row>
 {
 public:
-	int  get_column_count() const;
+	i32  get_column_count() const;
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 };

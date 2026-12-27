@@ -4,7 +4,9 @@
 
 #include <string>
 
-enum t_adv_actor_action_id : int
+#include "fixed_ints.h"
+
+enum t_adv_actor_action_id : i32
 {
 	k_adv_actor_action_wait,
 	k_adv_actor_action_wait_and_base,

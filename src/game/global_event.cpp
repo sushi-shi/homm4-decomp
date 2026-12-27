@@ -13,19 +13,19 @@ namespace
 {
 	namespace player_filtered_event_details
 	{
-		int const k_map_format_version = 0;
+		i32 const k_map_format_version = 0;
 	}
 
 	namespace timed_event_details
 	{
-		int const k_map_format_version = 0;
+		i32 const k_map_format_version = 0;
 
-		inline int to_timed_event_map_format_version(int)
+		inline i32 to_timed_event_map_format_version(i32)
 		{
 			return 0;
 		}
 
-		inline int to_player_filtered_map_format_version(int)
+		inline i32 to_player_filtered_map_format_version(i32)
 		{
 			return 0;
 		}
@@ -33,9 +33,9 @@ namespace
 
 	namespace triggerable_event_details
 	{
-		int const k_map_format_version = 0;
+		i32 const k_map_format_version = 0;
 
-		inline int to_base_map_format_version(int)
+		inline i32 to_base_map_format_version(i32)
 		{
 			return 0;
 		}
@@ -43,9 +43,9 @@ namespace
 
 	namespace continuous_event_details
 	{
-		int const k_map_format_version = 0;
+		i32 const k_map_format_version = 0;
 
-		inline int to_base_map_format_version(int)
+		inline i32 to_base_map_format_version(i32)
 		{
 			return 0;
 		}
@@ -53,34 +53,34 @@ namespace
 
 	namespace placed_event_details
 	{
-		int const k_map_format_version = 1;
-		int const k_first_player_filtered_map_format_version = 1;
-		int const k_first_player_filtered_version = 2; // in saved games
+		i32 const k_map_format_version = 1;
+		i32 const k_first_player_filtered_map_format_version = 1;
+		i32 const k_first_player_filtered_version = 2; // in saved games
 
-		inline int to_discrete_event_map_format_version(int)
+		inline i32 to_discrete_event_map_format_version(i32)
 		{
 			return 0;
 		}
 
-		inline int to_player_filtered_map_format_version(int)
+		inline i32 to_player_filtered_map_format_version(i32)
 		{
 			return 0;
 		}
 	}
 }
 
-bool t_global_player_filtered_event::read(std::streambuf& stream, int version)
+bool t_global_player_filtered_event::read(std::streambuf& stream, i32 version)
 {
 	m_players = get_bitset<k_max_players>(stream);
-	m_human_players = get<signed char>(stream) != 0;
-	m_computer_players = get<signed char>(stream) != 0;
+	m_human_players = get<i8>(stream) != 0;
+	m_computer_players = get<i8>(stream) != 0;
 	return true;
 }
 
-bool t_global_player_filtered_event::read_from_map(std::streambuf& stream, int map_format_version)
+bool t_global_player_filtered_event::read_from_map(std::streambuf& stream, i32 map_format_version)
 {
 	assert(map_format_version >= 0
-	       && map_format_version <= player_filtered_event_details::k_map_format_version);
+        && map_format_version <= player_filtered_event_details::k_map_format_version);
 
 	m_players = get_bitset<k_max_players>(stream);
 
@@ -94,8 +94,8 @@ bool t_global_player_filtered_event::read_from_map(std::streambuf& stream, int m
 bool t_global_player_filtered_event::write(std::streambuf& stream) const
 {
 	put_bitset(stream, m_players);
-	put<signed char>(stream, m_human_players);
-	put<signed char>(stream, m_computer_players);
+	put<i8>(stream, m_human_players);
+	put<i8>(stream, m_computer_players);
 	return true;
 }
 
@@ -115,7 +115,7 @@ bool t_global_player_filtered_event::ownership_test(t_player const* player) cons
 	return m_players[player->get_color()];
 }
 
-bool t_global_timed_event::read(std::streambuf& stream, int version)
+bool t_global_timed_event::read(std::streambuf& stream, i32 version)
 {
 	return t_timed_event::read(stream, version) && t_global_player_filtered_event::read(stream, version);
 }
@@ -124,7 +124,7 @@ bool t_global_timed_event::read_from_map(std::streambuf& stream)
 {
 	using namespace timed_event_details;
 
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_format_version)
 		return false;
@@ -141,7 +141,7 @@ bool t_global_triggerable_event::read_from_map(std::streambuf& stream)
 {
 	using namespace triggerable_event_details;
 
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_format_version)
 		return false;
@@ -152,14 +152,14 @@ bool t_global_continuous_event::read_from_map(std::streambuf& stream)
 {
 	using namespace continuous_event_details;
 
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_format_version)
 		return false;
 	return t_continuous_event::read_from_map(stream, to_base_map_format_version(version));
 }
 
-bool t_global_placed_event::read(std::streambuf& stream, int version)
+bool t_global_placed_event::read(std::streambuf& stream, i32 version)
 {
 	using namespace placed_event_details;
 
@@ -172,14 +172,14 @@ bool t_global_placed_event::read_from_map(std::streambuf& stream)
 {
 	using namespace placed_event_details;
 
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_format_version)
 		return false;
 	if (!t_discrete_event::read_from_map(stream, to_discrete_event_map_format_version(version)))
 		return false;
 	if (version >= k_first_player_filtered_map_format_version
-	    && !t_global_player_filtered_event::read_from_map(stream, to_player_filtered_map_format_version(version)))
+     && !t_global_player_filtered_event::read_from_map(stream, to_player_filtered_map_format_version(version)))
 		return false;
 	return read_string16(stream, m_name);
 }

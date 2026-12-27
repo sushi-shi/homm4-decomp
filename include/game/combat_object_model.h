@@ -6,6 +6,7 @@
 #include <assert.h>
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "image_sequence.h"
 #include "map_point_2d.h"
 #include "obstacle_type.h"
@@ -47,15 +48,15 @@ public:
 	{
 		return m_can_be_summoned;
 	}
-	int get_frames_per_second() const
+	i32 get_frames_per_second() const
 	{
 		return m_frames_per_second;
 	}
-	int get_height() const
+	i32 get_height() const
 	{
 		return m_height;
 	}
-	int get_ticks_per_frame() const // in milliseconds
+	i32 get_ticks_per_frame() const // in milliseconds
 	{
 		return m_ticks_per_frame;
 	}
@@ -79,14 +80,14 @@ public:
 	{
 		m_combat_has_changed = value;
 	}
-	void set_frames_per_second(int new_frames_per_second)
+	void set_frames_per_second(i32 new_frames_per_second)
 	{
 		set_combat_has_changed(true);
 		assert(new_frames_per_second >= k_min_frames_per_second && new_frames_per_second <= k_max_frames_per_second);
 		m_frames_per_second = new_frames_per_second;
 		m_ticks_per_frame = 1000 / new_frames_per_second;
 	}
-	void set_height(int new_height)
+	void set_height(i32 new_height)
 	{
 		set_combat_has_changed(true);
 		assert(new_height >= k_min_height && new_height <= k_max_height);
@@ -105,10 +106,10 @@ protected:
 	bool            m_can_be_destroyed;
 	bool            m_can_be_summoned;
 	bool            m_hinders_movement;
-	int             m_height;
-	int             m_frames_per_second;
+	i32             m_height;
+	i32             m_frames_per_second;
 	bool            m_obscures_vision;
-	int             m_ticks_per_frame;
+	i32             m_ticks_per_frame;
 	t_obstacle_type m_type;
 	bool            m_is_underlay;
 };
@@ -134,13 +135,13 @@ public:
 	{
 		return m_footprint_size;
 	}
-	void set_footprint_rows(int size)
+	void set_footprint_rows(i32 size)
 	{
 		assert(size >= k_min_footprint_size && size <= k_max_footprint_size);
 		m_footprint_size.row = size;
 		set_combat_has_changed(true);
 	}
-	void set_footprint_columns(int size)
+	void set_footprint_columns(i32 size)
 	{
 		assert(size >= k_min_footprint_size && size <= k_max_footprint_size);
 		m_footprint_size.column = size;

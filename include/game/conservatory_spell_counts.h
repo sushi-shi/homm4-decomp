@@ -2,8 +2,10 @@
 #ifndef CONSERVATORY_SPELL_COUNTS_H
 #define CONSERVATORY_SPELL_COUNTS_H
 
-int const k_conservatory_level_count = 5;
+#include "fixed_ints.h"
 
-extern int const k_conservatory_spell_counts[k_conservatory_level_count];
+i32 const k_conservatory_level_count = 5;
+
+extern i32 const k_conservatory_spell_counts[k_conservatory_level_count];
 
 #endif

@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "campaign_file_ref.h"
 #include "campaign_position_choice.h"
 #include "carryover_data.h"
@@ -40,10 +41,10 @@ public:
 	virtual void                            accept(t_campaign_file_header_visitor& visitor) const = 0;
 	virtual bool                            can_choose_position() const = 0;
 	virtual t_counted_ptr<t_carryover_data> create_carryover_data() const = 0;
-	virtual int                             get_map_count() const = 0;
-	virtual std::streampos                  get_map_data_end(int map_num) const = 0;
-	virtual std::streampos                  get_map_data_start(int map_num) const = 0;
-	virtual t_map_header const&             get_map_header(int map_num) const = 0;
+	virtual i32                             get_map_count() const = 0;
+	virtual std::streampos                  get_map_data_end(i32 map_num) const = 0;
+	virtual std::streampos                  get_map_data_start(i32 map_num) const = 0;
+	virtual t_map_header const&             get_map_header(i32 map_num) const = 0;
 	virtual std::string const&              get_name() const = 0;
 	virtual bool                            has_been_completed() const = 0;
 	virtual bool                            has_required_campaigns(t_string_vector& missing) const = 0;
@@ -60,10 +61,10 @@ public:
 	virtual void                            accept(t_campaign_file_header_visitor& visitor) const;
 	virtual bool                            can_choose_position() const;
 	virtual t_counted_ptr<t_carryover_data> create_carryover_data() const;
-	virtual int                             get_map_count() const;
-	virtual std::streampos                  get_map_data_end(int map_num) const;
-	virtual std::streampos                  get_map_data_start(int map_num) const;
-	virtual t_map_header const&             get_map_header(int map_num) const;
+	virtual i32                             get_map_count() const;
+	virtual std::streampos                  get_map_data_end(i32 map_num) const;
+	virtual std::streampos                  get_map_data_start(i32 map_num) const;
+	virtual t_map_header const&             get_map_header(i32 map_num) const;
 	virtual std::string const&              get_name() const;
 	virtual bool                            has_been_completed() const;
 	virtual bool                            has_required_campaigns(t_string_vector& missing) const;
@@ -88,10 +89,10 @@ public:
 	virtual void                            accept(t_campaign_file_header_visitor& visitor) const;
 	virtual bool                            can_choose_position() const;
 	virtual t_counted_ptr<t_carryover_data> create_carryover_data() const;
-	virtual int                             get_map_count() const;
-	virtual std::streampos                  get_map_data_end(int map_num) const;
-	virtual std::streampos                  get_map_data_start(int map_num) const;
-	virtual t_map_header const&             get_map_header(int map_num) const;
+	virtual i32                             get_map_count() const;
+	virtual std::streampos                  get_map_data_end(i32 map_num) const;
+	virtual std::streampos                  get_map_data_start(i32 map_num) const;
+	virtual t_map_header const&             get_map_header(i32 map_num) const;
 	virtual std::string const&              get_name() const;
 	virtual bool                            has_been_completed() const;
 	virtual bool                            has_required_campaigns(t_string_vector& missing) const;

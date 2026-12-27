@@ -31,7 +31,7 @@ namespace
 
 	struct t_sized_font
 	{
-		int                      height;
+		i32                      height;
 		t_pointer_cache<t_font>* cache;
 	};
 
@@ -53,18 +53,18 @@ namespace
 		{ 34, &g_font_34 },
 		{ 36, &g_font_36 },
 	};
-	int const    k_font_count = ELEMENTS_OF(g_fonts);
+	i32 const    k_font_count = ELEMENTS_OF(g_fonts);
 
 	struct t_search_font
 	{
-		bool operator()(t_sized_font const& font, int height) const
+		bool operator()(t_sized_font const& font, i32 height) const
 		{
 			return font.height < height;
 		}
 	};
 }
 
-t_cached_ptr<t_font> get_font(int height)
+t_cached_ptr<t_font> get_font(i32 height)
 {
 	// The search leaves out the last font, so that it always finds one.
 	t_sized_font* begin = g_fonts;

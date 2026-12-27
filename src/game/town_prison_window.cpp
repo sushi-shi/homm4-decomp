@@ -24,7 +24,7 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-int const k_frame_count = 7;
+i32 const k_frame_count = 7;
 
 extern t_external_string const k_text_class_level("class_level.dialog");
 
@@ -37,7 +37,7 @@ namespace
 
 static char const* k_ring_names[] = { "vertical_top", "vertical_middle", "vertical_bottom" };
 
-int const k_ring_count = ELEMENTS_OF(k_ring_names);
+i32 const k_ring_count = ELEMENTS_OF(k_ring_names);
 
 t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* frame, t_window* parent)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame), m_town(town)
@@ -81,14 +81,14 @@ t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* fram
 
 	title->set_center_horizontal();
 
-	int frame_count = m_prisoners.size();
+	i32 frame_count = m_prisoners.size();
 
 	if (frame_count > k_frame_count)
 		frame_count = k_frame_count;
 	rect = m_bitmaps->find("imprisoned_heroes")->get_rect();
 	create_frames(rect.top_left(), frame_count, this);
 
-	int limit = 0;
+	i32 limit = 0;
 
 	if (m_prisoners.size() > k_frame_count)
 	{
@@ -120,7 +120,7 @@ t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* fram
 	init(rect);
 }
 
-void t_town_prison_window::create_frames(t_screen_point const& point, int count, t_window* parent)
+void t_town_prison_window::create_frames(t_screen_point const& point, i32 count, t_window* parent)
 {
 	t_cached_ptr<t_bitmap_group> ring_bitmaps = g_creature_rings.get();
 	t_screen_point               ring_origin;
@@ -128,7 +128,7 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 	std::string                  name;
 	t_bitmap_layer*              hero_rings[k_ring_count];
 	t_bitmap_layer*              highlights[k_ring_count];
-	int                          i;
+	i32                          i;
 
 	for (i = 0; i < k_ring_count; i++)
 	{
@@ -145,7 +145,7 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 	t_bitmap_layer_window* portrait;
 	t_bitmap_layer_window* frame;
 	t_window*              window;
-	int                    ring;
+	i32                    ring;
 	t_hero*                hero; // Never read
 	t_player_color         color;
 	t_bitmap_layer*        layer;
@@ -192,7 +192,7 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 
 		window = new t_window(flag_rect, k_invisible, this);
 
-		int       player_number = m_prisoners[i].player_number;
+		i32       player_number = m_prisoners[i].player_number;
 		t_player& player = map->get_player(player_number);
 
 		color = player.get_color();
@@ -205,12 +205,12 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 	}
 }
 
-void t_town_prison_window::update_frames(int first_prisoner)
+void t_town_prison_window::update_frames(i32 first_prisoner)
 {
 	t_screen_point   position;
 	t_adventure_map* map = m_frame->get_map(); // Never read
-	int              i;
-	int              prisoner = first_prisoner;
+	i32              i;
+	i32              prisoner = first_prisoner;
 
 	for (i = 0; i < m_flags.size(); i++)
 		m_flags[i]->set_visible(false);
@@ -231,12 +231,12 @@ void t_town_prison_window::update_frames(int first_prisoner)
 	}
 }
 
-void t_town_prison_window::set_highlight(int frame)
+void t_town_prison_window::set_highlight(i32 frame)
 {
 	if (m_prisoners.size() == 0)
 		return;
 	m_highlighted_frame = frame;
-	for (int i = 0; i < m_portraits.size(); i++)
+	for (i32 i = 0; i < m_portraits.size(); i++)
 	{
 		m_highlights[i]->set_visible(false);
 		m_rings[i]->set_visible(true);
@@ -253,7 +253,7 @@ void t_town_prison_window::set_highlight(int frame)
 	m_level->set_text(replace_keywords(k_text_class_level, "%level", format_string("%i", hero->get_level())));
 
 	t_adventure_map* map = m_frame->get_map();
-	int              player_number = m_prisoners[m_selected_prisoner].player_number;
+	i32              player_number = m_prisoners[m_selected_prisoner].player_number;
 	t_player&        player = map->get_player(player_number);
 	t_player_color   color = player.get_color();
 
@@ -266,13 +266,13 @@ void t_town_prison_window::close_dialog()
 		close_click(0);
 }
 
-void t_town_prison_window::portrait_clicked(t_button* button, int frame)
+void t_town_prison_window::portrait_clicked(t_button* button, i32 frame)
 {
 	m_selected_prisoner = m_first_prisoner + frame;
 	set_highlight(frame);
 }
 
-void t_town_prison_window::scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_town_prison_window::scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	update_frames(position);
 	m_selected_prisoner = m_first_prisoner + m_highlighted_frame;

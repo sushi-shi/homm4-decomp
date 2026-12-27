@@ -9,12 +9,12 @@
 #include "script_context.h"
 #include "streambuf_operators.h"
 
-bool t_script_display_text::read_from_map(std::streambuf& stream, int version)
+bool t_script_display_text::read_from_map(std::streambuf& stream, i32 version)
 {
 	return read_string16(stream, m_text) && (version < 1 || t_script_sequence::read_from_map(stream, version));
 }
 
-bool t_script_display_text::read(std::streambuf& stream, int version)
+bool t_script_display_text::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_sequence::read(stream, version))
 		return false;
@@ -42,9 +42,9 @@ void t_script_display_text::execute(t_script_context_hero const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(0);
-	int                                                            count = get_subaction_count();
+	i32                                                            count = get_subaction_count();
 	std::vector<t_counted_ptr<t_script_action_execution_context> > executions;
-	int                                                            i;
+	i32                                                            i;
 
 	executions.resize(count);
 	for (i = 0; i < count; i++)
@@ -75,9 +75,9 @@ void t_script_display_text::execute(t_script_context_town const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(0);
-	int                                                            count = get_subaction_count();
+	i32                                                            count = get_subaction_count();
 	std::vector<t_counted_ptr<t_script_action_execution_context> > executions;
-	int                                                            i;
+	i32                                                            i;
 
 	executions.resize(count);
 	for (i = 0; i < count; i++)
@@ -108,9 +108,9 @@ void t_script_display_text::execute(t_script_context_object const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(0);
-	int                                                            count = get_subaction_count();
+	i32                                                            count = get_subaction_count();
 	std::vector<t_counted_ptr<t_script_action_execution_context> > executions;
-	int                                                            i;
+	i32                                                            i;
 
 	executions.resize(count);
 	for (i = 0; i < count; i++)
@@ -141,9 +141,9 @@ void t_script_display_text::execute(t_script_context_army const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(0);
-	int                                                            count = get_subaction_count();
+	i32                                                            count = get_subaction_count();
 	std::vector<t_counted_ptr<t_script_action_execution_context> > executions;
-	int                                                            i;
+	i32                                                            i;
 
 	executions.resize(count);
 	for (i = 0; i < count; i++)
@@ -175,9 +175,9 @@ void t_script_display_text::execute(t_script_context_global const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	t_counted_ptr<t_basic_dialog>                                  dialog = new t_basic_dialog(0);
-	int                                                            count = get_subaction_count();
+	i32                                                            count = get_subaction_count();
 	std::vector<t_counted_ptr<t_script_action_execution_context> > executions;
-	int                                                            i;
+	i32                                                            i;
 
 	executions.resize(count);
 	for (i = 0; i < count; i++)

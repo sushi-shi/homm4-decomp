@@ -4,7 +4,7 @@
 
 #include "streambuf_operators.h"
 
-t_network_message::t_network_message(void const* data, int size)
+t_network_message::t_network_message(void const* data, i32 size)
 {
 	sputn(static_cast<char const*>(data), size);
 }
@@ -16,7 +16,7 @@ t_network_message::t_network_message(t_network_message_type type)
 	put(*this, type);
 }
 
-int t_network_message::get_type()
+i32 t_network_message::get_type()
 {
 	return get<t_network_message_type>(*this);
 }

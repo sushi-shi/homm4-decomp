@@ -14,7 +14,7 @@ t_resource_file::~t_resource_file()
 {
 }
 
-t_shared_ptr<std::streambuf> t_resource_file::get_stream(int offset)
+t_shared_ptr<std::streambuf> t_resource_file::get_stream(i32 offset)
 {
 	t_shared_ptr<std::streambuf> file(new t_shared_file_buffer(m_file.get()));
 

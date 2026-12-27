@@ -4,7 +4,9 @@
 
 #include <string>
 
-enum t_town_type : int
+#include "fixed_ints.h"
+
+enum t_town_type : i32
 {
 	k_town_none = -1,
 	k_town_life,

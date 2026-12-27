@@ -38,8 +38,8 @@ void t_teleport_ability::on_idle()
 		return;
 	}
 
-	int frame = m_creature.get_current_frame_num();
-	int frame_count = m_creature.get_frame_count();
+	i32 frame = m_creature.get_current_frame_num();
+	i32 frame_count = m_creature.get_frame_count();
 
 	if (++frame < frame_count)
 	{

@@ -2,6 +2,7 @@
 #ifndef THREAD_H
 #define THREAD_H
 
+#include "fixed_ints.h"
 #include "owned_ptr.h"
 
 class t_thread

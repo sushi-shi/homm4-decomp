@@ -34,14 +34,14 @@ struct t_path_step
 	t_adventure_tile const* tile;    // of the cell to
 };
 
-static int const k_enemy_penalty = std::numeric_limits<int>::max(); // for the first cell in the reach of an enemy
+static i32 const k_enemy_penalty = std::numeric_limits<i32>::max(); // for the first cell in the reach of an enemy
 
 // How long a detour is as bad as a barrier of 1 and as a danger of 1; a cell of a dirt road is 100.
 static float const          k_barrier_weight = 10.0f;
 static float const          k_danger_weight = 1500.0f;
-static unsigned short const k_path_data_version = 0;
-static unsigned short const k_path_version = 0;
-static unsigned short const k_path_point_version = 0;
+static u16 const k_path_data_version = 0;
+static u16 const k_path_version = 0;
+static u16 const k_path_point_version = 0;
 
 namespace
 {
@@ -60,7 +60,7 @@ namespace
 	// The enemy and enemy_can_attack are not saved.
 	bool write_path_data(std::streambuf& stream, t_adventure_path_data const& data)
 	{
-		put<unsigned short>(stream, k_path_data_version);
+		put<u16>(stream, k_path_data_version);
 		put<t_direction>(stream, data.direction);
 		put<t_direction>(stream, data.enemy_direction);
 		put<t_direction>(stream, data.visible_enemy_direction);
@@ -69,25 +69,25 @@ namespace
 		put(stream, data.barrier);
 		put(stream, data.danger);
 		put(stream, data.value);
-		put<unsigned int>(stream, data.is_reached);
-		put<unsigned int>(stream, data.blocked_by_enemy);
-		put<unsigned int>(stream, data.was_visited);
-		put<unsigned int>(stream, data.enemy_near);
-		put<unsigned int>(stream, data.enemy_distance);
-		put<unsigned int>(stream, data.visible_enemy_can_attack);
-		put<unsigned int>(stream, data.is_dangerous);
-		put<unsigned int>(stream, data.visible_enemy_near);
-		put<unsigned int>(stream, data.visible_enemy_distance);
+		put<u32>(stream, data.is_reached);
+		put<u32>(stream, data.blocked_by_enemy);
+		put<u32>(stream, data.was_visited);
+		put<u32>(stream, data.enemy_near);
+		put<u32>(stream, data.enemy_distance);
+		put<u32>(stream, data.visible_enemy_can_attack);
+		put<u32>(stream, data.is_dangerous);
+		put<u32>(stream, data.visible_enemy_near);
+		put<u32>(stream, data.visible_enemy_distance);
 		put(stream, data.adjusted_move_cost);
 		put(stream, data.move_cost);
 		put(stream, data.movement_left);
-		put<unsigned int>(stream, data.step_count);
+		put<u32>(stream, data.step_count);
 		return true;
 	}
 
 	bool read_path_data(std::streambuf& stream, t_adventure_path_data& data)
 	{
-		unsigned short version = get<unsigned short>(stream); // nobody looks at the version
+		u16 version = get<u16>(stream); // nobody looks at the version
 
 		data.direction = get<t_direction>(stream);
 		data.enemy_direction = get<t_direction>(stream);
@@ -98,19 +98,19 @@ namespace
 		data.danger = get<float>(stream);
 		data.value = get<float>(stream);
 		data.enemy = 0;
-		data.is_reached = get<unsigned int>(stream);
-		data.blocked_by_enemy = get<unsigned int>(stream);
-		data.was_visited = get<unsigned int>(stream);
-		data.enemy_near = get<unsigned int>(stream);
-		data.enemy_distance = get<unsigned int>(stream);
-		data.visible_enemy_can_attack = get<unsigned int>(stream);
-		data.is_dangerous = get<unsigned int>(stream);
-		data.visible_enemy_near = get<unsigned int>(stream);
-		data.visible_enemy_distance = get<unsigned int>(stream);
-		data.adjusted_move_cost = get<unsigned int>(stream);
-		data.move_cost = get<unsigned int>(stream);
-		data.movement_left = get<unsigned int>(stream);
-		data.step_count = get<unsigned int>(stream);
+		data.is_reached = get<u32>(stream);
+		data.blocked_by_enemy = get<u32>(stream);
+		data.was_visited = get<u32>(stream);
+		data.enemy_near = get<u32>(stream);
+		data.enemy_distance = get<u32>(stream);
+		data.visible_enemy_can_attack = get<u32>(stream);
+		data.is_dangerous = get<u32>(stream);
+		data.visible_enemy_near = get<u32>(stream);
+		data.visible_enemy_distance = get<u32>(stream);
+		data.adjusted_move_cost = get<u32>(stream);
+		data.move_cost = get<u32>(stream);
+		data.movement_left = get<u32>(stream);
+		data.step_count = get<u32>(stream);
 		return true;
 	}
 } // namespace
@@ -151,8 +151,8 @@ t_army* find_enemy(t_adventure_map& map, t_adventure_enemy_marker const& marker,
 	if (!tile.is_trigger(point.on_bridge))
 		return 0;
 
-	int const* number = tile.triggers_begin(point.on_bridge);
-	int const* end = tile.triggers_end(point.on_bridge);
+	i32 const* number = tile.triggers_begin(point.on_bridge);
+	i32 const* end = tile.triggers_end(point.on_bridge);
 
 	while (number != end)
 	{
@@ -183,7 +183,7 @@ bool t_adventure_path_finder::can_summon_boat()
 	m_boat_checked = false;
 	m_can_summon_boat = false;
 
-	int i;
+	i32 i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -212,7 +212,7 @@ void t_adventure_path_finder::initialize()
 	m_can_summon_boat = false;
 	m_boat_checked = false;
 
-	int radius = m_army->get_patrol_radius();
+	i32 radius = m_army->get_patrol_radius();
 
 	// The game shows no danger that is farther than three cells away.
 	if (m_path_type == k_path_search_shown_danger && (m_army->get_patrol_type() == k_patrol_none || radius > 3))
@@ -225,7 +225,7 @@ void t_adventure_path_finder::initialize()
 		return;
 
 	t_adventure_path_point point(m_start);
-	int                    movement[2];
+	i32                    movement[2];
 
 	movement[0] = m_army->get_movement(false);
 	movement[1] = m_army->get_movement(true);
@@ -296,8 +296,8 @@ bool t_adventure_path_finder::push(t_path_step& step)
 			if (!data.was_visited)
 			{
 				// outside of the 5 x 5 cells around the start
-				int column = step.to.column - m_start.column + 2;
-				int row = step.to.row - m_start.row + 2;
+				i32 column = step.to.column - m_start.column + 2;
+				i32 row = step.to.row - m_start.row + 2;
 
 				if (column < 0 || column >= 5 || row < 0 || row >= 5)
 					m_seeds->push_back(step.to);
@@ -322,7 +322,7 @@ bool t_adventure_path_finder::push(t_path_step& step)
 	}
 	assert(step.to.previous == step.from);
 	assert(m_path_type == k_path_search_caravan
-	       || step.to.adjusted_move_cost >= m_path_map.get(step.from, true).adjusted_move_cost);
+        || step.to.adjusted_move_cost >= m_path_map.get(step.from, true).adjusted_move_cost);
 	data = step.to;
 	if (!step.to.is_reached)
 		return false;
@@ -340,12 +340,12 @@ bool t_adventure_path_finder::enter_blocked_tile(t_path_step& step)
 	if (check_trigger(step) != 0)
 	{
 		if (!step.tile->blocks_army(*m_army, *m_map, step.to.on_bridge, m_path_type)
-		    && m_map->corners_block(step.from, step.to, step.direction))
+      && m_map->corners_block(step.from, step.to, step.direction))
 			return false;
 		return true;
 	}
 	if (m_path_type != k_path_search_danger && m_path_type != k_path_search_guard_danger
-	    && m_path_type != k_path_search_shown_danger)
+     && m_path_type != k_path_search_shown_danger)
 		return false;
 	if (step.tile->blocks_army(*m_army, *m_map, step.to.on_bridge, m_path_type))
 		return false;
@@ -394,9 +394,9 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 			if (m_path_type == k_path_search_nearby_space)
 				return false;
 			if (m_path_type != k_path_search_visible && m_path_type != k_path_search_enemy_attack
-			    && m_path_type != k_path_search_danger && m_path_type != k_path_search_guard_danger
-			    && m_path_type != k_path_search_shown_danger && m_path_type != k_path_search_wandering
-			    && m_path_type != k_path_search_guarding)
+       && m_path_type != k_path_search_danger && m_path_type != k_path_search_guard_danger
+       && m_path_type != k_path_search_shown_danger && m_path_type != k_path_search_wandering
+       && m_path_type != k_path_search_guarding)
 				step.to.state = k_army_path_on_land;
 			return true;
 		}
@@ -424,7 +424,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 	if (step.to.on_bridge || m_map->is_land(step.to))
 		return true;
 	if (m_path_type == k_path_search_danger || m_path_type == k_path_search_guard_danger
-	    || m_path_type == k_path_search_shown_danger)
+     || m_path_type == k_path_search_shown_danger)
 		return true;
 	if (m_path_type == k_path_search_nearby_space || m_path_type == k_path_search_caravan)
 		return false;
@@ -436,7 +436,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 		if (trigger->is_boat())
 		{
 			if (m_path_type != k_path_search_visible && m_path_type != k_path_search_enemy_attack
-			    && m_path_type != k_path_search_wandering && m_path_type != k_path_search_guarding)
+       && m_path_type != k_path_search_wandering && m_path_type != k_path_search_guarding)
 				step.to.state = k_army_path_at_sea;
 			return true;
 		}
@@ -516,7 +516,7 @@ bool t_adventure_path_finder::check_danger(t_path_step& step) const
 	return true;
 }
 
-void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsigned int limit,
+void t_adventure_path_finder::search_to(t_adv_map_point const* destination, u32 limit,
                                         t_handler_2<t_adventure_path_point const&, bool&> handler)
 {
 	bool simple_search = m_path_type == k_path_search_visible || m_path_type == k_path_search_enemy_attack;
@@ -537,7 +537,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 		if (destination_data->is_reached)
 			return;
 		if ((*m_map)[*destination].is_blocked(destination->on_bridge)
-		    && m_map->get_trigger_object(*destination, m_army) == 0)
+      && m_map->get_trigger_object(*destination, m_army) == 0)
 			return;
 	}
 
@@ -549,7 +549,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 	std::list<t_adv_map_point> too_far;
 	t_adventure_ai const&      ai = m_map->get_ai(); // Never read
 	t_path_step                step;
-	int                        terrain_costs[k_terrain_count];
+	i32                        terrain_costs[k_terrain_count];
 
 	m_max_movement[0] = m_army->get_max_movement(false);
 	m_max_movement[1] = m_army->get_max_movement(true);
@@ -597,7 +597,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			if (!valid[step.direction])
 				continue;
 			if ((m_path_type == k_path_search_visible || (m_path_type == k_path_search_value && step.from.step_count > 1))
-			    && step.from.visible_enemy_can_attack && step.from.visible_enemy_direction != step.direction)
+       && step.from.visible_enemy_can_attack && step.from.visible_enemy_direction != step.direction)
 				continue;
 			step.to = t_adventure_path_point(points[step.direction]);
 			if (!simple_search && m_start == step.to)
@@ -695,8 +695,8 @@ bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& poin
 		return true;
 	}
 
-	int column = point.column - m_start.column + m_area_radius;
-	int row = point.row - m_start.row + m_area_radius;
+	i32 column = point.column - m_start.column + m_area_radius;
+	i32 row = point.row - m_start.row + m_area_radius;
 
 	if (column < 0 || column >= m_area_size || row < 0 || row >= m_area_size)
 		return false;
@@ -733,8 +733,8 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 	case k_path_search_wandering:
 		if (m_army->get_patrol_type() != k_patrol_none)
 		{
-			int column = point.column - m_start.column + m_area_radius;
-			int row = point.row - m_start.row + m_area_radius;
+			i32 column = point.column - m_start.column + m_area_radius;
+			i32 row = point.row - m_start.row + m_area_radius;
 
 			if (column < 0 || column >= m_area_size || row < 0 || row >= m_area_size)
 				return false;
@@ -746,11 +746,11 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 
 t_adventure_path_data const& t_adventure_path_finder::get_data(t_adv_map_point const& point)
 {
-	search_to(&point, std::numeric_limits<unsigned int>::max());
+	search_to(&point, std::numeric_limits<u32>::max());
 	return m_path_map.get(point, true);
 }
 
-bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& path, unsigned int limit)
+bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& path, u32 limit)
 {
 	search_to(&point, limit, 0);
 	path.clear();
@@ -777,7 +777,7 @@ bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& 
 	return path.size() > 0;
 }
 
-void t_adventure_path_finder::seed_position(std::list<t_adv_map_point>& points, unsigned int limit)
+void t_adventure_path_finder::seed_position(std::list<t_adv_map_point>& points, u32 limit)
 {
 	assert(m_seeds == 0);
 	m_seeds = &points;
@@ -787,13 +787,13 @@ void t_adventure_path_finder::seed_position(std::list<t_adv_map_point>& points, 
 
 void t_adventure_path_finder::handler_based_search(t_handler_2<t_adventure_path_point const&, bool&> handler)
 {
-	search_to(0, std::numeric_limits<unsigned int>::max(), handler);
+	search_to(0, std::numeric_limits<u32>::max(), handler);
 }
 
 // Retail bug: an enemy at the place adds to the danger, but unlike check_danger() this does not
 // make the way longer and does not forbid it, and the danger of the cell itself is not asked.
-bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_path_point const& point, unsigned int move_cost,
-                                   unsigned int penalty, float barrier, t_army_path_state state)
+bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_path_point const& point, u32 move_cost,
+                                   u32 penalty, float barrier, t_army_path_state state)
 {
 	initialize();
 
@@ -806,7 +806,7 @@ bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_pat
 	else if (state == k_army_path_by_terrain)
 		state = m_map->is_ocean(place) ? k_army_path_at_sea : k_army_path_on_land;
 
-	unsigned int adjusted_move_cost = point.adjusted_move_cost + move_cost + penalty;
+	u32 adjusted_move_cost = point.adjusted_move_cost + move_cost + penalty;
 
 	step.to.move_cost = point.move_cost + move_cost;
 	step.to.barrier = point.barrier + barrier;
@@ -844,7 +844,7 @@ bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_pat
 
 bool t_adventure_path_point::read(std::streambuf& stream)
 {
-	unsigned short   version = get<unsigned short>(stream); // Unused
+	u16   version = get<u16>(stream); // Unused
 	t_adv_map_point* point = this;
 
 	assert(point != 0);
@@ -854,14 +854,14 @@ bool t_adventure_path_point::read(std::streambuf& stream)
 
 bool t_adventure_path_point::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, k_path_point_version);
+	put<u16>(stream, k_path_point_version);
 	put<t_adv_map_point>(stream, *this);
 	return write_path_data(stream, *this);
 }
 
 bool t_adventure_path::read(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_path_version)
 		return false;
@@ -873,25 +873,25 @@ namespace
 	// How the oldest saved games have a path.
 	struct t_adventure_path_data_old
 	{
-		unsigned          is_reached : 1;
+		u32          is_reached : 1;
 		t_direction       direction : 5;
-		unsigned          blocked_by_enemy : 1;
-		unsigned          was_visited : 1;
-		unsigned          enemy_near : 1;
+		u32          blocked_by_enemy : 1;
+		u32          was_visited : 1;
+		u32          enemy_near : 1;
 		t_direction       enemy_direction : 5;
-		unsigned          enemy_distance : 5;
-		unsigned          visible_enemy_can_attack : 1;
-		unsigned          is_dangerous : 1;
-		unsigned          visible_enemy_near : 1;
+		u32          enemy_distance : 5;
+		u32          visible_enemy_can_attack : 1;
+		u32          is_dangerous : 1;
+		u32          visible_enemy_near : 1;
 		t_direction       visible_enemy_direction : 5;
-		unsigned          visible_enemy_distance : 5;
-		unsigned int      adjusted_move_cost;
+		u32          visible_enemy_distance : 5;
+		u32      adjusted_move_cost;
 		float             barrier;
 		t_creature_array* enemy;
 		float             danger;
 		t_adv_map_point   previous;
-		unsigned int      move_cost;
-		unsigned int      movement_left;
+		u32      move_cost;
+		u32      movement_left;
 		t_army_path_state state;
 		float             value;
 	};
@@ -901,14 +901,14 @@ namespace
 	};
 } // namespace
 
-bool t_adventure_path::read(std::streambuf& stream, int version)
+bool t_adventure_path::read(std::streambuf& stream, i32 version)
 {
-	int count = get<int>(stream);
+	i32 count = get<i32>(stream);
 
 	if (version == -1)
 	{
 		clear();
-		for (int i = 0; i < count; i++)
+		for (i32 i = 0; i < count; i++)
 		{
 			t_adventure_path_point_old old_point = get<t_adventure_path_point_old>(stream);
 			t_adventure_path_point     point;
@@ -945,7 +945,7 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 	else
 	{
 		resize(count);
-		for (int i = 0; i < count; i++)
+		for (i32 i = 0; i < count; i++)
 		{
 			if (!(*this)[i].read(stream))
 				return false;
@@ -956,9 +956,9 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 
 bool t_adventure_path::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, k_path_version);
+	put<u16>(stream, k_path_version);
 
-	int count = size();
+	i32 count = size();
 
 	put(stream, count);
 
@@ -982,7 +982,7 @@ namespace
 		t_adjacent_point_pusher();
 
 		bool push(t_adventure_path_finder& finder, t_adventure_object const& object, t_creature_array& army,
-		          t_handler_1<t_adv_map_point const&> place_army);
+            t_handler_1<t_adv_map_point const&> place_army);
 
 	private:
 		void scanner(t_adv_map_point const& adjacent_point, t_adv_map_point const& point, bool& stop);
@@ -1000,7 +1000,7 @@ namespace
 	}
 
 	bool t_adjacent_point_pusher::push(t_adventure_path_finder& finder, t_adventure_object const& object, t_creature_array& army,
-	                                   t_handler_1<t_adv_map_point const&> place_army)
+                                    t_handler_1<t_adv_map_point const&> place_army)
 	{
 		m_finder = &finder;
 		m_army = &army;

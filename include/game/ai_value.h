@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "artifact.h"
 #include "skill.h"
 #include "spell.h"
@@ -36,44 +37,44 @@ struct t_artifact_value_query
 };
 
 extern float const k_ai_creature_value_modifier;
-extern int const   k_ai_mine_value_multiplier; // the days of production that count for the computer player
+extern i32 const   k_ai_mine_value_multiplier; // the days of production that count for the computer player
 
-int  get_player_number(t_creature_array const& army);
-bool player_can_afford(t_creature_array const* army, int gold);
+i32  get_player_number(t_creature_array const& army);
+bool player_can_afford(t_creature_array const* army, i32 gold);
 
 // How much more a hero's spells do by skills and artifacts, 0 for as much as without them.
 float ai_get_spell_power_bonus(t_spell spell, t_hero const* hero);
 float ai_get_spell_damage(t_spell spell, t_hero const* hero);
 
-float ai_bonus_for_luck(int luck);
-float ai_bonus_for_morale(int morale);
+float ai_bonus_for_luck(i32 luck);
+float ai_bonus_for_morale(i32 morale);
 
 // How much more the creatures of an army are worth with its heroes, 0 for as much as without them.
 float ai_bonus_for_generalship_skills(t_creature_array const* army, bool including_dead);
 
 // A bonus from a place that the army may visit; the stacks that still have one
 // from there get nothing.
-float ai_value_of_luck_change(t_creature_array const& army, t_qualified_adv_object_type const& source, int change);
-float ai_value_of_morale_change(t_creature_array const& army, t_qualified_adv_object_type const& source, int change);
+float ai_value_of_luck_change(t_creature_array const& army, t_qualified_adv_object_type const& source, i32 change);
+float ai_value_of_morale_change(t_creature_array const& army, t_qualified_adv_object_type const& source, i32 change);
 
-float ai_value_of_xp(t_creature_array const* army, int experience);
-float ai_value_of_xp_for_army(t_creature_array const* army, int experience);
+float ai_value_of_xp(t_creature_array const* army, i32 experience);
+float ai_value_of_xp_for_army(t_creature_array const* army, i32 experience);
 
-float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, int low, int high);
-float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, int damage);
-float ai_value_of_additional_damage(t_creature_stack const* stack, int damage);
-float ai_value_of_additional_damage(t_creature_stack const* stack, int low, int high);
+float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, i32 low, i32 high);
+float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, i32 damage);
+float ai_value_of_additional_damage(t_creature_stack const* stack, i32 damage);
+float ai_value_of_additional_damage(t_creature_stack const* stack, i32 low, i32 high);
 float ai_value_of_additional_hit_points(float additional_defense, float defense, float value);
-float ai_value_of_additional_hit_points(t_creature_stack const* stack, int hit_points);
-float ai_value_of_additional_move_speed(t_creature_stack const* stack, int speed);
-float ai_value_of_additional_speed(t_creature_stack const* stack, int speed);
-float ai_value_of_additional_speed(t_creature_array const* army, int speed);
-float ai_value_of_additional_move_speed(t_creature_array const* army, int speed);
-float ai_value_of_additional_spell_points(t_hero const* hero, int spell_points);
+float ai_value_of_additional_hit_points(t_creature_stack const* stack, i32 hit_points);
+float ai_value_of_additional_move_speed(t_creature_stack const* stack, i32 speed);
+float ai_value_of_additional_speed(t_creature_stack const* stack, i32 speed);
+float ai_value_of_additional_speed(t_creature_array const* army, i32 speed);
+float ai_value_of_additional_move_speed(t_creature_array const* army, i32 speed);
+float ai_value_of_additional_spell_points(t_hero const* hero, i32 spell_points);
 
 bool  ai_wants_primary_skill(t_hero const* hero, t_skill_type skill, t_creature_array const* army);
 float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_array const* army, bool including_related);
-float ai_value_of_skill_increase_minus_cost(t_hero const* hero, t_skill skill, int cost, t_creature_array const* army,
+float ai_value_of_skill_increase_minus_cost(t_hero const* hero, t_skill skill, i32 cost, t_creature_array const* army,
                                             bool including_related);
 
 // The skills from the first to the last that a place could teach the heroes of an army. The place
@@ -85,11 +86,11 @@ float ai_average_of_upgradable_skill_value(t_hero const* hero, float cost, t_ski
 float ai_summed_primary_skill_value(float cost, bool might, t_creature_array const* army, t_single_use_object const* object);
 float ai_summed_skill_value(float cost, t_skill_type first, t_skill_type last, t_creature_array const* army);
 
-float ai_value_of_generic_damage_spell_amount(t_hero const* hero, int amount);
-float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army, t_town_type alignment, int level);
+float ai_value_of_generic_damage_spell_amount(t_hero const* hero, i32 amount);
+float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army, t_town_type alignment, i32 level);
 float ai_value_of_spell(t_hero const* hero, t_spell spell, t_creature_array const* army, bool ignore_requirements);
 // Which spell of the hero does the most damage; the damage goes into value.
-t_spell ai_get_best_spell(t_hero const* hero, t_creature_array const* army, int& value);
+t_spell ai_get_best_spell(t_hero const* hero, t_creature_array const* army, i32& value);
 
 // The value for the hero, less than 0 if the hero should keep what is worn: only for both hands,
 // the rings and the miscellaneous places.

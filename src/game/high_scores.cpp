@@ -65,10 +65,10 @@ namespace
 	t_external_string const k_campaign_name_9("campaign_name_9.high_score");
 	t_external_string const k_campaign_name_10("campaign_name_10.high_score");
 
-	int k_initial_days[] = { 15, 22, 21, 37, 41, 29, 51, 44, 38, 55 };
-	int k_initial_score[] = { 294, 278, 249, 228, 215, 186, 177, 156, 130, 118 };
-	int k_initial_camp_days[] = { 23, 27, 29, 31, 51, 28, 31, 52, 12, 57 };
-	int k_initial_camp_score[] = { 1455, 1380, 1265, 1185, 1070, 975, 845, 765, 685, 555 };
+	i32 k_initial_days[] = { 15, 22, 21, 37, 41, 29, 51, 44, 38, 55 };
+	i32 k_initial_score[] = { 294, 278, 249, 228, 215, 186, 177, 156, 130, 118 };
+	i32 k_initial_camp_days[] = { 23, 27, 29, 31, 51, 28, 31, 52, 12, 57 };
+	i32 k_initial_camp_score[] = { 1455, 1380, 1265, 1185, 1070, 975, 845, 765, 685, 555 };
 
 	std::string const get_file_name()
 	{
@@ -130,7 +130,7 @@ t_high_scores::t_high_scores()
 void t_high_scores::build_default_scores_table()
 {
 	t_creature_type portraits[k_entry_count];
-	int             i;
+	i32             i;
 
 	for (i = k_entry_count - 1; i >= 0; i--)
 		portraits[i] = get_rank_creature(k_initial_score[i], k_max_scenario_score);
@@ -205,8 +205,8 @@ void t_high_scores::build_default_scores_table()
 // Version 0, then the ten entries of the single maps and the ten of the campaigns.
 bool t_high_scores::read(std::streambuf& stream)
 {
-	int            i;
-	unsigned short version = get<unsigned short>(stream);
+	i32            i;
+	u16 version = get<u16>(stream);
 
 	if (version != 0)
 		return false;
@@ -302,21 +302,21 @@ void t_high_score_entry::set_score(std::string const& score)
 	m_score = score;
 }
 
-t_high_score_entry const* t_high_scores::get_campaign_entry(int index)
+t_high_score_entry const* t_high_scores::get_campaign_entry(i32 index)
 {
 	if (index >= 0 && index < ELEMENTS_OF(m_campaign_entries))
 		return &m_campaign_entries[index];
 	return &m_campaign_entries[0];
 }
 
-t_high_score_entry const* t_high_scores::get_standard_entry(int index)
+t_high_score_entry const* t_high_scores::get_standard_entry(i32 index)
 {
 	if (index >= 0 && index < ELEMENTS_OF(m_standard_entries))
 		return &m_standard_entries[index];
 	return &m_standard_entries[0];
 }
 
-void t_high_scores::set_campaign_entry(int index, std::string const& days, std::string const& map_name,
+void t_high_scores::set_campaign_entry(i32 index, std::string const& days, std::string const& map_name,
                                        std::string const& player_name, t_creature_type portrait_type,
                                        std::string const& score)
 {
@@ -324,7 +324,7 @@ void t_high_scores::set_campaign_entry(int index, std::string const& days, std::
 	m_campaign_entries[index].set(days, map_name, player_name, portrait_type, score);
 }
 
-void t_high_scores::set_standard_entry(int index, std::string const& days, std::string const& map_name,
+void t_high_scores::set_standard_entry(i32 index, std::string const& days, std::string const& map_name,
                                        std::string const& player_name, t_creature_type portrait_type,
                                        std::string const& score)
 {
@@ -334,9 +334,9 @@ void t_high_scores::set_standard_entry(int index, std::string const& days, std::
 
 bool t_high_scores::write(std::streambuf& stream) const
 {
-	int i;
+	i32 i;
 
-	put<unsigned short>(stream, 0);
+	put<u16>(stream, 0);
 	for (i = 0; i < ELEMENTS_OF(m_standard_entries); i++)
 	{
 		if (!write_score_entry(stream, &m_standard_entries[i]))
@@ -352,12 +352,12 @@ bool t_high_scores::write(std::streambuf& stream) const
 
 // Puts a new result in its place and drops the last one. False if it is not
 // better than any of the ten.
-bool t_high_scores::check_high_scores(std::string const& map_name, int days, int score, std::string const& player_name,
+bool t_high_scores::check_high_scores(std::string const& map_name, i32 days, i32 score, std::string const& player_name,
                                       bool is_standard, t_creature_type portrait_type)
 {
 	t_high_score_entry* entries = m_standard_entries;
-	int                 i;
-	int                 j = 0;
+	i32                 i;
+	i32                 j = 0;
 
 	if (!is_standard)
 		entries = m_campaign_entries;

@@ -4,6 +4,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "combat_context.h"
 #include "combat_escape_data.h"
 #include "counted_object.h"
@@ -20,7 +21,7 @@ class t_saved_combat : public t_counted_object
 public:
 	t_saved_combat();
 	t_saved_combat(t_combat_window& window);
-	t_saved_combat(t_counted_ptr<t_combat_context> context, t_combat_escape_data const& escape_data, int seed); // of another player
+	t_saved_combat(t_counted_ptr<t_combat_context> context, t_combat_escape_data const& escape_data, i32 seed); // of another player
 
 	t_counted_ptr<t_battlefield> get_battlefield()
 	{

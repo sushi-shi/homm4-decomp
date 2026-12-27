@@ -2,6 +2,7 @@
 #ifndef DIALOG_CHEAT_H
 #define DIALOG_CHEAT_H
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "window.h"
 
@@ -16,7 +17,7 @@ public:
 private:
 	void cheat_input_change(t_text_edit_window* window);
 	void cheat_input_finished(t_text_edit_window* window);
-	void do_cheat(int command);
+	void do_cheat(i32 command);
 
 	t_counted_ptr<t_text_edit_window> m_edit_window;
 	t_window*                         m_window; // of the adventure map: carries out the cheats

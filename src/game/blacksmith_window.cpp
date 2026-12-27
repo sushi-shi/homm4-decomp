@@ -206,9 +206,9 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	t_window*             window;
 	t_text_window*        text_window;
 	t_button*             button;
-	int                   i;
+	i32                   i;
 	// Ours, not proven.
-	int                   index;
+	i32                   index;
 
 	m_town = town;
 	m_army = army;
@@ -260,7 +260,7 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 
 	rect = m_bitmaps->find("title_banner")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this,
-	                                get_traits(m_town->get_type(), k_building_blacksmith).name, t_pixel_24(0, 0, 0));
+                                 get_traits(m_town->get_type(), k_building_blacksmith).name, t_pixel_24(0, 0, 0));
 	text_window->set_center_horizontal();
 
 	t_artifact_type const* artifact = g_blacksmith_table[m_town->get_type()].arms;
@@ -283,11 +283,11 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 
 	rect = m_bitmaps->find("kingdom_gold_text")->get_rect();
 	m_gold_window = new t_text_window(get_font(16), rect, this, abbreviate_number(m_gold, rect.width()),
-	                                  t_pixel_24(0, 0, 0));
+                                   t_pixel_24(0, 0, 0));
 	m_gold_window->set_center_horizontal();
 	rect = m_bitmaps->find("total_spent_text")->get_rect();
 	m_total_cost_window = new t_text_window(get_font(22), rect, this, format_string("%i", m_total_cost),
-	                                        t_pixel_24(0, 0, 0));
+                                         t_pixel_24(0, 0, 0));
 	m_total_cost_window->set_center_horizontal();
 
 	t_screen_point      buy_position;
@@ -356,21 +356,21 @@ void t_blacksmith_window::create_item_display(t_artifact_type artifact, t_window
 	rect += point;
 	window = new t_bitmap_layer_window(layer, rect.top_left(), parent);
 	item->m_count_window = new t_text_window(get_font(rect.height() * 2 / 3), rect, parent,
-	                                         format_string("%i", item->m_count), t_pixel_24(0, 0, 0));
+                                          format_string("%i", item->m_count), t_pixel_24(0, 0, 0));
 	item->m_count_window->set_justification(k_justify_center);
 	item->m_count_window->set_center_vertical();
 
 	sprintf(name, "text_%s", get_keyword(artifact));
 	rect = m_town_bitmaps->find(name)->get_rect();
 	item->m_cost_window = new t_text_window(get_font(rect.height()), rect, parent,
-	                                        format_string("%i", get_artifact_cost(item->m_artifact)), t_pixel_24(0, 0, 0));
+                                         format_string("%i", get_artifact_cost(item->m_artifact)), t_pixel_24(0, 0, 0));
 	item->m_cost_window->set_justification(k_justify_center);
 }
 
 void t_blacksmith_window::create_creature_windows()
 {
 	t_adventure_map* map = m_town->get_map();
-	int              player_number = map->get_local_player_number();
+	i32              player_number = map->get_local_player_number();
 	bool             is_foreign = m_town->get_owner_number() != player_number || !m_frame->can_act();
 	t_screen_point   point;
 	t_window*        window; // the parent keeps it
@@ -384,7 +384,7 @@ void t_blacksmith_window::create_creature_windows()
 	if (m_army != 0)
 	{
 		m_army_window = new t_creature_array_window(point, &const_cast<t_army*>(m_army)->get_creatures(),
-		                                            t_creature_array_window::k_layout_lower, 0, this, m_frame, true);
+                                              t_creature_array_window::k_layout_lower, 0, this, m_frame, true);
 		m_army_window->set_select_handler(bound_handler(*this, &t_blacksmith_window::hero_select));
 		layout = t_creature_array_window::k_layout_upper;
 		if (m_army->get_owner_number() != player_number)
@@ -399,7 +399,7 @@ void t_blacksmith_window::create_creature_windows()
 		rect = m_bitmaps->find("army_display_single")->get_rect();
 	}
 	m_town_window = new t_creature_array_window(rect.top_left(), &const_cast<t_town*>(m_town)->get_garrison(), layout, 0,
-	                                            this, m_frame, true);
+                                             this, m_frame, true);
 	m_town_window->set_select_handler(bound_handler(*this, &t_blacksmith_window::hero_select));
 	if (is_foreign)
 		setup_foreign_creature_array_window_controls(*map, m_town_window);
@@ -429,14 +429,14 @@ void t_blacksmith_window::create_creature_windows()
 	}
 }
 
-void t_blacksmith_window::add_to_total_cost(int amount)
+void t_blacksmith_window::add_to_total_cost(i32 amount)
 {
 	m_total_cost += amount;
 	m_total_cost_window->set_text(format_string("%i", m_total_cost));
 	check_buy_button_disable();
 }
 
-void t_blacksmith_window::subtract_from_total_cost(int amount)
+void t_blacksmith_window::subtract_from_total_cost(i32 amount)
 {
 	m_total_cost -= amount;
 	m_total_cost_window->set_text(format_string("%i", m_total_cost));
@@ -454,7 +454,7 @@ void t_blacksmith_window::item_clicked_up(t_button* button, t_blacksmith_item_st
 		return;
 	if (item->m_count < 9999)
 	{
-		int cost = get_artifact_cost(item->m_artifact);
+		i32 cost = get_artifact_cost(item->m_artifact);
 
 		item->m_count++;
 		add_to_total_cost(cost);
@@ -469,7 +469,7 @@ void t_blacksmith_window::item_clicked_down(t_button* button, t_blacksmith_item_
 		return;
 	if (item->m_count > 0)
 	{
-		int cost = get_artifact_cost(item->m_artifact);
+		i32 cost = get_artifact_cost(item->m_artifact);
 
 		item->m_count--;
 		subtract_from_total_cost(cost);
@@ -481,8 +481,8 @@ void t_blacksmith_window::item_clicked_down(t_button* button, t_blacksmith_item_
 void t_blacksmith_window::buy_click(t_button* button)
 {
 	t_creature_stack* stack = 0;
-	int               i = 0;
-	int               j = 0;
+	i32               i = 0;
+	i32               j = 0;
 
 	if (m_total_cost > m_gold)
 		return;
@@ -546,7 +546,7 @@ void t_blacksmith_window::show_current_creature()
 	m_portrait->set_help_balloon_text(stack->get_name(false));
 }
 
-void t_blacksmith_window::hero_select(t_creature_array_window* window, int slot)
+void t_blacksmith_window::hero_select(t_creature_array_window* window, i32 slot)
 {
 	m_selected_window = window;
 	if (slot == -1)

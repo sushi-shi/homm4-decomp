@@ -2,6 +2,7 @@
 #ifndef STATIONARY_COMBAT_OBJECT_H
 #define STATIONARY_COMBAT_OBJECT_H
 
+#include "fixed_ints.h"
 #include "abstract_combat_object.h"
 #include "cached_ptr.h"
 #include "combat_object_model_cache.h"
@@ -28,18 +29,18 @@ public:
 
 	virtual bool                 blocks_movement() const;
 	virtual bool                 can_be_attacked() const;
-	virtual void                 draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
-	                                            t_screen_point const& position) const;
-	virtual void                 draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
-	                                            t_screen_point const& position) const;
-	virtual void                 draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
-	                                     t_screen_point const& position) const;
-	virtual void                 draw_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const;
+	virtual void                 draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
+                                             t_screen_point const& position) const;
+	virtual void                 draw_shadow_to(u32 time, t_abstract_bitmap<u16>& bitmap,
+                                             t_screen_point const& position) const;
+	virtual void                 draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
+                                      t_screen_point const& position) const;
+	virtual void                 draw_to(u32 time, t_abstract_bitmap<u16>& bitmap, t_screen_point const& position) const;
 	virtual t_attackable_object* get_attackable_object();
 	virtual t_compound_object*   get_compound_object() const;
-	virtual int                  get_depth() const;
-	virtual int                  get_footprint_size() const;
-	virtual int                  get_height() const;
+	virtual i32                  get_depth() const;
+	virtual i32                  get_footprint_size() const;
+	virtual i32                  get_height() const;
 	virtual t_combat_object_type get_object_type() const;
 	virtual t_screen_rect        get_rect() const;
 	virtual t_screen_rect        get_rect(u32 time) const;
@@ -64,12 +65,12 @@ public:
 	{
 		return m_id;
 	}
-	int  get_frame() const
+	i32  get_frame() const
 	{
 		return m_frame;
 	}
 	void increment_frame();
-	void set_frame(int frame);
+	void set_frame(i32 frame);
 	void set_segment(t_counted_ptr<t_object_segment> segment)
 	{
 		m_segment = segment;
@@ -79,7 +80,7 @@ public:
 
 protected:
 	t_battlefield&                        m_battlefield;
-	int                                   m_frame;
+	i32                                   m_frame;
 	t_cached_ptr<t_compound_object_model> m_model;
 	std::string                           m_model_name;
 	t_counted_ptr<t_compound_object>      m_compound_object; // 0 for one that stands alone, such as a shadow

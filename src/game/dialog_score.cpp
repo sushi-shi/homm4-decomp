@@ -80,13 +80,13 @@ static t_external_string const k_text_difficulty[k_difficulty_count] =
 	k_impossible
 };
 
-t_score_dialog::t_score_dialog(t_window* parent, t_adventure_map const& map, int team)
+t_score_dialog::t_score_dialog(t_window* parent, t_adventure_map const& map, i32 team)
 	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0), m_map(&map), m_owner(parent), m_team(team)
 {
 	initialize();
 }
 
-t_text_window* t_score_dialog::add_text(std::string const& text, std::string const& name, int line_count, bool is_font_size,
+t_text_window* t_score_dialog::add_text(std::string const& text, std::string const& name, i32 line_count, bool is_font_size,
                                         bool center)
 {
 	t_screen_rect        rect;
@@ -119,7 +119,7 @@ void t_score_dialog::ok_clicked(t_button* button)
 	if (!m_map->is_cheater())
 		name = m_name_window->get_text();
 	if (scores->check_high_scores(m_map->get_map_name(), m_scores.days, m_scores.total_score, name, is_standard,
-	                              m_scores.rank_creature))
+                               m_scores.rank_creature))
 		is_high_score = true;
 
 	t_counted_ptr<t_window> parent = m_owner;
@@ -247,7 +247,7 @@ void t_score_dialog::create_text()
 	text = format_string("%s %i\n%i", k_artifacts_collected.c_str(), m_scores.artifact_count, m_scores.artifact_score);
 	add_text(text, "artifacts_text", 2, false, true);
 
-	int percent = m_scores.explored_fraction * 100.0f;
+	i32 percent = m_scores.explored_fraction * 100.0f;
 
 	text = format_string("%i %s\n%i", percent, k_explored.c_str(), m_scores.exploration_score);
 	add_text(text, "exploration_text", 2, false, true);
@@ -273,14 +273,14 @@ void t_score_dialog::create_text()
 
 		rect = m_bitmaps->find("player")->get_rect();
 
-		int left = 0;
-		int width = 0; // Never read
+		i32 left = 0;
+		i32 width = 0; // Never read
 
 		if (text.size() > 0)
 			left = m_bitmaps->find("name")->get_rect().left + get_font(rect.height())->get_width(text.c_str());
 		rect.left = left;
 		m_name_window = new t_text_edit_window(get_font(rect.height()), rect, this, m_scores.human_player->get_name(),
-		                                       t_pixel_24(0, 0, 0));
+                                         t_pixel_24(0, 0, 0));
 		m_name_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		handler = bound_handler(*this, &t_score_dialog::name_change);
 		m_name_window->set_change_handler(handler);
@@ -303,7 +303,7 @@ void t_score_dialog::initialize()
 
 	set_bitmap(layer, false);
 	rect += t_screen_point((m_parent->get_screen_rect().width() - rect.width()) / 2,
-	                       (m_parent->get_screen_rect().height() - rect.height()) / 2);
+                        (m_parent->get_screen_rect().height() - rect.height()) / 2);
 	move(rect);
 	set_drop_shadow(true);
 	layer = m_bitmaps->find("title");

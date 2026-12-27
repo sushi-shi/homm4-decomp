@@ -7,12 +7,12 @@
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 
-bool t_script_question::read_from_map(std::streambuf& stream, int version)
+bool t_script_question::read_from_map(std::streambuf& stream, i32 version)
 {
 	return read_string16(stream, m_text) && t_script_branch_action::read_from_map(stream, version);
 }
 
-bool t_script_question::read(std::streambuf& stream, int version)
+bool t_script_question::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_branch_action::read(stream, version))
 		return false;

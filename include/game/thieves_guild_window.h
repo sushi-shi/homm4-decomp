@@ -3,6 +3,7 @@
 #ifndef THIEVES_GUILD_WINDOW_H
 #define THIEVES_GUILD_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "cached_ptr.h"
 #include "player_color.h"
@@ -25,7 +26,7 @@ public:
 	virtual void on_towns_changed();
 
 protected:
-	void draw_bar(t_window* parent, t_screen_point point, int value, int maximum, t_player_color color, t_window_list& bars);
+	void draw_bar(t_window* parent, t_screen_point point, i32 value, i32 maximum, t_player_color color, t_window_list& bars);
 	void ok_clicked(t_button* button);
 	void show_army_bars(t_adventure_map& map);
 	void show_income_bars(t_adventure_map& map);

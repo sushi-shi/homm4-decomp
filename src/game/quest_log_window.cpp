@@ -28,7 +28,7 @@ namespace
 
 static t_external_string const k_text_quest_log("quest_log_title.misc");
 
-static int const k_visible_quests = 3;
+static i32 const k_visible_quests = 3;
 
 t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* frame)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame)
@@ -38,7 +38,7 @@ t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* fram
 	t_button*             button;
 	t_text_window*        text_window;
 	// Ours, not proven.
-	int                   i;
+	i32                   i;
 
 	m_map = frame->get_map();
 	m_bitmaps = k_quest_log_bitmaps.get();
@@ -82,7 +82,7 @@ void t_quest_log_window::gather_data()
 {
 	t_player&                                               player = m_map->get_local_player();
 	std::vector<t_counted_ptr<t_quest_origin_site> > const& sites = player.get_quest_origin_sites();
-	int                                                     i;
+	i32                                                     i;
 
 	for (i = 0; i < sites.size(); i++)
 	{
@@ -93,7 +93,7 @@ void t_quest_log_window::gather_data()
 		m_quests.push_back(entry);
 	}
 	// The keys that the player has: each tent of such a color.
-	for (int number = m_map->get_first_object_id(); number != -1; number = m_map->get_next_object_id(number))
+	for (i32 number = m_map->get_first_object_id(); number != -1; number = m_map->get_next_object_id(number))
 	{
 		t_adventure_object* object = &m_map->get_adv_object(number);
 		assert(object != 0);
@@ -125,7 +125,7 @@ void t_quest_log_window::create_quests_windows()
 	t_bitmap_layer const*   background;
 	t_bitmap_layer const*   layer;
 	t_text_window*          text_window;
-	int                     i;
+	i32                     i;
 
 	marker = m_bitmaps->find("marker");
 
@@ -185,7 +185,7 @@ void t_quest_log_window::create_quests_windows()
 	}
 	if (m_quests.size() > k_visible_quests)
 	{
-		int maximum = 0;
+		i32 maximum = 0;
 
 		maximum = m_quests.size() - k_visible_quests;
 		rect = m_bitmaps->find("scrollbar")->get_rect();
@@ -197,10 +197,10 @@ void t_quest_log_window::create_quests_windows()
 	m_first_quest = 0;
 }
 
-void t_quest_log_window::show_quests(int first)
+void t_quest_log_window::show_quests(i32 first)
 {
-	int           i = 0;
-	int           quest = first;
+	i32           i = 0;
+	i32           quest = first;
 	t_screen_rect rect;
 
 	if (m_quests.size() == 0)
@@ -219,13 +219,13 @@ void t_quest_log_window::show_quests(int first)
 	}
 }
 
-void t_quest_log_window::scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_quest_log_window::scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	m_first_quest = position;
 	show_quests(position);
 }
 
-void t_quest_log_window::mini_map_clicked(t_button* button, int index)
+void t_quest_log_window::mini_map_clicked(t_button* button, i32 index)
 {
 	t_screen_point point = m_map->get_screen_point(m_quests[m_first_quest + index].position);
 

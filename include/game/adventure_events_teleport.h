@@ -2,6 +2,7 @@
 #ifndef ADVENTURE_EVENTS_TELEPORT_H
 #define ADVENTURE_EVENTS_TELEPORT_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "adventure_events_base.h"
 
@@ -12,7 +13,7 @@ public:
 	t_adventure_event_teleport(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
 
 	virtual void execute_event(t_adventure_map* map, t_saved_game_header const& header);
-	virtual bool read(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream);
 	virtual void undo_event(t_adventure_map* map, t_saved_game_header const& header);
 

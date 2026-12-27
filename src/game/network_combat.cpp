@@ -24,7 +24,7 @@ namespace
 	class t_creature_array_wrapper_with_grail_data : public t_creature_array_wrapper
 	{
 	public:
-		t_creature_array_wrapper_with_grail_data(t_adventure_map* map, int player_number);
+		t_creature_array_wrapper_with_grail_data(t_adventure_map* map, i32 player_number);
 
 		virtual t_abstract_grail_data_source const& get_grail_data() const;
 
@@ -52,7 +52,7 @@ namespace
 		virtual bool                  save_allowed() const;
 		virtual bool                  write(std::streambuf& stream) const;
 
-		t_creature_array_wrapper_ptr create_army(bool is_defender, t_adventure_map* map, int player_number);
+		t_creature_array_wrapper_ptr create_army(bool is_defender, t_adventure_map* map, i32 player_number);
 		void                         set_location(t_adv_map_point const& location)
 		{
 			m_location = location;
@@ -72,14 +72,14 @@ namespace
 	};
 
 	// What the combat window has to know about the place.
-	enum t_combat_place : int
+	enum t_combat_place : i32
 	{
 		k_place_town,
 		k_place_garrison,
 		k_place_other
 	};
 
-	t_creature_array_wrapper_with_grail_data::t_creature_array_wrapper_with_grail_data(t_adventure_map* map, int player_number)
+	t_creature_array_wrapper_with_grail_data::t_creature_array_wrapper_with_grail_data(t_adventure_map* map, i32 player_number)
 		: t_creature_array_wrapper(map, player_number, k_creature_array_wrapper_movement)
 	{
 		m_grail_data = 0;
@@ -101,7 +101,7 @@ namespace
 		m_was_cursor_visible = t_game_application::is_cursor_visible();
 	}
 
-	t_creature_array_wrapper_ptr t_combat_context_remote::create_army(bool is_defender, t_adventure_map* map, int player_number)
+	t_creature_array_wrapper_ptr t_combat_context_remote::create_army(bool is_defender, t_adventure_map* map, i32 player_number)
 	{
 		m_armies[is_defender] = new t_creature_array_wrapper_with_grail_data(map, player_number);
 		if (is_defender)
@@ -147,7 +147,7 @@ bool send_combat_start(u32 player_id, t_combat_context const& context, t_combat_
 	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_start);
 	t_network_message*               message = message_ptr;
 	t_creature_array*                armies[2] = {context.get_attacker(), context.get_defender()};
-	int                              i;
+	i32                              i;
 
 	*message << context.get_location();
 	put(*message, context.keeps_artifacts());
@@ -156,25 +156,25 @@ bool send_combat_start(u32 player_id, t_combat_context const& context, t_combat_
 	for (i = 0; i < 2; i++)
 	{
 		t_creature_array* army = armies[i];
-		int               player_number = army->get_owner_number();
+		i32               player_number = army->get_owner_number();
 
-		put<signed char>(*message, player_number);
+		put<i8>(*message, player_number);
 		if (!army->write(*message))
 			return false;
 
-		int bonus = army->get_magic_dampener_bonus();
+		i32 bonus = army->get_magic_dampener_bonus();
 
 		if (bonus < 0)
 			bonus = 0;
 		else if (bonus > 100)
 			bonus = 100;
-		put<unsigned char>(*message, bonus);
+		put<u8>(*message, bonus);
 
 		t_persistant_grail_data_source grail_data(army->get_grail_data());
 
 		if (!grail_data.write(*message))
 			return false;
-		*message << static_cast<unsigned short>(army->get_boat_type());
+		*message << static_cast<u16>(army->get_boat_type());
 	}
 	put(*message, seed);
 
@@ -183,26 +183,26 @@ bool send_combat_start(u32 player_id, t_combat_context const& context, t_combat_
 
 	if (town != 0)
 	{
-		put<unsigned char>(*message, k_place_town);
+		put<u8>(*message, k_place_town);
 
-		int castle_level = town->get_castle_level();
+		i32 castle_level = town->get_castle_level();
 
-		put<unsigned char>(*message, castle_level);
+		put<u8>(*message, castle_level);
 
-		int town_type = town->get_type();
+		i32 town_type = town->get_type();
 
-		put<unsigned char>(*message, town_type);
+		put<u8>(*message, town_type);
 	}
 	else if (garrison != 0)
 	{
-		put<unsigned char>(*message, k_place_garrison);
+		put<u8>(*message, k_place_garrison);
 
-		int castle_level = garrison->get_castle_level();
+		i32 castle_level = garrison->get_castle_level();
 
-		put<unsigned char>(*message, castle_level);
+		put<u8>(*message, castle_level);
 	}
 	else
-		put<unsigned char>(*message, k_place_other);
+		put<u8>(*message, k_place_other);
 	if (saved_combat != 0)
 	{
 		put(*message, true);
@@ -229,37 +229,37 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		return false;
 
 	t_persistant_grail_data_source grail_data[2];
-	int                            dampener_bonuses[2];
+	i32                            dampener_bonuses[2];
 	t_town_type                    boat_types[2];
 
-	for (int i = 0; i < 2; i++)
+	for (i32 i = 0; i < 2; i++)
 	{
-		int                          player_number = get<signed char>(stream);
+		i32                          player_number = get<i8>(stream);
 		t_creature_array_wrapper_ptr army(context->create_army(i != 0, map, player_number));
 
 		if (!army->read(stream))
 			return false;
 		army->read_postplacement(*map);
-		dampener_bonuses[i] = get<unsigned char>(stream);
+		dampener_bonuses[i] = get<u8>(stream);
 		if (!grail_data[i].read(stream))
 			return false;
 		army->set_grail_data(&grail_data[i]);
-		boat_types[i] = static_cast<t_town_type>(get<short>(stream));
+		boat_types[i] = static_cast<t_town_type>(get<i16>(stream));
 	}
 
 	i32                seed = get<i32>(stream);
-	int                place = get<unsigned char>(stream);
+	i32                place = get<u8>(stream);
 	t_town_image_level castle_level;
 	t_town_type        town_type;
 
 	if (place == k_place_town)
 	{
-		castle_level = static_cast<t_town_image_level>(get<unsigned char>(stream));
-		town_type = static_cast<t_town_type>(get<unsigned char>(stream));
+		castle_level = static_cast<t_town_image_level>(get<u8>(stream));
+		town_type = static_cast<t_town_type>(get<u8>(stream));
 	}
 	else if (place == k_place_garrison)
 	{
-		castle_level = static_cast<t_town_image_level>(get<unsigned char>(stream));
+		castle_level = static_cast<t_town_image_level>(get<u8>(stream));
 		town_type = k_town_none;
 	}
 	else
@@ -288,7 +288,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		t_counted_ptr<t_combat_window> window;
 
 		window = new t_combat_window(context.get(), frame, dampener_bonuses, &escape_data, castle_level, town_type,
-		                             place == k_place_town, place == k_place_garrison, boat_types[0], boat_types[1], seed);
+                               place == k_place_town, place == k_place_garrison, boat_types[0], boat_types[1], seed);
 		window->start();
 		window->run_modal();
 		t_game_application::set_cursor_visible(context->was_cursor_visible());
@@ -303,14 +303,14 @@ bool send_combat_results(u32 player_id, t_creature_array** armies, t_creature_ar
 	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_results);
 	t_network_message*               message = message_ptr;
 
-	for (int i = 0; i < 2; i++)
+	for (i32 i = 0; i < 2; i++)
 	{
 		if (!armies[i]->write(*message))
 			return false;
 		if (!losses[i].write(*message))
 			return false;
 	}
-	put<signed char>(*message, result);
+	put<i8>(*message, result);
 	put<u32>(*message, artifacts.size());
 
 	t_artifact_list::const_iterator artifact;
@@ -330,7 +330,7 @@ bool receive_combat_results(t_combat_context& context, std::streambuf& stream, t
 	t_creature_array*                       losses = context.get_losses();
 	t_creature_array*                       armies[2] = {context.get_attacker(), context.get_defender()};
 
-	for (int i = 0; i < 2; i++)
+	for (i32 i = 0; i < 2; i++)
 	{
 		army = new t_creature_array_wrapper(map, armies[i]->get_owner_number(), k_creature_array_wrapper_movement);
 		if (!army->read(stream) || !losses[i].read(stream))
@@ -338,9 +338,9 @@ bool receive_combat_results(t_combat_context& context, std::streambuf& stream, t
 		armies[i]->swap_creatures(*army);
 		armies[i]->read_postplacement(*map);
 	}
-	result = static_cast<t_combat_result>(get<signed char>(stream));
+	result = static_cast<t_combat_result>(get<i8>(stream));
 
-	int count = get<u32>(stream);
+	i32 count = get<u32>(stream);
 
 	while (count != 0)
 	{

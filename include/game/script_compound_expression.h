@@ -5,6 +5,7 @@
 
 #include <assert.h>
 
+#include "fixed_ints.h"
 #include "abstract_script_expression.h"
 
 template <class t_expression, class t_subexpression>
@@ -17,8 +18,8 @@ public:
 	// The copy gets a subexpression of its own.
 	t_script_unary_expression(t_script_unary_expression const& other);
 
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_subexpression const& get_subexpression() const;
@@ -37,7 +38,7 @@ inline t_script_unary_expression<t_expression, t_subexpression>::t_script_unary_
 }
 
 template <class t_expression, class t_subexpression>
-inline bool t_script_unary_expression<t_expression, t_subexpression>::read(std::streambuf& stream, int version)
+inline bool t_script_unary_expression<t_expression, t_subexpression>::read(std::streambuf& stream, i32 version)
 {
 	m_subexpression_ptr = t_subexpression::reconstruct(stream, version);
 	return m_subexpression_ptr.get() != 0;
@@ -45,7 +46,7 @@ inline bool t_script_unary_expression<t_expression, t_subexpression>::read(std::
 
 template <class t_expression, class t_subexpression>
 inline bool t_script_unary_expression<t_expression, t_subexpression>::read_from_map(std::streambuf& stream,
-                                                                                    int             version)
+                                                                                    i32             version)
 {
 	m_subexpression_ptr = t_subexpression::reconstruct_from_map(stream, version);
 	return m_subexpression_ptr.get() != 0;
@@ -76,8 +77,8 @@ public:
 	// The copy gets subexpressions of its own.
 	t_script_binary_expression(t_script_binary_expression const& other);
 
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_subexpression const& get_left_subexpression() const;
@@ -100,7 +101,7 @@ inline t_script_binary_expression<t_expression, t_subexpression>::t_script_binar
 }
 
 template <class t_expression, class t_subexpression>
-inline bool t_script_binary_expression<t_expression, t_subexpression>::read(std::streambuf& stream, int version)
+inline bool t_script_binary_expression<t_expression, t_subexpression>::read(std::streambuf& stream, i32 version)
 {
 	m_left_subexpression_ptr = t_subexpression::reconstruct(stream, version);
 	if (m_left_subexpression_ptr.get() == 0)
@@ -113,7 +114,7 @@ inline bool t_script_binary_expression<t_expression, t_subexpression>::read(std:
 
 template <class t_expression, class t_subexpression>
 inline bool t_script_binary_expression<t_expression, t_subexpression>::read_from_map(std::streambuf& stream,
-                                                                                     int             version)
+                                                                                     i32             version)
 {
 	m_left_subexpression_ptr = t_subexpression::reconstruct_from_map(stream, version);
 	if (m_left_subexpression_ptr.get() == 0)

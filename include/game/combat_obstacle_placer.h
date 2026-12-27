@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "combat_header_obstacle_data.h"
 #include "isometric_map.h"
 #include "map_point_2d_list.h"
@@ -16,20 +17,20 @@
 
 class t_battlefield;
 
-int const k_basic_terrain_count = k_terrain_subterranean + 1;
+i32 const k_basic_terrain_count = k_terrain_subterranean + 1;
 
 // How well a kind of obstacle suits its surroundings, from the table combat_obstacles.
 struct t_obstacle_weighting
 {
-	int terrain[k_basic_terrain_count];
-	int adjacent[k_obstacle_type_count];
-	int overlap[k_obstacle_type_count];
+	i32 terrain[k_basic_terrain_count];
+	i32 adjacent[k_obstacle_type_count];
+	i32 overlap[k_obstacle_type_count];
 };
 
 struct t_obstacle_weight
 {
 	t_combat_header_obstacle_data const* data;
-	int                                  weight;
+	i32                                  weight;
 };
 
 struct t_obstacle_placer_data
@@ -39,32 +40,32 @@ struct t_obstacle_placer_data
 	bool           allows_obstacles; // nothing must stay free here
 	bool           unknown_1;        // Never read: always false
 	bool           is_queued;
-	unsigned short chance; // of an obstacle, in thousandths
-	int            adjacent[k_obstacle_type_count]; // what the obstacles nearby add to the weight of each kind
-	int            overlap[k_obstacle_type_count];
+	u16 chance; // of an obstacle, in thousandths
+	i32            adjacent[k_obstacle_type_count]; // what the obstacles nearby add to the weight of each kind
+	i32            overlap[k_obstacle_type_count];
 };
 
 class t_combat_obstacle_placer
 {
 public:
-	t_combat_obstacle_placer(t_battlefield& battlefield, bool is_siege, int castle_row);
+	t_combat_obstacle_placer(t_battlefield& battlefield, bool is_siege, i32 castle_row);
 
 	void execute();
 
 protected:
 	void clear_rect(t_map_rect_2d const& rect);
 	void clear_start_positions();
-	void cut_path(t_map_point_2d const& start, t_map_point_2d const& end, int width);
-	void cut_path(int width);
+	void cut_path(t_map_point_2d const& start, t_map_point_2d const& end, i32 width);
+	void cut_path(i32 width);
 	void cut_paths();
 	void examine(t_map_point_2d const& point);
-	int  get_weight(t_combat_object_model_base const& model, t_map_point_2d const& position) const;
+	i32  get_weight(t_combat_object_model_base const& model, t_map_point_2d const& position) const;
 	void place_obstacle(std::string const& name, t_map_point_2d const& position);
-	void push_points(t_map_rect_2d const& rect, int distance);
-	void push_points(t_map_point_2d const& point, int distance);
+	void push_points(t_map_rect_2d const& rect, i32 distance);
+	void push_points(t_map_point_2d const& point, i32 distance);
 
 	t_battlefield&                          m_battlefield;
-	int                                     m_castle_row;
+	i32                                     m_castle_row;
 	t_isometric_map<t_obstacle_placer_data> m_map;
 	bool                                    m_is_siege;
 	t_map_point_2d_list                     m_points; // the cells that are still to be examined

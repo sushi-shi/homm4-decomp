@@ -2,6 +2,7 @@
 #ifndef COUNTED_IDLE_PROCESSOR_H
 #define COUNTED_IDLE_PROCESSOR_H
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "idle_processor.h"
 

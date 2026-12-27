@@ -2,6 +2,7 @@
 #ifndef GAME_APPLICATION_H
 #define GAME_APPLICATION_H
 
+#include "fixed_ints.h"
 #include "string_insensitive_compare.h"
 
 #include <map>
@@ -21,7 +22,7 @@ public:
 
 	static void                      close_help_balloon();
 	void                             create_arguments_map(std::string const& arguments);
-	static void                      exit(int code);
+	static void                      exit(i32 code);
 	static t_game_application const& get();
 	bool                             get_command_line_argument(std::string const& name, std::string& value) const
 	{
@@ -39,9 +40,9 @@ public:
 	// Returns how many milliseconds the caller may wait before the next call.
 	virtual u32           idle();
 	static bool           is_cursor_visible();
-	virtual bool          menu_click(int item);
+	virtual bool          menu_click(i32 item);
 	void                  mouse_move(t_window* window, t_mouse_event& event);
-	virtual int           run();
+	virtual i32           run();
 	static void           set_cursor_visible(bool visible);
 	static void           update_cursor();
 	static void           update_cursor(t_window* window, t_screen_point const& point);

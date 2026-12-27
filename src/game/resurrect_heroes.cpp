@@ -12,7 +12,7 @@
 void resurrect_heroes(t_creature_array& army, std::string const& text, t_window* window)
 {
 	std::vector<t_hero*> heroes;
-	int                  i;
+	i32                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{

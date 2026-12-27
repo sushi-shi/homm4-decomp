@@ -2,6 +2,8 @@
 #ifndef GAME_TIME_H
 #define GAME_TIME_H
 
+#include "fixed_ints.h"
+
 u32           get_time();
 void          sleep_for(u32 milliseconds);
 

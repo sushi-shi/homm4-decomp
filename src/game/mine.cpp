@@ -33,13 +33,13 @@ namespace
 	t_object_registration<t_mine>     k_mine_registration(k_adv_object_mine);
 	t_object_registration<t_adv_vein> k_vein_registration(k_adv_object_vein);
 
-	int const k_version = 5;
+	i32 const k_version = 5;
 
-	int const k_production[k_material_count] = { 1000, 2, 2, 1, 1, 1, 1 };
+	i32 const k_production[k_material_count] = { 1000, 2, 2, 1, 1, 1, 1 };
 
 	// What a mine or a vein counts for the full length of the income bars in the thieves' guild.
-	int const k_gold_income = 1000;
-	int const k_material_income = 500;
+	i32 const k_gold_income = 1000;
+	i32 const k_material_income = 500;
 
 	static char const* k_model_names[k_material_count] = { "mine.gold",   "mine.sawmill",        "mine.ore pit", "mine.crystal",
 		                                                   "mine.sulfur", "mine.alchemists lab", "mine.gem" };
@@ -48,7 +48,7 @@ namespace
 		                                                         "mine.gem R" };
 }
 
-int get_mine_production(int material)
+i32 get_mine_production(i32 material)
 {
 	assert(material >= 0 && material < k_material_count);
 	return k_production[material];
@@ -71,17 +71,17 @@ t_mine::t_mine(t_material material, t_two_way_facing facing)
 {
 }
 
-int t_mine::get_production(t_material material) const
+i32 t_mine::get_production(t_material material) const
 {
 	return get_mine_production(material);
 }
 
-int t_mine::get_production() const
+i32 t_mine::get_production() const
 {
 	return get_production(get_material());
 }
 
-void t_mine::set_owner(int player_number)
+void t_mine::set_owner(i32 player_number)
 {
 	if (player_number == get_owner_number())
 		return;
@@ -121,7 +121,7 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 	guards_replacer.add_creatures(*this, false);
 	m_guards_text = guards_replacer("%the_creatures");
 
-	int  owner_number = army->get_owner_number();
+	i32  owner_number = army->get_owner_number();
 	bool is_human = owner_number >= 0 && !army->get_owner()->is_computer();
 
 	if (is_human)
@@ -200,7 +200,7 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 	}
 
 	bool is_enemy = !same_team(army->get_owner(), get_owner());
-	int  owner_number = army->get_owner_number();
+	i32  owner_number = army->get_owner_number();
 
 	if (is_enemy)
 	{
@@ -285,7 +285,7 @@ void t_mine::destroy()
 
 void t_mine::place(t_adventure_map& map, t_adv_map_point const& point)
 {
-	int income;
+	i32 income;
 
 	t_ownable_garrisonable_adv_object::place(map, point);
 	if (get_owner_number() >= 0)
@@ -304,12 +304,12 @@ void t_mine::initialize(t_adventure_map& map)
 		get_owner()->add(this);
 }
 
-int t_mine::get_version() const
+i32 t_mine::get_version() const
 {
 	return k_version;
 }
 
-bool t_mine::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_mine::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	// From 5 on the part of the base class has a version of its own.
 	if (version < 5)
@@ -322,7 +322,7 @@ void t_mine::read_postplacement(t_adventure_map& map)
 	t_ownable_garrisonable_adv_object::read_postplacement(map);
 }
 
-float t_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	t_player* player = army.get_owner();
 
@@ -396,7 +396,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 		missing = player->get_funds();
 		if (missing < m_cost)
 		{
-			for (int i = 0; i < k_material_count; i++)
+			for (i32 i = 0; i < k_material_count; i++)
 			{
 				if (missing[i] > m_cost[i])
 					missing[i] = 0;
@@ -457,7 +457,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	}
 }
 
-float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	t_player* player = army.get_owner();
 
@@ -471,7 +471,7 @@ float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& arm
 
 void t_adv_vein::place(t_adventure_map& map, t_adv_map_point const& point)
 {
-	int income;
+	i32 income;
 
 	t_stationary_adventure_object::place(map, point);
 	if (m_material == k_gold)

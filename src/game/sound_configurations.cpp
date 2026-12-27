@@ -4,29 +4,29 @@
 
 #include "configuration.h"
 
-int g_sound_volume = 0;
-int g_bink_volume = 0;
+i32 g_sound_volume = 0;
+i32 g_bink_volume = 0;
 
-int get_sound_volume()
+i32 get_sound_volume()
 {
 	return g_sound_volume;
 }
 
-void set_sound_volume(int volume)
+void set_sound_volume(i32 volume)
 {
 	g_sound_volume = volume;
 	set_config_value("sound_volume", g_sound_volume);
 }
 
 // Never called.
-int get_bink_volume()
+i32 get_bink_volume()
 {
 	return g_bink_volume;
 }
 
 // Takes hundredths of a decibel: -10000 is silent, 0 is full. t_bink_wrapper turns them into what
 // Bink takes.
-void set_bink_volume(int volume)
+void set_bink_volume(i32 volume)
 {
 	g_bink_volume = volume;
 	if (g_bink_volume < k_silent)

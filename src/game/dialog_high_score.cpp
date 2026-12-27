@@ -22,8 +22,8 @@
 #include "text_edit_window.h"
 #include "text_window.h"
 
-static int const k_entry_count = 10;
-static int const k_line_count = 5;
+static i32 const k_entry_count = 10;
+static i32 const k_line_count = 5;
 
 namespace
 {
@@ -45,17 +45,17 @@ class t_high_score_dialog::t_impl
 public:
 	t_impl(t_high_score_dialog& dialog, t_high_scores& high_scores, bool show_standard);
 
-	t_text_window* add_text(std::string const& text, std::string const& name, int line_count, bool is_font_size,
-	                        bool center);
+	t_text_window* add_text(std::string const& text, std::string const& name, i32 line_count, bool is_font_size,
+                         bool center);
 	t_text_window* add_text(std::string const& text, std::string const& name, t_screen_point offset, bool center,
-	                        bool center_vertical, t_window* parent, int line_count);
+                         bool center_vertical, t_window* parent, i32 line_count);
 	void           campaign_clicked(t_button* button);
 	void           initialize();
 	void           ok_clicked(t_button* button);
 	void           player_name_change(t_text_edit_window* window);
 	void           player_name_end_edit(t_text_edit_window* window);
 	void           reset_clicked(t_button* button);
-	void           scrollbar_move(t_scrollbar* scrollbar, int position);
+	void           scrollbar_move(t_scrollbar* scrollbar, i32 position);
 	void           show_scores(bool edit_name);
 	void           standard_clicked(t_button* button);
 	void           store_player_name();
@@ -76,7 +76,7 @@ private:
 	t_window*                    m_campaign_window;
 	t_line                       m_campaign_lines[k_line_count];
 	t_high_scores*               m_high_scores;
-	int                          m_position; // the first entry that is shown
+	i32                          m_position; // the first entry that is shown
 	t_cached_ptr<t_bitmap_group> m_layout;
 	t_high_score_dialog*         m_dialog;
 	t_scrollbar*                 m_scrollbar;
@@ -148,7 +148,7 @@ void t_high_score_dialog::t_impl::initialize()
 	t_window*                    parent = 0;
 	t_bitmap_layer_cache_window* portrait = 0;
 	t_window*                    window; // the parent keeps it
-	int                          i;
+	i32                          i;
 
 	first_position = m_layout->find("position_1")->get_rect().top_left();
 	layer = m_layout->find("creature_ring");
@@ -173,7 +173,7 @@ void t_high_score_dialog::t_impl::initialize()
 	}
 	for (i = 0; i < k_entry_count; i++)
 	{
-		int line_number;
+		i32 line_number;
 
 		if (i < k_line_count)
 		{
@@ -263,7 +263,7 @@ void t_high_score_dialog::t_impl::reset_clicked(t_button* button)
 	}
 }
 
-void t_high_score_dialog::t_impl::scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_high_score_dialog::t_impl::scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	store_player_name();
 	m_position = position;
@@ -272,7 +272,7 @@ void t_high_score_dialog::t_impl::scrollbar_move(t_scrollbar* scrollbar, int pos
 
 void t_high_score_dialog::t_impl::store_player_name()
 {
-	for (int i = m_position, index = 0; i <= m_position + k_line_count - 1; index++, i++)
+	for (i32 i = m_position, index = 0; i <= m_position + k_line_count - 1; index++, i++)
 	{
 		t_line*                   line;
 		t_high_score_entry const* entry;
@@ -312,9 +312,9 @@ void t_high_score_dialog::t_impl::show_scores(bool edit_name)
 	m_standard_button->enable(!m_show_standard);
 	m_campaign_button->enable(m_show_standard);
 	first_position = m_layout->find("position_1")->get_rect().top_left(); // Never read
-	int index = 0;
+	i32 index = 0;
 
-	for (int i = m_position; i <= m_position + k_line_count - 1; i++)
+	for (i32 i = m_position; i <= m_position + k_line_count - 1; i++)
 	{
 		if (m_show_standard)
 		{
@@ -359,7 +359,7 @@ void t_high_score_dialog::t_impl::standard_clicked(t_button* button)
 	show_scores(false);
 }
 
-t_text_window* t_high_score_dialog::t_impl::add_text(std::string const& text, std::string const& name, int line_count,
+t_text_window* t_high_score_dialog::t_impl::add_text(std::string const& text, std::string const& name, i32 line_count,
                                                      bool is_font_size, bool center)
 {
 	t_screen_rect         rect;
@@ -381,7 +381,7 @@ t_text_window* t_high_score_dialog::t_impl::add_text(std::string const& text, st
 
 t_text_window* t_high_score_dialog::t_impl::add_text(std::string const& text, std::string const& name,
                                                      t_screen_point offset, bool center, bool center_vertical,
-                                                     t_window* parent, int line_count)
+                                                     t_window* parent, i32 line_count)
 {
 	t_screen_rect         rect;
 	t_cached_ptr<t_font>  font;

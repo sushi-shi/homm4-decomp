@@ -2,6 +2,7 @@
 #ifndef ABSTRACT_TARGET_H
 #define ABSTRACT_TARGET_H
 
+#include "fixed_ints.h"
 #include "spell.h"
 
 class t_abstract_target
@@ -16,13 +17,13 @@ public:
 	virtual bool controlled_by(bool defender) const; // not the owner while hypnotized
 	virtual bool is_active(t_spell spell) const;
 
-	int get_wounds() const
+	i32 get_wounds() const
 	{
 		return m_wounds;
 	}
 
 protected:
-	int m_wounds;
+	i32 m_wounds;
 };
 
 #endif

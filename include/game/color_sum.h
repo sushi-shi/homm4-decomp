@@ -2,6 +2,8 @@
 #ifndef COLOR_SUM_H
 #define COLOR_SUM_H
 
+#include "fixed_ints.h"
+
 class t_color_cube;
 struct t_color_count;
 struct t_pixel_24;
@@ -17,12 +19,12 @@ public:
 	t_color_sum& operator-=(t_color_count const& right);
 
 	t_pixel_24 get_average() const;
-	int        get_count() const
+	i32        get_count() const
 	{
 		return m_count;
 	}
-	long long get_delta() const;
-	long long get_variance() const
+	i64 get_delta() const;
+	i64 get_variance() const
 	{
 		return m_variance;
 	}
@@ -32,10 +34,10 @@ public:
 	}
 
 protected:
-	int     m_count;
-	int     m_sum[3]; // red, green, blue
-	long long m_squares;
-	long long m_variance;
+	i32     m_count;
+	i32     m_sum[3]; // red, green, blue
+	i64 m_squares;
+	i64 m_variance;
 };
 
 #endif

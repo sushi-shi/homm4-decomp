@@ -6,6 +6,7 @@
 #include <map>
 #include <string>
 
+#include "fixed_ints.h"
 #include "basic_dialog.h"
 #include "counted_ptr.h"
 #include "network_message_processor.h"

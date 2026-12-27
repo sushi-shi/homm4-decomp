@@ -6,6 +6,7 @@
 #include <string.h>
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "actor_model_definition.h"
 #include "battlefield_size.h"
 #include "combat_actor_action.h"
@@ -51,11 +52,11 @@ public:
 		memset(m_key_frames, 0, sizeof(m_key_frames));
 	}
 
-	int get_height() const
+	i32 get_height() const
 	{
 		return m_height;
 	}
-	int get_key_frame(t_combat_actor_action_id action_id) const
+	i32 get_key_frame(t_combat_actor_action_id action_id) const
 	{
 		return m_key_frames[action_id];
 	}
@@ -64,12 +65,12 @@ public:
 		return m_missile_origins[direction];
 	}
 
-	void set_height(int new_height)
+	void set_height(i32 new_height)
 	{
 		assert(new_height >= k_min_height && new_height <= k_max_height);
 		m_height = new_height;
 	}
-	void set_key_frame(t_combat_actor_action_id action_id, int frame)
+	void set_key_frame(t_combat_actor_action_id action_id, i32 frame)
 	{
 		m_key_frames[action_id] = frame;
 	}
@@ -79,8 +80,8 @@ public:
 	}
 
 private:
-	int            m_height;
-	int            m_key_frames[k_combat_actor_action_count]; // the frame in which a blow or shot takes effect
+	i32            m_height;
+	i32            m_key_frames[k_combat_actor_action_count]; // the frame in which a blow or shot takes effect
 	t_map_point_3d m_missile_origins[k_direction_count];
 };
 

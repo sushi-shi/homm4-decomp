@@ -7,8 +7,8 @@
 #include "convert_16_bit.h"
 #include "dib_section.h"
 
-int const k_border_size = 50;      // so much of what lies outside of the map can be seen
-int const k_top_border_size = 305; // mountains reach into it
+i32 const k_border_size = 50;      // so much of what lies outside of the map can be seen
+i32 const k_top_border_size = 305; // mountains reach into it
 
 t_adventure_map_window_base::t_adventure_map_window_base(t_screen_rect const& rect, t_adventure_frame* frame, t_window* parent)
 	: t_window(k_opaque, parent), t_map_renderer(*frame->get_map()), m_frame(frame), m_adventure_map(frame->get_map())
@@ -63,9 +63,9 @@ void t_adventure_map_window_base::paint(t_paint_surface& surface)
 {
 }
 
-t_shared_ptr<t_abstract_bitmap<unsigned short> > t_adventure_map_window_base::create_back_buffer(t_screen_point const& size)
+t_shared_ptr<t_abstract_bitmap<u16> > t_adventure_map_window_base::create_back_buffer(t_screen_point const& size)
 {
-	m_back_buffer = new t_dib_section<unsigned short>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
+	m_back_buffer = new t_dib_section<u16>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
 	return m_back_buffer;
 }
 
@@ -73,6 +73,6 @@ void t_adventure_map_window_base::on_rects_dirtied(std::vector<t_screen_rect> co
 {
 }
 
-void t_adventure_map_window_base::on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
+void t_adventure_map_window_base::on_view_moved(i32 level, t_screen_point const& pos, t_screen_point const& size)
 {
 }

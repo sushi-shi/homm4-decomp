@@ -23,10 +23,10 @@ namespace
 	struct t_creature_amount_pair
 	{
 		t_creature_type type;
-		int             amount;
+		i32             amount;
 	};
 
-	int const k_loss_divisor = 10; // a tenth of everything is lost
+	i32 const k_loss_divisor = 10; // a tenth of everything is lost
 }
 
 t_adv_whirlpool::t_adv_whirlpool(std::string const& model_name)
@@ -39,10 +39,10 @@ void t_adv_whirlpool::activate_trigger(t_army* army, t_adv_map_point const& poin
 {
 	std::vector<t_counted_ptr<t_adv_whirlpool> > whirlpools = m_map->get_whirlpools();
 	std::vector<t_counted_ptr<t_adv_whirlpool> > exits;
-	int                                          index = 0;
+	i32                                          index = 0;
 	t_counted_ptr<t_adventure_map>               map = get_map();
 	bool                                         has_space = false;
-	int                                          i;
+	i32                                          i;
 
 	for (i = 0; i < whirlpools.size(); i++)
 	{
@@ -72,7 +72,7 @@ void t_adv_whirlpool::activate_trigger(t_army* army, t_adv_map_point const& poin
 	index = random(0, exits.size() - 1);
 
 	teleport_army(*exits[index], army, frame, false, get_text("initial"),
-	              bound_handler(*this, &t_adv_whirlpool::cause_damage_to_army));
+               bound_handler(*this, &t_adv_whirlpool::cause_damage_to_army));
 }
 
 void t_adv_whirlpool::cause_damage_to_army(t_army* army)
@@ -80,8 +80,8 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 	t_creature_array&                   creatures = army->get_creatures();
 	std::vector<t_creature_amount_pair> amounts;
 	bool                                has_hero = false;
-	int                                 i;
-	int                                 j;
+	i32                                 i;
+	i32                                 j;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -89,8 +89,8 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 
 		if (hero != 0 && !hero->is_dead())
 		{
-			int hit_points = hero->get_hit_points() - hero->get_wounds();
-			int wounds = hero->get_wounds() + (hit_points + k_loss_divisor - 1) / k_loss_divisor;
+			i32 hit_points = hero->get_hit_points() - hero->get_wounds();
+			i32 wounds = hero->get_wounds() + (hit_points + k_loss_divisor - 1) / k_loss_divisor;
 
 			if (wounds >= hero->get_hit_points())
 				wounds = hero->get_hit_points() - 1;
@@ -105,7 +105,7 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 				continue;
 
 			t_creature_type type = creatures[i].get_creature_type();
-			int             number = creatures[i].get_number();
+			i32             number = creatures[i].get_number();
 			bool            found = false;
 
 			for (j = 0; j < amounts.size(); j++)
@@ -131,7 +131,7 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 
 	for (i = 0; i < amounts.size(); i++)
 	{
-		int loss;
+		i32 loss;
 
 		if (amounts[i].amount > 1)
 			loss = (amounts[i].amount + k_loss_divisor - 1) / k_loss_divisor;
@@ -146,7 +146,7 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 		{
 			j++;
 
-			int               slot = j - 1;
+			i32               slot = j - 1;
 			t_creature const* creature = creatures[slot].get_const_creature();
 
 			if (creature == 0)
@@ -154,7 +154,7 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 			if (creatures[slot].get_creature_type() != amounts[i].type)
 				continue;
 
-			int number = creatures[slot].get_number();
+			i32 number = creatures[slot].get_number();
 
 			if (number <= loss)
 			{

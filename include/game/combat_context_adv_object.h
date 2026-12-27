@@ -10,7 +10,7 @@ class t_combat_context_adv_object : public t_combat_context
 public:
 	t_combat_context_adv_object(); // to be read
 	t_combat_context_adv_object(t_army* attacker, t_creature_array* defender, t_adv_map_point const& location, t_town* town,
-	                            t_ownable_garrisonable_adv_object const* garrison);
+                             t_ownable_garrisonable_adv_object const* garrison);
 
 	virtual t_combat_context_type get_type() const;
 	virtual void                  on_combat_end(t_combat_result result);

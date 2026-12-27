@@ -2,6 +2,7 @@
 #ifndef CREATURE_ICON_WINDOW_H
 #define CREATURE_ICON_WINDOW_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "screen_rect.h"
@@ -22,7 +23,7 @@ public:
 protected:
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_bitmap_layer_cache_window* m_portrait;
-	int                          m_size;
+	i32                          m_size;
 };
 
 #endif

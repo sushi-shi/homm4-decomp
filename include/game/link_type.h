@@ -4,7 +4,9 @@
 
 #include <string>
 
-enum t_random_object_link_type : int
+#include "fixed_ints.h"
+
+enum t_random_object_link_type : i32
 {
 	k_link_none,
 	k_link_player,

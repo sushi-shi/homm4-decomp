@@ -2,6 +2,7 @@
 #ifndef IDLE_PROCESSOR_H
 #define IDLE_PROCESSOR_H
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "game_time.h"
 

@@ -9,13 +9,13 @@
 
 namespace
 {
-	int const k_version = 0;
-	int const k_bits_per_byte = 8;
+	i32 const k_version = 0;
+	i32 const k_bits_per_byte = 8;
 }
 
 bool t_artifact_set::read(std::streambuf& stream, bool default_value)
 {
-	int count;
+	i32 count;
 
 	if (!read_impl(stream, count))
 		return false;
@@ -26,7 +26,7 @@ bool t_artifact_set::read(std::streambuf& stream, bool default_value)
 
 bool t_artifact_set::read(std::streambuf& stream, t_handler_2<t_artifact_type, bool&> get_default)
 {
-	int count;
+	i32 count;
 
 	if (!read_impl(stream, count))
 		return false;
@@ -42,14 +42,14 @@ bool t_artifact_set::read(std::streambuf& stream, t_handler_2<t_artifact_type, b
 
 bool t_artifact_set::write(std::streambuf& stream) const
 {
-	put<short>(stream, k_version);
-	put<unsigned short>(stream, size());
+	put<i16>(stream, k_version);
+	put<u16>(stream, size());
 
-	unsigned short               byte_count = (size() + k_bits_per_byte - 1) / k_bits_per_byte;
-	t_owned_array<unsigned char> buffer(new unsigned char[byte_count]);
+	u16               byte_count = (size() + k_bits_per_byte - 1) / k_bits_per_byte;
+	t_owned_array<u8> buffer(new u8[byte_count]);
 
 	memset(buffer.get(), 0, byte_count);
-	for (int i = 0; i < size(); i++)
+	for (i32 i = 0; i < size(); i++)
 	{
 		if (test(i))
 			buffer[i / k_bits_per_byte] |= 1 << i % k_bits_per_byte;
@@ -57,21 +57,21 @@ bool t_artifact_set::write(std::streambuf& stream) const
 	return ::write(stream, buffer.get(), byte_count) == byte_count;
 }
 
-bool t_artifact_set::read_impl(std::streambuf& stream, int& count)
+bool t_artifact_set::read_impl(std::streambuf& stream, i32& count)
 {
-	short version = get<short>(stream); // Never read
+	i16 version = get<i16>(stream); // Never read
 
-	unsigned short bit_count = get<unsigned short>(stream);
+	u16 bit_count = get<u16>(stream);
 
 	if (bit_count > size())
 		return false;
 
-	unsigned short               byte_count = (bit_count + k_bits_per_byte - 1) / k_bits_per_byte;
-	t_owned_array<unsigned char> buffer(new unsigned char[byte_count]);
+	u16               byte_count = (bit_count + k_bits_per_byte - 1) / k_bits_per_byte;
+	t_owned_array<u8> buffer(new u8[byte_count]);
 
 	if (::read(stream, buffer.get(), byte_count) != byte_count)
 		return false;
-	for (int i = 0; i < bit_count; i++)
+	for (i32 i = 0; i < bit_count; i++)
 		set(i, (buffer[i / k_bits_per_byte] >> i % k_bits_per_byte) & 1);
 	count = bit_count;
 	return true;

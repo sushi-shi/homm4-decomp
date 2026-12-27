@@ -28,17 +28,17 @@ bool t_bitmap_layer::contains(t_screen_point point) const
 	if (point.x < row.left || point.x >= row.right)
 		return false;
 
-	int offset = row.offset - row.left + point.x;
+	i32 offset = row.offset - row.left + point.x;
 
 	if (m_alpha_depth == 1)
 		return data_contains(offset);
 
-	int shift = (offset & 1) << 2;
+	i32 shift = (offset & 1) << 2;
 
 	return ((m_alpha_mask[offset >> 1] >> shift) & 0xf) > 0;
 }
 
-int t_bitmap_layer::get_data_size() const
+i32 t_bitmap_layer::get_data_size() const
 {
 	if (m_rows.get() == 0)
 		return 0;
@@ -53,35 +53,35 @@ int t_bitmap_layer::get_data_size() const
 // large now and then, but the files store it so.
 void t_bitmap_layer::set_block_alpha()
 {
-	unsigned char const* alpha = m_alpha_mask.get();
+	u8 const* alpha = m_alpha_mask.get();
 
 	if (alpha == 0)
 		return;
 
-	int size = get_data_size();
-	int shift = 0;
+	i32 size = get_data_size();
+	i32 shift = 0;
 
-	int block_size = (size + 0x83) >> 7;
+	i32 block_size = (size + 0x83) >> 7;
 
-	m_block_alpha = new unsigned char[block_size];
+	m_block_alpha = new u8[block_size];
 
-	unsigned char* block = m_block_alpha.get();
+	u8* block = m_block_alpha.get();
 
 	*block = 0;
 	while (size > 0)
 	{
-		int count = 0x20;
+		i32 count = 0x20;
 
 		if (size < count)
 			count = size;
 		size -= count;
 
-		int value = *alpha & 0xf;
+		i32 value = *alpha & 0xf;
 
 		count--;
 
-		int bits = 4;
-		int state;
+		i32 bits = 4;
+		i32 state;
 
 		if (value == 0)
 			state = 0;
@@ -123,9 +123,9 @@ void t_bitmap_layer::set_block_alpha()
 	}
 }
 
-t_bitmap_layer_16::t_bitmap_layer_16(std::string const& name, t_screen_rect const& rect, int alpha_depth,
-                                     t_bitmap_row const rows[], t_shared_array<unsigned short>& data,
-                                     t_shared_array<unsigned char>& alpha_mask)
+t_bitmap_layer_16::t_bitmap_layer_16(std::string const& name, t_screen_rect const& rect, i32 alpha_depth,
+                                     t_bitmap_row const rows[], t_shared_array<u16>& data,
+                                     t_shared_array<u8>& alpha_mask)
 	: m_data(data)
 {
 	m_name = name;
@@ -143,19 +143,19 @@ t_bitmap_layer_16::t_bitmap_layer_16(std::string const& name, t_screen_rect cons
 	set_block_alpha();
 }
 
-t_bitmap_layer* t_bitmap_layer_16::adjust_brightness(int brightness) const
+t_bitmap_layer* t_bitmap_layer_16::adjust_brightness(i32 brightness) const
 {
 	t_bitmap_layer_16* result = new t_bitmap_layer_16(*this);
 
 	if (brightness == 0x100)
 		return result;
 
-	int size = get_data_size();
+	i32 size = get_data_size();
 
-	result->m_data = new unsigned short[size];
+	result->m_data = new u16[size];
 
-	unsigned short*       dest = result->m_data.get();
-	unsigned short const* source = m_data.get();
+	u16*       dest = result->m_data.get();
+	u16 const* source = m_data.get();
 	t_hue_pixel           pixel;
 
 	while (size--)
@@ -168,15 +168,15 @@ t_bitmap_layer* t_bitmap_layer_16::adjust_brightness(int brightness) const
 	return result;
 }
 
-t_bitmap_layer* t_bitmap_layer_16::adjust_color(int hue, int hue_amount, int saturation, int brightness) const
+t_bitmap_layer* t_bitmap_layer_16::adjust_color(i32 hue, i32 hue_amount, i32 saturation, i32 brightness) const
 {
 	t_bitmap_layer_16* result = new t_bitmap_layer_16(*this);
-	int                size = get_data_size();
+	i32                size = get_data_size();
 
-	result->m_data = new unsigned short[size];
+	result->m_data = new u16[size];
 
-	unsigned short*       dest = result->m_data.get();
-	unsigned short const* source = m_data.get();
+	u16*       dest = result->m_data.get();
+	u16 const* source = m_data.get();
 	t_hue_pixel           pixel;
 
 	while (size--)
@@ -191,19 +191,19 @@ t_bitmap_layer* t_bitmap_layer_16::adjust_color(int hue, int hue_amount, int sat
 	return result;
 }
 
-t_bitmap_layer* t_bitmap_layer_16::adjust_saturation(int saturation) const
+t_bitmap_layer* t_bitmap_layer_16::adjust_saturation(i32 saturation) const
 {
 	t_bitmap_layer_16* result = new t_bitmap_layer_16(*this);
 
 	if (saturation == 0x100)
 		return result;
 
-	int size = get_data_size();
+	i32 size = get_data_size();
 
-	result->m_data = new unsigned short[size];
+	result->m_data = new u16[size];
 
-	unsigned short*       dest = result->m_data.get();
-	unsigned short const* source = m_data.get();
+	u16*       dest = result->m_data.get();
+	u16 const* source = m_data.get();
 	t_hue_pixel           pixel;
 
 	while (size--)
@@ -222,12 +222,12 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 {
 	t_screen_rect               rect;
 	std::vector<t_bitmap_row>   rows;
-	std::vector<unsigned short> data;
-	std::vector<unsigned char>  alpha_mask;
-	int                         i = lines.size();
-	int                         first_row = origin.y - m_rect.top;
-	int                         line = 0;
-	int                         right = 0;
+	std::vector<u16> data;
+	std::vector<u8>  alpha_mask;
+	i32                         i = lines.size();
+	i32                         first_row = origin.y - m_rect.top;
+	i32                         line = 0;
+	i32                         right = 0;
 
 	if (first_row < 0)
 	{
@@ -235,7 +235,7 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 		first_row = 0;
 	}
 
-	int height = m_rect.height() - first_row;
+	i32 height = m_rect.height() - first_row;
 
 	if (height + line > i)
 		height = i - line;
@@ -245,22 +245,22 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 	rect.left = m_rect.right;
 	rect.right = m_rect.left;
 
-	int size = get_data_size();
+	i32 size = get_data_size();
 
 	rows.reserve(height);
 	data.resize(size);
 	alpha_mask.resize((size + 1) >> 1);
 
 	t_bitmap_row const* row = m_rows.get() + first_row;
-	int                 alpha_depth = m_alpha_depth;
+	i32                 alpha_depth = m_alpha_depth;
 	t_bitmap_row        new_row;
-	int                 offset = 0;
-	int                 y = first_row;
-	int                 source_offset;
+	i32                 offset = 0;
+	i32                 y = first_row;
+	i32                 source_offset;
 
 	while (y < first_row + height)
 	{
-		int left = lines[line].left - m_rect.left + origin.x;
+		i32 left = lines[line].left - m_rect.left + origin.x;
 
 		if (left < row->left)
 			left = row->left;
@@ -277,12 +277,12 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 		{
 			source_offset = row->offset - row->left + left;
 
-			int                   count = right - left;
-			unsigned short const* source = &m_data[source_offset];
-			unsigned short*       dest = &data[offset];
-			int                   dest_offset = offset >> 1;
-			int                   dest_shift = (offset & 1) << 2;
-			unsigned char*        alpha_dest = alpha_mask.data() + dest_offset;
+			i32                   count = right - left;
+			u16 const* source = &m_data[source_offset];
+			u16*       dest = &data[offset];
+			i32                   dest_offset = offset >> 1;
+			i32                   dest_shift = (offset & 1) << 2;
+			u8*        alpha_dest = alpha_mask.data() + dest_offset;
 
 			if (m_alpha_mask.get() == 0)
 			{
@@ -303,15 +303,15 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 			}
 			else
 			{
-				int                  alpha_offset = source_offset >> 1;
-				int                  source_shift = (source_offset & 1) << 2;
-				unsigned char const* alpha_source = m_alpha_mask.get() + alpha_offset;
+				i32                  alpha_offset = source_offset >> 1;
+				i32                  source_shift = (source_offset & 1) << 2;
+				u8 const* alpha_source = m_alpha_mask.get() + alpha_offset;
 				bool                 is_started = false;
-				int                  next = left + 1;
+				i32                  next = left + 1;
 
 				for (i = 0; i < count; i++)
 				{
-					int alpha = (*alpha_source >> source_shift) & 0xf;
+					i32 alpha = (*alpha_source >> source_shift) & 0xf;
 
 					source_shift = 4 - source_shift;
 					if (source_shift == 0)
@@ -375,7 +375,7 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 		rect.bottom = rect.top;
 	if (rect.left > m_rect.left)
 	{
-		int distance = rect.left - m_rect.left;
+		i32 distance = rect.left - m_rect.left;
 
 		i = rows.size();
 		while (i--)
@@ -385,31 +385,31 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 		}
 	}
 
-	t_shared_array<unsigned short> new_data;
-	t_shared_array<unsigned char>  new_alpha_data;
+	t_shared_array<u16> new_data;
+	t_shared_array<u8>  new_alpha_data;
 
 	if (offset > 0)
 	{
-		new_data = new unsigned short[offset];
+		new_data = new u16[offset];
 		memcpy(new_data.get(), data.data(), offset << 1);
 		if (alpha_depth > 0)
 		{
-			int alpha_size = (offset + 1) >> 1;
+			i32 alpha_size = (offset + 1) >> 1;
 
-			new_alpha_data = new unsigned char[alpha_size];
+			new_alpha_data = new u8[alpha_size];
 			memcpy(new_alpha_data.get(), alpha_mask.data(), alpha_size);
 		}
 	}
 	return new t_bitmap_layer_16(m_name, rect, alpha_depth, rows.data(), new_data, new_alpha_data);
 }
 
-bool t_bitmap_layer_16::data_contains(int offset) const
+bool t_bitmap_layer_16::data_contains(i32 offset) const
 {
 	return true;
 }
 
-static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned short const* data)
+static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, u16 const* data)
 {
 	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
@@ -420,15 +420,15 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
-	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch(); // Never read
-	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                 height = dest_rect.height();
+	i32                 pitch = dest.get_pitch(); // Never read
+	u16*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
 	while (height--)
 	{
-		int left;
-		int right;
+		i32 left;
+		i32 right;
 
 		if (rect.left < row->left)
 			left = row->left;
@@ -440,21 +440,21 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int                   offset = row->offset - row->left + left;
-			unsigned short const* source = data + offset;
-			int                   count = right - left;
-			unsigned short*       dest_ptr = dest_row + left - rect.left;
+			i32                   offset = row->offset - row->left + left;
+			u16 const* source = data + offset;
+			i32                   count = right - left;
+			u16*       dest_ptr = dest_row + left - rect.left;
 
-			memcpy(dest_ptr, source, count * sizeof(unsigned short));
+			memcpy(dest_ptr, source, count * sizeof(u16));
 		}
 		row++;
 		dest_row = dest.advance_line(dest_row);
 	}
 }
 
-static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned short const* data, unsigned char const* alpha_mask,
-                 unsigned char const* block_alpha)
+static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, u16 const* data, u8 const* alpha_mask,
+                 u8 const* block_alpha)
 {
 	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
@@ -465,15 +465,15 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
-	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch(); // Never read
-	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                 height = dest_rect.height();
+	i32                 pitch = dest.get_pitch(); // Never read
+	u16*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
 	while (height--)
 	{
-		int left;
-		int right;
+		i32 left;
+		i32 right;
 
 		if (rect.left < row->left)
 			left = row->left;
@@ -485,14 +485,14 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int                   offset = row->offset - row->left + left;
-			unsigned short const* source = data + offset;
-			int                   remaining = right - left;
-			unsigned short*       dest_ptr = dest_row + left - rect.left;
-			int                   block = offset >> 5;
-			int                   shift = (block & 3) << 1;
-			unsigned char const*  block_ptr = block_alpha + (block >> 2);
-			int                   count = 0x20 - (offset & 0x1f);
+			i32                   offset = row->offset - row->left + left;
+			u16 const* source = data + offset;
+			i32                   remaining = right - left;
+			u16*       dest_ptr = dest_row + left - rect.left;
+			i32                   block = offset >> 5;
+			i32                   shift = (block & 3) << 1;
+			u8 const*  block_ptr = block_alpha + (block >> 2);
+			i32                   count = 0x20 - (offset & 0x1f);
 
 			while (remaining > 0)
 			{
@@ -514,7 +514,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 				case 2:
 				case 3:
 				{
-					unsigned char const* alpha_ptr = alpha_mask + (offset >> 1);
+					u8 const* alpha_ptr = alpha_mask + (offset >> 1);
 
 					if (offset & 1)
 					{
@@ -526,12 +526,12 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 					offset += count;
 
-					int odd = count & 1;
+					i32 odd = count & 1;
 
 					count >>= 1;
 					while (count--)
 					{
-						int alpha = *alpha_ptr++;
+						i32 alpha = *alpha_ptr++;
 
 						*dest_ptr = alpha_blend16(*dest_ptr, *source++, alpha & 0xf);
 						dest_ptr++;
@@ -560,7 +560,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	}
 }
 
-void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
+void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point) const
 {
 	switch (m_alpha_depth)
 	{
@@ -573,8 +573,8 @@ void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 	}
 }
 
-static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned short const* data, int opacity)
+static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, u16 const* data, i32 opacity)
 {
 	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
@@ -585,15 +585,15 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
-	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch(); // Never read
-	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                 height = dest_rect.height();
+	i32                 pitch = dest.get_pitch(); // Never read
+	u16*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
 	while (height--)
 	{
-		int left;
-		int right;
+		i32 left;
+		i32 right;
 
 		if (rect.left < row->left)
 			left = row->left;
@@ -605,10 +605,10 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int                   offset = row->offset - row->left + left;
-			unsigned short const* source = data + offset;
-			int                   count = right - left;
-			unsigned short*       dest_ptr = dest_row + left - rect.left;
+			i32                   offset = row->offset - row->left + left;
+			u16 const* source = data + offset;
+			i32                   count = right - left;
+			u16*       dest_ptr = dest_row + left - rect.left;
 
 			while (count--)
 			{
@@ -621,8 +621,8 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	}
 }
 
-static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned short const* data, unsigned char const* alpha_mask, int opacity)
+static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, u16 const* data, u8 const* alpha_mask, i32 opacity)
 {
 	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
@@ -633,15 +633,15 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
-	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch(); // Never read
-	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                 height = dest_rect.height();
+	i32                 pitch = dest.get_pitch(); // Never read
+	u16*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
 	while (height--)
 	{
-		int left;
-		int right;
+		i32 left;
+		i32 right;
 
 		if (rect.left < row->left)
 			left = row->left;
@@ -653,11 +653,11 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int                   offset = row->offset - row->left + left;
-			unsigned short const* source = data + offset;
-			int                   count = right - left;
-			unsigned short*       dest_ptr = dest_row + left - rect.left;
-			unsigned char const*  alpha_ptr = alpha_mask + (offset >> 1);
+			i32                   offset = row->offset - row->left + left;
+			u16 const* source = data + offset;
+			i32                   count = right - left;
+			u16*       dest_ptr = dest_row + left - rect.left;
+			u8 const*  alpha_ptr = alpha_mask + (offset >> 1);
 
 			if (offset & 1)
 			{
@@ -666,12 +666,12 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 				count--;
 			}
 
-			int odd = count & 1;
+			i32 odd = count & 1;
 
 			count >>= 1;
 			while (count--)
 			{
-				int alpha = *alpha_ptr++;
+				i32 alpha = *alpha_ptr++;
 
 				*dest_ptr = alpha_blend16(*dest_ptr, *source++, multiply_alpha16(alpha & 0xf, opacity));
 				dest_ptr++;
@@ -686,7 +686,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	}
 }
 
-void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
+void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const
 {
 	switch (m_alpha_depth)
 	{
@@ -699,7 +699,7 @@ void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 	}
 }
 
-bool t_paletted_layer::data_contains(int offset) const
+bool t_paletted_layer::data_contains(i32 offset) const
 {
 	return m_data[offset] != 0;
 }
@@ -715,9 +715,9 @@ t_paletted_16_layer::t_paletted_16_layer(t_bitmap_layer_24 const& layer)
 		m_palette.push_back(convert_to_16_bit(*color));
 }
 
-t_paletted_16_layer::t_paletted_16_layer(std::string const& name, t_screen_rect const& rect, int alpha_depth,
-                                         std::vector<unsigned short> const& palette, t_bitmap_row const rows[],
-                                         t_shared_array<unsigned char>& data, t_shared_array<unsigned char>& alpha_mask)
+t_paletted_16_layer::t_paletted_16_layer(std::string const& name, t_screen_rect const& rect, i32 alpha_depth,
+                                         std::vector<u16> const& palette, t_bitmap_row const rows[],
+                                         t_shared_array<u8>& data, t_shared_array<u8>& alpha_mask)
 {
 	m_name = name;
 	m_rect = rect;
@@ -736,15 +736,15 @@ t_paletted_16_layer::t_paletted_16_layer(std::string const& name, t_screen_rect 
 	set_block_alpha();
 }
 
-t_bitmap_layer* t_paletted_16_layer::adjust_brightness(int brightness) const
+t_bitmap_layer* t_paletted_16_layer::adjust_brightness(i32 brightness) const
 {
 	t_paletted_16_layer* result = new t_paletted_16_layer(*this);
 
 	if (brightness == 0x100)
 		return result;
 
-	unsigned short* color = result->m_palette.data();
-	int             count = result->m_palette.size();
+	u16* color = result->m_palette.data();
+	i32             count = result->m_palette.size();
 	t_hue_pixel     pixel;
 
 	while (count--)
@@ -756,11 +756,11 @@ t_bitmap_layer* t_paletted_16_layer::adjust_brightness(int brightness) const
 	return result;
 }
 
-t_bitmap_layer* t_paletted_16_layer::adjust_color(int hue, int hue_amount, int saturation, int brightness) const
+t_bitmap_layer* t_paletted_16_layer::adjust_color(i32 hue, i32 hue_amount, i32 saturation, i32 brightness) const
 {
 	t_paletted_16_layer* result = new t_paletted_16_layer(*this);
-	unsigned short*      color = result->m_palette.data();
-	int                  count = result->m_palette.size();
+	u16*      color = result->m_palette.data();
+	i32                  count = result->m_palette.size();
 	t_hue_pixel          pixel;
 
 	while (count--)
@@ -774,15 +774,15 @@ t_bitmap_layer* t_paletted_16_layer::adjust_color(int hue, int hue_amount, int s
 	return result;
 }
 
-t_bitmap_layer* t_paletted_16_layer::adjust_saturation(int saturation) const
+t_bitmap_layer* t_paletted_16_layer::adjust_saturation(i32 saturation) const
 {
 	t_paletted_16_layer* result = new t_paletted_16_layer(*this);
 
 	if (saturation == 0x100)
 		return result;
 
-	unsigned short* color = result->m_palette.data();
-	int             count = result->m_palette.size();
+	u16* color = result->m_palette.data();
+	i32             count = result->m_palette.size();
 	t_hue_pixel     pixel;
 
 	while (count--)
@@ -801,12 +801,12 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 {
 	t_screen_rect               rect;
 	std::vector<t_bitmap_row>   rows;
-	std::vector<unsigned char>  data;
-	std::vector<unsigned char>  alpha_mask;
-	int                         i = lines.size();
-	int                         first_row = origin.y - m_rect.top;
-	int                         line = 0;
-	int                         right = 0;
+	std::vector<u8>  data;
+	std::vector<u8>  alpha_mask;
+	i32                         i = lines.size();
+	i32                         first_row = origin.y - m_rect.top;
+	i32                         line = 0;
+	i32                         right = 0;
 
 	if (first_row < 0)
 	{
@@ -814,7 +814,7 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 		first_row = 0;
 	}
 
-	int height = m_rect.height() - first_row;
+	i32 height = m_rect.height() - first_row;
 
 	if (height + line > i)
 		height = i - line;
@@ -824,22 +824,22 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 	rect.left = m_rect.right;
 	rect.right = m_rect.left;
 
-	int size = get_data_size();
+	i32 size = get_data_size();
 
 	rows.reserve(height);
 	data.resize(size);
 	alpha_mask.resize((size + 1) >> 1);
 
 	t_bitmap_row const* row = m_rows.get() + first_row;
-	int                 alpha_depth = m_alpha_depth;
+	i32                 alpha_depth = m_alpha_depth;
 	t_bitmap_row        new_row;
-	int                 offset = 0;
-	int                 y = first_row;
-	int                 source_offset;
+	i32                 offset = 0;
+	i32                 y = first_row;
+	i32                 source_offset;
 
 	while (y < first_row + height)
 	{
-		int left = lines[line].left - m_rect.left + origin.x;
+		i32 left = lines[line].left - m_rect.left + origin.x;
 
 		if (left < row->left)
 			left = row->left;
@@ -856,12 +856,12 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 		{
 			source_offset = row->offset - row->left + left;
 
-			int                  count = right - left;
-			unsigned char const* source = &m_data[source_offset];
-			unsigned char*       dest = &data[offset];
-			int                  dest_offset = offset >> 1;
-			int                  dest_shift = (offset & 1) << 2;
-			unsigned char*       alpha_dest = alpha_mask.data() + dest_offset;
+			i32                  count = right - left;
+			u8 const* source = &m_data[source_offset];
+			u8*       dest = &data[offset];
+			i32                  dest_offset = offset >> 1;
+			i32                  dest_shift = (offset & 1) << 2;
+			u8*       alpha_dest = alpha_mask.data() + dest_offset;
 
 			if (m_alpha_mask.get() == 0)
 			{
@@ -881,15 +881,15 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 			}
 			else
 			{
-				int                  alpha_offset = source_offset >> 1;
-				int                  source_shift = (source_offset & 1) << 2;
-				unsigned char const* alpha_source = m_alpha_mask.get() + alpha_offset;
+				i32                  alpha_offset = source_offset >> 1;
+				i32                  source_shift = (source_offset & 1) << 2;
+				u8 const* alpha_source = m_alpha_mask.get() + alpha_offset;
 				bool                 is_started = false;
-				int                  next = left + 1;
+				i32                  next = left + 1;
 
 				for (i = 0; i < count; i++)
 				{
-					int alpha = (*alpha_source >> source_shift) & 0xf;
+					i32 alpha = (*alpha_source >> source_shift) & 0xf;
 
 					source_shift = 4 - source_shift;
 					if (source_shift == 0)
@@ -953,7 +953,7 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 		rect.bottom = rect.top;
 	if (rect.left > m_rect.left)
 	{
-		int distance = rect.left - m_rect.left;
+		i32 distance = rect.left - m_rect.left;
 
 		i = rows.size();
 		while (i--)
@@ -963,26 +963,26 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 		}
 	}
 
-	t_shared_array<unsigned char> new_data;
-	t_shared_array<unsigned char> new_alpha_data;
+	t_shared_array<u8> new_data;
+	t_shared_array<u8> new_alpha_data;
 
 	if (offset > 0)
 	{
-		new_data = new unsigned char[offset];
+		new_data = new u8[offset];
 		memcpy(new_data.get(), data.data(), offset);
 		if (alpha_depth > 0)
 		{
-			int alpha_size = (offset + 1) >> 1;
+			i32 alpha_size = (offset + 1) >> 1;
 
-			new_alpha_data = new unsigned char[alpha_size];
+			new_alpha_data = new u8[alpha_size];
 			memcpy(new_alpha_data.get(), alpha_mask.data(), alpha_size);
 		}
 	}
 	return new t_paletted_16_layer(m_name, rect, alpha_depth, m_palette, rows.data(), new_data, new_alpha_data);
 }
 
-static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette)
+static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, u8 const* data, u16 const* palette)
 {
 	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
@@ -993,15 +993,15 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
-	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch(); // Never read
-	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                 height = dest_rect.height();
+	i32                 pitch = dest.get_pitch(); // Never read
+	u16*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
 	while (height--)
 	{
-		int left;
-		int right;
+		i32 left;
+		i32 right;
 
 		if (rect.left < row->left)
 			left = row->left;
@@ -1013,10 +1013,10 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int                  offset = row->offset - row->left + left;
-			unsigned char const* source = data + offset;
-			int                  count = right - left;
-			unsigned short*      dest_ptr = dest_row + left - rect.left;
+			i32                  offset = row->offset - row->left + left;
+			u8 const* source = data + offset;
+			i32                  count = right - left;
+			u16*      dest_ptr = dest_row + left - rect.left;
 
 			while (count--)
 				*dest_ptr++ = palette[*source++];
@@ -1026,8 +1026,8 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	}
 }
 
-static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-                             t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette)
+static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                             t_screen_rect const& layer_rect, t_bitmap_row const* rows, u8 const* data, u16 const* palette)
 {
 	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
@@ -1038,15 +1038,15 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
-	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch(); // Never read
-	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                 height = dest_rect.height();
+	i32                 pitch = dest.get_pitch(); // Never read
+	u16*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
 	while (height--)
 	{
-		int left;
-		int right;
+		i32 left;
+		i32 right;
 
 		if (rect.left < row->left)
 			left = row->left;
@@ -1058,10 +1058,10 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 			right = rect.right;
 		if (left < right)
 		{
-			int                  offset = row->offset - row->left + left;
-			unsigned char const* source = data + offset;
-			int                  count = right - left;
-			unsigned short*      dest_ptr = dest_row + left - rect.left;
+			i32                  offset = row->offset - row->left + left;
+			u8 const* source = data + offset;
+			i32                  count = right - left;
+			u16*      dest_ptr = dest_row + left - rect.left;
 
 			while (count--)
 			{
@@ -1076,9 +1076,9 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 	}
 }
 
-static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette,
-                 unsigned char const* alpha_mask, unsigned char const* block_alpha)
+static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, u8 const* data, u16 const* palette,
+                 u8 const* alpha_mask, u8 const* block_alpha)
 {
 	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
@@ -1089,15 +1089,15 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
-	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch(); // Never read
-	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                 height = dest_rect.height();
+	i32                 pitch = dest.get_pitch(); // Never read
+	u16*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
 	while (height--)
 	{
-		int left;
-		int right;
+		i32 left;
+		i32 right;
 
 		if (rect.left < row->left)
 			left = row->left;
@@ -1109,14 +1109,14 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int                  offset = row->offset - row->left + left;
-			unsigned char const* source = data + offset;
-			int                  remaining = right - left;
-			unsigned short*      dest_ptr = dest_row + left - rect.left;
-			int                  block = offset >> 5;
-			int                  shift = (block & 3) << 1;
-			unsigned char const* block_ptr = block_alpha + (block >> 2);
-			int                  count = 0x20 - (offset & 0x1f);
+			i32                  offset = row->offset - row->left + left;
+			u8 const* source = data + offset;
+			i32                  remaining = right - left;
+			u16*      dest_ptr = dest_row + left - rect.left;
+			i32                  block = offset >> 5;
+			i32                  shift = (block & 3) << 1;
+			u8 const* block_ptr = block_alpha + (block >> 2);
+			i32                  count = 0x20 - (offset & 0x1f);
 
 			while (remaining > 0)
 			{
@@ -1147,8 +1147,8 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 					break;
 				case 3:
 				{
-					int const            k_max_pairs = 4; // that a pass blends: eight pixels, with four bytes of alpha
-					unsigned char const* alpha_ptr = alpha_mask + (offset >> 1);
+					i32 const            k_max_pairs = 4; // that a pass blends: eight pixels, with four bytes of alpha
+					u8 const* alpha_ptr = alpha_mask + (offset >> 1);
 
 					if (offset & 1)
 					{
@@ -1169,7 +1169,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 					static u32 const* source_long;
 					static u32 const* alpha_long;
 
-					int odd = count & 1;
+					i32 odd = count & 1;
 
 					count >>= 1;
 					alpha_long = reinterpret_cast<u32 const*>(alpha_ptr);
@@ -1177,7 +1177,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 					dest_pair = reinterpret_cast<u32*>(dest_ptr);
 					pixels = 0;
 
-					int pairs = count;
+					i32 pairs = count;
 
 					while (count)
 					{
@@ -1193,7 +1193,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 							else
 							{
 								source_low = *source_long++;
-								source_high = *reinterpret_cast<unsigned short const*>(source_long);
+								source_high = *reinterpret_cast<u16 const*>(source_long);
 							}
 						}
 						else
@@ -1233,7 +1233,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 						background = *dest_pair;
 						pixels = alpha_blend16(background & 0xffff, palette[(source_high >> 16) & 0xff], (alpha >> 24) & 0xf);
 
-						int blend = alpha_blend16(background >> 16, palette[source_high >> 24], alpha >> 28);
+						i32 blend = alpha_blend16(background >> 16, palette[source_high >> 24], alpha >> 28);
 
 						pixels |= blend << 16;
 						*dest_pair = pixels;
@@ -1267,7 +1267,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	}
 }
 
-void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
+void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point) const
 {
 	switch (m_alpha_depth)
 	{
@@ -1283,8 +1283,8 @@ void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<unsigned sh
 	}
 }
 
-static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette, int opacity)
+static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, u8 const* data, u16 const* palette, i32 opacity)
 {
 	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
@@ -1295,15 +1295,15 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
-	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch(); // Never read
-	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                 height = dest_rect.height();
+	i32                 pitch = dest.get_pitch(); // Never read
+	u16*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
 	while (height--)
 	{
-		int left;
-		int right;
+		i32 left;
+		i32 right;
 
 		if (rect.left < row->left)
 			left = row->left;
@@ -1315,10 +1315,10 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int                  offset = row->offset - row->left + left;
-			unsigned char const* source = data + offset;
-			int                  count = right - left;
-			unsigned short*      dest_ptr = dest_row + left - rect.left;
+			i32                  offset = row->offset - row->left + left;
+			u8 const* source = data + offset;
+			i32                  count = right - left;
+			u16*      dest_ptr = dest_row + left - rect.left;
 
 			while (count--)
 			{
@@ -1331,8 +1331,8 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	}
 }
 
-static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-                             t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette, int opacity)
+static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                             t_screen_rect const& layer_rect, t_bitmap_row const* rows, u8 const* data, u16 const* palette, i32 opacity)
 {
 	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
@@ -1343,15 +1343,15 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
-	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch(); // Never read
-	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                 height = dest_rect.height();
+	i32                 pitch = dest.get_pitch(); // Never read
+	u16*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
 	while (height--)
 	{
-		int left;
-		int right;
+		i32 left;
+		i32 right;
 
 		if (rect.left < row->left)
 			left = row->left;
@@ -1363,10 +1363,10 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 			right = rect.right;
 		if (left < right)
 		{
-			int                  offset = row->offset - row->left + left;
-			unsigned char const* source = data + offset;
-			int                  count = right - left;
-			unsigned short*      dest_ptr = dest_row + left - rect.left;
+			i32                  offset = row->offset - row->left + left;
+			u8 const* source = data + offset;
+			i32                  count = right - left;
+			u16*      dest_ptr = dest_row + left - rect.left;
 
 			while (count--)
 			{
@@ -1381,9 +1381,9 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 	}
 }
 
-static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette,
-                 unsigned char const* alpha_mask, int opacity)
+static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, u8 const* data, u16 const* palette,
+                 u8 const* alpha_mask, i32 opacity)
 {
 	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
@@ -1394,15 +1394,15 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
-	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch(); // Never read
-	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                 height = dest_rect.height();
+	i32                 pitch = dest.get_pitch(); // Never read
+	u16*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
 	while (height--)
 	{
-		int left;
-		int right;
+		i32 left;
+		i32 right;
 
 		if (rect.left < row->left)
 			left = row->left;
@@ -1414,11 +1414,11 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 			right = rect.right;
 		if (left < right)
 		{
-			int                  offset = row->offset - row->left + left;
-			unsigned char const* source = data + offset;
-			int                  count = right - left;
-			unsigned short*      dest_ptr = dest_row + left - rect.left;
-			unsigned char const* alpha_ptr = alpha_mask + (offset >> 1);
+			i32                  offset = row->offset - row->left + left;
+			u8 const* source = data + offset;
+			i32                  count = right - left;
+			u16*      dest_ptr = dest_row + left - rect.left;
+			u8 const* alpha_ptr = alpha_mask + (offset >> 1);
 
 			if (offset & 1)
 			{
@@ -1427,12 +1427,12 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 				count--;
 			}
 
-			int odd = count & 1;
+			i32 odd = count & 1;
 
 			count >>= 1;
 			while (count--)
 			{
-				int alpha = *alpha_ptr++;
+				i32 alpha = *alpha_ptr++;
 
 				*dest_ptr = alpha_blend16(*dest_ptr, palette[*source++], multiply_alpha16(alpha & 0xf, opacity));
 				dest_ptr++;
@@ -1447,7 +1447,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	}
 }
 
-void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
+void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const
 {
 	switch (m_alpha_depth)
 	{
@@ -1464,9 +1464,9 @@ void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<unsigned sh
 }
 
 // Never called.
-void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect, int alpha_depth,
-                             std::vector<t_pixel_24> const& palette, t_bitmap_row const rows[], unsigned char const data[],
-                             unsigned char const alpha_mask[])
+void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect, i32 alpha_depth,
+                             std::vector<t_pixel_24> const& palette, t_bitmap_row const rows[], u8 const data[],
+                             u8 const alpha_mask[])
 {
 	m_name = name;
 	m_rect = rect;
@@ -1484,25 +1484,25 @@ void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect,
 	memcpy(m_rows.get(), rows, m_rect.height() * sizeof(t_bitmap_row));
 
 	t_bitmap_row const& row = m_rows[m_rect.height() - 1];
-	int                 size = row.get_width() + row.offset;
+	i32                 size = row.get_width() + row.offset;
 
-	m_data = new unsigned char[size];
+	m_data = new u8[size];
 	memcpy(m_data.get(), data, size);
 	if (alpha_depth < 4)
 		m_alpha_mask = 0;
 	else
 	{
 		size = (size + 1) >> 1;
-		m_alpha_mask = new unsigned char[size];
+		m_alpha_mask = new u8[size];
 		memcpy(m_alpha_mask.get(), alpha_mask, size);
 		set_block_alpha();
 	}
 }
 
 // Never called.
-void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect, int alpha_depth,
+void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect, i32 alpha_depth,
                              std::vector<t_pixel_24> const& palette, t_bitmap_row const rows[],
-                             t_shared_array<unsigned char>& data, t_shared_array<unsigned char>& alpha_mask)
+                             t_shared_array<u8>& data, t_shared_array<u8>& alpha_mask)
 {
 	m_name = name;
 	m_rect = rect;
@@ -1520,7 +1520,7 @@ void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect,
 	memcpy(m_rows.get(), rows, m_rect.height() * sizeof(t_bitmap_row));
 }
 
-t_bitmap_layer* t_bitmap_layer_24::adjust_brightness(int brightness) const
+t_bitmap_layer* t_bitmap_layer_24::adjust_brightness(i32 brightness) const
 {
 	t_bitmap_layer_24* result = new t_bitmap_layer_24(*this);
 
@@ -1528,7 +1528,7 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_brightness(int brightness) const
 		return result;
 
 	t_pixel_24* color = result->m_palette.data();
-	int         count = result->m_palette.size();
+	i32         count = result->m_palette.size();
 	t_hue_pixel pixel;
 
 	while (count--)
@@ -1540,11 +1540,11 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_brightness(int brightness) const
 	return result;
 }
 
-t_bitmap_layer* t_bitmap_layer_24::adjust_color(int hue, int hue_amount, int saturation, int brightness) const
+t_bitmap_layer* t_bitmap_layer_24::adjust_color(i32 hue, i32 hue_amount, i32 saturation, i32 brightness) const
 {
 	t_bitmap_layer_24* result = new t_bitmap_layer_24(*this);
 	t_pixel_24*        color = result->m_palette.data();
-	int                count = result->m_palette.size();
+	i32                count = result->m_palette.size();
 	t_hue_pixel        pixel;
 
 	while (count--)
@@ -1558,7 +1558,7 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_color(int hue, int hue_amount, int sat
 	return result;
 }
 
-t_bitmap_layer* t_bitmap_layer_24::adjust_saturation(int saturation) const
+t_bitmap_layer* t_bitmap_layer_24::adjust_saturation(i32 saturation) const
 {
 	t_bitmap_layer_24* result = new t_bitmap_layer_24(*this);
 
@@ -1566,7 +1566,7 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_saturation(int saturation) const
 		return result;
 
 	t_pixel_24* color = result->m_palette.data();
-	int         count = result->m_palette.size();
+	i32         count = result->m_palette.size();
 	t_hue_pixel pixel;
 
 	while (count--)
@@ -1579,22 +1579,22 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_saturation(int saturation) const
 }
 
 // Reads in parts of 64 KB, so that the progress shows. A stream that ends early ends the reading.
-int read(std::streambuf& stream, void* data, u32 size, t_progress_handler* handler)
+i32 read(std::streambuf& stream, void* data, u32 size, t_progress_handler* handler)
 {
 	if (handler == 0)
 		return read(stream, data, size);
 
 	char* ptr = static_cast<char*>(data);
-	int   result = 0;
+	i32   result = 0;
 
 	while (size > 0)
 	{
-		int part = size;
+		i32 part = size;
 
 		if (part > 0x10000)
 			part = 0x10000;
 
-		int count = read(stream, ptr, part);
+		i32 count = read(stream, ptr, part);
 
 		if (count < part)
 			size = 0;
@@ -1609,8 +1609,8 @@ int read(std::streambuf& stream, void* data, u32 size, t_progress_handler* handl
 
 bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler)
 {
-	int palette_size = get<unsigned short>(stream);
-	int version = get<unsigned short>(stream);
+	i32 palette_size = get<u16>(stream);
+	i32 version = get<u16>(stream);
 
 	m_palette.resize(palette_size);
 	::read(stream, m_palette.data(), m_palette.size() * sizeof(t_pixel_24), handler);
@@ -1630,25 +1630,25 @@ bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler
 	::read(stream, m_rows.get(), m_rect.height() * sizeof(t_bitmap_row), handler);
 
 	t_bitmap_row const& row = m_rows[m_rect.height() - 1];
-	int                 size = row.get_width() + row.offset;
+	i32                 size = row.get_width() + row.offset;
 
-	m_data = new unsigned char[size];
+	m_data = new u8[size];
 	::read(stream, m_data.get(), size, handler);
 	if (m_alpha_depth < 4)
 		m_alpha_mask = 0;
 	else
 	{
-		int alpha_size = (size + 1) >> 1;
+		i32 alpha_size = (size + 1) >> 1;
 
-		m_alpha_mask = new unsigned char[alpha_size];
+		m_alpha_mask = new u8[alpha_size];
 		::read(stream, m_alpha_mask.get(), alpha_size, handler);
 		if (version == 0)
 			set_block_alpha();
 		else
 		{
-			int block_size = (size + 0x83) >> 7;
+			i32 block_size = (size + 0x83) >> 7;
 
-			m_block_alpha = new unsigned char[block_size];
+			m_block_alpha = new u8[block_size];
 			::read(stream, m_block_alpha.get(), block_size, handler);
 		}
 	}
@@ -1658,8 +1658,8 @@ bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler
 // Never called. The size of the blocks is that of version 1.
 bool t_bitmap_layer_24::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, m_palette.size());
-	put<unsigned short>(stream, 1);
+	put<u16>(stream, m_palette.size());
+	put<u16>(stream, 1);
 	::write(stream, m_palette.data(), m_palette.size() * sizeof(t_pixel_24));
 	if (!write_string16(stream, m_name))
 		return false;
@@ -1670,13 +1670,13 @@ bool t_bitmap_layer_24::write(std::streambuf& stream) const
 	::write(stream, m_rows.get(), m_rect.height() * sizeof(t_bitmap_row));
 
 	t_bitmap_row const& row = m_rows[m_rect.height() - 1];
-	int                 size = row.get_width() + row.offset;
+	i32                 size = row.get_width() + row.offset;
 
 	::write(stream, m_data.get(), size);
 	if (m_alpha_depth >= 4)
 	{
-		int alpha_size = (size + 1) >> 1;
-		int block_size = (size + 0x83) >> 7;
+		i32 alpha_size = (size + 1) >> 1;
+		i32 block_size = (size + 0x83) >> 7;
 
 		::write(stream, m_alpha_mask.get(), alpha_size);
 		::write(stream, m_block_alpha.get(), block_size);
@@ -1695,11 +1695,11 @@ namespace
 			m_palette = palette;
 		}
 
-		unsigned short blend_pixel(unsigned short background, unsigned char pixel, int alpha)
+		u16 blend_pixel(u16 background, u8 pixel, i32 alpha)
 		{
 			return alpha_blend16(background, convert_to_16_bit(m_palette[pixel]), alpha);
 		}
-		unsigned short get_pixel(unsigned short background, unsigned char pixel)
+		u16 get_pixel(u16 background, u8 pixel)
 		{
 			return convert_to_16_bit(m_palette[pixel]);
 		}
@@ -1712,23 +1712,23 @@ namespace
 	class t_blended_paletted_24_source : public t_paletted_24_source
 	{
 	public:
-		t_blended_paletted_24_source(t_pixel_24 const* palette, int opacity)
+		t_blended_paletted_24_source(t_pixel_24 const* palette, i32 opacity)
 			: t_paletted_24_source(palette)
 		{
 			m_opacity = opacity;
 		}
 
-		unsigned short blend_pixel(unsigned short background, unsigned char pixel, int alpha)
+		u16 blend_pixel(u16 background, u8 pixel, i32 alpha)
 		{
 			return alpha_blend16(background, convert_to_16_bit(m_palette[pixel]), multiply_alpha16(alpha, m_opacity));
 		}
-		unsigned short get_pixel(unsigned short background, unsigned char pixel)
+		u16 get_pixel(u16 background, u8 pixel)
 		{
 			return alpha_blend16(background, convert_to_16_bit(m_palette[pixel]), m_opacity);
 		}
 
 	private:
-		int m_opacity;
+		i32 m_opacity;
 	};
 
 	// Each draws the pixels of a part of a line; the offset is the one of the
@@ -1742,7 +1742,7 @@ namespace
 		{
 		}
 
-		void draw(int count, unsigned short* dest, unsigned char const* pixel, int offset)
+		void draw(i32 count, u16* dest, u8 const* pixel, i32 offset)
 		{
 			while (count--)
 			{
@@ -1764,7 +1764,7 @@ namespace
 		{
 		}
 
-		void draw(int count, unsigned short* dest, unsigned char const* pixel, int offset)
+		void draw(i32 count, u16* dest, u8 const* pixel, i32 offset)
 		{
 			while (count--)
 			{
@@ -1783,15 +1783,15 @@ namespace
 	class t_draw_alpha_4
 	{
 	public:
-		t_draw_alpha_4(t_source source, unsigned char const* alpha_mask)
+		t_draw_alpha_4(t_source source, u8 const* alpha_mask)
 			: m_source(source)
 		{
 			m_alpha_mask = alpha_mask;
 		}
 
-		void draw(int count, unsigned short* dest, unsigned char const* pixel, int offset)
+		void draw(i32 count, u16* dest, u8 const* pixel, i32 offset)
 		{
-			unsigned char const* alpha_ptr = m_alpha_mask + (offset >> 1);
+			u8 const* alpha_ptr = m_alpha_mask + (offset >> 1);
 
 			if (offset & 1)
 			{
@@ -1800,12 +1800,12 @@ namespace
 				count--;
 			}
 
-			int odd = count & 1;
+			i32 odd = count & 1;
 
 			count >>= 1;
 			while (count--)
 			{
-				int alpha = *alpha_ptr++;
+				i32 alpha = *alpha_ptr++;
 
 				*dest = m_source.blend_pixel(*dest, *pixel++, alpha & 0xf);
 				dest++;
@@ -1818,13 +1818,13 @@ namespace
 
 	private:
 		t_source             m_source;
-		unsigned char const* m_alpha_mask;
+		u8 const* m_alpha_mask;
 	};
 }
 
 template <class t_pixel_draw>
-void draw_layer(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-                t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, t_pixel_draw pixel_draw)
+void draw_layer(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                t_screen_rect const& layer_rect, t_bitmap_row const* rows, u8 const* data, t_pixel_draw pixel_draw)
 {
 	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
@@ -1835,15 +1835,15 @@ void draw_layer(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_s
 
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
-	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch(); // Never read
-	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
+	i32                 height = dest_rect.height();
+	i32                 pitch = dest.get_pitch(); // Never read
+	u16*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
 	while (height--)
 	{
-		int left;
-		int right;
+		i32 left;
+		i32 right;
 
 		if (rect.left < row->left)
 			left = row->left;
@@ -1855,10 +1855,10 @@ void draw_layer(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_s
 			right = rect.right;
 		if (left < right)
 		{
-			int                  offset = row->offset - row->left + left;
-			unsigned char const* source = data + offset;
-			int                  count = right - left;
-			unsigned short*      dest_ptr = dest_row + left - rect.left;
+			i32                  offset = row->offset - row->left + left;
+			u8 const* source = data + offset;
+			i32                  count = right - left;
+			u16*      dest_ptr = dest_row + left - rect.left;
 
 			pixel_draw.draw(count, dest_ptr, source, offset);
 		}
@@ -1867,7 +1867,7 @@ void draw_layer(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_s
 	}
 }
 
-void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
+void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point) const
 {
 	t_paletted_24_source source(m_palette.data());
 
@@ -1897,7 +1897,7 @@ void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 	}
 }
 
-void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
+void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 opacity) const
 {
 	t_blended_paletted_24_source source(m_palette.data(), opacity);
 

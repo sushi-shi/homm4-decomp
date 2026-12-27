@@ -2,6 +2,7 @@
 #ifndef PLAY_COMBAT_FLIGHT_H
 #define PLAY_COMBAT_FLIGHT_H
 
+#include "fixed_ints.h"
 #include "combat_object_list.h"
 #include "counted_animation.h"
 #include "counted_idle_processor.h"
@@ -22,7 +23,7 @@ public:
 
 protected:
 	t_map_point_3d            advance(); // returns the next step
-	void                      compute_distances(int frame);
+	void                      compute_distances(i32 frame);
 	void                      compute_next_waypoint();
 	t_abstract_combat_object* get_tallest_object(t_map_point_2d const& position) const;
 
@@ -31,13 +32,13 @@ protected:
 	t_map_point_3d                                      m_distance;    // to the waypoint, without the signs
 	t_map_point_3d                                      m_sign;
 	t_map_point_3d                                      m_end;
-	int                                                 m_frames_left; // until the waypoint
+	i32                                                 m_frames_left; // until the waypoint
 	t_counted_ptr<t_abstract_combat_object>             m_obstacle;    // at the waypoint
 	std::list<t_counted_ptr<t_abstract_combat_object> > m_passed_obstacles;
 	t_counted_ptr<t_playing_sound>                      m_sound;
 	t_counted_ptr<t_abstract_combat_object>             m_shadow;      // of a creature that flies only by a spell
 	t_map_point_3d                                      m_remainder;   // of the last step, times the number of steps
-	int                                                 m_steps;
+	i32                                                 m_steps;
 	t_map_point_3d                                      m_waypoint;
 };
 

@@ -2,6 +2,7 @@
 #ifndef ADVENTURE_EVENTS_CREATE_CARAVAN_H
 #define ADVENTURE_EVENTS_CREATE_CARAVAN_H
 
+#include "fixed_ints.h"
 #include "adventure_events_base.h"
 #include "counted_ptr.h"
 #include "memory_buffer.h"
@@ -16,14 +17,14 @@ public:
 	virtual ~t_adventure_events_create_caravan();
 
 	virtual void execute_event(t_adventure_map* map, t_saved_game_header const& header);
-	virtual bool read(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream);
 	virtual void undo_event(t_adventure_map* map, t_saved_game_header const& header);
 
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_caravan;
 	u32                                    m_caravan_id;
-	unsigned short                         m_caravan_version;
+	u16                         m_caravan_version;
 };
 
 #endif

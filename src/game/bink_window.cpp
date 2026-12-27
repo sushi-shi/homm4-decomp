@@ -17,7 +17,7 @@ std::string get_bink_resource_name(std::string name)
 {
 	std::string result;
 	char const* prefix = t_resource_traits<t_bink_wrapper>::prefix;
-	int         length = strlen(prefix);
+	i32         length = strlen(prefix);
 
 	if (platform::strnicmp(name.c_str(), prefix, length) != 0)
 		result = format_string("%s.%s.h4d", prefix, name.c_str());
@@ -27,7 +27,7 @@ std::string get_bink_resource_name(std::string name)
 }
 
 t_bink_window::t_bink_window(t_screen_point origin, std::string name, std::string loop_name, t_window* parent,
-                             int volume, bool loops, bool selects_sound_track, int sound_track)
+                             i32 volume, bool loops, bool selects_sound_track, i32 sound_track)
 	: t_idle_processor(0, 20), t_window(k_opaque, parent), m_name(name), m_loop_name(loop_name)
 {
 	m_loops = loops;
@@ -112,8 +112,8 @@ void t_bink_window::on_close()
 	cleanup();
 }
 
-bool t_bink_window::open(std::string resource_name, t_screen_point const& origin, int volume, bool loops,
-                         bool selects_sound_track, int sound_track)
+bool t_bink_window::open(std::string resource_name, t_screen_point const& origin, i32 volume, bool loops,
+                         bool selects_sound_track, i32 sound_track)
 {
 	bool result = false;
 

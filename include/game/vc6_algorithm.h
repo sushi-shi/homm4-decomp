@@ -21,8 +21,10 @@
 #include <iterator>
 #include <vector>
 
+#include "fixed_ints.h"
+
 // Ranges up to this length are sorted by insertion.
-int const k_vc6_sort_insertion_limit = 16;
+i32 const k_vc6_sort_insertion_limit = 16;
 
 // Moves the value down from the position to its place among the sorted elements before it. It does not look
 // for the start of the range: the caller knows that an element which is not greater comes first.
@@ -150,9 +152,9 @@ inline void vc6_sort(t_iterator first, t_iterator last)
 
 // Moves the value up from the hole towards the top while its parent is less.
 template <class t_iterator, class t_value, class t_less>
-inline void vc6_heap_move_up(t_iterator first, int hole, int top, t_value value, t_less less)
+inline void vc6_heap_move_up(t_iterator first, i32 hole, i32 top, t_value value, t_less less)
 {
-	for (int parent = (hole - 1) / 2; top < hole && less(*(first + parent), value); parent = (hole - 1) / 2)
+	for (i32 parent = (hole - 1) / 2; top < hole && less(*(first + parent), value); parent = (hole - 1) / 2)
 	{
 		*(first + hole) = *(first + parent);
 		hole = parent;
@@ -166,7 +168,7 @@ inline void vc6_push_heap(t_iterator first, t_iterator last, t_less less)
 {
 	typename std::iterator_traits<t_iterator>::value_type value = *(last - 1);
 
-	vc6_heap_move_up(first, int(last - first) - 1, 0, value, less);
+	vc6_heap_move_up(first, i32(last - first) - 1, 0, value, less);
 }
 
 // The first element goes to the end, and the others are a heap again. The hole at the top first moves down
@@ -179,9 +181,9 @@ inline void vc6_pop_heap(t_iterator first, t_iterator last, t_less less)
 		return;
 
 	typename std::iterator_traits<t_iterator>::value_type value = *(last - 1);
-	int                                                    count = int(last - first) - 1;
-	int                                                    hole = 0;
-	int                                                    child = 2;
+	i32                                                    count = i32(last - first) - 1;
+	i32                                                    hole = 0;
+	i32                                                    child = 2;
 
 	*(last - 1) = *first;
 	for (; child < count; child = 2 * child + 2)
@@ -249,7 +251,7 @@ inline void vc6_random_shuffle(t_iterator first, t_iterator last, t_generator& g
 	if (first == last)
 		return;
 
-	int count = 1;
+	i32 count = 1;
 
 	for (t_iterator next = first; ++next != last; ++count)
 		std::iter_swap(next, first + generator(count));

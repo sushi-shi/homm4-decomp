@@ -10,7 +10,7 @@ namespace
 	template <class t_event>
 	bool read_events(std::streambuf& stream, std::vector<t_counted_ptr<t_event> >& result)
 	{
-		int                                  count = get<unsigned short>(stream);
+		i32                                  count = get<u16>(stream);
 		std::vector<t_counted_ptr<t_event> > events;
 
 		events.reserve(count);
@@ -31,7 +31,7 @@ namespace
 bool read_hero_built_in_events_from_map(std::streambuf& stream, t_counted_ptr<t_ownable_built_in_event> (&events)[k_hero_scriptable_event_count])
 {
 	for (t_hero_scriptable_event event_type = k_hero_event_begin_combat; event_type < k_hero_scriptable_event_count;
-	     enum_incr(event_type))
+      enum_incr(event_type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 

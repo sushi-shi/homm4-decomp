@@ -28,20 +28,20 @@
 #include "terrain.h"
 #include "platform/runtime.h"
 
-int const k_start_distance = 3;    // around the places where the armies stand
-int const k_obstacle_distance = 3; // how far an obstacle reaches to change the weights of others
-int const k_never = -5000;        // so low that all the others together do not make up for it
-int const k_narrow_path_size = 4;
-int const k_wide_path_size = 7; // for the largest creatures
+i32 const k_start_distance = 3;    // around the places where the armies stand
+i32 const k_obstacle_distance = 3; // how far an obstacle reaches to change the weights of others
+i32 const k_never = -5000;        // so low that all the others together do not make up for it
+i32 const k_narrow_path_size = 4;
+i32 const k_wide_path_size = 7; // for the largest creatures
 
 // The chance of an obstacle, in thousandths.
-int const k_chance = 20;
-int const k_chance_beside_others = 200;
+i32 const k_chance = 20;
+i32 const k_chance_beside_others = 200;
 
 namespace
 {
 
-enum t_frequency_type : int
+enum t_frequency_type : i32
 {
 	k_frequency_none = -1,
 	k_frequency_never,
@@ -64,11 +64,11 @@ t_enum_map<t_frequency_type> k_frequency_keyword_map(
 } // namespace
 
 static char const* k_section_keywords[] = {"terrain", "adjacent", "overlap"};
-static int const k_terrain_weights[k_frequency_count] = {0, 5, 10, 20, 30};
-static int const k_adjacent_weights[k_frequency_count] = {k_never, 0, 10, 30, 100};
-static int const k_overlap_weights[k_frequency_count] = {k_never, 0, 10, 30, 30};
+static i32 const k_terrain_weights[k_frequency_count] = {0, 5, 10, 20, 30};
+static i32 const k_adjacent_weights[k_frequency_count] = {k_never, 0, 10, 30, 100};
+static i32 const k_overlap_weights[k_frequency_count] = {k_never, 0, 10, 30, 30};
 
-enum t_weight_section : int
+enum t_weight_section : i32
 {
 	k_section_terrain,
 	k_section_adjacent,
@@ -117,13 +117,13 @@ inline t_frequency_type get_frequency(std::string const& keyword)
 
 } // namespace
 
-static void read_terrain_weights(t_string_vector const& row, t_obstacle_weighting* weights, int const* columns)
+static void read_terrain_weights(t_string_vector const& row, t_obstacle_weighting* weights, i32 const* columns)
 {
 	t_terrain_type terrain = get_terrain_type(row[1]);
 
 	if (terrain == k_terrain_count)
 		return;
-	for (int i = 0; i < k_obstacle_type_count; i++)
+	for (i32 i = 0; i < k_obstacle_type_count; i++)
 	{
 		if (columns[i] < 0)
 			continue;
@@ -136,13 +136,13 @@ static void read_terrain_weights(t_string_vector const& row, t_obstacle_weightin
 	}
 }
 
-static void read_adjacent_weights(t_string_vector const& row, t_obstacle_weighting* weights, int const* columns)
+static void read_adjacent_weights(t_string_vector const& row, t_obstacle_weighting* weights, i32 const* columns)
 {
 	t_obstacle_type type = get_obstacle_type(row[1]);
 
 	if (type == k_obstacle_none)
 		return;
-	for (int i = 0; i < k_obstacle_type_count; i++)
+	for (i32 i = 0; i < k_obstacle_type_count; i++)
 	{
 		if (columns[i] < 0)
 			continue;
@@ -155,13 +155,13 @@ static void read_adjacent_weights(t_string_vector const& row, t_obstacle_weighti
 	}
 }
 
-static void read_overlap_weights(t_string_vector const& row, t_obstacle_weighting* weights, int const* columns)
+static void read_overlap_weights(t_string_vector const& row, t_obstacle_weighting* weights, i32 const* columns)
 {
 	t_obstacle_type type = get_obstacle_type(row[1]);
 
 	if (type == k_obstacle_none)
 		return;
-	for (int i = 0; i < k_obstacle_type_count; i++)
+	for (i32 i = 0; i < k_obstacle_type_count; i++)
 	{
 		if (columns[i] < 0)
 			continue;
@@ -180,10 +180,10 @@ static void read_weights(t_obstacle_weighting* weights)
 	t_cached_ptr<t_table>    table = cache.get();
 	t_table::iterator        row = table->begin();
 	std::string              keyword;
-	int                      section = k_section_terrain; // Redundant: set again below
-	int                      i;
+	i32                      section = k_section_terrain; // Redundant: set again below
+	i32                      i;
 	t_obstacle_type          type;
-	int                      type_columns[k_obstacle_type_count];
+	i32                      type_columns[k_obstacle_type_count];
 
 	for (i = 0; i < k_obstacle_type_count; i++)
 		type_columns[i] = -1;
@@ -240,7 +240,7 @@ t_obstacle_weighting const& get_weighting(t_obstacle_type type)
 	return s_weights[type];
 }
 
-t_combat_obstacle_placer::t_combat_obstacle_placer(t_battlefield& battlefield, bool is_siege, int castle_row)
+t_combat_obstacle_placer::t_combat_obstacle_placer(t_battlefield& battlefield, bool is_siege, i32 castle_row)
 	: m_battlefield(battlefield), m_map(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, t_obstacle_placer_data())
 {
 	m_is_siege = is_siege;
@@ -292,7 +292,7 @@ void t_combat_obstacle_placer::clear_start_positions()
 	t_map_rect_2d step_rect;
 	t_map_rect_2d end;
 
-	for (int side = 0; side < 2; side++)
+	for (i32 side = 0; side < 2; side++)
 	{
 		if (m_is_siege && side == 1)
 			continue;
@@ -312,8 +312,8 @@ void t_combat_obstacle_placer::clear_start_positions()
 		if (inner_rect.top_left.row > rect.top_left.row)
 			std::swap(inner_rect, rect);
 
-		int left_step;
-		int right_step;
+		i32 left_step;
+		i32 right_step;
 
 		step_rect = inner_rect;
 		step_rect.top_left.row = step_rect.bottom_right.row - 1;
@@ -349,7 +349,7 @@ void t_combat_obstacle_placer::clear_start_positions()
 }
 
 // The way bends at random.
-void t_combat_obstacle_placer::cut_path(t_map_point_2d const& start, t_map_point_2d const& end, int width)
+void t_combat_obstacle_placer::cut_path(t_map_point_2d const& start, t_map_point_2d const& end, i32 width)
 {
 	t_map_point_2d      point = start;
 	t_map_point_2d      next;
@@ -377,8 +377,8 @@ void t_combat_obstacle_placer::cut_path(t_map_point_2d const& start, t_map_point
 		}
 		offset = distance / 2;
 
-		int length = sqrt(offset.row * offset.row + offset.column * offset.column);
-		int bend = length / 2;
+		i32 length = sqrt(offset.row * offset.row + offset.column * offset.column);
+		i32 bend = length / 2;
 
 		if (bend > 0)
 			bend = m_battlefield.get_random()(-bend, bend, 0, 0, k_combat_random_path_bend);
@@ -394,21 +394,21 @@ void t_combat_obstacle_placer::cut_path(t_map_point_2d const& start, t_map_point
 }
 
 // From a place of the attacker to one of the defender, or to the wall of a castle.
-void t_combat_obstacle_placer::cut_path(int width)
+void t_combat_obstacle_placer::cut_path(i32 width)
 {
 	t_map_point_2d start;
 	t_map_point_2d end;
 
 	start.row = k_combat_start_position[k_formation_loose][0][0].row;
 	start.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][0][0].column,
-	                                          k_combat_start_position[k_formation_loose][0][6].column, 0, 0,
-	                                          k_combat_random_path_start);
+                                           k_combat_start_position[k_formation_loose][0][6].column, 0, 0,
+                                           k_combat_random_path_start);
 	end.row = k_combat_start_position[k_formation_loose][1][0].row;
 	if (m_is_siege)
 		end.row = m_castle_row + 4;
 	end.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][1][0].column,
-	                                        k_combat_start_position[k_formation_loose][1][6].column, 0, 0,
-	                                        k_combat_random_path_end);
+                                         k_combat_start_position[k_formation_loose][1][6].column, 0, 0,
+                                         k_combat_random_path_end);
 	cut_path(start, end, width);
 }
 
@@ -423,8 +423,8 @@ void t_combat_obstacle_placer::cut_paths()
 
 		start.row = k_combat_start_position[k_formation_loose][0][0].row;
 		start.column = m_battlefield.get_random()(k_combat_start_position[k_formation_loose][0][0].column,
-		                                          k_combat_start_position[k_formation_loose][0][6].column, 0, 0,
-		                                          k_combat_random_gate_path_start);
+                                            k_combat_start_position[k_formation_loose][0][6].column, 0, 0,
+                                            k_combat_random_gate_path_start);
 		end.row = m_castle_row + k_wide_path_size / 2;
 		end.column = m_battlefield.get_gate_position().column + k_wide_path_size / 2;
 		cut_path(start, end, k_wide_path_size);
@@ -433,7 +433,7 @@ void t_combat_obstacle_placer::cut_paths()
 		cut_path(k_wide_path_size);
 }
 
-void t_combat_obstacle_placer::push_points(t_map_rect_2d const& rect, int distance)
+void t_combat_obstacle_placer::push_points(t_map_rect_2d const& rect, i32 distance)
 {
 	t_map_rect_2d  area(rect.top() - distance, rect.left() - distance, rect.bottom() + distance, rect.right() + distance);
 	t_map_point_2d point;
@@ -452,7 +452,7 @@ void t_combat_obstacle_placer::push_points(t_map_rect_2d const& rect, int distan
 	}
 }
 
-void t_combat_obstacle_placer::push_points(t_map_point_2d const& point, int distance)
+void t_combat_obstacle_placer::push_points(t_map_point_2d const& point, i32 distance)
 {
 	t_map_rect_2d rect(point.row, point.column, point.row + 1, point.column + 1);
 
@@ -460,14 +460,14 @@ void t_combat_obstacle_placer::push_points(t_map_point_2d const& point, int dist
 }
 
 // How well the obstacle suits the place, 0 if it cannot stand there.
-int t_combat_obstacle_placer::get_weight(t_combat_object_model_base const& model, t_map_point_2d const& position) const
+i32 t_combat_obstacle_placer::get_weight(t_combat_object_model_base const& model, t_map_point_2d const& position) const
 {
 	t_map_point_2d              start = position;
 	t_map_point_2d              offset;
 	t_map_point_2d              point;
 	t_map_point_2d              size = model.get_footprint_size();
-	int                         terrain_weight = 100;
-	int                         result = 5;
+	i32                         terrain_weight = 100;
+	i32                         result = 5;
 	t_obstacle_type             type = model.get_type();
 	t_obstacle_weighting const& weighting = get_weighting(type);
 
@@ -498,15 +498,15 @@ int t_combat_obstacle_placer::get_weight(t_combat_object_model_base const& model
 			if (m_is_siege && point.row < m_castle_row)
 				return 0;
 
-			int weight = weighting.terrain[get_basic_terrain(terrain)];
+			i32 weight = weighting.terrain[get_basic_terrain(terrain)];
 
 			if (weight <= 0)
 				return 0;
 			if (weight < terrain_weight)
 				terrain_weight = weight;
 
-			int adjacent = data.adjacent[type];
-			int overlap = data.overlap[type];
+			i32 adjacent = data.adjacent[type];
+			i32 overlap = data.overlap[type];
 
 			result += adjacent + overlap;
 			if (result <= k_never)
@@ -529,7 +529,7 @@ void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_poi
 	t_obstacle_weighting const&           weighting = get_weighting(type);
 	t_map_rect_2d                         rect;
 	t_obstacle_placer_data*               data;
-	int                                   i;
+	i32                                   i;
 
 	start.row -= (size.row - 1) / 2;
 	start.column -= (size.column - 1) / 2;
@@ -552,7 +552,7 @@ void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_poi
 		}
 	}
 
-	int distance = k_obstacle_distance;
+	i32 distance = k_obstacle_distance;
 
 	for (offset.row = -distance; offset.row < size.row + distance; offset.row++)
 	{
@@ -595,7 +595,7 @@ void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_poi
 void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 {
 	t_obstacle_placer_data& data = m_map.get(point);
-	int                     roll = m_battlefield.get_random()(1000, point.row, point.column, k_combat_random_obstacle_chance);
+	i32                     roll = m_battlefield.get_random()(1000, point.row, point.column, k_combat_random_obstacle_chance);
 
 	if (roll >= data.chance || !data.allows_obstacles)
 	{
@@ -606,9 +606,9 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	std::vector<t_combat_header_obstacle_data> const& obstacles = get_obstacle_data();
 	std::list<t_obstacle_weight>                      choices;
 	t_obstacle_weight                                 choice;
-	int                                               counts[k_obstacle_type_count];
-	int                                               total = 0;
-	int                                               i;
+	i32                                               counts[k_obstacle_type_count];
+	i32                                               total = 0;
+	i32                                               i;
 
 	memset(counts, 0, sizeof(counts));
 	for (i = 0; i < obstacles.size(); i++)
@@ -623,7 +623,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 
 	std::list<t_obstacle_weight>::iterator stop = choices.end();
 	std::list<t_obstacle_weight>::iterator place = choices.begin();
-	int                                    max_count = 0;
+	i32                                    max_count = 0;
 
 	for (i = 0; i < k_obstacle_type_count; i++)
 	{
@@ -650,7 +650,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 
 	// Retail bug: the roll begins at 0, and an obstacle is taken at 0 too. So the first of the list
 	// comes one time in `total` too often and the last one too seldom.
-	int number = m_battlefield.get_random()(total, point.row, point.column, k_combat_random_obstacle);
+	i32 number = m_battlefield.get_random()(total, point.row, point.column, k_combat_random_obstacle);
 
 	for (place = choices.begin(); place != stop; place++)
 	{
@@ -710,7 +710,7 @@ void t_combat_obstacle_placer::execute()
 		finder.get_path(point, path);
 		if (path.empty())
 			return;
-		for (unsigned int i = 0; i < path.size(); i++)
+		for (u32 i = 0; i < path.size(); i++)
 		{
 			t_map_rect_2d rect;
 

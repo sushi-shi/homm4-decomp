@@ -89,7 +89,7 @@ t_dialog_resurrect::t_dialog_resurrect(t_window* parent, std::vector<t_hero*>& h
 	m_price = 0;
 	position = m_bitmaps->find("hero_portraits")->get_rect().top_left() - origin;
 	m_hero_window = new t_creature_select_window(position, false, background);
-	for (int i = 0; i < heroes.size(); i++)
+	for (i32 i = 0; i < heroes.size(); i++)
 	{
 		m_hero_window->add(heroes[i], false, false);
 		m_hero_window->set_help_text(i, heroes[i]->get_name(false));
@@ -101,7 +101,7 @@ t_dialog_resurrect::t_dialog_resurrect(t_window* parent, std::vector<t_hero*>& h
 void t_dialog_resurrect::buy_clicked(t_button* button)
 {
 	m_player->spend(k_gold, m_price);
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (!m_hero_window->is_selected(i))
 			continue;
@@ -122,7 +122,7 @@ void t_dialog_resurrect::close_clicked(t_button* button)
 void t_dialog_resurrect::selection_change(t_creature_select_window* window, t_creature_stack* creature)
 {
 	m_price = 0;
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (!m_hero_window->is_selected(i))
 			continue;

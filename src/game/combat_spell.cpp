@@ -61,12 +61,12 @@ bool t_combat_spell::can_cast(t_screen_point const& point) const
 	return false;
 }
 
-void t_combat_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+void t_combat_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power)
 {
 	cast_on(m_caster, target, power, false);
 }
 
-bool t_combat_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
+bool t_combat_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power, bool mirrored)
 {
 	return false;
 }
@@ -88,7 +88,7 @@ void t_combat_spell::left_button_down(t_screen_point const& point)
 {
 }
 
-void t_combat_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power)
+void t_combat_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, i32 power)
 {
 }
 
@@ -115,7 +115,7 @@ namespace
 	class t_magic_leech_action : public t_handler_base
 	{
 	public:
-		t_magic_leech_action(t_counted_ptr<t_combat_creature> caster, int power);
+		t_magic_leech_action(t_counted_ptr<t_combat_creature> caster, i32 power);
 
 		virtual void operator()();
 
@@ -124,11 +124,11 @@ namespace
 	protected:
 		t_counted_ptr<t_combat_creature> m_caster;
 		t_counted_ptr<t_combat_creature> m_client;
-		int                              m_power;
+		i32                              m_power;
 	};
 }
 
-static void execute_spell_shackle(t_counted_ptr<t_combat_creature> creature, int damage)
+static void execute_spell_shackle(t_counted_ptr<t_combat_creature> creature, i32 damage)
 {
 	if (creature->get_number() == 0)
 		return;
@@ -150,7 +150,7 @@ void t_combat_spell::pay_cost()
 	battlefield.get_data_cache().clear_paths();
 	if (!m_is_from_artifact)
 	{
-		int cost = m_caster->get_spell_cost(m_spell);
+		i32 cost = m_caster->get_spell_cost(m_spell);
 
 		if (m_caster->is_active(k_spell_magic_leech) && cost > 1)
 			battlefield.add_action(new t_magic_leech_action(m_caster, cost / 2), false);
@@ -174,7 +174,7 @@ void t_combat_spell::pay_cost()
 	t_artifact const&             artifact = m_caster->get_artifact(m_artifact_slot);
 	t_artifact_effect_list const& effects = artifact.get_effects();
 
-	for (int i = effects.size() - 1; i >= 0; i--)
+	for (i32 i = effects.size() - 1; i >= 0; i--)
 	{
 		t_artifact_effect* effect = effects[i].get();
 
@@ -204,7 +204,7 @@ void t_combat_spell::play_sound() const
 		sound->play(get_sound_volume());
 }
 
-void t_combat_spell::set_artifact(t_artifact_slot slot, int backpack_index)
+void t_combat_spell::set_artifact(t_artifact_slot slot, i32 backpack_index)
 {
 	m_is_from_artifact = true;
 	m_artifact_slot = slot;
@@ -234,14 +234,14 @@ void t_combat_spell::net_send_spell(t_spell spell, t_combat_target_list const& t
 
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_cast_spell);
 
-		put<unsigned short>(*message, spell);
+		put<u16>(*message, spell);
 		put(*message, m_is_from_artifact);
 		if (m_is_from_artifact)
 		{
-			put<signed char>(*message, m_artifact_slot);
+			put<i8>(*message, m_artifact_slot);
 			put(*message, m_backpack_index);
 		}
-		put<unsigned short>(*message, targets.size());
+		put<u16>(*message, targets.size());
 
 		t_combat_target_list::const_iterator target;
 
@@ -262,7 +262,7 @@ void t_combat_spell::net_send_spell(t_combat_target_list const& targets)
 
 static t_external_string const k_combat_action_mana_leech("combat_action.mana_leech_spell");
 
-t_magic_leech_action::t_magic_leech_action(t_counted_ptr<t_combat_creature> caster, int power)
+t_magic_leech_action::t_magic_leech_action(t_counted_ptr<t_combat_creature> caster, i32 power)
 {
 	m_caster = caster;
 	m_client = caster->get_magic_leech_client();

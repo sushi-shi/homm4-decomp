@@ -54,7 +54,7 @@ i32 t_standard_c_file::filesize()
 	return result;
 }
 
-i32 t_standard_c_file::seek(i32 offset, int origin)
+i32 t_standard_c_file::seek(i32 offset, i32 origin)
 {
 	if (m_state == k_file_closed)
 		return 0;

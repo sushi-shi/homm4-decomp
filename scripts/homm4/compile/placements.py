@@ -40,6 +40,9 @@ from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
 
 TABLE = tables.RETAIL / "placements.tsv"
+#: The same columns without `evidence`, kept by hand: a function of a shared source that only the image has, or that it compiled
+#: from another text, so that its body is not found. Its rows go before those of TABLE.
+BY_HAND = tables.RETAIL / "placements-by-hand.tsv"
 #: Fewer bytes than this outside of the fields are alike by chance.
 ENOUGH = 8
 #: Names that the compiler numbers anew with every change, other than the initializers: no row.
@@ -297,7 +300,8 @@ def read() -> dict[tuple[str, str], tuple[int, int, str]]:
     """(unit of a static or `-`, name) -> rva, size, kind; nothing for the game, whose sources say it themselves."""
     if image.IS_GAME:
         return {}
-    return {(row["unit"], row["name"]): (int(row["rva"], 16), int(row["size"], 16), row["kind"]) for row in tables.rows(TABLE)}
+    return {(row["unit"], row["name"]): (int(row["rva"], 16), int(row["size"], 16), row["kind"])
+            for row in [*tables.rows(TABLE), *tables.rows(BY_HAND)]}
 
 
 def main(argv: list[str] | None = None) -> int:

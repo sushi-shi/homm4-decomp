@@ -2,7 +2,10 @@
 # A unit that the game compiles too is the same file, compiled here with the editor's flags. Where its functions stand in the
 # editor says config/retail/editor/placements.tsv; its VA and DATA_AT lines are the game's and are not read here.
 [build]
-includes = ["include/game", "include", "vendor/zlib-1.1.3", "vendor/bink-1.0j/include", "vendor/miles-6.1c/include"]
+includes = ["include/game", "include/campaign_editor", "include", "vendor/zlib-1.1.3", "vendor/bink-1.0j/include",
+            "vendor/miles-6.1c/include"]
+# MFC's headers, in the tree of the compiler: searched behind the compiler's own.
+toolchain_includes = ["mfc/INCLUDE"]
 [flags]
 # The game's flags without its precompiled header, and with __fastcall as the default: /Gr. The editor has 1,100 functions that
 # take their first two arguments in ECX and EDX, and the game's own units are found there byte for byte only so.
@@ -17,9 +20,43 @@ editor_o2_ob2_mt_gx_gr = [
   "/DNDEBUG",
   "/Gr",
 ]
+# The editor's own sources: the same flags, and stdafx.h precompiled.
+# Chosen, not proven: the trial unit comes out the same with and without it. MFC's AppWizard sets a project up so, and the
+# editor has the object of such a header (include/campaign_editor/stdafx.h). The order of a unit's uninitialized variables
+# will tell (docs/matching/README.md, What .bss says).
+editor_own_o2_ob2_mt_gx_gr = [
+  "/nologo",
+  "/c",
+  "/O2",
+  "/Ob2",
+  "/GX",
+  "/GR",
+  "/MT",
+  "/DNDEBUG",
+  "/Gr",
+  "/Yustdafx.h",
+  "/Fpstdafx.pch",
+]
+# The same for the one source that makes the precompiled header.
+editor_own_o2_ob2_mt_gx_gr_yc = [
+  "/nologo",
+  "/c",
+  "/O2",
+  "/Ob2",
+  "/GX",
+  "/GR",
+  "/MT",
+  "/DNDEBUG",
+  "/Gr",
+  "/Ycstdafx.h",
+  "/Fpstdafx.pch",
+]
 [debug]
-# No debug build of the editor is known: the flags stand for themselves.
+# No debug build of the editor is known: the flags stand for themselves, without the precompiled header, which only one
+# compile of a unit can write or read.
 editor_o2_ob2_mt_gx_gr = "editor_o2_ob2_mt_gx_gr"
+editor_own_o2_ob2_mt_gx_gr = "editor_o2_ob2_mt_gx_gr"
+editor_own_o2_ob2_mt_gx_gr_yc = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "abstract_adv_actor"
@@ -302,6 +339,11 @@ source = "src/game/link_type.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "listbox_with_delete_handler"
+source = "src/campaign_editor/listbox_with_delete_handler.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "map_renderer"
 source = "src/game/map_renderer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -450,6 +492,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "standard_c_file"
 source = "src/game/standard_c_file.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "stdafx"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr_yc"
 
 [[unit]]
 unit = "streambuf_operators"

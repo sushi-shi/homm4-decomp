@@ -464,7 +464,7 @@ namespace
 			return 0;
 
 		t_data_locker locker(get_direct_sound().get_data_lock());
-		i32          balance;
+		LONG          balance;
 
 		m_buffer->GetPan(&balance);
 		return balance;
@@ -626,8 +626,8 @@ namespace
 		t_data_locker locker(get_direct_sound().get_data_lock());
 		void*         data_1;
 		void*         data_2;
-		u32 size_1;
-		u32 size_2;
+		DWORD size_1;
+		DWORD size_2;
 
 		m_buffer->Lock(start, size, &data_1, &size_1, &data_2, &size_2, 0);
 		assert(size_2 == 0);
@@ -710,9 +710,9 @@ namespace
 			m_buffer->SetVolume(m_volume);
 		}
 
-		u32 play_position;
-		u32 write_position;
-		u32 status;
+		DWORD play_position;
+		DWORD write_position;
+		DWORD status;
 
 		if (m_is_streamed)
 		{

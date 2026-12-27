@@ -458,7 +458,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	i = 0;
 	while (true)
 	{
-		std::streampos end = start + map_lengths[i];
+		std::streampos end = start + std::streamoff(map_lengths[i]);
 		t_map_info&    info = map_info[i];
 
 		info.start = start;

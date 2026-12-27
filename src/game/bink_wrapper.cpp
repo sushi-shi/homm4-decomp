@@ -3,6 +3,8 @@
 #include "bink_wrapper.h"
 
 #include <bink.h>
+// Bink's header has macros named u8, u16 and u32. Take them away again: its u32 is unsigned long.
+#include "fixed_ints.h"
 #include <stdio.h>
 
 #include "convert_16_bit.h"

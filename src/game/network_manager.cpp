@@ -229,7 +229,7 @@ void t_network_manager::receive(u32 player_id, u8* data, u32 size, u32 handle)
 
 	if (!is_piece)
 	{
-		u32 message_size = *reinterpret_cast<u32 const*>(data);
+		uLongf message_size = *reinterpret_cast<u32 const*>(data); // zlib's type for a size: uncompress fills it in
 
 		data += sizeof(message_size);
 
@@ -296,8 +296,11 @@ void t_network_manager::receive(u32 player_id, u8* data, u32 size, u32 handle)
 			i32                 compressed_size = partial_message.buffer->size();
 			t_owned_array<char> buffer(new char[partial_message.size]);
 
-			uncompress(reinterpret_cast<u8*>(buffer.get()), &partial_message.size,
+			uLongf message_size = partial_message.size; // zlib's type for a size: uncompress fills it in
+
+			uncompress(reinterpret_cast<u8*>(buffer.get()), &message_size,
               reinterpret_cast<u8*>(partial_message.buffer->get_buffer()), compressed_size);
+			partial_message.size = message_size;
 
 			t_network_message* message = new t_network_message(buffer.get(), partial_message.size);
 

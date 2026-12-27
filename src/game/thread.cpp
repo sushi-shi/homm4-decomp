@@ -34,7 +34,7 @@ t_thread::~t_thread()
 // Never called: Retail bug: returns whether the exit code could be read, not the code.
 u32 t_thread::get_exit_code() const
 {
-	u32 exit_code;
+	DWORD exit_code;
 
 	if (m_data->m_handle == 0)
 		return 0;
@@ -70,7 +70,7 @@ bool t_thread::stop_requested() const
 
 void t_thread::start()
 {
-	u32 thread_id;
+	DWORD thread_id;
 
 	if (m_data->m_handle == 0)
 		m_data->m_handle = CreateThread(0, 0, thread_function, this, 0, &thread_id);

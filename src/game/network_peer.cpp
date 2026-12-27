@@ -66,7 +66,8 @@ bool t_network_peer::connect(t_network_application_description const& descriptio
 	if (m_peer == 0)
 		return false;
 
-	HRESULT result = m_peer->Connect(description.get_description(), address.get_address(), 0, 0, 0, 0, 0, 0, 0, operation,
+	HRESULT result = m_peer->Connect(description.get_description(), address.get_address(), 0, 0, 0, 0, 0, 0, 0,
+                                  reinterpret_cast<DPNHANDLE*>(operation), // DirectPlay's handle is 32 bits without a sign
                                   DPNCONNECT_OKTOQUERYFORADDRESSING);
 
 	return SUCCEEDED(result);
@@ -124,9 +125,9 @@ bool t_network_peer::send(u32 player_id, t_counted_ptr<t_network_message> messag
 	}
 
 #if HOMM4_FIX_BUGS
-	u32 compressed_size = buffer_size - (data - buffer.get());
+	uLongf compressed_size = buffer_size - (data - buffer.get());
 #else
-	u32 compressed_size = buffer_size;
+	uLongf compressed_size = buffer_size;
 #endif
 
 	compress2(reinterpret_cast<u8*>(data), &compressed_size,
@@ -179,7 +180,7 @@ bool t_network_peer::send(u32 player_id, t_counted_ptr<t_network_message> messag
 		piece << true;
 		if (i == 0)
 		{
-			piece << compressed_size;
+			piece << u32(compressed_size);
 			piece << size;
 		}
 
@@ -329,7 +330,7 @@ bool t_network_peer::enumerate_hosts(t_network_address const& address, u32* oper
 	m_hosts.clear();
 
 	HRESULT result = m_peer->EnumHosts(t_network_application_description(false).get_description(), address.get_address(),
-                                    address.get_address(), 0, 0, 0, 0, 0, 0, operation,
+                                    address.get_address(), 0, 0, 0, 0, 0, 0, reinterpret_cast<DPNHANDLE*>(operation),
                                     DPNENUMHOSTS_OKTOQUERYFORADDRESSING);
 
 	return result == DPNSUCCESS_PENDING || result == DPN_OK;
@@ -386,7 +387,7 @@ std::auto_ptr<t_network_application_description> t_network_peer::get_session_des
 	if (size == 0)
 		return std::auto_ptr<t_network_application_description>();
 
-	std::auto_ptr<t_network_application_description> result(new t_network_application_description(size));
+	std::auto_ptr<t_network_application_description> result(new t_network_application_description(u32(size)));
 
 	m_peer->GetApplicationDesc(result->get_description(), &size, 0);
 	return result;

@@ -150,11 +150,4 @@ inline std::streambuf& operator<<(std::streambuf& stream, std::string const& val
 	return stream;
 }
 
-inline std::streambuf& operator<<(std::streambuf& stream, u32 const& value)
-{
-	if (write(stream, &value, sizeof(value)) != sizeof(value))
-		throw t_streambuf_write_failure();
-	return stream;
-}
-
 #endif

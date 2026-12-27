@@ -948,7 +948,7 @@ t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_
 	try
 	{
 		// The size of the map stands behind its data.
-		stream->pubseekpos(header.get_map_data_end(scenario) - 4);
+		stream->pubseekpos(header.get_map_data_end(scenario) - std::streamoff(4));
 
 		i32 data_size = get<i32>(*stream);
 

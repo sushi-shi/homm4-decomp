@@ -166,8 +166,8 @@ void t_game::initialize()
 	{
 		HKEY          key;
 		char          buffer[400];
-		u32 size;
-		u32 type;
+		DWORD size;
+		DWORD type;
 		i32          result;
 		char const*   name = "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0";
 

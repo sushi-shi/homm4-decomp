@@ -334,8 +334,8 @@ homm4 sema open --write-readme                  # the page again, after notes or
 **Trying forms.** These commands do the work, and none of them changes `src/` or `include/`:
 
 ```sh
-homm4 sema forms get_value > /tmp/value.forms   # the definition as the first form of a file; write more behind lines `//// NAME`
-homm4 sema forms get_value /tmp/value.forms     # hundreds of forms in one compile: how far each is from 2002, and which are exact, too
+homm4 sema forms get_value > build/value.forms   # the definition as the first form of a file; write more behind lines `//// NAME`
+homm4 sema forms get_value build/value.forms     # hundreds of forms in one compile: how far each is from 2002, and which are exact, too
 homm4 sema forms get_value --climb              # makes the forms itself: every single change of the text, and joins of those that settle a place
 homm4 sema frame get_value                      # which locals lay within 0x80 bytes of EBP in 2002, by the mentions between two calls
 ```

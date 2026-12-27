@@ -291,6 +291,6 @@ def convert(name: str, page: Page) -> str:
 
 def pages() -> dict[str, str]:
     ours = {str(path.relative_to(ROOT)) for folder in ("docs", "docs/formats", "docs/research", "docs/versions") for path in (ROOT / folder).glob("*.md")}
-    if new := ours - {page.source for page in PAGES.values()} - {"docs/README.md"}:
+    if new := ours - {page.source for page in PAGES.values()} - {"docs/README.md", "docs/scores.md"}:
         print(f"[clean] no page of the source branch is made from {', '.join(sorted(new))}")
     return {name: convert(name, page) for name, page in PAGES.items()}

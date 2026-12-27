@@ -115,8 +115,12 @@ files were not tried in Developer Studio yet.
 
 ## Contributing
 
-Changes made here are overwritten by the next export. Corrections to this
-source, its comments and these pages belong on
-[`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0),
-the branch that this one is made from. It also has the evidence behind each
-name and each function, and the tools that compare them with the original.
+Changes made here are overwritten by the next export. Choose the branch
+that fits:
+
+| Branch | What to send there |
+| --- | --- |
+| [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | Corrections to this source, its comments and these pages. It also has the evidence behind each name and each function, and the tools that compare them with the original. |
+| [`engine-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/engine-complete-3.0) | Small C++ improvements and optional bug fixes. The game plays the same, and saves and maps stay compatible. |
+
+Each branch is merged into the next: decomp, this one, engine.

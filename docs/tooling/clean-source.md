@@ -106,5 +106,9 @@ what LINK does not read: line numbers, which ours have from `/Zd`, the time in t
 ## Publishing
 
 `--publish` wants a checkout without changes. It commits on top of the last commit of the branch and names the commit that the tree was
-made from. It refuses a branch that is checked out or that has a commit of another origin. `decomp-complete-3.0` stays the default
-branch.
+made from. It refuses a branch that is checked out or that has a commit of another origin. `source-complete-3.0` is the default
+branch of the repository since 27 December 2026.
+
+[`homm4 ripple export`](ripple.md#export) does the whole step: it runs `--publish`, lets both commands of the branch's README run on a
+fresh clone (`nix run .#exact`, which has to give the original, and `nix run .`), searches the new commit and pushes it as a
+fast-forward. From there `homm4 ripple merge engine` carries the export into `engine-complete-3.0`.

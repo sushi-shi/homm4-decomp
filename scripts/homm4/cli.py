@@ -43,6 +43,7 @@ GROUPS = (
         ("projects",       "build.projects",           "the game as a workspace of Visual C++ 6",         "--write: src/"),
         ("link-view",      "core.post_link",           "undo the edits made after linking",               "build/gen/"),
         ("clean",          "clean",                    "the source branch: ordinary C++ with its build",  "build/clean/; --publish: a branch"),
+        ("ripple",         "ripple",                   "carry a change outward through the branches",     "build/ripple/; the branches"),
     )),
     ("Steps of a build", (
         ("cc",             "compile.cc",               "compile one unit",                                "build/objdiff/base/"),

@@ -233,6 +233,15 @@ knows of them; `--write-readme` makes [their page](../todos/dropped-functions.md
       +-- debug-map --versions <-- our sources, with /Gr for the first two <--> orig/ru-1.0  orig/chs-1.1  orig/us-2.2
 ```
 
+Another program made from the same sources, `homm4 --image editor` ([images](images.md)), goes through the same steps with its own
+tables and its own folder in `build/`. One table is new there, because no map names the program's functions:
+
+```
+ retail/editor/functions.tsv  relocs.tsv  link-order.tsv
+ units.editor.toml --- cc --> editor/objdiff/base/UNIT.obj --- placements --write --> retail/editor/placements.tsv
+ retail/editor/placements-by-hand.tsv ------------------------------------------------------+--> claims, model: as above
+```
+
 Our source with the compiler of the Traditional Chinese edition beside that program, `homm4 second-target`
 ([how to read it](../matching/second-target.md)). The compiler and the program are pinned in `project.toml`, `[second_toolchain]` and
 `[inputs.cht-3_0]`; nothing else reads them:

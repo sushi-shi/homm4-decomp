@@ -1,0 +1,79 @@
+# Images: more than one program
+
+The repository rebuilds the game, `heroes4.exe`, and the campaign editor, `campaign_editor.exe`, which was compiled from the same
+sources and its own. Each program is an **image**. The game is the default image, `game`. Another image is a row of `[inputs]` in
+`config/project.toml` with `image = "KEY"`:
+
+```sh
+homm4 --image editor build --fast terrain
+homm4 --image editor placements --write
+homm4 --image editor census --write
+```
+
+`--image KEY` stands in front of the command. It sets `HOMM4_IMAGE`, which every step of the build inherits (`homm4.core.image`).
+Without it every command works on the game as before, and writes what it wrote before. The commands that know another image are
+`configure`, `build`, `status`, `cc`, `claims`, `model`, `delink`, `normalize`, `report`, `census`, `link-view` and `placements`;
+the others read tables that only the game has, and refuse.
+
+| Image | Program | Flags of its own objects |
+| --- | --- | --- |
+| `game` | `heroes4.exe` of Complete 3.0 | `/O2 /Ob2 /GX /GR /MT`, precompiled header |
+| `editor` | `campaign_editor.exe` of Complete 3.0 | `/O2 /Ob2 /GX /GR /MT /Gr`, no precompiled header in the sources it shares with the game |
+
+## Where an image keeps its state
+
+| What | Game | Another image |
+| --- | --- | --- |
+| Tables of the program | `config/retail/` | `config/retail/<image>/` |
+| Imported names | `config/symbols/` | `config/symbols/<image>/` |
+| Units and flags | `config/units.toml` | `config/units.<image>.toml` |
+| Ledger of the scores | `config/match_baseline.tsv` | `config/match_baseline.<image>.tsv` |
+| State of the link | `config/link_state.tsv` | `config/link_state.<image>.tsv` |
+| What the build makes | `build/{gen,objdiff,delink,pdb,link}` | `build/<image>/{gen,objdiff,delink,pdb,link}` |
+| Graph of the build | `build.ninja`, `build/fast.ninja` | `build/<image>/build.ninja`, `build/<image>/fast.ninja` |
+| Folder that the compiler sees | `C:\Work\game` | the `folder` of its row: `C:\Work\campaign_editor` |
+
+The compilers, the Wine prefix and the programs under `build/orig/` are shared. `homm4.core.image.path()` turns a path of the
+game into the one of the selected image, and returns it unchanged for the game. A table that somebody keeps by hand or imports
+(`names.tsv`, `unit-names.tsv`, `folds.tsv`, `post-link-edits.tsv`, `source-times.tsv`, the tables of `config/symbols/`) may be
+absent in another image and is then empty. The pages of the scores are the game's; `homm4 --image editor status update` writes
+the editor's ledger alone.
+
+## Sources
+
+One fact stands in one place. A source that both programs compile is one file, in `src/game` or `include/game`, and is compiled
+twice: `config/units.editor.toml` names it again, with the editor's flags. Its `VA` and `DATA_AT` lines are the game's and are
+not read for the editor. The editor's own sources stand in `src/campaign_editor` and `include/campaign_editor`, the name of the
+folder that its makers compiled in; there a plain `VA` line is the editor's address. The compiler sees the files of all four
+folders in one, as the makers had them, so no two of them may have the same name.
+
+## Where a shared source stands in the editor
+
+No map of the editor is known, so nothing lists its names. `homm4 --image editor placements --write` derives
+`config/retail/editor/placements.tsv` from the census and from our objects, compiled with the editor's flags. It does LINK's work
+backwards:
+
+| Evidence | What it means |
+| --- | --- |
+| `body` | Outside of its relocated fields the function has the bytes of exactly one function of the editor. One that fits several places is placed in its own unit if only one of them lies there. |
+| `table` | The initializers of a unit stand in the editor's table of initializers in the order of our object. |
+| `referent` | A field of a placed piece refers to the name: the editor's bytes in that field give the address. Every field has one voice, and a place needs more voices than any other. Only a piece whose other bytes the editor has is asked. |
+
+The claims of a shared source take their addresses from this table, and the model names from it what no claim names. Several of
+our names at one address are a function that LINK folded: the first is the name, the others are folds. A name that would have two
+addresses has none.
+
+The table is derived, so the order is: build the units, write the table, build again. Read the scores with this in mind: a
+variable that a single field refers to has its address from that field, so the field cannot differ. A function is compared byte
+for byte wherever it was placed.
+
+A function of a shared source that only the editor has, or that it compiled from another text, gets a row in
+`config/retail/editor/placements-by-hand.tsv` (`rva size kind name unit`), which goes before the derived table. `include/game/va.h` is read by every unit of the game, so it gets no macro for this.
+
+## The census of another image
+
+`homm4 --image editor census --write` reads the program alone, as for the game: `functions.tsv`, `relocs.tsv` and
+`runtime-map.tsv` in `config/retail/editor/`. The editor has no relocation table either. Two things differ from the game and are
+rules of the census now: a number of the data that looks like the address behind a call (the grey `0x606060`) starts no function
+when the function goes on behind it, and `SRCAND` (`0x008800C6`), which the editor pushes for `BitBlt`, is a number although it
+lies in the editor's data. `link-order.tsv` of the editor is kept by hand: [how its borders were found](../reference/campaign-editor.md).

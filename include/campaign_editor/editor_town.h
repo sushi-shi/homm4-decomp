@@ -57,8 +57,10 @@ public:
 	typedef std::vector<t_editor_ownable_timed_event>                                           t_timed_event_vector;
 	typedef std::vector<t_editor_ownable_triggerable_event>                                     t_triggerable_event_vector;
 
+	t_editor_town_base(t_editor_town_base const& other);
 	t_editor_town_base(std::string const& model_name);
 	t_editor_town_base(t_resource_cache<t_adv_object_model> const& model);
+	virtual ~t_editor_town_base();
 
 	static t_script_context get_script_context(int event); // of a built-in one
 
@@ -156,11 +158,22 @@ struct t_editor_town_base::t_data
 	t_ai_importance                   m_ai_importance;
 
 private:
+	bool read_ai_importance(std::streambuf& stream, int version);
 	bool read_buildings(std::streambuf& stream, int version);
+	bool read_built_in_events(std::streambuf& stream, int version);
 	bool read_continuous_events(std::streambuf& stream, int version);
+	bool read_garrison(std::streambuf& stream);
+	bool read_skills(std::streambuf& stream, int version);
+	bool read_timed_events(std::streambuf& stream, int version);
 	bool read_triggerable_and_continuous_events(std::streambuf& stream, int version);
 	bool read_triggerable_events(std::streambuf& stream, int version);
 	bool write_buildings(std::streambuf& stream) const;
+	bool write_built_in_events(std::streambuf& stream) const;
+	bool write_continuous_events(std::streambuf& stream) const;
+	bool write_garrison(std::streambuf& stream) const;
+	bool write_skills(std::streambuf& stream) const;
+	bool write_timed_events(std::streambuf& stream) const;
+	bool write_triggerable_events(std::streambuf& stream) const;
 }; // SIZE(t_editor_town_base::t_data, 0x144)
 
 class t_editor_town : public t_editor_town_base

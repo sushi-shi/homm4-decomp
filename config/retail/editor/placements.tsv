@@ -3056,6 +3056,7 @@ rva	size	kind	name	unit	evidence
 0xb1480	0x4b	function	??1?$t_typed_import_text_error@Vt_editor_random_temple@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_typed_import_text_error@Vt_editor_script_event@@Vt_import_text_error@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_typed_import_text_error@Vt_editor_sign@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@UAE@XZ	-	referent
+0xb1480	0x4b	function	??1?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1runtime_error@std@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1t_data_error@t_inflate_filter@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1t_import_text_error@@UAE@XZ	-	referent
@@ -3211,7 +3212,6 @@ rva	size	kind	name	unit	evidence
 0xd49a0	0x37	function	?_Ucopy@?$vector@Ut_default_hero@@V?$allocator@Ut_default_hero@@@std@@@std@@IAEPAUt_default_hero@@PBU3@0PAU3@@Z	-	referent
 0xd49e0	0x28	function	?_Ufill@?$vector@Ut_hero_biography@?%c:\work\campaign_editor\default_heroes.cpp@@V?$allocator@Ut_hero_biography@?%c:\work\campaign_editor\default_heroes.cpp@@@std@@@std@@IAEXPAUt_hero_biography@?%c:\work\campaign_editor\default_heroes.cpp@@IABU34@@Z	-	body
 0xd4a10	0x28	function	?_Ufill@?$vector@Ut_default_hero@@V?$allocator@Ut_default_hero@@@std@@@std@@IAEXPAUt_default_hero@@IABU3@@Z	-	referent
-0xd4a10	0x28	function	?_Ufill@?$vector@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@std@@@std@@IAEXPAV?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@IABV3@@Z	-	referent
 0xd4a40	0x130	function	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z	-	body
 0xd4b70	0x239	function	?fill@std@@YIXPAUt_hero_biography@?%c:\work\campaign_editor\default_heroes.cpp@@0ABU23@@Z	-	body
 0xd4db0	0x265	function	?copy_backward@std@@YIPAUt_hero_biography@?%c:\work\campaign_editor\default_heroes.cpp@@PAU23@00@Z	-	body
@@ -3468,6 +3468,7 @@ rva	size	kind	name	unit	evidence
 0x10c210	0x2cb	function	?insert@?$vector@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@std@@@std@@QAEXPAV?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@IABV3@@Z	-	referent
 0x10c4e0	0x282	function	?insert@?$vector@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@@std@@@std@@QAEXPAV?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@IABV3@@Z	-	body
 0x10d060	0x2e	function	?mismatch@std@@YI?AU?$pair@PBHPBH@1@PBH00@Z	-	body
+0x10e4e0	0x32	function	?copy_backward@std@@YIPAV?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@PAV2@00@Z	-	referent
 0x10eb70	0x1e	function	??_G?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@QAEPAXI@Z	-	referent
 0x10eb70	0x1e	function	??_G?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@QAEPAXI@Z	-	referent
 0x10eb90	0x32	function	?copy_backward@std@@YIPAV?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@PAV2@00@Z	-	referent
@@ -3636,6 +3637,7 @@ rva	size	kind	name	unit	evidence
 0x13a0e0	0x1e	function	??_G?$t_typed_import_text_error@Vt_editor_random_temple@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_typed_import_text_error@Vt_editor_script_event@@Vt_import_text_error@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_typed_import_text_error@Vt_editor_sign@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@UAEPAXI@Z	-	referent
+0x13a0e0	0x1e	function	??_G?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_Gruntime_error@std@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_Gt_data_error@t_inflate_filter@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_Gt_import_text_error@@UAEPAXI@Z	-	referent
@@ -6104,19 +6106,24 @@ rva	size	kind	name	unit	evidence
 0x1b8b50	0x4	function	?get_object@t_editor_ownable_stationary_adv_object@@UAEAAVt_editor_adv_object@@XZ	-	referent
 0x1b8b50	0x4	function	?get_object@t_editor_ownable_stationary_adv_object@@UBEABVt_editor_adv_object@@XZ	-	referent
 0x1b8b50	0x4	function	?get_object@t_editor_town_base@@UBEABVt_editor_adv_object@@XZ	-	referent
+0x1b8de0	0x161	function	??0?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@QAE@ABV0@@Z	-	referent
 0x1b9170	0x1a9	function	??1t_state@t_editor_town_base@@QAE@XZ	-	body
 0x1b9a80	0x2a	function	??_Gt_editor_town@@UAEPAXI@Z	-	body
 0x1b9ab0	0x5	function	??1t_editor_town@@UAE@XZ	-	referent
 0x1b9fb0	0x2a	function	??_Gt_editor_random_town@@UAEPAXI@Z	-	body
-0x1b9fe0	0x19	function	??1t_editor_random_town@@UAE@XZ	-	referent
+0x1b9fe0	0x19	function	??1t_editor_random_town@@UAE@XZ	-	body
 0x1ba000	0x1f	function	?get_linked_object_name@t_editor_random_shrine@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	-	referent
 0x1ba360	0x18	function	??C?$t_copy_on_write_ptr@Ut_data@t_editor_town_base@@@@QAEPAUt_data@t_editor_town_base@@XZ	-	referent
+0x1ba380	0x254	function	?resize@?$vector@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@std@@@std@@QAEXIABV?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@Z	-	body
+0x1ba5e0	0x63	function	??4reference@?$bitset@$0CL@@std@@QAEAAV012@_N@Z	-	body
 0x1ba650	0x26	function	??_G?$t_static_vector@W4t_building_state@t_editor_town_base@@$0CL@@@QAEPAXI@Z	-	body
+0x1ba680	0x1e	function	??_Gt_editor_army_troops@@QAEPAXI@Z	-	referent
 0x1ba6a0	0x25	function	?flip@?$bitset@$0CE@@std@@QAEAAV12@XZ	-	body
 0x1ba6d0	0x1c6	function	?insert@?$vector@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@std@@@std@@QAEPAV?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@PAV3@ABV3@@Z	-	body
 0x1ba8a0	0x17e	function	?insert@?$vector@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@@std@@@std@@QAEPAV?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@PAV3@ABV3@@Z	-	body
 0x1baa20	0x31	function	?test@?$bitset@$0CL@@std@@QBE_NI@Z	-	body
 0x1baa60	0x25	function	?_Tidy@?$bitset@$0CL@@std@@AAEXK@Z	-	body
+0x1baa90	0x28	function	?_Ufill@?$vector@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@std@@@std@@IAEXPAV?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@IABV3@@Z	-	referent
 0x1baac0	0xdc	function	?_Xran@?$bitset@$0CL@@std@@ABEXXZ	-	referent
 0x1baba0	0x28	function	?_Ufill@?$vector@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@std@@@std@@IAEXPAV?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@IABV3@@Z	-	body
 0x1babd0	0x28	function	?_Ufill@?$vector@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@@std@@@std@@IAEXPAV?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@IABV3@@Z	-	body
@@ -6136,9 +6143,12 @@ rva	size	kind	name	unit	evidence
 0x1bb1f0	0xc	function	??0?$t_static_vector@W4t_building_state@t_editor_town_base@@$0CL@@@QAE@XZ	-	body
 0x1bb200	0xd	function	??1?$t_static_vector@W4t_building_state@t_editor_town_base@@$0CL@@@QAE@XZ	-	body
 0x1bb210	0x163	function	?read@?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	-	body
+0x1bb380	0x2c	function	?put@@YIXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABG@Z	-	body
+0x1bb3b0	0x24	function	?fill@std@@YIXPAV?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@0ABV2@@Z	-	body
 0x1bb3e0	0x24	function	?fill@std@@YIXPAV?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@0ABV2@@Z	-	body
 0x1bb410	0x24	function	?fill@std@@YIXPAV?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@0ABV2@@Z	-	body
 0x1bb440	0x5	function	?_Destroy@std@@YIXPAV?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@@Z	-	referent
+0x1bb450	0x1e	function	??_G?$t_body@Ut_data@t_editor_town_base@@@copy_on_write_ptr_details@@QAEPAXI@Z	-	referent
 0x1bb470	0x17b	function	??1?$t_body@Ut_data@t_editor_town_base@@@copy_on_write_ptr_details@@QAE@XZ	-	body
 0x1bb5f0	0x17d	function	??1t_data@t_editor_town_base@@QAE@XZ	-	body
 0x1bb770	0x6b	function	?split@?$t_copy_on_write_ptr@Ut_data@t_editor_town_base@@@@AAEXXZ	-	body
@@ -9116,6 +9126,7 @@ rva	size	kind	name	unit	evidence
 0x344bb4	0x0	data	??_7t_editor_town_base@@6Bt_editor_adv_object@@@	-	referent
 0x344bd8	0x0	data	??_8t_editor_town_base@@7Bt_abstract_stationary_adv_object@@@	-	referent
 0x344be0	0x0	data	??_8t_editor_town_base@@7Bt_editor_adv_object@@@	-	referent
+0x344bec	0x0	data	??_7?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@6B@	-	referent
 0x344bfc	0x0	data	??_7t_editor_town@@6Bt_abstract_adv_object@@@	-	referent
 0x344c7c	0x0	data	??_7t_editor_town@@6Bt_editor_hero_holder@@@	-	referent
 0x344c84	0x0	data	??_7t_editor_town@@6Bt_editor_scriptable_object@@@	-	referent
@@ -11704,6 +11715,10 @@ rva	size	kind	name	unit	evidence
 0x37d758	0x0	data	??_R2t_editor_town_base@@8	-	referent
 0x37d788	0x0	data	??_R3t_editor_town_base@@8	-	referent
 0x37d798	0x0	data	??_R4t_editor_town_base@@6Bt_editor_adv_object@@@	-	referent
+0x37d7b0	0x0	data	??_R1A@?0A@A@?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@8	-	referent
+0x37d7c8	0x0	data	??_R2?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@8	-	referent
+0x37d7e0	0x0	data	??_R3?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@8	-	referent
+0x37d7f0	0x0	data	??_R4?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@6B@	-	referent
 0x37d808	0x0	data	??_R4t_editor_town@@6Bt_abstract_adv_object@@@	-	referent
 0x37d820	0x0	data	??_R4t_editor_town@@6Bt_editor_hero_holder@@@	-	referent
 0x37d838	0x0	data	??_R4t_editor_town@@6Bt_editor_scriptable_object@@@	-	referent
@@ -12308,6 +12323,9 @@ rva	size	kind	name	unit	evidence
 0x3c2348	0x0	data	__CT??_R0?AVt_read_failure@t_state@t_editor_town_base@@@81	-	referent
 0x3c2368	0x0	data	__CTA1?AVt_read_failure@t_state@t_editor_town_base@@	-	referent
 0x3c2370	0x0	data	__TI1?AVt_read_failure@t_state@t_editor_town_base@@	-	referent
+0x3c2550	0x0	data	__CT??_R0?AV?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@@8??0?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@QAE@ABV0@@Z28	-	referent
+0x3c2570	0x0	data	__CTA5?AV?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@	-	referent
+0x3c2588	0x0	data	__TI5?AV?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@	-	referent
 0x3c33a0	0x0	data	__CT??_R0?AV?$t_constructor_failure@Vt_elevation_tool_options_dialog@@Vruntime_error@std@@@@@8??0?$t_constructor_failure@Vt_elevation_tool_options_dialog@@Vruntime_error@std@@@@QAE@ABV0@@Z28	-	referent
 0x3c33c0	0x0	data	__CTA3?AV?$t_constructor_failure@Vt_elevation_tool_options_dialog@@Vruntime_error@std@@@@	-	referent
 0x3c33d0	0x0	data	__TI3?AV?$t_constructor_failure@Vt_elevation_tool_options_dialog@@Vruntime_error@std@@@@	-	referent
@@ -14285,6 +14303,7 @@ rva	size	kind	name	unit	evidence
 0x40d188	0x0	data	??_R0?AV?$t_typed_import_text_error@Vt_editor_sign@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@@8	-	referent
 0x40d210	0x0	data	??_R0?AV?$t_editor_adv_object_type_factory@Vt_editor_sign@@@@@8	-	referent
 0x40d258	0x0	data	??_R0?AVt_read_failure@t_state@t_editor_town_base@@@8	-	referent
+0x40d290	0x0	data	??_R0?AV?$t_typed_import_text_error@Vt_editor_town_base@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@@8	-	referent
 0x40d320	0x0	data	??_R0?AVt_editor_town@@@8	-	referent
 0x40d340	0x0	data	??_R0?AVt_editor_random_town@@@8	-	referent
 0x40d368	0x0	data	??_R0?AV?$t_editor_adv_object_type_factory@Vt_editor_town@@@@@8	-	referent

@@ -62,53 +62,11 @@ bool t_editor_town_base::t_data::read(std::streambuf& stream, int version)
 {
 	try
 	{
-		if (version >= 2)
-		{
-			if (!read_string16(stream, m_name))
-				return false;
-			if (get<unsigned char>(stream))
-			{
-				m_garrison.reset(new t_editor_army_troops);
-				if (!m_garrison->read(stream))
-					return false;
-			}
-		}
-		if (!read_buildings(stream, version))
+		if (version >= 2 && !(read_string16(stream, m_name) && read_garrison(stream))
+		    || !read_buildings(stream, version) || !read_built_in_events(stream, version) || !read_timed_events(stream, version)
+		    || !read_triggerable_and_continuous_events(stream, version) || !read_skills(stream, version)
+		    || !read_ai_importance(stream, version))
 			return false;
-		if (version >= 4)
-		{
-			for (t_built_in_event_vector::iterator event = m_built_in_events.begin(); event != m_built_in_events.end(); ++event)
-				if (!(version < 6 ? read_old_script_event(stream, *event) : event->read(stream)))
-					return false;
-		}
-		if (version >= 4)
-		{
-			m_timed_events.resize(get<unsigned short>(stream));
-
-			t_timed_event_vector::iterator end = m_timed_events.end();
-
-			for (t_timed_event_vector::iterator event = m_timed_events.begin(); event != end; ++event)
-				if (!(version < 6 ? read_old_timed_event(stream, *event) : event->read(stream)))
-					return false;
-		}
-		if (!read_triggerable_and_continuous_events(stream, version))
-			return false;
-		if (version < 7)
-		{
-			m_has_custom_skills = false;
-			m_allowed_skills = ~t_skill_set();
-			m_required_skills.reset();
-		}
-		else
-		{
-			m_has_custom_skills = get<bool>(stream);
-			if (m_has_custom_skills && (!m_allowed_skills.read(stream) || !m_required_skills.read(stream)))
-				return false;
-		}
-		if (version < 8)
-			m_ai_importance = k_ai_importance_normal;
-		else
-			m_ai_importance = t_ai_importance(get<unsigned char>(stream));
 		return true;
 	}
 	catch (t_streambuf_read_failure const&)
@@ -122,21 +80,9 @@ bool t_editor_town_base::t_data::write(std::streambuf& stream) const
 {
 	try
 	{
-		if (!write_string16(stream, m_name))
-			return false;
-		if (m_garrison.get() != 0)
-		{
-			put<bool>(stream, true);
-			if (!m_garrison->write(stream))
-				return false;
-		}
-		else
-			put<bool>(stream, false);
-		if (!write_buildings(stream) || !write_events(stream, m_built_in_events) || !write_vector(stream, m_timed_events)
-		    || !write_vector(stream, m_triggerable_events) || !write_vector(stream, m_continuous_events))
-			return false;
-		put<bool>(stream, m_has_custom_skills);
-		if (m_has_custom_skills && (!m_allowed_skills.write(stream) || !m_required_skills.write(stream)))
+		if (!write_string16(stream, m_name) || !write_garrison(stream) || !write_buildings(stream)
+		    || !write_built_in_events(stream) || !write_timed_events(stream) || !write_triggerable_events(stream)
+		    || !write_continuous_events(stream) || !write_skills(stream))
 			return false;
 		put<unsigned char>(stream, m_ai_importance);
 		return true;
@@ -157,23 +103,21 @@ bool t_editor_town_base::t_data::read_buildings(std::streambuf& stream, int vers
 	{
 		m_buildings.reset(new t_building_states);
 
-		t_building_states::iterator              state = m_buildings->begin();
+		t_building_states& buildings = *m_buildings;
 		std::bitset<k_town_building_count> const built_buildings = get_bitset<k_town_building_count>(stream);
 		std::bitset<k_town_building_count> const legal_buildings = get_bitset<k_town_building_count>(stream);
 
-		for (int building = 0; building < k_town_building_count; ++building, ++state)
+		for (int building = 0; building < k_town_building_count; ++building)
 		{
-			bool is_built = built_buildings.test(building);
-			bool is_legal = legal_buildings.test(building);
+			bool is_built = built_buildings[building];
+			bool is_legal = legal_buildings[building];
 
+			if (!is_legal && is_built)
+				return false;
 			if (!is_legal)
-			{
-				if (is_built)
-					return false;
-				*state = k_building_disabled;
-			}
+				buildings[building] = k_building_disabled;
 			else
-				*state = is_built ? k_building_built : k_building_not_built;
+				buildings[building] = is_built ? k_building_built : k_building_not_built;
 		}
 	}
 	else
@@ -285,14 +229,16 @@ bool t_editor_town_base::t_data::write_buildings(std::streambuf& stream) const
 	{
 		put<bool>(stream, true);
 
-		t_building_states::const_iterator  state = m_buildings->begin();
+		t_building_states const& buildings = *m_buildings;
 		std::bitset<k_town_building_count> built_buildings;
 		std::bitset<k_town_building_count> legal_buildings;
 
-		for (int building = 0; building < k_town_building_count; ++building, ++state)
+		for (int building = 0; building < k_town_building_count; ++building)
 		{
-			built_buildings.set(building, *state == k_building_built);
-			legal_buildings.set(building, *state != k_building_disabled);
+			t_building_state state = buildings[building];
+
+			built_buildings[building] = state == k_building_built;
+			legal_buildings[building] = state != k_building_disabled;
 		}
 		put_bitset(stream, built_buildings);
 		put_bitset(stream, legal_buildings);
@@ -300,8 +246,135 @@ bool t_editor_town_base::t_data::write_buildings(std::streambuf& stream) const
 	else
 	{
 		put<bool>(stream, false);
-		put<bool>(stream, m_has_fort);
+		put<unsigned char>(stream, m_has_fort);
 	}
+	return true;
+}
+
+bool t_editor_town_base::t_data::write_garrison(std::streambuf& stream) const
+{
+	if (m_garrison.get() != 0)
+	{
+		put<bool>(stream, true);
+		return m_garrison->write(stream);
+	}
+	put<bool>(stream, false);
+	return true;
+}
+
+bool t_editor_town_base::t_data::write_built_in_events(std::streambuf& stream) const
+{
+	t_built_in_event_vector::const_iterator const end = m_built_in_events.end();
+
+	for (t_built_in_event_vector::const_iterator event = m_built_in_events.begin(); event != end; ++event)
+		if (!event->write(stream))
+			return false;
+	return true;
+}
+
+bool t_editor_town_base::t_data::write_timed_events(std::streambuf& stream) const
+{
+	put<unsigned short>(stream, m_timed_events.size());
+
+	t_timed_event_vector::const_iterator const end = m_timed_events.end();
+
+	for (t_timed_event_vector::const_iterator event = m_timed_events.begin(); event != end; ++event)
+		if (!event->write(stream))
+			return false;
+	return true;
+}
+
+bool t_editor_town_base::t_data::write_triggerable_events(std::streambuf& stream) const
+{
+	put<unsigned short>(stream, m_triggerable_events.size());
+
+	t_triggerable_event_vector::const_iterator const end = m_triggerable_events.end();
+
+	for (t_triggerable_event_vector::const_iterator event = m_triggerable_events.begin(); event != end; ++event)
+		if (!event->write(stream))
+			return false;
+	return true;
+}
+
+bool t_editor_town_base::t_data::write_continuous_events(std::streambuf& stream) const
+{
+	put<unsigned short>(stream, m_continuous_events.size());
+
+	t_continuous_event_vector::const_iterator const end = m_continuous_events.end();
+
+	for (t_continuous_event_vector::const_iterator event = m_continuous_events.begin(); event != end; ++event)
+		if (!event->write(stream))
+			return false;
+	return true;
+}
+
+bool t_editor_town_base::t_data::write_skills(std::streambuf& stream) const
+{
+	put<bool>(stream, m_has_custom_skills);
+	return !m_has_custom_skills || m_allowed_skills.write(stream) && m_required_skills.write(stream);
+}
+
+bool t_editor_town_base::t_data::read_garrison(std::streambuf& stream)
+{
+	if (get<unsigned char>(stream))
+	{
+		m_garrison.reset(new t_editor_army_troops);
+		if (!m_garrison->read(stream))
+			return false;
+	}
+	return true;
+}
+
+bool t_editor_town_base::t_data::read_built_in_events(std::streambuf& stream, int version)
+{
+	if (version < 4)
+		return true;
+
+	t_built_in_event_vector::iterator const end = m_built_in_events.end();
+
+	for (t_built_in_event_vector::iterator event = m_built_in_events.begin(); event != end; ++event)
+		if (!(version < 6 ? read_old_script_event(stream, *event) : event->read(stream)))
+			return false;
+	return true;
+}
+
+bool t_editor_town_base::t_data::read_timed_events(std::streambuf& stream, int version)
+{
+	if (version < 4)
+		return true;
+	m_timed_events.resize(get<unsigned short>(stream));
+
+	t_timed_event_vector::iterator const end = m_timed_events.end();
+
+	for (t_timed_event_vector::iterator event = m_timed_events.begin(); event != end; ++event)
+		if (!(version < 6 ? read_old_timed_event(stream, *event) : event->read(stream)))
+			return false;
+	return true;
+}
+
+bool t_editor_town_base::t_data::read_skills(std::streambuf& stream, int version)
+{
+	if (version < 7)
+	{
+		m_has_custom_skills = false;
+		m_allowed_skills = ~t_skill_set();
+		m_required_skills.reset();
+	}
+	else
+	{
+		m_has_custom_skills = get<bool>(stream);
+		if (m_has_custom_skills && (!m_allowed_skills.read(stream) || !m_required_skills.read(stream)))
+			return false;
+	}
+	return true;
+}
+
+bool t_editor_town_base::t_data::read_ai_importance(std::streambuf& stream, int version)
+{
+	if (version < 8)
+		m_ai_importance = k_ai_importance_normal;
+	else
+		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
 	return true;
 }
 
@@ -321,20 +394,26 @@ bool t_editor_town_base::t_state::read(std::streambuf& stream)
 	return read(stream, version);
 }
 
+// Retail bug: a map that ends right behind the version lets the exception of get() out, where any
+// other error gives false.
 bool t_editor_town_base::t_state::read(std::streambuf& stream, int version)
 {
 	if (version < 0 || version > k_state_version)
 		return false;
 	m_owner = t_player_color(get<unsigned char>(stream));
-	if (m_owner < 0 || m_owner >= k_player_color_count)
-		return false;
-	return m_data->read(stream, version);
+	return m_owner >= 0 && m_owner < k_player_color_count && m_data->read(stream, version);
 }
 
 VA(0x005b8300, 0x8)
 t_script_context t_editor_town_base::get_script_context(int event)
 {
 	return k_built_in_event_context[event];
+}
+
+VA(0x005b8310, 0x134)
+t_editor_town_base::t_editor_town_base(t_editor_town_base const& other)
+	: t_editor_stationary_adv_object(other), t_editor_playable_adv_object(other), m_data(other.m_data)
+{
 }
 
 VA(0x005b8480, 0x166)
@@ -349,6 +428,11 @@ t_editor_town_base::t_editor_town_base(t_resource_cache<t_adv_object_model> cons
 {
 }
 
+VA(0x005b8760, 0x169)
+t_editor_town_base::~t_editor_town_base()
+{
+}
+
 VA(0x005b88d0, 0x16)
 void t_editor_town_base::enumerate_hero_names(t_editor_hero_name_enumeration_client& client) const
 {
@@ -359,8 +443,10 @@ void t_editor_town_base::enumerate_hero_names(t_editor_hero_name_enumeration_cli
 VA(0x005b88f0, 0xbf)
 void t_editor_town_base::enumerate_script_actions(t_editor_script_action_enumeration_client& client) const
 {
+	t_built_in_event_vector const& built_in_events = m_data->m_built_in_events;
+
 	for (int event = 0; event < k_town_scriptable_event_count; ++event)
-		client.receive(m_data->m_built_in_events[event].get_script(), k_built_in_event_context[event]);
+		client.receive(built_in_events[event].get_script(), get_script_context(event));
 	enumerate_scripts(client, m_data->m_timed_events, k_script_context_town);
 	enumerate_scripts(client, m_data->m_triggerable_events, k_script_context_town);
 	enumerate_scripts(client, m_data->m_continuous_events, k_script_context_town);
@@ -509,7 +595,14 @@ void t_editor_town_base::import_text(std::istream& stream)
 			::import_text(stream).swap(data.m_name);
 		if (data.m_garrison.get() != 0)
 			::import_text(stream, *data.m_garrison);
-		import_events(stream, data.m_built_in_events);
+
+		// Chosen for the match, not proven: a loop of its own for the built-in events. With
+		// import_events() for them too, the compiler has less left for the exception below.
+		t_built_in_event_vector&          built_in_events = data.m_built_in_events;
+		t_built_in_event_vector::iterator end = built_in_events.end();
+
+		for (t_built_in_event_vector::iterator event = built_in_events.begin(); event != end; ++event)
+			event->import_text(stream);
 		import_events(stream, data.m_timed_events);
 		import_events(stream, data.m_triggerable_events);
 		import_events(stream, data.m_continuous_events);

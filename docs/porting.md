@@ -621,6 +621,7 @@ this port's addition.
 | The copy of a picture whose lines lie wholly beside it (`t_bitmap_layer_16::copy`) | asks its vector for a negative number of rows, which the library takes for a small one | asks for none | today's library ends the program. It did when the computer attacked a town |
 | The cast in `t_counted_ptr` | a C cast, which Visual C++ 6.0 made with the class it had seen in full | `static_cast`, and the headers that were missing | where the class was only declared, Clang took the address as it was, 8 bytes off: the town hall showed wrong materials |
 | The buffer of a shared file | an array freed as one object | freed as an array | the two are different calls |
+| The end of the thread that loads a fight's animations (`t_sequence_loader`) | stopped after its queue, locks and signal are gone | stopped first | the resting thread's condition looks at the signal here, so a fight out of a saved game ended with a crash |
 | The logarithm of a speed of 0 in the options dialog | the smallest integer, by the conversion of x86 | the smallest integer, said so | no integer holds it; the text it goes to is replaced at once |
 
 ## Build and run

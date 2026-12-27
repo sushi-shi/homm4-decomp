@@ -110,6 +110,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Events of a hero in a mine or a garrison | Give a hero a timed, continuous or triggerable event and put him or her into a mine or a garrison ([process_timed_events](../src/game/ownable_garrisonable_adv_object.cpp)). | The events do not happen while the hero stands there. An army and a town ask their heroes. | They happen as in a town. |
 | Combat that was saved at the end of a day | Save during a combat that an army without an owner began at the end of the day, and load ([resume_turn](../src/game/adventure_map.cpp)). | After the combat the new day begins, but the first player gets nothing of what the end of a turn does for the next one: no timed events of the day, no caravans, no messages, no turn limit, no automatic save. | The first player of the new day begins the turn as always, if that player is at this computer. The armies without an owner still move once more with the movement they have left. |
 | Reward of a creature bank that fills again | Defeat the guards of a creature bank and come back when the first new creature stands there ([on_combat_end, set_reward](../src/game/creature_bank.cpp)). | The value of the old reward stays, so one bandit guards at least 1500 gold a month later. | The value goes with the guards, and the reward grows with the new ones up to that of a new bank and on as before. The artifacts of such a bank are drawn later and fewer, so the random numbers after its first defeat differ. A game saved while a bank fills again gives odd rewards there if the original loads it. |
+| Digging from a ship | Select a ship with all its movement and dig ([dig](../src/game/adventure_frame.cpp)). | Only bridges are forbidden: the ship digs a hole into the sea and loses the movement of the day. | Nothing happens. No text says why, because the game has none for it. |
 
 ## Interface
 
@@ -223,6 +224,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Font read twice | Read a [font](../src/game/font.cpp) into an object that has one. | Frees the array of characters as one object. The game never does that. | Frees it as an array. |
 | Reading past a buffer | Read on behind the end of a [memory buffer](../src/game/memory_buffer.cpp). | The list of blocks is a ring, so the first block comes again. | The end stays the end. |
 | File mode | Open a file with a mode that has neither `r` nor `w` ([t_os_file::open](../src/game/os_file.cpp)). | The access is whatever the variable happens to hold. No caller does that. | None. |
+| Memory of the Skeleton Transformer | Open the Skeleton Transformer ([t_creature_select_array_window](../src/game/skeleton_transformer_window.cpp)). | Each creature shown leaves a small block of memory behind. | The block is freed. |
 
 ## What stays
 

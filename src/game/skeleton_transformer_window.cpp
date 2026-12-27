@@ -172,6 +172,9 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 			button->enable(false);
 		point.x += ring->get_width();
 		items.push_back(*item);
+#if HOMM4_FIX_BUGS
+		delete item;
+#endif
 	}
 	set_size_from_children();
 }

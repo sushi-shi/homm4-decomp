@@ -1239,6 +1239,11 @@ void t_adventure_frame::dig()
 
 	t_adv_map_point position = army->get_position();
 
+#if HOMM4_FIX_BUGS
+	// A ship does not dig. The game has no text for that.
+	if (army->is_boat())
+		return;
+#endif
 	if (position.on_bridge)
 	{
 		ok_dialog(k_text_dig_on_bridge, false);

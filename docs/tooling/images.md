@@ -64,7 +64,9 @@ The claims of a shared source take their addresses from this table, and the mode
 our names at one address are a function that LINK folded: the first is the name, the others are folds. A name that would have two
 addresses has none.
 
-The table is derived, so the order is: build the units, write the table, build again. Read the scores with this in mind: a
+The table is derived, so the order is: build the units, write the table, build again. In a checkout that has not compiled every
+unit, `--write` lays its rows over the table and removes none; the whole table is written where all objects are. At a conflict of
+a merge take either side and write it again. Read the scores with this in mind: a
 variable that a single field refers to has its address from that field, so the field cannot differ. A function is compared byte
 for byte wherever it was placed.
 

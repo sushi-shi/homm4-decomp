@@ -23,6 +23,8 @@ the compiler orders the variables of a unit by its state.
                data
 
 A name that would have two addresses has none, and what the source claims itself has no row. Nothing here is a score.
+Where not every unit of the image is compiled, `--write` lays its rows over the table and removes none: the whole table is
+written where all objects are.
 """
 from __future__ import annotations
 
@@ -320,6 +322,13 @@ def main(argv: list[str] | None = None) -> int:
           f"the image's bytes at one place, {seeds['table']:,} initializers stand in its table")
     print(f"[placements] {len(functions):,} names of {len({row[0] for row in functions}):,} functions and "
           f"{len(rows) - len(functions):,} of data have a place; the voices for {placer.split:,} names did not agree")
+    if args.write and len(units) < len(sources()):
+        # A checkout with a few objects knows less than the table: its rows are laid over those that are there.
+        fresh = {(row[4], row[3]): row for row in rows}
+        kept = [(int(row["rva"], 16), int(row["size"], 16), row["kind"], row["name"], row["unit"], row["evidence"])
+                for row in tables.rows(TABLE) if (row["unit"], row["name"]) not in fresh]
+        print(f"[placements] not every unit is compiled here: {len(kept):,} rows of the table stay, {len(rows):,} are laid over it")
+        rows = sorted([*kept, *rows])
     if args.write:
         tsv.write(TABLE, ["rva", "size", "kind", "name", "unit", "evidence"],
                   ((f"{rva:#x}", f"{size:#x}", kind, name, unit, evidence) for rva, size, kind, name, unit, evidence in rows),

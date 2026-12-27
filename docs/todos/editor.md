@@ -29,11 +29,12 @@ editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`,
 [13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
 object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.
 
-**Open before this goes into the game's branch:** `choose_next_month_creature` of `adventure_map` (0x4d8ef0) is at 99.97 with what the
-editor's sources need in `include/game/static_vector.h` (`at()`, `==`, `!=`) and `include/game/copy_on_write_ptr.h` (`reset()`, `swap()`).
-It depends on how many names stand in front of it, like `dig` of `adventure_frame` and `set` of `new_map_dialog`. Measured on 27 December:
-11 spellings of the first header and 14 places in the second; each leaves at least one of the three. Every function that the editor
-still shows in a header of the game moves the number again, so count once when they are all there.
+**Open before this goes into the game's branch:** three functions of the game are at 99.97 to 99.98 with what the editor shows in
+`include/game/static_vector.h` (`at()`, `==`, `!=`) and `include/game/copy_on_write_ptr.h` (`reset()`, `swap()`):
+`choose_next_month_creature` of `adventure_map` (0x4d8ef0), `dig` of `adventure_frame` (0x4ac160) and `set` of `new_map_dialog`
+(0x7b1c60). They depend on how many names stand in front of them. The garrison proves that the body of `reset()` stands below its
+class. Other spellings only choose which of the three is left, and every function that the editor still shows in a header of the game
+moves the number again. So count once, when they are all there.
 
 ## How to go on
 

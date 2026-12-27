@@ -13,6 +13,11 @@ not proven. `orig/zconf.h` is the file of the release, and `zconf.h.patch` the d
 C++ 5.0 compiles to the same bytes, all 141 functions. Nothing of the vendor is in it. [Its README](smartheap-6.01/README.md) says
 what is proven and what is chosen.
 
+`objective-toolkit/` is for the Stingray Objective Toolkit, which the campaign editor is linked with (the `SEC*` classes). Its
+name and version are not settled yet, so the folder's name may change. For now it holds `resources/`: the toolkit's own dialogs,
+menus, toolbars and strings as `campaign_editor.exe` has them, **reconstructed** from the program as resource scripts that RC
+compiles to the same bytes. Nothing of the vendor is in it; its pictures come from the player's own file, as the editor's do.
+
 Bink and the Miles Sound System came with the game as DLLs. The folder has the version that the game used, and holds:
 
 - `orig/`: the closest public headers of the vendor, unmodified;

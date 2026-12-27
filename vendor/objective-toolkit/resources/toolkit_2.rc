@@ -1,4 +1,5 @@
-// Resources of the Stingray Objective Toolkit, as campaign_editor.exe has them. Written from the executable.
+// Resources of the Stingray Objective Toolkit as campaign_editor.exe has them, reconstructed from the executable: the toolkit's own
+// script is not at hand. The editor's script includes this file by its name.
 
 21217 BITMAP "res\\toolkit_21217.bmp"
 

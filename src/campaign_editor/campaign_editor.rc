@@ -7,7 +7,7 @@
 //
 // MFC's own resources come from its afxres.rc; the two names in front of it leave out what the editor does not have
 // (_AFX_NO_PROPERTY_RESOURCES could stand there too: the bytes are the same). The Objective Toolkit's own resources stand in
-// toolkit\*.rc: its script is not at hand, so they are written from the executable as well.
+// vendor/objective-toolkit/resources, reconstructed from the executable as well; that folder is on RC's INCLUDE.
 #include "afxres.h"
 #include "resource.h"
 
@@ -2501,10 +2501,10 @@ END
 #define _AFX_NO_TRACKER_RESOURCES
 #include "afxres.rc"
 
-#include "toolkit\\toolkit_1.rc"
+#include "toolkit_1.rc"
 
 1 TYPELIB "res\\campaign_editor.tlb"
 
-#include "toolkit\\toolkit_2.rc"
+#include "toolkit_2.rc"
 
-#include "toolkit\\toolkit_strings.rc"
+#include "toolkit_strings.rc"

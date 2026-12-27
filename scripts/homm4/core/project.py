@@ -71,6 +71,12 @@ def includes() -> list[Path]:
     return [ROOT / path for path in table["build"]["includes"]]
 
 
+@cache
+def toolchain_includes() -> list[str]:
+    """Folders of the compiler's own tree that the units of the manifest search behind its headers: MFC's, for the editor."""
+    return tomllib.loads(MANIFEST.read_text())["build"].get("toolchain_includes", [])
+
+
 def find_ci(directory: Path, name: str) -> Path:
     """The file of this name in any case: the discs spell names in capitals."""
     for path in directory.iterdir():

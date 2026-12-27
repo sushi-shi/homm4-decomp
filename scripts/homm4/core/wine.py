@@ -69,7 +69,19 @@ def links() -> dict[str, Path]:
     for compiler in SPEC["toolchain"]["compilers"]:
         home = "Program Files/Microsoft Visual Studio" if compiler == SPEC["toolchain"]["default"] else compiler
         table[f"{home}/VC98/Include"] = toolchain(compiler) / "include"
+        if (mfc := toolchain(compiler) / "mfc/INCLUDE").is_dir():
+            table[f"{home}/VC98/MFC/Include"] = mfc
     return table
+
+
+def link() -> None:
+    """Make the links of `links` in the prefix; one that is right is never touched."""
+    for name, place in links().items():
+        at = PREFIX / "drive_c" / name
+        at.parent.mkdir(parents=True, exist_ok=True)
+        if not (at.is_symlink() and at.readlink() == place):
+            at.unlink(missing_ok=True)
+            at.symlink_to(place)
 
 
 def places() -> list[tuple[str, Path]]:
@@ -83,6 +95,8 @@ def gather() -> None:
     folder = PREFIX / "drive_c" / GAME
     with (PREFIX / f"{Path(GAME).name}.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        if not image.IS_GAME:           # a prefix from before the image had folders of its own
+            link()
         wanted: dict[str, str] = {}
         for ours in GAME_FOLDERS:
             for name in os.listdir(ours):

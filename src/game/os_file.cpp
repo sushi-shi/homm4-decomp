@@ -59,11 +59,17 @@ bool t_os_file::close()
 	return true;
 }
 
+// The game also asks a file that could not be opened, as the first of its archives, which only a patch brings.
+// Windows answers such a handle with a failure, and so do these four.
 i32 t_os_file::filesize()
 {
 	FILE* handle = m_handle;
-	i32   position = ftell(handle);
-	i32   result;
+
+	if (handle == 0)
+		return -1;
+
+	i32 position = ftell(handle);
+	i32 result;
 
 	if (fseek(handle, 0, SEEK_END) != 0)
 		return -1;
@@ -86,7 +92,7 @@ i32 t_os_file::seek(i32 offset, int origin)
 	default:
 		return -1;
 	}
-	if (fseek(handle, offset, origin) != 0)
+	if (handle == 0 || fseek(handle, offset, origin) != 0)
 		return 1;
 	return 0;
 }
@@ -96,6 +102,8 @@ u32 t_os_file::read(void* data, u32 size, u32 count)
 {
 	FILE* handle = m_handle;
 
+	if (handle == 0)
+		return 0;
 	return fread(data, 1, size * count, handle);
 }
 
@@ -103,6 +111,8 @@ u32 t_os_file::write(void const* data, u32 size, u32 count)
 {
 	FILE* handle = m_handle;
 
+	if (handle == 0)
+		return 0;
 	return fwrite(data, 1, size * count, handle);
 }
 

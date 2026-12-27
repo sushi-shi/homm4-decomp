@@ -197,7 +197,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_town` (our name) | `0x5b6a60` | 116 | 19,114 | 89 | 16,653 | 7 | 1,432 | 71 |
 | `editor_artifact` | `0x563d00` | 775 | 38,206 | 247 | 3,086 | 526 | 35,058 | 72 |
 | `editor_scenario_cut_scene_info` (our name) | `0x58ae60` | 216 | 41,194 | 207 | 40,299 | 6 | 773 | 204 |
-| `editor_adventure_map` | `0x544d30` | 634 | 104,805 | 363 | 80,800 | 164 | 18,474 | 481 |
+| `editor_adventure_map` (our name) | `0x544f50` | 634 | 104,805 | 363 | 80,800 | 164 | 18,474 | 481 |
 
 ## map window, its tools and palettes
 

@@ -140,7 +140,8 @@ editor_adv_object	0x13e950	-	ours
 editor_adv_object_io	0x13eae0	-	class
 editor_adv_object_type_factory	0x1404e0	-	ours
 editor_adv_object_visitor	0x144210	-	ours
-editor_adventure_map	0x144d30	-	class
+editor_adv_spell_artifact	0x144510	-	ours
+editor_adventure_map	0x144f50	-	class
 editor_army	0x15f880	-	class
 editor_army_stack	0x162450	-	ours
 editor_army_stack_equivalent	0x162c70	-	class

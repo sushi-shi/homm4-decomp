@@ -7612,50 +7612,50 @@ rva	tier	kind	unit	name	proof
 0x1444e0	B	ordinary	editor_adv_object_visitor	t_editor_adv_object_visitor::virtual_7	type information: slot 7 of the table; the member's name is ours
 0x1444f0	B	ordinary	editor_adv_object_visitor	t_editor_adv_object_visitor::virtual_5	type information: slot 5 of the table; the member's name is ours
 0x144500	-	ordinary	editor_adv_object_visitor	-	-
-0x144510	A	init	editor_adv_object_visitor	editor_adv_object_visitor$init1	the table of initializers
-0x144530	-	init	editor_adv_object_visitor	-	-
-0x144540	-	init	editor_adv_object_visitor	-	-
-0x144590	A	init	editor_adv_object_visitor	editor_adv_object_visitor$init2	the table of initializers
-0x1445b0	-	init	editor_adv_object_visitor	-	-
-0x1445c0	B	ordinary	editor_adv_object_visitor	t_editor_adv_spell_artifact::virtual_1	type information: slot 1 of the table; the member's name is ours
-0x1445f0	B	ordinary	editor_adv_object_visitor	t_editor_adv_spell_artifact::virtual_0	type information: slot 0 of the table; the member's name is ours
-0x144620	B	ordinary	editor_adv_object_visitor	t_editor_adv_spell_artifact::virtual_5_at_24	type information: slot 5 of the table at offset 24; the member's name is ours
-0x144750	B	ordinary	editor_adv_object_visitor	t_editor_adv_spell_artifact::virtual_3	type information: slot 3 of the table; the member's name is ours
-0x144880	B	ordinary	editor_adv_object_visitor	t_editor_adv_spell_artifact::virtual_6	type information: slot 6 of the table; the member's name is ours
-0x144970	B	ordinary	editor_adv_object_visitor	t_editor_adv_spell_artifact::virtual_7	type information: slot 7 of the table; the member's name is ours
-0x144a40	-	init	editor_adv_object_visitor	-	-
-0x144aa0	B	inline	editor_adv_object_visitor	?$t_editor_adv_object_type_factory@Vt_editor_adv_spell_artifact::virtual_0	type information: slot 0 of the table; the member's name is ours
-0x144bc0	B	ordinary	editor_adv_object_visitor	t_editor_adv_object::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x144c00	B	inline	editor_adv_object_visitor	?$t_editor_adv_object_type_factory@Vt_editor_adv_spell_artifact::virtual_1	type information: slot 1 of the table; the member's name is ours
-0x144d10	A	init	editor_adv_object_visitor	editor_adv_object_visitor$tinit1	the table of initializers; of template statics
-0x144d30	A	ordinary	editor_adventure_map	t_editor_adv_spell_artifact::{deleting destructor}	type information: a slot of its table
-0x144d40	A	inline	editor_adventure_map	t_editor_adv_spell_artifact::{deleting destructor}	type information: a slot of its table
-0x144d70	-	ordinary	editor_adventure_map	-	-
-0x144dc0	A	thunk	editor_adventure_map	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd760
-0x144dd0	A	thunk	editor_adventure_map	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd740
-0x144de0	A	thunk	editor_adventure_map	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{4}'	a thunk: it jumps to the function at 0xd780
-0x144df0	B	ordinary	editor_adventure_map	t_editor_adv_spell_artifact::virtual_5_at_24	type information: slot 5 of the table at offset 24; the member's name is ours
-0x144e00	A	thunk	editor_adventure_map	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd820
-0x144e10	A	thunk	editor_adventure_map	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd7c0
-0x144e20	A	thunk	editor_adventure_map	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd910
-0x144e30	A	thunk	editor_adventure_map	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd880
-0x144e40	A	thunk	editor_adventure_map	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xda20
-0x144e50	A	thunk	editor_adventure_map	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd990
-0x144e60	C	thunk	editor_adventure_map	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{4}'	a thunk: it jumps to the function at 0xdaa0
-0x144e70	A	thunk	editor_adventure_map	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{4}'	a thunk: it jumps to the function at 0xdea0
-0x144e80	A	thunk	editor_adventure_map	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{4}'	a thunk: it jumps to the function at 0xde00
-0x144e90	A	thunk	editor_adventure_map	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{4}'	a thunk: it jumps to the function at 0xdfa0
-0x144ea0	A	thunk	editor_adventure_map	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{4}'	a thunk: it jumps to the function at 0xdf80
-0x144eb0	A	thunk	editor_adventure_map	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{4}'	a thunk: it jumps to the function at 0xe000
-0x144ec0	A	thunk	editor_adventure_map	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe020
-0x144ed0	A	thunk	editor_adventure_map	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe0b0
-0x144ee0	A	thunk	editor_adventure_map	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe060
-0x144ef0	A	thunk	editor_adventure_map	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe130
-0x144f00	A	thunk	editor_adventure_map	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{4}'	a thunk: it jumps to the function at 0xe1c0
-0x144f10	A	thunk	editor_adventure_map	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe1d0
-0x144f20	A	thunk	editor_adventure_map	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe250
-0x144f30	A	thunk	editor_adventure_map	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe290
-0x144f40	A	thunk	editor_adventure_map	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe2d0
+0x144510	A	init	editor_adv_spell_artifact	editor_adv_spell_artifact$init1	the table of initializers
+0x144530	-	init	editor_adv_spell_artifact	-	-
+0x144540	-	init	editor_adv_spell_artifact	-	-
+0x144590	A	init	editor_adv_spell_artifact	editor_adv_spell_artifact$init2	the table of initializers
+0x1445b0	-	init	editor_adv_spell_artifact	-	-
+0x1445c0	B	ordinary	editor_adv_spell_artifact	t_editor_adv_spell_artifact::virtual_1	type information: slot 1 of the table; the member's name is ours
+0x1445f0	B	ordinary	editor_adv_spell_artifact	t_editor_adv_spell_artifact::virtual_0	type information: slot 0 of the table; the member's name is ours
+0x144620	B	ordinary	editor_adv_spell_artifact	t_editor_adv_spell_artifact::virtual_5_at_24	type information: slot 5 of the table at offset 24; the member's name is ours
+0x144750	B	ordinary	editor_adv_spell_artifact	t_editor_adv_spell_artifact::virtual_3	type information: slot 3 of the table; the member's name is ours
+0x144880	B	ordinary	editor_adv_spell_artifact	t_editor_adv_spell_artifact::virtual_6	type information: slot 6 of the table; the member's name is ours
+0x144970	B	ordinary	editor_adv_spell_artifact	t_editor_adv_spell_artifact::virtual_7	type information: slot 7 of the table; the member's name is ours
+0x144a40	-	init	editor_adv_spell_artifact	-	-
+0x144aa0	B	inline	editor_adv_spell_artifact	?$t_editor_adv_object_type_factory@Vt_editor_adv_spell_artifact::virtual_0	type information: slot 0 of the table; the member's name is ours
+0x144bc0	B	ordinary	editor_adv_spell_artifact	t_editor_adv_object::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x144c00	B	inline	editor_adv_spell_artifact	?$t_editor_adv_object_type_factory@Vt_editor_adv_spell_artifact::virtual_1	type information: slot 1 of the table; the member's name is ours
+0x144d10	A	init	editor_adv_spell_artifact	editor_adv_spell_artifact$tinit1	the table of initializers; of template statics
+0x144d30	A	ordinary	editor_adv_spell_artifact	t_editor_adv_spell_artifact::{deleting destructor}	type information: a slot of its table
+0x144d40	A	inline	editor_adv_spell_artifact	t_editor_adv_spell_artifact::{deleting destructor}	type information: a slot of its table
+0x144d70	-	ordinary	editor_adv_spell_artifact	-	-
+0x144dc0	A	thunk	editor_adv_spell_artifact	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd760
+0x144dd0	A	thunk	editor_adv_spell_artifact	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd740
+0x144de0	A	thunk	editor_adv_spell_artifact	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{4}'	a thunk: it jumps to the function at 0xd780
+0x144df0	B	ordinary	editor_adv_spell_artifact	t_editor_adv_spell_artifact::virtual_5_at_24	type information: slot 5 of the table at offset 24; the member's name is ours
+0x144e00	A	thunk	editor_adv_spell_artifact	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd820
+0x144e10	A	thunk	editor_adv_spell_artifact	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd7c0
+0x144e20	A	thunk	editor_adv_spell_artifact	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd910
+0x144e30	A	thunk	editor_adv_spell_artifact	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd880
+0x144e40	A	thunk	editor_adv_spell_artifact	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xda20
+0x144e50	A	thunk	editor_adv_spell_artifact	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xd990
+0x144e60	C	thunk	editor_adv_spell_artifact	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{4}'	a thunk: it jumps to the function at 0xdaa0
+0x144e70	A	thunk	editor_adv_spell_artifact	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{4}'	a thunk: it jumps to the function at 0xdea0
+0x144e80	A	thunk	editor_adv_spell_artifact	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{4}'	a thunk: it jumps to the function at 0xde00
+0x144e90	A	thunk	editor_adv_spell_artifact	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{4}'	a thunk: it jumps to the function at 0xdfa0
+0x144ea0	A	thunk	editor_adv_spell_artifact	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{4}'	a thunk: it jumps to the function at 0xdf80
+0x144eb0	A	thunk	editor_adv_spell_artifact	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{4}'	a thunk: it jumps to the function at 0xe000
+0x144ec0	A	thunk	editor_adv_spell_artifact	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe020
+0x144ed0	A	thunk	editor_adv_spell_artifact	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe0b0
+0x144ee0	A	thunk	editor_adv_spell_artifact	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe060
+0x144ef0	A	thunk	editor_adv_spell_artifact	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe130
+0x144f00	A	thunk	editor_adv_spell_artifact	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{4}'	a thunk: it jumps to the function at 0xe1c0
+0x144f10	A	thunk	editor_adv_spell_artifact	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe1d0
+0x144f20	A	thunk	editor_adv_spell_artifact	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe250
+0x144f30	A	thunk	editor_adv_spell_artifact	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe290
+0x144f40	A	thunk	editor_adv_spell_artifact	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{4}'	a thunk: it jumps to the function at 0xe2d0
 0x144f50	A	init	editor_adventure_map	editor_adventure_map$init1	the table of initializers
 0x144f70	A	init	editor_adventure_map	editor_adventure_map$init2	the table of initializers
 0x144f90	B	init	editor_adventure_map	k_default_loss_condition$ctor	shared with the game: the same code as its function

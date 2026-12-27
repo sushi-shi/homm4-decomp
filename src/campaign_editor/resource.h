@@ -11,6 +11,7 @@
 
 // Dialogs, and the controls that the sources name. Developer Studio counts them on by itself, so a
 // number can belong to controls of several dialogs.
+#define IDD_NEW_CAMPAIGN                             252
 #define IDD_SHRINE_PROPERTIES                        257
 #define IDD_OWNABLE_PROPERTIES                       258
 #define IDD_SELECT_SPELL                             260
@@ -26,8 +27,14 @@
 #define IDD_OWNABLE_OWNER                            383
 #define IDD_LINKED_OBJECT_LINK                       392
 #define IDD_PATROL_INFO                              400
+#define IDD_NEW_MAP                                  403
 #define IDD_ENTER_STRING                             412
 
+#define IDC_NEW_MAP_SMALL                            1000
+#define IDC_NEW_MAP_MEDIUM                           1001
+#define IDC_NEW_MAP_LARGE                            1002
+#define IDC_NEW_MAP_EXTRA_LARGE                      1003
+#define IDC_NEW_MAP_TWO_LEVEL                        1004
 #define IDC_SPELLS                                   1017
 #define IDC_OWNER_NO_PLAYER                          1020
 #define IDC_OWNER_RED                                1021
@@ -37,9 +44,13 @@
 #define IDC_OWNER_PURPLE                             1025
 #define IDC_OWNER_TEAL                               1026
 #define IDC_NAME                                     1028
+#define IDC_NEW_EVENT                                1037
+#define IDC_REMOVE_EVENT                             1038
+#define IDC_REMOVE_ALL_EVENTS                        1039
 #define IDC_PANE                                     1041
 #define IDC_SELECT_SKILL_SKILLS                      1067
 #define IDC_SELECT_SKILL_BASIC                       1068
+#define IDC_EDIT_EVENT                               1076
 #define IDC_PATROL_GUARD                             1093
 #define IDC_PATROL_WANDER                            1094
 #define IDC_PATROL_RADIUS_SLIDER                     1095
@@ -52,6 +63,7 @@
 #define IDC_RANDOM_NAME                              1182
 #define IDC_CUSTOM_NAME                              1183
 #define IDC_DELETION_MARKER_NAME                     1185
+#define IDC_EVENT_LIST                               1194
 #define IDC_EVENT_NAME                               1195
 #define IDC_MESSAGE                                  1251
 #define IDC_LINK_TOWN_NAME                           1256
@@ -61,6 +73,8 @@
 #define IDC_LINK_PLAYER_COLOR                        1260
 #define IDC_SKILLS                                   1261
 #define IDC_OBELISK_MARKER_RADIUS                    1264
+#define IDC_NEW_CAMPAIGN_SINGLE_SCENARIO             1363
+#define IDC_NEW_CAMPAIGN_MULTI_SCENARIO              1364
 #define IDC_ENTER_STRING_PROMPT                      1398
 #define IDC_ENTER_STRING_TEXT                        1399
 

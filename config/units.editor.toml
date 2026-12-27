@@ -209,6 +209,11 @@ source = "src/game/building_traits.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "built_in_event_list_dialog"
+source = "src/campaign_editor/built_in_event_list_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "cache_base"
 source = "src/game/cache_base.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -677,6 +682,16 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 unit = "mini_map_renderer"
 source = "src/game/mini_map_renderer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "named_event_list_dialog"
+source = "src/campaign_editor/named_event_list_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "new_campaign_dialog"
+source = "src/campaign_editor/new_campaign_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "obelisk_reward_type"

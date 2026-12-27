@@ -1409,9 +1409,9 @@ t_multi_scenario_campaign_doc_body_viewer	campaign_view	-	-	at least 0x4: its ta
 t_multi_scenario_campaign_window@`campaign_view`	campaign_view	t_campaign_window@`campaign_view`@0 t_multi_scenario_campaign_doc_body_viewer@92	-	at least 0x60: its tables and bases	0:50 60:2 64:5 68:19 92:5	14
 t_name_page@`edit_campaign_properties`	edit_campaign_properties	CPropertyPage@0	-	at least 0x4: its tables and bases	0:60	0
 t_named_event_list_dialog_base	edit_adventure_map	CDialog@0	0x15c	new at 0x4ecdaa	0:59	0
-t_new_campaign_dialog	new_map_dialog	t_new_map_dialog_base@0	-	at least 0x4: its tables and bases	0:52	0
-t_new_map_dialog	new_map_dialog	t_new_map_dialog_base@0	-	at least 0x4: its tables and bases	0:52	0
-t_new_map_dialog_base	new_map_dialog	CDialog@0	-	at least 0x4: its tables and bases	0:52	0
+t_new_campaign_dialog	new_campaign_dialog	t_new_map_dialog_base@0	-	at least 0x4: its tables and bases	0:52	0
+t_new_map_dialog	new_campaign_dialog	t_new_map_dialog_base@0	-	at least 0x4: its tables and bases	0:52	0
+t_new_map_dialog_base	new_campaign_dialog	CDialog@0	-	at least 0x4: its tables and bases	0:52	0
 t_numeric_literal_dialog@`create_script_expression`	create_script_expression	?$t_expression_dialog@Vt_editor_script_numeric_expression@@@`create_script_expression`@0	-	at least 0x124: its tables and bases	0:53	1
 t_obelisk_page@`edit_adventure_map`	edit_adventure_map	CPropertyPage@0	-	at least 0x4: its tables and bases	0:60	11
 t_obstacle_brush_customize_page	object_thumbnail_cache	CPropertyPage@0	-	at least 0x4: its tables and bases	0:60	0

@@ -12606,26 +12606,26 @@ rva	tier	kind	unit	name	proof
 0x1ffeb0	-	ordinary	unit_1ffd50	-	-
 0x1fff20	A	init	unit_1ffd50	unit_1ffd50$tinit1	the table of initializers; of template statics
 0x1fff40	A	init	unit_1fff40	unit_1fff40$tinit1	the table of initializers; of template statics
-0x1fff60	A	ordinary	unit_1fff60	t_named_event_list_dialog_base::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
-0x1fff70	A	init	unit_1fff60	unit_1fff60$tinit1	the table of initializers; of template statics
-0x1fff90	B	thunk	new_map_dialog	?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits::on_1038_clicked	message map: WM_COMMAND BN_CLICKED, control 1038; the name is ours; 9 entries name it
-0x1fffa0	B	thunk	new_map_dialog	?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits::on_remove_all_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1039, whose text key is %remove_all_button; the name is ours; 9 entries name it
-0x1fffb0	B	thunk	new_map_dialog	?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits::on_1194_sel_change	message map: WM_COMMAND SELCHANGE, control 1194; the name is ours; 9 entries name it
-0x1fffc0	B	thunk	new_map_dialog	?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits::on_v_key_to_item	message map: 0x2e; the name is ours; 9 entries name it
-0x1fffd0	B	thunk	new_map_dialog	?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits::on_1194_dbl_clk	message map: WM_COMMAND DBLCLK, control 1194; the name is ours; 9 entries name it
-0x1fffe0	A	inline	new_map_dialog	t_new_map_dialog_base::{deleting destructor}	type information: a slot of its table
-0x200000	-	inline	new_map_dialog	-	-
-0x200060	A	ordinary	new_map_dialog	t_new_map_dialog_base::DoDataExchange	type information: slot 33 of the table, CDialog's DoDataExchange by MFC's table
-0x200090	A	ordinary	new_map_dialog	t_new_map_dialog_base::OnInitDialog	type information: slot 47 of the table, CDialog's OnInitDialog by MFC's table
-0x2000d0	A	ordinary	new_map_dialog	t_new_map_dialog_base::OnOK	type information: slot 49 of the table, CDialog's OnOK by MFC's table
-0x200110	-	ordinary	new_map_dialog	-	-
-0x200230	A	inline	new_map_dialog	t_new_map_dialog::{deleting destructor}	type information: a slot of its table
-0x200250	-	ordinary	new_map_dialog	-	-
-0x200380	A	inline	new_map_dialog	t_new_campaign_dialog::{deleting destructor}	type information: a slot of its table
-0x2003a0	A	ordinary	new_map_dialog	t_new_campaign_dialog::DoDataExchange	type information: slot 33 of the table, CDialog's DoDataExchange by MFC's table
-0x2003e0	A	ordinary	new_map_dialog	t_new_campaign_dialog::OnInitDialog	type information: slot 47 of the table, CDialog's OnInitDialog by MFC's table
-0x200430	A	ordinary	new_map_dialog	t_new_campaign_dialog::OnOK	type information: slot 49 of the table, CDialog's OnOK by MFC's table
-0x200480	A	init	new_map_dialog	new_map_dialog$tinit1	the table of initializers; of template statics
+0x1fff60	A	ordinary	named_event_list_dialog	t_named_event_list_dialog_base::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
+0x1fff70	A	init	named_event_list_dialog	named_event_list_dialog$tinit1	the table of initializers; of template statics
+0x1fff90	B	thunk	named_event_list_dialog	?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits::on_1038_clicked	message map: WM_COMMAND BN_CLICKED, control 1038; the name is ours; 9 entries name it
+0x1fffa0	B	thunk	named_event_list_dialog	?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits::on_remove_all_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1039, whose text key is %remove_all_button; the name is ours; 9 entries name it
+0x1fffb0	B	thunk	named_event_list_dialog	?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits::on_1194_sel_change	message map: WM_COMMAND SELCHANGE, control 1194; the name is ours; 9 entries name it
+0x1fffc0	B	thunk	named_event_list_dialog	?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits::on_v_key_to_item	message map: 0x2e; the name is ours; 9 entries name it
+0x1fffd0	B	thunk	named_event_list_dialog	?$t_named_event_list_dialog@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits::on_1194_dbl_clk	message map: WM_COMMAND DBLCLK, control 1194; the name is ours; 9 entries name it
+0x1fffe0	A	inline	new_campaign_dialog	t_new_map_dialog_base::{deleting destructor}	type information: a slot of its table
+0x200000	-	inline	new_campaign_dialog	-	-
+0x200060	A	ordinary	new_campaign_dialog	t_new_map_dialog_base::DoDataExchange	type information: slot 33 of the table, CDialog's DoDataExchange by MFC's table
+0x200090	A	ordinary	new_campaign_dialog	t_new_map_dialog_base::OnInitDialog	type information: slot 47 of the table, CDialog's OnInitDialog by MFC's table
+0x2000d0	A	ordinary	new_campaign_dialog	t_new_map_dialog_base::OnOK	type information: slot 49 of the table, CDialog's OnOK by MFC's table
+0x200110	-	ordinary	new_campaign_dialog	-	-
+0x200230	A	inline	new_campaign_dialog	t_new_map_dialog::{deleting destructor}	type information: a slot of its table
+0x200250	-	ordinary	new_campaign_dialog	-	-
+0x200380	A	inline	new_campaign_dialog	t_new_campaign_dialog::{deleting destructor}	type information: a slot of its table
+0x2003a0	A	ordinary	new_campaign_dialog	t_new_campaign_dialog::DoDataExchange	type information: slot 33 of the table, CDialog's DoDataExchange by MFC's table
+0x2003e0	A	ordinary	new_campaign_dialog	t_new_campaign_dialog::OnInitDialog	type information: slot 47 of the table, CDialog's OnInitDialog by MFC's table
+0x200430	A	ordinary	new_campaign_dialog	t_new_campaign_dialog::OnOK	type information: slot 49 of the table, CDialog's OnOK by MFC's table
+0x200480	A	init	new_campaign_dialog	new_campaign_dialog$tinit1	the table of initializers; of template statics
 0x2004a0	A	init	unit_2004a0	unit_2004a0$init1	the table of initializers
 0x2004c0	-	init	unit_2004a0	-	-
 0x2005a0	-	init	unit_2004a0	-	-

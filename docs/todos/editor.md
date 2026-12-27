@@ -85,7 +85,7 @@ The order that came out of the first 15 objects:
 | `editor_adv_artifact` (our name) | `0x53e330` | 13 | 1,149 | 4 | 376 | 2 | 472 | 3 |
 | `eraser_tool_options_dialog` (our name) | `0x5bf0f0` | 12 | 1,156 | 9 | 748 | 1 | 346 | 4 |
 | `editor_ownable_scriptable_stationary_adv_object` (our name) | `0x581750` | 15 | 1,190 | 11 | 1,117 | 1 | 25 | 1 |
-| `new_map_dialog` (our name) | `0x5fff90` | 18 | 1,196 | 8 | 946 | 1 | 88 | 3 |
+| `new_campaign_dialog` (our name) | `0x5fffe0` | 13 | 1,196 | 8 | 946 | 1 | 88 | 3 |
 | `edit_obelisk_marker` | `0x527f60` | 9 | 1,208 | 7 | 1,146 | 0 | 0 | 3 |
 | `editor_ownable_scriptable_stationary_adv_object_events_page` (our name) | `0x581c10` | 5 | 1,259 | 4 | 1,227 | 0 | 0 | 1 |
 | `fixed_size_docking_frame` (our name) | `0x5c22c0` | 10 | 1,336 | 4 | 769 | 1 | 346 | 2 |
@@ -257,7 +257,7 @@ The order that came out of the first 15 objects:
 | `unit_215c30` | `0x615c30` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_218690` | `0x618690` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_22cf40` | `0x62cf40` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
-| `unit_1fff60` | `0x5fff60` | 2 | 38 | 1 | 6 | 0 | 0 | 0 |
+| `named_event_list_dialog` (our name) | `0x5fff60` | 7 | 38 | 1 | 6 | 0 | 0 | 0 |
 | `unit_24ccc0` | `0x64ccc0` | 2 | 38 | 0 | 0 | 0 | 0 | 0 |
 | `unit_1e4220` | `0x5e4220` | 2 | 40 | 1 | 8 | 0 | 0 | 1 |
 | `unit_218ac0` | `0x618ac0` | 2 | 51 | 0 | 0 | 0 | 0 | 0 |

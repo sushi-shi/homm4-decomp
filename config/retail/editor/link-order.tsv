@@ -246,8 +246,8 @@ mini_map_renderer	0x1faf50	-	name
 mini_map_window	0x1fe7b0	-	class
 unit_1ffd50	0x1ffd50	-	-
 unit_1fff40	0x1fff40	-	-
-unit_1fff60	0x1fff60	-	-
-new_map_dialog	0x1fff90	-	ours
+named_event_list_dialog	0x1fff60	-	ours
+new_campaign_dialog	0x1fffe0	-	ours
 unit_2004a0	0x2004a0	-	-
 obelisk_reward_type	0x201180	-	name
 object_thumbnail_cache	0x201290	-	class

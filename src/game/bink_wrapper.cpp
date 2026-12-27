@@ -10,6 +10,7 @@
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
+#include "platform/file.h"
 
 char const t_resource_traits<t_bink_wrapper>::prefix[] = "bink";
 // Never read.
@@ -70,7 +71,7 @@ bool t_bink_wrapper::read(std::streambuf& stream)
 // A placeholder: the body is ours.
 bool t_bink_wrapper::write(std::streambuf& stream) const
 {
-	FILE* file = fopen(m_resource_name.c_str(), "rb");
+	FILE* file = platform::open_file(m_resource_name.c_str(), "rb");
 
 	if (file == 0)
 		return false;

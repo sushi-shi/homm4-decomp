@@ -18,6 +18,7 @@
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "windows_game.h"
+#include "platform/file.h"
 
 namespace
 {
@@ -391,7 +392,7 @@ t_counted_ptr<t_high_scores> read_high_scores_file()
 	bool                         success = false;
 	t_counted_ptr<t_high_scores> result = new t_high_scores;
 
-	success = file.open(get_file_name().c_str(), std::ios_base::in | std::ios_base::binary) != 0;
+	success = file.open(platform::file_to_read(get_file_name().c_str()).c_str(), std::ios_base::in | std::ios_base::binary) != 0;
 	if (success)
 	{
 		t_inflate_filter stream(file);
@@ -423,7 +424,7 @@ bool write_high_scores_file(t_counted_ptr<t_high_scores> scores)
 	std::string  message;
 	bool         result;
 
-	if (file.open(get_file_name().c_str(), std::ios_base::out | std::ios_base::binary) == 0)
+	if (file.open(platform::file_to_write(get_file_name().c_str()).c_str(), std::ios_base::out | std::ios_base::binary) == 0)
 	{
 		message = replace_keywords(k_text_open_failure, "%file_name", get_file_name());
 		ok_dialog(message);

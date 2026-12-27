@@ -7,6 +7,7 @@
 
 #include "resource_traits.h"
 #include "streambuf_operators.h"
+#include "platform/file.h"
 
 char const t_resource_traits<t_campaign_file>::prefix[] = "game_maps";
 char const t_resource_traits<t_campaign_file>::extension[] = "h4c";
@@ -56,7 +57,7 @@ void t_campaign_file::load_campaign_file(std::string& name)
 
 	std::filebuf file;
 
-	if (file.open(name.c_str(), std::ios_base::in | std::ios_base::binary) == 0)
+	if (file.open(platform::file_to_read(name.c_str()).c_str(), std::ios_base::in | std::ios_base::binary) == 0)
 		return;
 	load_campaign_file(file);
 	file.close();

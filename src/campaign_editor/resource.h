@@ -16,7 +16,9 @@
 #define IDD_DELETION_MARKER_PROPERTIES               320
 #define IDD_SIGN_PROPERTIES                          355
 #define IDD_PLACED_EVENT_TRIGGER_PROPERTIES          358
+#define IDD_LINKED_OBJECT_PROPERTIES                 360
 #define IDD_OWNABLE_OWNER                            383
+#define IDD_LINKED_OBJECT_LINK                       392
 
 #define IDC_OWNER_NO_PLAYER                          1020
 #define IDC_OWNER_RED                                1021
@@ -32,6 +34,11 @@
 #define IDC_DELETION_MARKER_NAME                     1185
 #define IDC_EVENT_NAME                               1195
 #define IDC_MESSAGE                                  1251
+#define IDC_LINK_TOWN_NAME                           1256
+#define IDC_LINK_NONE                                1257
+#define IDC_LINK_TOWN                                1258
+#define IDC_LINK_PLAYER                              1259
+#define IDC_LINK_PLAYER_COLOR                        1260
 
 #define ID_VIEW_TILE_GRID                            32771
 #define ID_TOOLS_SELECTION_TOOL                      32786

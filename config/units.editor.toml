@@ -309,6 +309,11 @@ source = "src/campaign_editor/edit_gateway.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_linked_object"
+source = "src/campaign_editor/edit_linked_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_ownable_adv_object"
 source = "src/campaign_editor/edit_ownable_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -527,6 +532,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "link_type"
 source = "src/game/link_type.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "linked_object_link_pane"
+source = "src/campaign_editor/linked_object_link_pane.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "listbox_with_delete_handler"

@@ -152,8 +152,8 @@ protected:
 	t_counted_ptr<t_bitmap_layer_window>   m_hero_inventory;
 	t_cached_ptr<t_bitmap_group>           m_inventory_bitmaps;
 	t_window_list                          m_hero_windows; // seen while a hero is selected
-	t_counted_ptr<t_button>                m_hide_potions_button;
-	t_counted_ptr<t_button>                m_show_potions_button;
+	t_counted_ptr<t_button>                m_hide_potions_button; // the picture seen while they are hidden
+	t_counted_ptr<t_button>                m_show_potions_button; // the picture seen while the potions show
 	t_counted_ptr<t_bitmap_layer_window>   m_slot_highlights[k_artifact_slot_hero_count];
 	bool                                   m_army_is_active; // the arrow keys move in the row of the army
 	t_cached_ptr<t_bitmap_group>           m_bitmaps;

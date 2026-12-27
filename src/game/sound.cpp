@@ -259,7 +259,7 @@ void t_direct_sound_object::service_sounds()
 		m_players[i]->update();
 }
 
-// is_streamed is dead in retail (never read).
+// Never read: is_streamed.
 IDirectSoundBuffer* t_direct_sound_object::create_buffer(WAVEFORMATEX* format, int size, int is_streamed)
 {
 	DSBUFFERDESC        description;

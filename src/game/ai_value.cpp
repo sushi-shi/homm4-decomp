@@ -299,7 +299,7 @@ float ai_value_of_additional_spell_points(t_hero const* hero, int spell_points)
 }
 
 // Never read: what the function below computes, with the numbers of any creature.
-// ai_value_of_magic_skill_increase calls it and does not read the answer.
+// ai_value_of_magic_skill_increase calls it and drops the answer.
 float ai_value_of_additional_hit_points(float additional_defense, float defense, float value)
 {
 	return sqrt(additional_defense / defense) * value;

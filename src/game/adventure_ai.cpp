@@ -1208,7 +1208,7 @@ t_army* t_adventure_ai::get_army()
 	return army;
 }
 
-// Never called but by build_distance_map().
+// Never called: only build_distance_map() calls it, and nobody calls that.
 void t_adventure_ai::clear_distance_map()
 {
 	m_distance_map.assign(m_cell_count, std::numeric_limits<unsigned short>::max());
@@ -1511,7 +1511,7 @@ void t_adventure_ai::build_distance_map()
 	}
 }
 
-// Never called but by build_distance_map().
+// Never called: only build_distance_map() calls it, and nobody calls that.
 void t_adventure_ai::mark_army_on_distance_map(t_army* army)
 {
 	typedef std::vector<t_adv_ai_data_cache::t_distance_point> t_point_list;
@@ -2004,7 +2004,7 @@ void t_adventure_ai::build_damage_spell_list()
 	}
 }
 
-// Never called but by ai_get_best_spell(), which is dead as well.
+// Never called: only ai_get_best_spell() calls it, and nobody calls that.
 std::vector<t_spell> const& t_adventure_ai::get_damage_spells() const
 {
 	return m_damage_spells;
@@ -3464,7 +3464,7 @@ float t_adv_ai_data_cache::get_ai_value(t_creature_stack const* stack)
 	return result.first->second;
 }
 
-// Never called but by get_distance_points().
+// Never called: only get_distance_points() calls it, which is dead as well.
 void t_adv_ai_data_cache::build_distance_points(t_adventure_map& map, t_distance_map_info& info,
                                                 t_adv_map_point const& position, int movement, t_creature_array* army)
 {
@@ -3495,7 +3495,7 @@ void t_adv_ai_data_cache::build_distance_points(t_adventure_map& map, t_distance
 	}
 }
 
-// Never called but by mark_army_on_distance_map().
+// Never called: only mark_army_on_distance_map() calls it, which is dead as well.
 std::vector<t_adv_ai_data_cache::t_distance_point> const&
 t_adv_ai_data_cache::get_distance_points(t_adventure_map* map, t_adv_map_point const& position, int movement,
                                          t_creature_array* army)

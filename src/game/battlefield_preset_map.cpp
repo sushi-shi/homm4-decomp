@@ -140,6 +140,7 @@ void t_alpha_iterator::clip_screen_point(t_screen_point& point)
 		point.y = m_height - 1;
 }
 
+// Never called, as the two behind it.
 unsigned char t_alpha_iterator::get_pixel_alpha(int x, int y)
 {
 	if (m_alpha.get() == 0)
@@ -149,11 +150,13 @@ unsigned char t_alpha_iterator::get_pixel_alpha(int x, int y)
 	return m_alpha[y * m_width + x];
 }
 
+// Never called
 bool t_alpha_iterator::is_iso_cell_alpha(int x, int y, int tile_height)
 {
 	return check_iso_cell(x, y, tile_height, check_iso_cell_alpha);
 }
 
+// Never called
 bool t_alpha_iterator::is_iso_cell_invisible(int x, int y, int tile_height)
 {
 	return check_iso_cell(x, y, tile_height, check_iso_cell_invisible);

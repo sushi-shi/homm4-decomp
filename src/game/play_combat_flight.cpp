@@ -160,7 +160,7 @@ void t_play_combat_flight::compute_next_waypoint()
 	t_abstract_combat_object*   obstacle = 0;
 	int                         waypoint_step = 0;
 	int                         first_step;
-	t_map_point_3d              waypoint; // nothing reads it
+	t_map_point_3d              waypoint; // Never read
 	t_map_point_3d              position = m_creature.get_position();
 
 	start = position;

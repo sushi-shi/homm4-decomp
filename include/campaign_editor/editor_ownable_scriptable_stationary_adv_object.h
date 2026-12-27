@@ -40,7 +40,8 @@ public:
 	virtual void import_text(std::istream& stream);
 
 protected:
-	// What a derived class reads before it changes the object. The object itself holds the vector: the state is only for reading.
+	// What a derived class reads before it changes the object. The object itself holds the vector:
+	// the state is only for reading.
 	struct t_state
 	{
 		class t_read_failure : public std::exception

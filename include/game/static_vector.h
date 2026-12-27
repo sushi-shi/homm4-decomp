@@ -75,7 +75,10 @@ public:
 	}
 
 private:
-	void throw_out_of_range() const;
+	void throw_out_of_range() const
+	{
+		throw std::out_of_range("Invalid t_static_vector subscript.");
+	}
 
 	t_type m_first;
 	char   m_rest[(t_size - 1) * sizeof(t_type)];
@@ -165,12 +168,6 @@ inline t_static_vector<t_type, t_size> const& t_static_vector<t_type, t_size>::o
 	if (this != &other)
 		std::copy(other.begin(), other.end(), begin());
 	return *this;
-}
-
-template <class t_type, size_t t_size>
-void t_static_vector<t_type, t_size>::throw_out_of_range() const
-{
-	throw std::out_of_range("Invalid t_static_vector subscript.");
 }
 
 #endif

@@ -1,7 +1,8 @@
 // The list of the artifacts of an object, with buttons for new and removed ones. It stands inside
 // of another dialog.
 //
-// Evidence: the class is in the type information. The names of the members and of the file are ours.
+// Evidence: the class is in the type information. The names of the members and
+// of the file are ours.
 #ifndef ARTIFACT_LIST_DIALOG_H
 #define ARTIFACT_LIST_DIALOG_H
 

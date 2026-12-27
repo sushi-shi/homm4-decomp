@@ -35,8 +35,8 @@ std::auto_ptr<t_abstract_adv_object> t_editor_shipyard::clone() const
 
 // The owner came with version 1, the events with version 2.
 //
-// Retail bug: nobody catches t_state::t_read_failure here, as the lighthouse does. A map that ends in the events of a shipyard is not
-// refused; the exception goes on to whoever loads the map.
+// Retail bug: nobody catches t_state::t_read_failure here, as the lighthouse does. A map that ends
+// in the events of a shipyard is not refused; the exception goes on to whoever loads the map.
 VA(0x005b35f0, 0x150)
 bool t_editor_shipyard::read(std::streambuf& stream)
 {

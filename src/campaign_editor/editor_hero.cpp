@@ -136,7 +136,8 @@ static t_gender get_default_gender(int biography_id)
 	return get_default_is_male(biography_id) ? k_gender_male : k_gender_female;
 }
 
-// Dead in retail (never reached): what stands here for the versions before the eighth, which are refused.
+// Dead in retail (never reached): what stands here for the versions before the
+// eighth, which are refused.
 VA(0x0057b070, 0x575)
 t_editor_hero::t_editor_hero(std::streambuf& stream)
 {

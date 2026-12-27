@@ -22,7 +22,8 @@ public:
 	virtual bool read(std::streambuf& stream);
 	virtual bool write(std::streambuf& stream) const;
 
-	// How many skills the dialog lets the maker of the map prefer at most, how many must stay allowed, and out of which.
+	// How many skills the dialog lets the maker of the map prefer at most, how many must stay
+	// allowed, and out of which.
 	virtual int                get_maximum_preferred_skills() const = 0;
 	virtual int                get_minimum_allowed_skills() const = 0;
 	virtual t_skill_set const& get_default_available_skill_set() const = 0;

@@ -5720,10 +5720,10 @@ rva	tier	kind	unit	name	proof
 0xdcff0	-	ordinary	docking_frame	-	-
 0xdd130	B	ordinary	docking_frame	t_docking_frame::on_size	message map: WM_SIZE; the name is ours
 0xdd1a0	B	init	docking_frame	drag_creature$tinit	shared with the game: the same code as its function
-0xdd1c0	-	ordinary	unit_dd1c0	-	-
-0xdd1f0	-	ordinary	unit_dd1c0	-	-
-0xdd2f0	C	ordinary	unit_dd1c0	CRgn::{constructor or destructor}	type information: it sets the table of the class
-0xdd450	B	init	unit_dd1c0	drag_object$tinit	shared with the game: the same code as its function
+0xdd1c0	-	ordinary	drag_listbox	-	-
+0xdd1f0	-	ordinary	drag_listbox	-	-
+0xdd2f0	C	ordinary	drag_listbox	CRgn::{constructor or destructor}	type information: it sets the table of the class
+0xdd450	B	init	drag_listbox	drag_object$tinit	shared with the game: the same code as its function
 0xdd470	C	init	draw_adventure_tile	draw_adventure_tile#1$init	shared with the game: the same code as its function, a short one
 0xdd490	C	init	draw_adventure_tile	draw_adventure_tile#2$init	shared with the game: the same code as its function, a short one
 0xdd4b0	A	init	draw_adventure_tile	??0t_local_pixel_mask_viewer@?%c:\work\game\draw_adventure_tile.cpp@@QAE@XZ	shared with the game: our source gives its bytes with the editor's flags
@@ -11377,26 +11377,26 @@ rva	tier	kind	unit	name	proof
 0x1bd640	B	inline	editor_windmill	?$t_editor_adv_object_type_factory@Vt_editor_windmill::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x1bd790	B	inline	editor_windmill	?$t_editor_adv_object_type_factory@Vt_editor_windmill::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x1bd8d0	A	init	editor_windmill	editor_windmill$tinit1	the table of initializers; of template statics
-0x1bd8f0	A	ordinary	elevation_tool_options_dialog_client	t_editor_windmill::{deleting destructor}	type information: a slot of its table
-0x1bd900	B	ordinary	elevation_tool_options_dialog_client	t_editor_windmill::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
-0x1bd910	A	init	elevation_tool_options_dialog_client	elevation_tool_options_dialog_client$init1	the table of initializers
-0x1bd930	A	init	elevation_tool_options_dialog_client	elevation_tool_options_dialog_client$init2	the table of initializers
-0x1bd940	C	ordinary	elevation_tool_options_dialog_client	t_elevation_tool_options_dialog_client::{constructor or destructor}	type information: it sets the table of the class
-0x1bd950	B	inline	elevation_tool_options_dialog_client	t_elevation_tool_options_dialog_client::virtual_2	type information: slot 2 of the table; the member's name is ours
-0x1bd970	A	ordinary	elevation_tool_options_dialog_client	t_elevation_tool_options_dialog::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
-0x1bd980	-	ordinary	elevation_tool_options_dialog_client	-	-
-0x1bdb50	A	inline	elevation_tool_options_dialog_client	CSliderCtrl::{deleting destructor}	type information: a slot of its table
-0x1bdb70	A	inline	elevation_tool_options_dialog_client	t_elevation_tool_options_dialog::{deleting destructor}	type information: a slot of its table
-0x1bdb90	C	inline	elevation_tool_options_dialog_client	?$t_constructor_failure@Vt_elevation_tool_options_dialog@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x1bdcf0	-	ordinary	elevation_tool_options_dialog_client	-	-
-0x1bdd60	-	ordinary	elevation_tool_options_dialog_client	-	-
-0x1bdda0	-	ordinary	elevation_tool_options_dialog_client	-	-
-0x1bdde0	A	ordinary	elevation_tool_options_dialog_client	t_elevation_tool_options_dialog::DoDataExchange	type information: slot 33 of the table, CDialog's DoDataExchange by MFC's table
-0x1bde10	B	ordinary	elevation_tool_options_dialog_client	t_elevation_tool_options_dialog::on_h_scroll	message map: WM_HSCROLL; the name is ours
-0x1bde80	A	ordinary	elevation_tool_options_dialog_client	t_elevation_tool_options_dialog::OnInitDialog	type information: slot 47 of the table, CDialog's OnInitDialog by MFC's table
-0x1bdef0	B	ordinary	elevation_tool_options_dialog_client	t_elevation_tool_options_dialog::on_destroy	message map: WM_DESTROY; the name is ours
-0x1bdf00	A	init	elevation_tool_options_dialog_client	elevation_tool_options_dialog_client$tinit1	the table of initializers; of template statics
-0x1bdf20	A	init	elevation_tool_options_dialog_client	elevation_tool_options_dialog_client$tinit2	the table of initializers; of template statics
+0x1bd8f0	A	ordinary	editor_windmill	t_editor_windmill::{deleting destructor}	type information: a slot of its table
+0x1bd900	B	ordinary	editor_windmill	t_editor_windmill::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
+0x1bd910	A	init	elevation_tool_options_dialog	elevation_tool_options_dialog$init1	the table of initializers
+0x1bd930	A	init	elevation_tool_options_dialog	elevation_tool_options_dialog$init2	the table of initializers
+0x1bd940	C	ordinary	elevation_tool_options_dialog	t_elevation_tool_options_dialog_client::{constructor or destructor}	type information: it sets the table of the class
+0x1bd950	B	inline	elevation_tool_options_dialog	t_elevation_tool_options_dialog_client::virtual_2	type information: slot 2 of the table; the member's name is ours
+0x1bd970	A	ordinary	elevation_tool_options_dialog	t_elevation_tool_options_dialog::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
+0x1bd980	-	ordinary	elevation_tool_options_dialog	-	-
+0x1bdb50	A	inline	elevation_tool_options_dialog	CSliderCtrl::{deleting destructor}	type information: a slot of its table
+0x1bdb70	A	inline	elevation_tool_options_dialog	t_elevation_tool_options_dialog::{deleting destructor}	type information: a slot of its table
+0x1bdb90	C	inline	elevation_tool_options_dialog	?$t_constructor_failure@Vt_elevation_tool_options_dialog@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x1bdcf0	-	ordinary	elevation_tool_options_dialog	-	-
+0x1bdd60	-	ordinary	elevation_tool_options_dialog	-	-
+0x1bdda0	-	ordinary	elevation_tool_options_dialog	-	-
+0x1bdde0	A	ordinary	elevation_tool_options_dialog	t_elevation_tool_options_dialog::DoDataExchange	type information: slot 33 of the table, CDialog's DoDataExchange by MFC's table
+0x1bde10	B	ordinary	elevation_tool_options_dialog	t_elevation_tool_options_dialog::on_h_scroll	message map: WM_HSCROLL; the name is ours
+0x1bde80	A	ordinary	elevation_tool_options_dialog	t_elevation_tool_options_dialog::OnInitDialog	type information: slot 47 of the table, CDialog's OnInitDialog by MFC's table
+0x1bdef0	B	ordinary	elevation_tool_options_dialog	t_elevation_tool_options_dialog::on_destroy	message map: WM_DESTROY; the name is ours
+0x1bdf00	A	init	elevation_tool_options_dialog	elevation_tool_options_dialog$tinit1	the table of initializers; of template statics
+0x1bdf20	A	init	elevation_tool_options_dialog	elevation_tool_options_dialog$tinit2	the table of initializers; of template statics
 0x1bdf60	-	ordinary	enter_string	-	-
 0x1be100	A	inline	enter_string	t_enter_string_dialog@`enter_string`::{deleting destructor}	type information: a slot of its table
 0x1be120	-	ordinary	enter_string	-	-
@@ -12463,7 +12463,7 @@ rva	tier	kind	unit	name	proof
 0x1faa40	A	inline	mfc_file_buffer	t_mfc_file_buffer::{deleting destructor}	type information: a slot of its table
 0x1faa60	B	ordinary	mfc_file_buffer	t_mfc_file_buffer::~	type information: it sets the table of the class, and a deleting destructor calls it
 0x1fab40	A	ordinary	mfc_file_buffer	t_mfc_file_buffer::seekoff	type information: slot 8 of the table, which the game's ?$basic_streambuf@DU?$char_traits@D@std@@@std has too
-0x1facd0	B	ordinary	mfc_file_buffer	?seekpos@t_memory_buffer@@UAE?AV?$fpos@H@std@@V23@H@Z	shared with the game: the same code as its function
+0x1facd0	B	ordinary	mfc_file_buffer	t_mfc_file_buffer::seekpos	shared with the game: the same code as its function
 0x1fad00	A	ordinary	mfc_file_buffer	t_mfc_file_buffer::get_effect	type information: slot 11 of the table, which the game's ?$basic_streambuf@DU?$char_traits@D@std@@@std has too
 0x1fadb0	A	ordinary	mfc_file_buffer	t_mfc_file_buffer::get_boat_type	type information: slot 4 of the table, which the game's ?$basic_streambuf@DU?$char_traits@D@std@@@std has too
 0x1fae50	A	ordinary	mfc_file_buffer	t_mfc_file_buffer::pbackfail	type information: slot 1 of the table, which the game's ?$basic_streambuf@DU?$char_traits@D@std@@@std has too
@@ -13962,13 +13962,13 @@ rva	tier	kind	unit	name	proof
 0x2470e0	B	inline	unit_241590	?_Tidy@?$_Tidyfac@V?$numpunct@D@std@@@std@@SAXXZ	shared with the game: the same code as its function
 0x247180	-	ordinary	unit_241590	-	-
 0x2471c0	A	init	unit_241590	unit_241590$tinit1	the table of initializers; of template statics
-0x247240	A	ordinary	timed_event_listbox	t_timed_event_listbox::BeginDrag	type information: slot 53 of the table, CDragListBox's BeginDrag by MFC's table
-0x247250	A	ordinary	timed_event_listbox	t_timed_event_listbox::Dragging	type information: slot 55 of the table, CDragListBox's Dragging by MFC's table
-0x2472e0	A	ordinary	timed_event_listbox	t_timed_event_listbox::Dropped	type information: slot 56 of the table, CDragListBox's Dropped by MFC's table
-0x247340	-	ordinary	timed_event_listbox	-	-
-0x247360	A	ordinary	timed_event_listbox	t_timed_event_list_dialog_base::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
-0x247370	-	ordinary	timed_event_listbox	-	-
-0x247550	A	init	timed_event_listbox	timed_event_listbox$tinit1	the table of initializers; of template statics
+0x247240	A	ordinary	timed_event_list_dialog	t_timed_event_listbox::BeginDrag	type information: slot 53 of the table, CDragListBox's BeginDrag by MFC's table
+0x247250	A	ordinary	timed_event_list_dialog	t_timed_event_listbox::Dragging	type information: slot 55 of the table, CDragListBox's Dragging by MFC's table
+0x2472e0	A	ordinary	timed_event_list_dialog	t_timed_event_listbox::Dropped	type information: slot 56 of the table, CDragListBox's Dropped by MFC's table
+0x247340	-	ordinary	timed_event_list_dialog	-	-
+0x247360	A	ordinary	timed_event_list_dialog	t_timed_event_list_dialog_base::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
+0x247370	-	ordinary	timed_event_list_dialog	-	-
+0x247550	A	init	timed_event_list_dialog	timed_event_list_dialog$tinit1	the table of initializers; of template statics
 0x247570	A	ordinary	town_properties	?get_alignment_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z	shared with the game: our source gives its bytes with the editor's flags
 0x2479a0	-	ordinary	town_properties	-	-
 0x2479c0	A	ordinary	town_properties	?get_town_type_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z	shared with the game: our source gives its bytes with the editor's flags

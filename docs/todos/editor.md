@@ -11,23 +11,29 @@ namespaces).
 
 ## Where it stands
 
-On 27 December 2026 5,193 of 14,161 functions were exact, 39.79% of the code: 2,840 in the units shared with the game, 2,353 in the
+On 27 December 2026 6,572 of 14,161 functions were exact, 44.64% of the code: 2,842 in the units shared with the game, 3,730 in the
 editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`, one short function for each.
 
 | the editor's own | objects | begun | functions | exact |
 |:--|--:|--:|--:|--:|
-| small own objects without templates | 77 | 40 | 1,389 | 620 |
+| small own objects without templates | 77 | 61 | 1,382 | 947 |
 | common bases and controls | 2 | 1 | 39 | 23 |
 | dialogs | 15 | 2 | 1,463 | 45 |
-| the editor's map objects | 24 | 9 | 2,569 | 326 |
+| the editor's map objects | 24 | 16 | 2,571 | 1,358 |
 | map window, its tools and palettes | 13 | 0 | 1,101 | 0 |
 | program, document and frames | 4 | 1 | 1,745 | 1,253 |
 | script editor | 6 | 2 | 2,124 | 22 |
-| without a name | 57 | 10 | 700 | 62 |
-| **all** | **198** | **65** | **11,130** | **2,351** |
+| without a name | 57 | 13 | 705 | 80 |
+| **all** | **198** | **96** | **11,130** | **3,728** |
 
 [13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
 object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.
+
+**Open before this goes into the game's branch:** `choose_next_month_creature` of `adventure_map` (0x4d8ef0) is at 99.97 with what the
+editor's sources need in `include/game/static_vector.h` (`at()`, `==`, `!=`) and `include/game/copy_on_write_ptr.h` (`reset()`, `swap()`).
+It depends on how many names stand in front of it, like `dig` of `adventure_frame` and `set` of `new_map_dialog`. Measured on 27 December:
+11 spellings of the first header and 14 places in the second; each leaves at least one of the three. Every function that the editor
+still shows in a header of the game moves the number again, so count once when they are all there.
 
 ## How to go on
 
@@ -62,7 +68,7 @@ with a string (the order in which the template's members are defined), the loops
 | `expansion_version_visitor` | `0x5bfdc0` | 9 | 445 | 8 | 413 | 0 | 0 | 1 |
 | `editor_adv_object` (our name) | `0x53e810` | 13 | 607 | 8 | 355 | 2 | 130 | 2 |
 | `editor_script_crawler` (our name) | `0x5a7470` | 11 | 629 | 10 | 597 | 0 | 0 | 0 |
-| `timed_event_listbox` (our name) | `0x647240` | 7 | 773 | 6 | 741 | 0 | 0 | 2 |
+| `timed_event_list_dialog` (our name) | `0x647240` | 7 | 773 | 6 | 741 | 0 | 0 | 2 |
 | `script_event_properties_script_page` (our name) | `0x628060` | 8 | 781 | 6 | 719 | 0 | 0 | 2 |
 | `ai_data_property_page` (our name) | `0x44e400` | 8 | 782 | 5 | 690 | 0 | 0 | 2 |
 | `built_in_event_list_dialog` (our name) | `0x460d60` | 11 | 785 | 8 | 631 | 1 | 92 | 3 |
@@ -90,7 +96,7 @@ with a string (the order in which the template's members are defined), the loops
 | `convert_newlines` (our name) | `0x496ca0` | 3 | 1,376 | 2 | 1,344 | 0 | 0 | 2 |
 | `mfc_file_buffer` (our name) | `0x5fa970` | 9 | 1,454 | 6 | 1,357 | 0 | 0 | 0 |
 | `editor_obelisk_marker` (our name) | `0x57ed50` | 12 | 1,467 | 5 | 773 | 2 | 484 | 3 |
-| `elevation_tool_options_dialog_client` (our name) | `0x5bd8f0` | 20 | 1,531 | 12 | 967 | 2 | 378 | 4 |
+| `elevation_tool_options_dialog` (our name) | `0x5bd910` | 18 | 1,531 | 12 | 967 | 2 | 378 | 4 |
 | `disabled_check_listbox` (our name) | `0x4d9ff0` | 14 | 1,701 | 11 | 1,663 | 0 | 0 | 8 |
 | `editor_outpost` (our name) | `0x57fd20` | 14 | 1,718 | 6 | 883 | 2 | 583 | 4 |
 | `edit_school` | `0x5317a0` | 13 | 1,740 | 9 | 1,551 | 0 | 0 | 3 |
@@ -172,7 +178,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_deletion_marker` (our name) | `0x5767a0` | 12 | 1,685 | 2 | 72 | 5 | 1,403 | 3 |
 | `editor_creature_stack` (our name) | `0x576490` | 118 | 1,691 | 18 | 867 | 0 | 0 | 3 |
 | `editor_shipyard` (our name) | `0x5b32b0` | 14 | 2,055 | 2 | 66 | 6 | 1,737 | 3 |
-| `editor_windmill` (our name) | `0x5bd080` | 19 | 2,104 | 7 | 115 | 6 | 1,737 | 3 |
+| `editor_windmill` (our name) | `0x5bd080` | 21 | 2,104 | 7 | 115 | 6 | 1,737 | 3 |
 | `editor_placed_event_trigger` (our name) | `0x582160` | 16 | 2,160 | 4 | 513 | 5 | 1,403 | 4 |
 | `editor_lighthouse` (our name) | `0x57ced0` | 15 | 2,316 | 4 | 663 | 5 | 1,401 | 3 |
 | `editor_gateway` (our name) | `0x5796d0` | 23 | 2,763 | 7 | 684 | 6 | 1,756 | 7 |
@@ -271,7 +277,7 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_182a50` | `0x582a50` | 6 | 624 | 3 | 424 | 1 | 123 | 2 |
 | `unit_2056e0` | `0x6056e0` | 2 | 624 | 1 | 592 | 0 | 0 | 1 |
 | `unit_1b6050` | `0x5b6050` | 3 | 643 | 2 | 611 | 0 | 0 | 2 |
-| `unit_dd1c0` | `0x4dd1c0` | 4 | 665 | 3 | 633 | 0 | 0 | 2 |
+| `drag_listbox` (our name) | `0x4dd1c0` | 4 | 665 | 3 | 633 | 0 | 0 | 2 |
 | `editor_script_expression_factory` (our name) | `0x5a7e70` | 7 | 684 | 4 | 608 | 0 | 0 | 6 |
 | `unit_218310` | `0x618310` | 4 | 766 | 2 | 704 | 0 | 0 | 3 |
 | `editor_script_action_io` (our name) | `0x598880` | 9 | 808 | 6 | 732 | 2 | 44 | 4 |

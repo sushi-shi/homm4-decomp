@@ -159,7 +159,10 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 if is_old(unit):
                     continue
-                if not is_old(owner[rva]):
+                if table is claimed and rva in derived and row["file"] != "-":
+                    folded_here.append((rva, *table[rva][:2]))      # the image's own line names the address, whichever unit is read first
+                    derived.discard(rva)
+                elif not is_old(owner[rva]):
                     raise SystemExit(f"[model] {rva + image.base:#x} is claimed twice: {table[rva][1]} at "
                                      f"{table[rva][2]}, {row['name']} at {where}, of {unit}")
             if table is claimed and (rva not in functions or functions[rva].size != int(row["size"], 16)):

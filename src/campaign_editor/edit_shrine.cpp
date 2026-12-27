@@ -15,8 +15,8 @@
 
 namespace
 {
-	// The spells that a hero can learn at a shrine: those of its level, and of its alignment if it has
-	// one.
+	// The spells that a hero can learn at a shrine: those of its level, and of its
+	// alignment if it has one.
 	//
 	// Evidence: the names of the three classes stand in the type information. The names of the
 	// members are ours.

@@ -1,9 +1,8 @@
 # Documentation
 
-Start with [Quickstart](../README.md#quickstart) and
-[Improve a function](../README.md#improve-a-function). The
-[match status](../README.md#match-status) is in the README, and the scores of each function are in
-[config/match_baseline.tsv](../config/match_baseline.tsv).
+Start with [Getting started](../README.md#getting-started) and
+[Working on a function](../README.md#working-on-a-function). The [match scores](scores.md) have a page of their own, and the scores
+of each function are in [config/match_baseline.tsv](../config/match_baseline.tsv).
 
 ## Matching
 

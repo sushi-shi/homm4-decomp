@@ -17,8 +17,8 @@ class t_battlefield;
 // What a number is for.
 //
 // Evidence: the names are guesses, from the calls. operator() multiplies by 44, so there are 44
-// purposes, and two of them have no caller left. With all of them in the enum leech_impact
-// 0x00777150 is exact: it follows the number of declarations in front of it.
+// purposes, and two of them have no caller left. The code of leech_impact (0x00777150) depends on
+// the number of names in front of it, and that is right with all 44.
 enum t_combat_random_purpose
 {
 	k_combat_random_damage              = 0,

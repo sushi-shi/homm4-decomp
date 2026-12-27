@@ -104,7 +104,7 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
 - Never edit `config/symbols/`. Correct homm4-symbols and import again.
 - `homm4 parity DATA` compares the game's readers with those in `tools/` over all files of the game; see
   [docs/formats](docs/formats/README.md).
-- `homm4 status update` alone writes `config/match_baseline.tsv` and the block of scores in `README.md`. No other step
+- `homm4 status update` alone writes `config/match_baseline.tsv` and the block of scores in `docs/scores.md`. No other step
   reads them to make a target or a comparison.
 - Everything else goes to `build/`, which can be deleted at any time.
 - `config/units.toml` holds the units with source. The game's units were linked in alphabetical order.

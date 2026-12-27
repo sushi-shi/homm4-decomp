@@ -1,7 +1,7 @@
-"""homm4.match.readme - the scores in README.md, between its two markers.
+"""homm4.match.page - the scores in docs/scores.md, between its two markers.
 
     config/match_baseline.tsv ----+
-    config/link_state.tsv --------+--> README.md, "Match status"
+    config/link_state.tsv --------+--> docs/scores.md
     config/exact/link_state.tsv -+
     config/retail/*.tsv ----------+
     docs/cleanup/levers.md -------+
@@ -20,14 +20,14 @@ from homm4.core.project import ROOT, sources
 from homm4.match import link_state
 from homm4.match.ledger import Row
 
-README = ROOT / "README.md"
+PAGE = ROOT / "docs/scores.md"
 START, END = "<!-- match-score:start -->", "<!-- match-score:end -->"
 #: What we compile, by the library that the linker map names: `-` are the objects of the program itself.
 MODULES = {"-": "game", "haw32m": "smartheap-6.01", "zlib": "zlib-1.1.3"}
 #: The rest comes as objects.
 LIBRARIES = {
     "libcmt": ("C and C++ runtime", "linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`"),
-    "mss32": ("Miles Sound System", "[reconstructed](vendor/miles-6.1c/README.md), but for the jumps into `Mss32.dll`"),
+    "mss32": ("Miles Sound System", "[reconstructed](../vendor/miles-6.1c/README.md), but for the jumps into `Mss32.dll`"),
     "version": ("Windows", "linked from Visual C++'s own `VERSION.LIB`"),
     "directx": ("DirectX 8", "linked from the SDK's own `ddraw.lib`, `dsound.lib` and `dxguid.lib`"),
 }
@@ -92,7 +92,7 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
     return line, [
         f"**Linked executable and the original** (linked {state.linked}): each section byte for byte at the same file offset, so one",
         "function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The",
-        "original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was",
+        "original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](../config/retail/post-link-edits.tsv) lists what was",
         "changed in the file later. GOG also wrote `.rsrc` anew; there the section of the disc copy counts, whose SHA-256 is known.", "",
         *table("lrrrr", ("Section", "Identical bytes", "Identical", "Size in the file (original / ours)", "Size in memory (original / ours)"),
                *((f"`{p.name}`" if p.name.startswith(".") else p.name, f"{p.same:,} / {p.bytes:,}", share(p), pair(p.size, p.our_size),
@@ -105,13 +105,13 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
         "Nothing of the program is copied from the original. Seven small C files stand for GameSpy's library,",
         "whose functions LINK dropped: its data, 2,876 bytes of `.bss`, the lengths of 47 functions, and the names of what they",
         "called. What of this is proven, what only GameSpy's own kit shows and what is chosen stands in",
-        "[docs/cleanup/levers.md](docs/cleanup/levers.md#placeholders-of-the-link).", "",
+        "[levers.md](cleanup/levers.md#placeholders-of-the-link).", "",
         *table("lrrr", ("Section", "Equal", "Unknown", "Different"),
                *((f"`{p.name}`", *(f"{count:,} ({percent(100.0 * count / size)}%)"
                                          for count in (p.beside, p.unknown, size - p.beside - p.unknown)))
                  for p in state.parts if p.beside for size in [min(p.size, p.memory)])), "",
         *(("Known gaps: data of the original for which we have no variable, listed in",
-           "[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.", "",
+           "[config/retail/gaps.tsv](../config/retail/gaps.tsv). Nothing is put in their place.", "",
            *table("llrll", ("Address", "Section", "Bytes", "Between", "What it seems to be"),
                   *((f"`{gap.start + 0x400000:#x}`", f"`{gap.section}`", f"{gap.end - gap.start:,}", f"`{gap.before}`, `{gap.after}`",
                      gap.conclusion) for gap in gaps)), "") if (gaps := tables.gaps()) else ())]
@@ -126,7 +126,7 @@ def exact_link(state: link_state.State | None) -> list[str]:
     table = link_state.EXACT.with_name
     choices, checksums, moved, marks = (len(list(tsv.read(table(f"{name}.tsv")))) if table(f"{name}.tsv").is_file() else 0
                                         for name in ("fold", "checksum", "order", "mark"))
-    return [f"- Exact link: the same objects with [what only chance decided told to a copy of LINK](docs/reference/exact-link.md). Recovered "
+    return [f"- Exact link: the same objects with [what only chance decided told to a copy of LINK](reference/exact-link.md). Recovered "
             f"structure goes into the source and shortens its tables ({choices:,} choices among equal functions, {checksums} checksums, "
             f"{moved:,} blocks of sections moved inside their objects, {marks} marks of the type information): "
             f"{'wrong bytes: ' + left if left else 'no byte is wrong'}, linked {state.linked}"]
@@ -145,7 +145,7 @@ def block(rows: dict[int, Row], state: link_state.State | None) -> str:
         f"- Functions exact: {whole.exact['max']:,} / {whole.count:,} ({percent(100.0 * whole.exact['max'] / whole.count)}%), "
         f"{percent(100.0 * whole.exact_bytes / whole.bytes)}% of the code by size",
         *([f"- Not solved: {flagged} of them {'is' if flagged == 1 else 'are'} exact only through a "
-           "[flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler"] if flagged else []),
+           "[flagged lever](cleanup/levers.md), source of ours that steers the compiler"] if flagged else []),
         f"- Linked executable: {line}", *exact_link(link_state.read(link_state.EXACT)), "",
         "<details><summary>Details</summary>", "",
         f"Weighted by size over {whole.bytes:,} bytes of code. A function that is not exact counts with the part of it that is equal.", "",
@@ -161,15 +161,15 @@ def block(rows: dict[int, Row], state: link_state.State | None) -> str:
         *table("lrrl", ("Library", "Functions", "Code (B)", "Where it comes from"),
                *((name, f"{libraries[library].count:,}", f"{libraries[library].bytes:,}", origin)
                  for library, (name, origin) in LIBRARIES.items())), "",
-        "The scores of each function are in [config/match_baseline.tsv](config/match_baseline.tsv).", "",
+        "The scores of each function are in [config/match_baseline.tsv](../config/match_baseline.tsv).", "",
         "</details>", "", END])
 
 
 def write(rows: dict[int, Row]) -> bool:
-    text = README.read_text()
+    text = PAGE.read_text()
     if text.count(START) != 1 or text.count(END) != 1:
-        raise SystemExit(f"[status] README.md needs one {START} and one {END}")
+        raise SystemExit(f"[status] {PAGE.relative_to(ROOT)} needs one {START} and one {END}")
     fresh = text[:text.index(START)] + block(rows, link_state.read()) + text[text.index(END) + len(END):]
     if fresh != text:
-        README.write_text(fresh)
+        PAGE.write_text(fresh)
     return fresh != text

@@ -22,7 +22,7 @@ from homm4.clean import build_files, comments, exact_lines, guide
 from homm4.cleanliness import levers
 from homm4.core import tsv
 from homm4.core.project import ROOT
-from homm4.match import ledger, link_state, readme
+from homm4.match import ledger, link_state, page
 
 OUT = ROOT / "build/clean"
 PROJECT = Path(__file__).parent / "project"
@@ -127,7 +127,7 @@ def anchor(title: str) -> str:
 
 #: What the pages say as long as it is so -> whether it still is.
 CLAIMS = {
-    "Every function compiles": lambda: all(readme.exact(row.cur) for row in ledger.read().values()),
+    "Every function compiles": lambda: all(page.exact(row.cur) for row in ledger.read().values()),
     "**Two blocks of ours**": lambda: [row.name for row in levers.rows() if row.address and row.exact] == ["do_turn"],
     "wrote it, byte for byte": lambda: (state := link_state.read(link_state.EXACT)) is not None
     and state.parts[-1].same == state.parts[-1].bytes,

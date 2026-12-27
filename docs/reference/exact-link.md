@@ -2,7 +2,7 @@
 
 `homm4 link --exact` links the objects of the last `homm4 link` a second time, and there a copy of LINK is told what only chance
 decided in the original. This is the link that gives the byte-identical executable. `homm4 link` is the stock LINK, which gets
-nothing but our objects; README.md measures both.
+nothing but our objects; [Match scores](../scores.md) measures both.
 
 Two things decided bytes of the original that no source says: which of several equal functions LINK kept, and where the memory
 of the compiler happened to lie when it wrote an object. The tables of this link are the list of that, and nothing else belongs

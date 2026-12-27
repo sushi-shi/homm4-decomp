@@ -74,6 +74,8 @@ KINDS = {
 }
 #: Kind -> what finds its places. The packages behind this one fill it: homm4.sema.debt, which is the command.
 LATER: dict[str, Callable[[list[str]], list[tuple[str, str, int, str]]]] = {}
+#: Kind -> whether its question was not asked of a file. Filled from there, too.
+UNASKED: dict[str, Callable[[str], bool]] = {}
 #: What `homm4 build --fast` shows at once: kind -> details, or all of them. These forms cost units of the inliner's budget.
 WATCHED = {scan.DEVICE: (), "bare block": (), "true or false as number": ("compared",)}
 ADDRESS = re.compile(r"\b0x00[0-9a-f]{6}\b|\b0x[4-9a][0-9a-f]{5}\b", re.I)
@@ -334,6 +336,12 @@ def stays(row: dict[str, str], kind: str, detail: str, file: str, text: str) -> 
     return row["kind"] in (kind, f"{kind}:{detail}") and fnmatchcase(file, row["file"]) and fnmatchcase(text, row["text"])
 
 
+def unasked(row: dict[str, str]) -> bool:
+    """The scan could not ask the question that the row answers, because the file changed since its debug object was made."""
+    question = UNASKED.get(row["kind"].partition(":")[0])
+    return question is not None and question(row["file"])
+
+
 def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
     """Take out what config/reviews/debt.tsv and the flags keep, and how many rows keep nothing or levers lack a flag or a row: the
     command then fails."""
@@ -345,7 +353,7 @@ def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
             spent += 1
             continue
         left = [site for site in sites[kind] if not stays(row, kind, site[0], site[1], site[3])]
-        if len(left) == len(sites[kind]):
+        if len(left) == len(sites[kind]) and not unasked(row):
             print(f"[debt] {REVIEWS.relative_to(ROOT)} has a spent row: {row['kind']} {row['file']} {row['text']}", file=sys.stderr)
             spent += 1
         kept[kind] += [(*site, row["reason"]) for site in sites[kind] if site not in left]
@@ -407,6 +415,8 @@ def main(argv: list[str] | None = None) -> int:
         return unread()
     # What stands in two files shows only when both are read, so every unit is; the named ones choose the files.
     sites, errors = measure(list(scan.units()))
+    if refused := sorted({error.partition(":")[0] for error in errors}):
+        print(f"[debt] clang refuses something in {', '.join(refused)} (--errors), and warns of nothing behind it")
     kept, spent = reviewed(sites)
     if args.write_readme:
         if args.unit:

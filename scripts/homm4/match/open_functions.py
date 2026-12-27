@@ -13,7 +13,7 @@ import subprocess
 from homm4.core import tsv
 from homm4.core.project import ROOT, SPEC
 from homm4.match.ledger import Row
-from homm4.match.readme import exact
+from homm4.match.page import exact
 
 PAGE = ROOT / "docs/todos/open-functions.md"
 ROW = re.compile(r"^\| `(0x[0-9a-f]{8})` `[^`]*` \| `\w+` \| (.*) \|\n", re.M)

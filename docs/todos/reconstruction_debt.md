@@ -9,36 +9,37 @@ the reason in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) and count
 
 |  | Kind | Open | Kept | What it is |
 | --- | --- | ---: | ---: | --- |
-| [ ] | flagged | 3 | 0 | a lever that makes its function exact, or a body of ours for a lost one; each has a row in docs/cleanup/levers.md |
-| [ ] | chosen form | 24 | 0 | a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals |
-| [ ] | proven name | 1 | 6 | a variable, class or assert of the debug build that no source has under this name |
+| [ ] | flagged | 4 | 0 | a lever that makes its function exact, or a body of ours for a lost one; each has a row in docs/cleanup/levers.md |
+| [ ] | chosen form | 140 | 0 | a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals |
+| [x] | proven name | 0 | 6 | a variable, class or assert of the debug build that no source has under this name |
+| [x] | call 2002 lacks | 0 | 14 | an inline function that the debug build has first in a later object, or nowhere, and a sister of it here |
 | [x] | 0 or 1 as bool | 0 | 0 | a number where a bool is wanted |
-| [x] | true or false as number | 0 | 89 | a bool where a number is wanted |
+| [x] | true or false as number | 0 | 92 | a bool where a number is wanted |
 | [x] | number for an enum | 0 | 1 | a case or a comparison with a bare number although the other side is an enum |
-| [x] | enum kept as int | 0 | 23 | an int that receives a value of an enum, and no other number |
-| [x] | bare number | 0 | 2,477 | 3 or more, outside of constants, tables and enums |
-| [x] | needless cast | 0 | 15 | to the type that the value has already, or a step of an enum without enum_add or enum_incr |
+| [x] | enum kept as int | 0 | 28 | an int that receives a value of an enum, and no other number |
+| [x] | bare number | 0 | 2,401 | 3 or more, outside of constants, tables and enums |
+| [x] | needless cast | 0 | 16 | to the type that the value has already, or a step of an enum without enum_add or enum_incr |
 | [x] | reinterpret_cast | 0 | 21 | that no function or field of Windows or of a library asks for; from void* a static_cast does it |
-| [x] | const_cast | 0 | 41 | takes `const` off |
+| [x] | const_cast | 0 | 39 | takes `const` off |
 | [x] | C cast | 0 | 8 | (type)x |
-| [x] | placeholder | 0 | 144 | a declaration whose name says that its meaning is not known |
+| [x] | placeholder | 0 | 140 | a declaration whose name says that its meaning is not known |
 | [x] | same class twice | 0 | 3 | a class of this name with a body in several files |
-| [x] | same enum twice | 0 | 16 | two enumerators of these names in another enum too |
-| [x] | same constant twice | 0 | 21 | a constant of this name and value in several files; each file has its own versions |
+| [x] | same enum twice | 0 | 17 | two enumerators of these names in another enum too |
+| [x] | same constant twice | 0 | 25 | a constant of this name and value in several files; each file has its own versions |
 | [x] | same table twice | 0 | 5 | an initializer of four or more elements that stands somewhere else too |
 | [x] | same function twice | 0 | 15 | a body of twelve or more tokens that stands somewhere else too |
-| [x] | declared in a source | 0 | 12 | a function or variable of another file, declared outside of its header |
+| [x] | declared in a source | 0 | 19 | a function or variable of another file, declared outside of its header |
 | [x] | goto | 0 | 4 | a jump to a label |
 | [x] | bare block | 0 | 24 | braces that belong to no statement |
-| [ ] | device for the inliner | 1 | 227 | a form that costs units of its budget and that nobody writes for its own sake |
+| [x] | device for the inliner | 0 | 301 | a form that costs units of its budget and that nobody writes for its own sake |
 | [x] | argument like the default | 0 | 0 | a call that writes out what the parameter has as its default; `homm4 defaults --fix` leaves it out |
-| [x] | assignment in a condition | 0 | 4 | `if (x = f())` |
+| [x] | assignment in a condition | 0 | 6 | `if (x = f())` |
 | [x] | comma operator | 0 | 4 | outside of the head of a for |
 | [x] | condition as statement | 0 | 0 | c ? f() : g(); |
 | [x] | compiler expansion | 0 | 9 | written out although the compiler writes it |
-| [ ] | evidence | 1 | 0 | an Evidence paragraph longer than six lines |
+| [x] | evidence | 0 | 0 | an Evidence paragraph longer than six lines |
 | [x] | address in a comment | 0 | 2 | outside of an Evidence paragraph |
-| [ ] | score in a comment | 2 | 0 | a percentage, or what makes a function exact |
-| [ ] | warning of clang | 1 | 128 | a value that may be missing, a name that hides another, a case that falls through, and more of this sort |
-| [ ] | said to be unused | 1 | 13 | a comment that calls something unused, without the heading Dead in retail |
+| [x] | score in a comment | 0 | 3 | a percentage, or what makes a function exact |
+| [x] | warning of clang | 0 | 143 | a value that may be missing, a name that hides another, a case that falls through, and more of this sort |
+| [x] | said to be unused | 0 | 16 | a comment that calls something unused, without the heading Dead in retail |
 | [x] | dead code | 0 | 0 | a function without a claim and without that heading whose name stands nowhere else, or a heading in other words |

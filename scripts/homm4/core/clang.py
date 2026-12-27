@@ -18,7 +18,7 @@ from homm4.core.project import ROOT, SPEC, directx, includes, toolchain
 
 MIRROR = ROOT / "build/gen/clang-include"
 #: Part of the mirror's stamp: raise it when a patch changes.
-VERSION = "1"
+VERSION = "2"
 
 DEFAULT_TRAITS = ("class _Tr = char_traits<_E> >", "class _Tr >")               # a default given twice
 
@@ -63,9 +63,7 @@ def vector(text: str) -> str:
 
 
 PATCHES = {
-    "algorithm": lambda text: declared(declared(declared(declared(
-        text, "iter_swap", "_Iter_swap"), "sort", "_Sort_0", "_Sort", "_Unguarded_partition", "_Insertion_sort",
-        "_Insertion_sort_1", "_Unguarded_insert"), "lower_bound", "_Lower_bound"), "upper_bound", "_Upper_bound"),
+    "algorithm": lambda text: declared(text, "for_each", r"_[A-Z]\w*", "merge"),
     "xutility": lambda text: declared(text, "equal", "mismatch"),
     "utility": lambda text: text.replace(*DEFAULT_TRAITS),
     "streambuf": lambda text: text.replace(*DEFAULT_TRAITS),
@@ -78,6 +76,7 @@ PATCHES = {
                                   flags=re.M),
     "functional": lambda text: re.sub(r"(?<!typename )\b_Bfn::(first_argument_type|second_argument_type|result_type)\b",
                                       r"typename _Bfn::\1", text),
+    "iterator": lambda text: text.replace("(_X, _C::iterator(_I))", "(_X, typename _C::iterator(_I))"),
     "sstream": string_streams, "fstream": file_streams, "deque": deque, "vector": vector,
 }
 
@@ -108,14 +107,35 @@ def arguments(warnings: tuple[str, ...] = ()) -> list[str]:
     return ["-x", "c++", "-std=c++98", "--target=i686-pc-windows-msvc", "-fms-extensions", "-fms-compatibility",
             "-fms-compatibility-version=12.00", "-fno-delayed-template-parsing", "-ferror-limit=0", "-DNDEBUG", "-D_MT",
             *(("-Wno-everything", *(f"-W{name}" for name in warnings)) if warnings else ("-w",)),
-            # Members named `and` and `not`, `&get_position()`, and a base whose own name is private.
-            "-fno-operator-names", "-Wno-address-of-temporary", "-Wno-non-pod-varargs", "-fno-access-control",
+            # Members named `and` and `not`, wchar_t as a typedef, `&get_position()`, and a base whose own name is private.
+            "-fno-operator-names", "-Xclang", "-fno-wchar", "-Wno-address-of-temporary", "-Wno-non-pod-varargs", "-fno-access-control",
             *(part for path in includes() for part in ("-I", str(path))), "-isystem", str(mirror())]
 
 
 #: `new t_text_window(get_font(16), ...)`: VC6 gives the result of a call to a reference that is not const. clang refuses, and the
-#: whole statement is gone from its tree. It reads the parameter by value instead, in a text of the same length.
-LENT = re.compile(r"(\bt_cached_ptr<[\w ]+>)&(?= \w+[,)])")
+#: whole statement is gone from its tree. It reads the parameter by value instead.
+LENT = re.compile(r"(\bt_cached_ptr<[\w ]+>|\bt_screen_point(?=& point, t_window\* parent, (?:int|t_\w+) \w+)|(?<=swap\()t_vector_set)"
+                  r"&(?= \w+[,)])")
+
+#: The template in clip_list.h uses a class that its users read later. VC6 looks at the body when it is used, clang at once. It reads
+#: the header of the class in place of the comment and the declaration.
+LATER = re.compile(r"// Keeps the nodes [^\n]+\nclass t_(rect_list_cache);")
+
+#: `::read(stream, data)` in a template: VC6 looks for the function when the template is used. clang does so without the `::`.
+GLOBAL = re.compile(r"(?<=\()(!?)::(?=read\(stream, (?:data|\*result)\))")
+
+#: Functions without a result type, which the original has too: `int` stands in the line above.
+UNTYPED = re.compile(r"(?:// [^\n]*returns int\.|VA\(0x\w+, 0x\w+\))(?=\n\t?(?:\w+::)?init_dialog\()")
+
+
+def for_clang(text: str) -> str:
+    """The text with what clang reads in another way than VC6, at the same length and with the same lines."""
+    def include(match: re.Match) -> str:
+        line = f'\n#include "{match[1]}.h"'
+        return line.rjust(len(match[0]))
+
+    text = UNTYPED.sub(lambda match: "int".ljust(len(match[0])), LATER.sub(include, text))
+    return LENT.sub(r"\1 ", GLOBAL.sub(r"\1  ", text))
 
 
 def kept(text: str, wanted: set[tuple[str, int]]) -> str:
@@ -148,7 +168,7 @@ def surroundings() -> list[bytes]:
 
 def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = ()) -> cindex.TranslationUnit:
     """The tree of a source. `texts` are the files of the game that it can reach, or one that is not on the disk."""
-    changed = {path: LENT.sub(r"\1 ", text) for path, text in texts.items() if path == source or LENT.search(text)}
+    changed = {path: new for path, text in texts.items() if (new := for_clang(text)) != text or path == source}
 
     def read() -> cindex.TranslationUnit:
         return cindex.Index.create().parse(str(source), arguments(warnings),

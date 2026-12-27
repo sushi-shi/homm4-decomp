@@ -1,8 +1,8 @@
 // The way of a creature over the battlefield.
 //
 // Evidence: the names of the classes are those of the debug build, those of the members and bits
-// are ours. In the debug build open_gate_animation knows the path and has not read isometric_map.h,
-// so the path has a header of its own, like adventure_path.h.
+// are ours. In the debug build open_gate_animation knows the path without isometric_map.h, so the
+// path has a header of its own, like adventure_path.h.
 #ifndef COMBAT_PATH_H
 #define COMBAT_PATH_H
 

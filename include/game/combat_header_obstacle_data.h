@@ -1,8 +1,8 @@
 // The name and the properties of an obstacle of the battlefields.
 //
 // Evidence: in the debug build summon_obstacle and the front of combat_obstacle_placer know this
-// type and have not read combat_header_table.h: its two constants do not count there. So it has a
-// header of its own. The names of the members are ours.
+// type without combat_header_table.h: its two constants do not count there. So it has a header of
+// its own. The names of the members are ours.
 #ifndef COMBAT_HEADER_OBSTACLE_DATA_H
 #define COMBAT_HEADER_OBSTACLE_DATA_H
 

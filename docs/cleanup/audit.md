@@ -5,31 +5,21 @@ keeping such a source clean. On 25 December 2026 we went through its pages, its 
 cleanup, and asked three things: does the rule apply here, do we keep it, and how many places are open. This page is the
 list of tasks that came of it.
 
-**Of 53 tasks, 40 are done, 10 half done and 3 open.** The numbers are those of the day. The last column has the command or the
-page that gives the present one.
-
-## Open
-
-| Task | What is missing | Present number |
-| --- | --- | --- |
-| Every file is read whole, line by line, and each function judged | not begun: 643 sources and 792 headers. Heroes III did it for its whole source. Here the files were read for one thing at a time: names, style, inline functions | `homm4 debt --unread`, [code-review.md](code-review.md) |
-| Every function is looked at as one of its authors: would they have written this? | the [skill](../../.agents/skills/era-review/SKILL.md) is there, no file has been through it. It goes together with the reading above | the same |
-| Long functions and tables say what they do | 166 of 394 functions of 60 lines or more have no comment, and 83 of 101 tables of numbers; four drawings in all | a part of the reading above |
+**Of 52 tasks, 44 are done and 8 half done; none is open.** The numbers are those of 27 December 2026. The last column has the
+command or the page that gives the present one.
 
 ## Half done
 
-| Task | How far | Present number |
+| Task | What is missing | Present number |
 | --- | --- | --- |
-| Every name of ours says what speaks for it | 10,860 of 22,100 names are ours, 946 of them functions. All are listed, 2,337 of them with a hint, but no name has its own proof beside it | `homm4 name-review`, [name-review.md](name-review.md) |
-| A proven name is used everywhere | one is left: `g_text` | `homm4 debt --sites "proven name"` |
-| No scores and no attempts in comments | 3, two of them in one paragraph of evidence | `homm4 debt --sites "score in a comment"` |
-| Classes have the size that the executable proves: `// SIZE(t_x, 0x10)` | 1,054 of 1,519 have the mark. Nothing that we know proves the others; 59 of them are empty | `homm4 sizes` |
-| Written-out helpers become calls | 10,182 of 12,912 functions have every call of the debug build, so none is lost in them. Of the other 2,730 all but 39 were read beside the inline functions of the game | `homm4 inlines --progress` |
-| Tricks that steer the compiler are flagged and listed | all that are known; `homm4 debt` counts them as `flagged` and names a flag without a row. Braces and a closing `return;` count as ordinary source since the evening of the 25th, under `chosen form`. Whether others stand without a flag is for the reading above to find | `homm4 debt --sites flagged`, [levers.md](levers.md) |
+| Long functions and tables say what they do | 101 of 452 functions of 60 lines or more have no comment | |
+| Written-out helpers become calls | 10,486 of 12,986 functions have every call of the debug build, so none is lost in them. The other 2,500 were read beside the inline functions of the game, but 172 of them changed since | `homm4 inlines --progress` |
+| Every name of ours says what speaks for it | 10,970 of 22,258 names are ours, 970 of them functions, and nothing that we know can prove them. All are listed, 2,372 of them with a hint | `homm4 name-review`, [name-review.md](name-review.md) |
+| Tricks that steer the compiler are flagged and listed | 4 are left, each with a row that says what was tried. 140 ordinary forms are chosen and not proven, and say so | `homm4 debt --sites flagged`, [levers.md](levers.md) |
+| Classes have the size that the executable proves: `// SIZE(t_x, 0x10)` | 1,060 of 1,524 have the mark. Nothing that we know proves the others | `homm4 sizes` |
 | No constant, type or declaration that nobody uses | Of 6 such constants of the original 5 say that they are dead, one does not yet. 2 typedefs and 5 forward declarations have not been judged | |
 | One order of the includes | 326 files have the standard headers first, 356 those of the game. Heroes III is no better | [code-form.md](code-form.md) |
-| What the order of the executable says | known and used; it gets a page of its own when the link is finished | `homm4 order`, [matching](../matching/README.md) |
-| A page for each tool | each of the 32 commands is explained somewhere, most of them on one page | [data-flow.md](../tooling/data-flow.md) |
+| A page for each tool | each of the 33 commands is explained somewhere, most of them on one page | [data-flow.md](../tooling/data-flow.md) |
 
 Nobody changes the order of includes for its look alone. It can move code, and an exact function is worth more.
 
@@ -39,6 +29,7 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 
 | Task | How it stands | Present number |
 | --- | --- | --- |
+| A proven name is used everywhere | nothing open | `homm4 debt --sites "proven name"` |
 | Names of ours say what the code does, not more | read for this alone: all but 20 files, and some 190 names changed. An exact function under a wrong name is still wrong | [name-review.md](name-review.md) |
 | No names without a meaning, `ELEMENTS_OF` for the length of an array | nothing open | `homm4 debt` |
 | Members are named by what reads them | 144 names without a meaning are kept with a reason, because nothing reads them | [members.md](members.md) |
@@ -52,6 +43,7 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 
 | Task | How it stands | Present number |
 | --- | --- | --- |
+| Every file is read whole, line by line, and each function judged as one of its authors would: could we have written this? | all 643 sources and 796 headers, with the [era-review](../../.agents/skills/era-review/SKILL.md) skill | `homm4 debt --unread`, [code-review.md](code-review.md) |
 | A class, constant, table or function body stands in one place | nothing open; 44 stand twice, each with its reason | `homm4 debt` |
 | What another file defines is declared in its header only | nothing open, 12 with a reason | `homm4 debt --kept "declared in a source"` |
 | No C casts, and a reason for each unusual one | nothing open | [casts.md](casts.md) |
@@ -72,7 +64,8 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 | Task | How it stands | Present number |
 | --- | --- | --- |
 | Comment, claim, definition, in this order; 100 columns; evidence in its own paragraph | nothing open | `homm4 claim-comments` |
-| One spelling for errors and dead code of the original | 182 `Retail bug:`, 865 `Dead in retail (why):` | |
+| One spelling for errors and dead code of the original | 515 `Retail bug:`, 1,075 `Dead in retail (why):` | |
+| No scores and no attempts in comments | nothing open; 2 places only look like a score | `homm4 debt --kept "score in a comment"` |
 | One word for one thing | the debug build and the debug map, not ten names for them | [naming.md](../matching/naming.md) |
 | No code in comments | none, but for older code of the game that explains a dead local | `homm4 debt` |
 | Each file says what it holds | every header; a source only if no header says it, 81 of 643 | [code-form.md](code-form.md) |
@@ -92,7 +85,8 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 
 | Task | How it stands | Present number |
 | --- | --- | --- |
-| A page for each kind of cleanup | 12 pages | [README.md](README.md) |
+| What the order of the executable says | used for the whole link; what is left of it is a table of what chance decided | [exact link](../reference/exact-link.md), [the order of the sections](../todos/order-of-sections.md) |
+| A page for each kind of cleanup | 13 pages | [README.md](README.md) |
 | A project for Visual C++ 6 | `src/heroes4.dsw`. Its flags agree with ours; it has not been opened in the IDE yet | `homm4 projects` |
 | For players: errors and cut features | read in the code; 79 of the errors measured in maps, tables and saved games, ten seen in the running game | [bugs.md](../research/bugs.md), [dead-code.md](../research/dead-code.md) |
 | What comes from Heroes II | 22 functions, 8 KB of common code | [ancestry.md](../research/ancestry.md) |
@@ -148,8 +142,8 @@ Two asserts of 2002 point at errors of the original:
   [null-constants.md](null-constants.md).
 - **`g_` and `s_` in front of variables.** The debug map proves 116 of the 122 names without a prefix.
 - **Line numbers of another build.** The debug map has none, and the Mac program has no symbols.
-- **The commands for several branches** (`ripple`, `land`, `clean`). There is one branch.
-- **Pages on the editors and on MFC.** We reconstruct the game alone, and it does not use MFC.
+- **`land`.** One checkout merges and pushes, so nobody has to wait for a lock.
+- **Pages on the editors and on MFC.** So far only the game is reconstructed, and it does not use MFC.
 
 ## What the comparison found in the game
 

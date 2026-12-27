@@ -344,8 +344,8 @@ float ai_value_of_additional_spell_points(t_hero const* hero, int spell_points)
 }
 
 // Dead in retail (never read): what the function below computes, with the
-// numbers of any creature. ai_value_of_magic_skill_increase calls it and does not read
-// the answer.
+// numbers of any creature. ai_value_of_magic_skill_increase calls it and drops the
+// answer.
 //
 // Evidence: size and both calls are those of the debug build, sqrt() with a quotient of two
 // of the parameters and then a product with the third. Chosen for the match, not proven:

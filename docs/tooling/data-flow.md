@@ -34,7 +34,7 @@ and it is the only writer of its output.
                                    report -----> objdiff/report/UNIT.json
                                                       |
  match_baseline.tsv  <------------ status update <----+
- README.md (scores)  <-------------------+--- link_state.tsv <--- link-diff --write
+ docs/scores.md  <-----------------------+--- link_state.tsv <--- link-diff --write
                                          +--- docs/cleanup/levers.md
 ```
 

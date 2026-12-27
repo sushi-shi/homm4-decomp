@@ -555,7 +555,7 @@ t_adventure_map::t_adventure_map()
 	initialize();
 }
 
-// guards_can_move is not used: read_from_map and read set the member.
+// Dead in retail (never read): guards_can_move. read_from_map and read set the member.
 VA(0x004ccf40, 0x6c7)
 t_adventure_map::t_adventure_map(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
                                  bool guards_can_move, long expansion)

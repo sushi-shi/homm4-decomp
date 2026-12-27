@@ -273,7 +273,7 @@ void t_direct_sound_object::service_sounds()
 		m_players[i]->update();
 }
 
-// is_streamed is dead in retail (never read).
+// Dead in retail (never read): is_streamed.
 //
 // Evidence: in the debug build the flags are a constant of this function, and create_buffer of the
 // player hands over a bool of its own as the third argument, m_is_streamed or m_is_finished.

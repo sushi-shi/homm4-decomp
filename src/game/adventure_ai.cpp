@@ -8,8 +8,8 @@
 #include <limits>
 #include <math.h>
 // Evidence: its inline constructors ask for members of basic_ostream and
-// basic_streambuf that stand early in Complete. The debug build has them late, so it did not read
-// this header.
+// basic_streambuf that stand early in Complete. The debug build has them late, so this header came
+// after it.
 #include <strstream>
 
 #include "adv_dwelling.h"
@@ -540,16 +540,12 @@ t_adventure_ai::~t_adventure_ai()
 // Complete has three lines more in front of the first return. The Mac version has nothing at these
 // places, no call and no object in its frame.
 //
-// Evidence: the debug build has four more calls behind the first flush and one behind the second.
-// The size of the code in front of each fits these forms, and others may fit too:
-// - the first and the fifth: a test of a constant that is false, and then a function of an object
-//   that a local or a parameter points to, with a local; or of a global object, with a constant;
-// - the second: a function without arguments of m_map, m_player, m_log or m_cache;
-// - the third: a function with a small constant, of this class or of what the second gives;
-// - the fourth: a virtual function of m_map with what the third gives, or a function of Windows
-//   with several arguments. The call is then that of __chkesp.
-// The block also has a new local: with one of 4 bytes the first flush stands where it does there.
-// None of the five calls has a name.
+// Evidence: the debug build has four more calls behind the first flush and one behind the second,
+// and none has a name. By the size of the code in front of each, the first and the fifth stand
+// behind a test of a constant that is false and take a local; the second has no arguments, the
+// third a small constant, and the fourth takes what the third gives. docs/cleanup/levers.md has the
+// forms. The block also has a new local: with one of 4 bytes the first flush stands where it does
+// there.
 //
 // Evidence: of 1,794 forms measured, the cheapest set with all these places costs 72 to 74 tuples,
 // the upper end of what fits here, and every set with a virtual function of m_map 77 or more. So
@@ -1284,7 +1280,7 @@ t_army* t_adventure_ai::get_army()
 	return army;
 }
 
-// Dead in retail (never called but by build_distance_map()).
+// Dead in retail (never called): only build_distance_map() calls it, and nobody calls that.
 //
 // Evidence: size and calls are those of the debug build, one of them that of
 // numeric_limits<unsigned short>::max(), which nothing else in the file uses there.
@@ -1595,7 +1591,7 @@ void t_adventure_ai::build_distance_map()
 	}
 }
 
-// Dead in retail (never called but by build_distance_map()).
+// Dead in retail (never called): only build_distance_map() calls it, and nobody calls that.
 //
 // Evidence: size and all calls are those of the debug build.
 void t_adventure_ai::mark_army_on_distance_map(t_army* army)
@@ -2108,7 +2104,7 @@ void t_adventure_ai::build_damage_spell_list()
 	}
 }
 
-// Dead in retail (never called but by ai_get_best_spell(), which is dead as well).
+// Dead in retail (never called): only ai_get_best_spell() calls it, and nobody calls that.
 std::vector<t_spell> const& t_adventure_ai::get_damage_spells() const
 {
 	return m_damage_spells;
@@ -3619,7 +3615,7 @@ float t_adv_ai_data_cache::get_ai_value(t_creature_stack const* stack)
 	return result.first->second;
 }
 
-// Dead in retail (never called but by get_distance_points()).
+// Dead in retail (never called): only get_distance_points() calls it, which is dead as well.
 //
 // Evidence: size and all 20 calls are those of the debug build. Chosen for the match, not proven:
 // the type of the search, which nothing else sets, and that the distance is move_cost.
@@ -3653,7 +3649,7 @@ void t_adv_ai_data_cache::build_distance_points(t_adventure_map& map, t_distance
 	}
 }
 
-// Dead in retail (never called but by mark_army_on_distance_map()).
+// Dead in retail (never called): only mark_army_on_distance_map() calls it, which is dead as well.
 //
 // Evidence: size and all 12 calls are those of the debug build.
 std::vector<t_adv_ai_data_cache::t_distance_point> const&

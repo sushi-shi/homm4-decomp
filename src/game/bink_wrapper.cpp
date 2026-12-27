@@ -2,10 +2,9 @@
 
 #include "bink_wrapper.h"
 
-#include <bink.h>
 #include <stdio.h>
 
-#include "convert_16_bit.h"
+#include "platform/movie.h"
 #include "resource_directory.h"
 #include "resource_traits.h"
 #include "sound.h"
@@ -38,19 +37,6 @@ namespace
 	}
 }
 
-static int count_mask_bits16(int mask)
-{
-	int count = 0;
-
-	for (int i = 0; i < 16; i++)
-	{
-		if (mask & 1)
-			count++;
-		mask >>= 1;
-	}
-	return count;
-}
-
 t_bink_wrapper::t_bink_wrapper()
 {
 	reset_vars();
@@ -70,10 +56,7 @@ t_bink_wrapper::~t_bink_wrapper()
 
 unsigned int t_bink_wrapper::get_total_time()
 {
-	BINKSUMMARY summary;
-
-	BinkGetSummary(m_bink, &summary);
-	return summary.TotalFrames / summary.FrameRate * 1000;
+	return platform::movie_frame_count(m_bink) / platform::movie_frame_rate(m_bink) * 1000;
 }
 
 // Never called.
@@ -109,7 +92,7 @@ void t_bink_wrapper::pause()
 {
 	if (m_bink == 0)
 		return;
-	BinkPause(m_bink, 1);
+	platform::pause_movie(m_bink, true);
 }
 
 // Never called.
@@ -117,7 +100,7 @@ void t_bink_wrapper::resume()
 {
 	if (m_bink == 0)
 		return;
-	BinkPause(m_bink, 0);
+	platform::pause_movie(m_bink, false);
 }
 
 void t_bink_wrapper::set_bink_resource_name(std::string name)
@@ -144,8 +127,8 @@ t_screen_rect t_bink_wrapper::get_bink_rect() const
 
 	if (m_bink == 0)
 		return result;
-	result.right = m_bink->Width;
-	result.bottom = m_bink->Height;
+	result.right = platform::movie_width(m_bink);
+	result.bottom = platform::movie_height(m_bink);
 	return result;
 }
 
@@ -160,10 +143,10 @@ void t_bink_wrapper::step_bink()
 		next_frame();
 		m_is_frame_due = false;
 	}
-	if (BinkWait(m_bink) == 0)
+	if (!platform::movie_frame_is_early(m_bink))
 	{
 		m_is_frame_due = true;
-		if (!m_loops && m_bink->FrameNum == m_bink->Frames - 1)
+		if (!m_loops && platform::movie_frame_number(m_bink) == platform::movie_frame_count(m_bink) - 1)
 		{
 			m_is_finished = true;
 			m_is_frame_due = false;
@@ -175,11 +158,10 @@ void t_bink_wrapper::next_frame()
 {
 	t_memory_bitmap<unsigned short>& bitmap = *m_bitmap;
 
-	BinkDoFrame(m_bink);
-	BinkCopyToBuffer(m_bink, bitmap.get_data_ptr(), m_bink->Width * sizeof(unsigned short), m_bink->Height, 0, 0,
-	                 m_surface_type);
-	BinkGetRects(m_bink, 0);
-	BinkNextFrame(m_bink);
+	platform::decode_movie_frame(m_bink);
+	platform::copy_movie_frame(m_bink, bitmap.get_data_ptr(), platform::movie_width(m_bink) * sizeof(unsigned short),
+	                           platform::movie_height(m_bink));
+	platform::next_movie_frame(m_bink);
 	m_is_new_frame = true;
 }
 
@@ -187,11 +169,10 @@ void t_bink_wrapper::get_dirty_screen_rects(std::list<t_screen_rect>& rects) con
 {
 	if (m_bink == 0)
 		return;
-	for (int i = 0; i < m_bink->NumRects; i++)
+	for (int i = 0; i < platform::movie_changed_rect_count(m_bink); i++)
 	{
-		t_screen_rect rect(m_bink->FrameRects[i].Left, m_bink->FrameRects[i].Top,
-		                   m_bink->FrameRects[i].Left + m_bink->FrameRects[i].Width,
-		                   m_bink->FrameRects[i].Top + m_bink->FrameRects[i].Height);
+		platform::t_movie_rect changed = platform::movie_changed_rect(m_bink, i);
+		t_screen_rect          rect(changed.left, changed.top, changed.left + changed.width, changed.top + changed.height);
 
 		rects.push_back(rect);
 	}
@@ -199,8 +180,6 @@ void t_bink_wrapper::get_dirty_screen_rects(std::list<t_screen_rect>& rects) con
 
 bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound_track, int sound_track)
 {
-	static int is_sound_system_set = 0;
-
 	cleanup();
 	m_volume = volume;
 	m_loops = loops;
@@ -217,62 +196,29 @@ bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound
 		cleanup();
 		return false;
 	}
+	// The film's sound plays through the platform's, which this opens. The original hands Bink its DirectSound
+	// here, and tells it the kind of the screen's pixels: the platform's are always 5:6:5.
 	m_direct_sound = &get_directsound_wrapper();
-	if (is_sound_system_set == 0)
-	{
-		BinkSoundUseDirectSound(m_direct_sound->get_directsound_ptr());
-		is_sound_system_set = 1;
-	}
-	if (selects_sound_track)
-	{
-		BinkSetSoundTrack(sound_track);
-		m_bink = BinkOpen(m_file->get_file_handle(), BINKFILEHANDLE | BINKSNDTRACK);
-	}
-	else
-		m_bink = BinkOpen(m_file->get_file_handle(), BINKFILEHANDLE);
+	m_bink = platform::open_movie(m_file->get_file_handle(), selects_sound_track, sound_track);
 	if (m_bink == 0)
 	{
 		cleanup();
 		return false;
 	}
-	m_bitmap.reset(new t_memory_bitmap<unsigned short>(m_bink->Width, m_bink->Height));
-	m_surface_type = BINKSURFACE555;
-
-	int red_bits = count_mask_bits16(g_red_16_bit_mask);
-	int green_bits = count_mask_bits16(g_green_16_bit_mask);
-	int blue_bits = count_mask_bits16(g_blue_16_bit_mask);
-
-	if (red_bits == 5)
-	{
-		if (green_bits == 6 && blue_bits == 5)
-			m_surface_type = BINKSURFACE565;
-	}
-	else if (red_bits == 6)
-	{
-		if (green_bits == 5)
-		{
-			if (blue_bits == 5)
-				m_surface_type = BINKSURFACE655;
-		}
-		else if (green_bits == 6)
-		{
-			if (blue_bits == 4)
-				m_surface_type = BINKSURFACE664;
-		}
-	}
+	m_bitmap.reset(new t_memory_bitmap<unsigned short>(platform::movie_width(m_bink), platform::movie_height(m_bink)));
 	next_frame();
 
 	// Ours, not proven.
 	int result = 0;
 
-	BinkSetVolume(m_bink, convert_voulme_to_bink_volume(g_bink_volume));
+	platform::set_movie_volume(m_bink, convert_voulme_to_bink_volume(g_bink_volume));
 	return true;
 }
 
 void t_bink_wrapper::cleanup()
 {
 	if (m_bink != 0)
-		BinkClose(m_bink);
+		platform::close_movie(m_bink);
 	reset_vars();
 	if (m_file.get() != 0)
 	{
@@ -285,7 +231,6 @@ void t_bink_wrapper::reset_vars()
 {
 	m_bink = 0;
 	m_bitmap.reset();
-	m_surface_type = 0;
 	m_is_finished = false;
 	m_is_new_frame = false;
 	m_loops = false;

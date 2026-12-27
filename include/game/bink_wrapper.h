@@ -1,4 +1,4 @@
-// A film that the Bink library plays into a bitmap.
+// A Bink film that the platform plays into a bitmap.
 #ifndef BINK_WRAPPER_H
 #define BINK_WRAPPER_H
 
@@ -14,7 +14,10 @@
 #include "resource_traits.h"
 #include "screen_rect.h"
 
-struct BINK;
+namespace platform
+{
+	struct t_movie;
+}
 
 class t_bink_wrapper
 {
@@ -66,7 +69,7 @@ public:
 protected:
 	void next_frame(); // decodes a picture into the bitmap
 
-	BINK*                                         m_bink;
+	platform::t_movie*                            m_bink;
 	int                                           m_unknown_08; // Unused
 	std::string                                   m_unknown_0c; // Unused: the constructor shows it, nothing names it
 	std::string                                   m_resource_name;
@@ -78,7 +81,6 @@ protected:
 	bool                                          m_loops;
 	t_counted_ptr<t_direct_sound_wrapper_base>    m_direct_sound;
 	int                                           m_volume;
-	int                                           m_surface_type; // the kind of the pixels
 	bool                                          m_is_frame_due;
 };
 

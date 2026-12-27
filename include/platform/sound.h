@@ -48,7 +48,7 @@ namespace platform
 	struct t_mp3_decoder;
 
 	// Returns the number of bytes read, 0 at the end.
-	typedef long (*t_mp3_reader)(void* user, void* data, long size);
+	typedef int (*t_mp3_reader)(void* user, void* data, int size);
 
 	// Null if the system has no decoder.
 	t_mp3_decoder* open_mp3_decoder(t_mp3_reader reader, void* user);

@@ -307,7 +307,7 @@ private:
 	typedef std::list<t_adventure_frame_listener*>                                        t_listener_list;
 	typedef std::list<t_counted_ptr<t_network_message> >                                  t_message_list;
 	typedef std::map<unsigned long, t_message_list>                                       t_message_map;
-	typedef std::list<t_counted_ptr<t_bitmap_layer_cache_window> >                        t_layer_window_list;
+	typedef std::list<t_counted_ptr<t_bitmap_layer_cache_window> >                        t_layer_window_list; // Chosen for the order, not proven: nobody uses the name
 
 	t_counted_ptr<t_adventure_map>         m_map;        // the one that is shown
 	t_counted_ptr<t_counted_object>        m_unknown_e8; // Dead in retail (never read): nothing sets or names it

@@ -13,9 +13,9 @@
 #include "owned_ptr.h"
 #include "player_color.h"
 
-class t_adv_object_flag;
+class t_adv_object_flag; // Chosen for the order, not proven: nobody here uses the name
 class t_adv_object_model;
-class t_adv_object_subimage;
+class t_adv_object_subimage; // Chosen for the order, not proven: nobody here uses the name
 template <class t_type>
 class t_resource_cache;
 

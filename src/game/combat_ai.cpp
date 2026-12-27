@@ -109,7 +109,12 @@ bool t_suggest_retreat_done_listener::process_message(t_counted_ptr<t_network_me
 	case k_message_player_left:
 		if (get<unsigned long>(*message) == m_player_id)
 		{
+#if HOMM4_FIX_BUGS
+			// Nobody is left to say yes, and the computer plays on for that side.
+			m_result = false;
+#else
 			m_result = true;
+#endif
 			m_done = true;
 		}
 		return false;

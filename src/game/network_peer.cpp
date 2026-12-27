@@ -123,7 +123,11 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 		data += sizeof(int);
 	}
 
+#if HOMM4_FIX_BUGS
+	unsigned long compressed_size = buffer_size - (data - buffer.get());
+#else
 	unsigned long compressed_size = buffer_size;
+#endif
 
 	compress2(reinterpret_cast<unsigned char*>(data), &compressed_size,
 	          reinterpret_cast<unsigned char*>(message->get_buffer()), size, Z_BEST_COMPRESSION);
@@ -260,7 +264,11 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 
 	for (t_host_list::iterator position = m_hosts.begin(); position != m_hosts.end(); position++)
 	{
+#if HOMM4_FIX_BUGS
+		if (memcmp(&position->id, &description->guidInstance, sizeof(GUID)) == 0)
+#else
 		if ((data != 0 && data->is_started) || memcmp(&position->id, &description->guidInstance, sizeof(GUID)) == 0)
+#endif
 		{
 			m_hosts.erase(position);
 			break;

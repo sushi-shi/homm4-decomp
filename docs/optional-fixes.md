@@ -45,6 +45,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Dead hero's alignment | Keep a dead hero of another alignment in an army ([get_morale](../src/game/creature_array.cpp)). | The dead hero still lowers the morale of the others, in combat too. | Does not count. Morale in combat can differ, the number of random draws does not. |
 | Dead hero's eyes | Hide an army from one whose only hero with Scouting is dead ([get_anti_stealth_level](../src/game/creature_array.cpp)). | The dead hero still sees it. | Does not. |
 | Lodges and camps | Let an army of the computer visit a Winter Lodge or another [place that teaches a ground](../src/game/adv_move_booster.cpp). | Only the dialog of a human adds the 200 points of movement. | The computer's army gets them, too. |
+| Luck as a mastery of the ground | Move a hero with a bonus to luck over one of the last three kinds of ground ([get_stat_type](../src/game/creature_stack.cpp)). | Two tables have each other's size. For these grounds the game reads behind one of them, finds the number of luck, and takes the hero for a master of the ground. | Each table has its own size, and these grounds have no mastery. |
 
 ## Battles
 
@@ -88,6 +89,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Income of the map | Buy a vein or clear an abandoned mine and open the thieves' guild ([mine.cpp](../src/game/mine.cpp), [adv_abandoned_mine.cpp](../src/game/adv_abandoned_mine.cpp)). | The new mine is counted on top of the place that it replaces, so all income bars get shorter until the game is loaded. | Counted once. |
 | Events after loading | Load a game and close the window of an army that stands on a place with an event ([t_army](../src/game/army.cpp)). | The army sets the event off once more. | The army remembers that it stands there. |
 | Enemy's last look | Watch an enemy army end its move looking southeast ([t_enemy_army_mover::on_end](../src/game/army_mover.cpp)). | It is turned to the southwest. | It looks to the nearer of the two sides. |
+| Ramps | Remove a ramp and put another one at the same edge ([unstamp_object](../src/game/adventure_map.cpp)). | The open ends on the far sides are counted up once more when the ramp goes, so the edge stays open for ever, and armies pass where the new ramp is closed. | They are counted down. |
 
 ## Interface
 
@@ -117,6 +119,12 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Army of the player before | End a hot seat turn with a town selected, and let the next player have a town but no army ([select_army](../src/game/adventure_frame.cpp)). | The army that the first player had selected before is still remembered, and the next player can move it with the button and the arrow keys. | It is forgotten. |
 | Text windows | Give a [text window](../src/game/text_window.cpp) made without a scrollbar a text that is too high for it. | Reads a flag that two of its constructors never set. | The flag says that the text does not scroll by itself. |
 | Obelisk colors | Ask the [puzzle window](../src/game/puzzle_window.cpp) for the color behind the last one. | The test lets it pass. No caller does that. | Refused. |
+| Keys of hidden buttons | Press the key of a button that is not shown ([t_button::key_down](../src/game/button.cpp)). The adventure window, the army window, the town window, the combat window, the caravan window and the spell book hide buttons that have keys. | The hidden button acts. Where two buttons share a key, the first one made gets it: while a spell is aimed in combat, the key opens the book again and does not cancel. | A hidden button leaves the key to the others. In combat the key cancels the spell. In a town without a hero of Nobility the key for the governor is silent, where it said that there is none. |
+| Building that goes | Watch a building vanish in the [town window](../src/game/town_window.cpp). | It is gone after the first step, because the test is the wrong way round. | It fades. |
+| Freed hero | Free a hero from a town's prison ([prison](../src/game/town_window.cpp)). | The hero is in the garrison but is not drawn there until something else changes. | The rows are drawn anew. |
+| Growth after a new governor | Choose a governor and point at a dwelling ([choose_lord](../src/game/town_window.cpp)). | The balloon keeps the old growth. | Shows the new one. |
+| Enemy who surrenders | Win a fight by the enemy's surrender ([dialog_combat_results.cpp](../src/game/dialog_combat_results.cpp)). | The text is the one for a retreat. | The text for a surrender, which the game has. |
+| High score by the button | Type a name into the high scores and close with the button ([dialog_high_score.cpp](../src/game/dialog_high_score.cpp)). | The name is dropped; only the Enter key keeps it. | The button keeps it, too. |
 
 ## Network
 
@@ -125,6 +133,17 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Host's map | Host a new game with a map that cannot be read ([net_host](../src/game/main_menu.cpp)). | Goes on without a map and crashes. | Closes the session after the message. |
 | Unreadable game | Join a game whose map cannot be read ([net_start_receive_game](../src/game/main_menu.cpp)). | The message that something went wrong comes twice. | Once. |
 | Colors of the setup | Look for the next color in the [setup of a network game](../src/game/dialog_network_setup.cpp). | The search goes on to the gray of no player and reads the byte behind the array. The callers stop before that. | Stops at the last color. |
+| Direct connection cancelled | Open the dialog for an address, cancel it and join a game of the local network ([dialog_network_join.cpp](../src/game/dialog_network_join.cpp)). | The dialog keeps the mark for TCP/IP, and long messages such as the game itself never become complete. One computer decides this alone. | The mark goes back. |
+| Game chosen before a new search | Choose a game, search again and press Go ([enumerate_servers](../src/game/dialog_network_join.cpp)). | The old number finds no game, and the join goes on without an address. | Says that no game is chosen. |
+| Chat from the setup | Receive a chat line of the setup when the game has just begun ([chat_window.cpp](../src/game/chat_window.cpp)). | The line has no flag for a whisper, the read throws, and nothing catches it. | Taken as said to all. |
+| Compression buffer | Send a message in one piece that does not get smaller ([t_network_peer::send](../src/game/network_peer.cpp)). | The packer is told the size of the whole buffer, five bytes more than it has. | Told what is left. The message is the same. |
+| Prisoner message | Receive a cut message about prisoners ([report_combat_results.cpp](../src/game/report_combat_results.cpp)). | The dialog opens with what has arrived. | No dialog. |
+| Retreat after the other left | Answer the question about a retreat or a surrender after the other player has left and the window has closed ([combat_window.cpp](../src/game/combat_window.cpp)). | Uses a battlefield that is gone. | Does nothing. |
+| Retreat asked of one who left | Let the computer suggest a retreat to a player who leaves before answering ([combat_ai.cpp](../src/game/combat_ai.cpp)). | Counts as the end of the fight, but the window lets the computer play on, and the fight stands still. | Counts as no, and the computer goes on. |
+| Begin after a player left | Host a game where the only player who is not ready leaves ([remove_player](../src/game/dialog_network_setup.cpp)). | The button to begin stays off until somebody clicks on Ready again. | It is looked at again. |
+| Game that has started | Search for games while one of them starts ([add_host](../src/game/network_peer.cpp)). | Its answer takes the first game off the list, not itself. | Takes itself off before it is listed anew as started. |
+| Goals during another's turn | Open the scenario information during the turn of a player elsewhere ([scenario_info_window.cpp](../src/game/scenario_info_window.cpp)). | Shows how the opponent wins and loses. | Shows the goals of the player at this computer. |
+| Places that need a turn | Leave a sanctuary, or open the skeleton transformer of a town, during the turn of a player elsewhere ([sanctuary.cpp](../src/game/sanctuary.cpp), [town_window.cpp](../src/game/town_window.cpp)). | It seems to work, and the next map from that player undoes it. | Says that it is not this player's turn, as the other buttons do. |
 
 ## Files
 
@@ -139,18 +158,20 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Patch files | Compare two buffers that are equal up to their end ([count_equal](../src/game/diff.cpp)). | Reads the byte behind the end before it looks at the size. | Looks at the size first. |
 | Folder searches | Open the lists of maps and of saved games many times ([dialog_file.cpp](../src/game/dialog_file.cpp), [new_map_dialog.cpp](../src/game/new_map_dialog.cpp), [resource_dir.cpp](../src/game/resource_dir.cpp)). | No search of a folder is closed, so each one leaves a handle open. | Closed. |
 | Font read twice | Read a [font](../src/game/font.cpp) into an object that has one. | Frees the array of characters as one object. The game never does that. | Frees it as an array. |
+| Reading past a buffer | Read on behind the end of a [memory buffer](../src/game/memory_buffer.cpp). | The list of blocks is a ring, so the first block comes again. | The end stays the end. |
+| File mode | Open a file with a mode that has neither `r` nor `w` ([t_os_file::open](../src/game/os_file.cpp)). | The access is whatever the variable happens to hold. No caller does that. | None. |
 
 ## What stays
 
-The source marks 515 places with `Retail bug:`. The tables above fix 103 of them. The others stay as the original has them, also
+The source marks 515 places with `Retail bug:`. The tables above fix 126 of them. The others stay as the original has them, also
 with the option on. The numbers are rounded.
 
 | Kind | Places | Why it stays |
 | --- | --- | --- |
-| How the computer values things | 110 | Skills, artifacts, spells and places that it rates too low or not at all ([ai_value.cpp](../src/game/ai_value.cpp), [adventure_ai.cpp](../src/game/adventure_ai.cpp), the weights of the combat spells). Each correction makes it play differently, and the game was balanced with these values. Among them: it buys for nothing in its towns, the daily share of the difficulty goes to the wrong teams, and none of its heroes learns at a War Institute. |
+| How the computer values things | 110 | Skills, artifacts, spells and places that it rates too low or not at all ([ai_value.cpp](../src/game/ai_value.cpp), [adventure_ai.cpp](../src/game/adventure_ai.cpp), the weights of the combat spells). Each correction makes it play differently, and the game was balanced with these values. Three of them a player can notice. What the computer buys at once in a town costs it nothing: it pays before the price is known. The share of its income that the difficulty adds or takes goes to the computer players of team 0 or 1, by where the humans are, and not to all who have no human in their team. And none of its heroes learns at a War Institute or a library, because the value of every skill there comes out as no number. |
 | A text and a number that disagree | 25 | The artifacts of [default_artifacts.cpp](../src/game/default_artifacts.cpp), the texts of skills and of some places. Either could be the mistake, and a new text needs the files of the game. |
 | Saved games and messages | 15 | Things that are not saved (a sleeping army, the cheater's mark, who visited a dwelling) or are saved too narrow (script numbers, adjustments). A fix changes the file or the message. |
 | Quick combat | 12 | What it leaves out against a fight that is played. [Quick combat](quick-combat.md) lists it. |
 | Nothing to see, or open to argument | 93 | Functions that nobody calls, cut artifacts and spells, values that are computed and not used, and rules that could be meant either way, such as Sorrow over the Crusader's Mirth. |
-| Network play | 45 | Most need both computers to do the same, and a game between two of them to try it. |
-| Not written yet | 112 | Plain mistakes whose fix needs more than a few lines or a look at the running game. Some of them: the days left to a team with all towns, the Great Library in the player's other towns, a fight at the end of a day that skips the next player's start, a creature bank that fills up for one guard, a ship that digs (it needs a text), the cloud potion at the edge of the battlefield, the models of ten artifacts that a random draw can ask for, the keys of the number pad. |
+| Network play | 33 | Most need both computers to do the same, and a game between two of them to try it. |
+| Not written yet | 101 | Plain mistakes whose fix needs more than a few lines or a look at the running game. Some of them: the days left to a team with all towns, the Great Library in the player's other towns, a fight at the end of a day that skips the next player's start, a creature bank that fills up for one guard, a ship that digs (it needs a text), the cloud potion at the edge of the battlefield, the models of ten artifacts that a random draw can ask for, the keys of the number pad. |

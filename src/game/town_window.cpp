@@ -1525,7 +1525,11 @@ void t_town_window::do_fade()
 			shadow->set_alpha(shadow->get_alpha() - 1);
 		// Retail bug: the building is gone after the first step, because the test
 		// is the wrong way round.
+#if HOMM4_FIX_BUGS
+		if (image->get_alpha() <= 0)
+#else
 		if (image->get_alpha() > 0)
+#endif
 		{
 			m_vanishing_buildings.erase(building);
 			m_building_buttons[building]->set_visible(false);
@@ -2010,6 +2014,13 @@ void t_town_window::display_growth_breakdown_window(t_button* button, t_town_bui
 // another player of a network game it seems to work, and with the next map all is as before.
 void t_town_window::skeleton_transformer(t_button* button)
 {
+#if HOMM4_FIX_BUGS
+	if (!m_frame->can_act())
+	{
+		ok_dialog(m_frame->get_cannot_act_text(), true, "", true);
+		return;
+	}
+#endif
 	t_counted_ptr<t_skeleton_transformer_window> window
 		= new t_skeleton_transformer_window(this, m_town, m_army.get());
 
@@ -2029,8 +2040,16 @@ void t_town_window::on_close()
 // is seen there only after the next change of the garrison or when the town is opened again.
 void t_town_window::prison(t_button* button)
 {
+#if HOMM4_FIX_BUGS
+	if (m_frame->can_act() && same_team(m_town->get_owner(), &m_town->get_map()->get_local_player()))
+	{
+		m_town->free_prisoners();
+		update_creature_windows();
+	}
+#else
 	if (m_frame->can_act() && same_team(m_town->get_owner(), &m_town->get_map()->get_local_player()))
 		m_town->free_prisoners();
+#endif
 
 	t_counted_ptr<t_town_prison_window> window = new t_town_prison_window(m_town, m_frame, this);
 
@@ -2464,8 +2483,16 @@ void t_town_window::choose_lord()
 
 	t_counted_ptr<t_dialog_choose_lord> dialog = new t_dialog_choose_lord(heroes, m_town, this);
 
+#if HOMM4_FIX_BUGS
+	if (dialog->run_modal() != 0)
+	{
+		update_nobility_display();
+		set_dwelling_icons();
+	}
+#else
 	if (dialog->run_modal() != 0)
 		update_nobility_display();
+#endif
 }
 
 t_counted_ptr<t_army> t_town_window::get_trading_army(t_town* town)

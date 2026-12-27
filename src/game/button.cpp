@@ -117,6 +117,12 @@ t_window* t_button::get_child(t_screen_point point, bool even_if_hidden)
 // too. See t_adventure_frame::end_turn_click().
 bool t_button::key_down(t_key_event event)
 {
+#if HOMM4_FIX_BUGS
+	// A hidden button leaves the key to the others. Where two buttons share a key and one of
+	// them shows at a time, the one in sight gets it.
+	if (!is_visible())
+		return false;
+#endif
 	if (m_is_pressed || m_is_disabled)
 		return false;
 	if (check_hotkeys(m_hotkeys, event))

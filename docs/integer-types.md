@@ -65,8 +65,9 @@ incoming branch. It merges those, so only the real changes are left:
 python3 -I tools/fixed_ints.py merge source-complete-3.0
 ```
 
-It leaves the merge uncommitted. Resolve what conflicts, build, then run
-`git commit`. The commit has both branches as parents, as usual. A small
+`homm4 ripple merge engine` on `decomp-complete-3.0` calls it and commits the
+result. Called by hand, it leaves the merge uncommitted: resolve what conflicts,
+build, then run `git commit`. The commit has both branches as parents, as usual. A small
 merge may pass without a conflict and still bring in original types. `check`
 finds them.
 

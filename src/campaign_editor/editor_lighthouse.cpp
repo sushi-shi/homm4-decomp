@@ -55,7 +55,8 @@ bool t_editor_lighthouse::read(std::streambuf& stream)
 		else
 			owner = k_player_gray;
 
-		t_state state(stream, version >= 2);
+		int     state_version = version >= 2 ? 1 : 0; // Chosen for the match, not proven: that it has a name
+		t_state state(stream, state_version);
 
 		set_owner(t_player_color(owner));
 		swap(state);

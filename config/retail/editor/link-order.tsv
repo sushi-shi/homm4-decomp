@@ -298,7 +298,7 @@ spell_ai_importance_map	0x235a30	-	name
 spell_properties	0x235d70	-	name
 spell_set	0x236fc0	-	name
 standard_c_file	0x2376d0	-	name
-unit_237940	0x237940	-	-
+stdafx	0x237940	-	ours
 streambuf_operators	0x237960	-	name
 unit_237b70	0x237b70	-	-
 string_insensitive_compare	0x238930	-	name

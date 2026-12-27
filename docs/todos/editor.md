@@ -11,10 +11,11 @@ the script editor last: its two large files are mostly templates (139 and 165 cl
 
 ## small own objects without templates
 
-74 objects, 1,330 functions, 165,218 bytes; of the editor's alone 762 ordinary functions (110,934 bytes) and 109 copies of templates (28,305 bytes).
+75 objects, 1,331 functions, 165,250 bytes; of the editor's alone 762 ordinary functions (110,934 bytes) and 109 copies of templates (28,305 bytes).
 
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
+| `stdafx` (our name) | `0x637940` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `listbox_with_delete_handler` (our name) | `0x5caff0` | 3 | 77 | 2 | 45 | 0 | 0 | 0 |
 | `editor_ownable_adv_object` (our name) | `0x580450` | 6 | 98 | 5 | 66 | 0 | 0 | 0 |
 | `editor_system_adv_object` (our name) | `0x5b5fd0` | 3 | 98 | 2 | 66 | 0 | 0 | 0 |
@@ -198,7 +199,7 @@ the script editor last: its two large files are mostly templates (139 and 165 cl
 
 ## without a name
 
-60 objects, 759 functions, 123,451 bytes; of the editor's alone 290 ordinary functions (71,694 bytes) and 101 copies of templates (26,972 bytes).
+59 objects, 758 functions, 123,419 bytes; of the editor's alone 290 ordinary functions (71,694 bytes) and 101 copies of templates (26,972 bytes).
 
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
@@ -212,7 +213,6 @@ the script editor last: its two large files are mostly templates (139 and 165 cl
 | `unit_215c30` | `0x615c30` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_218690` | `0x618690` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_22cf40` | `0x62cf40` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
-| `unit_237940` | `0x637940` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_1fff60` | `0x5fff60` | 2 | 38 | 1 | 6 | 0 | 0 | 0 |
 | `unit_24ccc0` | `0x64ccc0` | 2 | 38 | 0 | 0 | 0 | 0 | 0 |
 | `unit_1e4220` | `0x5e4220` | 2 | 40 | 1 | 8 | 0 | 0 | 1 |

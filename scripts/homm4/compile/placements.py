@@ -12,6 +12,7 @@ the compiler orders the variables of a unit by its state.
     table      the initializers of a unit stand in the image's table (.CRT$XCU, at the start of .data) in the order of its object,
                and those of its own statics come first: the entries that point into the unit, when each points to a function of
                the size of ours
+    claim      a function of the image's own sources stands where its VA line or the image's names.tsv says
     referent   a field of a placed piece refers to a name or to another piece of the object: the image's bytes in the field give
                the address. Only a piece whose other bytes the image has there is asked, so a function that differs gets its place
                from those that call it and gives none. Two functions that differ in a field alone can stand for each other, so
@@ -21,7 +22,7 @@ the compiler orders the variables of a unit by its state.
                function        `-`, or the unit of a static
                data
 
-A name that would have two addresses has none. Nothing here is a score.
+A name that would have two addresses has none, and what the source claims itself has no row. Nothing here is a score.
 """
 from __future__ import annotations
 
@@ -36,7 +37,7 @@ from homm4.core import coff, image, tables, tsv
 from homm4.core.exact_link import plain
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
-from homm4.core.project import sources
+from homm4.core.project import ROOT, sources
 
 TABLE = tables.RETAIL / "placements.tsv"
 #: Fewer bytes than this outside of the fields are alike by chance.
@@ -163,6 +164,21 @@ class Placer:
             if len(found) == 1:
                 self.seeds[key] = (found[0], "body")
 
+    def claims(self) -> None:
+        """Step `claim`."""
+        said: dict[tuple[str, str], int] = {(unit, plain(name)): rva for rva, kind, unit, name in tables.by_hand()
+                                            if kind == "function"}
+        for unit in self.objects:
+            record = ROOT / image.path("build/gen/claims") / f"{unit}.tsv"
+            for row in tsv.read(record) if record.is_file() else ():
+                if row["rva"] != "-" and row["kind"] == "function" and row["file"] != "-" and image.own(ROOT / row["file"]):
+                    said[unit, plain(row["name"])] = int(row["rva"], 16)
+        for key, piece in self.pieces.items():
+            for scope, name, offset in piece.names:
+                rva = said.get((key[0], name), said.get(("-", name)) if scope == "-" else None)
+                if rva is not None and piece.code:
+                    self.seeds[key] = (rva - offset, "claim")
+
     def tables(self) -> None:
         """Step `table`."""
         at = self.view.section(".data").rva
@@ -260,6 +276,8 @@ class Placer:
             if len(addresses) != 1 or ((scope, name) in code and not addresses <= self.census.keys()):
                 continue
             rva, = addresses
+            if seeded.get((scope, name)) == "claim":
+                continue
             kind = "function" if rva in self.census else "data"
             found.append((rva, self.census[rva].size if kind == "function" else 0, kind, name, scope,
                           seeded.get((scope, name), "referent")))
@@ -270,6 +288,7 @@ def place(units: list[str]) -> Placer:
     placer = Placer(Pe(VIEW), units)
     placer.bodies()
     placer.tables()
+    placer.claims()
     placer.referents()
     return placer
 

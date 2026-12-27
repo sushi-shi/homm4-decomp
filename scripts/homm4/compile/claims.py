@@ -85,6 +85,8 @@ class Tokens:
             if self.items[start - 1].text == ":" and self.items[start - 2].text in ("public", "protected", "private"):
                 break
             start -= 1
+        # Macros that end without a semicolon can stand in front, MFC's END_MESSAGE_MAP(): the claims begin the definition.
+        start = next((at for at in range(start, brace) if self.items[at].text in MACROS and self.items[at + 1].text == "("), start)
         end = self.closing(brace)
         claims, start = self.claims(start)
         text = self.text[self.items[start].start:self.items[end].end]
@@ -113,7 +115,8 @@ def tokens(path: Path) -> Tokens:
 @cache
 def places() -> dict[str, Path]:
     """The project's files by the name that the compiler gives them."""
-    return {wine.drive(path).lower(): path for folder in (ROOT / "src/game", ROOT / "include", ROOT / "vendor")
+    own = [folder for folder in wine.GAME_FOLDERS if folder.is_relative_to(ROOT / "src")]      # another image has two
+    return {wine.drive(path).lower(): path for folder in (*own, ROOT / "include", ROOT / "vendor")
             for path in folder.rglob("*") if path.is_file()}
 
 

@@ -11,7 +11,7 @@ the script editor last: its two large files are mostly templates (139 and 165 cl
 
 ## small own objects without templates
 
-75 objects, 1,331 functions, 165,250 bytes; of the editor's alone 762 ordinary functions (110,934 bytes) and 109 copies of templates (28,305 bytes).
+76 objects, 1,334 functions, 166,626 bytes; of the editor's alone 764 ordinary functions (112,278 bytes) and 109 copies of templates (28,305 bytes).
 
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
@@ -49,6 +49,7 @@ the script editor last: its two large files are mostly templates (139 and 165 cl
 | `fixed_size_docking_frame` (our name) | `0x5c22c0` | 10 | 1,336 | 4 | 769 | 1 | 346 | 2 |
 | `child_frame` (our name) | `0x4928a0` | 16 | 1,351 | 10 | 858 | 1 | 346 | 1 |
 | `docking_frame` (our name) | `0x4dcc20` | 12 | 1,364 | 6 | 932 | 1 | 346 | 6 |
+| `convert_newlines` (our name) | `0x496ca0` | 3 | 1,376 | 2 | 1,344 | 0 | 0 | 2 |
 | `mfc_file_buffer` (our name) | `0x5fa970` | 9 | 1,454 | 6 | 1,357 | 0 | 0 | 0 |
 | `editor_obelisk_marker` (our name) | `0x57ed50` | 12 | 1,467 | 5 | 773 | 2 | 484 | 3 |
 | `elevation_tool_options_dialog_client` (our name) | `0x5bd8f0` | 20 | 1,531 | 12 | 967 | 2 | 378 | 4 |
@@ -199,7 +200,7 @@ the script editor last: its two large files are mostly templates (139 and 165 cl
 
 ## without a name
 
-59 objects, 758 functions, 123,419 bytes; of the editor's alone 290 ordinary functions (71,694 bytes) and 101 copies of templates (26,972 bytes).
+58 objects, 755 functions, 122,043 bytes; of the editor's alone 288 ordinary functions (70,350 bytes) and 101 copies of templates (26,972 bytes).
 
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
@@ -242,7 +243,6 @@ the script editor last: its two large files are mostly templates (139 and 165 cl
 | `unit_171ac0` | `0x571ac0` | 33 | 1,327 | 8 | 1,103 | 0 | 0 | 3 |
 | `unit_1bb890` | `0x5bb890` | 63 | 1,361 | 11 | 921 | 0 | 0 | 4 |
 | `unit_1739d0` | `0x5739d0` | 38 | 1,366 | 11 | 1,052 | 0 | 0 | 3 |
-| `unit_96ca0` | `0x496ca0` | 3 | 1,376 | 2 | 1,344 | 0 | 0 | 2 |
 | `unit_17e790` | `0x57e790` | 9 | 1,411 | 5 | 1,207 | 2 | 127 | 4 |
 | `unit_1804e0` | `0x5804e0` | 8 | 1,417 | 6 | 1,292 | 0 | 0 | 3 |
 | `unit_214d50` | `0x614d50` | 16 | 1,431 | 3 | 165 | 0 | 0 | 3 |

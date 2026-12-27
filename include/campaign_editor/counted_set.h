@@ -1,0 +1,69 @@
+// A set that counts how often each key was inserted: the key goes away with the last erase.
+//
+// Evidence: 0x422060 inserts a key with the number one or adds one to its number and then
+// always answers true; 0x554680 takes one away and erases the key at zero. Both have a std::map inside,
+// whose empty node (0x81e448) is not that of the maps from a text to an int. The names of the file
+// and of the class are ours, and so is the unsigned type of the numbers.
+#ifndef COUNTED_SET_H
+#define COUNTED_SET_H
+
+#include <functional>
+#include <map>
+
+template <class t_key, class t_less = std::less<t_key> >
+class t_counted_set
+{
+	typedef std::map<t_key, unsigned int, t_less> t_map;
+
+public:
+	class const_iterator
+	{
+	public:
+		const_iterator()
+		{
+		}
+		const_iterator(typename t_map::const_iterator const& iterator)
+			: m_iterator(iterator)
+		{
+		}
+
+		t_key const& operator*() const
+		{
+			return m_iterator->first;
+		}
+		const_iterator& operator++()
+		{
+			++m_iterator;
+			return *this;
+		}
+		bool operator==(const_iterator const& right) const
+		{
+			return m_iterator == right.m_iterator;
+		}
+		bool operator!=(const_iterator const& right) const
+		{
+			return m_iterator != right.m_iterator;
+		}
+
+	private:
+		typename t_map::const_iterator m_iterator;
+	};
+
+	const_iterator begin() const
+	{
+		return m_map.begin();
+	}
+	bool empty() const
+	{
+		return m_map.empty();
+	}
+	const_iterator end() const
+	{
+		return m_map.end();
+	}
+
+private:
+	t_map m_map;
+};
+
+#endif

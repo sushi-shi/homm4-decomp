@@ -52,11 +52,15 @@ BY_HAND = tables.RETAIL / "placements-by-hand.tsv"
 ENOUGH = 8
 #: Names that the compiler numbers anew with every change, other than the initializers: no row.
 NUMBERED = re.compile(r"_?\$(?:[STL]|SG)\d+$|__(?:ehhandler|unwindfunclet|catch|ehfuncinfo|unwindtable|tryblocktable)\$")
+#: A deleting destructor, and what only one for arrays has: test bl, 2.
+DELETING = re.compile(r"\?\?_E.*@@[A-Z]AEPAXI@Z$")
+ARRAYS = re.compile(rb"\xf6(?:[\xc0-\xc7]|\x44\x24.)\x02", re.S)
 #: How LINK chooses among COMDAT sections of one name: any of them, the mark of an inline function and of a template's copy.
 ANY = 2
 #: The voices of a piece that was found by its body or in the table, and the rounds after which the voices have to agree.
-SEED, ROUNDS = 1000, 60
-#: The round from which a place that still changes is taken for one that never settles.
+SEED, ROUNDS = 1000, 200
+#: The round from which a place that still changes is taken for one that never settles. A first place is no change: in
+#: editor_artifact each function that fills the table names the next, and the last of them is found many rounds later.
 SETTLED = 12
 
 Key = tuple[str, int, int]                      # unit, number of the section, where the piece begins in it
@@ -76,6 +80,12 @@ class Piece(NamedTuple):
     data: bytes                                 # without the filling that the compiler puts behind a function
     fields: tuple[Field, ...]
     names: tuple[tuple[str, str, int], ...]     # scope, name, offset
+
+
+def destructor(name: str, code: bytes) -> str:
+    """`??_E`, the deleting destructor for arrays, is mostly a second name of `??_G`, the one for
+    a single object. The debug map lists both, and homm4-symbols may keep either."""
+    return "??_G" + name[4:] if DELETING.match(name) and not ARRAYS.search(code) else name
 
 
 def pieces(unit: str, object_: coff.Coff) -> dict[Key, Piece]:
@@ -282,12 +292,15 @@ class Placer:
                 break
             if count >= SETTLED:
                 for old, new in ((places, new_places), (names, new_names)):
-                    swinging |= {key for key in old.keys() | new.keys() if old.get(key) != new.get(key)}
+                    swinging |= {key for key, rva in old.items() if new.get(key) != rva}
             places, names = new_places, new_names
         else:
             raise SystemExit(f"[placements] the places still move after {ROUNDS} rounds")
         self.places, self.names = places, names
         self.alone = {name for name, rva in self.hints.items() if names.get(name) == rva and for_name[name][rva] == 1}
+
+    def usual(self, rva: int, name: str) -> str:
+        return destructor(name, self.view.read(rva, self.census[rva].size)) if rva in self.census else name
 
     def rows(self) -> list[tuple[int, int, str, str, str, str]]:
         """Every name with one address: those of the placed pieces, and those that our objects only refer to."""
@@ -321,6 +334,10 @@ class Placer:
             if seeded.get((scope, name)) == "claim":
                 continue
             kind = "function" if rva in self.census else "data"
+            if name != (usual := self.usual(rva, name)):    # a table of virtual functions names the one for arrays
+                if (scope, usual) in where:
+                    continue
+                name = usual
             found.append((rva, self.census[rva].size if kind == "function" else 0, kind, name, scope,
                           seeded.get((scope, name), "name" if scope == "-" and name in self.alone else "referent")))
         return sorted(found)
@@ -362,8 +379,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.write and len(units) < len(sources()):
         # A checkout with a few objects knows less than the table: its rows are laid over those that are there.
         fresh = {(row[4], row[3]): row for row in rows}
-        kept = [(int(row["rva"], 16), int(row["size"], 16), row["kind"], row["name"], row["unit"], row["evidence"])
-                for row in tables.rows(TABLE) if (row["unit"], row["name"]) not in fresh]
+        rest = [(int(row["rva"], 16), int(row["size"], 16), row["kind"], placer.usual(int(row["rva"], 16), row["name"]),
+                 row["unit"], row["evidence"]) for row in tables.rows(TABLE)]
+        kept = list({(row[4], row[3]): row for row in rest if (row[4], row[3]) not in fresh}.values())
         print(f"[placements] not every unit is compiled here: {len(kept):,} rows of the table stay, {len(rows):,} are laid over it")
         rows = sorted([*kept, *rows])
     if args.write:

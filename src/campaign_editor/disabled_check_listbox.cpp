@@ -191,7 +191,7 @@ int t_disabled_check_listbox::get_disabled_count()
 }
 
 VA(0x004da660, 0x13)
-BOOL t_disabled_check_listbox::is_checked(int index)
+bool t_disabled_check_listbox::is_checked(int index)
 {
 	return GetCheck(index) == 1;
 }

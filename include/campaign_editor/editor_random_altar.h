@@ -34,9 +34,17 @@ public:
 	{
 		return m_allowed_skills;
 	}
+	bool is_skill_allowed(t_skill_type skill) const
+	{
+		return m_allowed_skills.test(skill);
+	}
 	void set_allowed_skills(t_skill_set const& skills)
 	{
 		m_allowed_skills = skills;
+	}
+	void set_skill_allowed(t_skill_type skill, bool is_allowed)
+	{
+		m_allowed_skills.set(skill, is_allowed);
 	}
 	virtual bool                                 read(std::streambuf& stream);
 	virtual bool                                 write(std::streambuf& stream) const;

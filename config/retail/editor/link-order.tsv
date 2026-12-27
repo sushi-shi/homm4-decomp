@@ -54,7 +54,7 @@ artifact_keyword	0x51260	-	name
 artifact_list_dialog	0x51c00	-	ours
 artifact_properties	0x52940	-	name
 artifact_set	0x537c0	-	name
-unit_544f0	0x544f0	-	-
+artifact_slot	0x544f0	-	ours
 bad_type_dialog	0x54ac0	-	class
 bitmap_group	0x559f0	-	name
 bitmap_group_cache	0x57420	-	name
@@ -70,7 +70,7 @@ campaign_editor	0x700a0	-	class
 campaign_editor_strings	0x724d0	-	ours
 campaign_position_choice	0x8e090	-	name
 campaign_view	0x8efd0	-	class
-unit_92660	0x92660	-	-
+capitalize	0x92660	-	ours
 child_frame	0x928a0	-	ours
 clip_list	0x92e50	-	name
 unit_94d10	0x94d10	-	-
@@ -113,7 +113,7 @@ edit_conservatory	0x117650	-	class
 edit_creature_stack	0x1195a0	-	class
 edit_deletion_marker	0x119f00	-	class
 edit_garrisoned_adv_object	0x11a640	-	class
-edit_gateway	0x11d550	-	class
+edit_gateway	0x11d8f0	-	class
 edit_global_event	0x11e390	-	class
 edit_hero	0x1212c0	-	class
 edit_linked_object	0x1278d0	-	class
@@ -246,8 +246,8 @@ mini_map_renderer	0x1faf50	-	name
 mini_map_window	0x1fe7b0	-	class
 unit_1ffd50	0x1ffd50	-	-
 unit_1fff40	0x1fff40	-	-
-unit_1fff60	0x1fff60	-	-
-new_map_dialog	0x1fff90	-	ours
+named_event_list_dialog	0x1fff60	-	ours
+new_campaign_dialog	0x1fffe0	-	ours
 unit_2004a0	0x2004a0	-	-
 obelisk_reward_type	0x201180	-	name
 object_thumbnail_cache	0x201290	-	class

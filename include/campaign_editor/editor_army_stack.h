@@ -34,6 +34,14 @@ public:
 	virtual bool                               has_text() const = 0;
 	virtual void                               import_text(std::istream& stream) = 0;
 
+	t_editor_artifact const& get_artifact(int index) const
+	{
+		return *m_artifacts[index];
+	}
+	int get_artifact_count() const
+	{
+		return m_artifacts.size();
+	}
 	t_artifact_vector const& get_artifacts() const
 	{
 		return m_artifacts;

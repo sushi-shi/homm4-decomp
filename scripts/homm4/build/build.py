@@ -40,8 +40,9 @@ def ninja(graph, targets: list[str], units: list[str] | None = None) -> None:
 
 def make(units: list[str]) -> None:
     """Compile and compare these units. In a new checkout the names that they refer to come from units not compiled yet; the original's
-    objects say which these are."""
-    if not targets.FUNCLETS.is_file():
+    objects say which these are. They are cut again when a unit got a new name."""
+    objects = [targets.RAW / f"{unit}.obj" for unit in units if tables.has_code(unit)]
+    if not all(path.is_file() for path in (targets.FUNCLETS, *objects)):
         ninja(configure.configure([]), [str(targets.FUNCLETS.relative_to(ROOT))])
     if new := configure.neighbours(units):
         print(f"[build] {len(new)} more units are compiled this once, for the names that {' '.join(units)} refers to")

@@ -23,6 +23,16 @@ public:
 	virtual bool                                 read(std::streambuf& stream);
 	virtual bool                                 write(std::streambuf& stream) const;
 
+	// The name that a script calls it by.
+	std::string const& get_marker_name() const
+	{
+		return m_name;
+	}
+	void set_marker_name(std::string const& name)
+	{
+		m_name = name;
+	}
+
 private:
 	std::string m_name;
 };

@@ -11,20 +11,20 @@ namespaces).
 
 ## Where it stands
 
-On 27 December 2026 4,274 of 14,161 functions were exact, 35.1% of the code: 2,811 in the units shared with the game, 1,463 in the
+On 27 December 2026 5,193 of 14,161 functions were exact, 39.79% of the code: 2,840 in the units shared with the game, 2,353 in the
 editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`, one short function for each.
 
 | the editor's own | objects | begun | functions | exact |
 |:--|--:|--:|--:|--:|
-| small own objects without templates | 77 | 9 | 1,389 | 115 |
+| small own objects without templates | 77 | 40 | 1,389 | 620 |
 | common bases and controls | 2 | 1 | 39 | 23 |
-| dialogs | 15 | 1 | 1,463 | 33 |
-| the editor's map objects | 24 | 3 | 2,569 | 39 |
+| dialogs | 15 | 2 | 1,463 | 45 |
+| the editor's map objects | 24 | 9 | 2,569 | 326 |
 | map window, its tools and palettes | 13 | 0 | 1,101 | 0 |
 | program, document and frames | 4 | 1 | 1,745 | 1,253 |
-| script editor | 6 | 0 | 2,124 | 0 |
-| without a name | 57 | 0 | 700 | 0 |
-| **all** | **198** | **15** | **11,130** | **1,463** |
+| script editor | 6 | 2 | 2,124 | 22 |
+| without a name | 57 | 10 | 700 | 62 |
+| **all** | **198** | **65** | **11,130** | **2,351** |
 
 [13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
 object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.
@@ -38,17 +38,13 @@ object, also those that templates and the compiler make by themselves. The state
    members of a dialog in `dialogs.tsv` there.
 3. **Read [the leads](leads.md#the-campaign-editor)** before a new object: they say what was tried and what a class is known to hold.
 
-The order that came out of the first 15 objects:
+What is settled: the script events and their actions and expressions, the bases of the map objects, the factory function of a class
+with a string (the order in which the template's members are defined), the loops of `dialog_template_data`. The order from here:
 
-1. **The events of the script editor**, headers first: `t_editor_script_event` and `t_editor_ownable_event<...>`. The scriptable
-   map objects hold a vector of them, so shipyard, windmill, lighthouse, hero, army and town wait for these headers.
-2. **The bases of the map objects**: ownable, ownable stationary, scriptable. Then the small map objects, which share one pattern.
-3. **The factory function of a class with a string** (89.9% in three objects). It comes back in every such class, so one answer
-   settles many functions.
-4. **The loops of `dialog_template_data`**: one cause for three functions. Every dialog is built by this object.
-5. **The dialogs**, `edit_gateway` first (read already, see the leads). Each needs its map object in front of it.
-6. **The map window and the program with its document**, then the two large files of the script editor, which are mostly templates.
-7. **The link** can begin at any time: [its plan](editor-image.md) takes from the player's own file what has no source yet. The
+1. **The map objects**, small ones first; a dialog needs its map object in front of it.
+2. **The dialogs**, small ones first. `edit_gateway` shows the pattern of all of them.
+3. **The map window and the program with its document**, then the two large files of the script editor, which are mostly templates.
+4. **The link** can begin at any time: [its plan](editor-image.md) takes from the player's own file what has no source yet. The
    toolkit, a bought library of 1,983 functions, [is a job of its own](objective-toolkit.md).
 
 ## small own objects without templates
@@ -85,7 +81,7 @@ The order that came out of the first 15 objects:
 | `editor_adv_artifact` (our name) | `0x53e330` | 13 | 1,149 | 4 | 376 | 2 | 472 | 3 |
 | `eraser_tool_options_dialog` (our name) | `0x5bf0f0` | 12 | 1,156 | 9 | 748 | 1 | 346 | 4 |
 | `editor_ownable_scriptable_stationary_adv_object` (our name) | `0x581750` | 15 | 1,190 | 11 | 1,117 | 1 | 25 | 1 |
-| `new_map_dialog` (our name) | `0x5fff90` | 18 | 1,196 | 8 | 946 | 1 | 88 | 3 |
+| `new_campaign_dialog` (our name) | `0x5fffe0` | 13 | 1,196 | 8 | 946 | 1 | 88 | 3 |
 | `edit_obelisk_marker` | `0x527f60` | 9 | 1,208 | 7 | 1,146 | 0 | 0 | 3 |
 | `editor_ownable_scriptable_stationary_adv_object_events_page` (our name) | `0x581c10` | 5 | 1,259 | 4 | 1,227 | 0 | 0 | 1 |
 | `fixed_size_docking_frame` (our name) | `0x5c22c0` | 10 | 1,336 | 4 | 769 | 1 | 346 | 2 |
@@ -151,7 +147,7 @@ The order that came out of the first 15 objects:
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
 | `edit_adv_object` | `0x4e71d0` | 33 | 1,407 | 5 | 619 | 27 | 756 | 1 |
-| `edit_gateway` | `0x51d550` | 18 | 3,527 | 10 | 2,428 | 5 | 1,007 | 5 |
+| `edit_gateway` | `0x51d8f0` | 18 | 3,527 | 10 | 2,428 | 5 | 1,007 | 5 |
 | `edit_random_monster` | `0x52ffd0` | 34 | 5,892 | 20 | 4,588 | 6 | 1,062 | 10 |
 | `army_troops_dialog` | `0x44ec60` | 41 | 6,781 | 28 | 5,422 | 2 | 442 | 10 |
 | `edit_carryover_hero` | `0x515940` | 29 | 7,216 | 21 | 5,963 | 3 | 1,101 | 8 |
@@ -257,7 +253,7 @@ The order that came out of the first 15 objects:
 | `unit_215c30` | `0x615c30` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_218690` | `0x618690` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_22cf40` | `0x62cf40` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
-| `unit_1fff60` | `0x5fff60` | 2 | 38 | 1 | 6 | 0 | 0 | 0 |
+| `named_event_list_dialog` (our name) | `0x5fff60` | 7 | 38 | 1 | 6 | 0 | 0 | 0 |
 | `unit_24ccc0` | `0x64ccc0` | 2 | 38 | 0 | 0 | 0 | 0 | 0 |
 | `unit_1e4220` | `0x5e4220` | 2 | 40 | 1 | 8 | 0 | 0 | 1 |
 | `unit_218ac0` | `0x618ac0` | 2 | 51 | 0 | 0 | 0 | 0 | 0 |
@@ -270,7 +266,7 @@ The order that came out of the first 15 objects:
 | `unit_1ffd50` | `0x5ffd50` | 6 | 437 | 5 | 405 | 0 | 0 | 5 |
 | `unit_1f29f0` | `0x5f29f0` | 2 | 442 | 0 | 0 | 0 | 0 | 0 |
 | `editor_named_event` (our name) | `0x57e110` | 4 | 544 | 3 | 512 | 0 | 0 | 3 |
-| `unit_92660` | `0x492660` | 2 | 575 | 1 | 543 | 0 | 0 | 1 |
+| `capitalize` (our name) | `0x492660` | 2 | 575 | 1 | 543 | 0 | 0 | 1 |
 | `unit_127d00` | `0x527d00` | 2 | 603 | 1 | 571 | 0 | 0 | 1 |
 | `unit_182a50` | `0x582a50` | 6 | 624 | 3 | 424 | 1 | 123 | 2 |
 | `unit_2056e0` | `0x6056e0` | 2 | 624 | 1 | 592 | 0 | 0 | 1 |
@@ -289,7 +285,7 @@ The order that came out of the first 15 objects:
 | `unit_17e790` | `0x57e790` | 9 | 1,411 | 5 | 1,207 | 2 | 127 | 4 |
 | `editor_ownable_event` (our name) | `0x5804e0` | 8 | 1,417 | 6 | 1,292 | 0 | 0 | 3 |
 | `unit_214d50` | `0x614d50` | 16 | 1,431 | 3 | 165 | 0 | 0 | 3 |
-| `unit_544f0` | `0x4544f0` | 8 | 1,442 | 5 | 886 | 1 | 220 | 5 |
+| `artifact_slot` (our name) | `0x4544f0` | 8 | 1,442 | 5 | 886 | 1 | 220 | 5 |
 | `unit_99f90` | `0x499f90` | 6 | 1,506 | 1 | 1,333 | 1 | 29 | 1 |
 | `unit_20d790` | `0x60d790` | 14 | 1,609 | 7 | 1,331 | 1 | 90 | 9 |
 | `editor_discrete_event` (our name) | `0x5770e0` | 42 | 1,751 | 14 | 1,133 | 2 | 349 | 12 |

@@ -52,10 +52,11 @@ editor_own_o2_ob2_mt_gx_gr_yc = [
   "/Fpstdafx.pch",
 ]
 [debug]
-# No debug build of the editor is known: the flags stand for themselves.
+# No debug build of the editor is known: the flags stand for themselves, without the precompiled header, which only one
+# compile of a unit can write or read.
 editor_o2_ob2_mt_gx_gr = "editor_o2_ob2_mt_gx_gr"
-editor_own_o2_ob2_mt_gx_gr = "editor_own_o2_ob2_mt_gx_gr"
-editor_own_o2_ob2_mt_gx_gr_yc = "editor_own_o2_ob2_mt_gx_gr_yc"
+editor_own_o2_ob2_mt_gx_gr = "editor_o2_ob2_mt_gx_gr"
+editor_own_o2_ob2_mt_gx_gr_yc = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "abstract_adv_actor"

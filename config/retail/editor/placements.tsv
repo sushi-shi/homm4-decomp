@@ -3214,6 +3214,7 @@ rva	size	kind	name	unit	evidence
 0x2378c0	0x29	function	?read@t_standard_c_file@@UAEKPAXKK@Z	-	referent
 0x2378f0	0x29	function	?write@t_standard_c_file@@UAEKPBXKK@Z	-	referent
 0x237920	0x20	function	_$E19	standard_c_file	body
+0x237940	0x20	function	_$E210	stdafx	body
 0x237960	0x6	function	?what@t_streambuf_read_failure@@UBEPBDXZ	-	referent
 0x237960	0x6	function	?what@t_streambuf_write_failure@@UBEPBDXZ	-	referent
 0x237970	0x1d7	function	?read_string16@@YI_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	-	body

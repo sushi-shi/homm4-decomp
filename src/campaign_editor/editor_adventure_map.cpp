@@ -8,6 +8,9 @@
 #include <utility>
 
 #include "enum_operators.h"
+#include "artifact_properties.h"
+#include "campaign_editor_strings.h"
+#include "default_heroes.h"
 #include "editor_adv_object.h"
 #include "editor_adv_object_io.h"
 #include "editor_deletion_marker.h"
@@ -15,17 +18,23 @@
 #include "editor_hero_holder.h"
 #include "editor_ownable_adv_object.h"
 #include "editor_script_action.h"
+#include "editor_script_action_io.h"
 #include "editor_script_variable_enumerator.h"
 #include "editor_scriptable_object.h"
 #include "editor_town.h"
 #include "external_string.h"
+#include "handler.h"
+#include "hero_portrait.h"
 #include "isometric_map.h"
+#include "owned_ptr.h"
 #include "polymorphic_copy_on_write_ptr.h"
 #include "shared_ptr.h"
+#include "spell_properties.h"
 #include "static_vector.h"
 #include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
+#include "town_type_set.h"
 
 DATA_AT(0x0083a2b8)
 static t_external_string const k_default_loss_condition("default_loss_condition");
@@ -718,6 +727,31 @@ public:
 	void move_object_to_end(int id); // of the list
 	void on_adding_object(int id);
 	void on_removing_object(int id);
+	void read_ai_importance_maps(std::streambuf& stream, int version); // these throw t_load_failure
+	void read_allowed_heroes(std::streambuf& stream, int version);
+	void read_allowed_spells(std::streambuf& stream, int version);
+	void read_conditions(std::streambuf& stream, int version);
+	void read_continuous_events(std::streambuf& stream);
+	void read_cut_scenes(std::streambuf& stream, int version);
+	void read_player_data(std::streambuf& stream, int version);
+	void read_players(std::streambuf& stream, int version);
+	void read_script_events(std::streambuf& stream, int version); // the triggerable and the continuous ones
+	void read_teams(std::streambuf& stream, int version);
+	void read_timed_events(std::streambuf& stream, int version);
+	void read_triggerable_events(std::streambuf& stream);
+	void remove_player(t_player_color color);
+	bool teams_are_valid() const;
+	void write_allowed_spells(std::streambuf& stream) const; // these throw t_streambuf_write_failure
+	void write_conditions(std::streambuf& stream) const;
+	void write_cut_scenes(std::streambuf& stream) const;
+	void write_player_data(std::streambuf& stream) const;
+	void write_players(std::streambuf& stream) const;
+	bool has_player(t_player_color color) const
+	{
+		t_player_map const& players = *m_properties->m_players;
+
+		return players.find(color) != players.end();
+	}
 	t_editor_adv_object const& get_object(int id) const
 	{
 		return *m_object_infos[id].object;
@@ -826,7 +860,7 @@ namespace
 		{
 		}
 
-		void receive_triggerable_event_name(std::string const& name)
+		void receive_event_name(std::string const& name)
 		{
 			m_impl.m_names->m_triggerable_event_names->insert(name);
 		}
@@ -843,7 +877,7 @@ namespace
 		{
 		}
 
-		void receive_triggerable_event_name(std::string const& name)
+		void receive_event_name(std::string const& name)
 		{
 			m_impl.m_names->m_triggerable_event_names->erase(name);
 		}
@@ -881,7 +915,7 @@ namespace
 
 		virtual void receive(std::string const& name)
 		{
-			m_client.receive_triggerable_event_name(name);
+			m_client.receive_event_name(name);
 		}
 
 	private:
@@ -901,15 +935,21 @@ namespace
 
 		virtual void receive(t_editor_script_action const& action, t_script_context context)
 		{
-			action.accept(*this);
+			t_editor_script_crawler& visitor = *this;
+
+			action.accept(visitor);
 		}
 		virtual void receive(t_editor_script_boolean_expression const& expression, t_script_context context)
 		{
-			expression.accept(*this);
+			t_editor_script_crawler& visitor = *this;
+
+			expression.accept(visitor);
 		}
 		virtual void receive(t_editor_script_numeric_expression const& expression, t_script_context context)
 		{
-			expression.accept(*this);
+			t_editor_script_crawler& visitor = *this;
+
+			expression.accept(visitor);
 		}
 	};
 
@@ -932,6 +972,46 @@ namespace
 	{
 		object.enumerate_script_actions(enumerator);
 		object.enumerate_script_expressions(enumerator);
+	}
+
+	template <class t_event, class t_client>
+	void enumerate_script_variables(std::vector<t_event> const& events, t_client client)
+	{
+		t_editor_script_variable_enumerator<t_client> enumerator(client);
+		std::vector<t_event>::const_iterator const    end = events.end();
+
+		for (std::vector<t_event>::const_iterator event = events.begin(); event != end; ++event)
+			event->get_script().accept(enumerator);
+	}
+
+	template <class t_event>
+	void read_events(t_editor_adventure_map::t_impl& impl, std::streambuf& stream, std::vector<t_event>& events)
+	{
+		int count = get<unsigned short>(stream);
+
+		events.reserve(count);
+		try
+		{
+			while (count > 0)
+			{
+				events.push_back(t_event(stream));
+				count--;
+			}
+		}
+		catch (t_editor_script_event::t_read_failure const&)
+		{
+			throw t_editor_adventure_map::t_load_failure();
+		}
+		enumerate_script_variables(events, t_script_variable_name_inserter(impl));
+	}
+
+	template <class t_event, class t_client>
+	void enumerate_event_names(std::vector<t_event> const& events, t_client client)
+	{
+		std::vector<t_event>::const_iterator const end = events.end();
+
+		for (std::vector<t_event>::const_iterator event = events.begin(); event != end; ++event)
+			client.receive_event_name(event->get_name());
 	}
 }
 
@@ -1063,4 +1143,502 @@ void t_editor_adventure_map::t_impl::on_removing_object(int id)
 
 	if (playable != 0 && playable->get_owner() != k_player_gray && playable->is_playable())
 		m_properties->m_players->find(playable->get_owner())->second.remove_object(*playable);
+}
+
+namespace
+{
+	// Chosen for the match, not proven: read_cut_scenes alone has the shape of such a helper.
+	inline bool get_flag(std::streambuf& stream)
+	{
+		bool result;
+
+		stream >> result;
+		return result;
+	}
+
+	VA(0x00547540, 0xc)
+	void handle_allowed_artifacts(t_artifact_type artifact, bool& is_allowed)
+	{
+		is_allowed = allowed_by_default(artifact);
+	}
+}
+
+VA(0x00547550, 0x26a)
+void t_editor_adventure_map::t_impl::read_allowed_heroes(std::streambuf& stream, int version)
+{
+	t_properties& properties = *m_properties;
+
+	if (version < 18)
+	{
+		properties.m_has_custom_heroes = false;
+		return;
+	}
+	properties.m_has_custom_heroes = get<unsigned char>(stream) != 0;
+	if (properties.m_has_custom_heroes)
+	{
+		if (!properties.m_allowed_heroes->read(stream))
+			throw t_load_failure();
+		if (properties.m_allowed_heroes->size() < get_hero_portrait_count())
+		{
+			properties.m_allowed_heroes->reserve(get_hero_portrait_count());
+			while (properties.m_allowed_heroes->size() < get_hero_portrait_count())
+				properties.m_allowed_heroes->push_back(hero_allowed_by_default(properties.m_allowed_heroes->size()));
+		}
+		else if (properties.m_allowed_heroes->size() > get_hero_portrait_count())
+			throw t_load_failure();
+	}
+}
+
+VA(0x005477e0, 0x33d)
+void t_editor_adventure_map::t_impl::read_allowed_spells(std::streambuf& stream, int version)
+{
+	t_properties& properties = *m_properties;
+
+	if (version < 18)
+	{
+		properties.m_has_custom_spells = false;
+		return;
+	}
+	properties.m_has_custom_spells = get<unsigned char>(stream) != 0;
+	if (properties.m_has_custom_spells)
+	{
+		int            i;
+		unsigned short bit_count = get<unsigned short>(stream);
+
+		if (bit_count > properties.m_allowed_spells->size())
+			throw t_load_failure();
+
+		unsigned short               byte_count = (bit_count + 7) / 8;
+		t_owned_array<unsigned char> buffer(new unsigned char[byte_count]);
+
+		if (::read(stream, buffer.get(), byte_count) == 0)
+			throw t_load_failure();
+		for (i = 0; i < bit_count; i++)
+			properties.m_allowed_spells->set(i, (buffer[i / 8] >> i % 8) & 1);
+		for (; i < properties.m_allowed_spells->size(); i++)
+			properties.m_allowed_spells->set(i, is_teachable(static_cast<t_spell>(i)));
+	}
+}
+
+VA(0x00547b20, 0x142)
+void t_editor_adventure_map::t_impl::read_ai_importance_maps(std::streambuf& stream, int version)
+{
+	t_properties& properties = *m_properties;
+
+	if (version < 23)
+	{
+		properties.m_artifact_importance->clear();
+		properties.m_parchment_importance->clear();
+		properties.m_scroll_importance->clear();
+	}
+	else if (!properties.m_artifact_importance->read(stream) || !properties.m_parchment_importance->read(stream)
+	         || !properties.m_scroll_importance->read(stream))
+		throw t_load_failure();
+}
+
+// The scenes had no place of their own in the file at first.
+VA(0x00547c70, 0x20d)
+void t_editor_adventure_map::t_impl::read_cut_scenes(std::streambuf& stream, int version)
+{
+	if (version < 21)
+		return;
+
+	t_properties& properties = *m_properties;
+
+	try
+	{
+		if (get_flag(stream))
+			properties.m_prologue = new t_editor_scenario_cut_scene_info(stream);
+		if (get_flag(stream))
+			properties.m_epilogue = new t_editor_scenario_cut_scene_info(stream);
+	}
+	catch (t_editor_scenario_cut_scene_info::t_read_failure const&)
+	{
+		throw t_load_failure();
+	}
+}
+
+VA(0x00547e80, 0x332)
+void t_editor_adventure_map::t_impl::read_players(std::streambuf& stream, int version)
+{
+	if (version < 7)
+		return;
+
+	t_player_map& players = *m_properties->m_players;
+	int           count = get<unsigned char>(stream);
+
+	if (count < 0 || count > k_max_players)
+		throw t_load_failure();
+	while (count > 0)
+	{
+		t_player_color color = static_cast<t_player_color>(get<unsigned char>(stream));
+
+		if (color < 0 || color >= k_max_players)
+			throw t_load_failure();
+
+		t_player_map::iterator iterator = players.insert(std::make_pair(color, t_internal_player_info(color))).first;
+
+		if (version >= 16)
+		{
+			t_internal_player_info& player = iterator->second;
+
+			player.set_can_be_human(get<unsigned char>(stream) != 0);
+
+			bool is_customized;
+
+			stream >> is_customized;
+
+			t_town_type_set alignments;
+
+			if (!alignments.read(stream))
+				throw t_load_failure();
+			if (is_customized)
+				player.set_alignments(alignments);
+			else
+				player.clear_custom_alignments();
+		}
+		count--;
+	}
+}
+
+VA(0x005481c0, 0x1bf)
+void t_editor_adventure_map::t_impl::read_player_data(std::streambuf& stream, int version)
+{
+	if (version < 16)
+		return;
+
+	t_player_map& players = *m_properties->m_players;
+	int           count = players.size();
+
+	while (count != 0)
+	{
+		t_player_color color = static_cast<t_player_color>(get<unsigned char>(stream));
+
+		if (color < 0 || color >= k_max_players)
+			throw t_load_failure();
+
+		t_internal_player_info& player = players.find(color)->second;
+
+		if (get<unsigned char>(stream))
+			player.set_max_level(get<unsigned short>(stream));
+		else
+			player.clear_max_level();
+		if (version < 23)
+			player.set_ai_importance(k_ai_importance_normal);
+		else
+			player.set_ai_importance(static_cast<t_ai_importance>(get<unsigned char>(stream)));
+		count--;
+	}
+}
+
+VA(0x00548380, 0x22b)
+void t_editor_adventure_map::t_impl::read_timed_events(std::streambuf& stream, int version)
+{
+	if (version < 9)
+		return;
+
+	t_timed_event_list& events = *m_properties->m_timed_events;
+
+	events.resize(get<unsigned short>(stream));
+
+	t_timed_event_list::iterator const end = events.end();
+
+	for (t_timed_event_list::iterator event = events.begin(); event != end; ++event)
+	{
+		bool is_read;
+
+		if (version < 11)
+			is_read = read_old_timed_event(stream, *event);
+		else
+			is_read = event->read(stream);
+		if (!is_read)
+			throw t_load_failure();
+	}
+	enumerate_script_variables(events, t_script_variable_name_inserter(*this));
+}
+
+inline void t_editor_adventure_map::t_impl::read_continuous_events(std::streambuf& stream)
+{
+	read_events(*this, stream, *m_properties->m_continuous_events);
+}
+
+inline void t_editor_adventure_map::t_impl::read_triggerable_events(std::streambuf& stream)
+{
+	t_triggerable_event_list& events = *m_properties->m_triggerable_events;
+
+	read_events(*this, stream, events);
+	enumerate_event_names(events, t_triggerable_event_name_inserter(*this));
+}
+
+// Version 10 had one list for both kinds of events.
+VA(0x005485b0, 0x4d4)
+void t_editor_adventure_map::t_impl::read_script_events(std::streambuf& stream, int version)
+{
+	if (version < 10)
+		return;
+	if (version >= 11)
+	{
+		read_triggerable_events(stream);
+		read_continuous_events(stream);
+	}
+	else
+	{
+		t_properties& properties = *m_properties;
+		int           count = get<unsigned short>(stream);
+
+		while (count > 0)
+		{
+			int event_version = get<unsigned short>(stream);
+
+			if (event_version != 0)
+				throw t_load_failure();
+
+			std::string name;
+
+			if (!read_string16(stream, name))
+				throw t_load_failure();
+
+			bool                                  is_continuous = get<unsigned char>(stream) != 0;
+			std::auto_ptr<t_editor_script_action> script(read_script_action(stream));
+
+			if (script.get() == 0)
+				throw t_load_failure();
+			if (is_continuous)
+			{
+				if (!is_valid_event_name(name))
+					name = k_default_continuous_event_name_str;
+
+				t_continuous_event_list& events = *properties.m_continuous_events;
+
+				events.push_back(t_editor_global_continuous_event());
+
+				t_editor_global_continuous_event& event = events.back();
+
+				event.set_name(name);
+				event.set_script(script);
+			}
+			else
+			{
+				if (!is_valid_event_name(name))
+					name = k_default_triggerable_event_name_str;
+
+				t_triggerable_event_list& events = *properties.m_triggerable_events;
+
+				events.push_back(t_editor_global_triggerable_event());
+
+				t_editor_global_triggerable_event& event = events.back();
+
+				event.set_name(name);
+				event.set_script(script);
+			}
+			count--;
+		}
+
+		t_properties const&             const_properties = properties;
+		t_triggerable_event_list const& triggerable_events = *const_properties.m_triggerable_events;
+
+		enumerate_script_variables(triggerable_events, t_script_variable_name_inserter(*this));
+		enumerate_event_names(triggerable_events, t_triggerable_event_name_inserter(*this));
+		enumerate_script_variables(*const_properties.m_continuous_events, t_script_variable_name_inserter(*this));
+	}
+}
+
+VA(0x00548a90, 0x1a6)
+void t_editor_adventure_map::t_impl::read_teams(std::streambuf& stream, int version)
+{
+	t_editor_team_list& teams = *m_properties->m_teams;
+
+	if (version < 17)
+	{
+		t_editor_team_list new_teams; // each player alone
+
+		for (t_player_color color = t_player_color(0); color < k_max_players; enum_incr(color))
+			if (has_player(color))
+				new_teams.push_back(t_editor_team(color));
+		teams.swap(new_teams);
+	}
+	else if (!teams.read(stream))
+		throw t_load_failure();
+	if (!teams_are_valid())
+		throw t_load_failure();
+}
+
+VA(0x00548c40, 0x154)
+void t_editor_adventure_map::t_impl::read_conditions(std::streambuf& stream, int version)
+{
+	t_properties& properties = *m_properties;
+
+	if (version < 20)
+	{
+		properties.m_has_custom_loss_condition = false;
+		properties.m_has_custom_victory_condition = false;
+	}
+	else
+	{
+		properties.m_has_custom_loss_condition = get<unsigned char>(stream) != 0;
+		if (properties.m_has_custom_loss_condition && !read_string16(stream, *properties.m_loss_condition))
+			throw t_load_failure();
+		properties.m_has_custom_victory_condition = get<unsigned char>(stream) != 0;
+		if (properties.m_has_custom_victory_condition && !read_string16(stream, *properties.m_victory_condition))
+			throw t_load_failure();
+	}
+}
+
+VA(0x00548da0, 0x163)
+void t_editor_adventure_map::t_impl::remove_player(t_player_color color)
+{
+	t_properties& properties = *m_properties;
+
+	properties.m_players->erase(color);
+
+	t_editor_team_list const& teams = *static_cast<t_properties const&>(properties).m_teams;
+
+	for (int i = 0; i < teams.size(); i++)
+		if (teams[i].test(color))
+		{
+			t_editor_team_list& new_teams = *properties.m_teams;
+
+			std::bitset<k_max_players>& team = new_teams[i];
+
+			team.reset(color);
+			if (team.none())
+				new_teams.erase(new_teams.begin() + i);
+			return;
+		}
+}
+
+// Each player belongs to one team, and only players belong to them.
+VA(0x00548f10, 0x144)
+bool t_editor_adventure_map::t_impl::teams_are_valid() const
+{
+	t_player_color                     color;
+	bool                               has_team[k_max_players];
+	t_editor_team_list const&          teams = *m_properties->m_teams;
+	t_editor_team_list::const_iterator team;
+
+	memset(has_team, 0, sizeof(has_team));
+	for (team = teams.begin(); team != teams.end(); ++team)
+		for (color = t_player_color(0); color < k_max_players; enum_incr(color))
+			if (team->test(color))
+			{
+				if (has_team[color] || !has_player(color))
+					return false;
+				has_team[color] = true;
+			}
+	for (color = t_player_color(0); color < k_max_players; enum_incr(color))
+		if (has_player(color) && !has_team[color])
+			return false;
+	return true;
+}
+
+VA(0x00549060, 0x1db)
+void t_editor_adventure_map::t_impl::write_allowed_spells(std::streambuf& stream) const
+{
+	t_properties const& properties = *m_properties;
+
+	put<unsigned char>(stream, properties.m_has_custom_spells);
+	if (properties.m_has_custom_spells)
+	{
+		unsigned short bit_count = properties.m_allowed_spells->size();
+
+		put<unsigned short>(stream, bit_count);
+
+		unsigned short               byte_count = (bit_count + 7) / 8;
+		t_owned_array<unsigned char> buffer(new unsigned char[byte_count]);
+
+		memset(buffer.get(), 0, byte_count);
+		for (int i = 0; i < bit_count; i++)
+			if (properties.m_allowed_spells->test(i))
+				buffer[i / 8] |= 1 << i % 8;
+		if (::write(stream, buffer.get(), byte_count) == 0)
+			throw t_streambuf_write_failure();
+	}
+}
+
+VA(0x00549240, 0x133)
+void t_editor_adventure_map::t_impl::write_cut_scenes(std::streambuf& stream) const
+{
+	t_properties const& properties = *m_properties;
+
+	if (properties.m_prologue.get() != 0)
+	{
+		put<bool>(stream, true);
+		if (!properties.m_prologue->write(stream))
+			throw t_streambuf_write_failure();
+	}
+	else
+		put<bool>(stream, false);
+	if (properties.m_epilogue.get() != 0)
+	{
+		put<bool>(stream, true);
+		if (!properties.m_epilogue->write(stream))
+			throw t_streambuf_write_failure();
+	}
+	else
+		put<bool>(stream, false);
+}
+
+VA(0x00549380, 0x157)
+void t_editor_adventure_map::t_impl::write_players(std::streambuf& stream) const
+{
+	t_player_map const& players = *m_properties->m_players;
+
+	put<unsigned char>(stream, players.size());
+
+	t_player_map::const_iterator const end = players.end();
+
+	for (t_player_map::const_iterator player = players.begin(); player != end; ++player)
+	{
+		put<unsigned char>(stream, player->first);
+
+		t_internal_player_info const& info = player->second;
+
+		put<unsigned char>(stream, info.can_be_human());
+		put<unsigned char>(stream, info.get_alignments_customized());
+
+		t_town_type_set alignments;
+
+		info.get_alignments(alignments);
+		if (!alignments.write(stream))
+			throw t_streambuf_write_failure();
+	}
+}
+
+VA(0x005494e0, 0x12d)
+void t_editor_adventure_map::t_impl::write_player_data(std::streambuf& stream) const
+{
+	t_player_map const&                players = *m_properties->m_players;
+	t_player_map::const_iterator const end = players.end();
+
+	for (t_player_map::const_iterator player = players.begin(); player != end; ++player)
+	{
+		put<unsigned char>(stream, player->first);
+
+		t_internal_player_info const& info = player->second;
+
+		put<unsigned char>(stream, info.has_max_level());
+		if (info.has_max_level())
+			put<unsigned short>(stream, info.get_max_level());
+		put<unsigned char>(stream, info.get_ai_importance());
+	}
+}
+
+VA(0x00549610, 0x169)
+void t_editor_adventure_map::t_impl::write_conditions(std::streambuf& stream) const
+{
+	t_properties const& properties = *m_properties;
+
+	put<unsigned char>(stream, properties.m_has_custom_loss_condition);
+	if (properties.m_has_custom_loss_condition && !write_string16(stream, *properties.m_loss_condition))
+		throw t_streambuf_write_failure();
+	put<unsigned char>(stream, properties.m_has_custom_victory_condition);
+	if (properties.m_has_custom_victory_condition && !write_string16(stream, *properties.m_victory_condition))
+		throw t_streambuf_write_failure();
+}
+
+VA(0x00549780, 0x21)
+bool t_editor_adventure_tile::is_blocked() const
+{
+	return m_blocking_object_count > 0 || get_rock_terrain_type() != k_rock_none || get_terrain() == k_terrain_water
+	    || get_terrain() == k_terrain_swamp;
 }

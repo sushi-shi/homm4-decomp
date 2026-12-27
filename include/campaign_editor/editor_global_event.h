@@ -141,6 +141,7 @@ public:
 	t_editor_global_event(std::streambuf& stream);
 
 	void import_text(std::istream& stream);
+	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 };
 
@@ -173,6 +174,20 @@ void t_editor_global_event<t_base, t_traits>::import_text(std::istream& stream)
 	{
 		throw t_typed_import_text_error<t_editor_global_event, t_base_import_error>();
 	}
+}
+
+template <class t_base, class t_traits>
+bool t_editor_global_event<t_base, t_traits>::read(std::streambuf& stream)
+{
+	try
+	{
+		t_editor_global_event(stream).swap(*this);
+	}
+	catch (t_editor_script_event::t_read_failure const&)
+	{
+		return false;
+	}
+	return true;
 }
 
 template <class t_base, class t_traits>

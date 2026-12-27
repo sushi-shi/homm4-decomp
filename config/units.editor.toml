@@ -259,6 +259,11 @@ source = "src/game/dib_section.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "disabled_check_listbox"
+source = "src/campaign_editor/disabled_check_listbox.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "draw_adventure_tile"
 source = "src/game/draw_adventure_tile.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

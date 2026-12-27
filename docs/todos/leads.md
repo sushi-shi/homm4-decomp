@@ -127,6 +127,12 @@ its place and an estimate.
 | The gaps of the Mac program in the units that 2002 has, too | A Mac function without a partner can be a lost one | Only the newer units were read: none | The other 462 units; 2002 answers most |
 | Members that are written and never read (`lost?` with no size) | A getter can have existed | 2002: a getter of one line is nearly always inline, so the estimate for an ordinary one is .02 to .03 | Test these last |
 
+## The campaign editor
+
+| What | Why it is worth it | Tried | Next step |
+|---|---|---|---|
+| `t_disabled_check_listbox::DrawItem` (0x4da060, 94.62): the editor keeps `this` in EBX and the window colour in EBP, ours the other way round | EBX is the only one of the two with a byte register: in the editor `fDisabled` moves into BL once `this` has left it, the old text colour stays in the frame and the address of `GetSysColor` gets a register. Everything else of the function is equal, so one cause is missing: something that uses `this` once more, or the window colour once less, in the first part | The helpers as static, inline, ordinary or member functions (ordinary in front of the constructor is right: the function that destroys the static at 0x4d9ff0 stands there); the size as a copy or by a call at each use (worse); declarations at the top of the block; `CRect rect(...)`; `!(a && b)`; the constants `static const` | A sister that the developers copied this from: the same drawing in another list box of the editor, or in the editors of other versions |
+
 ## Old versions
 
 | What | Why it is worth it | Tried | Next step |

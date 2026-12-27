@@ -421,6 +421,10 @@ void t_network_join::show_password(bool is_visible)
 // of a double click does that, so whoever has typed the password can join only with "Go".
 void t_network_join::select_server(int row)
 {
+#if HOMM4_FIX_BUGS
+	int old_id = m_selected_id;
+
+#endif
 	m_selection->move(m_row_positions[row]);
 	m_selected_id = m_server_ids[row];
 	show_servers(m_first_server);
@@ -430,7 +434,13 @@ void t_network_join::select_server(int row)
 		std::string   text = format_string("%s:\n%s", k_text_description.c_str(), server.description.c_str());
 
 		m_description_window->set_text(text);
+#if HOMM4_FIX_BUGS
+		// A game that was selected already keeps the password that is typed.
+		if (m_selected_id != old_id)
+			show_password(server.has_password);
+#else
 		show_password(server.has_password);
+#endif
 	}
 	else
 		m_description_window->set_text("");

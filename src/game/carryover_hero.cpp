@@ -103,6 +103,12 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 
 	t_counted_ptr<t_hero> hero = new t_hero(*hero_data);
 
+#if HOMM4_FIX_BUGS
+	// The hero counts as used, like those that the map itself has, so no tavern offers the same
+	// one again.
+	if (hero->get_biography_id() >= 0 && hero->get_portrait_id() >= 0)
+		map.record_hero_usage(hero->get_biography_id(), hero->get_portrait_id());
+#endif
 	if (hero->was_named_by_map())
 		map.add_mapped_name(hero->get_name(false), hero);
 	hero->set_spell_points(hero->get_maximum_spell_points());

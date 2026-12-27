@@ -290,6 +290,10 @@ void request_player(t_adventure_map& map, t_player const* player, bool always)
 	map.clear_selection();
 	ok_dialog(replace_keywords(k_next_player, "%player_name", player->get_name()));
 	map.set_local_player(number);
+#if HOMM4_FIX_BUGS
+	// The gold, the materials and the lists of towns and armies are those of the new player.
+	frame->show_new_local_player();
+#endif
 	frame->update();
 }
 

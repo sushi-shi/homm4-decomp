@@ -576,6 +576,11 @@ t_combat_window::t_combat_window(t_saved_combat& saved_combat, t_window* parent)
 	m_battlefield_window->move_to_back();
 	update_active_spell_effects(*m_battlefield);
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
+#if HOMM4_FIX_BUGS
+	// The creatures come without the bonuses that they give each other, and without the water
+	// and brush under them. They are worked out as at the beginning of a combat.
+	m_battlefield->set_influences();
+#endif
 }
 
 t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_combat_escape_data const* escape_data, int seed)

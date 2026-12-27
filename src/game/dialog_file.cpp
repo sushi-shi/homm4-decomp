@@ -201,6 +201,19 @@ void t_dialog_file::file_scroll(t_scrollbar* scrollbar, int position)
 		i++;
 	}
 	i = m_selected_file - m_first_file;
+#if HOMM4_FIX_BUGS
+	// After a step of the scrollbar the button is pressed again without its handler: the file is
+	// selected already, and the name that the player has typed for a saved game stays.
+	if (scrollbar != 0 && i >= 0 && i < m_file_buttons.size())
+	{
+		t_handler_1<t_button*> handler = m_file_buttons[i].button->get_click_handler();
+
+		m_file_buttons[i].button->set_click_handler(0);
+		m_file_buttons[i].button->set_pressed(true);
+		m_file_buttons[i].button->set_click_handler(handler);
+		return;
+	}
+#endif
 	if (i >= 0 && i < m_file_buttons.size())
 		m_file_buttons[i].button->set_pressed(true);
 }

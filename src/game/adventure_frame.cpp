@@ -1499,6 +1499,11 @@ void t_adventure_frame::set_resolution(int resolution)
 		point = layer->get_rect().top_left() - right_layer->get_rect().top_left();
 		m_army_window = new t_creature_array_window(point, army, t_creature_array_window::k_layout_columns, 0,
 		                                            m_right_window, this, true);
+#if HOMM4_FIX_BUGS
+		// While the turn of another player is shown nothing is dragged, in a new window either.
+		if (m_playback != 0)
+			m_army_window->set_allow_drags(false);
+#endif
 		m_army_window->set_select_handler(bound_handler(*this, &t_adventure_frame::select_creature));
 		m_army_window->set_double_click_handler(bound_handler(*this, &t_adventure_frame::creature_double_click));
 		m_army_window->set_change_handler(bound_handler(*this, &t_adventure_frame::creature_array_changed));
@@ -1527,6 +1532,10 @@ void t_adventure_frame::set_resolution(int resolution)
 	m_army_list->set_double_click_handler(bound_handler(*this, &t_adventure_frame::show_army_dialog));
 	m_army_list->set_army_array(player.get_armies());
 	m_army_list->attach(m_army_scrollbar);
+#if HOMM4_FIX_BUGS
+	// The list is new, so it is told the selection again.
+	m_army_list->select_army(m_selected_army.get());
+#endif
 	m_army_scrollbar->set_page_size(rect.height() / frame_rect.height());
 	for (child = windows.begin(); child != windows.end(); child++)
 		(*child)->move_to_front();
@@ -1869,6 +1878,11 @@ void t_adventure_frame::process_arriving_caravans()
 		}
 		if (!dropped_full_list.empty())
 		{
+#if HOMM4_FIX_BUGS
+			if (!text.empty())
+				text += k_caravan_arrival_separator;
+#endif
+
 			t_keyword_replacer replacer;
 
 			for (int i = 0; i < dropped_full_list.size(); i++)
@@ -2498,8 +2512,16 @@ void t_adventure_frame::update_buttons()
 		}
 		else
 		{
+#if HOMM4_FIX_BUGS
+			// A hero in the garrison of the selected town can open the book, too.
+			t_creature_stack* creature = get_selected_creature();
+
+			if (m_spell_button)
+				m_spell_button->enable(creature != 0 && creature->can_cast_spells());
+#else
 			if (m_spell_button)
 				m_spell_button->enable(false);
+#endif
 			if (m_move_army_button)
 				m_move_army_button->enable(false);
 		}
@@ -4998,8 +5020,13 @@ void t_adventure_frame::net_player_eliminated(t_counted_ptr<t_network_message> m
 	if (!get_network_manager()->get_player_name(player.get_network_id(), name))
 		name = player.get_name();
 
+#if HOMM4_FIX_BUGS
+	std::string text
+		= replace_keywords(k_text_eliminated, "%name", name, "%color", get_player_color_name(player.get_color()));
+#else
 	std::string text = replace_keywords(k_text_eliminated, "%name", player.get_name(), "%color",
 	                                    get_player_color_name(player.get_color()));
+#endif
 
 	ok_dialog(text);
 }
@@ -5253,8 +5280,13 @@ void t_adventure_frame::evaluate_victory_condition()
 					// Retail bug: with several humans at one computer the player whose turn it is
 					// may be the one who has just lost the last army. The game then ends with that
 					// team as the winner.
+#if HOMM4_FIX_BUGS
+					if (!m_map->is_network())
+						game_over(k_game_over_won, team, true);
+#else
 					if (!m_map->is_network())
 						game_over(k_game_over_won, m_map->get_current_player().get_team(), true);
+#endif
 					else
 						game_over(m_map->get_current_player().get_team() == team ? k_game_over_won : k_game_over_lost, team, true);
 					return;

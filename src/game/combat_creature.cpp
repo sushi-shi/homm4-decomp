@@ -2181,6 +2181,11 @@ static bool check_water(t_combat_creature const& creature)
 
 			t_battlefield_cell const& battlefield_cell = battlefield.get_cell(point);
 
+#if HOMM4_FIX_BUGS
+			// The bridge of the gate lies over the moat, and the search for ways knows it.
+			if (battlefield_cell.has_gate())
+				continue;
+#endif
 			if (battlefield_cell.is_quicksand() || battlefield_cell.get_terrain_type() == k_terrain_river)
 				return true;
 		}

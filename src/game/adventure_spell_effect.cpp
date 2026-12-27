@@ -99,10 +99,10 @@ bool t_adventure_spell_effect::animates() const
 	return false;
 }
 
-std::auto_ptr<t_abstract_adv_object> t_adventure_spell_effect::clone() const
+std::unique_ptr<t_abstract_adv_object> t_adventure_spell_effect::clone() const
 {
 	assert(false);
-	return std::auto_ptr<t_abstract_adv_object>(0);
+	return std::unique_ptr<t_abstract_adv_object>();
 }
 
 void t_adventure_spell_effect::draw_shadow_to(u32 time, t_screen_rect const& clip,

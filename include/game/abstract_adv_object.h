@@ -22,7 +22,7 @@ public:
 	virtual void                                 accept(t_abstract_adv_object_visitor& visitor) const = 0;
 	virtual bool                                 animates() const = 0;
 	virtual bool                                 can_be_hidden() const; // the fog of war hides armies and piles of artifacts
-	virtual std::auto_ptr<t_abstract_adv_object> clone() const = 0;
+	virtual std::unique_ptr<t_abstract_adv_object> clone() const = 0;
 	virtual void draw_shadow_to(u32 time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
 	                            t_screen_point const& point) const = 0;
 	virtual void draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;

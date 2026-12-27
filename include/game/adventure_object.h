@@ -37,7 +37,7 @@ public:
 	t_adventure_object();
 	virtual ~t_adventure_object();
 
-	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
+	virtual std::unique_ptr<t_abstract_adv_object> clone() const;
 	virtual t_adventure_ai const*                get_ai() const;
 	virtual t_adventure_frame*                   get_adventure_frame() const;
 	virtual t_adventure_object*                  get_adventure_object();

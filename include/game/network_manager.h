@@ -85,7 +85,7 @@ private:
 	{
 		u32                            bytes_left;
 		u32                            size; // when it is no longer compressed
-		std::auto_ptr<t_memory_buffer> buffer;
+		std::unique_ptr<t_memory_buffer> buffer;
 	};
 
 	typedef std::list<t_counted_ptr<t_network_message> > t_message_list;

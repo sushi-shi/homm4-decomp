@@ -4442,9 +4442,9 @@ bool survives_combat_series(t_creature_array* army, std::list<t_creature_array*>
 	return true;
 }
 
-std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army)
+std::unique_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army)
 {
-	std::auto_ptr<t_creature_array> result(new t_ai_army(army.get_map(), army.get_owner()));
+	std::unique_ptr<t_creature_array> result(new t_ai_army(army.get_map(), army.get_owner()));
 
 	result->set_ai_data_cache(army.get_ai_data_cache());
 	result->set_patrol_type(army.get_patrol_type());
@@ -4455,9 +4455,9 @@ std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const
 	return result;
 }
 
-std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array(t_creature_array const& army)
+std::unique_ptr<t_creature_array> ai_deep_copy_of_creature_array(t_creature_array const& army)
 {
-	std::auto_ptr<t_creature_array>     result(new t_ai_army(army.get_map(), army.get_owner()));
+	std::unique_ptr<t_creature_array>     result(new t_ai_army(army.get_map(), army.get_owner()));
 	t_counted_ptr<t_ai_army_data_cache> data_cache(new t_ai_army_data_cache);
 
 	*data_cache = *army.get_ai_data_cache();
@@ -4470,9 +4470,9 @@ std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array(t_creature_array 
 	return result;
 }
 
-std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array_minus_hero(t_creature_array const& army)
+std::unique_ptr<t_creature_array> ai_deep_copy_of_creature_array_minus_hero(t_creature_array const& army)
 {
-	std::auto_ptr<t_creature_array>     result(new t_ai_army(army.get_map(), army.get_owner()));
+	std::unique_ptr<t_creature_array>     result(new t_ai_army(army.get_map(), army.get_owner()));
 	t_counted_ptr<t_ai_army_data_cache> data_cache(new t_ai_army_data_cache);
 
 	*data_cache = *army.get_ai_data_cache();

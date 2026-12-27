@@ -99,9 +99,9 @@ t_network_peer::t_player_map const& t_network_peer::get_players() const
 	return m_players;
 }
 
-std::auto_ptr<t_network_application_description> t_network_peer::get_session_description() const
+std::unique_ptr<t_network_application_description> t_network_peer::get_session_description() const
 {
-	return std::auto_ptr<t_network_application_description>();
+	return std::unique_ptr<t_network_application_description>();
 }
 
 void t_network_peer::destroy_peer(u32 player_id)

@@ -52,7 +52,7 @@ namespace
 	public:
 		t_bitmap16_scaler(t_abstract_bitmap<unsigned short> const& source, t_screen_point const& size);
 
-		std::auto_ptr<t_abstract_bitmap<unsigned short> > operator()();
+		std::unique_ptr<t_abstract_bitmap<unsigned short> > operator()();
 
 	private:
 		struct t_work_pixel
@@ -96,9 +96,9 @@ namespace
 		assert(m_grid_size.y == m_dest_step.y * m_dest_size.y);
 	}
 
-	std::auto_ptr<t_abstract_bitmap<unsigned short> > t_bitmap16_scaler::operator()()
+	std::unique_ptr<t_abstract_bitmap<unsigned short> > t_bitmap16_scaler::operator()()
 	{
-		std::auto_ptr<t_abstract_bitmap<unsigned short> > result(new t_memory_bitmap<unsigned short>(m_dest_size.x, m_dest_size.y));
+		std::unique_ptr<t_abstract_bitmap<unsigned short> > result(new t_memory_bitmap<unsigned short>(m_dest_size.x, m_dest_size.y));
 		unsigned short*                                   dest = result->get_data_ptr();
 		int                                               y = 0;
 		int                                               dest_y = 0;
@@ -183,8 +183,8 @@ namespace
 		}
 	}
 
-	inline std::auto_ptr<t_abstract_bitmap<unsigned short> > scale_bitmap16(t_abstract_bitmap<unsigned short> const& source,
-	                                                                        t_screen_point const&                    size)
+	inline std::unique_ptr<t_abstract_bitmap<unsigned short> > scale_bitmap16(t_abstract_bitmap<unsigned short> const& source,
+	                                                                          t_screen_point const&                    size)
 	{
 		t_bitmap16_scaler scaler(source, size);
 

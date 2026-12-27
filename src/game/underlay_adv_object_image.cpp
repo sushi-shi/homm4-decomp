@@ -47,14 +47,14 @@ void t_underlay_adv_object_image_24::accept(t_adv_object_image_visitor_24& visit
 	visitor.visit(*this);
 }
 
-std::auto_ptr<t_adv_object_image_24> t_underlay_adv_object_image_24::clone() const
+std::unique_ptr<t_adv_object_image_24> t_underlay_adv_object_image_24::clone() const
 {
-	return std::auto_ptr<t_adv_object_image_24>(new t_underlay_adv_object_image_24(*this));
+	return std::unique_ptr<t_adv_object_image_24>(new t_underlay_adv_object_image_24(*this));
 }
 
-std::auto_ptr<t_adv_object_image> t_underlay_adv_object_image_24::clone_as_16() const
+std::unique_ptr<t_adv_object_image> t_underlay_adv_object_image_24::clone_as_16() const
 {
-	return std::auto_ptr<t_adv_object_image>(new t_underlay_adv_object_image(*this));
+	return std::unique_ptr<t_adv_object_image>(new t_underlay_adv_object_image(*this));
 }
 
 bool t_underlay_adv_object_image_24::read(std::streambuf& stream)
@@ -128,7 +128,7 @@ void t_underlay_adv_object_image::accept(t_adv_object_image_visitor& visitor) co
 	visitor.visit(*this);
 }
 
-std::auto_ptr<t_adv_object_image> t_underlay_adv_object_image::clone() const
+std::unique_ptr<t_adv_object_image> t_underlay_adv_object_image::clone() const
 {
-	return std::auto_ptr<t_adv_object_image>(new t_underlay_adv_object_image(*this));
+	return std::unique_ptr<t_adv_object_image>(new t_underlay_adv_object_image(*this));
 }

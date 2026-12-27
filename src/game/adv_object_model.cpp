@@ -79,20 +79,20 @@ void t_adv_object_image_writer::visit(t_overlay_adv_object_image_24 const& image
 // has no version of its own.
 namespace
 {
-	std::auto_ptr<t_adv_object_image_24> reconstruct_adv_object_image(std::streambuf& stream, int version)
+	std::unique_ptr<t_adv_object_image_24> reconstruct_adv_object_image(std::streambuf& stream, int version)
 	{
 		int type = get<signed char>(stream);
 
 		if (type < 0 || type >= k_image_type_count)
-			return std::auto_ptr<t_adv_object_image_24>(0);
+			return std::unique_ptr<t_adv_object_image_24>();
 
-		std::auto_ptr<t_adv_object_image_24> result;
+		std::unique_ptr<t_adv_object_image_24> result;
 
 		switch (type)
 		{
 		case k_underlay_image:
 		{
-			std::auto_ptr<t_underlay_adv_object_image_24> image(new t_underlay_adv_object_image_24);
+			std::unique_ptr<t_underlay_adv_object_image_24> image(new t_underlay_adv_object_image_24);
 			bool                                          ok;
 
 			if (version >= 1)
@@ -100,12 +100,12 @@ namespace
 			else
 				ok = image->read_version(stream, 0);
 			if (ok)
-				result = std::auto_ptr<t_adv_object_image_24>(image.release());
+				result = std::unique_ptr<t_adv_object_image_24>(image.release());
 			break;
 		}
 		case k_overlay_image:
 		{
-			std::auto_ptr<t_overlay_adv_object_image_24> image(new t_overlay_adv_object_image_24);
+			std::unique_ptr<t_overlay_adv_object_image_24> image(new t_overlay_adv_object_image_24);
 			bool                                         ok;
 
 			if (version >= 1)
@@ -113,7 +113,7 @@ namespace
 			else
 				ok = image->read_version(stream, 0);
 			if (ok)
-				result = std::auto_ptr<t_adv_object_image_24>(image.release());
+				result = std::unique_ptr<t_adv_object_image_24>(image.release());
 			break;
 		}
 		}
@@ -485,11 +485,11 @@ bool t_adv_object_model_24::read(std::streambuf& stream)
 	if (!t_adv_object_model_base_base::read(stream, version))
 		return false;
 
-	std::auto_ptr<t_adv_object_image_24> image = reconstruct_adv_object_image(stream, version);
+	std::unique_ptr<t_adv_object_image_24> image = reconstruct_adv_object_image(stream, version);
 
 	if (image.get() == 0)
 		return false;
-	set_image(image);
+	set_image(std::move(image));
 	return true;
 }
 

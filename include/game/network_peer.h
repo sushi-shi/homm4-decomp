@@ -56,7 +56,7 @@ public:
 	void                                             remove_player(u32 player_id);
 	void                                             lock(bool locked); // the lists of hosts and players
 	t_player_map const&                              get_players() const;
-	std::auto_ptr<t_network_application_description> get_session_description() const;
+	std::unique_ptr<t_network_application_description> get_session_description() const;
 	void                                             destroy_peer(u32 player_id);
 	void                                             set_host_player_id(u32 player_id);
 	u32                                              get_host_player_id() const;

@@ -21,7 +21,7 @@ namespace
 	class t_entire_map_bitmap_creater : private t_map_renderer_client
 	{
 	public:
-		std::auto_ptr<t_abstract_bitmap<unsigned short> > operator()(t_abstract_adventure_map const& map, int level);
+		std::unique_ptr<t_abstract_bitmap<unsigned short> > operator()(t_abstract_adventure_map const& map, int level);
 
 	private:
 		virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
@@ -63,7 +63,7 @@ namespace
 	char const k_file_name[] = "entire_map.bmp";
 	int const  k_top_margin = 255; // The picture begins this far above the map, because high ground is drawn there.
 
-	std::auto_ptr<t_abstract_bitmap<unsigned short> >
+	std::unique_ptr<t_abstract_bitmap<unsigned short> >
 	t_entire_map_bitmap_creater::operator()(t_abstract_adventure_map const& map, int level)
 	{
 		t_map_renderer map_renderer(*this, map);
@@ -75,7 +75,7 @@ namespace
 		map_renderer.move_view(t_screen_point(0, 0), t_screen_point(0, 0));
 		assert(m_back_buffer.unique());
 
-		std::auto_ptr<t_abstract_bitmap<unsigned short> > result(m_back_buffer.release().release());
+		std::unique_ptr<t_abstract_bitmap<unsigned short> > result(m_back_buffer.release().release());
 
 		return result;
 	}

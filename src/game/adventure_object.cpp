@@ -74,9 +74,9 @@ t_adventure_object::~t_adventure_object()
 	stop_owner_sound(this);
 }
 
-std::auto_ptr<t_abstract_adv_object> t_adventure_object::clone() const
+std::unique_ptr<t_abstract_adv_object> t_adventure_object::clone() const
 {
-	return std::auto_ptr<t_abstract_adv_object>(0);
+	return std::unique_ptr<t_abstract_adv_object>();
 }
 
 void t_adventure_object::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,

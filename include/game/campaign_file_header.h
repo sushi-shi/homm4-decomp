@@ -134,7 +134,7 @@ t_counted_ptr<t_single_scenario_campaign_file_header>
 create_single_scenario_campaign_file_header(t_campaign_file_ref const& ref, t_progress_handler* handler);
 t_counted_ptr<t_multi_scenario_campaign_file_header>
 create_multi_scenario_campaign_file_header(t_campaign_file_ref const& ref, t_progress_handler* handler);
-std::auto_ptr<std::streambuf> open_campaign_file(t_campaign_file_ref const& ref);
+std::unique_ptr<std::streambuf> open_campaign_file(t_campaign_file_ref const& ref);
 
 // Asks what the campaign gets from the campaigns before it. Returns false if it cannot be played.
 bool check_carryin_data(t_campaign_file_header& header);

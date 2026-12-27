@@ -383,9 +383,9 @@ private:
 // The place of a cell in the maps of the computer player, such as t_danger_map.
 int get_map_index(t_adventure_map& map, t_adv_map_point const& point);
 // The computer player tries changes on a copy.
-std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army); // with the same stacks
-std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array(t_creature_array const& army);
-std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array_minus_hero(t_creature_array const& army); // with the same heroes
+std::unique_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army); // with the same stacks
+std::unique_ptr<t_creature_array> ai_deep_copy_of_creature_array(t_creature_array const& army);
+std::unique_ptr<t_creature_array> ai_deep_copy_of_creature_array_minus_hero(t_creature_array const& army); // with the same heroes
 // Gives the best creatures to one of the two armies; true if anything has changed.
 // is_left_stronger tells that it was the left one. With destroy_empty an army that has no
 // creatures left is destroyed.

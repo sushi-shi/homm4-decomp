@@ -26,10 +26,10 @@ u32 pick_time_offset(int frames_per_second, int frame_count)
 }
 
 // The flag gets the depth of the foremost picture that it touches, and so it is drawn over it.
-std::auto_ptr<t_adv_object_flag> create_flag_subimage(t_adv_object_model const& model, t_player_color color)
+std::unique_ptr<t_adv_object_flag> create_flag_subimage(t_adv_object_model const& model, t_player_color color)
 {
 	if (!model.has_flag() || color == k_player_gray)
-		return std::auto_ptr<t_adv_object_flag>(0);
+		return std::unique_ptr<t_adv_object_flag>();
 
 	t_screen_point            position = model.get_flag_offset();
 	t_screen_rect             rect = t_adv_object_flag::get_flag_extent() + position;
@@ -54,7 +54,7 @@ std::auto_ptr<t_adv_object_flag> create_flag_subimage(t_adv_object_model const& 
 	}
 	if (!is_covered)
 		depth_offset = -(position.y / (k_adventure_tile_height / 2));
-	return std::auto_ptr<t_adv_object_flag>(new t_adv_object_flag(color, position, depth_offset));
+	return std::unique_ptr<t_adv_object_flag>(new t_adv_object_flag(color, position, depth_offset));
 }
 
 } // namespace

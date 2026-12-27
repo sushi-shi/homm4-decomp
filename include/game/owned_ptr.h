@@ -1,4 +1,4 @@
-// A pointer that deletes its object. Unlike std::auto_ptr it cannot be copied.
+// A pointer that deletes its object. Unlike std::unique_ptr it cannot be moved either.
 #ifndef OWNED_PTR_H
 #define OWNED_PTR_H
 
@@ -12,7 +12,7 @@ class t_owned_ptr : private t_uncopyable
 {
 public:
 	t_owned_ptr(t_type* ptr = 0);
-	t_owned_ptr(std::auto_ptr<t_type> ptr);
+	t_owned_ptr(std::unique_ptr<t_type> ptr);
 	~t_owned_ptr();
 
 	t_type*      get() const;
@@ -21,7 +21,7 @@ public:
 	void         swap(t_owned_ptr& other);
 	t_type&      operator*() const;
 	t_type*      operator->() const;
-	t_owned_ptr& operator=(std::auto_ptr<t_type> new_ptr);
+	t_owned_ptr& operator=(std::unique_ptr<t_type> new_ptr);
 
 private:
 	t_type* m_ptr;
@@ -34,7 +34,7 @@ t_owned_ptr<t_type>::t_owned_ptr(t_type* ptr)
 }
 
 template <class t_type>
-t_owned_ptr<t_type>::t_owned_ptr(std::auto_ptr<t_type> ptr)
+t_owned_ptr<t_type>::t_owned_ptr(std::unique_ptr<t_type> ptr)
 	: m_ptr(ptr.release())
 {
 }
@@ -46,7 +46,7 @@ t_owned_ptr<t_type>::~t_owned_ptr()
 }
 
 template <class t_type>
-t_owned_ptr<t_type>& t_owned_ptr<t_type>::operator=(std::auto_ptr<t_type> new_ptr)
+t_owned_ptr<t_type>& t_owned_ptr<t_type>::operator=(std::unique_ptr<t_type> new_ptr)
 {
 	assert(new_ptr.get() == 0 || new_ptr.get() != m_ptr);
 	delete m_ptr;

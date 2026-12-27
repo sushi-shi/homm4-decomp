@@ -16,6 +16,7 @@ game's source", says why each rule is there.
   std::_cpp_min, _cpp_max  ->  std::min, std::max
   stricmp(...)             ->  platform::stricmp(...), and so strnicmp, memicmp, _vsnprintf,
                                with platform/runtime.h
+  std::auto_ptr<t_x>       ->  std::unique_ptr<t_x>, and std::auto_ptr<t_x>(0) -> std::unique_ptr<t_x>()
 
 Preprocessor lines, comments and texts stay as they are, and so do the columns of
 declarations that stand in a block.
@@ -96,16 +97,42 @@ def shorter_literal(text: str) -> str:
     return re.sub(r"^((?:0[xX][0-9a-fA-F]+|\d+)[uU]?)[lL]([uU]?)$", r"\1\2", text)
 
 
+def null_arguments(tokens) -> set[int]:
+    """The 0 of every std::auto_ptr<...>(0). std::unique_ptr<...>(0) could mean a pointer or nullptr."""
+    found = set()
+    for index, (kind, value) in enumerate(tokens):
+        if value != "auto_ptr":
+            continue
+        position = next_code(tokens, index)
+        if position >= len(tokens) or tokens[position][1] != "<":
+            continue
+        depth = 0
+        while position < len(tokens):
+            depth += {"<": 1, ">": -1}.get(tokens[position][1], 0)
+            if depth == 0 or tokens[position][1] in (";", "{", "}"):
+                break
+            position += 1
+        first = next_code(tokens, position)
+        second = next_code(tokens, first)
+        third = next_code(tokens, second)
+        if third < len(tokens) and [tokens[i][1] for i in (first, second, third)] == ["(", "0", ")"]:
+            found.add(second)
+    return found
+
+
 def rename(tokens) -> tuple[list[tuple[str, str, str]], bool]:
     """Each token as (kind, old text, new text), and whether the file now calls the platform's runtime."""
     result = []
     runtime = False
+    nulls = null_arguments(tokens)
     index = 0
     while index < len(tokens):
         kind, value = tokens[index]
         end = index + 1
         new = value
-        if kind == "number":
+        if index in nulls:
+            new = ""
+        elif kind == "number":
             new = shorter_literal(value)
         elif kind == "word":
             if value == "enum":
@@ -123,6 +150,8 @@ def rename(tokens) -> tuple[list[tuple[str, str, str]], bool]:
                 new = name + comments if name else value
             elif value in WORDS:
                 new = WORDS[value]
+            elif value == "auto_ptr" and [tokens[i][1] for i in range(max(0, index - 3), index)] == ["std", ":", ":"]:
+                new = "unique_ptr"
             elif value in RUNTIME:
                 before = previous_code(tokens, index)
                 after = next_code(tokens, index)
@@ -189,7 +218,7 @@ def convert(source: str) -> str:
             elif old > new and (len(before) > 1 or (not opened and parts[index - 1][1] != parts[index - 1][2]
                                                     and in_a_block(lines, changed, line, old + 1))):
                 after = before + " " * (old - new)
-            elif old < new and len(before) > new - old:
+            elif old < new and len(before) > new - old and index + 1 < len(parts) and parts[index + 1][0] == "comment":
                 after = before[:len(before) - (new - old)]
         line += before.count("\n")
         old, new = column(old, before), column(new, after)

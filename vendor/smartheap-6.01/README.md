@@ -29,7 +29,7 @@ have the original's contents and order.
 | 1 | `shmaljmp.c` | | | | | the mark that `malloc` is SmartHeap's, and the table of the C functions |
 | 2 | `shnew.cpp` | 1 | 1 | 1 | | operator new and delete |
 | 3 | `defpool.c` | 1 | 1 | | 1 | the pool that `malloc` and operator new use |
-| 4 | `heap.c` | 31 | 29 | 7 | | blocks: taken from the pages of a pool, given back, changed in size |
+| 4 | `heap.c` | 31 | 30 | 7 | | blocks: taken from the pages of a pool, given back, changed in size |
 | 5 | `info.c` | 10 | 10 | | 7 | the size of a pool and the walk through its blocks |
 | 6 | `shmalloc.c` | 12 | 12 | | | `malloc` and its family |
 | 7 | `shi_new.cpp` | 1 | 1 | | | what operator new calls; the maker's name of the file is not known |
@@ -42,7 +42,7 @@ have the original's contents and order.
 | 16 | `shnewhnd.cpp` | 1 | 1 | | | the handler of operator new |
 | 17 | `check.c` | 9 | 9 | | | looks for damage in a pool and around a block |
 | 18 | `iowinapi.c` | 1 | 1 | | | the message box of an error |
-| | | 141 | 138 | 11 | 33 | |
+| | | 141 | 139 | 11 | 33 | |
 
 "Exact" is: the section of the function has the program's bytes but for the fields that LINK fills in.
 `homm4 build --fast heap` and so on compare them, and `homm4 link-diff` shows that the fields lead to the right places.
@@ -54,27 +54,40 @@ bytes of SmartHeap that still come out of the original program.
 
 | Function | File | Bytes | Where it differs |
 |---|---|--:|---|
-| `_shi_initPageHeaders` | `heap.c` | 496 | four instructions: which register the size of a block is read into first |
+| `_shi_initPageHeaders` | `heap.c` | 496 | four instructions of one sum: which of its two sides is computed first |
 | `_shi_sysAllocPool1` | `region.c` | 624 | the program has `ring` in a register and the rounded length in the frame, ours the other way round |
 
-In both the statements are right and a decision of the compiler is not: which of two values gets a register, and with it the
-order of the blocks.
+The statements are most likely right. Version 6.02 of the library has the same two functions and was compiled with Visual C++ 6. Our
+text, compiled with Visual C++ 6, gives its code byte for byte: `_shi_initPageHeaders` with the four offsets of its larger pool and one
+more flag, `_shi_sysAllocPool1` with the limit on a pool's memory that 6.02 added. What is left in 6.01 is a decision of the 1997
+compiler. Version 6.00.3 was made with that compiler, too, and has the sum in the same order as the game.
 
-Tried, so that nobody tries it twice:
+What the other versions prove, so it must stay:
+
+- `_shi_initPageHeaders`: the locals are declared in the order `end`, `header`, `before`, `length`, `block`, `free`. Every other
+  order changes the frame in 6.00.3 or in 6.01.
+- `_shi_sysAllocPool1`: the segment is read first, then what is committed of it and the size (either order), then the lesser of the
+  two. What is committed first of all gives 70 differences in 6.02.
+
+Tried without a hit, so that nobody tries it twice:
 
 - Both: 0 to 512 more declarations in front of the file, in steps of 8 and 16 (see [the number of
-  declarations](#the-number-of-declarations)). None of them moved with either compiler.
-- `_shi_initPageHeaders`. The program puts the size of the last block of headers into the register of `before`, forms `before &
-  0xffff` in a scratch register of its own and adds the two into the register of `length`. Ours comes out in one of two ways only.
-  If the size goes to `length` first (what stands there, or `length = _shi_sysSize(block); before = length;` as two statements),
-  `length` is loaded in front of the comparison instead of behind it. If it goes to `before` first, the sum is formed in the
-  register of `length` itself, one scratch register fewer is used, and all scratch registers behind it turn by one. Tried for the
-  second way: the sum in 14 spellings (`+`, `+=`, the mask, a cast to `unsigned short`, `%`, `LOWORD`, either order), each in three
-  forms of the block (nested `if`s, one condition, `goto`); a local of 16 bits or of 32 for the low word; an inline function for
-  the sum; the sum as the argument without `length`; `before` and `length` as `unsigned long`, `unsigned int`, `int` and `long`;
-  the limit of the first block as `min` and as `if`.
-- `_shi_sysAllocPool1`. The compiler looks at values, not at variables: the rounded length in the parameter `size` in place of a
-  local, `needed` set in a statement of its own, and 40 orders of the locals, at the top or in the block, all give the same code.
+  declarations](#the-number-of-declarations)); every switch of the compiler; the files as C++.
+- `_shi_initPageHeaders`. The program computes `length = before + (before & 0xffff)` with `before` copied into the register of `length`
+  and the low word in a register of its own; ours masks in the register of `length` and adds `before`. About 13,000 texts of
+  the block, each against 6.01 and 6.00.3:
+  - the sum as `+`, `+=`, with a mask, a cast, `%`, `LOWORD`, a pointer, constants that cancel each other, in either order, in one
+    statement or two, in the call or in front of it, with a local for the low word in one block or in both;
+  - the condition as one, as nested `if`s, with `goto`, with the limit as `min` in every direction, with other limits, with tests
+    that are always true, with an inline function that has a flag or a local of its own;
+  - `before` and `length` set in either order, in one statement or two, and in all integer types.
+
+  Two things do give the program's order, and neither can be the source: `before - (before & 0xffff)`, and a second use of the low
+  word. The compiler resolves a copy `length = before` before it chooses the order, and it drops a test that it knows before that, too.
+- `_shi_sysAllocPool1`. The rounded length in the parameter `size`, `needed` in a statement of its own, 40 orders of the locals, the
+  first extent looked at in front of the loop, and about 20,000 combinations of the spellings that 6.02 allows and of others: `ring`
+  never gets the register. Nor does it when up to three uses of the rounded length are taken away, so the number of uses alone is not
+  the cause.
 
 What made `_shi_resizeVar` exact may help with them: the structure, not the spelling. The part that makes a block shorter jumps
 into the middle of the part that makes it longer (`goto split`), the segment is a local that each part sets for itself, and what

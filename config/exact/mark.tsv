@@ -13,6 +13,5 @@ rva	unit	name	ours	original
 0x5ac168	campaign_file_header	??_R3?$t_ptr_cache_data@Vt_cross_campaign_carryover@@@@8	5	1
 0x5ac308	campaign_file_header	??_R3?$t_ptr_cache_data@Vt_campaign_file@@@@8	1	5
 0x5aef28	combat_obstacle_placer	??_R3?$t_ptr_cache_data@Vt_combat_header_table@@@@8	5	1
-0x5b9bd0	heroes4	??_R3?$t_ptr_cache_data@Vt_string_table@@@@8	5	1
 0x5bb208	mage_guild_window	??_R3?$t_ptr_cache_data@Vt_font@@@@8	5	1
 0x5c90f0	scrollbar	??_R3?$t_conversion_cache_data@Vt_bitmap_group_24@@Vt_scrollbar_bitmaps@@@@8	5	1

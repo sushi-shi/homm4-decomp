@@ -7031,14 +7031,14 @@ rva	tier	kind	unit	name	proof
 0x12c290	A	ordinary	edit_placed_event_trigger	t_placed_event_trigger_properties_dialog@`edit_placed_event_trigger`::OnOK	type information: slot 49 of the table, CDialog's OnOK by MFC's table
 0x12c3d0	-	ordinary	edit_placed_event_trigger	-	-
 0x12c470	A	init	edit_placed_event_trigger	edit_placed_event_trigger$tinit1	the table of initializers; of template statics
-0x12c490	C	ordinary	unit_12c490	t_editor_scriptable_object::{constructor or destructor}	type information: it sets the table of the class
-0x12c6b0	B	ordinary	unit_12c490	t_editor_scriptable_object::~	type information: it sets the table of the class, and a deleting destructor calls it
-0x12c7e0	-	ordinary	unit_12c490	-	-
-0x12c7f0	-	ordinary	unit_12c490	-	-
-0x12c800	-	ordinary	unit_12c490	-	-
-0x12c870	-	inline	unit_12c490	-	-
-0x12c890	-	inline	unit_12c490	-	-
-0x12c8c0	A	init	unit_12c490	unit_12c490$tinit1	the table of initializers; of template statics
+0x12c490	C	ordinary	edit_prison	t_editor_scriptable_object::{constructor or destructor}	type information: it sets the table of the class
+0x12c6b0	B	ordinary	edit_prison	t_editor_scriptable_object::~	type information: it sets the table of the class, and a deleting destructor calls it
+0x12c7e0	-	ordinary	edit_prison	-	-
+0x12c7f0	-	ordinary	edit_prison	-	-
+0x12c800	-	ordinary	edit_prison	-	-
+0x12c870	-	inline	edit_prison	-	-
+0x12c890	-	inline	edit_prison	-	-
+0x12c8c0	A	init	edit_prison	edit_prison$tinit1	the table of initializers; of template statics
 0x12c8e0	-	ordinary	edit_quest_site	-	-
 0x12c9f0	-	ordinary	edit_quest_site	-	-
 0x12cb40	A	inline	edit_quest_site	t_general_page@`edit_quest_site`::{deleting destructor}	type information: a slot of its table

@@ -23,6 +23,7 @@
 #define IDD_CREATE_ARTIFACT                          261
 #define IDD_CREATURE_STACK_PROPERTIES                262
 #define IDD_ARTIFACT_BACKPACK                        263
+#define IDD_ARMY_TROOPS                              264
 #define IDD_SELECT_SKILL                             270
 #define IDD_HERO_EVENTS                              296
 #define IDD_HERO_TIMED_EVENT_LIST                    298
@@ -100,6 +101,8 @@
 #define IDC_REMOVE_ALL_BUTTON                        1039
 #define IDC_CREATURE_CUSTOM_QUANTITY                 1040
 #define IDC_PANE                                     1041
+#define IDC_ARMY_TROOPS_LIST                         1042
+#define IDC_NEW_EDIT_BUTTON                          1043
 #define IDC_SELECT_SKILL_SKILLS                      1067
 #define IDC_SELECT_SKILL_BASIC                       1068
 #define IDC_EDIT_BUTTON                               1076
@@ -211,6 +214,8 @@
 #define ID_VIEW_ANIMATION                            32821
 #define ID_TOOLS_ROCK_TERRAIN_TOOL                   32823
 #define ID_TOOLS_ERASER                              32828
+#define ID_NEW_CREATURE_STACK                        32839
+#define ID_NEW_HERO                                  32840
 #define ID_VIEW_PASSABILITY                          32860
 #define ID_CAMPAIGN_REMOVE_SCENARIO                  32862
 #define ID_CAMPAIGN_NEW_SCENARIO                     32865

@@ -284,7 +284,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_script_action_io` (our name) | `0x598880` | 9 | 808 | 6 | 732 | 2 | 44 | 4 |
 | `unit_20d360` | `0x60d360` | 10 | 989 | 8 | 911 | 0 | 0 | 7 |
 | `unit_2186b0` | `0x6186b0` | 4 | 1,028 | 2 | 991 | 0 | 0 | 2 |
-| `unit_12c490` | `0x52c490` | 8 | 1,058 | 5 | 964 | 1 | 25 | 5 |
+| `edit_prison` (our name) | `0x52c490` | 8 | 1,058 | 5 | 964 | 1 | 25 | 5 |
 | `unit_218b60` | `0x618b60` | 11 | 1,221 | 8 | 1,079 | 0 | 0 | 8 |
 | `unit_171ac0` | `0x571ac0` | 33 | 1,327 | 8 | 1,103 | 0 | 0 | 3 |
 | `editor_triggerable_event` (our name) | `0x5bbc40` | 63 | 1,361 | 11 | 921 | 0 | 0 | 4 |

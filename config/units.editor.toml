@@ -151,6 +151,11 @@ source = "src/game/animation.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "army_troops_dialog"
+source = "src/campaign_editor/army_troops_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "artifact_ai_importance_map"
 source = "src/game/artifact_ai_importance_map.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -398,6 +403,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "edit_placed_event_trigger"
 source = "src/campaign_editor/edit_placed_event_trigger.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_prison"
+source = "src/campaign_editor/edit_prison.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -774,6 +784,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "game_time"
 source = "src/game/game_time.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "get_editor_army_stack_description"
+source = "src/campaign_editor/get_editor_army_stack_description.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "hero_class_properties"

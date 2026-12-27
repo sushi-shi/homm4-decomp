@@ -123,7 +123,7 @@ edit_ownable_adv_object	0x128440	-	class
 edit_ownable_event	0x1288b0	-	class
 edit_ownable_scriptable_stationary_adv_object	0x12b830	-	class
 edit_placed_event_trigger	0x12c030	-	class
-unit_12c490	0x12c490	-	-
+edit_prison	0x12c490	-	ours
 edit_quest_site	0x12c8e0	-	class
 edit_random_altar	0x12ed60	-	class
 edit_random_dwelling	0x12f5d0	-	class

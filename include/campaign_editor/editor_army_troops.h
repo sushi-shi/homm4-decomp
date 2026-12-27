@@ -50,7 +50,11 @@ public:
 	t_editor_army_troops& operator=(t_editor_army_troops const& other);
 	bool                  read(std::streambuf& stream);
 	bool                  read_stack(std::streambuf& stream); // a single one, which becomes the first
-	void                  set_stack(int slot, std::auto_ptr<t_editor_army_stack> stack)
+	std::auto_ptr<t_editor_army_stack> release_stack(int slot) // the slot is empty then
+	{
+		return std::auto_ptr<t_editor_army_stack>(m_stacks[slot].release());
+	}
+	void set_stack(int slot, std::auto_ptr<t_editor_army_stack> stack)
 	{
 		m_stacks[slot] = stack;
 	}

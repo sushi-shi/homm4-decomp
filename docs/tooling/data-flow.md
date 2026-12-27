@@ -388,6 +388,22 @@ These commands make tracked tables. They are run by hand, with `--write`, when t
 `homm4 delink` checks the census: every byte of `.text` must lie in exactly one function, piece of padding,
 exception funclet, handler stub or switch table. It prints the sums and fails when a byte is left over.
 
+## Between the branches
+
+`homm4 ripple` carries a change from this branch outward ([ripple.md](ripple.md)). [config/branches.toml](../../config/branches.toml)
+names the branches, how each takes the work of the one before it, and the checks of each step:
+
+```
+ decomp-complete-3.0 --export--> source-complete-3.0 --merge--> engine-complete-3.0 --merge--> new-world (planned)
+        |                              |                               |
+   homm4 clean --publish        a fresh clone:                  build/ripple/merge-engine:
+                                nix run .#exact = the original  nix run .
+                                nix run .       links           nix run .#cxx17, once it is there
+```
+
+`status` says for each edge whether the branch behind it has everything; `export` and `merge engine` do one step each in `build/ripple/`
+and push only as a fast-forward, after the checks and after a search of the commits that the remote lacks.
+
 ## Order of the packages
 
 `scripts/homm4/layers.py` holds one list. A package imports itself and those before it; `homm4 configure`

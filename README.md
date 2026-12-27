@@ -21,7 +21,11 @@ game files.
 | Branch | Contents |
 | --- | --- |
 | `decomp-complete-3.0` | The reconstruction, its evidence and tools |
-| [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | The same source without the tools, [generated](docs/tooling/clean-source.md) from this branch |
+| [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | The same source without the tools, [generated](docs/tooling/clean-source.md) from this branch. The default branch; nobody edits it by hand |
+| [`engine-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/engine-complete-3.0) | Small C++ improvements and optional bug fixes on top of the source branch. The game plays the same, and saves and maps stay compatible |
+
+A change starts on the branch that owns it, and [`homm4 ripple`](docs/tooling/ripple.md) carries it outward: `export` makes the
+source branch from this one, `merge engine` takes the export into the engine.
 
 ## Getting started
 

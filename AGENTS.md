@@ -168,6 +168,24 @@ These rules apply to every change in `tools/`, the readers of the game's files.
 
 ## Working together
 
+### Where a change starts
+
+Choose the first branch that owns the change.
+
+- `decomp-complete-3.0` owns the reconstruction, the facts about the original source, the matching tools and the exporter. Keep
+  the game byte-exact. Bring a reconstruction fix found downstream back here first.
+- `source-complete-3.0` is a read-only export and the default branch. Its clean checkout must reproduce the original game link.
+  Never target it with a hand edit.
+- `engine-complete-3.0` takes small, hand-written C++ improvements, fixed compiler warnings and steps toward C++17. Machine code
+  may change. Preserve Complete behavior, including bugs, and compatibility with maps, saves, campaigns and network peers. Keep
+  any targeted bug fix behind an opt-in compile-time switch and build both settings.
+
+Follow [config/branches.toml](config/branches.toml) with [`homm4 ripple`](docs/tooling/ripple.md) and the
+[ripple skill](.agents/skills/ripple/SKILL.md). Run `export`, then `merge engine`. Publish each step before the next. Preserve
+the engine's edits when resolving a merge.
+
+### In one repository
+
 - One worktree for each branch that somebody works on: `homm4 worktree new PATH -b BRANCH`, on a fast disk and beside this checkout.
 - Never `git stash`: all worktrees of a repository share one list, and `pop` takes the change of another one. To build without a
   change: `git diff > FILE`, `git checkout -- FILES`, build, `git apply FILE`.

@@ -18,3 +18,4 @@ rva	kind	unit	name
 0x1be3e0	function	enter_string	?GetMessageMap@t_enter_string_dialog@?%C:\Work\campaign_editor\enter_string.cpp233909932@@MBEPBUAFX_MSGMAP@@XZ
 0x1fff60	function	-	?GetMessageMap@t_named_event_list_dialog_base@@MBEPBUAFX_MSGMAP@@XZ
 0x1297f0	function	-	?edit_ownable_event@@YI_NPAVCWnd@@AAV?$t_editor_ownable_event@Vt_editor_discrete_event@@Ut_editor_ownable_built_in_event_traits@@@@W4t_script_context@@ABVt_edit_script_context@@@Z
+0x990e0	function	create_editor_artifact	?GetMessageMap@t_artifact_dialog@?%C:\Work\campaign_editor\create_editor_artifact.cpp2326620965@@MBEPBUAFX_MSGMAP@@XZ

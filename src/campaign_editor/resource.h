@@ -15,6 +15,7 @@
 #define IDD_SHRINE_PROPERTIES                        257
 #define IDD_OWNABLE_PROPERTIES                       258
 #define IDD_SELECT_SPELL                             260
+#define IDD_CREATE_ARTIFACT                          261
 #define IDD_SELECT_SKILL                             270
 #define IDD_GATEWAY_PROPERTIES                       319
 #define IDD_DELETION_MARKER_PROPERTIES               320
@@ -44,6 +45,7 @@
 #define IDC_OWNER_PURPLE                             1025
 #define IDC_OWNER_TEAL                               1026
 #define IDC_NAME                                     1028
+#define IDC_ARTIFACT_LIST                            1032
 #define IDC_NEW_EVENT                                1037
 #define IDC_REMOVE_EVENT                             1038
 #define IDC_REMOVE_ALL_EVENTS                        1039
@@ -60,6 +62,7 @@
 #define IDC_CUSTOM_PATROL                            1099
 #define IDC_PATROL_TYPE_LABEL                        1100
 #define IDC_PATROL_RADIUS_LABEL                      1101
+#define IDC_CREATE_ARTIFACT_AMOUNT                   1166
 #define IDC_RANDOM_NAME                              1182
 #define IDC_CUSTOM_NAME                              1183
 #define IDC_DELETION_MARKER_NAME                     1185
@@ -73,6 +76,7 @@
 #define IDC_LINK_PLAYER_COLOR                        1260
 #define IDC_SKILLS                                   1261
 #define IDC_OBELISK_MARKER_RADIUS                    1264
+#define IDC_CREATE_ARTIFACT_AMOUNT_LABEL             1278
 #define IDC_NEW_CAMPAIGN_SINGLE_SCENARIO             1363
 #define IDC_NEW_CAMPAIGN_MULTI_SCENARIO              1364
 #define IDC_ENTER_STRING_PROMPT                      1398

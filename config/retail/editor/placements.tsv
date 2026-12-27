@@ -1381,6 +1381,12 @@ rva	size	kind	name	unit	evidence
 0x541e0	0x207	function	?read_impl@t_artifact_set@@AAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAH@Z	-	body
 0x543f0	0xdc	function	?_Xran@?$bitset@$0PI@@std@@ABEXXZ	-	referent
 0x544d0	0x20	function	_$E19	artifact_set	body
+0x548e0	0x1	function	_$E206	artifact_slot	referent
+0x548f0	0x50	function	??0?$bitset@$0O@@std@@QAE@K@Z	-	body
+0x54940	0x5d	function	?set@?$bitset@$0O@@std@@QAEAAV12@I_N@Z	-	body
+0x549a0	0x14	function	?_Tidy@?$bitset@$0O@@std@@AAEXK@Z	-	body
+0x549c0	0xdc	function	?_Xran@?$bitset@$0O@@std@@ABEXXZ	-	referent
+0x54aa0	0x20	function	_$E212	artifact_slot	body
 0x54dd0	0x1e	function	??_Gt_keyword_replacer@@UAEPAXI@Z	-	referent
 0x55150	0x1e	function	??_GCStatic@@UAEPAXI@Z	-	referent
 0x55780	0xf5	function	?insert@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@@Z	-	referent
@@ -12164,6 +12170,7 @@ rva	size	kind	name	unit	evidence
 0x3e2310	0x0	data	??_R0?AVlogic_error@std@@@8	-	referent
 0x3e2330	0x0	data	??_R0?AVout_of_range@std@@@8	-	referent
 0x3e2350	0x0	data	??_C@_0BL@HMNC@invalid?5bitset?$DMN?$DO?5position?$AA@	-	referent
+0x3e236c	0x0	data	_?k_names@?1??get_artifact_slot_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_artifact_slot@@@Z@4QBQBVt_external_string@@B	artifact_slot	referent
 0x3e23a8	0x0	data	??_R0?AVt_keyword_replacer@@@8	-	referent
 0x3e2460	0x0	data	??_R0?AVCStatic@@@8	-	referent
 0x3e2488	0x0	data	??_R0?AVt_scaled_bitmap_group_cache_data@?%c:\work\campaign_editor\bitmap_group_cache.cpp@@@8	-	referent
@@ -14633,6 +14640,8 @@ rva	size	kind	name	unit	evidence
 0x42721c	0x0	data	_?$S28@?1??get_properties@@YIABUt_artifact_properties@?%c:\work\campaign_editor\artifact_properties.cpp@@W4t_artifact_type@@@Z@4EA	artifact_properties	referent
 0x427620	0x0	data	_?s_properties@?1??get_properties@@YIABUt_artifact_properties@?%c:\work\campaign_editor\artifact_properties.cpp@@W4t_artifact_type@@@Z@4PAU23@A	artifact_properties	referent
 0x42db00	0x0	data	_?s_properties_read@?1??get_properties@@YIABUt_artifact_properties@?%c:\work\campaign_editor\artifact_properties.cpp@@W4t_artifact_type@@@Z@4_NA	artifact_properties	referent
+0x42db04	0x0	data	_?k_slots@?1??get_hero_slots@@YI?AV?$bitset@$0O@@std@@W4t_artifact_slot@@@Z@4QBV23@B	artifact_slot	referent
+0x42db54	0x0	data	_?$S205@?1??get_hero_slots@@YI?AV?$bitset@$0O@@std@@W4t_artifact_slot@@@Z@4EA	artifact_slot	referent
 0x42db58	0x0	data	_?alpha@?BO@??draw@@YIXUt_screen_rect@@AAV?$t_abstract_bitmap@G@@Ut_screen_point@@ABU2@PBUt_bitmap_row@@PBEPBG55@Z@4KA	bitmap_layer	referent
 0x42db5c	0x0	data	_?alpha_long@?BO@??draw@@YIXUt_screen_rect@@AAV?$t_abstract_bitmap@G@@Ut_screen_point@@ABU2@PBUt_bitmap_row@@PBEPBG55@Z@4PBKB	bitmap_layer	referent
 0x42db60	0x0	data	_?dest_pair@?BO@??draw@@YIXUt_screen_rect@@AAV?$t_abstract_bitmap@G@@Ut_screen_point@@ABU2@PBUt_bitmap_row@@PBEPBG55@Z@4PAKA	bitmap_layer	referent

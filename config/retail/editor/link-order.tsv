@@ -54,7 +54,7 @@ artifact_keyword	0x51260	-	name
 artifact_list_dialog	0x51c00	-	ours
 artifact_properties	0x52940	-	name
 artifact_set	0x537c0	-	name
-unit_544f0	0x544f0	-	-
+artifact_slot	0x544f0	-	ours
 bad_type_dialog	0x54ac0	-	class
 bitmap_group	0x559f0	-	name
 bitmap_group_cache	0x57420	-	name

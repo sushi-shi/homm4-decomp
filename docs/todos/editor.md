@@ -285,7 +285,7 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_17e790` | `0x57e790` | 9 | 1,411 | 5 | 1,207 | 2 | 127 | 4 |
 | `editor_ownable_event` (our name) | `0x5804e0` | 8 | 1,417 | 6 | 1,292 | 0 | 0 | 3 |
 | `unit_214d50` | `0x614d50` | 16 | 1,431 | 3 | 165 | 0 | 0 | 3 |
-| `unit_544f0` | `0x4544f0` | 8 | 1,442 | 5 | 886 | 1 | 220 | 5 |
+| `artifact_slot` (our name) | `0x4544f0` | 8 | 1,442 | 5 | 886 | 1 | 220 | 5 |
 | `unit_99f90` | `0x499f90` | 6 | 1,506 | 1 | 1,333 | 1 | 29 | 1 |
 | `unit_20d790` | `0x60d790` | 14 | 1,609 | 7 | 1,331 | 1 | 90 | 9 |
 | `editor_discrete_event` (our name) | `0x5770e0` | 42 | 1,751 | 14 | 1,133 | 2 | 349 | 12 |

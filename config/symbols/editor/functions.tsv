@@ -1728,14 +1728,14 @@ rva	tier	kind	unit	name	proof
 0x541e0	A	ordinary	artifact_set	?read_impl@t_artifact_set@@AAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAH@Z	shared with the game: our source gives its bytes with the editor's flags
 0x543f0	A	inline	artifact_set	?_Xran@?$bitset@$0PI@@std@@ABEXXZ	shared with the game: our source gives its bytes with the editor's flags
 0x544d0	A	init	artifact_set	artifact_set$tinit1	the table of initializers; of template statics
-0x544f0	C	ordinary	unit_544f0	?get_object_name@t_attackable_obstacle@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	shared with the game: like its function (0.85)
-0x54620	-	ordinary	unit_544f0	-	-
-0x548e0	-	ordinary	unit_544f0	-	-
-0x548f0	-	ordinary	unit_544f0	-	-
-0x54940	-	ordinary	unit_544f0	-	-
-0x549a0	-	ordinary	unit_544f0	-	-
-0x549c0	C	inline	unit_544f0	std::out_of_range::{constructor or destructor}	type information: it sets the table of the class
-0x54aa0	A	init	unit_544f0	unit_544f0$tinit1	the table of initializers; of template statics
+0x544f0	C	ordinary	artifact_slot	?get_object_name@t_attackable_obstacle@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	shared with the game: like its function (0.85)
+0x54620	-	ordinary	artifact_slot	-	-
+0x548e0	-	ordinary	artifact_slot	-	-
+0x548f0	-	ordinary	artifact_slot	-	-
+0x54940	-	ordinary	artifact_slot	-	-
+0x549a0	-	ordinary	artifact_slot	-	-
+0x549c0	C	inline	artifact_slot	std::out_of_range::{constructor or destructor}	type information: it sets the table of the class
+0x54aa0	A	init	artifact_slot	artifact_slot$tinit1	the table of initializers; of template statics
 0x54ac0	C	ordinary	bad_type_dialog	t_keyword_replacer::{constructor or destructor}	type information: it sets the table of the class
 0x54dd0	A	inline	bad_type_dialog	t_keyword_replacer::{deleting destructor}	type information: a slot of its table
 0x54df0	-	ordinary	bad_type_dialog	-	-

@@ -143,13 +143,12 @@ are merged into this branch again and again:
 
 ```sh
 python3 tools/standard_cxx.py merge engine-complete-3.0
-tools/after_merge.sh
 git commit
 ```
 
-The first converts the base and the incoming files as this branch's are
+It converts the base and the incoming files as this branch's are
 converted (`long` to `i32`, the enums, the runtime's names) before the
-merge, so that only real changes conflict. The second removes again what
+merge, so that only real changes conflict, and at the end removes again what
 the list above names. A fix of the engine inside code that this branch no
 longer has (DirectPlay's calls in `network_peer.cpp`, Windows' in
 `os_file.cpp` and `windows_game.cpp`) has no place here and is left out.
@@ -434,14 +433,14 @@ change of the engine in it. So merge with
 
 ```sh
 python3 tools/standard_cxx.py merge engine-complete-3.0
-sh tools/after_merge.sh
 git commit
 ```
 
 `merge` converts the common ancestor and the incoming branch first and
 merges those, so only real changes meet; the commit still has the engine's
 commit as its second parent. A file that this branch has not converted is
-merged as it is.
+merged as it is. At the end `tools/after_merge.sh` removes again what this
+branch does not have.
 
 ### Changes by hand
 
@@ -643,7 +642,7 @@ A run without a window, as the tests do it (here the program that stands in the 
 same variables):
 
 ```sh
-SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy HOMM4_DATA=... HOMM4_USER_DATA=/tmp/player \
+SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy HOMM4_DATA=... HOMM4_USER_DATA=build/player \
   HOMM4_INPUT_REPLAY=tests/replay/window.replay HOMM4_SCREENSHOT=out/ build/linux/homm4_window
 ```
 

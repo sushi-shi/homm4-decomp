@@ -5,9 +5,11 @@ reconstructed C++ source. It should feel like the original and uses the same
 maps, campaigns and saved games, and it fixes
 [many of its mistakes](docs/optional-fixes.md).
 
-**This version is not ready to play yet.** On Linux the game starts, shows its
-films and reaches the main menu; games, fights and saving are being tested now.
-In the browser only a test page runs. Network games do not work.
+**This version is not finished.** On Linux single maps, campaigns, the
+tutorial, fights, saving and loading work. So far only recorded sessions of up
+to a month of game time have been played, and nobody has played a whole map.
+Please report what goes wrong. In the browser only a test page runs, and
+network games do not work.
 [What is done and what is open](docs/porting.md#stages)
 
 For Windows, take the

@@ -265,6 +265,10 @@ def merge(ref: str) -> int:
     result = subprocess.run(["git", "merge-recursive", old, "--", "HEAD", new]).returncode
     if result > 1:
         raise SystemExit("standard_cxx: git merge-recursive failed; `git merge --abort` goes back")
+    # What this branch does not have comes back as a conflict where the other side changed it.
+    subprocess.run(["sh", "tools/after_merge.sh"], check=True)
+    if result and not git("diff", "--name-only", "--diff-filter=U"):
+        result = 0
     if result:
         print("standard_cxx: resolve the conflicts, `git add` the files, then `git commit`")
     else:

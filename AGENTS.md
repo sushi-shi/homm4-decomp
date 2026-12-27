@@ -45,5 +45,4 @@ byte-exact reference.
 
 `homm4 ripple` carries changes between the branches. It runs from a checkout of
 `decomp-complete-3.0`, which has its description in `docs/tooling/ripple.md`.
-The engine branch comes in with `tools/standard_cxx.py merge` and
-`tools/after_merge.sh`.
+The engine branch comes in with `tools/standard_cxx.py merge`.

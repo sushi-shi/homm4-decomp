@@ -4,6 +4,8 @@
 
 #include <string>
 
+#include "fixed_ints.h"
+
 struct IDirectPlay8Address;
 
 enum t_network_protocol
@@ -23,7 +25,7 @@ public:
 	IDirectPlay8Address*  get_address() const;
 	IDirectPlay8Address** get_address_list() const; // an array that holds only this address
 	void                  set(IDirectPlay8Address* address, bool adds_reference);
-	bool                  set_port(int port);
+	bool                  set_port(i32 port);
 	bool                  set_host_name(std::string const& name);
 
 private:

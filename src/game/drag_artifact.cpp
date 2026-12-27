@@ -14,7 +14,7 @@ t_drag_artifact_source::t_drag_artifact_source(t_screen_rect const& rect, t_arti
 	m_icon = new t_artifact_icon(t_artifact(), t_screen_point(0, 0), this);
 }
 
-void t_drag_artifact_source::set(t_artifact const& artifact, t_creature_stack* stack, int backpack_slot)
+void t_drag_artifact_source::set(t_artifact const& artifact, t_creature_stack* stack, i32 backpack_slot)
 {
 	m_artifact = artifact;
 	m_backpack_slot = backpack_slot;

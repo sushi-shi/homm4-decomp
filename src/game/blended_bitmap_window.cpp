@@ -8,7 +8,7 @@
 #include "shared_ptr.h"
 
 t_blended_bitmap_window::t_blended_bitmap_window(t_bitmap_layer const* bitmap, t_screen_point point, t_window* parent,
-                                                 bool use_layer_origin, int alpha)
+                                                 bool use_layer_origin, i32 alpha)
 	: t_bitmap_layer_window(bitmap, point, parent, use_layer_origin)
 {
 	m_alpha = -1;
@@ -25,7 +25,7 @@ void t_blended_bitmap_window::paint(t_paint_surface& surface)
 	if (m_alpha == 0)
 		return;
 
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
+	t_shared_ptr<t_abstract_bitmap<u16> > bitmap = surface.get_bitmap();
 	t_screen_point                                   point = -surface.get_rect().top_left();
 
 	m_bitmap->draw_to(m_bitmap->get_rect(), *bitmap, point, m_alpha);
@@ -45,7 +45,7 @@ void t_blended_bitmap_window::on_bitmap_changed()
 		m_transparency = k_opaque;
 }
 
-void t_blended_bitmap_window::set_alpha(int alpha)
+void t_blended_bitmap_window::set_alpha(i32 alpha)
 {
 	if (alpha < 0)
 		alpha = 0;

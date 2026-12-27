@@ -87,7 +87,7 @@ static char const* k_model_names[k_path_arrow_color_count][k_direction_count][k_
 
 static std::string get_model_name(t_direction direction, t_direction next_direction, t_path_arrow_color color)
 {
-	int turn = (next_direction - direction + 8) & 7;
+	i32 turn = (next_direction - direction + 8) & 7;
 
 	return k_model_names[color][turn][direction];
 }

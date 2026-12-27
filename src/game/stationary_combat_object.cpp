@@ -12,7 +12,7 @@
 
 #include <iostream>
 
-static int const k_stationary_object_version = 1;
+static i32 const k_stationary_object_version = 1;
 
 t_stationary_combat_object::t_stationary_combat_object(t_battlefield& battlefield, t_combat_object_model_cache const& cache,
                                                        bool has_id)
@@ -59,25 +59,25 @@ t_combat_object_type t_stationary_combat_object::get_object_type() const
 	return k_combat_object_stationary;
 }
 
-void t_stationary_combat_object::draw_shadow_to(unsigned long time, t_screen_rect const& source,
-                                                t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const
+void t_stationary_combat_object::draw_shadow_to(u32 time, t_screen_rect const& source,
+                                                t_abstract_bitmap<u16>& bitmap, t_screen_point const& position) const
 {
 	m_segment->draw_shadow_to(m_frame, source, bitmap, position, get_alpha());
 }
 
-void t_stationary_combat_object::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_stationary_combat_object::draw_shadow_to(u32 time, t_abstract_bitmap<u16>& bitmap,
                                                 t_screen_point const& position) const
 {
 	m_segment->draw_shadow_to(m_frame, bitmap, position, get_alpha());
 }
 
-void t_stationary_combat_object::draw_to(unsigned long time, t_screen_rect const& source,
-                                         t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const
+void t_stationary_combat_object::draw_to(u32 time, t_screen_rect const& source,
+                                         t_abstract_bitmap<u16>& bitmap, t_screen_point const& position) const
 {
 	m_segment->draw_to(m_frame, source, bitmap, position, get_alpha());
 }
 
-void t_stationary_combat_object::draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_stationary_combat_object::draw_to(u32 time, t_abstract_bitmap<u16>& bitmap,
                                          t_screen_point const& position) const
 {
 	m_segment->draw_to(m_frame, bitmap, position, get_alpha());
@@ -111,12 +111,12 @@ t_compound_object* t_stationary_combat_object::get_compound_object() const
 	return m_compound_object;
 }
 
-int t_stationary_combat_object::get_footprint_size() const
+i32 t_stationary_combat_object::get_footprint_size() const
 {
 	return m_segment->get_footprint_size();
 }
 
-int t_stationary_combat_object::get_height() const
+i32 t_stationary_combat_object::get_height() const
 {
 	return m_segment->get_height();
 }
@@ -126,7 +126,7 @@ t_screen_rect t_stationary_combat_object::get_rect() const
 	return m_segment->get_rect();
 }
 
-t_screen_rect t_stationary_combat_object::get_rect(unsigned long time) const
+t_screen_rect t_stationary_combat_object::get_rect(u32 time) const
 {
 	return m_segment->get_rect(m_frame);
 }
@@ -136,12 +136,12 @@ t_screen_rect t_stationary_combat_object::get_shadow_rect() const
 	return m_segment->get_shadow_rect();
 }
 
-t_screen_rect t_stationary_combat_object::get_shadow_rect(unsigned long time) const
+t_screen_rect t_stationary_combat_object::get_shadow_rect(u32 time) const
 {
 	return m_segment->get_shadow_rect(m_frame);
 }
 
-bool t_stationary_combat_object::hit_test(unsigned long time, t_screen_point const& point) const
+bool t_stationary_combat_object::hit_test(u32 time, t_screen_point const& point) const
 {
 	return m_segment->hit_test(m_frame, point);
 }
@@ -168,12 +168,12 @@ bool t_stationary_combat_object::obscures_vision() const
 	return m_segment->obscures_vision();
 }
 
-bool t_stationary_combat_object::needs_redrawing(unsigned long old_time, unsigned long new_time) const
+bool t_stationary_combat_object::needs_redrawing(u32 old_time, u32 new_time) const
 {
 	return false;
 }
 
-void t_stationary_combat_object::set_frame(int frame)
+void t_stationary_combat_object::set_frame(i32 frame)
 {
 	m_battlefield.invalidate(*this);
 	m_frame = frame;
@@ -185,7 +185,7 @@ void t_stationary_combat_object::increment_frame()
 	m_battlefield.invalidate(*this);
 	m_frame++;
 
-	int frame_count = m_segment->get_frame_count();
+	i32 frame_count = m_segment->get_frame_count();
 
 	if (m_frame >= frame_count)
 		m_frame = 0;
@@ -213,9 +213,9 @@ t_obstacle_type t_stationary_combat_object::get_obstacle_type() const
 	return m_segment->get_type();
 }
 
-int t_stationary_combat_object::get_depth() const
+i32 t_stationary_combat_object::get_depth() const
 {
-	int depth = t_abstract_combat_object::get_depth();
+	i32 depth = t_abstract_combat_object::get_depth();
 
 	if (get_obstacle_type() == k_obstacle_castle_gate && is_underlay())
 		depth += k_underlay_depth;
@@ -225,7 +225,7 @@ int t_stationary_combat_object::get_depth() const
 bool t_stationary_combat_object::read(t_combat_reader& reader)
 {
 	std::streambuf& stream = reader.get_stream();
-	int             version = get<unsigned short>(stream);
+	i32             version = get<u16>(stream);
 
 	if (version < 0 || version > k_stationary_object_version)
 		return false;
@@ -234,7 +234,7 @@ bool t_stationary_combat_object::read(t_combat_reader& reader)
 
 	t_battlefield& battlefield = reader.get_battlefield();
 
-	m_frame = get<short>(stream);
+	m_frame = get<i16>(stream);
 	if (!read_string16(stream, m_model_name))
 		return false;
 	if (!m_model_name.empty())
@@ -256,7 +256,7 @@ bool t_stationary_combat_object::read(t_combat_reader& reader)
 	if (version < 1)
 		m_id = m_battlefield.get_new_stationary_object_id();
 	else
-		m_id = get<unsigned long>(stream);
+		m_id = get<u32>(stream);
 	return true;
 }
 
@@ -264,10 +264,10 @@ bool t_stationary_combat_object::write(t_combat_writer& writer) const
 {
 	std::streambuf& stream = writer.get_stream();
 
-	put<short>(stream, k_stationary_object_version);
+	put<i16>(stream, k_stationary_object_version);
 	if (!write_data(stream))
 		return false;
-	put<short>(stream, m_frame);
+	put<i16>(stream, m_frame);
 
 	std::string name = m_model_name;
 

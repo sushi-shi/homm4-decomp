@@ -7,6 +7,8 @@
 #include <windows.h>
 #include <ddraw.h>
 
+#include "fixed_ints.h"
+
 inline void clear(DDSURFACEDESC2& description)
 {
 	memset(&description, 0, sizeof(description));
@@ -31,10 +33,10 @@ struct t_surface_description : public DDSURFACEDESC2
 
 // A surface in the memory of the computer.
 void set_bitmap_mode(DDSURFACEDESC2& description);
-void set_capabilities(DDSURFACEDESC2& description, int capabilities);
+void set_capabilities(DDSURFACEDESC2& description, i32 capabilities);
 void set_pixel_format(DDSURFACEDESC2& description, DDPIXELFORMAT& format);
 void set_primary_surface(DDSURFACEDESC2& description);
-void set_size(DDSURFACEDESC2& description, int width, int height);
-void set_surface(DDSURFACEDESC2& description, void* data_ptr, int width, int height, int pitch, DDPIXELFORMAT& format);
+void set_size(DDSURFACEDESC2& description, i32 width, i32 height);
+void set_surface(DDSURFACEDESC2& description, void* data_ptr, i32 width, i32 height, i32 pitch, DDPIXELFORMAT& format);
 
 #endif

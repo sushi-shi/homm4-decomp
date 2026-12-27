@@ -3,6 +3,7 @@
 #ifndef RECT_LIST_CACHE_H
 #define RECT_LIST_CACHE_H
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "screen_rect.h"
@@ -24,8 +25,8 @@ private:
 	std::list<t_screen_rect> m_free_rects;
 };
 
-int const k_free_rect_count = 5000;
-int const k_max_free_rect_count = 10000;
+i32 const k_free_rect_count = 5000;
+i32 const k_max_free_rect_count = 10000;
 
 // Retail bug: while no rectangle is free the new one goes to the end of the list
 // and not to its front.

@@ -7,6 +7,7 @@
 #include <list>
 #include <string>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
@@ -31,7 +32,7 @@ public:
 	t_chat_processor();
 	virtual ~t_chat_processor();
 
-	void add_message(unsigned long player_id, bool is_whisper, std::string const& text);
+	void add_message(u32 player_id, bool is_whisper, std::string const& text);
 	void add_window(t_chat_window* window)
 	{
 		if (std::find(m_windows.begin(), m_windows.end(), window) == m_windows.end())
@@ -73,7 +74,7 @@ private:
 	void          drag(t_screen_point point);
 	t_screen_rect get_layer_rect(std::string const& name) const;
 	void          initialize();
-	void          set_target(unsigned long player_id);
+	void          set_target(u32 player_id);
 
 	t_counted_ptr<t_bitmap_layer_window> m_background;
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;
@@ -83,7 +84,7 @@ private:
 	t_text_window*                       m_target_text;
 	bool                                 m_is_dragged;
 	t_screen_point                       m_drag_point; // where the mouse was, on the screen
-	unsigned long                        m_target;     // the player who gets the messages, or 0 for all
+	u32                        m_target;               // the player who gets the messages, or 0 for all
 };
 
 #endif

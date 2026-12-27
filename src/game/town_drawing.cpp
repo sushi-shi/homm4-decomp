@@ -13,7 +13,7 @@ t_town_building k_replacement_list[] = {
 	k_building_mage_guild_2, k_building_mage_guild_1, k_building_mage_guild_3, k_building_mage_guild_2,
 	k_building_mage_guild_4, k_building_mage_guild_3, k_building_mage_guild_5, k_building_mage_guild_4};
 
-unsigned int const k_replacement_count = ELEMENTS_OF(k_replacement_list);
+u32 const k_replacement_count = ELEMENTS_OF(k_replacement_list);
 
 class t_replacement_array
 {
@@ -32,7 +32,7 @@ private:
 
 t_replacement_array::t_replacement_array()
 {
-	int i = 0;
+	i32 i = 0;
 
 	for (i = 0; i < k_town_building_count; i++)
 		m_replaced[i].reset();

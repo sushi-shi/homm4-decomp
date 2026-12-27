@@ -179,13 +179,13 @@ void t_dialog_necromancy::create_resurrection(t_screen_point const& origin)
 
 	t_creature_select_window* window = new t_creature_select_window(rect.top_left(), false, this);
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const& creatures = (*m_resurrected)[i];
 
 		if (creatures.get_number() > 0)
 		{
-			int index = window->get_count();
+			i32 index = window->get_count();
 
 			window->add(&creatures, false, false);
 			window->set_help_text(index, creatures.get_name(false));
@@ -245,7 +245,7 @@ void receive_necromancy_results(t_window* window, t_adventure_map* map, std::str
 
 		dialog = new t_dialog_necromancy(window);
 
-		int                                     player_number = map->get_local_player_number();
+		i32                                     player_number = map->get_local_player_number();
 		t_counted_ptr<t_hero>                   healer;
 		t_counted_ptr<t_hero>                   necromancer;
 		t_counted_ptr<t_creature_array_wrapper> resurrected;

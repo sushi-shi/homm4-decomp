@@ -5,6 +5,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "abstract_combat_object.h"
 #include "combat_spell.h"
 #include "counted_ptr.h"
@@ -25,7 +26,7 @@ public:
 
 protected:
 	virtual bool can_cast_here(t_map_point_2d const& cell, std::string* reason) const = 0;
-	virtual int  get_footprint_size() const = 0; // in cells
+	virtual i32  get_footprint_size() const = 0; // in cells
 
 	t_map_point_2d                          m_target_cell;
 	t_counted_ptr<t_abstract_combat_object> m_shadow;

@@ -15,13 +15,13 @@
 
 namespace
 {
-	int const k_maximum_experience = 700;
-	int const k_free_distance = 2;
-	int const k_version = 0;
+	i32 const k_maximum_experience = 700;
+	i32 const k_free_distance = 2;
+	i32 const k_version = 0;
 }
 
-t_respawn_point::t_respawn_point(t_town_type alignment, int creature_experience, int growth, int hero_experience,
-                                 bool on_water, unsigned char patrol_radius, t_patrol_type patrol_type,
+t_respawn_point::t_respawn_point(t_town_type alignment, i32 creature_experience, i32 growth, i32 hero_experience,
+                                 bool on_water, u8 patrol_radius, t_patrol_type patrol_type,
                                  t_adv_map_point location)
 	: m_alignment(alignment), m_creature_experience(creature_experience), m_growth(growth),
 	  m_hero_experience(hero_experience), m_on_water(on_water), m_patrol_radius(patrol_radius),
@@ -36,17 +36,17 @@ t_respawn_point::t_respawn_point(t_town_type alignment, int creature_experience,
 		m_hero_experience = k_maximum_experience - creature_experience;
 }
 
-t_respawn_point::t_respawn_point(std::streambuf& stream, unsigned short version)
+t_respawn_point::t_respawn_point(std::streambuf& stream, u16 version)
 {
 	if (version > k_version)
 		throw t_streambuf_read_failure();
-	m_alignment = static_cast<t_town_type>(get<unsigned char>(stream));
-	m_creature_experience = get<int>(stream);
-	m_growth = get<int>(stream);
-	m_hero_experience = get<int>(stream);
-	m_on_water = get<unsigned char>(stream) != 0;
-	m_patrol_radius = get<unsigned char>(stream);
-	m_patrol_type = static_cast<t_patrol_type>(get<unsigned char>(stream));
+	m_alignment = static_cast<t_town_type>(get<u8>(stream));
+	m_creature_experience = get<i32>(stream);
+	m_growth = get<i32>(stream);
+	m_hero_experience = get<i32>(stream);
+	m_on_water = get<u8>(stream) != 0;
+	m_patrol_radius = get<u8>(stream);
+	m_patrol_type = static_cast<t_patrol_type>(get<u8>(stream));
 	stream >> m_location;
 }
 
@@ -57,14 +57,14 @@ namespace
 }
 
 // The day does not matter any more, the experience does not grow.
-int t_respawn_point::get_current_xp(int day) const
+i32 t_respawn_point::get_current_xp(i32 day) const
 {
 	double experience = m_creature_experience + 0.5;
 
-	return static_cast<int>(experience) + m_hero_experience;
+	return static_cast<i32>(experience) + m_hero_experience;
 }
 
-unsigned short t_respawn_point::get_version()
+u16 t_respawn_point::get_version()
 {
 	return k_version;
 }
@@ -92,23 +92,23 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 
 	t_creature_type creature = map.get_next_month_creature();
 	bool            in_water = map.is_ocean(m_location);
-	int             experience = get_current_xp(map.get_day());
-	int             creature_experience;
+	i32             experience = get_current_xp(map.get_day());
+	i32             creature_experience;
 
 	if (in_water)
 		creature_experience = experience;
 	else
 		creature_experience = experience * 2 / 3;
 
-	int count = creature_experience / get_traits(creature).experience;
+	i32 count = creature_experience / get_traits(creature).experience;
 
 	if (count < 1)
 		count = 1;
 	experience -= get_traits(creature).experience * count;
 
 	t_counted_ptr<t_army> army = new t_army(creature, count, m_creature_experience, m_growth, m_hero_experience,
-	                                        m_patrol_type, m_patrol_radius, m_location);
-	int                   pass = 0;
+                                         m_patrol_type, m_patrol_radius, m_location);
+	i32                   pass = 0;
 
 	while (army->preplacement(map, pass))
 		pass++;
@@ -123,13 +123,13 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 
 bool t_respawn_point::write(std::streambuf& stream) const
 {
-	put<unsigned char>(stream, m_alignment);
-	put<int>(stream, m_creature_experience);
-	put<int>(stream, m_growth);
-	put<int>(stream, m_hero_experience);
-	put<unsigned char>(stream, m_on_water);
-	put<unsigned char>(stream, m_patrol_radius);
-	put<unsigned char>(stream, m_patrol_type);
+	put<u8>(stream, m_alignment);
+	put<i32>(stream, m_creature_experience);
+	put<i32>(stream, m_growth);
+	put<i32>(stream, m_hero_experience);
+	put<u8>(stream, m_on_water);
+	put<u8>(stream, m_patrol_radius);
+	put<u8>(stream, m_patrol_type);
 	stream << m_location;
 	return true;
 }

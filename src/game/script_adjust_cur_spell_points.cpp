@@ -41,8 +41,8 @@ void t_script_increase_cur_spell_points::make_adjustment(t_adventure_map* map, t
 	execution = new t_adjust_spell_points_execution_context(hero != 0);
 	if (hero != 0)
 	{
-		int spell_points = hero->get_spell_points() + get_adjustment();
-		int maximum = hero->get_maximum_spell_points();
+		i32 spell_points = hero->get_spell_points() + get_adjustment();
+		i32 maximum = hero->get_maximum_spell_points();
 
 		if (spell_points > maximum)
 			spell_points = maximum;
@@ -64,7 +64,7 @@ void t_script_decrease_cur_spell_points::make_adjustment(t_adventure_map* map, t
 	execution = new t_adjust_spell_points_execution_context(hero != 0);
 	if (hero != 0)
 	{
-		int spell_points = hero->get_spell_points() - get_adjustment();
+		i32 spell_points = hero->get_spell_points() - get_adjustment();
 
 		hero->set_spell_points(spell_points < 0 ? 0 : spell_points);
 	}

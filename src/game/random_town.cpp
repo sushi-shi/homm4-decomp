@@ -13,7 +13,7 @@
 
 namespace
 {
-	int const k_map_version = 7;
+	i32 const k_map_version = 7;
 
 	t_object_registration<t_random_town> k_registration(k_adv_object_random_town);
 }
@@ -25,28 +25,28 @@ t_random_town::t_random_town(std::string const& model_name)
 
 bool t_random_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
 	if (version >= 7)
 	{
 		if (!m_linkage_data.read_from_map(stream)
-		    || !read_map_data(stream, handler, m_has_custom_garrison, m_has_custom_buildings, m_has_custom_school_skills,
-		                      m_allowed_skills, m_required_skills))
+      || !read_map_data(stream, handler, m_has_custom_garrison, m_has_custom_buildings, m_has_custom_school_skills,
+                        m_allowed_skills, m_required_skills))
 			return false;
 	}
 	else
 	{
 		m_linkage_data.reset();
 		if (!read_map_data(stream, handler, m_has_custom_garrison, m_has_custom_buildings, m_has_custom_school_skills,
-		                   m_allowed_skills, m_required_skills, version))
+                     m_allowed_skills, m_required_skills, version))
 			return false;
 	}
 	return true;
 }
 
-bool t_random_town::preplacement(t_adventure_map& map, int pass)
+bool t_random_town::preplacement(t_adventure_map& map, i32 pass)
 {
 	if (pass == 0)
 	{
@@ -58,7 +58,7 @@ bool t_random_town::preplacement(t_adventure_map& map, int pass)
 			m_type = random(k_town_type_count);
 		else
 		{
-			int player_number = map.get_player_number(get_player_color());
+			i32 player_number = map.get_player_number(get_player_color());
 
 			m_type = map.get_player(player_number).get_alignment();
 		}

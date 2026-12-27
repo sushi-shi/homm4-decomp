@@ -38,7 +38,7 @@ namespace
 	class t_sort_by_primary
 	{
 	public:
-		t_sort_by_primary(int const* totals)
+		t_sort_by_primary(i32 const* totals)
 			: m_totals(totals)
 		{
 		}
@@ -56,7 +56,7 @@ namespace
 		}
 
 	private:
-		int const* m_totals;
+		i32 const* m_totals;
 	};
 }
 
@@ -65,7 +65,7 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 {
 	t_bitmap_layer const*  layer;
 	t_bitmap_layer_window* window; // the parent keeps it
-	int                    i;
+	i32                    i;
 
 	m_bitmaps = bitmaps;
 	m_parent = parent;
@@ -114,7 +114,7 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 // before the name and its abilities. The damage range includes what the artifacts add (those for
 // ranged attacks if the stack shoots), and movement is shown as "left / most" in hundredths of the
 // stored points.
-void t_creature_detail_display::select_creature(t_creature_array_window* window, int slot)
+void t_creature_detail_display::select_creature(t_creature_array_window* window, i32 slot)
 {
 	t_creature_array* army = window->get_army();
 
@@ -125,7 +125,7 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	if (m_name_text == 0)
 		return;
 
-	int i;
+	i32 i;
 
 	m_name_text->set_visible(army != 0);
 	m_class_text->set_visible(army != 0);
@@ -161,7 +161,7 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 		std::string text;
 
 		text = replace_keywords(k_text_hero_level, "%level", format_string("%i", hero->get_level()), "%class_name",
-		                        hero->get_class_name());
+                          hero->get_class_name());
 		m_class_text->set_text(text);
 		m_class_text->set_right_click_text(hero->get_class_description());
 		m_name_text->set_text(stack.get_name(false));
@@ -169,15 +169,15 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	}
 
 	bool is_ranged = stack.has_ability(k_ability_ranged);
-	int  damage = get_artifact_damage(stack, is_ranged);
-	int  damage_low = stack.get_damage_low() + damage;
-	int  damage_high = stack.get_damage_high() + damage;
+	i32  damage = get_artifact_damage(stack, is_ranged);
+	i32  damage_low = stack.get_damage_low() + damage;
+	i32  damage_high = stack.get_damage_high() + damage;
 
 	m_health_text->set_text(format_string("%i", stack.get_hit_points()));
 	m_damage_text->set_text(format_string("%i-%i", damage_low, damage_high));
 
-	int maximum = army->get_max_movement(stack) / 100;
-	int movement = army->get_movement(stack) / 100;
+	i32 maximum = army->get_max_movement(stack) / 100;
+	i32 movement = army->get_movement(stack) / 100;
 
 	m_movement_text->set_text(format_string("%i / %i", movement, maximum));
 	m_spell_points_text->set_text(format_string("%i / %i", stack.get_spell_points(), stack.get_maximum_spell_points()));
@@ -187,7 +187,7 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	m_luck_icon->update();
 }
 
-t_text_window* t_creature_detail_display::create_text(std::string name, std::string text, int height)
+t_text_window* t_creature_detail_display::create_text(std::string name, std::string text, i32 height)
 {
 	t_screen_rect         rect;
 	t_bitmap_layer const* layer = m_bitmaps->find(name);
@@ -196,7 +196,7 @@ t_text_window* t_creature_detail_display::create_text(std::string name, std::str
 		return 0;
 	rect = layer->get_rect() - m_origin;
 
-	int font_height;
+	i32 font_height;
 
 	if (height != 0)
 		font_height = height;
@@ -209,7 +209,7 @@ t_text_window* t_creature_detail_display::create_text(std::string name, std::str
 	return window;
 }
 
-t_text_window* t_creature_detail_display::create_text(std::string name, std::string label_name, std::string label, int height)
+t_text_window* t_creature_detail_display::create_text(std::string name, std::string label_name, std::string label, i32 height)
 {
 	t_text_window* window = create_text(name, "", height);
 
@@ -225,7 +225,7 @@ t_text_window* t_creature_detail_display::create_text(std::string name, std::str
 void t_creature_detail_display::set_skills(t_creature const& creature)
 {
 	t_creature_traits const& traits = get_traits(creature.get_creature_type());
-	int                      i;
+	i32                      i;
 
 	for (i = 0; i < traits.ability_list.size(); i++)
 		m_skill_icons[i]->set_ability(traits.ability_list[i]);
@@ -239,10 +239,10 @@ void t_creature_detail_display::set_skills(t_creature const& creature)
 void t_creature_detail_display::set_skills(t_hero const& hero)
 {
 	std::vector<t_skill> skills;
-	int                  totals[k_primary_skill_count];
+	i32                  totals[k_primary_skill_count];
 	t_skill_type         type;
-	int                  i;
-	int                  count;
+	i32                  i;
+	i32                  count;
 
 	memset(totals, 0, sizeof(totals));
 	for (type = k_skill_tactics; type < k_skill_type_count; enum_incr(type))

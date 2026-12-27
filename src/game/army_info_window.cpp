@@ -66,7 +66,7 @@ t_army_info_window::t_army_info_window(t_creature_array* army, t_skill_mastery i
 	rect = m_bitmaps->find("creature_circles")->get_rect();
 	point = rect.top_left();
 	m_creatures = new t_creature_info_window(point, army, m_information_level, t_creature_info_window::k_layout_single,
-	                                         m_background);
+                                          m_background);
 	m_creatures->set_select_handler(bound_handler(*this, &t_army_info_window::army_select));
 	m_selected = -1;
 	m_creatures->select_first();
@@ -91,7 +91,7 @@ void t_army_info_window::create_icons()
 	t_help_block const&    army_help = get_help_block("army_screen");
 	t_bitmap_layer*        layer;
 	t_bitmap_layer_window* window;
-	int                    i;
+	i32                    i;
 
 	layer = m_bitmaps->find("damage");
 	window = new t_bitmap_layer_window(layer, origin, m_background);
@@ -204,7 +204,7 @@ void t_army_info_window::create_text_windows()
 
 	if (army != 0)
 	{
-		int              owner = army->get_owner_number();
+		i32              owner = army->get_owner_number();
 		t_adventure_map* map = army->get_map();
 
 		assert(map != 0);
@@ -214,7 +214,7 @@ void t_army_info_window::create_text_windows()
 			title = k_text_your_army;
 		else
 			title = replace_keywords(k_text_other_army, "%color",
-			                         get_player_color_name(map->get_player(owner).get_color()));
+                            get_player_color_name(map->get_player(owner).get_color()));
 	}
 	else
 	{
@@ -288,7 +288,7 @@ void t_army_info_window::close_click(t_button* button)
 	close();
 }
 
-void t_army_info_window::army_select(t_creature_info_window* window, int slot)
+void t_army_info_window::army_select(t_creature_info_window* window, i32 slot)
 {
 	if (m_selected == slot)
 		return;
@@ -322,7 +322,7 @@ void t_army_info_window::army_select(t_creature_info_window* window, int slot)
 
 void t_army_info_window::show_skills()
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_skill_count; i++)
 	{
@@ -345,7 +345,7 @@ void t_army_info_window::show_skills()
 			return;
 
 		std::vector<t_skill> skills = hero->get_skills();
-		int                  count = skills.size();
+		i32                  count = skills.size();
 
 		if (count > k_skill_count)
 			count = k_skill_count;
@@ -430,25 +430,25 @@ void t_army_info_window::show_stats()
 	float melee_offense = stack->get_offense(false, *army);
 	float ranged_offense = stack->get_offense(true, *army);
 	bool  is_ranged = stack->has_ability(k_ability_ranged);
-	int   artifact_damage = get_artifact_damage(*stack, is_ranged);
-	int   low_damage = stack->get_damage_low() + artifact_damage;
-	int   high_damage = stack->get_damage_high() + artifact_damage;
-	int   bonus = 0; // Never read: the dialog of a creature in combat adds one here
+	i32   artifact_damage = get_artifact_damage(*stack, is_ranged);
+	i32   low_damage = stack->get_damage_low() + artifact_damage;
+	i32   high_damage = stack->get_damage_high() + artifact_damage;
+	i32   bonus = 0; // Never read: the dialog of a creature in combat adds one here
 
 	if (low_damage < 1)
 		low_damage = 1;
 	if (high_damage < 1)
 		high_damage = 1;
 	m_damage_text->set_text(format_string("%i-%i", low_damage, high_damage));
-	text = format_string("%i", static_cast<int>(melee_offense * 10.0f + 0.5f));
+	text = format_string("%i", static_cast<i32>(melee_offense * 10.0f + 0.5f));
 	m_melee_attack_text->set_text(text);
 
 	float melee_defense = stack->get_defense(false, *army);
 	float ranged_defense = stack->get_defense(true, *army);
 
-	text = format_string("%i", static_cast<int>(melee_defense * 10.0f + 0.5f));
+	text = format_string("%i", static_cast<i32>(melee_defense * 10.0f + 0.5f));
 	m_melee_defense_text->set_text(text);
-	text = format_string("%i", static_cast<int>(ranged_defense * 10.0f + 0.5f));
+	text = format_string("%i", static_cast<i32>(ranged_defense * 10.0f + 0.5f));
 	m_ranged_defense_text->set_text(text);
 	if (stack->has_ability(k_ability_ranged))
 	{
@@ -461,7 +461,7 @@ void t_army_info_window::show_stats()
 			shots = format_string(" %i ", stack->get_shots());
 			shots += k_text_shots;
 		}
-		text = format_string("%i", static_cast<int>(ranged_offense * 10.0f + 0.5f));
+		text = format_string("%i", static_cast<i32>(ranged_offense * 10.0f + 0.5f));
 		m_ranged_attack_text->set_text(text);
 		m_shots_text->set_text(shots);
 	}
@@ -471,8 +471,8 @@ void t_army_info_window::show_stats()
 		m_shots_text->set_text(k_text_not_applicable);
 	}
 
-	int maximum_movement = army->get_max_movement(*stack) / 100;
-	int movement = army->get_movement(*stack) / 100;
+	i32 maximum_movement = army->get_max_movement(*stack) / 100;
+	i32 movement = army->get_movement(*stack) / 100;
 
 	m_movement_text->set_text(format_string("%i\n(%i)", movement, maximum_movement));
 	m_speed_text->set_text(format_string("%i", stack->get_speed(*army)));
@@ -490,23 +490,23 @@ void t_army_info_window::show_stats()
 		m_experience_text->set_text(text);
 
 		std::string help_text;
-		int         needed = hero->get_experience_needed_for_next_level();
+		i32         needed = hero->get_experience_needed_for_next_level();
 
 		if (needed != 0)
 			help_text = replace_keywords(get_element_help("shared", "show_experience"), "%amount",
-			                             format_string("%d", needed));
+                                format_string("%d", needed));
 		else
 			help_text = get_element_help("shared", "show_experience_full");
 		m_experience_icon->set_right_click_text(help_text);
 	}
 	m_spell_points_text->set_text(format_string("%i", stack->get_spell_points()));
 
-	int luck = stack->get_luck(*army);
+	i32 luck = stack->get_luck(*army);
 
 	m_luck_text->set_text(format_string("%i", luck));
 	m_luck_icon->set_value(luck);
 
-	int morale = stack->get_morale(*army);
+	i32 morale = stack->get_morale(*army);
 
 	m_morale_text->set_text(format_string("%i", morale));
 	m_morale_icon->set_value(morale);

@@ -2,6 +2,7 @@
 #ifndef BATTLEFIELD_METRICS_H
 #define BATTLEFIELD_METRICS_H
 
+#include "fixed_ints.h"
 #include "battlefield_size.h"
 #include "point_2d.h"
 #include "rational.h"
@@ -22,7 +23,7 @@ struct t_battlefield_view_size
 	t_battlefield_view_size(t_screen_point const& new_size);
 
 	t_screen_point               size;
-	t_point_2d<t_rational<int> > ratio; // to the whole battlefield
+	t_point_2d<t_rational<i32> > ratio; // to the whole battlefield
 };
 
 t_battlefield_view_size_id     compute_view_size_id(t_screen_point const& screen_size);

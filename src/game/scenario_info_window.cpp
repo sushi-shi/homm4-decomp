@@ -108,10 +108,10 @@ t_scenario_info_window::t_scenario_info_window(t_adventure_frame* frame, t_adven
 	show_team_flags(map);
 }
 
-void t_scenario_info_window::set_text(char const* name, std::string text, int font_size, bool centered)
+void t_scenario_info_window::set_text(char const* name, std::string text, i32 font_size, bool centered)
 {
 	t_screen_rect rect;
-	int           height = font_size;
+	i32           height = font_size;
 
 	rect = m_bitmaps->find(name)->get_rect();
 	if (height == 0)
@@ -131,7 +131,7 @@ void t_scenario_info_window::show_team_flags(t_adventure_map* map)
 	std::string                                  team_name;
 	t_screen_rect                                rect;
 	t_help_block const&                          help = get_help_block("scenario_information");
-	int                                          i;
+	i32                                          i;
 
 	for (i = 0; i < players.size(); i++)
 	{
@@ -139,7 +139,7 @@ void t_scenario_info_window::show_team_flags(t_adventure_map* map)
 		t_bitmap_layer const* layer;
 		t_window*             window;
 		t_window*             icon;
-		int                   team;
+		i32                   team;
 
 		flag_name = format_string("flag_%d", i + 1);
 		rect = m_bitmaps->find(flag_name)->get_rect();

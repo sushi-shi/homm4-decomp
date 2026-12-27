@@ -5,6 +5,7 @@
 
 #include <assert.h>
 
+#include "fixed_ints.h"
 #include "abstract_combat_object.h"
 #include "cached_ptr.h"
 #include "combat_actor_action.h"
@@ -20,36 +21,36 @@ class t_combat_actor_model;
 class t_counted_idle_processor;
 
 // With these the colors are those of the model. Less is grayer or darker.
-int const k_normal_saturation = 256;
-int const k_normal_brightness = 256;
+i32 const k_normal_saturation = 256;
+i32 const k_normal_brightness = 256;
 
 class t_combat_actor : public t_abstract_combat_object
 {
 public:
 	t_combat_actor(t_battlefield* battlefield);
 	t_combat_actor(t_battlefield* battlefield, t_cached_ptr<t_combat_actor_model> model, t_combat_actor_action_id action,
-	               t_direction direction);
+                t_direction direction);
 	virtual ~t_combat_actor();
 
 	virtual bool          blocks_movement() const;
-	virtual void          draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
-	                                     t_screen_point const& position) const;
-	virtual void          draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
-	                                     t_screen_point const& position) const;
-	virtual void          draw_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
-	                              t_screen_point const& position) const;
-	virtual void          draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const;
-	virtual int           get_footprint_size() const;
-	virtual int           get_height() const;
+	virtual void          draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
+                                      t_screen_point const& position) const;
+	virtual void          draw_shadow_to(u32 time, t_abstract_bitmap<u16>& bitmap,
+                                      t_screen_point const& position) const;
+	virtual void          draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
+                               t_screen_point const& position) const;
+	virtual void          draw_to(u32 time, t_abstract_bitmap<u16>& bitmap, t_screen_point const& position) const;
+	virtual i32           get_footprint_size() const;
+	virtual i32           get_height() const;
 	virtual t_screen_rect get_rect() const;
-	virtual t_screen_rect get_rect(unsigned long time) const;
+	virtual t_screen_rect get_rect(u32 time) const;
 	virtual t_screen_rect get_shadow_rect() const;
-	virtual t_screen_rect get_shadow_rect(unsigned long time) const;
-	virtual bool          hit_test(unsigned long time, t_screen_point const& point) const;
+	virtual t_screen_rect get_shadow_rect(u32 time) const;
+	virtual bool          hit_test(u32 time, t_screen_point const& point) const;
 	virtual bool          is_animated() const;
 	virtual bool          is_permanent() const;
 	virtual bool          is_underlay() const;
-	virtual bool          needs_redrawing(unsigned long old_time, unsigned long new_time) const;
+	virtual bool          needs_redrawing(u32 old_time, u32 new_time) const;
 
 	void                               enable_shadow(bool enabled)
 	{
@@ -60,7 +61,7 @@ public:
 		return m_animation;
 	}
 	t_map_point_3d                     get_body_center() const;
-	int                                get_brightness() const
+	i32                                get_brightness() const
 	{
 		return m_brightness;
 	}
@@ -73,41 +74,41 @@ public:
 	{
 		return m_current_direction;
 	}
-	int get_current_frame_num() const
+	i32 get_current_frame_num() const
 	{
 		return m_current_frame;
 	}
-	int            get_frame_count() const;
-	int            get_frame_count(t_combat_actor_action_id action) const;
-	int            get_frames_per_second() const;
-	int            get_frames_per_second(t_combat_actor_action_id action) const;
-	int            get_hue_delta() const
+	i32            get_frame_count() const;
+	i32            get_frame_count(t_combat_actor_action_id action) const;
+	i32            get_frames_per_second() const;
+	i32            get_frames_per_second(t_combat_actor_action_id action) const;
+	i32            get_hue_delta() const
 	{
 		return m_hue_delta;
 	}
-	int            get_key_frame(t_combat_actor_action_id action) const;
+	i32            get_key_frame(t_combat_actor_action_id action) const;
 	t_map_point_3d get_missile_offset() const; // where the missile starts on the battlefield; the model has the offset alone
 	t_combat_actor_model const& get_model() const;
-	int                         get_postwalk_distance() const;
-	int                         get_prewalk_distance() const;
-	int                         get_saturation() const
+	i32                         get_postwalk_distance() const;
+	i32                         get_prewalk_distance() const;
+	i32                         get_saturation() const
 	{
 		return m_saturation;
 	}
 	t_map_point_3d get_spell_origin() const;
-	int            get_walk_distance() const;
+	i32            get_walk_distance() const;
 	bool           has_action(t_combat_actor_action_id action, t_direction direction) const;
 	bool           has_action(t_combat_actor_action_id action) const
 	{
 		return has_action(action, m_current_direction);
 	}
 	void           set_animation(t_counted_idle_processor* animation);
-	void           set_color(int hue, int hue_amount, int saturation, int brightness);
-	void           set_current_action(t_combat_actor_action_id action, int frame = 0);
+	void           set_color(i32 hue, i32 hue_amount, i32 saturation, i32 brightness);
+	void           set_current_action(t_combat_actor_action_id action, i32 frame = 0);
 	void           set_current_direction(t_direction direction);
-	void           set_current_frame_num(int frame);
+	void           set_current_frame_num(i32 frame);
 	void           set_model(t_cached_ptr<t_combat_actor_model> model);
-	void           set_saturation(int saturation);
+	void           set_saturation(i32 saturation);
 
 protected:
 	void         initialize();
@@ -115,16 +116,16 @@ protected:
 	virtual bool write(t_combat_writer& writer) const;
 
 	t_counted_ptr<t_counted_idle_processor> m_animation;
-	int                                     m_brightness; // k_normal_brightness for the colors of the model
+	i32                                     m_brightness; // k_normal_brightness for the colors of the model
 	t_combat_actor_action_id                m_current_action;
 	t_direction                             m_current_direction;
-	int                                     m_current_frame;
+	i32                                     m_current_frame;
 	t_owned_ptr<t_bitmap_layer>             m_adjusted_frame; // the current one in other colors, 0 for the colors of the model
 	t_screen_point                          m_adjusted_frame_offset;
-	int                                     m_hue_delta; // 0 for the colors of the model
-	int                                     m_hue;
+	i32                                     m_hue_delta; // 0 for the colors of the model
+	i32                                     m_hue;
 	t_cached_ptr<t_combat_actor_model>      m_model;
-	int                                     m_saturation; // k_normal_saturation for the colors of the model
+	i32                                     m_saturation; // k_normal_saturation for the colors of the model
 	bool                                    m_is_shadow_enabled;
 };
 
@@ -133,7 +134,7 @@ class t_unsaved_combat_actor : public t_combat_actor
 {
 public:
 	t_unsaved_combat_actor(t_battlefield* battlefield, t_cached_ptr<t_combat_actor_model> model, t_combat_actor_action_id action,
-	                       t_direction direction)
+                        t_direction direction)
 		: t_combat_actor(battlefield, model, action, direction)
 	{
 	}

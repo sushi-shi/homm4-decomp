@@ -91,7 +91,7 @@ t_combat_results_dialog::t_combat_results_dialog(t_window* window, t_creature_ar
 	m_is_defender = defender;
 	m_losses = losses;
 	m_in_town = in_town;
-	for (int i = 0; i < 2; i++)
+	for (i32 i = 0; i < 2; i++)
 	{
 		m_armies[i] = armies[i];
 		m_leaders[i] = leaders[i];
@@ -99,7 +99,7 @@ t_combat_results_dialog::t_combat_results_dialog(t_window* window, t_creature_ar
 	initialize(escape_data);
 }
 
-t_text_window* t_combat_results_dialog::add_text(std::string const& text, std::string const& name, int size, bool is_font_height,
+t_text_window* t_combat_results_dialog::add_text(std::string const& text, std::string const& name, i32 size, bool is_font_height,
                                                  bool center_vertical)
 {
 	t_screen_rect        rect;
@@ -121,7 +121,7 @@ t_text_window* t_combat_results_dialog::add_text(std::string const& text, std::s
 }
 
 // Never called.
-t_text_window* t_combat_results_dialog::add_text_creature_select(std::string const& text, std::string const& name, int size,
+t_text_window* t_combat_results_dialog::add_text_creature_select(std::string const& text, std::string const& name, i32 size,
                                                                  t_screen_point position, bool is_font_height)
 {
 	t_screen_rect        rect;
@@ -160,7 +160,7 @@ void t_combat_results_dialog::create_buttons()
 	button->add_hotkey(t_key_event(k_key_enter));
 }
 
-static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creature const* creature, int size, bool as_living)
+static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creature const* creature, i32 size, bool as_living)
 {
 	t_cached_ptr<t_bitmap_layer> portrait;
 
@@ -178,7 +178,7 @@ void t_combat_results_dialog::create_icons()
 	t_bitmap_layer_cache_window* portrait;
 	t_creature_select_window*    creatures;
 	bool                         winner = false;
-	int                          i;
+	i32                          i;
 
 	if (defender_won(m_result))
 		winner = true;
@@ -240,10 +240,10 @@ static t_external_string const k_creatures_lost_loser("creatures_lost_loser.comb
 
 static std::string format_hero_list(t_creature_array const& army, std::string const& single, std::string const& several)
 {
-	int                     count = 0;
+	i32                     count = 0;
 	t_hero_keyword_replacer replacer;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = army[i].get_hero();
 
@@ -271,7 +271,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 	bool                      won;
 	t_combat_cinematic_result cinematic;
 	// Ours, not proven.
-	int                       i;
+	i32                       i;
 
 	layer = m_bitmaps->find("cut_scene");
 	rect = layer->get_rect();

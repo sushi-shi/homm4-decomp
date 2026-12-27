@@ -83,7 +83,7 @@ void t_dialog_password::cancel_clicked()
 	close();
 }
 
-void t_dialog_password::close_with_result(int result)
+void t_dialog_password::close_with_result(i32 result)
 {
 	m_modal_result = result;
 	close();

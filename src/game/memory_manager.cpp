@@ -6,24 +6,24 @@
 #include <windows.h>
 
 #ifndef _DEBUG
-int return_zero()
+i32 return_zero()
 {
 	return 0;
 }
 
 // Unused: nothing names these two.
-static int (*g_unused_function)() = return_zero;
+static i32 (*g_unused_function)() = return_zero;
 char g_unused_buffer[4104];
 
 // Makes the default pool before anything else needs memory.
-static int initialize_default_pool()
+static i32 initialize_default_pool()
 {
 	if (MemDefaultPool == 0)
 		MemInitDefaultPool();
 	return 0;
 }
 
-static int g_default_pool_initializer = initialize_default_pool();
+static i32 g_default_pool_initializer = initialize_default_pool();
 
 // Only does something in the version of the library that looks for errors.
 class t_default_pool_closer
@@ -48,14 +48,14 @@ void set_fast_memory_debug()
 {
 }
 
-unsigned long get_allocated_memory()
+u32 get_allocated_memory()
 {
 	if (MemDefaultPool == 0)
 		MemInitDefaultPool();
 	return MemPoolSize(MemDefaultPool);
 }
 
-unsigned long get_total_physical_memory()
+u32 get_total_physical_memory()
 {
 	MEMORYSTATUS status;
 

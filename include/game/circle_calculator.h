@@ -5,6 +5,7 @@
 #include <assert.h>
 #include <math.h>
 
+#include "fixed_ints.h"
 #include "elements_of.h"
 #include "map_point_2d.h"
 #include "square.h"
@@ -25,19 +26,19 @@ protected:
 
 	struct t_offset
 	{
-		unsigned char bigger;
-		unsigned char smaller;
+		u8 bigger;
+		u8 smaller;
 	};
 
-	t_circle_calculator(t_map_point_2d const& center, short stop_point);
+	t_circle_calculator(t_map_point_2d const& center, i16 stop_point);
 
 	static t_offset const k_offsets[k_offset_count]; // of an eighth of the circle, by the distance
 
-	short           m_stop_point;
+	i16           m_stop_point;
 	t_map_point_2d  m_center;
 	t_offset const* m_cur_offset;
 	t_map_point_2d  m_points[8]; // that the offset stands for
-	int             m_point_count;
+	i32             m_point_count;
 	t_map_point_2d* m_next_point;
 };
 
@@ -50,7 +51,7 @@ inline t_circle_calculator::t_circle_calculator(t_map_point_2d const& center)
 	assert(k_offsets[ELEMENTS_OF(k_offsets) - 1].bigger == k_max_offset);
 }
 
-inline t_circle_calculator::t_circle_calculator(t_map_point_2d const& center, short stop_point)
+inline t_circle_calculator::t_circle_calculator(t_map_point_2d const& center, i16 stop_point)
 	: m_stop_point(stop_point), m_center(center), m_cur_offset(k_offsets - 1)
 {
 	m_point_count = 0;
@@ -107,7 +108,7 @@ inline bool t_circle_calculator::get_next_point(t_map_point_2d& point)
 class t_ring_calculator : public t_circle_calculator
 {
 public:
-	t_ring_calculator(t_map_point_2d const& center, int inner_diameter, int outer_diameter);
+	t_ring_calculator(t_map_point_2d const& center, i32 inner_diameter, i32 outer_diameter);
 
 private:
 	enum
@@ -115,11 +116,11 @@ private:
 		k_diameter_count = 206
 	};
 
-	static short const k_start_points[k_diameter_count]; // the first offset of each diameter
-	static short const k_stop_points[k_diameter_count];
+	static i16 const k_start_points[k_diameter_count]; // the first offset of each diameter
+	static i16 const k_stop_points[k_diameter_count];
 };
 
-inline t_ring_calculator::t_ring_calculator(t_map_point_2d const& center, int inner_diameter, int outer_diameter)
+inline t_ring_calculator::t_ring_calculator(t_map_point_2d const& center, i32 inner_diameter, i32 outer_diameter)
 	: t_circle_calculator(center, k_stop_points[outer_diameter])
 {
 	assert(k_stop_points[ELEMENTS_OF(k_stop_points) - 1] != 0);
@@ -132,16 +133,16 @@ inline t_ring_calculator::t_ring_calculator(t_map_point_2d const& center, int in
 	m_cur_offset = k_offsets + k_start_points[inner_diameter] - 1;
 
 	assert(m_cur_offset == k_offsets - 1
-	       || sqrt(square((int)(m_cur_offset->bigger)) + square((int)(m_cur_offset->smaller)))
+        || sqrt(square((i32)(m_cur_offset->bigger)) + square((i32)(m_cur_offset->smaller)))
 	              < inner_diameter / 2.0);
-	assert(sqrt(square((int)((m_cur_offset + 1)->bigger)) + square((int)((m_cur_offset + 1)->smaller)))
-	       >= inner_diameter / 2.0);
+	assert(sqrt(square((i32)((m_cur_offset + 1)->bigger)) + square((i32)((m_cur_offset + 1)->smaller)))
+        >= inner_diameter / 2.0);
 	assert(k_stop_points[outer_diameter] == 0
-	       || sqrt(square((int)(k_offsets[m_stop_point - 1].bigger))
-	                   + square((int)(k_offsets[m_stop_point - 1].smaller)))
+        || sqrt(square((i32)(k_offsets[m_stop_point - 1].bigger))
+	                   + square((i32)(k_offsets[m_stop_point - 1].smaller)))
 	              <= outer_diameter / 2.0);
-	assert(sqrt(square((int)(k_offsets[m_stop_point].bigger)) + square((int)(k_offsets[m_stop_point].smaller)))
-	       > outer_diameter / 2.0);
+	assert(sqrt(square((i32)(k_offsets[m_stop_point].bigger)) + square((i32)(k_offsets[m_stop_point].smaller)))
+        > outer_diameter / 2.0);
 }
 
 #endif

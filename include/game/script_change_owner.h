@@ -2,6 +2,7 @@
 #ifndef SCRIPT_CHANGE_OWNER_H
 #define SCRIPT_CHANGE_OWNER_H
 
+#include "fixed_ints.h"
 #include "abstract_script_action.h"
 #include "player_color.h"
 #include "script_context.h"
@@ -14,8 +15,8 @@ public:
 	{
 	}
 
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_player_color get_owner_color() const
@@ -25,15 +26,15 @@ public:
 
 protected:
 	virtual void execute(t_script_context_hero const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_town const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_object const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_army const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void execute(t_script_context_global const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const;
 
 private:
 	t_player_color m_owner_color;

@@ -23,20 +23,20 @@ t_combat_area_shader::~t_combat_area_shader()
 
 // Fills the mask between two lines, one column of pixels after the other. Both lines begin in the
 // same column and end in the same one farther to the right, so the two sides are upright.
-static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned char color, t_screen_point upper_left,
+static void fill_trapezoid(u8* mask, i32 width, i32 height, u8 color, t_screen_point upper_left,
                            t_screen_point upper_right, t_screen_point lower_left, t_screen_point lower_right)
 {
 	// Fixed point, with 16 bits for the fraction.
-	int upper_step = ((upper_left.y - upper_right.y) << 16) / (upper_left.x - upper_right.x);
-	int lower_step = ((lower_left.y - lower_right.y) << 16) / (lower_left.x - lower_right.x);
-	int upper = upper_left.y << 16;
-	int lower = lower_left.y << 16;
+	i32 upper_step = ((upper_left.y - upper_right.y) << 16) / (upper_left.x - upper_right.x);
+	i32 lower_step = ((lower_left.y - lower_right.y) << 16) / (lower_left.x - lower_right.x);
+	i32 upper = upper_left.y << 16;
+	i32 lower = lower_left.y << 16;
 
-	for (int x = upper_left.x; x <= upper_right.x; x++)
+	for (i32 x = upper_left.x; x <= upper_right.x; x++)
 	{
 		if (x >= 0 && x < width)
 		{
-			for (int y = upper >> 16; y <= lower >> 16; y++)
+			for (i32 y = upper >> 16; y <= lower >> 16; y++)
 			{
 				if (y >= 0 && y < height)
 					mask[y * width + x] = color;
@@ -112,10 +112,10 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 	else
 		area.right = window->get_width() - 1;
 
-	int                          height = area.height();
-	int                          width = area.width();
-	int                          size = height * width;
-	t_owned_array<unsigned char> mask(new unsigned char[size]);
+	i32                          height = area.height();
+	i32                          width = area.width();
+	i32                          size = height * width;
+	t_owned_array<u8> mask(new u8[size]);
 
 	memset(mask.get(), 0, size);
 	for (point.row = map.get_bounds().top(); point.row < map.get_bounds().bottom(); point.row++)
@@ -125,7 +125,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 			if (!battlefield.is_valid(point))
 				continue;
 
-			unsigned char color = map.get_cells().get(point);
+			u8 color = map.get_cells().get(point);
 
 			if (color == 0)
 				continue;
@@ -145,14 +145,14 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 	}
 
 	t_owned_array<t_bitmap_row>   rows(new t_bitmap_row[area.height()]);
-	t_shared_array<unsigned char> data(new unsigned char[size]);
-	int                           row_count = 0;
-	int                           offset = 0;
+	t_shared_array<u8> data(new u8[size]);
+	i32                           row_count = 0;
+	i32                           offset = 0;
 	t_screen_rect                 rect(area);
 
 	// Each row begins with its first pixel and ends with its last one. The empty rows above
 	// and below are not needed.
-	for (int y = 0; y < height; y++)
+	for (i32 y = 0; y < height; y++)
 	{
 		t_bitmap_row& row = rows[row_count];
 
@@ -173,7 +173,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 		{
 			while (row.right > row.left && mask[y * width + row.right - 1] == 0)
 				row.right--;
-			int row_width = row.get_width();
+			i32 row_width = row.get_width();
 
 			memcpy(&data[offset], &mask[y * width + row.left], row_width);
 			offset += row_width;
@@ -191,7 +191,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 	if (row_count == -1)
 		return;
 
-	t_shared_array<unsigned char> alpha_mask;
+	t_shared_array<u8> alpha_mask;
 
 	m_layer.reset(new t_paletted_16_layer("", rect, 1, map.get_colors(), rows.get(), data, alpha_mask));
 	set_screen_position(t_screen_point(0, 0));
@@ -212,24 +212,24 @@ bool t_combat_area_shader::blocks_movement() const
 	return false;
 }
 
-void t_combat_area_shader::draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_area_shader::draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
                                           t_screen_point const& position) const
 {
 }
 
-void t_combat_area_shader::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_area_shader::draw_shadow_to(u32 time, t_abstract_bitmap<u16>& bitmap,
                                           t_screen_point const& position) const
 {
 }
 
-void t_combat_area_shader::draw_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_area_shader::draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
                                    t_screen_point const& position) const
 {
 	if (m_layer.get() != 0)
 		m_layer->draw_to(source, bitmap, position, get_alpha());
 }
 
-void t_combat_area_shader::draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_area_shader::draw_to(u32 time, t_abstract_bitmap<u16>& bitmap,
                                    t_screen_point const& position) const
 {
 	if (m_layer.get() != 0)
@@ -238,17 +238,17 @@ void t_combat_area_shader::draw_to(unsigned long time, t_abstract_bitmap<unsigne
 
 // Drawn after what lies on the ground, which has k_underlay_depth in its depth, and before all that
 // stands, whose depth is 0 or less. So it need not be an underlay itself.
-int t_combat_area_shader::get_depth() const
+i32 t_combat_area_shader::get_depth() const
 {
 	return 10000;
 }
 
-int t_combat_area_shader::get_footprint_size() const
+i32 t_combat_area_shader::get_footprint_size() const
 {
 	return 0;
 }
 
-int t_combat_area_shader::get_height() const
+i32 t_combat_area_shader::get_height() const
 {
 	return 0;
 }
@@ -265,7 +265,7 @@ t_screen_rect t_combat_area_shader::get_rect() const
 	return m_layer->get_rect();
 }
 
-t_screen_rect t_combat_area_shader::get_rect(unsigned long time) const
+t_screen_rect t_combat_area_shader::get_rect(u32 time) const
 {
 	return get_rect();
 }
@@ -275,12 +275,12 @@ t_screen_rect t_combat_area_shader::get_shadow_rect() const
 	return t_screen_rect();
 }
 
-t_screen_rect t_combat_area_shader::get_shadow_rect(unsigned long time) const
+t_screen_rect t_combat_area_shader::get_shadow_rect(u32 time) const
 {
 	return t_screen_rect();
 }
 
-bool t_combat_area_shader::hit_test(unsigned long time, t_screen_point const& point) const
+bool t_combat_area_shader::hit_test(u32 time, t_screen_point const& point) const
 {
 	return false;
 }
@@ -295,7 +295,7 @@ bool t_combat_area_shader::is_underlay() const
 	return false;
 }
 
-bool t_combat_area_shader::needs_redrawing(unsigned long old_time, unsigned long new_time) const
+bool t_combat_area_shader::needs_redrawing(u32 old_time, u32 new_time) const
 {
 	return false;
 }

@@ -31,20 +31,20 @@ t_adventure_treasure_map::t_adventure_treasure_map(t_screen_rect const& rect, t_
 void t_adventure_treasure_map::draw_grayscale()
 {
 	t_screen_rect                                    rect = m_back_buffer->get_rect();
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > source = m_back_buffer;
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > dest = m_gray_buffer;
-	int                                              skip = source->get_pitch() - rect.width() * sizeof(unsigned short);
-	unsigned short const*                            source_ptr = source->get_data_ptr();
-	unsigned short*                                  dest_ptr = dest->get_data_ptr();
+	t_shared_ptr<t_abstract_bitmap<u16> > source = m_back_buffer;
+	t_shared_ptr<t_abstract_bitmap<u16> > dest = m_gray_buffer;
+	i32                                              skip = source->get_pitch() - rect.width() * sizeof(u16);
+	u16 const*                            source_ptr = source->get_data_ptr();
+	u16*                                  dest_ptr = dest->get_data_ptr();
 
-	for (int y = 0; y < rect.height(); y++)
+	for (i32 y = 0; y < rect.height(); y++)
 	{
-		for (int x = 0; x < rect.width(); x++)
+		for (i32 x = 0; x < rect.width(); x++)
 		{
-			int red = red_channel(*source_ptr);
-			int green = green_channel(*source_ptr);
-			int blue = blue_channel(*source_ptr);
-			int gray = (red + green + blue) / 3;
+			i32 red = red_channel(*source_ptr);
+			i32 green = green_channel(*source_ptr);
+			i32 blue = blue_channel(*source_ptr);
+			i32 gray = (red + green + blue) / 3;
 
 			*dest_ptr = convert_to_16_bit(gray, gray, gray);
 			dest_ptr++;
@@ -62,23 +62,23 @@ void t_adventure_treasure_map::paint(t_paint_surface& surface)
 	surface.draw_direct(t_screen_point(0, 0), *m_gray_buffer, rect);
 }
 
-t_shared_ptr<t_abstract_bitmap<unsigned short> > t_adventure_treasure_map::create_back_buffer(t_screen_point const& size)
+t_shared_ptr<t_abstract_bitmap<u16> > t_adventure_treasure_map::create_back_buffer(t_screen_point const& size)
 {
-	m_back_buffer = new t_dib_section<unsigned short>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
-	m_gray_buffer = new t_dib_section<unsigned short>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
+	m_back_buffer = new t_dib_section<u16>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
+	m_gray_buffer = new t_dib_section<u16>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
 	return m_back_buffer;
 }
 
 void t_adventure_treasure_map::on_rects_dirtied(std::vector<t_screen_rect> const& rects)
 {
-	for (int i = 0; i < rects.size(); i++)
+	for (i32 i = 0; i < rects.size(); i++)
 	{
 		update(rects[i]);
 		invalidate(rects[i]);
 	}
 }
 
-void t_adventure_treasure_map::on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
+void t_adventure_treasure_map::on_view_moved(i32 level, t_screen_point const& pos, t_screen_point const& size)
 {
 }
 

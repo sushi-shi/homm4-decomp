@@ -25,10 +25,10 @@ namespace
 {
 	t_object_registration<t_adv_shipyard> g_shipyard_registration(k_adv_object_shipyard);
 
-	int const k_map_version = 2;
-	int const k_ship_distance = 2; // how far from the shipyard the ship can be
+	i32 const k_map_version = 2;
+	i32 const k_ship_distance = 2; // how far from the shipyard the ship can be
 
-	inline int to_base_class_map_format_version(int version)
+	inline i32 to_base_class_map_format_version(i32 version)
 	{
 		return version;
 	}
@@ -36,7 +36,7 @@ namespace
 
 bool t_adv_shipyard::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -206,7 +206,7 @@ void t_adv_shipyard::read_postplacement(t_adventure_map& map)
 	t_owned_scriptable_adv_object::read_postplacement(map);
 }
 
-bool t_adv_shipyard::preplacement(t_adventure_map& map, int pass)
+bool t_adv_shipyard::preplacement(t_adventure_map& map, i32 pass)
 {
 	if (pass == 0)
 		map.add_shipyard(*this);
@@ -219,7 +219,7 @@ void t_adv_shipyard::on_removed()
 	t_owned_scriptable_adv_object::on_removed();
 }
 
-static void add_pathing_destinations(t_adventure_map const* map, int level, t_adventure_path_point const& point,
+static void add_pathing_destinations(t_adventure_map const* map, i32 level, t_adventure_path_point const& point,
                                      t_adventure_path_finder& finder, t_map_rect_2d const& rect)
 {
 	t_adv_map_point position;

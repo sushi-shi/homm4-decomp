@@ -5,6 +5,7 @@
 #include <assert.h>
 #include <string>
 
+#include "fixed_ints.h"
 #include "terrain_type.h"
 
 enum t_road_type
@@ -31,19 +32,19 @@ extern char const* const k_terrain_keyword[k_terrain_count];
 t_terrain_type get_basic_terrain(t_terrain_type terrain);
 // k_terrain_count for an unknown word
 t_terrain_type     get_terrain_type(std::string const& keyword);
-std::string const& get_terrain_type_description(t_terrain_type terrain, int subtype);
-std::string const& get_terrain_type_name(t_terrain_type terrain, int subtype);
+std::string const& get_terrain_type_description(t_terrain_type terrain, i32 subtype);
+std::string const& get_terrain_type_name(t_terrain_type terrain, i32 subtype);
 std::string const& get_road_type_description(t_road_type type);
 std::string const& get_road_type_name(t_road_type type);
 std::string const& get_rock_terrain_type_description(t_rock_terrain_type type);
 std::string const& get_rock_terrain_type_name(t_rock_terrain_type type);
 
-int const k_terrain_subtype_max = 2;
+i32 const k_terrain_subtype_max = 2;
 
 // The first nine terrains have two variants, for example dry and lush grass, or snow and ice.
-inline int get_terrain_subtype_count(t_terrain_type terrain)
+inline i32 get_terrain_subtype_count(t_terrain_type terrain)
 {
-	static int const k_subtype_count_array[k_terrain_count] = { 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
+	static i32 const k_subtype_count_array[k_terrain_count] = { 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
 
 	assert(terrain >= 0 && terrain < k_terrain_count);
 	return k_subtype_count_array[terrain];

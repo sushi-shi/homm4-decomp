@@ -21,8 +21,8 @@
 
 namespace
 {
-	int const k_days_until_full = 7;
-	int const k_version = 1;
+	i32 const k_days_until_full = 7;
+	i32 const k_version = 1;
 
 	t_object_registration<t_adv_mana_vortex> k_registration(k_adv_object_mana_recharger, 5);
 }
@@ -55,7 +55,7 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
 		return;
 	}
 
-	int     i;
+	i32     i;
 	t_hero* hero;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -120,21 +120,21 @@ void t_adv_mana_vortex::process_new_day()
 		m_days_left--;
 }
 
-int t_adv_mana_vortex::get_version() const
+i32 t_adv_mana_vortex::get_version() const
 {
 	return k_version;
 }
 
-bool t_adv_mana_vortex::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_mana_vortex::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 1)
 		return true;
-	m_days_left = get<unsigned char>(stream);
+	m_days_left = get<u8>(stream);
 	return true;
 }
 
 bool t_adv_mana_vortex::write(std::streambuf& stream) const
 {
-	put<unsigned char>(stream, m_days_left);
+	put<u8>(stream, m_days_left);
 	return true;
 }

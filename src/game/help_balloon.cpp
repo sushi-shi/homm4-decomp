@@ -9,7 +9,7 @@
 #include "shared_ptr.h"
 #include "standard_fonts.h"
 
-int const k_border_size = 4;
+i32 const k_border_size = 4;
 
 t_help_balloon::t_help_balloon(t_screen_point point, char const* text)
 	: t_text_window(::get_font(17), 0, text, t_pixel_24(0, 0, 0))
@@ -37,11 +37,11 @@ t_help_balloon::t_help_balloon(t_screen_point point, char const* text)
 	init(rect);
 }
 
-static void draw_horizontal(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int right, unsigned short color)
+static void draw_horizontal(t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 right, u16 color)
 {
 	t_screen_rect   rect = bitmap.get_rect();
-	unsigned short* ptr;
-	int             count;
+	u16* ptr;
+	i32             count;
 
 	if (point.y < rect.top)
 		return;
@@ -62,11 +62,11 @@ static void draw_horizontal(t_abstract_bitmap<unsigned short>& bitmap, t_screen_
 // Retail bug: the second test compares the y with the right edge, and not the x. A balloon that is
 // wider than the paint buffer is painted in parts. There the right border is drawn into the left
 // part, too, but the background covers it.
-static void draw_vertical(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int bottom, unsigned short color)
+static void draw_vertical(t_abstract_bitmap<u16>& bitmap, t_screen_point point, i32 bottom, u16 color)
 {
 	t_screen_rect   rect = bitmap.get_rect();
-	unsigned short* ptr;
-	int             count;
+	u16* ptr;
+	i32             count;
 
 	if (point.x < rect.left)
 		return;
@@ -93,7 +93,7 @@ void t_help_balloon::paint(t_paint_surface& surface)
 	{
 		t_screen_rect                                    rect = get_client_rect();
 		t_screen_rect                                    surface_rect = surface.get_rect();
-		t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
+		t_shared_ptr<t_abstract_bitmap<u16> > bitmap = surface.get_bitmap();
 
 		rect -= surface_rect.top_left();
 		draw_horizontal(*bitmap, rect.top_left(), rect.right, 0);

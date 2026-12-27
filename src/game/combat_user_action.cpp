@@ -15,7 +15,7 @@
 #include "mouse_window.h"
 #include "replace_keywords.h"
 
-int const k_same_place_distance = 5; // in pixels
+i32 const k_same_place_distance = 5; // in pixels
 
 namespace
 {
@@ -129,8 +129,8 @@ t_combat_cursor_mode t_combat_user_action_area::get_action() const
 t_mouse_window* t_combat_user_action_area::get_cursor(t_battlefield& battlefield, std::string& help_text)
 {
 	t_combat_creature* creature = battlefield.get_acting_creature();
-	int                distance = creature->get_edge_distance(m_position);
-	int                factor = creature->get_range_effect(distance, false);
+	i32                distance = creature->get_edge_distance(m_position);
+	i32                factor = creature->get_range_effect(distance, false);
 
 	battlefield.select_targets(m_position, *creature);
 	return battlefield.get_ranged_cursor(m_creature, factor, help_text);
@@ -233,7 +233,7 @@ t_combat_user_action_none::t_combat_user_action_none(t_battlefield& battlefield,
 				m_help_text = k_text_are_cowardly;
 		}
 		m_help_text = replace_keywords(m_help_text, "%the_creature", acting_creature->get_name(true), "%the_creatures",
-		                               acting_creature->get_name(true));
+                                 acting_creature->get_name(true));
 		m_help_text = replace_keywords(m_help_text, "%the_enemy", creature->get_name(true));
 	}
 }
@@ -277,7 +277,7 @@ t_combat_cursor_mode t_combat_user_action_ranged::get_action() const
 t_mouse_window* t_combat_user_action_ranged::get_cursor(t_battlefield& battlefield, std::string& help_text)
 {
 	t_combat_creature* creature = battlefield.get_acting_creature();
-	int                factor = battlefield.get_range_factor(*creature, *m_target);
+	i32                factor = battlefield.get_range_factor(*creature, *m_target);
 
 	battlefield.select_target(m_target);
 	return battlefield.get_ranged_cursor(m_target, factor, help_text);
@@ -317,7 +317,7 @@ t_counted_ptr<t_combat_user_action> compare_user_actions(t_combat_user_action* o
 	t_screen_point distance;
 
 	distance = old_action->get_screen_point() - new_action->get_screen_point();
-	int square = distance.x * distance.x + distance.y * distance.y;
+	i32 square = distance.x * distance.x + distance.y * distance.y;
 
 	if (square >= k_same_place_distance * k_same_place_distance)
 		return new_action;
@@ -333,7 +333,7 @@ static t_counted_ptr<t_combat_user_action> create_melee_action(t_battlefield& ba
 	if (target != 0)
 	{
 		if (!creature->check_cowardice(*target) && !creature->is_active(k_spell_song_of_peace) && !creature->is_friendly(*target)
-		    && battlefield.get_attack_angle(point, target, angle))
+      && battlefield.get_attack_angle(point, target, angle))
 			return new t_combat_user_action_melee(point, angle, target);
 	}
 	else
@@ -390,7 +390,7 @@ static t_counted_ptr<t_combat_user_action> create_ranged_action(t_battlefield& b
 		if (!battlefield.cell_hit_test(point, position))
 			return 0;
 
-		int factor = battlefield.get_area_range_factor(target, position, get_area_attack_radius(*creature));
+		i32 factor = battlefield.get_area_range_factor(target, position, get_area_attack_radius(*creature));
 
 		if (factor == 0)
 			return 0;
@@ -401,7 +401,7 @@ static t_counted_ptr<t_combat_user_action> create_ranged_action(t_battlefield& b
 	if (creature->check_cowardice(*target) || creature->is_friendly(*target))
 		return 0;
 
-	int factor = battlefield.get_range_factor(*creature, *target);
+	i32 factor = battlefield.get_range_factor(*creature, *target);
 
 	if (factor > 0)
 		return new t_combat_user_action_ranged(point, target);

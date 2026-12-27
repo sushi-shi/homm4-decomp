@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
+
 struct t_skill;
 class t_abstract_creature;
 class t_abstract_grail_data_source;
@@ -28,9 +30,9 @@ std::string replace_keywords(std::string const& text, std::string const& keyword
 std::string replace_keywords(std::string const& text, std::string const& keyword_1, std::string const& replacement_1,
                              std::string const& keyword_2, std::string const& replacement_2,
                              std::string const& keyword_3, std::string const& replacement_3);
-std::string replace_keywords(std::string const& text, int amount, t_material material);
+std::string replace_keywords(std::string const& text, i32 amount, t_material material);
 std::string replace_keywords(std::string const& text, t_material_array const& materials);
-std::string replace_keywords(std::string const& text, int count, t_creature_type type, bool approximate);
+std::string replace_keywords(std::string const& text, i32 count, t_creature_type type, bool approximate);
 std::string replace_keywords(std::string const& text, t_skill_type type, t_skill_mastery mastery);
 std::string replace_keywords(std::string const& text, t_skill const& skill);
 std::string replace_keywords(std::string const& text, t_artifact const& artifact);

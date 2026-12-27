@@ -2,12 +2,12 @@
 
 #include "selection_marker.h"
 
-static std::string get_selection_marker_name(int type)
+static std::string get_selection_marker_name(i32 type)
 {
 	return "internal.selected.army";
 }
 
-t_selection_marker::t_selection_marker(int type)
+t_selection_marker::t_selection_marker(i32 type)
 	: t_stationary_adventure_object(get_selection_marker_name(type))
 {
 }

@@ -3,6 +3,7 @@
 #ifndef ADV_OBJECT_IMAGE_H
 #define ADV_OBJECT_IMAGE_H
 
+#include "fixed_ints.h"
 #include "screen_point.h"
 #include "screen_rect.h"
 
@@ -19,9 +20,9 @@ public:
 	{
 	}
 
-	virtual int           get_depth_offset() const = 0;
+	virtual i32           get_depth_offset() const = 0;
 	virtual t_screen_rect get_rect() const = 0;
-	virtual t_screen_rect get_rect(int frame_num) const = 0;
+	virtual t_screen_rect get_rect(i32 frame_num) const = 0;
 	// Whether it lies flat on the ground, below everything else.
 	virtual bool          is_underlay() const = 0;
 };
@@ -33,9 +34,9 @@ class t_adv_object_subimage_24 : public t_adv_object_subimage_base
 class t_adv_object_subimage : public t_adv_object_subimage_base
 {
 public:
-	virtual void draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-	                     t_screen_point const& point, int opacity) const = 0;
-	virtual void draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const = 0;
+	virtual void draw_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                      t_screen_point const& point, i32 opacity) const = 0;
+	virtual void draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const = 0;
 };
 
 template <class t_image, class t_subimage, class t_visitor> class t_adv_object_image_base
@@ -48,16 +49,16 @@ public:
 	virtual void                   accept(t_visitor& visitor) = 0;
 	virtual void                   accept(t_visitor& visitor) const = 0;
 	virtual std::auto_ptr<t_image> clone() const = 0;
-	virtual int                    get_frame_count() const = 0;
+	virtual i32                    get_frame_count() const = 0;
 	virtual t_screen_point         get_offset() const = 0;
 	virtual t_screen_rect          get_rect() const = 0;
-	virtual t_screen_rect          get_rect(int frame_num) const = 0;
-	virtual unsigned short         get_sequence_type() const = 0;
+	virtual t_screen_rect          get_rect(i32 frame_num) const = 0;
+	virtual u16         get_sequence_type() const = 0;
 	virtual t_screen_rect          get_shadow_rect() const = 0;
-	virtual t_screen_rect          get_shadow_rect(int frame_num) const = 0;
-	virtual t_subimage const&      get_subimage(int subimage_num) const = 0;
-	virtual int                    get_subimage_count() const = 0;
-	virtual bool                   hit_test(int frame_num, t_screen_point const& point) const = 0;
+	virtual t_screen_rect          get_shadow_rect(i32 frame_num) const = 0;
+	virtual t_subimage const&      get_subimage(i32 subimage_num) const = 0;
+	virtual i32                    get_subimage_count() const = 0;
+	virtual bool                   hit_test(i32 frame_num, t_screen_point const& point) const = 0;
 	virtual void                   toggle_base_frame_draw(bool draw) = 0;
 };
 
@@ -84,12 +85,12 @@ class t_adv_object_image
 	: public t_adv_object_image_base<t_adv_object_image, t_adv_object_subimage, t_adv_object_image_visitor>
 {
 public:
-	virtual void draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-	                     t_screen_point const& point, int opacity) const = 0;
-	virtual void draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const = 0;
-	virtual void draw_shadow_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-	                            t_screen_point const& point) const = 0;
-	virtual void draw_shadow_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const = 0;
+	virtual void draw_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                      t_screen_point const& point, i32 opacity) const = 0;
+	virtual void draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const = 0;
+	virtual void draw_shadow_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                             t_screen_point const& point) const = 0;
+	virtual void draw_shadow_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const = 0;
 };
 
 #endif

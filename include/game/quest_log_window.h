@@ -2,6 +2,7 @@
 #ifndef QUEST_LOG_WINDOW_H
 #define QUEST_LOG_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
@@ -33,12 +34,12 @@ protected:
 	void close_clicked(t_button* button);
 	void create_quests_windows();
 	void gather_data();
-	void mini_map_clicked(t_button* button, int index);
-	void scrollbar_move(t_scrollbar* scrollbar, int position);
-	void show_quests(int first);
+	void mini_map_clicked(t_button* button, i32 index);
+	void scrollbar_move(t_scrollbar* scrollbar, i32 position);
+	void show_quests(i32 first);
 
 	t_cached_ptr<t_bitmap_group>      m_bitmaps;
-	int                               m_first_quest; // that is shown
+	i32                               m_first_quest; // that is shown
 	std::vector<t_quest_entry>        m_quests;
 	t_adventure_map*                  m_map;
 	std::vector<t_button*>            m_buttons; // under the maps

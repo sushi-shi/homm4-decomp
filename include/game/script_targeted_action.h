@@ -2,6 +2,7 @@
 #ifndef SCRIPT_TARGETED_ACTION_H
 #define SCRIPT_TARGETED_ACTION_H
 
+#include "fixed_ints.h"
 #include "abstract_script_action.h"
 #include "script_target_type.h"
 #include "streambuf_operators.h"
@@ -17,8 +18,8 @@ public:
 
 	t_target get_target() const;
 
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 private:
@@ -26,14 +27,14 @@ private:
 };
 
 template <class t_target>
-inline bool t_script_targeted_action<t_target>::read(std::streambuf& stream, int version)
+inline bool t_script_targeted_action<t_target>::read(std::streambuf& stream, i32 version)
 {
 	m_target = get<t_target>(stream);
 	return true;
 }
 
 template <class t_target>
-inline bool t_script_targeted_action<t_target>::read_from_map(std::streambuf& stream, int version)
+inline bool t_script_targeted_action<t_target>::read_from_map(std::streambuf& stream, i32 version)
 {
 	return read_script_target_from_map(stream, version, m_target);
 }

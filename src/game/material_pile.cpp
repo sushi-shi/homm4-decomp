@@ -37,12 +37,12 @@ namespace
 		"resources.gem"
 	};
 
-	int const k_text_duration = 3000; // in milliseconds
-	int const k_text_drift_delay = 100;
+	i32 const k_text_duration = 3000; // in milliseconds
+	i32 const k_text_drift_delay = 100;
 
-	int pick_material_amount(t_material material)
+	i32 pick_material_amount(t_material material)
 	{
-		int result;
+		i32 result;
 
 		assert(material >= 0 && material < k_material_count);
 		switch (material)
@@ -129,7 +129,7 @@ void t_material_pile::right_click(t_mouse_event const& event, t_adventure_frame*
 	show_popup_text(text, event.screen_point);
 }
 
-float t_material_pile::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_material_pile::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	t_player const* player = army.get_owner();
 
@@ -144,7 +144,7 @@ bool t_material_pile::write(std::streambuf& stream) const
 	return true;
 }
 
-bool t_material_pile::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_material_pile::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	::read(stream, &m_contents, sizeof(m_contents));
 	return true;

@@ -16,7 +16,7 @@ void set_paletted(DDPIXELFORMAT& format)
 	format.dwBBitMask = 0;
 }
 
-void set_16_bit(DDPIXELFORMAT& format, int red_mask, int green_mask, int blue_mask)
+void set_16_bit(DDPIXELFORMAT& format, i32 red_mask, i32 green_mask, i32 blue_mask)
 {
 	format.dwFlags = DDPF_RGB;
 	format.dwRBitMask = red_mask;

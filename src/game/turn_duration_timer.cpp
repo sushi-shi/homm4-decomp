@@ -21,7 +21,7 @@ t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
 	m_map = frame->get_map();
 	m_last_time = get_time();
 
-	int           width = frame->get_parent()->get_width();
+	i32           width = frame->get_parent()->get_width();
 	t_screen_rect rect;
 
 	if (width == 800)
@@ -48,8 +48,8 @@ void t_turn_duration_timer::on_idle()
 	if (m_map == 0 || m_suspend_count > 0)
 		return;
 
-	unsigned long time = get_time();
-	unsigned long turn_time = m_map->get_turn_time() + (time - m_last_time);
+	u32 time = get_time();
+	u32 turn_time = m_map->get_turn_time() + (time - m_last_time);
 
 	m_last_time = time;
 	m_map->set_turn_time(turn_time);
@@ -66,7 +66,7 @@ void t_turn_duration_timer::suspend(bool is_suspended)
 	{
 		if (m_suspend_count++ == 0 && m_map != 0)
 		{
-			unsigned long time = get_time();
+			u32 time = get_time();
 
 #if HOMM4_FIX_BUGS
 			m_map->add_turn_time(time - m_last_time);
@@ -95,9 +95,9 @@ void t_turn_duration_timer::update_text()
 	if (m_map == 0)
 		return;
 
-	unsigned long time = m_map->get_turn_time();
-	unsigned long duration = m_map->get_turn_duration_index();
-	unsigned long seconds;
+	u32 time = m_map->get_turn_time();
+	u32 duration = m_map->get_turn_duration_index();
+	u32 seconds;
 
 	if (time > duration)
 		seconds = 0;
@@ -106,7 +106,7 @@ void t_turn_duration_timer::update_text()
 	if (m_seconds == seconds)
 		return;
 
-	unsigned long minutes = seconds / 60;
+	u32 minutes = seconds / 60;
 
 	m_window->set_text(format_string("%d:%02d", minutes, seconds % 60));
 	m_seconds = seconds;

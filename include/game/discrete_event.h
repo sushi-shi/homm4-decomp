@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "material_array.h"
 #include "script_event.h"
 
@@ -20,8 +21,8 @@ public:
 	std::string const& get_message() const;
 
 protected:
-	bool read(std::streambuf& stream, int version);
-	bool read_from_map(std::streambuf& stream, int map_format_version);
+	bool read(std::streambuf& stream, i32 version);
+	bool read_from_map(std::streambuf& stream, i32 map_format_version);
 	bool write(std::streambuf& stream) const;
 
 private:

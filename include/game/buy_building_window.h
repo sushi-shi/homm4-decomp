@@ -2,6 +2,7 @@
 #ifndef BUY_BUILDING_WINDOW_H
 #define BUY_BUILDING_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "bitmap_group_cache.h"
@@ -24,11 +25,11 @@ public:
 	virtual void close_dialog();
 
 protected:
-	void building_click(t_button* button, int building);
+	void building_click(t_button* button, i32 building);
 	void close_click(t_button* button);
 	void create_buttons(t_window* parent);
-	void describe_building(t_button* button, int building);
-	void disabled_building_click(t_button* button, int building);
+	void describe_building(t_button* button, i32 building);
+	void disabled_building_click(t_button* button, i32 building);
 
 	t_town*                      m_town;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;

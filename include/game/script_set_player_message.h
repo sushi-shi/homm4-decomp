@@ -6,13 +6,14 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "script_player_action.h"
 
 class t_script_set_player_message : public t_script_player_action
 {
 public:
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	std::string const& get_text() const
@@ -28,14 +29,14 @@ class t_script_set_loss_condition_text : public t_script_set_player_message
 {
 protected:
 	virtual void do_action(t_adventure_map* map, t_player* player,
-	                       t_counted_ptr<t_script_action_execution_context>& execution) const;
+                        t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
 
 class t_script_set_win_condition_text : public t_script_set_player_message
 {
 protected:
 	virtual void do_action(t_adventure_map* map, t_player* player,
-	                       t_counted_ptr<t_script_action_execution_context>& execution) const;
+                        t_counted_ptr<t_script_action_execution_context>& execution) const;
 };
 
 template <>

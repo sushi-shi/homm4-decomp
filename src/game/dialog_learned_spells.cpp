@@ -22,7 +22,7 @@ void show_learned_spells(t_window* window, t_hero* hero, t_skill const& skill, s
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(window);
 	std::string                   text;
 	t_hero_keyword_replacer       replacer;
-	int                           i;
+	i32                           i;
 
 	replacer.add_hero(hero);
 	dialog->add_creature(*hero, false);
@@ -47,9 +47,9 @@ void send_learned_spells(t_player* player, t_hero* hero, t_skill const& skill, s
 
 		if (hero->write(*message) && write(*message, skill))
 		{
-			put<unsigned short>(*message, spells.size());
-			for (int i = 0; i < spells.size(); i++)
-				put<short>(*message, spells[i]);
+			put<u16>(*message, spells.size());
+			for (i32 i = 0; i < spells.size(); i++)
+				put<i16>(*message, spells[i]);
 			get_network_manager()->send(player->get_network_id(), message);
 		}
 	}
@@ -69,8 +69,8 @@ void receive_learned_spells(t_window* window, std::streambuf& stream)
 
 		if (hero->read(stream) && read(stream, skill))
 		{
-			for (unsigned short count = get<unsigned short>(stream); count != 0; count--)
-				spells.push_back(t_spell(get<short>(stream)));
+			for (u16 count = get<u16>(stream); count != 0; count--)
+				spells.push_back(t_spell(get<i16>(stream)));
 			show_learned_spells(window, hero.get(), skill, spells);
 		}
 	}

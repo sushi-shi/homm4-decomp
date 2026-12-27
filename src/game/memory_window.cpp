@@ -19,7 +19,7 @@ namespace
 		virtual void on_idle();
 
 	protected:
-		int m_megabytes;
+		i32 m_megabytes;
 	};
 
 	t_counted_ptr<t_memory_window> g_memory_window;
@@ -34,7 +34,7 @@ t_memory_window::t_memory_window()
 
 void t_memory_window::on_idle()
 {
-	int megabytes = get_allocated_memory() >> 20;
+	i32 megabytes = get_allocated_memory() >> 20;
 
 	if (megabytes == m_megabytes)
 		return;

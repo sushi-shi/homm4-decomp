@@ -10,7 +10,7 @@
 
 namespace
 {
-	int const k_duration = 250; // in milliseconds
+	i32 const k_duration = 250; // in milliseconds
 }
 
 t_adventure_event_look_trigger::t_adventure_event_look_trigger()
@@ -41,7 +41,7 @@ void t_adventure_event_look_trigger::undo_event(t_adventure_map* map, t_saved_ga
 {
 }
 
-bool t_adventure_event_look_trigger::read(std::streambuf& stream, int version)
+bool t_adventure_event_look_trigger::read(std::streambuf& stream, i32 version)
 {
 	m_direction = get<t_direction>(stream);
 	return t_adventure_event_base::read(stream, version);

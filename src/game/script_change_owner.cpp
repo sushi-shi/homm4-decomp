@@ -8,13 +8,13 @@
 #include "owned_adv_object.h"
 #include "streambuf_operators.h"
 
-bool t_script_change_owner::read_from_map(std::streambuf& stream, int version)
+bool t_script_change_owner::read_from_map(std::streambuf& stream, i32 version)
 {
-	m_owner_color = static_cast<t_player_color>(get<unsigned char>(stream));
+	m_owner_color = static_cast<t_player_color>(get<u8>(stream));
 	return m_owner_color >= 0 && m_owner_color < k_player_color_count;
 }
 
-bool t_script_change_owner::read(std::streambuf& stream, int version)
+bool t_script_change_owner::read(std::streambuf& stream, i32 version)
 {
 	m_owner_color = get<t_player_color>(stream);
 	return m_owner_color >= 0 && m_owner_color < k_player_color_count;

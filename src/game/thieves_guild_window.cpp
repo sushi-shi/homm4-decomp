@@ -94,10 +94,10 @@ t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame* frame, t_adven
 
 // Shows the part of a bar that the value makes of the maximum. The border is what the part shows
 // above the colored one. The image is not used.
-static void set_bar_height(int value, int maximum, int bar_height, t_window* bar, t_window* image, int minimum, int border)
+static void set_bar_height(i32 value, i32 maximum, i32 bar_height, t_window* bar, t_window* image, i32 minimum, i32 border)
 {
-	int           limit = bar_height;
-	int           height = value * limit / maximum;
+	i32           limit = bar_height;
+	i32           height = value * limit / maximum;
 	t_screen_rect rect = bar->get_screen_rect();
 
 	if (height > limit)
@@ -111,7 +111,7 @@ static void set_bar_height(int value, int maximum, int bar_height, t_window* bar
 
 // A bar consists of four parts, one upon the other. Each has a window with the size of its picture,
 // and in it one that hides what is above the height of the bar.
-void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, int value, int maximum, t_player_color color,
+void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, i32 value, i32 maximum, t_player_color color,
                                       t_window_list& bars)
 {
 	t_screen_rect         rect;
@@ -125,7 +125,7 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	t_bitmap_layer const* bar;
 	t_window*             window;
 	t_window*             clip_window;
-	int                   bar_height;
+	i32                   bar_height;
 
 	name = format_string("%s_bar", k_player_color_keyword[color]);
 	bar = m_bitmaps->find(name);
@@ -174,8 +174,8 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 {
 	std::vector<t_counted_ptr<t_player> > const& players = map.get_players();
-	int                                          maximum = map.get_town_count();
-	int                                          player_count = players.size();
+	i32                                          maximum = map.get_town_count();
+	i32                                          player_count = players.size();
 
 	if (maximum == 0)
 		return;
@@ -184,7 +184,7 @@ void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 	t_screen_point offset(0, 0);
 	t_screen_point point(0, 0);
 	std::string    name;
-	int            bar_width = m_bitmaps->find("red_bar")->get_rect().width();
+	i32            bar_width = m_bitmaps->find("red_bar")->get_rect().width();
 	t_screen_rect  rect;
 
 	offset = m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
@@ -195,10 +195,10 @@ void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 	point.x += rect.width() / 2;
 	point.x -= (spacing.x * (player_count - 1) + bar_width) / 2;
 	point.y -= offset.y;
-	for (int i = 0; i < player_count; i++)
+	for (i32 i = 0; i < player_count; i++)
 	{
 		t_town_list*   towns = players[i]->get_towns(); // Unused
-		int            town_count = players[i]->get_town_count();
+		i32            town_count = players[i]->get_town_count();
 		t_player_color color = players[i]->get_color();
 
 		name = format_string("%s_bar", k_player_color_keyword[color]);
@@ -211,13 +211,13 @@ void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 
 // Retail bug: a material is divided by its worth in gold instead of multiplied, so the bar shows
 // hardly more than the gold.
-static int get_player_total_gold_income(t_player* player, t_adventure_map& map)
+static i32 get_player_total_gold_income(t_player* player, t_adventure_map& map)
 {
-	int                     result = 0;
-	int                     day = map.get_day();
+	i32                     result = 0;
+	i32                     day = map.get_day();
 	t_material_array const& income = player->get_income(day);
 
-	for (int i = 0; i < k_material_count; i++)
+	for (i32 i = 0; i < k_material_count; i++)
 #if HOMM4_FIX_BUGS
 		result += income[i] * k_material_value[i];
 #else
@@ -229,8 +229,8 @@ static int get_player_total_gold_income(t_player* player, t_adventure_map& map)
 void t_thieves_guild_window::show_income_bars(t_adventure_map& map)
 {
 	std::vector<t_counted_ptr<t_player> > const& players = map.get_players();
-	int                                          player_count = players.size();
-	int                                          maximum = map.get_total_income();
+	i32                                          player_count = players.size();
+	i32                                          maximum = map.get_total_income();
 
 	if (maximum == 0)
 		return;
@@ -239,7 +239,7 @@ void t_thieves_guild_window::show_income_bars(t_adventure_map& map)
 	t_screen_point offset(0, 0);
 	t_screen_point point(0, 0);
 	std::string    name;
-	int            bar_width = m_bitmaps->find("red_bar")->get_rect().width();
+	i32            bar_width = m_bitmaps->find("red_bar")->get_rect().width();
 	t_screen_rect  rect;
 
 	offset = m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
@@ -250,7 +250,7 @@ void t_thieves_guild_window::show_income_bars(t_adventure_map& map)
 	point.x += rect.width() / 2;
 	point.x -= (spacing.x * (player_count - 1) + bar_width) / 2;
 	point.y -= offset.y;
-	for (int i = 0; i < player_count; i++)
+	for (i32 i = 0; i < player_count; i++)
 	{
 		t_player_color color = players[i]->get_color();
 
@@ -258,7 +258,7 @@ void t_thieves_guild_window::show_income_bars(t_adventure_map& map)
 
 		t_bitmap_layer const* bar = m_bitmaps->find(name); // Unused: draw_bar() looks it up again
 
-		int income = get_player_total_gold_income(players[i], map);
+		i32 income = get_player_total_gold_income(players[i], map);
 
 		draw_bar(this, point, income, maximum, color, m_income_bars);
 		point.x += spacing.x;
@@ -268,12 +268,12 @@ void t_thieves_guild_window::show_income_bars(t_adventure_map& map)
 void t_thieves_guild_window::show_army_bars(t_adventure_map& map)
 {
 	std::vector<t_counted_ptr<t_player> > const& players = map.get_players();
-	int                                          player_count = players.size();
+	i32                                          player_count = players.size();
 	t_screen_point                               spacing;
 	t_screen_point                               offset(0, 0);
 	t_screen_point                               point(0, 0);
 	std::string                                  name;
-	int                                          bar_width = m_bitmaps->find("red_bar")->get_rect().width();
+	i32                                          bar_width = m_bitmaps->find("red_bar")->get_rect().width();
 	t_screen_rect                                rect;
 
 	offset = m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
@@ -285,12 +285,12 @@ void t_thieves_guild_window::show_army_bars(t_adventure_map& map)
 	point.x -= (spacing.x * (player_count - 1) + bar_width) / 2;
 	point.y -= offset.y;
 
-	int maximum = 6000;
-	int i;
+	i32 maximum = 6000;
+	i32 i;
 
 	for (i = 0; i < player_count; i++)
 	{
-		int experience = players[i]->get_total_army_experience();
+		i32 experience = players[i]->get_total_army_experience();
 
 		if (experience > maximum)
 			maximum = experience;
@@ -303,7 +303,7 @@ void t_thieves_guild_window::show_army_bars(t_adventure_map& map)
 
 		t_bitmap_layer const* bar = m_bitmaps->find(name); // Unused: draw_bar() looks it up again
 
-		int experience = players[i]->get_total_army_experience();
+		i32 experience = players[i]->get_total_army_experience();
 
 		draw_bar(this, point, experience, maximum, color, m_army_bars);
 		point.x += spacing.x;

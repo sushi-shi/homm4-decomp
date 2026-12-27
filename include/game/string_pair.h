@@ -5,16 +5,18 @@
 
 #include <string>
 
+#include "fixed_ints.h"
+
 struct t_char_ptr_pair
 {
-	int         value;
+	i32         value;
 	char const* name;
 };
 
 // For names that are made while the game runs.
 struct t_string_pair
 {
-	int         value;
+	i32         value;
 	std::string name;
 };
 

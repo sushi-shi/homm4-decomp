@@ -21,7 +21,7 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-static int const k_price = 2000;
+static i32 const k_price = 2000;
 
 static t_bitmap_group_cache const k_bitmaps("dialog.war_institute");
 static t_bitmap_group_cache const k_material_icons("icons.materials.64");
@@ -43,7 +43,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 	t_text_window*               text_window;
 	t_button*                    button;
 	// Ours, not proven.
-	int                          count;
+	i32                          count;
 	std::vector<t_hero*>         rejected_heroes; // Unused
 	t_cached_ptr<t_bitmap_group> materials = k_material_icons.get();
 	t_help_block const&          help = get_help_block("shared");
@@ -87,7 +87,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 
 	position = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;
 	m_hero_window = new t_creature_select_window(position, false, background);
-	for (int i = 0; i < heroes.size(); i++)
+	for (i32 i = 0; i < heroes.size(); i++)
 	{
 		m_hero_window->add(heroes[i], false, false);
 		if (std::find(accepted_heroes.begin(), accepted_heroes.end(), heroes[i]) == accepted_heroes.end())
@@ -106,7 +106,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 
 	rect = m_bitmaps->find("text_gold")->get_rect() + origin;
 	m_price_window = new t_text_window(get_font(rect.height()), rect, background, format_string("%i", m_price),
-	                                   t_pixel_24(0, 0, 0));
+                                    t_pixel_24(0, 0, 0));
 	m_price_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_price_window->set_justification(k_justify_center);
 
@@ -137,7 +137,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 void t_dialog_war_institute::selection_change(t_creature_select_window* window, t_creature_stack* creature)
 {
 	m_price = 0;
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (m_hero_window->is_selected(i) && m_hero_window->is_enabled(i))
 			m_price += k_price;
@@ -153,7 +153,7 @@ void t_dialog_war_institute::buy_clicked(t_button* button)
 {
 	m_selected_heroes.clear();
 	m_modal_result = 0;
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (!m_hero_window->is_selected(i))
 			continue;

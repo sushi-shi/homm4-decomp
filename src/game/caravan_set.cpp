@@ -16,8 +16,8 @@ namespace
 
 	inline t_compare compare_arrivals(t_counted_ptr<t_caravan> const& left, t_counted_ptr<t_caravan> const& right)
 	{
-		int left_day = left->get_arrival_day();
-		int right_day = right->get_arrival_day();
+		i32 left_day = left->get_arrival_day();
+		i32 right_day = right->get_arrival_day();
 
 		if (left_day < right_day)
 			return k_less;
@@ -74,8 +74,8 @@ namespace
 
 	inline t_compare compare_players(t_counted_ptr<t_caravan> const& left, t_counted_ptr<t_caravan> const& right)
 	{
-		int left_player = left->get_owner_number();
-		int right_player = right->get_owner_number();
+		i32 left_player = left->get_owner_number();
+		i32 right_player = right->get_owner_number();
 
 		if (left_player < right_player)
 			return k_less;

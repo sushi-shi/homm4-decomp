@@ -3,6 +3,7 @@
 #ifndef SCROLL_WINDOW_H
 #define SCROLL_WINDOW_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "counted_object.h"
@@ -24,7 +25,7 @@ public:
 	virtual ~t_scroll_window();
 
 	t_clickable_text* get_text_window() const;
-	void              init(t_screen_point const& point, t_window* parent, int closed_width); // -1: the width of the image
+	void              init(t_screen_point const& point, t_window* parent, i32 closed_width); // -1: the width of the image
 	void              set_click_handler(t_handler handler);
 	void              set_color(t_pixel_24 const& color);
 	void              set_text(std::string const& text);
@@ -44,8 +45,8 @@ protected:
 
 	t_cached_ptr<t_bitmap_group>    m_bitmaps;
 	t_counted_ptr<t_window>         m_right_end;
-	int                             m_closed_width;
-	int                             m_open_width;
+	i32                             m_closed_width;
+	i32                             m_open_width;
 	t_state                         m_state;
 	t_counted_ptr<t_clickable_text> m_text_window;
 	t_counted_ptr<t_window>         m_background;

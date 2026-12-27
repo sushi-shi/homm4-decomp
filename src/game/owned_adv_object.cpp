@@ -15,14 +15,14 @@ void t_owned_adv_object::destroy()
 	t_stationary_adventure_object::destroy();
 }
 
-void t_owned_adv_object::set_owner(int player_number)
+void t_owned_adv_object::set_owner(i32 player_number)
 {
 	if (player_number == m_owner)
 		return;
 	if (m_map != 0)
 		m_map->record_set_owner_event(this, player_number);
 
-	int old_owner_number = m_owner;
+	i32 old_owner_number = m_owner;
 
 	if (is_on_map() && m_owner >= 0)
 		get_owner()->remove_object(this);
@@ -35,13 +35,13 @@ void t_owned_adv_object::set_owner(int player_number)
 
 bool t_owned_adv_object::write(std::streambuf& stream) const
 {
-	put<signed char>(stream, m_owner);
+	put<i8>(stream, m_owner);
 	return true;
 }
 
-bool t_owned_adv_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_owned_adv_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	set_owner(get<signed char>(stream));
+	set_owner(get<i8>(stream));
 	return true;
 }
 
@@ -83,13 +83,13 @@ void t_owned_adv_object::setup_flag_color()
 	}
 }
 
-int t_owned_adv_object::get_scouting_range() const
+i32 t_owned_adv_object::get_scouting_range() const
 {
 	return m_scouting_range;
 }
 
 // Half of the longer side of the object, and three cells more.
-int t_owned_adv_object::compute_scouting_range() const
+i32 t_owned_adv_object::compute_scouting_range() const
 {
 	t_map_point_2d const& size = get_footprint().get_size();
 
@@ -100,11 +100,11 @@ void t_owned_adv_object::update_state()
 {
 	t_stationary_adventure_object::update_state();
 
-	int new_range = compute_scouting_range();
+	i32 new_range = compute_scouting_range();
 
 	if (new_range != m_scouting_range)
 	{
-		int old_range = m_scouting_range;
+		i32 old_range = m_scouting_range;
 
 		m_scouting_range = new_range;
 		on_scouting_range_changed(new_range, old_range);

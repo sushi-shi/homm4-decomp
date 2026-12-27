@@ -5,6 +5,8 @@
 #ifndef COPY_ON_WRITE_PTR_H
 #define COPY_ON_WRITE_PTR_H
 
+#include "fixed_ints.h"
+
 namespace copy_on_write_ptr_details
 {
 
@@ -21,7 +23,7 @@ public:
 	{
 	}
 
-	unsigned count;
+	u32 count;
 	t_type   value;
 };
 

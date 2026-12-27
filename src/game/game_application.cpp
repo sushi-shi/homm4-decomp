@@ -14,7 +14,7 @@
 #include <stdlib.h>
 
 // The mouse has to rest for so many milliseconds before the help balloon appears.
-int const k_help_balloon_delay = 1000;
+i32 const k_help_balloon_delay = 1000;
 
 static t_counted_ptr<t_mouse_window> g_cursor;
 
@@ -22,7 +22,7 @@ static bool g_cursor_is_visible = true;
 
 static t_game_application* g_application = 0;
 
-static unsigned long g_help_balloon_time = 0; // the last time that no help balloon was wanted
+static u32 g_help_balloon_time = 0; // the last time that no help balloon was wanted
 
 t_game_application::t_game_application()
 {
@@ -120,9 +120,9 @@ void t_game_application::close_help_balloon()
 	g_help_balloon_time = get_time();
 }
 
-unsigned long t_game_application::idle()
+u32 t_game_application::idle()
 {
-	int time_left = k_help_balloon_delay - elapsed_time(g_help_balloon_time);
+	i32 time_left = k_help_balloon_delay - elapsed_time(g_help_balloon_time);
 
 	if (time_left < 0)
 	{
@@ -133,7 +133,7 @@ unsigned long t_game_application::idle()
 	return time_left;
 }
 
-bool t_game_application::menu_click(int item)
+bool t_game_application::menu_click(i32 item)
 {
 	return false;
 }
@@ -142,7 +142,7 @@ void t_game_application::initialize()
 {
 }
 
-int t_game_application::run()
+i32 t_game_application::run()
 {
 	g_help_balloon_time = get_time();
 	initialize();
@@ -151,7 +151,7 @@ int t_game_application::run()
 	return 0;
 }
 
-void t_game_application::exit(int code)
+void t_game_application::exit(i32 code)
 {
 	clear_music_cache();
 	stop_all_sounds();

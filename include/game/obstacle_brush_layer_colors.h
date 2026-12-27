@@ -4,7 +4,9 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
+
 // Makes one color for each layer, from a dark blue green to a light one.
-void build_obstacle_brush_layer_colors(int count, std::vector<unsigned short>& colors);
+void build_obstacle_brush_layer_colors(i32 count, std::vector<u16>& colors);
 
 #endif

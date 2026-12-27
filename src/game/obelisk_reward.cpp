@@ -11,11 +11,11 @@
 
 namespace
 {
-	unsigned short const k_version = 0;
+	u16 const k_version = 0;
 
-	t_counted_ptr<t_obelisk_reward> common_read(std::streambuf& stream, int& version)
+	t_counted_ptr<t_obelisk_reward> common_read(std::streambuf& stream, i32& version)
 	{
-		version = get<unsigned short>(stream);
+		version = get<u16>(stream);
 		if (version > k_version)
 			return t_counted_ptr<t_obelisk_reward>();
 
@@ -44,7 +44,7 @@ namespace
 
 t_counted_ptr<t_obelisk_reward> t_obelisk_reward::read(std::streambuf& stream)
 {
-	int                             version;
+	i32                             version;
 	t_counted_ptr<t_obelisk_reward> result = common_read(stream, version);
 
 	if (result.get() != 0 && !result->read_data(stream, version))
@@ -62,7 +62,7 @@ void t_obelisk_reward::add_to_basic_dialog(t_basic_dialog& dialog)
 
 t_counted_ptr<t_obelisk_reward> t_obelisk_reward::read_from_map(std::streambuf& stream)
 {
-	int                             version;
+	i32                             version;
 	t_counted_ptr<t_obelisk_reward> result = common_read(stream, version);
 
 	if (result.get() != 0 && !result->read_data_from_map(stream, version))
@@ -75,41 +75,41 @@ t_obelisk_reward_artifact::t_obelisk_reward_artifact()
 {
 }
 
-t_obelisk_reward_artifact::t_obelisk_reward_artifact(t_artifact_type type, unsigned long count)
+t_obelisk_reward_artifact::t_obelisk_reward_artifact(t_artifact_type type, u32 count)
 	: m_artifact(get_default_artifact(type)), m_count(count)
 {
 }
 
-bool t_obelisk_reward_artifact::read_data(std::streambuf& stream, int version)
+bool t_obelisk_reward_artifact::read_data(std::streambuf& stream, i32 version)
 {
 	if (!m_artifact.read(stream))
 		return false;
-	m_count = get<unsigned long>(stream);
+	m_count = get<u32>(stream);
 	return true;
 }
 
-bool t_obelisk_reward_artifact::read_data_from_map(std::streambuf& stream, int version)
+bool t_obelisk_reward_artifact::read_data_from_map(std::streambuf& stream, i32 version)
 {
 	if (!::read_from_map(stream, m_artifact))
 		return false;
-	m_count = get<unsigned long>(stream);
+	m_count = get<u32>(stream);
 	return true;
 }
 
 bool t_obelisk_reward_artifact::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, k_version);
+	put<u16>(stream, k_version);
 	if (!write_string16(stream, k_obelisk_reward_keywords[k_obelisk_reward_artifact]))
 		return false;
 	if (!m_artifact.write(stream))
 		return false;
-	put<unsigned long>(stream, m_count);
+	put<u32>(stream, m_count);
 	return true;
 }
 
 void t_obelisk_reward_artifact::give_reward(t_army* army)
 {
-	for (int i = 0; i < m_count; i++)
+	for (i32 i = 0; i < m_count; i++)
 		army->add(m_artifact);
 }
 
@@ -123,32 +123,32 @@ t_obelisk_reward_material::t_obelisk_reward_material()
 {
 }
 
-t_obelisk_reward_material::t_obelisk_reward_material(t_material material, unsigned long amount)
+t_obelisk_reward_material::t_obelisk_reward_material(t_material material, u32 amount)
 	: m_amount(amount), m_material(material)
 {
 }
 
-bool t_obelisk_reward_material::read_data(std::streambuf& stream, int version)
+bool t_obelisk_reward_material::read_data(std::streambuf& stream, i32 version)
 {
-	m_material = static_cast<t_material>(get<unsigned char>(stream));
-	m_amount = get<unsigned long>(stream);
+	m_material = static_cast<t_material>(get<u8>(stream));
+	m_amount = get<u32>(stream);
 	return true;
 }
 
-bool t_obelisk_reward_material::read_data_from_map(std::streambuf& stream, int version)
+bool t_obelisk_reward_material::read_data_from_map(std::streambuf& stream, i32 version)
 {
-	m_material = static_cast<t_material>(get<unsigned char>(stream));
-	m_amount = get<unsigned long>(stream);
+	m_material = static_cast<t_material>(get<u8>(stream));
+	m_amount = get<u32>(stream);
 	return true;
 }
 
 bool t_obelisk_reward_material::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, k_version);
+	put<u16>(stream, k_version);
 	if (!write_string16(stream, k_obelisk_reward_keywords[k_obelisk_reward_material]))
 		return false;
-	put<unsigned char>(stream, m_material);
-	put<unsigned long>(stream, m_amount);
+	put<u8>(stream, m_material);
+	put<u32>(stream, m_amount);
 	return true;
 }
 

@@ -4,6 +4,7 @@
 
 #include <list>
 
+#include "fixed_ints.h"
 #include "cached_ptr.h"
 #include "data_lock.h"
 #include "signal.h"
@@ -16,7 +17,7 @@ class t_sequence_loader : public t_thread
 public:
 	virtual ~t_sequence_loader();
 
-	virtual unsigned long run();
+	virtual u32 run();
 
 	void add(t_abstract_cache<t_actor_sequence> const& cache);
 	void clear(); // also forgets what is loaded

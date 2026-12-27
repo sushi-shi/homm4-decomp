@@ -19,7 +19,7 @@ t_skill_type select_skill_from_set(t_skill_set const& skills, t_skill_set const&
 		set = &skills;
 	}
 
-	unsigned int choice = random(0, set->count() - 1);
+	u32 choice = random(0, set->count() - 1);
 	t_skill_type skill = k_skill_tactics;
 
 	while (skill < k_skill_type_count && !set->at(skill))

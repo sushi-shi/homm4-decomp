@@ -21,21 +21,21 @@ namespace
 	class t_entire_map_bitmap_creater : private t_map_renderer_client
 	{
 	public:
-		std::auto_ptr<t_abstract_bitmap<unsigned short> > operator()(t_abstract_adventure_map const& map, int level);
+		std::auto_ptr<t_abstract_bitmap<u16> > operator()(t_abstract_adventure_map const& map, i32 level);
 
 	private:
-		virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
+		virtual t_shared_ptr<t_abstract_bitmap<u16> > create_back_buffer(t_screen_point const& size);
 		virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
 
-		t_shared_ptr<t_memory_bitmap<unsigned short> > m_back_buffer;
+		t_shared_ptr<t_memory_bitmap<u16> > m_back_buffer;
 		t_map_renderer*                                m_map_renderer;
 	};
 
 	char const k_file_name[] = "entire_map.bmp";
-	int const  k_top_margin = 255; // The picture begins this far above the map, because high ground is drawn there.
+	i32 const  k_top_margin = 255; // The picture begins this far above the map, because high ground is drawn there.
 
-	std::auto_ptr<t_abstract_bitmap<unsigned short> >
-	t_entire_map_bitmap_creater::operator()(t_abstract_adventure_map const& map, int level)
+	std::auto_ptr<t_abstract_bitmap<u16> >
+	t_entire_map_bitmap_creater::operator()(t_abstract_adventure_map const& map, i32 level)
 	{
 		t_map_renderer map_renderer(*this, map);
 
@@ -46,14 +46,14 @@ namespace
 		map_renderer.move_view(t_screen_point(0, 0), t_screen_point(0, 0));
 		assert(m_back_buffer.unique());
 
-		std::auto_ptr<t_abstract_bitmap<unsigned short> > result(m_back_buffer.release().release());
+		std::auto_ptr<t_abstract_bitmap<u16> > result(m_back_buffer.release().release());
 
 		return result;
 	}
 
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > t_entire_map_bitmap_creater::create_back_buffer(t_screen_point const& size)
+	t_shared_ptr<t_abstract_bitmap<u16> > t_entire_map_bitmap_creater::create_back_buffer(t_screen_point const& size)
 	{
-		m_back_buffer = new t_memory_bitmap<unsigned short>(size.x, size.y);
+		m_back_buffer = new t_memory_bitmap<u16>(size.x, size.y);
 		return m_back_buffer;
 	}
 
@@ -70,7 +70,7 @@ namespace
 	//
 	// The format wants rows of a multiple of four bytes. Nothing fills them up, but the width of a
 	// map is always a multiple of 32 pixels.
-	void write_bitmap(std::streambuf& stream, t_abstract_bitmap<unsigned short> const& bitmap)
+	void write_bitmap(std::streambuf& stream, t_abstract_bitmap<u16> const& bitmap)
 	{
 		BITMAPFILEHEADER file_header;
 
@@ -92,15 +92,15 @@ namespace
 		info_header.biCompression = BI_RGB;
 		write(stream, &info_header, sizeof(info_header));
 
-		int                   width = bitmap.get_width();
-		int                   height = bitmap.get_height();
-		unsigned short const* row = bitmap.advance_line(bitmap.get_data_ptr(), height - 1);
+		i32                   width = bitmap.get_width();
+		i32                   height = bitmap.get_height();
+		u16 const* row = bitmap.advance_line(bitmap.get_data_ptr(), height - 1);
 
-		for (int y = 0; y < height; y++, row = bitmap.advance_line(row, -1))
+		for (i32 y = 0; y < height; y++, row = bitmap.advance_line(row, -1))
 		{
-			unsigned short const* ptr = row;
+			u16 const* ptr = row;
 
-			for (int x = 0; x < width; x++, ptr++)
+			for (i32 x = 0; x < width; x++, ptr++)
 			{
 				t_pixel_24 pixel = convert_to_24_bit(*ptr);
 
@@ -109,7 +109,7 @@ namespace
 		}
 	}
 
-	void write_bitmap(t_abstract_bitmap<unsigned short> const& bitmap)
+	void write_bitmap(t_abstract_bitmap<u16> const& bitmap)
 	{
 		std::filebuf file;
 
@@ -118,7 +118,7 @@ namespace
 	}
 }
 
-void dump_entire_map_image(t_abstract_adventure_map const& map, int level)
+void dump_entire_map_image(t_abstract_adventure_map const& map, i32 level)
 {
 	t_entire_map_bitmap_creater bitmap_creater;
 

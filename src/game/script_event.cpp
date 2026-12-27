@@ -34,7 +34,7 @@ void t_script_event::set_script(t_counted_ptr<t_abstract_script_action> script)
 	m_script = script;
 }
 
-bool t_script_event::read(std::streambuf& stream, int version)
+bool t_script_event::read(std::streambuf& stream, i32 version)
 {
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, version);
 
@@ -44,7 +44,7 @@ bool t_script_event::read(std::streambuf& stream, int version)
 	return true;
 }
 
-bool t_script_event::read_from_map(std::streambuf& stream, int map_format_version)
+bool t_script_event::read_from_map(std::streambuf& stream, i32 map_format_version)
 {
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct_from_map(stream);
 

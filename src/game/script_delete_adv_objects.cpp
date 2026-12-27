@@ -5,12 +5,12 @@
 #include "adventure_map.h"
 #include "streambuf_operators.h"
 
-bool t_script_delete_adv_objects::read_from_map(std::streambuf& stream, int version)
+bool t_script_delete_adv_objects::read_from_map(std::streambuf& stream, i32 version)
 {
 	return read_string16(stream, m_marker_name);
 }
 
-bool t_script_delete_adv_objects::read(std::streambuf& stream, int version)
+bool t_script_delete_adv_objects::read(std::streambuf& stream, i32 version)
 {
 	return read_string16(stream, m_marker_name);
 }

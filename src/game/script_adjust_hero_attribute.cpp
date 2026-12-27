@@ -27,31 +27,31 @@ namespace
 	};
 }
 
-bool t_script_adjust_hero_attribute::read_from_map(std::streambuf& stream, int version)
+bool t_script_adjust_hero_attribute::read_from_map(std::streambuf& stream, i32 version)
 {
-	if (!t_script_hero_adjustment_action<unsigned short>::read_from_map(stream, version))
+	if (!t_script_hero_adjustment_action<u16>::read_from_map(stream, version))
 		return false;
 	m_adjustment *= m_sign;
-	m_permanent = get<unsigned char>(stream) != 0;
+	m_permanent = get<u8>(stream) != 0;
 	return true;
 }
 
 // Retail bug: a saved game has the adjustment a second time, as one byte, and that one counts. So
 // what is more than 127 or less than -128 comes back wrong.
-bool t_script_adjust_hero_attribute::read(std::streambuf& stream, int version)
+bool t_script_adjust_hero_attribute::read(std::streambuf& stream, i32 version)
 {
-	if (!t_script_hero_adjustment_action<unsigned short>::read(stream, version))
+	if (!t_script_hero_adjustment_action<u16>::read(stream, version))
 		return false;
-	m_adjustment = get<signed char>(stream);
+	m_adjustment = get<i8>(stream);
 	m_permanent = get<bool>(stream);
 	return true;
 }
 
 bool t_script_adjust_hero_attribute::write(std::streambuf& stream) const
 {
-	if (!t_script_hero_adjustment_action<unsigned short>::write(stream))
+	if (!t_script_hero_adjustment_action<u16>::write(stream))
 		return false;
-	put<signed char>(stream, m_adjustment);
+	put<i8>(stream, m_adjustment);
 	put(stream, m_permanent);
 	return true;
 }

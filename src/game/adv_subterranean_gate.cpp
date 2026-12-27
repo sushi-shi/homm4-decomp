@@ -21,9 +21,9 @@
 
 namespace
 {
-	int const k_version = 2;
+	i32 const k_version = 2;
 
-	int to_gateway_base_save_version(int version)
+	i32 to_gateway_base_save_version(i32 version)
 	{
 		if (version == 0)
 			return 0;
@@ -64,7 +64,7 @@ namespace
 			distance = distance_squared(new_upper->get_position() - new_lower->get_position());
 		}
 
-		int                                    distance;
+		i32                                    distance;
 		t_counted_ptr<t_adv_subterranean_gate> upper;
 		t_counted_ptr<t_adv_subterranean_gate> lower;
 	};
@@ -146,7 +146,7 @@ void t_adv_subterranean_gate::destroy()
 	}
 }
 
-int t_adv_subterranean_gate::get_version() const
+i32 t_adv_subterranean_gate::get_version() const
 {
 	return k_version;
 }
@@ -178,7 +178,7 @@ void t_adv_subterranean_gate::pathing_destination_query(t_adventure_path_point c
 	}
 }
 
-bool t_adv_subterranean_gate::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_subterranean_gate::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (!t_gateway_base::read(stream, type, to_gateway_base_save_version(version)))
 		return false;

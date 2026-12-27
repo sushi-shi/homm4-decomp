@@ -3,6 +3,7 @@
 #ifndef SPELLBOOK_WINDOW_H
 #define SPELLBOOK_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "artifact_type.h"
 #include "bitmap_group.h"
@@ -36,16 +37,16 @@ class t_text_window;
 struct t_spellbook_window_data
 {
 	t_spellbook_window_data(t_spell new_spell = k_spell_none);
-	t_spellbook_window_data(t_spell new_spell, int new_spell_points, int new_max_spell_points, t_artifact_slot new_slot);
-	t_spellbook_window_data(t_spell new_spell, int new_spell_points, int new_max_spell_points, int new_backpack_index);
+	t_spellbook_window_data(t_spell new_spell, i32 new_spell_points, i32 new_max_spell_points, t_artifact_slot new_slot);
+	t_spellbook_window_data(t_spell new_spell, i32 new_spell_points, i32 new_max_spell_points, i32 new_backpack_index);
 
-	int             backpack_index; // of the artifact, or -1
+	i32             backpack_index; // of the artifact, or -1
 	bool            is_artifact;
-	int             potion_count; // 0 if it is no potion
+	i32             potion_count; // 0 if it is no potion
 	t_artifact_slot slot;         // of the artifact, or -1
 	t_spell         spell;
-	int             spell_points; // of the artifact
-	int             max_spell_points;
+	i32             spell_points; // of the artifact
+	i32             max_spell_points;
 };
 
 // Says which spells the book shows. This one takes all.
@@ -66,7 +67,7 @@ public:
 	};
 
 	t_spellbook_window(t_abstract_creature const* creature, t_window* parent, t_adventure_frame* frame,
-	                   t_cached_grail_data_source const& grail_data, t_open_mode mode);
+                    t_cached_grail_data_source const& grail_data, t_open_mode mode);
 
 	void                     cast_spell_click(t_button* button, t_spellbook_window_data const* data);
 	t_spellbook_window_data& get_selected_spell()
@@ -107,8 +108,8 @@ protected:
 		t_window*            window;
 	};
 
-	void         add_artifact(t_artifact const& artifact, t_artifact_slot slot, int backpack_index,
-	                          t_spell_tester const& tester);
+	void         add_artifact(t_artifact const& artifact, t_artifact_slot slot, i32 backpack_index,
+                           t_spell_tester const& tester);
 	void         add_artifacts(t_spell_tester const& tester);
 	void         add_spells(t_spell_tester const& tester);
 	void         adventure_spells_click(t_button* button);
@@ -128,16 +129,16 @@ protected:
 	void         last_spell_click(t_button* button);
 	void         next_spell_click(t_button* button);
 	void         school_click(t_button* button, t_town_type school);
-	void         scroll_spells(int index);
+	void         scroll_spells(i32 index);
 	void         set_spell_type(char const* name);
-	void         spell_click(t_button* button, int index);
+	void         spell_click(t_button* button, i32 index);
 	void         summoning_click(t_button* button);
 
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;
-	int                                  m_detail_index; // the first of the two spells with their descriptions
+	i32                                  m_detail_index; // the first of the two spells with their descriptions
 	t_abstract_creature const*           m_creature;
 	t_spellbook_detail_window*           m_detail_windows[2];
-	int                                  m_first_spell; // on the page
+	i32                                  m_first_spell; // on the page
 	t_cached_grail_data_source const&    m_grail_data;
 	t_text_window*                       m_header;
 	std::string                          m_header_text;
@@ -167,8 +168,8 @@ class t_spellbook_detail_window : public t_window
 {
 public:
 	t_spellbook_detail_window(t_screen_point point, t_abstract_creature const* creature, t_window* parent,
-	                          t_spellbook_window* spellbook, t_cached_grail_data_source const& grail_data,
-	                          t_window* name_background, t_text_window* name);
+                           t_spellbook_window* spellbook, t_cached_grail_data_source const& grail_data,
+                           t_window* name_background, t_text_window* name);
 
 	void set_spell(t_spellbook_window_data const& data);
 
@@ -182,22 +183,22 @@ protected:
 	t_cached_ptr<t_bitmap_group>      m_bitmaps;
 	t_button*                         m_cast_button;
 	t_abstract_creature const*        m_creature;
-	int                               m_first_line; // of both texts, the help text comes first
+	i32                               m_first_line; // of both texts, the help text comes first
 	t_cached_ptr<t_bitmap_group>      m_frames;
 	t_cached_grail_data_source const& m_grail_data;
 	t_cached_ptr<t_bitmap_layer>      m_icon;
 	t_blended_bitmap_window*          m_icon_window;
-	int                               m_text_height;
+	i32                               m_text_height;
 	t_counted_ptr<t_button>           m_down_button;
 	t_counted_ptr<t_button>           m_up_button;
 	t_spellbook_window_data           m_spell;
 	t_text_window*                    m_flavor_text;
-	int                               m_unknown_124; // Unused
+	i32                               m_unknown_124; // Unused
 	t_spell_icon_window*              m_spell_icon;
 	t_bitmap_layer_window*            m_frame;
 	t_text_window*                    m_name;
 	t_text_window*                    m_help_text;
-	int                               m_text_width;
+	i32                               m_text_width;
 	t_spellbook_window*               m_spellbook;
 	t_string_vector                   m_flavor_lines;
 	t_string_vector                   m_help_lines;

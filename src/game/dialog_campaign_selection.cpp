@@ -19,7 +19,7 @@
 #include "text_window.h"
 #include "tile_size.h"
 
-static int const k_campaign_count = 6; // of each version
+static i32 const k_campaign_count = 6; // of each version
 
 static t_bitmap_group_cache k_bitmaps[k_expansion_version_count] =
 {
@@ -84,7 +84,7 @@ static std::string const k_splashscreen_names[k_expansion_version_count][k_campa
 	}
 };
 
-t_bitmap_group_cache& get_splashscreen_cache(int campaign, t_expansion_version version)
+t_bitmap_group_cache& get_splashscreen_cache(i32 campaign, t_expansion_version version)
 {
 	static t_bitmap_group_cache caches[k_expansion_version_count][k_campaign_count];
 	static bool                 is_initialized = false;
@@ -92,7 +92,7 @@ t_bitmap_group_cache& get_splashscreen_cache(int campaign, t_expansion_version v
 	if (!is_initialized)
 	{
 		is_initialized = true;
-		for (int i = 0; i < k_campaign_count; i++)
+		for (i32 i = 0; i < k_campaign_count; i++)
 		{
 			for (t_expansion_version j = k_original_game; j < k_expansion_version_count; enum_incr(j))
 				caches[j][i] = t_bitmap_group_cache(k_splashscreen_names[j][i]);
@@ -101,7 +101,7 @@ t_bitmap_group_cache& get_splashscreen_cache(int campaign, t_expansion_version v
 	return caches[version][campaign];
 }
 
-t_bitmap_group_cache& get_grayed_splashscreen_cache(int campaign, t_expansion_version version)
+t_bitmap_group_cache& get_grayed_splashscreen_cache(i32 campaign, t_expansion_version version)
 {
 	static t_bitmap_group_cache caches[k_expansion_version_count][k_campaign_count];
 	static bool                 is_initialized = false;
@@ -109,7 +109,7 @@ t_bitmap_group_cache& get_grayed_splashscreen_cache(int campaign, t_expansion_ve
 	if (!is_initialized)
 	{
 		is_initialized = true;
-		for (int i = 0; i < k_campaign_count; i++)
+		for (i32 i = 0; i < k_campaign_count; i++)
 		{
 			for (t_expansion_version j = k_original_game; j < k_expansion_version_count; enum_incr(j))
 				caches[j][i] = t_bitmap_group_cache(k_splashscreen_names[j][i] + "_grayed");
@@ -147,7 +147,7 @@ void t_campaign_selection_dialog::create_buttons()
 	t_help_block const&   shared_help = get_help_block("shared");
 	t_help_block const&   help = get_help_block("campaign_selection");
 	t_button*             button;
-	int                   i;
+	i32                   i;
 
 	rect = m_bitmaps->find("cancel_button")->get_rect();
 	button = new t_button(g_cancel_button.get(), rect.top_left(), this, "");
@@ -279,7 +279,7 @@ void t_campaign_selection_dialog::do_campaign_dialog(t_standard_campaign_id id)
 		if (m_file_header->get_position_choice().is_enabled())
 		{
 			if (!do_campaign_position_choice_dialog(m_file_header->get_position_choice(), m_file_header->get_map_header(0),
-			                                        m_player_setups))
+                                           m_player_setups))
 			{
 				set_visible(true);
 				return;
@@ -296,7 +296,7 @@ void t_campaign_selection_dialog::do_campaign_dialog(t_standard_campaign_id id)
 
 bool are_campaigns_available(t_expansion_version version)
 {
-	for (int i = 0; i < k_campaign_count; i++)
+	for (i32 i = 0; i < k_campaign_count; i++)
 	{
 		if (create_multi_scenario_campaign_file_header(k_campaign_ids[version][i], 0) == 0)
 			return false;

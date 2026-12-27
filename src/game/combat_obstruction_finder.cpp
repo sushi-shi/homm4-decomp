@@ -10,10 +10,10 @@
 
 #include <assert.h>
 
-int const k_small_creature_size = 2;
-int const k_small_footprint_size = 4; // the small creature and the cells around it
-int const k_large_footprint_size = 7;
-int const k_wall_row = 54; // of a siege; the castle lies at the rows before it
+i32 const k_small_creature_size = 2;
+i32 const k_small_footprint_size = 4; // the small creature and the cells around it
+i32 const k_large_footprint_size = 7;
+i32 const k_wall_row = 54; // of a siege; the castle lies at the rows before it
 
 namespace
 {
@@ -22,19 +22,19 @@ namespace
 class t_potential_creature : public t_combat_object_base
 {
 public:
-	t_potential_creature(int footprint_size)
+	t_potential_creature(i32 footprint_size)
 	{
 		m_footprint_size = footprint_size;
 	}
 
-	virtual int  get_footprint_size() const;
+	virtual i32  get_footprint_size() const;
 	virtual bool is_creature() const;
 
 private:
-	int m_footprint_size;
+	i32 m_footprint_size;
 };
 
-int t_potential_creature::get_footprint_size() const
+i32 t_potential_creature::get_footprint_size() const
 {
 	return m_footprint_size;
 }
@@ -80,7 +80,7 @@ void t_combat_obstruction_finder::initialize()
 		if (m_is_siege && point.row < k_wall_row)
 			break;
 
-		int                       end;
+		i32                       end;
 		t_combat_path_data const* data;
 
 		point.column = m_map.get_row_start(point.row);
@@ -123,7 +123,7 @@ void t_combat_obstruction_finder::generate_paths()
 			if (m_is_siege && next.row < k_wall_row)
 				continue;
 
-			int                       cost = 0;
+			i32                       cost = 0;
 			t_combat_path_data const& data = m_map.get(next);
 
 			if (data.is_blocked)
@@ -160,7 +160,7 @@ t_map_point_2d t_combat_obstruction_finder::find_closest_point(t_map_point_2d co
 	t_map_point_2d            position;
 	t_map_point_2d            closest;
 	bool const*               cells = footprint.get();
-	unsigned int              best_cost;
+	u32              best_cost;
 
 	start.column = point.column - 1;
 	start.row = point.row - 1;
@@ -208,7 +208,7 @@ bool t_combat_obstruction_finder::find_obstruction(t_map_point_2d& result)
 	point.row = m_map.get_size();
 	while (point.row--)
 	{
-		int                       end;
+		i32                       end;
 		t_combat_path_data const* data;
 
 		point.column = m_map.get_row_start(point.row);
@@ -260,7 +260,7 @@ void t_combat_obstruction_finder::seed(t_map_point_2d const& point)
 	position.row = m_map.get_size();
 	while (position.row--)
 	{
-		int                 end;
+		i32                 end;
 		t_combat_path_data* data;
 
 		position.column = m_map.get_row_start(position.row);

@@ -9,7 +9,7 @@
 char const t_resource_traits<t_transition_set_array>::prefix[] = "transition";
 char const t_resource_traits<t_transition_set_array>::extension[] = "psd";
 
-int const t_transition_mask::k_offsets[][k_adventure_tile_width] = {
+i32 const t_transition_mask::k_offsets[][k_adventure_tile_width] = {
 	{
 		0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 42, 45, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92,
 		96, 100, 104, 108, 112, 115, 118, 121, 124, 127, 130, 133, 136, 138, 140, 142, 144, 146, 148, 150, 152, 153, 154, 155, 156,
@@ -22,12 +22,12 @@ int const t_transition_mask::k_offsets[][k_adventure_tile_width] = {
 	},
 };
 
-int const t_transition_mask::k_column_start[] = {
+i32 const t_transition_mask::k_column_start[] = {
 	15, 15, 14, 14, 13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5,
 	6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15,
 };
 
-int const t_transition_mask::k_column_stop[] = {
+i32 const t_transition_mask::k_column_stop[] = {
 	16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 30, 31, 31, 31,
 	31, 30, 30, 29, 29, 28, 28, 27, 27, 26, 26, 25, 25, 24, 24, 23, 23, 22, 22, 21, 21, 20, 20, 19, 19, 18, 18, 17, 17, 16, 16,
 };
@@ -59,9 +59,9 @@ void t_transition_mask::copy(t_transition_mask const& other)
 	m_data = 0;
 	if (other.m_data != 0)
 	{
-		int size = get_data_size();
+		i32 size = get_data_size();
 
-		m_data = new unsigned char[size];
+		m_data = new u8[size];
 		memcpy(m_data, other.m_data, size);
 	}
 }
@@ -73,24 +73,24 @@ t_transition_mask::~t_transition_mask()
 }
 
 // Never called: only a tool that makes masks needs it.
-void t_transition_mask::create(int bits)
+void t_transition_mask::create(i32 bits)
 {
 	// Ours, not proven.
-	int size;
+	i32 size;
 
 	if (m_bits == bits && m_data != 0)
 		return;
 	m_bits = bits;
 	if (m_data != 0)
 		delete[] m_data;
-	m_data = new unsigned char[get_data_size()];
+	m_data = new u8[get_data_size()];
 }
 
 // Retail bug: nothing checks that the file still has the pixels.
 bool t_transition_mask::read(std::streambuf& stream)
 {
-	unsigned char old_bits = m_bits;
-	int           size;
+	u8 old_bits = m_bits;
+	i32           size;
 
 	stream >> m_code >> m_bits;
 	size = get_data_size();
@@ -98,7 +98,7 @@ bool t_transition_mask::read(std::streambuf& stream)
 	{
 		if (m_data != 0)
 			delete[] m_data;
-		m_data = new unsigned char[size];
+		m_data = new u8[size];
 	}
 	::read(stream, m_data, size);
 	return true;
@@ -115,7 +115,7 @@ bool t_transition_mask::write(std::streambuf& stream) const
 
 bool t_transition_set::read(std::streambuf& stream)
 {
-	int      count;
+	i32      count;
 	iterator ptr;
 
 	if (!read_string16(stream, m_name))
@@ -150,10 +150,10 @@ bool t_transition_set::write(std::streambuf& stream) const
 
 bool read(std::streambuf& stream, t_transition_set_array& array)
 {
-	int count = stream.sbumpc();
+	i32 count = stream.sbumpc();
 
 	array.resize(count);
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		if (!array[i].read(stream))
 			return false;
@@ -165,7 +165,7 @@ bool read(std::streambuf& stream, t_transition_set_array& array)
 bool write(std::streambuf& stream, t_transition_set_array const& array)
 {
 	stream.sputc(array.size());
-	for (int i = 0; i < array.size(); i++)
+	for (i32 i = 0; i < array.size(); i++)
 	{
 		if (!array[i].write(stream))
 			return false;

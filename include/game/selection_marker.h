@@ -2,12 +2,13 @@
 #ifndef SELECTION_MARKER_H
 #define SELECTION_MARKER_H
 
+#include "fixed_ints.h"
 #include "stationary_adventure_object.h"
 
 class t_selection_marker : public t_stationary_adventure_object
 {
 public:
-	t_selection_marker(int type);
+	t_selection_marker(i32 type);
 
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
 	virtual std::string                          get_name() const;

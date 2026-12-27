@@ -2,6 +2,8 @@
 #ifndef STAT_TYPE_H
 #define STAT_TYPE_H
 
+#include "fixed_ints.h"
+
 enum t_stat_type
 {
 	k_stat_luck,
@@ -23,7 +25,7 @@ enum t_stat_type
 	k_stat_type_count
 };
 
-int const k_max_luck = 10; // the least is -10, for the morale too
-int const k_max_morale = 10;
+i32 const k_max_luck = 10; // the least is -10, for the morale too
+i32 const k_max_morale = 10;
 
 #endif

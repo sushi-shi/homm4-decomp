@@ -5,14 +5,15 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "script_branch_action.h"
 #include "script_context.h"
 
 class t_script_question : public t_script_branch_action
 {
 public:
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	std::string const& get_text() const

@@ -7,6 +7,7 @@
 #include <queue>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adventure_enemy_marker.h"
 #include "adventure_path.h"
 #include "counted_ptr.h"
@@ -48,16 +49,16 @@ public:
 	t_adventure_path_data const& get_data(t_adv_map_point const& point);
 	// The path is empty if there is none.
 	bool                         get_path(t_adv_map_point point, t_adventure_path& path,
-	                                      unsigned int limit = std::numeric_limits<unsigned int>::max());
+                                       u32 limit = std::numeric_limits<u32>::max());
 	// Calls the handler for each cell, the nearest first, until it says that this is enough.
 	void handler_based_search(t_handler_2<t_adventure_path_point const&, bool&> handler);
 	void initialize();
 	// The place can be reached from the point.
-	bool push(t_adv_map_point const& place, t_adventure_path_point const& point, unsigned int move_cost,
-	          unsigned int penalty, float barrier, t_army_path_state state);
+	bool push(t_adv_map_point const& place, t_adventure_path_point const& point, u32 move_cost,
+           u32 penalty, float barrier, t_army_path_state state);
 	// Puts the points that the search comes to, up to the limit of movement, behind the others in
 	// the list. The kind of search tells which of them.
-	void seed_position(std::list<t_adv_map_point>& points, unsigned int limit);
+	void seed_position(std::list<t_adv_map_point>& points, u32 limit);
 	void set_danger_map(t_counted_ptr<t_danger_map> map)
 	{
 		m_danger_map = map;
@@ -72,18 +73,18 @@ protected:
 	bool                push(t_path_step& step);
 	// Until the destination is reached, the limit of movement is passed or the handler
 	// says that this is enough.
-	void                search_to(t_adv_map_point const* destination, unsigned int limit,
-	                              t_handler_2<t_adventure_path_point const&, bool&> handler =
+	void                search_to(t_adv_map_point const* destination, u32 limit,
+                               t_handler_2<t_adventure_path_point const&, bool&> handler =
 	                                  t_handler_2<t_adventure_path_point const&, bool&>());
 	bool                validate_danger(t_adventure_path_point const& point);
 	bool                validate_point(t_adventure_path_point const& point);
 
 	bool                        m_can_summon_boat;
 	t_counted_ptr<t_danger_map> m_danger_map;
-	int                         m_max_movement[2]; // on land and at sea
+	i32                         m_max_movement[2]; // on land and at sea
 	t_adventure_path_queue      m_queue;
-	int                         m_area_size;   // the patrol keeps to a square around the start
-	int                         m_area_radius;
+	i32                         m_area_size;   // the patrol keeps to a square around the start
+	i32                         m_area_radius;
 	t_adv_map_point             m_start;
 	bool                        m_boat_checked;
 	std::list<t_adv_map_point>* m_seeds;

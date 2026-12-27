@@ -2,8 +2,10 @@
 #ifndef MENU_COMMANDS_H
 #define MENU_COMMANDS_H
 
-int const k_menu_with_cheats = 109;
-int const k_menu_without_cheats = 133;
+#include "fixed_ints.h"
+
+i32 const k_menu_with_cheats = 109;
+i32 const k_menu_without_cheats = 133;
 
 enum t_menu_command
 {

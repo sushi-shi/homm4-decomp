@@ -2,6 +2,7 @@
 #ifndef PUZZLE_WINDOW_H
 #define PUZZLE_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -22,7 +23,7 @@ class t_text_window;
 class t_puzzle_window : public t_window, public t_adventure_frame_listener
 {
 public:
-	t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_player* player, int color);
+	t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_player* player, i32 color);
 	virtual ~t_puzzle_window();
 
 	virtual void close_dialog();
@@ -32,17 +33,17 @@ protected:
 	void close_click(t_button* button);
 	void display_artifact_location();
 	void obelisk_clicked(t_button* button, t_obelisk_color color); // the button is 0 for the first color
-	void reveal_picture(int count, int* order);                    // the order is not used
+	void reveal_picture(i32 count, i32* order);                    // the order is not used
 
 	t_cached_ptr<t_bitmap_group>          m_bitmaps;
-	int                                   m_alpha; // of the pieces on the map; 0 if they do not fade
+	i32                                   m_alpha; // of the pieces on the map; 0 if they do not fade
 	t_idle_processor*                     m_fader;
 	t_adventure_map*                      m_map;
 	t_cached_ptr<t_bitmap_group>          m_piece_bitmaps;
 	std::vector<t_counted_ptr<t_window> > m_pieces;
 	std::vector<t_blended_bitmap_window*> m_fading_pieces;
 	t_player*                             m_player;
-	int                                   m_color; // that is shown, -1 for none
+	i32                                   m_color; // that is shown, -1 for none
 	t_adventure_treasure_map*             m_treasure_map; // 0 until the place of the artifact is known
 	t_text_window*                        m_text_window;
 };

@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "creature_type.h"
 #include "material_array.h"
 #include "town_building.h"
@@ -16,10 +17,10 @@ struct t_production_option
 	t_material_array const* building_cost; // 0 if the building stands
 	t_town_building         building;
 	t_material_array        cost; // of one creature
-	int                     count;
+	i32                     count;
 	t_hero*                 hero;  // that is for hire, or 0
-	int                     value; // of one creature
-	int                     total_value;
+	i32                     value; // of one creature
+	i32                     total_value;
 	t_creature_type         type; // k_creature_none for a hero
 };
 
@@ -51,6 +52,6 @@ private:
 	t_creature_type m_type;
 };
 
-void get_production_options(t_player* player, std::vector<t_production_option>& options, int count);
+void get_production_options(t_player* player, std::vector<t_production_option>& options, i32 count);
 
 #endif

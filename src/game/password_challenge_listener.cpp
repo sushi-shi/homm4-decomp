@@ -19,7 +19,7 @@ t_password_challenge_listener::~t_password_challenge_listener()
 	get_network_manager()->remove_message_processor(this);
 }
 
-void t_password_challenge_listener::add_player(t_player_color color, unsigned long network_id, std::string const& password)
+void t_password_challenge_listener::add_player(t_player_color color, u32 network_id, std::string const& password)
 {
 	t_entry entry;
 
@@ -75,13 +75,13 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 	{
 		std::string           password;
 		t_player_color        color;
-		unsigned long         player_id;
+		u32         player_id;
 		t_entry_map::iterator entry;
 
 		switch (message->get_type())
 		{
 		case k_message_player_left:
-			player_id = get<unsigned long>(*message);
+			player_id = get<u32>(*message);
 
 			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
 			{
@@ -95,7 +95,7 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 			}
 			break;
 		case k_message_password_entered:
-			color = t_player_color(get<unsigned char>(*message));
+			color = t_player_color(get<u8>(*message));
 			if (!read_string16(*message, password))
 				throw t_streambuf_read_failure();
 			entry = m_entries.find(color);
@@ -111,7 +111,7 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 			{
 				t_counted_ptr<t_network_message> answer = new t_network_message(k_message_wrong_password);
 
-				put<unsigned char>(*answer, color);
+				put<u8>(*answer, color);
 				get_network_manager()->send(entry->second.network_id, answer);
 			}
 			return true;

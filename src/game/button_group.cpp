@@ -32,12 +32,12 @@ void t_button_group::enable(bool enabled)
 		(*current)->enable(enabled);
 }
 
-void t_button_group::enable(int index, bool enabled)
+void t_button_group::enable(i32 index, bool enabled)
 {
 	m_buttons[index]->enable(enabled);
 }
 
-void t_button_group::select(int index)
+void t_button_group::select(i32 index)
 {
 	if (index < 0 || index >= m_buttons.size())
 		return;
@@ -45,7 +45,7 @@ void t_button_group::select(int index)
 }
 
 // Never called.
-void t_button_group::set_visible(int index, bool visible)
+void t_button_group::set_visible(i32 index, bool visible)
 {
 	m_buttons[index]->set_visible(visible);
 }

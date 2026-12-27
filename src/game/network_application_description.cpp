@@ -28,15 +28,15 @@ t_network_application_description::t_network_application_description(std::string
 {
 	initialize(can_migrate_host);
 
-	int length = name.length();
+	i32 length = name.length();
 
-	m_name.reset(new unsigned short[length + 1]);
+	m_name.reset(new u16[length + 1]);
 	std::copy(name.begin(), name.end(), m_name.get());
 	m_name[length] = 0;
 	get_description()->pwszSessionName = m_name.get();
 }
 
-t_network_application_description::t_network_application_description(unsigned long size)
+t_network_application_description::t_network_application_description(u32 size)
 {
 	m_description.reset(new char[size]);
 	memset(m_description.get(), 0, size);
@@ -44,10 +44,10 @@ t_network_application_description::t_network_application_description(unsigned lo
 }
 
 void t_network_application_description::set_application_data(std::string const& map_name, std::string const& map_description,
-                                                             int map_difficulty, bool has_password, int expansion)
+                                                             i32 map_difficulty, bool has_password, i32 expansion)
 {
-	int name_size = map_name.length() + 1;
-	int size = offsetof(t_network_application_data, text) + name_size + map_description.length() + 1;
+	i32 name_size = map_name.length() + 1;
+	i32 size = offsetof(t_network_application_data, text) + name_size + map_description.length() + 1;
 
 	m_application_data.reset(new char[size]);
 
@@ -65,16 +65,16 @@ void t_network_application_description::set_application_data(std::string const& 
 
 void t_network_application_description::set_password(std::string const& password)
 {
-	int length = password.length();
+	i32 length = password.length();
 
-	m_password.reset(new unsigned short[length + 1]);
+	m_password.reset(new u16[length + 1]);
 	std::copy(password.begin(), password.end(), m_password.get());
 	m_password[length] = 0;
 	get_description()->pwszPassword = m_password.get();
 	get_description()->dwFlags |= DPNSESSION_REQUIREPASSWORD;
 }
 
-void t_network_application_description::set_max_players(int max_players)
+void t_network_application_description::set_max_players(i32 max_players)
 {
 	get_description()->dwMaxPlayers = max_players;
 }

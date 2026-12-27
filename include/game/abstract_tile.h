@@ -8,6 +8,7 @@
 #include <streambuf>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "copy_on_write_ptr.h"
 #include "terrain.h"
 
@@ -29,15 +30,15 @@ public:
 	{
 		return static_cast<t_terrain_type>(m_terrain);
 	}
-	int get_terrain_subtype() const
+	i32 get_terrain_subtype() const
 	{
 		return m_terrain_subtype;
 	}
-	unsigned get_id() const // of the mask in its set
+	u32 get_id() const // of the mask in its set
 	{
 		return m_id;
 	}
-	unsigned get_mask_set() const
+	u32 get_mask_set() const
 	{
 		return m_mask_set;
 	}
@@ -46,25 +47,25 @@ public:
 		assert(terrain >= 0 && terrain < k_terrain_count);
 		m_terrain = terrain;
 	}
-	void set_terrain_subtype(int new_subtype)
+	void set_terrain_subtype(i32 new_subtype)
 	{
 		assert(new_subtype >= 0 && new_subtype < k_terrain_subtype_max);
 		m_terrain_subtype = new_subtype;
 	}
-	void set_id(unsigned id)
+	void set_id(u32 id)
 	{
 		m_id = id;
 	}
-	void set_mask_set(unsigned mask_set)
+	void set_mask_set(u32 mask_set)
 	{
 		m_mask_set = mask_set;
 	}
 
 private:
-	unsigned m_terrain : 5;
-	unsigned m_terrain_subtype : 1;
-	unsigned m_id : 9;
-	unsigned m_mask_set : 5;
+	u32 m_terrain : 5;
+	u32 m_terrain_subtype : 1;
+	u32 m_id : 9;
+	u32 m_mask_set : 5;
 };
 
 class t_road_transition
@@ -75,11 +76,11 @@ public:
 	{
 		return static_cast<t_road_type>(m_road_type);
 	}
-	unsigned get_id() const
+	u32 get_id() const
 	{
 		return m_id;
 	}
-	unsigned get_mask_set() const
+	u32 get_mask_set() const
 	{
 		return m_mask_set;
 	}
@@ -88,19 +89,19 @@ public:
 		assert(new_road_type >= 0 && new_road_type < k_road_type_count);
 		m_road_type = new_road_type;
 	}
-	void set_id(unsigned id)
+	void set_id(u32 id)
 	{
 		m_id = id;
 	}
-	void set_mask_set(unsigned mask_set)
+	void set_mask_set(u32 mask_set)
 	{
 		m_mask_set = mask_set;
 	}
 
 private:
-	unsigned short m_road_type : 2;
-	unsigned short m_id : 9;
-	unsigned short m_mask_set : 5;
+	u16 m_road_type : 2;
+	u16 m_id : 9;
+	u16 m_mask_set : 5;
 };
 
 class t_abstract_tile
@@ -112,12 +113,12 @@ public:
 	{
 	}
 
-	t_skill_mastery get_anti_stealth(int team_num) const;
+	t_skill_mastery get_anti_stealth(i32 team_num) const;
 	t_road_type     get_road_type() const
 	{
 		return static_cast<t_road_type>(m_road_type);
 	}
-	t_road_transition const& get_road_transition(int transition_num) const
+	t_road_transition const& get_road_transition(i32 transition_num) const
 	{
 		assert(transition_num >= 0 && transition_num < m_transition_info_ptr->road_vector.size());
 		return m_transition_info_ptr->road_vector[transition_num];
@@ -126,7 +127,7 @@ public:
 	{
 		return m_transition_info_ptr->road_vector;
 	}
-	int get_road_transition_count() const
+	i32 get_road_transition_count() const
 	{
 		return m_transition_info_ptr->road_vector.size();
 	}
@@ -138,16 +139,16 @@ public:
 	{
 		return static_cast<t_terrain_type>(m_terrain);
 	}
-	int get_terrain_subtype() const
+	i32 get_terrain_subtype() const
 	{
 		return m_terrain_subtype;
 	}
-	t_terrain_transition const& get_terrain_transition(int transition_num) const
+	t_terrain_transition const& get_terrain_transition(i32 transition_num) const
 	{
 		assert(transition_num >= 0 && transition_num < m_transition_info_ptr->terrain_vector.size());
 		return m_transition_info_ptr->terrain_vector[transition_num];
 	}
-	int get_terrain_transition_count() const
+	i32 get_terrain_transition_count() const
 	{
 		return m_transition_info_ptr->terrain_vector.size();
 	}
@@ -155,9 +156,9 @@ public:
 	{
 		return m_transition_info_ptr->terrain_vector;
 	}
-	t_tile_visibility get_visibility(int team_num) const;
-	bool              read(std::streambuf& stream, int version);
-	void              set_anti_stealth(int team_num, t_skill_mastery level);
+	t_tile_visibility get_visibility(i32 team_num) const;
+	bool              read(std::streambuf& stream, i32 version);
+	void              set_anti_stealth(i32 team_num, t_skill_mastery level);
 	void              set_road_type(t_road_type new_road_type)
 	{
 		assert(new_road_type >= 0 && new_road_type < k_road_type_count);
@@ -177,15 +178,15 @@ public:
 		assert(new_terrain >= 0 && new_terrain < k_terrain_count);
 		m_terrain = new_terrain;
 	}
-	void set_terrain_subtype(int new_subtype)
+	void set_terrain_subtype(i32 new_subtype)
 	{
 		assert(new_subtype >= 0 && new_subtype < k_terrain_subtype_max);
 		m_terrain_subtype = new_subtype;
 	}
-	void set_visibility(int team_num, t_tile_visibility visibility, t_skill_mastery anti_stealth);
+	void set_visibility(i32 team_num, t_tile_visibility visibility, t_skill_mastery anti_stealth);
 	// Takes the transitions out of the vectors, which are empty afterwards.
 	void swap_transition_vectors(std::vector<t_terrain_transition>& terrain_transitions,
-	                             std::vector<t_road_transition>&    road_transitions);
+                              std::vector<t_road_transition>&    road_transitions);
 	bool write(std::streambuf& stream) const;
 	// The rock covers only a part of the tile.
 	bool has_rock_terrain_transition() const
@@ -205,14 +206,14 @@ private:
 		std::vector<t_road_transition>    road_vector;
 	};
 
-	static unsigned long compute_default_visibility_data();
+	static u32 compute_default_visibility_data();
 
-	unsigned                               m_terrain : 5;
-	unsigned                               m_terrain_subtype : 1;
-	unsigned                               m_road_type : 2;
-	unsigned                               m_rock_terrain_type : 2;
-	unsigned                               m_has_rock_terrain_transition : 1;
-	unsigned                               m_visibility_data : 21;
+	u32                               m_terrain : 5;
+	u32                               m_terrain_subtype : 1;
+	u32                               m_road_type : 2;
+	u32                               m_rock_terrain_type : 2;
+	u32                               m_has_rock_terrain_transition : 1;
+	u32                               m_visibility_data : 21;
 	t_copy_on_write_ptr<t_transition_info> m_transition_info_ptr;
 };
 
@@ -228,9 +229,9 @@ inline void t_abstract_tile::swap_transition_vectors(std::vector<t_terrain_trans
 	m_transition_info_ptr = info;
 }
 
-int compute_edge_light(int left_height, int right_height);
+i32 compute_edge_light(i32 left_height, i32 right_height);
 
-int const k_max_tile_vertex_height = USHRT_MAX;
+i32 const k_max_tile_vertex_height = USHRT_MAX;
 
 class t_abstract_tile_vertex
 {
@@ -238,25 +239,25 @@ public:
 	t_abstract_tile_vertex()
 		: m_height(0)
 	{
-		static int const k_default_light = compute_default_light();
+		static i32 const k_default_light = compute_default_light();
 
 		m_light = k_default_light;
 	}
 
-	int get_height() const
+	i32 get_height() const
 	{
 		return m_height;
 	}
-	int get_light() const
+	i32 get_light() const
 	{
 		return m_light;
 	}
-	void set_height(int new_height)
+	void set_height(i32 new_height)
 	{
 		assert(new_height >= 0 && new_height <= k_max_tile_vertex_height);
 		m_height = new_height;
 	}
-	void set_light(int light)
+	void set_light(i32 light)
 	{
 		m_light = light;
 	}
@@ -266,11 +267,11 @@ protected:
 	{
 	}
 
-	unsigned short m_height;
-	unsigned short m_light;
+	u16 m_height;
+	u16 m_light;
 
 private:
-	static int compute_default_light();
+	static i32 compute_default_light();
 };
 
 #endif

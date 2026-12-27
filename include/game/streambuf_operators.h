@@ -9,6 +9,8 @@
 #include <ios>
 #include <streambuf>
 
+#include "fixed_ints.h"
+
 class t_streambuf_read_failure : public std::exception
 {
 public:
@@ -22,17 +24,17 @@ public:
 };
 
 // Both return the number of bytes that were read or written.
-inline int read(std::streambuf& stream, void* data, int size)
+inline i32 read(std::streambuf& stream, void* data, i32 size)
 {
 	return stream.sgetn(static_cast<char*>(data), size);
 }
 
-inline int write(std::streambuf& stream, void const* data, int size)
+inline i32 write(std::streambuf& stream, void const* data, i32 size)
 {
 	return stream.sputn(static_cast<char const*>(data), size);
 }
 
-inline int tell(std::streambuf& stream)
+inline i32 tell(std::streambuf& stream)
 {
 	return stream.pubseekoff(0, std::ios::cur);
 }
@@ -58,27 +60,27 @@ bool read_string16(std::streambuf& stream, std::string& result);
 
 inline bool write_string16(std::streambuf& stream, std::string const& value)
 {
-	unsigned short length = value.length();
+	u16 length = value.length();
 
 	return write(stream, &length, sizeof(length)) == sizeof(length)
 	    && write(stream, value.data(), length) == length;
 }
 
-inline std::streambuf& operator>>(std::streambuf& stream, unsigned char& value)
+inline std::streambuf& operator>>(std::streambuf& stream, u8& value)
 {
 	if (read(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_read_failure();
 	return stream;
 }
 
-inline std::streambuf& operator>>(std::streambuf& stream, unsigned short& value)
+inline std::streambuf& operator>>(std::streambuf& stream, u16& value)
 {
 	if (read(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_read_failure();
 	return stream;
 }
 
-inline std::streambuf& operator>>(std::streambuf& stream, int& value)
+inline std::streambuf& operator>>(std::streambuf& stream, i32& value)
 {
 	if (read(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_read_failure();
@@ -99,35 +101,35 @@ inline std::streambuf& operator>>(std::streambuf& stream, std::string& value)
 	return stream;
 }
 
-inline std::streambuf& operator>>(std::streambuf& stream, unsigned long& value)
+inline std::streambuf& operator>>(std::streambuf& stream, u32& value)
 {
 	if (read(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_read_failure();
 	return stream;
 }
 
-inline std::streambuf& operator<<(std::streambuf& stream, unsigned char const& value)
+inline std::streambuf& operator<<(std::streambuf& stream, u8 const& value)
 {
 	if (write(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_write_failure();
 	return stream;
 }
 
-inline std::streambuf& operator<<(std::streambuf& stream, unsigned short const& value)
+inline std::streambuf& operator<<(std::streambuf& stream, u16 const& value)
 {
 	if (write(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_write_failure();
 	return stream;
 }
 
-inline std::streambuf& operator<<(std::streambuf& stream, int const& value)
+inline std::streambuf& operator<<(std::streambuf& stream, i32 const& value)
 {
 	if (write(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_write_failure();
 	return stream;
 }
 
-inline std::streambuf& operator<<(std::streambuf& stream, unsigned int const& value)
+inline std::streambuf& operator<<(std::streambuf& stream, u32 const& value)
 {
 	if (write(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_write_failure();
@@ -148,7 +150,7 @@ inline std::streambuf& operator<<(std::streambuf& stream, std::string const& val
 	return stream;
 }
 
-inline std::streambuf& operator<<(std::streambuf& stream, unsigned long const& value)
+inline std::streambuf& operator<<(std::streambuf& stream, u32 const& value)
 {
 	if (write(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_write_failure();

@@ -29,7 +29,7 @@ void copy_action(t_combat_actor_model_definition& definition, t_combat_actor_act
 		sequence_names[direction] = definition.get_sequence_name(source, direction);
 		if (!sequence_names[direction].empty())
 		{
-			int position = sequence_names[direction].find(source_name);
+			i32 position = sequence_names[direction].find(source_name);
 
 			if (position != -1)
 				sequence_names[direction].replace(position, source_name.length(), destination_name);
@@ -49,33 +49,33 @@ bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 {
 	try
 	{
-		int version = get<unsigned short>(stream);
+		i32 version = get<u16>(stream);
 
 		if (version < 0 || version > 6)
 			return false;
 
-		int footprint_size = get<unsigned char>(stream);
+		i32 footprint_size = get<u8>(stream);
 
 		if (version < 1)
 			footprint_size = 0;
 		definition.set_footprint_size(footprint_size);
 
-		int height;
+		i32 height;
 
 		if (version >= 2)
-			height = get<unsigned char>(stream);
+			height = get<u8>(stream);
 		else
 			height = 0;
 
-		int prewalk_length;
-		int walk_length;
-		int postwalk_length;
+		i32 prewalk_length;
+		i32 walk_length;
+		i32 postwalk_length;
 
 		if (version >= 3)
 		{
-			prewalk_length = get<unsigned short>(stream);
-			walk_length = get<unsigned short>(stream);
-			postwalk_length = get<unsigned short>(stream);
+			prewalk_length = get<u16>(stream);
+			walk_length = get<u16>(stream);
+			postwalk_length = get<u16>(stream);
 		}
 		else
 		{
@@ -109,18 +109,18 @@ bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 		}
 
 		std::string action_name;
-		int         action_count = get<unsigned short>(stream);
+		i32         action_count = get<u16>(stream);
 
 		while (action_count > 0)
 		{
 			action_count--;
 			stream >> action_name;
 
-			int frames_per_second = get<unsigned char>(stream);
-			int key_frame = 0;
+			i32 frames_per_second = get<u8>(stream);
+			i32 key_frame = 0;
 
 			if (version >= 5)
-				key_frame = get<unsigned char>(stream);
+				key_frame = get<u8>(stream);
 
 			std::string sequence_names[k_direction_count];
 
@@ -157,18 +157,18 @@ bool write(std::streambuf& stream, t_combat_actor_model_definition const& defini
 {
 	try
 	{
-		put<unsigned short>(stream, 6);
-		put<unsigned char>(stream, definition.get_footprint_size());
-		put<unsigned char>(stream, definition.get_height());
-		put<unsigned short>(stream, definition.get_prewalk_length());
-		put<unsigned short>(stream, definition.get_walk_length());
-		put<unsigned short>(stream, definition.get_postwalk_length());
+		put<u16>(stream, 6);
+		put<u8>(stream, definition.get_footprint_size());
+		put<u8>(stream, definition.get_height());
+		put<u16>(stream, definition.get_prewalk_length());
+		put<u16>(stream, definition.get_walk_length());
+		put<u16>(stream, definition.get_postwalk_length());
 
 		t_direction missile_direction;
 
 		for (missile_direction = t_direction(0); missile_direction < k_direction_count; enum_incr(missile_direction))
 			write(stream, &definition.get_missile_origin(missile_direction), sizeof(t_map_point_3d));
-		put<unsigned short>(stream, k_combat_actor_action_count);
+		put<u16>(stream, k_combat_actor_action_count);
 
 		t_combat_actor_action_id action;
 		t_direction              direction;
@@ -176,8 +176,8 @@ bool write(std::streambuf& stream, t_combat_actor_model_definition const& defini
 		for (action = t_combat_actor_action_id(0); action < k_combat_actor_action_count; enum_incr(action))
 		{
 			stream << get_combat_actor_action_name(action);
-			put<unsigned char>(stream, definition.get_frames_per_second(action));
-			put<unsigned char>(stream, definition.get_key_frame(action));
+			put<u8>(stream, definition.get_frames_per_second(action));
+			put<u8>(stream, definition.get_key_frame(action));
 			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 				stream << definition.get_sequence_name(action, direction);
 		}

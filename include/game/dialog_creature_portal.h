@@ -3,6 +3,7 @@
 #ifndef DIALOG_CREATURE_PORTAL_H
 #define DIALOG_CREATURE_PORTAL_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "button_group.h"
 #include "cached_ptr.h"
@@ -18,7 +19,7 @@ class t_dialog_creature_portal : public t_recruit_dialog
 {
 public:
 	t_dialog_creature_portal(t_window* parent, t_adventure_frame* frame, t_town* town, t_material_array const& funds,
-	                         int discount);
+                          i32 discount);
 
 protected:
 	void select_creature(t_button* button, t_creature_type type);
@@ -26,7 +27,7 @@ protected:
 	t_town*                      m_town;
 	t_cached_ptr<t_bitmap_group> m_button_bitmaps;
 	t_button_group               m_buttons;
-	int                          m_discount; // in percent
+	i32                          m_discount; // in percent
 };
 
 #endif

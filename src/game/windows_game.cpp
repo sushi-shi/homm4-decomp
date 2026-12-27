@@ -34,12 +34,12 @@
 #include <sys/stat.h>
 
 // Windows are painted in pieces of this size.
-int const k_paint_buffer_width = 400;
-int const k_paint_buffer_height = 300;
+i32 const k_paint_buffer_width = 400;
+i32 const k_paint_buffer_height = 300;
 
 struct t_key_code_pair
 {
-	int        windows_key;
+	i32        windows_key;
 	t_key_code code;
 };
 
@@ -51,7 +51,7 @@ static HWND g_main_window = 0;
 
 static HACCEL g_accelerators = 0;
 
-static int g_show_command = 0;
+static i32 g_show_command = 0;
 
 static bool g_mouse_is_captured = false;
 
@@ -75,7 +75,7 @@ static bool g_desktop_has_changed = false; // the surfaces have to be made again
 
 static bool g_drag_may_begin = false; // the left button went down and the mouse has not moved since
 
-static t_shared_ptr<t_dib_section<unsigned short> > g_paint_buffer;
+static t_shared_ptr<t_dib_section<u16> > g_paint_buffer;
 
 static t_screen_point g_back_buffer_size;
 
@@ -85,7 +85,7 @@ static t_screen_point g_desktop_size;
 
 static bool g_is_inactive = true;
 
-static int g_desktop_color_bits = 16;
+static i32 g_desktop_color_bits = 16;
 
 t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count] = {
 	{ 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false }
@@ -382,7 +382,7 @@ void clear_pending_messages()
 	g_ignore_input = false;
 }
 
-t_windows_game::t_windows_game(std::string const& name, int icon, int menu)
+t_windows_game::t_windows_game(std::string const& name, i32 icon, i32 menu)
 {
 	m_name = name;
 	m_icon = icon;
@@ -390,7 +390,7 @@ t_windows_game::t_windows_game(std::string const& name, int icon, int menu)
 	g_windows_game = this;
 }
 
-void t_windows_game::load_menu(int id)
+void t_windows_game::load_menu(i32 id)
 {
 	HMENU old_menu = GetMenu(g_main_window);
 	HMENU menu = LoadMenu(g_instance, MAKEINTRESOURCE(id));
@@ -402,7 +402,7 @@ void t_windows_game::load_menu(int id)
 	}
 }
 
-void check_menu_item(int id, bool checked)
+void check_menu_item(i32 id, bool checked)
 {
 	HMENU menu = GetMenu(g_main_window);
 
@@ -412,7 +412,7 @@ void check_menu_item(int id, bool checked)
 		CheckMenuItem(menu, id, MF_UNCHECKED);
 }
 
-void enable_menu_item(int id, bool enabled)
+void enable_menu_item(i32 id, bool enabled)
 {
 	HMENU menu = GetMenu(g_main_window);
 
@@ -464,7 +464,7 @@ void process_message()
 
 	paint_windows();
 
-	unsigned long time = g_windows_game->idle();
+	u32 time = g_windows_game->idle();
 
 	if (!processed)
 		DWORD result = MsgWaitForMultipleObjects(0, 0, FALSE, time, QS_ALLEVENTS); // Never read
@@ -493,7 +493,7 @@ t_screen_point get_desktop_size()
 	return g_desktop_size;
 }
 
-static void handle_move(int x, int y)
+static void handle_move(i32 x, i32 y)
 {
 	t_window* main_window = t_window::get_main_window();
 
@@ -508,7 +508,7 @@ static void handle_move(int x, int y)
 	ClientToScreen(g_main_window, &origin);
 	GetClientRect(g_main_window, &client_rect);
 	DEBUG_MESSAGE(format_string("handle_move: %i, %i, %i, %i, %i, %i\n", origin.x, origin.y, client_rect.left,
-	                            client_rect.top, client_rect.right, client_rect.bottom).c_str());
+                             client_rect.top, client_rect.right, client_rect.bottom).c_str());
 	if (client_rect.left == 0 && client_rect.right == 0 && client_rect.top == 0 && client_rect.bottom == 0)
 		return;
 	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + client_rect.right, origin.y + client_rect.bottom));
@@ -694,7 +694,7 @@ static void create_back_buffer()
 	{
 		if (GetClientRect(g_main_window, &rect))
 			DEBUG_MESSAGE(format_string("create_back_buffer: %i, %i, %i, %i\n", rect.left, rect.top, rect.right,
-			                            rect.bottom).c_str());
+                               rect.bottom).c_str());
 	}
 	set_capabilities(description, DDSCAPS_OFFSCREENPLAIN | DDSCAPS_VIDEOMEMORY);
 	set_size(description, rect.right, rect.bottom);
@@ -705,7 +705,7 @@ static void create_back_buffer()
 		g_back_buffer = 0;
 }
 
-static void change_frame_size(int width, int height)
+static void change_frame_size(i32 width, i32 height)
 {
 	if (g_back_buffer == 0)
 		return;
@@ -717,7 +717,7 @@ static void change_frame_size(int width, int height)
 	}
 }
 
-static void handle_size(int type, int width, int height)
+static void handle_size(i32 type, i32 width, i32 height)
 {
 	if (type == SIZE_MINIMIZED)
 		return;
@@ -736,16 +736,16 @@ static void handle_size(int type, int width, int height)
 	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + width, origin.y + height));
 }
 
-int const k_windows_key_count = 256;
+i32 const k_windows_key_count = 256;
 
 // Retail bug: the codes from 32 to 127 are taken for those of characters before the table is
 // asked. So on the number pad minus counts as the point, the point as the slash, and the slash as
 // a key that does not exist.
-static t_key_code translate_key_code(int windows_key)
+static t_key_code translate_key_code(i32 windows_key)
 {
 	static t_key_code key_codes[k_windows_key_count];
 	static bool is_initialized = false;
-	int         i;
+	i32         i;
 
 	if (windows_key < 0 || windows_key >= k_windows_key_count)
 		return k_key_none;
@@ -980,7 +980,7 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 	return DefWindowProc(window, message, w_param, l_param);
 }
 
-static ATOM register_window_class(HINSTANCE instance, char const* name, int icon, int menu)
+static ATOM register_window_class(HINSTANCE instance, char const* name, i32 icon, i32 menu)
 {
 	WNDCLASSEX window_class;
 	HCURSOR    cursor = static_cast<HCURSOR>(
@@ -992,7 +992,7 @@ static ATOM register_window_class(HINSTANCE instance, char const* name, int icon
 		void* message = 0;
 
 		FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, 0,
-		              GetLastError(), 0, reinterpret_cast<char*>(&message), 0, 0);
+                GetLastError(), 0, reinterpret_cast<char*>(&message), 0, 0);
 
 		std::string text("LoadImage: ");
 
@@ -1022,8 +1022,8 @@ void t_windows_game::create_window()
 {
 	register_window_class(g_instance, m_name.c_str(), m_icon, m_menu);
 	g_main_window = CreateWindow(m_name.c_str(), get_main_window_caption().c_str(),
-	                             WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, 0, 0,
-	                             g_instance, 0);
+                              WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, 0, 0,
+                              g_instance, 0);
 	g_accelerators = LoadAccelerators(g_instance, reinterpret_cast<char const*>(m_menu));
 }
 
@@ -1051,7 +1051,7 @@ bool create_mutex()
 static void read_product_version()
 {
 	t_owned_array<char> file_name;
-	int                 size = 127;
+	i32                 size = 127;
 
 	do
 	{
@@ -1074,7 +1074,7 @@ static void read_product_version()
 	UINT  length;
 
 	if (!VerQueryValue(info.get(), g_unicode_version_name, &text, &length)
-	    && !VerQueryValue(info.get(), g_ansi_version_name, &text, &length))
+     && !VerQueryValue(info.get(), g_ansi_version_name, &text, &length))
 		return;
 	if (text == 0)
 		return;
@@ -1085,7 +1085,7 @@ static void read_product_version()
 static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* context)
 {
 	if ((mode->dwWidth != 800 || mode->dwHeight != 600) && (mode->dwWidth != 1024 || mode->dwHeight != 768)
-	    && (mode->dwWidth != 1280 || mode->dwHeight != 1024))
+     && (mode->dwWidth != 1280 || mode->dwHeight != 1024))
 		return DDENUMRET_OK;
 
 	DDPIXELFORMAT format = mode->ddpfPixelFormat;
@@ -1093,7 +1093,7 @@ static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* contex
 	if (format.dwRGBBitCount != 16)
 		return DDENUMRET_OK;
 
-	int i;
+	i32 i;
 
 	set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
 	for (i = 0; i < k_game_graphics_mode_count; i++)
@@ -1196,9 +1196,9 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR comman
 	create_surfaces();
 	set_pixel_masks(g_direct_draw, g_primary_surface);
 	g_direct_paint_buffer.reset(new t_direct_surface_16(k_paint_buffer_width, k_paint_buffer_height, g_direct_draw,
-	                                                    g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask));
-	g_paint_buffer = new t_dib_section<unsigned short>(k_paint_buffer_width, k_paint_buffer_height, g_red_16_bit_mask,
-	                                                   g_green_16_bit_mask, g_blue_16_bit_mask);
+                                                     g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask));
+	g_paint_buffer = new t_dib_section<u16>(k_paint_buffer_width, k_paint_buffer_height, g_red_16_bit_mask,
+                                         g_green_16_bit_mask, g_blue_16_bit_mask);
 	g_windows_game->run();
 	timeEndPeriod(1);
 	return 0;
@@ -1214,7 +1214,7 @@ t_screen_rect get_main_window_rect()
 	ClientToScreen(g_main_window, &origin);
 	GetClientRect(g_main_window, &rect);
 	DEBUG_MESSAGE(format_string("get_main_window_rect: %i, %i, %i, %i, %i, %i\n", origin.x, origin.y, rect.left,
-	                            rect.top, rect.right, rect.bottom).c_str());
+                             rect.top, rect.right, rect.bottom).c_str());
 	return t_screen_rect(origin.x, origin.y, origin.x + rect.right, origin.y + rect.bottom);
 }
 
@@ -1236,7 +1236,7 @@ void get_main_window_visible_rects(std::vector<t_screen_rect>& rects)
 
 	RGNDATA* data = static_cast<RGNDATA*>(malloc(size));
 	RECT*    visible_rects;
-	int      i;
+	i32      i;
 
 	g_clipper->GetClipList(&windows_rect, data, &size);
 	visible_rects = reinterpret_cast<RECT*>(data->Buffer);
@@ -1272,19 +1272,19 @@ void paint_window(t_window* window, t_screen_point origin, t_screen_rect const& 
 		return;
 	if (g_paint_directly)
 	{
-		int                    width = g_direct_paint_buffer->get_width();
-		int                    height = g_direct_paint_buffer->get_height();
+		i32                    width = g_direct_paint_buffer->get_width();
+		i32                    height = g_direct_paint_buffer->get_height();
 		t_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
-		                               t_screen_rect(0, 0, width, height));
+                                 t_screen_rect(0, 0, width, height));
 
 		paint_window(window, surface, rect);
 	}
 	else
 	{
-		int                    width = g_paint_buffer->get_width();
-		int                    height = g_paint_buffer->get_height();
+		i32                    width = g_paint_buffer->get_width();
+		i32                    height = g_paint_buffer->get_height();
 		t_window_paint_surface surface(g_paint_origin, g_paint_surface, origin, t_screen_rect(0, 0, width, height),
-		                               g_paint_buffer);
+                                 g_paint_buffer);
 
 		paint_window(window, surface, rect);
 	}
@@ -1316,19 +1316,19 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 		return;
 	if (g_paint_directly)
 	{
-		int                             width = g_direct_paint_buffer->get_width();
-		int                             height = g_direct_paint_buffer->get_height();
+		i32                             width = g_direct_paint_buffer->get_width();
+		i32                             height = g_direct_paint_buffer->get_height();
 		t_buffered_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(),
-		                                        origin, t_screen_rect(0, 0, width, height));
+                                          origin, t_screen_rect(0, 0, width, height));
 
 		paint_transparency(window, surface, rect);
 	}
 	else
 	{
-		int                             width = g_paint_buffer->get_width();
-		int                             height = g_paint_buffer->get_height();
+		i32                             width = g_paint_buffer->get_width();
+		i32                             height = g_paint_buffer->get_height();
 		t_buffered_window_paint_surface surface(g_paint_origin, g_paint_surface, origin,
-		                                        t_screen_rect(0, 0, width, height), g_paint_buffer);
+                                          t_screen_rect(0, 0, width, height), g_paint_buffer);
 
 		paint_transparency(window, surface, rect);
 	}
@@ -1396,7 +1396,7 @@ static void release_surfaces()
 }
 
 // A window may only be shown on a desktop that is large enough and has more than 256 colors.
-void set_resolution(int width, int height, bool repaint, bool full_screen)
+void set_resolution(i32 width, i32 height, bool repaint, bool full_screen)
 {
 	if (width == g_resolution.x && height == g_resolution.y && full_screen == g_full_screen && !g_desktop_has_changed)
 		return;
@@ -1456,11 +1456,11 @@ void set_resolution(int width, int height, bool repaint, bool full_screen)
 	{
 		AdjustWindowRectEx(&rect, WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_VISIBLE, TRUE, 0);
 
-		int window_width = rect.right - rect.left;
-		int window_height = rect.bottom - rect.top;
+		i32 window_width = rect.right - rect.left;
+		i32 window_height = rect.bottom - rect.top;
 
-		int x = GetSystemMetrics(SM_CXSCREEN) / 2 - window_width / 2;
-		int y = GetSystemMetrics(SM_CYSCREEN) / 2 - window_height / 2;
+		i32 x = GetSystemMetrics(SM_CXSCREEN) / 2 - window_width / 2;
+		i32 y = GetSystemMetrics(SM_CYSCREEN) / 2 - window_height / 2;
 
 		window_rect.left = x;
 		window_rect.top = y;
@@ -1517,7 +1517,7 @@ std::string get_product_version()
 
 void create_empty_file(std::string const& name)
 {
-	int file = _open(name.c_str(), _O_CREAT | _O_EXCL | _O_RDWR, _S_IREAD | _S_IWRITE);
+	i32 file = _open(name.c_str(), _O_CREAT | _O_EXCL | _O_RDWR, _S_IREAD | _S_IWRITE);
 
 	if (file >= 0)
 		_close(file);

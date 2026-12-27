@@ -18,8 +18,8 @@
 
 namespace
 {
-	int const k_sound_range = 12; // in cells
-	int const k_minimized_volume = -9990;
+	i32 const k_sound_range = 12; // in cells
+	i32 const k_minimized_volume = -9990;
 
 	// Ours, not proven: that t_managed_sound_iterator is declared here.
 	typedef std::vector<t_counted_ptr<t_managed_sound> > t_managed_sound_list;
@@ -30,9 +30,9 @@ namespace
 	{
 	public:
 		t_cached_ptr<t_sound> get_sound(t_qualified_adv_object_type const& type, t_adv_object_type_properties const& properties,
-		                                t_sound_cache const& default_sound);
+                                  t_sound_cache const& default_sound);
 		t_cached_ptr<t_sound> get_major_sound(t_qualified_adv_object_type const& type, t_sound_cache& minor_sound,
-		                                      t_sound_cache const& default_sound);
+                                        t_sound_cache const& default_sound);
 
 	private:
 		t_sound_cache              m_sound;
@@ -114,14 +114,14 @@ namespace
 	// cells. It ends only beyond k_sound_range.
 	void play_sounds_for_nearby_adventure_objects(t_level_map_point_2d point, t_adventure_map const& map)
 	{
-		for (int i = 0; i < k_sound_range; i++)
-			for (int j = 0; j < k_sound_range; j++)
+		for (i32 i = 0; i < k_sound_range; i++)
+			for (i32 j = 0; j < k_sound_range; j++)
 			{
-				int row_offset = i - k_sound_range / 2;
-				int column_offset = j - k_sound_range / 2;
-				int row = point.row + row_offset;
-				int column = point.column + column_offset;
-				int distance = column_offset * column_offset + row_offset * row_offset;
+				i32 row_offset = i - k_sound_range / 2;
+				i32 column_offset = j - k_sound_range / 2;
+				i32 row = point.row + row_offset;
+				i32 column = point.column + column_offset;
+				i32 distance = column_offset * column_offset + row_offset * row_offset;
 
 				if (distance <= k_sound_range * k_sound_range)
 				{
@@ -132,9 +132,9 @@ namespace
 
 					t_abstract_adventure_tile const& tile = map.get_tile(position);
 
-					for (int k = 0; k < tile.get_intersecting_object_count(); k++)
+					for (i32 k = 0; k < tile.get_intersecting_object_count(); k++)
 					{
-						int id = tile.get_intersecting_object_id(k);
+						i32 id = tile.get_intersecting_object_id(k);
 
 						if (id != -1)
 						{
@@ -337,7 +337,7 @@ void stop_owner_sound(t_adventure_object const* object)
 }
 
 t_counted_ptr<t_managed_sound> play_adventure_sound(t_adventure_object const& owner, t_cached_ptr<t_sound> sound,
-                                                    t_level_map_point_2d const& position, int volume, bool fade_in)
+                                                    t_level_map_point_2d const& position, i32 volume, bool fade_in)
 {
 	for (t_managed_sound_iterator i = active_sounds.begin(); i != active_sounds.end(); ++i)
 	{
@@ -360,21 +360,21 @@ t_counted_ptr<t_managed_sound> play_adventure_sound(t_adventure_object const& ow
 	return 0;
 }
 
-int update_sound(t_level_map_point_2d point, t_managed_sound* sound, bool at_once)
+i32 update_sound(t_level_map_point_2d point, t_managed_sound* sound, bool at_once)
 {
 	t_level_map_point_2d const& position = sound->get_position();
-	int                         distance = 0;
+	i32                         distance = 0;
 
 	if (point.level == position.level && sound->get_sound_ptr()->is_playing())
 	{
-		int row = point.row - position.row;
-		int column = point.column - position.column;
+		i32 row = point.row - position.row;
+		i32 column = point.column - position.column;
 
 		distance = row * row + column * column;
 		if (distance <= k_sound_range * k_sound_range)
 		{
-			int volume = static_cast<int>((get_sound_volume() - k_silent)
-			                              * (1.0f - distance / static_cast<float>(k_sound_range * k_sound_range)))
+			i32 volume = static_cast<i32>((get_sound_volume() - k_silent)
+                                 * (1.0f - distance / static_cast<float>(k_sound_range * k_sound_range)))
 			             + k_silent;
 
 			sound->set_former_volume(volume);
@@ -400,7 +400,7 @@ void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map
 
 		if (sound != 0)
 		{
-			int                         distance = update_sound(point, sound, false);
+			i32                         distance = update_sound(point, sound, false);
 			t_level_map_point_2d const& position = sound->get_position();
 
 			if (!sound->get_sound_ptr()->is_playing() || point.level != position.level || distance > k_sound_range * k_sound_range)

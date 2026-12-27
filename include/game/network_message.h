@@ -2,6 +2,7 @@
 #ifndef NETWORK_MESSAGE_H
 #define NETWORK_MESSAGE_H
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "memory_buffer.h"
 
@@ -81,15 +82,15 @@ enum t_network_message_type
 class t_network_message : public t_counted_object, public t_memory_buffer
 {
 public:
-	t_network_message(void const* data, int size); // one that has arrived
+	t_network_message(void const* data, i32 size); // one that has arrived
 	t_network_message(t_network_message_type type);
 
-	int           get_type(); // reads it from the message
-	unsigned long get_sender_id() const; // the number of the computer
-	void          set_sender_id(unsigned long sender_id);
+	i32           get_type(); // reads it from the message
+	u32 get_sender_id() const; // the number of the computer
+	void          set_sender_id(u32 sender_id);
 
 private:
-	unsigned long m_sender_id;
+	u32 m_sender_id;
 };
 
 #endif

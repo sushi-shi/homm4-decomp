@@ -11,9 +11,9 @@ t_network_player_map::t_network_player_map()
 
 t_network_player_map::t_network_player_map(t_player_setup const* setups)
 {
-	unsigned long local_id = get_network_manager()->get_local_player_id();
+	u32 local_id = get_network_manager()->get_local_player_id();
 
-	for (int i = 0; i < k_max_players; i++)
+	for (i32 i = 0; i < k_max_players; i++)
 	{
 		if (setups[i].network_id == 0 || setups[i].network_id == local_id)
 			continue;
@@ -21,7 +21,7 @@ t_network_player_map::t_network_player_map(t_player_setup const* setups)
 	}
 }
 
-unsigned long t_network_player_map::get_network_id(t_player_color color) const
+u32 t_network_player_map::get_network_id(t_player_color color) const
 {
 	const_iterator id = find(color);
 

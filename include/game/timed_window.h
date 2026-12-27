@@ -3,6 +3,7 @@
 #ifndef TIMED_WINDOW_H
 #define TIMED_WINDOW_H
 
+#include "fixed_ints.h"
 #include "handler.h"
 #include "idle_processor.h"
 #include "screen_point.h"
@@ -12,7 +13,7 @@
 class t_timed_window : public t_window, public t_idle_processor
 {
 public:
-	t_timed_window(t_screen_point point, t_window* parent, int duration, t_screen_point drift, int drift_delay);
+	t_timed_window(t_screen_point point, t_window* parent, i32 duration, t_screen_point drift, i32 drift_delay);
 
 	t_screen_point const& get_drift() const
 	{
@@ -37,11 +38,11 @@ protected:
 	virtual void on_idle();
 
 	t_screen_point         m_drift; // how far the window moves at a time
-	int                    m_drift_delay;
+	i32                    m_drift_delay;
 	t_handler_1<t_window*> m_end_handler;
-	int                    m_duration; // what is left of it
-	unsigned long          m_last_drift_time;
-	unsigned long          m_last_time;
+	i32                    m_duration; // what is left of it
+	u32          m_last_drift_time;
+	u32          m_last_time;
 };
 
 #endif

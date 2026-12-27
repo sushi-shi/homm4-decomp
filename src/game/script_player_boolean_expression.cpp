@@ -25,8 +25,8 @@ bool t_script_player_boolean_expression::evaluate(t_expression_context_town cons
 	assert(context.adventure_map != 0);
 
 	t_player const* player = select_player_by_target(get_target(), context.adventure_map, context.object,
-	                                                 context.army != 0 ? context.army->get_owner() : 0,
-	                                                 context.other_player);
+                                                  context.army != 0 ? context.army->get_owner() : 0,
+                                                  context.other_player);
 
 	return do_evaluate(context.adventure_map, player);
 }
@@ -90,15 +90,15 @@ bool t_script_player_is_alignment::do_evaluate(t_adventure_map const* map, t_pla
 	return player->get_alignment() == get_alignment();
 }
 
-bool t_script_player_is_alignment::read_from_map(std::streambuf& stream, int version)
+bool t_script_player_is_alignment::read_from_map(std::streambuf& stream, i32 version)
 {
 	if (!t_script_player_boolean_expression::read_from_map(stream, version))
 		return false;
-	m_alignment = static_cast<t_town_type>(get<unsigned char>(stream));
+	m_alignment = static_cast<t_town_type>(get<u8>(stream));
 	return m_alignment >= 0 && m_alignment < k_town_type_count;
 }
 
-bool t_script_player_is_alignment::read(std::streambuf& stream, int version)
+bool t_script_player_is_alignment::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_player_boolean_expression::read(stream, version))
 		return false;
@@ -124,15 +124,15 @@ bool t_script_player_is_color::do_evaluate(t_adventure_map const* map, t_player 
 	return player->get_color() == color;
 }
 
-bool t_script_player_is_color::read_from_map(std::streambuf& stream, int version)
+bool t_script_player_is_color::read_from_map(std::streambuf& stream, i32 version)
 {
 	if (!t_script_player_boolean_expression::read_from_map(stream, version))
 		return false;
-	m_color = static_cast<t_player_color>(get<unsigned char>(stream));
+	m_color = static_cast<t_player_color>(get<u8>(stream));
 	return m_color >= 0 && m_color < k_player_color_count;
 }
 
-bool t_script_player_is_color::read(std::streambuf& stream, int version)
+bool t_script_player_is_color::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_player_boolean_expression::read(stream, version))
 		return false;
@@ -164,9 +164,9 @@ bool t_script_player_owns_hero::do_evaluate(t_adventure_map const* map, t_player
 	if (armies == 0)
 		return false;
 
-	int count = armies->size();
+	i32 count = armies->size();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		t_army const* army = (*armies)[i].get();
 
@@ -175,7 +175,7 @@ bool t_script_player_owns_hero::do_evaluate(t_adventure_map const* map, t_player
 
 		t_creature_array const& creatures = army->get_creatures();
 
-		for (int j = 0; j < t_creature_array::k_size; j++)
+		for (i32 j = 0; j < t_creature_array::k_size; j++)
 		{
 			if (creatures[j].get_hero() == hero)
 				return true;
@@ -184,12 +184,12 @@ bool t_script_player_owns_hero::do_evaluate(t_adventure_map const* map, t_player
 	return false;
 }
 
-bool t_script_player_owns_hero::read_from_map(std::streambuf& stream, int version)
+bool t_script_player_owns_hero::read_from_map(std::streambuf& stream, i32 version)
 {
 	return t_script_player_boolean_expression::read_from_map(stream, version) && read_string16(stream, m_hero_name);
 }
 
-bool t_script_player_owns_hero::read(std::streambuf& stream, int version)
+bool t_script_player_owns_hero::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_player_boolean_expression::read(stream, version))
 		return false;
@@ -213,12 +213,12 @@ bool t_script_player_owns_town::do_evaluate(t_adventure_map const* map, t_player
 	return town != 0 ? town->get_owner() == player : false;
 }
 
-bool t_script_player_owns_town::read_from_map(std::streambuf& stream, int version)
+bool t_script_player_owns_town::read_from_map(std::streambuf& stream, i32 version)
 {
 	return t_script_player_boolean_expression::read_from_map(stream, version) && read_string16(stream, m_town_name);
 }
 
-bool t_script_player_owns_town::read(std::streambuf& stream, int version)
+bool t_script_player_owns_town::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_player_boolean_expression::read(stream, version))
 		return false;

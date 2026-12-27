@@ -6,6 +6,7 @@
 #include <bitset>
 #include <string>
 
+#include "fixed_ints.h"
 #include "abstract_town.h"
 #include "buffer_window.h"
 #include "cached_ptr.h"
@@ -32,17 +33,17 @@ public:
 	t_adv_object_list_image(t_mode mode);
 
 	t_image_buffer const& get_bitmap();
-	t_micro_map_renderer& get_map_renderer(t_adventure_map const& map, int team, t_screen_point const& size,
-	                                       t_cached_ptr<t_bitmap_layer> frame);
+	t_micro_map_renderer& get_map_renderer(t_adventure_map const& map, i32 team, t_screen_point const& size,
+                                        t_cached_ptr<t_bitmap_layer> frame);
 	void                  set_dwelling(t_adv_dwelling* dwelling);
 	void                  set_town(t_town* town);
 
 protected:
-	void create_renderer(t_adventure_map const& map, int team, t_screen_point const& size, t_cached_ptr<t_bitmap_layer> frame);
+	void create_renderer(t_adventure_map const& map, i32 team, t_screen_point const& size, t_cached_ptr<t_bitmap_layer> frame);
 	// The bar is as long as the part of the buildings that the town has. All are those that it can
 	// have, but not more than the maximum.
-	void draw_bar(std::string area_name, std::string bar_name, t_town* town, t_town_building const* buildings, int count,
-	              int maximum);
+	void draw_bar(std::string area_name, std::string bar_name, t_town* town, t_town_building const* buildings, i32 count,
+               i32 maximum);
 
 private:
 	t_cached_ptr<t_bitmap_group>        m_bars;

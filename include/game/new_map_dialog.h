@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "button.h"
@@ -43,7 +44,7 @@ public:
 	virtual std::string const&            get_file_name() const = 0;
 	virtual std::string const&            get_loss_condition() const = 0;
 	virtual std::string const&            get_name() const = 0;
-	virtual int                           get_number_of_maps() const = 0;
+	virtual i32                           get_number_of_maps() const = 0;
 	virtual std::string const&            get_victory_condition() const = 0;
 };
 
@@ -51,8 +52,8 @@ public:
 struct t_new_map_line
 {
 	// A column that is not shown has a negative place.
-	void set_columns(int name_width, int size_x, int players_x, int humans_x, int allies_x, int difficulty_x, int map_type_x,
-	                 int column_width);
+	void set_columns(i32 name_width, i32 size_x, i32 players_x, i32 humans_x, i32 allies_x, i32 difficulty_x, i32 map_type_x,
+                  i32 column_width);
 
 	t_counted_ptr<t_text_window> name;
 	t_counted_ptr<t_text_window> size;
@@ -66,11 +67,11 @@ class t_new_map_item
 public:
 	t_new_map_item(t_new_map_dialog* dialog, t_cached_ptr<t_bitmap_group> map_type_icons);
 
-	void init(t_screen_point point, t_window* parent, t_button_group& group, t_screen_rect rect, int name_x, int index,
-	          t_handler_1<int> click_handler, t_handler_1<int> double_click_handler, int column_width);
+	void init(t_screen_point point, t_window* parent, t_button_group& group, t_screen_rect rect, i32 name_x, i32 index,
+           t_handler_1<i32> click_handler, t_handler_1<i32> double_click_handler, i32 column_width);
 	void set(t_new_map_file_info const& info);
-	void set_columns(int name_width, int size_x, int players_x, int humans_x, int allies_x, int difficulty_x, int map_type_x,
-	                 int column_width);
+	void set_columns(i32 name_width, i32 size_x, i32 players_x, i32 humans_x, i32 allies_x, i32 difficulty_x, i32 map_type_x,
+                  i32 column_width);
 	void set_highlighted(bool highlighted);
 	void set_visible(bool visible);
 
@@ -79,14 +80,14 @@ protected:
 	void                  double_clicked(t_button* button);
 	t_bitmap_layer const* get_map_type_icon(t_map_header const& header) const;
 
-	int                                  m_index;
+	i32                                  m_index;
 	t_counted_ptr<t_window>              m_normal_window;
 	t_counted_ptr<t_window>              m_highlighted_window;
 	t_new_map_line                       m_normal_line;
 	t_new_map_line                       m_highlighted_line;
 	t_counted_ptr<t_toggle_button>       m_button;
-	t_handler_1<int>                     m_click_handler;
-	t_handler_1<int>                     m_double_click_handler;
+	t_handler_1<i32>                     m_click_handler;
+	t_handler_1<i32>                     m_double_click_handler;
 	t_counted_ptr<t_bitmap_layer_window> m_difficulty_window;
 	t_counted_ptr<t_bitmap_layer_window> m_map_type_window;
 	t_cached_ptr<t_bitmap_group>         m_map_type_icons;
@@ -103,7 +104,7 @@ public:
 	{
 		return m_adventure_map;
 	}
-	t_bitmap_layer const*   get_difficulty_icon(int difficulty) const;
+	t_bitmap_layer const*   get_difficulty_icon(i32 difficulty) const;
 	t_campaign_file_header& get_file_header();
 	std::string             get_file_name();
 	bool                    showing_difficulty()
@@ -132,15 +133,15 @@ protected:
 	void             cancel(t_button* button);
 	void             create_controls();
 	t_toggle_button* create_toggle_button(std::string const& name, t_screen_point origin, t_sort_order order, t_window* parent);
-	void             file_clicked(int line);
-	void             file_double_clicked(int line);
-	void             file_scroll(t_scrollbar* scrollbar, int position);
+	void             file_clicked(i32 line);
+	void             file_double_clicked(i32 line);
+	void             file_scroll(t_scrollbar* scrollbar, i32 position);
 	t_screen_point   find_location(std::string const& name) const;
 	void             read_directory(std::string const& path);
 	void             scenario_details(t_button* button);
 	void             set_columns();
-	void             set_highlight(int line);
-	void             set_top_line(int line);
+	void             set_highlight(i32 line);
+	void             set_top_line(i32 line);
 	void             sort_maps(t_button* button, t_sort_order order);
 
 	t_counted_ptr<t_adventure_map>                    m_adventure_map;
@@ -148,7 +149,7 @@ protected:
 	t_cached_ptr<t_bitmap_group>                      m_bitmaps;
 	t_counted_ptr<t_window>                           m_background;
 	t_counted_ptr<t_button>                           m_begin_button;
-	int                                               m_column_width;
+	i32                                               m_column_width;
 	t_counted_ptr<t_toggle_button>                    m_difficulty_button;
 	t_cached_ptr<t_bitmap_group>                      m_difficulty_icons;
 	t_button_group                                    m_file_buttons;
@@ -168,7 +169,7 @@ protected:
 	bool                                              m_only_select;
 	t_counted_ptr<t_text_window>                      m_description_window;
 	t_counted_ptr<t_window>                           m_unknown_178;   // Never read: the constructor clears it, nothing names it
-	int                                               m_selected_item; // among the files
+	i32                                               m_selected_item; // among the files
 	bool                                              m_show_allies;
 	bool                                              m_show_difficulty;
 	bool                                              m_show_humans;
@@ -181,7 +182,7 @@ protected:
 	t_button_group                                    m_unknown_194;     // Unused: the constructor shows it, nothing names it
 	t_window_list                                     m_vertical_lines;
 	t_counted_ptr<t_toggle_button>                    m_victory_button; // Never read: of a column that was never shown
-	int                                               m_top_line;
+	i32                                               m_top_line;
 };
 
 inline t_campaign_file_header& t_new_map_dialog::get_file_header()

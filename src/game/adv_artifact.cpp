@@ -286,7 +286,7 @@ namespace
 	                                    k_artifact_staff_of_the_witch_king, k_artifact_staff_of_summoning};
 }
 
-static void set_model_names(std::string* names, char const* prefix, t_char_ptr_pair const* pairs, int count)
+static void set_model_names(std::string* names, char const* prefix, t_char_ptr_pair const* pairs, i32 count)
 {
 	std::string name;
 
@@ -388,7 +388,7 @@ void t_adv_artifact::activate_trigger(t_army* army, t_adv_map_point const& point
 		ai_give_artifact_to_army(*static_cast<t_creature_array*>(army), m_artifact);
 }
 
-bool t_adv_artifact::preplacement(t_adventure_map& map, int pass)
+bool t_adv_artifact::preplacement(t_adventure_map& map, i32 pass)
 {
 	map.use_artifact(m_artifact.get_icon());
 	return false;
@@ -414,12 +414,12 @@ bool t_adv_artifact::write(std::streambuf& stream) const
 	return m_artifact.write(stream);
 }
 
-bool t_adv_artifact::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_artifact::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	return m_artifact.read(stream);
 }
 
-float t_adv_artifact::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_artifact::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	return std::_cpp_max(ai_value_of_artifact_simple(army, m_artifact.get_icon()), k_minimum_value);
 }
@@ -451,14 +451,14 @@ t_adv_spell_artifact::t_adv_spell_artifact(t_artifact_type type, t_spell spell)
 
 bool t_adv_spell_artifact::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	unsigned short version = get<unsigned short>(stream);
+	u16 version = get<u16>(stream);
 
 	if (version > 1)
 		return false;
 	if (version == 0)
 		return true;
 
-	t_spell spell = static_cast<t_spell>(get<int>(stream));
+	t_spell spell = static_cast<t_spell>(get<i32>(stream));
 
 	if (get_type().major_subtype() == k_artifact_scroll)
 		m_artifact = get_scroll_artifact(spell);

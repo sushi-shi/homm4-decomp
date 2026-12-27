@@ -17,7 +17,7 @@ namespace
 	// Nothing can be taken from an ally. The player can give creatures, but no hero, and only to an
 	// empty place or to creatures of the same kind.
 	void validate_allied_drag_drop(t_creature_array_window::t_drag_drop_validate_data const& data, bool& valid,
-	                               int player_number)
+                                i32 player_number)
 	{
 		t_drag_creature* creature = dynamic_cast<t_drag_creature*>(data.object);
 
@@ -53,7 +53,7 @@ namespace
 	}
 
 	// None of the ally's creatures may leave.
-	void allied_split_handler(t_creature_array_window::t_split_min_max_data& data, int player_number)
+	void allied_split_handler(t_creature_array_window::t_split_min_max_data& data, i32 player_number)
 	{
 		if (data.source->get_owner_number() != player_number)
 			*data.source_minimum = maximum(1, (*data.source)[data.source_slot].get_number());
@@ -65,13 +65,13 @@ namespace
 void setup_foreign_creature_array_window_controls(t_adventure_map& map, t_creature_array_window* window)
 {
 	if (map.get_map_window() != 0 && map.get_map_window()->get_frame() != 0 &&
-	    !map.get_map_window()->get_frame()->can_act())
+     !map.get_map_window()->get_frame()->can_act())
 	{
 		window->set_allow_drags(false);
 		return;
 	}
 
-	int player_number = map.get_local_player_number();
+	i32 player_number = map.get_local_player_number();
 
 	window->set_drag_validate_handler(add_3rd_argument(function_3_handler(validate_allied_drag_drop), player_number));
 	window->set_split_min_max_handler(add_2nd_argument(function_2_handler(allied_split_handler), player_number));

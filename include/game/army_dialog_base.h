@@ -3,6 +3,7 @@
 #ifndef ARMY_DIALOG_BASE_H
 #define ARMY_DIALOG_BASE_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "army.h"
 #include "artifact_type.h"
@@ -46,14 +47,14 @@ class t_army_dialog_base : public t_bitmap_layer_window,
 {
 public:
 	// The army may be 0.
-	t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int selected_slot);
+	t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, i32 selected_slot);
 
 	virtual void accept_artifact_drag(t_drag_artifact* drag, t_drag_artifact_source* window);
 	virtual void artifact_accepted(t_drag_artifact_source* source, t_window* window);
 	virtual void begin_artifact_drag(t_drag_artifact_source* window);
 	bool         can_accept(t_drag_artifact* drag, t_drag_artifact_source* window) const;
 	virtual void close_dialog();
-	virtual bool menu_click(int command);
+	virtual bool menu_click(i32 command);
 	virtual void restore(t_drag_artifact_source* window);
 	virtual void on_armies_changed();
 	virtual void update_artifacts();
@@ -85,12 +86,12 @@ protected:
 	{
 		return m_selected_army;
 	}
-	int get_selected_slot() const
+	i32 get_selected_slot() const
 	{
 		return m_selected_slot;
 	}
 	t_stack_with_backpack* get_selected_stack();
-	virtual void           get_transfer_costs(int& creature_cost, int& army_cost) const;
+	virtual void           get_transfer_costs(i32& creature_cost, i32& army_cost) const;
 	void                   handle_selected_stack_removal();
 	void                   hide_potions(t_button* button);
 	void                   highlight_artifact_slots();
@@ -100,8 +101,8 @@ protected:
 	void                   move_down_clicked(t_button* button);
 	void                   move_up_clicked(t_button* button);
 	virtual void           on_close();
-	void                   scrollbar_move(t_scrollbar* scrollbar, int position);
-	void                   select(t_creature_array_window* window, int slot);
+	void                   scrollbar_move(t_scrollbar* scrollbar, i32 position);
+	void                   select(t_creature_array_window* window, i32 slot);
 	void                   select_leader();
 	void                   set_artifact_icons(t_creature_stack& stack);
 	void                   set_skill_icons(t_hero const* hero);
@@ -126,7 +127,7 @@ protected:
 	t_drag_artifact_source*                m_backpack_windows[k_backpack_size];
 	t_counted_ptr<t_window>                m_unknown_174; // Unused
 	t_counted_ptr<t_window>                m_unknown_178; // Unused
-	int                                    m_backpack_offset;
+	i32                                    m_backpack_offset;
 	t_scrollbar*                           m_scrollbar;
 	bool                                   m_potions_are_hidden; // they stand behind the other artifacts
 	t_counted_ptr<t_window>                m_unknown_188;        // Unused
@@ -175,7 +176,7 @@ protected:
 	t_counted_ptr<t_bitmap_layer_window>   m_ring_background;
 	t_creature_array*                      m_selected_army;
 	t_creature_array_window*               m_selected_window;
-	int                                    m_selected_slot;
+	i32                                    m_selected_slot;
 	t_counted_ptr<t_text_window>           m_shots_text;
 	t_counted_ptr<t_window>                m_unknown_2a0; // Unused
 	t_counted_ptr<t_skill_icon>            m_skill_icons[k_skill_rows][k_skill_columns];
@@ -191,7 +192,7 @@ class t_army_dialog_town : public t_army_dialog_base
 {
 public:
 	t_army_dialog_town(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, t_creature_array* selected,
-	                   t_town* town, int slot);
+                    t_town* town, i32 slot);
 
 	virtual void on_towns_changed();
 

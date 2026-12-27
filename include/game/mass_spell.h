@@ -2,6 +2,7 @@
 #ifndef MASS_SPELL_H
 #define MASS_SPELL_H
 
+#include "fixed_ints.h"
 #include "combat_spell.h"
 #include "combat_target.h"
 #include "counted_ptr.h"
@@ -32,8 +33,8 @@ public:
 	t_mass_spell(t_battlefield& battlefield, t_spell spell, t_spell base_spell);
 
 	virtual double ai_weight(t_combat_creature const& target) const;
-	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
-	                       bool mirrored);
+	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power,
+                        bool mirrored);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 	virtual bool   spell_can_affect(t_combat_creature const& caster, t_combat_creature const& target) const;
 

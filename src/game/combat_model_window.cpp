@@ -34,7 +34,7 @@ protected:
 	void set_action(t_combat_actor_action_id action);
 
 	t_combat_actor_action_id       m_action;
-	int                            m_repeat_count; // how often the images of the action are still to be shown
+	i32                            m_repeat_count; // how often the images of the action are still to be shown
 	t_screen_point                 m_position;
 	t_window*                      m_window;
 	t_cached_ptr<t_actor_sequence> m_sequences[k_combat_actor_action_count]; // those shown so far, so they stay in memory
@@ -82,7 +82,7 @@ inline t_cached_ptr<t_bitmap_group> t_backdrop_cache_set::get(t_town_type town_t
 static t_cached_ptr<t_bitmap_group> get_backdrop(t_town_type town_type, double scale)
 {
 	static std::vector<t_backdrop_cache_set> cache_sets;
-	int                                      i;
+	i32                                      i;
 
 	for (i = 0; i < cache_sets.size(); i++)
 	{
@@ -113,8 +113,8 @@ t_combat_actor_display::t_combat_actor_display(t_cached_ptr<t_combat_actor_model
 // to chance.
 void t_combat_actor_display::on_idle()
 {
-	int                      frame = get_current_frame_num() + 1;
-	int                      frame_count = get_frame_count();
+	i32                      frame = get_current_frame_num() + 1;
+	i32                      frame_count = get_frame_count();
 	t_combat_actor_action_id action = get_current_action();
 	t_combat_actor_action_id next_action;
 
@@ -126,7 +126,7 @@ void t_combat_actor_display::on_idle()
 		return;
 	}
 	if (action != k_combat_actor_action_prewalk && action != k_combat_actor_action_walk
-	    && action != k_combat_actor_action_base_frame && has_action(k_combat_actor_action_base_frame))
+     && action != k_combat_actor_action_base_frame && has_action(k_combat_actor_action_base_frame))
 	{
 		invalidate();
 		set_current_action(k_combat_actor_action_base_frame);
@@ -277,7 +277,7 @@ void t_combat_model_window::set(t_hero const& hero)
 	set(hero.get_combat_model(m_scale), 1);
 }
 
-void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int count)
+void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, i32 count)
 {
 	t_abstract_cache<t_actor_sequence> cache;
 	t_screen_rect                      rect;
@@ -285,7 +285,7 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 	t_cached_ptr<t_actor_sequence>     sequence;
 	std::string                        name;
 	t_screen_point                     position;
-	int                                footprint_size = model->get_footprint_size();
+	i32                                footprint_size = model->get_footprint_size();
 
 	m_actors.clear();
 
@@ -300,8 +300,8 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 	sequence = cache.get();
 	rect = sequence->get_rect();
 
-	int footprint_height = footprint_size * 16 * m_scale; // a cell is 16 pixels high
-	int actor_count;
+	i32 footprint_height = footprint_size * 16 * m_scale; // a cell is 16 pixels high
+	i32 actor_count;
 
 	// As many creatures as fit into the window.
 	for (actor_count = count; actor_count > 1; actor_count--)
@@ -315,7 +315,7 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 		if (place.height() * m_scale >= rect.height())
 			break;
 	}
-	for (int i = 1; i <= actor_count; i++)
+	for (i32 i = 1; i <= actor_count; i++)
 	{
 		name = format_string("%i_of_%i", i, actor_count);
 
@@ -333,8 +333,8 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 void t_combat_model_window::paint(t_paint_surface& surface)
 {
 	t_screen_rect                                    rect = surface.get_rect();
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
-	int                                              i;
+	t_shared_ptr<t_abstract_bitmap<u16> > bitmap = surface.get_bitmap();
+	i32                                              i;
 
 	if (m_backdrop != 0)
 	{

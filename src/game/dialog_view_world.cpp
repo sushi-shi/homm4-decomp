@@ -39,7 +39,7 @@
 
 namespace
 {
-	int const k_icon_type_count = k_adv_object_icon_wood + 1;
+	i32 const k_icon_type_count = k_adv_object_icon_wood + 1;
 
 	t_bitmap_group_cache g_layout_cache("dialog.view_world");
 	t_bitmap_group_cache g_zoom_button_cache("button.magnify");
@@ -109,7 +109,7 @@ namespace
 	};
 
 	t_simple_icon_window::t_simple_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id,
-	                                           t_player_color color)
+                                            t_player_color color)
 		: t_bitmap_layer_cache_window(get_cache(layer_id).get(), point, parent, true)
 	{
 	}
@@ -125,7 +125,7 @@ namespace
 	};
 
 	t_flagged_icon_window::t_flagged_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id,
-	                                             t_player_color color)
+                                              t_player_color color)
 		: t_window(k_invisible, parent)
 	{
 		t_icon_layer_id              flag_layer_id = get_flag_layer_id(color);
@@ -182,7 +182,7 @@ namespace
 
 	template <class t_icon_window>
 	t_counted_ptr<t_window> t_icon_window_factory<t_icon_window>::create(t_screen_point const& point, t_window* parent,
-	                                                                     t_player_color color) const
+                                                                      t_player_color color) const
 	{
 		return new t_icon_window(point, parent, m_layer_id, color);
 	}
@@ -244,7 +244,7 @@ namespace
 	}
 
 	t_counted_ptr<t_window> create_icon_window(t_screen_point const& point, t_window* parent, t_adv_object_icon_type type,
-	                                           t_player_color color)
+                                            t_player_color color)
 	{
 		assert(type >= 0 && type < k_icon_type_count);
 
@@ -269,18 +269,18 @@ namespace
 		{
 		}
 
-		bool operator()(int left, int right) const
+		bool operator()(i32 left, i32 right) const
 		{
 			return get_depth(left) < get_depth(right);
 		}
 
 	private:
-		int get_depth(int object_id) const;
+		i32 get_depth(i32 object_id) const;
 
 		t_adventure_map const& m_adventure_map;
 	};
 
-	int t_compare_depth::get_depth(int object_id) const
+	i32 t_compare_depth::get_depth(i32 object_id) const
 	{
 		t_adventure_object const& object = m_adventure_map.get_adv_object(object_id);
 		t_adv_map_point const&    position = object.get_position();
@@ -304,11 +304,11 @@ namespace
 
 		// The handler gets the position on the map that the user wants to see.
 		t_map_pane(t_screen_rect const& rect, t_window* parent, t_adventure_map const& adventure_map,
-		           t_screen_point const& viewport_pos, int level, int team, t_handler_1<t_screen_point const&> move_handler);
+             t_screen_point const& viewport_pos, i32 level, i32 team, t_handler_1<t_screen_point const&> move_handler);
 
 		t_adventure_map const& get_adventure_map() const;
 		t_screen_rect          get_map_view_rect() const;
-		int                    get_view_level() const;
+		i32                    get_view_level() const;
 		t_screen_point         get_viewport_pos() const;
 		t_screen_point         get_viewport_size() const;
 		t_screen_point         get_viewport_size(t_zoom_level zoom_level) const;
@@ -318,7 +318,7 @@ namespace
 		virtual void           mouse_move(t_mouse_event const& event);
 		void                   move_viewport(t_screen_point const& point);
 		virtual void           paint(t_paint_surface& surface);
-		void                   set_view_level(int level);
+		void                   set_view_level(i32 level);
 		void                   set_zoom_level(t_zoom_level zoom_level, t_screen_point const& viewport_pos);
 
 	private:
@@ -326,7 +326,7 @@ namespace
 		{
 			t_counted_ptr<t_window> window;
 			t_screen_point          pos; // on the map
-			int                     level;
+			i32                     level;
 		};
 
 		struct t_zoom_level_properties
@@ -346,7 +346,7 @@ namespace
 		// right or its lower edge continues at the opposite one, so only the new strips are
 		// drawn when the view moves.
 		t_screen_point                                  m_buffer_origin;
-		t_owned_ptr<t_abstract_bitmap<unsigned short> > m_buffer;
+		t_owned_ptr<t_abstract_bitmap<u16> > m_buffer;
 		t_scaled_adventure_map_drawer                   m_map_drawer;
 		std::vector<t_icon_info>                        m_icons;
 		t_adventure_map const&                          m_adventure_map;
@@ -370,11 +370,11 @@ namespace
 	}
 
 	t_map_pane::t_map_pane(t_screen_rect const& rect, t_window* parent, t_adventure_map const& adventure_map,
-	                       t_screen_point const& viewport_pos, int level, int team,
-	                       t_handler_1<t_screen_point const&> move_handler)
+                        t_screen_point const& viewport_pos, i32 level, i32 team,
+                        t_handler_1<t_screen_point const&> move_handler)
 		: t_window(k_opaque, parent)
 		, m_buffer_origin(0, 0)
-		, m_buffer(new t_memory_bitmap<unsigned short>(rect.width(), rect.height()))
+		, m_buffer(new t_memory_bitmap<u16>(rect.width(), rect.height()))
 		, m_map_drawer(adventure_map, level, team)
 		, m_adventure_map(adventure_map)
 		, m_move_handler(move_handler)
@@ -398,7 +398,7 @@ namespace
 		return get_view_rect(m_adventure_map);
 	}
 
-	int t_map_pane::get_view_level() const
+	i32 t_map_pane::get_view_level() const
 	{
 		return m_map_drawer.get_view_level();
 	}
@@ -539,7 +539,7 @@ namespace
 	// and those that wrap round at the right edge, at the lower edge and at both.
 	void t_map_pane::paint(t_paint_surface& surface)
 	{
-		t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
+		t_shared_ptr<t_abstract_bitmap<u16> > bitmap = surface.get_bitmap();
 		t_screen_rect                                    rect = surface.get_rect();
 		t_screen_point                                   size(m_buffer->get_width(), m_buffer->get_height());
 
@@ -558,7 +558,7 @@ namespace
 		}
 		if (rect.right + m_buffer_origin.x > size.x && rect.top + m_buffer_origin.y < size.y)
 		{
-			int           left = 0;
+			i32           left = 0;
 			t_screen_rect source_rect = rect + t_screen_point(m_buffer_origin.x - size.x, m_buffer_origin.y);
 
 			if (source_rect.left < 0)
@@ -572,7 +572,7 @@ namespace
 		}
 		if (rect.left + m_buffer_origin.x < size.x && rect.bottom + m_buffer_origin.y > size.y)
 		{
-			int           top = 0;
+			i32           top = 0;
 			t_screen_rect source_rect = rect + t_screen_point(m_buffer_origin.x, m_buffer_origin.y - size.y);
 
 			if (source_rect.right > size.x)
@@ -603,7 +603,7 @@ namespace
 		}
 	}
 
-	void t_map_pane::set_view_level(int level)
+	void t_map_pane::set_view_level(i32 level)
 	{
 		if (level == m_map_drawer.get_view_level())
 			return;
@@ -637,27 +637,27 @@ namespace
 
 	void t_map_pane::create_icons()
 	{
-		int              view_level = m_map_drawer.get_view_level();
-		int              team = m_map_drawer.get_team_view();
-		std::vector<int> object_ids;
-		int              object_id;
+		i32              view_level = m_map_drawer.get_view_level();
+		i32              team = m_map_drawer.get_team_view();
+		std::vector<i32> object_ids;
+		i32              object_id;
 
 		for (object_id = m_adventure_map.get_first_object_id(); object_id != -1;
-		     object_id = m_adventure_map.get_next_object_id(object_id))
+       object_id = m_adventure_map.get_next_object_id(object_id))
 		{
 			t_adventure_object const& object = m_adventure_map.get_adv_object(object_id);
 
 			if (object.get_icon_type() != k_adv_object_icon_none && !object.hidden_by_shroud(team)
-			    && !object.hidden_by_fog_of_war(team))
+       && !object.hidden_by_fog_of_war(team))
 				object_ids.push_back(object_id);
 		}
 		std::sort(object_ids.begin(), object_ids.end(), t_compare_depth(m_adventure_map));
 		m_icons.resize(object_ids.size());
 
 		std::vector<t_icon_info>::iterator icon = m_icons.begin();
-		std::vector<int>::iterator         end = object_ids.end();
+		std::vector<i32>::iterator         end = object_ids.end();
 
-		for (std::vector<int>::iterator id = object_ids.begin(); id != end; ++id, ++icon)
+		for (std::vector<i32>::iterator id = object_ids.begin(); id != end; ++id, ++icon)
 		{
 			t_icon_info&              info = *icon;
 			t_adventure_object const& object = m_adventure_map.get_adv_object(*id);
@@ -675,7 +675,7 @@ namespace
 			info.pos.x += (size.column - size.row) * k_adventure_tile_width / 4;
 			info.pos.y += (size.row + size.column) * k_adventure_tile_height / 4;
 
-			int            owner = object.get_owner_number();
+			i32            owner = object.get_owner_number();
 			t_player_color color;
 
 			if (owner >= 0)
@@ -798,34 +798,34 @@ namespace
 	class t_mini_map_pane : public t_window, private t_mini_map_renderer_client
 	{
 	public:
-		t_mini_map_pane(t_screen_rect const& rect, t_window* parent, t_adventure_map const& adventure_map, int level, int team,
-		                t_handler_1<t_screen_point const&> move_handler);
+		t_mini_map_pane(t_screen_rect const& rect, t_window* parent, t_adventure_map const& adventure_map, i32 level, i32 team,
+                  t_handler_1<t_screen_point const&> move_handler);
 
-		int          get_view_level() const;
+		i32          get_view_level() const;
 		virtual void left_button_down(t_mouse_event const& event);
 		virtual void left_button_up(t_mouse_event const& event);
 		virtual void mouse_move(t_mouse_event const& event);
 		void         move_viewport(t_screen_point const& point);
 		void         move_viewport(t_screen_rect const& rect);
 		virtual void paint(t_paint_surface& surface);
-		void         set_view_level(int level);
+		void         set_view_level(i32 level);
 
 	private:
-		virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
+		virtual t_shared_ptr<t_abstract_bitmap<u16> > create_back_buffer(t_screen_point const& size);
 		virtual void                                             on_rect_dirtied(t_screen_rect const& rect);
 
 		void drag(t_screen_point const& point);
 
-		t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer;
+		t_shared_ptr<t_dib_section<u16> > m_back_buffer;
 		bool                                         m_is_dragging;
 		t_handler_1<t_screen_point const&>           m_move_handler;
 		t_owned_ptr<t_mini_map_renderer>             m_renderer;
 	};
 
 	t_mini_map_pane::t_mini_map_pane(t_screen_rect const& rect, t_window* parent, t_adventure_map const& adventure_map,
-	                                 int level, int team, t_handler_1<t_screen_point const&> move_handler)
+                                  i32 level, i32 team, t_handler_1<t_screen_point const&> move_handler)
 		: t_window(rect, k_opaque, parent)
-		, m_back_buffer(new t_dib_section<unsigned short>(rect.width(), rect.height(), g_red_16_bit_mask, g_green_16_bit_mask,
+		, m_back_buffer(new t_dib_section<u16>(rect.width(), rect.height(), g_red_16_bit_mask, g_green_16_bit_mask,
 	                                                      g_blue_16_bit_mask))
 		, m_is_dragging(false)
 		, m_move_handler(move_handler)
@@ -836,7 +836,7 @@ namespace
 	}
 
 	// Never called.
-	int t_mini_map_pane::get_view_level() const
+	i32 t_mini_map_pane::get_view_level() const
 	{
 		return m_renderer->get_view_level();
 	}
@@ -891,12 +891,12 @@ namespace
 		surface.draw_direct(t_screen_point(0, 0), *m_back_buffer, m_back_buffer->get_rect());
 	}
 
-	void t_mini_map_pane::set_view_level(int level)
+	void t_mini_map_pane::set_view_level(i32 level)
 	{
 		m_renderer->set_view_level(level);
 	}
 
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > t_mini_map_pane::create_back_buffer(t_screen_point const& size)
+	t_shared_ptr<t_abstract_bitmap<u16> > t_mini_map_pane::create_back_buffer(t_screen_point const& size)
 	{
 		assert(size.x == m_back_buffer->get_width());
 		assert(size.y == m_back_buffer->get_height());
@@ -986,8 +986,8 @@ namespace
 class t_view_world_dialog::t_impl
 {
 public:
-	t_impl(t_view_world_dialog& dialog, t_adventure_map const& adventure_map, t_screen_point const& view_center, int level,
-	       int team);
+	t_impl(t_view_world_dialog& dialog, t_adventure_map const& adventure_map, t_screen_point const& view_center, i32 level,
+        i32 team);
 
 	void clamp_viewport_pos(t_screen_point& point, t_map_pane::t_zoom_level zoom_level) const;
 	void close_dialog();
@@ -995,8 +995,8 @@ public:
 	void create_legend();
 	void create_legend_icon(t_adv_object_icon_type type);
 	void create_legend_text(t_adv_object_icon_type type);
-	void create_map_pane(t_adventure_map const& adventure_map, t_screen_point const& view_center, int level, int team);
-	void create_mini_map_pane(t_adventure_map const& adventure_map, int level, int team);
+	void create_map_pane(t_adventure_map const& adventure_map, t_screen_point const& view_center, i32 level, i32 team);
+	void create_mini_map_pane(t_adventure_map const& adventure_map, i32 level, i32 team);
 	void create_view_level_buttons(bool has_underground, t_help_block const& help);
 	void create_zoom_button(std::string const& factor, t_map_pane::t_zoom_level zoom_level, t_help_block const& help);
 	void move_viewport(t_screen_point const& point);
@@ -1016,7 +1016,7 @@ private:
 };
 
 t_view_world_dialog::t_impl::t_impl(t_view_world_dialog& dialog, t_adventure_map const& adventure_map,
-                                    t_screen_point const& view_center, int level, int team)
+                                    t_screen_point const& view_center, i32 level, i32 team)
 	: m_bitmaps(g_layout_cache.get()), m_dialog(dialog), m_zoom_bitmaps(g_zoom_button_cache.get())
 {
 	t_bitmap_layer const* background = m_bitmaps->find("background");
@@ -1095,13 +1095,13 @@ void t_view_world_dialog::t_impl::create_legend_text(t_adv_object_icon_type type
 
 	t_screen_rect                rect = m_bitmaps->find(name)->get_rect();
 	t_counted_ptr<t_text_window> window = new t_text_window(get_font(rect.height() / 2), rect, &m_dialog, get_text(type),
-	                                                        t_pixel_24(0, 0, 0));
+                                                         t_pixel_24(0, 0, 0));
 
 	window->set_center_vertical();
 }
 
 void t_view_world_dialog::t_impl::create_map_pane(t_adventure_map const& adventure_map, t_screen_point const& view_center,
-                                                  int level, int team)
+                                                  i32 level, i32 team)
 {
 	assert(m_bitmaps->find("adventure_window") != 0);
 
@@ -1111,17 +1111,17 @@ void t_view_world_dialog::t_impl::create_map_pane(t_adventure_map const& adventu
 
 	clamp_map_viewport_pos(point, size, get_view_rect(adventure_map));
 	m_map_pane = new t_map_pane(rect, &m_dialog, adventure_map, point, level, team,
-	                            bound_handler(*this, &t_impl::move_viewport));
+                             bound_handler(*this, &t_impl::move_viewport));
 }
 
-void t_view_world_dialog::t_impl::create_mini_map_pane(t_adventure_map const& adventure_map, int level, int team)
+void t_view_world_dialog::t_impl::create_mini_map_pane(t_adventure_map const& adventure_map, i32 level, i32 team)
 {
 	assert(m_bitmaps->find("mini_map") != 0);
 
 	t_screen_rect rect = m_bitmaps->find("mini_map")->get_rect();
 
 	m_mini_map_pane = new t_mini_map_pane(rect, &m_dialog, adventure_map, level, team,
-	                                      bound_handler(*this, &t_impl::move_viewport));
+                                       bound_handler(*this, &t_impl::move_viewport));
 	m_mini_map_pane->move_viewport(t_screen_rect(m_map_pane->get_viewport_pos(), m_map_pane->get_viewport_size()));
 }
 
@@ -1179,7 +1179,7 @@ void t_view_world_dialog::t_impl::ok_clicked(t_button* button)
 
 void t_view_world_dialog::t_impl::view_level_clicked(t_button* button)
 {
-	int level = m_map_pane->get_view_level() == 0;
+	i32 level = m_map_pane->get_view_level() == 0;
 
 	m_surface_button->set_visible(level > 0);
 	m_underground_button->set_visible(level <= 0);
@@ -1203,7 +1203,7 @@ void t_view_world_dialog::t_impl::zoom_clicked(t_button* button, t_map_pane::t_z
 }
 
 t_view_world_dialog::t_view_world_dialog(t_window* parent, t_adventure_map const& adventure_map,
-                                         t_screen_point const& view_center, int level, int team)
+                                         t_screen_point const& view_center, i32 level, i32 team)
 	: t_bitmap_layer_window(0, t_screen_point(0, 0), parent)
 	, t_adventure_frame_listener(static_cast<t_adventure_frame*>(parent))
 	, m_impl(new t_impl(*this, adventure_map, view_center, level, team))

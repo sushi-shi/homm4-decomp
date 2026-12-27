@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -50,7 +51,7 @@ protected:
 	t_adv_coliseum*              m_coliseum;
 	t_text_window*               m_creature_text;
 	t_creature_icon_window*      m_creature_window;
-	int                          m_unknown_e0; // Unused
+	i32                          m_unknown_e0; // Unused
 	t_hero*                      m_hero;       // the selected one
 };
 

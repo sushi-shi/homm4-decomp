@@ -120,15 +120,15 @@ bool t_mp3_stream::get_mp3_stream(t_mp3_stream* stream, t_sound_header const& he
 	if (!intitialize_asi_interface())
 		return false;
 
-	HASISTREAM asi_stream = ASI_stream_open(reinterpret_cast<unsigned long>(stream), stream_callback, 0);
+	HASISTREAM asi_stream = ASI_stream_open(reinterpret_cast<u32>(stream), stream_callback, 0);
 
 	if (asi_stream == 0)
 		return false;
 
-	int layer = 3;
-	int sample_rate = header.get_samples_per_second();
-	int sample_bits = header.get_bits_per_sample();
-	int channels = header.get_channels();
+	i32 layer = 3;
+	i32 sample_rate = header.get_samples_per_second();
+	i32 sample_bits = header.get_bits_per_sample();
+	i32 channels = header.get_channels();
 
 	ASI_stream_set_preference(asi_stream, request_layer_function, &layer);
 	ASI_stream_set_preference(asi_stream, request_rate_function, &sample_rate);
@@ -151,7 +151,7 @@ t_mp3_stream::~t_mp3_stream()
 		ASI_stream_close(m_stream);
 }
 
-int t_mp3_stream::read(void* data, unsigned long size)
+i32 t_mp3_stream::read(void* data, u32 size)
 {
 	if (m_stream == 0 || !is_asi_active())
 		return 0;

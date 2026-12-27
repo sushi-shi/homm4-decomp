@@ -2,6 +2,7 @@
 #ifndef ADVENTURE_EVENTS_REMOVE_H
 #define ADVENTURE_EVENTS_REMOVE_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "adventure_events_base.h"
 #include "counted_ptr.h"
@@ -13,10 +14,10 @@ public:
 	t_adventure_event_remove();
 	t_adventure_event_remove(t_adventure_object* object, t_level_map_point_2d position);
 	t_adventure_event_remove(t_adventure_object* object, t_level_map_point_2d position,
-	                         t_counted_ptr<t_memory_buffer_counted> state);
+                          t_counted_ptr<t_memory_buffer_counted> state);
 
 	virtual void execute_event(t_adventure_map* map, t_saved_game_header const& header);
-	virtual bool read(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream);
 	virtual void undo_event(t_adventure_map* map, t_saved_game_header const& header);
 

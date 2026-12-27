@@ -82,7 +82,7 @@ t_dialog_combat_options::t_dialog_combat_options(t_combat_window* window)
 	m_show_deaths = add_checkbox("show_death", handler, get_show_combat_deaths(), k_text_combat_options_show_deaths);
 	m_show_other_text = add_checkbox("show_miscellaneous", handler, get_show_other_combat_text(), k_text_combat_options_show_other);
 	m_show_movement_shading = add_checkbox("show_movement_grid", handler, get_show_combat_movement_shading(),
-	                                       k_text_combat_options_show_movement_shading, &help);
+                                        k_text_combat_options_show_movement_shading, &help);
 	m_show_combat_grid = add_checkbox("show_grid", handler, get_show_combat_grid(), k_text_combat_options_show_combat_grid, &help);
 }
 
@@ -111,7 +111,7 @@ void t_dialog_combat_options::save_and_quit_clicked(t_basic_dialog* dialog, t_bu
 	if (m_combat_window->save_game())
 	{
 		if (m_combat_window != 0 && m_combat_window->get_context() != 0
-		    && m_combat_window->get_context()->get_adventure_frame() != 0)
+      && m_combat_window->get_context()->get_adventure_frame() != 0)
 			m_combat_window->get_context()->get_adventure_frame()->do_quit(button);
 		else
 			t_game_application::exit(0);
@@ -125,7 +125,7 @@ void t_dialog_combat_options::quit_clicked(t_basic_dialog* dialog, t_button* but
 	dialog->close();
 	ok_clicked(button);
 	if (m_combat_window != 0 && m_combat_window->get_context() != 0
-	    && m_combat_window->get_context()->get_adventure_frame() != 0)
+     && m_combat_window->get_context()->get_adventure_frame() != 0)
 		m_combat_window->get_context()->get_adventure_frame()->do_quit(button);
 	else
 		t_game_application::exit(0);

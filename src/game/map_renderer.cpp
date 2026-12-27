@@ -52,16 +52,16 @@ namespace
 {
 	// No team has this number. Only the darkness is drawn for it. The frame of the game sets it
 	// while the screen belongs to no player.
-	int const k_team_view_nothing = k_max_players;
+	i32 const k_team_view_nothing = k_max_players;
 
 	// The margins have two columns for each tile at the border: one for its left half
 	// and one for its right half.
-	int const k_margin_column_width = k_adventure_tile_width / 2;
+	i32 const k_margin_column_width = k_adventure_tile_width / 2;
 
 	// The map lists the pictures of the objects by square cells of this size. What is added in
 	// front of a shift rounds up.
-	int const k_view_cell_shift = 5;
-	int const k_view_cell_size = 1 << k_view_cell_shift;
+	i32 const k_view_cell_shift = 5;
+	i32 const k_view_cell_size = 1 << k_view_cell_shift;
 
 	class t_adventure_metatile_map : public t_metatile_map
 	{
@@ -80,21 +80,21 @@ namespace
 			{
 			}
 
-			virtual void get_size(int& row_count, int& level_count) const;
-			virtual void get_row_bounds(int row, int& start_column, int& stop_column) const;
+			virtual void get_size(i32& row_count, i32& level_count) const;
+			virtual void get_row_bounds(i32 row, i32& start_column, i32& stop_column) const;
 
 		private:
 			t_abstract_adventure_map const& m_map;
 		};
 	};
 
-	void t_adventure_metatile_map::t_adventure_map_adapter::get_size(int& row_count, int& level_count) const
+	void t_adventure_metatile_map::t_adventure_map_adapter::get_size(i32& row_count, i32& level_count) const
 	{
 		row_count = m_map.get_size();
 		level_count = m_map.get_num_levels();
 	}
 
-	void t_adventure_metatile_map::t_adventure_map_adapter::get_row_bounds(int row, int& start_column, int& stop_column) const
+	void t_adventure_metatile_map::t_adventure_map_adapter::get_row_bounds(i32 row, i32& start_column, i32& stop_column) const
 	{
 		start_column = m_map.get_row_start(row);
 		stop_column = m_map.get_row_end(row);
@@ -110,9 +110,9 @@ namespace
 	// Whether the tile is one of those at the upper or the lower border.
 	t_map_margin_type compute_tile_point_margin_type(t_abstract_adventure_map const& adventure_map, t_map_point_2d const& point)
 	{
-		int size = adventure_map.get_size();
-		int half_size = size / 2;
-		int row_sum = point.row + point.column;
+		i32 size = adventure_map.get_size();
+		i32 half_size = size / 2;
+		i32 row_sum = point.row + point.column;
 
 		if (row_sum == half_size - 1)
 			return k_map_margin_top;
@@ -122,23 +122,23 @@ namespace
 	}
 
 	// The tile at the border to which a column of the margin belongs.
-	t_map_point_2d compute_top_margin_column_tile_point(t_abstract_adventure_map const& adventure_map, int column)
+	t_map_point_2d compute_top_margin_column_tile_point(t_abstract_adventure_map const& adventure_map, i32 column)
 	{
-		int half_size = adventure_map.get_size() / 2;
-		int row = column >> 1;
+		i32 half_size = adventure_map.get_size() / 2;
+		i32 row = column >> 1;
 
 		return t_map_point_2d(half_size - row - 1, row);
 	}
 
-	t_map_point_2d compute_bottom_margin_column_tile_point(t_abstract_adventure_map const& adventure_map, int column)
+	t_map_point_2d compute_bottom_margin_column_tile_point(t_abstract_adventure_map const& adventure_map, i32 column)
 	{
-		int half_size = adventure_map.get_size() / 2;
+		i32 half_size = adventure_map.get_size() / 2;
 
 		return compute_top_margin_column_tile_point(adventure_map, column) + t_map_point_2d(half_size, half_size);
 	}
 
 	// The texture of the darkness. It is kept in the format of the screen.
-	class t_shroud_bitmap : public t_memory_bitmap<unsigned short>, private t_pixel_mask_viewer
+	class t_shroud_bitmap : public t_memory_bitmap<u16>, private t_pixel_mask_viewer
 	{
 	public:
 		t_shroud_bitmap();
@@ -163,7 +163,7 @@ namespace
 
 		t_bitmap_layer const& layer = *group->front();
 
-		t_memory_bitmap<unsigned short>::init(layer.get_width(), layer.get_height());
+		t_memory_bitmap<u16>::init(layer.get_width(), layer.get_height());
 		layer.draw_to(*this);
 	}
 
@@ -275,65 +275,65 @@ namespace map_renderer_details
 	public:
 		t_internal_map_data(t_abstract_adventure_map const& adventure_map);
 
-		int  add_map_renderer(t_map_renderer* map_renderer, t_counted_ptr<t_obstacle_brush_layer_map>& layer_map);
-		int  get_bottom_margin_height(int level, int x) const;
-		int  get_top_margin_height(int level, int x) const;
-		int  remove_map_renderer(t_map_renderer* map_renderer);
-		void on_visibility_changed(int team, int level, t_vector_set<t_visibility_point> const& visibility_points,
-		                           t_vector_set<t_map_point_2d> const& shroud_points);
+		i32  add_map_renderer(t_map_renderer* map_renderer, t_counted_ptr<t_obstacle_brush_layer_map>& layer_map);
+		i32  get_bottom_margin_height(i32 level, i32 x) const;
+		i32  get_top_margin_height(i32 level, i32 x) const;
+		i32  remove_map_renderer(t_map_renderer* map_renderer);
+		void on_visibility_changed(i32 team, i32 level, t_vector_set<t_visibility_point> const& visibility_points,
+                             t_vector_set<t_map_point_2d> const& shroud_points);
 
 		void clear_obstacle_brush_layer_map();
-		void on_adv_object_moved(int object_id);
-		void on_adv_object_moved(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
-		                         std::map<int, int> const& height_changes);
-		void on_adv_object_placed(int object_id);
-		void on_adv_object_placed(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
-		                          std::map<int, int> const& height_changes);
+		void on_adv_object_moved(i32 object_id);
+		void on_adv_object_moved(i32 object_id, i32 level, t_vector_set<t_map_point_2d> const& points,
+                           std::map<i32, i32> const& height_changes);
+		void on_adv_object_placed(i32 object_id);
+		void on_adv_object_placed(i32 object_id, i32 level, t_vector_set<t_map_point_2d> const& points,
+                            std::map<i32, i32> const& height_changes);
 		void on_adv_object_removed(t_abstract_adv_object const& object, t_level_map_point_2d const& point);
-		void on_moving_adv_object(int object_id);
-		void on_multiple_adv_objects_placed(t_vector_set<int> const&                           object_ids,
-		                                    std::vector<t_vector_set<t_map_point_2d> > const& points,
-		                                    std::map<int, int> const&                          height_changes);
+		void on_moving_adv_object(i32 object_id);
+		void on_multiple_adv_objects_placed(t_vector_set<i32> const&                           object_ids,
+                                      std::vector<t_vector_set<t_map_point_2d> > const& points,
+                                      std::map<i32, i32> const&                          height_changes);
 		void on_multiple_adv_objects_removed();
-		void on_removing_adv_object(int object_id);
-		void on_removing_multiple_adv_objects(t_vector_set<int> const& object_ids);
-		void on_rock_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points, t_vector_set<int> const& object_ids);
-		void on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points);
-		void on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes);
+		void on_removing_adv_object(i32 object_id);
+		void on_removing_multiple_adv_objects(t_vector_set<i32> const& object_ids);
+		void on_rock_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points, t_vector_set<i32> const& object_ids);
+		void on_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points);
+		void on_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points, std::map<i32, i32> const& height_changes);
 		void refresh();
-		void set_num_levels(int level_count);
+		void set_num_levels(i32 level_count);
 		void set_obstacle_brush_layer_map(t_obstacle_brush_layer_map const& layer_map);
 
 		// The point of a column that lies nearest to the edge of the view.
-		int get_bottom_margin_column_height(int level, int margin_column_num) const
+		i32 get_bottom_margin_column_height(i32 level, i32 margin_column_num) const
 		{
 			assert(level >= 0 && level < m_adventure_map.get_num_levels());
 			assert(margin_column_num >= 0 && margin_column_num < m_adventure_map.get_size());
 
 			std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
-			int                                            left_height = point_heights[margin_column_num].bottom;
-			int                                            right_height = point_heights[margin_column_num + 1].bottom;
+			i32                                            left_height = point_heights[margin_column_num].bottom;
+			i32                                            right_height = point_heights[margin_column_num + 1].bottom;
 
 			return left_height < right_height ? left_height : right_height;
 		}
-		int get_bottom_margin_point_height(int level, int margin_point_num) const
+		i32 get_bottom_margin_point_height(i32 level, i32 margin_point_num) const
 		{
 			assert(level >= 0 && level < m_adventure_map.get_num_levels());
 			assert(margin_point_num >= 0 && margin_point_num <= m_adventure_map.get_size());
 			return m_margin_point_heights[level][margin_point_num].bottom;
 		}
-		int get_top_margin_column_height(int level, int margin_column_num) const
+		i32 get_top_margin_column_height(i32 level, i32 margin_column_num) const
 		{
 			assert(level >= 0 && level < m_adventure_map.get_num_levels());
 			assert(margin_column_num >= 0 && margin_column_num < m_adventure_map.get_size());
 
 			std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
-			int                                            left_height = point_heights[margin_column_num].top;
-			int                                            right_height = point_heights[margin_column_num + 1].top;
+			i32                                            left_height = point_heights[margin_column_num].top;
+			i32                                            right_height = point_heights[margin_column_num + 1].top;
 
 			return left_height > right_height ? left_height : right_height;
 		}
-		int get_top_margin_point_height(int level, int margin_point_num) const
+		i32 get_top_margin_point_height(i32 level, i32 margin_point_num) const
 		{
 			assert(level >= 0 && level < m_adventure_map.get_num_levels());
 			assert(margin_point_num >= 0 && margin_point_num <= m_adventure_map.get_size());
@@ -348,13 +348,13 @@ namespace map_renderer_details
 		// The heights of a point of the border, above the level ground.
 		struct t_map_margin_point_heights
 		{
-			int top;
-			int bottom;
+			i32 top;
+			i32 bottom;
 		};
 
 		void compute_margin_point_heights();
-		void on_terrain_changed_helper(int level, t_vector_set<t_map_point_2d> const& points,
-		                               std::map<int, int>& top_margin_changes, std::map<int, int>& bottom_margin_changes);
+		void on_terrain_changed_helper(i32 level, t_vector_set<t_map_point_2d> const& points,
+                                 std::map<i32, i32>& top_margin_changes, std::map<i32, i32>& bottom_margin_changes);
 
 		t_abstract_adventure_map const&                       m_adventure_map;
 		t_vector_set<t_map_renderer*>                         m_map_renderers;
@@ -369,7 +369,7 @@ namespace map_renderer_details
 		set_num_levels(m_adventure_map.get_num_levels());
 	}
 
-	int t_internal_map_data::add_map_renderer(t_map_renderer* map_renderer, t_counted_ptr<t_obstacle_brush_layer_map>& layer_map)
+	i32 t_internal_map_data::add_map_renderer(t_map_renderer* map_renderer, t_counted_ptr<t_obstacle_brush_layer_map>& layer_map)
 	{
 		layer_map = m_obstacle_brush_layer_map;
 		assert(map_renderer != 0);
@@ -380,17 +380,17 @@ namespace map_renderer_details
 
 	// How far the ground reaches into the lower margin at the given place, between
 	// two points of the border.
-	int t_internal_map_data::get_bottom_margin_height(int level, int x) const
+	i32 t_internal_map_data::get_bottom_margin_height(i32 level, i32 x) const
 	{
 		assert(level >= 0 && level < m_adventure_map.get_num_levels());
 		assert(x >= 0 && x < m_adventure_map.get_size() * k_margin_column_width);
 
-		int                                            column = x / k_margin_column_width;
-		int                                            offset = x % k_margin_column_width;
+		i32                                            column = x / k_margin_column_width;
+		i32                                            offset = x % k_margin_column_width;
 		std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
-		int                                            left_height = point_heights[column].bottom;
-		int                                            right_height = point_heights[column + 1].bottom;
-		int                                            result = 0;
+		i32                                            left_height = point_heights[column].bottom;
+		i32                                            right_height = point_heights[column + 1].bottom;
+		i32                                            result = 0;
 
 		if (left_height >= right_height)
 			result = (right_height - left_height) * offset / k_margin_column_width + left_height;
@@ -399,17 +399,17 @@ namespace map_renderer_details
 		return result;
 	}
 
-	int t_internal_map_data::get_top_margin_height(int level, int x) const
+	i32 t_internal_map_data::get_top_margin_height(i32 level, i32 x) const
 	{
 		assert(level >= 0 && level < m_adventure_map.get_num_levels());
 		assert(x >= 0 && x < m_adventure_map.get_size() * k_margin_column_width);
 
-		int                                            column = x / k_margin_column_width;
-		int                                            offset = x % k_margin_column_width;
+		i32                                            column = x / k_margin_column_width;
+		i32                                            offset = x % k_margin_column_width;
 		std::vector<t_map_margin_point_heights> const& point_heights = m_margin_point_heights[level];
-		int                                            left_height = point_heights[column].top;
-		int                                            right_height = point_heights[column + 1].top;
-		int                                            result = 0;
+		i32                                            left_height = point_heights[column].top;
+		i32                                            right_height = point_heights[column + 1].top;
+		i32                                            result = 0;
 
 		if (left_height <= right_height)
 			result = (right_height - left_height) * offset / k_margin_column_width + left_height;
@@ -418,7 +418,7 @@ namespace map_renderer_details
 		return result;
 	}
 
-	int t_internal_map_data::remove_map_renderer(t_map_renderer* map_renderer)
+	i32 t_internal_map_data::remove_map_renderer(t_map_renderer* map_renderer)
 	{
 		assert(map_renderer != 0);
 		assert(m_map_renderers.find(map_renderer) != m_map_renderers.end());
@@ -430,14 +430,14 @@ namespace map_renderer_details
 	// the middle of their edges.
 	void t_internal_map_data::compute_margin_point_heights()
 	{
-		int size = m_adventure_map.get_size();
-		int half_size = size / 2;
-		int level_count = m_adventure_map.get_num_levels();
+		i32 size = m_adventure_map.get_size();
+		i32 half_size = size / 2;
+		i32 level_count = m_adventure_map.get_num_levels();
 
-		for (int level = 0; level < level_count; level++)
+		for (i32 level = 0; level < level_count; level++)
 		{
 			std::vector<t_map_margin_point_heights>& heights = m_margin_point_heights[level];
-			int                                      i;
+			i32                                      i;
 			t_map_point_2d                           point(half_size, 0);
 
 			for (i = 0; i <= size; i += 2)
@@ -454,8 +454,8 @@ namespace map_renderer_details
 			{
 				t_map_point_2d              bottom_point = point + t_map_point_2d(half_size, half_size);
 				t_map_margin_point_heights& point_heights = heights[i];
-				int left_height = m_adventure_map.get_tile_vertex(t_level_map_point_2d(point, level)).get_height();
-				int right_height
+				i32 left_height = m_adventure_map.get_tile_vertex(t_level_map_point_2d(point, level)).get_height();
+				i32 right_height
 					= m_adventure_map.get_tile_vertex(t_level_map_point_2d(point + t_map_point_2d(1, 1), level)).get_height();
 
 				point_heights.top = (left_height + right_height) / 2;
@@ -470,19 +470,19 @@ namespace map_renderer_details
 
 	// Never called: only the editor calls it. Stores the new heights of the border, and returns
 	// for each column of a margin how far its outermost point moved.
-	void t_internal_map_data::on_terrain_changed_helper(int level, t_vector_set<t_map_point_2d> const& points,
-	                                                    std::map<int, int>& top_margin_changes,
-	                                                    std::map<int, int>& bottom_margin_changes)
+	void t_internal_map_data::on_terrain_changed_helper(i32 level, t_vector_set<t_map_point_2d> const& points,
+                                                     std::map<i32, i32>& top_margin_changes,
+                                                     std::map<i32, i32>& bottom_margin_changes)
 	{
 		assert(level >= 0 && level < m_adventure_map.get_num_levels());
 
-		int size = m_adventure_map.get_size();
-		int half_size = size / 2;
+		i32 size = m_adventure_map.get_size();
+		i32 half_size = size / 2;
 
-		std::map<int, int>                           new_top_heights;
-		std::map<int, int>                           new_bottom_heights;
-		std::map<int, int>                           new_top_margin_changes;
-		std::map<int, int>                           new_bottom_margin_changes;
+		std::map<i32, i32>                           new_top_heights;
+		std::map<i32, i32>                           new_bottom_heights;
+		std::map<i32, i32>                           new_top_margin_changes;
+		std::map<i32, i32>                           new_bottom_margin_changes;
 		std::vector<t_map_margin_point_heights>&     heights = m_margin_point_heights[level];
 		t_vector_set<t_map_point_2d>::const_iterator iterator;
 
@@ -496,22 +496,22 @@ namespace map_renderer_details
 
 			t_quad<t_abstract_adventure_tile_vertex const&> vertices
 				= m_adventure_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, level));
-			int                                             left_margin_point_height = vertices.left.get_height();
-			int middle_margin_point_height = (vertices.top.get_height() + vertices.bottom.get_height()) / 2;
-			int right_margin_point_height = vertices.right.get_height();
-			int middle_margin_point_num = half_size - tile_point.row + tile_point.column;
+			i32                                             left_margin_point_height = vertices.left.get_height();
+			i32 middle_margin_point_height = (vertices.top.get_height() + vertices.bottom.get_height()) / 2;
+			i32 right_margin_point_height = vertices.right.get_height();
+			i32 middle_margin_point_num = half_size - tile_point.row + tile_point.column;
 
 			assert(middle_margin_point_num > 0 && middle_margin_point_num < size);
 			assert((middle_margin_point_num & 1) != 0);
 
-			int left_margin_point_num = middle_margin_point_num - 1;
-			int right_margin_point_num = middle_margin_point_num + 1;
+			i32 left_margin_point_num = middle_margin_point_num - 1;
+			i32 right_margin_point_num = middle_margin_point_num + 1;
 
 			if (margin == k_map_margin_top)
 			{
-				int old_left_height = heights[left_margin_point_num].top;
-				int old_middle_height = heights[middle_margin_point_num].top;
-				int old_right_height = heights[right_margin_point_num].top;
+				i32 old_left_height = heights[left_margin_point_num].top;
+				i32 old_middle_height = heights[middle_margin_point_num].top;
+				i32 old_right_height = heights[right_margin_point_num].top;
 
 				if (left_margin_point_height != old_left_height)
 					new_top_heights.insert(std::make_pair(left_margin_point_num, left_margin_point_height));
@@ -520,12 +520,12 @@ namespace map_renderer_details
 				if (right_margin_point_height != old_right_height)
 					new_top_heights.insert(std::make_pair(right_margin_point_num, right_margin_point_height));
 
-				int left_column_height = left_margin_point_height > middle_margin_point_height
+				i32 left_column_height = left_margin_point_height > middle_margin_point_height
 				    ? left_margin_point_height : middle_margin_point_height;
-				int right_column_height = middle_margin_point_height > right_margin_point_height
+				i32 right_column_height = middle_margin_point_height > right_margin_point_height
 				    ? middle_margin_point_height : right_margin_point_height;
-				int old_left_column_height = old_left_height > old_middle_height ? old_left_height : old_middle_height;
-				int old_right_column_height = old_middle_height > old_right_height ? old_middle_height : old_right_height;
+				i32 old_left_column_height = old_left_height > old_middle_height ? old_left_height : old_middle_height;
+				i32 old_right_column_height = old_middle_height > old_right_height ? old_middle_height : old_right_height;
 
 				if (left_column_height < old_left_column_height)
 					new_top_margin_changes.insert(
@@ -538,9 +538,9 @@ namespace map_renderer_details
 			{
 				assert(margin == k_map_margin_bottom);
 
-				int old_left_height = heights[left_margin_point_num].bottom;
-				int old_middle_height = heights[middle_margin_point_num].bottom;
-				int old_right_height = heights[right_margin_point_num].bottom;
+				i32 old_left_height = heights[left_margin_point_num].bottom;
+				i32 old_middle_height = heights[middle_margin_point_num].bottom;
+				i32 old_right_height = heights[right_margin_point_num].bottom;
 
 				if (left_margin_point_height != old_left_height)
 					new_bottom_heights.insert(std::make_pair(left_margin_point_num, left_margin_point_height));
@@ -549,12 +549,12 @@ namespace map_renderer_details
 				if (right_margin_point_height != old_right_height)
 					new_bottom_heights.insert(std::make_pair(right_margin_point_num, right_margin_point_height));
 
-				int left_column_height = left_margin_point_height < middle_margin_point_height
+				i32 left_column_height = left_margin_point_height < middle_margin_point_height
 				    ? left_margin_point_height : middle_margin_point_height;
-				int right_column_height = middle_margin_point_height < right_margin_point_height
+				i32 right_column_height = middle_margin_point_height < right_margin_point_height
 				    ? middle_margin_point_height : right_margin_point_height;
-				int old_left_column_height = old_left_height < old_middle_height ? old_left_height : old_middle_height;
-				int old_right_column_height = old_middle_height < old_right_height ? old_middle_height : old_right_height;
+				i32 old_left_column_height = old_left_height < old_middle_height ? old_left_height : old_middle_height;
+				i32 old_right_column_height = old_middle_height < old_right_height ? old_middle_height : old_right_height;
 
 				if (left_column_height > old_left_column_height)
 					new_bottom_margin_changes.insert(
@@ -565,24 +565,24 @@ namespace map_renderer_details
 			}
 		}
 
-		std::map<int, int>::const_iterator height;
+		std::map<i32, i32>::const_iterator height;
 		for (height = new_top_heights.begin(); height != new_top_heights.end(); ++height)
 		{
-			int margin_point_num = height->first;
+			i32 margin_point_num = height->first;
 
 			assert(margin_point_num >= 0 && margin_point_num <= size);
 
-			int new_height = height->second;
+			i32 new_height = height->second;
 
 			heights[margin_point_num].top = new_height;
 		}
 		for (height = new_bottom_heights.begin(); height != new_bottom_heights.end(); ++height)
 		{
-			int margin_point_num = height->first;
+			i32 margin_point_num = height->first;
 
 			assert(margin_point_num >= 0 && margin_point_num <= size);
 
-			int new_height = height->second;
+			i32 new_height = height->second;
 
 			heights[margin_point_num].bottom = new_height;
 		}
@@ -629,7 +629,7 @@ namespace
 	}
 
 	void clip(t_screen_point const& dest_size, t_screen_point const& source_size, t_screen_point& dest_point,
-	          t_screen_point& source_point, t_screen_point& size)
+           t_screen_point& source_point, t_screen_point& size)
 	{
 		clip_to_dest(dest_size, dest_point, source_point, size);
 		if (source_point.x < 0)
@@ -650,8 +650,8 @@ namespace
 			size.y = source_size.y - source_point.y;
 	}
 
-	void clip_horizontal_source(t_screen_point const& dest_size, int source_width, t_screen_point& dest_point, int& source_x,
-	                            t_screen_point& size)
+	void clip_horizontal_source(t_screen_point const& dest_size, i32 source_width, t_screen_point& dest_point, i32& source_x,
+                             t_screen_point& size)
 	{
 		if (dest_point.x < 0)
 		{
@@ -678,7 +678,7 @@ namespace
 			size.x = source_width - source_x;
 	}
 
-	inline int positive_modulo(int value, int divisor)
+	inline i32 positive_modulo(i32 value, i32 divisor)
 	{
 		if (value >= 0)
 			return value % divisor;
@@ -687,19 +687,19 @@ namespace
 
 	template <class t_pixel>
 	void bit_blt(t_abstract_bitmap<t_pixel>& dest, t_screen_point dest_point, t_abstract_bitmap<t_pixel> const& src,
-	             t_screen_point source_point, t_screen_point size)
+              t_screen_point source_point, t_screen_point size)
 	{
 		assert(&src != &dest);
 
 		clip(t_screen_point(dest.get_width(), dest.get_height()), t_screen_point(src.get_width(), src.get_height()), dest_point,
-		     source_point, size);
+       source_point, size);
 		if (size.x <= 0 || size.y <= 0)
 			return;
 
-		int            byte_count = size.x * sizeof(t_pixel);
+		i32            byte_count = size.x * sizeof(t_pixel);
 		t_pixel*       dest_line = dest.advance_line(dest.get_data_ptr(), dest_point.y) + dest_point.x;
 		t_pixel const* source_line = src.advance_line(src.get_data_ptr(), source_point.y) + source_point.x;
-		int            row;
+		i32            row;
 
 		for (row = 0; row < size.y; row++)
 		{
@@ -730,10 +730,10 @@ namespace
 
 		t_pixel*       dest_line;
 		t_pixel const* source_line;
-		int            source_x;
-		int            source_y;
-		int            dest_x;
-		int            dest_y;
+		i32            source_x;
+		i32            source_y;
+		i32            dest_x;
+		i32            dest_y;
 
 		if (distance.x >= 0)
 		{
@@ -746,7 +746,7 @@ namespace
 			dest_x = visible_rect.left;
 		}
 
-		int byte_count = size.x * sizeof(t_pixel);
+		i32 byte_count = size.x * sizeof(t_pixel);
 
 		if (distance.y > 0)
 		{
@@ -755,7 +755,7 @@ namespace
 			dest_line = bitmap.advance_line(bitmap.get_data_ptr(), dest_y + size.y) + dest_x;
 			source_line = bitmap.advance_line(bitmap.get_data_ptr(), source_y + size.y) + source_x;
 
-			for (int row = 0; row < size.y; row++)
+			for (i32 row = 0; row < size.y; row++)
 			{
 				dest_line = bitmap.advance_line(dest_line, -1);
 				source_line = bitmap.advance_line(source_line, -1);
@@ -769,7 +769,7 @@ namespace
 			dest_line = bitmap.advance_line(bitmap.get_data_ptr(), dest_y) + dest_x;
 			source_line = bitmap.advance_line(bitmap.get_data_ptr(), source_y) + source_x;
 
-			for (int row = 0; row < size.y; row++)
+			for (i32 row = 0; row < size.y; row++)
 			{
 				memcpy(dest_line, source_line, byte_count);
 				dest_line = bitmap.advance_line(dest_line);
@@ -785,7 +785,7 @@ namespace
 
 			if (size.x * 2 > visible_rect.width())
 			{
-				for (int row = 0; row < size.y; row++)
+				for (i32 row = 0; row < size.y; row++)
 				{
 					memmove(dest_line, source_line, byte_count);
 					dest_line = bitmap.advance_line(dest_line);
@@ -794,7 +794,7 @@ namespace
 			}
 			else
 			{
-				for (int row = 0; row < size.y; row++)
+				for (i32 row = 0; row < size.y; row++)
 				{
 					memcpy(dest_line, source_line, byte_count);
 					dest_line = bitmap.advance_line(dest_line);
@@ -806,16 +806,16 @@ namespace
 
 	// Lays the texture of the darkness over the picture, as densely as the mask
 	// says. The texture repeats.
-	void bit_blt_shroud_with_mask(t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
-	                              t_abstract_bitmap<unsigned short> const& source, t_screen_point source_point,
-	                              t_abstract_bitmap<unsigned char> const& mask, t_screen_point mask_point, t_screen_point size)
+	void bit_blt_shroud_with_mask(t_abstract_bitmap<u16>& dest, t_screen_point dest_point,
+                               t_abstract_bitmap<u16> const& source, t_screen_point source_point,
+                               t_abstract_bitmap<u8> const& mask, t_screen_point mask_point, t_screen_point size)
 	{
 		assert(&source != &dest);
 		// mask_point does not move with the others, so the area has to lie in the destination.
 		clip_to_dest(t_screen_point(dest.get_width(), dest.get_height()), dest_point, source_point, size);
 
-		int source_width = source.get_width();
-		int source_height = source.get_height();
+		i32 source_width = source.get_width();
+		i32 source_height = source.get_height();
 
 		if (source_point.x >= 0)
 			source_point.x %= source_width;
@@ -828,19 +828,19 @@ namespace
 		if (size.x <= 0 || size.y <= 0)
 			return;
 
-		unsigned short*       dest_line = dest.advance_line(dest.get_data_ptr(), dest_point.y) + dest_point.x;
-		unsigned short const* source_line = source.advance_line(source.get_data_ptr(), source_point.y) + source_point.x;
-		unsigned char const*  mask_line = mask.advance_line(mask.get_data_ptr(), mask_point.y) + mask_point.x;
-		int                   source_y = source_point.y;
+		u16*       dest_line = dest.advance_line(dest.get_data_ptr(), dest_point.y) + dest_point.x;
+		u16 const* source_line = source.advance_line(source.get_data_ptr(), source_point.y) + source_point.x;
+		u8 const*  mask_line = mask.advance_line(mask.get_data_ptr(), mask_point.y) + mask_point.x;
+		i32                   source_y = source_point.y;
 
-		for (int row = 0; row < size.y; row++)
+		for (i32 row = 0; row < size.y; row++)
 		{
-			unsigned short*       dest_ptr = dest_line;
-			unsigned short const* source_ptr = source_line;
-			unsigned char const*  mask_ptr = mask_line;
-			int                   source_x = source_point.x;
+			u16*       dest_ptr = dest_line;
+			u16 const* source_ptr = source_line;
+			u8 const*  mask_ptr = mask_line;
+			i32                   source_x = source_point.x;
 
-			for (int column = 0; column < size.x; column++)
+			for (i32 column = 0; column < size.x; column++)
 			{
 				*dest_ptr = alpha_blend16(*dest_ptr, *source_ptr++, *mask_ptr++);
 				dest_ptr++;
@@ -864,8 +864,8 @@ namespace
 
 	struct t_bitmap_layer_draw_to_func
 	{
-		void operator()(t_bitmap_layer const& layer, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& dest,
-		                t_screen_point const& dest_point) const
+		void operator()(t_bitmap_layer const& layer, t_screen_rect const& rect, t_abstract_bitmap<u16>& dest,
+                  t_screen_point const& dest_point) const
 		{
 			layer.draw_to(rect, dest, dest_point);
 		}
@@ -873,8 +873,8 @@ namespace
 
 	// Fills an area with a picture that repeats.
 	template <class t_source, class t_func>
-	void wrap_draw_helper(t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point, t_source const& source,
-	                      t_screen_point source_point, t_screen_point size, t_func func)
+	void wrap_draw_helper(t_abstract_bitmap<u16>& dest, t_screen_point dest_point, t_source const& source,
+                       t_screen_point source_point, t_screen_point size, t_func func)
 	{
 		assert(source.get_rect().left == 0);
 		assert(source.get_rect().top == 0);
@@ -888,23 +888,23 @@ namespace
 
 		while (true)
 		{
-			int height = size.y;
+			i32 height = size.y;
 
 			if (height > source_size.y - source_point.y)
 				height = source_size.y - source_point.y;
 
-			int source_x = source_point.x;
-			int dest_x = dest_point.x;
-			int width_left = size.x;
+			i32 source_x = source_point.x;
+			i32 dest_x = dest_point.x;
+			i32 width_left = size.x;
 
 			while (true)
 			{
-				int width = width_left;
+				i32 width = width_left;
 
 				if (width > source_size.x - source_x)
 					width = source_size.x - source_x;
 				func(source, t_screen_rect(t_screen_point(source_x, source_point.y), t_screen_point(width, height)), dest,
-				     t_screen_point(dest_x, dest_point.y));
+         t_screen_point(dest_x, dest_point.y));
 				width_left -= width;
 				if (width_left <= 0)
 					break;
@@ -919,7 +919,7 @@ namespace
 		}
 	}
 
-	inline void wrap_draw(t_abstract_bitmap<unsigned short>& dest, t_screen_point const& dest_point, t_bitmap_layer const& layer,
+	inline void wrap_draw(t_abstract_bitmap<u16>& dest, t_screen_point const& dest_point, t_bitmap_layer const& layer,
 	               t_screen_point const& source_point, t_screen_point const& size)
 	{
 		wrap_draw_helper(dest, dest_point, layer, source_point, size, t_bitmap_layer_draw_to_func());
@@ -938,16 +938,16 @@ namespace
 	//      | /
 	//      +/
 	//
-	void wrap_draw_top_left_helper(t_abstract_bitmap<unsigned short>& dest, t_screen_rect const& dest_rect,
-	                               t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect, int shift)
+	void wrap_draw_top_left_helper(t_abstract_bitmap<u16>& dest, t_screen_rect const& dest_rect,
+                                t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect, i32 shift)
 	{
 		t_screen_rect rect = dest_rect >> shift;
 
 		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
 			return;
 
-		int           x_sum = dest_rect.left + dest_rect.right;
-		int           y_sum = dest_rect.top + dest_rect.bottom;
+		i32           x_sum = dest_rect.left + dest_rect.right;
+		i32           y_sum = dest_rect.top + dest_rect.bottom;
 		t_screen_rect draw_rect(rect.left, rect.top, x_sum >> (shift + 1), y_sum >> (shift + 1));
 
 		if (intersect(draw_rect, clip_rect))
@@ -969,23 +969,23 @@ namespace
 		wrap_draw_top_left_helper(dest, draw_rect, layer, (offset << 1) + t_screen_point(dest_rect.width(), 0), clip_rect, shift + 1);
 	}
 
-	void wrap_draw_top_left(t_abstract_bitmap<unsigned short>& dest, t_screen_rect const& dest_rect, t_bitmap_layer const& layer,
-	                        t_screen_point const& offset, t_screen_rect const& clip_rect)
+	void wrap_draw_top_left(t_abstract_bitmap<u16>& dest, t_screen_rect const& dest_rect, t_bitmap_layer const& layer,
+                         t_screen_point const& offset, t_screen_rect const& clip_rect)
 	{
 		wrap_draw_top_left_helper(dest, dest_rect, layer, offset, clip_rect, 0);
 	}
 
-	void wrap_draw_top_right_helper(t_abstract_bitmap<unsigned short>& dest, t_screen_rect const& dest_rect,
-	                                t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect,
-	                                int shift)
+	void wrap_draw_top_right_helper(t_abstract_bitmap<u16>& dest, t_screen_rect const& dest_rect,
+                                 t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect,
+                                 i32 shift)
 	{
 		t_screen_rect rect = dest_rect >> shift;
 
 		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
 			return;
 
-		int           x_sum = dest_rect.left + dest_rect.right;
-		int           y_sum = dest_rect.top + dest_rect.bottom;
+		i32           x_sum = dest_rect.left + dest_rect.right;
+		i32           y_sum = dest_rect.top + dest_rect.bottom;
 		t_screen_rect draw_rect(x_sum >> (shift + 1), rect.top, rect.right, y_sum >> (shift + 1));
 
 		if (intersect(draw_rect, clip_rect))
@@ -1007,23 +1007,23 @@ namespace
 		wrap_draw_top_right_helper(dest, draw_rect, layer, offset << 1, clip_rect, shift + 1);
 	}
 
-	void wrap_draw_top_right(t_abstract_bitmap<unsigned short>& dest, t_screen_rect const& dest_rect, t_bitmap_layer const& layer,
-	                         t_screen_point const& offset, t_screen_rect const& clip_rect)
+	void wrap_draw_top_right(t_abstract_bitmap<u16>& dest, t_screen_rect const& dest_rect, t_bitmap_layer const& layer,
+                          t_screen_point const& offset, t_screen_rect const& clip_rect)
 	{
 		wrap_draw_top_right_helper(dest, dest_rect, layer, offset, clip_rect, 0);
 	}
 
-	void wrap_draw_bottom_left_helper(t_abstract_bitmap<unsigned short>& dest, t_screen_rect const& dest_rect,
-	                                  t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect,
-	                                  int shift)
+	void wrap_draw_bottom_left_helper(t_abstract_bitmap<u16>& dest, t_screen_rect const& dest_rect,
+                                   t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect,
+                                   i32 shift)
 	{
 		t_screen_rect rect = dest_rect >> shift;
 
 		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
 			return;
 
-		int           x_sum = dest_rect.left + dest_rect.right;
-		int           y_sum = dest_rect.top + dest_rect.bottom;
+		i32           x_sum = dest_rect.left + dest_rect.right;
+		i32           y_sum = dest_rect.top + dest_rect.bottom;
 		t_screen_rect draw_rect(rect.left, y_sum >> (shift + 1), x_sum >> (shift + 1), rect.bottom);
 
 		if (intersect(draw_rect, clip_rect))
@@ -1045,23 +1045,23 @@ namespace
 		wrap_draw_bottom_left_helper(dest, draw_rect, layer, (offset << 1) + dest_rect.size(), clip_rect, shift + 1);
 	}
 
-	void wrap_draw_bottom_left(t_abstract_bitmap<unsigned short>& dest, t_screen_rect const& dest_rect,
-	                           t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect)
+	void wrap_draw_bottom_left(t_abstract_bitmap<u16>& dest, t_screen_rect const& dest_rect,
+                            t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect)
 	{
 		wrap_draw_bottom_left_helper(dest, dest_rect, layer, offset, clip_rect, 0);
 	}
 
-	void wrap_draw_bottom_right_helper(t_abstract_bitmap<unsigned short>& dest, t_screen_rect const& dest_rect,
-	                                   t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect,
-	                                   int shift)
+	void wrap_draw_bottom_right_helper(t_abstract_bitmap<u16>& dest, t_screen_rect const& dest_rect,
+                                    t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect,
+                                    i32 shift)
 	{
 		t_screen_rect rect = dest_rect >> shift;
 
 		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
 			return;
 
-		int           x_sum = dest_rect.left + dest_rect.right;
-		int           y_sum = dest_rect.top + dest_rect.bottom;
+		i32           x_sum = dest_rect.left + dest_rect.right;
+		i32           y_sum = dest_rect.top + dest_rect.bottom;
 		t_screen_rect draw_rect(x_sum >> (shift + 1), y_sum >> (shift + 1), rect.right, rect.bottom);
 
 		if (intersect(draw_rect, clip_rect))
@@ -1083,8 +1083,8 @@ namespace
 		wrap_draw_bottom_right_helper(dest, draw_rect, layer, (offset << 1) + t_screen_point(0, dest_rect.height()), clip_rect, shift + 1);
 	}
 
-	void wrap_draw_bottom_right(t_abstract_bitmap<unsigned short>& dest, t_screen_rect const& dest_rect,
-	                            t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect)
+	void wrap_draw_bottom_right(t_abstract_bitmap<u16>& dest, t_screen_rect const& dest_rect,
+                             t_bitmap_layer const& layer, t_screen_point const& offset, t_screen_rect const& clip_rect)
 	{
 		wrap_draw_bottom_right_helper(dest, dest_rect, layer, offset, clip_rect, 0);
 	}
@@ -1116,9 +1116,9 @@ namespace
 	//
 	// Unreachable: only the editor shows what can be passed.
 	void compute_tile_passability_info(t_abstract_adventure_map const& adventure_map, t_level_map_point_2d const& point,
-	                                   t_tile_passability_info& info)
+                                    t_tile_passability_info& info)
 	{
-		static int const installed_expansion = get_installed_expansion();
+		static i32 const installed_expansion = get_installed_expansion();
 
 		info.is_impassable = false;
 		info.top_left_edge_trigger = false;
@@ -1132,11 +1132,11 @@ namespace
 		if (tile.get_terrain() == k_terrain_lava)
 			info.is_impassable = true;
 
-		int object_count = tile.get_intersecting_object_count();
+		i32 object_count = tile.get_intersecting_object_count();
 
-		for (int i = 0; i < object_count; i++)
+		for (i32 i = 0; i < object_count; i++)
 		{
-			int                object_id = tile.get_intersecting_object_id(i);
+			i32                object_id = tile.get_intersecting_object_id(i);
 			t_footprint const& footprint = adventure_map.get_object(object_id).get_footprint();
 			t_map_point_2d     cell = point - adventure_map.get_object_pos(object_id);
 			bool               is_impassable = footprint.is_cell_impassable(cell);
@@ -1170,9 +1170,9 @@ namespace
 		k_passability_color_water
 	};
 
-	unsigned short g_impassable_color;
-	unsigned short g_trigger_color;
-	unsigned short g_water_color;
+	u16 g_impassable_color;
+	u16 g_trigger_color;
+	u16 g_water_color;
 
 	class t_passability_color_maintainer : public t_pixel_mask_viewer
 	{
@@ -1200,7 +1200,7 @@ namespace
 		g_water_color = convert_to_16_bit(0, 0, 255);
 	}
 
-	inline unsigned short get_passability_color(t_passability_color color)
+	inline u16 get_passability_color(t_passability_color color)
 	{
 		switch (color)
 		{
@@ -1220,7 +1220,7 @@ namespace
 	//
 	// Unreachable: only the editor shows what can be passed.
 	void draw_tile_passability(t_abstract_adventure_map const& adventure_map, t_level_map_point_2d const& point,
-	                           t_abstract_bitmap<unsigned short>& dest, t_screen_point const& pos, t_screen_rect const& clip_rect)
+                            t_abstract_bitmap<u16>& dest, t_screen_point const& pos, t_screen_rect const& clip_rect)
 	{
 		static t_passability_color_maintainer color_maintainer;
 
@@ -1237,12 +1237,12 @@ namespace
 		t_passability_color bottom_right_color = info.bottom_right_edge_trigger ? k_passability_color_trigger : color;
 
 		if (top_left_color == k_passability_color_none && top_right_color == k_passability_color_none
-		    && bottom_left_color == k_passability_color_none && bottom_right_color == k_passability_color_none)
+      && bottom_left_color == k_passability_color_none && bottom_right_color == k_passability_color_none)
 			return;
 
 		t_quad<t_abstract_adventure_tile_vertex const&> vertices = adventure_map.get_tile_vertex_quad(point);
-		t_quad<int> heights(vertices.left.get_height(), vertices.top.get_height(), vertices.right.get_height(),
-		                    vertices.bottom.get_height());
+		t_quad<i32> heights(vertices.left.get_height(), vertices.top.get_height(), vertices.right.get_height(),
+                      vertices.bottom.get_height());
 
 		if (top_right_color == top_left_color && bottom_left_color == top_left_color && bottom_right_color == top_left_color)
 		{
@@ -1281,17 +1281,17 @@ namespace
 	//
 	// Unreachable: only the campaign editor shows an obstacle brush.
 	void draw_tile_color(t_abstract_adventure_map const& adventure_map, t_obstacle_brush_layer_map const& layer_map,
-	                     std::vector<unsigned short> const& colors, t_level_map_point_2d const& point,
-	                     t_abstract_bitmap<unsigned short>& dest, t_screen_point const& pos, t_screen_rect const& clip_rect)
+                      std::vector<u16> const& colors, t_level_map_point_2d const& point,
+                      t_abstract_bitmap<u16>& dest, t_screen_point const& pos, t_screen_rect const& clip_rect)
 	{
-		int color = layer_map.get_layers().get(point);
+		i32 color = layer_map.get_layers().get(point);
 
 		if (color < 0)
 			return;
 
 		t_quad<t_abstract_adventure_tile_vertex const&> vertices = adventure_map.get_tile_vertex_quad(point);
-		t_quad<int> heights(vertices.left.get_height(), vertices.top.get_height(), vertices.right.get_height(),
-		                    vertices.bottom.get_height());
+		t_quad<i32> heights(vertices.left.get_height(), vertices.top.get_height(), vertices.right.get_height(),
+                      vertices.bottom.get_height());
 
 		switch (compute_tile_point_margin_type(adventure_map, point))
 		{
@@ -1311,20 +1311,20 @@ namespace
 
 	// The opacity of the darkness: full where the team has never been, half where
 	// it does not look now.
-	inline unsigned char get_visibility_alpha(t_tile_visibility visibility)
+	inline u8 get_visibility_alpha(t_tile_visibility visibility)
 	{
-		static unsigned char const k_visibility_alphas[k_tile_visibility_count] = {k_opaque_alpha, 8, 0};
+		static u8 const k_visibility_alphas[k_tile_visibility_count] = {k_opaque_alpha, 8, 0};
 
 		assert(visibility >= 0 && visibility < k_tile_visibility_count);
 		return k_visibility_alphas[visibility];
 	}
 
-	void draw_tile_shroud_mask(t_abstract_adventure_map const& adventure_map, int team, t_level_map_point_2d const& point,
-	                           t_quad<int> const& heights, t_abstract_bitmap<unsigned char>& dest, t_screen_point const& pos,
-	                           t_screen_rect const& clip_rect)
+	void draw_tile_shroud_mask(t_abstract_adventure_map const& adventure_map, i32 team, t_level_map_point_2d const& point,
+                            t_quad<i32> const& heights, t_abstract_bitmap<u8>& dest, t_screen_point const& pos,
+                            t_screen_rect const& clip_rect)
 	{
 		t_abstract_adventure_tile const& tile = adventure_map.get_tile(point);
-		unsigned char                    alpha = get_visibility_alpha(tile.get_visibility(team));
+		u8                    alpha = get_visibility_alpha(tile.get_visibility(team));
 		t_shroud_transition_map const*   shroud_transition_map = adventure_map.get_shroud_transition_map_ptr(team);
 
 		if (shroud_transition_map != 0)
@@ -1339,7 +1339,7 @@ namespace
 
 			std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
 			t_shroud_transition const&                       first_transition = *iterator;
-			unsigned char            first_alpha = get_visibility_alpha(first_transition.get_visibility());
+			u8            first_alpha = get_visibility_alpha(first_transition.get_visibility());
 			t_transition_mask const& first_mask = g_transition_masks[first_transition.get_mask_set()][first_transition.get_id()];
 
 			fill_adventure_tile_alpha_mask(first_alpha, alpha, dest, pos, clip_rect, heights, first_mask);
@@ -1349,7 +1349,7 @@ namespace
 			for (++iterator; iterator != end; ++iterator)
 			{
 				t_shroud_transition const& transition = *iterator;
-				unsigned char              transition_alpha = get_visibility_alpha(transition.get_visibility());
+				u8              transition_alpha = get_visibility_alpha(transition.get_visibility());
 				t_transition_mask const&   mask = g_transition_masks[transition.get_mask_set()][transition.get_id()];
 
 				compose_adventure_tile_alpha_mask(transition_alpha, dest, pos, clip_rect, heights, mask);
@@ -1359,12 +1359,12 @@ namespace
 			fill_adventure_tile(alpha, dest, pos, clip_rect, heights);
 	}
 
-	void draw_tile_shroud_mask(t_abstract_adventure_map const& adventure_map, int team, t_level_map_point_2d const& point,
-	                           t_abstract_bitmap<unsigned char>& dest, t_screen_point const& pos, t_screen_rect const& clip_rect)
+	void draw_tile_shroud_mask(t_abstract_adventure_map const& adventure_map, i32 team, t_level_map_point_2d const& point,
+                            t_abstract_bitmap<u8>& dest, t_screen_point const& pos, t_screen_rect const& clip_rect)
 	{
 		t_quad<t_abstract_adventure_tile_vertex const&> vertices = adventure_map.get_tile_vertex_quad(point);
-		t_quad<int> heights(vertices.left.get_height(), vertices.top.get_height(), vertices.right.get_height(),
-		                    vertices.bottom.get_height());
+		t_quad<i32> heights(vertices.left.get_height(), vertices.top.get_height(), vertices.right.get_height(),
+                      vertices.bottom.get_height());
 
 		draw_tile_shroud_mask(adventure_map, team, point, heights, dest, pos, clip_rect);
 	}
@@ -1374,20 +1374,20 @@ namespace
 	class t_bitmap_1d : private t_uncopyable
 	{
 	public:
-		t_bitmap_1d(int size);
+		t_bitmap_1d(i32 size);
 
 		t_pixel*       get_data_ptr();
 		t_pixel const* get_data_ptr() const;
-		int            get_size() const;
-		void           init(int size);
+		i32            get_size() const;
+		void           init(i32 size);
 
 	private:
 		t_owned_array<t_pixel> m_data;
-		int                    m_size;
+		i32                    m_size;
 	};
 
 	template <class t_pixel>
-	inline t_bitmap_1d<t_pixel>::t_bitmap_1d(int size)
+	inline t_bitmap_1d<t_pixel>::t_bitmap_1d(i32 size)
 	{
 		init(size);
 	}
@@ -1405,13 +1405,13 @@ namespace
 	}
 
 	template <class t_pixel>
-	inline int t_bitmap_1d<t_pixel>::get_size() const
+	inline i32 t_bitmap_1d<t_pixel>::get_size() const
 	{
 		return m_size;
 	}
 
 	template <class t_pixel>
-	void t_bitmap_1d<t_pixel>::init(int size)
+	void t_bitmap_1d<t_pixel>::init(i32 size)
 	{
 		assert(size >= 0);
 		m_data.reset(new t_pixel[size]);
@@ -1421,17 +1421,17 @@ namespace
 	// Copies a line into each row of a rectangle.
 	template <class t_pixel>
 	void bit_blt_horizontal_source(t_abstract_bitmap<t_pixel>& dest, t_screen_point dest_point, t_bitmap_1d<t_pixel> const& source,
-	                               int source_x, t_screen_point size)
+                                i32 source_x, t_screen_point size)
 	{
 		clip_horizontal_source(t_screen_point(dest.get_width(), dest.get_height()), source.get_size(), dest_point, source_x, size);
 		if (size.x <= 0 || size.y <= 0)
 			return;
 
-		int            byte_count = size.x * sizeof(t_pixel);
+		i32            byte_count = size.x * sizeof(t_pixel);
 		t_pixel*       dest_line = dest.advance_line(dest.get_data_ptr(), dest_point.y) + dest_point.x;
 		t_pixel const* source_line = source.get_data_ptr() + source_x;
 
-		for (int row = 0; row < size.y; row++)
+		for (i32 row = 0; row < size.y; row++)
 		{
 			memcpy(dest_line, source_line, byte_count);
 			dest_line = dest.advance_line(dest_line);
@@ -1441,22 +1441,22 @@ namespace
 	// The same for the triangles of wrap_draw_top_left_helper and the three others.
 	template <class t_pixel>
 	void bit_blt_horizontal_source_top_left_helper(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
-	                                               t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect,
-	                                               int shift)
+                                                t_bitmap_1d<t_pixel> const& source, i32 source_x, t_screen_rect const& clip_rect,
+                                                i32 shift)
 	{
 		t_screen_rect rect = dest_rect >> shift;
 
 		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
 			return;
 
-		int           x_sum = dest_rect.left + dest_rect.right;
-		int           y_sum = dest_rect.top + dest_rect.bottom;
+		i32           x_sum = dest_rect.left + dest_rect.right;
+		i32           y_sum = dest_rect.top + dest_rect.bottom;
 		t_screen_rect draw_rect(rect.left, rect.top, x_sum >> (shift + 1), y_sum >> (shift + 1));
 
 		if (intersect(draw_rect, clip_rect))
 		{
 			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
-			int           visible_source_x = (source_x >> shift) + (visible_rect.left - draw_rect.left);
+			i32           visible_source_x = (source_x >> shift) + (visible_rect.left - draw_rect.left);
 
 			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
 		}
@@ -1474,29 +1474,29 @@ namespace
 
 	template <class t_pixel>
 	void bit_blt_horizontal_source_top_left(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
-	                                        t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect)
+                                         t_bitmap_1d<t_pixel> const& source, i32 source_x, t_screen_rect const& clip_rect)
 	{
 		bit_blt_horizontal_source_top_left_helper(dest, dest_rect, source, source_x, clip_rect, 0);
 	}
 
 	template <class t_pixel>
 	void bit_blt_horizontal_source_top_right_helper(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
-	                                                t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect,
-	                                                int shift)
+                                                 t_bitmap_1d<t_pixel> const& source, i32 source_x, t_screen_rect const& clip_rect,
+                                                 i32 shift)
 	{
 		t_screen_rect rect = dest_rect >> shift;
 
 		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
 			return;
 
-		int           x_sum = dest_rect.left + dest_rect.right;
-		int           y_sum = dest_rect.top + dest_rect.bottom;
+		i32           x_sum = dest_rect.left + dest_rect.right;
+		i32           y_sum = dest_rect.top + dest_rect.bottom;
 		t_screen_rect draw_rect(x_sum >> (shift + 1), rect.top, rect.right, y_sum >> (shift + 1));
 
 		if (intersect(draw_rect, clip_rect))
 		{
 			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
-			int           visible_source_x = ((source_x + (dest_rect.width() >> 1)) >> shift) + (visible_rect.left - draw_rect.left);
+			i32           visible_source_x = ((source_x + (dest_rect.width() >> 1)) >> shift) + (visible_rect.left - draw_rect.left);
 
 			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
 		}
@@ -1514,29 +1514,29 @@ namespace
 
 	template <class t_pixel>
 	void bit_blt_horizontal_source_top_right(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
-	                                         t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect)
+                                          t_bitmap_1d<t_pixel> const& source, i32 source_x, t_screen_rect const& clip_rect)
 	{
 		bit_blt_horizontal_source_top_right_helper(dest, dest_rect, source, source_x, clip_rect, 0);
 	}
 
 	template <class t_pixel>
 	void bit_blt_horizontal_source_bottom_left_helper(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
-	                                                  t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect,
-	                                                  int shift)
+                                                   t_bitmap_1d<t_pixel> const& source, i32 source_x, t_screen_rect const& clip_rect,
+                                                   i32 shift)
 	{
 		t_screen_rect rect = dest_rect >> shift;
 
 		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
 			return;
 
-		int           x_sum = dest_rect.left + dest_rect.right;
-		int           y_sum = dest_rect.top + dest_rect.bottom;
+		i32           x_sum = dest_rect.left + dest_rect.right;
+		i32           y_sum = dest_rect.top + dest_rect.bottom;
 		t_screen_rect draw_rect(rect.left, y_sum >> (shift + 1), x_sum >> (shift + 1), rect.bottom);
 
 		if (intersect(draw_rect, clip_rect))
 		{
 			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
-			int           visible_source_x = (source_x >> shift) + (visible_rect.left - draw_rect.left);
+			i32           visible_source_x = (source_x >> shift) + (visible_rect.left - draw_rect.left);
 
 			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
 		}
@@ -1554,29 +1554,29 @@ namespace
 
 	template <class t_pixel>
 	void bit_blt_horizontal_source_bottom_left(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
-	                                           t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect)
+                                            t_bitmap_1d<t_pixel> const& source, i32 source_x, t_screen_rect const& clip_rect)
 	{
 		bit_blt_horizontal_source_bottom_left_helper(dest, dest_rect, source, source_x, clip_rect, 0);
 	}
 
 	template <class t_pixel>
 	void bit_blt_horizontal_source_bottom_right_helper(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
-	                                                   t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect,
-	                                                   int shift)
+                                                    t_bitmap_1d<t_pixel> const& source, i32 source_x, t_screen_rect const& clip_rect,
+                                                    i32 shift)
 	{
 		t_screen_rect rect = dest_rect >> shift;
 
 		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
 			return;
 
-		int           x_sum = dest_rect.left + dest_rect.right;
-		int           y_sum = dest_rect.top + dest_rect.bottom;
+		i32           x_sum = dest_rect.left + dest_rect.right;
+		i32           y_sum = dest_rect.top + dest_rect.bottom;
 		t_screen_rect draw_rect(x_sum >> (shift + 1), y_sum >> (shift + 1), rect.right, rect.bottom);
 
 		if (intersect(draw_rect, clip_rect))
 		{
 			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
-			int           visible_source_x = ((source_x + (dest_rect.width() >> 1)) >> shift) + (visible_rect.left - draw_rect.left);
+			i32           visible_source_x = ((source_x + (dest_rect.width() >> 1)) >> shift) + (visible_rect.left - draw_rect.left);
 
 			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
 		}
@@ -1594,7 +1594,7 @@ namespace
 
 	template <class t_pixel>
 	void bit_blt_horizontal_source_bottom_right(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
-	                                            t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect)
+                                             t_bitmap_1d<t_pixel> const& source, i32 source_x, t_screen_rect const& clip_rect)
 	{
 		bit_blt_horizontal_source_bottom_right_helper(dest, dest_rect, source, source_x, clip_rect, 0);
 	}
@@ -1615,19 +1615,19 @@ namespace
 
 	// What the darkness of a tile at the border looks like at its middle, from one side to the
 	// other. The margin goes on with it.
-	void draw_tile_half_horizontal_shroud_mask(t_abstract_adventure_map const& adventure_map, int team,
-	                                           t_level_map_point_2d const& point, bool left, t_bitmap_1d<unsigned char>& dest)
+	void draw_tile_half_horizontal_shroud_mask(t_abstract_adventure_map const& adventure_map, i32 team,
+                                            t_level_map_point_2d const& point, bool left, t_bitmap_1d<u8>& dest)
 	{
-		t_bitmap_1d_to_2d_horizontal_adapter<unsigned char> dest_2d(dest);
+		t_bitmap_1d_to_2d_horizontal_adapter<u8> dest_2d(dest);
 
-		draw_tile_shroud_mask(adventure_map, team, point, t_quad<int>(0, 0, 0, 0), dest_2d,
-		                      t_screen_point(left ? 0 : -k_margin_column_width, 1 - k_adventure_tile_height / 2),
-		                      t_screen_rect(0, 0, k_margin_column_width, 1));
+		draw_tile_shroud_mask(adventure_map, team, point, t_quad<i32>(0, 0, 0, 0), dest_2d,
+                        t_screen_point(left ? 0 : -k_margin_column_width, 1 - k_adventure_tile_height / 2),
+                        t_screen_rect(0, 0, k_margin_column_width, 1));
 	}
 
-	inline t_bitmap_1d<unsigned char>& get_margin_column_shroud_mask()
+	inline t_bitmap_1d<u8>& get_margin_column_shroud_mask()
 	{
-		static t_bitmap_1d<unsigned char> instance(k_margin_column_width);
+		static t_bitmap_1d<u8> instance(k_margin_column_width);
 
 		return instance;
 	}
@@ -1653,7 +1653,7 @@ public:
 		{
 			return m_map_renderer.m_map.get_screen_point(point);
 		}
-		int get_size() const
+		i32 get_size() const
 		{
 			return m_map_renderer.m_map.get_size();
 		}
@@ -1681,70 +1681,70 @@ public:
 	class t_draw_tile_shroud_mask_func
 	{
 	public:
-		t_draw_tile_shroud_mask_func(t_abstract_bitmap<unsigned char>& dest, t_abstract_adventure_map const& adventure_map, int team)
+		t_draw_tile_shroud_mask_func(t_abstract_bitmap<u8>& dest, t_abstract_adventure_map const& adventure_map, i32 team)
 			: m_dest(dest), m_map(adventure_map), m_team_view(team)
 		{
 			assert(m_team_view >= 0);
 		}
 
 		void operator()(t_draw_terrain_map_adapter, t_level_map_point_2d const& point, t_screen_point const& pos,
-		                t_screen_rect const& clip_rect) const;
+                  t_screen_rect const& clip_rect) const;
 
 	private:
-		t_abstract_bitmap<unsigned char>& m_dest;
+		t_abstract_bitmap<u8>& m_dest;
 		t_abstract_adventure_map const&   m_map;
-		int                               m_team_view;
+		i32                               m_team_view;
 	};
 
 	class t_draw_tile_passability_func
 	{
 	public:
-		t_draw_tile_passability_func(t_abstract_adventure_map const& adventure_map, t_abstract_bitmap<unsigned short>& dest)
+		t_draw_tile_passability_func(t_abstract_adventure_map const& adventure_map, t_abstract_bitmap<u16>& dest)
 			: m_map(adventure_map), m_dest(dest)
 		{
 		}
 
 		void operator()(t_draw_terrain_map_adapter, t_level_map_point_2d const& point, t_screen_point const& pos,
-		                t_screen_rect const& clip_rect) const
+                  t_screen_rect const& clip_rect) const
 		{
 			draw_tile_passability(m_map, point, m_dest, pos, clip_rect);
 		}
 
 	private:
 		t_abstract_adventure_map const&    m_map;
-		t_abstract_bitmap<unsigned short>& m_dest;
+		t_abstract_bitmap<u16>& m_dest;
 	};
 
 	class t_draw_tile_color_func
 	{
 	public:
 		t_draw_tile_color_func(t_abstract_adventure_map const& adventure_map, t_obstacle_brush_layer_map const& layer_map,
-		                       t_abstract_bitmap<unsigned short>& dest)
+                         t_abstract_bitmap<u16>& dest)
 			: m_map(adventure_map), m_dest(dest), m_obstacle_brush_layer_map(layer_map)
 		{
 			build_obstacle_brush_layer_colors(m_obstacle_brush_layer_map.get_max_layer() + 1, m_colors);
 		}
 
 		void operator()(t_draw_terrain_map_adapter, t_level_map_point_2d const& point, t_screen_point const& pos,
-		                t_screen_rect const& clip_rect) const
+                  t_screen_rect const& clip_rect) const
 		{
 			draw_tile_color(m_map, m_obstacle_brush_layer_map, m_colors, point, m_dest, pos, clip_rect);
 		}
 
 	private:
 		t_abstract_adventure_map const&    m_map;
-		t_abstract_bitmap<unsigned short>& m_dest;
+		t_abstract_bitmap<u16>& m_dest;
 		t_obstacle_brush_layer_map const&  m_obstacle_brush_layer_map;
-		std::vector<unsigned short>        m_colors;
+		std::vector<u16>        m_colors;
 	};
 
 	t_impl(t_map_renderer& map_renderer, t_map_renderer_client* client, t_abstract_adventure_map const& adventure_map);
 	virtual ~t_impl();
 
-	bool        add_animating_object_id(int object_id);
+	bool        add_animating_object_id(i32 object_id);
 	void        adjust_object_animation_for_shroud_change(t_vector_set<t_map_point_2d> const& points, t_clip_list& clip_list);
 	void        adjust_object_visibility_for_visibility_change(t_vector_set<t_visibility_point> const& points,
-	                                                           t_clip_list&                            clip_list);
+                                                            t_clip_list&                            clip_list);
 	t_clip_list build_clip_list(t_vector_set<t_map_point_2d> const& points) const;
 	t_clip_list build_clip_list_for_shroud(t_vector_set<t_map_point_2d> const& points) const;
 	t_vector_set<t_map_point_2d> build_map_rect_point_set(t_map_point_2d const& point, t_map_point_2d const& size) const;
@@ -1753,8 +1753,8 @@ public:
 	void                         dirty(t_clip_list const& clip_list);
 	void                         draw_bottom_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
 	void                         draw_bottom_left_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
-	void                         draw_bottom_margin_column(t_screen_rect const& rect, int column);
-	void           draw_bottom_margin_column_shroud_mask(int column, t_screen_rect const& rect, t_screen_point const& offset);
+	void                         draw_bottom_margin_column(t_screen_rect const& rect, i32 column);
+	void           draw_bottom_margin_column_shroud_mask(i32 column, t_screen_rect const& rect, t_screen_point const& offset);
 	void           draw_bottom_right_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
 	void           draw_edges_and_adjust_rect(t_screen_rect& rect);
 	void           draw_left_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
@@ -1769,58 +1769,58 @@ public:
 	void           draw_to_shroud_mask(t_screen_rect const& rect, t_screen_point const& dest_point);
 	void           draw_top_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
 	void           draw_top_left_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
-	void           draw_top_margin_column(t_screen_rect const& rect, int column);
-	void           draw_top_margin_column_shroud_mask(int column, t_screen_rect const& rect, t_screen_point const& offset);
+	void           draw_top_margin_column(t_screen_rect const& rect, i32 column);
+	void           draw_top_margin_column_shroud_mask(i32 column, t_screen_rect const& rect, t_screen_point const& offset);
 	void           draw_top_right_edge(t_screen_rect const& original_rect, t_screen_rect const& view_rect);
 	void           enable_animation(bool enable);
-	t_screen_point get_adv_object_screen_point(int object_id) const;
-	unsigned long  get_last_update_time(int object_id) const;
-	unsigned long  get_last_update_time(int object_id, t_abstract_adv_object const& object) const;
-	void           invalidate(std::map<int, int> const& height_changes, t_clip_list& clip_list);
-	void           invalidate_object(t_abstract_adv_object const& object, t_level_map_point_3d const& point, unsigned long time,
-	                                 t_clip_list& clip_list);
-	void           invalidate_object(int object_id, unsigned long time, t_clip_list& clip_list);
-	void           invalidate_object_if_visible(int object_id, unsigned long time, t_clip_list& clip_list);
-	void           on_adv_object_moved(int object_id);
-	void           on_adv_object_moved(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
-	                                   std::map<int, int> const& height_changes, std::map<int, int> const& top_margin_changes,
-	                                   std::map<int, int> const& bottom_margin_changes);
-	void           on_adv_object_placed(int object_id);
-	void           on_adv_object_placed(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
-	                                    std::map<int, int> const& height_changes, std::map<int, int> const& top_margin_changes,
-	                                    std::map<int, int> const& bottom_margin_changes);
+	t_screen_point get_adv_object_screen_point(i32 object_id) const;
+	u32  get_last_update_time(i32 object_id) const;
+	u32  get_last_update_time(i32 object_id, t_abstract_adv_object const& object) const;
+	void           invalidate(std::map<i32, i32> const& height_changes, t_clip_list& clip_list);
+	void           invalidate_object(t_abstract_adv_object const& object, t_level_map_point_3d const& point, u32 time,
+                                  t_clip_list& clip_list);
+	void           invalidate_object(i32 object_id, u32 time, t_clip_list& clip_list);
+	void           invalidate_object_if_visible(i32 object_id, u32 time, t_clip_list& clip_list);
+	void           on_adv_object_moved(i32 object_id);
+	void           on_adv_object_moved(i32 object_id, i32 level, t_vector_set<t_map_point_2d> const& points,
+                                    std::map<i32, i32> const& height_changes, std::map<i32, i32> const& top_margin_changes,
+                                    std::map<i32, i32> const& bottom_margin_changes);
+	void           on_adv_object_placed(i32 object_id);
+	void           on_adv_object_placed(i32 object_id, i32 level, t_vector_set<t_map_point_2d> const& points,
+                                     std::map<i32, i32> const& height_changes, std::map<i32, i32> const& top_margin_changes,
+                                     std::map<i32, i32> const& bottom_margin_changes);
 	void           on_adv_object_removed(t_abstract_adv_object const& object, t_level_map_point_2d const& point);
 	virtual void   on_idle();
-	void           on_moving_adv_object(int object_id);
-	void           on_multiple_adv_objects_placed(t_vector_set<int> const& object_ids, int level,
-	                                              t_vector_set<t_map_point_2d> const& points,
-	                                              std::map<int, int> const&           top_margin_changes,
-	                                              std::map<int, int> const&           bottom_margin_changes,
-	                                              std::map<int, int> const&           height_changes);
+	void           on_moving_adv_object(i32 object_id);
+	void           on_multiple_adv_objects_placed(t_vector_set<i32> const& object_ids, i32 level,
+                                               t_vector_set<t_map_point_2d> const& points,
+                                               std::map<i32, i32> const&           top_margin_changes,
+                                               std::map<i32, i32> const&           bottom_margin_changes,
+                                               std::map<i32, i32> const&           height_changes);
 	void           on_multiple_adv_objects_removed();
-	void           on_removing_adv_object(int object_id);
-	void           on_removing_multiple_adv_objects(t_vector_set<int> const& object_ids);
-	void           on_rock_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
-	                                       t_vector_set<int> const& object_ids);
-	void           on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
-	                                  std::map<int, int> const& top_margin_changes,
-	                                  std::map<int, int> const& bottom_margin_changes);
-	void           on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
-	                                  std::map<int, int> const& height_changes, std::map<int, int> const& top_margin_changes,
-	                                  std::map<int, int> const& bottom_margin_changes);
+	void           on_removing_adv_object(i32 object_id);
+	void           on_removing_multiple_adv_objects(t_vector_set<i32> const& object_ids);
+	void           on_rock_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points,
+                                        t_vector_set<i32> const& object_ids);
+	void           on_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points,
+                                   std::map<i32, i32> const& top_margin_changes,
+                                   std::map<i32, i32> const& bottom_margin_changes);
+	void           on_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points,
+                                   std::map<i32, i32> const& height_changes, std::map<i32, i32> const& top_margin_changes,
+                                   std::map<i32, i32> const& bottom_margin_changes);
 	void           on_terrain_changed_helper(t_vector_set<t_map_point_2d> const& points,
-	                                         std::map<int, int> const& top_margin_changes,
-	                                         std::map<int, int> const& bottom_margin_changes, t_clip_list& clip_list);
-	void           on_visibility_changed(int team, int level, t_vector_set<t_visibility_point> const& visibility_points,
-	                                     t_vector_set<t_map_point_2d> const& shroud_points);
+                                          std::map<i32, i32> const& top_margin_changes,
+                                          std::map<i32, i32> const& bottom_margin_changes, t_clip_list& clip_list);
+	void           on_visibility_changed(i32 team, i32 level, t_vector_set<t_visibility_point> const& visibility_points,
+                                      t_vector_set<t_map_point_2d> const& shroud_points);
 	void           record_animating_object_ids_in_rect(t_screen_rect const& rect);
-	bool           record_if_animating(int object_id);
+	bool           record_if_animating(i32 object_id);
 	void           reevaluate_animating_object_ids();
-	void           reevaluate_animating_object_ids(std::map<int, int> const& height_changes);
+	void           reevaluate_animating_object_ids(std::map<i32, i32> const& height_changes);
 	void           refresh_terrain(t_clip_list const& clip_list);
 	void           refresh_terrain(t_vector_set<t_map_point_2d> const& points, t_clip_list& clip_list);
-	void           remove_animating_object_id(int object_id);
-	t_vector_set<int>::const_iterator remove_animating_object_id(t_vector_set<int>::const_iterator object_id);
+	void           remove_animating_object_id(i32 object_id);
+	t_vector_set<i32>::const_iterator remove_animating_object_id(t_vector_set<i32>::const_iterator object_id);
 	void                              update_shroud_mask(t_screen_rect const& rect);
 	void                              update_terrain_buffer(t_screen_rect const& rect);
 
@@ -1828,7 +1828,7 @@ public:
 	{
 		return *m_internal_map->second;
 	}
-	bool is_under_fog_of_war(int object_id) const
+	bool is_under_fog_of_war(i32 object_id) const
 	{
 		return ::is_under_fog_of_war(m_map, m_team_view, object_id);
 	}
@@ -1838,14 +1838,14 @@ public:
 	t_abstract_adventure_map const&                    m_map;
 	t_internal_map_data_map::iterator                  m_internal_map;
 	t_counted_ptr<t_internal_map_data_map>             m_internal_map_list; // which must live as long as we do
-	unsigned long                                      m_last_update_time;
-	t_vector_set<int>                                  m_animating_object_ids;
+	u32                                      m_last_update_time;
+	t_vector_set<i32>                                  m_animating_object_ids;
 	bool                                               m_is_animation_enabled; // the owner sets it first, not the constructor
 	bool                                               m_view_grid;
-	int                                                m_view_level;
+	i32                                                m_view_level;
 	t_screen_point                                     m_view_pos;
 	t_screen_point                                     m_view_size;
-	t_shared_ptr<t_abstract_bitmap<unsigned short> >   m_back_buffer;
+	t_shared_ptr<t_abstract_bitmap<u16> >   m_back_buffer;
 	// The ground and the darkness stay where they are in the two buffers below when the view moves,
 	// and what comes in is drawn over what goes out. So the upper left corner of the view stands at
 	// m_origin, and the view lies there in up to four parts. 1 is its upper left one:
@@ -1857,11 +1857,11 @@ public:
 	//      +-------+----+
 	//
 	t_screen_point                                     m_origin;
-	t_owned_ptr<t_memory_bitmap<unsigned short> >      m_terrain_buffer;
-	t_owned_ptr<t_memory_bitmap<unsigned char> >       m_shroud_mask;
+	t_owned_ptr<t_memory_bitmap<u16> >      m_terrain_buffer;
+	t_owned_ptr<t_memory_bitmap<u8> >       m_shroud_mask;
 	t_clip_list                                        m_dirty_list; // Unused
 	t_sorted_clip_list                                 m_sorted_dirty_list;
-	int                                                m_team_view; // less than 0 shows everything
+	i32                                                m_team_view; // less than 0 shows everything
 	bool                                               m_view_passability;
 	t_clip_list                                        m_terrain_dirty_list; // Never read
 	t_clip_list                                        m_shroud_dirty_list; // Unused
@@ -1874,7 +1874,7 @@ void t_map_renderer_client::on_rects_dirtied(std::vector<t_screen_rect> const& r
 {
 }
 
-void t_map_renderer_client::on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
+void t_map_renderer_client::on_view_moved(i32 level, t_screen_point const& pos, t_screen_point const& size)
 {
 }
 
@@ -1921,7 +1921,7 @@ t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_clie
 
 t_map_renderer::t_impl::~t_impl()
 {
-	int renderer_count = m_internal_map->second->remove_map_renderer(&m_map_renderer);
+	i32 renderer_count = m_internal_map->second->remove_map_renderer(&m_map_renderer);
 
 	if (renderer_count <= 0)
 	{
@@ -1930,7 +1930,7 @@ t_map_renderer::t_impl::~t_impl()
 	}
 }
 
-bool t_map_renderer::t_impl::add_animating_object_id(int object_id)
+bool t_map_renderer::t_impl::add_animating_object_id(i32 object_id)
 {
 	bool was_empty = m_animating_object_ids.empty();
 	bool is_new = m_animating_object_ids.insert(object_id).second;
@@ -1943,21 +1943,21 @@ bool t_map_renderer::t_impl::add_animating_object_id(int object_id)
 void t_map_renderer::t_impl::adjust_object_animation_for_shroud_change(t_vector_set<t_map_point_2d> const& points,
                                                                        t_clip_list&                        clip_list)
 {
-	t_vector_set<int>                            visible_object_ids;
-	t_vector_set<int>                            hidden_object_ids;
+	t_vector_set<i32>                            visible_object_ids;
+	t_vector_set<i32>                            hidden_object_ids;
 	t_vector_set<t_map_point_2d>::const_iterator point;
 	t_vector_set<t_map_point_2d>::const_iterator end_point = points.end();
 
 	for (point = points.begin(); point != end_point; ++point)
 	{
 		t_abstract_adventure_tile const& tile = m_map.get_tile(t_level_map_point_2d(*point, m_view_level));
-		t_vector_set<int>&               object_ids =
+		t_vector_set<i32>&               object_ids =
 			tile.get_visibility(m_team_view) == k_tile_visible ? visible_object_ids : hidden_object_ids;
-		int                              object_count = tile.get_intersecting_object_count();
+		i32                              object_count = tile.get_intersecting_object_count();
 
-		for (int i = 0; i < object_count; i++)
+		for (i32 i = 0; i < object_count; i++)
 		{
-			int                          object_id = tile.get_intersecting_object_id(i);
+			i32                          object_id = tile.get_intersecting_object_id(i);
 			t_abstract_adv_object const& object = m_map.get_object(object_id);
 
 			if (object.animates())
@@ -1965,13 +1965,13 @@ void t_map_renderer::t_impl::adjust_object_animation_for_shroud_change(t_vector_
 		}
 	}
 
-	t_vector_set<int>::const_iterator iterator;
-	t_vector_set<int>::const_iterator stop;
+	t_vector_set<i32>::const_iterator iterator;
+	t_vector_set<i32>::const_iterator stop;
 
 	stop = hidden_object_ids.end();
 	for (iterator = hidden_object_ids.begin(); iterator != stop; ++iterator)
 	{
-		int object_id = *iterator;
+		i32 object_id = *iterator;
 
 		// Both the picture it has now and the first one, with which it stands still.
 		if (is_under_fog_of_war(object_id) && m_animating_object_ids.find(object_id) != m_animating_object_ids.end())
@@ -1984,7 +1984,7 @@ void t_map_renderer::t_impl::adjust_object_animation_for_shroud_change(t_vector_
 	stop = visible_object_ids.end();
 	for (iterator = visible_object_ids.begin(); iterator != stop; ++iterator)
 	{
-		int object_id = *iterator;
+		i32 object_id = *iterator;
 
 		if (record_if_animating(object_id))
 		{
@@ -1997,8 +1997,8 @@ void t_map_renderer::t_impl::adjust_object_animation_for_shroud_change(t_vector_
 void t_map_renderer::t_impl::adjust_object_visibility_for_visibility_change(t_vector_set<t_visibility_point> const& points,
                                                                             t_clip_list&                            clip_list)
 {
-	t_vector_set<int>                                revealed_object_ids;
-	t_vector_set<int>                                hidden_object_ids;
+	t_vector_set<i32>                                revealed_object_ids;
+	t_vector_set<i32>                                hidden_object_ids;
 	t_vector_set<t_visibility_point>::const_iterator point;
 	t_vector_set<t_visibility_point>::const_iterator end_point = points.end();
 
@@ -2010,12 +2010,12 @@ void t_map_renderer::t_impl::adjust_object_visibility_for_visibility_change(t_ve
 		bool                             is_revealed
 			= visibility > point->get_visibility()
 			  || (visibility == point->get_visibility() && tile.get_anti_stealth(m_team_view) > point->get_anti_stealth());
-		t_vector_set<int>&               object_ids = is_revealed ? revealed_object_ids : hidden_object_ids;
-		int                              object_count = tile.get_intersecting_object_count();
+		t_vector_set<i32>&               object_ids = is_revealed ? revealed_object_ids : hidden_object_ids;
+		i32                              object_count = tile.get_intersecting_object_count();
 
-		for (int i = 0; i < object_count; i++)
+		for (i32 i = 0; i < object_count; i++)
 		{
-			int                          object_id = tile.get_intersecting_object_id(i);
+			i32                          object_id = tile.get_intersecting_object_id(i);
 			t_abstract_adv_object const& object = m_map.get_object(object_id);
 
 			if (object.can_be_hidden())
@@ -2023,13 +2023,13 @@ void t_map_renderer::t_impl::adjust_object_visibility_for_visibility_change(t_ve
 		}
 	}
 
-	t_vector_set<int>::const_iterator iterator;
-	t_vector_set<int>::const_iterator stop;
+	t_vector_set<i32>::const_iterator iterator;
+	t_vector_set<i32>::const_iterator stop;
 
 	stop = hidden_object_ids.end();
 	for (iterator = hidden_object_ids.begin(); iterator != stop; ++iterator)
 	{
-		int object_id = *iterator;
+		i32 object_id = *iterator;
 
 		t_abstract_adv_object const& object = m_map.get_object(object_id);
 
@@ -2043,7 +2043,7 @@ void t_map_renderer::t_impl::adjust_object_visibility_for_visibility_change(t_ve
 	stop = revealed_object_ids.end();
 	for (iterator = revealed_object_ids.begin(); iterator != stop; ++iterator)
 	{
-		int object_id = *iterator;
+		i32 object_id = *iterator;
 
 		t_abstract_adv_object const& object = m_map.get_object(object_id);
 
@@ -2072,10 +2072,10 @@ t_clip_list t_map_renderer::t_impl::build_clip_list(t_vector_set<t_map_point_2d>
 
 		t_quad<t_abstract_adventure_tile_vertex const&> vertices =
 			m_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, m_view_level));
-		int left_y = screen_point.y + k_adventure_tile_height / 2 - vertices.left.get_height();
-		int top = screen_point.y - vertices.top.get_height();
-		int right_y = screen_point.y + k_adventure_tile_height / 2 - vertices.right.get_height();
-		int bottom = screen_point.y + k_adventure_tile_height - vertices.bottom.get_height();
+		i32 left_y = screen_point.y + k_adventure_tile_height / 2 - vertices.left.get_height();
+		i32 top = screen_point.y - vertices.top.get_height();
+		i32 right_y = screen_point.y + k_adventure_tile_height / 2 - vertices.right.get_height();
+		i32 bottom = screen_point.y + k_adventure_tile_height - vertices.bottom.get_height();
 
 		if (left_y < top)
 			top = left_y;
@@ -2112,10 +2112,10 @@ t_clip_list t_map_renderer::t_impl::build_clip_list_for_shroud(t_vector_set<t_ma
 
 		t_quad<t_abstract_adventure_tile_vertex const&> vertices =
 			m_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, m_view_level));
-		int left_y = screen_point.y + k_adventure_tile_height / 2 - vertices.left.get_height();
-		int top = screen_point.y - vertices.top.get_height();
-		int right_y = screen_point.y + k_adventure_tile_height / 2 - vertices.right.get_height();
-		int bottom = screen_point.y + k_adventure_tile_height - vertices.bottom.get_height();
+		i32 left_y = screen_point.y + k_adventure_tile_height / 2 - vertices.left.get_height();
+		i32 top = screen_point.y - vertices.top.get_height();
+		i32 right_y = screen_point.y + k_adventure_tile_height / 2 - vertices.right.get_height();
+		i32 bottom = screen_point.y + k_adventure_tile_height - vertices.bottom.get_height();
 
 		if (left_y < top)
 			top = left_y;
@@ -2144,13 +2144,13 @@ t_clip_list t_map_renderer::t_impl::build_clip_list_for_shroud(t_vector_set<t_ma
 t_vector_set<t_map_point_2d> t_map_renderer::t_impl::build_map_rect_point_set(t_map_point_2d const& point,
                                                                               t_map_point_2d const& size) const
 {
-	int map_size = m_map.get_size();
-	int start_row = point.row;
+	i32 map_size = m_map.get_size();
+	i32 start_row = point.row;
 
 	if (start_row < 0)
 		start_row = 0;
 
-	int stop_row = point.row + size.row;
+	i32 stop_row = point.row + size.row;
 
 	if (stop_row > map_size)
 		stop_row = map_size;
@@ -2160,14 +2160,14 @@ t_vector_set<t_map_point_2d> t_map_renderer::t_impl::build_map_rect_point_set(t_
 
 	for (cell.row = start_row; cell.row < stop_row; cell.row++)
 	{
-		int row_start = m_map.get_row_start(cell.row);
-		int start_column = point.column;
+		i32 row_start = m_map.get_row_start(cell.row);
+		i32 start_column = point.column;
 
 		if (start_column < row_start)
 			start_column = row_start;
 
-		int row_end = m_map.get_row_end(cell.row);
-		int stop_column = point.column + size.column;
+		i32 row_end = m_map.get_row_end(cell.row);
+		i32 stop_column = point.column + size.column;
 
 		if (stop_column > row_end)
 			stop_column = row_end;
@@ -2262,7 +2262,7 @@ void t_map_renderer::t_impl::draw_bottom_edge(t_screen_rect const& original_rect
 	}
 
 	t_bitmap_layer const& layer = m_border_frame.get_bottom();
-	int                   height = layer.get_height();
+	i32                   height = layer.get_height();
 
 	if (rect.bottom > view_rect.bottom + height)
 	{
@@ -2277,19 +2277,19 @@ void t_map_renderer::t_impl::draw_bottom_edge(t_screen_rect const& original_rect
 	}
 	assert(rect.height() <= height);
 
-	int           width = layer.get_width();
-	int           left = (rect.left - view_rect.left) / width * width + view_rect.left;
-	int           right = left + width;
+	i32           width = layer.get_width();
+	i32           left = (rect.left - view_rect.left) / width * width + view_rect.left;
+	i32           right = left + width;
 	t_screen_rect draw_rect(rect.left, rect.top, right, rect.bottom);
 
 	assert(draw_rect.left - left >= 0);
 
-	int source_top = rect.top - view_rect.bottom;
+	i32 source_top = rect.top - view_rect.bottom;
 
 	// Ours, not proven: `end`, and `is_last` that is set to false twice.
 	for (;;)
 	{
-		int  end = rect.right;
+		i32  end = rect.right;
 		bool is_last = false;
 
 		if (draw_rect.right >= end)
@@ -2300,7 +2300,7 @@ void t_map_renderer::t_impl::draw_bottom_edge(t_screen_rect const& original_rect
 		else
 			is_last = false;
 		layer.draw_to(t_screen_rect(t_screen_point(draw_rect.left - left, source_top), draw_rect.size()), *m_back_buffer,
-		              draw_rect.top_left());
+                draw_rect.top_left());
 		if (is_last)
 			break;
 		left = draw_rect.right;
@@ -2320,7 +2320,7 @@ void t_map_renderer::t_impl::draw_bottom_left_edge(t_screen_rect const& original
 		rect.right = view_rect.left;
 
 	t_bitmap_layer const& layer = m_border_frame.get_bottom_left();
-	int                   height = layer.get_height();
+	i32                   height = layer.get_height();
 
 	if (rect.bottom > view_rect.bottom + height)
 	{
@@ -2334,7 +2334,7 @@ void t_map_renderer::t_impl::draw_bottom_left_edge(t_screen_rect const& original
 			return;
 	}
 
-	int width = layer.get_width();
+	i32 width = layer.get_width();
 
 	if (rect.left < view_rect.left - width)
 	{
@@ -2356,12 +2356,12 @@ void t_map_renderer::t_impl::draw_bottom_left_edge(t_screen_rect const& original
 	layer.draw_to(source_rect, *m_back_buffer, rect.top_left());
 }
 
-void t_map_renderer::t_impl::draw_bottom_margin_column(t_screen_rect const& rect, int column)
+void t_map_renderer::t_impl::draw_bottom_margin_column(t_screen_rect const& rect, i32 column)
 {
 	t_internal_map_data const& internal_map_data = get_internal_map_data();
-	int                        left_height = internal_map_data.get_bottom_margin_point_height(m_view_level, column);
-	int                        right_height = internal_map_data.get_bottom_margin_point_height(m_view_level, column + 1);
-	int                        view_size_y = m_map.get_view_size().y;
+	i32                        left_height = internal_map_data.get_bottom_margin_point_height(m_view_level, column);
+	i32                        right_height = internal_map_data.get_bottom_margin_point_height(m_view_level, column + 1);
+	i32                        view_size_y = m_map.get_view_size().y;
 	t_screen_rect              column_rect;
 
 	column_rect.left = column * k_margin_column_width;
@@ -2395,14 +2395,14 @@ void t_map_renderer::t_impl::draw_bottom_margin_column(t_screen_rect const& rect
 		wrap_draw_bottom_left(*m_back_buffer, column_rect, layer, offset, rect);
 }
 
-void t_map_renderer::t_impl::draw_bottom_margin_column_shroud_mask(int column, t_screen_rect const& rect, t_screen_point const& offset)
+void t_map_renderer::t_impl::draw_bottom_margin_column_shroud_mask(i32 column, t_screen_rect const& rect, t_screen_point const& offset)
 {
 	assert(m_team_view >= 0);
 
 	t_internal_map_data const& internal_map_data = get_internal_map_data();
-	int                        left_height = internal_map_data.get_bottom_margin_point_height(m_view_level, column);
-	int                        right_height = internal_map_data.get_bottom_margin_point_height(m_view_level, column + 1);
-	int                        view_size_y = m_map.get_view_size().y;
+	i32                        left_height = internal_map_data.get_bottom_margin_point_height(m_view_level, column);
+	i32                        right_height = internal_map_data.get_bottom_margin_point_height(m_view_level, column + 1);
+	i32                        view_size_y = m_map.get_view_size().y;
 	t_screen_rect              column_rect;
 
 	column_rect.left = column * k_margin_column_width;
@@ -2415,7 +2415,7 @@ void t_map_renderer::t_impl::draw_bottom_margin_column_shroud_mask(int column, t
 
 	t_level_map_point_2d        point(compute_bottom_margin_column_tile_point(m_map, column), m_view_level);
 	bool                        left_half = (column & 1) == 0;
-	t_bitmap_1d<unsigned char>& mask = get_margin_column_shroud_mask();
+	t_bitmap_1d<u8>& mask = get_margin_column_shroud_mask();
 
 	draw_tile_half_horizontal_shroud_mask(m_map, m_team_view, point, left_half, mask);
 	column_rect.top += left_height < right_height ? right_height - left_height : left_height - right_height;
@@ -2424,7 +2424,7 @@ void t_map_renderer::t_impl::draw_bottom_margin_column_shroud_mask(int column, t
 		t_screen_rect visible_rect = intersection(column_rect, rect);
 
 		bit_blt_horizontal_source(*m_shroud_mask, visible_rect.top_left(), mask, visible_rect.left - column_rect.left,
-		                          visible_rect.size());
+                            visible_rect.size());
 	}
 	column_rect.bottom = column_rect.top;
 	if (left_height < right_height)
@@ -2450,7 +2450,7 @@ void t_map_renderer::t_impl::draw_bottom_right_edge(t_screen_rect const& origina
 		rect.left = view_rect.right;
 
 	t_bitmap_layer const& layer = m_border_frame.get_bottom_right();
-	int                   height = layer.get_height();
+	i32                   height = layer.get_height();
 
 	if (rect.bottom > view_rect.bottom + height)
 	{
@@ -2464,7 +2464,7 @@ void t_map_renderer::t_impl::draw_bottom_right_edge(t_screen_rect const& origina
 			return;
 	}
 
-	int width = layer.get_width();
+	i32 width = layer.get_width();
 
 	if (rect.right > view_rect.right + width)
 	{
@@ -2530,7 +2530,7 @@ void t_map_renderer::t_impl::draw_left_edge(t_screen_rect const& original_rect, 
 		rect.right = view_rect.left;
 
 	t_bitmap_layer const& layer = m_border_frame.get_left();
-	int                   width = layer.get_width();
+	i32                   width = layer.get_width();
 
 	if (rect.left < view_rect.left - width)
 	{
@@ -2545,19 +2545,19 @@ void t_map_renderer::t_impl::draw_left_edge(t_screen_rect const& original_rect, 
 	}
 	assert(rect.width() <= width);
 
-	int           height = layer.get_height();
-	int           top = (rect.top - view_rect.top) / height * height + view_rect.top;
-	int           bottom = top + height;
+	i32           height = layer.get_height();
+	i32           top = (rect.top - view_rect.top) / height * height + view_rect.top;
+	i32           bottom = top + height;
 	t_screen_rect draw_rect(rect.left, rect.top, rect.right, bottom);
 
 	assert(draw_rect.top - top >= 0);
 
-	int source_left = rect.left - (view_rect.left - width);
+	i32 source_left = rect.left - (view_rect.left - width);
 
 	// Ours, not proven: `end` and the first `false`, see draw_bottom_edge.
 	for (;;)
 	{
-		int  end = rect.bottom;
+		i32  end = rect.bottom;
 		bool is_last = false;
 
 		if (draw_rect.bottom >= end)
@@ -2568,7 +2568,7 @@ void t_map_renderer::t_impl::draw_left_edge(t_screen_rect const& original_rect, 
 		else
 			is_last = false;
 		layer.draw_to(t_screen_rect(t_screen_point(source_left, draw_rect.top - top), draw_rect.size()), *m_back_buffer,
-		              draw_rect.top_left());
+                draw_rect.top_left());
 		if (is_last)
 			break;
 		top = draw_rect.bottom;
@@ -2607,18 +2607,18 @@ void t_map_renderer::t_impl::draw_map_margins(t_screen_rect const& rect)
 {
 	if (rect.top + m_view_pos.y < 0)
 	{
-		int start_column = (rect.left + m_view_pos.x) / k_margin_column_width;
-		int stop_column = (rect.right + m_view_pos.x + k_margin_column_width - 1) / k_margin_column_width;
+		i32 start_column = (rect.left + m_view_pos.x) / k_margin_column_width;
+		i32 stop_column = (rect.right + m_view_pos.x + k_margin_column_width - 1) / k_margin_column_width;
 
-		for (int column = start_column; column < stop_column; column++)
+		for (i32 column = start_column; column < stop_column; column++)
 			draw_top_margin_column(rect, column);
 	}
 	if (rect.bottom + m_view_pos.y > m_map.get_view_size().y - k_max_tile_height)
 	{
-		int start_column = (rect.left + m_view_pos.x) / k_margin_column_width;
-		int stop_column = (rect.right + m_view_pos.x + k_margin_column_width - 1) / k_margin_column_width;
+		i32 start_column = (rect.left + m_view_pos.x) / k_margin_column_width;
+		i32 stop_column = (rect.right + m_view_pos.x + k_margin_column_width - 1) / k_margin_column_width;
 
-		for (int column = start_column; column < stop_column; column++)
+		for (i32 column = start_column; column < stop_column; column++)
 			draw_bottom_margin_column(rect, column);
 	}
 }
@@ -2628,8 +2628,8 @@ void t_map_renderer::t_impl::draw_map_margins(t_screen_rect const& rect)
 void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 {
 	t_screen_rect  cells((rect.left + m_view_pos.x) >> k_view_cell_shift, (rect.top + m_view_pos.y) >> k_view_cell_shift,
-	                     (rect.right + m_view_pos.x + (k_view_cell_size - 1)) >> k_view_cell_shift,
-	                     (rect.bottom + m_view_pos.y + (k_view_cell_size - 1)) >> k_view_cell_shift);
+                      (rect.right + m_view_pos.x + (k_view_cell_size - 1)) >> k_view_cell_shift,
+                      (rect.bottom + m_view_pos.y + (k_view_cell_size - 1)) >> k_view_cell_shift);
 	t_screen_point cell_point;
 
 	for (cell_point.y = cells.top; cell_point.y < cells.bottom; cell_point.y++)
@@ -2649,7 +2649,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 
 			for (subimage = cell.object_subimage_begin(); subimage != cell.object_subimage_end(); ++subimage)
 			{
-				int                          object_id = subimage->object_id;
+				i32                          object_id = subimage->object_id;
 				t_abstract_adv_object const& object = m_map.get_object(object_id);
 
 				if (!object.subimage_is_underlay(subimage->subimage))
@@ -2663,14 +2663,14 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(object_id);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long time = get_last_update_time(object_id, object);
+				u32 time = get_last_update_time(object_id, object);
 				t_screen_rect object_rect = object.get_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
 					object.draw_subimage_to(subimage->subimage, time, intersection(object_clip_rect, object_rect), *m_back_buffer, pos,
-					                        k_opaque_alpha);
+                             k_opaque_alpha);
 			}
-			for (int const* shadow = cell.shadow_begin(); shadow != cell.shadow_end(); ++shadow)
+			for (i32 const* shadow = cell.shadow_begin(); shadow != cell.shadow_end(); ++shadow)
 			{
 				t_abstract_adv_object const& object = m_map.get_object(*shadow);
 
@@ -2683,7 +2683,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(*shadow);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long time = get_last_update_time(*shadow, object);
+				u32 time = get_last_update_time(*shadow, object);
 				t_screen_rect object_rect = object.get_shadow_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
@@ -2691,7 +2691,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 			}
 			for (; subimage != cell.object_subimage_end(); ++subimage)
 			{
-				int                          object_id = subimage->object_id;
+				i32                          object_id = subimage->object_id;
 				t_abstract_adv_object const& object = m_map.get_object(object_id);
 
 				if (!object.is_visible_to(m_team_view))
@@ -2703,22 +2703,22 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(object_id);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long time = get_last_update_time(object_id, object);
+				u32 time = get_last_update_time(object_id, object);
 				t_screen_rect object_rect = object.get_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
 					object.draw_subimage_to(subimage->subimage, time, intersection(object_clip_rect, object_rect), *m_back_buffer, pos,
-					                        k_opaque_alpha);
+                             k_opaque_alpha);
 			}
 
 			bool is_covered = false;
 
 			for (t_adventure_map_view_cell::t_const_reverse_iterator top_subimage = cell.object_subimage_rbegin();
-			     top_subimage != cell.object_subimage_rend(); ++top_subimage)
+        top_subimage != cell.object_subimage_rend(); ++top_subimage)
 			{
-				int                          object_id = top_subimage->object_id;
+				i32                          object_id = top_subimage->object_id;
 				t_abstract_adv_object const& object = m_map.get_object(object_id);
-				int                          subimage_num = top_subimage->subimage;
+				i32                          subimage_num = top_subimage->subimage;
 
 				if (object.subimage_is_underlay(subimage_num))
 					break;
@@ -2731,7 +2731,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 				pos.y -= m_map.get_object_height(object_id);
 
 				t_screen_rect object_clip_rect = clip_rect - pos;
-				unsigned long time = get_last_update_time(object_id, object);
+				u32 time = get_last_update_time(object_id, object);
 				t_screen_rect object_rect = object.get_rect(time);
 
 				if (intersect(object_clip_rect, object_rect))
@@ -2761,7 +2761,7 @@ void t_map_renderer::t_impl::draw_right_edge(t_screen_rect const& original_rect,
 		rect.left = view_rect.right;
 
 	t_bitmap_layer const& layer = m_border_frame.get_right();
-	int                   width = layer.get_width();
+	i32                   width = layer.get_width();
 
 	if (rect.right > view_rect.right + width)
 	{
@@ -2776,19 +2776,19 @@ void t_map_renderer::t_impl::draw_right_edge(t_screen_rect const& original_rect,
 	}
 	assert(rect.width() <= width);
 
-	int           height = layer.get_height();
-	int           top = (rect.top - view_rect.top) / height * height + view_rect.top;
-	int           bottom = top + height;
+	i32           height = layer.get_height();
+	i32           top = (rect.top - view_rect.top) / height * height + view_rect.top;
+	i32           bottom = top + height;
 	t_screen_rect draw_rect(rect.left, rect.top, rect.right, bottom);
 
 	assert(draw_rect.top - top >= 0);
 
-	int source_left = rect.left - view_rect.right;
+	i32 source_left = rect.left - view_rect.right;
 
 	// Ours, not proven: `end` and the first `false`, see draw_bottom_edge.
 	for (;;)
 	{
-		int  end = rect.bottom;
+		i32  end = rect.bottom;
 		bool is_last = false;
 
 		if (draw_rect.bottom >= end)
@@ -2799,7 +2799,7 @@ void t_map_renderer::t_impl::draw_right_edge(t_screen_rect const& original_rect,
 		else
 			is_last = false;
 		layer.draw_to(t_screen_rect(t_screen_point(source_left, draw_rect.top - top), draw_rect.size()), *m_back_buffer,
-		              draw_rect.top_left());
+                draw_rect.top_left());
 		if (is_last)
 			break;
 		top = draw_rect.bottom;
@@ -2826,7 +2826,7 @@ void t_map_renderer::t_impl::draw_shroud(t_screen_rect const& rect)
 		t_screen_rect visible_rect = intersection(part, rect);
 
 		bit_blt_shroud_with_mask(*m_back_buffer, visible_rect.top_left(), texture, visible_rect.top_left() + m_view_pos, *m_shroud_mask,
-		                         visible_rect.top_left() + m_origin, visible_rect.size());
+                           visible_rect.top_left() + m_origin, visible_rect.size());
 	}
 	part.left = part.right;
 	part.right = m_view_size.x;
@@ -2837,7 +2837,7 @@ void t_map_renderer::t_impl::draw_shroud(t_screen_rect const& rect)
 
 		mask_point.x -= m_view_size.x;
 		bit_blt_shroud_with_mask(*m_back_buffer, visible_rect.top_left(), texture, visible_rect.top_left() + m_view_pos, *m_shroud_mask,
-		                         mask_point, visible_rect.size());
+                           mask_point, visible_rect.size());
 	}
 	part.left = 0;
 	part.right = m_view_size.x - m_origin.x;
@@ -2850,7 +2850,7 @@ void t_map_renderer::t_impl::draw_shroud(t_screen_rect const& rect)
 
 		mask_point.y -= m_view_size.y;
 		bit_blt_shroud_with_mask(*m_back_buffer, visible_rect.top_left(), texture, visible_rect.top_left() + m_view_pos, *m_shroud_mask,
-		                         mask_point, visible_rect.size());
+                           mask_point, visible_rect.size());
 	}
 	part.left = part.right;
 	part.right = m_view_size.x;
@@ -2860,7 +2860,7 @@ void t_map_renderer::t_impl::draw_shroud(t_screen_rect const& rect)
 		t_screen_point mask_point = visible_rect.top_left() + m_origin - m_view_size;
 
 		bit_blt_shroud_with_mask(*m_back_buffer, visible_rect.top_left(), texture, visible_rect.top_left() + m_view_pos, *m_shroud_mask,
-		                         mask_point, visible_rect.size());
+                           mask_point, visible_rect.size());
 	}
 }
 
@@ -2962,21 +2962,21 @@ void t_map_renderer::t_impl::draw_to_shroud_mask(t_screen_rect const& rect, t_sc
 		return;
 	}
 	enumerate_tile_points_within_screen_rect(t_draw_terrain_map_adapter(*this), m_view_level, dest_rect + offset, dest_rect.top_left(),
-	                                         t_draw_tile_shroud_mask_func(*m_shroud_mask, m_map, m_team_view));
+                                          t_draw_tile_shroud_mask_func(*m_shroud_mask, m_map, m_team_view));
 	if (rect.top + m_view_pos.y < 0)
 	{
-		int start_column = (dest_rect.left + offset.x) / k_margin_column_width;
-		int stop_column = (dest_rect.right + offset.x + k_margin_column_width - 1) / k_margin_column_width;
+		i32 start_column = (dest_rect.left + offset.x) / k_margin_column_width;
+		i32 stop_column = (dest_rect.right + offset.x + k_margin_column_width - 1) / k_margin_column_width;
 
-		for (int column = start_column; column < stop_column; column++)
+		for (i32 column = start_column; column < stop_column; column++)
 			draw_top_margin_column_shroud_mask(column, dest_rect, offset);
 	}
 	if (rect.bottom + m_view_pos.y > m_map.get_view_size().y - k_max_tile_height)
 	{
-		int start_column = (dest_rect.left + offset.x) / k_margin_column_width;
-		int stop_column = (dest_rect.right + offset.x + k_margin_column_width - 1) / k_margin_column_width;
+		i32 start_column = (dest_rect.left + offset.x) / k_margin_column_width;
+		i32 stop_column = (dest_rect.right + offset.x + k_margin_column_width - 1) / k_margin_column_width;
 
-		for (int column = start_column; column < stop_column; column++)
+		for (i32 column = start_column; column < stop_column; column++)
 			draw_bottom_margin_column_shroud_mask(column, dest_rect, offset);
 	}
 }
@@ -3006,7 +3006,7 @@ void t_map_renderer::t_impl::draw_top_edge(t_screen_rect const& original_rect, t
 	}
 
 	t_bitmap_layer const& layer = m_border_frame.get_top();
-	int                   height = layer.get_height();
+	i32                   height = layer.get_height();
 
 	if (rect.top < view_rect.top - height)
 	{
@@ -3021,19 +3021,19 @@ void t_map_renderer::t_impl::draw_top_edge(t_screen_rect const& original_rect, t
 	}
 	assert(rect.height() <= height);
 
-	int           width = layer.get_width();
-	int           left = (rect.left - view_rect.left) / width * width + view_rect.left;
-	int           right = left + width;
+	i32           width = layer.get_width();
+	i32           left = (rect.left - view_rect.left) / width * width + view_rect.left;
+	i32           right = left + width;
 	t_screen_rect draw_rect(rect.left, rect.top, right, rect.bottom);
 
 	assert(draw_rect.left - left >= 0);
 
-	int source_top = rect.top - (view_rect.top - height);
+	i32 source_top = rect.top - (view_rect.top - height);
 
 	// Ours, not proven: `end` and the first `false`, see draw_bottom_edge.
 	for (;;)
 	{
-		int  end = rect.right;
+		i32  end = rect.right;
 		bool is_last = false;
 
 		if (draw_rect.right >= end)
@@ -3044,7 +3044,7 @@ void t_map_renderer::t_impl::draw_top_edge(t_screen_rect const& original_rect, t
 		else
 			is_last = false;
 		layer.draw_to(t_screen_rect(t_screen_point(draw_rect.left - left, source_top), draw_rect.size()), *m_back_buffer,
-		              draw_rect.top_left());
+                draw_rect.top_left());
 		if (is_last)
 			break;
 		left = draw_rect.right;
@@ -3064,7 +3064,7 @@ void t_map_renderer::t_impl::draw_top_left_edge(t_screen_rect const& original_re
 		rect.right = view_rect.left;
 
 	t_bitmap_layer const& layer = m_border_frame.get_top_left();
-	int                   height = layer.get_height();
+	i32                   height = layer.get_height();
 
 	if (rect.top < view_rect.top - height)
 	{
@@ -3078,7 +3078,7 @@ void t_map_renderer::t_impl::draw_top_left_edge(t_screen_rect const& original_re
 			return;
 	}
 
-	int width = layer.get_width();
+	i32 width = layer.get_width();
 
 	if (rect.left < view_rect.left - width)
 	{
@@ -3103,20 +3103,20 @@ void t_map_renderer::t_impl::draw_top_left_edge(t_screen_rect const& original_re
 void t_map_renderer::t_impl::draw_passability(t_screen_rect const& rect)
 {
 	enumerate_tile_points_within_screen_rect(t_draw_terrain_map_adapter(*this), m_view_level, rect + m_view_pos, rect.top_left(),
-	                                         t_draw_tile_passability_func(m_map, *m_back_buffer));
+                                          t_draw_tile_passability_func(m_map, *m_back_buffer));
 }
 
 void t_map_renderer::t_impl::draw_tile_colors(t_screen_rect const& rect)
 {
 	enumerate_tile_points_within_screen_rect(t_draw_terrain_map_adapter(*this), m_view_level, rect + m_view_pos, rect.top_left(),
-	                                         t_draw_tile_color_func(m_map, *m_obstacle_brush_layer_map, *m_back_buffer));
+                                          t_draw_tile_color_func(m_map, *m_obstacle_brush_layer_map, *m_back_buffer));
 }
 
-void t_map_renderer::t_impl::draw_top_margin_column(t_screen_rect const& rect, int column)
+void t_map_renderer::t_impl::draw_top_margin_column(t_screen_rect const& rect, i32 column)
 {
 	t_internal_map_data const& internal_map_data = get_internal_map_data();
-	int                        left_height = internal_map_data.get_top_margin_point_height(m_view_level, column);
-	int                        right_height = internal_map_data.get_top_margin_point_height(m_view_level, column + 1);
+	i32                        left_height = internal_map_data.get_top_margin_point_height(m_view_level, column);
+	i32                        right_height = internal_map_data.get_top_margin_point_height(m_view_level, column + 1);
 	t_screen_rect              column_rect;
 
 	column_rect.left = column * k_margin_column_width;
@@ -3150,13 +3150,13 @@ void t_map_renderer::t_impl::draw_top_margin_column(t_screen_rect const& rect, i
 		wrap_draw_top_left(*m_back_buffer, column_rect, layer, offset, rect);
 }
 
-void t_map_renderer::t_impl::draw_top_margin_column_shroud_mask(int column, t_screen_rect const& rect, t_screen_point const& offset)
+void t_map_renderer::t_impl::draw_top_margin_column_shroud_mask(i32 column, t_screen_rect const& rect, t_screen_point const& offset)
 {
 	assert(m_team_view >= 0);
 
 	t_internal_map_data const& internal_map_data = get_internal_map_data();
-	int                        left_height = internal_map_data.get_top_margin_point_height(m_view_level, column);
-	int                        right_height = internal_map_data.get_top_margin_point_height(m_view_level, column + 1);
+	i32                        left_height = internal_map_data.get_top_margin_point_height(m_view_level, column);
+	i32                        right_height = internal_map_data.get_top_margin_point_height(m_view_level, column + 1);
 	t_screen_rect              column_rect;
 
 	column_rect.left = column * k_margin_column_width;
@@ -3169,7 +3169,7 @@ void t_map_renderer::t_impl::draw_top_margin_column_shroud_mask(int column, t_sc
 
 	t_level_map_point_2d        point(compute_top_margin_column_tile_point(m_map, column), m_view_level);
 	bool                        left_half = (column & 1) == 0;
-	t_bitmap_1d<unsigned char>& mask = get_margin_column_shroud_mask();
+	t_bitmap_1d<u8>& mask = get_margin_column_shroud_mask();
 
 	draw_tile_half_horizontal_shroud_mask(m_map, m_team_view, point, left_half, mask);
 	column_rect.bottom -= left_height > right_height ? left_height - right_height : right_height - left_height;
@@ -3178,7 +3178,7 @@ void t_map_renderer::t_impl::draw_top_margin_column_shroud_mask(int column, t_sc
 		t_screen_rect visible_rect = intersection(column_rect, rect);
 
 		bit_blt_horizontal_source(*m_shroud_mask, visible_rect.top_left(), mask, visible_rect.left - column_rect.left,
-		                          visible_rect.size());
+                            visible_rect.size());
 	}
 	column_rect.top = column_rect.bottom;
 	if (left_height > right_height)
@@ -3204,7 +3204,7 @@ void t_map_renderer::t_impl::draw_top_right_edge(t_screen_rect const& original_r
 		rect.left = view_rect.right;
 
 	t_bitmap_layer const& layer = m_border_frame.get_top_right();
-	int                   height = layer.get_height();
+	i32                   height = layer.get_height();
 
 	if (rect.top < view_rect.top - height)
 	{
@@ -3218,7 +3218,7 @@ void t_map_renderer::t_impl::draw_top_right_edge(t_screen_rect const& original_r
 			return;
 	}
 
-	int width = layer.get_width();
+	i32 width = layer.get_width();
 
 	if (rect.right > view_rect.right + width)
 	{
@@ -3240,7 +3240,7 @@ void t_map_renderer::t_impl::draw_top_right_edge(t_screen_rect const& original_r
 	layer.draw_to(source_rect, *m_back_buffer, rect.top_left());
 }
 
-t_screen_point t_map_renderer::t_impl::get_adv_object_screen_point(int object_id) const
+t_screen_point t_map_renderer::t_impl::get_adv_object_screen_point(i32 object_id) const
 {
 	t_level_map_point_2d pos = m_map.get_object_pos(object_id);
 	t_screen_point       point = m_map.get_screen_point(pos) - m_view_pos;
@@ -3249,14 +3249,14 @@ t_screen_point t_map_renderer::t_impl::get_adv_object_screen_point(int object_id
 	return point;
 }
 
-unsigned long t_map_renderer::t_impl::get_last_update_time(int object_id, t_abstract_adv_object const& object) const
+u32 t_map_renderer::t_impl::get_last_update_time(i32 object_id, t_abstract_adv_object const& object) const
 {
 	if (!object.animates() || m_animating_object_ids.find(object_id) == m_animating_object_ids.end())
 		return 0;
 	return m_last_update_time;
 }
 
-unsigned long t_map_renderer::t_impl::get_last_update_time(int object_id) const
+u32 t_map_renderer::t_impl::get_last_update_time(i32 object_id) const
 {
 	if (m_animating_object_ids.find(object_id) == m_animating_object_ids.end())
 		return 0;
@@ -3265,28 +3265,28 @@ unsigned long t_map_renderer::t_impl::get_last_update_time(int object_id) const
 
 // Never called: only the editor calls it. The objects were drawn at another height, so
 // both places are drawn again.
-void t_map_renderer::t_impl::invalidate(std::map<int, int> const& height_changes, t_clip_list& clip_list)
+void t_map_renderer::t_impl::invalidate(std::map<i32, i32> const& height_changes, t_clip_list& clip_list)
 {
 	if (m_team_view == k_team_view_nothing)
 		return;
 
 	t_screen_rect view_rect(0, 0, m_view_size.x, m_view_size.y);
 
-	for (std::map<int, int>::const_iterator iterator = height_changes.begin(); iterator != height_changes.end(); ++iterator)
+	for (std::map<i32, i32>::const_iterator iterator = height_changes.begin(); iterator != height_changes.end(); ++iterator)
 	{
-		int                          object_id = iterator->first;
+		i32                          object_id = iterator->first;
 		t_abstract_adv_object const& object = m_map.get_object(object_id);
 
 		if (!object.is_visible_to(m_team_view))
 			continue;
 
-		int            height_change = iterator->second;
-		int            height = m_map.get_object_height(object_id);
+		i32            height_change = iterator->second;
+		i32            height = m_map.get_object_height(object_id);
 		t_screen_point pos = m_map.get_screen_point(m_map.get_object_pos(object_id)) - m_view_pos;
 
 		pos.y -= height;
 
-		unsigned long time = get_last_update_time(object_id, object);
+		u32 time = get_last_update_time(object_id, object);
 		t_screen_rect rect = object.get_rect(time) + pos;
 		t_screen_rect shadow_rect = object.get_shadow_rect(time) + pos;
 
@@ -3306,7 +3306,7 @@ void t_map_renderer::t_impl::invalidate(std::map<int, int> const& height_changes
 }
 
 void t_map_renderer::t_impl::invalidate_object(t_abstract_adv_object const& object, t_level_map_point_3d const& point,
-                                               unsigned long time, t_clip_list& clip_list)
+                                               u32 time, t_clip_list& clip_list)
 {
 	assert(point.level == m_view_level);
 
@@ -3330,7 +3330,7 @@ void t_map_renderer::t_impl::invalidate_object(t_abstract_adv_object const& obje
 	}
 }
 
-void t_map_renderer::t_impl::invalidate_object(int object_id, unsigned long time, t_clip_list& clip_list)
+void t_map_renderer::t_impl::invalidate_object(i32 object_id, u32 time, t_clip_list& clip_list)
 {
 	t_level_map_point_2d pos = m_map.get_object_pos(object_id);
 
@@ -3339,7 +3339,7 @@ void t_map_renderer::t_impl::invalidate_object(int object_id, unsigned long time
 	invalidate_object(m_map.get_object(object_id), t_level_map_point_3d(pos, m_map.get_object_height(object_id)), time, clip_list);
 }
 
-void t_map_renderer::t_impl::invalidate_object_if_visible(int object_id, unsigned long time, t_clip_list& clip_list)
+void t_map_renderer::t_impl::invalidate_object_if_visible(i32 object_id, u32 time, t_clip_list& clip_list)
 {
 	if (m_team_view == k_team_view_nothing)
 		return;
@@ -3355,7 +3355,7 @@ void t_map_renderer::t_impl::invalidate_object_if_visible(int object_id, unsigne
 		invalidate_object(object, t_level_map_point_3d(pos, m_map.get_object_height(object_id)), time, clip_list);
 }
 
-void t_map_renderer::t_impl::on_adv_object_moved(int object_id)
+void t_map_renderer::t_impl::on_adv_object_moved(i32 object_id)
 {
 	t_clip_list clip_list;
 
@@ -3365,10 +3365,10 @@ void t_map_renderer::t_impl::on_adv_object_moved(int object_id)
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::t_impl::on_adv_object_moved(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
-                                                 std::map<int, int> const& height_changes,
-                                                 std::map<int, int> const& top_margin_changes,
-                                                 std::map<int, int> const& bottom_margin_changes)
+void t_map_renderer::t_impl::on_adv_object_moved(i32 object_id, i32 level, t_vector_set<t_map_point_2d> const& points,
+                                                 std::map<i32, i32> const& height_changes,
+                                                 std::map<i32, i32> const& top_margin_changes,
+                                                 std::map<i32, i32> const& bottom_margin_changes)
 {
 	t_clip_list clip_list;
 
@@ -3383,7 +3383,7 @@ void t_map_renderer::t_impl::on_adv_object_moved(int object_id, int level, t_vec
 	dirty(clip_list);
 }
 
-void t_map_renderer::t_impl::on_adv_object_placed(int object_id)
+void t_map_renderer::t_impl::on_adv_object_placed(i32 object_id)
 {
 	t_clip_list clip_list;
 
@@ -3393,10 +3393,10 @@ void t_map_renderer::t_impl::on_adv_object_placed(int object_id)
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::t_impl::on_adv_object_placed(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
-                                                  std::map<int, int> const& height_changes,
-                                                  std::map<int, int> const& top_margin_changes,
-                                                  std::map<int, int> const& bottom_margin_changes)
+void t_map_renderer::t_impl::on_adv_object_placed(i32 object_id, i32 level, t_vector_set<t_map_point_2d> const& points,
+                                                  std::map<i32, i32> const& height_changes,
+                                                  std::map<i32, i32> const& top_margin_changes,
+                                                  std::map<i32, i32> const& bottom_margin_changes)
 {
 	t_clip_list clip_list;
 
@@ -3419,17 +3419,17 @@ void t_map_renderer::t_impl::on_adv_object_removed(t_abstract_adv_object const& 
 // Draws again the objects that move, where they were and where they are now.
 void t_map_renderer::t_impl::on_idle()
 {
-	unsigned long current_time = get_time();
+	u32 current_time = get_time();
 
 	m_terrain_dirty_list.clear();
 
 	t_screen_rect                     view_rect(t_screen_point(0, 0), m_view_size);
-	t_vector_set<int>::const_iterator object_id = m_animating_object_ids.begin();
-	t_vector_set<int>::const_iterator end_object_id = m_animating_object_ids.end();
+	t_vector_set<i32>::const_iterator object_id = m_animating_object_ids.begin();
+	t_vector_set<i32>::const_iterator end_object_id = m_animating_object_ids.end();
 
 	for (; object_id != end_object_id; ++object_id)
 	{
-		int                          id = *object_id;
+		i32                          id = *object_id;
 		t_abstract_adv_object const& object = m_map.get_object(id);
 
 		if (object.needs_redrawing(m_last_update_time, current_time))
@@ -3444,9 +3444,9 @@ void t_map_renderer::t_impl::on_idle()
 				dirty(intersection(rect, view_rect));
 		}
 
-		int subimage_count = object.get_subimage_count();
+		i32 subimage_count = object.get_subimage_count();
 
-		for (int i = 0; i < subimage_count; i++)
+		for (i32 i = 0; i < subimage_count; i++)
 		{
 			if (!object.subimage_needs_redrawing(i, m_last_update_time, current_time))
 				continue;
@@ -3464,7 +3464,7 @@ void t_map_renderer::t_impl::on_idle()
 	m_last_update_time = current_time;
 }
 
-void t_map_renderer::t_impl::on_moving_adv_object(int object_id)
+void t_map_renderer::t_impl::on_moving_adv_object(i32 object_id)
 {
 	t_clip_list clip_list;
 
@@ -3474,14 +3474,14 @@ void t_map_renderer::t_impl::on_moving_adv_object(int object_id)
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::t_impl::on_multiple_adv_objects_placed(t_vector_set<int> const& object_ids, int level,
+void t_map_renderer::t_impl::on_multiple_adv_objects_placed(t_vector_set<i32> const& object_ids, i32 level,
                                                             t_vector_set<t_map_point_2d> const& points,
-                                                            std::map<int, int> const&           top_margin_changes,
-                                                            std::map<int, int> const&           bottom_margin_changes,
-                                                            std::map<int, int> const&           height_changes)
+                                                            std::map<i32, i32> const&           top_margin_changes,
+                                                            std::map<i32, i32> const&           bottom_margin_changes,
+                                                            std::map<i32, i32> const&           height_changes)
 {
 	t_clip_list                       clip_list;
-	t_vector_set<int>::const_iterator object_id;
+	t_vector_set<i32>::const_iterator object_id;
 
 	for (object_id = object_ids.begin(); object_id != object_ids.end(); ++object_id)
 	{
@@ -3502,7 +3502,7 @@ void t_map_renderer::t_impl::on_multiple_adv_objects_removed()
 {
 }
 
-void t_map_renderer::t_impl::on_removing_adv_object(int object_id)
+void t_map_renderer::t_impl::on_removing_adv_object(i32 object_id)
 {
 	t_clip_list clip_list;
 
@@ -3512,22 +3512,22 @@ void t_map_renderer::t_impl::on_removing_adv_object(int object_id)
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::t_impl::on_removing_multiple_adv_objects(t_vector_set<int> const& object_ids)
+void t_map_renderer::t_impl::on_removing_multiple_adv_objects(t_vector_set<i32> const& object_ids)
 {
-	t_vector_set<int>::const_iterator end_object_id = object_ids.end();
-	t_vector_set<int>::const_iterator object_id = object_ids.begin();
+	t_vector_set<i32>::const_iterator end_object_id = object_ids.end();
+	t_vector_set<i32>::const_iterator object_id = object_ids.begin();
 
 	for (; object_id != end_object_id; ++object_id)
 		on_removing_adv_object(*object_id);
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::t_impl::on_rock_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
-                                                     t_vector_set<int> const& object_ids)
+void t_map_renderer::t_impl::on_rock_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points,
+                                                     t_vector_set<i32> const& object_ids)
 {
 	t_clip_list                       clip_list;
-	t_vector_set<int>::const_iterator end_object_id = object_ids.end();
-	t_vector_set<int>::const_iterator object_id = object_ids.begin();
+	t_vector_set<i32>::const_iterator end_object_id = object_ids.end();
+	t_vector_set<i32>::const_iterator object_id = object_ids.begin();
 
 	for (; object_id != end_object_id; ++object_id)
 	{
@@ -3540,9 +3540,9 @@ void t_map_renderer::t_impl::on_rock_terrain_changed(int level, t_vector_set<t_m
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::t_impl::on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
-                                                std::map<int, int> const& top_margin_changes,
-                                                std::map<int, int> const& bottom_margin_changes)
+void t_map_renderer::t_impl::on_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points,
+                                                std::map<i32, i32> const& top_margin_changes,
+                                                std::map<i32, i32> const& bottom_margin_changes)
 {
 	if (level != m_view_level)
 		return;
@@ -3554,10 +3554,10 @@ void t_map_renderer::t_impl::on_terrain_changed(int level, t_vector_set<t_map_po
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::t_impl::on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
-                                                std::map<int, int> const& height_changes,
-                                                std::map<int, int> const& top_margin_changes,
-                                                std::map<int, int> const& bottom_margin_changes)
+void t_map_renderer::t_impl::on_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points,
+                                                std::map<i32, i32> const& height_changes,
+                                                std::map<i32, i32> const& top_margin_changes,
+                                                std::map<i32, i32> const& bottom_margin_changes)
 {
 	if (level != m_view_level)
 		return;
@@ -3572,8 +3572,8 @@ void t_map_renderer::t_impl::on_terrain_changed(int level, t_vector_set<t_map_po
 
 // Never called: only the editor calls it. Where a margin grew, its new part is drawn too.
 void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_2d> const& points,
-                                                       std::map<int, int> const& top_margin_changes,
-                                                       std::map<int, int> const& bottom_margin_changes, t_clip_list& clip_list)
+                                                       std::map<i32, i32> const& top_margin_changes,
+                                                       std::map<i32, i32> const& bottom_margin_changes, t_clip_list& clip_list)
 {
 	refresh_terrain(points, clip_list);
 
@@ -3581,14 +3581,14 @@ void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_
 	t_screen_rect              view_rect(0, 0, m_view_size.x, m_view_size.y);
 	t_screen_rect              column_rect;
 
-	std::map<int, int>::const_iterator iterator;
+	std::map<i32, i32>::const_iterator iterator;
 	for (iterator = top_margin_changes.begin(); iterator != top_margin_changes.end(); ++iterator)
 	{
-		int column = iterator->first;
+		i32 column = iterator->first;
 
 		column_rect.left = column * k_margin_column_width;
 
-		int change = iterator->second;
+		i32 change = iterator->second;
 
 		column_rect.left -= m_view_pos.x;
 		if (column_rect.left >= view_rect.right)
@@ -3597,7 +3597,7 @@ void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_
 		if (column_rect.right <= view_rect.left)
 			continue;
 
-		int height = internal_map_data.get_top_margin_column_height(m_view_level, column);
+		i32 height = internal_map_data.get_top_margin_column_height(m_view_level, column);
 
 		column_rect.bottom = -height - m_view_pos.y;
 		if (column_rect.bottom <= view_rect.top)
@@ -3608,15 +3608,15 @@ void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_
 		clip_list += intersection(column_rect, view_rect);
 	}
 
-	int map_height = m_map.get_view_size().y;
+	i32 map_height = m_map.get_view_size().y;
 
 	for (iterator = bottom_margin_changes.begin(); iterator != bottom_margin_changes.end(); ++iterator)
 	{
-		int column = iterator->first;
+		i32 column = iterator->first;
 
 		column_rect.left = column * k_margin_column_width;
 
-		int change = iterator->second;
+		i32 change = iterator->second;
 
 		column_rect.left -= m_view_pos.x;
 		if (column_rect.left >= view_rect.right)
@@ -3625,7 +3625,7 @@ void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_
 		if (column_rect.right <= view_rect.left)
 			continue;
 
-		int height = internal_map_data.get_bottom_margin_column_height(m_view_level, column);
+		i32 height = internal_map_data.get_bottom_margin_column_height(m_view_level, column);
 
 		column_rect.top = map_height - height - m_view_pos.y;
 		if (column_rect.top >= view_rect.bottom)
@@ -3637,7 +3637,7 @@ void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_
 	}
 }
 
-void t_map_renderer::t_impl::on_visibility_changed(int team, int level, t_vector_set<t_visibility_point> const& visibility_points,
+void t_map_renderer::t_impl::on_visibility_changed(i32 team, i32 level, t_vector_set<t_visibility_point> const& visibility_points,
                                                    t_vector_set<t_map_point_2d> const& shroud_points)
 {
 	assert(team >= 0);
@@ -3680,8 +3680,8 @@ void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect c
 	visible_rect += m_view_pos;
 
 	t_screen_rect cells(visible_rect.left >> k_view_cell_shift, visible_rect.top >> k_view_cell_shift,
-	                    (visible_rect.right + (k_view_cell_size - 1)) >> k_view_cell_shift,
-	                    (visible_rect.bottom + (k_view_cell_size - 1)) >> k_view_cell_shift);
+                     (visible_rect.right + (k_view_cell_size - 1)) >> k_view_cell_shift,
+                     (visible_rect.bottom + (k_view_cell_size - 1)) >> k_view_cell_shift);
 
 	visible_rect -= m_view_pos;
 
@@ -3697,7 +3697,7 @@ void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect c
 
 			for (; subimage != end_subimage; ++subimage)
 			{
-				int                          object_id = subimage->object_id;
+				i32                          object_id = subimage->object_id;
 				t_abstract_adv_object const& object = m_map.get_object(object_id);
 
 				if (!object.animates() || is_under_fog_of_war(object_id))
@@ -3710,12 +3710,12 @@ void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect c
 					add_animating_object_id(object_id);
 			}
 
-			int const* shadow = cell.shadow_begin();
-			int const* end_shadow = cell.shadow_end();
+			i32 const* shadow = cell.shadow_begin();
+			i32 const* end_shadow = cell.shadow_end();
 
 			for (; shadow != end_shadow; ++shadow)
 			{
-				int                          object_id = *shadow;
+				i32                          object_id = *shadow;
 				t_abstract_adv_object const& object = m_map.get_object(object_id);
 
 				if (!object.animates() || is_under_fog_of_war(object_id))
@@ -3732,7 +3732,7 @@ void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect c
 }
 
 // Returns whether the object is new among those that move in the view.
-bool t_map_renderer::t_impl::record_if_animating(int object_id)
+bool t_map_renderer::t_impl::record_if_animating(i32 object_id)
 {
 	t_level_map_point_2d object_pos = m_map.get_object_pos(object_id);
 
@@ -3760,11 +3760,11 @@ bool t_map_renderer::t_impl::record_if_animating(int object_id)
 void t_map_renderer::t_impl::reevaluate_animating_object_ids()
 {
 	t_screen_rect                     view_rect(t_screen_point(0, 0), m_view_size);
-	t_vector_set<int>::const_iterator object_id = m_animating_object_ids.begin();
+	t_vector_set<i32>::const_iterator object_id = m_animating_object_ids.begin();
 
 	while (object_id != m_animating_object_ids.end())
 	{
-		int                          id = *object_id;
+		i32                          id = *object_id;
 		t_abstract_adv_object const& object = m_map.get_object(id);
 		t_screen_point               pos = get_adv_object_screen_point(id);
 		bool                         is_outside = false;
@@ -3784,15 +3784,15 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids()
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> const& height_changes)
+void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<i32, i32> const& height_changes)
 {
 	t_screen_rect                      view_rect(t_screen_point(0, 0), m_view_size);
-	std::map<int, int>::const_iterator iterator = height_changes.begin();
-	std::map<int, int>::const_iterator stop = height_changes.end();
+	std::map<i32, i32>::const_iterator iterator = height_changes.begin();
+	std::map<i32, i32>::const_iterator stop = height_changes.end();
 
 	for (; iterator != stop; ++iterator)
 	{
-		int                          object_id = iterator->first;
+		i32                          object_id = iterator->first;
 		t_abstract_adv_object const& object = m_map.get_object(object_id);
 
 		// Retail bug (editor only): the first object that does not move, or that the
@@ -3849,7 +3849,7 @@ void t_map_renderer::t_impl::refresh_terrain(t_vector_set<t_map_point_2d> const&
 		clip_list += terrain_clip_list;
 }
 
-void t_map_renderer::t_impl::remove_animating_object_id(int object_id)
+void t_map_renderer::t_impl::remove_animating_object_id(i32 object_id)
 {
 	bool was_empty = m_animating_object_ids.empty();
 
@@ -3858,7 +3858,7 @@ void t_map_renderer::t_impl::remove_animating_object_id(int object_id)
 		suspend_idle_processing();
 }
 
-t_vector_set<int>::const_iterator t_map_renderer::t_impl::remove_animating_object_id(t_vector_set<int>::const_iterator object_id)
+t_vector_set<i32>::const_iterator t_map_renderer::t_impl::remove_animating_object_id(t_vector_set<i32>::const_iterator object_id)
 {
 	bool was_empty = m_animating_object_ids.empty();
 
@@ -3936,7 +3936,7 @@ void t_map_renderer::t_impl::update_terrain_buffer(t_screen_rect const& rect)
 		t_screen_rect visible_rect = intersection(part, rect);
 
 		::draw_terrain(t_draw_terrain_map_adapter(*this), m_view_level, visible_rect + m_view_pos, *m_terrain_buffer,
-		               visible_rect.top_left() + m_origin, m_view_grid);
+                 visible_rect.top_left() + m_origin, m_view_grid);
 	}
 	part.left = part.right;
 	part.right = m_view_size.x;
@@ -3947,7 +3947,7 @@ void t_map_renderer::t_impl::update_terrain_buffer(t_screen_rect const& rect)
 
 		dest_point.x -= m_view_size.x;
 		::draw_terrain(t_draw_terrain_map_adapter(*this), m_view_level, visible_rect + m_view_pos, *m_terrain_buffer,
-		               dest_point, m_view_grid);
+                 dest_point, m_view_grid);
 	}
 	part.left = 0;
 	part.right = m_view_size.x - m_origin.x;
@@ -3960,7 +3960,7 @@ void t_map_renderer::t_impl::update_terrain_buffer(t_screen_rect const& rect)
 
 		dest_point.y -= m_view_size.y;
 		::draw_terrain(t_draw_terrain_map_adapter(*this), m_view_level, visible_rect + m_view_pos, *m_terrain_buffer,
-		               dest_point, m_view_grid);
+                 dest_point, m_view_grid);
 	}
 	part.left = part.right;
 	part.right = m_view_size.x;
@@ -3969,7 +3969,7 @@ void t_map_renderer::t_impl::update_terrain_buffer(t_screen_rect const& rect)
 		t_screen_rect visible_rect = intersection(part, rect);
 
 		::draw_terrain(t_draw_terrain_map_adapter(*this), m_view_level, visible_rect + m_view_pos, *m_terrain_buffer,
-		               visible_rect.top_left() + m_origin - m_view_size, m_view_grid);
+                 visible_rect.top_left() + m_origin - m_view_size, m_view_grid);
 	}
 }
 
@@ -3980,8 +3980,8 @@ void t_internal_map_data::clear_obstacle_brush_layer_map()
 
 	if (m_obstacle_brush_layer_map != 0)
 	{
-		t_isometric_map<int> const& layers = m_obstacle_brush_layer_map->get_layers();
-		t_isometric_map<int>        no_layers(layers.get_size(), layers.get_levels(), 1, -1);
+		t_isometric_map<i32> const& layers = m_obstacle_brush_layer_map->get_layers();
+		t_isometric_map<i32>        no_layers(layers.get_size(), layers.get_levels(), 1, -1);
 
 		get_differing_points(layers, no_layers).swap(points);
 		m_obstacle_brush_layer_map = 0;
@@ -3998,7 +3998,7 @@ void t_internal_map_data::clear_obstacle_brush_layer_map()
 	}
 }
 
-void t_internal_map_data::on_adv_object_moved(int object_id)
+void t_internal_map_data::on_adv_object_moved(i32 object_id)
 {
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
 
@@ -4007,11 +4007,11 @@ void t_internal_map_data::on_adv_object_moved(int object_id)
 }
 
 // Never called: only the editor calls it.
-void t_internal_map_data::on_adv_object_moved(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
-                                              std::map<int, int> const& height_changes)
+void t_internal_map_data::on_adv_object_moved(i32 object_id, i32 level, t_vector_set<t_map_point_2d> const& points,
+                                              std::map<i32, i32> const& height_changes)
 {
-	std::map<int, int> top_margin_changes;
-	std::map<int, int> bottom_margin_changes;
+	std::map<i32, i32> top_margin_changes;
+	std::map<i32, i32> bottom_margin_changes;
 
 	on_terrain_changed_helper(level, points, top_margin_changes, bottom_margin_changes);
 
@@ -4022,7 +4022,7 @@ void t_internal_map_data::on_adv_object_moved(int object_id, int level, t_vector
 		                                          bottom_margin_changes);
 }
 
-void t_internal_map_data::on_adv_object_placed(int object_id)
+void t_internal_map_data::on_adv_object_placed(i32 object_id)
 {
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
 
@@ -4031,11 +4031,11 @@ void t_internal_map_data::on_adv_object_placed(int object_id)
 }
 
 // Never called: only the editor calls it.
-void t_internal_map_data::on_adv_object_placed(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
-                                               std::map<int, int> const& height_changes)
+void t_internal_map_data::on_adv_object_placed(i32 object_id, i32 level, t_vector_set<t_map_point_2d> const& points,
+                                               std::map<i32, i32> const& height_changes)
 {
-	std::map<int, int> top_margin_changes;
-	std::map<int, int> bottom_margin_changes;
+	std::map<i32, i32> top_margin_changes;
+	std::map<i32, i32> bottom_margin_changes;
 
 	on_terrain_changed_helper(level, points, top_margin_changes, bottom_margin_changes);
 
@@ -4054,7 +4054,7 @@ void t_internal_map_data::on_adv_object_removed(t_abstract_adv_object const& obj
 		(*iterator)->m_impl->on_adv_object_removed(object, point);
 }
 
-void t_internal_map_data::on_moving_adv_object(int object_id)
+void t_internal_map_data::on_moving_adv_object(i32 object_id)
 {
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
 
@@ -4063,14 +4063,14 @@ void t_internal_map_data::on_moving_adv_object(int object_id)
 }
 
 // Never called: only the editor calls it.
-void t_internal_map_data::on_multiple_adv_objects_placed(t_vector_set<int> const&                           object_ids,
+void t_internal_map_data::on_multiple_adv_objects_placed(t_vector_set<i32> const&                           object_ids,
                                                          std::vector<t_vector_set<t_map_point_2d> > const& points,
-                                                         std::map<int, int> const&                          height_changes)
+                                                         std::map<i32, i32> const&                          height_changes)
 {
-	for (int level = 0; level < points.size(); level++)
+	for (i32 level = 0; level < points.size(); level++)
 	{
-		std::map<int, int> top_margin_changes;
-		std::map<int, int> bottom_margin_changes;
+		std::map<i32, i32> top_margin_changes;
+		std::map<i32, i32> bottom_margin_changes;
 
 		on_terrain_changed_helper(level, points[level], top_margin_changes, bottom_margin_changes);
 
@@ -4078,7 +4078,7 @@ void t_internal_map_data::on_multiple_adv_objects_placed(t_vector_set<int> const
 
 		for (iterator = m_map_renderers.begin(); iterator != m_map_renderers.end(); ++iterator)
 			(*iterator)->m_impl->on_multiple_adv_objects_placed(object_ids, level, points[level], top_margin_changes,
-			                                                    bottom_margin_changes, height_changes);
+                                                       bottom_margin_changes, height_changes);
 	}
 }
 
@@ -4091,7 +4091,7 @@ void t_internal_map_data::on_multiple_adv_objects_removed()
 		(*iterator)->m_impl->on_multiple_adv_objects_removed();
 }
 
-void t_internal_map_data::on_removing_adv_object(int object_id)
+void t_internal_map_data::on_removing_adv_object(i32 object_id)
 {
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
 
@@ -4100,7 +4100,7 @@ void t_internal_map_data::on_removing_adv_object(int object_id)
 }
 
 // Never called: only the editor calls it.
-void t_internal_map_data::on_removing_multiple_adv_objects(t_vector_set<int> const& object_ids)
+void t_internal_map_data::on_removing_multiple_adv_objects(t_vector_set<i32> const& object_ids)
 {
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
 
@@ -4109,8 +4109,8 @@ void t_internal_map_data::on_removing_multiple_adv_objects(t_vector_set<int> con
 }
 
 // Never called: only the editor calls it.
-void t_internal_map_data::on_rock_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
-                                                  t_vector_set<int> const& object_ids)
+void t_internal_map_data::on_rock_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points,
+                                                  t_vector_set<i32> const& object_ids)
 {
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
 
@@ -4119,10 +4119,10 @@ void t_internal_map_data::on_rock_terrain_changed(int level, t_vector_set<t_map_
 }
 
 // Never called: only the editor calls it.
-void t_internal_map_data::on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points)
+void t_internal_map_data::on_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points)
 {
-	std::map<int, int> top_margin_changes;
-	std::map<int, int> bottom_margin_changes;
+	std::map<i32, i32> top_margin_changes;
+	std::map<i32, i32> bottom_margin_changes;
 
 	on_terrain_changed_helper(level, points, top_margin_changes, bottom_margin_changes);
 
@@ -4133,11 +4133,11 @@ void t_internal_map_data::on_terrain_changed(int level, t_vector_set<t_map_point
 }
 
 // Never called: only the editor calls it.
-void t_internal_map_data::on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
-                                             std::map<int, int> const& height_changes)
+void t_internal_map_data::on_terrain_changed(i32 level, t_vector_set<t_map_point_2d> const& points,
+                                             std::map<i32, i32> const& height_changes)
 {
-	std::map<int, int> top_margin_changes;
-	std::map<int, int> bottom_margin_changes;
+	std::map<i32, i32> top_margin_changes;
+	std::map<i32, i32> bottom_margin_changes;
 
 	on_terrain_changed_helper(level, points, top_margin_changes, bottom_margin_changes);
 
@@ -4147,7 +4147,7 @@ void t_internal_map_data::on_terrain_changed(int level, t_vector_set<t_map_point
 		(*iterator)->m_impl->on_terrain_changed(level, points, height_changes, top_margin_changes, bottom_margin_changes);
 }
 
-void t_internal_map_data::on_visibility_changed(int team, int level, t_vector_set<t_visibility_point> const& visibility_points,
+void t_internal_map_data::on_visibility_changed(i32 team, i32 level, t_vector_set<t_visibility_point> const& visibility_points,
                                                 t_vector_set<t_map_point_2d> const& shroud_points)
 {
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
@@ -4171,16 +4171,16 @@ void t_internal_map_data::refresh()
 void t_internal_map_data::set_obstacle_brush_layer_map(t_obstacle_brush_layer_map const& layer_map)
 {
 	t_vector_set<t_map_point_2d> points;
-	t_isometric_map<int> const&  layers = layer_map.get_layers();
+	t_isometric_map<i32> const&  layers = layer_map.get_layers();
 
 	if (m_obstacle_brush_layer_map != 0)
 	{
-		t_isometric_map<int> const& old_layers = m_obstacle_brush_layer_map->get_layers();
+		t_isometric_map<i32> const& old_layers = m_obstacle_brush_layer_map->get_layers();
 
 		get_differing_points(old_layers, layers).swap(points);
 	}
 	else
-		get_differing_points(layers, t_isometric_map<int>(layers.get_size(), layers.get_levels(), 1, -1)).swap(points);
+		get_differing_points(layers, t_isometric_map<i32>(layers.get_size(), layers.get_levels(), 1, -1)).swap(points);
 	m_obstacle_brush_layer_map = new t_obstacle_brush_layer_map(layer_map);
 
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
@@ -4194,14 +4194,14 @@ void t_internal_map_data::set_obstacle_brush_layer_map(t_obstacle_brush_layer_ma
 	}
 }
 
-void t_internal_map_data::set_num_levels(int level_count)
+void t_internal_map_data::set_num_levels(i32 level_count)
 {
 	m_metatile_map.reset(new t_adventure_metatile_map(m_adventure_map));
 
-	int size = m_adventure_map.get_size();
+	i32 size = m_adventure_map.get_size();
 
 	m_margin_point_heights.resize(level_count);
-	for (int i = 0; i < level_count; i++)
+	for (i32 i = 0; i < level_count; i++)
 	{
 		std::vector<t_map_margin_point_heights>& point_heights = m_margin_point_heights[i];
 
@@ -4225,7 +4225,7 @@ t_map_renderer::~t_map_renderer()
 
 // The number of the object that is drawn at the point, or -1. In a margin, where there is no tile,
 // the darkness itself tells whether the team has seen anything there.
-int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_abstract_exclude_func const& is_excluded) const
+i32 t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_abstract_exclude_func const& is_excluded) const
 {
 	t_impl const& impl = *m_impl;
 
@@ -4255,7 +4255,7 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 			if (mask_point.y >= mask_size.y)
 				mask_point.y -= mask_size.y;
 			if (impl.m_shroud_mask->advance_line(impl.m_shroud_mask->get_data_ptr(), mask_point.y)[mask_point.x]
-			    >= k_opaque_alpha)
+       >= k_opaque_alpha)
 				visibility = k_tile_unexplored;
 		}
 		if (visibility == k_tile_unexplored)
@@ -4270,9 +4270,9 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 	t_adventure_map_view_cell const& cell = impl.m_map.get_view_cell(impl.m_view_level, cell_point);
 
 	for (t_adventure_map_view_cell::t_const_reverse_iterator subimage = cell.object_subimage_rbegin();
-	     subimage != cell.object_subimage_rend(); ++subimage)
+      subimage != cell.object_subimage_rend(); ++subimage)
 	{
-		int object_id = subimage->object_id;
+		i32 object_id = subimage->object_id;
 
 		if (is_excluded(object_id))
 			continue;
@@ -4307,7 +4307,7 @@ t_screen_point t_map_renderer::clamp_to_map(t_screen_point const& point) const
 		map_pos.x = map_view_size.x - 1;
 
 	t_internal_map_data const& internal_map_data = impl.get_internal_map_data();
-	int                        limit = -internal_map_data.get_top_margin_height(impl.m_view_level, map_pos.x);
+	i32                        limit = -internal_map_data.get_top_margin_height(impl.m_view_level, map_pos.x);
 
 	if (map_pos.y < limit)
 		map_pos.y = limit;
@@ -4320,14 +4320,14 @@ t_screen_point t_map_renderer::clamp_to_map(t_screen_point const& point) const
 	return map_pos - impl.m_view_pos;
 }
 
-int t_map_renderer::get_team_view() const
+i32 t_map_renderer::get_team_view() const
 {
 	t_impl const& impl = *m_impl;
 
 	return impl.m_team_view;
 }
 
-void t_map_renderer::set_team_view(int team)
+void t_map_renderer::set_team_view(i32 team)
 {
 	t_impl& impl = *m_impl;
 
@@ -4344,7 +4344,7 @@ void t_map_renderer::set_team_view(int team)
 		if (impl.m_team_view >= 0)
 		{
 			if (team < 0)
-				impl.m_shroud_mask.reset(new t_memory_bitmap<unsigned char>(impl.m_view_size.x, impl.m_view_size.y));
+				impl.m_shroud_mask.reset(new t_memory_bitmap<u8>(impl.m_view_size.x, impl.m_view_size.y));
 			impl.update_shroud_mask(view_rect);
 		}
 		else if (team >= 0)
@@ -4361,7 +4361,7 @@ void t_map_renderer::set_team_view(int team)
 }
 
 // Never called: only the editor calls it.
-t_screen_rect t_map_renderer::get_adv_object_extent(int object_id) const
+t_screen_rect t_map_renderer::get_adv_object_extent(i32 object_id) const
 {
 	t_impl const&                impl = *m_impl;
 	t_abstract_adv_object const& object = impl.m_map.get_object(object_id);
@@ -4381,7 +4381,7 @@ bool t_map_renderer::get_view_grid() const
 	return m_impl->m_view_grid;
 }
 
-int t_map_renderer::get_view_level() const
+i32 t_map_renderer::get_view_level() const
 {
 	return m_impl->m_view_level;
 }
@@ -4433,7 +4433,7 @@ void t_map_renderer::refresh(t_abstract_adventure_map const& adventure_map)
 		internal_map_data->refresh();
 }
 
-void t_map_renderer::on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id)
+void t_map_renderer::on_adv_object_moved(t_abstract_adventure_map const& adventure_map, i32 object_id)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
@@ -4442,8 +4442,8 @@ void t_map_renderer::on_adv_object_moved(t_abstract_adventure_map const& adventu
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id, int level,
-                                         t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes)
+void t_map_renderer::on_adv_object_moved(t_abstract_adventure_map const& adventure_map, i32 object_id, i32 level,
+                                         t_vector_set<t_map_point_2d> const& points, std::map<i32, i32> const& height_changes)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
@@ -4451,7 +4451,7 @@ void t_map_renderer::on_adv_object_moved(t_abstract_adventure_map const& adventu
 		internal_map_data->on_adv_object_moved(object_id, level, points, height_changes);
 }
 
-void t_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& adventure_map, int object_id)
+void t_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& adventure_map, i32 object_id)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
@@ -4460,8 +4460,8 @@ void t_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& advent
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& adventure_map, int object_id, int level,
-                                          t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes)
+void t_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& adventure_map, i32 object_id, i32 level,
+                                          t_vector_set<t_map_point_2d> const& points, std::map<i32, i32> const& height_changes)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
@@ -4478,7 +4478,7 @@ void t_map_renderer::on_adv_object_removed(t_abstract_adventure_map const& adven
 		internal_map_data->on_adv_object_removed(object, point);
 }
 
-void t_map_renderer::on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id)
+void t_map_renderer::on_moving_adv_object(t_abstract_adventure_map const& adventure_map, i32 object_id)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
@@ -4488,9 +4488,9 @@ void t_map_renderer::on_moving_adv_object(t_abstract_adventure_map const& advent
 
 // Never called: only the editor calls it.
 void t_map_renderer::on_multiple_adv_objects_placed(t_abstract_adventure_map const& adventure_map,
-                                                    t_vector_set<int> const&        object_ids,
+                                                    t_vector_set<i32> const&        object_ids,
                                                     std::vector<t_vector_set<t_map_point_2d> > const& points,
-                                                    std::map<int, int> const&                          height_changes)
+                                                    std::map<i32, i32> const&                          height_changes)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
@@ -4507,7 +4507,7 @@ void t_map_renderer::on_multiple_adv_objects_removed(t_abstract_adventure_map co
 		internal_map_data->on_multiple_adv_objects_removed();
 }
 
-void t_map_renderer::on_removing_adv_object(t_abstract_adventure_map const& adventure_map, int object_id)
+void t_map_renderer::on_removing_adv_object(t_abstract_adventure_map const& adventure_map, i32 object_id)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
@@ -4517,7 +4517,7 @@ void t_map_renderer::on_removing_adv_object(t_abstract_adventure_map const& adve
 
 // Never called: only the editor calls it.
 void t_map_renderer::on_removing_multiple_adv_objects(t_abstract_adventure_map const& adventure_map,
-                                                      t_vector_set<int> const& object_ids)
+                                                      t_vector_set<i32> const& object_ids)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
@@ -4526,8 +4526,8 @@ void t_map_renderer::on_removing_multiple_adv_objects(t_abstract_adventure_map c
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::on_rock_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
-                                             t_vector_set<t_map_point_2d> const& points, t_vector_set<int> const& object_ids)
+void t_map_renderer::on_rock_terrain_changed(t_abstract_adventure_map const& adventure_map, i32 level,
+                                             t_vector_set<t_map_point_2d> const& points, t_vector_set<i32> const& object_ids)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
@@ -4536,7 +4536,7 @@ void t_map_renderer::on_rock_terrain_changed(t_abstract_adventure_map const& adv
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
+void t_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventure_map, i32 level,
                                         t_vector_set<t_map_point_2d> const& points)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
@@ -4546,8 +4546,8 @@ void t_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventur
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
-                                        t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes)
+void t_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventure_map, i32 level,
+                                        t_vector_set<t_map_point_2d> const& points, std::map<i32, i32> const& height_changes)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
@@ -4555,7 +4555,7 @@ void t_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventur
 		internal_map_data->on_terrain_changed(level, points, height_changes);
 }
 
-void t_map_renderer::on_visibility_changed(t_abstract_adventure_map const& adventure_map, int team, int level,
+void t_map_renderer::on_visibility_changed(t_abstract_adventure_map const& adventure_map, i32 team, i32 level,
                                            t_vector_set<t_visibility_point> const& visibility_points,
                                            t_vector_set<t_map_point_2d> const&     shroud_points)
 {
@@ -4599,7 +4599,7 @@ void t_map_renderer::move_view(t_screen_point const& pos)
 	if (impl.m_view_size.x == 0 || impl.m_view_size.y == 0)
 		return;
 	if (distance.x >= impl.m_view_size.x || distance.x <= -impl.m_view_size.x || distance.y >= impl.m_view_size.y
-	    || distance.y <= -impl.m_view_size.y)
+     || distance.y <= -impl.m_view_size.y)
 	{
 		impl.m_origin = t_screen_point(0, 0);
 
@@ -4705,12 +4705,12 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 	on_view_moved(impl.m_view_level, impl.m_view_pos, impl.m_view_size);
 	if (size.x > 0 && size.y > 0)
 	{
-		t_shared_ptr<t_abstract_bitmap<unsigned short> > back_buffer(impl.m_back_buffer);
-		t_owned_ptr<t_memory_bitmap<unsigned short> >    terrain_buffer(new t_memory_bitmap<unsigned short>(size.x, size.y));
-		t_owned_ptr<t_memory_bitmap<unsigned char> >     shroud_mask;
+		t_shared_ptr<t_abstract_bitmap<u16> > back_buffer(impl.m_back_buffer);
+		t_owned_ptr<t_memory_bitmap<u16> >    terrain_buffer(new t_memory_bitmap<u16>(size.x, size.y));
+		t_owned_ptr<t_memory_bitmap<u8> >     shroud_mask;
 
 		if (impl.m_team_view >= 0)
-			shroud_mask.reset(new t_memory_bitmap<unsigned char>(size.x, size.y));
+			shroud_mask.reset(new t_memory_bitmap<u8>(size.x, size.y));
 		impl.m_back_buffer = create_back_buffer(size);
 		assert(impl.m_back_buffer.get() != 0);
 		assert(impl.m_back_buffer->get_width() == size.x);
@@ -4894,7 +4894,7 @@ void t_map_renderer::refresh()
 }
 
 // Never called: only the editor calls it.
-void t_map_renderer::set_num_levels(int level_count)
+void t_map_renderer::set_num_levels(i32 level_count)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(get_adventure_map());
 
@@ -4913,7 +4913,7 @@ void t_map_renderer::set_view_grid(bool view_grid)
 	refresh();
 }
 
-void t_map_renderer::set_view_level(int level)
+void t_map_renderer::set_view_level(i32 level)
 {
 	t_impl& impl = *m_impl;
 
@@ -4949,8 +4949,8 @@ void t_map_renderer::set_view_passability(bool view_passability)
 //        \/
 bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const
 {
-	static int const k_subtile_shift = 4;
-	static int const k_subtile_count = 1 << k_subtile_shift;
+	static i32 const k_subtile_shift = 4;
+	static i32 const k_subtile_count = 1 << k_subtile_shift;
 
 	t_impl const&  impl = *m_impl;
 	t_map_point_2d tile_point;
@@ -4962,10 +4962,10 @@ bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2
 		= impl.m_map.get_tile_vertex_quad(t_level_map_point_2d(tile_point, impl.m_view_level));
 	t_screen_point                                  pos = point + impl.m_view_pos - impl.m_map.get_screen_point(tile_point);
 
-	int top_y = -vertices.top.get_height();
-	int bottom_y = k_adventure_tile_height - vertices.bottom.get_height();
-	int side_x;
-	int side_height;
+	i32 top_y = -vertices.top.get_height();
+	i32 bottom_y = k_adventure_tile_height - vertices.bottom.get_height();
+	i32 side_x;
+	i32 side_height;
 
 	if (pos.x >= 0)
 	{
@@ -4978,12 +4978,12 @@ bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2
 		side_height = vertices.left.get_height();
 	}
 
-	int side_y = k_adventure_tile_height / 2 - side_height;
-	int level_top_y = side_x * (k_adventure_tile_height / 2) / (k_adventure_tile_width / 2);
-	int tile_top_y = (side_y - top_y) * side_x / (k_adventure_tile_width / 2) + top_y;
-	int tile_bottom_y
+	i32 side_y = k_adventure_tile_height / 2 - side_height;
+	i32 level_top_y = side_x * (k_adventure_tile_height / 2) / (k_adventure_tile_width / 2);
+	i32 tile_top_y = (side_y - top_y) * side_x / (k_adventure_tile_width / 2) + top_y;
+	i32 tile_bottom_y
 		= (bottom_y - side_y) * (k_adventure_tile_width / 2 - 1 - side_x) / (k_adventure_tile_width / 2) + side_y;
-	int y = pos.y - tile_top_y;
+	i32 y = pos.y - tile_top_y;
 
 	pos.y = y * (k_adventure_tile_height - 1 - level_top_y * 2) / (tile_bottom_y - tile_top_y) + level_top_y;
 	pos.x += k_adventure_tile_width / 2;
@@ -5016,19 +5016,19 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 	if (map_pos.y < 0 && map_pos.y < -impl.get_internal_map_data().get_top_margin_height(impl.m_view_level, map_pos.x))
 		return false;
 
-	int bottom_y = map_view_size.y - k_max_tile_height;
+	i32 bottom_y = map_view_size.y - k_max_tile_height;
 
 	if (map_pos.y >= bottom_y
-	    && map_pos.y
+     && map_pos.y
 	           >= map_view_size.y - impl.get_internal_map_data().get_bottom_margin_height(impl.m_view_level, map_pos.x))
 		return false;
 
-	int            y = map_pos.y < 0 ? 0 : map_pos.y;
+	i32            y = map_pos.y < 0 ? 0 : map_pos.y;
 	t_map_point_2d tile_point = impl.m_map.get_map_point(t_screen_point(map_pos.x, y));
 	t_screen_point tile_pos = impl.m_map.get_screen_point(tile_point) - impl.m_view_pos;
 	t_map_point_2d vertex_point = tile_point;
-	int            half_width = k_adventure_tile_width / 2;
-	int            x;
+	i32            half_width = k_adventure_tile_width / 2;
+	i32            x;
 
 	// From here on tile after tile below, until the point lies above the lower edge.
 	if (point.x >= tile_pos.x)
@@ -5042,13 +5042,13 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 		vertex_point.row++;
 	}
 
-	int side_y = tile_pos.y
+	i32 side_y = tile_pos.y
 	             - impl.m_map.get_tile_vertex(t_level_map_point_2d(vertex_point, impl.m_view_level)).get_height()
 	             + k_adventure_tile_height / 2;
 
 	while (true)
 	{
-		int next_side_y = tile_pos.y
+		i32 next_side_y = tile_pos.y
 		               - impl.m_map
 		                     .get_tile_vertex(t_level_map_point_2d(tile_point + t_map_point_2d(1, 1), impl.m_view_level))
 		                     .get_height()
@@ -5076,7 +5076,7 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 	}
 }
 
-t_shared_ptr<t_abstract_bitmap<unsigned short> > t_map_renderer::create_back_buffer(t_screen_point const& size)
+t_shared_ptr<t_abstract_bitmap<u16> > t_map_renderer::create_back_buffer(t_screen_point const& size)
 {
 	t_impl& impl = *m_impl;
 
@@ -5092,7 +5092,7 @@ void t_map_renderer::on_rects_dirtied(std::vector<t_screen_rect> const& rects)
 	impl.m_client->on_rects_dirtied(rects);
 }
 
-void t_map_renderer::on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
+void t_map_renderer::on_view_moved(i32 level, t_screen_point const& pos, t_screen_point const& size)
 {
 	t_impl& impl = *m_impl;
 

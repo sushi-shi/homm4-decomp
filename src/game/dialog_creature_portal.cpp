@@ -20,17 +20,17 @@
 
 static t_bitmap_group_cache const k_bitmaps("dialog.creature_portal");
 
-static int get_discount_price(t_creature_type type, int discount)
+static i32 get_discount_price(t_creature_type type, i32 discount)
 {
-	int cost = get_traits(type).cost[k_gold];
+	i32 cost = get_traits(type).cost[k_gold];
 
 	return (cost * (100 - discount) + 50) / 100;
 }
 
 t_dialog_creature_portal::t_dialog_creature_portal(t_window* parent, t_adventure_frame* frame, t_town* town,
-                                                   t_material_array const& funds, int discount)
+                                                   t_material_array const& funds, i32 discount)
 	: t_recruit_dialog(parent, frame, town->get_portal_creature(), town->get_portal_population(), funds, k_bitmaps.get(),
-	                   get_discount_price(town->get_portal_creature(), discount))
+                    get_discount_price(town->get_portal_creature(), discount))
 {
 	m_button_bitmaps = k_creature_select_bitmaps.get();
 	m_town = town;
@@ -40,7 +40,7 @@ t_dialog_creature_portal::t_dialog_creature_portal(t_window* parent, t_adventure
 	t_screen_point                      position;
 	t_handler_1<t_button*>              handler;
 	std::vector<t_creature_type> const& types = get_portal_creature_types();
-	int                                 i;
+	i32                                 i;
 
 	for (i = 0; i < types.size(); i++)
 	{
@@ -50,7 +50,7 @@ t_dialog_creature_portal::t_dialog_creature_portal(t_window* parent, t_adventure
 		t_toggle_button* button = new t_toggle_button(position, this, true);
 
 		create_creature_button(button, m_button_bitmaps.get(), get_creature_portrait(types[i], k_small_portrait_size), "",
-		                       false, 0);
+                         false, 0);
 		button->set_pressed(types[i] == town->get_portal_creature());
 		button->set_help_balloon_text(get_creature_name(types[i], 2, false, false));
 		button->set_right_click_text(get_traits(types[i]).help_text);

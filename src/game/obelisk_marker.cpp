@@ -16,35 +16,35 @@ namespace
 
 bool t_obelisk_marker::read(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > 0)
 		return false;
-	m_position.row = get<unsigned long>(stream);
-	m_position.column = get<unsigned long>(stream);
-	m_position.level = get<unsigned char>(stream);
-	m_radius = get<unsigned short>(stream);
+	m_position.row = get<u32>(stream);
+	m_position.column = get<u32>(stream);
+	m_position.level = get<u8>(stream);
+	m_radius = get<u16>(stream);
 	return true;
 }
 
 bool t_obelisk_marker::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, 0);
-	put<unsigned long>(stream, m_position.row);
-	put<unsigned long>(stream, m_position.column);
-	put<unsigned char>(stream, m_position.level);
-	put<unsigned short>(stream, m_radius);
+	put<u16>(stream, 0);
+	put<u32>(stream, m_position.row);
+	put<u32>(stream, m_position.column);
+	put<u8>(stream, m_position.level);
+	put<u16>(stream, m_radius);
 	return true;
 }
 
 bool t_adv_obelisk_marker::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > 1)
 		return false;
 	if (version > 0)
-		m_radius = get<unsigned short>(stream);
+		m_radius = get<u16>(stream);
 	else
 		m_radius = 0;
 	return true;

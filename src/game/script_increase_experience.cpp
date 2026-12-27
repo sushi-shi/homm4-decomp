@@ -14,13 +14,13 @@ namespace
 	class t_increase_experience_execution_context : public t_script_action_execution_context
 	{
 	public:
-		t_increase_experience_execution_context(t_counted_ptr<t_hero> hero, int experience, t_counted_ptr<t_adventure_map> map);
+		t_increase_experience_execution_context(t_counted_ptr<t_hero> hero, i32 experience, t_counted_ptr<t_adventure_map> map);
 
 		t_counted_ptr<t_adventure_map> get_adventure_map() const
 		{
 			return m_adventure_map;
 		}
-		int get_experience() const
+		i32 get_experience() const
 		{
 			return m_experience;
 		}
@@ -39,13 +39,13 @@ namespace
 
 	private:
 		t_counted_ptr<t_adventure_map> m_adventure_map;
-		int                            m_experience;
+		i32                            m_experience;
 		t_counted_ptr<t_hero>          m_hero;
 		t_counted_ptr<t_player>        m_player; // the owner of the hero
 	};
 
-	inline t_increase_experience_execution_context::t_increase_experience_execution_context(t_counted_ptr<t_hero> hero, int experience,
-	                                                                                        t_counted_ptr<t_adventure_map> map)
+	inline t_increase_experience_execution_context::t_increase_experience_execution_context(t_counted_ptr<t_hero> hero, i32 experience,
+                                                                                         t_counted_ptr<t_adventure_map> map)
 		: m_adventure_map(map), m_experience(experience), m_hero(hero)
 	{
 	}
@@ -54,7 +54,7 @@ namespace
 static bool is_in_army(t_hero const* hero, t_creature_array const* army)
 {
 	if (army != 0 && hero != 0)
-		for (int i = 0; i < t_creature_array::k_size; i++)
+		for (i32 i = 0; i < t_creature_array::k_size; i++)
 			if (&(*army)[i] == hero)
 				return true;
 	return false;
@@ -76,7 +76,7 @@ t_player* get_hero_owner(t_hero const* hero, t_creature_array const* army, t_pla
 void t_script_increase_experience::execute(t_script_context_hero const& context,
                                            t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_script_hero_adjustment_action<unsigned long>::execute(context, execution);
+	t_script_hero_adjustment_action<u32>::execute(context, execution);
 
 	t_increase_experience_execution_context* experience_context = dynamic_cast<t_increase_experience_execution_context*>(execution.get());
 
@@ -86,14 +86,14 @@ void t_script_increase_experience::execute(t_script_context_hero const& context,
 			experience_context->set_player(context.player);
 		else
 			experience_context->set_player(get_hero_owner(experience_context->get_hero().get(), context.army, context.player,
-			                                              context.other_army, context.other_player));
+                                                 context.other_army, context.other_player));
 	}
 }
 
 void t_script_increase_experience::execute(t_script_context_town const& context,
                                            t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_script_hero_adjustment_action<unsigned long>::execute(context, execution);
+	t_script_hero_adjustment_action<u32>::execute(context, execution);
 
 	t_increase_experience_execution_context* experience_context = dynamic_cast<t_increase_experience_execution_context*>(execution.get());
 
@@ -102,20 +102,20 @@ void t_script_increase_experience::execute(t_script_context_town const& context,
 		t_player* owner = context.army != 0 ? context.army->get_owner() : 0;
 
 		experience_context->set_player(get_hero_owner(experience_context->get_hero().get(), context.army, owner,
-		                                              context.other_army, context.other_player));
+                                                context.other_army, context.other_player));
 	}
 }
 
 void t_script_increase_experience::execute(t_script_context_army const& context,
                                            t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_script_hero_adjustment_action<unsigned long>::execute(context, execution);
+	t_script_hero_adjustment_action<u32>::execute(context, execution);
 
 	t_increase_experience_execution_context* experience_context = dynamic_cast<t_increase_experience_execution_context*>(execution.get());
 
 	if (experience_context != 0 && experience_context->get_hero() != 0)
 		experience_context->set_player(get_hero_owner(experience_context->get_hero().get(), context.army, context.player,
-		                                              context.other_army, context.other_player));
+                                                context.other_army, context.other_player));
 }
 
 void t_script_increase_experience::make_adjustment(t_adventure_map* map, t_hero* hero,
@@ -139,7 +139,7 @@ void t_script_increase_experience::finish_execute(t_counted_ptr<t_script_action_
 	t_increase_experience_execution_context const* context = dynamic_cast<t_increase_experience_execution_context const*>(execution.get());
 
 	if (context != 0 && context->get_hero() != 0 && context->get_adventure_map() != 0
-	    && !context->get_adventure_map()->is_game_over())
+     && !context->get_adventure_map()->is_game_over())
 	{
 		t_adventure_frame* frame;
 
@@ -160,10 +160,10 @@ void t_script_increase_experience_level::make_adjustment(t_adventure_map* map, t
 	if (hero == 0)
 		return;
 
-	int experience = 0;
-	int count = get_adjustment();
+	i32 experience = 0;
+	i32 count = get_adjustment();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 		experience += hero->add_experience_level();
 	execution = new t_increase_experience_execution_context(hero, experience, map);
 }
@@ -179,7 +179,7 @@ void t_script_increase_experience_level::add_icons(t_basic_dialog* dialog, t_cou
 void t_script_increase_experience_level::execute(t_script_context_hero const& context,
                                                  t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_script_hero_adjustment_action<unsigned char>::execute(context, execution);
+	t_script_hero_adjustment_action<u8>::execute(context, execution);
 
 	t_increase_experience_execution_context* experience_context = dynamic_cast<t_increase_experience_execution_context*>(execution.get());
 
@@ -189,14 +189,14 @@ void t_script_increase_experience_level::execute(t_script_context_hero const& co
 			experience_context->set_player(context.player);
 		else
 			experience_context->set_player(get_hero_owner(experience_context->get_hero().get(), context.army, context.player,
-			                                              context.other_army, context.other_player));
+                                                 context.other_army, context.other_player));
 	}
 }
 
 void t_script_increase_experience_level::execute(t_script_context_town const& context,
                                                  t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_script_hero_adjustment_action<unsigned char>::execute(context, execution);
+	t_script_hero_adjustment_action<u8>::execute(context, execution);
 
 	t_increase_experience_execution_context* experience_context = dynamic_cast<t_increase_experience_execution_context*>(execution.get());
 
@@ -205,20 +205,20 @@ void t_script_increase_experience_level::execute(t_script_context_town const& co
 		t_player* owner = context.army != 0 ? context.army->get_owner() : 0;
 
 		experience_context->set_player(get_hero_owner(experience_context->get_hero().get(), context.army, owner,
-		                                              context.other_army, context.other_player));
+                                                context.other_army, context.other_player));
 	}
 }
 
 void t_script_increase_experience_level::execute(t_script_context_army const& context,
                                                  t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	t_script_hero_adjustment_action<unsigned char>::execute(context, execution);
+	t_script_hero_adjustment_action<u8>::execute(context, execution);
 
 	t_increase_experience_execution_context* experience_context = dynamic_cast<t_increase_experience_execution_context*>(execution.get());
 
 	if (experience_context != 0 && experience_context->get_hero() != 0)
 		experience_context->set_player(get_hero_owner(experience_context->get_hero().get(), context.army, context.player,
-		                                              context.other_army, context.other_player));
+                                                context.other_army, context.other_player));
 }
 
 void t_script_increase_experience_level::finish_execute(t_counted_ptr<t_script_action_execution_context> execution) const
@@ -226,7 +226,7 @@ void t_script_increase_experience_level::finish_execute(t_counted_ptr<t_script_a
 	t_increase_experience_execution_context const* context = dynamic_cast<t_increase_experience_execution_context const*>(execution.get());
 
 	if (context != 0 && context->get_hero() != 0 && context->get_adventure_map() != 0
-	    && !context->get_adventure_map()->is_game_over())
+     && !context->get_adventure_map()->is_game_over())
 	{
 		t_adventure_frame* frame;
 

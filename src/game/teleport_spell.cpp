@@ -19,7 +19,7 @@ public:
 
 	virtual double          ai_weight(t_combat_creature const& target) const;
 	virtual void            begin_remote_casting(t_combat_target_list const& targets);
-	virtual void            cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual void            cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power);
 	virtual t_action_list   generate_combat_ai_action_list(t_combat_ai& ai);
 	virtual double          get_cancel_weight(t_combat_creature const& target) const;
 	virtual void            initiate_remote_casting();
@@ -45,7 +45,7 @@ t_teleport_spell::t_teleport_spell(t_battlefield& battlefield, t_spell spell) : 
 	m_cursor.create(k_teleport_cursor.get());
 }
 
-void t_teleport_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+void t_teleport_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power)
 {
 	if (m_battlefield.check_resistance(*m_battlefield.get_acting_creature(), *target, m_spell))
 	{

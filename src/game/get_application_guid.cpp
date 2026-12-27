@@ -18,11 +18,11 @@ GUID const& get_application_guid()
 	{
 		std::string version = get_product_version();
 		char*       end;
-		long        major = strtol(version.c_str(), &end, 10);
+		i32        major = strtol(version.c_str(), &end, 10);
 
 		end++;
 
-		long minor = strtol(end, &end, 10);
+		i32 minor = strtol(end, &end, 10);
 
 		minor += major << 16;
 		guid.Data1 += minor;

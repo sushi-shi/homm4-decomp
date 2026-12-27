@@ -259,7 +259,7 @@ namespace
 		{ k_artifact_ring_of_flares, "ring_of_flares" },
 		{ k_artifact_angelfeather_cloak, "angelfeather_cloak" },
 	};
-	int const k_type_keyword_count = ELEMENTS_OF(k_type_keywords);
+	i32 const k_type_keyword_count = ELEMENTS_OF(k_type_keywords);
 
 	t_char_ptr_pair const k_level_keywords[] = {
 		{ k_artifact_item, "item" },
@@ -270,7 +270,7 @@ namespace
 		{ k_artifact_relic, "relic" },
 		{ k_artifact_divine, "divine" },
 	};
-	int const             k_level_keyword_count = ELEMENTS_OF(k_level_keywords);
+	i32 const             k_level_keyword_count = ELEMENTS_OF(k_level_keywords);
 
 	// The names of the slots. Unlike those of the artifacts they have spaces, except "misc_1" to
 	// "misc_4".
@@ -296,7 +296,7 @@ namespace
 		{ k_artifact_slot_miscellaneous, "miscellaneous" },
 		{ k_artifact_slot_ring, "ring" },
 	};
-	int const             k_slot_keyword_count = ELEMENTS_OF(k_slot_keywords);
+	i32 const             k_slot_keyword_count = ELEMENTS_OF(k_slot_keywords);
 }
 
 t_enum_map<t_artifact_slot> const& get_slot_map()

@@ -33,7 +33,7 @@ bool t_signal::wait()
 	return result == WAIT_OBJECT_0;
 }
 
-bool t_signal::wait(int milliseconds)
+bool t_signal::wait(i32 milliseconds)
 {
 	DWORD result = WaitForSingleObject(m_data->m_event, milliseconds);
 
@@ -41,7 +41,7 @@ bool t_signal::wait(int milliseconds)
 }
 
 // Never called: false as well if a message of Windows comes first.
-bool t_signal::wait_for_message(int milliseconds)
+bool t_signal::wait_for_message(i32 milliseconds)
 {
 	MSG message;
 

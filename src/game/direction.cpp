@@ -57,7 +57,7 @@ t_map_point_2d const* get_direction_offsets()
 	if (!s_initialized)
 	{
 		s_initialized = true;
-		for (int i = 0; i < k_direction_count; i++)
+		for (i32 i = 0; i < k_direction_count; i++)
 			s_offsets[i] = get_direction_offset(t_direction(i));
 	}
 	return s_offsets;

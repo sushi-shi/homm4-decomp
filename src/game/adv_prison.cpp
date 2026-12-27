@@ -26,8 +26,8 @@
 
 namespace
 {
-	int const k_map_version = 1;
-	int const k_version = 1;
+	i32 const k_map_version = 1;
+	i32 const k_version = 1;
 
 	t_object_registration<t_adv_prison> k_registration(k_adv_object_prison);
 }
@@ -81,12 +81,12 @@ void t_adv_prison::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	destroy();
 }
 
-int t_adv_prison::get_version() const
+i32 t_adv_prison::get_version() const
 {
 	return k_version;
 }
 
-bool t_adv_prison::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_prison::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 0 || version > k_version)
 		return false;
@@ -103,7 +103,7 @@ bool t_adv_prison::read_from_map(std::streambuf& stream, t_progress_handler* han
 {
 	m_is_hero_missing = false;
 
-	unsigned short version = get<unsigned short>(stream);
+	u16 version = get<u16>(stream);
 
 	if (version > k_map_version)
 		return false;
@@ -117,7 +117,7 @@ bool t_adv_prison::write(std::streambuf& stream) const
 	return m_hero->write(stream);
 }
 
-bool t_adv_prison::preplacement(t_adventure_map& map, int pass)
+bool t_adv_prison::preplacement(t_adventure_map& map, i32 pass)
 {
 	bool object_waits = t_stationary_adventure_object::preplacement(map, pass);
 	bool hero_waits = m_hero->preplacement(map, pass, 0);
@@ -139,7 +139,7 @@ void t_adv_prison::read_postplacement(t_adventure_map& map)
 	m_hero->read_postplacement(map);
 }
 
-float t_adv_prison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_prison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	t_player* player = army.get_owner();
 	float     value = 0.0f;

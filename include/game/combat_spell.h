@@ -6,6 +6,7 @@
 #include <list>
 #include <string>
 
+#include "fixed_ints.h"
 #include "artifact_type.h"
 #include "battlefield.h"
 #include "combat_creature.h"
@@ -33,10 +34,10 @@ public:
 	virtual void            begin_remote_casting(std::list<t_combat_target> const& targets) = 0;
 	virtual bool            can_cast(t_screen_point const& point) const;
 	virtual bool            can_cast_on(t_combat_creature* target, std::string* reason) const;
-	virtual bool            cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
-	virtual void            cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual bool            cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power, bool mirrored);
+	virtual void            cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power);
 	virtual void            execute(t_combat_creature& target) = 0;
-	virtual void            execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power);
+	virtual void            execute_mirror_spell(t_counted_ptr<t_combat_creature> target, i32 power);
 	virtual t_action_list   generate_combat_ai_action_list(t_combat_ai& ai) = 0;
 	virtual double          get_cancel_weight(t_combat_creature const& target) const = 0;
 	virtual void            initiate_remote_casting() = 0;
@@ -65,7 +66,7 @@ public:
 		return m_is_from_artifact && m_backpack_index >= 0;
 	}
 	void                             play_sound() const;
-	void                             set_artifact(t_artifact_slot slot, int backpack_index);
+	void                             set_artifact(t_artifact_slot slot, i32 backpack_index);
 	void                             set_cast_spell(t_spell spell)
 	{
 		m_cast_spell = spell;
@@ -81,7 +82,7 @@ protected:
 	std::string                      m_artifact_name;
 	t_artifact_slot                  m_artifact_slot;
 	t_artifact_type                  m_artifact_type;
-	int                              m_backpack_index;
+	i32                              m_backpack_index;
 	t_battlefield&                   m_battlefield;
 	t_spell                          m_cast_spell;
 	t_counted_ptr<t_combat_creature> m_caster;

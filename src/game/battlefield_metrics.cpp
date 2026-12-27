@@ -6,7 +6,7 @@
 
 t_battlefield_view_size::t_battlefield_view_size(t_screen_point const& new_size)
 	: size(new_size),
-	  ratio(t_rational<int>(new_size.x, k_battlefield_width), t_rational<int>(new_size.y, k_battlefield_height))
+	  ratio(t_rational<i32>(new_size.x, k_battlefield_width), t_rational<i32>(new_size.y, k_battlefield_height))
 {
 }
 

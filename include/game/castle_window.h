@@ -2,6 +2,7 @@
 #ifndef CASTLE_WINDOW_H
 #define CASTLE_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -23,7 +24,7 @@ class t_town_window;
 class t_castle_window : public t_window, public t_adventure_frame_listener
 {
 public:
-	t_castle_window(t_town* town, t_town_window* town_window, int discount);
+	t_castle_window(t_town* town, t_town_window* town_window, i32 discount);
 
 	virtual void close_dialog();
 
@@ -61,24 +62,24 @@ protected:
 	};
 
 	void close_click(t_button* button);
-	void create_creature_window(t_screen_rect& position, t_creature_type type, t_town_building building, int quantity, int index);
+	void create_creature_window(t_screen_rect& position, t_creature_type type, t_town_building building, i32 quantity, i32 index);
 	void material_update();
 	void purchase_all_click(t_button* button);
-	void recruit_creatures(t_button* button, int index);
+	void recruit_creatures(t_button* button, i32 index);
 	void recruit_portal(t_button* button);
-	void update_creature_quantity(t_castle_creature_window& window, t_creature_type type, int quantity);
+	void update_creature_quantity(t_castle_creature_window& window, t_creature_type type, i32 quantity);
 	void update_creature_stats(t_castle_creature_window& window, t_creature_type type, t_town_building building);
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_button*                    m_creature_buttons[k_creature_window_count];
 	t_castle_creature_window     m_creature_windows[k_creature_window_count];
-	int                          m_unknown_314; // Unused
-	int                          m_discount; // in percent
+	i32                          m_unknown_314; // Unused
+	i32                          m_discount; // in percent
 	t_cached_ptr<t_bitmap_group> m_material_icons;
 	t_player*                    m_player;
-	int                          m_starting_gold;
+	i32                          m_starting_gold;
 	t_text_window*               m_material_texts[k_material_count];
-	int                          m_creature_count;
+	i32                          m_creature_count;
 	bool                         m_has_portal;
 	t_town_window*               m_town_window;
 	t_town*                      m_town;

@@ -6,6 +6,7 @@
 #include <assert.h>
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "player_color.h"
 #include "script_context_type.h"
 #include "streambuf_operators.h"
@@ -77,7 +78,7 @@ inline t_script_player_target translate(t_old_script_player_target target)
 // A map stores a target in one byte. These return false for a value that does not exist.
 inline bool read_script_target_from_map(std::streambuf& stream, t_script_army_target& target)
 {
-	int value = get<unsigned char>(stream);
+	i32 value = get<u8>(stream);
 
 	if (value < 0 || value >= k_script_army_target_count)
 		return false;
@@ -87,7 +88,7 @@ inline bool read_script_target_from_map(std::streambuf& stream, t_script_army_ta
 
 inline bool read_script_target_from_map(std::streambuf& stream, t_script_hero_target& target)
 {
-	int value = get<unsigned char>(stream);
+	i32 value = get<u8>(stream);
 
 	if (value < 0 || value >= k_script_hero_target_count)
 		return false;
@@ -97,7 +98,7 @@ inline bool read_script_target_from_map(std::streambuf& stream, t_script_hero_ta
 
 inline bool read_script_target_from_map(std::streambuf& stream, t_script_player_target& target)
 {
-	int value = get<unsigned char>(stream);
+	i32 value = get<u8>(stream);
 
 	if (value < 0 || value >= k_script_player_target_count)
 		return false;
@@ -107,7 +108,7 @@ inline bool read_script_target_from_map(std::streambuf& stream, t_script_player_
 
 inline bool read_script_target_from_map(std::streambuf& stream, t_script_stack_target& target)
 {
-	int value = get<unsigned char>(stream);
+	i32 value = get<u8>(stream);
 
 	if (value < 0 || value >= k_script_stack_target_count)
 		return false;
@@ -119,7 +120,7 @@ template <class t_target>
 class t_read_script_target_from_map_helper
 {
 public:
-	static bool read(std::streambuf& stream, int version, t_target& target)
+	static bool read(std::streambuf& stream, i32 version, t_target& target)
 	{
 		return read_script_target_from_map(stream, target);
 	}
@@ -129,12 +130,12 @@ template <>
 class t_read_script_target_from_map_helper<t_script_player_target>
 {
 public:
-	static bool read(std::streambuf& stream, int version, t_script_player_target& target)
+	static bool read(std::streambuf& stream, i32 version, t_script_player_target& target)
 	{
 		if (version >= 2)
 			return read_script_target_from_map(stream, target);
 
-		int value = get<unsigned char>(stream);
+		i32 value = get<u8>(stream);
 
 		if (value < 0 || value >= k_old_script_player_target_count)
 			return false;
@@ -144,7 +145,7 @@ public:
 };
 
 template <class t_target>
-inline bool read_script_target_from_map(std::streambuf& stream, int version, t_target& target)
+inline bool read_script_target_from_map(std::streambuf& stream, i32 version, t_target& target)
 {
 	return t_read_script_target_from_map_helper<t_target>::read(stream, version, target);
 }

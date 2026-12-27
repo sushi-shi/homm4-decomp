@@ -11,16 +11,16 @@ namespace
 {
 	struct t_key
 	{
-		t_key(int size, t_direction direction, int arc)
+		t_key(i32 size, t_direction direction, i32 arc)
 		{
 			this->size = size;
 			this->direction = direction;
 			this->arc = arc;
 		}
 
-		int         size;
+		i32         size;
 		t_direction direction;
-		int         arc;
+		i32         arc;
 	};
 
 	bool operator<(t_key const& left, t_key const& right);
@@ -28,15 +28,15 @@ namespace
 
 // Retail bug: with an arc of 360 degrees the directions of the threatened cells never get a value.
 // It does no harm, because t_battlefield::add_threat() only counts along and does not look at them.
-t_threat_footprint::t_threat_footprint(int size, t_direction direction, int arc)
+t_threat_footprint::t_threat_footprint(i32 size, t_direction direction, i32 arc)
 {
-	int                                  row;
-	int                                  column;
-	int                                  maximum;
-	int                                  middle_angle;
-	int                                  angle;
-	int                                  x;
-	int                                  y;
+	i32                                  row;
+	i32                                  column;
+	i32                                  maximum;
+	i32                                  middle_angle;
+	i32                                  angle;
+	i32                                  x;
+	i32                                  y;
 	std::vector<bool>::iterator          cell;
 	std::vector<t_direction>::iterator   cell_direction;
 	t_direction                          current_direction;
@@ -57,8 +57,8 @@ t_threat_footprint::t_threat_footprint(int size, t_direction direction, int arc)
 		x = 1 - size;
 		for (column = 0; column < size; column++)
 		{
-			int x_squared = x * x;
-			int y_squared = y * y;
+			i32 x_squared = x * x;
+			i32 y_squared = y * y;
 
 			is_threatened = y_squared + x_squared <= maximum;
 			if (is_threatened && arc < 360)
@@ -66,7 +66,7 @@ t_threat_footprint::t_threat_footprint(int size, t_direction direction, int arc)
 				angle = get_angle(t_map_point_2d(y, x));
 				current_direction = get_direction(angle);
 
-				int difference = get_difference(angle, middle_angle);
+				i32 difference = get_difference(angle, middle_angle);
 
 				if (difference * 2 > arc)
 					is_threatened = false;
@@ -94,7 +94,7 @@ namespace
 	}
 }
 
-t_threat_footprint const& get_threat_footprint(int size, t_direction direction, int arc)
+t_threat_footprint const& get_threat_footprint(i32 size, t_direction direction, i32 arc)
 {
 	static std::map<t_key, t_threat_footprint> footprints;
 

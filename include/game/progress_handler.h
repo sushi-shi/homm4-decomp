@@ -2,6 +2,8 @@
 #ifndef PROGRESS_HANDLER_H
 #define PROGRESS_HANDLER_H
 
+#include "fixed_ints.h"
+
 class t_progress_handler
 {
 public:
@@ -12,7 +14,7 @@ public:
 	}
 	virtual ~t_progress_handler();
 
-	void increment(int amount)
+	void increment(i32 amount)
 	{
 		if (amount != 0)
 		{
@@ -20,7 +22,7 @@ public:
 			update_progress();
 		}
 	}
-	void increment_maximum(int amount)
+	void increment_maximum(i32 amount)
 	{
 		if (amount != 0)
 		{
@@ -28,7 +30,7 @@ public:
 			update_progress();
 		}
 	}
-	void set_maximum(int maximum)
+	void set_maximum(i32 maximum)
 	{
 		if (maximum != m_maximum)
 		{
@@ -40,8 +42,8 @@ public:
 protected:
 	virtual void update_progress();
 
-	int m_progress;
-	int m_maximum;
+	i32 m_progress;
+	i32 m_maximum;
 };
 
 #endif

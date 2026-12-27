@@ -13,14 +13,14 @@
 
 static t_external_string const k_text_date("date.adventure_frame");
 
-std::string get_day_text(int day)
+std::string get_day_text(i32 day)
 {
-	int day_of_week = day % 7 + 1;
-	int week = day / 7 % 4 + 1;
-	int month = day / 28 + 1;
+	i32 day_of_week = day % 7 + 1;
+	i32 week = day / 7 % 4 + 1;
+	i32 month = day / 28 + 1;
 
 	std::string text = replace_keywords(k_text_date, "%day", format_string("%i", day_of_week), "%week",
-	                                    format_string("%i", week), "%month", format_string("%i", month));
+                                     format_string("%i", week), "%month", format_string("%i", month));
 
 	return text;
 }
@@ -29,7 +29,7 @@ t_day_scroll_window::t_day_scroll_window()
 {
 }
 
-void t_day_scroll_window::init(t_screen_point point, t_window* parent, int day)
+void t_day_scroll_window::init(t_screen_point point, t_window* parent, i32 day)
 {
 	t_scroll_window::init(point, parent, -1);
 	m_day = day;
@@ -40,7 +40,7 @@ void t_day_scroll_window::init(t_screen_point point, t_window* parent, int day)
 	set_help(get_text_window(), help, "calendar");
 }
 
-void t_day_scroll_window::new_day(int day)
+void t_day_scroll_window::new_day(i32 day)
 {
 	if (day == m_day)
 		return;

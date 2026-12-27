@@ -73,7 +73,7 @@ bool t_os_file::close()
 	return true;
 }
 
-long t_os_file::filesize()
+i32 t_os_file::filesize()
 {
 	HANDLE handle = m_handle;
 	DWORD  result = GetFileSize(handle, 0);
@@ -84,7 +84,7 @@ long t_os_file::filesize()
 }
 
 // As fseek: 0 when it succeeds. Any other origin than the three gives -1.
-long t_os_file::seek(long offset, int origin)
+i32 t_os_file::seek(i32 offset, i32 origin)
 {
 	HANDLE handle = m_handle;
 	LONG   distance = offset;
@@ -113,7 +113,7 @@ long t_os_file::seek(long offset, int origin)
 }
 
 // Unlike fread both return the number of bytes, not of items.
-unsigned long t_os_file::read(void* data, unsigned long size, unsigned long count)
+u32 t_os_file::read(void* data, u32 size, u32 count)
 {
 	HANDLE       handle = m_handle;
 	LPVOID       buffer = data;
@@ -126,7 +126,7 @@ unsigned long t_os_file::read(void* data, unsigned long size, unsigned long coun
 	return bytes_read;
 }
 
-unsigned long t_os_file::write(void const* data, unsigned long size, unsigned long count)
+u32 t_os_file::write(void const* data, u32 size, u32 count)
 {
 	HANDLE       handle = m_handle;
 	LPCVOID      buffer = data;

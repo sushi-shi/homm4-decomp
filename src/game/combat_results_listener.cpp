@@ -12,7 +12,7 @@
 #include "streambuf_operators.h"
 #include "debug_message.h"
 
-t_combat_results_listener::t_combat_results_listener(t_combat_context& context, unsigned long player_id,
+t_combat_results_listener::t_combat_results_listener(t_combat_context& context, u32 player_id,
                                                      t_combat_escape_data const& escape_data)
 	: m_results_applied(false), m_context(context), m_player_left(false), m_player_id(player_id), m_escape_data(escape_data),
 	  m_result(k_combat_result_none)
@@ -72,12 +72,12 @@ void t_combat_results_listener::apply_results()
 	t_creature_array* losses = m_context.get_losses();
 	t_creature_array* armies[2] = { m_context.get_attacker(), m_context.get_defender() };
 	t_player*         players[2];
-	int               i;
+	i32               i;
 
 	for (i = 0; i < 2; i++)
 		players[i] = armies[i]->get_owner();
 	post_process_apply_combat_results(armies, players, losses, m_result, m_context.get_location(), m_context.get_adventure_frame(),
-	                                  m_context.get_town());
+                                   m_context.get_town());
 	run_result_scripts(m_context, losses, m_result);
 
 	bool is_over = map->is_game_over();
@@ -86,12 +86,12 @@ void t_combat_results_listener::apply_results()
 		return;
 	for (i = 0; i < 2; i++)
 	{
-		for (int j = 0; j < t_creature_array::k_size; j++)
+		for (i32 j = 0; j < t_creature_array::k_size; j++)
 			(*armies[i])[j].clear_temporary_bonuses();
 	}
 	post_process_apply_combat_surrender(armies, players, losses, m_result, m_context.get_location(),
-	                                    m_context.get_adventure_frame(), m_context.get_town(), m_artifacts,
-	                                    m_context.keeps_artifacts(), m_context.get_are_real_armies(), m_new_army, m_escape_data);
+                                     m_context.get_adventure_frame(), m_context.get_town(), m_artifacts,
+                                     m_context.keeps_artifacts(), m_context.get_are_real_armies(), m_new_army, m_escape_data);
 }
 
 bool t_combat_results_listener::process_message(t_counted_ptr<t_network_message> message)
@@ -99,7 +99,7 @@ bool t_combat_results_listener::process_message(t_counted_ptr<t_network_message>
 	switch (message->get_type())
 	{
 	case k_message_player_left:
-		if (get<unsigned long>(*message) == m_player_id)
+		if (get<u32>(*message) == m_player_id)
 		{
 			m_player_left = true;
 			m_dialog->close();

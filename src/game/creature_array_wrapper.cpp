@@ -3,7 +3,7 @@
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 
-t_creature_array_wrapper::t_creature_array_wrapper(t_adventure_map* map, int player_number, int movement)
+t_creature_array_wrapper::t_creature_array_wrapper(t_adventure_map* map, i32 player_number, i32 movement)
 	: m_movement(movement), m_map(map), m_player_number(player_number)
 {
 }
@@ -27,17 +27,17 @@ t_adventure_map* t_creature_array_wrapper::get_map() const
 	return m_map;
 }
 
-int t_creature_array_wrapper::get_movement(bool at_sea) const
+i32 t_creature_array_wrapper::get_movement(bool at_sea) const
 {
 	return m_movement;
 }
 
-int t_creature_array_wrapper::get_max_movement(bool at_sea) const
+i32 t_creature_array_wrapper::get_max_movement(bool at_sea) const
 {
 	return m_movement;
 }
 
-int t_creature_array_wrapper::get_owner_number() const
+i32 t_creature_array_wrapper::get_owner_number() const
 {
 	return m_player_number;
 }

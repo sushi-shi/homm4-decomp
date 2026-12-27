@@ -5,7 +5,7 @@
 #include "adventure_map.h"
 #include "script_context.h"
 
-bool t_script_conditional_action::read_from_map(std::streambuf& stream, int version)
+bool t_script_conditional_action::read_from_map(std::streambuf& stream, i32 version)
 {
 	m_condition_ptr = t_abstract_script_boolean_expression::reconstruct_from_map(stream, version);
 	if (m_condition_ptr.get() == 0)
@@ -13,7 +13,7 @@ bool t_script_conditional_action::read_from_map(std::streambuf& stream, int vers
 	return t_script_branch_action::read_from_map(stream, version);
 }
 
-bool t_script_conditional_action::read(std::streambuf& stream, int version)
+bool t_script_conditional_action::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_branch_action::read(stream, version))
 		return false;

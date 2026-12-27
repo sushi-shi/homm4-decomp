@@ -18,20 +18,20 @@
 
 namespace
 {
-	int const k_map_version = 2;
-	int const k_version = 1;
-	int const k_days_in_week = 7;
+	i32 const k_map_version = 2;
+	i32 const k_version = 1;
+	i32 const k_days_in_week = 7;
 
 	t_object_registration<t_adv_windmill> const k_registration(k_adv_object_windmill);
 
-	inline int to_base_save_format_version(int version)
+	inline i32 to_base_save_format_version(i32 version)
 	{
 		if (version == 0)
 			return 1;
 		return 2;
 	}
 
-	inline int to_base_map_format_version(int version)
+	inline i32 to_base_map_format_version(i32 version)
 	{
 		return version;
 	}
@@ -51,12 +51,12 @@ t_material t_adv_windmill::get_material() const
 }
 
 // Never called.
-int t_adv_windmill::get_production()
+i32 t_adv_windmill::get_production()
 {
 	return m_production.amount;
 }
 
-int t_adv_windmill::get_version() const
+i32 t_adv_windmill::get_version() const
 {
 	return k_version;
 }
@@ -171,7 +171,7 @@ void t_adv_windmill::randomize_production()
 	m_production.amount = random(3) + 4;
 }
 
-bool t_adv_windmill::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_windmill::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 0 || version > k_version)
 		return false;
@@ -179,16 +179,16 @@ bool t_adv_windmill::read(std::streambuf& stream, t_qualified_adv_object_type co
 		return false;
 	if (version >= 1)
 	{
-		m_production.material = static_cast<t_material>(get<unsigned char>(stream));
-		m_production.amount = get<unsigned char>(stream);
-		m_days_left = get<unsigned char>(stream);
+		m_production.material = static_cast<t_material>(get<u8>(stream));
+		m_production.amount = get<u8>(stream);
+		m_days_left = get<u8>(stream);
 	}
 	return true;
 }
 
 bool t_adv_windmill::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -199,13 +199,13 @@ bool t_adv_windmill::write(std::streambuf& stream) const
 {
 	if (!t_owned_scriptable_adv_object::write(stream))
 		return false;
-	put<unsigned char>(stream, m_production.material);
-	put<unsigned char>(stream, m_production.amount);
-	put<unsigned char>(stream, m_days_left);
+	put<u8>(stream, m_production.material);
+	put<u8>(stream, m_production.amount);
+	put<u8>(stream, m_days_left);
 	return true;
 }
 
-float t_adv_windmill::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_windmill::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	t_player* player = army.get_owner();
 

@@ -19,12 +19,12 @@
 
 namespace
 {
-	long const k_compression = 3;
+	i32 const k_compression = 3;
 }
 
 namespace t_adventure_event_functions
 {
-	int k_memory_event_buffer_size = 200;
+	i32 k_memory_event_buffer_size = 200;
 
 	t_counted_ptr<t_memory_buffer_counted> create_event_buffer(t_adventure_object* object)
 	{
@@ -68,7 +68,7 @@ namespace t_adventure_event_functions
 		assert(object != 0);
 
 		t_inflate_filter stream(*buffer, k_compression);
-		int              version = object->get_version();
+		i32              version = object->get_version();
 		t_army*          army = dynamic_cast<t_army*>(object);
 
 		if (army != 0)
@@ -106,7 +106,7 @@ namespace t_adventure_event_functions
 	}
 
 	t_adventure_object* create_and_place_adv_object(t_adventure_map* map, t_counted_ptr<t_memory_buffer_counted> buffer,
-	                                                t_saved_game_header const& header)
+                                                 t_saved_game_header const& header)
 	{
 		buffer->reset_for_read();
 
@@ -118,7 +118,7 @@ namespace t_adventure_event_functions
 	}
 }
 
-t_adventure_event_base::t_adventure_event_base(int type)
+t_adventure_event_base::t_adventure_event_base(i32 type)
 {
 	m_type = type;
 	m_event_tick = 0;
@@ -173,12 +173,12 @@ bool t_adventure_event_base::is_valid()
 	return m_is_valid;
 }
 
-bool t_adventure_event_base::read(std::streambuf& stream, int version)
+bool t_adventure_event_base::read(std::streambuf& stream, i32 version)
 {
 	m_object_id = read_adventure_global_id(stream);
-	m_player_number = get<int>(stream);
+	m_player_number = get<i32>(stream);
 	if (version >= 27)
-		m_event_tick = get<unsigned int>(stream);
+		m_event_tick = get<u32>(stream);
 	return true;
 }
 
@@ -198,7 +198,7 @@ void t_adventure_event_base::update()
 		finished();
 }
 
-int t_adventure_event_base::get_event_type()
+i32 t_adventure_event_base::get_event_type()
 {
 	return m_type;
 }

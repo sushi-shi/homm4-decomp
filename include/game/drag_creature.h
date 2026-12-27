@@ -2,6 +2,7 @@
 #ifndef DRAG_CREATURE_H
 #define DRAG_CREATURE_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_layer.h"
 #include "cached_ptr.h"
@@ -14,8 +15,8 @@ class t_creature_array_window;
 class t_drag_creature : public t_drag_object
 {
 public:
-	t_drag_creature(t_creature_stack* stack, t_creature_array_window* source, int slot, int transfer_charge,
-	                bool use_split_dialog);
+	t_drag_creature(t_creature_stack* stack, t_creature_array_window* source, i32 slot, i32 transfer_charge,
+                 bool use_split_dialog);
 	virtual ~t_drag_creature();
 
 	virtual void      accepted(t_window* window);
@@ -23,7 +24,7 @@ public:
 	{
 		return m_stack;
 	}
-	int get_transfer_charge() const
+	i32 get_transfer_charge() const
 	{
 		return m_transfer_charge;
 	}
@@ -32,11 +33,11 @@ public:
 	{
 		return m_source;
 	}
-	int get_slot() const
+	i32 get_slot() const
 	{
 		return m_slot;
 	}
-	void swap(t_counted_ptr<t_creature_stack>& stack, int transfer_charge);
+	void swap(t_counted_ptr<t_creature_stack>& stack, i32 transfer_charge);
 	bool use_split_dialog() const // the creatures are still in the army
 	{
 		return m_use_split_dialog;
@@ -48,8 +49,8 @@ protected:
 	t_cached_ptr<t_bitmap_layer>           m_portrait;
 	t_counted_ptr<t_creature_stack>        m_stack;
 	t_counted_ptr<t_creature_array_window> m_source;
-	int                                    m_slot;
-	int                                    m_transfer_charge;
+	i32                                    m_slot;
+	i32                                    m_transfer_charge;
 };
 
 #endif

@@ -22,16 +22,16 @@ t_paint_surface::~t_paint_surface()
 {
 }
 
-void t_paint_surface::draw(t_screen_point const& point, t_abstract_bitmap<unsigned short> const& bitmap,
+void t_paint_surface::draw(t_screen_point const& point, t_abstract_bitmap<u16> const& bitmap,
                            t_screen_rect const& rect)
 {
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > surface_bitmap = get_bitmap();
+	t_shared_ptr<t_abstract_bitmap<u16> > surface_bitmap = get_bitmap();
 	t_screen_point                                   dest_point = point - get_rect().top_left();
 
 	::draw(*surface_bitmap, dest_point, bitmap, rect);
 }
 
-void t_paint_surface::draw_direct(t_screen_point const& point, t_dib_section<unsigned short> const& bitmap,
+void t_paint_surface::draw_direct(t_screen_point const& point, t_dib_section<u16> const& bitmap,
                                   t_screen_rect const& rect)
 {
 	t_screen_point offset = point + m_window_origin - m_surface_origin - rect.top_left();
@@ -47,6 +47,6 @@ void t_paint_surface::draw_direct(t_screen_point const& point, t_dib_section<uns
 		t_gdi_selector<HBITMAP> selector(bitmap_dc, bitmap.get_handle());
 
 		BitBlt(surface_dc, dest_rect.left, dest_rect.top, dest_rect.width(), dest_rect.height(), bitmap_dc,
-		       dest_rect.left - offset.x, dest_rect.top - offset.y, SRCCOPY);
+         dest_rect.left - offset.x, dest_rect.top - offset.y, SRCCOPY);
 	}
 }

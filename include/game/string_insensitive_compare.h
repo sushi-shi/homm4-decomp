@@ -4,10 +4,12 @@
 
 #include <string>
 
-int string_insensitive_compare(std::string const& left, std::string const& right);
-int string_insensitive_compare(std::string const& left, char const* right);
+#include "fixed_ints.h"
 
-inline int string_insensitive_compare(char const* left, std::string const& right)
+i32 string_insensitive_compare(std::string const& left, std::string const& right);
+i32 string_insensitive_compare(std::string const& left, char const* right);
+
+inline i32 string_insensitive_compare(char const* left, std::string const& right)
 {
 	return -string_insensitive_compare(right, left);
 }

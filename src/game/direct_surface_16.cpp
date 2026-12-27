@@ -5,8 +5,8 @@
 #include "pixel_format.h"
 #include "surface_description.h"
 
-t_direct_surface_16::t_direct_surface_16(int width, int height, IDirectDraw7* direct_draw, int red_mask, int green_mask,
-                                         int blue_mask)
+t_direct_surface_16::t_direct_surface_16(i32 width, i32 height, IDirectDraw7* direct_draw, i32 red_mask, i32 green_mask,
+                                         i32 blue_mask)
 {
 	t_surface_description description;
 	t_pixel_format        format;
@@ -38,7 +38,7 @@ t_surface_adaptor_16::t_surface_adaptor_16(IDirectDrawSurface7* surface, t_scree
 			size.x = description.dwWidth;
 		if (size.y > description.dwHeight)
 			size.y = description.dwHeight;
-		init(size.x, size.y, description.lPitch, static_cast<unsigned short*>(description.lpSurface));
+		init(size.x, size.y, description.lPitch, static_cast<u16*>(description.lpSurface));
 	}
 }
 

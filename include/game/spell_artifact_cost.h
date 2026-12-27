@@ -2,8 +2,9 @@
 #ifndef SPELL_ARTIFACT_COST_H
 #define SPELL_ARTIFACT_COST_H
 
+#include "fixed_ints.h"
 #include "artifact_type.h"
 
-int get_spell_artifact_cost(t_artifact_type artifact, int spell_level); // of any artifact
+i32 get_spell_artifact_cost(t_artifact_type artifact, i32 spell_level); // of any artifact
 
 #endif

@@ -5,6 +5,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "abstract_file.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
@@ -71,16 +72,16 @@ public:
 
 protected:
 	virtual std::streampos seekoff(std::streamoff offset, std::ios_base::seekdir direction,
-	                               std::ios_base::openmode mode);
+                                std::ios_base::openmode mode);
 	virtual std::streampos seekpos(std::streampos position, std::ios_base::openmode mode);
-	virtual int            underflow();
+	virtual i32            underflow();
 
 private:
 	t_counted_ptr<t_shared_file> m_shared_file;
-	unsigned int                 m_position;        // of the end of the buffer in the file
-	unsigned int                 m_size;
+	u32                 m_position;                 // of the end of the buffer in the file
+	u32                 m_size;
 	t_owned_ptr<char>            m_buffer;
-	int                          m_unknown_48;      // Unused
+	i32                          m_unknown_48;      // Unused
 };
 
 #endif

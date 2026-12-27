@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "zlib.h"
 
 #include "compression.h"
@@ -14,14 +15,14 @@
 class t_deflate_filter : public std::streambuf
 {
 public:
-	t_deflate_filter(std::streambuf& stream, long compression = k_default_compression);
+	t_deflate_filter(std::streambuf& stream, i32 compression = k_default_compression);
 	virtual ~t_deflate_filter();
 
-	int close();
+	i32 close();
 
 private:
-	virtual int overflow(int c);
-	virtual int sync();
+	virtual i32 overflow(i32 c);
+	virtual i32 sync();
 
 	char* get_input_buffer()
 	{
@@ -31,11 +32,11 @@ private:
 	{
 		return &m_buffer[k_buffer_size];
 	}
-	int overflow_compress(int c);
-	int overflow_raw(int c);
-	int put(unsigned long value);
-	int sync_compressed();
-	int sync_raw();
+	i32 overflow_compress(i32 c);
+	i32 overflow_raw(i32 c);
+	i32 put(u32 value);
+	i32 sync_compressed();
+	i32 sync_raw();
 
 	enum
 	{
@@ -45,8 +46,8 @@ private:
 	std::streambuf&     m_stream;
 	z_stream            m_zlib;
 	t_owned_array<char> m_buffer;
-	unsigned long       m_crc;
-	long                m_compression;
+	u32       m_crc;
+	i32                m_compression;
 	bool                m_is_open;
 };
 
@@ -60,15 +61,15 @@ public:
 		t_data_error();
 	};
 
-	t_inflate_filter(std::streambuf& stream, long compression = k_default_compression);
+	t_inflate_filter(std::streambuf& stream, i32 compression = k_default_compression);
 	virtual ~t_inflate_filter();
 
-	int close();
+	i32 close();
 
 private:
-	virtual int underflow();
+	virtual i32 underflow();
 
-	int   get_char();
+	i32   get_char();
 	char* get_input_buffer()
 	{
 		return &m_buffer[0];
@@ -77,17 +78,17 @@ private:
 	{
 		return &m_buffer[k_buffer_size];
 	}
-	int must_get_char()
+	i32 must_get_char()
 	{
-		int c = get_char();
+		i32 c = get_char();
 
 		if (c == traits_type::eof())
 			throw t_data_error();
 		return c;
 	}
-	unsigned long must_get_long()
+	u32 must_get_long()
 	{
-		unsigned long result = must_get_char();
+		u32 result = must_get_char();
 
 		result += must_get_char() << 8;
 		result += must_get_char() << 16;
@@ -95,8 +96,8 @@ private:
 		return result;
 	}
 	void put_back_char(char c);
-	int  underflow_compress();
-	int  underflow_raw();
+	i32  underflow_compress();
+	i32  underflow_raw();
 
 	enum
 	{
@@ -106,10 +107,10 @@ private:
 	std::streambuf&     m_stream;
 	z_stream            m_zlib;
 	t_owned_array<char> m_buffer;
-	int                 m_unknown_78; // Unused: only the places of these two are known
-	int                 m_unknown_7c; // Unused
-	unsigned long       m_crc;
-	long                m_compression;
+	i32                 m_unknown_78; // Unused: only the places of these two are known
+	i32                 m_unknown_7c; // Unused
+	u32       m_crc;
+	i32                m_compression;
 	bool                m_is_compressed;
 	bool                m_at_end;
 	bool                m_is_inflating;

@@ -3,27 +3,29 @@
 #ifndef RANDOM_NUMBER_GENERATOR_H
 #define RANDOM_NUMBER_GENERATOR_H
 
+#include "fixed_ints.h"
+
 class t_random_number_generator
 {
 public:
-	t_random_number_generator(long seed)
+	t_random_number_generator(i32 seed)
 		: m_seed(seed)
 	{
 	}
 
-	long get_seed() const
+	i32 get_seed() const
 	{
 		return m_seed;
 	}
-	void set_seed(long seed)
+	void set_seed(i32 seed)
 	{
 		m_seed = seed;
 	}
 
 	// 0 to 32767
-	int operator()()
+	i32 operator()()
 	{
-		m_seed = m_seed * 214013L + 2531011L;
+		m_seed = m_seed * 214013 + 2531011;
 		return (m_seed >> 16) & 0x7fff;
 	}
 	// 0 to count - 1
@@ -34,13 +36,13 @@ public:
 	}
 	// Both limits are possible results.
 	template <class t_number>
-	t_number operator()(int minimum, t_number maximum)
+	t_number operator()(i32 minimum, t_number maximum)
 	{
 		return t_number((*this)() % (maximum - minimum + 1) + minimum);
 	}
 
 private:
-	long m_seed;
+	i32 m_seed;
 };
 
 #endif

@@ -125,9 +125,9 @@ namespace
 	t_counted_ptr<t_dialog_cheat> g_cheats_window;
 	t_sound_cache g_current_music; // Never read: what played before the music of the town
 
-	int const k_highlight_brightness = 384; // in parts of 256
-	int const k_mage_guild_count = 5;
-	int const k_library_count = 2;
+	i32 const k_highlight_brightness = 384; // in parts of 256
+	i32 const k_mage_guild_count = 5;
+	i32 const k_library_count = 2;
 
 	// Begins the music of the town.
 	void set_town_music(t_town_type type)
@@ -375,7 +375,7 @@ t_town_animation_array::t_town_animation_array(double scale)
 t_screen_point t_layout_cache_data::get_unscaled_origin(std::string const& name) const
 {
 	std::vector<t_layer_origin>::const_iterator origin = std::lower_bound(m_origins.begin(), m_origins.end(), name,
-	                                                                      t_find_origin());
+                                                                       t_find_origin());
 
 	if (origin == m_origins.end())
 		return t_screen_point(0, 0);
@@ -443,8 +443,8 @@ void t_visiting_army_selector::choose_visiting_army_helper(t_adv_map_point const
                                                            t_adv_map_point const& point, bool& stop)
 {
 	t_adventure_tile const& tile = m_map->get_adv_tile(trigger_point);
-	int const*              object = tile.triggers_begin(trigger_point.on_bridge);
-	int const*              end = tile.triggers_end(trigger_point.on_bridge);
+	i32 const*              object = tile.triggers_begin(trigger_point.on_bridge);
+	i32 const*              end = tile.triggers_end(trigger_point.on_bridge);
 
 	for (; object != end; object++)
 	{
@@ -472,7 +472,7 @@ static t_layout_array& get_layout_array()
 {
 	static std::vector<t_layout_array> layout_arrays;
 	double                             scale = get_scale_factor();
-	int                                i;
+	i32                                i;
 
 	for (i = 0; i < layout_arrays.size(); i++)
 	{
@@ -497,7 +497,7 @@ inline t_cached_ptr<t_bitmap_group> get_highlight(t_town_type type)
 static t_bitmap_group_cache& get_backdrop(t_town_type type, t_terrain_type terrain, double scale)
 {
 	static std::vector<t_backdrop_caches> arrays;
-	int                                   i;
+	i32                                   i;
 
 	for (i = 0; i < arrays.size(); i++)
 	{
@@ -547,7 +547,7 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	t_bitmap_layer const*       layer;
 	t_bitmap_layer_window*      border;
 	// Ours, not proven.
-	int                         i;
+	i32                         i;
 
 	close_active_sounds();
 	m_temporary_army = new t_army;
@@ -711,7 +711,7 @@ void t_town_window::create_buttons()
 }
 
 // The height is not used.
-void t_town_window::create_building_image(t_town_building building, int height)
+void t_town_window::create_building_image(t_town_building building, i32 height)
 {
 	t_town_type              type = m_town->get_type();
 	t_building_traits const& traits = get_traits(type, building);
@@ -763,8 +763,8 @@ void t_town_window::create_building_image(t_town_building building, int height)
 void t_town_window::create_building_windows()
 {
 	t_town_type type = m_town->get_type();
-	int         height = m_layout->get_rect().bottom;
-	int         i;
+	i32         height = m_layout->get_rect().bottom;
+	i32         i;
 
 	for (i = 0; i < k_town_building_count; i++)
 	{
@@ -857,7 +857,7 @@ void t_town_window::create_building_windows()
 
 void t_town_window::create_buildings()
 {
-	int i;
+	i32 i;
 
 	m_visible_buildings = m_town->get_buildings();
 	m_appearing_buildings.clear();
@@ -995,7 +995,7 @@ void t_town_window::create_garrison_window()
 	t_adventure_map*                  map = m_town->get_map();
 	t_screen_point                    origin = get_interface_origin();
 	t_bitmap_layer const*             display_layer = m_bitmaps->find("army_display");
-	int                               player_number = map->get_local_player_number();
+	i32                               player_number = map->get_local_player_number();
 	bool                              is_foreign = m_town->get_owner_number() != player_number || !m_frame->can_act();
 	t_creature_array_window::t_layout layout;
 
@@ -1027,7 +1027,7 @@ void t_town_window::create_garrison_window()
 	rect = display_layer->get_rect() - origin;
 	handler = bound_handler(*this, &t_town_window::set_dwelling_icons);
 	m_garrison_window = new t_creature_array_window(rect.top_left(), &m_town->get_garrison(), layout, 0, m_background,
-	                                                m_frame, true);
+                                                 m_frame, true);
 	m_garrison_window->set_select_handler(bound_handler(m_creature_detail, &t_creature_detail_display::select_creature));
 	m_garrison_window->select_first();
 	m_garrison_window->set_change_handler(handler);
@@ -1051,7 +1051,7 @@ void t_town_window::create_garrison_window()
 		return;
 	}
 	m_army_window = new t_creature_array_window(position, &m_army->get_creatures(), t_creature_array_window::k_layout_lower,
-	                                            0, m_background, m_frame, true);
+                                             0, m_background, m_frame, true);
 	m_army_window->move_before(m_garrison_window);
 	m_army_window->set_select_handler(bound_handler(m_creature_detail, &t_creature_detail_display::select_creature));
 	m_army_window->set_change_handler(handler);
@@ -1087,7 +1087,7 @@ void t_town_window::close_click(t_button* button)
 	close();
 }
 
-void t_town_window::creature_double_click(t_creature_array_window* window, int slot)
+void t_town_window::creature_double_click(t_creature_array_window* window, i32 slot)
 {
 	if (m_army.get() != 0 || m_garrison_window->get_army() != 0)
 	{
@@ -1145,7 +1145,7 @@ void t_town_window::creature_portal_click(t_button* button)
 	t_player&                               player = m_town->get_map()->get_local_player();
 	t_material_array const&                 funds = player.get_funds();
 	t_creature_type                         creature = m_town->get_portal_creature();
-	int                                     discount = get_recruitment_discount();
+	i32                                     discount = get_recruitment_discount();
 
 	if (!m_frame->can_act())
 	{
@@ -1169,7 +1169,7 @@ void t_town_window::creature_portal_click(t_button* button)
 	if (!check_garrison_space(m_town, creature))
 		return;
 
-	int cost = ((100 - discount) * get_traits(creature).cost[k_gold] + 50) / 100;
+	i32 cost = ((100 - discount) * get_traits(creature).cost[k_gold] + 50) / 100;
 
 	m_town->use_portal(dialog->get_amount(), cost);
 	m_town->check_bonus_buildings(m_army, this, true);
@@ -1288,7 +1288,7 @@ void t_town_window::town_menu(t_button* button)
 	if (m_town->has(k_building_blacksmith))
 	{
 		text = replace_keywords(k_text_use_blacksmith, "%blacksmith",
-		                        get_traits(m_town->get_type(), k_building_blacksmith).name);
+                          get_traits(m_town->get_type(), k_building_blacksmith).name);
 		handler = add_argument<t_button*>(bound_handler(*this, &t_town_window::blacksmith), 0);
 		menu->add_item(text, handler);
 	}
@@ -1556,13 +1556,13 @@ void t_town_window::do_fade()
 	}
 }
 
-int t_town_window::get_recruitment_discount() const
+i32 t_town_window::get_recruitment_discount() const
 {
-	int result = m_town->get_garrison().get_recruitment_discount();
+	i32 result = m_town->get_garrison().get_recruitment_discount();
 
 	if (m_army != 0)
 	{
-		int army_discount = m_army->get_creatures().get_recruitment_discount();
+		i32 army_discount = m_army->get_creatures().get_recruitment_discount();
 
 		if (result < army_discount)
 			result = army_discount;
@@ -1575,8 +1575,8 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 	t_counted_ptr<t_recruit_dialog> dialog;
 	t_player&                       player = m_town->get_map()->get_local_player();
 	t_material_array const&         funds = player.get_funds();
-	int                             available = m_town->get_population(type);
-	int                             cost = 0;
+	i32                             available = m_town->get_population(type);
+	i32                             cost = 0;
 
 	if (!m_frame->can_act())
 	{
@@ -1591,7 +1591,7 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 	if (check_garrison_space(m_town, type) == false)
 		return;
 
-	int discount = get_recruitment_discount();
+	i32 discount = get_recruitment_discount();
 
 	cost = (get_traits(type).cost[k_gold] * (100 - discount) + 50) / 100;
 
@@ -1639,8 +1639,8 @@ void t_town_window::hire_hero(t_button* button)
 	t_counted_ptr<t_hire_hero_dialog> dialog;
 	t_adventure_map*                  map = m_town->get_map();
 	t_player*                         player = m_town->get_owner();
-	int                               gold = player->get_funds()[k_gold];
-	int                               costs[k_hero_class_basic_count];
+	i32                               gold = player->get_funds()[k_gold];
+	i32                               costs[k_hero_class_basic_count];
 
 	get_hero_hiring_cost(m_town->get_type(), costs);
 	if (!m_town->get_garrison().can_add_hero())
@@ -1678,7 +1678,7 @@ void t_town_window::setup_temp_army()
 	m_temporary_army->get_creatures().clear();
 	m_temporary_army->set_owner(m_town->get_map()->get_local_player_number());
 	if (!m_town->find_adjacent_space(point, *m_temporary_army)
-	    && !m_town->find_nearby_space(point, *m_temporary_army))
+     && !m_town->find_nearby_space(point, *m_temporary_army))
 		return;
 	m_army = m_temporary_army;
 }
@@ -1692,7 +1692,7 @@ void t_town_window::create_army()
 	m_town->set_visiting_army(army);
 }
 
-bool t_town_window::menu_click(int item)
+bool t_town_window::menu_click(i32 item)
 {
 	if (!is_visible())
 		return false;
@@ -1713,13 +1713,13 @@ bool t_town_window::menu_click(int item)
 }
 
 // What the images cost that a change to the town has to read.
-int t_town_window::get_load_time(t_town* town)
+i32 t_town_window::get_load_time(t_town* town)
 {
 	t_town_type    old_type = k_town_type_count;
 	t_terrain_type old_terrain = k_terrain_count;
 	t_town_type    type = town->get_type();
 	t_terrain_type terrain = town->get_terrain();
-	int            result = 0;
+	i32            result = 0;
 
 	if (m_town != 0)
 	{
@@ -1858,7 +1858,7 @@ void t_town_window::create_dwelling_icons()
 	t_bitmap_layer* inset_layer;
 	t_bitmap_layer* text_layer;
 	t_bitmap_layer* layer;
-	int             i;
+	i32             i;
 
 	m_creature_rings = g_creature_rings.get();
 	portrait_origin = m_creature_rings->find("portrait")->get_rect().top_left();
@@ -1902,7 +1902,7 @@ void t_town_window::create_dwelling_icons()
 
 static t_external_string const k_text_purchase_creature("purchase_creature.town");
 
-static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, int growth, int population)
+static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, i32 growth, i32 population)
 {
 	if (icon.portrait == 0)
 		return;
@@ -1913,7 +1913,7 @@ static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_t
 
 	text = format_string("%i", (growth + k_population_scale / 2) / k_population_scale);
 	text = replace_keywords(k_text_purchase_creature, "%creature_name", get_creature_name(icon.creature, 2, false, false),
-	                        "%growth", text);
+                         "%growth", text);
 	icon.portrait->set_help_balloon_text(text);
 	icon.inset->set_visible(true);
 	icon.text->set_text(abbreviate_number(population, *icon.text->get_font(), icon.text->get_width()));
@@ -1921,11 +1921,11 @@ static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_t
 
 void t_town_window::set_dwelling_icons()
 {
-	int             next_icon = 0;
+	i32             next_icon = 0;
 	t_town_type     type = m_town->get_type();
 	std::string     text;
 	t_town_building building;
-	int             i;
+	i32             i;
 
 	for (i = 0; i < k_dwelling_icon_count; i++)
 	{
@@ -1961,7 +1961,7 @@ void t_town_window::set_dwelling_icons()
 	if (icon.portrait == 0)
 		return;
 	add_creature_icon(icon, m_town->get_portal_creature(), m_town->get_growth(k_building_creature_portal),
-	                  m_town->get_portal_population());
+                   m_town->get_portal_population());
 	icon.button->set_click_handler(bound_handler(*this, &t_town_window::creature_portal_click));
 	icon.button->set_right_click_handler(add_2nd_argument(
 		bound_handler(*this, &t_town_window::display_growth_breakdown_window), k_building_creature_portal));
@@ -2084,7 +2084,7 @@ void t_town_window::seminary(t_button* button)
 {
 	t_building_traits const& traits = get_traits(m_town->get_type(), k_building_seminary);
 	t_seminary_window*       window = new t_seminary_window(m_town, m_army, *m_town, traits.name,
-	                                                        m_town->get_school_skills(), this, m_frame);
+                                                         m_town->get_school_skills(), this, m_frame);
 
 	window->run_modal();
 	m_material_display.update();
@@ -2098,7 +2098,7 @@ void t_town_window::university(t_button* button)
 {
 	t_building_traits const& traits = get_traits(m_town->get_type(), k_building_university);
 	t_seminary_window*       window = new t_seminary_window(m_town, m_army, *m_town, traits.name,
-	                                                        m_town->get_school_skills(), this, m_frame);
+                                                         m_town->get_school_skills(), this, m_frame);
 
 	window->run_modal();
 	m_material_display.update();
@@ -2223,7 +2223,7 @@ void t_town_window::mana_vortex(t_button* button)
 	bool                     can_use = false;
 	std::vector<t_hero*>     full_heroes;
 	t_building_traits const& traits = get_traits(m_town->get_type(), k_building_mana_vortex);
-	int                      i;
+	i32                      i;
 
 	if (m_town->get_mana_vortex_delay() > 0)
 	{
@@ -2319,7 +2319,7 @@ void t_town_window::mana_vortex(t_button* button)
 
 	window = new t_dialog_mana_vortex(this, m_frame);
 	window->init_dialog(&garrison_creatures, m_army.get() != 0 ? &army_creatures : 0, traits.name, k_town_mana_vortex_initial,
-	                    k_town_mana_vortex_accepted);
+                     k_town_mana_vortex_accepted);
 	if (window->run_modal() != 0)
 	{
 		m_town->use_up_mana_vortex();
@@ -2343,9 +2343,9 @@ void t_town_window::check_for_grail()
 	t_artifact const* artifact = 0;
 	t_creature_stack* holder = 0;
 	bool              in_backpack;
-	int               slot;
+	i32               slot;
 	t_creature_array* armies[2];
-	int               i;
+	i32               i;
 
 	armies[0] = m_town;
 	if (m_army.get() != 0)
@@ -2356,11 +2356,11 @@ void t_town_window::check_for_grail()
 	{
 		if (armies[i] == 0 || armies[i]->get_owner_number() != m_town->get_map()->get_local_player_number())
 			continue;
-		for (int j = 0; artifact == 0 && j < t_creature_array::k_size; j++)
+		for (i32 j = 0; artifact == 0 && j < t_creature_array::k_size; j++)
 		{
 			t_creature_stack& stack = (*armies[i])[j];
-			int               count = stack.get_backpack_count();
-			int               k;
+			i32               count = stack.get_backpack_count();
+			i32               k;
 
 			for (k = 0; artifact == 0 && k < count; k++)
 			{
@@ -2375,7 +2375,7 @@ void t_town_window::check_for_grail()
 				}
 			}
 			for (t_artifact_slot worn_slot = t_artifact_slot(0); artifact == 0 && worn_slot < k_artifact_slot_hero_count;
-			     enum_incr(worn_slot))
+        enum_incr(worn_slot))
 			{
 				t_artifact const& worn_artifact = stack.get_artifact(worn_slot);
 
@@ -2485,7 +2485,7 @@ void t_town_window::choose_lord()
 
 	std::vector<t_hero*> heroes;
 	t_creature_array*    armies[2];
-	int                  i;
+	i32                  i;
 
 	armies[0] = m_town;
 	if (m_army.get() != 0)
@@ -2496,7 +2496,7 @@ void t_town_window::choose_lord()
 	{
 		if (armies[i] == 0 || armies[i]->get_owner_number() != m_town->get_owner_number())
 			continue;
-		for (int j = 0; j < t_creature_array::k_size; j++)
+		for (i32 j = 0; j < t_creature_array::k_size; j++)
 		{
 			t_hero* hero = (*armies[i])[j].get_hero();
 
@@ -2568,7 +2568,7 @@ void t_town_window::display_caravan_window()
 		return;
 	}
 
-	int result;
+	i32 result;
 
 	{
 		t_counted_ptr<t_dialog_caravan_initial> dialog;
@@ -2712,11 +2712,11 @@ bool t_town_window::key_down(t_key_event event)
 		}
 
 		t_adventure_map* map = m_frame->get_map();
-		int              player_number = map->get_local_player_number();
+		i32              player_number = map->get_local_player_number();
 
 		if (m_army_window && m_army_window->get_army()
-		    && m_army_window->get_army()->get_owner_number() == player_number
-		    && m_town->get_owner_number() == player_number)
+      && m_army_window->get_army()->get_owner_number() == player_number
+      && m_town->get_owner_number() == player_number)
 			m_army_window->swap(m_garrison_window);
 		return true;
 	}
@@ -2802,7 +2802,7 @@ bool t_town_window::key_down(t_key_event event)
 bool t_town_window::local_player_owns_town() const
 {
 	t_adventure_map* map = m_town->get_map();
-	int              player_number = map->get_local_player_number();
+	i32              player_number = map->get_local_player_number();
 
 	return player_number == m_town->get_owner_number();
 }

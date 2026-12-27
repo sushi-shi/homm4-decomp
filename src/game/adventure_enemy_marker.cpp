@@ -97,12 +97,12 @@ t_adv_path_sector::t_adv_path_sector()
 	m_enemies_marked = false;
 }
 
-t_adv_path_map::t_adv_path_map(int size, int level_count)
+t_adv_path_map::t_adv_path_map(i32 size, i32 level_count)
 {
 	m_size = (size + t_adv_path_sector::k_size - 1) >> t_adv_path_sector::k_size_shift;
 	m_levels = level_count;
 
-	int count = m_size * m_size * m_levels * 2;
+	i32 count = m_size * m_size * m_levels * 2;
 
 	assert(count > 0);
 	m_data.resize(count);
@@ -112,7 +112,7 @@ void t_adv_path_map::clear()
 {
 	m_data.clear();
 
-	int count = m_size * m_size * m_levels * 2;
+	i32 count = m_size * m_size * m_levels * 2;
 
 	assert(count > 0);
 	m_data.resize(count);
@@ -121,7 +121,7 @@ void t_adv_path_map::clear()
 // The sector of a point. With mark_enemies the enemies that can reach it are marked first.
 t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool mark_enemies) const
 {
-	int                               index = calculate_data_index(point);
+	i32                               index = calculate_data_index(point);
 	t_counted_ptr<t_adv_path_sector>& sector = m_data[index];
 
 	if (sector.get() == 0)
@@ -195,7 +195,7 @@ void t_adventure_enemy_marker::find_blocked_directions(t_adventure_path_point co
 			continue;
 		}
 		if (tile.blocks_army(army, *m_map, new_point.on_bridge, m_path_type) || blocked_by_shroud(army, tile, m_path_type)
-		    || m_map->is_blocked(point, direction))
+      || m_map->is_blocked(point, direction))
 			blocked[direction] = true;
 	}
 }
@@ -237,10 +237,10 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	std::vector<t_adventure_path_point> stack;
 	bool                                at_sea = !m_map->is_land(point) && !point.on_bridge;
 	t_direction                         direction;
-	int                                 distance;
-	int                                 data_column;
-	int                                 data_row;
-	int                                 new_distance;
+	i32                                 distance;
+	i32                                 data_column;
+	i32                                 data_row;
+	i32                                 new_distance;
 	bool                                enemy_can_attack;
 
 	memset(local_map, 0, sizeof(local_map));
@@ -276,8 +276,8 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 			if (data_column < 0 || data_column >= k_size || data_row < 0 || data_row >= k_size)
 				continue;
 
-			int column = abs(new_point.column - start.column);
-			int row = abs(new_point.row - start.row);
+			i32 column = abs(new_point.column - start.column);
+			i32 row = abs(new_point.row - start.row);
 
 			new_distance = column + row;
 
@@ -285,8 +285,8 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 				continue;
 
 			t_direction new_direction = opposite(direction);
-			int         move_cost = 2;
-			int         is_diagonal = direction & 1;
+			i32         move_cost = 2;
+			i32         is_diagonal = direction & 1;
 
 			if (is_diagonal)
 				move_cost = 3;
@@ -321,9 +321,9 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 
 			// Two straight steps around a corner are one diagonal step.
 			if (enemy_can_attack && column <= 1 && row <= 1 && point != start && point.previous == start && !is_diagonal
-			    && start.on_bridge == new_point.on_bridge
-			    && (clockwise(new_point.direction, 2) == point.direction
-			        || counter_clockwise(new_point.direction, 2) == point.direction))
+       && start.on_bridge == new_point.on_bridge
+       && (clockwise(new_point.direction, 2) == point.direction
+           || counter_clockwise(new_point.direction, 2) == point.direction))
 			{
 				new_point.previous = start;
 				new_point.move_cost = 3;
@@ -349,10 +349,10 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 
 // Marks what the enemies in a part of the map reach. Which enemies count depends
 // on the type of the search.
-void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int row_count, int column_count)
+void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, i32 row_count, i32 column_count)
 {
 	if (m_path_type == k_path_search_enemy_attack || m_path_type == k_path_search_open
-	    || m_path_type == k_path_search_shown_danger || m_path_type == k_path_search_14)
+     || m_path_type == k_path_search_shown_danger || m_path_type == k_path_search_14)
 		return;
 	if (m_path_type == k_path_search_guard_danger || m_path_type == k_path_search_danger)
 	{
@@ -366,11 +366,11 @@ void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int ro
 	std::list<t_counted_ptr<t_army> >::iterator i(m_map->get_armies_begin());
 	std::list<t_counted_ptr<t_army> >::iterator end(m_map->get_armies_end());
 	t_player*                                   owner = m_army->get_owner();
-	int                                         team = owner != 0 ? owner->get_team() : -1;
+	i32                                         team = owner != 0 ? owner->get_team() : -1;
 	t_skill_mastery                             stealth = m_army->get_stealth_level();
-	int                                         level = point.level;
-	int                                         end_column = point.column + column_count;
-	int                                         end_row = point.row + row_count;
+	i32                                         level = point.level;
+	i32                                         end_column = point.column + column_count;
+	i32                                         end_row = point.row + row_count;
 
 #line 501
 	PROFILE_BLOCK("mark enemies");

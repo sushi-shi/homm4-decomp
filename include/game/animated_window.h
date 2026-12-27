@@ -2,6 +2,7 @@
 #ifndef ANIMATED_WINDOW_H
 #define ANIMATED_WINDOW_H
 
+#include "fixed_ints.h"
 #include "animation.h"
 #include "bitmap_group_window.h"
 #include "cached_ptr.h"
@@ -15,7 +16,7 @@ class t_animated_window : public t_bitmap_group_window, public t_idle_processor
 {
 public:
 	// speed is in percent.
-	t_animated_window(t_cached_ptr<t_animation> const& animation, t_screen_point point, int speed, t_window* parent);
+	t_animated_window(t_cached_ptr<t_animation> const& animation, t_screen_point point, i32 speed, t_window* parent);
 
 	void enable_animation(bool enabled)
 	{
@@ -31,14 +32,14 @@ public:
 		return m_end_handler;
 	}
 	// Shows the frames from start up to the one before end.
-	void set_range(int start, int end, bool is_looping)
+	void set_range(i32 start, i32 end, bool is_looping)
 	{
 		m_start = start;
 		m_end = end;
 		m_is_looping = is_looping;
 	}
 	// frame is a place in the order of the frames, not the number of a layer.
-	void set_frame(int frame)
+	void set_frame(i32 frame)
 	{
 		m_frame_position = frame;
 		t_bitmap_group_window::set_frame(m_frame_order[frame]);
@@ -54,11 +55,11 @@ protected:
 	virtual void on_idle();
 
 	bool                   m_is_looping;
-	int                    m_start;
-	int                    m_end;
+	i32                    m_start;
+	i32                    m_end;
 	t_handler_1<t_window*> m_end_handler;
-	int                    m_frame_position;
-	std::vector<int>       m_frame_order;
+	i32                    m_frame_position;
+	std::vector<i32>       m_frame_order;
 };
 
 #endif

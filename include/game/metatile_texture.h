@@ -12,13 +12,14 @@
 #include <streambuf>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "map_point_2d.h"
 #include "pixel_24.h"
 #include "resource_traits.h"
 #include "tile_size.h"
 #include "uncopyable.h"
 
-int const k_metatile_texture_full_size = 10;
+i32 const k_metatile_texture_full_size = 10;
 
 // The size of the picture of a metatile in pixels. Unused.
 static t_screen_point const k_metatile_size(k_adventure_tile_width * k_metatile_texture_full_size,
@@ -30,25 +31,25 @@ public:
 	t_adventure_tile_texture()
 	{
 	}
-	t_adventure_tile_texture(std::vector<unsigned char>& data, int const (&offsets)[k_adventure_tile_width]);
+	t_adventure_tile_texture(std::vector<u8>& data, i32 const (&offsets)[k_adventure_tile_width]);
 	~t_adventure_tile_texture()
 	{
 	}
 
 	// The first run of the column.
-	unsigned char const* get_column_ptr(int column) const
+	u8 const* get_column_ptr(i32 column) const
 	{
 		assert(column >= 0 && column < k_adventure_tile_width);
 		return &m_data[m_offsets[column]];
 	}
 	bool read(std::streambuf& stream);
 	// Takes the pixels out of the vector.
-	void set_data(std::vector<unsigned char>& data, int const (&offsets)[k_adventure_tile_width]);
+	void set_data(std::vector<u8>& data, i32 const (&offsets)[k_adventure_tile_width]);
 	bool write(std::streambuf& stream) const;
 
 protected:
-	int                        m_offsets[k_adventure_tile_width];
-	std::vector<unsigned char> m_data;
+	i32                        m_offsets[k_adventure_tile_width];
+	std::vector<u8> m_data;
 };
 
 class t_metatile_texture_base : private t_uncopyable
@@ -67,7 +68,7 @@ protected:
 	}
 	void copy_data(t_metatile_texture_base const& other)
 	{
-		for (int i = 0; i < k_metatile_texture_full_size * k_metatile_texture_full_size; i++)
+		for (i32 i = 0; i < k_metatile_texture_full_size * k_metatile_texture_full_size; i++)
 			m_tiles[i] = other.m_tiles[i];
 	}
 
@@ -103,13 +104,13 @@ class t_metatile_texture : public t_metatile_texture_base
 public:
 	t_metatile_texture(t_metatile_texture_24 const& other);
 
-	unsigned short const* get_palette() const
+	u16 const* get_palette() const
 	{
 		return m_palette.begin();
 	}
 
 protected:
-	std::vector<unsigned short> m_palette;
+	std::vector<u16> m_palette;
 };
 
 inline bool read(std::streambuf& stream, t_metatile_texture_24& texture)

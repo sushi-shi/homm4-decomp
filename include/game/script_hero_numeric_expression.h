@@ -2,6 +2,7 @@
 #ifndef SCRIPT_HERO_NUMERIC_EXPRESSION_H
 #define SCRIPT_HERO_NUMERIC_EXPRESSION_H
 
+#include "fixed_ints.h"
 #include "script_targeted_expression.h"
 #include "skill_type.h"
 
@@ -12,11 +13,11 @@ class t_script_hero_numeric_expression : public t_script_targeted_numeric_expres
 class t_script_hero_experience_level : public t_script_hero_numeric_expression
 {
 public:
-	virtual int evaluate(t_expression_context_hero const& context) const;
-	virtual int evaluate(t_expression_context_town const& context) const;
-	virtual int evaluate(t_expression_context_object const& context) const;
-	virtual int evaluate(t_expression_context_army const& context) const;
-	virtual int evaluate(t_expression_context_global const& context) const;
+	virtual i32 evaluate(t_expression_context_hero const& context) const;
+	virtual i32 evaluate(t_expression_context_town const& context) const;
+	virtual i32 evaluate(t_expression_context_object const& context) const;
+	virtual i32 evaluate(t_expression_context_army const& context) const;
+	virtual i32 evaluate(t_expression_context_global const& context) const;
 };
 
 template <>
@@ -33,13 +34,13 @@ public:
 	{
 	}
 
-	virtual int  evaluate(t_expression_context_hero const& context) const;
-	virtual int  evaluate(t_expression_context_town const& context) const;
-	virtual int  evaluate(t_expression_context_object const& context) const;
-	virtual int  evaluate(t_expression_context_army const& context) const;
-	virtual int  evaluate(t_expression_context_global const& context) const;
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual i32  evaluate(t_expression_context_hero const& context) const;
+	virtual i32  evaluate(t_expression_context_town const& context) const;
+	virtual i32  evaluate(t_expression_context_object const& context) const;
+	virtual i32  evaluate(t_expression_context_army const& context) const;
+	virtual i32  evaluate(t_expression_context_global const& context) const;
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_skill_type get_skill_type() const

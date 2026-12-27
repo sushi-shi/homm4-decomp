@@ -57,9 +57,9 @@ namespace
 		k_button_state_count
 	};
 
-	int const k_button_columns = 4;
-	int const k_button_rows = 5;
-	int const k_button_count = k_button_columns * k_button_rows;
+	i32 const k_button_columns = 4;
+	i32 const k_button_rows = 5;
+	i32 const k_button_count = k_button_columns * k_button_rows;
 
 	struct t_button_info
 	{
@@ -71,13 +71,13 @@ namespace
 	struct t_button_map
 	{
 		t_town_building building;
-		int             button;
+		i32             button;
 	};
 
 	struct t_button_map_list
 	{
 		t_button_map const* data;
-		int                 size;
+		i32                 size;
 	};
 
 	t_button_map const k_common_buttons[] =
@@ -195,7 +195,7 @@ t_buy_building_window::t_buy_building_window(t_town* town, t_window* parent, t_a
 	t_text_window*        text_window;
 	t_button*             button;
 	// Ours, not proven.
-	int                   i;
+	i32                   i;
 
 	rect = m_bitmaps->find("title")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
@@ -214,18 +214,18 @@ t_buy_building_window::t_buy_building_window(t_town* town, t_window* parent, t_a
 	t_screen_rect window_rect = background->get_client_rect();
 
 	window_rect += t_screen_point((parent->get_width() - window_rect.width()) / 2,
-	                              (parent->get_height() - window_rect.height()) / 2);
+                               (parent->get_height() - window_rect.height()) / 2);
 	init(window_rect);
 	set_drop_shadow(true);
 }
 
 // Finds out what each button shows.
-void set_button_state(t_button_info* buttons, t_town const* town, t_button_map const* map, int count)
+void set_button_state(t_button_info* buttons, t_town const* town, t_button_map const* map, i32 count)
 {
 	t_adventure_map* adventure_map = town->get_map();
-	int              player_number = adventure_map->get_local_player_number();
+	i32              player_number = adventure_map->get_local_player_number();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		t_town_building building = map[i].building;
 
@@ -263,7 +263,7 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	t_town_type         town_type = m_town->get_type();
 	t_help_block const& help = get_help_block("town_hall");
 	t_button_info       button_info[k_button_count];
-	int                 i;
+	i32                 i;
 
 	for (i = 0; i < k_button_count; i++)
 	{
@@ -288,11 +288,11 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	bars[k_state_not_owner - 1] = bars[k_state_not_possible - 1];
 	bars[k_state_available - 1] = m_bitmaps->find("green bar");
 
-	int                   row_counts[k_button_rows];
-	int                   row_steps[k_button_rows];
-	int                   row_starts[k_button_rows];
+	i32                   row_counts[k_button_rows];
+	i32                   row_steps[k_button_rows];
+	i32                   row_starts[k_button_rows];
 	t_bitmap_layer const* rows[k_button_rows];
-	int                   free_width;
+	i32                   free_width;
 
 	for (i = 0; i < k_button_rows; i++)
 	{
@@ -315,7 +315,7 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	t_screen_point  button_position;
 	t_screen_rect   rect;
 	t_town_building building;
-	int             row;
+	i32             row;
 	t_window*       released_image;
 	t_window*       window; // the parent keeps each of them
 	t_screen_rect   text_rect = m_bitmaps->find("building_text")->get_rect();
@@ -355,7 +355,7 @@ void t_buy_building_window::create_buttons(t_window* parent)
 		t_window*             bar_window = new t_bitmap_layer_window(bar, -frame_origin, released_image);
 
 		text_window = new t_text_window(get_font(text_rect.height() / 2), text_rect - bar->get_rect().top_left(), bar_window,
-		                                traits.name, t_pixel_24(0, 0, 0));
+                                  traits.name, t_pixel_24(0, 0, 0));
 		text_window->set_center_horizontal();
 		text_window->set_center_vertical();
 		switch (button_info[i].state)
@@ -383,12 +383,12 @@ void t_buy_building_window::create_buttons(t_window* parent)
 		button->set_released_image(released_image);
 		if (button_info[i].state == k_state_disabled)
 			button->set_click_handler(add_2nd_argument(
-				bound_handler(*this, &t_buy_building_window::disabled_building_click), int(button_info[i].building)));
+				bound_handler(*this, &t_buy_building_window::disabled_building_click), i32(button_info[i].building)));
 		else
 			button->set_click_handler(
-				add_2nd_argument(bound_handler(*this, &t_buy_building_window::building_click), int(button_info[i].building)));
+				add_2nd_argument(bound_handler(*this, &t_buy_building_window::building_click), i32(button_info[i].building)));
 		button->set_right_click_handler(
-			add_2nd_argument(bound_handler(*this, &t_buy_building_window::describe_building), int(button_info[i].building)));
+			add_2nd_argument(bound_handler(*this, &t_buy_building_window::describe_building), i32(button_info[i].building)));
 	}
 }
 
@@ -398,7 +398,7 @@ void t_buy_building_window::close_click(t_button* button)
 	close();
 }
 
-void t_buy_building_window::building_click(t_button* button, int building)
+void t_buy_building_window::building_click(t_button* button, i32 building)
 {
 	t_counted_ptr<t_buy_building_detail> dialog =
 		new t_buy_building_detail(m_town, t_town_building(building), this, m_frame);
@@ -414,7 +414,7 @@ void t_buy_building_window::building_click(t_button* button, int building)
 	close();
 }
 
-void t_buy_building_window::disabled_building_click(t_button* button, int building)
+void t_buy_building_window::disabled_building_click(t_button* button, i32 building)
 {
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(this);
 
@@ -425,7 +425,7 @@ void t_buy_building_window::disabled_building_click(t_button* button, int buildi
 	dialog->run_modal();
 }
 
-void t_buy_building_window::describe_building(t_button* button, int building)
+void t_buy_building_window::describe_building(t_button* button, i32 building)
 {
 	t_building_traits const&      traits = get_traits(m_town->get_type(), t_town_building(building));
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(this);

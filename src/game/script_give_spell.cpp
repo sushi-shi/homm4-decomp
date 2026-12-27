@@ -27,15 +27,15 @@ namespace
 	};
 }
 
-bool t_script_give_spell::read_from_map(std::streambuf& stream, int version)
+bool t_script_give_spell::read_from_map(std::streambuf& stream, i32 version)
 {
 	if (!t_script_hero_action::read_from_map(stream, version))
 		return false;
-	m_spell = static_cast<t_spell>(get<unsigned short>(stream));
+	m_spell = static_cast<t_spell>(get<u16>(stream));
 	return m_spell >= 0 && m_spell < k_spell_count && is_teachable(m_spell);
 }
 
-bool t_script_give_spell::read(std::streambuf& stream, int version)
+bool t_script_give_spell::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_hero_action::read(stream, version))
 		return false;

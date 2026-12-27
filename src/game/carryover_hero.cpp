@@ -21,7 +21,7 @@ namespace
 
 	// Keeps the artifacts that do not come along for a later map.
 	void strip_invalid_artifacts(t_hero_carryover_data& hero, t_carryover_data& data, t_artifact_set const& allowed,
-	                             t_player_color color)
+                              t_player_color color)
 	{
 		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
@@ -57,7 +57,7 @@ t_carryover_hero::t_carryover_hero(std::string const& model_name)
 	  m_patrol_type(k_patrol_none)
 {
 	std::fill_n(m_built_in_events, ELEMENTS_OF(m_built_in_events),
-	            t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event));
+             t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event));
 }
 
 // Without a hero of this name, or without any hero left, the place stays empty and nobody says so.
@@ -71,7 +71,7 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 	if (data == 0)
 		return;
 
-	int                                  player_number = map.get_player_number(m_owner_color);
+	i32                                  player_number = map.get_player_number(m_owner_color);
 	bool                                 is_human = player_number >= 0 && !map.get_player(player_number).is_computer();
 	t_counted_ptr<t_hero_carryover_data> hero_data;
 
@@ -89,7 +89,7 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 	if (hero_data.get() == 0)
 		return;
 	strip_invalid_artifacts(*hero_data, *data, is_human ? map.get_carry_in_artifacts() : t_artifact_set(),
-	                        m_owner_color);
+                         m_owner_color);
 
 	t_counted_ptr<t_army> army;
 
@@ -121,7 +121,7 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 	army->place(map, point);
 }
 
-bool t_carryover_hero::preplacement(t_adventure_map& map, int pass)
+bool t_carryover_hero::preplacement(t_adventure_map& map, i32 pass)
 {
 	if (pass > 0)
 		return false;
@@ -138,29 +138,29 @@ bool t_carryover_hero::preplacement(t_adventure_map& map, int pass)
 
 bool t_carryover_hero::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int const k_map_version = 2;
-	int       version = get<unsigned short>(stream);
+	i32 const k_map_version = 2;
+	i32       version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
 	if (version >= 1)
 	{
-		m_owner_color = static_cast<t_player_color>(get<unsigned char>(stream));
+		m_owner_color = static_cast<t_player_color>(get<u8>(stream));
 		if (m_owner_color < 0 || m_owner_color >= k_player_color_count)
 			return false;
 		if (!read_string16(stream, m_name))
 			return false;
 		if (version >= 2)
 		{
-			if (get<signed char>(stream))
+			if (get<i8>(stream))
 			{
-				m_patrol_type = static_cast<t_patrol_type>(get<signed char>(stream) + 1);
-				m_patrol_radius = get<signed char>(stream);
+				m_patrol_type = static_cast<t_patrol_type>(get<i8>(stream) + 1);
+				m_patrol_radius = get<i8>(stream);
 			}
 			if (!read_hero_built_in_events_from_map(stream, m_built_in_events)
-			    || !read_hero_timed_events_from_map(stream, m_timed_events)
-			    || !read_hero_triggerable_events_from_map(stream, m_triggerable_events)
-			    || !read_hero_continuous_events_from_map(stream, m_continuous_events))
+       || !read_hero_timed_events_from_map(stream, m_timed_events)
+       || !read_hero_triggerable_events_from_map(stream, m_triggerable_events)
+       || !read_hero_continuous_events_from_map(stream, m_continuous_events))
 				return false;
 		}
 	}

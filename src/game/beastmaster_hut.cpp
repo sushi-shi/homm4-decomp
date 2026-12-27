@@ -29,9 +29,9 @@
 
 namespace
 {
-	int const k_witch_hut_subtype = 6;
-	int const k_beastmaster_hut_subtype = 7;
-	int const k_version = 1;
+	i32 const k_witch_hut_subtype = 6;
+	i32 const k_beastmaster_hut_subtype = 7;
+	i32 const k_version = 1;
 
 	t_object_registration<t_beastmaster_hut> k_registration(k_adv_object_school, k_beastmaster_hut_subtype);
 	t_object_registration<t_witch_hut>       k_witch_registration(k_adv_object_school, k_witch_hut_subtype);
@@ -57,15 +57,15 @@ void t_beastmaster_hut::show_dialog(std::string const& text, t_level_map_point_2
 void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                          t_adventure_frame* frame)
 {
-	int                  learner_count = 0;
+	i32                  learner_count = 0;
 	t_creature_array*    creatures = &army->get_creatures();
 	bool                 is_known = false;
 	std::vector<t_hero*> heroes;
 	std::vector<t_hero*> selected_heroes;
 	std::string          name; // Unused
-	int                  player = army->get_owner_number();
+	i32                  player = army->get_owner_number();
 	t_hero*              hero;
-	int                  i;
+	i32                  i;
 
 	if (player >= 0)
 		m_visited_players[player] = true;
@@ -148,7 +148,7 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 	play_music(music);
 	selected_heroes = dialog->get_selected_heroes();
 	display_skill(t_skill(m_skill, k_mastery_basic), frame, selected_heroes,
-	              replace_keywords(get_text("accept"), m_skill, k_mastery_basic));
+               replace_keywords(get_text("accept"), m_skill, k_mastery_basic));
 #if HOMM4_FIX_BUGS
 	// The new skill can make another class of a hero. The player is told, as at an altar; a hero
 	// of the computer has the class from the lines above.
@@ -167,7 +167,7 @@ std::string t_beastmaster_hut::get_balloon_help() const
 void t_beastmaster_hut::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
 	t_skill_mastery level = get_information_level();
-	int             player = get_map()->get_local_player_number();
+	i32             player = get_map()->get_local_player_number();
 
 	if (level >= k_mastery_basic)
 		m_visited_players[player] = true;
@@ -205,12 +205,12 @@ t_skill_set const& t_beastmaster_hut::get_default_available_skill_set()
 	return get_skill_set(true, false, false, true);
 }
 
-int t_beastmaster_hut::get_version() const
+i32 t_beastmaster_hut::get_version() const
 {
 	return k_version;
 }
 
-bool t_beastmaster_hut::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_beastmaster_hut::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 1)
 	{
@@ -219,13 +219,13 @@ bool t_beastmaster_hut::read(std::streambuf& stream, t_qualified_adv_object_type
 		m_preferred_skills.reset();
 		return true;
 	}
-	m_skill = static_cast<t_skill_type>(get<unsigned char>(stream));
+	m_skill = static_cast<t_skill_type>(get<u8>(stream));
 	return m_visited_players.read(stream);
 }
 
 bool t_beastmaster_hut::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_version)
 		return false;
@@ -266,27 +266,27 @@ void t_beastmaster_hut::place(t_adventure_map& map, t_adv_map_point const& point
 
 bool t_beastmaster_hut::write(std::streambuf& stream) const
 {
-	put<unsigned char>(stream, m_skill);
+	put<u8>(stream, m_skill);
 	return m_visited_players.write(stream);
 }
 
 // Retail bug: the hut of the witch has no function of its own for this, as the School of War has
 // beside the School of Magic. So as long as a computer player does not know the skill of that hut,
 // it counts for the skills of might, which nobody can learn there.
-float t_beastmaster_hut::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_beastmaster_hut::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	if (m_visited_players[get_player_number(army)])
 	{
 		t_skill skill(m_skill, k_mastery_basic);
 		float   total = 0.0f;
-		int     i;
+		i32     i;
 
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_hero const* hero = army[i].get_const_hero();
 
 			if (hero == 0 || hero->get_primary_skill_count() >= k_primary_skill_limit || hero->get_skill(m_skill) >= k_mastery_basic
-			    || !ai_wants_primary_skill(hero, m_skill, &army))
+       || !ai_wants_primary_skill(hero, m_skill, &army))
 				continue;
 			total += ai_value_of_skill_increase(hero, skill, &army, true);
 		}

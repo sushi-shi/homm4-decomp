@@ -4,6 +4,7 @@
 #ifndef DIALOG_CAMPAIGN_H
 #define DIALOG_CAMPAIGN_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "button_group.h"
 #include "cached_ptr.h"
@@ -30,8 +31,8 @@ extern t_external_string const k_text_guards_dont_move;
 class t_scenario_dialog : public t_window
 {
 public:
-	t_scenario_dialog(t_window* parent, t_counted_ptr<t_campaign_file_header> header, int scenario, bool is_prologue,
-	                  t_adventure_map* map);
+	t_scenario_dialog(t_window* parent, t_counted_ptr<t_campaign_file_header> header, i32 scenario, bool is_prologue,
+                   t_adventure_map* map);
 
 	t_difficulty get_difficulty() const
 	{
@@ -45,9 +46,9 @@ public:
 protected:
 	t_toggle_button* add_tab(char const* name, std::string const& text, std::string const& help_name, bool pressed);
 	void             add_tab(char const* name, std::string const& text, std::string const& help_name,
-	                         void (t_scenario_dialog::*handler)(t_button*), bool pressed);
-	t_text_window*   add_text(std::string const& text, std::string const& layer_name, int size, bool size_is_height,
-	                          bool centered, t_window* const parent);
+                          void (t_scenario_dialog::*handler)(t_button*), bool pressed);
+	t_text_window*   add_text(std::string const& text, std::string const& layer_name, i32 size, bool size_is_height,
+                           bool centered, t_window* const parent);
 	void             begin_clicked(t_button* button);
 	void             cancel_clicked(t_button* button);
 	void             create_buttons();
@@ -79,7 +80,7 @@ protected:
 	bool                                  m_has_voice_over;
 	t_cached_ptr<t_bitmap_group>          m_bitmaps;
 	t_cached_ptr<t_bitmap_group>          m_picture_bitmaps;
-	int                                   m_scenario;
+	i32                                   m_scenario;
 	t_cached_ptr<t_bitmap_group>          m_map_size_icons;
 	t_window*                             m_parent_window;
 	bool                                  m_is_pause_pressed;
@@ -89,7 +90,7 @@ protected:
 	t_counted_ptr<t_window>               m_scenario_details_window;
 	t_button_group                        m_tabs;
 	t_counted_ptr<t_playing_sound>        m_voice_over;
-	int                                   m_voice_over_time;         // in seconds
+	i32                                   m_voice_over_time;         // in seconds
 	bool                                  m_is_paused;
 	t_scrolling_text_window*              m_voice_text;
 	bool                                  m_is_prologue;             // it stands in front of the scenario
@@ -98,12 +99,12 @@ protected:
 class t_multi_scenario_dialog : public t_scenario_dialog
 {
 public:
-	t_multi_scenario_dialog(t_window* parent, t_counted_ptr<t_multi_scenario_campaign_file_header> header, int scenario,
-	                        bool is_prologue, t_adventure_map* map);
+	t_multi_scenario_dialog(t_window* parent, t_counted_ptr<t_multi_scenario_campaign_file_header> header, i32 scenario,
+                         bool is_prologue, t_adventure_map* map);
 
 protected:
 	void         add_tab(char const* name, std::string const& text, std::string const& help_name,
-	                     void (t_multi_scenario_dialog::*handler)(t_button*), bool pressed);
+                      void (t_multi_scenario_dialog::*handler)(t_button*), bool pressed);
 	void         campaign_info_clicked(t_button* button);
 	void         create_buttons();
 	void         create_campaign_info_controls();

@@ -40,11 +40,11 @@
 
 extern t_external_string const k_player_income_text("player_income.text");
 
-static int const k_replay_shroud_block_size = 2000;
-static int const k_replay_terrain_block_size = 8000;
+static i32 const k_replay_shroud_block_size = 2000;
+static i32 const k_replay_terrain_block_size = 8000;
 
 // What a player starts with: the first table for the players, the second for the computer.
-static int const k_initial_budget[2][k_difficulty_count][k_material_count] =
+static i32 const k_initial_budget[2][k_difficulty_count][k_material_count] =
 {
 	{
 		{ 20000, 20, 20, 10, 10, 10, 10 },
@@ -66,7 +66,7 @@ namespace
 {
 	void add_creature_stacks_to_set(t_creature_array& army, t_player::t_creature_stack_set& stacks)
 	{
-		int i;
+		i32 i;
 
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
@@ -79,7 +79,7 @@ namespace
 t_material_array get_initial_budget(t_difficulty difficulty)
 {
 	t_material_array result;
-	int              i;
+	i32              i;
 
 	for (i = 0; i < k_material_count; i++)
 		result[i] = k_initial_budget[0][difficulty][i];
@@ -96,7 +96,7 @@ t_player::t_player(t_adventure_map* map)
 	common_construct();
 }
 
-t_player::t_player(t_adventure_map* map, bool is_computer, int team)
+t_player::t_player(t_adventure_map* map, bool is_computer, i32 team)
 	: m_map(map),
 	  m_is_computer(is_computer),
 	  m_replay_shroud(k_replay_shroud_block_size),
@@ -108,7 +108,7 @@ t_player::t_player(t_adventure_map* map, bool is_computer, int team)
 
 void t_player::common_construct()
 {
-	int i;
+	i32 i;
 
 	m_is_local = true;
 	m_lighthouse_count = 0;
@@ -120,7 +120,7 @@ void t_player::common_construct()
 	m_color = random(k_max_players);
 	m_has_max_level = false;
 	m_has_password = false;
-	m_max_level = std::numeric_limits<unsigned short>::max();
+	m_max_level = std::numeric_limits<u16>::max();
 	for (i = 0; i < k_key_count; i++)
 		m_keys[i] = false;
 	for (i = 0; i < k_obelisk_color_count; i++)
@@ -400,7 +400,7 @@ t_player::t_creature_stack_set t_player::build_creature_stack_set() const
 void t_player::clear_max_level()
 {
 	m_has_max_level = false;
-	m_max_level = std::numeric_limits<unsigned short>::max();
+	m_max_level = std::numeric_limits<u16>::max();
 }
 
 t_army_array* t_player::get_armies()
@@ -420,7 +420,7 @@ t_town_list* t_player::get_towns()
 
 void t_player::initialize(bool is_computer, t_difficulty difficulty)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_material_count; i++)
 		m_funds[i] = k_initial_budget[is_computer][difficulty][i];
@@ -433,19 +433,19 @@ void t_player::record_replay_shroud()
 	m_map->record_replay_shroud(m_replay_terrain, m_replay_shroud);
 }
 
-void t_player::set_key(int color, bool value)
+void t_player::set_key(i32 color, bool value)
 {
 	assert(color < k_key_count);
 	m_keys[color] = value;
 }
 
-bool t_player::has_key(int color) const
+bool t_player::has_key(i32 color) const
 {
 	assert(color < k_key_count);
 	return m_keys[color];
 }
 
-int t_player::get_obelisk_count(t_obelisk_color color) const
+i32 t_player::get_obelisk_count(t_obelisk_color color) const
 {
 	return m_obelisk_counts[color];
 }
@@ -455,9 +455,9 @@ void t_player::inc_obelisk_count(t_obelisk_color color)
 	m_obelisk_counts[color]++;
 }
 
-static void add_creature_array_income(t_creature_array const& army, t_material_array& income, int day)
+static void add_creature_array_income(t_creature_array const& army, t_material_array& income, i32 day)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -471,10 +471,10 @@ static void add_creature_array_income(t_creature_array const& army, t_material_a
 // in, and the interest of a treasury, though the player gets it on each day. So the kingdom window
 // shows too little while a hero with Estates governs a town, and the share that a computer player
 // gets or loses by the difficulty is worked out without it.
-t_material_array t_player::get_income(int day) const
+t_material_array t_player::get_income(i32 day) const
 {
 	t_material_array income;
-	int              i;
+	i32              i;
 
 	for (i = 0; i < k_material_count; i++)
 		income[i] = 0;
@@ -502,15 +502,15 @@ t_material_array t_player::get_income(int day) const
 
 // The text that the kingdom window shows for a material: what mines, towns, creatures and
 // garrisons bring in a day. The creatures and heroes in towns are missing here too.
-void t_player::get_income_text(int day, int material, std::string& text)
+void t_player::get_income_text(i32 day, i32 material, std::string& text)
 {
 	t_material_array town_income;
 	t_material_array creature_income;
 	t_material_array garrison_income;
-	int              i;
+	i32              i;
 	// Ours, not proven.
-	int              count;
-	int              total;
+	i32              count;
+	i32              total;
 
 	for (i = 0; i < k_material_count; i++)
 	{
@@ -519,7 +519,7 @@ void t_player::get_income_text(int day, int material, std::string& text)
 	}
 	text = replace_keywords(k_player_income_text, "%material", k_material_name[material]);
 
-	int mine_income = 0;
+	i32 mine_income = 0;
 
 	for (i = 0; i < m_mines.size(); i++)
 	{
@@ -569,7 +569,7 @@ bool t_player::can_create_army() const
 void t_player::remove(t_adv_dwelling* dwelling)
 {
 	std::list<t_counted_ptr<t_adv_dwelling> >::iterator i = std::find(m_dwellings.begin(), m_dwellings.end(),
-	                                                                  t_counted_ptr<t_adv_dwelling>(dwelling));
+                                                                   t_counted_ptr<t_adv_dwelling>(dwelling));
 	if (i == m_dwellings.end())
 	{
 		assert(false);
@@ -648,7 +648,7 @@ void t_player::remove(t_mine* mine)
 void t_player::remove_garrison(t_ownable_garrisonable_adv_object* garrison)
 {
 	t_garrison_list::iterator i = std::find(m_garrisons.begin(), m_garrisons.end(),
-	                                        t_counted_ptr<t_ownable_garrisonable_adv_object>(garrison));
+                                         t_counted_ptr<t_ownable_garrisonable_adv_object>(garrison));
 	if (i == m_garrisons.end())
 	{
 		assert(false);
@@ -683,7 +683,7 @@ void t_player::remove(t_quest_origin_site* site)
 	m_quest_origin_sites.erase(i);
 }
 
-void t_player::mark_visibility(int player_number, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
+void t_player::mark_visibility(i32 player_number, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
 {
 	std::vector<t_counted_ptr<t_adventure_object> >::const_iterator i;
 	std::vector<t_counted_ptr<t_adventure_object> >::const_iterator end = m_objects.end();
@@ -692,32 +692,32 @@ void t_player::mark_visibility(int player_number, t_map_segment_overlay<t_tile_v
 		(*i)->mark_visibility(player_number, overlay);
 }
 
-static int const k_version = 12;
+static i32 const k_version = 12;
 
 // Retail bug: the points for battles, the number of battles won and that of quests
 // completed are not saved. So the score at the end of a game counts only those that came
 // after it was loaded last.
 bool t_player::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, k_version);
+	put<u16>(stream, k_version);
 	write_string16(stream, m_name);
-	put<unsigned char>(stream, m_color);
-	put<unsigned char>(stream, m_alignment);
+	put<u8>(stream, m_color);
+	put<u8>(stream, m_alignment);
 	put(stream, m_is_computer);
 	::write(stream, &m_funds, sizeof(m_funds));
-	put<unsigned char>(stream, m_team);
+	put<u8>(stream, m_team);
 
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_key_count; i++)
 		put(stream, m_keys[i]);
 	for (i = 0; i < k_obelisk_color_count; i++)
-		put<unsigned char>(stream, m_obelisk_counts[i]);
+		put<u8>(stream, m_obelisk_counts[i]);
 	put(stream, m_has_max_level);
 	if (m_has_max_level)
 		put(stream, m_max_level);
 	put(stream, m_network_id);
-	put<unsigned char>(stream, m_ai_importance);
+	put<u8>(stream, m_ai_importance);
 	put(stream, m_is_eliminated);
 	put(stream, m_force_elimination);
 	put_bitset(stream, m_seen_town_boosters);
@@ -732,13 +732,13 @@ bool t_player::write(std::streambuf& stream) const
 }
 
 // The `else` in front of the test for the name is ours, not proven.
-bool t_player::read(std::streambuf& stream, int map_version)
+bool t_player::read(std::streambuf& stream, i32 map_version)
 {
-	int version;
-	int i;
+	i32 version;
+	i32 i;
 
 	if (map_version > 0)
-		version = get<unsigned short>(stream);
+		version = get<u16>(stream);
 	else
 		version = 0;
 	if (version > k_version)
@@ -747,14 +747,14 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		read_string16(stream, m_name);
 	if (version > 0)
 	{
-		m_color = t_player_color(get<unsigned char>(stream));
-		m_alignment = t_town_type(get<unsigned char>(stream));
+		m_color = t_player_color(get<u8>(stream));
+		m_alignment = t_town_type(get<u8>(stream));
 	}
 	else
 		m_alignment = get<t_town_type>(stream);
 	m_is_computer = get<bool>(stream);
 	m_funds.read(stream);
-	m_team = get<unsigned char>(stream);
+	m_team = get<u8>(stream);
 	if (version < 3)
 	{
 		for (i = 0; i < k_key_count; i++)
@@ -773,27 +773,27 @@ bool t_player::read(std::streambuf& stream, int map_version)
 	else
 	{
 		for (i = 0; i < k_obelisk_color_count; i++)
-			m_obelisk_counts[i] = get<unsigned char>(stream);
+			m_obelisk_counts[i] = get<u8>(stream);
 	}
 	if (version < 5)
 	{
 		m_has_max_level = false;
-		m_max_level = std::numeric_limits<unsigned short>::max();
+		m_max_level = std::numeric_limits<u16>::max();
 	}
 	else
 	{
 		m_has_max_level = get<bool>(stream);
 		if (m_has_max_level)
-			m_max_level = get<unsigned short>(stream);
+			m_max_level = get<u16>(stream);
 		else
-			m_max_level = std::numeric_limits<unsigned short>::max();
+			m_max_level = std::numeric_limits<u16>::max();
 	}
 	if (version >= 6)
-		m_network_id = get<unsigned long>(stream);
+		m_network_id = get<u32>(stream);
 	if (version < 7)
 		m_ai_importance = k_ai_importance_normal;
 	else
-		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
+		m_ai_importance = t_ai_importance(get<u8>(stream));
 	if (version < 8)
 	{
 		m_is_eliminated = false;
@@ -819,7 +819,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 	}
 	else
 	{
-		m_last_event_tick = get<unsigned int>(stream);
+		m_last_event_tick = get<u32>(stream);
 		if (!m_replay_shroud.read(stream) || !m_replay_terrain.read(stream))
 			return false;
 	}
@@ -878,10 +878,10 @@ bool t_player::is_eliminated() const
 	return m_is_eliminated;
 }
 
-int t_player::get_magic_dampener_bonus() const
+i32 t_player::get_magic_dampener_bonus() const
 {
 	t_town_list::const_iterator i;
-	int                         result = 0;
+	i32                         result = 0;
 
 	for (i = m_towns->begin(); i != m_towns->end(); i++)
 	{
@@ -891,10 +891,10 @@ int t_player::get_magic_dampener_bonus() const
 	return result;
 }
 
-int t_player::get_necromancy_amplifier_bonus() const
+i32 t_player::get_necromancy_amplifier_bonus() const
 {
 	t_town_list::const_iterator i;
-	int                         result = 0;
+	i32                         result = 0;
 
 	for (i = m_towns->begin(); i != m_towns->end(); i++)
 	{
@@ -912,10 +912,10 @@ void t_player::force_garrison_visits()
 		(*i)->visit_town(*i);
 }
 
-int t_player::get_total_army_experience() const
+i32 t_player::get_total_army_experience() const
 {
-	int result = 0;
-	int i;
+	i32 result = 0;
+	i32 i;
 
 	for (i = 0; i < m_armies->size(); i++)
 	{
@@ -957,9 +957,9 @@ void t_player::ai_start_turn(t_adventure_map& map)
 {
 	std::fill(m_weekly_creature_growth, m_weekly_creature_growth + k_creature_level_count, 0);
 
-	int  town_count = m_towns->size();
+	i32  town_count = m_towns->size();
 	bool has_might_grail = gets_global_grail_effects(k_town_might);
-	int  i;
+	i32  i;
 
 	t_town_building building;
 
@@ -996,7 +996,7 @@ void t_player::ai_start_turn(t_adventure_map& map)
 	ai_calculate_reserved_funds(-1);
 }
 
-void t_player::ai_calculate_resource_demand(int day)
+void t_player::ai_calculate_resource_demand(i32 day)
 {
 	t_material_array                           demand;
 	std::vector<t_production_option>           options;
@@ -1004,9 +1004,9 @@ void t_player::ai_calculate_resource_demand(int day)
 	t_town_list::iterator                      i = m_towns->begin();
 	t_town_list::iterator                      end = m_towns->end();
 	t_town_building                            building;
-	int                                        material;
+	i32                                        material;
 	// Ours, not proven.
-	int                                        count;
+	i32                                        count;
 
 	while (i != end)
 	{
@@ -1019,8 +1019,8 @@ void t_player::ai_calculate_resource_demand(int day)
 				if (building >= k_building_dwelling_1 && building <= k_building_dwelling_8)
 				{
 					t_building_traits const& traits = get_traits(town->get_type(), building);
-					int                      dwelling = building - k_building_dwelling_1;
-					int                      count = town->get_population(dwelling);
+					i32                      dwelling = building - k_building_dwelling_1;
+					i32                      count = town->get_population(dwelling);
 					t_creature_type          type = traits.creature;
 
 					option = std::find_if(options.begin(), options.end(), t_find_production_type(type));
@@ -1050,10 +1050,10 @@ void t_player::ai_calculate_resource_demand(int day)
 				t_building_traits const& traits = get_traits(town->get_type(), building);
 				t_material_array const&  cost = traits.cost;
 
-				for (int index = 0; index < k_material_count; index++)
+				for (i32 index = 0; index < k_material_count; index++)
 				{
-					int old_demand = demand[index];
-					int new_demand = cost[index];
+					i32 old_demand = demand[index];
+					i32 new_demand = cost[index];
 
 					demand[index] = new_demand > old_demand ? new_demand : old_demand;
 				}
@@ -1067,7 +1067,7 @@ void t_player::ai_calculate_resource_demand(int day)
 		// though they need nothing.
 		std::sort(options.begin(), options.end(), t_production_value_order());
 
-		int                                        count = 0;
+		i32                                        count = 0;
 		std::vector<t_production_option>::iterator best_option = options.begin();
 		std::vector<t_production_option>::iterator last = options.end();
 
@@ -1098,7 +1098,7 @@ void t_player::ai_calculate_resource_demand(int day)
 	}
 }
 
-void t_player::ai_calculate_reserved_funds(int day)
+void t_player::ai_calculate_reserved_funds(i32 day)
 {
 	m_ai_reserved_funds.set(0);
 
@@ -1121,7 +1121,7 @@ void t_player::ai_calculate_reserved_funds(int day)
 		funds += get_income(day);
 	m_ai_discretionary_funds = funds - m_ai_reserved_funds;
 
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_material_count; i++)
 	{
@@ -1134,8 +1134,8 @@ void t_player::ai_calculate_reserved_funds(int day)
 
 void t_player::ai_calculate_artifact_values()
 {
-	int                    counts[k_ai_artifact_level_count];
-	int                    level;
+	i32                    counts[k_ai_artifact_level_count];
+	i32                    level;
 	t_army_array::iterator army = m_armies->begin();
 	t_army_array::iterator army_end = m_armies->end();
 
@@ -1174,9 +1174,9 @@ void t_player::ai_calculate_artifact_values()
 	}
 }
 
-void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* counts)
+void t_player::ai_calculate_artifact_values(t_creature_array const& army, i32* counts)
 {
-	int             i;
+	i32             i;
 	t_artifact_type artifact;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -1210,7 +1210,7 @@ void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* c
 	}
 }
 
-unsigned char t_player::get_building_delay() const
+u8 t_player::get_building_delay() const
 {
 	return 1;
 }
@@ -1221,7 +1221,7 @@ t_material_array const& t_player::ai_get_discretionary_funds() const
 }
 
 // Never called.
-void t_player::ai_set_discretionary_amount(int material, int amount)
+void t_player::ai_set_discretionary_amount(i32 material, i32 amount)
 {
 	m_ai_discretionary_funds[material] = amount;
 }
@@ -1231,7 +1231,7 @@ void t_player::ai_set_discretionary_funds(t_material_array const& funds)
 	m_ai_discretionary_funds = funds;
 }
 
-int t_player::ai_get_discretionary_amount(int material) const
+i32 t_player::ai_get_discretionary_amount(i32 material) const
 {
 	return m_ai_discretionary_funds[material];
 }
@@ -1270,12 +1270,12 @@ t_material_array t_player::get_valued_funds(t_material_array const& funds) const
 	return m_material_values * funds;
 }
 
-float t_player::get_material_value(int material) const
+float t_player::get_material_value(i32 material) const
 {
 	return m_material_values[material];
 }
 
-float t_player::get_weekly_creature_growth(int level) const
+float t_player::get_weekly_creature_growth(i32 level) const
 {
 	assert(level >= 0 && level < k_creature_level_count);
 	return m_weekly_creature_growth[level];
@@ -1362,7 +1362,7 @@ void receive_player_funds(t_adventure_frame* frame, t_network_message* message)
 	}
 }
 
-void t_player::spend(t_material material, int amount)
+void t_player::spend(t_material material, i32 amount)
 {
 	m_funds[material] -= amount;
 	net_send_funds();
@@ -1374,7 +1374,7 @@ void t_player::spend(t_material_array const& materials)
 	net_send_funds();
 }
 
-void t_player::gain(t_material material, int amount)
+void t_player::gain(t_material material, i32 amount)
 {
 	if ((m_funds[material] += amount) < 0)
 		m_funds[material] = 0;
@@ -1383,7 +1383,7 @@ void t_player::gain(t_material material, int amount)
 
 void t_player::gain(t_material_array const& materials)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_material_count; i++)
 	{
@@ -1399,7 +1399,7 @@ void t_player::set_funds(t_material_array const& funds)
 	net_send_funds();
 }
 
-void t_player::fractional_gain(t_material material, int amount)
+void t_player::fractional_gain(t_material material, i32 amount)
 {
 	m_fractional_funds[material] += amount;
 	if (m_fractional_funds[material] >= 256)
@@ -1410,7 +1410,7 @@ void t_player::fractional_gain(t_material material, int amount)
 	net_send_funds();
 }
 
-unsigned int t_player::get_last_event_tick() const
+u32 t_player::get_last_event_tick() const
 {
 	return m_last_event_tick;
 }
@@ -1496,12 +1496,12 @@ void enemy_point_filterer(t_adv_map_point const& point, bool& is_blocked, t_enem
 
 t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_point const& start, t_adv_map_point& destination,
                           t_creature_array* army, t_town const* excluded_town, bool* enemy_near, bool* no_space,
-                          bool avoid_enemies, int minimum_distance, bool* too_near)
+                          bool avoid_enemies, i32 minimum_distance, bool* too_near)
 {
 	t_creature_array empty_army;
 	t_town*          best_town;
-	int              best_distance;
-	int              i;
+	i32              best_distance;
+	i32              i;
 
 	assert(map != 0);
 	assert(player != 0);
@@ -1534,7 +1534,7 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 		t_adv_map_point      town_point;
 		t_adv_map_point      space;
 		t_level_map_point_2d delta;
-		int                  j;
+		i32                  j;
 
 		for (j = 0; j < towns.size(); j++)
 		{
@@ -1544,7 +1544,7 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 
 			delta = start - town_point;
 
-			int distance = delta.row * delta.row + delta.column * delta.column + abs(delta.level << 16);
+			i32 distance = delta.row * delta.row + delta.column * delta.column + abs(delta.level << 16);
 
 			if (distance < minimum_distance)
 			{
@@ -1596,7 +1596,7 @@ void t_player::eliminate()
 
 // By the size of the map, and by how strong the winner was: up to a third, a half, two thirds, one
 // and one and a half times the loser.
-static int const k_victory_points[k_map_size_count][5] =
+static i32 const k_victory_points[k_map_size_count][5] =
 {
 	{ 60, 40, 30, 20, 10 },
 	{ 45, 30, 25, 15,  8 },
@@ -1604,7 +1604,7 @@ static int const k_victory_points[k_map_size_count][5] =
 	{ 30, 20, 10,  8,  3 }
 };
 
-int calculate_battle_victory_points(t_creature_array const& winner, t_creature_array const& loser,
+i32 calculate_battle_victory_points(t_creature_array const& winner, t_creature_array const& loser,
                                     t_creature_array const& winner_ally, t_creature_array const& loser_ally,
                                     t_map_size size)
 {
@@ -1615,7 +1615,7 @@ int calculate_battle_victory_points(t_creature_array const& winner, t_creature_a
 		return 0;
 
 	float ratio = winner_value / loser_value;
-	int   index;
+	i32   index;
 
 	if (ratio <= 0.333f)
 		index = 0;

@@ -2,6 +2,7 @@
 #ifndef ADVENTURE_EVENTS_MOVER_H
 #define ADVENTURE_EVENTS_MOVER_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "adventure_events_base.h"
 #include "adventure_path.h"
@@ -20,7 +21,7 @@ public:
 	virtual void cancel_event();
 	virtual void execute_event(t_adventure_map* map, t_saved_game_header const& header);
 	virtual void pause();
-	virtual bool read(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream);
 	virtual void undo_event(t_adventure_map* map, t_saved_game_header const& header);
 	virtual void resume();

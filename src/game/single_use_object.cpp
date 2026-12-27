@@ -46,7 +46,7 @@ void t_single_use_object::activate_trigger(t_army* army, t_adv_map_point const& 
 	bool                 has_heroes = false;
 	bool                 are_dead = true;
 	bool                 are_ineligible = false;
-	int                  i;
+	i32                  i;
 	t_hero*              hero;
 
 	are_ineligible = are_all_heroes_ineligible(army);
@@ -122,7 +122,7 @@ bool t_single_use_object::visited() const
 	t_army*            army = frame->get_selected_army();
 	bool               has_visitor = false;
 	bool               has_all = true;
-	int                i;
+	i32                i;
 
 	if (army == 0)
 		return false;
@@ -170,13 +170,13 @@ void t_single_use_object::right_click(t_mouse_event const& event, t_adventure_fr
 
 bool t_single_use_object::write(std::streambuf& stream) const
 {
-	put<int>(stream, m_single_use_id);
+	put<i32>(stream, m_single_use_id);
 	return true;
 }
 
-bool t_single_use_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_single_use_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	m_single_use_id = get<int>(stream);
+	m_single_use_id = get<i32>(stream);
 	return true;
 }
 

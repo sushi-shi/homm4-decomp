@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
@@ -52,13 +53,13 @@ protected:
 	t_standard_campaign_id m_campaign_id;
 	t_difficulty           m_difficulty;
 	t_expansion_version    m_version;
-	int                    m_unknown_d4; // Unused
-	int                    m_unknown_d8; // Unused
+	i32                    m_unknown_d4; // Unused
+	i32                    m_unknown_d8; // Unused
 
 	t_counted_ptr<t_multi_scenario_campaign_file_header> m_file_header;
 	bool                                                 m_guards_can_move;
 	t_cached_ptr<t_bitmap_group>                         m_bitmaps;
-	int                                                  m_unknown_ec; // Unused
+	i32                                                  m_unknown_ec; // Unused
 	std::vector<t_player_setup>                          m_player_setups;
 };
 

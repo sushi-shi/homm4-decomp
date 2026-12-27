@@ -4,6 +4,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "int_array.h"
 #include "material.h"
 #include "streambuf_operators.h"
@@ -18,9 +19,9 @@ public:
 	// True if there is less of any material. So a < b and b < a can both be true.
 	bool operator<(t_material_array const& other) const
 	{
-		int const* ptr = m_data;
-		int const* other_ptr = other.get();
-		int        count = k_material_count;
+		i32 const* ptr = m_data;
+		i32 const* other_ptr = other.get();
+		i32        count = k_material_count;
 
 		while (count--)
 		{
@@ -33,9 +34,9 @@ public:
 	// every one, and two that both lack a material are never larger than each other.
 	bool operator<=(t_material_array const& other) const
 	{
-		int const* ptr = m_data;
-		int const* other_ptr = other.get();
-		int        count = k_material_count;
+		i32 const* ptr = m_data;
+		i32 const* other_ptr = other.get();
+		i32        count = k_material_count;
 
 		while (count--)
 		{
@@ -50,18 +51,18 @@ public:
 	}
 
 	// How many times other can be paid with this.
-	int operator/(t_material_array const& other) const
+	i32 operator/(t_material_array const& other) const
 	{
-		int const* ptr = m_data;
-		int const* other_ptr = other.get();
-		int        count = k_material_count;
-		int        result = 1000000000;
+		i32 const* ptr = m_data;
+		i32 const* other_ptr = other.get();
+		i32        count = k_material_count;
+		i32        result = 1000000000;
 
 		while (count--)
 		{
 			if (*other_ptr > 0)
 			{
-				int quotient = *ptr / *other_ptr;
+				i32 quotient = *ptr / *other_ptr;
 
 				if (quotient < result)
 					result = quotient;
@@ -102,7 +103,7 @@ inline t_material_array operator-(t_material_array left, t_material_array const&
 	return left;
 }
 
-inline t_material_array operator*(t_material_array materials, int factor)
+inline t_material_array operator*(t_material_array materials, i32 factor)
 {
 	materials *= factor;
 	return materials;

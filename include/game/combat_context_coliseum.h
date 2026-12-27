@@ -2,6 +2,7 @@
 #ifndef COMBAT_CONTEXT_COLISEUM_H
 #define COMBAT_CONTEXT_COLISEUM_H
 
+#include "fixed_ints.h"
 #include "adv_coliseum.h"
 #include "army.h"
 #include "combat_context.h"
@@ -31,7 +32,7 @@ private:
 	t_counted_ptr<t_adv_coliseum>           m_coliseum;
 	t_counted_ptr<t_creature_array_wrapper> m_defenders;
 	t_counted_ptr<t_creature_array_wrapper> m_attackers;  // the hero alone
-	int                                     m_hero_index; // in the army and among the attackers
+	i32                                     m_hero_index; // in the army and among the attackers
 	t_counted_ptr<t_army>                   m_army;       // has a copy of the hero until the combat ends
 	t_counted_ptr<t_creature>               m_opponent;
 };

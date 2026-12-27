@@ -8,6 +8,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "artifact.h"
 #include "bool_array.h"
 #include "linkage_data.h"
@@ -22,11 +23,11 @@ public:
 	t_adv_blacksmith_base(std::string const& model_name);
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                               t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
-	virtual int   get_version() const;
+                                t_adventure_frame* frame);
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const;
+	virtual i32   get_version() const;
 	virtual void  place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual void  right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual bool  write(std::streambuf& stream) const;
 
@@ -41,7 +42,7 @@ protected:
 	virtual void visit(t_hero* hero);
 	virtual void create_items_list() = 0;
 
-	void calculate_purchase_options(std::map<float, int>& options, t_creature_array const& army) const;
+	void calculate_purchase_options(std::map<float, i32>& options, t_creature_array const& army) const;
 
 	t_artifact   m_potions[k_potion_count];
 	t_artifact   m_items[k_item_count];
@@ -91,7 +92,7 @@ public:
 	t_adv_random_conservatory(std::string const& model_name);
 
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool preplacement(t_adventure_map& map, int pass);
+	virtual bool preplacement(t_adventure_map& map, i32 pass);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 
 private:

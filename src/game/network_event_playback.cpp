@@ -87,7 +87,7 @@ std::string t_network_event_playback::get_cannot_act_text() const
 	return k_text_cannot_act;
 }
 
-int t_network_event_playback::get_player_number() const
+i32 t_network_event_playback::get_player_number() const
 {
 	if (m_events.empty())
 		return m_map->get_current_player_number();

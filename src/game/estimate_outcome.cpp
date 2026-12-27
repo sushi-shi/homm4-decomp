@@ -39,11 +39,11 @@ static bool run_estimate(t_creature_array& attacker, t_creature_array& defender,
 	t_combat_escape_data escape_data;
 
 	escape_data.find_towns(armies[0]->get_map(), armies, armies[1]->get_position(), armies[1]->get_town(),
-	                       armies[1]->get_ownable_garrison());
+                        armies[1]->get_ownable_garrison());
 
 	t_simulated_combat combat(attacker, attacker.get_owner(), attacker.get_magic_dampener_bonus(), defender, defender.get_owner(),
-	                          defender.get_magic_dampener_bonus(), *defender.get_map(), defender.get_position(),
-	                          defender.get_town(), escape_data);
+                           defender.get_magic_dampener_bonus(), *defender.get_map(), defender.get_position(),
+                           defender.get_town(), escape_data);
 
 	combat.set_effectiveness(false, effectiveness);
 	combat.set_effectiveness(true, 1.0);

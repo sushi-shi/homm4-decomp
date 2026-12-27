@@ -27,7 +27,7 @@ public:
 
 	virtual double          ai_weight(t_combat_creature const& target) const;
 	virtual void            begin_remote_casting(t_combat_target_list const& targets);
-	virtual void            cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual void            cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power);
 	virtual t_action_list   generate_combat_ai_action_list(t_combat_ai& ai);
 	virtual double          get_cancel_weight(t_combat_creature const& target) const;
 	virtual void            initiate_remote_casting();
@@ -41,12 +41,12 @@ protected:
 	};
 
 	void            displace(t_counted_ptr<t_combat_creature> target, t_combat_action_message message);
-	t_mouse_window* get_cursor(int direction);
+	t_mouse_window* get_cursor(i32 direction);
 
 	t_map_point_2d                m_direction; // 10 long
 	t_cached_ptr<t_bitmap_group>  m_cursors[k_cursor_count];
 	t_counted_ptr<t_mouse_window> m_cursor;
-	int                           m_cursor_direction;
+	i32                           m_cursor_direction;
 };
 
 static t_combat_spell_registration<t_spell_displacement> const k_displacement_registration(k_spell_displacement);
@@ -73,7 +73,7 @@ static t_bitmap_group_cache const k_arrow_cursors[] = {
 t_spell_displacement::t_spell_displacement(t_battlefield& battlefield, t_spell spell)
 	: t_combat_spell_single_target(battlefield, spell)
 {
-	int i;
+	i32 i;
 
 	m_cursor_direction = -1;
 	for (i = 0; i < k_cursor_count; i++)
@@ -81,7 +81,7 @@ t_spell_displacement::t_spell_displacement(t_battlefield& battlefield, t_spell s
 }
 
 // Retail bug: m_cursor_direction is never set, so each move of the mouse makes a new cursor.
-t_mouse_window* t_spell_displacement::get_cursor(int direction)
+t_mouse_window* t_spell_displacement::get_cursor(i32 direction)
 {
 	if (direction == m_cursor_direction)
 		return m_cursor;
@@ -112,8 +112,8 @@ t_mouse_window* t_spell_displacement::get_cursor(int direction)
 // Retail bug: the text says 2 yards, that is 6 cells. This goes up to 8.
 t_map_point_3d find_displacement_destination(t_combat_creature const& creature, t_map_point_2d direction)
 {
-	int const k_max_displacement = 8; // cells
-	int const k_max_distance = k_max_displacement * k_max_displacement;
+	i32 const k_max_displacement = 8; // cells
+	i32 const k_max_distance = k_max_displacement * k_max_displacement;
 
 	t_battlefield& battlefield = creature.get_battlefield();
 	t_map_point_2d start = creature.get_cell_position();
@@ -122,8 +122,8 @@ t_map_point_3d find_displacement_destination(t_combat_creature const& creature, 
 	t_map_point_2d result;
 	bool           is_blocked = false; // Never read
 	t_map_point_2d offset;
-	int            steps = abs(direction.column);
-	int            i;
+	i32            steps = abs(direction.column);
+	i32            i;
 
 	if (steps < abs(direction.row))
 		steps = abs(direction.row);
@@ -160,14 +160,14 @@ void t_spell_displacement::displace(t_counted_ptr<t_combat_creature> target, t_c
 
 static t_combat_actor_model_cache_set k_models("spells.displacement");
 
-void t_spell_displacement::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+void t_spell_displacement::cast_and_mirror(t_counted_ptr<t_combat_creature> target, i32 power)
 {
 	if (m_battlefield.check_resistance(*m_caster, *target, m_spell))
 	{
 		double                                 scale = m_battlefield.get_model_scale();
 		t_map_point_2d                         position;
 		t_handler                              handler;
-		int                                    angle = get_angle(m_direction);
+		i32                                    angle = get_angle(m_direction);
 		t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 		t_counted_ptr<t_spell_actor_animation> animation;
 
@@ -217,8 +217,8 @@ t_mouse_window* t_spell_displacement::mouse_move(t_screen_point const& point, st
 	{
 		t_map_point_3d position = target->get_footprint_center();
 		t_screen_point center = m_battlefield.subcell_to_screen_point(position);
-		int            angle = get_map_angle(point, center);
-		int            direction = (angle * k_cursor_count + 180) / 360;
+		i32            angle = get_map_angle(point, center);
+		i32            direction = (angle * k_cursor_count + 180) / 360;
 
 		cursor = get_cursor(direction % k_cursor_count);
 	}
@@ -236,7 +236,7 @@ bool t_spell_displacement::left_click(t_screen_point const& point)
 
 	t_map_point_3d position = target->get_footprint_center();
 	t_screen_point center = m_battlefield.subcell_to_screen_point(position);
-	int            angle = get_map_angle(point, center);
+	i32            angle = get_map_angle(point, center);
 
 	m_direction.row = -cos(angle * k_pi * (1.0 / 180.0)) * 10.0;
 	m_direction.column = sin(angle * k_pi * (1.0 / 180.0)) * 10.0;

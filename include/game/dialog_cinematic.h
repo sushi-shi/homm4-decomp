@@ -5,6 +5,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "bink_window.h"
 #include "counted_ptr.h"
 #include "override_input_handler.h"
@@ -33,10 +34,10 @@ public:
 	void cancel();
 	void end(t_window* window);
 	void init_bink(t_window* parent, std::string name, std::string loop_name, std::string text, t_cinematic_frame frame,
-	               bool selects_sound_track, int sound_track);
+                bool selects_sound_track, i32 sound_track);
 	// The time is that of the whole text, in milliseconds.
-	void init_text_only(std::string const& text, t_screen_rect const& rect, int time, t_pixel_24 const& color,
-	                    bool has_drop_shadow, t_pixel_24 const& drop_shadow_color);
+	void init_text_only(std::string const& text, t_screen_rect const& rect, i32 time, t_pixel_24 const& color,
+                     bool has_drop_shadow, t_pixel_24 const& drop_shadow_color);
 
 private:
 	t_owned_ptr<t_override_input> m_input;

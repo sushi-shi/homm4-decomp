@@ -80,7 +80,7 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 
 	rect = m_bitmaps->find("skill_text")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, get_name(t_skill(skill, k_mastery_basic)),
-	                                t_pixel_24(0, 0, 0));
+                                 t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	text_window->set_center_vertical();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
@@ -89,7 +89,7 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 
 	point = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;
 	m_hero_window = new t_creature_select_window(point, false, background);
-	for (int i = 0; i < heroes.size(); i++)
+	for (i32 i = 0; i < heroes.size(); i++)
 	{
 		m_hero_window->add(heroes[i], false, false);
 		m_hero_window->set_help_text(i, heroes[i]->get_name(false));
@@ -150,7 +150,7 @@ void t_dialog_beastmaster::close_dialog()
 void t_dialog_beastmaster::learn_clicked(t_button* button)
 {
 	m_modal_result = 1;
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (!m_hero_window->is_selected(i))
 			continue;
@@ -166,7 +166,7 @@ void t_dialog_beastmaster::learn_clicked(t_button* button)
 
 void t_dialog_beastmaster::selection_change(t_creature_select_window* window, t_creature_stack* creature)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < m_hero_window->get_count(); i++)
 	{

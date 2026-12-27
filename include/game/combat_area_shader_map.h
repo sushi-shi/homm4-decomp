@@ -4,6 +4,7 @@
 
 #include <vector>
 
+#include "fixed_ints.h"
 #include "isometric_map.h"
 #include "map_point_2d.h"
 #include "map_rect_2d.h"
@@ -11,12 +12,12 @@
 class t_combat_area_shader_map
 {
 public:
-	t_combat_area_shader_map(int size);
+	t_combat_area_shader_map(i32 size);
 
 	static t_map_rect_2d const k_no_bounds; // of a map without colors
 
 	// The number that the cells get for the color.
-	unsigned char add_color(unsigned short color)
+	u8 add_color(u16 color)
 	{
 		m_colors.push_back(color);
 		return m_colors.size() - 1;
@@ -25,11 +26,11 @@ public:
 	{
 		return m_bounds;
 	}
-	t_isometric_map<unsigned char> const& get_cells() const
+	t_isometric_map<u8> const& get_cells() const
 	{
 		return m_cells;
 	}
-	std::vector<unsigned short> const& get_colors() const
+	std::vector<u16> const& get_colors() const
 	{
 		return m_colors;
 	}
@@ -37,12 +38,12 @@ public:
 	{
 		return m_bounds == k_no_bounds;
 	}
-	void set(t_map_point_2d const& point, unsigned char color);
+	void set(t_map_point_2d const& point, u8 color);
 
 private:
 	t_map_rect_2d                  m_bounds; // of the cells that were set
-	std::vector<unsigned short>    m_colors;
-	t_isometric_map<unsigned char> m_cells;
+	std::vector<u16>    m_colors;
+	t_isometric_map<u8> m_cells;
 };
 
 #endif

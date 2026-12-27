@@ -21,7 +21,7 @@ t_play_combat_flight::t_play_combat_flight(t_combat_creature& creature, t_map_po
 	  m_end(end)
 {
 	t_battlefield& battlefield = m_battlefield;
-	int            angle = get_angle(creature.get_position(), m_end);
+	i32            angle = get_angle(creature.get_position(), m_end);
 	t_direction    direction = get_direction(angle);
 
 	if (m_creature.has_action(k_combat_actor_action_base_frame))
@@ -73,15 +73,15 @@ t_map_point_3d t_play_combat_flight::advance()
 // stands again, the separate shadow goes and the sound stops.
 void t_play_combat_flight::on_idle()
 {
-	unsigned long  now = get_time();
-	unsigned long  time = get_next_time() - get_delay();
+	u32  now = get_time();
+	u32  time = get_next_time() - get_delay();
 	t_battlefield& battlefield = m_battlefield;
 
 	while (elapsed_time(now, time) >= 0)
 	{
 		t_combat_actor_action_id action = m_creature.get_current_action();
-		int                      frame = m_creature.get_current_frame_num();
-		int                      frame_count = m_creature.get_frame_count();
+		i32                      frame = m_creature.get_current_frame_num();
+		i32                      frame_count = m_creature.get_frame_count();
 		t_map_point_3d           position = m_creature.get_position();
 
 		time += get_delay();
@@ -166,8 +166,8 @@ void t_play_combat_flight::compute_next_waypoint()
 	std::vector<t_map_point_3d> points;
 	t_map_point_3d              start(0, 0, 0);
 	t_abstract_combat_object*   obstacle = 0;
-	int                         waypoint_step = 0;
-	int                         first_step;
+	i32                         waypoint_step = 0;
+	i32                         first_step;
 	t_map_point_3d              waypoint; // Never read
 	t_map_point_3d              position = m_creature.get_position();
 
@@ -179,19 +179,19 @@ void t_play_combat_flight::compute_next_waypoint()
 	if (m_steps < m_distance.row)
 		m_steps = m_distance.row;
 
-	int step_count = m_steps >> 4;
+	i32 step_count = m_steps >> 4;
 
 	waypoint_step = step_count;
 	m_waypoint = m_end;
 	m_distance <<= 4;
 	points.push_back(position);
 	m_obstacle = 0;
-	for (int i = 0; i < step_count; i++)
+	for (i32 i = 0; i < step_count; i++)
 	{
 		position += advance();
 		points.push_back(position);
 
-		int height = m_battlefield.compute_terrain_height_under_object(m_creature, position);
+		i32 height = m_battlefield.compute_terrain_height_under_object(m_creature, position);
 
 		if (height > position.height) // the ground is in the way
 		{
@@ -218,7 +218,7 @@ void t_play_combat_flight::compute_next_waypoint()
 			}
 			if (obstacle != 0 && iterator == end)
 			{
-				int middle;
+				i32 middle;
 
 				if (tallest != obstacle)
 					middle = (i + first_step) >> 1;
@@ -227,8 +227,8 @@ void t_play_combat_flight::compute_next_waypoint()
 
 				point = points[middle];
 
-				int top = obstacle->get_position().height + obstacle->get_height();
-				int rise = top - start.height;
+				i32 top = obstacle->get_position().height + obstacle->get_height();
+				i32 rise = top - start.height;
 
 				if (rise * waypoint_step / middle + start.height > m_waypoint.height)
 				{
@@ -255,13 +255,13 @@ void t_play_combat_flight::compute_next_waypoint()
 // spell a turn covers at least 80. If the part the present animation covers ends before the
 // waypoint, the waypoint is pulled back to there; if it would pass a waypoint that is not the
 // goal, the frames are cut in proportion, and the obstacle of that waypoint counts as passed.
-void t_play_combat_flight::compute_distances(int frame)
+void t_play_combat_flight::compute_distances(i32 frame)
 {
-	int                      prewalk_distance = 0;
-	int                      total_distance = 0;
-	int                      walk_distance = m_creature.get_walk_distance();
+	i32                      prewalk_distance = 0;
+	i32                      total_distance = 0;
+	i32                      walk_distance = m_creature.get_walk_distance();
 	t_combat_actor_action_id action = m_creature.get_current_action();
-	int                      frame_count = m_creature.get_frame_count();
+	i32                      frame_count = m_creature.get_frame_count();
 
 	if (m_creature.is_active(k_spell_flight) && walk_distance < 80)
 		walk_distance = 80;
@@ -271,15 +271,15 @@ void t_play_combat_flight::compute_distances(int frame)
 
 	m_distance = m_waypoint - m_creature.get_position();
 
-	int waypoint_distance = sqrt(m_distance.row * m_distance.row + m_distance.column * m_distance.column);
+	i32 waypoint_distance = sqrt(m_distance.row * m_distance.row + m_distance.column * m_distance.column);
 
 	if (action == k_combat_actor_action_prewalk && frame < frame_count)
 		prewalk_distance = (frame_count - frame) * m_creature.get_prewalk_distance() / frame_count;
 
-	int postwalk_distance = m_creature.get_postwalk_distance();
-	int walk_count;
-	int animation_distance;
-	int distance;
+	i32 postwalk_distance = m_creature.get_postwalk_distance();
+	i32 walk_count;
+	i32 animation_distance;
+	i32 distance;
 
 	if (action == k_combat_actor_action_postwalk)
 	{
@@ -289,7 +289,7 @@ void t_play_combat_flight::compute_distances(int frame)
 	}
 	else
 	{
-		int rest = total_distance - prewalk_distance - postwalk_distance;
+		i32 rest = total_distance - prewalk_distance - postwalk_distance;
 
 		if (action == k_combat_actor_action_walk)
 			rest += walk_distance * frame / frame_count;
@@ -361,13 +361,13 @@ void t_play_combat_flight::compute_distances(int frame)
 t_abstract_combat_object* t_play_combat_flight::get_tallest_object(t_map_point_2d const& position) const
 {
 	t_combat_footprint const& footprint = m_creature.get_footprint();
-	int                       size = footprint.get_size();
+	i32                       size = footprint.get_size();
 	t_map_point_2d            offset;
 	t_map_point_2d            point;
 	bool const*               covered = footprint.get();
 	t_abstract_combat_object* result = 0;
-	int                       result_height;
-	int                       height = 0;
+	i32                       result_height;
+	i32                       height = 0;
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{

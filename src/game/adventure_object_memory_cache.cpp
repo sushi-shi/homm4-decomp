@@ -35,19 +35,19 @@ bool t_adventure_object_memory_cache::update_state(t_adventure_object* object)
 	return true;
 }
 
-int t_adventure_object_memory_cache::increment()
+i32 t_adventure_object_memory_cache::increment()
 {
 	return ++m_use_count;
 }
 
-int t_adventure_object_memory_cache::decrement()
+i32 t_adventure_object_memory_cache::decrement()
 {
 	return --m_use_count;
 }
 
 bool t_adventure_object_memory_cache::read(std::streambuf& stream)
 {
-	int size = get<unsigned long>(stream);
+	i32 size = get<u32>(stream);
 
 	if (size != 0)
 	{
@@ -63,11 +63,11 @@ bool t_adventure_object_memory_cache::write(std::streambuf& stream)
 {
 	if (m_data.get() != 0)
 	{
-		put<unsigned long>(stream, 1);
+		put<u32>(stream, 1);
 		m_data->write(stream);
 	}
 	else
-		put<unsigned long>(stream, 0);
+		put<u32>(stream, 0);
 	put<bool>(stream, m_unused_flag);
 	return true;
 }
@@ -106,7 +106,7 @@ void t_adventure_object_memory_cache_refrence::set_cache_for_memory_cache(t_adve
 		m_cache->increment();
 }
 
-void t_adventure_object_memory_cache_refrence::set_global_id_for_memory_cache(unsigned int global_id)
+void t_adventure_object_memory_cache_refrence::set_global_id_for_memory_cache(u32 global_id)
 {
 	m_global_id_for_cache = global_id;
 }
@@ -117,7 +117,7 @@ t_adventure_object_cache_manager::t_adventure_object_cache_manager()
 
 t_adventure_object_cache_manager::~t_adventure_object_cache_manager()
 {
-	unsigned int count = m_caches.size(); // Never read
+	u32 count = m_caches.size(); // Never read
 }
 
 bool t_adventure_object_cache_manager::attach_adv_objects_to_their_cache(t_adventure_map* map)
@@ -139,7 +139,7 @@ bool t_adventure_object_cache_manager::attach_adv_objects_to_their_cache(t_adven
 	return true;
 }
 
-bool t_adventure_object_cache_manager::is_empty(unsigned int const& global_id)
+bool t_adventure_object_cache_manager::is_empty(u32 const& global_id)
 {
 	if (m_caches.find(global_id) == m_caches.end())
 		return true;
@@ -148,7 +148,7 @@ bool t_adventure_object_cache_manager::is_empty(unsigned int const& global_id)
 
 void t_adventure_object_cache_manager::insert(t_adventure_object* object)
 {
-	unsigned int global_id = object->get_global_id();
+	u32 global_id = object->get_global_id();
 
 	if (is_empty(global_id) == true)
 	{
@@ -172,12 +172,12 @@ void t_adventure_object_cache_manager::insert(t_adventure_object* object)
 
 void t_adventure_object_cache_manager::remove(t_adventure_object* object)
 {
-	unsigned int global_id = object->get_global_id();
+	u32 global_id = object->get_global_id();
 
 	remove(global_id);
 }
 
-void t_adventure_object_cache_manager::remove(unsigned int global_id)
+void t_adventure_object_cache_manager::remove(u32 global_id)
 {
 	if (is_empty(global_id) == true)
 		return;
@@ -187,7 +187,7 @@ void t_adventure_object_cache_manager::remove(unsigned int global_id)
 
 void t_adventure_object_cache_manager::update(t_adventure_object* object)
 {
-	unsigned int global_id = object->get_global_id();
+	u32 global_id = object->get_global_id();
 
 	if (is_empty(global_id) == true)
 		return;
@@ -196,7 +196,7 @@ void t_adventure_object_cache_manager::update(t_adventure_object* object)
 
 t_adventure_object_memory_cache* t_adventure_object_cache_manager::get_memory_cache(t_adventure_object* object)
 {
-	unsigned int global_id = object->get_global_id();
+	u32 global_id = object->get_global_id();
 
 	if (is_empty(global_id) == true)
 		return 0;
@@ -207,13 +207,13 @@ bool t_adventure_object_cache_manager::read(std::streambuf& stream)
 {
 	m_caches.clear();
 
-	int count = get<unsigned long>(stream);
-	int i;
+	i32 count = get<u32>(stream);
+	i32 i;
 
 	for (i = 0; i < count; i++)
 	{
 		t_counted_ptr<t_adventure_object_memory_cache> cache = new t_adventure_object_memory_cache;
-		unsigned int                                   global_id = 0;
+		u32                                   global_id = 0;
 
 		global_id = read_adventure_global_id(stream);
 
@@ -226,9 +226,9 @@ bool t_adventure_object_cache_manager::read(std::streambuf& stream)
 
 bool t_adventure_object_cache_manager::write(std::streambuf& stream)
 {
-	unsigned int count = m_caches.size();
+	u32 count = m_caches.size();
 
-	put<unsigned long>(stream, count);
+	put<u32>(stream, count);
 
 	t_cache_map::const_iterator cache;
 	for (cache = m_caches.begin(); cache != m_caches.end(); cache++)

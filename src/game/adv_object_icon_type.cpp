@@ -56,7 +56,7 @@ namespace
 
 		if (!is_initialized)
 		{
-			int i;
+			i32 i;
 
 			for (i = 0; i < ELEMENTS_OF(k_type_icons); i++)
 			{

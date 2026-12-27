@@ -105,14 +105,14 @@ std::auto_ptr<t_abstract_adv_object> t_adventure_spell_effect::clone() const
 	return std::auto_ptr<t_abstract_adv_object>(0);
 }
 
-void t_adventure_spell_effect::draw_shadow_to(unsigned long time, t_screen_rect const& clip,
-                                              t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const
+void t_adventure_spell_effect::draw_shadow_to(u32 time, t_screen_rect const& clip,
+                                              t_abstract_bitmap<u16>& destination, t_screen_point const& point) const
 {
 }
 
-void t_adventure_spell_effect::draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
-                                                t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point,
-                                                int opacity) const
+void t_adventure_spell_effect::draw_subimage_to(i32 subimage, u32 time, t_screen_rect const& clip,
+                                                t_abstract_bitmap<u16>& destination, t_screen_point const& point,
+                                                i32 opacity) const
 {
 	assert(subimage == 0);
 	draw_to(time, clip, destination, point);
@@ -128,7 +128,7 @@ std::string t_adventure_spell_effect::get_name() const
 	return std::string();
 }
 
-t_screen_rect t_adventure_spell_effect::get_rect(unsigned long time) const
+t_screen_rect t_adventure_spell_effect::get_rect(u32 time) const
 {
 	return get_rect();
 }
@@ -138,40 +138,40 @@ t_screen_rect t_adventure_spell_effect::get_shadow_rect() const
 	return t_screen_rect(0, 0, 0, 0);
 }
 
-t_screen_rect t_adventure_spell_effect::get_shadow_rect(unsigned long time) const
+t_screen_rect t_adventure_spell_effect::get_shadow_rect(u32 time) const
 {
 	return get_shadow_rect();
 }
 
-int t_adventure_spell_effect::get_subimage_count() const
+i32 t_adventure_spell_effect::get_subimage_count() const
 {
 	return 1;
 }
 
-int t_adventure_spell_effect::get_subimage_depth_offset(int subimage) const
+i32 t_adventure_spell_effect::get_subimage_depth_offset(i32 subimage) const
 {
 	assert(subimage == 0);
 	return -1;
 }
 
-t_screen_rect t_adventure_spell_effect::get_subimage_rect(int subimage) const
+t_screen_rect t_adventure_spell_effect::get_subimage_rect(i32 subimage) const
 {
 	assert(subimage == 0);
 	return get_rect();
 }
 
-t_screen_rect t_adventure_spell_effect::get_subimage_rect(int subimage, unsigned long time) const
+t_screen_rect t_adventure_spell_effect::get_subimage_rect(i32 subimage, u32 time) const
 {
 	assert(subimage == 0);
 	return get_rect(time);
 }
 
-bool t_adventure_spell_effect::hit_test(unsigned long time, t_screen_point const& point) const
+bool t_adventure_spell_effect::hit_test(u32 time, t_screen_point const& point) const
 {
 	return false;
 }
 
-bool t_adventure_spell_effect::needs_redrawing(unsigned long old_time, unsigned long new_time) const
+bool t_adventure_spell_effect::needs_redrawing(u32 old_time, u32 new_time) const
 {
 	return false;
 }
@@ -190,19 +190,19 @@ void t_adventure_spell_effect::run_modal()
 		process_message();
 }
 
-bool t_adventure_spell_effect::subimage_animates(int subimage) const
+bool t_adventure_spell_effect::subimage_animates(i32 subimage) const
 {
 	assert(subimage == 0);
 	return animates();
 }
 
-bool t_adventure_spell_effect::subimage_is_underlay(int subimage) const
+bool t_adventure_spell_effect::subimage_is_underlay(i32 subimage) const
 {
 	assert(subimage == 0);
 	return m_is_underlay;
 }
 
-bool t_adventure_spell_effect::subimage_needs_redrawing(int subimage, unsigned long old_time, unsigned long new_time) const
+bool t_adventure_spell_effect::subimage_needs_redrawing(i32 subimage, u32 old_time, u32 new_time) const
 {
 	assert(subimage == 0);
 	return needs_redrawing(old_time, new_time);
@@ -251,8 +251,8 @@ t_adventure_animation_spell_effect::t_adventure_animation_spell_effect(t_adventu
 	assert(m_animation.get() != 0);
 }
 
-void t_adventure_animation_spell_effect::draw_to(unsigned long time, t_screen_rect const& clip,
-                                                 t_abstract_bitmap<unsigned short>& destination,
+void t_adventure_animation_spell_effect::draw_to(u32 time, t_screen_rect const& clip,
+                                                 t_abstract_bitmap<u16>& destination,
                                                  t_screen_point const& point) const
 {
 	if (m_frame < 0 || m_frame >= m_animation->get_frame_count())
@@ -292,8 +292,8 @@ void t_adventure_animation_spell_effect::on_idle()
 	if (m_frame >= m_animation->get_frame_count())
 		return;
 
-	unsigned long time = get_time() - m_start_time;
-	int           frame = time / m_animation->get_frame_delay();
+	u32 time = get_time() - m_start_time;
+	i32           frame = time / m_animation->get_frame_delay();
 
 	if (frame != m_frame)
 	{

@@ -25,7 +25,7 @@
 
 namespace
 {
-	int const k_random_map_version = 1;
+	i32 const k_random_map_version = 1;
 
 	char const* const k_model_names[k_primary_skill_count] = {
 		"Scholars.Tactician",
@@ -99,7 +99,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	t_screen_point       position;
 	t_skill_type         skill = m_skill;
 	std::vector<t_hero*> denied_heroes; // Unused: the game builds and frees a second vector
-	int                  i;
+	i32                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -169,7 +169,7 @@ void t_adv_altar::select_skill_for_computer(t_army& army)
 	t_skill_type best_skill = k_skill_none;
 	float        best_value = 0.0f;
 	t_hero*      best_hero = 0;
-	int          i;
+	i32          i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -222,27 +222,27 @@ void t_adv_altar::select_skill_for_computer(t_army& army)
 		assert(false); // Chosen for the match.
 
 	// Ours, not proven.
-	int count = 0;
+	i32 count = 0;
 
 	destroy();
 }
 
-bool t_adv_altar::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_altar::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	m_skill = static_cast<t_skill_type>(get<int>(stream));
+	m_skill = static_cast<t_skill_type>(get<i32>(stream));
 	return true;
 }
 
 bool t_adv_altar::write(std::streambuf& stream) const
 {
-	put<int>(stream, m_skill);
+	put<i32>(stream, m_skill);
 	return true;
 }
 
-float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	float best_value = 0.0f;
-	int   i;
+	i32   i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -288,7 +288,7 @@ t_random_altar::t_random_altar(std::string const& model_name)
 
 bool t_random_altar::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_random_map_version)
 		return false;
@@ -311,7 +311,7 @@ bool t_random_altar::read_from_map(std::streambuf& stream, t_progress_handler* h
 // these the game takes the ones that the map allows. If none is left it draws among all that
 // the map allows. A link to a town is answered only from the second pass on: true means that
 // the altar has to wait for it.
-bool t_random_altar::preplacement(t_adventure_map& map, int pass)
+bool t_random_altar::preplacement(t_adventure_map& map, i32 pass)
 {
 	if (t_stationary_adventure_object::preplacement(map, pass))
 		return true;
@@ -361,7 +361,7 @@ bool t_random_altar::preplacement(t_adventure_map& map, int pass)
 			choices = skills;
 	}
 
-	int count = random(choices.count());
+	i32 count = random(choices.count());
 
 	m_skill = k_skill_tactics;
 	while (!choices[m_skill])

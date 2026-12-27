@@ -5,6 +5,7 @@
 #include <list>
 #include <map>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 
 class t_adventure_object;
@@ -43,7 +44,7 @@ public:
 	struct t_threat_element
 	{
 		t_counted_ptr<t_adventure_object> adventure_object; // keeps the army alive
-		int                               movement;
+		i32                               movement;
 	};
 	typedef std::map<t_creature_array*, t_threat_element> t_threat_map;
 

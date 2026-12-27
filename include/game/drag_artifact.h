@@ -2,6 +2,7 @@
 #ifndef DRAG_ARTIFACT_H
 #define DRAG_ARTIFACT_H
 
+#include "fixed_ints.h"
 #include "artifact.h"
 #include "artifact_type.h"
 #include "counted_ptr.h"
@@ -31,7 +32,7 @@ class t_drag_artifact_source : public t_window
 {
 public:
 	t_drag_artifact_source(t_screen_rect const& rect, t_artifact_slot slot, t_drag_artifact_source_holder* holder,
-	                       t_window* parent);
+                        t_window* parent);
 
 	virtual bool      accept_drag(t_drag_object* object, t_mouse_event const& event);
 	void              drag_accepted(t_window* window);
@@ -41,7 +42,7 @@ public:
 	{
 		return m_artifact;
 	}
-	int get_backpack_slot() const
+	i32 get_backpack_slot() const
 	{
 		return m_backpack_slot;
 	}
@@ -54,11 +55,11 @@ public:
 		return m_stack;
 	}
 	void restore(t_artifact const& artifact);
-	void set(t_artifact const& artifact, t_creature_stack* stack, int backpack_slot);
+	void set(t_artifact const& artifact, t_creature_stack* stack, i32 backpack_slot);
 
 protected:
 	t_artifact                      m_artifact;
-	int                             m_backpack_slot;
+	i32                             m_backpack_slot;
 	t_artifact_slot                 m_slot;
 	t_counted_ptr<t_creature_stack> m_stack;
 	t_drag_artifact_source_holder*  m_holder;

@@ -63,11 +63,11 @@ void t_adventure_event_mover::undo_event(t_adventure_map* map, t_saved_game_head
 
 void t_adventure_event_mover::preprocess_path(t_adventure_path const& path, t_level_map_point_2d position)
 {
-	int size = path.size();
-	int index = -1;
+	i32 size = path.size();
+	i32 index = -1;
 	// Ours, not proven.
-	int width = k_tile_size.x;
-	int i;
+	i32 width = k_tile_size.x;
+	i32 i;
 
 	for (i = 0; i < size; i++)
 	{
@@ -102,7 +102,7 @@ void t_adventure_event_mover::update()
 		finished();
 }
 
-bool t_adventure_event_mover::read(std::streambuf& stream, int version)
+bool t_adventure_event_mover::read(std::streambuf& stream, i32 version)
 {
 	if (version >= 30)
 	{

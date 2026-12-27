@@ -24,7 +24,7 @@ static t_external_string const k_text_cancel("directconnect_cancel");
 static t_external_string const k_text_ip_address("directconnect_ip_address");
 static t_external_string const k_text_title("main_menu_direct_connect_game");
 
-static int const k_drop_shadow_size = 5;
+static i32 const k_drop_shadow_size = 5;
 
 t_network_direct_connect::t_network_direct_connect(t_window* parent)
 	: t_window(k_invisible, parent)
@@ -84,13 +84,13 @@ void t_network_direct_connect::create_text()
 
 	rect = m_bitmaps->find("IPAddress.Text")->get_rect() + offset;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_ip_address,
-	                                t_pixel_24(0, 0, 0));
+                                 t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	set_help(text_window, help, "ip_address");
 	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("Title")->get_rect() + offset;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_title,
-	                                t_pixel_24(0, 0, 0));
+                                 t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("IPAddress.Full")->get_rect();

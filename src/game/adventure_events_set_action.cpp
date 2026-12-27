@@ -10,7 +10,7 @@
 
 namespace
 {
-	int const k_duration = 50; // in milliseconds
+	i32 const k_duration = 50; // in milliseconds
 }
 
 t_adventure_event_set_action::t_adventure_event_set_action()
@@ -41,7 +41,7 @@ void t_adventure_event_set_action::undo_event(t_adventure_map* map, t_saved_game
 {
 }
 
-bool t_adventure_event_set_action::read(std::streambuf& stream, int version)
+bool t_adventure_event_set_action::read(std::streambuf& stream, i32 version)
 {
 	m_action = get<t_adv_actor_action_id>(stream);
 	return t_adventure_event_base::read(stream, version);

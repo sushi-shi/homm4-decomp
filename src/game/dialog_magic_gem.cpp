@@ -16,13 +16,13 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-void add_to_spell_points(t_hero* hero, int amount)
+void add_to_spell_points(t_hero* hero, i32 amount)
 {
 	hero->add_bonus(k_stat_maximum_spell_points, amount);
 
-	int spell_points = hero->get_spell_points();
-	int new_spell_points = spell_points + amount;
-	int maximum = hero->get_maximum_spell_points();
+	i32 spell_points = hero->get_spell_points();
+	i32 new_spell_points = spell_points + amount;
+	i32 maximum = hero->get_maximum_spell_points();
 
 	if (spell_points < maximum)
 	{
@@ -80,7 +80,7 @@ void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic
 	t_window*             window;
 	t_text_window*        text_window;
 	t_button*             button;
-	int                   i;
+	i32                   i;
 
 	m_type = type;
 	m_bitmaps = k_pick_hero_bitmaps.get();
@@ -101,8 +101,8 @@ void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic
 
 	t_screen_rect ring_rect = m_bitmaps->find("hero_rings")->get_rect();
 
-	int window_width = m_hero_window->get_width();
-	int offset = ring_rect.width() / 2 - window_width / 2;
+	i32 window_width = m_hero_window->get_width();
+	i32 offset = ring_rect.width() / 2 - window_width / 2;
 
 	m_hero_window->move(ring_rect.top_left() + t_screen_point(offset, 0));
 	m_hero_index = 0;
@@ -173,7 +173,7 @@ void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic
 
 void t_dialog_magic_gem::hero_selection_change(t_creature_select_window* window, t_creature_stack* creature)
 {
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (m_hero_window->is_enabled(i) && m_hero_window->is_selected(i))
 		{

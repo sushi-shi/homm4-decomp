@@ -27,27 +27,27 @@ bool t_script_relational_expression::evaluate(t_expression_context_global const&
 	return do_evaluation(get_left_subexpression().evaluate(context), get_right_subexpression().evaluate(context));
 }
 
-bool t_script_expression_equals::do_evaluation(int left, int right) const
+bool t_script_expression_equals::do_evaluation(i32 left, i32 right) const
 {
 	return left == right;
 }
 
-bool t_script_expression_less_than::do_evaluation(int left, int right) const
+bool t_script_expression_less_than::do_evaluation(i32 left, i32 right) const
 {
 	return left < right;
 }
 
-bool t_script_expression_greater_than::do_evaluation(int left, int right) const
+bool t_script_expression_greater_than::do_evaluation(i32 left, i32 right) const
 {
 	return left > right;
 }
 
-bool t_script_expression_less_than_or_equals::do_evaluation(int left, int right) const
+bool t_script_expression_less_than_or_equals::do_evaluation(i32 left, i32 right) const
 {
 	return left <= right;
 }
 
-bool t_script_expression_greater_than_or_equals::do_evaluation(int left, int right) const
+bool t_script_expression_greater_than_or_equals::do_evaluation(i32 left, i32 right) const
 {
 	return left >= right;
 }

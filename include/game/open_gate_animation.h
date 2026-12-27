@@ -13,7 +13,7 @@ class t_open_gate_animation : public t_handler_base, public t_counted_animation
 {
 public:
 	t_open_gate_animation(t_combat_creature& creature, t_combat_path& path, t_map_point_2d const& destination,
-	                      t_handler_1<t_combat_creature&> handler);
+                       t_handler_1<t_combat_creature&> handler);
 
 	virtual void operator()();
 

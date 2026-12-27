@@ -57,7 +57,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 	t_creature_array*                   creatures = army;
 	t_player*                           owner = army->get_owner();
 	std::vector<t_counted_ptr<t_hero> > ineligible_heroes;
-	int                                 i;
+	i32                                 i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -148,7 +148,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 		}
 		else
 		{
-			int j;
+			i32 j;
 
 			for (j = 0; j < heroes.size(); j++)
 			{
@@ -180,7 +180,7 @@ t_counted_ptr<t_creature> t_adv_coliseum::get_opponent(t_creature_stack const& h
 	if (is_human)
 		count *= get_monster_difficulty(get_map()->get_player_difficulty());
 
-	int number = static_cast<int>(count + 0.5);
+	i32 number = static_cast<i32>(count + 0.5);
 
 	if (number < 1)
 		number = 1;

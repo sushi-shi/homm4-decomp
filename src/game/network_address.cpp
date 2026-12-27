@@ -23,7 +23,7 @@ t_network_address::t_network_address(t_network_address const& other)
 t_network_address::t_network_address(t_network_protocol protocol)
 {
 	HRESULT result = CoCreateInstance(CLSID_DirectPlay8Address, 0, CLSCTX_INPROC_SERVER, IID_IDirectPlay8Address,
-	                                  reinterpret_cast<void**>(&m_address));
+                                   reinterpret_cast<void**>(&m_address));
 
 	if (FAILED(result))
 		throw t_constructor_failure<t_network_address>();
@@ -70,7 +70,7 @@ void t_network_address::set(IDirectPlay8Address* address, bool adds_reference)
 		address->AddRef();
 }
 
-bool t_network_address::set_port(int port)
+bool t_network_address::set_port(i32 port)
 {
 	DWORD value = port;
 
@@ -79,7 +79,7 @@ bool t_network_address::set_port(int port)
 
 bool t_network_address::set_host_name(std::string const& name)
 {
-	int                  length = strlen(name.c_str());
+	i32                  length = strlen(name.c_str());
 	t_owned_array<WCHAR> buffer(new WCHAR[length + 1]);
 
 	if (MultiByteToWideChar(CP_ACP, 0, name.c_str(), -1, buffer.get(), length + 1) == 0)

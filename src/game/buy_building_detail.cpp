@@ -79,7 +79,7 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	t_adventure_map* map = town->get_map();
-	int              player_number = map->get_local_player_number();
+	i32              player_number = map->get_local_player_number();
 
 	layer = bitmaps->find("requirements");
 	if (town->has(building))
@@ -102,7 +102,7 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 	t_button* button;
 
 	if (!town->has(building) && town->can_build(building) && town->can_buy(building)
-	    && town->get_owner_number() == player_number)
+     && town->get_owner_number() == player_number)
 	{
 		layer = bitmaps->find("buy_button");
 		button = new t_button(k_buy_button.get(), layer->get_rect().top_left(), this, "");
@@ -134,8 +134,8 @@ void t_buy_building_detail::cancel(t_button* button)
 
 void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 {
-	int count = 0;
-	int i;
+	i32 count = 0;
+	i32 i;
 
 	for (i = 0; i < k_material_count; i++)
 	{
@@ -145,7 +145,7 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 	if (count == 0)
 		return;
 
-	int                 number = 0;
+	i32                 number = 0;
 	t_screen_rect       rect;
 	t_screen_rect       icon_rect;
 	t_screen_rect       text_rect;

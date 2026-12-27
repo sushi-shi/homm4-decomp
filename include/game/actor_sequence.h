@@ -2,6 +2,7 @@
 #ifndef ACTOR_SEQUENCE_H
 #define ACTOR_SEQUENCE_H
 
+#include "fixed_ints.h"
 #include "copy_on_write_ptr.h"
 #include "image_sequence.h"
 #include "resource_traits.h"
@@ -22,7 +23,7 @@ public:
 
 	void add_owner_name(std::string const& name);
 	void clear_owner_names();
-	int  get_owner_name_count() const;
+	i32  get_owner_name_count() const;
 	void get_owner_names(std::vector<std::string>& names) const;
 	bool read(std::streambuf& stream);
 	void remove_owner_name(std::string const& name);

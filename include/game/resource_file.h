@@ -2,6 +2,7 @@
 #ifndef RESOURCE_FILE_H
 #define RESOURCE_FILE_H
 
+#include "fixed_ints.h"
 #include "abstract_resource_file.h"
 #include "counted_ptr.h"
 
@@ -13,7 +14,7 @@ public:
 	t_resource_file(t_counted_ptr<t_shared_file> file);
 	virtual ~t_resource_file();
 
-	virtual t_shared_ptr<std::streambuf> get_stream(int offset);
+	virtual t_shared_ptr<std::streambuf> get_stream(i32 offset);
 	virtual std::string                  get_filename();
 
 protected:

@@ -100,7 +100,7 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 {
 	t_player* player = army->get_owner();
 	bool      can_learn = false;
-	int       i;
+	i32       i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -131,21 +131,21 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 			stop_music();
 			get_dialog_sound(k_dialog_sound_treasure_chest)->play(get_sound_volume());
 
-			int result = window->run_modal();
+			i32 result = window->run_modal();
 
 			play_music(music);
 			if (result == 0)
 				player->gain(k_gold, m_gold);
 			else
 			{
-				int experience = m_gold - k_gold_minus_experience;
+				i32 experience = m_gold - k_gold_minus_experience;
 
 				army->get_creatures().add_experience(experience, frame, true);
 			}
 		}
 		else
 		{
-			int   experience = m_gold - k_gold_minus_experience;
+			i32   experience = m_gold - k_gold_minus_experience;
 			float gold_value = player->get_material_value(k_gold) * m_gold;
 			float experience_value = ai_value_of_xp(army, experience);
 
@@ -161,7 +161,7 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 
 void t_adv_treasure_chest::initialize(t_adventure_map& map)
 {
-	int roll = random(10);
+	i32 roll = random(10);
 
 	switch (roll)
 	{
@@ -193,18 +193,18 @@ void t_adv_treasure_chest::initialize(t_adventure_map& map)
 bool t_adv_treasure_chest::write(std::streambuf& stream) const
 {
 	put<t_artifact_type>(stream, m_artifact);
-	put<int>(stream, m_gold);
+	put<i32>(stream, m_gold);
 	return true;
 }
 
-bool t_adv_treasure_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_treasure_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	m_artifact = static_cast<t_artifact_type>(get<int>(stream));
-	m_gold = get<int>(stream);
+	m_artifact = static_cast<t_artifact_type>(get<i32>(stream));
+	m_gold = get<i32>(stream);
 	return true;
 }
 
-float t_adv_treasure_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_treasure_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	t_player* player = army.get_owner();
 	float     gold_value = player->get_material_value(k_gold) * 1500.0f * 0.9f;

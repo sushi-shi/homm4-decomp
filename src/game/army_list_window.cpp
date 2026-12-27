@@ -18,7 +18,7 @@
 
 #include <math.h>
 
-static int const k_max_movement = 1500; // the bar is full with 15 cells
+static i32 const k_max_movement = 1500; // the bar is full with 15 cells
 
 t_bitmap_group_cache g_army_rings("adventure.army_rings");
 
@@ -38,8 +38,8 @@ t_army_list_window::t_army_list_window(t_screen_rect const& rect, t_window* pare
 	t_bitmap_layer const* strength_image = m_bitmaps->find("mana_bar");
 	t_bitmap_layer const* frame = m_bitmaps->find("army_frame");
 	t_bitmap_layer const* highlight = m_bitmaps->find("army_frame_highlight");
-	int                   height = rect.height();
-	int                   distance = frame->get_rect().height() - 4;
+	i32                   height = rect.height();
+	i32                   distance = frame->get_rect().height() - 4;
 	t_screen_point        point(0, 0);
 
 	while (point.y + distance <= height)
@@ -48,7 +48,7 @@ t_army_list_window::t_army_list_window(t_screen_rect const& rect, t_window* pare
 		point.y += distance;
 	}
 
-	int i;
+	i32 i;
 
 	for (i = 0; i < m_items.size(); i++)
 		m_items[i].button->move_to_back();
@@ -59,7 +59,7 @@ void t_army_list_window::add_item(t_screen_point point, t_bitmap_layer const* mo
                                   t_bitmap_layer const* background)
 {
 	t_item        item;
-	int           index = m_items.size();
+	i32           index = m_items.size();
 	t_screen_rect rect;
 
 	item.army = 0;
@@ -99,7 +99,7 @@ void t_army_list_window::attach(t_scrollbar* scrollbar)
 
 void t_army_list_window::set_scrollbar()
 {
-	int limits; // 1: the first army is in sight, 2: the last
+	i32 limits; // 1: the first army is in sight, 2: the last
 
 	if (m_first_visible == 0)
 		limits = 1;
@@ -121,7 +121,7 @@ void t_army_list_window::detach()
 	m_armies = 0;
 }
 
-void t_army_list_window::inserted(int index)
+void t_army_list_window::inserted(i32 index)
 {
 	if (index < m_first_visible)
 		m_first_visible++;
@@ -134,7 +134,7 @@ void t_army_list_window::inserted(int index)
 // takes them.
 bool t_army_list_window::key_down(t_key_event event)
 {
-	int selected = m_selected; // Never read
+	i32 selected = m_selected; // Never read
 
 	if (event.check_key_event(k_key_page_up))
 	{
@@ -149,7 +149,7 @@ bool t_army_list_window::key_down(t_key_event event)
 	return t_window::key_down(event);
 }
 
-void t_army_list_window::removed(int index)
+void t_army_list_window::removed(i32 index)
 {
 	if (index <= m_first_visible && m_first_visible > 0)
 		m_first_visible--;
@@ -177,10 +177,10 @@ static t_external_string const k_text_hero("army_list_right_click_hero.misc");
 static t_external_string const k_text_creature("army_list_right_click_creature.misc");
 
 // Shows the part of the image of a bar that the value makes of the maximum.
-static void set_bar_height(int value, int maximum, t_window* bar, t_window* image, t_window* window, std::string const& text)
+static void set_bar_height(i32 value, i32 maximum, t_window* bar, t_window* image, t_window* window, std::string const& text)
 {
-	int           height = image->get_height();
-	int           bar_height = value * height / maximum;
+	i32           height = image->get_height();
+	i32           bar_height = value * height / maximum;
 	t_screen_rect rect = bar->get_screen_rect();
 
 	if (bar_height > height)
@@ -194,8 +194,8 @@ static void set_bar_height(int value, int maximum, t_window* bar, t_window* imag
 void t_army_list_window::update()
 {
 	std::string         text;
-	int                 army_index = m_first_visible;
-	int                 i = 0;
+	i32                 army_index = m_first_visible;
+	i32                 i = 0;
 	t_help_block const& help = get_help_block("shared");
 
 	while (army_index < m_armies->size() && i < m_items.size())
@@ -215,19 +215,19 @@ void t_army_list_window::update()
 			std::string hero_text;
 
 			hero_text = replace_keywords(k_text_hero, "%name", hero->get_name(false), "%level",
-			                             format_string("%i", hero->get_level()), "%class", hero->get_class_name());
+                                format_string("%i", hero->get_level()), "%class", hero->get_class_name());
 			text = replace_keywords(hero_text, "%align", get_alignment_name(hero->get_alignment()));
 		}
 		else
 			text = replace_keywords(k_text_creature, "%number", format_string("%i", leader.get_number()), "%name",
-			                        leader.get_name(false));
+                           leader.get_name(false));
 		item.portrait->set_right_click_text(text);
 		if (item.portrait->get_bitmap() != 0)
 			item.background->set_visible(false);
 		else
 			item.background->set_visible(true);
 
-		int value = army->get_movement();
+		i32 value = army->get_movement();
 
 		if (value < army->get_next_step_cost())
 			value = 0;
@@ -240,7 +240,7 @@ void t_army_list_window::update()
 		value = army->get_creatures().get_experience_value();
 		value = (log(value) - log(100.0)) * 1000.0;
 
-		int maximum = (log(18000.0) - log(100.0)) * 1000.0;
+		i32 maximum = (log(18000.0) - log(100.0)) * 1000.0;
 
 		set_bar_height(value, maximum, item.strength_bar, item.strength_image, item.strength_window, help.get_name("army_ring_strength"));
 		item.strength_image->set_right_click_text(help.get_help("army_ring_strength"));
@@ -272,9 +272,9 @@ void t_army_list_window::update()
 	set_highlight(m_selected);
 }
 
-void t_army_list_window::set_highlight(int index)
+void t_army_list_window::set_highlight(i32 index)
 {
-	int i;
+	i32 i;
 
 	m_selected = index;
 	index = m_selected - m_first_visible;
@@ -289,7 +289,7 @@ void t_army_list_window::set_highlight(int index)
 	}
 }
 
-void t_army_list_window::select(t_button* button, int index)
+void t_army_list_window::select(t_button* button, i32 index)
 {
 	if (m_armies == 0)
 		return;
@@ -299,7 +299,7 @@ void t_army_list_window::select(t_button* button, int index)
 	m_select_handler((*m_armies)[m_selected]);
 }
 
-void t_army_list_window::double_click(t_button* button, int index)
+void t_army_list_window::double_click(t_button* button, i32 index)
 {
 	if (m_armies == 0)
 		return;
@@ -308,7 +308,7 @@ void t_army_list_window::double_click(t_button* button, int index)
 	m_double_click_handler((*m_armies)[index + m_first_visible]);
 }
 
-void t_army_list_window::on_scroll(t_scrollbar* scrollbar, int position)
+void t_army_list_window::on_scroll(t_scrollbar* scrollbar, i32 position)
 {
 	if (m_first_visible == position)
 		return;
@@ -323,7 +323,7 @@ void t_army_list_window::select_army(t_army* army)
 	if (m_selected >= 0 && (*m_armies)[m_selected].get() == army)
 		return;
 
-	int i = m_armies->size();
+	i32 i = m_armies->size();
 
 	while (i-- != 0)
 	{
@@ -344,7 +344,7 @@ void t_army_list_window::select_army(t_army* army)
 	set_highlight(i);
 }
 
-void t_army_list_window::set_first_visible(int index)
+void t_army_list_window::set_first_visible(i32 index)
 {
 	if (index < 0)
 		index = 0;
@@ -356,9 +356,9 @@ void t_army_list_window::set_first_visible(int index)
 
 // Works only forwards: size() is unsigned, so a distance below 0 ends the loop after one step,
 // whether that army sleeps or not. The only caller moves by 1.
-void t_army_list_window::move_selection_over_sleepers(int distance, bool wrap)
+void t_army_list_window::move_selection_over_sleepers(i32 distance, bool wrap)
 {
-	int     moved = 0;
+	i32     moved = 0;
 	t_army* army = 0;
 
 	do
@@ -369,12 +369,12 @@ void t_army_list_window::move_selection_over_sleepers(int distance, bool wrap)
 	select(0, m_selected - m_first_visible);
 }
 
-t_army* t_army_list_window::move_selection(int distance, bool wrap)
+t_army* t_army_list_window::move_selection(i32 distance, bool wrap)
 {
 	if (!m_armies || m_armies->empty())
 		return 0;
 
-	int index = m_selected + distance;
+	i32 index = m_selected + distance;
 
 	if (index < 0)
 	{

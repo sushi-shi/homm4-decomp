@@ -23,14 +23,14 @@
 namespace
 {
 	// A square of the window has this many pixels in each direction, as a power of 2.
-	int const k_view_cell_shift = 5;
-	int const k_view_cell_size = 1 << k_view_cell_shift;
+	i32 const k_view_cell_shift = 5;
+	i32 const k_view_cell_size = 1 << k_view_cell_shift;
 
-	int greatest_common_divisor(int left, int right)
+	i32 greatest_common_divisor(i32 left, i32 right)
 	{
 		while (right != 0)
 		{
-			int remainder = left % right;
+			i32 remainder = left % right;
 
 			left = right;
 			right = remainder;
@@ -50,9 +50,9 @@ namespace
 	class t_bitmap16_scaler
 	{
 	public:
-		t_bitmap16_scaler(t_abstract_bitmap<unsigned short> const& source, t_screen_point const& size);
+		t_bitmap16_scaler(t_abstract_bitmap<u16> const& source, t_screen_point const& size);
 
-		std::auto_ptr<t_abstract_bitmap<unsigned short> > operator()();
+		std::auto_ptr<t_abstract_bitmap<u16> > operator()();
 
 	private:
 		struct t_work_pixel
@@ -62,26 +62,26 @@ namespace
 			{
 			}
 
-			unsigned long red;
-			unsigned long green;
-			unsigned long blue;
+			u32 red;
+			u32 green;
+			u32 blue;
 		};
 
-		void accumulate_src_row(unsigned short const* src, int height);
-		void fill_dest_row(unsigned short* dest);
+		void accumulate_src_row(u16 const* src, i32 height);
+		void fill_dest_row(u16* dest);
 
-		t_abstract_bitmap<unsigned short> const& m_source;
+		t_abstract_bitmap<u16> const& m_source;
 		t_screen_point const&                    m_dest_size;
 		t_screen_point                           m_source_size;
 		t_screen_point                           m_divisor;
 		t_screen_point                           m_source_step; // the size of a pixel of the source on the grid
 		t_screen_point                           m_dest_step;
-		int                                      m_dest_area;
+		i32                                      m_dest_area;
 		t_screen_point                           m_grid_size;
 		std::vector<t_work_pixel>                m_work_row; // the sums for a row of the result
 	};
 
-	t_bitmap16_scaler::t_bitmap16_scaler(t_abstract_bitmap<unsigned short> const& source, t_screen_point const& size)
+	t_bitmap16_scaler::t_bitmap16_scaler(t_abstract_bitmap<u16> const& source, t_screen_point const& size)
 		: m_source(source), m_dest_size(size), m_source_size(m_source.get_width(), m_source.get_height()),
 		  m_divisor(greatest_common_divisor(m_source_size.x, m_dest_size.x),
 	                greatest_common_divisor(m_source_size.y, m_dest_size.y)),
@@ -96,15 +96,15 @@ namespace
 		assert(m_grid_size.y == m_dest_step.y * m_dest_size.y);
 	}
 
-	std::auto_ptr<t_abstract_bitmap<unsigned short> > t_bitmap16_scaler::operator()()
+	std::auto_ptr<t_abstract_bitmap<u16> > t_bitmap16_scaler::operator()()
 	{
-		std::auto_ptr<t_abstract_bitmap<unsigned short> > result(new t_memory_bitmap<unsigned short>(m_dest_size.x, m_dest_size.y));
-		unsigned short*                                   dest = result->get_data_ptr();
-		int                                               y = 0;
-		int                                               dest_y = 0;
-		unsigned short const*                             source;
-		int                                               next_y;
-		int                                               height;
+		std::auto_ptr<t_abstract_bitmap<u16> > result(new t_memory_bitmap<u16>(m_dest_size.x, m_dest_size.y));
+		u16*                                   dest = result->get_data_ptr();
+		i32                                               y = 0;
+		i32                                               dest_y = 0;
+		u16 const*                             source;
+		i32                                               next_y;
+		i32                                               height;
 
 		for (source = m_source.get_data_ptr(); y < m_grid_size.y; y = next_y, source = m_source.advance_line(source))
 		{
@@ -125,21 +125,21 @@ namespace
 		return result;
 	}
 
-	void t_bitmap16_scaler::accumulate_src_row(unsigned short const* src, int height)
+	void t_bitmap16_scaler::accumulate_src_row(u16 const* src, i32 height)
 	{
-		int           dest_x = 0;
+		i32           dest_x = 0;
 		t_work_pixel* work_pixel = m_work_row.begin();
-		int           x = 0;
-		int           next_x;
-		int           width;
+		i32           x = 0;
+		i32           next_x;
+		i32           width;
 
-		for (unsigned short const* pixel = src; x < m_grid_size.x; x = next_x, pixel++)
+		for (u16 const* pixel = src; x < m_grid_size.x; x = next_x, pixel++)
 		{
 			next_x = x + m_source_step.x;
 
-			int red = red_channel(*pixel) * height;
-			int green = green_channel(*pixel) * height;
-			int blue = blue_channel(*pixel) * height;
+			i32 red = red_channel(*pixel) * height;
+			i32 green = green_channel(*pixel) * height;
+			i32 blue = blue_channel(*pixel) * height;
 
 			while (next_x > dest_x + m_dest_step.x)
 			{
@@ -163,17 +163,17 @@ namespace
 		}
 	}
 
-	void t_bitmap16_scaler::fill_dest_row(unsigned short* dest)
+	void t_bitmap16_scaler::fill_dest_row(u16* dest)
 	{
-		unsigned short* pixel = dest;
+		u16* pixel = dest;
 		t_work_pixel*   work_pixel;
 
 		for (work_pixel = m_work_row.begin(); work_pixel != m_work_row.end(); work_pixel++)
 		{
 			t_work_pixel& sum = *work_pixel;
-			unsigned char red = sum.red / m_dest_area;
-			unsigned char green = sum.green / m_dest_area;
-			unsigned char blue = sum.blue / m_dest_area;
+			u8 red = sum.red / m_dest_area;
+			u8 green = sum.green / m_dest_area;
+			u8 blue = sum.blue / m_dest_area;
 
 			*pixel = convert_to_16_bit(t_pixel_24(red, green, blue));
 			pixel++;
@@ -183,8 +183,8 @@ namespace
 		}
 	}
 
-	inline std::auto_ptr<t_abstract_bitmap<unsigned short> > scale_bitmap16(t_abstract_bitmap<unsigned short> const& source,
-	                                                                        t_screen_point const&                    size)
+	inline std::auto_ptr<t_abstract_bitmap<u16> > scale_bitmap16(t_abstract_bitmap<u16> const& source,
+                                                              t_screen_point const&                    size)
 	{
 		t_bitmap16_scaler scaler(source, size);
 
@@ -213,7 +213,7 @@ t_battlefield_window::t_battlefield_window(t_screen_point const& position, t_win
 	rect -= t_screen_point(0, battlefield->get_base_height());
 	if (size == terrain_size)
 	{
-		m_background.reset(new t_memory_bitmap<unsigned short>(size.x, size.y));
+		m_background.reset(new t_memory_bitmap<u16>(size.x, size.y));
 		if (draw_ground)
 			draw_terrain<t_battlefield_terrain_map const&>(terrain_map, 0, rect, *m_background, t_screen_point(0, 0), false);
 		if (!preset_maps.empty())
@@ -221,7 +221,7 @@ t_battlefield_window::t_battlefield_window(t_screen_point const& position, t_win
 	}
 	else
 	{
-		t_memory_bitmap<unsigned short> bitmap(terrain_size.x, terrain_size.y);
+		t_memory_bitmap<u16> bitmap(terrain_size.x, terrain_size.y);
 
 		if (draw_ground)
 			draw_terrain<t_battlefield_terrain_map const&>(terrain_map, 0, rect, bitmap, t_screen_point(0, 0), false);
@@ -257,7 +257,7 @@ t_battlefield_window::~t_battlefield_window()
 // no square into parts of one cell or a few. So of most cracks and of many bushes on the ground
 // only the corner at the back shows. The rest hinders nobody: is_blocked() passes over what lies
 // flat.
-static void remove_underlays(t_battlefield& battlefield, t_abstract_bitmap<unsigned short>& bitmap)
+static void remove_underlays(t_battlefield& battlefield, t_abstract_bitmap<u16>& bitmap)
 {
 	t_combat_object_list::iterator position = battlefield.objects_begin();
 	t_combat_object_list::iterator end = battlefield.objects_end();
@@ -293,9 +293,9 @@ void t_battlefield_window::remove_underlays()
 }
 
 void t_battlefield_window::draw_preset_background_onto(
-	std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, t_abstract_bitmap<unsigned short>* bitmap)
+	std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, t_abstract_bitmap<u16>* bitmap)
 {
-	for (int i = 0; i < preset_maps.size(); i++)
+	for (i32 i = 0; i < preset_maps.size(); i++)
 	{
 		t_bitmap_layer& backdrop = preset_maps[i]->get_backdrop();
 
@@ -332,12 +332,12 @@ static void insert_in_draw_order(t_battlefield& battlefield, t_abstract_combat_o
 	t_combat_object_list::iterator object_position;
 	t_combat_object_list::iterator other_position;
 	t_combat_object_list::iterator objects_end;
-	int                            depth = object->get_depth();
+	i32                            depth = object->get_depth();
 
 	for (position = list.begin(); position != end; position++)
 	{
 		t_abstract_combat_object* other = *position;
-		int                       other_depth = other->get_depth();
+		i32                       other_depth = other->get_depth();
 
 		if (other_depth < depth)
 			break;
@@ -447,7 +447,7 @@ void t_battlefield_window::paint(t_paint_surface& surface)
 	surface.draw(*m_background);
 
 	t_screen_rect                                    rect = surface.get_rect();
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
+	t_shared_ptr<t_abstract_bitmap<u16> > bitmap = surface.get_bitmap();
 	t_combat_object_list                             shadow_list;
 	t_combat_object_list                             list;
 	t_screen_rect                                    view_rect;
@@ -567,11 +567,11 @@ void t_battlefield_window::show_combat_grid(bool show)
 			terrain = k_terrain_water;
 
 		t_combat_grid_colors const& colors = get_combat_grid_colors(terrain, location.on_bridge);
-		int                         size = m_battlefield->get_size();
+		i32                         size = m_battlefield->get_size();
 		t_combat_area_shader_map    map(size);
-		unsigned char               color_numbers[2];
+		u8               color_numbers[2];
 
-		for (unsigned int i = 0; i < 2; i++)
+		for (u32 i = 0; i < 2; i++)
 		{
 			if (colors.colors[i].is_transparent)
 				color_numbers[i] = 0;
@@ -593,7 +593,7 @@ void t_battlefield_window::show_combat_grid(bool show)
 				if (cell.has_no_grid())
 					continue;
 
-				int index = (point.row + point.column) & 1;
+				i32 index = (point.row + point.column) & 1;
 
 				map.set(point, color_numbers[index]);
 			}

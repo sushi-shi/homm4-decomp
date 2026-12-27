@@ -10,14 +10,14 @@
 namespace
 {
 
-unsigned long const k_minimum_free_list_size = 2000 * 1024;
+u32 const k_minimum_free_list_size = 2000 * 1024;
 
 // How many bytes the unused objects may keep.
-static unsigned long g_maximum_size = get_total_physical_memory() / 8 < k_minimum_free_list_size
+static u32 g_maximum_size = get_total_physical_memory() / 8 < k_minimum_free_list_size
 	? k_minimum_free_list_size
 	: get_total_physical_memory() / 8;
 
-unsigned int g_free_list_cache_size = 0;
+u32 g_free_list_cache_size = 0;
 
 bool g_list_destroyed = false;
 

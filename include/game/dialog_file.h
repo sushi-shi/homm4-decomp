@@ -6,6 +6,7 @@
 #include <time.h>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "button_group.h"
 #include "cached_ptr.h"
@@ -41,9 +42,9 @@ protected:
 	void cancel_click(t_button* button);
 	void create_buttons(t_window* parent, t_screen_point offset);
 	void create_title(std::string const& title);
-	void double_click(t_button* button, int number);
-	void file_scroll(t_scrollbar* scrollbar, int position);
-	void file_selected(t_button* button, int number);
+	void double_click(t_button* button, i32 number);
+	void file_scroll(t_scrollbar* scrollbar, i32 position);
+	void file_selected(t_button* button, i32 number);
 	// Ends the dialog with the selected file.
 	virtual void finish() = 0;
 	void         read_directory(std::string const& path);
@@ -58,8 +59,8 @@ protected:
 	std::vector<t_file_dialog_data> m_files;
 	std::string                     m_directory;
 	t_scrollbar*                    m_scrollbar;
-	int                             m_selected_file;
-	int                             m_first_file; // in the first line
+	i32                             m_selected_file;
+	i32                             m_first_file; // in the first line
 };
 
 #endif

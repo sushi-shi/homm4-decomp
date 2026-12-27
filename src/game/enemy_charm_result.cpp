@@ -66,7 +66,7 @@ void show_enemy_charm_result(bool is_charm, t_hero* hero, t_creature_array const
 		dialog->set_title(k_enemy_diplomacy_result_title);
 		dialog->set_text(replacer(k_enemy_diplomacy_result));
 	}
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (creatures[i].get_number() > 0)
 			dialog->add_creature(creatures[i].get_creature_type(), -creatures[i].get_number(), false);

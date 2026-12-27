@@ -10,8 +10,8 @@
 #include "string_insensitive_compare.h"
 #include "text_edit_window.h"
 
-static int const k_width = 300;
-static int const k_height = 50;
+static i32 const k_width = 300;
+static i32 const k_height = 50;
 
 namespace
 {
@@ -194,7 +194,7 @@ void t_dialog_cheat::cheat_input_finished(t_text_edit_window* window)
 		do_cheat(k_cheat_old_man_jack);
 }
 
-void t_dialog_cheat::do_cheat(int command)
+void t_dialog_cheat::do_cheat(i32 command)
 {
 	m_map->set_cheater(true);
 	m_window->menu_click(command);

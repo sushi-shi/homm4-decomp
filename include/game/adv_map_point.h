@@ -3,6 +3,7 @@
 #define ADV_MAP_POINT_H
 
 #include <functional>
+#include "fixed_ints.h"
 #include "map_point_2d.h"
 #include "map_point_3d.h"
 #include "streambuf_operators.h"
@@ -13,11 +14,11 @@ struct t_level_map_point_2d : public t_map_point_2d
 		: level(0)
 	{
 	}
-	t_level_map_point_2d(int new_row, int new_column, int new_level)
+	t_level_map_point_2d(i32 new_row, i32 new_column, i32 new_level)
 		: t_map_point_2d(new_row, new_column), level(new_level)
 	{
 	}
-	t_level_map_point_2d(t_map_point_2d const& point, int new_level)
+	t_level_map_point_2d(t_map_point_2d const& point, i32 new_level)
 		: t_map_point_2d(point), level(new_level)
 	{
 	}
@@ -34,7 +35,7 @@ struct t_level_map_point_2d : public t_map_point_2d
 		return *this;
 	}
 
-	int level;
+	i32 level;
 };
 
 inline bool operator==(t_level_map_point_2d const& left, t_level_map_point_2d const& right)
@@ -84,12 +85,12 @@ inline t_level_map_point_2d operator-(t_level_map_point_2d const& left, t_level_
 // The same with the height above the ground.
 struct t_level_map_point_3d : public t_map_point_3d
 {
-	t_level_map_point_3d(t_level_map_point_2d const& point, int new_height)
+	t_level_map_point_3d(t_level_map_point_2d const& point, i32 new_height)
 		: t_map_point_3d(point, new_height), level(point.level)
 	{
 	}
 
-	int level;
+	i32 level;
 };
 
 struct t_adv_map_point : public t_level_map_point_2d
@@ -101,7 +102,7 @@ struct t_adv_map_point : public t_level_map_point_2d
 		: t_level_map_point_2d(point), on_bridge(new_on_bridge)
 	{
 	}
-	t_adv_map_point(int new_row, int new_column, int new_level, bool new_on_bridge)
+	t_adv_map_point(i32 new_row, i32 new_column, i32 new_level, bool new_on_bridge)
 	{
 		row = new_row;
 		column = new_column;
@@ -158,18 +159,18 @@ inline t_adv_map_point operator-(t_adv_map_point const& left, t_level_map_point_
 // if it is on a bridge.
 inline std::streambuf& operator<<(std::streambuf& stream, t_adv_map_point const& point)
 {
-	put<long>(stream, point.row);
-	put<long>(stream, point.column);
-	put<long>(stream, point.level);
+	put<i32>(stream, point.row);
+	put<i32>(stream, point.column);
+	put<i32>(stream, point.level);
 	put(stream, point.on_bridge);
 	return stream;
 }
 
 inline std::streambuf& operator>>(std::streambuf& stream, t_adv_map_point& point)
 {
-	point.row = get<long>(stream);
-	point.column = get<long>(stream);
-	point.level = get<long>(stream);
+	point.row = get<i32>(stream);
+	point.column = get<i32>(stream);
+	point.level = get<i32>(stream);
 	point.on_bridge = get<bool>(stream);
 	return stream;
 }

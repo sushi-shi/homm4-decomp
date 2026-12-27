@@ -3,6 +3,7 @@
 #ifndef SIMPLE_ADV_OBJECT_IMAGE_H
 #define SIMPLE_ADV_OBJECT_IMAGE_H
 
+#include "fixed_ints.h"
 #include "adv_object_image.h"
 #include "image_sequence.h"
 
@@ -26,14 +27,14 @@ public:
 	}
 	t_simple_adv_object_image_base(t_simple_adv_object_image_base const& other);
 
-	virtual int            get_frame_count() const;
+	virtual i32            get_frame_count() const;
 	virtual t_screen_point get_offset() const;
 	virtual t_screen_rect  get_rect() const;
-	virtual t_screen_rect  get_rect(int frame_num) const;
-	virtual unsigned short get_sequence_type() const;
+	virtual t_screen_rect  get_rect(i32 frame_num) const;
+	virtual u16 get_sequence_type() const;
 	virtual t_screen_rect  get_shadow_rect() const;
-	virtual t_screen_rect  get_shadow_rect(int frame_num) const;
-	virtual bool           hit_test(int frame_num, t_screen_point const& point) const;
+	virtual t_screen_rect  get_shadow_rect(i32 frame_num) const;
+	virtual bool           hit_test(i32 frame_num, t_screen_point const& point) const;
 	virtual void           toggle_base_frame_draw(bool draw);
 
 protected:
@@ -55,7 +56,7 @@ t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::t_simple_adv_obje
 }
 
 template <class t_base, class t_derived, class t_sequence>
-int t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::get_frame_count() const
+i32 t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::get_frame_count() const
 {
 	return m_sequence.get_frame_count();
 }
@@ -73,13 +74,13 @@ t_screen_rect t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::get
 }
 
 template <class t_base, class t_derived, class t_sequence>
-t_screen_rect t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::get_rect(int frame_num) const
+t_screen_rect t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::get_rect(i32 frame_num) const
 {
 	return m_sequence.get_rect(frame_num);
 }
 
 template <class t_base, class t_derived, class t_sequence>
-unsigned short t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::get_sequence_type() const
+u16 t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::get_sequence_type() const
 {
 	return m_sequence.get_sequence_type();
 }
@@ -91,13 +92,13 @@ t_screen_rect t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::get
 }
 
 template <class t_base, class t_derived, class t_sequence>
-t_screen_rect t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::get_shadow_rect(int frame_num) const
+t_screen_rect t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::get_shadow_rect(i32 frame_num) const
 {
 	return m_sequence.get_shadow_rect(frame_num);
 }
 
 template <class t_base, class t_derived, class t_sequence>
-bool t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::hit_test(int frame_num, t_screen_point const& point) const
+bool t_simple_adv_object_image_base<t_base, t_derived, t_sequence>::hit_test(i32 frame_num, t_screen_point const& point) const
 {
 	return m_sequence.hit_test(frame_num, point);
 }
@@ -120,7 +121,7 @@ class t_simple_adv_object_image_24
 public:
 	virtual void get_frames(t_bitmap_group_24& frames) const;
 	bool         read(std::streambuf& stream);
-	bool         read_version(std::streambuf& stream, int version);
+	bool         read_version(std::streambuf& stream, i32 version);
 	// Moves the top left corner of the frames to (0, 0).
 	bool         set_frames(t_bitmap_group_24 const& frames);
 	bool         set_frames(t_bitmap_group_24 const& frames, t_screen_point const& offset);
@@ -140,12 +141,12 @@ public:
 	}
 
 	// An opacity of 15 covers what is there.
-	virtual void draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-	                     t_screen_point const& point, int opacity) const;
-	virtual void draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const;
-	virtual void draw_shadow_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-	                            t_screen_point const& point) const;
-	virtual void draw_shadow_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const;
+	virtual void draw_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                      t_screen_point const& point, i32 opacity) const;
+	virtual void draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const;
+	virtual void draw_shadow_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                             t_screen_point const& point) const;
+	virtual void draw_shadow_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const;
 };
 
 #endif

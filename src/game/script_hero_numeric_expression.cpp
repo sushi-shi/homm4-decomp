@@ -7,48 +7,48 @@
 #include "script_targeting.h"
 #include "streambuf_operators.h"
 
-int t_script_hero_experience_level::evaluate(t_expression_context_hero const& context) const
+i32 t_script_hero_experience_level::evaluate(t_expression_context_hero const& context) const
 {
 	t_hero const* hero = select_hero_by_target(get_target(), 0, context.hero, context.army, context.other_army);
 
 	return hero != 0 ? hero->get_level() : 0;
 }
 
-int t_script_hero_experience_level::evaluate(t_expression_context_town const& context) const
+i32 t_script_hero_experience_level::evaluate(t_expression_context_town const& context) const
 {
 	t_hero const* hero = select_hero_by_target(get_target(), context.army, 0, 0, context.other_army);
 
 	return hero != 0 ? hero->get_level() : 0;
 }
 
-int t_script_hero_experience_level::evaluate(t_expression_context_object const& context) const
+i32 t_script_hero_experience_level::evaluate(t_expression_context_object const& context) const
 {
 	assert(false);
 	return 0;
 }
 
-int t_script_hero_experience_level::evaluate(t_expression_context_army const& context) const
+i32 t_script_hero_experience_level::evaluate(t_expression_context_army const& context) const
 {
 	t_hero const* hero = select_hero_by_target(get_target(), 0, 0, context.army, context.other_army);
 
 	return hero != 0 ? hero->get_level() : 0;
 }
 
-int t_script_hero_experience_level::evaluate(t_expression_context_global const& context) const
+i32 t_script_hero_experience_level::evaluate(t_expression_context_global const& context) const
 {
 	assert(false);
 	return 0;
 }
 
-bool t_script_hero_skill_mastery::read_from_map(std::streambuf& stream, int version)
+bool t_script_hero_skill_mastery::read_from_map(std::streambuf& stream, i32 version)
 {
 	if (!t_script_hero_numeric_expression::read_from_map(stream, version))
 		return false;
-	m_skill_type = static_cast<t_skill_type>(get<unsigned char>(stream));
+	m_skill_type = static_cast<t_skill_type>(get<u8>(stream));
 	return m_skill_type >= 0 && m_skill_type < k_skill_type_count;
 }
 
-bool t_script_hero_skill_mastery::read(std::streambuf& stream, int version)
+bool t_script_hero_skill_mastery::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_hero_numeric_expression::read(stream, version))
 		return false;
@@ -64,34 +64,34 @@ bool t_script_hero_skill_mastery::write(std::streambuf& stream) const
 	return true;
 }
 
-int t_script_hero_skill_mastery::evaluate(t_expression_context_hero const& context) const
+i32 t_script_hero_skill_mastery::evaluate(t_expression_context_hero const& context) const
 {
 	t_hero const* hero = select_hero_by_target(get_target(), 0, context.hero, context.army, context.other_army);
 
 	return hero != 0 ? hero->get_skill(get_skill_type()) : 0;
 }
 
-int t_script_hero_skill_mastery::evaluate(t_expression_context_town const& context) const
+i32 t_script_hero_skill_mastery::evaluate(t_expression_context_town const& context) const
 {
 	t_hero const* hero = select_hero_by_target(get_target(), context.army, 0, 0, context.other_army);
 
 	return hero != 0 ? hero->get_skill(get_skill_type()) : 0;
 }
 
-int t_script_hero_skill_mastery::evaluate(t_expression_context_object const& context) const
+i32 t_script_hero_skill_mastery::evaluate(t_expression_context_object const& context) const
 {
 	assert(false);
 	return 0;
 }
 
-int t_script_hero_skill_mastery::evaluate(t_expression_context_army const& context) const
+i32 t_script_hero_skill_mastery::evaluate(t_expression_context_army const& context) const
 {
 	t_hero const* hero = select_hero_by_target(get_target(), 0, 0, context.army, context.other_army);
 
 	return hero != 0 ? hero->get_skill(get_skill_type()) : 0;
 }
 
-int t_script_hero_skill_mastery::evaluate(t_expression_context_global const& context) const
+i32 t_script_hero_skill_mastery::evaluate(t_expression_context_global const& context) const
 {
 	assert(false);
 	return 0;

@@ -2,13 +2,14 @@
 #ifndef BATTLEFIELD_SIZE_H
 #define BATTLEFIELD_SIZE_H
 
+#include "fixed_ints.h"
 #include "map_point_2d.h"
 #include "screen_point.h"
 #include "tile_size.h"
 
-int const k_battlefield_width = 1180; // of the part that one sees, in pixels of the largest view
-int const k_battlefield_height = 1024;
-int const k_combat_tile_height = 16; // of a cell, which is twice as wide
+i32 const k_battlefield_width = 1180; // of the part that one sees, in pixels of the largest view
+i32 const k_battlefield_height = 1024;
+i32 const k_combat_tile_height = 16; // of a cell, which is twice as wide
 
 static t_screen_point const k_battlefield_size(k_battlefield_width, k_battlefield_height);
 static t_screen_point const k_battlefield_tile_size(64, 32); // Unused

@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "adv_object_type.h"
 #include "cached_ptr.h"
@@ -87,7 +88,7 @@ public:
 		m_sound = sound;
 	}
 
-	void set_former_volume(int volume)
+	void set_former_volume(i32 volume)
 	{
 		m_former_volume = volume;
 	}
@@ -99,7 +100,7 @@ public:
 	{
 		return m_position;
 	}
-	int get_former_volume() const
+	i32 get_former_volume() const
 	{
 		return m_former_volume;
 	}
@@ -116,7 +117,7 @@ private:
 	t_adventure_object const&      m_owner;
 	t_level_map_point_2d           m_position;
 	t_counted_ptr<t_playing_sound> m_sound;
-	int                            m_former_volume; // while the game is minimized
+	i32                            m_former_volume; // while the game is minimized
 };
 
 void                  close_active_sounds();
@@ -126,12 +127,12 @@ t_cached_ptr<t_sound> get_dialog_sound(t_dialog_sound_type type);
 void                  handle_adventure_sound_minimization(bool minimized);
 // Returns 0 if the object plays a sound already, or if the game cannot play this one.
 t_counted_ptr<t_managed_sound> play_adventure_sound(t_adventure_object const& owner, t_cached_ptr<t_sound> sound,
-                                                    t_level_map_point_2d const& position, int volume, bool fade_in);
+                                                    t_level_map_point_2d const& position, i32 volume, bool fade_in);
 // Ends the sound that the object plays as long as it is near.
 void stop_owner_sound(t_adventure_object const* object);
 // Plays the sounds of the objects near the point and ends those that are too far away.
 void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map);
 // Returns the square of the distance, or 0 on another level.
-int update_sound(t_level_map_point_2d point, t_managed_sound* sound, bool at_once);
+i32 update_sound(t_level_map_point_2d point, t_managed_sound* sound, bool at_once);
 
 #endif

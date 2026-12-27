@@ -2,6 +2,7 @@
 #ifndef SPELL_SPARKS_H
 #define SPELL_SPARKS_H
 
+#include "fixed_ints.h"
 #include "combat_creature_list.h"
 #include "combat_spell.h"
 #include "direction.h"
@@ -17,21 +18,21 @@ public:
 
 	virtual bool            begin_casting();
 	virtual void            begin_remote_casting(std::list<t_combat_target> const& targets);
-	virtual bool            cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
-	                                bool mirrored);
+	virtual bool            cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, i32 power,
+                                 bool mirrored);
 	virtual void            execute(t_combat_creature& target);
-	virtual void            execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power);
+	virtual void            execute_mirror_spell(t_counted_ptr<t_combat_creature> target, i32 power);
 	virtual t_action_list   generate_combat_ai_action_list(t_combat_ai& ai);
 	virtual double          get_cancel_weight(t_combat_creature const& target) const;
 	virtual void            initiate_remote_casting();
 	virtual t_mouse_window* mouse_move(t_screen_point const& point, std::string& help_text);
 	virtual bool            left_click(t_screen_point const& point);
-	virtual int             get_value(t_combat_creature* target) const;
+	virtual i32             get_value(t_combat_creature* target) const;
 
 protected:
 	void begin_attack(t_combat_creature& creature);
-	void cast(t_counted_ptr<t_combat_creature> caster, t_direction direction, int power, t_combat_creature_list const& targets,
-	          bool mirrored);
+	void cast(t_counted_ptr<t_combat_creature> caster, t_direction direction, i32 power, t_combat_creature_list const& targets,
+           bool mirrored);
 	void move_to_attack(t_map_point_2d const& position);
 
 	t_map_point_2d                   m_destination; // where the caster goes first

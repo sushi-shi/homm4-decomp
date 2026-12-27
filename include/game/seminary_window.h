@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "button_group.h"
@@ -31,8 +32,8 @@ public:
 	// The other army may be 0. In a town the first one is the garrison and the
 	// other one the visiting army.
 	t_seminary_window(t_creature_array* army, t_creature_array* other_army, t_stationary_adventure_object const& object,
-	                  std::string const& name, std::vector<t_skill_type> const& skill_types, t_window* parent,
-	                  t_adventure_frame* frame);
+                   std::string const& name, std::vector<t_skill_type> const& skill_types, t_window* parent,
+                   t_adventure_frame* frame);
 
 	virtual void close_dialog();
 
@@ -43,17 +44,17 @@ protected:
 	};
 
 	void buy_clicked(t_button* button);
-	void choose_skill(t_button* button, int index);
+	void choose_skill(t_button* button, i32 index);
 	void close_clicked(t_button* button);
 	void create_background();
 	void create_buttons();
 	void create_rings();
 	void create_skill_buttons();
-	void create_skill_toggle_button(t_screen_rect rect, t_skill skill, t_window* parent, int index);
+	void create_skill_toggle_button(t_screen_rect rect, t_skill skill, t_window* parent, i32 index);
 	void enable_learn(bool enabled);
 	// The skill itself, or one that the hero must learn before it.
 	t_skill get_learnable_skill(t_hero& hero, t_skill skill);
-	void    hero_selection_change(t_creature_array_window* window, int index);
+	void    hero_selection_change(t_creature_array_window* window, i32 index);
 	void    select_skills(t_hero& hero);
 	void    set_text();
 
@@ -63,16 +64,16 @@ protected:
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;
 	t_button*                            m_buy_button;
 	t_text_window*                       m_price_window;
-	int                                  m_price;
+	i32                                  m_price;
 	t_skill                              m_skills[k_skill_count]; // what the selected hero would learn
 	t_creature_array                     m_army_heroes;
-	int                                  m_funds;
+	i32                                  m_funds;
 	t_player*                            m_player;
 	t_hero*                              m_hero; // the selected one or 0
 	t_counted_ptr<t_toggle_button>       m_skill_buttons[k_skill_count];
 	t_button_group                       m_skill_button_group;
 	t_cached_ptr<t_bitmap_group>         m_skill_frames;
-	int                                  m_skill_index;
+	i32                                  m_skill_index;
 	t_counted_ptr<t_text_window>         m_skill_texts[k_skill_count];
 	std::vector<t_skill_type>            m_skill_types; // that are taught here
 	t_creature_array_window*             m_army_window;

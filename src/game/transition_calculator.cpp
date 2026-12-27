@@ -29,14 +29,14 @@ public:
 	t_full_terrain_type()
 	{
 	}
-	t_full_terrain_type(t_terrain_type type, int subtype)
+	t_full_terrain_type(t_terrain_type type, i32 subtype)
 		: m_type(type), m_subtype(subtype)
 	{
 		assert(m_type >= 0 && m_type < k_terrain_count);
 		assert(m_subtype >= 0 && m_subtype < get_terrain_subtype_count(m_type));
 	}
 
-	int get_subtype() const
+	i32 get_subtype() const
 	{
 		return m_subtype;
 	}
@@ -51,7 +51,7 @@ public:
 
 private:
 	t_terrain_type m_type;
-	int            m_subtype;
+	i32            m_subtype;
 };
 
 inline bool operator==(t_full_terrain_type const& left, t_full_terrain_type const& right)
@@ -78,21 +78,21 @@ t_terrain_type const k_evaluation_order[k_terrain_count] = {
 
 // The sets of masks stand in four groups, in the order of the names in transitions.cpp. The sets of
 // a group differ only in the shape of the edge.
-int const k_mask_sets_per_group = 5;
-int const k_first_water_to_land_set = 0;
-int const k_first_land_to_water_set = k_mask_sets_per_group;
-int const k_first_road_set = 2 * k_mask_sets_per_group;
-int const k_first_land_set = 3 * k_mask_sets_per_group;
+i32 const k_mask_sets_per_group = 5;
+i32 const k_first_water_to_land_set = 0;
+i32 const k_first_land_to_water_set = k_mask_sets_per_group;
+i32 const k_first_road_set = 2 * k_mask_sets_per_group;
+i32 const k_first_land_set = 3 * k_mask_sets_per_group;
 
-int const k_half_tile_width = k_adventure_tile_width / 2;
-int const k_half_tile_height = k_adventure_tile_height / 2;
+i32 const k_half_tile_width = k_adventure_tile_width / 2;
+i32 const k_half_tile_height = k_adventure_tile_height / 2;
 
-int const k_tile_code_count = 256; // the other codes stand for corners
-int const k_corner_count = 4;
+i32 const k_tile_code_count = 256; // the other codes stand for corners
+i32 const k_corner_count = 4;
 
 // The numbers of the masks by the codes of the transitions.
-std::vector<unsigned char> g_transition_ids[k_tile_code_count];
-unsigned char              g_corner_transitions[k_corner_count];
+std::vector<u8> g_transition_ids[k_tile_code_count];
+u8              g_corner_transitions[k_corner_count];
 
 // The numbers of the transitions around a tile, of one byte for each kind of terrain.
 class t_terrain_mask_code_array
@@ -102,13 +102,13 @@ public:
 	{
 		memset(m_codes, 0, sizeof(m_codes));
 	}
-	unsigned char& operator[](t_full_terrain_type type)
+	u8& operator[](t_full_terrain_type type)
 	{
 		return m_codes[type.get_type()][type.get_subtype()];
 	}
 
 private:
-	unsigned char m_codes[k_terrain_count][2];
+	u8 m_codes[k_terrain_count][2];
 };
 
 class t_road_mask_code_array
@@ -118,14 +118,14 @@ public:
 	{
 		memset(m_codes, 0, sizeof(m_codes));
 	}
-	unsigned char& operator[](t_road_type index)
+	u8& operator[](t_road_type index)
 	{
 		assert(index >= 0 && index < k_road_type_count);
 		return m_codes[index];
 	}
 
 private:
-	unsigned char m_codes[k_road_type_count];
+	u8 m_codes[k_road_type_count];
 };
 
 class t_shroud_mask_code_array
@@ -135,14 +135,14 @@ public:
 	{
 		memset(m_codes, 0, sizeof(m_codes));
 	}
-	unsigned char& operator[](t_tile_visibility index)
+	u8& operator[](t_tile_visibility index)
 	{
 		assert(index >= 0 && index < k_tile_visibility_count);
 		return m_codes[index];
 	}
 
 private:
-	unsigned char m_codes[k_tile_visibility_count];
+	u8 m_codes[k_tile_visibility_count];
 };
 
 void initialize_transition_ids()
@@ -152,12 +152,12 @@ void initialize_transition_ids()
 	if (!is_first_call)
 		return;
 
-	int i = 0;
-	int id = 0;
+	i32 i = 0;
+	i32 id = 0;
 
 	while (k_transition_coordinates[i][0] >= 0)
 	{
-		int code = translate_transition_code(k_transition_coordinates[i][2]);
+		i32 code = translate_transition_code(k_transition_coordinates[i][2]);
 
 		if (code >= k_tile_code_count)
 			g_corner_transitions[code - k_tile_code_count] = id++;
@@ -168,28 +168,28 @@ void initialize_transition_ids()
 	is_first_call = false;
 }
 
-inline int select_water_to_land_set()
+inline i32 select_water_to_land_set()
 {
 	return rand() % k_mask_sets_per_group;
 }
 
-inline int select_land_to_water_set()
+inline i32 select_land_to_water_set()
 {
 	return rand() % k_mask_sets_per_group + k_first_land_to_water_set;
 }
 
-inline int select_land_set()
+inline i32 select_land_set()
 {
 	return rand() % k_mask_sets_per_group + k_first_land_set;
 }
 
-inline int select_road_set()
+inline i32 select_road_set()
 {
 	return rand() % k_mask_sets_per_group + k_first_road_set;
 }
 
 // The set of masks for a transition into a tile of the first kind from one of the second kind.
-int choose_set(t_full_terrain_type center, t_full_terrain_type neighbor)
+i32 choose_set(t_full_terrain_type center, t_full_terrain_type neighbor)
 {
 	typedef std::bitset<k_terrain_count> t_terrain_set;
 
@@ -212,7 +212,7 @@ int choose_set(t_full_terrain_type center, t_full_terrain_type neighbor)
 	return select_land_set();
 }
 
-int choose_set(t_road_type center, t_road_type neighbor)
+i32 choose_set(t_road_type center, t_road_type neighbor)
 {
 	if (center != k_road_none && neighbor != k_road_none)
 	{
@@ -223,7 +223,7 @@ int choose_set(t_road_type center, t_road_type neighbor)
 	return select_road_set();
 }
 
-int choose_set(t_tile_visibility center, t_tile_visibility neighbor)
+i32 choose_set(t_tile_visibility center, t_tile_visibility neighbor)
 {
 	if (center < neighbor)
 		return select_land_to_water_set();
@@ -231,56 +231,56 @@ int choose_set(t_tile_visibility center, t_tile_visibility neighbor)
 }
 
 // Moves a point outside of the map to the nearest cell of the map.
-void clamp_to_map(int size, t_screen_point const& view_size, t_map_point_2d& point)
+void clamp_to_map(i32 size, t_screen_point const& view_size, t_map_point_2d& point)
 {
-	int sum = point.row + point.column;
-	int difference = point.column - point.row;
+	i32 sum = point.row + point.column;
+	i32 difference = point.column - point.row;
 	// Ours, not proven.
-	int map_height = size * k_adventure_tile_height;
-	int top = (map_height - view_size.y) / 2;
-	int first = top / k_half_tile_height - 1;
+	i32 map_height = size * k_adventure_tile_height;
+	i32 top = (map_height - view_size.y) / 2;
+	i32 first = top / k_half_tile_height - 1;
 
 	if (sum < first)
 	{
-		int excess = first - sum;
-		int distance = (excess + 1) / 2;
+		i32 excess = first - sum;
+		i32 distance = (excess + 1) / 2;
 
 		point.row += distance;
 		point.column += distance;
 	}
 	else
 	{
-		int last = (view_size.y + top + k_half_tile_height - 1) / k_half_tile_height - 1;
+		i32 last = (view_size.y + top + k_half_tile_height - 1) / k_half_tile_height - 1;
 
 		if (sum > last)
 		{
-			int excess = sum - last;
-			int distance = (excess + 1) / 2;
+			i32 excess = sum - last;
+			i32 distance = (excess + 1) / 2;
 
 			point.row -= distance;
 			point.column -= distance;
 		}
 	}
 
-	int left = -(view_size.x / 2);
+	i32 left = -(view_size.x / 2);
 
 	first = (left - (k_half_tile_width - 1)) / k_half_tile_width;
 	if (difference < first)
 	{
-		int excess = first - difference;
-		int distance = (excess + 1) / 2;
+		i32 excess = first - difference;
+		i32 distance = (excess + 1) / 2;
 
 		point.row -= distance;
 		point.column += distance;
 	}
 	else
 	{
-		int last = (view_size.x + left + k_half_tile_width - 1) / k_half_tile_width;
+		i32 last = (view_size.x + left + k_half_tile_width - 1) / k_half_tile_width;
 
 		if (difference > last)
 		{
-			int excess = difference - last;
-			int distance = (excess + 1) / 2;
+			i32 excess = difference - last;
+			i32 distance = (excess + 1) / 2;
 
 			point.row += distance;
 			point.column -= distance;
@@ -304,13 +304,13 @@ void clamp_to_map(t_map const& map, t_map_point_2d& point)
 		clamp_to_map(map.get_size(), map.get_view_size(), point);
 		if (!map.is_valid(point))
 		{
-			int row_start = map.get_row_start(point.row);
+			i32 row_start = map.get_row_start(point.row);
 
 			if (point.column < row_start)
 				point.column = row_start;
 			else
 			{
-				int row_end = map.get_row_end(point.row);
+				i32 row_end = map.get_row_end(point.row);
 
 				if (point.column >= row_end)
 					point.column = row_end - 1;
@@ -327,12 +327,12 @@ std::vector<t_full_terrain_type> const& get_terrain_evaluation_type_vector()
 
 	if (is_first_time)
 	{
-		for (int i = 0; i < k_terrain_count; i++)
+		for (i32 i = 0; i < k_terrain_count; i++)
 		{
 			t_terrain_type terrain = k_evaluation_order[i];
-			int            subtype_count = get_terrain_subtype_count(terrain);
+			i32            subtype_count = get_terrain_subtype_count(terrain);
 
-			for (int subtype = 0; subtype < subtype_count; subtype++)
+			for (i32 subtype = 0; subtype < subtype_count; subtype++)
 				types.push_back(t_full_terrain_type(terrain, subtype));
 		}
 		std::vector<t_full_terrain_type>(types).swap(types);
@@ -349,7 +349,7 @@ struct t_terrain_transition_traits_base
 
 	// The tile beside the point. At the border of the map the next tile of the map takes its place.
 	static t_abstract_tile const* get_tile(t_abstract_terrain_map const& map, t_level_map_point_2d const& point,
-	                                       t_direction direction);
+                                        t_direction direction);
 };
 
 struct t_terrain_transition_traits : public t_terrain_transition_traits_base
@@ -358,13 +358,13 @@ struct t_terrain_transition_traits : public t_terrain_transition_traits_base
 	typedef t_terrain_transition      t_transition;
 	typedef t_full_terrain_type       t_type;
 
-	static int get_evaluation_type_count()
+	static i32 get_evaluation_type_count()
 	{
 		static std::vector<t_full_terrain_type> const& k_type_vector = get_terrain_evaluation_type_vector();
 
 		return k_type_vector.size();
 	}
-	static t_full_terrain_type get_evaluation_type(int evaluation_num)
+	static t_full_terrain_type get_evaluation_type(i32 evaluation_num)
 	{
 		static std::vector<t_full_terrain_type> const& k_type_vector = get_terrain_evaluation_type_vector();
 
@@ -386,11 +386,11 @@ struct t_road_transition_traits : public t_terrain_transition_traits_base
 	typedef t_road_transition      t_transition;
 	typedef t_road_type            t_type;
 
-	static int get_evaluation_type_count()
+	static i32 get_evaluation_type_count()
 	{
 		return k_road_type_count;
 	}
-	static t_road_type get_evaluation_type(int evaluation_num)
+	static t_road_type get_evaluation_type(i32 evaluation_num)
 	{
 		assert(evaluation_num >= 0 && evaluation_num < k_road_type_count);
 		return static_cast<t_road_type>(k_road_type_count - evaluation_num - 1);
@@ -407,7 +407,7 @@ struct t_road_transition_traits : public t_terrain_transition_traits_base
 struct t_shroud_map
 {
 	t_abstract_adventure_map const* map;
-	int                             team;
+	i32                             team;
 };
 
 struct t_shroud_tile
@@ -415,14 +415,14 @@ struct t_shroud_tile
 	t_shroud_tile()
 	{
 	}
-	t_shroud_tile(t_abstract_adventure_tile const* new_tile, int new_team)
+	t_shroud_tile(t_abstract_adventure_tile const* new_tile, i32 new_team)
 	{
 		tile_ptr = new_tile;
 		team = new_team;
 	}
 
 	t_abstract_adventure_tile const* tile_ptr;
-	int                              team;
+	i32                              team;
 };
 
 struct t_shroud_transition_traits
@@ -433,11 +433,11 @@ struct t_shroud_transition_traits
 	typedef t_shroud_transition      t_transition;
 	typedef t_tile_visibility        t_type;
 
-	static int get_evaluation_type_count()
+	static i32 get_evaluation_type_count()
 	{
 		return k_tile_visibility_count;
 	}
-	static t_tile_visibility get_evaluation_type(int evaluation_num)
+	static t_tile_visibility get_evaluation_type(i32 evaluation_num)
 	{
 		assert(evaluation_num >= 0 && evaluation_num < k_tile_visibility_count);
 		return static_cast<t_tile_visibility>(evaluation_num);
@@ -475,9 +475,9 @@ t_shroud_tile t_shroud_transition_traits::get_tile(t_shroud_map const& map, t_le
 }
 
 // Of two terrains the one with the higher number reaches into the other one.
-inline int get_edge_priority(t_full_terrain_type type)
+inline i32 get_edge_priority(t_full_terrain_type type)
 {
-	static int const k_edge_priority[k_terrain_count] =
+	static i32 const k_edge_priority[k_terrain_count] =
 	{
 		4, 6, 7, 5, 8, 9, 10, 11, 12, 1, 2, 3, 13, 14, 15, 16, 17, 18, 19
 	};
@@ -485,13 +485,13 @@ inline int get_edge_priority(t_full_terrain_type type)
 	return k_edge_priority[type] * 3 - type.get_subtype() - 1;
 }
 
-inline int get_edge_priority(t_road_type type)
+inline i32 get_edge_priority(t_road_type type)
 {
 	assert(type >= 0 && type < k_road_type_count);
 	return k_road_type_count - type - 1;
 }
 
-inline int get_edge_priority(t_tile_visibility visibility)
+inline i32 get_edge_priority(t_tile_visibility visibility)
 {
 	assert(visibility >= 0 && visibility < k_tile_visibility_count);
 	return visibility;
@@ -499,9 +499,9 @@ inline int get_edge_priority(t_tile_visibility visibility)
 
 // The one with the higher number is not cut in two where the tiles of a square belong
 // to two terrains crosswise.
-inline int get_diagonal_priority(t_full_terrain_type type)
+inline i32 get_diagonal_priority(t_full_terrain_type type)
 {
-	static int const k_diagonal_priority[k_terrain_count] =
+	static i32 const k_diagonal_priority[k_terrain_count] =
 	{
 		1, 3, 4, 2, 5, 6, 7, 8, 9, 17, 18, 19, 10, 11, 12, 13, 14, 15, 16
 	};
@@ -509,20 +509,20 @@ inline int get_diagonal_priority(t_full_terrain_type type)
 	return k_diagonal_priority[type] * 3 - type.get_subtype() - 1;
 }
 
-inline int get_diagonal_priority(t_road_type type)
+inline i32 get_diagonal_priority(t_road_type type)
 {
 	assert(type >= 0 && type < k_road_type_count);
 	return type;
 }
 
-inline int get_diagonal_priority(t_tile_visibility visibility)
+inline i32 get_diagonal_priority(t_tile_visibility visibility)
 {
 	assert(visibility >= 0 && visibility < k_tile_visibility_count);
 	return k_tile_visibility_count - visibility - 1;
 }
 
 // The first set of the group that a set belongs to.
-inline int mask_group(int mask_set)
+inline i32 mask_group(i32 mask_set)
 {
 	if (mask_set >= k_first_water_to_land_set && mask_set < k_first_land_to_water_set)
 		return k_first_water_to_land_set;
@@ -533,7 +533,7 @@ inline int mask_group(int mask_set)
 	return k_first_land_set;
 }
 
-inline bool same_group(int left, int right)
+inline bool same_group(i32 left, i32 right)
 {
 	return mask_group(left) == mask_group(right);
 }
@@ -576,12 +576,12 @@ template <class t_tile>
 class t_calculator_base_base
 {
 protected:
-	int    m_diagonal_priority; // of the tile
-	int    m_edge_priority;
-	int    m_left_priority;
-	int    m_corner_priority;
-	int    m_right_priority;
-	int    m_shift; // of the bits of the corner that is looked at
+	i32    m_diagonal_priority; // of the tile
+	i32    m_edge_priority;
+	i32    m_left_priority;
+	i32    m_corner_priority;
+	i32    m_right_priority;
+	i32    m_shift; // of the bits of the corner that is looked at
 	t_tile m_tile;
 };
 
@@ -601,7 +601,7 @@ public:
 protected:
 	// Keeps the shapes of the edges that have not changed.
 	static void merge_equivalent_transitions(std::vector<t_transition> const& old_transitions,
-	                                         std::vector<t_transition>&       new_transitions);
+                                          std::vector<t_transition>&       new_transitions);
 	static bool transition_vectors_differ(std::vector<t_transition> const& left, std::vector<t_transition> const& right);
 
 	// m_tile must be set.
@@ -616,7 +616,7 @@ private:
 		k_edge_corner = 4
 	};
 
-	void add_transition(t_type type, int edge);
+	void add_transition(t_type type, i32 edge);
 	void corner_is_same();
 	void left_is_same();
 	void left_matches_right();
@@ -643,8 +643,8 @@ void t_calculator_base<t_traits>::merge_equivalent_transitions(std::vector<t_tra
 		for (old_transition = old_transitions.begin(); old_transition != old_transitions.end(); old_transition++)
 		{
 			if (t_traits::get_type(*transition) == t_traits::get_type(*old_transition)
-			    && transition->get_id() == old_transition->get_id()
-			    && same_group(transition->get_mask_set(), old_transition->get_mask_set()))
+       && transition->get_id() == old_transition->get_id()
+       && same_group(transition->get_mask_set(), old_transition->get_mask_set()))
 			{
 				transition->set_mask_set(old_transition->get_mask_set());
 				break;
@@ -666,7 +666,7 @@ bool t_calculator_base<t_traits>::transition_vectors_differ(std::vector<t_transi
 	for (; left_transition != left.end(); left_transition++, right_transition++)
 	{
 		if (t_traits::get_type(*left_transition) != t_traits::get_type(*right_transition)
-		    || left_transition->get_id() != right_transition->get_id())
+      || left_transition->get_id() != right_transition->get_id())
 			return true;
 	}
 	return false;
@@ -711,7 +711,7 @@ void t_calculator_base<t_traits>::calculate_transitions(t_map const& map, t_leve
 			if (this->m_right_priority > this->m_edge_priority)
 				add_transition(m_right_type, k_edge_right);
 			if (this->m_corner_priority > this->m_edge_priority && this->m_corner_priority > this->m_left_priority
-			    && this->m_corner_priority > this->m_right_priority)
+       && this->m_corner_priority > this->m_right_priority)
 				add_transition(m_corner_type, k_edge_corner);
 		}
 	}
@@ -719,7 +719,7 @@ void t_calculator_base<t_traits>::calculate_transitions(t_map const& map, t_leve
 }
 
 template <class t_traits>
-void t_calculator_base<t_traits>::add_transition(t_type type, int edge)
+void t_calculator_base<t_traits>::add_transition(t_type type, i32 edge)
 {
 	if (edge == k_edge_corner)
 	{
@@ -778,7 +778,7 @@ void t_calculator_base<t_traits>::left_matches_right()
 		return;
 	}
 	if (get_diagonal_priority(m_left_type) > this->m_diagonal_priority
-	    && get_diagonal_priority(m_left_type) > get_diagonal_priority(m_corner_type))
+     && get_diagonal_priority(m_left_type) > get_diagonal_priority(m_corner_type))
 	{
 		add_transition(m_left_type, k_edge_both);
 		return;
@@ -810,17 +810,17 @@ template <class t_traits>
 void t_calculator_base<t_traits>::write_transitions(std::vector<t_transition>& transitions)
 {
 	std::vector<t_transition> result;
-	int                       count = t_traits::get_evaluation_type_count();
+	i32                       count = t_traits::get_evaluation_type_count();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		t_type type = t_traits::get_evaluation_type(i);
 
 		if (m_mask_codes[type] == 0)
 			continue;
 
-		int                               code = m_mask_codes[type];
-		std::vector<unsigned char> const& ids = g_transition_ids[code];
+		i32                               code = m_mask_codes[type];
+		std::vector<u8> const& ids = g_transition_ids[code];
 
 		result.push_back(t_transition());
 
@@ -911,7 +911,7 @@ class t_shroud_transition_calculator::t_impl : public t_calculator_base<t_shroud
 public:
 	t_impl();
 
-	bool set_transitions(t_abstract_adventure_map& map, int team, t_level_map_point_2d const& point);
+	bool set_transitions(t_abstract_adventure_map& map, i32 team, t_level_map_point_2d const& point);
 };
 
 t_shroud_transition_calculator::t_impl::t_impl()
@@ -919,7 +919,7 @@ t_shroud_transition_calculator::t_impl::t_impl()
 	initialize_transition_ids();
 }
 
-bool t_shroud_transition_calculator::t_impl::set_transitions(t_abstract_adventure_map& map, int team,
+bool t_shroud_transition_calculator::t_impl::set_transitions(t_abstract_adventure_map& map, i32 team,
                                                              t_level_map_point_2d const& point)
 {
 	if (!map.is_valid(point))
@@ -954,7 +954,7 @@ t_shroud_transition_calculator::~t_shroud_transition_calculator()
 {
 }
 
-bool t_shroud_transition_calculator::set_transitions(t_abstract_adventure_map& map, int team,
+bool t_shroud_transition_calculator::set_transitions(t_abstract_adventure_map& map, i32 team,
                                                      t_level_map_point_2d const& point)
 {
 	return m_impl->set_transitions(map, team, point);

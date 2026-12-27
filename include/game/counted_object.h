@@ -2,6 +2,8 @@
 #ifndef COUNTED_OBJECT_H
 #define COUNTED_OBJECT_H
 
+#include "fixed_ints.h"
+
 class t_counted_ptr_base;
 
 class t_counted_object
@@ -40,7 +42,7 @@ private:
 			delete this;
 	}
 
-	mutable int m_reference_count;
+	mutable i32 m_reference_count;
 };
 
 #endif

@@ -31,7 +31,7 @@ void show_new_class(t_hero* hero)
 
 	text = k_text_new_class;
 	text = replace_keywords(text, "%hero_name", hero->get_name(false), "%level", format_string("%i", hero->get_level()),
-	                        "%hero_class", hero->get_class_name());
+                         "%hero_class", hero->get_class_name());
 	text += "\n\n";
 	text += hero->get_class_description();
 	dialog->set_text(text);

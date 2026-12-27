@@ -3,6 +3,7 @@
 #ifndef DIALOG_COMBAT_CREATURE_H
 #define DIALOG_COMBAT_CREATURE_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -30,7 +31,7 @@ public:
 	// The popup stands within `area`, twice as far from the right side as from the left one.
 	// Nothing reads `point`, where the player has clicked.
 	t_dialog_combat_creature(t_combat_creature const* creature, t_counted_ptr<t_battlefield> battlefield,
-	                         t_screen_point const& point, t_window* parent, t_screen_rect const& area);
+                          t_screen_point const& point, t_window* parent, t_screen_rect const& area);
 
 	virtual void on_close();
 
@@ -51,10 +52,10 @@ protected:
 	// The name is that of the layer that gives the place of the text. The font has the height of
 	// the layer if `height` is 0.
 	void create_text(char const* name, std::string const& text, t_justification justification);
-	void create_text_window(char const* name, std::string const& text, int height, t_justification justification,
-	                        std::string const& help);
-	void show_blessed_spells(t_scrollbar* scrollbar, int row);
-	void show_cursed_spells(t_scrollbar* scrollbar, int row);
+	void create_text_window(char const* name, std::string const& text, i32 height, t_justification justification,
+                         std::string const& help);
+	void show_blessed_spells(t_scrollbar* scrollbar, i32 row);
+	void show_cursed_spells(t_scrollbar* scrollbar, i32 row);
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_window*                    m_background;

@@ -7,7 +7,7 @@ extern char const* const k_town_keyword[k_town_type_count] = { "life", "order", 
 // The town type with this keyword, or k_town_type_count if there is none.
 t_town_type get_town_type(std::string const& keyword)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_town_type_count; i++)
 	{

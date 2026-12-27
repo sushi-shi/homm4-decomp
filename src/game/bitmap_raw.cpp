@@ -11,7 +11,7 @@ char const t_resource_traits<t_bitmap_raw_24>::extension[] = "tga";
 
 namespace
 {
-	unsigned short k_bitmap_24_version = 1;
+	u16 k_bitmap_24_version = 1;
 }
 
 t_bitmap_raw_24::t_bitmap_raw_24()
@@ -24,10 +24,10 @@ t_bitmap_raw_24::~t_bitmap_raw_24()
 
 bool t_bitmap_raw_24::read(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<long>(stream); // nobody looks at the version
-	int height = get<long>(stream);
-	int width = get<long>(stream);
-	int size = get<long>(stream);
+	i32 version = get<i32>(stream); // nobody looks at the version
+	i32 height = get<i32>(stream);
+	i32 width = get<i32>(stream);
+	i32 size = get<i32>(stream);
 
 	t_pixel_24* data = get_data_ptr();
 
@@ -41,14 +41,14 @@ bool t_bitmap_raw_24::read(std::streambuf& stream, t_progress_handler* handler)
 // Never called.
 bool t_bitmap_raw_24::write(std::streambuf& stream) const
 {
-	int height = get_height();
-	int width = get_width();
-	int size = width * height * sizeof(t_pixel_24);
+	i32 height = get_height();
+	i32 width = get_width();
+	i32 size = width * height * sizeof(t_pixel_24);
 
-	put<unsigned long>(stream, k_bitmap_24_version);
-	put<unsigned long>(stream, height);
-	put<unsigned long>(stream, width);
-	put<unsigned long>(stream, size);
+	put<u32>(stream, k_bitmap_24_version);
+	put<u32>(stream, height);
+	put<u32>(stream, width);
+	put<u32>(stream, size);
 
 	t_pixel_24 const* data = get_data_ptr();
 
@@ -57,7 +57,7 @@ bool t_bitmap_raw_24::write(std::streambuf& stream) const
 }
 
 // Never called.
-bool t_bitmap_raw_24::init(int width, int height, t_memory_bitmap<t_pixel_32>& bitmap)
+bool t_bitmap_raw_24::init(i32 width, i32 height, t_memory_bitmap<t_pixel_32>& bitmap)
 {
 	if (width <= 0 || height <= 0)
 		return false;
@@ -69,7 +69,7 @@ bool t_bitmap_raw_24::init(int width, int height, t_memory_bitmap<t_pixel_32>& b
 
 	while (height--)
 	{
-		int x = 0;
+		i32 x = 0;
 
 		while (x < width)
 		{
@@ -91,8 +91,8 @@ t_bitmap_raw_16::t_bitmap_raw_16()
 
 t_bitmap_raw_16::t_bitmap_raw_16(t_bitmap_raw_24 const& bitmap)
 {
-	int width = bitmap.get_width();
-	int height = bitmap.get_height();
+	i32 width = bitmap.get_width();
+	i32 height = bitmap.get_height();
 
 	if (height <= 0 || width <= 0)
 		return;
@@ -100,11 +100,11 @@ t_bitmap_raw_16::t_bitmap_raw_16(t_bitmap_raw_24 const& bitmap)
 	init(width, height);
 
 	t_pixel_24 const* source = bitmap.advance_line(bitmap.get_data_ptr(), 0);
-	unsigned short*   dest = advance_line(get_data_ptr(), 0);
+	u16*   dest = advance_line(get_data_ptr(), 0);
 
 	while (height--)
 	{
-		int x = 0;
+		i32 x = 0;
 
 		while (x < width)
 		{
@@ -120,7 +120,7 @@ t_bitmap_raw_16::~t_bitmap_raw_16()
 {
 }
 
-void t_bitmap_raw_16::draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
+void t_bitmap_raw_16::draw_to(t_screen_rect rect, t_abstract_bitmap<u16>& bitmap, t_screen_point point) const
 {
 	draw(bitmap, point, *this, rect);
 }

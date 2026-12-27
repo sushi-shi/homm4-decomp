@@ -2,6 +2,7 @@
 #ifndef ARMY_DIALOG_H
 #define ARMY_DIALOG_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "army.h"
 #include "army_dialog_base.h"
@@ -14,7 +15,7 @@ class t_army_list_window;
 class t_army_dialog : public t_army_dialog_base
 {
 public:
-	t_army_dialog(t_army* army, t_army* other_army, t_adventure_frame* frame, int slot);
+	t_army_dialog(t_army* army, t_army* other_army, t_adventure_frame* frame, i32 slot);
 
 	void         set_enemy_attack_handler(t_handler handler);
 	void         trigger_events();
@@ -28,11 +29,11 @@ protected:
 	void         drop_graveyard_artifacts();
 	void         enemy_attack_handler();
 	virtual void get_artifact_pile_position(t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile);
-	virtual void get_transfer_costs(int& creature_cost, int& army_cost) const;
+	virtual void get_transfer_costs(i32& creature_cost, i32& army_cost) const;
 	virtual void on_close();
 	void         select_army(t_army* army);
 	void         setup_temp_army();
-	void         update_scroll_buttons(int limits);
+	void         update_scroll_buttons(i32 limits);
 	void         validate_allied_graveyard_drag_drop(
 		t_creature_array_window::t_drag_drop_validate_data const& data, bool& is_valid,
 		t_handler_2<t_creature_array_window::t_drag_drop_validate_data const&, bool&> handler);

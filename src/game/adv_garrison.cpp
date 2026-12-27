@@ -26,14 +26,14 @@ namespace
 	t_object_registration<t_adv_garrison> g_garrison_registration(k_adv_object_garrison);
 }
 
-static int const k_version = 6;
+static i32 const k_version = 6;
 
-int t_adv_garrison::get_version() const
+i32 t_adv_garrison::get_version() const
 {
 	return k_version;
 }
 
-bool t_adv_garrison::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_garrison::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 1)
 		return true;
@@ -159,7 +159,7 @@ void t_adv_garrison::right_click(t_mouse_event const& event, t_adventure_frame* 
 bool t_adv_garrison::blocks_army(t_creature_array const& army, t_path_search_type search_type) const
 {
 	if (search_type != k_path_search_visible && search_type != k_path_search_open && search_type != k_path_search_move
-	    && search_type != k_path_search_caravan)
+     && search_type != k_path_search_caravan)
 		return false;
 	if (empty())
 		return false;
@@ -195,7 +195,7 @@ float t_adv_garrison::ai_activation_value_drop(t_creature_array const& army) con
 	return value_lost_in_combat(&army, this, true);
 }
 
-float t_adv_garrison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_garrison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	float scale = ai.scale_for_combat_aggression(army.get_owner(), get_owner());
 

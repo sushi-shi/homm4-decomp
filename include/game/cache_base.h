@@ -3,6 +3,7 @@
 #ifndef CACHE_BASE_H
 #define CACHE_BASE_H
 
+#include "fixed_ints.h"
 #include "uncopyable.h"
 
 #include <list>
@@ -35,14 +36,14 @@ protected:
 	}
 
 	void         add_to_free_list();
-	virtual int  get_size() = 0;
+	virtual i32  get_size() = 0;
 	virtual void release_memory() = 0;
 	void         remove_from_free_list();
 
-	int                                m_size; // when the object was added to the free list
+	i32                                m_size; // when the object was added to the free list
 	bool                               m_is_destroyed;
 	std::list<t_cache_base*>::iterator m_position; // in the free list; 0 while the object is in use
-	int                                m_reference_count;
+	i32                                m_reference_count;
 };
 
 #endif

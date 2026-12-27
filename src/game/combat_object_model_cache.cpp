@@ -53,7 +53,7 @@ namespace
 	{
 		bool operator<(t_key const& other) const
 		{
-			int result = stricmp(name.c_str(), other.name.c_str());
+			i32 result = stricmp(name.c_str(), other.name.c_str());
 
 			if (result < 0)
 				return true;

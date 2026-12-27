@@ -103,7 +103,7 @@ static t_external_string const k_rock_terrain_stone_description_str("rock.Stone.
 
 t_terrain_type get_terrain_type(std::string const& keyword)
 {
-	for (int terrain = 0; terrain < k_terrain_count; terrain++)
+	for (i32 terrain = 0; terrain < k_terrain_count; terrain++)
 	{
 		if (stricmp(keyword.c_str(), k_terrain_keyword[terrain]) == 0)
 			return static_cast<t_terrain_type>(terrain);
@@ -250,14 +250,14 @@ t_terrain_type get_basic_terrain(t_terrain_type terrain)
 	return get_terrain_type_properties(terrain).basic_terrain;
 }
 
-std::string const& get_terrain_type_name(t_terrain_type terrain, int subtype)
+std::string const& get_terrain_type_name(t_terrain_type terrain, i32 subtype)
 {
 	assert(terrain >= 0 && terrain < k_terrain_count);
 	assert(subtype >= 0 && subtype < get_terrain_subtype_count(terrain));
 	return get_terrain_type_properties(terrain).subtypes[subtype].name;
 }
 
-std::string const& get_terrain_type_description(t_terrain_type terrain, int subtype)
+std::string const& get_terrain_type_description(t_terrain_type terrain, i32 subtype)
 {
 	assert(terrain >= 0 && terrain < k_terrain_count);
 	assert(subtype >= 0 && subtype < get_terrain_subtype_count(terrain));

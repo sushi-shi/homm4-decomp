@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "screen_point.h"
 #include "screen_rect.h"
@@ -23,12 +24,12 @@ class t_image_sequence_frame_info
 {
 public:
 	t_image_sequence_frame_info()
-		: frame(std::numeric_limits<unsigned long>::max()), shadow(std::numeric_limits<unsigned long>::max())
+		: frame(std::numeric_limits<u32>::max()), shadow(std::numeric_limits<u32>::max())
 	{
 	}
 
-	unsigned long frame;
-	unsigned long shadow;
+	u32 frame;
+	u32 shadow;
 };
 
 // Switches to look at a part of the pictures alone. Nothing sets them.
@@ -46,30 +47,30 @@ class t_image_sequence_base_base
 public:
 	virtual ~t_image_sequence_base_base();
 
-	void delete_frame(int frame_num);
-	void delete_shadow(int frame_num);
-	void duplicate_frame(int frame_num);
-	void duplicate_shadow(int frame_num);
+	void delete_frame(i32 frame_num);
+	void delete_shadow(i32 frame_num);
+	void duplicate_frame(i32 frame_num);
+	void duplicate_shadow(i32 frame_num);
 	// Stands for a frame without a layer.
-	static unsigned long empty_frame_index()
+	static u32 empty_frame_index()
 	{
-		return std::numeric_limits<unsigned long>::max();
+		return std::numeric_limits<u32>::max();
 	}
 	// The layer below all frames, or -1.
-	short get_base_frame() const
+	i16 get_base_frame() const
 	{
 		return m_base_frame;
 	}
-	short get_base_shadow() const
+	i16 get_base_shadow() const
 	{
 		return m_base_shadow;
 	}
-	int get_frame_count() const
+	i32 get_frame_count() const
 	{
 		return m_frame_info_vector.size();
 	}
 	// The layer of a frame.
-	unsigned long get_frame_index(int frame_num) const
+	u32 get_frame_index(i32 frame_num) const
 	{
 		assert(frame_num >= 0 && frame_num < m_frame_info_vector.size());
 		return m_frame_info_vector[frame_num].frame;
@@ -84,9 +85,9 @@ public:
 		return m_frame_extent;
 	}
 	// Around a frame, together with the base frame.
-	t_screen_rect get_rect(int frame_num) const
+	t_screen_rect get_rect(i32 frame_num) const
 	{
-		unsigned long index = get_frame_index(frame_num);
+		u32 index = get_frame_index(frame_num);
 
 		if (index == empty_frame_index())
 			return t_screen_rect(0, 0, 0, 0);
@@ -99,11 +100,11 @@ public:
 		return rect + get_offset();
 	}
 	// 1, or 2 with a base frame or a base shadow.
-	unsigned short get_sequence_type() const
+	u16 get_sequence_type() const
 	{
 		return m_sequence_type;
 	}
-	unsigned long get_shadow_index(int frame_num) const
+	u32 get_shadow_index(i32 frame_num) const
 	{
 		assert(frame_num >= 0 && frame_num < m_frame_info_vector.size());
 		return m_frame_info_vector[frame_num].shadow;
@@ -113,9 +114,9 @@ public:
 	{
 		return m_shadow_extent;
 	}
-	t_screen_rect get_shadow_rect(int frame_num) const
+	t_screen_rect get_shadow_rect(i32 frame_num) const
 	{
-		unsigned long index = get_shadow_index(frame_num);
+		u32 index = get_shadow_index(frame_num);
 
 		if (index == empty_frame_index())
 			return t_screen_rect(0, 0, 0, 0);
@@ -128,20 +129,20 @@ public:
 		return rect + get_offset();
 	}
 	// Whether the frame or the base frame has something at that place.
-	bool hit_test(int frame_num, t_screen_point const& point) const
+	bool hit_test(i32 frame_num, t_screen_point const& point) const
 	{
-		unsigned long index = get_frame_index(frame_num);
+		u32 index = get_frame_index(frame_num);
 
 		if (m_sequence_type == 1 || m_base_frame == -1)
 			return index != empty_frame_index() && get_layer_base(index).contains(point - get_offset());
 		if (m_sequence_type == 2)
 			return index != empty_frame_index()
 			    && (get_layer_base(index).contains(point - get_offset())
-			        || get_layer_base(m_base_frame).contains(point - get_offset()));
+           || get_layer_base(m_base_frame).contains(point - get_offset()));
 		return false;
 	}
-	void move_frame(int from, int to);
-	void move_shadow(int from, int to);
+	void move_frame(i32 from, i32 to);
+	void move_shadow(i32 from, i32 to);
 	void set_offset(t_screen_point const& offset)
 	{
 		t_screen_point old_offset = get_offset();
@@ -157,14 +158,14 @@ public:
 
 protected:
 	void                                            caluate_frame_rect_lists();
-	virtual void                                    delete_layer(unsigned long layer_index) = 0;
+	virtual void                                    delete_layer(u32 layer_index) = 0;
 	std::vector<t_image_sequence_frame_info> const& get_frame_info_vector() const
 	{
 		return m_frame_info_vector;
 	}
-	virtual t_bitmap_layer&       get_layer_base(unsigned long layer_index) = 0;
-	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const = 0;
-	virtual unsigned long         get_layer_count() const = 0;
+	virtual t_bitmap_layer&       get_layer_base(u32 layer_index) = 0;
+	virtual t_bitmap_layer const& get_layer_base(u32 layer_index) const = 0;
+	virtual u32         get_layer_count() const = 0;
 	void                          resync_frames();
 
 	std::vector<t_image_sequence_frame_info> m_frame_info_vector;
@@ -172,9 +173,9 @@ protected:
 	t_screen_point                           m_offset;
 	t_screen_rect                            m_frame_extent;
 	t_screen_rect                            m_shadow_extent;
-	unsigned short                           m_sequence_type;
-	short                                    m_base_frame;
-	short                                    m_base_shadow;
+	u16                           m_sequence_type;
+	i16                                    m_base_frame;
+	i16                                    m_base_shadow;
 	bool                                     m_draw_base_frame; // Never read
 };
 
@@ -186,9 +187,9 @@ public:
 	t_image_sequence_base(t_image_sequence_base_base const& sequence, t_group const& frames);
 
 	// 0 for a frame without a layer.
-	t_bitmap_layer const* get_frame_ptr(int frame_num) const
+	t_bitmap_layer const* get_frame_ptr(i32 frame_num) const
 	{
-		unsigned long index = get_frame_index(frame_num);
+		u32 index = get_frame_index(frame_num);
 
 		if (index == empty_frame_index())
 			return 0;
@@ -196,18 +197,18 @@ public:
 	}
 
 protected:
-	virtual void          delete_layer(unsigned long layer_index);
-	t_bitmap_layer const* get_frame_shadow_ptr(int frame_num) const
+	virtual void          delete_layer(u32 layer_index);
+	t_bitmap_layer const* get_frame_shadow_ptr(i32 frame_num) const
 	{
-		unsigned long index = get_shadow_index(frame_num);
+		u32 index = get_shadow_index(frame_num);
 
 		if (index == empty_frame_index())
 			return 0;
 		return &m_frames[index];
 	}
-	virtual t_bitmap_layer&       get_layer_base(unsigned long layer_index);
-	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const;
-	virtual unsigned long         get_layer_count() const;
+	virtual t_bitmap_layer&       get_layer_base(u32 layer_index);
+	virtual t_bitmap_layer const& get_layer_base(u32 layer_index) const;
+	virtual u32         get_layer_count() const;
 
 	t_group m_frames;
 };
@@ -232,28 +233,28 @@ t_image_sequence_base<t_group>::t_image_sequence_base(t_image_sequence_base_base
 }
 
 template <class t_group>
-void t_image_sequence_base<t_group>::delete_layer(unsigned long layer_index)
+void t_image_sequence_base<t_group>::delete_layer(u32 layer_index)
 {
 	assert(layer_index >= 0 && layer_index < m_frames.size());
 	m_frames.erase(m_frames.begin() + layer_index);
 }
 
 template <class t_group>
-t_bitmap_layer& t_image_sequence_base<t_group>::get_layer_base(unsigned long layer_index)
+t_bitmap_layer& t_image_sequence_base<t_group>::get_layer_base(u32 layer_index)
 {
 	assert(layer_index >= 0 && layer_index < m_frames.size());
 	return m_frames[layer_index];
 }
 
 template <class t_group>
-t_bitmap_layer const& t_image_sequence_base<t_group>::get_layer_base(unsigned long layer_index) const
+t_bitmap_layer const& t_image_sequence_base<t_group>::get_layer_base(u32 layer_index) const
 {
 	assert(layer_index >= 0 && layer_index < m_frames.size());
 	return m_frames[layer_index];
 }
 
 template <class t_group>
-unsigned long t_image_sequence_base<t_group>::get_layer_count() const
+u32 t_image_sequence_base<t_group>::get_layer_count() const
 {
 	return m_frames.size();
 }
@@ -272,7 +273,7 @@ public:
 	}
 	bool read(std::streambuf& stream);
 	// Version 1 has a name behind the offset.
-	bool read_version(std::streambuf& stream, int version, std::string* name);
+	bool read_version(std::streambuf& stream, i32 version, std::string* name);
 	// Finds out from the names of the layers what they are. Fails if there is no
 	// frame, or a layer twice.
 	bool set_frames(t_bitmap_group_24 const& frames);
@@ -294,8 +295,8 @@ public:
 	t_image_sequence(t_image_sequence_24 const& sequence, t_screen_point const& offset);
 	t_image_sequence(t_image_sequence_24 const& sequence, double scale, t_screen_point const& offset);
 
-	void draw_base_frame_to(t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
-	                        int opacity) const
+	void draw_base_frame_to(t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point,
+                         i32 opacity) const
 	{
 		if (m_sequence_type == 1)
 			return;
@@ -310,7 +311,7 @@ public:
 		if (layer != 0)
 			layer->draw_to(rect, bitmap, point, opacity);
 	}
-	void draw_base_frame_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const
+	void draw_base_frame_to(t_abstract_bitmap<u16>& bitmap, t_screen_point const& point, i32 opacity) const
 	{
 		if (m_sequence_type == 1)
 			return;
@@ -325,8 +326,8 @@ public:
 		if (layer != 0)
 			layer->draw_to(bitmap, point, opacity);
 	}
-	void draw_base_shadow_to(t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
-	                        int opacity) const
+	void draw_base_shadow_to(t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point,
+	                        i32 opacity) const
 	{
 		if (m_sequence_type == 1)
 			return;
@@ -341,7 +342,7 @@ public:
 		if (layer != 0)
 			layer->draw_to(rect, bitmap, point, opacity);
 	}
-	void draw_base_shadow_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const
+	void draw_base_shadow_to(t_abstract_bitmap<u16>& bitmap, t_screen_point const& point, i32 opacity) const
 	{
 		if (m_sequence_type == 1)
 			return;
@@ -358,8 +359,8 @@ public:
 	}
 	// The base frame, and the frame on it. The point belongs to the upper left
 	// corner of the rectangle.
-	void draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-	             t_screen_point const& point, int opacity) const
+	void draw_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+              t_screen_point const& point, i32 opacity) const
 	{
 		draw_base_frame_to(rect - get_offset(), bitmap, point + rect.top_left(), opacity);
 		if (g_disable_frames_drwaing == true)
@@ -370,7 +371,7 @@ public:
 		if (layer != 0)
 			layer->draw_to(rect - get_offset(), bitmap, point + rect.top_left(), opacity);
 	}
-	void draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const
+	void draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point, i32 opacity) const
 	{
 		draw_base_frame_to(bitmap, point + get_offset(), opacity);
 		if (g_disable_frames_drwaing == true)
@@ -381,8 +382,8 @@ public:
 		if (layer != 0)
 			layer->draw_to(bitmap, point + get_offset(), opacity);
 	}
-	void draw_shadow_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-	             t_screen_point const& point, int opacity) const
+	void draw_shadow_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+	             t_screen_point const& point, i32 opacity) const
 	{
 		draw_base_shadow_to(rect - get_offset(), bitmap, point + rect.top_left(), opacity);
 		if (g_disable_shadow_drawing == true)
@@ -393,7 +394,7 @@ public:
 		if (layer != 0)
 			layer->draw_to(rect - get_offset(), bitmap, point + rect.top_left(), opacity);
 	}
-	void draw_shadow_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const
+	void draw_shadow_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point, i32 opacity) const
 	{
 		draw_base_shadow_to(bitmap, point + get_offset(), opacity);
 		if (g_disable_shadow_drawing == true)

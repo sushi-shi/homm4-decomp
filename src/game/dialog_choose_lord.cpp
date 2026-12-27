@@ -25,7 +25,7 @@
 #include "standard_fonts.h"
 #include "town_window.h"
 
-static int const k_lord_font_size = 16; // of the name, the skill and the town of a hero
+static i32 const k_lord_font_size = 16; // of the name, the skill and the town of a hero
 
 t_external_string const k_choose_lord_title("choose_lord.title");
 static t_external_string const k_choose_lord_text("choose_lord.text");
@@ -54,8 +54,8 @@ namespace
 
 	inline bool t_nobility_sorting_predicate::operator()(t_hero* left, t_hero* right)
 	{
-		int left_power = left->get_skill_power(k_skill_nobility);
-		int right_power = right->get_skill_power(k_skill_nobility);
+		i32 left_power = left->get_skill_power(k_skill_nobility);
+		i32 right_power = right->get_skill_power(k_skill_nobility);
 
 		if (left_power > right_power)
 			return true;
@@ -100,7 +100,7 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("text");
 	text_window = new t_text_window(get_font(18), layer->get_rect(), background,
-	                                replace_keywords(k_choose_lord_text, "%town_name", m_town->get_name()), t_pixel_24(0, 0, 0));
+                                 replace_keywords(k_choose_lord_text, "%town_name", m_town->get_name()), t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	layer = m_bitmaps->find("ok_button");
@@ -116,7 +116,7 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 
 	layer = m_bitmaps->find("scrollbar");
 	m_scrollbar = new t_scrollbar(layer->get_rect().top_left(), layer->get_rect().height(), this, 0,
-	                              m_heroes.size() - k_display_count, true);
+                               m_heroes.size() - k_display_count, true);
 	m_scrollbar->set_handler(bound_handler(*this, &t_dialog_choose_lord::scrollbar_change));
 	m_scrollbar->set_page_size(k_display_count);
 	m_scrollbar->set_visible(m_heroes.size() > k_display_count);
@@ -140,8 +140,8 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 	layer = m_bitmaps->find("town_name");
 
 	t_screen_rect town_rect = layer->get_rect() - hero_origin;
-	int           count = k_display_count;
-	int           i;
+	i32           count = k_display_count;
+	i32           i;
 
 	if (m_heroes.size() < count)
 		count = m_heroes.size();
@@ -163,7 +163,7 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 		m_displays[i].button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_dialog_choose_lord::hero_clicked), i));
 		set_help(m_displays[i].button.get(), help, "portrait");
 		create_creature_button(m_displays[i].button.get(), k_creature_select_bitmaps.get().get(),
-		                       m_heroes[i]->get_portrait(k_small_portrait_size, false), "", false, &m_displays[i].portraits);
+                         m_heroes[i]->get_portrait(k_small_portrait_size, false), "", false, &m_displays[i].portraits);
 		m_displays[i].name = new t_text_window(get_font(k_lord_font_size), origin + name_rect, this, "", t_pixel_24(0, 0, 0));
 		m_displays[i].name->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_displays[i].name->set_justification(k_justify_center);
@@ -201,10 +201,10 @@ void t_dialog_choose_lord::cancel_clicked(t_button* button)
 	close();
 }
 
-void t_dialog_choose_lord::hero_clicked(t_button* button, int index)
+void t_dialog_choose_lord::hero_clicked(t_button* button, i32 index)
 {
-	int old_hero = m_selected_hero;
-	int old_index;
+	i32 old_hero = m_selected_hero;
+	i32 old_index;
 
 	m_selected_hero = m_displays[index].hero;
 	old_index = old_hero - m_displays[0].hero;
@@ -241,9 +241,9 @@ void t_dialog_choose_lord::ok_clicked(t_button* button)
 	close();
 }
 
-void t_dialog_choose_lord::scrollbar_change(t_scrollbar* scrollbar, int position)
+void t_dialog_choose_lord::scrollbar_change(t_scrollbar* scrollbar, i32 position)
 {
-	for (int i = 0; i < k_display_count; i++)
+	for (i32 i = 0; i < k_display_count; i++)
 	{
 		m_displays[i].hero = position + i;
 		update_display(i);
@@ -252,11 +252,11 @@ void t_dialog_choose_lord::scrollbar_change(t_scrollbar* scrollbar, int position
 
 void t_dialog_choose_lord::update_all_displays()
 {
-	for (int i = 0; i < k_display_count; i++)
+	for (i32 i = 0; i < k_display_count; i++)
 		update_display(i);
 }
 
-void t_dialog_choose_lord::update_display(int index)
+void t_dialog_choose_lord::update_display(i32 index)
 {
 	assert(index >= 0 && index < k_display_count);
 	assert(m_displays[index].hero == -1 || index < m_heroes.size());

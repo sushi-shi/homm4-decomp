@@ -2,6 +2,7 @@
 #ifndef ABSTRACT_BITMAP_H
 #define ABSTRACT_BITMAP_H
 
+#include "fixed_ints.h"
 #include "pixel_24.h"
 #include "pixel_32.h"
 #include "screen_point.h"
@@ -26,18 +27,18 @@ public:
 		return m_data_ptr;
 	}
 
-	int get_height() const
+	i32 get_height() const
 	{
 		return m_height;
 	}
 
 	// The bytes from one line to the next.
-	int get_pitch() const
+	i32 get_pitch() const
 	{
 		return m_pitch;
 	}
 
-	int get_width() const
+	i32 get_width() const
 	{
 		return m_width;
 	}
@@ -48,7 +49,7 @@ public:
 		return byte_increment(ptr, m_pitch);
 	}
 
-	t_pixel* advance_line(t_pixel* ptr, int count) const
+	t_pixel* advance_line(t_pixel* ptr, i32 count) const
 	{
 		return byte_increment(ptr, m_pitch * count);
 	}
@@ -58,17 +59,17 @@ public:
 		return byte_increment(ptr, m_pitch);
 	}
 
-	t_pixel const* advance_line(t_pixel const* ptr, int count) const
+	t_pixel const* advance_line(t_pixel const* ptr, i32 count) const
 	{
 		return byte_increment(ptr, m_pitch * count);
 	}
 
-	static t_pixel* byte_increment(t_pixel* ptr, int bytes)
+	static t_pixel* byte_increment(t_pixel* ptr, i32 bytes)
 	{
 		return reinterpret_cast<t_pixel*>(reinterpret_cast<char*>(ptr) + bytes);
 	}
 
-	static t_pixel const* byte_increment(t_pixel const* ptr, int bytes)
+	static t_pixel const* byte_increment(t_pixel const* ptr, i32 bytes)
 	{
 		return reinterpret_cast<t_pixel const*>(reinterpret_cast<char const*>(ptr) + bytes);
 	}
@@ -79,14 +80,14 @@ public:
 
 protected:
 	t_abstract_bitmap();
-	t_abstract_bitmap(int width, int height, int pitch, t_pixel* data_ptr);
+	t_abstract_bitmap(i32 width, i32 height, i32 pitch, t_pixel* data_ptr);
 
-	void init(int width, int height, int pitch, t_pixel* data_ptr);
+	void init(i32 width, i32 height, i32 pitch, t_pixel* data_ptr);
 
 private:
-	int      m_width;
-	int      m_height;
-	int      m_pitch;
+	i32      m_width;
+	i32      m_height;
+	i32      m_pitch;
 	t_pixel* m_data_ptr;
 };
 
@@ -108,7 +109,7 @@ t_abstract_bitmap<t_pixel>::t_abstract_bitmap()
 }
 
 template <class t_pixel>
-t_abstract_bitmap<t_pixel>::t_abstract_bitmap(int width, int height, int pitch, t_pixel* data_ptr)
+t_abstract_bitmap<t_pixel>::t_abstract_bitmap(i32 width, i32 height, i32 pitch, t_pixel* data_ptr)
 	: m_width(width), m_height(height), m_pitch(pitch), m_data_ptr(data_ptr)
 {
 	assert(width > 0);
@@ -118,11 +119,11 @@ t_abstract_bitmap<t_pixel>::t_abstract_bitmap(int width, int height, int pitch, 
 }
 
 template <class t_pixel>
-void t_abstract_bitmap<t_pixel>::init(int width, int height, int pitch, t_pixel* data_ptr)
+void t_abstract_bitmap<t_pixel>::init(i32 width, i32 height, i32 pitch, t_pixel* data_ptr)
 {
 	assert(width > 0);
 	assert(height > 0);
-	assert(static_cast<unsigned int>(pitch) >= width * sizeof(t_pixel));
+	assert(static_cast<u32>(pitch) >= width * sizeof(t_pixel));
 	assert(data_ptr != 0);
 	m_width = width;
 	m_height = height;
@@ -136,10 +137,10 @@ class t_memory_bitmap : public t_abstract_bitmap<t_pixel>
 {
 public:
 	t_memory_bitmap();
-	t_memory_bitmap(int width, int height);
+	t_memory_bitmap(i32 width, i32 height);
 	~t_memory_bitmap();
 
-	void init(int width, int height);
+	void init(i32 width, i32 height);
 };
 
 template <class t_pixel>
@@ -148,7 +149,7 @@ t_memory_bitmap<t_pixel>::t_memory_bitmap()
 }
 
 template <class t_pixel>
-t_memory_bitmap<t_pixel>::t_memory_bitmap(int width, int height)
+t_memory_bitmap<t_pixel>::t_memory_bitmap(i32 width, i32 height)
 {
 	init(width, height);
 }
@@ -160,7 +161,7 @@ t_memory_bitmap<t_pixel>::~t_memory_bitmap()
 }
 
 template <class t_pixel>
-void t_memory_bitmap<t_pixel>::init(int width, int height)
+void t_memory_bitmap<t_pixel>::init(i32 width, i32 height)
 {
 	t_pixel* data = this->get_data_ptr();
 
@@ -170,17 +171,17 @@ void t_memory_bitmap<t_pixel>::init(int width, int height)
 }
 
 // The rectangle has to lie in the bitmap.
-void fill(t_abstract_bitmap<unsigned char>& bitmap, t_screen_rect const& rect, unsigned char value);
-void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, unsigned short color);
+void fill(t_abstract_bitmap<u8>& bitmap, t_screen_rect const& rect, u8 value);
+void fill(t_abstract_bitmap<u16>& bitmap, t_screen_rect const& rect, u16 color);
 void fill(t_abstract_bitmap<t_pixel_24>& bitmap, t_screen_rect const& rect, t_pixel_24 color);
 void fill(t_abstract_bitmap<t_pixel_32>& bitmap, t_screen_rect const& rect, t_pixel_32 color);
 
 // Mixes the color into what is there; an opacity of 15 covers it.
-void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, unsigned short color, int opacity);
+void fill(t_abstract_bitmap<u16>& bitmap, t_screen_rect const& rect, u16 color, i32 opacity);
 
 // Copies a part of the source and leaves out what does not fit into dest. The part
 // has to lie in the source.
-void draw(t_abstract_bitmap<unsigned short>& dest, t_screen_point const& dest_point,
-          t_abstract_bitmap<unsigned short> const& source, t_screen_rect const& source_rect);
+void draw(t_abstract_bitmap<u16>& dest, t_screen_point const& dest_point,
+          t_abstract_bitmap<u16> const& source, t_screen_rect const& source_rect);
 
 #endif

@@ -37,7 +37,7 @@ namespace
 	class t_devour_end : public t_handler_base_1<t_window*>
 	{
 	public:
-		t_devour_end(t_battlefield& battlefield, t_combat_creature& creature, int count, t_combat_action_message const& message);
+		t_devour_end(t_battlefield& battlefield, t_combat_creature& creature, i32 count, t_combat_action_message const& message);
 
 		virtual void operator()(t_window* window);
 
@@ -45,11 +45,11 @@ namespace
 		t_battlefield&          m_battlefield;
 		t_combat_creature&      m_creature;
 		t_combat_action_message m_message;
-		int                     m_count;
+		i32                     m_count;
 	};
 
-	t_devour_end::t_devour_end(t_battlefield& battlefield, t_combat_creature& creature, int count,
-	                           t_combat_action_message const& message)
+	t_devour_end::t_devour_end(t_battlefield& battlefield, t_combat_creature& creature, i32 count,
+                            t_combat_action_message const& message)
 		: m_battlefield(battlefield), m_creature(creature), m_message(message), m_count(count)
 	{
 	}
@@ -65,7 +65,7 @@ namespace
 	class t_devour : public t_handler_base
 	{
 	public:
-		t_devour(t_battlefield& battlefield, t_combat_creature& attacker, t_combat_creature& target, int count);
+		t_devour(t_battlefield& battlefield, t_combat_creature& attacker, t_combat_creature& target, i32 count);
 
 		virtual void operator()();
 
@@ -73,10 +73,10 @@ namespace
 		t_combat_creature& m_attacker;
 		t_battlefield&     m_battlefield;
 		t_combat_creature& m_target;
-		int                m_count;
+		i32                m_count;
 	};
 
-	t_devour::t_devour(t_battlefield& battlefield, t_combat_creature& attacker, t_combat_creature& target, int count)
+	t_devour::t_devour(t_battlefield& battlefield, t_combat_creature& attacker, t_combat_creature& target, i32 count)
 		: m_attacker(attacker), m_battlefield(battlefield), m_target(target), m_count(count)
 	{
 	}
@@ -94,7 +94,7 @@ namespace
 	class t_fire_shield : public t_delayed_effect
 	{
 	public:
-		t_fire_shield(t_battlefield& battlefield, t_combat_creature* target, t_combat_creature* source, int damage, t_spell spell);
+		t_fire_shield(t_battlefield& battlefield, t_combat_creature* target, t_combat_creature* source, i32 damage, t_spell spell);
 
 		virtual void execute(t_window* window);
 		virtual void operator()();
@@ -103,12 +103,12 @@ namespace
 		t_counted_ptr<t_combat_creature> m_target;
 		t_battlefield&                   m_battlefield;
 		t_counted_ptr<t_combat_creature> m_source;
-		int                              m_damage;
+		i32                              m_damage;
 		t_spell                          m_spell;
 	};
 
-	t_fire_shield::t_fire_shield(t_battlefield& battlefield, t_combat_creature* target, t_combat_creature* source, int damage,
-	                             t_spell spell)
+	t_fire_shield::t_fire_shield(t_battlefield& battlefield, t_combat_creature* target, t_combat_creature* source, i32 damage,
+                              t_spell spell)
 		: m_battlefield(battlefield)
 	{
 		m_target = target;
@@ -175,7 +175,7 @@ static void check_freeze(t_battlefield& battlefield, t_counted_ptr<t_combat_crea
 }
 
 t_attack::t_attack(t_battlefield& battlefield, t_combat_creature* attacker, t_abstract_combat_object* target, bool is_ranged,
-                   int damage)
+                   i32 damage)
 	: m_battlefield(&battlefield)
 {
 	m_attacker = attacker;
@@ -200,8 +200,8 @@ void t_attack::check_random_curse()
 		return;
 
 	std::list<t_spell> candidates;
-	int                count = 0;
-	int                i;
+	i32                count = 0;
+	i32                i;
 	t_spell            curses[] = {k_spell_misfortune, k_spell_cancellation, k_spell_curse,
 	                               k_spell_ray_of_suffering, k_spell_slow, k_spell_sorrow,
 	                               k_spell_weakness, k_spell_cowardice, k_spell_forgetfulness};
@@ -219,7 +219,7 @@ void t_attack::check_random_curse()
 		return;
 
 	std::list<t_spell>::iterator spell;
-	int                          choice
+	i32                          choice
 		= m_battlefield->get_random()(count, target->get_battlefield_id(), m_attacker->get_battlefield_id(), k_combat_random_curse);
 
 	for (spell = candidates.begin(); spell != candidates.end(); spell++)
@@ -232,7 +232,7 @@ void t_attack::check_random_curse()
 
 static t_external_string const k_text_stone_gaze("combat_action.stone_gaze");
 
-static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counted_ptr<t_combat_creature> target, int count)
+static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counted_ptr<t_combat_creature> target, i32 count)
 {
 	if (count > target->get_number())
 		count = target->get_number();
@@ -248,7 +248,7 @@ static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counte
 	}
 }
 
-int const k_max_attacker_rolls = 100; // of more attackers only so many are tried, and the result is multiplied
+i32 const k_max_attacker_rolls = 100; // of more attackers only so many are tried, and the result is multiplied
 
 // Each attacker turns one creature into stone with some chance.
 void t_attack::check_stone_gaze()
@@ -261,9 +261,9 @@ void t_attack::check_stone_gaze()
 	if (target == 0)
 		return;
 
-	int count = 0;
-	int chance = m_attacker->get_stoning_chance(*target); // of 1000
-	int i;
+	i32 count = 0;
+	i32 chance = m_attacker->get_stoning_chance(*target); // of 1000
+	i32 i;
 
 	if (m_attacker_count * chance < 500) // less than half a creature can be expected
 		return;
@@ -273,7 +273,7 @@ void t_attack::check_stone_gaze()
 		{
 			if (m_battlefield->get_random()(1000, target->get_battlefield_id(), m_attacker->get_battlefield_id(),
 			                                  k_combat_random_stone_gaze)
-			    < chance)
+       < chance)
 				count++;
 		}
 		count = count * m_attacker_count / k_max_attacker_rolls;
@@ -284,7 +284,7 @@ void t_attack::check_stone_gaze()
 		{
 			if (m_battlefield->get_random()(1000, target->get_battlefield_id(), m_attacker->get_battlefield_id(),
 			                                  k_combat_random_stone_gaze)
-			    < chance)
+       < chance)
 				count++;
 		}
 	}
@@ -306,7 +306,7 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 	if (hero == 0)
 		return;
 
-	std::vector<int> damage;
+	std::vector<i32> damage;
 
 	if (get_artifact_damage(*hero, is_ranged, damage) == 0)
 		return;
@@ -319,7 +319,7 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 	}
 	if (damage[k_damage_fire] > 0 && can_affect(k_spell_fire_aura_effect, *target))
 	{
-		int fire_damage = target->modify_spell_damage(0, damage[k_damage_fire], k_spell_fire_aura_effect);
+		i32 fire_damage = target->modify_spell_damage(0, damage[k_damage_fire], k_spell_fire_aura_effect);
 
 		battlefield.add_action(new t_fire_shield(battlefield, target, attacker, fire_damage, k_spell_firebreathing), true);
 	}
@@ -337,7 +337,7 @@ void t_attack::resolve()
 
 	if (target != 0 && m_attacker->is_active(k_spell_poison_attack) && can_affect(*m_attacker, k_spell_poison, *target))
 	{
-		int damage = m_attacker->get_effect_power(k_spell_poison_attack);
+		i32 damage = m_attacker->get_effect_power(k_spell_poison_attack);
 
 		if (target->has_ability(k_ability_death_protection))
 			damage >>= 1;
@@ -347,7 +347,7 @@ void t_attack::resolve()
 	{
 		if (target->has_ability(k_ability_fire_shield) && can_affect(k_spell_fire_shield, *m_attacker))
 		{
-			int damage = (m_damage + 3) >> 2;
+			i32 damage = (m_damage + 3) >> 2;
 
 #if HOMM4_FIX_BUGS
 			if (m_attacker->has_ability(k_ability_chaos_protection))
@@ -359,12 +359,12 @@ void t_attack::resolve()
 		}
 		if (target->is_active(k_spell_holy_retribution) && can_affect(k_spell_holy_retribution, *m_attacker))
 		{
-			int damage = target->get_effect_power(k_spell_holy_retribution);
+			i32 damage = target->get_effect_power(k_spell_holy_retribution);
 
 			damage = m_attacker->modify_spell_damage(0, damage, k_spell_holy_retribution);
 			if (damage > 0)
 				m_battlefield->add_action(new t_fire_shield(*m_battlefield, m_attacker, target, damage, k_spell_holy_retribution),
-				                          true);
+                              true);
 		}
 	}
 
@@ -382,12 +382,12 @@ void t_attack::resolve()
 		check_artifact_spell_attack(*m_attacker, *target, m_is_ranged);
 		check_magic_damage(*m_battlefield, m_attacker, target, m_is_ranged);
 		if (target->is_living_creature()
-		    && ((m_attacker->has_ability(k_ability_stunning) && !m_is_ranged)
-		        || (m_attacker->has_ability(k_ability_ranged_stun) && m_is_ranged)))
+      && ((m_attacker->has_ability(k_ability_stunning) && !m_is_ranged)
+          || (m_attacker->has_ability(k_ability_ranged_stun) && m_is_ranged)))
 		{
-			int  hits = target->get_total_hits() + m_damage;
-			long attacker_id = m_attacker->get_battlefield_id();
-			long target_id = target->get_battlefield_id();
+			i32  hits = target->get_total_hits() + m_damage;
+			i32 attacker_id = m_attacker->get_battlefield_id();
+			i32 target_id = target->get_battlefield_id();
 
 			if (m_battlefield->get_random()(100, target_id, attacker_id, k_combat_random_stun) < m_damage * 100 / hits - 5)
 			{
@@ -404,8 +404,8 @@ void t_attack::resolve()
 			cast_and_mirror(m_attacker, target, k_spell_aging, "");
 		if (m_attacker->has_ability(k_ability_blinding))
 		{
-			long attacker_id = m_attacker->get_battlefield_id();
-			long target_id = target->get_battlefield_id();
+			i32 attacker_id = m_attacker->get_battlefield_id();
+			i32 target_id = target->get_battlefield_id();
 
 			if (m_battlefield->get_random()(100, target_id, attacker_id, k_combat_random_blinding) < 30)
 				cast_and_mirror(m_attacker, target, k_spell_blind, "");
@@ -415,15 +415,15 @@ void t_attack::resolve()
 		check_freeze(*m_battlefield, m_attacker, target);
 		if (m_attacker->has_ability(k_ability_devouring))
 		{
-			int count = 0;
-			int i;
+			i32 count = 0;
+			i32 i;
 
 			if (m_attacker_count > k_max_attacker_rolls)
 			{
 				for (i = 0; i < k_max_attacker_rolls; i++)
 				{
-					long attacker_id = m_attacker->get_battlefield_id();
-					long target_id = target->get_battlefield_id();
+					i32 attacker_id = m_attacker->get_battlefield_id();
+					i32 target_id = target->get_battlefield_id();
 
 					if (m_battlefield->get_random()(10, target_id, attacker_id, k_combat_random_devouring) == 0)
 						count++;
@@ -434,8 +434,8 @@ void t_attack::resolve()
 			{
 				for (i = 0; i < m_attacker_count; i++)
 				{
-					long attacker_id = m_attacker->get_battlefield_id();
-					long target_id = target->get_battlefield_id();
+					i32 attacker_id = m_attacker->get_battlefield_id();
+					i32 target_id = target->get_battlefield_id();
 
 					if (m_battlefield->get_random()(10, target_id, attacker_id, k_combat_random_devouring) == 0)
 						count++;
@@ -447,9 +447,9 @@ void t_attack::resolve()
 				m_battlefield->add_action(new t_devour(*m_battlefield, *m_attacker, *target, count), true);
 		}
 		if (m_attacker->has_ability(k_ability_hypnotize)
-		    && m_battlefield->get_random()(10, target->get_battlefield_id(), m_attacker->get_battlefield_id(),
+      && m_battlefield->get_random()(10, target->get_battlefield_id(), m_attacker->get_battlefield_id(),
 		                                         k_combat_random_hypnotize) < 3
-		    && m_battlefield->check_resistance(*m_attacker, *target, k_spell_short_hypnotism))
+      && m_battlefield->check_resistance(*m_attacker, *target, k_spell_short_hypnotism))
 		{
 			t_combat_action_message message(*m_attacker, get_effect_text(k_spell_short_hypnotism), k_combat_action_message_priority_2);
 
@@ -457,17 +457,17 @@ void t_attack::resolve()
 			m_battlefield->start_animation(*target, k_spell_short_hypnotism, message);
 		}
 		if (m_attacker->has_ability(k_ability_binding) && m_attacker->get_number() > 0
-		    && !target->has_ability(k_ability_insubstantial))
+      && !target->has_ability(k_ability_insubstantial))
 		{
 			t_combat_action_message message(*m_attacker,
-			                                replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(k_spell_binding)),
-			                                k_combat_action_message_priority_2);
+                                   replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(k_spell_binding)),
+                                   k_combat_action_message_priority_2);
 
 			m_attacker->set_binding(*target, message);
 		}
 		if (m_attacker->has_ability(k_ability_lightning) && can_affect(k_spell_lightning, *target))
 		{
-			int                           damage = m_attacker_count * 30; // the thunderbird's
+			i32                           damage = m_attacker_count * 30; // the thunderbird's
 			t_counted_ptr<t_combat_spell> spell;
 
 			spell = create_combat_spell(*m_battlefield, k_spell_lightning);
@@ -475,7 +475,7 @@ void t_attack::resolve()
 		}
 		if (m_attacker->is_active(k_spell_firebreathing) && can_affect(k_spell_fire_aura_effect, *target))
 		{
-			int damage = m_attacker->get_effect_power(k_spell_firebreathing);
+			i32 damage = m_attacker->get_effect_power(k_spell_firebreathing);
 
 			damage = target->modify_spell_damage(0, damage, k_spell_fire_aura_effect);
 			m_battlefield->add_action(new t_fire_shield(*m_battlefield, target, m_attacker, damage, k_spell_firebreathing), true);
@@ -488,7 +488,7 @@ namespace
 	class t_vampirism : public t_handler_base_1<t_window*>
 	{
 	public:
-		t_vampirism(t_battlefield& battlefield, t_combat_creature& creature, int hits)
+		t_vampirism(t_battlefield& battlefield, t_combat_creature& creature, i32 hits)
 			: m_battlefield(battlefield), m_creature(creature), m_hits(hits)
 		{
 		}
@@ -498,7 +498,7 @@ namespace
 	private:
 		t_battlefield&     m_battlefield;
 		t_combat_creature& m_creature;
-		int                m_hits;
+		i32                m_hits;
 	};
 
 	void t_vampirism::operator()(t_window* window)
@@ -529,7 +529,7 @@ void t_attack::check_vampirism()
 	if (m_attacker->get_wounds() == 0 && m_attacker->get_number() >= m_attacker->get_creature_stack()->get_number())
 		return;
 
-	int hits = (m_damage + 1) >> 1;
+	i32 hits = (m_damage + 1) >> 1;
 
 	if (target->has_ability(k_ability_death_protection))
 		hits = (hits + 1) >> 1;

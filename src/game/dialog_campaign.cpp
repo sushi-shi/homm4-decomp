@@ -37,7 +37,7 @@
 namespace
 {
 
-int g_old_music_volume = 0; // before the dialog has made the music quieter
+i32 g_old_music_volume = 0; // before the dialog has made the music quieter
 
 char const* k_map_size_keywords[] = {"small_map", "medium_map", "large_map", "extra_large_map"};
 char const* k_map_size_icon_names[] = {"small", "medium", "large", "x_large"};
@@ -51,8 +51,8 @@ static t_bitmap_group_cache k_map_size_icons("icons.map_size");
 extern t_external_string const k_text_guards_move("guards_move.shared");
 extern t_external_string const k_text_guards_dont_move("guards_dont_move.shared");
 
-static int const k_label_font_size = 16;
-static int const k_voice_text_font_size = 28;
+static i32 const k_label_font_size = 16;
+static i32 const k_voice_text_font_size = 28;
 
 namespace
 {
@@ -74,7 +74,7 @@ t_bitmap_group_cache& get_cache(t_scenario_cut_scene_image_id id)
 
 } // namespace
 
-t_scenario_dialog::t_scenario_dialog(t_window* parent, t_counted_ptr<t_campaign_file_header> header, int scenario,
+t_scenario_dialog::t_scenario_dialog(t_window* parent, t_counted_ptr<t_campaign_file_header> header, i32 scenario,
                                      bool is_prologue, t_adventure_map* map)
 	: t_window(k_invisible, parent), m_map(map), m_difficulty(k_difficulty_intermediate), m_header(header),
 	  m_guards_can_move(true), m_scenario(scenario), m_parent_window(parent), m_is_pause_pressed(false),
@@ -155,7 +155,7 @@ void t_scenario_dialog::add_tab(char const* name, std::string const& text, std::
 }
 
 // The size is that of the font, or the number of lines that have to fit into the layer.
-t_text_window* t_scenario_dialog::add_text(std::string const& text, std::string const& layer_name, int size,
+t_text_window* t_scenario_dialog::add_text(std::string const& text, std::string const& layer_name, i32 size,
                                            bool size_is_height, bool centered, t_window* const parent)
 {
 	t_screen_rect         rect;
@@ -322,7 +322,7 @@ void t_scenario_dialog::create_icons()
 		if (m_scenario != 0)
 			button->enable(false);
 
-		int size;
+		i32 size;
 
 		if (map_header.size <= k_small_map_size)
 			size = 0;
@@ -367,7 +367,7 @@ void t_scenario_dialog::create_text()
 	}
 	if (!text.empty())
 	{
-		int time;
+		i32 time;
 
 		layer = m_bitmaps->find("voice_text");
 		rect = layer->get_rect();
@@ -376,7 +376,7 @@ void t_scenario_dialog::create_text()
 		else
 			time = text.size() * 100; // a tenth of a second for each character
 		m_voice_text = new t_scrolling_text_window(get_font(k_voice_text_font_size), rect, this, text,
-		                                           t_pixel_24(0, 0, 0), time);
+                                             t_pixel_24(0, 0, 0), time);
 		m_voice_text->set_scroll_position(20);
 	}
 	if (m_is_prologue)
@@ -412,7 +412,7 @@ void t_scenario_dialog::initialize()
 	g_old_music_volume = get_music_volume();
 
 	// The voice has to be heard: the music plays seven decibels below the sounds.
-	int volume = get_sound_volume() - 700;
+	i32 volume = get_sound_volume() - 700;
 
 	if (volume < k_silent)
 		volume = k_silent;
@@ -444,7 +444,7 @@ void t_scenario_dialog::initialize()
 	{
 		add_tab("tab_2", k_text_scenario_info, "scenario_info_tab", &t_scenario_dialog::scenario_info_clicked, false);
 		add_tab("tab_3", k_text_scenario_details, "scenario_details_tab", &t_scenario_dialog::scenario_details_clicked,
-		        true);
+          true);
 	}
 	create_icons();
 	create_text();
@@ -498,7 +498,7 @@ void t_scenario_dialog::create_scenario_info_controls()
 
 	m_scenario_info_window = new t_window(get_client_rect(), k_invisible, this);
 	add_text(map_header.description.c_str(), "map_description", k_label_font_size, true, false,
-	         m_scenario_info_window);
+          m_scenario_info_window);
 }
 
 void t_scenario_dialog::scenario_info_clicked(t_button* button)
@@ -643,7 +643,7 @@ void t_scenario_dialog::guard_clicked(t_button* button)
 
 t_multi_scenario_dialog::t_multi_scenario_dialog(t_window*                                            parent,
                                                  t_counted_ptr<t_multi_scenario_campaign_file_header> header,
-                                                 int scenario, bool is_prologue, t_adventure_map* map)
+                                                 i32 scenario, bool is_prologue, t_adventure_map* map)
 	: t_scenario_dialog(parent, header, scenario, is_prologue, map), m_multi_header(header)
 {
 	initialize();
@@ -715,7 +715,7 @@ void t_multi_scenario_dialog::initialize()
 {
 	if (m_is_prologue)
 		add_tab("tab_1", k_text_campaign_info, "campaign_info_tab", &t_multi_scenario_dialog::campaign_info_clicked,
-		        false);
+          false);
 	create_icons();
 	create_text();
 	create_buttons();

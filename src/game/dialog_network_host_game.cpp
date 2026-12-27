@@ -26,9 +26,9 @@ static char const* k_port_value = "Multiplayer_Port_Number";
 static char const* k_password_value = "Multiplayer_Password";
 static char const* k_player_count_value = "Multiplayer_Player_Count";
 
-static int const k_min_players = 2;
-static int const k_max_players = 6;
-static int const k_drop_shadow_size = 5;
+static i32 const k_min_players = 2;
+static i32 const k_max_players = 6;
+static i32 const k_drop_shadow_size = 5;
 
 static t_bitmap_group_cache k_host_game_bitmaps("dialog.multiplayer.host");
 static t_button_cache k_button("large_button");
@@ -118,7 +118,7 @@ bool t_host_game::create_game_info()
 	else
 	{
 		std::string text = m_port_window->get_text();
-		int         port;
+		i32         port;
 
 		if (!text.empty())
 		{
@@ -155,7 +155,7 @@ void t_host_game::cancel_clicked(t_button* button)
 	close();
 }
 
-void t_host_game::scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_host_game::scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	std::string text = format_string("%s  %d", k_text_max_players.c_str(), position);
 
@@ -229,13 +229,13 @@ void t_host_game::create_windows(t_window* parent)
 	if (!get_config_value(k_player_count_value, text))
 		text = format_string("%d", k_max_players);
 
-	int           player_count = atoi(text.c_str());
+	i32           player_count = atoi(text.c_str());
 	t_screen_rect scrollbar_rect = find_rect("max_Players_Scrollbar");
 
 	m_max_players_scrollbar = new t_scrollbar(scrollbar_rect.top_left(), scrollbar_rect.width(), m_background.get(),
-	                                          k_min_players, k_max_players, false);
+                                           k_min_players, k_max_players, false);
 
-	t_handler_2<t_scrollbar*, int> handler = bound_handler(*this, &t_host_game::scrollbar_move);
+	t_handler_2<t_scrollbar*, i32> handler = bound_handler(*this, &t_host_game::scrollbar_move);
 
 	m_max_players_scrollbar->set_position(player_count);
 	m_max_players_scrollbar->set_handler(handler);
@@ -265,7 +265,7 @@ void t_host_game::create_windows(t_window* parent)
 		= format_string("%s  %d", k_text_max_players.c_str(), player_count);
 
 	m_max_players_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), max_players_text,
-	                                         text_color);
+                                          text_color);
 	m_max_players_window->set_drop_shadow(true, shadow_color);
 	set_help(m_max_players_window, help, "num_players");
 	rect = m_bitmaps->find("player.name.input")->get_rect();

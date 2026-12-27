@@ -58,7 +58,7 @@ static t_cached_ptr<t_sound> get_sound(t_town_type alignment, bool is_mage, bool
 
 		for (i = k_town_life; i < k_town_type_count; enum_incr(i))
 			for (type = k_hero_model_fighter; type < k_hero_model_count; enum_incr(type))
-				for (int j = 0; j < 2; j++)
+				for (i32 j = 0; j < 2; j++)
 				{
 					prefix = get_combat_type_keyword(i, type, j == 1);
 					for (t_combat_actor_action_id k = k_combat_actor_action_block; k < k_combat_actor_action_count; enum_incr(k))
@@ -92,7 +92,7 @@ t_cached_ptr<t_sound> get_combat_sound(t_creature_stack const& stack, t_combat_a
 
 	if (hero != 0)
 		return get_sound(hero->get_alignment(), hero->uses_spellcaster_model(), hero->has_ability(k_ability_ranged), hero->is_male(),
-		                 action);
+                   action);
 	return get_sound(stack.get_creature_type(), action);
 }
 

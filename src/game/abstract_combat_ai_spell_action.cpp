@@ -43,8 +43,8 @@ double get_cancel_value(t_battlefield& battlefield, t_combat_creature const& cre
 
 double get_damage_spell_weight(t_combat_creature const& caster, t_combat_creature const& target, t_spell spell)
 {
-	int            power = caster.get_spell_power(spell);
-	int            damage = target.modify_spell_damage(&caster, power, spell);
+	i32            power = caster.get_spell_power(spell);
+	i32            damage = target.modify_spell_damage(&caster, power, spell);
 	t_battlefield& battlefield = caster.get_battlefield();
 
 	if (!spellcasting_is_worthwhile(battlefield, caster.get_controller()))

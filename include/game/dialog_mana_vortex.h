@@ -5,6 +5,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -31,14 +32,14 @@ public:
 protected:
 	void cancel_click(t_button* button);
 	void close_click(t_button* button);
-	void hero_selection_change(t_creature_array_window* window, int slot);
+	void hero_selection_change(t_creature_array_window* window, i32 slot);
 
 	std::string                  m_result_text;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_text_window*               m_gain_window;
 	std::string                  m_text;
 	t_creature_array_window*     m_army_window;
-	int                          m_unknown_fc;         // Unused
+	i32                          m_unknown_fc;         // Unused
 	t_creature_array_window*     m_second_army_window; // nothing sets it if there is no second army
 };
 

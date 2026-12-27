@@ -2,6 +2,7 @@
 #ifndef CREATURE_INFO_WINDOW_H
 #define CREATURE_INFO_WINDOW_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_cache_window.h"
 #include "cached_ptr.h"
@@ -26,20 +27,20 @@ public:
 	};
 
 	t_creature_info_window(t_screen_point const& point, t_creature_array const* army, t_skill_mastery scouting_level,
-	                       t_layout layout, t_window* parent);
+                        t_layout layout, t_window* parent);
 
 	t_creature_array const* get_army()
 	{
 		return m_army;
 	}
-	int                     get_frame_height() const;
+	i32                     get_frame_height() const;
 	t_creature_stack const* get_selected_army(); // the selected stack, or 0
-	void                    select_creature(int slot); // -1: none
+	void                    select_creature(i32 slot); // -1: none
 	void                    select_first();
 	void                    set_army(t_creature_array const* army);
-	void                    set_highlight(int slot, bool highlight);
+	void                    set_highlight(i32 slot, bool highlight);
 	void                    set_scouting_level(t_skill_mastery level);
-	void                    set_select_handler(t_handler_2<t_creature_info_window*, int> handler)
+	void                    set_select_handler(t_handler_2<t_creature_info_window*, i32> handler)
 	{
 		m_select_handler = handler;
 	}
@@ -60,8 +61,8 @@ private:
 	t_cached_ptr<t_bitmap_group>              m_unknown_cc; // Unused: the constructor shows it, nothing names it
 	t_cached_ptr<t_bitmap_group>              m_unknown_d4; // Unused: the same
 	t_cached_ptr<t_bitmap_group>              m_ring_bitmaps;
-	t_handler_2<t_creature_info_window*, int> m_select_handler;
-	int                                       m_selected_slot;
+	t_handler_2<t_creature_info_window*, i32> m_select_handler;
+	i32                                       m_selected_slot;
 	t_skill_mastery                           m_scouting_level;
 	t_creature_portrait_window                m_portraits[t_creature_array::k_size];
 };

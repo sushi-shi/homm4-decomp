@@ -99,7 +99,7 @@ namespace
 
 // The places in which an army of the computer puts its stacks, best first: those that fight at the
 // front, and those that shoot or cast spells.
-static int const k_arrange_order[2][t_creature_array::k_size] = {{2, 4, 0, 6, 3, 1, 5}, {3, 1, 5, 2, 4, 0, 6}};
+static i32 const k_arrange_order[2][t_creature_array::k_size] = {{2, 4, 0, 6, 3, 1, 5}, {3, 1, 5, 2, 4, 0, 6}};
 
 namespace
 {
@@ -115,8 +115,8 @@ namespace
 	struct t_terrain_texture
 	{
 		t_terrain_type terrain;
-		int            preferred; // of most cells
-		int            alternate; // strewn over some of the cells
+		i32            preferred; // of most cells
+		i32            alternate; // strewn over some of the cells
 	};
 }
 
@@ -124,8 +124,8 @@ static t_terrain_texture const k_terrain_textures[] = {
 	{k_terrain_grass, 1, 0},    {k_terrain_rough, 0, 0}, {k_terrain_swamp, 1, 0}, {k_terrain_volcanic, 0, 0},
 	{k_terrain_snow, 0, 1},     {k_terrain_sand, 0, 0},  {k_terrain_dirt, 0, 1},  {k_terrain_subterranean, 0, 1}};
 
-unsigned int const k_terrain_texture_count = ELEMENTS_OF(k_terrain_textures);
-int const          k_basic_terrain_count = k_terrain_subterranean + 1;
+u32 const k_terrain_texture_count = ELEMENTS_OF(k_terrain_textures);
+i32 const          k_basic_terrain_count = k_terrain_subterranean + 1;
 
 namespace
 {
@@ -229,8 +229,8 @@ public:
 	}
 
 	virtual t_counted_ptr<t_battlefield> create(t_screen_point const& view_size, t_battlefield_terrain_map& map,
-	                                            std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
-	                                            bool is_sea_battle, int seed) = 0;
+                                             std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
+                                             bool is_sea_battle, i32 seed) = 0;
 };
 
 namespace
@@ -242,8 +242,8 @@ namespace
 		virtual ~t_normal_battlefield_creator();
 
 		virtual t_counted_ptr<t_battlefield> create(t_screen_point const& view_size, t_battlefield_terrain_map& map,
-		                                            std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
-		                                            bool is_sea_battle, int seed);
+                                              std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
+                                              bool is_sea_battle, i32 seed);
 
 	private:
 		t_combat_window*            m_window;
@@ -255,27 +255,27 @@ namespace
 	class t_remote_battlefield_creator : public t_battlefield_creator
 	{
 	public:
-		t_remote_battlefield_creator(t_combat_window* window, t_combat_context* context, int const* dampener_bonuses,
-		                             t_combat_escape_data const* escape_data, t_town_image_level castle_level,
-		                             t_town_type town_type, bool is_garrison);
+		t_remote_battlefield_creator(t_combat_window* window, t_combat_context* context, i32 const* dampener_bonuses,
+                               t_combat_escape_data const* escape_data, t_town_image_level castle_level,
+                               t_town_type town_type, bool is_garrison);
 		virtual ~t_remote_battlefield_creator();
 
 		virtual t_counted_ptr<t_battlefield> create(t_screen_point const& view_size, t_battlefield_terrain_map& map,
-		                                            std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
-		                                            bool is_sea_battle, int seed);
+                                              std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
+                                              bool is_sea_battle, i32 seed);
 
 	private:
 		t_combat_context*           m_context;
 		t_combat_window*            m_window;
 		bool                        m_is_garrison;
-		int                         m_dampener_bonuses[2];
+		i32                         m_dampener_bonuses[2];
 		t_combat_escape_data const* m_escape_data;
 		t_town_type                 m_town_type;
 		t_town_image_level          m_castle_level;
 	};
 
 	t_normal_battlefield_creator::t_normal_battlefield_creator(t_combat_window* window, t_combat_context* context,
-	                                                           t_combat_escape_data const* escape_data)
+                                                            t_combat_escape_data const* escape_data)
 		: m_window(window), m_context(context), m_escape_data(escape_data)
 	{
 	}
@@ -286,20 +286,20 @@ namespace
 
 	t_counted_ptr<t_battlefield> t_normal_battlefield_creator::create(
 		t_screen_point const& view_size, t_battlefield_terrain_map& map,
-		std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle, int seed)
+		std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle, i32 seed)
 	{
 		return new t_battlefield(*m_context, view_size, map, m_window, preset_maps, is_sea_battle, m_escape_data, seed);
 	}
 
 	t_remote_battlefield_creator::t_remote_battlefield_creator(t_combat_window* window, t_combat_context* context,
-	                                                           int const* dampener_bonuses,
-	                                                           t_combat_escape_data const* escape_data,
-	                                                           t_town_image_level castle_level, t_town_type town_type,
-	                                                           bool is_garrison)
+                                                            i32 const* dampener_bonuses,
+                                                            t_combat_escape_data const* escape_data,
+                                                            t_town_image_level castle_level, t_town_type town_type,
+                                                            bool is_garrison)
 		: m_context(context), m_window(window), m_is_garrison(is_garrison), m_escape_data(escape_data),
 		  m_town_type(town_type), m_castle_level(castle_level)
 	{
-		for (int i = 0; i < 2; i++)
+		for (i32 i = 0; i < 2; i++)
 			m_dampener_bonuses[i] = dampener_bonuses[i];
 	}
 
@@ -309,10 +309,10 @@ namespace
 
 	t_counted_ptr<t_battlefield> t_remote_battlefield_creator::create(
 		t_screen_point const& view_size, t_battlefield_terrain_map& map,
-		std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle, int seed)
+		std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle, i32 seed)
 	{
 		return new t_battlefield(*m_context, view_size, map, m_window, preset_maps, is_sea_battle, m_dampener_bonuses,
-		                         m_escape_data, m_castle_level, m_town_type, m_is_garrison, seed);
+                           m_escape_data, m_castle_level, m_town_type, m_is_garrison, seed);
 	}
 }
 
@@ -325,7 +325,7 @@ namespace
 	class t_surrender_request_listener : public t_network_message_processor
 	{
 	public:
-		t_surrender_request_listener(unsigned long player_id)
+		t_surrender_request_listener(u32 player_id)
 			: m_is_answered(false), m_player_id(player_id)
 		{
 			get_network_manager()->add_message_processor(this);
@@ -352,7 +352,7 @@ namespace
 	private:
 		bool                          m_is_accepted;
 		bool                          m_is_answered;
-		unsigned long                 m_player_id;
+		u32                 m_player_id;
 		t_counted_ptr<t_basic_dialog> m_dialog;
 	};
 
@@ -374,7 +374,7 @@ namespace
 					m_dialog->close();
 				return true;
 			case k_message_player_left:
-				if (get<unsigned long>(*message) == m_player_id)
+				if (get<u32>(*message) == m_player_id)
 				{
 					m_is_accepted = true;
 					m_is_answered = true;
@@ -508,8 +508,8 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 	t_cached_ptr<t_battlefield_preset_map_in_game> attacker_map;
 	t_cached_ptr<t_battlefield_preset_map_in_game> defender_map;
 	// Ours, not proven.
-	int                                            i = 0;
-	int                                            count = 0;
+	i32                                            i = 0;
+	i32                                            count = 0;
 	bool                                           is_found = false;
 
 	if (attacker_boat_type != k_town_none && defender_boat_type != k_town_none)
@@ -569,7 +569,7 @@ t_combat_window::t_combat_window(t_saved_combat& saved_combat, t_window* parent)
 	bool                                                         is_sea_battle;
 
 	get_preset_maps(preset_maps, context->get_attacker()->get_boat_type(), context->get_defender()->get_boat_type(),
-	                context->get_location());
+                 context->get_location());
 	is_sea_battle = context->get_attacker()->is_boat() || context->get_defender()->is_boat();
 	m_battlefield_window =
 		new t_battlefield_window(t_screen_point(0, 0), this, m_battlefield, *m_terrain_map, preset_maps, !is_sea_battle);
@@ -583,7 +583,7 @@ t_combat_window::t_combat_window(t_saved_combat& saved_combat, t_window* parent)
 #endif
 }
 
-t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_combat_escape_data const* escape_data, int seed)
+t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_combat_escape_data const* escape_data, i32 seed)
 	: t_window(k_opaque, parent)
 {
 	m_is_message_processor = false;
@@ -601,10 +601,10 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
 }
 
-t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses,
+t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, i32 const* dampener_bonuses,
                                  t_combat_escape_data const* escape_data, t_town_image_level castle_level, t_town_type town_type,
                                  bool in_town, bool is_garrison, t_town_type attacker_boat_type, t_town_type defender_boat_type,
-                                 int seed)
+                                 i32 seed)
 	: t_window(k_opaque, parent)
 {
 	m_is_message_processor = false;
@@ -723,8 +723,8 @@ t_battlefield_terrain_map* t_combat_window::get_terrain_map()
 	return m_terrain_map;
 }
 
-int const k_normal_height = 30;
-int const k_height_shift = 4; // neighboring corners differ by 16 at the most
+i32 const k_normal_height = 30;
+i32 const k_height_shift = 4; // neighboring corners differ by 16 at the most
 
 // Gives the corner halfway between two others their average height. Near the edge of
 // the map everything is flat.
@@ -735,10 +735,10 @@ void set_height(t_battlefield_terrain_map& map, t_map_point_2d const& first, t_m
 	if (!map.is_valid(middle))
 		return;
 
-	int row_start = map.get_tile_vertex_row_start(middle.row);
-	int row_end = map.get_tile_vertex_row_end(middle.row);
-	int distance = middle.column - row_start - 2;
-	int right_distance = row_end - middle.column - 2;
+	i32 row_start = map.get_tile_vertex_row_start(middle.row);
+	i32 row_end = map.get_tile_vertex_row_end(middle.row);
+	i32 distance = middle.column - row_start - 2;
+	i32 right_distance = row_end - middle.column - 2;
 
 	if (distance > right_distance)
 		distance = right_distance;
@@ -750,9 +750,9 @@ void set_height(t_battlefield_terrain_map& map, t_map_point_2d const& first, t_m
 
 	distance <<= k_height_shift;
 
-	int low = k_normal_height - distance;
-	int high = k_normal_height + distance;
-	int height;
+	i32 low = k_normal_height - distance;
+	i32 high = k_normal_height + distance;
+	i32 height;
 
 	if (map.is_valid(first))
 		height = map.get_tile_vertex(first).get_height();
@@ -770,14 +770,14 @@ void set_height(t_battlefield_terrain_map& map, t_map_point_2d const& first, t_m
 	map.get_tile_vertex(middle).set_height(height);
 }
 
-static int get_alternate_texture(t_terrain_type terrain)
+static i32 get_alternate_texture(t_terrain_type terrain)
 {
-	int          textures[k_basic_terrain_count];
-	unsigned int i;
+	i32          textures[k_basic_terrain_count];
+	u32 i;
 	// Ours, not proven.
-	int const    size = sizeof(textures);
-	int const    count = k_terrain_texture_count;
-	int          index = terrain;
+	i32 const    size = sizeof(textures);
+	i32 const    count = k_terrain_texture_count;
+	i32          index = terrain;
 
 	memset(textures, 0, size);
 	for (i = 0; i < count; i++)
@@ -785,14 +785,14 @@ static int get_alternate_texture(t_terrain_type terrain)
 	return textures[index];
 }
 
-static int get_preferred_texture(t_terrain_type terrain)
+static i32 get_preferred_texture(t_terrain_type terrain)
 {
-	int          textures[k_basic_terrain_count];
-	unsigned int i;
+	i32          textures[k_basic_terrain_count];
+	u32 i;
 	// Ours, not proven.
-	int const    size = sizeof(textures);
-	int const    count = k_terrain_texture_count;
-	int          index = terrain;
+	i32 const    size = sizeof(textures);
+	i32 const    count = k_terrain_texture_count;
+	i32          index = terrain;
 
 	memset(textures, 0, size);
 	for (i = 0; i < count; i++)
@@ -801,11 +801,11 @@ static int get_preferred_texture(t_terrain_type terrain)
 }
 
 static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& point, t_map_point_2d const& size,
-                          t_terrain_type terrain, int texture)
+                          t_terrain_type terrain, i32 texture)
 {
-	int map_size = map.get_size();
-	int start_row = point.row;
-	int end_row = point.row + size.row;
+	i32 map_size = map.get_size();
+	i32 start_row = point.row;
+	i32 end_row = point.row + size.row;
 
 	if (start_row < 0)
 		start_row = 0;
@@ -816,10 +816,10 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 
 	for (position.row = start_row; position.row < end_row; position.row++)
 	{
-		int start_column = point.column;
-		int end_column = point.column + size.column;
-		int row_start = map.get_tile_row_start(position.row);
-		int row_end = map.get_tile_row_end(position.row);
+		i32 start_column = point.column;
+		i32 end_column = point.column + size.column;
+		i32 row_start = map.get_tile_row_start(position.row);
+		i32 row_end = map.get_tile_row_end(position.row);
 
 		if (start_column < row_start)
 			start_column = row_start;
@@ -837,12 +837,12 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 
 // Chooses the terrain of each cell at random, by the weights of the terrains.
 static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& point, t_map_point_2d const& size,
-                          int const* weights, t_combat_random_number_generator& random)
+                          i32 const* weights, t_combat_random_number_generator& random)
 {
-	int            map_size = map.get_size();
-	int            start_row = point.row;
-	int            end_row = point.row + size.row;
-	int            total = 0;
+	i32            map_size = map.get_size();
+	i32            start_row = point.row;
+	i32            end_row = point.row + size.row;
+	i32            total = 0;
 	t_terrain_type terrain;
 	t_map_point_2d position;
 
@@ -854,10 +854,10 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 		end_row = map_size;
 	for (position.row = start_row; position.row < end_row; position.row++)
 	{
-		int start_column = point.column;
-		int end_column = point.column + size.column;
-		int row_start = map.get_tile_row_start(position.row);
-		int row_end = map.get_tile_row_end(position.row);
+		i32 start_column = point.column;
+		i32 end_column = point.column + size.column;
+		i32 row_start = map.get_tile_row_start(position.row);
+		i32 row_end = map.get_tile_row_end(position.row);
 
 		if (start_column < row_start)
 			start_column = row_start;
@@ -866,7 +866,7 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 		for (position.column = start_column; position.column < end_column; position.column++)
 		{
 			t_battlefield_terrain_tile& tile = map.get_tile(position);
-			int                         value = random(total, position.row, position.column, k_combat_random_terrain);
+			i32                         value = random(total, position.row, position.column, k_combat_random_terrain);
 
 			terrain = t_terrain_type(k_basic_terrain_count);
 			while (enum_decr(terrain) > k_terrain_grass)
@@ -877,7 +877,7 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 			}
 			tile.set_terrain(terrain);
 
-			int texture = get_preferred_texture(terrain);
+			i32 texture = get_preferred_texture(terrain);
 
 			tile.set_terrain_subtype(texture);
 		}
@@ -888,7 +888,7 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 // of the nearest land has.
 static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_2d const& location)
 {
-	int const terrain_count = k_basic_terrain_count;
+	i32 const terrain_count = k_basic_terrain_count;
 
 	if (map.is_valid(location))
 	{
@@ -900,9 +900,9 @@ static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_
 
 	t_level_map_point_2d point;
 	t_map_point_2d       offset;
-	int                  radius = 1;
-	int                  count = 0;
-	int                  counts[terrain_count];
+	i32                  radius = 1;
+	i32                  count = 0;
+	i32                  counts[terrain_count];
 
 	memset(counts, 0, sizeof(counts));
 	while (count == 0)
@@ -940,14 +940,14 @@ static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_
 
 // Weighs the terrains under a square as large as a cell of the adventure map, whose corner
 // lies anywhere in the cell.
-static void get_terrain_weights(t_adventure_map const& map, int* weights, t_level_map_point_2d const& location,
+static void get_terrain_weights(t_adventure_map const& map, i32* weights, t_level_map_point_2d const& location,
                                 t_map_point_2d const& offset)
 {
-	memset(weights, 0, k_basic_terrain_count * sizeof(int));
+	memset(weights, 0, k_basic_terrain_count * sizeof(i32));
 
-	int const            shift = 4;
-	int const            cell_size = 1 << shift; // of the adventure map
-	int const            cell_mask = cell_size - 1;
+	i32 const            shift = 4;
+	i32 const            cell_size = 1 << shift; // of the adventure map
+	i32 const            cell_mask = cell_size - 1;
 	t_level_map_point_2d point;
 	t_map_rect_2d        area;
 	t_map_rect_2d        rect;
@@ -962,13 +962,13 @@ static void get_terrain_weights(t_adventure_map const& map, int* weights, t_leve
 	rect.top_left = area.top_left >> shift;
 	rect.bottom_right = (area.bottom_right + t_map_point_2d(cell_mask, cell_mask)) >> shift;
 
-	int first_height = cell_size - (area.top() & cell_mask);
-	int first_width = cell_size - (area.left() & cell_mask);
-	int height = first_height;
+	i32 first_height = cell_size - (area.top() & cell_mask);
+	i32 first_width = cell_size - (area.left() & cell_mask);
+	i32 height = first_height;
 
 	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
 	{
-		int width = first_width;
+		i32 width = first_width;
 
 		for (point.column = rect.left(); point.column < rect.right(); point.column++)
 		{
@@ -976,7 +976,7 @@ static void get_terrain_weights(t_adventure_map const& map, int* weights, t_leve
 
 			assert(terrain >= 0 && terrain < k_basic_terrain_count);
 
-			int weight = width * height;
+			i32 weight = width * height;
 
 			weights[terrain] += weight;
 			if (point.column + 2 == rect.right())
@@ -991,7 +991,7 @@ static void get_terrain_weights(t_adventure_map const& map, int* weights, t_leve
 	}
 }
 
-int const k_cells_per_adventure_tile = 80; // so wide is a cell of the adventure map on the battlefield
+i32 const k_cells_per_adventure_tile = 80; // so wide is a cell of the adventure map on the battlefield
 
 // Moves the middle of the battlefield to a border between two terrains if there is one near
 // the place of the combat.
@@ -1002,11 +1002,11 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 	t_level_map_point_2d point;
 	t_map_point_2d       offset(0, 0);
 	t_map_point_2d_list  points;
-	int                  center_weights[k_basic_terrain_count];
-	int                  other_weights[k_basic_terrain_count];
-	int                  radius;
+	i32                  center_weights[k_basic_terrain_count];
+	i32                  other_weights[k_basic_terrain_count];
+	i32                  radius;
 	t_direction          direction;
-	int                  i;
+	i32                  i;
 
 	get_terrain_weights(map, center_weights, location, t_map_point_2d(0, 0));
 	for (radius = 0; radius <= 1 && points.empty(); radius++)
@@ -1027,7 +1027,7 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 					}
 					if (i < k_basic_terrain_count)
 						points.push_back(get_direction_offset(direction) * 25
-						                 + adventure_offset * k_cells_per_adventure_tile);
+                       + adventure_offset * k_cells_per_adventure_tile);
 				}
 			}
 		}
@@ -1035,7 +1035,7 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 	if (points.empty())
 		return t_map_point_2d(0, 0);
 
-	unsigned int                  choice = random(points.size(), 0, 0, k_combat_random_terrain_center);
+	u32                  choice = random(points.size(), 0, 0, k_combat_random_terrain_center);
 	t_map_point_2d_list::iterator iter = points.begin();
 
 	while (choice-- != 0)
@@ -1055,17 +1055,17 @@ namespace
 }
 
 // The height of a corner of a rectangle. Limits that of the middle to what the slope allows.
-static int add_point(t_battlefield_terrain_map& map, t_map_point_2d const& point, t_map_point_2d const& middle, int& low, int& high)
+static i32 add_point(t_battlefield_terrain_map& map, t_map_point_2d const& point, t_map_point_2d const& middle, i32& low, i32& high)
 {
-	int height;
+	i32 height;
 
 	if (!map.is_valid(point))
 		height = k_normal_height;
 	else
 		height = map.get_tile_vertex(point).get_height();
 
-	int distance = abs(middle.column - point.column);
-	int row_distance = abs(middle.row - point.row);
+	i32 distance = abs(middle.column - point.column);
+	i32 row_distance = abs(middle.row - point.row);
 
 	if (distance < row_distance)
 		distance = row_distance;
@@ -1077,20 +1077,20 @@ static int add_point(t_battlefield_terrain_map& map, t_map_point_2d const& point
 	return height;
 }
 
-static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& rect, t_map_point_2d const& point, int range,
+static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& rect, t_map_point_2d const& point, i32 range,
                           t_combat_random_number_generator& random)
 {
 	if (point.row >= map.get_size())
 		return;
 
-	int row_start = map.get_tile_vertex_row_start(point.row);
-	int row_end = map.get_tile_vertex_row_end(point.row);
+	i32 row_start = map.get_tile_vertex_row_start(point.row);
+	i32 row_end = map.get_tile_vertex_row_end(point.row);
 
 	if (point.column < row_start || point.column >= row_end)
 		return;
 
-	int distance = point.column - row_start - 2;
-	int right_distance = row_end - point.column - 2;
+	i32 distance = point.column - row_start - 2;
+	i32 right_distance = row_end - point.column - 2;
 
 	if (distance > right_distance)
 		distance = right_distance;
@@ -1102,9 +1102,9 @@ static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& r
 
 	distance <<= k_height_shift;
 
-	int low = k_normal_height - distance;
-	int high = k_normal_height + distance;
-	int height = add_point(map, rect.top_left, point, low, high);
+	i32 low = k_normal_height - distance;
+	i32 high = k_normal_height + distance;
+	i32 height = add_point(map, rect.top_left, point, low, high);
 
 	height += add_point(map, rect.top_right(), point, low, high);
 	height += add_point(map, rect.bottom_left(), point, low, high);
@@ -1137,7 +1137,7 @@ static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& r
 // middle of each up or down.
 static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_number_generator& random)
 {
-	int                           size = map.get_size();
+	i32                           size = map.get_size();
 	std::vector<t_elevation_rect> rects;
 	t_elevation_rect              rect;
 	t_elevation_rect              part;
@@ -1145,8 +1145,8 @@ static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_
 
 	for (point.row = 0; point.row < size; point.row++)
 	{
-		int row_start = map.get_tile_vertex_row_start(point.row);
-		int row_end = map.get_tile_vertex_row_end(point.row);
+		i32 row_start = map.get_tile_vertex_row_start(point.row);
+		i32 row_end = map.get_tile_vertex_row_end(point.row);
 
 		for (point.column = row_start; point.column < row_end; point.column++)
 			map.get_tile_vertex(point).set_height(k_normal_height);
@@ -1158,7 +1158,7 @@ static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_
 	point = (rect.top_left + rect.bottom_right) / 2;
 	while (rects.size() != 0)
 	{
-		int range;
+		i32 range;
 
 		rect = rects.back();
 		rects.pop_back();
@@ -1196,14 +1196,14 @@ static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_
 
 // Unreachable. Whether a square of cells, as far as it lies on the map, is
 // snow or ice throughout.
-static bool is_all_snow(t_battlefield_terrain_map& map, t_map_point_2d const& point, int size)
+static bool is_all_snow(t_battlefield_terrain_map& map, t_map_point_2d const& point, i32 size)
 {
 	t_map_point_2d position;
 	t_map_point_2d end;
 	// Ours, not proven.
-	int            row;
-	int            column;
-	int            count;
+	i32            row;
+	i32            column;
+	i32            count;
 
 	position.row = point.row;
 	end.row = point.row + size;
@@ -1216,12 +1216,12 @@ static bool is_all_snow(t_battlefield_terrain_map& map, t_map_point_2d const& po
 		position.column = point.column;
 		end.column = position.column + size;
 
-		int row_start = map.get_tile_row_start(position.row);
+		i32 row_start = map.get_tile_row_start(position.row);
 
 		if (position.column < row_start)
 			position.column = row_start;
 
-		int row_end = map.get_tile_row_end(position.row);
+		i32 row_end = map.get_tile_row_end(position.row);
 
 		if (end.column > row_end)
 			end.column = row_end;
@@ -1266,8 +1266,8 @@ static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& sta
 		}
 		offset = offset / 2;
 
-		int length = sqrt(offset.row * offset.row + offset.column * offset.column);
-		int shift = length / 2;
+		i32 length = sqrt(offset.row * offset.row + offset.column * offset.column);
+		i32 shift = length / 2;
 
 		if (shift > 0)
 			shift = random(-shift, shift, target.row, target.column, k_combat_random_river_bend);
@@ -1293,7 +1293,7 @@ static bool is_river(t_adventure_map const& map, t_level_map_point_2d const& loc
 	t_level_map_point_2d point;
 	t_direction          direction;
 	t_terrain_type       terrain = map.get_tile(location).get_terrain();
-	int                  i;
+	i32                  i;
 
 	if (terrain != k_terrain_water && terrain != k_terrain_river && terrain != k_terrain_ice)
 		return false;
@@ -1332,26 +1332,26 @@ static bool is_river(t_adventure_map const& map, t_level_map_point_2d const& loc
 static void choose_terrain(t_adventure_map const& adventure_map, t_battlefield_terrain_map& map,
                            t_level_map_point_2d const& location, t_combat_random_number_generator& random)
 {
-	int const            shift = 7;
-	int const            cell_size = 1 << shift;
-	int const            cell_mask = cell_size - 1;
-	int                  step = 2;
+	i32 const            shift = 7;
+	i32 const            cell_size = 1 << shift;
+	i32 const            cell_mask = cell_size - 1;
+	i32                  step = 2;
 	t_map_point_2d       size(step, step);
 	t_map_point_2d       point;
 	t_map_point_2d       position;
 	t_map_point_2d       offset;
 	t_level_map_point_2d adventure_point;
-	int                  map_size = map.get_size();
+	i32                  map_size = map.get_size();
 	t_map_point_2d       origin(step << 6, step << 6);
 	t_map_point_2d       half_size(map_size << 6, map_size << 6);
-	int                  weights[k_basic_terrain_count];
+	i32                  weights[k_basic_terrain_count];
 
 	origin += choose_center_point(adventure_map, location, random) << shift;
 	for (point.row = 0; point.row < map_size; point.row += step)
 	{
 		point.column = map.get_tile_row_start(point.row);
 
-		int row_end = map.get_tile_row_end(point.row);
+		i32 row_end = map.get_tile_row_end(point.row);
 
 		for (; point.column < row_end; point.column += step)
 		{
@@ -1395,14 +1395,14 @@ static void place_alternate_texture(t_battlefield_terrain_map& map, t_combat_ran
 	{
 		point.column = map.get_tile_row_start(point.row);
 
-		int row_end = map.get_tile_row_end(point.row);
+		i32 row_end = map.get_tile_row_end(point.row);
 
 		while (point.column < row_end)
 		{
 			if (random(point.row, point.column, k_combat_random_texture) % 100 < 15)
 			{
 				t_terrain_type terrain = map.get_tile(point).get_terrain();
-				int            texture = get_alternate_texture(terrain);
+				i32            texture = get_alternate_texture(terrain);
 
 				map.get_tile(point).set_terrain_subtype(texture);
 			}
@@ -1436,7 +1436,7 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 {
 	t_map_point_2d start;
 	t_map_point_2d end;
-	int            size = map.get_size();
+	i32            size = map.get_size();
 
 	start.row = random(size, 0, 0, k_combat_random_river_start);
 	if (start.row < size / 4)
@@ -1451,15 +1451,15 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 }
 
 void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
-                                         t_town_type defender_boat_type, long seed)
+                                         t_town_type defender_boat_type, i32 seed)
 {
 	t_adventure_map*           adventure_map = m_context->get_adventure_map();
 	t_creature_array*          attacker = m_context->get_attacker(); // Never read
 	t_creature_array*          defender = m_context->get_defender(); // Never read
 	t_adv_map_point const&     location = m_context->get_location();
 	t_battlefield_terrain_map& map = *m_terrain_map;
-	int                        rows = map.get_size(); // Never read
-	int                        size = map.get_size();
+	i32                        rows = map.get_size(); // Never read
+	i32                        size = map.get_size();
 
 	t_combat_random_number_generator                             random(seed, 0);
 	std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > preset_maps;
@@ -1524,11 +1524,11 @@ static bool back_row_creature(t_creature_stack const& stack)
 static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 {
 	t_creature_array old_army(&army);
-	int              row_stack_counts[2];
-	int              i;
-	int              slot;
+	i32              row_stack_counts[2];
+	i32              i;
+	i32              slot;
 	bool             back_row;
-	int              number;
+	i32              number;
 
 	for (i = 0; i < 2; i++)
 		row_stack_counts[i] = 0;
@@ -1538,7 +1538,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 		if (old_army[i].get_number() == 0)
 			continue;
 
-		int place;
+		i32 place;
 
 		back_row = back_row_creature(old_army[i]);
 
@@ -1552,8 +1552,8 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 		army.add(&old_army[i], slot);
 	}
 
-	int living_count = 0; // as many as own_stacks, for no number is below 0
-	int own_stacks = 0;
+	i32 living_count = 0; // as many as own_stacks, for no number is below 0
+	i32 own_stacks = 0;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -1564,7 +1564,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 			living_count++;
 	}
 
-	int enemy_count = 0;
+	i32 enemy_count = 0;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -1572,7 +1572,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 			enemy_count++;
 	}
 
-	int extra_count = enemy_count - own_stacks;
+	i32 extra_count = enemy_count - own_stacks;
 
 	if (extra_count <= 0)
 		return;
@@ -1593,7 +1593,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 
 		if (army[i].get_number() > 1)
 		{
-			int row_size;
+			i32 row_size;
 
 			if (back_row)
 				row_size = 3;
@@ -1602,8 +1602,8 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 			if (row_size > extra_count + 1)
 				row_size = extra_count + 1;
 
-			int part_count = 1;
-			int place;
+			i32 part_count = 1;
+			i32 place;
 
 			for (place = 0; place < row_size; place++)
 			{
@@ -1615,7 +1615,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 			if (part_count > army[i].get_number())
 				part_count = army[i].get_number();
 
-			int max_count = row_size / row_stack_counts[back_row];
+			i32 max_count = row_size / row_stack_counts[back_row];
 
 			if (part_count > max_count)
 				part_count = max_count;
@@ -1668,10 +1668,10 @@ namespace
 	}
 }
 
-int const k_any_distance = 100; // more than the battlefield has
+i32 const k_any_distance = 100; // more than the battlefield has
 
 // Moves a creature as far as it goes, count steps at the most. False if it stands where it was.
-static bool shift_creature(t_battlefield& battlefield, t_combat_creature& creature, t_map_point_2d const& offset, int count)
+static bool shift_creature(t_battlefield& battlefield, t_combat_creature& creature, t_map_point_2d const& offset, i32 count)
 {
 	t_map_point_2d start;
 	t_map_point_2d position;
@@ -1690,7 +1690,7 @@ static bool shift_creature(t_battlefield& battlefield, t_combat_creature& creatu
 }
 
 // The same in the direction of another creature.
-static bool shift_toward(t_battlefield& battlefield, t_combat_creature* creature, t_combat_creature const* target, int count)
+static bool shift_toward(t_battlefield& battlefield, t_combat_creature* creature, t_combat_creature const* target, i32 count)
 {
 	if (creature == 0 || target == 0)
 		return false;
@@ -1765,9 +1765,9 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 	t_map_point_2d                   position;
 	t_map_point_2d                   offset; // Unused
 	t_combat_creature*               creatures[t_creature_array::k_size];
-	int                              i;
+	i32                              i;
 	// Ours, not proven.
-	int                              distance;
+	i32                              distance;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -1779,7 +1779,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 		creature = new t_combat_creature(battlefield, &army[i], i, &army, scale, defender);
 		creatures[i] = creature;
 
-		int size = creature->get_footprint_size();
+		i32 size = creature->get_footprint_size();
 
 		position = k_combat_start_position[formation][defender][i] - t_map_point_2d(size - 1, size - 1) / 2;
 		assert(!battlefield.off_map(*creature, position));
@@ -1787,7 +1787,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 		battlefield.place_object(creature, position << 4);
 		creature->set_wait_animation();
 
-		int frame_count = creature->get_frame_count();
+		i32 frame_count = creature->get_frame_count();
 
 		if (frame_count > 1)
 			battlefield.set_current_frame_num(*creature, random(frame_count));
@@ -1850,11 +1850,11 @@ void t_combat_window::place_combatants(t_town_image_level castle_level)
 	if ((attacker_player == 0 || attacker_player->is_computer()) && m_context->allows_auto_arrange(false))
 		auto_arrange(*attacker, *defender);
 	place_army(*m_battlefield, *attacker, attacker_formation,
-	           attacker_player == 0 ? k_player_gray : attacker_player->get_color(), false);
+            attacker_player == 0 ? k_player_gray : attacker_player->get_color(), false);
 	if ((defender_player == 0 || defender_player->is_computer()) && m_context->allows_auto_arrange(true))
 		auto_arrange(*defender, *attacker);
 	place_army(*m_battlefield, *defender, defender_formation,
-	           defender_player == 0 ? k_player_gray : defender_player->get_color(), true);
+            defender_player == 0 ? k_player_gray : defender_player->get_color(), true);
 	m_battlefield->set_influences();
 }
 
@@ -1973,7 +1973,7 @@ void t_combat_window::create_displays(t_window* background)
 	t_screen_rect         rect;
 	t_screen_point        origin = background->get_screen_rect().top_left();
 	t_help_block const&   help = get_help_block("combat_screen");
-	int                   i;
+	i32                   i;
 
 	origin = to_client(origin);
 	layer = m_layout->find("creature_icon");
@@ -2067,7 +2067,7 @@ void t_combat_window::update_status_icons()
 	bool shows_icons = m_displayers.empty();
 	bool shows_creature = m_ready_creature != 0 && m_displayers.empty();
 	bool shows_action = !m_displayers.empty();
-	int  i;
+	i32  i;
 
 	if (shows_action)
 	{
@@ -2144,7 +2144,7 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 
 		t_spell_list const&          spells = creature->get_active_spells();
 		t_spell_list::const_iterator it = spells.begin();
-		int                          i = 0;
+		i32                          i = 0;
 
 		if (creature->get_guardian_robe() > 0)
 		{
@@ -2210,7 +2210,7 @@ void t_combat_window::end_displayed_creature_action(t_combat_action_message_disp
 
 void t_combat_window::set_cursor_mode(t_combat_cursor_mode mode)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_combat_cursor_mode_count; i++)
 		m_cursor_mode_buttons[i]->set_visible(mode == i);
@@ -2324,7 +2324,7 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 	battlefield.change_model(*creature, model);
 }
 
-bool t_combat_window::menu_click(int item)
+bool t_combat_window::menu_click(i32 item)
 {
 	bool is_defender = m_battlefield->get_acting_creature()->get_controller();
 
@@ -2367,7 +2367,7 @@ bool t_combat_window::menu_click(int item)
 
 				if (frame != 0)
 					frame->game_over(t_game_over_result(item == k_cheat_win_scenario),
-					                 frame->get_map()->get_local_player().get_team(), true);
+                      frame->get_map()->get_local_player().get_team(), true);
 				return true;
 			}
 			case k_cheat_tatooed_white_trash:
@@ -2467,7 +2467,7 @@ void t_combat_window::wait_click(t_button*)
 
 void t_combat_window::enable_all_buttons(bool enabled)
 {
-	int i;
+	i32 i;
 
 	m_auto_combat_button->enable(enabled);
 	m_cancel_spell_button->enable(enabled);
@@ -2670,7 +2670,7 @@ void t_combat_window::show_communications_failure()
 // differently from then on, and get different random numbers.
 bool t_combat_window::process_message(t_counted_ptr<t_network_message> message)
 {
-	int type = message->get_type();
+	i32 type = message->get_type();
 
 	switch (type)
 	{
@@ -2780,7 +2780,7 @@ void t_combat_window::process_action_messages()
 
 			message->reset_for_read();
 
-			int type = message->get_type();
+			i32 type = message->get_type();
 
 			if (type == k_message_action_started || type == k_message_auto_combat_off)
 				return;
@@ -2883,7 +2883,7 @@ static t_external_string const k_text_networked_opponent_dropped("networked_comb
 
 void t_combat_window::net_drop_player(t_network_message* message)
 {
-	unsigned long                  player_id = get<unsigned long>(*message);
+	u32                  player_id = get<u32>(*message);
 	t_counted_ptr<t_combat_window> self = this;
 
 	if (player_id != m_remote_opponent_player_id)
@@ -2904,7 +2904,7 @@ void t_combat_window::net_drop_player(t_network_message* message)
 	}
 }
 
-void t_combat_window::net_send_action_started(unsigned long action_id)
+void t_combat_window::net_send_action_started(u32 action_id)
 {
 	if (!m_is_network_game)
 		return;
@@ -2914,7 +2914,7 @@ void t_combat_window::net_send_action_started(unsigned long action_id)
 
 		put(*message, action_id);
 		if (action_id != 1 && is_local(m_battlefield->get_acting_creature()->get_controller()))
-			put<long>(*message, m_battlefield->get_random().get_seed());
+			put<i32>(*message, m_battlefield->get_random().get_seed());
 		if (!get_network_manager()->send(get_remote_opponent_player_id(), message))
 			show_communications_failure();
 	}
@@ -2927,13 +2927,13 @@ void t_combat_window::net_send_action_started(unsigned long action_id)
 
 void t_combat_window::net_action_started(t_network_message* message)
 {
-	unsigned long action_id = get<unsigned long>(*message);
+	u32 action_id = get<u32>(*message);
 
 	if (action_id == 1)
 		net_send_first_action_received();
 	else if (!is_local(m_battlefield->get_acting_creature()->get_controller()))
 	{
-		long seed = get<long>(*message);
+		i32 seed = get<i32>(*message);
 
 		m_battlefield->set_random_seed(seed);
 	}
@@ -3096,18 +3096,18 @@ void t_combat_window::net_auto_combat_off(t_network_message* message)
 
 void t_combat_window::net_cast_spell(t_network_message* message)
 {
-	t_spell         spell = t_spell(get<unsigned short>(*message));
+	t_spell         spell = t_spell(get<u16>(*message));
 	bool            from_artifact = get<bool>(*message);
 	t_artifact_slot slot;
-	int             backpack_index;
+	i32             backpack_index;
 
 	if (from_artifact)
 	{
-		slot = t_artifact_slot(get<signed char>(*message));
-		backpack_index = get<int>(*message);
+		slot = t_artifact_slot(get<i8>(*message));
+		backpack_index = get<i32>(*message);
 	}
 
-	unsigned short             count = get<unsigned short>(*message);
+	u16             count = get<u16>(*message);
 	std::list<t_combat_target> targets;
 
 	while (count != 0)

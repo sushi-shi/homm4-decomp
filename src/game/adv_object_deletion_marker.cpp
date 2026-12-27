@@ -8,7 +8,7 @@
 
 namespace
 {
-	int const k_map_version = 1;
+	i32 const k_map_version = 1;
 
 	t_object_registration<t_adv_object_deletion_marker> g_registration(k_adv_object_deletion_marker);
 }
@@ -20,7 +20,7 @@ void t_adv_object_deletion_marker::place(t_adventure_map& map, t_adv_map_point c
 
 bool t_adv_object_deletion_marker::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;

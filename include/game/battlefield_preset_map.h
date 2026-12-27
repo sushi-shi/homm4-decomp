@@ -4,6 +4,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "battlefield_passablity_map.h"
 #include "bitmap_group.h"
 #include "counted_ptr.h"
@@ -17,11 +18,11 @@ public:
 
 	// Takes the picture of the whole battlefield.
 	void initialize_backdrop(t_bitmap_layer_24 const& layer);
-	void initialize_passability_map(int size, int tile_height, t_screen_point const& view_size);
+	void initialize_passability_map(i32 size, i32 tile_height, t_screen_point const& view_size);
 	// Never called, so its body is not known: which cells of the map can be
 	// walked on, by three pictures.
 	void calculate_passability_map(t_bitmap_layer_24 const&, t_bitmap_layer_24 const&, t_bitmap_layer_24 const&,
-	                               t_screen_rect rect);
+                                t_screen_rect rect);
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 

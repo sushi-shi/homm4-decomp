@@ -47,7 +47,7 @@ t_adv_move_booster::t_adv_move_booster(std::string const& model_name)
 {
 }
 
-void t_adv_move_booster::show_dialog(t_army* army, int amount, int days, t_level_map_point_2d const& point) const
+void t_adv_move_booster::show_dialog(t_army* army, i32 amount, i32 days, t_level_map_point_2d const& point) const
 {
 	t_counted_ptr<t_basic_dialog> dialog;
 
@@ -77,8 +77,8 @@ void t_adv_move_booster::show_dialog(t_army* army, int amount, int days, t_level
 void t_adv_move_booster::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                           t_adventure_frame* frame)
 {
-	int amount;
-	int days;
+	i32 amount;
+	i32 days;
 
 	get_bonus(*army, amount, days);
 
@@ -105,7 +105,7 @@ std::string t_adv_move_booster::get_balloon_help() const
 	return result;
 }
 
-void t_adv_move_booster::get_bonus(t_creature_array const& army, int& amount, int& days) const
+void t_adv_move_booster::get_bonus(t_creature_array const& army, i32& amount, i32& days) const
 {
 	switch (get_major_subtype())
 	{
@@ -130,10 +130,10 @@ void t_adv_move_booster::get_bonus(t_creature_array const& army, int& amount, in
 	}
 }
 
-float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
-	int amount;
-	int days;
+	i32 amount;
+	i32 days;
 
 	get_bonus(army, amount, days);
 	// A longer time counts as a week.
@@ -141,7 +141,7 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 		days = k_days_in_week;
 
 	bool has_effect = false;
-	int  i;
+	i32  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -152,7 +152,7 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 		return 0;
 
 	float value = army.ai_value();
-	int   max_movement = army.get_max_movement();
+	i32   max_movement = army.get_max_movement();
 	float weight = days * 0.071428575f;
 
 	weight *= 0.3f;
@@ -171,7 +171,7 @@ void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& poi
 {
 	t_creature_array& creatures = army->get_creatures();
 	t_stat_type       stat;
-	int               i;
+	i32               i;
 
 	switch (get_major_subtype())
 	{
@@ -210,7 +210,7 @@ void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& poi
 #endif
 }
 
-void t_adv_pathfinder::get_bonus(t_creature_array const& army, int& amount, int& days) const
+void t_adv_pathfinder::get_bonus(t_creature_array const& army, i32& amount, i32& days) const
 {
 	float cost;
 
@@ -237,7 +237,7 @@ void t_adv_pathfinder::get_bonus(t_creature_array const& army, int& amount, int&
 	}
 
 	float steps_in_a_day = army.get_max_movement() / cost;
-	int   steps = army.get_map()->get_ai().get_rough_coverage() * steps_in_a_day; // on such terrain
+	i32   steps = army.get_map()->get_ai().get_rough_coverage() * steps_in_a_day; // on such terrain
 
 	// The army crosses at least two cells of it.
 	if (steps < 2)

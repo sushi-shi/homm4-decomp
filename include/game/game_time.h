@@ -2,16 +2,18 @@
 #ifndef GAME_TIME_H
 #define GAME_TIME_H
 
-unsigned long get_time();
-void          sleep_for(unsigned long milliseconds);
+#include "fixed_ints.h"
+
+u32 get_time();
+void          sleep_for(u32 milliseconds);
 
 // The clock starts again at 0 after 49 days: compare two times only by their difference.
-inline long elapsed_time(unsigned long time, unsigned long start)
+inline i32 elapsed_time(u32 time, u32 start)
 {
 	return time - start;
 }
 
-inline long elapsed_time(unsigned long start)
+inline i32 elapsed_time(u32 start)
 {
 	return elapsed_time(get_time(), start);
 }

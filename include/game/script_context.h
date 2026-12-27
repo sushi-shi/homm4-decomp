@@ -39,8 +39,8 @@ struct t_script_context_object
 struct t_script_context_army
 {
 	t_script_context_army(t_adventure_map* new_adventure_map, t_creature_array* new_army, t_player* new_player,
-	                      t_creature_array* new_other_army, t_player* new_other_player,
-	                      t_adv_map_point const* new_location, t_adventure_object* new_object)
+                       t_creature_array* new_other_army, t_player* new_other_player,
+                       t_adv_map_point const* new_location, t_adventure_object* new_object)
 		: army(new_army), player(new_player), adventure_map(new_adventure_map), other_army(new_other_army),
 		  other_player(new_other_player), object(new_object)
 	{
@@ -60,8 +60,8 @@ struct t_script_context_army
 struct t_script_context_hero
 {
 	t_script_context_hero(t_adventure_map* new_adventure_map, t_hero* new_hero, t_creature_array* new_army,
-	                      t_player* new_player, t_creature_array* new_other_army, t_player* new_other_player,
-	                      t_adv_map_point const* new_location)
+                       t_player* new_player, t_creature_array* new_other_army, t_player* new_other_player,
+                       t_adv_map_point const* new_location)
 		: army(new_army), player(new_player), hero(new_hero), adventure_map(new_adventure_map),
 		  other_army(new_other_army), other_player(new_other_player)
 	{
@@ -81,8 +81,8 @@ struct t_script_context_hero
 struct t_script_context_town
 {
 	t_script_context_town(t_adventure_map* new_adventure_map, t_owned_adv_object* new_object,
-	                      t_creature_array* new_army, t_creature_array* new_other_army, t_player* new_other_player,
-	                      t_adv_map_point const* new_location, t_town* new_town)
+                       t_creature_array* new_army, t_creature_array* new_other_army, t_player* new_other_player,
+                       t_adv_map_point const* new_location, t_town* new_town)
 		: adventure_map(new_adventure_map), object(new_object), army(new_army), other_army(new_other_army),
 		  other_player(new_other_player), town(new_town)
 	{
@@ -127,8 +127,8 @@ struct t_expression_context_object
 struct t_expression_context_army
 {
 	t_expression_context_army(t_adventure_map const* new_adventure_map, t_creature_array const* new_army,
-	                          t_player const* new_player, t_creature_array const* new_other_army,
-	                          t_player const* new_other_player, t_adv_map_point const* new_location)
+                           t_player const* new_player, t_creature_array const* new_other_army,
+                           t_player const* new_other_player, t_adv_map_point const* new_location)
 		: army(new_army), player(new_player), adventure_map(new_adventure_map), other_army(new_other_army),
 		  other_player(new_other_player)
 	{

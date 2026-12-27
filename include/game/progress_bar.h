@@ -2,6 +2,7 @@
 #ifndef PROGRESS_BAR_H
 #define PROGRESS_BAR_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "progress_handler.h"
@@ -20,8 +21,8 @@ protected:
 
 	t_bitmap_layer_window*       m_bar;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
-	int                          m_width;      // of the full bar
-	unsigned long                m_paint_time; // when the bar was last painted
+	i32                          m_width;      // of the full bar
+	u32                m_paint_time; // when the bar was last painted
 };
 
 #endif

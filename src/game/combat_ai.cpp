@@ -67,7 +67,7 @@ private:
 	t_battlefield&                 m_battlefield;
 	t_counted_ptr<t_combat_window> m_window;
 	bool                           m_done;
-	unsigned long                  m_player_id;
+	u32                  m_player_id;
 };
 
 t_suggest_retreat_done_listener::t_suggest_retreat_done_listener(t_battlefield& battlefield, t_combat_window* window)
@@ -107,7 +107,7 @@ bool t_suggest_retreat_done_listener::process_message(t_counted_ptr<t_network_me
 		return true;
 
 	case k_message_player_left:
-		if (get<unsigned long>(*message) == m_player_id)
+		if (get<u32>(*message) == m_player_id)
 		{
 #if HOMM4_FIX_BUGS
 			// Nobody is left to say yes, and the computer plays on for that side.
@@ -134,7 +134,7 @@ void t_suggest_retreat_done_listener::on_combat_terminated()
 // for such a comparison Visual C++ 6 looks only at the flag "equal", which the processor also sets
 // when one of the two is not a number. So every weight counts as none, and the computer always does
 // what it rates best, where up to 15 percent more should have made it less predictable.
-void t_abstract_combat_ai_action::set_weight(double weight, int id_1, int id_2, int purpose)
+void t_abstract_combat_ai_action::set_weight(double weight, i32 id_1, i32 id_2, i32 purpose)
 {
 	m_weight = weight;
 	if (weight == std::numeric_limits<double>::quiet_NaN())
@@ -183,7 +183,7 @@ void t_combat_ai::generate_ranged()
 
 	if (m_actor.has_ability(k_ability_area_effect) || has_large_area)
 	{
-		typedef std::map<int, t_counted_ptr<t_area_effect_point> > t_range_map;
+		typedef std::map<i32, t_counted_ptr<t_area_effect_point> > t_range_map;
 
 		t_area_effect_shape                     shape
 			= has_large_area ? k_area_effect_shape_large_ranged_attack : k_area_effect_shape_ranged_attack;
@@ -219,7 +219,7 @@ void t_combat_ai::generate_ranged()
 
 				if (battlefield.can_see_cell(m_actor, point, result))
 				{
-					int range_factor = m_actor.get_range_factor(point);
+					i32 range_factor = m_actor.get_range_factor(point);
 
 					if (result == k_ranged_result_obscured)
 						range_factor *= 2;
@@ -297,7 +297,7 @@ void t_combat_ai::generate_ranged()
 			if (m_actor.check_cowardice(*target))
 				continue;
 
-			int range_factor = battlefield.get_range_factor(m_actor, *target);
+			i32 range_factor = battlefield.get_range_factor(m_actor, *target);
 
 			if (range_factor == 0)
 				continue;
@@ -413,7 +413,7 @@ bool t_combat_ai::area_effect_point_is_better(t_area_effect_point const& left, t
 	return true;
 }
 
-double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_creature const& target, int angle,
+double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_creature const& target, i32 angle,
                                     bool ignore_blindness)
 {
 	t_map_point_2d position = target.get_cell_position();
@@ -422,7 +422,7 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 	if (target.is_in_tower())
 		return 0.0;
 
-	int half_size = target.get_half_footprint_size();
+	i32 half_size = target.get_half_footprint_size();
 
 	center = position;
 	center <<= 4;
@@ -435,13 +435,13 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 	if (!ignore_blindness && creature.is_active(k_spell_blind))
 		return 0.0;
 
-	int distance = creature.get_edge_subcell_distance(center);
-	int maximum_distance = ((creature.get_attack_range() + 1) << 4) + half_size;
+	i32 distance = creature.get_edge_subcell_distance(center);
+	i32 maximum_distance = ((creature.get_attack_range() + 1) << 4) + half_size;
 
 	if (distance > maximum_distance)
 		return 0.0;
 
-	int creature_angle = get_angle(creature.get_footprint_center(), center);
+	i32 creature_angle = get_angle(creature.get_footprint_center(), center);
 
 	return get_difference(creature_angle, angle) * 2 <= creature.get_arc_threat();
 }
@@ -450,11 +450,11 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 // address of the target, a number in the millions, and next to that the hit points count for
 // nothing. So the weight comes out near 0, and the computer sees hardly any gain in freeing its
 // creatures from an enemy that interferes with them.
-double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& target, bool is_melee, int angle)
+double t_combat_ai::get_zoc_change_weight(i32 damage, t_combat_creature const& target, bool is_melee, i32 angle)
 {
 	t_battlefield&                         battlefield = target.get_battlefield();
 	double                                 weight = 0.0;
-	int                                    hits = target.get_total_hits();
+	i32                                    hits = target.get_total_hits();
 
 	assert(hits > 0);
 
@@ -462,7 +462,7 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 	t_combat_creature_list::const_iterator iter;
 	// Not set in the original, see above. The register held the address of the target there, and the engine says so: a
 	// newer compiler may take any number, or none, for a variable without a value.
-	int remaining = reinterpret_cast<int>(&target);
+	i32 remaining = reinterpret_cast<i32>(&target);
 
 	for (iter = creatures.begin(); iter != creatures.end(); iter++)
 	{
@@ -477,13 +477,13 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 
 			if (other_creature != &target)
 			{
-				int other_hits = other_creature->get_total_hits();
+				i32 other_hits = other_creature->get_total_hits();
 
 				remaining += other_hits;
 			}
 		}
 
-		int total = remaining + hits;
+		i32 total = remaining + hits;
 
 		if (damage < hits && (!is_melee || would_interfere(target, creature, angle, true) != 0.0))
 			remaining += hits - damage;
@@ -579,7 +579,7 @@ static bool should_retreat(t_battlefield& battlefield, bool defender)
 			return false;
 
 		case k_difficulty_intermediate:
-			if (battlefield.get_random()(100L, 0, defender, k_combat_random_ai_retreat) >= 50L)
+			if (battlefield.get_random()(100, 0, defender, k_combat_random_ai_retreat) >= 50)
 				return false;
 			break;
 		}
@@ -607,7 +607,7 @@ static bool should_retreat(t_battlefield& battlefield, bool defender)
 			if (cache.get_approximate_lifespan(*creature) > 1)
 				all_die = false;
 
-			int time = cache.get_approximate_first_casualty_time(*creature);
+			i32 time = cache.get_approximate_first_casualty_time(*creature);
 
 			if (creature == battlefield.get_acting_creature())
 				time--;
@@ -651,7 +651,7 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 		std::string cost = format_string("%i", battlefield.calculate_surrender_cost(defender));
 
 		text = replace_keywords(k_text_suggest_surrender, "%surrender_cost", cost, "%town_name",
-		                        data.town_names[defender + k_town_for_surrender]);
+                          data.town_names[defender + k_town_for_surrender]);
 		if (yes_no_dialog(text, true))
 		{
 			if (!window->is_network_game() || window->net_request_surrender())

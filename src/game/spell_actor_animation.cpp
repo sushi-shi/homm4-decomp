@@ -15,7 +15,7 @@ t_spell_actor_animation::t_spell_actor_animation(t_battlefield& battlefield, t_c
 
 void t_spell_actor_animation::on_idle()
 {
-	int frame = m_actor.get_current_frame_num();
+	i32 frame = m_actor.get_current_frame_num();
 
 	frame++;
 	if (frame >= m_actor.get_frame_count())

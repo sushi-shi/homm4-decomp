@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "cached_ptr.h"
 #include "direction.h"
 #include "screen_point.h"
@@ -36,34 +37,34 @@ public:
 
 	t_actor_model(t_cached_ptr<t_definition> definition);
 
-	void draw_to(t_action_id action, t_direction direction, int frame, t_screen_rect const& rect,
-	             t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const;
-	void draw_to(t_action_id action, t_direction direction, int frame, t_abstract_bitmap<unsigned short>& bitmap,
-	             t_screen_point const& point, int opacity) const;
+	void draw_to(t_action_id action, t_direction direction, i32 frame, t_screen_rect const& rect,
+              t_abstract_bitmap<u16>& bitmap, t_screen_point const& point, i32 opacity) const;
+	void draw_to(t_action_id action, t_direction direction, i32 frame, t_abstract_bitmap<u16>& bitmap,
+              t_screen_point const& point, i32 opacity) const;
 	// A layer in place of that of a sequence, for example one with other colors. The
 	// point is that of the actor.
-	void draw_to(t_bitmap_layer const* layer, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-	             t_screen_point const& point, int opacity) const;
-	void draw_to(t_bitmap_layer const* layer, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
-	             int opacity) const;
-	void draw_shadow_to(t_action_id action, t_direction direction, int frame, t_screen_rect const& rect,
-	                    t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const;
-	void draw_shadow_to(t_action_id action, t_direction direction, int frame, t_abstract_bitmap<unsigned short>& bitmap,
-	                    t_screen_point const& point, int opacity) const;
+	void draw_to(t_bitmap_layer const* layer, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+              t_screen_point const& point, i32 opacity) const;
+	void draw_to(t_bitmap_layer const* layer, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point,
+              i32 opacity) const;
+	void draw_shadow_to(t_action_id action, t_direction direction, i32 frame, t_screen_rect const& rect,
+                     t_abstract_bitmap<u16>& bitmap, t_screen_point const& point, i32 opacity) const;
+	void draw_shadow_to(t_action_id action, t_direction direction, i32 frame, t_abstract_bitmap<u16>& bitmap,
+                     t_screen_point const& point, i32 opacity) const;
 
 	t_definition const& get_definition() const;
-	int                 get_footprint_size() const;
-	int                 get_frames_per_second(t_action_id action) const;
+	i32                 get_footprint_size() const;
+	i32                 get_frames_per_second(t_action_id action) const;
 	// 0 if there are no pictures.
-	int                                get_frame_count(t_action_id action, t_direction direction) const;
+	i32                                get_frame_count(t_action_id action, t_direction direction) const;
 	t_screen_point                     get_offset(t_action_id action, t_direction direction) const;
 	t_screen_rect                      get_rect(t_action_id action, t_direction direction) const;
-	t_screen_rect                      get_rect(t_action_id action, t_direction direction, int frame) const;
+	t_screen_rect                      get_rect(t_action_id action, t_direction direction, i32 frame) const;
 	t_abstract_cache<t_actor_sequence> get_sequence_cache(t_action_id action_id, t_direction direction) const;
 	t_screen_rect                      get_shadow_rect(t_action_id action, t_direction direction) const;
-	t_screen_rect                      get_shadow_rect(t_action_id action, t_direction direction, int frame) const;
+	t_screen_rect                      get_shadow_rect(t_action_id action, t_direction direction, i32 frame) const;
 	bool                               has_action(t_action_id action, t_direction direction) const;
-	bool hit_test(t_action_id action, t_direction direction, int frame, t_screen_point const& point) const;
+	bool hit_test(t_action_id action, t_direction direction, i32 frame, t_screen_point const& point) const;
 
 protected:
 	virtual t_cached_ptr<t_actor_sequence> get_sequence_ptr(t_action_id action, t_direction direction) const;

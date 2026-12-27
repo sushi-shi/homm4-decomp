@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "stationary_adventure_object.h"
 
 class t_placed_event_base : public t_stationary_adventure_object
@@ -19,9 +20,9 @@ public:
 		return m_event_name;
 	}
 
-	virtual int  get_version() const;
-	virtual bool is_visible_to(int team) const;
-	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual i32  get_version() const;
+	virtual bool is_visible_to(i32 team) const;
+	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual bool trigger_event(t_army& army);
 	virtual bool write(std::streambuf& stream) const;
@@ -41,8 +42,8 @@ public:
 
 	virtual bool          blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual t_screen_rect get_shadow_rect() const;
-	virtual t_screen_rect get_shadow_rect(unsigned long time) const;
-	virtual int           get_subimage_count() const;
+	virtual t_screen_rect get_shadow_rect(u32 time) const;
+	virtual i32           get_subimage_count() const;
 	virtual bool          is_triggered_by(t_creature_array const& army) const;
 };
 
@@ -55,10 +56,10 @@ public:
 	}
 
 	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                              t_adventure_frame* frame);
+                               t_adventure_frame* frame);
 	virtual bool blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual bool is_triggered_by(t_creature_array const& army) const;
-	virtual bool is_visible_to(int team) const;
+	virtual bool is_visible_to(i32 team) const;
 };
 
 #endif

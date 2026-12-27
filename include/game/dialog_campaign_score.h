@@ -2,6 +2,7 @@
 #ifndef DIALOG_CAMPAIGN_SCORE_H
 #define DIALOG_CAMPAIGN_SCORE_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
@@ -21,7 +22,7 @@ public:
 	void create_buttons();
 	void create_title();
 	void gather_data(t_adventure_map const* map);
-	void scroll(t_scrollbar* scrollbar, int position);
+	void scroll(t_scrollbar* scrollbar, i32 position);
 
 private:
 	struct t_line_data
@@ -37,17 +38,17 @@ private:
 	};
 
 	t_creature_type              m_creature; // that stands for the score
-	int                          m_days;
+	i32                          m_days;
 	std::string                  m_campaign_name;
-	int                          m_score;
+	i32                          m_score;
 	std::vector<t_line_data>     m_lines;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	std::vector<t_line_display>  m_displays;
 	t_button*                    m_close_button;
 	std::string                  m_player_name;
 	t_scrollbar*                 m_scrollbar; // 0 if all lines fit
-	int                          m_average;
-	int                          m_position;  // the first line that is shown
+	i32                          m_average;
+	i32                          m_position;  // the first line that is shown
 };
 
 #endif

@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "skill.h"
@@ -24,28 +25,28 @@ public:
 	};
 
 	t_dialog_charm(t_creature_array const& diplomacy_creatures, t_creature_array const& charmed_creatures,
-	               t_skill_mastery diplomacy, t_skill_mastery charm, int funds, t_window* parent);
+                t_skill_mastery diplomacy, t_skill_mastery charm, i32 funds, t_window* parent);
 
-	int get_diplomacy_cost() const
+	i32 get_diplomacy_cost() const
 	{
 		return m_diplomacy_cost;
 	}
 
 protected:
 	void add_creatures(t_window* parent, t_screen_point const& origin, t_creature_array const& creatures,
-	                   std::string const& name);
+                    std::string const& name);
 	void buy_clicked(t_button* button);
 	void close_clicked(t_button* button);
 	void ok_clicked(t_button* button);
 	void set_charm(t_window* parent, t_screen_point const& origin, t_creature_array const& creatures, t_skill_mastery mastery,
-	               bool has_diplomacy);
+                bool has_diplomacy);
 	void set_diplomacy(t_window* parent, t_screen_point const& origin, t_creature_array const& creatures,
-	                   t_skill_mastery mastery, int funds, bool has_charm);
+                    t_skill_mastery mastery, i32 funds, bool has_charm);
 	void set_primary_text(t_window* parent, t_screen_point const& origin, t_creature_array const& diplomacy_creatures,
-	                      t_creature_array const& charmed_creatures);
+                       t_creature_array const& charmed_creatures);
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
-	int                          m_diplomacy_cost;
+	i32                          m_diplomacy_cost;
 };
 
 #endif

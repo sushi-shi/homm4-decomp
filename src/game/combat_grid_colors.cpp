@@ -13,10 +13,10 @@
 #include "table.h"
 #include "terrain.h"
 
-int const k_terrain_colors_count = k_terrain_subterranean + 1;
+i32 const k_terrain_colors_count = k_terrain_subterranean + 1;
 // Behind the keyword and the alpha. Each has four columns: transparent or not, red, green and blue.
-int const k_odd_squares_column = 2;
-int const k_even_squares_column = 6;
+i32 const k_odd_squares_column = 2;
+i32 const k_even_squares_column = 6;
 
 static t_combat_grid_colors g_bridge_colors;
 static t_combat_grid_colors g_terrain_colors[k_terrain_colors_count];
@@ -69,16 +69,16 @@ void read_combat_grid_colors()
 			continue;
 		}
 		colors->alpha = atoi((*row)[1].c_str());
-		for (unsigned int i = 0; i < 2; i++)
+		for (u32 i = 0; i < 2; i++)
 		{
 			t_combat_grid_color& color = colors->colors[i];
-			int                  column = i == 0 ? k_odd_squares_column : k_even_squares_column;
+			i32                  column = i == 0 ? k_odd_squares_column : k_even_squares_column;
 
 			color.is_transparent = string_insensitive_compare((*row)[column], k_yes_keyword) == 0;
 
-			int red = atoi((*row)[column + 1].c_str());
-			int green = atoi((*row)[column + 2].c_str());
-			int blue = atoi((*row)[column + 3].c_str());
+			i32 red = atoi((*row)[column + 1].c_str());
+			i32 green = atoi((*row)[column + 2].c_str());
+			i32 blue = atoi((*row)[column + 3].c_str());
 
 			color.color = convert_to_16_bit(red, green, blue);
 		}

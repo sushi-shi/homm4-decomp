@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "script_targeted_expression.h"
 #include "town_type.h"
 
@@ -24,8 +25,8 @@ public:
 	virtual bool evaluate(t_expression_context_object const& context) const;
 	virtual bool evaluate(t_expression_context_army const& context) const;
 	virtual bool evaluate(t_expression_context_global const& context) const;
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_town_type get_alignment() const
@@ -53,8 +54,8 @@ public:
 	virtual bool evaluate(t_expression_context_object const& context) const;
 	virtual bool evaluate(t_expression_context_army const& context) const;
 	virtual bool evaluate(t_expression_context_global const& context) const;
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	std::string const& get_hero_name() const;

@@ -4,6 +4,7 @@
 #ifndef OBSTACLE_BRUSH_LAYER_MAP_H
 #define OBSTACLE_BRUSH_LAYER_MAP_H
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "isometric_map.h"
 #include "map_point_2d.h"
@@ -14,31 +15,31 @@ class t_obstacle_brush_layer_map : public t_counted_object
 {
 public:
 	// Never called: only the campaign editor makes one. No tile has a layer yet.
-	t_obstacle_brush_layer_map(int size, int levels, int max_layer)
+	t_obstacle_brush_layer_map(i32 size, i32 levels, i32 max_layer)
 		: m_layers(size, levels, 1, -1), m_max_layer(max_layer)
 	{
 	}
 
-	t_isometric_map<int> const& get_layers() const
+	t_isometric_map<i32> const& get_layers() const
 	{
 		return m_layers;
 	}
-	int get_max_layer() const
+	i32 get_max_layer() const
 	{
 		return m_max_layer;
 	}
 	// Never called: only the campaign editor calls it.
-	void set_layer(t_level_map_point_2d const& point, int layer)
+	void set_layer(t_level_map_point_2d const& point, i32 layer)
 	{
 		m_layers.get(point) = layer;
 	}
 
 private:
-	t_isometric_map<int> m_layers;
-	int                  m_max_layer;
+	t_isometric_map<i32> m_layers;
+	i32                  m_max_layer;
 };
 
 // The tiles on which the two maps do not agree, on whatever level.
-t_vector_set<t_map_point_2d> get_differing_points(t_isometric_map<int> const& left, t_isometric_map<int> const& right);
+t_vector_set<t_map_point_2d> get_differing_points(t_isometric_map<i32> const& left, t_isometric_map<i32> const& right);
 
 #endif

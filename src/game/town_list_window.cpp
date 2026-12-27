@@ -44,15 +44,15 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 	m_team = -1;
 
 	t_bitmap_layer const* frame = m_bitmaps->find("frame");
-	int                   distance = frame->get_height();
+	i32                   distance = frame->get_height();
 	t_bitmap_layer const* highlight = m_bitmaps->find("highlighted");
 	t_bitmap_layer const* built = m_bitmaps->find("built");
 	t_screen_point        town_point = m_bitmaps->find("town")->get_rect().top_left();
 	t_screen_rect         map_rect(m_bitmaps->find("map")->get_rect());
 	t_screen_point        map_point = map_rect.top_left();
-	int                   height = rect.height();
+	i32                   height = rect.height();
 	t_screen_point        point(0, 0);
-	int                   index = 0;
+	i32                   index = 0;
 
 	m_map_size = map_rect.size();
 	while (point.y + distance <= height)
@@ -99,7 +99,7 @@ void t_town_list_window::detach()
 	m_towns = 0;
 }
 
-void t_town_list_window::inserted(int index)
+void t_town_list_window::inserted(i32 index)
 {
 	if (index < m_first_visible)
 		m_first_visible++;
@@ -109,7 +109,7 @@ void t_town_list_window::inserted(int index)
 	set_scrollbar();
 }
 
-void t_town_list_window::removed(int index)
+void t_town_list_window::removed(i32 index)
 {
 	if (index <= m_first_visible && m_first_visible > 0)
 		m_first_visible--;
@@ -121,7 +121,7 @@ void t_town_list_window::removed(int index)
 	set_scrollbar();
 }
 
-void t_town_list_window::set_town_list(t_town_list* towns, int team)
+void t_town_list_window::set_town_list(t_town_list* towns, i32 team)
 {
 	if (towns == m_towns)
 		return;
@@ -145,7 +145,7 @@ void t_town_list_window::select_town(t_town* town)
 	if (m_selected >= 0 && (*m_towns)[m_selected].get() == town)
 		return;
 
-	int i = m_towns->size();
+	i32 i = m_towns->size();
 
 	while (i-- != 0)
 	{
@@ -177,11 +177,11 @@ void t_town_list_window::set_map(t_adventure_map const& map)
 
 void t_town_list_window::update()
 {
-	int count = 0;
-	int i = 0;
+	i32 count = 0;
+	i32 i = 0;
 	// Ours, not proven.
 	t_item& first_item = m_items[i];
-	int     index = 0;
+	i32     index = 0;
 
 	if (m_towns != 0)
 		count = m_towns->size() - m_first_visible;
@@ -225,7 +225,7 @@ void t_town_list_window::update()
 	set_highlight(m_selected);
 }
 
-void t_town_list_window::double_click(t_button* button, int index)
+void t_town_list_window::double_click(t_button* button, i32 index)
 {
 	if (m_towns == 0)
 		return;
@@ -234,7 +234,7 @@ void t_town_list_window::double_click(t_button* button, int index)
 	m_double_click_handler((*m_towns)[index + m_first_visible]);
 }
 
-void t_town_list_window::select(t_button* button, int index)
+void t_town_list_window::select(t_button* button, i32 index)
 {
 	if (m_towns == 0)
 		return;
@@ -246,7 +246,7 @@ void t_town_list_window::select(t_button* button, int index)
 
 void t_town_list_window::set_scrollbar()
 {
-	int maximum;
+	i32 maximum;
 
 	if (m_scrollbar == 0)
 		return;
@@ -263,9 +263,9 @@ void t_town_list_window::set_scrollbar()
 	m_scrollbar->set_visible(is_visible() && maximum > 0);
 }
 
-void t_town_list_window::set_highlight(int selected)
+void t_town_list_window::set_highlight(i32 selected)
 {
-	int i;
+	i32 i;
 
 	m_selected = selected;
 	selected = m_selected - m_first_visible;
@@ -278,7 +278,7 @@ void t_town_list_window::set_highlight(int selected)
 	}
 }
 
-void t_town_list_window::scroll_list(t_scrollbar* scrollbar, int position)
+void t_town_list_window::scroll_list(t_scrollbar* scrollbar, i32 position)
 {
 	if (m_first_visible == position)
 		return;
@@ -315,18 +315,18 @@ bool t_town_list_window::key_down(t_key_event event)
 	return t_window::key_down(event);
 }
 
-void t_town_list_window::move_selection_and_select(int distance, bool wrap)
+void t_town_list_window::move_selection_and_select(i32 distance, bool wrap)
 {
 	move_selection(distance, wrap);
 	select(0, m_selected - m_first_visible);
 }
 
-t_town* t_town_list_window::move_selection(int distance, bool wrap)
+t_town* t_town_list_window::move_selection(i32 distance, bool wrap)
 {
 	if (!m_towns || m_towns->empty())
 		return 0;
 
-	int index = m_selected + distance;
+	i32 index = m_selected + distance;
 
 	if (index < 0)
 	{

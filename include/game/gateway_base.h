@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adventure_path.h"
 #include "counted_ptr.h"
 #include "creature_array.h"
@@ -26,9 +27,9 @@ public:
 
 	virtual std::string get_balloon_help() const;
 	virtual std::string get_name() const;
-	virtual int         get_version() const;
+	virtual i32         get_version() const;
 	virtual void        initialize(t_adventure_map& map);
-	virtual bool        read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual bool        read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version);
 	virtual bool        read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual bool        write(std::streambuf& stream) const;
 
@@ -44,7 +45,7 @@ protected:
 	// with it if meet_own_army is set; else the way is refused. The handler is called
 	// when the army has arrived.
 	void teleport_army(t_gateway_base const& exit, t_army* army, t_adventure_frame* frame, bool meet_own_army,
-	                   std::string const& text = "", t_handler_1<t_army*> handler = t_handler_1<t_army*>());
+                    std::string const& text = "", t_handler_1<t_army*> handler = t_handler_1<t_army*>());
 
 	std::string m_name; // empty if it has only that of its kind
 };
@@ -55,13 +56,13 @@ template <class t_exit_pointer>
 t_gateway_base const* ai_select_gateway_exit(t_adventure_path const& path, std::vector<t_exit_pointer>& exits,
                                              t_gateway_base const* entrance, t_creature_array* army, t_adv_map_point point)
 {
-	int count = path.size();
+	i32 count = path.size();
 
-	for (int i = count - 1; i > 0; i--)
+	for (i32 i = count - 1; i > 0; i--)
 	{
 		if (point == path[i])
 		{
-			for (unsigned int j = 0; j < exits.size(); j++)
+			for (u32 j = 0; j < exits.size(); j++)
 			{
 				if (entrance != exits[j].get())
 				{

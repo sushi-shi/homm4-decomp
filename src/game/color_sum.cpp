@@ -18,13 +18,13 @@ t_color_sum::t_color_sum()
 }
 
 // Never called.
-__int64 t_color_sum::get_delta() const
+i64 t_color_sum::get_delta() const
 {
-	__int64 total = 0;
+	i64 total = 0;
 
-	for (int i = 0; i < ELEMENTS_OF(m_sum); i++)
+	for (i32 i = 0; i < ELEMENTS_OF(m_sum); i++)
 	{
-		__int64 value = m_sum[i];
+		i64 value = m_sum[i];
 
 		total += value * value;
 	}
@@ -46,7 +46,7 @@ t_pixel_24 t_color_sum::get_average() const
 t_color_sum& t_color_sum::operator+=(t_color_count const& right)
 {
 	m_count += right.m_count;
-	for (int i = 0; i < ELEMENTS_OF(m_sum); i++)
+	for (i32 i = 0; i < ELEMENTS_OF(m_sum); i++)
 		m_sum[i] += right.m_color[i] * right.m_count;
 	m_variance = 0;
 	return *this;
@@ -56,9 +56,9 @@ t_color_sum& t_color_sum::operator+=(t_color_count const& right)
 t_color_sum& t_color_sum::operator-=(t_color_count const& right)
 {
 	m_count -= right.m_count;
-	for (int i = 0; i < ELEMENTS_OF(m_sum); i++)
+	for (i32 i = 0; i < ELEMENTS_OF(m_sum); i++)
 	{
-		int value = right.m_color[i];
+		i32 value = right.m_color[i];
 
 		m_sum[i] -= value * right.m_count;
 	}

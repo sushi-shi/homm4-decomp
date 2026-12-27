@@ -20,8 +20,8 @@
 static t_bitmap_group_cache const k_bitmaps("dialog.split_creatures");
 static t_external_string const k_text_title("split_creatures.dialog");
 
-t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, int source_count, int dest_count,
-                                                   t_adventure_frame* frame, int source_minimum, int dest_minimum)
+t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, i32 source_count, i32 dest_count,
+                                                   t_adventure_frame* frame, i32 source_minimum, i32 dest_minimum)
 	: t_dialog_box(0), t_adventure_frame_listener(frame)
 {
 	m_type = type;
@@ -110,7 +110,7 @@ t_text_window* t_split_creatures_dialog::add_text(std::string const& text, std::
 	return window;
 }
 
-void t_split_creatures_dialog::slider_change(t_scrollbar* scrollbar, int position)
+void t_split_creatures_dialog::slider_change(t_scrollbar* scrollbar, i32 position)
 {
 	if (m_dest_count == position)
 		return;

@@ -46,18 +46,18 @@ namespace
 	}
 }
 
-bool t_script_give_skill::read_from_map(std::streambuf& stream, int version)
+bool t_script_give_skill::read_from_map(std::streambuf& stream, i32 version)
 {
 	if (!t_script_hero_action::read_from_map(stream, version))
 		return false;
-	m_skill.type = static_cast<t_skill_type>(get<unsigned char>(stream));
+	m_skill.type = static_cast<t_skill_type>(get<u8>(stream));
 	if (m_skill.type < 0 || m_skill.type >= k_skill_type_count)
 		return false;
-	m_skill.mastery = static_cast<t_skill_mastery>(get<unsigned char>(stream));
+	m_skill.mastery = static_cast<t_skill_mastery>(get<u8>(stream));
 	return m_skill.mastery >= 0 && m_skill.mastery < k_skill_mastery_count;
 }
 
-bool t_script_give_skill::read(std::streambuf& stream, int version)
+bool t_script_give_skill::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_hero_action::read(stream, version))
 		return false;
@@ -162,18 +162,18 @@ bool t_script_can_give_skill::do_evaluate(t_hero const* hero) const
 	return hero->can_learn(get_skill());
 }
 
-bool t_script_can_give_skill::read_from_map(std::streambuf& stream, int version)
+bool t_script_can_give_skill::read_from_map(std::streambuf& stream, i32 version)
 {
 	if (!t_script_targeted_boolean_expression<t_script_hero_target>::read_from_map(stream, version))
 		return false;
-	m_skill.type = static_cast<t_skill_type>(get<unsigned char>(stream));
+	m_skill.type = static_cast<t_skill_type>(get<u8>(stream));
 	if (m_skill.type < 0 || m_skill.type >= k_skill_type_count)
 		return false;
-	m_skill.mastery = static_cast<t_skill_mastery>(get<unsigned char>(stream));
+	m_skill.mastery = static_cast<t_skill_mastery>(get<u8>(stream));
 	return m_skill.mastery >= 0 && m_skill.mastery < k_skill_mastery_count;
 }
 
-bool t_script_can_give_skill::read(std::streambuf& stream, int version)
+bool t_script_can_give_skill::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_targeted_boolean_expression<t_script_hero_target>::read(stream, version))
 		return false;
@@ -193,17 +193,17 @@ bool t_script_can_give_skill::write(std::streambuf& stream) const
 	return true;
 }
 
-bool t_script_increase_skill::read_from_map(std::streambuf& stream, int version)
+bool t_script_increase_skill::read_from_map(std::streambuf& stream, i32 version)
 {
-	if (!t_script_hero_adjustment_action<unsigned char>::read_from_map(stream, version))
+	if (!t_script_hero_adjustment_action<u8>::read_from_map(stream, version))
 		return false;
-	m_skill_type = static_cast<t_skill_type>(get<unsigned char>(stream));
+	m_skill_type = static_cast<t_skill_type>(get<u8>(stream));
 	return m_skill_type >= 0 && m_skill_type < k_skill_type_count;
 }
 
-bool t_script_increase_skill::read(std::streambuf& stream, int version)
+bool t_script_increase_skill::read(std::streambuf& stream, i32 version)
 {
-	if (!t_script_hero_adjustment_action<unsigned char>::read(stream, version))
+	if (!t_script_hero_adjustment_action<u8>::read(stream, version))
 		return false;
 	m_skill_type = get<t_skill_type>(stream);
 	return m_skill_type >= 0 && m_skill_type < k_skill_type_count;
@@ -211,7 +211,7 @@ bool t_script_increase_skill::read(std::streambuf& stream, int version)
 
 bool t_script_increase_skill::write(std::streambuf& stream) const
 {
-	if (!t_script_hero_adjustment_action<unsigned char>::write(stream))
+	if (!t_script_hero_adjustment_action<u8>::write(stream))
 		return false;
 	put(stream, m_skill_type);
 	return true;
@@ -261,7 +261,7 @@ void t_script_increase_skill::make_adjustment(t_adventure_map* map, t_hero* hero
 		return;
 
 	t_counted_ptr<t_skill_execution_context> context = new t_skill_execution_context;
-	int                                      adjustment;
+	i32                                      adjustment;
 
 	execution = context.get();
 	adjustment = get_adjustment();

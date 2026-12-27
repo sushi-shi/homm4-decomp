@@ -5,6 +5,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group_cache.h"
 #include "cached_ptr.h"
@@ -29,7 +30,7 @@ protected:
 	void back_click(t_button* button);
 	// Shows a text in the rectangle with that name. Without a size the font is as
 	// high as the rectangle.
-	void set_text(char const* name, std::string text, int font_size, bool centered);
+	void set_text(char const* name, std::string text, i32 font_size, bool centered);
 	void show_team_flags(t_adventure_map* map);
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;

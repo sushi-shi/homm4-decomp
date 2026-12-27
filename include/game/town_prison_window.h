@@ -2,6 +2,7 @@
 #ifndef TOWN_PRISON_WINDOW_H
 #define TOWN_PRISON_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -27,16 +28,16 @@ public:
 
 private:
 	void close_click(t_button* button);
-	void create_frames(t_screen_point const& point, int count, t_window* parent);
-	void portrait_clicked(t_button* button, int frame);
-	void scrollbar_move(t_scrollbar* scrollbar, int position);
-	void set_highlight(int frame);
-	void update_frames(int first_prisoner);
+	void create_frames(t_screen_point const& point, i32 count, t_window* parent);
+	void portrait_clicked(t_button* button, i32 frame);
+	void scrollbar_move(t_scrollbar* scrollbar, i32 position);
+	void set_highlight(i32 frame);
+	void update_frames(i32 first_prisoner);
 
 	t_cached_ptr<t_bitmap_group>        m_bitmaps;
-	int                                 m_highlighted_frame;
+	i32                                 m_highlighted_frame;
 	t_cached_ptr<t_bitmap_group>        m_banners;
-	int                                 m_first_prisoner; // the one in the first frame
+	i32                                 m_first_prisoner; // the one in the first frame
 	std::vector<t_bitmap_layer_window*> m_unknown_e4;     // Unused: the constructor shows it, nothing names it
 	t_bitmap_layer_window*              m_banner; // Never read: it never gets an image
 	t_text_window*                      m_name;
@@ -48,7 +49,7 @@ private:
 	std::vector<t_window*>              m_flags; // for every prisoner
 	std::vector<t_bitmap_layer_window*> m_highlights;
 	std::vector<t_bitmap_layer_window*> m_portraits;
-	int                                 m_selected_prisoner;
+	i32                                 m_selected_prisoner;
 	std::vector<t_town_prisoner>        m_prisoners;
 	t_scrollbar*                        m_scrollbar;
 	t_counted_ptr<t_town>               m_town;

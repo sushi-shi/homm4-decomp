@@ -60,8 +60,8 @@ void t_play_combat_animation::set_reverse(bool reverse)
 
 void t_play_combat_animation::on_idle()
 {
-	unsigned long                           now = get_time();
-	unsigned long                           time = get_next_time() - get_delay();
+	u32                           now = get_time();
+	u32                           time = get_next_time() - get_delay();
 	t_battlefield&                          battlefield = m_battlefield;
 	t_counted_ptr<t_counted_idle_processor> self(this); // the creature lets it go
 
@@ -76,8 +76,8 @@ void t_play_combat_animation::on_idle()
 	}
 	while (elapsed_time(now, time) >= 0)
 	{
-		int  frame;
-		int  frame_count;
+		i32  frame;
+		i32  frame_count;
 		bool is_finished;
 
 		time += get_delay();
@@ -153,7 +153,7 @@ void t_play_combat_animation::on_idle()
 		}
 		battlefield.set_current_frame_num(*m_creature, frame);
 		if (!m_has_shown_key_frame && m_creature->get_current_action() == m_action
-		    && (frame >= m_creature->get_key_frame(m_action) || frame == frame_count - 1))
+      && (frame >= m_creature->get_key_frame(m_action) || frame == frame_count - 1))
 		{
 			m_key_frame_handler(*m_creature);
 			m_key_frame_handler = t_handler_1<t_combat_creature&>();

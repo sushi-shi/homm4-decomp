@@ -24,7 +24,7 @@ namespace
 	class t_minor_type_strings
 	{
 	public:
-		t_minor_type_strings(t_adv_object_type_properties const& properties, int major_subtype);
+		t_minor_type_strings(t_adv_object_type_properties const& properties, i32 major_subtype);
 
 		void        add(std::string const& minor_keyword, std::string const& keyword, std::string const& text);
 		std::string get_string(t_qualified_adv_object_type const& type, std::string keyword) const;
@@ -42,7 +42,7 @@ namespace
 		t_major_type_strings(t_adv_object_type type);
 
 		void        add(std::string const& major_keyword, std::string const& minor_keyword, std::string const& keyword,
-		                std::string const& text);
+                  std::string const& text);
 		std::string get_string(t_qualified_adv_object_type const& type, std::string keyword) const;
 
 	private:
@@ -65,7 +65,7 @@ namespace
 		}
 	};
 
-	t_minor_type_strings::t_minor_type_strings(t_adv_object_type_properties const& properties, int major_subtype)
+	t_minor_type_strings::t_minor_type_strings(t_adv_object_type_properties const& properties, i32 major_subtype)
 		: m_properties(&properties.get_subtype_properties(major_subtype))
 	{
 		if (m_properties->has_subtypes())
@@ -74,7 +74,7 @@ namespace
 
 	void t_minor_type_strings::add(std::string const& minor_keyword, std::string const& keyword, std::string const& text)
 	{
-		int subtype = -1;
+		i32 subtype = -1;
 
 		if (!minor_keyword.empty())
 			subtype = m_properties->get_subtype_value(minor_keyword);
@@ -86,7 +86,7 @@ namespace
 
 	std::string t_minor_type_strings::get_string(t_qualified_adv_object_type const& type, std::string keyword) const
 	{
-		int                          subtype = type.minor_subtype();
+		i32                          subtype = type.minor_subtype();
 		t_string_map::const_iterator i;
 
 		if (subtype < m_subtype_strings.size())
@@ -104,7 +104,7 @@ namespace
 	t_major_type_strings::t_major_type_strings(t_adv_object_type type)
 	{
 		t_adv_object_type_properties const& properties = get_adv_object_type_properties(type);
-		int                                 i;
+		i32                                 i;
 
 		m_type = type;
 		if (properties.has_subtypes())
@@ -115,9 +115,9 @@ namespace
 	}
 
 	void t_major_type_strings::add(std::string const& major_keyword, std::string const& minor_keyword,
-	                               std::string const& keyword, std::string const& text)
+                                std::string const& keyword, std::string const& text)
 	{
-		int subtype = -1;
+		i32 subtype = -1;
 
 		if (!major_keyword.empty())
 			subtype = get_adv_object_type_properties(m_type).get_subtype_value(major_keyword);
@@ -130,7 +130,7 @@ namespace
 	std::string t_major_type_strings::get_string(t_qualified_adv_object_type const& type, std::string keyword) const
 	{
 		std::string result;
-		int         subtype = type.major_subtype();
+		i32         subtype = type.major_subtype();
 
 		if (subtype < m_subtype_strings.size())
 		{

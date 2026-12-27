@@ -12,7 +12,7 @@ namespace
 class t_color_order
 {
 public:
-	t_color_order(int axis)
+	t_color_order(i32 axis)
 		: m_axis(axis)
 	{
 	}
@@ -22,14 +22,14 @@ public:
 	}
 
 protected:
-	int m_axis;
+	i32 m_axis;
 };
 }
 
 // Never called.
 t_color_cube::t_color_cube()
 {
-	for (int i = 0; i < ELEMENTS_OF(m_min_color); i++)
+	for (i32 i = 0; i < ELEMENTS_OF(m_min_color); i++)
 	{
 		m_min_color[i] = 0;
 		m_max_color[i] = 0;
@@ -38,18 +38,18 @@ t_color_cube::t_color_cube()
 
 // Finds the value of the axis at which a cut leaves the least variance: the colors below it
 // are best_sum. Never called.
-int t_color_cube::find_best_cut(int axis, t_color_sum& best_sum, __int64& best_delta) const
+i32 t_color_cube::find_best_cut(i32 axis, t_color_sum& best_sum, i64& best_delta) const
 {
 	t_color_sum                                              left;
 	t_color_sum                                              right = m_sum;
-	int                                                      result = 0;
+	i32                                                      result = 0;
 	std::list<t_counted_ptr<t_color_count> >::const_iterator color;
 
 	best_delta = 0;
 	color = m_colors[axis].begin();
 	while (color != m_colors[axis].end())
 	{
-		int value = (*color)->m_color[axis] + 1;
+		i32 value = (*color)->m_color[axis] + 1;
 
 		while (color != m_colors[axis].end() && (*color)->m_color[axis] < value)
 		{
@@ -60,7 +60,7 @@ int t_color_cube::find_best_cut(int axis, t_color_sum& best_sum, __int64& best_d
 		if (right.get_count() == 0)
 			break;
 
-		__int64 delta = left.get_delta() + right.get_delta();
+		i64 delta = left.get_delta() + right.get_delta();
 
 		if (delta > best_delta)
 		{
@@ -74,11 +74,11 @@ int t_color_cube::find_best_cut(int axis, t_color_sum& best_sum, __int64& best_d
 
 // Gives the other cube the colors whose part on the axis is below the value. Its sum has to be that
 // of these colors already. Both keep the limits of the whole. Never called.
-void t_color_cube::cut(int axis, t_color_cube& other, int value)
+void t_color_cube::cut(i32 axis, t_color_cube& other, i32 value)
 {
 	std::list<t_counted_ptr<t_color_count> >::iterator color;
 	std::list<t_counted_ptr<t_color_count> >::iterator current;
-	int                                                i;
+	i32                                                i;
 
 	for (i = 0; i < ELEMENTS_OF(m_colors); i++)
 	{
@@ -110,7 +110,7 @@ void t_color_cube::cut(int axis, t_color_cube& other, int value)
 }
 
 // Never called.
-void t_color_cube::set_indexes(unsigned short index)
+void t_color_cube::set_indexes(u16 index)
 {
 	std::list<t_counted_ptr<t_color_count> >::iterator color;
 

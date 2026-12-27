@@ -112,7 +112,7 @@ t_campaign_file_ref::t_campaign_file_ref(t_standard_campaign_id id)
 
 bool t_campaign_file_ref::read(std::streambuf& stream)
 {
-	bool is_standard = get<unsigned char>(stream) != 0;
+	bool is_standard = get<u8>(stream) != 0;
 
 	if (is_standard)
 	{

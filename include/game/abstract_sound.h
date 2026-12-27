@@ -4,6 +4,7 @@
 #ifndef ABSTRACT_SOUND_H
 #define ABSTRACT_SOUND_H
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "resource_traits.h"
@@ -17,30 +18,30 @@ public:
 
 	virtual bool read(std::streambuf& stream);
 
-	int get_bits_per_sample() const
+	i32 get_bits_per_sample() const
 	{
 		return m_bits_per_sample;
 	}
-	int get_channels() const
+	i32 get_channels() const
 	{
 		return m_channels;
 	}
-	int get_samples_per_second() const
+	i32 get_samples_per_second() const
 	{
 		return m_samples_per_second;
 	}
 	// The number of bytes of the samples, expanded if the sound is compressed.
-	int get_size() const
+	i32 get_size() const
 	{
 		return m_size;
 	}
 
 protected:
-	int m_bits_per_sample;
-	int m_channels;
-	int m_unknown_c;            // Never read: 1 in all sounds of the game but sound.castle.chaos.die, which has 3
-	int m_samples_per_second;
-	int m_size;
+	i32 m_bits_per_sample;
+	i32 m_channels;
+	i32 m_unknown_c;            // Never read: 1 in all sounds of the game but sound.castle.chaos.die, which has 3
+	i32 m_samples_per_second;
+	i32 m_size;
 };
 
 // The samples of a sound, one piece after the other.
@@ -48,7 +49,7 @@ class t_sound_stream : public t_counted_object
 {
 public:
 	// Returns the number of bytes, which is less than size at the end.
-	virtual int read(void* data, unsigned long size) = 0;
+	virtual i32 read(void* data, u32 size) = 0;
 };
 
 // A sound in one of the formats that the game knows.
@@ -72,7 +73,7 @@ public:
 	}
 
 	// Returns 0 if the game has no sound.
-	t_counted_ptr<t_playing_sound> play(int volume, bool loop = false, bool fade_in = false) const;
+	t_counted_ptr<t_playing_sound> play(i32 volume, bool loop = false, bool fade_in = false) const;
 
 	t_counted_ptr<t_abstract_sound> m_sound;
 };

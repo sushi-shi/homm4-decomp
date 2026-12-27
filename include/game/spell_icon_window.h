@@ -2,6 +2,7 @@
 #ifndef SPELL_ICON_WINDOW_H
 #define SPELL_ICON_WINDOW_H
 
+#include "fixed_ints.h"
 #include "bitmap_layer_cache_window.h"
 #include "screen_rect.h"
 #include "spell.h"
@@ -21,7 +22,7 @@ public:
 	void         set_spell(t_spell spell);
 
 protected:
-	int     m_size;
+	i32     m_size;
 	t_spell m_spell;
 };
 

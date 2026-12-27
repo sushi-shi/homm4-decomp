@@ -88,7 +88,7 @@ void t_bitmap_layer_window::paint(t_paint_surface& surface)
 	if (m_bitmap == 0)
 		return;
 
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
+	t_shared_ptr<t_abstract_bitmap<u16> > bitmap = surface.get_bitmap();
 	t_screen_rect                                    window_rect = surface.get_rect();
 	t_screen_point                                   point(0, 0);
 	t_screen_rect                                    layer_rect = m_bitmap->get_rect();

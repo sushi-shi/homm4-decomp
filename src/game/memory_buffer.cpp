@@ -7,7 +7,7 @@
 
 #include "streambuf_operators.h"
 
-static int const k_default_block_size = 0x10000;
+static i32 const k_default_block_size = 0x10000;
 
 t_memory_buffer::t_memory_buffer()
 {
@@ -20,7 +20,7 @@ t_memory_buffer::t_memory_buffer()
 	m_is_merged = false;
 }
 
-t_memory_buffer::t_memory_buffer(int block_size)
+t_memory_buffer::t_memory_buffer(i32 block_size)
 {
 	m_block_size = block_size;
 	m_put_buffer.resize(m_block_size);
@@ -60,8 +60,8 @@ std::string t_memory_buffer::copy_buffer()
 {
 	t_block_list::iterator i;
 	std::string            result;
-	int                    length = 0;
-	int                    put_length = pptr() - m_put_buffer.begin();
+	i32                    length = 0;
+	i32                    put_length = pptr() - m_put_buffer.begin();
 	char*                  output;
 
 	length = put_length;
@@ -80,7 +80,7 @@ std::string t_memory_buffer::copy_buffer()
 
 void t_memory_buffer::flush_buffer()
 {
-	int length = pptr() - m_put_buffer.begin();
+	i32 length = pptr() - m_put_buffer.begin();
 
 	if (length == 0)
 	{
@@ -110,7 +110,7 @@ void t_memory_buffer::flush_buffer()
 	reset_put_stream_ptrs();
 }
 
-int t_memory_buffer::overflow(int c)
+i32 t_memory_buffer::overflow(i32 c)
 {
 	if (c == traits_type::eof())
 		return traits_type::not_eof(c);
@@ -120,9 +120,9 @@ int t_memory_buffer::overflow(int c)
 	return traits_type::not_eof(c);
 }
 
-int t_memory_buffer::size()
+i32 t_memory_buffer::size()
 {
-	int                          result = 0;
+	i32                          result = 0;
 	t_block_list::const_iterator i;
 
 	for (i = m_blocks.begin(); i != m_blocks.end(); ++i)
@@ -151,7 +151,7 @@ void t_memory_buffer::compact()
 void t_memory_buffer::merge_buffers_for_read()
 {
 	// Ours, not proven.
-	int size;
+	i32 size;
 
 	compact();
 	if (m_blocks.size() == 1)
@@ -175,8 +175,8 @@ void t_memory_buffer::merge_buffers_for_read()
 std::streampos t_memory_buffer::seekoff(std::streamoff offset, std::ios_base::seekdir direction,
                                         std::ios_base::openmode mode)
 {
-	unsigned int position;
-	unsigned int size;
+	u32 position;
+	u32 size;
 
 	if (!m_is_merged)
 		return -1;
@@ -219,7 +219,7 @@ void t_memory_buffer::reset_for_read()
 }
 
 // Never called.
-void t_memory_buffer::resize_working_buffer(int size)
+void t_memory_buffer::resize_working_buffer(i32 size)
 {
 	m_block_size = size;
 	m_put_buffer.resize(m_block_size);
@@ -228,7 +228,7 @@ void t_memory_buffer::resize_working_buffer(int size)
 	reset_put_stream_ptrs();
 }
 
-void t_memory_buffer::reset_get_stream_ptrs(int size)
+void t_memory_buffer::reset_get_stream_ptrs(i32 size)
 {
 	m_get_buffer.resize(size);
 	setg(m_get_buffer.begin(), m_get_buffer.begin(), m_get_buffer.end());
@@ -239,7 +239,7 @@ void t_memory_buffer::reset_put_stream_ptrs()
 	setp(m_put_buffer.begin(), m_put_buffer.begin(), m_put_buffer.end());
 }
 
-int t_memory_buffer::sync()
+i32 t_memory_buffer::sync()
 {
 	flush_buffer();
 	return 0;
@@ -247,7 +247,7 @@ int t_memory_buffer::sync()
 
 // Retail bug: whoever reads on after the end begins with the first block again, since the list is a
 // ring.
-int t_memory_buffer::underflow()
+i32 t_memory_buffer::underflow()
 {
 #if HOMM4_FIX_BUGS
 	if (m_current_block == m_blocks.end())
@@ -265,14 +265,14 @@ int t_memory_buffer::underflow()
 
 bool t_memory_buffer::read(std::streambuf& stream)
 {
-	unsigned long count;
+	u32 count;
 
 	clear_buffer();
-	count = get<unsigned long>(stream);
-	m_block_size = get<unsigned long>(stream);
-	for (unsigned int i = 0; i < count; i++)
+	count = get<u32>(stream);
+	m_block_size = get<u32>(stream);
+	for (u32 i = 0; i < count; i++)
 	{
-		int         length = get<unsigned long>(stream);
+		i32         length = get<u32>(stream);
 		std::string block;
 
 		block.resize(length);
@@ -291,18 +291,18 @@ bool t_memory_buffer::read(std::streambuf& stream)
 bool t_memory_buffer::write(std::streambuf& stream) const
 {
 	bool          has_put_buffer = false;
-	unsigned long count;
+	u32 count;
 
 	if (m_put_buffer.size() > 0)
 		has_put_buffer = true;
 	count = m_blocks.size();
 	if (has_put_buffer == true)
 		count++;
-	put<unsigned long>(stream, count);
-	put<unsigned long>(stream, m_block_size);
+	put<u32>(stream, count);
+	put<u32>(stream, m_block_size);
 	if (has_put_buffer == true)
 	{
-		put<unsigned long>(stream, m_put_buffer.size());
+		put<u32>(stream, m_put_buffer.size());
 		stream.sputn(m_put_buffer.begin(), m_put_buffer.size());
 	}
 
@@ -310,7 +310,7 @@ bool t_memory_buffer::write(std::streambuf& stream) const
 
 	for (i = m_blocks.begin(); i != m_blocks.end(); i++)
 	{
-		put<unsigned long>(stream, i->size());
+		put<u32>(stream, i->size());
 		stream.sputn(i->begin(), i->size());
 	}
 	return true;
@@ -344,7 +344,7 @@ bool t_memory_buffer::operator==(t_memory_buffer const& other) const
 
 	while (true)
 	{
-		int length = std::_cpp_min(block->end() - ptr, other_block->end() - other_ptr);
+		i32 length = std::_cpp_min(block->end() - ptr, other_block->end() - other_ptr);
 
 		if (!std::equal(ptr, ptr + length, other_ptr))
 			return false;
@@ -388,7 +388,7 @@ t_memory_buffer_counted::t_memory_buffer_counted()
 {
 }
 
-t_memory_buffer_counted::t_memory_buffer_counted(int block_size)
+t_memory_buffer_counted::t_memory_buffer_counted(i32 block_size)
 	: t_memory_buffer(block_size)
 {
 }

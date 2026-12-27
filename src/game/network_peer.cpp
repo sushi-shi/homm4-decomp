@@ -23,7 +23,7 @@ t_network_peer::t_network_peer(t_message_handler handler, void* context)
 	: m_host_player_id(0)
 {
 	HRESULT result = CoCreateInstance(CLSID_DirectPlay8Peer, 0, CLSCTX_INPROC_SERVER, IID_IDirectPlay8Peer,
-	                                  reinterpret_cast<void**>(&m_peer));
+                                   reinterpret_cast<void**>(&m_peer));
 
 	if (FAILED(result))
 		throw t_constructor_failure<t_network_peer>();
@@ -53,7 +53,7 @@ void t_network_peer::close()
 	}
 }
 
-bool t_network_peer::cancel_async_operation(unsigned long operation)
+bool t_network_peer::cancel_async_operation(u32 operation)
 {
 	if (m_peer == 0 || operation == 0)
 		return false;
@@ -61,13 +61,13 @@ bool t_network_peer::cancel_async_operation(unsigned long operation)
 }
 
 bool t_network_peer::connect(t_network_application_description const& description, t_network_address const& address,
-                             unsigned long* operation) const
+                             u32* operation) const
 {
 	if (m_peer == 0)
 		return false;
 
 	HRESULT result = m_peer->Connect(description.get_description(), address.get_address(), 0, 0, 0, 0, 0, 0, 0, operation,
-	                                 DPNCONNECT_OKTOQUERYFORADDRESSING);
+                                  DPNCONNECT_OKTOQUERYFORADDRESSING);
 
 	return SUCCEEDED(result);
 }
@@ -77,9 +77,9 @@ bool t_network_peer::set_player_name(std::string const& name)
 	if (m_peer == 0)
 		return false;
 
-	int length = name.length();
+	i32 length = name.length();
 
-	m_player_name.reset(new unsigned short[length + 1]);
+	m_player_name.reset(new u16[length + 1]);
 	std::copy(name.begin(), name.end(), m_player_name.get());
 	m_player_name[length] = 0;
 
@@ -98,20 +98,20 @@ bool t_network_peer::host(t_network_application_description const& description, 
 		return false;
 
 	HRESULT result = m_peer->Host(description.get_description(), address.get_address_list(), 1, 0, 0, 0,
-	                              DPNHOST_OKTOQUERYFORADDRESSING);
+                               DPNHOST_OKTOQUERYFORADDRESSING);
 
 	return SUCCEEDED(result);
 }
 
 // Retail bug: compress2 may fill the whole buffer behind the five bytes in front of the message.
-bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
+bool t_network_peer::send(u32 player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
                           bool returns_at_once)
 {
 	if (m_peer == 0)
 		return false;
 
-	int                 size = message->size();
-	int                 buffer_size = size + 100;
+	i32                 size = message->size();
+	i32                 buffer_size = size + 100;
 	t_owned_array<char> buffer(new char[buffer_size]);
 	char*               data = buffer.get();
 
@@ -119,18 +119,18 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 	{
 		*reinterpret_cast<bool*>(data) = false;
 		data++;
-		*reinterpret_cast<int*>(data) = size;
-		data += sizeof(int);
+		*reinterpret_cast<i32*>(data) = size;
+		data += sizeof(i32);
 	}
 
 #if HOMM4_FIX_BUGS
-	unsigned long compressed_size = buffer_size - (data - buffer.get());
+	u32 compressed_size = buffer_size - (data - buffer.get());
 #else
-	unsigned long compressed_size = buffer_size;
+	u32 compressed_size = buffer_size;
 #endif
 
-	compress2(reinterpret_cast<unsigned char*>(data), &compressed_size,
-	          reinterpret_cast<unsigned char*>(message->get_buffer()), size, Z_BEST_COMPRESSION);
+	compress2(reinterpret_cast<u8*>(data), &compressed_size,
+           reinterpret_cast<u8*>(message->get_buffer()), size, Z_BEST_COMPRESSION);
 
 	DPN_BUFFER_DESC description;
 
@@ -138,17 +138,17 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 	{
 		DPNHANDLE operation;
 
-		description.dwBufferSize = compressed_size + sizeof(bool) + sizeof(int);
+		description.dwBufferSize = compressed_size + sizeof(bool) + sizeof(i32);
 		description.pBufferData = reinterpret_cast<BYTE*>(buffer.get());
 		if (g_network_log_enabled)
 		{
 			g_network_send_log << format_string("Sending unfragmented message *%d*: (%d) - %d\n", get_time() / 100, player_id,
-			                                    description.dwBufferSize);
+                                       description.dwBufferSize);
 			g_network_send_log.flush();
 		}
 
 		HRESULT result = m_peer->SendTo(player_id, &description, 1, 0, 0, &operation,
-		                                DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK | DPNSEND_PRIORITY_HIGH);
+                                  DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK | DPNSEND_PRIORITY_HIGH);
 
 		if (FAILED(result))
 		{
@@ -158,21 +158,21 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 		return true;
 	}
 
-	int max_payload = get_network_manager()->get_max_payload();
-	int piece_count = compressed_size / max_payload;
+	i32 max_payload = get_network_manager()->get_max_payload();
+	i32 piece_count = compressed_size / max_payload;
 
 	if (compressed_size % max_payload != 0)
 		piece_count++;
 
-	int bytes_left = compressed_size;
+	i32 bytes_left = compressed_size;
 
 	if (g_network_log_enabled)
 	{
 		g_network_send_log << format_string("Sending fragmented message *%d*: [Target:%d] [Payloads:%d] [Size:%d]\n",
-		                                    get_time() / 100, player_id, piece_count, compressed_size);
+                                      get_time() / 100, player_id, piece_count, compressed_size);
 		g_network_send_log.flush();
 	}
-	for (int i = 0; i < piece_count; i++)
+	for (i32 i = 0; i < piece_count; i++)
 	{
 		t_memory_buffer piece;
 
@@ -183,7 +183,7 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 			piece << size;
 		}
 
-		int count = max_payload;
+		i32 count = max_payload;
 
 		if (count > bytes_left)
 			count = bytes_left;
@@ -200,13 +200,13 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 			result = m_peer->SendTo(player_id, &description, 1, 0, 0, &operation, DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK);
 		else
 			result = m_peer->SendTo(player_id, &description, 1, 0, 0, 0,
-			                        DPNSEND_SYNC | DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK);
+                           DPNSEND_SYNC | DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK);
 		if (FAILED(result))
 		{
 			if (g_network_log_enabled)
 			{
 				g_network_send_log << format_string("Transmission Error *%d*: [Target:%d] [Payloads:%d] [Size:%d]\n",
-				                                    get_time() / 100, player_id, piece_count, compressed_size);
+                                        get_time() / 100, player_id, piece_count, compressed_size);
 				g_network_send_log.flush();
 			}
 			ok_dialog("Debug : Transmission Error");
@@ -216,7 +216,7 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 	return true;
 }
 
-bool t_network_peer::get_player_info(unsigned long player_id, t_network_player_info& result) const
+bool t_network_peer::get_player_info(u32 player_id, t_network_player_info& result) const
 {
 	if (m_peer == 0)
 		return false;
@@ -240,7 +240,7 @@ bool t_network_peer::get_player_info(unsigned long player_id, t_network_player_i
 	result.is_host = (info->dwPlayerFlags & DPNPLAYER_HOST) != 0;
 
 	WCHAR const*        wide_name = info->pwszName;
-	int                 length = wcslen(wide_name) + 1;
+	i32                 length = wcslen(wide_name) + 1;
 	t_owned_array<char> name(new char[length]);
 
 	std::copy(wide_name, wide_name + length, name.get());
@@ -278,7 +278,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 
 	t_network_host_info info;
 	WCHAR const*        wide_name = description->pwszSessionName;
-	int                 length = wcslen(wide_name) + 1;
+	i32                 length = wcslen(wide_name) + 1;
 	t_owned_array<char> name(new char[length]);
 
 	std::copy(wide_name, wide_name + length, name.get());
@@ -324,20 +324,20 @@ bool t_network_peer::set_session_description(t_network_application_description c
 	return SUCCEEDED(result);
 }
 
-bool t_network_peer::enumerate_hosts(t_network_address const& address, unsigned long* operation)
+bool t_network_peer::enumerate_hosts(t_network_address const& address, u32* operation)
 {
 	m_hosts.clear();
 
 	HRESULT result = m_peer->EnumHosts(t_network_application_description(false).get_description(), address.get_address(),
-	                                   address.get_address(), 0, 0, 0, 0, 0, 0, operation,
-	                                   DPNENUMHOSTS_OKTOQUERYFORADDRESSING);
+                                    address.get_address(), 0, 0, 0, 0, 0, 0, operation,
+                                    DPNENUMHOSTS_OKTOQUERYFORADDRESSING);
 
 	return result == DPNSUCCESS_PENDING || result == DPN_OK;
 }
 
 // Retail bug: the name is that of the moment of joining. Nobody handles DPN_MSGID_PEER_INFO, so who
 // takes another name in the setup keeps the old one in the list for kicking and in the chat menu.
-t_network_player_info t_network_peer::add_player(unsigned long player_id)
+t_network_player_info t_network_peer::add_player(u32 player_id)
 {
 	t_network_player_info info;
 
@@ -351,7 +351,7 @@ t_network_player_info t_network_peer::add_player(unsigned long player_id)
 	return info;
 }
 
-void t_network_peer::remove_player(unsigned long player_id)
+void t_network_peer::remove_player(u32 player_id)
 {
 	m_lock.lock();
 
@@ -392,18 +392,18 @@ std::auto_ptr<t_network_application_description> t_network_peer::get_session_des
 	return result;
 }
 
-void t_network_peer::destroy_peer(unsigned long player_id)
+void t_network_peer::destroy_peer(u32 player_id)
 {
 	if (m_peer != 0)
 		m_peer->DestroyPeer(player_id, 0, 0, 0);
 }
 
-void t_network_peer::set_host_player_id(unsigned long player_id)
+void t_network_peer::set_host_player_id(u32 player_id)
 {
 	m_host_player_id = player_id;
 }
 
-unsigned long t_network_peer::get_host_player_id() const
+u32 t_network_peer::get_host_player_id() const
 {
 	return m_host_player_id;
 }

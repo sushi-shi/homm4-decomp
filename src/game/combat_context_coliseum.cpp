@@ -117,7 +117,7 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 		{
 			hero->set_visited(*m_coliseum, true);
 
-			int experience = hero->add_experience_level();
+			i32 experience = hero->add_experience_level();
 
 			if (player != 0 && !player->is_computer())
 			{
@@ -163,8 +163,8 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 // a coliseum breaks off when it is loaded.
 bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat)
 {
-	unsigned short version = get<unsigned short>(stream);
-	unsigned int   id;
+	u16 version = get<u16>(stream);
+	u32   id;
 
 	if (version > 0)
 		return false;
@@ -190,7 +190,7 @@ bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& ma
 		return false;
 	m_defenders->read_postplacement(map);
 	m_attackers->read_postplacement(map);
-	m_hero_index = get<unsigned char>(stream);
+	m_hero_index = get<u8>(stream);
 	m_opponent = new t_creature;
 	if (!m_opponent->read(stream))
 		return false;
@@ -208,7 +208,7 @@ bool t_combat_context_coliseum::save_allowed() const
 
 bool t_combat_context_coliseum::write(std::streambuf& stream) const
 {
-	static unsigned short const k_version = 0;
+	static u16 const k_version = 0;
 
 	put(stream, k_version);
 	if (!t_combat_context::write(stream))
@@ -217,7 +217,7 @@ bool t_combat_context_coliseum::write(std::streambuf& stream) const
 	write_adventure_global_id(stream, m_army->get_global_id());
 	if (!m_defenders->write(stream) || !m_attackers->write(stream))
 		return false;
-	put<unsigned char>(stream, m_hero_index);
+	put<u8>(stream, m_hero_index);
 	if (!m_opponent->write(stream))
 		return false;
 	return true;

@@ -26,7 +26,7 @@ namespace
 	t_sound_pair g_playing_music;
 }
 
-static int g_music_volume = 0;
+static i32 g_music_volume = 0;
 
 t_sound_cache get_music_playing()
 {
@@ -39,12 +39,12 @@ t_counted_ptr<t_playing_sound> get_music_playing_pointer()
 	return g_playing_music.sound;
 }
 
-int get_music_volume()
+i32 get_music_volume()
 {
 	return g_music_volume;
 }
 
-void set_music_volume(int volume)
+void set_music_volume(i32 volume)
 {
 	g_music_volume = volume;
 	if (g_playing_music.sound != 0)
@@ -73,7 +73,7 @@ void clear_music_cache()
 {
 	t_sound_pair pair;
 
-	for (int i = g_music_list.size() - 1; i >= 0; i--)
+	for (i32 i = g_music_list.size() - 1; i >= 0; i--)
 	{
 		pair = g_music_list[i];
 		pair.sound->stop(true);
@@ -94,7 +94,7 @@ void play_music(t_sound_cache const& music)
 	if (!music.is_valid())
 		return;
 
-	int i;
+	i32 i;
 
 	for (i = g_music_list.size() - 1; i >= 0; i--)
 	{

@@ -6,6 +6,7 @@
 #define NOMINMAX // std::numeric_limits<>::max() is used
 #include <windows.h>
 
+#include "fixed_ints.h"
 #include "network_address.h"
 
 struct t_network_host_info
@@ -13,14 +14,14 @@ struct t_network_host_info
 	t_network_address address;
 	bool              is_started; // nobody can join any more
 	std::string       map_description;
-	int               map_difficulty;
+	i32               map_difficulty;
 	GUID              id;
 	std::string       map_name;
 	bool              has_password;
-	unsigned long     ping; // milliseconds for one way
-	int               player_count;
+	u32     ping; // milliseconds for one way
+	i32               player_count;
 	std::string       name;
-	int               expansion; // the addition to the game that the map needs
+	i32               expansion; // the addition to the game that the map needs
 };
 
 #endif

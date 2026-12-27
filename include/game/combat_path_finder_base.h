@@ -6,6 +6,7 @@
 #include <queue>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "combat_path.h"
 #include "isometric_map.h"
 #include "map_point_2d.h"
@@ -14,21 +15,21 @@ class t_battlefield;
 class t_combat_footprint;
 class t_combat_object_base;
 
-int const k_step_cost = 100; // of a step on good ground; a diagonal one costs half more
+i32 const k_step_cost = 100; // of a step on good ground; a diagonal one costs half more
 
 // What stands on a cell.
 struct t_combat_path_blockage
 {
-	unsigned int is_obstacle : 1;
-	unsigned int is_blocked  : 1;
-	unsigned int is_tower    : 1;
-	unsigned int is_wall     : 1;
+	u32 is_obstacle : 1;
+	u32 is_blocked  : 1;
+	u32 is_tower    : 1;
+	u32 is_wall     : 1;
 };
 
 class t_combat_path_blockage_map : public t_isometric_map<t_combat_path_blockage>
 {
 public:
-	t_combat_path_blockage_map(int size, int tile_height, t_screen_point const& view_size, t_combat_path_blockage const& value)
+	t_combat_path_blockage_map(i32 size, i32 tile_height, t_screen_point const& view_size, t_combat_path_blockage const& value)
 		: t_isometric_map<t_combat_path_blockage>(size, tile_height, view_size, value)
 	{
 	}
@@ -41,14 +42,14 @@ public:
 class t_combat_path_map : public t_isometric_map<t_combat_path_data>
 {
 public:
-	t_combat_path_map(int size);
+	t_combat_path_map(i32 size);
 
 	void init_map(t_battlefield const& battlefield, t_combat_path_blockage_map const& blockage_map,
-	              t_combat_footprint const& footprint);
+               t_combat_footprint const& footprint);
 	void mark_obstacle(t_combat_object_base const& object, t_combat_path_blockage const& blockage);
 
 protected:
-	int m_footprint_size;
+	i32 m_footprint_size;
 };
 
 class t_combat_path_queue
@@ -64,7 +65,7 @@ public:
 class t_combat_path_finder_base
 {
 public:
-	t_combat_path_finder_base(int size);
+	t_combat_path_finder_base(i32 size);
 
 	t_combat_path_data const& get_data(t_map_point_2d const& point)
 	{
@@ -72,15 +73,15 @@ public:
 		return m_map.get(point);
 	}
 	bool get_path(t_map_point_2d point, t_combat_path& path); // false if there is no way
-	int  get_row_end(int row) const
+	i32  get_row_end(i32 row) const
 	{
 		return m_map.get_row_end(row);
 	}
-	int  get_row_start(int row) const
+	i32  get_row_start(i32 row) const
 	{
 		return m_map.get_row_start(row);
 	}
-	int  get_size() const
+	i32  get_size() const
 	{
 		return m_map.get_size();
 	}
@@ -89,7 +90,7 @@ protected:
 	virtual void generate_paths() = 0;
 
 	void clear_map(t_battlefield const& battlefield, t_combat_path_blockage_map const& blockage_map,
-	               t_combat_footprint const& footprint)
+                t_combat_footprint const& footprint)
 	{
 		m_map.init_map(battlefield, blockage_map, footprint);
 	}

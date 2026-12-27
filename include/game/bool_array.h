@@ -5,17 +5,19 @@
 #include <streambuf>
 #include <vector>
 
+#include "fixed_ints.h"
+
 class t_bool_array : public std::vector<bool>
 {
 public:
 	// The array grows until it has the element.
-	bool& operator[](int index)
+	bool& operator[](i32 index)
 	{
 		if (index >= size())
-			insert(end(), index - static_cast<int>(size()) + 1, false);
+			insert(end(), index - static_cast<i32>(size()) + 1, false);
 		return begin()[index];
 	}
-	bool operator[](int index) const // false for what it does not have
+	bool operator[](i32 index) const // false for what it does not have
 	{
 		if (index >= size())
 			return false;

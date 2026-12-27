@@ -7,13 +7,13 @@
 
 #include "signal.h"
 
-unsigned long get_time()
+u32 get_time()
 {
 	return timeGetTime();
 }
 
 // Never called.
-void sleep_for(unsigned long milliseconds)
+void sleep_for(u32 milliseconds)
 {
 	static t_signal s_signal;
 

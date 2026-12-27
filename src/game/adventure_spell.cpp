@@ -47,13 +47,13 @@ bool fail_to_cast_spell(std::string const& text, t_spellbook_window_data const& 
 }
 
 // An empty boat of the player, of those on the same level if there is one. 0 without any.
-t_army* find_nearest_owned_boat(t_adventure_map& map, int player_number, t_level_map_point_2d const& point)
+t_army* find_nearest_owned_boat(t_adventure_map& map, i32 player_number, t_level_map_point_2d const& point)
 {
 	t_army*                                     result = 0;
 	std::list<t_counted_ptr<t_army> >::iterator it = map.get_armies_begin();
 	std::list<t_counted_ptr<t_army> >::iterator end = map.get_armies_end();
-	int                                         best_level_distance;
-	int                                         best_distance;
+	i32                                         best_level_distance;
+	i32                                         best_distance;
 
 	for (; it != end; ++it)
 	{
@@ -63,11 +63,11 @@ t_army* find_nearest_owned_boat(t_adventure_map& map, int player_number, t_level
 			continue;
 
 		t_level_map_point_2d offset = army->get_position() - point;
-		int                  distance = offset.row * offset.row + offset.column * offset.column;
-		int                  level_distance = offset.level >= 0 ? offset.level : -offset.level;
+		i32                  distance = offset.row * offset.row + offset.column * offset.column;
+		i32                  level_distance = offset.level >= 0 ? offset.level : -offset.level;
 
 		if (result == 0 || level_distance < best_level_distance
-		    || (level_distance == best_level_distance && distance < best_distance))
+      || (level_distance == best_level_distance && distance < best_distance))
 		{
 			result = army;
 			best_distance = distance;
@@ -84,8 +84,8 @@ void pay_cost(t_creature_stack& caster, t_spellbook_window_data const& data)
 	if (!data.is_artifact)
 	{
 		t_hero* hero = caster.get_hero();
-		int     cost = caster.get_spell_cost(data.spell);
-		int     points = hero->get_spell_points() - cost;
+		i32     cost = caster.get_spell_cost(data.spell);
+		i32     points = hero->get_spell_points() - cost;
 
 		hero->set_spell_points(points);
 		return;
@@ -100,7 +100,7 @@ void pay_cost(t_creature_stack& caster, t_spellbook_window_data const& data)
 	t_artifact const&             artifact = caster.get_artifact(data.slot);
 	t_artifact_effect_list const& effects = artifact.get_effects();
 
-	for (int i = effects.size() - 1; i >= 0; i--)
+	for (i32 i = effects.size() - 1; i >= 0; i--)
 	{
 		t_artifact_effect* effect = effects[i];
 
@@ -136,7 +136,7 @@ void play_sound(t_spell spell)
 class t_mire_targeter : public t_adventure_spell_targeter
 {
 public:
-	t_mire_targeter(t_adventure_frame& frame, t_creature_array& army, int caster, t_spellbook_window_data const& data);
+	t_mire_targeter(t_adventure_frame& frame, t_creature_array& army, i32 caster, t_spellbook_window_data const& data);
 
 	virtual void cast_spell(t_adventure_map_window& window, t_screen_point const& point);
 	virtual bool is_valid_target(t_adventure_map_window const& window, t_screen_point const& point);
@@ -148,12 +148,12 @@ private:
 	bool is_targetable(t_army const& army) const;
 
 	t_creature_array&       m_army;
-	int                     m_caster;
+	i32                     m_caster;
 	t_adventure_frame&      m_frame;
 	t_spellbook_window_data m_data;
 };
 
-t_mire_targeter::t_mire_targeter(t_adventure_frame& frame, t_creature_array& army, int caster,
+t_mire_targeter::t_mire_targeter(t_adventure_frame& frame, t_creature_array& army, i32 caster,
                                  t_spellbook_window_data const& data)
 	: m_army(army), m_caster(caster), m_frame(frame), m_data(data)
 {
@@ -192,9 +192,9 @@ void t_mire_targeter::apply(t_army& army) const
 	t_creature_array& creatures = army.get_creatures();
 	bool              affected = false;
 	bool              resisted = false;
-	int               dampener_bonus = army.get_magic_dampener_bonus();
+	i32               dampener_bonus = army.get_magic_dampener_bonus();
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (creatures[i].get_number() <= 0 || creatures[i].is_spell_active(k_spell_mire))
 			continue;
@@ -232,19 +232,19 @@ bool t_mire_targeter::is_targetable(t_army const& army) const
 {
 	if (!same_team(army.get_owner(), m_army.get_owner()))
 	{
-		int const            k_range = 15; // cells
+		i32 const            k_range = 15; // cells
 		t_level_map_point_2d position = army.get_position();
 		t_level_map_point_2d caster_position = m_army.get_position();
 
 		if (position.level == caster_position.level && distance(position - caster_position) <= k_range)
 		{
 			t_creature_array const& creatures = army.get_creatures();
-			int                     dampener_bonus = army.get_magic_dampener_bonus();
+			i32                     dampener_bonus = army.get_magic_dampener_bonus();
 
-			for (int i = 0; i < t_creature_array::k_size; i++)
+			for (i32 i = 0; i < t_creature_array::k_size; i++)
 			{
 				if (creatures[i].get_number() > 0 && !creatures[i].is_spell_active(k_spell_mire)
-				    && creatures[i].get_magic_resistance(dampener_bonus, k_spell_mire) < 100)
+        && creatures[i].get_magic_resistance(dampener_bonus, k_spell_mire) < 100)
 					return true;
 			}
 		}
@@ -257,14 +257,14 @@ bool t_mire_targeter::is_targetable(t_army const& army) const
 static t_external_string const k_text_no_spell_targets("no_spell_targets.misc");
 
 // All creatures of the army that are not yet under the spell can go farther today.
-bool t_adventure_frame::cast_endurance(t_creature_array& army, int caster, t_spellbook_window_data const& data)
+bool t_adventure_frame::cast_endurance(t_creature_array& army, i32 caster, t_spellbook_window_data const& data)
 {
 	assert(caster >= 0 && caster < t_creature_array::k_size);
 
-	int const                      k_extra_movement = 300; // three cells of a dirt road
+	i32 const                      k_extra_movement = 300; // three cells of a dirt road
 	std::vector<t_creature_stack*> targets;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (army[i].get_number() > 0 && !army[i].is_dead() && !army[i].is_spell_active(k_spell_endurance))
 			targets.push_back(&army[i]);
@@ -295,12 +295,12 @@ bool t_adventure_frame::cast_endurance(t_creature_array& army, int caster, t_spe
 
 static t_external_string const k_text_no_healing("no_healing.misc");
 
-bool t_adventure_frame::cast_healing(t_creature_array& army, int caster, t_spellbook_window_data const& data)
+bool t_adventure_frame::cast_healing(t_creature_array& army, i32 caster, t_spellbook_window_data const& data)
 {
 	t_creature_stack&    stack = army[caster];
 	std::vector<t_hero*> heroes;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (army[i].get_number() > 0 && !army[i].is_dead() && army[i].get_wounds() > 0)
 			heroes.push_back(army[i].get_hero());
@@ -322,8 +322,8 @@ bool t_adventure_frame::cast_healing(t_creature_array& army, int caster, t_spell
 		target = dialog->get_target();
 	}
 
-	int power = stack.get_spell_power(data.spell, army.get_grail_data(), -1);
-	int wounds = target->get_wounds();
+	i32 power = stack.get_spell_power(data.spell, army.get_grail_data(), -1);
+	i32 wounds = target->get_wounds();
 
 	if (data.spell == k_spell_regeneration)
 		power = wounds;
@@ -339,14 +339,14 @@ bool t_adventure_frame::cast_healing(t_creature_array& army, int caster, t_spell
 
 static t_external_string const k_text_no_mana("no_mana.misc");
 
-bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellbook_window_data const& data)
+bool t_adventure_frame::cast_mana(t_creature_array& army, i32 caster, t_spellbook_window_data const& data)
 {
 	assert(data.spell == k_spell_mana);
 
 	t_creature_stack&    stack = army[caster];
 	std::vector<t_hero*> heroes;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (army[i].get_number() <= 0 || army[i].is_dead())
 			continue;
@@ -373,8 +373,8 @@ bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellboo
 		target = dialog->get_target();
 	}
 
-	int power = get_basic_spell_power(k_spell_mana, 0, 100);
-	int points = target->get_spell_points() + power;
+	i32 power = get_basic_spell_power(k_spell_mana, 0, 100);
+	i32 points = target->get_spell_points() + power;
 
 	target->set_spell_points(points);
 	pay_cost(stack, data);
@@ -386,11 +386,11 @@ bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellboo
 // Retail bug: dead heroes have wounds too and are not left out in front of the question whether
 // anybody is wounded. So with a dead hero and nobody else to heal the spell is paid for nothing.
 // Divine Intervention does not bring dead heroes back here, although its text says so.
-bool t_adventure_frame::cast_mass_healing(t_creature_array& army, int caster, t_spellbook_window_data const& data)
+bool t_adventure_frame::cast_mass_healing(t_creature_array& army, i32 caster, t_spellbook_window_data const& data)
 {
 	t_creature_stack&    stack = army[caster];
 	std::vector<t_hero*> heroes;
-	int                  i;
+	i32                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -405,7 +405,7 @@ bool t_adventure_frame::cast_mass_healing(t_creature_array& army, int caster, t_
 	if (heroes.empty())
 		return fail_to_cast_spell(k_text_no_healing, data);
 
-	int power = stack.get_spell_power(data.spell, army.get_grail_data(), -1);
+	i32 power = stack.get_spell_power(data.spell, army.get_grail_data(), -1);
 
 	pay_cost(stack, data);
 	play_sound(k_spell_heal);
@@ -416,7 +416,7 @@ bool t_adventure_frame::cast_mass_healing(t_creature_array& army, int caster, t_
 		if (hero->is_dead())
 			continue;
 
-		int wounds = hero->get_wounds();
+		i32 wounds = hero->get_wounds();
 
 		if (wounds < power)
 			wounds = 0;
@@ -431,7 +431,7 @@ bool t_adventure_frame::cast_mass_healing(t_creature_array& army, int caster, t_
 static t_external_string const k_text_not_adjacent_to_water("not_adjacent_to_water.misc");
 static t_external_string const k_text_no_boats_available("no_boats_available.misc");
 
-bool t_adventure_frame::cast_summon_boat(t_creature_array& army, int caster, t_spellbook_window_data const& data)
+bool t_adventure_frame::cast_summon_boat(t_creature_array& army, i32 caster, t_spellbook_window_data const& data)
 {
 	assert(caster >= 0 && caster < t_creature_array::k_size);
 
@@ -466,21 +466,21 @@ bool t_adventure_frame::ai_cast_summon_boat(t_creature_array& army, t_hero& hero
 	if (boat == 0)
 		return false;
 
-	int cost = hero.get_spell_cost(k_spell_summon_boat);
-	int points = hero.get_spell_points() - cost;
+	i32 cost = hero.get_spell_cost(k_spell_summon_boat);
+	i32 points = hero.get_spell_points() - cost;
 
 	hero.set_spell_points(points);
 	boat->teleport(point);
 	return true;
 }
 
-bool t_adventure_frame::cast_targeted_adventure_spell(t_creature_array& army, int caster, t_spellbook_window_data const& data)
+bool t_adventure_frame::cast_targeted_adventure_spell(t_creature_array& army, i32 caster, t_spellbook_window_data const& data)
 {
 	t_creature_stack&    stack = army[caster];
 	std::vector<t_hero*> heroes;
 	t_spell              spell = translate_spell(data.spell);
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (army[i].get_number() <= 0 || army[i].is_dead() || army[i].is_spell_active(spell))
 			continue;
@@ -515,7 +515,7 @@ bool t_adventure_frame::cast_targeted_adventure_spell(t_creature_array& army, in
 
 static t_external_string const k_text_cant_cast_in_town("cant_cast_in_town.misc");
 
-bool t_adventure_frame::cast_mire(t_creature_array& army, int caster, t_spellbook_window_data const& data, t_town* town)
+bool t_adventure_frame::cast_mire(t_creature_array& army, i32 caster, t_spellbook_window_data const& data, t_town* town)
 {
 	assert(data.spell == k_spell_mire);
 	if (town != 0)
@@ -528,7 +528,7 @@ static t_external_string const k_text_too_many_armies("too_many_armies.spells");
 
 // The army goes to the nearest town, if possible to one without an enemy near it. An army that
 // leaves a building becomes an army of its own on the map. The ship of an army at sea is gone.
-bool t_adventure_frame::cast_town_gate(t_creature_array& army, int caster, t_spellbook_window_data const& data, t_town* town)
+bool t_adventure_frame::cast_town_gate(t_creature_array& army, i32 caster, t_spellbook_window_data const& data, t_town* town)
 {
 	assert(caster >= 0 && caster < t_creature_array::k_size);
 	if (town != 0)
@@ -595,9 +595,9 @@ bool t_adventure_frame::cast_town_gate(t_creature_array& army, int caster, t_spe
 	return true;
 }
 
-bool t_adventure_frame::cast_pathfinding(t_creature_array& army, int caster, t_spellbook_window_data const& data)
+bool t_adventure_frame::cast_pathfinding(t_creature_array& army, i32 caster, t_spellbook_window_data const& data)
 {
-	int i;
+	i32 i;
 
 	assert(data.spell == k_spell_pathfinding);
 	for (i = 0; true; i++)
@@ -622,7 +622,7 @@ bool t_adventure_frame::cast_pathfinding(t_creature_array& army, int caster, t_s
 
 // Retail bug: whether the spell is active already is not asked, as it is for the other spells. Who
 // casts it again on the same day pays for nothing.
-bool t_adventure_frame::cast_visions(t_creature_array& army, int caster, t_spellbook_window_data const& data)
+bool t_adventure_frame::cast_visions(t_creature_array& army, i32 caster, t_spellbook_window_data const& data)
 {
 	assert(caster >= 0 && caster < t_creature_array::k_size);
 
@@ -643,7 +643,7 @@ bool t_adventure_frame::cast_visions(t_creature_array& army, int caster, t_spell
 // Never read: the spell of precognition has no other trace.
 static t_external_string const k_text_precognition_message("precognition_message.misc");
 
-bool t_adventure_frame::cast_adventure_spell(t_creature_array& army, int caster, t_spellbook_window_data const& data,
+bool t_adventure_frame::cast_adventure_spell(t_creature_array& army, i32 caster, t_spellbook_window_data const& data,
                                              t_town* town)
 {
 	if (army[caster].is_dead())

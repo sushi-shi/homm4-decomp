@@ -24,7 +24,7 @@
 #include "streambuf_operators.h"
 #include "terrain_type.h"
 
-int const k_version = 23;
+i32 const k_version = 23;
 
 struct t_terrain_mastery
 {
@@ -58,7 +58,7 @@ t_terrain_type get_terrain_type(t_stat_type stat)
 
 	if (!s_terrains_initialized)
 	{
-		int i;
+		i32 i;
 
 #if HOMM4_FIX_BUGS
 		for (i = 0; i < k_stat_type_count; i++)
@@ -86,7 +86,7 @@ t_stat_type get_stat_type(t_terrain_type terrain)
 
 	if (!s_stats_initialized)
 	{
-		int i;
+		i32 i;
 
 #if HOMM4_FIX_BUGS
 		for (i = 0; i < k_terrain_count; i++)
@@ -109,9 +109,9 @@ t_abstract_creature::~t_abstract_creature()
 {
 }
 
-int t_abstract_creature::get_range_effect(int range, bool is_obscured) const
+i32 t_abstract_creature::get_range_effect(i32 range, bool is_obscured) const
 {
-	int result;
+	i32 result;
 
 	if (has_ability(k_ability_long_range))
 		result = 1;
@@ -171,7 +171,7 @@ bool t_abstract_creature::can_cast_spells() const
 			return true;
 	}
 
-	int i = get_backpack_count();
+	i32 i = get_backpack_count();
 
 	while (i--)
 	{
@@ -196,9 +196,9 @@ t_creature_stack::~t_creature_stack()
 {
 }
 
-void t_creature_stack::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
+void t_creature_stack::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, i32 day)
 {
-	int i = m_timed_bonuses.size();
+	i32 i = m_timed_bonuses.size();
 
 	while (i--)
 	{
@@ -218,11 +218,11 @@ t_creature_type t_creature_stack::get_creature_type() const
 	return k_creature_none;
 }
 
-void t_creature_stack::get_income(int day, t_material_array& result) const
+void t_creature_stack::get_income(i32 day, t_material_array& result) const
 {
 }
 
-int t_creature_stack::get_army_move_bonus(bool at_sea) const
+i32 t_creature_stack::get_army_move_bonus(bool at_sea) const
 {
 	if (at_sea)
 		return 1500;
@@ -239,9 +239,9 @@ void t_creature_stack::read_postplacement(t_adventure_map& map)
 }
 
 // 1200, and 44 more for each cell that it walks in a combat, up to 3000.
-int t_creature_stack::get_raw_adventure_movement() const
+i32 t_creature_stack::get_raw_adventure_movement() const
 {
-	int result = get_combat_movement() * 11 / 25 + 1200;
+	i32 result = get_combat_movement() * 11 / 25 + 1200;
 
 	if (result > 3000)
 		result = 3000;
@@ -261,7 +261,7 @@ float t_creature_stack::get_adventure_movement_modifier(float bonus, float multi
 struct t_terrain_cost
 {
 	t_terrain_type terrain;
-	int            cost;
+	i32            cost;
 };
 
 static t_terrain_cost const k_terrain_costs[] = {
@@ -279,14 +279,14 @@ static t_terrain_cost const k_terrain_costs[] = {
 
 size_t const k_terrain_cost_count = ELEMENTS_OF(k_terrain_costs);
 
-int get_terrain_cost(t_terrain_type terrain)
+i32 get_terrain_cost(t_terrain_type terrain)
 {
 	static bool s_costs_initialized = false;
-	static int  s_costs[k_terrain_count];
+	static i32  s_costs[k_terrain_count];
 
 	if (!s_costs_initialized)
 	{
-		int i;
+		i32 i;
 
 		for (i = 0; i < k_terrain_count; i++)
 			s_costs[i] = 100;
@@ -297,12 +297,12 @@ int get_terrain_cost(t_terrain_type terrain)
 	return s_costs[terrain];
 }
 
-int t_creature_stack::get_army_move_cost(t_terrain_type terrain) const
+i32 t_creature_stack::get_army_move_cost(t_terrain_type terrain) const
 {
 	return get_terrain_cost(terrain);
 }
 
-int t_creature_stack::get_move_cost(t_terrain_type terrain) const
+i32 t_creature_stack::get_move_cost(t_terrain_type terrain) const
 {
 	return get_terrain_cost(terrain);
 }
@@ -312,7 +312,7 @@ bool t_creature_stack::add(t_artifact const& artifact, bool equip_it)
 	return false;
 }
 
-bool t_creature_stack::add_to_backpack(t_artifact const& artifact, int index)
+bool t_creature_stack::add_to_backpack(t_artifact const& artifact, i32 index)
 {
 	return false;
 }
@@ -324,17 +324,17 @@ t_artifact const& t_creature_stack::get_artifact(t_artifact_slot slot) const
 	return k_no_artifact;
 }
 
-int t_creature_stack::get_backpack_count() const
+i32 t_creature_stack::get_backpack_count() const
 {
 	return 0;
 }
 
-t_artifact const& t_creature_stack::get_backpack_slot(int index) const
+t_artifact const& t_creature_stack::get_backpack_slot(i32 index) const
 {
 	return k_no_artifact;
 }
 
-t_artifact t_creature_stack::remove_backpack(int index)
+t_artifact t_creature_stack::remove_backpack(i32 index)
 {
 	return t_artifact();
 }
@@ -364,17 +364,17 @@ bool t_creature_stack::can_cast(t_spell spell) const
 	return false;
 }
 
-int t_creature_stack::get_bonus(t_stat_type stat) const
+i32 t_creature_stack::get_bonus(t_stat_type stat) const
 {
 	return m_bonuses[stat];
 }
 
-int t_creature_stack::get_damage_high() const
+i32 t_creature_stack::get_damage_high() const
 {
 	return 0;
 }
 
-int t_creature_stack::get_damage_low() const
+i32 t_creature_stack::get_damage_low() const
 {
 	return 0;
 }
@@ -409,26 +409,26 @@ float t_creature_stack::get_offense(bool ranged, t_creature_array const& army) c
 	return get_offense(ranged);
 }
 
-int t_creature_stack::ai_get_total_offense(bool ranged) const
+i32 t_creature_stack::ai_get_total_offense(bool ranged) const
 {
 	return (get_damage_low() + get_damage_high()) * get_offense(ranged) * get_number();
 }
 
-int t_creature_stack::ai_get_total_offense() const
+i32 t_creature_stack::ai_get_total_offense() const
 {
-	int   damage = get_damage_low() + get_damage_high();
+	i32   damage = get_damage_low() + get_damage_high();
 	float ranged_offense = get_offense(true);
 	float melee_offense = get_offense(false);
 
 	return damage * std::_cpp_max(ranged_offense, melee_offense) * get_number();
 }
 
-int t_creature_stack::ai_get_total_defense(bool ranged) const
+i32 t_creature_stack::ai_get_total_defense(bool ranged) const
 {
 	return get_hit_points() * get_defense_basic(ranged) * get_defense_bonus(ranged) * get_number();
 }
 
-int t_creature_stack::ai_get_total_defense() const
+i32 t_creature_stack::ai_get_total_defense() const
 {
 	return (ai_get_total_defense(true) + ai_get_total_defense(false)) / 2;
 }
@@ -443,12 +443,12 @@ t_hero const* t_creature_stack::get_const_hero() const
 	return 0;
 }
 
-int t_creature_stack::get_hit_points() const
+i32 t_creature_stack::get_hit_points() const
 {
 	return 0;
 }
 
-int t_creature_stack::get_combat_movement() const
+i32 t_creature_stack::get_combat_movement() const
 {
 	return 0;
 }
@@ -458,7 +458,7 @@ t_missile_type t_creature_stack::get_missile_type() const
 	return k_missile_none;
 }
 
-std::string t_creature_stack::get_name(bool with_article, int count) const
+std::string t_creature_stack::get_name(bool with_article, i32 count) const
 {
 	return "";
 }
@@ -468,7 +468,7 @@ std::string t_creature_stack::get_army_name() const
 	return get_name(false);
 }
 
-int t_creature_stack::get_number() const
+i32 t_creature_stack::get_number() const
 {
 	return 0;
 }
@@ -498,74 +498,74 @@ t_skill_mastery t_creature_stack::get_skill(t_skill_type skill) const
 	return k_mastery_none;
 }
 
-int t_creature_stack::get_tactics_defense_bonus(bool at_sea) const
+i32 t_creature_stack::get_tactics_defense_bonus(bool at_sea) const
 {
 	return 0;
 }
 
-int t_creature_stack::get_tactics_offense_bonus(bool at_sea) const
+i32 t_creature_stack::get_tactics_offense_bonus(bool at_sea) const
 {
 	return 0;
 }
 
-int t_creature_stack::get_tactics_speed_bonus(bool at_sea) const
+i32 t_creature_stack::get_tactics_speed_bonus(bool at_sea) const
 {
 	return 0;
 }
 
-int t_creature_stack::get_leadership_luck_bonus() const
+i32 t_creature_stack::get_leadership_luck_bonus() const
 {
 	return 0;
 }
 
-int t_creature_stack::get_leadership_morale_bonus() const
+i32 t_creature_stack::get_leadership_morale_bonus() const
 {
 	return 0;
 }
 
-int t_creature_stack::get_tactics_move_bonus(bool at_sea) const
+i32 t_creature_stack::get_tactics_move_bonus(bool at_sea) const
 {
 	return 0;
 }
 
-int t_creature_stack::get_spell_cost(t_spell spell) const
+i32 t_creature_stack::get_spell_cost(t_spell spell) const
 {
 	return ::get_spell_cost(spell);
 }
 
-int t_creature_stack::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
+i32 t_creature_stack::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, i32 number) const
 {
-	int percentage = 100 + grail_data.get_grail_spell_bonus(get_spell_alignment(spell));
+	i32 percentage = 100 + grail_data.get_grail_spell_bonus(get_spell_alignment(spell));
 
 	return get_basic_spell_power(spell, 0, percentage);
 }
 
-t_cached_ptr<t_bitmap_layer> t_creature_stack::get_portrait(int size, bool as_living) const
+t_cached_ptr<t_bitmap_layer> t_creature_stack::get_portrait(i32 size, bool as_living) const
 {
 	return t_cached_ptr<t_bitmap_layer>();
 }
 
-int t_creature_stack::get_shots() const
+i32 t_creature_stack::get_shots() const
 {
 	return 0;
 }
 
-int t_creature_stack::get_speed(t_creature_array const& army) const
+i32 t_creature_stack::get_speed(t_creature_array const& army) const
 {
 	return get_speed();
 }
 
-int t_creature_stack::get_speed() const
+i32 t_creature_stack::get_speed() const
 {
 	return 0;
 }
 
-int t_creature_stack::get_maximum_spell_points() const
+i32 t_creature_stack::get_maximum_spell_points() const
 {
 	return 0;
 }
 
-int t_creature_stack::get_spell_points() const
+i32 t_creature_stack::get_spell_points() const
 {
 	return 0;
 }
@@ -574,7 +574,7 @@ void t_creature_stack::learn_spells(t_town const* town)
 {
 }
 
-void t_creature_stack::remove(int count)
+void t_creature_stack::remove(i32 count)
 {
 	assert(false);
 }
@@ -584,32 +584,32 @@ t_town_type t_creature_stack::get_alignment() const
 	return k_town_none;
 }
 
-int t_creature_stack::get_experience_value(int count) const
+i32 t_creature_stack::get_experience_value(i32 count) const
 {
 	return 0;
 }
 
-int t_creature_stack::get_luck() const
+i32 t_creature_stack::get_luck() const
 {
-	int result = m_bonuses[k_stat_luck];
+	i32 result = m_bonuses[k_stat_luck];
 
 	if (is_spell_active(k_spell_luck))
 		result += 5;
 	return result;
 }
 
-int t_creature_stack::get_luck(t_creature_array const& army) const
+i32 t_creature_stack::get_luck(t_creature_array const& army) const
 {
-	int best_bonus = 0;
+	i32 best_bonus = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = army[i].get_hero();
 
 		if (hero == 0)
 			continue;
 
-		int bonus = get_luck_bonus(*hero);
+		i32 bonus = get_luck_bonus(*hero);
 
 		if (best_bonus < bonus)
 			best_bonus = bonus;
@@ -617,23 +617,23 @@ int t_creature_stack::get_luck(t_creature_array const& army) const
 	return get_luck() + best_bonus;
 }
 
-int t_creature_stack::get_luck_bonus(t_hero const& hero) const
+i32 t_creature_stack::get_luck_bonus(t_hero const& hero) const
 {
 	return get_artifact_luck(hero);
 }
 
-int t_creature_stack::get_morale(t_creature_array const& army) const
+i32 t_creature_stack::get_morale(t_creature_array const& army) const
 {
-	int best_bonus = 0;
+	i32 best_bonus = 0;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero const* hero = army[i].get_hero();
 
 		if (hero == 0)
 			continue;
 
-		int bonus = get_morale_bonus(*hero);
+		i32 bonus = get_morale_bonus(*hero);
 
 		if (best_bonus < bonus)
 			best_bonus = bonus;
@@ -641,7 +641,7 @@ int t_creature_stack::get_morale(t_creature_array const& army) const
 	return army.get_morale(get_alignment()) + get_morale() + best_bonus;
 }
 
-int t_creature_stack::get_morale_bonus(t_hero const& hero) const
+i32 t_creature_stack::get_morale_bonus(t_hero const& hero) const
 {
 	return get_artifact_morale(hero);
 }
@@ -651,16 +651,16 @@ std::string t_creature_stack::get_right_click_text() const
 	return "";
 }
 
-int t_creature_stack::get_morale() const
+i32 t_creature_stack::get_morale() const
 {
-	int result = m_bonuses[k_stat_morale];
+	i32 result = m_bonuses[k_stat_morale];
 
 	if (is_spell_active(k_spell_morale))
 		result += 5;
 	return result;
 }
 
-void t_creature_stack::add_bonus(t_stat_type stat, int amount, t_qualified_adv_object_type const& source)
+void t_creature_stack::add_bonus(t_stat_type stat, i32 amount, t_qualified_adv_object_type const& source)
 {
 	t_temporary_bonus bonus;
 
@@ -671,16 +671,16 @@ void t_creature_stack::add_bonus(t_stat_type stat, int amount, t_qualified_adv_o
 	m_bonuses[stat] += amount;
 }
 
-void t_creature_stack::add_temp_bonus(t_stat_type stat, int amount)
+void t_creature_stack::add_temp_bonus(t_stat_type stat, i32 amount)
 {
 	t_qualified_adv_object_type source(k_adv_object_nothing);
 
 	add_bonus(stat, amount, source);
 }
 
-int t_creature_stack::get_bonus_time(t_qualified_adv_object_type const& source) const
+i32 t_creature_stack::get_bonus_time(t_qualified_adv_object_type const& source) const
 {
-	int i = m_timed_bonuses.size();
+	i32 i = m_timed_bonuses.size();
 
 	while (i--)
 	{
@@ -690,10 +690,10 @@ int t_creature_stack::get_bonus_time(t_qualified_adv_object_type const& source) 
 	return 0;
 }
 
-bool t_creature_stack::add_timed_bonus(t_stat_type stat, int amount, t_qualified_adv_object_type const& source, int time)
+bool t_creature_stack::add_timed_bonus(t_stat_type stat, i32 amount, t_qualified_adv_object_type const& source, i32 time)
 {
 	t_timed_bonus bonus;
-	int           i;
+	i32           i;
 
 	for (i = 0; i < m_timed_bonuses.size(); i++)
 	{
@@ -718,14 +718,14 @@ bool t_creature_stack::add_timed_bonus(t_stat_type stat, int amount, t_qualified
 
 void t_creature_stack::clear_temporary_bonuses()
 {
-	for (int i = 0; i < m_temporary_bonuses.size(); i++)
+	for (i32 i = 0; i < m_temporary_bonuses.size(); i++)
 		m_bonuses[m_temporary_bonuses[i].stat] -= m_temporary_bonuses[i].amount;
 	m_temporary_bonuses.clear();
 }
 
 bool t_creature_stack::has_temporary_bonus(t_qualified_adv_object_type const& source) const
 {
-	for (int i = 0; i < m_temporary_bonuses.size(); i++)
+	for (i32 i = 0; i < m_temporary_bonuses.size(); i++)
 	{
 		if (m_temporary_bonuses[i].source == source)
 			return true;
@@ -735,7 +735,7 @@ bool t_creature_stack::has_temporary_bonus(t_qualified_adv_object_type const& so
 
 bool t_creature_stack::has_timed_bonus(t_qualified_adv_object_type const& source) const
 {
-	for (int i = 0; i < m_timed_bonuses.size(); i++)
+	for (i32 i = 0; i < m_timed_bonuses.size(); i++)
 	{
 		if (m_timed_bonuses[i].source == source)
 			return true;
@@ -743,7 +743,7 @@ bool t_creature_stack::has_timed_bonus(t_qualified_adv_object_type const& source
 	return false;
 }
 
-int t_creature_stack::get_wounds() const
+i32 t_creature_stack::get_wounds() const
 {
 	return 0;
 }
@@ -769,7 +769,7 @@ bool t_creature_stack::is_undead() const
 	return false;
 }
 
-int t_creature_stack::compute_scouting_range() const
+i32 t_creature_stack::compute_scouting_range() const
 {
 	return 0;
 }
@@ -789,13 +789,13 @@ t_cached_ptr<t_sound> t_creature_stack::get_sound(t_adv_actor_action_id action)
 	return get_combat_sound(*this, action);
 }
 
-bool t_creature_stack::preplacement(t_adventure_map& map, int pass, t_player* player)
+bool t_creature_stack::preplacement(t_adventure_map& map, i32 pass, t_player* player)
 {
 	m_raw_adventure_movement_left = get_raw_adventure_movement();
 	return false;
 }
 
-int t_creature_stack::get_stoning_chance() const
+i32 t_creature_stack::get_stoning_chance() const
 {
 	return 0;
 }
@@ -822,7 +822,7 @@ float t_creature_stack::ai_value(t_creature_array const* army) const
 		modifier += ai_bonus_for_luck(m_bonuses[k_stat_luck]);
 	if (m_bonuses[k_stat_morale] != 0)
 		modifier += ai_bonus_for_morale(m_bonuses[k_stat_morale]
-		                                + army->get_ai()->get_cache().get_alignment_modifier(army, get_alignment()));
+                                  + army->get_ai()->get_cache().get_alignment_modifier(army, get_alignment()));
 	return get_experience_value(get_number()) * k_ai_creature_value_modifier * modifier;
 }
 
@@ -845,7 +845,7 @@ bool t_creature_stack::set_spell(t_spell spell, bool active)
 	return false;
 }
 
-int t_creature_stack::get_magic_resistance(int percentage, t_spell spell) const
+i32 t_creature_stack::get_magic_resistance(i32 percentage, t_spell spell) const
 {
 	return 0;
 }
@@ -865,7 +865,7 @@ void t_creature_stack::redistribute_artifacts(t_creature_array& army, t_artifact
 // The active spells are not copied. A part of a stack that is under Endurance can get it again.
 void t_creature_stack::copy_bonuses(t_creature_stack const& other)
 {
-	for (int i = 0; i < k_stat_type_count; i++)
+	for (i32 i = 0; i < k_stat_type_count; i++)
 		m_bonuses[i] = other.m_bonuses[i];
 	m_temporary_bonuses = other.m_temporary_bonuses;
 	m_timed_bonuses = other.m_timed_bonuses;
@@ -887,7 +887,7 @@ bool t_stack_with_backpack::add(t_artifact const& artifact, bool equip_it)
 	return true;
 }
 
-bool t_stack_with_backpack::add_to_backpack(t_artifact const& artifact, int index)
+bool t_stack_with_backpack::add_to_backpack(t_artifact const& artifact, i32 index)
 {
 	if (index >= m_backpack.size() || index < 0)
 		m_backpack.insert(m_backpack.begin(), artifact);
@@ -896,7 +896,7 @@ bool t_stack_with_backpack::add_to_backpack(t_artifact const& artifact, int inde
 	return true;
 }
 
-t_artifact t_stack_with_backpack::remove_backpack(int index)
+t_artifact t_stack_with_backpack::remove_backpack(i32 index)
 {
 	t_artifact result;
 
@@ -921,11 +921,11 @@ bool t_stack_with_backpack::set_spell(t_spell spell, bool active)
 	return true;
 }
 
-bool t_stack_with_backpack::read_header(std::streambuf& stream, int& version)
+bool t_stack_with_backpack::read_header(std::streambuf& stream, i32& version)
 {
 	t_temporary_bonus bonus;
 
-	version = get<unsigned short>(stream);
+	version = get<u16>(stream);
 	if (version > k_version)
 		return false;
 	if (version >= 7)
@@ -933,19 +933,19 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, int& version)
 	else
 	{
 		memset(m_bonuses, 0, sizeof(m_bonuses));
-		::read(stream, m_bonuses, 8 * sizeof(int));
+		::read(stream, m_bonuses, 8 * sizeof(i32));
 	}
 	if (version < 18)
-		set_raw_adventure_movement(get<int>(stream));
+		set_raw_adventure_movement(get<i32>(stream));
 	else
 		set_raw_adventure_movement(get<float>(stream));
 
-	int count = get<unsigned short>(stream);
+	i32 count = get<u16>(stream);
 
 	m_temporary_bonuses.clear();
 	while (count--)
 	{
-		bonus.amount = get<int>(stream);
+		bonus.amount = get<i32>(stream);
 		bonus.stat = get<t_stat_type>(stream);
 		::read(stream, bonus.source);
 		m_temporary_bonuses.push_back(bonus);
@@ -955,17 +955,17 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, int& version)
 	{
 		t_timed_bonus timed_bonus;
 
-		count = get<unsigned short>(stream);
+		count = get<u16>(stream);
 		while (count--)
 		{
-			timed_bonus.amount = get<int>(stream);
-			timed_bonus.stat = t_stat_type(get<unsigned char>(stream));
+			timed_bonus.amount = get<i32>(stream);
+			timed_bonus.stat = t_stat_type(get<u8>(stream));
 			::read(stream, timed_bonus.source);
-			timed_bonus.time = get<unsigned short>(stream);
+			timed_bonus.time = get<u16>(stream);
 			m_timed_bonuses.push_back(timed_bonus);
 		}
 	}
-	count = get<unsigned short>(stream);
+	count = get<u16>(stream);
 	while (count--)
 	{
 		m_backpack.push_back(t_artifact());
@@ -979,12 +979,12 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, int& version)
 
 bool t_stack_with_backpack::write_header(std::streambuf& stream) const
 {
-	int i;
+	i32 i;
 
-	put<unsigned short>(stream, k_version);
+	put<u16>(stream, k_version);
 	::write(stream, m_bonuses, sizeof(m_bonuses));
 	put<float>(stream, get_raw_adventure_movement_left());
-	put<unsigned short>(stream, m_temporary_bonuses.size());
+	put<u16>(stream, m_temporary_bonuses.size());
 	for (i = 0; i < m_temporary_bonuses.size(); i++)
 	{
 		t_temporary_bonus const& bonus = m_temporary_bonuses[i];
@@ -993,17 +993,17 @@ bool t_stack_with_backpack::write_header(std::streambuf& stream) const
 		put(stream, bonus.stat);
 		::write(stream, bonus.source);
 	}
-	put<unsigned short>(stream, m_timed_bonuses.size());
+	put<u16>(stream, m_timed_bonuses.size());
 	for (i = 0; i < m_timed_bonuses.size(); i++)
 	{
 		t_timed_bonus const& bonus = m_timed_bonuses[i];
 
 		put(stream, bonus.amount);
-		put<unsigned char>(stream, bonus.stat);
+		put<u8>(stream, bonus.stat);
 		::write(stream, bonus.source);
-		put<unsigned short>(stream, bonus.time);
+		put<u16>(stream, bonus.time);
 	}
-	put<unsigned short>(stream, m_backpack.size());
+	put<u16>(stream, m_backpack.size());
 	for (i = 0; i < m_backpack.size(); i++)
 		m_backpack[i].write(stream);
 	return ::write(stream, m_active_spells);
@@ -1011,7 +1011,7 @@ bool t_stack_with_backpack::write_header(std::streambuf& stream) const
 
 bool t_stack_with_backpack::read_from_map(std::streambuf& stream)
 {
-	int             count = get<unsigned short>(stream);
+	i32             count = get<u16>(stream);
 	t_artifact_list artifacts;
 
 	artifacts.reserve(count);
@@ -1055,7 +1055,7 @@ void t_stack_with_backpack::on_end_turn(t_player* player, t_creature_array* army
 	t_creature_stack::on_end_turn(player, army);
 }
 
-int t_stack_with_backpack::get_army_move_cost(t_terrain_type terrain) const
+i32 t_stack_with_backpack::get_army_move_cost(t_terrain_type terrain) const
 {
 	assert(terrain >= 0 && terrain < k_terrain_count);
 	if (is_spell_active(k_spell_pathfinding))
@@ -1071,7 +1071,7 @@ void t_stack_with_backpack::redistribute_artifacts(t_creature_array& army, t_art
 	t_creature_stack* creatures = 0;
 	t_hero*           dead_hero = 0;
 
-	for (int i = 0; i < t_creature_array::k_size && target == 0; i++)
+	for (i32 i = 0; i < t_creature_array::k_size && target == 0; i++)
 	{
 		if (&army[i] == this)
 			continue;

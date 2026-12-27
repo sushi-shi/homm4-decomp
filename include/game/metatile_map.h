@@ -21,11 +21,12 @@
 #include <assert.h>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "owned_ptr.h"
 #include "terrain.h"
 
-int const k_tiles_per_metatile = 4;
+i32 const k_tiles_per_metatile = 4;
 
 class t_metatile_map
 {
@@ -34,8 +35,8 @@ public:
 	class t_abstract_tile_map
 	{
 	public:
-		virtual void get_size(int& row_count, int& level_count) const = 0;
-		virtual void get_row_bounds(int row, int& start_column, int& stop_column) const = 0;
+		virtual void get_size(i32& row_count, i32& level_count) const = 0;
+		virtual void get_row_bounds(i32 row, i32& start_column, i32& stop_column) const = 0;
 
 	protected:
 		~t_abstract_tile_map()
@@ -46,7 +47,7 @@ public:
 	class t_metatile_info;
 	class t_tile_info;
 
-	t_metatile_map(t_abstract_tile_map const& tile_map, long seed);
+	t_metatile_map(t_abstract_tile_map const& tile_map, i32 seed);
 	t_metatile_map(t_metatile_map const& other);
 	virtual ~t_metatile_map();
 	t_metatile_map& operator=(t_metatile_map const& other);
@@ -65,25 +66,25 @@ private:
 class t_metatile_map::t_metatile_info
 {
 public:
-	int get_texture_num(t_road_type road_type) const
+	i32 get_texture_num(t_road_type road_type) const
 	{
 		assert(road_type >= 0 && road_type < k_road_type_count);
 		assert(road_type != k_road_none);
 		return m_road_texture_nums[road_type - 1];
 	}
-	void set_texture_num(t_road_type road_type, int texture_num)
+	void set_texture_num(t_road_type road_type, i32 texture_num)
 	{
 		assert(road_type >= 0 && road_type < k_road_type_count);
 		assert(road_type != k_road_none);
 		m_road_texture_nums[road_type - 1] = texture_num;
 	}
-	int get_texture_num(t_terrain_type terrain, int terrain_subtype) const
+	i32 get_texture_num(t_terrain_type terrain, i32 terrain_subtype) const
 	{
 		assert(terrain >= 0 && terrain < k_terrain_count);
 		assert(terrain_subtype >= 0 && terrain_subtype < get_terrain_subtype_count(terrain));
 		return m_terrain_texture_nums[terrain][terrain_subtype];
 	}
-	void set_texture_num(t_terrain_type terrain, int terrain_subtype, int texture_num)
+	void set_texture_num(t_terrain_type terrain, i32 terrain_subtype, i32 texture_num)
 	{
 		assert(terrain >= 0 && terrain < k_terrain_count);
 		assert(terrain_subtype >= 0 && terrain_subtype < get_terrain_subtype_count(terrain));
@@ -100,8 +101,8 @@ public:
 	}
 
 private:
-	int            m_road_texture_nums[k_road_type_count - 1];
-	int            m_terrain_texture_nums[k_terrain_count][2];
+	i32            m_road_texture_nums[k_road_type_count - 1];
+	i32            m_terrain_texture_nums[k_terrain_count][2];
 	t_map_point_2d m_offset;
 };
 
@@ -123,11 +124,11 @@ public:
 		return *this;
 	}
 
-	int get_intersecting_metatile_count() const
+	i32 get_intersecting_metatile_count() const
 	{
 		return m_metatile_point_count;
 	}
-	t_map_point_2d get_intersecting_metatile_point(int metatile_num) const
+	t_map_point_2d get_intersecting_metatile_point(i32 metatile_num) const
 	{
 		assert(metatile_num >= 0 && metatile_num < m_metatile_point_count);
 
@@ -140,12 +141,12 @@ public:
 private:
 	struct t_point
 	{
-		unsigned char row;
-		unsigned char column;
+		u8 row;
+		u8 column;
 	};
 
 	t_owned_array<t_point> m_metatile_points;
-	int                    m_metatile_point_count;
+	i32                    m_metatile_point_count;
 };
 
 #endif

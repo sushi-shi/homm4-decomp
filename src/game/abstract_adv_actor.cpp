@@ -37,16 +37,16 @@ class t_highlight_subimage : public t_adv_object_subimage
 public:
 	t_highlight_subimage();
 
-	int  compute_frame(unsigned long time) const;
-	int  get_frame_count() const;
-	bool hit_test(int frame_num, t_screen_point const& point) const;
+	i32  compute_frame(u32 time) const;
+	i32  get_frame_count() const;
+	bool hit_test(i32 frame_num, t_screen_point const& point) const;
 
-	virtual void          draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-	                              t_screen_point const& point, int opacity) const;
-	virtual void          draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const;
-	virtual int           get_depth_offset() const;
+	virtual void          draw_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                               t_screen_point const& point, i32 opacity) const;
+	virtual void          draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const;
+	virtual i32           get_depth_offset() const;
 	virtual t_screen_rect get_rect() const;
-	virtual t_screen_rect get_rect(int frame_num) const;
+	virtual t_screen_rect get_rect(i32 frame_num) const;
 	virtual bool          is_underlay() const;
 
 private:
@@ -57,11 +57,11 @@ private:
 		return k_offset;
 	}
 
-	unsigned long pick_time_offset() const;
+	u32 pick_time_offset() const;
 
 	t_cached_ptr<t_animation> m_animation;
 	t_screen_point            m_base_point; // of the animation
-	unsigned long             m_time_offset;
+	u32             m_time_offset;
 };
 
 t_highlight_subimage::t_highlight_subimage()
@@ -69,15 +69,15 @@ t_highlight_subimage::t_highlight_subimage()
 {
 }
 
-int t_highlight_subimage::compute_frame(unsigned long time) const
+i32 t_highlight_subimage::compute_frame(u32 time) const
 {
 	t_animation const& animation = *m_animation;
 
 	return (time + m_time_offset) / animation.get_frame_delay() % animation.get_frame_count();
 }
 
-void t_highlight_subimage::draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-                                   t_screen_point const& point, int opacity) const
+void t_highlight_subimage::draw_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                                   t_screen_point const& point, i32 opacity) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
 	assert(m_animation->get_frame(frame_num) != 0);
@@ -93,7 +93,7 @@ void t_highlight_subimage::draw_to(int frame_num, t_screen_rect const& rect, t_a
 	layer.draw_to(clip_rect, bitmap, point + offset + clip_rect.top_left(), opacity);
 }
 
-void t_highlight_subimage::draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const
+void t_highlight_subimage::draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
 	assert(m_animation->get_frame(frame_num) != 0);
@@ -101,12 +101,12 @@ void t_highlight_subimage::draw_to(int frame_num, t_abstract_bitmap<unsigned sho
 	m_animation->get_frame(frame_num)->draw_to(bitmap, point + get_offset() - m_base_point);
 }
 
-int t_highlight_subimage::get_depth_offset() const
+i32 t_highlight_subimage::get_depth_offset() const
 {
 	return -1;
 }
 
-int t_highlight_subimage::get_frame_count() const
+i32 t_highlight_subimage::get_frame_count() const
 {
 	return m_animation->get_frame_count();
 }
@@ -116,7 +116,7 @@ t_screen_rect t_highlight_subimage::get_rect() const
 	return m_animation->get_rect() + get_offset() - m_base_point;
 }
 
-t_screen_rect t_highlight_subimage::get_rect(int frame_num) const
+t_screen_rect t_highlight_subimage::get_rect(i32 frame_num) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
 	assert(m_animation->get_frame(frame_num) != 0);
@@ -124,7 +124,7 @@ t_screen_rect t_highlight_subimage::get_rect(int frame_num) const
 	return m_animation->get_frame(frame_num)->get_rect() + get_offset() - m_base_point;
 }
 
-bool t_highlight_subimage::hit_test(int frame_num, t_screen_point const& point) const
+bool t_highlight_subimage::hit_test(i32 frame_num, t_screen_point const& point) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
 	assert(m_animation->get_frame(frame_num) != 0);
@@ -137,7 +137,7 @@ bool t_highlight_subimage::is_underlay() const
 	return false;
 }
 
-unsigned long t_highlight_subimage::pick_time_offset() const
+u32 t_highlight_subimage::pick_time_offset() const
 {
 	t_animation const& animation = *m_animation;
 
@@ -237,9 +237,9 @@ namespace
 {
 
 template <class t_subimage>
-inline void draw_subimage_helper(t_abstract_adv_actor const& actor, t_subimage const& subimage, unsigned long time,
-                                 t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
-                                 t_screen_point const& point, int opacity)
+inline void draw_subimage_helper(t_abstract_adv_actor const& actor, t_subimage const& subimage, u32 time,
+                                 t_screen_rect const& clip, t_abstract_bitmap<u16>& destination,
+                                 t_screen_point const& point, i32 opacity)
 {
 	t_screen_point offset = actor.get_frame_offset();
 
@@ -247,8 +247,8 @@ inline void draw_subimage_helper(t_abstract_adv_actor const& actor, t_subimage c
 }
 
 template <class t_subimage>
-inline void draw_subimage_helper(t_abstract_adv_actor const& actor, t_subimage const& subimage, unsigned long time,
-                                 t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point)
+inline void draw_subimage_helper(t_abstract_adv_actor const& actor, t_subimage const& subimage, u32 time,
+                                 t_abstract_bitmap<u16>& destination, t_screen_point const& point)
 {
 	t_screen_point offset = actor.get_frame_offset();
 
@@ -259,9 +259,9 @@ inline void draw_subimage_helper(t_abstract_adv_actor const& actor, t_subimage c
 
 // The ring is the first subimage, the actor the second and the flag of its owner the third. Without
 // a ring the others move up.
-void t_abstract_adv_actor::draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
-                                            t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point,
-                                            int opacity) const
+void t_abstract_adv_actor::draw_subimage_to(i32 subimage, u32 time, t_screen_rect const& clip,
+                                            t_abstract_bitmap<u16>& destination, t_screen_point const& point,
+                                            i32 opacity) const
 {
 	t_impl const& impl = *m_impl;
 
@@ -284,7 +284,7 @@ void t_abstract_adv_actor::draw_subimage_to(int subimage, unsigned long time, t_
 	draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, opacity);
 }
 
-void t_abstract_adv_actor::draw_subimage_to(int subimage, unsigned long time, t_abstract_bitmap<unsigned short>& destination,
+void t_abstract_adv_actor::draw_subimage_to(i32 subimage, u32 time, t_abstract_bitmap<u16>& destination,
                                             t_screen_point const& point) const
 {
 	t_impl const& impl = *m_impl;
@@ -308,7 +308,7 @@ void t_abstract_adv_actor::draw_subimage_to(int subimage, unsigned long time, t_
 	draw_subimage_helper(*this, *impl.m_flag, time, destination, point);
 }
 
-void t_abstract_adv_actor::draw_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
+void t_abstract_adv_actor::draw_to(u32 time, t_screen_rect const& clip, t_abstract_bitmap<u16>& destination,
                                    t_screen_point const& point) const
 {
 	t_impl const& impl = *m_impl;
@@ -320,7 +320,7 @@ void t_abstract_adv_actor::draw_to(unsigned long time, t_screen_rect const& clip
 		draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, k_opaque_alpha);
 }
 
-void t_abstract_adv_actor::draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination,
+void t_abstract_adv_actor::draw_to(u32 time, t_abstract_bitmap<u16>& destination,
                                    t_screen_point const& point) const
 {
 	t_impl const& impl = *m_impl;
@@ -370,14 +370,14 @@ t_screen_rect t_abstract_adv_actor::get_rect() const
 	return result;
 }
 
-t_screen_rect t_abstract_adv_actor::get_rect(unsigned long time) const
+t_screen_rect t_abstract_adv_actor::get_rect(u32 time) const
 {
 	t_screen_rect            result = do_get_rect(time);
 	t_adv_object_flag const* flag = m_impl->m_flag.get();
 
 	if (flag != 0)
 	{
-		int frame = flag->compute_frame(time);
+		i32 frame = flag->compute_frame(time);
 
 		result = get_extent(result, flag->get_rect(frame) + get_frame_offset());
 	}
@@ -386,27 +386,27 @@ t_screen_rect t_abstract_adv_actor::get_rect(unsigned long time) const
 
 	if (highlight != 0)
 	{
-		int frame = highlight->compute_frame(time);
+		i32 frame = highlight->compute_frame(time);
 
 		result = get_extent(result, highlight->get_rect(frame) + get_frame_offset());
 	}
 	return result;
 }
 
-int t_abstract_adv_actor::get_subimage_count() const
+i32 t_abstract_adv_actor::get_subimage_count() const
 {
 	t_impl const& impl = *m_impl;
 
 	return (impl.m_highlight.get() != 0) + (impl.m_flag.get() != 0) + 1;
 }
 
-int t_abstract_adv_actor::get_subimage_depth_offset(int subimage) const
+i32 t_abstract_adv_actor::get_subimage_depth_offset(i32 subimage) const
 {
 	assert(subimage >= 0 && subimage < get_subimage_count());
 	return -get_model().get_footprint_size();
 }
 
-t_screen_rect t_abstract_adv_actor::get_subimage_rect(int subimage) const
+t_screen_rect t_abstract_adv_actor::get_subimage_rect(i32 subimage) const
 {
 	t_impl const& impl = *m_impl;
 
@@ -423,7 +423,7 @@ t_screen_rect t_abstract_adv_actor::get_subimage_rect(int subimage) const
 	return impl.m_flag->get_rect() + get_frame_offset();
 }
 
-t_screen_rect t_abstract_adv_actor::get_subimage_rect(int subimage, unsigned long time) const
+t_screen_rect t_abstract_adv_actor::get_subimage_rect(i32 subimage, u32 time) const
 {
 	t_impl const& impl = *m_impl;
 
@@ -432,7 +432,7 @@ t_screen_rect t_abstract_adv_actor::get_subimage_rect(int subimage, unsigned lon
 		if (subimage == 0)
 		{
 			t_highlight_subimage const& highlight = *impl.m_highlight;
-			int                         frame = highlight.compute_frame(time);
+			i32                         frame = highlight.compute_frame(time);
 
 			return highlight.get_rect(frame) + get_frame_offset();
 		}
@@ -444,12 +444,12 @@ t_screen_rect t_abstract_adv_actor::get_subimage_rect(int subimage, unsigned lon
 	assert(impl.m_flag.get() != 0);
 
 	t_adv_object_flag const& flag = *impl.m_flag;
-	int                      frame = flag.compute_frame(time);
+	i32                      frame = flag.compute_frame(time);
 
 	return flag.get_rect(frame) + get_frame_offset();
 }
 
-bool t_abstract_adv_actor::hit_test(unsigned long time, t_screen_point const& point) const
+bool t_abstract_adv_actor::hit_test(u32 time, t_screen_point const& point) const
 {
 	if (do_hit_test(time, point))
 		return true;
@@ -459,7 +459,7 @@ bool t_abstract_adv_actor::hit_test(unsigned long time, t_screen_point const& po
 
 	if (flag != 0)
 	{
-		int frame = flag->compute_frame(time);
+		i32 frame = flag->compute_frame(time);
 
 		if (flag->hit_test(frame, point - get_frame_offset()))
 			return true;
@@ -470,7 +470,7 @@ bool t_abstract_adv_actor::hit_test(unsigned long time, t_screen_point const& po
 	if (highlight == 0)
 		return false;
 
-	int frame = highlight->compute_frame(time);
+	i32 frame = highlight->compute_frame(time);
 
 	return highlight->hit_test(frame, point - get_frame_offset());
 }
@@ -480,7 +480,7 @@ bool t_abstract_adv_actor::is_highlighted() const
 	return m_impl->m_highlight.get() != 0;
 }
 
-bool t_abstract_adv_actor::needs_redrawing(unsigned long old_time, unsigned long new_time) const
+bool t_abstract_adv_actor::needs_redrawing(u32 old_time, u32 new_time) const
 {
 	if (do_needs_redrawing(old_time, new_time))
 		return true;
@@ -496,7 +496,7 @@ bool t_abstract_adv_actor::needs_redrawing(unsigned long old_time, unsigned long
 	return highlight != 0 && highlight->compute_frame(old_time) != highlight->compute_frame(new_time);
 }
 
-bool t_abstract_adv_actor::subimage_animates(int subimage) const
+bool t_abstract_adv_actor::subimage_animates(i32 subimage) const
 {
 	t_impl const& impl = *m_impl;
 
@@ -513,13 +513,13 @@ bool t_abstract_adv_actor::subimage_animates(int subimage) const
 	return impl.m_flag->get_frame_count() > 1;
 }
 
-bool t_abstract_adv_actor::subimage_is_underlay(int subimage) const
+bool t_abstract_adv_actor::subimage_is_underlay(i32 subimage) const
 {
 	assert(subimage >= 0 && subimage < get_subimage_count());
 	return false;
 }
 
-bool t_abstract_adv_actor::subimage_needs_redrawing(int subimage, unsigned long old_time, unsigned long new_time) const
+bool t_abstract_adv_actor::subimage_needs_redrawing(i32 subimage, u32 old_time, u32 new_time) const
 {
 	t_impl const& impl = *m_impl;
 
@@ -559,7 +559,7 @@ void t_abstract_adv_actor::on_model_changed()
 		assert(impl.m_flag.get() != 0);
 
 		t_adv_actor_model const& model = get_model();
-		int                      depth = -model.get_footprint_size();
+		i32                      depth = -model.get_footprint_size();
 
 		m_impl->m_flag.reset(new t_adv_object_flag(impl.m_flag_color, model.get_flag_offset(), depth));
 	}
@@ -576,7 +576,7 @@ void t_abstract_adv_actor::set_flag_color(t_player_color color)
 	if (color != k_player_gray)
 	{
 		t_adv_actor_model const& model = get_model();
-		int                      depth = -model.get_footprint_size();
+		i32                      depth = -model.get_footprint_size();
 
 		flag.reset(new t_adv_object_flag(color, model.get_flag_offset(), depth));
 	}
@@ -587,7 +587,7 @@ void t_abstract_adv_actor::set_flag_color(t_player_color color)
 	impl.m_flag.swap(flag);
 }
 
-bool t_abstract_adv_actor::visible_through_obstacles(int subimage) const
+bool t_abstract_adv_actor::visible_through_obstacles(i32 subimage) const
 {
 	t_impl const& impl = *m_impl;
 

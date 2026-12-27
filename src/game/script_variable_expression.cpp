@@ -5,9 +5,9 @@
 #include "adventure_map.h"
 #include "script_context.h"
 
-int t_script_numeric_variable::evaluate(t_expression_context_global const& context) const
+i32 t_script_numeric_variable::evaluate(t_expression_context_global const& context) const
 {
-	int value;
+	i32 value;
 
 	assert(context.adventure_map != 0);
 	if (!context.adventure_map->get_numeric_script_variable(get_name(), value))

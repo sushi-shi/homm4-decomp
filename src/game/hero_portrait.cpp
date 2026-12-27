@@ -12,7 +12,7 @@
 #include "portrait_size.h"
 #include "string_pair.h"
 
-static int const k_hero_portrait_count = 312;
+static i32 const k_hero_portrait_count = 312;
 
 // The number of the file, which is the alignment, and the name of the image in it.
 static t_char_ptr_pair const k_portraits[k_hero_portrait_count] =
@@ -379,26 +379,26 @@ static t_bitmap_pool g_large_portraits(g_bitmap_82_cache, k_portraits, k_portrai
 static std::bitset<k_hero_portrait_count> g_available_portraits;
 static bool g_available_portraits_are_known = false;
 
-int find_hero_portrait(std::string const& keyword)
+i32 find_hero_portrait(std::string const& keyword)
 {
 	return g_small_portraits.find(keyword);
 }
 
-t_cached_ptr<t_bitmap_layer> get_hero_portrait(int portrait_id, int size)
+t_cached_ptr<t_bitmap_layer> get_hero_portrait(i32 portrait_id, i32 size)
 {
 	if (size < k_large_portrait_size)
 		return g_small_portraits.get(portrait_id);
 	return g_large_portraits.get(portrait_id);
 }
 
-int get_hero_portrait_count()
+i32 get_hero_portrait_count()
 {
 	return k_hero_portrait_count;
 }
 
-t_cached_ptr<t_bitmap_layer> get_dead_portrait(int size)
+t_cached_ptr<t_bitmap_layer> get_dead_portrait(i32 size)
 {
-	static int portrait_id = 0;
+	static i32 portrait_id = 0;
 	static bool is_found = false;
 
 	if (!is_found)
@@ -411,21 +411,21 @@ t_cached_ptr<t_bitmap_layer> get_dead_portrait(int size)
 
 void initialize_available_portraits();
 
-bool is_hero_portrait_available(int portrait_id)
+bool is_hero_portrait_available(i32 portrait_id)
 {
 	initialize_available_portraits();
 	return g_available_portraits.at(portrait_id);
 }
 
-inline int compare_names(char const* left, char const* right)
+inline i32 compare_names(char const* left, char const* right)
 {
 	return _strcmpi(left, right);
 }
 
 void initialize_available_portraits()
 {
-	unsigned int i;
-	unsigned int j;
+	u32 i;
+	u32 j;
 
 	if (g_available_portraits_are_known)
 		return;

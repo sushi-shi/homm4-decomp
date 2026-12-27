@@ -46,7 +46,7 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	t_window*             background;
 	t_text_window*        text_window;
 	t_button*             button;
-	int                   i;
+	i32                   i;
 
 	m_army = army;
 	m_player = army->get_owner();
@@ -118,11 +118,11 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 
 	rect = m_bitmaps->find("kingdom_gold_text")->get_rect();
 	m_gold_window = new t_text_window(get_font(16), rect, this, abbreviate_number(m_gold, rect.width()),
-	                                  t_pixel_24(0, 0, 0));
+                                   t_pixel_24(0, 0, 0));
 	m_gold_window->set_justification(k_justify_center);
 	rect = m_bitmaps->find("total_spent_text")->get_rect();
 	m_total_cost_window = new t_text_window(get_font(22), rect, this, format_string("%i", m_total_cost),
-	                                        t_pixel_24(0, 0, 0));
+                                         t_pixel_24(0, 0, 0));
 	m_total_cost_window->set_justification(k_justify_center);
 	m_total_cost_window->set_center_vertical();
 
@@ -155,7 +155,7 @@ void t_dialog_blacksmith::create_creature_windows()
 	point.y += rect.height() / 2;
 	assert(m_army != 0);
 	m_creature_window = new t_creature_array_window(rect.top_left(), &m_army->get_creatures(), layout, 0, this, m_frame,
-	                                                true);
+                                                 true);
 	m_creature_window->set_select_handler(bound_handler(*this, &t_dialog_blacksmith::hero_select));
 	m_creature_window->set_double_click_handler(bound_handler(*this, &t_dialog_blacksmith::creature_double_click));
 	point.y -= m_creature_window->get_height() / 2;
@@ -175,7 +175,7 @@ void t_dialog_blacksmith::create_creature_windows()
 // One ware: a button with its picture, an arrow on each side for less and for more, the number and
 // the price. The layers are named after the kind and the number, such as l_arrow_potion_1.
 void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* kind, t_window* parent,
-                                              t_blacksmith_item_struct* item, int index)
+                                              t_blacksmith_item_struct* item, i32 index)
 {
 	t_screen_rect         rect;
 	char                  name[128];
@@ -252,14 +252,14 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* 
 	rect += point;
 	window = new t_bitmap_layer_window(layer, rect.top_left(), parent);
 	item->m_count_window = new t_text_window(get_font(rect.height() * 2 / 3), rect, parent,
-	                                         format_string("%i", item->m_count), t_pixel_24(0, 0, 0));
+                                          format_string("%i", item->m_count), t_pixel_24(0, 0, 0));
 	item->m_count_window->set_center_horizontal();
 	item->m_count_window->set_center_vertical();
 
 	sprintf(name, "text_%s", item_name);
 	rect = m_item_bitmaps->find(name)->get_rect();
 	item->m_cost_window = new t_text_window(get_font(rect.height()), rect, parent,
-	                                        format_string("%i", get_artifact_cost(item->m_artifact)), t_pixel_24(0, 0, 0));
+                                         format_string("%i", get_artifact_cost(item->m_artifact)), t_pixel_24(0, 0, 0));
 	item->m_cost_window->set_justification(k_justify_center);
 	item->m_cost_window->set_center_vertical();
 }
@@ -268,7 +268,7 @@ void t_dialog_blacksmith::item_clicked_up(t_button* button, t_blacksmith_item_st
 {
 	if (item->m_count < 9999)
 	{
-		int cost = get_artifact_cost(item->m_artifact);
+		i32 cost = get_artifact_cost(item->m_artifact);
 
 		item->m_count++;
 		add_to_total_cost(cost);
@@ -278,7 +278,7 @@ void t_dialog_blacksmith::item_clicked_up(t_button* button, t_blacksmith_item_st
 
 void t_dialog_blacksmith::item_clicked_down(t_button* button, t_blacksmith_item_struct* item)
 {
-	int cost = get_artifact_cost(item->m_artifact);
+	i32 cost = get_artifact_cost(item->m_artifact);
 
 	if (item->m_count > 0)
 	{
@@ -288,23 +288,23 @@ void t_dialog_blacksmith::item_clicked_down(t_button* button, t_blacksmith_item_
 	}
 }
 
-void t_dialog_blacksmith::add_to_total_cost(int amount)
+void t_dialog_blacksmith::add_to_total_cost(i32 amount)
 {
 	m_total_cost += amount;
 	m_total_cost_window->set_text(format_string("%i", m_total_cost));
 	check_buy_button_disable();
 }
 
-void t_dialog_blacksmith::subtract_from_total_cost(int amount)
+void t_dialog_blacksmith::subtract_from_total_cost(i32 amount)
 {
 	m_total_cost -= amount;
 	m_total_cost_window->set_text(format_string("%i", m_total_cost));
 	check_buy_button_disable();
 }
 
-void t_dialog_blacksmith::hero_select(t_creature_array_window* window, int slot)
+void t_dialog_blacksmith::hero_select(t_creature_array_window* window, i32 slot)
 {
-	int selected_slot = -1;
+	i32 selected_slot = -1;
 
 	selected_slot = m_creature_window->get_selected_slot();
 	m_selected_slot = selected_slot;
@@ -340,8 +340,8 @@ t_creature_stack* t_dialog_blacksmith::get_selected_creature()
 void t_dialog_blacksmith::buy_click(t_button* button)
 {
 	t_creature_stack* stack = 0;
-	int               i = 0;
-	int               j;
+	i32               i = 0;
+	i32               j;
 
 	if (m_total_cost > m_gold)
 		return;
@@ -411,7 +411,7 @@ void t_dialog_blacksmith::enemy_attack_handler()
 // Retail bug: nothing calls m_creature_window->update() after the dialog of the army, as the town
 // and the garrison do. A stack that the player has dismissed there still stands here and stays
 // selected. Who buys now pays for nothing: an empty place does not keep an artifact.
-void t_dialog_blacksmith::creature_double_click(t_creature_array_window* window, int slot)
+void t_dialog_blacksmith::creature_double_click(t_creature_array_window* window, i32 slot)
 {
 	if (m_selected_slot == -1)
 		return;

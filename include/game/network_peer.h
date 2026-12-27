@@ -9,6 +9,7 @@
 #include <ostream>
 #include <string>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "data_lock.h"
 #include "network_application_description.h"
@@ -35,41 +36,41 @@ class t_network_peer
 public:
 	typedef long(__stdcall* t_message_handler)(void* context, unsigned long message_id, void* message);
 	typedef std::list<t_network_host_info> t_host_list;
-	typedef std::map<unsigned long, t_network_player_info> t_player_map;
+	typedef std::map<u32, t_network_player_info> t_player_map;
 
 	t_network_peer(t_message_handler handler, void* context);
 	~t_network_peer();
 
-	bool cancel_async_operation(unsigned long operation);
+	bool cancel_async_operation(u32 operation);
 	bool connect(t_network_application_description const& description, t_network_address const& address,
-	             unsigned long* operation) const;
+              u32* operation) const;
 	bool set_player_name(std::string const& name);
 	bool host(t_network_application_description const& description, t_network_address const& address) const;
 	// A message in pieces is put together again by the manager of the receiver.
-	bool send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece, bool returns_at_once);
-	bool get_player_info(unsigned long player_id, t_network_player_info& result) const;
+	bool send(u32 player_id, t_counted_ptr<t_network_message> message, bool in_one_piece, bool returns_at_once);
+	bool get_player_info(u32 player_id, t_network_player_info& result) const;
 	void add_host(_DPNMSG_ENUM_HOSTS_RESPONSE const* message);
 	bool set_session_description(t_network_application_description const& description) const;
-	bool enumerate_hosts(t_network_address const& address, unsigned long* operation);
-	t_network_player_info                            add_player(unsigned long player_id);
-	void                                             remove_player(unsigned long player_id);
+	bool enumerate_hosts(t_network_address const& address, u32* operation);
+	t_network_player_info                            add_player(u32 player_id);
+	void                                             remove_player(u32 player_id);
 	void                                             lock(bool locked); // the lists of hosts and players
 	t_player_map const&                              get_players() const;
 	std::auto_ptr<t_network_application_description> get_session_description() const;
-	void                                             destroy_peer(unsigned long player_id);
-	void                                             set_host_player_id(unsigned long player_id);
-	unsigned long                                    get_host_player_id() const;
+	void                                             destroy_peer(u32 player_id);
+	void                                             set_host_player_id(u32 player_id);
+	u32                                    get_host_player_id() const;
 	t_host_list const&                               get_hosts() const;
 
 private:
 	void close();
 
 	t_host_list                   m_hosts;
-	unsigned long                 m_host_player_id;
+	u32                 m_host_player_id;
 	t_data_lock                   m_lock;
 	IDirectPlay8Peer*             m_peer;
 	t_player_map                  m_players;
-	t_owned_array<unsigned short> m_player_name;
+	t_owned_array<u16> m_player_name;
 };
 
 #endif

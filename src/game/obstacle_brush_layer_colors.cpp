@@ -16,15 +16,15 @@ enum t_color_channel
 
 // Red, green and blue. The first color itself is not used: layer i of `count` layers gets what lies
 // (i + 1) / count of the way to the last one.
-static int const k_first_color[k_color_channel_count] = { 0, 99, 100 };
-static int const k_last_color[k_color_channel_count] = { 0, 253, 255 };
+static i32 const k_first_color[k_color_channel_count] = { 0, 99, 100 };
+static i32 const k_last_color[k_color_channel_count] = { 0, 253, 255 };
 
-inline int interpolate(int const* first, int const* last, t_color_channel channel, int step, int count)
+inline i32 interpolate(i32 const* first, i32 const* last, t_color_channel channel, i32 step, i32 count)
 {
 	return (last[channel] - first[channel]) * step / count + first[channel];
 }
 
-inline void clamp(int& value)
+inline void clamp(i32& value)
 {
 	if (value > 255)
 		value = 255;
@@ -32,14 +32,14 @@ inline void clamp(int& value)
 		value = 0;
 }
 
-void build_obstacle_brush_layer_colors(int count, std::vector<unsigned short>& colors)
+void build_obstacle_brush_layer_colors(i32 count, std::vector<u16>& colors)
 {
 	colors.clear();
 	colors.reserve(count);
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
-		int color[k_color_channel_count];
+		i32 color[k_color_channel_count];
 
 		for (t_color_channel channel = k_red; channel < ELEMENTS_OF(color); enum_incr(channel))
 		{

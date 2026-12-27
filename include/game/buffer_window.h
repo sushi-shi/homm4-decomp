@@ -2,6 +2,7 @@
 #ifndef BUFFER_WINDOW_H
 #define BUFFER_WINDOW_H
 
+#include "fixed_ints.h"
 #include "screen_point.h"
 #include "shared_ptr.h"
 #include "window.h"
@@ -15,16 +16,16 @@ class t_image_buffer
 public:
 	t_image_buffer();
 	t_image_buffer(t_image_buffer const& other);
-	t_image_buffer(int width, int height);
+	t_image_buffer(i32 width, i32 height);
 	~t_image_buffer();
 
 	t_image_buffer& operator=(t_image_buffer const& other);
 
-	t_abstract_bitmap<unsigned short>*   get_bitmap() const;
-	t_dib_section<unsigned short> const* get_dib_section() const;
+	t_abstract_bitmap<u16>*   get_bitmap() const;
+	t_dib_section<u16> const* get_dib_section() const;
 
 private:
-	t_shared_ptr<t_dib_section<unsigned short> > m_bitmap;
+	t_shared_ptr<t_dib_section<u16> > m_bitmap;
 };
 
 class t_buffer_window : public t_window

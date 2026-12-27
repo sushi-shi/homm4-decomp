@@ -15,12 +15,12 @@
 #include "standard_fonts.h"
 #include "streambuf_operators.h"
 
-int const k_label_height = 52;    // above the creature
-int const k_label_depth = 10000;  // in front of all that stands on the battlefield
+i32 const k_label_height = 52;    // above the creature
+i32 const k_label_depth = 10000;  // in front of all that stands on the battlefield
 
 namespace
 {
-	int const k_bitmap_count = 7;
+	i32 const k_bitmap_count = 7;
 
 	struct t_bitmap_array
 	{
@@ -48,7 +48,7 @@ void t_combat_label::set_creature(t_combat_creature const* creature, t_player_co
 	static t_bitmap_array_map caches_by_scale;
 
 	t_bitmap_array_map::iterator position = caches_by_scale.find(scale);
-	int                          i;
+	i32                          i;
 
 	m_creature = creature;
 	if (position == caches_by_scale.end())
@@ -108,17 +108,17 @@ bool t_combat_label::is_animated() const
 	return true;
 }
 
-void t_combat_label::draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_label::draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
                                     t_screen_point const& position) const
 {
 }
 
-void t_combat_label::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_label::draw_shadow_to(u32 time, t_abstract_bitmap<u16>& bitmap,
                                     t_screen_point const& position) const
 {
 }
 
-void t_combat_label::set_frame(int frame)
+void t_combat_label::set_frame(i32 frame)
 {
 	m_frame = frame;
 	if (m_frame >= m_frames[m_is_selected].size())
@@ -135,8 +135,8 @@ void t_combat_label::on_idle()
 	battlefield.invalidate(*this);
 }
 
-void t_combat_label::draw_status_bar(int value, int maximum, t_bitmap_layer const* bar, t_screen_rect const& source,
-                                     t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const
+void t_combat_label::draw_status_bar(i32 value, i32 maximum, t_bitmap_layer const* bar, t_screen_rect const& source,
+                                     t_abstract_bitmap<u16>& bitmap, t_screen_point const& position) const
 {
 	t_screen_rect rect;
 
@@ -146,7 +146,7 @@ void t_combat_label::draw_status_bar(int value, int maximum, t_bitmap_layer cons
 		value = maximum;
 	rect = bar->get_rect() + m_status_offset;
 
-	int width = value * rect.width() / maximum;
+	i32 width = value * rect.width() / maximum;
 
 	rect.right = rect.left + width;
 	rect = intersection(rect, source);
@@ -154,7 +154,7 @@ void t_combat_label::draw_status_bar(int value, int maximum, t_bitmap_layer cons
 		bar->draw_to(rect - m_status_offset, bitmap, position + rect.top_left() + m_offset, get_alpha());
 }
 
-void t_combat_label::draw_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_label::draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
                              t_screen_point const& position) const
 {
 	t_screen_rect         text_rect;
@@ -167,7 +167,7 @@ void t_combat_label::draw_to(unsigned long time, t_screen_rect const& source, t_
 	if (hero == 0)
 	{
 		std::string text = abbreviate_number(m_creature->get_number(), *m_font, m_text_rect.width());
-		int         width = m_font->get_width(text.c_str());
+		i32         width = m_font->get_width(text.c_str());
 
 		text_rect = m_text_rect + position + m_offset;
 		text_rect.left += (text_rect.width() - width) / 2;
@@ -175,10 +175,10 @@ void t_combat_label::draw_to(unsigned long time, t_screen_rect const& source, t_
 	}
 	else
 	{
-		int            maximum_hit_points = m_creature->get_hit_points();
-		int            hit_points = m_creature->get_hit_points() - m_creature->get_wounds();
-		int            maximum_spell_points = m_creature->get_maximum_spell_points();
-		int            spell_points = m_creature->get_spell_points();
+		i32            maximum_hit_points = m_creature->get_hit_points();
+		i32            hit_points = m_creature->get_hit_points() - m_creature->get_wounds();
+		i32            maximum_spell_points = m_creature->get_maximum_spell_points();
+		i32            spell_points = m_creature->get_spell_points();
 		t_screen_point offset = m_offset + m_status_offset;
 
 		if (spell_points > maximum_spell_points)
@@ -189,19 +189,19 @@ void t_combat_label::draw_to(unsigned long time, t_screen_rect const& source, t_
 	}
 }
 
-void t_combat_label::draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const
+void t_combat_label::draw_to(u32 time, t_abstract_bitmap<u16>& bitmap, t_screen_point const& position) const
 {
 	t_screen_rect rect = get_rect(time);
 
 	draw_to(time, rect, bitmap, position);
 }
 
-int t_combat_label::get_footprint_size() const
+i32 t_combat_label::get_footprint_size() const
 {
 	return 0;
 }
 
-int t_combat_label::get_height() const
+i32 t_combat_label::get_height() const
 {
 	return 0;
 }
@@ -211,12 +211,12 @@ t_screen_rect t_combat_label::get_rect() const
 	t_screen_rect result;
 
 	result = (*m_bitmaps)[m_frames[m_is_selected][0]].get_rect();
-	for (int i = 1; i < m_frames[m_is_selected].size(); i++)
+	for (i32 i = 1; i < m_frames[m_is_selected].size(); i++)
 		result = get_extent(result, (*m_bitmaps)[m_frames[m_is_selected][i]].get_rect());
 	return result + m_offset;
 }
 
-t_screen_rect t_combat_label::get_rect(unsigned long time) const
+t_screen_rect t_combat_label::get_rect(u32 time) const
 {
 	return (*m_bitmaps)[m_layer].get_rect() + m_offset;
 }
@@ -226,12 +226,12 @@ t_screen_rect t_combat_label::get_shadow_rect() const
 	return t_screen_rect(0, 0, 0, 0);
 }
 
-t_screen_rect t_combat_label::get_shadow_rect(unsigned long time) const
+t_screen_rect t_combat_label::get_shadow_rect(u32 time) const
 {
 	return t_screen_rect(0, 0, 0, 0);
 }
 
-bool t_combat_label::hit_test(unsigned long time, t_screen_point const& point) const
+bool t_combat_label::hit_test(u32 time, t_screen_point const& point) const
 {
 	return false;
 }
@@ -241,7 +241,7 @@ bool t_combat_label::is_underlay() const
 	return false;
 }
 
-bool t_combat_label::needs_redrawing(unsigned long old_time, unsigned long new_time) const
+bool t_combat_label::needs_redrawing(u32 old_time, u32 new_time) const
 {
 	return false;
 }
@@ -257,7 +257,7 @@ t_map_point_3d t_combat_label::compute_position(bool avoids_others) const
 	return result;
 }
 
-int t_combat_label::get_depth() const
+i32 t_combat_label::get_depth() const
 {
 	return t_abstract_combat_object::get_depth() - k_label_depth;
 }
@@ -290,7 +290,7 @@ t_combat_object_type t_combat_label::get_object_type() const
 bool t_combat_label::read(t_combat_reader& reader)
 {
 	std::streambuf& stream = reader.get_stream();
-	int             version = get<unsigned short>(stream);
+	i32             version = get<u16>(stream);
 	t_battlefield&  battlefield = reader.get_battlefield();
 
 	if (version < 0 || version > 0)
@@ -302,7 +302,7 @@ bool t_combat_label::read(t_combat_reader& reader)
 	t_player_color color = battlefield.get_player_color(m_creature->belongs_to_defender());
 
 	set_creature(m_creature, color, battlefield.get_model_scale());
-	m_is_selected = get<unsigned char>(stream) != 0;
+	m_is_selected = get<u8>(stream) != 0;
 	return true;
 }
 
@@ -310,11 +310,11 @@ bool t_combat_label::write(t_combat_writer& writer) const
 {
 	std::streambuf& stream = writer.get_stream();
 
-	put<unsigned short>(stream, 0);
+	put<u16>(stream, 0);
 	if (!write_data(stream))
 		return false;
 	writer.write(m_creature);
-	put<unsigned char>(stream, m_is_selected);
+	put<u8>(stream, m_is_selected);
 	return true;
 }
 

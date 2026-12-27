@@ -28,8 +28,8 @@
 
 extern t_animation_cache const k_spell_cursor;
 
-int const k_view_margin = 256;      // what is nearer to the edge of the window does not count as visible
-int const k_minimum_view_size = 64; // that is left of a small window
+i32 const k_view_margin = 256;      // what is nearer to the edge of the window does not count as visible
+i32 const k_minimum_view_size = 64; // that is left of a small window
 
 static t_bitmap_group_cache const k_boat_activate_cursor("cursor.boat_activate");
 static t_bitmap_group_cache const k_activate_cursor("cursor.activate");
@@ -93,19 +93,19 @@ void t_adventure_map_window::on_size_change(t_screen_rect const& rect)
 	}
 }
 
-t_shared_ptr<t_abstract_bitmap<unsigned short> > t_adventure_map_window::create_back_buffer(t_screen_point const& size)
+t_shared_ptr<t_abstract_bitmap<u16> > t_adventure_map_window::create_back_buffer(t_screen_point const& size)
 {
-	m_back_buffer = new t_dib_section<unsigned short>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
+	m_back_buffer = new t_dib_section<u16>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
 	return m_back_buffer;
 }
 
 void t_adventure_map_window::on_rects_dirtied(std::vector<t_screen_rect> const& rects)
 {
-	for (int i = 0; i < rects.size(); i++)
+	for (i32 i = 0; i < rects.size(); i++)
 		invalidate(rects[i]);
 }
 
-void t_adventure_map_window::on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
+void t_adventure_map_window::on_view_moved(i32 level, t_screen_point const& pos, t_screen_point const& size)
 {
 	get_frame()->resize_view(t_screen_rect(pos, size));
 }
@@ -288,7 +288,7 @@ t_mouse_window* t_adventure_map_window::get_new_cursor(t_screen_point point) con
 	if (army == 0)
 		return m_normal_cursor.window;
 
-	int max_movement = army->get_max_movement();
+	i32 max_movement = army->get_max_movement();
 
 	if (max_movement == 0)
 		return m_normal_cursor.window;
@@ -300,7 +300,7 @@ t_mouse_window* t_adventure_map_window::get_new_cursor(t_screen_point point) con
 
 	// How many days the army needs beyond today: a way of 50 with 20 left and 25 for each day takes
 	// (50 + 25 - 20 - 1) / 25 = 2 more.
-	int turns;
+	i32 turns;
 
 	if (path_point.move_cost > army->get_movement())
 		turns = (path_point.move_cost + max_movement - army->get_movement() - 1) / max_movement;
@@ -361,7 +361,7 @@ void t_adventure_map_window::mouse_move(t_mouse_event const& event)
 // right if they are in a row, else to the lower left, and its upper corner divides them.
 bool t_adventure_map_window::get_bridge_point(t_screen_point const& point, t_adv_map_point& result) const
 {
-	int id = adv_object_hit_test(point);
+	i32 id = adv_object_hit_test(point);
 
 	if (id == -1)
 		return false;
@@ -387,7 +387,7 @@ bool t_adventure_map_window::get_bridge_point(t_screen_point const& point, t_adv
 		else
 			next.row++;
 
-		int x = m_adventure_map->get_screen_point(next).x;
+		i32 x = m_adventure_map->get_screen_point(next).x;
 
 		x -= get_view_pos().x;
 		if (size.column > 1)
@@ -441,9 +441,9 @@ bool t_adventure_map_window::get_path_point(t_adv_map_point const& point, t_adve
 
 // If the point meets no picture, the ground decides: an object whose place covers the tile counts
 // too if an army can set it off.
-int t_adventure_map_window::adv_object_hit_test(t_screen_point const& point) const
+i32 t_adventure_map_window::adv_object_hit_test(t_screen_point const& point) const
 {
-	int result = t_map_renderer::adv_object_hit_test(point);
+	i32 result = t_map_renderer::adv_object_hit_test(point);
 
 	if (result != -1)
 		return result;
@@ -460,12 +460,12 @@ int t_adventure_map_window::adv_object_hit_test(t_screen_point const& point) con
 	if (tile.get_visibility(get_team_view()) == k_tile_unexplored)
 		return -1;
 
-	int             count = tile.get_intersecting_object_count();
+	i32             count = tile.get_intersecting_object_count();
 	t_adv_map_point trigger_cell;
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
-		int                       id = tile.get_intersecting_object_id(i);
+		i32                       id = tile.get_intersecting_object_id(i);
 		t_adventure_object const& object = m_adventure_map->get_adv_object(id);
 
 		if (object.get_trigger_cell(trigger_cell) && !object.get_position().on_bridge)
@@ -493,7 +493,7 @@ bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adven
 			return true;
 	}
 
-	int id = adv_object_hit_test(point);
+	i32 id = adv_object_hit_test(point);
 
 	if (id == -1)
 		return false;
@@ -507,7 +507,7 @@ bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adven
 	if (start.column < 0)
 		start.column = 0;
 
-	int size = m_adventure_map->get_size();
+	i32 size = m_adventure_map->get_size();
 
 	if (end.row > size)
 		end.row = size;
@@ -519,12 +519,12 @@ bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adven
 	map_point.on_bridge = false;
 	for (map_point.row = start.row; map_point.row < end.row; map_point.row++)
 	{
-		int first = m_adventure_map->get_row_start(map_point.row);
+		i32 first = m_adventure_map->get_row_start(map_point.row);
 
 		if (first < start.column)
 			first = start.column;
 
-		int last = m_adventure_map->get_row_end(map_point.row);
+		i32 last = m_adventure_map->get_row_end(map_point.row);
 
 		if (last > end.column)
 			last = end.column;
@@ -558,7 +558,7 @@ t_adventure_object* t_adventure_map_window::get_object(t_screen_point point) con
 			return object;
 	}
 
-	int id = adv_object_hit_test(point);
+	i32 id = adv_object_hit_test(point);
 
 	if (id == -1)
 		return 0;
@@ -577,14 +577,14 @@ bool t_adventure_map_window::is_visible(t_screen_point const& point) const
 	rect.bottom -= k_view_margin;
 	if (rect.height() < k_minimum_view_size)
 	{
-		int middle = (rect.bottom + rect.top) / 2;
+		i32 middle = (rect.bottom + rect.top) / 2;
 
 		rect.top = middle - k_minimum_view_size / 2;
 		rect.bottom = middle + k_minimum_view_size / 2;
 	}
 	if (rect.width() < k_minimum_view_size)
 	{
-		int middle = (rect.left + rect.right) / 2;
+		i32 middle = (rect.left + rect.right) / 2;
 
 		rect.left = middle - k_minimum_view_size / 2;
 		rect.right = middle + k_minimum_view_size / 2;
@@ -615,7 +615,7 @@ std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 	t_adv_map_point                map_point;
 	bool                           is_explored = false;
 	bool                           is_on_map = false;
-	int                            team = get_team_view();
+	i32                            team = get_team_view();
 	t_army*                        army = m_frame->get_selected_army();
 
 	map_point.level = get_view_level();
@@ -757,7 +757,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 
 	if (enemy->get_owner_number() >= 0)
 	{
-		int team;
+		i32 team;
 
 		if (army->get_owner_number() < 0)
 			team = -1;

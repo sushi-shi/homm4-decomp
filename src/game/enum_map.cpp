@@ -5,7 +5,7 @@
 #include <assert.h>
 
 // Never called.
-t_enum_map_base::t_enum_map_base(t_string_pair const* begin, t_string_pair const* end, int size)
+t_enum_map_base::t_enum_map_base(t_string_pair const* begin, t_string_pair const* end, i32 size)
 {
 	m_names.resize(size);
 	while (begin != end)
@@ -17,11 +17,11 @@ t_enum_map_base::t_enum_map_base(t_string_pair const* begin, t_string_pair const
 		m_values[name] = begin->value;
 		begin++;
 	}
-	for (int i = 0; i < size; i++)
+	for (i32 i = 0; i < size; i++)
 		assert(!m_names[i].empty());
 }
 
-t_enum_map_base::t_enum_map_base(t_char_ptr_pair const* begin, t_char_ptr_pair const* end, int size)
+t_enum_map_base::t_enum_map_base(t_char_ptr_pair const* begin, t_char_ptr_pair const* end, i32 size)
 {
 	m_names.resize(size);
 	while (begin != end)
@@ -33,7 +33,7 @@ t_enum_map_base::t_enum_map_base(t_char_ptr_pair const* begin, t_char_ptr_pair c
 		m_values[name] = begin->value;
 		begin++;
 	}
-	for (int i = 0; i < size; i++)
+	for (i32 i = 0; i < size; i++)
 		assert(!m_names[i].empty());
 }
 

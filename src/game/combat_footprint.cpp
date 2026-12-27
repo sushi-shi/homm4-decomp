@@ -12,13 +12,13 @@ t_combat_footprint::t_combat_footprint()
 {
 }
 
-t_combat_footprint::t_combat_footprint(int size)
+t_combat_footprint::t_combat_footprint(i32 size)
 {
-	int                         row;
-	int                         column;
-	int                         maximum;
-	int                         x;
-	int                         y;
+	i32                         row;
+	i32                         column;
+	i32                         maximum;
+	i32                         x;
+	i32                         y;
 	std::vector<bool>::iterator cell;
 
 	m_size = size;
@@ -28,12 +28,12 @@ t_combat_footprint::t_combat_footprint(int size)
 	y = 1 - size;
 	for (row = 0; row < size; row++)
 	{
-		int y_squared = y * y;
+		i32 y_squared = y * y;
 
 		x = 1 - size;
 		for (column = 0; column < size; column++)
 		{
-			int x_squared = x * x;
+			i32 x_squared = x * x;
 
 			*cell++ = y_squared + x_squared <= maximum;
 			x += 2;
@@ -44,8 +44,8 @@ t_combat_footprint::t_combat_footprint(int size)
 
 t_combat_footprint::t_combat_footprint(t_combat_footprint const& left, t_combat_footprint const& right)
 {
-	int                         left_size = left.get_size();
-	int                         right_size = right.get_size();
+	i32                         left_size = left.get_size();
+	i32                         right_size = right.get_size();
 	t_map_point_2d              position;
 	std::vector<bool>::iterator cell;
 
@@ -59,11 +59,11 @@ t_combat_footprint::t_combat_footprint(t_combat_footprint const& left, t_combat_
 	}
 }
 
-t_combat_footprint const& get_combat_footprint(int size)
+t_combat_footprint const& get_combat_footprint(i32 size)
 {
-	static std::map<int, t_combat_footprint> footprints;
+	static std::map<i32, t_combat_footprint> footprints;
 
-	std::map<int, t_combat_footprint>::iterator position;
+	std::map<i32, t_combat_footprint>::iterator position;
 
 	position = footprints.find(size);
 
@@ -80,8 +80,8 @@ bool t_combat_footprint::overlaps(t_map_point_2d const& position, t_combat_footp
 {
 	t_map_rect_2d  rect;
 	t_map_point_2d offset; // Unused
-	int            size = get_size();
-	int            other_size = other.get_size();
+	i32            size = get_size();
+	i32            other_size = other.get_size();
 	t_map_point_2d point;
 
 	rect.top_left.column = -position.column;
@@ -124,14 +124,14 @@ namespace
 {
 	struct t_footprint_key
 	{
-		t_footprint_key(int new_left_size, int new_right_size)
+		t_footprint_key(i32 new_left_size, i32 new_right_size)
 		{
 			left_size = new_left_size;
 			right_size = new_right_size;
 		}
 
-		int left_size;
-		int right_size;
+		i32 left_size;
+		i32 right_size;
 	};
 
 	inline bool operator<(t_footprint_key const& left, t_footprint_key const& right)
@@ -142,7 +142,7 @@ namespace
 	}
 }
 
-t_combat_footprint const& get_footprint_overlap(int left_size, int right_size)
+t_combat_footprint const& get_footprint_overlap(i32 left_size, i32 right_size)
 {
 	static std::map<t_footprint_key, t_combat_footprint> footprints;
 

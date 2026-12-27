@@ -37,7 +37,7 @@ t_adventure_event_spells_effect::t_adventure_event_spells_effect()
 	m_run_modal = false;
 }
 
-t_adventure_event_spells_effect::t_adventure_event_spells_effect(unsigned int army_id, k_spell_effects_event_id effect,
+t_adventure_event_spells_effect::t_adventure_event_spells_effect(u32 army_id, k_spell_effects_event_id effect,
                                                                  bool run_modal)
 	: t_adventure_event_base(k_adventure_event_spells_effect)
 {
@@ -94,10 +94,10 @@ void t_adventure_event_spells_effect::undo_event(t_adventure_map* map, t_saved_g
 {
 }
 
-bool t_adventure_event_spells_effect::read(std::streambuf& stream, int version)
+bool t_adventure_event_spells_effect::read(std::streambuf& stream, i32 version)
 {
 	m_army_id = read_adventure_global_id(stream);
-	m_effect = get<int>(stream);
+	m_effect = get<i32>(stream);
 	m_run_modal = get<bool>(stream);
 	return t_adventure_event_base::read(stream, version);
 }

@@ -41,7 +41,7 @@ void t_combat_ai_move_action::perform_move(t_battlefield& battlefield, t_map_poi
 		return;
 	}
 
-	int movement = actor.get_combat_movement();
+	i32 movement = actor.get_combat_movement();
 
 	if (path[0].cost <= movement)
 	{
@@ -54,9 +54,9 @@ void t_combat_ai_move_action::perform_move(t_battlefield& battlefield, t_map_poi
 	t_combat_path_point     path_point;
 	bool                    first = true;
 	double                  best_weight;
-	int                     turns = (path[0].cost + movement - 1) / movement;
-	unsigned int            limit = path[0].cost - (turns - 1) * movement;
-	int                     i = path.size();
+	i32                     turns = (path[0].cost + movement - 1) / movement;
+	u32            limit = path[0].cost - (turns - 1) * movement;
+	i32                     i = path.size();
 
 	while (i--)
 	{
@@ -118,15 +118,15 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_hide_in_castle_action(t_comb
 	t_map_point_2d          point;
 	t_map_point_2d          best_point;
 	bool                    found = false;
-	int                     best_cost;
-	int                     movement = creature.get_combat_movement();
-	int                     end_row = battlefield.get_castle_row() - battlefield.get_wall_thickness() - creature.get_footprint_size() - 4;
+	i32                     best_cost;
+	i32                     movement = creature.get_combat_movement();
+	i32                     end_row = battlefield.get_castle_row() - battlefield.get_wall_thickness() - creature.get_footprint_size() - 4;
 
 	for (point.row = 0; point.row < end_row; point.row++)
 	{
 		point.column = battlefield.get_row_start(point.row);
 
-		int end_column = battlefield.get_row_end(point.row);
+		i32 end_column = battlefield.get_row_end(point.row);
 
 		for (; point.column < end_column; point.column++)
 		{
@@ -139,7 +139,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_hide_in_castle_action(t_comb
 			if (data.is_tower)
 				continue;
 
-			int cost = data.cost;
+			i32 cost = data.cost;
 
 			if (cost > movement)
 				continue;
@@ -173,8 +173,8 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_tower_action(t_comba
 	t_map_point_2d                            point;
 	t_map_point_2d                            best_point;
 	bool                                      found = false;
-	int                                       best_cost;
-	int                                       half_size = creature.get_footprint_size() / 2;
+	i32                                       best_cost;
+	i32                                       half_size = creature.get_footprint_size() / 2;
 
 	for (; iter != end; ++iter)
 	{
@@ -194,7 +194,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_tower_action(t_comba
 		if (data.is_obstacle)
 			continue;
 
-		int cost = data.cost;
+		i32 cost = data.cost;
 
 		if (found && cost >= best_cost)
 			continue;
@@ -230,15 +230,15 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_wall_action(t_combat
 	t_map_point_2d          point;
 	t_map_point_2d          best_point;
 	bool                    found = false;
-	int                     best_cost;
-	int                     movement = creature.get_combat_movement(); // Never read
-	int                     end_row = battlefield.get_castle_row() - battlefield.get_wall_thickness() - creature.get_footprint_size();
+	i32                     best_cost;
+	i32                     movement = creature.get_combat_movement(); // Never read
+	i32                     end_row = battlefield.get_castle_row() - battlefield.get_wall_thickness() - creature.get_footprint_size();
 
 	for (point.row = creature.get_cell_position().row + 1; point.row < end_row; point.row++)
 	{
 		point.column = battlefield.get_row_start(point.row);
 
-		int end_column = battlefield.get_row_end(point.row);
+		i32 end_column = battlefield.get_row_end(point.row);
 
 		for (; point.column < end_column; point.column++)
 		{
@@ -251,7 +251,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_wall_action(t_combat
 			if (data.is_tower)
 				continue;
 
-			int cost = data.cost;
+			i32 cost = data.cost;
 
 			if (found)
 			{

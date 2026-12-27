@@ -13,7 +13,7 @@
 
 namespace
 {
-	int const k_block_size = 200;
+	i32 const k_block_size = 200;
 }
 
 t_adventure_events_create_caravan::t_adventure_events_create_caravan()
@@ -66,12 +66,12 @@ void t_adventure_events_create_caravan::undo_event(t_adventure_map* map, t_saved
 	}
 }
 
-bool t_adventure_events_create_caravan::read(std::streambuf& stream, int version)
+bool t_adventure_events_create_caravan::read(std::streambuf& stream, i32 version)
 {
 	if (!m_caravan->read(stream))
 		return false;
-	m_caravan_id = get<unsigned long>(stream);
-	m_caravan_version = get<unsigned short>(stream);
+	m_caravan_id = get<u32>(stream);
+	m_caravan_version = get<u16>(stream);
 	return t_adventure_event_base::read(stream, version);
 }
 

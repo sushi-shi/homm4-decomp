@@ -2,6 +2,7 @@
 #ifndef STATIONARY_COMBAT_OBJECT_H
 #define STATIONARY_COMBAT_OBJECT_H
 
+#include "fixed_ints.h"
 #include "abstract_combat_object.h"
 #include "cached_ptr.h"
 #include "combat_object_model_cache.h"
@@ -28,29 +29,29 @@ public:
 
 	virtual bool                 blocks_movement() const;
 	virtual bool                 can_be_attacked() const;
-	virtual void                 draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
-	                                            t_screen_point const& position) const;
-	virtual void                 draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
-	                                            t_screen_point const& position) const;
-	virtual void                 draw_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
-	                                     t_screen_point const& position) const;
-	virtual void                 draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const;
+	virtual void                 draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
+                                             t_screen_point const& position) const;
+	virtual void                 draw_shadow_to(u32 time, t_abstract_bitmap<u16>& bitmap,
+                                             t_screen_point const& position) const;
+	virtual void                 draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<u16>& bitmap,
+                                      t_screen_point const& position) const;
+	virtual void                 draw_to(u32 time, t_abstract_bitmap<u16>& bitmap, t_screen_point const& position) const;
 	virtual t_attackable_object* get_attackable_object();
 	virtual t_compound_object*   get_compound_object() const;
-	virtual int                  get_depth() const;
-	virtual int                  get_footprint_size() const;
-	virtual int                  get_height() const;
+	virtual i32                  get_depth() const;
+	virtual i32                  get_footprint_size() const;
+	virtual i32                  get_height() const;
 	virtual t_combat_object_type get_object_type() const;
 	virtual t_screen_rect        get_rect() const;
-	virtual t_screen_rect        get_rect(unsigned long time) const;
+	virtual t_screen_rect        get_rect(u32 time) const;
 	virtual t_screen_rect        get_shadow_rect() const;
-	virtual t_screen_rect        get_shadow_rect(unsigned long time) const;
+	virtual t_screen_rect        get_shadow_rect(u32 time) const;
 	virtual bool                 hinders_movement() const;
-	virtual bool                 hit_test(unsigned long time, t_screen_point const& point) const;
+	virtual bool                 hit_test(u32 time, t_screen_point const& point) const;
 	virtual bool                 is_animated() const;
 	virtual bool                 is_permanent() const;
 	virtual bool                 is_underlay() const;
-	virtual bool                 needs_redrawing(unsigned long old_time, unsigned long new_time) const;
+	virtual bool                 needs_redrawing(u32 old_time, u32 new_time) const;
 	virtual bool                 obscures_vision() const;
 	virtual void                 on_placed();
 	virtual void                 on_removed();
@@ -60,16 +61,16 @@ public:
 
 	bool            can_be_destroyed() const;
 	t_obstacle_type get_obstacle_type() const;
-	long            get_id() const
+	i32            get_id() const
 	{
 		return m_id;
 	}
-	int  get_frame() const
+	i32  get_frame() const
 	{
 		return m_frame;
 	}
 	void increment_frame();
-	void set_frame(int frame);
+	void set_frame(i32 frame);
 	void set_segment(t_counted_ptr<t_object_segment> segment)
 	{
 		m_segment = segment;
@@ -79,12 +80,12 @@ public:
 
 protected:
 	t_battlefield&                        m_battlefield;
-	int                                   m_frame;
+	i32                                   m_frame;
 	t_cached_ptr<t_compound_object_model> m_model;
 	std::string                           m_model_name;
 	t_counted_ptr<t_compound_object>      m_compound_object; // 0 for one that stands alone, such as a shadow
 	t_counted_ptr<t_object_segment>       m_segment;
-	unsigned long                         m_id; // names it for the other player of a network game
+	u32                         m_id; // names it for the other player of a network game
 };
 
 #endif

@@ -35,7 +35,7 @@
 
 namespace
 {
-	int const k_version = 2;
+	i32 const k_version = 2;
 
 	t_object_registration<t_adv_blacksmith> const k_registration(k_adv_object_blacksmith);
 	t_object_registration<t_adv_conservatory> const k_conservatory_registration(k_adv_object_conservatory);
@@ -70,14 +70,14 @@ void t_adv_blacksmith_base::activate_trigger(t_army* army, t_adv_map_point const
 	frame->update_funds();
 }
 
-int t_adv_blacksmith_base::get_version() const
+i32 t_adv_blacksmith_base::get_version() const
 {
 	return k_version;
 }
 
-bool t_adv_blacksmith_base::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_blacksmith_base::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	int i;
+	i32 i;
 
 	if (version < 1)
 		return true;
@@ -85,19 +85,19 @@ bool t_adv_blacksmith_base::read(std::streambuf& stream, t_qualified_adv_object_
 	for (i = 0; i < k_potion_count; i++)
 	{
 		if (version < 2)
-			m_potions[i] = get_default_artifact(static_cast<t_artifact_type>(get<unsigned long>(stream)));
+			m_potions[i] = get_default_artifact(static_cast<t_artifact_type>(get<u32>(stream)));
 		else if (!m_potions[i].read(stream))
 			return false;
 	}
 	for (i = 0; i < k_item_count; i++)
 	{
 		if (version < 2)
-			m_items[i] = get_default_artifact(static_cast<t_artifact_type>(get<unsigned long>(stream)));
+			m_items[i] = get_default_artifact(static_cast<t_artifact_type>(get<u32>(stream)));
 		else if (!m_items[i].read(stream))
 			return false;
 	}
 	if (version < 2)
-		m_weapons[0] = get_default_artifact(static_cast<t_artifact_type>(get<unsigned long>(stream)));
+		m_weapons[0] = get_default_artifact(static_cast<t_artifact_type>(get<u32>(stream)));
 	else if (!m_weapons[0].read(stream))
 		return false;
 	return m_visited.read(stream);
@@ -112,7 +112,7 @@ void t_adv_blacksmith_base::place(t_adventure_map& map, t_adv_map_point const& p
 
 bool t_adv_blacksmith_base::write(std::streambuf& stream) const
 {
-	int i;
+	i32 i;
 
 	t_single_use_object::write(stream);
 	for (i = 0; i < k_potion_count; i++)
@@ -135,8 +135,8 @@ void t_adv_blacksmith_base::right_click(t_mouse_event const& event, t_adventure_
 	std::string             text;
 	t_hero_keyword_replacer replacer;
 	t_artifact              artifact; // Unused: the game constructs it
-	int                     player_number = get_map()->get_local_player_number();
-	int                     i;
+	i32                     player_number = get_map()->get_local_player_number();
+	i32                     i;
 	t_skill_mastery         information_level = get_information_level();
 
 	if (information_level >= k_mastery_basic)
@@ -163,12 +163,12 @@ void t_adv_blacksmith_base::visit(t_hero* hero)
 
 // Never called: the numbers of the artifacts, ordered by what a hero of the
 // army gets for the price.
-void t_adv_blacksmith_base::calculate_purchase_options(std::map<float, int>& options, t_creature_array const& army) const
+void t_adv_blacksmith_base::calculate_purchase_options(std::map<float, i32>& options, t_creature_array const& army) const
 {
 	float value;
-	int   index;
-	int   i;
-	int   j;
+	i32   index;
+	i32   i;
+	i32   j;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -179,26 +179,26 @@ void t_adv_blacksmith_base::calculate_purchase_options(std::map<float, int>& opt
 		for (j = 0; j < k_potion_count; j++)
 		{
 			t_artifact_value_query query(&army, hero, m_potions[j].get_icon());
-			int                    cost = get_artifact_cost(m_potions[j]);
+			i32                    cost = get_artifact_cost(m_potions[j]);
 
 			if ((value = ai_value_of_artifact(query) / cost) > 0.0f)
-				options.insert(std::map<float, int>::value_type(value, j));
+				options.insert(std::map<float, i32>::value_type(value, j));
 		}
 		for (j = 0; j < k_item_count; j++)
 		{
 			t_artifact_value_query query(&army, hero, m_items[j].get_icon());
-			int                    cost = get_artifact_cost(m_items[j]);
+			i32                    cost = get_artifact_cost(m_items[j]);
 
 			if ((value = ai_value_of_artifact(query) / cost) > 0.0f)
 			{
 				index = j + k_potion_count;
-				options.insert(std::map<float, int>::value_type(value, index));
+				options.insert(std::map<float, i32>::value_type(value, index));
 			}
 		}
 	}
 }
 
-float t_adv_blacksmith_base::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_blacksmith_base::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	return 0;
 }
@@ -244,9 +244,9 @@ void t_adv_blacksmith::create_items_list()
 
 	std::vector<bool>     used;
 	t_artifact_set const& allowed = m_map->get_allowed_artifacts();
-	int                   count;
-	int                   i;
-	int                   choice;
+	i32                   count;
+	i32                   i;
+	i32                   choice;
 
 	used.resize(potion_vector.size(), false);
 	count = 0;
@@ -315,7 +315,7 @@ t_adv_conservatory::t_adv_conservatory(std::string const& model_name)
 
 bool t_adv_conservatory::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > 1)
 		return false;
@@ -350,7 +350,7 @@ void t_adv_conservatory::create_items_list()
 	t_town_type                       alignment = static_cast<t_town_type>(get_major_subtype());
 	t_artifact*                       item;
 	t_spell                           spell;
-	int                               i;
+	i32                               i;
 
 	for (i = 0; i < k_conservatory_level_count; i++)
 		spells[i].reset();
@@ -367,7 +367,7 @@ void t_adv_conservatory::create_items_list()
 	item = m_potions;
 	for (i = 0; i < k_conservatory_level_count; i++)
 	{
-		int                        count = 0;
+		i32                        count = 0;
 		std::bitset<k_spell_count> choices = spells[i] & allowed_spells;
 
 		if (k_conservatory_spell_counts[i] > choices.count())
@@ -394,7 +394,7 @@ void t_adv_conservatory::create_items_list()
 			}
 		}
 
-		int remaining = choices.count();
+		i32 remaining = choices.count();
 
 		while (count < k_conservatory_spell_counts[i])
 		{
@@ -408,7 +408,7 @@ void t_adv_conservatory::create_items_list()
 				for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 				{
 					if (get_spell_alignment(spell) == alignment && is_teachable(spell)
-					    && get_spell_level(spell) == i + 1 && !taken[spell])
+         && get_spell_level(spell) == i + 1 && !taken[spell])
 						choices.set(spell);
 				}
 				remaining = choices.count();
@@ -416,7 +416,7 @@ void t_adv_conservatory::create_items_list()
 					break;
 			}
 #endif
-			int number = random(remaining);
+			i32 number = random(remaining);
 
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 			{
@@ -451,7 +451,7 @@ t_adv_random_conservatory::t_adv_random_conservatory(std::string const& model_na
 
 bool t_adv_random_conservatory::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > 2)
 		return false;
@@ -473,7 +473,7 @@ bool t_adv_random_conservatory::read_from_map(std::streambuf& stream, t_progress
 	return true;
 }
 
-bool t_adv_random_conservatory::preplacement(t_adventure_map& map, int pass)
+bool t_adv_random_conservatory::preplacement(t_adventure_map& map, i32 pass)
 {
 	if (t_stationary_adventure_object::preplacement(map, pass))
 		return true;

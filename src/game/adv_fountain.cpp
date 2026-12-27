@@ -31,7 +31,7 @@ namespace
 	// 25, see t_hero::get_hit_points and get_damage_low.
 	float ai_additional_hit_point_value(t_hero const* hero)
 	{
-		int amount = hero->get_hit_points() * 0.2f;
+		i32 amount = hero->get_hit_points() * 0.2f;
 
 		if (amount < 12)
 			amount = 12;
@@ -79,10 +79,10 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 	bool                          has_heroes = false;
 	bool                          is_new = false;
 	bool                          has_icons = false;
-	int                           type = get_type().major_subtype();
+	i32                           type = get_type().major_subtype();
 	t_creature_array&             creatures = army->get_creatures();
 	t_counted_ptr<t_basic_dialog> dialog;
-	int                           i;
+	i32                           i;
 
 	dialog = new t_basic_dialog(0);
 	dialog->set_title(get_name());
@@ -161,11 +161,11 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 	play_music(music);
 }
 
-float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
-	int   type = get_type().major_subtype();
+	i32   type = get_type().major_subtype();
 	float result = 0.0f;
-	int   i;
+	i32   i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{

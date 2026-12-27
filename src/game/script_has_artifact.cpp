@@ -34,8 +34,8 @@ bool t_script_has_artifact::evaluate(t_expression_context_town const& context) c
 	if (m_is_player_target)
 	{
 		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, context.object,
-		                                                 context.army != 0 ? context.army->get_owner() : 0,
-		                                                 context.other_player);
+                                                   context.army != 0 ? context.army->get_owner() : 0,
+                                                   context.other_player);
 
 		return do_evaluate(player);
 	}
@@ -92,7 +92,7 @@ bool t_script_has_artifact::do_evaluate(t_creature_stack const* stack) const
 	if (stack == 0)
 		return false;
 
-	int i;
+	i32 i;
 
 	for (i = 0; i < stack->get_backpack_count(); i++)
 	{
@@ -113,7 +113,7 @@ bool t_script_has_artifact::do_evaluate(t_creature_array const* army) const
 {
 	if (army == 0)
 		return false;
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const* stack = &(*army)[i];
 
@@ -133,9 +133,9 @@ bool t_script_has_artifact::do_evaluate(t_player const* player) const
 	if (armies == 0)
 		return false;
 
-	int count = armies->size();
+	i32 count = armies->size();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		t_counted_ptr<t_army> army = (*armies)[i];
 
@@ -147,7 +147,7 @@ bool t_script_has_artifact::do_evaluate(t_player const* player) const
 	return false;
 }
 
-bool t_script_has_artifact::read(std::streambuf& stream, int version)
+bool t_script_has_artifact::read(std::streambuf& stream, i32 version)
 {
 	if (!t_abstract_script_boolean_expression::read(stream, version))
 		return false;
@@ -159,11 +159,11 @@ bool t_script_has_artifact::read(std::streambuf& stream, int version)
 	return m_artifact.read(stream);
 }
 
-bool t_script_has_artifact::read_from_map(std::streambuf& stream, int version)
+bool t_script_has_artifact::read_from_map(std::streambuf& stream, i32 version)
 {
 	bool valid;
 
-	m_is_player_target = get<unsigned char>(stream) != 0;
+	m_is_player_target = get<u8>(stream) != 0;
 	if (m_is_player_target)
 		valid = read_script_target_from_map(stream, version, m_target.player);
 	else

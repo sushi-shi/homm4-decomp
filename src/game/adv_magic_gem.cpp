@@ -74,7 +74,7 @@ void t_adv_magic_gem::activate_trigger(t_army* army, t_adv_map_point const& poin
 	std::vector<t_hero*> heroes;
 	bool                 has_heroes = false;
 	float                best_value = 0.0f;
-	int                  i;
+	i32                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -129,22 +129,22 @@ void t_adv_magic_gem::activate_trigger(t_army* army, t_adv_map_point const& poin
 	play_music(music);
 }
 
-bool t_adv_magic_gem::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_magic_gem::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	m_type = static_cast<t_magic_gem_type>(get<int>(stream));
+	m_type = static_cast<t_magic_gem_type>(get<i32>(stream));
 	return true;
 }
 
 bool t_adv_magic_gem::write(std::streambuf& stream) const
 {
-	put<int>(stream, m_type);
+	put<i32>(stream, m_type);
 	return true;
 }
 
-float t_adv_magic_gem::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_magic_gem::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	float best_value = 0.0f;
-	int   i;
+	i32   i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{

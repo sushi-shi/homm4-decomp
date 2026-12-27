@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "handler.h"
 #include "idle_processor.h"
@@ -18,7 +19,7 @@ public:
 
 	virtual void        adventure_event_finished(t_adventure_event_base* event);
 	virtual std::string get_cannot_act_text() const = 0; // for a player who tries to act meanwhile
-	virtual int         get_player_number() const = 0;   // whose turn is shown
+	virtual i32         get_player_number() const = 0;   // whose turn is shown
 	virtual bool        can_be_stopped() const = 0;
 	virtual bool        is_playing() const = 0;
 	virtual bool        can_be_paused() const = 0;

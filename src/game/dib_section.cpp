@@ -7,8 +7,8 @@
 #include <assert.h>
 
 // Never called: the campaign editor uses it.
-void construct_dib_section(int width, int height, unsigned int pixel_size, HBITMAP& handle, void*& data_ptr,
-                           int& pitch)
+void construct_dib_section(i32 width, i32 height, u32 pixel_size, HBITMAP& handle, void*& data_ptr,
+                           i32& pitch)
 {
 	assert(width > 0);
 	assert(height > 0);
@@ -32,14 +32,14 @@ void construct_dib_section(int width, int height, unsigned int pixel_size, HBITM
 
 	handle = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &data_ptr, 0, 0);
 
-	int bytes_per_line = width * pixel_size;
+	i32 bytes_per_line = width * pixel_size;
 
 	pitch = bytes_per_line + 3;
 	pitch -= pitch & 3;
 }
 
-void construct_dib_section16(int width, int height, int red_mask, int green_mask, int blue_mask, HBITMAP& handle,
-                             void*& data_ptr, int& pitch)
+void construct_dib_section16(i32 width, i32 height, i32 red_mask, i32 green_mask, i32 blue_mask, HBITMAP& handle,
+                             void*& data_ptr, i32& pitch)
 {
 	assert(width > 0);
 	assert(height > 0);
@@ -65,7 +65,7 @@ void construct_dib_section16(int width, int height, int red_mask, int green_mask
 
 	handle = CreateDIBSection(dc, reinterpret_cast<BITMAPINFO*>(&header), DIB_RGB_COLORS, &data_ptr, 0, 0);
 
-	int bytes_per_line = width * sizeof(unsigned short) + 3;
+	i32 bytes_per_line = width * sizeof(u16) + 3;
 
 	pitch = bytes_per_line - (bytes_per_line & 3);
 }

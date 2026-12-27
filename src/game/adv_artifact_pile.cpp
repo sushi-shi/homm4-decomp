@@ -19,7 +19,7 @@
 
 namespace
 {
-	int const k_version = 0;
+	i32 const k_version = 0;
 
 	t_object_registration<t_adv_artifact_pile> k_registration(k_adv_object_artifact_pile);
 
@@ -75,7 +75,7 @@ void t_adv_artifact_pile::add_player(t_player* player)
 {
 	if (player != 0)
 	{
-		int team = player->get_team();
+		i32 team = player->get_team();
 
 		if (m_visible_to.size() <= team)
 			m_visible_to.resize(team + 1);
@@ -83,7 +83,7 @@ void t_adv_artifact_pile::add_player(t_player* player)
 	}
 }
 
-int t_adv_artifact_pile::get_version() const
+i32 t_adv_artifact_pile::get_version() const
 {
 	return k_version;
 }
@@ -93,13 +93,13 @@ bool t_adv_artifact_pile::is_deleted_by_deletion_marker() const
 	return false;
 }
 
-bool t_adv_artifact_pile::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_artifact_pile::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 0 || version > k_version)
 		return false;
 	m_artifacts.clear();
 
-	int count = get<unsigned short>(stream);
+	i32 count = get<u16>(stream);
 
 	while (count != 0)
 	{
@@ -113,7 +113,7 @@ bool t_adv_artifact_pile::read(std::streambuf& stream, t_qualified_adv_object_ty
 	return true;
 }
 
-bool t_adv_artifact_pile::is_visible_to(int team) const
+bool t_adv_artifact_pile::is_visible_to(i32 team) const
 {
 	if (!get_enable_shroud())
 		return true;
@@ -135,7 +135,7 @@ bool t_adv_artifact_pile::can_be_hidden() const
 
 bool t_adv_artifact_pile::write(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, m_artifacts.size());
+	put<u16>(stream, m_artifacts.size());
 	for (t_artifact_list::const_iterator artifact = m_artifacts.begin(); artifact != m_artifacts.end(); ++artifact)
 	{
 		if (!artifact->write(stream))
@@ -153,11 +153,11 @@ bool t_adv_artifact_pile::is_good_creation_point(t_adv_map_point point, t_counte
 		return false;
 
 	t_adventure_tile const& tile = (*map)[point];
-	int                     count = tile.get_intersecting_object_count();
+	i32                     count = tile.get_intersecting_object_count();
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
-		int                 id = tile.get_intersecting_object_id(i);
+		i32                 id = tile.get_intersecting_object_id(i);
 		t_adventure_object& object = map->get_adv_object(id);
 
 		if (object.get_position() == point)
@@ -246,7 +246,7 @@ void t_adv_artifact_pile::drop_graveyard_artifacts(t_creature_array& army, t_pla
 	t_artifact_list artifacts;
 	t_army          graveyard;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 		army[i].redistribute_artifacts(graveyard, artifacts);
 	if (!artifacts.empty())
 	{

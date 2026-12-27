@@ -14,8 +14,8 @@ class t_idle_list : public std::list<t_idle_processor*>, public t_counted_object
 namespace
 {
 
-unsigned long const k_minimum_delay = 20;
-unsigned long const k_wait_without_processors = 10;
+u32 const k_minimum_delay = 20;
+u32 const k_wait_without_processors = 10;
 
 t_counted_ptr<t_idle_list> get_active_idle_processor_ptrs()
 {
@@ -33,16 +33,16 @@ t_counted_ptr<t_idle_list> get_running_processors()
 
 }
 
-unsigned long t_idle_processor::run()
+u32 t_idle_processor::run()
 {
 	t_idle_list& active_processors = *get_active_idle_processor_ptrs();
 
 	if (active_processors.empty())
 		return k_wait_without_processors;
 
-	unsigned long     time = get_time();
+	u32     time = get_time();
 	t_idle_processor* processor = active_processors.front();
-	long              delay = elapsed_time(processor->get_next_time(), time);
+	i32              delay = elapsed_time(processor->get_next_time(), time);
 
 	if (delay > 0)
 	{
@@ -71,7 +71,7 @@ unsigned long t_idle_processor::run()
 	return 0;
 }
 
-t_idle_processor::t_idle_processor(unsigned long suspend_count, unsigned long delay)
+t_idle_processor::t_idle_processor(u32 suspend_count, u32 delay)
 	: m_suspend_count(suspend_count)
 {
 	m_active_processors = get_active_idle_processor_ptrs();
@@ -133,7 +133,7 @@ void t_idle_processor::remove()
 	m_position = 0;
 }
 
-void t_idle_processor::set_next_time(unsigned long time)
+void t_idle_processor::set_next_time(u32 time)
 {
 	remove();
 	m_next_time = time;
@@ -157,7 +157,7 @@ void t_idle_processor::suspend_idle_processing()
 		remove();
 }
 
-t_idle_processor_no_delay::t_idle_processor_no_delay(unsigned long suspend_count)
+t_idle_processor_no_delay::t_idle_processor_no_delay(u32 suspend_count)
 	: t_idle_processor(suspend_count, 0)
 {
 	m_delay = 0;

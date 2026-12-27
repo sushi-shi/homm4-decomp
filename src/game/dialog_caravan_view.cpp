@@ -68,7 +68,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	}
 	else
 	{
-		int                           player_number = m_map.get_local_player_number();
+		i32                           player_number = m_map.get_local_player_number();
 		t_player&                     player = m_map.get_local_player();
 		t_caravan_set const&          caravans = player.get_caravans();
 		t_caravan_set::const_iterator caravan;
@@ -109,7 +109,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	layer = m_bitmaps->find("title");
 
 	t_text_window* title_window = new t_text_window(get_font(20), layer->get_rect(), background, title,
-	                                                t_pixel_24(0, 0, 0));
+                                                 t_pixel_24(0, 0, 0));
 
 	title_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	title_window->set_justification(k_justify_center);
@@ -118,7 +118,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 		layer = m_bitmaps->find("scrollbar");
 
 		t_scrollbar* scrollbar = new t_scrollbar(layer->get_rect().top_left(), layer->get_rect().height(), background, 0,
-		                                         m_caravans.size() - k_visible_count, true);
+                                           m_caravans.size() - k_visible_count, true);
 
 		scrollbar->set_handler(bound_handler(*this, &t_dialog_caravan_view::scroll));
 		scrollbar->set_page_size(k_visible_count);
@@ -133,7 +133,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	set_help(title_window, help, "close");
 	m_position = 0;
 
-	int count = minimum<unsigned int>(k_visible_count, m_caravans.size());
+	i32 count = minimum<u32>(k_visible_count, m_caravans.size());
 
 	layer = m_bitmaps->find("caravan_1");
 
@@ -164,7 +164,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	t_bitmap_layer* rings_background = m_bitmaps->find("rings_background");
 	t_bitmap_layer* location_scroll = m_bitmaps->find("location_scroll");
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 	{
 		t_screen_point point;
 
@@ -202,7 +202,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 		m_visible_caravans[i].creatures = new t_creature_info_window(point + rings_offset, 0, k_skill_mastery_count,
 		                                               t_creature_info_window::k_layout_single, background);
 
-		t_handler_2<t_creature_info_window*, int> handler =
+		t_handler_2<t_creature_info_window*, i32> handler =
 			add_3rd_argument(bound_handler(*this, &t_dialog_caravan_view::selection_changed), i);
 
 		m_visible_caravans[i].creatures->set_select_handler(handler);
@@ -216,7 +216,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	return true;
 }
 
-void t_dialog_caravan_view::add_caravans_for_town(t_town* town, int excluded_player)
+void t_dialog_caravan_view::add_caravans_for_town(t_town* town, i32 excluded_player)
 {
 	t_caravan_set::iterator caravan = m_map.get_caravans().get_lower_bound_of_destination(town);
 	t_caravan_set::iterator end = m_map.get_caravans().end();
@@ -240,31 +240,31 @@ void t_dialog_caravan_view::close_dialog()
 		close();
 }
 
-void t_dialog_caravan_view::scroll(t_scrollbar* scrollbar, int position)
+void t_dialog_caravan_view::scroll(t_scrollbar* scrollbar, i32 position)
 {
 	assert(m_caravans.size() <= k_visible_count || position + k_visible_count <= m_caravans.size());
 	m_position = position;
 
-	int count = minimum<unsigned int>(k_visible_count, m_caravans.size());
+	i32 count = minimum<u32>(k_visible_count, m_caravans.size());
 
-	for (int i = 0; i < count; i++)
+	for (i32 i = 0; i < count; i++)
 		update_visible(i);
 }
 
-void t_dialog_caravan_view::selection_changed(t_creature_info_window* window, int slot, int index)
+void t_dialog_caravan_view::selection_changed(t_creature_info_window* window, i32 slot, i32 index)
 {
 	if (slot == -1)
 		return;
-	for (int i = 0; i < k_visible_count; i++)
+	for (i32 i = 0; i < k_visible_count; i++)
 	{
 		if (i != index && m_visible_caravans[i].creatures.get() != 0)
 			m_visible_caravans[i].creatures->select_creature(-1);
 	}
 }
 
-void t_dialog_caravan_view::update_visible(int index)
+void t_dialog_caravan_view::update_visible(i32 index)
 {
-	int number = m_position + index;
+	i32 number = m_position + index;
 
 	assert(number < m_caravans.size());
 
@@ -272,7 +272,7 @@ void t_dialog_caravan_view::update_visible(int index)
 		return;
 
 	t_caravan const* caravan = m_caravans[number];
-	int              owner_number = caravan->get_owner_number(); // Never read
+	i32              owner_number = caravan->get_owner_number(); // Never read
 	t_player*        owner = caravan->get_owner();
 	t_bitmap_layer*  layer = m_banners->find(k_player_color_keyword[owner->get_color()]);
 
@@ -299,8 +299,8 @@ void t_dialog_caravan_view::update_visible(int index)
 		return;
 	}
 
-	int today = m_frame->get_displayed_day();
-	int days = caravan->get_arrival_day() - today;
+	i32 today = m_frame->get_displayed_day();
+	i32 days = caravan->get_arrival_day() - today;
 
 	if (days == 0)
 	{

@@ -25,17 +25,17 @@ t_image_buffer& t_image_buffer::operator=(t_image_buffer const& other)
 	return *this;
 }
 
-t_image_buffer::t_image_buffer(int width, int height)
-	: m_bitmap(new t_dib_section<unsigned short>(width, height, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask))
+t_image_buffer::t_image_buffer(i32 width, i32 height)
+	: m_bitmap(new t_dib_section<u16>(width, height, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask))
 {
 }
 
-t_dib_section<unsigned short> const* t_image_buffer::get_dib_section() const
+t_dib_section<u16> const* t_image_buffer::get_dib_section() const
 {
 	return m_bitmap.get();
 }
 
-t_abstract_bitmap<unsigned short>* t_image_buffer::get_bitmap() const
+t_abstract_bitmap<u16>* t_image_buffer::get_bitmap() const
 {
 	return m_bitmap.get();
 }

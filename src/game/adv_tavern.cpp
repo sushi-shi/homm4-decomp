@@ -36,8 +36,8 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 {
 	t_counted_ptr<t_hire_hero_dialog> dialog;
 	t_player*                         player = army->get_owner();
-	int                               costs[k_hero_class_basic_count];
-	int                               gold = player->get_funds()[k_gold];
+	i32                               costs[k_hero_class_basic_count];
+	i32                               gold = player->get_funds()[k_gold];
 
 	get_hero_hiring_cost(k_town_none, costs);
 	if (m_is_empty)
@@ -106,13 +106,13 @@ void t_adv_tavern::process_new_day()
 bool t_adv_tavern::write(std::streambuf& stream) const
 {
 	put<bool>(stream, m_is_empty);
-	put<unsigned char>(stream, m_day_count);
+	put<u8>(stream, m_day_count);
 	return true;
 }
 
-bool t_adv_tavern::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_tavern::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	m_is_empty = get<bool>(stream);
-	m_day_count = get<unsigned char>(stream);
+	m_day_count = get<u8>(stream);
 	return true;
 }

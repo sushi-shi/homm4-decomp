@@ -11,6 +11,7 @@
 #include <assert.h>
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "script_action_type.h"
 #include "script_context.h"
@@ -29,52 +30,52 @@ public:
 	}
 
 	// These read an action of any type; 0 if the file is wrong.
-	static t_counted_ptr<t_abstract_script_action> reconstruct(std::streambuf& stream, int version);
+	static t_counted_ptr<t_abstract_script_action> reconstruct(std::streambuf& stream, i32 version);
 	static t_counted_ptr<t_abstract_script_action> reconstruct_from_map(std::streambuf& stream);
-	static t_counted_ptr<t_abstract_script_action> reconstruct_from_map(std::streambuf& stream, int version);
+	static t_counted_ptr<t_abstract_script_action> reconstruct_from_map(std::streambuf& stream, i32 version);
 
 	// An action that removes the object with the script leaves this flag for its caller.
 	static void clear_removal();
 	static void flag_for_removal();
 	static bool pending_removal();
 
-	static int get_version();
+	static i32 get_version();
 
 	virtual t_counted_ptr<t_abstract_script_action> clone() const = 0;
 	virtual t_script_action_type                    get_type() const = 0;
-	virtual bool                                    read(std::streambuf& stream, int version) = 0;
-	virtual bool                                    read_from_map(std::streambuf& stream, int version) = 0;
+	virtual bool                                    read(std::streambuf& stream, i32 version) = 0;
+	virtual bool                                    read_from_map(std::streambuf& stream, i32 version) = 0;
 	virtual bool                                    write(std::streambuf& stream) const = 0;
 
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
 	virtual void execute(t_script_context_hero const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
 	virtual void execute(t_script_context_town const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
 	virtual void execute(t_script_context_object const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
 	virtual void execute(t_script_context_army const&                      context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
 	virtual void execute(t_script_context_global const&                    context,
-	                     t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
+                      t_counted_ptr<t_script_action_execution_context>& execution) const = 0;
 	virtual void finish_execute(t_counted_ptr<t_script_action_execution_context> execution) const;
 
 	// With these an action that holds others can call their protected functions.
 	static void add_icons(t_abstract_script_action const& action, t_basic_dialog* dialog,
-	                      t_counted_ptr<t_script_action_execution_context> execution);
+                       t_counted_ptr<t_script_action_execution_context> execution);
 	static void execute(t_abstract_script_action const& action, t_script_context_hero const& context,
-	                    t_counted_ptr<t_script_action_execution_context>& execution);
+                     t_counted_ptr<t_script_action_execution_context>& execution);
 	static void execute(t_abstract_script_action const& action, t_script_context_town const& context,
-	                    t_counted_ptr<t_script_action_execution_context>& execution);
+                     t_counted_ptr<t_script_action_execution_context>& execution);
 	static void execute(t_abstract_script_action const& action, t_script_context_object const& context,
-	                    t_counted_ptr<t_script_action_execution_context>& execution);
+                     t_counted_ptr<t_script_action_execution_context>& execution);
 	static void execute(t_abstract_script_action const& action, t_script_context_army const& context,
-	                    t_counted_ptr<t_script_action_execution_context>& execution);
+                     t_counted_ptr<t_script_action_execution_context>& execution);
 	static void execute(t_abstract_script_action const& action, t_script_context_global const& context,
-	                    t_counted_ptr<t_script_action_execution_context>& execution);
+                     t_counted_ptr<t_script_action_execution_context>& execution);
 	static void finish_execute(t_abstract_script_action const&                  action,
-	                           t_counted_ptr<t_script_action_execution_context> execution);
+                            t_counted_ptr<t_script_action_execution_context> execution);
 
 public:
 	void execute(t_script_context_hero const& context) const;

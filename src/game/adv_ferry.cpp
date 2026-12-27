@@ -36,7 +36,7 @@ void t_adv_ferry::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	std::vector<t_counted_const_ptr<t_adv_ferry> > exits;
 	t_level_map_point_2d_list                      points;
 	std::vector<std::string>                       names;
-	unsigned int                                   i;
+	u32                                   i;
 
 	for (i = 0; i < ferries.size(); i++)
 	{
@@ -76,7 +76,7 @@ void t_adv_ferry::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	dialog->run_modal();
 	play_music(music);
 
-	int selected = dialog->get_selected_exit();
+	i32 selected = dialog->get_selected_exit();
 
 	if (selected == -1)
 		return;

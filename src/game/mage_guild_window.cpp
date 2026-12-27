@@ -28,8 +28,8 @@
 
 #include <algorithm>
 
-int const k_spell_level_count = 5;
-int const k_guild_column_count = 3; // the town's own alignment, then the two of the library
+i32 const k_spell_level_count = 5;
+i32 const k_guild_column_count = 3; // the town's own alignment, then the two of the library
 
 namespace
 {
@@ -66,7 +66,7 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	t_screen_rect   rect;
 	t_bitmap_layer* layer;
 	t_window*       window;
-	int             i;
+	i32             i;
 	// Ours, not proven.
 	t_button*       button;
 
@@ -82,7 +82,7 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	rect = get_parent()->get_client_rect();
 	if (rect.width() >= 1024)
 	{
-		int index = town->get_type() * 2;
+		i32 index = town->get_type() * 2;
 
 		if (rect.width() > 1024)
 			index++;
@@ -208,11 +208,11 @@ void t_mage_guild_window::create_labels()
 	t_bitmap_layer* layer;
 	t_window*       window;
 	t_text_window*  text_window;
-	int             level;
+	i32             level;
 
 	for (level = 1; level <= k_spell_level_count; level++)
 	{
-		int index = 0;
+		i32 index = 0;
 
 		index = level;
 		if (level == 3)
@@ -224,7 +224,7 @@ void t_mage_guild_window::create_labels()
 		window = new t_bitmap_layer_window(layer, origin, m_index_window);
 		window->set_visible(false);
 
-		int page = 0;
+		i32 page = 0;
 
 		if (level > 2)
 			page = 1;
@@ -269,20 +269,20 @@ void t_mage_guild_window::create_hero_icons()
 	rect = m_frame_bitmaps->find("hero_portrait")->get_rect();
 	portrait_origin = rect.top_left() - origin;
 	text_rect = m_frame_bitmaps->find("hero_text")->get_rect() - origin;
-	for (int i = 0; i < k_hero_window_count; i++)
+	for (i32 i = 0; i < k_hero_window_count; i++)
 	{
 		rect = m_bitmaps->find(format_string("hero_frame_%i", i + 1))->get_rect();
 		m_hero_windows[i].portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(),
-		                                                             portrait_origin + rect.top_left(), m_detail_window, false);
+                                                               portrait_origin + rect.top_left(), m_detail_window, false);
 		m_hero_windows[i].frame = new t_bitmap_layer_window(layer, rect.top_left(), m_detail_window, false);
 		m_hero_windows[i].text = new t_text_window(get_font(16), text_rect + rect.top_left(), m_detail_window, "",
-		                                           t_pixel_24(0, 0, 0));
+                                             t_pixel_24(0, 0, 0));
 		m_hero_windows[i].text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	}
 }
 
 // The place of a spell on the two pages of the index.
-static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3] =
+static i32 const k_spell_positions[k_spell_level_count][k_guild_column_count][3] =
 {
 	{{1, 2, 3}, {4, 5, 0}, {6, 7, 0}},
 	{{1, 2, 3}, {4, 5, 0}, {6, 7, 0}},
@@ -295,7 +295,7 @@ void t_mage_guild_window::create_spell_icons()
 {
 	t_town_type     town_type = m_town->get_type(); // Never read: for the message below
 	std::string     layer_name;
-	int             column_counts[k_spell_level_count][k_guild_column_count];
+	i32             column_counts[k_spell_level_count][k_guild_column_count];
 	t_screen_rect   rect;
 	t_screen_rect   spell_background_rect;
 	t_screen_rect   name_rect;
@@ -305,11 +305,11 @@ void t_mage_guild_window::create_spell_icons()
 	t_window*       window;
 	t_spell         spell;
 	t_town_type     alignment;
-	int             level;
-	int             column;
-	int             index;
-	int             position;
-	int             i;
+	i32             level;
+	i32             column;
+	i32             index;
+	i32             position;
+	i32             i;
 
 	memset(column_counts, 0, sizeof(column_counts));
 	rect = m_bitmaps->find("level_1_frame_1")->get_rect();
@@ -336,7 +336,7 @@ void t_mage_guild_window::create_spell_icons()
 		{
 			assert(false);
 			DEBUG_MESSAGE(format_string("Could not find layer %s for a spell of %s in a town of %s\n",
-			                            layer_name.c_str(), k_town_keyword[alignment], k_town_keyword[town_type]).c_str());
+                               layer_name.c_str(), k_town_keyword[alignment], k_town_keyword[town_type]).c_str());
 			continue;
 		}
 		rect = layer->get_rect();
@@ -344,7 +344,7 @@ void t_mage_guild_window::create_spell_icons()
 		window = new t_bitmap_layer_window(frame, rect.top_left(), m_index_window, false);
 		window->set_visible(false);
 
-		int page = 0;
+		i32 page = 0;
 
 		if (level > 2)
 			page = 1;
@@ -367,7 +367,7 @@ void t_mage_guild_window::create_spell_icons()
 
 		t_text_window* text_window
 			= new t_text_window(get_font(14), name_rect + rect.top_left() + t_screen_point(0, 0), m_index_window,
-			                    get_spell_name(spell), t_pixel_24(0, 0, 0));
+                       get_spell_name(spell), t_pixel_24(0, 0, 0));
 
 		text_window->set_center_horizontal();
 		text_window->set_center_vertical();
@@ -501,7 +501,7 @@ void t_mage_guild_window::spell_click(t_button* button, t_spell spell)
 	m_description->set_text(text);
 
 	t_screen_rect rect = m_description->get_screen_rect();
-	int           height = m_description->get_text_height();
+	i32           height = m_description->get_text_height();
 
 	if (height > m_description_height)
 		height = m_description_height;
@@ -541,7 +541,7 @@ void t_mage_guild_window::spell_click(t_button* button, t_spell spell)
 
 void t_mage_guild_window::set_hero_list(t_creature_array const& creatures)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -556,11 +556,11 @@ void t_mage_guild_window::set_hero_list(t_creature_array const& creatures)
 
 static t_external_string const k_text_no_knowledge("no_knowledge.mage_guild");
 
-void t_mage_guild_window::scroll_hero_list(int index)
+void t_mage_guild_window::scroll_hero_list(i32 index)
 {
 	std::string name = get_spell_name(m_spell);
 	std::string text;
-	int         i;
+	i32         i;
 
 	m_first_hero = index;
 	text = get_mage_guild_text(m_spell);
@@ -593,16 +593,16 @@ void t_mage_guild_window::scroll_hero_list(int index)
 void t_mage_guild_window::change_spell_set_visibility(bool visible)
 {
 	t_window_list::iterator window;
-	int                     i;
-	int                     max_level = 0;
+	i32                     i;
+	i32                     max_level = 0;
 
 	if (visible)
 	{
-		int j;
+		i32 j;
 
 		for (j = 0; j < m_spells.size(); j++)
 		{
-			int level = get_spell_level(m_spells[j]);
+			i32 level = get_spell_level(m_spells[j]);
 
 			if (level > max_level)
 				max_level = level;

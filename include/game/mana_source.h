@@ -3,6 +3,7 @@
 #ifndef MANA_SOURCE_H
 #define MANA_SOURCE_H
 
+#include "fixed_ints.h"
 #include "owned_adv_object.h"
 
 class t_external_string;
@@ -13,11 +14,11 @@ public:
 	t_mana_source(std::string const& model_name);
 
 	virtual void        activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                                     t_adventure_frame* frame);
+                                      t_adventure_frame* frame);
 	virtual std::string get_balloon_help() const;
 	virtual void        right_click(t_mouse_event const& event, t_adventure_frame* frame);
 
-	int get_charge_rate() const; // in percent of the most that a hero can have
+	i32 get_charge_rate() const; // in percent of the most that a hero can have
 
 protected:
 	bool        benefits(t_army* army) const; // a hero of the army can get spell points

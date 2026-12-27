@@ -3,6 +3,7 @@
 #ifndef DIALOG_BOOTY_H
 #define DIALOG_BOOTY_H
 
+#include "fixed_ints.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -30,7 +31,7 @@ public:
 	};
 
 	t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_creature_array& creatures, t_artifact_list& artifacts,
-	               std::string const& title, std::string const& text);
+                std::string const& title, std::string const& text);
 
 	virtual void accept_artifact_drag(t_drag_artifact* drag, t_drag_artifact_source* source);
 	virtual void artifact_accepted(t_drag_artifact_source* source, t_window* window);
@@ -44,7 +45,7 @@ protected:
 	// One of the places in which an artifact is seen.
 	struct t_booty_display
 	{
-		int                                   m_index; // of the artifact in the list, below 0 for none
+		i32                                   m_index; // of the artifact in the list, below 0 for none
 		t_counted_ptr<t_drag_artifact_source> m_source;
 		t_counted_ptr<t_bitmap_layer_window>  m_frame;
 		t_counted_ptr<t_bitmap_layer_window>  m_highlight; // instead of the frame while the artifact is dragged
@@ -58,8 +59,8 @@ protected:
 	t_cached_ptr<t_bitmap_group>           m_bitmaps;
 	t_artifact_list*                       m_artifacts;
 	t_booty_display                        m_displays[k_max_display];
-	int                                    m_first;   // the artifact in the first place
-	int                                    m_dragged; // the artifact that hangs on the mouse, below 0 for none
+	i32                                    m_first;   // the artifact in the first place
+	i32                                    m_dragged; // the artifact that hangs on the mouse, below 0 for none
 	t_counted_ptr<t_button>                m_left_button;
 	t_counted_ptr<t_button>                m_right_button;
 	t_creature_array*                      m_creatures;

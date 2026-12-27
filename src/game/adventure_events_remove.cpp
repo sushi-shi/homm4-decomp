@@ -38,7 +38,7 @@ t_adventure_event_remove::t_adventure_event_remove(t_adventure_object* object, t
 
 void t_adventure_event_remove::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	int size = m_object->size(); // Never read
+	i32 size = m_object->size(); // Never read
 	map->remove_object(m_object_id);
 	m_end_time = get_time();
 }
@@ -56,16 +56,16 @@ void t_adventure_event_remove::undo_event(t_adventure_map* map, t_saved_game_hea
 	}
 }
 
-bool t_adventure_event_remove::read(std::streambuf& stream, int version)
+bool t_adventure_event_remove::read(std::streambuf& stream, i32 version)
 {
 	m_object->clear_buffer();
-	int object_size = get<unsigned long>(stream);
+	i32 object_size = get<u32>(stream);
 
 	if (object_size != 0)
 		m_object->read(stream);
 	if (version >= 28)
 	{
-		int state_size = get<unsigned long>(stream);
+		i32 state_size = get<u32>(stream);
 
 		if (state_size != 0)
 			m_state->read(stream);
@@ -78,18 +78,18 @@ bool t_adventure_event_remove::write(std::streambuf& stream)
 {
 	if (m_object.get() != 0)
 	{
-		put<unsigned long>(stream, 1);
+		put<u32>(stream, 1);
 		m_object->write(stream);
 	}
 	else
-		put<unsigned long>(stream, 0);
+		put<u32>(stream, 0);
 	if (m_state.get() != 0)
 	{
-		put<unsigned long>(stream, 1);
+		put<u32>(stream, 1);
 		m_state->write(stream);
 	}
 	else
-		put<unsigned long>(stream, 0);
+		put<u32>(stream, 0);
 	put(stream, m_has_state);
 	return t_adventure_event_base::write(stream);
 }

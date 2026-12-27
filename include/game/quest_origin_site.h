@@ -7,6 +7,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "abstract_script_action.h"
 #include "abstract_script_expression.h"
 #include "counted_ptr.h"
@@ -28,7 +29,7 @@ public:
 	}
 
 	virtual std::string get_name() const;
-	virtual int         get_version() const = 0;
+	virtual i32         get_version() const = 0;
 	virtual void        initialize(t_adventure_map& map);
 	virtual void        on_event_record_start();
 	virtual void        right_click(t_mouse_event const& event, t_adventure_frame* frame);
@@ -36,14 +37,14 @@ public:
 
 protected:
 	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                              t_adventure_frame* frame);
+                               t_adventure_frame* frame);
 	virtual void on_complete(t_army* army, t_level_map_point_2d point, t_direction direction, t_adventure_frame* frame);
 	virtual void on_completed(t_army* army, t_level_map_point_2d point, t_direction direction,
-	                          t_adventure_frame* frame); // on a visit after that
+                           t_adventure_frame* frame); // on a visit after that
 	virtual void on_initial_visit(t_army* army, t_level_map_point_2d point, t_direction direction,
-	                              t_adventure_frame* frame);
+                               t_adventure_frame* frame);
 	virtual void on_revisited(t_army* army, t_level_map_point_2d point, t_direction direction,
-	                          t_adventure_frame* frame); // before the quest is completed
+                           t_adventure_frame* frame); // before the quest is completed
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
 
 	bool                                        get_completed(t_player_color color) const;
@@ -61,9 +62,9 @@ protected:
 	// Whether the condition of the quest holds for the army now. get_completed() says whether
 	// a player has finished it.
 	bool is_completed(t_creature_array const& army) const;
-	bool read_data(std::streambuf& stream, int* script_version);
-	bool read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, int version);
-	bool read_version(std::streambuf& stream, int version, int* script_version);
+	bool read_data(std::streambuf& stream, i32* script_version);
+	bool read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, i32 version);
+	bool read_version(std::streambuf& stream, i32 version, i32* script_version);
 	void set_completed(t_player_color color, bool completed);
 	void set_visited(t_player_color color, bool visited);
 	bool write_impl(std::streambuf& stream) const;

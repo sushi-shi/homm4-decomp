@@ -40,23 +40,23 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 	m_hero = m_heroes.front();
 
 	text = replace_keywords(k_text_title, "%spell_name", get_spell_name(spell), "%hero_name",
-	                        m_hero->get_name(false));
+                         m_hero->get_name(false));
 	rect = m_bitmaps->find("title")->get_rect() + origin;
 	m_title_window = new t_text_window(get_font(rect.height()), rect, this, text, t_pixel_24(0, 0, 0));
 	m_title_window->set_justification(k_justify_center);
 	m_title_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
-	int                     bottom = origin.y;
+	i32                     bottom = origin.y;
 	t_screen_point          display_origin = origin;
 	t_screen_rect           portrait_rect;
 	t_screen_rect           name_rect;
 	t_screen_rect           status_rect;
-	int                     line_height;
-	int                     column_width;
+	i32                     line_height;
+	i32                     column_width;
 	t_text_window*          text_window;
 	t_toggle_button*        toggle_button;
 	t_handler_1<t_button*>  handler;
-	int                     column = 0;
+	i32                     column = 0;
 
 	portrait_rect = m_bitmaps->find("portrait")->get_rect();
 	name_rect = m_bitmaps->find("name")->get_rect();
@@ -64,12 +64,12 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 	line_height = m_bitmaps->find("next_line")->get_rect().top - portrait_rect.top;
 	column_width = m_bitmaps->find("next_column")->get_rect().left - portrait_rect.left;
 
-	for (int i = 0; i < m_heroes.size(); i++)
+	for (i32 i = 0; i < m_heroes.size(); i++)
 	{
 		hero = m_heroes[i];
 		toggle_button = new t_toggle_button(portrait_rect.top_left() + display_origin, this, true);
 		create_creature_button(toggle_button, m_portrait_bitmaps.get(), hero->get_portrait(portrait_rect.height(), false), "",
-		                       false, 0);
+                         false, 0);
 		if (i == 0)
 			toggle_button->set_pressed(true);
 		handler = add_2nd_argument(bound_handler(*this, &t_dialog_adv_spell_target::select_hero), hero);
@@ -77,13 +77,13 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 		m_buttons.add(toggle_button);
 
 		text_window = new t_text_window(get_font(name_rect.height()), name_rect + display_origin, this,
-		                                hero->get_name(false), t_pixel_24(0, 0, 0));
+                                  hero->get_name(false), t_pixel_24(0, 0, 0));
 		text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		text = get_status_text(hero);
 		if (!text.empty())
 		{
 			text_window = new t_text_window(get_font(status_rect.height()), status_rect + display_origin, this, text,
-			                                t_pixel_24(0, 0, 0));
+                                   t_pixel_24(0, 0, 0));
 			text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		}
 		if (display_origin.y > bottom)
@@ -142,7 +142,7 @@ void t_dialog_adv_spell_target::select_hero(t_button* button, t_hero* hero)
 
 		m_hero = hero;
 		text = replace_keywords(k_text_title, "%spell_name", get_spell_name(m_spell), "%hero_name",
-		                        m_hero->get_name(false));
+                          m_hero->get_name(false));
 		m_title_window->set_text(text);
 	}
 }
@@ -158,12 +158,12 @@ void t_dialog_adv_spell_target::close_dialog()
 std::string t_dialog_healing_target::get_status_text(t_hero const* hero) const
 {
 	return replace_keywords(k_text_health, "%current_hits",
-	                        format_string("%i", hero->get_hit_points() - hero->get_wounds()), "%total_hits",
-	                        format_string("%i", hero->get_hit_points()));
+                         format_string("%i", hero->get_hit_points() - hero->get_wounds()), "%total_hits",
+                         format_string("%i", hero->get_hit_points()));
 }
 
 std::string t_dialog_mana_target::get_status_text(t_hero const* hero) const
 {
 	return replace_keywords(k_text_spell_points, "%spell_points", format_string("%i", hero->get_spell_points()),
-	                        "%maximum_spell_points", format_string("%i", hero->get_maximum_spell_points()));
+                         "%maximum_spell_points", format_string("%i", hero->get_maximum_spell_points()));
 }

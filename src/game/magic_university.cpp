@@ -27,11 +27,11 @@
 
 namespace
 {
-	int const k_price = 2000;
-	int const k_magic_university_subtype = 0;
-	int const k_war_college_subtype = 1;
-	int const k_map_version = 1;
-	int const k_version = 2;
+	i32 const k_price = 2000;
+	i32 const k_magic_university_subtype = 0;
+	i32 const k_war_college_subtype = 1;
+	i32 const k_map_version = 1;
+	i32 const k_version = 2;
 
 	t_object_registration<t_magic_university> k_registration(k_adv_object_school, k_magic_university_subtype);
 	t_object_registration<t_war_college>      k_war_university_registration(k_adv_object_school, k_war_college_subtype);
@@ -52,11 +52,11 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 	std::vector<t_hero*> heroes;
 	t_creature_array*    creatures = &army->get_creatures();
 	std::string          name; // Unused
-	int const            price = k_price;
+	i32 const            price = k_price;
 	t_hero*              hero;
-	int                  i;
+	i32                  i;
 	// Ours, not proven.
-	int                  count;
+	i32                  count;
 
 	if (army->get_owner_number() >= 0)
 		m_visited_players[army->get_owner_number()] = true;
@@ -148,7 +148,7 @@ void t_magic_university::set_available_skills()
 	t_skill_set      used_skills;
 	t_skill_set      skills = m_allowed_skills & map->get_allowed_skills();
 	t_skill_set      preferred_skills = m_preferred_skills;
-	int              i;
+	i32              i;
 
 	for (i = 0; i < k_skill_count; i++)
 	{
@@ -182,9 +182,9 @@ void t_magic_university::select_heroes_dialog(std::vector<t_hero*> const& heroes
 	window->run_modal();
 }
 
-bool t_magic_university::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_magic_university::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	int i;
+	i32 i;
 
 	if (version < 1)
 	{
@@ -193,15 +193,15 @@ bool t_magic_university::read(std::streambuf& stream, t_qualified_adv_object_typ
 		return true;
 	}
 	if (version < 2)
-		int count = get<int>(stream); // Never read
+		i32 count = get<i32>(stream); // Never read
 	for (i = 0; i < k_skill_count; i++)
-		m_skills.push_back(static_cast<t_skill_type>(get<unsigned char>(stream)));
+		m_skills.push_back(static_cast<t_skill_type>(get<u8>(stream)));
 	return m_visited_players.read(stream);
 }
 
 bool t_magic_university::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	i32 version = get<u16>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -220,7 +220,7 @@ bool t_magic_university::read_from_map(std::streambuf& stream, t_progress_handle
 void t_magic_university::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
 	t_skill_mastery level = get_information_level();
-	int             player = get_map()->get_local_player_number();
+	i32             player = get_map()->get_local_player_number();
 
 	if (level >= k_mastery_basic)
 		m_visited_players[player] = true;
@@ -232,7 +232,7 @@ void t_magic_university::right_click(t_mouse_event const& event, t_adventure_fra
 
 	std::string             text = get_text("help_skills");
 	t_hero_keyword_replacer replacer;
-	int                     i;
+	i32                     i;
 
 	for (i = 0; i < m_skills.size(); i++)
 		replacer.add_skill(t_skill(m_skills[i], k_mastery_basic));
@@ -248,21 +248,21 @@ void t_magic_university::place(t_adventure_map& map, t_adv_map_point const& poin
 
 bool t_magic_university::write(std::streambuf& stream) const
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < m_skills.size(); i++)
-		put<unsigned char>(stream, m_skills[i]);
+		put<u8>(stream, m_skills[i]);
 	return m_visited_players.write(stream);
 }
 
-int t_magic_university::get_version() const
+i32 t_magic_university::get_version() const
 {
 	return k_version;
 }
 
 // After a visit the four skills count. Before it, all secondary skills of magic count that a hero
 // can learn, so an unknown university looks better than a known one.
-float t_magic_university::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_magic_university::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;
@@ -277,8 +277,8 @@ float t_magic_university::ai_value(t_adventure_ai const& ai, t_creature_array co
 float t_magic_university::sum_available_skill_values(t_creature_array const& army) const
 {
 	float total = 0.0f;
-	int   i;
-	int   j;
+	i32   i;
+	i32   j;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -304,10 +304,10 @@ float t_magic_university::sum_available_skill_values(t_creature_array const& arm
 
 t_skill_type t_magic_university::get_best_compatible_skill(t_hero const* hero, t_creature_array const* army) const
 {
-	int const    price = k_price;
+	i32 const    price = k_price;
 	t_skill_type best_skill = k_skill_none;
 	float        best_value;
-	int          i;
+	i32          i;
 
 	if (!player_can_afford(army, price))
 		return k_skill_none;
@@ -340,7 +340,7 @@ t_skill_set const& t_war_college::get_default_available_skill_set()
 	return get_skill_set(false, true, false, true);
 }
 
-float t_war_college::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_war_college::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;

@@ -4,6 +4,7 @@
 #ifndef OVERLAY_ADV_OBJECT_IMAGE_H
 #define OVERLAY_ADV_OBJECT_IMAGE_H
 
+#include "fixed_ints.h"
 #include "screen_rect.h"
 #include "tile_size.h"
 #include "uncopyable.h"
@@ -27,23 +28,23 @@ public:
 	{
 	}
 
-	int           get_column_depth_offset(int column) const;
-	t_screen_rect get_column_rect(int column) const;
-	int           get_left_column() const
+	i32           get_column_depth_offset(i32 column) const;
+	t_screen_rect get_column_rect(i32 column) const;
+	i32           get_left_column() const
 	{
 		return get_left_col(get_image_rect().left);
 	}
-	int get_right_column() const
+	i32 get_right_column() const
 	{
 		return get_right_col(get_image_rect().right);
 	}
-	void set_column_depth_offset(int column, int depth_offset);
+	void set_column_depth_offset(i32 column, i32 depth_offset);
 
 protected:
-	static int get_left_col(int x);  // the column in which a left edge lies
-	static int get_right_col(int x); // the column behind the one in which a right edge lies
+	static i32 get_left_col(i32 x);  // the column in which a left edge lies
+	static i32 get_right_col(i32 x); // the column behind the one in which a right edge lies
 	void on_rect_changed(t_screen_rect const& old_rect, t_screen_rect const& new_rect);
-	bool read_version(std::streambuf& stream, int version, t_screen_rect const& old_rect);
+	bool read_version(std::streambuf& stream, i32 version, t_screen_rect const& old_rect);
 	bool write(std::streambuf& stream) const;
 
 	enum
@@ -54,17 +55,17 @@ protected:
 private:
 	virtual t_screen_rect get_image_rect() const = 0;
 
-	std::deque<int> m_column_depth_offsets;
+	std::deque<i32> m_column_depth_offsets;
 };
 
-inline int t_overlay_adv_object_image_base_base::get_left_col(int x)
+inline i32 t_overlay_adv_object_image_base_base::get_left_col(i32 x)
 {
 	if (x >= 0)
 		return x / k_column_width;
 	return (x - (k_column_width - 1)) / k_column_width;
 }
 
-inline int t_overlay_adv_object_image_base_base::get_right_col(int x)
+inline i32 t_overlay_adv_object_image_base_base::get_right_col(i32 x)
 {
 	if (x >= 0)
 		return (x + (k_column_width - 1)) / k_column_width;
@@ -74,34 +75,34 @@ inline int t_overlay_adv_object_image_base_base::get_right_col(int x)
 template <class t_base, class t_image> class t_overlay_adv_object_subimage_base : public t_base
 {
 public:
-	t_overlay_adv_object_subimage_base(t_image const& image, int column);
+	t_overlay_adv_object_subimage_base(t_image const& image, i32 column);
 
-	int                   get_column() const;
-	virtual int           get_depth_offset() const;
+	i32                   get_column() const;
+	virtual i32           get_depth_offset() const;
 	t_image const&        get_image() const;
 	virtual t_screen_rect get_rect() const;
-	virtual t_screen_rect get_rect(int frame_num) const;
+	virtual t_screen_rect get_rect(i32 frame_num) const;
 	virtual bool          is_underlay() const;
 
 private:
 	t_image const* m_image;
-	int            m_column;
+	i32            m_column;
 };
 
 template <class t_base, class t_image>
-t_overlay_adv_object_subimage_base<t_base, t_image>::t_overlay_adv_object_subimage_base(t_image const& image, int column)
+t_overlay_adv_object_subimage_base<t_base, t_image>::t_overlay_adv_object_subimage_base(t_image const& image, i32 column)
 	: m_image(&image), m_column(column)
 {
 }
 
 template <class t_base, class t_image>
-int t_overlay_adv_object_subimage_base<t_base, t_image>::get_column() const
+i32 t_overlay_adv_object_subimage_base<t_base, t_image>::get_column() const
 {
 	return m_column;
 }
 
 template <class t_base, class t_image>
-int t_overlay_adv_object_subimage_base<t_base, t_image>::get_depth_offset() const
+i32 t_overlay_adv_object_subimage_base<t_base, t_image>::get_depth_offset() const
 {
 	return m_image->get_column_depth_offset(m_column);
 }
@@ -119,7 +120,7 @@ t_screen_rect t_overlay_adv_object_subimage_base<t_base, t_image>::get_rect() co
 }
 
 template <class t_base, class t_image>
-t_screen_rect t_overlay_adv_object_subimage_base<t_base, t_image>::get_rect(int frame_num) const
+t_screen_rect t_overlay_adv_object_subimage_base<t_base, t_image>::get_rect(i32 frame_num) const
 {
 	return m_image->get_column_rect(m_column);
 }
@@ -137,7 +138,7 @@ class t_overlay_adv_object_subimage_24
 	: public t_overlay_adv_object_subimage_base<t_adv_object_subimage_24, t_overlay_adv_object_image_24>
 {
 public:
-	t_overlay_adv_object_subimage_24(t_overlay_adv_object_image_24 const& image, int column)
+	t_overlay_adv_object_subimage_24(t_overlay_adv_object_image_24 const& image, i32 column)
 		: t_overlay_adv_object_subimage_base<t_adv_object_subimage_24, t_overlay_adv_object_image_24>(image, column)
 	{
 	}
@@ -147,14 +148,14 @@ class t_overlay_adv_object_subimage
 	: public t_overlay_adv_object_subimage_base<t_adv_object_subimage, t_overlay_adv_object_image>
 {
 public:
-	t_overlay_adv_object_subimage(t_overlay_adv_object_image const& image, int column)
+	t_overlay_adv_object_subimage(t_overlay_adv_object_image const& image, i32 column)
 		: t_overlay_adv_object_subimage_base<t_adv_object_subimage, t_overlay_adv_object_image>(image, column)
 	{
 	}
 
-	virtual void draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-	                     t_screen_point const& point, int opacity) const;
-	virtual void draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const;
+	virtual void draw_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                      t_screen_point const& point, i32 opacity) const;
+	virtual void draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const;
 };
 
 template <class t_base, class t_image, class t_subimage> class t_overlay_adv_object_image_base
@@ -180,14 +181,14 @@ public:
 	t_overlay_adv_object_image_base(t_overlay_adv_object_image_base const& other, t_image const& image);
 	t_overlay_adv_object_image_base(t_base const& other, t_image const& image);
 
-	virtual t_abstract_subimage const& get_subimage(int subimage_num) const;
-	virtual int                        get_subimage_count() const;
+	virtual t_abstract_subimage const& get_subimage(i32 subimage_num) const;
+	virtual i32                        get_subimage_count() const;
 
 protected:
 	virtual void on_rect_changed(t_screen_rect const& old_rect, t_screen_rect const& new_rect);
 
 private:
-	void                  build_subimage_vector(int left_column, int right_column);
+	void                  build_subimage_vector(i32 left_column, i32 right_column);
 	virtual t_screen_rect get_image_rect() const;
 
 	t_image const&          m_image;
@@ -222,14 +223,14 @@ t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::t_overlay_adv_obje
 
 template <class t_base, class t_image, class t_subimage>
 typename t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::t_abstract_subimage const&
-t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage(int subimage_num) const
+t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage(i32 subimage_num) const
 {
 	assert(subimage_num >= 0 && subimage_num < m_subimage_vector.size());
 	return m_subimage_vector[subimage_num];
 }
 
 template <class t_base, class t_image, class t_subimage>
-int t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage_count() const
+i32 t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage_count() const
 {
 	return m_subimage_vector.size();
 }
@@ -238,8 +239,8 @@ template <class t_base, class t_image, class t_subimage>
 void t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::on_rect_changed(t_screen_rect const& old_rect,
                                                                                     t_screen_rect const& new_rect)
 {
-	int left;
-	int right;
+	i32 left;
+	i32 right;
 
 	t_overlay_adv_object_image_base_base::on_rect_changed(old_rect, new_rect);
 	left = get_left_col(new_rect.left);
@@ -249,12 +250,12 @@ void t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::on_rect_chang
 }
 
 template <class t_base, class t_image, class t_subimage>
-void t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::build_subimage_vector(int left_column, int right_column)
+void t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::build_subimage_vector(i32 left_column, i32 right_column)
 {
 	std::vector<t_subimage> subimages;
 
 	subimages.reserve(right_column - left_column);
-	for (int column = left_column; column != right_column; column++)
+	for (i32 column = left_column; column != right_column; column++)
 		subimages.push_back(t_subimage(m_image, column));
 	m_subimage_vector.swap(subimages);
 }
@@ -279,7 +280,7 @@ public:
 	virtual std::auto_ptr<t_adv_object_image_24> clone() const;
 	virtual std::auto_ptr<t_adv_object_image>    clone_as_16() const;
 	bool                                         read(std::streambuf& stream);
-	bool                                         read_version(std::streambuf& stream, int version);
+	bool                                         read_version(std::streambuf& stream, i32 version);
 	bool                                         write(std::streambuf& stream) const;
 };
 
@@ -296,11 +297,11 @@ public:
 	virtual void                              accept(t_adv_object_image_visitor& visitor);
 	virtual void                              accept(t_adv_object_image_visitor& visitor) const;
 	virtual std::auto_ptr<t_adv_object_image> clone() const;
-	void                                      draw_column_to(int column, int frame_num, t_screen_rect const& rect,
-	                                                         t_abstract_bitmap<unsigned short>& bitmap,
-	                                                         t_screen_point const& point, int opacity) const;
-	void                                      draw_column_to(int column, int frame_num, t_abstract_bitmap<unsigned short>& bitmap,
-	                                                         t_screen_point const& point) const;
+	void                                      draw_column_to(i32 column, i32 frame_num, t_screen_rect const& rect,
+                                                          t_abstract_bitmap<u16>& bitmap,
+                                                          t_screen_point const& point, i32 opacity) const;
+	void                                      draw_column_to(i32 column, i32 frame_num, t_abstract_bitmap<u16>& bitmap,
+                                                          t_screen_point const& point) const;
 };
 
 #endif

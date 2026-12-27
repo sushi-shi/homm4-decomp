@@ -19,16 +19,16 @@ char const t_resource_traits<t_bink_wrapper>::extension[] = "bik";
 namespace
 {
 	// The volumes of Bink.
-	int k_bink_range = 32768;
-	int k_bink_max = 32768;
+	i32 k_bink_range = 32768;
+	i32 k_bink_max = 32768;
 	// Never read.
-	int k_sound_vol_count = 11;
-	int k_bink_min = 0;
+	i32 k_sound_vol_count = 11;
+	i32 k_bink_min = 0;
 
-	int convert_voulme_to_bink_volume(int volume)
+	i32 convert_voulme_to_bink_volume(i32 volume)
 	{
-		int linear_volume = get_linear_volume(volume);
-		int result = static_cast<float>(k_bink_range) * linear_volume * 0.01f + k_bink_min;
+		i32 linear_volume = get_linear_volume(volume);
+		i32 result = static_cast<float>(k_bink_range) * linear_volume * 0.01f + k_bink_min;
 
 		if (result < k_bink_min)
 			result = k_bink_min;
@@ -38,11 +38,11 @@ namespace
 	}
 }
 
-static int count_mask_bits16(int mask)
+static i32 count_mask_bits16(i32 mask)
 {
-	int count = 0;
+	i32 count = 0;
 
-	for (int i = 0; i < 16; i++)
+	for (i32 i = 0; i < 16; i++)
 	{
 		if (mask & 1)
 			count++;
@@ -68,7 +68,7 @@ t_bink_wrapper::~t_bink_wrapper()
 	cleanup();
 }
 
-unsigned int t_bink_wrapper::get_total_time()
+u32 t_bink_wrapper::get_total_time()
 {
 	BINKSUMMARY summary;
 
@@ -93,7 +93,7 @@ bool t_bink_wrapper::write(std::streambuf& stream) const
 		return false;
 	fseek(file, 0, SEEK_END);
 
-	int   size = ftell(file);
+	i32   size = ftell(file);
 	char* data = new char[size];
 
 	fseek(file, 0, SEEK_SET);
@@ -127,7 +127,7 @@ void t_bink_wrapper::set_bink_resource_name(std::string name)
 
 // Never called: a bink window paints with the bitmap itself. Draws a part of the picture to the
 // top left corner of `rect`.
-void t_bink_wrapper::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& source_rect,
+void t_bink_wrapper::draw_to(t_abstract_bitmap<u16>& bitmap, t_screen_rect const& source_rect,
                              t_screen_rect const& rect)
 {
 	if (m_bitmap.get() == 0)
@@ -173,11 +173,11 @@ void t_bink_wrapper::step_bink()
 
 void t_bink_wrapper::next_frame()
 {
-	t_memory_bitmap<unsigned short>& bitmap = *m_bitmap;
+	t_memory_bitmap<u16>& bitmap = *m_bitmap;
 
 	BinkDoFrame(m_bink);
-	BinkCopyToBuffer(m_bink, bitmap.get_data_ptr(), m_bink->Width * sizeof(unsigned short), m_bink->Height, 0, 0,
-	                 m_surface_type);
+	BinkCopyToBuffer(m_bink, bitmap.get_data_ptr(), m_bink->Width * sizeof(u16), m_bink->Height, 0, 0,
+                  m_surface_type);
 	BinkGetRects(m_bink, 0);
 	BinkNextFrame(m_bink);
 	m_is_new_frame = true;
@@ -187,19 +187,19 @@ void t_bink_wrapper::get_dirty_screen_rects(std::list<t_screen_rect>& rects) con
 {
 	if (m_bink == 0)
 		return;
-	for (int i = 0; i < m_bink->NumRects; i++)
+	for (i32 i = 0; i < m_bink->NumRects; i++)
 	{
 		t_screen_rect rect(m_bink->FrameRects[i].Left, m_bink->FrameRects[i].Top,
-		                   m_bink->FrameRects[i].Left + m_bink->FrameRects[i].Width,
-		                   m_bink->FrameRects[i].Top + m_bink->FrameRects[i].Height);
+                     m_bink->FrameRects[i].Left + m_bink->FrameRects[i].Width,
+                     m_bink->FrameRects[i].Top + m_bink->FrameRects[i].Height);
 
 		rects.push_back(rect);
 	}
 }
 
-bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound_track, int sound_track)
+bool t_bink_wrapper::open_bink_stream(bool loops, i32 volume, bool selects_sound_track, i32 sound_track)
 {
-	static int is_sound_system_set = 0;
+	static i32 is_sound_system_set = 0;
 
 	cleanup();
 	m_volume = volume;
@@ -210,7 +210,7 @@ bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound
 	if (m_file.get() == 0)
 		return false;
 
-	int offset = find_resource_offset(m_resource_name);
+	i32 offset = find_resource_offset(m_resource_name);
 
 	if (m_file->seek(offset, SEEK_SET) != 0)
 	{
@@ -235,12 +235,12 @@ bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound
 		cleanup();
 		return false;
 	}
-	m_bitmap.reset(new t_memory_bitmap<unsigned short>(m_bink->Width, m_bink->Height));
+	m_bitmap.reset(new t_memory_bitmap<u16>(m_bink->Width, m_bink->Height));
 	m_surface_type = BINKSURFACE555;
 
-	int red_bits = count_mask_bits16(g_red_16_bit_mask);
-	int green_bits = count_mask_bits16(g_green_16_bit_mask);
-	int blue_bits = count_mask_bits16(g_blue_16_bit_mask);
+	i32 red_bits = count_mask_bits16(g_red_16_bit_mask);
+	i32 green_bits = count_mask_bits16(g_green_16_bit_mask);
+	i32 blue_bits = count_mask_bits16(g_blue_16_bit_mask);
 
 	if (red_bits == 5)
 	{
@@ -263,7 +263,7 @@ bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound
 	next_frame();
 
 	// Ours, not proven.
-	int result = 0;
+	i32 result = 0;
 
 	BinkSetVolume(m_bink, convert_voulme_to_bink_volume(g_bink_volume));
 	return true;

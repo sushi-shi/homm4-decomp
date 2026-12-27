@@ -7,6 +7,8 @@
 #include <map>
 #include <vector>
 
+#include "fixed_ints.h"
+
 class t_battlefield;
 
 // What a number is for.
@@ -65,51 +67,51 @@ enum t_combat_random_purpose
 class t_combat_random_number_generator
 {
 public:
-	t_combat_random_number_generator(long seed, t_battlefield const* battlefield);
+	t_combat_random_number_generator(i32 seed, t_battlefield const* battlefield);
 
 	// 0 to 32767. The ids are those of two creatures, 0 for none, or a row and a column.
-	int operator()(int id_1, int id_2, int purpose);
+	i32 operator()(i32 id_1, i32 id_2, i32 purpose);
 	// 0 to count - 1
 	template <class t_number>
-	t_number operator()(t_number count, int id_1, int id_2, int purpose)
+	t_number operator()(t_number count, i32 id_1, i32 id_2, i32 purpose)
 	{
 		return (*this)(id_1, id_2, purpose) % count;
 	}
 	// Both limits are possible results.
 	template <class t_number>
-	t_number operator()(t_number minimum, t_number maximum, int id_1, int id_2, int purpose)
+	t_number operator()(t_number minimum, t_number maximum, i32 id_1, i32 id_2, i32 purpose)
 	{
 		return (*this)(id_1, id_2, purpose) % (maximum - minimum + 1) + minimum;
 	}
-	double operator()(double maximum, int id_1, int id_2, int purpose); // 0 to the maximum, both possible
+	double operator()(double maximum, i32 id_1, i32 id_2, i32 purpose); // 0 to the maximum, both possible
 
-	long get_seed() const
+	i32 get_seed() const
 	{
 		return m_seed;
 	}
-	void set_seed(long seed);
+	void set_seed(i32 seed);
 
 private:
 	struct t_key
 	{
-		t_key(unsigned int new_id_1, unsigned int new_id_2, int new_purpose)
+		t_key(u32 new_id_1, u32 new_id_2, i32 new_purpose)
 			: id_2(new_id_2), purpose(new_purpose), id_1(new_id_1)
 		{
 		}
 
 		bool operator<(t_key const& other) const;
 
-		unsigned int id_2;
-		int          purpose;
-		unsigned int id_1;
+		u32 id_2;
+		i32          purpose;
+		u32 id_1;
 	};
 
-	typedef std::map<t_key, int> t_counts;
+	typedef std::map<t_key, i32> t_counts;
 
 	t_battlefield const* m_battlefield;
-	long                 m_seed;
+	i32                 m_seed;
 	t_counts             m_counts; // how many numbers were asked for
-	std::vector<long>    m_seeds;  // after every 128 numbers
+	std::vector<i32>    m_seeds;   // after every 128 numbers
 };
 
 #endif

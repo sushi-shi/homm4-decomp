@@ -6,6 +6,7 @@
 #include <map>
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "memory_buffer.h"
@@ -23,14 +24,14 @@ public:
 	virtual bool write(std::streambuf& stream);
 
 	t_counted_ptr<t_memory_buffer_counted> const& get_data_buffer();
-	int                                           decrement(); // the number of objects that use it
-	int                                           increment();
+	i32                                           decrement(); // the number of objects that use it
+	i32                                           increment();
 	bool                                          update_state(t_adventure_object* object);
 
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_data;
 	bool                                   m_unused_flag; // read and saved, but always false: nothing sets or asks for it
-	int                                    m_use_count;
+	i32                                    m_use_count;
 };
 
 class t_adventure_object_cache_manager : public t_counted_object
@@ -45,13 +46,13 @@ public:
 	bool                             attach_adv_objects_to_their_cache(t_adventure_map* map);
 	t_adventure_object_memory_cache* get_memory_cache(t_adventure_object* object); // 0 if it has none
 	void                             insert(t_adventure_object* object);
-	bool                             is_empty(unsigned int const& global_id); // no cache for this object
+	bool                             is_empty(u32 const& global_id); // no cache for this object
 	void                             remove(t_adventure_object* object);
-	void                             remove(unsigned int global_id);
+	void                             remove(u32 global_id);
 	void                             update(t_adventure_object* object);
 
 private:
-	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object_memory_cache> > t_cache_map;
+	typedef std::map<u32, t_counted_ptr<t_adventure_object_memory_cache> > t_cache_map;
 
 	t_cache_map m_caches; // by the global number of the object
 };
@@ -65,12 +66,12 @@ public:
 
 	void set_adventure_manager_for_memory_cache(t_adventure_map* map);
 	void set_cache_for_memory_cache(t_adventure_object_memory_cache* cache);
-	void set_global_id_for_memory_cache(unsigned int global_id);
+	void set_global_id_for_memory_cache(u32 global_id);
 
 private:
 	t_counted_ptr<t_adventure_object_memory_cache>  m_cache;
 	t_counted_ptr<t_adventure_object_cache_manager> m_cache_manager;
-	unsigned int                                    m_global_id_for_cache;
+	u32                                    m_global_id_for_cache;
 };
 
 #endif

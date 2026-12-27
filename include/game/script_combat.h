@@ -2,6 +2,7 @@
 #ifndef SCRIPT_COMBAT_H
 #define SCRIPT_COMBAT_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "script_branch_action.h"
 #include "script_target_type.h"
@@ -18,8 +19,8 @@ public:
 	t_script_combat(t_script_combat const& other);
 	virtual ~t_script_combat();
 
-	virtual bool read(std::streambuf& stream, int version);
-	virtual bool read_from_map(std::streambuf& stream, int version);
+	virtual bool read(std::streambuf& stream, i32 version);
+	virtual bool read_from_map(std::streambuf& stream, i32 version);
 	virtual bool write(std::streambuf& stream) const;
 
 	t_script_combat& operator=(t_script_combat const& other);

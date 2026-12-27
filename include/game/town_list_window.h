@@ -3,6 +3,7 @@
 #ifndef TOWN_LIST_WINDOW_H
 #define TOWN_LIST_WINDOW_H
 
+#include "fixed_ints.h"
 #include "adv_object_list_image.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
@@ -33,16 +34,16 @@ public:
 
 	void         attach(t_scrollbar* scrollbar);
 	virtual void detach();
-	virtual void inserted(int index);
+	virtual void inserted(i32 index);
 	virtual bool key_down(t_key_event event);
-	t_town*      move_selection(int distance, bool wrap); // the town that is selected then
-	void         move_selection_and_select(int distance, bool wrap);
-	virtual void removed(int index);
+	t_town*      move_selection(i32 distance, bool wrap); // the town that is selected then
+	void         move_selection_and_select(i32 distance, bool wrap);
+	virtual void removed(i32 index);
 	void         select_town(t_town* town);
 	void         set_map(t_adventure_map const& map);
 	void         set_select_handler(t_handler_1<t_town*> handler);
 	void         set_double_click_handler(t_handler_1<t_town*> handler);
-	void         set_town_list(t_town_list* towns, int team);
+	void         set_town_list(t_town_list* towns, i32 team);
 	void         update();
 
 protected:
@@ -58,11 +59,11 @@ protected:
 		t_counted_ptr<t_bitmap_layer_window> built; // marks a town that has built today; 0 if the image has no mark
 	};
 
-	void         double_click(t_button* button, int index);
+	void         double_click(t_button* button, i32 index);
 	virtual void on_visibility_change();
-	void         scroll_list(t_scrollbar* scrollbar, int position);
-	void         select(t_button* button, int index);
-	void         set_highlight(int selected); // among all towns
+	void         scroll_list(t_scrollbar* scrollbar, i32 position);
+	void         select(t_button* button, i32 index);
+	void         set_highlight(i32 selected); // among all towns
 	void         set_scrollbar();
 
 	std::vector<t_adv_object_list_image> m_images; // of all towns
@@ -71,12 +72,12 @@ protected:
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;
 	std::vector<t_item>                  m_items;
 	t_counted_ptr<t_town_list>           m_towns;
-	int                                  m_first_visible;
-	int                                  m_selected; // -1 for none
+	i32                                  m_first_visible;
+	i32                                  m_selected; // -1 for none
 	t_handler_1<t_town*>                 m_select_handler;
 	t_handler_1<t_town*>                 m_double_click_handler;
 	t_counted_ptr<t_scrollbar>           m_scrollbar; // 0 if there is none
-	int                                  m_team; // that sees the maps
+	i32                                  m_team; // that sees the maps
 	t_screen_point                       m_map_size;
 };
 

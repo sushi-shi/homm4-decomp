@@ -7,7 +7,7 @@
 
 #include "elements_of.h"
 
-int const k_transition_coordinates[][3] = {
+i32 const k_transition_coordinates[][3] = {
 	{ 96, 0, 33 }, { 160, 0, 201 }, { 224, 0, 30 }, { 288, 0, 3333 },
 	{ 416, 0, 1233 }, { 480, 0, 300 }, { 544, 0, 300 }, { 64, 16, 3000 },
 	{ 128, 16, 33 }, { 192, 16, 1010 }, { 448, 16, 212 }, { 512, 16, 103 },
@@ -77,14 +77,14 @@ int const k_transition_coordinates[][3] = {
 };
 
 // The codes that the masks of a set exist for.
-static int const k_ocean_transition_codes[] = {
+static i32 const k_ocean_transition_codes[] = {
 	33, 30, 300, 3000, 3300, 3102, 3023, 2310, 3, 1003, 2, 2000,
 	21, 330, 3003, 20, 200, 3103, 31, 210, 1000, 2010, 230, 1002,
 	1, 310, 1200, 120, 12, 233, 23, 10, 3310, 2001, 1033, 2100,
 	100, 2300, 3100, 3002, 1020, 1023, 2330, 231, 4, 40, 400, 4000
 };
 
-static int const k_land_transition_codes[] = {
+static i32 const k_land_transition_codes[] = {
 	201, 3333, 1233, 1010, 212, 103, 1203, 1030, 312, 121, 3123, 2020,
 	2101, 2121, 2021, 302, 2301, 3330, 1210, 3020, 1012, 3303, 1202, 1230,
 	2031, 1212, 3120, 3012, 3033, 102, 333, 3030, 3302, 2030, 202, 123,
@@ -92,7 +92,7 @@ static int const k_land_transition_codes[] = {
 	4000
 };
 
-static int const k_river_transition_codes[] = {
+static i32 const k_river_transition_codes[] = {
 	201, 1233, 1010, 212, 103, 1203, 1030, 312, 121, 3123, 2020, 2101,
 	2121, 2010, 2021, 302, 1200, 120, 12, 2301, 3330, 1210, 3020, 1012,
 	3303, 3310, 1202, 1230, 2031, 1212, 3120, 3012, 2001, 102, 3030, 3302,
@@ -100,14 +100,14 @@ static int const k_river_transition_codes[] = {
 	3312
 };
 
-int translate_transition_code(int code)
+i32 translate_transition_code(i32 code)
 {
-	int result = 0;
-	int divisor = 1;
+	i32 result = 0;
+	i32 divisor = 1;
 
-	for (int i = 0; i < 4; i++)
+	for (i32 i = 0; i < 4; i++)
 	{
-		int digit = code / divisor % 10;
+		i32 digit = code / divisor % 10;
 
 		if (digit == 4)
 			return k_transition_code_count - 1 - i;
@@ -118,19 +118,19 @@ int translate_transition_code(int code)
 	return result;
 }
 
-static void set_codes(bool* flags, int const* codes, int count)
+static void set_codes(bool* flags, i32 const* codes, i32 count)
 {
 	memset(flags, 0, k_transition_code_count * sizeof(bool));
 	while (count--)
 	{
-		int code = translate_transition_code(codes[count]);
+		i32 code = translate_transition_code(codes[count]);
 
 		flags[code] = true;
 	}
 }
 
 // Never called.
-bool is_ocean_transition_code(int code)
+bool is_ocean_transition_code(i32 code)
 {
 	static bool s_is_ocean_transition_code[k_transition_code_count];
 	static bool s_is_initialized = false;
@@ -139,12 +139,12 @@ bool is_ocean_transition_code(int code)
 	{
 		s_is_initialized = true;
 		set_codes(s_is_ocean_transition_code, k_ocean_transition_codes,
-		          ELEMENTS_OF(k_ocean_transition_codes));
+            ELEMENTS_OF(k_ocean_transition_codes));
 	}
 	return s_is_ocean_transition_code[code];
 }
 
-bool is_land_transition_code(int code)
+bool is_land_transition_code(i32 code)
 {
 	static bool s_is_land_transition_code[k_transition_code_count];
 	static bool s_is_land_initialized = false;
@@ -153,13 +153,13 @@ bool is_land_transition_code(int code)
 	{
 		s_is_land_initialized = true;
 		set_codes(s_is_land_transition_code, k_land_transition_codes,
-		          ELEMENTS_OF(k_land_transition_codes));
+            ELEMENTS_OF(k_land_transition_codes));
 	}
 	return s_is_land_transition_code[code];
 }
 
 // Never called.
-bool is_river_transition_code(int code)
+bool is_river_transition_code(i32 code)
 {
 	static bool s_is_river_transition_code[k_transition_code_count];
 	static bool s_is_initialized = false;
@@ -168,7 +168,7 @@ bool is_river_transition_code(int code)
 	{
 		s_is_initialized = true;
 		set_codes(s_is_river_transition_code, k_river_transition_codes,
-		          ELEMENTS_OF(k_river_transition_codes));
+            ELEMENTS_OF(k_river_transition_codes));
 	}
 	return s_is_river_transition_code[code];
 }

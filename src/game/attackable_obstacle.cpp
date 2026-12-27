@@ -11,14 +11,14 @@
 #include "stationary_combat_object.h"
 #include "streambuf_operators.h"
 
-t_attackable_obstacle::t_attackable_obstacle(t_combat_object_model_cache const& cache, int hit_points)
+t_attackable_obstacle::t_attackable_obstacle(t_combat_object_model_cache const& cache, i32 hit_points)
 	: t_compound_object(cache)
 {
 	m_hit_points = hit_points;
 	m_wounds = 0;
 }
 
-int t_attackable_obstacle::get_total_hits(bool permanent, t_spell ignored_spell) const
+i32 t_attackable_obstacle::get_total_hits(bool permanent, t_spell ignored_spell) const
 {
 	return m_hit_points - m_wounds;
 }
@@ -36,7 +36,7 @@ t_abstract_combat_object const* t_attackable_obstacle::get_const_object() const
 t_combat_object_list t_attackable_obstacle::get_objects() const
 {
 	t_combat_object_list result;
-	int                  i;
+	i32                  i;
 
 	for (i = 0; i < m_segments.size(); i++)
 		result.push_back(m_segments[i]);
@@ -61,8 +61,8 @@ bool t_attackable_obstacle::read(t_combat_reader& reader)
 	std::streambuf& stream = reader.get_stream();
 
 	m_center_segment = reader.read_stationary_object();
-	m_wounds = get<unsigned short>(stream);
-	m_hit_points = get<unsigned short>(stream);
+	m_wounds = get<u16>(stream);
+	m_hit_points = get<u16>(stream);
 	return true;
 }
 
@@ -74,8 +74,8 @@ bool t_attackable_obstacle::write(t_combat_writer& writer) const
 	std::streambuf& stream = writer.get_stream();
 
 	writer.write(m_center_segment);
-	put<unsigned short>(stream, m_wounds);
-	put<unsigned short>(stream, m_hit_points);
+	put<u16>(stream, m_wounds);
+	put<u16>(stream, m_hit_points);
 	return true;
 }
 
@@ -87,23 +87,23 @@ void t_attackable_obstacle::place(t_battlefield& battlefield, t_map_point_2d con
 	t_map_point_2d center;
 	t_map_point_2d size;
 	t_map_point_2d cell = position >> 4;
-	int            segment_size;
-	int            i;
+	i32            segment_size;
+	i32            i;
 
 	t_compound_object::place(battlefield, position);
 	size = m_model->get_footprint_size();
 	// Ours, not proven.
-	int length = m_segments[0]->get_footprint_size();
+	i32 length = m_segments[0]->get_footprint_size();
 
 	segment_size = length;
 
-	int columns = size.column / segment_size;
+	i32 columns = size.column / segment_size;
 
 	if (columns & 1)
 		size.column -= segment_size;
 	center.column = cell.column + (size.column >> 1);
 
-	int rows = size.row / segment_size;
+	i32 rows = size.row / segment_size;
 
 	if (rows & 1)
 		size.row -= segment_size;
@@ -119,9 +119,9 @@ void t_attackable_obstacle::place(t_battlefield& battlefield, t_map_point_2d con
 	battlefield.added(this);
 }
 
-void t_attackable_obstacle::fade_in(t_battlefield& battlefield, int alpha, t_combat_action_message const& message)
+void t_attackable_obstacle::fade_in(t_battlefield& battlefield, i32 alpha, t_combat_action_message const& message)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < m_segments.size(); i++)
 		m_segments[i]->fade_in(battlefield, alpha, message);
@@ -137,7 +137,7 @@ void t_attackable_obstacle::remove(t_battlefield& battlefield)
 
 void t_attackable_obstacle::apply_damage(t_battlefield& battlefield, bool show)
 {
-	int damage = get_new_damage();
+	i32 damage = get_new_damage();
 
 	if (damage == 0)
 		return;
@@ -149,7 +149,7 @@ void t_attackable_obstacle::apply_damage(t_battlefield& battlefield, bool show)
 	battlefield.add_text(*m_center_segment, text, t_pixel_24(255, 255, 255), k_message_icon_none);
 	if (m_wounds >= m_hit_points)
 	{
-		int i;
+		i32 i;
 
 		for (i = 0; i < m_segments.size(); i++)
 			m_segments[i]->fade_out(battlefield, m_damage_message);

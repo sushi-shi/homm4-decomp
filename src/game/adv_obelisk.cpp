@@ -24,9 +24,9 @@
 
 namespace
 {
-	int const k_version = 1;
-	int const k_default_radius = 4;
-	int const k_decorative_crack = 6; // the place of "crack" in decorative_subtypes of adv_object_type.cpp
+	i32 const k_version = 1;
+	i32 const k_default_radius = 4;
+	i32 const k_decorative_crack = 6; // the place of "crack" in decorative_subtypes of adv_object_type.cpp
 
 	t_object_registration<t_adv_obelisk> k_registration(k_adv_object_obelisk);
 }
@@ -36,7 +36,7 @@ t_adv_obelisk::t_adv_obelisk(std::string const& model_name)
 {
 }
 
-int t_adv_obelisk::get_version() const
+i32 t_adv_obelisk::get_version() const
 {
 	return k_version;
 }
@@ -45,12 +45,12 @@ void t_adv_obelisk::initialize(t_adventure_map& map)
 {
 }
 
-bool t_adv_obelisk::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_obelisk::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 1)
 		return true;
 
-	int count = get<int>(stream);
+	i32 count = get<i32>(stream);
 
 	m_visited.resize(count);
 	::read(stream, m_visited.begin(), m_visited.size());
@@ -60,7 +60,7 @@ bool t_adv_obelisk::read(std::streambuf& stream, t_qualified_adv_object_type con
 bool t_adv_obelisk::write(std::streambuf& stream) const
 {
 	t_stationary_adventure_object::write(stream);
-	put<int>(stream, m_visited.size());
+	put<i32>(stream, m_visited.size());
 	::write(stream, m_visited.begin(), m_visited.size());
 	return true;
 }
@@ -68,8 +68,8 @@ bool t_adv_obelisk::write(std::streambuf& stream) const
 void t_adv_obelisk::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                      t_adventure_frame* frame)
 {
-	int              count = 0;
-	int              required = 0; // Never read
+	i32              count = 0;
+	i32              required = 0; // Never read
 	t_adventure_map* map = frame->get_map();
 	t_obelisk_color  color = static_cast<t_obelisk_color>(get_major_subtype());
 	t_player*        player = army->get_owner();
@@ -88,7 +88,7 @@ void t_adv_obelisk::activate_trigger(t_army* army, t_adv_map_point const& point,
 		return;
 	}
 
-	int number = army->get_owner_number();
+	i32 number = army->get_owner_number();
 
 	if (number >= 0)
 	{
@@ -145,12 +145,12 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	std::vector<t_level_map_point_2d>           candidates;
 	std::vector<t_stationary_adventure_object*> decorations;
 	std::vector<t_level_map_point_2d>           object_positions;
-	std::vector<int>                            radii;
+	std::vector<i32>                            radii;
 	std::list<t_obelisk_marker>                 markers = map->get_obelisk_marker_list(color);
-	int                                         i;
-	int                                         extent;
+	i32                                         i;
+	i32                                         extent;
 	t_direction                                 direction;
-	int                                         radius;
+	i32                                         radius;
 
 	if (markers.size() != 0)
 	{
@@ -207,18 +207,18 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 						continue;
 
 					bool found = false;
-					int  k = tile.get_intersecting_object_count();
+					i32  k = tile.get_intersecting_object_count();
 
 					while (k-- > 0)
 					{
-						int                            id = tile.get_intersecting_object_id(k);
+						i32                            id = tile.get_intersecting_object_id(k);
 						t_stationary_adventure_object* object
 							= dynamic_cast<t_stationary_adventure_object*>(&map->get_adv_object(id));
 
 						if (object != 0)
 						{
 							t_qualified_adv_object_type type = object->get_type();
-							int                         subtype = object->get_major_subtype();
+							i32                         subtype = object->get_major_subtype();
 
 							if (type.get() == k_adv_object_decorative && subtype == k_decorative_crack)
 							{
@@ -241,7 +241,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	{
 		if (decorations.size() != 0)
 		{
-			int index = random(decorations.size());
+			i32 index = random(decorations.size());
 
 			decorations[index]->destroy();
 			candidates.push_back(object_positions[index]);
@@ -250,7 +250,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 			candidates.push_back(army->get_position());
 	}
 
-	int chosen_index = random(candidates.size());
+	i32 chosen_index = random(candidates.size());
 
 	map->set_obelisk_artifact_position(color, t_level_map_point_2d(candidates[chosen_index], candidates[chosen_index].level));
 }
@@ -264,7 +264,7 @@ void t_adv_obelisk::place(t_adventure_map& map, t_adv_map_point const& point)
 // Retail bug: it divides by the obelisks that the player has seen, and not by those that are still
 // missing. So each one is worth less than the one before, and the last, which shows the treasure,
 // least of all.
-float t_adv_obelisk::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_obelisk::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	if (m_visited[army.get_owner_number()])
 		return 0;
@@ -272,7 +272,7 @@ float t_adv_obelisk::ai_value(t_adventure_ai const& ai, t_creature_array const& 
 	t_player*        player = army.get_owner();
 	t_adventure_map* map = army.get_map();
 	t_obelisk_color  color = static_cast<t_obelisk_color>(get_major_subtype());
-	int              required = map->get_required_obelisks(color); // Never read
+	i32              required = map->get_required_obelisks(color); // Never read
 
 	return player->ai_get_artifact_value(k_artifact_relic) / (player->get_obelisk_count(color) + 1);
 }

@@ -4,6 +4,8 @@
 
 #include <string>
 
+#include "fixed_ints.h"
+
 struct t_map_point_2d;
 
 enum t_direction
@@ -30,12 +32,12 @@ inline t_direction opposite(t_direction direction)
 	return t_direction((direction - 4) & 7);
 }
 
-inline t_direction clockwise(t_direction direction, int steps)
+inline t_direction clockwise(t_direction direction, i32 steps)
 {
 	return t_direction((direction + steps) & 7);
 }
 
-inline t_direction counter_clockwise(t_direction direction, int steps)
+inline t_direction counter_clockwise(t_direction direction, i32 steps)
 {
 	return t_direction((direction - steps) & 7);
 }

@@ -27,9 +27,9 @@ namespace
 	};
 }
 
-bool t_script_adjust_attribute::read_from_map(std::streambuf& stream, int version)
+bool t_script_adjust_attribute::read_from_map(std::streambuf& stream, i32 version)
 {
-	if (!t_script_stack_adjustment_action<unsigned char>::read_from_map(stream, version))
+	if (!t_script_stack_adjustment_action<u8>::read_from_map(stream, version))
 		return false;
 	m_adjustment *= m_sign;
 	return true;

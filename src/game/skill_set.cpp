@@ -6,7 +6,7 @@
 #include "skill_properties.h"
 #include "streambuf_bitset.h"
 
-int const k_skill_set_version = 0;
+i32 const k_skill_set_version = 0;
 
 static bool is_skill_of_type(t_skill_type skill, bool primary, bool secondary, bool magic, bool might)
 {
@@ -40,10 +40,10 @@ t_skill_set const& get_skill_set(bool primary, bool secondary, bool magic, bool 
 	// Retail bug: this is not static, so the sets are made again with each call.
 	bool initialized = false;
 
-	int primary_index;
-	int secondary_index;
-	int magic_index;
-	int might_index;
+	i32 primary_index;
+	i32 secondary_index;
+	i32 magic_index;
+	i32 might_index;
 
 	if (!initialized)
 	{
@@ -70,7 +70,7 @@ t_skill_set const& get_skill_set(bool primary, bool secondary, bool magic, bool 
 	return s_sets[primary][secondary][magic][might];
 }
 
-bool t_skill_set::read_version(std::streambuf& stream, int version)
+bool t_skill_set::read_version(std::streambuf& stream, i32 version)
 {
 	if (version < 0 || version > k_skill_set_version)
 		return false;
@@ -80,14 +80,14 @@ bool t_skill_set::read_version(std::streambuf& stream, int version)
 
 bool t_skill_set::read(std::streambuf& stream)
 {
-	unsigned char version = get<unsigned char>(stream);
+	u8 version = get<u8>(stream);
 
 	return read_version(stream, version);
 }
 
 bool t_skill_set::write(std::streambuf& stream) const
 {
-	put<unsigned char>(stream, k_skill_set_version);
+	put<u8>(stream, k_skill_set_version);
 	put_bitset(stream, *this);
 	return true;
 }

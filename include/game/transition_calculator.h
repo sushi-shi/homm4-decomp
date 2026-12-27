@@ -3,6 +3,7 @@
 #ifndef TRANSITION_CALCULATOR_H
 #define TRANSITION_CALCULATOR_H
 
+#include "fixed_ints.h"
 #include "adv_map_point.h"
 #include "owned_ptr.h"
 #include "screen_point.h"
@@ -18,9 +19,9 @@ namespace transition_calculator_details
 class t_abstract_terrain_map
 {
 public:
-	virtual int                    get_row_end(int row) const = 0;
-	virtual int                    get_row_start(int row) const = 0;
-	virtual int                    get_size() const = 0;
+	virtual i32                    get_row_end(i32 row) const = 0;
+	virtual i32                    get_row_start(i32 row) const = 0;
+	virtual i32                    get_size() const = 0;
 	virtual t_abstract_tile&       get_tile(t_level_map_point_2d const& point) = 0;
 	virtual t_abstract_tile const& get_tile(t_level_map_point_2d const& point) const = 0;
 	virtual t_screen_point         get_view_size() const = 0;
@@ -47,15 +48,15 @@ public:
 	{
 	}
 
-	virtual int get_row_end(int row) const
+	virtual i32 get_row_end(i32 row) const
 	{
 		return m_map.get_row_end(row);
 	}
-	virtual int get_row_start(int row) const
+	virtual i32 get_row_start(i32 row) const
 	{
 		return m_map.get_row_start(row);
 	}
-	virtual int get_size() const
+	virtual i32 get_size() const
 	{
 		return m_map.get_size();
 	}
@@ -116,7 +117,7 @@ public:
 	~t_shroud_transition_calculator();
 
 	// Returns whether something has changed for the team.
-	bool set_transitions(t_abstract_adventure_map& map, int team, t_level_map_point_2d const& point);
+	bool set_transitions(t_abstract_adventure_map& map, i32 team, t_level_map_point_2d const& point);
 
 private:
 	class t_impl;

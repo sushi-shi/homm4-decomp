@@ -8,13 +8,13 @@
 #include "memory_buffer.h"
 #include "streambuf_operators.h"
 
-int const t_resource_file_dir::k_version = 5;
+i32 const t_resource_file_dir::k_version = 5;
 
 static char const k_signature[] = "H4R";
 
-static int const k_signature_size = 3;
-static int const k_header_size = 8;                  // the signature, the version and the offset of the directory
-static int const k_unlimited = 1000000000;
+static i32 const k_signature_size = 3;
+static i32 const k_header_size = 8;                  // the signature, the version and the offset of the directory
+static i32 const k_unlimited = 1000000000;
 
 t_resource_file_dir::t_resource_file_dir()
 {
@@ -52,7 +52,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 {
 	char                 signature[k_signature_size];
 	t_resource_dir_entry entry;
-	int                  count;
+	i32                  count;
 
 	entry.m_compression = k_default_compression;
 	clear();
@@ -65,18 +65,18 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 		return false;
 	if (m_version < 2)
 		return false;
-	m_offset = get<int>(stream);
+	m_offset = get<i32>(stream);
 	stream.pubseekpos(m_offset);
 	stream >> count;
 	m_entries.reserve(count);
 	while (count--)
 	{
 		stream >> entry.m_offset;
-		entry.set_length(get<int>(stream));
+		entry.set_length(get<i32>(stream));
 		if (m_version < 4)
 			entry.set_uncompressed_size(0);
 		else
-			entry.set_uncompressed_size(get<unsigned long>(stream));
+			entry.set_uncompressed_size(get<u32>(stream));
 		::read(stream, &entry.m_date, sizeof(entry.m_date));
 		if (!read_string16(stream, entry.m_name))
 			return false;
@@ -94,19 +94,19 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 			entry.set_length(0);
 		}
 		if (m_version > 4)
-			entry.m_compression = get<unsigned long>(stream);
+			entry.m_compression = get<u32>(stream);
 		m_entries.push_back(entry);
 	}
 	m_length = tell(stream) - m_offset;
 	allocate(m_offset, m_length);
 	if (m_version < 4)
 	{
-		for (unsigned int i = 0; i < m_entries.size(); i++)
+		for (u32 i = 0; i < m_entries.size(); i++)
 		{
 			if (m_entries[i].m_alias.empty())
 			{
 				stream.pubseekpos(m_entries[i].m_offset + m_entries[i].get_length() - 4);
-				m_entries[i].set_uncompressed_size(get<unsigned long>(stream));
+				m_entries[i].set_uncompressed_size(get<u32>(stream));
 			}
 		}
 	}
@@ -114,7 +114,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 }
 
 // Takes a range out of the empty blocks.
-void t_resource_file_dir::allocate(int offset, int length)
+void t_resource_file_dir::allocate(i32 offset, i32 length)
 {
 	if (length == 0)
 		return;
@@ -159,7 +159,7 @@ void t_resource_file_dir::allocate(int offset, int length)
 }
 
 // Never called.
-int t_resource_file_dir::allocate(int length)
+i32 t_resource_file_dir::allocate(i32 length)
 {
 	std::list<t_empty_block>::iterator i = m_empty_blocks.begin();
 
@@ -167,7 +167,7 @@ int t_resource_file_dir::allocate(int length)
 	{
 		if (i->m_length >= length)
 		{
-			int offset = i->m_offset;
+			i32 offset = i->m_offset;
 
 			i->m_length -= length;
 			i->m_offset += length;
@@ -182,7 +182,7 @@ int t_resource_file_dir::allocate(int length)
 }
 
 // Gives a range back, and joins it with its neighbors.
-void t_resource_file_dir::dispose(int offset, int length)
+void t_resource_file_dir::dispose(i32 offset, i32 length)
 {
 	if (length == 0)
 		return;
@@ -232,11 +232,11 @@ bool t_resource_file_dir::write(std::streambuf& stream)
 	t_memory_buffer buffer;
 
 	buffer << m_entries.size();
-	for (unsigned int index = 0; index < m_entries.size(); index++)
+	for (u32 index = 0; index < m_entries.size(); index++)
 	{
 		buffer << m_entries[index].m_offset;
 		buffer << m_entries[index].get_length();
-		put<unsigned long>(buffer, m_entries[index].get_uncompressed_size());
+		put<u32>(buffer, m_entries[index].get_uncompressed_size());
 		::write(buffer, &m_entries[index].m_date, sizeof(m_entries[index].m_date));
 		if (!write_string16(buffer, m_entries[index].m_name))
 			return false;
@@ -330,10 +330,10 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 	if (data.size() > 0 && entry.m_compression == k_uncompressed)
 		entry.set_uncompressed_size(data.size());
 	else if (data.size() > 0
-	         && (entry.m_compression == k_fastest_compression || entry.m_compression == k_default_compression
-	             || entry.m_compression == k_best_compression))
+          && (entry.m_compression == k_fastest_compression || entry.m_compression == k_default_compression
+              || entry.m_compression == k_best_compression))
 	{
-		unsigned long const* size = reinterpret_cast<unsigned long const*>(data.begin() + data.size() - 4);
+		u32 const* size = reinterpret_cast<u32 const*>(data.begin() + data.size() - 4);
 
 		entry.set_uncompressed_size(*size);
 	}
@@ -343,7 +343,7 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 	i->set_length(data.size());
 	i->m_offset = allocate(data.size());
 
-	int position = stream.pubseekpos(i->m_offset);
+	i32 position = stream.pubseekpos(i->m_offset);
 
 	assert(position == i->m_offset);
 	::write(stream, data.begin(), data.size());

@@ -36,7 +36,7 @@ t_dialog_marketplace::t_dialog_marketplace(t_window* parent, t_adventure_frame* 
 	m_player_amount = 0;
 }
 
-static t_button* create_marketplace_player_button(t_screen_point const& point, t_window* parent, int material,
+static t_button* create_marketplace_player_button(t_screen_point const& point, t_window* parent, i32 material,
                                                   std::string keyword, t_help_block const& help)
 {
 	t_screen_point               origin(0, 0);
@@ -59,7 +59,7 @@ static t_button* create_marketplace_player_button(t_screen_point const& point, t
 // and the wood icon. Buy (at the layout's "sell_button") and max start disabled and the
 // scrollbar has no range until a pair is chosen.
 void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& title, std::string const& text,
-                                       int exchange_rate)
+                                       i32 exchange_rate)
 {
 	t_screen_point               offset(0, 0);
 	t_screen_point               position(0, 0);
@@ -94,7 +94,7 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 	icon_offset = position - rect.top_left();
 
 	std::string name;
-	int         i;
+	i32         i;
 
 	for (i = 0; i < k_material_count; i++)
 	{
@@ -186,10 +186,10 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 	init(rect);
 }
 
-static void set_text(t_text_window* window, int amount)
+static void set_text(t_text_window* window, i32 amount)
 {
 	t_font const& font = *window->get_font();
-	int           width = window->get_width();
+	i32           width = window->get_width();
 
 	window->set_text(abbreviate_number(amount, font, width));
 }
@@ -198,11 +198,11 @@ void t_dialog_marketplace::show_player_material_amount()
 {
 	t_material_array const& funds = m_player->get_funds();
 
-	for (int i = 0; i < k_material_count; i++)
+	for (i32 i = 0; i < k_material_count; i++)
 		set_text(m_player_texts[i], funds[i]);
 }
 
-void t_dialog_marketplace::player_material_clicked(t_button* button, int material)
+void t_dialog_marketplace::player_material_clicked(t_button* button, i32 material)
 {
 	if (m_player_material == material)
 		return;
@@ -218,7 +218,7 @@ void t_dialog_marketplace::player_material_clicked(t_button* button, int materia
 	show_player_material_amount();
 }
 
-void t_dialog_marketplace::market_material_clicked(t_button* button, int material)
+void t_dialog_marketplace::market_material_clicked(t_button* button, i32 material)
 {
 	if (m_market_selected)
 		can_buy();
@@ -292,14 +292,14 @@ void t_dialog_marketplace::show_exchange_rates()
 	if (!m_player_selected)
 		return;
 
-	int value = k_material_value[m_player_material];
+	i32 value = k_material_value[m_player_material];
 
-	for (int i = 0; i < k_material_count; i++)
+	for (i32 i = 0; i < k_material_count; i++)
 	{
-		int price = k_material_value[i] * m_exchange_rate;
-		int divisor = greatest_common_divisor(value, price);
-		int market_rate = value / divisor;
-		int player_rate = price / divisor;
+		i32 price = k_material_value[i] * m_exchange_rate;
+		i32 divisor = greatest_common_divisor(value, price);
+		i32 market_rate = value / divisor;
+		i32 player_rate = price / divisor;
 
 		if (i == m_player_material)
 			m_rate_texts[i]->set_text(k_text_not_applicable);
@@ -323,11 +323,11 @@ void t_dialog_marketplace::show_exchange_rates()
 
 void t_dialog_marketplace::reset_market_rate_text()
 {
-	for (int i = 0; i < k_material_count; i++)
+	for (i32 i = 0; i < k_material_count; i++)
 		m_rate_texts[i]->set_text("");
 }
 
-void t_dialog_marketplace::scrollbar_move(t_scrollbar* scrollbar, int position)
+void t_dialog_marketplace::scrollbar_move(t_scrollbar* scrollbar, i32 position)
 {
 	if (!m_player_selected || !m_market_selected)
 		return;

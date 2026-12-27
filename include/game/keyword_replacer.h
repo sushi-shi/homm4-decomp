@@ -5,6 +5,7 @@
 #include <map>
 #include <string>
 
+#include "fixed_ints.h"
 #include "string_insensitive_compare.h"
 
 class t_material_array;
@@ -23,16 +24,16 @@ public:
 	virtual ~t_keyword_replacer();
 
 	// Puts the material in front of the lists: "10 gold, 5 wood and 3 ore".
-	virtual void add_material(int amount, t_material material);
+	virtual void add_material(i32 amount, t_material material);
 
 	void add_keyword(std::string const& keyword, std::string const& replacement)
 	{
 		m_replacements[keyword] = replacement;
 	}
-	void add_creature(int count, t_creature_type type, bool approximate); // "several" for the number
+	void add_creature(i32 count, t_creature_type type, bool approximate); // "several" for the number
 	void add_hero_to_creature_list(std::string const& name);
 	void add_materials(t_material_array const& materials);
-	void add_to_list(std::string const& keyword, int count, std::string const& name); // `count` with this one
+	void add_to_list(std::string const& keyword, i32 count, std::string const& name); // `count` with this one
 
 	std::string operator()(std::string const& text) const;
 
@@ -41,8 +42,8 @@ protected:
 
 	std::string replace_word(std::string const& word) const;
 
-	int            m_material_count; // in the lists of the names so far
-	int            m_creature_count;
+	i32            m_material_count; // in the lists of the names so far
+	i32            m_creature_count;
 	t_replacements m_replacements;
 };
 

@@ -3,6 +3,7 @@
 #ifndef UNDERLAY_ADV_OBJECT_IMAGE_H
 #define UNDERLAY_ADV_OBJECT_IMAGE_H
 
+#include "fixed_ints.h"
 // That it is included here is ours, not proven.
 #include "adv_object_image_visitor.h"
 #include "simple_adv_object_image.h"
@@ -15,10 +16,10 @@ template <class t_base, class t_image> class t_underlay_adv_object_subimage_base
 public:
 	t_underlay_adv_object_subimage_base(t_image const& image);
 
-	virtual int           get_depth_offset() const;
+	virtual i32           get_depth_offset() const;
 	t_image const&        get_image() const;
 	virtual t_screen_rect get_rect() const;
-	virtual t_screen_rect get_rect(int frame_num) const;
+	virtual t_screen_rect get_rect(i32 frame_num) const;
 	virtual bool          is_underlay() const;
 
 private:
@@ -32,7 +33,7 @@ t_underlay_adv_object_subimage_base<t_base, t_image>::t_underlay_adv_object_subi
 }
 
 template <class t_base, class t_image>
-int t_underlay_adv_object_subimage_base<t_base, t_image>::get_depth_offset() const
+i32 t_underlay_adv_object_subimage_base<t_base, t_image>::get_depth_offset() const
 {
 	return 0;
 }
@@ -50,7 +51,7 @@ t_screen_rect t_underlay_adv_object_subimage_base<t_base, t_image>::get_rect() c
 }
 
 template <class t_base, class t_image>
-t_screen_rect t_underlay_adv_object_subimage_base<t_base, t_image>::get_rect(int frame_num) const
+t_screen_rect t_underlay_adv_object_subimage_base<t_base, t_image>::get_rect(i32 frame_num) const
 {
 	return m_image.get_rect(frame_num);
 }
@@ -80,9 +81,9 @@ public:
 	{
 	}
 
-	virtual void draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
-	                     t_screen_point const& point, int opacity) const;
-	virtual void draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const;
+	virtual void draw_to(i32 frame_num, t_screen_rect const& rect, t_abstract_bitmap<u16>& bitmap,
+                      t_screen_point const& point, i32 opacity) const;
+	virtual void draw_to(i32 frame_num, t_abstract_bitmap<u16>& bitmap, t_screen_point const& point) const;
 };
 
 template <class t_base, class t_image, class t_subimage> class t_underlay_adv_object_image_base
@@ -104,8 +105,8 @@ public:
 	t_underlay_adv_object_image_base(t_underlay_adv_object_image_base const& other, t_image const& image);
 	t_underlay_adv_object_image_base(t_base const& other, t_image const& image);
 
-	virtual t_abstract_subimage const& get_subimage(int subimage_num) const;
-	virtual int                        get_subimage_count() const;
+	virtual t_abstract_subimage const& get_subimage(i32 subimage_num) const;
+	virtual i32                        get_subimage_count() const;
 
 private:
 	t_subimage m_subimage;
@@ -133,14 +134,14 @@ t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::t_underlay_adv_ob
 
 template <class t_base, class t_image, class t_subimage>
 typename t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::t_abstract_subimage const&
-t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage(int subimage_num) const
+t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage(i32 subimage_num) const
 {
 	assert(subimage_num == 0);
 	return m_subimage;
 }
 
 template <class t_base, class t_image, class t_subimage>
-int t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage_count() const
+i32 t_underlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage_count() const
 {
 	return 1;
 }
@@ -159,7 +160,7 @@ public:
 	virtual std::auto_ptr<t_adv_object_image_24> clone() const;
 	virtual std::auto_ptr<t_adv_object_image>    clone_as_16() const;
 	bool                                         read(std::streambuf& stream);
-	bool                                         read_version(std::streambuf& stream, int version);
+	bool                                         read_version(std::streambuf& stream, i32 version);
 	bool                                         write(std::streambuf& stream) const;
 };
 

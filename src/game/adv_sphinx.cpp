@@ -13,7 +13,7 @@
 
 namespace
 {
-	int const k_sphinx_experience = 500;
+	i32 const k_sphinx_experience = 500;
 
 	t_object_registration<t_adv_sphinx> const k_registration(k_adv_object_sphinx);
 }
@@ -29,7 +29,7 @@ bool t_adv_sphinx::are_all_heroes_ineligible(t_army* army) const
 	bool              has_heroes = false;
 	t_player*         player = army->get_owner();
 	bool              has_learner = false;
-	int               i;
+	i32               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -49,7 +49,7 @@ bool t_adv_sphinx::are_all_heroes_ineligible(t_army* army) const
 
 std::string t_adv_sphinx::add_icons(t_basic_dialog* dialog, std::string const& text, std::vector<t_hero*> const& heroes)
 {
-	int i;
+	i32 i;
 
 	for (i = heroes.size() - 1; i >= 0; i--)
 		dialog->add_experience(heroes[i]->get_sphinx_count() * k_sphinx_experience, heroes[i]);
@@ -64,10 +64,10 @@ void t_adv_sphinx::visit(t_hero* hero)
 
 // Retail bug: the count does not have this sphinx in it yet, so a hero's first sphinx is worth
 // nothing to the computer, and each later one 500 too little.
-float t_adv_sphinx::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_sphinx::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	float value = 0;
-	int   i;
+	i32   i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{

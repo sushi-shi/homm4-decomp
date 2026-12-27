@@ -4,40 +4,41 @@
 
 #include <string>
 
+#include "fixed_ints.h"
 #include "creature_type.h"
 #include "spell.h"
 #include "town_type.h"
 
 // What is true for a spell, as bits. All but one are marks in the table of the spells.
-int const k_spell_property_adventure = 0x1; // can be cast on the adventure map
-int const k_spell_property_affects_elementals = 0x2;
-int const k_spell_property_affects_enemies = 0x4;
-int const k_spell_property_affects_friends = 0x8;
-int const k_spell_property_affects_mechanical = 0x10;
-int const k_spell_property_affects_undead = 0x20;
-int const k_spell_property_affects_defense = 0x40;
-int const k_spell_property_affects_magic = 0x80;
-int const k_spell_property_affects_offense = 0x100;
-int const k_spell_property_blessing = 0x200;
-int const k_spell_property_cold = 0x400;
-int const k_spell_property_combat = 0x800; // can be cast in a combat
-int const k_spell_property_curse = 0x1000;
-int const k_spell_property_damage = 0x2000;
-int const k_spell_property_fear = 0x4000;
-int const k_spell_property_fire = 0x8000;
-int const k_spell_property_has_strength = 0x10000; // its base power is more than zero
-int const k_spell_property_healing = 0x20000;
-int const k_spell_property_high_priority = 0x40000; // a mage guild gets one of them for each level and alignment
-int const k_spell_property_line_of_sight = 0x80000;
-int const k_spell_property_mass_effect = 0x100000;
-int const k_spell_property_mind = 0x200000;
-int const k_spell_property_physical = 0x400000; // cannot be dispelled
-int const k_spell_property_resisted = 0x800000;
-int const k_spell_property_resisted_if_enemy = 0x1000000;
-int const k_spell_property_single_target = 0x2000000; // a hero or creature can keep it as the default spell
-int const k_spell_property_summoning = 0x4000000;
-int const k_spell_property_targets_bodies = 0x8000000;
-int const k_spell_property_teachable = 0x10000000; // a hero can learn it
+i32 const k_spell_property_adventure = 0x1; // can be cast on the adventure map
+i32 const k_spell_property_affects_elementals = 0x2;
+i32 const k_spell_property_affects_enemies = 0x4;
+i32 const k_spell_property_affects_friends = 0x8;
+i32 const k_spell_property_affects_mechanical = 0x10;
+i32 const k_spell_property_affects_undead = 0x20;
+i32 const k_spell_property_affects_defense = 0x40;
+i32 const k_spell_property_affects_magic = 0x80;
+i32 const k_spell_property_affects_offense = 0x100;
+i32 const k_spell_property_blessing = 0x200;
+i32 const k_spell_property_cold = 0x400;
+i32 const k_spell_property_combat = 0x800; // can be cast in a combat
+i32 const k_spell_property_curse = 0x1000;
+i32 const k_spell_property_damage = 0x2000;
+i32 const k_spell_property_fear = 0x4000;
+i32 const k_spell_property_fire = 0x8000;
+i32 const k_spell_property_has_strength = 0x10000; // its base power is more than zero
+i32 const k_spell_property_healing = 0x20000;
+i32 const k_spell_property_high_priority = 0x40000; // a mage guild gets one of them for each level and alignment
+i32 const k_spell_property_line_of_sight = 0x80000;
+i32 const k_spell_property_mass_effect = 0x100000;
+i32 const k_spell_property_mind = 0x200000;
+i32 const k_spell_property_physical = 0x400000; // cannot be dispelled
+i32 const k_spell_property_resisted = 0x800000;
+i32 const k_spell_property_resisted_if_enemy = 0x1000000;
+i32 const k_spell_property_single_target = 0x2000000; // a hero or creature can keep it as the default spell
+i32 const k_spell_property_summoning = 0x4000000;
+i32 const k_spell_property_targets_bodies = 0x8000000;
+i32 const k_spell_property_teachable = 0x10000000; // a hero can learn it
 
 // The kinds of spells between which the computer chooses.
 enum t_ai_spell_type
@@ -55,24 +56,24 @@ enum t_ai_spell_type
 };
 
 t_ai_spell_type get_ai_spell_type(t_spell spell);
-int             get_ai_spell_value(t_spell spell);
+i32             get_ai_spell_value(t_spell spell);
 // The power for a hero of that level (0 for creatures), or how many creatures the spell summons.
-int             get_basic_spell_power(t_spell spell, int level, int percentage);
+i32             get_basic_spell_power(t_spell spell, i32 level, i32 percentage);
 // How many spells of a level a mage guild gets, from its own alignment or from a neighboring one.
-int             get_mage_guild_spell_count(int level, bool is_neighbor);
+i32             get_mage_guild_spell_count(i32 level, bool is_neighbor);
 std::string     get_mage_guild_text(t_spell spell); // for a hero in a mage guild
 std::string     get_short_spell_name(t_spell spell);
 t_spell         get_spell(std::string keyword); // k_spell_none if there is no such keyword
 t_town_type     get_spell_alignment(t_spell spell);
-int             get_spell_cost(t_spell spell); // in spell points
+i32             get_spell_cost(t_spell spell); // in spell points
 std::string     get_spell_flavor_text(t_spell spell);
 std::string     get_spell_help(t_spell spell);
 std::string     get_spell_keyword(t_spell spell);
-int             get_spell_level(t_spell spell);
+i32             get_spell_level(t_spell spell);
 std::string     get_spell_name(t_spell spell);
 std::string     get_spellbook_text(t_spell spell);
 t_creature_type get_summoned_creature(t_spell spell); // k_creature_none if it summons nothing
-bool            spell_is(t_spell spell, int properties, bool all = false); // has all of them, or one of them
+bool            spell_is(t_spell spell, i32 properties, bool all = false); // has all of them, or one of them
 // The spell that has the same effect, for the few that only bring the effect of another one.
 t_spell         translate_spell(t_spell spell);
 

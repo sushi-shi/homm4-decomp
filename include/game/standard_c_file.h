@@ -4,6 +4,7 @@
 
 #include <stdio.h>
 
+#include "fixed_ints.h"
 #include "abstract_file.h"
 
 class t_standard_c_file : public t_abstract_file
@@ -14,10 +15,10 @@ public:
 
 	virtual bool          open(char const* name, char const* mode);
 	virtual bool          close();
-	virtual long          filesize();
-	virtual long          seek(long offset, int origin);
-	virtual unsigned long read(void* data, unsigned long size, unsigned long count);
-	virtual unsigned long write(void const* data, unsigned long size, unsigned long count);
+	virtual i32          filesize();
+	virtual i32          seek(i32 offset, i32 origin);
+	virtual u32 read(void* data, u32 size, u32 count);
+	virtual u32 write(void const* data, u32 size, u32 count);
 	virtual char*         get_file_handle();
 
 private:

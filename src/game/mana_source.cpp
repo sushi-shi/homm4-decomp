@@ -26,7 +26,7 @@
 
 namespace
 {
-	int const k_charge_rates[] = { 35, 50, 65, 80, 100 };
+	i32 const k_charge_rates[] = { 35, 50, 65, 80, 100 };
 
 	t_object_registration<t_mana_source> const k_registration(k_adv_object_mana_recharger);
 }
@@ -37,7 +37,7 @@ t_mana_source::t_mana_source(std::string const& model_name)
 }
 
 // Puts the portrait of the hero with the points above it into the dialog.
-static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
+static void show_bonus(t_hero* hero, i32 bonus, t_basic_dialog* dialog)
 {
 	t_screen_rect                rect;
 	t_screen_point               point;
@@ -53,14 +53,14 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 	point.x = icon->get_width() / 2;
 	point.y = icon->get_height() + 5; // Never read
 
-	int const     k_gap = 5;
-	int const     k_text_height = 18;
+	i32 const     k_gap = 5;
+	i32 const     k_text_height = 18;
 	t_screen_rect text_rect(0, icon->get_height() + k_gap, icon->get_width(), icon->get_height() + k_gap + k_text_height);
 
 	text = format_string("+%i", bonus);
 
 	t_text_window* label = new t_text_window(get_font(text_rect.height()), text_rect, window, text,
-	                                         t_pixel_24(0, 0, 0));
+                                          t_pixel_24(0, 0, 0));
 
 	label->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	label->set_center_horizontal();
@@ -84,10 +84,10 @@ void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point,
 {
 	t_creature_array&    creatures = army->get_creatures();
 	std::vector<t_hero*> heroes;
-	int                  charge_rate = get_charge_rate();
+	i32                  charge_rate = get_charge_rate();
 	bool                 has_heroes = false;
 	t_basic_dialog*      dialog = 0;
-	int                  i;
+	i32                  i;
 
 	if (!army->get_owner()->is_computer())
 	{
@@ -104,15 +104,15 @@ void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point,
 		if (hero->is_dead())
 			continue;
 
-		int spell_points = hero->get_spell_points();
-		int maximum = hero->get_maximum_spell_points();
-		int level = hero->get_well_recharge_level();
+		i32 spell_points = hero->get_spell_points();
+		i32 maximum = hero->get_maximum_spell_points();
+		i32 level = hero->get_well_recharge_level();
 
 		if (level >= charge_rate)
 			continue;
 
-		int bonus = maximum * (charge_rate - level) / 100;
-		int new_spell_points = spell_points + bonus;
+		i32 bonus = maximum * (charge_rate - level) / 100;
+		i32 new_spell_points = spell_points + bonus;
 
 		if (new_spell_points > maximum)
 		{
@@ -160,9 +160,9 @@ void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point,
 	}
 }
 
-int t_mana_source::get_charge_rate() const
+i32 t_mana_source::get_charge_rate() const
 {
-	int type = get_major_subtype();
+	i32 type = get_major_subtype();
 
 	assert(type < ELEMENTS_OF(k_charge_rates));
 	return k_charge_rates[type];
@@ -174,19 +174,19 @@ bool t_mana_source::benefits(t_army* army) const
 	if (army == 0)
 		return false;
 
-	int               charge_rate = get_charge_rate(); // Never read
+	i32               charge_rate = get_charge_rate(); // Never read
 	t_creature_array& creatures = army->get_creatures();
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = creatures[i].get_hero();
 
 		if (hero == 0)
 			continue;
 
-		int spell_points = hero->get_spell_points();
-		int maximum = hero->get_maximum_spell_points();
-		int level = hero->get_well_recharge_level();
+		i32 spell_points = hero->get_spell_points();
+		i32 maximum = hero->get_maximum_spell_points();
+		i32 level = hero->get_well_recharge_level();
 
 		if (spell_points < maximum)
 			if (level < get_charge_rate())

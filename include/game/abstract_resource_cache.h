@@ -7,6 +7,7 @@
 #ifndef ABSTRACT_RESOURCE_CACHE_H
 #define ABSTRACT_RESOURCE_CACHE_H
 
+#include "fixed_ints.h"
 #include "cached_ptr.h"
 #include "abstract_resource_file.h"
 #include "cache_base.h"
@@ -29,16 +30,16 @@ protected:
 
 	// Opens the resource and lets read take its data.
 	bool                create(t_progress_handler* handler);
-	virtual int         get_size();
+	virtual i32         get_size();
 	virtual char const* get_prefix() const = 0;
 	virtual bool        read(std::streambuf& stream, t_progress_handler* handler) = 0;
 
 	bool                find_resource(t_resource_directory* directory);
 
 	t_counted_ptr<t_abstract_resource_file> m_file; // 0 until the resource is looked for
-	int                                     m_offset;
+	i32                                     m_offset;
 	std::string                             m_name; // with prefix and extension once the resource was looked for
-	int                                     m_data_size;
+	i32                                     m_data_size;
 	bool                                    m_is_valid; // false once the resource was missing or could not be read
 };
 
@@ -49,7 +50,7 @@ public:
 	t_abstract_resource_cache_data(std::string const& name);
 	virtual ~t_abstract_resource_cache_data();
 
-	virtual int get_load_cost();
+	virtual i32 get_load_cost();
 
 protected:
 	virtual void    add_reference();
@@ -75,7 +76,7 @@ t_abstract_resource_cache_data<t_type>::~t_abstract_resource_cache_data()
 }
 
 template <class t_type>
-int t_abstract_resource_cache_data<t_type>::get_load_cost()
+i32 t_abstract_resource_cache_data<t_type>::get_load_cost()
 {
 	if (m_data != 0)
 		return 0;

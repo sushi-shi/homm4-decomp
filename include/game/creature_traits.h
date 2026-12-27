@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "fixed_ints.h"
 #include "cached_ptr.h"
 #include "creature_ability.h"
 #include "creature_type.h"
@@ -37,34 +38,34 @@ struct t_creature_traits
 	std::string                     plural_name;
 	std::string                     name_with_article;
 	std::string                     plural_name_with_article;
-	int                             level; // 1 to 4
+	i32                             level; // 1 to 4
 	t_town_type                     alignment;
-	int                             hit_points;
-	int                             damage_low;
-	int                             damage_high;
+	i32                             hit_points;
+	i32                             damage_low;
+	i32                             damage_high;
 	float                           offense;
 	float                           defense;
-	int                             combat_movement;
-	int                             speed;
-	int                             shots;
-	int                             spell_points;
-	int                             spell_power;
-	int                             growth; // in a week
-	int                             experience;
+	i32                             combat_movement;
+	i32                             speed;
+	i32                             shots;
+	i32                             spell_points;
+	i32                             spell_power;
+	i32                             growth; // in a week
+	i32                             experience;
 	t_material_array                cost;
 	std::string                     short_help_text;
 	std::string                     help_text;
 	t_town_building                 dwelling; // k_building_none if it lives in no town
-	int                             portrait; // its number among the portraits
+	i32                             portrait; // its number among the portraits
 	std::vector<t_creature_ability> ability_list; // the same abilities, for the dialogs
 	std::bitset<k_ability_count>    abilities;
 	bool                            enabled; // false if it belongs to an addition that is not installed
-	int                             expansion; // 0 for the game itself, 1 and 2 for its additions
+	i32                             expansion; // 0 for the game itself, 1 and 2 for its additions
 };
 
-std::string                  get_army_size_name(int count, t_article_type article); // "a few", "several" and so on
-std::string                  get_creature_name(t_creature_type type, int count, bool with_article, bool capitalize);
-t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, int size);
+std::string                  get_army_size_name(i32 count, t_article_type article); // "a few", "several" and so on
+std::string                  get_creature_name(t_creature_type type, i32 count, bool with_article, bool capitalize);
+t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, i32 size);
 t_spell                      get_default_spell(t_creature_type type); // k_spell_none if it casts none
 t_missile_type               get_missile_type(t_creature_type type);
 t_creature_traits const&     get_traits(t_creature_type type);

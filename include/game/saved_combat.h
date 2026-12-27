@@ -4,6 +4,7 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "combat_context.h"
 #include "combat_escape_data.h"
 #include "counted_object.h"
@@ -20,7 +21,7 @@ class t_saved_combat : public t_counted_object
 public:
 	t_saved_combat();
 	t_saved_combat(t_combat_window& window);
-	t_saved_combat(t_counted_ptr<t_combat_context> context, t_combat_escape_data const& escape_data, int seed); // of another player
+	t_saved_combat(t_counted_ptr<t_combat_context> context, t_combat_escape_data const& escape_data, i32 seed); // of another player
 
 	t_counted_ptr<t_battlefield> get_battlefield()
 	{
@@ -38,7 +39,7 @@ public:
 
 private:
 	t_counted_ptr<t_battlefield>             m_battlefield;
-	long                                     m_seed; // of the random numbers
+	i32                                     m_seed; // of the random numbers
 	t_counted_ptr<t_combat_context>          m_context;
 	bool                                     m_is_remote; // the adventure map of the combat is at another computer
 	t_combat_escape_data                     m_escape_data;

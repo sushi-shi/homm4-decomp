@@ -7,7 +7,7 @@
 
 namespace
 {
-	int const k_caravan_size = 140; // the smallest row that the larger pictures fit into
+	i32 const k_caravan_size = 140; // the smallest row that the larger pictures fit into
 }
 
 // Never called: only the editor calls it.
@@ -39,7 +39,7 @@ std::string get_alignment_name(t_town_type type)
 	return s_alignment_names[type];
 }
 
-t_cached_ptr<t_bitmap_group> get_town_thumbnail(t_town_type type, int size)
+t_cached_ptr<t_bitmap_group> get_town_thumbnail(t_town_type type, i32 size)
 {
 	// The random town comes first.
 	static t_bitmap_group_cache const s_tiny_towns[k_town_type_count + 1] = {

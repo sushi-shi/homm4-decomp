@@ -37,8 +37,8 @@
 
 namespace
 {
-	int const k_map_version = 1;
-	int const k_version = 4;
+	i32 const k_map_version = 1;
+	i32 const k_version = 4;
 
 	float const k_maximum_loss = 0.95f;
 
@@ -48,7 +48,7 @@ namespace
 t_adv_abandoned_mine::t_adv_abandoned_mine(std::string const& model_name)
 	: t_stationary_adventure_object(model_name)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < k_garrison_scriptable_event_count; i++)
 		m_built_in_events[i] = t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event);
@@ -58,7 +58,7 @@ t_adv_abandoned_mine::t_adv_abandoned_mine(std::string const& model_name)
 void t_adv_abandoned_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                             t_adventure_frame* frame)
 {
-	int player_number = army->get_owner_number();
+	i32 player_number = army->get_owner_number();
 
 	if (player_number == -1)
 		return;
@@ -164,7 +164,7 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 	if (!army->get_owner()->is_computer())
 	{
 		// Ours, not proven.
-		int                           count = 0;
+		i32                           count = 0;
 		std::string                   text;
 		std::string                   material_text;
 		t_counted_ptr<t_basic_dialog> dialog;
@@ -199,7 +199,7 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 void t_adv_abandoned_mine::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
 	bool            is_visited = false;
-	int             player_number = get_map()->get_local_player_number();
+	i32             player_number = get_map()->get_local_player_number();
 	std::string     text;
 	t_skill_mastery level = get_information_level();
 
@@ -337,31 +337,31 @@ bool t_adv_abandoned_mine::write(std::streambuf& stream) const
 bool t_adv_abandoned_mine::write_events(std::streambuf& stream) const
 {
 	t_garrison_scriptable_event event_type;
-	int                         i;
-	int                         count;
+	i32                         i;
+	i32                         count;
 
-	put<unsigned short>(stream, t_abstract_script_action::get_version());
+	put<u16>(stream, t_abstract_script_action::get_version());
 	for (event_type = k_garrison_event_begin_combat; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 	{
 		if (!m_built_in_events[event_type]->write(stream))
 			return false;
 	}
 	count = m_timed_events.size();
-	put<unsigned short>(stream, count);
+	put<u16>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_timed_events[i]->write(stream))
 			return false;
 	}
 	count = m_triggerable_events.size();
-	put<unsigned short>(stream, count);
+	put<u16>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_triggerable_events[i]->write(stream))
 			return false;
 	}
 	count = m_continuous_events.size();
-	put<unsigned short>(stream, count);
+	put<u16>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_continuous_events[i]->write(stream))
@@ -370,12 +370,12 @@ bool t_adv_abandoned_mine::write_events(std::streambuf& stream) const
 	return true;
 }
 
-int t_adv_abandoned_mine::get_version() const
+i32 t_adv_abandoned_mine::get_version() const
 {
 	return k_version;
 }
 
-bool t_adv_abandoned_mine::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_abandoned_mine::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 0 || version > k_version)
 		return false;
@@ -399,16 +399,16 @@ bool t_adv_abandoned_mine::read(std::streambuf& stream, t_qualified_adv_object_t
 	else if (!t_creature_array::read(stream))
 		return false;
 	if (version == 0)
-		get<unsigned char>(stream);
+		get<u8>(stream);
 	else if (!m_visited.read(stream))
 		return false;
 	return read_events(stream, version);
 }
 
-bool t_adv_abandoned_mine::read_events(std::streambuf& stream, int version)
+bool t_adv_abandoned_mine::read_events(std::streambuf& stream, i32 version)
 {
-	int                                                      count;
-	int                                                      script_version;
+	i32                                                      count;
+	i32                                                      script_version;
 	t_garrison_scriptable_event                              event_type;
 	std::vector<t_counted_ptr<t_ownable_timed_event> >       timed_events;
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > triggerable_events;
@@ -416,7 +416,7 @@ bool t_adv_abandoned_mine::read_events(std::streambuf& stream, int version)
 
 	if (version >= 2)
 	{
-		script_version = get<unsigned short>(stream);
+		script_version = get<u16>(stream);
 		for (event_type = k_garrison_event_begin_combat; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 		{
 			t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
@@ -425,7 +425,7 @@ bool t_adv_abandoned_mine::read_events(std::streambuf& stream, int version)
 				return false;
 			m_built_in_events[event_type] = event;
 		}
-		count = get<unsigned short>(stream);
+		count = get<u16>(stream);
 		timed_events.reserve(count);
 		while (count > 0)
 		{
@@ -436,7 +436,7 @@ bool t_adv_abandoned_mine::read_events(std::streambuf& stream, int version)
 			timed_events.push_back(event);
 			count--;
 		}
-		count = get<unsigned short>(stream);
+		count = get<u16>(stream);
 		triggerable_events.reserve(count);
 		while (count > 0)
 		{
@@ -447,7 +447,7 @@ bool t_adv_abandoned_mine::read_events(std::streambuf& stream, int version)
 			triggerable_events.push_back(event);
 			count--;
 		}
-		count = get<unsigned short>(stream);
+		count = get<u16>(stream);
 		continuous_events.reserve(count);
 		while (count > 0)
 		{
@@ -467,7 +467,7 @@ bool t_adv_abandoned_mine::read_events(std::streambuf& stream, int version)
 
 bool t_adv_abandoned_mine::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	unsigned short version = get<unsigned short>(stream);
+	u16 version = get<u16>(stream);
 
 	if (version > k_map_version)
 		return false;
@@ -476,9 +476,9 @@ bool t_adv_abandoned_mine::read_from_map(std::streambuf& stream, t_progress_hand
 	       && read_garrison_from_map(stream, version);
 }
 
-bool t_adv_abandoned_mine::read_built_in_events_from_map(std::streambuf& stream, unsigned short version)
+bool t_adv_abandoned_mine::read_built_in_events_from_map(std::streambuf& stream, u16 version)
 {
-	int i;
+	i32 i;
 
 	if (version == 0)
 		return true;
@@ -490,14 +490,14 @@ bool t_adv_abandoned_mine::read_built_in_events_from_map(std::streambuf& stream,
 	return true;
 }
 
-bool t_adv_abandoned_mine::read_continuous_events_from_map(std::streambuf& stream, unsigned short version)
+bool t_adv_abandoned_mine::read_continuous_events_from_map(std::streambuf& stream, u16 version)
 {
-	unsigned short count;
+	u16 count;
 
 	m_continuous_events.clear();
 	if (version == 0)
 		return true;
-	count = get<unsigned short>(stream);
+	count = get<u16>(stream);
 	m_continuous_events.reserve(count);
 	while (count != 0)
 	{
@@ -511,14 +511,14 @@ bool t_adv_abandoned_mine::read_continuous_events_from_map(std::streambuf& strea
 	return true;
 }
 
-bool t_adv_abandoned_mine::read_garrison_from_map(std::streambuf& stream, unsigned short version)
+bool t_adv_abandoned_mine::read_garrison_from_map(std::streambuf& stream, u16 version)
 {
 	bool has_garrison;
 
 	if (version == 0)
 		has_garrison = false;
 	else
-		has_garrison = get<unsigned char>(stream) != 0;
+		has_garrison = get<u8>(stream) != 0;
 	if (has_garrison)
 	{
 		if (!t_creature_array::read_from_map(stream))
@@ -529,14 +529,14 @@ bool t_adv_abandoned_mine::read_garrison_from_map(std::streambuf& stream, unsign
 	return true;
 }
 
-bool t_adv_abandoned_mine::read_timed_events_from_map(std::streambuf& stream, unsigned short version)
+bool t_adv_abandoned_mine::read_timed_events_from_map(std::streambuf& stream, u16 version)
 {
-	unsigned short count;
+	u16 count;
 
 	m_timed_events.clear();
 	if (version == 0)
 		return true;
-	count = get<unsigned short>(stream);
+	count = get<u16>(stream);
 	m_timed_events.reserve(count);
 	while (count != 0)
 	{
@@ -550,14 +550,14 @@ bool t_adv_abandoned_mine::read_timed_events_from_map(std::streambuf& stream, un
 	return true;
 }
 
-bool t_adv_abandoned_mine::read_triggerable_events_from_map(std::streambuf& stream, unsigned short version)
+bool t_adv_abandoned_mine::read_triggerable_events_from_map(std::streambuf& stream, u16 version)
 {
-	unsigned short count;
+	u16 count;
 
 	m_triggerable_events.clear();
 	if (version == 0)
 		return true;
-	count = get<unsigned short>(stream);
+	count = get<u16>(stream);
 	m_triggerable_events.reserve(count);
 	while (count != 0)
 	{
@@ -571,7 +571,7 @@ bool t_adv_abandoned_mine::read_triggerable_events_from_map(std::streambuf& stre
 	return true;
 }
 
-float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	t_player* player = army.get_owner();
 
@@ -589,7 +589,7 @@ float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array 
 	return result;
 }
 
-bool t_adv_abandoned_mine::preplacement(t_adventure_map& map, int pass)
+bool t_adv_abandoned_mine::preplacement(t_adventure_map& map, i32 pass)
 {
 	bool result = t_stationary_adventure_object::preplacement(map, pass);
 	bool garrison_result = t_creature_array::preplacement(map, pass, 0);
@@ -621,7 +621,7 @@ void t_adv_abandoned_mine::initialize(t_adventure_map& map)
 // again. So the bars for the income in the thieves' guild get shorter, until the game is loaded.
 void t_adv_abandoned_mine::place(t_adventure_map& map, t_adv_map_point const& point)
 {
-	int income;
+	i32 income;
 
 	t_stationary_adventure_object::place(map, point);
 	if (get_material() == k_gold)
@@ -674,15 +674,15 @@ void t_adv_abandoned_mine::execute_script(t_garrison_scriptable_event event, t_a
 bool t_adv_abandoned_mine::process_timed_events(t_adventure_map& map, bool new_day)
 {
 	bool result = false;
-	int  count = m_timed_events.size();
-	int  i;
+	i32  count = m_timed_events.size();
+	i32  i;
 
 	for (i = 0; i < count; i++)
 	{
 		t_counted_ptr<t_ownable_timed_event>& event = m_timed_events[i];
 
 		if (event->is_active_on_day(map.get_day()) && &map.get_current_player() == get_owner()
-		    && event->ownership_test(get_owner()))
+      && event->ownership_test(get_owner()))
 		{
 			if (new_day || !event->has_executed())
 			{
@@ -715,15 +715,15 @@ bool t_adv_abandoned_mine::process_timed_events(t_adventure_map& map, bool new_d
 bool t_adv_abandoned_mine::process_continuous_events(t_adventure_map& map)
 {
 	bool result = false;
-	int  count = m_continuous_events.size();
-	int  i;
+	i32  count = m_continuous_events.size();
+	i32  i;
 
 	for (i = 0; i < count; i++)
 	{
 		t_counted_ptr<t_ownable_continuous_event>& event = m_continuous_events[i];
 
 		if ((!event->get_run_only_during_owners_turn() || &map.get_current_player() == get_owner())
-		    && event->ownership_test(get_owner()))
+      && event->ownership_test(get_owner()))
 		{
 			result = true;
 
@@ -748,8 +748,8 @@ bool t_adv_abandoned_mine::process_continuous_events(t_adventure_map& map)
 bool t_adv_abandoned_mine::process_triggerable_events(t_adventure_map& map, std::string const& name)
 {
 	bool result = false;
-	int  count = m_triggerable_events.size();
-	int  i;
+	i32  count = m_triggerable_events.size();
+	i32  i;
 
 	for (i = 0; i < count; i++)
 	{

@@ -35,14 +35,14 @@ struct t_layer_info
 	}
 
 	t_layer_type     type;
-	std::vector<int> frames;
+	std::vector<i32> frames;
 };
 
 // The numbers of the frames begin with 1 in the name. What is not a number, or
 // less, counts for nothing.
 bool parse_layer_name(char const* name, t_layer_info& info)
 {
-	std::vector<int> frames;
+	std::vector<i32> frames;
 	t_layer_type     type;
 
 	if (memicmp(name, "frame ", 6) == 0)
@@ -73,7 +73,7 @@ bool parse_layer_name(char const* name, t_layer_info& info)
 			name++;
 		}
 
-		int frame = atoi(buffer.c_str());
+		i32 frame = atoi(buffer.c_str());
 
 		if (frame >= 1)
 			frames.push_back(frame - 1);
@@ -94,8 +94,8 @@ std::string build_layer_name(t_layer_info const& info)
 	assert(!info.frames.empty());
 
 	std::string                      result = info.type == k_layer_frame ? "frame" : "shadow";
-	std::vector<int>::const_iterator frame = info.frames.begin();
-	std::vector<int>::const_iterator end = info.frames.end();
+	std::vector<i32>::const_iterator frame = info.frames.begin();
+	std::vector<i32>::const_iterator end = info.frames.end();
 
 	for (; frame != end; frame++)
 		result += format_string(" %03i", *frame + 1);
@@ -146,9 +146,9 @@ template <class t_group>
 void compute_extents(t_group const& group, std::vector<t_image_sequence_frame_info> const& frame_info,
                      t_screen_rect& frame_extent, t_screen_rect& shadow_extent)
 {
-	static unsigned long const                               k_invalid_index = std::numeric_limits<unsigned long>::max();
+	static u32 const                               k_invalid_index = std::numeric_limits<u32>::max();
 	std::vector<t_image_sequence_frame_info>::const_iterator info;
-	unsigned long                                            index;
+	u32                                            index;
 	t_screen_rect                                            frame_rect(0, 0, 0, 0);
 
 	for (info = frame_info.begin(); info != frame_info.end(); info++)
@@ -163,7 +163,7 @@ void compute_extents(t_group const& group, std::vector<t_image_sequence_frame_in
 			{
 				index = info->frame;
 				if (index != k_invalid_index && group[index].get_rect().width() != 0
-				    && group[index].get_rect().height() != 0)
+        && group[index].get_rect().height() != 0)
 					frame_rect = get_extent(frame_rect, group[index].get_rect());
 			}
 			break;
@@ -184,7 +184,7 @@ void compute_extents(t_group const& group, std::vector<t_image_sequence_frame_in
 			{
 				index = info->shadow;
 				if (index != k_invalid_index && group[index].get_rect().width() != 0
-				    && group[index].get_rect().height() != 0)
+        && group[index].get_rect().height() != 0)
 					shadow_rect = get_extent(shadow_rect, group[index].get_rect());
 			}
 			break;
@@ -201,9 +201,9 @@ t_image_sequence_base_base::~t_image_sequence_base_base()
 }
 
 // Never called: only an editor of images changes a sequence.
-void t_image_sequence_base_base::delete_frame(int frame_num)
+void t_image_sequence_base_base::delete_frame(i32 frame_num)
 {
-	int last;
+	i32 last;
 
 	assert(frame_num >= 0 && frame_num < get_frame_count());
 	last = m_frame_info_vector.size() - 1;
@@ -217,9 +217,9 @@ void t_image_sequence_base_base::delete_frame(int frame_num)
 }
 
 // Never called.
-void t_image_sequence_base_base::delete_shadow(int frame_num)
+void t_image_sequence_base_base::delete_shadow(i32 frame_num)
 {
-	int last;
+	i32 last;
 
 	assert(frame_num >= 0 && frame_num < get_frame_count());
 	last = m_frame_info_vector.size() - 1;
@@ -233,9 +233,9 @@ void t_image_sequence_base_base::delete_shadow(int frame_num)
 }
 
 // Never called.
-void t_image_sequence_base_base::duplicate_frame(int frame_num)
+void t_image_sequence_base_base::duplicate_frame(i32 frame_num)
 {
-	int i;
+	i32 i;
 
 	assert(frame_num >= 0 && frame_num < get_frame_count());
 	if (m_frame_info_vector.back().frame != empty_frame_index())
@@ -246,9 +246,9 @@ void t_image_sequence_base_base::duplicate_frame(int frame_num)
 }
 
 // Never called.
-void t_image_sequence_base_base::duplicate_shadow(int frame_num)
+void t_image_sequence_base_base::duplicate_shadow(i32 frame_num)
 {
-	int i;
+	i32 i;
 
 	assert(frame_num >= 0 && frame_num < get_frame_count());
 	if (m_frame_info_vector.back().shadow != empty_frame_index())
@@ -259,10 +259,10 @@ void t_image_sequence_base_base::duplicate_shadow(int frame_num)
 }
 
 // Never called.
-void t_image_sequence_base_base::move_frame(int from, int to)
+void t_image_sequence_base_base::move_frame(i32 from, i32 to)
 {
-	int           i;
-	unsigned long frame;
+	i32           i;
+	u32 frame;
 
 	assert(from >= 0 && from < get_frame_count());
 	assert(to >= 0 && to < get_frame_count());
@@ -285,10 +285,10 @@ void t_image_sequence_base_base::move_frame(int from, int to)
 }
 
 // Never called.
-void t_image_sequence_base_base::move_shadow(int from, int to)
+void t_image_sequence_base_base::move_shadow(i32 from, i32 to)
 {
-	int           i;
-	unsigned long shadow;
+	i32           i;
+	u32 shadow;
 
 	assert(from >= 0 && from < get_frame_count());
 	assert(to >= 0 && to < get_frame_count());
@@ -316,13 +316,13 @@ void t_image_sequence_base_base::move_shadow(int from, int to)
 // Never called: the six functions above use it.
 void t_image_sequence_base_base::resync_frames()
 {
-	int                       layer_count = get_layer_count();
+	i32                       layer_count = get_layer_count();
 	std::vector<t_layer_info> info(layer_count, t_layer_info());
-	int                       frame_count = get_frame_count();
-	int                       i;
-	int                       j;
+	i32                       frame_count = get_frame_count();
+	i32                       i;
+	i32                       j;
 
-	for (int frame_num = 0; frame_num < frame_count; frame_num++)
+	for (i32 frame_num = 0; frame_num < frame_count; frame_num++)
 	{
 		t_image_sequence_frame_info& layers = m_frame_info_vector[frame_num];
 
@@ -358,14 +358,14 @@ void t_image_sequence_base_base::resync_frames()
 			for (j = i; j < layer_count; j++)
 			{
 				t_layer_info& layer = info[j];
-				unsigned long t_image_sequence_frame_info::*member =
+				u32 t_image_sequence_frame_info::*member =
 					layer.type == k_layer_frame ? &t_image_sequence_frame_info::frame : &t_image_sequence_frame_info::shadow;
-				std::vector<int>::iterator frame = layer.frames.begin();
-				std::vector<int>::iterator end = layer.frames.end();
+				std::vector<i32>::iterator frame = layer.frames.begin();
+				std::vector<i32>::iterator end = layer.frames.end();
 
 				for (; frame != end; frame++)
 				{
-					unsigned long& layer_num = m_frame_info_vector[*frame].*member;
+					u32& layer_num = m_frame_info_vector[*frame].*member;
 
 					assert(layer_num == j + 1);
 					layer_num--;
@@ -394,7 +394,7 @@ void t_image_sequence_base_base::caluate_frame_rect_lists()
 bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 {
 	t_bitmap_group_24::const_iterator layer;
-	int                               frame_count = 0;
+	i32                               frame_count = 0;
 	t_screen_rect                     base_shadow_rect;
 	t_screen_rect                     base_frame_rect;
 
@@ -408,8 +408,8 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 
 		if (parse_layer_name(layer->get_name().c_str(), info))
 		{
-			std::vector<int>::iterator end = info.frames.end();
-			std::vector<int>::iterator frame = info.frames.begin();
+			std::vector<i32>::iterator end = info.frames.end();
+			std::vector<i32>::iterator frame = info.frames.begin();
 
 			for (; frame != end; frame++)
 			{
@@ -420,7 +420,7 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 	}
 
 	t_bitmap_group_24                        new_frames;
-	int                                      layer_count = 0;
+	i32                                      layer_count = 0;
 	std::vector<t_image_sequence_frame_info> frame_info(frame_count);
 
 	for (layer = frames.begin(); layer != frames.end(); layer++)
@@ -429,19 +429,19 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 
 		if (parse_layer_name(layer->get_name().c_str(), info))
 		{
-			std::vector<int>::iterator end = info.frames.end();
-			std::vector<int>::iterator frame = info.frames.begin();
+			std::vector<i32>::iterator end = info.frames.end();
+			std::vector<i32>::iterator frame = info.frames.begin();
 
 			for (; frame != end; frame++)
 			{
 				t_image_sequence_frame_info& layers = frame_info[*frame];
-				unsigned long*               index;
+				u32*               index;
 
 				if (info.type == k_layer_frame)
 					index = &layers.frame;
 				else
 					index = &layers.shadow;
-				if (*index != std::numeric_limits<unsigned long>::max())
+				if (*index != std::numeric_limits<u32>::max())
 					return false;
 				*index = new_frames.size();
 			}
@@ -485,16 +485,16 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 // The three numbers of version 3 are lost: set_frames finds them out again.
 bool t_image_sequence_24::read(std::streambuf& stream)
 {
-	int version;
+	i32 version;
 
 	try
 	{
-		version = get<unsigned short>(stream);
+		version = get<u16>(stream);
 		if (version >= 3)
 		{
-			m_sequence_type = get<unsigned short>(stream);
-			m_base_frame = get<short>(stream);
-			m_base_shadow = get<short>(stream);
+			m_sequence_type = get<u16>(stream);
+			m_base_frame = get<i16>(stream);
+			m_base_shadow = get<i16>(stream);
 		}
 	}
 	catch (t_streambuf_read_failure const&)
@@ -504,7 +504,7 @@ bool t_image_sequence_24::read(std::streambuf& stream)
 	return read_version(stream, version, 0);
 }
 
-bool t_image_sequence_24::read_version(std::streambuf& stream, int version, std::string* name)
+bool t_image_sequence_24::read_version(std::streambuf& stream, i32 version, std::string* name)
 {
 	t_bitmap_group_24 frames;
 	t_screen_point    offset;
@@ -535,10 +535,10 @@ bool t_image_sequence_24::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, 3);
-		put<unsigned short>(stream, m_sequence_type);
-		put<short>(stream, m_base_frame);
-		put<short>(stream, m_base_shadow);
+		put<u16>(stream, 3);
+		put<u16>(stream, m_sequence_type);
+		put<i16>(stream, m_base_frame);
+		put<i16>(stream, m_base_shadow);
 
 		if (!get_frames().write(stream))
 			return false;

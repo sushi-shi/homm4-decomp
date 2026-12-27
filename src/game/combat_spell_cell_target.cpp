@@ -27,7 +27,7 @@ bool t_combat_spell_cell_target::begin_casting()
 	t_combat_object_model_cache model;
 	std::string                 name;
 
-	int size = get_footprint_size();
+	i32 size = get_footprint_size();
 
 	name = format_string("target_shadow.%i", size);
 	model = get_combat_object_model_cache(name, m_battlefield.get_model_scale());
@@ -66,14 +66,14 @@ t_mouse_window* t_combat_spell_cell_target::mouse_move(t_screen_point const& poi
 
 	m_battlefield.select_target(0);
 	if (!m_battlefield.cell_hit_test(point, cell) || !check_line_of_sight(*m_caster, m_spell, cell, &help_text)
-	    || !can_cast_here(cell, &help_text))
+     || !can_cast_here(cell, &help_text))
 	{
 		m_battlefield.remove_object(m_shadow);
 		return m_battlefield.get_blocked_cursor();
 	}
 
-	int            size = get_footprint_size();
-	int            offset = (size - 1) / 2;
+	i32            size = get_footprint_size();
+	i32            offset = (size - 1) / 2;
 	t_map_point_2d corner = cell - t_map_point_2d(offset, offset);
 
 	if (m_shadow->get_list_position() == 0)

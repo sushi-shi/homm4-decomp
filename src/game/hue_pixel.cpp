@@ -4,11 +4,11 @@
 
 #include <stdlib.h>
 
-static int const k_hue_green = 0x100;
-static int const k_hue_blue = 0x200;
-static int const k_hue_range = 0x300;
+static i32 const k_hue_green = 0x100;
+static i32 const k_hue_blue = 0x200;
+static i32 const k_hue_range = 0x300;
 
-void t_hue_pixel::adjust_brightness(int amount)
+void t_hue_pixel::adjust_brightness(i32 amount)
 {
 	if (amount < 256)
 		m_brightness = m_brightness * amount >> 8;
@@ -18,12 +18,12 @@ void t_hue_pixel::adjust_brightness(int amount)
 
 // Retail bug: the two ways are the same. So the color never changes over the end of the circle,
 // also where that is the shorter way.
-void t_hue_pixel::adjust_hue(int hue, int amount)
+void t_hue_pixel::adjust_hue(i32 hue, i32 amount)
 {
 	if (amount == 0)
 		return;
 
-	int difference = hue - m_hue;
+	i32 difference = hue - m_hue;
 
 	if (abs(difference) > k_hue_range / 2)
 	{
@@ -38,7 +38,7 @@ void t_hue_pixel::adjust_hue(int hue, int amount)
 		m_hue -= k_hue_range;
 }
 
-void t_hue_pixel::adjust_saturation(int amount)
+void t_hue_pixel::adjust_saturation(i32 amount)
 {
 	if (amount < 256)
 		m_saturation = m_saturation * amount >> 8;
@@ -46,20 +46,20 @@ void t_hue_pixel::adjust_saturation(int amount)
 		m_saturation = 255 - ((255 - m_saturation) << 8) / amount;
 }
 
-unsigned short t_hue_pixel::get_color() const
+u16 t_hue_pixel::get_color() const
 {
-	int brightness = m_brightness;
-	int saturation = m_saturation;
-	int red;
-	int green;
-	int blue;
+	i32 brightness = m_brightness;
+	i32 saturation = m_saturation;
+	i32 red;
+	i32 green;
+	i32 blue;
 
 	if (saturation == 0)
 		return convert_to_16_bit(brightness, brightness, brightness);
 
-	int hue = m_hue;
-	int range = brightness * saturation / 255;
-	int minimum = brightness - range;
+	i32 hue = m_hue;
+	i32 range = brightness * saturation / 255;
+	i32 minimum = brightness - range;
 
 	switch (hue >> 7)
 	{
@@ -100,18 +100,18 @@ unsigned short t_hue_pixel::get_color() const
 // Retail bug: a gray gets the bits of its color of 16 bits as if they were the 24.
 t_pixel_24 t_hue_pixel::get_pixel_24() const
 {
-	int brightness = m_brightness;
-	int saturation = m_saturation;
-	int red;
-	int green;
-	int blue;
+	i32 brightness = m_brightness;
+	i32 saturation = m_saturation;
+	i32 red;
+	i32 green;
+	i32 blue;
 
 	if (saturation == 0)
 		return convert_to_16_bit(brightness, brightness, brightness);
 
-	int hue = m_hue;
-	int range = brightness * saturation / 255;
-	int minimum = brightness - range;
+	i32 hue = m_hue;
+	i32 range = brightness * saturation / 255;
+	i32 minimum = brightness - range;
 
 	switch (hue >> 7)
 	{
@@ -149,11 +149,11 @@ t_pixel_24 t_hue_pixel::get_pixel_24() const
 	return t_pixel_24(red, green, blue);
 }
 
-void t_hue_pixel::set_color(int red, int green, int blue)
+void t_hue_pixel::set_color(i32 red, i32 green, i32 blue)
 {
-	int maximum = red;
-	int minimum = red;
-	int range;
+	i32 maximum = red;
+	i32 minimum = red;
+	i32 range;
 
 	if (red < green)
 		maximum = green;

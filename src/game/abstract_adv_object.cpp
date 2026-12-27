@@ -7,19 +7,19 @@ t_abstract_adv_object::~t_abstract_adv_object()
 {
 }
 
-void t_abstract_adv_object::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination,
+void t_abstract_adv_object::draw_shadow_to(u32 time, t_abstract_bitmap<u16>& destination,
                                            t_screen_point const& point) const
 {
 	draw_shadow_to(time, get_shadow_rect(time), destination, point);
 }
 
-void t_abstract_adv_object::draw_subimage_to(int subimage, unsigned long time, t_abstract_bitmap<unsigned short>& destination,
+void t_abstract_adv_object::draw_subimage_to(i32 subimage, u32 time, t_abstract_bitmap<u16>& destination,
                                              t_screen_point const& point) const
 {
 	draw_subimage_to(subimage, time, get_subimage_rect(subimage, time), destination, point, k_opaque_alpha);
 }
 
-void t_abstract_adv_object::draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination,
+void t_abstract_adv_object::draw_to(u32 time, t_abstract_bitmap<u16>& destination,
                                     t_screen_point const& point) const
 {
 	draw_to(time, get_rect(time), destination, point);
@@ -40,12 +40,12 @@ bool t_abstract_adv_object::uses_bridge_heights() const
 	return false;
 }
 
-bool t_abstract_adv_object::visible_through_obstacles(int subimage) const
+bool t_abstract_adv_object::visible_through_obstacles(i32 subimage) const
 {
 	return false;
 }
 
-bool t_abstract_adv_object::is_visible_to(int team) const
+bool t_abstract_adv_object::is_visible_to(i32 team) const
 {
 	return true;
 }

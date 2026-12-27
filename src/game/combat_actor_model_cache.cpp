@@ -19,7 +19,7 @@ namespace
 	public:
 		t_combat_actor_model_cache_data(std::string const& name, double scale);
 
-		virtual int get_size();
+		virtual i32 get_size();
 
 	private:
 		virtual void                  add_reference();
@@ -69,7 +69,7 @@ namespace
 	}
 
 	// The sequences of the model are in caches of their own.
-	int t_combat_actor_model_cache_data::get_size()
+	i32 t_combat_actor_model_cache_data::get_size()
 	{
 		return sizeof(t_combat_actor_model);
 	}
@@ -164,7 +164,7 @@ namespace
 
 		for (t_town_type alignment = t_town_type(0); alignment < k_town_type_count; enum_incr(alignment))
 		{
-			for (int sex = 0; sex < 2; sex++)
+			for (i32 sex = 0; sex < 2; sex++)
 			{
 				for (t_hero_combat_model_type type = t_hero_combat_model_type(0); type < k_hero_model_count; enum_incr(type))
 				{
@@ -277,7 +277,7 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_missile_type type, d
 {
 	static std::vector<t_missile_caches> caches;
 
-	int i;
+	i32 i;
 
 	for (i = 0; i < caches.size(); i++)
 	{
@@ -302,7 +302,7 @@ t_combat_actor_model_cache_set::t_combat_actor_model_cache_set(std::string const
 
 t_cached_ptr<t_combat_actor_model> t_combat_actor_model_cache_set::get(double scale)
 {
-	int i;
+	i32 i;
 
 	for (i = 0; i < m_scales.size(); i++)
 	{

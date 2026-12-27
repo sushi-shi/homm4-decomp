@@ -15,9 +15,9 @@ char const t_resource_traits<t_battlefield_preset_map>::extension[] = "bpm";
 namespace
 {
 	// Never read: bitmap_raw.cpp has it, too, and uses it.
-	unsigned short k_bitmap_24_version = 1;
+	u16 k_bitmap_24_version = 1;
 	// Never read: write() has it.
-	int const k_version = 1;
+	i32 const k_version = 1;
 }
 
 // Never called, and without its user: tells of a picture which cells of an isometric map it
@@ -28,33 +28,33 @@ public:
 	t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect rect);
 	~t_alpha_iterator();
 
-	unsigned char get_pixel_alpha(int x, int y);
+	u8 get_pixel_alpha(i32 x, i32 y);
 	// Whether all of a cell is covered, or nothing of it. The point is the corner of the rectangle
 	// around the cell.
-	bool is_iso_cell_alpha(int x, int y, int tile_height);
-	bool is_iso_cell_invisible(int x, int y, int tile_height);
+	bool is_iso_cell_alpha(i32 x, i32 y, i32 tile_height);
+	bool is_iso_cell_invisible(i32 x, i32 y, i32 tile_height);
 
 protected:
-	bool        check_iso_cell(int x, int y, int tile_height, bool (*check)(unsigned char));
-	static bool check_iso_cell_alpha(unsigned char alpha);
-	static bool check_iso_cell_invisible(unsigned char alpha);
+	bool        check_iso_cell(i32 x, i32 y, i32 tile_height, bool (*check)(u8));
+	static bool check_iso_cell_alpha(u8 alpha);
+	static bool check_iso_cell_invisible(u8 alpha);
 	void        clip_screen_point(t_screen_point& point);
 
-	t_owned_array<unsigned char> m_alpha;
-	int                          m_width;
-	int                          m_height;
+	t_owned_array<u8> m_alpha;
+	i32                          m_width;
+	i32                          m_height;
 };
 
 // Keeps how much each pixel of the rectangle is covered, from 0 to 255. What the picture does not
 // have is transparent.
 t_alpha_iterator::t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect rect)
 {
-	int                  width = rect.width();
-	int                  height = rect.height();
-	int                  row_offset = 0;
-	int                  alpha_depth = layer.get_alpha_depth();
-	unsigned char const* data = layer.get_data();
-	unsigned char const* alpha_mask = layer.get_alpha_mask();
+	i32                  width = rect.width();
+	i32                  height = rect.height();
+	i32                  row_offset = 0;
+	i32                  alpha_depth = layer.get_alpha_depth();
+	u8 const* data = layer.get_data();
+	u8 const* alpha_mask = layer.get_alpha_mask();
 	t_screen_rect        layer_rect = layer.get_rect();
 
 	layer_rect.left -= rect.left;
@@ -63,9 +63,9 @@ t_alpha_iterator::t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect
 	layer_rect.bottom -= rect.top;
 	m_width = width;
 	m_height = height;
-	m_alpha.reset(new unsigned char[m_width * m_height]);
+	m_alpha.reset(new u8[m_width * m_height]);
 	memset(m_alpha.get(), 0, m_width * m_height);
-	for (int y = 0; y < m_height; y++, row_offset += width)
+	for (i32 y = 0; y < m_height; y++, row_offset += width)
 	{
 		if (y < layer_rect.top || y >= layer_rect.bottom)
 			continue;
@@ -74,11 +74,11 @@ t_alpha_iterator::t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect
 
 		assert(row != 0);
 
-		int source = row->offset;
-		int x = row->left + layer_rect.left;
-		int dest = row_offset + x;
+		i32 source = row->offset;
+		i32 x = row->left + layer_rect.left;
+		i32 dest = row_offset + x;
 
-		for (int column = row->left; column < row->right; column++)
+		for (i32 column = row->left; column < row->right; column++)
 		{
 			if (x >= 0 && x < width)
 			{
@@ -113,7 +113,7 @@ t_alpha_iterator::~t_alpha_iterator()
 	m_alpha.reset();
 }
 
-bool t_alpha_iterator::check_iso_cell_invisible(unsigned char alpha)
+bool t_alpha_iterator::check_iso_cell_invisible(u8 alpha)
 {
 	if (alpha == 0)
 		return true;
@@ -121,7 +121,7 @@ bool t_alpha_iterator::check_iso_cell_invisible(unsigned char alpha)
 }
 
 // Ours, not proven: the comparison.
-bool t_alpha_iterator::check_iso_cell_alpha(unsigned char alpha)
+bool t_alpha_iterator::check_iso_cell_alpha(u8 alpha)
 {
 	if (alpha == 255)
 		return true;
@@ -141,7 +141,7 @@ void t_alpha_iterator::clip_screen_point(t_screen_point& point)
 }
 
 // Never called, as the two behind it.
-unsigned char t_alpha_iterator::get_pixel_alpha(int x, int y)
+u8 t_alpha_iterator::get_pixel_alpha(i32 x, i32 y)
 {
 	if (m_alpha.get() == 0)
 		return 0;
@@ -151,13 +151,13 @@ unsigned char t_alpha_iterator::get_pixel_alpha(int x, int y)
 }
 
 // Never called
-bool t_alpha_iterator::is_iso_cell_alpha(int x, int y, int tile_height)
+bool t_alpha_iterator::is_iso_cell_alpha(i32 x, i32 y, i32 tile_height)
 {
 	return check_iso_cell(x, y, tile_height, check_iso_cell_alpha);
 }
 
 // Never called
-bool t_alpha_iterator::is_iso_cell_invisible(int x, int y, int tile_height)
+bool t_alpha_iterator::is_iso_cell_invisible(i32 x, i32 y, i32 tile_height)
 {
 	return check_iso_cell(x, y, tile_height, check_iso_cell_invisible);
 }
@@ -170,14 +170,14 @@ bool t_alpha_iterator::is_iso_cell_invisible(int x, int y, int tile_height)
 //                     ..........
 //                       ......
 //                   +     ..     +
-bool t_alpha_iterator::check_iso_cell(int x, int y, int tile_height, bool (*check)(unsigned char))
+bool t_alpha_iterator::check_iso_cell(i32 x, i32 y, i32 tile_height, bool (*check)(u8))
 {
-	int            tile_width = tile_height * 2;
+	i32            tile_width = tile_height * 2;
 	t_screen_point left;
 	t_screen_point right;
 	t_screen_point clipped_left;
 	t_screen_point clipped_right;
-	int            line;
+	i32            line;
 
 	left.x = x + tile_width / 2;
 	left.y = y;
@@ -190,9 +190,9 @@ bool t_alpha_iterator::check_iso_cell(int x, int y, int tile_height, bool (*chec
 		clip_screen_point(clipped_left);
 		clip_screen_point(clipped_right);
 
-		int offset = clipped_left.y * m_width;
+		i32 offset = clipped_left.y * m_width;
 
-		for (int column = clipped_left.x; column < clipped_right.x; column++)
+		for (i32 column = clipped_left.x; column < clipped_right.x; column++)
 		{
 			if (!check(m_alpha[offset + column]))
 				return false;
@@ -214,9 +214,9 @@ bool t_alpha_iterator::check_iso_cell(int x, int y, int tile_height, bool (*chec
 		clip_screen_point(clipped_left);
 		clip_screen_point(clipped_right);
 
-		int offset = clipped_left.y * m_width;
+		i32 offset = clipped_left.y * m_width;
 
-		for (int column = clipped_left.x; column < clipped_right.x; column++)
+		for (i32 column = clipped_left.x; column < clipped_right.x; column++)
 		{
 			if (!check(m_alpha[offset + column]))
 				return false;
@@ -239,7 +239,7 @@ t_battlefield_preset_map::~t_battlefield_preset_map()
 }
 
 // Never called: makes the map of an empty battlefield of this size.
-void t_battlefield_preset_map::initialize_passability_map(int size, int tile_height, t_screen_point const& view_size)
+void t_battlefield_preset_map::initialize_passability_map(i32 size, i32 tile_height, t_screen_point const& view_size)
 {
 	m_passability_map = 0;
 	m_passability_map = new t_battlefield_passablity_map(size, tile_height, view_size, 0);
@@ -254,7 +254,7 @@ void t_battlefield_preset_map::initialize_backdrop(t_bitmap_layer_24 const& laye
 
 bool t_battlefield_preset_map::read(std::streambuf& stream)
 {
-	int version = get<int>(stream);
+	i32 version = get<i32>(stream);
 
 	m_passability_map->read(stream, version);
 	m_bitmap_group.read(stream);

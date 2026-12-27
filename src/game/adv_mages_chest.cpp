@@ -82,7 +82,7 @@ bool t_adv_mages_chest::write(std::streambuf& stream) const
 	return true;
 }
 
-bool t_adv_mages_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_mages_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	m_artifact = get<t_artifact_type>(stream);
 	return true;
@@ -104,7 +104,7 @@ void t_adv_mages_chest::right_click(t_mouse_event const& event, t_adventure_fram
 	show_popup_text(text, event.screen_point);
 }
 
-float t_adv_mages_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_mages_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	return army.get_owner()->ai_get_artifact_value(k_artifact_minor);
 }
@@ -119,12 +119,12 @@ void t_adv_shipwreck_survivor::initialize(t_adventure_map& map)
 	m_artifact = map.get_random_artifact(k_artifact_treasure);
 }
 
-int t_adv_shipwreck_survivor::get_version() const
+i32 t_adv_shipwreck_survivor::get_version() const
 {
 	return 1;
 }
 
-bool t_adv_shipwreck_survivor::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_shipwreck_survivor::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version > 0)
 		m_artifact = get<t_artifact_type>(stream);

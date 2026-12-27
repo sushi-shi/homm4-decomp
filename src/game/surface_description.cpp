@@ -7,7 +7,7 @@ void set_bitmap_mode(DDSURFACEDESC2& description)
 	set_capabilities(description, DDSCAPS_OFFSCREENPLAIN | DDSCAPS_SYSTEMMEMORY);
 }
 
-void set_capabilities(DDSURFACEDESC2& description, int capabilities)
+void set_capabilities(DDSURFACEDESC2& description, i32 capabilities)
 {
 	description.dwFlags |= DDSD_CAPS;
 	description.ddsCaps.dwCaps = capabilities;
@@ -25,7 +25,7 @@ void set_primary_surface(DDSURFACEDESC2& description)
 	set_capabilities(description, DDSCAPS_PRIMARYSURFACE);
 }
 
-void set_size(DDSURFACEDESC2& description, int width, int height)
+void set_size(DDSURFACEDESC2& description, i32 width, i32 height)
 {
 	description.dwFlags |= DDSD_WIDTH | DDSD_HEIGHT;
 	description.dwHeight = height;
@@ -33,7 +33,7 @@ void set_size(DDSURFACEDESC2& description, int width, int height)
 }
 
 // Never called.
-void set_surface(DDSURFACEDESC2& description, void* data_ptr, int width, int height, int pitch, DDPIXELFORMAT& format)
+void set_surface(DDSURFACEDESC2& description, void* data_ptr, i32 width, i32 height, i32 pitch, DDPIXELFORMAT& format)
 {
 	set_bitmap_mode(description);
 	set_size(description, width, height);

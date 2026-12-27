@@ -4,11 +4,11 @@
 
 #include "streambuf_bitset.h"
 
-int const k_town_type_set_version = 0;
+i32 const k_town_type_set_version = 0;
 
 bool t_town_type_set::read(std::streambuf& stream)
 {
-	unsigned char version = get<unsigned char>(stream);
+	u8 version = get<u8>(stream);
 
 	if (version > k_town_type_set_version)
 		return false;
@@ -18,7 +18,7 @@ bool t_town_type_set::read(std::streambuf& stream)
 
 bool t_town_type_set::write(std::streambuf& stream) const
 {
-	put<unsigned char>(stream, k_town_type_set_version);
+	put<u8>(stream, k_town_type_set_version);
 	put_bitset(stream, *this);
 	return true;
 }

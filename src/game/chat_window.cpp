@@ -62,9 +62,9 @@ namespace
 	{
 	public:
 		t_custom_text_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
-		                     t_pixel_24 const& color, bool scrolls_by_itself, bool start_at_bottom);
+                       t_pixel_24 const& color, bool scrolls_by_itself, bool start_at_bottom);
 
-		virtual void set_scroll_position(int position);
+		virtual void set_scroll_position(i32 position);
 	};
 
 	void t_hidden_button::set_click_handler(t_handler_1<t_window*> handler)
@@ -103,7 +103,7 @@ namespace
 	}
 
 	t_custom_edit_window::t_custom_edit_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent,
-	                                           t_pixel_24 color)
+                                            t_pixel_24 color)
 		: t_text_edit_window(font, rect, parent, "", color)
 	{
 	}
@@ -119,13 +119,13 @@ namespace
 	}
 
 	t_custom_text_window::t_custom_text_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent,
-	                                           std::string const& text, t_pixel_24 const& color, bool scrolls_by_itself,
-	                                           bool start_at_bottom)
+                                            std::string const& text, t_pixel_24 const& color, bool scrolls_by_itself,
+                                            bool start_at_bottom)
 		: t_text_window(font, rect, parent, text, color, scrolls_by_itself, start_at_bottom)
 	{
 	}
 
-	void t_custom_text_window::set_scroll_position(int position)
+	void t_custom_text_window::set_scroll_position(i32 position)
 	{
 		if (m_scrollbar != 0)
 			m_scrollbar->set_position(position);
@@ -160,8 +160,8 @@ void t_chat_window::initialize()
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
 
-	int x = 0;
-	int y = 0;
+	i32 x = 0;
+	i32 y = 0;
 
 	if (get_config_value("chat_window_x", x) && get_config_value("chat_window_y", y))
 		rect += t_screen_point(x, y);
@@ -169,8 +169,8 @@ void t_chat_window::initialize()
 		rect += t_screen_point((limits.width() - rect.width()) / 2, limits.height() - rect.height() - 10);
 #if HOMM4_FIX_BUGS
 	// A place that was kept for a larger screen is moved into this one.
-	int move_x = 0;
-	int move_y = 0;
+	i32 move_x = 0;
+	i32 move_y = 0;
 
 	if (rect.right > limits.right)
 		move_x = limits.right - rect.right;
@@ -250,7 +250,7 @@ void t_chat_window::change_target_click(t_window* window)
 		t_network_peer::t_player_map const& players = peer->get_players();
 		t_scroll_menu*                      menu = new t_scroll_menu(get_parent());
 
-		menu->add_item(k_text_everyone, add_argument(bound_handler(*this, &t_chat_window::set_target), 0ul));
+		menu->add_item(k_text_everyone, add_argument(bound_handler(*this, &t_chat_window::set_target), 0u));
 
 		t_network_peer::t_player_map::const_iterator player;
 		t_network_peer::t_player_map::const_iterator end;
@@ -264,7 +264,7 @@ void t_chat_window::change_target_click(t_window* window)
 
 			if (!info.is_local)
 				menu->add_item(info.name,
-				               add_argument(bound_handler(*this, &t_chat_window::set_target), (*player).first));
+                   add_argument(bound_handler(*this, &t_chat_window::set_target), (*player).first));
 			++player;
 		}
 
@@ -278,7 +278,7 @@ void t_chat_window::change_target_click(t_window* window)
 	}
 }
 
-void t_chat_window::set_target(unsigned long player_id)
+void t_chat_window::set_target(u32 player_id)
 {
 	m_target = player_id;
 
@@ -371,7 +371,7 @@ t_chat_processor::~t_chat_processor()
 	get_network_manager()->remove_message_processor(this);
 }
 
-void t_chat_processor::add_message(unsigned long player_id, bool is_whisper, std::string const& text)
+void t_chat_processor::add_message(u32 player_id, bool is_whisper, std::string const& text)
 {
 	std::string name;
 
@@ -381,7 +381,7 @@ void t_chat_processor::add_message(unsigned long player_id, bool is_whisper, std
 
 		if (is_whisper)
 			m_text += format_string("%s %s : %s\n", name.c_str(), static_cast<std::string const&>(k_text_whispering).c_str(),
-			                        text.c_str());
+                           text.c_str());
 		else
 			m_text += format_string("%s : %s\n", name.c_str(), text.c_str());
 

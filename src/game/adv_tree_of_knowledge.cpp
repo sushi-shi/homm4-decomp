@@ -20,9 +20,9 @@
 
 namespace
 {
-	int const k_gems_cost = 5;
-	int const k_gold_cost = 2500;
-	int const k_version = 1;
+	i32 const k_gems_cost = 5;
+	i32 const k_gold_cost = 2500;
+	i32 const k_version = 1;
 
 	t_object_registration<t_adv_tree_of_knowledge> registration(k_adv_object_tree_of_knowledge);
 }
@@ -47,7 +47,7 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 	t_creature_array&    creatures = army->get_creatures();
 	t_player*            player = army->get_owner();
 	t_hero*              hero;
-	int                  i;
+	i32                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -135,9 +135,9 @@ void t_adv_tree_of_knowledge::select_heroes_dialog(std::vector<t_hero*> const& h
 	dialog->run_modal();
 
 	std::vector<t_hero*> buyers;
-	std::vector<int>     experience;
+	std::vector<i32>     experience;
 	std::string          message;
-	int                  i;
+	i32                  i;
 
 	buyers = dialog->get_selected_heroes();
 	if (buyers.size() == 0)
@@ -171,12 +171,12 @@ void t_adv_tree_of_knowledge::set_cost_type()
 	m_cost_type = random(0, 1);
 }
 
-int t_adv_tree_of_knowledge::get_version() const
+i32 t_adv_tree_of_knowledge::get_version() const
 {
 	return k_version;
 }
 
-bool t_adv_tree_of_knowledge::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_tree_of_knowledge::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
 	if (version < 1)
 	{
@@ -184,14 +184,14 @@ bool t_adv_tree_of_knowledge::read(std::streambuf& stream, t_qualified_adv_objec
 		return true;
 	}
 	t_single_use_object::read(stream, type, version);
-	m_cost_type = get<unsigned char>(stream);
+	m_cost_type = get<u8>(stream);
 	return m_unused_flags.read(stream);
 }
 
 bool t_adv_tree_of_knowledge::write(std::streambuf& stream) const
 {
 	t_single_use_object::write(stream);
-	put<unsigned char>(stream, m_cost_type);
+	put<u8>(stream, m_cost_type);
 	return m_unused_flags.write(stream);
 }
 

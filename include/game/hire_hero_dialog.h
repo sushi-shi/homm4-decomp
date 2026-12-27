@@ -2,6 +2,7 @@
 #ifndef HIRE_HERO_DIALOG_H
 #define HIRE_HERO_DIALOG_H
 
+#include "fixed_ints.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "bitmap_layer.h"
@@ -29,8 +30,8 @@ class t_hire_hero_dialog : public t_dialog_box, public t_adventure_frame_listene
 {
 public:
 	// The town asks costs[c] for a hero of the class c and has none if that is 0.
-	t_hire_hero_dialog(int const* costs, int gold, t_adventure_map const& map, t_window* parent,
-	                   t_adventure_frame* frame);
+	t_hire_hero_dialog(i32 const* costs, i32 gold, t_adventure_map const& map, t_window* parent,
+                    t_adventure_frame* frame);
 
 	virtual void          close_dialog();
 	t_default_hero const& get_data() const
@@ -44,8 +45,8 @@ protected:
 		t_counted_ptr<t_bitmap_layer_window> window;
 		t_cached_ptr<t_bitmap_layer>         portrait;
 		std::vector<t_default_hero>          heroes; // from whom the player can choose
-		int                                  selected;
-		int                                  cost;
+		i32                                  selected;
+		i32                                  cost;
 		bool                                 is_male;
 	};
 
@@ -54,7 +55,7 @@ protected:
 	void         create_class_buttons();
 	void         name_change(t_text_edit_window* window);
 	virtual void on_close();
-	void         portrait_change(t_scrollbar* scrollbar, int position);
+	void         portrait_change(t_scrollbar* scrollbar, i32 position);
 	void         sex_selected(t_button* button, bool is_male);
 
 	enum
@@ -68,7 +69,7 @@ protected:
 	t_counted_ptr<t_text_window>         m_cost_window;
 	t_default_hero                       m_hero;
 	t_counted_ptr<t_toggle_button>       m_female_button;
-	int                                  m_gold;
+	i32                                  m_gold;
 	t_hero_data                          m_hero_data[k_hero_class_basic_count];
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;
 	t_counted_ptr<t_toggle_button>       m_male_button;

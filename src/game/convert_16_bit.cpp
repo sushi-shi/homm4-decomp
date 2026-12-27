@@ -4,28 +4,28 @@
 
 #include "vector_set.h"
 
-int g_red_16_bit_mask;
-int g_green_16_bit_mask;
-int g_blue_16_bit_mask;
-int g_red_16_bit_shift;
-int g_green_16_bit_shift;
-int g_blue_16_bit_shift;
-int g_alpha_half_mask;
-int g_alpha_4th_mask;
-int g_alpha_8th_mask;
-int g_alpha_16th_mask;
-int g_red_16_bit_mask_shifted;
-int g_green_16_bit_mask_shifted;
-int g_blue_16_bit_mask_shifted;
-int g_red_blue_16_bit_mask;
-int g_red_blue_16_bit_mask_shifted;
-int g_inverse_green_16_bit_mask;
+i32 g_red_16_bit_mask;
+i32 g_green_16_bit_mask;
+i32 g_blue_16_bit_mask;
+i32 g_red_16_bit_shift;
+i32 g_green_16_bit_shift;
+i32 g_blue_16_bit_shift;
+i32 g_alpha_half_mask;
+i32 g_alpha_4th_mask;
+i32 g_alpha_8th_mask;
+i32 g_alpha_16th_mask;
+i32 g_red_16_bit_mask_shifted;
+i32 g_green_16_bit_mask_shifted;
+i32 g_blue_16_bit_mask_shifted;
+i32 g_red_blue_16_bit_mask;
+i32 g_red_blue_16_bit_mask_shifted;
+i32 g_inverse_green_16_bit_mask;
 // Never read.
-int g_inverse_green_16_bit_mask_shifted;
-int g_num_red_green_forward_shift;
-int g_num_reg_green_backward_shift;
-int g_green_red_blue_16_bit_mask;
-int g_green_red_blue_16_bit_mask_shifted;
+i32 g_inverse_green_16_bit_mask_shifted;
+i32 g_num_red_green_forward_shift;
+i32 g_num_reg_green_backward_shift;
+i32 g_green_red_blue_16_bit_mask;
+i32 g_green_red_blue_16_bit_mask_shifted;
 
 namespace
 {
@@ -39,11 +39,11 @@ namespace
 	}
 }
 
-static int count_mask_bits16(int mask)
+static i32 count_mask_bits16(i32 mask)
 {
-	int result = 0;
+	i32 result = 0;
 
-	for (int i = 0; i < 16; i++)
+	for (i32 i = 0; i < 16; i++)
 	{
 		if (mask & 1)
 			result++;
@@ -52,13 +52,13 @@ static int count_mask_bits16(int mask)
 	return result;
 }
 
-void set_pixel_masks(unsigned short red_mask, unsigned short green_mask, unsigned short blue_mask)
+void set_pixel_masks(u16 red_mask, u16 green_mask, u16 blue_mask)
 {
 	bool           red_found = false;
 	bool           green_found = false;
 	bool           blue_found = false;
-	unsigned short bit = 0x8000;
-	int            i;
+	u16 bit = 0x8000;
+	i32            i;
 
 	g_blue_16_bit_mask = blue_mask;
 	g_blue_16_bit_mask_shifted = g_blue_16_bit_mask << 4;
@@ -102,8 +102,8 @@ void set_pixel_masks(unsigned short red_mask, unsigned short green_mask, unsigne
 	g_red_blue_16_bit_mask_shifted = g_red_16_bit_mask_shifted | g_blue_16_bit_mask_shifted;
 	g_inverse_green_16_bit_mask = ~g_green_16_bit_mask;
 
-	int shift = count_mask_bits16(red_mask) * 2 + count_mask_bits16(green_mask);
-	int num_blue = count_mask_bits16(green_mask); // Unused; it counts the green mask again
+	i32 shift = count_mask_bits16(red_mask) * 2 + count_mask_bits16(green_mask);
+	i32 num_blue = count_mask_bits16(green_mask); // Unused; it counts the green mask again
 
 	g_green_red_blue_16_bit_mask = (g_green_16_bit_mask << shift) | g_red_blue_16_bit_mask;
 	g_green_red_blue_16_bit_mask_shifted = g_green_red_blue_16_bit_mask << 4;

@@ -2,6 +2,7 @@
 #ifndef SIGNAL_H
 #define SIGNAL_H
 
+#include "fixed_ints.h"
 #include "owned_ptr.h"
 
 class t_signal
@@ -12,8 +13,8 @@ public:
 
 	void set();
 	bool wait();
-	bool wait(int milliseconds);
-	bool wait_for_message(int milliseconds);
+	bool wait(i32 milliseconds);
+	bool wait_for_message(i32 milliseconds);
 
 private:
 	struct t_data;

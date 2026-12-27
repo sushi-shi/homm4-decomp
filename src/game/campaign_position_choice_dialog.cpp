@@ -29,7 +29,7 @@ namespace
 	{
 		std::list<t_player_color>      selected; // the last click stands first
 		t_counted_ptr<t_toggle_button> buttons[k_max_players];
-		unsigned char                  maximum_count;
+		u8                  maximum_count;
 	};
 
 	void position_click(t_button* button, t_position_selection_data& data, t_player_color color)
@@ -84,14 +84,14 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 
 	data.maximum_count = choice.get_maximum_count();
 
-	int count = 0;
+	i32 count = 0;
 
 	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
 		if (choice.is_enabled(color) && header.is_present[color])
 		{
 			t_toggle_button* button = new t_toggle_button(t_screen_point(0, 0), dialog, data.maximum_count < 2);
-			int              portrait = choice.get_portrait(color);
+			i32              portrait = choice.get_portrait(color);
 
 			create_creature_button(button, bitmaps.get(), get_hero_portrait(portrait, k_small_portrait_size), "", false, 0);
 
@@ -106,7 +106,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 			else
 			{
 				// The right click shows the name too, not the story of the hero.
-				int biography_id = get_default_biography_id_from_portrait_id(portrait);
+				i32 biography_id = get_default_biography_id_from_portrait_id(portrait);
 
 				if (biography_id >= 0)
 					name = biography = get_default_name(biography_id);
@@ -151,13 +151,13 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 	if (data.selected.empty())
 		return false;
 
-	int number = 1;
+	i32 number = 1;
 
 	for (setup = setups.begin(); setup != setups.end(); ++setup)
 	{
 		setup->is_human = false;
 		for (std::list<t_player_color>::const_iterator selected = data.selected.begin(); selected != data.selected.end();
-		     selected++)
+       selected++)
 		{
 			if (setup->color == *selected)
 			{

@@ -39,10 +39,10 @@ namespace
 {
 	t_object_registration<t_creature_bank> registration(k_adv_object_creature_bank);
 
-	int const k_version = 4;
-	int const k_days_after_defeat = 28;
-	int const k_maximum_start_days = 35;
-	int const k_gold_unit = 250;
+	i32 const k_version = 4;
+	i32 const k_days_after_defeat = 28;
+	i32 const k_maximum_start_days = 35;
+	i32 const k_gold_unit = 250;
 
 	float const k_maximum_loss = 0.95f;
 	double const k_value_of_experience = 3.0;
@@ -68,10 +68,10 @@ namespace
 		k_reward_artifact_type_count
 	};
 
-	int const k_reward_artifact_value[k_reward_artifact_type_count] = {
+	i32 const k_reward_artifact_value[k_reward_artifact_type_count] = {
 		250, 450, 500, 500, 500, 800, 900, 1500, 1600, 2000, 2500, 3000, 4000, 5000, 8000,
 	};
-	int const k_growth_scale = 256; // the table gives the growth in creatures
+	i32 const k_growth_scale = 256; // the table gives the growth in creatures
 
 	enum
 	{
@@ -96,17 +96,17 @@ namespace
 	struct t_bank_traits
 	{
 		std::vector<t_creature_type> creatures;
-		std::vector<int>             counts;
-		std::vector<int>             growth;
+		std::vector<i32>             counts;
+		std::vector<i32>             growth;
 		// The shares of the materials and of the artifacts in the reward of the start
 		// and in what comes to it.
 		t_material_array start_materials;
 		t_material_array growth_materials;
-		int              start_artifacts;
-		int              growth_artifacts;
-		int              value; // of the reward at the start
-		int              maximum[k_reward_artifact_type_count];
-		int              maximum_artifacts; // of all kinds together
+		i32              start_artifacts;
+		i32              growth_artifacts;
+		i32              value; // of the reward at the start
+		i32              maximum[k_reward_artifact_type_count];
+		i32              maximum_artifacts; // of all kinds together
 	};
 
 	class t_bank_traits_table
@@ -141,7 +141,7 @@ namespace
 				continue;
 
 			t_creature_bank_type type = get_creature_bank_type(cells[k_column_keyword]);
-			int                  i;
+			i32                  i;
 
 			if (type < 0)
 				continue;
@@ -156,7 +156,7 @@ namespace
 					continue;
 				traits.creatures.push_back(creature);
 
-				int number = atoi(cells[k_column_creatures + i * k_columns_of_creature].c_str());
+				i32 number = atoi(cells[k_column_creatures + i * k_columns_of_creature].c_str());
 
 				traits.counts.push_back(number);
 
@@ -173,8 +173,8 @@ namespace
 			traits.start_artifacts = atoi(cells[k_column_start_artifacts].c_str());
 			traits.growth_artifacts = atoi(cells[k_column_growth_artifacts].c_str());
 
-			int parchments = atoi(cells[k_column_parchments].c_str());
-			int scrolls = atoi(cells[k_column_scrolls].c_str());
+			i32 parchments = atoi(cells[k_column_parchments].c_str());
+			i32 scrolls = atoi(cells[k_column_scrolls].c_str());
 
 			traits.maximum[k_reward_parchment_1] = parchments;
 			traits.maximum[k_reward_parchment_2] = parchments;
@@ -193,7 +193,7 @@ namespace
 			traits.maximum[k_reward_major] = atoi(cells[k_column_majors].c_str());
 			traits.maximum_artifacts = atoi(cells[k_column_artifacts].c_str());
 
-			int value = 0;
+			i32 value = 0;
 
 			for (i = 0; i < traits.creatures.size(); i++)
 				value += ::get_traits(traits.creatures[i]).experience * traits.counts[i];
@@ -220,7 +220,7 @@ t_creature_bank::t_creature_bank(t_stationary_adventure_object const& other)
 
 	t_bank_traits const& traits = get_traits(m_type);
 	t_creature_pair      pair;
-	int                  i;
+	i32                  i;
 
 	for (i = 0; i < traits.creatures.size(); i++)
 	{
@@ -238,7 +238,7 @@ t_creature_bank::t_creature_bank(t_stationary_adventure_object const& other)
 void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                        t_adventure_frame* frame)
 {
-	int player_number = army->get_owner_number();
+	i32 player_number = army->get_owner_number();
 
 	if (player_number < 0)
 		return;
@@ -314,14 +314,14 @@ void t_creature_bank::on_combat_end(t_army* army, t_combat_result result, t_crea
 	t_player* player = army->get_owner();
 
 	player->gain(m_materials);
-	for (int i = 0; i < m_artifacts.size(); i++)
+	for (i32 i = 0; i < m_artifacts.size(); i++)
 		army->add(m_artifacts[i]);
 	if (!player->is_computer())
 	{
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
 		t_hero_keyword_replacer       replacer;
 		std::string                   text;
-		int                           i;
+		i32                           i;
 
 		replacer.add_creatures(losses[1], true); // those of the defender
 		replacer.add_artifacts(m_artifacts);
@@ -359,7 +359,7 @@ void t_creature_bank::initialize(t_adventure_map& map)
 	map.cache_adventure_object_state(this);
 }
 
-bool t_creature_bank::preplacement(t_adventure_map& map, int pass)
+bool t_creature_bank::preplacement(t_adventure_map& map, i32 pass)
 {
 	return false;
 }
@@ -373,7 +373,7 @@ void t_creature_bank::read_postplacement(t_adventure_map& map)
 void t_creature_bank::reset()
 {
 	t_bank_traits const& traits = get_traits(m_type);
-	int                  i;
+	i32                  i;
 
 	clear();
 	for (i = 0; i < traits.creatures.size(); i++)
@@ -404,7 +404,7 @@ void t_creature_bank::process_new_day()
 void t_creature_bank::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
 	bool            is_visited = false;
-	int             player_number = get_map()->get_local_player_number();
+	i32             player_number = get_map()->get_local_player_number();
 	std::string     text;
 	t_skill_mastery level = get_information_level();
 
@@ -486,13 +486,13 @@ t_reward_artifact_type get_artifact_type(t_artifact const& artifact, bool has_po
 	return k_reward_major;
 }
 
-int t_creature_bank::create_artifacts(int value)
+i32 t_creature_bank::create_artifacts(i32 value)
 {
 	t_bank_traits const& traits = get_traits(m_type);
-	int                  counts[k_reward_artifact_type_count];
-	int                  rest = value;
-	int                  count;
-	int                  i;
+	i32                  counts[k_reward_artifact_type_count];
+	i32                  rest = value;
+	i32                  count;
+	i32                  i;
 	bool                 changed;
 
 	for (i = 0; i < k_reward_artifact_type_count; i++)
@@ -500,11 +500,11 @@ int t_creature_bank::create_artifacts(int value)
 	// As many of each kind as the value allows, the dear ones first.
 	do
 	{
-		int all_values = 0;
+		i32 all_values = 0;
 
 		count = 0;
 
-		int used_value = 0;
+		i32 used_value = 0;
 
 		for (i = 0; i < k_reward_artifact_type_count; i++)
 		{
@@ -516,7 +516,7 @@ int t_creature_bank::create_artifacts(int value)
 		{
 			if (traits.maximum[i] > counts[i])
 			{
-				int added = rest / all_values;
+				i32 added = rest / all_values;
 
 				if (added > traits.maximum[i] - counts[i])
 					added = traits.maximum[i] - counts[i];
@@ -534,10 +534,10 @@ int t_creature_bank::create_artifacts(int value)
 		rest = value - used_value;
 	} while (changed && rest > 0);
 
-	int cheapest = -1;
+	i32 cheapest = -1;
 
 	// Then the cheapest ones are given for dearer ones.
-	int maximum_count = traits.maximum_artifacts;
+	i32 maximum_count = traits.maximum_artifacts;
 
 	while (count > maximum_count || rest > 0)
 	{
@@ -551,7 +551,7 @@ int t_creature_bank::create_artifacts(int value)
 			if (cheapest == k_reward_artifact_type_count)
 				break;
 
-			int removed = count - maximum_count;
+			i32 removed = count - maximum_count;
 
 			if (removed < 1)
 				removed = 1;
@@ -589,12 +589,12 @@ int t_creature_bank::create_artifacts(int value)
 // bank already holds are kept as long as their kind still has room; the others go back to the map's
 // pool. Then the missing ones are drawn at random. A scroll of level N is drawn like a parchment of
 // level N; only the artifact made from the spell differs.
-void t_creature_bank::create_artifacts(int* counts)
+void t_creature_bank::create_artifacts(i32* counts)
 {
 	t_bank_traits const& traits = get_traits(m_type);
 	bool                 has_potions = traits.maximum[k_reward_potion] > 0;
-	int                  current[k_reward_artifact_type_count];
-	int                  i;
+	i32                  current[k_reward_artifact_type_count];
+	i32                  i;
 
 	memset(current, 0, sizeof(current));
 	for (i = 0; i < m_artifacts.size();)
@@ -685,18 +685,18 @@ void t_creature_bank::create_artifacts(int* counts)
 	}
 }
 
-void t_creature_bank::add_value(int days, t_adventure_map& map)
+void t_creature_bank::add_value(i32 days, t_adventure_map& map)
 {
 	t_bank_traits const& traits = get_traits(m_type);
 	bool                 changed = false;
-	int                  i;
+	i32                  i;
 
 	for (i = 0; i < m_growth.size(); i++)
 	{
 		m_growth[i].amount += traits.growth[i] * days * get_monster_difficulty(map.get_player_difficulty());
 		if (m_growth[i].amount >= 0x100)
 		{
-			int count = m_growth[i].amount >> 8;
+			i32 count = m_growth[i].amount >> 8;
 
 			add(m_growth[i].type, count);
 			m_growth[i].amount &= 0xff;
@@ -712,10 +712,10 @@ void t_creature_bank::add_value(int days, t_adventure_map& map)
 // artifacts leave of the value of the start is lost: 1560 of 4060 gold in a new lair.
 void t_creature_bank::set_reward()
 {
-	int                  start_shares = 0;
-	int                  growth_shares = 0;
+	i32                  start_shares = 0;
+	i32                  growth_shares = 0;
 	t_bank_traits const& traits = get_traits(m_type);
-	int                  start_value = traits.value;
+	i32                  start_value = traits.value;
 #if HOMM4_FIX_BUGS
 	// A bank that fills again after its defeat is worth less than a new one at first. Its reward
 	// is then that share of a new one's, and nothing while it is worth nothing.
@@ -724,7 +724,7 @@ void t_creature_bank::set_reward()
 	if (start_value > m_value)
 		start_value = m_value;
 #endif
-	int                  growth_value = m_value - start_value;
+	i32                  growth_value = m_value - start_value;
 
 	start_shares = traits.start_artifacts + traits.start_materials.get_sum();
 	growth_shares = traits.growth_materials.get_sum();
@@ -732,24 +732,24 @@ void t_creature_bank::set_reward()
 	{
 		growth_shares += traits.growth_artifacts;
 
-		int value = traits.growth_artifacts * growth_value / growth_shares
+		i32 value = traits.growth_artifacts * growth_value / growth_shares
 		            + traits.start_artifacts * start_value / start_shares;
 
 		value = create_artifacts(value);
 
-		int start_part = value * start_value / (start_value + growth_value);
+		i32 start_part = value * start_value / (start_value + growth_value);
 
 		start_value -= start_part;
 		growth_value -= value - start_part;
 	}
 	start_shares = traits.start_materials.get_sum();
 	growth_shares = traits.growth_materials.get_sum();
-	for (int i = k_material_count - 1; i >= 0; i--)
+	for (i32 i = k_material_count - 1; i >= 0; i--)
 	{
 		if (start_value + growth_value <= 0)
 			break;
 
-		int amount = 0;
+		i32 amount = 0;
 
 		if (start_shares > 0)
 			amount += start_value * traits.start_materials[i] / start_shares;
@@ -758,8 +758,8 @@ void t_creature_bank::set_reward()
 		amount /= k_material_value[i];
 		m_materials[i] = amount;
 
-		int value = amount * k_material_value[i];
-		int start_part = value * start_value / (start_value + growth_value);
+		i32 value = amount * k_material_value[i];
+		i32 start_part = value * start_value / (start_value + growth_value);
 
 		start_value -= start_part;
 		growth_value -= value - start_part;
@@ -771,34 +771,34 @@ void t_creature_bank::set_reward()
 
 bool t_creature_bank::write(std::streambuf& stream) const
 {
-	int i;
+	i32 i;
 
 	put<t_creature_bank_type>(stream, m_type);
 	t_creature_array::write(stream);
-	put<unsigned char>(stream, m_growth.size());
+	put<u8>(stream, m_growth.size());
 	for (i = 0; i < m_growth.size(); i++)
 		::write(stream, &m_growth[i], sizeof(t_creature_pair));
-	put<unsigned long>(stream, m_value);
-	put<unsigned char>(stream, m_visited.size());
+	put<u32>(stream, m_value);
+	put<u8>(stream, m_visited.size());
 	if (m_visited.size() > 0)
 		::write(stream, m_visited.begin(), m_visited.size());
 	m_materials.write(stream);
-	put<unsigned char>(stream, m_artifacts.size());
+	put<u8>(stream, m_artifacts.size());
 	for (i = 0; i < m_artifacts.size(); i++)
 		m_artifacts[i].write(stream);
-	put<unsigned char>(stream, m_empty_days);
+	put<u8>(stream, m_empty_days);
 	return true;
 }
 
-int t_creature_bank::get_version() const
+i32 t_creature_bank::get_version() const
 {
 	return k_version;
 }
 
-bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	int count;
-	int i;
+	i32 count;
+	i32 i;
 
 	m_type = get<t_creature_bank_type>(stream);
 	if (version >= 1)
@@ -816,14 +816,14 @@ bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type c
 		else if (!t_creature_array::read(stream))
 			return false;
 	}
-	count = get<unsigned char>(stream);
+	count = get<u8>(stream);
 	m_growth.clear();
 	for (i = 0; i < count; i++)
 		m_growth.push_back(get<t_creature_pair>(stream));
 	if (version >= 2)
 	{
-		m_value = get<unsigned long>(stream);
-		count = get<unsigned char>(stream);
+		m_value = get<u32>(stream);
+		count = get<u8>(stream);
 		m_visited.resize(count);
 		if (count > 0)
 			::read(stream, m_visited.begin(), m_visited.size());
@@ -831,13 +831,13 @@ bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type c
 	else
 		m_value = get_traits(m_type).value;
 	m_materials.read(stream);
-	count = get<unsigned char>(stream);
+	count = get<u8>(stream);
 	for (i = 0; i < count; i++)
 	{
 		m_artifacts.push_back(t_artifact());
 		m_artifacts[i].read(stream);
 	}
-	m_empty_days = get<unsigned char>(stream);
+	m_empty_days = get<u8>(stream);
 	return true;
 }
 
@@ -848,7 +848,7 @@ bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type c
 // the army of another player, not for a neutral one: the defender has the advantage, and the bonus
 // of the computer players against neutral armies is left out. The combat itself counts it. The
 // magic dampeners of the attacker's towns protect the guards here, too.
-float t_creature_bank::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_creature_bank::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	if (empty())
 		return 0;

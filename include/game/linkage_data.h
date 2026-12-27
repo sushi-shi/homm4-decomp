@@ -5,6 +5,7 @@
 #include <streambuf>
 #include <string>
 
+#include "fixed_ints.h"
 #include "link_type.h"
 #include "player_color.h"
 #include "town_type.h"
@@ -29,7 +30,7 @@ public:
 
 	t_linkage_data(bool allow_town);
 
-	t_link_alignment get_link_alignment(t_adventure_map& map, int pass) const; // pass 0 comes before the towns
+	t_link_alignment get_link_alignment(t_adventure_map& map, i32 pass) const; // pass 0 comes before the towns
 	bool             read_from_map(std::streambuf& stream);
 	void             reset();
 

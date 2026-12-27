@@ -5,12 +5,13 @@
 
 #include <streambuf>
 
+#include "fixed_ints.h"
 #include "counted_ptr.h"
 #include "memory_buffer.h"
 #include "resource_traits.h"
 
 // How the data is packed in carryover.dat, see compression.h.
-extern long const k_carryover_compression;
+extern i32 const k_carryover_compression;
 
 class t_cross_campaign_carryover
 {

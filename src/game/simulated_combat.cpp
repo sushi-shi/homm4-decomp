@@ -41,8 +41,8 @@ static double const k_castle_bonus[k_town_image_level_count] = { 1.0, 1.25, 1.5,
 //
 // Retail bug: the range of the Catapult has a penalty here. It has k_ability_no_ranged_penalties,
 // and only t_combat_creature::has_ability knows that k_ability_long_range is a part of that.
-t_simulated_combat_creature::t_simulated_combat_creature(t_creature_stack* stack, int place, bool defender, double effectiveness,
-                                                         t_abstract_grail_data_source const& grail_data, int magic_dampener)
+t_simulated_combat_creature::t_simulated_combat_creature(t_creature_stack* stack, i32 place, bool defender, double effectiveness,
+                                                         t_abstract_grail_data_source const& grail_data, i32 magic_dampener)
 	: t_abstract_combat_creature(stack, place, defender, magic_dampener), m_grail_data(grail_data)
 {
 	m_effectiveness = effectiveness;
@@ -87,13 +87,13 @@ t_abstract_grail_data_source const& t_simulated_combat_creature::get_grail_data(
 	return m_grail_data;
 }
 
-void t_simulated_combat_creature::add_wounds(int damage, int time)
+void t_simulated_combat_creature::add_wounds(i32 damage, i32 time)
 {
 	if (m_number == 0)
 		return;
 
-	int hit_points = get_hit_points();
-	int losses;
+	i32 hit_points = get_hit_points();
+	i32 losses;
 
 	m_wounds += damage;
 	losses = m_wounds / hit_points;
@@ -134,9 +134,9 @@ bool t_simulated_combat_creature::can_shoot() const
 }
 
 void t_simulated_combat_creature::do_attack(t_simulated_combat_creature& target, bool first_strike, bool target_first_strike,
-                                            int attacks, int time)
+                                            i32 attacks, i32 time)
 {
-	int damage;
+	i32 damage;
 
 	if (first_strike && target_first_strike)
 	{
@@ -172,7 +172,7 @@ void t_simulated_combat_creature::do_attack(t_simulated_combat_creature& target,
 		}
 		else
 		{
-			int target_damage;
+			i32 target_damage;
 
 			damage = get_damage(target);
 			target_damage = target.get_damage(*this);
@@ -192,22 +192,22 @@ void t_simulated_combat_creature::do_attack(t_simulated_combat_creature& target,
 // Retail bug: an artifact that gives a further attack does nothing here, and in do_ranged_attack
 // neither (the Sword of Swiftness, the Bow of the Elf King). t_combat_creature::get_attacks asks
 // for k_ability_extra_melee_attack and k_ability_extra_ranged_attack too.
-void t_simulated_combat_creature::do_melee(t_simulated_combat_creature& target, int time)
+void t_simulated_combat_creature::do_melee(t_simulated_combat_creature& target, i32 time)
 {
 	bool first_strike = has_ability(k_ability_first_strike) && !target.has_ability(k_ability_first_strike_immunity);
 	bool target_first_strike = target.has_ability(k_ability_first_strike) && !has_ability(k_ability_first_strike_immunity);
-	int  attacks = 1;
+	i32  attacks = 1;
 
 	if (has_ability(k_ability_strikes_twice))
 		attacks++;
 	do_attack(target, first_strike, target_first_strike, attacks, time);
 }
 
-void t_simulated_combat_creature::do_ranged_attack(t_simulated_combat_creature& target, int time)
+void t_simulated_combat_creature::do_ranged_attack(t_simulated_combat_creature& target, i32 time)
 {
 	bool first_strike = has_ability(k_ability_ranged_first_strike);
 	bool target_first_strike = target.has_ability(k_ability_ranged_first_strike);
-	int  attacks = 1;
+	i32  attacks = 1;
 
 	if (has_ability(k_ability_shoots_twice))
 		attacks++;
@@ -222,9 +222,9 @@ void t_simulated_combat_creature::do_ranged_attack(t_simulated_combat_creature& 
 // nobody here and lower the damage of their own side, and Misfortune, Disrupting Ray and Acid make
 // the enemy strike harder. A castle raises both factors of its side alike and changes nothing. What
 // does count is the defense of the target itself, in get_damage_modifier().
-int t_simulated_combat_creature::get_damage(t_simulated_combat_creature const& target) const
+i32 t_simulated_combat_creature::get_damage(t_simulated_combat_creature const& target) const
 {
-	int    distance = abs(get_position() - target.get_position());
+	i32    distance = abs(get_position() - target.get_position());
 	bool   ranged = distance > 0;
 	double damage = get_damage_low() + get_damage_high();
 	double defense = m_defense;
@@ -236,7 +236,7 @@ int t_simulated_combat_creature::get_damage(t_simulated_combat_creature const& t
 	damage *= get_damage_modifier(target, ranged);
 	if (damage < 1.0)
 		damage = 1.0;
-	return static_cast<int>(damage);
+	return static_cast<i32>(damage);
 }
 
 void t_simulated_combat_creature::process_new_turn()
@@ -245,21 +245,21 @@ void t_simulated_combat_creature::process_new_turn()
 	set_retaliated(false);
 }
 
-void t_simulated_combat_creature::heal(int hits)
+void t_simulated_combat_creature::heal(i32 hits)
 {
 	m_wounds -= hits;
 	if (m_wounds < 0)
 		m_wounds = 0;
 }
 
-void t_simulated_combat_creature::resurrect(int hits)
+void t_simulated_combat_creature::resurrect(i32 hits)
 {
 	m_wounds -= hits;
 	if (m_wounds < 0)
 	{
-		int maximum = get_original_number();
-		int hit_points = get_hit_points();
-		int count = (hit_points - m_wounds - 1) / hit_points;
+		i32 maximum = get_original_number();
+		i32 hit_points = get_hit_points();
+		i32 count = (hit_points - m_wounds - 1) / hit_points;
 
 		m_number += count;
 		if (m_number > maximum)
@@ -273,7 +273,7 @@ void t_simulated_combat_creature::resurrect(int hits)
 }
 
 // A blessing of 25 percent multiplies the factor by 125 / 100, a curse of 25 percent by 100 / 125.
-void t_simulated_combat_creature::set_enchantment(t_spell spell, int multiplier, int divisor)
+void t_simulated_combat_creature::set_enchantment(t_spell spell, i32 multiplier, i32 divisor)
 {
 	if (affects_magic(spell))
 	{
@@ -291,14 +291,14 @@ void t_simulated_combat_creature::set_enchantment(t_spell spell, int multiplier,
 	}
 }
 
-void t_simulated_combat_creature::set_spell(t_spell spell, int power, t_spell_source source)
+void t_simulated_combat_creature::set_spell(t_spell spell, i32 power, t_spell_source source)
 {
 	set_spell(spell, t_combat_action_message(), power, source);
 }
 
 // For a blessing or a curse `power` is what the spells that work on the caster add, in percent; for
 // the other spells it is hit points.
-void t_simulated_combat_creature::set_spell(t_spell spell, t_combat_action_message const& message, int power,
+void t_simulated_combat_creature::set_spell(t_spell spell, t_combat_action_message const& message, i32 power,
                                             t_spell_source source)
 {
 	t_spell_effect& effect = m_spell_effects[spell];
@@ -322,28 +322,28 @@ void t_simulated_combat_creature::set_spell(t_spell spell, t_combat_action_messa
 	switch (type)
 	{
 	case k_ai_spell_blessing:
-		set_enchantment(spell, static_cast<int>(value + 100.0), 100);
+		set_enchantment(spell, static_cast<i32>(value + 100.0), 100);
 		break;
 	case k_ai_spell_curse:
-		set_enchantment(spell, 100, static_cast<int>(value + 100.0));
+		set_enchantment(spell, 100, static_cast<i32>(value + 100.0));
 		break;
 	case k_ai_spell_healing:
-		heal(static_cast<int>(value));
+		heal(static_cast<i32>(value));
 		return;
 	case k_ai_spell_resurrection:
-		resurrect(static_cast<int>(value));
+		resurrect(static_cast<i32>(value));
 		return;
 	}
-	effect.power = static_cast<int>(value);
+	effect.power = static_cast<i32>(value);
 	effect.is_active = true;
 }
 
 static void add_creatures(t_creature_array& army, t_simulated_combat_creature_list& creatures, bool defender,
-                          double effectiveness, t_abstract_grail_data_source const& grail_data, int magic_dampener)
+                          double effectiveness, t_abstract_grail_data_source const& grail_data, i32 magic_dampener)
 {
 	t_map_point_2d const* positions = k_combat_start_position[0][defender];
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (army[i].get_number() == 0)
 			continue;
@@ -373,16 +373,16 @@ void t_simulated_combat_creature::cast_spell_on(t_spell spell, t_simulated_comba
 		power = m_spell_offense * get_spell_power(spell);
 		break;
 	}
-	target.set_spell(spell, static_cast<int>(power), k_spell_source_cast);
+	target.set_spell(spell, static_cast<i32>(power), k_spell_source_cast);
 }
 
-t_simulated_combat::t_simulated_combat(t_creature_array& attacker, t_player* attacking_player, int attacker_magic_dampener,
-                                       t_creature_array& defender, t_player* defending_player, int defender_magic_dampener,
+t_simulated_combat::t_simulated_combat(t_creature_array& attacker, t_player* attacking_player, i32 attacker_magic_dampener,
+                                       t_creature_array& defender, t_player* defending_player, i32 defender_magic_dampener,
                                        t_adventure_map& map, t_adv_map_point const& location, t_town* town,
                                        t_combat_escape_data const& escape_data)
 	: m_escape_data(escape_data)
 {
-	int i;
+	i32 i;
 
 	m_armies[0] = &attacker;
 	m_armies[1] = &defender;
@@ -414,12 +414,12 @@ t_simulated_combat::t_simulated_combat(t_creature_array& attacker, t_player* att
 
 t_simulated_combat::t_simulated_combat(t_creature_array** armies, t_player** players, t_town* town, t_adv_map_point const& location,
                                        bool at_sea, t_abstract_grail_data_source const& attacker_grail_data,
-                                       int attacker_magic_dampener, t_abstract_grail_data_source const& defender_grail_data,
-                                       int defender_magic_dampener, t_combat_escape_data const& escape_data)
+                                       i32 attacker_magic_dampener, t_abstract_grail_data_source const& defender_grail_data,
+                                       i32 defender_magic_dampener, t_combat_escape_data const& escape_data)
 	: m_escape_data(escape_data)
 {
 	t_adventure_map* map = armies[0]->get_map();
-	int              i;
+	i32              i;
 
 	if (map == 0)
 		map = armies[1]->get_map();
@@ -451,19 +451,19 @@ void t_simulated_combat::add(t_simulated_combat_creature* creature)
 	m_creatures.push_back(creature);
 }
 
-static int get_spell_damage(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target,
-                            int power)
+static i32 get_spell_damage(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target,
+                            i32 power)
 {
-	int damage = static_cast<int>(power * caster.get_spell_offense() * (100 - target.get_magic_resistance(spell))
+	i32 damage = static_cast<i32>(power * caster.get_spell_offense() * (100 - target.get_magic_resistance(spell))
 	                   / (target.get_spell_defense() * 100.0));
-	int hits = target.get_total_hits();
+	i32 hits = target.get_total_hits();
 
 	if (damage > hits)
 		damage = hits;
 	return damage;
 }
 
-inline int get_spell_damage(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target)
+inline i32 get_spell_damage(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target)
 {
 	return get_spell_damage(caster, spell, target, caster.get_spell_power(spell));
 }
@@ -475,7 +475,7 @@ inline int get_spell_damage(t_simulated_combat_creature const& caster, t_spell s
 // Nobody casts Fire Aura, whose value is 3 as well: it works on friends only.
 void t_simulated_combat::cast_damage(t_simulated_combat_creature& caster, t_spell spell, t_simulated_combat_creature& target)
 {
-	int count = get_ai_spell_value(spell) - 1;
+	i32 count = get_ai_spell_value(spell) - 1;
 
 	target.add_wounds(get_spell_damage(caster, spell, target), m_turns);
 	if (count <= 0)
@@ -507,8 +507,8 @@ void t_simulated_combat::cast_damage(t_simulated_combat_creature& caster, t_spel
 void t_simulated_combat::cast_spell(t_simulated_combat_creature& caster, t_spell spell, t_simulated_combat_creature* target,
                                     t_simulated_combat_creature* second_target)
 {
-	int             cost = caster.get_spell_cost(spell);
-	int             spell_points = caster.get_spell_points();
+	i32             cost = caster.get_spell_cost(spell);
+	i32             spell_points = caster.get_spell_points();
 	t_ai_spell_type type = get_ai_spell_type(spell);
 
 	caster.set_spell_points(spell_points - cost);
@@ -534,7 +534,7 @@ void t_simulated_combat::cast_spell(t_simulated_combat_creature& caster, t_spell
 		break;
 	case k_ai_spell_sacrifice:
 	{
-		int hits = target->get_total_hits();
+		i32 hits = target->get_total_hits();
 
 		target->add_wounds(hits, m_turns);
 		second_target->resurrect(hits * 2);
@@ -548,7 +548,7 @@ void t_simulated_combat::cast_spell(t_simulated_combat_creature& caster, t_spell
 		double damage = caster.get_spell_offense() * caster.get_spell_power(spell) * target->get_hit_points();
 
 		damage = damage * (100 - target->get_magic_resistance(spell)) / (target->get_spell_defense() * 100.0);
-		target->add_wounds(static_cast<int>(damage), m_turns);
+		target->add_wounds(static_cast<i32>(damage), m_turns);
 		break;
 	}
 	default:
@@ -560,7 +560,7 @@ void t_simulated_combat::cast_spell(t_simulated_combat_creature& caster, t_spell
 void t_simulated_combat::cast_summoning(t_simulated_combat_creature& caster, t_spell spell)
 {
 	t_creature_type type = get_summoned_creature(spell);
-	int             count = caster.get_spell_power(spell);
+	i32             count = caster.get_spell_power(spell);
 
 	// Animate Dead, Death Call, Create Illusion and Phantom Image name no creature. Pikemen stand
 	// in, with as many hit points as the spell has power.
@@ -590,9 +590,9 @@ bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 {
 	t_simulated_combat_creature_list::iterator other;
 	t_simulated_combat_creature*               target = 0;
-	int                                        position = creature.get_position();
+	i32                                        position = creature.get_position();
 	bool                                       defender = creature.belongs_to_defender();
-	int                                        distance;
+	i32                                        distance;
 
 	for (other = m_creatures.begin(); other != m_creatures.end(); ++other)
 	{
@@ -603,7 +603,7 @@ bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 		if (candidate->get_number() == 0)
 			continue;
 
-		int new_distance = abs(candidate->get_position() - position);
+		i32 new_distance = abs(candidate->get_position() - position);
 
 		if (target != 0)
 		{
@@ -618,7 +618,7 @@ bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 	if (target == 0)
 		return false;
 
-	int                          damage = creature.get_damage(*target);
+	i32                          damage = creature.get_damage(*target);
 	t_spell                      spell = k_spell_none;
 	t_simulated_combat_creature* spell_target = 0;
 	t_simulated_combat_creature* second_target = 0;
@@ -640,7 +640,7 @@ bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 	// An enemy that shoots better over this distance is not shot at but approached.
 	if (can_shoot && target->can_shoot())
 	{
-		int range_effect = creature.get_range_effect(distance, false);
+		i32 range_effect = creature.get_range_effect(distance, false);
 
 		if (target->get_range_effect(distance, false) < range_effect)
 			can_shoot = false;
@@ -651,7 +651,7 @@ bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 	{
 		if (distance > 0)
 		{
-			int movement = creature.get_combat_movement() / 100;
+			i32 movement = creature.get_combat_movement() / 100;
 
 			if (movement > distance)
 				movement = distance;
@@ -670,12 +670,12 @@ bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 
 // A spell for several creatures takes the first enemies in the list, as cast_damage() does, and the
 // best one of the rest.
-int t_simulated_combat::choose_damage_target(t_simulated_combat_creature const& caster, t_spell spell,
+i32 t_simulated_combat::choose_damage_target(t_simulated_combat_creature const& caster, t_spell spell,
                                              t_simulated_combat_creature*& target)
 {
 	t_simulated_combat_creature_list::iterator creature;
-	int                                        total = 0;
-	int                                        count = get_ai_spell_value(spell);
+	i32                                        total = 0;
+	i32                                        count = get_ai_spell_value(spell);
 
 	creature = m_creatures.begin();
 	target = 0;
@@ -702,7 +702,7 @@ int t_simulated_combat::choose_damage_target(t_simulated_combat_creature const& 
 		}
 	}
 
-	int best = 0;
+	i32 best = 0;
 
 	for (; creature != m_creatures.end(); ++creature)
 	{
@@ -715,7 +715,7 @@ int t_simulated_combat::choose_damage_target(t_simulated_combat_creature const& 
 		if (!can_affect_target(caster, spell, *other))
 			continue;
 
-		int damage = get_spell_damage(caster, spell, *other);
+		i32 damage = get_spell_damage(caster, spell, *other);
 
 		if (damage > best)
 		{
@@ -729,11 +729,11 @@ int t_simulated_combat::choose_damage_target(t_simulated_combat_creature const& 
 // `target` dies, and `second_target` gets back twice the hit points that it had. First comes the
 // creature that lacks most, then the victim with the largest gain. If 100 hit points are missing,
 // one with 60 is worth 40: the 100 that come back less its own.
-int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature const& caster, t_simulated_combat_creature*& target,
+i32 t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature const& caster, t_simulated_combat_creature*& target,
                                                 t_simulated_combat_creature*& second_target)
 {
 	t_simulated_combat_creature_list::iterator creature;
-	int                                        best = 0;
+	i32                                        best = 0;
 
 	target = 0;
 	second_target = 0;
@@ -748,7 +748,7 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 		if (!can_affect_target(caster, k_spell_sacrifice_client, *other))
 			continue;
 
-		int missing = other->get_original_number() * other->get_hit_points() - other->get_total_hits();
+		i32 missing = other->get_original_number() * other->get_hit_points() - other->get_total_hits();
 
 		if (second_target == 0 || missing > best)
 		{
@@ -759,7 +759,7 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 	if (second_target == 0 || best == 0)
 		return -1;
 
-	int missing_hits = best;
+	i32 missing_hits = best;
 
 	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
 	{
@@ -774,12 +774,12 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 		if (!can_affect_target(caster, k_spell_sacrifice, *other))
 			continue;
 
-		int hits = other->get_total_hits();
+		i32 hits = other->get_total_hits();
 
 		if (hits >= missing_hits)
 			continue;
 
-		int value = hits * 2;
+		i32 value = hits * 2;
 
 		if (value > missing_hits)
 			value = missing_hits;
@@ -797,10 +797,10 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 
 // The hit points of the summoned creatures. Spells on the caster that strengthen its own
 // count here, but cast_summoning does not ask for them.
-static int get_summoning_value(t_simulated_combat_creature const& caster, t_spell spell)
+static i32 get_summoning_value(t_simulated_combat_creature const& caster, t_spell spell)
 {
 	t_creature_type type = get_summoned_creature(spell);
-	int             count = static_cast<int>(caster.get_spell_power(spell) * caster.get_spell_offense());
+	i32             count = static_cast<i32>(caster.get_spell_power(spell) * caster.get_spell_offense());
 
 	if (type == k_creature_none)
 	{
@@ -812,10 +812,10 @@ static int get_summoning_value(t_simulated_combat_creature const& caster, t_spel
 	return get_traits(type).hit_points * count;
 }
 
-int t_simulated_combat::choose_spell(t_simulated_combat_creature const& caster, t_spell& spell, t_simulated_combat_creature*& target,
+i32 t_simulated_combat::choose_spell(t_simulated_combat_creature const& caster, t_spell& spell, t_simulated_combat_creature*& target,
                                      t_simulated_combat_creature*& second_target)
 {
-	int                          best = -1;
+	i32                          best = -1;
 	t_simulated_combat_creature* new_target = 0;
 	t_simulated_combat_creature* new_second_target = 0;
 
@@ -829,7 +829,7 @@ int t_simulated_combat::choose_spell(t_simulated_combat_creature const& caster, 
 		if (!caster.can_cast(new_spell))
 			continue;
 
-		int value = choose_spell_target(caster, new_spell, new_target, new_second_target);
+		i32 value = choose_spell_target(caster, new_spell, new_target, new_second_target);
 
 		if (value <= 0)
 			continue;
@@ -846,11 +846,11 @@ int t_simulated_combat::choose_spell(t_simulated_combat_creature const& caster, 
 // Retail bug: Rebirth is cast like Resurrection, on any friend who has lost somebody. In
 // a combat that is played t_rebirth_spell always works on its caster. And here no
 // phoenix rises when it dies.
-int t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& caster, t_spell spell,
+i32 t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& caster, t_spell spell,
                                             t_simulated_combat_creature*& target)
 {
 	t_simulated_combat_creature_list::iterator creature;
-	int                                        best = 0;
+	i32                                        best = 0;
 	t_ai_spell_type                            type;
 
 	target = 0;
@@ -866,10 +866,10 @@ int t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& c
 		if (type == k_ai_spell_blessing && other->belongs_to_defender() != caster.belongs_to_defender())
 			continue;
 		if ((type == k_ai_spell_curse || type == k_ai_spell_hand_of_death)
-		    && other->belongs_to_defender() == caster.belongs_to_defender())
+      && other->belongs_to_defender() == caster.belongs_to_defender())
 			continue;
 
-		int value = get_spell_target_value(caster, spell, *other);
+		i32 value = get_spell_target_value(caster, spell, *other);
 
 		if (target == 0 || value > best)
 		{
@@ -880,7 +880,7 @@ int t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& c
 	return best;
 }
 
-int t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& caster, t_spell spell,
+i32 t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& caster, t_spell spell,
                                             t_simulated_combat_creature*& target, t_simulated_combat_creature*& second_target)
 {
 	t_ai_spell_type type = get_ai_spell_type(spell);
@@ -912,11 +912,11 @@ int t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& c
 // other mass spell for friends or for enemies alone in a quick combat.
 //
 // Retail bug: all that is no blessing counts as harm, the healing of all friends too.
-int t_simulated_combat::get_mass_spell_value(t_simulated_combat_creature const& caster, t_spell spell) const
+i32 t_simulated_combat::get_mass_spell_value(t_simulated_combat_creature const& caster, t_spell spell) const
 {
 	t_simulated_combat_creature_list::const_iterator creature;
-	int                                              values[2];
-	int                                              hits[2];
+	i32                                              values[2];
+	i32                                              hits[2];
 	bool                                             side;
 
 	memset(values, 0, sizeof(values));
@@ -930,11 +930,11 @@ int t_simulated_combat::get_mass_spell_value(t_simulated_combat_creature const& 
 		if (!can_affect_target(caster, spell, *other))
 			continue;
 
-		int total_hits = other->get_total_hits();
+		i32 total_hits = other->get_total_hits();
 
 		hits[other->belongs_to_defender()] += total_hits;
 
-		int value = get_spell_target_value(caster, spell, *other);
+		i32 value = get_spell_target_value(caster, spell, *other);
 
 		values[other->belongs_to_defender()] += value;
 	}
@@ -958,40 +958,40 @@ int t_simulated_combat::get_mass_spell_value(t_simulated_combat_creature const& 
 //
 // Retail bug: Mass Curse and Defender have neither the mark "Offense" nor "Defense" in the table
 // of the spells, so they are worth 0 and nobody casts them in a quick combat. Curse has the first.
-static int get_enchantment_value(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target,
-                                 int value, bool const* has_casters)
+static i32 get_enchantment_value(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target,
+                                 i32 value, bool const* has_casters)
 {
-	int result = 0;
+	i32 result = 0;
 
 	if (affects_offense(spell) && (!affects_magic(spell) || target.casts_spells()))
 		result = value;
 	if (affects_defense(spell) && (!affects_magic(spell) || has_casters[!target.belongs_to_defender()]))
 		result += value;
 	if (!affects_magic(spell))
-		result = static_cast<int>(result * caster.get_spell_offense());
+		result = static_cast<i32>(result * caster.get_spell_offense());
 	return result;
 }
 
 // In hit points. An enchantment is worth half of what it changes: a blessing of 50 percent is worth
 // a quarter of the target's hit points, a curse of 50 percent, which leaves 100 / 150 of the
 // strength, a sixth.
-int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const& caster, t_spell spell,
+i32 t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const& caster, t_spell spell,
                                                t_simulated_combat_creature const& target) const
 {
-	int             enchantment_value = 0;
+	i32             enchantment_value = 0;
 	t_ai_spell_type type = get_ai_spell_type(spell);
 
 	switch (type)
 	{
 	case k_ai_spell_blessing:
-		enchantment_value = static_cast<int>(target.get_total_hits() * get_ai_spell_value(spell) * (1.0 / 200.0));
+		enchantment_value = static_cast<i32>(target.get_total_hits() * get_ai_spell_value(spell) * (1.0 / 200.0));
 		return get_enchantment_value(caster, spell, target, enchantment_value, m_has_casters);
 	case k_ai_spell_curse:
 	{
-		int strength = get_ai_spell_value(spell);
+		i32 strength = get_ai_spell_value(spell);
 
 		if (!affects_magic(spell))
-			strength = static_cast<int>(strength / target.get_spell_defense());
+			strength = static_cast<i32>(strength / target.get_spell_defense());
 
 		enchantment_value = (target.get_total_hits() - target.get_total_hits() * 100 / (strength + 100)) / 2;
 		return get_enchantment_value(caster, spell, target, enchantment_value, m_has_casters);
@@ -1003,7 +1003,7 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 	case k_ai_spell_healing:
 	{
 		double offense = caster.get_spell_offense();
-		int    value = static_cast<int>(caster.get_spell_power(spell) * offense);
+		i32    value = static_cast<i32>(caster.get_spell_power(spell) * offense);
 
 		if (value > target.get_wounds())
 			value = target.get_wounds();
@@ -1012,8 +1012,8 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 	case k_ai_spell_resurrection:
 	{
 		double offense = caster.get_spell_offense();
-		int    value = static_cast<int>(caster.get_spell_power(spell) * offense);
-		int    missing = target.get_original_number() * target.get_hit_points() - target.get_total_hits();
+		i32    value = static_cast<i32>(caster.get_spell_power(spell) * offense);
+		i32    missing = target.get_original_number() * target.get_hit_points() - target.get_total_hits();
 
 		if (missing < value)
 			value = missing;
@@ -1027,7 +1027,7 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 void t_simulated_combat::initialize()
 {
 	t_simulated_combat_creature_list::iterator creature;
-	int                                        i;
+	i32                                        i;
 	t_town_image_level                         level;
 	bool                                       defender;
 
@@ -1133,11 +1133,11 @@ void t_simulated_combat::report_results(t_adventure_frame* frame)
 	if (remote)
 	{
 		t_adventure_map* map = m_armies[0]->get_map();
-		int              player_numbers[2];
+		i32              player_numbers[2];
 
 		if (map == 0)
 			map = m_armies[1]->get_map();
-		for (int i = 0; i < 2; i++)
+		for (i32 i = 0; i < 2; i++)
 		{
 			if (m_players[i] != 0)
 				player_numbers[i] = map->get_player_number(m_players[i]->get_color());
@@ -1158,12 +1158,12 @@ void t_simulated_combat::set_keeps_artifacts(bool keeps_artifacts)
 void t_simulated_combat::record_results(t_adventure_frame* frame)
 {
 	t_simulated_combat_creature_list::iterator creature;
-	int                                        i;
+	i32                                        i;
 
 	// Without a human no hero dies, unless both sides lose everything: the fallen ones get one hit
 	// point back.
 	if ((m_players[0] == 0 || m_players[0]->is_computer()) && (m_players[1] == 0 || m_players[1]->is_computer())
-	    && m_result != k_combat_result_both_lost)
+     && m_result != k_combat_result_both_lost)
 	{
 		for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
 		{
@@ -1193,13 +1193,13 @@ void t_simulated_combat::record_results(t_adventure_frame* frame)
 
 void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* are_real_armies, t_counted_ptr<t_army>& new_army)
 {
-	for (int i = 0; i < 2; i++)
+	for (i32 i = 0; i < 2; i++)
 	{
-		for (int j = 0; j < t_creature_array::k_size; j++)
+		for (i32 j = 0; j < t_creature_array::k_size; j++)
 			(*m_armies[i])[j].clear_temporary_bonuses();
 	}
 	post_process_apply_combat_surrender(m_armies, m_players, m_losses, m_result, m_location, frame, m_town, m_artifacts,
-	                                    m_keeps_artifacts, are_real_armies, new_army, m_escape_data);
+                                     m_keeps_artifacts, are_real_armies, new_army, m_escape_data);
 }
 
 // The fastest creature that has not moved yet. The last one that moved belongs to the defender if
@@ -1213,7 +1213,7 @@ t_simulated_combat_creature* t_simulated_combat::select_next_creature(bool last_
 {
 	t_simulated_combat_creature_list::iterator creature;
 	t_simulated_combat_creature*               best = 0;
-	int                                        best_speed;
+	i32                                        best_speed;
 
 	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
 	{
@@ -1224,7 +1224,7 @@ t_simulated_combat_creature* t_simulated_combat::select_next_creature(bool last_
 		if (other->has_moved())
 			continue;
 
-		int speed = other->get_speed();
+		i32 speed = other->get_speed();
 
 		if (best != 0)
 		{
@@ -1256,7 +1256,7 @@ void t_simulated_combat::set_effectiveness(bool defender, double effectiveness)
 void t_simulated_combat::update_attacking_force()
 {
 	t_simulated_combat_creature_list::iterator creature;
-	int                                        i;
+	i32                                        i;
 
 	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
 	{
@@ -1280,8 +1280,8 @@ float t_simulated_combat::query_combat_value() const
 	t_adventure_ai const&                            ai = m_armies[0]->get_map()->get_ai();
 	t_ai_army                                        attacker(m_armies[0]->get_map(), m_armies[0]->get_owner());
 	t_ai_army                                        defender(m_armies[1]->get_map(), m_armies[1]->get_owner());
-	int                                              attacker_index = 0;
-	int                                              defender_index = 0;
+	i32                                              attacker_index = 0;
+	i32                                              defender_index = 0;
 	t_creature_array                                 losses[2];
 	t_simulated_combat_creature_list::const_iterator creature;
 	float                                            result;
@@ -1349,7 +1349,7 @@ float t_simulated_combat::query_combat_value() const
 float t_simulated_combat::query_value_drop() const
 {
 	t_ai_army                                        survivors(m_armies[0]->get_map(), m_armies[0]->get_owner());
-	int                                              count = 0;
+	i32                                              count = 0;
 	t_simulated_combat_creature_list::const_iterator creature;
 	float                                            value;
 

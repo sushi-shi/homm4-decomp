@@ -7,14 +7,14 @@
 #include "script_context.h"
 #include "streambuf_operators.h"
 
-bool t_script_specific_hero_boolean_expression::read(std::streambuf& stream, int version)
+bool t_script_specific_hero_boolean_expression::read(std::streambuf& stream, i32 version)
 {
 	if (!t_abstract_script_boolean_expression::read(stream, version))
 		return false;
 	return read_string16(stream, m_hero_name);
 }
 
-bool t_script_specific_hero_boolean_expression::read_from_map(std::streambuf& stream, int version)
+bool t_script_specific_hero_boolean_expression::read_from_map(std::streambuf& stream, i32 version)
 {
 	return read_string16(stream, m_hero_name) && !m_hero_name.empty();
 }

@@ -22,8 +22,8 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-static int const k_price_in_gold = 2500;
-static int const k_price_in_gems = 5;
+static i32 const k_price_in_gold = 2500;
+static i32 const k_price_in_gems = 5;
 
 extern t_bitmap_group_cache const k_large_material_bitmaps("icons.materials.64");
 static t_bitmap_group_cache const k_bitmaps("dialog.tree_of_knowledge");
@@ -36,7 +36,7 @@ t_dialog_tree_of_knowledge::t_dialog_tree_of_knowledge(t_adventure_frame* frame)
 
 void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std::string const& title,
                                         std::string const& text, std::string const& disabled_help,
-                                        t_single_use_object const& object, t_army* army, int price_type)
+                                        t_single_use_object const& object, t_army* army, i32 price_type)
 {
 	t_screen_rect                rect;
 	t_screen_point               origin(0, 0);
@@ -48,8 +48,8 @@ void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes,
 	t_text_window*               text_window;
 	t_button*                    button;
 	// Ours, not proven.
-	int                          row;
-	int                          column;
+	i32                          row;
+	i32                          column;
 	t_cached_ptr<t_bitmap_group> materials = k_large_material_bitmaps.get();
 	t_help_block const&          material_help = get_help_block("material_display");
 	t_help_block const&          help = get_help_block("shared");
@@ -117,7 +117,7 @@ void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes,
 
 	position = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;
 	m_hero_window = new t_creature_select_window(position, false, background);
-	for (int i = 0; i < heroes.size(); i++)
+	for (i32 i = 0; i < heroes.size(); i++)
 	{
 		m_hero_window->add(heroes[i], false, false);
 		if (heroes[i]->has_visited(object) || !heroes[i]->can_add_experience(m_player))
@@ -139,7 +139,7 @@ void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes,
 
 	rect = m_bitmaps->find("text_icon_1")->get_rect() + origin;
 	m_price_window = new t_text_window(get_font(rect.height()), rect, background, format_string("%i", m_price),
-	                                   t_pixel_24(0, 0, 0));
+                                    t_pixel_24(0, 0, 0));
 	m_price_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_price_window->set_justification(k_justify_center);
 
@@ -171,7 +171,7 @@ void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes,
 void t_dialog_tree_of_knowledge::selection_change(t_creature_select_window* window, t_creature_stack* creature)
 {
 	m_price = 0;
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (m_hero_window->is_selected(i) && m_hero_window->is_enabled(i))
 		{
@@ -191,12 +191,12 @@ void t_dialog_tree_of_knowledge::selection_change(t_creature_select_window* wind
 void t_dialog_tree_of_knowledge::buy_clicked(t_button* button)
 {
 	m_modal_result = 0;
-	for (int i = 0; i < m_hero_window->get_count(); i++)
+	for (i32 i = 0; i < m_hero_window->get_count(); i++)
 	{
 		if (m_hero_window->is_selected(i) && m_hero_window->is_enabled(i))
 		{
 			t_hero* hero = m_hero_window->get_creature(i)->get_hero();
-			int     experience = hero->add_experience_level();
+			i32     experience = hero->add_experience_level();
 
 			hero->set_visited(*m_object, true);
 			m_selected_heroes.push_back(hero);
@@ -228,7 +228,7 @@ std::vector<t_hero*> t_dialog_tree_of_knowledge::get_selected_heroes()
 	return m_selected_heroes;
 }
 
-std::vector<int> t_dialog_tree_of_knowledge::get_gained_experience()
+std::vector<i32> t_dialog_tree_of_knowledge::get_gained_experience()
 {
 	return m_gained_experience;
 }

@@ -21,11 +21,11 @@ namespace
 		{
 		}
 
-		bool operator()(unsigned int left, unsigned int right) const
+		bool operator()(u32 left, u32 right) const
 		{
 			return string_insensitive_compare(m_table[left][0], m_table[right][0]) < 0;
 		}
-		bool operator()(unsigned int row, std::string const& key) const
+		bool operator()(u32 row, std::string const& key) const
 		{
 			return string_insensitive_compare(m_table[row][0], key) < 0;
 		}
@@ -47,9 +47,9 @@ namespace
 }
 
 // Never called.
-std::vector<unsigned int> t_string_table::create_index_vector(t_table const& table)
+std::vector<u32> t_string_table::create_index_vector(t_table const& table)
 {
-	std::vector<unsigned int> result;
+	std::vector<u32> result;
 	t_table::const_iterator   first = table.begin();
 	t_table::const_iterator   last = table.end();
 	t_table::const_iterator   row;
@@ -91,9 +91,9 @@ t_string_table::t_string_table(t_string_table const& other, std::string const& s
 }
 
 // Never called.
-unsigned int const* t_string_table::do_find(std::string const& key) const
+u32 const* t_string_table::do_find(std::string const& key) const
 {
-	std::vector<unsigned int>::const_iterator position
+	std::vector<u32>::const_iterator position
 	    = std::lower_bound(m_index.begin(), m_index.end(), key, t_compare_keys(m_table));
 
 	if (position == m_index.end() || string_insensitive_compare(m_table[*position][0], key) != 0)
@@ -114,7 +114,7 @@ void t_string_table::import(t_table const& table)
 // and an old one its text.
 void t_string_table::insert(std::string const& key, std::string const& value)
 {
-	std::vector<unsigned int>::iterator position
+	std::vector<u32>::iterator position
 	    = std::lower_bound(m_index.begin(), m_index.end(), key, t_compare_keys(m_table));
 
 	if (position == m_index.end() || string_insensitive_compare(m_table[*position][0], key) != 0)
@@ -133,18 +133,18 @@ void t_string_table::insert(std::string const& key, std::string const& value)
 bool t_string_table::read(std::streambuf& stream)
 {
 	t_table                   table;
-	std::vector<unsigned int> index;
+	std::vector<u32> index;
 
 	if (!table.read(stream))
 		return false;
 	try
 	{
-		int count = get<int>(stream);
-		int i;
+		i32 count = get<i32>(stream);
+		i32 i;
 
 		index.resize(count);
 		for (i = 0; i < count; i++)
-			index[i] = get<unsigned int>(stream);
+			index[i] = get<u32>(stream);
 	}
 	catch (t_streambuf_read_failure const&)
 	{
@@ -162,11 +162,11 @@ bool t_string_table::write(std::streambuf& stream) const
 		return false;
 	try
 	{
-		std::vector<unsigned int>::const_iterator row;
+		std::vector<u32>::const_iterator row;
 
-		put<int>(stream, m_index.size());
+		put<i32>(stream, m_index.size());
 		for (row = m_index.begin(); row != m_index.end(); row++)
-			put<int>(stream, *row);
+			put<i32>(stream, *row);
 	}
 	catch (t_streambuf_write_failure const&)
 	{

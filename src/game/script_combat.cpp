@@ -14,7 +14,7 @@
 
 namespace
 {
-	int const k_front_of_backpack = 32000; // what lies behind the end goes to the front
+	i32 const k_front_of_backpack = 32000; // what lies behind the end goes to the front
 }
 
 // The combat between the creatures of the script, which attack, and the army.
@@ -22,7 +22,7 @@ class t_combat_context_script : public t_combat_context
 {
 public:
 	t_combat_context_script(t_creature_array* attacker, t_creature_array* defender, t_adv_map_point const& location,
-	                        t_town* town, t_ownable_garrisonable_adv_object const* garrison);
+                         t_town* town, t_ownable_garrisonable_adv_object const* garrison);
 
 	virtual bool const*           get_are_real_armies() const;
 	virtual t_combat_context_type get_type() const;
@@ -62,7 +62,7 @@ t_script_combat::~t_script_combat()
 {
 }
 
-bool t_script_combat::read(std::streambuf& stream, int version)
+bool t_script_combat::read(std::streambuf& stream, i32 version)
 {
 	if (!t_script_branch_action::read(stream, version))
 		return false;
@@ -74,7 +74,7 @@ bool t_script_combat::read(std::streambuf& stream, int version)
 	return m_opponents->read(stream);
 }
 
-bool t_script_combat::read_from_map(std::streambuf& stream, int version)
+bool t_script_combat::read_from_map(std::streambuf& stream, i32 version)
 {
 	return read_script_target_from_map(stream, version, m_target) && m_opponents->read_from_map(stream)
 	       && t_script_branch_action::read_from_map(stream, version);
@@ -186,7 +186,7 @@ bool t_script_combat::do_action(t_adventure_map* map, t_creature_array* army, t_
 
 	t_creature_array opponents;
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i32 i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const& stack = get_opponents()[i];
 
@@ -194,9 +194,9 @@ bool t_script_combat::do_action(t_adventure_map* map, t_creature_array* army, t_
 			continue;
 
 		t_counted_ptr<t_creature_stack> creature = new t_creature(stack.get_creature_type(), stack.get_number());
-		int                             backpack_count = stack.get_backpack_count();
+		i32                             backpack_count = stack.get_backpack_count();
 
-		for (int j = 0; j < backpack_count; j++)
+		for (i32 j = 0; j < backpack_count; j++)
 			creature->add_to_backpack(stack.get_backpack_slot(j), k_front_of_backpack);
 		opponents.swap(creature, i);
 	}

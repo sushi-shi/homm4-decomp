@@ -17,7 +17,7 @@ t_external_resource::~t_external_resource()
 {
 }
 
-t_shared_ptr<std::streambuf> t_external_resource::get_stream(int offset)
+t_shared_ptr<std::streambuf> t_external_resource::get_stream(i32 offset)
 {
 	t_shared_ptr<std::filebuf> file(new std::filebuf);
 

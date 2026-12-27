@@ -71,7 +71,7 @@ void t_dialog_save_game::name_change(t_text_edit_window* window)
 	std::string text = m_edit_window->get_text();
 
 	if (!text.empty() && text.find_first_of(k_forbidden_characters) == std::string::npos && text[0] != ' '
-	    && get_file_name().length() <= 255)
+     && get_file_name().length() <= 255)
 		enabled = true;
 	m_save_button->enable(enabled);
 }

@@ -9,7 +9,7 @@
 
 #include <assert.h>
 
-t_bitmap_group_window::t_bitmap_group_window(t_cached_ptr<t_bitmap_group> const& bitmaps, t_screen_point point, int frame,
+t_bitmap_group_window::t_bitmap_group_window(t_cached_ptr<t_bitmap_group> const& bitmaps, t_screen_point point, i32 frame,
                                              t_window* parent)
 	: t_window(k_opaque, parent), m_bitmaps(bitmaps)
 {
@@ -39,7 +39,7 @@ t_bitmap_group_window::t_bitmap_group_window(t_cached_ptr<t_bitmap_group> const&
 	init(rect + point);
 }
 
-int t_bitmap_group_window::get_frame_count() const
+i32 t_bitmap_group_window::get_frame_count() const
 {
 	return m_bitmaps->size();
 }
@@ -55,7 +55,7 @@ bool t_bitmap_group_window::is_contained(t_screen_point point) const
 
 void t_bitmap_group_window::paint(t_paint_surface& surface)
 {
-	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
+	t_shared_ptr<t_abstract_bitmap<u16> > bitmap = surface.get_bitmap();
 	t_screen_rect                                    window_rect = surface.get_rect();
 	t_screen_point                                   point(0, 0);
 	t_screen_rect                                    rect = window_rect + m_origin;
@@ -64,7 +64,7 @@ void t_bitmap_group_window::paint(t_paint_surface& surface)
 }
 
 // Never called.
-void t_bitmap_group_window::set_bitmaps(t_cached_ptr<t_bitmap_group> const& bitmaps, int frame)
+void t_bitmap_group_window::set_bitmaps(t_cached_ptr<t_bitmap_group> const& bitmaps, i32 frame)
 {
 	bool           was_visible = is_visible();
 	t_screen_rect  rect = bitmaps->get_rect();
@@ -89,7 +89,7 @@ void t_bitmap_group_window::set_bitmaps(t_cached_ptr<t_bitmap_group> const& bitm
 	get_parent()->update_size();
 }
 
-void t_bitmap_group_window::set_frame(int frame)
+void t_bitmap_group_window::set_frame(i32 frame)
 {
 	if (frame == m_frame)
 		return;

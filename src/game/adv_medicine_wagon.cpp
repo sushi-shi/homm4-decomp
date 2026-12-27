@@ -52,7 +52,7 @@ void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const&
 
 	bool                    is_human = !player->is_computer();
 	std::vector<t_artifact> artifacts;
-	int                     i;
+	i32                     i;
 
 	for (i = 0; i < m_potions.size(); i++)
 	{
@@ -107,8 +107,8 @@ void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const&
 // The help text speaks of "a potion or two"; there are two or three.
 void t_adv_medicine_wagon::initialize(t_adventure_map& map)
 {
-	int count = random(2, 3);
-	int i;
+	i32 count = random(2, 3);
+	i32 i;
 
 	for (i = 0; i < count; i++)
 		m_potions.push_back(map.get_random_potion());
@@ -116,25 +116,25 @@ void t_adv_medicine_wagon::initialize(t_adventure_map& map)
 
 bool t_adv_medicine_wagon::write(std::streambuf& stream) const
 {
-	int i;
+	i32 i;
 
-	put<unsigned char>(stream, m_potions.size());
+	put<u8>(stream, m_potions.size());
 	for (i = 0; i < m_potions.size(); i++)
 		put<t_artifact_type>(stream, m_potions[i]);
 	return true;
 }
 
-bool t_adv_medicine_wagon::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+bool t_adv_medicine_wagon::read(std::streambuf& stream, t_qualified_adv_object_type const& type, i32 version)
 {
-	int count = get<unsigned char>(stream);
-	int i;
+	i32 count = get<u8>(stream);
+	i32 i;
 
 	for (i = 0; i < count; i++)
 		m_potions.push_back(get<t_artifact_type>(stream));
 	return true;
 }
 
-float t_adv_medicine_wagon::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+float t_adv_medicine_wagon::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	return std::_cpp_max(army.get_owner()->ai_get_artifact_value(k_artifact_item) * 2, k_minimum_ai_value);
 }

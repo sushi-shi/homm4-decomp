@@ -17,8 +17,8 @@
 
 namespace
 {
-	int const k_max_class_skills = 5;
-	int const k_max_default_level = 40;
+	i32 const k_max_class_skills = 5;
+	i32 const k_max_default_level = 40;
 
 	struct t_class_data
 	{
@@ -53,13 +53,13 @@ namespace
 	public:
 		t_skill_weight_table();
 
-		int get_weight(t_hero_class hero_class, t_skill_type skill) const
+		i32 get_weight(t_hero_class hero_class, t_skill_type skill) const
 		{
 			return m_weights[hero_class][skill];
 		}
 
 	private:
-		int m_weights[k_hero_class_count][k_skill_type_count];
+		i32 m_weights[k_hero_class_count][k_skill_type_count];
 	};
 
 	t_class_data const k_class_data[] =
@@ -115,7 +115,7 @@ namespace
 	};
 
 	// What the levels of a class with that many primary skills are worth less.
-	int const k_skill_count_penalty[k_max_class_skills] = { 0, 1, 3, 3, 3 };
+	i32 const k_skill_count_penalty[k_max_class_skills] = { 0, 1, 3, 3, 3 };
 
 	// The druid is in the list twice.
 	t_hero_class const k_spellcasters[] =
@@ -168,7 +168,7 @@ t_class_properties::t_class_properties(t_class_data const& data)
 
 	alignment = data.alignment;
 	keyword = data.keyword;
-	for (unsigned int i = 0; i < ELEMENTS_OF(data.skills); i++)
+	for (u32 i = 0; i < ELEMENTS_OF(data.skills); i++)
 	{
 		if (data.skills[i] == k_skill_none)
 			break;
@@ -183,7 +183,7 @@ t_hero_class_keyword_list::t_hero_class_keyword_list()
 	t_char_ptr_pair pair;
 
 	reserve(k_hero_class_count);
-	for (unsigned int i = 0; i < ELEMENTS_OF(k_class_data); i++)
+	for (u32 i = 0; i < ELEMENTS_OF(k_class_data); i++)
 	{
 		pair.value = k_class_data[i].hero_class;
 		pair.name = k_class_data[i].keyword;
@@ -218,7 +218,7 @@ t_skill_weight_table::t_skill_weight_table()
 	std::vector<t_skill_type> columns;
 	t_table::iterator         row = table->begin();
 	t_skill_type              skill;
-	unsigned int              i;
+	u32              i;
 
 	memset(m_weights, 0, sizeof(m_weights));
 	assert(row->size() > 1);
@@ -251,7 +251,7 @@ static void set_data()
 	if (s_data_set)
 		return;
 	s_data_set = true;
-	for (unsigned int i = 0; i < ELEMENTS_OF(k_class_data); i++)
+	for (u32 i = 0; i < ELEMENTS_OF(k_class_data); i++)
 	{
 		t_class_data const& data = k_class_data[i];
 
@@ -259,7 +259,7 @@ static void set_data()
 	}
 }
 
-void get_hero_hiring_cost(t_town_type alignment, int* const costs)
+void get_hero_hiring_cost(t_town_type alignment, i32* const costs)
 {
 	t_hero_class i;
 
@@ -335,22 +335,22 @@ std::string get_class_description(t_hero_class hero_class)
 	return k_class_properties[hero_class].description;
 }
 
-int get_skill_weight(t_hero_class hero_class, t_skill_type skill)
+i32 get_skill_weight(t_hero_class hero_class, t_skill_type skill)
 {
 	static t_skill_weight_table s_weights;
 
 	return s_weights.get_weight(hero_class, skill);
 }
 
-int get_class_weight(t_hero_class hero_class, std::vector<t_skill> const& skills)
+i32 get_class_weight(t_hero_class hero_class, std::vector<t_skill> const& skills)
 {
 	set_data();
 
 	t_class_properties const& properties = k_class_properties[hero_class];
-	int                       levels[k_primary_skill_count];
-	int                       weight = 0;
-	int                       count = 0;
-	unsigned int              i;
+	i32                       levels[k_primary_skill_count];
+	i32                       weight = 0;
+	i32                       count = 0;
+	u32              i;
 
 	memset(levels, 0, sizeof(levels));
 	for (i = 0; i < skills.size(); i++)
@@ -370,10 +370,10 @@ t_hero_class get_best_class(std::vector<t_skill> const& skills)
 {
 	set_data();
 
-	int          levels[k_primary_skill_count];
-	int          best_weight = 0;
+	i32          levels[k_primary_skill_count];
+	i32          best_weight = 0;
 	t_hero_class best_class = k_hero_class_none;
-	unsigned int i;
+	u32 i;
 
 	memset(levels, 0, sizeof(levels));
 	for (i = 0; i < skills.size(); i++)
@@ -381,8 +381,8 @@ t_hero_class get_best_class(std::vector<t_skill> const& skills)
 	for (t_hero_class j = t_hero_class(0); j < k_hero_class_count; enum_incr(j))
 	{
 		t_class_properties const& properties = k_class_properties[j];
-		int                       weight = 0;
-		int                       count = 0;
+		i32                       weight = 0;
+		i32                       count = 0;
 
 		for (i = 0; i < properties.skills.size(); i++)
 		{
@@ -409,7 +409,7 @@ bool is_spellcaster(t_hero_class hero_class)
 	{
 		s_is_spellcaster_set = true;
 		memset(s_is_spellcaster, 0, sizeof(s_is_spellcaster));
-		for (unsigned int i = 0; i < ELEMENTS_OF(k_spellcasters); i++)
+		for (u32 i = 0; i < ELEMENTS_OF(k_spellcasters); i++)
 			s_is_spellcaster[k_spellcasters[i]] = true;
 	}
 	return s_is_spellcaster[hero_class];
@@ -442,11 +442,11 @@ std::string get_combat_type_keyword(t_town_type alignment, t_hero_combat_model_t
 	return result;
 }
 
-int compute_default_experience_level(t_hero_class hero_class, std::vector<t_skill> const& skills)
+i32 compute_default_experience_level(t_hero_class hero_class, std::vector<t_skill> const& skills)
 {
 	assert(hero_class >= 0 && hero_class < k_hero_class_count);
 
-	int                                  level = 1;
+	i32                                  level = 1;
 	std::vector<t_skill>::const_iterator end = skills.end();
 	std::vector<t_skill>::const_iterator ptr = skills.begin();
 

@@ -36,7 +36,8 @@ def compile_tree(build: Path, target: str | None, **more: object) -> None:
     settings = {"HOMM4_GAME_EXE": ROOT / "build/orig/heroes4.exe", "HOMM4_MSVC_DIR": toolchain("msvc6-sp5"), "HOMM4_DIRECTX_DIR": directx(), **more}
     for command in (["cmake", "-S", str(OUT), "-B", str(build), "-G", "Ninja", *(f"-D{name}={value}" for name, value in settings.items())],
                     ["cmake", "--build", str(build), "-j", str(JOBS), *(["--target", target] if target else [])]):
-        if subprocess.run(command, check=False).returncode:
+        # The usual build runs in the prefix that the environment names. Ours is in its build folder, never the one of the home folder.
+        if subprocess.run(command, check=False, env={**os.environ, "WINEPREFIX": str(build / "wineprefix")}).returncode:
             raise SystemExit(f"[clean] {' '.join(command[:3])} ... failed")
 
 

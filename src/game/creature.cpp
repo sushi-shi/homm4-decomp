@@ -102,6 +102,53 @@ void t_creature::add(t_creature const& other)
 			m_timed_bonuses.erase(m_timed_bonuses.begin() + i);
 		}
 	}
+#if HOMM4_FIX_BUGS
+	// A malus of the other stack stays as well, unless this one has the same.
+	for (i = 0; i < other.m_temporary_bonuses.size(); i++)
+	{
+		t_temporary_bonus const& other_bonus = other.m_temporary_bonuses[i];
+
+		if (other_bonus.amount >= 0)
+			continue;
+
+		int j = m_temporary_bonuses.size();
+
+		while (j--)
+		{
+			t_temporary_bonus const& bonus = m_temporary_bonuses[j];
+
+			if (other_bonus.amount == bonus.amount && other_bonus.source == bonus.source && other_bonus.stat == bonus.stat)
+				break;
+		}
+		if (j < 0)
+		{
+			m_temporary_bonuses.push_back(other_bonus);
+			m_bonuses[other_bonus.stat] += other_bonus.amount;
+		}
+	}
+	for (i = 0; i < other.m_timed_bonuses.size(); i++)
+	{
+		t_timed_bonus const& other_bonus = other.m_timed_bonuses[i];
+
+		if (other_bonus.amount >= 0)
+			continue;
+
+		int j = m_timed_bonuses.size();
+
+		while (j--)
+		{
+			t_timed_bonus const& bonus = m_timed_bonuses[j];
+
+			if (other_bonus.amount == bonus.amount && other_bonus.source == bonus.source && other_bonus.stat == bonus.stat)
+				break;
+		}
+		if (j < 0)
+		{
+			m_timed_bonuses.push_back(other_bonus);
+			m_bonuses[other_bonus.stat] += other_bonus.amount;
+		}
+	}
+#endif
 }
 
 bool t_creature::can_add(t_creature_type type) const
@@ -465,6 +512,11 @@ bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 		return true;
 	if (player != 0)
 		return false;
+#if HOMM4_FIX_BUGS
+	// An army that waits for its hero comes here a second time.
+	if (pass != 0)
+		return false;
+#endif
 
 	int number = (m_number << 8) + m_fraction;
 

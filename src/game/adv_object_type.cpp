@@ -227,6 +227,10 @@ namespace
 		                                    k_major_subtype_properties_array);
 	}
 
+	// The scenery of the map: animals, plants, rocks, water and the like. Fifteen of the kinds
+	// have a second keyword for the ground they stand on or for their look: the colour of a
+	// flower, the sort of a tree, eleven fields of crops on grass and ten on snow. The kinds
+	// stand roughly by the alphabet up to "waterfall"; four more follow behind it.
 	t_adv_object_type_properties get_decorative_properties()
 	{
 		static t_minor const k_cattail_properties_array[] = {
@@ -684,6 +688,9 @@ namespace
 		                                    k_random_artifact_level_count, k_major_subtype_properties_array);
 	}
 
+	// The dwellings on the map, one for each creature. The number of a row is the number of the
+	// creature, so the rows stand as the creatures do: by the alphabet up to the zombie, but for
+	// venom_spawn and berserker, and with eight more behind it.
 	t_adv_object_type_properties get_creature_dwelling_properties()
 	{
 		static t_major const k_major_subtype_properties_array[] = {

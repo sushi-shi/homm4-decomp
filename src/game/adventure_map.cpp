@@ -806,6 +806,10 @@ void t_adventure_map::remove_object(unsigned int const& global_id)
 
 namespace
 {
+	// Reads the objects of a map with their places. A flag tells an army from an object that
+	// stands, which is made from the name of its model; from version 14 the type follows the name
+	// and must be the type of that model, or the map is refused. An army of a map before version
+	// 5 is skipped, and before version 4 no object has data of its own.
 	bool read_objects(std::streambuf& stream, t_object_position_list& objects, t_progress_handler* handler, int version)
 	{
 		int                  count = get<unsigned long>(stream);
@@ -2435,8 +2439,13 @@ void t_adventure_map::unstamp_object(int object_id)
 			if (footprint.is_left_edge_blocked(point, height == 0))
 				tile->change_edge_block_count(false, height == 1, -1);
 		}
+#if HOMM4_FIX_BUGS
+		if (is_ramp && !footprint.is_edge_blocked(point, false, true))
+			tile->change_ramp_open_count(false, -1);
+#else
 		if (is_ramp && !footprint.is_edge_blocked(point, false, true))
 			tile->change_ramp_open_count(false, 1);
+#endif
 	}
 	point.row = size.row;
 	for (point.column = 0; point.column < size.column; point.column++)
@@ -2454,8 +2463,13 @@ void t_adventure_map::unstamp_object(int object_id)
 			if (footprint.is_right_edge_blocked(point, height == 0))
 				tile->change_edge_block_count(true, height == 1, -1);
 		}
+#if HOMM4_FIX_BUGS
+		if (is_ramp && !footprint.is_edge_blocked(point, true, true))
+			tile->change_ramp_open_count(true, -1);
+#else
 		if (is_ramp && !footprint.is_edge_blocked(point, true, true))
 			tile->change_ramp_open_count(true, 1);
+#endif
 	}
 }
 
@@ -6339,8 +6353,26 @@ void t_adventure_map::set_next_player(t_adventure_frame* frame)
 // save are lost. See t_saved_combat::launch.
 void t_adventure_map::resume_turn(t_adventure_frame* frame)
 {
+#if HOMM4_FIX_BUGS
+	if (m_is_neutral_turn)
+	{
+		process_day_end(frame);
+		if (is_game_over())
+			return;
+		// The day that has begun needs what do_end_turn() does for its first player after
+		// set_next_player(). A player at another computer is left as before: start_saved_game()
+		// begins the playback for that one.
+		if (get_current_player().is_local())
+		{
+			get_current_player().on_begin_turn();
+			frame->do_end_turn(true);
+			return;
+		}
+	}
+#else
 	if (m_is_neutral_turn)
 		process_day_end(frame);
+#endif
 	if (is_game_over())
 		return;
 

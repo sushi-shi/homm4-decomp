@@ -426,6 +426,12 @@ inline t_new_map_item::t_new_map_item(t_new_map_dialog* dialog, t_cached_ptr<t_b
 {
 }
 
+// One line of the map list: a hidden toggle button of the list's group with every text twice,
+// black on the released image and white over a blue wash on the pressed one. The name starts at
+// its own x and ends 8 pixels before the right edge; the four number columns are all made at
+// the left edge with one width and are put in place later, by the columns of the dialog. The
+// icons of map type and difficulty are separate windows of the parent, empty for now, at the
+// line's height.
 void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group& group, t_screen_rect rect, int name_x,
                           int index, t_handler_1<int> click_handler, t_handler_1<int> double_click_handler,
                           int column_width)
@@ -530,6 +536,14 @@ void t_new_map_item::set_columns(int name_width, int size_x, int players_x, int 
 	// they are those of the maps that stood there.
 	move_column(m_difficulty_window.get(), difficulty_x, column_width, true);
 	move_column(m_map_type_window.get(), map_type_x, column_width, true);
+#if HOMM4_FIX_BUGS
+	// The pictures of a line that is not shown stay hidden.
+	if (!m_button->is_visible())
+	{
+		m_difficulty_window->set_visible(false);
+		m_map_type_window->set_visible(false);
+	}
+#endif
 }
 
 extern t_external_string const k_text_parent_folder("parent_folder");
@@ -725,7 +739,11 @@ void t_new_map_dialog::create_controls()
 	m_sort_order = k_sort_map_type;
 	// Retail bug: this button stays pressed, unlike those of the other columns, so a second click
 	// does not turn the order round.
+#if HOMM4_FIX_BUGS
+	m_name_button = new t_toggle_button(point, m_grid.get(), false);
+#else
 	m_name_button = new t_toggle_button(point, m_grid.get(), true);
+#endif
 
 	t_text_window* title = new t_text_window(get_font(40), t_screen_rect(0, 0, layer->get_width() - 8, 44),
 	                                         m_name_button.get(), k_text_map_name, t_pixel_24(0, 0, 0));
@@ -900,6 +918,11 @@ void t_new_map_dialog::read_directory(std::string const& path)
 	}
 }
 
+// Lays out the columns of the map list from the right edge leftwards: map type, allies, humans,
+// players, difficulty, size, each as wide as one column plus a dividing line, and only those
+// that are switched on. A column that is off gets an x of -100, which hides its heading and its
+// texts. The name takes all that is left, and a dividing line shows only if it does not lie
+// left of the first column.
 void t_new_map_dialog::set_columns()
 {
 	int line_width = m_vertical_lines.front()->get_width();
@@ -1129,6 +1152,10 @@ void t_new_map_dialog::scenario_details(t_button* button)
 	set_columns();
 }
 
+// Sorts the list by one column. A second click on the same column turns the whole list round,
+// folders and all, and a third sorts it upwards again. The selected map, or without one the
+// map in the top line, is looked for again by the name of its file, and the list is scrolled
+// so that it stands in the line where it stood, as far as the end of the list allows.
 void t_new_map_dialog::sort_maps(t_button* button, t_sort_order order)
 {
 	t_counted_ptr<t_new_map_file_info> selected;
@@ -1161,6 +1188,11 @@ void t_new_map_dialog::sort_maps(t_button* button, t_sort_order order)
 		std::sort(m_folder_entries.begin(), m_folder_entries.end(), t_sort_map_type());
 		break;
 	}
+#if HOMM4_FIX_BUGS
+	// The column that the player has chosen is that of the next folder, too.
+	if (button != 0)
+		m_sort_order = order;
+#endif
 	if (m_last_sort_order == order)
 	{
 		std::reverse(m_folder_entries.begin(), m_folder_entries.end());

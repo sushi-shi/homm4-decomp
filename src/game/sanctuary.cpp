@@ -142,7 +142,13 @@ void t_sanctuary::dump_visitors()
 	army->set_owner(get_owner_number());
 	army->place(*m_map, point);
 	set_owner(-1);
+#if HOMM4_FIX_BUGS
+	// Only the player whose turn it is at this computer sees the army selected.
+	if (army->is_local_human() && army->get_owner() == &m_map->get_current_player())
+		get_adventure_frame()->select_army(army);
+#else
 	get_adventure_frame()->select_army(army);
+#endif
 	get_adventure_frame()->update();
 	army->trigger_events();
 	update_state();
@@ -183,6 +189,13 @@ void t_sanctuary::left_double_click(t_mouse_event const& event, t_adventure_fram
 		return;
 	if (empty())
 		return;
+#if HOMM4_FIX_BUGS
+	if (frame != 0 && !frame->can_act())
+	{
+		ok_dialog(frame->get_cannot_act_text(), true, "", true);
+		return;
+	}
+#endif
 	if (!yes_no_dialog(get_text("exit"), false, false))
 		return;
 	dump_visitors();

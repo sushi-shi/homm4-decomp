@@ -49,14 +49,22 @@ size_t const k_terrain_mastery_count = ELEMENTS_OF(k_terrain_masteries);
 // Retail bug: the table has a place for each terrain, not for each statistic.
 t_terrain_type get_terrain_type(t_stat_type stat)
 {
+#if HOMM4_FIX_BUGS
+	static t_terrain_type s_terrains[k_stat_type_count];
+#else
 	static t_terrain_type s_terrains[k_terrain_count];
+#endif
 	static bool           s_terrains_initialized = false;
 
 	if (!s_terrains_initialized)
 	{
 		int i;
 
+#if HOMM4_FIX_BUGS
+		for (i = 0; i < k_stat_type_count; i++)
+#else
 		for (i = 0; i < k_terrain_count; i++)
+#endif
 			s_terrains[i] = k_terrain_count;
 		for (i = 0; i < k_terrain_mastery_count; i++)
 			s_terrains[k_terrain_masteries[i].stat] = k_terrain_masteries[i].terrain;
@@ -69,14 +77,22 @@ t_terrain_type get_terrain_type(t_stat_type stat)
 // terrains the game reads behind it and finds 0, the statistic of luck.
 t_stat_type get_stat_type(t_terrain_type terrain)
 {
+#if HOMM4_FIX_BUGS
+	static t_stat_type s_stats[k_terrain_count];
+#else
 	static t_stat_type s_stats[k_stat_type_count];
+#endif
 	static bool        s_stats_initialized = false;
 
 	if (!s_stats_initialized)
 	{
 		int i;
 
+#if HOMM4_FIX_BUGS
+		for (i = 0; i < k_terrain_count; i++)
+#else
 		for (i = 0; i < k_stat_type_count; i++)
+#endif
 			s_stats[i] = k_stat_type_count;
 		for (i = 0; i < k_terrain_mastery_count; i++)
 			s_stats[k_terrain_masteries[i].terrain] = k_terrain_masteries[i].stat;

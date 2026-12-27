@@ -643,6 +643,10 @@ t_town_window::~t_town_window()
 	}
 }
 
+// The fixed buttons of the town screen. The two buttons that switch the creature detail between
+// numbers and skill icons are made only if the layout has them. Enter closes the screen, the up
+// and down arrow keys move troops between visiting army and garrison, and the lord's portrait
+// is itself the button that opens the choice of a lord.
 void t_town_window::create_buttons()
 {
 	t_screen_point         position;
@@ -977,6 +981,13 @@ t_screen_point t_town_window::get_interface_origin() const
 	return to_client(m_background->get_screen_rect().top_left());
 }
 
+// Builds the rows of troops at the bottom of the town screen. Without a visiting army the
+// garrison stands alone, moved down to the middle of the room for both rows, and the two move
+// buttons are hidden; with one the garrison is the upper row and the army the lower, their
+// selections are linked, and the army's first stack is selected if the garrison has none to
+// select. The rows are locked when the town or the army is not the local player's or the player
+// may not act now: then moving up needs the army to be the player's own, and moving down the
+// town.
 void t_town_window::create_garrison_window()
 {
 	t_screen_rect                     rect;
@@ -1249,6 +1260,11 @@ static t_external_string const k_text_view_caravans("town_view_caravans.misc");
 static t_external_string const k_text_handle_arriving_caravans("town_handle_arriving_caravans.misc");
 static t_external_string const k_text_build_all_buildings("town_build_all_buildings_cheat");
 
+// Opens the town's menu at the button. Buying a building, hiring creatures and choosing a lord
+// are always there; tavern, mage guild, blacksmith (under the name this kind of town gives it),
+// prison, transformer, seminary, university and shipyard add their item only once built, and a
+// caravan adds three. The marketplace is offered only while it is the local player's turn, and
+// the item that builds everything only when the cheat menus are shown.
 void t_town_window::town_menu(t_button* button)
 {
 	t_scroll_menu* menu = new t_scroll_menu(this);
@@ -1526,7 +1542,11 @@ void t_town_window::do_fade()
 			shadow->set_alpha(shadow->get_alpha() - 1);
 		// Retail bug: the building is gone after the first step, because the test
 		// is the wrong way round.
+#if HOMM4_FIX_BUGS
+		if (image->get_alpha() <= 0)
+#else
 		if (image->get_alpha() > 0)
+#endif
 		{
 			m_vanishing_buildings.erase(building);
 			m_building_buttons[building]->set_visible(false);
@@ -1725,6 +1745,13 @@ void t_town_window::enter_town()
 	update_nobility_display();
 }
 
+// Shows a town in the window: the first one, or another in place of the present one. On a
+// change the old garrison rows are closed and the old town brought up to date, and the visiting
+// army is the one remembered for the new town or else one found standing next to it. Only what
+// differs is loaded again: layout, highlights and building windows when the kind of town
+// changes, the backdrop when the kind or the terrain does, and the music only with the kind.
+// The first layer of the backdrop is the picture itself, set with its bottom on that of
+// "town_image"; the others lie on top of it.
 void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 {
 	t_town_type    old_type = k_town_type_count;
@@ -2011,6 +2038,13 @@ void t_town_window::display_growth_breakdown_window(t_button* button, t_town_bui
 // another player of a network game it seems to work, and with the next map all is as before.
 void t_town_window::skeleton_transformer(t_button* button)
 {
+#if HOMM4_FIX_BUGS
+	if (!m_frame->can_act())
+	{
+		ok_dialog(m_frame->get_cannot_act_text(), true, "", true);
+		return;
+	}
+#endif
 	t_counted_ptr<t_skeleton_transformer_window> window
 		= new t_skeleton_transformer_window(this, m_town, m_army.get());
 
@@ -2030,8 +2064,16 @@ void t_town_window::on_close()
 // is seen there only after the next change of the garrison or when the town is opened again.
 void t_town_window::prison(t_button* button)
 {
+#if HOMM4_FIX_BUGS
+	if (m_frame->can_act() && same_team(m_town->get_owner(), &m_town->get_map()->get_local_player()))
+	{
+		m_town->free_prisoners();
+		update_creature_windows();
+	}
+#else
 	if (m_frame->can_act() && same_team(m_town->get_owner(), &m_town->get_map()->get_local_player()))
 		m_town->free_prisoners();
+#endif
 
 	t_counted_ptr<t_town_prison_window> window = new t_town_prison_window(m_town, m_frame, this);
 
@@ -2166,6 +2208,11 @@ static t_external_string const k_town_mana_vortex_initial("mana_vortex.initial.t
 static t_external_string const k_town_mana_vortex_accepted("mana_vortex.accepted.town");
 static t_external_string const k_town_mana_vortex_not_owner("mana_vortex.not_owner.town");
 
+// The mana vortex of the town was clicked. The reasons against it come in this order: it is
+// used up for some more days, the player cannot act now, the town is not the local player's,
+// neither the garrison nor the visiting army has anyone (then the building is only described),
+// they have no hero, or every hero has twice the maximum of spell points or more. Otherwise
+// the dialog offers the heroes below that mark, and if it is confirmed the vortex is used up.
 void t_town_window::mana_vortex(t_button* button)
 {
 	t_creature_array         garrison_creatures;
@@ -2465,8 +2512,16 @@ void t_town_window::choose_lord()
 
 	t_counted_ptr<t_dialog_choose_lord> dialog = new t_dialog_choose_lord(heroes, m_town, this);
 
+#if HOMM4_FIX_BUGS
+	if (dialog->run_modal() != 0)
+	{
+		update_nobility_display();
+		set_dwelling_icons();
+	}
+#else
 	if (dialog->run_modal() != 0)
 		update_nobility_display();
+#endif
 }
 
 t_counted_ptr<t_army> t_town_window::get_trading_army(t_town* town)
@@ -2574,9 +2629,22 @@ void t_town_window::caravan_view()
 
 // Retail bug: the arrows to the left and right do not know which row the mouse has chosen. After a
 // click on a creature of the visiting army they go on in the garrison.
+#if HOMM4_FIX_BUGS
+static bool has_creatures(t_creature_array_window* window)
+{
+	return window != 0 && window->get_army() != 0 && !window->get_army()->empty();
+}
+#endif
+
 bool t_town_window::key_down(t_key_event event)
 {
 	assert(m_town != 0);
+#if HOMM4_FIX_BUGS
+	// While a creature hangs on the mouse the window takes no key, as its buttons take no click.
+	// The place that the creature came from stays free for it.
+	if (get_drag_object() != 0)
+		return true;
+#endif
 	if (event.check_key_event(g_chat_key))
 	{
 		t_counted_ptr<t_chat_processor> processor = m_frame->get_chat_processor();
@@ -2656,6 +2724,24 @@ bool t_town_window::key_down(t_key_event event)
 	{
 		if (g_game_keys[k_game_key_right])
 		{
+#if HOMM4_FIX_BUGS
+			// The row that holds the selection is the one that the keys go on in, whoever chose
+			// it, and a row without creatures is passed over.
+			m_army_is_selected = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
+			if (m_army_is_selected)
+			{
+				if (m_army_window->select_next() && has_creatures(m_garrison_window.get()))
+				{
+					m_army_is_selected = false;
+					m_garrison_window->select_first_valid(0, false);
+				}
+			}
+			else if (m_garrison_window->select_next() && has_creatures(m_army_window.get()))
+			{
+				m_army_is_selected = true;
+				m_army_window->select_first_valid(0, false);
+			}
+#else
 			if (m_army_window != 0 && m_army_is_selected)
 			{
 				if (m_army_window->select_next())
@@ -2669,6 +2755,7 @@ bool t_town_window::key_down(t_key_event event)
 				m_army_is_selected = true;
 				m_army_window->select_first_valid(0, false);
 			}
+#endif
 		}
 		return true;
 	}
@@ -2676,6 +2763,22 @@ bool t_town_window::key_down(t_key_event event)
 	{
 		if (g_game_keys[k_game_key_left])
 		{
+#if HOMM4_FIX_BUGS
+			m_army_is_selected = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
+			if (m_army_is_selected)
+			{
+				if (m_army_window->select_prev() && has_creatures(m_garrison_window.get()))
+				{
+					m_army_is_selected = false;
+					m_garrison_window->select_first_valid(t_creature_array::k_size - 1, true);
+				}
+			}
+			else if (m_garrison_window->select_prev() && has_creatures(m_army_window.get()))
+			{
+				m_army_is_selected = true;
+				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
+			}
+#else
 			if (m_army_window != 0 && m_army_is_selected)
 			{
 				if (m_army_window->select_prev())
@@ -2689,6 +2792,7 @@ bool t_town_window::key_down(t_key_event event)
 				m_army_is_selected = true;
 				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
 			}
+#endif
 		}
 		return true;
 	}

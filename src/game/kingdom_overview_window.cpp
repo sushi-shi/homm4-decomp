@@ -210,6 +210,10 @@ void t_center_map_window::center_view(t_screen_point point)
 	m_adventure_map_window->center_view(point);
 }
 
+// Builds the kingdom overview of a player, centred in the parent. Each resource shows what the
+// kingdom owns and, as "amount/day", what it earns on the present day, both shortened to fit; a
+// right click on its icon gives the text of that income. The lists of armies, heroes and towns
+// are all built here, and the window opens on the towns.
 t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventure_frame* frame, t_player* player)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame)
 {
@@ -327,6 +331,10 @@ void t_kingdom_overview_window::create_army_list_screen()
 	m_army_highlight = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_army_list_window);
 }
 
+// One row of the army list: the leader's portrait, the seven creature slots, in which stacks
+// can be dragged only if the player may act now, and a small map of the army's level with a
+// marker on its tile. Every row is made at the place of "army_1". Portrait and small map share
+// the click that selects the army; only the portrait has a double click.
 void t_kingdom_overview_window::create_army_frame(t_army* army, int index)
 {
 	t_screen_point         origin(0, 0);
@@ -478,6 +486,25 @@ void t_kingdom_overview_window::show_army_list_screen(int position)
 		else
 			m_army_frames[i]->set_visible(false);
 	}
+#if HOMM4_FIX_BUGS
+	// The frame of the selection goes with its army, and is hidden while the army is out of sight.
+	if (m_army_highlight != 0)
+	{
+		int row = m_selected_army - position;
+
+		if (row >= 0 && row < k_visible_armies && m_selected_army < m_army_frames.size())
+		{
+			t_screen_point offset = m_army_layout->find("army_frame_highlight")->get_rect().top_left()
+			                      - m_army_layout->find("army_1")->get_rect().top_left();
+
+			offset += m_army_layout->find(format_string("army_%d", row + 1))->get_rect().top_left();
+			m_army_highlight->move(offset);
+			m_army_highlight->set_visible(true);
+		}
+		else
+			m_army_highlight->set_visible(false);
+	}
+#endif
 
 	int limit = 0;
 
@@ -488,8 +515,18 @@ void t_kingdom_overview_window::show_army_list_screen(int position)
 		m_scrollbar->set_limits(0, limit);
 		m_scrollbar->set_visible(true);
 	}
+#if HOMM4_FIX_BUGS
+	else
+	{
+		// The scrollbar belongs to this list now, also while it is not shown.
+		m_scrollbar->set_handler(bound_handler(*this, &t_kingdom_overview_window::army_list_scrollbar_move));
+		m_scrollbar->set_limits(0, 0);
+		m_scrollbar->set_visible(false);
+	}
+#else
 	else
 		m_scrollbar->set_visible(false);
+#endif
 }
 
 void t_kingdom_overview_window::hide_army_list_screen()
@@ -675,6 +712,10 @@ void t_kingdom_overview_window::create_hero_list_screen()
 		hero_portrait_clicked(0, 0);
 }
 
+// One row of the hero list, made at the place of "hero_1": the portrait with the biography on
+// right click, the name and the hero's primary skills as icons of 52 pixels, as many as the
+// layout has rows for. The toggle button around the portrait only shows the selection and takes
+// no clicks. The position passed in is kept beside the row.
 void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_point_2d position, int index)
 {
 	t_screen_rect         portrait_rect = m_hero_layout->find("hero_portrait")->get_rect();
@@ -889,8 +930,18 @@ void t_kingdom_overview_window::show_hero_list_screen(int position)
 		m_scrollbar->set_limits(0, limit);
 		m_scrollbar->set_visible(true);
 	}
+#if HOMM4_FIX_BUGS
+	else
+	{
+		// The scrollbar belongs to this list now, also while it is not shown.
+		m_scrollbar->set_handler(bound_handler(*this, &t_kingdom_overview_window::hero_list_scrollbar_move));
+		m_scrollbar->set_limits(0, 0);
+		m_scrollbar->set_visible(false);
+	}
+#else
 	else
 		m_scrollbar->set_visible(false);
+#endif
 }
 
 void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creature_array* army)
@@ -900,8 +951,13 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 	int         artifact_damage = get_artifact_damage(*hero, is_ranged);
 
 	// Retail bug: the damage is that of a hero of level 0 or 1, for a flag is taken for the level.
+#if HOMM4_FIX_BUGS
+	int damage_low = hero->get_damage_low() + artifact_damage;
+	int damage_high = hero->get_damage_high() + artifact_damage;
+#else
 	int damage_low = hero->get_damage_low(is_ranged) + artifact_damage;
 	int damage_high = hero->get_damage_high(is_ranged) + artifact_damage;
+#endif
 
 	m_damage_text->set_text(format_string("%i-%i", damage_low, damage_high));
 	if (hero->get_wounds() > 0)
@@ -912,7 +968,11 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 	m_spell_points_text->set_text(format_string("%i", hero->get_spell_points()));
 	// Retail bug: shows what the hero is worth to an enemy, 100 for each level and 100 more, where
 	// the other windows show the experience.
+#if HOMM4_FIX_BUGS
+	m_experience_text->set_text(format_string("%i", hero->get_experience()));
+#else
 	m_experience_text->set_text(format_string("%i", hero->get_experience_value(-1)));
+#endif
 
 	std::string help;
 	int         needed_experience = hero->get_experience_needed_for_next_level();
@@ -1129,8 +1189,18 @@ void t_kingdom_overview_window::show_town_list_screen(int position)
 		m_scrollbar->set_limits(0, limit);
 		m_scrollbar->set_visible(true);
 	}
+#if HOMM4_FIX_BUGS
+	else
+	{
+		// The scrollbar belongs to this list now, also while it is not shown.
+		m_scrollbar->set_handler(bound_handler(*this, &t_kingdom_overview_window::town_list_scrollbar_move));
+		m_scrollbar->set_limits(0, 0);
+		m_scrollbar->set_visible(false);
+	}
+#else
 	else
 		m_scrollbar->set_visible(false);
+#endif
 }
 
 void t_kingdom_overview_window::town_list_scrollbar_move(t_scrollbar* scrollbar, int position)
@@ -1253,7 +1323,12 @@ void t_kingdom_overview_window::hero_portrait_clicked(t_button* button, int inde
 
 	t_adventure_map* map = m_frame->get_map();
 
+#if HOMM4_FIX_BUGS
+	// Only a click of the player moves the map, not the choice of a hero that the window makes.
+	if (button != 0 && m_hero_positions[index].row != -1 && m_hero_positions[index].column != -1)
+#else
 	if (m_hero_positions[index].row != -1 && m_hero_positions[index].column != -1)
+#endif
 	{
 		t_screen_point point = map->get_screen_point(m_hero_positions[index]);
 

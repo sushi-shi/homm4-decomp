@@ -149,6 +149,12 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 	selected_heroes = dialog->get_selected_heroes();
 	display_skill(t_skill(m_skill, k_mastery_basic), frame, selected_heroes,
 	              replace_keywords(get_text("accept"), m_skill, k_mastery_basic));
+#if HOMM4_FIX_BUGS
+	// The new skill can make another class of a hero. The player is told, as at an altar; a hero
+	// of the computer has the class from the lines above.
+	for (i = 0; i < selected_heroes.size(); i++)
+		selected_heroes[i]->update_class(army->get_owner());
+#endif
 }
 
 std::string t_beastmaster_hut::get_balloon_help() const

@@ -132,6 +132,11 @@ void t_drop_target::mouse_leaving(t_window* old_window, t_window* new_window, t_
 {
 	t_drag_creature* creature = dynamic_cast<t_drag_creature*>(get_drag_object());
 
+#if HOMM4_FIX_BUGS
+	// The ring of the selection stays lit.
+	if (m_window->get_selected_slot() == m_slot)
+		return;
+#endif
 	if (creature != 0 && m_window->is_valid_drag_drop(creature, m_slot))
 		m_window->set_highlight(m_slot, false);
 }
@@ -362,6 +367,10 @@ int t_creature_array_window::get_frame_height() const
 	return m_windows[0].m_ring->get_height();
 }
 
+// Refreshes the seven slots from the army. A hero shows health and mana bars and "name, hit points,
+// spell points" in the balloon, creatures show their count, shortened to fit. In divide mode only
+// stacks of two or more get the divide cursor. A selection left on an emptied slot is dropped,
+// except while dragging.
 void t_creature_array_window::update(bool dragging)
 {
 	std::string text;
@@ -588,8 +597,24 @@ bool t_creature_array_window::select_next()
 
 	if (m_army == 0)
 		return false;
+#if HOMM4_FIX_BUGS
+	// Without a selection the search begins with the first place. An empty row counts as its end.
+	if (m_selected_slot < 0)
+	{
+		for (int first = 0; first < t_creature_array::k_size; first++)
+		{
+			if ((*m_army)[first].get_number() > 0)
+			{
+				select_creature(first);
+				return false;
+			}
+		}
+		return true;
+	}
+#else
 	if (m_selected_slot < 0)
 		m_selected_slot = 0;
+#endif
 
 	int i;
 	int slot = 0;
@@ -613,8 +638,24 @@ bool t_creature_array_window::select_prev()
 
 	if (m_army == 0)
 		return false;
+#if HOMM4_FIX_BUGS
+	// Without a selection the search begins with the last place.
+	if (m_selected_slot < 0)
+	{
+		for (int last = t_creature_array::k_size - 1; last >= 0; last--)
+		{
+			if ((*m_army)[last].get_number() > 0)
+			{
+				select_creature(last);
+				return false;
+			}
+		}
+		return true;
+	}
+#else
 	if (m_selected_slot < 0)
 		m_selected_slot = 0;
+#endif
 
 	int i;
 	int slot = 0;
@@ -712,7 +753,11 @@ void t_creature_array_window::add(t_counted_ptr<t_creature_stack> stack, int slo
 			// Retail bug: this is the movement of a whole day; what dest has left is meant. So
 			// creatures without movement that a rested one joins get the price of the step for
 			// nothing when they go to the other army.
+#if HOMM4_FIX_BUGS
+			int new_charge = dest.get_raw_adventure_movement_left() + charge - stack->get_raw_adventure_movement_left();
+#else
 			int new_charge = dest.get_raw_adventure_movement() + charge - stack->get_raw_adventure_movement_left();
+#endif
 
 			if (new_charge < 0)
 				new_charge = 0;
@@ -970,6 +1015,10 @@ void t_creature_array_window::merge(t_creature_array_window* other, bool take_cr
 			cost = get_transfer_cost(other_army[i], other_army);
 		// Retail bug: a dead hero without movement stays behind. accept_creature_drag() lets the
 		// dead go for nothing. swap() has the same.
+#if HOMM4_FIX_BUGS
+		if (other_army[i].is_dead())
+			cost = 0;
+#endif
 		if (other_army[i].get_raw_adventure_movement_left() < cost)
 			continue;
 
@@ -1036,6 +1085,11 @@ void t_creature_array_window::swap(t_creature_array_window* other)
 				cost = -other->m_windows[i].m_transfer_charge;
 			else
 				cost = get_transfer_cost(other_army[i], other_army);
+#if HOMM4_FIX_BUGS
+			// The dead go for nothing, as when they are dragged.
+			if (other_army[i].is_dead())
+				cost = 0;
+#endif
 			if (other_army[i].get_raw_adventure_movement_left() < cost)
 				continue;
 		}
@@ -1045,6 +1099,10 @@ void t_creature_array_window::swap(t_creature_array_window* other)
 				other_cost = -m_windows[i].m_transfer_charge;
 			else
 				other_cost = other->get_transfer_cost(army[i], army);
+#if HOMM4_FIX_BUGS
+			if (army[i].is_dead())
+				other_cost = 0;
+#endif
 			if (army[i].get_raw_adventure_movement_left() < other_cost)
 				continue;
 		}

@@ -20,6 +20,10 @@ enum
 	k_reserved = 0xe0
 };
 
+// Opens a compressing stream on top of another one. With compression the buffer is split in two
+// halves, pending input and deflate's output, and a ten byte .gz header goes to the stream at once
+// (raw deflate, no zlib header); uncompressed, the whole buffer holds input and no header is
+// written. An unknown compression value gets the default level.
 t_deflate_filter::t_deflate_filter(std::streambuf& stream, long compression)
 	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, 0, 0)), m_is_open(false)
 {

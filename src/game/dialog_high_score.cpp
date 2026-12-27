@@ -220,7 +220,16 @@ void t_high_score_dialog::t_impl::initialize()
 	show_scores(true);
 	// Retail bug: with a new result that is not the best of all this moves the bar, and
 	// scrollbar_move() ends the editing of the name, which show_scores() has just begun.
+#if HOMM4_FIX_BUGS
+	int old_position = m_scrollbar->get_position();
+
 	m_scrollbar->set_position(m_position);
+	// The bar has moved and its handler has shown the list without the editing. Begin it anew.
+	if (m_scrollbar->get_position() != old_position)
+		show_scores(true);
+#else
+	m_scrollbar->set_position(m_position);
+#endif
 }
 
 void t_high_score_dialog::t_impl::player_name_change(t_text_edit_window* window)
@@ -243,6 +252,11 @@ void t_high_score_dialog::t_impl::campaign_clicked(t_button* button)
 // Retail bug: a new name gets into the file only with the key Enter. This button drops it.
 void t_high_score_dialog::t_impl::ok_clicked(t_button* button)
 {
+#if HOMM4_FIX_BUGS
+	// As the Enter key does.
+	store_player_name();
+	write_high_scores_file(m_high_scores);
+#endif
 	m_dialog->close();
 }
 

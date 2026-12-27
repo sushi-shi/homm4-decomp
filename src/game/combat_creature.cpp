@@ -88,6 +88,12 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield)
 	initialize();
 }
 
+// Puts a stack of an army on the battlefield. It brings its wounds, its spells and its morale,
+// to which the army adds its part for the alignment of the stack; the attacker looks to the
+// northeast and the defender to the southwest. It prefers to shoot, else to strike and return,
+// else to fight hand to hand, and a creature whose own spell is no curse prefers to cast it.
+// A hero's default spell is the highest damage spell for one target that the hero knows and
+// can pay, and without such a one the highest other spell for one target.
 t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stack* stack, int place, t_creature_array const* army,
                                      double scale, bool defender)
 	: t_combat_actor(&battlefield, stack->get_combat_model(scale), k_combat_actor_action_wait, k_direction_northeast),
@@ -2181,6 +2187,11 @@ static bool check_water(t_combat_creature const& creature)
 
 			t_battlefield_cell const& battlefield_cell = battlefield.get_cell(point);
 
+#if HOMM4_FIX_BUGS
+			// The bridge of the gate lies over the moat, and the search for ways knows it.
+			if (battlefield_cell.has_gate())
+				continue;
+#endif
 			if (battlefield_cell.is_quicksand() || battlefield_cell.get_terrain_type() == k_terrain_river)
 				return true;
 		}

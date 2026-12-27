@@ -120,6 +120,12 @@ t_window* t_button::get_child(t_screen_point point, bool even_if_hidden)
 // too. See t_adventure_frame::end_turn_click().
 bool t_button::key_down(t_key_event event)
 {
+#if HOMM4_FIX_BUGS
+	// A hidden button leaves the key to the others. Where two buttons share a key and one of
+	// them shows at a time, the one in sight gets it.
+	if (!is_visible())
+		return false;
+#endif
 	if (m_is_pressed || m_is_disabled)
 		return false;
 	if (check_hotkeys(m_hotkeys, event))
@@ -295,6 +301,12 @@ void t_button::set_pressed(bool pressed)
 	set_image();
 }
 
+// Writes the text, centred, on every picture that the button has: on the disabled one in its
+// own colour, on the two highlighted ones in the highlighted colour, on the released and the
+// pressed one in the plain colour. A picture whose bitmaps give a rectangle for the text gets
+// it there in a font as high as the rectangle. A picture without one takes over the rectangle
+// and the font of the picture before it, and the first starts with the whole released picture
+// and the font of the caller, which is changed along the way.
 void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_pixel_24 const& color,
                         t_pixel_24 const& highlighted_color, t_pixel_24 const& disabled_color, bool has_drop_shadow,
                         t_pixel_24 const& drop_shadow_color)

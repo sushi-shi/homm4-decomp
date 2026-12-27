@@ -24,6 +24,12 @@ namespace
 	typedef t_texture_ptr_vector*       t_terrain_texture_ptr_array[k_terrain_count];
 	typedef t_texture_ptr_vector        t_road_texture_ptr_array[k_road_type_count - 1];
 
+	// Which texture files each terrain is drawn from. The nine grounds, water to subterranean, have
+	// two subtypes of two textures each, "name.subtype.number". The three rivers have one subtype
+	// of two textures, "river.name.number". Of the magic grounds "magic.all", "magic.life" and
+	// "magic.order" are single textures, death, chaos and nature have two, and the last terrain
+	// takes "special.personal_combat.1" and ".2". No file is opened here: a texture is loaded when
+	// it is first asked for.
 	t_terrain_texture_info_array& get_terrain_texture_info_array()
 	{
 		static t_texture_file_cache g_water_1_1_cache("water.1.1");
@@ -190,6 +196,9 @@ namespace
 		return k_terrain_texture_info_array[type][subtype];
 	}
 
+	// The textures already loaded, by terrain, subtype and number. The first call gives every
+	// subtype as many empty places as the table above has textures for it; get_metatile_texture()
+	// fills a place when that texture is first wanted and then keeps it loaded.
 	t_terrain_texture_ptr_array& get_terrain_texture_ptr_array()
 	{
 		static t_texture_ptr_vector water_texture_ptr_array[2];

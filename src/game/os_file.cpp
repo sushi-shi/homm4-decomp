@@ -32,6 +32,9 @@ bool t_os_file::open(char const* name, char const* mode)
 	close();
 	file_name = name;
 	assert(name != 0 && mode != 0);
+#if HOMM4_FIX_BUGS
+	access = 0;
+#endif
 	if (strstr(mode, "r"))
 		access = GENERIC_READ;
 	if (strstr(mode, "w"))

@@ -79,7 +79,11 @@ void t_script_material_action::execute(t_script_context_town const& context,
 void t_script_material_action::execute(t_script_context_object const& context,
                                        t_counted_ptr<t_script_action_execution_context>& execution) const
 {
+#if HOMM4_FIX_BUGS
+	t_player* player = select_player_by_target(get_target(), context.adventure_map, context.object, 0, 0);
+#else
 	t_player* player = select_player_by_target(get_target(), context.adventure_map, 0, 0, 0);
+#endif
 
 	if (player != 0)
 		player->gain(m_materials);

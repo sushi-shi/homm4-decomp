@@ -181,6 +181,11 @@ void t_army_dialog_base::get_transfer_costs(int& creature_cost, int& army_cost) 
 	army_cost = 0;
 }
 
+// The ring of slots for the creatures that the dialog is about, and below it one for a second
+// army if there is one. Alone, the ring takes the single layout, moves down by half of the room
+// left under it, and the buttons that move a stack between the rings are hidden. With two, the
+// button upwards is a tombstone if the lower army has only dead; the one downwards is a
+// tombstone if the upper creatures are all dead, and else differs by whether they are an army.
 void t_army_dialog_base::create_creature_windows()
 {
 	t_screen_point                    origin(0, 0);
@@ -327,6 +332,10 @@ t_toggle_button* t_army_dialog_base::create_toggle_button(std::string const& nam
 	return button;
 }
 
+// The icons of the statistics, each at its layer in the bitmaps of the dialog. The four for
+// attack and defense take their help from the block of the army screen, the others from the
+// shared block. Then the windows for morale and luck, the portrait, which is a button, the
+// icons of artifacts and skills, and the scrollbar, which starts without a range.
 void t_army_dialog_base::create_icons()
 {
 	t_screen_point         origin(0, 0);
@@ -393,6 +402,11 @@ void t_army_dialog_base::create_icons()
 	m_scrollbar->set_handler(bound_handler(*this, &t_army_dialog_base::scrollbar_move));
 }
 
+// The buttons of the dialog and their keys: Enter closes, the three formations, dismissing and
+// the spellbook have keys from the texts of the game, and the arrow keys up and down move a
+// stack between the two armies. Each of these two moves has its looks on one spot (plain,
+// tombstone, and downwards also garrison), as the potions have their two buttons; which of
+// them shows depends on the state of the dialog.
 void t_army_dialog_base::create_buttons()
 {
 	t_screen_rect       rect;
@@ -627,6 +641,11 @@ void t_army_dialog_base::create_skill_icons()
 
 static int const k_statistic_font_size = 14; // of the spell points and all that follows them
 
+// The text windows for the name, the class and the statistics, black with a light grey shadow,
+// each in the rectangle of its layer. Name and class are 16 high, the text of a creature 20 and
+// the statistics 14; experience, morale and luck take the height of their rectangle as the size
+// of the font. Class, spell points and experience show only for a hero, the creature's text
+// only without one.
 void t_army_dialog_base::create_text_boxes()
 {
 	t_screen_rect rect;
@@ -885,8 +904,17 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 			return;
 		else
 		{
+#if HOMM4_FIX_BUGS
+			// The scrollbar goes back to the top with the backpack.
+			if (army != m_selected_army || slot != m_selected_slot)
+			{
+				m_backpack_offset = 0;
+				m_scrollbar->set_position(0);
+			}
+#else
 			if (army != m_selected_army || slot != m_selected_slot)
 				m_backpack_offset = 0;
+#endif
 			m_selected_army = army;
 			m_selected_slot = slot;
 			m_selected_window = window;
@@ -1116,6 +1144,9 @@ void t_army_dialog_base::set_artifact_icons(t_creature_stack& stack)
 	else
 	{
 		m_backpack_offset = 0;
+#if HOMM4_FIX_BUGS
+		m_scrollbar->set_position(0);
+#endif
 		m_scrollbar->set_visible(false);
 	}
 	if (hero != 0)
@@ -1405,8 +1436,21 @@ void t_army_dialog_base::scrollbar_move(t_scrollbar* scrollbar, int position)
 // Retail bug: the keys work while a creature hangs on the mouse. If the space key, or the key of a
 // button that moves the creatures, fills the place that it came from, it is lost when it is dropped
 // where it cannot stay.
+#if HOMM4_FIX_BUGS
+static bool has_creatures(t_creature_array_window* window)
+{
+	return window != 0 && window->get_army() != 0 && !window->get_army()->empty();
+}
+#endif
+
 bool t_army_dialog_base::key_down(t_key_event event)
 {
+#if HOMM4_FIX_BUGS
+	// While a creature or an artifact hangs on the mouse the window takes no key, as its buttons
+	// take no click. The place that the thing came from stays free for it.
+	if (get_drag_object() != 0)
+		return true;
+#endif
 	if (event.check_key_event(' '))
 	{
 		t_adventure_map* map = m_frame->get_map();
@@ -1421,6 +1465,24 @@ bool t_army_dialog_base::key_down(t_key_event event)
 	{
 		if (g_game_keys[k_game_key_right])
 		{
+#if HOMM4_FIX_BUGS
+			// The row that holds the selection is the active one, whoever chose it, and a row
+			// without creatures is passed over.
+			m_army_is_active = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
+			if (m_army_is_active)
+			{
+				if (m_army_window->select_next() && has_creatures(m_creature_window.get()))
+				{
+					m_army_is_active = false;
+					m_creature_window->select_first_valid(0, false);
+				}
+			}
+			else if (m_creature_window->select_next() && has_creatures(m_army_window.get()))
+			{
+				m_army_is_active = true;
+				m_army_window->select_first_valid(0, false);
+			}
+#else
 			if (m_army_is_active && m_army_window != 0)
 			{
 				if (m_army_window->select_next())
@@ -1434,6 +1496,7 @@ bool t_army_dialog_base::key_down(t_key_event event)
 				m_army_is_active = true;
 				m_army_window->select_first_valid(0, false);
 			}
+#endif
 		}
 		return true;
 	}
@@ -1441,6 +1504,22 @@ bool t_army_dialog_base::key_down(t_key_event event)
 	{
 		if (g_game_keys[k_game_key_left])
 		{
+#if HOMM4_FIX_BUGS
+			m_army_is_active = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
+			if (m_army_is_active)
+			{
+				if (m_army_window->select_prev() && has_creatures(m_creature_window.get()))
+				{
+					m_army_is_active = false;
+					m_creature_window->select_first_valid(t_creature_array::k_size - 1, true);
+				}
+			}
+			else if (m_creature_window->select_prev() && has_creatures(m_army_window.get()))
+			{
+				m_army_is_active = true;
+				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
+			}
+#else
 			if (m_army_is_active && m_army_window != 0)
 			{
 				if (m_army_window->select_prev())
@@ -1454,6 +1533,7 @@ bool t_army_dialog_base::key_down(t_key_event event)
 				m_army_is_active = true;
 				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
 			}
+#endif
 		}
 		return true;
 	}

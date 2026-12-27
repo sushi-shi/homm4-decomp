@@ -40,6 +40,10 @@ public:
 	}
 
 	void               export_text(std::ostream& stream) const;
+	t_materials& get_materials()
+	{
+		return m_materials;
+	}
 	t_materials const& get_materials() const
 	{
 		return m_materials;

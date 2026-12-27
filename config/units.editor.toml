@@ -351,6 +351,11 @@ source = "src/campaign_editor/edit_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_army"
+source = "src/campaign_editor/edit_army.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_conservatory"
 source = "src/campaign_editor/edit_conservatory.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -628,6 +633,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_placed_event_trigger"
 source = "src/campaign_editor/editor_placed_event_trigger.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_player_name"
+source = "src/campaign_editor/editor_player_name.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

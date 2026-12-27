@@ -27,6 +27,11 @@ class t_timed_event_listbox_client
 public:
 	virtual bool can_drop(t_timed_event_listbox& listbox, int source, int destination) = 0;
 	virtual void on_drop(t_timed_event_listbox& listbox, int source, int destination) = 0;
+
+protected:
+	~t_timed_event_listbox_client()
+	{
+	}
 }; // SIZE(t_timed_event_listbox_client, 0x4)
 
 class t_timed_event_listbox : public t_drag_listbox
@@ -94,6 +99,7 @@ protected:
 
 private:
 	void fill_list();
+	void move_event(int source, int destination);
 
 	t_script_context                   m_script_context;
 	t_edit_script_context_info const&  m_context;
@@ -129,20 +135,31 @@ template <class t_event>
 void t_timed_event_list_dialog<t_event>::on_drop(t_timed_event_listbox& listbox, int source, int destination)
 {
 	std::string text = get_item_text(*m_event_list, source);
-	int         i;
 
 	m_event_list->DeleteString(source);
 	insert_item(*m_event_list, destination, text, 0);
 	m_event_list->SetCurSel(destination);
+	move_event(source, destination);
+}
+
+template <class t_event>
+void t_timed_event_list_dialog<t_event>::move_event(int source, int destination)
+{
 	if (destination < source)
 	{
-		for (i = source; i > destination; i--)
-			m_events[i - 1].swap(m_events[i]);
+		do
+		{
+			m_events[source - 1].swap(m_events[source]);
+			source--;
+		} while (source > destination);
 	}
 	else
 	{
-		for (i = source; i < destination; i++)
-			m_events[i + 1].swap(m_events[i]);
+		do
+		{
+			m_events[source + 1].swap(m_events[source]);
+			source++;
+		} while (source < destination);
 	}
 }
 
@@ -165,7 +182,7 @@ BOOL t_timed_event_list_dialog<t_event>::OnInitDialog()
 	fill_list();
 	m_edit_button.EnableWindow(false);
 	m_remove_button.EnableWindow(false);
-	m_remove_all_button.EnableWindow(m_events.size() > 0);
+	m_remove_all_button.EnableWindow(!m_events.empty());
 	return result;
 }
 
@@ -192,32 +209,23 @@ void t_timed_event_list_dialog<t_event>::on_edit_clicked()
 	t_event& event = m_events[index];
 	int      old_day = event.get_first_occurrence();
 
-	if (!edit_event(this, event, m_script_context, m_context))
-		return;
+	if (edit_event(this, event, m_script_context, m_context))
+	{
+		int new_index;
 
-	int new_index = index;
-	int i;
-
-	if (event.get_first_occurrence() != old_day)
-	{
-		new_index = std::upper_bound(m_events.begin(), m_events.end(), event, t_timed_event_less()) - m_events.begin();
-		if (new_index > index)
-			new_index--;
-	}
-	m_event_list->DeleteString(index);
-	insert_item(*m_event_list, new_index, get_description(event), 0);
-	m_event_list->SetCurSel(new_index);
-	if (new_index == index)
-		return;
-	if (new_index < index)
-	{
-		for (i = index; i > new_index; i--)
-			m_events[i - 1].swap(m_events[i]);
-	}
-	else
-	{
-		for (i = index; i < new_index; i++)
-			m_events[i + 1].swap(m_events[i]);
+		if (event.get_first_occurrence() != old_day)
+		{
+			new_index = std::upper_bound(m_events.begin(), m_events.end(), event, t_timed_event_less()) - m_events.begin();
+			if (new_index > index)
+				new_index--;
+		}
+		else
+			new_index = index;
+		m_event_list->DeleteString(index);
+		insert_item(*m_event_list, new_index, get_description(event), 0);
+		m_event_list->SetCurSel(new_index);
+		if (new_index != index)
+			move_event(index, new_index);
 	}
 }
 
@@ -246,17 +254,17 @@ void t_timed_event_list_dialog<t_event>::on_remove_clicked()
 
 	m_event_list->DeleteString(index);
 	m_events.erase(m_events.begin() + index);
-	if (m_events.empty())
-	{
-		m_edit_button.EnableWindow(false);
-		m_remove_button.EnableWindow(false);
-		m_remove_all_button.EnableWindow(false);
-	}
-	else
+	if (!m_events.empty())
 	{
 		if (index >= m_events.size())
 			index--;
 		m_event_list->SetCurSel(index);
+	}
+	else
+	{
+		m_edit_button.EnableWindow(false);
+		m_remove_button.EnableWindow(false);
+		m_remove_all_button.EnableWindow(false);
 	}
 }
 

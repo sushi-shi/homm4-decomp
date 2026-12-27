@@ -109,7 +109,7 @@ BOOL t_named_event_list_dialog<t_event>::OnInitDialog()
 		insert_item(m_event_list, event->get_name(), 0);
 	m_edit_button.EnableWindow(false);
 	m_remove_button.EnableWindow(false);
-	m_remove_all_button.EnableWindow(m_events.size() > 0);
+	m_remove_all_button.EnableWindow(!m_events.empty());
 	return result;
 }
 
@@ -127,32 +127,41 @@ void t_named_event_list_dialog<t_event>::on_edit_clicked()
 	t_event&    event = m_events[index];
 	std::string old_name = event.get_name();
 
-	if (!edit_event(this, event, m_script_context, m_context))
-		return;
-	if (event.get_name() == old_name)
-		return;
+	if (edit_event(this, event, m_script_context, m_context) && event.get_name() != old_name)
+	{
+		int i = index;
+		int new_index;
 
-	int new_index = index;
-	int i;
-
-	if (string_insensitive_compare(event.get_name(), old_name) != 0)
-	{
-		new_index = std::upper_bound(m_events.begin(), m_events.end(), event, t_event_name_less<t_event>()) - m_events.begin();
-		if (new_index > index)
-			new_index--;
-	}
-	m_event_list.DeleteString(index);
-	insert_item(m_event_list, new_index, event.get_name(), 0);
-	m_event_list.SetCurSel(new_index);
-	if (index < new_index)
-	{
-		for (i = index; i < new_index; i++)
-			m_events[i].swap(m_events[i + 1]);
-	}
-	else
-	{
-		for (i = index; i > new_index; i--)
-			m_events[i].swap(m_events[i - 1]);
+		if (string_insensitive_compare(event.get_name(), old_name) != 0)
+		{
+			new_index = std::upper_bound(m_events.begin(), m_events.end(), event, t_event_name_less<t_event>()) - m_events.begin();
+			if (new_index > index)
+				new_index--;
+		}
+		else
+			new_index = index;
+		m_event_list.DeleteString(index);
+		insert_item(m_event_list, new_index, event.get_name(), 0);
+		m_event_list.SetCurSel(new_index);
+		if (index != new_index)
+		{
+			if (index < new_index)
+			{
+				do
+				{
+					m_events[i].swap(m_events[i + 1]);
+					i++;
+				} while (i < new_index);
+			}
+			else
+			{
+				do
+				{
+					m_events[i].swap(m_events[i - 1]);
+					i--;
+				} while (i > new_index);
+			}
+		}
 	}
 }
 
@@ -181,17 +190,17 @@ void t_named_event_list_dialog<t_event>::on_remove_clicked()
 
 	m_event_list.DeleteString(index);
 	m_events.erase(m_events.begin() + index);
-	if (m_events.empty())
-	{
-		m_edit_button.EnableWindow(false);
-		m_remove_button.EnableWindow(false);
-		m_remove_all_button.EnableWindow(false);
-	}
-	else
+	if (!m_events.empty())
 	{
 		if (index >= m_events.size())
 			index--;
 		m_event_list.SetCurSel(index);
+	}
+	else
+	{
+		m_edit_button.EnableWindow(false);
+		m_remove_button.EnableWindow(false);
+		m_remove_all_button.EnableWindow(false);
 	}
 }
 

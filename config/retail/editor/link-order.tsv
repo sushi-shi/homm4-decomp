@@ -179,7 +179,7 @@ editor_ownable_scriptable_stationary_adv_object_events_page	0x181c10	-	ours
 editor_ownable_stationary_adv_object	0x182110	-	ours
 editor_patroller	0x182160	-	ours
 editor_placed_event_trigger	0x182330	-	ours
-unit_182a50	0x182a50	-	-
+editor_player_name	0x182b20	-	ours
 editor_prison	0x182ce0	-	ours
 editor_quest_origin_site	0x1838f0	-	ours
 editor_random_altar	0x187cd0	-	ours

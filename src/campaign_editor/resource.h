@@ -25,6 +25,7 @@
 #define IDD_ARTIFACT_BACKPACK                        263
 #define IDD_ARMY_TROOPS                              264
 #define IDD_SELECT_SKILL                             270
+#define IDD_ARMY_PROPERTIES                          273
 #define IDD_HERO_EVENTS                              296
 #define IDD_HERO_TIMED_EVENT_LIST                    298
 #define IDD_GATEWAY_PROPERTIES                       319
@@ -91,7 +92,9 @@
 #define IDC_OWNER_ORANGE                             1024
 #define IDC_OWNER_PURPLE                             1025
 #define IDC_OWNER_TEAL                               1026
+#define IDC_OWNER                                    1027
 #define IDC_NAME                                     1028
+#define IDC_BOAT_TYPE                                1028
 #define IDC_ARTIFACT_LIST                            1032
 #define IDC_CREATURE_TYPE                            1033
 #define IDC_CREATURE_QUANTITY                        1034
@@ -187,6 +190,7 @@
 #define IDC_BAD_TYPE_ICON                            1282
 #define IDC_CUSTOM_STRENGTH                          1353
 #define IDC_LINK_PANE                                1354
+#define IDC_ARMY_PATROL_INFO_PANE                    1354
 #define IDC_NEW_CAMPAIGN_SINGLE_SCENARIO             1363
 #define IDC_NEW_CAMPAIGN_MULTI_SCENARIO              1364
 #define IDC_MINIMUM_STRENGTH                         1366
@@ -195,6 +199,7 @@
 #define IDC_MAXIMUM_STRENGTH_SPIN                    1369
 #define IDC_STRENGTH_CONFIGURATIONS                  1370
 #define IDC_AI_IMPORTANCE                            1380
+#define IDC_ADD_START_CREATURES                      1387
 #define IDC_ENTER_STRING_PROMPT                      1398
 #define IDC_ENTER_STRING_TEXT                        1399
 #define IDC_CONSERVATORY_SPELLS_PANE                 1432

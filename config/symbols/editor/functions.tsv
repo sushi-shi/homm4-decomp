@@ -9893,12 +9893,12 @@ rva	tier	kind	unit	name	proof
 0x182830	B	inline	editor_placed_event_trigger	?$t_editor_adv_object_type_factory@Vt_editor_placed_event_trigger::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x182930	B	inline	editor_placed_event_trigger	?$t_editor_adv_object_type_factory@Vt_editor_placed_event_trigger::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x182a30	A	init	editor_placed_event_trigger	editor_placed_event_trigger$tinit1	the table of initializers; of template statics
-0x182a50	A	ordinary	unit_182a50	t_editor_placed_event_trigger::{deleting destructor}	type information: a slot of its table
-0x182a60	A	inline	unit_182a50	t_editor_placed_event_trigger::{deleting destructor}	type information: a slot of its table
-0x182a90	-	inline	unit_182a50	-	-
-0x182b10	B	ordinary	unit_182a50	t_editor_placed_event_trigger::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x182b20	-	ordinary	unit_182a50	-	-
-0x182cc0	A	init	unit_182a50	unit_182a50$tinit1	the table of initializers; of template statics
+0x182a50	A	ordinary	editor_placed_event_trigger	t_editor_placed_event_trigger::{deleting destructor}	type information: a slot of its table
+0x182a60	A	inline	editor_placed_event_trigger	t_editor_placed_event_trigger::{deleting destructor}	type information: a slot of its table
+0x182a90	-	inline	editor_placed_event_trigger	-	-
+0x182b10	B	ordinary	editor_placed_event_trigger	t_editor_placed_event_trigger::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x182b20	-	ordinary	editor_player_name	-	-
+0x182cc0	A	init	editor_player_name	editor_player_name$tinit1	the table of initializers; of template statics
 0x182ce0	A	init	editor_prison	editor_prison$init1	the table of initializers
 0x182d00	-	init	editor_prison	-	-
 0x182d10	-	init	editor_prison	-	-

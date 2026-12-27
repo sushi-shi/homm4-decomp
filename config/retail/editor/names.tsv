@@ -31,3 +31,4 @@ rva	kind	unit	name
 0x22c90	function	-	??_GCMenu@@UAEPAXI@Z
 0x22cb0	function	-	??1CMenu@@UAE@XZ
 0x4f240	function	-	??_GCDragListBox@@UAEPAXI@Z
+0x107060	function	edit_army	?GetMessageMap@t_general_page@?%C:\Work\campaign_editor\edit_army.cpp1766814231@@MBEPBUAFX_MSGMAP@@XZ

@@ -180,7 +180,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_creature_stack` (our name) | `0x576490` | 118 | 1,691 | 18 | 867 | 0 | 0 | 3 |
 | `editor_shipyard` (our name) | `0x5b32b0` | 14 | 2,055 | 2 | 66 | 6 | 1,737 | 3 |
 | `editor_windmill` (our name) | `0x5bd080` | 21 | 2,104 | 7 | 115 | 6 | 1,737 | 3 |
-| `editor_placed_event_trigger` (our name) | `0x582160` | 16 | 2,160 | 4 | 513 | 5 | 1,403 | 4 |
+| `editor_placed_event_trigger` (our name) | `0x582160` | 20 | 2,320 | 4 | 513 | 5 | 1,403 | 4 |
 | `editor_lighthouse` (our name) | `0x57ced0` | 15 | 2,316 | 4 | 663 | 5 | 1,401 | 3 |
 | `editor_gateway` (our name) | `0x5796d0` | 23 | 2,763 | 7 | 684 | 6 | 1,756 | 7 |
 | `editor_weekly_material_generator` (our name) | `0x5bbfb0` | 29 | 4,015 | 10 | 1,527 | 7 | 1,974 | 6 |
@@ -275,7 +275,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_named_event` (our name) | `0x57e110` | 4 | 544 | 3 | 512 | 0 | 0 | 3 |
 | `capitalize` (our name) | `0x492660` | 2 | 575 | 1 | 543 | 0 | 0 | 1 |
 | `unit_127d00` | `0x527d00` | 2 | 603 | 1 | 571 | 0 | 0 | 1 |
-| `unit_182a50` | `0x582a50` | 6 | 624 | 3 | 424 | 1 | 123 | 2 |
+| `editor_player_name` (our name) | `0x582b20` | 2 | 424 | 1 | 408 | 1 | 123 | 2 |
 | `unit_2056e0` | `0x6056e0` | 2 | 624 | 1 | 592 | 0 | 0 | 1 |
 | `unit_1b6050` | `0x5b6050` | 3 | 643 | 2 | 611 | 0 | 0 | 2 |
 | `drag_listbox` (our name) | `0x4dd1c0` | 4 | 665 | 3 | 633 | 0 | 0 | 2 |

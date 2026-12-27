@@ -63,7 +63,12 @@ private:
 class t_complex_scriptable_properties_events_page_base : public CPropertyPage
 {
 public:
-	t_complex_scriptable_properties_events_page_base(UINT id, char const* table_name);
+	t_complex_scriptable_properties_events_page_base(UINT id, char const* table_name)
+	{
+		create_dialog_template(id, table_name, m_template);
+		m_psp.dwFlags |= PSP_DLGINDIRECT;
+		m_psp.pResource = m_template.get();
+	}
 
 private:
 	t_dialog_template m_template;
@@ -103,6 +108,7 @@ private:
 
 	void create_event_lists();
 	void fill_category_box();
+	void select_category(t_event_category category);
 
 	t_object&                         m_object;
 	t_edit_script_context_info const& m_context;
@@ -154,6 +160,7 @@ BOOL t_complex_scriptable_properties_events_page<t_object>::OnInitDialog()
 	BOOL result = CPropertyPage::OnInitDialog();
 
 	fill_category_box();
+	select_category(k_event_category_built_in);
 	create_event_lists();
 	return result;
 }
@@ -163,8 +170,13 @@ void t_complex_scriptable_properties_events_page<t_object>::fill_category_box()
 {
 	for (int i = 0; i < k_event_category_count; i++)
 		insert_item(m_category_box, get_event_category_name(static_cast<t_event_category>(i)), i);
-	m_category = k_event_category_built_in;
-	select_item(m_category_box, m_category);
+}
+
+template <class t_object>
+void t_complex_scriptable_properties_events_page<t_object>::select_category(t_event_category category)
+{
+	m_category = category;
+	select_item(m_category_box, category);
 }
 
 template <class t_object>

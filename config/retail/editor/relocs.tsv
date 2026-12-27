@@ -15838,7 +15838,6 @@ site_rva	kind
 0xda2e6	dir32
 0xda2fe	dir32
 0xda308	dir32
-0xda31d	dir32
 0xda327	dir32
 0xda34c	dir32
 0xda369	dir32
@@ -47055,8 +47054,6 @@ site_rva	kind
 0x2b8b8d	dir32
 0x2b8b9c	dir32
 0x2b8bb0	dir32
-0x2b8bd5	dir32
-0x2b8be7	dir32
 0x2b8bf3	dir32
 0x2b8c2e	dir32
 0x2b8c43	dir32

@@ -103,6 +103,8 @@ A function of a shared source that only the editor has, or that it compiled from
 What is chosen and not proven says so in the files: the name `stdafx.h`, what it includes, and that own units read it precompiled.
 The trial unit comes out the same with and without the precompiled header.
 
+[What is open](../todos/editor-image.md): the functions of the shared units that differ, the borders, and the plan of the link.
+
 ## The census of another image
 
 `homm4 --image editor census --write` reads the program alone, as for the game: `functions.tsv`, `relocs.tsv` and

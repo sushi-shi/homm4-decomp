@@ -136,7 +136,7 @@ editor_abstract_scriptable_army	0x139f10	-	ours
 editor_abstract_scriptable_hero	0x13c260	-	ours
 editor_adv_actor	0x13dea0	-	ours
 editor_adv_artifact	0x13e330	-	ours
-editor_adv_object	0x13e810	-	ours
+editor_adv_object	0x13e950	-	ours
 editor_adv_object_io	0x13eae0	-	class
 editor_adv_object_type_factory	0x1404e0	-	ours
 editor_adv_object_visitor	0x144210	-	ours
@@ -158,7 +158,7 @@ editor_creature_stack	0x175d80	-	ours
 editor_deletion_marker	0x1767a0	-	ours
 unit_176e90	0x176e90	-	-
 editor_garrisoned_adv_object	0x1776a0	-	ours
-editor_gateway	0x1796d0	-	ours
+editor_gateway	0x179870	-	ours
 editor_global_player_filtered_event	0x17a250	-	ours
 editor_hero	0x17ace0	-	ours
 unit_17cd80	0x17cd80	-	-
@@ -176,7 +176,7 @@ editor_ownable_garrisoned_adv_object	0x180a90	-	ours
 editor_ownable_scriptable_stationary_adv_object	0x181700	-	ours
 editor_ownable_scriptable_stationary_adv_object_events_page	0x181c10	-	ours
 unit_182110	0x182110	-	-
-editor_placed_event_trigger	0x182160	-	ours
+editor_placed_event_trigger	0x182330	-	ours
 unit_182a50	0x182a50	-	-
 editor_prison	0x182ce0	-	ours
 editor_quest_origin_site	0x1835d0	-	ours
@@ -196,7 +196,7 @@ editor_script_expression_subtypes	0x1a8150	-	class
 editor_shipyard	0x1b32b0	-	ours
 editor_shrine	0x1b3b20	-	ours
 editor_sign	0x1b50e0	-	ours
-editor_stationary_adv_object	0x1b5c40	-	ours
+editor_stationary_adv_object	0x1b5d10	-	ours
 editor_system_adv_object	0x1b5fd0	-	ours
 unit_1b6050	0x1b6050	-	-
 unit_1b62e0	0x1b62e0	-	-

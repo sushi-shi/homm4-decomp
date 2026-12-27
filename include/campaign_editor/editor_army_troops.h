@@ -32,6 +32,10 @@ public:
 	t_editor_army_troops(t_editor_army_troops const& other);
 	~t_editor_army_troops();
 
+	t_owned_ptr<t_editor_army_stack> const* begin() const // the slots, also the empty ones
+	{
+		return m_stacks;
+	}
 	void                       get_alignments(std::bitset<k_town_type_count>& result) const;
 	t_editor_army_stack*       get_stack(int slot) // 0 for an empty slot
 	{

@@ -441,6 +441,11 @@ source = "src/campaign_editor/editor_adv_object_visitor.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_adv_spell_artifact"
+source = "src/campaign_editor/editor_adv_spell_artifact.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_army"
 source = "src/campaign_editor/editor_army.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -463,6 +468,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_artifact"
 source = "src/campaign_editor/editor_artifact.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_carryover_hero"
+source = "src/campaign_editor/editor_carryover_hero.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -561,6 +571,11 @@ source = "src/campaign_editor/editor_ownable_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_ownable_garrisoned_adv_object"
+source = "src/campaign_editor/editor_ownable_garrisoned_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_ownable_scriptable_stationary_adv_object"
 source = "src/campaign_editor/editor_ownable_scriptable_stationary_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -588,6 +603,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_prison"
 source = "src/campaign_editor/editor_prison.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_quest_origin_site"
+source = "src/campaign_editor/editor_quest_origin_site.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

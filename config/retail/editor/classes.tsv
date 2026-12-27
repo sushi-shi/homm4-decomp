@@ -329,7 +329,7 @@ class	unit	bases	size	proof	tables	handlers
 ?$t_editor_adv_object_subtype_getter@Vt_editor_rock_terrain_wall	unit_21c650	t_editor_adv_object_visitor@0	-	at least 0x4: its tables and bases	0:100	0
 ?$t_editor_adv_object_subtype_getter@Vt_editor_system_adv_object	campaign_doc	t_editor_adv_object_visitor@0	-	at least 0x4: its tables and bases	0:100	0
 ?$t_editor_adv_object_type_factory@Vt_editor_adv_artifact	editor_adv_artifact	t_abstract_editor_adv_object_type_factory@0	-	at least 0x4: its tables and bases	0:2	0
-?$t_editor_adv_object_type_factory@Vt_editor_adv_spell_artifact	editor_adv_object_visitor	t_abstract_editor_adv_object_type_factory@0	-	at least 0x4: its tables and bases	0:2	0
+?$t_editor_adv_object_type_factory@Vt_editor_adv_spell_artifact	editor_adv_spell_artifact	t_abstract_editor_adv_object_type_factory@0	-	at least 0x4: its tables and bases	0:2	0
 ?$t_editor_adv_object_type_factory@Vt_editor_beastmasters_hut	editor_school_of_magic	t_abstract_editor_adv_object_type_factory@0	-	at least 0x4: its tables and bases	0:2	0
 ?$t_editor_adv_object_type_factory@Vt_editor_carryover_hero	editor_carryover_hero	t_abstract_editor_adv_object_type_factory@0	-	at least 0x4: its tables and bases	0:2	0
 ?$t_editor_adv_object_type_factory@Vt_editor_coliseum	editor_coliseum	t_abstract_editor_adv_object_type_factory@0	-	at least 0x4: its tables and bases	0:2	0
@@ -1183,7 +1183,7 @@ t_editor_adv_artifact	editor_adv_artifact	t_editor_stationary_adv_object@0	-	at 
 t_editor_adv_object	editor_adv_object	virtual t_abstract_adv_object	0x18	new at 0x53e436	0:8 8:31	0
 t_editor_adv_object_visitor	editor_adv_object_visitor	-	-	at least 0x4: its tables and bases	0:100	0
 t_editor_adv_object_writer@`editor_adv_object_io`	editor_adv_object_io	t_editor_adv_object_visitor@0	-	at least 0x4: its tables and bases	0:100	0
-t_editor_adv_spell_artifact	editor_adv_object_visitor	t_editor_adv_artifact@0	-	at least 0x1c: its tables and bases	0:8 24:31	0
+t_editor_adv_spell_artifact	editor_adv_spell_artifact	t_editor_adv_artifact@0	-	at least 0x1c: its tables and bases	0:8 24:31	0
 t_editor_adventure_map	editor_adventure_map	t_abstract_adventure_map@0	0xc	new at 0x464eeb	0:21	0
 t_editor_army	editor_army	t_editor_adv_actor@0 t_editor_playable_adv_object@20 t_editor_hero_holder@32 t_editor_abstract_scriptable_army@36 t_editor_patroller@40	0x38	new at 0x497e59	0:8 8:11 20:4 28:6 32:1 36:5 40:3 52:31	0
 t_editor_army_stack	editor_army_stack	-	0x1c	new at 0x5630d6	0:7	0

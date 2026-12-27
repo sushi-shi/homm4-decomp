@@ -11,20 +11,20 @@ namespaces).
 
 ## Where it stands
 
-On 27 December 2026 6,572 of 14,161 functions were exact, 44.64% of the code: 2,842 in the units shared with the game, 3,730 in the
+On 27 December 2026 7,020 of 14,161 functions were exact, 47.30% of the code: 2,842 in the units shared with the game, 4,178 in the
 editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`, one short function for each.
 
 | the editor's own | objects | begun | functions | exact |
 |:--|--:|--:|--:|--:|
-| small own objects without templates | 77 | 61 | 1,382 | 947 |
-| common bases and controls | 2 | 1 | 39 | 23 |
-| dialogs | 15 | 2 | 1,463 | 45 |
-| the editor's map objects | 24 | 16 | 2,571 | 1,358 |
+| small own objects without templates | 78 | 65 | 1,385 | 982 |
+| common bases and controls | 2 | 2 | 39 | 39 |
+| dialogs | 15 | 4 | 1,463 | 177 |
+| the editor's map objects | 24 | 18 | 2,571 | 1,622 |
 | map window, its tools and palettes | 13 | 0 | 1,101 | 0 |
 | program, document and frames | 4 | 1 | 1,745 | 1,253 |
 | script editor | 6 | 2 | 2,124 | 22 |
-| without a name | 57 | 13 | 705 | 80 |
-| **all** | **198** | **96** | **11,130** | **3,728** |
+| without a name | 57 | 13 | 705 | 81 |
+| **all** | **199** | **105** | **11,133** | **4,176** |
 
 [13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
 object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.
@@ -194,11 +194,11 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_abstract_scriptable_army` (our name) | `0x53a2e0` | 41 | 8,750 | 26 | 6,650 | 10 | 1,981 | 20 |
 | `editor_school_of_magic` (our name) | `0x595750` | 83 | 9,915 | 27 | 1,324 | 23 | 7,079 | 28 |
 | `editor_army` | `0x55f880` | 64 | 10,074 | 53 | 8,603 | 5 | 1,196 | 19 |
-| `editor_quest_origin_site` (our name) | `0x5835d0` | 119 | 15,678 | 69 | 12,601 | 11 | 2,187 | 37 |
+| `editor_quest_origin_site` (our name) | `0x5838f0` | 119 | 15,678 | 69 | 12,601 | 11 | 2,187 | 37 |
 | `editor_town` (our name) | `0x5b6a60` | 116 | 19,114 | 89 | 16,653 | 7 | 1,432 | 71 |
 | `editor_artifact` | `0x563d00` | 775 | 38,206 | 247 | 3,086 | 526 | 35,058 | 72 |
 | `editor_scenario_cut_scene_info` (our name) | `0x58ae60` | 216 | 41,194 | 207 | 40,299 | 6 | 773 | 204 |
-| `editor_adventure_map` | `0x544d30` | 634 | 104,805 | 363 | 80,800 | 164 | 18,474 | 481 |
+| `editor_adventure_map` (our name) | `0x544f50` | 634 | 104,805 | 363 | 80,800 | 164 | 18,474 | 481 |
 
 ## map window, its tools and palettes
 

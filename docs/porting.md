@@ -372,13 +372,13 @@ and `next` were not looked for.
 
 **Order between files.** The original makes the global objects of its
 files in link order, and the build keeps that order (the list of
-src/game/CMakeLists.txt). No global is initialized from a global of
-another file (a scan of all initializers). What depends on the order:
+src/game/CMakeLists.txt). A scan of the initializers finds no global that is made from a global of
+another file. What depends on the order:
 the factories of map objects and of combat spells register themselves,
 and for one type the last registration wins (object_registration.cpp);
 the processors of network messages are asked in the order of their files.
 
-**Containers ordered by an address.** 25 maps and sets have a pointer or
+**Containers ordered by an address.** Some 25 maps and sets have a pointer or
 a counted pointer as key, and `t_counted_ptr_base::operator<` compares
 addresses. Where the game walks through one, the order is that of the
 memory manager's addresses: in the original another one after each start,

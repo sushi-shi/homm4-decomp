@@ -1,4 +1,5 @@
-// A place of the editor's map that gives materials every week, and the one whose kind the game chooses.
+// A place of the editor's map that gives materials every week, and the one whose
+// kind the game chooses.
 //
 // Not finished: the bases and their order are the type information's. The members and the
 // functions follow with the object's source.

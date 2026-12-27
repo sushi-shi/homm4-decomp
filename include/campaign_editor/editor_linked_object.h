@@ -1,4 +1,5 @@
-// What an object of the editor's map that is tied to another one has: a random dwelling or temple to its town.
+// What an object of the editor's map that is tied to another one has: a random
+// dwelling or temple to its town.
 //
 // Not finished: the bases and their order are the type information's. The members and the
 // functions follow with the object's source.

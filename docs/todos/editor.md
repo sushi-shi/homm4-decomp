@@ -34,7 +34,10 @@ object, also those that templates and the compiler make by themselves. The state
 `choose_next_month_creature` of `adventure_map` (0x4d8ef0), `dig` of `adventure_frame` (0x4ac160) and `set` of `new_map_dialog`
 (0x7b1c60). They depend on how many names stand in front of them. The garrison proves that the body of `reset()` stands below its
 class. Other spellings only choose which of the three is left, and every function that the editor still shows in a header of the game
-moves the number again. So count once, when they are all there.
+moves the number again. So count once, when they are all there. Look
+for a missing small function in them first: `OnInitDialog` of the events page (0x508020, 0x5168a0) seemed to lack 9,700 names, too, and
+was exact once its loop over the built-in events stood in a member function of its own
+([locals have numbers in the same hash](../vc6/regalloc.md)).
 
 ## How to go on
 

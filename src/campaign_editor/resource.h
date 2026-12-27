@@ -46,13 +46,13 @@
 #define IDC_OWNER_TEAL                               1026
 #define IDC_NAME                                     1028
 #define IDC_ARTIFACT_LIST                            1032
-#define IDC_NEW_EVENT                                1037
-#define IDC_REMOVE_EVENT                             1038
-#define IDC_REMOVE_ALL_EVENTS                        1039
+#define IDC_NEW_BUTTON                                1037
+#define IDC_REMOVE_BUTTON                             1038
+#define IDC_REMOVE_ALL_BUTTON                        1039
 #define IDC_PANE                                     1041
 #define IDC_SELECT_SKILL_SKILLS                      1067
 #define IDC_SELECT_SKILL_BASIC                       1068
-#define IDC_EDIT_EVENT                               1076
+#define IDC_EDIT_BUTTON                               1076
 #define IDC_PATROL_GUARD                             1093
 #define IDC_PATROL_WANDER                            1094
 #define IDC_PATROL_RADIUS_SLIDER                     1095

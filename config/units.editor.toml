@@ -159,9 +159,19 @@ source = "src/game/artifact_ai_importance_map.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "artifact_backpack_dialog"
+source = "src/campaign_editor/artifact_backpack_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "artifact_keyword"
 source = "src/game/artifact_keyword.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_list_dialog"
+source = "src/campaign_editor/artifact_list_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "artifact_properties"

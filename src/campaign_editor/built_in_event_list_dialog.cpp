@@ -8,7 +8,7 @@
 
 BEGIN_MESSAGE_MAP(t_built_in_event_list_dialog_base, CDialog)
 	ON_LBN_DBLCLK(IDC_EVENT_LIST, on_event_double_clicked)
-	ON_BN_CLICKED(IDC_EDIT_EVENT, on_edit_clicked)
+	ON_BN_CLICKED(IDC_EDIT_BUTTON, on_edit_clicked)
 	ON_LBN_SELCHANGE(IDC_EVENT_LIST, on_selection_changed)
 END_MESSAGE_MAP()
 
@@ -22,7 +22,7 @@ VA(0x00460e70, 0x2e)
 void t_built_in_event_list_dialog_base::DoDataExchange(CDataExchange* pDX)
 {
 	DDX_Control(pDX, IDC_EVENT_LIST, m_event_list);
-	DDX_Control(pDX, IDC_EDIT_EVENT, m_edit_button);
+	DDX_Control(pDX, IDC_EDIT_BUTTON, m_edit_button);
 }
 
 VA(0x00460ea0, 0x3e)

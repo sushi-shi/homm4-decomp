@@ -899,13 +899,23 @@ void t_enemy_army_mover::on_end()
 	t_direction direction = m_army->get_direction();
 	int         southwest_turn = (direction - k_direction_southwest) & (k_direction_count - 1);
 
+#if HOMM4_FIX_BUGS
+	if (southwest_turn > k_direction_count / 2)
+		southwest_turn = k_direction_count - southwest_turn;
+#else
 	if (southwest_turn > k_direction_count / 2)
 		southwest_turn = k_direction_count / 2 - southwest_turn;
+#endif
 
 	int southeast_turn = (direction - k_direction_southeast) & (k_direction_count - 1);
 
+#if HOMM4_FIX_BUGS
+	if (southeast_turn > k_direction_count / 2)
+		southeast_turn = k_direction_count - southeast_turn;
+#else
 	if (southeast_turn > k_direction_count / 2)
 		southeast_turn = k_direction_count / 2 - southeast_turn;
+#endif
 	if (southeast_turn < southwest_turn)
 		direction = k_direction_southeast;
 	else

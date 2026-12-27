@@ -218,7 +218,11 @@ static int get_player_total_gold_income(t_player* player, t_adventure_map& map)
 	t_material_array const& income = player->get_income(day);
 
 	for (int i = 0; i < k_material_count; i++)
+#if HOMM4_FIX_BUGS
+		result += income[i] * k_material_value[i];
+#else
 		result += income[i] / k_material_value[i];
+#endif
 	return result;
 }
 

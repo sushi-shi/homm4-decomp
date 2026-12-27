@@ -408,7 +408,11 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 		window.m_cost_texts[count]->set_visible(false);
 	}
 
+#if HOMM4_FIX_BUGS
+	int growth = (m_town->get_growth(building) + k_population_scale / 2) / k_population_scale;
+#else
 	int growth = m_town->get_growth(building) / k_population_scale;
+#endif
 
 	if (growth < 1)
 		growth = 1;

@@ -1542,6 +1542,10 @@ void t_army::read_postplacement(t_adventure_map& map)
 {
 	t_actor::read_postplacement(map);
 	t_creature_array::read_postplacement(map);
+#if HOMM4_FIX_BUGS
+	// read() noted the place before the army had one.
+	m_trigger_location = m_position;
+#endif
 }
 
 bool t_army::read_built_in_events(std::streambuf& stream, int version, int script_version)

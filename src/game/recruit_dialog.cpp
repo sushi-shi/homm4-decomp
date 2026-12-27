@@ -326,8 +326,13 @@ void t_recruit_dialog::set_stats()
 	m_damage_text->set_text(format_string("%i-%i", m_traits->damage_low, m_traits->damage_high));
 	m_hit_points_text->set_text(format_string("%i", m_traits->hit_points));
 	m_movement_text->set_text(format_string("%i", m_traits->combat_movement));
+#if HOMM4_FIX_BUGS
+	m_attack_text->set_text(format_string("%i", int(m_traits->offense * 10.0f + 0.5f)));
+	m_defense_text->set_text(format_string("%i", int(m_traits->defense * 10.0f + 0.5f)));
+#else
 	m_attack_text->set_text(format_string("%i", int(m_traits->offense * 10)));
 	m_defense_text->set_text(format_string("%i", int(m_traits->defense * 10)));
+#endif
 	m_speed_text->set_text(format_string("%i", m_traits->speed));
 }
 

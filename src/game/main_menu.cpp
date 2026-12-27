@@ -1645,7 +1645,11 @@ void t_main_menu::options_clicked(t_button* button)
 // Retail bug: the line for the options is the fourth, and this highlights the third.
 void t_main_menu::settings_clicked()
 {
+#if HOMM4_FIX_BUGS
+	t_item_locker                   locker(m_items, k_item_options);
+#else
 	t_item_locker                   locker(m_items, 2);
+#endif
 	t_counted_ptr<t_options_dialog> dialog = new t_options_dialog(this);
 
 	if (!dialog->run_modal())
@@ -1706,7 +1710,11 @@ void t_main_menu::credits_clicked()
 // that none is highlighted.
 void t_main_menu::quit_clicked(t_button* button)
 {
+#if HOMM4_FIX_BUGS
+	t_item_locker locker(m_items, k_item_quit);
+#else
 	t_item_locker locker(m_items, 5);
+#endif
 
 	if (yes_no_dialog(k_text_do_you_want_to_quit))
 	{
@@ -1830,7 +1838,9 @@ void t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message> messag
 	{
 		get_network_manager()->terminate();
 		// Retail bug: read_network_game has shown this message already, so it comes twice.
+#if !HOMM4_FIX_BUGS
 		ok_dialog(k_text_general_error);
+#endif
 		return;
 	}
 	clear_pending_messages();

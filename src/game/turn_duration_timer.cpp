@@ -68,7 +68,11 @@ void t_turn_duration_timer::suspend(bool is_suspended)
 		{
 			unsigned long time = get_time();
 
+#if HOMM4_FIX_BUGS
+			m_map->add_turn_time(time - m_last_time);
+#else
 			m_map->add_turn_time(m_last_time - time);
+#endif
 		}
 	}
 	else if (m_suspend_count > 0)

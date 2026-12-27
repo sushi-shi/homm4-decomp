@@ -143,6 +143,10 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 	mine = new t_mine(get_material(), facing);
 	mine->copy_events(m_built_in_events, m_continuous_events, m_timed_events, m_triggerable_events);
 	map = frame->get_map();
+#if HOMM4_FIX_BUGS
+	// The mine counts itself when it is placed, so the abandoned mine's share goes first.
+	map->add_to_total_income(get_material() == k_gold ? -1000 : -500);
+#endif
 	mine->place(*map, position);
 	if (army->get_living_hero_count() == 0)
 	{

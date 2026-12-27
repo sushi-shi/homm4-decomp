@@ -84,6 +84,10 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Signs, shipyards and shrines | Visit a sign, a shipyard, a ferry or a shrine ([adventure_sounds.h](../include/game/adventure_sounds.h)). | Each plays the sound of another. | Each plays its own. |
 | Mines to the left and right | Listen to mines of one kind that look to different sides ([adventure_sounds.cpp](../src/game/adventure_sounds.cpp)). | The side that is asked for first is heard once and then stays silent. | Both are heard. |
 | Sea sanctuary | Fail to pay for a full [sea sanctuary](../src/game/sanctuary.cpp) with no free water beside it. | The guests are lost. | They stay inside, as in the sanctuary on land. |
+| Mine events that end the game | Give a guarded [mine](../src/game/mine.cpp) an event for an attack that ends the game. | The fight still opens. | Stops, as a garrison does. |
+| Income of the map | Buy a vein or clear an abandoned mine and open the thieves' guild ([mine.cpp](../src/game/mine.cpp), [adv_abandoned_mine.cpp](../src/game/adv_abandoned_mine.cpp)). | The new mine is counted on top of the place that it replaces, so all income bars get shorter until the game is loaded. | Counted once. |
+| Events after loading | Load a game and close the window of an army that stands on a place with an event ([t_army](../src/game/army.cpp)). | The army sets the event off once more. | The army remembers that it stands there. |
+| Enemy's last look | Watch an enemy army end its move looking southeast ([t_enemy_army_mover::on_end](../src/game/army_mover.cpp)). | It is turned to the southwest. | It looks to the nearer of the two sides. |
 
 ## Interface
 
@@ -105,12 +109,18 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Scrollbars of short lists | Click beside the thumb in the list of saved games, the quest log, the backpack or another list that began empty ([set_limits](../src/game/scrollbar.cpp)). | A page is 0 lines, and the click does nothing. | A page is a fifth of the list, at least one line. |
 | Letters with accents | Type a letter above 127 into a [text field](../src/game/text_edit_window.cpp). | It counts as less than a space and is dropped. | It is typed. |
 | Caret behind the text | Type a name in the tavern and choose another hero ([on_text_change](../src/game/text_edit_window.cpp)). | The caret stands behind the shorter text, and backspace does nothing at first. | The caret goes to the end of the text. |
+| Main menu | Open the options or the question about quitting from the [main menu](../src/game/main_menu.cpp). | The options highlight the line above them, and quitting highlights none. | Each highlights its own line. |
+| Growth in the castle window | Compare the weekly growth in the [castle window](../src/game/castle_window.cpp) with the town window under a governor. | The castle window cuts off, the town window rounds: 9 against 10. | Both round. |
+| Attack and defense when hiring | Compare the attack of a bandit in the window for [hiring](../src/game/recruit_dialog.cpp) with the castle window. | The tenths are cut off, so 31 creatures show one less: 8 and 8. | Rounded: 9 and 9. |
+| Income bars | Open the [thieves' guild](../src/game/thieves_guild_window.cpp) with players who own mines. | A material is divided by its price in gold, so the bar shows hardly more than the gold. | Multiplied. |
+| Clock of a turn | Open and close windows during a turn with a time limit ([t_turn_duration_timer](../src/game/turn_duration_timer.cpp)). | Each stop of the clock takes the time since the last count away, up to half a second. | Adds it. |
 
 ## Network
 
 | Fix | Trigger | Off | On |
 | --- | --- | --- | --- |
 | Host's map | Host a new game with a map that cannot be read ([net_host](../src/game/main_menu.cpp)). | Goes on without a map and crashes. | Closes the session after the message. |
+| Unreadable game | Join a game whose map cannot be read ([net_start_receive_game](../src/game/main_menu.cpp)). | The message that something went wrong comes twice. | Once. |
 
 ## Files
 

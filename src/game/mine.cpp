@@ -150,6 +150,10 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 					return;
 			}
 			execute_script(k_garrison_event_begin_combat, army);
+#if HOMM4_FIX_BUGS
+			if (frame->get_map()->is_game_over())
+				return;
+#endif
 
 			t_counted_ptr<t_combat_context> context;
 
@@ -436,6 +440,10 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 
 	t_adventure_map* map = frame->get_map();
 
+#if HOMM4_FIX_BUGS
+	// The mine counts itself when it is placed, so the vein's share goes first.
+	map->add_to_total_income(m_material == k_gold ? -k_gold_income : -k_material_income);
+#endif
 	mine->place(*map, position);
 	mine->set_owner(army->get_owner_number());
 	if (is_human)

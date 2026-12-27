@@ -25,21 +25,35 @@ add_custom_command(
 #   src/libraries/binkw32.c --cl--> binkw32.obj --link /dll--+--> binkw32.lib
 #                                                            +--> binkw32.dll
 set(HEROES4_MADE_LIBRARIES "")
+set(_heroes4_compile /nologo /c /Zl)
+set(_heroes4_link /nologo /dll /noentry /link50compat)
+if(HOMM4_CXX17)
+  set(_heroes4_compile --target=${CMAKE_C_COMPILER_TARGET} /nologo /c /Zl)
+  set(_heroes4_link /nologo /dll /noentry /machine:x86 /safeseh:no)
+endif()
 foreach(_heroes4_library binkw32 mss32)
   set(_heroes4_source "${PROJECT_SOURCE_DIR}/src/libraries/${_heroes4_library}")
   set(_heroes4_out "${CMAKE_BINARY_DIR}/libraries")
   file(MAKE_DIRECTORY "${_heroes4_out}")
   set(_heroes4_names "")
   set(_heroes4_def "")
+  set(_heroes4_plain "")
   if(EXISTS "${_heroes4_source}.def")
     set(_heroes4_def "${_heroes4_source}.def")
     set(_heroes4_names "/def:${_heroes4_def}")
+    if(HOMM4_CXX17)
+      # lld-link would write two imports for a function of the .def file: tools/clang_imports.py
+      set(_heroes4_names "")
+      set(_heroes4_plain COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tools/clang_imports.py" --def "${_heroes4_def}"
+                         --library "${_heroes4_out}/${_heroes4_library}.lib")
+    endif()
   endif()
   add_custom_command(
     OUTPUT "${_heroes4_out}/${_heroes4_library}.lib"
-    COMMAND "${CMAKE_C_COMPILER}" /nologo /c /Zl "/Fo${_heroes4_out}/${_heroes4_library}.obj" "${_heroes4_source}.c"
-    COMMAND "${CMAKE_LINKER}" /nologo /dll /noentry /link50compat ${_heroes4_names} "/out:${_heroes4_out}/${_heroes4_library}.dll"
+    COMMAND "${CMAKE_C_COMPILER}" ${_heroes4_compile} "/Fo${_heroes4_out}/${_heroes4_library}.obj" "${_heroes4_source}.c"
+    COMMAND "${CMAKE_LINKER}" ${_heroes4_link} ${_heroes4_names} "/out:${_heroes4_out}/${_heroes4_library}.dll"
             "/implib:${_heroes4_out}/${_heroes4_library}.lib" "${_heroes4_out}/${_heroes4_library}.obj"
+    ${_heroes4_plain}
     DEPENDS "${_heroes4_source}.c" ${_heroes4_def}
     COMMENT "Writing the import library ${_heroes4_library}.lib" VERBATIM)
   list(APPEND HEROES4_MADE_LIBRARIES "${_heroes4_library}.lib")
@@ -64,6 +78,7 @@ add_custom_target(heroes4_libraries DEPENDS ${HEROES4_PICTURES} ${_heroes4_libra
 # heroes4_compile(<target> FLAGS <flag>... SOURCES <file>...)
 #
 # Adds the sources and gives each exactly these flags. A later call for a source of the target only changes its flags.
+# Clang gets them without the precompiled header and with its own way to say /GX, which cmake/clang-sdk.cmake gives to all.
 function(heroes4_compile target)
   cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "FLAGS;SOURCES")
   set(header "${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/${target}.dir/precompiled.pch")
@@ -75,7 +90,9 @@ function(heroes4_compile target)
     endif()
     set(flags ${arg_FLAGS})
     set(writes "")
-    if(flags MATCHES "(^|;)/Yu")
+    if(HOMM4_CXX17)
+      list(FILTER flags EXCLUDE REGEX "^/(Yu|Yc|GX$)")
+    elseif(flags MATCHES "(^|;)/Yu")
       list(APPEND flags "/Fp${header}")
       list(APPEND reads "${header}")
     elseif(flags MATCHES "(^|;)/Yc")
@@ -89,8 +106,20 @@ endfunction()
 
 # heroes4_resources(<target> <script>)
 function(heroes4_resources target script)
-  target_sources(${target} PRIVATE "${script}")
-  set_source_files_properties("${script}" PROPERTIES COMPILE_OPTIONS "/i;${HOMM4_RETAIL_DIR}" OBJECT_DEPENDS "${HEROES4_PICTURES}")
+  if(HOMM4_CXX17)
+    set(res "${CMAKE_CURRENT_BINARY_DIR}/${target}.res")
+    set(helper "${PROJECT_SOURCE_DIR}/tools/clang_rc.py")
+    set(rc "${CMAKE_CURRENT_SOURCE_DIR}/${script}")
+    add_custom_command(OUTPUT "${res}"
+      COMMAND "${Python3_EXECUTABLE}" "${helper}" --rc "${HOMM4_LLVM_RC}" --sdk "${HOMM4_SDK}" --pictures "${HOMM4_RETAIL_DIR}"
+              --input "${rc}" --output "${res}"
+      DEPENDS "${rc}" "${helper}" ${HEROES4_PICTURES} VERBATIM)
+    set_source_files_properties("${res}" PROPERTIES EXTERNAL_OBJECT TRUE)
+    target_sources(${target} PRIVATE "${res}")
+  else()
+    target_sources(${target} PRIVATE "${script}")
+    set_source_files_properties("${script}" PROPERTIES COMPILE_OPTIONS "/i;${HOMM4_RETAIL_DIR}" OBJECT_DEPENDS "${HEROES4_PICTURES}")
+  endif()
 endfunction()
 
 # heroes4_link(<target> OPTIONS <option>... LIBRARIES <file or target>...)
@@ -98,6 +127,10 @@ function(heroes4_link target)
   cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "OPTIONS;LIBRARIES")
   set_target_properties(${target} PROPERTIES OUTPUT_NAME heroes4 LINKER_LANGUAGE CXX)
   add_dependencies(${target} heroes4_libraries)
+  if(HOMM4_CXX17)
+    target_sources(${target} PRIVATE $<TARGET_OBJECTS:Win32Runtime> "${HOMM4_SDK}/lib/wincrt0.obj")
+    target_link_libraries(${target} PRIVATE "${HOMM4_SDK}/lib/vcruntime140.lib")
+  endif()
   foreach(library IN LISTS arg_LIBRARIES)
     if(library IN_LIST HEROES4_MADE_LIBRARIES)
       set(library "${HEROES4_FILE_${library}}")

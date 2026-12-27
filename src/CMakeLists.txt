@@ -1,8 +1,14 @@
+# Clang reads a copy of Bink's header, in which the assembler is told the size of its counters.
+set(HEROES4_BINK "${PROJECT_SOURCE_DIR}/vendor/bink-1.0j/include")
+if(HOMM4_CXX17)
+  set(HEROES4_BINK "${HOMM4_SDK}/bink")
+endif()
+
 set(HEROES4_INCLUDES
   "${PROJECT_SOURCE_DIR}/include/game"
   "${PROJECT_SOURCE_DIR}/include"
   "${PROJECT_SOURCE_DIR}/vendor/zlib-1.1.3"
-  "${PROJECT_SOURCE_DIR}/vendor/bink-1.0j/include"
+  "${HEROES4_BINK}"
   "${PROJECT_SOURCE_DIR}/vendor/miles-6.1c/include"
 )
 
@@ -24,6 +30,11 @@ heroes4_compile(zlib FLAGS /O2 /MT /Gr /TC
     ../vendor/zlib-1.1.3/infutil.c
     ../vendor/zlib-1.1.3/inffast.c
 )
+if(HOMM4_CXX17)
+  # This unmodified C89 release uses K&R definitions throughout. Limit the
+  # exception to the vendor target so new C code still gets a warning.
+  target_compile_options(zlib PRIVATE /clang:-std=gnu89 /clang:-Wno-deprecated-non-prototype)
+endif()
 
 # SmartHeap 6.01, the memory manager.
 add_library(haw32m STATIC)
@@ -57,3 +68,10 @@ heroes4_compile(mss32 FLAGS /O2 /MT
 )
 
 add_subdirectory(game)
+
+if(HOMM4_CXX17)
+  # Compile the layout checks without linking test objects into the game. They name private members.
+  add_library(EngineTypeChecks OBJECT)
+  heroes4_compile(EngineTypeChecks FLAGS /GR /MT /DNDEBUG /clang:-fno-access-control SOURCES ../tests/engine_types.cpp)
+  add_dependencies(Heroes4 EngineTypeChecks)
+endif()

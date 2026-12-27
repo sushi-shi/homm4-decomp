@@ -417,7 +417,11 @@ void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_eve
 	t_abstract_script_action const& script = trigger->get_script();
 
 	t_adv_map_point map_position = army->get_position();
+#if HOMM4_FIX_BUGS
+	script.execute(t_script_context_town(map.get(), this, this, army, army->get_owner(), &map_position, 0));
+#else
 	script.execute(t_script_context_town(map.get(), 0, this, army, army->get_owner(), &map_position, 0));
+#endif
 	if (map->is_game_over())
 		return;
 	frame->update();
@@ -479,6 +483,17 @@ bool t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map& ma
 		else if (new_day)
 			event->clear_execution_flag();
 	}
+#if HOMM4_FIX_BUGS
+	// The heroes of the garrison have events of their own, as those of a town have.
+	for (i = 0; i < k_size; i++)
+	{
+		t_hero* hero = (*this)[i].get_hero();
+
+		t_adv_map_point map_position = get_position();
+		if (hero != 0 && hero->process_timed_events(map, this, get_owner(), &map_position, new_day))
+			result = true;
+	}
+#endif
 	return result;
 }
 
@@ -512,6 +527,16 @@ bool t_ownable_garrisonable_adv_object::process_continuous_events(t_adventure_ma
 			}
 		}
 	}
+#if HOMM4_FIX_BUGS
+	for (i = 0; i < k_size; i++)
+	{
+		t_hero* hero = (*this)[i].get_hero();
+
+		t_adv_map_point map_position = get_position();
+		if (hero != 0 && hero->process_continuous_events(map, this, get_owner(), &map_position))
+			result = true;
+	}
+#endif
 	return result;
 }
 
@@ -546,6 +571,16 @@ bool t_ownable_garrisonable_adv_object::process_triggerable_events(t_adventure_m
 			}
 		}
 	}
+#if HOMM4_FIX_BUGS
+	for (i = 0; i < k_size; i++)
+	{
+		t_hero* hero = (*this)[i].get_hero();
+
+		t_adv_map_point map_position = get_position();
+		if (hero != 0 && hero->process_triggerable_events(map, name, this, get_owner(), &map_position))
+			result = true;
+	}
+#endif
 	return result;
 }
 

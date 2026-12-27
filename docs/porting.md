@@ -374,8 +374,53 @@ the link options.
 The installed game is 950 MB and is not downloaded as a whole. The page
 reads it in pieces of 256 KB as the game asks for them, from a folder that
 the player chooses or from a server that answers range requests; a read
-waits through Asyncify for its pieces. The player's folder is in IndexedDB.
-No threads of the browser are used, so the page needs no special headers.
+waits through Asyncify for its pieces, and at most 96 MB of them are kept.
+The player's folder is in IndexedDB. No threads of the browser are used, so
+the page needs no special headers.
+
+### The page
+
+[web/shell.html](../web/shell.html) becomes `build/web/heroes4.html`. What
+a player does:
+
+1. `nix run .#web` builds `build/web`, and `node web/serve.mjs build/web`
+   serves it and prints its address. Any server of files will do for the
+   page itself.
+2. The page asks for the installed game: "Choose your Heroes IV folder…",
+   then the folder with `Data` and `Maps`. Its files are read where they
+   are. Chromium, Chrome and Edge keep the choice, and the next visit shows
+   Start, which asks for leave to read the folder again; that second visit
+   has not been tried here. Another browser gets the same folder through a
+   file input.
+3. The click on the button is also the gesture that a page needs before it
+   may play sound. The game then runs in the largest 4:3 box of the page.
+4. Saved games and settings are in the browser's storage for the page's
+   address. They are written when the game closes a file and are there
+   again after the page is loaded anew. Clearing the site's data removes
+   them.
+5. For the full screen the player uses the browser's own command; a page
+   may not take it by itself, and the game's request is ignored.
+6. Quit, or an error, ends the program. The page then says so and offers
+   to start again.
+
+A server can also hold the installed game for its own use:
+`python3 tools/package_web_data.py --game-data <folder> --output build/web`
+puts it beside the page (`--link` links it instead of copying), and the
+page then shows Start at once. That server has to answer range requests,
+as web/serve.mjs does.
+
+Two things that the browser's runtime needed, both in the platform:
+
+- The page forbids the runtime to end before the game says so
+  (`noExitRuntime`, taken back in `homm4_exited` of web/library.js).
+  Emscripten ends a program, and destroys its static objects, the first
+  time it waits for the browser with no timer of Emscripten's own running.
+  The game went on with its own object destroyed.
+- A flow's C stack starts at a multiple of 16
+  ([flow.cpp](../src/platform/web/flow.cpp)). The compiler counts on that
+  and adds a small number to an address on the stack by setting bits. On
+  a stack that started 8 bytes off, a table of zlib was written 8 bytes
+  off, and the music's stream failed or left the memory.
 
 ## The original's behaviour
 
@@ -685,9 +730,28 @@ Whether a window on a screen grows too is not known.
      turn are written;
    - the first map of the first campaign with its opening text and a text
      that a script shows on day 3, and the tutorial with its texts.
-6. The browser: `src/platform/web` and `web/library.js` are there and
-   link with the window's test program; the game itself, the page, its
-   server and its test are not there yet.
+6. The browser. Done: the whole game is `build/web/heroes4.wasm`, 17 MB
+   with its page and script, through `src/platform/web` and
+   `web/library.js` behind the same interface. It was played in a headless
+   Chromium with the sound muted, each recorded session to its end:
+   - the main menu and its lists, and Quit from the menu and from a game;
+   - the two logos and the film, with their sound written to a file;
+   - a new game with a walking hero, ends of turns and a save, then the
+     page loaded again and that save loaded and played on;
+   - a save of the Linux game and one of the Windows game loaded, the
+     second into a fight that runs to the Combat Results and back to the
+     map; a save of the browser opens on Linux;
+   - the first map of the first campaign with its texts;
+   - the page as a player starts it: a real click on Start, real pointer
+     and key, and the sound's device running.
+
+   With the same saved game and settings the screenshots are those of
+   Linux, byte for byte (32 of 32 in six sessions); the sound of the logos
+   and the film differs in 1,792 of 13 million bytes. At the host's pace a
+   session keeps up with the game's clock in a browser that draws with the
+   processor. The test `browser` of the web preset repeats the new game,
+   the reload and the start by hand. Not tried: Firefox and Safari, a
+   folder remembered from an earlier visit, network games.
 
 Open, and known:
 

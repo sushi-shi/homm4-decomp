@@ -5,11 +5,10 @@ reconstructed C++ source. It should feel like the original and uses the same
 maps, campaigns and saved games, and it fixes
 [many of its mistakes](docs/optional-fixes.md).
 
-**This version is not finished.** On Linux single maps, campaigns, the
-tutorial, fights, saving and loading work. So far only recorded sessions of up
-to a month of game time have been played, and nobody has played a whole map.
-Please report what goes wrong. In the browser only a test page runs, and
-network games do not work.
+**This version is not finished.** On Linux and in the browser single maps,
+campaigns, the tutorial, fights, saving and loading work. So far only recorded
+sessions of up to a month of game time have been played, and nobody has played
+a whole map. Please report what goes wrong. Network games do not work.
 [What is done and what is open](docs/porting.md#stages)
 
 For Windows, take the
@@ -36,6 +35,24 @@ recording of what you did. Please attach it to your report.
 
 If Nix says that `nix-command` or `flakes` is disabled, add
 `--extra-experimental-features 'nix-command flakes'` after `nix`.
+
+## Run it in the browser
+
+```sh
+nix run .#web
+node web/serve.mjs build/web
+```
+
+Open the address that the second command prints, in Chromium, Chrome or Edge.
+Press "Choose your Heroes IV folder…" and pick the installed game's folder,
+the one with `Data` and `Maps`. The page reads the files from your disk as the
+game needs them; nothing is uploaded.
+
+Saved games and settings are kept by the browser for that address. They are
+still there when the page is loaded again, and they are gone when you clear
+the site's data. For the full screen use the browser's own command (F11).
+
+Firefox and Safari have not been tried.
 
 ## Build
 

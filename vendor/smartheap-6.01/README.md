@@ -74,7 +74,7 @@ Tried without a hit, so that nobody tries it twice:
 - Both: 0 to 512 more declarations in front of the file, in steps of 8 and 16 (see [the number of
   declarations](#the-number-of-declarations)); every switch of the compiler; the files as C++.
 - `_shi_initPageHeaders`. The program computes `length = before + (before & 0xffff)` with `before` copied into the register of `length`
-  and the low word in a register of its own; ours masks in the register of `length` and adds `before`. About 13,000 texts of
+  and the low word in a register of its own; ours masks in the register of `length` and adds `before`. About 17,000 texts of
   the block, each against 6.01 and 6.00.3:
   - the sum as `+`, `+=`, with a mask, a cast, `%`, `LOWORD`, a pointer, constants that cancel each other, in either order, in one
     statement or two, in the call or in front of it, with a local for the low word in one block or in both;
@@ -85,9 +85,9 @@ Tried without a hit, so that nobody tries it twice:
   Two things do give the program's order, and neither can be the source: `before - (before & 0xffff)`, and a second use of the low
   word. The compiler resolves a copy `length = before` before it chooses the order, and it drops a test that it knows before that, too.
 - `_shi_sysAllocPool1`. The rounded length in the parameter `size`, `needed` in a statement of its own, 40 orders of the locals, the
-  first extent looked at in front of the loop, and about 20,000 combinations of the spellings that 6.02 allows and of others: `ring`
-  never gets the register. Nor does it when up to three uses of the rounded length are taken away, so the number of uses alone is not
-  the cause.
+  first extent looked at in front of the loop, and about 14,000 combinations of the spellings that 6.02 allows and of others: `ring`
+  never gets the register. It does as soon as the rounded length has two uses fewer between the growth of the pool and the next call, so
+  the two values are close, and the program's compiler saw a little less of the one or a little more of the other.
 
 What made `_shi_resizeVar` exact may help with them: the structure, not the spelling. The part that makes a block shorter jumps
 into the middle of the part that makes it longer (`goto split`), the segment is a local that each part sets for itself, and what

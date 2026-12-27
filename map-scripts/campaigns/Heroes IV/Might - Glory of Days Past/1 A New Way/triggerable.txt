@@ -1,0 +1,17 @@
+# object 676, town, row 38, column 56, level 1
+
+at 0 0x0000e5c3
+triggerable "Waerjak Town 2" for everybody
+change_owner(red)
+
+# object 677, town, row 40, column 15, level 1
+
+at 0 0x0000e763
+triggerable "Waerjak Town 1" for everybody
+change_owner(red)
+
+# object 1866, town, row 47, column 40, level 0
+
+at 0 0x00024d7a
+triggerable "Waerjak Town 3" for everybody
+change_owner(red)

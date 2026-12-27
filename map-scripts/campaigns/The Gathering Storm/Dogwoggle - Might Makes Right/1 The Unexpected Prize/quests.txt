@@ -1,0 +1,37 @@
+# object 1344, seers_hut, row 135, column 78, level 1
+
+at 0 0x00018295
+quest "Farmer Quest"
+    log <text, 65 letters>
+    proposal <text, 199 letters>
+    progress <text, 61 letters>
+    triggered {}
+    condition materials(current, ore) >= 75 and materials(current, wood) >= 75
+    question <text, 128 letters>
+    completion {
+        take_material(current, wood 75 ore 75)
+        give_artifact(this_army, sword_of_swiftness)
+    }
+    completed <text, 82 letters>
+
+# object 1489, quest_guard, row 53, column 56, level 1
+
+at 0 0x0001b492
+quest "General Defense Army"
+    log <text, 27 letters>
+    proposal <text, 129 letters>
+    progress <text, 54 letters>
+    triggered {}
+    condition creatures(this_army, berserker) >= 40
+    question <text, 86 letters>
+    completion take_creature(this_army, berserker, 40)
+
+# object 2129, quest_gate, row 68, column 14, level 1
+
+at 0 0x00027678
+quest "Hero gate."
+    log <text, 28 letters>
+    proposal <text, 72 letters>
+    progress <text, 56 letters>
+    triggered {}
+    condition has_hero(this_army, "Dogwoggle")

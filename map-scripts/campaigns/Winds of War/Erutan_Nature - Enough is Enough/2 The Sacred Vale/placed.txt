@@ -1,0 +1,11 @@
+at 1 0x000006cf
+placed "Destroy the farm." for red blue green orange purple teal humans
+{
+    text(<text, 113 letters>)
+    detonate("Distroy the Farm")
+    rem_event
+}
+
+at 1 0x000007af
+placed "Player arrival." for red blue green orange purple teal humans
+gosub("Player arrival.")

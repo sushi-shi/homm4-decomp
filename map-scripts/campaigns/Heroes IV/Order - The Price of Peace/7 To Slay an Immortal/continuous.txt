@@ -1,0 +1,5 @@
+at 6 0x000014c6
+continuous "Win condition."
+{
+    if (has_artifact(purple, sword_of_the_gods) and (is_dead("Mazellian") or is_imprisoned("Mazellian"))) win(purple)
+}

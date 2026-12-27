@@ -1,0 +1,88 @@
+at 2 0x000003e8
+timed "Intro" day 1 for red blue green orange purple teal
+    message <text, 1623 letters>
+take_material(current, gold 6000 wood 10 ore 10 crystal 5 sulfur 5 mercury 5 gems 5)
+
+at 2 0x00000a9a
+timed "Strange news" day 15 for teal humans
+    message <text, 356 letters>
+{}
+
+at 2 0x00000c3b
+timed "Attacks from all sides" day 29 for teal humans
+    message <text, 341 letters>
+{}
+
+at 2 0x00000dd7
+timed "Taking too long (repeating)" day 57 every 28 for teal humans
+    message <text, 145 letters>
+{}
+
+# object 1365, carryover_hero, row 68, column 142, level 0
+
+at 2 0x000178f4
+timed "Creatures for Tarkin" day 1 for everybody humans
+{
+    give_creature(this_army, skeleton, 100)
+    give_creature(this_army, dark_champion, 2)
+}
+
+# object 2087, town, row 61, column 100, level 0
+
+at 2 0x000257a7
+timed "Bonus creatures" day 1 every 7 for everybody computers
+    gives gold 1000 wood 3 ore 3 crystal 2 sulfur 2 mercury 2 gems 2
+{
+    give_creature(garrison, squire, 12)
+    give_creature(garrison, crossbowman, 12)
+    give_creature(garrison, ballista, 5)
+    give_creature(garrison, crusader, 2)
+    give_creature(garrison, champion, 1)
+}
+
+# object 2087, town, row 61, column 100, level 0
+
+at 2 0x0002584b
+timed "Bonus Human Creatures." day 1 every 7 for everybody humans
+{
+    text(<text, 77 letters>)
+    give_creature(garrison, skeleton, 30)
+    give_creature(garrison, ghost, 12)
+    give_creature(garrison, vampire, 3)
+}
+
+# object 2088, town, row 127, column 65, level 0
+
+at 2 0x00025a5d
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2500 wood 7 ore 7 crystal 4 sulfur 4 mercury 4 gems 4
+{
+    give_creature(garrison, squire, 15)
+    give_creature(garrison, crossbowman, 15)
+    give_creature(garrison, crusader, 2)
+    inc_level(garrison_least_powerful, 1)
+}
+
+# hero "Rictis Iblemen" of object 2618, army, row 67, column 42, level 0
+
+at 2 0x00030845
+timed "Purple boss bonus." day 7 every 7 for everybody computers
+{
+    give_creature(this_army, catapult, 2)
+    give_creature(this_army, archangel, 2)
+}
+
+# hero "Rictis Iblemen" of object 2618, army, row 67, column 42, level 0
+
+at 2 0x000308b0
+timed "Level bonus" day 28 every 28 for everybody computers
+inc_level(this, 2)
+
+# object 2683, town, row 64, column 36, level 0
+
+at 2 0x000324e3
+timed "Comp Bonus" day 14 every 7 for everybody computers
+    gives gold 2500 wood 7 ore 7 crystal 4 sulfur 4 mercury 4 gems 4
+{
+    give_creature(garrison, ballista, 10)
+}

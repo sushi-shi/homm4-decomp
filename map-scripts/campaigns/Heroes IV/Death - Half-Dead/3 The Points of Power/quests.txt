@@ -1,0 +1,103 @@
+# object 266, seers_hut, row 111, column 52, level 0
+
+at 2 0x000089f0
+quest "Fifth Point of Power"
+    log <text, 57 letters>
+    proposal <text, 1344 letters>
+    progress <text, 66 letters>
+    triggered {}
+    condition has_hero(this_army, "Gauldoth Half-Dead")
+    question ""
+    completion {
+        text(<text, 1573 letters>)
+        win(red)
+    }
+    completed ""
+
+# object 267, seers_hut, row 51, column 122, level 0
+
+at 2 0x00009682
+quest "Fourth Point of Power "
+    log <text, 57 letters>
+    proposal <text, 366 letters>
+    progress <text, 66 letters>
+    triggered {}
+    condition has_hero(this_army, "Gauldoth Half-Dead")
+    question ""
+    completion {
+        text(<text, 1000 letters>)
+        set_bool($Fourth_Tower, true)
+    }
+    completed <text, 97 letters>
+
+# object 529, seers_hut, row 108, column 109, level 0
+
+at 2 0x0000deca
+quest "Third Point of Power"
+    log <text, 57 letters>
+    proposal <text, 112 letters>
+    progress <text, 66 letters>
+    triggered {}
+    condition has_hero(this_army, "Gauldoth Half-Dead")
+    question ""
+    completion {
+        text(<text, 189 letters>)
+        detonate("Pillar 3")
+    }
+    completed <text, 83 letters>
+
+# object 1281, seers_hut, row 76, column 3, level 0
+
+at 2 0x00019bbf
+quest "Second Point of Power"
+    log <text, 57 letters>
+    proposal <text, 112 letters>
+    progress <text, 66 letters>
+    triggered {}
+    condition has_hero(this_army, "Gauldoth Half-Dead")
+    question ""
+    completion {
+        text(<text, 189 letters>)
+        detonate("Pillar 2")
+    }
+    completed <text, 83 letters>
+
+# object 1962, quest_guard, row 106, column 73, level 0
+
+at 2 0x00027ba1
+quest "Fifth Gate"
+    log <text, 34 letters>
+    proposal <text, 286 letters>
+    progress <text, 148 letters>
+    triggered {}
+    condition $Fourth_Tower
+    question ""
+    completion {
+        text(<text, 241 letters>)
+    }
+
+# object 1963, quest_gate, row 82, column 51, level 0
+
+at 2 0x00027ef0
+quest "Purple and Teal"
+    log <text, 54 letters>
+    proposal <text, 141 letters>
+    progress <text, 82 letters>
+    triggered {}
+    condition is_color(current, teal) or is_color(current, purple)
+
+# object 2147, seers_hut, row 2, column 76, level 0
+
+at 2 0x0002b7f0
+quest "First Point of Power"
+    log <text, 57 letters>
+    proposal <text, 544 letters>
+    progress <text, 66 letters>
+    triggered {}
+    condition has_hero(this_army, "Gauldoth Half-Dead")
+    question ""
+    completion {
+        text(<text, 189 letters>)
+        detonate("Pillar 1")
+    }
+    completed <text, 110 letters>

@@ -1,0 +1,7 @@
+at 0 0x000001cd
+continuous "Continuous Event"
+if (is_dead("Ivor the Elf King")) enable_vc(blue)
+
+at 0 0x00000216
+continuous "Continuous Event"
+if (is_dead("Nicoletta High Priestess")) enable_vc(blue)

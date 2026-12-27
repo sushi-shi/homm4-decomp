@@ -1,0 +1,15 @@
+# object 3874, seers_hut, row 137, column 69, level 0
+
+at 0 0x00044df9
+quest "Chaos Oracle"
+    log <text, 113 letters>
+    proposal <text, 538 letters>
+    progress <text, 147 letters>
+    triggered {}
+    condition has_hero(this_army, "Kozuss")
+    question <text, 126 letters>
+    completion {
+        text(<text, 529 letters>)
+        win(current)
+    }
+    completed ""

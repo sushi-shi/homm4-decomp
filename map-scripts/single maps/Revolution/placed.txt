@@ -1,0 +1,15 @@
+at 0 0x000005c0
+placed "Peasants join player blue" for red blue green orange purple teal
+{
+    text(<text, 387 letters>)
+    give_creature(this_army, peasant, 46)
+    rem_event
+}
+
+at 0 0x000007b2
+placed "Peasants join player red" for red blue green orange purple teal
+{
+    text(<text, 387 letters>)
+    give_creature(this_army, peasant, 46)
+    rem_event
+}

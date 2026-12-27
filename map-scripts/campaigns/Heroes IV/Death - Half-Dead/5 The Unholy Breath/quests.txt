@@ -1,0 +1,55 @@
+# object 1321, seers_hut, row 55, column 52, level 1
+
+at 4 0x00019a21
+quest "Hadrin's Prison"
+    log <text, 37 letters>
+    proposal <text, 263 letters>
+    progress <text, 34 letters>
+    triggered {}
+    condition has_hero(this_army, "Gauldoth Half-Dead")
+    question ""
+    completion {
+        text(<text, 430 letters>)
+        give_creature(this_army, zombie, 30)
+    }
+    completed <text, 105 letters>
+
+# object 1408, quest_gate, row 15, column 27, level 1
+
+at 4 0x0001c0a2
+quest "Underground Gate"
+    log <text, 30 letters>
+    proposal <text, 80 letters>
+    progress <text, 59 letters>
+    triggered {}
+    condition not has_hero(this_army, "Kalibarr")
+
+# object 1516, seers_hut, row 33, column 30, level 0
+
+at 4 0x0001e3af
+quest "The Rendezvous"
+    log <text, 54 letters>
+    proposal <text, 114 letters>
+    progress <text, 34 letters>
+    triggered {}
+    condition has_hero(this_army, "Gauldoth Half-Dead")
+    question ""
+    completion {
+        text(<text, 1314 letters>)
+        detonate("Rocks")
+        gosub("ChangeOwner")
+    }
+    completed <text, 39 letters>
+
+# object 1549, quest_gate, row 53, column 55, level 0
+
+at 4 0x0001f61c
+quest "Hadrin's Stand"
+    log <text, 62 letters>
+    proposal ""
+    progress <text, 32 letters>
+    triggered {
+        text(<text, 459 letters>)
+        rem_event
+    }
+    condition has_hero(this_army, "Gauldoth Half-Dead") or has_artifact(this_army, bag_of_gold)

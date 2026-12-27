@@ -1,0 +1,7 @@
+# object 3078, army, row 79, column 44, level 0
+
+at 0 0x0003aab7
+triggerable "Change Proetho's Owner" for everybody
+{
+    change_owner(purple)
+}

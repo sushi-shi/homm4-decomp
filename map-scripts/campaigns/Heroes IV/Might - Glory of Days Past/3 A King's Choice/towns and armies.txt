@@ -1,0 +1,20 @@
+# hero "Vogel Backbreaker" of object 1827, town, row 66, column 136, level 0
+
+at 2 0x000226f9
+lose_combat for everybody
+    message <text, 833 letters>
+lose(opposing)
+
+# object 2050, carryover_hero, row 44, column 39, level 0
+
+at 2 0x00027bdd
+lose_combat for everybody
+    message <text, 62 letters>
+lose(red)
+
+# hero "Hundric" of object 2662, army, row 138, column 77, level 0
+
+at 2 0x00033e5c
+lose_combat for everybody
+    message <text, 1826 letters>
+win(opposing)

@@ -1,0 +1,35 @@
+# object 2, random_town, row 152, column 163, level 0
+
+at 0 0x000008aa
+lose_combat for everybody
+gosub("Take four towns to win.")
+
+# object 1547, random_town, row 196, column 141, level 0
+
+at 0 0x0001d8df
+lose_combat for everybody
+gosub("Take four towns to win.")
+
+# object 1547, random_town, row 196, column 141, level 0
+
+at 0 0x0001d94e
+entered for everybody
+no_op
+
+# object 7884, random_town, row 122, column 144, level 0
+
+at 0 0x00091a4c
+lose_combat for everybody
+gosub("Take four towns to win.")
+
+# object 7884, random_town, row 122, column 144, level 0
+
+at 0 0x00091abb
+entered for everybody
+gosub("Take four towns to win.")
+
+# object 10616, random_town, row 163, column 110, level 0
+
+at 0 0x000c98d4
+lose_combat for everybody
+gosub("Take four towns to win.")

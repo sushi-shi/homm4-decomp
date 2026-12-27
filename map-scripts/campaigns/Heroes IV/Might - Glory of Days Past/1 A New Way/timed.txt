@@ -1,0 +1,18 @@
+at 0 0x00000394
+timed "Event 1." day 1 for red blue green orange purple teal
+    message <text, 2481 letters>
+{}
+
+at 0 0x00000d7e
+timed "Event 3." day 7 for red blue green orange purple teal
+    message <text, 234 letters>
+no_op
+
+# hero "Waerjak" of object 733, army, row 39, column 7, level 1
+
+at 0 0x000101fc
+timed "Day 2 event" day 2 for everybody
+{
+    text(<text, 2493 letters>)
+    give_artifact(this, greatsword)
+}

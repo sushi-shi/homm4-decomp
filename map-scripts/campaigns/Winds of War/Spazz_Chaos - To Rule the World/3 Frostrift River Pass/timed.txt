@@ -1,0 +1,22 @@
+at 2 0x00000561
+timed "Computer Bonus" day 1 every 1 for purple computers
+    gives wood 2 ore 2 crystal 1 sulfur 1 mercury 1 gems 1
+{}
+
+at 2 0x000005a0
+timed "Timed Event" day 1 for red orange humans
+    message <text, 324 letters>
+{}
+
+at 2 0x00000720
+timed "Player Resource Shipment" day 7 every 7 for orange humans
+    message <text, 97 letters>
+    gives ore 14 sulfur 7
+{}
+
+# object 1693, town, row 80, column 123, level 0
+
+at 2 0x0001cdde
+timed "Timed Event" day 29 every 28 for orange humans
+    message <text, 77 letters>
+give_creature(garrison, mega_dragon, 1)

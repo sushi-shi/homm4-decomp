@@ -1,0 +1,12 @@
+version 27, expansion 0, 152 x 152 x 2, seed of the terrain 0x4e45
+name Mark of the Tiger
+difficulty 1, standard victory true, for several people false
+  colour 0: computer 0, towns [2]
+  colour 1: computer 0, towns [3, 5]
+  colour 2: computer 0, towns [4]
+  colour 3: computer 0, towns [3]
+  colour 4: human 0, towns [4]
+  colour 5: computer 0, towns [4]
+  team [4]
+  team [0, 1, 2, 3, 5]
+events: 2 timed, 1 triggerable, 3 continuous, 3 placed

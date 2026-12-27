@@ -1,0 +1,10 @@
+version 27, expansion 0, 228 x 228 x 1, seed of the terrain 0x7e01
+name The Pirate's Daughter
+difficulty 2, standard victory true, for several people false
+  colour 1: computer 0, towns [4]
+  colour 2: computer 0, towns [5]
+  colour 3: human 0, towns [3]
+  team [1]
+  team [2]
+  team [3]
+events: 6 timed, 0 triggerable, 1 continuous, 2 placed

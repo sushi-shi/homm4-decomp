@@ -1,0 +1,9 @@
+version 29, expansion 1, 152 x 152 x 1, seed of the terrain 0x7d0f
+name First Contact
+difficulty 1, standard victory false, for several people false
+  colour 0: computer 0, towns [0]
+  colour 1: human 0, towns [0, 2]
+  colour 3: computer 0, towns [0]
+  team [1]
+  team [0, 3]
+events: 1 timed, 0 triggerable, 1 continuous, 3 placed

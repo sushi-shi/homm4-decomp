@@ -1,0 +1,3 @@
+at 3 0x00001386
+continuous "Check for win"
+if (has_artifact(red, necklace_of_balance) and has_artifact(red, flame_of_chaos) and has_artifact(red, ice_scales)) win(red)

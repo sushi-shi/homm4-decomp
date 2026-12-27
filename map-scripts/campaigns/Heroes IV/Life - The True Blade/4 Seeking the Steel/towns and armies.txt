@@ -1,0 +1,49 @@
+# object 847, carryover_hero, row 42, column 67, level 0
+
+at 3 0x00010e14
+lose_combat for everybody
+{
+    text(<text, 71 letters>)
+    lose(owner)
+}
+
+# object 848, army, row 42, column 69, level 0
+
+at 3 0x00010ff9
+lose_combat for everybody
+{
+    text(<text, 104 letters>)
+    lose(owner)
+}
+
+# a hero of object 850, army, row 16, column 33, level 0
+
+at 3 0x00011218
+lose_combat for everybody
+{
+    if (is_color(opposing, purple)) {
+        text(<text, 1713 letters>)
+        win(opposing)
+    } else {
+        if (is_color(opposing, blue)) {
+            text(<text, 149 letters>)
+            lose(purple)
+        }
+    }
+}
+
+# object 946, army, row 33, column 32, level 0
+
+at 3 0x00013a6b
+begin_combat for everybody
+    message <text, 243 letters>
+{}
+
+# object 984, carryover_hero, row 43, column 68, level 0
+
+at 3 0x00014599
+lose_combat for everybody
+{
+    text(<text, 70 letters>)
+    lose(owner)
+}

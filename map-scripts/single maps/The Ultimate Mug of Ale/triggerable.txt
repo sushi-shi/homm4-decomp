@@ -1,0 +1,3 @@
+at 0 0x000009fd
+triggerable "Bomb the chain"
+detonate("1")

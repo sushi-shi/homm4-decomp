@@ -1,0 +1,10 @@
+version 29, expansion 2, 152 x 152 x 2, seed of the terrain 0x3a61
+name The Sacred Vale
+difficulty 1, standard victory true, for several people false
+  colour 1: computer 0, towns [0]
+  colour 2: human 0, towns [4]
+  colour 3: computer 0, towns [5]
+  colour 4: computer 0, towns [0]
+  team [2]
+  team [1, 3, 4]
+events: 2 timed, 0 triggerable, 1 continuous, 2 placed

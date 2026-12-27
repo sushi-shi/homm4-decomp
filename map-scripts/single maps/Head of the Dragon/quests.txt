@@ -1,0 +1,9 @@
+# object 526, quest_gate, row 89, column 109, level 0
+
+at 0 0x00009b23
+quest "Dragon troop guards."
+    log <text, 103 letters>
+    proposal <text, 256 letters>
+    progress <text, 90 letters>
+    triggered {}
+    condition is_computer(current) or has_artifact(this_army, dragon_scale_armor) and has_artifact(this_army, dragon_scale_shield)

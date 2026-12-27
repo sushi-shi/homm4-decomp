@@ -1,0 +1,20 @@
+at 1 0x000013fe
+continuous "2 days after Elwin defeats Undead army"
+if (not ($Elwin_defeats_undead_army == 0) and day == $Elwin_defeats_undead_army + 2) {
+    text(<text, 346 letters>)
+    rem_event
+}
+
+at 1 0x00001617
+continuous "4 days after Elwin defeats the Undead army"
+if (not ($Elwin_defeats_undead_army == 0) and day == $Elwin_defeats_undead_army + 4) {
+    text(<text, 323 letters>)
+    rem_event
+}
+
+at 1 0x0000181d
+continuous "Change win from defeat all trolls to kill Worllarc"
+if (is_eliminated(orange)) {
+    set_vc_text(purple, <text, 39 letters>)
+    rem_event
+}

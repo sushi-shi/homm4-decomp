@@ -1,0 +1,51 @@
+# object 5631, army, row 141, column 97, level 0
+
+at 2 0x00069801
+begin_combat for orange humans
+    message <text, 441 letters>
+rem_event
+
+# object 5639, carryover_hero, row 82, column 42, level 0
+
+at 2 0x00069dbe
+lose_combat for everybody
+{
+    lose(orange)
+}
+
+# object 5640, carryover_hero, row 85, column 41, level 0
+
+at 2 0x00069ea3
+lose_combat for everybody
+{
+    lose(orange)
+}
+
+# object 6204, town, row 135, column 94, level 0
+
+at 2 0x000745a7
+lose_combat for everybody
+{
+    text(<text, 1349 letters>)
+    set_num($Captured, day)
+    rem_event
+}
+
+# object 6204, town, row 135, column 94, level 0
+
+at 2 0x00074b6f
+entered for orange humans
+{
+    if (has_artifact(orange, grail)) {
+        text(<text, 1407 letters>)
+        set_vc_text(owner, <text, 24 letters>)
+        set_bool($WinningCondition, true)
+        rem_event
+    }
+}
+
+# hero "Cyrca" of object 6205, prison, row 26, column 137, level 0
+
+at 2 0x0007526a
+lose_combat for everybody
+lose(orange)

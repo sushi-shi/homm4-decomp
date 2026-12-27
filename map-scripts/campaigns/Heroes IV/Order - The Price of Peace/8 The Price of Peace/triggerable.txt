@@ -1,0 +1,7 @@
+at 7 0x00000f5e
+triggerable "Pathway opens"
+if (is_eliminated(teal)) {
+    text(<text, 1419 letters>)
+    set_num($tharj, day)
+    rem_event
+}

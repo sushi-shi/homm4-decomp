@@ -1,0 +1,29 @@
+at 5 0x00000373
+timed "Starting Text" day 1 for red blue green orange purple teal humans
+    message <text, 2560 letters>
+rem_event
+
+at 5 0x00000db5
+timed "Must Seek Emilia" day 3 for red blue green orange purple teal humans
+    message <text, 691 letters>
+rem_event
+
+at 5 0x000010ad
+timed "Event 3" day 5 for red blue green orange purple teal humans
+    message <text, 741 letters>
+rem_event
+
+at 5 0x000013ce
+timed "Letter to Gavin." day 7 for red blue green orange purple teal humans
+    message <text, 936 letters>
+rem_event
+
+at 5 0x000017bb
+timed "Gavin's reply" day 12 for red blue green orange purple teal humans
+    message <text, 1353 letters>
+rem_event
+
+at 5 0x00001d46
+timed "Second letter to Gavin." day 13 for red blue green orange purple teal humans
+    message <text, 1054 letters>
+rem_event

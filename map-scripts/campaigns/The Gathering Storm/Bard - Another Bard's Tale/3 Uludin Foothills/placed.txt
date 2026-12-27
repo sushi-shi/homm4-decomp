@@ -1,0 +1,55 @@
+at 2 0x00001361
+placed "Crystal mine" for red blue green orange purple teal humans
+    message <text, 435 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 2 0x00001562
+placed "Dragons" for red blue green orange purple teal humans
+    message <text, 316 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 2 0x000016e7
+placed "Little Village" for red blue green orange purple teal humans
+    message <text, 372 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 2 0x000018ab
+placed "The north" for red blue green orange purple teal humans
+    message <text, 299 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 2 0x00001a21
+placed "The west" for red blue green orange purple teal humans
+    message <text, 413 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 2 0x00001c08
+placed "Village 1" for red blue green orange purple teal humans
+    message <text, 447 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 2 0x00001e12
+placed "Village 2" for red blue green orange purple teal humans
+    message <text, 429 letters>
+{
+    rem_event
+    rem_this
+}

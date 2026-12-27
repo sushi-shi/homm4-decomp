@@ -1,0 +1,6 @@
+at 0 0x000004b2
+triggerable "Take four towns to win."
+if (owns_town(current, "New Zanf") and owns_town(current, "Zafnaz") and owns_town(current, "Zanfania") and owns_town(current, "Zanfaville")) {
+    text(<text, 169 letters>)
+    win(current)
+}

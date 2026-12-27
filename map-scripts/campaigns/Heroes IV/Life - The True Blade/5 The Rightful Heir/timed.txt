@@ -1,0 +1,34 @@
+at 4 0x00000455
+timed "Beginning" day 1 for purple humans
+    message <text, 3523 letters>
+{}
+
+at 4 0x00001252
+timed "Letter to Worton" day 2 for purple humans
+    message <text, 1290 letters>
+{}
+
+at 4 0x0000179d
+timed "Worton's Thugs" day 5 for purple humans
+    message <text, 602 letters>
+{}
+
+at 4 0x00001a36
+timed "Porsha" day 8 for purple humans
+    message <text, 660 letters>
+{}
+
+at 4 0x00001d01
+timed "Porsha" day 11 for red blue green orange purple teal
+    message <text, 3210 letters>
+{}
+
+at 4 0x000029c2
+timed "Worton" day 13 for purple humans
+    message <text, 1751 letters>
+{}
+
+at 4 0x000030d0
+timed "Prison" day 16 for purple humans
+    message <text, 873 letters>
+{}

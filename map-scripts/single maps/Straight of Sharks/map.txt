@@ -1,0 +1,12 @@
+version 27, expansion 0, 152 x 152 x 2, seed of the terrain 0x4b40
+name The Straight of Sharks.
+difficulty 1, standard victory true, for several people false
+  colour 0: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 1: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 2: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 3: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 4: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 5: human 0, towns [0, 1, 2, 3, 4, 5]
+  team [1, 2, 4]
+  team [0, 3, 5]
+events: 1 timed, 0 triggerable, 0 continuous, 0 placed

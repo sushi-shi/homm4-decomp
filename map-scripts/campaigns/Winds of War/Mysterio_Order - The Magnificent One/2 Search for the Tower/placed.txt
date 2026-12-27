@@ -1,0 +1,44 @@
+at 1 0x000013fe
+placed "Destroy Pool of Power 1" for red blue green orange purple teal humans
+{
+    text(<text, 79 letters>)
+    set_bool($Destroyed_fountain_1, true)
+    detonate("Destroy fountain 1")
+    rem_event
+}
+
+at 1 0x000014ea
+placed "Destroy Pool of Power 2" for red blue green orange purple teal humans
+{
+    text(<text, 75 letters>)
+    set_bool($Pool_2_is_destroyed, true)
+    detonate("Destroy Fountain 2")
+    rem_event
+}
+
+at 1 0x000015d1
+placed "Destroy Pool of Power 3" for red blue green orange purple teal humans
+{
+    text(<text, 97 letters>)
+    set_bool($Pool_3_is_destroyed, true)
+    detonate("Destroy Fountain 3")
+    rem_event
+}
+
+at 1 0x000016ce
+placed "Destroy Pool of Power 4" for red blue green orange purple teal humans
+{
+    text(<text, 91 letters>)
+    set_bool($Pool_4_is_destroyed, true)
+    detonate("Destroy Fountain 4")
+    rem_event
+}
+
+at 1 0x000017c5
+placed "Destroy Pool of Power 5" for red blue green orange purple teal humans
+{
+    text(<text, 88 letters>)
+    set_bool($Pool_5_is_destroyed, true)
+    detonate("Destroy Fountain 5")
+    rem_event
+}

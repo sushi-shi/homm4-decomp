@@ -1,0 +1,8 @@
+version 29, expansion 2, 76 x 76 x 2, seed of the terrain 0x797d
+name Wrath of Nature
+difficulty 2, standard victory false, for several people false
+  colour 2: human 0, towns [4]
+  colour 4: computer 0, towns [0]
+  team [4]
+  team [2]
+events: 4 timed, 0 triggerable, 0 continuous, 0 placed

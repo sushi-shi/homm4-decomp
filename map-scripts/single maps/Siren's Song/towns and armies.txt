@@ -1,0 +1,17 @@
+# object 1778, random_town, row 64, column 136, level 0
+
+at 0 0x00020181
+entered for teal computers
+{
+    give_material(owner, gold 15000 wood 25 ore 25 sulfur 8 mercury 8 gems 22)
+    rem_event
+}
+
+# object 1816, random_town, row 74, column 103, level 0
+
+at 0 0x000212f6
+entered for blue computers
+{
+    give_material(owner, gold 15000 wood 23 ore 23 sulfur 8 mercury 8 gems 22)
+    rem_event
+}

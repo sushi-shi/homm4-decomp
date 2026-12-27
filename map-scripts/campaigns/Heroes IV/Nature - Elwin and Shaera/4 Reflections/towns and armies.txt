@@ -1,0 +1,29 @@
+# object 2383, town, row 6, column 74, level 0
+
+at 3 0x0002d187
+lose_combat for everybody
+if (is_color(opposing, purple)) {
+    text(<text, 2582 letters>)
+    rem_event
+}
+
+# object 2423, town, row 75, column 6, level 0
+
+at 3 0x0002e8f7
+lose_combat for everybody
+{
+    text(<text, 1689 letters>)
+    win(purple)
+}
+
+# object 2831, carryover_hero, row 53, column 117, level 0
+
+at 3 0x00037535
+lose_combat for everybody
+lose(purple)
+
+# object 3157, army, row 76, column 101, level 0
+
+at 3 0x0003d369
+lose_combat for everybody
+set_num($who_killed_medusas, player(opposing))

@@ -1,0 +1,3 @@
+at 0 0x0000013b
+timed "Timed Event" day 3 for red blue green orange purple teal
+text(<text, 114 letters>)

@@ -1,0 +1,19 @@
+# object 2158, town, row 137, column 71, level 0
+
+at 1 0x00024b94
+triggerable "Alarm goes off, creatures added." for everybody computers
+    gives gold 8000
+{
+    give_creature(garrison, archangel, 5)
+    give_creature(garrison, squire, 150)
+}
+
+# object 2166, town, row 71, column 20, level 0
+
+at 1 0x00024f2c
+triggerable "Forest garrison breached." for everybody computers
+    gives gold 8000
+{
+    give_creature(garrison, elf, 55)
+    give_creature(garrison, gargantuan, 3)
+}

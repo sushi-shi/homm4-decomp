@@ -1,0 +1,17 @@
+# a hero of object 842, town, row 104, column 82, level 0
+
+at 0 0x0000f736
+timed "Timed Event" day 1 for red computers
+{
+    inc_level(this, 11)
+    rem_event
+}
+
+# a hero of object 1792, town, row 82, column 111, level 0
+
+at 0 0x0002070c
+timed "Timed Event" day 1 for green computers
+{
+    inc_level(this, 14)
+    rem_event
+}

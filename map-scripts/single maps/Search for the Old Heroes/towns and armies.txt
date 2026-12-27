@@ -1,0 +1,15 @@
+# object 4918, army, row 66, column 81, level 0
+
+at 0 0x0005b589
+lose_combat for everybody
+    gives gold 1000
+{}
+
+# hero "Davith Bothain" of object 5058, army, row 80, column 28, level 0
+
+at 0 0x0005e285
+lose_combat for everybody
+{
+    text(<text, 58 letters>)
+    lose(owner)
+}

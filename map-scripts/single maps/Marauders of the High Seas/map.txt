@@ -1,0 +1,8 @@
+version 27, expansion 0, 76 x 76 x 2, seed of the terrain 0x784a
+name Marauders of the High Seas
+difficulty 2, standard victory true, for several people false
+  colour 2: human 0, towns [4]
+  colour 3: computer 0, towns [3]
+  team [3]
+  team [2]
+events: 2 timed, 0 triggerable, 0 continuous, 0 placed

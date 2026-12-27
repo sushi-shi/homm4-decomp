@@ -1,0 +1,56 @@
+at 2 0x0000241a
+placed "Heads On A Pole" for red blue green orange purple teal humans
+{
+    text(<text, 714 letters>)
+    rem_event
+}
+
+at 2 0x00002735
+placed "Looking" for red blue green orange purple teal humans
+{
+    text(<text, 549 letters>)
+    rem_event
+}
+
+at 2 0x000029a3
+placed "Medusas" for red blue green orange purple teal humans
+    message <text, 757 letters>
+{
+    give_creature(this_army, medusa, 50)
+    rem_event
+}
+
+at 2 0x00002ceb
+placed "Obelisk 1" for red blue green orange purple teal
+    message <text, 334 letters>
+rem_event
+
+at 2 0x00002e73
+placed "Obelisk 2" for red blue green orange purple teal
+    message <text, 361 letters>
+rem_event
+
+at 2 0x00003016
+placed "Obelisk 3" for red blue green orange purple teal
+    message <text, 215 letters>
+rem_event
+
+at 2 0x00003127
+placed "Pandora" for red blue green orange purple teal
+    message <text, 190 letters>
+{
+    combat(this_army, efreet 24) {
+        give_material(current, gold 100000 ore 24 crystal 5 gems 16)
+    }
+    rem_this
+    rem_event
+}
+
+at 2 0x00003282
+placed "Prison" for red orange humans
+    message <text, 276 letters>
+{
+    combat(this_army, minotaur 60, efreet 20) {}
+    set_lc_text(orange, <text, 58 letters>)
+    rem_event
+}

@@ -1,0 +1,19 @@
+# hero "Ramador" of object 725, army, row 48, column 63, level 0
+
+at 0 0x0000d640
+lose_combat for everybody
+if (has_hero(opposing_army, "Cassius")) {
+    text(<text, 278 letters>)
+    win(purple)
+    rem_event
+} else win(purple)
+
+# hero "Cassius" of object 780, army, row 56, column 19, level 0
+
+at 0 0x0000ec16
+lose_combat for everybody
+if (has_hero(opposing_army, "Ramador")) {
+    text(<text, 401 letters>)
+    win(teal)
+    rem_event
+} else win(teal)

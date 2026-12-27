@@ -1,0 +1,25 @@
+# object 1023, seers_hut, row 53, column 121, level 0
+
+at 0 0x000114f5
+quest "Old Farm"
+    log ""
+    proposal ""
+    progress ""
+    triggered text(<text, 66 letters>)
+    condition false
+    question ""
+    completion {}
+    completed ""
+
+# object 1064, seers_hut, row 112, column 74, level 0
+
+at 0 0x00011f64
+quest "Red Barn"
+    log ""
+    proposal ""
+    progress ""
+    triggered text(<text, 75 letters>)
+    condition false
+    question ""
+    completion {}
+    completed ""

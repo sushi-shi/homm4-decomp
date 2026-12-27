@@ -1,0 +1,35 @@
+# object 527, army, row 142, column 75, level 0
+
+at 0 0x0000a437
+begin_combat for green computers
+{
+    inc_level(this_army_any, 12)
+    rem_event
+}
+
+# object 783, army, row 77, column 142, level 0
+
+at 0 0x0000f9c5
+begin_combat for red computers
+{
+    inc_level(this_army_any, 12)
+    rem_event
+}
+
+# object 1851, town, row 67, column 138, level 0
+
+at 0 0x000229eb
+entered for red computers
+{
+    give_creature(this_army, genie, 17)
+    rem_event
+}
+
+# object 1878, town, row 138, column 65, level 0
+
+at 0 0x000234e8
+entered for green computers
+{
+    give_creature(this_army, monk, 25)
+    rem_event
+}

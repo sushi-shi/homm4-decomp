@@ -1,0 +1,32 @@
+# object 978, town, row 13, column 39, level 1
+
+at 3 0x000140c7
+lose_combat for everybody humans
+    message <text, 1542 letters>
+rem_event
+
+# hero "Old King Dreggar" of object 1924, army, row 20, column 42, level 1
+
+at 3 0x00026e31
+lose_combat for everybody
+{
+    text(<text, 1527 letters>)
+    win(opposing)
+    rem_event
+}
+
+# object 1924, army, row 20, column 42, level 1
+
+at 3 0x000274e4
+lose_combat for everybody humans
+{
+    text("")
+    lose(red)
+    rem_event
+}
+
+# object 1937, carryover_hero, row 17, column 53, level 0
+
+at 3 0x000279ba
+lose_combat for everybody
+lose(purple)

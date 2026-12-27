@@ -1,0 +1,64 @@
+at 0 0x000004cf
+placed "Hero passes Lucky Man 1" for red blue green orange purple teal
+if (is_color(current, blue)) {
+    text(<text, 168 letters>)
+    rem_event
+}
+
+at 0 0x000005e7
+placed "Hero passes Lucky Man 2" for red blue green orange purple teal
+if (is_color(current, blue)) {
+    text(<text, 161 letters>)
+    rem_event
+}
+
+at 0 0x000006f8
+placed "Hero steps on mushrooms 1" for red blue green orange purple teal
+if (is_color(current, blue)) {
+    text(<text, 247 letters>)
+    dec_morale(this_army, 1)
+    rem_event
+}
+
+at 0 0x0000086f
+placed "Hero steps on mushrooms 2" for red blue green orange purple teal
+if (is_color(current, blue)) {
+    text(<text, 161 letters>)
+    dec_morale(this_army, 1)
+    rem_event
+}
+
+at 0 0x00000990
+placed "Hero steps on mushrooms 3" for red blue green orange purple teal
+if (is_color(current, blue)) {
+    text(<text, 150 letters>)
+    dec_morale(this_army, 1)
+    rem_event
+}
+
+at 0 0x00000aa6
+placed "Open Chaos town" for red blue green orange purple teal
+{
+    detonate("Chaos Town Bomb")
+    rem_event
+}
+
+at 0 0x00000b08
+placed "Open Might town" for red blue green orange purple teal
+detonate("Might Town Bomb")
+
+at 0 0x00000b58
+placed "Open skeleton pen" for red blue green orange purple teal
+{
+    detonate("Skeleton pen bomb")
+    rem_event
+}
+
+at 0 0x00000bbe
+placed "Unleash Lucky Men and open Nature town" for red blue green orange purple teal
+{
+    detonate("Unleash Lucky Man 1")
+    detonate("Unleash Lucky Man 2")
+    detonate("Nature Town Bomb")
+    rem_event
+}

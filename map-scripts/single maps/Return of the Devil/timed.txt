@@ -1,0 +1,16 @@
+at 0 0x000001aa
+timed "Dark days ahead." day 1 for red blue green orange purple teal
+    message <text, 505 letters>
+{}
+
+at 0 0x000003e4
+timed "Running rampant." day 5 for red blue green orange purple teal
+    message <text, 283 letters>
+text("")
+
+at 0 0x00000543
+timed "Lose game." day 84 for red blue green orange purple teal
+{
+    text(<text, 185 letters>)
+    lose(current)
+}

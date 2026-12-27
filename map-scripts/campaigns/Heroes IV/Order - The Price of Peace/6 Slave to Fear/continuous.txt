@@ -1,0 +1,11 @@
+at 5 0x000021b4
+continuous "Loss Condition"
+set_lc_text(purple, <text, 12 letters>)
+
+at 5 0x000021e4
+continuous "Loss Message"
+set_l_msg(purple, <text, 60 letters>)
+
+at 5 0x00002240
+continuous "Win Condition"
+set_vc_text(purple, <text, 23 letters>)

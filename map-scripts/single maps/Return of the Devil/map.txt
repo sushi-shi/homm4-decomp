@@ -1,0 +1,12 @@
+version 27, expansion 0, 76 x 76 x 2, seed of the terrain 0x2439
+name Return of the Devil
+difficulty 2, standard victory false, for several people false
+  colour 0: computer 0, towns [5]
+  colour 1: human 0, towns [1]
+  colour 2: computer 0, towns [4]
+  colour 5: computer 0, towns [1]
+  team [0]
+  team [2]
+  team [1]
+  team [5]
+events: 3 timed, 0 triggerable, 0 continuous, 0 placed

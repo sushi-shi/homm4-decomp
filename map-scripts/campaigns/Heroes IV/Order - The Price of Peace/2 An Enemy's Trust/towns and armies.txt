@@ -1,0 +1,36 @@
+# hero "Solymr" of object 2201, army, row 74, column 133, level 0
+
+at 1 0x00028c91
+lose_combat for everybody
+{
+    text(<text, 1453 letters>)
+    win(opposing)
+    rem_event
+}
+
+# object 2358, town, row 136, column 71, level 0
+
+at 1 0x0002c020
+lose_combat for everybody humans
+    message <text, 586 letters>
+rem_event
+
+# object 2759, carryover_hero, row 81, column 30, level 0
+
+at 1 0x0003461a
+lose_combat for everybody
+lose(purple)
+
+# object 3720, army, row 87, column 56, level 0
+
+at 1 0x0004763e
+begin_combat for everybody humans
+    message <text, 218 letters>
+rem_event
+
+# object 3720, army, row 87, column 56, level 0
+
+at 1 0x00047747
+lose_combat for everybody humans
+    message <text, 761 letters>
+{}

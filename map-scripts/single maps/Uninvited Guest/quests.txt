@@ -1,0 +1,19 @@
+# object 317, quest_gate, row 18, column 62, level 0
+
+at 0 0x00005fe7
+quest "Death's Hand Gate."
+    log <text, 72 letters>
+    proposal ""
+    progress <text, 71 letters>
+    triggered {}
+    condition is_color(current, orange)
+
+# object 1939, quest_gate, row 84, column 129, level 0
+
+at 0 0x00025099
+quest "Death's Hand Gate."
+    log <text, 72 letters>
+    proposal ""
+    progress <text, 71 letters>
+    triggered {}
+    condition is_color(current, orange)

@@ -1,0 +1,6 @@
+at 1 0x00006c9d
+placed "Bloody Cove" for red blue green orange purple teal humans
+{
+    text(<text, 297 letters>)
+    rem_event
+}

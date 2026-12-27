@@ -1,0 +1,12 @@
+version 27, expansion 0, 76 x 76 x 1, seed of the terrain 0x3c6f
+name Danger in the Trees
+difficulty 1, standard victory true, for several people false
+  colour 0: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 1: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 2: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 3: human 0, towns [0, 1, 2, 3, 4, 5]
+  team [0]
+  team [1]
+  team [2]
+  team [3]
+events: 3 timed, 0 triggerable, 4 continuous, 0 placed

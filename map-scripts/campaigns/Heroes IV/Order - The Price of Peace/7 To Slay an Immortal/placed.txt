@@ -1,0 +1,50 @@
+at 6 0x0000153d
+placed "Emilia Enters Crypt" for red blue green orange purple teal humans
+    message <text, 1188 letters>
+rem_event
+
+at 6 0x00001a25
+placed "Nearing Mazellian" for red blue green orange purple teal humans
+    message <text, 1055 letters>
+rem_event
+
+at 6 0x00001e86
+placed "orc attack" for red blue green orange purple teal humans
+    message <text, 1643 letters>
+rem_event
+
+at 6 0x0000252c
+placed "Removing the Curse" for red blue green orange purple teal humans
+    message <text, 1252 letters>
+rem_event
+
+at 6 0x00002a53
+placed "Soldiers think I'm Crazy" for red blue green orange purple teal humans
+    message <text, 2118 letters>
+rem_event
+
+at 6 0x000032e2
+placed "Solymr Joins Daeraphena" for red blue green orange purple teal humans
+    message <text, 1458 letters>
+{
+    gosub("Solymr gets town")
+    rem_event
+}
+
+at 6 0x000038fc
+placed "Solymr's Start" for red blue green orange purple teal humans
+    message <text, 628 letters>
+rem_event
+
+at 6 0x00003baf
+placed "Sword of the Gods" for red blue green orange purple teal humans
+{
+    give_artifact(this_army, sword_of_the_gods)
+    text(<text, 568 letters>)
+    rem_this
+}
+
+at 6 0x00003e4d
+placed "The Party" for red blue green orange purple teal humans
+    message <text, 741 letters>
+rem_event

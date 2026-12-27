@@ -1,0 +1,17 @@
+# object 2159, town, row 7, column 76, level 0
+
+at 0 0x00027cef
+lose_combat for everybody
+{
+    if (owns_hero(purple, "Sir Edward Dactyl")) {
+        text(<text, 635 letters>)
+        win(purple)
+    }
+}
+
+# hero "Sir Edward Dactyl" of object 2307, army, row 103, column 115, level 0
+
+at 0 0x0002b556
+lose_combat for everybody
+    message <text, 261 letters>
+lose(owner)

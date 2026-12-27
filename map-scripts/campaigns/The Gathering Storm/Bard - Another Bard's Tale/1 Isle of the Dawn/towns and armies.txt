@@ -1,0 +1,40 @@
+# object 546, town, row 55, column 114, level 0
+
+at 0 0x0000b67d
+lose_combat for everybody
+{
+    build(dwelling_1)
+    build(dwelling_2)
+    build(dwelling_3)
+    build(dwelling_5)
+}
+
+# object 672, town, row 44, column 48, level 0
+
+at 0 0x0000e333
+lose_combat for blue green orange purple teal nobody humans
+    message <text, 424 letters>
+{
+    give_artifact(opposing_army, harmonic_chainmail)
+    win(green)
+}
+
+# object 693, town, row 118, column 80, level 0
+
+at 0 0x0000f3a9
+lose_combat for everybody humans
+    message <text, 579 letters>
+rem_event
+
+# object 694, town, row 85, column 69, level 0
+
+at 0 0x0000f72a
+lose_combat for everybody humans
+    message <text, 629 letters>
+rem_event
+
+# object 906, army, row 50, column 51, level 0
+
+at 0 0x00015b2b
+lose_combat for everybody
+no_op

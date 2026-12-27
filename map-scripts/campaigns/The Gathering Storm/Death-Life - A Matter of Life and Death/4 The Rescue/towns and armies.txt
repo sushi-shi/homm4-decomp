@@ -1,0 +1,18 @@
+# object 955, army, row 31, column 24, level 1
+
+at 3 0x00012211
+lose_combat for everybody
+set_bool($DefeatedDragons, true)
+
+# object 956, army, row 43, column 9, level 1
+
+at 3 0x000122d7
+lose_combat for everybody
+set_bool($DefeatedBehemoths, true)
+
+# object 1625, town, row 38, column 29, level 1
+
+at 3 0x0001e9a9
+lose_combat for everybody humans
+    message <text, 311 letters>
+win(opposing)

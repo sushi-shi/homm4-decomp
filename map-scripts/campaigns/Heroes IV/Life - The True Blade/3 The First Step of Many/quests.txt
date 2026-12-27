@@ -1,0 +1,25 @@
+# object 4340, seers_hut, row 62, column 136, level 0
+
+at 2 0x0004ff7b
+quest "Desette's Home"
+    log ""
+    proposal ""
+    progress ""
+    triggered {
+        if (is_color(current, purple)) text(<text, 1251 letters>)
+        win(current)
+    }
+    condition false
+    question ""
+    completion {}
+    completed ""
+
+# object 4356, quest_gate, row 82, column 133, level 0
+
+at 2 0x00050a87
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition is_color(current, purple)

@@ -1,0 +1,54 @@
+# object 642, seers_hut, row 41, column 109, level 0
+
+at 1 0x0000d4a5
+quest "Dwarves retribution Quest."
+    log <text, 138 letters>
+    proposal <text, 246 letters>
+    progress <text, 94 letters>
+    triggered {}
+    condition creatures(this_army, berserker) >= 70
+    question <text, 101 letters>
+    completion {
+        detonate("Open Mountain Pass")
+        take_creature(this_army, berserker, 70)
+    }
+    completed <text, 90 letters>
+
+# object 688, seers_hut, row 134, column 80, level 0
+
+at 1 0x0000e4af
+quest "Angry Peasant Quest."
+    log <text, 74 letters>
+    proposal <text, 164 letters>
+    progress <text, 80 letters>
+    triggered {}
+    condition is_dead("Ungadin") or is_imprisoned("Ungadin")
+    question ""
+    completion {
+        text(<text, 120 letters>)
+        give_artifact(this_army, shield_of_darkness)
+        give_material(current, gold 6000)
+    }
+    completed <text, 46 letters>
+
+# object 1461, quest_guard, row 46, column 112, level 0
+
+at 1 0x0001c8a0
+quest "Destroy Barbarians"
+    log <text, 52 letters>
+    proposal <text, 176 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition is_eliminated(red)
+    question ""
+    completion text(<text, 105 letters>)
+
+# object 2068, quest_gate, row 62, column 51, level 0
+
+at 1 0x00027fce
+quest "Power Hero gate."
+    log <text, 53 letters>
+    proposal <text, 97 letters>
+    progress <text, 33 letters>
+    triggered {}
+    condition has_hero(this_army, "Alita Eventide")

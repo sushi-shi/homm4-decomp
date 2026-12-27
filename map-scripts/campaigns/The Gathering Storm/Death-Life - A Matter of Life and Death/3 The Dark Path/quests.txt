@@ -1,0 +1,104 @@
+# object 429, quest_gate, row 75, column 56, level 0
+
+at 2 0x0000827f
+quest "Deaths Head gate."
+    log <text, 47 letters>
+    proposal <text, 80 letters>
+    progress <text, 69 letters>
+    triggered {}
+    condition is_computer(current)
+
+# object 467, quest_guard, row 109, column 43, level 0
+
+at 2 0x00008e44
+quest "Life Shield Quest."
+    log <text, 57 letters>
+    proposal <text, 164 letters>
+    progress <text, 59 letters>
+    triggered {}
+    condition has_artifact(this_army, shield_of_light)
+    question <text, 74 letters>
+    completion {
+        text(<text, 97 letters>)
+        rem_artifact(this_army, shield_of_light)
+    }
+
+# object 535, quest_guard, row 33, column 48, level 0
+
+at 2 0x0000a32e
+quest "Wizards Gate."
+    log <text, 52 letters>
+    proposal <text, 194 letters>
+    progress <text, 40 letters>
+    triggered {}
+    condition creatures(this_army, earth_elemental) >= 8
+    question <text, 79 letters>
+    completion take_creature(this_army, earth_elemental, 8)
+
+# object 1634, seers_hut, row 44, column 33, level 0
+
+at 2 0x0001de1c
+quest "Troglodyte Quest."
+    log <text, 51 letters>
+    proposal <text, 190 letters>
+    progress <text, 53 letters>
+    triggered {}
+    condition creatures(this_army, orc) >= 50
+    question <text, 76 letters>
+    completion {
+        take_creature(this_army, orc, 50)
+        give_material(current, gold 5000 sulfur 10 gems 10)
+    }
+    completed ""
+
+# object 1889, seers_hut, row 121, column 47, level 1
+
+at 2 0x00022ea6
+quest "Lich Demands."
+    log <text, 64 letters>
+    proposal <text, 226 letters>
+    progress <text, 92 letters>
+    triggered {}
+    condition creatures(this_army, vampire) >= 12
+    question <text, 86 letters>
+    completion {
+        take_creature(this_army, vampire, 12)
+        detonate("Clear the way to the Life Shield")
+    }
+    completed <text, 65 letters>
+
+# object 1965, seers_hut, row 127, column 94, level 0
+
+at 2 0x00024801
+quest "Troll family quest."
+    log <text, 42 letters>
+    proposal <text, 124 letters>
+    progress <text, 63 letters>
+    triggered {}
+    condition creatures(this_army, zombie) >= 50
+    question <text, 51 letters>
+    completion {
+        take_creature(this_army, zombie, 50)
+        give_material(current, gold 8000)
+    }
+    completed ""
+
+# object 2793, quest_gate, row 110, column 94, level 0
+
+at 2 0x00032bf1
+quest "Death's Head Gate."
+    log <text, 60 letters>
+    proposal <text, 84 letters>
+    progress <text, 63 letters>
+    triggered {}
+    condition is_computer(current)
+
+# object 2803, quest_gate, row 89, column 96, level 0
+
+at 2 0x00032fd6
+quest "Bones Ville gate."
+    log <text, 39 letters>
+    proposal <text, 136 letters>
+    progress <text, 51 letters>
+    triggered {}
+    condition owns_town(current, "Bones Ville")

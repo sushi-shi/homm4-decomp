@@ -1,0 +1,5 @@
+# object 964, army, row 80, column 50, level 0
+
+at 2 0x00012ba2
+lose_combat for everybody
+win(opposing)

@@ -1,0 +1,84 @@
+# object 433, seers_hut, row 70, column 49, level 0
+
+at 0 0x00008878
+quest "Artifact maker."
+    log <text, 80 letters>
+    proposal <text, 219 letters>
+    progress <text, 108 letters>
+    triggered {}
+    condition materials(current, wood) >= 100 and materials(current, ore) >= 100 and materials(current, gems) >= 40 and materials(current, sulfur) >= 40 and materials(current, gold) >= 6000
+    question <text, 95 letters>
+    completion {
+        take_material(current, gold 6000 wood 100 ore 100 sulfur 40 gems 40)
+        text(<text, 160 letters>)
+        give_artifact(this_army, armor_of_order)
+    }
+    completed <text, 55 letters>
+
+# object 765, quest_gate, row 52, column 50, level 0
+
+at 0 0x0000f81d
+quest "Gate needs a key"
+    log <text, 49 letters>
+    proposal <text, 84 letters>
+    progress <text, 53 letters>
+    triggered {}
+    condition is_human(current) and $Key_to_the_northern_gate
+
+# object 818, quest_gate, row 35, column 100, level 0
+
+at 0 0x00010888
+quest "Locked eastern gate number 2"
+    log <text, 44 letters>
+    proposal <text, 74 letters>
+    progress <text, 53 letters>
+    triggered {}
+    condition is_human(current) and $Key_to_second_gate
+
+# object 917, seers_hut, row 45, column 97, level 0
+
+at 0 0x000126cc
+quest "Key to gate number 2"
+    log <text, 86 letters>
+    proposal <text, 196 letters>
+    progress <text, 87 letters>
+    triggered {}
+    condition materials(current, gold) >= 20000 and materials(current, crystal) >= 30 and materials(current, gems) >= 30
+    question <text, 91 letters>
+    completion {
+        take_material(current, gold 20000 crystal 30 gems 30)
+        set_bool($Key_to_second_gate, true)
+    }
+    completed ""
+
+# object 1056, seers_hut, row 60, column 61, level 0
+
+at 0 0x000156b6
+quest "Farmer's key to the gate."
+    log <text, 81 letters>
+    proposal <text, 141 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition materials(current, gold) >= 5000 and materials(current, wood) >= 45 and materials(current, gems) >= 25
+    question <text, 95 letters>
+    completion {
+        take_material(current, gold 5000 wood 45 gems 25)
+        set_bool($Key_to_the_northern_gate, true)
+    }
+    completed ""
+
+# object 1530, seers_hut, row 71, column 145, level 0
+
+at 0 0x0001e305
+quest "Safehouse."
+    log <text, 50 letters>
+    proposal <text, 101 letters>
+    progress <text, 40 letters>
+    triggered {}
+    condition has_hero(this_army, "Nefilis")
+    question ""
+    completion {
+        text(<text, 118 letters>)
+        win(current)
+    }
+    completed ""

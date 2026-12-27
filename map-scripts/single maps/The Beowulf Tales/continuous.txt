@@ -1,0 +1,10 @@
+# object 1313, town, row 30, column 17, level 0
+
+at 0 0x000188f9
+continuous "beowulf's owns town" for everybody
+{
+    if ($ownership) {
+        change_owner(red)
+        rem_event
+    }
+}

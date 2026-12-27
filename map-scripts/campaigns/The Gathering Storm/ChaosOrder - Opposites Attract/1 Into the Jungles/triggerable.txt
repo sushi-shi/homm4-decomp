@@ -1,0 +1,12 @@
+# object 521, army, row 134, column 67, level 0
+
+at 0 0x00009ad2
+triggerable "Give ship to player" for nobody humans
+change_owner(red)
+
+# object 784, army, row 43, column 107, level 0
+
+at 0 0x0001028a
+triggerable "Minotaurs join red player" for nobody
+    message <text, 424 letters>
+change_owner(red)

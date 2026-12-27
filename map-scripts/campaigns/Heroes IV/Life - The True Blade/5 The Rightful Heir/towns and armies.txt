@@ -1,0 +1,62 @@
+# object 3728, town, row 82, column 108, level 0
+
+at 4 0x00043a3a
+lose_combat for purple humans
+    message <text, 2131 letters>
+{
+    rem_event
+}
+
+# object 4003, carryover_hero, row 34, column 49, level 0
+
+at 4 0x000494f6
+lose_combat for everybody
+{
+    text(<text, 71 letters>)
+    lose(owner)
+}
+
+# object 4004, carryover_hero, row 34, column 48, level 0
+
+at 4 0x00049629
+lose_combat for everybody
+{
+    text(<text, 104 letters>)
+    lose(owner)
+}
+
+# object 4849, carryover_hero, row 33, column 48, level 0
+
+at 4 0x0005ace2
+lose_combat for everybody
+{
+    text(<text, 70 letters>)
+    lose(owner)
+}
+
+# object 5694, army, row 35, column 50, level 0
+
+at 4 0x0006825d
+lose_combat for everybody
+{
+    text(<text, 109 letters>)
+    lose(owner)
+}
+
+# a hero of object 5829, army, row 72, column 140, level 0
+
+at 4 0x0006aac8
+lose_combat for everybody
+{
+    text(<text, 1654 letters>)
+    win(purple)
+}
+
+# object 5829, army, row 72, column 140, level 0
+
+at 4 0x0006b1e7
+lose_combat for blue humans
+{
+    text(<text, 1662 letters>)
+    win(opposing)
+}

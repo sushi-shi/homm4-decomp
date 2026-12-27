@@ -1,0 +1,106 @@
+# object 2941, quest_gate, row 131, column 65, level 0
+
+at 0 0x00033ddc
+quest "Davith Gate 1"
+    log <text, 22 letters>
+    proposal <text, 104 letters>
+    progress <text, 53 letters>
+    triggered {}
+    condition has_hero(this_army, "Davith Bothain")
+
+# object 3210, quest_gate, row 90, column 36, level 1
+
+at 0 0x0003969a
+quest "Davith gate 3"
+    log <text, 22 letters>
+    proposal <text, 104 letters>
+    progress <text, 50 letters>
+    triggered {}
+    condition has_hero(this_army, "Davith Bothain")
+
+# object 3964, seers_hut, row 88, column 83, level 0
+
+at 0 0x00047f1f
+quest "Supply the farmer"
+    log <text, 54 letters>
+    proposal <text, 189 letters>
+    progress <text, 93 letters>
+    triggered {}
+    condition materials(current, gold) >= 5000 and materials(current, wood) >= 20 and materials(current, ore) >= 20
+    question <text, 90 letters>
+    completion {
+        take_material(current, gold 5000 wood 20 ore 20)
+        give_artifact(this_army, boots_of_speed)
+    }
+    completed ""
+
+# object 4670, seers_hut, row 98, column 117, level 0
+
+at 0 0x00055b26
+quest "Eskimo Exchange"
+    log <text, 28 letters>
+    proposal <text, 143 letters>
+    progress <text, 74 letters>
+    triggered {}
+    condition materials(current, wood) >= 30
+    question <text, 128 letters>
+    completion {
+        take_material(current, wood 30)
+        give_material(current, gold 9000)
+    }
+    completed <text, 36 letters>
+
+# object 4804, seers_hut, row 57, column 89, level 1
+
+at 0 0x00058ac9
+quest "Retired Dwarf"
+    log <text, 54 letters>
+    proposal <text, 163 letters>
+    progress <text, 74 letters>
+    triggered {}
+    condition materials(current, ore) >= 30 and materials(current, gold) >= 4000
+    question <text, 126 letters>
+    completion {
+        take_material(current, gold 4000 ore 30)
+        give_artifact(this_army, sword_of_swiftness)
+    }
+    completed <text, 27 letters>
+
+# object 5255, seers_hut, row 103, column 65, level 0
+
+at 0 0x0006206b
+quest "Train son hut"
+    log <text, 45 letters>
+    proposal <text, 215 letters>
+    progress <text, 77 letters>
+    triggered {}
+    condition exp_level(this_army_any) >= 7
+    question ""
+    completion {
+        text(<text, 136 letters>)
+        give_material(current, gold 8000)
+    }
+    completed ""
+
+# object 5502, quest_gate, row 10, column 80, level 0
+
+at 0 0x00066fcf
+quest "Davith gate 3"
+    log <text, 21 letters>
+    proposal <text, 104 letters>
+    progress <text, 53 letters>
+    triggered {}
+    condition has_hero(this_army, "Davith Bothain")
+
+# object 5820, seers_hut, row 94, column 32, level 1
+
+at 0 0x0006d64c
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""

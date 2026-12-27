@@ -1,0 +1,9 @@
+at 0 0x000027ca
+placed "Bandit Ambush" for red blue green orange purple teal humans
+{
+    if (has_hero(this_army, "Gauldoth Half-Dead")) {
+        text(<text, 1364 letters>)
+        combat(this_army, bandit 5, bandit 3, none, bandit 10, none, bandit 3, bandit 5) {}
+        rem_event
+    }
+}

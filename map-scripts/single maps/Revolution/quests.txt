@@ -1,0 +1,19 @@
+# object 820, quest_gate, row 50, column 38, level 0
+
+at 0 0x0000f49a
+quest "Border Gate"
+    log <text, 50 letters>
+    proposal <text, 203 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition is_human(current) and materials(current, gold) >= 15000 or is_computer(current)
+
+# object 821, quest_gate, row 29, column 62, level 0
+
+at 0 0x0000f682
+quest "Border Gate"
+    log <text, 50 letters>
+    proposal <text, 204 letters>
+    progress <text, 81 letters>
+    triggered {}
+    condition is_human(current) and materials(current, gold) >= 15000 or is_computer(current)

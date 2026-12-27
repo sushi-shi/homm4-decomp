@@ -1,0 +1,7 @@
+at 0 0x00000ea7
+placed "23 Centaurs Join." for red blue green orange purple teal
+if (has_hero(this_army, "Waerjak")) {
+    text(<text, 1415 letters>)
+    give_creature(this_army, centaur, 23)
+    rem_event
+}

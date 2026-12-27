@@ -1,0 +1,9 @@
+# object 694, town, row 68, column 114, level 0
+
+at 1 0x0000ceed
+lose_combat for blue green orange purple teal nobody humans
+    message <text, 526 letters>
+{
+    give_artifact(opposing_army, necklace_of_muses)
+    win(green)
+}

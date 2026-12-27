@@ -1,0 +1,113 @@
+# object 483, quest_guard, row 39, column 82, level 0
+
+at 4 0x0000dd1e
+quest "Sword of the Gods"
+    log <text, 46 letters>
+    proposal <text, 101 letters>
+    progress <text, 40 letters>
+    triggered {}
+    condition has_artifact(this_army, giant_slayer)
+    question <text, 76 letters>
+    completion {
+        text(<text, 166 letters>)
+        rem_artifact(this_army, giant_slayer)
+    }
+
+# object 484, quest_guard, row 36, column 85, level 0
+
+at 4 0x0000df6c
+quest "Adamantine Shield"
+    log <text, 46 letters>
+    proposal <text, 101 letters>
+    progress <text, 40 letters>
+    triggered {}
+    condition has_artifact(this_army, giant_slayer)
+    question <text, 77 letters>
+    completion {
+        text(<text, 166 letters>) with {
+            rem_artifact(this_army, giant_slayer)
+        }
+    }
+
+# object 1429, seers_hut, row 134, column 93, level 0
+
+at 4 0x0001e0c2
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""
+
+# object 3043, quest_gate, row 127, column 80, level 0
+
+at 4 0x00038558
+quest "Sea Monster Gate"
+    log <text, 44 letters>
+    proposal <text, 110 letters>
+    progress <text, 77 letters>
+    triggered {}
+    condition is_color(current, green)
+
+# object 6036, quest_guard, row 178, column 118, level 0
+
+at 4 0x000701aa
+quest "Underground Guard"
+    log <text, 29 letters>
+    proposal <text, 164 letters>
+    progress <text, 54 letters>
+    triggered {}
+    condition has_hero(this_army, "Tawni Balfour")
+    question <text, 108 letters>
+    completion {}
+
+# object 6103, quest_gate, row 150, column 148, level 0
+
+at 4 0x000718da
+quest "Blue Teleporter Gate"
+    log <text, 44 letters>
+    proposal <text, 131 letters>
+    progress <text, 82 letters>
+    triggered {}
+    condition is_color(current, green)
+
+# object 6207, quest_guard, row 139, column 168, level 0
+
+at 4 0x000736ee
+quest "Mer-Queen's Cove"
+    log <text, 28 letters>
+    proposal <text, 158 letters>
+    progress <text, 68 letters>
+    triggered {}
+    condition has_hero(this_army, "Tawni Balfour")
+    question ""
+    completion {
+        text(<text, 326 letters>)
+        if ($Monster_First) {} else {
+            set_bool($Mer_Queen_First, true)
+            set_num($Mer_Queen_First, day)
+        }
+    }
+
+# object 6289, quest_gate, row 161, column 148, level 0
+
+at 4 0x00075297
+quest "Sea Monster Gate"
+    log <text, 85 letters>
+    proposal <text, 171 letters>
+    progress <text, 56 letters>
+    triggered {}
+    condition is_color(current, orange) and owns_town(current, "Palace of the Mer-Queen")
+
+# object 6352, quest_gate, row 87, column 122, level 0
+
+at 4 0x000767eb
+quest "Yellow Teleporter Gate"
+    log <text, 44 letters>
+    proposal <text, 115 letters>
+    progress <text, 88 letters>
+    triggered {}
+    condition is_color(current, green)

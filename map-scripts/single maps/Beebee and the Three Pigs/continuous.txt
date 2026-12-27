@@ -1,0 +1,20 @@
+at 0 0x0000049a
+continuous "Defeated Huffen"
+{
+    if ($HuffenTrue and day == $Huffen + 2) {
+        text(<text, 828 letters>)
+    }
+    rem_event
+}
+
+at 0 0x00000851
+continuous "Lose"
+{
+    if (is_dead("Beebee Wolfe")) lose(green)
+}
+
+at 0 0x0000088b
+continuous "Win"
+{
+    if ((is_dead("Blewenhausen") or is_imprisoned("Blewenhausen")) and (is_dead("Huffen") or is_imprisoned("Huffen")) and (is_dead("Puffen") or is_imprisoned("Puffen"))) win(green)
+}

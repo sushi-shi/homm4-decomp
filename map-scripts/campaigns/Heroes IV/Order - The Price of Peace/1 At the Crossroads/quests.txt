@@ -1,0 +1,42 @@
+# object 2338, seers_hut, row 120, column 92, level 0
+
+at 0 0x0002b21b
+quest "Old Lenny's"
+    log <text, 58 letters>
+    proposal <text, 653 letters>
+    progress <text, 382 letters>
+    triggered {}
+    condition has_artifact(this_army, leprechauns_ring)
+    question <text, 434 letters>
+    completion {
+        rem_artifact(this_army, leprechauns_ring)
+        give_artifact(this_army, potion_of_health, potion_of_health, potion_of_health, potion_of_health, potion_of_health, potion_of_health)
+        rem_event
+    }
+    completed <text, 24 letters>
+
+# object 2949, quest_gate, row 22, column 60, level 0
+
+at 0 0x000372a7
+quest "Lorne's Gate"
+    log <text, 29 letters>
+    proposal <text, 427 letters>
+    progress <text, 107 letters>
+    triggered {
+        take_material(purple, gold 8000)
+        rem_event
+    }
+    condition materials(current, gold) >= 8000 and is_color(current, purple)
+
+# object 3100, seers_hut, row 74, column 98, level 0
+
+at 0 0x0003a1a6
+quest "Naga's Den"
+    log <text, 44 letters>
+    proposal <text, 887 letters>
+    progress <text, 247 letters>
+    triggered {}
+    condition is_eliminated(teal)
+    question <text, 270 letters>
+    completion give_creature(this_army, naga, 8)
+    completed <text, 25 letters>

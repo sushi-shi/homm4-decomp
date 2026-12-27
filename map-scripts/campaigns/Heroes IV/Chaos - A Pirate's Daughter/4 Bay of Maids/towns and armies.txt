@@ -1,0 +1,33 @@
+# object 3707, town, row 133, column 149, level 0
+
+at 3 0x000448c3
+lose_combat for everybody
+{
+    build(shipyard)
+    rem_event
+}
+
+# object 6293, carryover_hero, row 107, column 133, level 0
+
+at 3 0x000755dc
+lose_combat for everybody
+{
+    lose(orange)
+}
+
+# object 6294, carryover_hero, row 104, column 132, level 0
+
+at 3 0x000756bc
+lose_combat for everybody
+{
+    lose(orange)
+}
+
+# object 6735, carryover_hero, row 86, column 32, level 0
+
+at 3 0x0007dac0
+lose_combat for everybody
+    message <text, 3103 letters>
+{
+    win(orange)
+}

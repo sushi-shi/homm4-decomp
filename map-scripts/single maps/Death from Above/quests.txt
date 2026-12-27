@@ -1,0 +1,9 @@
+# object 1222, quest_gate, row 83, column 65, level 0
+
+at 0 0x00016ee6
+quest "Island gate"
+    log <text, 78 letters>
+    proposal <text, 84 letters>
+    progress <text, 50 letters>
+    triggered {}
+    condition $Deaths >= 2

@@ -1,0 +1,23 @@
+# hero "Normic" of object 3040, army, row 76, column 142, level 0
+
+at 0 0x000374f4
+lose_combat for everybody
+{
+    if (is_color(opposing, purple)) text(<text, 1773 letters>)
+    win(purple)
+}
+
+# hero "Caileen" of object 3041, army, row 126, column 81, level 0
+
+at 0 0x00037dc8
+lose_combat for everybody
+if (is_color(opposing, purple)) text(<text, 640 letters>)
+
+# hero "Lysander" of object 3069, army, row 80, column 17, level 0
+
+at 0 0x00038f53
+lose_combat for everybody
+{
+    text(<text, 35 letters>)
+    lose(owner)
+}

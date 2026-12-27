@@ -1,0 +1,35 @@
+at 0 0x000007b5
+continuous "Blue Win"
+{
+    if (is_eliminated(red) and is_eliminated(green) and is_eliminated(orange)) {
+        text(<text, 164 letters>)
+        win(blue)
+    }
+}
+
+at 0 0x000008ca
+continuous "Green Win"
+{
+    if (is_eliminated(red) and is_eliminated(blue) and is_eliminated(orange)) {
+        text(<text, 164 letters>)
+        win(green)
+    }
+}
+
+at 0 0x000009e0
+continuous "Orange Win"
+{
+    if (is_eliminated(red) and is_eliminated(blue) and is_eliminated(green)) {
+        text(<text, 164 letters>)
+        win(orange)
+    }
+}
+
+at 0 0x00000af7
+continuous "Red Win"
+{
+    if (is_eliminated(blue) and is_eliminated(green) and is_eliminated(orange)) {
+        text(<text, 164 letters>)
+        win(red)
+    }
+}

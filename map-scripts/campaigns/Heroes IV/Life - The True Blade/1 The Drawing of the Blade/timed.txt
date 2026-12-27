@@ -1,0 +1,14 @@
+at 0 0x00000425
+timed "Timed Event" day 1 for purple humans
+    message <text, 2999 letters>
+rem_event
+
+at 0 0x0000101c
+timed "Timed Event" day 3 for red blue green orange purple teal humans
+    message <text, 1234 letters>
+rem_event
+
+at 0 0x0000152e
+timed "Timed Event" day 8 for red blue green orange purple teal humans
+    message <text, 1539 letters>
+rem_event

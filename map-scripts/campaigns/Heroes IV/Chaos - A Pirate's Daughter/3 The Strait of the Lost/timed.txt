@@ -1,0 +1,18 @@
+at 2 0x000003d0
+timed "Opening Text" day 1 for red blue green orange purple teal humans
+{
+    text(<text, 3288 letters>)
+    set_num($Captured, -32767)
+    set_num($FourDays, -32767)
+}
+
+at 2 0x00001127
+timed "Disable Standard Victory Condition" day 1 for red blue green orange purple teal humans
+{
+    disable_vc(orange)
+}
+
+at 2 0x00001187
+timed "Resources" day 7 every 14 for red blue green orange purple teal computers
+    gives gold 20000 wood 20 ore 20 crystal 10 sulfur 10 mercury 10 gems 10
+{}

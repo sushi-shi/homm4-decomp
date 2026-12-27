@@ -1,0 +1,25 @@
+# object 3489, seers_hut, row 142, column 154, level 0
+
+at 4 0x00040da9
+quest "Salty Dog Shanty"
+    log <text, 54 letters>
+    proposal <text, 849 letters>
+    progress <text, 198 letters>
+    triggered {}
+    condition has_hero(this_army, "Emilia")
+    question <text, 1140 letters>
+    completion {
+        detonate("Open up Asp Isle.")
+        rem_event
+    }
+    completed <text, 25 letters>
+
+# object 7008, quest_gate, row 180, column 100, level 0
+
+at 4 0x000803bb
+quest "Reed's Gate"
+    log <text, 41 letters>
+    proposal <text, 202 letters>
+    progress <text, 62 letters>
+    triggered {}
+    condition has_hero(this_army, "Reed")

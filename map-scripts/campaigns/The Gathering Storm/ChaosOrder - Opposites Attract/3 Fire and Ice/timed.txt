@@ -1,0 +1,34 @@
+at 2 0x000002d7
+timed "Intro" day 1 for red humans
+    message <text, 432 letters>
+{}
+
+at 2 0x000004bd
+timed "Strategy" day 8 for red humans
+    message <text, 327 letters>
+{}
+
+at 2 0x0000063d
+timed "Rumors of prophecy" day 15 for red humans
+    message <text, 461 letters>
+{}
+
+at 2 0x0000084d
+timed "Prophecy revealed" day 22 for red humans
+    message <text, 332 letters>
+{}
+
+at 2 0x000009db
+timed "Signs of trouble" day 29 for red humans
+    message <text, 357 letters>
+{}
+
+at 2 0x00000b81
+timed "The Chosen One" day 43 for red humans
+    message <text, 604 letters>
+{}
+
+at 2 0x00000e1c
+timed "Warning to keep moving" day 57 every 28 for red humans
+    message <text, 224 letters>
+{}

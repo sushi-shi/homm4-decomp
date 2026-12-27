@@ -1,0 +1,92 @@
+at 2 0x000004f3
+timed "Intro" day 1 for red blue green orange purple teal humans
+    message <text, 1382 letters>
+{}
+
+at 2 0x00000a8f
+timed "Scorched earth" day 2 for red blue green orange purple teal humans
+    message <text, 309 letters>
+{}
+
+at 2 0x00000c03
+timed "Regional news" day 8 for red blue green orange purple teal humans
+    message <text, 353 letters>
+{}
+
+at 2 0x00000da2
+timed "Rumors abound" day 15 for red blue green orange purple teal humans
+    message <text, 340 letters>
+{}
+
+at 2 0x00000f34
+timed "Warning, too slow (repeating)" day 29 every 28 for red blue green orange purple teal humans
+    message <text, 166 letters>
+{}
+
+# object 0, town, row 76, column 38, level 0
+
+at 2 0x0000134e
+timed "Comp bonus." day 7 every 7 for everybody computers
+{
+    inc_level(garrison_least_powerful, 1)
+}
+
+# object 1268, town, row 119, column 66, level 0
+
+at 2 0x00016a49
+timed "Comp Bonus" day 7 every 7 for everybody computers
+    gives gold 5000 wood 7 ore 7 crystal 4 sulfur 4 mercury 4 gems 4
+{
+    give_creature(garrison, crusader, 6)
+    give_creature(garrison, catapult, 1)
+    give_creature(garrison, crossbowman, 15)
+}
+
+# object 1269, town, row 85, column 107, level 0
+
+at 2 0x00016c96
+timed "Minor Comp bonus." day 7 every 7 for everybody computers
+    gives gold 2000
+inc_level(garrison_any, 2)
+
+# object 1325, town, row 43, column 77, level 0
+
+at 2 0x00017e5e
+timed "Giving Resources." day 7 every 7 for everybody computers
+    gives gold 7000 wood 8 ore 8 crystal 4 sulfur 4 mercury 4 gems 4
+{}
+
+# object 1341, town, row 12, column 75, level 0
+
+at 2 0x000183fa
+timed "Monthly goblin knights for player" day 29 every 28 for everybody humans
+    message <text, 115 letters>
+give_creature(garrison, goblin_knight, 4)
+
+# object 1344, carryover_hero, row 44, column 111, level 0
+
+at 2 0x00018745
+timed "Add Creatures to Mysterio." day 1 for everybody humans
+{
+    give_creature(this_army, mage, 8)
+    give_creature(this_army, halfling, 45)
+}
+
+# object 1386, town, row 141, column 72, level 0
+
+at 2 0x00019597
+timed "Comp bonus." day 7 every 7 for everybody computers
+{
+    inc_level(garrison_least_powerful, 2)
+}
+
+# object 1973, town, row 66, column 11, level 0
+
+at 2 0x00024fff
+timed "Comp bonus." day 7 every 7 for everybody computers
+    gives gold 4500 wood 7 ore 7 crystal 4 sulfur 4 mercury 4 gems 4
+{
+    give_creature(garrison, champion, 1)
+    give_creature(garrison, monk, 4)
+    give_creature(garrison, crossbowman, 18)
+}

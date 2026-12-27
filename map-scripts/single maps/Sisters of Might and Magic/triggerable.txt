@@ -1,0 +1,5 @@
+# hero "Aaron Gravebone" of object 9060, random_town, row 34, column 116, level 1
+
+at 0 0x000a15fe
+triggerable "Triggerable Event" for red green purple teal nobody
+set_lc_text(owner, "")

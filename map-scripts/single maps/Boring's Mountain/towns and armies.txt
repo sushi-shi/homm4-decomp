@@ -1,0 +1,27 @@
+# object 2581, army, row 72, column 58, level 0
+
+at 0 0x0002d954
+lose_combat for everybody
+    gives gold 1000
+{}
+
+# object 2582, army, row 103, column 68, level 0
+
+at 0 0x0002da02
+lose_combat for everybody
+    gives gold 1000
+{}
+
+# object 2583, army, row 87, column 94, level 0
+
+at 0 0x0002dab0
+lose_combat for everybody
+    gives gold 1000
+{}
+
+# object 2584, army, row 60, column 78, level 0
+
+at 0 0x0002db5e
+lose_combat for everybody
+    gives gold 1000
+{}

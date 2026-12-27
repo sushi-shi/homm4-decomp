@@ -1,0 +1,43 @@
+at 2 0x000011c5
+continuous "Bomb tower"
+if (month == 2) {
+    set_bool($BombTower, true)
+    rem_event
+}
+
+at 2 0x00001221
+continuous "Event 3"
+if (day == $Captured + 2) {
+    text(<text, 1695 letters>)
+    rem_event
+}
+
+at 2 0x00001918
+continuous "Event 4"
+{
+    if (owns_hero(current, "Cyrca")) {
+        text(<text, 645 letters>)
+        set_num($FourDays, day)
+        rem_event
+    } else no_op
+}
+
+at 2 0x00001c03
+continuous "Event 5"
+if (day == $FourDays + 4) {
+    text(<text, 1809 letters>)
+    rem_event
+}
+
+at 2 0x0000236c
+continuous "Lose"
+{
+    if (owns_town(blue, "Rumport")) lose(orange)
+    if (owns_town(green, "Rumport")) lose(orange)
+}
+
+at 2 0x000023cb
+continuous "Win"
+{
+    if (is_eliminated(red) and $WinningCondition) win(orange)
+}

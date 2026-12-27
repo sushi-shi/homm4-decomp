@@ -1,0 +1,26 @@
+at 2 0x0000042f
+timed "Day One" day 1 for purple humans
+{
+    text(<text, 2555 letters>)
+    set_num($BawdoandMottareHired, -1)
+    rem_event
+}
+
+at 2 0x00000e9f
+timed "Day Five" day 5 for purple humans
+text(<text, 2238 letters>)
+
+at 2 0x00001799
+timed "Squire's Musing" day 13 for purple humans
+    message <text, 1482 letters>
+{}
+
+at 2 0x00001da3
+timed "Week Later" day 20 for purple
+    message <text, 2976 letters>
+{}
+
+at 2 0x0000297e
+timed "After the Ambush" day 20 for purple humans
+    message <text, 1669 letters>
+{}

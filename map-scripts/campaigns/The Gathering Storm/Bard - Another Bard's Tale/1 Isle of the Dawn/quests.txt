@@ -1,0 +1,16 @@
+# object 547, seers_hut, row 62, column 85, level 0
+
+at 0 0x0000b76d
+quest "Strange Hut"
+    log <text, 55 letters>
+    proposal <text, 238 letters>
+    progress <text, 111 letters>
+    triggered {}
+    condition materials(current, wood) > 19 and materials(current, ore) > 19 and materials(current, crystal) > 19 and materials(current, sulfur) > 19 and materials(current, mercury) > 19 and materials(current, gems) > 19
+    question <text, 55 letters>
+    completion {
+        take_material(current, wood 20 ore 20 crystal 20 sulfur 20 mercury 20 gems 20)
+        give_skill(this_army_any, stealth, grandmaster)
+        rem_event
+    }
+    completed <text, 112 letters>

@@ -1,0 +1,17 @@
+at 1 0x000015f8
+continuous "Defeat of Hunrics Army."
+if (is_eliminated(green)) {
+    text(<text, 827 letters>)
+    rem_event
+}
+
+at 1 0x00001987
+continuous "Defeat of Vogels Forces."
+if (is_eliminated(blue)) {
+    text(<text, 1544 letters>)
+    rem_event
+}
+
+at 1 0x00001fe4
+continuous "Win Game"
+if (is_eliminated(blue) and is_eliminated(green)) win(red)

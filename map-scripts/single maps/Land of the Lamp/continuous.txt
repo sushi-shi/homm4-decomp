@@ -1,0 +1,3 @@
+at 0 0x0000011d
+continuous "Continuous Event"
+if (is_dead("Gigi The Genie Queen")) enable_vc(orange)

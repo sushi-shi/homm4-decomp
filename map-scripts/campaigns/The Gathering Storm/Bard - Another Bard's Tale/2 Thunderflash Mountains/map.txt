@@ -1,0 +1,8 @@
+version 29, expansion 1, 152 x 152 x 1, seed of the terrain 0x56ae
+name Thunderflash Mountains
+difficulty 1, standard victory false, for several people false
+  colour 0: computer 0, towns [2]
+  colour 2: human 0, towns [4]
+  team [2]
+  team [0]
+events: 5 timed, 0 triggerable, 0 continuous, 4 placed

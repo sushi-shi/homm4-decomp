@@ -59,6 +59,7 @@
 #include "tile_size.h"
 #include "town.h"
 #include "town_list.h"
+#include "platform/file.h"
 
 namespace
 {
@@ -492,7 +493,7 @@ t_adventure_ai::t_adventure_ai(t_adventure_map& map)
 	m_ship_cost[k_wood] = k_ship_wood_cost;
 	m_danger_map = new t_danger_map;
 	if (m_is_logging)
-		m_log.open("ai_log.txt");
+		m_log.open(platform::file_to_write("ai_log.txt").c_str());
 }
 
 t_adventure_ai::~t_adventure_ai()

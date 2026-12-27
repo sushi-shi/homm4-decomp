@@ -129,6 +129,7 @@
 #include "windows_game.h"
 
 #include "debug_message.h"
+#include "platform/file.h"
 
 extern t_animation_cache g_sample_cursor;
 
@@ -2317,7 +2318,7 @@ bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* co
 	std::filebuf file;
 	std::string  message;
 
-	if (file.open(name.c_str(), std::ios::out | std::ios::binary) == 0)
+	if (file.open(platform::file_to_write(name.c_str()).c_str(), std::ios::out | std::ios::binary) == 0)
 	{
 		message = replace_keywords(k_text_open_failure, "%file_name", name);
 		ok_dialog(message);
@@ -2390,27 +2391,27 @@ void t_adventure_frame::autosave_game()
 	std::filebuf file;
 	FILE*        test_file;
 
-	test_file = fopen(previous_turn.c_str(), "r");
+	test_file = platform::open_file(previous_turn.c_str(), "r");
 	if (test_file != 0)
 	{
 		fclose(test_file);
-		if (::remove(previous_turn.c_str()) != 0)
+		if (!platform::delete_file(previous_turn.c_str()))
 		{
 			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
-	test_file = fopen(current_turn.c_str(), "r");
+	test_file = platform::open_file(current_turn.c_str(), "r");
 	if (test_file != 0)
 	{
 		fclose(test_file);
-		if (rename(current_turn.c_str(), previous_turn.c_str()) != 0)
+		if (!platform::rename_file(current_turn.c_str(), previous_turn.c_str()))
 		{
 			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
-	if (file.open(current_turn.c_str(), std::ios::out | std::ios::binary) == 0)
+	if (file.open(platform::file_to_write(current_turn.c_str()).c_str(), std::ios::out | std::ios::binary) == 0)
 	{
 		ok_dialog(k_text_autosave_failure);
 		return;

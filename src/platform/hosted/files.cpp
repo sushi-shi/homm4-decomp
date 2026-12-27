@@ -16,6 +16,8 @@
 #include <unistd.h>
 
 #include <algorithm>
+#include <filesystem>
+#include <system_error>
 
 namespace
 {
@@ -471,15 +473,58 @@ std::string platform::file_to_write(char const* path)
 	return files::for_writing(path);
 }
 
+std::string platform::file_to_update(char const* path)
+{
+	std::optional<std::string> const found = files::for_reading(path);
+	std::string const                written = files::for_writing(path);
+
+	if (found && files::in_installed_game(*found))
+	{
+		std::error_code error;
+
+		std::filesystem::copy_file(*found, written, error);
+		if (error)
+			report("file", "cannot copy %s to %s: %s", found->c_str(), written.c_str(), error.message().c_str());
+	}
+	return written;
+}
+
 bool platform::delete_file(char const* path)
 {
 	std::optional<std::string> const found = files::for_reading(path);
 
-	if (!found || files::in_installed_game(*found))
+	if (!found)
 		return false;
+	if (files::in_installed_game(*found))
+	{
+		host::log("%s belongs to the installed game and stays", found->c_str());
+		return true;
+	}
 	if (unlink(found->c_str()) != 0)
 	{
 		report("file", "cannot delete %s: %s", found->c_str(), strerror(errno));
+		return false;
+	}
+	return true;
+}
+
+bool platform::rename_file(char const* from, char const* to)
+{
+	std::optional<std::string> const found = files::for_reading(from);
+
+	if (!found)
+		return false;
+
+	std::string const written = files::for_writing(to);
+	std::error_code   error;
+
+	if (files::in_installed_game(*found))
+		std::filesystem::copy_file(*found, written, std::filesystem::copy_options::overwrite_existing, error);
+	else
+		std::filesystem::rename(*found, written, error);
+	if (error)
+	{
+		report("file", "cannot rename %s to %s: %s", found->c_str(), written.c_str(), error.message().c_str());
 		return false;
 	}
 	return true;

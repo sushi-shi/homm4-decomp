@@ -617,7 +617,7 @@ A run without a window, as the tests do it (here the program that stands in the 
 same variables):
 
 ```sh
-SDL_VIDEODRIVER=offscreen SDL_AUDIODRIVER=dummy HOMM4_DATA=... HOMM4_USER_DATA=/tmp/player \
+SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy HOMM4_DATA=... HOMM4_USER_DATA=/tmp/player \
   HOMM4_INPUT_REPLAY=tests/replay/window.replay HOMM4_SCREENSHOT=out/ build/linux/homm4_window
 ```
 

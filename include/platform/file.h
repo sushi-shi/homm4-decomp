@@ -31,12 +31,17 @@ namespace platform
 	//
 	// file_to_read names the existing file, the player's before the installed one; if there is none, a name that
 	// does not exist, so that the open fails as it did. file_to_write names the file in the player's folder and
-	// makes the folders above it.
+	// makes the folders above it. file_to_update does that for a file that is read and written in place: if only
+	// the installed game has it, the player's folder gets a copy first.
 	std::string file_to_read(char const* path);
 	std::string file_to_write(char const* path);
+	std::string file_to_update(char const* path);
 
-	// Only a file of the player's folder can be deleted.
+	// remove and rename. Both leave the installed game as it is: an installed file that is deleted stays, until the
+	// player's folder has one of its name, which then is the one the game sees; an installed file that is renamed
+	// is copied to the new name in the player's folder. False if there is no such file.
 	bool delete_file(char const* path);
+	bool rename_file(char const* from, char const* to);
 
 	// _getcwd and _chdir. The top of the game's folders is "C:\\Heroes4".
 	std::string current_folder();

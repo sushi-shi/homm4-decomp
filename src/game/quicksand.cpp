@@ -24,6 +24,7 @@
 #include "external_string.h"
 #include "map_point_2d_list.h"
 #include "options.h"
+#include "mouse_window.h"
 
 static t_cached_ptr<t_combat_actor_model> get_quicksand_model(double scale)
 {

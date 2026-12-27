@@ -5,6 +5,7 @@
 #include "compression.h"
 #include "resource_traits.h"
 #include "streambuf_operators.h"
+#include "platform/file.h"
 
 #include <fstream>
 #include <iostream>
@@ -63,7 +64,7 @@ void t_cross_campaign_carryover::load_carryover_file(std::string& name)
 
 	std::filebuf file;
 
-	if (file.open(name.c_str(), std::ios_base::in | std::ios_base::binary) == 0)
+	if (file.open(platform::file_to_read(name.c_str()).c_str(), std::ios_base::in | std::ios_base::binary) == 0)
 		return;
 	read(file);
 	file.close();

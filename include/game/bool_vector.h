@@ -77,6 +77,11 @@ public:
 	{
 		m_size = 0;
 	}
+	void erase(bool* position)
+	{
+		std::copy(position + 1, end(), position);
+		m_size--;
+	}
 	void reserve(i32 count)
 	{
 		i32 size = m_size;

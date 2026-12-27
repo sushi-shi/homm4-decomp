@@ -11,6 +11,7 @@
 #include "simple_dialog.h"
 #include "standard_fonts.h"
 #include "text_edit_window.h"
+#include "platform/file.h"
 
 #include <fstream>
 
@@ -97,7 +98,7 @@ void t_dialog_save_game::finish()
 	std::string  text = m_edit_window->get_text();
 	std::string  file_name = get_file_name();
 
-	if (file.open(file_name.c_str(), std::ios_base::in | std::ios_base::binary))
+	if (file.open(platform::file_to_read(file_name.c_str()).c_str(), std::ios_base::in | std::ios_base::binary))
 	{
 		std::string question;
 

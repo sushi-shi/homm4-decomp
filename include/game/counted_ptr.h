@@ -142,25 +142,25 @@ t_counted_ptr<t_type>& t_counted_ptr<t_type>::operator=(t_counted_ptr const& oth
 template <class t_type>
 t_type* t_counted_ptr<t_type>::get() const
 {
-	return (t_type*)m_object;
+	return static_cast<t_type*>(const_cast<t_counted_object*>(m_object));
 }
 
 template <class t_type>
 t_counted_ptr<t_type>::operator t_type*() const
 {
-	return (t_type*)m_object;
+	return static_cast<t_type*>(const_cast<t_counted_object*>(m_object));
 }
 
 template <class t_type>
 t_type* t_counted_ptr<t_type>::operator->() const
 {
-	return (t_type*)m_object;
+	return static_cast<t_type*>(const_cast<t_counted_object*>(m_object));
 }
 
 template <class t_type>
 t_type& t_counted_ptr<t_type>::operator*() const
 {
-	return *(t_type*)m_object;
+	return *static_cast<t_type*>(const_cast<t_counted_object*>(m_object));
 }
 
 // The same for an object that is not to be changed.
@@ -228,25 +228,25 @@ t_counted_const_ptr<t_type>& t_counted_const_ptr<t_type>::operator=(t_counted_co
 template <class t_type>
 t_type const* t_counted_const_ptr<t_type>::get() const
 {
-	return (t_type const*)m_object;
+	return static_cast<t_type const*>(m_object);
 }
 
 template <class t_type>
 t_type const& t_counted_const_ptr<t_type>::operator*() const
 {
-	return *(t_type const*)m_object;
+	return *static_cast<t_type const*>(m_object);
 }
 
 template <class t_type>
 t_type const* t_counted_const_ptr<t_type>::operator->() const
 {
-	return (t_type const*)m_object;
+	return static_cast<t_type const*>(m_object);
 }
 
 template <class t_type>
 t_counted_const_ptr<t_type>::operator t_type const*() const
 {
-	return (t_type const*)m_object;
+	return static_cast<t_type const*>(m_object);
 }
 
 #endif

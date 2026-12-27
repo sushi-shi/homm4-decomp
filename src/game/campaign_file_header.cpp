@@ -20,6 +20,7 @@
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "windows_game.h"
+#include "platform/file.h"
 
 namespace
 {
@@ -152,7 +153,7 @@ void t_campaign_file_opener::open_file(std::string const& file_name)
 {
 	t_owned_ptr<std::filebuf> stream(new std::filebuf);
 
-	if (!stream->open(file_name.c_str(), std::ios::in | std::ios::binary))
+	if (!stream->open(platform::file_to_read(file_name.c_str()).c_str(), std::ios::in | std::ios::binary))
 		return;
 	m_stream.reset(stream.release());
 }
@@ -569,7 +570,7 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 			{
 				std::ios_base::openmode mode = std::ios_base::in | std::ios_base::out | std::ios_base::binary;
 
-				file.open(k_carryover_file_name, mode);
+				file.open(platform::file_to_update(k_carryover_file_name).c_str(), mode);
 			}
 			catch (...)
 			{

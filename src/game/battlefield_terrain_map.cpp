@@ -12,6 +12,7 @@
 #include "shared_ptr.h"
 #include "streambuf_operators.h"
 #include "transition_calculator.h"
+#include "platform/random.h"
 
 static i32 const k_tile_height = 32;
 static i32 const k_file_version = 0;
@@ -76,7 +77,7 @@ public:
 t_battlefield_terrain_map::t_impl::t_impl()
 	: m_tiles(internal_get_view_size(), k_tile_height), m_vertices(internal_get_view_size(), k_tile_height)
 {
-	m_metatile_map = new t_metatile_map(*this, rand());
+	m_metatile_map = new t_metatile_map(*this, platform::msvc_rand());
 }
 
 void t_battlefield_terrain_map::t_impl::get_size(i32& row_count, i32& level_count) const

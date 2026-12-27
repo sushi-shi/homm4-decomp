@@ -10,6 +10,7 @@
 
 #include "string_insensitive_compare.h"
 #include "string_table.h"
+#include "platform/file.h"
 
 namespace
 {
@@ -103,7 +104,7 @@ i32 t_external_string::load_all()
 		if (string->m_is_found)
 			continue;
 		if (result == 0)
-			stream.open("missing_strings.txt", std::ios::out);
+			stream.open(platform::file_to_write("missing_strings.txt").c_str(), std::ios::out);
 		result++;
 		stream << "External string " << string->m_text << " is missing.\n";
 	}

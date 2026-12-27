@@ -5,6 +5,7 @@
 #include <fstream>
 
 #include "compressed_buffer.h"
+#include "platform/file.h"
 
 t_external_resource::t_external_resource(char const* directory, char const* name)
 {
@@ -21,7 +22,7 @@ t_shared_ptr<std::streambuf> t_external_resource::get_stream(i32 offset)
 {
 	t_shared_ptr<std::filebuf> file(new std::filebuf);
 
-	if (file->open(m_filename.c_str(), std::ios_base::in | std::ios_base::binary) == 0)
+	if (file->open(platform::file_to_read(m_filename.c_str()).c_str(), std::ios_base::in | std::ios_base::binary) == 0)
 		return 0;
 	file->pubseekpos(offset);
 	return new t_inflate_buffer(file);

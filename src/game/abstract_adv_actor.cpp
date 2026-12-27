@@ -12,6 +12,7 @@
 #include "animation_cache.h"
 #include "owned_ptr.h"
 #include "tile_size.h"
+#include "platform/random.h"
 
 static t_animation_cache g_highlight_animation("highlight_ring");
 
@@ -141,7 +142,7 @@ u32 t_highlight_subimage::pick_time_offset() const
 {
 	t_animation const& animation = *m_animation;
 
-	return rand() % (animation.get_frame_count() * animation.get_frame_delay());
+	return platform::msvc_rand() % (animation.get_frame_count() * animation.get_frame_delay());
 }
 
 } // namespace

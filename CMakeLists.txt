@@ -6,7 +6,8 @@
 cmake_minimum_required(VERSION 3.25)
 project(Heroes4 LANGUAGES C CXX)
 
-option(HOMM4_FIX_BUGS "Fix the bugs of the original that docs/optional-fixes.md lists" OFF)
+# The original's bugs are fixed on this branch, as far as docs/optional-fixes.md lists them. OFF builds the game with them.
+option(HOMM4_FIX_BUGS "Fix the bugs of the original that docs/optional-fixes.md lists" ON)
 option(HOMM4_WARNINGS_AS_ERRORS "Stop at a warning in the platform library and the tests" OFF)
 set(HOMM4_DATA "$ENV{HOMM4_DATA}" CACHE PATH "An installed Heroes IV Complete, for the tests that play; empty skips them")
 

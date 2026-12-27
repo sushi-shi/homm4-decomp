@@ -12,7 +12,7 @@ foreach(run 1 2)
   execute_process(
     COMMAND "${CMAKE_COMMAND}" -E env
       "HOMM4_DATA=${DATA}" "HOMM4_USER_DATA=${folder}/player" "HOMM4_INPUT_REPLAY=${REPLAY}"
-      "HOMM4_SCREENSHOT=${folder}/shots/" SDL_VIDEODRIVER=offscreen SDL_AUDIODRIVER=dummy
+      "HOMM4_SCREENSHOT=${folder}/shots/" SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
       "${PROGRAM}" ${ARGUMENTS}
     OUTPUT_FILE "${folder}/output.txt" ERROR_FILE "${folder}/log.txt" RESULT_VARIABLE status TIMEOUT 600)
   if(NOT status EQUAL 0)

@@ -91,7 +91,7 @@ namespace
 {
 	enum t_output
 	{
-		k_output_none,   // the game has no sound, or has not opened it
+		k_output_none,   // the game has no sound, has not opened it, or plays a replay to nobody
 		k_output_device, // the system's device asks for the mix
 		k_output_file    // HOMM4_AUDIO_RENDER: the mix goes to a WAV file, up to the game's clock
 	};
@@ -317,6 +317,10 @@ bool open_sound()
 
 	if (render.empty())
 	{
+		// A replay plays to nobody: the sounds run on the game's clock and are mixed nowhere. The device would ask
+		// for its blocks in the host's time, from a thread of its own, and a run would no longer repeat.
+		if (host::unattended())
+			return true;
 		if (!audio::open_device())
 			return false;
 		g_output = k_output_device;

@@ -1026,8 +1026,23 @@ source = "src/game/obstacle_brush_layer_colors.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "obstacle_paint_brush"
+source = "src/campaign_editor/obstacle_paint_brush.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_paint_brush_layer"
+source = "src/campaign_editor/obstacle_paint_brush_layer.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "obstacle_paint_brush_layer_entry"
 source = "src/campaign_editor/obstacle_paint_brush_layer_entry.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_paint_brush_list"
+source = "src/campaign_editor/obstacle_paint_brush_list.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

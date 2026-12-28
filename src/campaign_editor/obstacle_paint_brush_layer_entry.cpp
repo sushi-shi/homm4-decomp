@@ -51,6 +51,12 @@ t_obstacle_paint_brush_layer_entry::~t_obstacle_paint_brush_layer_entry()
 {
 }
 
+// Evidence: in the executable this is one with that of the brush, 0x60a3b0.
+unsigned short t_obstacle_paint_brush_layer_entry::get_version()
+{
+	return k_version;
+}
+
 VA(0x0060d540, 0x112)
 bool t_obstacle_paint_brush_layer_entry::read(std::streambuf& stream, unsigned short version, int object_version,
                                               t_adv_object_source source, t_adv_object_type_change_set& accepted_changes)

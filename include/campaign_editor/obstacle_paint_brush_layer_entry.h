@@ -32,6 +32,7 @@ public:
 	{
 		return m_object.get();
 	}
+	static unsigned short get_version();
 	bool read(std::streambuf& stream, unsigned short version, int object_version, t_adv_object_source source,
 	          t_adv_object_type_change_set& accepted_changes);
 	void set_frequency(int frequency)

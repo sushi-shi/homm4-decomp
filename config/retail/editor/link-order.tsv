@@ -283,7 +283,7 @@ random_town_building_traits	0x218b60	-	ours
 resource_dir	0x219070	-	name
 resource_file	0x21b2e0	-	name
 resource_file_dir	0x21b6d0	-	name
-unit_21c650	0x21c650	-	-
+rock_terrain	0x21c650	-	ours
 scale_bitmap	0x21ef00	-	name
 scenario_cut_scene_id	0x2203b0	-	name
 script_action_type	0x2260a0	-	name

@@ -1522,6 +1522,11 @@ source = "src/game/resource_file_dir.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "rock_terrain"
+source = "src/campaign_editor/rock_terrain.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "scale_bitmap"
 source = "src/game/scale_bitmap.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

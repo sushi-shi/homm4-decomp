@@ -1,0 +1,652 @@
+#include "stdafx.h"
+
+#include "rock_terrain.h"
+
+#include <stdlib.h>
+
+#include <algorithm>
+#include <map>
+#include <vector>
+
+#include "direction.h"
+#include "editor_adv_object_subtype_getter.h"
+#include "editor_adventure_map.h"
+#include "editor_rock_terrain_wall.h"
+#include "enum_operators.h"
+#include "owned_ptr.h"
+#include "static_vector.h"
+#include "string_insensitive_compare.h"
+#include "tile_size.h"
+#include "vector_set.h"
+
+namespace
+{
+	int const k_group_count = 12;
+	int const k_rock_count = k_rock_terrain_type_count - 1;
+
+	struct t_mask_list
+	{
+		unsigned char const* masks;
+		unsigned             count;
+	};
+
+	unsigned char const k_masks_00[] = {0x81, 0xc1, 0x42, 0x83, 0xc3};
+	unsigned char const k_masks_01[] = {0x09, 0x06, 0x46, 0x26, 0x66, 0x0e, 0x07, 0x27, 0x0f};
+	unsigned char const k_masks_02[] = {0x24, 0x18, 0x98, 0x38, 0x1c, 0x3c, 0x19, 0x99, 0x39};
+	unsigned char const k_masks_03[] = {0x90, 0x60, 0xe0, 0x70, 0xf0};
+	unsigned char const k_masks_04[] = {0x01, 0x02, 0x03};
+	unsigned char const k_masks_05[] = {0x87};
+	unsigned char const k_masks_06[] = {0x04, 0x08, 0x0c};
+	unsigned char const k_masks_07[] = {0x1e};
+	unsigned char const k_masks_08[] = {0x10, 0x20, 0x30};
+	unsigned char const k_masks_09[] = {0x78};
+	unsigned char const k_masks_10[] = {0x40, 0x80, 0xc0};
+	unsigned char const k_masks_11[] = {0xe1};
+
+	t_mask_list const k_masks[k_group_count] = {
+		{k_masks_00, sizeof(k_masks_00)},
+		{k_masks_01, sizeof(k_masks_01)},
+		{k_masks_02, sizeof(k_masks_02)},
+		{k_masks_03, sizeof(k_masks_03)},
+		{k_masks_04, sizeof(k_masks_04)},
+		{k_masks_05, sizeof(k_masks_05)},
+		{k_masks_06, sizeof(k_masks_06)},
+		{k_masks_07, sizeof(k_masks_07)},
+		{k_masks_08, sizeof(k_masks_08)},
+		{k_masks_09, sizeof(k_masks_09)},
+		{k_masks_10, sizeof(k_masks_10)},
+		{k_masks_11, sizeof(k_masks_11)},
+	};
+
+	struct t_model_list
+	{
+		char const* const* names;
+		unsigned           count;
+	};
+
+	// The order of the models is significant both for the shapes of the walls and for
+	// choosing a variation at random. Groups 1 and 2 have different numbers for stone.
+	char const* const k_cavern_05[] = {
+		"Internal.Walls.Cavern.05",
+		"Internal.Walls.Cavern.05a",
+		"Internal.Walls.Cavern.05b",
+		"Internal.Walls.Cavern.05c",
+		"Internal.Walls.Cavern.05d",
+	};
+	char const* const k_cavern_03[] = {
+		"Internal.Walls.Cavern.03",
+		"Internal.Walls.Cavern.03a",
+		"Internal.Walls.Cavern.03b",
+		"Internal.Walls.Cavern.03c",
+		"Internal.Walls.Cavern.03d",
+	};
+	char const* const k_cavern_01[] = {
+		"Internal.Walls.Cavern.01",
+		"Internal.Walls.Cavern.01a",
+		"Internal.Walls.Cavern.01b",
+		"Internal.Walls.Cavern.01c",
+		"Internal.Walls.Cavern.01d",
+	};
+	char const* const k_cavern_07[] = {
+		"Internal.Walls.Cavern.07",
+		"Internal.Walls.Cavern.07a",
+		"Internal.Walls.Cavern.07b",
+		"Internal.Walls.Cavern.07c",
+		"Internal.Walls.Cavern.07d",
+	};
+	char const* const k_cavern_04[] = {
+		"Internal.Walls.Cavern.04",
+		"Internal.Walls.Cavern.04a",
+		"Internal.Walls.Cavern.04b",
+		"Internal.Walls.Cavern.04c",
+		"Internal.Walls.Cavern.04d",
+	};
+	char const* const k_cavern_10[] = {
+		"Internal.Walls.Cavern.10",
+		"Internal.Walls.Cavern.10a",
+		"Internal.Walls.Cavern.10b",
+	};
+	char const* const k_cavern_02[] = {
+		"Internal.Walls.Cavern.02",
+		"Internal.Walls.Cavern.02a",
+		"Internal.Walls.Cavern.02b",
+		"Internal.Walls.Cavern.02c",
+		"Internal.Walls.Cavern.02d",
+	};
+	char const* const k_cavern_09[] = {
+		"Internal.Walls.Cavern.09",
+		"Internal.Walls.Cavern.09a",
+		"Internal.Walls.Cavern.09b",
+	};
+	char const* const k_cavern_08[] = {
+		"Internal.Walls.Cavern.08",
+		"Internal.Walls.Cavern.08a",
+		"Internal.Walls.Cavern.08b",
+		"Internal.Walls.Cavern.08c",
+		"Internal.Walls.Cavern.08d",
+	};
+	char const* const k_cavern_12[] = {
+		"Internal.Walls.Cavern.12",
+		"Internal.Walls.Cavern.12a",
+		"Internal.Walls.Cavern.12b",
+	};
+	char const* const k_cavern_06[] = {
+		"Internal.Walls.Cavern.06",
+		"Internal.Walls.Cavern.06a",
+		"Internal.Walls.Cavern.06b",
+		"Internal.Walls.Cavern.06c",
+		"Internal.Walls.Cavern.06d",
+	};
+	char const* const k_cavern_11[] = {
+		"Internal.Walls.Cavern.11",
+		"Internal.Walls.Cavern.11a",
+		"Internal.Walls.Cavern.11b",
+	};
+
+	char const* const k_stone_05[] = {
+		"Internal.Walls.Stone.05",
+		"Internal.Walls.Stone.05a",
+		"Internal.Walls.Stone.05b",
+		"Internal.Walls.Stone.05c",
+		"Internal.Walls.Stone.05d",
+	};
+	char const* const k_stone_01[] = {
+		"Internal.Walls.Stone.01",
+		"Internal.Walls.Stone.01a",
+		"Internal.Walls.Stone.01b",
+		"Internal.Walls.Stone.01c",
+		"Internal.Walls.Stone.01d",
+	};
+	char const* const k_stone_03[] = {
+		"Internal.Walls.Stone.03",
+		"Internal.Walls.Stone.03a",
+		"Internal.Walls.Stone.03b",
+		"Internal.Walls.Stone.03c",
+	};
+	char const* const k_stone_07[] = {
+		"Internal.Walls.Stone.07",
+		"Internal.Walls.Stone.07a",
+		"Internal.Walls.Stone.07b",
+		"Internal.Walls.Stone.07c",
+		"Internal.Walls.Stone.07d",
+	};
+	char const* const k_stone_04[] = {
+		"Internal.Walls.Stone.04",
+		"Internal.Walls.Stone.04a",
+		"Internal.Walls.Stone.04b",
+		"Internal.Walls.Stone.04c",
+		"Internal.Walls.Stone.04d",
+	};
+	char const* const k_stone_10[] = {
+		"Internal.Walls.Stone.10",
+		"Internal.Walls.Stone.10a",
+		"Internal.Walls.Stone.10b",
+	};
+	char const* const k_stone_02[] = {
+		"Internal.Walls.Stone.02",
+		"Internal.Walls.Stone.02a",
+		"Internal.Walls.Stone.02b",
+	};
+	char const* const k_stone_09[] = {
+		"Internal.Walls.Stone.09",
+		"Internal.Walls.Stone.09a",
+		"Internal.Walls.Stone.09b",
+	};
+	char const* const k_stone_08[] = {
+		"Internal.Walls.Stone.08",
+		"Internal.Walls.Stone.08a",
+		"Internal.Walls.Stone.08b",
+		"Internal.Walls.Stone.08c",
+		"Internal.Walls.Stone.08d",
+	};
+	char const* const k_stone_12[] = {
+		"Internal.Walls.Stone.12",
+		"Internal.Walls.Stone.12a",
+		"Internal.Walls.Stone.12b",
+	};
+	char const* const k_stone_06[] = {
+		"Internal.Walls.Stone.06",
+		"Internal.Walls.Stone.06a",
+		"Internal.Walls.Stone.06b",
+		"Internal.Walls.Stone.06c",
+		"Internal.Walls.Stone.06d",
+	};
+	char const* const k_stone_11[] = {
+		"Internal.Walls.Stone.11",
+		"Internal.Walls.Stone.11a",
+		"Internal.Walls.Stone.11b",
+	};
+
+	t_model_list const k_cavern_models[k_group_count] = {
+		{k_cavern_05, sizeof(k_cavern_05) / sizeof(k_cavern_05[0])},
+		{k_cavern_03, sizeof(k_cavern_03) / sizeof(k_cavern_03[0])},
+		{k_cavern_01, sizeof(k_cavern_01) / sizeof(k_cavern_01[0])},
+		{k_cavern_07, sizeof(k_cavern_07) / sizeof(k_cavern_07[0])},
+		{k_cavern_04, sizeof(k_cavern_04) / sizeof(k_cavern_04[0])},
+		{k_cavern_10, sizeof(k_cavern_10) / sizeof(k_cavern_10[0])},
+		{k_cavern_02, sizeof(k_cavern_02) / sizeof(k_cavern_02[0])},
+		{k_cavern_09, sizeof(k_cavern_09) / sizeof(k_cavern_09[0])},
+		{k_cavern_08, sizeof(k_cavern_08) / sizeof(k_cavern_08[0])},
+		{k_cavern_12, sizeof(k_cavern_12) / sizeof(k_cavern_12[0])},
+		{k_cavern_06, sizeof(k_cavern_06) / sizeof(k_cavern_06[0])},
+		{k_cavern_11, sizeof(k_cavern_11) / sizeof(k_cavern_11[0])},
+	};
+
+	t_model_list const k_stone_models[k_group_count] = {
+		{k_stone_05, sizeof(k_stone_05) / sizeof(k_stone_05[0])},
+		{k_stone_01, sizeof(k_stone_01) / sizeof(k_stone_01[0])},
+		{k_stone_03, sizeof(k_stone_03) / sizeof(k_stone_03[0])},
+		{k_stone_07, sizeof(k_stone_07) / sizeof(k_stone_07[0])},
+		{k_stone_04, sizeof(k_stone_04) / sizeof(k_stone_04[0])},
+		{k_stone_10, sizeof(k_stone_10) / sizeof(k_stone_10[0])},
+		{k_stone_02, sizeof(k_stone_02) / sizeof(k_stone_02[0])},
+		{k_stone_09, sizeof(k_stone_09) / sizeof(k_stone_09[0])},
+		{k_stone_08, sizeof(k_stone_08) / sizeof(k_stone_08[0])},
+		{k_stone_12, sizeof(k_stone_12) / sizeof(k_stone_12[0])},
+		{k_stone_06, sizeof(k_stone_06) / sizeof(k_stone_06[0])},
+		{k_stone_11, sizeof(k_stone_11) / sizeof(k_stone_11[0])},
+	};
+
+	typedef t_vector_set<int> t_wall_choices;
+
+	typedef t_static_vector<t_wall_choices, 256> t_wall_masks;
+
+	bool has_diagonal_gap(unsigned char mask)
+	{
+		for (int i = 0; i < 4; ++i)
+		{
+			if ((mask & 0xf0) == 0x50 || (mask & 0xf0) == 0xa0)
+				return true;
+
+			unsigned value = mask;
+
+			mask = (value >> 2) | (value << 6);
+		}
+		return false;
+	}
+
+	void fill_masks(t_wall_masks& masks)
+	{
+		for (int i = 0; i < k_group_count; ++i)
+		{
+			t_mask_list const& group = k_masks[i];
+
+			for (unsigned j = 0; j < group.count; ++j)
+			{
+				unsigned char mask = group.masks[j];
+
+				masks[mask].insert(i);
+			}
+		}
+	}
+
+	VA(0x0061c670, 0x299)
+	t_wall_masks const& get_wall_masks()
+	{
+		static t_owned_ptr<t_wall_masks> masks;
+
+		if (!masks.get())
+		{
+			t_owned_ptr<t_wall_masks> result(new t_wall_masks);
+
+			fill_masks(*result);
+
+			for (int mask = 1; mask < 256; ++mask)
+			{
+				t_wall_choices& choices = (*result)[mask];
+
+				if (choices.empty() && !has_diagonal_gap(mask))
+				{
+					choices.reserve(2);
+					choices.insert(1);
+					choices.insert(2);
+				}
+			}
+			masks.swap(result);
+		}
+		return *masks;
+	}
+
+	t_wall_choices const& get_wall_choices(unsigned char mask)
+	{
+		static t_wall_masks const& masks = get_wall_masks();
+
+		return masks[mask];
+	}
+
+	class t_model_names : public std::vector<char const*>
+	{
+	};
+
+	struct t_group_models
+	{
+		t_model_names names[k_group_count];
+	};
+
+	typedef t_static_vector<t_group_models, k_rock_count> t_wall_models;
+
+	struct t_model_lists
+	{
+		t_model_lists()
+		{
+			m_lists[0] = k_cavern_models;
+			m_lists[1] = k_stone_models;
+		}
+
+		t_model_list const* m_lists[k_rock_count];
+	};
+
+	VA(0x0061c930, 0x202)
+	t_wall_models const& get_wall_models()
+	{
+		static t_owned_ptr<t_wall_models> models;
+
+		if (!models.get())
+		{
+			static t_model_lists const lists;
+			t_owned_ptr<t_wall_models> result(new t_wall_models);
+
+			for (t_rock_terrain_type i = k_rock_cave; i < k_rock_terrain_type_count; enum_incr(i))
+			{
+				int index = i - k_rock_cave;
+
+				for (int j = 0; j < k_group_count; ++j)
+				{
+					t_model_list const& group = lists.m_lists[index][j];
+					t_model_names& names = (*result)[index].names[j];
+
+					names.resize(group.count);
+					std::copy(group.names, group.names + group.count, names.begin());
+				}
+			}
+			models.swap(result);
+		}
+		return *models;
+	}
+
+	t_model_names const& get_model_names(t_rock_terrain_type type, int group)
+	{
+		static t_wall_models const& models = get_wall_models();
+		t_group_models const& groups = models[type - k_rock_cave];
+
+		return groups.names[group];
+	}
+
+	struct t_wall_info
+	{
+		t_wall_info(t_rock_terrain_type type, int group)
+			: m_type(type), m_group(group)
+		{
+		}
+
+		t_rock_terrain_type m_type;
+		int                 m_group;
+	};
+
+	class t_wall_map : public std::map<std::string, t_wall_info, t_string_insensitive_less>
+	{
+	};
+
+	VA(0x0061cb70, 0x235)
+	t_wall_map const& get_wall_map()
+	{
+		static t_owned_ptr<t_wall_map> walls;
+
+		if (!walls.get())
+		{
+			t_owned_ptr<t_wall_map> result(new t_wall_map);
+
+			for (t_rock_terrain_type type = k_rock_cave; type < k_rock_terrain_type_count; enum_incr(type))
+			{
+				for (int group = 0; group < k_group_count; ++group)
+				{
+					t_model_names const& names = get_model_names(type, group);
+					t_model_names::const_iterator end = names.end();
+
+					for (t_model_names::const_iterator it = names.begin(); it != end; ++it)
+						result->insert(std::make_pair(*it, t_wall_info(type, group)));
+				}
+			}
+			walls.swap(result);
+		}
+		return *walls;
+	}
+
+	VA(0x0061cdd0, 0x74)
+	t_wall_info const& get_wall_info(std::string const& name)
+	{
+		static t_wall_map const& walls = get_wall_map();
+
+		return walls.find(name)->second;
+	}
+
+	bool is_valid_wall(t_editor_rock_terrain_wall const& wall, t_rock_terrain_type type, unsigned char mask)
+	{
+		t_wall_info const& info = get_wall_info(wall.get_model_name());
+
+		if (info.m_type != type)
+			return false;
+
+		t_wall_choices const& choices = get_wall_choices(mask);
+
+		return choices.find(info.m_group) != choices.end();
+	}
+
+	VA(0x0061ce50, 0x1ab)
+	std::auto_ptr<t_editor_adv_object> create_wall(t_rock_terrain_type type, unsigned char mask)
+	{
+		t_wall_choices const& choices = get_wall_choices(mask);
+		int group = choices.begin()[rand() % choices.size()];
+		t_model_names const& names = get_model_names(type, group);
+		std::string name = names.begin()[rand() % names.size()];
+
+		return std::auto_ptr<t_editor_adv_object>(new t_editor_rock_terrain_wall(name));
+	}
+
+	class t_rock_terrain_updater
+	{
+	public:
+		t_rock_terrain_updater(t_editor_adventure_map& map, t_level_map_point_2d const& point)
+			: m_map(map), m_point(point), m_added(-1), m_removed(-1),
+			  m_tile(static_cast<t_editor_adventure_map const&>(map).get_tile(point)), m_type(m_tile.get_rock_terrain_type())
+		{
+		}
+
+		bool update()
+		{
+			if (m_type == k_rock_none)
+				return clear_wall();
+			return update_wall();
+		}
+		int get_added_id() const
+		{
+			return m_added;
+		}
+		int get_removed_id() const
+		{
+			return m_removed;
+		}
+
+	private:
+		t_editor_adventure_map const& get_map() const
+		{
+			return m_map;
+		}
+
+		void reset_mask()
+		{
+			m_mask = 0;
+			m_shift = 0;
+		}
+
+		t_rock_terrain_type get_type() const
+		{
+			return m_type;
+		}
+
+		t_rock_terrain_type get_rock(t_direction direction) const
+		{
+			t_map_point_2d point(m_point + get_direction_offset(direction));
+
+			if (!m_map.is_valid(point))
+				return m_type;
+			return get_map().get_tile(t_level_map_point_2d(point, m_point.level)).get_rock_terrain_type();
+		}
+
+		int find_wall() const
+		{
+			int count = m_tile.get_intersecting_object_count();
+
+			for (int i = 0; i < count; ++i)
+			{
+				int id = m_tile.get_intersecting_object_id(i);
+				t_editor_rock_terrain_wall const* wall =
+					get_subtype<t_editor_rock_terrain_wall>(get_map().get_editor_object(id));
+
+				if (wall)
+					return id;
+			}
+			return -1;
+		}
+
+		void add_mask(unsigned char value)
+		{
+			m_mask |= value << m_shift;
+		}
+
+		void next_side()
+		{
+			m_shift += 2;
+		}
+
+		bool update_wall();
+		bool clear_wall();
+
+		t_editor_adventure_map&          m_map;
+		t_level_map_point_2d const&       m_point;
+		int                              m_added;
+		int                              m_removed;
+		t_abstract_adventure_tile const&  m_tile;
+		t_rock_terrain_type               m_type;
+		unsigned char                    m_mask;
+		int                              m_shift;
+	};
+
+	// Look for the wall before choosing a model. A wall from any of the groups
+	// that fit the new shape can stay, without drawing another random number.
+	//
+	// Evidence: the first creation is state 1, the visitor in the loop is state 2.
+	// VC6 uses EDX for the shift when the direction advances before next_side().
+	VA(0x0061d0d0, 0x5f9)
+	bool t_rock_terrain_updater::update_wall()
+	{
+		reset_mask();
+
+		// One pair of bits per side, starting on the east. An open corner
+		// exposes that end of the wall. A gap between matching corners
+		// exposes the whole side.
+		for (t_direction direction = k_direction_east; direction < k_direction_count;)
+		{
+			if (get_rock(counter_clockwise(direction, 1)) != get_type())
+			{
+				if (get_rock(clockwise(direction, 1)) != get_type())
+					add_mask(3);
+				else
+					add_mask(1);
+			}
+			else if (get_rock(clockwise(direction, 1)) != get_type())
+				add_mask(2);
+			else if (get_rock(direction) != get_type())
+				add_mask(3);
+
+			enum_incr(direction, 2);
+			next_side();
+		}
+
+		bool transition = m_tile.has_rock_terrain_transition();
+
+		if (m_mask)
+		{
+			std::auto_ptr<t_editor_adv_object> object;
+			int count = m_tile.get_intersecting_object_count();
+
+			for (int i = 0; true; ++i)
+			{
+				if (i >= count)
+				{
+					object = create_wall(m_type, m_mask);
+					break;
+				}
+
+				int id = m_tile.get_intersecting_object_id(i);
+				t_editor_rock_terrain_wall const* wall =
+					get_subtype<t_editor_rock_terrain_wall>(get_map().get_editor_object(id));
+
+				if (wall)
+				{
+					if (!is_valid_wall(*wall, m_type, m_mask))
+					{
+						m_removed = id;
+						object = create_wall(m_type, m_mask);
+					}
+					break;
+				}
+			}
+
+			if (m_removed != -1)
+				m_map.remove_object(m_removed);
+			if (object.get())
+				m_added = m_map.place_object(object, m_point);
+
+			bool changed;
+
+			if (!transition)
+			{
+				m_map.get_tile(m_point).set_rock_terrain_transition(true);
+				changed = true;
+			}
+			else
+				changed = false;
+			return changed;
+		}
+		else
+		{
+			m_removed = find_wall();
+			if (m_removed != -1)
+				m_map.remove_object(m_removed);
+
+			if (transition)
+			{
+				m_map.get_tile(m_point).set_rock_terrain_transition(false);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	VA(0x0061d710, 0x11e)
+	bool t_rock_terrain_updater::clear_wall()
+	{
+		m_removed = find_wall();
+		if (m_removed != -1)
+			m_map.remove_object(m_removed);
+
+		if (m_tile.has_rock_terrain_transition())
+		{
+			m_map.get_tile(m_point).set_rock_terrain_transition(false);
+			return true;
+		}
+		return false;
+	}
+}
+
+VA(0x0061d830, 0x70)
+bool update_rock_terrain(t_editor_adventure_map& map, t_level_map_point_2d const& point, int& added, int& removed)
+{
+	t_rock_terrain_updater updater(map, point);
+	bool changed = updater.update();
+
+	added = updater.get_added_id();
+	removed = updater.get_removed_id();
+	return changed;
+}

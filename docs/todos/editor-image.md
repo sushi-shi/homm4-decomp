@@ -52,6 +52,12 @@ The expression dialogs end immediately before the initializer of the creature ta
 constructors behind them use `0x004cdfa0`, and the message maps of the binary dialogs still
 refer to the thunk at `0x004ce730` for the button that edits the right operand.
 
+The object starting at `0x0061c650` is `rock_terrain`. The first initializer sets the
+tile dimensions. The tables at `0x00749ac8`, `0x00749cc0` and `0x00749d20` associate
+twelve groups of edge masks with cavern and stone wall models. The campaign document
+calls `0x0061d830` from `0x004665c0` for each affected tile. The getter at `0x0061ee30`
+and its visitor at `0x0061ee50` identify a wall among the objects on that tile.
+
 ## The link: `homm4 --image editor link`
 
 Not begun. The plan, in the order in which each step can be checked:

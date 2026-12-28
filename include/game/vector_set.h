@@ -50,6 +50,10 @@ public:
 		return *this;
 	}
 	const_iterator lower_bound(t_key const& key) const;
+	void           reserve(size_type count)
+	{
+		m_data.reserve(count);
+	}
 	size_type      size() const
 	{
 		return m_data.size();

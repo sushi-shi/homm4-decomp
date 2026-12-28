@@ -157,10 +157,14 @@ inline bool operator!=(t_qualified_adv_object_type const& left, t_qualified_adv_
 	return !(left == right);
 }
 
-bool operator<(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
+// The source has the operators <, <= and >= as well, and they are not declared here. Evidence for
+// the first: the campaign editor keeps pairs of these types in a set, and that compares the numbers
+// of the types alone (0x00540460 of the editor), as it does when it knows nothing but the
+// conversion to a t_adv_object_type. Chosen for the match, not proven: that the others are not here
+// either, but that > is. How many declarations stand here decides about the order of two
+// instructions in 0x0044caf0 of the editor (99.97 without < alone) and in 0x004d8ef0 of the game
+// (99.98 without all four).
 bool operator>(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
-bool operator<=(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
-bool operator>=(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
 
 bool read(std::streambuf& stream, t_qualified_adv_object_type& type);
 bool write(std::streambuf& stream, t_qualified_adv_object_type const& type);

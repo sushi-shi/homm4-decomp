@@ -78,7 +78,8 @@ unit_94d30	0x94d30	-	-
 unit_94d50	0x94d50	-	-
 complex_scriptable_event_category	0x94d70	-	ours
 compressed_filter	0x94db0	-	name
-configuration	0x966e0	-	order
+compute_crc	0x966e0	-	ours
+configuration	0x96700	-	order
 convert_16_bit	0x96720	-	name
 convert_newlines	0x96ca0	-	ours
 create_default_army	0x97210	-	class
@@ -138,7 +139,7 @@ editor_adv_actor	0x13dea0	-	ours
 editor_adv_artifact	0x13e330	-	ours
 editor_adv_object	0x13e950	-	ours
 editor_adv_object_io	0x13eae0	-	class
-editor_adv_object_type_factory	0x1404e0	-	ours
+editor_adv_object_type_factory	0x1404d0	-	ours
 editor_adv_object_visitor	0x144210	-	ours
 editor_adv_spell_artifact	0x144510	-	ours
 editor_adventure_map	0x144f50	-	class
@@ -210,7 +211,7 @@ elevation_tool_options_dialog	0x1bd910	-	ours
 enter_string	0x1bdf60	-	class
 enum_map	0x1bec50	-	name
 eraser_tool_options_dialog	0x1bf0f0	-	ours
-unit_1bf5c0	0x1bf5c0	-	-
+escape_sequences	0x1bf5c0	-	ours
 expansion_version_visitor	0x1bfdc0	-	class
 external_resource	0x1bffb0	-	name
 external_string	0x1c0760	-	name
@@ -303,7 +304,7 @@ spell_set	0x236fc0	-	name
 standard_c_file	0x2376d0	-	name
 stdafx	0x237940	-	ours
 streambuf_operators	0x237960	-	name
-unit_237b70	0x237b70	-	-
+string_import_export	0x237b70	-	ours
 string_insensitive_compare	0x238930	-	name
 string_table	0x2389e0	-	name
 string_vector	0x2396a0	-	name
@@ -312,7 +313,7 @@ table	0x23a0a0	-	name
 unit_23aa80	0x23aa80	-	-
 terrain	0x23ac20	-	name
 terrain_tool_options_dialog	0x23ff60	-	class
-unit_241590	0x241590	-	-
+text_tag	0x241590	-	ours
 timed_event_list_dialog	0x247240	-	ours
 town_properties	0x247570	-	name
 town_school_skills	0x247e30	-	name

@@ -21,7 +21,6 @@
 #include "editor_ownable_event.h"
 #include "editor_scriptable_object.h"
 #include "editor_stationary_adv_object.h"
-#include "owned_ptr.h"
 #include "script_context_type.h"
 #include "skill_set.h"
 #include "spell.h"
@@ -105,76 +104,13 @@ public:
 
 protected:
 	struct t_data;
-
-	// What a map says of a town, before the town takes it.
-	class t_state
-	{
-	public:
-		class t_read_failure
-		{
-		};
-
-		t_state()
-		{
-		}
-		t_state(std::streambuf& stream)
-		{
-			if (!read(stream))
-				throw t_read_failure();
-		}
-
-		bool read(std::streambuf& stream);
-		bool read(std::streambuf& stream, int version);
-
-		t_player_color              m_owner;
-		t_copy_on_write_ptr<t_data> m_data;
-	}; // SIZE(t_editor_town_base::t_state, 0x8)
+	class t_state; // what a map says of a town, before the town takes it
 
 	void swap(t_state& state);
 
 private:
 	t_copy_on_write_ptr<t_data> m_data;
 }; // SIZE(t_editor_town_base, 0x30)
-
-struct t_editor_town_base::t_data
-{
-	t_data();
-	t_data(t_data const& other);
-
-	bool read(std::streambuf& stream, int version);
-	bool write(std::streambuf& stream) const;
-
-	std::string                       m_name;
-	t_owned_ptr<t_editor_army_troops> m_garrison;
-	t_owned_ptr<t_building_states>    m_buildings;
-	bool                              m_has_fort; // only without m_buildings
-	t_built_in_event_vector           m_built_in_events;
-	t_timed_event_vector              m_timed_events;
-	t_triggerable_event_vector        m_triggerable_events;
-	t_continuous_event_vector         m_continuous_events;
-	bool                              m_has_custom_skills;
-	t_skill_set                       m_allowed_skills;
-	t_skill_set                       m_required_skills;
-	t_ai_importance                   m_ai_importance;
-
-private:
-	bool read_ai_importance(std::streambuf& stream, int version);
-	bool read_buildings(std::streambuf& stream, int version);
-	bool read_built_in_events(std::streambuf& stream, int version);
-	bool read_continuous_events(std::streambuf& stream, int version);
-	bool read_garrison(std::streambuf& stream);
-	bool read_skills(std::streambuf& stream, int version);
-	bool read_timed_events(std::streambuf& stream, int version);
-	bool read_triggerable_and_continuous_events(std::streambuf& stream, int version);
-	bool read_triggerable_events(std::streambuf& stream, int version);
-	bool write_buildings(std::streambuf& stream) const;
-	bool write_built_in_events(std::streambuf& stream) const;
-	bool write_continuous_events(std::streambuf& stream) const;
-	bool write_garrison(std::streambuf& stream) const;
-	bool write_skills(std::streambuf& stream) const;
-	bool write_timed_events(std::streambuf& stream) const;
-	bool write_triggerable_events(std::streambuf& stream) const;
-}; // SIZE(t_editor_town_base::t_data, 0x144)
 
 class t_editor_town : public t_editor_town_base
 {

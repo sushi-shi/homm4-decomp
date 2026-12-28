@@ -29,19 +29,25 @@ template <class t_type, class t_copier>
 class t_body
 {
 public:
-	t_body(t_copier const& new_copier)
-		: count(1), copier(new_copier)
-	{
-	}
-	t_body(std::auto_ptr<t_type> new_value, t_copier const& new_copier)
-		: count(1), value(new_value), copier(new_copier)
-	{
-	}
+	t_body(t_copier const& new_copier);
+	t_body(std::auto_ptr<t_type> new_value, t_copier const& new_copier);
 
 	unsigned            count;
 	t_owned_ptr<t_type> value;
 	t_copier            copier;
 };
+
+template <class t_type, class t_copier>
+inline t_body<t_type, t_copier>::t_body(t_copier const& new_copier)
+	: count(1), copier(new_copier)
+{
+}
+
+template <class t_type, class t_copier>
+inline t_body<t_type, t_copier>::t_body(std::auto_ptr<t_type> new_value, t_copier const& new_copier)
+	: count(1), value(new_value), copier(new_copier)
+{
+}
 
 }
 

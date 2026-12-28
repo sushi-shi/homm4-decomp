@@ -64,11 +64,11 @@ public:
 		std::advance(position, index);
 		return *position;
 	}
-	int get_fill_factor() const
+	unsigned char get_fill_factor() const
 	{
 		return m_fill_factor;
 	}
-	int get_outer_extension() const
+	unsigned char get_outer_extension() const
 	{
 		return m_outer_extension;
 	}

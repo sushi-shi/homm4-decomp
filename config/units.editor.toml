@@ -141,6 +141,41 @@ source = "src/game/adv_object_model_cache.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "adv_object_palette"
+source = "src/campaign_editor/adv_object_palette.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_group"
+source = "src/campaign_editor/adv_object_palette_group.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_group_window"
+source = "src/campaign_editor/adv_object_palette_group_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_metagroup"
+source = "src/campaign_editor/adv_object_palette_metagroup.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_metagroup_page"
+source = "src/campaign_editor/adv_object_palette_metagroup_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_metagroup_window"
+source = "src/campaign_editor/adv_object_palette_metagroup_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_palette_window"
+source = "src/campaign_editor/adv_object_palette_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "adv_object_strings"
 source = "src/game/adv_object_strings.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -398,6 +433,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "edit_adv_object"
 source = "src/campaign_editor/edit_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_adv_object_palette_dialog"
+source = "src/campaign_editor/edit_adv_object_palette_dialog.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

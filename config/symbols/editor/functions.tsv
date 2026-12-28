@@ -954,13 +954,13 @@ rva	tier	kind	unit	name	proof
 0x26150	B	init	adv_object_model_cache	adv_object_model_cache$tinit	shared with the game: the same code as its function
 0x26170	A	inline	adv_object_model_cache	??_G?$t_abstract_cache_data@Vt_adv_object_model@@@@UAEPAXI@Z	shared with the game: our source gives its bytes with the editor's flags
 0x26190	A	inline	adv_object_model_cache	??_G?$t_conversion_cache_data@Vt_adv_object_model_24@@Vt_adv_object_model@@@@UAEPAXI@Z	shared with the game: our source gives its bytes with the editor's flags
-0x261b0	B	inline	adv_object_palette	??1t_adv_object_model_24@@UAE@XZ	shared with the game: the same code as its function but for addresses
-0x262e0	B	inline	adv_object_palette	??1?$t_conversion_cache_data@Vt_adv_object_model_24@@Vt_adv_object_model@@@@UAE@XZ	shared with the game: the same code as its function but for addresses
-0x263c0	B	inline	adv_object_palette	??_G?$t_abstract_resource_cache_data@Vt_adv_object_model@@@@UAEPAXI@Z	shared with the game: the same code as its function
-0x263e0	B	inline	adv_object_palette	??1?$t_abstract_resource_cache_data@Vt_adv_object_model@@@@UAE@XZ	shared with the game: the same code as its function but for addresses
-0x264c0	B	inline	adv_object_palette	??_Et_adv_object_model_24@@UAEPAXI@Z	shared with the game: the same code as its function
-0x264e0	C	thunk	adv_object_palette	??_G?$t_abstract_resource_cache_data@Vt_adv_object_model@@@@UAEPAXI@Z$adjustor0x10	shared with the game: the same code as its function, a short one
-0x264f0	C	thunk	adv_object_palette	??_E?$t_conversion_cache_data@Vt_adv_object_model_24@@Vt_adv_object_model@@@@WBA@AEPAXI@Z	shared with the game: the same code as its function, a short one
+0x261b0	B	inline	adv_object_model_cache	??1t_adv_object_model_24@@UAE@XZ	shared with the game: the same code as its function but for addresses
+0x262e0	B	inline	adv_object_model_cache	??1?$t_conversion_cache_data@Vt_adv_object_model_24@@Vt_adv_object_model@@@@UAE@XZ	shared with the game: the same code as its function but for addresses
+0x263c0	B	inline	adv_object_model_cache	??_G?$t_abstract_resource_cache_data@Vt_adv_object_model@@@@UAEPAXI@Z	shared with the game: the same code as its function
+0x263e0	B	inline	adv_object_model_cache	??1?$t_abstract_resource_cache_data@Vt_adv_object_model@@@@UAE@XZ	shared with the game: the same code as its function but for addresses
+0x264c0	B	inline	adv_object_model_cache	??_Et_adv_object_model_24@@UAEPAXI@Z	shared with the game: the same code as its function
+0x264e0	C	thunk	adv_object_model_cache	??_G?$t_abstract_resource_cache_data@Vt_adv_object_model@@@@UAEPAXI@Z$adjustor0x10	shared with the game: the same code as its function, a short one
+0x264f0	C	thunk	adv_object_model_cache	??_E?$t_conversion_cache_data@Vt_adv_object_model_24@@Vt_adv_object_model@@@@WBA@AEPAXI@Z	shared with the game: the same code as its function, a short one
 0x26500	C	inline	adv_object_palette	?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std::{constructor or destructor}	type information: it sets the table of the class
 0x26680	B	inline	adv_object_palette	??0locale@std@@QAE@XZ	shared with the game: the same code as its function
 0x266d0	B	inline	adv_object_palette	??1locale@std@@QAE@XZ	shared with the game: the same code as its function
@@ -1050,33 +1050,33 @@ rva	tier	kind	unit	name	proof
 0x29b50	-	thunk	adv_object_palette	-	-
 0x29b60	-	thunk	adv_object_palette	-	-
 0x29b70	-	thunk	adv_object_palette	-	-
-0x29b80	B	ordinary	unit_29b80	??0t_combat_actor_model_cache_set@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	shared with the game: the same code as its function
-0x29bd0	-	ordinary	unit_29b80	-	-
-0x29da0	-	ordinary	unit_29b80	-	-
-0x29e10	-	ordinary	unit_29b80	-	-
-0x29e30	-	ordinary	unit_29b80	-	-
-0x29fb0	-	ordinary	unit_29b80	-	-
-0x2a220	-	ordinary	unit_29b80	-	-
-0x2a540	-	ordinary	unit_29b80	-	-
-0x2a740	-	ordinary	unit_29b80	-	-
-0x2a830	C	ordinary	unit_29b80	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
-0x2a990	-	inline	unit_29b80	-	-
-0x2a9b0	-	inline	unit_29b80	-	-
-0x2aa20	-	inline	unit_29b80	-	-
-0x2abe0	-	ordinary	unit_29b80	-	-
-0x2acd0	-	inline	unit_29b80	-	-
-0x2acf0	-	inline	unit_29b80	-	-
-0x2afd0	-	inline	unit_29b80	-	-
-0x2b030	-	inline	unit_29b80	-	-
-0x2b060	-	inline	unit_29b80	-	-
-0x2b150	-	inline	unit_29b80	-	-
-0x2b190	B	inline	unit_29b80	?release@?$t_shared_ptr@V?$t_memory_bitmap@G@@@@QAE?AV?$auto_ptr@V?$t_memory_bitmap@G@@@std@@XZ	shared with the game: the same code as its function
-0x2b1e0	-	inline	unit_29b80	-	-
-0x2b270	-	inline	unit_29b80	-	-
-0x2b300	-	inline	unit_29b80	-	-
-0x2b3a0	-	inline	unit_29b80	-	-
-0x2b400	-	inline	unit_29b80	-	-
-0x2b480	A	init	unit_29b80	unit_29b80$tinit1	the table of initializers; of template statics
+0x29b80	B	ordinary	adv_object_palette_group	??0t_combat_actor_model_cache_set@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	shared with the game: the same code as its function
+0x29bd0	-	ordinary	adv_object_palette_group	-	-
+0x29da0	-	ordinary	adv_object_palette_group	-	-
+0x29e10	-	ordinary	adv_object_palette_group	-	-
+0x29e30	-	ordinary	adv_object_palette_group	-	-
+0x29fb0	-	ordinary	adv_object_palette_group	-	-
+0x2a220	-	ordinary	adv_object_palette_group	-	-
+0x2a540	-	ordinary	adv_object_palette_group	-	-
+0x2a740	-	ordinary	adv_object_palette_group	-	-
+0x2a830	C	ordinary	adv_object_palette_group	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x2a990	-	inline	adv_object_palette_group	-	-
+0x2a9b0	-	inline	adv_object_palette_group	-	-
+0x2aa20	-	inline	adv_object_palette_group	-	-
+0x2abe0	-	ordinary	adv_object_palette_group	-	-
+0x2acd0	-	inline	adv_object_palette_group	-	-
+0x2acf0	-	inline	adv_object_palette_group	-	-
+0x2afd0	-	inline	adv_object_palette_group	-	-
+0x2b030	-	inline	adv_object_palette_group	-	-
+0x2b060	-	inline	adv_object_palette_group	-	-
+0x2b150	-	inline	adv_object_palette_group	-	-
+0x2b190	B	inline	adv_object_palette_group	?release@?$t_shared_ptr@V?$t_memory_bitmap@G@@@@QAE?AV?$auto_ptr@V?$t_memory_bitmap@G@@@std@@XZ	shared with the game: the same code as its function
+0x2b1e0	-	inline	adv_object_palette_group	-	-
+0x2b270	-	inline	adv_object_palette_group	-	-
+0x2b300	-	inline	adv_object_palette_group	-	-
+0x2b3a0	-	inline	adv_object_palette_group	-	-
+0x2b400	-	inline	adv_object_palette_group	-	-
+0x2b480	A	init	adv_object_palette_group	unit_29b80$tinit1	the table of initializers; of template statics
 0x2b4a0	-	ordinary	adv_object_palette_group_window	-	-
 0x2b640	A	inline	adv_object_palette_group_window	CFont::{deleting destructor}	type information: a slot of its table
 0x2b660	B	inline	adv_object_palette_group_window	CGdiObject::~	type information: it sets the table of the class, and a deleting destructor calls it
@@ -1107,75 +1107,75 @@ rva	tier	kind	unit	name	proof
 0x2cee0	-	ordinary	adv_object_palette_group_window	-	-
 0x2cf10	-	inline	adv_object_palette_group_window	-	-
 0x2cf60	A	init	adv_object_palette_group_window	adv_object_palette_group_window$tinit1	the table of initializers; of template statics
-0x2cf80	-	ordinary	unit_2cf80	-	-
-0x2cfb0	-	ordinary	unit_2cf80	-	-
-0x2d160	-	ordinary	unit_2cf80	-	-
-0x2d1d0	-	ordinary	unit_2cf80	-	-
-0x2d1f0	-	ordinary	unit_2cf80	-	-
-0x2d370	-	ordinary	unit_2cf80	-	-
-0x2d5e0	B	inline	unit_2cf80	?$basic_filebuf@DU?$char_traits@D@std@@@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x2dcc0	-	ordinary	unit_2cf80	-	-
-0x2dec0	-	ordinary	unit_2cf80	-	-
-0x2dfb0	C	ordinary	unit_2cf80	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
-0x2e0f0	-	inline	unit_2cf80	-	-
-0x2e110	-	inline	unit_2cf80	-	-
-0x2e180	-	ordinary	unit_2cf80	-	-
-0x2e2a0	-	inline	unit_2cf80	-	-
-0x2e460	B	inline	unit_2cf80	??0?$t_vector_set@PAVt_mini_map_renderer@@U?$less@PAVt_mini_map_renderer@@@std@@V?$allocator@PAVt_mini_map_renderer@@@3@@@QAE@ABU?$less@PAVt_mini_map_renderer@@@std@@ABV?$allocator@PAVt_mini_map_renderer@@@2@@Z	shared with the game: the same code as its function
-0x2e480	-	inline	unit_2cf80	-	-
-0x2e4a0	B	inline	unit_2cf80	??0?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAE@PAU_iobuf@@@Z	shared with the game: the same code as its function but for addresses
-0x2e6a0	B	inline	unit_2cf80	??1?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAE@XZ	shared with the game: the same code as its function but for addresses
-0x2e7f0	-	ordinary	unit_2cf80	-	-
-0x2e8c0	B	inline	unit_2cf80	?overflow@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHH@Z	shared with the game: the same code as its function
-0x2eaa0	B	inline	unit_2cf80	?pbackfail@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHH@Z	shared with the game: the same code as its function
-0x2ec40	B	inline	unit_2cf80	?underflow@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHXZ	shared with the game: the same code as its function
-0x2ec70	B	inline	unit_2cf80	?uflow@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHXZ	shared with the game: the same code as its function
-0x2ee60	B	inline	unit_2cf80	?seekoff@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAE?AV?$fpos@H@2@JW4seekdir@ios_base@2@H@Z	shared with the game: the same code as its function
-0x2eee0	B	inline	unit_2cf80	?seekpos@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAE?AV?$fpos@H@2@V32@H@Z	shared with the game: the same code as its function
-0x2f050	B	inline	unit_2cf80	?setbuf@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEPAV?$basic_streambuf@DU?$char_traits@D@std@@@2@PADH@Z	shared with the game: the same code as its function
-0x2f080	B	inline	unit_2cf80	?sync@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHXZ	shared with the game: the same code as its function
-0x2f0a0	-	inline	unit_2cf80	-	-
-0x2f0c0	-	inline	unit_2cf80	-	-
-0x2f0e0	A	inline	unit_2cf80	?$basic_filebuf@DU?$char_traits@D@std@@@std::{deleting destructor}	type information: a slot of its table
-0x2f100	B	inline	unit_2cf80	??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z	shared with the game: the same code as its function
-0x2f160	B	inline	unit_2cf80	?capacity@?$vector@Ut_gate_pair@?%C:\work\game\adv_subterranean_gate.cpp318926884@@V?$allocator@Ut_gate_pair@?%C:\work\game\adv_subterranean_gate.cpp318926884@@@std@@@std@@QBEIXZ	shared with the game: the same code as its function
-0x2f180	-	inline	unit_2cf80	-	-
-0x2f460	-	ordinary	unit_2cf80	-	-
-0x2f580	-	inline	unit_2cf80	-	-
-0x2f5e0	B	inline	unit_2cf80	?close@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@XZ	shared with the game: the same code as its function
-0x2f680	B	inline	unit_2cf80	?_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@12@@Z	shared with the game: the same code as its function
-0x2f760	C	inline	unit_2cf80	?_Initcvt@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXXZ	shared with the game: like its function (0.97)
-0x2f9a0	B	inline	unit_2cf80	??0bad_cast@std@@QAE@PBD@Z	shared with the game: the same code as its function but for addresses
-0x2f9c0	B	inline	unit_2cf80	std::bad_cast::~	type information: it sets the table of the class, and a deleting destructor calls it
-0x2f9d0	A	inline	unit_2cf80	std::bad_cast::_Doraise	type information: slot 2 of the table, which the game's std::bad_cast has too
-0x2f9f0	A	inline	unit_2cf80	std::bad_cast::{deleting destructor}	type information: a slot of its table
-0x2fa10	C	inline	unit_2cf80	std::bad_cast::{constructor or destructor}	type information: it sets the table of the class
-0x2fa30	B	inline	unit_2cf80	?_Incref@facet@locale@std@@QAEXXZ	shared with the game: the same code as its function
-0x2fa60	C	inline	unit_2cf80	??0locale@std@@QAE@ABV01@@Z	shared with the game: the same code as its function, a short one
-0x2fa80	B	inline	unit_2cf80	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ	shared with the game: the same code as its function
-0x2fb00	B	inline	unit_2cf80	?getloc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAE?AVlocale@2@XZ	shared with the game: the same code as its function
-0x2fb40	B	inline	unit_2cf80	?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXPAPAD0PAH001@Z	shared with the game: the same code as its function
-0x2fb70	B	inline	unit_2cf80	?setg@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXPAD00@Z	shared with the game: the same code as its function
-0x2fb90	B	inline	unit_2cf80	?setp@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXPAD0@Z	shared with the game: the same code as its function
-0x2fbb0	-	inline	unit_2cf80	-	-
-0x2fca0	-	inline	unit_2cf80	-	-
-0x2fce0	-	inline	unit_2cf80	-	-
-0x2fd70	-	inline	unit_2cf80	-	-
-0x2fe00	-	inline	unit_2cf80	-	-
-0x2fea0	-	ordinary	unit_2cf80	-	-
-0x2ffc0	-	inline	unit_2cf80	-	-
-0x30020	B	inline	unit_2cf80	??0?$codecvt@DDH@std@@QAE@I@Z	shared with the game: the same code as its function but for addresses
-0x30090	A	inline	unit_2cf80	std::locale::facet::{deleting destructor}	type information: a slot of its table
-0x300b0	B	inline	unit_2cf80	?do_in@?$codecvt@DDH@std@@MBEHAAHPBD1AAPBDPAD3AAPAD@Z	shared with the game: the same code as its function
-0x300d0	C	inline	unit_2cf80	?do_length@?$codecvt@DDH@std@@MBEHAAHPBD1I@Z	shared with the game: the same code as its function, a short one
-0x300f0	-	inline	unit_2cf80	-	-
-0x30110	B	inline	unit_2cf80	?_Save@?$_Tidyfac@V?$codecvt@DDH@std@@@std@@SAPAV?$codecvt@DDH@2@PAV32@@Z	shared with the game: the same code as its function
-0x30190	B	inline	unit_2cf80	?_Tidy@?$_Tidyfac@V?$codecvt@DDH@std@@@std@@SAXXZ	shared with the game: the same code as its function
-0x30230	-	inline	unit_2cf80	-	-
-0x302b0	-	ordinary	unit_2cf80	-	-
-0x302d0	A	init	unit_2cf80	unit_2cf80$tinit1	the table of initializers; of template statics
-0x30310	C	inline	unit_2cf80	?_Lower_bound@std@@YAPBQAVt_pixel_mask_viewer@@PBQAV2@0ABQAV2@U?$less@PAVt_pixel_mask_viewer@@@1@PAH@Z	shared with the game: like its function (0.59)
-0x30350	-	ordinary	unit_2cf80	-	-
+0x2cf80	-	ordinary	adv_object_palette_metagroup	-	-
+0x2cfb0	-	ordinary	adv_object_palette_metagroup	-	-
+0x2d160	-	ordinary	adv_object_palette_metagroup	-	-
+0x2d1d0	-	ordinary	adv_object_palette_metagroup	-	-
+0x2d1f0	-	ordinary	adv_object_palette_metagroup	-	-
+0x2d370	-	ordinary	adv_object_palette_metagroup	-	-
+0x2d5e0	B	inline	adv_object_palette_metagroup	?$basic_filebuf@DU?$char_traits@D@std@@@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x2dcc0	-	ordinary	adv_object_palette_metagroup	-	-
+0x2dec0	-	ordinary	adv_object_palette_metagroup	-	-
+0x2dfb0	C	ordinary	adv_object_palette_metagroup	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x2e0f0	-	inline	adv_object_palette_metagroup	-	-
+0x2e110	-	inline	adv_object_palette_metagroup	-	-
+0x2e180	-	ordinary	adv_object_palette_metagroup	-	-
+0x2e2a0	-	inline	adv_object_palette_metagroup	-	-
+0x2e460	B	inline	adv_object_palette_metagroup	??0?$t_vector_set@PAVt_mini_map_renderer@@U?$less@PAVt_mini_map_renderer@@@std@@V?$allocator@PAVt_mini_map_renderer@@@3@@@QAE@ABU?$less@PAVt_mini_map_renderer@@@std@@ABV?$allocator@PAVt_mini_map_renderer@@@2@@Z	shared with the game: the same code as its function
+0x2e480	-	inline	adv_object_palette_metagroup	-	-
+0x2e4a0	B	inline	adv_object_palette_metagroup	??0?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAE@PAU_iobuf@@@Z	shared with the game: the same code as its function but for addresses
+0x2e6a0	B	inline	adv_object_palette_metagroup	??1?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAE@XZ	shared with the game: the same code as its function but for addresses
+0x2e7f0	-	ordinary	adv_object_palette_metagroup	-	-
+0x2e8c0	B	inline	adv_object_palette_metagroup	?overflow@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHH@Z	shared with the game: the same code as its function
+0x2eaa0	B	inline	adv_object_palette_metagroup	?pbackfail@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHH@Z	shared with the game: the same code as its function
+0x2ec40	B	inline	adv_object_palette_metagroup	?underflow@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHXZ	shared with the game: the same code as its function
+0x2ec70	B	inline	adv_object_palette_metagroup	?uflow@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHXZ	shared with the game: the same code as its function
+0x2ee60	B	inline	adv_object_palette_metagroup	?seekoff@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAE?AV?$fpos@H@2@JW4seekdir@ios_base@2@H@Z	shared with the game: the same code as its function
+0x2eee0	B	inline	adv_object_palette_metagroup	?seekpos@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAE?AV?$fpos@H@2@V32@H@Z	shared with the game: the same code as its function
+0x2f050	B	inline	adv_object_palette_metagroup	?setbuf@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEPAV?$basic_streambuf@DU?$char_traits@D@std@@@2@PADH@Z	shared with the game: the same code as its function
+0x2f080	B	inline	adv_object_palette_metagroup	?sync@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHXZ	shared with the game: the same code as its function
+0x2f0a0	-	inline	adv_object_palette_metagroup	-	-
+0x2f0c0	-	inline	adv_object_palette_metagroup	-	-
+0x2f0e0	A	inline	adv_object_palette_metagroup	?$basic_filebuf@DU?$char_traits@D@std@@@std::{deleting destructor}	type information: a slot of its table
+0x2f100	B	inline	adv_object_palette_metagroup	??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPAXI@Z	shared with the game: the same code as its function
+0x2f160	B	inline	adv_object_palette_metagroup	?capacity@?$vector@Ut_gate_pair@?%C:\work\game\adv_subterranean_gate.cpp318926884@@V?$allocator@Ut_gate_pair@?%C:\work\game\adv_subterranean_gate.cpp318926884@@@std@@@std@@QBEIXZ	shared with the game: the same code as its function
+0x2f180	-	inline	adv_object_palette_metagroup	-	-
+0x2f460	-	ordinary	adv_object_palette_metagroup	-	-
+0x2f580	-	inline	adv_object_palette_metagroup	-	-
+0x2f5e0	B	inline	adv_object_palette_metagroup	?close@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@XZ	shared with the game: the same code as its function
+0x2f680	B	inline	adv_object_palette_metagroup	?_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@12@@Z	shared with the game: the same code as its function
+0x2f760	C	inline	adv_object_palette_metagroup	?_Initcvt@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXXZ	shared with the game: like its function (0.97)
+0x2f9a0	B	inline	adv_object_palette_metagroup	??0bad_cast@std@@QAE@PBD@Z	shared with the game: the same code as its function but for addresses
+0x2f9c0	B	inline	adv_object_palette_metagroup	std::bad_cast::~	type information: it sets the table of the class, and a deleting destructor calls it
+0x2f9d0	A	inline	adv_object_palette_metagroup	std::bad_cast::_Doraise	type information: slot 2 of the table, which the game's std::bad_cast has too
+0x2f9f0	A	inline	adv_object_palette_metagroup	std::bad_cast::{deleting destructor}	type information: a slot of its table
+0x2fa10	C	inline	adv_object_palette_metagroup	std::bad_cast::{constructor or destructor}	type information: it sets the table of the class
+0x2fa30	B	inline	adv_object_palette_metagroup	?_Incref@facet@locale@std@@QAEXXZ	shared with the game: the same code as its function
+0x2fa60	C	inline	adv_object_palette_metagroup	??0locale@std@@QAE@ABV01@@Z	shared with the game: the same code as its function, a short one
+0x2fa80	B	inline	adv_object_palette_metagroup	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ	shared with the game: the same code as its function
+0x2fb00	B	inline	adv_object_palette_metagroup	?getloc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAE?AVlocale@2@XZ	shared with the game: the same code as its function
+0x2fb40	B	inline	adv_object_palette_metagroup	?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXPAPAD0PAH001@Z	shared with the game: the same code as its function
+0x2fb70	B	inline	adv_object_palette_metagroup	?setg@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXPAD00@Z	shared with the game: the same code as its function
+0x2fb90	B	inline	adv_object_palette_metagroup	?setp@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXPAD0@Z	shared with the game: the same code as its function
+0x2fbb0	-	inline	adv_object_palette_metagroup	-	-
+0x2fca0	-	inline	adv_object_palette_metagroup	-	-
+0x2fce0	-	inline	adv_object_palette_metagroup	-	-
+0x2fd70	-	inline	adv_object_palette_metagroup	-	-
+0x2fe00	-	inline	adv_object_palette_metagroup	-	-
+0x2fea0	-	ordinary	adv_object_palette_metagroup	-	-
+0x2ffc0	-	inline	adv_object_palette_metagroup	-	-
+0x30020	B	inline	adv_object_palette_metagroup	??0?$codecvt@DDH@std@@QAE@I@Z	shared with the game: the same code as its function but for addresses
+0x30090	A	inline	adv_object_palette_metagroup	std::locale::facet::{deleting destructor}	type information: a slot of its table
+0x300b0	B	inline	adv_object_palette_metagroup	?do_in@?$codecvt@DDH@std@@MBEHAAHPBD1AAPBDPAD3AAPAD@Z	shared with the game: the same code as its function
+0x300d0	C	inline	adv_object_palette_metagroup	?do_length@?$codecvt@DDH@std@@MBEHAAHPBD1I@Z	shared with the game: the same code as its function, a short one
+0x300f0	-	inline	adv_object_palette_metagroup	-	-
+0x30110	B	inline	adv_object_palette_metagroup	?_Save@?$_Tidyfac@V?$codecvt@DDH@std@@@std@@SAPAV?$codecvt@DDH@2@PAV32@@Z	shared with the game: the same code as its function
+0x30190	B	inline	adv_object_palette_metagroup	?_Tidy@?$_Tidyfac@V?$codecvt@DDH@std@@@std@@SAXXZ	shared with the game: the same code as its function
+0x30230	-	inline	adv_object_palette_metagroup	-	-
+0x302b0	-	ordinary	adv_object_palette_metagroup	-	-
+0x302d0	A	init	adv_object_palette_metagroup	unit_2cf80$tinit1	the table of initializers; of template statics
+0x30310	C	inline	adv_object_palette_metagroup	?_Lower_bound@std@@YAPBQAVt_pixel_mask_viewer@@PBQAV2@0ABQAV2@U?$less@PAVt_pixel_mask_viewer@@@1@PAH@Z	shared with the game: like its function (0.59)
+0x30350	-	ordinary	adv_object_palette_metagroup	-	-
 0x30390	B	ordinary	adv_object_palette_metagroup_page	t_adv_object_palette_listbox::virtual_53	type information: slot 53 of the table; the member's name is ours
 0x30400	B	ordinary	adv_object_palette_metagroup_page	t_adv_object_palette_listbox::virtual_54	type information: slot 54 of the table; the member's name is ours
 0x30480	B	ordinary	adv_object_palette_metagroup_page	t_adv_object_palette_listbox::virtual_55	type information: slot 55 of the table; the member's name is ours

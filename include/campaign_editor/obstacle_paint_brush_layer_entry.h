@@ -28,6 +28,10 @@ public:
 	{
 		return m_frequency;
 	}
+	t_editor_adv_object* get_object()
+	{
+		return m_object.get();
+	}
 	t_editor_adv_object const* get_object() const
 	{
 		return m_object.get();

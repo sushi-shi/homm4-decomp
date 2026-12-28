@@ -28,8 +28,8 @@ public:
 
 	// The format under which objects are dragged and stand in the clipboard. The program
 	// registers it when it starts.
-	static void       set_clipboard_format(CLIPFORMAT format);
-	static CLIPFORMAT get_clipboard_format();
+	static void set_clipboard_format(UINT format);
+	static UINT get_clipboard_format();
 
 	t_adv_object_listing_window_base(CWnd* parent, char const* window_name);
 	                                                 // throw(

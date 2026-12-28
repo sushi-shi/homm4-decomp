@@ -91,7 +91,7 @@ with a string (the order in which the template's members are defined), the loops
 | `edit_obelisk_marker` | `0x527f60` | 9 | 1,208 | 7 | 1,146 | 0 | 0 | 3 |
 | `editor_ownable_scriptable_stationary_adv_object_events_page` (our name) | `0x581c10` | 5 | 1,259 | 4 | 1,227 | 0 | 0 | 1 |
 | `fixed_size_docking_frame` (our name) | `0x5c22c0` | 10 | 1,336 | 6 | 792 | 3 | 512 | 2 |
-| `child_frame` (our name) | `0x4928a0` | 16 | 1,351 | 10 | 858 | 1 | 346 | 1 |
+| `child_frame` (our name) | `0x4928a0` | 15 | 1,319 | 10 | 858 | 2 | 376 | 1 |
 | `docking_frame` (our name) | `0x4dcc20` | 12 | 1,364 | 6 | 932 | 2 | 376 | 6 |
 | `convert_newlines` (our name) | `0x496ca0` | 3 | 1,376 | 2 | 1,344 | 0 | 0 | 2 |
 | `mfc_file_buffer` (our name) | `0x5fa970` | 9 | 1,454 | 6 | 1,357 | 0 | 0 | 0 |
@@ -124,7 +124,7 @@ with a string (the order in which the template's members are defined), the loops
 | `get_editor_army_stack_description` | `0x5c2e10` | 8 | 3,297 | 6 | 3,197 | 0 | 0 | 3 |
 | `edit_shrine` | `0x531ec0` | 23 | 3,472 | 17 | 2,804 | 2 | 546 | 8 |
 | `editor_army_troops` | `0x562e30` | 31 | 3,559 | 24 | 3,413 | 2 | 44 | 16 |
-| `obstacle_tool_options_dialog` (our name) | `0x60de50` | 26 | 3,648 | 20 | 3,146 | 1 | 346 | 6 |
+| `obstacle_tool_options_dialog` (our name) | `0x60de50` | 26 | 3,648 | 20 | 3,146 | 2 | 376 | 6 |
 | `editor_carryover_hero` (our name) | `0x570b80` | 26 | 3,693 | 17 | 2,360 | 3 | 1,081 | 4 |
 | `bad_type_dialog` | `0x454ac0` | 18 | 3,796 | 10 | 3,104 | 1 | 40 | 5 |
 | `create_editor_artifact` | `0x499010` | 20 | 3,843 | 16 | 3,328 | 1 | 423 | 6 |
@@ -134,7 +134,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_conservatory` (our name) | `0x5725d0` | 42 | 4,947 | 22 | 2,705 | 7 | 1,669 | 8 |
 | `editor_shrine` (our name) | `0x5b3b40` | 36 | 5,267 | 21 | 3,166 | 5 | 1,671 | 9 |
 | `editor_random_monster` (our name) | `0x5888c0` | 38 | 5,285 | 21 | 3,100 | 5 | 1,671 | 9 |
-| `campaign_editor` | `0x4700a0` | 62 | 8,842 | 19 | 3,915 | 8 | 2,654 | 14 |
+| `campaign_editor` | `0x4700a0` | 62 | 8,842 | 19 | 3,915 | 31 | 4,623 | 14 |
 | `editor_adv_object_type_factory` (our name) | `0x5404d0` | 62 | 15,128 | 4 | 261 | 12 | 2,658 | 51 |
 | `dialog_template_data` (our name) | `0x4d5e50` | 55 | 15,138 | 37 | 11,285 | 7 | 2,300 | 42 |
 
@@ -226,7 +226,7 @@ with a string (the order in which the template's members are defined), the loops
 
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
-| `dock_bar` (our name) | `0x4db000` | 21 | 7,053 | 17 | 6,956 | 0 | 0 | 4 |
+| `dock_bar` (our name) | `0x4db000` | 21 | 7,053 | 17 | 6,956 | 3 | 65 | 4 |
 | `main_frame` (our name) | `0x5cb050` | 158 | 25,674 | 126 | 22,932 | 15 | 1,771 | 96 |
 | `campaign_doc` | `0x461640` | 313 | 57,812 | 207 | 49,904 | 48 | 4,892 | 133 |
 | `campaign_editor_strings` (our name) | `0x4724d0` | 1253 | 103,582 | 0 | 0 | 0 | 0 | 835 |
@@ -253,6 +253,7 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_1000` | `0x401000` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_c3c0` | `0x40c3c0` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_4e730` | `0x44e730` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
+| `unit_92e30` | `0x492e30` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_94d10` | `0x494d10` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_94d30` | `0x494d30` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_94d50` | `0x494d50` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
@@ -286,7 +287,7 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_2186b0` | `0x6186b0` | 4 | 1,028 | 2 | 991 | 0 | 0 | 2 |
 | `edit_prison` (our name) | `0x52c490` | 8 | 1,058 | 5 | 964 | 1 | 25 | 5 |
 | `random_town_building_traits` (our name) | `0x618b60` | 11 | 1,221 | 8 | 1,079 | 0 | 0 | 8 |
-| `unit_171ac0` | `0x571ac0` | 33 | 1,327 | 8 | 1,103 | 0 | 0 | 3 |
+| `editor_clipboard` (our name) | `0x571c70` | 33 | 1,327 | 8 | 1,103 | 0 | 0 | 3 |
 | `editor_triggerable_event` (our name) | `0x5bbc40` | 63 | 1,361 | 11 | 921 | 0 | 0 | 4 |
 | `editor_continuous_event` (our name) | `0x573c60` | 38 | 1,366 | 11 | 1,052 | 0 | 0 | 3 |
 | `editor_obelisk_data` (our name) | `0x57e830` | 9 | 1,411 | 5 | 1,207 | 2 | 127 | 4 |

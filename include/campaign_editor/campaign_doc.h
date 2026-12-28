@@ -237,6 +237,7 @@ private:
 class t_campaign_doc : public CDocument
 {
 public:
+	t_campaign_doc();
 	virtual ~t_campaign_doc();
 
 	t_campaign_doc_body& get_body() const
@@ -255,8 +256,6 @@ public:
 	virtual void Serialize(CArchive& ar);
 
 protected:
-	t_campaign_doc();
-
 	afx_msg void on_file_export_text();
 	afx_msg void on_file_import_text();
 	DECLARE_DYNCREATE(t_campaign_doc)

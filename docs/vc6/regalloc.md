@@ -222,6 +222,12 @@ Two loops whose iterators share a place while a third has its own were written w
 Declarations have no order here. An exchange of two objects of the same class comes from the number of references, from
 the life of one of them, or from the order in which the constructors run.
 
+An object without members, or one whose members nothing sets, gets no place of its own. Only the unwind code of its
+destructor names one, and that is where the count of the places stands when the compiler comes to the object. It goes through
+the local variables in an order that depends on their names. So `lea ecx,[ebp-0x44]` in an unwind funclet, in the middle of
+another object, says which of the variables come in front (their sizes add up to 0x40 there), and with other names of the
+locals our place agrees (`copy_to_clipboard` and `paste_from_clipboard` of the editor). Nothing else in the function changes.
+
 ## From the answer to the source
 
 | The command says | Look for |

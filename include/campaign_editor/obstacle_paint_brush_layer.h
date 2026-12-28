@@ -57,6 +57,13 @@ public:
 	{
 		return m_entries;
 	}
+	t_obstacle_paint_brush_layer_entry& get_entry(int index)
+	{
+		t_entry_list::iterator position = m_entries.begin();
+
+		std::advance(position, index);
+		return *position;
+	}
 	int get_fill_factor() const
 	{
 		return m_fill_factor;

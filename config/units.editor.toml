@@ -121,6 +121,16 @@ source = "src/game/adv_object_flag.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "adv_object_listing_window_base"
+source = "src/campaign_editor/adv_object_listing_window_base.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_menu"
+source = "src/campaign_editor/adv_object_menu.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "adv_object_model"
 source = "src/game/adv_object_model.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -241,6 +251,11 @@ source = "src/game/cache_base.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "campaign_editor"
+source = "src/campaign_editor/campaign_editor.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "campaign_editor_strings"
 source = "src/campaign_editor/campaign_editor_strings.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -258,6 +273,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "capitalize"
 source = "src/campaign_editor/capitalize.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "child_frame"
+source = "src/campaign_editor/child_frame.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -348,6 +368,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "discrete_event_properties_sheet"
 source = "src/campaign_editor/discrete_event_properties_sheet.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dock_bar"
+source = "src/campaign_editor/dock_bar.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -598,6 +623,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_carryover_hero"
 source = "src/campaign_editor/editor_carryover_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_clipboard"
+source = "src/campaign_editor/editor_clipboard.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -1071,6 +1101,11 @@ source = "src/game/obstacle_brush_layer_colors.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "obstacle_brush_layer_window"
+source = "src/campaign_editor/obstacle_brush_layer_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "obstacle_paint_brush"
 source = "src/campaign_editor/obstacle_paint_brush.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -1088,6 +1123,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "obstacle_paint_brush_list"
 source = "src/campaign_editor/obstacle_paint_brush_list.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_tool_options_dialog"
+source = "src/campaign_editor/obstacle_tool_options_dialog.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

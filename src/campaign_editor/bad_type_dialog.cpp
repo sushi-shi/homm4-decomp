@@ -174,7 +174,7 @@ t_bad_type_answer ask_bad_type(t_qualified_adv_object_type const& file_type, t_q
 			AfxMessageBox(text.c_str(), MB_ICONEXCLAMATION);
 			return k_bad_type_change_all;
 		}
-		case k_adv_object_source_5:
+		case k_adv_object_source_paste_test:
 			return k_bad_type_change_all;
 	}
 	return k_bad_type_skip;

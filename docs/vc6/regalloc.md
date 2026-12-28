@@ -213,6 +213,12 @@ outermost scope of the function shares its place with nothing, not even with a s
 frame that is a few bytes too large, or an object that shares a place with another one than in the original, can mean a block
 `{ }` too many or too few. Example: the two timers in `find_potential_destinations` 0x0047e3e0 stand in one scope.
 
+`homm4 sema diff` writes `<addr>` for the places of the frame, so such a difference shows only as a score a little below 100.
+Compare the `sub esp` of both first. An object that shares its place with one of another block, and has no block of its own
+to end in, was the local of an inline function: `OnPaint` 0x4f4580 of the campaign editor had its CRect in the place of a CDC,
+and `get_client_size(CWnd const&)` gave both this function and `load_images` 0x4f4270, whose inline budget was off by a little.
+Two loops whose iterators share a place while a third has its own were written with one variable for the two (0x4ea9c0).
+
 Declarations have no order here. An exchange of two objects of the same class comes from the number of references, from
 the life of one of them, or from the order in which the constructors run.
 

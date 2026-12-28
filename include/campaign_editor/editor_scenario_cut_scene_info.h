@@ -52,6 +52,13 @@ private:
 
 bool operator==(t_editor_scenario_cut_scene_info const& left, t_editor_scenario_cut_scene_info const& right);
 
+// Chosen for the match, not proven: the page that changes the scene has one more inline function
+// where it compares.
+inline bool operator!=(t_editor_scenario_cut_scene_info const& left, t_editor_scenario_cut_scene_info const& right)
+{
+	return !(left == right);
+}
+
 // What the lists of the editor call them.
 std::string const& get_name(t_scenario_cut_scene_image_id id);
 std::string const& get_name(t_scenario_cut_scene_voice_over_id id);

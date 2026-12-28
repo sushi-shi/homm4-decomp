@@ -171,7 +171,7 @@ with a string (the order in which the template's members are defined), the loops
 | `edit_hero` | `0x5212c0` | 121 | 25,244 | 106 | 24,125 | 6 | 878 | 47 |
 | `edit_town` | `0x533190` | 159 | 27,960 | 114 | 22,275 | 42 | 5,637 | 53 |
 | `edit_campaign_properties` | `0x512db0` | 51 | 10,769 | 41 | 10,442 | 8 | 287 | 22 |
-| `edit_adventure_map` | `0x4e9bc0` | 499 | 116,332 | 335 | 91,104 | 102 | 21,726 | 286 |
+| `edit_adventure_map` | `0x4e9bc0` | 499 | 116,332 | 336 | 91,132 | 158 | 25,068 | 287 |
 
 ## the editor's map objects
 

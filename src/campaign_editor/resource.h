@@ -101,7 +101,9 @@
 #define IDD_MAP_PROPERTIES_WINLOSS                   402
 #define IDD_NEW_MAP                                  403
 #define IDD_RANDOM_MONSTER_STRENGTH                  404
+#define IDD_MAP_PROPERTIES_CUT_SCENE                 405
 #define IDD_CARRYOVER_HERO_PROPERTIES                406
+#define IDD_MAP_PROPERTIES_CARRYOVER_ARTIFACTS       407
 #define IDD_AI_DATA_PROPERTY_PAGE                    408
 #define IDD_MAP_PROPERTIES_ARTIFACT_AI_IMPORTANCE    409
 #define IDD_ARTIFACT_AI_IMPORTANCE                   410
@@ -227,6 +229,7 @@
 #define IDC_RUN_ONLY_DURING_OWNERS_TURN              1220
 #define IDC_EVENT_MESSAGE                            1221
 #define IDC_QUEST_MESSAGE                            1221
+#define IDC_CUT_SCENE_MESSAGE                        1221
 #define IDC_GOLD_AMOUNT                              1222
 #define IDC_GIVE_GOLD                                1223
 #define IDC_TAKE_GOLD                                1224
@@ -354,9 +357,15 @@
 #define IDC_MINIMUM_STRENGTH_SPIN                    1368
 #define IDC_MAXIMUM_STRENGTH_SPIN                    1369
 #define IDC_STRENGTH_CONFIGURATIONS                  1370
+#define IDC_CUT_SCENE_IMAGE_LIST                     1371
+#define IDC_CUT_SCENE_VOICE_OVER                     1372
+#define IDC_CUT_SCENE_IMAGE                          1374
+#define IDC_ENABLE_CUT_SCENE                         1375
 #define IDC_ANY_HERO                                 1376
 #define IDC_SPECIFIC_HERO                            1377
+#define IDC_CARRYOVER_IN_ARTIFACTS                   1379
 #define IDC_AI_IMPORTANCE                            1380
+#define IDC_CARRYOVER_OUT_ARTIFACTS                  1380
 #define IDC_ADD_AI_IMPORTANCE                        1382
 #define IDC_AI_IMPORTANCE_LIST                       1383
 #define IDC_ADD_START_CREATURES                      1387

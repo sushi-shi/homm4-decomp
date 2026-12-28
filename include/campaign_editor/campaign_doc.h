@@ -103,12 +103,12 @@ public:
 	// What happens until end_change can be undone in one step.
 	void                     begin_change(int map_id);
 	bool                     can_place_object(int map_id, t_editor_adv_object const& object, t_level_map_point_2d const& pos) const;
-	void                     edit_map_properties(CWnd* parent, int map_id);
 	void                     edit_object(CWnd* parent, int map_id, int object_id);
 	void                     end_change(int map_id);
 	void                     erase_objects(int map_id, int level, t_vector_set<t_map_point_2d> const& points);
 	void                     erase_obstacle_areas(); // of all maps
 	t_editor_campaign const& get_campaign() const;
+	t_campaign_doc&          get_document() const;
 	void                     move_object(int map_id, int object_id, t_level_map_point_2d const& pos);
 	void move_object(int map_id, int object_id, t_level_map_point_2d const& pos, int level,
 	                 std::map<t_map_point_2d, int> const& height_map);
@@ -127,13 +127,15 @@ public:
 	void                               set_num_levels(int map_id, int num_levels);
 
 protected:
+	t_campaign_doc_body(t_campaign_doc& document, t_editor_campaign& campaign);
+
 	virtual bool can_redo() const = 0;
 	virtual bool can_undo() const = 0;
 	virtual bool edit_map_properties(CWnd* parent, t_editor_adventure_map& adventure_map,
 	                                 t_edit_script_context_info const& context) = 0;
 	virtual void redo() = 0;
-	virtual void save_undo_state() = 0; // of the whole campaign
 	virtual void save_undo_state(int map_id, t_editor_adventure_map const& adventure_map) = 0;
+	virtual void save_undo_state() = 0; // of the whole campaign
 	virtual void undo() = 0;
 
 	afx_msg void on_edit_redo();
@@ -141,6 +143,9 @@ protected:
 	afx_msg void on_update_edit_redo(CCmdUI* command);
 	afx_msg void on_update_edit_undo(CCmdUI* command);
 	DECLARE_MESSAGE_MAP()
+
+public:
+	void edit_map_properties(CWnd* parent, int map_id);
 
 private:
 	t_owned_ptr<t_impl> m_impl;
@@ -165,8 +170,8 @@ protected:
 	virtual bool edit_map_properties(CWnd* parent, t_editor_adventure_map& adventure_map,
 	                                 t_edit_script_context_info const& context);
 	virtual void redo();
-	virtual void save_undo_state();
 	virtual void save_undo_state(int map_id, t_editor_adventure_map const& adventure_map);
+	virtual void save_undo_state();
 	virtual void undo();
 
 private:
@@ -224,12 +229,13 @@ protected:
 	virtual bool edit_map_properties(CWnd* parent, t_editor_adventure_map& adventure_map,
 	                                 t_edit_script_context_info const& context);
 	virtual void redo();
-	virtual void save_undo_state();
 	virtual void save_undo_state(int map_id, t_editor_adventure_map const& adventure_map);
+	virtual void save_undo_state();
 	virtual void undo();
 
 private:
 	class t_impl;
+	void set_name(std::string const& name);
 
 	t_owned_ptr<t_impl> m_impl;
 }; // SIZE(t_multi_scenario_campaign_doc_body, 0x24)

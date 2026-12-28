@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from homm4.build import build
-from homm4.core import image
+from homm4.core import image, project, tables
 from homm4.init import toolchain
 from homm4.match import page
 
@@ -51,6 +51,29 @@ class Images(unittest.TestCase):
         image.select(["--image", "game", "init"])
         self.assertEqual(image.path("build.ninja"), "build.ninja")
         self.assertEqual(image.path("config/retail/functions.tsv"), "config/retail/functions.tsv")
+
+    def test_library_compilers_do_not_inherit_the_editor_mfc_tree(self):
+        project.toolchain_includes.cache_clear()
+        self.addCleanup(project.toolchain_includes.cache_clear)
+        with patch.object(project, "MANIFEST", project.ROOT / "config/units.editor.toml"):
+            self.assertEqual(project.toolchain_includes("msvc6-sp5"), ["mfc/INCLUDE"])
+            self.assertEqual(project.toolchain_includes("msvc6-sp3"), [])
+            self.assertEqual(project.toolchain_includes("msvc5.0-rtm"), [])
+
+    def test_scores_include_only_the_source_libraries_of_this_image(self):
+        units = [tables.Unit("deflate", 16, "zlib", "name"), tables.Unit("htmlhelp", 32, "htmlhelp", "lib"),
+                 tables.Unit("shi_new", 48, "haw32m", "lib"), tables.Unit("mfc", 64, "nafxcw", "lib")]
+        by_address = {unit.start: unit.unit for unit in units}
+        with (patch.object(tables, "link_order", return_value=units),
+              patch.object(tables, "unit_of", side_effect=by_address.__getitem__),
+              patch.object(tables, "functions") as functions,
+              patch.object(page, "sources", return_value=set(by_address.values()) - {"mfc"})):
+            functions.return_value = [tables.Function(address, 8, 8) for address in by_address]
+            whole, _, compiled = page.totals({})
+            self.assertEqual((whole.count, whole.bytes), (3, 24))
+            self.assertEqual(set(compiled), {"deflate", "htmlhelp", "shi_new"})
+            functions.return_value = [tables.Function(16, 8, 8)]
+            self.assertEqual(set(page.totals({})[1]), {"zlib"})
 
     def test_init_editor_needs_only_its_own_program(self):
         image.select(["--image", "editor"])

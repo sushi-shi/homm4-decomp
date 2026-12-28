@@ -143,7 +143,8 @@ A function of a shared source that only the editor has, or that it compiled from
    `#include "stdafx.h"`: MFC's headers, `<string>` and `va.h`. Headers of the game are included by their bare names,
    `#include "handler.h"`: the compiler sees all four folders as one.
 3. A row in `config/units.editor.toml`, in the alphabet: `unit`, `source` and `flags = "editor_own_o2_ob2_mt_gx_gr"`. These are
-   the flags of the shared units, `/Gr` among them and without a precompiled header. MFC's headers are found by `toolchain_includes` of that file.
+   the flags of the shared game units, including `/Gr` and no precompiled header. The compiler-specific
+   `toolchain_includes.msvc6-sp5` entry finds MFC. SmartHeap's VC5 and zlib's VC6 SP3 use their own headers.
 4. Above each function stands `VA(0x005cb000, 0x27)`: address and size in the editor, as
    `config/retail/editor/functions.tsv` has them. A function that a macro of MFC writes cannot carry a line, `GetMessageMap` of
    `BEGIN_MESSAGE_MAP`: it gets a row in `config/retail/editor/names.tsv` (`rva kind unit name`, the name as the compiler

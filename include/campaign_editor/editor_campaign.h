@@ -29,6 +29,11 @@ public:
 	virtual void visit(t_editor_multi_scenario_campaign const& campaign);
 	virtual void visit(t_editor_single_scenario_campaign& campaign);
 	virtual void visit(t_editor_single_scenario_campaign const& campaign);
+
+protected:
+	~t_editor_campaign_visitor()
+	{
+	}
 };
 
 // A map keeps its number for as long as it is in the campaign; its position is its place in the

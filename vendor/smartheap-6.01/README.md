@@ -46,6 +46,14 @@ All 141 functions that the program has of SmartHeap, and all of its data: `.data
 "Exact" is: the section of the function has the program's bytes but for the fields that LINK fills in.
 `homm4 build --fast heap` and so on compare them, and `homm4 link-diff` shows that the fields lead to the right places.
 
+### The campaign editor
+
+The editor shares 140 functions with the game. Its `shi_new.cpp` uses `SHI_MFC` to call
+`AfxThrowMemoryException` when neither handler can provide memory. The game returns a null pointer there.
+`afx_new.cpp` supplies MFC's two handlers. We compile that pair with VC6 SP5 for its MFC headers.
+The two bodies agree with the editor, but the bytes alone do not identify their compiler or the original
+object boundary. The other functions still use VC5. See [the editor's libraries](../../docs/reference/editor-libraries.md).
+
 ### Exact, but not proven
 
 The bytes prove what a function does, and seldom how its author wrote it. For two functions the spelling took thousands of trials, so

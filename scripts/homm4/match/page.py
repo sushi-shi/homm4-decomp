@@ -24,7 +24,7 @@ from homm4.match.ledger import Row
 PAGE = ROOT / "docs/scores.md"
 START, END = "<!-- match-score:start -->", "<!-- match-score:end -->"
 #: What we compile, by the library that the linker map names: `-` are the objects of the program itself.
-MODULES = {"-": "game", "haw32m": "smartheap-6.01", "zlib": "zlib-1.1.3"}
+MODULES = {"-": "game", "haw32m": "smartheap-6.01", "zlib": "zlib-1.1.3", "htmlhelp": "htmlhelp"}
 #: The rest comes as objects.
 LIBRARIES = {
     "libcmt": ("C and C++ runtime", "linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`"),
@@ -68,7 +68,7 @@ def totals(rows: dict[int, Row]) -> tuple[Total, dict[str, Total], dict[str, Tot
         unit, sizes[function.rva] = tables.unit_of(function.rva), function.size
         units[unit].append(function.rva)
         inside[libraries[unit]].append(function.rva)
-    return (Total.of(rows, [rva for library in MODULES for rva in inside[library]], sizes),
+    return (Total.of(rows, [rva for library in MODULES for rva in inside.get(library, ())], sizes),
             {library: Total.of(rows, rvas, sizes) for library, rvas in inside.items()},
             {unit: Total.of(rows, rvas, sizes) for unit, rvas in units.items() if unit in sources()})
 
@@ -165,7 +165,8 @@ def block(rows: dict[int, Row], state: link_state.State | None) -> str:
         *table("lrrr", ("Module", "Units", "Functions exact MAX", "Fuzzy MAX"),
                *((f"`{name}`", f"{units[library]:,}",
                   f"{total.exact['max']:,} / {total.count:,} ({percent(100.0 * total.exact['max'] / total.count)}%)",
-                  f"{percent(total.weighted['max'])}%") for library, name in MODULES.items() for total in [libraries[library]])), "",
+                  f"{percent(total.weighted['max'])}%") for library, name in MODULES.items() if library in libraries
+                 for total in [libraries[library]])), "",
         "Libraries (outside the scores):", "",
         *table("lrrl", ("Library", "Functions", "Code (B)", "Where it comes from"),
                *((name, f"{libraries[library].count:,}", f"{libraries[library].bytes:,}", origin)

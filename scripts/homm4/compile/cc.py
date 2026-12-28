@@ -80,7 +80,7 @@ def search(compiler: str) -> str:
     stand beside the sources, where `#include "x.h"` looks first."""
     folders = [folder for folder in includes() if folder not in wine.GAME_FOLDERS]
     return ";".join(map(wine.drive, [*folders, directx() / "include", toolchain(compiler) / "include",
-                                     *(toolchain(compiler) / folder for folder in toolchain_includes())]))
+                                     *(toolchain(compiler) / folder for folder in toolchain_includes(compiler))]))
 
 
 def inputs(unit: str) -> list[Path]:

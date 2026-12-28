@@ -17,6 +17,11 @@ public:
 	// False where no player can own an object. Evidence: the document of a campaign answers true,
 	// the window that lists objects false, and the pane of the owner disables its buttons at false.
 	virtual bool                     has_players() const = 0;
+
+protected:
+	~t_edit_adv_object_context()
+	{
+	}
 };
 
 #endif

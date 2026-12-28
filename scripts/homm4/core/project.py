@@ -72,9 +72,9 @@ def includes() -> list[Path]:
 
 
 @cache
-def toolchain_includes() -> list[str]:
-    """Folders of the compiler's own tree that the units of the manifest search behind its headers: MFC's, for the editor."""
-    return tomllib.loads(MANIFEST.read_text())["build"].get("toolchain_includes", [])
+def toolchain_includes(compiler: str) -> list[str]:
+    """Extra folders below this compiler's root. The editor uses MFC, while SmartHeap's VC5 has no MFC tree."""
+    return tomllib.loads(MANIFEST.read_text())["build"].get("toolchain_includes", {}).get(compiler, [])
 
 
 def find_ci(directory: Path, name: str) -> Path:

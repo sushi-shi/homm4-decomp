@@ -12,13 +12,10 @@ template <class t_subtype>
 class t_editor_adv_object_subtype_getter : public t_editor_adv_object_visitor
 {
 public:
-	t_editor_adv_object_subtype_getter()
-		: m_object(0)
+	t_subtype const* get(t_editor_adv_object const& object)
 	{
-	}
-
-	t_subtype const* get() const
-	{
+		m_object = 0;
+		object.accept(*this);
 		return m_object;
 	}
 	using t_editor_adv_object_visitor::visit;
@@ -34,12 +31,11 @@ private:
 
 // Null for an object of another class.
 template <class t_subtype>
-t_subtype const* get_subtype(t_editor_adv_object const& object, t_subtype const* = 0)
+t_subtype const* get_subtype(t_editor_adv_object const& object)
 {
 	t_editor_adv_object_subtype_getter<t_subtype> getter;
 
-	object.accept(getter);
-	return getter.get();
+	return getter.get(object);
 }
 
 #endif

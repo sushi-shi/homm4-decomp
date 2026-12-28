@@ -86,8 +86,11 @@ object, in the object's order. So all of MFC's and the runtime's stretches are c
 The names of 2,934 relocations of the placed sections stand at one address each in the program. 44 stand at several: they
 are functions of the same bytes that the place alone cannot tell apart, and the copies named above.
 
-**What the toolchain release lacks for the editor** is `htmlhelp.lib` with `htmlhelp.h`, of Microsoft's HTML Help Workshop, and the
-toolkit with its Foundation Library. Everything else that the editor's link needs of Microsoft is in it.
+The toolchain release lacks HTML Help Workshop and the toolkit with its Foundation Library.
+The editor uses our [declaration](../../include/htmlhelp.h) and the two functions we recovered from the
+[linked HTML Help object](../../vendor/htmlhelp/htmlhelp.cpp). The first looks up ordinal 14 in the control.
+The second reads the control's registered path. VC6 with `/O1 /Oy-` gives both bodies, including the
+fallback to the bare file name and the failure path.
 
 ## zlib and SmartHeap are the game's
 
@@ -96,10 +99,16 @@ Each function of the game's zlib and SmartHeap objects was looked for in the edi
 - **zlib**: all 54 functions of the editor are the game's, in the game's order of objects: `deflate`, `crc32`, `inflate`, `zutil`,
   `adler32`, `trees`, `infblock`, `infcodes`, `inftrees`, `infutil`, `inffast`. The game has four more, which nothing in the
   editor calls: `deflateInit_`, `inflateInit_`, `compress` and `uncompress`.
-- **SmartHeap**: 140 of the game's 141 functions are in the editor. The one that is not is the game's first, `shi_new`
-  (110 bytes); in its place the editor has one of 115 bytes (0x252660) and two short ones (0x2526e0, 0x2526f0).
+- **SmartHeap** shares 140 functions with the game. When no handler is left, the editor's `shi_New` (0x252660)
+  calls `AfxThrowMemoryException`. The two short functions that follow are `AfxNewHandler` (0x2526e0) and
+  `AfxSetNewHandler` (0x2526f0). MFC names both through its references. The latter exchanges the handler
+  in the module's thread state at offset 0x28.
 
-Both are units of [our source](../../vendor/README.md), so the editor's link takes them from there.
+The [editor manifest](../../config/units.editor.toml) builds all three libraries from [source](../../vendor/README.md).
+The [link order](../../config/retail/editor/link-order.tsv) now follows the library boundaries above.
+An earlier table counted the two HTML Help functions and the first three SmartHeap functions under zlib
+and put the other 140 SmartHeap functions under MFC. All 199 functions now have their own units in the
+editor's comparisons.
 
 ## The toolkit
 

@@ -7,7 +7,7 @@
 #               campaign_editor_strings after what it holds
 #        order  a unit of the game that fits between the neighbours in the alphabet, and little else: a guess
 #        -      nothing names it: unit_<rva>
-#        lib    a library behind the editor's objects; the borders between the libraries are approximate
+#        lib    a library behind the editor's objects; see library-zones.tsv and docs/reference/editor-libraries.md
 #
 # How the borders were found: the initializer of <locale>'s template statics ends the first round of an object, the table of
 # initializers lists them in the order of the link, and what an object still needs from templates follows its post. The next object
@@ -327,8 +327,40 @@ transition_mask	0x24a8f0	-	name
 transitions	0x24ba10	-	name
 underlay_adv_object_image	0x24c730	-	name
 version	0x24ccc0	-	name
-zlib	0x24ccf0	zlib	lib
-mfc_first	0x252710	nafxcw	lib
-runtime	0x26026d	libcmt	lib
-toolkit	0x28007a	objective_toolkit	lib
-mfc	0x2bbd09	nafxcw	lib
+deflate	0x24ccf0	zlib	name
+crc32	0x24df90	zlib	name
+inflate	0x24e0d0	zlib	name
+zutil	0x24e6a0	zlib	name
+adler32	0x24e6d0	zlib	name
+trees	0x24e800	zlib	name
+infblock	0x250340	zlib	name
+infcodes	0x251140	zlib	name
+inftrees	0x251940	zlib	name
+infutil	0x252050	zlib	name
+inffast	0x2521a0	zlib	name
+htmlhelp	0x252560	htmlhelp	lib
+shi_new	0x252660	haw32m	lib
+afx_new	0x2526e0	haw32m	lib
+shnew	0x252710	haw32m	lib
+shmalloc	0x252730	haw32m	lib
+defpool	0x2529e0	haw32m	lib
+heap	0x252a50	haw32m	lib
+info	0x2544f0	haw32m	lib
+shnewhnd	0x254d70	haw32m	lib
+check	0x254db0	haw32m	lib
+syswin32	0x2552f0	haw32m	lib
+pool	0x2565d0	haw32m	lib
+task	0x256dc0	haw32m	lib
+error	0x256ef0	haw32m	lib
+region	0x257360	haw32m	lib
+iowinapi	0x258520	haw32m	lib
+mfc_first	0x2585b0	nafxcw	lib
+runtime	0x260169	libcmt	lib
+imports	0x27461c	imports	lib
+libcpmt	0x274664	libcpmt	lib
+toolkit	0x280045	toolkit	lib
+ctl3d	0x2b7800	ctl3d	lib
+mfc_tail	0x2baf37	nafxcw	lib
+runtime_tail	0x2bafbe	libcmt	lib
+foundation	0x2bb590	toolkit	lib
+mfc	0x2bbce0	nafxcw	lib

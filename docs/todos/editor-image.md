@@ -64,8 +64,9 @@ Not begun. The plan, in the order in which each step can be checked:
 2. Data. The stand-ins need the data that their code names: the delink step writes code only. The stretches of `.rdata`, `.data`
    and `.bss` between the names of `placements.tsv` and of the census's relocation targets have to be cut the same way, each
    into the object whose code names it first.
-3. Libraries. `NAFXCW.LIB`, `CTL3D32S.LIB`, `LIBCMT.LIB` and `LIBCPMT.LIB` are in the toolchain, zlib is the game's unit, and
-   SmartHeap is the game's `vendor/smartheap-6.01`. The Objective Toolkit has no library file: its stretches
+3. Libraries. `NAFXCW.LIB`, `CTL3D32S.LIB`, `LIBCMT.LIB` and `LIBCPMT.LIB` are in the toolchain.
+   The editor builds eleven zlib objects, its MFC version of SmartHeap and the two HTML Help functions from source.
+   The Objective Toolkit has no library file. Its stretches
    (`config/retail/editor/library-zones.tsv`) become stand-ins, one for each group of `toolkit-classes.tsv` where the borders
    allow it, so that one group after the other can be replaced by source of `vendor/objective-toolkit`.
 4. Resources. `src/campaign_editor/campaign_editor.rc` gives all 357 resources byte for byte with `RC.EXE /r` when the build

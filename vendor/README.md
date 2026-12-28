@@ -13,6 +13,10 @@ not proven. `orig/zconf.h` is the file of the release, and `zconf.h.patch` the d
 C++ 5.0 compiles to the same bytes, all 141 functions. Nothing of the vendor is in it. [Its README](smartheap-6.01/README.md) says
 what is proven and what is chosen.
 
+The campaign editor also uses 11 of the zlib objects and its own build of SmartHeap with MFC support.
+`htmlhelp/htmlhelp.cpp` is our reconstruction of the two functions from HTML Help Workshop used by the editor.
+See [the editor's libraries](../docs/reference/editor-libraries.md).
+
 `objective-toolkit/` is for the Stingray Objective Toolkit, which the campaign editor is linked with (the `SEC*` classes). Its
 name and version are not settled yet, so the folder's name may change. For now it holds `resources/`: the toolkit's own dialogs,
 menus, toolbars and strings as `campaign_editor.exe` has them, **reconstructed** from the program as resource scripts that RC

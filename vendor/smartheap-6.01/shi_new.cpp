@@ -1,6 +1,10 @@
 /* What operator new calls. The maker's name of this file is not known. */
 #include "shi.h"
 
+#ifdef SHI_MFC
+void __stdcall AfxThrowMemoryException();
+#endif
+
 typedef void (__cdecl* t_new_handler)(void);
 
 DATA_AT(0x00ad30cc)
@@ -24,9 +28,15 @@ void* __cdecl shi_New(unsigned long size, unsigned int flags, t_pool* pool)
 			return block;
 		if (!shi_call_new_handler_msc(size, 0))
 		{
-			if (!_new_handler)
+			if (_new_handler)
+				_new_handler();
+			else
+			{
+#ifdef SHI_MFC
+				AfxThrowMemoryException();
+#endif
 				return 0;
-			_new_handler();
+			}
 		}
 	}
 }

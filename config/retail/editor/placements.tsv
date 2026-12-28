@@ -12730,6 +12730,7 @@ rva	size	kind	name	unit	evidence
 0x1ec290	0xa	function	_$E375	map_window	referent
 0x1ec2a0	0x1e	function	??_Gt_map_window@@UAEPAXI@Z	-	referent
 0x1ec2c0	0x15a	function	??0?$t_constructor_failure@Vt_map_window@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
+0x1ed0a0	0x3c	function	?BitBlt@CDC@@QAEHHHHHPAV1@HHK@Z	-	body
 0x1edce0	0x1f	function	?remove_drop_pos@t_internal_map_data@map_window_details@@QAE?AV?$auto_ptr@Ut_level_map_point_2d@@@std@@XZ	-	body
 0x1ee240	0x1c	function	?OnUpdateEditProperties@t_map_window@@IAEXPAVCCmdUI@@@Z	-	body
 0x1ee3e0	0x37	function	?OnUpdateEditCut@t_map_window@@IAEXPAVCCmdUI@@@Z	-	body

@@ -3145,6 +3145,18 @@ void t_map_window::OnSize(UINT nType, int cx, int cy)
 		impl.m_tool_tip->SetToolRect(this, 1, &CRect(0, 0, cx, cy));
 }
 
+namespace
+{
+	// Send one rectangle of the back buffer to the window.
+	//
+	// Evidence: all three copies to the window call CDC::BitBlt at 0x5ed0a0. The copies
+	// to and from the saved background expand BitBlt in the caller.
+	inline void copy_rect(CDC& dc, CDC& memory_dc, t_screen_rect const& rect)
+	{
+		dc.BitBlt(rect.left, rect.top, rect.width(), rect.height(), &memory_dc, rect.left, rect.top, SRCCOPY);
+	}
+}
+
 VA(0x005ec820, 0x872)
 void t_map_window::OnPaint()
 {
@@ -3159,90 +3171,98 @@ void t_map_window::OnPaint()
 
 	CRgn region;
 
-	if (!region.CreateRectRgn(0, 0, 0, 0))
-		return;
-
-	int type = GetUpdateRgn(&region);
-
-	if (type != NULLREGION && type != ERROR)
+	if (region.CreateRectRgn(0, 0, 0, 0))
 	{
-		int               size = region.GetRegionData(NULL, 0);
-		std::vector<char> buffer(size);
-		RGNDATA*          data = reinterpret_cast<RGNDATA*>(buffer.begin());
-		RECT const*       rects = reinterpret_cast<RECT const*>(data->Buffer);
-		unsigned int      i;
+		int type = GetUpdateRgn(&region);
 
-		data->rdh.dwSize = sizeof(data->rdh);
-		region.GetRegionData(data, size);
-		i = 0;
-		do
+		if (type != NULLREGION && type != ERROR)
 		{
-			impl.m_renderer->update(to_screen_rect(rects[i]));
-			i++;
-		} while (i < data->rdh.nCount);
+			int               size = region.GetRegionData(NULL, 0);
+			std::vector<char> buffer(size);
+			RGNDATA*          data = reinterpret_cast<RGNDATA*>(buffer.begin());
+			unsigned int      i;
 
-		CPaintDC      dc(this);
-		t_screen_rect clip;
-		CRect         clip_box;
+			data->rdh.dwSize = sizeof(data->rdh);
+			region.GetRegionData(data, size);
 
-		dc.GetClipBox(&clip_box);
-		clip = to_screen_rect(clip_box);
+			RECT const* rects = reinterpret_cast<RECT const*>(data->Buffer);
 
-		CDC memory_dc;
-
-		memory_dc.CreateCompatibleDC(&dc);
-
-		t_dc_selection<CBitmap> selection(memory_dc, impl.m_back_buffer.get());
-
-		if (impl.m_selected_object_id != -1)
-			impl.draw_selection(memory_dc);
-		if (impl.m_is_brush_shown)
-			impl.draw_brush(memory_dc, clip);
-		i = 0;
-		do
-		{
-			t_screen_rect rect = to_screen_rect(rects[i]);
-
-			if (impl.m_drag_data.get() == 0)
-				dc.BitBlt(rect.left, rect.top, rect.width(), rect.height(), &memory_dc, rect.left, rect.top, SRCCOPY);
-			else
+			i = 0;
+			do
 			{
-				t_screen_point position = impl.get_drag_screen_pos(impl.m_drag_pos);
-				t_screen_rect  object_rect = impl.m_drag_data->object->get_rect();
+				impl.m_renderer->update(to_screen_rect(rects[i]));
+				i++;
+			} while (i < data->rdh.nCount);
 
-				object_rect += position;
-				if (!intersect(object_rect, rect))
-					dc.BitBlt(rect.left, rect.top, rect.width(), rect.height(), &memory_dc, rect.left, rect.top, SRCCOPY);
+			CPaintDC      dc(this);
+			t_screen_rect clip;
+
+			{
+				CRect clip_box;
+
+				dc.GetClipBox(&clip_box);
+				clip = to_screen_rect(clip_box);
+			}
+
+			CDC memory_dc;
+
+			memory_dc.CreateCompatibleDC(&dc);
+
+			t_dc_selection<CBitmap> selection(memory_dc, impl.m_back_buffer.get());
+
+			if (impl.m_selected_object_id != -1)
+				impl.draw_selection(memory_dc);
+			if (impl.m_is_brush_shown)
+				impl.draw_brush(memory_dc, clip);
+			i = 0;
+			do
+			{
+				t_screen_rect rect = to_screen_rect(rects[i]);
+
+				if (impl.m_drag_data.get() == 0)
+					copy_rect(dc, memory_dc, rect);
 				else
 				{
-					// The object is drawn only for this moment, so what is below it
-					// has to come back.
-					t_screen_rect                     area = intersection(object_rect, rect);
-					t_mfc_dib_section<unsigned short> saved(area.width(), area.height());
-					CDC                               saved_dc;
+					t_screen_point position = impl.get_drag_screen_pos(impl.m_drag_pos);
+					t_screen_rect  object_rect = impl.m_drag_data->object->get_rect() + position;
 
-					saved_dc.CreateCompatibleDC(&memory_dc);
+					if (!intersect(object_rect, rect))
+						copy_rect(dc, memory_dc, rect);
+					else
+					{
+						// The object is drawn only for this moment, so what is below it
+						// has to come back.
+						t_screen_rect                     area = intersection(object_rect, rect);
+						t_mfc_dib_section<unsigned short> saved(area.width(), area.height());
+						CDC                               saved_dc;
 
-					t_dc_selection<CBitmap> saved_selection(saved_dc, &saved);
+						saved_dc.CreateCompatibleDC(&memory_dc);
 
-					saved_dc.BitBlt(0, 0, area.width(), area.height(), &memory_dc, area.left, area.top, SRCCOPY);
+						t_dc_selection<CBitmap> saved_selection(saved_dc, &saved);
 
-					t_screen_rect source_rect = area - position;
+						saved_dc.BitBlt(0, 0, area.width(), area.height(), &memory_dc, area.left, area.top, SRCCOPY);
 
-					impl.m_drag_data->object->draw_to(0, area - position, *impl.m_back_buffer, position);
-					dc.BitBlt(rect.left, rect.top, rect.width(), rect.height(), &memory_dc, rect.left, rect.top, SRCCOPY);
-					memory_dc.BitBlt(area.left, area.top, area.width(), area.height(), &saved_dc, 0, 0, SRCCOPY);
+						// The editor computes this rectangle twice. The first result is unused.
+						//
+						// Evidence: the subtraction at 0x5ece08 and the one at 0x5ece34
+						// write separate rectangles. Only the latter reaches draw_to.
+						t_screen_rect source_rect = area - position;
+
+						impl.m_drag_data->object->draw_to(0, area - position, *impl.m_back_buffer, position);
+						copy_rect(dc, memory_dc, rect);
+						memory_dc.BitBlt(area.left, area.top, area.width(), area.height(), &saved_dc, 0, 0, SRCCOPY);
+					}
 				}
-			}
-			i++;
-		} while (i < data->rdh.nCount);
-		if (impl.m_is_brush_shown)
-			impl.draw_brush(memory_dc, clip);
-		if (impl.m_selected_object_id != -1)
-			impl.draw_selection(memory_dc);
+				i++;
+			} while (i < data->rdh.nCount);
+			if (impl.m_is_brush_shown)
+				impl.draw_brush(memory_dc, clip);
+			if (impl.m_selected_object_id != -1)
+				impl.draw_selection(memory_dc);
+		}
+		else
+			CPaintDC dc(this);
 	}
-	else
-		CPaintDC dc(this);
 }
 
 VA(0x005ed0e0, 0x148)

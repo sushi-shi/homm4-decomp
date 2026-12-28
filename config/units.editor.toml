@@ -601,6 +601,11 @@ source = "src/campaign_editor/editor_carryover_hero.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_clipboard"
+source = "src/campaign_editor/editor_clipboard.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_coliseum"
 source = "src/campaign_editor/editor_coliseum.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

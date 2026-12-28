@@ -151,7 +151,7 @@ editor_artifact	0x163d00	-	class
 editor_building_traits	0x16e770	-	ours
 editor_campaign	0x16e7d0	-	ours
 editor_carryover_hero	0x170b80	-	ours
-unit_171ac0	0x171ac0	-	-
+editor_clipboard	0x171c70	-	ours
 editor_coliseum	0x1720f0	-	ours
 editor_conservatory	0x1725d0	-	ours
 editor_continuous_event	0x173c60	-	ours

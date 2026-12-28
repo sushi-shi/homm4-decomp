@@ -20,7 +20,7 @@ enum t_adv_object_source
 	k_adv_object_source_drag, // the change is refused without a word
 	k_adv_object_source_brush,
 	k_adv_object_source_brush_import,
-	k_adv_object_source_5, // the change is made without a word; no caller is known
+	k_adv_object_source_paste_test, // only whether there is something to paste; without a word
 	k_adv_object_source_paste
 };
 

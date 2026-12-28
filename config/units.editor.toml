@@ -866,6 +866,11 @@ source = "src/campaign_editor/escape_sequences.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "expansion_version_visitor"
+source = "src/campaign_editor/expansion_version_visitor.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "external_resource"
 source = "src/game/external_resource.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

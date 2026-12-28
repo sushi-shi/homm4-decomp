@@ -33,6 +33,12 @@ std::auto_ptr<t_abstract_adv_object> t_editor_adv_artifact::clone() const
 	return result;
 }
 
+// Evidence: folded with the equal function of t_editor_creature_dwelling at 0x00574890.
+t_artifact_type t_editor_adv_artifact::get_artifact_type() const
+{
+	return t_artifact_type(get_model().get_qualified_type().major_subtype());
+}
+
 VA(0x0053e590, 0x2b)
 std::string t_editor_adv_artifact::get_name() const
 {

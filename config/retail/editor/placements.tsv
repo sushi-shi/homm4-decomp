@@ -1651,6 +1651,7 @@ rva	size	kind	name	unit	evidence
 0x4fc10	0x7	function	??1t_alignments_getter@?%c:\work\campaign_editor\editor_army_troops.cpp@@QAE@XZ	-	referent
 0x4fc10	0x7	function	??1t_equivalency_tester@?%c:\work\campaign_editor\editor_army_stack_equivalent.cpp@@QAE@XZ	-	referent
 0x4fc10	0x7	function	??1t_stack_editor@?%c:\work\campaign_editor\army_troops_dialog.cpp@@QAE@XZ	-	referent
+0x4fc10	0x7	function	??1t_stack_supported_visitor@?%c:\work\campaign_editor\expansion_version_visitor.cpp@@QAE@XZ	-	referent
 0x4fc10	0x7	function	??1t_stack_writer@?%c:\work\campaign_editor\editor_army_troops.cpp@@QAE@XZ	-	referent
 0x500c0	0x29	function	?release_stack@t_editor_army_troops@@QAE?AV?$auto_ptr@Vt_editor_army_stack@@@std@@H@Z	-	body
 0x505d0	0x55	function	?set_stack@t_editor_army_troops@@QAEXHV?$auto_ptr@Vt_editor_army_stack@@@std@@@Z	-	body
@@ -1740,6 +1741,7 @@ rva	size	kind	name	unit	evidence
 0x534d0	0x9e	function	?get_artifact_type_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_artifact_type@@@Z	-	body
 0x53570	0x9	function	?allowed_by_default@@YI_NW4t_artifact_type@@@Z	-	referent
 0x53580	0x9	function	?is_cut@@YI_NW4t_artifact_type@@@Z	-	referent
+0x53590	0x9	function	?get_expansion_version@@YIHW4t_artifact_type@@@Z	-	referent
 0x535a0	0x2a	function	?_Construct@std@@YIXPAVt_bitmap_layer_cache@@ABV2@@Z	-	body
 0x535d0	0x1d	function	??1?$t_abstract_cache@Vt_bitmap_layer@@@@UAE@XZ	-	referent
 0x535d0	0x1d	function	??1t_bitmap_layer_cache@@UAE@XZ	-	referent
@@ -7425,6 +7427,7 @@ rva	size	kind	name	unit	evidence
 0x1747a0	0x2a	function	??_Gt_editor_ownable_scriptable_stationary_adv_object@@UAEPAXI@Z	-	referent
 0x1747d0	0xba	function	??1t_editor_ownable_scriptable_stationary_adv_object@@UAE@XZ	-	referent
 0x174890	0xc	function	?get_alignment@t_editor_conservatory@@QBE?AW4t_town_type@@XZ	-	referent
+0x174890	0xc	function	?get_artifact_type@t_editor_adv_artifact@@QBE?AW4t_artifact_type@@XZ	-	referent
 0x174890	0xc	function	?get_creature_type@t_editor_creature_dwelling@@QBE?AW4t_creature_type@@XZ	-	body
 0x174890	0xc	function	?get_facing@t_editor_random_town@@UBE?AW4t_two_way_facing@@XZ	-	referent
 0x174890	0xc	function	?get_type@t_editor_town@@QBE?AW4t_town_type@@XZ	-	referent
@@ -9110,6 +9113,8 @@ rva	size	kind	name	unit	evidence
 0x1bfa50	0x2e6	function	?remove_escape_sequences@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV12@@Z	-	body
 0x1bfd40	0x5f	function	?find_first_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z	-	body
 0x1bfda0	0x20	function	_$E213	escape_sequences	body
+0x1bfe70	0x1e	function	?visit@t_expansion_version_visitor@@UAE_NABVt_editor_coliseum@@@Z	-	body
+0x1bff90	0x20	function	_$E220	expansion_version_visitor	body
 0x1bffb0	0x19f	function	??0t_external_resource@@QAE@PBD0@Z	-	referent
 0x1c0150	0x1e	function	??_Gt_external_resource@@UAEPAXI@Z	-	name
 0x1c0170	0x4a	function	??1t_external_resource@@UAE@XZ	-	body
@@ -12616,6 +12621,7 @@ rva	size	kind	name	unit	evidence
 0x345574	0x0	data	??_7?$t_constructor_failure@Vt_eraser_tool_options_dialog@@Vruntime_error@std@@@@6B@	-	referent
 0x345584	0x0	data	??_7t_eraser_tool_options_dialog@@6B@	-	referent
 0x345654	0x0	data	_k_escape_sequences	escape_sequences	referent
+0x345674	0x0	data	??_7t_stack_supported_visitor@?%c:\work\campaign_editor\expansion_version_visitor.cpp@@6B@	-	referent
 0x345688	0x0	data	??_7t_external_resource@@6B@	-	referent
 0x345698	0x0	data	??_7t_inflate_buffer@@6B@	-	referent
 0x345a40	0x0	data	?messageMap@t_focus_rect_static@@1UAFX_MSGMAP@@B	-	referent
@@ -16161,6 +16167,10 @@ rva	size	kind	name	unit	evidence
 0x37e078	0x0	data	??_R2t_eraser_tool_options_dialog@@8	-	referent
 0x37e090	0x0	data	??_R3t_eraser_tool_options_dialog@@8	-	referent
 0x37e0a0	0x0	data	??_R4t_eraser_tool_options_dialog@@6B@	-	referent
+0x37e0b8	0x0	data	??_R1A@?0A@A@t_stack_supported_visitor@?%c:\work\campaign_editor\expansion_version_visitor.cpp@@8	-	referent
+0x37e0d0	0x0	data	??_R2t_stack_supported_visitor@?%c:\work\campaign_editor\expansion_version_visitor.cpp@@8	-	referent
+0x37e0e0	0x0	data	??_R3t_stack_supported_visitor@?%c:\work\campaign_editor\expansion_version_visitor.cpp@@8	-	referent
+0x37e0f0	0x0	data	??_R4t_stack_supported_visitor@?%c:\work\campaign_editor\expansion_version_visitor.cpp@@6B@	-	referent
 0x37e108	0x0	data	??_R1A@?0A@A@t_abstract_resource_file@@8	-	referent
 0x37e120	0x0	data	??_R1A@?0A@A@t_external_resource@@8	-	referent
 0x37e138	0x0	data	??_R2t_external_resource@@8	-	referent
@@ -19047,6 +19057,7 @@ rva	size	kind	name	unit	evidence
 0x40d730	0x0	data	??_R0?AVt_eraser_tool_options_dialog@@@8	-	referent
 0x40d760	0x0	data	??_R0?AV?$t_constructor_failure@Vt_eraser_tool_options_dialog@@Vruntime_error@std@@@@@8	-	referent
 0x40d7bc	0x0	data	??_C@_0N@PELI@terrain_tool?$AA@	-	referent
+0x40d7d0	0x0	data	??_R0?AVt_stack_supported_visitor@?%c:\work\campaign_editor\expansion_version_visitor.cpp@@@8	-	referent
 0x40d840	0x0	data	??_R0?AVt_abstract_resource_file@@@8	-	referent
 0x40d868	0x0	data	??_R0?AVt_external_resource@@@8	-	referent
 0x40d890	0x0	data	??_R0?AVt_compressed_buffer_base@@@8	-	referent

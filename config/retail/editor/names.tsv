@@ -96,3 +96,6 @@ rva	kind	unit	name
 0x1d1770	function	-	?bound_handler@@YI?AVt_handler@@AAVt_main_frame@@P82@AEXXZ@Z
 0x1cdd90	function	-	??1SECToolBarSheet@@UAE@XZ
 0x1cdd70	function	-	??_GSECToolBarSheet@@UAEPAXI@Z
+0x2152c0	function	-	??_Et_overlay_adv_object_image_24@@WGI@AEPAXI@Z
+0x2152d0	function	-	??_Et_overlay_adv_object_image@@WGM@AEPAXI@Z
+0x2152f0	function	-	??_E?$t_overlay_adv_object_image_base@Vt_simple_adv_object_image@@Vt_overlay_adv_object_image@@Vt_overlay_adv_object_subimage@@@@WGM@AEPAXI@Z

@@ -6926,8 +6926,8 @@ rva	tier	kind	unit	name	proof
 0x127c20	A	ordinary	edit_linked_object	t_linked_object_properties_dialog@`edit_linked_object`::OnOK	type information: slot 49 of the table, CDialog's OnOK by MFC's table
 0x127c40	-	ordinary	edit_linked_object	-	-
 0x127ce0	A	init	edit_linked_object	edit_linked_object$tinit1	the table of initializers; of template statics
-0x127d00	-	ordinary	unit_127d00	-	-
-0x127f40	A	init	unit_127d00	unit_127d00$tinit1	the table of initializers; of template statics
+0x127d00	-	ordinary	edit_obelisk	-	-
+0x127f40	A	init	edit_obelisk	edit_obelisk$tinit1	the table of initializers; of template statics
 0x127f60	A	ordinary	edit_obelisk_marker	t_marker_properties_dialog@`edit_obelisk_marker`::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
 0x127f70	-	ordinary	edit_obelisk_marker	-	-
 0x1281f0	A	inline	edit_obelisk_marker	t_marker_properties_dialog@`edit_obelisk_marker`::{deleting destructor}	type information: a slot of its table
@@ -9724,8 +9724,8 @@ rva	tier	kind	unit	name	proof
 0x17ccd0	-	ordinary	editor_hero	-	-
 0x17cd20	-	ordinary	editor_hero	-	-
 0x17cd60	A	init	editor_hero	editor_hero$tinit1	the table of initializers; of template statics
-0x17cd80	-	inline	unit_17cd80	-	-
-0x17ceb0	A	init	unit_17cd80	unit_17cd80$tinit1	the table of initializers; of template statics
+0x17cd80	-	inline	editor_hero_attribute	-	-
+0x17ceb0	A	init	editor_hero_attribute	editor_hero_attribute$tinit1	the table of initializers; of template statics
 0x17ced0	A	init	editor_lighthouse	editor_lighthouse$init1	the table of initializers
 0x17cef0	-	init	editor_lighthouse	-	-
 0x17cf00	-	init	editor_lighthouse	-	-
@@ -12029,8 +12029,8 @@ rva	tier	kind	unit	name	proof
 0x1e3f90	A	inline	map_renderer	?get_terrain_texture@draw_terrain_details@@YAABVt_adventure_tile_texture@@Vt_draw_terrain_map_adapter@t_impl@t_map_renderer@@W4t_terrain_type@@HABUt_level_map_point_2d@@ABUt_map_point_2d@@AAPBG@Z	shared with the game: our source gives its bytes with the editor's flags
 0x1e40e0	A	inline	map_renderer	?get_road_texture@draw_terrain_details@@YAABVt_adventure_tile_texture@@Vt_draw_terrain_map_adapter@t_impl@t_map_renderer@@W4t_road_type@@ABUt_level_map_point_2d@@ABUt_map_point_2d@@AAPBG@Z	shared with the game: our source gives its bytes with the editor's flags
 0x1e4210	C	thunk	map_renderer	??_Et_shroud_bitmap@?%C:\work\game\map_renderer.cpp259823810@@WBE@AEPAXI@Z	shared with the game: the same code as its function, a short one
-0x1e4220	-	ordinary	unit_1e4220	-	-
-0x1e4230	A	init	unit_1e4220	unit_1e4220$tinit1	the table of initializers; of template statics
+0x1e4220	-	ordinary	map_sizes	-	-
+0x1e4230	A	init	map_sizes	map_sizes$tinit1	the table of initializers; of template statics
 0x1e4250	A	init	map_window	map_window$init1	the table of initializers
 0x1e4270	A	init	map_window	map_window$init2	the table of initializers
 0x1e42b0	-	ordinary	map_window	-	-
@@ -12274,8 +12274,8 @@ rva	tier	kind	unit	name	proof
 0x1f2980	C	init	material_names	material_names#1$dtor	shared with the game: the same code as its function, a short one
 0x1f29a0	A	ordinary	material_names	?get_material_name@@YAABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_material@@@Z	shared with the game: our source gives its bytes with the editor's flags
 0x1f29d0	A	init	material_names	material_names$tinit1	the table of initializers; of template statics
-0x1f29f0	-	ordinary	unit_1f29f0	-	-
-0x1f2b90	B	init	unit_1f29f0	memory_buffer$tinit	shared with the game: the same code as its function
+0x1f29f0	-	ordinary	memory_buffer	-	-
+0x1f2b90	B	init	memory_buffer	memory_buffer$tinit	shared with the game: the same code as its function
 0x1f2bb0	-	ordinary	memory_manager	-	-
 0x1f2bc0	B	init	memory_manager	xcu2416$init	shared with the game: the same code as its function
 0x1f2be0	C	init	memory_manager	xcu2417$init	shared with the game: the same code as its function, a short one
@@ -12735,8 +12735,8 @@ rva	tier	kind	unit	name	proof
 0x2053e0	A	init	obstacle_brush_customize_page	obstacle_brush_customize_page$tinit2	the table of initializers; of template statics
 0x205420	A	ordinary	obstacle_brush_layer_colors	?build_obstacle_brush_layer_colors@@YAXHAAV?$vector@GV?$allocator@G@std@@@std@@@Z	shared with the game: our source gives its bytes with the editor's flags
 0x2056c0	A	init	obstacle_brush_layer_colors	obstacle_brush_layer_colors$tinit1	the table of initializers; of template statics
-0x2056e0	-	ordinary	unit_2056e0	-	-
-0x205930	A	init	unit_2056e0	unit_2056e0$tinit1	the table of initializers; of template statics
+0x2056e0	-	ordinary	obstacle_brush_layer_map	-	-
+0x205930	A	init	obstacle_brush_layer_map	obstacle_brush_layer_map$tinit1	the table of initializers; of template statics
 0x205950	A	init	obstacle_brush_layer_window	obstacle_brush_layer_window$init1	the table of initializers
 0x205970	A	init	obstacle_brush_layer_window	obstacle_brush_layer_window$init2	the table of initializers
 0x205990	B	inline	obstacle_brush_layer_window	?$t_abstract_cache@V?$t_abstract_bitmap@G::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
@@ -13046,19 +13046,19 @@ rva	tier	kind	unit	name	proof
 0x214c80	B	init	overlay_adv_object_image	overlay_adv_object_image$tinit	shared with the game: the same code as its function
 0x214ca0	A	inline	overlay_adv_object_image	??_G?$t_simple_adv_object_image_base@Vt_adv_object_image_24@@Vt_simple_adv_object_image_24@@Vt_image_sequence_24@@@@UAEPAXI@Z	shared with the game: our source gives its bytes with the editor's flags
 0x214cc0	B	inline	overlay_adv_object_image	??1?$t_simple_adv_object_image_base@Vt_adv_object_image_24@@Vt_simple_adv_object_image_24@@Vt_image_sequence_24@@@@UAE@XZ	shared with the game: our source gives its bytes with the editor's flags; 2 of our functions have this code
-0x214d50	C	inline	unit_214d50	??0t_adv_object_image_24@@QAE@XZ	shared with the game: the same code as its function but for addresses, a short one
-0x214d60	C	inline	unit_214d50	??0t_image_sequence_24@@QAE@ABV0@@Z	shared with the game: like its function (0.98)
-0x214f60	C	inline	unit_214d50	??0t_image_sequence@@QAE@ABV0@@Z	shared with the game: like its function (0.97)
-0x215150	B	inline	unit_214d50	??_Gt_adv_object_image_24@@UAEPAXI@Z	shared with the game: the same code as its function
-0x215170	C	inline	unit_214d50	??4?$t_overlay_adv_object_subimage_base@Vt_adv_object_subimage@@Vt_overlay_adv_object_image@@@@QAEAAV0@ABV0@@Z	shared with the game: the same code as its function, a short one
-0x215190	C	inline	unit_214d50	??4t_adv_object_subimage@@QAEAAV0@ABV0@@Z	shared with the game: the same code as its function, a short one
-0x2151a0	B	inline	unit_214d50	??0?$t_image_sequence_base@Vt_bitmap_group_24@@@@QAE@XZ	shared with the game: the same code as its function but for addresses
-0x215220	A	inline	unit_214d50	?$t_image_sequence_base@Vt_bitmap_group_24::{deleting destructor}	type information: a slot of its table
-0x215240	-	ordinary	unit_214d50	-	-
-0x2152c0	C	thunk	unit_214d50	??_G?$t_overlay_adv_object_image_base@Vt_simple_adv_object_image_24@@Vt_overlay_adv_object_image_24@@Vt_overlay_adv_object_subimage_24@@@@UAEPAXI@Z$adjustor0x68	shared with the game: the same code as its function, a short one
-0x2152d0	C	thunk	unit_214d50	??_E?$t_overlay_adv_object_image_base@Vt_simple_adv_object_image@@Vt_overlay_adv_object_image@@Vt_overlay_adv_object_subimage@@@@WGM@AEPAXI@Z	shared with the game: the same code as its function, a short one
-0x2152e0	C	thunk	unit_214d50	??_Et_overlay_adv_object_image_24@@WGI@AEPAXI@Z	shared with the game: the same code as its function, a short one
-0x2152f0	C	thunk	unit_214d50	??_Et_overlay_adv_object_image@@WGM@AEPAXI@Z	shared with the game: the same code as its function, a short one
+0x214d50	C	inline	overlay_adv_object_image	??0t_adv_object_image_24@@QAE@XZ	shared with the game: the same code as its function but for addresses, a short one
+0x214d60	C	inline	overlay_adv_object_image	??0t_image_sequence_24@@QAE@ABV0@@Z	shared with the game: like its function (0.98)
+0x214f60	C	inline	overlay_adv_object_image	??0t_image_sequence@@QAE@ABV0@@Z	shared with the game: like its function (0.97)
+0x215150	B	inline	overlay_adv_object_image	??_Gt_adv_object_image_24@@UAEPAXI@Z	shared with the game: the same code as its function
+0x215170	C	inline	overlay_adv_object_image	??4?$t_overlay_adv_object_subimage_base@Vt_adv_object_subimage@@Vt_overlay_adv_object_image@@@@QAEAAV0@ABV0@@Z	shared with the game: the same code as its function, a short one
+0x215190	C	inline	overlay_adv_object_image	??4t_adv_object_subimage@@QAEAAV0@ABV0@@Z	shared with the game: the same code as its function, a short one
+0x2151a0	B	inline	overlay_adv_object_image	??0?$t_image_sequence_base@Vt_bitmap_group_24@@@@QAE@XZ	shared with the game: the same code as its function but for addresses
+0x215220	A	inline	overlay_adv_object_image	?$t_image_sequence_base@Vt_bitmap_group_24::{deleting destructor}	type information: a slot of its table
+0x215240	-	ordinary	overlay_adv_object_image	-	-
+0x2152c0	C	thunk	overlay_adv_object_image	??_G?$t_overlay_adv_object_image_base@Vt_simple_adv_object_image_24@@Vt_overlay_adv_object_image_24@@Vt_overlay_adv_object_subimage_24@@@@UAEPAXI@Z$adjustor0x68	shared with the game: the same code as its function, a short one
+0x2152d0	C	thunk	overlay_adv_object_image	??_E?$t_overlay_adv_object_image_base@Vt_simple_adv_object_image@@Vt_overlay_adv_object_image@@Vt_overlay_adv_object_subimage@@@@WGM@AEPAXI@Z	shared with the game: the same code as its function, a short one
+0x2152e0	C	thunk	overlay_adv_object_image	??_Et_overlay_adv_object_image_24@@WGI@AEPAXI@Z	shared with the game: the same code as its function, a short one
+0x2152f0	C	thunk	overlay_adv_object_image	??_Et_overlay_adv_object_image@@WGM@AEPAXI@Z	shared with the game: the same code as its function, a short one
 0x215300	-	ordinary	ownable_event_properties_general_page	-	-
 0x215320	-	ordinary	ownable_event_properties_general_page	-	-
 0x215340	A	init	ownable_event_properties_general_page	ownable_event_properties_general_page$tinit1	the table of initializers; of template statics
@@ -13116,8 +13116,8 @@ rva	tier	kind	unit	name	proof
 0x218a40	C	inline	prompt_for_file_name	??1t_quicksand@@UAE@XZ	shared with the game: the same code as its function, a short one
 0x218a50	-	ordinary	prompt_for_file_name	-	-
 0x218aa0	B	init	prompt_for_file_name	quicksand$tinit	shared with the game: the same code as its function
-0x218ac0	C	init	unit_218ac0	random$init	shared with the game: the same code as its function, a short one
-0x218ae0	A	init	unit_218ac0	unit_218ac0$tinit1	the table of initializers; of template statics
+0x218ac0	C	init	random	random$init	shared with the game: the same code as its function, a short one
+0x218ae0	A	init	random	random$tinit1	the table of initializers; of template statics
 0x218b00	A	ordinary	random_monster_experience	?get_random_monster_experience_range@@YAXHAAH0@Z	shared with the game: our source gives its bytes with the editor's flags
 0x218b40	A	init	random_monster_experience	random_monster_experience$tinit1	the table of initializers; of template statics
 0x218b60	A	init	random_town_building_traits	random_town_building_traits$init1	the table of initializers
@@ -14106,5 +14106,5 @@ rva	tier	kind	unit	name	proof
 0x24cc80	C	inline	underlay_adv_object_image	?get_subimage@?$t_underlay_adv_object_image_base@Vt_simple_adv_object_image_24@@Vt_underlay_adv_object_image_24@@Vt_underlay_adv_object_subimage_24@@@@UBEABVt_adv_object_subimage_24@@H@Z	shared with the game: the same code as its function, a short one
 0x24cc90	C	inline	underlay_adv_object_image	?get_subimage@?$t_underlay_adv_object_image_base@Vt_simple_adv_object_image@@Vt_underlay_adv_object_image@@Vt_underlay_adv_object_subimage@@@@UBEABVt_adv_object_subimage@@H@Z	shared with the game: the same code as its function, a short one
 0x24cca0	A	init	underlay_adv_object_image	underlay_adv_object_image$tinit1	the table of initializers; of template statics
-0x24ccc0	C	ordinary	unit_24ccc0	virtual int __thiscall t_adv_blacksmith_base::get_version(void) const	shared with the game: the same code as its function, a short one
-0x24ccd0	A	init	unit_24ccc0	unit_24ccc0$tinit1	the table of initializers; of template statics
+0x24ccc0	C	ordinary	version	virtual int __thiscall t_adv_blacksmith_base::get_version(void) const	shared with the game: the same code as its function, a short one
+0x24ccd0	A	init	version	version$tinit1	the table of initializers; of template statics

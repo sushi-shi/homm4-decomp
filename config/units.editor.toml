@@ -506,6 +506,11 @@ source = "src/campaign_editor/edit_linked_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_obelisk"
+source = "src/campaign_editor/edit_obelisk.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_obelisk_marker"
 source = "src/campaign_editor/edit_obelisk_marker.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -723,6 +728,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_hero"
 source = "src/campaign_editor/editor_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_hero_attribute"
+source = "src/campaign_editor/editor_hero_attribute.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -1066,6 +1076,11 @@ source = "src/game/map_renderer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "map_sizes"
+source = "src/campaign_editor/map_sizes.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "map_window"
 source = "src/campaign_editor/map_window.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -1073,6 +1088,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "material_names"
 source = "src/game/material_names.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "memory_buffer"
+source = "src/game/memory_buffer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -1156,6 +1176,11 @@ source = "src/game/obstacle_brush_layer_colors.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "obstacle_brush_layer_map"
+source = "src/game/obstacle_brush_layer_map.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "obstacle_brush_layer_window"
 source = "src/campaign_editor/obstacle_brush_layer_window.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -1234,6 +1259,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 unit = "prompt_for_file_name"
 source = "src/campaign_editor/prompt_for_file_name.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random"
+source = "src/game/random.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "random_monster_experience"
@@ -1458,4 +1488,9 @@ flags = "editor_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "underlay_adv_object_image"
 source = "src/game/underlay_adv_object_image.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "version"
+source = "src/game/version.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

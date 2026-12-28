@@ -119,7 +119,7 @@ edit_gateway	0x11d8f0	-	class
 edit_global_event	0x11e390	-	class
 edit_hero	0x1212c0	-	class
 edit_linked_object	0x1278d0	-	class
-unit_127d00	0x127d00	-	-
+edit_obelisk	0x127d00	-	ours
 edit_obelisk_marker	0x127f60	-	class
 edit_ownable_adv_object	0x128440	-	class
 edit_ownable_event	0x1288b0	-	class
@@ -164,7 +164,7 @@ editor_garrisoned_adv_object	0x1776a0	-	ours
 editor_gateway	0x179870	-	ours
 editor_global_event	0x17a320	-	ours
 editor_hero	0x17ace0	-	ours
-unit_17cd80	0x17cd80	-	-
+editor_hero_attribute	0x17cd80	-	ours
 editor_lighthouse	0x17ced0	-	ours
 editor_linked_object	0x17d870	-	ours
 editor_named_event	0x17e110	-	ours
@@ -235,10 +235,10 @@ linked_object_link_pane	0x1ca640	-	ours
 listbox_with_delete_handler	0x1caff0	-	ours
 main_frame	0x1cb050	-	ours
 map_renderer	0x1d1890	-	name
-unit_1e4220	0x1e4220	-	-
+map_sizes	0x1e4220	-	ours
 map_window	0x1e4250	-	class
 material_names	0x1f25c0	-	name
-unit_1f29f0	0x1f29f0	-	-
+memory_buffer	0x1f29f0	-	name
 memory_manager	0x1f2bb0	-	name
 metatile_map	0x1f2c40	-	name
 metatile_texture	0x1f5020	-	name
@@ -256,7 +256,7 @@ obelisk_reward_type	0x201180	-	name
 object_thumbnail_cache	0x201290	-	class
 obstacle_brush_customize_page	0x201890	-	ours
 obstacle_brush_layer_colors	0x205420	-	name
-unit_2056e0	0x2056e0	-	-
+obstacle_brush_layer_map	0x2056e0	-	name
 obstacle_brush_layer_window	0x205950	-	ours
 obstacle_brush_properties_dialog	0x208270	-	ours
 obstacle_paint_brush	0x209bc0	-	ours
@@ -266,7 +266,6 @@ obstacle_paint_brush_list	0x20d790	-	ours
 obstacle_tool_options_dialog	0x20de50	-	ours
 os_file	0x20ed50	-	name
 overlay_adv_object_image	0x20f0a0	-	name
-unit_214d50	0x214d50	-	-
 ownable_event_properties_general_page	0x215300	-	ours
 ownable_owner_pane	0x215360	-	ours
 unit_215c30	0x215c30	-	-
@@ -277,7 +276,7 @@ portrait_ids	0x218310	-	ours
 profile	0x218620	-	order
 unit_218690	0x218690	-	-
 prompt_for_file_name	0x2186b0	-	ours
-unit_218ac0	0x218ac0	-	-
+random	0x218ac0	-	name
 random_monster_experience	0x218b00	-	name
 random_town_building_traits	0x218b60	-	ours
 resource_dir	0x219070	-	name
@@ -326,7 +325,7 @@ transition_coordinates	0x24a820	-	name
 transition_mask	0x24a8f0	-	name
 transitions	0x24ba10	-	name
 underlay_adv_object_image	0x24c730	-	name
-unit_24ccc0	0x24ccc0	-	-
+version	0x24ccc0	-	name
 zlib	0x24ccf0	zlib	lib
 mfc_first	0x252710	nafxcw	lib
 runtime	0x26026d	libcmt	lib

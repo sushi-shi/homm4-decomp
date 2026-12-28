@@ -262,22 +262,22 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_218690` | `0x618690` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_22cf40` | `0x62cf40` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `named_event_list_dialog` (our name) | `0x5fff60` | 7 | 38 | 1 | 6 | 0 | 0 | 0 |
-| `unit_24ccc0` | `0x64ccc0` | 2 | 38 | 0 | 0 | 0 | 0 | 0 |
-| `unit_1e4220` | `0x5e4220` | 2 | 40 | 1 | 8 | 0 | 0 | 1 |
-| `unit_218ac0` | `0x618ac0` | 2 | 51 | 0 | 0 | 0 | 0 | 0 |
+| `version` | `0x64ccc0` | 2 | 38 | 0 | 0 | 0 | 0 | 0 |
+| `map_sizes` | `0x5e4220` | 2 | 40 | 1 | 8 | 0 | 0 | 1 |
+| `random` | `0x618ac0` | 2 | 51 | 0 | 0 | 0 | 0 | 0 |
 | `complex_scriptable_event_category` (our name) | `0x494d70` | 2 | 58 | 1 | 26 | 0 | 0 | 1 |
 | `editor_ownable_stationary_adv_object` (our name) | `0x582110` | 3 | 66 | 2 | 34 | 0 | 0 | 1 |
 | `editor_building_traits` (our name) | `0x56e770` | 3 | 82 | 2 | 50 | 0 | 0 | 2 |
 | `edit_adv_spell_artifact` (our name) | `0x4e9af0` | 2 | 201 | 1 | 169 | 0 | 0 | 1 |
-| `unit_17cd80` | `0x57cd80` | 2 | 336 | 0 | 0 | 1 | 304 | 1 |
+| `editor_hero_attribute` | `0x57cd80` | 2 | 336 | 0 | 0 | 1 | 304 | 1 |
 | `temporary_file` (our name) | `0x63aa80` | 2 | 410 | 0 | 0 | 1 | 378 | 0 |
 | `minimization_noticer` (our name) | `0x5ffd50` | 6 | 437 | 5 | 405 | 0 | 0 | 5 |
-| `unit_1f29f0` | `0x5f29f0` | 2 | 442 | 0 | 0 | 0 | 0 | 0 |
+| `memory_buffer` | `0x5f29f0` | 2 | 442 | 0 | 0 | 0 | 0 | 0 |
 | `editor_named_event` (our name) | `0x57e110` | 4 | 544 | 3 | 512 | 0 | 0 | 3 |
 | `capitalize` (our name) | `0x492660` | 2 | 575 | 1 | 543 | 0 | 0 | 1 |
-| `unit_127d00` | `0x527d00` | 2 | 603 | 1 | 571 | 0 | 0 | 1 |
+| `edit_obelisk` | `0x527d00` | 2 | 603 | 1 | 571 | 0 | 0 | 1 |
 | `editor_player_name` (our name) | `0x582b20` | 2 | 424 | 1 | 408 | 1 | 123 | 2 |
-| `unit_2056e0` | `0x6056e0` | 2 | 624 | 1 | 592 | 0 | 0 | 1 |
+| `obstacle_brush_layer_map` | `0x6056e0` | 2 | 624 | 1 | 592 | 0 | 0 | 1 |
 | `editor_team_list` (our name) | `0x5b6050` | 3 | 643 | 2 | 611 | 0 | 0 | 2 |
 | `drag_listbox` (our name) | `0x4dd1c0` | 4 | 665 | 3 | 633 | 0 | 0 | 2 |
 | `editor_script_expression_factory` (our name) | `0x5a7e70` | 7 | 684 | 4 | 608 | 0 | 0 | 6 |
@@ -292,7 +292,6 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_continuous_event` (our name) | `0x573c60` | 38 | 1,366 | 11 | 1,052 | 0 | 0 | 3 |
 | `editor_obelisk_data` (our name) | `0x57e830` | 9 | 1,411 | 5 | 1,207 | 2 | 127 | 4 |
 | `editor_ownable_event` (our name) | `0x5804e0` | 8 | 1,417 | 6 | 1,292 | 0 | 0 | 3 |
-| `unit_214d50` | `0x614d50` | 16 | 1,431 | 3 | 165 | 0 | 0 | 3 |
 | `artifact_slot` (our name) | `0x4544f0` | 8 | 1,442 | 5 | 886 | 1 | 220 | 5 |
 | `create_object_thumbnail` (our name) | `0x499f90` | 6 | 1,506 | 1 | 1,333 | 1 | 29 | 1 |
 | `obstacle_paint_brush_list` (our name) | `0x60d790` | 14 | 1,609 | 7 | 1,331 | 1 | 90 | 9 |

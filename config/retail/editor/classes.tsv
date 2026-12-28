@@ -1045,7 +1045,7 @@ t_adv_object_data_source@`map_window`	map_window	COleDataSource@0	-	at least 0x4
 t_adv_object_editor@`edit_adv_object`	edit_adv_object	t_editor_adv_object_visitor@0	-	at least 0x4: its tables and bases	0:100	0
 t_adv_object_flag	adv_object_flag	t_adv_object_subimage@0	0x28	new at 0x40cf4d	0:7	0
 t_adv_object_image	overlay_adv_object_image	?$t_adv_object_image_base@Vt_adv_object_image@@Vt_adv_object_subimage@@Vt_adv_object_image_visitor@0	0x78	new at 0x64c995	0:19	0
-t_adv_object_image_24	unit_214d50	?$t_adv_object_image_base@Vt_adv_object_image_24@@Vt_adv_object_subimage_24@@Vt_adv_object_image_visitor_24@0	0x74	new at 0x64c904	0:17	0
+t_adv_object_image_24	overlay_adv_object_image	?$t_adv_object_image_base@Vt_adv_object_image_24@@Vt_adv_object_subimage_24@@Vt_adv_object_image_visitor_24@0	0x74	new at 0x64c904	0:17	0
 t_adv_object_listing_window_base	adv_object_listing_window_base	CWnd@0	-	at least 0x4: its tables and bases	0:57	0
 t_adv_object_loader@`adv_object_palette`	adv_object_palette	t_idle_processor@0	-	at least 0x4: its tables and bases	0:2	0
 t_adv_object_model	adv_object_model	?$t_adv_object_model_base@Vt_adv_object_image@0	0x98	new at 0x425dea	0:12	0
@@ -1344,7 +1344,7 @@ t_highlight_subimage@`abstract_adv_actor`	abstract_adv_actor	t_adv_object_subima
 t_idle_list	idle_processor	?$list@PAVt_idle_processor@@V?$allocator@PAVt_idle_processor@@@std@@@std@8 t_counted_object@0	0xc	new at 0x5c5e48	0:1	0
 t_idle_processor	idle_processor	-	-	at least 0x4: its tables and bases	0:2	0
 t_image_sequence	actor_sequence_cache	?$t_image_sequence_base@Vt_bitmap_group@0	0x68	new at 0x412d82	0:5	0
-t_image_sequence_24	unit_214d50	?$t_image_sequence_base@Vt_bitmap_group_24@0	-	at least 0x4: its tables and bases	0:5	0
+t_image_sequence_24	overlay_adv_object_image	?$t_image_sequence_base@Vt_bitmap_group_24@0	-	at least 0x4: its tables and bases	0:5	0
 t_image_sequence_base_base	image_sequence	-	-	at least 0x4: its tables and bases	0:5	0
 t_campaign_view::t_impl	campaign_view	t_campaign_window_client@`campaign_view`@0	0x14	new at 0x490f49	0:6	0
 t_map_renderer::t_impl	map_renderer	t_idle_processor@0	0x17c	new at 0x5dc4de	0:2	0

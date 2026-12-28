@@ -19,6 +19,11 @@ public:
 	virtual void on_terrain_type_changed(t_terrain_tool_options_dialog& dialog, t_terrain_type type,
 	                                     int subtype);
 	virtual void on_brush_size_changed(t_terrain_tool_options_dialog& dialog, int size);
+
+protected:
+	~t_terrain_tool_options_dialog_client()
+	{
+	}
 }; // SIZE(t_terrain_tool_options_dialog_client, 0x4)
 
 class t_terrain_tool_options_dialog : public CDialog
@@ -50,6 +55,11 @@ class t_road_tool_options_dialog_client
 public:
 	virtual void on_road_type_changed(t_road_tool_options_dialog& dialog, t_road_type type);
 	virtual void on_brush_size_changed(t_road_tool_options_dialog& dialog, int size);
+
+protected:
+	~t_road_tool_options_dialog_client()
+	{
+	}
 }; // SIZE(t_road_tool_options_dialog_client, 0x4)
 
 class t_road_tool_options_dialog : public CDialog
@@ -82,6 +92,11 @@ public:
 	virtual void on_rock_terrain_type_changed(t_rock_terrain_tool_options_dialog& dialog,
 	                                          t_rock_terrain_type                 type);
 	virtual void on_brush_size_changed(t_rock_terrain_tool_options_dialog& dialog, int size);
+
+protected:
+	~t_rock_terrain_tool_options_dialog_client()
+	{
+	}
 }; // SIZE(t_rock_terrain_tool_options_dialog_client, 0x4)
 
 class t_rock_terrain_tool_options_dialog : public CDialog

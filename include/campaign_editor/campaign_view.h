@@ -53,7 +53,7 @@ public:
 	void            set_num_levels(int num_levels);
 	void            set_view_level(int level);
 	void            select_map(int map_id);
-	void            select_object(int object_id);
+	void            select_object(int const& object_id);
 	t_map_window*   get_map_window();
 
 protected:

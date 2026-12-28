@@ -908,7 +908,7 @@ void t_campaign_view::select_map(int map_id)
 }
 
 VA(0x00491430, 0x1d)
-void t_campaign_view::select_object(int object_id)
+void t_campaign_view::select_object(int const& object_id)
 {
 	m_impl->m_window->get_map_window()->select_object(object_id);
 }

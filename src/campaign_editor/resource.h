@@ -414,6 +414,7 @@
 #define IDC_POSITION_BIOGRAPHY                       1454
 
 #define ID_VIEW_TILE_GRID                            32771
+#define ID_VIEW_CUSTOMIZE                            200
 #define ID_TOOLS_SELECTION_TOOL                      32786
 #define ID_TOOLS_TERRAIN_TOOL                        32787
 #define ID_VIEW_UNDERGROUND                          32798
@@ -427,6 +428,14 @@
 #define ID_VIEW_ANIMATION                            32821
 #define ID_TOOLS_ROCK_TERRAIN_TOOL                   32823
 #define ID_TOOLS_ERASER                              32828
+#define ID_TOOLS_PLAYER                              32830
+#define ID_PLAYER_RED                                32831
+#define ID_PLAYER_BLUE                               32832
+#define ID_PLAYER_GREEN                              32833
+#define ID_PLAYER_ORANGE                             32834
+#define ID_PLAYER_PURPLE                             32835
+#define ID_PLAYER_TEAL                               32836
+#define ID_PLAYER_GRAY                               32837
 #define ID_NEW_CREATURE_STACK                        32839
 #define ID_NEW_HERO                                  32840
 #define ID_MASTERY_BASIC                             32841
@@ -448,8 +457,11 @@
 #define ID_FILE_IMPORT_TEXT                          32874
 #define ID_FILE_EXPORT_TEXT                          32875
 #define ID_CAMPAIGN_ADD_SECOND_LEVEL                 32883
+#define IDC_FIND_OBJECT_TYPE                         32884 // the box in the toolbar
 #define ID_EDIT_FIND_PREVIOUS                        32885
+#define ID_EDIT_FIND_OBJECT_TYPE                     32886
 #define ID_EDIT_FIND_NEXT                            32887
+#define ID_EDIT_FIND_SELECTED_TYPE                   32888
 #define ID_TOOLS_FOREST_MOUNTAIN_TOOL                32889
 #define ID_CHANGE_FILL_FACTOR                        32890
 #define ID_PASTE_OBJECT                              32891 // Ctrl+V

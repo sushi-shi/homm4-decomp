@@ -1016,6 +1016,11 @@ source = "src/campaign_editor/listbox_with_delete_handler.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "main_frame"
+source = "src/campaign_editor/main_frame.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "map_renderer"
 source = "src/game/map_renderer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -1324,6 +1329,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "table"
 source = "src/game/table.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "temporary_file"
+source = "src/campaign_editor/temporary_file.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "terrain"

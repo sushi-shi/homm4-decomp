@@ -312,7 +312,7 @@ string_table	0x2389e0	-	name
 string_vector	0x2396a0	-	name
 strip_resource_name	0x2399f0	-	name
 table	0x23a0a0	-	name
-unit_23aa80	0x23aa80	-	-
+temporary_file	0x23aa80	-	ours
 terrain	0x23ac20	-	name
 terrain_tool_options_dialog	0x23ff60	-	class
 text_tag	0x241590	-	ours

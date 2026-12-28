@@ -25,8 +25,21 @@
 class t_adv_object_palette_metagroup;
 class t_child_frame;
 class t_docking_frame;
+class t_editor_adv_object;
 class t_fixed_size_docking_frame;
 class t_obstacle_tool_options_dialog;
+
+// The files with the user's brushes for obstacles and with those that the editor comes with. They
+// stand in the directory of the editor.
+extern std::string const k_current_obstacle_brush_file_name;
+extern std::string const k_default_obstacle_brush_file_name;
+
+// Messages for the main window about which window has the focus. The search for an object starts
+// with the one that is selected there.
+UINT const k_message_map_activated = WM_APP + 1;
+UINT const k_message_palette_activated = WM_APP + 2;
+UINT const k_message_map_deactivated = WM_APP + 3;
+UINT const k_message_palette_deactivated = WM_APP + 4;
 
 class t_main_frame : public SECWorkbook,
 					 public t_campaign_view_client,
@@ -106,19 +119,97 @@ public:
 
 protected:
 	virtual BOOL PreCreateWindow(CREATESTRUCT& cs);
+	afx_msg int     OnCreate(LPCREATESTRUCT lpCreateStruct);
+	afx_msg void    OnDestroy();
+	afx_msg void    OnSize(UINT nType, int cx, int cy);
+	afx_msg void    on_add_second_level();
+	afx_msg void    on_customize();
+	afx_msg void    on_elevation_tool();
+	afx_msg void    on_eraser();
+	afx_msg void    on_find_next();
+	afx_msg void    on_find_object_type_changed();
+	afx_msg void    on_find_previous();
+	afx_msg void    on_find_selected_type();
+	afx_msg void    on_forest_mountain_tool();
+	afx_msg BOOL    on_need_tooltip_text(UINT id, NMHDR* header, LRESULT* result);
+	afx_msg void    on_player_blue();
+	afx_msg void    on_player_box_changed();
+	afx_msg void    on_player_gray();
+	afx_msg void    on_player_green();
+	afx_msg void    on_player_orange();
+	afx_msg void    on_player_purple();
+	afx_msg void    on_player_red();
+	afx_msg void    on_player_teal();
+	afx_msg void    on_player_tool();
+	afx_msg void    on_road_tool();
+	afx_msg void    on_rock_terrain_tool();
+	afx_msg void    on_selection_tool();
+	afx_msg void    on_terrain_tool();
+	afx_msg LRESULT on_tool_bar_window_notify(WPARAM wParam, LPARAM lParam);
+	afx_msg void    on_view_animation();
+	afx_msg void    on_view_mini_map();
+	afx_msg void    on_view_object_palettes();
+	afx_msg void    on_view_tool_options();
+	afx_msg void    on_update_add_second_level(CCmdUI* pCmdUI);
+	afx_msg void    on_update_elevation_tool(CCmdUI* pCmdUI);
+	afx_msg void    on_update_eraser(CCmdUI* pCmdUI);
+	afx_msg void    on_update_forest_mountain_tool(CCmdUI* pCmdUI);
+	afx_msg void    on_update_player_blue(CCmdUI* pCmdUI);
+	afx_msg void    on_update_player_gray(CCmdUI* pCmdUI);
+	afx_msg void    on_update_player_green(CCmdUI* pCmdUI);
+	afx_msg void    on_update_player_orange(CCmdUI* pCmdUI);
+	afx_msg void    on_update_player_purple(CCmdUI* pCmdUI);
+	afx_msg void    on_update_player_red(CCmdUI* pCmdUI);
+	afx_msg void    on_update_player_teal(CCmdUI* pCmdUI);
+	afx_msg void    on_update_road_tool(CCmdUI* pCmdUI);
+	afx_msg void    on_update_rock_terrain_tool(CCmdUI* pCmdUI);
+	afx_msg void    on_update_selection_tool(CCmdUI* pCmdUI);
+	afx_msg void    on_update_terrain_tool(CCmdUI* pCmdUI);
+	afx_msg void    on_update_view_animation(CCmdUI* pCmdUI);
+	afx_msg void    on_update_view_mini_map(CCmdUI* pCmdUI);
+	afx_msg void    on_update_view_object_palettes(CCmdUI* pCmdUI);
+	afx_msg void    on_update_view_tool_options(CCmdUI* pCmdUI);
 	DECLARE_MESSAGE_MAP()
 
 private:
+	// What the search for the type of an object says.
+	enum t_type_search_result
+	{
+		k_type_is_selected, // already
+		k_type_found,
+		k_type_not_found
+	};
+
+	void                 clear_map();
+	void                 create_adv_object_palettes();
+	void                 create_tool_options();
+	void                 fill_object_names();
+	HWND                 get_sending_window();
+	void                 find_next(bool select);
+	void                 find_previous(bool select);
+	t_shared_ptr<CWnd>   get_tool_options(t_map_window_mode mode) const; // null for a tool without
+	bool                 is_searched_object(int const& object_id, bool select);
+	void                 load_layout();
+	void                 load_obstacle_brushes();
+	void                 remove_second_expansion_buttons();
+	void                 reset_adv_object_palettes();
+	void                 save_layout();
+	void                 set_find_index(int index);
+	t_type_search_result set_find_type(std::string const& name);
+	t_type_search_result set_find_type(t_editor_adv_object const& object);
+	void                 set_pane_sizes();
+	void                 show_map(t_campaign_view& view, int map_id);
+
 	std::string                                      m_directory;
 	int                                              m_find_start_id; // the first object that the search found, or -1
 	int                                              m_unknown_244;
 	std::vector<std::string>                         m_object_names; // of all types, in the order of the alphabet
-	int                                              m_find_index; // of the name that is looked for
+	int                                              m_find_index; // the name of the type that is looked for
 	bool                                             m_palette_is_active;
 	bool                                             m_map_is_active;
 	t_owned_ptr<SECToolBarManager>                   m_owned_tool_bar_manager;
 	t_owned_ptr<SECMenuBar>                          m_owned_menu_bar;
-	UINT*                                            m_tool_bar_ids;
+	t_owned_array<UINT>                              m_tool_bar_ids; // the commands of the toolbar
 	UINT                                             m_num_tool_bar_ids;
 	t_owned_ptr<SECStatusBar>                        m_status_bar;
 	t_owned_ptr<t_mini_map_window>                   m_mini_map_window;
@@ -133,7 +224,7 @@ private:
 	t_shared_ptr<t_obstacle_tool_options_dialog>     m_obstacle_tool_options;
 	t_owned_ptr<t_fixed_size_docking_frame>          m_tool_options_frame;
 	bool                                             m_shows_tool_options;
-	int                                              m_unknown_2d4;
+	t_campaign_view*                                 m_mouse_view; // the one with the mouse, or null
 	bool                                             m_is_minimized;
 }; // SIZE(t_main_frame, 0x2dc)
 

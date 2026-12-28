@@ -14,6 +14,11 @@ class t_eraser_tool_options_dialog_client
 {
 public:
 	virtual void on_brush_size_changed(t_eraser_tool_options_dialog& dialog, int size);
+
+protected:
+	~t_eraser_tool_options_dialog_client()
+	{
+	}
 }; // SIZE(t_eraser_tool_options_dialog_client, 0x4)
 
 class t_eraser_tool_options_dialog : public CDialog

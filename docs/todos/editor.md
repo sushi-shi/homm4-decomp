@@ -227,7 +227,7 @@ with a string (the order in which the template's members are defined), the loops
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
 | `dock_bar` (our name) | `0x4db000` | 21 | 7,053 | 17 | 6,956 | 3 | 65 | 4 |
-| `main_frame` (our name) | `0x5cb050` | 158 | 25,674 | 126 | 22,932 | 15 | 1,771 | 96 |
+| `main_frame` (our name) | `0x5cb050` | 158 | 25,674 | 126 | 22,932 | 22 | 2,148 | 98 |
 | `campaign_doc` | `0x461640` | 313 | 57,812 | 207 | 49,904 | 48 | 4,892 | 133 |
 | `campaign_editor_strings` (our name) | `0x4724d0` | 1253 | 103,582 | 0 | 0 | 0 | 0 | 835 |
 
@@ -270,7 +270,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_building_traits` (our name) | `0x56e770` | 3 | 82 | 2 | 50 | 0 | 0 | 2 |
 | `edit_adv_spell_artifact` (our name) | `0x4e9af0` | 2 | 201 | 1 | 169 | 0 | 0 | 1 |
 | `unit_17cd80` | `0x57cd80` | 2 | 336 | 0 | 0 | 1 | 304 | 1 |
-| `unit_23aa80` | `0x63aa80` | 2 | 410 | 0 | 0 | 1 | 378 | 0 |
+| `temporary_file` (our name) | `0x63aa80` | 2 | 410 | 0 | 0 | 1 | 378 | 0 |
 | `minimization_noticer` (our name) | `0x5ffd50` | 6 | 437 | 5 | 405 | 0 | 0 | 5 |
 | `unit_1f29f0` | `0x5f29f0` | 2 | 442 | 0 | 0 | 0 | 0 | 0 |
 | `editor_named_event` (our name) | `0x57e110` | 4 | 544 | 3 | 512 | 0 | 0 | 3 |

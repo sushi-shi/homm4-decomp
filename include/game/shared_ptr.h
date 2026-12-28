@@ -35,6 +35,12 @@ public:
 	bool                  unique() const;
 	t_shared_ptr&         operator=(t_type* ptr);
 	t_shared_ptr&         operator=(std::auto_ptr<t_type> ptr);
+	template <class t_other_type>
+	t_shared_ptr& operator=(t_shared_ptr<t_other_type> const& other)
+	{
+		assign(other.get(), other);
+		return *this;
+	}
 	t_shared_ptr&         operator=(t_shared_ptr const& other);
 	t_type*               operator->() const;
 	t_type&               operator*() const;

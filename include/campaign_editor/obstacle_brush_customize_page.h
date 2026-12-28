@@ -37,6 +37,27 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 private:
+	void edit_brush(); // the chosen one
+	void fill_brush_list();
+	// Four buttons are for the chosen brush only.
+	void update_buttons()
+	{
+		if (m_brush_list.GetCurSel() < 0)
+		{
+			m_delete_button.EnableWindow(FALSE);
+			m_change_button.EnableWindow(FALSE);
+			m_export_button.EnableWindow(FALSE);
+			m_copy_button.EnableWindow(FALSE);
+		}
+		else
+		{
+			m_delete_button.EnableWindow(TRUE);
+			m_change_button.EnableWindow(TRUE);
+			m_export_button.EnableWindow(TRUE);
+			m_copy_button.EnableWindow(TRUE);
+		}
+	}
+
 	CListBox                    m_brush_list;
 	CButton                     m_delete_button;
 	CButton                     m_change_button;

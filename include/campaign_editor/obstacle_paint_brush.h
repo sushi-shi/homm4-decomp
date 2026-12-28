@@ -50,6 +50,14 @@ public:
 	{
 		return m_description;
 	}
+	t_layer_list::iterator begin()
+	{
+		return m_layers.begin();
+	}
+	t_layer_list::iterator end()
+	{
+		return m_layers.end();
+	}
 	t_layer_list& get_layers()
 	{
 		return m_layers;

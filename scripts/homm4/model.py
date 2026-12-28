@@ -216,8 +216,9 @@ def main(argv: list[str] | None = None) -> int:
             taken.add(rva)
         else:                           # also two names of one variable: a text and an array that holds it
             folded_here.append((rva, scope, name))
-    # What our objects say of the image goes before a name that was imported for it.
+    # What our objects say of the image goes before a name that was imported for it, also for a function that LINK folded.
     named = {(row[2], plain(row[4])) for row in rows} if placed else set()
+    named |= {(scope, plain(name)) for _, scope, name in folded_here}
     rows += [(rva, "function", tables.unit_of(rva) if rva in statics else "-", "symbols", name)
              for rva, name in imported.items() if rva in functions and rva not in taken and ("-", plain(name)) not in named]
     taken |= imported.keys()

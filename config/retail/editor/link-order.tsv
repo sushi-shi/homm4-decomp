@@ -276,7 +276,7 @@ portrait_control	0x217010	-	ours
 portrait_ids	0x218310	-	ours
 profile	0x218620	-	order
 unit_218690	0x218690	-	-
-unit_2186b0	0x2186b0	-	-
+prompt_for_file_name	0x2186b0	-	ours
 unit_218ac0	0x218ac0	-	-
 random_monster_experience	0x218b00	-	name
 random_town_building_traits	0x218b60	-	ours

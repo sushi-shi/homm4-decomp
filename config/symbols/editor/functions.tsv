@@ -13112,10 +13112,10 @@ rva	tier	kind	unit	name	proof
 0x218650	B	init	profile	profile#1$dtor	shared with the game: the same code as its function
 0x218670	A	init	profile	profile$tinit1	the table of initializers; of template statics
 0x218690	A	init	unit_218690	unit_218690$tinit1	the table of initializers; of template statics
-0x2186b0	-	ordinary	unit_2186b0	-	-
-0x218a40	C	inline	unit_2186b0	??1t_quicksand@@UAE@XZ	shared with the game: the same code as its function, a short one
-0x218a50	-	ordinary	unit_2186b0	-	-
-0x218aa0	B	init	unit_2186b0	quicksand$tinit	shared with the game: the same code as its function
+0x2186b0	-	ordinary	prompt_for_file_name	-	-
+0x218a40	C	inline	prompt_for_file_name	??1t_quicksand@@UAE@XZ	shared with the game: the same code as its function, a short one
+0x218a50	-	ordinary	prompt_for_file_name	-	-
+0x218aa0	B	init	prompt_for_file_name	quicksand$tinit	shared with the game: the same code as its function
 0x218ac0	C	init	unit_218ac0	random$init	shared with the game: the same code as its function, a short one
 0x218ae0	A	init	unit_218ac0	unit_218ac0$tinit1	the table of initializers; of template statics
 0x218b00	A	ordinary	random_monster_experience	?get_random_monster_experience_range@@YAXHAAH0@Z	shared with the game: our source gives its bytes with the editor's flags

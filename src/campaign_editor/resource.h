@@ -125,6 +125,7 @@
 #define IDD_CAMPAIGN_PROPERTIES_NAME                 411
 #define IDD_ENTER_STRING                             412
 #define IDD_OBSTACLE_TOOL                            413
+#define IDD_OBSTACLE_BRUSH_CUSTOMIZE_PAGE            416
 #define IDD_OBSTACLE_BRUSH_PROPERTIES                419
 #define IDD_RANDOM_CONSERVATORY_PROPERTIES           422
 #define IDD_CONSERVATORY_PROPERTIES                  423
@@ -143,6 +144,7 @@
 #define IDC_PATROL_INFO_PANE                         1008
 #define IDC_PALETTE_PANE                             1008
 #define IDC_RESET_PALETTES                           1009
+#define IDC_RESET_OBSTACLE_BRUSHES                   1009
 #define IDC_TERRAIN_TYPE                             1010
 #define IDC_SMALL_BRUSH                              1012
 #define IDC_MEDIUM_BRUSH                             1013
@@ -409,6 +411,11 @@
 #define IDC_PAINT_OBSTACLE_AREA                      1404
 #define IDC_ERASE_OBSTACLE_AREA                      1405
 #define IDC_OBSTACLE_BRUSH_SIZE                      1406
+#define IDC_CHANGE_OBSTACLE_BRUSH                    1407
+#define IDC_OBSTACLE_BRUSHES                         1408
+#define IDC_ADD_OBSTACLE_BRUSH                       1409
+#define IDC_DELETE_OBSTACLE_BRUSH                    1410
+#define IDC_COPY_OBSTACLE_BRUSH                      1411
 #define IDC_OBSTACLE_BRUSH_NAME                      1411
 #define IDC_OBSTACLE_BRUSH_LAYERS                    1412
 #define IDC_ADD_LAYER                                1413
@@ -423,6 +430,10 @@
 #define IDC_OUTER_EXTENSION_SPIN                     1423
 #define IDC_LAYER_WIDTH                              1427
 #define IDC_LAYER_WIDTH_SPIN                         1428
+#define IDC_EXPORT_OBSTACLE_BRUSH                    1429
+#define IDC_IMPORT_OBSTACLE_BRUSH                    1430
+#define IDC_EXPORT_OBSTACLE_BRUSH_TEXT               1431
+#define IDC_IMPORT_OBSTACLE_BRUSH_TEXT               1432
 #define IDC_CONSERVATORY_SPELLS_PANE                 1432
 #define IDC_ENABLE_POSITION_CHOICE                   1433
 #define IDC_CONSERVATORY_LINK_PANE                   1435

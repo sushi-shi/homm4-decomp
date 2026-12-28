@@ -882,10 +882,10 @@ rva	tier	kind	unit	name	proof
 0x229c0	-	inline	adv_object_listing_window_base	-	-
 0x22b20	B	init	adv_object_listing_window_base	adv_object_list_image$tinit1	shared with the game: the same code as its function
 0x22b40	A	thunk	adv_object_listing_window_base	[thunk]: ?$t_mfc_dib_section@G::{deleting destructor} `adjustor{24}'	a thunk: it jumps to the function at 0x22300
-0x22b50	C	ordinary	adv_object_listing_window_base	CMenu::{constructor or destructor}	type information: it sets the table of the class
-0x22c90	A	inline	adv_object_map_info	CMenu::{deleting destructor}	type information: a slot of its table
-0x22cb0	B	inline	adv_object_map_info	CMenu::~	type information: it sets the table of the class, and a deleting destructor calls it
-0x22cf0	B	init	adv_object_map_info	adv_object_map_info$tinit1	shared with the game: the same code as its function
+0x22b50	C	ordinary	adv_object_menu	CMenu::{constructor or destructor}	type information: it sets the table of the class
+0x22c90	A	inline	adv_object_menu	CMenu::{deleting destructor}	type information: a slot of its table
+0x22cb0	B	inline	adv_object_menu	CMenu::~	type information: it sets the table of the class, and a deleting destructor calls it
+0x22cf0	B	init	adv_object_menu	adv_object_map_info$tinit1	shared with the game: the same code as its function
 0x22d10	C	init	adv_object_model	adv_object_model#3$init	shared with the game: the same code as its function, a short one
 0x22d30	A	ordinary	adv_object_model	?reconstruct_adv_object_image@?%c:\work\game\adv_object_model.cpp@@YA?AV?$auto_ptr@Vt_adv_object_image_24@@@std@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@3@H@Z	shared with the game: our source gives its bytes with the editor's flags
 0x22f40	A	ordinary	adv_object_model	?are_any_cells_flat@t_adv_object_model_base_base@@UBE_NXZ	shared with the game: our source gives its bytes with the editor's flags

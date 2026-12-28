@@ -121,6 +121,16 @@ source = "src/game/adv_object_flag.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "adv_object_listing_window_base"
+source = "src/campaign_editor/adv_object_listing_window_base.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_menu"
+source = "src/campaign_editor/adv_object_menu.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "adv_object_model"
 source = "src/game/adv_object_model.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

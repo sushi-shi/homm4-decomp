@@ -136,6 +136,7 @@ namespace map_window_details
 		virtual void on_undo();
 
 	private:
+		void deselect_object(int object_id);
 		void on_undo_or_redo();
 
 		t_campaign_doc_body&              m_doc_body;
@@ -396,7 +397,7 @@ public:
 	void                          on_removing_adv_object(int object_id);
 	void                          on_undo_or_redo();
 	void                          paint();
-	void                          paste(bool at_mouse, t_screen_point point);
+	void                          paste(bool at_mouse, CPoint point);
 	int                           place_object(std::auto_ptr<t_editor_adv_object> object, t_map_point_2d const& pos);
 	void                          scroll();
 	void                          scroll_to(t_screen_point const& pos);
@@ -419,6 +420,7 @@ public:
 	DROPEFFECT     get_drop_effect(DWORD key_state) const;
 	t_cell&        get_elevation_cell(t_map_point_2d const& point);
 	t_screen_rect  get_drag_rect(t_map_point_2d const& pos) const;
+	void           invalidate(t_screen_rect const& rect);
 	void           on_mouse_entered();
 	void           on_mouse_left();
 
@@ -615,16 +617,21 @@ void map_window_details::t_internal_map_data::on_redo()
 	on_undo_or_redo();
 }
 
+inline void map_window_details::t_internal_map_data::deselect_object(int object_id)
+{
+	t_window_set::const_iterator end = m_windows.end();
+	t_window_set::const_iterator window;
+
+	for (window = m_windows.begin(); window != end; ++window)
+		(*window)->m_impl->on_removing_adv_object(object_id);
+}
+
 VA(0x005e4740, 0x46)
 void map_window_details::t_internal_map_data::on_removing_adv_object(int map_id, int object_id)
 {
 	if (map_id == m_map_id)
 	{
-		t_window_set::const_iterator end = m_windows.end();
-		t_window_set::const_iterator window;
-
-		for (window = m_windows.begin(); window != end; ++window)
-			(*window)->m_impl->on_removing_adv_object(object_id);
+		deselect_object(object_id);
 		t_map_renderer::on_removing_adv_object(m_adventure_map, object_id);
 	}
 }
@@ -638,13 +645,7 @@ void map_window_details::t_internal_map_data::on_removing_multiple_adv_objects(i
 		t_vector_set<int>::const_iterator object_id;
 
 		for (object_id = object_ids.begin(); object_id != end; ++object_id)
-		{
-			t_window_set::const_iterator end_window = m_windows.end();
-			t_window_set::const_iterator window;
-
-			for (window = m_windows.begin(); window != end_window; ++window)
-				(*window)->m_impl->on_removing_adv_object(*object_id);
-		}
+			deselect_object(*object_id);
 		t_map_renderer::on_removing_multiple_adv_objects(m_adventure_map, object_ids);
 	}
 }
@@ -1033,7 +1034,7 @@ namespace
 		return k_max_side_rise;
 	}
 
-	inline t_map_point_2d const& get_brush_size(int size)
+	inline t_map_point_2d get_brush_size(int size)
 	{
 		static t_map_point_2d const k_sizes[] = {t_map_point_2d(1, 1), t_map_point_2d(2, 2), t_map_point_2d(4, 4),
 		                                         t_map_point_2d(8, 8)};
@@ -1286,7 +1287,7 @@ bool t_map_window::t_impl::can_paste() const
 // Pastes at the mouse or, if that is not on the map, beside the selected object or in the middle of
 // the window.
 VA(0x005e7030, 0x3f5)
-void t_map_window::t_impl::paste(bool at_mouse, t_screen_point point)
+void t_map_window::t_impl::paste(bool at_mouse, CPoint point)
 {
 	std::auto_ptr<t_editor_adv_object> object
 		= paste_from_clipboard(m_window, k_adv_object_source_paste_test, s_adv_object_clipboard_format);
@@ -1295,27 +1296,31 @@ void t_map_window::t_impl::paste(bool at_mouse, t_screen_point point)
 		return;
 
 	t_level_map_point_2d pos;
+	bool                 is_visible = at_mouse;
 
-	if (at_mouse)
+	if (is_visible)
 	{
 		CRect rect;
 
 		m_window.GetWindowRect(&rect);
-		if (is_point_in_rect(point, to_screen_rect(rect)))
+		if (point.x >= rect.left && point.x < rect.right && point.y >= rect.top && point.y < rect.bottom)
 		{
-			CPoint client_point(point.x, point.y);
+			CPoint client_point = point;
 
 			m_window.ScreenToClient(&client_point);
-			point = t_screen_point(client_point.x, client_point.y);
-			point = m_renderer->clamp_to_map(point);
-			at_mouse = m_renderer->tile_hit_test(point, pos);
-			if (at_mouse)
+
+			t_screen_point screen_point(client_point.x, client_point.y);
+
+			screen_point = m_renderer->clamp_to_map(screen_point);
+			if (m_renderer->tile_hit_test(screen_point, pos))
 				pos.level = m_renderer->get_view_level();
+			else
+				is_visible = false;
 		}
 		else
-			at_mouse = false;
+			is_visible = false;
 	}
-	if (!at_mouse)
+	if (!is_visible)
 	{
 		if (m_selected_object_id != -1)
 		{
@@ -1335,9 +1340,10 @@ void t_map_window::t_impl::paste(bool at_mouse, t_screen_point point)
 
 			m_window.GetClientRect(&rect);
 			pos.level = m_renderer->get_view_level();
-			point = t_screen_point((rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2);
-			point = m_renderer->clamp_to_map(point);
-			if (!m_renderer->tile_hit_test(point, pos))
+			t_screen_point screen_point((rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2);
+
+			screen_point = m_renderer->clamp_to_map(screen_point);
+			if (!m_renderer->tile_hit_test(screen_point, pos))
 			{
 				pos.row = 0;
 				pos.column = m_adventure_map.get_row_start(0);
@@ -1351,7 +1357,7 @@ void t_map_window::t_impl::paste(bool at_mouse, t_screen_point point)
 
 	select_object(object_id);
 	m_window.SetFocus();
-	if (!at_mouse)
+	if (!is_visible)
 		center_on_object(object_id);
 }
 
@@ -1655,7 +1661,7 @@ inline void t_map_window::t_impl::draw_brush(CDC& dc) const
 	CRect rect;
 
 	dc.GetClipBox(&rect);
-	draw_brush(dc, to_screen_rect(rect));
+	draw_brush(dc, t_screen_rect(rect.left, rect.top, rect.right, rect.bottom));
 }
 
 // Drawing it a second time takes it away again.
@@ -1964,6 +1970,11 @@ void t_map_window::t_impl::on_adv_object_moved(int object_id)
 	}
 }
 
+inline void t_map_window::t_impl::invalidate(t_screen_rect const& rect)
+{
+	m_window.InvalidateRect(&CRect(rect), FALSE);
+}
+
 inline t_screen_rect t_map_window::t_impl::get_drag_rect(t_map_point_2d const& pos) const
 {
 	t_editor_adv_object const& object = *m_drag_data->object;
@@ -1999,7 +2010,9 @@ DROPEFFECT t_map_window::t_impl::on_drag_enter(COleDataObject* data_object, DWOR
 		return DROPEFFECT_NONE;
 	m_drag_data.reset(data.release());
 	m_drag_pos = get_drag_pos(t_screen_point(point.x, point.y));
-	m_window.InvalidateRect(&CRect(get_drag_rect(m_drag_pos)));
+	t_screen_rect rect = get_drag_rect(m_drag_pos);
+
+	m_window.InvalidateRect(&CRect(rect));
 	m_window.UpdateWindow();
 	return get_drop_effect(key_state);
 }
@@ -2562,9 +2575,10 @@ namespace
 	template <class t_function>
 	void notify(t_function function)
 	{
-		std::vector<t_map_window_static_state_viewer*> viewers(get_static_state_viewers().size());
+		t_static_state_viewer_set const&               viewer_set = get_static_state_viewers();
+		std::vector<t_map_window_static_state_viewer*> viewers(viewer_set.size());
 
-		std::copy(get_static_state_viewers().begin(), get_static_state_viewers().end(), viewers.begin());
+		std::copy(viewer_set.begin(), viewer_set.end(), viewers.begin());
 		std::for_each(viewers.begin(), viewers.end(), function);
 	}
 
@@ -2572,6 +2586,10 @@ namespace
 	class t_static_state_functor
 	{
 	public:
+		t_static_state_functor()
+		{
+		}
+
 		void operator()(t_map_window_static_state_viewer* viewer) const
 		{
 			(viewer->*t_function)();
@@ -2691,9 +2709,10 @@ void t_map_window::set_brush_size(int size)
 	int                          old_size = s_brush_size;
 	t_map_point_2d               old_tiles = get_brush_size(old_size);
 	t_map_point_2d               new_tiles = get_brush_size(size);
+	t_window_set const&          windows = get_windows();
 	t_window_set::const_iterator window;
 
-	for (window = get_windows().begin(); window != get_windows().end(); ++window)
+	for (window = windows.begin(); window != windows.end(); ++window)
 	{
 		t_impl& impl = *(*window)->m_impl;
 
@@ -2706,7 +2725,7 @@ void t_map_window::set_brush_size(int size)
 		}
 	}
 	s_brush_size = size;
-	for (window = get_windows().begin(); window != get_windows().end(); ++window)
+	for (window = windows.begin(); window != windows.end(); ++window)
 	{
 		t_impl& impl = *(*window)->m_impl;
 
@@ -2739,9 +2758,10 @@ void t_map_window::set_enable_animation(bool enable_animation)
 	if (enable_animation == s_enable_animation)
 		return;
 
+	t_window_set const&          windows = get_windows();
 	t_window_set::const_iterator window;
 
-	for (window = get_windows().begin(); window != get_windows().end(); ++window)
+	for (window = windows.begin(); window != windows.end(); ++window)
 		(*window)->m_impl->m_renderer->enable_animation(enable_animation);
 	s_enable_animation = enable_animation;
 	notify(t_static_state_value_functor<bool>(&t_map_window_static_state_viewer::on_enable_animation_changed,
@@ -2768,10 +2788,13 @@ void t_map_window::set_mode(t_map_window_mode mode)
 		return;
 
 	t_map_window_mode            old_mode = s_mode;
-	t_window_set::const_iterator window;
 
 	s_mode = mode;
-	for (window = get_windows().begin(); window != get_windows().end(); ++window)
+
+	t_window_set const&          windows = get_windows();
+	t_window_set::const_iterator window;
+
+	for (window = windows.begin(); window != windows.end(); ++window)
 		(*window)->m_impl->on_mode_changed(old_mode, mode);
 	notify(t_static_state_change_functor<t_map_window_mode, &t_map_window_static_state_viewer::on_mode_changed>(old_mode,
 	                                                                                                           mode));
@@ -2785,7 +2808,7 @@ void t_map_window::set_obstacle_brush(t_obstacle_paint_brush const* brush)
 	t_internal_map_list&          list = get_internal_map_list();
 	t_internal_map_list::iterator entry;
 
-	for (entry = list.begin(); entry != list.end(); ++entry)
+	for (entry = list.begin(); entry != list.end(); entry++)
 		entry->second->refresh();
 	notify(t_static_state_functor<&t_map_window_static_state_viewer::on_obstacle_brush_changed>());
 }
@@ -2940,10 +2963,12 @@ void t_map_window::move_view(t_screen_point const& pos)
 VA(0x005ec540, 0x9c)
 void t_map_window::on_minimize()
 {
-	if (m_impl->m_minimized_count++ == 0)
+	t_impl& impl = *m_impl;
+
+	if (impl.m_minimized_count++ == 0)
 	{
-		m_impl->m_renderer->move_view(m_impl->m_renderer->get_view_pos(), t_screen_point(0, 0));
-		m_impl->m_back_buffer = 0;
+		impl.m_renderer->move_view(impl.m_renderer->get_view_pos(), t_screen_point(0, 0));
+		impl.m_back_buffer = 0;
 	}
 	t_minimization_noticer::on_minimize();
 }
@@ -2952,12 +2977,15 @@ VA(0x005ec5e0, 0x6f)
 void t_map_window::on_restore()
 {
 	t_minimization_noticer::on_restore();
-	if (--m_impl->m_minimized_count == 0)
+
+	t_impl& impl = *m_impl;
+
+	if (--impl.m_minimized_count == 0)
 	{
 		CRect rect;
 
 		GetClientRect(&rect);
-		m_impl->m_renderer->move_view(m_impl->m_renderer->get_view_pos(), t_screen_point(rect.Width(), rect.Height()));
+		impl.m_renderer->move_view(impl.m_renderer->get_view_pos(), t_screen_point(rect.Width(), rect.Height()));
 		UpdateWindow();
 	}
 }
@@ -2965,13 +2993,15 @@ void t_map_window::on_restore()
 VA(0x005ec650, 0x85)
 void t_map_window::resize_view(t_screen_point const& pos, t_screen_point const& size)
 {
-	if (m_impl->m_minimized_count > 0)
+	t_impl& impl = *m_impl;
+
+	if (impl.m_minimized_count > 0)
 		return;
-	m_impl->m_renderer->move_view(pos, size);
+	impl.m_renderer->move_view(pos, size);
 	if (size.x > 0 && size.y > 0)
 		UpdateWindow();
 	else
-		m_impl->m_back_buffer = 0;
+		impl.m_back_buffer = 0;
 }
 
 VA(0x005ec6e0, 0x13)
@@ -3145,7 +3175,7 @@ void t_map_window::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 			new_x = 0;
 		break;
 	case SB_PAGERIGHT:
-		new_x = pos.x + int(info.nPage);
+		new_x = int(info.nPage) + pos.x;
 		if (new_x > map_size.x - int(info.nPage))
 			new_x = map_size.x - int(info.nPage);
 		break;
@@ -3535,8 +3565,10 @@ void t_map_window::OnUpdateViewPassability(CCmdUI* pCmdUI)
 VA(0x005ee1d0, 0x46)
 void t_map_window::OnEditDelete()
 {
-	if (m_impl->m_selected_object_id != -1)
-		m_impl->m_doc_body.remove_object(m_impl->m_map_id, m_impl->m_selected_object_id);
+	t_impl& impl = *m_impl;
+
+	if (impl.m_selected_object_id != -1)
+		impl.m_doc_body.remove_object(impl.m_map_id, impl.m_selected_object_id);
 }
 
 VA(0x005ee220, 0x1a)
@@ -3620,7 +3652,7 @@ void t_map_window::OnEditPaste()
 {
 	MSG const& message = *GetCurrentMessage();
 
-	m_impl->paste(false, t_screen_point(message.pt.x, message.pt.y));
+	m_impl->paste(false, message.pt);
 }
 
 VA(0x005ee450, 0x1f)
@@ -3634,7 +3666,7 @@ void t_map_window::OnPasteObject()
 {
 	MSG const& message = *GetCurrentMessage();
 
-	m_impl->paste(true, t_screen_point(message.pt.x, message.pt.y));
+	m_impl->paste(true, message.pt);
 }
 
 VA(0x005ee4a0, 0x40)

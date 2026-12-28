@@ -32,7 +32,7 @@ adv_actor_model_cache	0x176a0	-	name
 adv_actor_model_definition	0x1a120	-	name
 adv_object_flag	0x1a630	-	name
 adv_object_listing_window_base	0x1b320	-	class
-adv_object_map_info	0x22c90	-	order
+adv_object_menu	0x22b50	-	ours
 adv_object_model	0x22d10	-	name
 adv_object_model_cache	0x24760	-	name
 adv_object_palette	0x261b0	-	class

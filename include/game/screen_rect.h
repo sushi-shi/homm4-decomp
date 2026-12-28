@@ -84,6 +84,19 @@ struct t_screen_rect
 		bottom >>= shift;
 		return *this;
 	}
+#ifdef __AFXWIN_H__
+
+	// Only the windows of the campaign editor use it.
+	//
+	// Evidence: the editor has a member function that fills a RECT from a rectangle (0x0041ec90).
+	// The game does the same with to_windows_rect.
+	operator RECT() const
+	{
+		RECT result = {left, top, right, bottom};
+
+		return result;
+	}
+#endif
 
 	int left;
 	int top;

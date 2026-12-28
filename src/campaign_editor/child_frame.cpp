@@ -46,7 +46,7 @@ VA(0x00492c40, 0x83)
 BOOL t_child_frame::OnCmdMsg(UINT nID, int nCode, void* pExtra, AFX_CMDHANDLERINFO* pHandlerInfo)
 {
 	// The window with the focus comes first, so that these work in the fields of the bars too.
-	if ((nID == ID_EDIT_CUT || nID == ID_EDIT_COPY || nID == ID_EDIT_PASTE || nID == ID_EDIT_PASTE_KEY)
+	if ((nID == ID_EDIT_CUT || nID == ID_EDIT_COPY || nID == ID_EDIT_PASTE || nID == ID_PASTE_OBJECT)
 	    && (nCode == CN_UPDATE_COMMAND_UI || nCode == CN_COMMAND))
 	{
 		CWnd* focus = GetFocus();

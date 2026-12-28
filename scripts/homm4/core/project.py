@@ -54,10 +54,10 @@ def sources() -> dict[str, Source]:
     found = {}
     for row in table.get("unit", []):
         if row["unit"] in found:
-            raise SystemExit(f"config/units.toml names {row['unit']} twice")
+            raise SystemExit(f"{MANIFEST.relative_to(ROOT)} names {row['unit']} twice")
         path = ROOT / row["source"]
         if not path.is_file():
-            raise SystemExit(f"config/units.toml: {row['source']} does not exist")
+            raise SystemExit(f"{MANIFEST.relative_to(ROOT)}: {row['source']} does not exist")
         found[row["unit"]] = Source(row["unit"], path, tuple(table["flags"][row["flags"]]),
                                     tuple(table["flags"][table["debug"][row["flags"]]]),
                                     row.get("compiler", SPEC["toolchain"]["default"]))

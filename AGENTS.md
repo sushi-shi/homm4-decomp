@@ -22,6 +22,16 @@ Lasting rules only: no assignments, queues, dates or percentages in this file.
 - The verdict is VC6 under Wine with the flags of `config/units.toml`. What proves each flag stands in
   `docs/matching/README.md`.
 
+## Campaign editor
+
+Recover the editor on `decomp-complete-3.0` alongside the game. Select it with
+`homm4 --image editor`, including for `init --exe FILE`, `build --fast UNIT`, `sema`, `vc6` and `status`.
+Use `config/units.editor.toml` and the editor's tables in `config/retail/editor/` and `config/symbols/editor/`.
+Keep shared definitions in one place. Their source claims belong to the game. The editor's addresses
+come from [placements](docs/tooling/images.md). For an editor-specific definition use a plain `VA` in
+`src/campaign_editor/` or `include/campaign_editor/`. Compare affected units separately in both images
+when editing a shared file. Only a full build without a selection runs both images.
+
 ## The order of the work
 
 The project's owner decides the order. Four lines of work run side by side:
@@ -37,7 +47,7 @@ The project's owner decides the order. Four lines of work run side by side:
 While you work, build only the units you change. Whoever merges the branches runs the checks, once for each upload and not after
 each change, because they take minutes of a shared machine:
 
-    homm4 build                   every unit, with the report
+    homm4 build                   game and editor, each with its own report
     homm4 status check            no function lost its best score without a change of its text
     homm4 vc6 check               our model of the compiler still says what the compiler does
     homm4 parity DATA MAPS        the game's readers against those in Rust; after a change to a reader or a format crate

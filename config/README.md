@@ -14,6 +14,9 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `exact/clean-lines.tsv` | the files of the source branch that need the empty lines of its exact build, and a unit that shows it: `file unit`. Missing until it is measured; then every file gets them | `homm4 clean --without-lines --verify` |
 | `exact/link_state.tsv` | `link_state.tsv` of the exact link | `homm4 link-diff --write --image build/link/exact` |
 | `match_baseline.tsv` | the banked scores, one row for each address | `homm4 status update` |
+| `match_baseline.editor.tsv` | the campaign editor's scores | `homm4 --image editor status update` |
+| `units.editor.toml` | sources and flags of the campaign editor, including the sources shared with the game | hand |
+| `retail/editor/placements.tsv` | addresses in the editor inferred from its objects and census | `homm4 --image editor placements --write` |
 | `symbols/functions.tsv` | names from the debug map: `rva tier kind unit name` | `homm4 import-symbols` |
 | `symbols/data.tsv` | vftables, RTTI records and other data from the debug map | `homm4 import-symbols` |
 | `symbols/units.tsv` | the debug map's objects in link order | `homm4 import-symbols` |

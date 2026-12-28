@@ -1,0 +1,119 @@
+"""Choosing a target must not compile, score or overwrite the other target by accident."""
+from __future__ import annotations
+
+import hashlib
+import io
+import os
+import subprocess
+import sys
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from homm4.build import build
+from homm4.core import image
+from homm4.init import toolchain
+from homm4.match import page
+
+
+class Images(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.enterContext(redirect_stdout(io.StringIO()))
+        self.enterContext(redirect_stderr(io.StringIO()))
+        self.enterContext(patch.dict(os.environ, {}, clear=True))
+        self.enterContext(patch.object(build, "ROOT", self.root))
+        self.enterContext(patch.object(toolchain, "ROOT", self.root))
+        self.enterContext(patch.object(image, "KEY", "game"))
+        self.enterContext(patch.object(image, "IS_GAME", True))
+        self.enterContext(patch.object(image, "pins", return_value={
+            key: dict(name=key, path=f"build/orig/{key}.exe", env=f"TEST_{key}", option=f"--{key}-exe",
+                      optional=key != "game", size=len(key), sha256=hashlib.sha256(key.encode()).hexdigest())
+            for key in ("game", "editor")
+        }))
+        for key, pin in image.pins().items():
+            path = self.root / key
+            path.write_bytes(key.encode())
+            os.environ[pin["env"]] = str(path)
+
+    def test_explicit_image_overrides_environment_and_owns_its_build(self):
+        os.environ[image.ENV] = "game"
+        self.assertEqual(image.select(["--image=editor", "init"]), ["init"])
+        self.assertEqual(os.environ[image.ENV], "editor")
+        self.assertEqual(image.path("config/units.toml"), "config/units.editor.toml")
+        self.assertEqual(image.path("config/match_baseline.tsv"), "config/match_baseline.editor.tsv")
+        for path in ("debug", "vc6", "objdiff", "gen", "delink", "pdb"):
+            self.assertEqual(image.path(f"build/{path}/a"), f"build/editor/{path}/a")
+        self.assertEqual(image.path("build/orig/a"), "build/orig/a")
+        self.assertEqual(image.path("build.ninja"), "build/editor/build.ninja")
+        image.select(["--image", "game", "init"])
+        self.assertEqual(image.path("build.ninja"), "build.ninja")
+        self.assertEqual(image.path("config/retail/functions.tsv"), "config/retail/functions.tsv")
+
+    def test_init_editor_needs_only_its_own_program(self):
+        image.select(["--image", "editor"])
+        del os.environ["TEST_game"]
+        with patch.object(toolchain, "create_prefix"), patch.object(toolchain, "sources", return_value={}):
+            toolchain.main(["--exe", str(self.root / "editor")])
+        self.assertEqual((self.root / image.pin()["path"]).read_bytes(), b"editor")
+        self.assertFalse((self.root / image.pins()["game"]["path"]).exists())
+        with self.assertRaisesRegex(SystemExit, "sha256"):
+            toolchain.stage(image.pin(), str(self.root / "game"))
+        self.assertEqual((self.root / image.pin()["path"]).read_bytes(), b"editor")
+
+    def test_missing_editor_fails_before_the_game_starts(self):
+        del os.environ["TEST_editor"]
+        with patch.object(subprocess, "run") as run:
+            with self.assertRaisesRegex(SystemExit, "--skip-image editor"):
+                build.main([])
+            run.assert_not_called()
+            run.return_value.returncode = 0
+            self.assertEqual(build.main(["--skip-image", "editor"]), 0)
+            self.assertEqual(run.call_args.args[0][-3:], ["--image", "game", "build"])
+            self.assertEqual(run.call_count, 1)
+
+    def test_children_are_separate_and_an_editor_failure_fails_the_build(self):
+        with patch.object(subprocess, "run", side_effect=[subprocess.CompletedProcess([], code) for code in (0, 7)]) as run:
+            self.assertEqual(build.main(["--write-placements"]), 7)
+        prefix = [sys.executable, "-m", "homm4", "--image"]
+        self.assertEqual([call.args[0] for call in run.call_args_list],
+                         [[*prefix, "game", "build"], [*prefix, "editor", "build", "--write-placements"]])
+
+    def test_fast_never_schedules_a_full_build(self):
+        with (patch.object(build.claim_comments, "main", return_value=0), patch.object(build, "make") as make,
+              patch.object(build, "all_images") as full, patch.object(build.tables, "has_code", return_value=False),
+              patch.object(build.status, "movements"), patch.object(build.debt, "devices", return_value=[])):
+            build.main(["--fast", "terrain"])
+            image.select(["--image", "editor"])
+            build.main(["--fast", "terrain"])
+            full.assert_not_called()
+            self.assertEqual([call.args[0] for call in make.call_args_list], [["terrain"], ["terrain"]])
+
+    def test_placements_are_checked_after_claims_and_before_scores(self):
+        image.select(["--image", "editor"])
+        steps = []
+        with (patch.object(build.claim_comments, "main", return_value=0), patch.object(build.configure, "configure"),
+              patch.object(build, "ninja", side_effect=lambda graph, targets: steps.extend(targets)),
+              patch.object(build.placements, "main", side_effect=lambda args: steps.extend(args)),
+              patch.object(build.status, "summary", return_value=0)):
+            build.main([])
+            build.main(["--write-placements"])
+        self.assertEqual(steps, ["placements-inputs", "--check", "all", "placements-inputs", "--write", "all"])
+
+    def test_editor_scores_replace_only_their_own_block(self):
+        path = self.root / "README.md"
+        path.write_text("before\n<!-- editor-match-score:start -->\nold\n<!-- editor-match-score:end -->\nafter\n")
+        total = page.Total(3, 10, {"max": 2, "cur": 1}, 8, {"max": 86.0, "cur": 70.0})
+        with patch.object(page, "ROOT", self.root):
+            self.assertTrue(page.write_image("editor", total))
+            self.assertFalse(page.write_image("editor", total))
+            text = path.read_text()
+            self.assertTrue(text.startswith("before\n<!-- editor-match-score:start -->"))
+            self.assertTrue(text.endswith("<!-- editor-match-score:end -->\nafter\n"))
+            self.assertIn("2 / 3", text)
+            self.assertIn("1 / 3", text)
+            with self.assertRaises(SystemExit):
+                page.write_image("another", total)
+            self.assertEqual(path.read_text(), text)

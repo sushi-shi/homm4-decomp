@@ -9,7 +9,7 @@ every process that the command starts, as $HOMM4_IMAGE.
     imported names      config/symbols/             config/symbols/KEY/
     units and flags     config/units.toml           config/units.KEY.toml
     ledger              config/match_baseline.tsv   config/match_baseline.KEY.tsv
-    made by a build     build/{gen,objdiff,...}     build/KEY/{gen,objdiff,...}
+    made by a build     build/{gen,objdiff,vc6,...} build/KEY/{gen,objdiff,vc6,...}
     graph               build.ninja                 build/KEY/build.ninja
 
 `path` spells one of the game's paths for the selected image, and returns the game's unchanged: so nothing that the game's build
@@ -30,7 +30,8 @@ GAME = "game"
 GAME_PIN = "retail"
 _ROOT = Path(__file__).resolve().parents[3]
 #: Folders that every image has for itself.
-_FOLDERS = ("build/gen", "build/objdiff", "build/delink", "build/pdb", "build/link", "config/retail", "config/symbols")
+_FOLDERS = ("build/gen", "build/objdiff", "build/delink", "build/pdb", "build/link", "build/debug", "build/vc6",
+            "config/retail", "config/symbols")
 #: Files that every image has for itself: the name of the image stands in front of the suffix.
 _FILES = ("config/units.toml", "config/match_baseline.tsv", "config/link_state.tsv")
 #: Files of the root and of build/ that go into the image's folder there.

@@ -383,11 +383,15 @@ def read() -> dict[tuple[str, str], tuple[int, int, str]]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 placements", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--write", action="store_true", help="replace the table")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true", help="replace the table")
+    mode.add_argument("--check", action="store_true", help="require every unit and compare the table without writing")
     args = parser.parse_args(argv)
     if image.IS_GAME:
         raise SystemExit("[placements] the game's sources name their addresses themselves: use --image KEY")
     units = [unit for unit in sources() if (cc.BASE / f"{unit}.obj").is_file()]
+    if args.check and len(units) != len(sources()):
+        raise SystemExit(f"[placements] missing objects: run `homm4 --image {image.KEY} build` first")
     placer = place(units)
     rows = placer.rows()
     functions = [row for row in rows if row[2] == "function"]
@@ -404,10 +408,14 @@ def main(argv: list[str] | None = None) -> int:
         kept = list({(row[4], row[3]): row for row in rest if (row[4], row[3]) not in fresh}.values())
         print(f"[placements] not every unit is compiled here: {len(kept):,} rows of the table stay, {len(rows):,} are laid over it")
         rows = sorted([*kept, *rows])
+    header = ["rva", "size", "kind", "name", "unit", "evidence"]
+    rendered = [(f"{rva:#x}", f"{size:#x}", kind, name, unit, evidence) for rva, size, kind, name, unit, evidence in rows]
     if args.write:
-        tsv.write(TABLE, ["rva", "size", "kind", "name", "unit", "evidence"],
-                  ((f"{rva:#x}", f"{size:#x}", kind, name, unit, evidence) for rva, size, kind, name, unit, evidence in rows),
+        tsv.write(TABLE, header, rendered,
                   f"Written by `homm4 --image {image.KEY} placements --write` from our objects and the census. Do not edit.")
+    elif args.check and rendered != [tuple(row[key] for key in header) for row in tables.rows(TABLE)]:
+        raise SystemExit(f"[placements] {TABLE.relative_to(ROOT)} is stale. "
+                         f"Run `homm4 --image {image.KEY} build --write-placements` to refresh it.")
     return 0
 
 

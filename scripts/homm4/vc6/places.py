@@ -10,20 +10,19 @@ from __future__ import annotations
 import argparse
 import hashlib
 import re
-import struct
 import tomllib
 from collections import Counter
-from dataclasses import astuple, dataclass, fields
+from dataclasses import dataclass, fields
 from functools import cache
 from pathlib import Path
 
 from homm4.core import pe as pe_module
-from homm4.core import tsv
+from homm4.core import image, tsv
 from homm4.core.pe import Pe
 from homm4.core.project import ROOT, find_ci, toolchain
 from homm4.vc6 import match
 
-CONFIG, OUT = ROOT / "config/vc6", ROOT / "build/vc6"
+CONFIG, OUT = ROOT / "config/vc6", ROOT / image.path("build/vc6")
 SPEC = tomllib.loads((CONFIG / "builds.toml").read_text())
 KINDS = {"function", "site", "hook", "constant", "data", "dword"}
 JUMP = 5                # the bytes of the jump that a hook writes

@@ -1,6 +1,7 @@
 """homm4 init - prepare this checkout: programs, Wine prefix, a proof that it compiles.
 
-    homm4 init [--exe FILE] [--chs-exe FILE] [--cht-exe FILE] [--force]
+    homm4 init [--exe FILE] [--editor-exe FILE] [--chs-exe FILE] [--cht-exe FILE] [--force]
+    homm4 --image editor init --exe FILE
 
 1. Copies each program of config/project.toml [inputs] to build/orig/ after
    checking size and SHA-256. The option, then its environment variable, then
@@ -27,8 +28,8 @@ import struct
 import sys
 from pathlib import Path
 
-from homm4.core import wine
-from homm4.core.project import ROOT, SPEC, find_ci, toolchain
+from homm4.core import image, wine
+from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
 
 
 #: What stands in front of the version in the resources of a program.
@@ -39,11 +40,11 @@ def log(message: str) -> None:
     print(f"[init] {message}", flush=True)
 
 
-def stage(row: dict, given: str | None) -> None:
+def stage(row: dict, given: str | None, *, required: bool = False) -> None:
     target = ROOT / row["path"]
     source = given or os.environ.get(row["env"]) or (target if target.is_file() else None)
     if source is None:
-        if row.get("optional"):
+        if row.get("optional") and not required:
             return
         raise SystemExit(f"[init] {row['name']}: give {row['option']} FILE or set {row['env']}")
     data = Path(source).expanduser().read_bytes()
@@ -118,17 +119,22 @@ def prove(compiler: str, row: dict) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="homm4 init", description=__doc__.splitlines()[0])
-    for key, row in SPEC["inputs"].items():
-        parser.add_argument(row["option"], dest=key, metavar="FILE", help=row["name"])
+    command = "homm4" if image.IS_GAME else f"homm4 --image {image.KEY}"
+    parser = argparse.ArgumentParser(prog=f"{command} init", description=__doc__.splitlines()[0])
+    inputs = SPEC["inputs"] if image.IS_GAME else {image.KEY: image.pin()}
+    for key, row in inputs.items():
+        options = [row["option"]] if image.IS_GAME else ["--exe", row["option"]]
+        parser.add_argument(*options, dest=key, metavar="FILE", help=f"{row['name']} (${row['env']})")
     parser.add_argument("--force", action="store_true", help="create the Wine prefix again")
     args = vars(parser.parse_args(argv))
-    for key, row in SPEC["inputs"].items():
-        stage(row, args[key])
+    for key, row in inputs.items():
+        stage(row, args[key], required=not image.IS_GAME)
     create_prefix(args["force"])
+    needed = {source.compiler for source in sources().values()} if not image.IS_GAME else None
     for compiler, row in SPEC["toolchain"]["compilers"].items():
-        prove(compiler, row)
-    log("done. Next: `homm4 build --fast UNIT`, for example abbreviate_number")
+        if needed is None or compiler in needed:
+            prove(compiler, row)
+    log(f"done. Next: `{command} build --fast UNIT`")
     return 0
 
 

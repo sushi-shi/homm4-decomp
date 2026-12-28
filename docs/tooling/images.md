@@ -5,22 +5,77 @@ sources and its own. Each program is an **image**. The game is the default image
 `config/project.toml` with `image = "KEY"`:
 
 ```sh
-homm4 --image editor build --fast terrain
-homm4 --image editor placements --write
-homm4 --image editor census --write
+homm4 --image editor init --exe /path/to/campaign_editor.exe
+homm4 --image editor build --fast listbox_with_delete_handler
+homm4 --image editor sema diff 0x005cb000 --summary
+homm4 --image editor status functions --unit listbox_with_delete_handler
 ```
 
 `--image KEY` stands in front of the command. It sets `HOMM4_IMAGE`, which every step of the build inherits (`homm4.core.image`).
-Without it every command works on the game as before, and writes what it wrote before. The commands that know another image are
-`configure`, `build`, `status`, `sema`, `cc`, `claims`, `model`, `delink`, `normalize`, `report`, `census`, `link-view`,
-`placements` and `library-objects`; the others read tables that only the game has, and refuse. Of `sema` the views `diff`,
-`disasm`, `read`, `find`, `xref` and `rva` work; a function that nothing of ours claims yet appears there with its name from
-`config/symbols/<image>/` and the tier of that name. The other views need a debug build, which only the game has.
+The game is the default for a single command. A full `homm4 build` without a selection runs all images.
+The commands that know another image are `init`, `configure`, `build`, `status`, `sema`, `vc6`, `cc`, `claims`,
+`model`, `delink`, `normalize`, `report`, `census`, `link-view`, `placements` and `library-objects`.
+The `sema` commands `diff`, `disasm`, `read`, `find`, `xref` and `rva` show unclaimed functions
+with their names and evidence tiers from `config/symbols/<image>/`. The other views use the game's
+debug build. Use `vc6 predict-inline`, `states`, `flow` and `registers` for the editor's functions.
+The compiler tables for `costs`, `symbols` and `check` belong to the game.
+
+`homm4 second-target --editor` remains a [game research command](../matching/second-target.md#the-campaign-editor-of-complete).
+It looks for shared code that the game's linker discarded. Choose `--image editor` for work
+on the editor itself.
 
 | Image | Program | Flags of its own objects |
 | --- | --- | --- |
 | `game` | `heroes4.exe` of Complete 3.0 | `/O2 /Ob2 /GX /GR /MT`, precompiled header |
 | `editor` | `campaign_editor.exe` of Complete 3.0 | `/O2 /Ob2 /GX /GR /MT /Gr`, no precompiled header in the sources it shares with the game |
+
+## Choosing what to build
+
+The editor can be the only installed program. Its `init` takes `--exe FILE`,
+`$HOMM4_EDITOR_EXE` or the previously staged copy in that order. It checks the
+size and SHA-256 in [project.toml](../../config/project.toml) and tries the
+editor's compiler. The VC6 SP5 toolchain includes MFC. To set up both images,
+give `homm4 init` the game with `--exe` and the editor with `--editor-exe`.
+`homm4 worktree new` takes the editor from `$HOMM4_EDITOR_EXE` or the staged
+copy and configures a separate graph for it.
+
+Use `--fast` for work on a function. It compares the named units in one image
+and leaves the ledgers alone. When editing a shared file, compare both versions
+of the affected unit.
+
+```sh
+homm4 --image game build --fast terrain
+homm4 --image editor build --fast terrain
+```
+
+For a full comparison choose one of the following commands.
+
+| Command | Programs |
+| --- | --- |
+| `homm4 build` | Game, then each pinned editor in a separate process |
+| `homm4 build --skip-image editor` | Game, naming the skipped editor in the summary |
+| `homm4 --image game build` | Game alone |
+| `homm4 --image editor build` | Editor alone |
+
+The full build checks all selected inputs before compiling the game. A missing
+or incorrect executable stops it. A failure in either image fails the command.
+Each editor build compiles the objects, reads the source claims, checks the
+placements table and then compares the functions. Use `--write-placements` on
+a full build to refresh that table instead of checking it. None of these
+commands banks scores. The editor's link is still [in progress](../todos/editor-image.md).
+
+To run those stages separately, use the graph in the editor's own directory.
+`objects` stops after compilation. `placements-inputs` also makes the editor's
+claims and the view of its executable needed by `placements`.
+
+```sh
+homm4 --image editor configure
+ninja -f build/editor/build.ninja -j6 placements-inputs
+homm4 --image editor placements --check
+ninja -f build/editor/build.ninja -j6 all
+homm4 --image editor status check
+homm4 --image editor status update --write-readme
+```
 
 ## Where an image keeps its state
 
@@ -31,15 +86,17 @@ Without it every command works on the game as before, and writes what it wrote b
 | Units and flags | `config/units.toml` | `config/units.<image>.toml` |
 | Ledger of the scores | `config/match_baseline.tsv` | `config/match_baseline.<image>.tsv` |
 | State of the link | `config/link_state.tsv` | `config/link_state.<image>.tsv` |
-| What the build makes | `build/{gen,objdiff,delink,pdb,link}` | `build/<image>/{gen,objdiff,delink,pdb,link}` |
+| What the build makes | `build/{gen,objdiff,delink,pdb,link,debug,vc6}` | `build/<image>/{gen,objdiff,delink,pdb,link,debug,vc6}` |
+| Published scores | `docs/scores.md` | `<image>-match-score` block in `README.md` |
 | Graph of the build | `build.ninja`, `build/fast.ninja` | `build/<image>/build.ninja`, `build/<image>/fast.ninja` |
 | Folder that the compiler sees | `C:\Work\game` | the `folder` of its row: `C:\Work\campaign_editor` |
 
 The compilers, the Wine prefix and the programs under `build/orig/` are shared. `homm4.core.image.path()` turns a path of the
 game into the one of the selected image, and returns it unchanged for the game. A table that somebody keeps by hand or imports
 (`names.tsv`, `unit-names.tsv`, `folds.tsv`, `post-link-edits.tsv`, `source-times.tsv`, the tables of `config/symbols/`) may be
-absent in another image and is then empty. The pages of the scores are the game's; `homm4 --image editor status update` writes
-the editor's ledger alone.
+absent in another image and is then empty. `homm4 --image editor status update` writes
+the editor's ledger alone. Add `--write-readme` to update the editor's block as well. The game's
+score and open-function pages stay unchanged.
 
 ## Sources
 
@@ -67,7 +124,8 @@ The claims of a shared source take their addresses from this table, and the mode
 our names at one address are a function that LINK folded: the first is the name, the others are folds. A name that would have two
 addresses has none.
 
-The table is derived, so the order is: build the units, write the table, build again. In a checkout that has not compiled every
+For a targeted change, build the units, write the table with `homm4 --image editor placements --write`, then build those units again.
+In a checkout that has not compiled every
 unit, `--write` lays its rows over the table and removes none; the whole table is written where all objects are. At a conflict of
 a merge take either side and write it again. Read the scores with this in mind: a
 variable that a single field refers to has its address from that field, so the field cannot differ. A function is compared byte

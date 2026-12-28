@@ -13,6 +13,7 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 from dataclasses import dataclass
+from pathlib import Path
 
 from homm4.cleanliness import levers
 from homm4.core import tables, tsv
@@ -75,7 +76,10 @@ def totals(rows: dict[int, Row]) -> tuple[Total, dict[str, Total], dict[str, Tot
 def table(align: str, *rows: tuple[str, ...]) -> list[str]:
     """A Markdown table in columns. The first row is the head."""
     widths = [max(len(row[i]) for row in rows) for i in range(len(align))]
-    line = lambda row: "| " + " | ".join(cell.rjust(w) if a == "r" else cell.ljust(w) for cell, w, a in zip(row, widths, align)) + " |"
+
+    def line(row: tuple[str, ...]) -> str:
+        return "| " + " | ".join(cell.rjust(w) if a == "r" else cell.ljust(w) for cell, w, a in zip(row, widths, align)) + " |"
+
     rule = "| " + " | ".join("-" * (w - 1) + ":" if a == "r" else ":" + "-" * (w - 1) for w, a in zip(widths, align)) + " |"
     return [line(rows[0]), rule, *map(line, rows[1:])]
 
@@ -84,8 +88,13 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
     """(the line above the details, the table inside them) about the linked program."""
     if state is None:
         return "not measured yet", []
-    share = lambda part: f"{percent(100.0 * part.same / part.bytes)}%" if part.bytes else "-"
-    pair = lambda there, here: f"{there:,} / {here:,}" + ("" if there == here else " (differs)")
+
+    def share(part) -> str:
+        return f"{percent(100.0 * part.same / part.bytes)}%" if part.bytes else "-"
+
+    def pair(there: int, here: int) -> str:
+        return f"{there:,} / {here:,}" + ("" if there == here else " (differs)")
+
     whole, differ = state.parts[-1], [f"`{p.name}`" for p in state.parts[:-1] if p.size != p.our_size or p.memory != p.our_memory]
     line = (f"{share(whole)} of the file identical to the original at the same offsets ({whole.same:,} / {whole.bytes:,} bytes; "
             + (f"sizes differ: {', '.join(differ)}" if differ else "all sizes equal") + f"), linked {state.linked}")
@@ -165,11 +174,24 @@ def block(rows: dict[int, Row], state: link_state.State | None) -> str:
         "</details>", "", END])
 
 
+def replace(path: Path, start: str, end: str, content: str) -> bool:
+    text = path.read_text()
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
+        raise SystemExit(f"[status] {path.name} needs one {start} followed by one {end}")
+    fresh = text[:text.index(start)] + content + text[text.index(end) + len(end):]
+    return tsv.write_if_changed(path, fresh.encode())
+
+
 def write(rows: dict[int, Row]) -> bool:
-    text = PAGE.read_text()
-    if text.count(START) != 1 or text.count(END) != 1:
-        raise SystemExit(f"[status] {PAGE.relative_to(ROOT)} needs one {START} and one {END}")
-    fresh = text[:text.index(START)] + block(rows, link_state.read()) + text[text.index(END) + len(END):]
-    if fresh != text:
-        PAGE.write_text(fresh)
-    return fresh != text
+    return replace(PAGE, START, END, block(rows, link_state.read()))
+
+
+def write_image(key: str, whole: Total) -> bool:
+    """Only the selected editor's block. Its ledger has no game link or library statistics."""
+    start, end = (f"<!-- {key}-match-score:{side} -->" for side in ("start", "end"))
+    content = "\n".join([start, "",
+        f"[Last checkpoint](config/match_baseline.{key}.tsv) for {whole.bytes:,} bytes of code.", "",
+        *table("lrr", ("Score", "Functions exact", "Weighted by size"),
+               *((title, f"{whole.exact[field]:,} / {whole.count:,}", f"{percent(whole.weighted[field])}%")
+                 for title, field in (("Per-function best (MAX)", "max"), ("Last build (CUR)", "cur")))), "", end])
+    return replace(ROOT / "README.md", start, end, content)

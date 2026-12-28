@@ -80,7 +80,8 @@ def graph(units: list[str]) -> str:
 
     ninja.comment("Written by `homm4 configure`; do not edit.")
     ninja.variable("builddir", "build" if image.IS_GAME else f"build/{image.KEY}")
-    chosen = "" if image.IS_GAME else f"{image.ENV}={image.KEY} "
+    # A graph names its own image even when ninja inherits the selection of a different one.
+    chosen = f"{image.ENV}={image.KEY} "
     for rule, module in STAGES.items():
         extra = {"depfile": f"{name(folder[rule])}/$unit.obj.d", "deps": "gcc"} if rule in folder else {}
         ninja.rule(rule, f"{chosen}PYTHONPATH=scripts python3 -m {module} $unit", description=f"{rule} $unit", restat=True, **extra)
@@ -123,6 +124,10 @@ def graph(units: list[str]) -> str:
               [cc.BASE / f"{unit}.obj", targets.RAW / f"{unit}.obj", model.OUTPUT, targets.FUNCLETS, tables.FUNCTIONS], unit)
         stage("report", [report.REPORT / f"{unit}.json"], pair, unit)
         ninja.build(unit, "phony", name(report.REPORT / f"{unit}.json"))
+    ninja.build("objects", "phony", [name(cc.BASE / f"{unit}.obj") for unit in units])
+    if not image.IS_GAME:
+        # Placements need the objects, the editor's own claims and the view of its original program.
+        ninja.build("placements-inputs", "phony", [name(claims.CLAIMS / f"{unit}.tsv") for unit in units])
     ninja.build("all", "phony", [*units, name(targets.FUNCLETS)])
     ninja.default("all")
     return text.getvalue()
@@ -135,7 +140,7 @@ def configure(fast: list[str] | None = None) -> Path:
                          + "\n  ".join(problems))
     known = {unit.unit for unit in tables.link_order()} | tables.vendor_units().keys()
     if strangers := [unit for unit in project.sources() if unit not in known]:
-        raise SystemExit(f"[configure] config/units.toml has units that link-order.tsv does not: {', '.join(strangers)}")
+        raise SystemExit(f"[configure] {project.MANIFEST.name} has units that link-order.tsv does not: {', '.join(strangers)}")
     if fast is None:
         units = list(project.sources())
         tsv.write_if_changed(OBJDIFF, (json.dumps({
@@ -143,7 +148,7 @@ def configure(fast: list[str] | None = None) -> Path:
             "units": [report.entry(unit) for unit in units if tables.has_code(unit)]}, indent=2) + "\n").encode())
     else:
         if strangers := [unit for unit in fast if unit not in project.sources()]:
-            raise SystemExit(f"[configure] config/units.toml has no unit {', '.join(strangers)}")
+            raise SystemExit(f"[configure] {project.MANIFEST.name} has no unit {', '.join(strangers)}")
         units = [unit for unit in project.sources() if unit in fast]
     path = GRAPH if fast is None else FAST
     tsv.write_if_changed(path, graph(units).encode())

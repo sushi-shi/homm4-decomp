@@ -11,6 +11,26 @@ namespaces).
 
 ## Where it stands
 
+The map window, the obelisk dialog, hero attributes and map sizes now have their own sources.
+The following comparisons cover the script editor. Each row is a separate VC6 result for that
+unit, including the addresses of calls and data.
+
+| Unit | Functions exact |
+| --- | ---: |
+| `editor_script_expression_subtypes` | 179 / 179 |
+| `editor_script_target_names` | 5 / 5 |
+| `editor_script_action_subtypes` | 269 / 269 |
+| `create_script_expression` | 782 / 782 |
+| `create_script_action` | 855 / 855 |
+
+Use the [ledger](../../config/match_baseline.editor.tsv) for the last checkpoint and
+`homm4 --image editor status functions --unit UNIT --non-exact` after building a unit.
+
+### Earlier inventory
+
+The following counts predate the map window and the script dialogs. They describe the
+starting point of that work. The group tables further down are the inventory of addresses.
+
 On 28 December 2026 11,244 of 14,161 functions were exact, 80.14% of the code: 2,862 in the units shared with the game, 8,382 in the
 editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`, one short function for each.
 
@@ -37,21 +57,17 @@ original shows, build the whole game after it, and do not choose a spelling for 
 
 ## How to go on
 
-1. **Set up.** `homm4 init --editor-exe FILE` with the `campaign_editor.exe` of Complete 3.0, then `homm4 --image editor build`
-   once. After that `homm4 --image editor build --fast UNIT` is enough. [Steps for an own unit](../tooling/images.md).
+1. **Set up.** Run `homm4 --image editor init --exe FILE` with the `campaign_editor.exe` of Complete 3.0,
+   then `homm4 --image editor build --fast UNIT`. [Steps for an editor unit](../tooling/images.md).
 2. **Read a function.** `homm4 --image editor sema disasm 0xADDR` shows the editor's code with its names, `sema diff` ours beside
    it, `sema xref` the callers. The bases, tables and sizes of a class are in `config/retail/editor/classes.tsv`, the controls and
    members of a dialog in `dialogs.tsv` there.
 3. **Read [the leads](leads.md#the-campaign-editor)** before a new object: they say what was tried and what a class is known to hold.
 
-What is settled: the script events and their actions and expressions, the bases of the map objects, the factory function of a class
-with a string (the order in which the template's members are defined), the loops of `dialog_template_data`. The order from here:
-
-1. **The map objects**, small ones first; a dialog needs its map object in front of it.
-2. **The dialogs**, small ones first. `edit_gateway` shows the pattern of all of them.
-3. **The map window and the program with its document**, then the two large files of the script editor, which are mostly templates.
-4. **The link** can begin at any time: [its plan](editor-image.md) takes from the player's own file what has no source yet. The
-   toolkit, a bought library of 1,983 functions, [is a job of its own](objective-toolkit.md).
+The main work left is in the campaign document and its undo actions, the map window, the
+remaining controls and the unidentified objects. `edit_gateway` shows the pattern of a dialog
+that edits a map object. [The link](editor-image.md) and [Objective Toolkit](objective-toolkit.md)
+have their own plans.
 
 ## small own objects without templates
 

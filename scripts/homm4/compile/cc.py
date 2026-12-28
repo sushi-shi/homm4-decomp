@@ -28,7 +28,7 @@ from homm4.core import image, tables, tsv, wine
 from homm4.core.project import ROOT, directx, find_ci, includes, sources, toolchain, toolchain_includes
 
 BASE = ROOT / image.path("build/objdiff/base")
-DEBUG = ROOT / "build/debug"
+DEBUG = ROOT / image.path("build/debug")
 TIMES = ROOT / image.path("config/retail/source-times.tsv")
 #: The clock for a source whose own second is not known: 2002-12-24 00:00:00 UTC.
 CLOCK = 1040688000
@@ -163,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--debug", action="store_true", help="with the flags of the debug build")
     args = parser.parse_args(argv)
     if args.unit not in sources():
-        raise SystemExit(f"[cc] config/units.toml has no unit {args.unit}")
+        raise SystemExit(f"[cc] {image.path('config/units.toml')} has no unit {args.unit}")
     compile_unit(args.unit, args.debug)
     return 0
 

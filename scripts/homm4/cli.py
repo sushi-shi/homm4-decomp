@@ -19,7 +19,7 @@ GROUPS = (
         ("worktree",       "worktree",                 "create or remove a linked worktree",              "another checkout"),
     )),
     ("Matching", (
-        ("build",          "build.build",              "compile, compare and report scores",              "build/"),
+        ("build",          "build.build",              "all images, or --fast UNIT of the selected one",  "build/"),
         ("evidence",       "evidence",                 "everything we have about a function, in one pass", "build/"),
         ("sema",           "sema",                     "read-only navigation: diff, disasm, xref, ...",   "build/"),
         ("vc6",            "vc6",                      "compiler model: predict-inline, states, cb, ...", "build/vc6/"),
@@ -67,8 +67,8 @@ GROUPS = (
 )
 MODULES = {name: module for _, verbs in GROUPS for name, module, _, _ in verbs}
 #: The commands that work on any image (homm4.core.image). The others read tables that only the game has.
-IMAGES = {"configure", "build", "status", "cc", "claims", "model", "delink", "normalize", "report", "census", "link-view",
-          "placements", "library-objects", "sema"}
+IMAGES = {"init", "configure", "build", "status", "cc", "claims", "model", "delink", "normalize", "report", "census", "link-view",
+          "placements", "library-objects", "sema", "vc6"}
 #: An option that is a module of its own, because it needs layers behind that of its command.
 OPTIONS = {("order", "--states"): "vc6.order_states"}
 #: What homm3-decomp calls the same thing.

@@ -34,6 +34,7 @@ public:
 	std::auto_ptr<t_type> release();
 	bool                  unique() const;
 	t_shared_ptr&         operator=(t_type* ptr);
+	t_shared_ptr&         operator=(std::auto_ptr<t_type> ptr);
 	t_shared_ptr&         operator=(t_shared_ptr const& other);
 	t_type*               operator->() const;
 	t_type&               operator*() const;
@@ -126,6 +127,12 @@ t_shared_ptr<t_type>& t_shared_ptr<t_type>::operator=(t_type* ptr)
 		}
 	}
 	return *this;
+}
+
+template <class t_type>
+t_shared_ptr<t_type>& t_shared_ptr<t_type>::operator=(std::auto_ptr<t_type> ptr)
+{
+	return *this = ptr.release();
 }
 
 template <class t_type>

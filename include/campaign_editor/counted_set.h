@@ -10,10 +10,10 @@
 #include <functional>
 #include <map>
 
-template <class t_key, class t_less = std::less<t_key> >
+template <class t_key, class t_less = std::less<t_key>, class t_allocator = std::allocator<unsigned int> >
 class t_counted_set
 {
-	typedef std::map<t_key, unsigned int, t_less> t_map;
+	typedef std::map<t_key, unsigned int, t_less, t_allocator> t_map;
 
 public:
 	class const_iterator
@@ -49,6 +49,11 @@ public:
 		typename t_map::const_iterator m_iterator;
 	};
 
+	explicit t_counted_set(t_less const& less = t_less(), t_allocator const& allocator = t_allocator())
+		: m_map(less, allocator)
+	{
+	}
+
 	const_iterator begin() const
 	{
 		return m_map.begin();
@@ -61,27 +66,34 @@ public:
 	{
 		return m_map.end();
 	}
-	size_t erase(t_key const& key) // how many keys were found, as std::set has it
-	{
-		t_map::iterator iterator = m_map.find(key);
-
-		if (iterator == m_map.end())
-			return 0;
-		if (--iterator->second == 0)
-			m_map.erase(iterator);
-		return 1;
-	}
-	std::pair<const_iterator, bool> insert(t_key const& key)
-	{
-		std::pair<t_map::iterator, bool> result = m_map.insert(std::make_pair(key, 1));
-
-		if (!result.second)
-			++result.first->second;
-		return std::make_pair(const_iterator(result.first), true);
-	}
+	size_t                          erase(t_key const& key); // how many keys were found, as std::set has it
+	std::pair<const_iterator, bool> insert(t_key const& key);
 
 private:
 	t_map m_map;
 };
+
+template <class t_key, class t_less, class t_allocator>
+size_t t_counted_set<t_key, t_less, t_allocator>::erase(t_key const& key)
+{
+	t_map::iterator iterator = m_map.find(key);
+
+	if (iterator == m_map.end())
+		return 0;
+	if (--iterator->second == 0)
+		m_map.erase(iterator);
+	return 1;
+}
+
+template <class t_key, class t_less, class t_allocator>
+std::pair<t_counted_set<t_key, t_less, t_allocator>::const_iterator, bool>
+t_counted_set<t_key, t_less, t_allocator>::insert(t_key const& key)
+{
+	std::pair<t_map::iterator, bool> result = m_map.insert(std::make_pair(key, 1));
+
+	if (!result.second)
+		++result.first->second;
+	return std::make_pair(const_iterator(result.first), true);
+}
 
 #endif

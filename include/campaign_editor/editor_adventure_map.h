@@ -34,31 +34,33 @@
 #include "skill_set.h"
 #include "spell.h"
 #include "spell_ai_importance_map.h"
+#include "text_tag.h"
 #include "town_type.h"
+#include "vector_set.h"
 
 class t_editor_adv_object;
 
-// A tile also counts the objects that nobody can walk through.
+// A tile also counts the objects that stand on it with a cell that has to be flat.
 class t_editor_adventure_tile : public t_abstract_adventure_tile
 {
 public:
 	t_editor_adventure_tile()
-		: m_blocking_object_count(0)
+		: m_covering_object_count(0)
 	{
 	}
 
-	void add_blocking_object()
+	void add_covering_object()
 	{
-		++m_blocking_object_count;
+		++m_covering_object_count;
 	}
 	bool is_blocked() const; // by an object or by its ground
-	void remove_blocking_object()
+	void remove_covering_object()
 	{
-		--m_blocking_object_count;
+		--m_covering_object_count;
 	}
 
 private:
-	int m_blocking_object_count;
+	int m_covering_object_count;
 }; // SIZE(t_editor_adventure_tile, 0x10)
 
 // A player of the map. The players are there because objects belong to them.
@@ -95,7 +97,7 @@ public:
 	{
 	};
 
-	// The map belongs to a campaign that a later editor wrote.
+	// The map needs an addition to the game that is not there.
 	class t_unsupported_campaign_version : public std::exception
 	{
 	public:
@@ -118,6 +120,7 @@ public:
 	typedef std::vector<t_editor_global_timed_event>       t_timed_event_list;
 	typedef std::vector<t_editor_global_triggerable_event> t_triggerable_event_list;
 	typedef std::bitset<k_spell_count>                     t_spell_set;
+	typedef t_vector_set<int>                              t_object_id_set;
 
 	class t_impl; // only the source knows it
 
@@ -138,7 +141,7 @@ public:
 	void enable_standard_victory_condition(bool enabled);
 	void erase_obstacle_area();
 	void erase_previous_obstacle_area();
-	void export_text(std::ostream& stream, std::string const& prefix) const;
+	void export_text(std::ostream& stream, t_text_tag tag) const;
 	void float_object(int object_id); // takes it off the tiles until it is moved or sinks again
 
 	t_artifact_set const&               get_allowed_artifacts() const;
@@ -183,7 +186,7 @@ public:
 	virtual t_abstract_adv_object const&            get_object(int object_id) const;
 	virtual t_level_map_point_2d                    get_object_pos(int object_id) const;
 	virtual int                                     get_prev_object_id(int object_id) const;
-	std::vector<int> const&                         get_recorded_obstacles() const;
+	t_object_id_set const&                          get_recorded_obstacles() const;
 	t_spell_ai_importance_map const&                get_scroll_ai_importance_map() const;
 	virtual t_shroud_transition_map*                get_shroud_transition_map_ptr(int team)
 	{
@@ -209,7 +212,7 @@ public:
 	bool         has_obstacle_area() const;
 	bool         has_player_teams() const; // two players are allies
 	bool         has_previous_obstacle_area() const;
-	void         import_text(std::istream& stream); // throw( t_import_text_error )
+	void         import_text(std::istream& stream, t_text_tag tag); // throw( t_import_text_error )
 	virtual bool is_floating(int object_id) const;
 	bool         is_in_obstacle_area(t_level_map_point_2d const& point) const;
 	bool         is_map_name_set() const;
@@ -219,7 +222,7 @@ public:
 	void         keep_obstacle_area(); // as the previous one, for another try at filling it
 	void         move_object(int object_id, t_level_map_point_2d const& pos);
 	int          place_object(std::auto_ptr<t_editor_adv_object> object, t_level_map_point_2d const& pos);
-	void         record_obstacles(std::vector<int> const& object_ids);
+	void         record_obstacles(t_object_id_set const& object_ids);
 	std::auto_ptr<t_editor_adv_object> remove_object(int object_id);
 	void                               remove_player(t_player_color color);
 	std::auto_ptr<t_editor_adv_object> replace_object(int object_id, std::auto_ptr<t_editor_adv_object> object);
@@ -263,7 +266,8 @@ protected:
 	virtual void unstamp_object(int object_id);
 
 private:
-	void read(std::streambuf& stream, int version, std::string const& name);
+	t_editor_adventure_tile& get_editor_tile(t_level_map_point_2d const& point);
+	void                     read(std::streambuf& stream, int version, std::string const& name);
 
 	t_copy_on_write_ptr<t_impl> m_impl;
 }; // SIZE(t_editor_adventure_map, 0xc)

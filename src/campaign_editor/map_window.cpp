@@ -24,6 +24,7 @@
 #include "editor_clipboard.h"
 #include "editor_ownable_adv_object.h"
 #include "editor_system_adv_object.h"
+#include "enum_operators.h"
 #include "expansion_version_visitor.h"
 #include "footprint.h"
 #include "idle_processor.h"
@@ -200,10 +201,16 @@ namespace
 		{
 			return m_values.empty();
 		}
-		t_type pop();
-		void   push(t_type const& value);
-		void   sift_up(unsigned index);
-		void   update(t_type const& value) // it comes earlier than before
+
+		t_type const& top() const
+		{
+			return m_values.front();
+		}
+
+		void pop();
+		void push(t_type const& value);
+		void sift_up(unsigned index);
+		void update(t_type const& value) // it comes earlier than before
 		{
 			sift_up(m_functor.get_index(value));
 		}
@@ -216,10 +223,8 @@ namespace
 	}; // SIZE(t_indexed_heap, 0x14)
 
 	template <class t_type, class t_functor>
-	t_type t_indexed_heap<t_type, t_functor>::pop()
+	void t_indexed_heap<t_type, t_functor>::pop()
 	{
-		t_type result = m_values.front();
-
 		m_functor.set_index(m_values.front(), -1);
 		m_values.front() = m_values.back();
 		m_values.pop_back();
@@ -228,7 +233,6 @@ namespace
 			m_functor.set_index(m_values.front(), 0);
 			sift_down(0);
 		}
-		return result;
 	}
 
 	template <class t_type, class t_functor>
@@ -259,11 +263,12 @@ namespace
 			{
 				if (m_functor(value, m_values[child]) && m_functor(value, m_values[right]))
 					break;
-				if (m_functor(m_values[right], m_values[child]))
-					child = right;
-				m_values[index] = m_values[child];
+
+				unsigned next = m_functor(m_values[right], m_values[child]) ? right : child;
+
+				m_values[index] = m_values[next];
 				m_functor.set_index(m_values[index], index);
-				index = child;
+				index = next;
 			}
 			else
 			{
@@ -946,7 +951,7 @@ namespace
 		{
 			t_map_point_2d point;
 
-			for (; point.column < k_table_size; ++point.column)
+			for (point.column = 0; point.column < k_table_size; ++point.column)
 			{
 				for (point.row = 0; point.row < k_table_size; ++point.row)
 				{
@@ -955,7 +960,11 @@ namespace
 			}
 			is_empty = false;
 		}
-		return table[absolute_value(offset.column)][absolute_value(offset.row)];
+		t_map_point_2d point;
+
+		point.column = absolute_value(offset.column);
+		point.row = absolute_value(offset.row);
+		return table[point.column][point.row];
 	}
 
 	// One of the two tiles beside an edge has an object on it. The ground has to stay flat there.
@@ -988,7 +997,7 @@ namespace
 	// The corners of all tiles that have to be flat below the object.
 	VA(0x005e5400, 0x2ee)
 	t_point_set get_footprint_vertices(t_editor_adventure_map const& adventure_map, t_editor_adv_object const& object,
-	                                   t_level_map_point_2d const& pos)
+	                                   t_map_point_2d const& pos)
 	{
 		t_footprint const& footprint = object.get_footprint();
 		t_map_point_2d     size = footprint.get_size();
@@ -1296,7 +1305,10 @@ int t_map_window::t_impl::compute_height_change(t_editor_adventure_map const& ad
 
 	while (!heap.empty())
 	{
-		t_map_point_2d       point(heap.pop());
+		t_map_point_2d point = heap.top();
+
+		heap.pop();
+
 		t_level_map_point_2d location(point, pos.level);
 		t_cell&              cell = get_cell(adventure_map, location);
 
@@ -1475,8 +1487,7 @@ void t_map_window::t_impl::center_on_object(int const& object_id)
 	t_screen_point pos = m_adventure_map.get_screen_point(m_adventure_map.get_object_pos(object_id));
 	t_screen_rect  view_rect = m_window.get_view_rect();
 
-	pos.x -= view_rect.width() / 2;
-	pos.y -= view_rect.height() / 2;
+	pos -= t_screen_point(view_rect.width() / 2, view_rect.height() / 2);
 	if (pos.x < 0)
 		pos.x = 0;
 	if (pos.x > m_adventure_map.get_view_size().x - view_rect.width())
@@ -1508,9 +1519,8 @@ t_height_map t_map_window::t_impl::get_height_changes(t_editor_adventure_map con
 		get_footprint_vertices(adventure_map, object, pos).swap(points);
 		for (point = points.begin(); point != points.end(); ++point)
 		{
-			t_map_point_2d       vertex(*point);
-			t_level_map_point_2d start(vertex, pos.level);
-			t_cell&              cell = get_cell(adventure_map, start);
+			t_map_point_2d vertex = *point;
+			t_cell&        cell = get_cell(adventure_map, t_level_map_point_2d(vertex, pos.level));
 
 			cell.new_height = height;
 			heap.push(vertex);
@@ -1521,9 +1531,11 @@ t_height_map t_map_window::t_impl::get_height_changes(t_editor_adventure_map con
 
 	while (!heap.empty())
 	{
-		t_map_point_2d       point(heap.pop());
-		t_level_map_point_2d location(point, pos.level);
-		t_cell&              cell = get_cell(adventure_map, location);
+		t_map_point_2d point = heap.top();
+
+		heap.pop();
+
+		t_cell& cell = get_cell(adventure_map, t_level_map_point_2d(point, pos.level));
 
 		if (cell.new_height != cell.height)
 		{
@@ -1540,8 +1552,7 @@ t_height_map t_map_window::t_impl::get_height_changes(t_editor_adventure_map con
 			if (!adventure_map.is_vertex_valid(neighbor))
 				continue;
 
-			t_level_map_point_2d next(neighbor, pos.level);
-			t_cell&              neighbor_cell = get_cell(adventure_map, next);
+			t_cell& neighbor_cell = get_cell(adventure_map, t_level_map_point_2d(neighbor, pos.level));
 
 			if (!neighbor_cell.is_open)
 				continue;
@@ -1654,7 +1665,7 @@ void t_map_window::t_impl::drag_elevation(int y)
 	{
 		for (offset.row = -size; offset.row <= size; offset.row++)
 		{
-			t_map_point_2d point = m_elevation_center + offset;
+			t_map_point_2d point(m_elevation_center + offset);
 
 			if (!m_adventure_map.is_vertex_valid(point))
 				continue;
@@ -1688,8 +1699,11 @@ void t_map_window::t_impl::drag_elevation(int y)
 
 	while (!heap.empty())
 	{
-		t_map_point_2d point = heap.pop();
-		t_cell&        cell = get_elevation_cell(point);
+		t_map_point_2d point = heap.top();
+
+		heap.pop();
+
+		t_cell& cell = get_elevation_cell(point);
 
 		if (cell.new_height != cell.height)
 		{
@@ -1702,9 +1716,10 @@ void t_map_window::t_impl::drag_elevation(int y)
 
 		if (m_height_change < 0)
 			height = -height;
-		for (int direction = 0; direction < k_direction_count; direction++)
+		for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 		{
-			t_map_point_2d neighbor = point + get_direction_offset(t_direction(direction));
+			t_map_point_2d const& direction_offset = get_direction_offset(direction);
+			t_map_point_2d        neighbor(point + direction_offset);
 
 			if (!m_adventure_map.is_vertex_valid(neighbor))
 				continue;
@@ -1719,7 +1734,8 @@ void t_map_window::t_impl::drag_elevation(int y)
 			if (m_height_change < 0)
 				neighbor_height = -neighbor_height;
 
-			int max_rise = get_max_rise(m_adventure_map, t_level_map_point_2d(point, level), direction);
+			t_level_map_point_2d location(point, level);
+			int                  max_rise = get_max_rise(m_adventure_map, location, direction);
 
 			if (height - neighbor_height <= max_rise)
 			{
@@ -1973,32 +1989,29 @@ void t_map_window::t_impl::move_object(int object_id, t_map_point_2d const& pos)
 		m_doc_body.move_object(m_map_id, object_id, new_pos);
 }
 
-namespace
-{
-	inline bool is_in_square(t_map_point_2d const& point, t_map_point_2d const& start, t_map_point_2d const& size)
-	{
-		return point.row >= start.row && point.row < start.row + size.row && point.column >= start.column
-		       && point.column < start.column + size.column;
-	}
-}
-
+// When the two squares overlap, redraw only the tiles outside the other square.
+//
+// Evidence: the two outside tests follow the row-first test in get_brush_pos, down to
+// the order of the four branches. Both compute the screen position before the quad.
 VA(0x005e9190, 0x62e)
 void t_map_window::t_impl::move_brush(t_map_point_2d const& pos)
 {
 	if (m_is_brush_shown)
 	{
-		CClientDC      dc(&m_window);
-		t_map_point_2d size = get_brush_size(s_brush_size);
+		CClientDC            dc(&m_window);
+		t_map_point_2d const size(get_brush_size(s_brush_size));
 
 		if (pos.row < m_brush_pos.row + size.row && m_brush_pos.row < pos.row + size.row
 		    && pos.column < m_brush_pos.column + size.column && m_brush_pos.column < pos.column + size.column)
 		{
-			// Only what the two places do not share is drawn, so the rest does not flicker.
 			t_screen_rect clip;
-			CRect         rect;
 
-			dc.GetClipBox(&rect);
-			clip = to_screen_rect(rect);
+			{
+				CRect clip_box;
+
+				dc.GetClipBox(&clip_box);
+				clip = to_screen_rect(clip_box);
+			}
 
 			CPen pen;
 
@@ -2006,32 +2019,50 @@ void t_map_window::t_impl::move_brush(t_map_point_2d const& pos)
 
 			t_dc_selection<CPen> selection(dc, &pen);
 			t_dc_drawing_mode    drawing_mode(dc, R2_XORPEN);
-			t_screen_point       old_origin = m_adventure_map.get_screen_point(m_brush_pos) - m_renderer->get_view_pos();
+			t_screen_point       old_origin(m_adventure_map.get_screen_point(m_brush_pos));
 
+			old_origin -= m_renderer->get_view_pos();
 			old_origin.x -= k_adventure_tile_width / 2;
 
-			t_screen_point new_origin = m_adventure_map.get_screen_point(pos) - m_renderer->get_view_pos();
+			t_screen_point new_origin(m_adventure_map.get_screen_point(pos));
 
+			new_origin -= m_renderer->get_view_pos();
 			new_origin.x -= k_adventure_tile_width / 2;
 
-			int            level = m_renderer->get_view_level();
+			int const      level = m_renderer->get_view_level();
 			t_map_point_2d offset;
 
 			for (offset.column = 0; offset.column < size.column; offset.column++)
 			{
 				for (offset.row = 0; offset.row < size.row; offset.row++)
 				{
-					t_map_point_2d old_tile = m_brush_pos + offset;
+					t_map_point_2d const old_tile(m_brush_pos + offset);
 
-					if (m_adventure_map.is_valid(old_tile) && !is_in_square(old_tile, pos, size))
-						draw_tile(dc, old_origin + get_tile_offset(offset), clip,
-						          get_vertex_heights(m_adventure_map, t_level_map_point_2d(old_tile, level)));
+					if (m_adventure_map.is_valid(old_tile))
+					{
+						if (old_tile.row < pos.row || old_tile.row >= pos.row + size.row
+						    || old_tile.column < pos.column || old_tile.column >= pos.column + size.column)
+						{
+							t_screen_point tile_pos(old_origin + get_tile_offset(offset));
+							t_quad<int>    heights(get_vertex_heights(m_adventure_map, t_level_map_point_2d(old_tile, level)));
 
-					t_map_point_2d new_tile = pos + offset;
+							draw_tile(dc, tile_pos, clip, heights);
+						}
+					}
 
-					if (m_adventure_map.is_valid(new_tile) && !is_in_square(new_tile, m_brush_pos, size))
-						draw_tile(dc, new_origin + get_tile_offset(offset), clip,
-						          get_vertex_heights(m_adventure_map, t_level_map_point_2d(new_tile, level)));
+					t_map_point_2d const new_tile(pos + offset);
+
+					if (m_adventure_map.is_valid(new_tile))
+					{
+						if (new_tile.row < m_brush_pos.row || new_tile.row >= m_brush_pos.row + size.row
+						    || new_tile.column < m_brush_pos.column || new_tile.column >= m_brush_pos.column + size.column)
+						{
+							t_screen_point tile_pos(new_origin + get_tile_offset(offset));
+							t_quad<int>    heights(get_vertex_heights(m_adventure_map, t_level_map_point_2d(new_tile, level)));
+
+							draw_tile(dc, tile_pos, clip, heights);
+						}
+					}
 				}
 			}
 		}
@@ -2407,13 +2438,25 @@ namespace
 	{
 	public:
 		t_limit_map(t_map_point_2d const& center, int distance)
-			: m_start(center - t_map_point_2d(distance, distance)), m_width(distance * 2 + 1), m_limits(m_width * m_width)
+			: m_start(center.row - distance, center.column - distance)
+			, m_width(distance * 2 + 1)
+			, m_limits(m_width * m_width)
 		{
 		}
 
 		t_limits& get(t_map_point_2d const& point)
 		{
 			return m_limits[get_index(point)];
+		}
+
+		t_limit& get_maximum(t_map_point_2d const& point)
+		{
+			return get(point).maximum;
+		}
+
+		t_limit& get_minimum(t_map_point_2d const& point)
+		{
+			return get(point).minimum;
 		}
 
 	private:
@@ -2434,15 +2477,15 @@ namespace
 
 		int get_index(t_map_point_2d const& point) const
 		{
-			return m_limits.get(point).maximum.heap_index;
+			return m_limits.get_maximum(point).heap_index;
 		}
 		void set_index(t_map_point_2d const& point, int index)
 		{
-			m_limits.get(point).maximum.heap_index = index;
+			m_limits.get_maximum(point).heap_index = index;
 		}
 		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
 		{
-			return m_limits.get(left).maximum.height < m_limits.get(right).maximum.height;
+			return m_limits.get_maximum(left).height < m_limits.get_maximum(right).height;
 		}
 
 	private:
@@ -2459,15 +2502,15 @@ namespace
 
 		int get_index(t_map_point_2d const& point) const
 		{
-			return m_limits.get(point).minimum.heap_index;
+			return m_limits.get_minimum(point).heap_index;
 		}
 		void set_index(t_map_point_2d const& point, int index)
 		{
-			m_limits.get(point).minimum.heap_index = index;
+			m_limits.get_minimum(point).heap_index = index;
 		}
 		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
 		{
-			return m_limits.get(left).minimum.height > m_limits.get(right).minimum.height;
+			return m_limits.get_minimum(left).height > m_limits.get_minimum(right).height;
 		}
 
 	private:
@@ -2564,7 +2607,10 @@ void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 	}
 	do
 	{
-		t_map_point_2d vertex = maximum_heap.pop();
+		t_map_point_2d vertex = maximum_heap.top();
+
+		maximum_heap.pop();
+
 		t_limit&       limit = limit_map.get(vertex).maximum;
 
 		m_cells.get(vertex).maximum = limit.height;
@@ -2597,7 +2643,10 @@ void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 	} while (!maximum_heap.empty());
 	do
 	{
-		t_map_point_2d vertex = minimum_heap.pop();
+		t_map_point_2d vertex = minimum_heap.top();
+
+		minimum_heap.pop();
+
 		t_limit&       limit = limit_map.get(vertex).minimum;
 
 		m_cells.get(vertex).minimum = limit.height;
@@ -2641,7 +2690,7 @@ namespace
 	VA(0x005eb520, 0x1f)
 	int t_limit_map::get_index(t_map_point_2d const& point) const
 	{
-		t_map_point_2d offset = point - m_start;
+		t_map_point_2d offset(point - m_start);
 
 		return offset.column * m_width + offset.row;
 	}

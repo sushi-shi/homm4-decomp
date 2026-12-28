@@ -111,14 +111,14 @@ t_vector_set<t_key, t_less, t_allocator>::find(t_key const& key) const
 	const_iterator stop = end();
 	const_iterator i = lower_bound(key);
 
-	return i == stop || !key_comp()(key, *i) ? i : stop;
+	if (i == stop || !key_comp()(key, *i))
+		return i;
+	return stop;
 }
 
-// Evidence: get_differing_points, which only the campaign editor has kept, wants this to cost 2
-// to 7 more than without the braces of the else; no function of the game decides it, in
-// Complete, the Chinese edition, 2.2, 1.1 or 1.0. Chosen for that, not proven: `!= false`
-// behind key_comp() would do as well. One bool set in front of the test, or two returns, fit
-// none of them.
+// Evidence: the editor's get_footprint_vertices expands three inserts, calls the
+// fourth and expands the set copy. Giving the else a block keeps that copy out of
+// line. With the local in lower_bound, get_differing_points also fits this form.
 template <class t_key, class t_less, class t_allocator>
 inline std::pair<t_vector_set<t_key, t_less, t_allocator>::iterator, bool>
 t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
@@ -134,9 +134,7 @@ t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
 		is_new = true;
 	}
 	else
-	{
 		is_new = false;
-	}
 	return std::pair<iterator, bool>(i, is_new);
 }
 

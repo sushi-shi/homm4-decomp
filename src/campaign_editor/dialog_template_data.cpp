@@ -631,7 +631,10 @@ static std::string::size_type find_mnemonic(std::string const& text)
 			break;
 
 		pos++;
-		if (isalnum(text[pos]))
+
+		char character = text[pos];
+
+		if (isalnum(character))
 			return pos;
 	}
 	return std::string::npos;

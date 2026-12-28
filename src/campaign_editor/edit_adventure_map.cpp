@@ -9,6 +9,8 @@
 #include "artifact_ai_importance_map.h"
 #include "artifact_properties.h"
 #include "artifact_set.h"
+#include "bitmap_group.h"
+#include "bitmap_group_cache.h"
 #include "bool_array.h"
 #include "ai_importance.h"
 #include "campaign_editor_strings.h"
@@ -35,18 +37,22 @@
 #include "listbox_with_delete_handler.h"
 #include "material_names.h"
 #include "mfc_control_item_insert_failure.h"
+#include "mfc_dc_state.h"
+#include "mfc_dib_section.h"
 #include "named_event_list_dialog.h"
 #include "obelisk_color_names.h"
 #include "owned_ptr.h"
 #include "player_color.h"
 #include "replace_keywords.h"
 #include "resource.h"
+#include "scenario_cut_scene_id.h"
 #include "script_context_type.h"
 #include "select_spell.h"
 #include "skill_properties.h"
 #include "skill_set.h"
 #include "spell_ai_importance_map.h"
 #include "spell_properties.h"
+#include "static_vector.h"
 #include "timed_event_list_dialog.h"
 #include "town_properties.h"
 #include "town_type.h"
@@ -346,7 +352,7 @@ namespace
 		t_editor_adventure_map&                                 m_map;
 		t_artifact_ai_importance_map                            m_artifacts;
 		t_dialog_template                                       m_template;
-		std::vector<t_artifact_ai_importance_listbox_index_ptr> m_indices; // of the lines of the list
+		std::vector<t_artifact_ai_importance_listbox_index_ptr> m_indices; // of the lines
 		bool                                                    m_changed;
 		t_spell_ai_importance_map                               m_parchments;
 		t_spell_ai_importance_map                               m_scrolls;
@@ -384,7 +390,7 @@ namespace
 
 		t_artifact_ai_importance_listbox_index_ptr index;
 
-		for (t_artifact_ai_importance_map::const_iterator i = m_artifacts.begin(); i != m_artifacts.end(); ++i)
+		for (t_artifact_ai_importance_map::const_iterator i = m_artifacts.begin(); i != m_artifacts.end(); i++)
 		{
 			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", get_artifact_type_name(i->first), "%importance",
 			                                    i->second == k_ai_importance_high ? k_ai_importance_high_str
@@ -401,7 +407,7 @@ namespace
 
 		if (!spell_parchment)
 			return;
-		for (t_spell_ai_importance_map::const_iterator j = m_parchments.begin(); j != m_parchments.end(); ++j)
+		for (t_spell_ai_importance_map::const_iterator j = m_parchments.begin(); j != m_parchments.end(); j++)
 		{
 			spell_parchment->set_spell(j->first);
 
@@ -420,16 +426,16 @@ namespace
 
 		if (!spell_scroll)
 			return;
-		for (t_spell_ai_importance_map::const_iterator k = m_scrolls.begin(); k != m_scrolls.end(); ++k)
+		for (j = m_scrolls.begin(); j != m_scrolls.end(); j++)
 		{
-			spell_scroll->set_spell(k->first);
+			spell_scroll->set_spell(j->first);
 
 			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", spell_scroll->get_name(), "%importance",
-			                                    k->second == k_ai_importance_high ? k_ai_importance_high_str
+			                                    j->second == k_ai_importance_high ? k_ai_importance_high_str
 			                                                                      : k_ai_importance_vital_str);
 
 			index = new t_artifact_ai_importance_listbox_index;
-			index->set_scroll(k->first);
+			index->set_scroll(j->first);
 			m_indices.push_back(index);
 			insert_item(m_artifact_list, text, m_indices.size() - 1);
 		}
@@ -448,7 +454,8 @@ namespace
 		index = m_indices[m_artifact_list.GetItemData(selection)];
 		if (index->get_type() == t_artifact_ai_importance_listbox_index::k_artifact)
 		{
-			t_artifact_ai_importance_map::iterator position = m_artifacts.find(index->get_artifact());
+			t_artifact_type                        artifact = index->get_artifact();
+			t_artifact_ai_importance_map::iterator position = m_artifacts.find(artifact);
 
 			if (position == m_artifacts.end())
 				return;
@@ -1019,8 +1026,9 @@ namespace
 		m_reward_list.set_delete_handler(bound_handler(*this, &t_obelisk_page::on_delete_clicked));
 		for (int color = 0; color < k_obelisk_color_count; color++)
 		{
-			t_editor_obelisk_data const& data = m_map.get_obelisk_data(static_cast<t_obelisk_color>(color));
-			unsigned                     number = 1;
+			t_editor_obelisk_data const& data
+				= static_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(static_cast<t_obelisk_color>(color));
+			unsigned number = 1;
 
 			m_has_custom_rewards[color] = data.has_custom_rewards();
 			for (t_editor_obelisk_data::t_reward_list::const_iterator reward = data.get_rewards().begin();
@@ -3146,22 +3154,648 @@ namespace
 	{
 		update_controls();
 	}
+
+	// The small picture of a cut scene, or a plain area without one. It keeps all
+	// pictures in its own size.
+	class t_cut_scene_image_static : public CStatic
+	{
+	public:
+		t_cut_scene_image_static() : m_image_id(k_scenario_cut_scene_image_count)
+		{
+		}
+
+		// k_scenario_cut_scene_image_count for none
+		void set_image(t_scenario_cut_scene_image_id id)
+		{
+			if (id != m_image_id)
+			{
+				m_image_id = id;
+				if (IsWindowEnabled())
+					Invalidate(FALSE);
+			}
+		}
+
+	protected:
+		virtual void PostNcDestroy();
+		afx_msg void OnEnable(BOOL bEnable);
+		afx_msg void OnPaint();
+		afx_msg void OnSize(UINT nType, int cx, int cy);
+		DECLARE_MESSAGE_MAP()
+
+	private:
+		void load_images();
+		void stretch_bitmap(CBitmap* source, CSize const& source_size, CBitmap* destination,
+		                    CSize const& destination_size);
+
+		t_scenario_cut_scene_image_id                                            m_image_id;
+		t_static_vector<t_owned_ptr<CBitmap>, k_scenario_cut_scene_image_count> m_images;
+	}; // SIZE(t_cut_scene_image_static, 0x168)
+
+	BEGIN_MESSAGE_MAP(t_cut_scene_image_static, CStatic)
+		ON_WM_ENABLE()
+		ON_WM_PAINT()
+		ON_WM_SIZE()
+	END_MESSAGE_MAP()
+
+	VA(0x004f40c0, 0x17d)
+	t_bitmap_group_cache& get_small_image(t_scenario_cut_scene_image_id id)
+	{
+		static t_owned_ptr<t_bitmap_group_cache> caches[k_scenario_cut_scene_image_count];
+		static bool                              initialized = false;
+
+		if (!initialized)
+		{
+			for (int i = 0; i < k_scenario_cut_scene_image_count; i++)
+			{
+				t_scenario_cut_scene_image_id image_id = static_cast<t_scenario_cut_scene_image_id>(i);
+
+				if (is_available(image_id))
+					caches[i].reset(new t_bitmap_group_cache("campaign_splashscreens.192x154." + get_resource_name(image_id)));
+			}
+			initialized = true;
+		}
+		return *caches[id];
+	}
+
+	inline CSize get_client_size(CWnd const& window)
+	{
+		CRect rect;
+
+		window.GetClientRect(&rect);
+		return CSize(rect.Width(), rect.Height());
+	}
+
+	VA(0x004f4270, 0x2e3)
+	void t_cut_scene_image_static::load_images()
+	{
+		CClientDC dc(this);
+		CSize     size = get_client_size(*this);
+
+		for (int i = 0; i < k_scenario_cut_scene_image_count; i++)
+		{
+			t_scenario_cut_scene_image_id id = static_cast<t_scenario_cut_scene_image_id>(i);
+
+			if (!is_available(id))
+				continue;
+
+			t_owned_ptr<CBitmap>         bitmap;
+			t_cached_ptr<t_bitmap_group> group = get_small_image(id).get();
+
+			if (group != 0 && !group->empty())
+			{
+				t_bitmap_layer const* layer = group->front().get();
+
+				if (layer != 0)
+				{
+					bitmap.reset(new CBitmap);
+					if (bitmap->CreateCompatibleBitmap(&dc, size.cx, size.cy))
+					{
+						CSize                             image_size(layer->get_width(), layer->get_height());
+						t_mfc_dib_section<unsigned short> image(image_size.cx, image_size.cy);
+
+						layer->draw_to(image);
+						stretch_bitmap(&image, image_size, bitmap.get(), size);
+					}
+					else
+						bitmap.reset();
+				}
+			}
+			m_images[i].swap(bitmap);
+		}
+	}
+
+	VA(0x004f4560, 0x1a)
+	void t_cut_scene_image_static::OnEnable(BOOL bEnable)
+	{
+		CStatic::OnEnable(bEnable);
+		Invalidate(FALSE);
+	}
+
+	VA(0x004f4580, 0x1b6)
+	void t_cut_scene_image_static::OnPaint()
+	{
+		CPaintDC dc(this);
+		CSize    size = get_client_size(*this);
+		bool     is_enabled = IsWindowEnabled() != 0;
+		CBitmap* bitmap;
+
+		if (is_enabled && m_image_id < k_scenario_cut_scene_image_count && (bitmap = m_images[m_image_id].get()) != 0)
+		{
+			CDC image_dc;
+
+			if (!image_dc.CreateCompatibleDC(&dc))
+				return;
+
+			t_dc_selection<CBitmap> selection(image_dc, bitmap);
+
+			dc.BitBlt(0, 0, size.cx, size.cy, &image_dc, 0, 0, SRCCOPY);
+		}
+		else
+		{
+			CBrush                 brush(GetSysColor(is_enabled ? COLOR_WINDOW : COLOR_BTNFACE));
+			t_dc_selection<CBrush> selection(dc, &brush);
+
+			dc.PatBlt(0, 0, size.cx, size.cy, PATCOPY);
+		}
+	}
+
+	VA(0x004f4740, 0x13)
+	void t_cut_scene_image_static::OnSize(UINT nType, int cx, int cy)
+	{
+		CStatic::OnSize(nType, cx, cy);
+		load_images();
+	}
+
+	VA(0x004f4760, 0x11)
+	void t_cut_scene_image_static::PostNcDestroy()
+	{
+		CStatic::PostNcDestroy();
+		load_images();
+	}
+
+	// Retail bug: the mode for stretching should be set, not the one for drawing. COLORONCOLOR is
+	// R2_MASKNOTPEN there, which changes nothing for a copy.
+	VA(0x004f4780, 0x1cf)
+	void t_cut_scene_image_static::stretch_bitmap(CBitmap* source, CSize const& source_size, CBitmap* destination,
+	                                              CSize const& destination_size)
+	{
+		CDC source_dc;
+		CDC destination_dc;
+
+		{
+			CClientDC dc(this);
+
+			if (!source_dc.CreateCompatibleDC(&dc) || !destination_dc.CreateCompatibleDC(&dc))
+				return;
+		}
+
+		t_dc_selection<CBitmap> source_selection(source_dc, source);
+		t_dc_selection<CBitmap> destination_selection(destination_dc, destination);
+		int                     old_mode = destination_dc.SetROP2(COLORONCOLOR);
+
+		destination_dc.StretchBlt(0, 0, destination_size.cx, destination_size.cy, &source_dc, 0, 0, source_size.cx,
+		                          source_size.cy, SRCCOPY);
+		destination_dc.SetROP2(old_mode);
+	}
+
+	// The scene in front of the map or after it: a picture, a voice and a text.
+	class t_cut_scene_info_page_base : public CPropertyPage
+	{
+	public:
+		t_cut_scene_info_page_base(t_editor_adventure_map& map, std::string const& title);
+
+		bool is_changed() const
+		{
+			return m_changed;
+		}
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual void OnOK();
+		virtual t_editor_scenario_cut_scene_info const* get_info(t_editor_adventure_map const& map) const = 0;
+		virtual void set_info(t_editor_adventure_map& map, std::auto_ptr<t_editor_scenario_cut_scene_info> info) const = 0;
+		afx_msg void on_enable_clicked();
+		afx_msg void on_image_changed();
+		DECLARE_MESSAGE_MAP()
+
+	private:
+		t_scenario_cut_scene_image_id get_image_id() const
+		{
+			int index = m_image_list.GetCurSel();
+
+			return static_cast<t_scenario_cut_scene_image_id>(m_image_list.GetItemData(index));
+		}
+		t_scenario_cut_scene_voice_over_id get_voice_over_id() const
+		{
+			int index = m_voice_over_box.GetCurSel();
+
+			return static_cast<t_scenario_cut_scene_voice_over_id>(m_voice_over_box.GetItemData(index));
+		}
+
+		t_editor_adventure_map&  m_map;
+		t_dialog_template        m_template;
+		bool                     m_changed;
+		bool                     m_is_enabled;
+		CButton                  m_enable_button;
+		CListBox                 m_image_list;
+		t_cut_scene_image_static m_image;
+		CComboBox                m_voice_over_box;
+		CEdit                    m_message_edit;
+	}; // SIZE(t_cut_scene_info_page_base, 0x2f0)
+
+	BEGIN_MESSAGE_MAP(t_cut_scene_info_page_base, CPropertyPage)
+		ON_BN_CLICKED(IDC_ENABLE_CUT_SCENE, on_enable_clicked)
+		ON_LBN_SELCHANGE(IDC_CUT_SCENE_IMAGE_LIST, on_image_changed)
+	END_MESSAGE_MAP()
+
+	VA(0x004f4960, 0x1b3)
+	t_cut_scene_info_page_base::t_cut_scene_info_page_base(t_editor_adventure_map& map, std::string const& title)
+		: m_map(map), m_changed(false)
+	{
+		t_dialog_template_data data(IDD_MAP_PROPERTIES_CUT_SCENE);
+
+		translate(data, "map_properties_cut_scene");
+		data.set_title(title);
+		data.create_template(m_template);
+		m_psp.dwFlags |= PSP_DLGINDIRECT;
+		m_psp.pResource = m_template.get();
+	}
+
+	VA(0x004f4c30, 0x67)
+	void t_cut_scene_info_page_base::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_ENABLE_CUT_SCENE, m_enable_button);
+		DDX_Control(pDX, IDC_CUT_SCENE_IMAGE_LIST, m_image_list);
+		DDX_Control(pDX, IDC_CUT_SCENE_IMAGE, m_image);
+		DDX_Control(pDX, IDC_CUT_SCENE_VOICE_OVER, m_voice_over_box);
+		DDX_Control(pDX, IDC_CUT_SCENE_MESSAGE, m_message_edit);
+	}
+
+	VA(0x004f4ca0, 0x1c1)
+	BOOL t_cut_scene_info_page_base::OnInitDialog()
+	{
+		m_changed = false;
+
+		t_editor_scenario_cut_scene_info const* info = get_info(m_map);
+
+		m_is_enabled = info != 0;
+
+		BOOL result = CPropertyPage::OnInitDialog();
+		int  i;
+
+		for (i = 0; i < k_scenario_cut_scene_image_count; i++)
+		{
+			t_scenario_cut_scene_image_id id = static_cast<t_scenario_cut_scene_image_id>(i);
+
+			if (is_available(id))
+				insert_item(m_image_list, ::get_name(id), id);
+		}
+		insert_item(m_voice_over_box, k_none_str, k_scenario_cut_scene_voice_over_none);
+		for (i = 0; i < k_scenario_cut_scene_voice_over_count; i++)
+		{
+			t_scenario_cut_scene_voice_over_id id = static_cast<t_scenario_cut_scene_voice_over_id>(i);
+
+			if (is_available(id))
+				insert_item(m_voice_over_box, ::get_name(id), id);
+		}
+		m_enable_button.SetCheck(m_is_enabled);
+		if (m_is_enabled)
+		{
+			select_item(m_image_list, info->get_image_id());
+			m_image.set_image(info->get_image_id());
+			select_item(m_voice_over_box, info->get_voice_over_id());
+			set_window_text(m_message_edit, add_carriage_returns(info->get_text()));
+		}
+		else
+		{
+			m_image_list.EnableWindow(FALSE);
+			m_image.EnableWindow(FALSE);
+			m_voice_over_box.EnableWindow(FALSE);
+			m_message_edit.EnableWindow(FALSE);
+		}
+		return result;
+	}
+
+	VA(0x004f4e70, 0x219)
+	void t_cut_scene_info_page_base::OnOK()
+	{
+		CPropertyPage::OnOK();
+
+		std::auto_ptr<t_editor_scenario_cut_scene_info> info;
+
+		if (m_is_enabled)
+			info = std::auto_ptr<t_editor_scenario_cut_scene_info>(new t_editor_scenario_cut_scene_info(
+				remove_carriage_returns(get_window_text(m_message_edit)), get_image_id(), get_voice_over_id()));
+
+		t_editor_scenario_cut_scene_info const* old_info = get_info(m_map);
+
+		if (old_info != 0 ? info.get() == 0 || *info != *old_info : info.get() != 0)
+			m_changed = true;
+		if (is_changed())
+			set_info(m_map, info);
+	}
+
+	VA(0x004f5090, 0x1ca)
+	void t_cut_scene_info_page_base::on_enable_clicked()
+	{
+		m_is_enabled = !m_is_enabled;
+		m_enable_button.SetCheck(m_is_enabled);
+		m_image_list.EnableWindow(m_is_enabled);
+		m_image.EnableWindow(m_is_enabled);
+		m_voice_over_box.EnableWindow(m_is_enabled);
+		m_message_edit.EnableWindow(m_is_enabled);
+		if (m_is_enabled)
+		{
+			m_image_list.SetCurSel(0);
+			m_image.set_image(static_cast<t_scenario_cut_scene_image_id>(m_image_list.GetItemData(0)));
+			m_voice_over_box.SetCurSel(0);
+		}
+		else
+		{
+			m_image_list.SetCurSel(-1);
+			m_image.set_image(k_scenario_cut_scene_image_count);
+			m_voice_over_box.SetCurSel(-1);
+			set_window_text(m_message_edit, std::string());
+		}
+	}
+
+	VA(0x004f5260, 0x5c)
+	void t_cut_scene_info_page_base::on_image_changed()
+	{
+		m_image.set_image(get_image_id());
+	}
+
+	class t_prologue_info_page : public t_cut_scene_info_page_base
+	{
+	public:
+		t_prologue_info_page(t_editor_adventure_map& map)
+			: t_cut_scene_info_page_base(map, k_adventure_map_prologue_page_title_str)
+		{
+		}
+
+	protected:
+		virtual t_editor_scenario_cut_scene_info const* get_info(t_editor_adventure_map const& map) const;
+		virtual void set_info(t_editor_adventure_map& map, std::auto_ptr<t_editor_scenario_cut_scene_info> info) const;
+	}; // SIZE(t_prologue_info_page, 0x2f0)
+
+	VA(0x004f53d0, 0xc)
+	t_editor_scenario_cut_scene_info const* t_prologue_info_page::get_info(t_editor_adventure_map const& map) const
+	{
+		return map.get_prologue();
+	}
+
+	VA(0x004f53e0, 0x50)
+	void t_prologue_info_page::set_info(t_editor_adventure_map&                         map,
+	                                    std::auto_ptr<t_editor_scenario_cut_scene_info> info) const
+	{
+		map.set_prologue(info);
+	}
+
+	class t_epilogue_info_page : public t_cut_scene_info_page_base
+	{
+	public:
+		t_epilogue_info_page(t_editor_adventure_map& map)
+			: t_cut_scene_info_page_base(map, k_adventure_map_epilogue_page_title_str)
+		{
+		}
+
+	protected:
+		virtual t_editor_scenario_cut_scene_info const* get_info(t_editor_adventure_map const& map) const;
+		virtual void set_info(t_editor_adventure_map& map, std::auto_ptr<t_editor_scenario_cut_scene_info> info) const;
+	}; // SIZE(t_epilogue_info_page, 0x2f0)
+
+	VA(0x004f5540, 0xc)
+	t_editor_scenario_cut_scene_info const* t_epilogue_info_page::get_info(t_editor_adventure_map const& map) const
+	{
+		return map.get_epilogue();
+	}
+
+	VA(0x004f5550, 0x50)
+	void t_epilogue_info_page::set_info(t_editor_adventure_map&                         map,
+	                                    std::auto_ptr<t_editor_scenario_cut_scene_info> info) const
+	{
+		map.set_epilogue(info);
+	}
+
+	// The artifacts that heroes can bring into the map from the one before it, and take
+	// with them into the next.
+	class t_carryover_artifacts_page : public CPropertyPage
+	{
+	public:
+		t_carryover_artifacts_page(t_editor_adventure_map& map);
+
+		bool is_changed() const
+		{
+			return m_changed;
+		}
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual void OnOK();
+
+	private:
+		t_dialog_template       m_template;
+		t_editor_adventure_map& m_map;
+		bool                    m_changed;
+		CCheckListBox           m_in_list;
+		CCheckListBox           m_out_list;
+	}; // SIZE(t_carryover_artifacts_page, 0x120)
+
+	VA(0x004f55a0, 0x14c)
+	t_carryover_artifacts_page::t_carryover_artifacts_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	{
+		create_dialog_template(IDD_MAP_PROPERTIES_CARRYOVER_ARTIFACTS, "carryover_artifacts_page", m_template);
+		m_psp.dwFlags |= PSP_DLGINDIRECT;
+		m_psp.pResource = m_template.get();
+	}
+
+	VA(0x004f5780, 0x31)
+	void t_carryover_artifacts_page::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_CARRYOVER_IN_ARTIFACTS, m_in_list);
+		DDX_Control(pDX, IDC_CARRYOVER_OUT_ARTIFACTS, m_out_list);
+	}
+
+	void fill_artifact_list(CCheckListBox& list, t_artifact_set const& artifacts);
+
+	VA(0x004f57c0, 0x47)
+	BOOL t_carryover_artifacts_page::OnInitDialog()
+	{
+		m_changed = false;
+
+		BOOL result = CPropertyPage::OnInitDialog();
+
+		fill_artifact_list(m_in_list, m_map.get_carryover_in_artifacts());
+		fill_artifact_list(m_out_list, m_map.get_carryover_out_artifacts());
+		return result;
+	}
+
+	inline t_artifact_set get_checked_artifacts(CCheckListBox& list)
+	{
+		t_artifact_set artifacts;
+		int            count = list.GetCount();
+
+		for (int i = 0; i < count; i++)
+		{
+			int artifact = list.GetItemData(i);
+
+			artifacts[artifact] = list.GetCheck(i) != 0;
+		}
+		return artifacts;
+	}
+
+	VA(0x004f5810, 0x21e)
+	void t_carryover_artifacts_page::OnOK()
+	{
+		CPropertyPage::OnOK();
+
+		t_artifact_set artifacts = get_checked_artifacts(m_in_list);
+
+		if (artifacts != m_map.get_carryover_in_artifacts())
+		{
+			m_changed = true;
+			m_map.set_carryover_in_artifacts(artifacts);
+		}
+		artifacts = get_checked_artifacts(m_out_list);
+		if (artifacts != m_map.get_carryover_out_artifacts())
+		{
+			m_changed = true;
+			m_map.set_carryover_out_artifacts(artifacts);
+		}
+	}
+
+	VA(0x004f5a30, 0x19a)
+	void fill_artifact_list(CCheckListBox& list, t_artifact_set const& artifacts)
+	{
+		for (int i = 0; i < k_artifact_type_count; i++)
+		{
+			t_artifact_type artifact = static_cast<t_artifact_type>(i);
+
+			if (!is_cut(artifact))
+			{
+				int index = insert_item(list, ::get_name(artifact, false), artifact);
+
+				list.SetCheck(index, artifacts.test(artifact));
+			}
+		}
+	}
+
+	// All pages. OK is off while the map has no name.
+	class t_map_properties_sheet : public CPropertySheet
+	{
+	public:
+		t_map_properties_sheet(CWnd* parent, t_editor_adventure_map& map, t_edit_script_context_info const& context,
+		                       bool has_carryover);
+		~t_map_properties_sheet();
+
+		bool is_changed() const;
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
+
+	private:
+		void on_name_entered();
+		void on_name_cleared();
+
+		t_owned_ptr<t_allowed_artifacts_page>       m_allowed_artifacts_page;
+		t_owned_ptr<t_allowed_heroes_page>          m_allowed_heroes_page;
+		t_owned_ptr<t_allowed_skills_page>          m_allowed_skills_page;
+		t_owned_ptr<t_allowed_spells_page>          m_allowed_spells_page;
+		t_owned_ptr<t_events_page>                  m_events_page;
+		t_owned_ptr<t_general_page>                 m_general_page;
+		t_owned_ptr<t_obelisk_page>                 m_obelisk_page;
+		t_owned_ptr<t_player_page>                  m_player_page;
+		t_owned_ptr<t_teams_page>                   m_teams_page;
+		t_owned_ptr<t_winloss_page>                 m_winloss_page;
+		t_owned_ptr<t_prologue_info_page>           m_prologue_page;
+		t_owned_ptr<t_epilogue_info_page>           m_epilogue_page;
+		t_owned_ptr<t_carryover_artifacts_page>     m_carryover_artifacts_page; // or null
+		t_owned_ptr<t_artifact_ai_importance_page>  m_artifact_ai_importance_page;
+		CButton                                     m_ok_button;
+		bool                                        m_name_is_empty;
+	}; // SIZE(t_map_properties_sheet, 0x100)
+
+	VA(0x004f5bd0, 0x4c0)
+	t_map_properties_sheet::t_map_properties_sheet(CWnd* parent, t_editor_adventure_map& map,
+	                                               t_edit_script_context_info const& context, bool has_carryover)
+		: CPropertySheet(k_map_properties_str.c_str(), parent),
+		  m_allowed_artifacts_page(new t_allowed_artifacts_page(map)),
+		  m_allowed_heroes_page(new t_allowed_heroes_page(map)),
+		  m_allowed_skills_page(new t_allowed_skills_page(map)),
+		  m_allowed_spells_page(new t_allowed_spells_page(map)),
+		  m_events_page(new t_events_page(map, context)),
+		  m_obelisk_page(new t_obelisk_page(map)),
+		  m_player_page(new t_player_page(map)),
+		  m_teams_page(new t_teams_page(map)),
+		  m_winloss_page(new t_winloss_page(map)),
+		  m_prologue_page(new t_prologue_info_page(map)),
+		  m_epilogue_page(new t_epilogue_info_page(map)),
+		  m_artifact_ai_importance_page(new t_artifact_ai_importance_page(map)),
+		  m_name_is_empty(false)
+	{
+		m_general_page.reset(new t_general_page(map, bound_handler(*this, &t_map_properties_sheet::on_name_entered),
+		                                        bound_handler(*this, &t_map_properties_sheet::on_name_cleared)));
+		if (has_carryover)
+			m_carryover_artifacts_page.reset(new t_carryover_artifacts_page(map));
+		m_psh.dwFlags |= PSH_NOAPPLYNOW;
+		AddPage(m_general_page.get());
+		AddPage(m_winloss_page.get());
+		AddPage(m_player_page.get());
+		AddPage(m_teams_page.get());
+		AddPage(m_events_page.get());
+		AddPage(m_obelisk_page.get());
+		AddPage(m_allowed_heroes_page.get());
+		AddPage(m_allowed_spells_page.get());
+		AddPage(m_allowed_skills_page.get());
+		AddPage(m_allowed_artifacts_page.get());
+		AddPage(m_prologue_page.get());
+		AddPage(m_epilogue_page.get());
+		AddPage(m_artifact_ai_importance_page.get());
+		if (m_carryover_artifacts_page.get() != 0)
+			AddPage(m_carryover_artifacts_page.get());
+	}
+
+	VA(0x004f60b0, 0x189)
+	t_map_properties_sheet::~t_map_properties_sheet()
+	{
+	}
+
+	VA(0x004f6240, 0x16)
+	void t_map_properties_sheet::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDOK, m_ok_button);
+	}
+
+	VA(0x004f6260, 0x105)
+	bool t_map_properties_sheet::is_changed() const
+	{
+		return m_events_page->is_changed() || m_obelisk_page->is_changed() || m_general_page->is_changed()
+		       || m_winloss_page->is_changed() || m_player_page->is_changed() || m_teams_page->is_changed()
+		       || m_allowed_heroes_page->is_changed() || m_allowed_spells_page->is_changed()
+		       || m_allowed_skills_page->is_changed() || m_allowed_artifacts_page->is_changed()
+		       || m_prologue_page->is_changed() || m_epilogue_page->is_changed()
+		       || m_artifact_ai_importance_page->is_changed()
+		       || (m_carryover_artifacts_page.get() != 0 && m_carryover_artifacts_page->is_changed());
+	}
+
+	VA(0x004f6370, 0x61)
+	BOOL t_map_properties_sheet::OnCommand(WPARAM wParam, LPARAM lParam)
+	{
+		if (LOWORD(wParam) == IDOK && HIWORD(wParam) == BN_CLICKED
+		    && (!m_winloss_page->validate(*this) || !m_player_page->validate(*this) || !m_obelisk_page->validate(*this)))
+			return TRUE;
+		return CPropertySheet::OnCommand(wParam, lParam);
+	}
+
+	VA(0x004f63e0, 0x1f)
+	void t_map_properties_sheet::on_name_entered()
+	{
+		if (m_name_is_empty)
+		{
+			m_name_is_empty = false;
+			m_ok_button.EnableWindow(TRUE);
+		}
+	}
+
+	VA(0x004f6400, 0x1f)
+	void t_map_properties_sheet::on_name_cleared()
+	{
+		if (!m_name_is_empty)
+		{
+			m_name_is_empty = true;
+			m_ok_button.EnableWindow(FALSE);
+		}
+	}
 }
 
-bool edit_adventure_map(CWnd* parent, t_editor_adventure_map& map, t_edit_script_context_info const& context)
+VA(0x004f6420, 0x8b)
+bool edit_adventure_map(CWnd* parent, t_editor_adventure_map& map, t_edit_script_context_info const& context,
+                        bool has_carryover)
 {
-	t_artifact_ai_importance_page* a = new t_artifact_ai_importance_page(map);
-	t_events_page*                 b = new t_events_page(map, context);
-	t_obelisk_page*                c = new t_obelisk_page(map);
-	t_general_page*                d = new t_general_page(map, t_handler(), t_handler());
-	t_winloss_page*                e = new t_winloss_page(map);
-	t_player_page*                 f = new t_player_page(map);
-	t_teams_page*                  g = new t_teams_page(map);
+	t_map_properties_sheet sheet(parent, map, context, has_carryover);
 
-	if (g->is_changed() || (new t_allowed_heroes_page(map))->is_changed() || (new t_allowed_spells_page(map))->is_changed() || (new t_allowed_skills_page(map))->is_changed() || (new t_allowed_artifacts_page(map))->is_changed())
-		return true;
-
-	if (!e->validate(*(CPropertySheet*)parent) || !f->validate(*(CPropertySheet*)parent) || d->is_changed() || e->is_changed() || f->is_changed())
-		return true;
-	return a->is_changed() || b->is_changed() || c->is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_changed();
 }

@@ -351,6 +351,11 @@ source = "src/campaign_editor/discrete_event_properties_sheet.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "docking_frame"
+source = "src/campaign_editor/docking_frame.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "drag_listbox"
 source = "src/campaign_editor/drag_listbox.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -898,6 +903,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "fixed_size_control_bar"
 source = "src/campaign_editor/fixed_size_control_bar.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "fixed_size_docking_frame"
+source = "src/campaign_editor/fixed_size_docking_frame.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

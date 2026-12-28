@@ -564,7 +564,7 @@ class	unit	bases	size	proof	tables	handlers
 ?$t_material_action_dialog@$0BG@@`create_script_action`	create_script_action	t_material_action_dialog_base@`create_script_action`@0	-	at least 0x4: its tables and bases	0:53	7
 ?$t_material_action_dialog@$0DD@@`create_script_action`	create_script_action	t_material_action_dialog_base@`create_script_action`@0	-	at least 0x4: its tables and bases	0:53	7
 ?$t_memory_bitmap@E	map_renderer	?$t_abstract_bitmap@E@0	-	at least 0x14: its tables and bases	0:1	0
-?$t_memory_bitmap@G	unit_99f90	?$t_abstract_bitmap@G@0	-	at least 0x14: its tables and bases	0:1	0
+?$t_memory_bitmap@G	create_object_thumbnail	?$t_abstract_bitmap@G@0	-	at least 0x14: its tables and bases	0:1	0
 ?$t_message_page@Ut_completed_message_traits@`edit_quest_site`@@`edit_quest_site`	edit_quest_site	t_message_page_base@`edit_quest_site`@0	-	at least 0x4: its tables and bases	0:62	0
 ?$t_message_page@Ut_completion_question_traits@`edit_quest_site`@@`edit_quest_site`	edit_quest_site	t_message_page_base@`edit_quest_site`@0	-	at least 0x4: its tables and bases	0:62	0
 ?$t_message_page@Ut_progress_message_traits@`edit_quest_site`@@`edit_quest_site`	edit_quest_site	t_message_page_base@`edit_quest_site`@0	-	at least 0x4: its tables and bases	0:62	0

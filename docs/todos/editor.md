@@ -287,14 +287,14 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_2186b0` | `0x6186b0` | 4 | 1,028 | 2 | 991 | 0 | 0 | 2 |
 | `edit_prison` (our name) | `0x52c490` | 8 | 1,058 | 5 | 964 | 1 | 25 | 5 |
 | `random_town_building_traits` (our name) | `0x618b60` | 11 | 1,221 | 8 | 1,079 | 0 | 0 | 8 |
-| `unit_171ac0` | `0x571ac0` | 33 | 1,327 | 8 | 1,103 | 0 | 0 | 3 |
+| `editor_clipboard` (our name) | `0x571c70` | 33 | 1,327 | 8 | 1,103 | 0 | 0 | 3 |
 | `editor_triggerable_event` (our name) | `0x5bbc40` | 63 | 1,361 | 11 | 921 | 0 | 0 | 4 |
 | `editor_continuous_event` (our name) | `0x573c60` | 38 | 1,366 | 11 | 1,052 | 0 | 0 | 3 |
 | `editor_obelisk_data` (our name) | `0x57e830` | 9 | 1,411 | 5 | 1,207 | 2 | 127 | 4 |
 | `editor_ownable_event` (our name) | `0x5804e0` | 8 | 1,417 | 6 | 1,292 | 0 | 0 | 3 |
 | `unit_214d50` | `0x614d50` | 16 | 1,431 | 3 | 165 | 0 | 0 | 3 |
 | `artifact_slot` (our name) | `0x4544f0` | 8 | 1,442 | 5 | 886 | 1 | 220 | 5 |
-| `unit_99f90` | `0x499f90` | 6 | 1,506 | 1 | 1,333 | 1 | 29 | 1 |
+| `create_object_thumbnail` (our name) | `0x499f90` | 6 | 1,506 | 1 | 1,333 | 1 | 29 | 1 |
 | `obstacle_paint_brush_list` (our name) | `0x60d790` | 14 | 1,609 | 7 | 1,331 | 1 | 90 | 9 |
 | `editor_discrete_event` (our name) | `0x5770e0` | 42 | 1,751 | 14 | 1,133 | 2 | 349 | 12 |
 | `editor_timed_event` (our name) | `0x5b62e0` | 6 | 1,895 | 5 | 1,863 | 0 | 0 | 3 |

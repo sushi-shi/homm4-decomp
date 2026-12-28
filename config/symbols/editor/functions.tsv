@@ -3837,12 +3837,12 @@ rva	tier	kind	unit	name	proof
 0x99b80	-	ordinary	create_editor_artifact	-	-
 0x99d60	-	ordinary	create_editor_artifact	-	-
 0x99f70	A	init	create_editor_artifact	create_editor_artifact$tinit1	the table of initializers; of template statics
-0x99f90	-	ordinary	unit_99f90	-	-
-0x9a4d0	C	inline	unit_99f90	??0?$t_abstract_bitmap@G@@IAE@XZ	shared with the game: the same code as its function but for addresses, a short one
-0x9a4f0	A	inline	unit_99f90	?$t_memory_bitmap@G::{deleting destructor}	type information: a slot of its table
-0x9a510	B	inline	unit_99f90	?$t_memory_bitmap@G::~	type information: it sets the table of the class, and a deleting destructor calls it
-0x9a530	B	inline	unit_99f90	?init@?$t_memory_bitmap@G@@QAEXHH@Z	shared with the game: the same code as its function
-0x9a570	A	init	unit_99f90	unit_99f90$tinit1	the table of initializers; of template statics
+0x99f90	-	ordinary	create_object_thumbnail	-	-
+0x9a4d0	C	inline	create_object_thumbnail	??0?$t_abstract_bitmap@G@@IAE@XZ	shared with the game: the same code as its function but for addresses, a short one
+0x9a4f0	A	inline	create_object_thumbnail	?$t_memory_bitmap@G::{deleting destructor}	type information: a slot of its table
+0x9a510	B	inline	create_object_thumbnail	?$t_memory_bitmap@G::~	type information: it sets the table of the class, and a deleting destructor calls it
+0x9a530	B	inline	create_object_thumbnail	?init@?$t_memory_bitmap@G@@QAEXHH@Z	shared with the game: the same code as its function
+0x9a570	A	init	create_object_thumbnail	unit_99f90$tinit1	the table of initializers; of template statics
 0x9a590	B	ordinary	create_script_action	t_create_failure@t_action_dialog@`create_script_action`::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
 0x9a6a0	C	inline	create_script_action	t_create_failure@t_action_dialog@`create_script_action`::{constructor or destructor}	type information: it sets the table of the class
 0x9a6c0	A	inline	create_script_action	t_player_action_dialog_base@`create_script_action`::{deleting destructor}	type information: a slot of its table
@@ -9268,39 +9268,39 @@ rva	tier	kind	unit	name	proof
 0x171920	B	ordinary	editor_carryover_hero	t_editor_abstract_scriptable_hero::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
 0x171930	B	inline	editor_carryover_hero	?$t_editor_adv_object_type_factory@Vt_editor_carryover_hero::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x171aa0	A	init	editor_carryover_hero	editor_carryover_hero$tinit1	the table of initializers; of template statics
-0x171ac0	A	ordinary	unit_171ac0	t_editor_carryover_hero::{deleting destructor}	type information: a slot of its table
-0x171ad0	A	thunk	unit_171ac0	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd760
-0x171ae0	A	thunk	unit_171ac0	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd740
-0x171af0	A	thunk	unit_171ac0	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{48}'	a thunk: it jumps to the function at 0xd780
-0x171b00	B	ordinary	unit_171ac0	t_editor_carryover_hero::virtual_5_at_68	type information: slot 5 of the table at offset 68; the member's name is ours
-0x171b10	A	thunk	unit_171ac0	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd820
-0x171b20	A	thunk	unit_171ac0	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd7c0
-0x171b30	A	thunk	unit_171ac0	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd910
-0x171b40	A	thunk	unit_171ac0	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd880
-0x171b50	A	thunk	unit_171ac0	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xda20
-0x171b60	A	thunk	unit_171ac0	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd990
-0x171b70	C	thunk	unit_171ac0	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{48}'	a thunk: it jumps to the function at 0xdaa0
-0x171b80	A	ordinary	unit_171ac0	t_editor_carryover_hero::get_depth_offset	type information: slot 13 of the table at offset 68, which the game's t_abstract_adv_object has too
-0x171b90	A	thunk	unit_171ac0	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{48}'	a thunk: it jumps to the function at 0xdea0
-0x171ba0	A	thunk	unit_171ac0	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{48}'	a thunk: it jumps to the function at 0xde00
-0x171bb0	A	thunk	unit_171ac0	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{48}'	a thunk: it jumps to the function at 0xdfa0
-0x171bc0	A	thunk	unit_171ac0	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{48}'	a thunk: it jumps to the function at 0xdf80
-0x171bd0	A	thunk	unit_171ac0	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{48}'	a thunk: it jumps to the function at 0xe000
-0x171be0	A	thunk	unit_171ac0	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe020
-0x171bf0	A	thunk	unit_171ac0	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe0b0
-0x171c00	A	thunk	unit_171ac0	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe060
-0x171c10	A	thunk	unit_171ac0	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe130
-0x171c20	A	thunk	unit_171ac0	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{48}'	a thunk: it jumps to the function at 0xe1c0
-0x171c30	A	thunk	unit_171ac0	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe1d0
-0x171c40	A	thunk	unit_171ac0	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe250
-0x171c50	A	thunk	unit_171ac0	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe290
-0x171c60	A	thunk	unit_171ac0	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe2d0
-0x171c70	C	ordinary	unit_171ac0	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
-0x171df0	-	ordinary	unit_171ac0	-	-
-0x171e00	-	ordinary	unit_171ac0	-	-
-0x1720b0	-	ordinary	unit_171ac0	-	-
-0x1720c0	C	ordinary	unit_171ac0	t_editor_adv_object_visitor::{constructor or destructor}	type information: it sets the table of the class
-0x1720d0	A	init	unit_171ac0	unit_171ac0$tinit1	the table of initializers; of template statics
+0x171ac0	A	ordinary	editor_carryover_hero	t_editor_carryover_hero::{deleting destructor}	type information: a slot of its table
+0x171ad0	A	thunk	editor_carryover_hero	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd760
+0x171ae0	A	thunk	editor_carryover_hero	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd740
+0x171af0	A	thunk	editor_carryover_hero	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{48}'	a thunk: it jumps to the function at 0xd780
+0x171b00	B	ordinary	editor_carryover_hero	t_editor_carryover_hero::virtual_5_at_68	type information: slot 5 of the table at offset 68; the member's name is ours
+0x171b10	A	thunk	editor_carryover_hero	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd820
+0x171b20	A	thunk	editor_carryover_hero	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd7c0
+0x171b30	A	thunk	editor_carryover_hero	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd910
+0x171b40	A	thunk	editor_carryover_hero	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd880
+0x171b50	A	thunk	editor_carryover_hero	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xda20
+0x171b60	A	thunk	editor_carryover_hero	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xd990
+0x171b70	C	thunk	editor_carryover_hero	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{48}'	a thunk: it jumps to the function at 0xdaa0
+0x171b80	A	ordinary	editor_carryover_hero	t_editor_carryover_hero::get_depth_offset	type information: slot 13 of the table at offset 68, which the game's t_abstract_adv_object has too
+0x171b90	A	thunk	editor_carryover_hero	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{48}'	a thunk: it jumps to the function at 0xdea0
+0x171ba0	A	thunk	editor_carryover_hero	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{48}'	a thunk: it jumps to the function at 0xde00
+0x171bb0	A	thunk	editor_carryover_hero	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{48}'	a thunk: it jumps to the function at 0xdfa0
+0x171bc0	A	thunk	editor_carryover_hero	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{48}'	a thunk: it jumps to the function at 0xdf80
+0x171bd0	A	thunk	editor_carryover_hero	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{48}'	a thunk: it jumps to the function at 0xe000
+0x171be0	A	thunk	editor_carryover_hero	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe020
+0x171bf0	A	thunk	editor_carryover_hero	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe0b0
+0x171c00	A	thunk	editor_carryover_hero	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe060
+0x171c10	A	thunk	editor_carryover_hero	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe130
+0x171c20	A	thunk	editor_carryover_hero	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{48}'	a thunk: it jumps to the function at 0xe1c0
+0x171c30	A	thunk	editor_carryover_hero	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe1d0
+0x171c40	A	thunk	editor_carryover_hero	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe250
+0x171c50	A	thunk	editor_carryover_hero	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe290
+0x171c60	A	thunk	editor_carryover_hero	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{48}'	a thunk: it jumps to the function at 0xe2d0
+0x171c70	C	ordinary	editor_clipboard	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x171df0	-	ordinary	editor_clipboard	-	-
+0x171e00	-	ordinary	editor_clipboard	-	-
+0x1720b0	-	ordinary	editor_clipboard	-	-
+0x1720c0	C	ordinary	editor_clipboard	t_editor_adv_object_visitor::{constructor or destructor}	type information: it sets the table of the class
+0x1720d0	A	init	editor_clipboard	unit_171ac0$tinit1	the table of initializers; of template statics
 0x1720f0	A	init	editor_coliseum	editor_coliseum$init1	the table of initializers
 0x172110	-	init	editor_coliseum	-	-
 0x172120	-	init	editor_coliseum	-	-
@@ -12679,60 +12679,60 @@ rva	tier	kind	unit	name	proof
 0x2017b0	B	inline	object_thumbnail_cache	?_Buynode@?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	shared with the game: the same code as its function
 0x2017e0	B	inline	object_thumbnail_cache	?$t_abstract_cache_data@V?$t_abstract_bitmap@G::~	type information: it sets the table of the class, and a deleting destructor calls it
 0x201830	-	inline	object_thumbnail_cache	-	-
-0x201890	A	init	object_thumbnail_cache	object_thumbnail_cache$init1	the table of initializers
-0x2018b0	C	init	object_thumbnail_cache	_$E34	shared with the game: the same code as its function, a short one
-0x2018c0	A	init	object_thumbnail_cache	object_thumbnail_cache$init3	the table of initializers
-0x201950	-	init	object_thumbnail_cache	-	-
-0x2019a0	-	ordinary	object_thumbnail_cache	-	-
-0x201b30	A	inline	object_thumbnail_cache	t_obstacle_brush_customize_page::{deleting destructor}	type information: a slot of its table
-0x201b50	-	inline	object_thumbnail_cache	-	-
-0x201bb0	B	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::~	type information: it sets the table of the class, and a deleting destructor calls it
-0x201ca0	A	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::DoDataExchange	type information: slot 33 of the table, CPropertyPage's DoDataExchange by MFC's table
-0x201d10	A	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::GetMessageMap	type information: slot 10 of the table, CPropertyPage's GetMessageMap by MFC's table
-0x201d20	A	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::OnInitDialog	type information: slot 47 of the table, CPropertyPage's OnInitDialog by MFC's table
-0x201dc0	A	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::OnOK	type information: slot 49 of the table, CPropertyPage's OnOK by MFC's table
-0x2021b0	B	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::on_reset_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1009, whose text key is %reset_button; the name is ours
-0x2024e0	B	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::on_change_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1407, whose text key is %change_button; the name is ours; 2 entries name it
-0x2024f0	B	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::on_1408_sel_change	message map: WM_COMMAND SELCHANGE, control 1408; the name is ours
-0x202580	B	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::on_add_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1409, whose text key is %add_button; the name is ours
-0x2027d0	-	ordinary	object_thumbnail_cache	-	-
-0x202810	-	ordinary	object_thumbnail_cache	-	-
-0x202870	B	inline	object_thumbnail_cache	??1?$pair@QBVt_combat_creature@@Vt_combat_creature_list@@@std@@QAE@XZ	shared with the game: the same code as its function
-0x2028d0	-	ordinary	object_thumbnail_cache	-	-
-0x2029a0	B	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::on_copy_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1411, whose text key is %copy_button; the name is ours
-0x202c30	-	ordinary	object_thumbnail_cache	-	-
-0x202d20	B	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::on_delete_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1410, whose text key is %delete_button; the name is ours
-0x202fa0	B	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::on_export_brush_clicked	message map: WM_COMMAND BN_CLICKED, control 1429, whose text key is %export_brush; the name is ours
-0x2034a0	B	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::on_import_brush_clicked	message map: WM_COMMAND BN_CLICKED, control 1430, whose text key is %import_brush; the name is ours
-0x203dd0	-	ordinary	object_thumbnail_cache	-	-
-0x203e00	-	ordinary	object_thumbnail_cache	-	-
-0x203fa0	B	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::on_export_brush_text_clicked	message map: WM_COMMAND BN_CLICKED, control 1431, whose text key is %export_brush_text; the name is ours
-0x204450	B	ordinary	object_thumbnail_cache	t_obstacle_brush_customize_page::on_import_brush_text_clicked	message map: WM_COMMAND BN_CLICKED, control 1432, whose text key is %import_brush_text; the name is ours
-0x2049e0	-	ordinary	object_thumbnail_cache	-	-
-0x204aa0	-	ordinary	object_thumbnail_cache	-	-
-0x204bf0	-	inline	object_thumbnail_cache	-	-
-0x204c50	-	ordinary	object_thumbnail_cache	-	-
-0x204c80	-	inline	object_thumbnail_cache	-	-
-0x204ce0	-	ordinary	object_thumbnail_cache	-	-
-0x204d30	C	inline	object_thumbnail_cache	??Eiterator@?$list@PAVt_idle_processor@@V?$allocator@PAVt_idle_processor@@@std@@@std@@QAE?AV012@H@Z	shared with the game: the same code as its function, a short one
-0x204d40	-	ordinary	object_thumbnail_cache	-	-
-0x204dd0	-	inline	object_thumbnail_cache	-	-
-0x204e30	-	inline	object_thumbnail_cache	-	-
-0x204e90	-	ordinary	object_thumbnail_cache	-	-
-0x204ec0	-	ordinary	object_thumbnail_cache	-	-
-0x204f30	-	ordinary	object_thumbnail_cache	-	-
-0x204f60	-	ordinary	object_thumbnail_cache	-	-
-0x204fd0	-	inline	object_thumbnail_cache	-	-
-0x205010	-	inline	object_thumbnail_cache	-	-
-0x205050	-	ordinary	object_thumbnail_cache	-	-
-0x205140	-	ordinary	object_thumbnail_cache	-	-
-0x205200	-	ordinary	object_thumbnail_cache	-	-
-0x205270	-	ordinary	object_thumbnail_cache	-	-
-0x2052c0	-	inline	object_thumbnail_cache	-	-
-0x2052e0	-	ordinary	object_thumbnail_cache	-	-
-0x205370	-	ordinary	object_thumbnail_cache	-	-
-0x2053a0	A	init	object_thumbnail_cache	object_thumbnail_cache$tinit1	the table of initializers; of template statics
-0x2053e0	A	init	object_thumbnail_cache	object_thumbnail_cache$tinit2	the table of initializers; of template statics
+0x201890	A	init	obstacle_brush_customize_page	obstacle_brush_customize_page$init1	the table of initializers
+0x2018b0	C	init	obstacle_brush_customize_page	_$E34	shared with the game: the same code as its function, a short one
+0x2018c0	A	init	obstacle_brush_customize_page	obstacle_brush_customize_page$init3	the table of initializers
+0x201950	-	init	obstacle_brush_customize_page	-	-
+0x2019a0	-	ordinary	obstacle_brush_customize_page	-	-
+0x201b30	A	inline	obstacle_brush_customize_page	t_obstacle_brush_customize_page::{deleting destructor}	type information: a slot of its table
+0x201b50	-	inline	obstacle_brush_customize_page	-	-
+0x201bb0	B	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::~	type information: it sets the table of the class, and a deleting destructor calls it
+0x201ca0	A	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::DoDataExchange	type information: slot 33 of the table, CPropertyPage's DoDataExchange by MFC's table
+0x201d10	A	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::GetMessageMap	type information: slot 10 of the table, CPropertyPage's GetMessageMap by MFC's table
+0x201d20	A	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::OnInitDialog	type information: slot 47 of the table, CPropertyPage's OnInitDialog by MFC's table
+0x201dc0	A	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::OnOK	type information: slot 49 of the table, CPropertyPage's OnOK by MFC's table
+0x2021b0	B	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::on_reset_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1009, whose text key is %reset_button; the name is ours
+0x2024e0	B	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::on_change_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1407, whose text key is %change_button; the name is ours; 2 entries name it
+0x2024f0	B	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::on_1408_sel_change	message map: WM_COMMAND SELCHANGE, control 1408; the name is ours
+0x202580	B	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::on_add_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1409, whose text key is %add_button; the name is ours
+0x2027d0	-	ordinary	obstacle_brush_customize_page	-	-
+0x202810	-	ordinary	obstacle_brush_customize_page	-	-
+0x202870	B	inline	obstacle_brush_customize_page	??1?$pair@QBVt_combat_creature@@Vt_combat_creature_list@@@std@@QAE@XZ	shared with the game: the same code as its function
+0x2028d0	-	ordinary	obstacle_brush_customize_page	-	-
+0x2029a0	B	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::on_copy_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1411, whose text key is %copy_button; the name is ours
+0x202c30	-	ordinary	obstacle_brush_customize_page	-	-
+0x202d20	B	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::on_delete_button_clicked	message map: WM_COMMAND BN_CLICKED, control 1410, whose text key is %delete_button; the name is ours
+0x202fa0	B	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::on_export_brush_clicked	message map: WM_COMMAND BN_CLICKED, control 1429, whose text key is %export_brush; the name is ours
+0x2034a0	B	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::on_import_brush_clicked	message map: WM_COMMAND BN_CLICKED, control 1430, whose text key is %import_brush; the name is ours
+0x203dd0	-	ordinary	obstacle_brush_customize_page	-	-
+0x203e00	-	ordinary	obstacle_brush_customize_page	-	-
+0x203fa0	B	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::on_export_brush_text_clicked	message map: WM_COMMAND BN_CLICKED, control 1431, whose text key is %export_brush_text; the name is ours
+0x204450	B	ordinary	obstacle_brush_customize_page	t_obstacle_brush_customize_page::on_import_brush_text_clicked	message map: WM_COMMAND BN_CLICKED, control 1432, whose text key is %import_brush_text; the name is ours
+0x2049e0	-	ordinary	obstacle_brush_customize_page	-	-
+0x204aa0	-	ordinary	obstacle_brush_customize_page	-	-
+0x204bf0	-	inline	obstacle_brush_customize_page	-	-
+0x204c50	-	ordinary	obstacle_brush_customize_page	-	-
+0x204c80	-	inline	obstacle_brush_customize_page	-	-
+0x204ce0	-	ordinary	obstacle_brush_customize_page	-	-
+0x204d30	C	inline	obstacle_brush_customize_page	??Eiterator@?$list@PAVt_idle_processor@@V?$allocator@PAVt_idle_processor@@@std@@@std@@QAE?AV012@H@Z	shared with the game: the same code as its function, a short one
+0x204d40	-	ordinary	obstacle_brush_customize_page	-	-
+0x204dd0	-	inline	obstacle_brush_customize_page	-	-
+0x204e30	-	inline	obstacle_brush_customize_page	-	-
+0x204e90	-	ordinary	obstacle_brush_customize_page	-	-
+0x204ec0	-	ordinary	obstacle_brush_customize_page	-	-
+0x204f30	-	ordinary	obstacle_brush_customize_page	-	-
+0x204f60	-	ordinary	obstacle_brush_customize_page	-	-
+0x204fd0	-	inline	obstacle_brush_customize_page	-	-
+0x205010	-	inline	obstacle_brush_customize_page	-	-
+0x205050	-	ordinary	obstacle_brush_customize_page	-	-
+0x205140	-	ordinary	obstacle_brush_customize_page	-	-
+0x205200	-	ordinary	obstacle_brush_customize_page	-	-
+0x205270	-	ordinary	obstacle_brush_customize_page	-	-
+0x2052c0	-	inline	obstacle_brush_customize_page	-	-
+0x2052e0	-	ordinary	obstacle_brush_customize_page	-	-
+0x205370	-	ordinary	obstacle_brush_customize_page	-	-
+0x2053a0	A	init	obstacle_brush_customize_page	obstacle_brush_customize_page$tinit1	the table of initializers; of template statics
+0x2053e0	A	init	obstacle_brush_customize_page	obstacle_brush_customize_page$tinit2	the table of initializers; of template statics
 0x205420	A	ordinary	obstacle_brush_layer_colors	?build_obstacle_brush_layer_colors@@YAXHAAV?$vector@GV?$allocator@G@std@@@std@@@Z	shared with the game: our source gives its bytes with the editor's flags
 0x2056c0	A	init	obstacle_brush_layer_colors	obstacle_brush_layer_colors$tinit1	the table of initializers; of template statics
 0x2056e0	-	ordinary	unit_2056e0	-	-

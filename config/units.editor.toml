@@ -396,6 +396,11 @@ source = "src/campaign_editor/edit_global_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_hero"
+source = "src/campaign_editor/edit_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_linked_object"
 source = "src/campaign_editor/edit_linked_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -1003,6 +1008,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "portrait_control"
 source = "src/campaign_editor/portrait_control.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "portrait_ids"
+source = "src/campaign_editor/portrait_ids.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

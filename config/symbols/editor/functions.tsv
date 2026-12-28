@@ -13104,10 +13104,10 @@ rva	tier	kind	unit	name	proof
 0x218290	-	ordinary	portrait_control	-	-
 0x2182b0	B	ordinary	portrait_control	t_portrait_control::on_sys_color_change	message map: 0x15; the name is ours
 0x2182f0	B	init	portrait_control	xcu2648$tinit	shared with the game: the same code as its function
-0x218310	-	ordinary	unit_218310	-	-
-0x2185c0	-	ordinary	unit_218310	-	-
-0x2185e0	-	inline	unit_218310	-	-
-0x218600	B	init	unit_218310	popup_window$tinit	shared with the game: the same code as its function
+0x218310	-	ordinary	portrait_ids	-	-
+0x2185c0	-	ordinary	portrait_ids	-	-
+0x2185e0	-	inline	portrait_ids	-	-
+0x218600	B	init	portrait_ids	popup_window$tinit	shared with the game: the same code as its function
 0x218620	B	init	profile	profile#1$init	shared with the game: the same code as its function
 0x218650	B	init	profile	profile#1$dtor	shared with the game: the same code as its function
 0x218670	A	init	profile	profile$tinit1	the table of initializers; of template statics

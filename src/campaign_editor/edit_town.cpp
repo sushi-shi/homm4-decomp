@@ -249,8 +249,8 @@ namespace
 			m_has_custom_garrison = false;
 	}
 
-	// Chosen for the match, not proven: this small function. Without it the page of a random town has
-	// a copy of show_alignment.
+	// Chosen for the match, not proven: this small function. Without it the page of a random town
+	// has a copy of show_alignment.
 	void t_general_page_base::read_name()
 	{
 		m_name = m_object.get_given_name();

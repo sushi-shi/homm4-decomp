@@ -270,7 +270,7 @@ unit_215c30	0x215c30	-	-
 patrol_info_pane	0x215c50	-	ours
 player_color	0x216c20	-	name
 portrait_control	0x217010	-	ours
-unit_218310	0x218310	-	-
+portrait_ids	0x218310	-	ours
 profile	0x218620	-	order
 unit_218690	0x218690	-	-
 unit_2186b0	0x2186b0	-	-

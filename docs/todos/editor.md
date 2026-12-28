@@ -280,7 +280,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_team_list` (our name) | `0x5b6050` | 3 | 643 | 2 | 611 | 0 | 0 | 2 |
 | `drag_listbox` (our name) | `0x4dd1c0` | 4 | 665 | 3 | 633 | 0 | 0 | 2 |
 | `editor_script_expression_factory` (our name) | `0x5a7e70` | 7 | 684 | 4 | 608 | 0 | 0 | 6 |
-| `unit_218310` | `0x618310` | 4 | 766 | 2 | 704 | 0 | 0 | 3 |
+| `portrait_ids` (our name) | `0x618310` | 4 | 766 | 2 | 704 | 0 | 0 | 3 |
 | `editor_script_action_io` (our name) | `0x598880` | 9 | 808 | 6 | 732 | 2 | 44 | 4 |
 | `unit_20d360` | `0x60d360` | 10 | 989 | 8 | 911 | 0 | 0 | 7 |
 | `unit_2186b0` | `0x6186b0` | 4 | 1,028 | 2 | 991 | 0 | 0 | 2 |

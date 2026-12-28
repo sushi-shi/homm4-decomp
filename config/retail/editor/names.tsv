@@ -33,3 +33,4 @@ rva	kind	unit	name
 0x4f240	function	-	??_GCDragListBox@@UAEPAXI@Z
 0x107060	function	edit_army	?GetMessageMap@t_general_page@?%C:\Work\campaign_editor\edit_army.cpp1766814231@@MBEPBUAFX_MSGMAP@@XZ
 0x115940	function	edit_carryover_hero	?GetMessageMap@t_general_page@?%C:\Work\campaign_editor\edit_carryover_hero.cpp30626535@@MBEPBUAFX_MSGMAP@@XZ
+0x1246e0	function	edit_hero	?GetMessageMap@t_skills_page@?%C:\Work\campaign_editor\edit_hero.cpp2862731293@@MBEPBUAFX_MSGMAP@@XZ

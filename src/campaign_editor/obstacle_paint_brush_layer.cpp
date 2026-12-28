@@ -39,10 +39,6 @@ namespace
 			points.insert(*first++);
 	}
 
-	double choose_real(double maximum)
-	{
-		return random() * (1.0 / 32767.0) * maximum;
-	}
 }
 
 VA(0x0060b670, 0x7e)
@@ -247,7 +243,7 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 				}
 				else
 				{
-					double                     weight_choice = choose_real(total_weight);
+					double                     weight_choice = random(total_weight);
 					t_candidate_list::iterator candidate;
 
 					for (candidate = candidates.begin(); candidate != candidates.end(); ++candidate)

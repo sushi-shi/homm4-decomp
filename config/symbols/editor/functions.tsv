@@ -3710,7 +3710,7 @@ rva	tier	kind	unit	name	proof
 0x92d90	B	ordinary	child_frame	t_child_frame::on_size	message map: WM_SIZE; the name is ours
 0x92df0	A	init	child_frame	child_frame$tinit1	the table of initializers; of template statics
 0x92e10	A	init	child_frame	child_frame$tinit2	the table of initializers; of template statics
-0x92e30	A	init	child_frame	child_frame$tinit3	the table of initializers; of template statics
+0x92e30	A	init	unit_92e30	unit_92e30$tinit1	the table of initializers; of template statics
 0x92e50	A	ordinary	clip_list	?get_global_free_rect_list@@YA?AV?$t_counted_ptr@Vt_rect_list_cache@@@@XZ	shared with the game: our source gives its bytes with the editor's flags
 0x92f40	-	ordinary	clip_list	-	-
 0x92f50	A	inline	clip_list	??_Gt_rect_list_cache@@UAEPAXI@Z	shared with the game: our source gives its bytes with the editor's flags

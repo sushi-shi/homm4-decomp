@@ -442,5 +442,6 @@
 #define ID_EDIT_FIND_PREVIOUS                        32885
 #define ID_EDIT_FIND_NEXT                            32887
 #define ID_TOOLS_FOREST_MOUNTAIN_TOOL                32889
+#define ID_EDIT_PASTE_KEY                            32891 // Ctrl+V
 
 #endif

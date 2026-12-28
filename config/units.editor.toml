@@ -261,6 +261,11 @@ source = "src/campaign_editor/capitalize.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "child_frame"
+source = "src/campaign_editor/child_frame.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "clip_list"
 source = "src/game/clip_list.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

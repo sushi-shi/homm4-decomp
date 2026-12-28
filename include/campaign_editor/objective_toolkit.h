@@ -269,6 +269,8 @@ public:
 
 	virtual BOOL LoadFrame(UINT id, DWORD style, CWnd* parent, CCreateContext* context);
 
+	int m_unknown_c4[2];
+	HMENU m_menu;
 	void* m_unknown_d0;
 	int m_unknown_d4[5];
 

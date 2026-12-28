@@ -72,6 +72,7 @@ campaign_position_choice	0x8e090	-	name
 campaign_view	0x8efd0	-	class
 capitalize	0x92660	-	ours
 child_frame	0x928a0	-	ours
+unit_92e30	0x92e30	-	-
 clip_list	0x92e50	-	name
 unit_94d10	0x94d10	-	-
 unit_94d30	0x94d30	-	-

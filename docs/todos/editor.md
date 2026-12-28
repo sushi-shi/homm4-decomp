@@ -91,7 +91,7 @@ with a string (the order in which the template's members are defined), the loops
 | `edit_obelisk_marker` | `0x527f60` | 9 | 1,208 | 7 | 1,146 | 0 | 0 | 3 |
 | `editor_ownable_scriptable_stationary_adv_object_events_page` (our name) | `0x581c10` | 5 | 1,259 | 4 | 1,227 | 0 | 0 | 1 |
 | `fixed_size_docking_frame` (our name) | `0x5c22c0` | 10 | 1,336 | 6 | 792 | 3 | 512 | 2 |
-| `child_frame` (our name) | `0x4928a0` | 16 | 1,351 | 10 | 858 | 1 | 346 | 1 |
+| `child_frame` (our name) | `0x4928a0` | 15 | 1,319 | 10 | 858 | 2 | 376 | 1 |
 | `docking_frame` (our name) | `0x4dcc20` | 12 | 1,364 | 6 | 932 | 2 | 376 | 6 |
 | `convert_newlines` (our name) | `0x496ca0` | 3 | 1,376 | 2 | 1,344 | 0 | 0 | 2 |
 | `mfc_file_buffer` (our name) | `0x5fa970` | 9 | 1,454 | 6 | 1,357 | 0 | 0 | 0 |
@@ -253,6 +253,7 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_1000` | `0x401000` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_c3c0` | `0x40c3c0` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_4e730` | `0x44e730` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
+| `unit_92e30` | `0x492e30` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_94d10` | `0x494d10` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_94d30` | `0x494d30` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `unit_94d50` | `0x494d50` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |

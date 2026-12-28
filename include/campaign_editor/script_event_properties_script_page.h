@@ -1,6 +1,7 @@
 // The page of the properties of an event that shows its script.
 //
-// Evidence: the class is in the type information. The names of the members and of the file are ours.
+// Evidence: the class is in the type information. The names of the members and
+// of the file are ours.
 #ifndef SCRIPT_EVENT_PROPERTIES_SCRIPT_PAGE_H
 #define SCRIPT_EVENT_PROPERTIES_SCRIPT_PAGE_H
 

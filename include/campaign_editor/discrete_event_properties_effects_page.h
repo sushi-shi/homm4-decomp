@@ -1,7 +1,8 @@
 // The page of the properties of an event with its message, and with the materials that it gives to
 // the player or takes away.
 //
-// Evidence: the class is in the type information. The names of the members and of the file are ours.
+// Evidence: the class is in the type information. The names of the members and
+// of the file are ours.
 #ifndef DISCRETE_EVENT_PROPERTIES_EFFECTS_PAGE_H
 #define DISCRETE_EVENT_PROPERTIES_EFFECTS_PAGE_H
 

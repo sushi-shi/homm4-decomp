@@ -1,6 +1,7 @@
 // The properties of an event of the editor's map that happens at one moment.
 //
-// Evidence: the class is in the type information. The names of the members and of the file are ours.
+// Evidence: the class is in the type information. The names of the members and
+// of the file are ours.
 #ifndef DISCRETE_EVENT_PROPERTIES_SHEET_H
 #define DISCRETE_EVENT_PROPERTIES_SHEET_H
 

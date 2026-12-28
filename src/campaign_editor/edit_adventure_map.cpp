@@ -8,31 +8,48 @@
 
 #include "artifact_ai_importance_map.h"
 #include "artifact_properties.h"
+#include "artifact_set.h"
+#include "bool_array.h"
+#include "ai_importance.h"
 #include "campaign_editor_strings.h"
+#include "convert_newlines.h"
 #include "counted_ptr.h"
 #include "create_editor_artifact.h"
+#include "default_heroes.h"
 #include "dialog_template_data.h"
 #include "edit_global_event.h"
 #include "editor_adventure_map.h"
 #include "editor_artifact.h"
 #include "editor_global_event.h"
 #include "editor_obelisk_data.h"
+#include "editor_team_list.h"
+#include "elements_of.h"
+#include "enum_operators.h"
 #include "external_string.h"
+#include "focus_rect_static.h"
 #include "format_string.h"
 #include "handler.h"
+#include "hero_class.h"
+#include "hero_portrait.h"
+#include "implicit_cast.h"
 #include "listbox_with_delete_handler.h"
 #include "material_names.h"
 #include "mfc_control_item_insert_failure.h"
 #include "named_event_list_dialog.h"
 #include "obelisk_color_names.h"
 #include "owned_ptr.h"
+#include "player_color.h"
 #include "replace_keywords.h"
 #include "resource.h"
 #include "script_context_type.h"
 #include "select_spell.h"
+#include "skill_properties.h"
+#include "skill_set.h"
 #include "spell_ai_importance_map.h"
 #include "spell_properties.h"
 #include "timed_event_list_dialog.h"
+#include "town_properties.h"
+#include "town_type.h"
 
 // Evidence: the names of the classes stand in the type information. The names of the functions and
 // of the members are ours.
@@ -893,7 +910,10 @@ namespace
 				selection = index;
 		}
 		m_material_box.SetCurSel(selection);
-		m_amount_edit.SetWindowText(format_string("%u", m_reward.get_amount()).c_str());
+
+		std::string text = format_string("%u", m_reward.get_amount());
+
+		m_amount_edit.SetWindowText(text.c_str());
 		return true;
 	}
 
@@ -947,6 +967,15 @@ namespace
 
 		bool delete_reward();
 		void edit_reward();
+		bool has_custom_rewards() const
+		{
+			return m_has_custom_rewards[m_color];
+		}
+		t_reward_map& get_rewards()
+		{
+			return m_rewards[m_color];
+		}
+		unsigned get_unused_number();
 		void select_color(int color);
 		void show_color();
 		void update_controls();
@@ -1021,15 +1050,16 @@ namespace
 		m_needed_count_button.SetCheck(has_needed_count);
 		m_needed_count_edit.EnableWindow(has_needed_count);
 		m_reward_list.ResetContent();
-		for (t_reward_map::iterator reward = m_rewards[m_color].begin(); reward != m_rewards[m_color].end(); ++reward)
+		for (t_reward_map::iterator reward = get_rewards().begin(); reward != get_rewards().end(); ++reward)
 		{
-			int index = m_reward_list.AddString(reward->second.get_description().c_str());
+			std::string description = reward->second.get_description();
+			int         index = m_reward_list.AddString(description.c_str());
 
 			m_reward_list.SetItemData(index, reward->first);
 		}
-		if (!m_rewards[m_color].empty())
+		if (!get_rewards().empty())
 			m_reward_list.SetCurSel(0);
-		m_custom_rewards_button.SetCheck(m_has_custom_rewards[m_color]);
+		m_custom_rewards_button.SetCheck(has_custom_rewards());
 		update_controls();
 	}
 
@@ -1055,7 +1085,7 @@ namespace
 		if (index < 0)
 			return false;
 
-		t_reward_map&          rewards = m_rewards[m_color];
+		t_reward_map&          rewards = get_rewards();
 		unsigned               number = m_reward_list.GetItemData(index);
 		t_reward_map::iterator reward = rewards.find(number);
 
@@ -1079,7 +1109,7 @@ namespace
 		if (index < 0)
 			return;
 
-		t_reward_map&          rewards = m_rewards[m_color];
+		t_reward_map&          rewards = get_rewards();
 		unsigned               number = m_reward_list.GetItemData(index);
 		t_reward_map::iterator reward = rewards.find(number);
 
@@ -1093,9 +1123,13 @@ namespace
 			std::auto_ptr<t_editor_artifact> artifact = reward->second.get_artifact()->clone();
 			int                              amount = reward->second.get_amount();
 
-			is_changed = edit_editor_artifact(this, artifact, amount);
-			if (is_changed)
-				reward->second.set_artifact(artifact, amount);
+			if (edit_editor_artifact(this, artifact, amount))
+			{
+				reward->second.set_artifact(t_editor_obelisk_reward::t_artifact_ptr(artifact), amount);
+				is_changed = true;
+			}
+			else
+				is_changed = false;
 		}
 		else
 		{
@@ -1105,7 +1139,8 @@ namespace
 		}
 		if (is_changed)
 		{
-			int new_index = m_reward_list.InsertString(index, reward->second.get_description().c_str());
+			std::string description = reward->second.get_description();
+			int         new_index = m_reward_list.InsertString(index, description.c_str());
 
 			m_reward_list.SetItemData(new_index, reward->first);
 			m_reward_list.DeleteString(index + 1);
@@ -1121,11 +1156,20 @@ namespace
 			m_reward_list.EnableWindow(true);
 			m_add_artifact_button.EnableWindow(true);
 			m_add_material_button.EnableWindow(true);
-			if (!m_rewards[m_color].empty() && m_reward_list.GetCurSel() >= 0)
+			if (get_rewards().empty())
+			{
+				m_delete_button.EnableWindow(false);
+				m_edit_button.EnableWindow(false);
+			}
+			else if (m_reward_list.GetCurSel() < 0)
+			{
+				m_delete_button.EnableWindow(false);
+				m_edit_button.EnableWindow(false);
+			}
+			else
 			{
 				m_delete_button.EnableWindow(true);
 				m_edit_button.EnableWindow(true);
-				return;
 			}
 		}
 		else
@@ -1133,9 +1177,9 @@ namespace
 			m_reward_list.EnableWindow(false);
 			m_add_artifact_button.EnableWindow(false);
 			m_add_material_button.EnableWindow(false);
+			m_delete_button.EnableWindow(false);
+			m_edit_button.EnableWindow(false);
 		}
-		m_delete_button.EnableWindow(false);
-		m_edit_button.EnableWindow(false);
 	}
 
 	VA(0x004ee730, 0x5)
@@ -1146,9 +1190,11 @@ namespace
 
 	inline void t_obelisk_page::select_color(int color)
 	{
-		int index = color;
+		int index;
 
-		if (m_color_box.GetItemData(index) != color)
+		if (m_color_box.GetItemData(color) == color)
+			index = color;
+		else
 		{
 			int count = m_color_box.GetCount();
 
@@ -1223,13 +1269,13 @@ namespace
 		for (int i = 0; i < k_obelisk_color_count; i++)
 		{
 			t_obelisk_color              color = static_cast<t_obelisk_color>(i);
-			t_editor_obelisk_data const& data = const_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color);
+			t_editor_obelisk_data const& data = implicit_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color);
 
 			if (m_has_custom_rewards[i])
 			{
 				t_editor_obelisk_data::t_reward_list rewards;
 
-				for (t_reward_map::iterator reward = m_rewards[i].begin(); reward != m_rewards[i].end(); ++reward)
+				for (t_reward_map::const_iterator reward = m_rewards[i].begin(); reward != m_rewards[i].end(); ++reward)
 					rewards.push_back(reward->second);
 
 				bool is_different;
@@ -1242,12 +1288,12 @@ namespace
 
 					t_editor_obelisk_data::t_reward_list::const_iterator old_reward = data.get_rewards().begin();
 
-					for (t_editor_obelisk_data::t_reward_list::iterator new_reward = rewards.begin();
-					     !is_different && new_reward != rewards.end(); ++new_reward)
+					for (t_editor_obelisk_data::t_reward_list::const_iterator new_reward = rewards.begin();
+					     !is_different && new_reward != rewards.end(); new_reward++)
 					{
 						if (!(*old_reward == *new_reward))
 							is_different = true;
-						++old_reward;
+						old_reward++;
 					}
 				}
 				if (is_different)
@@ -1265,7 +1311,7 @@ namespace
 			{
 				unsigned short needed_count = m_needed_counts[i];
 
-				if (const_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color).get_needed_count() != needed_count)
+				if (implicit_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color).get_needed_count() != needed_count)
 				{
 					m_changed = true;
 					m_map.get_obelisk_data(color).set_needed_count(needed_count);
@@ -1273,13 +1319,26 @@ namespace
 			}
 			else
 			{
-				if (const_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color).has_needed_count())
+				if (implicit_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color).has_needed_count())
 				{
 					m_changed = true;
 					m_map.get_obelisk_data(color).clear_needed_count();
 				}
 			}
 		}
+	}
+
+	inline unsigned t_obelisk_page::get_unused_number()
+	{
+		t_reward_map& rewards = get_rewards();
+
+		if (rewards.empty())
+			return 1;
+
+		t_reward_map::iterator last = rewards.end();
+
+		last--;
+		return last->first + 1;
 	}
 
 	VA(0x004eec30, 0x29f)
@@ -1290,26 +1349,17 @@ namespace
 
 		if (artifact.get() != 0)
 		{
-			t_editor_obelisk_reward reward(artifact, amount);
-			unsigned                number;
+			t_editor_obelisk_reward reward(t_editor_obelisk_reward::t_artifact_ptr(artifact), amount);
+			unsigned                number = get_unused_number();
 
-			if (m_rewards[m_color].empty())
-				number = 1;
-			else
-			{
-				t_reward_map::iterator last = m_rewards[m_color].end();
-
-				last--;
-				number = last->first + 1;
-			}
-			m_rewards[m_color].insert(t_reward_map::value_type(number, reward));
+			get_rewards().insert(t_reward_map::value_type(number, reward));
 
 			std::string description = reward.get_description();
 			int         index = m_reward_list.AddString(description.c_str());
 
 			if (index < 0)
 			{
-				m_rewards[m_color].erase(number);
+				get_rewards().erase(number);
 				return;
 			}
 			m_reward_list.SetItemData(index, number);
@@ -1327,25 +1377,16 @@ namespace
 
 		if (dialog.DoModal() == IDOK)
 		{
-			unsigned number;
+			unsigned number = get_unused_number();
 
-			if (m_rewards[m_color].empty())
-				number = 1;
-			else
-			{
-				t_reward_map::iterator last = m_rewards[m_color].end();
-
-				last--;
-				number = last->first + 1;
-			}
-			m_rewards[m_color].insert(t_reward_map::value_type(number, reward));
+			get_rewards().insert(t_reward_map::value_type(number, reward));
 
 			std::string description = reward.get_description();
 			int         index = m_reward_list.AddString(description.c_str());
 
 			if (index < 0)
 			{
-				m_rewards[m_color].erase(number);
+				get_rewards().erase(number);
 				return;
 			}
 			m_reward_list.SetItemData(index, number);
@@ -1405,6 +1446,1706 @@ namespace
 	{
 		update_controls();
 	}
+
+	// The name, the difficulty and the descriptions. The sheet hears of it when the name is empty
+	// and when it is not any more: a map without a name cannot be left with OK.
+	class t_general_page : public CPropertyPage
+	{
+	public:
+		t_general_page(t_editor_adventure_map& map, t_handler name_entered_handler, t_handler name_cleared_handler);
+
+		bool is_changed() const
+		{
+			return m_changed;
+		}
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual void OnOK();
+		afx_msg void on_name_changed();
+		DECLARE_MESSAGE_MAP()
+
+	private:
+		// Chosen for the match, not proven: OnOK() has room for two calls more, these are the two
+		// values that the dialog keeps in another type than the map.
+		t_difficulty get_difficulty() const
+		{
+			return static_cast<t_difficulty>(m_difficulty);
+		}
+		bool get_multiplayer() const
+		{
+			return m_is_multiplayer != 0;
+		}
+
+		CString                 m_name;
+		int                     m_difficulty;
+		CString                 m_description;
+		CString                 m_carryover_description;
+		BOOL                    m_is_multiplayer;
+		t_handler               m_name_entered_handler;
+		t_dialog_template       m_template;
+		t_handler               m_name_cleared_handler;
+		t_editor_adventure_map& m_map;
+		bool                    m_changed;
+	}; // SIZE(t_general_page, 0xb4)
+
+	BEGIN_MESSAGE_MAP(t_general_page, CPropertyPage)
+		ON_EN_CHANGE(IDC_NAME, on_name_changed)
+	END_MESSAGE_MAP()
+
+	VA(0x004ef410, 0x258)
+	t_general_page::t_general_page(t_editor_adventure_map& map, t_handler name_entered_handler,
+	                               t_handler name_cleared_handler)
+		: m_name_entered_handler(name_entered_handler), m_name_cleared_handler(name_cleared_handler), m_map(map),
+		  m_changed(false)
+	{
+		m_name = m_map.get_map_name().c_str();
+		m_difficulty = m_map.get_map_difficulty();
+		m_description = add_carriage_returns(m_map.get_map_description()).c_str();
+		m_carryover_description = add_carriage_returns(m_map.get_carryover_description()).c_str();
+		m_is_multiplayer = map.get_is_multiplayer();
+		create_dialog_template(IDD_MAP_PROPERTIES_GENERAL, "map_properties_general", m_template);
+		m_psp.dwFlags |= PSP_DLGINDIRECT;
+		m_psp.pResource = m_template.get();
+	}
+
+	VA(0x004ef750, 0x67)
+	void t_general_page::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Text(pDX, IDC_NAME, m_name);
+		DDX_Radio(pDX, IDC_MAP_DIFFICULTY, m_difficulty);
+		DDX_Text(pDX, IDC_MAP_DESCRIPTION, m_description);
+		DDX_Text(pDX, IDC_CARRYOVER_DESCRIPTION, m_carryover_description);
+		DDX_Check(pDX, IDC_MULTIPLAYER, m_is_multiplayer);
+	}
+
+	VA(0x004ef7c0, 0x41)
+	void t_general_page::on_name_changed()
+	{
+		UpdateData();
+		if (m_name.IsEmpty())
+			m_name_cleared_handler();
+		else
+			m_name_entered_handler();
+	}
+
+	VA(0x004ef810, 0x2f9)
+	void t_general_page::OnOK()
+	{
+		CPropertyPage::OnOK();
+
+		std::string  name = m_name;
+		std::string  description = remove_carriage_returns(std::string(m_description));
+		std::string  carryover_description = remove_carriage_returns(std::string(m_carryover_description));
+		t_difficulty difficulty;
+		bool         is_multiplayer;
+
+		if (name != m_map.get_map_name())
+		{
+			m_changed = true;
+			m_map.set_map_name(name);
+		}
+		difficulty = get_difficulty();
+		if (difficulty != m_map.get_map_difficulty())
+		{
+			m_changed = true;
+			m_map.set_map_difficulty(difficulty);
+		}
+		if (description != m_map.get_map_description())
+		{
+			m_changed = true;
+			m_map.set_map_description(description);
+		}
+		if (carryover_description != m_map.get_carryover_description())
+		{
+			m_changed = true;
+			m_map.set_carryover_description(carryover_description);
+		}
+		is_multiplayer = get_multiplayer();
+		if (is_multiplayer != m_map.get_is_multiplayer())
+		{
+			m_changed = true;
+			m_map.set_is_multiplayer(is_multiplayer);
+		}
+	}
+
+	// The texts that tell the player how the map is won and lost.
+	class t_winloss_page : public CPropertyPage
+	{
+	public:
+		t_winloss_page(t_editor_adventure_map& map);
+
+		bool is_changed() const
+		{
+			return m_changed;
+		}
+		bool validate(CPropertySheet& sheet);
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual void OnOK();
+		afx_msg void on_custom_clicked();
+		DECLARE_MESSAGE_MAP()
+
+	private:
+		CButton                 m_standard_victory_button;
+		CButton                 m_custom_loss_button;
+		CEdit                   m_loss_edit;
+		CButton                 m_custom_victory_button;
+		CEdit                   m_victory_edit;
+		t_dialog_template       m_template;
+		t_editor_adventure_map& m_map;
+		bool                    m_changed;
+	}; // SIZE(t_winloss_page, 0x1c4)
+
+	BEGIN_MESSAGE_MAP(t_winloss_page, CPropertyPage)
+		ON_BN_CLICKED(IDC_CUSTOM_LOSS, on_custom_clicked)
+		ON_BN_CLICKED(IDC_CUSTOM_VICTORY, on_custom_clicked)
+	END_MESSAGE_MAP()
+
+	VA(0x004efb20, 0x18e)
+	t_winloss_page::t_winloss_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	{
+		std::string description = add_carriage_returns(map.get_map_description()); // never used
+
+		create_dialog_template(IDD_MAP_PROPERTIES_WINLOSS, "map_properties_winloss", m_template);
+		m_psp.dwFlags |= PSP_DLGINDIRECT;
+		m_psp.pResource = m_template.get();
+	}
+
+	VA(0x004efd70, 0x67)
+	void t_winloss_page::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_STANDARD_VICTORY, m_standard_victory_button);
+		DDX_Control(pDX, IDC_CUSTOM_LOSS, m_custom_loss_button);
+		DDX_Control(pDX, IDC_LOSS_CONDITION, m_loss_edit);
+		DDX_Control(pDX, IDC_CUSTOM_VICTORY, m_custom_victory_button);
+		DDX_Control(pDX, IDC_VICTORY_CONDITION, m_victory_edit);
+	}
+
+	VA(0x004efde0, 0x20a)
+	BOOL t_winloss_page::OnInitDialog()
+	{
+		CPropertyPage::OnInitDialog();
+		m_standard_victory_button.SetCheck(m_map.is_standard_victory_condition_enabled() ? 1 : 0);
+		m_custom_loss_button.SetCheck(m_map.get_custom_loss_condition_enabled() ? 1 : 0);
+
+		std::string loss_condition = add_carriage_returns(m_map.get_loss_condition());
+
+		m_loss_edit.SetWindowText(loss_condition.c_str());
+		m_custom_victory_button.SetCheck(m_map.get_custom_victory_condition_enabled() ? 1 : 0);
+
+		std::string victory_condition = add_carriage_returns(m_map.get_victory_condition());
+
+		m_victory_edit.SetWindowText(victory_condition.c_str());
+		m_loss_edit.EnableWindow(m_custom_loss_button.GetCheck() != 0);
+		m_victory_edit.EnableWindow(m_custom_victory_button.GetCheck() != 0);
+		return TRUE;
+	}
+
+	VA(0x004efff0, 0x3a8)
+	void t_winloss_page::OnOK()
+	{
+		CPropertyPage::OnOK();
+
+		bool is_standard_victory_enabled = m_standard_victory_button.GetCheck() != 0;
+
+		if (is_standard_victory_enabled != m_map.is_standard_victory_condition_enabled())
+		{
+			m_changed = true;
+			m_map.enable_standard_victory_condition(is_standard_victory_enabled);
+		}
+		if (m_custom_loss_button.GetCheck() != 0)
+		{
+			CString text;
+
+			m_loss_edit.GetWindowText(text);
+
+			std::string loss_condition = remove_carriage_returns(std::string(text));
+
+			if (!m_map.get_custom_loss_condition_enabled() || m_map.get_loss_condition() != loss_condition)
+			{
+				m_changed = true;
+				m_map.set_loss_condition(loss_condition);
+			}
+		}
+		else if (m_map.get_custom_loss_condition_enabled())
+		{
+			m_changed = true;
+			m_map.clear_custom_loss_condition();
+		}
+		if (m_custom_victory_button.GetCheck() != 0)
+		{
+			CString text;
+
+			m_victory_edit.GetWindowText(text);
+
+			std::string victory_condition = remove_carriage_returns(std::string(text));
+
+			if (!m_map.get_custom_victory_condition_enabled() || m_map.get_victory_condition() != victory_condition)
+			{
+				m_changed = true;
+				m_map.set_victory_condition(victory_condition);
+			}
+		}
+		else if (m_map.get_custom_victory_condition_enabled())
+		{
+			m_changed = true;
+			m_map.clear_custom_victory_condition();
+		}
+	}
+
+	VA(0x004f03a0, 0x57)
+	void t_winloss_page::on_custom_clicked()
+	{
+		m_loss_edit.EnableWindow(m_custom_loss_button.GetCheck() != 0);
+		m_victory_edit.EnableWindow(m_custom_victory_button.GetCheck() != 0);
+	}
+
+	// A text of the author's own may not be empty.
+	VA(0x004f0400, 0x1e6)
+	bool t_winloss_page::validate(CPropertySheet& sheet)
+	{
+		if (m_hWnd != 0)
+		{
+			if (m_custom_loss_button.GetCheck() != 0)
+			{
+				CString text;
+
+				m_loss_edit.GetWindowText(text);
+				text.TrimLeft();
+				text.TrimRight();
+				if (text.IsEmpty())
+				{
+					sheet.SetActivePage(this);
+					MessageBox(k_map_properties_winloss_error_no_loss_condition_str.c_str(), 0, MB_ICONERROR);
+					m_loss_edit.SetFocus();
+					return false;
+				}
+			}
+			if (m_custom_victory_button.GetCheck() != 0)
+			{
+				CString text;
+
+				m_victory_edit.GetWindowText(text);
+				text.TrimLeft();
+				text.TrimRight();
+				if (text.IsEmpty())
+				{
+					sheet.SetActivePage(this);
+					MessageBox(k_map_properties_winloss_error_no_victory_condition_str.c_str(), 0, MB_ICONERROR);
+					m_victory_edit.SetFocus();
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	// Who may play a color, with which towns and up to which level of the heroes. The page keeps
+	// the data of all six and shows those of one.
+	class t_player_page : public CPropertyPage
+	{
+	public:
+		t_player_page(t_editor_adventure_map& map);
+
+		bool is_changed() const
+		{
+			return m_changed;
+		}
+		bool validate(CPropertySheet& sheet);
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual void OnOK();
+		afx_msg void on_option_clicked();
+		afx_msg void on_player_selected();
+		DECLARE_MESSAGE_MAP()
+
+	private:
+		typedef t_editor_player_info::t_alignment_set t_alignment_set;
+
+		void disable_controls();
+		void show_player(t_player_color color);
+		void store_player();
+		void update_controls();
+
+		CComboBox               m_ai_importance_box;
+		CButton                 m_alignment_buttons[k_town_type_count];
+		CButton                 m_custom_alignments_button;
+		BOOL                    m_human_check;
+		BOOL                    m_max_level_check;
+		CEdit                   m_max_level_edit;
+		CComboBox               m_player_box;
+		t_ai_importance         m_ai_importance[k_max_players];
+		t_alignment_set         m_alignments[k_max_players];
+		bool                    m_has_custom_alignments[k_max_players];
+		bool                    m_is_present[k_max_players];
+		bool                    m_can_be_human[k_max_players];
+		unsigned short          m_max_level[k_max_players];
+		bool                    m_has_max_level[k_max_players];
+		t_alignment_set         m_legal_alignments[k_max_players];
+		t_player_color          m_player; // k_max_players if the map has none
+		t_dialog_template       m_template;
+		t_editor_adventure_map& m_map;
+		bool                    m_changed;
+	}; // SIZE(t_player_page, 0x368)
+
+	BEGIN_MESSAGE_MAP(t_player_page, CPropertyPage)
+		ON_BN_CLICKED(IDC_ALIGNMENT_CHAOS, on_option_clicked)
+		ON_BN_CLICKED(IDC_ALIGNMENT_DEATH, on_option_clicked)
+		ON_BN_CLICKED(IDC_ALIGNMENT_LIFE, on_option_clicked)
+		ON_BN_CLICKED(IDC_ALIGNMENT_MIGHT, on_option_clicked)
+		ON_BN_CLICKED(IDC_ALIGNMENT_NATURE, on_option_clicked)
+		ON_BN_CLICKED(IDC_ALIGNMENT_ORDER, on_option_clicked)
+		ON_BN_CLICKED(IDC_CUSTOM_ALIGNMENTS, on_option_clicked)
+		ON_BN_CLICKED(IDC_HAS_MAX_LEVEL, on_option_clicked)
+		ON_CBN_SELCHANGE(IDC_CHOICE_PLAYER, on_player_selected)
+	END_MESSAGE_MAP()
+
+	inline void t_player_page::disable_controls()
+	{
+		for (CWnd* control = GetWindow(GW_CHILD); control != 0; control = control->GetNextWindow())
+			control->EnableWindow(false);
+	}
+
+	VA(0x004f0600, 0x22f)
+	t_player_page::t_player_page(t_editor_adventure_map& map)
+		: m_human_check(false), m_max_level_check(false), m_map(map), m_changed(false)
+	{
+		for (int i = 0; i < k_max_players; i++)
+		{
+			t_player_color color = static_cast<t_player_color>(i);
+
+			if (m_map.is_player_present(color))
+			{
+				t_editor_player_info const& info
+					= implicit_cast<t_editor_adventure_map const&>(m_map).get_player_info(color);
+
+				m_is_present[i] = true;
+				info.get_alignments(m_alignments[i]);
+				m_has_custom_alignments[i] = info.get_alignments_customized();
+				m_can_be_human[i] = info.can_be_human();
+				m_max_level[i] = info.get_max_level();
+				m_has_max_level[i] = info.has_max_level();
+				info.get_legal_alignments(m_legal_alignments[i]);
+				m_ai_importance[i] = info.get_ai_importance();
+			}
+			else
+				m_is_present[i] = false;
+		}
+		create_dialog_template(IDD_MAP_PROPERTIES_PLAYER, "map_properties_player", m_template);
+		m_psp.dwFlags |= PSP_DLGINDIRECT;
+		m_psp.pResource = m_template.get();
+	}
+
+	VA(0x004f0900, 0x1c3)
+	void t_player_page::store_player()
+	{
+		if (m_hWnd != 0)
+		{
+			UpdateData();
+			for (int i = 0; i < k_town_type_count; i++)
+				m_alignments[m_player][i] = m_alignment_buttons[i].GetCheck() != 0;
+			m_has_custom_alignments[m_player] = m_custom_alignments_button.GetCheck() != 0;
+			m_can_be_human[m_player] = m_human_check != 0;
+			m_has_max_level[m_player] = m_max_level_check != 0;
+
+			CString text;
+
+			m_max_level_edit.GetWindowText(text);
+			m_max_level[m_player] = atoi(text);
+			m_ai_importance[m_player]
+				= static_cast<t_ai_importance>(m_ai_importance_box.GetItemData(m_ai_importance_box.GetCurSel()));
+		}
+	}
+
+	VA(0x004f0ad0, 0xe5)
+	void t_player_page::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_CUSTOM_ALIGNMENTS, m_custom_alignments_button);
+		DDX_Control(pDX, IDC_AI_IMPORTANCE, m_ai_importance_box);
+		DDX_Check(pDX, IDC_HUMAN_CHECKBOX, m_human_check);
+		DDX_Check(pDX, IDC_HAS_MAX_LEVEL, m_max_level_check);
+		DDX_Control(pDX, IDC_MAX_LEVEL, m_max_level_edit);
+		DDX_Control(pDX, IDC_CHOICE_PLAYER, m_player_box);
+		DDX_Control(pDX, IDC_ALIGNMENT_CHAOS, m_alignment_buttons[k_town_chaos]);
+		DDX_Control(pDX, IDC_ALIGNMENT_DEATH, m_alignment_buttons[k_town_death]);
+		DDX_Control(pDX, IDC_ALIGNMENT_LIFE, m_alignment_buttons[k_town_life]);
+		DDX_Control(pDX, IDC_ALIGNMENT_MIGHT, m_alignment_buttons[k_town_might]);
+		DDX_Control(pDX, IDC_ALIGNMENT_NATURE, m_alignment_buttons[k_town_nature]);
+		DDX_Control(pDX, IDC_ALIGNMENT_ORDER, m_alignment_buttons[k_town_order]);
+	}
+
+	// Of the alignments that the author allows two have to be left.
+	VA(0x004f0bc0, 0x1e0)
+	void t_player_page::update_controls()
+	{
+		int i;
+
+		if (m_player == k_max_players)
+		{
+			disable_controls();
+			return;
+		}
+		if (m_legal_alignments[m_player].count() <= 1)
+		{
+			m_custom_alignments_button.EnableWindow(false);
+			for (i = 0; i < k_town_type_count; i++)
+				m_alignment_buttons[i].EnableWindow(false);
+		}
+		else
+		{
+			m_custom_alignments_button.EnableWindow(true);
+			if (m_custom_alignments_button.GetCheck() != 0)
+			{
+				int count = 0;
+
+				for (i = 0; i < k_town_type_count; i++)
+				{
+					if (m_legal_alignments[m_player].test(i))
+					{
+						m_alignment_buttons[i].EnableWindow(true);
+						if (m_alignment_buttons[i].GetCheck() != 0)
+							count++;
+					}
+					else
+						m_alignment_buttons[i].EnableWindow(false);
+				}
+				if (count <= 1)
+				{
+					for (i = 0; i < k_town_type_count; i++)
+					{
+						if (m_legal_alignments[m_player].test(i) && m_alignment_buttons[i].GetCheck() != 0)
+							m_alignment_buttons[i].EnableWindow(false);
+					}
+				}
+			}
+			else
+			{
+				for (i = 0; i < k_town_type_count; i++)
+					m_alignment_buttons[i].EnableWindow(false);
+			}
+		}
+		m_max_level_edit.EnableWindow(m_max_level_check);
+	}
+
+	VA(0x004f0da0, 0x13)
+	void t_player_page::on_option_clicked()
+	{
+		UpdateData();
+		update_controls();
+	}
+
+	VA(0x004f0dc0, 0x41)
+	void t_player_page::on_player_selected()
+	{
+		t_player_color color = static_cast<t_player_color>(m_player_box.GetItemData(m_player_box.GetCurSel()));
+
+		store_player();
+		show_player(color);
+	}
+
+	VA(0x004f0e10, 0x223)
+	BOOL t_player_page::OnInitDialog()
+	{
+		int  i;
+		bool has_players;
+
+		CPropertyPage::OnInitDialog();
+		for (i = 0; i < k_town_type_count; i++)
+			m_alignment_buttons[i].SetWindowText(get_town_type_name(static_cast<t_town_type>(i)).c_str());
+		has_players = false;
+		for (i = 0; i < k_max_players; i++)
+		{
+			if (m_is_present[i])
+			{
+				has_players = true;
+
+				std::string name = get_player_color_name(static_cast<t_player_color>(i));
+				int         index = m_player_box.AddString(name.c_str());
+
+				if (index >= 0)
+					m_player_box.SetItemData(index, i);
+			}
+		}
+		if (has_players)
+		{
+			insert_item(m_ai_importance_box, k_ai_importance_normal_str, k_ai_importance_normal);
+			insert_item(m_ai_importance_box, k_ai_importance_high_str, k_ai_importance_high);
+			insert_item(m_ai_importance_box, k_ai_importance_vital_str, k_ai_importance_vital);
+			select_item(m_ai_importance_box, k_ai_importance_normal);
+			show_player(static_cast<t_player_color>(m_player_box.GetItemData(0)));
+		}
+		else
+		{
+			int index = m_player_box.AddString(k_player_properties_no_players_message_str.c_str());
+
+			m_player_box.SetItemData(index, k_max_players);
+			disable_controls();
+			m_player = k_max_players;
+		}
+		m_player_box.SetCurSel(0);
+		return TRUE;
+	}
+
+	VA(0x004f1040, 0x1b2)
+	void t_player_page::OnOK()
+	{
+		CPropertyPage::OnOK();
+		if (m_player != k_max_players)
+		{
+			store_player();
+			for (int i = 0; i < k_max_players; i++)
+			{
+				if (m_is_present[i])
+				{
+					t_editor_player_info& info = m_map.get_player_info(static_cast<t_player_color>(i));
+
+					if (m_legal_alignments[i].count() > 1)
+					{
+						if (m_has_custom_alignments[i])
+						{
+							if (info.get_alignments_customized())
+							{
+								t_alignment_set alignments;
+
+								info.get_alignments(alignments);
+								if (alignments != m_alignments[i])
+									m_changed = true;
+							}
+							else
+								m_changed = true;
+							info.set_alignments(m_alignments[i]);
+						}
+						else
+						{
+							if (info.get_alignments_customized())
+								m_changed = true;
+							info.clear_custom_alignments();
+						}
+					}
+					if (m_can_be_human[i] != info.can_be_human())
+					{
+						m_changed = true;
+						info.set_can_be_human(m_can_be_human[i]);
+					}
+					if (m_has_max_level[i])
+					{
+						if (!info.has_max_level() || info.get_max_level() != m_max_level[i])
+						{
+							m_changed = true;
+							info.set_max_level(m_max_level[i]);
+						}
+					}
+					else if (info.has_max_level())
+					{
+						m_changed = true;
+						info.clear_max_level();
+					}
+					if (info.get_ai_importance() != m_ai_importance[i])
+					{
+						info.set_ai_importance(m_ai_importance[i]);
+						m_changed = true;
+					}
+				}
+			}
+		}
+	}
+
+	VA(0x004f1200, 0x1ba)
+	void t_player_page::show_player(t_player_color color)
+	{
+		m_player = color;
+		for (int i = 0; i < k_town_type_count; i++)
+			m_alignment_buttons[i].SetCheck(m_alignments[m_player][i]);
+		if (m_legal_alignments[m_player].count() <= 1)
+			m_custom_alignments_button.SetCheck(false);
+		else
+			m_custom_alignments_button.SetCheck(m_has_custom_alignments[m_player]);
+		select_item(m_ai_importance_box, m_ai_importance[m_player]);
+		m_human_check = m_can_be_human[m_player];
+		m_max_level_check = m_has_max_level[m_player];
+
+		CString text;
+
+		text.Format("%u", m_max_level[m_player]);
+		m_max_level_edit.SetWindowText(text);
+		UpdateData(false);
+		update_controls();
+	}
+
+	// One of the players has to be for a human, and a greatest level may not be zero.
+	VA(0x004f13c0, 0x169)
+	bool t_player_page::validate(CPropertySheet& sheet)
+	{
+		bool has_players = false;
+		bool has_humans = false;
+
+		store_player();
+		for (int i = 0; i < k_max_players; i++)
+		{
+			if (m_is_present[i])
+			{
+				has_players = true;
+				if (m_can_be_human[i])
+					has_humans = true;
+				if (m_has_max_level[i] && m_max_level[i] <= 0)
+				{
+					sheet.SetActivePage(this);
+					MessageBox(k_player_properties_error_max_level_too_low_str.c_str(), 0, MB_ICONERROR);
+
+					int count = m_player_box.GetCount();
+
+					for (int j = 0; j < count; j++)
+					{
+						if (m_player_box.GetItemData(j) == i)
+						{
+							m_player_box.SetCurSel(j);
+							break;
+						}
+					}
+					show_player(static_cast<t_player_color>(i));
+					m_max_level_edit.SetFocus();
+					return false;
+				}
+			}
+		}
+		if (has_players && !has_humans)
+		{
+			sheet.SetActivePage(this);
+			MessageBox(k_player_properties_error_no_humans_str.c_str(), 0, MB_ICONERROR);
+			GetDlgItem(IDC_HUMAN_CHECKBOX)->SetFocus();
+			return false;
+		}
+		return true;
+	}
+
+	int const k_max_teams = 5;
+
+	// Which players play together. The buttons of a player stand in one line, one for each team. A
+	// click on the player's name goes to the button of this line that is pressed.
+	class t_teams_page : public CPropertyPage
+	{
+	public:
+		t_teams_page(t_editor_adventure_map& map);
+
+		bool is_changed() const
+		{
+			return m_changed;
+		}
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual void OnOK();
+		afx_msg void on_option_clicked();
+		afx_msg void on_player_1_kill_focus();
+		afx_msg void on_player_2_kill_focus();
+		afx_msg void on_player_3_kill_focus();
+		afx_msg void on_player_4_kill_focus();
+		afx_msg void on_player_5_kill_focus();
+		afx_msg void on_player_6_kill_focus();
+		afx_msg void on_player_1_clicked();
+		afx_msg void on_player_2_clicked();
+		afx_msg void on_player_3_clicked();
+		afx_msg void on_player_4_clicked();
+		afx_msg void on_player_5_clicked();
+		afx_msg void on_player_6_clicked();
+		afx_msg void on_player_1_set_focus();
+		afx_msg void on_player_2_set_focus();
+		afx_msg void on_player_3_set_focus();
+		afx_msg void on_player_4_set_focus();
+		afx_msg void on_player_5_set_focus();
+		afx_msg void on_player_6_set_focus();
+		DECLARE_MESSAGE_MAP()
+
+	private:
+		void update_controls();
+
+		int get_team_count() const;
+
+		CButton                 m_enable_button;
+		CButton                 m_team_count_buttons[k_max_teams];
+		t_focus_rect_static     m_player_labels[k_max_players];
+		CButton                 m_team_buttons[k_max_teams][k_max_players];
+		t_dialog_template       m_template;
+		t_editor_adventure_map& m_map;
+		bool                    m_changed;
+	}; // SIZE(t_teams_page, 0xa88)
+
+	BEGIN_MESSAGE_MAP(t_teams_page, CPropertyPage)
+		ON_BN_CLICKED(IDC_ENABLE_TEAMS, on_option_clicked)
+		ON_BN_CLICKED(IDC_TEAM_COUNT_1, on_option_clicked)
+		ON_BN_CLICKED(IDC_TEAM_COUNT_2, on_option_clicked)
+		ON_BN_CLICKED(IDC_TEAM_COUNT_3, on_option_clicked)
+		ON_BN_CLICKED(IDC_TEAM_COUNT_4, on_option_clicked)
+		ON_BN_CLICKED(IDC_TEAM_COUNT_5, on_option_clicked)
+		ON_BN_CLICKED(IDC_PLAYER_1_LABEL, on_player_1_clicked)
+		ON_BN_CLICKED(IDC_PLAYER_2_LABEL, on_player_2_clicked)
+		ON_BN_CLICKED(IDC_PLAYER_3_LABEL, on_player_3_clicked)
+		ON_BN_CLICKED(IDC_PLAYER_4_LABEL, on_player_4_clicked)
+		ON_BN_CLICKED(IDC_PLAYER_5_LABEL, on_player_5_clicked)
+		ON_BN_CLICKED(IDC_PLAYER_6_LABEL, on_player_6_clicked)
+		ON_BN_SETFOCUS(IDC_PLAYER_1_TEAM_1, on_player_1_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_1_TEAM_2, on_player_1_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_1_TEAM_3, on_player_1_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_1_TEAM_4, on_player_1_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_1_TEAM_5, on_player_1_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_2_TEAM_1, on_player_2_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_2_TEAM_2, on_player_2_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_2_TEAM_3, on_player_2_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_2_TEAM_4, on_player_2_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_2_TEAM_5, on_player_2_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_3_TEAM_1, on_player_3_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_3_TEAM_2, on_player_3_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_3_TEAM_3, on_player_3_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_3_TEAM_4, on_player_3_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_3_TEAM_5, on_player_3_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_4_TEAM_1, on_player_4_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_4_TEAM_2, on_player_4_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_4_TEAM_3, on_player_4_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_4_TEAM_4, on_player_4_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_4_TEAM_5, on_player_4_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_5_TEAM_1, on_player_5_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_5_TEAM_2, on_player_5_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_5_TEAM_3, on_player_5_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_5_TEAM_4, on_player_5_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_5_TEAM_5, on_player_5_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_6_TEAM_1, on_player_6_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_6_TEAM_2, on_player_6_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_6_TEAM_3, on_player_6_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_6_TEAM_4, on_player_6_set_focus)
+		ON_BN_SETFOCUS(IDC_PLAYER_6_TEAM_5, on_player_6_set_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_1_TEAM_1, on_player_1_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_1_TEAM_2, on_player_1_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_1_TEAM_3, on_player_1_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_1_TEAM_4, on_player_1_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_1_TEAM_5, on_player_1_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_2_TEAM_1, on_player_2_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_2_TEAM_2, on_player_2_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_2_TEAM_3, on_player_2_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_2_TEAM_4, on_player_2_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_2_TEAM_5, on_player_2_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_3_TEAM_1, on_player_3_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_3_TEAM_2, on_player_3_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_3_TEAM_3, on_player_3_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_3_TEAM_4, on_player_3_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_3_TEAM_5, on_player_3_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_4_TEAM_1, on_player_4_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_4_TEAM_2, on_player_4_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_4_TEAM_3, on_player_4_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_4_TEAM_4, on_player_4_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_4_TEAM_5, on_player_4_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_5_TEAM_1, on_player_5_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_5_TEAM_2, on_player_5_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_5_TEAM_3, on_player_5_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_5_TEAM_4, on_player_5_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_5_TEAM_5, on_player_5_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_6_TEAM_1, on_player_6_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_6_TEAM_2, on_player_6_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_6_TEAM_3, on_player_6_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_6_TEAM_4, on_player_6_kill_focus)
+		ON_BN_KILLFOCUS(IDC_PLAYER_6_TEAM_5, on_player_6_kill_focus)
+	END_MESSAGE_MAP()
+
+	VA(0x004f1540, 0x17f)
+	t_teams_page::t_teams_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	{
+		create_dialog_template(IDD_MAP_PROPERTIES_TEAMS, "map_properties_teams", m_template);
+		m_psp.dwFlags |= PSP_DLGINDIRECT;
+		m_psp.pResource = m_template.get();
+	}
+
+	VA(0x004f17e0, 0x301)
+	void t_teams_page::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_ENABLE_TEAMS, m_enable_button);
+		DDX_Control(pDX, IDC_TEAM_COUNT_1, m_team_count_buttons[0]);
+		DDX_Control(pDX, IDC_TEAM_COUNT_2, m_team_count_buttons[1]);
+		DDX_Control(pDX, IDC_TEAM_COUNT_3, m_team_count_buttons[2]);
+		DDX_Control(pDX, IDC_TEAM_COUNT_4, m_team_count_buttons[3]);
+		DDX_Control(pDX, IDC_TEAM_COUNT_5, m_team_count_buttons[4]);
+		DDX_Control(pDX, IDC_PLAYER_1_LABEL, m_player_labels[0]);
+		DDX_Control(pDX, IDC_PLAYER_2_LABEL, m_player_labels[1]);
+		DDX_Control(pDX, IDC_PLAYER_3_LABEL, m_player_labels[2]);
+		DDX_Control(pDX, IDC_PLAYER_4_LABEL, m_player_labels[3]);
+		DDX_Control(pDX, IDC_PLAYER_5_LABEL, m_player_labels[4]);
+		DDX_Control(pDX, IDC_PLAYER_6_LABEL, m_player_labels[5]);
+		DDX_Control(pDX, IDC_PLAYER_1_TEAM_1, m_team_buttons[0][0]);
+		DDX_Control(pDX, IDC_PLAYER_2_TEAM_1, m_team_buttons[0][1]);
+		DDX_Control(pDX, IDC_PLAYER_3_TEAM_1, m_team_buttons[0][2]);
+		DDX_Control(pDX, IDC_PLAYER_4_TEAM_1, m_team_buttons[0][3]);
+		DDX_Control(pDX, IDC_PLAYER_5_TEAM_1, m_team_buttons[0][4]);
+		DDX_Control(pDX, IDC_PLAYER_6_TEAM_1, m_team_buttons[0][5]);
+		DDX_Control(pDX, IDC_PLAYER_1_TEAM_2, m_team_buttons[1][0]);
+		DDX_Control(pDX, IDC_PLAYER_2_TEAM_2, m_team_buttons[1][1]);
+		DDX_Control(pDX, IDC_PLAYER_3_TEAM_2, m_team_buttons[1][2]);
+		DDX_Control(pDX, IDC_PLAYER_4_TEAM_2, m_team_buttons[1][3]);
+		DDX_Control(pDX, IDC_PLAYER_5_TEAM_2, m_team_buttons[1][4]);
+		DDX_Control(pDX, IDC_PLAYER_6_TEAM_2, m_team_buttons[1][5]);
+		DDX_Control(pDX, IDC_PLAYER_1_TEAM_3, m_team_buttons[2][0]);
+		DDX_Control(pDX, IDC_PLAYER_2_TEAM_3, m_team_buttons[2][1]);
+		DDX_Control(pDX, IDC_PLAYER_3_TEAM_3, m_team_buttons[2][2]);
+		DDX_Control(pDX, IDC_PLAYER_4_TEAM_3, m_team_buttons[2][3]);
+		DDX_Control(pDX, IDC_PLAYER_5_TEAM_3, m_team_buttons[2][4]);
+		DDX_Control(pDX, IDC_PLAYER_6_TEAM_3, m_team_buttons[2][5]);
+		DDX_Control(pDX, IDC_PLAYER_1_TEAM_4, m_team_buttons[3][0]);
+		DDX_Control(pDX, IDC_PLAYER_2_TEAM_4, m_team_buttons[3][1]);
+		DDX_Control(pDX, IDC_PLAYER_3_TEAM_4, m_team_buttons[3][2]);
+		DDX_Control(pDX, IDC_PLAYER_4_TEAM_4, m_team_buttons[3][3]);
+		DDX_Control(pDX, IDC_PLAYER_5_TEAM_4, m_team_buttons[3][4]);
+		DDX_Control(pDX, IDC_PLAYER_6_TEAM_4, m_team_buttons[3][5]);
+		DDX_Control(pDX, IDC_PLAYER_1_TEAM_5, m_team_buttons[4][0]);
+		DDX_Control(pDX, IDC_PLAYER_2_TEAM_5, m_team_buttons[4][1]);
+		DDX_Control(pDX, IDC_PLAYER_3_TEAM_5, m_team_buttons[4][2]);
+		DDX_Control(pDX, IDC_PLAYER_4_TEAM_5, m_team_buttons[4][3]);
+		DDX_Control(pDX, IDC_PLAYER_5_TEAM_5, m_team_buttons[4][4]);
+		DDX_Control(pDX, IDC_PLAYER_6_TEAM_5, m_team_buttons[4][5]);
+	}
+
+	VA(0x004f1af0, 0x284)
+	void t_teams_page::update_controls()
+	{
+		int player_count = m_map.get_player_count();
+
+		if (player_count <= 1)
+		{
+			m_enable_button.EnableWindow(false);
+			m_enable_button.SetCheck(0);
+		}
+		else
+			m_enable_button.EnableWindow(true);
+		if (m_enable_button.GetCheck() != 0)
+		{
+			for (CWnd* control = m_enable_button.GetNextWindow(); control != 0; control = control->GetNextWindow())
+				control->EnableWindow(true);
+
+			int i;
+			int team_count = 0;
+
+			for (i = 0; i < player_count - 1; i++)
+			{
+				if (m_team_count_buttons[i].GetCheck() != 0)
+					team_count = i + 1;
+				m_team_count_buttons[i].EnableWindow(true);
+			}
+			for (; i < ELEMENTS_OF(m_team_count_buttons); i++)
+				m_team_count_buttons[i].EnableWindow(false);
+			if (team_count == 0)
+			{
+				m_team_count_buttons[0].SetCheck(1);
+				team_count = 1;
+			}
+			for (i = 0; i < k_max_players; i++)
+			{
+				bool is_present = m_map.is_player_present(static_cast<t_player_color>(i));
+				bool has_team = false;
+
+				for (int team = 0; team < k_max_teams; team++)
+				{
+					if (team < team_count && is_present)
+					{
+						m_team_buttons[team][i].EnableWindow(true);
+						has_team = has_team || m_team_buttons[team][i].GetCheck() != 0;
+					}
+					else
+					{
+						m_team_buttons[team][i].EnableWindow(false);
+						m_team_buttons[team][i].SetCheck(0);
+					}
+				}
+				if (is_present && !has_team)
+					m_team_buttons[0][i].SetCheck(1);
+				m_player_labels[i].EnableWindow(is_present);
+			}
+		}
+		else
+		{
+			for (CWnd* control = m_enable_button.GetNextWindow(); control != 0; control = control->GetNextWindow())
+			{
+				control->EnableWindow(false);
+
+				CButton* button = dynamic_cast<CButton*>(control);
+
+				if (button != 0)
+					button->SetCheck(0);
+			}
+		}
+	}
+
+	VA(0x004f1d80, 0x5)
+	void t_teams_page::on_option_clicked()
+	{
+		update_controls();
+	}
+
+	VA(0x004f1d90, 0xe)
+	void t_teams_page::on_player_1_kill_focus()
+	{
+		m_player_labels[0].show_focus_rect(false);
+	}
+
+	VA(0x004f1da0, 0xe)
+	void t_teams_page::on_player_2_kill_focus()
+	{
+		m_player_labels[1].show_focus_rect(false);
+	}
+
+	VA(0x004f1db0, 0xe)
+	void t_teams_page::on_player_3_kill_focus()
+	{
+		m_player_labels[2].show_focus_rect(false);
+	}
+
+	VA(0x004f1dc0, 0xe)
+	void t_teams_page::on_player_4_kill_focus()
+	{
+		m_player_labels[3].show_focus_rect(false);
+	}
+
+	VA(0x004f1dd0, 0xe)
+	void t_teams_page::on_player_5_kill_focus()
+	{
+		m_player_labels[4].show_focus_rect(false);
+	}
+
+	VA(0x004f1de0, 0xe)
+	void t_teams_page::on_player_6_kill_focus()
+	{
+		m_player_labels[5].show_focus_rect(false);
+	}
+
+	VA(0x004f1df0, 0x2a)
+	void t_teams_page::on_player_1_clicked()
+	{
+		GotoDlgCtrl(&m_player_labels[0]);
+		NextDlgCtrl();
+	}
+
+	VA(0x004f1e20, 0x2a)
+	void t_teams_page::on_player_2_clicked()
+	{
+		GotoDlgCtrl(&m_player_labels[1]);
+		NextDlgCtrl();
+	}
+
+	VA(0x004f1e50, 0x2a)
+	void t_teams_page::on_player_3_clicked()
+	{
+		GotoDlgCtrl(&m_player_labels[2]);
+		NextDlgCtrl();
+	}
+
+	VA(0x004f1e80, 0x2a)
+	void t_teams_page::on_player_4_clicked()
+	{
+		GotoDlgCtrl(&m_player_labels[3]);
+		NextDlgCtrl();
+	}
+
+	VA(0x004f1eb0, 0x2a)
+	void t_teams_page::on_player_5_clicked()
+	{
+		GotoDlgCtrl(&m_player_labels[4]);
+		NextDlgCtrl();
+	}
+
+	VA(0x004f1ee0, 0x2a)
+	void t_teams_page::on_player_6_clicked()
+	{
+		GotoDlgCtrl(&m_player_labels[5]);
+		NextDlgCtrl();
+	}
+
+	VA(0x004f1f10, 0xe)
+	void t_teams_page::on_player_1_set_focus()
+	{
+		m_player_labels[0].show_focus_rect(true);
+	}
+
+	VA(0x004f1f20, 0xe)
+	void t_teams_page::on_player_2_set_focus()
+	{
+		m_player_labels[1].show_focus_rect(true);
+	}
+
+	VA(0x004f1f30, 0xe)
+	void t_teams_page::on_player_3_set_focus()
+	{
+		m_player_labels[2].show_focus_rect(true);
+	}
+
+	VA(0x004f1f40, 0xe)
+	void t_teams_page::on_player_4_set_focus()
+	{
+		m_player_labels[3].show_focus_rect(true);
+	}
+
+	VA(0x004f1f50, 0xe)
+	void t_teams_page::on_player_5_set_focus()
+	{
+		m_player_labels[4].show_focus_rect(true);
+	}
+
+	VA(0x004f1f60, 0xe)
+	void t_teams_page::on_player_6_set_focus()
+	{
+		m_player_labels[5].show_focus_rect(true);
+	}
+
+	VA(0x004f1f70, 0x342)
+	BOOL t_teams_page::OnInitDialog()
+	{
+		int i;
+
+		CPropertyPage::OnInitDialog();
+		for (i = 0; i < k_max_players; i++)
+		{
+			std::string text = replace_keywords(k_team_player_format_str, "%number", format_string("%d", i + 1), "%color",
+			                                    get_player_color_name(static_cast<t_player_color>(i)));
+
+			m_player_labels[i].SetWindowText(text.c_str());
+		}
+		if (m_map.get_player_count() > 1)
+		{
+			if (m_map.has_player_teams())
+			{
+				m_enable_button.SetCheck(1);
+
+				t_editor_team_list const& teams = m_map.get_teams();
+
+				m_team_count_buttons[teams.size() - 1].SetCheck(1);
+				for (i = 0; i < k_max_players; i++)
+				{
+					if (m_map.is_player_present(static_cast<t_player_color>(i)))
+					{
+						t_editor_team_list::const_iterator team;
+
+						for (team = teams.begin(); team != teams.end(); team++)
+						{
+							if ((*team)[i])
+							{
+								m_team_buttons[team - teams.begin()][i].SetCheck(1);
+								break;
+							}
+						}
+						if (team == teams.end())
+							m_team_buttons[0][i].SetCheck(1);
+					}
+				}
+			}
+			else
+				m_enable_button.SetCheck(0);
+		}
+		update_controls();
+		return TRUE;
+	}
+
+	// Chosen for the match, not proven: OnOK() calls the same functions as the original only when
+	// this loop stands in one of its own.
+	inline int t_teams_page::get_team_count() const
+	{
+		int i;
+		int count;
+
+		for (i = 0; i < ELEMENTS_OF(m_team_count_buttons); i++)
+		{
+			if (m_team_count_buttons[i].GetCheck() != 0)
+			{
+				count = i + 1;
+				break;
+			}
+		}
+		if (i == ELEMENTS_OF(m_team_count_buttons))
+			count = i;
+		return count;
+	}
+
+	VA(0x004f22c0, 0x373)
+	void t_teams_page::OnOK()
+	{
+		CPropertyPage::OnOK();
+		if (m_enable_button.GetCheck() != 0)
+		{
+			t_editor_team_list teams;
+			int                i;
+			int                team_count = get_team_count();
+
+			teams.resize(team_count);
+			for (i = 0; i < k_max_players; i++)
+			{
+				if (m_map.is_player_present(static_cast<t_player_color>(i)))
+				{
+					for (int team = 0; team < team_count; team++)
+					{
+						if (m_team_buttons[team][i].GetCheck() != 0)
+						{
+							teams[team][i] = true;
+							break;
+						}
+					}
+				}
+			}
+			for (i = 0; i < teams.size();)
+			{
+				if (!teams[i].none())
+					i++;
+				else
+					teams.erase(teams.begin() + i);
+			}
+
+			t_editor_team_list const& old_teams = m_map.get_teams();
+
+			if (old_teams.size() != teams.size())
+				m_changed = true;
+			else
+			{
+				t_editor_team_list::const_iterator team;
+
+				for (team = teams.begin(); !m_changed && team != teams.end(); team++)
+				{
+					t_editor_team_list::const_iterator old_team;
+					bool                               is_found = false;
+
+					for (old_team = old_teams.begin(); !is_found && old_team != old_teams.end(); old_team++)
+					{
+						if (*team == *old_team)
+							is_found = true;
+					}
+					if (!is_found)
+						m_changed = true;
+				}
+			}
+			if (m_changed)
+				m_map.set_teams(teams);
+		}
+		else if (m_map.has_player_teams())
+		{
+			m_changed = true;
+
+			t_editor_team_list teams;
+
+			for (int i = 0; i < k_max_players; i++)
+			{
+				if (m_map.is_player_present(static_cast<t_player_color>(i)))
+				{
+					std::bitset<k_max_players> team;
+
+					team[i] = true;
+					teams.push_back(team);
+				}
+			}
+			m_map.set_teams(teams);
+		}
+	}
+
+	// Which heroes can appear on the map, by their portraits. At least one of each class and sex
+	// has to be left: the last one cannot be unchecked.
+	class t_allowed_heroes_page : public CPropertyPage
+	{
+	public:
+		t_allowed_heroes_page(t_editor_adventure_map& map);
+
+		bool is_changed() const
+		{
+			return m_changed;
+		}
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual void OnOK();
+		afx_msg void on_custom_clicked();
+		DECLARE_MESSAGE_MAP()
+
+	private:
+		void update_controls();
+
+		CCheckListBox           m_list;
+		CButton                 m_custom_button;
+		t_dialog_template       m_template;
+		t_editor_adventure_map& m_map;
+		bool                    m_changed;
+	}; // SIZE(t_allowed_heroes_page, 0x118)
+
+	BEGIN_MESSAGE_MAP(t_allowed_heroes_page, CPropertyPage)
+		ON_BN_CLICKED(IDC_CUSTOM_ALLOWED, on_custom_clicked)
+		ON_CLBN_CHKCHANGE(IDC_ALLOWED_LIST, on_custom_clicked)
+	END_MESSAGE_MAP()
+
+	VA(0x004f2650, 0x141)
+	t_allowed_heroes_page::t_allowed_heroes_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	{
+		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_heroes", m_template);
+		m_psp.dwFlags |= PSP_DLGINDIRECT;
+		m_psp.pResource = m_template.get();
+	}
+
+	// Evidence: folded with the equal function of t_allowed_spells_page at 0x004f30f0.
+	void t_allowed_heroes_page::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_ALLOWED_LIST, m_list);
+		DDX_Control(pDX, IDC_CUSTOM_ALLOWED, m_custom_button);
+	}
+
+	VA(0x004f2850, 0x206)
+	BOOL t_allowed_heroes_page::OnInitDialog()
+	{
+		CPropertyPage::OnInitDialog();
+		m_custom_button.SetCheck(m_map.get_allowed_heroes_customized() ? 1 : 0);
+
+		t_bool_array const& allowed_heroes = m_map.get_allowed_heroes();
+		t_default_hero_list hero_list;
+
+		for (int hero_class = 0; hero_class < k_hero_class_basic_count; hero_class++)
+		{
+			bool is_male = false;
+
+			do
+			{
+				std::vector<t_default_hero>           heroes = hero_list.get_unused(static_cast<t_hero_class>(hero_class), is_male);
+				std::vector<t_default_hero>::iterator hero;
+
+				for (hero = heroes.begin(); hero != heroes.end(); hero++)
+				{
+					int index = m_list.InsertString(-1, hero->name.c_str());
+
+					m_list.SetItemData(index, hero->portrait_id);
+					m_list.SetCheck(index, allowed_heroes[hero->portrait_id] ? 1 : 0);
+				}
+				is_male = !is_male;
+			} while (is_male);
+		}
+		update_controls();
+		return TRUE;
+	}
+
+	VA(0x004f2ab0, 0x2c3)
+	void t_allowed_heroes_page::OnOK()
+	{
+		if (m_custom_button.GetCheck() != 0)
+		{
+			t_bool_array      allowed_heroes;
+			std::vector<bool> is_listed; // the others have no name of their own
+			int               count;
+			int               i;
+
+			allowed_heroes.resize(get_hero_portrait_count());
+			is_listed.resize(get_hero_portrait_count());
+			count = m_list.GetCount();
+			for (i = 0; i < count; i++)
+			{
+				int portrait_id = m_list.GetItemData(i);
+
+				is_listed[portrait_id] = true;
+				allowed_heroes[portrait_id] = m_list.GetCheck(i) != 0;
+			}
+			if (!m_map.get_allowed_heroes_customized())
+				m_changed = true;
+			else
+			{
+				t_bool_array const& old_heroes = m_map.get_allowed_heroes();
+
+				for (i = 0; !m_changed && i < allowed_heroes.size(); i++)
+				{
+					if (is_listed[i] && allowed_heroes[i] != old_heroes[i])
+						m_changed = true;
+				}
+			}
+			if (m_changed)
+				m_map.set_allowed_heroes(allowed_heroes);
+		}
+		else if (m_map.get_allowed_heroes_customized())
+		{
+			m_changed = true;
+			m_map.clear_allowed_heroes();
+		}
+	}
+
+	VA(0x004f2d80, 0x163)
+	void t_allowed_heroes_page::update_controls()
+	{
+		int count = m_list.GetCount();
+		int i;
+
+		if (m_custom_button.GetCheck() == 0)
+		{
+			for (i = 0; i < count; i++)
+				m_list.Enable(i, false);
+		}
+		else
+		{
+			int counts[k_hero_class_basic_count][2];
+
+			memset(counts, 0, sizeof(counts));
+			for (i = 0; i < count; i++)
+			{
+				if (m_list.GetCheck(i) != 0)
+				{
+					int biography_id = get_default_biography_id_from_portrait_id(m_list.GetItemData(i));
+
+					if (biography_id >= 0)
+						counts[get_default_hero_class(biography_id)][get_default_is_male(biography_id)]++;
+				}
+			}
+			for (i = 0; i < count; i++)
+			{
+				int biography_id = get_default_biography_id_from_portrait_id(m_list.GetItemData(i));
+
+				m_list.Enable(i, biography_id < 0
+				                     || counts[get_default_hero_class(biography_id)][get_default_is_male(biography_id)] > 1
+				                     || m_list.GetCheck(i) == 0);
+			}
+		}
+	}
+
+	VA(0x004f2ef0, 0x5)
+	void t_allowed_heroes_page::on_custom_clicked()
+	{
+		update_controls();
+	}
+
+	// Which spells the heroes can learn on the map.
+	class t_allowed_spells_page : public CPropertyPage
+	{
+	public:
+		t_allowed_spells_page(t_editor_adventure_map& map);
+
+		bool is_changed() const
+		{
+			return m_changed;
+		}
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual void OnOK();
+		afx_msg void on_custom_clicked();
+		DECLARE_MESSAGE_MAP()
+
+	private:
+		void update_controls();
+
+		CCheckListBox           m_list;
+		CButton                 m_custom_button;
+		t_dialog_template       m_template;
+		t_editor_adventure_map& m_map;
+		bool                    m_changed;
+	}; // SIZE(t_allowed_spells_page, 0x118)
+
+	BEGIN_MESSAGE_MAP(t_allowed_spells_page, CPropertyPage)
+		ON_BN_CLICKED(IDC_CUSTOM_ALLOWED, on_custom_clicked)
+	END_MESSAGE_MAP()
+
+	VA(0x004f2f10, 0x141)
+	t_allowed_spells_page::t_allowed_spells_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	{
+		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_spells", m_template);
+		m_psp.dwFlags |= PSP_DLGINDIRECT;
+		m_psp.pResource = m_template.get();
+	}
+
+	VA(0x004f30f0, 0x31)
+	void t_allowed_spells_page::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_ALLOWED_LIST, m_list);
+		DDX_Control(pDX, IDC_CUSTOM_ALLOWED, m_custom_button);
+	}
+
+	inline void t_allowed_spells_page::update_controls()
+	{
+		int  count = m_list.GetCount();
+		bool is_custom = m_custom_button.GetCheck() != 0;
+
+		for (int i = 0; i < count; i++)
+			m_list.Enable(i, is_custom);
+	}
+
+	VA(0x004f3130, 0x1f9)
+	BOOL t_allowed_spells_page::OnInitDialog()
+	{
+		CPropertyPage::OnInitDialog();
+		m_custom_button.SetCheck(m_map.get_allowed_spells_customized() ? 1 : 0);
+
+		t_editor_adventure_map::t_spell_set const& allowed_spells = m_map.get_allowed_spells();
+
+		for (int i = 0; i < k_spell_count; i++)
+		{
+			t_spell spell = static_cast<t_spell>(i);
+
+			if (spell_is(spell, k_spell_property_teachable))
+			{
+				std::string name = get_spell_name(spell);
+				int         index = m_list.AddString(name.c_str());
+
+				m_list.SetItemData(index, spell);
+				m_list.SetCheck(index, allowed_spells[spell] ? 1 : 0);
+			}
+		}
+		update_controls();
+		return TRUE;
+	}
+
+	VA(0x004f3330, 0x1b1)
+	void t_allowed_spells_page::OnOK()
+	{
+		if (m_custom_button.GetCheck() != 0)
+		{
+			t_editor_adventure_map::t_spell_set allowed_spells = ~t_editor_adventure_map::t_spell_set();
+			int count = m_list.GetCount();
+
+			for (int i = 0; i < count; i++)
+			{
+				int spell = m_list.GetItemData(i);
+
+				allowed_spells.set(spell, m_list.GetCheck(i) != 0);
+			}
+			if (!m_map.get_allowed_spells_customized() || m_map.get_allowed_spells() != allowed_spells)
+			{
+				m_changed = true;
+				m_map.set_allowed_spells(allowed_spells);
+			}
+		}
+		else if (m_map.get_allowed_spells_customized())
+		{
+			m_changed = true;
+			m_map.clear_allowed_spells();
+		}
+	}
+
+	// Evidence: folded with the equal function of t_allowed_artifacts_page at 0x004f3f90.
+	void t_allowed_spells_page::on_custom_clicked()
+	{
+		update_controls();
+	}
+
+	// Which skills the heroes can learn on the map.
+	class t_allowed_skills_page : public CPropertyPage
+	{
+	public:
+		t_allowed_skills_page(t_editor_adventure_map& map);
+
+		bool is_changed() const
+		{
+			return m_changed;
+		}
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual void OnOK();
+		afx_msg void on_custom_clicked();
+		DECLARE_MESSAGE_MAP()
+
+	private:
+		void update_controls();
+
+		CCheckListBox           m_list;
+		CButton                 m_custom_button;
+		t_dialog_template       m_template;
+		t_editor_adventure_map& m_map;
+		bool                    m_changed;
+	}; // SIZE(t_allowed_skills_page, 0x118)
+
+	BEGIN_MESSAGE_MAP(t_allowed_skills_page, CPropertyPage)
+		ON_BN_CLICKED(IDC_CUSTOM_ALLOWED, on_custom_clicked)
+	END_MESSAGE_MAP()
+
+	VA(0x004f3500, 0x141)
+	t_allowed_skills_page::t_allowed_skills_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	{
+		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_skills", m_template);
+		m_psp.dwFlags |= PSP_DLGINDIRECT;
+		m_psp.pResource = m_template.get();
+	}
+
+	// Evidence: folded with the equal function of t_allowed_spells_page at 0x004f30f0.
+	void t_allowed_skills_page::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_ALLOWED_LIST, m_list);
+		DDX_Control(pDX, IDC_CUSTOM_ALLOWED, m_custom_button);
+	}
+
+	inline void t_allowed_skills_page::update_controls()
+	{
+		int  count = m_list.GetCount();
+		bool is_custom = m_custom_button.GetCheck() != 0;
+
+		for (int i = 0; i < count; i++)
+			m_list.Enable(i, is_custom);
+	}
+
+	VA(0x004f36e0, 0x1dd)
+	BOOL t_allowed_skills_page::OnInitDialog()
+	{
+		CPropertyPage::OnInitDialog();
+		m_custom_button.SetCheck(m_map.get_allowed_skills_customized() ? 1 : 0);
+
+		t_skill_set const& allowed_skills = m_map.get_allowed_skills();
+
+		for (int i = 0; i < k_skill_type_count; i++)
+		{
+			t_skill_type skill = static_cast<t_skill_type>(i);
+
+			std::string name = get_name(skill);
+			int         index = m_list.AddString(name.c_str());
+
+			m_list.SetItemData(index, skill);
+			m_list.SetCheck(index, allowed_skills[skill] ? 1 : 0);
+		}
+		update_controls();
+		return TRUE;
+	}
+
+	VA(0x004f38c0, 0x164)
+	void t_allowed_skills_page::OnOK()
+	{
+		if (m_custom_button.GetCheck() != 0)
+		{
+			t_skill_set allowed_skills;
+			int count = m_list.GetCount();
+
+			for (int i = 0; i < count; i++)
+			{
+				int skill = m_list.GetItemData(i);
+
+				allowed_skills.set(skill, m_list.GetCheck(i) != 0);
+			}
+			if (!m_map.get_allowed_skills_customized() || m_map.get_allowed_skills() != allowed_skills)
+			{
+				m_changed = true;
+				m_map.set_allowed_skills(allowed_skills);
+			}
+		}
+		else if (m_map.get_allowed_skills_customized())
+		{
+			m_changed = true;
+			m_map.clear_allowed_skills();
+		}
+	}
+
+	// Evidence: folded with the equal function of t_allowed_artifacts_page at 0x004f3f90.
+	void t_allowed_skills_page::on_custom_clicked()
+	{
+		update_controls();
+	}
+
+	// Which artifacts can appear on the map.
+	class t_allowed_artifacts_page : public CPropertyPage
+	{
+	public:
+		t_allowed_artifacts_page(t_editor_adventure_map& map);
+
+		bool is_changed() const
+		{
+			return m_changed;
+		}
+
+	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual void OnOK();
+		afx_msg void on_custom_clicked();
+		DECLARE_MESSAGE_MAP()
+
+	private:
+		void update_controls();
+
+		CCheckListBox           m_list;
+		CButton                 m_custom_button;
+		t_dialog_template       m_template;
+		t_editor_adventure_map& m_map;
+		bool                    m_changed;
+	}; // SIZE(t_allowed_artifacts_page, 0x118)
+
+	BEGIN_MESSAGE_MAP(t_allowed_artifacts_page, CPropertyPage)
+		ON_BN_CLICKED(IDC_CUSTOM_ALLOWED, on_custom_clicked)
+	END_MESSAGE_MAP()
+
+	VA(0x004f3a40, 0x141)
+	t_allowed_artifacts_page::t_allowed_artifacts_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
+	{
+		create_dialog_template(IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_artifacts", m_template);
+		m_psp.dwFlags |= PSP_DLGINDIRECT;
+		m_psp.pResource = m_template.get();
+	}
+
+	// Evidence: folded with the equal function of t_allowed_spells_page at 0x004f30f0.
+	void t_allowed_artifacts_page::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_ALLOWED_LIST, m_list);
+		DDX_Control(pDX, IDC_CUSTOM_ALLOWED, m_custom_button);
+	}
+
+	inline void t_allowed_artifacts_page::update_controls()
+	{
+		int  count = m_list.GetCount();
+		bool is_custom = m_custom_button.GetCheck() != 0;
+
+		for (int i = 0; i < count; i++)
+			m_list.Enable(i, is_custom);
+	}
+
+	VA(0x004f3c20, 0x1f4)
+	BOOL t_allowed_artifacts_page::OnInitDialog()
+	{
+		CPropertyPage::OnInitDialog();
+		m_custom_button.SetCheck(m_map.get_allowed_artifacts_customized() ? 1 : 0);
+
+		t_artifact_set const& allowed_artifacts = m_map.get_allowed_artifacts();
+
+		for (int i = 0; i < k_artifact_type_count; i++)
+		{
+			t_artifact_type artifact = static_cast<t_artifact_type>(i);
+
+			if (!is_cut(artifact))
+			{
+				std::string name = ::get_name(artifact, false);
+				int         index = m_list.AddString(name.c_str());
+
+				m_list.SetItemData(index, artifact);
+				m_list.SetCheck(index, allowed_artifacts[artifact] ? 1 : 0);
+			}
+		}
+		update_controls();
+		return TRUE;
+	}
+
+	VA(0x004f3e20, 0x167)
+	void t_allowed_artifacts_page::OnOK()
+	{
+		if (m_custom_button.GetCheck() != 0)
+		{
+			t_artifact_set allowed_artifacts;
+			int count = m_list.GetCount();
+
+			for (int i = 0; i < count; i++)
+			{
+				int artifact = m_list.GetItemData(i);
+
+				allowed_artifacts.set(artifact, m_list.GetCheck(i) != 0);
+			}
+			if (!m_map.get_allowed_artifacts_customized() || m_map.get_allowed_artifacts() != allowed_artifacts)
+			{
+				m_changed = true;
+				m_map.set_allowed_artifacts(allowed_artifacts);
+			}
+		}
+		else if (m_map.get_allowed_artifacts_customized())
+		{
+			m_changed = true;
+			m_map.clear_allowed_artifacts();
+		}
+	}
+
+	VA(0x004f3f90, 0x66)
+	void t_allowed_artifacts_page::on_custom_clicked()
+	{
+		update_controls();
+	}
 }
 
 bool edit_adventure_map(CWnd* parent, t_editor_adventure_map& map, t_edit_script_context_info const& context)
@@ -1412,6 +3153,15 @@ bool edit_adventure_map(CWnd* parent, t_editor_adventure_map& map, t_edit_script
 	t_artifact_ai_importance_page* a = new t_artifact_ai_importance_page(map);
 	t_events_page*                 b = new t_events_page(map, context);
 	t_obelisk_page*                c = new t_obelisk_page(map);
+	t_general_page*                d = new t_general_page(map, t_handler(), t_handler());
+	t_winloss_page*                e = new t_winloss_page(map);
+	t_player_page*                 f = new t_player_page(map);
+	t_teams_page*                  g = new t_teams_page(map);
 
+	if (g->is_changed() || (new t_allowed_heroes_page(map))->is_changed() || (new t_allowed_spells_page(map))->is_changed() || (new t_allowed_skills_page(map))->is_changed() || (new t_allowed_artifacts_page(map))->is_changed())
+		return true;
+
+	if (!e->validate(*(CPropertySheet*)parent) || !f->validate(*(CPropertySheet*)parent) || d->is_changed() || e->is_changed() || f->is_changed())
+		return true;
 	return a->is_changed() || b->is_changed() || c->is_changed();
 }

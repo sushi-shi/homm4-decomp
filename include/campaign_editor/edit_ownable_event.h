@@ -7,8 +7,8 @@
 class CWnd;
 class t_edit_script_context_info;
 
-// Show the properties of an event in a dialog. The first functions are true if the event was changed,
-// the others if the maker of the map wants the new event.
+// Show the properties of an event in a dialog. The first functions are true if the event was
+// changed, the others if the maker of the map wants the new event.
 //
 // Evidence: the name of the file stands in the type information of its dialogs' classes. The
 // functions' names are ours: the lists of events, which are templates, call them for all types.

@@ -16,8 +16,8 @@ namespace
 {
 	// The page with the owner.
 	//
-	// Evidence: the names of the two classes stand in the type information. The names of the members
-	// are ours.
+	// Evidence: the names of the two classes stand in the type information. The names
+	// of the members are ours.
 	class t_general_page : public CPropertyPage
 	{
 	public:

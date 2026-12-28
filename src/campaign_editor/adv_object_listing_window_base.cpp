@@ -1260,12 +1260,10 @@ void t_adv_object_listing_window_base::OnKeyDown(UINT nChar, UINT nRepCnt, UINT 
 	switch (nChar)
 	{
 	case VK_DELETE:
-		if (impl.m_selection != -1)
-			remove_adv_object(impl.m_selection);
+		OnEditDelete();
 		break;
 	case VK_RETURN:
-		if (impl.m_selection != -1)
-			impl.edit_object(impl.m_selection);
+		OnEditProperties();
 		break;
 	case VK_UP:
 	case VK_DOWN:

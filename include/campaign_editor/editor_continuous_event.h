@@ -13,6 +13,12 @@ public:
 	t_editor_continuous_event();
 	t_editor_continuous_event(std::streambuf& stream, int version);
 
+	t_editor_continuous_event const& operator=(t_editor_continuous_event const& other)
+	{
+		t_editor_continuous_event(other).swap(*this);
+		return *this;
+	}
+
 	bool read(std::streambuf& stream, int version);
 	void swap(t_editor_continuous_event& other)
 	{

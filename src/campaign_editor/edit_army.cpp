@@ -25,7 +25,8 @@
 // of the members are ours.
 namespace
 {
-	// An army without a stack is only possible on a ship: the sheet cannot be closed with OK before.
+	// An army without a stack is only possible on a ship: the sheet cannot be
+	// closed with OK before.
 	class t_general_page_parent_sheet
 	{
 	public:

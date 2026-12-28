@@ -271,6 +271,11 @@ source = "src/game/compressed_filter.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "compute_crc"
+source = "src/campaign_editor/compute_crc.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "convert_16_bit"
 source = "src/game/convert_16_bit.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -278,6 +283,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "convert_newlines"
 source = "src/campaign_editor/convert_newlines.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "create_default_army"
+source = "src/campaign_editor/create_default_army.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -503,6 +513,16 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_adv_object"
 source = "src/campaign_editor/editor_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_adv_object_io"
+source = "src/campaign_editor/editor_adv_object_io.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_adv_object_type_factory"
+source = "src/campaign_editor/editor_adv_object_type_factory.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -841,6 +861,11 @@ source = "src/campaign_editor/eraser_tool_options_dialog.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "escape_sequences"
+source = "src/campaign_editor/escape_sequences.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "external_resource"
 source = "src/game/external_resource.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -1156,6 +1181,11 @@ source = "src/game/streambuf_operators.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "string_import_export"
+source = "src/campaign_editor/string_import_export.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "string_insensitive_compare"
 source = "src/game/string_insensitive_compare.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -1184,6 +1214,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "terrain"
 source = "src/game/terrain.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "text_tag"
+source = "src/campaign_editor/text_tag.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "timed_event_list_dialog"

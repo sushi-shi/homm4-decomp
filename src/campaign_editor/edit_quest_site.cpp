@@ -378,7 +378,8 @@ namespace
 		m_psp.pResource = m_template.get();
 	}
 
-	// Evidence: folded with the equal function of t_script_event_properties_script_page at 0x00628220.
+	// Evidence: folded with the equal function of
+	// t_script_event_properties_script_page at 0x00628220.
 	void t_script_page_base::DoDataExchange(CDataExchange* pDX)
 	{
 		if (pDX->m_bSaveAndValidate && !m_script_pane->UpdateData())

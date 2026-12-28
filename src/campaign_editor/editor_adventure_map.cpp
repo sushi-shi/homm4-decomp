@@ -1064,30 +1064,39 @@ namespace
 	public:
 		t_object_script_variable_enumerator(t_client client);
 
-		virtual void receive(t_editor_script_action const& action, t_script_context context)
-		{
-			t_editor_script_crawler& visitor = *this;
-
-			action.accept(visitor);
-		}
-		virtual void receive(t_editor_script_numeric_expression const& expression, t_script_context context)
-		{
-			t_editor_script_crawler& visitor = *this;
-
-			expression.accept(visitor);
-		}
-		virtual void receive(t_editor_script_boolean_expression const& expression, t_script_context context)
-		{
-			t_editor_script_crawler& visitor = *this;
-
-			expression.accept(visitor);
-		}
+		virtual void receive(t_editor_script_boolean_expression const& expression, t_script_context context);
+		virtual void receive(t_editor_script_numeric_expression const& expression, t_script_context context);
+		virtual void receive(t_editor_script_action const& action, t_script_context context);
 	};
 
 	template <class t_client>
 	t_object_script_variable_enumerator<t_client>::t_object_script_variable_enumerator(t_client client)
 		: t_editor_script_variable_enumerator<t_client>(client)
 	{
+	}
+
+	template <class t_client>
+	void t_object_script_variable_enumerator<t_client>::receive(t_editor_script_boolean_expression const& expression, t_script_context context)
+	{
+		t_editor_script_crawler& visitor = *this;
+
+		expression.accept(visitor);
+	}
+
+	template <class t_client>
+	void t_object_script_variable_enumerator<t_client>::receive(t_editor_script_numeric_expression const& expression, t_script_context context)
+	{
+		t_editor_script_crawler& visitor = *this;
+
+		expression.accept(visitor);
+	}
+
+	template <class t_client>
+	void t_object_script_variable_enumerator<t_client>::receive(t_editor_script_action const& action, t_script_context context)
+	{
+		t_editor_script_crawler& visitor = *this;
+
+		action.accept(visitor);
 	}
 
 	template <class t_client>
@@ -3415,6 +3424,9 @@ void t_editor_adventure_map::unstamp_object(int object_id)
 }
 
 // The files of the first versions have no name for the map.
+//
+// Two reloads stand in the other order than in the program, 99.96. That depends on nothing but the
+// number of declarations in front of the function: with 23 or 24 more it is exact.
 VA(0x0054fdd0, 0x87c)
 void t_editor_adventure_map::read(std::streambuf& stream, int version, std::string const& name)
 {

@@ -3768,8 +3768,8 @@ rva	tier	kind	unit	name	proof
 0x963d0	A	ordinary	compressed_filter	?underflow_compress@t_inflate_filter@@AAEHXZ	shared with the game: our source gives its bytes with the editor's flags
 0x96630	A	inline	compressed_filter	?must_get_char@t_inflate_filter@@AAEHXZ	shared with the game: our source gives its bytes with the editor's flags
 0x966c0	B	init	compressed_filter	compressed_filter$tinit	shared with the game: the same code as its function
-0x966e0	-	ordinary	configuration	-	-
-0x966f0	-	ordinary	configuration	-	-
+0x966e0	-	ordinary	compute_crc	-	-
+0x966f0	-	ordinary	compute_crc	-	-
 0x96700	B	init	configuration	configuration$tinit	shared with the game: the same code as its function
 0x96720	A	ordinary	convert_16_bit	?set_pixel_masks@@YAXGGG@Z	shared with the game: our source gives its bytes with the editor's flags
 0x96950	C	inline	convert_16_bit	?instance@?1??get_pixel_mask_viewer_ptrs@?%C:\work\game\convert_16_bit.cpp1475021441@@YAAAV?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@XZ@$AV2@A	shared with the game: the same code as its function, a short one
@@ -11426,12 +11426,12 @@ rva	tier	kind	unit	name	proof
 0x1bf570	B	ordinary	eraser_tool_options_dialog	t_eraser_tool_options_dialog::on_destroy	message map: WM_DESTROY; the name is ours
 0x1bf580	-	ordinary	eraser_tool_options_dialog	-	-
 0x1bf5a0	B	init	eraser_tool_options_dialog	estimate_outcome$tinit1	shared with the game: the same code as its function
-0x1bf5c0	-	ordinary	unit_1bf5c0	-	-
-0x1bf750	-	inline	unit_1bf5c0	-	-
-0x1bf7a0	-	ordinary	unit_1bf5c0	-	-
-0x1bfa50	-	ordinary	unit_1bf5c0	-	-
-0x1bfd40	-	ordinary	unit_1bf5c0	-	-
-0x1bfda0	A	init	unit_1bf5c0	unit_1bf5c0$tinit1	the table of initializers; of template statics
+0x1bf5c0	-	ordinary	escape_sequences	-	-
+0x1bf750	-	inline	escape_sequences	-	-
+0x1bf7a0	-	ordinary	escape_sequences	-	-
+0x1bfa50	-	ordinary	escape_sequences	-	-
+0x1bfd40	-	ordinary	escape_sequences	-	-
+0x1bfda0	A	init	escape_sequences	unit_1bf5c0$tinit1	the table of initializers; of template statics
 0x1bfdc0	B	ordinary	expansion_version_visitor	t_stack_supported_visitor@`expansion_version_visitor`::virtual_2	type information: slot 2 of the table; the member's name is ours
 0x1bfdf0	B	ordinary	expansion_version_visitor	t_stack_supported_visitor@`expansion_version_visitor`::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x1bfe10	-	ordinary	expansion_version_visitor	-	-
@@ -13550,31 +13550,31 @@ rva	tier	kind	unit	name	proof
 0x237960	C	ordinary	streambuf_operators	?what@t_streambuf_read_failure@@UBEPBDXZ	shared with the game: the same code as its function, a short one
 0x237970	A	ordinary	streambuf_operators	?read_string16@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	shared with the game: our source gives its bytes with the editor's flags
 0x237b50	B	init	streambuf_operators	streambuf_operators$tinit	shared with the game: the same code as its function
-0x237b70	A	init	unit_237b70	unit_237b70$init1	the table of initializers
-0x237b90	-	init	unit_237b70	-	-
-0x237ba0	A	init	unit_237b70	unit_237b70$init2	the table of initializers
-0x237bc0	-	init	unit_237b70	-	-
-0x237bd0	-	ordinary	unit_237b70	-	-
-0x237c60	B	ordinary	unit_237b70	t_import_text_error::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x237e60	C	inline	unit_237b70	std::bad_cast::{constructor or destructor}	type information: it sets the table of the class
-0x238000	B	inline	unit_237b70	?$ctype@D@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x238120	-	ordinary	unit_237b70	-	-
-0x238130	A	inline	unit_237b70	?$ctype@D@std::do_tolower	type information: slot 2 of the table, which the game's ?$ctype@D@std has too
-0x238150	A	inline	unit_237b70	?$ctype@D@std::do_tolower	type information: slot 1 of the table, which the game's ?$ctype@D@std has too
-0x238190	A	inline	unit_237b70	?$ctype@D@std::do_toupper	type information: slot 4 of the table, which the game's ?$ctype@D@std has too
-0x2381b0	A	inline	unit_237b70	?$ctype@D@std::do_toupper	type information: slot 3 of the table, which the game's ?$ctype@D@std has too
-0x2381f0	A	inline	unit_237b70	?$ctype@D@std::{deleting destructor}	type information: a slot of its table
-0x238210	B	inline	unit_237b70	?$ctype@D@std::~	type information: it sets the table of the class, and a deleting destructor calls it
-0x238240	B	inline	unit_237b70	?getloc@ios_base@std@@QBE?AVlocale@2@XZ	shared with the game: the same code as its function
-0x238280	-	inline	unit_237b70	-	-
-0x238320	-	ordinary	unit_237b70	-	-
-0x238550	-	ordinary	unit_237b70	-	-
-0x238570	-	ordinary	unit_237b70	-	-
-0x2387f0	B	inline	unit_237b70	??Bid@locale@std@@QAEIXZ	shared with the game: the same code as its function
-0x238820	B	inline	unit_237b70	?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QAEXH_N@Z	shared with the game: the same code as its function
-0x238850	-	ordinary	unit_237b70	-	-
-0x238890	-	inline	unit_237b70	-	-
-0x238910	A	init	unit_237b70	unit_237b70$tinit1	the table of initializers; of template statics
+0x237b70	A	init	string_import_export	unit_237b70$init1	the table of initializers
+0x237b90	-	init	string_import_export	-	-
+0x237ba0	A	init	string_import_export	unit_237b70$init2	the table of initializers
+0x237bc0	-	init	string_import_export	-	-
+0x237bd0	-	ordinary	string_import_export	-	-
+0x237c60	B	ordinary	string_import_export	t_import_text_error::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x237e60	C	inline	string_import_export	std::bad_cast::{constructor or destructor}	type information: it sets the table of the class
+0x238000	B	inline	string_import_export	?$ctype@D@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x238120	-	ordinary	string_import_export	-	-
+0x238130	A	inline	string_import_export	?$ctype@D@std::do_tolower	type information: slot 2 of the table, which the game's ?$ctype@D@std has too
+0x238150	A	inline	string_import_export	?$ctype@D@std::do_tolower	type information: slot 1 of the table, which the game's ?$ctype@D@std has too
+0x238190	A	inline	string_import_export	?$ctype@D@std::do_toupper	type information: slot 4 of the table, which the game's ?$ctype@D@std has too
+0x2381b0	A	inline	string_import_export	?$ctype@D@std::do_toupper	type information: slot 3 of the table, which the game's ?$ctype@D@std has too
+0x2381f0	A	inline	string_import_export	?$ctype@D@std::{deleting destructor}	type information: a slot of its table
+0x238210	B	inline	string_import_export	?$ctype@D@std::~	type information: it sets the table of the class, and a deleting destructor calls it
+0x238240	B	inline	string_import_export	?getloc@ios_base@std@@QBE?AVlocale@2@XZ	shared with the game: the same code as its function
+0x238280	-	inline	string_import_export	-	-
+0x238320	-	ordinary	string_import_export	-	-
+0x238550	-	ordinary	string_import_export	-	-
+0x238570	-	ordinary	string_import_export	-	-
+0x2387f0	B	inline	string_import_export	??Bid@locale@std@@QAEIXZ	shared with the game: the same code as its function
+0x238820	B	inline	string_import_export	?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QAEXH_N@Z	shared with the game: the same code as its function
+0x238850	-	ordinary	string_import_export	-	-
+0x238890	-	inline	string_import_export	-	-
+0x238910	A	init	string_import_export	unit_237b70$tinit1	the table of initializers; of template statics
 0x238930	A	ordinary	string_insensitive_compare	?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	shared with the game: our source gives its bytes with the editor's flags
 0x238970	A	ordinary	string_insensitive_compare	?string_insensitive_compare@@YAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z	shared with the game: our source gives its bytes with the editor's flags
 0x2389c0	B	init	string_insensitive_compare	string_insensitive_compare$tinit	shared with the game: the same code as its function
@@ -13890,78 +13890,78 @@ rva	tier	kind	unit	name	proof
 0x2414d0	-	inline	terrain_tool_options_dialog	-	-
 0x241520	-	inline	terrain_tool_options_dialog	-	-
 0x241570	A	init	terrain_tool_options_dialog	terrain_tool_options_dialog$tinit1	the table of initializers; of template statics
-0x241590	C	init	unit_241590	town#2$init	shared with the game: the same code as its function, a short one
-0x2415b0	C	init	unit_241590	town#2$dtor	shared with the game: the same code as its function, a short one
-0x2415c0	C	init	unit_241590	town#3$init	shared with the game: the same code as its function, a short one
-0x2415e0	C	init	unit_241590	town#3$dtor	shared with the game: the same code as its function, a short one
-0x2415f0	-	ordinary	unit_241590	-	-
-0x241620	-	ordinary	unit_241590	-	-
-0x241640	-	ordinary	unit_241590	-	-
-0x241660	-	ordinary	unit_241590	-	-
-0x241690	-	ordinary	unit_241590	-	-
-0x241960	C	inline	unit_241590	std::ios_base::{constructor or destructor}	type information: it sets the table of the class
-0x241970	A	inline	unit_241590	std::ios_base::{deleting destructor}	type information: a slot of its table
-0x241990	-	ordinary	unit_241590	-	-
-0x2419b0	C	inline	unit_241590	std::bad_cast::{constructor or destructor}	type information: it sets the table of the class
-0x241bf0	C	inline	unit_241590	?$basic_istream@DU?$char_traits@D@std@@@std::{constructor or destructor}	type information: it sets the table of the class
-0x241c00	-	ordinary	unit_241590	-	-
-0x241de0	-	ordinary	unit_241590	-	-
-0x241eb0	A	inline	unit_241590	?$basic_istringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std::{deleting destructor}	type information: a slot of its table
-0x241ee0	C	inline	unit_241590	?$basic_istream@DU?$char_traits@D@std@@@std::{constructor or destructor}	type information: it sets the table of the class
-0x241f90	B	inline	unit_241590	??6std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@D@Z	shared with the game: the same code as its function
-0x242220	B	inline	unit_241590	?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x242280	B	inline	unit_241590	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z	shared with the game: the same code as its function
-0x242560	B	inline	unit_241590	?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHD@Z	shared with the game: the same code as its function
-0x2425b0	B	inline	unit_241590	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DJ@Z	shared with the game: the same code as its function
-0x242650	B	inline	unit_241590	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DK@Z	shared with the game: the same code as its function
-0x2426f0	B	inline	unit_241590	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DN@Z	shared with the game: the same code as its function
-0x2427d0	B	inline	unit_241590	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DO@Z	shared with the game: the same code as its function
-0x2428b0	B	inline	unit_241590	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBX@Z	shared with the game: the same code as its function
-0x242a70	C	inline	unit_241590	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z	shared with the game: like its function (0.99)
-0x242e70	B	inline	unit_241590	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z	shared with the game: the same code as its function
-0x243290	-	ordinary	unit_241590	-	-
-0x243310	B	inline	unit_241590	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
-0x243330	B	inline	unit_241590	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
-0x243350	B	inline	unit_241590	??4?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@QAEAAV01@D@Z	shared with the game: the same code as its function
-0x2433b0	B	inline	unit_241590	?grouping@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
-0x2433d0	B	inline	unit_241590	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x243430	A	inline	unit_241590	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 9 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
-0x243820	A	inline	unit_241590	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 8 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
-0x243c50	A	inline	unit_241590	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 7 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
-0x244080	A	inline	unit_241590	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 6 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
-0x244490	A	inline	unit_241590	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 5 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
-0x2448a0	A	inline	unit_241590	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 4 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
-0x244dd0	-	ordinary	unit_241590	-	-
-0x244df0	A	inline	unit_241590	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 3 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
-0x245320	A	inline	unit_241590	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 2 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
-0x245850	A	inline	unit_241590	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 1 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
-0x245c50	B	inline	unit_241590	std::locale::facet::~	type information: it sets the table of the class, and a deleting destructor calls it
-0x245c60	-	ordinary	unit_241590	-	-
-0x245d30	-	ordinary	unit_241590	-	-
-0x2462d0	-	ordinary	unit_241590	-	-
-0x246320	-	ordinary	unit_241590	-	-
-0x2463e0	-	ordinary	unit_241590	-	-
-0x246480	-	ordinary	unit_241590	-	-
-0x2464e0	C	ordinary	unit_241590	?_Peek@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@AAEDXZ	shared with the game: like its function (0.58)
-0x246530	-	ordinary	unit_241590	-	-
-0x246750	-	ordinary	unit_241590	-	-
-0x246970	A	ordinary	unit_241590	?$numpunct@D@std::do_decimal_point	type information: slot 1 of the table, which the game's ?$numpunct@D@std has too
-0x246980	A	ordinary	unit_241590	?$numpunct@D@std::do_thousands_sep	type information: slot 2 of the table, which the game's ?$numpunct@D@std has too
-0x246990	B	inline	unit_241590	?do_grouping@?$numpunct@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
-0x246a60	B	inline	unit_241590	?do_falsename@?$numpunct@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
-0x246b30	B	inline	unit_241590	?do_truename@?$numpunct@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
-0x246c00	A	inline	unit_241590	?$numpunct@D@std::{deleting destructor}	type information: a slot of its table
-0x246c20	B	inline	unit_241590	??1?$numpunct@D@std@@UAE@XZ	shared with the game: the same code as its function but for addresses
-0x246c50	-	ordinary	unit_241590	-	-
-0x246d00	B	inline	unit_241590	??0?$numpunct@D@std@@QAE@I@Z	shared with the game: the same code as its function but for addresses
-0x246e20	B	inline	unit_241590	?_Save@?$_Tidyfac@V?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@SAPAV?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@2@PAV32@@Z	shared with the game: the same code as its function
-0x246ea0	-	inline	unit_241590	-	-
-0x246f20	B	inline	unit_241590	?_Save@?$_Tidyfac@V?$numpunct@D@std@@@std@@SAPAV?$numpunct@D@2@PAV32@@Z	shared with the game: the same code as its function
-0x246fa0	B	inline	unit_241590	?_Tidy@?$_Tidyfac@V?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@SAXXZ	shared with the game: the same code as its function
-0x247040	-	inline	unit_241590	-	-
-0x2470e0	B	inline	unit_241590	?_Tidy@?$_Tidyfac@V?$numpunct@D@std@@@std@@SAXXZ	shared with the game: the same code as its function
-0x247180	-	ordinary	unit_241590	-	-
-0x2471c0	A	init	unit_241590	unit_241590$tinit1	the table of initializers; of template statics
+0x241590	C	init	text_tag	town#2$init	shared with the game: the same code as its function, a short one
+0x2415b0	C	init	text_tag	town#2$dtor	shared with the game: the same code as its function, a short one
+0x2415c0	C	init	text_tag	town#3$init	shared with the game: the same code as its function, a short one
+0x2415e0	C	init	text_tag	town#3$dtor	shared with the game: the same code as its function, a short one
+0x2415f0	-	ordinary	text_tag	-	-
+0x241620	-	ordinary	text_tag	-	-
+0x241640	-	ordinary	text_tag	-	-
+0x241660	-	ordinary	text_tag	-	-
+0x241690	-	ordinary	text_tag	-	-
+0x241960	C	inline	text_tag	std::ios_base::{constructor or destructor}	type information: it sets the table of the class
+0x241970	A	inline	text_tag	std::ios_base::{deleting destructor}	type information: a slot of its table
+0x241990	-	ordinary	text_tag	-	-
+0x2419b0	C	inline	text_tag	std::bad_cast::{constructor or destructor}	type information: it sets the table of the class
+0x241bf0	C	inline	text_tag	?$basic_istream@DU?$char_traits@D@std@@@std::{constructor or destructor}	type information: it sets the table of the class
+0x241c00	-	ordinary	text_tag	-	-
+0x241de0	-	ordinary	text_tag	-	-
+0x241eb0	A	inline	text_tag	?$basic_istringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std::{deleting destructor}	type information: a slot of its table
+0x241ee0	C	inline	text_tag	?$basic_istream@DU?$char_traits@D@std@@@std::{constructor or destructor}	type information: it sets the table of the class
+0x241f90	B	inline	text_tag	??6std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@D@Z	shared with the game: the same code as its function
+0x242220	B	inline	text_tag	?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x242280	B	inline	text_tag	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z	shared with the game: the same code as its function
+0x242560	B	inline	text_tag	?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHD@Z	shared with the game: the same code as its function
+0x2425b0	B	inline	text_tag	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DJ@Z	shared with the game: the same code as its function
+0x242650	B	inline	text_tag	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DK@Z	shared with the game: the same code as its function
+0x2426f0	B	inline	text_tag	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DN@Z	shared with the game: the same code as its function
+0x2427d0	B	inline	text_tag	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DO@Z	shared with the game: the same code as its function
+0x2428b0	B	inline	text_tag	?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBX@Z	shared with the game: the same code as its function
+0x242a70	C	inline	text_tag	?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z	shared with the game: like its function (0.99)
+0x242e70	B	inline	text_tag	?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z	shared with the game: the same code as its function
+0x243290	-	ordinary	text_tag	-	-
+0x243310	B	inline	text_tag	?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
+0x243330	B	inline	text_tag	?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
+0x243350	B	inline	text_tag	??4?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@QAEAAV01@D@Z	shared with the game: the same code as its function
+0x2433b0	B	inline	text_tag	?grouping@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
+0x2433d0	B	inline	text_tag	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x243430	A	inline	text_tag	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 9 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
+0x243820	A	inline	text_tag	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 8 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
+0x243c50	A	inline	text_tag	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 7 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
+0x244080	A	inline	text_tag	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 6 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
+0x244490	A	inline	text_tag	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 5 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
+0x2448a0	A	inline	text_tag	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 4 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
+0x244dd0	-	ordinary	text_tag	-	-
+0x244df0	A	inline	text_tag	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 3 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
+0x245320	A	inline	text_tag	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 2 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
+0x245850	A	inline	text_tag	?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std::do_get	type information: slot 1 of the table, which the game's ?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std has too
+0x245c50	B	inline	text_tag	std::locale::facet::~	type information: it sets the table of the class, and a deleting destructor calls it
+0x245c60	-	ordinary	text_tag	-	-
+0x245d30	-	ordinary	text_tag	-	-
+0x2462d0	-	ordinary	text_tag	-	-
+0x246320	-	ordinary	text_tag	-	-
+0x2463e0	-	ordinary	text_tag	-	-
+0x246480	-	ordinary	text_tag	-	-
+0x2464e0	C	ordinary	text_tag	?_Peek@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@AAEDXZ	shared with the game: like its function (0.58)
+0x246530	-	ordinary	text_tag	-	-
+0x246750	-	ordinary	text_tag	-	-
+0x246970	A	ordinary	text_tag	?$numpunct@D@std::do_decimal_point	type information: slot 1 of the table, which the game's ?$numpunct@D@std has too
+0x246980	A	ordinary	text_tag	?$numpunct@D@std::do_thousands_sep	type information: slot 2 of the table, which the game's ?$numpunct@D@std has too
+0x246990	B	inline	text_tag	?do_grouping@?$numpunct@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
+0x246a60	B	inline	text_tag	?do_falsename@?$numpunct@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
+0x246b30	B	inline	text_tag	?do_truename@?$numpunct@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ	shared with the game: the same code as its function
+0x246c00	A	inline	text_tag	?$numpunct@D@std::{deleting destructor}	type information: a slot of its table
+0x246c20	B	inline	text_tag	??1?$numpunct@D@std@@UAE@XZ	shared with the game: the same code as its function but for addresses
+0x246c50	-	ordinary	text_tag	-	-
+0x246d00	B	inline	text_tag	??0?$numpunct@D@std@@QAE@I@Z	shared with the game: the same code as its function but for addresses
+0x246e20	B	inline	text_tag	?_Save@?$_Tidyfac@V?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@SAPAV?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@2@PAV32@@Z	shared with the game: the same code as its function
+0x246ea0	-	inline	text_tag	-	-
+0x246f20	B	inline	text_tag	?_Save@?$_Tidyfac@V?$numpunct@D@std@@@std@@SAPAV?$numpunct@D@2@PAV32@@Z	shared with the game: the same code as its function
+0x246fa0	B	inline	text_tag	?_Tidy@?$_Tidyfac@V?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@SAXXZ	shared with the game: the same code as its function
+0x247040	-	inline	text_tag	-	-
+0x2470e0	B	inline	text_tag	?_Tidy@?$_Tidyfac@V?$numpunct@D@std@@@std@@SAXXZ	shared with the game: the same code as its function
+0x247180	-	ordinary	text_tag	-	-
+0x2471c0	A	init	text_tag	unit_241590$tinit1	the table of initializers; of template statics
 0x247240	A	ordinary	timed_event_list_dialog	t_timed_event_listbox::BeginDrag	type information: slot 53 of the table, CDragListBox's BeginDrag by MFC's table
 0x247250	A	ordinary	timed_event_list_dialog	t_timed_event_listbox::Dragging	type information: slot 55 of the table, CDragListBox's Dragging by MFC's table
 0x2472e0	A	ordinary	timed_event_list_dialog	t_timed_event_listbox::Dropped	type information: slot 56 of the table, CDragListBox's Dropped by MFC's table

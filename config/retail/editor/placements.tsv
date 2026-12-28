@@ -15367,6 +15367,7 @@ rva	size	kind	name	unit	evidence
 0x2c6b93	0x2f	function	?SetBkColor@CDC@@UAEKK@Z	-	referent
 0x2c6bc2	0x2e	function	?SetBkMode@CDC@@QAEHH@Z	-	referent
 0x2c6bf0	0x2e	function	?SetROP2@CDC@@QAEHH@Z	-	referent
+0x2c6c1e	0x2e	function	?SetStretchBltMode@CDC@@QAEHH@Z	-	referent
 0x2c6c4c	0x2f	function	?SetTextColor@CDC@@UAEKK@Z	-	referent
 0x2c6de5	0x4c	function	?SetWindowOrg@CDC@@QAE?AVCPoint@@HH@Z	-	referent
 0x2c6ed5	0x10	function	?GetClipBox@CDC@@UBEHPAUtagRECT@@@Z	-	referent
@@ -17534,6 +17535,7 @@ rva	size	kind	name	unit	evidence
 0x3428dc	0x0	data	??_7?$t_constructor_failure@Vt_editor_hero@@Vruntime_error@std@@@@6B@	-	referent
 0x3428ec	0x0	data	??_7?$t_typed_import_text_error@Vt_editor_hero@@V?$t_typed_import_text_error@Vt_editor_army_stack@@Vt_import_text_error@@@@@@6B@	-	referent
 0x3428fc	0x0	data	??_7?$t_typed_import_text_error@Vt_editor_army_stack@@Vt_import_text_error@@@@6B@	-	referent
+0x342908	0x0	data	_?k_names@?1??get_attribute_text@?%c:\work\campaign_editor\editor_hero_attribute.cpp@@YIABVt_external_string@@W4t_editor_hero_attribute@@@Z@4QBQBV3@B	editor_hero_attribute	referent
 0x342924	0x0	data	??_7t_editor_lighthouse@@6Bt_abstract_adv_object@@@	-	referent
 0x3429a4	0x0	data	??_7t_editor_lighthouse@@6Bt_editor_scriptable_object@@@	-	referent
 0x3429b4	0x0	data	??_7t_editor_lighthouse@@6Bt_editor_ownable_stationary_adv_object@@@	-	referent

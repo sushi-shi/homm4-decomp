@@ -3313,8 +3313,8 @@ namespace
 		load_images();
 	}
 
-	// Retail bug: the mode for stretching should be set, not the one for drawing. COLORONCOLOR is
-	// R2_MASKNOTPEN there, which changes nothing for a copy.
+	// Evidence: CDC's function at 0x006c6c1e calls SetStretchBltMode through the import at
+	// 0x0071e114. Its instructions outside the fields also match SetROP2.
 	VA(0x004f4780, 0x1cf)
 	void t_cut_scene_image_static::stretch_bitmap(CBitmap* source, CSize const& source_size, CBitmap* destination,
 	                                              CSize const& destination_size)
@@ -3331,11 +3331,11 @@ namespace
 
 		t_dc_selection<CBitmap> source_selection(source_dc, source);
 		t_dc_selection<CBitmap> destination_selection(destination_dc, destination);
-		int                     old_mode = destination_dc.SetROP2(COLORONCOLOR);
+		int                     old_mode = destination_dc.SetStretchBltMode(COLORONCOLOR);
 
 		destination_dc.StretchBlt(0, 0, destination_size.cx, destination_size.cy, &source_dc, 0, 0, source_size.cx,
 		                          source_size.cy, SRCCOPY);
-		destination_dc.SetROP2(old_mode);
+		destination_dc.SetStretchBltMode(old_mode);
 	}
 
 	// The scene in front of the map or after it: a picture, a voice and a text.

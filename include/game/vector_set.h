@@ -45,6 +45,7 @@ public:
 	size_type                                 erase(t_key const& key);
 	const_iterator                            find(t_key const& key) const;
 	std::pair<iterator, bool>                 insert(t_key const& key);
+	void                                      insert(iterator first, iterator last);
 	t_less                                    key_comp() const
 	{
 		return *this;
@@ -137,6 +138,15 @@ t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
 		is_new = false;
 	}
 	return std::pair<iterator, bool>(i, is_new);
+}
+
+// Evidence: the obstacle brush at 0x60b7a0 adds a range one key at a time. The
+// loop is inline so we know the operation, not the spelling or the iterator type.
+template <class t_key, class t_less, class t_allocator>
+inline void t_vector_set<t_key, t_less, t_allocator>::insert(iterator first, iterator last)
+{
+	while (first != last)
+		insert(*first++);
 }
 
 template <class t_key, class t_less, class t_allocator>

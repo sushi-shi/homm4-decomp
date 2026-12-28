@@ -32,13 +32,6 @@ namespace
 	};
 
 	typedef std::list<t_candidate> t_candidate_list;
-
-	void insert_points(t_point_set& points, t_point_set::iterator first, t_point_set::iterator last)
-	{
-		while (first != last)
-			points.insert(*first++);
-	}
-
 }
 
 VA(0x0060b670, 0x7e)
@@ -275,7 +268,7 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 							window.get_height_changes(adventure_map, object, t_level_map_point_2d(candidate->pos, level)));
 					}
 					place_object(params);
-					insert_points(points[level], params.points.begin(), params.points.end());
+					points[level].insert(params.points.begin(), params.points.end());
 					object_ids.insert(params.object_id);
 					for (std::map<int, int>::iterator change = params.height_changes.begin(); change != params.height_changes.end();
 					     ++change)

@@ -5,6 +5,10 @@
 # the function calls tells which one it is.
 rva	kind	unit	name
 0x2c6c1e	function	-	?SetStretchBltMode@CDC@@QAEHH@Z
+# Both overloads call GDI's IntersectClipRect through 0x71e140. The library's ExcludeClipRect
+# has the same instructions outside of that field.
+0x2c6f67	function	-	?IntersectClipRect@CDC@@QAEHHHHH@Z
+0x2c6fa9	function	-	?IntersectClipRect@CDC@@QAEHPBUtagRECT@@@Z
 # The copy at 0x4da550 calls LoadBitmapA and CGdiObject::Attach. The library match at 0x6a18d4
 # has the same normalized bytes as another LoadBitmap but calls LoadMenuA and CMenu::Attach.
 0xda550	function	-	?LoadBitmapA@CBitmap@@QAEHI@Z

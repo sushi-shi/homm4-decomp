@@ -88,8 +88,8 @@ struct t_screen_rect
 
 	// Only the windows of the campaign editor use it.
 	//
-	// Evidence: the editor has a member function that fills a RECT from a rectangle (0x0041ec90).
-	// The game does the same with to_windows_rect.
+	// Evidence: this and the editor's free to_windows_rect have the same instructions and
+	// calling sequence at 0x41ec90. The inliner distinguishes them in select_object.
 	operator RECT() const
 	{
 		RECT result = {left, top, right, bottom};

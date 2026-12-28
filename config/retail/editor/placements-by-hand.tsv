@@ -1,4 +1,7 @@
 rva	size	kind	name	unit
+# In on_drag_enter, the unwind action at 0x6e18fe takes the temporary drag image at ebp-0xc4
+# to this virtual delete, folded with that of the source thumbnail in the next state.
+0x222e0	0xd	function	??1?$t_owned_ptr@V?$t_mfc_dib_section@G@@@@QAE@XZ	-
 # The pointer between the material names and the metatile data names the three-byte
 # function just before memory_manager's pool initializer, as in the game.
 0x40f588	0x0	data	_g_unused_function	memory_manager

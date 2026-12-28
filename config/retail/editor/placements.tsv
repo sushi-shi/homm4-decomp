@@ -964,7 +964,7 @@ rva	size	kind	name	unit	evidence
 0x1e010	0x1e	function	??_GCBitmap@@UAEPAXI@Z	-	referent
 0x1e030	0x11	function	??G@YI?AUt_screen_point@@ABU0@@Z	-	body
 0x1ec60	0x30	function	?intersect@@YI_NABUt_screen_rect@@0@Z	-	body
-0x1ec90	0x25	function	??Bt_screen_rect@@QBE?AUtagRECT@@XZ	-	body
+0x1ec90	0x25	function	?to_windows_rect@@YI?AUtagRECT@@ABUt_screen_rect@@@Z	-	body
 0x1ecc0	0x1d	function	?to_screen_rect@@YI?AUt_screen_rect@@ABUtagRECT@@@Z	-	body
 0x1f120	0x6	function	?GetMessageMap@t_adv_object_listing_window_base@@MBEPBUAFX_MSGMAP@@XZ	-	referent
 0x1f3f0	0xd	function	?BeginModalState@CWnd@@UAEXXZ	-	body
@@ -1099,6 +1099,7 @@ rva	size	kind	name	unit	evidence
 0x222e0	0xd	function	??1?$t_owned_ptr@V?$t_abstract_bitmap@G@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@V?$t_memory_bitmap@E@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@V?$t_memory_bitmap@G@@@@QAE@XZ	-	referent
+0x222e0	0xd	function	??1?$t_owned_ptr@V?$t_mfc_dib_section@G@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_abstract_file@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_adv_actor_model_definition@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_adv_object_flag@@@@QAE@XZ	-	referent
@@ -1654,6 +1655,7 @@ rva	size	kind	name	unit	evidence
 0x32fa0	0x3	function	??C?$t_owned_ptr@Vt_tab_ctrl@t_adv_object_palette_metagroup_window@@@@QBEPAVt_tab_ctrl@t_adv_object_palette_metagroup_window@@XZ	-	referent
 0x32fa0	0x3	function	??D?$t_counted_ptr@Vt_obstacle_brush_layer_map@@@@QBEAAVt_obstacle_brush_layer_map@@XZ	-	referent
 0x32fa0	0x3	function	??D?$t_owned_ptr@Vt_adv_object_palette_metagroup@@@@QBEAAVt_adv_object_palette_metagroup@@XZ	-	referent
+0x32fa0	0x3	function	??D?$t_owned_ptr@Vt_editor_adv_object@@@@QBEAAVt_editor_adv_object@@XZ	-	referent
 0x32fa0	0x3	function	??D?$t_owned_ptr@Vt_editor_campaign@@@@QBEAAVt_editor_campaign@@XZ	-	referent
 0x32fa0	0x3	function	?get@?$t_owned_ptr@V?$t_expression_dialog@Vt_editor_script_boolean_expression@@@?%c:\work\campaign_editor\create_script_expression.cpp@@@@QBEPAV?$t_expression_dialog@Vt_editor_script_boolean_expression@@@?%c:\work\campaign_editor\create_script_expression.cpp@@XZ	-	referent
 0x32fa0	0x3	function	?get@?$t_owned_ptr@V?$t_expression_dialog@Vt_editor_script_numeric_expression@@@?%c:\work\campaign_editor\create_script_expression.cpp@@@@QBEPAV?$t_expression_dialog@Vt_editor_script_numeric_expression@@@?%c:\work\campaign_editor\create_script_expression.cpp@@XZ	-	referent
@@ -15757,6 +15759,7 @@ rva	size	kind	name	unit	evidence
 0x31e2e8	0x0	data	__imp__FindFirstFileA@8	-	referent
 0x31e2ec	0x0	data	__imp__FindClose@4	-	referent
 0x31e2f0	0x0	data	__imp__GetCurrentProcessId@0	-	referent
+0x31e2f4	0x0	data	__imp__GetTickCount@0	-	referent
 0x31e38c	0x0	data	__imp__ReleaseMutex@4	-	referent
 0x31e390	0x0	data	__imp__OpenFileMappingA@12	-	referent
 0x31e428	0x0	data	__imp__GetCurrentThreadId@0	-	referent

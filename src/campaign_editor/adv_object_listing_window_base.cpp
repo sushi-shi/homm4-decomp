@@ -213,8 +213,8 @@ public:
 		if (index == old_selection)
 			return;
 		m_selection = index;
-		if (index != -1)
-			ensure_visible(index);
+		if (m_selection != -1)
+			ensure_visible(m_selection);
 		if (old_selection != -1)
 			redraw_object(old_selection);
 		if (m_selection != -1)
@@ -580,16 +580,16 @@ void t_adv_object_listing_window_base::t_impl::draw_object(int index, CDC& dc, t
 	t_abstract_bitmap<unsigned short> const& thumbnail = m_window.get_thumbnail(index, has_focus && is_selected);
 	t_mfc_dib_section<unsigned short>        image(thumbnail.get_width(), thumbnail.get_height());
 
-	::draw(image, t_screen_point(0, 0), thumbnail, t_screen_rect(0, 0, thumbnail.get_width(), thumbnail.get_height()));
+	thumbnail.draw_to(image);
 
 	CDC image_dc;
 
 	image_dc.CreateCompatibleDC(&dc);
 
 	t_dc_selection<CBitmap> image_selection(image_dc, &image);
+	t_screen_point          image_pos = pos + k_margin_size + k_border_size;
 
-	dc.BitBlt(pos.x + k_margin_size.x + k_border_size.x, pos.y + k_margin_size.y + k_border_size.y,
-	          m_window.get_image_size().x, m_window.get_image_size().y, &image_dc, 0, 0, SRCCOPY);
+	dc.BitBlt(image_pos.x, image_pos.y, m_window.get_image_size().x, m_window.get_image_size().y, &image_dc, 0, 0, SRCCOPY);
 	if (is_selected)
 	{
 		CRect rect;
@@ -719,8 +719,7 @@ DROPEFFECT t_adv_object_listing_window_base::t_impl::on_drag_enter(COleDataObjec
 				create_object_thumbnail(*object, false, m_window.get_image_size()));
 
 			image.reset(new t_mfc_dib_section<unsigned short>(thumbnail->get_width(), thumbnail->get_height()));
-			::draw(*image, t_screen_point(0, 0), *thumbnail,
-			       t_screen_rect(0, 0, thumbnail->get_width(), thumbnail->get_height()));
+			thumbnail->draw_to(*image);
 		}
 		m_drag_image.reset(image.release());
 	}
@@ -741,9 +740,12 @@ DROPEFFECT t_adv_object_listing_window_base::t_impl::on_drag_over(COleDataObject
 
 	t_screen_point cell_size = m_window.get_cell_size();
 
-	m_window.InvalidateRect(&CRect(get_drag_rect()), FALSE);
+	CRect rect(get_drag_rect());
+
+	m_window.InvalidateRect(&rect, FALSE);
 	m_drag_point = t_screen_point(point.x, point.y);
-	m_window.InvalidateRect(&CRect(get_drag_rect()), FALSE);
+	rect = get_drag_rect();
+	m_window.InvalidateRect(&rect, FALSE);
 	m_window.UpdateWindow();
 
 	t_scroll_direction direction = k_scroll_none;
@@ -898,7 +900,7 @@ void t_adv_object_listing_window_base::t_impl::redraw_object(int index)
 		return;
 	rect = intersection(client_rect, rect);
 	draw(rect);
-	m_window.InvalidateRect(CRect(rect), FALSE);
+	m_window.InvalidateRect(CRect(to_windows_rect(rect)), FALSE);
 }
 
 VA(0x0041ece0, 0x277)
@@ -1212,7 +1214,8 @@ void t_adv_object_listing_window_base::OnLButtonDown(UINT nFlags, CPoint point)
 	if (index == -1)
 		return;
 
-	t_adv_object_data_source source(impl, clone_adv_object(get_adv_object(index)));
+	std::auto_ptr<t_editor_adv_object> object(dynamic_cast<t_editor_adv_object*>(get_adv_object(index).clone().release()));
+	t_adv_object_data_source          source(impl, object);
 
 	if (source.DoDragDrop(DROPEFFECT_COPY | DROPEFFECT_MOVE) & DROPEFFECT_MOVE)
 	{
@@ -1232,7 +1235,10 @@ void t_adv_object_listing_window_base::OnRButtonDown(UINT nFlags, CPoint point)
 	t_impl& impl = *m_impl;
 
 	SetFocus();
-	impl.select_object(impl.hit_test(t_screen_point(point.x, point.y)));
+
+	int index = impl.hit_test(t_screen_point(point.x, point.y));
+
+	impl.select_object(index);
 }
 
 VA(0x00420c40, 0x188)

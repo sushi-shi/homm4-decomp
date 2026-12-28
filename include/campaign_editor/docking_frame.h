@@ -15,6 +15,10 @@ public:
 	t_docking_frame(CWnd* parent, char const* window_name, UINT id);
 	virtual ~t_docking_frame();
 
+	CWnd* get_client() const
+	{
+		return m_client.get();
+	}
 	void set_client(t_shared_ptr<CWnd> client);
 
 protected:

@@ -115,7 +115,7 @@ public:
 	static void                          set_rock_terrain_type(t_rock_terrain_type type);
 	static void                          set_terrain_type(t_terrain_type type, int subtype);
 
-	void          center_on_object(int object_id);
+	void          center_on_object(int const& object_id);
 	int           get_view_level() const;
 	t_screen_rect get_view_rect() const;
 	int           get_selected_object_id() const; // -1 for none
@@ -125,7 +125,7 @@ public:
 	void          resize_view(t_screen_point const& pos, t_screen_point const& size);
 	void          set_num_levels(int num_levels);
 	void          set_view_level(int level);
-	void          select_object(int object_id);
+	void          select_object(int const& object_id);
 	// How the ground has to change under an object that is placed there.
 	std::map<t_map_point_2d, int> get_height_changes(t_editor_adventure_map const& adventure_map,
 	                                                 t_editor_adv_object const& object, t_level_map_point_2d const& pos) const;

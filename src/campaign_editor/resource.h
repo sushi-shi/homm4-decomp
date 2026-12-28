@@ -125,6 +125,7 @@
 #define IDD_CAMPAIGN_PROPERTIES_NAME                 411
 #define IDD_ENTER_STRING                             412
 #define IDD_OBSTACLE_TOOL                            413
+#define IDD_OBSTACLE_BRUSH_CUSTOMIZE_PAGE            416
 #define IDD_OBSTACLE_BRUSH_PROPERTIES                419
 #define IDD_RANDOM_CONSERVATORY_PROPERTIES           422
 #define IDD_CONSERVATORY_PROPERTIES                  423
@@ -143,6 +144,7 @@
 #define IDC_PATROL_INFO_PANE                         1008
 #define IDC_PALETTE_PANE                             1008
 #define IDC_RESET_PALETTES                           1009
+#define IDC_RESET_OBSTACLE_BRUSHES                   1009
 #define IDC_TERRAIN_TYPE                             1010
 #define IDC_SMALL_BRUSH                              1012
 #define IDC_MEDIUM_BRUSH                             1013
@@ -409,6 +411,11 @@
 #define IDC_PAINT_OBSTACLE_AREA                      1404
 #define IDC_ERASE_OBSTACLE_AREA                      1405
 #define IDC_OBSTACLE_BRUSH_SIZE                      1406
+#define IDC_CHANGE_OBSTACLE_BRUSH                    1407
+#define IDC_OBSTACLE_BRUSHES                         1408
+#define IDC_ADD_OBSTACLE_BRUSH                       1409
+#define IDC_DELETE_OBSTACLE_BRUSH                    1410
+#define IDC_COPY_OBSTACLE_BRUSH                      1411
 #define IDC_OBSTACLE_BRUSH_NAME                      1411
 #define IDC_OBSTACLE_BRUSH_LAYERS                    1412
 #define IDC_ADD_LAYER                                1413
@@ -423,6 +430,10 @@
 #define IDC_OUTER_EXTENSION_SPIN                     1423
 #define IDC_LAYER_WIDTH                              1427
 #define IDC_LAYER_WIDTH_SPIN                         1428
+#define IDC_EXPORT_OBSTACLE_BRUSH                    1429
+#define IDC_IMPORT_OBSTACLE_BRUSH                    1430
+#define IDC_EXPORT_OBSTACLE_BRUSH_TEXT               1431
+#define IDC_IMPORT_OBSTACLE_BRUSH_TEXT               1432
 #define IDC_CONSERVATORY_SPELLS_PANE                 1432
 #define IDC_ENABLE_POSITION_CHOICE                   1433
 #define IDC_CONSERVATORY_LINK_PANE                   1435
@@ -437,6 +448,7 @@
 #define IDC_POSITION_BIOGRAPHY                       1454
 
 #define ID_VIEW_TILE_GRID                            32771
+#define ID_VIEW_CUSTOMIZE                            200
 #define ID_TOOLS_SELECTION_TOOL                      32786
 #define ID_TOOLS_TERRAIN_TOOL                        32787
 #define ID_VIEW_UNDERGROUND                          32798
@@ -450,6 +462,14 @@
 #define ID_VIEW_ANIMATION                            32821
 #define ID_TOOLS_ROCK_TERRAIN_TOOL                   32823
 #define ID_TOOLS_ERASER                              32828
+#define ID_TOOLS_PLAYER                              32830
+#define ID_PLAYER_RED                                32831
+#define ID_PLAYER_BLUE                               32832
+#define ID_PLAYER_GREEN                              32833
+#define ID_PLAYER_ORANGE                             32834
+#define ID_PLAYER_PURPLE                             32835
+#define ID_PLAYER_TEAL                               32836
+#define ID_PLAYER_GRAY                               32837
 #define ID_NEW_CREATURE_STACK                        32839
 #define ID_NEW_HERO                                  32840
 #define ID_MASTERY_BASIC                             32841
@@ -471,8 +491,11 @@
 #define ID_FILE_IMPORT_TEXT                          32874
 #define ID_FILE_EXPORT_TEXT                          32875
 #define ID_CAMPAIGN_ADD_SECOND_LEVEL                 32883
+#define IDC_FIND_OBJECT_TYPE                         32884 // the box in the toolbar
 #define ID_EDIT_FIND_PREVIOUS                        32885
+#define ID_EDIT_FIND_OBJECT_TYPE                     32886
 #define ID_EDIT_FIND_NEXT                            32887
+#define ID_EDIT_FIND_SELECTED_TYPE                   32888
 #define ID_TOOLS_FOREST_MOUNTAIN_TOOL                32889
 #define ID_CHANGE_FILL_FACTOR                        32890
 #define ID_PASTE_OBJECT                              32891 // Ctrl+V

@@ -14,6 +14,14 @@ public:
 	t_fixed_size_docking_frame(CWnd* parent, char const* window_name, UINT id, CSize const& size);
 	virtual ~t_fixed_size_docking_frame();
 
+	void clear_client()
+	{
+		set_client(NULL);
+	}
+	t_shared_ptr<CWnd> const& get_client() const
+	{
+		return m_client;
+	}
 	void set_client(t_shared_ptr<CWnd> client);
 
 protected:

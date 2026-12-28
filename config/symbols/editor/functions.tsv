@@ -13112,10 +13112,10 @@ rva	tier	kind	unit	name	proof
 0x218650	B	init	profile	profile#1$dtor	shared with the game: the same code as its function
 0x218670	A	init	profile	profile$tinit1	the table of initializers; of template statics
 0x218690	A	init	unit_218690	unit_218690$tinit1	the table of initializers; of template statics
-0x2186b0	-	ordinary	unit_2186b0	-	-
-0x218a40	C	inline	unit_2186b0	??1t_quicksand@@UAE@XZ	shared with the game: the same code as its function, a short one
-0x218a50	-	ordinary	unit_2186b0	-	-
-0x218aa0	B	init	unit_2186b0	quicksand$tinit	shared with the game: the same code as its function
+0x2186b0	-	ordinary	prompt_for_file_name	-	-
+0x218a40	C	inline	prompt_for_file_name	??1t_quicksand@@UAE@XZ	shared with the game: the same code as its function, a short one
+0x218a50	-	ordinary	prompt_for_file_name	-	-
+0x218aa0	B	init	prompt_for_file_name	quicksand$tinit	shared with the game: the same code as its function
 0x218ac0	C	init	unit_218ac0	random$init	shared with the game: the same code as its function, a short one
 0x218ae0	A	init	unit_218ac0	unit_218ac0$tinit1	the table of initializers; of template statics
 0x218b00	A	ordinary	random_monster_experience	?get_random_monster_experience_range@@YAXHAAH0@Z	shared with the game: our source gives its bytes with the editor's flags
@@ -13606,8 +13606,8 @@ rva	tier	kind	unit	name	proof
 0x23a6a0	A	ordinary	table	??4t_string_vector@@QAEAAV0@ABV0@@Z	shared with the game: our source gives its bytes with the editor's flags
 0x23a860	A	inline	table	??4?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV01@ABV01@@Z	shared with the game: our source gives its bytes with the editor's flags
 0x23aa60	A	init	table	table$tinit1	the table of initializers; of template statics
-0x23aa80	C	inline	unit_23aa80	std::runtime_error::{constructor or destructor}	type information: it sets the table of the class
-0x23ac00	A	init	unit_23aa80	unit_23aa80$tinit1	the table of initializers; of template statics
+0x23aa80	C	inline	temporary_file	std::runtime_error::{constructor or destructor}	type information: it sets the table of the class
+0x23ac00	A	init	temporary_file	temporary_file$tinit1	the table of initializers; of template statics
 0x23ac20	A	init	terrain	terrain$init1	the table of initializers
 0x23ac40	B	init	terrain	terrain#1$ctor	shared with the game: the same code as its function
 0x23ad20	C	init	terrain	terrain#1$dtor	shared with the game: the same code as its function, a short one

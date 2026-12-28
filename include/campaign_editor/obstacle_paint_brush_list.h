@@ -26,7 +26,11 @@ public:
 	{
 		return m_brushes.end();
 	}
-	void erase(iterator position);
+	void                    erase(iterator position);
+	t_obstacle_paint_brush& front()
+	{
+		return m_brushes.front();
+	}
 	void push_back(t_obstacle_paint_brush const& brush);
 	int  size() const
 	{

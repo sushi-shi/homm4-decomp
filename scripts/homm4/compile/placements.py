@@ -18,8 +18,9 @@ the compiler orders the variables of a unit by its state.
                where a copy of ours has the image's bytes: one voice, as if a field named it
     referent   a field of a placed piece refers to a name or to another piece of the object: the image's bytes in the field give
                the address. Only a piece whose other bytes the image has there is asked, so a function that differs gets its place
-               from those that call it and gives none. Two functions that differ in a field alone can stand for each other, so
-               every field has one voice and a place needs more voices than any other place
+               from those that call it and gives none, except that a claimed function of the right size speaks by its calls
+               when what it calls has the image's bytes there. Two functions that differ in a field alone can stand for each
+               other, so every field has one voice and a place needs more voices than any other place
 
     rva  size  kind      name  unit                          evidence
                function        `-`, or the unit of a static
@@ -258,8 +259,27 @@ class Placer:
                     target = value - self.view.base - field.addend
                 if self.view.section_at(target) is not None:
                     said.append((field.target, target - field.delta))
+            if theirs is None and self.seeds.get(key, (0, ""))[1] == "claim":
+                said = self.calls(piece, rva)
             self.asked[key, rva] = said
         return self.asked[key, rva]
+
+    def calls(self, piece: Piece, rva: int) -> list[tuple[str | Key, int]]:
+        """What the calls of a function say that the source claims and that differs, by a register for example: where the image has
+        a call at the same byte, and the function of ours that ours calls has the image's bytes at its target."""
+        said: list[tuple[str | Key, int]] = []
+        if rva not in self.census or not 0 <= self.census[rva].size - len(piece.data) < 4:
+            return said
+        theirs = self.view.read(rva, len(piece.data))
+        for field in piece.fields:
+            at = field.offset
+            if field.kind != coff.REL32 or not theirs[at - 1:at] == piece.data[at - 1:at] == b"\xe8":
+                continue
+            target = rva + at + 4 + int.from_bytes(theirs[at:at + 4], "little", signed=True) - field.addend
+            ours = [(field.target, 0)] if not isinstance(field.target, str) else self.defined.get(field.target, ())
+            if target in self.census and any(self.fits(self.pieces[key], target - offset) is not None for key, offset in ours):
+                said.append((field.target, target - field.delta))
+        return said
 
     def referents(self) -> None:
         """Step `referent`: the voices are counted anew until the places stay."""

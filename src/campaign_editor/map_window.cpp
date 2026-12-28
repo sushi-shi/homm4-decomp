@@ -220,7 +220,7 @@ namespace
 	{
 		t_type result = m_values.front();
 
-		m_functor.set_index(result, -1);
+		m_functor.set_index(m_values.front(), -1);
 		m_values.front() = m_values.back();
 		m_values.pop_back();
 		if (m_values.size() > 0)
@@ -1258,13 +1258,10 @@ inline t_cell& t_map_window::t_impl::get_cell(t_editor_adventure_map const& adve
 	if (cell.stamp != m_stamp)
 	{
 		cell.stamp = m_stamp;
-
-		int height = adventure_map.get_tile_vertex(point).get_height();
-
+		cell.original_height = adventure_map.get_tile_vertex(point).get_height();
+		cell.height = cell.original_height;
+		cell.new_height = cell.original_height;
 		cell.heap_index = -1;
-		cell.original_height = height;
-		cell.height = height;
-		cell.new_height = height;
 		cell.is_open = true;
 	}
 	return cell;
@@ -1286,9 +1283,11 @@ int t_map_window::t_impl::compute_height_change(t_editor_adventure_map const& ad
 		get_footprint_vertices(adventure_map, object, pos).swap(points);
 		for (point = points.begin(); point != points.end(); ++point)
 		{
-			t_map_point_2d vertex = *point;
+			t_map_point_2d       vertex(*point);
+			t_level_map_point_2d start(vertex, pos.level);
+			t_cell&              cell = get_cell(adventure_map, start);
 
-			get_cell(adventure_map, t_level_map_point_2d(vertex, pos.level)).new_height = height;
+			cell.new_height = height;
 			heap.push(vertex);
 		}
 	}
@@ -1297,24 +1296,29 @@ int t_map_window::t_impl::compute_height_change(t_editor_adventure_map const& ad
 
 	while (!heap.empty())
 	{
-		t_map_point_2d point = heap.pop();
-		t_cell&        cell = get_cell(adventure_map, t_level_map_point_2d(point, pos.level));
+		t_map_point_2d       point(heap.pop());
+		t_level_map_point_2d location(point, pos.level);
+		t_cell&              cell = get_cell(adventure_map, location);
 
 		if (cell.new_height > cell.height)
 			result += 8;
 		else if (cell.new_height < cell.height)
 			result -= 8;
+
 		result += cell.new_height - cell.height;
 		cell.height = cell.new_height;
 		cell.is_open = false;
+
 		for (int direction = 0; direction < k_direction_count; direction++)
 		{
-			t_map_point_2d neighbor = point + get_direction_offset(t_direction(direction));
+			t_map_point_2d const& offset = get_direction_offset(t_direction(direction));
+			t_map_point_2d        neighbor(point + offset);
 
 			if (!adventure_map.is_vertex_valid(neighbor))
 				continue;
 
-			t_cell& neighbor_cell = get_cell(adventure_map, t_level_map_point_2d(neighbor, pos.level));
+			t_level_map_point_2d next(neighbor, pos.level);
+			t_cell&              neighbor_cell = get_cell(adventure_map, next);
 
 			if (!neighbor_cell.is_open)
 				continue;
@@ -1327,6 +1331,7 @@ int t_map_window::t_impl::compute_height_change(t_editor_adventure_map const& ad
 					neighbor_cell.new_height = cell.height - max_rise;
 				else
 					neighbor_cell.new_height = cell.height + max_rise;
+
 				if (neighbor_cell.heap_index == -1)
 					heap.push(neighbor);
 				else
@@ -1503,9 +1508,11 @@ t_height_map t_map_window::t_impl::get_height_changes(t_editor_adventure_map con
 		get_footprint_vertices(adventure_map, object, pos).swap(points);
 		for (point = points.begin(); point != points.end(); ++point)
 		{
-			t_map_point_2d vertex = *point;
+			t_map_point_2d       vertex(*point);
+			t_level_map_point_2d start(vertex, pos.level);
+			t_cell&              cell = get_cell(adventure_map, start);
 
-			get_cell(adventure_map, t_level_map_point_2d(vertex, pos.level)).new_height = height;
+			cell.new_height = height;
 			heap.push(vertex);
 		}
 	}
@@ -1514,8 +1521,9 @@ t_height_map t_map_window::t_impl::get_height_changes(t_editor_adventure_map con
 
 	while (!heap.empty())
 	{
-		t_map_point_2d point = heap.pop();
-		t_cell&        cell = get_cell(adventure_map, t_level_map_point_2d(point, pos.level));
+		t_map_point_2d       point(heap.pop());
+		t_level_map_point_2d location(point, pos.level);
+		t_cell&              cell = get_cell(adventure_map, location);
 
 		if (cell.new_height != cell.height)
 		{
@@ -1523,14 +1531,17 @@ t_height_map t_map_window::t_impl::get_height_changes(t_editor_adventure_map con
 			cell.height = cell.new_height;
 		}
 		cell.is_open = false;
+
 		for (int direction = 0; direction < k_direction_count; direction++)
 		{
-			t_map_point_2d neighbor = point + get_direction_offset(t_direction(direction));
+			t_map_point_2d const& offset = get_direction_offset(t_direction(direction));
+			t_map_point_2d        neighbor(point + offset);
 
 			if (!adventure_map.is_vertex_valid(neighbor))
 				continue;
 
-			t_cell& neighbor_cell = get_cell(adventure_map, t_level_map_point_2d(neighbor, pos.level));
+			t_level_map_point_2d next(neighbor, pos.level);
+			t_cell&              neighbor_cell = get_cell(adventure_map, next);
 
 			if (!neighbor_cell.is_open)
 				continue;
@@ -1543,6 +1554,7 @@ t_height_map t_map_window::t_impl::get_height_changes(t_editor_adventure_map con
 					neighbor_cell.new_height = cell.height - max_rise;
 				else
 					neighbor_cell.new_height = cell.height + max_rise;
+
 				if (neighbor_cell.heap_index == -1)
 					heap.push(neighbor);
 				else
@@ -2141,14 +2153,7 @@ bool t_map_window::t_impl::on_drop(COleDataObject* data_object, DROPEFFECT effec
 	t_owned_ptr<t_drag_data> data(m_drag_data.release());
 
 	m_window.InvalidateRect(&CRect(rect), FALSE);
-	if ((effect & DROPEFFECT_MOVE) && data->source_map == &m_adventure_map)
-	{
-		std::auto_ptr<t_level_map_point_2d> drop_pos(new t_level_map_point_2d);
-
-		*drop_pos = t_level_map_point_2d(pos, m_renderer->get_view_level());
-		m_info->second->set_drop_pos(drop_pos);
-	}
-	else
+	if (!(effect & DROPEFFECT_MOVE) || data->source_map != &m_adventure_map)
 	{
 		set_mode(k_map_window_select);
 
@@ -2156,6 +2161,13 @@ bool t_map_window::t_impl::on_drop(COleDataObject* data_object, DROPEFFECT effec
 
 		select_object(place_object(object, pos));
 		m_window.SetFocus();
+	}
+	else
+	{
+		std::auto_ptr<t_level_map_point_2d> drop_pos(new t_level_map_point_2d);
+
+		*drop_pos = t_level_map_point_2d(pos, m_renderer->get_view_level());
+		m_info->second->set_drop_pos(drop_pos);
 	}
 	return true;
 }

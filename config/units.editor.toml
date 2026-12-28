@@ -471,6 +471,11 @@ source = "src/campaign_editor/editor_artifact.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_campaign"
+source = "src/campaign_editor/editor_campaign.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_carryover_hero"
 source = "src/campaign_editor/editor_carryover_hero.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

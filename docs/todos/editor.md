@@ -11,20 +11,20 @@ namespaces).
 
 ## Where it stands
 
-On 28 December 2026 9,028 of 14,161 functions were exact, 62.56% of the code: 2,851 in the units shared with the game, 6,177 in the
+On 28 December 2026 9,278 of 14,161 functions were exact, 65.12% of the code: 2,851 in the units shared with the game, 6,427 in the
 editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`, one short function for each.
 
 | the editor's own | objects | begun | functions | exact |
 |:--|--:|--:|--:|--:|
-| small own objects without templates | 78 | 69 | 1,534 | 1,101 |
+| small own objects without templates | 78 | 70 | 1,535 | 1,164 |
 | common bases and controls | 2 | 2 | 39 | 39 |
 | dialogs | 15 | 14 | 1,475 | 969 |
-| the editor's map objects | 24 | 22 | 2,871 | 2,619 |
+| the editor's map objects | 24 | 24 | 2,871 | 2,701 |
 | map window, its tools and palettes | 13 | 0 | 1,101 | 0 |
 | program, document and frames | 4 | 1 | 1,745 | 1,253 |
 | script editor | 6 | 2 | 2,124 | 22 |
-| without a name | 57 | 23 | 701 | 126 |
-| **all** | **199** | **133** | **11,590** | **6,129** |
+| without a name | 57 | 26 | 701 | 229 |
+| **all** | **199** | **139** | **11,591** | **6,377** |
 
 [13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
 object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.

@@ -108,7 +108,8 @@ VA(0x004316e0, 0x188)
 t_tab_ctrl_base::t_tab_ctrl_base(CWnd* parent, UINT id)
 	: m_selection(-1)
 {
-	if (!Create(WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | TCS_FOCUSNEVER | TCS_MULTILINE, CRect(0, 0, 0, 0), parent, id))
+	if (!Create(WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | TCS_FOCUSNEVER | TCS_MULTILINE, CRect(0, 0, 0, 0), parent,
+	            id))
 		throw t_constructor_failure<t_tab_ctrl_base>();
 	m_font.CreateStockObject(DEFAULT_GUI_FONT);
 	SetFont(&m_font);

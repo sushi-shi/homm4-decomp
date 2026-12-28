@@ -4,7 +4,7 @@
 
 #include "campaign_editor_strings.h"
 #include "constructor_failure.h"
-#include "edit_adv_object_context.h"
+#include "edit_script_context_info.h"
 #include "edit_creature_stack.h"
 #include "edit_hero.h"
 #include "editor_army_stack_visitor.h"
@@ -20,7 +20,7 @@ namespace
 	class t_stack_editor : public t_editor_army_stack_visitor
 	{
 	public:
-		t_stack_editor(CWnd* parent, t_edit_adv_object_context const& context)
+		t_stack_editor(CWnd* parent, t_edit_script_context_info const& context)
 			: m_parent(parent), m_context(context)
 		{
 		}
@@ -37,7 +37,7 @@ namespace
 
 	private:
 		CWnd*                            m_parent;
-		t_edit_adv_object_context const& m_context;
+		t_edit_script_context_info const& m_context;
 		bool                             m_changed;
 	}; // SIZE(t_stack_editor, 0x10)
 
@@ -120,7 +120,7 @@ END_MESSAGE_MAP()
 
 VA(0x0044efa0, 0x256)
 t_army_troops_dialog::t_army_troops_dialog(t_army_troops_dialog_client* client, UINT id, CWnd* parent,
-                                           t_editor_army_troops& troops, t_edit_adv_object_context const& context,
+                                           t_editor_army_troops& troops, t_edit_script_context_info const& context,
                                            bool only_creatures)
 	: m_client(client), m_troops(troops), m_context(context), m_only_creatures(only_creatures), m_listbox(*this)
 {
@@ -131,7 +131,7 @@ t_army_troops_dialog::t_army_troops_dialog(t_army_troops_dialog_client* client, 
 
 VA(0x0044f400, 0x24c)
 t_army_troops_dialog::t_army_troops_dialog(UINT id, CWnd* parent, t_editor_army_troops& troops,
-                                           t_edit_adv_object_context const& context, bool only_creatures)
+                                           t_edit_script_context_info const& context, bool only_creatures)
 	: m_client(0), m_troops(troops), m_context(context), m_only_creatures(only_creatures), m_listbox(*this)
 {
 	create_dialog_template(id, "army_troops", m_template);

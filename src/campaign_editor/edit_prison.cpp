@@ -3,6 +3,7 @@
 #include "edit_prison.h"
 
 #include "campaign_editor_strings.h"
+#include "edit_adv_object_context.h"
 #include "edit_hero.h"
 #include "editor_prison.h"
 #include "external_string.h"

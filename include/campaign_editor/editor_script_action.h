@@ -35,6 +35,12 @@ public:
 	virtual bool                 has_text() const;
 	virtual void                 import_text(std::istream& stream);
 
+	// The description at the top level, as shown in the script editor.
+	std::string get_description(t_edit_script_context_info const& context) const
+	{
+		return get_description(context, 0);
+	}
+
 	// The keyword of an action in front of what belongs to it. Both functions stand in
 	// editor_script_action_factory.cpp.
 	static std::auto_ptr<t_editor_script_action> read(std::streambuf& stream, int version);

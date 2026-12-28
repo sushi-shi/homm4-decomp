@@ -93,11 +93,6 @@ protected:
 	std::string m_variable_name;
 }; // SIZE(t_editor_script_set_variable_base, 0x10)
 
-inline bool operator==(t_editor_script_set_variable_base const& left, t_editor_script_set_variable_base const& right)
-{
-	return left.get_variable_name() == right.get_variable_name();
-}
-
 class t_editor_script_combat;
 class t_editor_script_conditional;
 class t_editor_script_display_text;
@@ -357,7 +352,7 @@ template <t_script_action_type t_type, class t_expression>
 inline bool operator==(t_editor_script_set_variable<t_type, t_expression> const& left,
                        t_editor_script_set_variable<t_type, t_expression> const& right)
 {
-	return static_cast<t_editor_script_set_variable_base const&>(left) == static_cast<t_editor_script_set_variable_base const&>(right)
+	return left.get_variable_name() == right.get_variable_name()
 	    && left.get_expression().equals(right.get_expression());
 }
 

@@ -5,7 +5,7 @@
 #include <string>
 
 class CWnd;
-class t_edit_adv_object_context;
+class t_edit_script_context_info;
 class t_editor_hero;
 
 // Show the properties of a hero in a dialog: of a new one, or null if the dialog was canceled, and
@@ -13,8 +13,8 @@ class t_editor_hero;
 //
 // Evidence: the name of the file stands in the type information of its dialogs' classes. The names
 // of the functions are ours: the second has that of the file, as with the game's dialogs.
-std::auto_ptr<t_editor_hero> create_hero(CWnd* parent, t_edit_adv_object_context const& context, std::string const& title);
-bool                         edit_hero(CWnd* parent, t_editor_hero& hero, t_edit_adv_object_context const& context,
+std::auto_ptr<t_editor_hero> create_hero(CWnd* parent, t_edit_script_context_info const& context, std::string const& title);
+bool                         edit_hero(CWnd* parent, t_editor_hero& hero, t_edit_script_context_info const& context,
                                        std::string const& title); // an empty title: the usual one
 
 #endif

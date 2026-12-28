@@ -15,7 +15,7 @@
 #include "create_editor_artifact.h"
 #include "default_heroes.h"
 #include "dialog_template_data.h"
-#include "edit_adv_object_context.h"
+#include "edit_script_context_info.h"
 #include "editor_artifact.h"
 #include "editor_hero.h"
 #include "external_string.h"
@@ -1842,7 +1842,7 @@ namespace
 	class t_hero_sheet : public CPropertySheet, public t_general_page_client, public t_skills_page_client
 	{
 	public:
-		t_hero_sheet(CWnd* parent, t_editor_hero& hero, t_edit_adv_object_context const& context, std::string const& title);
+		t_hero_sheet(CWnd* parent, t_editor_hero& hero, t_edit_script_context_info const& context, std::string const& title);
 		virtual ~t_hero_sheet();
 
 		bool is_changed() const
@@ -1877,7 +1877,7 @@ namespace
 	}; // SIZE(t_hero_sheet, 0xfc)
 
 	VA(0x00526ac0, 0x436)
-	t_hero_sheet::t_hero_sheet(CWnd* parent, t_editor_hero& hero, t_edit_adv_object_context const& context,
+	t_hero_sheet::t_hero_sheet(CWnd* parent, t_editor_hero& hero, t_edit_script_context_info const& context,
 	                           std::string const& title)
 		: CPropertySheet(replace_keywords(k_object_properties_fmt_str, "%type_name", k_hero_str).c_str(), parent), m_title(title),
 		  m_general_page(new t_general_page(*this, hero)), m_skills_page(new t_skills_page(*this, hero)),
@@ -1954,7 +1954,7 @@ namespace
 }
 
 VA(0x00527320, 0x126)
-std::auto_ptr<t_editor_hero> create_hero(CWnd* parent, t_edit_adv_object_context const& context, std::string const& title)
+std::auto_ptr<t_editor_hero> create_hero(CWnd* parent, t_edit_script_context_info const& context, std::string const& title)
 {
 	std::auto_ptr<t_editor_hero> hero(new t_editor_hero(k_random_hero_class, k_gender_unknown));
 	t_hero_sheet                 sheet(parent, *hero, context, title);
@@ -1965,7 +1965,7 @@ std::auto_ptr<t_editor_hero> create_hero(CWnd* parent, t_edit_adv_object_context
 }
 
 VA(0x00527450, 0xe7)
-bool edit_hero(CWnd* parent, t_editor_hero& hero, t_edit_adv_object_context const& context, std::string const& title)
+bool edit_hero(CWnd* parent, t_editor_hero& hero, t_edit_script_context_info const& context, std::string const& title)
 {
 	t_hero_sheet sheet(parent, hero, context, title);
 

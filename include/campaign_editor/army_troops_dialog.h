@@ -15,7 +15,7 @@
 
 class t_army_troops_dialog;
 class t_army_troops_listbox;
-class t_edit_adv_object_context;
+class t_edit_script_context_info;
 
 // Hears of every change.
 class t_army_troops_dialog_client
@@ -60,8 +60,8 @@ class t_army_troops_dialog : public CDialog, public t_army_troops_listbox_client
 {
 public:
 	t_army_troops_dialog(t_army_troops_dialog_client* client, UINT id, CWnd* parent, t_editor_army_troops& troops,
-	                     t_edit_adv_object_context const& context, bool only_creatures);
-	t_army_troops_dialog(UINT id, CWnd* parent, t_editor_army_troops& troops, t_edit_adv_object_context const& context,
+	                     t_edit_script_context_info const& context, bool only_creatures);
+	t_army_troops_dialog(UINT id, CWnd* parent, t_editor_army_troops& troops, t_edit_script_context_info const& context,
 	                     bool only_creatures);
 	virtual ~t_army_troops_dialog();
 
@@ -96,7 +96,7 @@ private:
 
 	t_army_troops_dialog_client*     m_client; // can be 0
 	t_editor_army_troops&            m_troops;
-	t_edit_adv_object_context const& m_context;
+	t_edit_script_context_info const& m_context;
 	bool                             m_only_creatures;
 	t_dialog_template                m_template;
 	t_editor_army_troops             m_stacks;

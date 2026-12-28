@@ -11,7 +11,7 @@
 #include "creature_traits.h"
 #include "dialog_template_data.h"
 #include "edit_script_context_info.h"
-#include "editor_script_expression_values.h"
+#include "editor_script_expression_traits.h"
 #include "editor_script_target_names.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -55,6 +55,8 @@ namespace
 	class t_expression_dialog : public t_expression_dialog_base
 	{
 	public:
+		typedef t_expression t_value_type;
+
 		virtual std::auto_ptr<t_expression> get_expression() const = 0;
 	};
 
@@ -554,46 +556,13 @@ namespace
 		}
 	};
 
-	template <class t_variable>
-	struct t_variable_names;
-
-	template <>
-	struct t_variable_names<t_editor_script_numeric_variable>
-	{
-		typedef t_editor_script_numeric_expression t_expression;
-
-		static t_editor_name_set const& get(t_edit_script_context_info const& context)
-		{
-			return context.get_numeric_variable_names();
-		}
-		static void add(t_edit_script_context_info const& context, std::string const& name)
-		{
-			context.add_numeric_variable_name(name);
-		}
-	};
-
-	template <>
-	struct t_variable_names<t_editor_script_boolean_variable>
-	{
-		typedef t_editor_script_boolean_expression t_expression;
-
-		static t_editor_name_set const& get(t_edit_script_context_info const& context)
-		{
-			return context.get_boolean_variable_names();
-		}
-		static void add(t_edit_script_context_info const& context, std::string const& name)
-		{
-			context.add_boolean_variable_name(name);
-		}
-	};
-
 	// Give a name typed into the combo box to the other dialogs as soon as the
 	// map maker moves the focus away, even before the expression is finished.
 	template <class t_base, class t_variable>
 	class t_variable_dialog : public t_base
 	{
-		typedef t_variable_names<t_variable> t_names;
-		typedef typename t_names::t_expression t_expression;
+		typedef typename t_base::t_value_type t_expression;
+		typedef t_editor_script_expression_traits<t_expression> t_traits;
 
 	public:
 		t_variable_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
@@ -647,7 +616,7 @@ namespace
 
 			m_name_edit.SubclassWindow(m_name_box.GetWindow(GW_CHILD)->m_hWnd);
 
-			t_editor_name_set const& names = t_names::get(m_context);
+			t_editor_name_set const& names = t_traits::get_names(m_context);
 			t_editor_name_set::const_iterator end = names.end();
 
 			for (t_editor_name_set::const_iterator i = names.begin(); i != end; ++i)
@@ -659,11 +628,11 @@ namespace
 	private:
 		void add_name(std::string const& name)
 		{
-			t_editor_name_set const& names = t_names::get(m_context);
+			t_editor_name_set const& names = t_traits::get_names(m_context);
 
 			if (names.find(name) == names.end())
 			{
-				t_names::add(m_context, name);
+				t_traits::add_name(m_context, name);
 				insert_item(m_name_box, name, 0);
 			}
 		}
@@ -725,10 +694,6 @@ namespace
 		{
 			return k_script_numeric_literal;
 		}
-		static std::auto_ptr<t_editor_script_numeric_expression> default_expression()
-		{
-			return std::auto_ptr<t_editor_script_numeric_expression>(new t_editor_script_numeric_literal(0));
-		}
 		static char const* pane_name()
 		{
 			return "script_numeric_expression_pane";
@@ -785,11 +750,6 @@ namespace
 		static t_type default_type()
 		{
 			return k_script_boolean_false;
-		}
-		static std::auto_ptr<t_editor_script_boolean_expression> default_expression()
-		{
-			return std::auto_ptr<t_editor_script_boolean_expression>(
-				new t_editor_script_simple_boolean_expression<k_script_boolean_false>);
 		}
 		static char const* pane_name()
 		{
@@ -867,8 +827,8 @@ namespace
 	public:
 		t_binary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context)
 			: m_script_context(script_context), m_context(context),
-			  m_left(t_expression_traits<t_operand>::default_expression()),
-			  m_right(t_expression_traits<t_operand>::default_expression())
+			  m_left(t_editor_script_expression_traits<t_operand>::default_expression()),
+			  m_right(t_editor_script_expression_traits<t_operand>::default_expression())
 		{
 		}
 		t_binary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context,
@@ -932,7 +892,7 @@ namespace
 	public:
 		t_unary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context)
 			: m_script_context(script_context), m_context(context),
-			  m_operand(t_expression_traits<t_operand>::default_expression())
+			  m_operand(t_editor_script_expression_traits<t_operand>::default_expression())
 		{
 		}
 		t_unary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context,

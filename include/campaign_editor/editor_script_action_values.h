@@ -184,6 +184,13 @@ protected:
 	}
 }; // SIZE(t_editor_script_simple_player_action, 0x8)
 
+template <t_script_action_type t_type>
+inline bool operator==(t_editor_script_simple_player_action<t_type> const& left,
+                       t_editor_script_simple_player_action<t_type> const& right)
+{
+	return left.get_target() == right.get_target();
+}
+
 class t_editor_script_set_player_message_base : public t_editor_script_player_action_base
 {
 public:
@@ -212,14 +219,6 @@ protected:
 private:
 	std::string m_text;
 }; // SIZE(t_editor_script_set_player_message_base, 0x14)
-
-inline bool operator==(t_editor_script_set_player_message_base const& left,
-                       t_editor_script_set_player_message_base const& right)
-{
-	return static_cast<t_editor_script_player_action_base const&>(left)
-	        == static_cast<t_editor_script_player_action_base const&>(right)
-	    && left.get_text() == right.get_text();
-}
 
 template <>
 struct t_editor_script_action_class<k_script_set_loss_condition_text>
@@ -298,6 +297,13 @@ protected:
 		return t_editor_script_set_player_message_base::write(stream);
 	}
 }; // SIZE(t_editor_script_set_player_message, 0x18)
+
+template <t_script_action_type t_type>
+inline bool operator==(t_editor_script_set_player_message<t_type> const& left,
+                       t_editor_script_set_player_message<t_type> const& right)
+{
+	return left.get_target() == right.get_target() && left.get_text() == right.get_text();
+}
 
 template <class t_target, class t_amount>
 class t_editor_script_adjustment_action_base
@@ -691,6 +697,18 @@ protected:
 		return t_editor_script_adjust_hero_attribute_base::write(stream);
 	}
 }; // SIZE(t_editor_script_adjust_hero_attribute, 0x10)
+
+// Evidence: at 0x004a6ca0 and the other attribute comparisons, the duration
+// breaks a tie in target and amount. Without this overload VC6 selects the
+// generic comparison of the adjustment alone.
+template <t_script_action_type t_type, int t_attribute>
+inline bool operator==(t_editor_script_adjust_hero_attribute<t_type, t_attribute> const& left,
+                       t_editor_script_adjust_hero_attribute<t_type, t_attribute> const& right)
+{
+	typedef t_editor_script_adjust_hero_attribute_base t_base;
+
+	return static_cast<t_base const&>(left) == static_cast<t_base const&>(right);
+}
 
 template <>
 struct t_editor_script_action_class<k_script_increase_skill>

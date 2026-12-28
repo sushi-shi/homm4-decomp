@@ -226,7 +226,7 @@ with a string (the order in which the template's members are defined), the loops
 
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
-| `dock_bar` (our name) | `0x4db000` | 21 | 7,053 | 17 | 6,956 | 0 | 0 | 4 |
+| `dock_bar` (our name) | `0x4db000` | 21 | 7,053 | 17 | 6,956 | 3 | 65 | 4 |
 | `main_frame` (our name) | `0x5cb050` | 158 | 25,674 | 126 | 22,932 | 15 | 1,771 | 96 |
 | `campaign_doc` | `0x461640` | 313 | 57,812 | 207 | 49,904 | 48 | 4,892 | 133 |
 | `campaign_editor_strings` (our name) | `0x4724d0` | 1253 | 103,582 | 0 | 0 | 0 | 0 | 835 |

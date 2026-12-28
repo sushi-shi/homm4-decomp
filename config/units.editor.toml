@@ -356,6 +356,11 @@ source = "src/campaign_editor/discrete_event_properties_sheet.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "dock_bar"
+source = "src/campaign_editor/dock_bar.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "docking_frame"
 source = "src/campaign_editor/docking_frame.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

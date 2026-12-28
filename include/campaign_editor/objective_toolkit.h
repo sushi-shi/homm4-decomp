@@ -17,7 +17,7 @@ class SECControlBarInfo;
 // Styles of a control bar beyond those of MFC.
 enum t_sec_bar_style
 {
-	k_sec_bar_resizable = 0x4,
+	k_sec_bar_fixed_size = 0x4,
 	k_sec_bar_border_space = 0x10,
 	k_sec_bar_own_borders = 0x100,
 	k_sec_bar_gripper = 0x200,
@@ -197,6 +197,111 @@ public:
 	int m_unknown_d4;
 	int m_sizes[4];
 };
+
+// The border of a frame window to which control bars dock. The bars stand in rows; m_arrBars holds
+// a zero between two rows. Splitters between the rows and between the bars of a row change their
+// sizes with the mouse.
+class SECDockBar : public CDockBar
+{
+	DECLARE_DYNCREATE(SECDockBar)
+
+public:
+	class Splitter;
+
+	// Where a bar goes: its place in the row, the row, and whether the row is a new one.
+	struct t_place
+	{
+		int column;
+		int row;
+		int is_new_row;
+	};
+
+	SECDockBar(BOOL is_floating = FALSE, BOOL unknown = FALSE);
+	virtual ~SECDockBar();
+
+	virtual BOOL PreTranslateMessage(MSG* message);
+	virtual CSize CalcFixedLayout(BOOL stretch, BOOL horizontal);
+	virtual void DoPaint(CDC* dc);
+	virtual int GetDockedVisibleCount() const;
+
+	virtual BOOL is_expanded(CControlBar* bar);
+	virtual BOOL is_alone_in_row(CControlBar* bar);
+	virtual void dock_bar_at_place(CControlBar* bar, t_place const* place);
+	virtual void dock_bar_at(CControlBar* bar, int row, int column);
+	virtual BOOL get_row(CPtrList& bars, CControlBar* bar);
+	virtual void expand_bar(CControlBar* bar, WORD expand);
+	virtual void set_changed_bar(CControlBar* bar);
+	virtual void redraw_edges();
+	virtual void drag_splitter(Splitter* splitter, int x, int y);
+	virtual void add_splitter(BOOL is_in_row, BOOL is_horizontal, int left, int top, int right,
+	                          int bottom, int index);
+	virtual void set_splitter_range(Splitter* splitter);
+	virtual void add_client_edge(BOOL is_horizontal, int left, int top, int right, int bottom);
+	virtual void redraw_row(CControlBar* bar);
+	virtual void set_shares(int first, CControlBar* changed_bar, int* resizable_count,
+	                        int* fixed_count);
+	virtual void set_smallest_share();
+	virtual float add_share(float share, CControlBar* bar);
+	virtual int insert_bar_at_point(CControlBar* bar, CRect rect, CPoint point);
+	virtual int insert_bar_at_place(CControlBar* bar, t_place const* place);
+	virtual int insert_bar_at(CControlBar* bar, int row, int column);
+	virtual int insert_bar_in_first_row(CControlBar* bar);
+	virtual int insert_bar(int index, CControlBar* bar);
+	virtual void get_drag_rect(CDockContext* context, CControlBar* bar, RECT const* rect, int x,
+	                           int y, int* index, CRect* drag_rect, CPoint* start);
+	virtual void dock_bar(CControlBar* bar, RECT const* rect);
+	virtual BOOL remove_bar(CControlBar* bar, int excluded_index, BOOL add_place_holder);
+	virtual void move_splitter(Splitter* splitter, int distance);
+
+	void begin_splitters();
+	void end_splitters();
+	void begin_client_edges();
+	void end_client_edges();
+	CControlBar* get_next_visible_bar(int index);
+	void redraw_rows_from(int index);
+
+	CPtrArray m_moved_bars;
+	CObArray m_client_edges;
+	CObArray m_splitters;
+	BOOL m_unknown_e0;
+	int m_unknown_e4;
+	int m_unknown_e8;
+	CControlBar* m_changed_bar;
+	BOOL m_is_redrawing_edges;
+	BOOL m_unknown_f4;
+	float m_smallest_share;
+	void* m_unknown_fc[7];
+
+	// The width and height of a splitter, and the space around a row without one.
+	static int const s_splitter_width;
+	static int const s_splitter_height;
+	static int const s_edge_width;
+	static int const s_edge_height;
+}; // SIZE(SECDockBar, 0x118)
+
+// Moves a window by DeferWindowPos, or at once if there is no list.
+void sec_reposition_window(AFX_SIZEPARENTPARAMS* layout, HWND window, RECT const* rect, UINT flags);
+
+// The small frame of a floating control bar.
+class SECMiniDockFrameWnd : public CMiniDockFrameWnd
+{
+	DECLARE_DYNCREATE(SECMiniDockFrameWnd)
+
+public:
+	SECMiniDockFrameWnd();
+
+	virtual BOOL Create(CWnd* parent, DWORD bar_style);
+	virtual void RecalcLayout(BOOL notify = TRUE);
+	virtual void move_and_recalc_layout(int x, int y, BOOL notify);
+
+	SECDockBar m_sec_dock_bar;
+
+protected:
+	afx_msg void OnClose();
+	afx_msg void OnNcLButtonDown(UINT hit_test, CPoint point);
+	afx_msg void OnNcLButtonDblClk(UINT hit_test, CPoint point);
+	DECLARE_MESSAGE_MAP()
+}; // SIZE(SECMiniDockFrameWnd, 0x288)
 
 // Of the frames only the functions up to the last one that a source calls are declared.
 class SECFrameWnd : public CFrameWnd

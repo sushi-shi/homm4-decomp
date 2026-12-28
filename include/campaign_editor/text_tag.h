@@ -17,10 +17,6 @@ typedef unsigned long t_text_tag;
 t_text_tag make_text_tag(char const* name);
 t_text_tag make_text_tag(char const* name, t_text_tag parent);
 t_text_tag make_text_tag(std::string const& name, t_text_tag parent);
-inline t_text_tag make_text_tag(int number, t_text_tag parent)
-{
-	return compute_crc(parent, &number, sizeof(number));
-}
 void write_text_tag(std::ostream& stream, t_text_tag tag);
 void read_text_tag(std::istream& stream, t_text_tag tag); // throw( t_import_text_error ) if it is another
 

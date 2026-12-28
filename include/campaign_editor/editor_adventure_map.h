@@ -39,27 +39,27 @@
 
 class t_editor_adv_object;
 
-// A tile also counts the objects that nobody can walk through.
+// A tile also counts the objects that stand on it with a cell that has to be flat.
 class t_editor_adventure_tile : public t_abstract_adventure_tile
 {
 public:
 	t_editor_adventure_tile()
-		: m_blocking_object_count(0)
+		: m_covering_object_count(0)
 	{
 	}
 
-	void add_blocking_object()
+	void add_covering_object()
 	{
-		++m_blocking_object_count;
+		++m_covering_object_count;
 	}
 	bool is_blocked() const; // by an object or by its ground
-	void remove_blocking_object()
+	void remove_covering_object()
 	{
-		--m_blocking_object_count;
+		--m_covering_object_count;
 	}
 
 private:
-	int m_blocking_object_count;
+	int m_covering_object_count;
 }; // SIZE(t_editor_adventure_tile, 0x10)
 
 // A player of the map. The players are there because objects belong to them.
@@ -264,7 +264,8 @@ protected:
 	virtual void unstamp_object(int object_id);
 
 private:
-	void read(std::streambuf& stream, int version, std::string const& name);
+	t_editor_adventure_tile& get_editor_tile(t_level_map_point_2d const& point);
+	void                     read(std::streambuf& stream, int version, std::string const& name);
 
 	t_copy_on_write_ptr<t_impl> m_impl;
 }; // SIZE(t_editor_adventure_map, 0xc)

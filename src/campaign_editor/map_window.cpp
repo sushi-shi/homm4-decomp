@@ -378,13 +378,23 @@ namespace
 		bool m_rises;
 	}; // SIZE(t_elevation_functor, 0x8)
 
-	typedef std::pair<t_campaign_doc_body*, int> t_map_key;
+	struct t_map_key
+	{
+		t_map_key(t_campaign_doc_body& doc_body, int map_id)
+			: m_doc_body(&doc_body), m_map_id(map_id)
+		{
+		}
+
+		t_campaign_doc_body* m_doc_body;
+		int                  m_map_id;
+	}; // SIZE(t_map_key, 0x8)
 
 	struct t_info_less
 	{
 		bool operator()(t_map_key const& left, t_map_key const& right) const
 		{
-			return left.first < right.first || (!(right.first < left.first) && left.second < right.second);
+			return left.m_doc_body < right.m_doc_body
+			       || (!(right.m_doc_body < left.m_doc_body) && left.m_map_id < right.m_map_id);
 		}
 	};
 
@@ -817,7 +827,7 @@ namespace
 			{
 				t_screen_rect rect = result->object->get_rect();
 
-				result->offset = t_screen_point(rect.left + rect.right, rect.bottom + rect.top) / 2;
+				result->offset = t_screen_point(rect.left + rect.right, rect.top + rect.bottom) / 2;
 			}
 		}
 		catch (t_streambuf_read_failure const&)
@@ -1149,7 +1159,7 @@ t_map_window::t_impl::t_impl(t_map_window& window, t_campaign_doc_body& doc_body
 	try
 	{
 		t_internal_map_list&          list = get_internal_map_list();
-		t_internal_map_list::iterator i = list.find(t_internal_map_list::key_type(&m_doc_body, m_map_id));
+		t_internal_map_list::iterator i = list.find(t_map_key(m_doc_body, m_map_id));
 
 		if (i != list.end())
 		{
@@ -1161,7 +1171,7 @@ t_map_window::t_impl::t_impl(t_map_window& window, t_campaign_doc_body& doc_body
 			t_shared_ptr<map_window_details::t_internal_map_data> data(
 				new map_window_details::t_internal_map_data(m_doc_body, m_map_id));
 
-			m_info = list.insert(std::make_pair(t_internal_map_list::key_type(&m_doc_body, m_map_id), data)).first;
+			m_info = list.insert(std::make_pair(t_map_key(m_doc_body, m_map_id), data)).first;
 			try
 			{
 				m_info->second->add_window(&m_window);

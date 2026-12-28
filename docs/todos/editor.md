@@ -25,7 +25,7 @@ files as the game.
 | `create_script_action` | 855 / 855 |
 | `campaign_doc` | 301 / 313 |
 | `rock_terrain` | 51 / 51 |
-| `map_window` | 230 / 238 |
+| `map_window` | 233 / 238 |
 | `adv_object_listing_window_base` | 201 / 205 |
 | `map_renderer` | 221 / 221 |
 

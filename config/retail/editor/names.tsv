@@ -118,5 +118,8 @@ rva	kind	unit	name
 # Unwinding t_map_window::t_impl at 0x710718 adds 0x1c for this base and jumps here. The
 # only store restores its vftable at 0x747bd0. The destructor is shared with the game.
 0x1e6100	function	-	??1t_map_renderer_client@@IAE@XZ
+# The cleanup at 0x7107b9 destroys make_pair's result at ebp-0x58. The next cleanup
+# destroys the copy with a const key at ebp-0x44 through 0x5e62f0.
+0x1e6240	function	-	??1?$pair@Ut_map_key@?%c:\work\campaign_editor\map_window.cpp@@V?$t_shared_ptr@Vt_internal_map_data@map_window_details@@@@@std@@QAE@XZ
 # The bad_cast catchable type at 0x7c5160 identifies this copy constructor at +0x18.
 0x1d17d0	function	-	??0bad_cast@@QAE@ABV0@@Z

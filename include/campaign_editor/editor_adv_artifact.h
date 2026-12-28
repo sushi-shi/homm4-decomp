@@ -21,11 +21,8 @@ public:
 	virtual void                                 accept(t_editor_adv_object_visitor& visitor);
 	virtual void                                 accept(t_editor_adv_object_visitor& visitor) const;
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
-	t_artifact_type                              get_artifact_type() const
-	{
-		return t_artifact_type(get_model().get_qualified_type().major_subtype());
-	}
-	virtual std::string get_name() const;
+	t_artifact_type                              get_artifact_type() const;
+	virtual std::string                          get_name() const;
 }; // SIZE(t_editor_adv_artifact, 0x18)
 
 #endif

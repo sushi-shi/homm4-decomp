@@ -871,6 +871,11 @@ source = "src/campaign_editor/escape_sequences.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "expansion_version_visitor"
+source = "src/campaign_editor/expansion_version_visitor.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "external_resource"
 source = "src/game/external_resource.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -1001,6 +1006,11 @@ source = "src/game/mini_map_renderer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "minimization_noticer"
+source = "src/campaign_editor/minimization_noticer.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "named_event_list_dialog"
 source = "src/campaign_editor/named_event_list_dialog.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -1024,6 +1034,26 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "obstacle_brush_layer_colors"
 source = "src/game/obstacle_brush_layer_colors.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_paint_brush"
+source = "src/campaign_editor/obstacle_paint_brush.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_paint_brush_layer"
+source = "src/campaign_editor/obstacle_paint_brush_layer.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_paint_brush_layer_entry"
+source = "src/campaign_editor/obstacle_paint_brush_layer_entry.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_paint_brush_list"
+source = "src/campaign_editor/obstacle_paint_brush_list.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "os_file"
@@ -1224,6 +1254,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "terrain"
 source = "src/game/terrain.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "terrain_tool_options_dialog"
+source = "src/campaign_editor/terrain_tool_options_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "text_tag"

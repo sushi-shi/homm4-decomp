@@ -12599,12 +12599,12 @@ rva	tier	kind	unit	name	proof
 0x1ffc90	B	ordinary	mini_map_window	t_mini_map_window::on_size	message map: WM_SIZE; the name is ours
 0x1ffcf0	A	init	mini_map_window	mini_map_window$tinit1	the table of initializers; of template statics
 0x1ffd10	B	init	mini_map_window	xcu2479$tinit	shared with the game: the same code as its function
-0x1ffd50	-	ordinary	unit_1ffd50	-	-
-0x1ffd60	-	ordinary	unit_1ffd50	-	-
-0x1ffdd0	-	ordinary	unit_1ffd50	-	-
-0x1ffe40	-	ordinary	unit_1ffd50	-	-
-0x1ffeb0	-	ordinary	unit_1ffd50	-	-
-0x1fff20	A	init	unit_1ffd50	unit_1ffd50$tinit1	the table of initializers; of template statics
+0x1ffd50	-	ordinary	minimization_noticer	-	-
+0x1ffd60	-	ordinary	minimization_noticer	-	-
+0x1ffdd0	-	ordinary	minimization_noticer	-	-
+0x1ffe40	-	ordinary	minimization_noticer	-	-
+0x1ffeb0	-	ordinary	minimization_noticer	-	-
+0x1fff20	A	init	minimization_noticer	unit_1ffd50$tinit1	the table of initializers; of template statics
 0x1fff40	A	init	unit_1fff40	unit_1fff40$tinit1	the table of initializers; of template statics
 0x1fff60	A	ordinary	named_event_list_dialog	t_named_event_list_dialog_base::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
 0x1fff70	A	init	named_event_list_dialog	named_event_list_dialog$tinit1	the table of initializers; of template statics
@@ -12821,75 +12821,75 @@ rva	tier	kind	unit	name	proof
 0x209a50	-	ordinary	obstacle_brush_properties_dialog	-	-
 0x209b60	A	init	obstacle_brush_properties_dialog	obstacle_brush_properties_dialog$tinit1	the table of initializers; of template statics
 0x209b80	A	init	obstacle_brush_properties_dialog	obstacle_brush_properties_dialog$tinit2	the table of initializers; of template statics
-0x209bc0	A	init	unit_209bc0	unit_209bc0$init1	the table of initializers
-0x209be0	A	init	unit_209bc0	unit_209bc0$init2	the table of initializers
-0x209c00	-	ordinary	unit_209bc0	-	-
-0x209d00	B	ordinary	unit_209bc0	t_obstacle_brush_layer_map::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x20a330	B	inline	unit_209bc0	?is_valid@t_isometric_map_base_base@@QBE_NABUt_map_point_2d@@@Z	shared with the game: the same code as its function
-0x20a370	-	ordinary	unit_209bc0	-	-
-0x20a3b0	-	ordinary	unit_209bc0	-	-
-0x20a3c0	-	ordinary	unit_209bc0	-	-
-0x20a470	-	ordinary	unit_209bc0	-	-
-0x20a710	C	ordinary	unit_209bc0	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x20a920	-	ordinary	unit_209bc0	-	-
-0x20aa30	-	ordinary	unit_209bc0	-	-
-0x20aa90	-	ordinary	unit_209bc0	-	-
-0x20aaa0	-	ordinary	unit_209bc0	-	-
-0x20ad40	-	ordinary	unit_209bc0	-	-
-0x20ad90	-	inline	unit_209bc0	-	-
-0x20add0	C	inline	unit_209bc0	?_Construct@std@@YAXPAVt_subtype_table@?%C:\work\game\object_registration.cpp45764123@@ABV23@@Z	shared with the game: like its function (0.85)
-0x20ae80	-	ordinary	unit_209bc0	-	-
-0x20af70	B	inline	unit_209bc0	??4?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@QAEAAV01@ABV01@@Z	shared with the game: the same code as its function
-0x20b110	-	ordinary	unit_209bc0	-	-
-0x20b3c0	-	inline	unit_209bc0	-	-
-0x20b5e0	A	init	unit_209bc0	unit_209bc0$tinit1	the table of initializers; of template statics
-0x20b600	A	init	unit_209bc0	unit_209bc0$tinit2	the table of initializers; of template statics
-0x20b640	A	init	unit_20b640	unit_20b640$init1	the table of initializers
-0x20b660	A	init	unit_20b640	unit_20b640$init2	the table of initializers
-0x20b670	-	ordinary	unit_20b640	-	-
-0x20b6f0	-	ordinary	unit_20b640	-	-
-0x20b7a0	-	ordinary	unit_20b640	-	-
-0x20ca40	-	ordinary	unit_20b640	-	-
-0x20ca60	-	ordinary	unit_20b640	-	-
-0x20ca80	-	ordinary	unit_20b640	-	-
-0x20cad0	B	inline	unit_20b640	??Rt_random_number_generator@@QAEHXZ	shared with the game: the same code as its function
-0x20cb00	-	ordinary	unit_20b640	-	-
-0x20cc50	B	ordinary	unit_20b640	t_streambuf_read_failure::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x20ce80	-	ordinary	unit_20b640	-	-
-0x20cee0	-	ordinary	unit_20b640	-	-
-0x20cfd0	-	ordinary	unit_20b640	-	-
-0x20d030	B	inline	unit_20b640	??0?$map@PAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@U?$less@PAVt_creature_array@@@std@@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@5@@std@@QAE@ABU?$less@PAVt_creature_array@@@1@ABV?$allocator@Ut_threat_element@t_ai_town_data_cache@@@1@@Z	shared with the game: the same code as its function
-0x20d0e0	B	inline	unit_20b640	?_Buynode@?$list@Vt_obelisk_marker@@V?$allocator@Vt_obelisk_marker@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	shared with the game: the same code as its function
-0x20d110	-	ordinary	unit_20b640	-	-
-0x20d150	-	inline	unit_20b640	-	-
-0x20d170	-	ordinary	unit_20b640	-	-
-0x20d1c0	A	init	unit_20b640	unit_20b640$tinit1	the table of initializers; of template statics
-0x20d1e0	-	ordinary	unit_20b640	-	-
-0x20d320	A	init	unit_20b640	unit_20b640$tinit2	the table of initializers; of template statics
-0x20d360	-	ordinary	unit_20d360	-	-
-0x20d3c0	-	ordinary	unit_20d360	-	-
-0x20d3e0	C	ordinary	unit_20d360	?army_speed_change@t_options_dialog@@IAEXPAVt_scrollbar@@H@Z	shared with the game: like its function (0.65)
-0x20d410	-	ordinary	unit_20d360	-	-
-0x20d4c0	-	ordinary	unit_20d360	-	-
-0x20d520	-	ordinary	unit_20d360	-	-
-0x20d540	C	ordinary	unit_20d360	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x20d660	-	ordinary	unit_20d360	-	-
-0x20d710	-	ordinary	unit_20d360	-	-
-0x20d770	A	init	unit_20d360	unit_20d360$tinit1	the table of initializers; of template statics
-0x20d790	A	init	unit_20d790	unit_20d790$init1	the table of initializers
-0x20d7b0	A	init	unit_20d790	unit_20d790$init2	the table of initializers
-0x20d7d0	-	init	unit_20d790	-	-
-0x20d7e0	-	init	unit_20d790	-	-
-0x20d810	-	ordinary	unit_20d790	-	-
-0x20d850	-	ordinary	unit_20d790	-	-
-0x20d8a0	-	ordinary	unit_20d790	-	-
-0x20d8d0	C	ordinary	unit_20d790	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
-0x20db70	-	ordinary	unit_20d790	-	-
-0x20dce0	-	ordinary	unit_20d790	-	-
-0x20dd30	-	ordinary	unit_20d790	-	-
-0x20dd90	-	inline	unit_20d790	-	-
-0x20ddf0	A	init	unit_20d790	unit_20d790$tinit1	the table of initializers; of template statics
-0x20de10	A	init	unit_20d790	unit_20d790$tinit2	the table of initializers; of template statics
+0x209bc0	A	init	obstacle_paint_brush	unit_209bc0$init1	the table of initializers
+0x209be0	A	init	obstacle_paint_brush	unit_209bc0$init2	the table of initializers
+0x209c00	-	ordinary	obstacle_paint_brush	-	-
+0x209d00	B	ordinary	obstacle_paint_brush	t_obstacle_brush_layer_map::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x20a330	B	inline	obstacle_paint_brush	?is_valid@t_isometric_map_base_base@@QBE_NABUt_map_point_2d@@@Z	shared with the game: the same code as its function
+0x20a370	-	ordinary	obstacle_paint_brush	-	-
+0x20a3b0	-	ordinary	obstacle_paint_brush	-	-
+0x20a3c0	-	ordinary	obstacle_paint_brush	-	-
+0x20a470	-	ordinary	obstacle_paint_brush	-	-
+0x20a710	C	ordinary	obstacle_paint_brush	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x20a920	-	ordinary	obstacle_paint_brush	-	-
+0x20aa30	-	ordinary	obstacle_paint_brush	-	-
+0x20aa90	-	ordinary	obstacle_paint_brush	-	-
+0x20aaa0	-	ordinary	obstacle_paint_brush	-	-
+0x20ad40	-	ordinary	obstacle_paint_brush	-	-
+0x20ad90	-	inline	obstacle_paint_brush	-	-
+0x20add0	C	inline	obstacle_paint_brush	?_Construct@std@@YAXPAVt_subtype_table@?%C:\work\game\object_registration.cpp45764123@@ABV23@@Z	shared with the game: like its function (0.85)
+0x20ae80	-	ordinary	obstacle_paint_brush	-	-
+0x20af70	B	inline	obstacle_paint_brush	??4?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@QAEAAV01@ABV01@@Z	shared with the game: the same code as its function
+0x20b110	-	ordinary	obstacle_paint_brush	-	-
+0x20b3c0	-	inline	obstacle_paint_brush	-	-
+0x20b5e0	A	init	obstacle_paint_brush	unit_209bc0$tinit1	the table of initializers; of template statics
+0x20b600	A	init	obstacle_paint_brush	unit_209bc0$tinit2	the table of initializers; of template statics
+0x20b640	A	init	obstacle_paint_brush_layer	unit_20b640$init1	the table of initializers
+0x20b660	A	init	obstacle_paint_brush_layer	unit_20b640$init2	the table of initializers
+0x20b670	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20b6f0	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20b7a0	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20ca40	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20ca60	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20ca80	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20cad0	B	inline	obstacle_paint_brush_layer	??Rt_random_number_generator@@QAEHXZ	shared with the game: the same code as its function
+0x20cb00	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20cc50	B	ordinary	obstacle_paint_brush_layer	t_streambuf_read_failure::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x20ce80	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20cee0	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20cfd0	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20d030	B	inline	obstacle_paint_brush_layer	??0?$map@PAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@U?$less@PAVt_creature_array@@@std@@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@5@@std@@QAE@ABU?$less@PAVt_creature_array@@@1@ABV?$allocator@Ut_threat_element@t_ai_town_data_cache@@@1@@Z	shared with the game: the same code as its function
+0x20d0e0	B	inline	obstacle_paint_brush_layer	?_Buynode@?$list@Vt_obelisk_marker@@V?$allocator@Vt_obelisk_marker@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	shared with the game: the same code as its function
+0x20d110	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20d150	-	inline	obstacle_paint_brush_layer	-	-
+0x20d170	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20d1c0	A	init	obstacle_paint_brush_layer	unit_20b640$tinit1	the table of initializers; of template statics
+0x20d1e0	-	ordinary	obstacle_paint_brush_layer	-	-
+0x20d320	A	init	obstacle_paint_brush_layer	unit_20b640$tinit2	the table of initializers; of template statics
+0x20d360	-	ordinary	obstacle_paint_brush_layer_entry	-	-
+0x20d3c0	-	ordinary	obstacle_paint_brush_layer_entry	-	-
+0x20d3e0	C	ordinary	obstacle_paint_brush_layer_entry	?army_speed_change@t_options_dialog@@IAEXPAVt_scrollbar@@H@Z	shared with the game: like its function (0.65)
+0x20d410	-	ordinary	obstacle_paint_brush_layer_entry	-	-
+0x20d4c0	-	ordinary	obstacle_paint_brush_layer_entry	-	-
+0x20d520	-	ordinary	obstacle_paint_brush_layer_entry	-	-
+0x20d540	C	ordinary	obstacle_paint_brush_layer_entry	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x20d660	-	ordinary	obstacle_paint_brush_layer_entry	-	-
+0x20d710	-	ordinary	obstacle_paint_brush_layer_entry	-	-
+0x20d770	A	init	obstacle_paint_brush_layer_entry	unit_20d360$tinit1	the table of initializers; of template statics
+0x20d790	A	init	obstacle_paint_brush_list	unit_20d790$init1	the table of initializers
+0x20d7b0	A	init	obstacle_paint_brush_list	unit_20d790$init2	the table of initializers
+0x20d7d0	-	init	obstacle_paint_brush_list	-	-
+0x20d7e0	-	init	obstacle_paint_brush_list	-	-
+0x20d810	-	ordinary	obstacle_paint_brush_list	-	-
+0x20d850	-	ordinary	obstacle_paint_brush_list	-	-
+0x20d8a0	-	ordinary	obstacle_paint_brush_list	-	-
+0x20d8d0	C	ordinary	obstacle_paint_brush_list	t_streambuf_read_failure::{constructor or destructor}	type information: it sets the table of the class
+0x20db70	-	ordinary	obstacle_paint_brush_list	-	-
+0x20dce0	-	ordinary	obstacle_paint_brush_list	-	-
+0x20dd30	-	ordinary	obstacle_paint_brush_list	-	-
+0x20dd90	-	inline	obstacle_paint_brush_list	-	-
+0x20ddf0	A	init	obstacle_paint_brush_list	unit_20d790$tinit1	the table of initializers; of template statics
+0x20de10	A	init	obstacle_paint_brush_list	unit_20d790$tinit2	the table of initializers; of template statics
 0x20de50	A	init	obstacle_tool_options_dialog	obstacle_tool_options_dialog$init1	the table of initializers
 0x20de70	A	init	obstacle_tool_options_dialog	obstacle_tool_options_dialog$init2	the table of initializers
 0x20de80	-	ordinary	obstacle_tool_options_dialog	-	-

@@ -5,6 +5,10 @@
 #include "constructor_failure.h"
 #include "resource.h"
 
+void t_eraser_tool_options_dialog_client::on_brush_size_changed(t_eraser_tool_options_dialog& dialog, int size)
+{
+}
+
 BEGIN_MESSAGE_MAP(t_eraser_tool_options_dialog, CDialog)
 	ON_BN_CLICKED(IDC_SMALL_BRUSH, on_brush_size_clicked)
 	ON_BN_CLICKED(IDC_MEDIUM_BRUSH, on_brush_size_clicked)
@@ -21,6 +25,14 @@ t_eraser_tool_options_dialog::t_eraser_tool_options_dialog(CWnd* parent, t_erase
 	create_dialog_template(IDD_TERRAIN_TOOL, "terrain_tool", m_template);
 	if (!CreateIndirect(m_template.get(), parent))
 		throw t_constructor_failure<t_eraser_tool_options_dialog>();
+}
+
+CSize t_eraser_tool_options_dialog::get_size() const
+{
+	CRect rect;
+
+	GetWindowRect(&rect);
+	return rect.Size();
 }
 
 VA(0x005bf4b0, 0x1f)

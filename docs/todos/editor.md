@@ -274,7 +274,7 @@ with a string (the order in which the template's members are defined), the loops
 | `edit_adv_spell_artifact` (our name) | `0x4e9af0` | 2 | 201 | 1 | 169 | 0 | 0 | 1 |
 | `unit_17cd80` | `0x57cd80` | 2 | 336 | 0 | 0 | 1 | 304 | 1 |
 | `unit_23aa80` | `0x63aa80` | 2 | 410 | 0 | 0 | 1 | 378 | 0 |
-| `unit_1ffd50` | `0x5ffd50` | 6 | 437 | 5 | 405 | 0 | 0 | 5 |
+| `minimization_noticer` (our name) | `0x5ffd50` | 6 | 437 | 5 | 405 | 0 | 0 | 5 |
 | `unit_1f29f0` | `0x5f29f0` | 2 | 442 | 0 | 0 | 0 | 0 | 0 |
 | `editor_named_event` (our name) | `0x57e110` | 4 | 544 | 3 | 512 | 0 | 0 | 3 |
 | `capitalize` (our name) | `0x492660` | 2 | 575 | 1 | 543 | 0 | 0 | 1 |
@@ -286,7 +286,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_script_expression_factory` (our name) | `0x5a7e70` | 7 | 684 | 4 | 608 | 0 | 0 | 6 |
 | `portrait_ids` (our name) | `0x618310` | 4 | 766 | 2 | 704 | 0 | 0 | 3 |
 | `editor_script_action_io` (our name) | `0x598880` | 9 | 808 | 6 | 732 | 2 | 44 | 4 |
-| `unit_20d360` | `0x60d360` | 10 | 989 | 8 | 911 | 0 | 0 | 7 |
+| `obstacle_paint_brush_layer_entry` (our name) | `0x60d360` | 10 | 989 | 8 | 911 | 0 | 0 | 7 |
 | `unit_2186b0` | `0x6186b0` | 4 | 1,028 | 2 | 991 | 0 | 0 | 2 |
 | `edit_prison` (our name) | `0x52c490` | 8 | 1,058 | 5 | 964 | 1 | 25 | 5 |
 | `random_town_building_traits` (our name) | `0x618b60` | 11 | 1,221 | 8 | 1,079 | 0 | 0 | 8 |
@@ -298,7 +298,7 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_214d50` | `0x614d50` | 16 | 1,431 | 3 | 165 | 0 | 0 | 3 |
 | `artifact_slot` (our name) | `0x4544f0` | 8 | 1,442 | 5 | 886 | 1 | 220 | 5 |
 | `unit_99f90` | `0x499f90` | 6 | 1,506 | 1 | 1,333 | 1 | 29 | 1 |
-| `unit_20d790` | `0x60d790` | 14 | 1,609 | 7 | 1,331 | 1 | 90 | 9 |
+| `obstacle_paint_brush_list` (our name) | `0x60d790` | 14 | 1,609 | 7 | 1,331 | 1 | 90 | 9 |
 | `editor_discrete_event` (our name) | `0x5770e0` | 42 | 1,751 | 14 | 1,133 | 2 | 349 | 12 |
 | `editor_timed_event` (our name) | `0x5b62e0` | 6 | 1,895 | 5 | 1,863 | 0 | 0 | 3 |
 | `escape_sequences` (our name) | `0x5bf5c0` | 6 | 2,010 | 4 | 1,909 | 1 | 69 | 5 |
@@ -306,8 +306,8 @@ with a string (the order in which the template's members are defined), the loops
 | `obelisk_color_names` (our name) | `0x6004a0` | 37 | 2,876 | 0 | 0 | 0 | 0 | 24 |
 | `string_import_export` (our name) | `0x637b70` | 25 | 3,349 | 7 | 1,927 | 9 | 1,155 | 10 |
 | `unit_29b80` | `0x429b80` | 27 | 6,270 | 10 | 3,685 | 13 | 2,369 | 23 |
-| `unit_209bc0` | `0x609bc0` | 23 | 6,602 | 14 | 5,225 | 2 | 601 | 14 |
-| `unit_20b640` | `0x60b640` | 22 | 7,315 | 14 | 6,913 | 0 | 0 | 14 |
+| `obstacle_paint_brush` (our name) | `0x609bc0` | 23 | 6,602 | 14 | 5,225 | 2 | 601 | 14 |
+| `obstacle_paint_brush_layer` (our name) | `0x60b640` | 22 | 7,315 | 14 | 6,913 | 0 | 0 | 14 |
 | `unit_21c650` | `0x61c650` | 51 | 10,023 | 21 | 5,514 | 20 | 3,162 | 37 |
 | `unit_2cf80` | `0x42cf80` | 69 | 12,932 | 15 | 3,744 | 18 | 4,217 | 30 |
 | `text_tag` (our name) | `0x641590` | 72 | 23,232 | 21 | 4,937 | 18 | 11,410 | 21 |

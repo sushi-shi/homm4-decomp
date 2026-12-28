@@ -13,7 +13,7 @@ class t_eraser_tool_options_dialog;
 class t_eraser_tool_options_dialog_client
 {
 public:
-	virtual void on_brush_size_changed(t_eraser_tool_options_dialog& dialog, int size) = 0;
+	virtual void on_brush_size_changed(t_eraser_tool_options_dialog& dialog, int size);
 }; // SIZE(t_eraser_tool_options_dialog_client, 0x4)
 
 class t_eraser_tool_options_dialog : public CDialog
@@ -21,7 +21,8 @@ class t_eraser_tool_options_dialog : public CDialog
 public:
 	t_eraser_tool_options_dialog(CWnd* parent, t_eraser_tool_options_dialog_client& client, int brush_size);
 
-	void set_brush_size(int size);
+	CSize get_size() const;
+	void  set_brush_size(int size);
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);

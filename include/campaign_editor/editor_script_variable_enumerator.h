@@ -15,22 +15,25 @@ template <class t_client>
 class t_editor_script_variable_enumerator : public t_editor_script_crawler
 {
 public:
-	t_editor_script_variable_enumerator(t_client client)
-		: m_client(client)
-	{
-	}
+	t_editor_script_variable_enumerator(t_client client);
 	virtual ~t_editor_script_variable_enumerator()
 	{
 	}
 
 	virtual void visit(t_editor_script_set_boolean_variable const& action);
 	virtual void visit(t_editor_script_set_numeric_variable const& action);
-	virtual void visit(t_editor_script_boolean_variable const& expression);
 	virtual void visit(t_editor_script_numeric_variable const& expression);
+	virtual void visit(t_editor_script_boolean_variable const& expression);
 
 private:
 	t_client m_client;
 };
+
+template <class t_client>
+t_editor_script_variable_enumerator<t_client>::t_editor_script_variable_enumerator(t_client client)
+	: m_client(client)
+{
+}
 
 template <class t_client>
 void t_editor_script_variable_enumerator<t_client>::visit(t_editor_script_set_boolean_variable const& action)

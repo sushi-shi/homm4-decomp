@@ -18,7 +18,7 @@ public:
 	typedef std::list<t_editor_obelisk_reward> t_reward_list;
 
 	t_editor_obelisk_data()
-		: m_has_custom_rewards(false), m_needed_count(k_all)
+		: m_has_custom_rewards(true), m_needed_count(k_all)
 	{
 	}
 	t_editor_obelisk_data(t_obelisk_color color)

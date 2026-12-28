@@ -36,6 +36,7 @@
 #include "spell_ai_importance_map.h"
 #include "text_tag.h"
 #include "town_type.h"
+#include "vector_set.h"
 
 class t_editor_adv_object;
 
@@ -119,6 +120,7 @@ public:
 	typedef std::vector<t_editor_global_timed_event>       t_timed_event_list;
 	typedef std::vector<t_editor_global_triggerable_event> t_triggerable_event_list;
 	typedef std::bitset<k_spell_count>                     t_spell_set;
+	typedef t_vector_set<int>                              t_object_id_set;
 
 	class t_impl; // only the source knows it
 
@@ -184,7 +186,7 @@ public:
 	virtual t_abstract_adv_object const&            get_object(int object_id) const;
 	virtual t_level_map_point_2d                    get_object_pos(int object_id) const;
 	virtual int                                     get_prev_object_id(int object_id) const;
-	std::vector<int> const&                         get_recorded_obstacles() const;
+	t_object_id_set const&                          get_recorded_obstacles() const;
 	t_spell_ai_importance_map const&                get_scroll_ai_importance_map() const;
 	virtual t_shroud_transition_map*                get_shroud_transition_map_ptr(int team)
 	{
@@ -220,7 +222,7 @@ public:
 	void         keep_obstacle_area(); // as the previous one, for another try at filling it
 	void         move_object(int object_id, t_level_map_point_2d const& pos);
 	int          place_object(std::auto_ptr<t_editor_adv_object> object, t_level_map_point_2d const& pos);
-	void         record_obstacles(std::vector<int> const& object_ids);
+	void         record_obstacles(t_object_id_set const& object_ids);
 	std::auto_ptr<t_editor_adv_object> remove_object(int object_id);
 	void                               remove_player(t_player_color color);
 	std::auto_ptr<t_editor_adv_object> replace_object(int object_id, std::auto_ptr<t_editor_adv_object> object);

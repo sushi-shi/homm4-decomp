@@ -26,11 +26,14 @@ template <class t_object, class t_base>
 class t_typed_import_text_error : public t_base
 {
 public:
-	t_typed_import_text_error(std::string const& text = std::string())
-		: t_base(text)
-	{
-	}
+	t_typed_import_text_error(std::string const& text = std::string());
 };
+
+template <class t_object, class t_base>
+t_typed_import_text_error<t_object, t_base>::t_typed_import_text_error(std::string const& text)
+	: t_base(text)
+{
+}
 
 void        export_text(std::ostream& stream, std::string const& text);
 std::string import_text(std::istream& stream);

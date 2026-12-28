@@ -59,11 +59,10 @@ public:
 		return m_body->value.get();
 	}
 	// The members that are not constant give this pointer an object of its own first.
-	t_type*                          get();
-	t_polymorphic_copy_on_write_ptr& operator=(t_polymorphic_copy_on_write_ptr const& other);
-	std::auto_ptr<t_type>            release(); // the others keep theirs
-	void                             reset(std::auto_ptr<t_type> value);
-	void                             swap(t_polymorphic_copy_on_write_ptr& other)
+	t_type*               get();
+	std::auto_ptr<t_type> release(); // the others keep theirs
+	void                  reset(std::auto_ptr<t_type> value);
+	void                  swap(t_polymorphic_copy_on_write_ptr& other)
 	{
 		std::swap(m_body, other.m_body);
 	}
@@ -83,6 +82,7 @@ public:
 	{
 		return get();
 	}
+	t_polymorphic_copy_on_write_ptr& operator=(t_polymorphic_copy_on_write_ptr const& other);
 
 private:
 	typedef polymorphic_copy_on_write_ptr_details::t_body<t_type, t_copier> t_body;
@@ -121,17 +121,6 @@ inline t_polymorphic_copy_on_write_ptr<t_type, t_copier>::~t_polymorphic_copy_on
 }
 
 template <class t_type, class t_copier>
-inline t_polymorphic_copy_on_write_ptr<t_type, t_copier>& t_polymorphic_copy_on_write_ptr<t_type, t_copier>::operator=(
-    t_polymorphic_copy_on_write_ptr const& other)
-{
-	other.m_body->count++;
-	if (--m_body->count == 0)
-		delete m_body;
-	m_body = other.m_body;
-	return *this;
-}
-
-template <class t_type, class t_copier>
 inline t_type* t_polymorphic_copy_on_write_ptr<t_type, t_copier>::get()
 {
 	if (m_body->value.get() != 0 && m_body->count > 1)
@@ -146,7 +135,10 @@ std::auto_ptr<t_type> t_polymorphic_copy_on_write_ptr<t_type, t_copier>::release
 		return std::auto_ptr<t_type>();
 	if (m_body->count > 1)
 		split();
-	return std::auto_ptr<t_type>(m_body->value.release());
+
+	std::auto_ptr<t_type> result(m_body->value.release());
+
+	return result;
 }
 
 template <class t_type, class t_copier>
@@ -163,6 +155,17 @@ void t_polymorphic_copy_on_write_ptr<t_type, t_copier>::reset(std::auto_ptr<t_ty
 	}
 	else
 		m_body->value = value;
+}
+
+template <class t_type, class t_copier>
+inline t_polymorphic_copy_on_write_ptr<t_type, t_copier>& t_polymorphic_copy_on_write_ptr<t_type, t_copier>::operator=(
+    t_polymorphic_copy_on_write_ptr const& other)
+{
+	other.m_body->count++;
+	if (--m_body->count == 0)
+		delete m_body;
+	m_body = other.m_body;
+	return *this;
 }
 
 template <class t_type, class t_copier>

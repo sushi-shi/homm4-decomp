@@ -13,8 +13,8 @@ class t_elevation_tool_options_dialog;
 class t_elevation_tool_options_dialog_client
 {
 public:
-	virtual void on_brush_size_changed(t_elevation_tool_options_dialog& dialog, int size) = 0;
-	virtual void on_maximum_distance_changed(t_elevation_tool_options_dialog& dialog, int distance) = 0;
+	virtual void on_brush_size_changed(t_elevation_tool_options_dialog& dialog, int size);
+	virtual void on_maximum_distance_changed(t_elevation_tool_options_dialog& dialog, int distance);
 
 	virtual ~t_elevation_tool_options_dialog_client();
 }; // SIZE(t_elevation_tool_options_dialog_client, 0x4)
@@ -25,8 +25,9 @@ public:
 	t_elevation_tool_options_dialog(CWnd* parent, t_elevation_tool_options_dialog_client& client, int brush_size,
 	                                int maximum_distance);
 
-	void set_brush_size(int size);
-	void set_maximum_distance(int distance);
+	CSize get_size() const;
+	void  set_brush_size(int size);
+	void  set_maximum_distance(int distance);
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);

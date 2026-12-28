@@ -1246,6 +1246,11 @@ source = "src/game/terrain.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "terrain_tool_options_dialog"
+source = "src/campaign_editor/terrain_tool_options_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "text_tag"
 source = "src/campaign_editor/text_tag.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

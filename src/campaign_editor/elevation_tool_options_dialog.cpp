@@ -12,6 +12,14 @@ namespace
 	int const k_unlimited_distance = 4;
 }
 
+void t_elevation_tool_options_dialog_client::on_brush_size_changed(t_elevation_tool_options_dialog& dialog, int size)
+{
+}
+
+void t_elevation_tool_options_dialog_client::on_maximum_distance_changed(t_elevation_tool_options_dialog& dialog, int distance)
+{
+}
+
 VA(0x005bd940, 0x7)
 t_elevation_tool_options_dialog_client::~t_elevation_tool_options_dialog_client()
 {
@@ -31,6 +39,14 @@ t_elevation_tool_options_dialog::t_elevation_tool_options_dialog(CWnd* parent,
 	create_dialog_template(IDD_ELEVATION_TOOL, "elevation_tool", m_template);
 	if (!CreateIndirect(m_template.get(), parent))
 		throw t_constructor_failure<t_elevation_tool_options_dialog>();
+}
+
+CSize t_elevation_tool_options_dialog::get_size() const
+{
+	CRect rect;
+
+	GetWindowRect(&rect);
+	return rect.Size();
 }
 
 VA(0x005bdd60, 0x36)

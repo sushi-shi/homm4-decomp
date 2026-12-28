@@ -34,6 +34,13 @@ two objects of the editor's own. No table says which class belongs to which obje
 first function of an object is often the initializer of its first constant, and the functions in front of it are named by the
 tables of the classes of the object before.
 
+The four overloads of `get_target_name` start another object at `0x005b2db0`. We call it
+`editor_script_target_names`. The two copies of the `ctype` initializer at `0x005b09e0` and
+`0x005b3290` enclose the end of the expression factories and the four ordinary functions.
+The last factory refers to the constructor at `0x005b2ca0`. Compiling the overloads on their
+own reproduces both initializers, all four functions and the string operations in the callers
+at `0x005aa140` through `0x005aafa0`.
+
 ## The link: `homm4 --image editor link`
 
 Not begun. The plan, in the order in which each step can be checked:

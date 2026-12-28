@@ -14,6 +14,9 @@ public:
 
 protected:
 	t_editor_script_numeric_expression_factory(t_script_numeric_expression_type type);
+	~t_editor_script_numeric_expression_factory()
+	{
+	}
 }; // SIZE(t_editor_script_numeric_expression_factory, 0x4)
 
 class t_editor_script_boolean_expression_factory
@@ -23,6 +26,9 @@ public:
 
 protected:
 	t_editor_script_boolean_expression_factory(t_script_boolean_expression_type type);
+	~t_editor_script_boolean_expression_factory()
+	{
+	}
 }; // SIZE(t_editor_script_boolean_expression_factory, 0x4)
 
 #endif

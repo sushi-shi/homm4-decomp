@@ -7,6 +7,14 @@
 template <t_script_boolean_expression_type t_type>
 class t_editor_script_simple_boolean_expression : public t_editor_script_boolean_expression_subtype_base<t_type>
 {
+public:
+	t_editor_script_simple_boolean_expression()
+	{
+	}
+	t_editor_script_simple_boolean_expression(std::streambuf& stream, int version)
+	{
+	}
+
 protected:
 	virtual bool write_data(std::streambuf& stream) const;
 }; // SIZE(t_editor_script_simple_boolean_expression, 0x4)

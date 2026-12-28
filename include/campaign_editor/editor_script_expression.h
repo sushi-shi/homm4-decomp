@@ -1,8 +1,8 @@
 // The expressions of a script as the editor keeps them: the numbers and the conditions.
 //
 // Evidence: both classes are in the type information, with the errors of their texts. The tables
-// have 13 and 12 functions, in the order of those of t_editor_script_action; what the functions
-// that only return false are for is not known. The names of the members are ours.
+// have 13 and 12 functions, in the order of those of t_editor_script_action; the tests for a binary
+// operator decide which operands need parentheses in the description. The names are ours.
 #ifndef EDITOR_SCRIPT_EXPRESSION_H
 #define EDITOR_SCRIPT_EXPRESSION_H
 
@@ -30,8 +30,8 @@ public:
 	virtual std::string                                       get_description() const = 0;
 	virtual t_script_numeric_expression_type                  get_type() const = 0;
 	virtual bool                                              has_text() const;
-	virtual bool                                              unknown_9() const;
-	virtual bool                                              unknown_10() const;
+	virtual bool                                              is_additive() const;
+	virtual bool                                              is_multiplicative() const;
 	virtual void                                              import_text(std::istream& stream);
 
 	// The keyword of an expression in front of what belongs to it. Both stand in
@@ -59,7 +59,7 @@ public:
 	virtual t_script_boolean_expression_type                  get_type() const = 0;
 	virtual bool                                              has_text() const;
 	virtual void                                              import_text(std::istream& stream);
-	virtual bool                                              unknown_10() const;
+	virtual bool                                              is_binary_logical() const;
 
 	static std::auto_ptr<t_editor_script_boolean_expression> read(std::streambuf& stream, int version);
 	bool                                                     write(std::streambuf& stream) const;

@@ -58,7 +58,9 @@ std::auto_ptr<t_editor_script_numeric_expression> t_editor_script_numeric_expres
 template <t_script_numeric_expression_type t_type>
 bool t_editor_script_numeric_expression_subtype_base<t_type>::equals(t_editor_script_numeric_expression const& other) const
 {
-	return other.get_type() == t_type && get_this() == static_cast<t_class const&>(other);
+	if (other.get_type() != t_type)
+		return false;
+	return get_this() == static_cast<t_class const&>(other);
 }
 
 template <t_script_numeric_expression_type t_type>

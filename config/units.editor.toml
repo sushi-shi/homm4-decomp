@@ -886,6 +886,16 @@ source = "src/campaign_editor/editor_script_expression_factory.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_script_expression_subtypes"
+source = "src/campaign_editor/editor_script_expression_subtypes.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_target_names"
+source = "src/campaign_editor/editor_script_target_names.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_shipyard"
 source = "src/campaign_editor/editor_shipyard.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

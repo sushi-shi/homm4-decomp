@@ -1115,6 +1115,7 @@ rva	size	kind	name	unit	evidence
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_editor_single_scenario_campaign@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_highlight_subimage@?%c:\work\campaign_editor\abstract_adv_actor.cpp@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_impl@t_map_window@@@@QAE@XZ	-	referent
+0x222e0	0xd	function	??1?$t_owned_ptr@Vt_map_renderer@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_metatile_map@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_mini_map_renderer@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_multi_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@@@QAE@XZ	-	referent

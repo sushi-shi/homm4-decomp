@@ -1169,8 +1169,14 @@ t_map_window::t_impl::t_impl(t_map_window& window, t_campaign_doc_body& doc_body
 VA(0x005e63a0, 0x218)
 t_map_window::t_impl::~t_impl()
 {
-	if (m_info->second->remove_window(&m_window) <= 0)
-		get_internal_map_list().erase(m_info);
+	int count = m_info->second->remove_window(&m_window);
+
+	if (count <= 0)
+	{
+		t_internal_map_list& list = get_internal_map_list();
+
+		list.erase(m_info);
+	}
 	get_windows().erase(&m_window);
 }
 

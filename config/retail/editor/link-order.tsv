@@ -35,10 +35,10 @@ adv_object_listing_window_base	0x1b320	-	class
 adv_object_menu	0x22b50	-	ours
 adv_object_model	0x22d10	-	name
 adv_object_model_cache	0x24760	-	name
-adv_object_palette	0x261b0	-	class
-unit_29b80	0x29b80	-	-
+adv_object_palette	0x26500	-	class
+adv_object_palette_group	0x29b80	-	ours
 adv_object_palette_group_window	0x2b4a0	-	ours
-unit_2cf80	0x2cf80	-	-
+adv_object_palette_metagroup	0x2cf80	-	ours
 adv_object_palette_metagroup_page	0x30390	-	ours
 adv_object_palette_metagroup_window	0x316d0	-	class
 adv_object_palette_window	0x33120	-	class

@@ -215,7 +215,7 @@ with a string (the order in which the template's members are defined), the loops
 | `obstacle_brush_layer_window` (our name) | `0x605950` | 62 | 10,048 | 31 | 6,727 | 12 | 2,624 | 18 |
 | `adv_object_palette_window` | `0x433120` | 82 | 11,596 | 39 | 8,734 | 25 | 2,248 | 31 |
 | `campaign_view` | `0x48efd0` | 129 | 12,954 | 98 | 9,816 | 16 | 2,522 | 42 |
-| `adv_object_palette` | `0x4261b0` | 96 | 14,104 | 42 | 7,012 | 20 | 5,150 | 58 |
+| `adv_object_palette` (our name) | `0x426500` | 96 | 14,104 | 42 | 7,012 | 20 | 5,150 | 58 |
 | `object_thumbnail_cache` | `0x601290` | 66 | 16,356 | 42 | 14,881 | 9 | 737 | 31 |
 | `adv_object_listing_window_base` | `0x41b320` | 206 | 30,000 | 151 | 22,498 | 33 | 6,312 | 90 |
 | `map_window` | `0x5e4250` | 238 | 56,577 | 176 | 51,125 | 39 | 4,661 | 146 |
@@ -301,10 +301,10 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_obelisk_reward` (our name) | `0x57f410` | 9 | 2,429 | 7 | 2,352 | 0 | 0 | 4 |
 | `obelisk_color_names` (our name) | `0x6004a0` | 37 | 2,876 | 0 | 0 | 0 | 0 | 24 |
 | `string_import_export` (our name) | `0x637b70` | 25 | 3,349 | 7 | 1,927 | 9 | 1,155 | 10 |
-| `unit_29b80` | `0x429b80` | 27 | 6,270 | 10 | 3,685 | 13 | 2,369 | 23 |
+| `adv_object_palette_group` (our name) | `0x429b80` | 27 | 6,270 | 10 | 3,685 | 13 | 2,369 | 23 |
 | `obstacle_paint_brush` (our name) | `0x609bc0` | 23 | 6,602 | 14 | 5,225 | 2 | 601 | 14 |
 | `obstacle_paint_brush_layer` (our name) | `0x60b640` | 22 | 7,315 | 14 | 6,913 | 0 | 0 | 14 |
 | `unit_21c650` | `0x61c650` | 51 | 10,023 | 21 | 5,514 | 20 | 3,162 | 37 |
-| `unit_2cf80` | `0x42cf80` | 69 | 12,932 | 15 | 3,744 | 18 | 4,217 | 30 |
+| `adv_object_palette_metagroup` (our name) | `0x42cf80` | 69 | 12,932 | 15 | 3,744 | 18 | 4,217 | 30 |
 | `text_tag` (our name) | `0x641590` | 72 | 23,232 | 21 | 4,937 | 18 | 11,410 | 21 |
 

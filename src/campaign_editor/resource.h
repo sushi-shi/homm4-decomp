@@ -116,6 +116,7 @@
 #define IDD_CAMPAIGN_PROPERTIES_NAME                 411
 #define IDD_ENTER_STRING                             412
 #define IDD_OBSTACLE_TOOL                            413
+#define IDD_OBSTACLE_BRUSH_PROPERTIES                419
 #define IDD_RANDOM_CONSERVATORY_PROPERTIES           422
 #define IDD_CONSERVATORY_PROPERTIES                  423
 #define IDD_CONSERVATORY_SPELLS                      426
@@ -298,6 +299,7 @@
 #define IDC_MAP_DIFFICULTY                           1287
 #define IDC_CAMPAIGN_DESCRIPTION                     1292
 #define IDC_MAP_DESCRIPTION                          1292
+#define IDC_OBSTACLE_BRUSH_DESCRIPTION               1292
 #define IDC_CARRYOVER_DESCRIPTION                    1293
 #define IDC_HAS_MAX_LEVEL                            1295
 #define IDC_MAX_LEVEL                                1296
@@ -398,6 +400,20 @@
 #define IDC_PAINT_OBSTACLE_AREA                      1404
 #define IDC_ERASE_OBSTACLE_AREA                      1405
 #define IDC_OBSTACLE_BRUSH_SIZE                      1406
+#define IDC_OBSTACLE_BRUSH_NAME                      1411
+#define IDC_OBSTACLE_BRUSH_LAYERS                    1412
+#define IDC_ADD_LAYER                                1413
+#define IDC_DELETE_LAYER                             1414
+#define IDC_MOVE_LAYER                               1415
+#define IDC_LAYER_PANE                               1416
+#define IDC_PALETTES_PANE                            1417
+#define IDC_LAYER_FILL_FACTOR                        1419
+#define IDC_LAYER_FILL_FACTOR_SPIN                   1420
+#define IDC_EXTEND_PAST_OUTER                        1421
+#define IDC_OUTER_EXTENSION                          1422
+#define IDC_OUTER_EXTENSION_SPIN                     1423
+#define IDC_LAYER_WIDTH                              1427
+#define IDC_LAYER_WIDTH_SPIN                         1428
 #define IDC_CONSERVATORY_SPELLS_PANE                 1432
 #define IDC_ENABLE_POSITION_CHOICE                   1433
 #define IDC_CONSERVATORY_LINK_PANE                   1435

@@ -1169,7 +1169,7 @@ void t_adv_object_listing_window_base::OnPaint()
 
 	for (int i = 0; i < data->rdh.nCount; i++)
 	{
-		t_screen_rect rect = to_screen_rect(rects[i]);
+		t_screen_rect rect(to_screen_rect(rects[i]));
 
 		if (impl.m_dragged_object.get() == 0)
 		{
@@ -1184,12 +1184,12 @@ void t_adv_object_listing_window_base::OnPaint()
 			paint_dc.BitBlt(rect.left, rect.top, rect.width(), rect.height(), &dc, rect.left, rect.top, SRCCOPY);
 			continue;
 		}
-		drag_rect = intersection(drag_rect, rect);
 
-		// The picture of the dragged object is only for a moment in the back buffer.
-		CBitmap background;
+		// Only the part under the dragged picture needs saving before the back buffer is painted.
+		t_screen_rect overlap(intersection(drag_rect, rect));
+		CBitmap       background;
 
-		background.CreateCompatibleBitmap(&dc, drag_rect.width(), drag_rect.height());
+		background.CreateCompatibleBitmap(&dc, overlap.width(), overlap.height());
 
 		CDC background_dc;
 
@@ -1197,12 +1197,12 @@ void t_adv_object_listing_window_base::OnPaint()
 
 		t_dc_selection<CBitmap> background_selection(background_dc, &background);
 
-		background_dc.BitBlt(0, 0, drag_rect.width(), drag_rect.height(), &dc, drag_rect.left, drag_rect.top, SRCCOPY);
-		dc.IntersectClipRect(drag_rect.left, drag_rect.top, drag_rect.right, drag_rect.bottom);
+		background_dc.BitBlt(0, 0, overlap.width(), overlap.height(), &dc, overlap.left, overlap.top, SRCCOPY);
+		dc.IntersectClipRect(overlap.left, overlap.top, overlap.right, overlap.bottom);
 		impl.draw_drag_image(dc, impl.m_drag_point);
 		dc.SelectClipRgn(NULL);
 		paint_dc.BitBlt(rect.left, rect.top, rect.width(), rect.height(), &dc, rect.left, rect.top, SRCCOPY);
-		dc.BitBlt(drag_rect.left, drag_rect.top, drag_rect.width(), drag_rect.height(), &background_dc, 0, 0, SRCCOPY);
+		dc.BitBlt(overlap.left, overlap.top, overlap.width(), overlap.height(), &background_dc, 0, 0, SRCCOPY);
 	}
 }
 

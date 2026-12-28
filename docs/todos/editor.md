@@ -123,7 +123,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_adv_object_visitor` (our name) | `0x544210` | 64 | 2,675 | 55 | 1,878 | 2 | 541 | 5 |
 | `editor_ownable_garrisoned_adv_object` (our name) | `0x580a90` | 26 | 2,989 | 13 | 1,625 | 4 | 928 | 7 |
 | `enter_string` | `0x5bdf60` | 13 | 3,237 | 11 | 3,175 | 0 | 0 | 6 |
-| `fixed_size_control_bar` | `0x5c1590` | 16 | 3,242 | 12 | 2,816 | 2 | 364 | 5 |
+| `fixed_size_control_bar` | `0x5c1590` | 16 | 3,242 | 12 | 2,816 | 3 | 394 | 5 |
 | `artifact_list_dialog` (our name) | `0x451c00` | 19 | 3,277 | 12 | 2,392 | 3 | 765 | 4 |
 | `get_editor_army_stack_description` | `0x5c2e10` | 8 | 3,297 | 6 | 3,197 | 0 | 0 | 3 |
 | `edit_shrine` | `0x531ec0` | 23 | 3,472 | 17 | 2,804 | 2 | 546 | 8 |

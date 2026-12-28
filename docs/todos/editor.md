@@ -25,8 +25,8 @@ files as the game.
 | `create_script_action` | 855 / 855 |
 | `campaign_doc` | 301 / 313 |
 | `rock_terrain` | 51 / 51 |
-| `map_window` | 209 / 238 |
-| `adv_object_listing_window_base` | 199 / 205 |
+| `map_window` | 212 / 238 |
+| `adv_object_listing_window_base` | 201 / 205 |
 | `map_renderer` | 221 / 221 |
 
 Use the [ledger](../../config/match_baseline.editor.tsv) for the last checkpoint and

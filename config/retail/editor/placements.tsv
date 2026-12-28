@@ -4355,6 +4355,7 @@ rva	size	kind	name	unit	evidence
 0xdc6a0	0x7b	function	??1t_mini_dock_frame_window@@UAE@XZ	-	body
 0xdc720	0x4f	function	??1CMiniDockFrameWnd@@UAE@XZ	-	body
 0xdcc00	0x20	function	_$E254	dock_bar	body
+0xdcc00	0x20	function	_$E255	dock_bar	body
 0xdcda0	0x8	function	?before_docking@SECControlBar@@MAEXXZ	-	body
 0xdcdb0	0x8	function	?before_floating@SECControlBar@@MAEXXZ	-	body
 0xdcdc0	0x8	function	?before_floating_among_frames@SECControlBar@@MAEXXZ	-	body

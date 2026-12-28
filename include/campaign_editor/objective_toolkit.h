@@ -18,7 +18,9 @@ class SECControlBarInfo;
 enum t_sec_bar_style
 {
 	k_sec_bar_fixed_size = 0x4,
+	k_sec_bar_in_fixed_row = 0x8,
 	k_sec_bar_border_space = 0x10,
+	k_sec_bar_maximized = 0x80,
 	k_sec_bar_own_borders = 0x100,
 	k_sec_bar_gripper = 0x200,
 	k_sec_bar_close_button = 0x400,
@@ -55,6 +57,12 @@ struct SECSystemData
 };
 
 extern SECSystemData g_sec_system_data;
+
+// Whether the frame shows a tab for each window inside.
+extern BOOL g_sec_shows_tabs;
+
+// Whether bars that a dock bar moves are not redrawn at once.
+extern BOOL g_sec_moves_without_redraw;
 
 // The strip by which a docked bar is dragged: two lines side by side with space around them.
 class SECGripperInfo : public CObject
@@ -171,6 +179,12 @@ public:
 	int m_unknown_130;
 };
 
+// A tool bar whose buttons the user can change. Only what a source needs is declared.
+class SECCustomToolBar : public SECControlBar
+{
+	DECLARE_DYNCREATE(SECCustomToolBar)
+};
+
 // Drags a control bar.
 class SECDockContext : public CDockContext
 {
@@ -280,7 +294,8 @@ public:
 }; // SIZE(SECDockBar, 0x118)
 
 // Moves a window by DeferWindowPos, or at once if there is no list.
-void sec_reposition_window(AFX_SIZEPARENTPARAMS* layout, HWND window, RECT const* rect, UINT flags);
+void AFXAPI sec_reposition_window(AFX_SIZEPARENTPARAMS* layout, HWND window, RECT const* rect,
+                                  UINT flags);
 
 // The small frame of a floating control bar.
 class SECMiniDockFrameWnd : public CMiniDockFrameWnd

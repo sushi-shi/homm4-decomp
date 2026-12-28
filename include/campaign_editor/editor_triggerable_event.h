@@ -1,6 +1,8 @@
 // An event of the editor's map that happens when a script calls it by its name.
 //
-// Evidence: the class is in the type information; the names of the members are ours.
+// Evidence: the class is in the type information; the names of the members are ours. That the copy
+// constructor is written out shows in what operator= 0x004fb7f0 copies inline: with one that the
+// compiler makes, which costs 2 more, it would call the constructor of the name.
 #ifndef EDITOR_TRIGGERABLE_EVENT_H
 #define EDITOR_TRIGGERABLE_EVENT_H
 
@@ -12,6 +14,16 @@ class t_editor_triggerable_event : public t_editor_discrete_event, public t_edit
 public:
 	t_editor_triggerable_event();
 	t_editor_triggerable_event(std::streambuf& stream, int version);
+	t_editor_triggerable_event(t_editor_triggerable_event const& other)
+		: t_editor_discrete_event(other), t_editor_named_event(other)
+	{
+	}
+
+	t_editor_triggerable_event const& operator=(t_editor_triggerable_event const& other)
+	{
+		t_editor_triggerable_event(other).swap(*this);
+		return *this;
+	}
 
 	bool read(std::streambuf& stream, int version);
 	void swap(t_editor_triggerable_event& other)

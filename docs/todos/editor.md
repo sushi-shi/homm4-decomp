@@ -303,7 +303,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_timed_event` (our name) | `0x5b62e0` | 6 | 1,895 | 5 | 1,863 | 0 | 0 | 3 |
 | `unit_1bf5c0` | `0x5bf5c0` | 6 | 2,010 | 4 | 1,909 | 1 | 69 | 5 |
 | `editor_obelisk_reward` (our name) | `0x57f410` | 9 | 2,429 | 7 | 2,352 | 0 | 0 | 4 |
-| `unit_2004a0` | `0x6004a0` | 37 | 2,876 | 0 | 0 | 0 | 0 | 24 |
+| `obelisk_color_names` | `0x6004a0` | 37 | 2,876 | 0 | 0 | 0 | 0 | 24 |
 | `unit_237b70` | `0x637b70` | 25 | 3,349 | 7 | 1,927 | 9 | 1,155 | 10 |
 | `unit_29b80` | `0x429b80` | 27 | 6,270 | 10 | 3,685 | 13 | 2,369 | 23 |
 | `unit_209bc0` | `0x609bc0` | 23 | 6,602 | 14 | 5,225 | 2 | 601 | 14 |

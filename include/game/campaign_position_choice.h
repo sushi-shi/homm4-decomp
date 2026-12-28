@@ -20,6 +20,7 @@ public:
 	t_campaign_position_choice();
 
 	void clear();
+	void clear_custom_text(t_player_color color);
 	bool read(std::streambuf& stream);
 	void set_custom_text(t_player_color color, std::string const& name, std::string const& biography);
 	void set_enabled(bool is_enabled);
@@ -72,8 +73,6 @@ private:
 		std::string biography;
 		int         portrait;
 	}; // SIZE(t_position, 0x28)
-
-	void clear_custom_text(t_player_color color);
 
 	bool          m_is_enabled;
 	std::string   m_text; // of the dialog

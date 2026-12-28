@@ -165,12 +165,12 @@ with a string (the order in which the template's members are defined), the loops
 | `edit_conservatory` | `0x5178d0` | 36 | 7,181 | 29 | 6,631 | 1 | 346 | 15 |
 | `edit_quest_site` | `0x52c8e0` | 69 | 8,918 | 35 | 6,488 | 18 | 1,948 | 23 |
 | `edit_global_event` | `0x51e390` | 67 | 11,596 | 27 | 7,417 | 27 | 3,768 | 25 |
-| `edit_garrisoned_adv_object` | `0x51a640` | 69 | 11,636 | 40 | 8,181 | 13 | 2,485 | 41 |
+| `edit_garrisoned_adv_object` | `0x51a640` | 75 | 12,535 | 41 | 8,389 | 26 | 3,416 | 43 |
 | `edit_ownable_event` | `0x5288b0` | 66 | 11,647 | 30 | 6,918 | 23 | 4,128 | 25 |
-| `edit_army` | `0x507060` | 83 | 16,908 | 51 | 9,649 | 23 | 6,966 | 39 |
+| `edit_army` | `0x507060` | 174 | 47,137 | 124 | 37,189 | 48 | 9,908 | 117 |
 | `edit_hero` | `0x5212c0` | 121 | 25,244 | 106 | 24,125 | 6 | 878 | 47 |
-| `edit_town` | `0x533190` | 153 | 27,019 | 113 | 21,998 | 19 | 4,411 | 50 |
-| `edit_campaign_properties` | `0x50b530` | 142 | 40,998 | 114 | 37,982 | 15 | 2,668 | 100 |
+| `edit_town` | `0x533190` | 159 | 27,960 | 114 | 22,275 | 42 | 5,637 | 53 |
+| `edit_campaign_properties` | `0x512db0` | 51 | 10,769 | 41 | 10,442 | 8 | 287 | 22 |
 | `edit_adventure_map` | `0x4e9bc0` | 499 | 116,332 | 335 | 91,104 | 102 | 21,726 | 286 |
 
 ## the editor's map objects

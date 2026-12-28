@@ -361,6 +361,11 @@ source = "src/campaign_editor/edit_army.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_campaign_properties"
+source = "src/campaign_editor/edit_campaign_properties.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_carryover_hero"
 source = "src/campaign_editor/edit_carryover_hero.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -433,6 +438,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "edit_prison"
 source = "src/campaign_editor/edit_prison.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_quest_site"
+source = "src/campaign_editor/edit_quest_site.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

@@ -81,6 +81,11 @@ public:
 	}
 	t_editor_ownable_continuous_event_base(std::streambuf& stream, int version);
 
+	t_editor_ownable_continuous_event_base(t_editor_ownable_continuous_event_base const& other)
+		: t_editor_continuous_event(other), m_run_only_during_owners_turn(other.m_run_only_during_owners_turn)
+	{
+	}
+
 	bool get_run_only_during_owners_turn() const
 	{
 		return m_run_only_during_owners_turn;

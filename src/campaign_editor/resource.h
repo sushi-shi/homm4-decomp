@@ -62,6 +62,10 @@
 #define IDD_RANDOM_ALTAR_PROPERTIES                  361
 #define IDD_GLOBAL_PLACED_EVENT                      363
 #define IDD_OBELISK_MARKER_PROPERTIES                364
+#define IDD_QUEST_SITE_PROPERTIES                    368
+#define IDD_QUEST_SITE_MESSAGE                       369
+#define IDD_QUEST_SITE_CONDITION                     370
+#define IDD_QUEST_SITE_SCRIPT                        371
 #define IDD_BAD_TYPE                                 374
 #define IDD_TOWN_TROOPS                              376
 #define IDD_ARMY_EVENTS                              377
@@ -89,10 +93,13 @@
 #define IDD_RANDOM_MONSTER_STRENGTH                  404
 #define IDD_CARRYOVER_HERO_PROPERTIES                406
 #define IDD_AI_DATA_PROPERTY_PAGE                    408
+#define IDD_CAMPAIGN_PROPERTIES_NAME                 411
 #define IDD_ENTER_STRING                             412
 #define IDD_RANDOM_CONSERVATORY_PROPERTIES           422
 #define IDD_CONSERVATORY_PROPERTIES                  423
 #define IDD_CONSERVATORY_SPELLS                      426
+#define IDD_CAMPAIGN_PROPERTIES_CARRYOVER            427
+#define IDD_CAMPAIGN_PROPERTIES_CHOOSE_POSITION      431
 
 #define IDC_NEW_MAP_SMALL                            1000
 #define IDC_NEW_MAP_MEDIUM                           1001
@@ -109,6 +116,7 @@
 #define IDC_SPELLS                                   1017
 #define IDC_ELEVATION_BRUSH_SIZE                     1017
 #define IDC_TERRAIN_TYPE_LABEL                       1018
+#define IDC_CHOICE_PLAYER                            1019
 #define IDC_OWNER_NO_PLAYER                          1020
 #define IDC_OWNER_RED                                1021
 #define IDC_OWNER_BLUE                               1022
@@ -204,6 +212,7 @@
 #define IDC_COMPUTER_CHECKBOX                        1218
 #define IDC_RUN_ONLY_DURING_OWNERS_TURN              1220
 #define IDC_EVENT_MESSAGE                            1221
+#define IDC_QUEST_MESSAGE                            1221
 #define IDC_GOLD_AMOUNT                              1222
 #define IDC_GIVE_GOLD                                1223
 #define IDC_TAKE_GOLD                                1224
@@ -242,11 +251,14 @@
 #define IDC_SKILLS                                   1261
 #define IDC_LINK_TOWN_TO_PLAYER                      1262
 #define IDC_OBELISK_MARKER_RADIUS                    1264
+#define IDC_QUEST_LOG_ENTRY                          1266
 #define IDC_CREATE_ARTIFACT_AMOUNT_LABEL             1278
 #define IDC_YES_ALL                                  1280
 #define IDC_BAD_TYPE_MESSAGE                         1281
 #define IDC_BAD_TYPE_ICON                            1282
 #define IDC_CUSTOM_SKILLS                            1284
+#define IDC_CAMPAIGN_DESCRIPTION                     1292
+#define IDC_CHOICE_PLAYER_LABEL                      1305
 #define IDC_CUSTOM_STRENGTH                          1353
 #define IDC_CUSTOM_GARRISON                          1353
 #define IDC_LINK_PANE                                1354
@@ -263,10 +275,27 @@
 #define IDC_SPECIFIC_HERO                            1377
 #define IDC_AI_IMPORTANCE                            1380
 #define IDC_ADD_START_CREATURES                      1387
+#define IDC_CARRYOUT                                 1389
+#define IDC_CARRYIN                                  1391
+#define IDC_CARRYIN_LABEL                            1393
+#define IDC_NEW_CARRYIN                              1394
+#define IDC_EDIT_CARRYIN                             1395
+#define IDC_REMOVE_CARRYIN                           1396
+#define IDC_CARRYIN_CAMPAIGNS                        1397
 #define IDC_ENTER_STRING_PROMPT                      1398
 #define IDC_ENTER_STRING_TEXT                        1399
 #define IDC_CONSERVATORY_SPELLS_PANE                 1432
+#define IDC_ENABLE_POSITION_CHOICE                   1433
 #define IDC_CONSERVATORY_LINK_PANE                   1435
+#define IDC_CHOICE_TEXT                              1438
+#define IDC_MAXIMUM_CHOICE_COUNT                     1443
+#define IDC_MAXIMUM_CHOICE_COUNT_SPIN                1445
+#define IDC_CHOICE_TEXT_LABEL                        1447
+#define IDC_MAXIMUM_CHOICE_COUNT_LABEL               1448
+#define IDC_CHOICE_PORTRAIT_LABEL                    1449
+#define IDC_CUSTOM_POSITION_TEXT                     1452
+#define IDC_POSITION_NAME                            1453
+#define IDC_POSITION_BIOGRAPHY                       1454
 
 #define ID_VIEW_TILE_GRID                            32771
 #define ID_TOOLS_SELECTION_TOOL                      32786

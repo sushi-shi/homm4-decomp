@@ -6411,97 +6411,97 @@ rva	tier	kind	unit	name	proof
 0x10b380	-	ordinary	edit_army	-	-
 0x10b4b0	A	inline	edit_army	?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_army@@$02::{deleting destructor}	type information: a slot of its table
 0x10b4d0	-	inline	edit_army	-	-
-0x10b530	C	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_army@@$02@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x10b690	A	inline	edit_campaign_properties	?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits::{deleting destructor}	type information: a slot of its table
-0x10b6b0	C	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x10b810	A	inline	edit_campaign_properties	?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits::{deleting destructor}	type information: a slot of its table
-0x10b830	C	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x10b990	A	inline	edit_campaign_properties	?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits::{deleting destructor}	type information: a slot of its table
-0x10b9b0	C	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x10bb10	-	inline	edit_campaign_properties	-	-
-0x10bb80	B	ordinary	edit_campaign_properties	t_timed_event_listbox_client::~	type information: it sets the table of the class, and a deleting destructor calls it
-0x10bc20	-	inline	edit_campaign_properties	-	-
-0x10bcb0	-	inline	edit_campaign_properties	-	-
-0x10bd40	B	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_army@@$02@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x10bdf0	B	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x10bea0	B	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x10bf50	-	ordinary	edit_campaign_properties	-	-
-0x10c210	-	ordinary	edit_campaign_properties	-	-
-0x10c4e0	-	ordinary	edit_campaign_properties	-	-
-0x10c770	B	inline	edit_campaign_properties	?$t_built_in_event_list_dialog@$02::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x10c7a0	-	ordinary	edit_campaign_properties	-	-
-0x10c840	A	inline	edit_campaign_properties	?$t_built_in_event_list_dialog@$02::{deleting destructor}	type information: a slot of its table
-0x10c860	-	ordinary	edit_campaign_properties	-	-
-0x10ca70	-	ordinary	edit_campaign_properties	-	-
-0x10cc80	-	ordinary	edit_campaign_properties	-	-
-0x10ccf0	-	ordinary	edit_campaign_properties	-	-
-0x10cef0	-	ordinary	edit_campaign_properties	-	-
-0x10cf50	-	ordinary	edit_campaign_properties	-	-
-0x10d060	-	ordinary	edit_campaign_properties	-	-
-0x10d090	-	ordinary	edit_campaign_properties	-	-
-0x10d190	-	ordinary	edit_campaign_properties	-	-
-0x10d1b0	-	ordinary	edit_campaign_properties	-	-
-0x10d1d0	-	ordinary	edit_campaign_properties	-	-
-0x10d200	-	ordinary	edit_campaign_properties	-	-
-0x10d230	-	ordinary	edit_campaign_properties	-	-
-0x10d260	-	ordinary	edit_campaign_properties	-	-
-0x10d630	-	ordinary	edit_campaign_properties	-	-
-0x10d670	-	ordinary	edit_campaign_properties	-	-
-0x10da40	-	ordinary	edit_campaign_properties	-	-
-0x10da80	-	ordinary	edit_campaign_properties	-	-
-0x10de40	-	ordinary	edit_campaign_properties	-	-
-0x10de80	-	ordinary	edit_campaign_properties	-	-
-0x10e0b0	-	ordinary	edit_campaign_properties	-	-
-0x10e4e0	-	ordinary	edit_campaign_properties	-	-
-0x10e520	-	ordinary	edit_campaign_properties	-	-
-0x10e730	-	ordinary	edit_campaign_properties	-	-
-0x10eb70	-	inline	edit_campaign_properties	-	-
-0x10eb90	-	ordinary	edit_campaign_properties	-	-
-0x10ebd0	-	ordinary	edit_campaign_properties	-	-
-0x10ede0	-	ordinary	edit_campaign_properties	-	-
-0x10f1b0	-	ordinary	edit_campaign_properties	-	-
-0x10f310	-	ordinary	edit_campaign_properties	-	-
-0x10f350	-	ordinary	edit_campaign_properties	-	-
-0x10f570	-	inline	edit_campaign_properties	-	-
-0x10f650	-	ordinary	edit_campaign_properties	-	-
-0x10f820	-	ordinary	edit_campaign_properties	-	-
-0x10f9c0	-	ordinary	edit_campaign_properties	-	-
-0x10fb30	-	ordinary	edit_campaign_properties	-	-
-0x10fbc0	-	ordinary	edit_campaign_properties	-	-
-0x10fc50	-	ordinary	edit_campaign_properties	-	-
-0x10fee0	-	ordinary	edit_campaign_properties	-	-
-0x1100e0	-	ordinary	edit_campaign_properties	-	-
-0x1101b0	-	ordinary	edit_campaign_properties	-	-
-0x110360	-	ordinary	edit_campaign_properties	-	-
-0x1104f0	-	ordinary	edit_campaign_properties	-	-
-0x110660	-	ordinary	edit_campaign_properties	-	-
-0x1106e0	-	ordinary	edit_campaign_properties	-	-
-0x1107a0	-	ordinary	edit_campaign_properties	-	-
-0x110a20	-	ordinary	edit_campaign_properties	-	-
-0x110c10	-	ordinary	edit_campaign_properties	-	-
-0x110c50	-	ordinary	edit_campaign_properties	-	-
-0x110ce0	-	ordinary	edit_campaign_properties	-	-
-0x110e70	-	ordinary	edit_campaign_properties	-	-
-0x111000	-	ordinary	edit_campaign_properties	-	-
-0x111150	-	ordinary	edit_campaign_properties	-	-
-0x1111b0	-	ordinary	edit_campaign_properties	-	-
-0x111270	-	ordinary	edit_campaign_properties	-	-
-0x1114e0	-	ordinary	edit_campaign_properties	-	-
-0x111650	-	ordinary	edit_campaign_properties	-	-
-0x1118a0	-	ordinary	edit_campaign_properties	-	-
-0x111a40	-	ordinary	edit_campaign_properties	-	-
-0x111ab0	-	ordinary	edit_campaign_properties	-	-
-0x111c30	-	ordinary	edit_campaign_properties	-	-
-0x111eb0	-	ordinary	edit_campaign_properties	-	-
-0x112040	-	ordinary	edit_campaign_properties	-	-
-0x1120b0	-	ordinary	edit_campaign_properties	-	-
-0x112230	-	ordinary	edit_campaign_properties	-	-
-0x112490	-	ordinary	edit_campaign_properties	-	-
-0x1125f0	-	ordinary	edit_campaign_properties	-	-
-0x112650	-	ordinary	edit_campaign_properties	-	-
-0x1128d0	-	ordinary	edit_campaign_properties	-	-
-0x112b60	-	ordinary	edit_campaign_properties	-	-
-0x112da0	-	thunk	edit_campaign_properties	-	-
+0x10b530	C	inline	edit_army	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_army@@$02@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x10b690	A	inline	edit_army	?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits::{deleting destructor}	type information: a slot of its table
+0x10b6b0	C	inline	edit_army	?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x10b810	A	inline	edit_army	?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits::{deleting destructor}	type information: a slot of its table
+0x10b830	C	inline	edit_army	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x10b990	A	inline	edit_army	?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits::{deleting destructor}	type information: a slot of its table
+0x10b9b0	C	inline	edit_army	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x10bb10	-	inline	edit_army	-	-
+0x10bb80	B	ordinary	edit_army	t_timed_event_listbox_client::~	type information: it sets the table of the class, and a deleting destructor calls it
+0x10bc20	-	inline	edit_army	-	-
+0x10bcb0	-	inline	edit_army	-	-
+0x10bd40	B	inline	edit_army	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_army@@$02@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x10bdf0	B	inline	edit_army	?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x10bea0	B	inline	edit_army	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x10bf50	-	ordinary	edit_army	-	-
+0x10c210	-	ordinary	edit_army	-	-
+0x10c4e0	-	ordinary	edit_army	-	-
+0x10c770	B	inline	edit_army	?$t_built_in_event_list_dialog@$02::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x10c7a0	-	ordinary	edit_army	-	-
+0x10c840	A	inline	edit_army	?$t_built_in_event_list_dialog@$02::{deleting destructor}	type information: a slot of its table
+0x10c860	-	ordinary	edit_army	-	-
+0x10ca70	-	ordinary	edit_army	-	-
+0x10cc80	-	ordinary	edit_army	-	-
+0x10ccf0	-	ordinary	edit_army	-	-
+0x10cef0	-	ordinary	edit_army	-	-
+0x10cf50	-	ordinary	edit_army	-	-
+0x10d060	-	ordinary	edit_army	-	-
+0x10d090	-	ordinary	edit_army	-	-
+0x10d190	-	ordinary	edit_army	-	-
+0x10d1b0	-	ordinary	edit_army	-	-
+0x10d1d0	-	ordinary	edit_army	-	-
+0x10d200	-	ordinary	edit_army	-	-
+0x10d230	-	ordinary	edit_army	-	-
+0x10d260	-	ordinary	edit_army	-	-
+0x10d630	-	ordinary	edit_army	-	-
+0x10d670	-	ordinary	edit_army	-	-
+0x10da40	-	ordinary	edit_army	-	-
+0x10da80	-	ordinary	edit_army	-	-
+0x10de40	-	ordinary	edit_army	-	-
+0x10de80	-	ordinary	edit_army	-	-
+0x10e0b0	-	ordinary	edit_army	-	-
+0x10e4e0	-	ordinary	edit_army	-	-
+0x10e520	-	ordinary	edit_army	-	-
+0x10e730	-	ordinary	edit_army	-	-
+0x10eb70	-	inline	edit_army	-	-
+0x10eb90	-	ordinary	edit_army	-	-
+0x10ebd0	-	ordinary	edit_army	-	-
+0x10ede0	-	ordinary	edit_army	-	-
+0x10f1b0	-	ordinary	edit_army	-	-
+0x10f310	-	ordinary	edit_army	-	-
+0x10f350	-	ordinary	edit_army	-	-
+0x10f570	-	inline	edit_army	-	-
+0x10f650	-	ordinary	edit_army	-	-
+0x10f820	-	ordinary	edit_army	-	-
+0x10f9c0	-	ordinary	edit_army	-	-
+0x10fb30	-	ordinary	edit_army	-	-
+0x10fbc0	-	ordinary	edit_army	-	-
+0x10fc50	-	ordinary	edit_army	-	-
+0x10fee0	-	ordinary	edit_army	-	-
+0x1100e0	-	ordinary	edit_army	-	-
+0x1101b0	-	ordinary	edit_army	-	-
+0x110360	-	ordinary	edit_army	-	-
+0x1104f0	-	ordinary	edit_army	-	-
+0x110660	-	ordinary	edit_army	-	-
+0x1106e0	-	ordinary	edit_army	-	-
+0x1107a0	-	ordinary	edit_army	-	-
+0x110a20	-	ordinary	edit_army	-	-
+0x110c10	-	ordinary	edit_army	-	-
+0x110c50	-	ordinary	edit_army	-	-
+0x110ce0	-	ordinary	edit_army	-	-
+0x110e70	-	ordinary	edit_army	-	-
+0x111000	-	ordinary	edit_army	-	-
+0x111150	-	ordinary	edit_army	-	-
+0x1111b0	-	ordinary	edit_army	-	-
+0x111270	-	ordinary	edit_army	-	-
+0x1114e0	-	ordinary	edit_army	-	-
+0x111650	-	ordinary	edit_army	-	-
+0x1118a0	-	ordinary	edit_army	-	-
+0x111a40	-	ordinary	edit_army	-	-
+0x111ab0	-	ordinary	edit_army	-	-
+0x111c30	-	ordinary	edit_army	-	-
+0x111eb0	-	ordinary	edit_army	-	-
+0x112040	-	ordinary	edit_army	-	-
+0x1120b0	-	ordinary	edit_army	-	-
+0x112230	-	ordinary	edit_army	-	-
+0x112490	-	ordinary	edit_army	-	-
+0x1125f0	-	ordinary	edit_army	-	-
+0x112650	-	ordinary	edit_army	-	-
+0x1128d0	-	ordinary	edit_army	-	-
+0x112b60	-	ordinary	edit_army	-	-
+0x112da0	-	thunk	edit_army	-	-
 0x112db0	-	ordinary	edit_campaign_properties	-	-
 0x112f00	A	inline	edit_campaign_properties	t_name_page@`edit_campaign_properties`::{deleting destructor}	type information: a slot of its table
 0x112f20	-	ordinary	edit_campaign_properties	-	-

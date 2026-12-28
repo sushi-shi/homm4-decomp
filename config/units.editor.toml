@@ -166,6 +166,11 @@ source = "src/campaign_editor/adv_object_palette_metagroup_window.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "adv_object_palette_window"
+source = "src/campaign_editor/adv_object_palette_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "adv_object_strings"
 source = "src/game/adv_object_strings.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

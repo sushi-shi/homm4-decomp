@@ -22,7 +22,8 @@ DWORD const k_bar_styles = 0x11;
 }
 
 VA(0x0042b4a0, 0x196)
-t_adv_object_palette_group_window::t_adv_object_palette_group_window(CWnd* parent, t_adv_object_palette_group& group)
+t_adv_object_palette_group_window::t_adv_object_palette_group_window(CWnd*                       parent,
+                                                                     t_adv_object_palette_group& group)
 	: m_group(group)
 {
 	if (!Create(parent, WS_CHILD | WS_VISIBLE | k_bar_styles))

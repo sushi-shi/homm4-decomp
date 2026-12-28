@@ -5,6 +5,10 @@
 # the function calls tells which one it is.
 rva	kind	unit	name
 0x2c6c1e	function	-	?SetStretchBltMode@CDC@@QAEHH@Z
+# The copy at 0x4da550 calls LoadBitmapA and CGdiObject::Attach. The library match at 0x6a18d4
+# has the same normalized bytes as another LoadBitmap but calls LoadMenuA and CMenu::Attach.
+0xda550	function	-	?LoadBitmapA@CBitmap@@QAEHI@Z
+0x2a18d4	function	-	?LoadMenuA@CMenu@@QAEHI@Z
 0x1caff0	function	-	?GetMessageMap@t_listbox_with_delete_handler@@MBEPBUAFX_MSGMAP@@XZ
 0x1c2850	function	-	?GetMessageMap@t_focus_rect_static@@MBEPBUAFX_MSGMAP@@XZ
 0x342878	data	-	??_7?$t_typed_import_text_error@Vt_editor_gateway@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@6B@

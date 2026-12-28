@@ -6607,6 +6607,7 @@ rva	size	kind	name	unit	evidence
 0xd9f80	0x3e	function	??1t_sequence_cache_key@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@QAE@XZ	-	body
 0xd9fc0	0x9	function	?get_direction_offset@@YIABUt_map_point_2d@@W4t_direction@@@Z	-	referent
 0xd9fd0	0x20	function	_$E22	direction	body
+0xd9ff0	0x1	function	_$E213	disabled_check_listbox	referent
 0xda050	0x5	function	??1CCheckListBox@@UAE@XZ	-	referent
 0xda050	0x5	function	??1t_disabled_check_listbox@@UAE@XZ	-	referent
 0xda550	0x29	function	?LoadBitmapA@CBitmap@@QAEHI@Z	-	body
@@ -15358,6 +15359,7 @@ rva	size	kind	name	unit	evidence
 0x2c4cba	0x48	function	??1CFile@@UAE@XZ	-	referent
 0x2c4d77	0x11d	function	?Open@CFile@@UAEHPBDIPAVCFileException@@@Z	-	referent
 0x2c6918	0x14	function	??0CDC@@QAE@XZ	-	referent
+0x2c69ba	0x15	function	?FromHandle@CDC@@SGPAV1@PAUHDC__@@@Z	-	referent
 0x2c69cf	0x37	function	?Attach@CDC@@QAEHPAUHDC__@@@Z	-	referent
 0x2c6a06	0x31	function	?Detach@CDC@@QAEPAUHDC__@@XZ	-	referent
 0x2c6a37	0x36	function	??1CDC@@UAE@XZ	-	referent
@@ -15584,6 +15586,7 @@ rva	size	kind	name	unit	evidence
 0x2d4f75	0x7b	function	?SetCheck@CCheckListBox@@QAEXHH@Z	-	referent
 0x2d4ff0	0x25	function	?GetCheck@CCheckListBox@@QAEHH@Z	-	referent
 0x2d5015	0x67	function	?Enable@CCheckListBox@@QAEXHH@Z	-	referent
+0x2d507c	0x27	function	?IsEnabled@CCheckListBox@@QAEHH@Z	-	referent
 0x2d50a3	0x15	function	?OnGetCheckPosition@CCheckListBox@@UAE?AVCRect@@V2@0@Z	-	referent
 0x2d50b8	0x179	function	?DrawItem@CCheckListBox@@UAEXPAUtagDRAWITEMSTRUCT@@@Z	-	referent
 0x2d5231	0x3	function	?DeleteItem@CComboBox@@UAEXPAUtagDELETEITEMSTRUCT@@@Z	-	referent
@@ -15595,6 +15598,7 @@ rva	size	kind	name	unit	evidence
 0x2d5231	0x3	function	?MeasureItem@CComboBox@@UAEXPAUtagMEASUREITEMSTRUCT@@@Z	-	referent
 0x2d5231	0x3	function	?MeasureItem@CListBox@@UAEXPAUtagMEASUREITEMSTRUCT@@@Z	-	referent
 0x2d55e1	0x5b	function	?OnChildNotify@CCheckListBox@@MAEHIIJPAJ@Z	-	referent
+0x2d563c	0x9b	function	?CalcMinimumItemHeight@CCheckListBox@@IAEHXZ	-	referent
 0x2d614d	0x4a	function	??1CMiniFrameWnd@@UAE@XZ	-	referent
 0x2d6197	0x73	function	?CreateEx@CMiniFrameWnd@@QAEHKPBD0KABUtagRECT@@PAVCWnd@@I@Z	-	referent
 0x2d6292	0x39	function	?PreCreateWindow@CMiniFrameWnd@@MAEHAAUtagCREATESTRUCTA@@@Z	-	referent
@@ -15783,7 +15787,9 @@ rva	size	kind	name	unit	evidence
 0x31e600	0x0	data	__imp__SetParent@8	-	referent
 0x31e604	0x0	data	__imp__BeginDeferWindowPos@4	-	referent
 0x31e60c	0x0	data	__imp__EndDeferWindowPos@4	-	referent
+0x31e618	0x0	data	__imp__FillRect@12	-	referent
 0x31e61c	0x0	data	__imp__LoadImageA@24	-	referent
+0x31e630	0x0	data	__imp__DrawIconEx@36	-	referent
 0x31e634	0x0	data	__imp__LoadBitmapA@8	-	referent
 0x31e638	0x0	data	__imp__GetDC@4	-	referent
 0x31e63c	0x0	data	__imp__ReleaseDC@8	-	referent
@@ -31139,6 +31145,13 @@ rva	size	kind	name	unit	evidence
 0x439dc0	0x0	data	?g_portrait_to_biography_id_table@?%c:\work\campaign_editor\default_heroes.cpp@@3V?$vector@HV?$allocator@H@std@@@std@@A	-	referent
 0x439dd0	0x0	data	?initialized@?1??read_table@?%c:\work\campaign_editor\default_heroes.cpp@@YIXXZ@4_NA	-	referent
 0x439e30	0x0	data	?k_direction_properties_array@?1??get_direction_properties@?%c:\work\campaign_editor\direction.cpp@@YIABUt_direction_properties@2@W4t_direction@@@Z@4QBU32@B	-	referent
+0x439ef0	0x0	data	_?icon_height@?1??DrawItem@t_disabled_check_listbox@@UAEXPAUtagDRAWITEMSTRUCT@@@Z@4HA	disabled_check_listbox	referent
+0x439ef4	0x0	data	_?icon_width@?1??DrawItem@t_disabled_check_listbox@@UAEXPAUtagDRAWITEMSTRUCT@@@Z@4HA	disabled_check_listbox	referent
+0x439ef8	0x0	data	_?size@?1??get_check_size@?%c:\work\campaign_editor\disabled_check_listbox.cpp@@YIABVCSize@@XZ@4Ut_check_size@2@A	disabled_check_listbox	referent
+0x439f00	0x0	data	_?$S212@?1??get_check_size@?%c:\work\campaign_editor\disabled_check_listbox.cpp@@YIABVCSize@@XZ@4EA	disabled_check_listbox	referent
+0x439f01	0x0	data	_?$S214@?1??DrawItem@t_disabled_check_listbox@@UAEXPAUtagDRAWITEMSTRUCT@@@Z@4EA	disabled_check_listbox	referent
+0x439f02	0x0	data	_?loaded@?1??get_check_size@?%c:\work\campaign_editor\disabled_check_listbox.cpp@@YIABVCSize@@XZ@4_NA	disabled_check_listbox	referent
+0x439f04	0x0	data	_?icons@?1??get_check_icon@?%c:\work\campaign_editor\disabled_check_listbox.cpp@@YIPAUHICON__@@H@Z@4PAPAU3@A	disabled_check_listbox	referent
 0x439f10	0x0	data	_?s_class_name@?1???0t_docking_frame@@QAE@PAVCWnd@@PBDI@Z@4VCString@@B	docking_frame	referent
 0x439f14	0x0	data	_?$S254@?1???0t_docking_frame@@QAE@PAVCWnd@@PBDI@Z@4EA	docking_frame	referent
 0x439f18	0x0	data	_k_tile_size	draw_adventure_tile	referent

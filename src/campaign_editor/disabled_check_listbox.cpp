@@ -73,8 +73,11 @@ namespace
 				id = IDI_CHECK_LISTBOX_DISABLED;
 				break;
 			}
-			icons[check] = static_cast<HICON>(LoadImage(AfxGetResourceHandle(), MAKEINTRESOURCE(id), IMAGE_ICON,
-			                                            width, height, 0));
+
+			HICON icon = static_cast<HICON>(LoadImage(AfxGetResourceHandle(), MAKEINTRESOURCE(id),
+			                                           IMAGE_ICON, width, height, 0));
+
+			icons[check] = icon;
 		}
 		return icons[check];
 	}

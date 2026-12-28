@@ -1,8 +1,8 @@
-// The first page of an event's sheet: the name, the days and the players, as far as the kind of event
-// has them. Each of these is a template over the page that it adds itself to.
+// The first page of an event's sheet: the name, the days and the players, as far as the kind of
+// event has them. Each of these is a template over the page that it adds itself to.
 //
-// Evidence: the class is in the type information, as the last base of all these templates. The names
-// of the members and of the file are ours.
+// Evidence: the class is in the type information, as the last base of all these templates. The
+// names of the members and of the file are ours.
 #ifndef SCRIPT_EVENT_PROPERTIES_GENERAL_PAGE_H
 #define SCRIPT_EVENT_PROPERTIES_GENERAL_PAGE_H
 

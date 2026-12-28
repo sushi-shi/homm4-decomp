@@ -371,6 +371,11 @@ source = "src/campaign_editor/edit_adv_spell_artifact.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_adventure_map"
+source = "src/campaign_editor/edit_adventure_map.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_army"
 source = "src/campaign_editor/edit_army.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -886,6 +891,11 @@ source = "src/game/external_string.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "fixed_size_control_bar"
+source = "src/campaign_editor/fixed_size_control_bar.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "focus_rect_static"
 source = "src/campaign_editor/focus_rect_static.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -1023,6 +1033,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "new_campaign_dialog"
 source = "src/campaign_editor/new_campaign_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_color_names"
+source = "src/campaign_editor/obelisk_color_names.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

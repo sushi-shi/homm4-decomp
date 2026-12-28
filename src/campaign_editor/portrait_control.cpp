@@ -13,8 +13,8 @@ namespace
 
 	// The color of the first pixel is transparent.
 	//
-	// Retail bug: the last device context is made after itself, which has no handle yet, and not after
-	// dc. Windows takes the screen then.
+	// Retail bug: the last device context is made after itself, which has no handle yet, and not
+	// after dc. Windows takes the screen then.
 	VA(0x00617010, 0x5dd)
 	void draw_transparent_bitmap(CDC& dc, CBitmap* bitmap, int x, int y)
 	{

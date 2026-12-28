@@ -71,10 +71,18 @@ public:
 	}
 	bool write(std::streambuf& stream) const;
 
+	friend bool operator==(t_editor_global_player_filtered_event const& left, t_editor_global_player_filtered_event const& right);
+
 private:
 	t_player_set      m_players;
 	t_player_type_set m_player_types;
 }; // SIZE(t_editor_global_player_filtered_event, 0x8)
+
+inline bool operator==(t_editor_global_player_filtered_event const& left, t_editor_global_player_filtered_event const& right)
+{
+	return left.m_players == right.m_players
+	    && left.m_player_types == right.m_player_types;
+}
 
 class t_editor_global_timed_event_base : public t_editor_timed_event, public t_editor_global_player_filtered_event
 {
@@ -98,6 +106,13 @@ public:
 	}
 	bool write(std::streambuf& stream) const;
 }; // SIZE(t_editor_global_timed_event_base, 0x50)
+
+inline bool operator==(t_editor_global_timed_event_base const& left, t_editor_global_timed_event_base const& right)
+{
+	return static_cast<t_editor_timed_event const&>(left) == static_cast<t_editor_timed_event const&>(right)
+	    && static_cast<t_editor_global_player_filtered_event const&>(left)
+	           == static_cast<t_editor_global_player_filtered_event const&>(right);
+}
 
 // What a trigger on the map starts when somebody steps on it.
 class t_editor_global_placed_event_base : public t_editor_discrete_event,
@@ -127,6 +142,14 @@ public:
 	}
 	bool write(std::streambuf& stream) const;
 }; // SIZE(t_editor_global_placed_event_base, 0x48)
+
+inline bool operator==(t_editor_global_placed_event_base const& left, t_editor_global_placed_event_base const& right)
+{
+	return static_cast<t_editor_discrete_event const&>(left) == static_cast<t_editor_discrete_event const&>(right)
+	    && static_cast<t_editor_global_player_filtered_event const&>(left)
+	           == static_cast<t_editor_global_player_filtered_event const&>(right)
+	    && static_cast<t_editor_named_event const&>(left) == static_cast<t_editor_named_event const&>(right);
+}
 
 // The version that an event has in the file, and that of its base that belongs to it.
 struct t_editor_global_continuous_event_traits

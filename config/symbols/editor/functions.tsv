@@ -12626,43 +12626,43 @@ rva	tier	kind	unit	name	proof
 0x2003e0	A	ordinary	new_campaign_dialog	t_new_campaign_dialog::OnInitDialog	type information: slot 47 of the table, CDialog's OnInitDialog by MFC's table
 0x200430	A	ordinary	new_campaign_dialog	t_new_campaign_dialog::OnOK	type information: slot 49 of the table, CDialog's OnOK by MFC's table
 0x200480	A	init	new_campaign_dialog	new_campaign_dialog$tinit1	the table of initializers; of template statics
-0x2004a0	A	init	unit_2004a0	unit_2004a0$init1	the table of initializers
-0x2004c0	-	init	unit_2004a0	-	-
-0x2005a0	-	init	unit_2004a0	-	-
-0x2005b0	A	init	unit_2004a0	unit_2004a0$init2	the table of initializers
-0x2005d0	-	init	unit_2004a0	-	-
-0x2006b0	-	init	unit_2004a0	-	-
-0x2006c0	A	init	unit_2004a0	unit_2004a0$init3	the table of initializers
-0x2006e0	-	init	unit_2004a0	-	-
-0x2007c0	-	init	unit_2004a0	-	-
-0x2007d0	A	init	unit_2004a0	unit_2004a0$init4	the table of initializers
-0x2007f0	-	init	unit_2004a0	-	-
-0x2008d0	-	init	unit_2004a0	-	-
-0x2008e0	A	init	unit_2004a0	unit_2004a0$init5	the table of initializers
-0x200900	-	init	unit_2004a0	-	-
-0x2009e0	-	init	unit_2004a0	-	-
-0x2009f0	A	init	unit_2004a0	unit_2004a0$init6	the table of initializers
-0x200a10	-	init	unit_2004a0	-	-
-0x200af0	-	init	unit_2004a0	-	-
-0x200b00	A	init	unit_2004a0	unit_2004a0$init7	the table of initializers
-0x200b20	-	init	unit_2004a0	-	-
-0x200c00	-	init	unit_2004a0	-	-
-0x200c10	A	init	unit_2004a0	unit_2004a0$init8	the table of initializers
-0x200c30	-	init	unit_2004a0	-	-
-0x200d10	-	init	unit_2004a0	-	-
-0x200d20	A	init	unit_2004a0	unit_2004a0$init9	the table of initializers
-0x200d40	-	init	unit_2004a0	-	-
-0x200e20	-	init	unit_2004a0	-	-
-0x200e30	A	init	unit_2004a0	unit_2004a0$init10	the table of initializers
-0x200e50	-	init	unit_2004a0	-	-
-0x200f30	-	init	unit_2004a0	-	-
-0x200f40	A	init	unit_2004a0	unit_2004a0$init11	the table of initializers
-0x200f60	-	init	unit_2004a0	-	-
-0x201040	-	init	unit_2004a0	-	-
-0x201050	A	init	unit_2004a0	unit_2004a0$init12	the table of initializers
-0x201070	-	init	unit_2004a0	-	-
-0x201150	-	init	unit_2004a0	-	-
-0x201160	A	init	unit_2004a0	unit_2004a0$tinit1	the table of initializers; of template statics
+0x2004a0	A	init	obelisk_color_names	obelisk_color_names$init1	the table of initializers
+0x2004c0	-	init	obelisk_color_names	-	-
+0x2005a0	-	init	obelisk_color_names	-	-
+0x2005b0	A	init	obelisk_color_names	obelisk_color_names$init2	the table of initializers
+0x2005d0	-	init	obelisk_color_names	-	-
+0x2006b0	-	init	obelisk_color_names	-	-
+0x2006c0	A	init	obelisk_color_names	obelisk_color_names$init3	the table of initializers
+0x2006e0	-	init	obelisk_color_names	-	-
+0x2007c0	-	init	obelisk_color_names	-	-
+0x2007d0	A	init	obelisk_color_names	obelisk_color_names$init4	the table of initializers
+0x2007f0	-	init	obelisk_color_names	-	-
+0x2008d0	-	init	obelisk_color_names	-	-
+0x2008e0	A	init	obelisk_color_names	obelisk_color_names$init5	the table of initializers
+0x200900	-	init	obelisk_color_names	-	-
+0x2009e0	-	init	obelisk_color_names	-	-
+0x2009f0	A	init	obelisk_color_names	obelisk_color_names$init6	the table of initializers
+0x200a10	-	init	obelisk_color_names	-	-
+0x200af0	-	init	obelisk_color_names	-	-
+0x200b00	A	init	obelisk_color_names	obelisk_color_names$init7	the table of initializers
+0x200b20	-	init	obelisk_color_names	-	-
+0x200c00	-	init	obelisk_color_names	-	-
+0x200c10	A	init	obelisk_color_names	obelisk_color_names$init8	the table of initializers
+0x200c30	-	init	obelisk_color_names	-	-
+0x200d10	-	init	obelisk_color_names	-	-
+0x200d20	A	init	obelisk_color_names	obelisk_color_names$init9	the table of initializers
+0x200d40	-	init	obelisk_color_names	-	-
+0x200e20	-	init	obelisk_color_names	-	-
+0x200e30	A	init	obelisk_color_names	obelisk_color_names$init10	the table of initializers
+0x200e50	-	init	obelisk_color_names	-	-
+0x200f30	-	init	obelisk_color_names	-	-
+0x200f40	A	init	obelisk_color_names	obelisk_color_names$init11	the table of initializers
+0x200f60	-	init	obelisk_color_names	-	-
+0x201040	-	init	obelisk_color_names	-	-
+0x201050	A	init	obelisk_color_names	obelisk_color_names$init12	the table of initializers
+0x201070	-	init	obelisk_color_names	-	-
+0x201150	-	init	obelisk_color_names	-	-
+0x201160	A	init	obelisk_color_names	obelisk_color_names$tinit1	the table of initializers; of template statics
 0x201180	B	init	obelisk_reward_type	k_obelisk_reward_keywords$init	shared with the game: the same code as its function
 0x201210	C	init	obelisk_reward_type	k_obelisk_reward_keywords$dtor	shared with the game: the same code as its function, a short one
 0x201230	A	ordinary	obelisk_reward_type	?get_reward_type_from_keyword@@YA?AW4t_obelisk_reward_type@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	shared with the game: our source gives its bytes with the editor's flags

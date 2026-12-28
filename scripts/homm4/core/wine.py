@@ -99,8 +99,11 @@ def gather() -> None:
             link()
         wanted: dict[str, str] = {}
         for ours in GAME_FOLDERS:
+            own = not image.IS_GAME and image.pin()["sources"] == ours.name
             for name in os.listdir(ours):
-                if name in wanted and os.path.lexists(wanted[name]):     # not one that moves just now
+                # Two programs may have a source or header of one name; the image compiles its own. A unit that it shares
+                # with the game cannot be meant: units.<image>.toml would name both sources for one object.
+                if name in wanted and not own and os.path.lexists(wanted[name]):     # not one that moves just now
                     raise SystemExit(f"[wine] C:\\Work\\game can hold only one {name}: {wanted[name]} and {ours / name}")
                 wanted[name] = f"{ours}/{name}"
         wanted |= INSTEAD

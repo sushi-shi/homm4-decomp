@@ -34,3 +34,6 @@ rva	kind	unit	name
 0x107060	function	edit_army	?GetMessageMap@t_general_page@?%C:\Work\campaign_editor\edit_army.cpp1766814231@@MBEPBUAFX_MSGMAP@@XZ
 0x115940	function	edit_carryover_hero	?GetMessageMap@t_general_page@?%C:\Work\campaign_editor\edit_carryover_hero.cpp30626535@@MBEPBUAFX_MSGMAP@@XZ
 0x1246e0	function	edit_hero	?GetMessageMap@t_skills_page@?%C:\Work\campaign_editor\edit_hero.cpp2862731293@@MBEPBUAFX_MSGMAP@@XZ
+0xf05f0	function	edit_adventure_map	?GetMessageMap@t_player_page@?%C:\Work\campaign_editor\edit_adventure_map.cpp851629443@@MBEPBUAFX_MSGMAP@@XZ
+0xf1530	function	edit_adventure_map	?GetMessageMap@t_teams_page@?%C:\Work\campaign_editor\edit_adventure_map.cpp851629443@@MBEPBUAFX_MSGMAP@@XZ
+0x1c1b90	function	-	?GetMessageMap@t_fixed_size_control_bar@@MBEPBUAFX_MSGMAP@@XZ

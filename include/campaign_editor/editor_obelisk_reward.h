@@ -30,6 +30,11 @@ public:
 		: m_amount(amount), m_artifact(artifact), m_material(k_gold), m_type(k_obelisk_reward_artifact)
 	{
 	}
+	t_editor_obelisk_reward(t_material material, unsigned long amount)
+		: m_amount(amount), m_artifact(create_artifact(k_artifact_statue_of_legion)), m_material(material),
+		  m_type(k_obelisk_reward_material)
+	{
+	}
 
 	unsigned long get_amount() const
 	{
@@ -49,6 +54,18 @@ public:
 		return m_type;
 	}
 	bool read(std::streambuf& stream);
+	void set_artifact(t_artifact_ptr artifact, unsigned long amount)
+	{
+		m_type = k_obelisk_reward_artifact;
+		m_artifact = artifact;
+		m_amount = amount;
+	}
+	void set_material(t_material material, unsigned long amount)
+	{
+		m_type = k_obelisk_reward_material;
+		m_material = material;
+		m_amount = amount;
+	}
 	bool write(std::streambuf& stream) const;
 
 private:

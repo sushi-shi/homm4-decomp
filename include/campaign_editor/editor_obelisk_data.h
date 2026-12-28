@@ -27,6 +27,10 @@ public:
 		set_default_rewards(color);
 	}
 
+	void clear_needed_count() // all are needed
+	{
+		m_needed_count = k_all;
+	}
 	unsigned short get_needed_count() const
 	{
 		return m_needed_count;
@@ -39,8 +43,21 @@ public:
 	{
 		return m_has_custom_rewards;
 	}
+	bool has_needed_count() const
+	{
+		return m_needed_count != k_all;
+	}
 	bool read(t_obelisk_color color, std::streambuf& stream);
 	void set_default_rewards(t_obelisk_color color);
+	void set_needed_count(unsigned short count)
+	{
+		m_needed_count = count;
+	}
+	void set_rewards(t_reward_list const& rewards)
+	{
+		m_has_custom_rewards = true;
+		m_rewards = rewards;
+	}
 	bool write(std::streambuf& stream) const;
 
 private:

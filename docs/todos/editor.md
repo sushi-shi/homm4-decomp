@@ -123,7 +123,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_adv_object_visitor` (our name) | `0x544210` | 64 | 2,675 | 55 | 1,878 | 2 | 541 | 5 |
 | `editor_ownable_garrisoned_adv_object` (our name) | `0x580a90` | 26 | 2,989 | 13 | 1,625 | 4 | 928 | 7 |
 | `enter_string` | `0x5bdf60` | 13 | 3,237 | 11 | 3,175 | 0 | 0 | 6 |
-| `fixed_size_control_bar` | `0x5c1590` | 16 | 3,242 | 12 | 2,816 | 2 | 364 | 5 |
+| `fixed_size_control_bar` | `0x5c1590` | 16 | 3,242 | 12 | 2,816 | 3 | 394 | 5 |
 | `artifact_list_dialog` (our name) | `0x451c00` | 19 | 3,277 | 12 | 2,392 | 3 | 765 | 4 |
 | `get_editor_army_stack_description` | `0x5c2e10` | 8 | 3,297 | 6 | 3,197 | 0 | 0 | 3 |
 | `edit_shrine` | `0x531ec0` | 23 | 3,472 | 17 | 2,804 | 2 | 546 | 8 |
@@ -303,7 +303,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_timed_event` (our name) | `0x5b62e0` | 6 | 1,895 | 5 | 1,863 | 0 | 0 | 3 |
 | `escape_sequences` (our name) | `0x5bf5c0` | 6 | 2,010 | 4 | 1,909 | 1 | 69 | 5 |
 | `editor_obelisk_reward` (our name) | `0x57f410` | 9 | 2,429 | 7 | 2,352 | 0 | 0 | 4 |
-| `unit_2004a0` | `0x6004a0` | 37 | 2,876 | 0 | 0 | 0 | 0 | 24 |
+| `obelisk_color_names` (our name) | `0x6004a0` | 37 | 2,876 | 0 | 0 | 0 | 0 | 24 |
 | `string_import_export` (our name) | `0x637b70` | 25 | 3,349 | 7 | 1,927 | 9 | 1,155 | 10 |
 | `unit_29b80` | `0x429b80` | 27 | 6,270 | 10 | 3,685 | 13 | 2,369 | 23 |
 | `obstacle_paint_brush` (our name) | `0x609bc0` | 23 | 6,602 | 14 | 5,225 | 2 | 601 | 14 |

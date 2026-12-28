@@ -1,6 +1,7 @@
 // The picture of a hero in a frame, as a control of a dialog.
 //
-// Evidence: the class is in the type information. The names of the members and of the file are ours.
+// Evidence: the class is in the type information. The names of the members and
+// of the file are ours.
 #ifndef PORTRAIT_CONTROL_H
 #define PORTRAIT_CONTROL_H
 

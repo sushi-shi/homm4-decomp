@@ -35,6 +35,9 @@ namespace map_window_details
 	};
 
 	static t_initializer s_initializer;
+
+	class t_drop_target;
+	class t_internal_map_data;
 }
 
 class t_map_window_client
@@ -132,10 +135,44 @@ public:
 
 	virtual BOOL PreTranslateMessage(MSG* pMsg);
 
-private:
-	t_owned_ptr<t_impl> m_impl;
-
+protected:
+	afx_msg void OnCaptureChanged(CWnd* pWnd);
+	afx_msg void OnContextMenu(CWnd* pWnd, CPoint point);
+	afx_msg void OnEditCopy();
+	afx_msg void OnEditCut();
+	afx_msg void OnEditDelete();
+	afx_msg void OnEditPaste();
+	afx_msg void OnEditProperties();
+	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+	afx_msg void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
+	afx_msg void OnLButtonDblClk(UINT nFlags, CPoint point);
+	afx_msg void OnLButtonDown(UINT nFlags, CPoint point);
+	afx_msg void OnLButtonUp(UINT nFlags, CPoint point);
+	afx_msg void OnMouseMove(UINT nFlags, CPoint point);
+	afx_msg void OnPaint();
+	afx_msg void OnPasteObject();
+	afx_msg void OnRButtonDown(UINT nFlags, CPoint point);
+	afx_msg void OnSize(UINT nType, int cx, int cy);
+	afx_msg void OnUpdateEditCopy(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateEditCut(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateEditDelete(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateEditPaste(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateEditProperties(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateViewPassability(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateViewTileGrid(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateViewUnderground(CCmdUI* pCmdUI);
+	afx_msg void OnViewPassability();
+	afx_msg void OnViewTileGrid();
+	afx_msg void OnViewUnderground();
+	afx_msg void OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+	afx_msg void OnWindowPosChanging(WINDOWPOS* lpwndpos);
 	DECLARE_MESSAGE_MAP()
+
+private:
+	friend class map_window_details::t_drop_target;
+	friend class map_window_details::t_internal_map_data;
+
+	t_owned_ptr<t_impl> m_impl;
 }; // SIZE(t_map_window, 0x44)
 
 #endif

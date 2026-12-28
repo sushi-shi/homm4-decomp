@@ -130,12 +130,12 @@ public:
 	                                         t_obstacle_brush_layer_map const& layer_map);
 
 	// The object that is drawn at the point of the window, or -1.
-	int                             adv_object_hit_test(t_screen_point const& point) const
-	{
-		return adv_object_hit_test_helper(point, t_exclude_nothing_func());
-	}
+	int adv_object_hit_test(t_screen_point const& point) const;
 	template <class t_function>
-	int                             adv_object_hit_test(t_screen_point const& point, t_function is_excluded) const;
+	int adv_object_hit_test(t_screen_point const& point, t_function is_excluded) const
+	{
+		return adv_object_hit_test_helper(point, t_exclude_func_wrapper<t_function>(is_excluded));
+	}
 	t_screen_point                  clamp_to_map(t_screen_point const& point) const;
 	void                            enable_animation(bool enable);
 	t_screen_rect                   get_adv_object_extent(int object_id) const;
@@ -178,12 +178,11 @@ private:
 	t_owned_ptr<t_impl> m_impl;
 }; // SIZE(t_map_renderer, 0x8)
 
-// Chosen for the match, not proven: that this stands behind the class. Inside it, the order of the
-// registers in t_adventure_frame::dig() changes.
-template <class t_function>
-int t_map_renderer::adv_object_hit_test(t_screen_point const& point, t_function is_excluded) const
+// Chosen for the match, not proven: that this stands behind the class. Inside it, together with the
+// template, the order of the registers in t_adventure_frame::dig() changes.
+inline int t_map_renderer::adv_object_hit_test(t_screen_point const& point) const
 {
-	return adv_object_hit_test_helper(point, t_exclude_func_wrapper<t_function>(is_excluded));
+	return adv_object_hit_test_helper(point, t_exclude_nothing_func());
 }
 
 #endif

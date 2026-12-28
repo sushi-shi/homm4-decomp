@@ -91,7 +91,6 @@ rva	kind	unit	name
 0x2db7cc	function	-	??0SECStatusBar@@QAE@XZ
 0x2db863	function	-	?Create@SECStatusBar@@QAEHPAVCWnd@@KI@Z
 0x2db923	function	-	?SetIndicators@SECStatusBar@@QAEHPBIH@Z
-0x1ec490	function	-	?center_on_object@t_map_window@@QAEXABH@Z
 0x29d8f6	function	-	?GetMessageMap@SECToolBarSheet@@MBEPBUAFX_MSGMAP@@XZ
 0x3475c0	data	-	??_7SECToolBarSheet@@6B@
 0x1d1770	function	-	?bound_handler@@YI?AVt_handler@@AAVt_main_frame@@P82@AEXXZ@Z

@@ -22,7 +22,9 @@ class t_obstacle_brush_properties_dialog : public CDialog
 {
 public:
 	t_obstacle_brush_properties_dialog(CWnd* parent, t_obstacle_paint_brush& brush);
-	                                   // throw( t_constructor_failure<t_obstacle_brush_properties_dialog> )
+	                                   // throw(
+	                                   // t_constructor_failure<t_obstacle_brush_properties_dialog>
+	                                   // )
 	virtual ~t_obstacle_brush_properties_dialog();
 
 protected:

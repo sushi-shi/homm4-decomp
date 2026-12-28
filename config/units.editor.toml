@@ -1156,6 +1156,11 @@ source = "src/campaign_editor/obstacle_brush_layer_window.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "obstacle_brush_properties_dialog"
+source = "src/campaign_editor/obstacle_brush_properties_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "obstacle_paint_brush"
 source = "src/campaign_editor/obstacle_paint_brush.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

@@ -504,22 +504,25 @@ public:
 	}
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		try
-		{
-			put<unsigned char>(stream, get_target());
-		}
-		catch (t_streambuf_write_failure const&)
-		{
-			return false;
-		}
-		return true;
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 
 private:
 	t_script_player_target m_target;
 }; // SIZE(t_editor_script_simple_player_boolean_expression, 0x8)
+
+template <t_script_boolean_expression_type t_type>
+bool t_editor_script_simple_player_boolean_expression<t_type>::write_data(std::streambuf& stream) const
+{
+	try
+	{
+		put<unsigned char>(stream, get_target());
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+		return false;
+	}
+	return true;
+}
 
 template <t_script_boolean_expression_type t_type>
 inline bool operator==(t_editor_script_simple_player_boolean_expression<t_type> const& left,

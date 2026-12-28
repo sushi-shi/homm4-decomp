@@ -251,36 +251,6 @@ namespace
 		limit_window_int(m_max_edit, 0, SHRT_MAX);
 	}
 
-	template <class t_target>
-	struct t_target_count;
-
-	template <>
-	struct t_target_count<t_script_army_target>
-	{
-		enum
-		{
-			k_count = k_script_army_target_count
-		};
-	};
-
-	template <>
-	struct t_target_count<t_script_hero_target>
-	{
-		enum
-		{
-			k_count = k_script_hero_target_count
-		};
-	};
-
-	template <>
-	struct t_target_count<t_script_player_target>
-	{
-		enum
-		{
-			k_count = k_script_player_target_count
-		};
-	};
-
 	// A new expression starts with the first target offered in this context.
 	// An existing expression supplies its own target.
 	template <class t_expression, class t_target>
@@ -328,7 +298,7 @@ namespace
 	template <class t_expression, class t_target>
 	void t_targeted_expression_dialog<t_expression, t_target>::init_target_box()
 	{
-		for (int i = 0; i < t_target_count<t_target>::k_count; ++i)
+		for (int i = 0; i < t_script_target_count<t_target>::k_count; ++i)
 		{
 			t_target target = static_cast<t_target>(i);
 
@@ -1150,8 +1120,11 @@ namespace
 		}
 	};
 
-	// Each factory creates the same kind of dialog either with its defaults or
-	// with the operands of an expression that the map maker is editing.
+	// Each factory creates the dialog with its defaults or with an existing expression.
+	//
+	// Evidence: defining these methods outside the class puts the string cleanup
+	// before the factories. VC6 then omits the extra exception states at 0x004b8d40,
+	// 0x004b9640, 0x004b9ac0 and 0x004ba380.
 	template <class t_expression>
 	class t_expression_dialog_factory
 	{
@@ -1173,18 +1146,29 @@ namespace
 	{
 	public:
 		virtual std::auto_ptr<t_expression_dialog<t_expression> > create(
-			CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context) const
-		{
-			return std::auto_ptr<t_expression_dialog<t_expression> >(new t_dialog(parent, script_context, context));
-		}
+			CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context) const;
 		virtual std::auto_ptr<t_expression_dialog<t_expression> > create(
 			CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-			t_expression const& expression) const
-		{
-			return std::auto_ptr<t_expression_dialog<t_expression> >(
-				new t_dialog(parent, script_context, context, static_cast<t_subtype const&>(expression)));
-		}
+			t_expression const& expression) const;
 	};
+
+	template <class t_expression, class t_subtype, class t_dialog>
+	std::auto_ptr<t_expression_dialog<t_expression> >
+	t_expression_subtype_dialog_factory<t_expression, t_subtype, t_dialog>::create(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context) const
+	{
+		return std::auto_ptr<t_expression_dialog<t_expression> >(new t_dialog(parent, script_context, context));
+	}
+
+	template <class t_expression, class t_subtype, class t_dialog>
+	std::auto_ptr<t_expression_dialog<t_expression> >
+	t_expression_subtype_dialog_factory<t_expression, t_subtype, t_dialog>::create(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_expression const& expression) const
+	{
+		return std::auto_ptr<t_expression_dialog<t_expression> >(
+			new t_dialog(parent, script_context, context, static_cast<t_subtype const&>(expression)));
+	}
 
 	template <t_script_numeric_expression_type t_type>
 	class t_numeric_expression_subtype_dialog_factory;
@@ -1812,24 +1796,8 @@ namespace
 		}
 
 	protected:
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			t_base::DoDataExchange(pDX);
-			DDX_Control(pDX, IDC_HERO_NAME, m_name_box);
-			if (pDX->m_bSaveAndValidate)
-				read_name(pDX).swap(m_name);
-		}
-		virtual BOOL OnInitDialog()
-		{
-			BOOL result = t_base::OnInitDialog();
-			t_editor_name_set const& names = m_context.get_hero_names();
-			t_editor_name_set::const_iterator end = names.end();
-
-			for (t_editor_name_set::const_iterator i = names.begin(); i != end; ++i)
-				insert_item(m_name_box, *i, 0);
-			set_window_text(m_name_box, m_name);
-			return result;
-		}
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
 
 	private:
 		std::string read_name(CDataExchange* pDX)
@@ -1851,6 +1819,28 @@ namespace
 		std::string                       m_name;
 		CComboBox                         m_name_box;
 	}; // SIZE(t_targeted_specific_hero_boolean_expression_dialog, 0xf4)
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	BOOL t_targeted_specific_hero_boolean_expression_dialog<t_type, t_target>::OnInitDialog()
+	{
+		BOOL result = t_base::OnInitDialog();
+		t_editor_name_set const& names = m_context.get_hero_names();
+		t_editor_name_set::const_iterator end = names.end();
+
+		for (t_editor_name_set::const_iterator i = names.begin(); i != end; ++i)
+			insert_item(m_name_box, *i, 0);
+		set_window_text(m_name_box, m_name);
+		return result;
+	}
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	void t_targeted_specific_hero_boolean_expression_dialog<t_type, t_target>::DoDataExchange(CDataExchange* pDX)
+	{
+		t_base::DoDataExchange(pDX);
+		DDX_Control(pDX, IDC_HERO_NAME, m_name_box);
+		if (pDX->m_bSaveAndValidate)
+			read_name(pDX).swap(m_name);
+	}
 
 	template <t_script_boolean_expression_type t_type, class t_target>
 	class t_targeted_alignment_boolean_expression_dialog :
@@ -1879,20 +1869,8 @@ namespace
 		}
 
 	protected:
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			t_base::DoDataExchange(pDX);
-			DDX_Control(pDX, IDC_SCRIPT_ALIGNMENT, m_alignment_box);
-			if (pDX->m_bSaveAndValidate)
-				m_alignment = static_cast<t_town_type>(m_alignment_box.GetItemData(m_alignment_box.GetCurSel()));
-		}
-		virtual BOOL OnInitDialog()
-		{
-			BOOL result = t_base::OnInitDialog();
-
-			init_alignment_box();
-			return result;
-		}
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
 
 	private:
 		void init_alignment_box()
@@ -1905,6 +1883,24 @@ namespace
 		t_town_type m_alignment;
 		CComboBox   m_alignment_box;
 	}; // SIZE(t_targeted_alignment_boolean_expression_dialog, 0xe4)
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	BOOL t_targeted_alignment_boolean_expression_dialog<t_type, t_target>::OnInitDialog()
+	{
+		BOOL result = t_base::OnInitDialog();
+
+		init_alignment_box();
+		return result;
+	}
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	void t_targeted_alignment_boolean_expression_dialog<t_type, t_target>::DoDataExchange(CDataExchange* pDX)
+	{
+		t_base::DoDataExchange(pDX);
+		DDX_Control(pDX, IDC_SCRIPT_ALIGNMENT, m_alignment_box);
+		if (pDX->m_bSaveAndValidate)
+			m_alignment = static_cast<t_town_type>(m_alignment_box.GetItemData(m_alignment_box.GetCurSel()));
+	}
 
 	class t_has_artifact_dialog : public t_expression_dialog<t_editor_script_boolean_expression>
 	{

@@ -421,6 +421,8 @@ public:
 	t_cell&        get_elevation_cell(t_map_point_2d const& point);
 	t_screen_rect  get_drag_rect(t_map_point_2d const& pos) const;
 	void           invalidate(t_screen_rect const& rect);
+	void           end_elevation_drag();
+	int            get_object_at(t_screen_point const& point) const;
 	void           on_mouse_entered();
 	void           on_mouse_left();
 
@@ -1281,7 +1283,10 @@ int t_map_window::t_impl::compute_height_change(t_editor_adventure_map const& ad
 VA(0x005e6fe0, 0x46)
 bool t_map_window::t_impl::can_paste() const
 {
-	return paste_from_clipboard(m_window, k_adv_object_source_paste_test, s_adv_object_clipboard_format).get() != 0;
+	std::auto_ptr<t_editor_adv_object> object(
+		paste_from_clipboard(m_window, k_adv_object_source_paste_test, s_adv_object_clipboard_format));
+
+	return object.get() != 0;
 }
 
 // Pastes at the mouse or, if that is not on the map, beside the selected object or in the middle of
@@ -1819,7 +1824,7 @@ int t_map_window::t_impl::find_best_height(t_editor_adventure_map const& adventu
 VA(0x005e8d40, 0xf9)
 t_cell& t_map_window::t_impl::get_elevation_cell(t_map_point_2d const& point)
 {
-	t_cell& cell = m_cells.get(point);
+	t_cell& cell = m_cells.get(t_level_map_point_2d(point, 0));
 
 	if (cell.stamp != m_stamp)
 	{
@@ -2090,10 +2095,11 @@ void map_window_details::t_internal_map_data::set_drop_pos(std::auto_ptr<t_level
 
 inline void t_map_window::t_impl::on_mouse_left()
 {
-	static t_mode_set const& s_brush_modes = get_brush_modes();
-
 	m_is_mouse_inside = false;
 	suspend_idle_processing();
+
+	static t_mode_set const& s_brush_modes = get_brush_modes();
+
 	if (s_brush_modes[s_mode])
 		hide_brush();
 	if (s_mode == k_map_window_select)
@@ -2120,6 +2126,11 @@ namespace
 	private:
 		t_editor_adventure_map const& m_adventure_map;
 	}; // SIZE(t_is_system_object_func, 0x4)
+}
+
+inline int t_map_window::t_impl::get_object_at(t_screen_point const& point) const
+{
+	return m_renderer->adv_object_hit_test(point, t_is_system_object_func(m_adventure_map));
 }
 
 // Windows does not tell when the mouse leaves the window.
@@ -2153,8 +2164,7 @@ void t_map_window::t_impl::on_idle()
 		m_window.ScreenToClient(&point);
 		m_window.GetClientRect(&rect);
 		if (rect.PtInRect(point))
-			set_tool_tip_object(m_renderer->adv_object_hit_test(t_screen_point(point.x, point.y),
-			                                                    t_is_system_object_func(m_adventure_map)));
+			set_tool_tip_object(get_object_at(t_screen_point(point.x, point.y)));
 	}
 }
 
@@ -3271,13 +3281,13 @@ void t_map_window::OnMouseMove(UINT nFlags, CPoint point)
 	t_map_point_2d tile;
 	bool           is_on_map = impl.m_renderer->tile_hit_test(pos, tile);
 
-	if (is_on_map)
+	if (!is_on_map)
 	{
-		if (!impl.m_is_mouse_on_map || tile != impl.m_mouse_tile)
-			impl.m_client.on_mouse_at(*this, tile);
+		if (impl.m_is_mouse_on_map)
+			impl.m_client.on_mouse_left(*this);
 	}
-	else if (impl.m_is_mouse_on_map)
-		impl.m_client.on_mouse_left(*this);
+	else if (!impl.m_is_mouse_on_map || tile != impl.m_mouse_tile)
+		impl.m_client.on_mouse_at(*this, tile);
 	impl.m_is_mouse_on_map = is_on_map;
 	impl.m_mouse_tile = tile;
 
@@ -3369,10 +3379,7 @@ void t_map_window::OnLButtonDown(UINT nFlags, CPoint point)
 			break;
 		case k_map_window_select:
 		{
-			t_screen_point pos(point.x, point.y);
-
-			impl.select_object(
-				impl.m_renderer->adv_object_hit_test(pos, t_is_system_object_func(impl.m_adventure_map)));
+			impl.select_object(impl.get_object_at(t_screen_point(point.x, point.y)));
 			if (impl.m_selected_object_id != -1)
 			{
 				int                        object_id = impl.m_selected_object_id;
@@ -3387,7 +3394,7 @@ void t_map_window::OnLButtonDown(UINT nFlags, CPoint point)
 					  - impl.m_renderer->get_view_pos();
 
 				position.y -= impl.m_adventure_map.get_object_height(object_id);
-				data->offset = pos - position;
+				data->offset = t_screen_point(point.x, point.y) - position;
 
 				t_adv_object_data_source source(data);
 
@@ -3425,7 +3432,7 @@ void t_map_window::OnRButtonDown(UINT nFlags, CPoint point)
 		t_impl&        impl = *m_impl;
 		t_screen_point pos(point.x, point.y);
 
-		impl.select_object(impl.m_renderer->adv_object_hit_test(pos, t_is_system_object_func(impl.m_adventure_map)));
+		impl.select_object(impl.get_object_at(pos));
 	}
 }
 
@@ -3452,6 +3459,14 @@ void t_map_window::OnLButtonUp(UINT nFlags, CPoint point)
 	}
 }
 
+inline void t_map_window::t_impl::end_elevation_drag()
+{
+	m_stamp++;
+	m_change_stamp = 0;
+	m_is_dragging = false;
+	m_doc_body.end_change(m_map_id);
+}
+
 VA(0x005edeb0, 0x112)
 void t_map_window::OnCaptureChanged(CWnd* pWnd)
 {
@@ -3470,12 +3485,7 @@ void t_map_window::OnCaptureChanged(CWnd* pWnd)
 	else if (s_mode == k_map_window_elevation)
 	{
 		if (impl.m_is_dragging)
-		{
-			impl.m_is_dragging = false;
-			impl.m_stamp++;
-			impl.m_change_stamp = 0;
-			impl.m_doc_body.end_change(impl.m_map_id);
-		}
+			impl.end_elevation_drag();
 	}
 }
 

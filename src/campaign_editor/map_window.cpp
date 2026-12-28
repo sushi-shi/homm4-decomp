@@ -451,7 +451,6 @@ public:
 	DROPEFFECT     get_drop_effect(DWORD key_state) const;
 	t_cell&        get_elevation_cell(t_map_point_2d const& point);
 	t_screen_rect  get_drag_rect(t_map_point_2d const& pos) const;
-	void           invalidate(t_screen_rect const& rect);
 	void           end_elevation_drag();
 	int            get_object_at(t_screen_point const& point) const;
 	void           on_mouse_entered();
@@ -2088,11 +2087,6 @@ void t_map_window::t_impl::on_adv_object_moved(int object_id)
 	}
 }
 
-inline void t_map_window::t_impl::invalidate(t_screen_rect const& rect)
-{
-	m_window.InvalidateRect(&CRect(rect), FALSE);
-}
-
 inline t_screen_rect t_map_window::t_impl::get_drag_rect(t_map_point_2d const& pos) const
 {
 	t_editor_adv_object const& object = *m_drag_data->object;
@@ -2147,6 +2141,9 @@ inline void t_map_window::t_impl::on_drag_leave()
 	}
 }
 
+// Evidence: as in the object list, one CRect serves for both invalidations. The two
+// calls to CopyRect at 0x5e9bf6 and 0x5e9c38 write the place previously used for
+// the screen positions. The scope of the conversion is inferred.
 VA(0x005e9ac0, 0x205)
 DROPEFFECT t_map_window::t_impl::on_drag_over(COleDataObject* data_object, DWORD key_state, CPoint point)
 {
@@ -2161,8 +2158,15 @@ DROPEFFECT t_map_window::t_impl::on_drag_over(COleDataObject* data_object, DWORD
 		t_screen_rect new_rect = get_drag_rect(pos);
 
 		m_drag_pos = pos;
-		m_window.InvalidateRect(&CRect(old_rect), FALSE);
-		m_window.InvalidateRect(&CRect(new_rect), FALSE);
+
+		{
+			CRect rect(old_rect);
+
+			m_window.InvalidateRect(&rect, FALSE);
+			rect = new_rect;
+			m_window.InvalidateRect(&rect, FALSE);
+		}
+
 		m_window.UpdateWindow();
 	}
 	return get_drop_effect(key_state);

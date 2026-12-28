@@ -9070,6 +9070,8 @@ rva	size	kind	name	unit	evidence
 0x1bd8d0	0x20	function	_$E216	editor_windmill	body
 0x1bd8f0	0xb	function	??_Et_editor_windmill@@$4PPPPPPPM@CA@AEPAXI@Z	-	referent
 0x1bd900	0x8	function	?clone@t_editor_windmill@@$4PPPPPPPM@A@BE?AV?$auto_ptr@Vt_abstract_adv_object@@@std@@XZ	-	referent
+0x1bd910	0x15	function	_$E217	elevation_tool_options_dialog	body
+0x1bd930	0xa	function	_$E231	elevation_tool_options_dialog	referent
 0x1bd950	0x20	function	??_Gt_elevation_tool_options_dialog_client@@UAEPAXI@Z	-	referent
 0x1bdb50	0x1e	function	??_GCSliderCtrl@@UAEPAXI@Z	-	referent
 0x1bdb70	0x1e	function	??_Gt_elevation_tool_options_dialog@@UAEPAXI@Z	-	referent
@@ -9077,6 +9079,8 @@ rva	size	kind	name	unit	evidence
 0x1bdcf0	0x6b	function	??1t_elevation_tool_options_dialog@@UAE@XZ	-	body
 0x1bdf00	0x20	function	_$E218	elevation_tool_options_dialog	body
 0x1bdf00	0x20	function	_$E225	elevation_tool_options_dialog	body
+0x1bdf00	0x20	function	_$E240	elevation_tool_options_dialog	body
+0x1bdf20	0x3f	function	_$E250	elevation_tool_options_dialog	body
 0x1be100	0x1e	function	??_Gt_enter_string_dialog@?%c:\work\campaign_editor\enter_string.cpp@@UAEPAXI@Z	-	referent
 0x1be120	0x8b	function	??1t_enter_string_dialog@?%c:\work\campaign_editor\enter_string.cpp@@UAE@XZ	-	body
 0x1bec30	0x20	function	_$E218	enter_string	body
@@ -9548,6 +9552,7 @@ rva	size	kind	name	unit	evidence
 0x1e3f90	0x14c	function	?get_terrain_texture@draw_terrain_details@@YIABVt_adventure_tile_texture@@Vt_draw_terrain_map_adapter@t_impl@t_map_renderer@@W4t_terrain_type@@HABUt_level_map_point_2d@@ABUt_map_point_2d@@AAPBG@Z	-	body
 0x1e40e0	0x128	function	?get_road_texture@draw_terrain_details@@YIABVt_adventure_tile_texture@@Vt_draw_terrain_map_adapter@t_impl@t_map_renderer@@W4t_road_type@@ABUt_level_map_point_2d@@ABUt_map_point_2d@@AAPBG@Z	-	body
 0x1e4210	0x8	function	??_Et_shroud_bitmap@?%c:\work\campaign_editor\map_renderer.cpp@@WBE@AEPAXI@Z	-	referent
+0x1e5ad0	0x40	function	??0t_initializer@map_window_details@@QAE@XZ	-	referent
 0x1f0280	0x36	function	??1?$t_shared_ptr@V?$basic_filebuf@DU?$char_traits@D@std@@@std@@@@QAE@XZ	-	body
 0x1f0280	0x36	function	??1?$t_shared_ptr@V?$basic_streambuf@DU?$char_traits@D@std@@@std@@@@QAE@XZ	-	body
 0x1f0280	0x36	function	??1?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@QAE@XZ	-	body
@@ -21109,6 +21114,8 @@ rva	size	kind	name	unit	evidence
 0x43b5f0	0x0	data	_k_random_registration	editor_weekly_material_generator	referent
 0x43b5f8	0x0	data	_k_registration	editor_weekly_material_generator	referent
 0x43b600	0x0	data	_k_registration	editor_windmill	referent
+0x43b610	0x0	data	_k_tile_size	elevation_tool_options_dialog	referent
+0x43b618	0x0	data	_s_initializer	elevation_tool_options_dialog	referent
 0x43b620	0x0	data	_?$S207@?1??find_escaped_character@@YIIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z@4EA	escape_sequences	referent
 0x43b624	0x0	data	_?escaped_characters@?1??find_escaped_character@@YIIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z@4ABV23@B	escape_sequences	referent
 0x43b628	0x0	data	_?characters@?1??get_escaped_characters@@YIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@4V23@A	escape_sequences	referent

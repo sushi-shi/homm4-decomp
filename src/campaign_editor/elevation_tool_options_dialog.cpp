@@ -3,6 +3,7 @@
 #include "elevation_tool_options_dialog.h"
 
 #include "constructor_failure.h"
+#include "map_window.h"
 #include "resource.h"
 
 namespace

@@ -3,7 +3,11 @@
 //
 // Evidence: the type information has t_editor_global_event with its four instances and their
 // traits, the two bases, and the filter through its error. edit_global_event is a proven name of a
-// file, so this one is named after the template. The names of the members are ours.
+// file, so this one is named after the template. The names of the members are ours. The bases have
+// an operator= and the template has none: the one that the lists of events call, 0x004fab90 for the
+// timed ones, copies the base and nothing of the template. That the filter and the placed events
+// have a written copy constructor, as the filter of the ownable events, shows in what this function
+// and that of the placed ones, 0x004f7120, copy inline.
 #ifndef EDITOR_GLOBAL_EVENT_H
 #define EDITOR_GLOBAL_EVENT_H
 
@@ -35,6 +39,10 @@ public:
 		m_player_types.set();
 	}
 	t_editor_global_player_filtered_event(std::streambuf& stream, int version);
+	t_editor_global_player_filtered_event(t_editor_global_player_filtered_event const& other)
+		: m_players(other.m_players), m_player_types(other.m_player_types)
+	{
+	}
 	~t_editor_global_player_filtered_event()
 	{
 	}
@@ -76,6 +84,12 @@ public:
 	}
 	t_editor_global_timed_event_base(std::streambuf& stream, int version);
 
+	t_editor_global_timed_event_base const& operator=(t_editor_global_timed_event_base const& other)
+	{
+		t_editor_global_timed_event_base(other).swap(*this);
+		return *this;
+	}
+
 	bool read(std::streambuf& stream, int version);
 	void swap(t_editor_global_timed_event_base& other)
 	{
@@ -93,6 +107,16 @@ class t_editor_global_placed_event_base : public t_editor_discrete_event,
 public:
 	t_editor_global_placed_event_base();
 	t_editor_global_placed_event_base(std::streambuf& stream, int version);
+	t_editor_global_placed_event_base(t_editor_global_placed_event_base const& other)
+		: t_editor_discrete_event(other), t_editor_global_player_filtered_event(other), t_editor_named_event(other)
+	{
+	}
+
+	t_editor_global_placed_event_base const& operator=(t_editor_global_placed_event_base const& other)
+	{
+		t_editor_global_placed_event_base(other).swap(*this);
+		return *this;
+	}
 
 	bool read(std::streambuf& stream, int version);
 	void swap(t_editor_global_placed_event_base& other)

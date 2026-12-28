@@ -18039,6 +18039,7 @@ rva	size	kind	name	unit	evidence
 0x347744	0x0	data	?k_terrain_type_overlapped_array@?1??is_terrain_type_overlapped@draw_terrain_details@@YI_NW4t_terrain_type@@@Z@4QB_NB	-	referent
 0x347758	0x0	data	_k_sizes	map_sizes	referent
 0x347770	0x0	data	_k_e	map_window	referent
+0x347778	0x0	data	_k_elevation_brush_sizes	map_window	referent
 0x347788	0x0	data	?messageMap@t_map_window@@1UAFX_MSGMAP@@B	-	referent
 0x347790	0x0	data	?_messageEntries@t_map_window@@0QBUAFX_MSGMAP_ENTRY@@B	-	referent
 0x347a7c	0x0	data	??_7t_drop_target@map_window_details@@6B@	-	referent
@@ -18049,6 +18050,7 @@ rva	size	kind	name	unit	evidence
 0x347bb4	0x0	data	??_7t_impl@t_map_window@@6Bt_map_renderer_client@@@	-	referent
 0x347bc4	0x0	data	??_7t_impl@t_map_window@@6Bt_idle_processor@@@	-	referent
 0x347bd0	0x0	data	??_7t_map_renderer_client@@6B@	-	referent
+0x347bdc	0x0	data	?k_distances@?1??get_max_elevation_distance_value@?%c:\work\campaign_editor\map_window.cpp@@YIHXZ@4QBHB	-	referent
 0x347bfc	0x0	data	??_7?$t_constructor_failure@Vt_map_window@@Vruntime_error@std@@@@6B@	-	referent
 0x347c0c	0x0	data	??_7t_map_window@@6Bt_minimization_noticer@@@	-	referent
 0x347c18	0x0	data	??_7t_map_window@@6BCWnd@@@	-	referent

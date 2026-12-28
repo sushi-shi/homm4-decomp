@@ -1707,7 +1707,9 @@ void t_map_window::t_impl::drag_elevation(int y)
 
 		if (cell.new_height != cell.height)
 		{
-			height_map.insert(t_height_map::value_type(point, cell.new_height));
+			t_height_map::value_type change(point, cell.new_height);
+
+			height_map.insert(change);
 			cell.height = cell.new_height;
 		}
 		cell.is_open = false;
@@ -1745,9 +1747,7 @@ void t_map_window::t_impl::drag_elevation(int y)
 			else
 			{
 				neighbor_height = height - max_rise;
-				if (m_height_change < 0)
-					neighbor_height = -neighbor_height;
-				neighbor_cell.new_height = neighbor_height;
+				neighbor_cell.new_height = m_height_change < 0 ? -neighbor_height : neighbor_height;
 				if (neighbor_cell.heap_index == -1)
 					heap.push(neighbor);
 				else

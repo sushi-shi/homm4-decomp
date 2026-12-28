@@ -2519,6 +2519,7 @@ rva	size	kind	name	unit	evidence
 0x6d670	0x10	function	??0?$basic_ios@DU?$char_traits@D@std@@@std@@IAE@XZ	-	referent
 0x6d680	0x28	function	??0?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@QAE@ABU?$less@H@1@_NABV?$allocator@H@1@@Z	-	referent
 0x6d6b0	0x97	function	?clear@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@QAEXXZ	-	referent
+0x6d750	0x17e	function	?insert@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@PAV32@ABV32@@Z	-	body
 0x6d750	0x17e	function	?insert@?$vector@Vt_table_row@@V?$allocator@Vt_table_row@@@std@@@std@@QAEPAVt_table_row@@PAV3@ABV3@@Z	-	body
 0x6d8d0	0xe6	function	?_Copy@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IUt_string_insensitive_less@@V?$allocator@I@2@@2@Ut_string_insensitive_less@@V?$allocator@I@2@@std@@IAEXABV12@@Z	-	referent
 0x6d9c0	0x143	function	?pop_back@?$deque@Vt_editor_adventure_map@@V?$allocator@Vt_editor_adventure_map@@@std@@@std@@QAEXXZ	-	body
@@ -2538,6 +2539,7 @@ rva	size	kind	name	unit	evidence
 0x6e140	0x91	function	?_Init@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@IAEXXZ	-	referent
 0x6e1e0	0x86	function	?_Copy@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IUt_string_insensitive_less@@V?$allocator@I@2@@2@Ut_string_insensitive_less@@V?$allocator@I@2@@std@@IAEPAU_Node@12@PAU312@0@Z	-	referent
 0x6e270	0xa4	function	?_Add@const_iterator@?$deque@V?$t_shared_ptr@Vt_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@@@V?$allocator@V?$t_shared_ptr@Vt_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@@@@std@@@std@@IAEXH@Z	-	body
+0x6e320	0x28	function	?_Ufill@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@IABV32@@Z	-	body
 0x6e320	0x28	function	?_Ufill@?$vector@Vt_string_map@?%c:\work\campaign_editor\adv_object_strings.cpp@@V?$allocator@Vt_string_map@?%c:\work\campaign_editor\adv_object_strings.cpp@@@std@@@std@@IAEXPAVt_string_map@?%c:\work\campaign_editor\adv_object_strings.cpp@@IABV34@@Z	-	body
 0x6e320	0x28	function	?_Ufill@?$vector@Vt_table_row@@V?$allocator@Vt_table_row@@@std@@@std@@IAEXPAVt_table_row@@IABV3@@Z	-	body
 0x6e350	0x22	function	??0const_iterator@?$deque@Vt_editor_adventure_map@@V?$allocator@Vt_editor_adventure_map@@@std@@@std@@QAE@PAVt_editor_adventure_map@@PAPAV3@@Z	-	body
@@ -2570,8 +2572,8 @@ rva	size	kind	name	unit	evidence
 0x6f4d0	0x8e	function	?copy@std@@YI?AViterator@?$deque@Vt_editor_adventure_map@@V?$allocator@Vt_editor_adventure_map@@@std@@@1@V231@00@Z	-	body
 0x6f560	0x103	function	?copy@std@@YI?AViterator@?$deque@V?$t_shared_ptr@Vt_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@@@V?$allocator@V?$t_shared_ptr@Vt_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@@@@std@@@1@V231@00@Z	-	body
 0x6f670	0x41	function	?_Construct@std@@YIXPAVt_editor_adventure_map@@ABV2@@Z	-	referent
-0x6f6c0	0x144	function	?fill@std@@YIXPAVt_table_row@@0ABV2@@Z	-	referent
-0x6f810	0x158	function	?copy_backward@std@@YIPAVt_table_row@@PAV2@00@Z	-	referent
+0x6f6c0	0x144	function	?fill@std@@YIXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@0ABV21@@Z	-	body
+0x6f810	0x158	function	?copy_backward@std@@YIPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@PAV21@00@Z	-	body
 0x6f970	0x83	function	?fill@std@@YIXPAV?$t_shared_ptr@Vt_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@@@0ABV2@@Z	-	body
 0x6f970	0x83	function	?fill@std@@YIXPAV?$t_shared_ptr@Vt_editor_script_action@@@@0ABV2@@Z	-	body
 0x6fa00	0x91	function	?copy_backward@std@@YIPAV?$t_shared_ptr@Vt_action@t_multi_scenario_body_impl@?%c:\work\campaign_editor\campaign_doc.cpp@@@@PAV2@00@Z	-	body
@@ -2619,7 +2621,9 @@ rva	size	kind	name	unit	evidence
 0x6ff70	0x3f	function	_$E287	campaign_doc	body
 0x6ffb0	0x52	function	?_Lower_bound@std@@YIPBUt_map_point_2d@@PBU2@0ABU2@U?$less@Ut_map_point_2d@@@1@PAH@Z	-	body
 0x70010	0x5	function	??_9@$BEI@AE	-	referent
+0x70020	0x5	function	??_9@$BCI@AE	-	referent
 0x70030	0x5	function	??_9@$BDA@AE	-	referent
+0x70040	0x5	function	??_9@$BDE@AE	-	referent
 0x70050	0x8	function	??_E?$t_add_2nd_handler_1@AAUt_place_object_callback_params@@H@@W7AEPAXI@Z	-	referent
 0x70060	0x8	function	??_E?$t_handler_base_2@AAUt_place_object_callback_params@@H@@W7AEPAXI@Z	-	referent
 0x70070	0x8	function	??_E?$t_bound_handler_3@Vt_impl@t_campaign_doc_body@@AAUt_place_object_callback_params@@HAAVt_editor_adventure_map@@@@W7AEPAXI@Z	-	referent

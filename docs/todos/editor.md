@@ -23,7 +23,7 @@ files as the game.
 | `editor_script_action_subtypes` | 269 / 269 |
 | `create_script_expression` | 782 / 782 |
 | `create_script_action` | 855 / 855 |
-| `campaign_doc` | 301 / 313 |
+| `campaign_doc` | 310 / 313 |
 | `rock_terrain` | 51 / 51 |
 | `map_window` | 233 / 238 |
 | `adv_object_listing_window_base` | 201 / 205 |

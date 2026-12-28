@@ -792,33 +792,26 @@ namespace
 		}
 	}
 
-	inline void add_player(t_editor_adventure_map& map, t_editor_adv_object const& object)
+	inline t_editor_abstract_playable_adv_object const* get_playable(t_editor_adv_object const* object)
 	{
 		t_editor_abstract_playable_adv_object const* playable =
-			dynamic_cast<t_editor_abstract_playable_adv_object const*>(&object);
+			dynamic_cast<t_editor_abstract_playable_adv_object const*>(object);
 
-		if (playable != 0 && playable->is_playable())
-		{
-			t_player_color color = playable->get_owner();
-
-			if (color != k_player_gray && !map.is_player_present(color))
-				map.add_player(color);
-		}
+		return playable != 0 && playable->is_playable() ? playable : 0;
 	}
 
-	inline void remove_player(t_editor_adventure_map& map, t_editor_adv_object const& object)
+	inline void add_player(t_editor_adventure_map& map, t_player_color color)
 	{
-		t_editor_abstract_playable_adv_object const* playable =
-			dynamic_cast<t_editor_abstract_playable_adv_object const*>(&object);
+		if (color != k_player_gray && !map.is_player_present(color))
+			map.add_player(color);
+	}
 
-		if (playable != 0 && playable->is_playable())
-		{
-			t_player_color color = playable->get_owner();
+	inline void remove_player(t_editor_adventure_map& map, t_player_color color)
+	{
+		t_editor_adventure_map const& source = map;
 
-			if (color != k_player_gray
-			    && !static_cast<t_editor_adventure_map const&>(map).get_player_info(color).has_objects())
-				map.remove_player(color);
-		}
+		if (color != k_player_gray && !source.get_player_info(color).has_objects())
+			map.remove_player(color);
 	}
 
 	VA(0x00463a60, 0x14b)
@@ -834,16 +827,21 @@ namespace
 			else
 				take_out_of_boat(*army);
 		}
-		add_player(map, *object);
+		t_editor_abstract_playable_adv_object const* playable = get_playable(object.get());
+
+		if (playable != 0)
+			add_player(map, playable->get_owner());
 		return map.place_object(object, pos);
 	}
 
 	VA(0x00463bb0, 0xbc)
 	std::auto_ptr<t_editor_adv_object> remove_map_object(t_editor_adventure_map& map, int id)
 	{
-		std::auto_ptr<t_editor_adv_object> object(map.remove_object(id));
+		std::auto_ptr<t_editor_adv_object>           object(map.remove_object(id));
+		t_editor_abstract_playable_adv_object const* playable = get_playable(object.get());
 
-		remove_player(map, *object);
+		if (playable != 0)
+			remove_player(map, playable->get_owner());
 		return object;
 	}
 
@@ -857,9 +855,15 @@ namespace
 	std::auto_ptr<t_editor_adv_object> replace_object(t_editor_adventure_map& map, int id,
 	                                                std::auto_ptr<t_editor_adv_object> object)
 	{
-		add_player(map, *object);
+		t_editor_abstract_playable_adv_object const* playable = get_playable(object.get());
+
+		if (playable != 0)
+			add_player(map, playable->get_owner());
+
 		object = map.replace_object(id, object);
-		remove_player(map, *object);
+		playable = get_playable(object.get());
+		if (playable != 0)
+			remove_player(map, playable->get_owner());
 		return object;
 	}
 
@@ -1916,9 +1920,8 @@ void t_campaign_doc_body::set_num_levels(int map_id, int num_levels)
 		}
 		if (map.has_obstacle_area())
 		{
-			t_level_map_point_2d point;
+			t_level_map_point_2d point(0, 0, 1);
 
-			point.level = 1;
 			for (point.row = 0; !obstacle_area_changed && point.row < map.get_size(); ++point.row)
 			{
 				int start = map.get_row_start(point.row);
@@ -2818,7 +2821,7 @@ void t_multi_scenario_campaign_doc_body::edit_campaign_properties(CWnd* parent)
 	{
 		bool name_changed = name != impl.m_campaign.get_name();
 		bool description_changed = description != impl.m_campaign.get_description();
-		bool choice_changed = !(choice == impl.m_campaign.get_choice());
+		bool choice_changed = choice != impl.m_campaign.get_choice();
 		bool carryout_changed = has_carryout != impl.m_campaign.has_carryout();
 		bool carryin_changed = false;
 
@@ -3157,7 +3160,7 @@ void t_multi_scenario_campaign_doc_body::import_text(std::istream& stream)
 					choice.set_custom_text(color, name, biography);
 				}
 			}
-			if (!(choice == original))
+			if (choice != original)
 			{
 				std::auto_ptr<t_impl::t_action> change(new t_impl::t_set_position_choice_action(choice));
 
@@ -3165,12 +3168,13 @@ void t_multi_scenario_campaign_doc_body::import_text(std::istream& stream)
 			}
 		}
 		int count = impl.m_campaign.get_map_count();
+		int i;
 
-		for (int i = 0; i < count; ++i)
+		for (i = 0; i < count; ++i)
 		{
 			t_text_tag map_tag = make_text_tag(format_string("%i", i), tag);
 			int id = impl.m_campaign.get_map_id(i);
-			t_editor_adventure_map map(impl.m_campaign.get_map(id));
+			t_editor_adventure_map map = impl.m_campaign.get_map(id);
 
 			map.import_text(stream, map_tag);
 			std::auto_ptr<t_impl::t_action> change(new t_impl::t_replace_map_action(id, map));

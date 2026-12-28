@@ -82,4 +82,11 @@ private:
 
 bool operator==(t_campaign_position_choice const& left, t_campaign_position_choice const& right);
 
+// Evidence: the two comparisons in the campaign editor fit a call through
+// operator!=. The debug map has no name for the inline function.
+inline bool operator!=(t_campaign_position_choice const& left, t_campaign_position_choice const& right)
+{
+	return !(left == right);
+}
+
 #endif

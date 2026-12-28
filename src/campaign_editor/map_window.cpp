@@ -827,7 +827,7 @@ namespace
 			{
 				t_screen_rect rect = result->object->get_rect();
 
-				result->offset = t_screen_point(rect.left + rect.right, rect.top + rect.bottom) / 2;
+				result->offset = t_screen_point(rect.right + rect.left, rect.bottom + rect.top) / 2;
 			}
 		}
 		catch (t_streambuf_read_failure const&)

@@ -2,7 +2,6 @@
 
 #include "editor_adv_object_visitor.h"
 
-
 // A visitor that does not tell the two apart takes an object that it may change as one that it
 // may not.
 
@@ -304,4 +303,260 @@ bool t_editor_adv_object_visitor::visit(t_editor_windmill& object)
 bool t_editor_adv_object_visitor::visit(t_editor_witchs_hut& object)
 {
 	return visit(static_cast<t_editor_witchs_hut const&>(object));
+}
+
+// An object that the visitor leaves alone goes on to offer its base class.
+//
+// Evidence: all fifty const slots point to one body, just after the mutable overloads.
+// The two sets stand together here as in the game's t_combat_object_visitor. The label
+// uses the first slot of the table.
+bool t_editor_adv_object_visitor::visit(t_editor_adv_actor const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_adv_artifact const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_adv_object const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_adv_spell_artifact const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_army const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_beastmasters_hut const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_carryover_hero const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_coliseum const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_conservatory const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_creature_dwelling const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_deletion_marker const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_garrisoned_adv_object const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_gateway const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_library const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_lighthouse const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_magic_university const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_obelisk const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_obelisk_marker const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_outpost const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_ownable_garrisoned_adv_object const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_placed_event_trigger const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_prison const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_quest_gate const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_quest_guard const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_quest_origin_site const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_quest_site const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_random_altar const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_random_conservatory const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_random_creature_dwelling const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_random_monster const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_random_random_monster const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_random_shrine const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_random_temple const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_random_town const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_random_weekly_material_generator const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_rock_terrain_wall const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_school_of_magic const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_school_of_war const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_seers_hut const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_shipyard const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_shrine const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_sign const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_stationary_adv_object const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_system_adv_object const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_town const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_war_college const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_war_institute const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_weekly_material_generator const&)
+{
+	return false;
+}
+
+bool t_editor_adv_object_visitor::visit(t_editor_windmill const&)
+{
+	return false;
+}
+
+VA(0x00544500, 0x5)
+bool t_editor_adv_object_visitor::visit(t_editor_witchs_hut const&)
+{
+	return false;
 }

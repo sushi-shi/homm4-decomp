@@ -8249,7 +8249,6 @@ rva	size	kind	name	unit	evidence
 0x144500	0x5	function	?visit@t_editor_adv_object_visitor@@UAE_NABVt_editor_war_institute@@@Z	-	referent
 0x144500	0x5	function	?visit@t_editor_adv_object_visitor@@UAE_NABVt_editor_weekly_material_generator@@@Z	-	referent
 0x144500	0x5	function	?visit@t_editor_adv_object_visitor@@UAE_NABVt_editor_windmill@@@Z	-	referent
-0x144500	0x5	function	?visit@t_editor_adv_object_visitor@@UAE_NABVt_editor_witchs_hut@@@Z	-	referent
 0x144510	0x1d	function	_$E218	editor_adv_spell_artifact	body
 0x144530	0xa	function	_$E216	editor_adv_spell_artifact	referent
 0x144540	0x43	function	??1?$t_editor_adv_object_type_registration@Vt_editor_adv_spell_artifact@@@@QAE@XZ	-	referent

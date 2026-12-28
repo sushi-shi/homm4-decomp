@@ -62,3 +62,4 @@ rva	kind	unit	name
 0x3567f4	data	-	?s_splitter_height@SECDockBar@@2HB
 0x3567f0	data	-	?s_splitter_width@SECDockBar@@2HB
 0x28c72e	function	-	?sec_reposition_window@@YGXPAUAFX_SIZEPARENTPARAMS@@PAUHWND__@@PBUtagRECT@@I@Z
+0x70430	function	campaign_editor	?GetMessageMap@t_splash_window@?%C:\Work\campaign_editor\campaign_editor.cpp662722188@@MBEPBUAFX_MSGMAP@@XZ

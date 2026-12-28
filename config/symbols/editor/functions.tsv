@@ -2260,8 +2260,8 @@ rva	tier	kind	unit	name	proof
 0x706e0	C	inline	campaign_editor	?$t_constructor_failure@Vt_splash_window@`campaign_editor`@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
 0x70840	-	ordinary	campaign_editor	-	-
 0x70850	B	ordinary	campaign_editor	t_splash_window@`campaign_editor`::on_paint	message map: WM_PAINT; the name is ours
-0x709c0	B	inline	campaign_editor	std::runtime_error::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x70cc0	B	inline	campaign_editor	?$t_pointer_cache@Vt_string_table::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x709c0	-	ordinary	campaign_editor	-	-
+0x70cc0	-	ordinary	campaign_editor	-	-
 0x71200	B	inline	campaign_editor	??1t_string_table@@QAE@XZ	shared with the game: the same code as its function
 0x71260	-	ordinary	campaign_editor	-	-
 0x71490	A	ordinary	campaign_editor	t_campaign_editor_app::GetMessageMap	type information: slot 10 of the table, CWinApp's GetMessageMap by MFC's table

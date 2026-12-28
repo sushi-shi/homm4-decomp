@@ -15,7 +15,6 @@ class t_campaign_editor_app : public CWinApp
 {
 public:
 	t_campaign_editor_app();
-	virtual ~t_campaign_editor_app();
 
 	t_main_frame* get_main_frame() const
 	{

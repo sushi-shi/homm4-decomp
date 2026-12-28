@@ -4,6 +4,14 @@
 #ifndef RESOURCE_H
 #define RESOURCE_H
 
+// The icon, the menu, the toolbar, the keys and the title of the main window, and those of a window
+// with a campaign.
+#define IDR_MAINFRAME                                128
+#define IDR_CAMPAIGN                                 129
+
+// Texts.
+#define IDS_FATAL_ERROR                              61216
+
 // The three states of a check box in t_disabled_check_listbox.
 #define IDI_CHECK_NONE                               277
 #define IDI_CHECK_LISTBOX_UNCHECKED                  278
@@ -19,6 +27,7 @@
 
 // Dialogs, and the controls that the sources name. Developer Studio counts them on by itself, so a
 // number can belong to controls of several dialogs.
+#define IDD_ABOUTBOX                                 100
 #define IDD_NEW_CAMPAIGN                             252
 #define IDD_TERRAIN_TOOL                             255
 #define IDD_ELEVATION_TOOL                           256

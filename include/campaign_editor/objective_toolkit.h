@@ -329,6 +329,8 @@ public:
 };
 
 class SECMenuBar;
+class SECStatusBar;
+class SECToolBarManager;
 
 class SECMDIFrameWnd : public CMDIFrameWnd
 {

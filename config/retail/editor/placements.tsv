@@ -6426,6 +6426,7 @@ rva	size	kind	name	unit	evidence
 0xd1a20	0x3	function	?_Destroy@?$vector@Ut_char_ptr_pair@@V?$allocator@Ut_char_ptr_pair@@@std@@@std@@IAEXPAUt_char_ptr_pair@@0@Z	-	referent
 0xd1a20	0x3	function	?_Destroy@?$vector@Ut_int_pixel@?%c:\work\campaign_editor\scale_bitmap.cpp@@V?$allocator@Ut_int_pixel@?%c:\work\campaign_editor\scale_bitmap.cpp@@@std@@@std@@IAEXPAUt_int_pixel@?%c:\work\campaign_editor\scale_bitmap.cpp@@0@Z	-	referent
 0xd1a20	0x3	function	?_Destroy@?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@IAEXPAUt_isometric_map_row_data@@0@Z	-	referent
+0xd1a20	0x3	function	?_Destroy@?$vector@Ut_limits@?%c:\work\campaign_editor\map_window.cpp@@V?$allocator@Ut_limits@?%c:\work\campaign_editor\map_window.cpp@@@std@@@std@@IAEXPAUt_limits@?%c:\work\campaign_editor\map_window.cpp@@0@Z	-	referent
 0xd1a20	0x3	function	?_Destroy@?$vector@Ut_map_margin_point_heights@t_internal_map_data@map_renderer_details@@V?$allocator@Ut_map_margin_point_heights@t_internal_map_data@map_renderer_details@@@std@@@std@@IAEXPAUt_map_margin_point_heights@t_internal_map_data@map_renderer_details@@0@Z	-	referent
 0xd1a20	0x3	function	?_Destroy@?$vector@Ut_map_point_2d@@V?$allocator@Ut_map_point_2d@@@std@@@std@@IAEXPAUt_map_point_2d@@0@Z	-	referent
 0xd1a20	0x3	function	?_Destroy@?$vector@Ut_object_subimage_info@t_adventure_map_view_cell@@V?$allocator@Ut_object_subimage_info@t_adventure_map_view_cell@@@std@@@std@@IAEXPAUt_object_subimage_info@t_adventure_map_view_cell@@0@Z	-	referent
@@ -18051,6 +18052,7 @@ rva	size	kind	name	unit	evidence
 0x347bc4	0x0	data	??_7t_impl@t_map_window@@6Bt_idle_processor@@@	-	referent
 0x347bd0	0x0	data	??_7t_map_renderer_client@@6B@	-	referent
 0x347bdc	0x0	data	?k_distances@?1??get_max_elevation_distance_value@?%c:\work\campaign_editor\map_window.cpp@@YIHXZ@4QBHB	-	referent
+0x347bf0	0x0	data	__real@8@3fffc000000000000000	-	referent
 0x347bfc	0x0	data	??_7?$t_constructor_failure@Vt_map_window@@Vruntime_error@std@@@@6B@	-	referent
 0x347c0c	0x0	data	??_7t_map_window@@6Bt_minimization_noticer@@@	-	referent
 0x347c18	0x0	data	??_7t_map_window@@6BCWnd@@@	-	referent

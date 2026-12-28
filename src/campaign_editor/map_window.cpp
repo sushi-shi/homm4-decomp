@@ -2441,10 +2441,10 @@ namespace
 	class t_limit_map
 	{
 	public:
-		t_limit_map(t_map_point_2d const& center, int distance)
-			: m_start(center.row - distance, center.column - distance)
-			, m_width(distance * 2 + 1)
-			, m_limits(m_width * m_width)
+		t_limit_map(t_map_point_2d start, int width)
+			: m_start(start)
+			, m_width(width)
+			, m_limits(width * width)
 		{
 		}
 
@@ -2526,34 +2526,42 @@ namespace
 VA(0x005ea920, 0xbdb)
 void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 {
-	int            level = m_renderer->get_view_level();
-	t_map_point_2d subtile;
+	int level = m_renderer->get_view_level();
 
 	m_window.SetCapture();
 	m_is_dragging = true;
+
+	t_map_point_2d subtile;
+
 	m_renderer->subtile_hit_test(m_renderer->clamp_to_map(point), subtile);
-	m_elevation_center = (subtile + t_map_point_2d(k_subtile_count, k_subtile_count) / 2) >> k_subtile_shift;
+
+	t_map_point_2d tile_size(k_subtile_count, k_subtile_count);
+	t_map_point_2d center_subtile(subtile + tile_size / 2);
+
+	m_elevation_center = center_subtile >> k_subtile_shift;
 	m_elevation_start_y = point.y;
 	m_height_change = 0;
 	m_doc_body.begin_change(m_map_id);
 	if (s_max_elevation_distance == k_unlimited_elevation_distance)
 		return;
 
-	int                                               max_distance = get_max_elevation_distance_value();
-	t_limit_map                                       limit_map(m_elevation_center, max_distance);
+	int         max_distance = get_max_elevation_distance_value();
+	t_limit_map limit_map(m_elevation_center - t_map_point_2d(max_distance, max_distance),
+	                      max_distance * 2 + 1);
+
 	t_maximum_functor                                 maximum_functor(limit_map);
 	t_indexed_heap<t_map_point_2d, t_maximum_functor> maximum_heap(maximum_functor);
 	t_minimum_functor                                 minimum_functor(limit_map);
 	t_indexed_heap<t_map_point_2d, t_minimum_functor> minimum_heap(minimum_functor);
 	t_map_point_2d                                    offset;
-	int                                               direction;
+	t_direction                                       direction;
 
 	// The corners at the edge are bound to the ground outside.
 	for (offset.column = -max_distance; offset.column <= max_distance; offset.column++)
 	{
 		for (offset.row = -max_distance; offset.row <= max_distance; offset.row++)
 		{
-			t_map_point_2d vertex = m_elevation_center + offset;
+			t_map_point_2d vertex(m_elevation_center + offset);
 
 			if (!m_adventure_map.is_vertex_valid(vertex))
 				continue;
@@ -2562,30 +2570,40 @@ void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 
 			if (distance > max_distance || distance <= max_distance - 1.5)
 				continue;
-			for (direction = 0; direction < k_direction_count; direction++)
-			{
-				t_map_point_2d const& direction_offset = get_direction_offset(t_direction(direction));
 
-				if (m_adventure_map.is_vertex_valid(vertex + direction_offset)
+			bool edge = false;
+
+			for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
+			{
+				t_map_point_2d direction_offset = get_direction_offset(direction);
+				t_map_point_2d neighbor(vertex + direction_offset);
+
+				if (m_adventure_map.is_vertex_valid(neighbor)
 				    && get_distance(offset + direction_offset) > max_distance)
+				{
+					edge = true;
 					break;
+				}
 			}
-			if (direction == k_direction_count)
+			if (!edge)
 				continue;
 
 			int maximum = 255;
 			int minimum = 0;
 
-			for (direction = 0; direction < k_direction_count; direction++)
+			for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 			{
-				t_map_point_2d const& direction_offset = get_direction_offset(t_direction(direction));
-				t_map_point_2d        neighbor = vertex + direction_offset;
+				t_map_point_2d direction_offset = get_direction_offset(direction);
+				t_map_point_2d neighbor = vertex + direction_offset;
 
-				if (!m_adventure_map.is_vertex_valid(neighbor) || get_distance(offset + direction_offset) <= max_distance)
+				if (!m_adventure_map.is_vertex_valid(neighbor)
+				    || get_distance(offset + direction_offset) <= max_distance)
 					continue;
 
-				int height = m_adventure_map.get_const_tile_vertex(t_level_map_point_2d(neighbor, level)).get_height();
-				int max_rise = get_max_rise(m_adventure_map, t_level_map_point_2d(vertex, level), direction);
+				t_level_map_point_2d neighbor_location(neighbor, level);
+				int                  height = m_adventure_map.get_const_tile_vertex(neighbor_location).get_height();
+				t_level_map_point_2d location(vertex, level);
+				int                  max_rise = get_max_rise(m_adventure_map, location, direction);
 
 				if (maximum > height + max_rise)
 					maximum = height + max_rise;
@@ -2603,7 +2621,8 @@ void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 	}
 	if (maximum_heap.empty())
 	{
-		int            center = m_adventure_map.get_size() / 2;
+		int            size = m_adventure_map.get_size();
+		int            center = size / 2;
 		t_map_point_2d vertex(center, center);
 
 		maximum_heap.push(vertex);
@@ -2615,23 +2634,32 @@ void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 
 		maximum_heap.pop();
 
-		t_limit&       limit = limit_map.get(vertex).maximum;
+		t_limit& limit = limit_map.get_maximum(vertex);
+		t_cell&  cell = m_cells.get(t_level_map_point_2d(vertex, 0));
 
-		m_cells.get(vertex).maximum = limit.height;
+		cell.maximum = limit.height;
 		limit.is_open = false;
-		for (direction = 0; direction < k_direction_count; direction++)
+		for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 		{
-			t_map_point_2d neighbor = vertex + get_direction_offset(t_direction(direction));
+			t_map_point_2d direction_offset = get_direction_offset(direction);
+			t_map_point_2d neighbor(vertex + direction_offset);
 
-			if (!m_adventure_map.is_vertex_valid(neighbor) || get_distance(neighbor - m_elevation_center) > max_distance)
+			if (!m_adventure_map.is_vertex_valid(neighbor))
 				continue;
 
-			t_limit& neighbor_limit = limit_map.get(neighbor).maximum;
+			t_map_point_2d neighbor_offset = neighbor - m_elevation_center;
+			double         distance = get_distance(neighbor_offset);
+
+			if (distance > max_distance)
+				continue;
+
+			t_limit& neighbor_limit = limit_map.get_maximum(neighbor);
 
 			if (!neighbor_limit.is_open)
 				continue;
 
-			int max_rise = get_max_rise(m_adventure_map, t_level_map_point_2d(vertex, level), direction);
+			t_level_map_point_2d location(vertex, level);
+			int                  max_rise = get_max_rise(m_adventure_map, location, direction);
 
 			if (neighbor_limit.height > limit.height + max_rise)
 			{
@@ -2651,34 +2679,39 @@ void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 
 		minimum_heap.pop();
 
-		t_limit&       limit = limit_map.get(vertex).minimum;
+		t_limit& limit = limit_map.get_minimum(vertex);
+		t_cell&  cell = m_cells.get(t_level_map_point_2d(vertex, 0));
 
-		m_cells.get(vertex).minimum = limit.height;
+		cell.minimum = limit.height;
 		limit.is_open = false;
-		for (direction = 0; direction < k_direction_count; direction++)
+		for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 		{
-			t_map_point_2d neighbor = vertex + get_direction_offset(t_direction(direction));
+			t_map_point_2d direction_offset = get_direction_offset(direction);
+			t_map_point_2d neighbor(vertex + direction_offset);
 
-			if (!m_adventure_map.is_vertex_valid(neighbor) || get_distance(neighbor - m_elevation_center) > max_distance)
-				continue;
-
-			t_limit& neighbor_limit = limit_map.get(neighbor).minimum;
-
-			if (!neighbor_limit.is_open)
-				continue;
-
-			int max_rise = get_max_rise(m_adventure_map, t_level_map_point_2d(vertex, level), direction);
-
-			if (neighbor_limit.height < limit.height - max_rise)
+			if (m_adventure_map.is_vertex_valid(neighbor)
+			    && get_distance(neighbor - m_elevation_center) <= max_distance)
 			{
-				neighbor_limit.height = limit.height - max_rise;
-				if (neighbor_limit.heap_index == -1)
+				t_limit& neighbor_limit = limit_map.get_minimum(neighbor);
+
+				if (!neighbor_limit.is_open)
+					continue;
+
+				t_level_map_point_2d location(vertex, level);
+				int                  max_rise = get_max_rise(m_adventure_map, location, direction);
+				int                  height = limit.height - max_rise;
+
+				if (neighbor_limit.height < height)
+				{
+					neighbor_limit.height = height;
+					if (neighbor_limit.heap_index == -1)
+						minimum_heap.push(neighbor);
+					else
+						minimum_heap.update(neighbor);
+				}
+				else if (neighbor_limit.heap_index == -1)
 					minimum_heap.push(neighbor);
-				else
-					minimum_heap.update(neighbor);
 			}
-			else if (neighbor_limit.heap_index == -1)
-				minimum_heap.push(neighbor);
 		}
 	} while (!minimum_heap.empty());
 }

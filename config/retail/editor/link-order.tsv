@@ -87,8 +87,8 @@ create_default_army	0x97210	-	class
 create_editor_artifact	0x99010	-	class
 create_object_thumbnail	0x99f90	-	ours
 create_script_action	0x9a590	-	class
-create_script_expression	0xb56c0	-	class
-creature_traits	0xcdd70	-	name
+create_script_expression	0xb5740	-	class
+creature_traits	0xce740	-	name
 creature_type	0xd1fc0	-	name
 data_lock	0xd2320	-	name
 debug_message	0xd23a0	-	order

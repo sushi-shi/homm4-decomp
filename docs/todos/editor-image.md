@@ -41,6 +41,17 @@ The last factory refers to the constructor at `0x005b2ca0`. Compiling the overlo
 own reproduces both initializers, all four functions and the string operations in the callers
 at `0x005aa140` through `0x005aafa0`.
 
+The action dialogs extend to the start of the first ordinary function of the expression
+dialogs at `0x004b5740`. The last simple player action's deleting destructor calls
+`0x004b56c0`. The actions at `0x0049c5d0` and `0x004a3b90` use the thunk at `0x004b5720`.
+The message map of the set-variable dialog already refers to the shared thunk at
+`0x004b5730` in its entry at `0x00727834`.
+
+The expression dialogs end immediately before the initializer of the creature table at
+`0x004ce740`. The two dialog replacements call `0x004cde30` and `0x004cdea0`. The arithmetic
+constructors behind them use `0x004cdfa0`, and the message maps of the binary dialogs still
+refer to the thunk at `0x004ce730` for the button that edits the right operand.
+
 ## The link: `homm4 --image editor link`
 
 Not begun. The plan, in the order in which each step can be checked:

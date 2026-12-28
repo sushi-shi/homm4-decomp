@@ -66,6 +66,10 @@ public:
 	{
 		return m_map.end();
 	}
+	const_iterator find(t_key const& key) const
+	{
+		return m_map.find(key);
+	}
 	size_t                          erase(t_key const& key); // how many keys were found, as std::set has it
 	std::pair<const_iterator, bool> insert(t_key const& key);
 

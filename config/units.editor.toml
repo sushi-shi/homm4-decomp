@@ -361,6 +361,11 @@ source = "src/campaign_editor/create_object_thumbnail.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "create_script_expression"
+source = "src/campaign_editor/create_script_expression.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "creature_traits"
 source = "src/game/creature_traits.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

@@ -18,14 +18,9 @@
 // names of the functions and of the members are ours.
 namespace
 {
-	// Chosen for the match, not proven: the two operators. The original takes the table of the
-	// new script only after the call that gives the old one, so both are arguments of something.
+	// Evidence: the original loads the new script's table after getting the old
+	// script, as for expressions. The comparison operator is inferred.
 	inline bool operator==(t_editor_script_action const& left, t_editor_script_action const& right)
-	{
-		return left.equals(right);
-	}
-
-	inline bool operator==(t_editor_script_boolean_expression const& left, t_editor_script_boolean_expression const& right)
 	{
 		return left.equals(right);
 	}

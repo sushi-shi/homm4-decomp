@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "editor_script_expression.h"
+#include "owned_ptr.h"
 #include "script_context_type.h"
 
 class t_edit_script_context_info;
@@ -25,5 +26,11 @@ typedef t_script_expression_pane<t_editor_script_boolean_expression> t_script_bo
 std::auto_ptr<t_script_boolean_expression_pane> create_script_expression_pane(CWnd* parent, t_script_context script_context,
                                                                               t_edit_script_context_info const& context,
                                                                               t_editor_script_boolean_expression const& expression);
+
+// Returns true if the maker accepted a different expression.
+bool edit_script_expression(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+                            t_owned_ptr<t_editor_script_boolean_expression>& expression);
+bool edit_script_expression(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+                            t_owned_ptr<t_editor_script_numeric_expression>& expression);
 
 #endif

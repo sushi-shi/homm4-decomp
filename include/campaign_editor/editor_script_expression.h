@@ -68,4 +68,17 @@ protected:
 	virtual bool write_data(std::streambuf& stream) const = 0;
 }; // SIZE(t_editor_script_boolean_expression, 0x4)
 
+// Evidence: the expression editors at 0x004c1840 and 0x004c1c80 and the quest page
+// compare both operands through the virtual equality test. A direct call in the
+// editors changes the test of its result. The operator spelling is inferred.
+inline bool operator==(t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
+{
+	return left.equals(right);
+}
+
+inline bool operator==(t_editor_script_boolean_expression const& left, t_editor_script_boolean_expression const& right)
+{
+	return left.equals(right);
+}
+
 #endif

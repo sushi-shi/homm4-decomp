@@ -142,7 +142,7 @@ namespace
 
 	// The viewers may come and go while they are told, so this walks through a copy of the set.
 	template <class t_function>
-	void notify(t_viewer_set const& viewers, t_adv_object_palette& palette, t_function function)
+	void notify(t_viewer_set const& viewers, t_function function, t_adv_object_palette& palette)
 	{
 		std::vector<t_adv_object_palette_viewer*>           copy(viewers.size());
 		std::vector<t_adv_object_palette_viewer*>::iterator viewer;
@@ -264,11 +264,13 @@ void t_adv_object_palette_viewer::on_adv_object_inserted(t_adv_object_palette& p
 }
 
 VA(0x00426770, 0x3)
-void t_adv_object_palette_viewer::on_adv_object_moved(t_adv_object_palette& palette, int old_index, int new_index)
+void t_adv_object_palette_viewer::on_adv_object_moved(t_adv_object_palette& palette, int old_index,
+                                                      int new_index)
 {
 }
 
-void t_adv_object_palette_viewer::on_adv_object_removed(t_adv_object_palette& palette, t_editor_adv_object& object)
+void t_adv_object_palette_viewer::on_adv_object_removed(t_adv_object_palette& palette,
+                                                        t_editor_adv_object& object)
 {
 }
 
@@ -288,7 +290,8 @@ void t_adv_object_palette_viewer::on_destroyed(t_adv_object_palette& palette)
 {
 }
 
-void t_adv_object_palette_viewer::on_moving_adv_object(t_adv_object_palette& palette, int old_index, int new_index)
+void t_adv_object_palette_viewer::on_moving_adv_object(t_adv_object_palette& palette, int old_index,
+                                                       int new_index)
 {
 }
 
@@ -309,7 +312,7 @@ inline t_adv_object_palette::t_impl::t_impl(t_adv_object_palette& palette, std::
 inline t_adv_object_palette::t_impl::~t_impl()
 {
 	clear();
-	notify(m_viewers, m_palette, t_notification(&t_adv_object_palette_viewer::on_destroyed));
+	notify(m_viewers, t_notification(&t_adv_object_palette_viewer::on_destroyed), m_palette);
 }
 
 VA(0x00426780, 0x206)
@@ -320,7 +323,9 @@ void t_adv_object_palette::t_impl::add(std::auto_ptr<t_editor_adv_object> object
 	int index = m_objects.size();
 
 	m_objects.push_back(t_shared_ptr<t_object_node>(new t_object_node(object)));
-	notify(m_viewers, m_palette, t_index_notification<&t_adv_object_palette_viewer::on_adv_object_inserted>(index));
+	notify(m_viewers,
+	       t_index_notification<&t_adv_object_palette_viewer::on_adv_object_inserted>(index),
+	       m_palette);
 }
 
 inline void t_adv_object_palette::t_impl::add_viewer(t_adv_object_palette_viewer* viewer)
@@ -330,9 +335,9 @@ inline void t_adv_object_palette::t_impl::add_viewer(t_adv_object_palette_viewer
 
 void t_adv_object_palette::t_impl::clear()
 {
-	notify(m_viewers, m_palette, t_notification(&t_adv_object_palette_viewer::on_clearing));
+	notify(m_viewers, t_notification(&t_adv_object_palette_viewer::on_clearing), m_palette);
 	m_objects.clear();
-	notify(m_viewers, m_palette, t_notification(&t_adv_object_palette_viewer::on_cleared));
+	notify(m_viewers, t_notification(&t_adv_object_palette_viewer::on_cleared), m_palette);
 }
 
 VA(0x00426ab0, 0x1e6)
@@ -340,7 +345,9 @@ void t_adv_object_palette::t_impl::insert(int index, std::auto_ptr<t_editor_adv_
 {
 	remove_owner(object.get());
 	m_objects.insert(m_objects.begin() + index, t_shared_ptr<t_object_node>(new t_object_node(object)));
-	notify(m_viewers, m_palette, t_index_notification<&t_adv_object_palette_viewer::on_adv_object_inserted>(index));
+	notify(m_viewers,
+	       t_index_notification<&t_adv_object_palette_viewer::on_adv_object_inserted>(index),
+	       m_palette);
 }
 
 VA(0x00426ca0, 0x28b)
@@ -348,8 +355,9 @@ void t_adv_object_palette::t_impl::move(int old_index, int new_index)
 {
 	if (old_index == new_index)
 		return;
-	notify(m_viewers, m_palette,
-	       t_move_notification<&t_adv_object_palette_viewer::on_moving_adv_object>(old_index, new_index));
+	notify(m_viewers,
+	       t_move_notification<&t_adv_object_palette_viewer::on_moving_adv_object>(old_index, new_index),
+	       m_palette);
 
 	t_shared_ptr<t_object_node> object = m_objects[old_index];
 	int                         i;
@@ -365,8 +373,9 @@ void t_adv_object_palette::t_impl::move(int old_index, int new_index)
 			m_objects[i] = m_objects[i - 1];
 	}
 	m_objects[new_index] = object;
-	notify(m_viewers, m_palette,
-	       t_move_notification<&t_adv_object_palette_viewer::on_adv_object_moved>(old_index, new_index));
+	notify(m_viewers,
+	       t_move_notification<&t_adv_object_palette_viewer::on_adv_object_moved>(old_index, new_index),
+	       m_palette);
 }
 
 VA(0x00426f30, 0x382)
@@ -421,14 +430,17 @@ bool t_adv_object_palette::t_impl::read(std::streambuf& stream)
 VA(0x00427420, 0x1f2)
 std::auto_ptr<t_editor_adv_object> t_adv_object_palette::t_impl::remove(int index)
 {
-	notify(m_viewers, m_palette, t_index_notification<&t_adv_object_palette_viewer::on_removing_adv_object>(index));
+	notify(m_viewers,
+	       t_index_notification<&t_adv_object_palette_viewer::on_removing_adv_object>(index),
+	       m_palette);
 
 	t_object_list::iterator            position = m_objects.begin() + index;
 	std::auto_ptr<t_editor_adv_object> object((*position)->m_object.release());
 
 	m_objects.erase(position);
-	notify(m_viewers, m_palette,
-	       t_object_notification<&t_adv_object_palette_viewer::on_adv_object_removed>(*object));
+	notify(m_viewers,
+	       t_object_notification<&t_adv_object_palette_viewer::on_adv_object_removed>(*object),
+	       m_palette);
 	return object;
 }
 
@@ -438,16 +450,20 @@ inline void t_adv_object_palette::t_impl::remove_viewer(t_adv_object_palette_vie
 }
 
 VA(0x00427620, 0x27f)
-std::auto_ptr<t_editor_adv_object> t_adv_object_palette::t_impl::replace(int                                index,
-                                                                         std::auto_ptr<t_editor_adv_object> object)
+std::auto_ptr<t_editor_adv_object>
+t_adv_object_palette::t_impl::replace(int index, std::auto_ptr<t_editor_adv_object> object)
 {
-	notify(m_viewers, m_palette, t_index_notification<&t_adv_object_palette_viewer::on_replacing_adv_object>(index));
+	notify(m_viewers,
+	       t_index_notification<&t_adv_object_palette_viewer::on_replacing_adv_object>(index),
+	       m_palette);
 	remove_owner(object.get());
 
 	std::auto_ptr<t_editor_adv_object> old_object(m_objects[index]->m_object.release());
 
 	m_objects[index] = t_shared_ptr<t_object_node>(new t_object_node(object));
-	notify(m_viewers, m_palette, t_index_notification<&t_adv_object_palette_viewer::on_adv_object_replaced>(index));
+	notify(m_viewers,
+	       t_index_notification<&t_adv_object_palette_viewer::on_adv_object_replaced>(index),
+	       m_palette);
 	return old_object;
 }
 
@@ -565,7 +581,7 @@ void t_adv_object_palette::remove_viewer(t_adv_object_palette_viewer* viewer)
 }
 
 VA(0x00428160, 0x75)
-std::auto_ptr<t_editor_adv_object> t_adv_object_palette::replace(int                                index,
+std::auto_ptr<t_editor_adv_object> t_adv_object_palette::replace(int index,
                                                                  std::auto_ptr<t_editor_adv_object> object)
 {
 	return m_impl->replace(index, object);

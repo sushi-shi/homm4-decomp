@@ -29,6 +29,8 @@
 // number can belong to controls of several dialogs.
 #define IDD_ABOUTBOX                                 100
 #define IDD_NEW_CAMPAIGN                             252
+#define IDD_OBJECT_PALETTES                          253
+#define IDD_EDIT_OBJECT_PALETTE                      254
 #define IDD_TERRAIN_TOOL                             255
 #define IDD_ELEVATION_TOOL                           256
 #define IDD_SHRINE_PROPERTIES                        257
@@ -123,6 +125,7 @@
 #define IDD_CAMPAIGN_PROPERTIES_NAME                 411
 #define IDD_ENTER_STRING                             412
 #define IDD_OBSTACLE_TOOL                            413
+#define IDD_OBSTACLE_BRUSH_PROPERTIES                419
 #define IDD_RANDOM_CONSERVATORY_PROPERTIES           422
 #define IDD_CONSERVATORY_PROPERTIES                  423
 #define IDD_CONSERVATORY_SPELLS                      426
@@ -134,7 +137,12 @@
 #define IDC_NEW_MAP_LARGE                            1002
 #define IDC_NEW_MAP_EXTRA_LARGE                      1003
 #define IDC_NEW_MAP_TWO_LEVEL                        1004
+#define IDC_PALETTE_GROUPS                           1005
+#define IDC_PALETTES                                 1006
+#define IDC_ADV_OBJECT_MODELS                        1007
 #define IDC_PATROL_INFO_PANE                         1008
+#define IDC_PALETTE_PANE                             1008
+#define IDC_RESET_PALETTES                           1009
 #define IDC_TERRAIN_TYPE                             1010
 #define IDC_SMALL_BRUSH                              1012
 #define IDC_MEDIUM_BRUSH                             1013
@@ -300,6 +308,7 @@
 #define IDC_MAP_DIFFICULTY                           1287
 #define IDC_CAMPAIGN_DESCRIPTION                     1292
 #define IDC_MAP_DESCRIPTION                          1292
+#define IDC_OBSTACLE_BRUSH_DESCRIPTION               1292
 #define IDC_CARRYOVER_DESCRIPTION                    1293
 #define IDC_HAS_MAX_LEVEL                            1295
 #define IDC_MAX_LEVEL                                1296
@@ -400,6 +409,20 @@
 #define IDC_PAINT_OBSTACLE_AREA                      1404
 #define IDC_ERASE_OBSTACLE_AREA                      1405
 #define IDC_OBSTACLE_BRUSH_SIZE                      1406
+#define IDC_OBSTACLE_BRUSH_NAME                      1411
+#define IDC_OBSTACLE_BRUSH_LAYERS                    1412
+#define IDC_ADD_LAYER                                1413
+#define IDC_DELETE_LAYER                             1414
+#define IDC_MOVE_LAYER                               1415
+#define IDC_LAYER_PANE                               1416
+#define IDC_PALETTES_PANE                            1417
+#define IDC_LAYER_FILL_FACTOR                        1419
+#define IDC_LAYER_FILL_FACTOR_SPIN                   1420
+#define IDC_EXTEND_PAST_OUTER                        1421
+#define IDC_OUTER_EXTENSION                          1422
+#define IDC_OUTER_EXTENSION_SPIN                     1423
+#define IDC_LAYER_WIDTH                              1427
+#define IDC_LAYER_WIDTH_SPIN                         1428
 #define IDC_CONSERVATORY_SPELLS_PANE                 1432
 #define IDC_ENABLE_POSITION_CHOICE                   1433
 #define IDC_CONSERVATORY_LINK_PANE                   1435

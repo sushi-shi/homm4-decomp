@@ -446,6 +446,63 @@ public:
 	BOOL m_unknown_f0;
 }; // SIZE(SECWorksheet, 0xf4)
 
+// A list box whose items the user can edit in place, with a title above it that has buttons for a
+// new item, for deleting and for moving one. The dialog's own list box is replaced by it.
+class SECListBoxEditor : public CWnd
+{
+public:
+	SECListBoxEditor();
+	virtual ~SECListBoxEditor();
+
+	// Takes the place of the parent's list box with this number. The compiler gives the two their
+	// places in the reverse order.
+	virtual BOOL attach(CWnd* parent, UINT id, DWORD flags);
+	virtual BOOL attach(UINT id, CWnd* parent, DWORD flags);
+
+	virtual void set_unknown_148(int value);
+	virtual void end_edit();
+	virtual void on_begin_edit();
+	virtual void on_end_edit();
+	virtual void on_renamed(int index, CString old_text, CString text);
+	virtual void on_added(int index, CString text);
+	virtual void on_moved(int old_index, int index, CString text, DWORD data);
+	virtual BOOL on_removing(int index, CString text); // FALSE to keep the item
+	virtual BOOL add_item();
+	virtual BOOL remove_selected_item();
+	virtual BOOL move_down();
+	virtual BOOL move_up();
+	virtual BOOL open_item(char key);
+	virtual int get_title_height();
+	virtual void place_buttons();
+	virtual void update_tool_tips();
+	virtual void layout();
+	virtual void set_flags(DWORD flags);
+	virtual BOOL begin_edit(int index, char const* text, BOOL is_new);
+	virtual void exchange_with_previous(int index);
+	virtual BOOL remove_item(int index);
+	virtual void set_unknown_14c(int value);
+	virtual void unknown_70();
+
+	CListBox* get_listbox() const;
+
+	CButton m_browse_button;
+	CToolTipCtrl m_tool_tip;
+	CEdit* m_edit;
+	CListBox* m_listbox;
+	CRect m_button_rects[4];
+	BOOL m_has_buttons[4];
+	DWORD m_flags;
+	BOOL m_is_attached;
+	int m_title_height;
+	BOOL m_is_new;
+	CString m_old_text;
+	BOOL m_is_cancelled;
+	int m_moved_from;
+	int m_moved_to;
+	int m_unknown_148;
+	int m_unknown_14c;
+}; // SIZE(SECListBoxEditor, 0x150)
+
 // One bar of a SECShortcutBar: a button with its name, and the window that it opens. Only what a
 // source needs is declared.
 class SECBar : public CObject

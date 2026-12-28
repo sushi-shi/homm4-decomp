@@ -124,7 +124,7 @@ with a string (the order in which the template's members are defined), the loops
 | `get_editor_army_stack_description` | `0x5c2e10` | 8 | 3,297 | 6 | 3,197 | 0 | 0 | 3 |
 | `edit_shrine` | `0x531ec0` | 23 | 3,472 | 17 | 2,804 | 2 | 546 | 8 |
 | `editor_army_troops` | `0x562e30` | 31 | 3,559 | 24 | 3,413 | 2 | 44 | 16 |
-| `obstacle_tool_options_dialog` (our name) | `0x60de50` | 26 | 3,648 | 20 | 3,146 | 1 | 346 | 6 |
+| `obstacle_tool_options_dialog` (our name) | `0x60de50` | 26 | 3,648 | 20 | 3,146 | 2 | 376 | 6 |
 | `editor_carryover_hero` (our name) | `0x570b80` | 26 | 3,693 | 17 | 2,360 | 3 | 1,081 | 4 |
 | `bad_type_dialog` | `0x454ac0` | 18 | 3,796 | 10 | 3,104 | 1 | 40 | 5 |
 | `create_editor_artifact` | `0x499010` | 20 | 3,843 | 16 | 3,328 | 1 | 423 | 6 |

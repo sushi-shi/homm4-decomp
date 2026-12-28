@@ -9,9 +9,13 @@
 #define IDI_CHECK_LISTBOX_UNCHECKED                  278
 #define IDI_CHECK_LISTBOX_CHECKED                    279
 #define IDI_CHECK_LISTBOX_DISABLED                   280
+#define IDI_FILL_OBSTACLE_AREA                       430
 
 // Pictures.
 #define IDB_PORTRAIT_FRAME                           266
+#define IDB_PAINT_OBSTACLE_AREA                      414
+#define IDB_ERASE_OBSTACLE_AREA                      415
+#define IDB_OBSTACLE_BRUSH_INFO                      417
 
 // Dialogs, and the controls that the sources name. Developer Studio counts them on by itself, so a
 // number can belong to controls of several dialogs.
@@ -109,6 +113,7 @@
 #define IDD_ARTIFACT_AI_IMPORTANCE                   410
 #define IDD_CAMPAIGN_PROPERTIES_NAME                 411
 #define IDD_ENTER_STRING                             412
+#define IDD_OBSTACLE_TOOL                            413
 #define IDD_RANDOM_CONSERVATORY_PROPERTIES           422
 #define IDD_CONSERVATORY_PROPERTIES                  423
 #define IDD_CONSERVATORY_SPELLS                      426
@@ -380,6 +385,12 @@
 #define IDC_ENTER_STRING_PROMPT                      1398
 #define IDC_ENTER_STRING_TEXT                        1399
 #define IDC_MULTIPLAYER                              1400
+#define IDC_OBSTACLE_BRUSH                           1401
+#define IDC_FILL_OBSTACLE_AREA                       1402
+#define IDC_OBSTACLE_BRUSH_INFO                      1403
+#define IDC_PAINT_OBSTACLE_AREA                      1404
+#define IDC_ERASE_OBSTACLE_AREA                      1405
+#define IDC_OBSTACLE_BRUSH_SIZE                      1406
 #define IDC_CONSERVATORY_SPELLS_PANE                 1432
 #define IDC_ENABLE_POSITION_CHOICE                   1433
 #define IDC_CONSERVATORY_LINK_PANE                   1435

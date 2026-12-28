@@ -198,7 +198,7 @@ public:
 	int m_sizes[4];
 };
 
-// Of the two frames only the functions up to the last one that a source calls are declared.
+// Of the frames only the functions up to the last one that a source calls are declared.
 class SECFrameWnd : public CFrameWnd
 {
 	DECLARE_DYNCREATE(SECFrameWnd)
@@ -207,6 +207,8 @@ public:
 	virtual CDockBar* create_dock_bar();
 	virtual void FloatControlBar(CControlBar* bar, CPoint point, DWORD style = CBRS_ALIGN_TOP);
 };
+
+class SECMenuBar;
 
 class SECMDIFrameWnd : public CMDIFrameWnd
 {
@@ -220,12 +222,190 @@ public:
 		int index;
 	};
 
+	SECMDIFrameWnd();
+	virtual ~SECMDIFrameWnd();
+
 	virtual CDockBar* create_dock_bar();
 	virtual void dock_control_bar(CControlBar* bar, UINT dock_bar_id, int top, int left,
 	                              float share, int length);
 	virtual void dock_control_bar(CControlBar* bar, RECT const* rect, UINT dock_bar_id,
 	                              t_dock_share const* share);
 	virtual void FloatControlBar(CControlBar* bar, CPoint point, DWORD style = CBRS_ALIGN_TOP);
+
+	CRect m_unknown_c0;
+	CRuntimeClass* m_dock_bar_class;
+	CRuntimeClass* m_child_frame_class;
+	CPoint m_next_child_position;
+	CFrameWnd* m_active_docked_frame;
+	void* m_tool_bar_manager;
+	BOOL m_is_activating;
+	int m_unknown_ec[3];
+	void* m_unknown_f8;
+	int m_unknown_fc[5];
+	void* m_unknown_110;
+	int m_unknown_114;
+	SECMenuBar* m_menu_bar;
+	void* m_unknown_11c;
+	BOOL m_unknown_120;
+	BOOL m_unknown_124;
+	HMENU m_menu;
+	int m_unknown_12c[7];
+	UINT m_default_menu_id;
+	UINT m_menu_id;
+	CPtrList m_unknown_150;
+	void* m_unknown_16c;
+	int m_unknown_170;
+	int m_unknown_174[5];
+	int m_unknown_188;
+}; // SIZE(SECMDIFrameWnd, 0x18c)
+
+class SECMDIChildWnd : public CMDIChildWnd
+{
+	DECLARE_DYNCREATE(SECMDIChildWnd)
+
+public:
+	SECMDIChildWnd();
+	virtual ~SECMDIChildWnd();
+
+	virtual BOOL LoadFrame(UINT id, DWORD style, CWnd* parent, CCreateContext* context);
+
+	void* m_unknown_d0;
+	int m_unknown_d4[5];
+
+protected:
+	afx_msg void OnSize(UINT nType, int cx, int cy);
+}; // SIZE(SECMDIChildWnd, 0xe8)
+
+class SECWorkbookClient;
+
+// A frame that shows a tab for each of the windows inside.
+class SECWorkbook : public SECMDIFrameWnd
+{
+	DECLARE_DYNCREATE(SECWorkbook)
+
+public:
+	SECWorkbook();
+	virtual ~SECWorkbook();
+
+	CObArray m_sheets;
+	BOOL m_shows_tabs;
+	BOOL m_shows_icons;
+	CFont m_font;
+	int m_unknown_1b0;
+	SECWorkbookClient* m_client;
+	CPen m_pens[4];
+	int m_tab_width;
+	int m_tab_height;
+	int m_unknown_1e0;
+	int m_unknown_1e4;
+	int m_unknown_1e8;
+	int m_unknown_1ec;
+	CRect m_client_rect;
+	int m_unknown_200;
+	int m_unknown_204;
+	CToolTipCtrl* m_tool_tip;
+}; // SIZE(SECWorkbook, 0x20c)
+
+// A window with a tab in a SECWorkbook.
+class SECWorksheet : public SECMDIChildWnd
+{
+	DECLARE_DYNCREATE(SECWorksheet)
+
+public:
+	SECWorksheet();
+	virtual ~SECWorksheet();
+
+	virtual BOOL LoadFrame(UINT id, DWORD style, CWnd* parent, CCreateContext* context);
+
+	HICON m_icon;
+	int m_index;
+	BOOL m_unknown_f0;
+}; // SIZE(SECWorksheet, 0xf4)
+
+// One bar of a SECShortcutBar: a button with its name, and the window that it opens. Only what a
+// source needs is declared.
+class SECBar : public CObject
+{
+public:
+	void set_font(CFont* font);
 };
+
+// A pile of bars, one of which is open.
+class SECShortcutBar : public CWnd
+{
+	DECLARE_DYNCREATE(SECShortcutBar)
+
+public:
+	SECShortcutBar();
+	virtual ~SECShortcutBar();
+
+	virtual BOOL Create(char const* class_name, char const* window_name, DWORD style, RECT const& rect,
+	                    CWnd* parent, UINT id, CCreateContext* context = NULL);
+	virtual BOOL Create(CWnd* parent, DWORD style, UINT id = -1);
+
+	virtual SECBar* add_list(char const* name, BOOL redraw = TRUE);
+	// Here and below: the compiler gives functions of one name their places in the reverse order.
+	virtual SECBar* add_window(CWnd* window, char const* name, BOOL redraw = TRUE);
+	virtual CWnd* add_window(CRuntimeClass* window_class, char const* name, CCreateContext* context = NULL,
+	                         BOOL redraw = TRUE, UINT id = -1);
+	virtual SECBar* insert_list(int index, char const* name, BOOL redraw = TRUE);
+	virtual SECBar* insert_window(int index, CWnd* window, char const* name, BOOL redraw = TRUE);
+	virtual CWnd* insert_window(int index, CRuntimeClass* window_class, char const* name,
+	                            CCreateContext* context = NULL, BOOL redraw = TRUE, UINT id = -1);
+	virtual void remove_bar(int index);
+	virtual void rename_bar(int index, char const* name);
+	virtual void select_bar(int index);
+	virtual BOOL layout();
+	virtual void hide_bar(int index);
+	virtual void show_bar(int index);
+	virtual void on_style_changed(DWORD removed, DWORD added);
+
+protected:
+	// Whether the bar may be opened, removed, hidden and shown, and whether the window or the bar
+	// may be added.
+	virtual BOOL can_select_bar(int index);
+	virtual BOOL can_remove_bar(int index);
+	virtual BOOL can_hide_bar(int index);
+	virtual BOOL can_show_bar(int index);
+	virtual BOOL can_add_window(CWnd* window);
+	virtual BOOL can_add_bar(SECBar* bar);
+
+	virtual void create_resources();
+	virtual void delete_resources();
+	virtual void set_sizes(int size, int button_size);
+	virtual void place_bars(BOOL vertical, CRect& rect);
+	virtual void place_windows();
+	virtual void redraw_button(SECBar* bar);
+	virtual void redraw_bar(int index);
+	virtual void redraw_bar(SECBar* bar);
+	virtual SECBar* create_window_bar();
+	virtual SECBar* create_list_bar();
+	virtual SECBar* do_add_window(CWnd* window, char const* name, BOOL redraw);
+	virtual SECBar* do_insert_window(int index, CWnd* window, char const* name, BOOL redraw);
+	virtual void draw(CDC* dc);
+	virtual void open_bar(int index);
+	virtual void scroll_to_bar(int old_index, int index);
+	virtual void find_visible_before(int& index);
+	virtual void find_visible_after(int& index);
+
+public:
+	int get_bar_count() const;
+	SECBar* get_bar(int index) const;
+	SECBar* get_selected_bar() const;
+
+	int m_unknown_3c;
+	int m_selected_index;
+	int m_unknown_44[6];
+	BOOL m_has_selection;
+	int m_unknown_60[8];
+	CString m_font_name;
+	CBrush* m_brush;
+	CObArray m_bars;
+	CFont m_horizontal_font;
+	CFont m_vertical_font;
+	COLORREF m_unknown_ac;
+	COLORREF m_unknown_b0;
+	int m_unknown_b4;
+}; // SIZE(SECShortcutBar, 0xb8)
 
 #endif

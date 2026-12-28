@@ -11,9 +11,10 @@ namespaces).
 
 ## Where it stands
 
-The map window, the obelisk dialog, hero attributes and map sizes now have their own sources.
-The following comparisons cover the script editor. Each row is a separate VC6 result for that
-unit, including the addresses of calls and data.
+The campaign document, map window and both halves of the script editor now have sources.
+Each row below records a separate VC6 comparison of one unit, including its call and data
+references and exception handling. The [shared units](editor-image.md) use the same source
+files as the game.
 
 | Unit | Functions exact |
 | --- | ---: |
@@ -22,6 +23,11 @@ unit, including the addresses of calls and data.
 | `editor_script_action_subtypes` | 269 / 269 |
 | `create_script_expression` | 782 / 782 |
 | `create_script_action` | 855 / 855 |
+| `campaign_doc` | 301 / 313 |
+| `rock_terrain` | 51 / 51 |
+| `map_window` | 209 / 238 |
+| `adv_object_listing_window_base` | 199 / 205 |
+| `map_renderer` | 221 / 221 |
 
 Use the [ledger](../../config/match_baseline.editor.tsv) for the last checkpoint and
 `homm4 --image editor status functions --unit UNIT --non-exact` after building a unit.
@@ -46,14 +52,15 @@ editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`,
 | without a name | 58 | 38 | 702 | 453 |
 | **all** | **200** | **174** | **11,618** | **8,274** |
 
-[13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
-object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.
+The inventory includes template instantiations and compiler-generated functions. See
+[the image notes](editor-image.md) for how the addresses of shared functions were established.
 
-**The game with the editor's headers:** all 23,711 functions of the game are exact with what the editor showed in its headers so far (28
-December). Three of them depend on how many names stand in front of them and fell to 99.97 in between: `choose_next_month_creature` of
-`adventure_map` (0x4d8ef0), `dig` of `adventure_frame` (0x4ac160) and `set` of `new_map_dialog` (0x7b1c60). They came back by
-themselves when more of the original's functions stood in `copy_on_write_ptr.h` and `isometric_map.h`. So put into a header what the
-original shows, build the whole game after it, and do not choose a spelling for these three.
+**Checking the game after a shared header changes.** VC6 can exchange two loads when the
+number of preceding declarations changes. Examples include `choose_next_month_creature`
+of `adventure_map` (0x4d8ef0), `dig` of `adventure_frame` (0x4ac160), `set` of
+`new_map_dialog` (0x7b1c60) and `dirty` of `map_renderer` (0x77ed10). Check those
+units against the game. Keep the declarations evidenced by both programs. All four
+functions matched in the game with the vector set's range insertion and the bitmap copy.
 
 ## How to go on
 

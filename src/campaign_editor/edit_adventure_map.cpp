@@ -352,7 +352,7 @@ namespace
 		t_editor_adventure_map&                                 m_map;
 		t_artifact_ai_importance_map                            m_artifacts;
 		t_dialog_template                                       m_template;
-		std::vector<t_artifact_ai_importance_listbox_index_ptr> m_indices; // of the lines of the list
+		std::vector<t_artifact_ai_importance_listbox_index_ptr> m_indices; // of the lines
 		bool                                                    m_changed;
 		t_spell_ai_importance_map                               m_parchments;
 		t_spell_ai_importance_map                               m_scrolls;
@@ -3164,7 +3164,8 @@ namespace
 		{
 		}
 
-		void set_image(t_scenario_cut_scene_image_id id) // k_scenario_cut_scene_image_count for none
+		// k_scenario_cut_scene_image_count for none
+		void set_image(t_scenario_cut_scene_image_id id)
 		{
 			if (id != m_image_id)
 			{
@@ -3691,7 +3692,7 @@ namespace
 		t_owned_ptr<t_winloss_page>                 m_winloss_page;
 		t_owned_ptr<t_prologue_info_page>           m_prologue_page;
 		t_owned_ptr<t_epilogue_info_page>           m_epilogue_page;
-		t_owned_ptr<t_carryover_artifacts_page>     m_carryover_artifacts_page; // null outside of a campaign
+		t_owned_ptr<t_carryover_artifacts_page>     m_carryover_artifacts_page; // or null
 		t_owned_ptr<t_artifact_ai_importance_page>  m_artifact_ai_importance_page;
 		CButton                                     m_ok_button;
 		bool                                        m_name_is_empty;

@@ -252,18 +252,27 @@ namespace
 
 			if (child >= m_values.size())
 				break;
-			if (child + 1 < m_values.size())
+
+			unsigned right = child + 1;
+
+			if (right < m_values.size())
 			{
-				if (m_functor(value, m_values[child]) && m_functor(value, m_values[child + 1]))
+				if (m_functor(value, m_values[child]) && m_functor(value, m_values[right]))
 					break;
-				if (m_functor(m_values[child + 1], m_values[child]))
-					child++;
+				if (m_functor(m_values[right], m_values[child]))
+					child = right;
+				m_values[index] = m_values[child];
+				m_functor.set_index(m_values[index], index);
+				index = child;
 			}
-			else if (m_functor(value, m_values[child]))
-				break;
-			m_values[index] = m_values[child];
-			m_functor.set_index(m_values[index], index);
-			index = child;
+			else
+			{
+				if (m_functor(value, m_values[child]))
+					break;
+				m_values[index] = m_values[child];
+				m_functor.set_index(m_values[index], index);
+				index = child;
+			}
 		}
 		m_values[index] = value;
 		m_functor.set_index(value, index);
@@ -298,19 +307,14 @@ namespace
 
 		int get_index(t_map_point_2d const& point) const
 		{
-			return get_cell(point).heap_index;
+			return m_cells.get(t_level_map_point_2d(point, 0)).heap_index;
 		}
 		void set_index(t_map_point_2d const& point, int index)
 		{
-			get_cell(point).heap_index = index;
+			m_cells.get(t_level_map_point_2d(point, 0)).heap_index = index;
 		}
 
 	protected:
-		t_cell& get_cell(t_map_point_2d const& point) const
-		{
-			return m_cells.get(t_level_map_point_2d(point, 0));
-		}
-
 		t_cell_map& m_cells;
 	};
 
@@ -330,7 +334,10 @@ namespace
 
 		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
 		{
-			return absolute_value(get_cell(left).new_height - m_height) < absolute_value(get_cell(right).new_height - m_height);
+			int left_height = m_cells.get(t_level_map_point_2d(left, 0)).new_height;
+			int right_height = m_cells.get(t_level_map_point_2d(right, 0)).new_height;
+
+			return absolute_value(left_height - m_height) < absolute_value(right_height - m_height);
 		}
 
 	private:
@@ -348,16 +355,29 @@ namespace
 
 		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
 		{
+			int left_height = m_cells.get(t_level_map_point_2d(left, 0)).new_height;
+			int right_height = m_cells.get(t_level_map_point_2d(right, 0)).new_height;
+
 			if (m_rises)
-				return get_cell(left).new_height > get_cell(right).new_height;
-			return get_cell(left).new_height < get_cell(right).new_height;
+				return left_height > right_height;
+			return left_height < right_height;
 		}
 
 	private:
 		bool m_rises;
 	}; // SIZE(t_elevation_functor, 0x8)
 
-	typedef std::map<std::pair<t_campaign_doc_body*, int>, t_shared_ptr<map_window_details::t_internal_map_data> > t_internal_map_list;
+	typedef std::pair<t_campaign_doc_body*, int> t_map_key;
+
+	struct t_info_less
+	{
+		bool operator()(t_map_key const& left, t_map_key const& right) const
+		{
+			return left.first < right.first || (!(right.first < left.first) && left.second < right.second);
+		}
+	};
+
+	typedef std::map<t_map_key, t_shared_ptr<map_window_details::t_internal_map_data>, t_info_less> t_internal_map_list;
 
 	t_internal_map_list& get_internal_map_list()
 	{
@@ -699,8 +719,8 @@ namespace
 	double const k_tile_side = k_adventure_tile_width / sqrt(2.0);
 	double const k_max_slope = 16.0 / k_tile_side;
 	// How much higher one corner of a tile may be than the next, and than the one across.
-	int const k_max_side_rise = int(k_max_slope * k_tile_side);
-	int const k_max_diagonal_rise = int(k_max_slope * k_adventure_tile_width);
+	int const k_max_side_rise = static_cast<int>(k_max_slope * k_tile_side);
+	int const k_max_diagonal_rise = static_cast<int>(k_max_slope * k_adventure_tile_width);
 
 	int const k_max_tile_height = 255;
 	int const k_scroll_step = 32;
@@ -777,7 +797,7 @@ namespace
 				{
 					throw t_incorrect_type_name();
 				}
-				if (name != typeid(t_map_window).name())
+				if (name.compare(typeid(t_map_window).name()) != 0)
 					throw t_incorrect_type_name();
 				result->offset = get<t_screen_point>(stream);
 				if (get<DWORD>(stream) == GetCurrentProcessId())
@@ -787,7 +807,7 @@ namespace
 			{
 				t_screen_rect rect = result->object->get_rect();
 
-				result->offset = (rect.top_left() + rect.bottom_right()) / 2;
+				result->offset = t_screen_point(rect.left + rect.right, rect.top + rect.bottom) / 2;
 			}
 		}
 		catch (t_streambuf_read_failure const&)
@@ -840,16 +860,17 @@ namespace
 		int top_y = pos.y - heights.top;
 		int right_y = pos.y - heights.right + k_adventure_tile_height / 2;
 		int bottom_y = pos.y - heights.bottom + k_adventure_tile_height;
-		int x = clip.left - pos.x;
+		int start = clip.left - pos.x;
+
+		if (start < 0)
+			start = 0;
+
 		int end = clip.right - pos.x;
 
-		if (x < 0)
-			x = 0;
 		if (end > k_adventure_tile_width)
 			end = k_adventure_tile_width;
-		for (; x < end; x++)
+		for (int x = start; x < end; x++)
 		{
-			int screen_x = pos.x + x;
 			int upper_y;
 			int lower_y;
 
@@ -864,11 +885,13 @@ namespace
 				lower_y = (bottom_y - right_y) * (k_adventure_tile_width - 1 - x) / (k_adventure_tile_width / 2) + right_y;
 			}
 
-			dc.MoveTo(screen_x, upper_y);
+			int screen_x = pos.x + x;
+
+			dc.MoveTo(CPoint(screen_x, upper_y));
 			if (lower_y - upper_y > 1)
 			{
 				dc.LineTo(screen_x, upper_y + 1);
-				dc.MoveTo(screen_x, lower_y - 1);
+				dc.MoveTo(CPoint(screen_x, lower_y - 1));
 			}
 			dc.LineTo(screen_x, lower_y);
 		}
@@ -884,18 +907,26 @@ namespace
 
 		if (is_empty)
 		{
-			for (int y = 0; y < k_table_size; y++)
-			{
-				for (int x = 0; x < k_table_size; x++)
-				{
-					double distance = sqrt(double(x * x + y * y)) / 4.0;
+			t_map_point_2d point;
 
-					table[y][x] = pow(k_e, -(distance * distance / 2.0));
+			for (; point.column < k_table_size; ++point.column)
+			{
+				for (point.row = 0; point.row < k_table_size; ++point.row)
+				{
+					double d = distance(point) / 4.0;
+
+					table[point.column][point.row] = pow(k_e, -(d * d / 2.0));
 				}
 			}
 			is_empty = false;
 		}
-		return table[absolute_value(offset.column) << (3 - brush_size)][absolute_value(offset.row) << (3 - brush_size)];
+
+		t_map_point_2d point;
+
+		point.column = absolute_value(offset.column);
+		point.row = absolute_value(offset.row);
+		point <<= 3 - brush_size;
+		return table[point.column][point.row];
 	}
 
 	VA(0x005e51e0, 0x80)
@@ -907,10 +938,14 @@ namespace
 
 		if (is_empty)
 		{
-			for (int y = 0; y < k_table_size; y++)
+			t_map_point_2d point;
+
+			for (; point.column < k_table_size; ++point.column)
 			{
-				for (int x = 0; x < k_table_size; x++)
-					table[y][x] = sqrt(double(x * x + y * y));
+				for (point.row = 0; point.row < k_table_size; ++point.row)
+				{
+					table[point.column][point.row] = distance(point);
+				}
 			}
 			is_empty = false;
 		}
@@ -939,7 +974,9 @@ namespace
 		if (adventure_map.is_valid(t_map_point_2d(tile)) && adventure_map.get_const_tile(tile).is_blocked())
 			return true;
 		tile = point + k_offsets[direction].second;
-		return adventure_map.is_valid(t_map_point_2d(tile)) && adventure_map.get_const_tile(tile).is_blocked();
+		if (!adventure_map.is_valid(t_map_point_2d(tile)))
+			return false;
+		return adventure_map.get_const_tile(tile).is_blocked();
 	}
 
 	// The corners of all tiles that have to be flat below the object.
@@ -990,8 +1027,9 @@ namespace
 		return result;
 	}
 
-	inline bool is_flat(t_editor_adventure_map const& adventure_map, t_level_map_point_2d point)
+	inline bool is_flat(t_editor_adventure_map const& adventure_map, t_map_point_2d const& pos, int level)
 	{
+		t_level_map_point_2d point(pos.row, pos.column, level);
 		int height = adventure_map.get_tile_vertex(point).get_height();
 
 		point.row++;
@@ -1016,7 +1054,7 @@ namespace
 		{
 			for (point.row = start.row; point.row < end.row; point.row++)
 			{
-				if (adventure_map.is_valid(point) && is_flat(adventure_map, t_level_map_point_2d(point, level)))
+				if (adventure_map.is_valid(point) && is_flat(adventure_map, point, level))
 					result.insert(point);
 			}
 		}
@@ -1090,14 +1128,20 @@ t_map_window::t_impl::t_impl(t_map_window& window, t_campaign_doc_body& doc_body
 	if (!s_enable_animation)
 		m_renderer->enable_animation(false);
 	m_cells.initialize(m_adventure_map.get_size(), 1, k_adventure_tile_height, t_cell());
-	get_windows().insert(&m_window);
+
+	t_window_set& windows = get_windows();
+
+	windows.insert(&m_window);
 	try
 	{
-		t_internal_map_list& list = get_internal_map_list();
+		t_internal_map_list&          list = get_internal_map_list();
+		t_internal_map_list::iterator i = list.find(t_internal_map_list::key_type(&m_doc_body, m_map_id));
 
-		m_info = list.find(t_internal_map_list::key_type(&m_doc_body, m_map_id));
-		if (m_info != list.end())
+		if (i != list.end())
+		{
+			m_info = i;
 			m_info->second->add_window(&m_window);
+		}
 		else
 		{
 			t_shared_ptr<map_window_details::t_internal_map_data> data(
@@ -1117,7 +1161,7 @@ t_map_window::t_impl::t_impl(t_map_window& window, t_campaign_doc_body& doc_body
 	}
 	catch (...)
 	{
-		get_windows().erase(&m_window);
+		windows.erase(&m_window);
 		throw;
 	}
 }
@@ -1147,10 +1191,10 @@ t_map_point_2d t_map_window::t_impl::get_brush_pos(t_screen_point const& point) 
 	t_map_point_2d subtile;
 
 	m_renderer->subtile_hit_test(m_renderer->clamp_to_map(point), subtile);
-	subtile -= (get_brush_size(s_brush_size) * k_subtile_count - t_map_point_2d(k_subtile_count, k_subtile_count)) / 2;
+	subtile = subtile - (get_brush_size(s_brush_size) * k_subtile_count - t_map_point_2d(k_subtile_count, k_subtile_count)) / 2;
 	if (m_is_brush_shown)
 	{
-		t_map_point_2d brush_pos = m_brush_pos * k_subtile_count;
+		t_map_point_2d brush_pos = m_brush_pos << k_subtile_shift;
 
 		if (subtile.row >= brush_pos.row - k_subtile_count / 2 && subtile.row < brush_pos.row + k_subtile_count * 3 / 2
 		    && subtile.column >= brush_pos.column - k_subtile_count / 2
@@ -1180,7 +1224,9 @@ t_map_point_2d t_map_window::t_impl::get_drag_pos(t_screen_point const& point) c
 VA(0x005e6860, 0xa0)
 t_screen_point t_map_window::t_impl::get_drag_screen_pos(t_map_point_2d const& pos) const
 {
-	t_screen_point result = m_adventure_map.get_screen_point(pos) - m_renderer->get_view_pos();
+	t_screen_point result = m_adventure_map.get_screen_point(pos);
+
+	result -= m_renderer->get_view_pos();
 
 	result.y -= m_adventure_map.compute_height(*m_drag_data->object, t_level_map_point_2d(pos, m_renderer->get_view_level()));
 	return result;
@@ -1513,7 +1559,9 @@ void t_map_window::t_impl::paint()
 		t_point_set points;
 
 		// Water and swamp are flat.
-		if (s_terrain_type == k_terrain_water || s_terrain_type == k_terrain_swamp)
+		bool flat = s_terrain_type == k_terrain_water || s_terrain_type == k_terrain_swamp;
+
+		if (flat)
 			get_flat_points(m_adventure_map, level, m_brush_pos, size).swap(points);
 		else
 			get_points(m_adventure_map, m_brush_pos, size).swap(points);
@@ -2118,7 +2166,7 @@ namespace
 		{
 		}
 
-		bool operator()(int object_id) const
+		int operator()(int object_id) const
 		{
 			return get_subtype<t_editor_system_adv_object>(m_adventure_map.get_editor_object(object_id)) != 0;
 		}
@@ -2211,7 +2259,7 @@ void t_map_window::t_impl::on_rects_dirtied(std::vector<t_screen_rect> const& re
 
 	for (rect = rects.begin(); rect != rects.end(); ++rect)
 	{
-		RECT windows_rect = *rect;
+		CRect windows_rect(rect->left, rect->top, rect->right, rect->bottom);
 
 		m_window.InvalidateRect(&windows_rect, FALSE);
 	}
@@ -2278,10 +2326,12 @@ void t_map_window::t_impl::set_tool_tip_object(int object_id)
 	{
 		clear_tool_tip();
 
-		CRect       rect;
-		std::string text;
+		CRect rect;
 
 		m_window.GetClientRect(&rect);
+
+		std::string text;
+
 		m_adventure_map.get_editor_object(object_id).get_name().swap(text);
 		if (m_tool_tip->AddTool(&m_window, text.c_str(), &rect, 1))
 			m_tool_tip_object_id = object_id;
@@ -2923,14 +2973,17 @@ t_map_window::t_map_window(CWnd* parent, t_campaign_doc_body& doc_body, int map_
                            int minimized_count)
 	: m_impl(new t_impl(*this, doc_body, map_id, client, minimized_count))
 {
-	static CString s_class_name = AfxRegisterWndClass(CS_DBLCLKS, ::LoadCursor(NULL, IDC_ARROW));
+	static CString const s_class_name = AfxRegisterWndClass(CS_DBLCLKS, ::LoadCursor(NULL, IDC_ARROW));
 
 	if (!CreateEx(WS_EX_CLIENTEDGE, s_class_name, NULL, WS_CHILD | WS_VISIBLE | WS_HSCROLL | WS_VSCROLL,
 	              CRect(0, 0, 0, 0), parent, 0))
 		throw t_constructor_failure<t_map_window>();
-	if (!m_impl->m_tool_tip->Create(this))
+
+	t_impl& impl = *m_impl;
+
+	if (!impl.m_tool_tip->Create(this))
 		throw t_constructor_failure<t_map_window>();
-	m_impl->m_drop_target.reset(new map_window_details::t_drop_target(this));
+	impl.m_drop_target.reset(new map_window_details::t_drop_target(this));
 }
 
 VA(0x005ec420, 0x70)
@@ -3167,6 +3220,8 @@ void t_map_window::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 
 	t_screen_point map_size = impl.m_adventure_map.get_view_size();
 
+	int page = info.nPage;
+
 	switch (nSBCode)
 	{
 	case SB_LINELEFT:
@@ -3176,24 +3231,24 @@ void t_map_window::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 		break;
 	case SB_LINERIGHT:
 		new_x = pos.x + k_scroll_step;
-		if (new_x > map_size.x - int(info.nPage))
-			new_x = map_size.x - int(info.nPage);
+		if (new_x > map_size.x - page)
+			new_x = map_size.x - page;
 		break;
 	case SB_PAGELEFT:
-		new_x = pos.x - int(info.nPage);
+		new_x = pos.x - page;
 		if (new_x < 0)
 			new_x = 0;
 		break;
 	case SB_PAGERIGHT:
-		new_x = int(info.nPage) + pos.x;
-		if (new_x > map_size.x - int(info.nPage))
-			new_x = map_size.x - int(info.nPage);
+		new_x = pos.x + page;
+		if (new_x > map_size.x - page)
+			new_x = map_size.x - page;
 		break;
 	case SB_LEFT:
 		new_x = 0;
 		break;
 	case SB_RIGHT:
-		new_x = map_size.x - int(info.nPage);
+		new_x = map_size.x - page;
 		break;
 	case SB_THUMBPOSITION:
 	case SB_THUMBTRACK:
@@ -3219,6 +3274,8 @@ void t_map_window::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 
 	t_screen_point map_size = impl.m_adventure_map.get_view_size();
 
+	int page = info.nPage;
+
 	switch (nSBCode)
 	{
 	case SB_LINEUP:
@@ -3228,24 +3285,24 @@ void t_map_window::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 		break;
 	case SB_LINEDOWN:
 		new_y = pos.y + k_scroll_step;
-		if (new_y > map_size.y - int(info.nPage))
-			new_y = map_size.y - int(info.nPage);
+		if (new_y > map_size.y - page)
+			new_y = map_size.y - page;
 		break;
 	case SB_PAGEUP:
-		new_y = pos.y - int(info.nPage);
+		new_y = pos.y - page;
 		if (new_y < -k_max_tile_height)
 			new_y = -k_max_tile_height;
 		break;
 	case SB_PAGEDOWN:
-		new_y = pos.y + int(info.nPage);
-		if (new_y > map_size.y - int(info.nPage))
-			new_y = map_size.y - int(info.nPage);
+		new_y = pos.y + page;
+		if (new_y > map_size.y - page)
+			new_y = map_size.y - page;
 		break;
 	case SB_TOP:
 		new_y = -k_max_tile_height;
 		break;
 	case SB_BOTTOM:
-		new_y = map_size.y - int(info.nPage);
+		new_y = map_size.y - page;
 		break;
 	case SB_THUMBPOSITION:
 	case SB_THUMBTRACK:

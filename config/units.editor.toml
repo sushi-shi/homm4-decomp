@@ -592,6 +592,11 @@ source = "src/game/data_lock.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "debug_message"
+source = "src/game/debug_message.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "default_heroes"
 source = "src/game/default_heroes.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -604,6 +609,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "dib_section"
 source = "src/game/dib_section.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "direction"
+source = "src/game/direction.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -1487,6 +1497,11 @@ source = "src/campaign_editor/portrait_ids.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "profile"
+source = "src/game/profile.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "prompt_for_file_name"
 source = "src/campaign_editor/prompt_for_file_name.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -1554,6 +1569,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "script_expression_type"
 source = "src/game/script_expression_type.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_target_type"
+source = "src/game/script_target_type.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -1730,3 +1750,62 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "version"
 source = "src/game/version.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+# Eleven other objects kept only the ctype<wchar_t>::id initializer. Compile the same
+# include separately for each. The addresses distinguish them until their names are known.
+# See docs/todos/editor-image.md.
+
+[[unit]]
+unit = "unit_1000"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_c3c0"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_4e730"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_92e30"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_94d10"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_94d30"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_94d50"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_1fff40"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_215c30"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_218690"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_22cf40"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"

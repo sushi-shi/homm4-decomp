@@ -23,13 +23,13 @@ abstract_resource_cache	0xc3e0	-	name
 abstract_scriptable_army_traits	0xcdc0	-	ours
 abstract_scriptable_hero_traits	0xcde0	-	ours
 abstract_stationary_adv_object	0xce00	-	name
-abstract_tile	0xe8d0	-	name
+abstract_tile	0xea90	-	name
 actor_sequence	0xfed0	-	name
 actor_sequence_cache	0x12b30	-	name
 adv_actor_action	0x15130	-	name
 adv_actor_model	0x155f0	-	name
-adv_actor_model_cache	0x176a0	-	name
-adv_actor_model_definition	0x1a120	-	name
+adv_actor_model_cache	0x176b0	-	name
+adv_actor_model_definition	0x1a140	-	name
 adv_object_flag	0x1a630	-	name
 adv_object_listing_window_base	0x1b320	-	class
 adv_object_menu	0x22b50	-	ours
@@ -43,7 +43,7 @@ adv_object_palette_metagroup_page	0x30390	-	ours
 adv_object_palette_metagroup_window	0x316d0	-	class
 adv_object_palette_window	0x33120	-	class
 adv_object_strings	0x360d0	-	name
-adv_object_type	0x3b140	-	name
+adv_object_type	0x3b290	-	name
 ai_data_property_page	0x4e400	-	ours
 unit_4e730	0x4e730	-	-
 animation	0x4e750	-	name
@@ -80,7 +80,6 @@ unit_94d50	0x94d50	-	-
 complex_scriptable_event_category	0x94d70	-	ours
 compressed_filter	0x94db0	-	name
 compute_crc	0x966e0	-	ours
-configuration	0x96700	-	order
 convert_16_bit	0x96720	-	name
 convert_newlines	0x96ca0	-	ours
 create_default_army	0x97210	-	class
@@ -91,11 +90,11 @@ create_script_expression	0xb5740	-	class
 creature_traits	0xce740	-	name
 creature_type	0xd1fc0	-	name
 data_lock	0xd2320	-	name
-debug_message	0xd23a0	-	order
+debug_message	0xd23a0	-	name
 default_heroes	0xd2aa0	-	name
 dialog_template_data	0xd5e50	-	ours
 dib_section	0xd9b20	-	name
-direction	0xd9be0	-	order
+direction	0xd9be0	-	name
 disabled_check_listbox	0xd9ff0	-	ours
 discrete_event_properties_effects_page	0xda6f0	-	ours
 discrete_event_properties_sheet	0xdae50	-	ours
@@ -274,7 +273,7 @@ patrol_info_pane	0x215c50	-	ours
 player_color	0x216c20	-	name
 portrait_control	0x217010	-	ours
 portrait_ids	0x218310	-	ours
-profile	0x218620	-	order
+profile	0x218620	-	name
 unit_218690	0x218690	-	-
 prompt_for_file_name	0x2186b0	-	ours
 random	0x218ac0	-	name
@@ -290,7 +289,7 @@ script_action_type	0x2260a0	-	name
 script_event_properties_script_page	0x228060	-	ours
 script_event_properties_sheet	0x2283a0	-	ours
 script_expression_type	0x228730	-	name
-script_target_type	0x22b210	-	order
+script_target_type	0x22b210	-	name
 select_skill	0x22b280	-	class
 select_spell	0x22ba80	-	class
 shared_file	0x22bef0	-	name

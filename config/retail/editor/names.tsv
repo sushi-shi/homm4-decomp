@@ -1,5 +1,5 @@
-# Names found by hand that no source line can claim: in the editor these are the functions that a macro of MFC writes,
-# GetMessageMap of BEGIN_MESSAGE_MAP. What stands in src/campaign_editor is claimed there, with VA(address, size).
+# Names found by hand where the editor has no source definition of its own to claim, including GetMessageMap of
+# BEGIN_MESSAGE_MAP. What stands in src/campaign_editor is claimed there, with VA(address, size).
 # unit: the unit of a static, or `-` for a name that every unit may use.
 # A function of MFC may have the bytes of others: runtime-map.tsv then has the name of the first one, and the import that
 # the function calls tells which one it is.
@@ -104,3 +104,9 @@ rva	kind	unit	name
 0x2152c0	function	-	??_Et_overlay_adv_object_image_24@@WGI@AEPAXI@Z
 0x2152d0	function	-	??_Et_overlay_adv_object_image@@WGM@AEPAXI@Z
 0x2152f0	function	-	??_E?$t_overlay_adv_object_image_base@Vt_simple_adv_object_image@@Vt_overlay_adv_object_image@@Vt_overlay_adv_object_subimage@@@@WGM@AEPAXI@Z
+# The secondary vftable at 0x71f000 of t_ptr_cache_data<t_adv_actor_model_definition> points here.
+# The thunk subtracts 16 and goes to 0x419f10. The next one at 0x41a130 goes to 0x41a010 instead.
+0x1a120	function	-	??_E?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@WBA@AEPAXI@Z
+# Unwinding t_map_window::t_impl at 0x710718 adds 0x1c for this base and jumps here. The
+# only store restores its vftable at 0x747bd0. The destructor is shared with the game.
+0x1e6100	function	-	??1t_map_renderer_client@@IAE@XZ

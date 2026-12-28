@@ -34,6 +34,27 @@ two objects of the editor's own. No table says which class belongs to which obje
 first function of an object is often the initializer of its first constant, and the functions in front of it are named by the
 tables of the classes of the object before.
 
+The thunks from `0x0040e8d0` through `0x0040ea80` adjust the pointer for
+`t_abstract_stationary_adv_object`. The first initializer of `abstract_tile` follows at
+`0x0040ea90`. The same evidence places the end of `adv_actor_model` at `0x004176b0`
+and of its cache at `0x0041a140`. The destructors for the table in `adv_object_strings`
+extend through the thunk at `0x0043b280`. The shrine properties start `adv_object_type`
+at `0x0043b290`.
+
+The two CRC functions lead into their own `ctype<wchar_t>::id` initializer at `0x00496700`.
+The compiler emits one for each of the surrounding objects too. Eleven other objects
+named `unit_<rva>` have just this initializer in the image. All 32 bytes agree with the
+one at `0x00637940` in `stdafx`, allowing for the distance of the call to `atexit`.
+They share the guard at `0x0085afe0` and the exit function at `0x00555d40`. Each has
+its own entry in the initializer table. The manifest compiles the single include in
+`stdafx.cpp` once for each object. Their original filenames and any discarded code
+are unknown.
+
+The editor also compiles `debug_message`, `direction`, `profile` and `script_target_type`
+from the game sources. The log stream at `0x00839d18`, the eight direction names at
+`0x00839e30`, the vector at `0x00849160` and the four target tests at `0x0062b210`
+through `0x0062b240` identify them.
+
 The four overloads of `get_target_name` start another object at `0x005b2db0`. We call it
 `editor_script_target_names`. The two copies of the `ctype` initializer at `0x005b09e0` and
 `0x005b3290` enclose the end of the expression factories and the four ordinary functions.

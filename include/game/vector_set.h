@@ -145,7 +145,9 @@ template <class t_key, class t_less, class t_allocator>
 inline typename t_vector_set<t_key, t_less, t_allocator>::const_iterator
 t_vector_set<t_key, t_less, t_allocator>::lower_bound(t_key const& key) const
 {
-	return std::lower_bound(begin(), end(), key, key_comp());
+	const_iterator result = std::lower_bound(begin(), end(), key, key_comp());
+
+	return result;
 }
 
 template <class t_key, class t_less, class t_allocator>

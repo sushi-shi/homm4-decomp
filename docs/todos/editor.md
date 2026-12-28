@@ -11,33 +11,29 @@ namespaces).
 
 ## Where it stands
 
-On 28 December 2026 7,804 of 14,161 functions were exact, 52.71% of the code: 2,846 in the units shared with the game, 4,958 in the
+On 28 December 2026 9,278 of 14,161 functions were exact, 65.12% of the code: 2,851 in the units shared with the game, 6,427 in the
 editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`, one short function for each.
 
 | the editor's own | objects | begun | functions | exact |
 |:--|--:|--:|--:|--:|
-| small own objects without templates | 78 | 69 | 1,385 | 1,101 |
+| small own objects without templates | 78 | 70 | 1,535 | 1,164 |
 | common bases and controls | 2 | 2 | 39 | 39 |
-| dialogs | 15 | 9 | 1,463 | 401 |
-| the editor's map objects | 24 | 20 | 2,575 | 1,988 |
+| dialogs | 15 | 14 | 1,475 | 969 |
+| the editor's map objects | 24 | 24 | 2,871 | 2,701 |
 | map window, its tools and palettes | 13 | 0 | 1,101 | 0 |
 | program, document and frames | 4 | 1 | 1,745 | 1,253 |
 | script editor | 6 | 2 | 2,124 | 22 |
-| without a name | 57 | 19 | 701 | 106 |
-| **all** | **199** | **122** | **11,133** | **4,910** |
+| without a name | 57 | 26 | 701 | 229 |
+| **all** | **199** | **139** | **11,591** | **6,377** |
 
 [13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
 object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.
 
-**Open before this goes into the game's branch:** three functions of the game are at 99.97 to 99.98 with what the editor shows in
-`include/game/static_vector.h` (`at()`, `==`, `!=`) and `include/game/copy_on_write_ptr.h` (`reset()`, `swap()`):
-`choose_next_month_creature` of `adventure_map` (0x4d8ef0), `dig` of `adventure_frame` (0x4ac160) and `set` of `new_map_dialog`
-(0x7b1c60). They depend on how many names stand in front of them. The garrison proves that the body of `reset()` stands below its
-class. Other spellings only choose which of the three is left, and every function that the editor still shows in a header of the game
-moves the number again. So count once, when they are all there. Look
-for a missing small function in them first: `OnInitDialog` of the events page (0x508020, 0x5168a0) seemed to lack 9,700 names, too, and
-was exact once its loop over the built-in events stood in a member function of its own
-([locals have numbers in the same hash](../vc6/regalloc.md)).
+**The game with the editor's headers:** all 23,711 functions of the game are exact with what the editor showed in its headers so far (28
+December). Three of them depend on how many names stand in front of them and fell to 99.97 in between: `choose_next_month_creature` of
+`adventure_map` (0x4d8ef0), `dig` of `adventure_frame` (0x4ac160) and `set` of `new_map_dialog` (0x7b1c60). They came back by
+themselves when more of the original's functions stood in `copy_on_write_ptr.h` and `isometric_map.h`. So put into a header what the
+original shows, build the whole game after it, and do not choose a spelling for these three.
 
 ## How to go on
 

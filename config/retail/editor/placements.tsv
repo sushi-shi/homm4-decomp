@@ -5985,7 +5985,6 @@ rva	size	kind	name	unit	evidence
 0x14aa70	0xa	function	_$E268	editor_adventure_map	referent
 0x14aa70	0xa	function	_$E275	editor_adventure_map	referent
 0x14ab40	0x1	function	_$E270	editor_adventure_map	referent
-0x14ab40	0x1	function	_$E277	editor_adventure_map	referent
 0x14ac20	0x1	function	_$E272	editor_adventure_map	referent
 0x14ac20	0x1	function	_$E279	editor_adventure_map	referent
 0x14ac80	0xd	function	?get_carryover_in_artifacts@t_editor_adventure_map@@QBEABVt_artifact_set@@XZ	-	referent
@@ -8006,7 +8005,6 @@ rva	size	kind	name	unit	evidence
 0x172600	0x43	function	??1?$t_editor_adv_object_type_registration@Vt_editor_conservatory@@@@QAE@XZ	-	referent
 0x172650	0x18	function	_$E216	editor_conservatory	body
 0x172670	0xa	function	_$E214	editor_conservatory	referent
-0x172670	0xa	function	_$E221	editor_conservatory	referent
 0x172680	0x43	function	??1?$t_editor_adv_object_type_registration@Vt_editor_random_conservatory@@@@QAE@XZ	-	referent
 0x172bd0	0x7	function	??1t_editor_linked_object_no_town@@UAE@XZ	-	referent
 0x172be0	0x20	function	??_Gt_editor_linked_object_no_town@@UAEPAXI@Z	-	referent
@@ -14304,7 +14302,6 @@ rva	size	kind	name	unit	evidence
 0x35f8d0	0x0	data	??_R2t_stack_editor@?%c:\work\campaign_editor\army_troops_dialog.cpp@@8	-	referent
 0x35f8e0	0x0	data	??_R3t_stack_editor@?%c:\work\campaign_editor\army_troops_dialog.cpp@@8	-	referent
 0x35f8f0	0x0	data	??_R4t_stack_editor@?%c:\work\campaign_editor\army_troops_dialog.cpp@@6B@	-	referent
-0x35f908	0x0	data	??_R1A@?0A@A@t_editor_army_stack_visitor@@8	-	referent
 0x35f920	0x0	data	??_R2t_editor_army_stack_visitor@@8	-	referent
 0x35f928	0x0	data	??_R3t_editor_army_stack_visitor@@8	-	referent
 0x35f938	0x0	data	??_R4t_editor_army_stack_visitor@@6B@	-	referent

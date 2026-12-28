@@ -28,6 +28,7 @@
 #include "mfc_screen_rect.h"
 #include "resource.h"
 #include "screen_rect.h"
+#include "streambuf_operators.h"
 
 DATA_AT(0x0081e350)
 extern t_screen_point const k_adv_object_thumbnail_size(60, 60);
@@ -123,6 +124,17 @@ public:
 	t_variable_enumerator(t_internal_edit_context& context)
 		: t_editor_script_variable_enumerator<t_internal_edit_context&>(context)
 	{
+	}
+
+	void enumerate(t_editor_adv_object const& object)
+	{
+		t_editor_scriptable_object const* scriptable_object = dynamic_cast<t_editor_scriptable_object const*>(&object);
+
+		if (scriptable_object != 0)
+		{
+			scriptable_object->enumerate_script_actions(*this);
+			scriptable_object->enumerate_script_expressions(*this);
+		}
 	}
 
 	virtual void receive(t_editor_script_action const& action, t_script_context context);
@@ -280,9 +292,11 @@ BOOL t_adv_object_data_source::OnRenderFileData(LPFORMATETC lpFormatEtc, CFile* 
 		return FALSE;
 	try
 	{
-		m_window.m_window.write_drag_data(buffer);
+		t_adv_object_listing_window_base::t_impl& impl = m_window;
+
+		impl.m_window.write_drag_data(buffer);
 	}
-	catch (...)
+	catch (t_streambuf_write_failure const&)
 	{
 		return FALSE;
 	}
@@ -346,14 +360,9 @@ void t_internal_edit_context::t_variable_enumerator::receive(t_editor_script_num
 VA(0x0041b7f0, 0x187)
 t_internal_edit_context::t_internal_edit_context(t_editor_adv_object const& object)
 {
-	t_variable_enumerator             enumerator(*this);
-	t_editor_scriptable_object const* scriptable_object = dynamic_cast<t_editor_scriptable_object const*>(&object);
+	t_variable_enumerator enumerator(*this);
 
-	if (scriptable_object != 0)
-	{
-		scriptable_object->enumerate_script_actions(enumerator);
-		scriptable_object->enumerate_script_expressions(enumerator);
-	}
+	enumerator.enumerate(object);
 }
 
 VA(0x0041be50, 0x1b)
@@ -666,8 +675,7 @@ int t_adv_object_listing_window_base::t_impl::hit_test(t_screen_point const& poi
 	int            scroll_pos = m_window.GetScrollPos(SB_VERT);
 	int            row = point.y / cell_size.y + scroll_pos;
 	int            column = point.x / cell_size.x;
-	int            width = get_client_rect().width();
-	int            num_columns = get_grid_size(width).x;
+	int            num_columns = get_grid_size(get_client_rect().width()).x;
 
 	if (column >= num_columns)
 		return -1;

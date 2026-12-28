@@ -1856,15 +1856,28 @@ int t_map_window::t_impl::find_best_height(t_editor_adventure_map const& adventu
 	{
 		int middle = (maximum + minimum) / 2;
 		int change = compute_height_change(adventure_map, object, pos, middle);
-		int size = absolute_value(change);
+		int size = change;
+
+		if (size < 0)
+			size = -size;
 
 		if (size < best_change)
 		{
 			best_change = size;
 			best_height = middle;
 		}
-		else if (size == best_change && absolute_value(middle - height) < absolute_value(best_height - height))
-			best_height = middle;
+		else if (size == best_change)
+		{
+			int distance = middle - height;
+			distance = absolute_value(distance);
+
+			int best_distance = best_height - height;
+			best_distance = absolute_value(best_distance);
+
+			if (distance < best_distance)
+				best_height = middle;
+		}
+
 		if (change > 0)
 			maximum = middle;
 		else if (change < 0)
@@ -2297,15 +2310,19 @@ int t_map_window::t_impl::place_object(std::auto_ptr<t_editor_adv_object> object
 	int                  level = m_renderer->get_view_level();
 	t_footprint const&   footprint = object->get_footprint();
 	t_level_map_point_2d level_pos(pos, level);
+	int                  result;
 
 	if (footprint.are_any_cells_flat())
 	{
-		t_height_map height_map
-			= get_height_changes(m_adventure_map, *object, level_pos, find_best_height(m_adventure_map, *object, level_pos));
+		int          height = find_best_height(m_adventure_map, *object, level_pos);
+		t_height_map height_map = get_height_changes(m_adventure_map, *object, level_pos, height);
 
-		return m_doc_body.place_object(m_map_id, object, level_pos, level, height_map);
+		result = m_doc_body.place_object(m_map_id, object, level_pos, level, height_map);
 	}
-	return m_doc_body.place_object(m_map_id, object, level_pos);
+	else
+		result = m_doc_body.place_object(m_map_id, object, level_pos);
+
+	return result;
 }
 
 VA(0x005ea710, 0x86)
@@ -3321,7 +3338,7 @@ void t_map_window::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 		impl.scroll_to(t_screen_point(pos.x, new_y));
 }
 
-inline void t_map_window::t_impl::on_mouse_entered()
+void t_map_window::t_impl::on_mouse_entered()
 {
 	m_is_mouse_inside = true;
 	resume_idle_processing();

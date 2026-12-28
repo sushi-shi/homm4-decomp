@@ -1,7 +1,10 @@
 # Names found by hand that no source line can claim: in the editor these are the functions that a macro of MFC writes,
 # GetMessageMap of BEGIN_MESSAGE_MAP. What stands in src/campaign_editor is claimed there, with VA(address, size).
 # unit: the unit of a static, or `-` for a name that every unit may use.
+# A function of MFC may have the bytes of others: runtime-map.tsv then has the name of the first one, and the import that
+# the function calls tells which one it is.
 rva	kind	unit	name
+0x2c6c1e	function	-	?SetStretchBltMode@CDC@@QAEHH@Z
 0x1caff0	function	-	?GetMessageMap@t_listbox_with_delete_handler@@MBEPBUAFX_MSGMAP@@XZ
 0x1c2850	function	-	?GetMessageMap@t_focus_rect_static@@MBEPBUAFX_MSGMAP@@XZ
 0x342878	data	-	??_7?$t_typed_import_text_error@Vt_editor_gateway@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@6B@

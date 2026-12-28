@@ -340,6 +340,7 @@ rva	size	kind	name	unit	evidence
 0xc570	0x16	function	??1?$t_counted_ptr@Vt_os_file@@@@QAE@XZ	-	body
 0xc570	0x16	function	??1?$t_counted_ptr@Vt_rect_list_cache@@@@QAE@XZ	-	body
 0xc570	0x16	function	??1?$t_counted_ptr@Vt_shared_file@@@@QAE@XZ	-	body
+0xc570	0x16	function	??1?$t_handler_1@AAPBVt_editor_adv_object@@@@QAE@XZ	-	body
 0xc570	0x16	function	??1?$t_handler_1@AAUt_place_object_callback_params@@@@QAE@XZ	-	body
 0xc570	0x16	function	??1?$t_handler_1@W4t_ai_importance@@@@QAE@XZ	-	body
 0xc570	0x16	function	??1?$t_handler_2@W4t_artifact_type@@AA_N@@QAE@XZ	-	body
@@ -993,6 +994,7 @@ rva	size	kind	name	unit	evidence
 0x22240	0xe	function	??1?$t_owned_ptr@Vt_timed_event_listbox@@@@QAE@XZ	-	body
 0x22240	0xe	function	??1?$t_owned_ptr@Vt_triggerable_event_general_page@?%c:\work\campaign_editor\edit_ownable_event.cpp@@@@QAE@XZ	-	body
 0x22250	0x81	function	??1?$t_mfc_dib_section@G@@UAE@XZ	-	body
+0x222e0	0xd	function	??1?$t_owned_ptr@V?$t_abstract_bitmap@G@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@V?$t_memory_bitmap@E@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@V?$t_memory_bitmap@G@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_abstract_file@@@@QAE@XZ	-	referent
@@ -1309,6 +1311,7 @@ rva	size	kind	name	unit	evidence
 0x30310	0x3f	function	?_Lower_bound@std@@YIPBQAVt_pixel_mask_viewer@@PBQAV2@0ABQAV2@U?$less@PAVt_pixel_mask_viewer@@@1@PAH@Z	-	body
 0x30350	0x3f	function	?_Upper_bound@std@@YIPBQAVt_pixel_mask_viewer@@PBQAV2@0ABQAV2@U?$less@PAVt_pixel_mask_viewer@@@1@PAH@Z	-	body
 0x30930	0x14	function	??0?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@QAE@ABV0@@Z	-	body
+0x30930	0x14	function	??0?$t_handler_1@AAPBVt_editor_adv_object@@@@QAE@ABV0@@Z	-	body
 0x30930	0x14	function	??0t_counted_ptr_base@@QAE@ABV0@@Z	-	body
 0x316a0	0xd	function	??1CWaitCursor@@QAE@XZ	-	referent
 0x326e0	0x3	function	?OnDraw@t_campaign_view@@MAEXPAVCDC@@@Z	-	referent
@@ -1347,6 +1350,8 @@ rva	size	kind	name	unit	evidence
 0x32fa0	0x3	function	??D?$t_counted_ptr@Vt_obstacle_brush_layer_map@@@@QBEAAVt_obstacle_brush_layer_map@@XZ	-	referent
 0x32fa0	0x3	function	?get@?$t_owned_ptr@VCTabCtrl@@@@QBEPAVCTabCtrl@@XZ	-	referent
 0x33780	0x2f	function	??4t_counted_ptr_base@@QAEAAV0@ABV0@@Z	-	body
+0x337f0	0x1e	function	??_G?$t_abstract_cache@V?$t_abstract_bitmap@G@@@@UAEPAXI@Z	-	referent
+0x337f0	0x1e	function	??_Gt_thumbnail_cache@@UAEPAXI@Z	-	referent
 0x35290	0xe	function	?deallocate@?$allocator@D@std@@QAEXPAXI@Z	-	body
 0x35290	0xe	function	?deallocate@?$allocator@H@std@@QAEXPAXI@Z	-	body
 0x35290	0xe	function	?deallocate@?$allocator@Ut_factory_entry@@@std@@QAEXPAXI@Z	-	body
@@ -1364,6 +1369,8 @@ rva	size	kind	name	unit	evidence
 0x358e0	0xa	function	??1?$t_owned_ptr@Vt_editor_patrol_info@@@@QAE@XZ	-	referent
 0x358e0	0xa	function	??1t_dialog_template@@QAE@XZ	-	referent
 0x358e0	0xa	function	??1t_tile_info@t_metatile_map@@QAE@XZ	-	referent
+0x358f0	0x1d	function	??1?$t_abstract_cache@V?$t_abstract_bitmap@G@@@@UAE@XZ	-	referent
+0x358f0	0x1d	function	??1t_thumbnail_cache@@UAE@XZ	-	referent
 0x35cc0	0x27	function	?_Construct@std@@YIXPAU?$pair@$$CBHV?$t_shared_ptr@Vt_map_window@@@@@1@ABU21@@Z	-	body
 0x35e80	0x69	function	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z	-	body
 0x35ef0	0x2e	function	?_Ucopy@?$vector@HV?$allocator@H@std@@@std@@IAEPAHPBH0PAH@Z	-	body
@@ -3495,6 +3502,7 @@ rva	size	kind	name	unit	evidence
 0x9a4f0	0x1e	function	??_G?$t_memory_bitmap@G@@UAEPAXI@Z	-	referent
 0x9a510	0x1d	function	??1?$t_memory_bitmap@G@@UAE@XZ	-	referent
 0x9a530	0x3b	function	?init@?$t_memory_bitmap@G@@QAEXHH@Z	-	body
+0x9a570	0x20	function	_$E217	create_object_thumbnail	body
 0x9a810	0x12	function	??0CComboBox@@QAE@XZ	-	referent
 0x9ab80	0x1e	function	??_Gt_editor_script_sequence@@UAEPAXI@Z	-	referent
 0x9aba0	0x20	function	??_Gt_editor_script_action@@UAEPAXI@Z	-	referent
@@ -3600,6 +3608,7 @@ rva	size	kind	name	unit	evidence
 0xb1480	0x4b	function	??1t_import_text_error@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1t_mfc_control_item_insert_failure_base@@UAE@XZ	-	referent
 0xb1c00	0x4e	function	?lower_bound@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IUt_string_insensitive_less@@V?$allocator@I@2@@2@Ut_string_insensitive_less@@V?$allocator@I@2@@std@@QAE?AViterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	-	referent
+0xb3410	0x13	function	??1?$auto_ptr@V?$t_abstract_bitmap@G@@@std@@QAE@XZ	-	body
 0xb3410	0x13	function	??1?$auto_ptr@Vt_abstract_adv_object@@@std@@QAE@XZ	-	body
 0xb3410	0x13	function	??1?$auto_ptr@Vt_adv_object_flag@@@std@@QAE@XZ	-	body
 0xb3410	0x13	function	??1?$auto_ptr@Vt_adv_object_image_24@@@std@@QAE@XZ	-	body
@@ -3719,6 +3728,7 @@ rva	size	kind	name	unit	evidence
 0xd1f70	0x9	function	?_Construct@std@@YIXPAHABH@Z	-	body
 0xd1f70	0x9	function	?_Construct@std@@YIXPAPAVt_cache_base@@ABQAV2@@Z	-	body
 0xd1f70	0x9	function	?_Construct@std@@YIXPAPAVt_map_renderer@@ABQAV2@@Z	-	body
+0xd1f70	0x9	function	?_Construct@std@@YIXPAPAVt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@ABQAV23@@Z	-	body
 0xd1f70	0x9	function	?_Construct@std@@YIXPAVt_terrain_transition@@ABV2@@Z	-	body
 0xd1f70	0x9	function	?_Construct@std@@YIXPAW4t_creature_ability@@ABW42@@Z	-	body
 0xd1f70	0x9	function	?_Construct@std@@YIXPAW4t_creature_type@@ABW42@@Z	-	body
@@ -9604,10 +9614,16 @@ rva	size	kind	name	unit	evidence
 0x201210	0x14	function	_$E15	obelisk_reward_type	body
 0x201230	0x34	function	?get_reward_type_from_keyword@@YI?AW4t_obelisk_reward_type@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	-	body
 0x201270	0x20	function	_$E24	obelisk_reward_type	body
+0x2013a0	0x1e	function	??_Gt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@UAEPAXI@Z	-	referent
+0x2013c0	0x1e	function	??_G?$t_abstract_cache_data@V?$t_abstract_bitmap@G@@@@UAEPAXI@Z	-	referent
+0x201760	0x44	function	?erase@?$list@PAVt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@V?$allocator@PAVt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@@std@@@std@@QAE?AViterator@12@V312@0@Z	-	body
 0x201760	0x44	function	?erase@?$list@Ut_candidate@?%c:\work\campaign_editor\obstacle_paint_brush_layer.cpp@@V?$allocator@Ut_candidate@?%c:\work\campaign_editor\obstacle_paint_brush_layer.cpp@@@std@@@std@@QAE?AViterator@12@V312@0@Z	-	body
 0x201760	0x44	function	?erase@?$list@Ut_empty_block@t_resource_file_dir@@V?$allocator@Ut_empty_block@t_resource_file_dir@@@std@@@std@@QAE?AViterator@12@V312@0@Z	-	body
 0x201760	0x44	function	?erase@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AViterator@12@V312@0@Z	-	body
 0x201760	0x44	function	?erase@?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAE?AViterator@12@V312@0@Z	-	body
+0x2017b0	0x2a	function	?_Buynode@?$list@PAVt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@V?$allocator@PAVt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	-	body
+0x2017e0	0x49	function	??1?$t_abstract_cache_data@V?$t_abstract_bitmap@G@@@@UAE@XZ	-	referent
+0x201830	0x60	function	??4?$t_owned_ptr@V?$t_abstract_bitmap@G@@@@QAEAAV0@V?$auto_ptr@V?$t_abstract_bitmap@G@@@std@@@Z	-	referent
 0x201b50	0x58	function	??1t_obstacle_paint_brush_list@@QAE@XZ	-	referent
 0x2027d0	0x33	function	??0t_obstacle_paint_brush_layer@@QAE@XZ	-	body
 0x202810	0x58	function	??1t_obstacle_paint_brush_layer_list@@QAE@XZ	-	body
@@ -9619,6 +9635,7 @@ rva	size	kind	name	unit	evidence
 0x204ce0	0x49	function	?push_back@?$list@Vt_obstacle_paint_brush_layer@@V?$allocator@Vt_obstacle_paint_brush_layer@@@std@@@std@@QAEXABVt_obstacle_paint_brush_layer@@@Z	-	body
 0x204d30	0xf	function	??Econst_iterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AV012@H@Z	-	body
 0x204d30	0xf	function	??Eiterator@?$list@PAVt_idle_processor@@V?$allocator@PAVt_idle_processor@@@std@@@std@@QAE?AV012@H@Z	-	body
+0x204d30	0xf	function	??Eiterator@?$list@PAVt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@V?$allocator@PAVt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@@std@@@std@@QAE?AV012@H@Z	-	body
 0x204d30	0xf	function	??Eiterator@?$list@Ut_empty_block@t_resource_file_dir@@V?$allocator@Ut_empty_block@t_resource_file_dir@@@std@@@std@@QAE?AV012@H@Z	-	body
 0x204d30	0xf	function	??Eiterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AV012@H@Z	-	body
 0x204d30	0xf	function	??Eiterator@?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAE?AV012@H@Z	-	body
@@ -11447,6 +11464,8 @@ rva	size	kind	name	unit	evidence
 0x3206b8	0x0	data	??_7bad_cast@std@@6B@	-	referent
 0x3206c8	0x0	data	??_7?$codecvt@DDH@std@@6B@	-	referent
 0x3206e8	0x0	data	??_7facet@locale@std@@6B@	-	referent
+0x320e14	0x0	data	??_7?$t_abstract_cache@V?$t_abstract_bitmap@G@@@@6B@	-	referent
+0x320e74	0x0	data	??_7t_thumbnail_cache@@6B@	-	referent
 0x320fb8	0x0	data	??_7?$t_abstract_cache@Vt_table@@@@6B@	-	referent
 0x320fc0	0x0	data	??_7?$t_pointer_cache@Vt_table@@@@6B@	-	referent
 0x320fc8	0x0	data	??_7?$t_ptr_cache_data@Vt_table@@@@6B?$t_abstract_cache_data@Vt_table@@@@@	-	referent
@@ -12758,6 +12777,8 @@ rva	size	kind	name	unit	evidence
 0x348770	0x0	data	??_7t_new_map_dialog@@6B@	-	referent
 0x348844	0x0	data	??_7t_new_campaign_dialog@@6B@	-	referent
 0x348914	0x0	data	?k_obelisk_color_names@@3QBQBVt_external_string@@B	-	referent
+0x348954	0x0	data	??_7t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@6B@	-	referent
+0x34896c	0x0	data	??_7?$t_abstract_cache_data@V?$t_abstract_bitmap@G@@@@6B@	-	referent
 0x348c1c	0x0	data	_k_first_color	obstacle_brush_layer_colors	referent
 0x348c28	0x0	data	_k_last_color	obstacle_brush_layer_colors	referent
 0x348f50	0x0	data	_k_first_tile_distance	obstacle_paint_brush	referent
@@ -13283,6 +13304,14 @@ rva	size	kind	name	unit	evidence
 0x35eae8	0x0	data	??_R1A@?0A@A@CDialog@@8	-	referent
 0x35eb00	0x0	data	??_R1A@?0A@A@CPropertyPage@@8	-	referent
 0x35ed28	0x0	data	??_R1A@?0A@A@CTabCtrl@@8	-	referent
+0x35ef80	0x0	data	??_R1A@?0A@A@?$t_abstract_cache@V?$t_abstract_bitmap@G@@@@8	-	referent
+0x35ef98	0x0	data	??_R2?$t_abstract_cache@V?$t_abstract_bitmap@G@@@@8	-	referent
+0x35efa0	0x0	data	??_R3?$t_abstract_cache@V?$t_abstract_bitmap@G@@@@8	-	referent
+0x35efb0	0x0	data	??_R4?$t_abstract_cache@V?$t_abstract_bitmap@G@@@@6B@	-	referent
+0x35f010	0x0	data	??_R1A@?0A@A@t_thumbnail_cache@@8	-	referent
+0x35f028	0x0	data	??_R2t_thumbnail_cache@@8	-	referent
+0x35f038	0x0	data	??_R3t_thumbnail_cache@@8	-	referent
+0x35f048	0x0	data	??_R4t_thumbnail_cache@@6B@	-	referent
 0x35f2d4	0x0	data	??_R2?$t_abstract_cache@Vt_table@@@@8	-	referent
 0x35f2e0	0x0	data	??_R3?$t_abstract_cache@Vt_table@@@@8	-	referent
 0x35f2f0	0x0	data	??_R4?$t_abstract_cache@Vt_table@@@@6B@	-	referent
@@ -16599,6 +16628,14 @@ rva	size	kind	name	unit	evidence
 0x37fbd8	0x0	data	??_R2t_new_campaign_dialog@@8	-	referent
 0x37fbf8	0x0	data	??_R3t_new_campaign_dialog@@8	-	referent
 0x37fc08	0x0	data	??_R4t_new_campaign_dialog@@6B@	-	referent
+0x37fc20	0x0	data	??_R2?$t_abstract_cache_data@V?$t_abstract_bitmap@G@@@@8	-	referent
+0x37fc38	0x0	data	??_R3?$t_abstract_cache_data@V?$t_abstract_bitmap@G@@@@8	-	referent
+0x37fc48	0x0	data	??_R4?$t_abstract_cache_data@V?$t_abstract_bitmap@G@@@@6B@	-	referent
+0x37fc60	0x0	data	??_R1A@?0A@A@?$t_abstract_cache_data@V?$t_abstract_bitmap@G@@@@8	-	referent
+0x37fc78	0x0	data	??_R1A@?0A@A@t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@8	-	referent
+0x37fc90	0x0	data	??_R2t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@8	-	referent
+0x37fca8	0x0	data	??_R3t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@8	-	referent
+0x37fcb8	0x0	data	??_R4t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@6B@	-	referent
 0x380150	0x0	data	??_R1A@?0A@A@t_abstract_file@@8	-	referent
 0x380168	0x0	data	??_R1A@?0A@A@t_os_file@@8	-	referent
 0x380180	0x0	data	??_R2t_os_file@@8	-	referent
@@ -17275,6 +17312,8 @@ rva	size	kind	name	unit	evidence
 0x3deca8	0x0	data	??_R0?AVCDialog@@@8	-	referent
 0x3decc0	0x0	data	??_R0?AVCPropertyPage@@@8	-	referent
 0x3dee20	0x0	data	??_R0?AVCTabCtrl@@@8	-	referent
+0x3df0f8	0x0	data	??_R0?AV?$t_abstract_cache@V?$t_abstract_bitmap@G@@@@@8	-	referent
+0x3df138	0x0	data	??_R0?AVt_thumbnail_cache@@@8	-	referent
 0x3df3f8	0x0	data	??_R0?AV?$t_abstract_cache@Vt_table@@@@@8	-	referent
 0x3df428	0x0	data	??_R0?AV?$t_pointer_cache@Vt_table@@@@@8	-	referent
 0x3df454	0x0	data	??_C@_0BB@LPEK@adventure?5object?$AA@	-	referent
@@ -19987,6 +20026,8 @@ rva	size	kind	name	unit	evidence
 0x4102d0	0x0	data	??_C@_0BF@DEH@silver?4obelisk_color?$AA@	-	referent
 0x4102e8	0x0	data	??_C@_0BF@CBIO@bronze?4obelisk_color?$AA@	-	referent
 0x410300	0x0	data	??_C@_08HBI@material?$AA@	-	referent
+0x410310	0x0	data	??_R0?AV?$t_abstract_cache_data@V?$t_abstract_bitmap@G@@@@@8	-	referent
+0x410350	0x0	data	??_R0?AVt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@@8	-	referent
 0x410870	0x0	data	??_R0?AVt_abstract_file@@@8	-	referent
 0x410890	0x0	data	??_R0?AVt_os_file@@@8	-	referent
 0x4108a8	0x0	data	??_C@_02INOK@w?$CL?$AA@	-	referent
@@ -21746,6 +21787,9 @@ rva	size	kind	name	unit	evidence
 0x448e00	0x0	data	_k_red_str	obelisk_color_names	referent
 0x448e18	0x0	data	_k_yellow_str	obelisk_color_names	referent
 0x448e30	0x0	data	?k_obelisk_reward_keywords@@3QBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@B	-	referent
+0x448e50	0x0	data	?s_count@t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@0HA	-	referent
+0x448e54	0x0	data	?s_unused@t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@0PAV?$list@PAVt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@V?$allocator@PAVt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@@std@@@std@@A	-	referent
+0x448e58	0x0	data	?s_unused_count@t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@0IA	-	referent
 0x448ee0	0x0	data	_k_tile_size	obstacle_paint_brush	referent
 0x448ee8	0x0	data	_k_diagonal_distance	obstacle_paint_brush	referent
 0x448ef8	0x0	data	_k_tile_size	obstacle_paint_brush_layer	referent

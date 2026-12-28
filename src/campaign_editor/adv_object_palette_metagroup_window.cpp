@@ -29,14 +29,14 @@ public:
 		select(-1);
 		m_windows.clear();
 	}
-	BOOL DeleteAllItems()
+	BOOL delete_all_items()
 	{
 		BOOL result = CTabCtrl::DeleteAllItems();
 
 		update_window_rect();
 		return result;
 	}
-	BOOL DeleteItem(int item)
+	BOOL delete_item(int item)
 	{
 		BOOL result = CTabCtrl::DeleteItem(item);
 
@@ -56,7 +56,7 @@ public:
 		return m_windows.size();
 	}
 	int  insert(std::auto_ptr<CWnd> window, int index);
-	BOOL InsertItem(int item, char const* text)
+	int  insert_item(int item, char const* text)
 	{
 		int result = CTabCtrl::InsertItem(item, text);
 
@@ -66,7 +66,7 @@ public:
 	}
 	std::auto_ptr<CWnd> remove(int index);
 	void                select(int index); // -1 for none
-	int                 SetCurSel(int item)
+	int                 select_item(int item)
 	{
 		int result = CTabCtrl::SetCurSel(item);
 
@@ -120,7 +120,7 @@ int t_tab_ctrl_base::insert(std::auto_ptr<CWnd> window, int index)
 {
 	window->ShowWindow(SW_HIDE);
 	window->MoveWindow(m_window_rect, FALSE);
-	m_windows.insert(m_windows.begin() + index, t_shared_ptr<CWnd>(window));
+	m_windows.insert(m_windows.begin() + index, window);
 	if (m_selection >= index)
 		m_selection++;
 	return index;
@@ -168,7 +168,7 @@ void t_tab_ctrl_base::update_window_rect()
 	if (rect == m_window_rect)
 		return;
 	for (t_window_list::iterator window = m_windows.begin(); window != m_windows.end(); ++window)
-		(*window)->MoveWindow(rect);
+		(*window)->MoveWindow(&rect);
 	m_window_rect = rect;
 }
 
@@ -182,14 +182,33 @@ public:
 	{
 	}
 
-	// null for none
-	t_adv_object_palette_group_window* get_selected_window() const
+	t_editor_adv_object const* get_selected_object() const // null for none
 	{
 		if (get_selection() == -1)
 			return 0;
-		return static_cast<t_adv_object_palette_group_window*>(get_window(get_selection()));
+		return static_cast<t_adv_object_palette_group_window*>(get_window(get_selection()))->get_selected_object();
 	}
 }; // SIZE(t_adv_object_palette_metagroup_window::t_tab_ctrl, 0x68)
+
+inline void t_adv_object_palette_metagroup_window::insert_groups()
+{
+	int count = m_metagroup.get_group_count();
+
+	for (int i = 0; i < count; i++)
+		insert_group(m_metagroup.get_group(i), i);
+}
+
+inline void t_adv_object_palette_metagroup_window::remove_groups()
+{
+	while (m_tab_ctrl->get_window_count() > 0)
+		remove_group(m_tab_ctrl->get_window_count() - 1);
+}
+
+inline void t_adv_object_palette_metagroup_window::select_group(int index)
+{
+	m_tab_ctrl->select_item(index);
+	m_tab_ctrl->select(index);
+}
 
 BEGIN_MESSAGE_MAP(t_adv_object_palette_metagroup_window, CWnd)
 	ON_NOTIFY(TCN_SELCHANGE, k_tab_ctrl_id, on_select_group)
@@ -204,24 +223,16 @@ t_adv_object_palette_metagroup_window::t_adv_object_palette_metagroup_window(CWn
 	if (!Create(NULL, NULL, WS_CHILD | WS_VISIBLE, CRect(0, 0, 0, 0), parent, 0))
 		throw t_constructor_failure<t_adv_object_palette_metagroup_window>();
 	m_tab_ctrl.reset(new t_tab_ctrl(this, k_tab_ctrl_id));
-
-	int count = m_metagroup.get_group_count();
-
-	for (int i = 0; i < count; i++)
-		insert_group(m_metagroup.get_group(i), i);
+	insert_groups();
 	if (m_tab_ctrl->get_window_count() > 0)
-	{
-		m_tab_ctrl->SetCurSel(0);
-		m_tab_ctrl->select(0);
-	}
+		select_group(0);
 	m_metagroup.add_viewer(this);
 
 	int selection = AfxGetApp()->GetProfileInt(k_registry_section, k_registry_entry, 0);
 
-	if (selection >= m_metagroup.get_group_count())
+	if (m_metagroup.get_group_count() <= selection)
 		selection = 0;
-	m_tab_ctrl->SetCurSel(selection);
-	m_tab_ctrl->select(selection);
+	select_group(selection);
 }
 
 VA(0x004323a0, 0x87)
@@ -233,11 +244,7 @@ t_adv_object_palette_metagroup_window::~t_adv_object_palette_metagroup_window()
 VA(0x00432430, 0x1d)
 t_editor_adv_object const* t_adv_object_palette_metagroup_window::get_selected_object() const
 {
-	t_adv_object_palette_group_window* window = m_tab_ctrl->get_selected_window();
-
-	if (window == 0)
-		return 0;
-	return window->get_selected_object();
+	return m_tab_ctrl->get_selected_object();
 }
 
 VA(0x00432450, 0x223)
@@ -248,7 +255,7 @@ void t_adv_object_palette_metagroup_window::insert_group(t_adv_object_palette_gr
 	m_tab_ctrl->insert(std::auto_ptr<CWnd>(new t_adv_object_palette_group_window(m_tab_ctrl.get(), group)), index);
 	try
 	{
-		if (m_tab_ctrl->InsertItem(index, group.get_name().c_str()) == -1)
+		if (m_tab_ctrl->insert_item(index, group.get_name().c_str()) == -1)
 			throw std::runtime_error("");
 	}
 	catch (...)
@@ -258,7 +265,7 @@ void t_adv_object_palette_metagroup_window::insert_group(t_adv_object_palette_gr
 	}
 	if (is_first)
 	{
-		m_tab_ctrl->CTabCtrl::SetCurSel(0);
+		m_tab_ctrl->SetCurSel(0);
 		m_tab_ctrl->select(0);
 	}
 }
@@ -266,8 +273,12 @@ void t_adv_object_palette_metagroup_window::insert_group(t_adv_object_palette_gr
 VA(0x00432680, 0x5f)
 void t_adv_object_palette_metagroup_window::on_clearing(t_adv_object_palette_metagroup& metagroup)
 {
-	while (m_tab_ctrl->get_window_count() > 0)
-		remove_group(m_tab_ctrl->get_window_count() - 1);
+	remove_groups();
+}
+
+VA(0x004326e0, 0x3)
+void t_adv_object_palette_metagroup_window::on_destroyed(t_adv_object_palette_metagroup& metagroup)
+{
 }
 
 void t_adv_object_palette_metagroup_window::on_moving_palette_group(t_adv_object_palette_metagroup& metagroup,
@@ -302,15 +313,9 @@ void t_adv_object_palette_metagroup_window::on_replaced(t_adv_object_palette_met
 	m_metagroup.remove_viewer(this);
 	try
 	{
-		int count = m_metagroup.get_group_count();
-
-		for (int i = 0; i < count; i++)
-			insert_group(m_metagroup.get_group(i), i);
+		insert_groups();
 		if (m_tab_ctrl->get_window_count() > 0)
-		{
-			m_tab_ctrl->SetCurSel(0);
-			m_tab_ctrl->select(0);
-		}
+			select_group(0);
 	}
 	catch (...)
 	{
@@ -324,13 +329,13 @@ VA(0x00432950, 0x14d)
 void t_adv_object_palette_metagroup_window::on_replacing(t_adv_object_palette_metagroup& metagroup)
 {
 	m_tab_ctrl->clear();
-	m_tab_ctrl->DeleteAllItems();
+	m_tab_ctrl->delete_all_items();
 }
 
 VA(0x00432aa0, 0xfe)
 void t_adv_object_palette_metagroup_window::remove_group(int index)
 {
-	m_tab_ctrl->DeleteItem(index);
+	m_tab_ctrl->delete_item(index);
 	m_tab_ctrl->remove(index);
 }
 

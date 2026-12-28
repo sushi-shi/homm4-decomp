@@ -1396,6 +1396,7 @@ rva	size	kind	name	unit	evidence
 0x2b4a0	0x196	function	??0t_adv_object_palette_group_window@@QAE@PAVCWnd@@AAVt_adv_object_palette_group@@@Z	-	referent
 0x2b640	0x1e	function	??_GCFont@@UAEPAXI@Z	-	referent
 0x2b660	0x3c	function	??1CFont@@UAE@XZ	-	referent
+0x2ba90	0x66	function	?get_selected_object@t_adv_object_palette_group_window@@QBEPBVt_editor_adv_object@@XZ	-	referent
 0x2bbd0	0x12	function	?on_moving_palette_group@t_adv_object_palette_metagroup_window@@EAEXAAVt_adv_object_palette_metagroup@@HH@Z	-	referent
 0x2beb0	0x12	function	?on_palette_group_moved@t_adv_object_palette_metagroup_window@@EAEXAAVt_adv_object_palette_metagroup@@HH@Z	-	referent
 0x2e0f0	0x20	function	??1?$auto_ptr@Vt_adv_object_palette_group@@@std@@QAE@XZ	-	referent
@@ -1487,7 +1488,10 @@ rva	size	kind	name	unit	evidence
 0x319f0	0x90	function	??1t_tab_ctrl_base@?%c:\work\campaign_editor\adv_object_palette_metagroup_window.cpp@@UAE@XZ	-	referent
 0x31ef0	0x6	function	?GetMessageMap@t_adv_object_palette_metagroup_window@@MBEPBUAFX_MSGMAP@@XZ	-	referent
 0x32160	0x7	function	??1t_adv_object_palette_metagroup_viewer@@IAE@XZ	-	referent
+0x32170	0x1e	function	??_Gt_tab_ctrl@t_adv_object_palette_metagroup_window@@UAEPAXI@Z	-	referent
+0x32190	0x90	function	??1t_tab_ctrl@t_adv_object_palette_metagroup_window@@UAE@XZ	-	referent
 0x32220	0x1e	function	??_Gt_adv_object_palette_metagroup_window@@UAEPAXI@Z	-	referent
+0x32240	0x15a	function	??0?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
 0x326e0	0x3	function	?OnDraw@t_campaign_view@@MAEXPAVCDC@@@Z	-	referent
 0x326e0	0x3	function	?export_text@t_editor_adv_object@@UBEXAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z	-	referent
 0x326e0	0x3	function	?export_text@t_editor_creature_stack@@UBEXAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z	-	referent
@@ -1522,6 +1526,7 @@ rva	size	kind	name	unit	evidence
 0x32900	0x28	function	?MoveWindow@CWnd@@QAEXPBUtagRECT@@H@Z	-	body
 0x32930	0x1c	function	?AdjustRect@CTabCtrl@@QAEXHPAUtagRECT@@@Z	-	body
 0x32c60	0x60	function	??1?$vector@V?$t_shared_ptr@VCWnd@@@@V?$allocator@V?$t_shared_ptr@VCWnd@@@@@std@@@std@@QAE@XZ	-	body
+0x32cc0	0x2d1	function	?insert@?$vector@V?$t_shared_ptr@VCWnd@@@@V?$allocator@V?$t_shared_ptr@VCWnd@@@@@std@@@std@@QAEXPAV?$t_shared_ptr@VCWnd@@@@IABV3@@Z	-	referent
 0x32fa0	0x3	function	??Bt_qualified_adv_object_type@@QBE?AW4t_adv_object_type@@XZ	-	referent
 0x32fa0	0x3	function	??C?$t_owned_ptr@Ut_data@t_editor_quest_origin_site@@@@QBEPAUt_data@t_editor_quest_origin_site@@XZ	-	referent
 0x32fa0	0x3	function	??C?$t_owned_ptr@Vt_editor_artifact@@@@QBEPAVt_editor_artifact@@XZ	-	referent
@@ -4196,6 +4201,7 @@ rva	size	kind	name	unit	evidence
 0xb1480	0x4b	function	??1?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_global_event@Vt_editor_global_timed_event_base@@Ut_editor_global_timed_event_traits@@@@@@Vruntime_error@std@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@@Vruntime_error@std@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_adv_object_listing_window_base@@Vruntime_error@std@@@@UAE@XZ	-	referent
+0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_army_troops_dialog@@Vruntime_error@std@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_artifact_list_dialog@@Vruntime_error@std@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_campaign_view@@Vruntime_error@std@@@@UAE@XZ	-	referent
@@ -5803,6 +5809,7 @@ rva	size	kind	name	unit	evidence
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_global_event@Vt_editor_global_timed_event_base@@Ut_editor_global_timed_event_traits@@@@@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_adv_object_listing_window_base@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
+0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_army_troops_dialog@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_artifact_list_dialog@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_campaign_view@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
@@ -12567,6 +12574,7 @@ rva	size	kind	name	unit	evidence
 0x2d8688	0x6	function	?GetRuntimeClass@CBitmap@@UBEPAUCRuntimeClass@@XZ	-	referent
 0x2d868e	0x6	function	?GetRuntimeClass@CRgn@@UBEPAUCRuntimeClass@@XZ	-	referent
 0x2d87ea	0x6	function	?GetRuntimeClass@CMenu@@UBEPAUCRuntimeClass@@XZ	-	referent
+0x2d89b0	0x6c	function	?GetProfileIntA@CWinApp@@QAEIPBD0H@Z	-	referent
 0x2d8f27	0x26	function	?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ	-	referent
 0x2d8ff7	0x6	function	?GetRuntimeClass@CPropertyPage@@UBEPAUCRuntimeClass@@XZ	-	referent
 0x2d8ffd	0x6	function	?GetRuntimeClass@CPropertySheet@@UBEPAUCRuntimeClass@@XZ	-	referent
@@ -12818,6 +12826,8 @@ rva	size	kind	name	unit	evidence
 0x320b08	0x0	data	?_messageEntries@t_adv_object_palette_metagroup_window@@0QBUAFX_MSGMAP_ENTRY@@B	-	referent
 0x320b54	0x0	data	??_7?$t_constructor_failure@Vt_tab_ctrl_base@?%c:\work\campaign_editor\adv_object_palette_metagroup_window.cpp@@Vruntime_error@std@@@@6B@	-	referent
 0x320b64	0x0	data	??_7t_tab_ctrl_base@?%c:\work\campaign_editor\adv_object_palette_metagroup_window.cpp@@6B@	-	referent
+0x320c24	0x0	data	??_7t_tab_ctrl@t_adv_object_palette_metagroup_window@@6B@	-	referent
+0x320ce4	0x0	data	??_7?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@6B@	-	referent
 0x320cf4	0x0	data	??_7t_adv_object_palette_metagroup_window@@6Bt_adv_object_palette_metagroup_viewer@@@	-	referent
 0x320d20	0x0	data	??_7t_adv_object_palette_metagroup_window@@6BCWnd@@@	-	referent
 0x320ddc	0x0	data	??_7t_adv_object_palette_metagroup_viewer@@6B@	-	referent
@@ -14748,6 +14758,14 @@ rva	size	kind	name	unit	evidence
 0x35edb0	0x0	data	??_R2t_adv_object_palette_metagroup_viewer@@8	-	referent
 0x35edb8	0x0	data	??_R3t_adv_object_palette_metagroup_viewer@@8	-	referent
 0x35edc8	0x0	data	??_R4t_adv_object_palette_metagroup_viewer@@6B@	-	referent
+0x35ede0	0x0	data	??_R1A@?0A@A@t_tab_ctrl@t_adv_object_palette_metagroup_window@@8	-	referent
+0x35edf8	0x0	data	??_R2t_tab_ctrl@t_adv_object_palette_metagroup_window@@8	-	referent
+0x35ee18	0x0	data	??_R3t_tab_ctrl@t_adv_object_palette_metagroup_window@@8	-	referent
+0x35ee28	0x0	data	??_R4t_tab_ctrl@t_adv_object_palette_metagroup_window@@6B@	-	referent
+0x35ee40	0x0	data	??_R1A@?0A@A@?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@8	-	referent
+0x35ee58	0x0	data	??_R2?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@8	-	referent
+0x35ee68	0x0	data	??_R3?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@8	-	referent
+0x35ee78	0x0	data	??_R4?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@6B@	-	referent
 0x35ee90	0x0	data	??_R4t_adv_object_palette_metagroup_window@@6Bt_adv_object_palette_metagroup_viewer@@@	-	referent
 0x35eea8	0x0	data	??_R1DM@?0A@A@t_adv_object_palette_metagroup_viewer@@8	-	referent
 0x35eec0	0x0	data	??_R1A@?0A@A@t_adv_object_palette_metagroup_window@@8	-	referent
@@ -18482,6 +18500,9 @@ rva	size	kind	name	unit	evidence
 0x38ab70	0x0	data	__CT??_R0?AV?$t_constructor_failure@Vt_tab_ctrl_base@?%c:\work\campaign_editor\adv_object_palette_metagroup_window.cpp@@Vruntime_error@std@@@@@8??0?$t_constructor_failure@Vt_tab_ctrl_base@?%c:\work\campaign_editor\adv_object_palette_metagroup_window.cpp@@Vruntime_error@std@@@@QAE@ABV0@@Z28	-	referent
 0x38ab90	0x0	data	__CTA3?AV?$t_constructor_failure@Vt_tab_ctrl_base@?%c:\work\campaign_editor\adv_object_palette_metagroup_window.cpp@@Vruntime_error@std@@@@	-	referent
 0x38aba0	0x0	data	__TI3?AV?$t_constructor_failure@Vt_tab_ctrl_base@?%c:\work\campaign_editor\adv_object_palette_metagroup_window.cpp@@Vruntime_error@std@@@@	-	referent
+0x38acc8	0x0	data	__CT??_R0?AV?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@@8??0?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@QAE@ABV0@@Z28	-	referent
+0x38ace8	0x0	data	__CTA3?AV?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@	-	referent
+0x38acf8	0x0	data	__TI3?AV?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@	-	referent
 0x38dde8	0x0	data	__CT??_R0?AV?$t_constructor_failure@Vt_army_troops_dialog@@Vruntime_error@std@@@@@8??0?$t_constructor_failure@Vt_army_troops_dialog@@Vruntime_error@std@@@@QAE@ABV0@@Z28	-	referent
 0x38de08	0x0	data	__CTA3?AV?$t_constructor_failure@Vt_army_troops_dialog@@Vruntime_error@std@@@@	-	referent
 0x38de18	0x0	data	__TI3?AV?$t_constructor_failure@Vt_army_troops_dialog@@Vruntime_error@std@@@@	-	referent
@@ -18902,8 +18923,10 @@ rva	size	kind	name	unit	evidence
 0x3dee20	0x0	data	??_R0?AVCTabCtrl@@@8	-	referent
 0x3dee38	0x0	data	??_R0?AVt_tab_ctrl_base@?%c:\work\campaign_editor\adv_object_palette_metagroup_window.cpp@@@8	-	referent
 0x3deea8	0x0	data	??_R0?AV?$t_constructor_failure@Vt_tab_ctrl_base@?%c:\work\campaign_editor\adv_object_palette_metagroup_window.cpp@@Vruntime_error@std@@@@@8	-	referent
+0x3def48	0x0	data	??_R0?AVt_tab_ctrl@t_adv_object_palette_metagroup_window@@@8	-	referent
 0x3def88	0x0	data	??_R0?AVt_adv_object_palette_metagroup_viewer@@@8	-	referent
 0x3defc0	0x0	data	??_R0?AVt_adv_object_palette_metagroup_window@@@8	-	referent
+0x3deff8	0x0	data	??_R0?AV?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@@8	-	referent
 0x3df05c	0x0	data	_k_registry_entry	adv_object_palette_metagroup_window	referent
 0x3df0f8	0x0	data	??_R0?AV?$t_abstract_cache@V?$t_abstract_bitmap@G@@@@@8	-	referent
 0x3df138	0x0	data	??_R0?AVt_thumbnail_cache@@@8	-	referent

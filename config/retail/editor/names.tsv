@@ -93,8 +93,6 @@ rva	kind	unit	name
 0x2db923	function	-	?SetIndicators@SECStatusBar@@QAEHPBIH@Z
 0x1ec490	function	-	?center_on_object@t_map_window@@QAEXABH@Z
 0x29d8f6	function	-	?GetMessageMap@SECToolBarSheet@@MBEPBUAFX_MSGMAP@@XZ
-0x306f0	function	-	??0t_adv_object_palette_metagroup_page@@QAE@AAVt_adv_object_palette_metagroup@@Vt_handler@@@Z
-0x309c0	function	-	??1t_adv_object_palette_metagroup_page@@UAE@XZ
 0x2019a0	function	-	??0t_obstacle_brush_customize_page@@QAE@XZ
 0x201bb0	function	-	??1t_obstacle_brush_customize_page@@UAE@XZ
 0x3475c0	data	-	??_7SECToolBarSheet@@6B@

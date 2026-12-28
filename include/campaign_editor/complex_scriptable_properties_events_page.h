@@ -78,11 +78,7 @@ template <class t_object>
 class t_complex_scriptable_properties_events_page : public t_complex_scriptable_properties_events_page_base
 {
 public:
-	t_complex_scriptable_properties_events_page(t_object& object, t_edit_script_context_info const& context)
-		: t_complex_scriptable_properties_events_page_base(t_traits::k_events_page_id, t_traits::k_events_page_table_name),
-		  m_object(object), m_context(context), m_changed(false)
-	{
-	}
+	t_complex_scriptable_properties_events_page(t_object& object, t_edit_script_context_info const& context);
 
 	bool is_changed() const
 	{
@@ -124,6 +120,14 @@ private:
 	CComboBox                         m_category_box;
 	t_owned_ptr<CDialog>              m_event_lists[k_event_category_count];
 }; // SIZE(t_complex_scriptable_properties_events_page, 0x1fc) with four built-in events
+
+template <class t_object>
+t_complex_scriptable_properties_events_page<t_object>::t_complex_scriptable_properties_events_page(
+	t_object& object, t_edit_script_context_info const& context)
+	: t_complex_scriptable_properties_events_page_base(t_traits::k_events_page_id, t_traits::k_events_page_table_name),
+	  m_object(object), m_context(context), m_changed(false)
+{
+}
 
 template <class t_object>
 void t_complex_scriptable_properties_events_page<t_object>::DoDataExchange(CDataExchange* pDX)

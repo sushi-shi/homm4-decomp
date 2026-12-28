@@ -25,9 +25,14 @@ public:
 	virtual t_editor_name_set const& get_hero_names() const = 0;
 	virtual t_editor_name_set const& get_numeric_variable_names() const = 0;
 	virtual t_editor_name_set const& get_town_names() const = 0;
-	// Of the town that the script belongs to: k_town_none without one, or if the game chooses its kind.
+	// Of the town that has the script: k_town_none without one, or if the game chooses it.
 	virtual t_town_type              get_town_type() const = 0;
 	virtual t_editor_name_set const& get_triggerable_event_names() const = 0;
+
+protected:
+	~t_edit_script_context_info()
+	{
+	}
 };
 
 #endif

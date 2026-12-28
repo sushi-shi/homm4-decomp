@@ -14,6 +14,7 @@
 #include "hero_scriptable_event.h"
 #include "owned_ptr.h"
 #include "script_context_type.h"
+#include "static_vector.h"
 
 // Copies of it have events of their own.
 class t_editor_hero_events
@@ -22,9 +23,10 @@ public:
 	class t_read_failure : public std::exception
 	{
 	};
-	typedef std::vector<t_editor_ownable_continuous_event>  t_continuous_event_vector;
-	typedef std::vector<t_editor_ownable_timed_event>       t_timed_event_vector;
-	typedef std::vector<t_editor_ownable_triggerable_event> t_triggerable_event_vector;
+	typedef t_static_vector<t_editor_ownable_built_in_event, k_hero_scriptable_event_count> t_built_in_event_vector;
+	typedef std::vector<t_editor_ownable_continuous_event>                                 t_continuous_event_vector;
+	typedef std::vector<t_editor_ownable_timed_event>                                      t_timed_event_vector;
+	typedef std::vector<t_editor_ownable_triggerable_event>                                t_triggerable_event_vector;
 
 	t_editor_hero_events();
 	t_editor_hero_events(std::streambuf& stream, int version);
@@ -61,6 +63,19 @@ inline bool operator!=(t_editor_hero_events const& left, t_editor_hero_events co
 {
 	return !(left == right);
 }
+
+struct t_editor_hero_events::t_data
+{
+	t_data()
+	{
+	}
+	t_data(std::streambuf& stream, int version);
+
+	t_built_in_event_vector    m_built_in_events;
+	t_timed_event_vector       m_timed_events;
+	t_triggerable_event_vector m_triggerable_events;
+	t_continuous_event_vector  m_continuous_events;
+};
 
 class t_editor_abstract_scriptable_hero : public t_editor_scriptable_object
 {

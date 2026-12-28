@@ -461,6 +461,11 @@ source = "src/campaign_editor/edit_sign.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_town"
+source = "src/campaign_editor/edit_town.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_abstract_scriptable_army"
 source = "src/campaign_editor/editor_abstract_scriptable_army.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

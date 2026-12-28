@@ -11,8 +11,6 @@
 // compiler copied: with loops in their place it calls other functions.
 namespace
 {
-	typedef t_static_vector<t_editor_ownable_built_in_event, k_hero_scriptable_event_count> t_built_in_events;
-
 	t_script_context const k_built_in_event_context[k_hero_scriptable_event_count] =
 	{
 		k_script_context_hero_and_enemy,
@@ -41,25 +39,12 @@ namespace
 	}
 }
 
-struct t_editor_hero_events::t_data
-{
-	t_data()
-	{
-	}
-	t_data(std::streambuf& stream, int version);
-
-	t_built_in_events          m_built_in_events;
-	t_timed_event_vector       m_timed_events;
-	t_triggerable_event_vector m_triggerable_events;
-	t_continuous_event_vector  m_continuous_events;
-};
-
 VA(0x0053caf0, 0x126)
 t_editor_hero_events::t_data::t_data(std::streambuf& stream, int version)
 {
-	t_built_in_events::iterator const end = m_built_in_events.end();
+	t_built_in_event_vector::iterator const end = m_built_in_events.end();
 
-	for (t_built_in_events::iterator event = m_built_in_events.begin(); event != end; ++event)
+	for (t_built_in_event_vector::iterator event = m_built_in_events.begin(); event != end; ++event)
 		if (!event->read(stream))
 			throw t_read_failure();
 	if (!read_events(stream, version, m_timed_events) || !read_events(stream, version, m_triggerable_events)

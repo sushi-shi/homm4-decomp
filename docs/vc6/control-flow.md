@@ -39,6 +39,18 @@ stands before it:
   0x332A in our `.pch` and the constructor at 0x4EF in its unit, so no function of `<stdexcept>` and `<locale>`
   comes between it and the constructor with a `try` block that throws it.
 
+**The same order says which calls can throw.** Once a function is compiled, the compiler knows whether it can throw. A caller that
+it takes later notes no exception state for a call that cannot. So one `mov byte ptr [esp+x], n` too many or too few in
+front of a call of `std::string::_Tidy` or of a constructor is a question of order: was that function compiled before
+the caller?
+
+- The members of a template stand in rounds: those that the ordinary functions use, then those that these use, and so on. In one
+  round the bodies inside their class come first and those behind it last. A body inside the class was compiled
+  before `_Tidy` where the original's came after it: `t_complex_scriptable_properties_events_page` of the editor, 0x538de0.
+- In one round and place the classes stand in the order in which a member of each was first used. A structure that a header
+  defines, with its constructor, is such a use. In the editor's edit_army it puts `t_static_vector`, 0x508ae0, before the
+  functions of the page, where `sizeof` changes nothing.
+
 ## Two jumps to one label
 
 `jumpsToLabel` compares the ends of all blocks that jump to one label without a condition. The first jump in the label's

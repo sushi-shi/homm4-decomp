@@ -5,6 +5,7 @@
 #define RESOURCE_H
 
 // The three states of a check box in t_disabled_check_listbox.
+#define IDI_CHECK_NONE                               277
 #define IDI_CHECK_LISTBOX_UNCHECKED                  278
 #define IDI_CHECK_LISTBOX_CHECKED                    279
 #define IDI_CHECK_LISTBOX_DISABLED                   280
@@ -19,6 +20,7 @@
 #define IDD_ELEVATION_TOOL                           256
 #define IDD_SHRINE_PROPERTIES                        257
 #define IDD_OWNABLE_PROPERTIES                       258
+#define IDD_TOWN_PROPERTIES                          259
 #define IDD_SELECT_SPELL                             260
 #define IDD_CREATE_ARTIFACT                          261
 #define IDD_CREATURE_STACK_PROPERTIES                262
@@ -26,12 +28,18 @@
 #define IDD_ARMY_TROOPS                              264
 #define IDD_SELECT_SKILL                             270
 #define IDD_ARMY_PROPERTIES                          273
+#define IDD_TOWN_BUILDINGS                           276
+#define IDD_TOWN_SPELLS                              281
 #define IDD_HERO_EVENTS                              296
 #define IDD_HERO_TIMED_EVENT_LIST                    298
+#define IDD_TOWN_EVENTS                              300
+#define IDD_TOWN_TIMED_EVENT_LIST                    301
 #define IDD_GATEWAY_PROPERTIES                       319
 #define IDD_DELETION_MARKER_PROPERTIES               320
 #define IDD_HERO_NAMED_EVENT_LIST                    324
+#define IDD_TOWN_NAMED_EVENT_LIST                    325
 #define IDD_EVENT_SCRIPT                             346
+#define IDD_TOWN_BUILT_IN_EVENT_LIST                 347
 #define IDD_HERO_BUILT_IN_EVENT_LIST                 348
 #define IDD_OWNABLE_TIMED_EVENT                      349
 #define IDD_OWNABLE_TRIGGERABLE_EVENT                350
@@ -49,10 +57,12 @@
 #define IDD_GLOBAL_PLACED_EVENT                      363
 #define IDD_OBELISK_MARKER_PROPERTIES                364
 #define IDD_BAD_TYPE                                 374
+#define IDD_TOWN_TROOPS                              376
 #define IDD_ARMY_EVENTS                              377
 #define IDD_ARMY_BUILT_IN_EVENT_LIST                 378
 #define IDD_ARMY_NAMED_EVENT_LIST                    379
 #define IDD_ARMY_TIMED_EVENT_LIST                    380
+#define IDD_TOWN_SKILLS                              381
 #define IDD_OWNABLE_OWNER                            383
 #define IDD_OWNABLE_SCRIPTABLE_GENERAL               384
 #define IDD_OWNABLE_SCRIPTABLE_EVENTS                385
@@ -103,6 +113,8 @@
 #define IDC_OWNER                                    1027
 #define IDC_NAME                                     1028
 #define IDC_BOAT_TYPE                                1028
+#define IDC_CUSTOM_TOWN_NAME                         1029
+#define IDC_ALIGNMENT                                1030
 #define IDC_ARTIFACT_LIST                            1032
 #define IDC_CREATURE_TYPE                            1033
 #define IDC_CREATURE_QUANTITY                        1034
@@ -114,8 +126,10 @@
 #define IDC_PANE                                     1041
 #define IDC_ARMY_TROOPS_LIST                         1042
 #define IDC_NEW_EDIT_BUTTON                          1043
+#define IDC_CUSTOM_TOWN_GARRISON                     1046
 #define IDC_SELECT_SKILL_SKILLS                      1067
 #define IDC_SELECT_SKILL_BASIC                       1068
+#define IDC_TOWN_SKILLS                              1073
 #define IDC_EDIT_BUTTON                               1076
 #define IDC_PATROL_GUARD                             1093
 #define IDC_PATROL_WANDER                            1094
@@ -126,6 +140,10 @@
 #define IDC_CUSTOM_PATROL                            1099
 #define IDC_PATROL_TYPE_LABEL                        1100
 #define IDC_PATROL_RADIUS_LABEL                      1101
+#define IDC_BUILDING_TREE                            1102
+#define IDC_CUSTOM_BUILDINGS                         1103
+#define IDC_HAS_FORT                                 1104
+#define IDC_MAGE_GUILD_BUILDING                      1105
 #define IDC_SPELL_LEVEL                              1106
 #define IDC_REQUIRED_SPELLS                          1107
 #define IDC_POTENTIAL_SPELLS                         1108
@@ -192,11 +210,13 @@
 #define IDC_LINK_PLAYER                              1259
 #define IDC_LINK_PLAYER_COLOR                        1260
 #define IDC_SKILLS                                   1261
+#define IDC_LINK_TOWN_TO_PLAYER                      1262
 #define IDC_OBELISK_MARKER_RADIUS                    1264
 #define IDC_CREATE_ARTIFACT_AMOUNT_LABEL             1278
 #define IDC_YES_ALL                                  1280
 #define IDC_BAD_TYPE_MESSAGE                         1281
 #define IDC_BAD_TYPE_ICON                            1282
+#define IDC_CUSTOM_SKILLS                            1284
 #define IDC_CUSTOM_STRENGTH                          1353
 #define IDC_CUSTOM_GARRISON                          1353
 #define IDC_LINK_PANE                                1354

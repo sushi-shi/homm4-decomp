@@ -1249,6 +1249,8 @@ rva	size	kind	name	unit	evidence
 0x28fd0	0x3b	function	??0?$fpos@H@std@@QAE@J@Z	-	body
 0x29010	0xaa	function	??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAE@XZ	-	body
 0x29650	0x58	function	?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXXZ	-	body
+0x29b00	0x4	function	??_9@$BA@AE	-	referent
+0x29b20	0x5	function	??_9@$B3AE	-	referent
 0x2b030	0x28	function	?_Ufill@?$vector@V?$t_shared_ptr@Ut_item@?%c:\work\campaign_editor\dialog_template_data.cpp@@@@V?$allocator@V?$t_shared_ptr@Ut_item@?%c:\work\campaign_editor\dialog_template_data.cpp@@@@@std@@@std@@IAEXPAV?$t_shared_ptr@Ut_item@?%c:\work\campaign_editor\dialog_template_data.cpp@@@@IABV3@@Z	-	referent
 0x2b190	0x4c	function	?release@?$t_shared_ptr@Vt_editor_adv_object@@@@QAE?AV?$auto_ptr@Vt_editor_adv_object@@@std@@XZ	-	body
 0x2e460	0x20	function	??0?$t_vector_set@HU?$less@H@std@@V?$allocator@H@2@@@QAE@ABU?$less@H@std@@ABV?$allocator@H@2@@Z	-	body
@@ -9854,6 +9856,9 @@ rva	size	kind	name	unit	evidence
 0x1fe750	0x20	function	_$E67	mini_map_renderer	body
 0x1fe770	0x3f	function	_$E77	mini_map_renderer	body
 0x1ff950	0x1d	function	?size@t_screen_rect@@QBE?AUt_screen_point@@XZ	-	body
+0x1ffe40	0x65	function	?notify_descendants@?%c:\work\campaign_editor\minimization_noticer.cpp@@YIXAAVCWnd@@V?$t_notification@$1??_9@$BA@AE@1@@Z	-	referent
+0x1ffeb0	0x65	function	?notify_descendants@?%c:\work\campaign_editor\minimization_noticer.cpp@@YIXAAVCWnd@@V?$t_notification@$1??_9@$B3AE@1@@Z	-	referent
+0x1fff20	0x20	function	_$E210	minimization_noticer	body
 0x1fff70	0x20	function	_$E223	named_event_list_dialog	body
 0x1fff70	0x20	function	_$E229	named_event_list_dialog	body
 0x1fff90	0x8	function	??_9@$BNM@AE	-	body
@@ -11392,6 +11397,7 @@ rva	size	kind	name	unit	evidence
 0x31e634	0x0	data	__imp__LoadBitmapA@8	-	referent
 0x31e638	0x0	data	__imp__GetDC@4	-	referent
 0x31e63c	0x0	data	__imp__ReleaseDC@8	-	referent
+0x31e640	0x0	data	__imp__GetWindow@8	-	referent
 0x31e648	0x0	data	__imp__UnionRect@12	-	referent
 0x31e64c	0x0	data	__imp__GetSystemMetrics@4	-	referent
 0x31e668	0x0	data	__imp__LoadIconA@8	-	referent
@@ -18224,6 +18230,7 @@ rva	size	kind	name	unit	evidence
 0x3e807c	0x0	data	??_C@_0BB@NKPE@brush_size?4large?$AA@	-	referent
 0x3e8090	0x0	data	??_C@_0BH@PLBH@brush_size?4extra_large?$AA@	-	referent
 0x3e80a8	0x0	data	??_C@_0CA@KMCM@obstacle_paint_brush_layer_name?$AA@	-	referent
+0x3e8188	0x0	data	??_R0?AVt_minimization_noticer@@@8	-	referent
 0x3e8680	0x0	data	??_R0?AVt_rect_list_cache@@@8	-	referent
 0x3e86a0	0x0	data	??_R0?AVt_deflate_filter@@@8	-	referent
 0x3e86c0	0x0	data	??_R0?AV?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@@8	-	referent

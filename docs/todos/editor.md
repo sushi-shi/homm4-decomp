@@ -274,7 +274,7 @@ with a string (the order in which the template's members are defined), the loops
 | `edit_adv_spell_artifact` (our name) | `0x4e9af0` | 2 | 201 | 1 | 169 | 0 | 0 | 1 |
 | `unit_17cd80` | `0x57cd80` | 2 | 336 | 0 | 0 | 1 | 304 | 1 |
 | `unit_23aa80` | `0x63aa80` | 2 | 410 | 0 | 0 | 1 | 378 | 0 |
-| `unit_1ffd50` | `0x5ffd50` | 6 | 437 | 5 | 405 | 0 | 0 | 5 |
+| `minimization_noticer` (our name) | `0x5ffd50` | 6 | 437 | 5 | 405 | 0 | 0 | 5 |
 | `unit_1f29f0` | `0x5f29f0` | 2 | 442 | 0 | 0 | 0 | 0 | 0 |
 | `editor_named_event` (our name) | `0x57e110` | 4 | 544 | 3 | 512 | 0 | 0 | 3 |
 | `capitalize` (our name) | `0x492660` | 2 | 575 | 1 | 543 | 0 | 0 | 1 |

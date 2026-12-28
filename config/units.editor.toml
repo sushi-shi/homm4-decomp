@@ -1001,6 +1001,11 @@ source = "src/game/mini_map_renderer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "minimization_noticer"
+source = "src/campaign_editor/minimization_noticer.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "named_event_list_dialog"
 source = "src/campaign_editor/named_event_list_dialog.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

@@ -1609,6 +1609,20 @@ void t_map_window::t_impl::paint()
 
 namespace
 {
+	inline t_quad<int> get_vertex_heights(t_editor_adventure_map const& adventure_map, t_level_map_point_2d const& tile)
+	{
+		t_quad<t_abstract_adventure_tile_vertex const&> vertices = adventure_map.get_tile_vertex_quad(tile);
+
+		return t_quad<int>(vertices.left.get_height(), vertices.top.get_height(), vertices.right.get_height(),
+		                   vertices.bottom.get_height());
+	}
+
+	inline t_screen_point get_tile_offset(t_map_point_2d const& offset)
+	{
+		return t_screen_point((offset.column - offset.row) * k_adventure_tile_width / 2,
+		                      (offset.row + offset.column) * k_adventure_tile_height / 2);
+	}
+
 	inline int get_max_elevation_distance_value()
 	{
 		// The last one is for the choice without a limit.
@@ -1751,11 +1765,12 @@ void t_map_window::t_impl::draw_brush(CDC& dc, t_screen_rect const& clip) const
 
 	t_dc_selection<CPen> selection(dc, &pen);
 	t_dc_drawing_mode    drawing_mode(dc, R2_XORPEN);
-	t_screen_point       origin = m_adventure_map.get_screen_point(m_brush_pos) - m_renderer->get_view_pos();
+	t_screen_point       origin(m_adventure_map.get_screen_point(m_brush_pos));
 
+	origin -= m_renderer->get_view_pos();
 	origin.x -= k_adventure_tile_width / 2;
 
-	t_map_point_2d size = get_brush_size(s_brush_size);
+	t_map_point_2d size(get_brush_size(s_brush_size));
 	t_map_point_2d offset;
 
 	for (offset.column = 0; offset.column < size.column; offset.column++)
@@ -1767,20 +1782,16 @@ void t_map_window::t_impl::draw_brush(CDC& dc, t_screen_rect const& clip) const
 			if (!m_adventure_map.is_valid(tile))
 				continue;
 
-			t_screen_point pos = origin
-			                     + t_screen_point((offset.column - offset.row) * k_adventure_tile_width / 2,
-			                                      (offset.row + offset.column) * k_adventure_tile_height / 2);
+			t_screen_point pos(origin + get_tile_offset(offset));
 
 			if (pos.x + k_adventure_tile_width < clip.left || pos.x >= clip.right)
 				continue;
 
-			t_quad<t_abstract_adventure_tile_vertex const&> vertices
-				= m_adventure_map.get_tile_vertex_quad(t_level_map_point_2d(tile, m_renderer->get_view_level()));
-			t_quad<int> heights(vertices.left.get_height(), vertices.top.get_height(), vertices.right.get_height(),
-			                    vertices.bottom.get_height());
+			t_quad<int> heights
+				= get_vertex_heights(m_adventure_map, t_level_map_point_2d(tile, m_renderer->get_view_level()));
 			int left_y = pos.y - heights.left + k_adventure_tile_height / 2;
-			int right_y = pos.y - heights.right + k_adventure_tile_height / 2;
 			int top = pos.y - heights.top;
+			int right_y = pos.y - heights.right + k_adventure_tile_height / 2;
 			int bottom = pos.y - heights.bottom + k_adventure_tile_height;
 
 			if (left_y < top)
@@ -1964,20 +1975,6 @@ void t_map_window::t_impl::move_object(int object_id, t_map_point_2d const& pos)
 
 namespace
 {
-	inline t_quad<int> get_vertex_heights(t_editor_adventure_map const& adventure_map, t_level_map_point_2d const& tile)
-	{
-		t_quad<t_abstract_adventure_tile_vertex const&> vertices = adventure_map.get_tile_vertex_quad(tile);
-
-		return t_quad<int>(vertices.left.get_height(), vertices.top.get_height(), vertices.right.get_height(),
-		                   vertices.bottom.get_height());
-	}
-
-	inline t_screen_point get_tile_offset(t_map_point_2d const& offset)
-	{
-		return t_screen_point((offset.column - offset.row) * k_adventure_tile_width / 2,
-		                      (offset.row + offset.column) * k_adventure_tile_height / 2);
-	}
-
 	inline bool is_in_square(t_map_point_2d const& point, t_map_point_2d const& start, t_map_point_2d const& size)
 	{
 		return point.row >= start.row && point.row < start.row + size.row && point.column >= start.column

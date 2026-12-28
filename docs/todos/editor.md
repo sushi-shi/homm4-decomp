@@ -90,9 +90,9 @@ with a string (the order in which the template's members are defined), the loops
 | `new_campaign_dialog` (our name) | `0x5fffe0` | 13 | 1,196 | 8 | 946 | 1 | 88 | 3 |
 | `edit_obelisk_marker` | `0x527f60` | 9 | 1,208 | 7 | 1,146 | 0 | 0 | 3 |
 | `editor_ownable_scriptable_stationary_adv_object_events_page` (our name) | `0x581c10` | 5 | 1,259 | 4 | 1,227 | 0 | 0 | 1 |
-| `fixed_size_docking_frame` (our name) | `0x5c22c0` | 10 | 1,336 | 4 | 769 | 1 | 346 | 2 |
+| `fixed_size_docking_frame` (our name) | `0x5c22c0` | 10 | 1,336 | 6 | 792 | 3 | 512 | 2 |
 | `child_frame` (our name) | `0x4928a0` | 16 | 1,351 | 10 | 858 | 1 | 346 | 1 |
-| `docking_frame` (our name) | `0x4dcc20` | 12 | 1,364 | 6 | 932 | 1 | 346 | 6 |
+| `docking_frame` (our name) | `0x4dcc20` | 12 | 1,364 | 6 | 932 | 2 | 376 | 6 |
 | `convert_newlines` (our name) | `0x496ca0` | 3 | 1,376 | 2 | 1,344 | 0 | 0 | 2 |
 | `mfc_file_buffer` (our name) | `0x5fa970` | 9 | 1,454 | 6 | 1,357 | 0 | 0 | 0 |
 | `editor_obelisk_marker` (our name) | `0x57ed50` | 12 | 1,467 | 5 | 773 | 2 | 484 | 3 |

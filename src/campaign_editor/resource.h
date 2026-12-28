@@ -20,6 +20,8 @@
 // Dialogs, and the controls that the sources name. Developer Studio counts them on by itself, so a
 // number can belong to controls of several dialogs.
 #define IDD_NEW_CAMPAIGN                             252
+#define IDD_OBJECT_PALETTES                          253
+#define IDD_EDIT_OBJECT_PALETTE                      254
 #define IDD_TERRAIN_TOOL                             255
 #define IDD_ELEVATION_TOOL                           256
 #define IDD_SHRINE_PROPERTIES                        257
@@ -125,7 +127,12 @@
 #define IDC_NEW_MAP_LARGE                            1002
 #define IDC_NEW_MAP_EXTRA_LARGE                      1003
 #define IDC_NEW_MAP_TWO_LEVEL                        1004
+#define IDC_PALETTE_GROUPS                           1005
+#define IDC_PALETTES                                 1006
+#define IDC_ADV_OBJECT_MODELS                        1007
 #define IDC_PATROL_INFO_PANE                         1008
+#define IDC_PALETTE_PANE                             1008
+#define IDC_RESET_PALETTES                           1009
 #define IDC_TERRAIN_TYPE                             1010
 #define IDC_SMALL_BRUSH                              1012
 #define IDC_MEDIUM_BRUSH                             1013

@@ -12,6 +12,7 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "adv_map_point.h"
 #include "owned_ptr.h"
@@ -32,7 +33,7 @@ class t_obstacle_paint_brush;
 class t_single_scenario_campaign_doc_body;
 
 // Learns what happens to the maps of a campaign. height_changes has for each object that now stands
-// at another height the new height less the old one.
+// at another height the new height less the old one. A vector of points has those of each level.
 class t_campaign_doc_body_viewer
 {
 public:
@@ -47,8 +48,8 @@ public:
 	virtual void on_map_properties_changed(int map_id);
 	virtual void on_moving_adv_object(int map_id, int object_id);
 	virtual void on_multiple_adv_objects_placed(int map_id, t_vector_set<int> const& object_ids,
-	                                            t_vector_set<t_map_point_2d> const& points,
-	                                            std::map<int, int> const&           height_changes);
+	                                            std::vector<t_vector_set<t_map_point_2d> > const& points,
+	                                            std::map<int, int> const&                         height_changes);
 	virtual void on_multiple_adv_objects_removed(int map_id);
 	virtual void on_num_levels_changed(int map_id);
 	virtual void on_obstacle_area_changed(int map_id);
@@ -241,6 +242,10 @@ public:
 	t_campaign_doc_body& get_body() const
 	{
 		return *m_body;
+	}
+	t_editor_campaign const& get_campaign() const
+	{
+		return *m_campaign;
 	}
 
 	virtual void DeleteContents();

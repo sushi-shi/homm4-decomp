@@ -4,6 +4,11 @@
 // object of 32 bytes at 0x00637940 that holds one initializer, of ctype<wchar_t>::id, and nothing
 // else. It stands where stdafx falls in the alphabet, between standard_c_file and
 // streambuf_operators, as the object of the game's precompiled header does in the game.
+//
+// Evidence: AppWizard also writes afxdisp.h and afxdtctl.h. The order of the operands of
+// `renderer->get_view_level() >= map.get_num_levels()` in the window of the small map (0x005ff560)
+// follows from the number of functions that the headers declare in front, and it is the original's
+// with either of the two and not without them. No other function of the editor changes.
 #ifndef STDAFX_H
 #define STDAFX_H
 
@@ -15,6 +20,8 @@
 
 #include <afxwin.h>
 #include <afxext.h>
+#include <afxdisp.h>
+#include <afxdtctl.h>
 #include <afxcmn.h>
 
 // Chosen, not proven: every object of the editor's own has the initializer of

@@ -1006,6 +1006,11 @@ source = "src/game/mini_map_renderer.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "mini_map_window"
+source = "src/campaign_editor/mini_map_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "minimization_noticer"
 source = "src/campaign_editor/minimization_noticer.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

@@ -266,7 +266,7 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_218ac0` | `0x618ac0` | 2 | 51 | 0 | 0 | 0 | 0 | 0 |
 | `complex_scriptable_event_category` (our name) | `0x494d70` | 2 | 58 | 1 | 26 | 0 | 0 | 1 |
 | `editor_ownable_stationary_adv_object` (our name) | `0x582110` | 3 | 66 | 2 | 34 | 0 | 0 | 1 |
-| `unit_16e770` | `0x56e770` | 3 | 82 | 2 | 50 | 0 | 0 | 2 |
+| `editor_building_traits` (our name) | `0x56e770` | 3 | 82 | 2 | 50 | 0 | 0 | 2 |
 | `edit_adv_spell_artifact` (our name) | `0x4e9af0` | 2 | 201 | 1 | 169 | 0 | 0 | 1 |
 | `unit_17cd80` | `0x57cd80` | 2 | 336 | 0 | 0 | 1 | 304 | 1 |
 | `unit_23aa80` | `0x63aa80` | 2 | 410 | 0 | 0 | 1 | 378 | 0 |
@@ -285,7 +285,7 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_20d360` | `0x60d360` | 10 | 989 | 8 | 911 | 0 | 0 | 7 |
 | `unit_2186b0` | `0x6186b0` | 4 | 1,028 | 2 | 991 | 0 | 0 | 2 |
 | `edit_prison` (our name) | `0x52c490` | 8 | 1,058 | 5 | 964 | 1 | 25 | 5 |
-| `unit_218b60` | `0x618b60` | 11 | 1,221 | 8 | 1,079 | 0 | 0 | 8 |
+| `random_town_building_traits` (our name) | `0x618b60` | 11 | 1,221 | 8 | 1,079 | 0 | 0 | 8 |
 | `unit_171ac0` | `0x571ac0` | 33 | 1,327 | 8 | 1,103 | 0 | 0 | 3 |
 | `editor_triggerable_event` (our name) | `0x5bbc40` | 63 | 1,361 | 11 | 921 | 0 | 0 | 4 |
 | `editor_continuous_event` (our name) | `0x573c60` | 38 | 1,366 | 11 | 1,052 | 0 | 0 | 3 |

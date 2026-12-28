@@ -147,7 +147,7 @@ editor_army_stack	0x162450	-	ours
 editor_army_stack_equivalent	0x162c70	-	class
 editor_army_troops	0x162e30	-	class
 editor_artifact	0x163d00	-	class
-unit_16e770	0x16e770	-	-
+editor_building_traits	0x16e770	-	ours
 editor_campaign	0x16e7d0	-	ours
 editor_carryover_hero	0x170b80	-	ours
 unit_171ac0	0x171ac0	-	-
@@ -276,7 +276,7 @@ unit_218690	0x218690	-	-
 unit_2186b0	0x2186b0	-	-
 unit_218ac0	0x218ac0	-	-
 random_monster_experience	0x218b00	-	name
-unit_218b60	0x218b60	-	-
+random_town_building_traits	0x218b60	-	ours
 resource_dir	0x219070	-	name
 resource_file	0x21b2e0	-	name
 resource_file_dir	0x21b6d0	-	name

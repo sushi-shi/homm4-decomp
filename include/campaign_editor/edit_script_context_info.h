@@ -10,8 +10,8 @@
 #include <string>
 
 #include "counted_set.h"
-#include "script_context_type.h"
 #include "string_insensitive_compare.h"
+#include "town_type.h"
 
 typedef t_counted_set<std::string, t_string_insensitive_less> t_editor_name_set;
 
@@ -25,7 +25,8 @@ public:
 	virtual t_editor_name_set const& get_hero_names() const = 0;
 	virtual t_editor_name_set const& get_numeric_variable_names() const = 0;
 	virtual t_editor_name_set const& get_town_names() const = 0;
-	virtual t_script_context         get_script_context() const = 0;
+	// Of the town that the script belongs to: k_town_none without one, or if the game chooses its kind.
+	virtual t_town_type              get_town_type() const = 0;
 	virtual t_editor_name_set const& get_triggerable_event_names() const = 0;
 };
 

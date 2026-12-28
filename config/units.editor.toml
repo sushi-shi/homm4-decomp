@@ -526,6 +526,11 @@ source = "src/campaign_editor/editor_artifact.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_building_traits"
+source = "src/campaign_editor/editor_building_traits.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_carryover_hero"
 source = "src/campaign_editor/editor_carryover_hero.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -999,6 +1004,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 unit = "random_monster_experience"
 source = "src/game/random_monster_experience.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random_town_building_traits"
+source = "src/campaign_editor/random_town_building_traits.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "resource_dir"

@@ -9186,9 +9186,9 @@ rva	tier	kind	unit	name	proof
 0x16e6d0	C	inline	editor_artifact	?$t_simple_artifact_impl@$0PH@@`editor_artifact`::{constructor or destructor}	type information: it sets the table of the class
 0x16e710	B	inline	editor_artifact	?$t_simple_artifact_impl@$0PH@@`editor_artifact`::virtual_3	type information: slot 3 of the table; the member's name is ours
 0x16e760	B	ordinary	editor_artifact	?$t_simple_artifact_impl@$0PH@@`editor_artifact`::virtual_5	type information: slot 5 of the table; the member's name is ours
-0x16e770	-	ordinary	unit_16e770	-	-
-0x16e790	-	ordinary	unit_16e770	-	-
-0x16e7b0	A	init	unit_16e770	unit_16e770$tinit1	the table of initializers; of template statics
+0x16e770	-	ordinary	editor_building_traits	-	-
+0x16e790	-	ordinary	editor_building_traits	-	-
+0x16e7b0	A	init	editor_building_traits	editor_building_traits$tinit1	the table of initializers; of template statics
 0x16e7d0	A	init	editor_campaign	editor_campaign$init1	the table of initializers
 0x16e7f0	-	ordinary	editor_campaign	-	-
 0x16e820	C	ordinary	editor_campaign	t_editor_campaign::{constructor or destructor}	type information: it sets the table of the class
@@ -13120,17 +13120,17 @@ rva	tier	kind	unit	name	proof
 0x218ae0	A	init	unit_218ac0	unit_218ac0$tinit1	the table of initializers; of template statics
 0x218b00	A	ordinary	random_monster_experience	?get_random_monster_experience_range@@YAXHAAH0@Z	shared with the game: our source gives its bytes with the editor's flags
 0x218b40	A	init	random_monster_experience	random_monster_experience$tinit1	the table of initializers; of template statics
-0x218b60	A	init	unit_218b60	unit_218b60$init1	the table of initializers
-0x218b90	B	init	unit_218b60	$dtor	shared with the game: the same code as its function
-0x218be0	-	ordinary	unit_218b60	-	-
-0x218fc0	-	ordinary	unit_218b60	-	-
-0x218fe0	-	ordinary	unit_218b60	-	-
-0x219000	-	ordinary	unit_218b60	-	-
-0x219010	-	ordinary	unit_218b60	-	-
-0x219020	-	ordinary	unit_218b60	-	-
-0x219030	-	ordinary	unit_218b60	-	-
-0x219040	-	ordinary	unit_218b60	-	-
-0x219050	A	init	unit_218b60	unit_218b60$tinit1	the table of initializers; of template statics
+0x218b60	A	init	random_town_building_traits	random_town_building_traits$init1	the table of initializers
+0x218b90	B	init	random_town_building_traits	$dtor	shared with the game: the same code as its function
+0x218be0	-	ordinary	random_town_building_traits	-	-
+0x218fc0	-	ordinary	random_town_building_traits	-	-
+0x218fe0	-	ordinary	random_town_building_traits	-	-
+0x219000	-	ordinary	random_town_building_traits	-	-
+0x219010	-	ordinary	random_town_building_traits	-	-
+0x219020	-	ordinary	random_town_building_traits	-	-
+0x219030	-	ordinary	random_town_building_traits	-	-
+0x219040	-	ordinary	random_town_building_traits	-	-
+0x219050	A	init	random_town_building_traits	random_town_building_traits$tinit1	the table of initializers; of template statics
 0x219070	A	init	resource_dir	resource_dir$init1	the table of initializers
 0x219090	-	init	resource_dir	-	-
 0x2190a0	A	init	resource_dir	??1t_resource_directory@@QAE@XZ	shared with the game: our source gives its bytes with the editor's flags

@@ -6569,6 +6569,7 @@ rva	size	kind	name	unit	evidence
 0x16e6d0	0x40	function	?create@?$t_artifact_creator@$0PH@@?%c:\work\campaign_editor\editor_artifact.cpp@@SI?AV?$auto_ptr@Vt_editor_artifact@@@std@@XZ	-	referent
 0x16e710	0x45	function	?clone@?$t_simple_artifact_impl@$0PH@@?%c:\work\campaign_editor\editor_artifact.cpp@@UBE?AV?$auto_ptr@Vt_editor_artifact@@@std@@XZ	-	referent
 0x16e760	0x6	function	?get_type@?$t_simple_artifact_impl@$0PH@@?%c:\work\campaign_editor\editor_artifact.cpp@@UBE?AW4t_artifact_type@@XZ	-	referent
+0x16e7b0	0x20	function	_$E210	editor_building_traits	body
 0x16eac0	0x6	function	?get_maximum_preferred_skills@t_editor_beastmasters_hut@@UBEHXZ	-	referent
 0x16eac0	0x6	function	?get_maximum_preferred_skills@t_editor_witchs_hut@@UBEHXZ	-	referent
 0x16eac0	0x6	function	?get_minimum_allowed_skills@t_editor_beastmasters_hut@@UBEHXZ	-	referent
@@ -9284,6 +9285,10 @@ rva	size	kind	name	unit	evidence
 0x218a40	0x5	function	??1t_timed_event_list_dialog_base@@UAE@XZ	-	referent
 0x218b00	0x35	function	?get_random_monster_experience_range@@YIXHAAH0@Z	-	body
 0x218b40	0x20	function	_$E19	random_monster_experience	body
+0x218b60	0x29	function	_$E208	random_town_building_traits	body
+0x218b90	0x45	function	_$E206	random_town_building_traits	body
+0x219000	0x1	function	_$E212	random_town_building_traits	referent
+0x219050	0x20	function	_$E218	random_town_building_traits	body
 0x219070	0x16	function	_$E22	resource_dir	referent
 0x219090	0xa	function	_$E20	resource_dir	referent
 0x2190a0	0x1c8	function	??1t_resource_directory@@QAE@XZ	-	body
@@ -11167,6 +11172,7 @@ rva	size	kind	name	unit	evidence
 0x341200	0x0	data	??_7?$t_simple_artifact_impl@$0PF@@?%c:\work\campaign_editor\editor_artifact.cpp@@6B@	-	referent
 0x341224	0x0	data	??_7?$t_simple_artifact_impl@$0PG@@?%c:\work\campaign_editor\editor_artifact.cpp@@6B@	-	referent
 0x341248	0x0	data	??_7?$t_simple_artifact_impl@$0PH@@?%c:\work\campaign_editor\editor_artifact.cpp@@6B@	-	referent
+0x341268	0x0	data	_k_traits	editor_building_traits	referent
 0x341b14	0x0	data	??_7t_editor_carryover_hero@@6Bt_abstract_adv_object@@@	-	referent
 0x341b94	0x0	data	??_7t_editor_carryover_hero@@6Bt_editor_patroller@@@	-	referent
 0x341ba4	0x0	data	??_7t_editor_carryover_hero@@6Bt_editor_abstract_scriptable_hero@@@	-	referent
@@ -19631,6 +19637,9 @@ rva	size	kind	name	unit	evidence
 0x448fe0	0x0	data	_k_portrait_size	portrait_control	referent
 0x448fe8	0x0	data	?k_frame_size@t_portrait_control@@0Ut_screen_point@@B	-	referent
 0x448fe8	0x0	data	_k_frame_size	portrait_control	referent
+0x449178	0x0	data	_?k_traits@?1??get_traits@?%c:\work\campaign_editor\random_town_building_traits.cpp@@YIABUt_random_town_building_traits@2@W4t_town_building@@@Z@4QBU32@B	random_town_building_traits	referent
+0x449428	0x0	data	_?$S210@?1??get_traits@?%c:\work\campaign_editor\random_town_building_traits.cpp@@YIABUt_random_town_building_traits@2@W4t_town_building@@@Z@4EA	random_town_building_traits	referent
+0x449430	0x0	data	_k_no_name	random_town_building_traits	referent
 0x449440	0x0	data	_g_directory	resource_dir	referent
 0x4494a8	0x0	data	_?$S16@?1??get_properties@?%c:\work\campaign_editor\scenario_cut_scene_id.cpp@@YIABUt_properties@2@W4t_scenario_cut_scene_image_id@@@Z@4EA	scenario_cut_scene_id	referent
 0x4494b0	0x0	data	_?s_empty_string@?1??get_empty_string@?%c:\work\campaign_editor\scenario_cut_scene_id.cpp@@YIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@4V34@B	scenario_cut_scene_id	referent

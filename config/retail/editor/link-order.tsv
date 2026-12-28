@@ -257,10 +257,10 @@ obstacle_brush_layer_colors	0x205420	-	name
 unit_2056e0	0x2056e0	-	-
 obstacle_brush_layer_window	0x205950	-	ours
 obstacle_brush_properties_dialog	0x208270	-	ours
-unit_209bc0	0x209bc0	-	-
-unit_20b640	0x20b640	-	-
-unit_20d360	0x20d360	-	-
-unit_20d790	0x20d790	-	-
+obstacle_paint_brush	0x209bc0	-	ours
+obstacle_paint_brush_layer	0x20b640	-	ours
+obstacle_paint_brush_layer_entry	0x20d360	-	ours
+obstacle_paint_brush_list	0x20d790	-	ours
 obstacle_tool_options_dialog	0x20de50	-	ours
 os_file	0x20ed50	-	name
 overlay_adv_object_image	0x20f0a0	-	name

@@ -9896,6 +9896,7 @@ rva	size	kind	name	unit	evidence
 0x20af70	0x19e	function	??4?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@QAEAAV01@ABV01@@Z	-	body
 0x20d0e0	0x2a	function	?_Buynode@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	-	body
 0x20d110	0x3b	function	?swap@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@QAEXAAV12@@Z	-	body
+0x20d770	0x20	function	_$E212	obstacle_paint_brush_layer_entry	body
 0x20ed50	0x2e	function	??0t_os_file@@QAE@XZ	-	body
 0x20ed80	0x1e	function	??_Gt_os_file@@UAEPAXI@Z	-	name
 0x20eda0	0x74	function	??1t_os_file@@UAE@XZ	-	body

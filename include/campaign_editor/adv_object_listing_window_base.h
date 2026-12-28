@@ -31,10 +31,8 @@ public:
 	static void set_clipboard_format(UINT format);
 	static UINT get_clipboard_format();
 
+	// Throws t_constructor_failure<t_adv_object_listing_window_base>.
 	t_adv_object_listing_window_base(CWnd* parent, char const* window_name);
-	                                                 // throw(
-	                                                 // t_constructor_failure<t_adv_object_listing_window_base>
-	                                                 // )
 	virtual ~t_adv_object_listing_window_base();
 
 	t_screen_point             get_cell_size() const; // with the frame and the space around the picture

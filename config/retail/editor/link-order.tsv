@@ -84,7 +84,7 @@ convert_16_bit	0x96720	-	name
 convert_newlines	0x96ca0	-	ours
 create_default_army	0x97210	-	class
 create_editor_artifact	0x99010	-	class
-unit_99f90	0x99f90	-	-
+create_object_thumbnail	0x99f90	-	ours
 create_script_action	0x9a590	-	class
 create_script_expression	0xb56c0	-	class
 creature_traits	0xcdd70	-	name
@@ -253,6 +253,7 @@ new_campaign_dialog	0x1fffe0	-	ours
 obelisk_color_names	0x2004a0	-	ours
 obelisk_reward_type	0x201180	-	name
 object_thumbnail_cache	0x201290	-	class
+obstacle_brush_customize_page	0x201890	-	ours
 obstacle_brush_layer_colors	0x205420	-	name
 unit_2056e0	0x2056e0	-	-
 obstacle_brush_layer_window	0x205950	-	ours

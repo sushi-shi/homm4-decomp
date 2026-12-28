@@ -46,6 +46,23 @@ private:
 typedef t_dc_color<&CDC::SetBkColor>   t_dc_background_color;
 typedef t_dc_color<&CDC::SetTextColor> t_dc_text_color;
 
+class t_dc_stretch_mode
+{
+public:
+	t_dc_stretch_mode(CDC& dc, int mode)
+		: m_dc(dc), m_old_mode(dc.SetStretchBltMode(mode))
+	{
+	}
+	~t_dc_stretch_mode()
+	{
+		m_dc.SetStretchBltMode(m_old_mode);
+	}
+
+private:
+	CDC& m_dc;
+	int  m_old_mode;
+}; // SIZE(t_dc_stretch_mode, 0x8)
+
 class t_dc_window_origin
 {
 public:

@@ -337,7 +337,13 @@ namespace
 			int left_height = m_cells.get(t_level_map_point_2d(left, 0)).new_height;
 			int right_height = m_cells.get(t_level_map_point_2d(right, 0)).new_height;
 
-			return absolute_value(left_height - m_height) < absolute_value(right_height - m_height);
+			int left_distance = left_height - m_height;
+			left_distance = absolute_value(left_distance);
+
+			int right_distance = right_height - m_height;
+			right_distance = absolute_value(right_distance);
+
+			return left_distance < right_distance;
 		}
 
 	private:
@@ -807,7 +813,7 @@ namespace
 			{
 				t_screen_rect rect = result->object->get_rect();
 
-				result->offset = t_screen_point(rect.right + rect.left, rect.top + rect.bottom) / 2;
+				result->offset = t_screen_point(rect.left + rect.right, rect.bottom + rect.top) / 2;
 			}
 		}
 		catch (t_streambuf_read_failure const&)

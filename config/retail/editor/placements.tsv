@@ -12819,11 +12819,12 @@ rva	size	kind	name	unit	evidence
 0x1f1420	0x43	function	?lower_bound@?$t_vector_set@PAVt_map_renderer@@U?$less@PAVt_map_renderer@@@std@@V?$allocator@PAVt_map_renderer@@@3@@@QBEPBQAVt_map_renderer@@ABQAV2@@Z	-	body
 0x1f1470	0x331	function	?sift_down@?$t_indexed_heap@Ut_map_point_2d@@Vt_elevation_functor@?%c:\work\campaign_editor\map_window.cpp@@@?%c:\work\campaign_editor\map_window.cpp@@AAEXI@Z	-	body
 0x1f17b0	0x12e	function	?sift_up@?$t_indexed_heap@Ut_map_point_2d@@Vt_elevation_functor@?%c:\work\campaign_editor\map_window.cpp@@@?%c:\work\campaign_editor\map_window.cpp@@QAEXI@Z	-	body
+0x1f1c10	0x12d	function	?sift_up@?$t_indexed_heap@Ut_map_point_2d@@Vt_nearest_height_functor@?%c:\work\campaign_editor\map_window.cpp@@@?%c:\work\campaign_editor\map_window.cpp@@QAEXI@Z	-	body
 0x1f1ff0	0x139	function	?sift_up@?$t_indexed_heap@Ut_map_point_2d@@Vt_maximum_functor@?%c:\work\campaign_editor\map_window.cpp@@@?%c:\work\campaign_editor\map_window.cpp@@QAEXI@Z	-	body
 0x1f23e0	0x137	function	?sift_up@?$t_indexed_heap@Ut_map_point_2d@@Vt_minimum_functor@?%c:\work\campaign_editor\map_window.cpp@@@?%c:\work\campaign_editor\map_window.cpp@@QAEXI@Z	-	body
 0x1f2520	0x3e	function	?for_each@std@@YI?AV?$t_static_state_change_functor@H$1??_9@$BA@AE@?%c:\work\campaign_editor\map_window.cpp@@PAPAVt_map_window_static_state_viewer@@0V23@@Z	-	body
-0x1f2560	0x20	function	_$E385	map_window	body
-0x1f2580	0x3f	function	_$E395	map_window	body
+0x1f2560	0x20	function	_$E386	map_window	body
+0x1f2580	0x3f	function	_$E396	map_window	body
 0x1f25c0	0x11	function	_$E17	material_names	referent
 0x1f25e0	0x393	function	_$E14	material_names	body
 0x1f2980	0x14	function	_$E15	material_names	body
@@ -15382,6 +15383,7 @@ rva	size	kind	name	unit	evidence
 0x2c6de5	0x4c	function	?SetWindowOrg@CDC@@QAE?AVCPoint@@HH@Z	-	referent
 0x2c6ed5	0x10	function	?GetClipBox@CDC@@UBEHPAUtagRECT@@@Z	-	referent
 0x2c6ee5	0x40	function	?SelectClipRgn@CDC@@QAEHPAVCRgn@@@Z	-	referent
+0x2c6f67	0x42	function	?IntersectClipRect@CDC@@QAEHHHHH@Z	-	referent
 0x2c6fa9	0x42	function	?IntersectClipRect@CDC@@QAEHPBUtagRECT@@@Z	-	referent
 0x2c6feb	0x4c	function	?MoveTo@CDC@@QAE?AVCPoint@@HH@Z	-	referent
 0x2c7037	0x35	function	?LineTo@CDC@@QAEHHH@Z	-	referent
@@ -15701,6 +15703,8 @@ rva	size	kind	name	unit	evidence
 0x31e0ac	0x0	data	__imp__GetStockObject@4	-	referent
 0x31e0b0	0x0	data	__imp__DeleteObject@4	-	referent
 0x31e0b4	0x0	data	__imp__CreateCompatibleBitmap@12	-	referent
+0x31e0b8	0x0	data	__imp__GetRegionData@12	-	referent
+0x31e0bc	0x0	data	__imp__CreateRectRgn@16	-	referent
 0x31e0c0	0x0	data	__imp__GetTextExtentPoint32A@16	-	referent
 0x31e0c4	0x0	data	__imp__TextOutA@20	-	referent
 0x31e0c8	0x0	data	__imp__StretchBlt@44	-	referent
@@ -15821,8 +15825,10 @@ rva	size	kind	name	unit	evidence
 0x31e67c	0x0	data	__imp__CreatePopupMenu@0	-	referent
 0x31e680	0x0	data	__imp__AppendMenuA@16	-	referent
 0x31e684	0x0	data	__imp__SendMessageA@16	-	referent
+0x31e688	0x0	data	__imp__GetUpdateRgn@12	-	referent
 0x31e68c	0x0	data	__imp__EnableWindow@8	-	referent
 0x31e690	0x0	data	__imp__LoadCursorA@8	-	referent
+0x31e694	0x0	data	__imp__ScrollDC@28	-	referent
 0x31e698	0x0	data	__imp__GetFocus@0	-	referent
 0x31e69c	0x0	data	__imp__OffsetRect@12	-	referent
 0x31e6a0	0x0	data	__imp__DrawFocusRect@8	-	referent
@@ -31439,11 +31445,11 @@ rva	size	kind	name	unit	evidence
 0x43e3a8	0x0	data	_?table@?1??get_gauss_weight@?%c:\work\campaign_editor\map_window.cpp@@YINHABUt_map_point_2d@@@Z@4PAY0BB@NA	map_window	referent
 0x43ecb0	0x0	data	_?viewers@?1??get_static_state_viewers@?%c:\work\campaign_editor\map_window.cpp@@YIAAV?$t_vector_set@PAVt_map_window_static_state_viewer@@U?$less@PAVt_map_window_static_state_viewer@@@std@@V?$allocator@PAVt_map_window_static_state_viewer@@@3@@@XZ@4V3@A	map_window	referent
 0x43ecc0	0x0	data	_k_tile_size	map_window	referent
-0x43ecc8	0x0	data	_?$S379@?1??OnCaptureChanged@t_map_window@@IAEXPAVCWnd@@@Z@4EA	map_window	referent
+0x43ecc8	0x0	data	_?$S380@?1??OnCaptureChanged@t_map_window@@IAEXPAVCWnd@@@Z@4EA	map_window	referent
 0x43ecc9	0x0	data	??_B?1??on_mouse_left@t_impl@t_map_window@@QAEXXZ@51	-	referent
 0x43eccc	0x0	data	_?s_brush_modes@?1??OnLButtonDown@t_map_window@@IAEXIVCPoint@@@Z@4ABV?$bitset@$06@std@@B	map_window	referent
 0x43ecd0	0x0	data	_?$S373@?3??on_mode_changed@t_impl@t_map_window@@QAEXW4t_map_window_mode@@0@Z@4EA	map_window	referent
-0x43ecd1	0x0	data	_?$S377@?1??OnLButtonDown@t_map_window@@IAEXIVCPoint@@@Z@4EA	map_window	referent
+0x43ecd1	0x0	data	_?$S378@?1??OnLButtonDown@t_map_window@@IAEXIVCPoint@@@Z@4EA	map_window	referent
 0x43ecd4	0x0	data	_?s_brush_modes@?1??OnCaptureChanged@t_map_window@@IAEXPAVCWnd@@@Z@4ABV?$bitset@$06@std@@B	map_window	referent
 0x43ecd8	0x0	data	_?s_brush_modes@?1??OnLButtonUp@t_map_window@@IAEXIVCPoint@@@Z@4ABV?$bitset@$06@std@@B	map_window	referent
 0x43ecdc	0x0	data	_?s_brush_modes@?3??on_mode_changed@t_impl@t_map_window@@QAEXW4t_map_window_mode@@0@Z@4ABV?$bitset@$06@std@@B	map_window	referent
@@ -31456,7 +31462,7 @@ rva	size	kind	name	unit	evidence
 0x44752c	0x0	data	?s_brush_size@?%c:\work\campaign_editor\map_window.cpp@@3HA	-	referent
 0x447530	0x0	data	_?$S350@?1??get_static_state_viewers@?%c:\work\campaign_editor\map_window.cpp@@YIAAV?$t_vector_set@PAVt_map_window_static_state_viewer@@U?$less@PAVt_map_window_static_state_viewer@@@std@@V?$allocator@PAVt_map_window_static_state_viewer@@@3@@@XZ@4EA	map_window	referent
 0x447538	0x0	data	_?$S368@?3??is_blocked_beside@?%c:\work\campaign_editor\map_window.cpp@@YI_NABVt_editor_adventure_map@@ABUt_level_map_point_2d@@H@Z@4EA	map_window	referent
-0x447539	0x0	data	_?$S378@?1??OnLButtonUp@t_map_window@@IAEXIVCPoint@@@Z@4EA	map_window	referent
+0x447539	0x0	data	_?$S379@?1??OnLButtonUp@t_map_window@@IAEXIVCPoint@@@Z@4EA	map_window	referent
 0x44753a	0x0	data	_?$S374@?1???0t_map_window@@QAE@PAVCWnd@@AAVt_campaign_doc_body@@HAAVt_map_window_client@@H@Z@4EA	map_window	referent
 0x447540	0x0	data	?s_adv_object_clipboard_format@?%c:\work\campaign_editor\map_window.cpp@@3IA	-	referent
 0x447544	0x0	data	?s_terrain_subtype@?%c:\work\campaign_editor\map_window.cpp@@3HA	-	referent

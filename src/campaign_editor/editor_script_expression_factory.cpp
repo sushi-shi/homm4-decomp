@@ -63,3 +63,44 @@ t_editor_script_boolean_expression_factory::t_editor_script_boolean_expression_f
 {
 	g_boolean_factories[type] = this;
 }
+
+void t_editor_script_numeric_expression::export_text(std::ostream& stream) const
+{
+}
+
+bool t_editor_script_numeric_expression::has_text() const
+{
+	return false;
+}
+
+bool t_editor_script_numeric_expression::is_additive() const
+{
+	return false;
+}
+
+bool t_editor_script_numeric_expression::is_multiplicative() const
+{
+	return false;
+}
+
+void t_editor_script_numeric_expression::import_text(std::istream& stream)
+{
+}
+
+void t_editor_script_boolean_expression::export_text(std::ostream& stream) const
+{
+}
+
+bool t_editor_script_boolean_expression::has_text() const
+{
+	return false;
+}
+
+void t_editor_script_boolean_expression::import_text(std::istream& stream)
+{
+}
+
+bool t_editor_script_boolean_expression::is_binary_logical() const
+{
+	return false;
+}

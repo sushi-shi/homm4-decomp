@@ -10,15 +10,10 @@
 #include <algorithm>
 #include <string>
 
+#include "editor_material_range.h"
 #include "editor_script_event.h"
 #include "material.h"
 #include "static_vector.h"
-
-struct t_material_range
-{
-	int minimum;
-	int maximum;
-};
 
 // How much of a material an event may take or give.
 t_material_range get_material_range(t_material material);

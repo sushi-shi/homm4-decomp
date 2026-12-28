@@ -2,7 +2,7 @@
 // in the list of the script, written to the map, and asked for its texts when they are written out
 // for translation.
 //
-// Evidence: the table of the class has eleven functions; five of them are defined here. The class
+// Evidence: the table of the class has eleven functions; one is defined here. The class
 // itself, its derived classes and the visitor are named by the type information, the members are
 // ours: they stand in the order of the alphabet, as in t_editor_adv_object.
 #ifndef EDITOR_SCRIPT_ACTION_H
@@ -14,6 +14,7 @@
 
 #include "script_action_type.h"
 
+class t_edit_script_context_info;
 class t_editor_script_action_visitor;
 
 class t_editor_script_action
@@ -29,7 +30,7 @@ public:
 	virtual bool                                  equals(t_editor_script_action const& other) const = 0;
 	virtual void                                  export_text(std::ostream& stream) const;
 	// One line for each action, moved to the right by indent.
-	virtual std::string          get_description(t_script_context context, int indent) const = 0;
+	virtual std::string          get_description(t_edit_script_context_info const& context, int indent) const = 0;
 	virtual t_script_action_type get_type() const = 0;
 	virtual bool                 has_text() const;
 	virtual void                 import_text(std::istream& stream);

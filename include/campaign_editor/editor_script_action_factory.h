@@ -14,6 +14,9 @@ public:
 
 protected:
 	t_editor_script_action_factory(t_script_action_type type);
+	~t_editor_script_action_factory()
+	{
+	}
 }; // SIZE(t_editor_script_action_factory, 0x4)
 
 #endif

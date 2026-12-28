@@ -9,6 +9,7 @@
 #include "campaign_editor_strings.h"
 #include "creature_traits.h"
 #include "editor_script_expression_factory.h"
+#include "editor_script_quote.h"
 #include "editor_script_target_names.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -105,18 +106,6 @@ std::string parenthesize(std::string const& text)
 	result += '(';
 	result += text;
 	result += ')';
-	return result;
-}
-
-VA(0x005a87c0, 0x1b4)
-std::string quote(std::string const& text)
-{
-	std::string result;
-
-	result.reserve(text.size() + 2);
-	result += '\'';
-	result += text;
-	result += '\'';
 	return result;
 }
 
@@ -928,45 +917,4 @@ bool operator==(t_editor_script_has_artifact const& left, t_editor_script_has_ar
 	else if (right.is_player_target() || left.get_stack_target() != right.get_stack_target())
 		return false;
 	return left.get_artifact() == right.get_artifact();
-}
-
-void t_editor_script_numeric_expression::export_text(std::ostream& stream) const
-{
-}
-
-bool t_editor_script_numeric_expression::has_text() const
-{
-	return false;
-}
-
-bool t_editor_script_numeric_expression::is_additive() const
-{
-	return false;
-}
-
-bool t_editor_script_numeric_expression::is_multiplicative() const
-{
-	return false;
-}
-
-void t_editor_script_numeric_expression::import_text(std::istream& stream)
-{
-}
-
-void t_editor_script_boolean_expression::export_text(std::ostream& stream) const
-{
-}
-
-bool t_editor_script_boolean_expression::has_text() const
-{
-	return false;
-}
-
-void t_editor_script_boolean_expression::import_text(std::istream& stream)
-{
-}
-
-bool t_editor_script_boolean_expression::is_binary_logical() const
-{
-	return false;
 }

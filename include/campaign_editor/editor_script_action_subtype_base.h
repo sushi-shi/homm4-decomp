@@ -21,7 +21,7 @@ public:
 	virtual void                                  accept(t_editor_script_action_visitor& visitor) const;
 	virtual std::auto_ptr<t_editor_script_action> clone() const;
 	virtual bool                                  equals(t_editor_script_action const& other) const;
-	virtual std::string                           get_description(t_script_context context, int indent) const;
+	virtual std::string                           get_description(t_edit_script_context_info const& context, int indent) const;
 	virtual t_script_action_type                  get_type() const;
 
 private:
@@ -58,11 +58,13 @@ std::auto_ptr<t_editor_script_action> t_editor_script_action_subtype_base<t_type
 template <t_script_action_type t_type>
 bool t_editor_script_action_subtype_base<t_type>::equals(t_editor_script_action const& other) const
 {
-	return other.get_type() == t_type && get_this() == static_cast<t_class const&>(other);
+	if (other.get_type() != t_type)
+		return false;
+	return get_this() == static_cast<t_class const&>(other);
 }
 
 template <t_script_action_type t_type>
-std::string t_editor_script_action_subtype_base<t_type>::get_description(t_script_context context, int indent) const
+std::string t_editor_script_action_subtype_base<t_type>::get_description(t_edit_script_context_info const& context, int indent) const
 {
 	return ::get_description(get_this(), context, indent);
 }

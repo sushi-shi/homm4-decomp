@@ -871,6 +871,11 @@ source = "src/campaign_editor/editor_script_action_io.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_script_action_subtypes"
+source = "src/campaign_editor/editor_script_action_subtypes.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_script_crawler"
 source = "src/campaign_editor/editor_script_crawler.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

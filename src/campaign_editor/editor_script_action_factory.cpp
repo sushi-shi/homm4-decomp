@@ -35,3 +35,16 @@ t_editor_script_action_factory::t_editor_script_action_factory(t_script_action_t
 {
 	g_factories[type] = this;
 }
+
+void t_editor_script_action::export_text(std::ostream& stream) const
+{
+}
+
+bool t_editor_script_action::has_text() const
+{
+	return false;
+}
+
+void t_editor_script_action::import_text(std::istream& stream)
+{
+}

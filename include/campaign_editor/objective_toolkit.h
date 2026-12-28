@@ -145,6 +145,7 @@ protected:
 	virtual void draw_expand_button(CDC* dc);
 	virtual void update_expand_button(BOOL horizontal);
 
+	afx_msg void OnSize(UINT nType, int cx, int cy);
 	DECLARE_MESSAGE_MAP()
 
 public:

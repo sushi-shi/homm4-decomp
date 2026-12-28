@@ -719,7 +719,7 @@ namespace
 	double const k_tile_side = k_adventure_tile_width / sqrt(2.0);
 	double const k_max_slope = 16.0 / k_tile_side;
 	// How much higher one corner of a tile may be than the next, and than the one across.
-	int const k_max_side_rise = static_cast<int>(k_max_slope * k_tile_side);
+	int const k_max_side_rise = static_cast<int>(k_tile_side * k_max_slope);
 	int const k_max_diagonal_rise = static_cast<int>(k_max_slope * k_adventure_tile_width);
 
 	int const k_max_tile_height = 255;

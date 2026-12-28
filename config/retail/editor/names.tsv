@@ -42,3 +42,5 @@ rva	kind	unit	name
 0x1c1b90	function	-	?GetMessageMap@t_fixed_size_control_bar@@MBEPBUAFX_MSGMAP@@XZ
 0xdcc20	function	-	?GetMessageMap@t_docking_frame@@MBEPBUAFX_MSGMAP@@XZ
 0x1c22c0	function	-	?GetMessageMap@t_fixed_size_docking_frame@@MBEPBUAFX_MSGMAP@@XZ
+0x20e3c0	function	-	?GetMessageMap@t_obstacle_tool_options_dialog@@MBEPBUAFX_MSGMAP@@XZ
+0x31e094	data	-	__imp__CreateMappedBitmap@20

@@ -1096,6 +1096,11 @@ source = "src/campaign_editor/obstacle_paint_brush_list.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "obstacle_tool_options_dialog"
+source = "src/campaign_editor/obstacle_tool_options_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "os_file"
 source = "src/game/os_file.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

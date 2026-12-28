@@ -4016,6 +4016,7 @@ rva	size	kind	name	unit	evidence
 0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_linked_object_link_pane@@Vruntime_error@std@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_mini_map_inner_window@?%c:\work\campaign_editor\mini_map_window.cpp@@Vruntime_error@std@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_multi_scenario_campaign_window@?%c:\work\campaign_editor\campaign_view.cpp@@Vruntime_error@std@@@@UAE@XZ	-	referent
+0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_ownable_owner_pane@@Vruntime_error@std@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_patrol_info_pane@@Vruntime_error@std@@@@UAE@XZ	-	referent
 0xb1480	0x4b	function	??1?$t_constructor_failure@Vt_portrait_control@@Vruntime_error@std@@@@UAE@XZ	-	referent
@@ -5604,6 +5605,7 @@ rva	size	kind	name	unit	evidence
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_linked_object_link_pane@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_mini_map_inner_window@?%c:\work\campaign_editor\mini_map_window.cpp@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_multi_scenario_campaign_window@?%c:\work\campaign_editor\campaign_view.cpp@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
+0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_ownable_owner_pane@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_patrol_info_pane@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
 0x13a0e0	0x1e	function	??_G?$t_constructor_failure@Vt_portrait_control@@Vruntime_error@std@@@@UAEPAXI@Z	-	referent
@@ -8002,7 +8004,6 @@ rva	size	kind	name	unit	evidence
 0x171c40	0x8	function	?subimage_animates@t_abstract_stationary_adv_object@@WDA@BE_NH@Z	-	referent
 0x171c50	0x8	function	?subimage_is_underlay@t_abstract_stationary_adv_object@@WDA@BE_NH@Z	-	referent
 0x171c60	0x8	function	?subimage_needs_redrawing@t_abstract_stationary_adv_object@@WDA@BE_NHKK@Z	-	referent
-0x1720b0	0xc	function	??1t_global_unlocker@?%c:\work\campaign_editor\editor_clipboard.cpp@@QAE@XZ	-	body
 0x1720c0	0x7	function	??1t_adv_object_editor@?%c:\work\campaign_editor\edit_adv_object.cpp@@QAE@XZ	-	referent
 0x1720c0	0x7	function	??1t_editor_adv_object_writer@?%c:\work\campaign_editor\editor_adv_object_io.cpp@@QAE@XZ	-	referent
 0x1720c0	0x7	function	??1t_expansion_version_visitor@@QAE@XZ	-	referent
@@ -9641,6 +9642,7 @@ rva	size	kind	name	unit	evidence
 0x1bf580	0x1e	function	?build_msg@?$t_constructor_failure@Vt_linked_object_link_pane@@Vruntime_error@std@@@@CI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	-	body
 0x1bf580	0x1e	function	?build_msg@?$t_constructor_failure@Vt_mini_map_inner_window@?%c:\work\campaign_editor\mini_map_window.cpp@@Vruntime_error@std@@@@CI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	-	body
 0x1bf580	0x1e	function	?build_msg@?$t_constructor_failure@Vt_multi_scenario_campaign_window@?%c:\work\campaign_editor\campaign_view.cpp@@Vruntime_error@std@@@@CI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	-	body
+0x1bf580	0x1e	function	?build_msg@?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@CI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	-	body
 0x1bf580	0x1e	function	?build_msg@?$t_constructor_failure@Vt_ownable_owner_pane@@Vruntime_error@std@@@@CI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	-	body
 0x1bf580	0x1e	function	?build_msg@?$t_constructor_failure@Vt_patrol_info_pane@@Vruntime_error@std@@@@CI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	-	body
 0x1bf580	0x1e	function	?build_msg@?$t_constructor_failure@Vt_portrait_control@@Vruntime_error@std@@@@CI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	-	body
@@ -9865,6 +9867,8 @@ rva	size	kind	name	unit	evidence
 0x1cb030	0x20	function	_$E219	listbox_with_delete_handler	body
 0x1cb490	0x15a	function	??0?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
 0x1cb5f0	0x8	function	??1t_directory_changer@@QAE@XZ	-	referent
+0x1ce130	0x55	function	?can_paint_obstacles@t_main_frame@@QBE_NXZ	-	referent
+0x1cfe70	0x50	function	?paint_obstacles@t_main_frame@@QAEXXZ	-	referent
 0x1d0510	0xad	function	??0?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@QAE@XZ	-	referent
 0x1d1480	0x1b	function	?_Buynode@?$_Tree@HU?$pair@$$CBHV?$t_shared_ptr@Vt_map_window@@@@@std@@U_Kfn@?$map@HV?$t_shared_ptr@Vt_map_window@@@@U?$less@H@std@@V?$allocator@V?$t_shared_ptr@Vt_map_window@@@@@3@@2@U?$less@H@2@V?$allocator@V?$t_shared_ptr@Vt_map_window@@@@@2@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z	-	body
 0x1d1610	0x37	function	??1?$t_shared_ptr@VCWnd@@@@QAE@XZ	-	body
@@ -10109,6 +10113,9 @@ rva	size	kind	name	unit	evidence
 0x1e5ad0	0x40	function	??0t_initializer@map_window_details@@QAE@XZ	-	referent
 0x1e7c00	0xea	function	??1?$map@Ut_map_point_2d@@HU?$less@Ut_map_point_2d@@@std@@V?$allocator@H@3@@std@@QAE@XZ	-	referent
 0x1eb740	0x6	function	?get_obstacle_brush@t_map_window@@SIPBVt_obstacle_paint_brush@@XZ	-	referent
+0x1eb870	0x39d	function	?set_brush_size@t_map_window@@SIXH@Z	-	referent
+0x1ebf00	0x87	function	?set_obstacle_brush@t_map_window@@SIXPBVt_obstacle_paint_brush@@@Z	-	referent
+0x1ebf90	0x1b	function	?set_obstacle_brush_erases@t_map_window@@SIX_N@Z	-	referent
 0x1ec060	0x229	function	??0t_map_window@@QAE@PAVCWnd@@AAVt_campaign_doc_body@@HAAVt_map_window_client@@H@Z	-	referent
 0x1ec4a0	0xb	function	?get_view_level@t_map_window@@QBEHXZ	-	referent
 0x1ec4b0	0x4f	function	?get_view_rect@t_map_window@@QBE?AUt_screen_rect@@XZ	-	referent
@@ -10566,6 +10573,7 @@ rva	size	kind	name	unit	evidence
 0x205200	0x6b	function	?insert@?$list@Vt_obstacle_paint_brush_layer@@V?$allocator@Vt_obstacle_paint_brush_layer@@@std@@@std@@QAEXViterator@12@Vconst_iterator@12@1@Z	-	body
 0x205270	0x41	function	?_Construct@std@@YIXPAVt_obstacle_paint_brush_layer_entry@@ABV2@@Z	-	referent
 0x2052c0	0x1e	function	??_Gt_obstacle_paint_brush_layer@@QAEPAXI@Z	-	referent
+0x205370	0x26	function	?_Advance@std@@YIXAAViterator@?$list@Vt_obstacle_paint_brush@@V?$allocator@Vt_obstacle_paint_brush@@@std@@@1@HUbidirectional_iterator_tag@1@@Z	-	body
 0x205420	0x293	function	?build_obstacle_brush_layer_colors@@YIXHAAV?$vector@GV?$allocator@G@std@@@std@@@Z	-	body
 0x2056c0	0x20	function	_$E19	obstacle_brush_layer_colors	body
 0x2056e0	0x250	function	?get_differing_points@@YI?AV?$t_vector_set@Ut_map_point_2d@@U?$less@Ut_map_point_2d@@@std@@V?$allocator@Ut_map_point_2d@@@3@@@ABV?$t_isometric_map@H@@0@Z	-	referent
@@ -10635,6 +10643,13 @@ rva	size	kind	name	unit	evidence
 0x20dd90	0x5a	function	?erase@?$list@Vt_obstacle_paint_brush@@V?$allocator@Vt_obstacle_paint_brush@@@std@@@std@@QAE?AViterator@12@V312@0@Z	-	referent
 0x20ddf0	0x20	function	_$E241	obstacle_paint_brush_list	body
 0x20de10	0x3f	function	_$E251	obstacle_paint_brush_list	body
+0x20de50	0x15	function	_$E236	obstacle_tool_options_dialog	body
+0x20de70	0xa	function	_$E250	obstacle_tool_options_dialog	referent
+0x20e070	0x1e	function	??_Gt_obstacle_tool_options_dialog@@UAEPAXI@Z	-	referent
+0x20e090	0x15a	function	??0?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
+0x20eca0	0x41	function	?on_undo@t_obstacle_tool_options_dialog@@EAEXXZ	-	body
+0x20ecf0	0x20	function	_$E294	obstacle_tool_options_dialog	body
+0x20ed10	0x3f	function	_$E304	obstacle_tool_options_dialog	body
 0x20ed50	0x2e	function	??0t_os_file@@QAE@XZ	-	body
 0x20ed80	0x1e	function	??_Gt_os_file@@UAEPAXI@Z	-	name
 0x20eda0	0x74	function	??1t_os_file@@UAE@XZ	-	body
@@ -12243,6 +12258,7 @@ rva	size	kind	name	unit	evidence
 0x2df7cc	0x23	function	?AfxPostQuitMessage@@YGXH@Z	-	referent
 0x31e068	0x0	data	__imp__LBItemFromPt@16	-	referent
 0x31e090	0x0	data	__imp__ImageList_ReplaceIcon@12	-	referent
+0x31e094	0x0	data	__imp__CreateMappedBitmap@20	-	referent
 0x31e0a0	0x0	data	__imp__PatBlt@24	-	referent
 0x31e0a4	0x0	data	__imp__BitBlt@36	-	referent
 0x31e0ac	0x0	data	__imp__GetStockObject@4	-	referent
@@ -12276,6 +12292,7 @@ rva	size	kind	name	unit	evidence
 0x31e2d8	0x0	data	__imp__InitializeCriticalSection@4	-	referent
 0x31e58c	0x0	data	__imp__PeekMessageA@20	-	referent
 0x31e590	0x0	data	__imp__MsgWaitForMultipleObjects@20	-	referent
+0x31e594	0x0	data	__imp__DestroyIcon@4	-	referent
 0x31e598	0x0	data	__imp__AdjustWindowRectEx@16	-	referent
 0x31e59c	0x0	data	__imp__ReleaseCapture@0	-	referent
 0x31e5b8	0x0	data	__imp__GetUpdateRect@12	-	referent
@@ -13782,6 +13799,11 @@ rva	size	kind	name	unit	evidence
 0x348f58	0x0	data	_k_distance_tolerance	obstacle_paint_brush	referent
 0x348f80	0x0	data	_k_object_version	obstacle_paint_brush_list	referent
 0x348f84	0x0	data	_k_version	obstacle_paint_brush_list	referent
+0x348f90	0x0	data	?messageMap@t_obstacle_tool_options_dialog@@1UAFX_MSGMAP@@B	-	referent
+0x348f98	0x0	data	?_messageEntries@t_obstacle_tool_options_dialog@@0QBUAFX_MSGMAP_ENTRY@@B	-	referent
+0x34905c	0x0	data	??_7?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@6B@	-	referent
+0x34906c	0x0	data	??_7t_obstacle_tool_options_dialog@@6Bt_campaign_doc_body_viewer@@@	-	referent
+0x3490bc	0x0	data	??_7t_obstacle_tool_options_dialog@@6BCDialog@@@	-	referent
 0x349190	0x0	data	??_7t_os_file@@6B@	-	referent
 0x3491b4	0x0	data	??_7t_abstract_file@@6B@	-	referent
 0x3491e4	0x0	data	??_7t_overlay_adv_object_image_base_base@@6B@	-	referent
@@ -17687,6 +17709,16 @@ rva	size	kind	name	unit	evidence
 0x37fc90	0x0	data	??_R2t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@8	-	referent
 0x37fca8	0x0	data	??_R3t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@8	-	referent
 0x37fcb8	0x0	data	??_R4t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@6B@	-	referent
+0x380070	0x0	data	??_R1A@?0A@A@?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@8	-	referent
+0x380088	0x0	data	??_R2?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@8	-	referent
+0x380098	0x0	data	??_R3?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@8	-	referent
+0x3800a8	0x0	data	??_R4?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@6B@	-	referent
+0x3800c0	0x0	data	??_R4t_obstacle_tool_options_dialog@@6Bt_campaign_doc_body_viewer@@@	-	referent
+0x3800d8	0x0	data	??_R1FM@?0A@8t_campaign_doc_body_viewer@@8	-	referent
+0x3800f0	0x0	data	??_R1A@?0A@A@t_obstacle_tool_options_dialog@@8	-	referent
+0x380108	0x0	data	??_R2t_obstacle_tool_options_dialog@@8	-	referent
+0x380128	0x0	data	??_R3t_obstacle_tool_options_dialog@@8	-	referent
+0x380138	0x0	data	??_R4t_obstacle_tool_options_dialog@@6BCDialog@@@	-	referent
 0x380150	0x0	data	??_R1A@?0A@A@t_abstract_file@@8	-	referent
 0x380168	0x0	data	??_R1A@?0A@A@t_os_file@@8	-	referent
 0x380180	0x0	data	??_R2t_os_file@@8	-	referent
@@ -18221,6 +18253,9 @@ rva	size	kind	name	unit	evidence
 0x3c7d88	0x0	data	__CT??_R0?AV?$t_constructor_failure@Vt_mini_map_inner_window@?%c:\work\campaign_editor\mini_map_window.cpp@@Vruntime_error@std@@@@@8??0?$t_constructor_failure@Vt_mini_map_inner_window@?%c:\work\campaign_editor\mini_map_window.cpp@@Vruntime_error@std@@@@QAE@ABV0@@Z28	-	referent
 0x3c7da8	0x0	data	__CTA3?AV?$t_constructor_failure@Vt_mini_map_inner_window@?%c:\work\campaign_editor\mini_map_window.cpp@@Vruntime_error@std@@@@	-	referent
 0x3c7db8	0x0	data	__TI3?AV?$t_constructor_failure@Vt_mini_map_inner_window@?%c:\work\campaign_editor\mini_map_window.cpp@@Vruntime_error@std@@@@	-	referent
+0x3c9770	0x0	data	__CT??_R0?AV?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@@8??0?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@QAE@ABV0@@Z28	-	referent
+0x3c9790	0x0	data	__CTA3?AV?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@	-	referent
+0x3c97a0	0x0	data	__TI3?AV?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@	-	referent
 0x3c9e30	0x0	data	__CT??_R0?AV?$t_constructor_failure@Vt_ownable_owner_pane@@Vruntime_error@std@@@@@8??0?$t_constructor_failure@Vt_ownable_owner_pane@@Vruntime_error@std@@@@QAE@ABV0@@Z28	-	referent
 0x3c9e50	0x0	data	__CTA3?AV?$t_constructor_failure@Vt_ownable_owner_pane@@Vruntime_error@std@@@@	-	referent
 0x3c9e60	0x0	data	__TI3?AV?$t_constructor_failure@Vt_ownable_owner_pane@@Vruntime_error@std@@@@	-	referent
@@ -21102,6 +21137,10 @@ rva	size	kind	name	unit	evidence
 0x410300	0x0	data	??_C@_08HBI@material?$AA@	-	referent
 0x410310	0x0	data	??_R0?AV?$t_abstract_cache_data@V?$t_abstract_bitmap@G@@@@@8	-	referent
 0x410350	0x0	data	??_R0?AVt_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@@8	-	referent
+0x4107c0	0x0	data	_k_brush_size_names	obstacle_tool_options_dialog	referent
+0x4107d0	0x0	data	??_R0?AVt_obstacle_tool_options_dialog@@@8	-	referent
+0x410800	0x0	data	??_R0?AV?$t_constructor_failure@Vt_obstacle_tool_options_dialog@@Vruntime_error@std@@@@@8	-	referent
+0x41085c	0x0	data	??_C@_0O@IPLC@obstacle_tool?$AA@	-	referent
 0x410870	0x0	data	??_R0?AVt_abstract_file@@@8	-	referent
 0x410890	0x0	data	??_R0?AVt_os_file@@@8	-	referent
 0x4108a8	0x0	data	??_C@_02INOK@w?$CL?$AA@	-	referent
@@ -22063,6 +22102,7 @@ rva	size	kind	name	unit	evidence
 0x432024	0x0	data	_g_maximum_size	cache_base	referent
 0x432028	0x0	data	?g_free_list_cache_size@?%c:\work\campaign_editor\cache_base.cpp@@3IA	-	referent
 0x43202c	0x0	data	?g_list_destroyed@?%c:\work\campaign_editor\cache_base.cpp@@3_NA	-	referent
+0x4320a0	0x0	data	?theApp@@3Vt_campaign_editor_app@@A	-	referent
 0x432178	0x0	data	?k_random_town_mage_guild_1_str@@3Vt_external_string@@B	-	referent
 0x432190	0x0	data	?k_bad_type_load_from_brush_import_message_str@@3Vt_external_string@@B	-	referent
 0x4321a8	0x0	data	?k_script_combat_target_tab_label_str@@3Vt_external_string@@B	-	referent
@@ -22890,6 +22930,8 @@ rva	size	kind	name	unit	evidence
 0x448f00	0x0	data	_s_initializer	obstacle_paint_brush_layer	referent
 0x448f10	0x0	data	_k_tile_size	obstacle_paint_brush_list	referent
 0x448f18	0x0	data	?g_obstacle_paint_brushes@@3Vt_obstacle_paint_brush_list@@A	-	referent
+0x448f30	0x0	data	_k_tile_size	obstacle_tool_options_dialog	referent
+0x448f38	0x0	data	_s_initializer	obstacle_tool_options_dialog	referent
 0x448f40	0x0	data	_k_tile_size	overlay_adv_object_image	referent
 0x448f48	0x0	data	_?k_color_name@?1??get_player_color_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_player_color@@@Z@4QBVt_external_string@@B	player_color	referent
 0x448fd4	0x0	data	_?$S14@?1??get_player_color_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_player_color@@@Z@4EA	player_color	referent

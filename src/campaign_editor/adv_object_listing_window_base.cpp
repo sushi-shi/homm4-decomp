@@ -873,12 +873,17 @@ void t_adv_object_listing_window_base::t_impl::on_v_scroll(UINT code, int new_po
 	{
 		CDC dc;
 
-		dc.CreateCompatibleDC(&CClientDC(NULL));
+		{
+			CClientDC client_dc(NULL);
+
+			dc.CreateCompatibleDC(&client_dc);
+		}
 
 		CBitmap* old_bitmap = dc.SelectObject(m_back_buffer.get());
+		CRect    scroll_rect(client_rect);
 		CRect    update_rect;
 
-		dc.ScrollDC(0, -offset, CRect(client_rect), NULL, NULL, &update_rect);
+		dc.ScrollDC(0, -offset, &scroll_rect, &scroll_rect, NULL, &update_rect);
 		rect = to_screen_rect(update_rect);
 		dc.SelectObject(old_bitmap);
 	}

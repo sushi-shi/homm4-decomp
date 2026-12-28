@@ -6555,6 +6555,7 @@ rva	size	kind	name	unit	evidence
 0xd9260	0x110	function	?_Copy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXI@Z	-	body
 0xd9370	0xd6	function	?_Split@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXXZ	-	body
 0xd9450	0x19	function	??1?$t_owned_ptr@Ut_impl@t_dialog_template_data@@@@QAE@XZ	-	referent
+0xd9470	0x33	function	??0?$t_cached_ptr@Vt_string_table@@@@QAE@XZ	-	referent
 0xd94b0	0xa3	function	?write_binary@?%c:\work\campaign_editor\dialog_template_data.cpp@@YIXAAV?$vector@EV?$allocator@E@std@@@std@@ABG@Z	-	body
 0xd9560	0x3b	function	??1?$t_shared_ptr@Ut_item@?%c:\work\campaign_editor\dialog_template_data.cpp@@@@QAE@XZ	-	referent
 0xd95a0	0x8c	function	?fill@std@@YIXPAV?$t_shared_ptr@Ut_item@?%c:\work\campaign_editor\dialog_template_data.cpp@@@@0ABV2@@Z	-	referent
@@ -6610,7 +6611,6 @@ rva	size	kind	name	unit	evidence
 0xd9ff0	0x1	function	_$E213	disabled_check_listbox	referent
 0xda050	0x5	function	??1CCheckListBox@@UAE@XZ	-	referent
 0xda050	0x5	function	??1t_disabled_check_listbox@@UAE@XZ	-	referent
-0xda550	0x29	function	?LoadBitmapA@CBitmap@@QAEHI@Z	-	body
 0xda6d0	0x20	function	_$E220	disabled_check_listbox	body
 0xda840	0x1e	function	??_Gt_discrete_event_properties_effects_page@@UAEPAXI@Z	-	referent
 0xda860	0x81	function	??0t_material_controls@t_discrete_event_properties_effects_page@@QAE@XZ	-	body
@@ -8021,6 +8021,7 @@ rva	size	kind	name	unit	evidence
 0x13a1b0	0x115	function	??8@YI_NABV?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@0@Z	-	body
 0x13a2d0	0x8	function	??_E?$t_bound_handler_1@Vt_editor_town_base@@W4t_ai_importance@@@@W7AEPAXI@Z	-	referent
 0x13a410	0x19	function	??0t_read_failure@t_editor_army_events@@QAE@ABV01@@Z	-	referent
+0x13a430	0x1e	function	??_Gbad_cast@@UAEPAXI@Z	-	referent
 0x13a430	0x1e	function	??_Gt_create_failure@t_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@UAEPAXI@Z	-	referent
 0x13a430	0x1e	function	??_Gt_create_failure@t_action_pane@?%c:\work\campaign_editor\create_script_action.cpp@@UAEPAXI@Z	-	referent
 0x13a430	0x1e	function	??_Gt_create_failure@t_expression_dialog_base@?%c:\work\campaign_editor\create_script_expression.cpp@@UAEPAXI@Z	-	referent
@@ -8332,6 +8333,7 @@ rva	size	kind	name	unit	evidence
 0x147530	0x7	function	??1?$t_hero_name_enumerator@Vt_hero_name_inserter@?%c:\work\campaign_editor\editor_adventure_map.cpp@@@?%c:\work\campaign_editor\editor_adventure_map.cpp@@QAE@XZ	-	referent
 0x1477c0	0x12	function	??0t_load_failure@t_editor_adventure_map@@QAE@XZ	-	referent
 0x1497e0	0x1e	function	??_Gt_editor_adventure_map@@UAEPAXI@Z	-	referent
+0x149cc0	0x5	function	??1bad_cast@@UAE@XZ	-	referent
 0x149cc0	0x5	function	??1t_create_failure@t_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@UAE@XZ	-	referent
 0x149cc0	0x5	function	??1t_create_failure@t_action_pane@?%c:\work\campaign_editor\create_script_action.cpp@@UAE@XZ	-	referent
 0x149cc0	0x5	function	??1t_create_failure@t_expression_dialog_base@?%c:\work\campaign_editor\create_script_expression.cpp@@UAE@XZ	-	referent
@@ -12395,6 +12397,7 @@ rva	size	kind	name	unit	evidence
 0x1cfec0	0xc	function	?on_brush_size_changed@t_main_frame@@UAEXAAVt_terrain_tool_options_dialog@@H@Z	-	referent
 0x1d0510	0xad	function	??0?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@QAE@XZ	-	referent
 0x1d05c0	0x28	function	??0?$_Tree@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@U12@U_Kfn@?$set@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@U?$less@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@V?$allocator@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@@2@U?$less@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@V?$allocator@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@2@@std@@QAE@ABU?$less@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@1@_NABV?$allocator@U?$pair@Vt_qualified_adv_object_type@@V1@@std@@@1@@Z	-	referent
+0x1d05f0	0x19	function	??0bad_cast@@QAE@ABQBD@Z	-	name
 0x1d0610	0x28	function	??0?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U_Kfn@?$set@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@ABU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@_NABV?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@@Z	-	referent
 0x1d0640	0x25c	function	?insert@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U_Kfn@?$set@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U_Kfn@?$set@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@_N@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	-	body
 0x1d08a0	0xd3	function	?erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U_Kfn@?$set@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AViterator@12@V312@0@Z	-	body
@@ -17985,6 +17988,7 @@ rva	size	kind	name	unit	evidence
 0x34756c	0x0	data	??_7t_map_window_static_state_viewer@@6B@	-	referent
 0x34759c	0x0	data	??_7t_campaign_view_client@@6B@	-	referent
 0x3475c0	0x0	data	??_7SECToolBarSheet@@6B@	-	referent
+0x347688	0x0	data	??_7bad_cast@@6B@	-	referent
 0x347694	0x0	data	??_7?$t_bound_handler@Vt_main_frame@@@@6B?$t_abstract_function_0@X@@@	-	referent
 0x3476a0	0x0	data	??_7?$t_bound_handler@Vt_main_frame@@@@6Bt_counted_object@@@	-	referent
 0x3476b4	0x0	data	??_7t_shroud_bitmap@?%c:\work\campaign_editor\map_renderer.cpp@@6Bt_pixel_mask_viewer@@@	-	referent
@@ -24703,6 +24707,10 @@ rva	size	kind	name	unit	evidence
 0x37ea80	0x0	data	??_R2SECToolBarSheet@@8	-	referent
 0x37ea98	0x0	data	??_R3SECToolBarSheet@@8	-	referent
 0x37eaa8	0x0	data	??_R4SECToolBarSheet@@6B@	-	referent
+0x37eac0	0x0	data	??_R1A@?0A@A@bad_cast@@8	-	referent
+0x37ead8	0x0	data	??_R2bad_cast@@8	-	referent
+0x37eae8	0x0	data	??_R3bad_cast@@8	-	referent
+0x37eaf8	0x0	data	??_R4bad_cast@@6B@	-	referent
 0x37eb10	0x0	data	??_R4?$t_bound_handler@Vt_main_frame@@@@6B?$t_abstract_function_0@X@@@	-	referent
 0x37eb28	0x0	data	??_R1A@?0A@A@?$t_bound_handler@Vt_main_frame@@@@8	-	referent
 0x37eb40	0x0	data	??_R2?$t_bound_handler@Vt_main_frame@@@@8	-	referent
@@ -29339,6 +29347,7 @@ rva	size	kind	name	unit	evidence
 0x40ed38	0x0	data	??_R0?AVSECToolBarSheet@@@8	-	referent
 0x40ed58	0x0	data	??_R0?AVSECStdBtn@@@8	-	referent
 0x40ed70	0x0	data	??_R0?AVSECComboBtn@@@8	-	referent
+0x40ed90	0x0	data	??_R0?AVbad_cast@@@8	-	referent
 0x40eda8	0x0	data	??_R0?AV?$t_bound_handler@Vt_main_frame@@@@@8	-	referent
 0x40edd8	0x0	data	??_R0?AVt_shroud_bitmap@?%c:\work\campaign_editor\map_renderer.cpp@@@8	-	referent
 0x40ee2c	0x0	data	??_C@_06DIPA@shroud?$AA@	-	referent
@@ -31144,6 +31153,8 @@ rva	size	kind	name	unit	evidence
 0x439db0	0x0	data	?g_default_heroes@?%c:\work\campaign_editor\default_heroes.cpp@@3V?$vector@Ut_hero_biography@?%c:\work\campaign_editor\default_heroes.cpp@@V?$allocator@Ut_hero_biography@?%c:\work\campaign_editor\default_heroes.cpp@@@std@@@std@@A	-	referent
 0x439dc0	0x0	data	?g_portrait_to_biography_id_table@?%c:\work\campaign_editor\default_heroes.cpp@@3V?$vector@HV?$allocator@H@std@@@std@@A	-	referent
 0x439dd0	0x0	data	?initialized@?1??read_table@?%c:\work\campaign_editor\default_heroes.cpp@@YIXXZ@4_NA	-	referent
+0x439dd4	0x0	data	_?$S218@?5??translate_text@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z@4EA	dialog_template_data	referent
+0x439dd8	0x0	data	_?table@?5??translate_text@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@0@Z@4ABVt_string_table@@B	dialog_template_data	referent
 0x439e30	0x0	data	?k_direction_properties_array@?1??get_direction_properties@?%c:\work\campaign_editor\direction.cpp@@YIABUt_direction_properties@2@W4t_direction@@@Z@4QBU32@B	-	referent
 0x439ef0	0x0	data	_?icon_height@?1??DrawItem@t_disabled_check_listbox@@UAEXPAUtagDRAWITEMSTRUCT@@@Z@4HA	disabled_check_listbox	referent
 0x439ef4	0x0	data	_?icon_width@?1??DrawItem@t_disabled_check_listbox@@UAEXPAUtagDRAWITEMSTRUCT@@@Z@4HA	disabled_check_listbox	referent

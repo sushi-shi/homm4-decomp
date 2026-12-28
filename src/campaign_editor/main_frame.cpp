@@ -1,6 +1,11 @@
 // The main window of the editor.
 //
 // Evidence: the names of the functions are ours, but for those that stand for one of MFC.
+//
+// The two bad_cast constructors in this object, at 0x005d05f0 and 0x005d17d0,
+// belong to the global class. VC6 selects it when <typeinfo.h> precedes <string>.
+#include <typeinfo.h>
+
 #include "stdafx.h"
 #include "main_frame.h"
 
@@ -29,6 +34,7 @@
 #include "editor_campaign.h"
 #include "editor_player_name.h"
 #include "elements_of.h"
+#include "enum_operators.h"
 #include "expansion_version.h"
 #include "external_string.h"
 #include "fixed_size_docking_frame.h"
@@ -942,6 +948,17 @@ BOOL t_main_frame::on_need_tooltip_text(UINT id, NMHDR* header, LRESULT* result)
 	return SECWorkbook::OnToolTipText(id, header, result);
 }
 
+namespace
+{
+	void set_tool_bar_font(CWnd& window)
+	{
+		HFONT  font = static_cast<HFONT>(GetStockObject(DEFAULT_GUI_FONT));
+		WPARAM param = reinterpret_cast<WPARAM>(font);
+
+		window.SendMessage(WM_SETFONT, param);
+	}
+}
+
 VA(0x005cea20, 0x15f)
 LRESULT t_main_frame::on_tool_bar_window_notify(WPARAM wParam, LPARAM lParam)
 {
@@ -954,17 +971,23 @@ LRESULT t_main_frame::on_tool_bar_window_notify(WPARAM wParam, LPARAM lParam)
 	case IDC_CHOICE_PLAYER:
 		if (code == k_tool_bar_window_created)
 		{
-			box->SendMessage(WM_SETFONT, reinterpret_cast<WPARAM>(GetStockObject(DEFAULT_GUI_FONT)));
+			set_tool_bar_font(*box);
 			insert_item(*box, k_gray_player_name_str, k_player_gray);
-			for (int player = 0; player < k_max_players; player++)
-				insert_item(*box, get_editor_player_name(static_cast<t_player_color>(player)), player);
+
+			t_player_color player = k_player_red;
+
+			while (player < k_max_players)
+			{
+				insert_item(*box, get_editor_player_name(player), player);
+				enum_incr(player);
+			}
 			select_item(*box, t_map_window::get_player());
 		}
 		break;
 	case IDC_FIND_OBJECT_TYPE:
 		if (code == k_tool_bar_window_created && get_installed_expansion() >= k_winds_of_war)
 		{
-			box->SendMessage(WM_SETFONT, reinterpret_cast<WPARAM>(GetStockObject(DEFAULT_GUI_FONT)));
+			set_tool_bar_font(*box);
 			box->ResetContent();
 
 			int index = 0;

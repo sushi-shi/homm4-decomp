@@ -110,9 +110,7 @@ t_vector_set<t_key, t_less, t_allocator>::find(t_key const& key) const
 	const_iterator stop = end();
 	const_iterator i = lower_bound(key);
 
-	if (i != stop && key_comp()(key, *i))
-		return stop;
-	return i;
+	return i == stop || !key_comp()(key, *i) ? i : stop;
 }
 
 // Evidence: get_differing_points, which only the campaign editor has kept, wants this to cost 2

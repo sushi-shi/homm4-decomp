@@ -114,3 +114,5 @@ rva	kind	unit	name
 # Unwinding t_map_window::t_impl at 0x710718 adds 0x1c for this base and jumps here. The
 # only store restores its vftable at 0x747bd0. The destructor is shared with the game.
 0x1e6100	function	-	??1t_map_renderer_client@@IAE@XZ
+# The bad_cast catchable type at 0x7c5160 identifies this copy constructor at +0x18.
+0x1d17d0	function	-	??0bad_cast@@QAE@ABV0@@Z

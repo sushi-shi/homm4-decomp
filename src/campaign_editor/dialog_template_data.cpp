@@ -13,8 +13,7 @@
 // Evidence: only the name t_dialog_template_data is the program's. The names of the
 // functions, of the two structs of an unnamed namespace and of all members are ours, and so
 // is the cut into helpers where the program has their code inside of a caller: read_binary,
-// write_binary, align_pointer, the accessors of t_impl. What is not equal yet, and what was
-// tried, stands in docs/todos/leads.md.
+// write_binary, align_pointer and the accessors of t_impl.
 namespace
 {
 #pragma pack(push, 1)
@@ -57,6 +56,23 @@ namespace
 
 	t_cached_ptr<t_string_table>& get_string_table();
 
+	// The read side of set_dialog_string_table.
+	//
+	// Evidence: the call at 0x004d5f4d and its absence in the setter fit a const
+	// accessor here. Calling get_string_table directly in both copies it in both.
+	inline t_cached_ptr<t_string_table> const& get_dialog_string_table()
+	{
+		t_cached_ptr<t_string_table> const& table = get_string_table();
+
+		return table;
+	}
+
+	inline void read_binary(BYTE const*& ptr, BYTE* buffer, unsigned int size)
+	{
+		memcpy(buffer, ptr, size);
+		ptr += size;
+	}
+
 	template <class t_type>
 	inline void read_binary(BYTE const*& ptr, t_type& value)
 	{
@@ -84,7 +100,7 @@ namespace
 // The text that the table has for a key: a text %key is looked up as table_name.key and then as
 // key. A text without the sign stays, and %% in front stands for one sign.
 VA(0x004d5e50, 0x2b6)
-static std::string translate_text(std::string const& text, std::string const& table_name)
+std::string translate_text(std::string const& text, std::string const& table_name)
 {
 	if (text.c_str()[0] != '%')
 		return text;
@@ -94,12 +110,19 @@ static std::string translate_text(std::string const& text, std::string const& ta
 	if (key[0] == '%')
 		return key;
 
-	static t_string_table const& table = *get_string_table();
+	static t_string_table const& table = *get_dialog_string_table();
 
 	t_string_table_const_iterator end = table.end();
-	// Chosen, not proven: one string that grows twice and is gone before the answer is compared.
-	// The program builds it in place; a block or a helper round a local gives worse code so far.
-	t_string_table_const_iterator result = table.find((std::string(table_name) += '.') += key);
+	t_string_table_const_iterator result;
+
+	// The qualified key is gone before the lookup in the common part of the table.
+	{
+		std::string name = table_name;
+
+		name += '.';
+		name += key;
+		result = table.find(name);
+	}
 
 	if (result == end)
 	{
@@ -116,6 +139,7 @@ namespace
 	//
 	// Evidence: translate_text calls it and set_dialog_string_table has it inside, so its body
 	// stands between the two; its static stands among those of inline functions.
+	VA(0x004d6400, 0x33)
 	inline t_cached_ptr<t_string_table>& get_string_table()
 	{
 		static t_cached_ptr<t_string_table> table;
@@ -157,8 +181,9 @@ static void write_string(std::vector<BYTE>& buffer, std::wstring const& text)
 VA(0x004d6750, 0x217)
 static void align(std::vector<BYTE>& buffer, unsigned int alignment)
 {
-	unsigned int size = buffer.size() + alignment - 1;
+	unsigned int size = buffer.size();
 
+	size += alignment - 1;
 	size -= size % alignment;
 	if (size != buffer.size())
 		buffer.resize(size);
@@ -260,8 +285,7 @@ t_item::t_item(BYTE const*& ptr, bool extended)
 	{
 		m_creation_data.resize(size);
 		ptr -= sizeof(WORD);
-		memcpy(m_creation_data.begin(), ptr, size);
-		ptr += size;
+		read_binary(ptr, m_creation_data.begin(), size);
 	}
 }
 
@@ -442,7 +466,6 @@ void t_dialog_template_data::create_template(t_dialog_template& result) const
 	bool              extended = impl.is_extended();
 	std::vector<BYTE> buffer;
 
-	// Chosen for the match, not proven: the braces.
 	if (extended)
 	{
 		write_binary(buffer, impl.m_header.extended);
@@ -498,7 +521,10 @@ void t_dialog_template_data::create_template(t_dialog_template& result) const
 	t_dialog_template new_template(memory);
 
 	if (memory == NULL)
+	{
 		throw std::bad_alloc();
+	}
+
 	memcpy(memory, buffer.begin(), buffer.size());
 	result.swap(new_template);
 }
@@ -576,7 +602,11 @@ void translate(t_dialog_template_data& data, std::string const& table_name)
 	for (int i = 0; i < count; i++)
 	{
 		if (data.item_has_text(i))
-			data.set_item_text(i, translate_text(data.get_item_text(i), table_name));
+		{
+			std::string const& text = data.get_item_text(i);
+
+			data.set_item_text(i, translate_text(text, table_name));
+		}
 	}
 }
 
@@ -593,14 +623,16 @@ void create_dialog_template(UINT id, std::string const& table_name, t_dialog_tem
 static std::string::size_type find_mnemonic(std::string const& text)
 {
 	std::string::size_type size = text.size();
-	std::string::size_type pos = text.find('&');
+	std::string::size_type pos = 0;
 
-	while (pos != std::string::npos && pos != size - 1)
+	while ((pos = text.find('&', pos)) != std::string::npos)
 	{
+		if (pos == size - 1)
+			break;
+
 		pos++;
 		if (isalnum(text[pos]))
 			return pos;
-		pos = text.find('&', pos);
 	}
 	return std::string::npos;
 }

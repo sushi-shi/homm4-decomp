@@ -62,6 +62,11 @@ public:
 class t_string_table_const_iterator
 {
 public:
+	// The editor declares its search iterator before building the qualified key.
+	// As with a pointer, assign it a position before reading it.
+	t_string_table_const_iterator()
+	{
+	}
 	t_string_table_const_iterator(t_string_table const& table, unsigned int index)
 		: m_table(&table), m_index(index)
 	{

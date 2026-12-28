@@ -19,10 +19,13 @@
 #include "terrain_type.h"
 #include "vector_set.h"
 
+class t_campaign_doc;
 class t_edit_script_context_info;
 class t_editor_adv_object;
 class t_editor_adventure_map;
 class t_editor_campaign;
+class t_editor_multi_scenario_campaign;
+class t_editor_single_scenario_campaign;
 class t_map_window;
 class t_multi_scenario_campaign_doc_body;
 class t_obstacle_paint_brush;
@@ -141,5 +144,122 @@ protected:
 private:
 	t_owned_ptr<t_impl> m_impl;
 }; // SIZE(t_campaign_doc_body, 0x20)
+
+// The body of a document with a single map, whose number is 0.
+class t_single_scenario_campaign_doc_body : public t_campaign_doc_body
+{
+public:
+	t_single_scenario_campaign_doc_body(t_campaign_doc& document, t_editor_single_scenario_campaign& campaign);
+	virtual ~t_single_scenario_campaign_doc_body();
+
+	virtual void accept(t_campaign_doc_body_visitor& visitor);
+	virtual void accept(t_campaign_doc_body_visitor& visitor) const;
+	virtual void export_text(std::ostream& stream) const;
+	virtual void import_text(std::istream& stream);
+	virtual void save(std::streambuf& stream, std::string const& name);
+
+protected:
+	virtual bool can_redo() const;
+	virtual bool can_undo() const;
+	virtual bool edit_map_properties(CWnd* parent, t_editor_adventure_map& adventure_map,
+	                                 t_edit_script_context_info const& context);
+	virtual void redo();
+	virtual void save_undo_state();
+	virtual void save_undo_state(int map_id, t_editor_adventure_map const& adventure_map);
+	virtual void undo();
+
+private:
+	class t_impl;
+
+	t_owned_ptr<t_impl> m_impl;
+}; // SIZE(t_single_scenario_campaign_doc_body, 0x24)
+
+// Learns when the maps of a campaign change their places.
+//
+// Evidence: the window of a campaign has one function for on_map_properties_changed in both tables,
+// so this one has the name of the other viewer's.
+class t_multi_scenario_campaign_doc_body_viewer
+{
+public:
+	virtual void on_map_inserted(int map_id);
+	virtual void on_map_moved(int map_id, int old_position, int new_position);
+	virtual void on_map_properties_changed(int map_id);
+	virtual void on_moving_map(int map_id, int old_position, int new_position);
+	virtual void on_removing_map(int map_id);
+
+protected:
+	~t_multi_scenario_campaign_doc_body_viewer()
+	{
+	}
+}; // SIZE(t_multi_scenario_campaign_doc_body_viewer, 0x4)
+
+// The body of a document with several maps.
+class t_multi_scenario_campaign_doc_body : public t_campaign_doc_body
+{
+public:
+	t_multi_scenario_campaign_doc_body(t_campaign_doc& document, t_editor_multi_scenario_campaign& campaign);
+	virtual ~t_multi_scenario_campaign_doc_body();
+
+	virtual void accept(t_campaign_doc_body_visitor& visitor);
+	virtual void accept(t_campaign_doc_body_visitor& visitor) const;
+	virtual void export_text(std::ostream& stream) const;
+	virtual void import_text(std::istream& stream);
+	virtual void save(std::streambuf& stream, std::string const& name);
+
+	void add_viewer(t_multi_scenario_campaign_doc_body_viewer& viewer);
+	// The functions that add a map ask for it, and return its number, or -1.
+	int                                     create_map();
+	void                                    edit_campaign_properties(CWnd* parent);
+	void                                    export_map(int map_id);
+	t_editor_multi_scenario_campaign const& get_campaign() const;
+	int                                     import_map();
+	void                                    move_map(int map_id, int new_position);
+	t_editor_adventure_map                  remove_map(int map_id);
+	void                                    remove_viewer(t_multi_scenario_campaign_doc_body_viewer& viewer);
+
+protected:
+	virtual bool can_redo() const;
+	virtual bool can_undo() const;
+	virtual bool edit_map_properties(CWnd* parent, t_editor_adventure_map& adventure_map,
+	                                 t_edit_script_context_info const& context);
+	virtual void redo();
+	virtual void save_undo_state();
+	virtual void save_undo_state(int map_id, t_editor_adventure_map const& adventure_map);
+	virtual void undo();
+
+private:
+	class t_impl;
+
+	t_owned_ptr<t_impl> m_impl;
+}; // SIZE(t_multi_scenario_campaign_doc_body, 0x24)
+
+class t_campaign_doc : public CDocument
+{
+public:
+	virtual ~t_campaign_doc();
+
+	t_campaign_doc_body& get_body() const
+	{
+		return *m_body;
+	}
+
+	virtual void DeleteContents();
+	virtual BOOL OnCmdMsg(UINT nID, int nCode, void* pExtra, AFX_CMDHANDLERINFO* pHandlerInfo);
+	virtual BOOL OnNewDocument();
+	virtual void ReportSaveLoadException(LPCTSTR lpszPathName, CException* e, BOOL bSaving, UINT nIDPDefault);
+	virtual void Serialize(CArchive& ar);
+
+protected:
+	t_campaign_doc();
+
+	afx_msg void on_file_export_text();
+	afx_msg void on_file_import_text();
+	DECLARE_DYNCREATE(t_campaign_doc)
+	DECLARE_MESSAGE_MAP()
+
+private:
+	t_owned_ptr<t_editor_campaign>   m_campaign;
+	t_owned_ptr<t_campaign_doc_body> m_body;
+}; // SIZE(t_campaign_doc, 0x58)
 
 #endif

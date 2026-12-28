@@ -251,6 +251,11 @@ source = "src/game/campaign_position_choice.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "campaign_view"
+source = "src/campaign_editor/campaign_view.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "capitalize"
 source = "src/campaign_editor/capitalize.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

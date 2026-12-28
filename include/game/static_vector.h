@@ -58,6 +58,13 @@ public:
 		return begin()[index];
 	}
 
+	// Evidence: the campaign editor sets a built-in event of a garrison through it, at 0x0051bbc0.
+	reference at(size_t index) // throws std::out_of_range
+	{
+		if (index >= t_size)
+			throw_out_of_range();
+		return begin()[index];
+	}
 	const_reference at(size_t index) const // throws std::out_of_range
 	{
 		if (index >= t_size)

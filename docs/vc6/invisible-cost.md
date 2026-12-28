@@ -58,6 +58,7 @@ table change the size of the debug build, and the map can prove them or rule the
 | a local number, bool or pointer | +1, and +1 for each time it is handed on | not in a sum or as an index |
 | a parameter that is no reference | +1 for each time it is handed on or compared | not when a member is read through it |
 | `P const*`, `P const&` | +1 for each member that is read | `P*`, `P&`; a local `P const*` +1 more |
+| a `const` member, or a pointer `T* const`, that the constructor sets from a parameter | +1 | none for a member that is a reference |
 | a `const` member function | +1 for each member that it reads | none for calls and for a `mutable` member |
 | a local object | +1 for each member that is read | none for calls |
 | `int const f()` | +1 | `int f()` |

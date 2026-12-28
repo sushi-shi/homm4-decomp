@@ -305,8 +305,8 @@ rva	tier	kind	unit	name	proof
 0xcc00	A	inline	abstract_resource_cache	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z	shared with the game: our source gives its bytes with the editor's flags
 0xcce0	A	inline	abstract_resource_cache	?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z	shared with the game: our source gives its bytes with the editor's flags
 0xcda0	B	init	abstract_resource_cache	abstract_resource_cache$tinit	shared with the game: the same code as its function
-0xcdc0	B	init	abstract_script_action	abstract_script_action$tinit	shared with the game: the same code as its function
-0xcde0	B	init	abstract_script_expression	abstract_script_expression$tinit	shared with the game: the same code as its function
+0xcdc0	B	init	abstract_scriptable_army_traits	abstract_scriptable_army_traits$tinit	shared with the game: the same code as its function
+0xcde0	B	init	abstract_scriptable_hero_traits	abstract_scriptable_hero_traits$tinit	shared with the game: the same code as its function
 0xce00	C	init	abstract_stationary_adv_object	abstract_stationary_adv_object#3$init	shared with the game: the same code as its function, a short one
 0xce20	A	ordinary	abstract_stationary_adv_object	?create_flag_subimage@?%c:\work\game\abstract_stationary_adv_object.cpp@@YA?AV?$auto_ptr@Vt_adv_object_flag@@@std@@ABVt_adv_object_model@@W4t_player_color@@@Z	shared with the game: our source gives its bytes with the editor's flags
 0xcfe0	A	ordinary	abstract_stationary_adv_object	??0t_impl@abstract_stationary_adv_object_details@@QAE@ABV01@@Z	shared with the game: our source gives its bytes with the editor's flags
@@ -3746,8 +3746,8 @@ rva	tier	kind	unit	name	proof
 0x94d10	A	init	unit_94d10	unit_94d10$tinit1	the table of initializers; of template statics
 0x94d30	A	init	unit_94d30	unit_94d30$tinit1	the table of initializers; of template statics
 0x94d50	A	init	unit_94d50	unit_94d50$tinit1	the table of initializers; of template statics
-0x94d70	-	ordinary	unit_94d70	-	-
-0x94d90	A	init	unit_94d70	unit_94d70$tinit1	the table of initializers; of template statics
+0x94d70	-	ordinary	complex_scriptable_event_category	-	-
+0x94d90	A	init	complex_scriptable_event_category	complex_scriptable_event_category$tinit1	the table of initializers; of template statics
 0x94db0	A	ordinary	compressed_filter	??0t_deflate_filter@@QAE@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@J@Z	shared with the game: our source gives its bytes with the editor's flags
 0x95060	A	inline	compressed_filter	??_Gt_deflate_filter@@UAEPAXI@Z	shared with the game: our source gives its bytes with the editor's flags
 0x95080	A	inline	compressed_filter	??0?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@QAE@ABV0@@Z	shared with the game: our source gives its bytes with the editor's flags
@@ -5827,8 +5827,8 @@ rva	tier	kind	unit	name	proof
 0xe96e0	-	ordinary	edit_adv_object_palette_dialog	-	-
 0xe9860	-	ordinary	edit_adv_object_palette_dialog	-	-
 0xe99c0	-	ordinary	edit_adv_object_palette_dialog	-	-
-0xe9af0	-	ordinary	unit_e9af0	-	-
-0xe9ba0	A	init	unit_e9af0	unit_e9af0$tinit1	the table of initializers; of template statics
+0xe9af0	-	ordinary	edit_adv_spell_artifact	-	-
+0xe9ba0	A	init	edit_adv_spell_artifact	edit_adv_spell_artifact$tinit1	the table of initializers; of template statics
 0xe9bc0	A	init	edit_adventure_map	edit_adventure_map$init1	the table of initializers
 0xe9be0	A	ordinary	edit_adventure_map	t_artifact_ai_importance_dialog@`edit_adventure_map`::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
 0xe9bf0	-	ordinary	edit_adventure_map	-	-
@@ -6411,97 +6411,97 @@ rva	tier	kind	unit	name	proof
 0x10b380	-	ordinary	edit_army	-	-
 0x10b4b0	A	inline	edit_army	?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_army@@$02::{deleting destructor}	type information: a slot of its table
 0x10b4d0	-	inline	edit_army	-	-
-0x10b530	C	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_army@@$02@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x10b690	A	inline	edit_campaign_properties	?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits::{deleting destructor}	type information: a slot of its table
-0x10b6b0	C	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x10b810	A	inline	edit_campaign_properties	?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits::{deleting destructor}	type information: a slot of its table
-0x10b830	C	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x10b990	A	inline	edit_campaign_properties	?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits::{deleting destructor}	type information: a slot of its table
-0x10b9b0	C	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x10bb10	-	inline	edit_campaign_properties	-	-
-0x10bb80	B	ordinary	edit_campaign_properties	t_timed_event_listbox_client::~	type information: it sets the table of the class, and a deleting destructor calls it
-0x10bc20	-	inline	edit_campaign_properties	-	-
-0x10bcb0	-	inline	edit_campaign_properties	-	-
-0x10bd40	B	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_army@@$02@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x10bdf0	B	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x10bea0	B	inline	edit_campaign_properties	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x10bf50	-	ordinary	edit_campaign_properties	-	-
-0x10c210	-	ordinary	edit_campaign_properties	-	-
-0x10c4e0	-	ordinary	edit_campaign_properties	-	-
-0x10c770	B	inline	edit_campaign_properties	?$t_built_in_event_list_dialog@$02::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x10c7a0	-	ordinary	edit_campaign_properties	-	-
-0x10c840	A	inline	edit_campaign_properties	?$t_built_in_event_list_dialog@$02::{deleting destructor}	type information: a slot of its table
-0x10c860	-	ordinary	edit_campaign_properties	-	-
-0x10ca70	-	ordinary	edit_campaign_properties	-	-
-0x10cc80	-	ordinary	edit_campaign_properties	-	-
-0x10ccf0	-	ordinary	edit_campaign_properties	-	-
-0x10cef0	-	ordinary	edit_campaign_properties	-	-
-0x10cf50	-	ordinary	edit_campaign_properties	-	-
-0x10d060	-	ordinary	edit_campaign_properties	-	-
-0x10d090	-	ordinary	edit_campaign_properties	-	-
-0x10d190	-	ordinary	edit_campaign_properties	-	-
-0x10d1b0	-	ordinary	edit_campaign_properties	-	-
-0x10d1d0	-	ordinary	edit_campaign_properties	-	-
-0x10d200	-	ordinary	edit_campaign_properties	-	-
-0x10d230	-	ordinary	edit_campaign_properties	-	-
-0x10d260	-	ordinary	edit_campaign_properties	-	-
-0x10d630	-	ordinary	edit_campaign_properties	-	-
-0x10d670	-	ordinary	edit_campaign_properties	-	-
-0x10da40	-	ordinary	edit_campaign_properties	-	-
-0x10da80	-	ordinary	edit_campaign_properties	-	-
-0x10de40	-	ordinary	edit_campaign_properties	-	-
-0x10de80	-	ordinary	edit_campaign_properties	-	-
-0x10e0b0	-	ordinary	edit_campaign_properties	-	-
-0x10e4e0	-	ordinary	edit_campaign_properties	-	-
-0x10e520	-	ordinary	edit_campaign_properties	-	-
-0x10e730	-	ordinary	edit_campaign_properties	-	-
-0x10eb70	-	inline	edit_campaign_properties	-	-
-0x10eb90	-	ordinary	edit_campaign_properties	-	-
-0x10ebd0	-	ordinary	edit_campaign_properties	-	-
-0x10ede0	-	ordinary	edit_campaign_properties	-	-
-0x10f1b0	-	ordinary	edit_campaign_properties	-	-
-0x10f310	-	ordinary	edit_campaign_properties	-	-
-0x10f350	-	ordinary	edit_campaign_properties	-	-
-0x10f570	-	inline	edit_campaign_properties	-	-
-0x10f650	-	ordinary	edit_campaign_properties	-	-
-0x10f820	-	ordinary	edit_campaign_properties	-	-
-0x10f9c0	-	ordinary	edit_campaign_properties	-	-
-0x10fb30	-	ordinary	edit_campaign_properties	-	-
-0x10fbc0	-	ordinary	edit_campaign_properties	-	-
-0x10fc50	-	ordinary	edit_campaign_properties	-	-
-0x10fee0	-	ordinary	edit_campaign_properties	-	-
-0x1100e0	-	ordinary	edit_campaign_properties	-	-
-0x1101b0	-	ordinary	edit_campaign_properties	-	-
-0x110360	-	ordinary	edit_campaign_properties	-	-
-0x1104f0	-	ordinary	edit_campaign_properties	-	-
-0x110660	-	ordinary	edit_campaign_properties	-	-
-0x1106e0	-	ordinary	edit_campaign_properties	-	-
-0x1107a0	-	ordinary	edit_campaign_properties	-	-
-0x110a20	-	ordinary	edit_campaign_properties	-	-
-0x110c10	-	ordinary	edit_campaign_properties	-	-
-0x110c50	-	ordinary	edit_campaign_properties	-	-
-0x110ce0	-	ordinary	edit_campaign_properties	-	-
-0x110e70	-	ordinary	edit_campaign_properties	-	-
-0x111000	-	ordinary	edit_campaign_properties	-	-
-0x111150	-	ordinary	edit_campaign_properties	-	-
-0x1111b0	-	ordinary	edit_campaign_properties	-	-
-0x111270	-	ordinary	edit_campaign_properties	-	-
-0x1114e0	-	ordinary	edit_campaign_properties	-	-
-0x111650	-	ordinary	edit_campaign_properties	-	-
-0x1118a0	-	ordinary	edit_campaign_properties	-	-
-0x111a40	-	ordinary	edit_campaign_properties	-	-
-0x111ab0	-	ordinary	edit_campaign_properties	-	-
-0x111c30	-	ordinary	edit_campaign_properties	-	-
-0x111eb0	-	ordinary	edit_campaign_properties	-	-
-0x112040	-	ordinary	edit_campaign_properties	-	-
-0x1120b0	-	ordinary	edit_campaign_properties	-	-
-0x112230	-	ordinary	edit_campaign_properties	-	-
-0x112490	-	ordinary	edit_campaign_properties	-	-
-0x1125f0	-	ordinary	edit_campaign_properties	-	-
-0x112650	-	ordinary	edit_campaign_properties	-	-
-0x1128d0	-	ordinary	edit_campaign_properties	-	-
-0x112b60	-	ordinary	edit_campaign_properties	-	-
-0x112da0	-	thunk	edit_campaign_properties	-	-
+0x10b530	C	inline	edit_army	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_army@@$02@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x10b690	A	inline	edit_army	?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits::{deleting destructor}	type information: a slot of its table
+0x10b6b0	C	inline	edit_army	?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x10b810	A	inline	edit_army	?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits::{deleting destructor}	type information: a slot of its table
+0x10b830	C	inline	edit_army	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x10b990	A	inline	edit_army	?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits::{deleting destructor}	type information: a slot of its table
+0x10b9b0	C	inline	edit_army	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x10bb10	-	inline	edit_army	-	-
+0x10bb80	B	ordinary	edit_army	t_timed_event_listbox_client::~	type information: it sets the table of the class, and a deleting destructor calls it
+0x10bc20	-	inline	edit_army	-	-
+0x10bcb0	-	inline	edit_army	-	-
+0x10bd40	B	inline	edit_army	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_army@@$02@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x10bdf0	B	inline	edit_army	?$t_constructor_failure@V?$t_timed_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x10bea0	B	inline	edit_army	?$t_constructor_failure@V?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x10bf50	-	ordinary	edit_army	-	-
+0x10c210	-	ordinary	edit_army	-	-
+0x10c4e0	-	ordinary	edit_army	-	-
+0x10c770	B	inline	edit_army	?$t_built_in_event_list_dialog@$02::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x10c7a0	-	ordinary	edit_army	-	-
+0x10c840	A	inline	edit_army	?$t_built_in_event_list_dialog@$02::{deleting destructor}	type information: a slot of its table
+0x10c860	-	ordinary	edit_army	-	-
+0x10ca70	-	ordinary	edit_army	-	-
+0x10cc80	-	ordinary	edit_army	-	-
+0x10ccf0	-	ordinary	edit_army	-	-
+0x10cef0	-	ordinary	edit_army	-	-
+0x10cf50	-	ordinary	edit_army	-	-
+0x10d060	-	ordinary	edit_army	-	-
+0x10d090	-	ordinary	edit_army	-	-
+0x10d190	-	ordinary	edit_army	-	-
+0x10d1b0	-	ordinary	edit_army	-	-
+0x10d1d0	-	ordinary	edit_army	-	-
+0x10d200	-	ordinary	edit_army	-	-
+0x10d230	-	ordinary	edit_army	-	-
+0x10d260	-	ordinary	edit_army	-	-
+0x10d630	-	ordinary	edit_army	-	-
+0x10d670	-	ordinary	edit_army	-	-
+0x10da40	-	ordinary	edit_army	-	-
+0x10da80	-	ordinary	edit_army	-	-
+0x10de40	-	ordinary	edit_army	-	-
+0x10de80	-	ordinary	edit_army	-	-
+0x10e0b0	-	ordinary	edit_army	-	-
+0x10e4e0	-	ordinary	edit_army	-	-
+0x10e520	-	ordinary	edit_army	-	-
+0x10e730	-	ordinary	edit_army	-	-
+0x10eb70	-	inline	edit_army	-	-
+0x10eb90	-	ordinary	edit_army	-	-
+0x10ebd0	-	ordinary	edit_army	-	-
+0x10ede0	-	ordinary	edit_army	-	-
+0x10f1b0	-	ordinary	edit_army	-	-
+0x10f310	-	ordinary	edit_army	-	-
+0x10f350	-	ordinary	edit_army	-	-
+0x10f570	-	inline	edit_army	-	-
+0x10f650	-	ordinary	edit_army	-	-
+0x10f820	-	ordinary	edit_army	-	-
+0x10f9c0	-	ordinary	edit_army	-	-
+0x10fb30	-	ordinary	edit_army	-	-
+0x10fbc0	-	ordinary	edit_army	-	-
+0x10fc50	-	ordinary	edit_army	-	-
+0x10fee0	-	ordinary	edit_army	-	-
+0x1100e0	-	ordinary	edit_army	-	-
+0x1101b0	-	ordinary	edit_army	-	-
+0x110360	-	ordinary	edit_army	-	-
+0x1104f0	-	ordinary	edit_army	-	-
+0x110660	-	ordinary	edit_army	-	-
+0x1106e0	-	ordinary	edit_army	-	-
+0x1107a0	-	ordinary	edit_army	-	-
+0x110a20	-	ordinary	edit_army	-	-
+0x110c10	-	ordinary	edit_army	-	-
+0x110c50	-	ordinary	edit_army	-	-
+0x110ce0	-	ordinary	edit_army	-	-
+0x110e70	-	ordinary	edit_army	-	-
+0x111000	-	ordinary	edit_army	-	-
+0x111150	-	ordinary	edit_army	-	-
+0x1111b0	-	ordinary	edit_army	-	-
+0x111270	-	ordinary	edit_army	-	-
+0x1114e0	-	ordinary	edit_army	-	-
+0x111650	-	ordinary	edit_army	-	-
+0x1118a0	-	ordinary	edit_army	-	-
+0x111a40	-	ordinary	edit_army	-	-
+0x111ab0	-	ordinary	edit_army	-	-
+0x111c30	-	ordinary	edit_army	-	-
+0x111eb0	-	ordinary	edit_army	-	-
+0x112040	-	ordinary	edit_army	-	-
+0x1120b0	-	ordinary	edit_army	-	-
+0x112230	-	ordinary	edit_army	-	-
+0x112490	-	ordinary	edit_army	-	-
+0x1125f0	-	ordinary	edit_army	-	-
+0x112650	-	ordinary	edit_army	-	-
+0x1128d0	-	ordinary	edit_army	-	-
+0x112b60	-	ordinary	edit_army	-	-
+0x112da0	-	thunk	edit_army	-	-
 0x112db0	-	ordinary	edit_campaign_properties	-	-
 0x112f00	A	inline	edit_campaign_properties	t_name_page@`edit_campaign_properties`::{deleting destructor}	type information: a slot of its table
 0x112f20	-	ordinary	edit_campaign_properties	-	-
@@ -6582,9 +6582,9 @@ rva	tier	kind	unit	name	proof
 0x1174d0	B	inline	edit_carryover_hero	?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02::virtual_55	type information: slot 55 of the table; the member's name is ours
 0x117610	A	init	edit_carryover_hero	edit_carryover_hero$tinit1	the table of initializers; of template statics
 0x117630	A	inline	edit_carryover_hero	?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02::{deleting destructor}	type information: a slot of its table
-0x117650	C	inline	edit_conservatory	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x1177b0	-	inline	edit_conservatory	-	-
-0x117820	B	inline	edit_conservatory	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x117650	C	inline	edit_carryover_hero	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x1177b0	-	inline	edit_carryover_hero	-	-
+0x117820	B	inline	edit_carryover_hero	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
 0x1178d0	A	ordinary	edit_conservatory	t_spells_pane@`edit_conservatory`::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
 0x1178e0	-	ordinary	edit_conservatory	-	-
 0x117920	-	ordinary	edit_conservatory	-	-
@@ -7031,14 +7031,14 @@ rva	tier	kind	unit	name	proof
 0x12c290	A	ordinary	edit_placed_event_trigger	t_placed_event_trigger_properties_dialog@`edit_placed_event_trigger`::OnOK	type information: slot 49 of the table, CDialog's OnOK by MFC's table
 0x12c3d0	-	ordinary	edit_placed_event_trigger	-	-
 0x12c470	A	init	edit_placed_event_trigger	edit_placed_event_trigger$tinit1	the table of initializers; of template statics
-0x12c490	C	ordinary	unit_12c490	t_editor_scriptable_object::{constructor or destructor}	type information: it sets the table of the class
-0x12c6b0	B	ordinary	unit_12c490	t_editor_scriptable_object::~	type information: it sets the table of the class, and a deleting destructor calls it
-0x12c7e0	-	ordinary	unit_12c490	-	-
-0x12c7f0	-	ordinary	unit_12c490	-	-
-0x12c800	-	ordinary	unit_12c490	-	-
-0x12c870	-	inline	unit_12c490	-	-
-0x12c890	-	inline	unit_12c490	-	-
-0x12c8c0	A	init	unit_12c490	unit_12c490$tinit1	the table of initializers; of template statics
+0x12c490	C	ordinary	edit_prison	t_editor_scriptable_object::{constructor or destructor}	type information: it sets the table of the class
+0x12c6b0	B	ordinary	edit_prison	t_editor_scriptable_object::~	type information: it sets the table of the class, and a deleting destructor calls it
+0x12c7e0	-	ordinary	edit_prison	-	-
+0x12c7f0	-	ordinary	edit_prison	-	-
+0x12c800	-	ordinary	edit_prison	-	-
+0x12c870	-	inline	edit_prison	-	-
+0x12c890	-	inline	edit_prison	-	-
+0x12c8c0	A	init	edit_prison	edit_prison$tinit1	the table of initializers; of template statics
 0x12c8e0	-	ordinary	edit_quest_site	-	-
 0x12c9f0	-	ordinary	edit_quest_site	-	-
 0x12cb40	A	inline	edit_quest_site	t_general_page@`edit_quest_site`::{deleting destructor}	type information: a slot of its table
@@ -9186,9 +9186,9 @@ rva	tier	kind	unit	name	proof
 0x16e6d0	C	inline	editor_artifact	?$t_simple_artifact_impl@$0PH@@`editor_artifact`::{constructor or destructor}	type information: it sets the table of the class
 0x16e710	B	inline	editor_artifact	?$t_simple_artifact_impl@$0PH@@`editor_artifact`::virtual_3	type information: slot 3 of the table; the member's name is ours
 0x16e760	B	ordinary	editor_artifact	?$t_simple_artifact_impl@$0PH@@`editor_artifact`::virtual_5	type information: slot 5 of the table; the member's name is ours
-0x16e770	-	ordinary	unit_16e770	-	-
-0x16e790	-	ordinary	unit_16e770	-	-
-0x16e7b0	A	init	unit_16e770	unit_16e770$tinit1	the table of initializers; of template statics
+0x16e770	-	ordinary	editor_building_traits	-	-
+0x16e790	-	ordinary	editor_building_traits	-	-
+0x16e7b0	A	init	editor_building_traits	editor_building_traits$tinit1	the table of initializers; of template statics
 0x16e7d0	A	init	editor_campaign	editor_campaign$init1	the table of initializers
 0x16e7f0	-	ordinary	editor_campaign	-	-
 0x16e820	C	ordinary	editor_campaign	t_editor_campaign::{constructor or destructor}	type information: it sets the table of the class
@@ -9893,12 +9893,12 @@ rva	tier	kind	unit	name	proof
 0x182830	B	inline	editor_placed_event_trigger	?$t_editor_adv_object_type_factory@Vt_editor_placed_event_trigger::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x182930	B	inline	editor_placed_event_trigger	?$t_editor_adv_object_type_factory@Vt_editor_placed_event_trigger::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x182a30	A	init	editor_placed_event_trigger	editor_placed_event_trigger$tinit1	the table of initializers; of template statics
-0x182a50	A	ordinary	unit_182a50	t_editor_placed_event_trigger::{deleting destructor}	type information: a slot of its table
-0x182a60	A	inline	unit_182a50	t_editor_placed_event_trigger::{deleting destructor}	type information: a slot of its table
-0x182a90	-	inline	unit_182a50	-	-
-0x182b10	B	ordinary	unit_182a50	t_editor_placed_event_trigger::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
-0x182b20	-	ordinary	unit_182a50	-	-
-0x182cc0	A	init	unit_182a50	unit_182a50$tinit1	the table of initializers; of template statics
+0x182a50	A	ordinary	editor_placed_event_trigger	t_editor_placed_event_trigger::{deleting destructor}	type information: a slot of its table
+0x182a60	A	inline	editor_placed_event_trigger	t_editor_placed_event_trigger::{deleting destructor}	type information: a slot of its table
+0x182a90	-	inline	editor_placed_event_trigger	-	-
+0x182b10	B	ordinary	editor_placed_event_trigger	t_editor_placed_event_trigger::virtual_5_at_36	type information: slot 5 of the table at offset 36; the member's name is ours
+0x182b20	-	ordinary	editor_player_name	-	-
+0x182cc0	A	init	editor_player_name	editor_player_name$tinit1	the table of initializers; of template statics
 0x182ce0	A	init	editor_prison	editor_prison$init1	the table of initializers
 0x182d00	-	init	editor_prison	-	-
 0x182d10	-	init	editor_prison	-	-
@@ -13104,10 +13104,10 @@ rva	tier	kind	unit	name	proof
 0x218290	-	ordinary	portrait_control	-	-
 0x2182b0	B	ordinary	portrait_control	t_portrait_control::on_sys_color_change	message map: 0x15; the name is ours
 0x2182f0	B	init	portrait_control	xcu2648$tinit	shared with the game: the same code as its function
-0x218310	-	ordinary	unit_218310	-	-
-0x2185c0	-	ordinary	unit_218310	-	-
-0x2185e0	-	inline	unit_218310	-	-
-0x218600	B	init	unit_218310	popup_window$tinit	shared with the game: the same code as its function
+0x218310	-	ordinary	portrait_ids	-	-
+0x2185c0	-	ordinary	portrait_ids	-	-
+0x2185e0	-	inline	portrait_ids	-	-
+0x218600	B	init	portrait_ids	popup_window$tinit	shared with the game: the same code as its function
 0x218620	B	init	profile	profile#1$init	shared with the game: the same code as its function
 0x218650	B	init	profile	profile#1$dtor	shared with the game: the same code as its function
 0x218670	A	init	profile	profile$tinit1	the table of initializers; of template statics
@@ -13120,17 +13120,17 @@ rva	tier	kind	unit	name	proof
 0x218ae0	A	init	unit_218ac0	unit_218ac0$tinit1	the table of initializers; of template statics
 0x218b00	A	ordinary	random_monster_experience	?get_random_monster_experience_range@@YAXHAAH0@Z	shared with the game: our source gives its bytes with the editor's flags
 0x218b40	A	init	random_monster_experience	random_monster_experience$tinit1	the table of initializers; of template statics
-0x218b60	A	init	unit_218b60	unit_218b60$init1	the table of initializers
-0x218b90	B	init	unit_218b60	$dtor	shared with the game: the same code as its function
-0x218be0	-	ordinary	unit_218b60	-	-
-0x218fc0	-	ordinary	unit_218b60	-	-
-0x218fe0	-	ordinary	unit_218b60	-	-
-0x219000	-	ordinary	unit_218b60	-	-
-0x219010	-	ordinary	unit_218b60	-	-
-0x219020	-	ordinary	unit_218b60	-	-
-0x219030	-	ordinary	unit_218b60	-	-
-0x219040	-	ordinary	unit_218b60	-	-
-0x219050	A	init	unit_218b60	unit_218b60$tinit1	the table of initializers; of template statics
+0x218b60	A	init	random_town_building_traits	random_town_building_traits$init1	the table of initializers
+0x218b90	B	init	random_town_building_traits	$dtor	shared with the game: the same code as its function
+0x218be0	-	ordinary	random_town_building_traits	-	-
+0x218fc0	-	ordinary	random_town_building_traits	-	-
+0x218fe0	-	ordinary	random_town_building_traits	-	-
+0x219000	-	ordinary	random_town_building_traits	-	-
+0x219010	-	ordinary	random_town_building_traits	-	-
+0x219020	-	ordinary	random_town_building_traits	-	-
+0x219030	-	ordinary	random_town_building_traits	-	-
+0x219040	-	ordinary	random_town_building_traits	-	-
+0x219050	A	init	random_town_building_traits	random_town_building_traits$tinit1	the table of initializers; of template statics
 0x219070	A	init	resource_dir	resource_dir$init1	the table of initializers
 0x219090	-	init	resource_dir	-	-
 0x2190a0	A	init	resource_dir	??1t_resource_directory@@QAE@XZ	shared with the game: our source gives its bytes with the editor's flags

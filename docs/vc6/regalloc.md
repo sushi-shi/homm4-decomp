@@ -61,6 +61,12 @@ expressions or symbols more or fewer in front of them turn them round. Three cas
   converts the entry in the assignment, where ours had a local object for it. `set_data` itself has the same code either way, in
   the debug build, too. So look into the functions that are copied, also into those that are exact.
 
+- The same two calls, `size()` before `capacity()`, stood the other way round in ours in `OnInitDialog` of the events page of the
+  campaign editor (0x508020). The command asked for 9,717 to 9,828 symbols more, and 9,770 empty declarations gave the original's
+  code, in two units. That was no proof: the objects of the calls are locals, and their numbers count as well. With the loop in front
+  of the assignment in a member function of its own, and the loop behind it written out, the argument has a larger number than
+  `this`, and the function is exact with our headers. So when only one of several equal statements is turned, look for a local first.
+
 **The numbers are not only a sum over what stands in front.**
 
 - Expressions begin at a multiple of 32 above the variables and temporaries of the whole function, at least at 129: with 8 locals

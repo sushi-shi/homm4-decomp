@@ -11,29 +11,33 @@ namespaces).
 
 ## Where it stands
 
-On 27 December 2026 7,020 of 14,161 functions were exact, 47.30% of the code: 2,842 in the units shared with the game, 4,178 in the
+On 28 December 2026 7,804 of 14,161 functions were exact, 52.71% of the code: 2,846 in the units shared with the game, 4,958 in the
 editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`, one short function for each.
 
 | the editor's own | objects | begun | functions | exact |
 |:--|--:|--:|--:|--:|
-| small own objects without templates | 78 | 65 | 1,385 | 982 |
+| small own objects without templates | 78 | 69 | 1,385 | 1,101 |
 | common bases and controls | 2 | 2 | 39 | 39 |
-| dialogs | 15 | 4 | 1,463 | 177 |
-| the editor's map objects | 24 | 18 | 2,571 | 1,622 |
+| dialogs | 15 | 9 | 1,463 | 401 |
+| the editor's map objects | 24 | 20 | 2,575 | 1,988 |
 | map window, its tools and palettes | 13 | 0 | 1,101 | 0 |
 | program, document and frames | 4 | 1 | 1,745 | 1,253 |
 | script editor | 6 | 2 | 2,124 | 22 |
-| without a name | 57 | 13 | 705 | 81 |
-| **all** | **199** | **105** | **11,133** | **4,176** |
+| without a name | 57 | 19 | 701 | 106 |
+| **all** | **199** | **122** | **11,133** | **4,910** |
 
 [13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
 object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.
 
-**Open before this goes into the game's branch:** `choose_next_month_creature` of `adventure_map` (0x4d8ef0) is at 99.97 with what the
-editor's sources need in `include/game/static_vector.h` (`at()`, `==`, `!=`) and `include/game/copy_on_write_ptr.h` (`reset()`, `swap()`).
-It depends on how many names stand in front of it, like `dig` of `adventure_frame` and `set` of `new_map_dialog`. Measured on 27 December:
-11 spellings of the first header and 14 places in the second; each leaves at least one of the three. Every function that the editor
-still shows in a header of the game moves the number again, so count once when they are all there.
+**Open before this goes into the game's branch:** three functions of the game are at 99.97 to 99.98 with what the editor shows in
+`include/game/static_vector.h` (`at()`, `==`, `!=`) and `include/game/copy_on_write_ptr.h` (`reset()`, `swap()`):
+`choose_next_month_creature` of `adventure_map` (0x4d8ef0), `dig` of `adventure_frame` (0x4ac160) and `set` of `new_map_dialog`
+(0x7b1c60). They depend on how many names stand in front of them. The garrison proves that the body of `reset()` stands below its
+class. Other spellings only choose which of the three is left, and every function that the editor still shows in a header of the game
+moves the number again. So count once, when they are all there. Look
+for a missing small function in them first: `OnInitDialog` of the events page (0x508020, 0x5168a0) seemed to lack 9,700 names, too, and
+was exact once its loop over the built-in events stood in a member function of its own
+([locals have numbers in the same hash](../vc6/regalloc.md)).
 
 ## How to go on
 
@@ -157,16 +161,16 @@ with a string (the order in which the template's members are defined), the loops
 | `edit_gateway` | `0x51d8f0` | 18 | 3,527 | 10 | 2,428 | 5 | 1,007 | 5 |
 | `edit_random_monster` | `0x52ffd0` | 34 | 5,892 | 20 | 4,588 | 6 | 1,062 | 10 |
 | `army_troops_dialog` | `0x44ec60` | 41 | 6,781 | 28 | 5,422 | 2 | 442 | 10 |
-| `edit_carryover_hero` | `0x515940` | 29 | 7,216 | 21 | 5,963 | 3 | 1,101 | 8 |
-| `edit_conservatory` | `0x517650` | 39 | 7,807 | 29 | 6,631 | 4 | 972 | 16 |
+| `edit_carryover_hero` | `0x515940` | 32 | 7,842 | 21 | 5,963 | 6 | 1,727 | 9 |
+| `edit_conservatory` | `0x5178d0` | 36 | 7,181 | 29 | 6,631 | 1 | 346 | 15 |
 | `edit_quest_site` | `0x52c8e0` | 69 | 8,918 | 35 | 6,488 | 18 | 1,948 | 23 |
 | `edit_global_event` | `0x51e390` | 67 | 11,596 | 27 | 7,417 | 27 | 3,768 | 25 |
-| `edit_garrisoned_adv_object` | `0x51a640` | 69 | 11,636 | 40 | 8,181 | 13 | 2,485 | 41 |
+| `edit_garrisoned_adv_object` | `0x51a640` | 75 | 12,535 | 41 | 8,389 | 26 | 3,416 | 43 |
 | `edit_ownable_event` | `0x5288b0` | 66 | 11,647 | 30 | 6,918 | 23 | 4,128 | 25 |
-| `edit_army` | `0x507060` | 83 | 16,908 | 51 | 9,649 | 23 | 6,966 | 39 |
+| `edit_army` | `0x507060` | 174 | 47,137 | 124 | 37,189 | 48 | 9,908 | 117 |
 | `edit_hero` | `0x5212c0` | 121 | 25,244 | 106 | 24,125 | 6 | 878 | 47 |
-| `edit_town` | `0x533190` | 153 | 27,019 | 113 | 21,998 | 19 | 4,411 | 50 |
-| `edit_campaign_properties` | `0x50b530` | 142 | 40,998 | 114 | 37,982 | 15 | 2,668 | 100 |
+| `edit_town` | `0x533190` | 159 | 27,960 | 114 | 22,275 | 42 | 5,637 | 53 |
+| `edit_campaign_properties` | `0x512db0` | 51 | 10,769 | 41 | 10,442 | 8 | 287 | 22 |
 | `edit_adventure_map` | `0x4e9bc0` | 499 | 116,332 | 335 | 91,104 | 102 | 21,726 | 286 |
 
 ## the editor's map objects
@@ -180,7 +184,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_creature_stack` (our name) | `0x576490` | 118 | 1,691 | 18 | 867 | 0 | 0 | 3 |
 | `editor_shipyard` (our name) | `0x5b32b0` | 14 | 2,055 | 2 | 66 | 6 | 1,737 | 3 |
 | `editor_windmill` (our name) | `0x5bd080` | 21 | 2,104 | 7 | 115 | 6 | 1,737 | 3 |
-| `editor_placed_event_trigger` (our name) | `0x582160` | 16 | 2,160 | 4 | 513 | 5 | 1,403 | 4 |
+| `editor_placed_event_trigger` (our name) | `0x582160` | 20 | 2,320 | 4 | 513 | 5 | 1,403 | 4 |
 | `editor_lighthouse` (our name) | `0x57ced0` | 15 | 2,316 | 4 | 663 | 5 | 1,401 | 3 |
 | `editor_gateway` (our name) | `0x5796d0` | 23 | 2,763 | 7 | 684 | 6 | 1,756 | 7 |
 | `editor_weekly_material_generator` (our name) | `0x5bbfb0` | 29 | 4,015 | 10 | 1,527 | 7 | 1,974 | 6 |
@@ -264,10 +268,10 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_24ccc0` | `0x64ccc0` | 2 | 38 | 0 | 0 | 0 | 0 | 0 |
 | `unit_1e4220` | `0x5e4220` | 2 | 40 | 1 | 8 | 0 | 0 | 1 |
 | `unit_218ac0` | `0x618ac0` | 2 | 51 | 0 | 0 | 0 | 0 | 0 |
-| `unit_94d70` | `0x494d70` | 2 | 58 | 1 | 26 | 0 | 0 | 1 |
+| `complex_scriptable_event_category` (our name) | `0x494d70` | 2 | 58 | 1 | 26 | 0 | 0 | 1 |
 | `editor_ownable_stationary_adv_object` (our name) | `0x582110` | 3 | 66 | 2 | 34 | 0 | 0 | 1 |
-| `unit_16e770` | `0x56e770` | 3 | 82 | 2 | 50 | 0 | 0 | 2 |
-| `unit_e9af0` | `0x4e9af0` | 2 | 201 | 1 | 169 | 0 | 0 | 1 |
+| `editor_building_traits` (our name) | `0x56e770` | 3 | 82 | 2 | 50 | 0 | 0 | 2 |
+| `edit_adv_spell_artifact` (our name) | `0x4e9af0` | 2 | 201 | 1 | 169 | 0 | 0 | 1 |
 | `unit_17cd80` | `0x57cd80` | 2 | 336 | 0 | 0 | 1 | 304 | 1 |
 | `unit_23aa80` | `0x63aa80` | 2 | 410 | 0 | 0 | 1 | 378 | 0 |
 | `unit_1ffd50` | `0x5ffd50` | 6 | 437 | 5 | 405 | 0 | 0 | 5 |
@@ -275,17 +279,17 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_named_event` (our name) | `0x57e110` | 4 | 544 | 3 | 512 | 0 | 0 | 3 |
 | `capitalize` (our name) | `0x492660` | 2 | 575 | 1 | 543 | 0 | 0 | 1 |
 | `unit_127d00` | `0x527d00` | 2 | 603 | 1 | 571 | 0 | 0 | 1 |
-| `unit_182a50` | `0x582a50` | 6 | 624 | 3 | 424 | 1 | 123 | 2 |
+| `editor_player_name` (our name) | `0x582b20` | 2 | 424 | 1 | 408 | 1 | 123 | 2 |
 | `unit_2056e0` | `0x6056e0` | 2 | 624 | 1 | 592 | 0 | 0 | 1 |
 | `editor_team_list` (our name) | `0x5b6050` | 3 | 643 | 2 | 611 | 0 | 0 | 2 |
 | `drag_listbox` (our name) | `0x4dd1c0` | 4 | 665 | 3 | 633 | 0 | 0 | 2 |
 | `editor_script_expression_factory` (our name) | `0x5a7e70` | 7 | 684 | 4 | 608 | 0 | 0 | 6 |
-| `unit_218310` | `0x618310` | 4 | 766 | 2 | 704 | 0 | 0 | 3 |
+| `portrait_ids` (our name) | `0x618310` | 4 | 766 | 2 | 704 | 0 | 0 | 3 |
 | `editor_script_action_io` (our name) | `0x598880` | 9 | 808 | 6 | 732 | 2 | 44 | 4 |
 | `unit_20d360` | `0x60d360` | 10 | 989 | 8 | 911 | 0 | 0 | 7 |
 | `unit_2186b0` | `0x6186b0` | 4 | 1,028 | 2 | 991 | 0 | 0 | 2 |
-| `unit_12c490` | `0x52c490` | 8 | 1,058 | 5 | 964 | 1 | 25 | 5 |
-| `unit_218b60` | `0x618b60` | 11 | 1,221 | 8 | 1,079 | 0 | 0 | 8 |
+| `edit_prison` (our name) | `0x52c490` | 8 | 1,058 | 5 | 964 | 1 | 25 | 5 |
+| `random_town_building_traits` (our name) | `0x618b60` | 11 | 1,221 | 8 | 1,079 | 0 | 0 | 8 |
 | `unit_171ac0` | `0x571ac0` | 33 | 1,327 | 8 | 1,103 | 0 | 0 | 3 |
 | `editor_triggerable_event` (our name) | `0x5bbc40` | 63 | 1,361 | 11 | 921 | 0 | 0 | 4 |
 | `editor_continuous_event` (our name) | `0x573c60` | 38 | 1,366 | 11 | 1,052 | 0 | 0 | 3 |

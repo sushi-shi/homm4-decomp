@@ -10,6 +10,7 @@
 #include "editor_linked_object.h"
 #include "editor_stationary_adv_object.h"
 #include "spell.h"
+#include "town_type.h"
 
 class t_editor_conservatory_base : public t_editor_stationary_adv_object
 {
@@ -64,6 +65,7 @@ public:
 	virtual void                                 accept(t_editor_adv_object_visitor& visitor);
 	virtual void                                 accept(t_editor_adv_object_visitor& visitor) const;
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
+	t_town_type                                  get_alignment() const;
 	virtual bool                                 read(std::streambuf& stream);
 	virtual bool                                 write(std::streambuf& stream) const;
 }; // SIZE(t_editor_conservatory, 0x48)

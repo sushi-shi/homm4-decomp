@@ -86,6 +86,10 @@ public:
 	{
 		return m_biography;
 	}
+	int get_bonus(t_bonus bonus) const
+	{
+		return m_bonuses[bonus];
+	}
 	t_bonuses const& get_bonuses() const
 	{
 		return m_bonuses;
@@ -120,9 +124,49 @@ public:
 	}
 	t_editor_hero& operator=(t_editor_hero const& other);
 	bool           read(std::streambuf& stream);
-	void           set_ai_importance(t_ai_importance ai_importance);
-	void           set_skills(std::auto_ptr<t_skill_masteries> skills);
-	void           swap(t_editor_hero& other);
+	std::auto_ptr<t_editor_artifact> remove_artifact(t_artifact_slot slot) // null from an empty slot
+	{
+		return std::auto_ptr<t_editor_artifact>(m_artifacts[slot].release());
+	}
+	void set_ai_importance(t_ai_importance ai_importance);
+	void set_artifact(std::auto_ptr<t_editor_artifact> artifact, t_artifact_slot slot)
+	{
+		m_artifacts[slot] = artifact;
+	}
+	void set_biography(std::string const& biography)
+	{
+		m_biography = biography;
+	}
+	void set_bonus(t_bonus bonus, int value)
+	{
+		m_bonuses[bonus] = value;
+	}
+	void set_gender(t_gender gender)
+	{
+		m_gender = gender;
+	}
+	void set_hero_class(t_hero_class hero_class)
+	{
+		m_hero_class = hero_class;
+	}
+	void set_level(int level)
+	{
+		m_level = level;
+	}
+	void set_name(std::string const& name)
+	{
+		m_name = name;
+	}
+	void set_portrait_id(int portrait_id)
+	{
+		m_portrait_id = portrait_id;
+	}
+	void set_skills(std::auto_ptr<t_skill_masteries> skills);
+	void set_spells(t_spell_set const& spells)
+	{
+		m_spells = spells;
+	}
+	void swap(t_editor_hero& other);
 	bool           write(std::streambuf& stream) const;
 
 	friend bool operator==(t_editor_hero const& left, t_editor_hero const& right);

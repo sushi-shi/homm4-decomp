@@ -222,8 +222,10 @@ def main(argv: list[str] | None = None) -> int:
              for rva, name in imported.items() if rva in functions and rva not in taken and ("-", plain(name)) not in named]
     taken |= imported.keys()
     rows += [(rva, "function", "-", "retail", name) for rva, name in tables.smartheap().items() if rva not in taken]
-    # The bytes of a short function of the runtime fit several places: then our objects say which one it is.
-    runtime = tables.runtime()
+    # The bytes of a short function of the runtime fit several places: then our objects say which one it is. They also
+    # fit several names (the deleting destructors of one library object): a name found by hand has its proof elsewhere.
+    by_hand = {plain(name) for _, _, _, name in tables.by_hand()}
+    runtime = {rva: name for rva, name in tables.runtime().items() if plain(name) not in by_hand}
     fits = Counter(runtime.values())
     rows += [(rva, "function", "-", "runtime", name) for rva, name in runtime.items()
              if rva not in taken and not (fits[name] > 1 and ("-", plain(name)) in named)]

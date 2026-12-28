@@ -19,6 +19,11 @@ public:
 	{
 	}
 
+	t_editor_named_event(t_editor_named_event const& other)
+		: m_name(other.m_name)
+	{
+	}
+
 	std::string const& get_name() const
 	{
 		return m_name;

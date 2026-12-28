@@ -66,6 +66,16 @@ source = "src/game/abstract_resource_cache.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "abstract_scriptable_army_traits"
+source = "src/campaign_editor/abstract_scriptable_army_traits.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_scriptable_hero_traits"
+source = "src/campaign_editor/abstract_scriptable_hero_traits.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "abstract_stationary_adv_object"
 source = "src/game/abstract_stationary_adv_object.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -139,6 +149,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 unit = "animation"
 source = "src/game/animation.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_troops_dialog"
+source = "src/campaign_editor/army_troops_dialog.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "artifact_ai_importance_map"
@@ -246,6 +261,11 @@ source = "src/game/clip_list.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "complex_scriptable_event_category"
+source = "src/campaign_editor/complex_scriptable_event_category.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "compressed_filter"
 source = "src/game/compressed_filter.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -336,6 +356,31 @@ source = "src/campaign_editor/edit_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_adv_spell_artifact"
+source = "src/campaign_editor/edit_adv_spell_artifact.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_army"
+source = "src/campaign_editor/edit_army.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_campaign_properties"
+source = "src/campaign_editor/edit_campaign_properties.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_carryover_hero"
+source = "src/campaign_editor/edit_carryover_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_conservatory"
+source = "src/campaign_editor/edit_conservatory.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_creature_stack"
 source = "src/campaign_editor/edit_creature_stack.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -346,6 +391,11 @@ source = "src/campaign_editor/edit_deletion_marker.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_garrisoned_adv_object"
+source = "src/campaign_editor/edit_garrisoned_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_gateway"
 source = "src/campaign_editor/edit_gateway.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -353,6 +403,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "edit_global_event"
 source = "src/campaign_editor/edit_global_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_hero"
+source = "src/campaign_editor/edit_hero.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -386,6 +441,16 @@ source = "src/campaign_editor/edit_placed_event_trigger.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_prison"
+source = "src/campaign_editor/edit_prison.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_quest_site"
+source = "src/campaign_editor/edit_quest_site.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_random_altar"
 source = "src/campaign_editor/edit_random_altar.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -393,6 +458,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "edit_random_dwelling"
 source = "src/campaign_editor/edit_random_dwelling.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_random_monster"
+source = "src/campaign_editor/edit_random_monster.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -408,6 +478,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "edit_sign"
 source = "src/campaign_editor/edit_sign.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_town"
+source = "src/campaign_editor/edit_town.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -483,6 +558,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_artifact"
 source = "src/campaign_editor/editor_artifact.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_building_traits"
+source = "src/campaign_editor/editor_building_traits.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -628,6 +708,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_placed_event_trigger"
 source = "src/campaign_editor/editor_placed_event_trigger.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_player_name"
+source = "src/campaign_editor/editor_player_name.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -806,6 +891,11 @@ source = "src/game/game_time.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "get_editor_army_stack_description"
+source = "src/campaign_editor/get_editor_army_stack_description.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "hero_class_properties"
 source = "src/game/hero_class_properties.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -956,9 +1046,19 @@ source = "src/campaign_editor/portrait_control.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "portrait_ids"
+source = "src/campaign_editor/portrait_ids.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "random_monster_experience"
 source = "src/game/random_monster_experience.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random_town_building_traits"
+source = "src/campaign_editor/random_town_building_traits.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "resource_dir"

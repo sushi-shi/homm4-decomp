@@ -2,27 +2,21 @@
 
 [How the image works](../tooling/images.md). [What to match in the editor](editor.md) is another page.
 
-## Functions of the shared units that are not exact
+## Recognizing functions of the shared units
 
-Of the 2,828 functions that our objects of the editor's units have there, 2,815 are exact and 13 are open (27 December 2026;
-all but four of the units are the shared ones). Each cause stands once:
+Matching the instructions outside the linker's fields gives several candidates for these
+functions. The fields tell them apart.
 
-| Function | Unit | What differs |
-| --- | --- | --- |
-| `sleep_for` | `game_time` | The editor calls `t_signal::wait_for_message` where our source calls `wait`. The code is the same otherwise. |
-| `draw_tile_passability` | `map_renderer` | Other code (89%). Only the editor reaches this function. |
-| `get_skill_alignment` | `skill_properties` | Two fields name `k_primary_skill` where ours name `k_skill_alignments`. |
-| `get_keyword(t_skill const&)` | `skill_properties` | One field of `k_skill_properties` lies 16 bytes further on. |
-| `is_ocean_transition_code` | `transition_coordinates` | One of two fields of `k_ocean_transition_codes` is 4 bytes off. |
-| `get_flag_animation` | `adv_object_flag` | Other bytes outside of the fields. |
-| `get_properties(t_spell)` | `spell_properties` | Not looked at yet (99.99%). |
-| one initializer, `_$E104` | `abstract_adventure_map` | Not looked at yet (99.75%). |
-| `~t_abstract_cache<t_bitmap_group>` and three of its callers | `creature_traits`, `bitmap_group_cache`, `bitmap_layer_cache` | The callers go to `0x4ce6b0`, which our destructor is not. LINK may have folded it with a function of the editor's own; the border of `creature_traits` is to be checked first. |
-| `t_abstract_resource_cache_data<t_actor_sequence>`'s deleting destructor | `actor_sequence_cache` | The destructor that it calls has no name yet. |
-
-The first six are the editor's source: it was compiled from a text that differs from the game's in these places. To do: look
-whether the older programs have the editor's form (`homm4 debug-map --versions`). An `#ifdef` goes in only where the editor's
-project is known to have defined a name; else the editor's form is a note at the function.
+- At `0x0062e7a0` the reader and the accessor both give `0x0084b14c` for `k_primary_skill`.
+  The same reader sets `k_skill_alignments` at `0x0084df30`. At `0x0062ef80` the address of
+  `k_skill_properties` must stay `0x0084b230`, which selects `get_name(t_skill const&)`.
+- The loop at `0x0064a820` walks the 49 land codes at `0x0074c4b4`. The table of ocean codes
+  has only 48 entries and the river table has other values.
+- The immediate at `0x00636197` sets the bit mask `k_spell_property_resisted` alongside the
+  column number. It happens to be the address of a string in the editor. See
+  [numbers.tsv](../../config/retail/editor/numbers.tsv).
+- The editor reaches `sleep_for`, unlike the game. The call at `0x005c2dd6` goes to
+  `t_signal::wait_for_message`.
 
 ## Borders of `link-order.tsv`
 
@@ -42,13 +36,19 @@ extend through the thunk at `0x0043b280`. The shrine properties start `adv_objec
 at `0x0043b290`.
 
 The two CRC functions lead into their own `ctype<wchar_t>::id` initializer at `0x00496700`.
-The compiler emits one for each of the surrounding objects too. Eleven other objects
+The compiler emits one for each of the surrounding objects too. Twelve other objects
 named `unit_<rva>` have just this initializer in the image. All 32 bytes agree with the
 one at `0x00637940` in `stdafx`, allowing for the distance of the call to `atexit`.
 They share the guard at `0x0085afe0` and the exit function at `0x00555d40`. Each has
 its own entry in the initializer table. The manifest compiles the single include in
 `stdafx.cpp` once for each object. Their original filenames and any discarded code
-are unknown.
+are unknown. In particular `default_heroes` already has its own copy at `0x004d5c80`,
+so the one at `0x004d5e30` belongs to the next object.
+
+The last thunk of `main_frame` at `0x005d1890` adjusts the receiver by `0x228` and goes
+to the deleting destructor at `0x005cba90`. The first initializer of `map_renderer`
+follows at `0x005d18a0`. The first function of `transition_coordinates` is
+`translate_transition_code` at `0x0064a7d0`, just before the check for land.
 
 The editor also compiles `debug_message`, `direction`, `profile` and `script_target_type`
 from the game sources. The log stream at `0x00839d18`, the eight direction names at
@@ -107,9 +107,11 @@ Not begun. The plan, in the order in which each step can be checked:
 
 ## Smaller things
 
-- `config/retail/editor/source-times.tsv` does not exist, so the number in the name of an unnamed namespace
-  (`?%C:\Work\campaign_editor\terrain.cpp189819903`) is not the editor's, and the variables of such a namespace stand in another
-  order in `.bss` than in the editor. The comparison does not see it; the link will. The numbers stand in the editor's type
-  information, as the game's do.
+- [source-times.tsv](../../config/retail/editor/source-times.tsv) gives the seconds of the 67
+  compilations whose unnamed namespaces the editor names in type information. The second
+  for `map_renderer` puts `g_water_color` and `g_impassable_color` on four-byte boundaries.
+  VC6 loads these with a 32-bit instruction and `g_trigger_color` with a 16-bit one in
+  `draw_tile_passability` at `0x005d3fd0`. Other variables still stand in a different
+  [order in .bss](../matching/README.md#what-bss-says).
 - The census of the editor's funclets is in the build (`build/editor/gen/funclets.tsv`: 15,958 funclets, 4,999 stubs); no table
   of it is tracked, as for the game.

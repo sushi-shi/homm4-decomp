@@ -89,6 +89,7 @@ def graph(units: list[str]) -> str:
     optional = set() if image.IS_GAME else {post_link.EDITS, cc.TIMES, tables.BY_HAND, tables.SMARTHEAP, tables.FOLDS,
                                             tables.SYMBOLS / "functions.tsv", tables.SYMBOLS / "data.tsv", placements.TABLE,
                                             placements.BY_HAND}
+    optional.add(tables.NUMBERS)
 
     def stage(rule: str, outputs: list[Path], inputs: list[Path], unit: str = "") -> None:
         inputs = [path for path in inputs if path not in optional or path.is_file()]
@@ -97,7 +98,8 @@ def graph(units: list[str]) -> str:
 
     raw = [targets.RAW / f"{unit.unit}.obj" for unit in tables.link_order()]
     stage("link-view", [post_link.VIEW], [ROOT / image.pin()["path"], post_link.EDITS])
-    stage("delink", [targets.FUNCLETS, *raw], [post_link.VIEW, tables.FUNCTIONS, tables.RELOCS, tables.LINK_ORDER])
+    stage("delink", [targets.FUNCLETS, *raw],
+          [post_link.VIEW, tables.FUNCTIONS, tables.RELOCS, tables.LINK_ORDER, tables.NUMBERS, tables.RUNTIME_MAP])
     headers = {cc.header_of(cc.flags_of(unit), "/Yu") for unit in units} - {None}
     for unit in dict.fromkeys([*units, *map(cc.maker, sorted(headers))]):
         for rule, place in folder.items():

@@ -9,7 +9,8 @@ the compiler orders the variables of a unit by its state.
 
     body       the section of a function of ours has, outside of its relocated fields, the bytes of exactly one function of the
                census. A function that only its unit can define is looked for in the unit's stretch alone; an inline function
-               or a copy of a template, which LINK takes from any object, in the whole program
+               or a copy of a template, which LINK takes from any object, in the whole program. Where several ordinary
+               functions of a unit have those bytes, their references can tell them apart
     table      the initializers of a unit stand in the image's table (.CRT$XCU, at the start of .data) in the order of its object,
                and those of its own statics come first: the entries that point into the unit, when each points to a function of
                the size of ours
@@ -189,6 +190,7 @@ class Placer:
         shared = {(unit, symbol.section) for unit, object_ in self.objects.items() for symbol in object_.symbols
                   if symbol.section > 0 and symbol.name == object_.sections[symbol.section - 1].name and len(symbol.aux) > 14
                   and symbol.aux[14] == ANY}
+        ordinary: dict[str, dict[int, list[Key]]] = defaultdict(lambda: defaultdict(list))
         for key, piece in self.pieces.items():
             if piece.section != ".text" or key[:2] not in entries or len(piece.data) - 4 * len(piece.fields) < ENOUGH:
                 continue
@@ -199,6 +201,45 @@ class Placer:
                 found = [rva for rva in found if units[bisect_right(begins, rva) - 1].unit == key[0]]
             if len(found) == 1:
                 self.seeds[key] = (found[0], "body")
+                if key[:2] not in shared:
+                    ordinary[key[0]][found[0]].append(key)
+        for groups in ordinary.values():
+            if any(len(keys) > 1 for keys in groups.values()):
+                self.distinguish(groups)
+
+    def distinguish(self, groups: dict[int, list[Key]]) -> None:
+        """Tell apart ordinary functions of one unit that agree outside their fields.
+
+        For example, several accessors can read different members of one table with the same instructions.
+        Take the table's address from unambiguous bodies alone. Two copies of the same function can still
+        share an address, and where nothing agrees we leave the decision to the other evidence.
+        """
+        known: dict[str | Key, set[int]] = defaultdict(set)
+        for rva, keys in groups.items():
+            if len(keys) == 1:
+                for target, address in self.ask(keys[0], rva):
+                    known[target].add(address)
+
+        def agrees(key: Key, rva: int) -> bool:
+            seen: dict[str | Key, int] = {}
+            for target, address in self.ask(key, rva):
+                if seen.setdefault(target, address) != address:
+                    return False
+                if len(known[target]) == 1 and address not in known[target]:
+                    return False
+                if not isinstance(target, str):
+                    table = self.pieces[target]
+                    if (table.section == ".rdata" and not table.fields and len(table.data) >= ENOUGH
+                            and self.fits(table, address) is None):
+                        return False
+            return True
+
+        for rva, keys in groups.items():
+            if len(keys) > 1:
+                rejected = [key for key in keys if not agrees(key, rva)]
+                if len(rejected) < len(keys):
+                    for key in rejected:
+                        del self.seeds[key]
 
     def claims(self) -> None:
         """Step `claim`."""

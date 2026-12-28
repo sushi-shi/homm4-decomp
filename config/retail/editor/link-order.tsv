@@ -92,6 +92,7 @@ creature_type	0xd1fc0	-	name
 data_lock	0xd2320	-	name
 debug_message	0xd23a0	-	name
 default_heroes	0xd2aa0	-	name
+unit_d5e30	0xd5e30	-	-
 dialog_template_data	0xd5e50	-	ours
 dib_section	0xd9b20	-	name
 direction	0xd9be0	-	name
@@ -234,7 +235,7 @@ link_type	0x1ca5e0	-	name
 linked_object_link_pane	0x1ca640	-	ours
 listbox_with_delete_handler	0x1caff0	-	ours
 main_frame	0x1cb050	-	ours
-map_renderer	0x1d1890	-	name
+map_renderer	0x1d18a0	-	ours
 map_sizes	0x1e4220	-	ours
 map_window	0x1e4250	-	class
 material_names	0x1f25c0	-	name
@@ -321,7 +322,7 @@ town_school_skills	0x247e30	-	name
 town_type	0x248040	-	name
 town_type_set	0x2480b0	-	name
 transition_calculator	0x248270	-	name
-transition_coordinates	0x24a820	-	name
+transition_coordinates	0x24a7d0	-	ours
 transition_mask	0x24a8f0	-	name
 transitions	0x24ba10	-	name
 underlay_adv_object_image	0x24c730	-	name

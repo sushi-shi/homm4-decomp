@@ -1751,7 +1751,7 @@ unit = "version"
 source = "src/game/version.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
-# Eleven other objects kept only the ctype<wchar_t>::id initializer. Compile the same
+# Twelve other objects kept only the ctype<wchar_t>::id initializer. Compile the same
 # include separately for each. The addresses distinguish them until their names are known.
 # See docs/todos/editor-image.md.
 
@@ -1787,6 +1787,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "unit_94d50"
+source = "src/campaign_editor/stdafx.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_d5e30"
 source = "src/campaign_editor/stdafx.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 

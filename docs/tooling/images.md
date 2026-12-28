@@ -115,7 +115,7 @@ backwards:
 | Evidence | What it means |
 | --- | --- |
 | `claim` | A function of the editor's own sources stands where its `VA` line or `names.tsv` says. It has no row; what it refers to has. |
-| `body` | Outside of its relocated fields the function has the bytes of exactly one function of the editor. A function that only its unit can define is looked for in the unit's stretch of `link-order.tsv` alone, an inline function or a copy of a template in the whole program. |
+| `body` | Outside of its relocated fields the function has the bytes of exactly one function of the editor. A function that only its unit can define is looked for in the unit's stretch of `link-order.tsv` alone, an inline function or a copy of a template in the whole program. Among ordinary functions of one unit with the same bytes, prefer those whose references agree with one another, with unambiguous bodies of the unit and with the bytes of local constant tables. |
 | `table` | The initializers of a unit stand in the editor's table of initializers in the order of our object. |
 | `name` | The editor's table of imported names has the name at an address where our function has the editor's bytes. It counts as one voice. |
 | `referent` | A field of a placed piece refers to the name: the editor's bytes in that field give the address. Every field has one voice, and a place needs more voices than any other. Only a piece whose other bytes the editor has is asked. |
@@ -139,8 +139,9 @@ A function of a shared source that only the editor has, or that it compiled from
 `listbox_with_delete_handler` is the example: one source, one header, three functions.
 
 1. The object has a row in `config/retail/editor/link-order.tsv`; its name is the unit's name.
-2. The source goes to `src/campaign_editor/<unit>.cpp`, its header to `include/campaign_editor/`. The first line is
-   `#include "stdafx.h"`: MFC's headers, `<string>` and `va.h`. Headers of the game are included by their bare names,
+2. The source goes to `src/campaign_editor/<unit>.cpp`, its header to `include/campaign_editor/`. Begin with
+   `#include "stdafx.h"` for MFC's headers, `<string>` and `va.h`. In `main_frame`, the global
+   `bad_cast` constructors put `<typeinfo.h>` ahead of `stdafx.h`. Headers of the game are included by their bare names,
    `#include "handler.h"`: the compiler sees all four folders as one.
 3. A row in `config/units.editor.toml`, in the alphabet: `unit`, `source` and `flags = "editor_own_o2_ob2_mt_gx_gr"`. These are
    the flags of the shared game units, including `/Gr` and no precompiled header. The compiler-specific

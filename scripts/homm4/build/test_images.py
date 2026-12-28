@@ -125,6 +125,21 @@ class Images(unittest.TestCase):
             build.main(["--write-placements"])
         self.assertEqual(steps, ["placements-inputs", "--check", "all", "placements-inputs", "--write", "all"])
 
+    def test_delink_tracks_the_optional_table_of_numeric_operands(self):
+        config = build.configure
+        path = self.root / "numbers.tsv"
+        with (patch.object(tables, "NUMBERS", path), patch.object(config, "name", str),
+              patch.object(config.ninja_syntax, "Writer") as writer, patch.object(config.layers, "files", return_value=[]),
+              patch.object(tables, "link_order", return_value=[]), patch.object(project, "sources", return_value={})):
+            for exists in (False, True):
+                if exists:
+                    path.touch()
+                writer.reset_mock()
+                config.graph([])
+                inputs, = [call.args[2] for call in writer.return_value.build.call_args_list if call.args[1] == "delink"]
+                self.assertEqual(str(path) in inputs, exists)
+                self.assertIn(str(tables.RUNTIME_MAP), inputs)
+
     def test_editor_scores_replace_only_their_own_block(self):
         path = self.root / "README.md"
         path.write_text("before\n<!-- editor-match-score:start -->\nold\n<!-- editor-match-score:end -->\nafter\n")

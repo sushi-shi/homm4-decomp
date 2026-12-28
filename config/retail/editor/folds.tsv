@@ -4,7 +4,7 @@ rva	name	reason
 0x63a0	?visit@t_editor_adv_object_visitor@@UAE_NAAVt_editor_shipyard@@@Z	equal bodies: a call of the slot behind its own, as far away from the table as the kept one
 0x163d20	?visit@t_editor_adv_object_visitor@@UAE_NAAVt_editor_windmill@@@Z	equal bodies: a call of the slot behind its own
 0x163d30	?visit@t_editor_adv_object_visitor@@UAE_NAAVt_editor_witchs_hut@@@Z	equal bodies: a call of the slot behind its own
-0x1720c0	??1t_adv_object_editor@?%C:\Work\campaign_editor\edit_adv_object.cpp1494623271@@QAE@XZ	equal bodies: the destructor that the compiler makes only runs that of the visitor
+0x1720c0	??1t_adv_object_editor@?%C:\Work\campaign_editor\edit_adv_object.cpp2447412078@@QAE@XZ	equal bodies: the destructor that the compiler makes only runs that of the visitor
 0x155d40	??1t_editor_adv_object@@UAE@XZ	an empty destructor; the copy that was kept is the empty function of ctype<wchar_t>::id
 0x326e0	?export_text@t_editor_adv_object@@UBEXAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z	an empty function with one argument; the copy that was kept stands in adv_object_palette_metagroup_window
 0x326e0	?import_text@t_editor_adv_object@@UAEXAAV?$basic_istream@DU?$char_traits@D@std@@@std@@@Z	an empty function with one argument; the copy that was kept stands in adv_object_palette_metagroup_window

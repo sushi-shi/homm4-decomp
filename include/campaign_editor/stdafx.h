@@ -1,4 +1,4 @@
-// The first include of every source of the editor's own: the headers of MFC.
+// The common headers of the editor's own sources.
 //
 // Chosen, not proven: the name and what it holds, as MFC's AppWizard writes it. The editor has an
 // object of 32 bytes at 0x00637940 that holds one initializer, of ctype<wchar_t>::id, and nothing

@@ -35,14 +35,6 @@ extern t_screen_point const k_adv_object_thumbnail_size(60, 60);
 namespace
 {
 
-// The frame of a picture, its shadow, and the space around both.
-DATA_AT(0x0081e370)
-t_screen_point const k_border_size(1, 1);
-DATA_AT(0x0081e360)
-t_screen_point const k_shadow_size(4, 4);
-DATA_AT(0x0081e348)
-t_screen_point const k_margin_size(1, 1);
-
 // The version of write_editor_adv_object.
 int const k_adv_object_version = 3;
 
@@ -50,13 +42,13 @@ int const k_adv_object_version = 3;
 int const k_scroll_delay = 333;
 
 DATA_AT(0x0081e440)
-CLIPFORMAT s_clipboard_format;
+UINT s_clipboard_format;
 
 class t_adv_object_data_source : public COleDataSource
 {
 public:
-	t_adv_object_data_source(std::auto_ptr<t_editor_adv_object>         object,
-	                         t_adv_object_listing_window_base::t_impl& window);
+	t_adv_object_data_source(t_adv_object_listing_window_base::t_impl& window,
+	                         std::auto_ptr<t_editor_adv_object>        object);
 
 protected:
 	virtual BOOL OnRenderFileData(LPFORMATETC lpFormatEtc, CFile* pFile);
@@ -189,13 +181,18 @@ public:
 
 		m_dragged_object.reset();
 		m_drag_image.reset();
-		m_window.InvalidateRect(rect, FALSE);
+		m_window.InvalidateRect(&rect, FALSE);
 		m_window.UpdateWindow();
 	}
 	void redraw()
 	{
 		draw(get_client_rect());
 		m_window.InvalidateRect(NULL, FALSE);
+	}
+	void redraw_selection()
+	{
+		if (m_selection != -1)
+			redraw_object(m_selection);
 	}
 	void select_object(int index)
 	{
@@ -228,6 +225,14 @@ public:
 		k_scroll_down
 	};
 
+	// The frame of a picture, its shadow, and the space around both.
+	//
+	// Evidence: the code keeps the copies that operator* makes of them, which VC6 leaves out for
+	// constants that only this file knows. That they are members is our guess.
+	static t_screen_point const k_border_size;
+	static t_screen_point const k_shadow_size;
+	static t_screen_point const k_margin_size;
+
 	t_adv_object_listing_window_base& m_window;
 	t_owned_ptr<t_drop_target>        m_drop_target;
 	t_owned_ptr<CToolTipCtrl>         m_tool_tips;
@@ -248,12 +253,19 @@ public:
 	t_handler_1<CMenu*>               m_context_menu_handler;
 }; // SIZE(t_adv_object_listing_window_base::t_impl, 0x48)
 
+DATA_AT(0x0081e370)
+t_screen_point const t_adv_object_listing_window_base::t_impl::k_border_size(1, 1);
+DATA_AT(0x0081e360)
+t_screen_point const t_adv_object_listing_window_base::t_impl::k_shadow_size(4, 4);
+DATA_AT(0x0081e348)
+t_screen_point const t_adv_object_listing_window_base::t_impl::k_margin_size(1, 1);
+
 namespace
 {
 
 VA(0x0041b360, 0x8b)
-t_adv_object_data_source::t_adv_object_data_source(std::auto_ptr<t_editor_adv_object>         object,
-                                                   t_adv_object_listing_window_base::t_impl& window)
+t_adv_object_data_source::t_adv_object_data_source(t_adv_object_listing_window_base::t_impl& window,
+                                                   std::auto_ptr<t_editor_adv_object>        object)
 	: m_object(object), m_window(window)
 {
 	DelayRenderFileData(s_clipboard_format);
@@ -317,14 +329,18 @@ VA(0x0041b790, 0x26)
 void t_internal_edit_context::t_variable_enumerator::receive(t_editor_script_boolean_expression const& expression,
                                                              t_script_context                          context)
 {
-	expression.accept(*this);
+	t_editor_script_crawler& visitor = *this;
+
+	expression.accept(visitor);
 }
 
 VA(0x0041b7c0, 0x26)
 void t_internal_edit_context::t_variable_enumerator::receive(t_editor_script_numeric_expression const& expression,
                                                              t_script_context                          context)
 {
-	expression.accept(*this);
+	t_editor_script_crawler& visitor = *this;
+
+	expression.accept(visitor);
 }
 
 VA(0x0041b7f0, 0x187)
@@ -413,7 +429,10 @@ bool t_internal_edit_context::has_players() const
 VA(0x0041bf10, 0xa2)
 std::auto_ptr<t_editor_adv_object> clone_adv_object(t_editor_adv_object const& object)
 {
-	return std::auto_ptr<t_editor_adv_object>(dynamic_cast<t_editor_adv_object*>(object.clone().release()));
+	std::auto_ptr<t_abstract_adv_object> copy = object.clone();
+	std::auto_ptr<t_editor_adv_object>   result(dynamic_cast<t_editor_adv_object*>(copy.release()));
+
+	return result;
 }
 
 }
@@ -593,7 +612,7 @@ void t_adv_object_listing_window_base::t_impl::ensure_visible(int index)
 	int            first_row = m_window.GetScrollPos(SB_VERT);
 	int            last_row = first_row + client_rect.height() / m_window.get_cell_size().y - 1;
 
-	if (last_row < first_row)
+	if (last_row - first_row < 0)
 		last_row = first_row;
 
 	int row = index / grid_size.x;
@@ -630,10 +649,13 @@ VA(0x0041d860, 0x159)
 t_screen_rect t_adv_object_listing_window_base::t_impl::get_object_rect(int index) const
 {
 	t_screen_point cell_size = m_window.get_cell_size();
-	int            num_columns = get_grid_size(get_client_rect().width()).x;
+	t_screen_rect  client_rect = get_client_rect();
+	int            width = client_rect.width();
+	t_screen_point grid_size = get_grid_size(width);
+	int            row = index / grid_size.x;
+	int            column = index % grid_size.x;
 
-	return t_screen_rect(t_screen_point(index % num_columns * cell_size.x,
-	                                    (index / num_columns - m_window.GetScrollPos(SB_VERT)) * cell_size.y),
+	return t_screen_rect(t_screen_point(column * cell_size.x, (row - m_window.GetScrollPos(SB_VERT)) * cell_size.y),
 	                     cell_size);
 }
 
@@ -644,7 +666,8 @@ int t_adv_object_listing_window_base::t_impl::hit_test(t_screen_point const& poi
 	int            scroll_pos = m_window.GetScrollPos(SB_VERT);
 	int            row = point.y / cell_size.y + scroll_pos;
 	int            column = point.x / cell_size.x;
-	int            num_columns = get_grid_size(get_client_rect().width()).x;
+	int            width = get_client_rect().width();
+	int            num_columns = get_grid_size(width).x;
 
 	if (column >= num_columns)
 		return -1;
@@ -653,8 +676,11 @@ int t_adv_object_listing_window_base::t_impl::hit_test(t_screen_point const& poi
 
 	if (index >= m_window.get_num_objects())
 		return -1;
-	if (!is_point_in_rect(t_screen_point(point.x - column * cell_size.x, point.y - (row - scroll_pos) * cell_size.y),
-	                      t_screen_rect(k_margin_size, m_window.get_image_size() + k_border_size * 2)))
+
+	t_screen_point rest(point.x - column * cell_size.x, point.y - (row - scroll_pos) * cell_size.y);
+	t_screen_rect  rect(k_margin_size, k_border_size * 2 + m_window.get_image_size());
+
+	if (!is_point_in_rect(rest, rect))
 		return -1;
 	return index;
 }
@@ -694,7 +720,7 @@ DROPEFFECT t_adv_object_listing_window_base::t_impl::on_drag_enter(COleDataObjec
 	m_scroll_direction = k_scroll_none;
 	m_drag_point = t_screen_point(point.x, point.y);
 	m_is_own_object = is_own_object;
-	m_window.InvalidateRect(CRect(get_drag_rect()), FALSE);
+	m_window.InvalidateRect(&CRect(get_drag_rect()), FALSE);
 	m_window.UpdateWindow();
 	return get_drop_effect(key_state);
 }
@@ -707,9 +733,9 @@ DROPEFFECT t_adv_object_listing_window_base::t_impl::on_drag_over(COleDataObject
 
 	t_screen_point cell_size = m_window.get_cell_size();
 
-	m_window.InvalidateRect(CRect(get_drag_rect()), FALSE);
+	m_window.InvalidateRect(&CRect(get_drag_rect()), FALSE);
 	m_drag_point = t_screen_point(point.x, point.y);
-	m_window.InvalidateRect(CRect(get_drag_rect()), FALSE);
+	m_window.InvalidateRect(&CRect(get_drag_rect()), FALSE);
 	m_window.UpdateWindow();
 
 	t_scroll_direction direction = k_scroll_none;
@@ -751,7 +777,8 @@ bool t_adv_object_listing_window_base::t_impl::on_drop(COleDataObject* data_obje
 
 	int column = point.x / cell_size.x;
 	int row = m_window.GetScrollPos(SB_VERT) + point.y / cell_size.y;
-	int num_columns = get_grid_size(get_client_rect().width()).x;
+	int width = get_client_rect().width();
+	int num_columns = get_grid_size(width).x;
 
 	if (column >= num_columns)
 		column = num_columns - 1;
@@ -772,7 +799,7 @@ bool t_adv_object_listing_window_base::t_impl::on_drop(COleDataObject* data_obje
 		m_window.insert_adv_object(index, std::auto_ptr<t_editor_adv_object>(object.release()));
 		select_object(index);
 	}
-	m_window.InvalidateRect(CRect(get_drag_rect()), FALSE);
+	m_window.InvalidateRect(&CRect(get_drag_rect()), FALSE);
 	m_window.UpdateWindow();
 	return true;
 }
@@ -884,7 +911,7 @@ void t_adv_object_listing_window_base::t_impl::register_tool_tips()
 			t_screen_rect rect(k_margin_size, m_window.get_image_size() + k_border_size * 2);
 
 			rect += t_screen_point(column * cell_size.x, (row - first_row) * cell_size.y);
-			rect = intersection(client_rect, rect);
+			rect = intersection(rect, client_rect);
 			m_tool_tips->AddTool(&m_window, LPSTR_TEXTCALLBACK, CRect(rect), index + 1);
 			index++;
 			if (index >= m_window.get_num_objects())
@@ -944,13 +971,13 @@ BEGIN_MESSAGE_MAP(t_adv_object_listing_window_base, CWnd)
 END_MESSAGE_MAP()
 
 VA(0x0041f130, 0x7)
-void t_adv_object_listing_window_base::set_clipboard_format(CLIPFORMAT format)
+void t_adv_object_listing_window_base::set_clipboard_format(UINT format)
 {
 	s_clipboard_format = format;
 }
 
 VA(0x0041f140, 0x6)
-CLIPFORMAT t_adv_object_listing_window_base::get_clipboard_format()
+UINT t_adv_object_listing_window_base::get_clipboard_format()
 {
 	return s_clipboard_format;
 }
@@ -1177,7 +1204,7 @@ void t_adv_object_listing_window_base::OnLButtonDown(UINT nFlags, CPoint point)
 	if (index == -1)
 		return;
 
-	t_adv_object_data_source source(clone_adv_object(get_adv_object(index)), impl);
+	t_adv_object_data_source source(impl, clone_adv_object(get_adv_object(index)));
 
 	if (source.DoDragDrop(DROPEFFECT_COPY | DROPEFFECT_MOVE) & DROPEFFECT_MOVE)
 	{
@@ -1203,14 +1230,12 @@ void t_adv_object_listing_window_base::OnRButtonDown(UINT nFlags, CPoint point)
 VA(0x00420c40, 0x188)
 void t_adv_object_listing_window_base::OnKillFocus(CWnd* pNewWnd)
 {
-	if (m_impl->m_selection != -1)
-		m_impl->redraw_object(m_impl->m_selection);
+	m_impl->redraw_selection();
 }
 
 void t_adv_object_listing_window_base::OnSetFocus(CWnd* pOldWnd)
 {
-	if (m_impl->m_selection != -1)
-		m_impl->redraw_object(m_impl->m_selection);
+	m_impl->redraw_selection();
 }
 
 VA(0x00420dd0, 0x37c)
@@ -1326,7 +1351,7 @@ void t_adv_object_listing_window_base::OnContextMenu(CWnd* pWnd, CPoint point)
 VA(0x004212d0, 0x6e)
 t_screen_point t_adv_object_listing_window_base::get_cell_size() const
 {
-	return get_image_size() + k_border_size * 2 + k_shadow_size + k_margin_size * 2;
+	return get_image_size() + t_impl::k_border_size * 2 + t_impl::k_shadow_size + t_impl::k_margin_size * 2;
 }
 
 VA(0x00421340, 0x59)
@@ -1404,10 +1429,13 @@ void t_adv_object_listing_window_base::OnEditCut()
 {
 	if (get_installed_expansion() < 2)
 		return;
-	if (m_impl->m_selection == -1)
+
+	t_impl& impl = *m_impl;
+
+	if (impl.m_selection == -1)
 		return;
-	if (copy_to_clipboard(*this, get_adv_object(m_impl->m_selection), s_clipboard_format))
-		remove_adv_object(m_impl->m_selection);
+	if (copy_to_clipboard(*this, get_adv_object(impl.m_selection), s_clipboard_format))
+		remove_adv_object(impl.m_selection);
 }
 
 VA(0x00421560, 0x37)
@@ -1421,9 +1449,12 @@ void t_adv_object_listing_window_base::OnEditCopy()
 {
 	if (get_installed_expansion() < 2)
 		return;
-	if (m_impl->m_selection == -1)
+
+	t_impl& impl = *m_impl;
+
+	if (impl.m_selection == -1)
 		return;
-	copy_to_clipboard(*this, get_adv_object(m_impl->m_selection), s_clipboard_format);
+	copy_to_clipboard(*this, get_adv_object(impl.m_selection), s_clipboard_format);
 }
 
 void t_adv_object_listing_window_base::OnUpdateEditCopy(CCmdUI* pCmdUI)

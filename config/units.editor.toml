@@ -1086,6 +1086,11 @@ source = "src/game/obstacle_brush_layer_colors.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "obstacle_brush_layer_window"
+source = "src/campaign_editor/obstacle_brush_layer_window.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "obstacle_paint_brush"
 source = "src/campaign_editor/obstacle_paint_brush.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

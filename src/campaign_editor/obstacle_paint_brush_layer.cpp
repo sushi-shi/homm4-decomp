@@ -10,6 +10,7 @@
 #include "footprint.h"
 #include "map_window.h"
 #include "obstacle_brush_layer_map.h"
+#include "place_object_callback_params.h"
 #include "random.h"
 #include "streambuf_operators.h"
 

@@ -28,6 +28,7 @@
 #include "installed_expansion.h"
 #include "main_frame.h"
 #include "map_window.h"
+#include "mfc_dc_state.h"
 #include "pointer_cache.h"
 #include "resource.h"
 #include "resource_directory.h"
@@ -185,24 +186,6 @@ protected:
 	afx_msg void OnPaint();
 	DECLARE_MESSAGE_MAP()
 }; // SIZE(t_splash_window, 0x3c)
-
-// Whether the space around letters is painted.
-class t_dc_background_mode
-{
-public:
-	t_dc_background_mode(CDC& dc, int mode)
-		: m_dc(dc), m_old_mode(dc.SetBkMode(mode))
-	{
-	}
-	~t_dc_background_mode()
-	{
-		m_dc.SetBkMode(m_old_mode);
-	}
-
-private:
-	CDC& m_dc;
-	int  m_old_mode;
-}; // SIZE(t_dc_background_mode, 0x8)
 
 } // namespace
 

@@ -40,6 +40,7 @@
 #include "mfc_file_buffer.h"
 #include "new_campaign_dialog.h"
 #include "obstacle_paint_brush.h"
+#include "place_object_callback_params.h"
 #include "player_color.h"
 #include "prompt_for_file_name.h"
 #include "replace_keywords.h"

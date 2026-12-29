@@ -183,33 +183,21 @@ namespace
 	typedef t_isometric_vertex_map<t_cell> t_cell_map;
 
 	// A heap whose values know where they stand in it, so that a value can move up when it changes.
-	// t_functor tells which value comes first and keeps the index of each.
+	// t_functor tells which value comes first and keeps the index of each. update is for a value that comes earlier than before.
 	template <class t_type, class t_functor>
 	class t_indexed_heap
 	{
 	public:
-		t_indexed_heap(t_functor& functor)
-			: m_functor(functor)
-		{
-		}
+		t_indexed_heap(t_functor& functor);
 
-		bool empty() const
-		{
-			return m_values.empty();
-		}
+		bool empty() const;
 
-		t_type const& top() const
-		{
-			return m_values.front();
-		}
+		t_type const& top() const;
 
 		void pop();
 		void push(t_type const& value);
 		void sift_up(unsigned index);
-		void update(t_type const& value) // it comes earlier than before
-		{
-			sift_up(m_functor.get_index(value));
-		}
+		void update(t_type const& value);
 
 	private:
 		void sift_down(unsigned index);
@@ -217,6 +205,30 @@ namespace
 		t_functor&          m_functor;
 		std::vector<t_type> m_values;
 	}; // SIZE(t_indexed_heap, 0x14)
+
+	template <class t_type, class t_functor>
+	t_indexed_heap<t_type, t_functor>::t_indexed_heap(t_functor& functor)
+		: m_functor(functor)
+	{
+	}
+
+	template <class t_type, class t_functor>
+	bool t_indexed_heap<t_type, t_functor>::empty() const
+	{
+		return m_values.empty();
+	}
+
+	template <class t_type, class t_functor>
+	t_type const& t_indexed_heap<t_type, t_functor>::top() const
+	{
+		return m_values.front();
+	}
+
+	template <class t_type, class t_functor>
+	void t_indexed_heap<t_type, t_functor>::update(t_type const& value)
+	{
+		sift_up(m_functor.get_index(value));
+	}
 
 	template <class t_type, class t_functor>
 	void t_indexed_heap<t_type, t_functor>::pop()

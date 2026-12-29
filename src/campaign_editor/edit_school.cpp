@@ -148,22 +148,19 @@ BOOL t_school_properties_dialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
-	t_skill_set const&          available_skills = m_object.get_default_available_skill_set();
-	t_editor_school_base const& object = m_object;
+	t_skill_set const& available_skills = m_object.get_default_available_skill_set();
+	t_skill_set const& allowed_skills = m_object.get_allowed_skills();
+	t_skill_set const& preferred_skills = m_object.get_preferred_skills();
 
 	for (t_skill_type skill = k_skill_tactics; skill < k_skill_type_count; enum_incr(skill))
 	{
-		if (!available_skills.test(skill))
+		if (!available_skills[skill])
 			continue;
 
 		std::string name = get_name(skill);
 		int         index = m_skill_list.AddString(name.c_str());
 
 		m_skill_list.SetItemData(index, skill);
-
-		t_skill_set const& allowed_skills = object.get_allowed_skills();
-		t_skill_set const& preferred_skills = object.get_preferred_skills();
-
 		if (allowed_skills[skill])
 		{
 			if (preferred_skills[skill])

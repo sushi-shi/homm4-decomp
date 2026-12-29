@@ -1,6 +1,7 @@
 #ifndef DIALOG_TEMPLATE_DATA_H
 #define DIALOG_TEMPLATE_DATA_H
 
+#include <stdlib.h>
 #include <string>
 
 #include "cached_ptr.h"
@@ -9,12 +10,11 @@
 #include "uncopyable.h"
 #include "vector_set.h"
 
-// The memory of a dialog's template.
+// Owns the buffer allocated by create_template.
 //
-// Evidence: a pointer whose destructor calls operator delete by its name. The destructors of the
-// dialogs that hold a pane too take the next register for it; a delete expression, as t_owned_ptr
-// has it, would begin with the first register again. The name of the class and of its members are
-// ours.
+// Evidence: 0x004d7880 calls malloc. LINK folded free and operator delete at
+// 0x00652870. A delete expression also changes the register used to destroy
+// a dialog's next pane.
 class t_dialog_template : private t_uncopyable
 {
 public:
@@ -24,7 +24,7 @@ public:
 	}
 	~t_dialog_template()
 	{
-		operator delete(m_memory);
+		free(m_memory);
 	}
 
 	DLGTEMPLATE const* get() const

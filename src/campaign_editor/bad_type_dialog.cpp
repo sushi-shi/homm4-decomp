@@ -84,7 +84,7 @@ t_bad_type_in_file_dialog::t_bad_type_in_file_dialog(t_qualified_adv_object_type
 
 	translate(data, "bad_type_dialog");
 	data.create_template(m_template);
-	InitModalIndirect(m_template.get(), NULL);
+	InitModalIndirect(m_template.get());
 }
 
 VA(0x00455200, 0x2e)
@@ -132,7 +132,7 @@ BOOL t_bad_type_in_file_dialog::OnInitDialog()
 
 	m_message.SetWindowText(text.c_str());
 	m_icon.SetIcon(LoadIcon(NULL, IDI_ERROR));
-	return true;
+	return TRUE;
 }
 
 VA(0x00455460, 0x320)

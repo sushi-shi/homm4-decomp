@@ -2,6 +2,8 @@
 
 #include "capitalize.h"
 
+#include <ctype.h>
+
 VA(0x00492660, 0x21f)
 std::string capitalize(std::string const& text)
 {

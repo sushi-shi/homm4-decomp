@@ -31,7 +31,7 @@ BOOL t_ai_data_property_page::OnInitDialog()
 	insert_item(m_importance_box, k_ai_importance_high_str, k_ai_importance_high);
 	insert_item(m_importance_box, k_ai_importance_vital_str, k_ai_importance_vital);
 	select_item(m_importance_box, m_importance);
-	return true;
+	return TRUE;
 }
 
 VA(0x0044e6b0, 0x58)
@@ -39,7 +39,7 @@ void t_ai_data_property_page::OnOK()
 {
 	CPropertyPage::OnOK();
 
-	t_ai_importance importance = t_ai_importance(m_importance_box.GetItemData(m_importance_box.GetCurSel()));
+	t_ai_importance importance = static_cast<t_ai_importance>(m_importance_box.GetItemData(m_importance_box.GetCurSel()));
 
 	if (importance != m_importance)
 	{

@@ -163,10 +163,10 @@ BOOL t_army_troops_dialog::OnInitDialog()
 	fill_list();
 	split_button_text();
 	set_window_text(m_new_edit_button, m_new_text);
-	m_new_edit_button.EnableWindow(false);
-	m_remove_button.EnableWindow(false);
+	m_new_edit_button.EnableWindow(FALSE);
+	m_remove_button.EnableWindow(FALSE);
 	m_remove_all_button.EnableWindow(has_stacks(m_stacks));
-	return true;
+	return TRUE;
 }
 
 VA(0x0044f880, 0x5)
@@ -233,7 +233,7 @@ VA(0x0044fc50, 0x172)
 void t_army_troops_dialog::create_stack(int x, int y)
 {
 	if (m_only_creatures)
-		set_selected_stack(std::auto_ptr<t_editor_army_stack>(create_creature_stack(this).release()));
+		on_new_creature_stack();
 	else
 	{
 		CMenu menu;
@@ -281,25 +281,25 @@ void t_army_troops_dialog::on_remove_clicked()
 	set_item_text(m_listbox, index, k_empty_slot_str);
 	notify_client();
 	set_window_text(m_new_edit_button, m_new_text);
-	m_remove_button.EnableWindow(false);
+	m_remove_button.EnableWindow(FALSE);
 	m_remove_all_button.EnableWindow(has_stacks(m_stacks));
 }
 
 VA(0x004500f0, 0x105)
 void t_army_troops_dialog::on_remove_all_clicked()
 {
-	for (int i = 0; i < t_editor_army_troops::k_stack_count; i++)
+	for (int slot = 0; slot < t_editor_army_troops::k_stack_count; slot++)
 	{
-		if (m_stacks.get_stack(i) != NULL)
+		if (m_stacks.get_stack(slot) != NULL)
 		{
-			m_stacks.release_stack(i);
-			set_item_text(m_listbox, i, k_empty_slot_str);
+			m_stacks.release_stack(slot);
+			set_item_text(m_listbox, slot, k_empty_slot_str);
 		}
 	}
 	notify_client();
 	set_window_text(m_new_edit_button, m_new_text);
-	m_remove_button.EnableWindow(false);
-	m_remove_all_button.EnableWindow(false);
+	m_remove_button.EnableWindow(FALSE);
+	m_remove_all_button.EnableWindow(FALSE);
 }
 
 VA(0x00450200, 0x8f)
@@ -313,20 +313,20 @@ void t_army_troops_dialog::on_selection_changed()
 		if (m_stacks.get_stack(index) != NULL)
 		{
 			text = &m_edit_text;
-			m_remove_button.EnableWindow(true);
+			m_remove_button.EnableWindow();
 		}
 		else
 		{
 			text = &m_new_text;
-			m_remove_button.EnableWindow(false);
+			m_remove_button.EnableWindow(FALSE);
 		}
-		m_new_edit_button.EnableWindow(true);
+		m_new_edit_button.EnableWindow();
 	}
 	else
 	{
 		text = &m_new_text;
-		m_new_edit_button.EnableWindow(false);
-		m_remove_button.EnableWindow(false);
+		m_new_edit_button.EnableWindow(FALSE);
+		m_remove_button.EnableWindow(FALSE);
 	}
 	set_window_text(m_new_edit_button, *text);
 }
@@ -344,8 +344,8 @@ void t_army_troops_dialog::OnEnable(BOOL enable)
 	notify_client();
 	fill_list();
 	set_window_text(m_new_edit_button, m_new_text);
-	m_new_edit_button.EnableWindow(false);
-	m_remove_button.EnableWindow(false);
+	m_new_edit_button.EnableWindow(FALSE);
+	m_remove_button.EnableWindow(FALSE);
 	m_remove_all_button.EnableWindow(has_stacks(m_stacks));
 }
 
@@ -377,13 +377,13 @@ void t_army_troops_dialog::set_selected_stack(std::auto_ptr<t_editor_army_stack>
 	set_item_text(m_listbox, index, get_description(m_stacks.get_stack(index)));
 	notify_client();
 	set_window_text(m_new_edit_button, m_edit_text);
-	m_remove_button.EnableWindow(true);
-	m_remove_all_button.EnableWindow(true);
+	m_remove_button.EnableWindow();
+	m_remove_all_button.EnableWindow();
 }
 
 VA(0x00450630, 0x97)
 void t_army_troops_dialog::fill_list()
 {
-	for (int i = 0; i < t_editor_army_troops::k_stack_count; i++)
-		insert_item(m_listbox, get_description(m_stacks.get_stack(i)), 0);
+	for (int slot = 0; slot < t_editor_army_troops::k_stack_count; slot++)
+		insert_item(m_listbox, get_description(m_stacks.get_stack(slot)), 0);
 }

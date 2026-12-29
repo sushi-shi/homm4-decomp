@@ -17,8 +17,8 @@
 namespace
 {
 #pragma pack(push, 1)
-	// The header of a dialog with DS_... of the extended kind: Windows documents the layout and
-	// declares no type for it.
+	// These packed headers follow the private DLGTEMPLATEEX and
+	// DLGITEMTEMPLATEEX layouts in MFC's AFXIMPL.H.
 	struct t_dialog_template_ex
 	{
 		WORD  version;
@@ -47,10 +47,11 @@ namespace
 	};
 #pragma pack(pop)
 
-	// The signature of an extended dialog, and the word in front of a number that
-	// stands for a string.
+	// The signature is the second word of a DIALOGEX header. An ordinal in
+	// place of a menu, class or title starts with a marker of its own.
 	enum
 	{
+		k_extended_signature = 0xFFFF,
 		k_ordinal_marker = 0xFFFF
 	};
 
@@ -76,7 +77,7 @@ namespace
 	template <class t_type>
 	inline void read_binary(BYTE const*& ptr, t_type& value)
 	{
-		value = *reinterpret_cast<t_type const*>(ptr);
+		memcpy(&value, ptr, sizeof(t_type));
 		ptr += sizeof(t_type);
 	}
 
@@ -159,7 +160,7 @@ static std::wstring read_string(BYTE const*& ptr)
 		wchar_t character;
 
 		read_binary(ptr, character);
-		if (character == 0)
+		if (character == L'\0')
 			break;
 		result += character;
 	}
@@ -174,7 +175,7 @@ static void write_string(std::vector<BYTE>& buffer, std::wstring const& text)
 
 	for (std::wstring::const_iterator i = text.begin(); i != end; ++i)
 		write_binary(buffer, *i);
-	write_binary(buffer, wchar_t(0));
+	write_binary(buffer, L'\0');
 }
 
 // Fills the buffer with zeros up to the next multiple of the alignment.
@@ -196,7 +197,7 @@ static std::wstring to_wide(std::string const& text)
 	t_owned_array<wchar_t> buffer(new wchar_t[length + 1]);
 
 	MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, text.c_str(), text.size(), buffer.get(), length);
-	buffer.get()[length] = 0;
+	buffer.get()[length] = L'\0';
 	return buffer.get();
 }
 
@@ -207,7 +208,7 @@ static std::string to_narrow(std::wstring const& text)
 	t_owned_array<char> buffer(new char[length + 1]);
 
 	WideCharToMultiByte(CP_ACP, 0, text.c_str(), text.size(), buffer.get(), length, NULL, NULL);
-	buffer.get()[length] = 0;
+	buffer.get()[length] = '\0';
 	return buffer.get();
 }
 
@@ -278,9 +279,7 @@ t_item::t_item(BYTE const*& ptr, bool extended)
 
 	read_binary(ptr, size);
 	if (size == 0)
-	{
 		write_binary(m_creation_data, WORD(0));
-	}
 	else
 	{
 		m_creation_data.resize(size);
@@ -299,9 +298,7 @@ void t_item::write(std::vector<BYTE>& buffer, bool extended) const
 	align(buffer, sizeof(WORD));
 
 	if (m_class_is_string)
-	{
 		write_string(buffer, m_class_name);
-	}
 	else
 	{
 		write_binary(buffer, WORD(k_ordinal_marker));
@@ -309,9 +306,7 @@ void t_item::write(std::vector<BYTE>& buffer, bool extended) const
 	}
 
 	if (m_text_is_string)
-	{
 		write_string(buffer, to_wide(m_text));
-	}
 	else
 	{
 		write_binary(buffer, WORD(k_ordinal_marker));
@@ -326,7 +321,7 @@ struct t_dialog_template_data::t_impl
 {
 	bool is_extended() const
 	{
-		return m_header.extended.signature == k_ordinal_marker;
+		return m_header.extended.signature == k_extended_signature;
 	}
 	int get_item_count() const
 	{
@@ -358,8 +353,9 @@ struct t_dialog_template_data::t_impl
 
 // The dialog in the resources of the program, or NULL.
 //
-// Chosen for the match, not proven: this function and find_mnemonic below, and both names. The
-// original jumps from each failed step straight to the throw of the constructor.
+// Chosen for the match, not proven: the load_dialog helper.
+//
+// Evidence: in 0x004d7180 each failure jumps to the same throw in the constructor.
 static BYTE const* load_dialog(UINT id)
 {
 	HINSTANCE instance = AfxGetResourceHandle();
@@ -389,7 +385,7 @@ t_dialog_template_data::t_dialog_template_data(UINT id)
 		throw t_constructor_failure<t_dialog_template_data>();
 
 	t_impl&     impl = *m_impl;
-	bool        extended = reinterpret_cast<t_dialog_template_ex const*>(start)->signature == k_ordinal_marker;
+	bool        extended = reinterpret_cast<t_dialog_template_ex const*>(start)->signature == k_extended_signature;
 	BYTE const* ptr = start;
 
 	if (extended)
@@ -459,6 +455,10 @@ t_dialog_template_data::~t_dialog_template_data()
 {
 }
 
+// Chosen for the match, not proven: the braces around single statements.
+//
+// Evidence: omitting any one pair makes VC6 call t_impl::get_item_count
+// where the editor reads the count from the dialog header.
 VA(0x004d7880, 0x487)
 void t_dialog_template_data::create_template(t_dialog_template& result) const
 {
@@ -547,6 +547,9 @@ void t_dialog_template_data::set_title(std::string const& title)
 	m_impl->m_title = title;
 }
 
+// Chosen for the match, not proven: the count test inside the loop.
+//
+// Evidence: the two increments jump back to the same signed test at +0x2f.
 VA(0x004d7fb0, 0x66)
 int t_dialog_template_data::find_item(t_dialog_template_data const& data, int id)
 {
@@ -620,6 +623,10 @@ void create_dialog_template(UINT id, std::string const& table_name, t_dialog_tem
 }
 
 // The place of the first letter or digit with an ampersand in front, or npos.
+//
+// Chosen for the match, not proven: this helper and the character local.
+//
+// Evidence: splitting the assignment from the loop test changes 0x004d8520.
 static std::string::size_type find_mnemonic(std::string const& text)
 {
 	std::string::size_type size = text.size();
@@ -660,6 +667,10 @@ t_vector_set<char> get_mnemonics(t_dialog_template_data const& data)
 	return result;
 }
 
+// Chosen for the match, not proven: the end test inside the loop.
+//
+// Evidence: moving it to the loop header changes the search, as does
+// keeping the capital letter for insertion instead of looking it up twice.
 VA(0x004d8710, 0x2ce)
 std::string add_mnemonic(std::string const& text, t_vector_set<char>& used)
 {

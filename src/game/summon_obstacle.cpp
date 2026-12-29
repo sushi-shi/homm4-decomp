@@ -296,7 +296,7 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 {
 	t_counted_ptr<t_combat_actor>          actor;
 	t_cached_ptr<t_combat_actor_model>     model;
-	// Dead in retail (never used): the constructor of a point is called here in the debug map.
+	// Dead in retail (never used): the debug build calls the constructor of a point here.
 	t_map_point_2d                         cell;
 	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
 	// reads; the name is ours.

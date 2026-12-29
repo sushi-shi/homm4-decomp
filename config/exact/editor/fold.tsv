@@ -60,6 +60,7 @@ rva	unit	name
 0x4f270	army_troops_dialog	??1t_army_troops_listbox@@UAE@XZ
 0x4fc10	army_troops_dialog	??1t_stack_editor@?%c:\work\campaign_editor\army_troops_dialog.cpp@@QAE@XZ
 0x51220	artifact_backpack_dialog	??0?$t_shared_ptr@Vt_editor_artifact@@@@QAE@V?$auto_ptr@Vt_editor_artifact@@@std@@@Z
+0x512b0	artifact_keyword	??1?$t_enum_map@W4t_artifact_slot@@@@QAE@XZ
 0x516d0	artifact_keyword	??0?$t_enum_map@W4t_artifact_slot@@@@QAE@PBUt_char_ptr_pair@@0W4t_artifact_slot@@1@Z
 0x52920	artifact_list_dialog	?add_link@?$t_shared_ptr@Vt_editor_artifact@@@@IBEXABVt_shared_ptr_base@@@Z
 0x53350	artifact_properties	??1t_string_pair@@QAE@XZ

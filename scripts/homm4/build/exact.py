@@ -368,14 +368,17 @@ class Listing:
     def __init__(self) -> None:
         self.places = chosen.places(FOLDER)
         self.numbers: dict[str, dict[str, int]] = {}
+        #: the sections of the initializers `_$E`: LINK cannot merge them and does not list them, but they take their place
+        self.initializers: dict[str, list[int]] = {}
 
     def section(self, entry: Entry) -> int | None:
         """Where the function stands in the folder's copy of its object."""
         if "/" in entry.unit:
             return entry.section
         if entry.unit not in self.numbers:
-            self.numbers[entry.unit] = {other.name: other.section for other in
-                                        reversed(entries(entry.unit, coff.Coff.read(FOLDER / f"base/{entry.unit}.obj")))}
+            object_ = coff.Coff.read(FOLDER / f"base/{entry.unit}.obj")
+            self.numbers[entry.unit] = {other.name: other.section for other in reversed(entries(entry.unit, object_))}
+            self.initializers[entry.unit] = [number for number, _, name in parts(object_)[0] if name.startswith(exact_link.INITIALIZER)]
         return self.numbers[entry.unit].get(entry.name)
 
     def place(self, entry: Entry) -> int | None:
@@ -399,7 +402,8 @@ def needed(rows: list[tuple], choices: dict[int, tuple[Entry, list[Entry]]], lis
         if first is not None and first is not kept and first.unit == kept.unit:
             low, high = sorted((listing.section(first), listing.section(kept)))
             copies = {listing.section(entry) for entry in equal if entry.unit == kept.unit}
-            first = kept if all(number in copies for number in functions[kept.unit] if low < number < high) else first
+            others = functions[kept.unit] + listing.initializers.get(kept.unit, [])
+            first = kept if all(number in copies for number in others if low < number < high) else first
         if first is not kept:
             stay.append(row)
     return stay

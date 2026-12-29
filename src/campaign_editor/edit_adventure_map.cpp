@@ -2572,6 +2572,8 @@ namespace
 		return count;
 	}
 
+	// Evidence: the named team counts and ends are choices. They give VC6 room to
+	// inline both construction and set() for the single-player team below.
 	VA(0x004f22c0, 0x373)
 	void t_teams_page::OnOK()
 	{
@@ -2579,25 +2581,24 @@ namespace
 		if (m_enable_button.GetCheck() != 0)
 		{
 			t_editor_team_list teams;
-			int                i;
 			int                team_count = get_team_count();
 
 			teams.resize(team_count);
-			for (i = 0; i < k_max_players; i++)
+			for (t_player_color player = k_player_red; player < k_max_players; enum_incr(player))
 			{
-				if (m_map.is_player_present(static_cast<t_player_color>(i)))
+				if (m_map.is_player_present(player))
 				{
 					for (int team = 0; team < team_count; team++)
 					{
-						if (m_team_buttons[team][i].GetCheck() != 0)
+						if (m_team_buttons[team][player].GetCheck() != 0)
 						{
-							teams[team][i] = true;
+							teams[team][player] = true;
 							break;
 						}
 					}
 				}
 			}
-			for (i = 0; i < teams.size();)
+			for (size_t i = 0; i < teams.size();)
 			{
 				if (!teams[i].none())
 					i++;
@@ -2606,19 +2607,23 @@ namespace
 			}
 
 			t_editor_team_list const& old_teams = m_map.get_teams();
+			size_t                    old_count = old_teams.size();
+			size_t                    new_count = teams.size();
 
-			if (old_teams.size() != teams.size())
+			if (old_count != new_count)
 				m_changed = true;
 			else
 			{
 				t_editor_team_list::const_iterator team;
+				t_editor_team_list::const_iterator end = teams.end();
 
-				for (team = teams.begin(); !m_changed && team != teams.end(); team++)
+				for (team = teams.begin(); !m_changed && team != end; team++)
 				{
 					t_editor_team_list::const_iterator old_team;
 					bool                               is_found = false;
+					t_editor_team_list::const_iterator old_end = old_teams.end();
 
-					for (old_team = old_teams.begin(); !is_found && old_team != old_teams.end(); old_team++)
+					for (old_team = old_teams.begin(); !is_found && old_team != old_end; old_team++)
 					{
 						if (*team == *old_team)
 							is_found = true;
@@ -2636,13 +2641,12 @@ namespace
 
 			t_editor_team_list teams;
 
-			for (int i = 0; i < k_max_players; i++)
+			for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 			{
-				if (m_map.is_player_present(static_cast<t_player_color>(i)))
+				if (m_map.is_player_present(color))
 				{
-					std::bitset<k_max_players> team;
+					t_editor_team team(color);
 
-					team[i] = true;
 					teams.push_back(team);
 				}
 			}

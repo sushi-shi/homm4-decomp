@@ -305,8 +305,8 @@ void t_hero::initialize()
 	m_ai_spell_offense = -1;
 	m_alignment = k_town_none;
 	m_biography_id = -1;
-	m_class = k_hero_class_none;
-	m_is_dead = false;
+	m_hero_class = k_hero_class_none;
+	m_dead = false;
 	m_portrait_id = -1;
 	m_gender = k_gender_unknown;
 	m_last_toughness_offer = 0;
@@ -322,7 +322,7 @@ void t_hero::initialize()
 	m_wounds = 0;
 	m_sphinx_count = 0;
 	m_summoning_points = 0;
-	m_was_named_by_map = false;
+	m_named_by_map = false;
 	m_uses_spellcaster_model = false;
 	m_ai_importance = 0;
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
@@ -371,7 +371,7 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 	initialize();
 	m_alignment = data.get_alignment();
 	m_name = data.get_name();
-	m_was_named_by_map = data.is_named_by_map();
+	m_named_by_map = data.is_named_by_map();
 	m_biography = data.get_biography();
 	m_biography_id = data.get_biography_id();
 	set_class(data.get_class());
@@ -379,7 +379,7 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 	m_gender = data.is_male() ? k_gender_male : k_gender_female;
 	m_experience = data.get_experience();
 	m_level = get_level(m_experience);
-	m_known_spells = data.get_spellbook();
+	m_spellbook = data.get_spellbook();
 	m_uses_spellcaster_model = data.use_spellcaster_model();
 	if (m_biography_id >= 0)
 	{
@@ -423,9 +423,9 @@ t_hero::~t_hero()
 VA(0x00729750, 0x21c)
 void t_hero::set_class(t_hero_class new_class)
 {
-	m_class = new_class;
-	if (m_class != k_hero_class_none)
-		m_class_ability = get_class_ability(new_class);
+	m_hero_class = new_class;
+	if (m_hero_class != k_hero_class_none)
+		m_hero_class_ability = get_class_ability(new_class);
 }
 
 VA(0x00729970, 0x12e)
@@ -437,7 +437,7 @@ std::string t_hero::get_name(bool with_article, int count) const
 VA(0x00729aa0, 0x55)
 t_cached_ptr<t_bitmap_layer> t_hero::get_portrait(int size, bool as_living) const
 {
-	if (!as_living && m_is_dead)
+	if (!as_living && m_dead)
 		return get_dead_portrait(size);
 	return get_hero_portrait(m_portrait_id, size);
 }
@@ -1298,58 +1298,58 @@ void t_hero::set_visited(int number, bool visited)
 }
 
 DATA_AT(0x00abae20)
-static t_external_string const k_he("he.hero");
+static t_external_string const k_text_he("he.hero");
 DATA_AT(0x00abae08)
-static t_external_string const k_she("she.hero");
+static t_external_string const k_text_she("she.hero");
 
 VA(0x0072cb10, 0x155)
 std::string t_hero::get_pronoun() const
 {
 	if (is_male())
-		return k_he;
-	return k_she;
+		return k_text_he;
+	return k_text_she;
 }
 
 DATA_AT(0x00abadf0)
-static t_external_string const k_his("his.hero");
+static t_external_string const k_text_his("his.hero");
 DATA_AT(0x00abadd8)
-static t_external_string const k_her("her.hero");
+static t_external_string const k_text_her("her.hero");
 
 VA(0x0072ce90, 0x155)
 std::string t_hero::get_possessive_pronoun() const
 {
 	if (is_male())
-		return k_his;
-	return k_her;
+		return k_text_his;
+	return k_text_her;
 }
 
 DATA_AT(0x00abadc0)
-static t_external_string const k_him("him.hero");
+static t_external_string const k_text_him("him.hero");
 // Dead in retail (never used).
 DATA_AT(0x00abada8)
-static t_external_string const k_accusative_her("her.accusative.hero");
+static t_external_string const k_text_her_accusative("her.accusative.hero");
 
-// Retail bug: it answers with the possessive form, and k_accusative_her is never used.
+// Retail bug: it answers with the possessive form, and k_text_her_accusative is never used.
 // In English both are "her".
 VA(0x0072d210, 0x155)
 std::string t_hero::get_accusative_pronoun() const
 {
 	if (is_male())
-		return k_him;
-	return k_her;
+		return k_text_him;
+	return k_text_her;
 }
 
 DATA_AT(0x00abad90)
-static t_external_string const k_himself("himself.hero");
+static t_external_string const k_text_himself("himself.hero");
 DATA_AT(0x00abad78)
-static t_external_string const k_herself("herself.hero");
+static t_external_string const k_text_herself("herself.hero");
 
 VA(0x0072d590, 0x155)
 std::string t_hero::get_reflexive_pronoun() const
 {
 	if (is_male())
-		return k_himself;
-	return k_herself;
+		return k_text_himself;
+	return k_text_herself;
 }
 
 VA(0x0072d6f0, 0x175)
@@ -1449,7 +1449,7 @@ void t_hero::process_new_day(t_player* player, bool creatures_grow, t_creature_a
 {
 	t_creature_stack::process_new_day(player, creatures_grow, army, day);
 	assert(m_nobility_town == NULL || m_nobility_town->is_hero_in_nobility_list(this));
-	if (m_is_dead)
+	if (m_dead)
 		return;
 	int hit_points = get_hit_points(); // Dead in retail (never used)
 	m_wounds = 0;
@@ -1515,7 +1515,7 @@ bool t_hero::knows_spell(t_spell spell) const
 {
 	if (m_scroll_spells.test(spell))
 		return true;
-	if (!m_known_spells.test(spell) && !m_book_spells.test(spell))
+	if (!m_spellbook.test(spell) && !m_book_spells.test(spell))
 		return false;
 
 	t_town_type alignment = get_spell_alignment(spell);
@@ -1529,7 +1529,7 @@ bool t_hero::knows_spell(t_spell spell) const
 VA(0x0072dcc0, 0x64)
 bool t_hero::can_learn(t_spell spell) const
 {
-	if (m_known_spells.test(spell))
+	if (m_spellbook.test(spell))
 		return false;
 
 	t_town_type alignment = get_spell_alignment(spell);
@@ -1543,7 +1543,7 @@ bool t_hero::learn_spell(t_spell spell)
 {
 	if (!can_learn(spell))
 		return false;
-	m_known_spells.set(spell);
+	m_spellbook.set(spell);
 	return true;
 }
 
@@ -1553,7 +1553,7 @@ void t_hero::learn_all_spells_cheat()
 	for (t_spell i = t_spell(0); i < k_spell_count; enum_incr(i))
 	{
 		if (is_teachable(i))
-			m_known_spells.set(i);
+			m_spellbook.set(i);
 	}
 }
 
@@ -1620,17 +1620,17 @@ bool t_hero::write(std::streambuf& stream) const
 	write_string16(stream, m_name);
 	put<unsigned short>(stream, m_portrait_id);
 	::write(stream, m_skills, sizeof(m_skills));
-	put<unsigned short>(stream, m_diplomas.size());
+	put<unsigned short>(stream, m_university_diplomas.size());
 
-	for (t_university_diploma_array::const_iterator diploma = m_diplomas.begin(); diploma != m_diplomas.end(); ++diploma)
+	for (t_university_diploma_array::const_iterator diploma = m_university_diplomas.begin(); diploma != m_university_diplomas.end(); ++diploma)
 	{
 		put<unsigned long>(stream, diploma->first);
 		::write(stream, &diploma->second, sizeof(diploma->second));
 	}
-	::write(stream, m_known_spells);
+	::write(stream, m_spellbook);
 	put<unsigned short>(stream, m_spell_points);
 	put<unsigned short>(stream, m_summoning_points);
-	put(stream, m_is_dead);
+	put(stream, m_dead);
 	put<unsigned short>(stream, m_wounds);
 	put<unsigned long>(stream, m_visited.size());
 	::write(stream, m_visited.begin(), m_visited.size());
@@ -1641,7 +1641,7 @@ bool t_hero::write(std::streambuf& stream) const
 	put<unsigned char>(stream, m_well_recharge_level);
 	put<unsigned char>(stream, m_sphinx_count);
 	put<unsigned char>(stream, m_is_imprisoned);
-	put(stream, m_was_named_by_map);
+	put(stream, m_named_by_map);
 	if (!m_nobility_town)
 		write_adventure_global_id(stream, 0);
 	else
@@ -1706,16 +1706,16 @@ bool t_hero::read(std::streambuf& stream)
 			int university = get<unsigned long>(stream);
 
 			::read(stream, &diploma, sizeof(diploma));
-			m_diplomas.insert(std::make_pair(university, diploma));
+			m_university_diplomas.insert(std::make_pair(university, diploma));
 		}
 	}
 	if (version == 0)
 	{
-		if (!read_version(stream, m_known_spells, 0))
+		if (!read_version(stream, m_spellbook, 0))
 			return false;
 	}
 	else
-		::read(stream, m_known_spells);
+		::read(stream, m_spellbook);
 	m_spell_points = get<unsigned short>(stream);
 	if (version < k_version_with_summoning_points)
 		m_summoning_points = 0;
@@ -1723,12 +1723,12 @@ bool t_hero::read(std::streambuf& stream)
 		m_summoning_points = get<unsigned short>(stream);
 	if (version < k_version_with_death)
 	{
-		m_is_dead = false;
+		m_dead = false;
 		m_wounds = 0;
 	}
 	else
 	{
-		m_is_dead = get<bool>(stream);
+		m_dead = get<bool>(stream);
 		m_wounds = get<unsigned short>(stream);
 	}
 
@@ -1751,9 +1751,9 @@ bool t_hero::read(std::streambuf& stream)
 	else
 		m_is_imprisoned = get<unsigned char>(stream) != 0;
 	if (version < k_version_with_map_name_flag)
-		m_was_named_by_map = false;
+		m_named_by_map = false;
 	else
-		m_was_named_by_map = get<bool>(stream);
+		m_named_by_map = get<bool>(stream);
 	if (version < k_version_with_nobility_town)
 	{
 		m_nobility_town_id = 0;
@@ -1844,7 +1844,7 @@ bool t_hero::read_from_map(std::streambuf& stream)
 
 	std::vector<t_skill> skills;
 
-	m_is_dead = false;
+	m_dead = false;
 	m_wounds = 0;
 	m_experience = 0;
 	if (!read_portrait_id_from_map(stream) || !read_hero_class_from_map(stream) || !read_gender_from_map(stream)
@@ -1868,7 +1868,7 @@ bool t_hero::read_name_from_map(std::streambuf& stream, int version)
 {
 	if (!read_string16(stream, m_name))
 		return false;
-	m_was_named_by_map = !m_name.empty();
+	m_named_by_map = !m_name.empty();
 	return true;
 }
 
@@ -1965,10 +1965,10 @@ bool t_hero::read_spellbook_from_map(std::streambuf& stream, int version)
 {
 	if (version < k_hero_map_version_with_spells)
 	{
-		m_known_spells.reset();
+		m_spellbook.reset();
 		return true;
 	}
-	return ::read(stream, m_known_spells);
+	return ::read(stream, m_spellbook);
 }
 
 bool t_hero::read_timed_events_from_map(std::streambuf& stream, int version)
@@ -2332,7 +2332,7 @@ bool t_hero::has_ability(t_creature_ability ability) const
 VA(0x00730f00, 0x329)
 bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 {
-	if (m_was_named_by_map && pass == 0)
+	if (m_named_by_map && pass == 0)
 		map.add_mapped_name(get_name(false), this);
 	if (m_portrait_id >= 0)
 	{
@@ -2462,13 +2462,13 @@ int t_hero::get_wounds() const
 VA(0x007318e0, 0x29)
 bool t_hero::is_active() const
 {
-	return !m_is_dead && m_wounds < get_hit_points();
+	return !m_dead && m_wounds < get_hit_points();
 }
 
 VA(0x00731910, 0x7)
 bool t_hero::is_dead() const
 {
-	return m_is_dead;
+	return m_dead;
 }
 
 VA(0x00731920, 0xe)
@@ -2637,7 +2637,7 @@ bool t_hero::accept(t_artifact_effect_visitor& visitor) const
 		if (artifact.accept(visitor))
 			return true;
 	}
-	return m_class_ability.accept(visitor);
+	return m_hero_class_ability.accept(visitor);
 }
 
 float t_hero::get_defense_basic(bool ranged) const
@@ -2879,7 +2879,7 @@ bool t_hero::process_triggerable_events(t_adventure_map& map, std::string const&
 VA(0x00732aa0, 0x271)
 void t_hero::read_postplacement(t_adventure_map& map)
 {
-	if (m_was_named_by_map)
+	if (m_named_by_map)
 		map.add_mapped_name(get_name(false), this);
 	assert(m_nobility_town_location != k_nobility_town_position_not_in_use);
 	if (m_nobility_town_id != 0)
@@ -2900,9 +2900,9 @@ void t_hero::read_postplacement(t_adventure_map& map)
 		t_level_map_point_2d location = m_nobility_town_location;
 		t_adventure_tile&    tile = map.get_adv_tile(location);
 
-		for (int const* number = tile.triggers_begin(false); number != tile.triggers_end(false); ++number)
+		for (int const* trigger = tile.triggers_begin(false); trigger != tile.triggers_end(false); ++trigger)
 		{
-			t_abstract_adv_object* object = &map.get_object(*number);
+			t_abstract_adv_object* object = &map.get_object(*trigger);
 			t_abstract_town*       town = dynamic_cast<t_abstract_town*>(object);
 
 			if (town != NULL)
@@ -2999,7 +2999,7 @@ void t_hero::lower_nobility_priority()
 VA(0x00732f70, 0xd)
 void t_hero::set_dead(bool is_dead)
 {
-	m_is_dead = is_dead;
+	m_dead = is_dead;
 }
 
 VA(0x00732f80, 0x3bf)
@@ -3047,14 +3047,14 @@ void t_hero::store(t_hero_carryover_data& data) const
 
 	data.set_alignment(m_alignment);
 	data.set_name(m_name);
-	data.set_is_named_by_map(m_was_named_by_map);
+	data.set_is_named_by_map(m_named_by_map);
 	data.set_biography(m_biography);
 	data.set_biography_id(m_biography_id);
 	data.set_portrait_id(m_portrait_id);
 	data.set_experience(m_experience);
 	data.set_class(get_class());
 	data.set_is_male(m_gender == k_gender_male);
-	data.set_spellbook(m_known_spells);
+	data.set_spellbook(m_spellbook);
 	data.set_use_spellcaster_model(m_uses_spellcaster_model);
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		data.set_artifact(slot, m_artifacts[slot]);

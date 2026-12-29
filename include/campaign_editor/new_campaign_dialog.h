@@ -9,11 +9,12 @@
 #include <string>
 
 #include "dialog_template_data.h"
+#include "map_size.h"
 
 struct t_new_map_options
 {
-	int  m_size; // the number of the button: small, medium, large, extra large
-	bool m_two_level;
+	t_map_size m_size;
+	bool       m_two_level;
 };
 
 struct t_new_campaign_options : public t_new_map_options
@@ -39,7 +40,7 @@ private:
 	t_dialog_template  m_template;
 	t_new_map_options& m_options;
 	CButton            m_two_level_button;
-	int                m_size;
+	int                m_size; // DDX_Radio indexes the four sizes in t_map_size order
 }; // SIZE(t_new_map_dialog_base, 0xa4)
 
 class t_new_map_dialog : public t_new_map_dialog_base

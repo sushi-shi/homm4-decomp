@@ -2798,7 +2798,7 @@ int t_multi_scenario_campaign_doc_body::create_map()
 		if (dialog.DoModal() != IDOK)
 			return -1;
 	}
-	int size = get_map_size(t_map_size(options.m_size));
+	int size = get_map_size(options.m_size);
 	int levels = options.m_two_level ? 2 : 1;
 	t_impl& impl = *m_impl;
 	int id = impl.m_campaign.allocate_map_id();
@@ -3327,7 +3327,7 @@ BOOL t_campaign_doc::OnNewDocument()
 		if (dialog.DoModal() != IDOK)
 			return FALSE;
 	}
-	int size = get_map_size(t_map_size(options.m_size));
+	int size = get_map_size(options.m_size);
 	int levels = options.m_two_level ? 2 : 1;
 
 	if (options.m_multi_scenario)

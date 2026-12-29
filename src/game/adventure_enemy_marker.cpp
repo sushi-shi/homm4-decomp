@@ -374,7 +374,7 @@ VA(0x00498460, 0x3a0)
 void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int row_count, int column_count)
 {
 	if (m_path_type == k_path_search_enemy_attack || m_path_type == k_path_search_open
-	    || m_path_type == k_path_search_shown_danger || m_path_type == k_path_search_14)
+	    || m_path_type == k_path_search_shown_danger || m_path_type == k_path_search_unknown_14)
 		return;
 	if (m_path_type == k_path_search_guard_danger || m_path_type == k_path_search_danger)
 	{

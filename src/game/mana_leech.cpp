@@ -185,7 +185,7 @@ bool begin_mana_leech(t_battlefield& battlefield)
 		return false;
 
 	t_handler_1<t_combat_creature&> end_handler;
-	t_combat_action_message         message(*creature, k_text_mana_leech, k_combat_action_message_priority_2);
+	t_combat_action_message         message(*creature, k_text_mana_leech, k_combat_action_message_priority_normal);
 
 	handler = add_2nd_argument(add_3rd_argument(function_3_handler(execute_leech), message), target);
 	end_handler = discard_argument<t_combat_creature&>(bound_handler(battlefield, &t_battlefield::update_state));

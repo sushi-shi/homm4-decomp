@@ -69,7 +69,7 @@ double t_spell_martyr::get_cancel_weight(t_combat_creature const&) const
 VA(0x0078b620, 0x151)
 bool t_spell_martyr::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature>, int, bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*m_client, k_spell_martyr_client, message);
 	m_battlefield.start_animation(*m_target, k_spell_martyr, message);
@@ -190,7 +190,7 @@ void t_martyr_action::operator()()
 	if (m_martyr->get_number() > 0)
 	{
 		t_battlefield&          battlefield = m_martyr->get_battlefield();
-		t_combat_action_message message(*m_martyr, k_text_martyr_protector, k_combat_action_message_priority_2);
+		t_combat_action_message message(*m_martyr, k_text_martyr_protector, k_combat_action_message_priority_normal);
 
 		battlefield.start_animation(*m_martyr, k_spell_martyr, message);
 		m_martyr->add_damage(m_damage, NULL, false, m_is_permanent, message);

@@ -49,7 +49,7 @@ struct t_saved_game_header
 	// Evidence: not an int, for write() makes a copy of it, and the Mac version has put<int> there.
 	// t_adventure_map::initialize takes the same type: with an int there the Chinese edition gets
 	// another t_adventure_map::read. That it is long like the version is chosen, not proven;
-	// t_expansion_version fits all programs as well.
+	// expansion_version.h says why it is no t_expansion_version.
 	long                expansion;                    // from 57
 }; // SIZE(t_saved_game_header, 0xb4)
 

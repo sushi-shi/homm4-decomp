@@ -15,17 +15,6 @@
 
 namespace
 {
-	// The subtypes of the object. Two more, the fountains of fortune and of
-	// youth, are in luck_object.cpp.
-	//
-	// Evidence: the names are those of the subtypes in adv_object_type.cpp.
-	enum t_fountain_type
-	{
-		k_fountain_of_strength,
-		k_spring_of_speed,
-		k_fountain_of_vigor,
-		k_pool_of_power
-	};
 
 	DATA_AT(0x00a8f018)
 	t_object_registration<t_adv_fountain> const k_registration(k_adv_object_fountain);

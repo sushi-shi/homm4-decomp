@@ -42,6 +42,16 @@ extern bool g_disable_frames_drwaing;
 
 class t_image_sequence;
 
+// The numbers that the files have for a sequence.
+//
+// Evidence: the names are ours. get_sequence_type gives an unsigned short, by its
+// name in the debug build.
+enum t_image_sequence_type
+{
+	k_sequence_simple = 1,
+	k_sequence_with_base // a base frame or a base shadow lies under all frames
+};
+
 class t_image_sequence_base_base
 {
 	friend class t_image_sequence;
@@ -96,13 +106,12 @@ public:
 
 		t_screen_rect rect = get_layer_base(index).get_rect();
 
-		if (m_sequence_type == 1 || m_base_frame == -1)
+		if (m_sequence_type == k_sequence_simple || m_base_frame == -1)
 			return rect + get_offset();
 		rect = get_extent(rect, get_layer_base(m_base_frame).get_rect());
 		return rect + get_offset();
 	}
-	// 1, or 2 with a base frame or a base shadow.
-	unsigned short get_sequence_type() const
+	unsigned short get_sequence_type() const // a t_image_sequence_type
 	{
 		return m_sequence_type;
 	}
@@ -125,7 +134,7 @@ public:
 
 		t_screen_rect rect = get_layer_base(index).get_rect();
 
-		if (m_sequence_type == 1 || m_base_shadow == -1)
+		if (m_sequence_type == k_sequence_simple || m_base_shadow == -1)
 			return rect + get_offset();
 		rect = get_extent(rect, get_layer_base(m_base_shadow).get_rect());
 		return rect + get_offset();
@@ -135,9 +144,9 @@ public:
 	{
 		unsigned long index = get_frame_index(frame_num);
 
-		if (m_sequence_type == 1 || m_base_frame == -1)
+		if (m_sequence_type == k_sequence_simple || m_base_frame == -1)
 			return index != empty_frame_index() && get_layer_base(index).contains(point - get_offset());
-		if (m_sequence_type == 2)
+		if (m_sequence_type == k_sequence_with_base)
 			return index != empty_frame_index()
 			    && (get_layer_base(index).contains(point - get_offset())
 			        || get_layer_base(m_base_frame).contains(point - get_offset()));
@@ -218,7 +227,7 @@ protected:
 template <class t_group>
 t_image_sequence_base<t_group>::t_image_sequence_base()
 {
-	m_sequence_type = 1;
+	m_sequence_type = k_sequence_simple;
 	m_base_frame = -1;
 	m_base_shadow = -1;
 	m_draw_base_frame = true;
@@ -300,7 +309,7 @@ public:
 	void draw_base_frame_to(t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
 	                        int opacity) const
 	{
-		if (m_sequence_type == 1)
+		if (m_sequence_type == k_sequence_simple)
 			return;
 		if (g_disable_base_frames_drawing == true)
 			return;
@@ -315,7 +324,7 @@ public:
 	}
 	void draw_base_frame_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const
 	{
-		if (m_sequence_type == 1)
+		if (m_sequence_type == k_sequence_simple)
 			return;
 		if (g_disable_base_frames_drawing == true)
 			return;
@@ -331,7 +340,7 @@ public:
 	void draw_base_shadow_to(t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
 	                        int opacity) const
 	{
-		if (m_sequence_type == 1)
+		if (m_sequence_type == k_sequence_simple)
 			return;
 		if (g_disable_base_shadow_drawing == true)
 			return;
@@ -346,7 +355,7 @@ public:
 	}
 	void draw_base_shadow_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const
 	{
-		if (m_sequence_type == 1)
+		if (m_sequence_type == k_sequence_simple)
 			return;
 		if (g_disable_base_shadow_drawing == true)
 			return;

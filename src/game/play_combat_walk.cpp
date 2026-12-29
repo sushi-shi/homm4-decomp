@@ -62,7 +62,7 @@ void t_play_combat_walk::begin_move()
 		m_walk_count = 0;
 
 	t_combat_path_point point = m_path[m_path_index];
-	t_direction         direction = static_cast<t_direction>(point.direction);
+	t_direction         direction = point.direction;
 	t_battlefield&      battlefield = m_battlefield;
 
 	m_animation_distance = prewalk_distance + m_walk_count * walk_distance + postwalk_distance;
@@ -193,7 +193,7 @@ void t_play_combat_walk::on_idle()
 			point = m_path[m_path_index];
 			if (point.direction != direction)
 			{
-				m_battlefield.set_current_direction(m_creature, static_cast<t_direction>(point.direction));
+				m_battlefield.set_current_direction(m_creature, point.direction);
 				m_cell_distance = k_step_distance;
 				calculate_threshold(m_creature.get_current_action());
 				return;

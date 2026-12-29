@@ -860,7 +860,7 @@ void t_main_menu::new_game_clicked(t_button* button)
 
 	button = m_new_game_button;
 	menu->add_item(k_text_scenario, bound_handler(*this, &t_main_menu::start_scenario));
-	if (get_installed_expansion() == 0)
+	if (get_installed_expansion() == k_original_game)
 		menu->add_item(k_text_campaign, add_argument(bound_handler(*this, &t_main_menu::start_campaign), k_original_game));
 	else
 	{

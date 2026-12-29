@@ -13793,7 +13793,7 @@ rva	size	kind	name	unit	evidence
 0x220390	0x20	function	_$E21	scale_bitmap	body
 0x2203b0	0x45	function	_$E15	scenario_cut_scene_id	body
 0x220400	0x2da6	function	?get_properties@?%c:\work\campaign_editor\scenario_cut_scene_id.cpp@@YIABUt_properties@1@W4t_scenario_cut_scene_image_id@@@Z	-	body
-0x2231b0	0x11e	function	??0t_properties@?%c:\work\campaign_editor\scenario_cut_scene_id.cpp@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0H@Z	-	body
+0x2231b0	0x11e	function	??0t_properties@?%c:\work\campaign_editor\scenario_cut_scene_id.cpp@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0W4t_expansion_version@@@Z	-	body
 0x2232d0	0x14	function	_$E17	scenario_cut_scene_id	body
 0x2232f0	0x2c5f	function	?get_properties@?%c:\work\campaign_editor\scenario_cut_scene_id.cpp@@YIABUt_properties@1@W4t_scenario_cut_scene_voice_over_id@@@Z	-	body
 0x225f50	0x14	function	_$E19	scenario_cut_scene_id	body
@@ -18616,11 +18616,10 @@ rva	size	kind	name	unit	evidence
 0x35cff0	0x0	data	??_R1A@?0A@A@?$t_abstract_cache_data@Vt_actor_sequence@@@@8	-	referent
 0x35d008	0x0	data	??_R1A@?0A@A@?$t_abstract_resource_cache_data@Vt_actor_sequence@@@@8	-	referent
 0x35d020	0x0	data	??_R1A@?0A@A@?$t_conversion_cache_data@Vt_actor_sequence_24@@Vt_actor_sequence@@@@8	-	referent
-0x35d038	0x0	data	??_R1A@?0A@A@t_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@8	-	referent
-0x35d050	0x0	data	??_R2t_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@8	-	referent
 0x35d080	0x0	data	??_R3t_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@8	-	referent
 0x35d090	0x0	data	??_R4t_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@6B?$t_abstract_cache_data@Vt_actor_sequence@@@@@	-	referent
 0x35d0a8	0x0	data	??_R4?$t_abstract_resource_cache_data@Vt_actor_sequence@@@@6Bt_abstract_resource_cache_base@@@	-	referent
+0x35d0c0	0x0	data	??_R2?$t_abstract_resource_cache_data@Vt_actor_sequence@@@@8	-	referent
 0x35d0e8	0x0	data	??_R3?$t_abstract_resource_cache_data@Vt_actor_sequence@@@@8	-	referent
 0x35d0f8	0x0	data	??_R4?$t_abstract_resource_cache_data@Vt_actor_sequence@@@@6B?$t_abstract_cache_data@Vt_actor_sequence@@@@@	-	referent
 0x35d110	0x0	data	??_R1A@?0A@A@?$t_image_sequence_base@Vt_bitmap_group@@@@8	-	referent
@@ -18671,6 +18670,8 @@ rva	size	kind	name	unit	evidence
 0x35d4b0	0x0	data	??_R4?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@6Bt_abstract_resource_cache_base@@@	-	referent
 0x35d4c8	0x0	data	??_R1A@?0A@A@?$t_abstract_cache_data@Vt_adv_actor_model_definition@@@@8	-	referent
 0x35d4e0	0x0	data	??_R1A@?0A@A@?$t_abstract_resource_cache_data@Vt_adv_actor_model_definition@@@@8	-	referent
+0x35d4f8	0x0	data	??_R1A@?0A@A@?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@8	-	referent
+0x35d510	0x0	data	??_R2?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@8	-	referent
 0x35d538	0x0	data	??_R3?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@8	-	referent
 0x35d548	0x0	data	??_R4?$t_ptr_cache_data@Vt_adv_actor_model_definition@@@@6B?$t_abstract_cache_data@Vt_adv_actor_model_definition@@@@@	-	referent
 0x35d560	0x0	data	??_R2?$t_abstract_cache_data@Vt_adv_actor_model@@@@8	-	referent
@@ -18678,6 +18679,8 @@ rva	size	kind	name	unit	evidence
 0x35d588	0x0	data	??_R4?$t_abstract_cache_data@Vt_adv_actor_model@@@@6B@	-	referent
 0x35d5a0	0x0	data	??_R4t_cache_data@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@6Bt_cache_base@@@	-	referent
 0x35d5b8	0x0	data	??_R1A@?0A@A@?$t_abstract_cache_data@Vt_adv_actor_model@@@@8	-	referent
+0x35d5d0	0x0	data	??_R1A@?0A@A@t_cache_data@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@8	-	referent
+0x35d5e8	0x0	data	??_R2t_cache_data@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@8	-	referent
 0x35d608	0x0	data	??_R3t_cache_data@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@8	-	referent
 0x35d618	0x0	data	??_R4t_cache_data@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@6B?$t_abstract_cache_data@Vt_adv_actor_model@@@@@	-	referent
 0x35d62c	0x0	data	??_R2?$t_abstract_cache@Vt_adv_actor_model_definition@@@@8	-	referent

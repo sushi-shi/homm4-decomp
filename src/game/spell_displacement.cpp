@@ -176,7 +176,7 @@ void t_spell_displacement::cast_and_mirror(t_counted_ptr<t_combat_creature> targ
 		t_map_point_2d                         position;
 		t_handler                              handler;
 		int                                    angle = get_angle(m_direction);
-		t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+		t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 		t_counted_ptr<t_spell_actor_animation> animation;
 
 		play_sound();

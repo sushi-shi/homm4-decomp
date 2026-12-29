@@ -65,7 +65,7 @@ t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std:
 	m_price_type = price_type;
 	m_price = 0;
 	m_player = army->get_owner();
-	if (m_price_type == 0)
+	if (m_price_type == k_tree_of_knowledge_price_gold)
 		m_funds = m_player->get_funds()[k_gold];
 	else
 		m_funds = m_player->get_funds()[k_gems];
@@ -83,14 +83,14 @@ t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std:
 	origin = -layer->get_rect().top_left();
 
 	position = m_bitmaps->find("icon_1")->get_rect().top_left() + origin;
-	if (m_price_type == 0)
+	if (m_price_type == k_tree_of_knowledge_price_gold)
 		resource_layer = materials->find("gold");
 	else
 		resource_layer = materials->find("gems");
 	rect = m_bitmaps->find("icon_1")->get_rect() + origin;
 	position.x = position.x + abs(rect.width() / 2 - resource_layer->get_width() / 2);
 	window = new t_bitmap_layer_window(resource_layer, position, background);
-	if (m_price_type == 0)
+	if (m_price_type == k_tree_of_knowledge_price_gold)
 		set_help(window, material_help, "gold");
 	else
 		set_help(window, material_help, "gems");
@@ -134,7 +134,7 @@ t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std:
 		else
 		{
 			m_hero_window->set_help_text(i, heroes[i]->get_name(false));
-			if (m_price_type == 0)
+			if (m_price_type == k_tree_of_knowledge_price_gold)
 				m_price += k_price_in_gold;
 			else
 				m_price += k_price_in_gems;
@@ -182,7 +182,7 @@ void t_dialog_tree_of_knowledge::selection_change(t_creature_select_window* wind
 	{
 		if (m_hero_window->is_selected(i) && m_hero_window->is_enabled(i))
 		{
-			if (m_price_type == 0)
+			if (m_price_type == k_tree_of_knowledge_price_gold)
 				m_price += k_price_in_gold;
 			else
 				m_price += k_price_in_gems;
@@ -212,7 +212,7 @@ void t_dialog_tree_of_knowledge::buy_clicked(t_button* button)
 			m_modal_result = 1;
 		}
 	}
-	if (m_price_type == 0)
+	if (m_price_type == k_tree_of_knowledge_price_gold)
 		m_player->spend(k_gold, m_price);
 	else
 		m_player->spend(k_gems, m_price);

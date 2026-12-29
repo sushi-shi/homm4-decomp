@@ -213,8 +213,20 @@ namespace
 		return std::auto_ptr<t_editor_script_action>(new t_action(get_target()));
 	}
 
+	// Evidence: the type information names this class. The table of t_simple_action_dialog is
+	// set before the window is created, so a constructor of the base cannot create it. The
+	// function is a choice.
+	class t_simple_action_dialog_base : public t_action_dialog
+	{
+	protected:
+		void create(CWnd* parent)
+		{
+			t_action_dialog::create(IDD_SCRIPT_SIMPLE, "", parent);
+		}
+	};
+
 	template <t_script_action_type t_type>
-	class t_simple_action_dialog : public t_action_dialog
+	class t_simple_action_dialog : public t_simple_action_dialog_base
 	{
 		typedef t_editor_script_simple_action<t_type> t_action;
 
@@ -230,14 +242,14 @@ namespace
 	t_simple_action_dialog<t_type>::t_simple_action_dialog(CWnd* parent, t_script_context script_context,
 	                                                       t_edit_script_context_info const& context)
 	{
-		create(IDD_SCRIPT_SIMPLE, "", parent);
+		create(parent);
 	}
 
 	template <t_script_action_type t_type>
 	t_simple_action_dialog<t_type>::t_simple_action_dialog(CWnd* parent, t_script_context script_context,
 	                                                       t_edit_script_context_info const& context, t_action const& action)
 	{
-		create(IDD_SCRIPT_SIMPLE, "", parent);
+		create(parent);
 	}
 
 	template <t_script_action_type t_type>
@@ -784,7 +796,7 @@ namespace
 			m_client.on_drop(*this, destination);
 	}
 
-	class t_sequence_dialog_base : public t_action_dialog, public t_sequence_subaction_listbox_client
+	class t_sequence_dialog_base : public t_action_dialog, private t_sequence_subaction_listbox_client
 	{
 		typedef t_editor_script_sequence_base::t_action_vector t_action_vector;
 

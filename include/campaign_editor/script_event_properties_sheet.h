@@ -25,7 +25,7 @@ protected:
 	}
 }; // SIZE(t_event_properties_parent_sheet, 0x4)
 
-class t_script_event_properties_sheet : public CPropertySheet, public t_event_properties_parent_sheet
+class t_script_event_properties_sheet : public CPropertySheet, protected t_event_properties_parent_sheet
 {
 public:
 	t_script_event_properties_sheet(CWnd* parent, std::string const& type_name, t_editor_script_event& event,

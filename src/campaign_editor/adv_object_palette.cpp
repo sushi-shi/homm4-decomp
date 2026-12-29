@@ -21,7 +21,7 @@ namespace
 	typedef t_vector_set<t_adv_object_palette_viewer*> t_viewer_set;
 
 	// Makes the objects of the palettes from their texts while the program has nothing else to do.
-	class t_adv_object_loader : public t_idle_processor
+	class t_adv_object_loader : private t_idle_processor
 	{
 	public:
 		t_adv_object_loader();

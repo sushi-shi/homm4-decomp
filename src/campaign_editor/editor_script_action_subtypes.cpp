@@ -19,6 +19,8 @@
 #include "skill_properties.h"
 #include "spell_properties.h"
 
+// Evidence: quote is the first function in the object. Its two ways out share one
+// exit, as they do behind a function without exception states. LINK folded what().
 char const* t_failed_to_read_script_action::what() const
 {
 	return "";
@@ -37,13 +39,10 @@ namespace
 		result += '\'';
 		return result;
 	}
-}
 
-// Each action registers a factory that has the next one as its only member.
-namespace
-{
+	// Each action registers a factory that has the next one as its only member.
 	template <t_script_action_type t_type>
-	class t_action_subtype_factory : public t_editor_script_action_factory
+	class t_action_subtype_factory : private t_editor_script_action_factory
 	{
 	public:
 		t_action_subtype_factory();

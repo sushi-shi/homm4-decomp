@@ -17,7 +17,7 @@
 
 namespace
 {
-	class t_stack_editor : public t_editor_army_stack_visitor
+	class t_stack_editor : private t_editor_army_stack_visitor
 	{
 	public:
 		t_stack_editor(CWnd* parent, t_edit_script_context_info const& context)

@@ -9,7 +9,6 @@
 #include "campaign_editor_strings.h"
 #include "creature_traits.h"
 #include "editor_script_expression_factory.h"
-#include "editor_script_quote.h"
 #include "editor_script_target_names.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -27,7 +26,7 @@
 namespace
 {
 	template <t_script_numeric_expression_type t_type>
-	class t_numeric_expression_subtype_factory : public t_editor_script_numeric_expression_factory
+	class t_numeric_expression_subtype_factory : private t_editor_script_numeric_expression_factory
 	{
 	public:
 		t_numeric_expression_subtype_factory()
@@ -62,7 +61,7 @@ namespace
 	t_numeric_expression_subtype_factory<k_script_numeric_creatures_in_army> g_numeric_factories;
 
 	template <t_script_boolean_expression_type t_type>
-	class t_boolean_expression_subtype_factory : public t_editor_script_boolean_expression_factory
+	class t_boolean_expression_subtype_factory : private t_editor_script_boolean_expression_factory
 	{
 	public:
 		t_boolean_expression_subtype_factory()
@@ -102,108 +101,123 @@ char const* t_failed_to_read_expression::what() const
 	return "";
 }
 
-VA(0x005a8600, 0x1b4)
-std::string parenthesize(std::string const& text)
+namespace
 {
-	std::string result;
+	VA(0x005a8600, 0x1b4)
+	std::string parenthesize(std::string const& text)
+	{
+		std::string result;
 
-	result.reserve(text.size() + 2);
-	result += '(';
-	result += text;
-	result += ')';
-	return result;
-}
+		result.reserve(text.size() + 2);
+		result += '(';
+		result += text;
+		result += ')';
+		return result;
+	}
 
-VA(0x005a8980, 0x1b4)
-std::string bracket(std::string const& text)
-{
-	std::string result;
+	VA(0x005a87c0, 0x1b4)
+	std::string quote(std::string const& text)
+	{
+		std::string result;
 
-	result.reserve(text.size() + 2);
-	result += '[';
-	result += text;
-	result += ']';
-	return result;
-}
+		result.reserve(text.size() + 2);
+		result += '\'';
+		result += text;
+		result += '\'';
+		return result;
+	}
 
-VA(0x005a8b40, 0x247)
-std::string describe_logical(t_script_boolean_expression_type type, std::string const& op,
-                             t_editor_script_boolean_expression const& left, t_editor_script_boolean_expression const& right)
-{
-	std::string result;
+	VA(0x005a8980, 0x1b4)
+	std::string bracket(std::string const& text)
+	{
+		std::string result;
 
-	left.get_description().swap(result);
-	if (left.is_binary_logical() && left.get_type() != type)
-		parenthesize(result).swap(result);
-	result += ' ';
-	result += op;
-	result += ' ';
+		result.reserve(text.size() + 2);
+		result += '[';
+		result += text;
+		result += ']';
+		return result;
+	}
 
-	std::string operand;
+	VA(0x005a8b40, 0x247)
+	std::string describe_logical(t_script_boolean_expression_type type, std::string const& op,
+	                             t_editor_script_boolean_expression const& left, t_editor_script_boolean_expression const& right)
+	{
+		std::string result;
 
-	right.get_description().swap(operand);
-	if (right.is_binary_logical() && right.get_type() != type)
-		parenthesize(operand).swap(operand);
-	result += operand;
-	return result;
-}
+		left.get_description().swap(result);
+		if (left.is_binary_logical() && left.get_type() != type)
+			parenthesize(result).swap(result);
+		result += ' ';
+		result += op;
+		result += ' ';
 
-VA(0x005a8d90, 0x18b)
-std::string describe_relational(std::string const& op,
-                                t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
-{
-	std::string result;
+		std::string operand;
 
-	left.get_description().swap(result);
-	result += ' ';
-	result += op;
-	result += ' ';
-	result += right.get_description();
-	return result;
-}
+		right.get_description().swap(operand);
+		if (right.is_binary_logical() && right.get_type() != type)
+			parenthesize(operand).swap(operand);
+		result += operand;
+		return result;
+	}
 
-// Retail bug: The description of a - (b + c) reads a - b + c.
-//
-// Evidence: 0x5ab510 passes both operands to 0x5a8f20. The multiplicative helper
-// at 0x5a90d0 adds parentheses around a sum or difference on the right.
-VA(0x005a8f20, 0x1ad)
-std::string describe_additive(std::string const& op,
-                              t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
-{
-	std::string result;
+	VA(0x005a8d90, 0x18b)
+	std::string describe_relational(std::string const& op,
+	                                t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
+	{
+		std::string result;
 
-	left.get_description().swap(result);
-	result += ' ';
-	result += op;
-	result += ' ';
+		left.get_description().swap(result);
+		result += ' ';
+		result += op;
+		result += ' ';
+		result += right.get_description();
+		return result;
+	}
 
-	std::string operand;
+	// Retail bug: The description of a - (b + c) reads a - b + c.
+	//
+	// Evidence: 0x5ab510 passes both operands to 0x5a8f20. The multiplicative helper
+	// at 0x5a90d0 adds parentheses around a sum or difference on the right.
+	VA(0x005a8f20, 0x1ad)
+	std::string describe_additive(std::string const& op,
+	                              t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
+	{
+		std::string result;
 
-	right.get_description().swap(operand);
-	result += operand;
-	return result;
-}
+		left.get_description().swap(result);
+		result += ' ';
+		result += op;
+		result += ' ';
 
-VA(0x005a90d0, 0x239)
-std::string describe_multiplicative(std::string const& op,
-                                    t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
-{
-	std::string result;
+		std::string operand;
 
-	left.get_description().swap(result);
-	if (left.is_additive())
-		parenthesize(result).swap(result);
-	result += ' ';
-	result += op;
-	result += ' ';
+		right.get_description().swap(operand);
+		result += operand;
+		return result;
+	}
 
-	std::string operand;
+	VA(0x005a90d0, 0x239)
+	std::string describe_multiplicative(std::string const& op,
+	                                    t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
+	{
+		std::string result;
 
-	right.get_description().swap(operand);
-	if (right.is_additive() || right.is_multiplicative())
-		parenthesize(operand).swap(operand);
-	result += operand;
-	return result;
+		left.get_description().swap(result);
+		if (left.is_additive())
+			parenthesize(result).swap(result);
+		result += ' ';
+		result += op;
+		result += ' ';
+
+		std::string operand;
+
+		right.get_description().swap(operand);
+		if (right.is_additive() || right.is_multiplicative())
+			parenthesize(operand).swap(operand);
+		result += operand;
+		return result;
+	}
 }
 
 VA(0x005a9310, 0x1f6)
@@ -228,6 +242,12 @@ std::string get_description(t_editor_script_boolean_expression const& expression
 	t_table::const_iterator entry = table.find(expression.get_type());
 
 	return *entry->second;
+}
+
+VA(0x005a9620, 0x19)
+std::string get_description(t_editor_script_boolean_variable const& expression)
+{
+	return quote(expression.get_name());
 }
 
 VA(0x005a9640, 0x3e)
@@ -433,6 +453,12 @@ std::string get_description(t_editor_script_numeric_expression const& expression
 	return bracket(*table.find(expression.get_type())->second);
 }
 
+// Evidence: LINK made one function of this and the one for a Boolean variable.
+std::string get_description(t_editor_script_numeric_variable const& expression)
+{
+	return quote(expression.get_name());
+}
+
 VA(0x005ab400, 0x23)
 std::string get_description(t_editor_script_numeric_literal const& expression)
 {
@@ -550,17 +576,6 @@ std::string get_description(
 {
 	return bracket(replace_keywords(k_script_player_number_description_fmt_str,
 	                                "%target", get_target_name(expression.get_target())));
-}
-
-std::string get_description(t_editor_script_numeric_variable const& expression)
-{
-	return quote(expression.get_name());
-}
-
-VA(0x005a9620, 0x19)
-std::string get_description(t_editor_script_boolean_variable const& expression)
-{
-	return quote(expression.get_name());
 }
 
 VA(0x005ac840, 0x21)

@@ -46,7 +46,7 @@ namespace
 	// ours. The functions stand in the order of the visitor's; LINK kept one copy of the six that
 	// open the dialog of an ownable object with scripts and one of the eight that open that of a
 	// school.
-	class t_adv_object_editor : public t_editor_adv_object_visitor
+	class t_adv_object_editor : private t_editor_adv_object_visitor
 	{
 	public:
 		t_adv_object_editor(CWnd* parent, t_edit_adv_object_context const& context)
@@ -54,8 +54,9 @@ namespace
 		{
 		}
 
-		bool get_result() const
+		bool edit(t_editor_adv_object& object)
 		{
+			object.accept(*this);
 			return m_result;
 		}
 
@@ -325,6 +326,5 @@ bool edit_adv_object(CWnd* parent, t_editor_adv_object& object, t_edit_adv_objec
 {
 	t_adv_object_editor editor(parent, context);
 
-	object.accept(editor);
-	return editor.get_result();
+	return editor.edit(object);
 }

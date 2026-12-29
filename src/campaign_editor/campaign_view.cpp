@@ -42,8 +42,8 @@ protected:
 // What fills the view: it holds the windows of the maps.
 class t_campaign_window : public CWnd,
                           public t_minimization_noticer,
-                          public t_map_window_client,
-                          public t_campaign_doc_body_viewer
+                          private t_map_window_client,
+                          private t_campaign_doc_body_viewer
 {
 public:
 	virtual ~t_campaign_window();
@@ -284,7 +284,7 @@ void t_single_scenario_campaign_window::OnSize(UINT nType, int cx, int cy)
 }
 
 // The windows of all maps, of which one is visible.
-class t_multi_scenario_campaign_window : public t_campaign_window, public t_multi_scenario_campaign_doc_body_viewer
+class t_multi_scenario_campaign_window : public t_campaign_window, private t_multi_scenario_campaign_doc_body_viewer
 {
 public:
 	t_multi_scenario_campaign_window(CWnd* parent, t_campaign_window_client& client,
@@ -697,7 +697,7 @@ void t_multi_scenario_campaign_window::OnSize(UINT nType, int cx, int cy)
 }
 
 // Makes the window that suits the kind of the campaign.
-class t_campaign_window_creater : public t_campaign_doc_body_visitor
+class t_campaign_window_creater : private t_campaign_doc_body_visitor
 {
 public:
 	t_campaign_window_creater(CWnd* parent, t_campaign_window_client& client, int minimized_count)

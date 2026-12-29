@@ -191,12 +191,9 @@ concern headers, text or helper placement. Another 31 are ordinary C++ with mult
 visible under `chosen form`, including the dialog braces, the six state versions and the bit set operator. Recheck
 the remaining questions in [files.tsv](../../config/reviews/editor/files.tsv) when another build supplies evidence.
 
-The [flagged check](levers.editor.md) in `t_names` cannot fail. Both cut-scene tables specialize the count before
-reaching its constructor. Without the check VC6 inlines an extra string copy for ID 1 in `0x58b720` and `0x58bac0`.
-Each object section grows from 496 to 528 bytes. Named IDs, composition and an out-of-line constructor do not bring
-the call back. Using `t_static_vector::at` changes 73 emitted functions. A checked index conversion affects the
-last pairs at `0x5950b0` and `0x5952b0`. Sharing the keyword reader's check still needs the redundant call. Keep
-the original reconstruction until another build shows how the first two names were initialized separately.
+No [flagged lever](levers.editor.md) is left. The last one, a check in the constructors of the cut-scene names that could not
+fail, stood for a common template that asked a trait for its suffix. Two templates with their own suffix have one inline
+call fewer in each constructor and give the copies of the original.
 
 ## Tracking the remaining review
 

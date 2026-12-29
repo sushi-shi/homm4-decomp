@@ -254,7 +254,7 @@ namespace
 
 	// Knows the class of the first artifact and learns that of the second.
 	template <class t_artifact_class>
-	class t_second_equivalence_tester : public t_editor_artifact_visitor
+	class t_second_equivalence_tester : private t_editor_artifact_visitor
 	{
 	public:
 		t_second_equivalence_tester(t_artifact_class const& first)
@@ -279,7 +279,7 @@ namespace
 	};
 
 	// Learns the class of the first artifact.
-	class t_equivalence_tester : public t_editor_artifact_visitor
+	class t_equivalence_tester : private t_editor_artifact_visitor
 	{
 	public:
 		bool test(t_editor_artifact const& first, t_editor_artifact const& second)

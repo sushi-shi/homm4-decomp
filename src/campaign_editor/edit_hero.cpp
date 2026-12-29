@@ -1833,7 +1833,7 @@ namespace
 		CPropertyPage::OnDestroy();
 	}
 
-	class t_hero_sheet : public CPropertySheet, public t_general_page_client, public t_skills_page_client
+	class t_hero_sheet : public CPropertySheet, private t_general_page_client, private t_skills_page_client
 	{
 	public:
 		t_hero_sheet(CWnd* parent, t_editor_hero& hero, t_edit_script_context_info const& context, std::string const& title);

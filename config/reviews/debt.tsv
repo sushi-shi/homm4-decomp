@@ -125,7 +125,7 @@ declared in a source	src/game/windows_game.cpp	g_ignore_input	The variable itsel
 enum kept as int	include/game/string_pair.h	*t_char_ptr_pair::value: *	The number beside a keyword: the lists of all enums have the same pair.
 enum kept as int	src/game/combat_window.cpp	*choose_center_point/i: *	The debug build has the function with an i++: enum_incr would be one call more.
 enum kept as int	include/game/key_event.h	*t_key_event::code: *	The code of an event is that of a key or a character.
-enum kept as int	include/game/puzzle_window.h	*t_puzzle_window::m_color: *	The constructor gets the color as an int, as its name in the debug build says; -1 is none.
+enum kept as int	include/game/puzzle_window.h	*t_puzzle_window::m_selected_color: *	The constructor gets the color as an int, as its name in the debug build says; -1 is none.
 number for an enum	src/game/adventure_ai.cpp	army->get_patrol_type() == -1*	A mistake of the game: the author meant the radius of the patrol, which is -1 without one.
 needless cast:step of an enum	src/game/adv_shrine.cpp	*get_alignment() + k_skill_life*	The debug build has no call of enum_add there.
 needless cast:step of an enum	src/game/ai_value.cpp	*k_skill_life + alignment*	The debug build has no call of enum_add there.
@@ -690,6 +690,17 @@ warning of clang:conditional-uninitialized	src/game/town_window.cpp	holder->remo
 placeholder	include/game/adventure_path.h	*k_army_path_unknown_*	No place of the game gives it or asks for it; only the numbers of the others show that it was there.
 placeholder	include/game/combat_context.h	*k_combat_context_unknown_2*	Only the reader of a saved combat knows the number, and refuses it.
 placeholder	include/game/path_search_type.h	*k_path_search_unknown_*	The head of the file says who sets it and what was tried.
+enum kept as int	include/game/adventure_events_base.h	*t_adventure_event_base::m_event_type: *	The constructor gets the number as an int and get_event_type gives it back as one, as their names in the debug build say.
+enum kept as int	include/game/adventure_map.h	*t_adventure_map::m_expansion: *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int	include/game/map_header.h	*t_map_header::expansion: *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int	include/game/shroud_transition_map.h	*t_shroud_transition::m_visibility: *	Two of the 16 bits of the class: a bit field of the enum would take four bytes.
+enum kept as int	include/game/visibility_point.h	*t_visibility_point::m_visibility: *	A short, as the size of the class says; the enum takes four bytes.
+enum kept as int	include/game/visibility_point.h	*t_visibility_point::m_anti_stealth: *	A short, as the size of the class says; the enum takes four bytes.
+enum kept as int	src/game/adventure_frame.cpp	*new_campaign/version: *	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int	src/game/adventure_map.cpp	*read_replay_events/type: *	The number as the file has it; one that is no event is refused.
+enum kept as int	src/game/adventure_map.cpp	*choose_next_month_creature/group: *	An index of the groups; k_water_group, behind the towns, is one more.
+enum kept as int	src/game/score_computer.cpp	*calculate_scores/size: *	An index of the tables, which have one row more for a map of the greatest size with two levels.
+score in a comment	src/game/ai_value.cpp	*such as 9% for Bless*	The share that a spell is worth, not how much is equal.
 enum kept as int:local	src/game/ai_combat_data_cache.cpp	*new_action/shape:*	The index of an array. The debug build has as many calls as this one, and enum_incr would be one more.
 enum kept as int:local	src/game/combat_window.cpp	*get_terrain/terrain_count:*	A count. The debug build has an int constant there, seven bytes of code.
 enum kept as int:local	src/game/combat_window.cpp	*set_cursor_mode/i:*	The index of the buttons. The debug build has the same length and the same calls, and enum_incr would be one more.

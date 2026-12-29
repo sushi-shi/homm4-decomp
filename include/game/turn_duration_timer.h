@@ -21,8 +21,8 @@ public:
 	void         suspend(bool is_suspended); // each call with true needs one with false
 
 protected:
-	void         on_time_expired();
-	void         update_text();
+	void on_time_expired();
+	void update_text();
 
 	t_counted_ptr<t_text_window> m_window;
 	t_adventure_frame*           m_frame;

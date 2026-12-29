@@ -80,7 +80,9 @@ namespace t_adventure_event_functions
 			t_float_object float_object(army);
 
 			army->clear();
+
 			bool is_army = get<bool>(stream); // Dead in retail (never read): the object says it
+
 			army->read(stream, version);
 			army->read_postplacement(*army->get_map());
 			army->update_state();
@@ -96,6 +98,7 @@ namespace t_adventure_event_functions
 			std::string                 model_name;
 
 			bool is_army = get<bool>(stream); // Dead in retail (never read)
+
 			read_string16(stream, model_name);
 			if (!read(stream, type))
 				return;
@@ -126,9 +129,9 @@ namespace t_adventure_event_functions
 VA(0x00499980, 0x77)
 t_adventure_event_base::t_adventure_event_base(int type)
 {
-	m_type = type;
+	m_event_type = type;
 	m_event_tick = 0;
-	m_object_id = 0;
+	m_global_id = 0;
 	m_is_finished = false;
 	m_player_number = 0;
 	m_end_time = 0;
@@ -139,7 +142,7 @@ t_adventure_event_base::t_adventure_event_base(int type)
 VA(0x00499a70, 0x2e)
 bool t_adventure_event_base::attach_event_to_cache(t_adventure_map* map)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 
 	if (object == NULL)
 		return false;
@@ -185,7 +188,7 @@ bool t_adventure_event_base::is_valid()
 VA(0x00499ad0, 0x8e)
 bool t_adventure_event_base::read(std::streambuf& stream, int version)
 {
-	m_object_id = read_adventure_global_id(stream);
+	m_global_id = read_adventure_global_id(stream);
 	m_player_number = get<int>(stream);
 	if (version >= k_saved_game_version_with_event_ticks)
 		m_event_tick = get<unsigned int>(stream);
@@ -195,7 +198,7 @@ bool t_adventure_event_base::read(std::streambuf& stream, int version)
 VA(0x00499b60, 0x76)
 bool t_adventure_event_base::write(std::streambuf& stream)
 {
-	write_adventure_global_id(stream, m_object_id);
+	write_adventure_global_id(stream, m_global_id);
 	put(stream, m_player_number);
 	put(stream, m_event_tick);
 	return true;
@@ -213,7 +216,7 @@ void t_adventure_event_base::update()
 // Evidence: the linker kept the equal t_adv_object_flag::get_depth_offset.
 int t_adventure_event_base::get_event_type()
 {
-	return m_type;
+	return m_event_type;
 }
 
 VA(0x00499c00, 0xa)

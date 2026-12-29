@@ -68,7 +68,7 @@ t_adventure_object::t_adventure_object()
 	m_global_id = 0;
 	m_map = NULL;
 	m_map_id = -1;
-	m_is_floating = false;
+	m_floating = false;
 	m_move_count = 0;
 	m_event_recordable = true;
 }
@@ -127,7 +127,7 @@ void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& poin
 {
 	assert(&map != NULL);
 	update_state();
-	m_is_floating = false;
+	m_floating = false;
 	m_map = &map;
 	m_position = point;
 	if (m_global_id == 0)
@@ -498,18 +498,18 @@ t_adventure_map* t_adventure_object::get_map() const
 VA(0x004fa720, 0x18)
 void t_adventure_object::float_object()
 {
-	if (m_is_floating)
+	if (m_floating)
 		return;
-	m_is_floating = true;
+	m_floating = true;
 	m_map->float_object(m_map_id);
 }
 
 VA(0x004fa740, 0x18)
 void t_adventure_object::sink_object()
 {
-	if (!m_is_floating)
+	if (!m_floating)
 		return;
-	m_is_floating = false;
+	m_floating = false;
 	m_map->sink_object(m_map_id);
 }
 
@@ -541,7 +541,7 @@ VA(0x004fa7b0, 0x3b4)
 void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
 {
 	// Evidence: place and length of the assertion are those of the debug build. It asks a
-	// function of t_adv_object_map_info for a pointer or a number; which one is a guess.
+	// function of t_adv_object_map_info for a pointer or a number; which one is ours.
 	assert(get_owner() != NULL);
 	if (!is_on_map() || m_position.level != level)
 		return;

@@ -95,8 +95,22 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   restoring them. The generic vector writer loses `0x5bb380`, the short writer, and changes both garrison writers.
   Keep the member loops. The generic import loop also adds a call in the exception path of `0x5b8c80`. Check retention
   of that call before substituting the template. The reviewed town and garrison units kept all 217 comparisons.
-- **Next, heroes and spells.** Check hero bonus slots against the map, game reader and dialog 272. Review the
-  conservatories' spell reads and the hero's older level, skill, portrait and biography fields together.
+- **Hero properties.** The level test at `0x57b070` accepts zero before testing for a negative level. Keep both tests.
+  `6fc6e89b2` shared the bonus limit of 99 with dialog 272. Its damage and hit point labels refer to attack and defense.
+  `985c14ee9` restored the slot type and enum loops. The reader accepts a global portrait index. The dialog searches its
+  class and gender list without a bound (`0x5216c0`). Keep this bug and the expired class name at `0x522d70`. Retest the
+  in-loop portrait test and end-first skill writer if another version retains those loops. The 753 reader and property
+  page comparisons held, including the 121 for the dialog.
+- **Views and controls.** `5abe20a49` shared the 255-pixel height allowance. Aligning the fallback drag center with
+  the other calculation in `map_window` recovered the first load from `rect.left` at `0x5e4ac0`. All 404 game and 695
+  editor comparisons held. `75a8e9833` distinguished the checklist's disabled state from its two ordinary settings.
+  Keep the raw MFC check value until the switch. Check icon order before changing the helper's argument.
+- **Schools and spells.** `8a066195d` shared the eight subtypes with the game. All 185 game and 119 editor comparisons
+  held. `74ecad4bf` named the skill limits and corrected the failure paths. A short spell set throws. An unsupported
+  skill set version returns false and leaves unread bytes. Keep the version 2 switch at `0x5730e0` until another build
+  clarifies the branch. All 220 comparisons in the four changed units held.
+- **Next, quests.** Check the intermediate base of the guard and hut readers against their constructor calls.
+  Compare quest versions, message order, text import and completion scripts with `quest_site.cpp` and `edit_quest_site`.
 - **Then dialogs and scripts.** Review `edit_army` constructor warning C4355, the two `is_valid(...) == false` loops
   in `create_script_action`, and the tree control casts in `edit_town`. Compare with MFC headers and the paired model.
   Take toolkit layout, map windows and brush control flow after their current matching work.

@@ -5432,7 +5432,7 @@ constant	-::k_campaign_name_6	src/game/high_scores.cpp	key: campaign_name_6.high
 constant	-::k_campaign_name_7	src/game/high_scores.cpp	key: campaign_name_7.high_score		
 constant	-::k_campaign_name_8	src/game/high_scores.cpp	key: campaign_name_8.high_score		
 constant	-::k_campaign_name_9	src/game/high_scores.cpp	key: campaign_name_9.high_score		
-constant	-::k_file_name	src/game/high_scores.cpp	-		
+constant	-::k_high_scores_file_name	src/game/high_scores.cpp	-		
 constant	-::k_map_name_1	src/game/high_scores.cpp	key: map_name_1.high_score		
 constant	-::k_map_name_10	src/game/high_scores.cpp	key: map_name_10.high_score		
 constant	-::k_map_name_2	src/game/high_scores.cpp	key: map_name_2.high_score		
@@ -5506,10 +5506,10 @@ constant	-::k_oyster_registration	src/game/luck_object.cpp	-	keep	it registers t
 constant	-::k_rainbow_registration	src/game/luck_object.cpp	-	keep	it registers t_luck_object for k_adv_object_rainbow
 constant	k_version	src/game/luck_object.cpp	as in battlefield_passablity_map	keep	get_version gives it back; other units of the debug map have the name for this
 constant	k_backgrounds	src/game/mage_guild_window.cpp	-		
+constant	k_book_bitmaps	src/game/mage_guild_window.cpp	-		
 constant	k_guild_column_count	src/game/mage_guild_window.cpp	-		
 constant	k_last_hero_button	src/game/mage_guild_window.cpp	-		
 constant	k_last_spell_button	src/game/mage_guild_window.cpp	-		
-constant	k_mage_guild_bitmaps	src/game/mage_guild_window.cpp	-		
 constant	k_mage_guild_close_button	src/game/mage_guild_window.cpp	-		
 constant	k_next_hero_button	src/game/mage_guild_window.cpp	-		
 constant	k_next_spell_button	src/game/mage_guild_window.cpp	-		
@@ -5647,7 +5647,7 @@ constant	k_title_height	src/game/new_map_dialog.cpp	-
 constant	k_title_margin	src/game/new_map_dialog.cpp	-		
 constant	k_arrow_bitmaps	src/game/new_map_options_dialog.cpp	-		
 constant	k_banners_16	src/game/new_map_options_dialog.cpp	-		
-constant	k_options_bitmaps	src/game/new_map_options_dialog.cpp	-		
+constant	k_dialog_bitmaps	src/game/new_map_options_dialog.cpp	-		
 constant	k_text_alignment	src/game/new_map_options_dialog.cpp	key: Alignment.new_game		
 constant	k_text_color	src/game/new_map_options_dialog.cpp	key: Color.new_game		
 constant	k_text_difficulty	src/game/new_map_options_dialog.cpp	key: new_map_difficulty.misc		
@@ -6093,7 +6093,7 @@ constant	k_caravan_incoming_warning_plural_tomorrow	src/game/town.cpp	key: carav
 constant	k_caravan_incoming_warning_singular_future	src/game/town.cpp	key: caravan.incoming_warning_singular_future		
 constant	k_caravan_incoming_warning_singular_today	src/game/town.cpp	key: caravan.incoming_warning_singular_today		
 constant	k_caravan_incoming_warning_singular_tomorrow	src/game/town.cpp	key: caravan.incoming_warning_singular_tomorrow		
-constant	k_free_prisoner	src/game/town.cpp	key: town_free_prisoner.misc		
+constant	k_free_prisoner_text	src/game/town.cpp	key: town_free_prisoner.misc		
 constant	k_text_all_requirements_met	src/game/town.cpp	key: all_requirements_met.town_build		
 constant	k_text_base_growth	src/game/town.cpp	key: town_base_growth.misc		
 constant	k_text_building_growth	src/game/town.cpp	key: town_building_growth.misc		
@@ -6105,8 +6105,8 @@ constant	k_text_or	src/game/town.cpp	key: or.town_build
 constant	k_text_prevent_building	src/game/town.cpp	key: prevent_building.town_build		
 constant	k_text_requires	src/game/town.cpp	key: requires.town_build		
 constant	k_text_weekly_growth_title	src/game/town.cpp	key: town_weekly_growth_title.misc		
-constant	k_unfreed_prisoner	src/game/town.cpp	key: town_unfreed_prisoner.misc		
 constant	k_unfreed_prisoner_separator	src/game/town.cpp	key: town_unfreed_prisoner_separator.misc		
+constant	k_unfreed_prisoner_text	src/game/town.cpp	key: town_unfreed_prisoner.misc		
 constant	-::k_replacement_count	src/game/town_drawing.cpp	-		
 constant	k_academy_order	src/game/town_drawing.cpp	-		
 constant	k_asylum_order	src/game/town_drawing.cpp	-		
@@ -8845,7 +8845,7 @@ member	t_full_terrain_type::m_type	include/game/full_terrain_type.h	get_type
 member	t_function_handler::m_function	include/game/function_handler.h	-		
 member	t_function_handler_2::m_function	include/game/function_handler.h	-		
 member	t_function_handler_3::m_function	include/game/function_handler.h	-		
-member	t_game_application::m_arguments	include/game/game_application.h	-		
+member	t_game_application::m_command_line_arguments_map	include/game/game_application.h	get_command_line_arguments_map		
 member	t_gateway_base::m_name	include/game/gateway_base.h	get_name		
 member	t_global_placed_event::m_name	include/game/global_event.h	get_name		
 member	t_global_player_filtered_event::m_computer_players	include/game/global_event.h	-		
@@ -9426,7 +9426,7 @@ member	t_new_map_options_dialog::m_guard_text	include/game/new_map_options_dialo
 member	t_new_map_options_dialog::m_guards_move	include/game/new_map_options_dialog.h	get_guards_move		
 member	t_new_map_options_dialog::m_header	include/game/new_map_options_dialog.h	-		
 member	t_new_map_options_dialog::m_names	include/game/new_map_options_dialog.h	-		
-member	t_new_map_options_dialog::m_setups	include/game/new_map_options_dialog.h	-		
+member	t_new_map_options_dialog::m_player_setup	include/game/new_map_options_dialog.h	get_player_setup		
 member	t_new_map_options_dialog::m_team_numbers	include/game/new_map_options_dialog.h	-		
 member	t_new_map_options_dialog::m_turn_duration_index	include/game/new_map_options_dialog.h	-		
 member	t_new_map_options_dialog::m_unknown_108	include/game/new_map_options_dialog.h	-		

@@ -76,8 +76,8 @@ device for the inliner	src/game/town.cpp	has_seminary_skills = false;	Chosen for
 device for the inliner	src/game/town.cpp	has_university_skills = false;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	needs_skills = !has_*_skills;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	m_school_skills = *_skills;	Chosen for the match, not proven: the note above the function has the cost.
-device for the inliner	src/game/town.cpp	m_prisoners.clear();	Chosen for the match, not proven: the note above the function has the cost.
-device for the inliner	src/game/town.cpp	m_treasury_income = *;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_prisoner_list.clear();	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	m_last_treasury_bonus = *;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	m_mana_vortex_delay = *;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	m_building_delay = *;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town_window.cpp	t_screen_point*position;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -541,7 +541,7 @@ bare number:in code	src/game/dialog_combat_results.cpp	add_text(text, "combat_re
 bare number:in code	src/game/scenario_info_window.cpp	set_text("map_description", *, 18, true);	The height of the font.
 bare number:in code	src/game/main_menu.cpp	font_size = *	The height of the font, by the width of the screen.
 bare number:in code	src/game/dialog_magic_gem.cpp	*[236]);	What the gem of the case gives; the comment above says what is wrong with the 3.
-bare number:in code	src/game/dialog_network_join.cpp	area->set_value([3-6]);	The row, as in the line below it.
+bare number:in code	src/game/dialog_network_join.cpp	area->set_index([3-6]);	The row, as in the line below it.
 bare number:in code	src/game/dialog_network_join.cpp	*rand() % 5, *	One of the five difficulties, until the game of the row is known.
 bare number:in code	src/game/dialog_options_base.cpp	*new t_scrollbar(*, 0, 100, false);	A percentage.
 bare number:in code	src/game/dialog_save_game.cpp	&& get_file_name().length() <= 255)	The longest name that Windows takes.

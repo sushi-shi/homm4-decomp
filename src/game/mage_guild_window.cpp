@@ -43,7 +43,7 @@ namespace
 }
 
 DATA_AT(0x00abe008)
-static t_bitmap_group_cache const k_mage_guild_bitmaps("dialog.mage_guild.book");
+static t_bitmap_group_cache const k_book_bitmaps("dialog.mage_guild.book");
 DATA_AT(0x00abe000)
 extern t_bitmap_group_cache const k_frame_bitmaps("icons.spellbook_frames");
 
@@ -80,7 +80,7 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	m_current_page = 0;
 	m_town = town;
 	m_army = army;
-	m_bitmaps = k_mage_guild_bitmaps.get();
+	m_bitmaps = k_book_bitmaps.get();
 	m_frame_bitmaps = k_frame_bitmaps.get();
 
 	t_screen_point origin(0, 0);

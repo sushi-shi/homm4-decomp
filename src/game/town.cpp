@@ -1723,9 +1723,9 @@ bool create_nearby_army_with_hero(t_army_array* armies, t_adventure_map* map, t_
 }
 
 DATA_AT(0x00acfae8)
-static t_external_string const k_free_prisoner("town_free_prisoner.misc");
+static t_external_string const k_free_prisoner_text("town_free_prisoner.misc");
 DATA_AT(0x00acfad0)
-static t_external_string const k_unfreed_prisoner("town_unfreed_prisoner.misc");
+static t_external_string const k_unfreed_prisoner_text("town_unfreed_prisoner.misc");
 DATA_AT(0x00acfab8)
 static t_external_string const k_unfreed_prisoner_separator("town_unfreed_prisoner_separator.misc");
 
@@ -1828,14 +1828,14 @@ void t_town::free_prisoners()
 		if (some_freed)
 		{
 			freed_message.add_keyword("%town_name", get_name());
-			text = freed_message(k_free_prisoner);
+			text = freed_message(k_free_prisoner_text);
 		}
 		if (some_unfreed)
 		{
 			if (!text.empty())
 				text += k_unfreed_prisoner_separator;
 			unfreed.add_keyword("%town_name", get_name());
-			text += unfreed(k_unfreed_prisoner);
+			text += unfreed(k_unfreed_prisoner_text);
 		}
 		dialog = new t_basic_dialog(NULL);
 		dialog->set_text(text);

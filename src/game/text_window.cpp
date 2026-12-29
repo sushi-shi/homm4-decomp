@@ -247,14 +247,14 @@ void t_text_window::set_text(std::string const& text)
 VA(0x008868a0, 0x208)
 void t_text_window::set_wrapped_text(t_string_vector const& text, int width)
 {
-	std::vector<std::string>::const_iterator ptr;
+	std::vector<std::string>::const_iterator row;
 
 	m_wrapped_text = text;
 	m_text_width = width;
 	m_text.erase();
-	for (ptr = text.begin(); ptr != text.end(); ++ptr)
+	for (row = text.begin(); row != text.end(); ++row)
 	{
-		m_text += *ptr;
+		m_text += *row;
 		m_text += "\n";
 	}
 	invalidate();
@@ -299,12 +299,12 @@ t_screen_point t_text_window::get_row_start(int row) const
 		width = m_font->get_width(m_wrapped_text[row].c_str());
 	switch (m_justification)
 	{
-		case k_justify_center:
-			result.x = (rect.width() - width) / 2;
-			break;
-		case k_justify_right:
-			result.x = rect.width() - width;
-			break;
+	case k_justify_center:
+		result.x = (rect.width() - width) / 2;
+		break;
+	case k_justify_right:
+		result.x = rect.width() - width;
+		break;
 	}
 	return result;
 }
@@ -349,12 +349,12 @@ void t_text_window::paint(t_paint_surface& surface)
 	{
 		switch (m_justification)
 		{
-			case k_justify_center:
-				point.x = origin.x + (width - m_font->get_width(m_wrapped_text[i].c_str())) / 2;
-				break;
-			case k_justify_right:
-				point.x = origin.x + width - m_font->get_width(m_wrapped_text[i].c_str());
-				break;
+		case k_justify_center:
+			point.x = origin.x + (width - m_font->get_width(m_wrapped_text[i].c_str())) / 2;
+			break;
+		case k_justify_right:
+			point.x = origin.x + width - m_font->get_width(m_wrapped_text[i].c_str());
+			break;
 		}
 		if (point.x < origin.x)
 			point.x = origin.x;

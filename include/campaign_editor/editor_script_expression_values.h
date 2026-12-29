@@ -49,23 +49,16 @@ template <t_script_numeric_expression_type t_type>
 class t_editor_script_simple_numeric_expression : public t_editor_script_numeric_expression_subtype_base<t_type>
 {
 public:
-	t_editor_script_simple_numeric_expression();
-	t_editor_script_simple_numeric_expression(std::streambuf& stream, int version);
+	t_editor_script_simple_numeric_expression()
+	{
+	}
+	t_editor_script_simple_numeric_expression(std::streambuf& stream, int version)
+	{
+	}
 
 protected:
 	virtual bool write_data(std::streambuf& stream) const;
 }; // SIZE(t_editor_script_simple_numeric_expression, 0x4)
-
-template <t_script_numeric_expression_type t_type>
-t_editor_script_simple_numeric_expression<t_type>::t_editor_script_simple_numeric_expression()
-{
-}
-
-template <t_script_numeric_expression_type t_type>
-t_editor_script_simple_numeric_expression<t_type>::t_editor_script_simple_numeric_expression(std::streambuf& stream,
-                                                                                             int version)
-{
-}
 
 template <t_script_numeric_expression_type t_type>
 bool t_editor_script_simple_numeric_expression<t_type>::write_data(std::streambuf& stream) const
@@ -128,7 +121,8 @@ private:
 }; // SIZE(t_editor_script_targeted_numeric_expression, 0x8)
 
 template <t_script_numeric_expression_type t_type, class t_target>
-t_editor_script_targeted_numeric_expression<t_type, t_target>::t_editor_script_targeted_numeric_expression(t_target target)
+t_editor_script_targeted_numeric_expression<t_type, t_target>::t_editor_script_targeted_numeric_expression(
+	t_target target)
 	: m_target(target)
 {
 }
@@ -148,7 +142,8 @@ bool t_editor_script_targeted_numeric_expression<t_type, t_target>::write_data(s
 }
 
 template <t_script_numeric_expression_type t_type, class t_target>
-t_editor_script_targeted_numeric_expression<t_type, t_target>::t_editor_script_targeted_numeric_expression(std::streambuf& stream, int version)
+t_editor_script_targeted_numeric_expression<t_type, t_target>::t_editor_script_targeted_numeric_expression(
+	std::streambuf& stream, int version)
 {
 	try
 	{
@@ -516,13 +511,15 @@ private:
 }; // SIZE(t_editor_script_simple_player_boolean_expression, 0x8)
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_simple_player_boolean_expression<t_type>::t_editor_script_simple_player_boolean_expression(t_script_player_target target)
+t_editor_script_simple_player_boolean_expression<t_type>::t_editor_script_simple_player_boolean_expression(
+	t_script_player_target target)
 	: m_target(target)
 {
 }
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_simple_player_boolean_expression<t_type>::t_editor_script_simple_player_boolean_expression(std::streambuf& stream, int version)
+t_editor_script_simple_player_boolean_expression<t_type>::t_editor_script_simple_player_boolean_expression(
+	std::streambuf& stream, int version)
 {
 	try
 	{
@@ -593,7 +590,8 @@ private:
 }; // SIZE(t_editor_script_specific_hero_boolean_expression, 0x14)
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_specific_hero_boolean_expression<t_type>::t_editor_script_specific_hero_boolean_expression(std::string const& hero_name)
+t_editor_script_specific_hero_boolean_expression<t_type>::t_editor_script_specific_hero_boolean_expression(
+	std::string const& hero_name)
 	: m_hero_name(hero_name)
 {
 }
@@ -632,7 +630,8 @@ bool t_editor_script_specific_hero_boolean_expression<t_type>::write_data(std::s
 }
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_specific_hero_boolean_expression<t_type>::t_editor_script_specific_hero_boolean_expression(std::streambuf& stream, int version)
+t_editor_script_specific_hero_boolean_expression<t_type>::t_editor_script_specific_hero_boolean_expression(
+	std::streambuf& stream, int version)
 {
 	if (!read_string16(stream, m_hero_name) || m_hero_name.empty())
 		throw t_failed_to_read_expression();
@@ -689,14 +688,15 @@ private:
 }; // SIZE(t_editor_script_targeted_specific_hero_boolean_expression, 0x18)
 
 template <t_script_boolean_expression_type t_type, class t_target>
-t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::t_editor_script_targeted_specific_hero_boolean_expression(t_target target,
-                                                                                                                                       std::string const& hero_name)
+t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::t_editor_script_targeted_specific_hero_boolean_expression(
+	t_target target, std::string const& hero_name)
 	: m_target(target), m_hero_name(hero_name)
 {
 }
 
 template <t_script_boolean_expression_type t_type, class t_target>
-void t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::export_text(std::ostream& stream) const
+void t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::export_text(
+	std::ostream& stream) const
 {
 	::export_text(stream, m_hero_name);
 }
@@ -723,7 +723,8 @@ void t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>
 }
 
 template <t_script_boolean_expression_type t_type, class t_target>
-bool t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::write_data(std::streambuf& stream) const
+bool t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::write_data(
+	std::streambuf& stream) const
 {
 	try
 	{
@@ -739,7 +740,8 @@ bool t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>
 }
 
 template <t_script_boolean_expression_type t_type, class t_target>
-t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::t_editor_script_targeted_specific_hero_boolean_expression(std::streambuf& stream, int version)
+t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::t_editor_script_targeted_specific_hero_boolean_expression(
+	std::streambuf& stream, int version)
 {
 	try
 	{
@@ -801,8 +803,8 @@ private:
 }; // SIZE(t_editor_script_targeted_alignment_boolean_expression, 0xc)
 
 template <t_script_boolean_expression_type t_type, class t_target>
-t_editor_script_targeted_alignment_boolean_expression<t_type, t_target>::t_editor_script_targeted_alignment_boolean_expression(t_target target,
-                                                                                                                               t_town_type alignment)
+t_editor_script_targeted_alignment_boolean_expression<t_type, t_target>::t_editor_script_targeted_alignment_boolean_expression(
+	t_target target, t_town_type alignment)
 	: m_target(target), m_alignment(alignment)
 {
 }
@@ -823,7 +825,8 @@ bool t_editor_script_targeted_alignment_boolean_expression<t_type, t_target>::wr
 }
 
 template <t_script_boolean_expression_type t_type, class t_target>
-t_editor_script_targeted_alignment_boolean_expression<t_type, t_target>::t_editor_script_targeted_alignment_boolean_expression(std::streambuf& stream, int version)
+t_editor_script_targeted_alignment_boolean_expression<t_type, t_target>::t_editor_script_targeted_alignment_boolean_expression(
+	std::streambuf& stream, int version)
 {
 	try
 	{

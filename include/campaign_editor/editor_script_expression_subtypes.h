@@ -59,14 +59,15 @@ private:
 }; // SIZE(t_editor_script_binary_expression, 0x8)
 
 template <class t_subexpression>
-t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(std::auto_ptr<t_subexpression> left_subexpression,
-                                                                                      std::auto_ptr<t_subexpression> right_subexpression)
+t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(
+	std::auto_ptr<t_subexpression> left_subexpression, std::auto_ptr<t_subexpression> right_subexpression)
 	: m_left_subexpression(left_subexpression), m_right_subexpression(right_subexpression)
 {
 }
 
 template <class t_subexpression>
-t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(t_editor_script_binary_expression const& other)
+t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(
+	t_editor_script_binary_expression const& other)
 	: m_left_subexpression(other.m_left_subexpression->clone()),
 	  m_right_subexpression(other.m_right_subexpression->clone())
 {
@@ -99,7 +100,8 @@ bool t_editor_script_binary_expression<t_subexpression>::write_operands(std::str
 }
 
 template <class t_subexpression>
-t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(std::streambuf& stream, int version)
+t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(
+	std::streambuf& stream, int version)
 {
 	m_left_subexpression = t_subexpression::read(stream, version);
 	if (m_left_subexpression.get() == NULL)
@@ -139,7 +141,8 @@ private:
 }; // SIZE(t_editor_script_unary_expression, 0x4)
 
 template <class t_subexpression>
-t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_expression(std::auto_ptr<t_subexpression> subexpression)
+t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_expression(
+	std::auto_ptr<t_subexpression> subexpression)
 	: m_subexpression(subexpression)
 {
 }
@@ -153,7 +156,8 @@ t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_express
 }
 
 template <class t_subexpression>
-t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_expression(t_editor_script_unary_expression const& other)
+t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_expression(
+	t_editor_script_unary_expression const& other)
 	: m_subexpression(other.m_subexpression->clone())
 {
 }
@@ -183,8 +187,8 @@ protected:
 }; // SIZE(t_editor_script_binary_arithmetic_expression, 0xc)
 
 template <t_script_numeric_expression_type t_type>
-t_editor_script_binary_arithmetic_expression<t_type>::t_editor_script_binary_arithmetic_expression(std::auto_ptr<t_editor_script_numeric_expression> left,
-                                                                                                   std::auto_ptr<t_editor_script_numeric_expression> right)
+t_editor_script_binary_arithmetic_expression<t_type>::t_editor_script_binary_arithmetic_expression(
+	std::auto_ptr<t_editor_script_numeric_expression> left, std::auto_ptr<t_editor_script_numeric_expression> right)
 	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(left, right)
 {
 }
@@ -226,7 +230,8 @@ bool t_editor_script_binary_arithmetic_expression<t_type>::write_data(std::strea
 }
 
 template <t_script_numeric_expression_type t_type>
-t_editor_script_binary_arithmetic_expression<t_type>::t_editor_script_binary_arithmetic_expression(std::streambuf& stream, int version)
+t_editor_script_binary_arithmetic_expression<t_type>::t_editor_script_binary_arithmetic_expression(
+	std::streambuf& stream, int version)
 	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(stream, version)
 {
 }
@@ -239,12 +244,15 @@ public:
 	                                    std::auto_ptr<t_editor_script_numeric_expression> right);
 	t_editor_script_additive_expression(std::streambuf& stream, int version);
 
-	virtual bool is_additive() const;
+	virtual bool is_additive() const
+	{
+		return true;
+	}
 }; // SIZE(t_editor_script_additive_expression, 0xc)
 
 template <t_script_numeric_expression_type t_type>
-t_editor_script_additive_expression<t_type>::t_editor_script_additive_expression(std::auto_ptr<t_editor_script_numeric_expression> left,
-                                                                                 std::auto_ptr<t_editor_script_numeric_expression> right)
+t_editor_script_additive_expression<t_type>::t_editor_script_additive_expression(
+	std::auto_ptr<t_editor_script_numeric_expression> left, std::auto_ptr<t_editor_script_numeric_expression> right)
 	: t_editor_script_binary_arithmetic_expression<t_type>(left, right)
 {
 }
@@ -253,12 +261,6 @@ template <t_script_numeric_expression_type t_type>
 t_editor_script_additive_expression<t_type>::t_editor_script_additive_expression(std::streambuf& stream, int version)
 	: t_editor_script_binary_arithmetic_expression<t_type>(stream, version)
 {
-}
-
-template <t_script_numeric_expression_type t_type>
-bool t_editor_script_additive_expression<t_type>::is_additive() const
-{
-	return true;
 }
 
 std::string get_description(t_editor_script_additive_expression<k_script_numeric_minus> const& expression);
@@ -284,12 +286,15 @@ public:
 	                                          std::auto_ptr<t_editor_script_numeric_expression> right);
 	t_editor_script_multiplicative_expression(std::streambuf& stream, int version);
 
-	virtual bool is_multiplicative() const;
+	virtual bool is_multiplicative() const
+	{
+		return true;
+	}
 }; // SIZE(t_editor_script_multiplicative_expression, 0xc)
 
 template <t_script_numeric_expression_type t_type>
-t_editor_script_multiplicative_expression<t_type>::t_editor_script_multiplicative_expression(std::auto_ptr<t_editor_script_numeric_expression> left,
-                                                                                             std::auto_ptr<t_editor_script_numeric_expression> right)
+t_editor_script_multiplicative_expression<t_type>::t_editor_script_multiplicative_expression(
+	std::auto_ptr<t_editor_script_numeric_expression> left, std::auto_ptr<t_editor_script_numeric_expression> right)
 	: t_editor_script_binary_arithmetic_expression<t_type>(left, right)
 {
 }
@@ -299,12 +304,6 @@ t_editor_script_multiplicative_expression<t_type>::t_editor_script_multiplicativ
                                                                                              int version)
 	: t_editor_script_binary_arithmetic_expression<t_type>(stream, version)
 {
-}
-
-template <t_script_numeric_expression_type t_type>
-bool t_editor_script_multiplicative_expression<t_type>::is_multiplicative() const
-{
-	return true;
 }
 
 std::string get_description(t_editor_script_multiplicative_expression<k_script_numeric_divided_by> const& expression);
@@ -346,7 +345,8 @@ protected:
 }; // SIZE(t_editor_script_unary_arithmetic_expression, 0x8)
 
 template <t_script_numeric_expression_type t_type>
-t_editor_script_unary_arithmetic_expression<t_type>::t_editor_script_unary_arithmetic_expression(std::auto_ptr<t_editor_script_numeric_expression> operand)
+t_editor_script_unary_arithmetic_expression<t_type>::t_editor_script_unary_arithmetic_expression(
+	std::auto_ptr<t_editor_script_numeric_expression> operand)
 	: t_editor_script_unary_expression<t_editor_script_numeric_expression>(operand)
 {
 }
@@ -445,15 +445,18 @@ public:
 	virtual void export_text(std::ostream& stream) const;
 	virtual bool has_text() const;
 	virtual void import_text(std::istream& stream);
-	virtual bool is_binary_logical() const;
+	virtual bool is_binary_logical() const
+	{
+		return true;
+	}
 
 protected:
 	virtual bool write_data(std::streambuf& stream) const;
 }; // SIZE(t_editor_script_binary_logical_expression, 0xc)
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_binary_logical_expression<t_type>::t_editor_script_binary_logical_expression(std::auto_ptr<t_editor_script_boolean_expression> left,
-                                                                                             std::auto_ptr<t_editor_script_boolean_expression> right)
+t_editor_script_binary_logical_expression<t_type>::t_editor_script_binary_logical_expression(
+	std::auto_ptr<t_editor_script_boolean_expression> left, std::auto_ptr<t_editor_script_boolean_expression> right)
 	: t_editor_script_binary_expression<t_editor_script_boolean_expression>(left, right)
 {
 }
@@ -489,19 +492,14 @@ void t_editor_script_binary_logical_expression<t_type>::import_text(std::istream
 }
 
 template <t_script_boolean_expression_type t_type>
-bool t_editor_script_binary_logical_expression<t_type>::is_binary_logical() const
-{
-	return true;
-}
-
-template <t_script_boolean_expression_type t_type>
 bool t_editor_script_binary_logical_expression<t_type>::write_data(std::streambuf& stream) const
 {
 	return write_operands(stream);
 }
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_binary_logical_expression<t_type>::t_editor_script_binary_logical_expression(std::streambuf& stream, int version)
+t_editor_script_binary_logical_expression<t_type>::t_editor_script_binary_logical_expression(
+	std::streambuf& stream, int version)
 	: t_editor_script_binary_expression<t_editor_script_boolean_expression>(stream, version)
 {
 }
@@ -539,8 +537,8 @@ protected:
 }; // SIZE(t_editor_script_relational_expression, 0xc)
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_relational_expression<t_type>::t_editor_script_relational_expression(std::auto_ptr<t_editor_script_numeric_expression> left,
-                                                                                     std::auto_ptr<t_editor_script_numeric_expression> right)
+t_editor_script_relational_expression<t_type>::t_editor_script_relational_expression(
+	std::auto_ptr<t_editor_script_numeric_expression> left, std::auto_ptr<t_editor_script_numeric_expression> right)
 	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(left, right)
 {
 }
@@ -582,7 +580,8 @@ bool t_editor_script_relational_expression<t_type>::write_data(std::streambuf& s
 }
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_relational_expression<t_type>::t_editor_script_relational_expression(std::streambuf& stream, int version)
+t_editor_script_relational_expression<t_type>::t_editor_script_relational_expression(
+	std::streambuf& stream, int version)
 	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(stream, version)
 {
 }
@@ -640,13 +639,15 @@ protected:
 }; // SIZE(t_editor_script_unary_logical_expression, 0x8)
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_unary_logical_expression<t_type>::t_editor_script_unary_logical_expression(std::auto_ptr<t_editor_script_boolean_expression> operand)
+t_editor_script_unary_logical_expression<t_type>::t_editor_script_unary_logical_expression(
+	std::auto_ptr<t_editor_script_boolean_expression> operand)
 	: t_editor_script_unary_expression<t_editor_script_boolean_expression>(operand)
 {
 }
 
 template <t_script_boolean_expression_type t_type>
-t_editor_script_unary_logical_expression<t_type>::t_editor_script_unary_logical_expression(std::streambuf& stream, int version)
+t_editor_script_unary_logical_expression<t_type>::t_editor_script_unary_logical_expression(
+	std::streambuf& stream, int version)
 	: t_editor_script_unary_expression<t_editor_script_boolean_expression>(stream, version)
 {
 }

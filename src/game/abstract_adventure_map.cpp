@@ -1196,7 +1196,7 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 		std::fill(vertex_is_used.begin(), vertex_is_used.end(), false);
 
 		std::vector<bool>::iterator column_vertex = vertex_is_used.begin();
-		t_map_point_2d                       cell;
+		t_map_point_2d              cell;
 
 		// The corners stand column by column, size.row + 1 in each. A cell has four of them:
 		//
@@ -1222,7 +1222,7 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 		}
 
 		std::vector<bool>::iterator vertex = vertex_is_used.begin();
-		t_map_point_2d                       vertex_point;
+		t_map_point_2d              vertex_point;
 
 		for (vertex_point.column = point.column; vertex_point.column <= point.column + size.column; vertex_point.column++)
 		{

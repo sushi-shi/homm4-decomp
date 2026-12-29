@@ -1,10 +1,11 @@
 # The objects of campaign_editor.exe (Complete 3.0) in the order of the link, in the form of the game's table. A unit owns
 # every address from its start to the next start. The editor's own objects stand in the order of their names, as the game's do.
 #
-# basis  name   one of the 102 units that the editor shares with the game: ordinary functions of it are known
+# basis  name   one of the units that the editor shares with the game: ordinary functions of it are known
 #        class  a class of its unnamed namespace names the file (C:\Work\campaign_editor\<unit>.cpp in the type information)
 #        ours   our name, after the main class of the object (without t_), where it stands in the alphabet between its neighbours;
 #               campaign_editor_strings after what it holds
+#        data   the game object whose data stand here between the data of its neighbours
 #        order  a unit of the game that fits between the neighbours in the alphabet, and little else: a guess
 #        -      nothing names it: unit_<rva>
 #        lib    a library behind the editor's objects; see library-zones.tsv and docs/reference/editor-libraries.md
@@ -45,7 +46,7 @@ adv_object_palette_window	0x33120	-	class
 adv_object_strings	0x360d0	-	name
 adv_object_type	0x3b290	-	name
 ai_data_property_page	0x4e400	-	ours
-unit_4e730	0x4e730	-	-
+alignment_relationship	0x4e730	-	order
 animation	0x4e750	-	name
 army_troops_dialog	0x4ec60	-	class
 artifact_ai_importance_map	0x507f0	-	name
@@ -72,7 +73,7 @@ campaign_position_choice	0x8e090	-	name
 campaign_view	0x8efd0	-	class
 capitalize	0x92660	-	ours
 child_frame	0x928a0	-	ours
-unit_92e30	0x92e30	-	-
+circle_calculator	0x92e30	-	data
 clip_list	0x92e50	-	name
 unit_94d10	0x94d10	-	-
 unit_94d30	0x94d30	-	-
@@ -80,6 +81,7 @@ unit_94d50	0x94d50	-	-
 complex_scriptable_event_category	0x94d70	-	ours
 compressed_filter	0x94db0	-	name
 compute_crc	0x966e0	-	ours
+conservatory_spell_counts	0x96700	-	data
 convert_16_bit	0x96720	-	name
 convert_newlines	0x96ca0	-	ours
 create_default_army	0x97210	-	class
@@ -92,7 +94,7 @@ creature_type	0xd1fc0	-	name
 data_lock	0xd2320	-	name
 debug_message	0xd23a0	-	name
 default_heroes	0xd2aa0	-	name
-unit_d5e30	0xd5e30	-	-
+default_obelisk_rewards	0xd5e30	-	data
 dialog_template_data	0xd5e50	-	ours
 dib_section	0xd9b20	-	name
 direction	0xd9be0	-	name

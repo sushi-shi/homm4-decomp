@@ -2059,7 +2059,7 @@ rva	size	kind	name	unit	evidence
 0x4e560	0x1e	function	??_Gt_ai_data_property_page@@UAEPAXI@Z	-	referent
 0x4e580	0x7c	function	??1t_ai_data_property_page@@UAE@XZ	-	body
 0x4e710	0x20	function	_$E223	ai_data_property_page	body
-0x4e730	0x20	function	_$E217	unit_4e730	body
+0x4e730	0x20	function	_$E19	alignment_relationship	body
 0x4e750	0x3f	function	??0t_animation_24@@QAE@XZ	-	body
 0x4e790	0x379	function	?read@t_animation_24@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	-	body
 0x4eb10	0xcb	function	??0t_animation@@QAE@ABVt_animation_24@@@Z	-	body
@@ -4011,7 +4011,7 @@ rva	size	kind	name	unit	evidence
 0x92a40	0x15a	function	??0?$t_constructor_failure@Vt_child_frame@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
 0x92df0	0x20	function	_$E267	child_frame	referent
 0x92e10	0x20	function	_$E273	child_frame	referent
-0x92e30	0x20	function	_$E217	unit_92e30	body
+0x92e30	0x20	function	_$E22	circle_calculator	body
 0x92e50	0xee	function	?get_global_free_rect_list@@YI?AV?$t_counted_ptr@Vt_rect_list_cache@@@@XZ	-	body
 0x92f40	0xa	function	_$E15	clip_list	referent
 0x92f50	0x1e	function	??_Gt_rect_list_cache@@UAEPAXI@Z	-	name
@@ -4069,7 +4069,7 @@ rva	size	kind	name	unit	evidence
 0x963d0	0x253	function	?underflow_compress@t_inflate_filter@@AAEHXZ	-	body
 0x96630	0x82	function	?must_get_char@t_inflate_filter@@AAEHXZ	-	body
 0x966c0	0x20	function	_$E19	compressed_filter	body
-0x96700	0x20	function	_$E217	compute_crc	body
+0x96700	0x20	function	_$E19	conservatory_spell_counts	body
 0x96720	0x227	function	?set_pixel_masks@@YIXGGG@Z	-	body
 0x96950	0xa	function	?instance@?1??get_pixel_mask_viewer_ptrs@?%c:\work\campaign_editor\convert_16_bit.cpp@@YIAAV?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@XZ@$AV2@A	-	referent
 0x96960	0xa5	function	??0t_pixel_mask_viewer@@QAE@XZ	-	body
@@ -6538,7 +6538,7 @@ rva	size	kind	name	unit	evidence
 0xd5c80	0x20	function	_$E38	default_heroes	body
 0xd5ca0	0x140	function	?_Sort@std@@YIXPAH0Vt_sort_biography@?%c:\work\campaign_editor\default_heroes.cpp@@0@Z	-	body
 0xd5de0	0x44	function	?_Unguarded_insert@std@@YIXPAHHVt_sort_biography@?%c:\work\campaign_editor\default_heroes.cpp@@@Z	-	body
-0xd5e30	0x20	function	_$E217	unit_d5e30	body
+0xd5e30	0x20	function	_$E19	default_obelisk_rewards	body
 0xd6110	0xe4	function	??Ct_string_table_const_iterator@@QBE?AVt_pointer@0@XZ	-	body
 0xd6200	0x185	function	??Dt_string_table_const_iterator@@QBE?BU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@XZ	-	body
 0xd6390	0x6d	function	??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@QAE@XZ	-	body

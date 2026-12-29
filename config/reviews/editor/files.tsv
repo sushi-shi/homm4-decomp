@@ -214,3 +214,5 @@ include/campaign_editor/convert_newlines.h	0	0		6fad1e451343ffa8163153bf82c3bfa3
 src/campaign_editor/convert_newlines.cpp	2	0		e7533a1ec84d3b2b69aa6785ae0f765e3a0d9b7f7d309a403b723422cdd0b942
 include/campaign_editor/dialog_template_data.h	4	1		aade6557c0337c6f5a7c6505f0a79a28e8f1514da81466d7a7a2faa624e68e87
 src/campaign_editor/dialog_template_data.cpp	34	9	Two helper boundaries, five braces and two loop tests inferred	b58d9b95756de008ce3c21f11e602ed6ccce03bb162bccfc20cc488904a78d7e
+src/campaign_editor/compute_crc.cpp	2	0		c1bdb6bb8c5db31a2e13f2d289cc4bf36f4ddb579e171f7c83dd79674e30847f
+include/campaign_editor/compute_crc.h	0	0		96622f64e8b482079cf4d7bfe97aa4fc4ecec465bd64d74c3baa946e17562288

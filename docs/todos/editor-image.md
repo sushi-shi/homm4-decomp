@@ -35,15 +35,26 @@ and of its cache at `0x0041a140`. The destructors for the table in `adv_object_s
 extend through the thunk at `0x0043b280`. The shrine properties start `adv_object_type`
 at `0x0043b290`.
 
-The two CRC functions lead into their own `ctype<wchar_t>::id` initializer at `0x00496700`.
-The compiler emits one for each of the surrounding objects too. Twelve other objects
-named `unit_<rva>` have just this initializer in the image. All 32 bytes agree with the
+Four more files now come from the game. Compare the addresses of their data and their neighbours as well as their code.
+
+- `circle_calculator` fits between `child_frame` and `clip_list`. All 11,544 bytes of the game's constant section occur
+  together at `0x007245d8`. The obstacle brush uses the offsets eight bytes in, then the two ring tables.
+- The twelve default obelisk rewards at `0x00732ad8` follow `default_heroes`. Its own initializer is at `0x004d5c80`.
+  The next one, `0x004d5e30`, fits `default_obelisk_rewards` before `dialog_template_data`.
+- The conservatory dialog reads the five spell counts at `0x007273a8`. They stand between the data of `compressed_filter`
+  and `convert_16_bit`. There is only one initializer of `ctype<wchar_t>::id` there, at `0x00496700`. The shared file
+  emits it. The two wrappers of `crc32` use just the C interface of zlib. The initializer alone cannot tell which file
+  included `<string>`. The same bytes also appear in `configuration` in the game.
+- `hero_class_properties` refers to `get_alignment_relationship` from a hiring routine that the editor never uses. Only
+  the initializer fits at `0x0044e730`. Its position between `ai_data_property_page` and `animation` supports this file
+  without proving its name.
+
+Nine objects named `unit_<rva>` still have just this initializer in the image. All 32 bytes agree with the
 one at `0x00637940` in `stdafx`, allowing for the distance of the call to `atexit`.
 They share the guard at `0x0085afe0` and the exit function at `0x00555d40`. Each has
 its own entry in the initializer table. The manifest compiles the single include in
 `stdafx.cpp` once for each object. Their original filenames and any discarded code
-are unknown. In particular `default_heroes` already has its own copy at `0x004d5c80`,
-so the one at `0x004d5e30` belongs to the next object.
+are unknown.
 
 The last thunk of `main_frame` at `0x005d1890` adjusts the receiver by `0x228` and goes
 to the deleting destructor at `0x005cba90`. The first initializer of `map_renderer`

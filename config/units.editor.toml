@@ -177,6 +177,12 @@ flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0-rtm"
 
 [[unit]]
+unit = "shmaljmp"
+source = "vendor/smartheap-6.01/shmaljmp.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
 unit = "defpool"
 source = "vendor/smartheap-6.01/defpool.c"
 flags = "smartheap_ox_gy_mt"
@@ -191,6 +197,12 @@ compiler = "msvc5.0-rtm"
 [[unit]]
 unit = "info"
 source = "vendor/smartheap-6.01/info.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "defflags"
+source = "vendor/smartheap-6.01/defflags.c"
 flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0-rtm"
 
@@ -215,6 +227,18 @@ compiler = "msvc5.0-rtm"
 [[unit]]
 unit = "pool"
 source = "vendor/smartheap-6.01/pool.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "defsizfs"
+source = "vendor/smartheap-6.01/defsizfs.c"
+flags = "smartheap_ox_gy_mt"
+compiler = "msvc5.0-rtm"
+
+[[unit]]
+unit = "defpagsz"
+source = "vendor/smartheap-6.01/defpagsz.c"
 flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0-rtm"
 
@@ -1752,7 +1776,30 @@ unit = "version"
 source = "src/game/version.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
-# Twelve other objects kept only the ctype<wchar_t>::id initializer. Compile the same
+# Only the ctype initializer survives in the code of these shared objects.
+# The tables and the calls of other units identify the files.
+
+[[unit]]
+unit = "alignment_relationship"
+source = "src/game/alignment_relationship.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "circle_calculator"
+source = "src/game/circle_calculator.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "default_obelisk_rewards"
+source = "src/game/default_obelisk_rewards.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "conservatory_spell_counts"
+source = "src/game/conservatory_spell_counts.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+# Nine other objects kept only the ctype<wchar_t>::id initializer. Compile the same
 # include separately for each. The addresses distinguish them until their names are known.
 # See docs/todos/editor-image.md.
 
@@ -1763,16 +1810,6 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "unit_c3c0"
-source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_4e730"
-source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_92e30"
 source = "src/campaign_editor/stdafx.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
@@ -1788,11 +1825,6 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "unit_94d50"
-source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_d5e30"
 source = "src/campaign_editor/stdafx.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 

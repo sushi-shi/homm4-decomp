@@ -1,4 +1,8 @@
-#include "stdafx.h"
+// These two zlib wrappers need no C++ library headers. The next object supplies
+// the one ctype initializer before convert_16_bit, along with its spell counts.
+#include "va.h"
+
+#include <stddef.h>
 
 #include "compute_crc.h"
 

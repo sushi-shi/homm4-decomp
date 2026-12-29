@@ -1,8 +1,8 @@
 // How a combat ended.
 //
 // Evidence: attacker_lost, attacker_won, defender_lost and defender_won are in the debug map. The
-// numbers are those that t_army::on_combat_end (0x00522e20) tests, and the values are named after the
-// texts that t_combat_results_dialog::create_text shows for them.
+// numbers are those that t_army::on_combat_end (0x00522e20) tests, and the values are named after
+// the texts that t_combat_results_dialog::create_text shows for them.
 #ifndef COMBAT_RESULT_H
 #define COMBAT_RESULT_H
 

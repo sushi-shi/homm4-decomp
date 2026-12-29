@@ -1,7 +1,7 @@
 // A combat in the coliseum of the adventure map.
 //
-// Evidence: new in Complete, whose type information has the class. t_saved_combat::read (0x0080daf0)
-// gives the size, 0xe4 bytes.
+// Evidence: new in Complete, whose type information has the class. t_saved_combat::read
+// (0x0080daf0) gives the size, 0xe4 bytes.
 #ifndef COMBAT_CONTEXT_COLISEUM_H
 #define COMBAT_CONTEXT_COLISEUM_H
 

@@ -59,7 +59,8 @@ t_enter_string_dialog::t_enter_string_dialog(CWnd* parent, std::string const& ti
                                              int value, int minimum, int maximum)
 	: m_can_be_empty(false), m_title(title), m_is_number(true), m_maximum(maximum), m_minimum(minimum)
 {
-	char buffer[100];
+	int const k_value_buffer_size = 100;
+	char      buffer[k_value_buffer_size];
 
 	m_prompt = prompt.c_str();
 	m_text = _itoa(value, buffer, 10);
@@ -93,23 +94,23 @@ BOOL t_enter_string_dialog::OnInitDialog()
 	SetWindowText(m_title.c_str());
 	if (m_is_number)
 		m_text_edit.ModifyStyle(0, ES_NUMBER);
-	UpdateData(true);
-	m_ok_button.EnableWindow(m_can_be_empty || !m_text.IsEmpty());
-	return true;
+	on_text_changed();
+	return TRUE;
 }
 
 VA(0x005be550, 0x30c)
 void t_enter_string_dialog::OnOK()
 {
-	UpdateData(true);
+	UpdateData();
 	if (m_is_number)
 	{
 		int value = atoi(m_text);
 
 		if (value < m_minimum || value > m_maximum)
 		{
-			char minimum[50];
-			char maximum[50];
+			int const k_limit_buffer_size = 50;
+			char      minimum[k_limit_buffer_size];
+			char      maximum[k_limit_buffer_size];
 
 			_itoa(m_minimum, minimum, 10);
 			_itoa(m_maximum, maximum, 10);
@@ -127,7 +128,7 @@ void t_enter_string_dialog::OnOK()
 VA(0x005be860, 0x3e)
 void t_enter_string_dialog::on_text_changed()
 {
-	UpdateData(true);
+	UpdateData();
 	m_ok_button.EnableWindow(m_can_be_empty || !m_text.IsEmpty());
 }
 

@@ -3,6 +3,7 @@
 #include "select_spell.h"
 
 #include "dialog_template_data.h"
+#include "enum_operators.h"
 #include "mfc_control_item_insert_failure.h"
 #include "resource.h"
 #include "spell_properties.h"
@@ -56,7 +57,7 @@ BOOL t_select_spell_dialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 	fill_spell_list();
-	return true;
+	return TRUE;
 }
 
 VA(0x0062bc80, 0x3a)
@@ -75,13 +76,9 @@ void t_select_spell_dialog::on_spell_double_clicked()
 VA(0x0062bcd0, 0x15e)
 void t_select_spell_dialog::fill_spell_list()
 {
-	for (int i = 0; i < k_spell_count; i++)
-	{
-		t_spell spell = static_cast<t_spell>(i);
-
+	for (t_spell spell = k_spell_acid; spell < k_spell_count; enum_incr(spell))
 		if (is_teachable(spell) && m_allowed_spells[spell])
 			insert_item(m_spell_list, get_spell_name(spell), spell);
-	}
 	if (m_spell == k_spell_none)
 		m_spell_list.SetCurSel(0);
 	else

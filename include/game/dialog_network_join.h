@@ -12,6 +12,7 @@
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
+#include "difficulty.h"
 #include "network_address.h"
 #include "network_message_processor.h"
 #include "owned_ptr.h"
@@ -36,7 +37,7 @@ struct t_server_info
 	bool              has_password;
 	int               ping; // in thousandths of a second
 	std::string       description;
-	int               map_difficulty;
+	t_difficulty      map_difficulty;
 	int               id; // a number of the dialog
 	std::string       server_name;
 	std::string       map_name;

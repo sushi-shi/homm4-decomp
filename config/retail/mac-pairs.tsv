@@ -8312,7 +8312,7 @@ mac	rva	name	how
 0x636dc0	-	?get_description@t_network_application_description@@QBEPAU_DPN_APPLICATION_DESC@@XZ	calls
 0x636dd0	0x3a5760	?set_max_players@t_network_application_description@@QAEXH@Z	calls
 0x636de0	0x3a56f0	?set_password@t_network_application_description@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	calls
-0x636e70	0x3a5620	?set_application_data@t_network_application_description@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0H_NH@Z	calls
+0x636e70	0x3a5620	?set_application_data@t_network_application_description@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0W4t_difficulty@@_NH@Z	calls
 0x636f40	0x3a55a0	??0t_network_application_description@@QAE@K@Z	unit
 0x637030	0x3a54a0	??0t_network_application_description@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	calls
 0x637170	0x3a53f0	??0t_network_application_description@@QAE@_N@Z	calls

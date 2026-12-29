@@ -5,6 +5,7 @@
 #include <streambuf>
 #include <string>
 
+#include "difficulty.h"
 #include "external_string.h"
 #include "player_color.h"
 #include "scenario_cut_scene_info.h"
@@ -28,7 +29,7 @@ public:
 	int                       player_count;
 	int                       human_player_count; // the most that can be
 	int                       human_team_count;   // teams that a human can play in
-	int                       difficulty;
+	t_difficulty              difficulty;
 	std::string               victory_condition;
 	std::string               loss_condition;
 	bool                      standard_victory_condition;         // from 25, else true

@@ -1377,7 +1377,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	m_terrain_random_seed = header.terrain_random_seed;
 	m_day = 0;
 	set_map_name(header.name);
-	set_map_difficulty(static_cast<t_difficulty>(header.difficulty));
+	set_map_difficulty(header.difficulty);
 	set_map_description(header.description);
 
 	for (point.level = 0; point.level < header.level_count; point.level++)

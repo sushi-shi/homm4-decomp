@@ -213,7 +213,7 @@ inline t_server_info::t_server_info() // expansion is not set
 
 	players = 0;
 	ping = 0;
-	map_difficulty = 0;
+	map_difficulty = k_difficulty_novice;
 	id = next_id;
 	next_id++;
 	has_password = false;

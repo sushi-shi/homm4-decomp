@@ -240,8 +240,8 @@ public:
 		if (left->is_folder() || right->is_folder())
 			return t_sort_name::operator()(left, right);
 
-		int left_value = get_map_header(*left).difficulty;
-		int right_value = get_map_header(*right).difficulty;
+		t_difficulty left_value = get_map_header(*left).difficulty;
+		t_difficulty right_value = get_map_header(*right).difficulty;
 
 		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}

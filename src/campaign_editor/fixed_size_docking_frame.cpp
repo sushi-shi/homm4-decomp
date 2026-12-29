@@ -17,8 +17,7 @@ t_fixed_size_docking_frame::t_fixed_size_docking_frame(CWnd* parent, char const*
 	                          reinterpret_cast<HBRUSH>(COLOR_3DFACE + 1));
 
 	if (!create(s_class_name, window_name, id, WS_CHILD | WS_VISIBLE | CBRS_LEFT | CBRS_TOOLTIPS | CBRS_SIZE_DYNAMIC,
-	            k_sec_bar_own_borders | k_sec_bar_gripper | k_sec_bar_close_button | k_sec_bar_expand_button,
-	            size, parent))
+	            CBRS_EX_COOL, size, parent))
 		throw t_constructor_failure<t_fixed_size_docking_frame>();
 }
 
@@ -34,7 +33,7 @@ void t_fixed_size_docking_frame::set_client(t_shared_ptr<CWnd> client)
 	{
 		CRect rect;
 
-		calc_client_rect(rect);
+		GetInsideRect(rect);
 		client->MoveWindow(&rect);
 	}
 	m_client = client;
@@ -48,7 +47,7 @@ void t_fixed_size_docking_frame::OnSize(UINT nType, int cx, int cy)
 	{
 		CRect rect;
 
-		calc_client_rect(rect);
+		GetInsideRect(rect);
 		m_client->MoveWindow(&rect);
 	}
 }

@@ -25,13 +25,13 @@ The campaign editor. "Proven" means its own type information, the game's map for
 <!-- names of the editor:start -->
 | Kind | All | Proven | Ours, with a hint | Ours, without | Of ours, judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| functions | 4,340 | 682 | 308 | 3,350 | 0 |
-| classes | 849 | 683 | 12 | 154 | 0 |
-| enumerations | 19 | 0 | 0 | 19 | 0 |
-| values of enumerations | 145 | 0 | 1 | 144 | 0 |
-| constants and tables | 766 | 0 | 475 | 291 | 0 |
+| functions | 4,342 | 693 | 309 | 3,340 | 0 |
+| classes | 848 | 683 | 12 | 153 | 0 |
+| enumerations | 18 | 0 | 0 | 18 | 0 |
+| values of enumerations | 138 | 0 | 1 | 137 | 0 |
+| constants and tables | 715 | 0 | 474 | 241 | 0 |
 | global variables | 42 | 0 | 1 | 41 | 0 |
-| members | 1,971 | 0 | 2 | 1,969 | 0 |
+| members | 1,972 | 0 | 2 | 1,970 | 0 |
 <!-- names of the editor:end -->
 
 ## What the table says

@@ -83,7 +83,7 @@ char const k_last_layout_version_key[] = "last_layout_version";
 char const k_bar_state_key[] = "bar_state";
 
 // The buttons of the toolbar that are boxes.
-SECButtonInfo const k_button_infos[] = {
+SECBtnMapEntry const k_button_infos[] = {
     {RUNTIME_CLASS(SECComboBtn), ID_TOOLS_PLAYER, 0x30000000, IDC_CHOICE_PLAYER, CBS_DROPDOWNLIST | WS_VSCROLL,
      150, 40, 450, 0},
     {RUNTIME_CLASS(SECComboBtn), ID_EDIT_FIND_OBJECT_TYPE, 0x30000000, IDC_FIND_OBJECT_TYPE,
@@ -172,10 +172,10 @@ t_main_frame::t_main_frame(UINT id, std::string const& directory)
 {
 	fill_object_names();
 	m_owned_tool_bar_manager.reset(new SECToolBarManager(this));
-	m_tool_bar_manager = m_owned_tool_bar_manager.get();
+	m_pControlBarManager = m_owned_tool_bar_manager.get();
 	m_owned_menu_bar.reset(new SECMDIMenuBar);
-	m_menu_bar = m_owned_menu_bar.get();
-	set_menu_bar_options(TRUE, TRUE);
+	m_pMenuBar = m_owned_menu_bar.get();
+	EnableBmpMenus(TRUE, TRUE);
 	if (!LoadFrame(id, WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, NULL, NULL))
 		throw t_constructor_failure<t_main_frame>("");
 	t_map_window::add_static_state_viewer(this);
@@ -263,8 +263,8 @@ inline void t_main_frame::remove_second_expansion_buttons()
 		{
 			int index;
 
-			while ((index = bar->find_button(k_second_expansion_commands[i])) >= 0)
-				bar->remove_button(index);
+			while ((index = bar->CommandToIndex(k_second_expansion_commands[i])) >= 0)
+				bar->RemoveButton(index);
 		}
 	}
 }
@@ -282,14 +282,14 @@ int t_main_frame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	try
 	{
 		m_is_minimized = IsIconic() != 0;
-		m_owned_tool_bar_manager->set_button_infos(k_button_infos);
-		if (!m_owned_tool_bar_manager->load_pictures(IDR_MAINFRAME, IDR_MAINFRAME))
+		m_owned_tool_bar_manager->SetButtonMap(k_button_infos);
+		if (!m_owned_tool_bar_manager->LoadToolBarResource(IDR_MAINFRAME, IDR_MAINFRAME))
 			return -1;
 
 		UINT* ids;
 
-		m_owned_tool_bar_manager->define_tool_bar(AFX_IDW_TOOLBAR, CString(k_standard_toolbar_str.c_str()), IDR_MAINFRAME,
-		                                          m_num_tool_bar_ids, ids);
+		m_owned_tool_bar_manager->DefineDefaultToolBar(AFX_IDW_TOOLBAR, CString(k_standard_toolbar_str.c_str()),
+		                                               IDR_MAINFRAME, m_num_tool_bar_ids, ids);
 		if (get_installed_expansion() < k_winds_of_war)
 		{
 			UINT i = 0;
@@ -312,7 +312,7 @@ int t_main_frame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 			}
 		}
 		m_tool_bar_ids.reset(ids);
-		m_owned_tool_bar_manager->set_look(1, 0x300);
+		m_owned_tool_bar_manager->EnableCoolLook();
 		m_status_bar.reset(new SECStatusBar);
 		if (!m_status_bar->Create(this))
 			return -1;
@@ -321,17 +321,17 @@ int t_main_frame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		m_pFloatingFrameClass = RUNTIME_CLASS(t_mini_dock_frame_window);
 		m_dock_bar_class = RUNTIME_CLASS(t_dock_bar);
 		EnableDocking(CBRS_ALIGN_ANY);
-		SECToolBarManager::add_menus(m_owned_tool_bar_manager.get(), 2, IDR_MAINFRAME, IDR_CAMPAIGN);
-		m_owned_tool_bar_manager->create_tool_bars();
+		m_owned_tool_bar_manager->SetMenuInfo(2, IDR_MAINFRAME, IDR_CAMPAIGN);
+		m_owned_tool_bar_manager->SetDefaultDockState();
 		m_find_start_id = -1;
 		load_obstacle_brushes();
 		m_mini_map_window.reset(new t_mini_map_window(this, k_mini_map_id, *this));
 		m_mini_map_window->EnableDocking(CBRS_ALIGN_ANY);
-		dock_control_bar(m_mini_map_window.get(), AFX_IDW_DOCKBAR_LEFT, 0, 0, 1.0f, 150);
+		DockControlBarEx(m_mini_map_window.get(), AFX_IDW_DOCKBAR_LEFT);
 		create_tool_options();
 		create_adv_object_palettes();
 		set_pane_sizes();
-		show_tabs(TRUE);
+		SetWorkbookMode();
 		load_layout();
 		if (get_installed_expansion() < k_winds_of_war)
 			remove_second_expansion_buttons();
@@ -374,7 +374,7 @@ void t_main_frame::create_adv_object_palettes()
 	window->SetParent(m_adv_object_palette_frame.get());
 	m_adv_object_palette_frame->set_client(window);
 	m_adv_object_palette_frame->EnableDocking(CBRS_ALIGN_LEFT | CBRS_ALIGN_RIGHT);
-	dock_control_bar(m_adv_object_palette_frame.get(), AFX_IDW_DOCKBAR_RIGHT, 0, 0, 1.0f, 245);
+	DockControlBarEx(m_adv_object_palette_frame.get(), AFX_IDW_DOCKBAR_RIGHT, 0, 0, 1.0f, 245);
 }
 
 VA(0x005cca10, 0x274)
@@ -480,7 +480,7 @@ void t_main_frame::create_tool_options()
 	else
 		m_tool_options_frame->ShowWindow(SW_HIDE);
 	m_tool_options_frame->EnableDocking(CBRS_ALIGN_ANY);
-	dock_control_bar(m_tool_options_frame.get(), AFX_IDW_DOCKBAR_LEFT, 1, 0, 1.0f, 150);
+	DockControlBarEx(m_tool_options_frame.get(), AFX_IDW_DOCKBAR_LEFT, 1);
 }
 
 // Makes the type of that name the one that is looked for.
@@ -615,13 +615,13 @@ void t_main_frame::on_customize()
 	SECToolBarSheet sheet;
 	SECToolBarsPage tool_bars_page;
 
-	tool_bars_page.set_manager(m_owned_tool_bar_manager.get());
+	tool_bars_page.SetManager(m_owned_tool_bar_manager.get());
 	sheet.AddPage(&tool_bars_page);
 
 	SECToolBarCmdPage commands_page;
 
-	commands_page.set_manager(m_owned_tool_bar_manager.get());
-	commands_page.add_group(k_standard_button_group_name_str.c_str(), m_num_tool_bar_ids, m_tool_bar_ids.get());
+	commands_page.SetManager(m_owned_tool_bar_manager.get());
+	commands_page.DefineBtnGroup(k_standard_button_group_name_str.c_str(), m_num_tool_bar_ids, m_tool_bar_ids.get());
 	commands_page.add_menu_group(k_menu_group_name_str.c_str());
 	sheet.AddPage(&commands_page);
 
@@ -707,7 +707,7 @@ void t_main_frame::save_layout()
 		is_shown = true;
 		ShowControlBar(m_tool_options_frame.get(), TRUE, FALSE);
 	}
-	save_bar_state(k_bar_state_key);
+	SaveBarState(k_bar_state_key);
 	if (is_shown)
 		ShowControlBar(m_tool_options_frame.get(), FALSE, FALSE);
 }
@@ -733,7 +733,7 @@ void t_main_frame::load_layout()
 	UINT last_layout_version = theApp.GetProfileInt(k_layout_key, k_last_layout_version_key, 0);
 
 	if (last_layout_version >= k_winds_of_war || get_installed_expansion() < k_winds_of_war)
-		load_bar_state(k_bar_state_key);
+		LoadBarState(k_bar_state_key);
 }
 
 VA(0x005ce3e0, 0x1e)
@@ -810,13 +810,13 @@ void t_main_frame::set_find_index(int index)
 
 	while ((bar = get_next_tool_bar(m_listControlBars, position)) != NULL)
 	{
-		int count = bar->get_button_count();
+		int count = bar->GetBtnCount();
 
 		for (int i = 0; i < count; i++)
 		{
 			SECStdBtn* button = bar->get_button(i);
 
-			if (button->m_id == ID_EDIT_FIND_OBJECT_TYPE)
+			if (button->m_nID == ID_EDIT_FIND_OBJECT_TYPE)
 			{
 				SECComboBtn* box = dynamic_cast<SECComboBtn*>(button);
 
@@ -1430,13 +1430,13 @@ void t_main_frame::on_player_changed(t_player_color old_player, t_player_color n
 
 	while ((bar = get_next_tool_bar(m_listControlBars, position)) != NULL)
 	{
-		int count = bar->get_button_count();
+		int count = bar->GetBtnCount();
 
 		for (int i = 0; i < count; i++)
 		{
 			SECStdBtn* button = bar->get_button(i);
 
-			if (button->m_id == ID_TOOLS_PLAYER)
+			if (button->m_nID == ID_TOOLS_PLAYER)
 			{
 				SECComboBtn* box = dynamic_cast<SECComboBtn*>(button);
 

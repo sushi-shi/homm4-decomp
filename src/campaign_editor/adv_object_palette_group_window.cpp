@@ -16,11 +16,6 @@ namespace
 char const k_registry_section[] = "adv_object_palette";
 char const k_registry_entry[] = "bar";
 
-// Evidence: 0x680486 stores the low two bits separately. Bit 0 selects height
-// in layout at 0x6817fe. Bit 4 makes 0x6809a0 scroll between bars at 0x68163e.
-DWORD const k_vertical_bars = 0x1;
-DWORD const k_scroll_to_bar = 0x10;
-
 }
 
 VA(0x0042b4a0, 0x196)
@@ -28,7 +23,7 @@ t_adv_object_palette_group_window::t_adv_object_palette_group_window(CWnd*      
                                                                      t_adv_object_palette_group& group)
 	: m_group(group)
 {
-	if (!Create(parent, WS_CHILD | WS_VISIBLE | k_vertical_bars | k_scroll_to_bar))
+	if (!Create(parent, WS_CHILD | WS_VISIBLE | SEC_OBS_VERT | SEC_OBS_ANIMATESCROLL))
 		throw t_constructor_failure<t_adv_object_palette_group_window>();
 	ModifyStyleEx(0, WS_EX_CLIENTEDGE);
 	m_font.CreateStockObject(DEFAULT_GUI_FONT);
@@ -36,10 +31,10 @@ t_adv_object_palette_group_window::t_adv_object_palette_group_window(CWnd*      
 
 	int bar = AfxGetApp()->GetProfileInt(k_registry_section, k_registry_entry, 0);
 
-	if (get_bar_count() <= bar)
+	if (GetBarCount() <= bar)
 		bar = 0;
-	if (get_bar_count() != 0)
-		select_bar(bar);
+	if (GetBarCount() != 0)
+		ActivateBar(bar);
 	m_group.add_viewer(this);
 }
 
@@ -56,7 +51,7 @@ t_adv_object_palette_group_window::~t_adv_object_palette_group_window()
 VA(0x0042ba90, 0x66)
 t_editor_adv_object const* t_adv_object_palette_group_window::get_selected_object() const
 {
-	t_window_map::const_iterator window = m_windows.find(get_selected_bar());
+	t_window_map::const_iterator window = m_windows.find(&GetActiveBar());
 
 	if (m_windows.end() == window)
 		return NULL;
@@ -66,8 +61,8 @@ t_editor_adv_object const* t_adv_object_palette_group_window::get_selected_objec
 VA(0x0042bb00, 0xc8)
 void t_adv_object_palette_group_window::on_clearing(t_adv_object_palette_group& group)
 {
-	for (int count = get_bar_count(); count != 0; count--)
-		remove_bar(0);
+	for (int count = GetBarCount(); count != 0; count--)
+		RemoveBar(0);
 	m_windows.clear();
 }
 
@@ -86,22 +81,22 @@ void t_adv_object_palette_group_window::on_palette_inserted(t_adv_object_palette
 	SECBar*                                   bar;
 
 	window->ModifyStyleEx(WS_EX_CLIENTEDGE, 0);
-	if (index == get_bar_count())
-		bar = add_window(window.get(), palette.get_name().c_str());
+	if (index == GetBarCount())
+		bar = AddBar(window.get(), palette.get_name().c_str(), TRUE);
 	else
-		bar = insert_window(index, window.get(), palette.get_name().c_str());
+		bar = InsertBar(index, window.get(), palette.get_name().c_str(), TRUE);
 	if (bar == NULL)
 		throw std::runtime_error("");
 	try
 	{
-		bar->set_font(&m_font);
+		bar->SetFont(&m_font);
 		m_windows.insert(std::make_pair(bar, window));
-		if (get_bar_count() == 1)
-			select_bar(0);
+		if (GetBarCount() == 1)
+			ActivateBar(0);
 	}
 	catch (...)
 	{
-		remove_bar(index);
+		RemoveBar(index);
 		throw;
 	}
 }
@@ -116,17 +111,17 @@ void t_adv_object_palette_group_window::on_palette_moved(t_adv_object_palette_gr
 VA(0x0042bed0, 0x11c)
 void t_adv_object_palette_group_window::on_removing_palette(t_adv_object_palette_group& group, int index)
 {
-	SECBar* bar = get_bar(index);
+	SECBar* bar = GetBarPtr(index);
 
-	remove_bar(index);
+	RemoveBar(index);
 	m_windows.erase(bar);
 }
 
 VA(0x0042bff0, 0x2f)
-BOOL t_adv_object_palette_group_window::can_select_bar(int index)
+BOOL t_adv_object_palette_group_window::OnChangeBar(int index)
 {
 	AfxGetApp()->WriteProfileInt(k_registry_section, k_registry_entry, index);
-	return SECShortcutBar::can_select_bar(index);
+	return SECShortcutBar::OnChangeBar(index);
 }
 
 VA(0x0042c020, 0x29f)
@@ -141,21 +136,21 @@ void t_adv_object_palette_group_window::insert_palettes()
 
 		window->ModifyStyleEx(WS_EX_CLIENTEDGE, 0);
 
-		SECBar* bar = add_window(window.get(), palette.get_name().c_str(), FALSE);
+		SECBar* bar = AddBar(window.get(), palette.get_name().c_str());
 
 		if (bar == NULL)
 			throw t_constructor_failure<t_adv_object_palette_group_window>("");
 		try
 		{
-			bar->set_font(&m_font);
+			bar->SetFont(&m_font);
 			m_windows.insert(std::make_pair(bar, window));
 		}
 		catch (...)
 		{
-			remove_bar(i);
+			RemoveBar(i);
 			throw;
 		}
 	}
-	if (get_bar_count() > 0)
-		select_bar(0);
+	if (GetBarCount() > 0)
+		ActivateBar(0);
 }

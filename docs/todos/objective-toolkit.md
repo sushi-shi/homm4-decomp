@@ -25,10 +25,12 @@ page are RVAs in `campaign_editor.exe`.
 - [toolkit-virtuals.tsv](../../config/retail/editor/toolkit-virtuals.tsv): the 4,308 slots of the virtual tables. 1,815 are
   slots of an MFC class and have MFC's name; 2,481 are the toolkit's own and have none.
 - [toolkit-headers.tsv](../../config/retail/editor/toolkit-headers.tsv): the header of 31 classes.
-- [toolkit-names.tsv](../../config/reviews/editor/toolkit-names.tsv): the 399 names of ours in the editor's header of the toolkit, each with
-  the published name and its witness. 159 are in the vendor's class reference or user's guide, 19 are MFC's, because the toolkit
-  reworked MFC's functions. For the other 221 neither has a name; 93 of them have a lead. `differs:` in the last column marks the
-  74 places where our declaration contradicts the witness or the program. No header or source of the vendor enters the repository.
+- [toolkit-names.tsv](../../config/reviews/editor/toolkit-names.tsv): each name of ours in the editor's header of the toolkit, with
+  the published name and its witness, the vendor's class reference or user's guide, or MFC where the toolkit reworked a function
+  of MFC. The header has the published names since 29 December 2026, with their signatures, and `differed:` in the last column says
+  what had been wrong in ours. Three places still differ, and `differs:` says why: in two of them the program passes another default than
+  the reference, which is of a later version. 220 names stay ours, because neither witness has the thing. No header or source of
+  the vendor enters the repository.
 - [library-objects.tsv](../../config/retail/editor/library-objects.tsv) and
   [library-zones.tsv](../../config/retail/editor/library-zones.tsv): what stands around the toolkit.
 

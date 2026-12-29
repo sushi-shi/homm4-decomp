@@ -26,7 +26,7 @@ public:
 private:
 	typedef std::map<SECBar*, t_shared_ptr<t_adv_object_palette_window> > t_window_map;
 
-	virtual BOOL can_select_bar(int index); // remembers the bar for the next start
+	virtual BOOL OnChangeBar(int index); // remembers the bar for the next start
 	void         insert_palettes();
 	virtual void on_clearing(t_adv_object_palette_group& group);
 	virtual void on_moving_palette(t_adv_object_palette_group& group, int old_index, int new_index);

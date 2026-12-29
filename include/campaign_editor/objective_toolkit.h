@@ -2,8 +2,11 @@
 //
 // This header is ours, not the vendor's: we have none of the toolkit's headers. The names of the
 // classes, their bases and sizes and the places of the virtual functions are proven by the
-// program (config/retail/editor/toolkit-classes.tsv and toolkit-virtuals.tsv). A function that
-// one of MFC declares keeps MFC's name; every other name is ours and says what the code does.
+// program (config/retail/editor/toolkit-classes.tsv and toolkit-virtuals.tsv).
+//
+// Evidence: a function that one of MFC declares has MFC's name. The other names in the vendor's
+// style are those of its published class reference and user's guide, each with its page in
+// config/reviews/editor/toolkit-names.tsv. Names in lower case are ours: no page names the thing.
 #ifndef OBJECTIVE_TOOLKIT_H
 #define OBJECTIVE_TOOLKIT_H
 
@@ -13,56 +16,65 @@
 #include <afxpriv.h>
 
 class SECControlBarInfo;
+class SECControlBarInfoEx;
+class SECControlBarManager;
+class SECDockContext;
+class SECDockState;
+class SECListBar;
+class SECListBoxEdit;
+class SECListBoxEditorHelper;
+class SECPersistentTreeNode;
+class SECWorkspaceManagerEx;
+class SECWorksheet;
 
-// Styles of a control bar beyond those of MFC.
-enum t_sec_bar_style
-{
-	k_sec_bar_fixed_size = 0x4,
-	k_sec_bar_in_fixed_row = 0x8,
-	k_sec_bar_border_space = 0x10,
-	k_sec_bar_maximized = 0x80,
-	k_sec_bar_own_borders = 0x100,
-	k_sec_bar_gripper = 0x200,
-	k_sec_bar_close_button = 0x400,
-	k_sec_bar_expand_button = 0x800
-};
+// Extended styles of a control bar, beside those of MFC.
+#define CBRS_EX_UNIDIRECTIONAL 0x0004L // sized in one direction at a time
+#define CBRS_EX_DRAWBORDERS    0x0008L
+#define CBRS_EX_BORDERSPACE    0x0010L
+#define CBRS_EX_FULL_ROW       0x0080L // has a row of the dock bar for itself
+#define CBRS_EX_COOLBORDERS    0x0100L
+#define CBRS_EX_GRIPPER        0x0200L
+#define CBRS_EX_GRIPPER_CLOSE  0x0400L
+#define CBRS_EX_GRIPPER_EXPAND 0x0800L
+#define CBRS_EX_COOL           (CBRS_EX_COOLBORDERS | CBRS_EX_GRIPPER | CBRS_EX_GRIPPER_CLOSE | CBRS_EX_GRIPPER_EXPAND)
 
-// The text of the status line while a bar is dragged, in the toolkit's resources.
+// Texts in the toolkit's resources: the title of the dialog by which the user changes the toolbars,
+// and the status line while a bar is dragged.
+#define IDS_TOOLBAR_CUSTOMIZE 0x503a
 enum
 {
 	k_sec_drag_help_id = 0x5037
 };
 
-// The sizes and colors of the system that the toolkit's windows share, 0x44 bytes at 0x0085a508.
+// The sizes and colors of the system that the toolkit's windows share.
+//
+// Evidence: MFC's AUX_DATA with some colors more. The members that both have go by MFC's names.
 struct SECSystemData
 {
-	int border_width;
-	int border_height;
-	COLORREF face;
-	COLORREF shadow;
-	COLORREF highlight;
-	COLORREF window_frame;
+	int cxBorder2;
+	int cyBorder2;
+	COLORREF clrBtnFace;
+	COLORREF clrBtnShadow;
+	COLORREF clrBtnHilite;
+	COLORREF clrWindowFrame;
 	COLORREF light;
 	COLORREF dark_shadow;
 	COLORREF window_text;
 	COLORREF window;
 	COLORREF selection;
 	COLORREF selected_text;
-	HCURSOR arrow_cursor;
+	HCURSOR hcurArrow;
 	HCURSOR cursors[3];
-	BOOL is_windows_4;
+	BOOL bWin4;
 
 	SECSystemData();
 	~SECSystemData();
-};
+}; // SIZE(SECSystemData, 0x44)
 
 extern SECSystemData g_sec_system_data;
 
 // Whether the frame shows a tab for each window inside.
 extern BOOL g_sec_shows_tabs;
-
-// Whether bars that a dock bar moves are not redrawn at once.
-extern BOOL g_sec_moves_without_redraw;
 
 // The strip by which a docked bar is dragged: two lines side by side with space around them.
 class SECGripperInfo : public CObject
@@ -95,56 +107,60 @@ public:
 	virtual void DoPaint(CDC* dc);
 
 	// The compiler gives functions of one name their places in the reverse order.
-	virtual BOOL Create(char const* class_name, char const* window_name, UINT id, DWORD style,
-	                    DWORD extended_style, RECT const& rect, CWnd* parent,
-	                    CCreateContext* context);
-	virtual BOOL Create(CWnd* parent, char const* window_name, DWORD style, DWORD extended_style,
-	                    UINT id, CCreateContext* context);
+	virtual BOOL Create(LPCTSTR lpszClassName, LPCTSTR lpszWindowName, UINT nID, DWORD dwStyle,
+	                    DWORD dwExStyle, const RECT& rect, CWnd* pParentWnd = NULL,
+	                    CCreateContext* pContext = NULL);
+	virtual BOOL Create(CWnd* pParentWnd, LPCTSTR lpszWindowName, DWORD dwStyle, DWORD dwExStyle,
+	                    UINT nID, CCreateContext* pContext = NULL);
 	virtual void OnUpdateCmdUI(CFrameWnd* target, BOOL disable_if_no_handler);
 
+	virtual void GetInsideRect(CRect& rectInside) const;
+	virtual SECDockContext* NewDockContext();
+	virtual void SetExBarStyle(DWORD dwExStyle, BOOL bAutoUpdate = FALSE);
+	virtual void ModifyBarStyleEx(DWORD dwRemove, DWORD dwAdd, BOOL bAutoUpdate = FALSE);
+
 protected:
-	virtual void calc_client_rect(CRect& rect);
-	virtual CDockContext* create_dock_context();
-	virtual void set_extended_style(DWORD style, BOOL redraw);
-	virtual void modify_extended_style(DWORD removed, DWORD added, BOOL redraw);
-	virtual void draw_borders(CDC* dc, CRect& rect);
-	virtual void get_info(SECControlBarInfo* info);
-	virtual void calc_inside_rect(CRect& rect, BOOL horizontal, BOOL for_gripper);
+	virtual void DrawBorders(CDC* pDC, CRect& rect);
+	virtual void GetBarInfo(SECControlBarInfo* pInfo);
+	virtual void CalcInsideRect(CRect& rect, BOOL bHorz, BOOL for_gripper);
 
+public:
 	// The frame calls the first and the third of each group around the change.
-	virtual void before_docking()
+	virtual void OnBarBeginDock()
 	{
-		on_before_docking();
+		OnBarDock();
 	}
-	virtual void on_before_docking();
-	virtual void on_docked()
-	{
-	}
-	virtual void before_floating()
-	{
-		on_before_floating();
-	}
-	virtual void on_before_floating();
-	virtual void on_floated()
+	virtual void OnBarDock();
+	virtual void OnBarEndDock()
 	{
 	}
-	virtual void before_floating_among_frames()
+	virtual void OnBarBeginFloat()
 	{
-		on_before_floating_among_frames();
+		OnBarFloat();
 	}
-	virtual void on_before_floating_among_frames();
-	virtual void on_floated_among_frames()
+	virtual void OnBarFloat();
+	virtual void OnBarEndFloat()
+	{
+	}
+	virtual void OnBarBeginMDIFloat() // floating in a child window of the frame
+	{
+		OnBarMDIFloat();
+	}
+	virtual void OnBarMDIFloat();
+	virtual void OnBarEndMDIFloat()
 	{
 	}
 
-	virtual void get_extra_info(SECControlBarInfo* info);
-	virtual void on_size_changed(int width, int height);
-	virtual void set_extra_info(SECControlBarInfo* info);
-	virtual BOOL has_expand_button()
+protected:
+	virtual void GetBarInfoEx(SECControlBarInfo* pInfo);
+	virtual void SetBarInfoEx(SECControlBarInfo* pInfo, CFrameWnd* pFrameWnd);
+	virtual void OnExtendContextMenu(CMenu* pMenu);
+	// FALSE when the user has pressed the button of the gripper and nothing shall happen.
+	virtual BOOL OnGripperClose()
 	{
 		return TRUE;
 	}
-	virtual BOOL has_close_button()
+	virtual BOOL OnGripperExpand()
 	{
 		return TRUE;
 	}
@@ -162,29 +178,34 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 public:
-	void EnableDocking(DWORD style);
+	void EnableDocking(DWORD dwDockStyle);
 
-	CSize m_horizontal_size;
-	CSize m_last_size;
-	CSize m_vertical_size;
-	CSize m_floating_size;
-	int m_column;
-	float m_width_share;
-	float m_height_share;
-	DWORD m_extended_style;
-	CRect m_border_space;
-	void* m_manager;
-	SECGripperInfo m_gripper;
-	CRect m_close_button_rect;
+	// Whether bars that a dock bar moves are not redrawn at once.
+	static BOOL m_bOptimizedRedrawEnabled;
+
+	CSize m_szDockHorz;
+	CPoint m_ptDockHorz;
+	CSize m_szDockVert;
+	CSize m_szFloat;
+	DWORD m_dwMRUDockingState; // the borders to dock to while docking is switched off
+	float m_fPctWidth; // the share of the dock bar, along its direction
+	float m_fDockedPctWidth; // the same from before the bar was floating
+	DWORD m_dwExStyle;
+
+protected:
+	CRect m_rcBorderSpace;
+	SECControlBarManager* m_pManager;
+	SECGripperInfo m_GripperInfo;
+	CRect m_rcGripperCloseButton;
 	int m_close_button_state;
-	CRect m_expand_button_rect;
+	CRect m_rcGripperExpandButton;
 	int m_expand_button_state;
 	BOOL m_can_expand;
 	BOOL m_can_contract;
 	BOOL m_is_horizontal;
-	int m_unknown_12c;
-	int m_unknown_130;
-};
+	void* m_layout_info; // the windows inside and their places, for CBRS_EX_STRETCH_ON_SIZE
+	CWnd* m_window_to_redraw; // by DoPaint
+}; // SIZE(SECControlBar, 0x134)
 
 // A button of a tool bar. Of the buttons only what a source needs is declared.
 class SECStdBtn
@@ -192,7 +213,7 @@ class SECStdBtn
 public:
 	virtual ~SECStdBtn();
 
-	UINT m_id;
+	UINT m_nID;
 };
 
 // A button that is a window.
@@ -214,22 +235,23 @@ public:
 	SECCustomToolBar();
 	virtual ~SECCustomToolBar();
 
-	virtual BOOL virtual_88(int, int, int, int);
-	virtual void virtual_89(int, int, int, int, int);
-	virtual void remove_button(int index, BOOL unknown = FALSE);
+	virtual BOOL Create(CWnd* pParentWnd, DWORD dwStyle, UINT nID, LPCTSTR lpszTitle);
+	virtual BOOL CreateEx(DWORD dwExStyle, CWnd* pParentWnd, DWORD dwStyle = WS_VISIBLE | WS_CHILD | CBRS_TOP,
+	                      UINT nID = AFX_IDW_TOOLBAR, LPCTSTR lpszTitle = NULL);
+	virtual BOOL RemoveButton(int nIndex, BOOL bNoUpdate = FALSE);
 
-	int find_button(UINT id) const; // -1 for none
+	int CommandToIndex(UINT nID) const; // -1 for none
 	SECStdBtn* get_button(int index) const
 	{
-		return static_cast<SECStdBtn*>(m_buttons[index]);
+		return static_cast<SECStdBtn*>(m_btns[index]);
 	}
-	int get_button_count() const
+	int GetBtnCount() const
 	{
-		return m_buttons.GetSize();
+		return m_btns.GetSize();
 	}
 
 	int m_unknown_134[23];
-	CPtrArray m_buttons;
+	CPtrArray m_btns;
 }; // SIZE(SECCustomToolBar, 0x1a4)
 
 // The menu of a frame as a tool bar.
@@ -265,19 +287,19 @@ public:
 	SECStatusBar();
 	virtual ~SECStatusBar();
 
-	BOOL Create(CWnd* parent, DWORD style = WS_CHILD | WS_VISIBLE | CBRS_BOTTOM,
-	            UINT id = AFX_IDW_STATUS_BAR);
-	BOOL SetIndicators(UINT const* ids, int count);
-	void SetPaneInfo(int index, UINT id, UINT style, int width);
-	BOOL SetPaneText(int index, char const* text, BOOL update = TRUE);
+	BOOL Create(CWnd* pParentWnd, DWORD dwStyle = WS_CHILD | WS_VISIBLE | CBRS_BOTTOM,
+	            UINT nID = AFX_IDW_STATUS_BAR);
+	BOOL SetIndicators(const UINT* lpIDArray, int nIDCount);
+	void SetPaneInfo(int nIndex, UINT nID, UINT nStyle, int cxWidth);
+	BOOL SetPaneText(int nIndex, LPCTSTR lpszNewText, BOOL bUpdate = TRUE);
 
-	virtual void DrawItem(DRAWITEMSTRUCT* item);
+	virtual void DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct);
 
-	int m_unknown_134;
+	int m_nMinHeight;
 }; // SIZE(SECStatusBar, 0x138)
 
 // A command that has another button than the picture of a tool bar resource.
-struct SECButtonInfo
+struct SECBtnMapEntry
 {
 	void const* button_class;
 	UINT id;
@@ -297,17 +319,17 @@ class SECControlBarManager : public CObject
 	DECLARE_DYNAMIC(SECControlBarManager)
 
 public:
-	SECControlBarManager(CFrameWnd* frame);
+	SECControlBarManager(CFrameWnd* pFrameWnd);
 	virtual ~SECControlBarManager();
 
-	virtual void virtual_3();
-	virtual void virtual_4(int);
-	virtual void virtual_5(int);
-	virtual void virtual_6(int, int);
-	virtual void virtual_7(int);
-	virtual void virtual_8(int);
-	virtual void virtual_9(int);
-	virtual void virtual_10(int);
+	virtual CFrameWnd* GetFrameWnd() const;
+	virtual BOOL virtual_4(SECPersistentTreeNode* node); // reads what LoadState reads from a tree of nodes
+	virtual void LoadState(LPCTSTR lpszProfileName);
+	virtual BOOL virtual_6(void* node_factory, SECPersistentTreeNode* node); // writes it there
+	virtual void SaveState(LPCTSTR lpszProfileName);
+	virtual DWORD GetBarTypeID(CControlBar* pBar) const;
+	virtual SECControlBarInfoEx* CreateControlBarInfoEx(SECControlBarInfo* pBarInfo) const;
+	virtual CControlBar* virtual_10(SECControlBarInfo* info); // makes the bar again
 
 	CFrameWnd* m_frame;
 };
@@ -317,24 +339,25 @@ class SECToolBarManager : public SECControlBarManager
 	DECLARE_DYNAMIC(SECToolBarManager)
 
 public:
-	SECToolBarManager(CFrameWnd* frame, void* unknown = NULL);
+	SECToolBarManager(CFrameWnd* pFrameWnd, CFrameWnd* pOwnerFrame = NULL);
 	virtual ~SECToolBarManager();
 
-	virtual void virtual_11(int);
-	virtual void virtual_12(int);
-	virtual void create_tool_bars(); // that are defined
-	virtual void virtual_14();
-	virtual void virtual_15();
+	virtual SECCustomToolBar* ToolBarUnderRect(const CRect& rect) const;
+	virtual SECCustomToolBar* ToolBarFromID(const UINT nToolBarID) const;
+	virtual void SetDefaultDockState(); // creates and docks the toolbars that are defined
+	virtual BOOL virtual_14(); // gives the toolbars the small or the large pictures
+	virtual void virtual_15(); // gives every toolbar of the frame this manager and its pictures
 
-	// Gives the pictures of the menus' commands to the menu bar.
-	static BOOL add_menus(SECToolBarManager* manager, int count, ...);
+	// The menus of the frame and of its child windows, by the numbers of their resources.
+	BOOL SetMenuInfo(int nCount, UINT nIDMenu, ...);
 
-	void define_tool_bar(UINT id, CString const& name, UINT resource_id, UINT& button_count, UINT*& button_ids,
-	                     DWORD docking = CBRS_ALIGN_ANY, UINT dock_bar_id = AFX_IDW_DOCKBAR_TOP,
-	                     BOOL unknown_1 = FALSE, BOOL unknown_2 = TRUE, BOOL is_visible = TRUE);
-	BOOL load_pictures(UINT resource_id, UINT large_resource_id);
-	void set_button_infos(SECButtonInfo const* infos);
-	void set_look(DWORD look, DWORD unknown);
+	void DefineDefaultToolBar(UINT nID, const CString& strTitle, UINT nToolbarID, UINT& nRetButtonCount,
+	                          UINT*& pRetButtonArray, DWORD dwAlignment = CBRS_ALIGN_ANY,
+	                          UINT nDockBarID = AFX_IDW_DOCKBAR_TOP, UINT nDockNextToID = NULL, BOOL bDocked = TRUE,
+	                          BOOL bVisible = TRUE);
+	BOOL LoadToolBarResource(UINT nIDStdBmp, UINT nIDLargeBmp = 0);
+	void SetButtonMap(const SECBtnMapEntry* pMap);
+	void EnableCoolLook(BOOL bEnable = TRUE, DWORD dwExCoolLookStyles = CBRS_EX_COOLBORDERS | CBRS_EX_GRIPPER);
 
 	int m_unknown_8[53];
 }; // SIZE(SECToolBarManager, 0xdc)
@@ -343,8 +366,8 @@ public:
 class SECToolBarSheet : public CPropertySheet
 {
 public:
-	SECToolBarSheet()
-		: CPropertySheet(0x503a)
+	SECToolBarSheet(UINT nIDCaption = IDS_TOOLBAR_CUSTOMIZE, CWnd* pParentWnd = NULL, UINT iSelectPage = 0)
+		: CPropertySheet(nIDCaption, pParentWnd, iSelectPage)
 	{
 	}
 
@@ -360,12 +383,14 @@ public:
 	SECToolBarCmdPage(UINT template_id = 0x501d, UINT caption_id = 201);
 	virtual ~SECToolBarCmdPage();
 
-	void add_group(char const* name, UINT button_count, UINT const* button_ids);
-	void add_menu_group(char const* name);
-	void set_manager(SECToolBarManager* manager);
+	void DefineBtnGroup(LPCTSTR lpszTitle, int nBtnCount, UINT* lpBtnIDs);
+	void add_menu_group(LPCTSTR lpszTitle);
+	void SetManager(SECToolBarManager* pManager);
 
 	CObArray m_groups;
-	int m_unknown_a0[3];
+	SECToolBarManager* m_manager;
+	int m_unknown_a4;
+	void* m_unknown_a8; // an array that the destructor deletes
 }; // SIZE(SECToolBarCmdPage, 0xac)
 
 class SECToolBarsBase
@@ -374,7 +399,7 @@ public:
 	SECToolBarsBase();
 	virtual ~SECToolBarsBase();
 
-	void set_manager(SECToolBarManager* manager);
+	void SetManager(SECToolBarManager* pManager);
 
 	int m_unknown_4[7];
 }; // SIZE(SECToolBarsBase, 0x20)
@@ -400,7 +425,7 @@ public:
 	virtual void StartDrag(CPoint point);
 	virtual void StartResize(int hit_test, CPoint point);
 	virtual void ToggleDocking();
-	virtual void toggle_docking_of_docked_bar();
+	virtual void toggle_mdi_child(); // moves the bar into a child window of the frame, or back
 
 	void Move(CPoint point);
 	void EndDrag();
@@ -417,6 +442,22 @@ public:
 	int m_sizes[4];
 };
 
+// Where a bar goes in a dock bar.
+struct SECDockPos
+{
+	int row;
+	int column;
+	int flags; // 0x1: the row counts from the last one, 0x2: the column does, 0x4: the row is a new one
+};
+
+// How large a bar gets there.
+struct SECDockSize
+{
+	float share; // of the row
+	int height; // the width in a dock bar on the left or on the right
+	int index;
+};
+
 // The border of a frame window to which control bars dock. The bars stand in rows; m_arrBars holds
 // a zero between two rows. Splitters between the rows and between the bars of a row change their
 // sizes with the mouse.
@@ -428,15 +469,7 @@ class SECDockBar : public CDockBar
 public:
 	class Splitter;
 
-	// Where a bar goes: its place in the row, the row, and whether the row is a new one.
-	struct t_place
-	{
-		int column;
-		int row;
-		int is_new_row;
-	};
-
-	SECDockBar(BOOL is_floating = FALSE, BOOL unknown = FALSE);
+	SECDockBar(BOOL is_floating = FALSE, BOOL is_in_mdi_child = FALSE);
 	virtual ~SECDockBar();
 
 	virtual BOOL PreTranslateMessage(MSG* message);
@@ -446,8 +479,8 @@ public:
 
 	virtual BOOL is_expanded(CControlBar* bar);
 	virtual BOOL is_alone_in_row(CControlBar* bar);
-	virtual void dock_bar_at_place(CControlBar* bar, t_place const* place);
-	virtual void dock_bar_at(CControlBar* bar, int row, int column);
+	virtual void dock_bar_at_place(CControlBar* bar, SECDockPos const* place);
+	virtual void dock_bar_at(CControlBar* bar, int column, int row);
 	virtual BOOL get_row(CPtrList& bars, CControlBar* bar);
 	virtual void expand_bar(CControlBar* bar, WORD expand);
 	virtual void set_changed_bar(CControlBar* bar);
@@ -463,14 +496,14 @@ public:
 	virtual void set_smallest_share();
 	virtual float add_share(float share, CControlBar* bar);
 	virtual int insert_bar_at_point(CControlBar* bar, CRect rect, CPoint point);
-	virtual int insert_bar_at_place(CControlBar* bar, t_place const* place);
-	virtual int insert_bar_at(CControlBar* bar, int row, int column);
+	virtual int insert_bar_at_place(CControlBar* bar, SECDockPos const* place);
+	virtual int insert_bar_at(CControlBar* bar, int column, int row);
 	virtual int insert_bar_in_first_row(CControlBar* bar);
 	virtual int insert_bar(int index, CControlBar* bar);
 	virtual void get_drag_rect(CDockContext* context, CControlBar* bar, RECT const* rect, int x,
 	                           int y, int* index, CRect* drag_rect, CPoint* start);
-	virtual void dock_bar(CControlBar* bar, RECT const* rect);
-	virtual BOOL remove_bar(CControlBar* bar, int excluded_index, BOOL add_place_holder);
+	virtual void ReDockControlBar(CControlBar* pBar, LPCRECT lpRect = NULL);
+	virtual BOOL RemoveControlBar(CControlBar* pBar, int nPosExclude = -1, int nAddPlaceHolder = 0);
 	virtual void move_splitter(Splitter* splitter, int distance);
 
 	void begin_splitters();
@@ -480,11 +513,11 @@ public:
 	CControlBar* get_next_visible_bar(int index);
 	void redraw_rows_from(int index);
 
-	CPtrArray m_moved_bars;
+	CPtrArray m_arrInvalidBars; // to redraw
 	CObArray m_client_edges;
 	CObArray m_splitters;
-	BOOL m_unknown_e0;
-	int m_unknown_e4;
+	BOOL m_is_in_mdi_child;
+	DWORD m_extended_style; // from the frame's EnableDocking
 	int m_unknown_e8;
 	CControlBar* m_changed_bar;
 	BOOL m_is_redrawing_edges;
@@ -530,8 +563,8 @@ class SECFrameWnd : public CFrameWnd
 	DECLARE_DYNCREATE(SECFrameWnd)
 
 public:
-	virtual CDockBar* create_dock_bar();
-	virtual void FloatControlBar(CControlBar* bar, CPoint point, DWORD style = CBRS_ALIGN_TOP);
+	virtual CDockBar* CreateNewDockBar();
+	virtual void FloatControlBar(CControlBar* pBar, CPoint point, DWORD dwStyle = CBRS_ALIGN_TOP);
 };
 
 class SECMDIFrameWnd : public CMDIFrameWnd
@@ -540,13 +573,6 @@ class SECMDIFrameWnd : public CMDIFrameWnd
 	DECLARE_MESSAGE_MAP()
 
 public:
-	struct t_dock_share
-	{
-		float share;
-		int length;
-		int index;
-	};
-
 	SECMDIFrameWnd();
 	virtual ~SECMDIFrameWnd();
 	virtual BOOL PreTranslateMessage(MSG* message);
@@ -557,49 +583,54 @@ public:
 	virtual void OnUpdateFrameTitle(BOOL add_to_title);
 	virtual void OnUpdateFrameMenu(HMENU menu);
 
-	virtual CDockBar* create_dock_bar();
-	virtual void dock_control_bar(CControlBar* bar, UINT dock_bar_id, int top, int left,
-	                              float share, int length);
-	virtual void dock_control_bar(CControlBar* bar, RECT const* rect, UINT dock_bar_id,
-	                              t_dock_share const* share);
-	virtual void FloatControlBar(CControlBar* bar, CPoint point, DWORD style = CBRS_ALIGN_TOP);
+	virtual CDockBar* CreateNewDockBar();
+	virtual void DockControlBarEx(CControlBar* pBar, UINT nDockBarID = 0, int nCol = 0, int nRow = 0,
+	                              float fPctWidth = 1.0f, int nHeight = 150);
+	virtual void DockControlBarEx(CControlBar* pBar, const SECDockPos& rDockPos, UINT nDockBarID,
+	                              const SECDockSize& rDockSize);
+	virtual void FloatControlBar(CControlBar* pBar, CPoint point, DWORD dwStyle = CBRS_ALIGN_TOP);
+	virtual void FloatControlBarInMDIChild(CControlBar* pBar, CPoint point, DWORD dwStyle = CBRS_ALIGN_TOP);
+	virtual CFrameWnd* create_mdi_child_for_bar(DWORD style, CControlBar* bar);
 	// The functions named by their places are not called by the editor's sources.
-	virtual void virtual_67(CControlBar* bar, CPoint point, DWORD style);
-	virtual CMiniDockFrameWnd* create_floating_frame(CFrameWnd* parent, DWORD style);
-	virtual void virtual_69(int, int);
+	virtual void virtual_69(int, int); // makes the docked frame of the first parameter the active one
 	virtual void deactivate_docked_frame(BOOL redraw);
-	virtual void load_bar_state(char const* profile_name);
-	virtual void save_bar_state(char const* profile_name) const;
-	virtual void virtual_73(int);
-	virtual void virtual_74(int);
-	virtual void* get_tool_bar_manager();
-	virtual void set_tool_bar_manager(void* manager);
-	virtual void create_menu_font(CFont* font);
-	virtual void create_menu_font_2(CFont* font);
-	virtual void virtual_79();
-	virtual void virtual_80(int);
+	virtual void LoadBarState(LPCTSTR lpszProfileName);
+	virtual void SaveBarState(LPCTSTR lpszProfileName) const;
+	virtual void virtual_73(SECDockState const& state); // applies the state to the frame
+	virtual void virtual_74(SECDockState& state); // takes it from the frame
+	virtual SECControlBarManager* get_tool_bar_manager();
+	virtual void SetControlBarManager(SECControlBarManager* pManager);
+	virtual void CreateCaptionAppFont(CFont& font);
+	virtual void CreateCaptionDocFont(CFont& font);
+	virtual void DrawCaptionText();
+	virtual void virtual_80(DWORD flags); // allows or forbids the system commands of the frame
 	virtual HMENU get_menu();
-	virtual void virtual_82(int);
-	virtual void virtual_83();
-	virtual void virtual_84();
+	virtual void ActivateMenu(UINT nIDMenu);
+	virtual void virtual_83(); // the buttons of a maximized child window in the menu bar, or none
+	virtual void virtual_84(); // gives the Window menu of the active menu to the client window
 	virtual SECMenuBar* get_menu_bar()
 	{
-		return m_menu_bar;
+		return m_pMenuBar;
 	}
-	virtual void* virtual_86(int, int, CRuntimeClass*, int);
-	virtual CFrameWnd* virtual_87(CWnd* window);
-	virtual void virtual_88(int, int);
-	virtual void virtual_89(int);
+	// The third parameter is the class of the manager to make,
+	// SECWorkspaceManagerEx itself by default.
+	virtual SECWorkspaceManagerEx* InitWorkspaceMgrEx(const CString& strAppKey, BOOL bRegistryMode,
+	                                                  CRuntimeClass* pWSClass, BOOL bSectionKey = FALSE);
+	virtual CFrameWnd* virtual_87(CWnd* bar); // the docked frame in the bar
+	virtual void virtual_88(CWnd* frame, BOOL is_floating); // keeps the frame's styles, or gives them back
+	virtual void virtual_89(CWnd* frame); // fits the docked frame into its floating frame
 	virtual void virtual_90(int, int, int);
-	virtual void virtual_91(int);
-	virtual void virtual_92(int, int, int);
-	virtual void virtual_93(UINT why, CWnd* who);
+	virtual HMENU virtual_91(UINT id); // the menu with this number
+	virtual void OnSetDefaultDockPosAndSize(UINT& nDockBarID, SECDockPos& dock_pos, SECDockSize& dock_size);
+	virtual void OnEnterIdle(UINT nWhy, CWnd* pWho);
 
 	virtual BOOL LoadFrame(UINT id, DWORD style, CWnd* parent, CCreateContext* context);
 	virtual BOOL OnCmdMsg(UINT id, int code, void* extra, AFX_CMDHANDLERINFO* handler_info);
 
-	void EnableDocking(DWORD style, DWORD extended_style = 0);
-	void set_menu_bar_options(BOOL unknown_1, BOOL unknown_2);
+	void EnableDocking(DWORD dwDockStyle, DWORD dwDockStyleEx = 0);
+	// Pictures of the commands in the menus. The guide calls it without
+	// arguments, so both have a default.
+	void EnableBmpMenus(BOOL enable, BOOL unknown);
 	void ShowControlBar(CControlBar* bar, BOOL show, BOOL delay);
 
 protected:
@@ -614,26 +645,28 @@ public:
 	CRuntimeClass* m_child_frame_class;
 	CPoint m_next_child_position;
 	CFrameWnd* m_active_docked_frame;
-	void* m_tool_bar_manager;
+	SECControlBarManager* m_pControlBarManager;
 	BOOL m_is_activating;
-	int m_unknown_ec[3];
+	UINT m_uiTextAlign; // of the caption
+	BOOL m_bActive;
+	BOOL m_bHandleCaption;
 	void* m_unknown_f8;
 	int m_unknown_fc[5];
 	void* m_unknown_110;
 	int m_unknown_114;
-	SECMenuBar* m_menu_bar;
-	void* m_unknown_11c;
-	BOOL m_unknown_120;
+	SECMenuBar* m_pMenuBar;
+	void* m_menu_plug_in; // for the menu bar, or for pictures in the menus
+	BOOL m_has_bmp_menus; // the parameters of EnableBmpMenus
 	BOOL m_unknown_124;
 	HMENU m_menu;
-	int m_unknown_12c[7];
+	int m_additional_menus[7]; // a map from numbers to menus
 	UINT m_default_menu_id;
 	UINT m_menu_id;
 	CPtrList m_unknown_150;
-	void* m_unknown_16c;
+	SECWorkspaceManagerEx* m_workspace_manager;
 	int m_unknown_170;
-	int m_unknown_174[5];
-	int m_unknown_188;
+	int m_default_dock_bars[5]; // an array of numbers, for OnSetDefaultDockPosAndSize
+	int m_next_default_dock_bar;
 }; // SIZE(SECMDIFrameWnd, 0x18c)
 
 class SECMDIChildWnd : public CMDIChildWnd
@@ -646,11 +679,12 @@ public:
 	virtual ~SECMDIChildWnd();
 	virtual void OnUpdateFrameMenu(BOOL active, CWnd* activate, HMENU menu);
 	virtual void update_frame_menu(CWnd* activate);
-	virtual void virtual_64(DWORD flags);
+	virtual void EnableSysCommandEx(DWORD dwScxFlags);
 
 	virtual BOOL LoadFrame(UINT id, DWORD style, CWnd* parent, CCreateContext* context);
 
-	int m_unknown_c4[2];
+	UINT m_menu_id;
+	int m_unknown_c8;
 	HMENU m_menu;
 	void* m_unknown_d0;
 	int m_unknown_d4[5];
@@ -675,28 +709,28 @@ public:
 	virtual void RecalcLayout(BOOL notify = TRUE);
 	virtual BOOL CreateClient(LPCREATESTRUCT info, CMenu* menu);
 
-	virtual void virtual_94(int);
-	virtual void virtual_95(int);
-	virtual void virtual_96(int);
-	virtual void virtual_97(int);
-	virtual void virtual_98(int);
-	virtual void virtual_99(int, int, int);
-	virtual void virtual_100(int);
-	virtual void virtual_101(int, int, int);
-	virtual void virtual_102(int, int);
-	virtual void virtual_103(int);
-	virtual void virtual_104(int, int);
-	virtual void virtual_105(int);
-	virtual void virtual_106(int, int, int);
+	virtual void virtual_94(LPRECT rect); // the client window with the border around it
+	virtual BOOL virtual_95(SECWorksheet* sheet); // FALSE refuses the click on its tab
+	virtual void AddSheet(SECWorksheet* pSheet);
+	virtual void RemoveSheet(SECWorksheet* pSheet);
+	virtual BOOL virtual_98(SECWorksheet* sheet); // whether the whole label fits on the tab
+	virtual void virtual_99(SECWorksheet* sheet, POINT*& points, int& count); // the outline of the tab
+	virtual const TCHAR* GetTabLabel(SECWorksheet* pSheet) const;
+	virtual BOOL virtual_101(POINT* outline, int icon_width, RECT* rect); // the place of the label
+	virtual void OnDrawTab(CDC* pDC, SECWorksheet* pSheet);
+	virtual void virtual_103(CDC* dc); // draws the border around the client window
+	virtual void OnDrawTabIconAndLabel(CDC* pDC, SECWorksheet* pSheet);
+	virtual HICON GetTabIcon(SECWorksheet* pSheet) const;
+	virtual BOOL SetTabIcon(SECWorksheet* pSheet, HICON hIcon, BOOL bRedraw = TRUE);
 
-	void show_tabs(BOOL show);
+	void SetWorkbookMode(BOOL bEnabled = TRUE); // with a tab for each window
 
 protected:
 	afx_msg void OnDestroy();
 
 public:
 	CObArray m_sheets;
-	BOOL m_shows_tabs;
+	BOOL m_bWorkbookMode;
 	BOOL m_shows_icons;
 	CFont m_font;
 	int m_unknown_1b0;
@@ -732,9 +766,25 @@ public:
 	virtual BOOL LoadFrame(UINT id, DWORD style, CWnd* parent, CCreateContext* context);
 
 	HICON m_icon;
-	int m_index;
-	BOOL m_unknown_f0;
+	int m_nPosition;
+	BOOL m_is_pressed;
 }; // SIZE(SECWorksheet, 0xf4)
+
+// What a SECListBoxEditor offers.
+#define LBE_BROWSE        0x0001 // a button beside the item that is edited
+#define LBE_AUTOEDIT      0x0002 // a letter or digit starts the editing
+#define LBE_BUTTONS       0x0004 // the title has those of the buttons below that are set
+#define LBE_TOOLTIPS      0x0008
+#define LBE_SHORTCUTS     0x0010
+#define LBE_DRAGNDROP     0x0020
+#define LBE_NOTRAILBLANK  0x0040 // no empty item at the end
+#define LBE_NEWBUTTON     0x0100
+#define LBE_DELBUTTON     0x0200
+#define LBE_UPBUTTON      0x0400
+#define LBE_DOWNBUTTON    0x0800
+#define LBE_DEFAULT                                                                                                  \
+	(LBE_BROWSE | LBE_AUTOEDIT | LBE_BUTTONS | LBE_TOOLTIPS | LBE_SHORTCUTS | LBE_DRAGNDROP | LBE_NEWBUTTON \
+	 | LBE_DELBUTTON | LBE_UPBUTTON | LBE_DOWNBUTTON)
 
 // A list box whose items the user can edit in place, with a title above it that has buttons for a
 // new item, for deleting and for moving one. The dialog's own list box is replaced by it.
@@ -749,51 +799,57 @@ public:
 
 	// Takes the place of the parent's list box with this number. The compiler gives the two their
 	// places in the reverse order.
-	virtual BOOL attach(CWnd* parent, UINT id, DWORD flags);
-	virtual BOOL attach(UINT id, CWnd* parent, DWORD flags);
+	virtual BOOL Initialize(CWnd* pwndParent, UINT uiID, int iFlags = LBE_DEFAULT);
+	virtual BOOL Initialize(UINT uiID, CWnd* pwndParent, int iFlags);
 
-	virtual void set_tab_on_space(BOOL enabled);
-	virtual void end_edit();
-	virtual void on_begin_edit();
-	virtual void on_end_edit();
-	virtual void on_renamed(int index, CString old_text, CString text);
-	virtual void on_added(int index, CString text);
-	virtual void on_moved(int old_index, int index, CString text, DWORD data);
-	virtual BOOL on_removing(int index, CString text); // FALSE to keep the item
-	virtual BOOL add_item();
-	virtual BOOL remove_selected_item();
-	virtual BOOL move_down();
-	virtual BOOL move_up();
-	virtual BOOL open_item(char key);
-	virtual int get_title_height();
-	virtual void place_buttons();
-	virtual void update_tool_tips();
-	virtual void layout();
-	virtual void set_flags(DWORD flags);
-	virtual BOOL begin_edit(int index, char const* text, BOOL is_new);
-	virtual void exchange_with_previous(int index);
-	virtual BOOL remove_item(int index);
-	virtual void set_spaces_to_tab(int count);
-	virtual void unknown_70();
+	virtual void SetQuick(BOOL bQuick = TRUE);
+	virtual void StopEditing();
+	virtual void OnEditingJustStarted();
+	virtual void OnEditingStopped();
+	virtual void OnItemRenamed(int nIndexRenamed, CString strOldName, CString strNewName);
+	virtual void OnItemAdded(int nIndexNewItem, CString strTextInserted);
+	virtual void OnItemMoved(int nOldIndex, int nNewIndex, CString strTextMoved, BOOL WasDragged);
+	virtual BOOL OnItemDelete(int nIndexToBeDeleted, CString strTextDeleted); // FALSE to keep the item
+	virtual BOOL DoAdd();
+	virtual BOOL DoDelete();
+	virtual BOOL DoMoveDown();
+	virtual BOOL DoMoveUp();
+	virtual BOOL StartEditing(TCHAR c = NULL);
+	virtual int CalculateHeight(); // of the title
+	virtual void CalculateButtonRectangles();
+	virtual void RecycleTooltips();
+	virtual void ResetEditorSizePos();
+	virtual void SetButtonVisibility(int iFlags);
+	virtual BOOL EditCore(int iIndex, BOOL bDelOnCancel, LPCTSTR p = NULL);
+	virtual void MoveUpCore(int iIndex);
+	virtual BOOL DeleteItem(int nItem);
+	virtual void SetSpacesToTab(int nSpaces = 1);
+	virtual void OnBrowse();
 
-	CListBox* get_listbox() const;
+	CListBox* GetListBoxPtr() const;
 
-	CButton m_browse_button;
-	CToolTipCtrl m_tool_tip;
-	CEdit* m_edit;
-	CListBox* m_listbox;
-	CRect m_button_rects[4];
-	BOOL m_has_buttons[4];
-	DWORD m_flags;
-	BOOL m_is_attached;
-	int m_title_height;
-	BOOL m_is_new;
-	CString m_old_text;
-	BOOL m_is_cancelled;
-	int m_moved_from;
-	int m_moved_to;
-	BOOL m_tab_on_space; // Space advances the focus and Backspace goes back.
-	int m_spaces_to_tab; // consecutive trailing spaces that finish an edit
+protected:
+	enum
+	{
+		NUM_BUTTONS = 4
+	};
+
+	CButton m_btnBrowse;
+	CToolTipCtrl m_ToolTip;
+	SECListBoxEdit* m_pEdit;
+	SECListBoxEditorHelper* m_pHelper; // the list box itself
+	CRect m_rcButtons[NUM_BUTTONS];
+	BOOL m_bUseButton[NUM_BUTTONS];
+	int m_iFlags;
+	BOOL m_bInitialized;
+	int m_calcdHeight; // of the title
+	BOOL m_bAddInProgress;
+	CString m_strRenameOldName;
+	BOOL m_bEscape;
+	int mnChangedLine;
+	int mnNewLine;
+	BOOL mbQuick; // Space advances the focus and Backspace goes back.
+	int mnSpaces; // consecutive trailing spaces that finish an edit
 }; // SIZE(SECListBoxEditor, 0x150)
 
 // One bar of a SECShortcutBar: a button with its name, and the window that it opens. Only what a
@@ -801,8 +857,15 @@ public:
 class SECBar : public CObject
 {
 public:
-	void set_font(CFont* font);
+	void SetFont(const CFont* const pFont);
 };
+
+// Styles of a SECShortcutBar.
+#define SEC_OBS_VERT          0x0001L
+#define SEC_OBS_ANIMATESCROLL 0x0010L // the bars move when another one opens
+
+// Evidence: AddBar (0x68050e) takes 0xeb00 and the number of bars in place of this id.
+#define SEC_DEFAULT_ID (-1)
 
 // A pile of bars, one of which is open.
 class SECShortcutBar : public CWnd
@@ -815,47 +878,48 @@ public:
 	virtual ~SECShortcutBar();
 	virtual BOOL PreTranslateMessage(MSG* message);
 
-	virtual BOOL Create(char const* class_name, char const* window_name, DWORD style, RECT const& rect,
-	                    CWnd* parent, UINT id, CCreateContext* context = NULL);
-	virtual BOOL Create(CWnd* parent, DWORD style, UINT id = -1);
+	virtual BOOL Create(LPCTSTR lpszClassName, LPCTSTR lpszWindowName, DWORD dwStyle, const RECT& rect,
+	                    CWnd* pParentWnd, UINT nID, CCreateContext* pContext = NULL);
+	virtual BOOL Create(CWnd* pParentWnd, DWORD dwStyle, UINT nID = SEC_DEFAULT_ID);
 
-	virtual SECBar* add_list(char const* name, BOOL redraw = TRUE);
 	// Here and below: the compiler gives functions of one name their places in the reverse order.
-	virtual SECBar* add_window(CWnd* window, char const* name, BOOL redraw = TRUE);
-	virtual CWnd* add_window(CRuntimeClass* window_class, char const* name, CCreateContext* context = NULL,
-	                         BOOL redraw = TRUE, UINT id = -1);
-	virtual SECBar* insert_list(int index, char const* name, BOOL redraw = TRUE);
-	virtual SECBar* insert_window(int index, CWnd* window, char const* name, BOOL redraw = TRUE);
-	virtual CWnd* insert_window(int index, CRuntimeClass* window_class, char const* name,
-	                            CCreateContext* context = NULL, BOOL redraw = TRUE, UINT id = -1);
-	virtual void remove_bar(int index);
-	virtual void rename_bar(int index, char const* name);
-	virtual void select_bar(int index);
+	virtual SECBar* AddBar(CWnd* pWnd, LPCTSTR lpszLabel, BOOL bRecalc = FALSE);
+	virtual SECBar* AddBar(CRuntimeClass* pViewClass, LPCTSTR lpszLabel, CCreateContext* pContext = NULL,
+	                       BOOL bRecalc = FALSE, UINT nID = SEC_DEFAULT_ID);
+	virtual SECListBar* AddBar(LPCTSTR lpszLabel, BOOL bRecalc = FALSE);
+	virtual SECBar* InsertBar(int iIndex, CWnd* pWnd, LPCTSTR lpszLabel, BOOL bRecalc = FALSE);
+	virtual SECBar* InsertBar(int iIndex, CRuntimeClass* pViewClass, LPCTSTR lpszLabel,
+	                          CCreateContext* pContext = NULL, BOOL bRecalc = FALSE, UINT uID = SEC_DEFAULT_ID);
+	virtual SECListBar* InsertBar(int iIndex, LPCTSTR lpszLabel, BOOL bRecalc = FALSE);
+	virtual void RemoveBar(int iIndex);
+	virtual void RenameBar(int iIndex, LPCTSTR lpszLabel);
+	virtual void ActivateBar(int nIndex); // -1 closes all
 	virtual BOOL layout();
-	virtual void hide_bar(int index);
-	virtual void show_bar(int index);
-	virtual void on_style_changed(DWORD removed, DWORD added);
+	virtual void DisableBar(int iIndex);
+	virtual void EnableBar(int iIndex);
 
 protected:
-	// Whether the bar may be opened, removed, hidden and shown, and whether the window or the bar
-	// may be added.
-	virtual BOOL can_select_bar(int index);
-	virtual BOOL can_remove_bar(int index);
-	virtual BOOL can_hide_bar(int index);
-	virtual BOOL can_show_bar(int index);
-	virtual BOOL can_add_window(CWnd* window);
-	virtual BOOL can_add_bar(SECBar* bar);
+	virtual void OnStyleChange(DWORD dwRemovedStyles, DWORD dwAddedStyles);
 
-	virtual void create_resources();
-	virtual void delete_resources();
+	// FALSE when the bar shall not open, go, be disabled or enabled, and when the new window or bar
+	// shall not be added.
+	virtual BOOL OnChangeBar(int iIndex);
+	virtual BOOL OnRemoveBar(int iIndex);
+	virtual BOOL OnDisableBar(int iIndex);
+	virtual BOOL OnEnableBar(int iIndex);
+	virtual BOOL OnCreatePaneWnd(CWnd* pwnd);
+	virtual BOOL OnCreateBar(SECBar* pbar);
+
+	virtual void ConstructGDIObjects();
+	virtual void DestructGDIObjects();
 	virtual void set_sizes(int size, int button_size);
 	virtual void place_bars(BOOL vertical, CRect& rect);
 	virtual void place_windows();
 	virtual void redraw_button(SECBar* bar);
 	virtual void redraw_bar(int index);
 	virtual void redraw_bar(SECBar* bar);
-	virtual SECBar* create_window_bar();
-	virtual SECBar* create_list_bar();
+	virtual SECBar* CreateNewBar() const;
+	virtual SECListBar* CreateNewListBar() const;
 	virtual SECBar* do_add_window(CWnd* window, char const* name, BOOL redraw);
 	virtual SECBar* do_insert_window(int index, CWnd* window, char const* name, BOOL redraw);
 	virtual void draw(CDC* dc);
@@ -865,17 +929,16 @@ protected:
 	virtual void find_visible_after(int& index);
 
 public:
-	int get_bar_count() const;
-	SECBar* get_bar(int index) const;
-	SECBar* get_selected_bar() const;
+	int GetBarCount() const;
+	SECBar* GetBarPtr(int iIndex) const; // null for a wrong index
+	SECBar& GetActiveBar() const;
 
 	int m_unknown_3c;
 	int m_selected_index;
 	int m_unknown_44[6];
 	BOOL m_has_selection;
 	int m_unknown_60;
-	// Create separates the direction from the flags used by select_bar.
-	DWORD m_orientation;
+	DWORD m_orientation; // SEC_OBS_VERT, which Create takes out of the style
 	DWORD m_style;
 	CRuntimeClass* m_window_bar_class;
 	CRuntimeClass* m_list_bar_class;

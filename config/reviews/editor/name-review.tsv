@@ -188,7 +188,6 @@ function	enumerate_scripts	include/campaign_editor/editor_event_lists.h	-
 function	export_events	include/campaign_editor/editor_event_lists.h	-		
 function	have_text	include/campaign_editor/editor_event_lists.h	-		
 function	import_events	include/campaign_editor/editor_event_lists.h	-		
-function	write_events	include/campaign_editor/editor_event_lists.h	-		
 function	write_vector	include/campaign_editor/editor_event_lists.h	-		
 function	t_editor_garrisoned_adv_object::get_built_in_event	include/campaign_editor/editor_garrisoned_adv_object.h	-		
 function	t_editor_garrisoned_adv_object::get_continuous_events	include/campaign_editor/editor_garrisoned_adv_object.h	-		
@@ -563,213 +562,201 @@ function	t_named_event_properties_general_page::OnInitDialog	include/campaign_ed
 function	t_named_event_properties_general_page::OnOK	include/campaign_editor/named_event_properties_general_page.h	-		
 function	t_named_event_properties_general_page::is_changed	include/campaign_editor/named_event_properties_general_page.h	-		
 function	t_named_event_properties_general_page::on_name_changed	include/campaign_editor/named_event_properties_general_page.h	-		
-function	SECBar::set_font	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::add_gripper	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::before_docking	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::before_floating	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::before_floating_among_frames	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::calc_client_rect	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::calc_inside_rect	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::create_dock_context	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::draw_borders	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::draw_close_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::draw_expand_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::draw_gripper	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::draw_pressed_close_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::draw_pressed_expand_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::get_extra_info	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::get_info	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::has_close_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::has_expand_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::modify_extended_style	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::on_before_docking	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::on_before_floating	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::on_before_floating_among_frames	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::on_docked	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::on_floated	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::on_floated_among_frames	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::on_size_changed	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::place_close_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::place_expand_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::set_extended_style	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::set_extra_info	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBar::update_expand_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBarManager::virtual_10	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBarManager::virtual_3	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBarManager::virtual_4	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBarManager::virtual_5	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBarManager::virtual_6	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBarManager::virtual_7	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBarManager::virtual_8	include/campaign_editor/objective_toolkit.h	-		
-function	SECControlBarManager::virtual_9	include/campaign_editor/objective_toolkit.h	-		
-function	SECCustomToolBar::find_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECCustomToolBar::get_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECCustomToolBar::get_button_count	include/campaign_editor/objective_toolkit.h	-		
-function	SECCustomToolBar::remove_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECCustomToolBar::virtual_88	include/campaign_editor/objective_toolkit.h	-		
-function	SECCustomToolBar::virtual_89	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::add_client_edge	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::add_share	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::add_splitter	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::begin_client_edges	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::begin_splitters	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::dock_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::dock_bar_at	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::dock_bar_at_place	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::drag_splitter	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::end_client_edges	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::end_splitters	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::expand_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::get_drag_rect	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::get_next_visible_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::get_row	include/campaign_editor/objective_toolkit.h	as t_bitmap_layer::get_row		
-function	SECDockBar::insert_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::insert_bar_at	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::insert_bar_at_place	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::insert_bar_at_point	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::insert_bar_in_first_row	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::is_alone_in_row	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::is_expanded	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::move_splitter	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::redraw_edges	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::redraw_row	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::redraw_rows_from	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::remove_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::set_changed_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::set_shares	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::set_smallest_share	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockBar::set_splitter_range	include/campaign_editor/objective_toolkit.h	-		
-function	SECDockContext::toggle_docking_of_docked_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECFrameWnd::create_dock_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECGripperInfo::get_horizontal_size	include/campaign_editor/objective_toolkit.h	-		
-function	SECGripperInfo::get_vertical_size	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::add_item	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::attach	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::begin_edit	include/campaign_editor/objective_toolkit.h	as t_text_edit_window::begin_edit		
-function	SECListBoxEditor::end_edit	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::exchange_with_previous	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::get_listbox	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::get_title_height	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::layout	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::move_down	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::move_up	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::on_added	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::on_begin_edit	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::on_end_edit	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::on_moved	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::on_removing	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::on_renamed	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::open_item	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::place_buttons	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::remove_item	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::remove_selected_item	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::set_flags	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::set_spaces_to_tab	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::set_tab_on_space	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::unknown_70	include/campaign_editor/objective_toolkit.h	-		
-function	SECListBoxEditor::update_tool_tips	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIChildWnd::update_frame_menu	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIChildWnd::virtual_64	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::create_dock_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::create_floating_frame	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::create_menu_font	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::create_menu_font_2	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::deactivate_docked_frame	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::dock_control_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::get_menu	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::get_menu_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::get_tool_bar_manager	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::load_bar_state	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::save_bar_state	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::set_menu_bar_options	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::set_tool_bar_manager	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_67	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_69	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_73	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_74	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_79	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_80	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_82	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_83	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_84	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_86	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_87	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_88	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_89	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_90	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_91	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_92	include/campaign_editor/objective_toolkit.h	-		
-function	SECMDIFrameWnd::virtual_93	include/campaign_editor/objective_toolkit.h	-		
-function	SECMiniDockFrameWnd::move_and_recalc_layout	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::add_list	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::add_window	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::can_add_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::can_add_window	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::can_hide_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::can_remove_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::can_select_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::can_show_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::create_list_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::create_resources	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::create_window_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::delete_resources	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::do_add_window	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::do_insert_window	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::draw	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::find_visible_after	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::find_visible_before	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::get_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::get_bar_count	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::get_selected_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::hide_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::insert_list	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::insert_window	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::layout	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::on_style_changed	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::open_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::place_bars	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::place_windows	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::redraw_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::redraw_button	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::remove_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::rename_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::scroll_to_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::select_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::set_sizes	include/campaign_editor/objective_toolkit.h	-		
-function	SECShortcutBar::show_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECStatusBar::DrawItem	include/campaign_editor/objective_toolkit.h	-		
-function	SECStatusBar::SetIndicators	include/campaign_editor/objective_toolkit.h	-		
-function	SECStatusBar::SetPaneInfo	include/campaign_editor/objective_toolkit.h	-		
-function	SECStatusBar::SetPaneText	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarCmdPage::add_group	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarCmdPage::add_menu_group	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarCmdPage::set_manager	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarManager::add_menus	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarManager::create_tool_bars	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarManager::define_tool_bar	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarManager::load_pictures	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarManager::set_button_infos	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarManager::set_look	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarManager::virtual_11	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarManager::virtual_12	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarManager::virtual_14	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarManager::virtual_15	include/campaign_editor/objective_toolkit.h	-		
-function	SECToolBarsBase::set_manager	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::show_tabs	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_100	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_101	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_102	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_103	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_104	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_105	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_106	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_94	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_95	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_96	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_97	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_98	include/campaign_editor/objective_toolkit.h	-		
-function	SECWorkbook::virtual_99	include/campaign_editor/objective_toolkit.h	-		
-function	sec_reposition_window	include/campaign_editor/objective_toolkit.h	-		
+function	SECBar::SetFont	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secbar.htm
+function	SECControlBar::GetBarInfoEx	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar__getbarinfoex.htm
+function	SECControlBar::GetInsideRect	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+function	SECControlBar::ModifyBarStyleEx	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+function	SECControlBar::NewDockContext	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+function	SECControlBar::OnBarBeginDock	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar__onbarbegindock.htm
+function	SECControlBar::OnBarBeginFloat	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar__onbarbeginfloat.htm
+function	SECControlBar::OnBarBeginMDIFloat	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar__onbarbeginmdifloat.htm
+function	SECControlBar::OnBarDock	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Docking_Window.htm
+function	SECControlBar::OnBarEndDock	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+function	SECControlBar::OnBarEndFloat	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+function	SECControlBar::OnBarEndMDIFloat	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+function	SECControlBar::OnBarFloat	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Docking_Window.htm
+function	SECControlBar::OnBarMDIFloat	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Docking_Window.htm
+function	SECControlBar::OnExtendContextMenu	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Docking_Window.htm
+function	SECControlBar::OnGripperClose	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+function	SECControlBar::OnGripperExpand	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+function	SECControlBar::SetBarInfoEx	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar__setbarinfoex.htm
+function	SECControlBar::SetExBarStyle	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+function	SECControlBar::add_gripper	include/campaign_editor/objective_toolkit.h	-	keep	called by CalcInsideRect where MFC adds the gripper's width itself; no published page names it
+function	SECControlBar::draw_close_button	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECControlBar::draw_expand_button	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECControlBar::draw_gripper	include/campaign_editor/objective_toolkit.h	-	keep	DrawGripper: CControlBar::DrawGripper has the parameters, and MFC's DrawBorders calls it at the same place, but the picture is another one. The guide says only that `the gripper drawing code has been made virtual`; no published page names it
+function	SECControlBar::draw_pressed_close_button	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECControlBar::draw_pressed_expand_button	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECControlBar::place_close_button	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECControlBar::place_expand_button	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECControlBar::update_expand_button	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECControlBarManager::CreateControlBarInfoEx	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbarmanager.htm
+function	SECControlBarManager::GetBarTypeID	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbarmanager.htm
+function	SECControlBarManager::GetFrameWnd	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbarmanager.htm
+function	SECControlBarManager::LoadState	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Customizable_T.htm
+function	SECControlBarManager::SaveState	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Customizable_T.htm
+function	SECControlBarManager::virtual_10	include/campaign_editor/objective_toolkit.h	-	unresolved	makes a bar from a SECControlBarInfo and returns it (0x69d37e). Settled by: the vendor's header, or a page of the reference that names it
+function	SECControlBarManager::virtual_4	include/campaign_editor/objective_toolkit.h	-	unresolved	an overload of LoadState: the slot in front of it, which reads the same three settings from a tree of nodes. BOOL f(SECPersistentTreeNode*). Settled by: the vendor's header, or a page of the reference that names it
+function	SECControlBarManager::virtual_6	include/campaign_editor/objective_toolkit.h	-	unresolved	an overload of SaveState: the slot in front of it, which writes the same settings to a tree of nodes. BOOL f(factory of nodes&, SECPersistentTreeNode*). Settled by: the vendor's header, or a page of the reference that names it
+function	SECCustomToolBar::CommandToIndex	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccustomtoolbar.htm
+function	SECCustomToolBar::GetBtnCount	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccustomtoolbar.htm
+function	SECCustomToolBar::RemoveButton	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccustomtoolbar.htm
+function	SECCustomToolBar::get_button	include/campaign_editor/objective_toolkit.h	-	keep	the guide indexes the member itself: m_btns[nIndex]->m_nID; no published page names it
+function	SECDockBar::add_client_edge	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::add_share	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::add_splitter	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::begin_client_edges	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::begin_splitters	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::dock_bar_at	include/campaign_editor/objective_toolkit.h	-	keep	the parameters are (bar, column, row): 0x68ea89 stores the last one first in the SECDockPos. See dock_bar_at_place; no published page names it
+function	SECDockBar::dock_bar_at_place	include/campaign_editor/objective_toolkit.h	-	keep	slots 59 and 60 are a pair like the two DockControlBarEx of the frame, which calls this one; so probably overloads. The second parameter is a SECDockPos; no published page names it
+function	SECDockBar::drag_splitter	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::end_client_edges	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::end_splitters	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::expand_bar	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::get_drag_rect	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::get_next_visible_bar	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::get_row	include/campaign_editor/objective_toolkit.h	as t_bitmap_layer::get_row	keep	says what the program does with it; no published page names it
+function	SECDockBar::insert_bar	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::insert_bar_at	include/campaign_editor/objective_toolkit.h	-	keep	the parameters are (bar, column, row), as in dock_bar_at (0x68e33d); no published page names it
+function	SECDockBar::insert_bar_at_place	include/campaign_editor/objective_toolkit.h	-	keep	slots 74 and 75 are a pair like 59 and 60. The second parameter is a SECDockPos; no published page names it
+function	SECDockBar::insert_bar_at_point	include/campaign_editor/objective_toolkit.h	-	keep	Insert: it has the parameters of CDockBar::Insert and is called in its place, but MFC's code of Insert stands at 0x68e971; no published page names it
+function	SECDockBar::insert_bar_in_first_row	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::is_alone_in_row	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::is_expanded	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::move_splitter	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::redraw_edges	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::redraw_row	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::redraw_rows_from	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::set_changed_bar	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::set_shares	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::set_smallest_share	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockBar::set_splitter_range	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECDockContext::toggle_mdi_child	include/campaign_editor/objective_toolkit.h	-	keep	moves the bar into a MDI child frame and back again (0x697b23); the menu item 0xa822 of CBRS_EX_ALLOW_MDI_FLOAT; no published page names it
+function	SECFrameWnd::CreateNewDockBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secframewnd.htm
+function	SECGripperInfo::get_horizontal_size	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECGripperInfo::get_vertical_size	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECListBoxEditor::CalculateButtonRectangles	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::CalculateHeight	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::DeleteItem	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::DoAdd	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::DoDelete	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::DoMoveDown	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::DoMoveUp	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::EditCore	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::GetListBoxPtr	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::Initialize	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor__initialize.htm
+function	SECListBoxEditor::MoveUpCore	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::OnBrowse	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::OnEditingJustStarted	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::OnEditingStopped	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::OnItemAdded	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::OnItemDelete	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::OnItemMoved	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::OnItemRenamed	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::RecycleTooltips	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::ResetEditorSizePos	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::SetButtonVisibility	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::SetQuick	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::SetSpacesToTab	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::StartEditing	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECListBoxEditor::StopEditing	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+function	SECMDIChildWnd::EnableSysCommandEx	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Docking_Views_Architecture.htm
+function	SECMDIChildWnd::update_frame_menu	include/campaign_editor/objective_toolkit.h	-	keep	calls OnUpdateFrameMenu(TRUE, window, the last menu); no published page names it
+function	SECMDIFrameWnd::ActivateMenu	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Menu_Bar_Class.htm
+function	SECMDIFrameWnd::CreateCaptionAppFont	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secmdiframewnd.htm
+function	SECMDIFrameWnd::CreateCaptionDocFont	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secmdiframewnd.htm
+function	SECMDIFrameWnd::CreateNewDockBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secframewnd.htm
+function	SECMDIFrameWnd::DockControlBarEx	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secmdiframewnd__dockcontrolbarex.htm
+function	SECMDIFrameWnd::DrawCaptionText	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secmdiframewnd.htm
+function	SECMDIFrameWnd::EnableBmpMenus	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Menu_Bar_Class.htm
+function	SECMDIFrameWnd::FloatControlBarInMDIChild	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secmdiframewnd.htm
+function	SECMDIFrameWnd::InitWorkspaceMgrEx	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secmdiframewnd.htm
+function	SECMDIFrameWnd::OnSetDefaultDockPosAndSize	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secmultidoctemplate__dock_1.htm
+function	SECMDIFrameWnd::SetControlBarManager	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Docking_Window.htm
+function	SECMDIFrameWnd::create_mdi_child_for_bar	include/campaign_editor/objective_toolkit.h	-	keep	makes the MDI child frame for a bar. FloatControlBarInMDIChild calls it with (dwStyle, pBar), and it returns that frame; no published page names it
+function	SECMDIFrameWnd::deactivate_docked_frame	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECMDIFrameWnd::get_menu	include/campaign_editor/objective_toolkit.h	-	keep	returns a HMENU. The documented GetMenu() returns a CMenu* and is another function, 0x68a6d2; no published page names it
+function	SECMDIFrameWnd::get_menu_bar	include/campaign_editor/objective_toolkit.h	-	keep	the documented GetMenuBar() is no virtual function: 0x689f52, with the same body, which the toolkit's own code calls. This is slot 85; no published page names it
+function	SECMDIFrameWnd::get_tool_bar_manager	include/campaign_editor/objective_toolkit.h	-	keep	GetControlBarManager, beside the published SetControlBarManager. Returns SECControlBarManager*; no published page names it
+function	SECMDIFrameWnd::virtual_69	include/campaign_editor/objective_toolkit.h	-	unresolved	activates the docked frame of the first parameter: focus, caption, title and menu (0x689ac9). SECMultiDocTemplate::ActivateDockableFrame is the published neighbour. Settled by: the vendor's header, or a page of the reference that names it
+function	SECMDIFrameWnd::virtual_73	include/campaign_editor/objective_toolkit.h	-	unresolved	SetDockState: CFrameWnd declares LoadBarState, SaveBarState, SetDockState, GetDockState in this order, and slots 71 to 74 do these four jobs. The parameter is a SECDockState, which it applies to the frame. Settled by: the vendor's header, or a page of the reference that names it
+function	SECMDIFrameWnd::virtual_74	include/campaign_editor/objective_toolkit.h	-	unresolved	GetDockState, by the same order. The parameter is a SECDockState, which it fills from the frame. Settled by: the vendor's header, or a page of the reference that names it
+function	SECMDIFrameWnd::virtual_80	include/campaign_editor/objective_toolkit.h	-	unresolved	EnableSysCommandEx: the like of SECMDIChildWnd's slot 64, with only the bit SCXOPT_ENABLED of a DWORD dwScxFlags in use (0x688993). The documentation has it for SECMDIChildWnd and SECDockableFrame. Settled by: the vendor's header, or a page of the reference that names it
+function	SECMDIFrameWnd::virtual_83	include/campaign_editor/objective_toolkit.h	-	unresolved	no parameter: lets a SECMDIMenuBar show the system menu and the caption buttons of the maximized child, or take them away (0x68a672). Settled by: the vendor's header, or a page of the reference that names it
+function	SECMDIFrameWnd::virtual_84	include/campaign_editor/objective_toolkit.h	-	unresolved	no parameter: gives the MDI client the Window menu of the active menu, WM_MDISETMENU (0x68a469). Settled by: the vendor's header, or a page of the reference that names it
+function	SECMDIFrameWnd::virtual_87	include/campaign_editor/objective_toolkit.h	-	unresolved	returns the SECFrameWnd that is the first child of a bar, the docked frame. Settled by: the vendor's header, or a page of the reference that names it
+function	SECMDIFrameWnd::virtual_88	include/campaign_editor/objective_toolkit.h	-	unresolved	(CWnd*, BOOL): keeps the styles of a docked frame as window properties while it floats, and gives them back (0x688170). Settled by: the vendor's header, or a page of the reference that names it
+function	SECMDIFrameWnd::virtual_89	include/campaign_editor/objective_toolkit.h	-	unresolved	(CWnd*): fits a docked frame into its floating frame (0x688295). Settled by: the vendor's header, or a page of the reference that names it
+function	SECMDIFrameWnd::virtual_90	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+function	SECMDIFrameWnd::virtual_91	include/campaign_editor/objective_toolkit.h	-	unresolved	(UINT): the menu with this number, from the frame, the document templates or the additional menus. Returns a HMENU (0x68a3d2). Settled by: the vendor's header, or a page of the reference that names it
+function	SECMiniDockFrameWnd::move_and_recalc_layout	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::ActivateBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::AddBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::ConstructGDIObjects	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::CreateNewBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::CreateNewListBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::DestructGDIObjects	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::DisableBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::EnableBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::GetActiveBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::GetBarCount	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::GetBarPtr	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::InsertBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::OnChangeBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::OnCreateBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::OnCreatePaneWnd	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::OnDisableBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::OnEnableBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::OnRemoveBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::OnStyleChange	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::RemoveBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::RenameBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secshortcutbar.htm
+function	SECShortcutBar::do_add_window	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::do_insert_window	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::draw	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::find_visible_after	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::find_visible_before	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::layout	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::open_bar	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::place_bars	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::place_windows	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::redraw_bar	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::redraw_button	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::scroll_to_bar	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECShortcutBar::set_sizes	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+function	SECStatusBar::DrawItem	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: BARSTAT.CPP CStatusBar::DrawItem
+function	SECStatusBar::SetIndicators	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: BARSTAT.CPP CStatusBar::SetIndicators
+function	SECStatusBar::SetPaneInfo	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: BARSTAT.CPP CStatusBar::SetPaneInfo
+function	SECStatusBar::SetPaneText	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: BARSTAT.CPP CStatusBar::SetPaneText
+function	SECToolBarCmdPage::DefineBtnGroup	include/campaign_editor/objective_toolkit.h	-	native	published: ref/sectoolbarcmdpage.htm
+function	SECToolBarCmdPage::SetManager	include/campaign_editor/objective_toolkit.h	-	native	published: ref/sectoolbarcmdpage.htm
+function	SECToolBarCmdPage::add_menu_group	include/campaign_editor/objective_toolkit.h	-	keep	collects the menu bar's buttons without a picture and calls 0x69db1d, a neighbour of DefineBtnGroup; no published page names it
+function	SECToolBarManager::DefineDefaultToolBar	include/campaign_editor/objective_toolkit.h	-	native	published: ref/sectoolbarmanager.htm
+function	SECToolBarManager::EnableCoolLook	include/campaign_editor/objective_toolkit.h	-	native	published: ref/sectoolbarmanager.htm
+function	SECToolBarManager::LoadToolBarResource	include/campaign_editor/objective_toolkit.h	-	native	published: ref/sectoolbarmanager.htm
+function	SECToolBarManager::SetButtonMap	include/campaign_editor/objective_toolkit.h	-	native	published: ref/sectoolbarmanager.htm
+function	SECToolBarManager::SetDefaultDockState	include/campaign_editor/objective_toolkit.h	-	native	published: ref/sectoolbarmanager.htm
+function	SECToolBarManager::SetMenuInfo	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Menu_Bar_Class.htm
+function	SECToolBarManager::ToolBarFromID	include/campaign_editor/objective_toolkit.h	-	native	published: ref/sectoolbarmanager.htm
+function	SECToolBarManager::ToolBarUnderRect	include/campaign_editor/objective_toolkit.h	-	native	published: ref/sectoolbarmanager.htm
+function	SECToolBarManager::virtual_14	include/campaign_editor/objective_toolkit.h	-	unresolved	no parameter, returns TRUE: gives all toolbars small or large pictures after the setting for large buttons changed (0x69cf7c). Settled by: the vendor's header, or a page of the reference that names it
+function	SECToolBarManager::virtual_15	include/campaign_editor/objective_toolkit.h	-	unresolved	no parameter: gives every toolbar of the frame this manager and its pictures, and calls SetDefaultDockState if there is none (0x69cff9). Settled by: the vendor's header, or a page of the reference that names it
+function	SECToolBarsBase::SetManager	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Customizable_T.htm
+function	SECWorkbook::AddSheet	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secworkbook.htm
+function	SECWorkbook::GetTabIcon	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secworkbook.htm
+function	SECWorkbook::GetTabLabel	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secworkbook.htm
+function	SECWorkbook::OnDrawTab	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secworkbook.htm
+function	SECWorkbook::OnDrawTabIconAndLabel	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secworkbook.htm
+function	SECWorkbook::RemoveSheet	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secworkbook.htm
+function	SECWorkbook::SetTabIcon	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secworkbook.htm
+function	SECWorkbook::SetWorkbookMode	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secworkbook.htm
+function	SECWorkbook::virtual_101	include/campaign_editor/objective_toolkit.h	-	unresolved	(POINT*, int width of the icon, RECT*): BOOL, the place of the label on the tab (0x68634a). Settled by: the vendor's header, or a page of the reference that names it
+function	SECWorkbook::virtual_103	include/campaign_editor/objective_toolkit.h	-	unresolved	(CDC*): draws the border around the client window (0x6869f9). Settled by: the vendor's header, or a page of the reference that names it
+function	SECWorkbook::virtual_94	include/campaign_editor/objective_toolkit.h	-	unresolved	(LPRECT): the client window with the border around it (0x685fdf). Settled by: the vendor's header, or a page of the reference that names it
+function	SECWorkbook::virtual_95	include/campaign_editor/objective_toolkit.h	-	unresolved	(SECWorksheet*): BOOL, asked when a tab is clicked (0x68708c); FALSE refuses the click. Settled by: the vendor's header, or a page of the reference that names it
+function	SECWorkbook::virtual_98	include/campaign_editor/objective_toolkit.h	-	unresolved	(SECWorksheet*): BOOL, whether the whole label fits on the tab; for the tool tip of a cut label (0x686067). Settled by: the vendor's header, or a page of the reference that names it
+function	SECWorkbook::virtual_99	include/campaign_editor/objective_toolkit.h	-	unresolved	(SECWorksheet*, POINT*&, int&): makes the seven points of the tab's outline, which the caller deletes (0x68613a). Settled by: the vendor's header, or a page of the reference that names it
+function	sec_reposition_window	include/campaign_editor/objective_toolkit.h	-	keep	AfxRepositionWindow with a fourth parameter for flags: the same steps; no published page names it
 function	t_obstacle_brush_customize_page::is_changed	include/campaign_editor/obstacle_brush_customize_page.h	-		
 function	t_obstacle_brush_customize_page::update_buttons	include/campaign_editor/obstacle_brush_customize_page.h	as t_adventure_frame::update_buttons		
 function	t_obstacle_paint_brush::begin	include/campaign_editor/obstacle_paint_brush.h	-		
@@ -964,7 +951,7 @@ function	t_adv_object_palette_group_viewer::on_palette_inserted	src/campaign_edi
 function	t_adv_object_palette_group_viewer::on_palette_moved	src/campaign_editor/adv_object_palette_group.cpp	-		
 function	t_adv_object_palette_group_viewer::on_palette_removed	src/campaign_editor/adv_object_palette_group.cpp	-		
 function	t_adv_object_palette_group_viewer::on_removing_palette	src/campaign_editor/adv_object_palette_group.cpp	-		
-function	t_adv_object_palette_group_window::can_select_bar	src/campaign_editor/adv_object_palette_group_window.cpp	-		
+function	t_adv_object_palette_group_window::OnChangeBar	src/campaign_editor/adv_object_palette_group_window.cpp	-		
 function	t_adv_object_palette_group_window::get_selected_object	src/campaign_editor/adv_object_palette_group_window.cpp	-		
 function	t_adv_object_palette_group_window::insert_palettes	src/campaign_editor/adv_object_palette_group_window.cpp	-		
 function	t_adv_object_palette_group_window::on_clearing	src/campaign_editor/adv_object_palette_group_window.cpp	-		
@@ -992,15 +979,15 @@ function	t_adv_object_palette_metagroup_viewer::on_palette_group_removed	src/cam
 function	t_adv_object_palette_metagroup_viewer::on_removing_palette_group	src/campaign_editor/adv_object_palette_metagroup.cpp	-		
 function	t_adv_object_palette_metagroup_viewer::on_replaced	src/campaign_editor/adv_object_palette_metagroup.cpp	-		
 function	t_adv_object_palette_metagroup_viewer::on_replacing	src/campaign_editor/adv_object_palette_metagroup.cpp	-		
-function	t_adv_object_palette_group_listbox::on_added	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-function	t_adv_object_palette_group_listbox::on_moved	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-function	t_adv_object_palette_group_listbox::on_removing	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-function	t_adv_object_palette_group_listbox::open_item	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-function	t_adv_object_palette_group_listbox::remove_item	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-function	t_adv_object_palette_listbox::on_added	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-function	t_adv_object_palette_listbox::on_moved	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-function	t_adv_object_palette_listbox::on_removing	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-function	t_adv_object_palette_listbox::open_item	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
+function	t_adv_object_palette_group_listbox::DeleteItem	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
+function	t_adv_object_palette_group_listbox::OnItemAdded	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
+function	t_adv_object_palette_group_listbox::OnItemDelete	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
+function	t_adv_object_palette_group_listbox::OnItemMoved	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
+function	t_adv_object_palette_group_listbox::StartEditing	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
+function	t_adv_object_palette_listbox::OnItemAdded	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
+function	t_adv_object_palette_listbox::OnItemDelete	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
+function	t_adv_object_palette_listbox::OnItemMoved	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
+function	t_adv_object_palette_listbox::StartEditing	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
 function	t_adv_object_palette_metagroup_page::on_edit	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
 function	t_adv_object_palette_metagroup_page::on_group_selected	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
 function	t_adv_object_palette_metagroup_page::on_groups_changed	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
@@ -1164,9 +1151,12 @@ function	-::t_internal_edit_context::get_triggerable_event_names	src/campaign_ed
 function	-::t_internal_edit_context::has_players	src/campaign_editor/campaign_doc.cpp	-		
 function	-::t_multi_scenario_body_impl::add_undo_action	src/campaign_editor/campaign_doc.cpp	-		
 function	-::t_multi_scenario_body_impl::execute	src/campaign_editor/campaign_doc.cpp	-		
+function	-::t_multi_scenario_body_impl::insert_map	src/campaign_editor/campaign_doc.cpp	-		
+function	-::t_multi_scenario_body_impl::move_map	src/campaign_editor/campaign_doc.cpp	-		
 function	-::t_multi_scenario_body_impl::prompt_for_export	src/campaign_editor/campaign_doc.cpp	-		
 function	-::t_multi_scenario_body_impl::prompt_for_import	src/campaign_editor/campaign_doc.cpp	-		
 function	-::t_multi_scenario_body_impl::redo	src/campaign_editor/campaign_doc.cpp	-		
+function	-::t_multi_scenario_body_impl::remove_map	src/campaign_editor/campaign_doc.cpp	-		
 function	-::t_multi_scenario_body_impl::save_undo_state	src/campaign_editor/campaign_doc.cpp	-		
 function	-::t_multi_scenario_body_impl::t_action::get_inverse	src/campaign_editor/campaign_doc.cpp	-		
 function	-::t_multi_scenario_body_impl::t_action::perform	src/campaign_editor/campaign_doc.cpp	-		
@@ -1364,13 +1354,13 @@ function	get_event_category_name	src/campaign_editor/complex_scriptable_event_ca
 function	compute_crc	src/campaign_editor/compute_crc.cpp	-		
 function	add_carriage_returns	src/campaign_editor/convert_newlines.cpp	-		
 function	remove_carriage_returns	src/campaign_editor/convert_newlines.cpp	-		
+function	-::get_factories	src/campaign_editor/create_default_army.cpp	-		
 function	-::t_army_stack_factory::create	src/campaign_editor/create_default_army.cpp	-		
 function	-::t_creature_stack_factory::create	src/campaign_editor/create_default_army.cpp	-		
 function	-::t_hero_factory::create	src/campaign_editor/create_default_army.cpp	-		
 function	-::t_random_hero_factory::create	src/campaign_editor/create_default_army.cpp	-		
 function	create_default_army	src/campaign_editor/create_default_army.cpp	-		
 function	get_adv_model_name	src/campaign_editor/create_default_army.cpp	as get_adv_model_name		
-function	get_factories	src/campaign_editor/create_default_army.cpp	-		
 function	-::t_artifact_dialog::enable_controls	src/campaign_editor/create_editor_artifact.cpp	-		
 function	-::t_artifact_dialog::fill_list	src/campaign_editor/create_editor_artifact.cpp	-		
 function	-::t_artifact_dialog::on_artifact_double_clicked	src/campaign_editor/create_editor_artifact.cpp	-		
@@ -1466,10 +1456,10 @@ function	-::t_sequence_dialog_base::draw_shadow	src/campaign_editor/create_scrip
 function	-::t_sequence_dialog_base::draw_text	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::get_actions	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::get_item_size	src/campaign_editor/create_script_action.cpp	-		
+function	-::t_sequence_dialog_base::init_actions	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::init_padding	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::insert_action	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::inset	src/campaign_editor/create_script_action.cpp	-		
-function	-::t_sequence_dialog_base::make_rect	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::on_action_double_clicked	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::on_drop	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::on_edit_clicked	src/campaign_editor/create_script_action.cpp	-		
@@ -2068,6 +2058,7 @@ function	-::disable_checked	src/campaign_editor/edit_town.cpp	-
 function	-::disable_unchecked	src/campaign_editor/edit_town.cpp	-		
 function	-::enable_all	src/campaign_editor/edit_town.cpp	-		
 function	-::get_spell_building_name	src/campaign_editor/edit_town.cpp	-		
+function	-::get_state_images	src/campaign_editor/edit_town.cpp	-		
 function	-::load_small_icon	src/campaign_editor/edit_town.cpp	-		
 function	-::t_building_page_base::add_buildings	src/campaign_editor/edit_town.cpp	-		
 function	-::t_building_page_base::clear_states	src/campaign_editor/edit_town.cpp	-		
@@ -2155,6 +2146,7 @@ function	-::t_town_sheet_base::is_changed	src/campaign_editor/edit_town.cpp	-
 function	-::t_town_skills_page::update_controls	src/campaign_editor/edit_town.cpp	-		
 function	edit_town	src/campaign_editor/edit_town.cpp	-		
 function	-::read_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
+function	-::write_built_in_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	as t_army::write_built_in_events		
 function	t_editor_abstract_scriptable_army::enumerate_script_actions	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
 function	t_editor_abstract_scriptable_army::enumerate_triggerable_event_names	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
 function	t_editor_abstract_scriptable_army::get_script_context	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
@@ -2171,6 +2163,7 @@ function	t_editor_army_events::set_timed_events	src/campaign_editor/editor_abstr
 function	t_editor_army_events::set_triggerable_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
 function	t_editor_army_events::write	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
 function	-::read_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
+function	-::write_built_in_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	as t_army::write_built_in_events		
 function	t_editor_abstract_scriptable_hero::enumerate_script_actions	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
 function	t_editor_abstract_scriptable_hero::enumerate_triggerable_event_names	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
 function	t_editor_abstract_scriptable_hero::get_script_context	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
@@ -2202,19 +2195,19 @@ function	t_editor_adv_object::has_text	src/campaign_editor/editor_adv_object.cpp
 function	t_editor_adv_object::import_text	src/campaign_editor/editor_adv_object.cpp	-		
 function	t_editor_adv_object::read	src/campaign_editor/editor_adv_object.cpp	-		
 function	t_editor_adv_object::write	src/campaign_editor/editor_adv_object.cpp	-		
+function	-::read_army	src/campaign_editor/editor_adv_object_io.cpp	-		
+function	-::read_model_name	src/campaign_editor/editor_adv_object_io.cpp	-		
+function	-::read_stationary_adv_object	src/campaign_editor/editor_adv_object_io.cpp	-		
 function	-::t_editor_adv_object_writer::visit	src/campaign_editor/editor_adv_object_io.cpp	-		
 function	-::t_editor_adv_object_writer::write	src/campaign_editor/editor_adv_object_io.cpp	-		
-function	read_army	src/campaign_editor/editor_adv_object_io.cpp	-		
 function	read_editor_adv_object	src/campaign_editor/editor_adv_object_io.cpp	-		
-function	read_model_name	src/campaign_editor/editor_adv_object_io.cpp	-		
-function	read_stationary_adv_object	src/campaign_editor/editor_adv_object_io.cpp	-		
 function	write_editor_adv_object	src/campaign_editor/editor_adv_object_io.cpp	-		
+function	-::get_default_factory	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
+function	-::get_type_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	add_type	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	create_editor_adv_object	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	find_factory	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	find_type_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
-function	get_default_factory	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
-function	get_type_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	t_factory_entry::set	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	t_major_subtype_entry::find	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	t_major_subtype_entry::get_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
@@ -2439,9 +2432,9 @@ function	t_editor_adventure_map::swap_timed_events	src/campaign_editor/editor_ad
 function	t_editor_adventure_map::swap_triggerable_events	src/campaign_editor/editor_adventure_map.cpp	-		
 function	t_editor_adventure_map::write	src/campaign_editor/editor_adventure_map.cpp	-		
 function	t_editor_adventure_tile::is_blocked	src/campaign_editor/editor_adventure_map.cpp	-		
+function	-::get_actor_model	src/campaign_editor/editor_army.cpp	-		
 function	-::t_stack_model_name_getter::get	src/campaign_editor/editor_army.cpp	-		
 function	-::t_stack_model_name_getter::visit	src/campaign_editor/editor_army.cpp	-		
-function	get_model	src/campaign_editor/editor_army.cpp	-		
 function	get_model_name	src/campaign_editor/editor_army.cpp	-		
 function	read_patrol_info	src/campaign_editor/editor_army.cpp	-		
 function	t_editor_army::clone	src/campaign_editor/editor_army.cpp	-		
@@ -2487,6 +2480,7 @@ function	-::t_equivalency_tester::visit	src/campaign_editor/editor_army_stack_eq
 function	-::t_second_equivalency_tester::test	src/campaign_editor/editor_army_stack_equivalent.cpp	-		
 function	-::t_second_equivalency_tester::visit	src/campaign_editor/editor_army_stack_equivalent.cpp	-		
 function	equivalent	src/campaign_editor/editor_army_stack_equivalent.cpp	-		
+function	-::read_army_stack	src/campaign_editor/editor_army_troops.cpp	-		
 function	-::t_alignments_getter::get_alignments	src/campaign_editor/editor_army_troops.cpp	-		
 function	-::t_alignments_getter::visit	src/campaign_editor/editor_army_troops.cpp	-		
 function	-::t_stack_writer::visit	src/campaign_editor/editor_army_troops.cpp	-		
@@ -2497,7 +2491,6 @@ function	enumerate_triggerable_event_names	src/campaign_editor/editor_army_troop
 function	export_text	src/campaign_editor/editor_army_troops.cpp	-		
 function	has_text	src/campaign_editor/editor_army_troops.cpp	-		
 function	import_text	src/campaign_editor/editor_army_troops.cpp	-		
-function	read	src/campaign_editor/editor_army_troops.cpp	-		
 function	t_editor_army_troops::get_alignments	src/campaign_editor/editor_army_troops.cpp	-		
 function	t_editor_army_troops::is_empty	src/campaign_editor/editor_army_troops.cpp	as t_adventure_object_cache_manager::is_empty		
 function	t_editor_army_troops::move_stack	src/campaign_editor/editor_army_troops.cpp	-		
@@ -3147,10 +3140,9 @@ function	-::t_stack_supported_visitor::visit	src/campaign_editor/expansion_versi
 function	t_expansion_version_visitor::is_supported	src/campaign_editor/expansion_version_visitor.cpp	-		
 function	t_expansion_version_visitor::visit	src/campaign_editor/expansion_version_visitor.cpp	-		
 function	-::move_to_point	src/campaign_editor/fixed_size_control_bar.cpp	-		
-function	t_fixed_size_control_bar::calc_client_rect	src/campaign_editor/fixed_size_control_bar.cpp	-		
+function	t_fixed_size_control_bar::GetInsideRect	src/campaign_editor/fixed_size_control_bar.cpp	-		
+function	t_fixed_size_control_bar::NewDockContext	src/campaign_editor/fixed_size_control_bar.cpp	-		
 function	t_fixed_size_control_bar::create	src/campaign_editor/fixed_size_control_bar.cpp	-		
-function	t_fixed_size_control_bar::create_dock_context	src/campaign_editor/fixed_size_control_bar.cpp	-		
-function	t_fixed_size_control_bar::draw_borders	src/campaign_editor/fixed_size_control_bar.cpp	-		
 function	t_fixed_size_docking_frame::set_client	src/campaign_editor/fixed_size_docking_frame.cpp	-		
 function	t_focus_rect_static::show_focus_rect	src/campaign_editor/focus_rect_static.cpp	-		
 function	-::add_artifact_count	src/campaign_editor/get_editor_army_stack_description.cpp	-		
@@ -3466,8 +3458,8 @@ function	t_obstacle_brush_customize_page::on_export_brush_text_clicked	src/campa
 function	t_obstacle_brush_customize_page::on_import_brush_clicked	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
 function	t_obstacle_brush_customize_page::on_import_brush_text_clicked	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
 function	t_obstacle_brush_customize_page::on_reset_button_clicked	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
-function	-::add_menu_items	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
-function	-::get_object	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
+function	add_menu_items	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
+function	get_object	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
 function	t_obstacle_brush_layer_window::OnChangeWeight	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
 function	t_obstacle_brush_layer_window::get_adv_object	src/campaign_editor/obstacle_brush_layer_window.cpp	as t_adventure_map::get_adv_object		
 function	t_obstacle_brush_layer_window::get_image_size	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
@@ -3588,7 +3580,6 @@ function	-::t_rock_terrain_updater::get_removed_id	src/campaign_editor/rock_terr
 function	-::t_rock_terrain_updater::get_rock	src/campaign_editor/rock_terrain.cpp	-		
 function	-::t_rock_terrain_updater::get_type	src/campaign_editor/rock_terrain.cpp	-		
 function	-::t_rock_terrain_updater::next_side	src/campaign_editor/rock_terrain.cpp	-		
-function	-::t_rock_terrain_updater::reset_mask	src/campaign_editor/rock_terrain.cpp	-		
 function	-::t_rock_terrain_updater::update	src/campaign_editor/rock_terrain.cpp	-		
 function	-::t_rock_terrain_updater::update_wall	src/campaign_editor/rock_terrain.cpp	-		
 function	update_rock_terrain	src/campaign_editor/rock_terrain.cpp	-		
@@ -3668,8 +3659,6 @@ class	t_counted_set	include/campaign_editor/counted_set.h	-
 class	t_counted_set::const_iterator	include/campaign_editor/counted_set.h	as std::_Tree::const_iterator		
 class	t_dialog_template	include/campaign_editor/dialog_template_data.h	-		
 class	t_discrete_event_properties_effects_page::t_material_controls	include/campaign_editor/discrete_event_properties_effects_page.h	-		
-class	t_editor_army_events::t_data	include/campaign_editor/editor_abstract_scriptable_army.h	as t_data_lock::t_data		
-class	t_editor_hero_events::t_data	include/campaign_editor/editor_abstract_scriptable_hero.h	as t_data_lock::t_data		
 class	t_adv_object_type_change_set	include/campaign_editor/editor_adv_object_io.h	-		
 class	t_editor_adv_object_type_entry	include/campaign_editor/editor_adv_object_type_factory.h	-		
 class	t_editor_adv_object_type_registration	include/campaign_editor/editor_adv_object_type_factory.h	-		
@@ -3701,17 +3690,16 @@ class	t_editor_team_list	include/campaign_editor/editor_team_list.h	-
 class	t_fixed_size_control_bar::t_creation_info	include/campaign_editor/fixed_size_control_bar.h	as t_creation_info		
 class	map_window_details::t_initializer	include/campaign_editor/map_window.h	as t_initializer		
 class	t_dc_color	include/campaign_editor/mfc_dc_state.h	-		
-class	t_dc_drawing_mode	include/campaign_editor/mfc_dc_state.h	-		
+class	t_dc_mode	include/campaign_editor/mfc_dc_state.h	-		
 class	t_dc_selection	include/campaign_editor/mfc_dc_state.h	-		
-class	t_dc_stretch_mode	include/campaign_editor/mfc_dc_state.h	-		
 class	t_dc_window_origin	include/campaign_editor/mfc_dc_state.h	-		
 class	t_event_name_less	include/campaign_editor/named_event_list_dialog.h	-		
 class	t_new_campaign_options	include/campaign_editor/new_campaign_dialog.h	-		
 class	t_new_map_options	include/campaign_editor/new_campaign_dialog.h	-		
-class	SECButtonInfo	include/campaign_editor/objective_toolkit.h	-		
-class	SECDockBar::t_place	include/campaign_editor/objective_toolkit.h	-		
-class	SECMDIFrameWnd::t_dock_share	include/campaign_editor/objective_toolkit.h	-		
-class	SECSystemData	include/campaign_editor/objective_toolkit.h	-		
+class	SECBtnMapEntry	include/campaign_editor/objective_toolkit.h	-	native	published: ref/sectoolbarmanager__setbuttonmap.htm
+class	SECDockPos	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secmdiframewnd__dockcontrolbarex.htm
+class	SECDockSize	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secmdiframewnd__dockcontrolbarex.htm
+class	SECSystemData	include/campaign_editor/objective_toolkit.h	-	keep	MFC's AUX_DATA, cut to what the toolkit's copies of MFC's functions need: 0x69651a is its constructor, 0x696560 its UpdateSysColors. The members of both have MFC's names; no published page names it
 class	t_obstacle_paint_brush	include/campaign_editor/obstacle_paint_brush.h	-		
 class	t_obstacle_paint_brush_layer_list	include/campaign_editor/obstacle_paint_brush.h	-		
 class	t_obstacle_paint_brush_list	include/campaign_editor/obstacle_paint_brush_list.h	-		
@@ -3747,7 +3735,6 @@ class	-::t_on_removing_multiple_adv_objects	src/campaign_editor/campaign_doc.cpp
 class	-::t_on_rock_terrain_changed	src/campaign_editor/campaign_doc.cpp	-		
 class	-::t_on_terrain_changed	src/campaign_editor/campaign_doc.cpp	-		
 class	-::t_on_terrain_changed_with_heights	src/campaign_editor/campaign_doc.cpp	-		
-class	-::t_dc_background_mode	src/campaign_editor/campaign_editor.cpp	-		
 class	-::t_new_handler	src/campaign_editor/campaign_editor.cpp	-		
 class	-::t_action_dialog_class	src/campaign_editor/create_script_action.cpp	-		
 class	-::t_action_dialog_factories	src/campaign_editor/create_script_action.cpp	-		
@@ -3768,6 +3755,8 @@ class	-::t_model_entry_less	src/campaign_editor/edit_adv_object_palette_dialog.c
 class	-::t_redraw_lock	src/campaign_editor/edit_adventure_map.cpp	-		
 class	t_complex_scriptable_traits	src/campaign_editor/edit_garrisoned_adv_object.cpp	-		
 class	t_complex_scriptable_traits	src/campaign_editor/edit_town.cpp	-		
+class	t_editor_army_events::t_data	src/campaign_editor/editor_abstract_scriptable_army.cpp	as t_data_lock::t_data		
+class	t_editor_hero_events::t_data	src/campaign_editor/editor_abstract_scriptable_hero.cpp	as t_data_lock::t_data		
 class	t_factory_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 class	t_major_subtype_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 class	t_type_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
@@ -3784,6 +3773,7 @@ class	-::t_tile_map	src/campaign_editor/editor_adventure_map.cpp	-
 class	-::t_vertex_map	src/campaign_editor/editor_adventure_map.cpp	-		
 class	-::t_vertex_map::t_blocks	src/campaign_editor/editor_adventure_map.cpp	-		
 class	-::t_artifact_creator	src/campaign_editor/editor_artifact.cpp	-		
+class	-::t_artifact_impl	src/campaign_editor/editor_artifact.cpp	-		
 class	-::t_table_initializer	src/campaign_editor/editor_artifact.cpp	-		
 class	-::t_editor_building_traits	src/campaign_editor/editor_building_traits.cpp	-		
 class	-::t_position_restorer	src/campaign_editor/editor_campaign.cpp	-		
@@ -3836,7 +3826,6 @@ enum	t_editor_town_base::t_building_state	include/campaign_editor/editor_town.h	
 enum	t_event_player_type	include/campaign_editor/event_player_type.h	-		
 enum	t_main_frame::t_type_search_result	include/campaign_editor/main_frame.h	-		
 enum	t_map_window_mode	include/campaign_editor/map_window.h	-		
-enum	t_sec_bar_style	include/campaign_editor/objective_toolkit.h	-		
 enum	t_adv_object_listing_window_base::t_impl::t_scroll_direction	src/campaign_editor/adv_object_listing_window_base.cpp	-		
 enum	-::t_combat_dialog::t_page	src/campaign_editor/create_script_action.cpp	-		
 enum	-::t_check_state	src/campaign_editor/disabled_check_listbox.cpp	-		
@@ -3910,15 +3899,8 @@ enumerator	t_map_window_mode::k_map_window_rock_terrain	include/campaign_editor/
 enumerator	t_map_window_mode::k_map_window_select	include/campaign_editor/map_window.h	-		
 enumerator	t_map_window_mode::k_map_window_terrain	include/campaign_editor/map_window.h	-		
 enumerator	-::k_buffer_size	include/campaign_editor/mfc_file_buffer.h	-		
-enumerator	-::k_sec_drag_help_id	include/campaign_editor/objective_toolkit.h	-		
-enumerator	t_sec_bar_style::k_sec_bar_border_space	include/campaign_editor/objective_toolkit.h	-		
-enumerator	t_sec_bar_style::k_sec_bar_close_button	include/campaign_editor/objective_toolkit.h	-		
-enumerator	t_sec_bar_style::k_sec_bar_expand_button	include/campaign_editor/objective_toolkit.h	-		
-enumerator	t_sec_bar_style::k_sec_bar_fixed_size	include/campaign_editor/objective_toolkit.h	-		
-enumerator	t_sec_bar_style::k_sec_bar_gripper	include/campaign_editor/objective_toolkit.h	-		
-enumerator	t_sec_bar_style::k_sec_bar_in_fixed_row	include/campaign_editor/objective_toolkit.h	-		
-enumerator	t_sec_bar_style::k_sec_bar_maximized	include/campaign_editor/objective_toolkit.h	-		
-enumerator	t_sec_bar_style::k_sec_bar_own_borders	include/campaign_editor/objective_toolkit.h	-		
+enumerator	-::NUM_BUTTONS	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm, the length of m_rcButtons
+enumerator	-::k_sec_drag_help_id	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
 enumerator	-::k_day_digits	include/campaign_editor/timed_event_properties_general_page.h	-		
 enumerator	t_adv_object_listing_window_base::t_impl::t_scroll_direction::k_scroll_down	src/campaign_editor/adv_object_listing_window_base.cpp	-		
 enumerator	t_adv_object_listing_window_base::t_impl::t_scroll_direction::k_scroll_none	src/campaign_editor/adv_object_listing_window_base.cpp	-		
@@ -4024,20 +4006,8 @@ constant	-::k_version	src/campaign_editor/adv_object_palette.cpp	as in battlefie
 constant	-::k_version	src/campaign_editor/adv_object_palette_group.cpp	as in battlefield_passablity_map		
 constant	-::k_registry_entry	src/campaign_editor/adv_object_palette_group_window.cpp	-		
 constant	-::k_registry_section	src/campaign_editor/adv_object_palette_group_window.cpp	-		
-constant	-::k_scroll_to_bar	src/campaign_editor/adv_object_palette_group_window.cpp	-		
-constant	-::k_vertical_bars	src/campaign_editor/adv_object_palette_group_window.cpp	-		
 constant	-::k_version	src/campaign_editor/adv_object_palette_metagroup.cpp	as in battlefield_passablity_map		
-constant	-::k_add_button	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-constant	-::k_delete_button	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-constant	-::k_drag_items	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-constant	-::k_keyboard_commands	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
 constant	-::k_listbox_flags	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-constant	-::k_move_down_button	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-constant	-::k_move_up_button	src/campaign_editor/adv_object_palette_metagroup_page.cpp	as in town_window		
-constant	-::k_no_blank_item	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-constant	-::k_open_on_char	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-constant	-::k_show_buttons	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-constant	-::k_show_tool_tips	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
 constant	-::k_registry_entry	src/campaign_editor/adv_object_palette_metagroup_window.cpp	-		
 constant	-::k_registry_section	src/campaign_editor/adv_object_palette_metagroup_window.cpp	-		
 constant	-::k_tab_ctrl_id	src/campaign_editor/adv_object_palette_metagroup_window.cpp	-		
@@ -4489,7 +4459,6 @@ constant	-::t_player_filtered_event_properties_general_page_base::k_player_type_
 constant	-::k_maximum_strength	src/campaign_editor/edit_random_monster.cpp	-		
 constant	-::k_strength_digits	src/campaign_editor/edit_random_monster.cpp	-		
 constant	-::k_building_state_count	src/campaign_editor/edit_town.cpp	-		
-constant	-::k_max_spell_level	src/campaign_editor/edit_town.cpp	-		
 constant	-::k_town_school_skill_count	src/campaign_editor/edit_town.cpp	-		
 constant	-::k_built_in_event_context	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
 constant	-::k_built_in_event_context	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
@@ -4500,56 +4469,18 @@ constant	-::k_parchment_registration	src/campaign_editor/editor_adv_spell_artifa
 constant	-::k_scroll_registration	src/campaign_editor/editor_adv_spell_artifact.cpp	-		
 constant	-::k_version	src/campaign_editor/editor_adv_spell_artifact.cpp	as in battlefield_passablity_map		
 constant	-::k_bits_per_byte	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_ai_importance	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_anti_stealth	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_army_data	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_carryover_artifacts	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_carryover_description	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_custom_conditions	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_custom_lists	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_cut_scenes	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_cut_scenes_in_header	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_description	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_expansion	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_multiplayer	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_new_terrain_types	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_obelisk_data	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_object_data	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_placed_events	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_player_list	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_player_options	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_qualified_object_type	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_rock_terrain	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_script_events	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_separate_event_lists	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_standard_victory_option	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_teams	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_tile_visibility	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_timed_events	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_vertex_heights	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_map_version_with_wide_size	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_no_object	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_object_version_with_army_data	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_object_version_with_data	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_object_version_with_qualified_type	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_old_script_event_version	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_oldest_map_header_version	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_original_object_version	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_original_tile_version	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_tile_version_with_anti_stealth	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_tile_version_with_new_terrain_types	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_tile_version_with_rock_terrain	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_tile_version_with_visibility	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	k_default_loss_condition	src/campaign_editor/editor_adventure_map.cpp	key: default_loss_condition		
 constant	k_default_victory_condition	src/campaign_editor/editor_adventure_map.cpp	key: default_victory_condition		
 constant	-::k_version	src/campaign_editor/editor_army.cpp	as in battlefield_passablity_map		
 constant	k_file_version	src/campaign_editor/editor_army_troops.cpp	-		
 constant	-::k_traits	src/campaign_editor/editor_building_traits.cpp	-		
 constant	-::k_campaign_version	src/campaign_editor/editor_campaign.cpp	-		
-constant	-::k_carryover_version	src/campaign_editor/editor_campaign.cpp	-		
-constant	-::k_description_version	src/campaign_editor/editor_campaign.cpp	-		
-constant	-::k_position_choice_version	src/campaign_editor/editor_campaign.cpp	-		
 constant	-::k_registration	src/campaign_editor/editor_carryover_hero.cpp	as in adv_altar		
 constant	-::k_version	src/campaign_editor/editor_carryover_hero.cpp	as in battlefield_passablity_map		
 constant	-::k_registration	src/campaign_editor/editor_coliseum.cpp	as in adv_altar		
@@ -4757,13 +4688,13 @@ constant	-::k_whole_side	src/campaign_editor/rock_terrain.cpp	-
 constant	k_road_message	src/campaign_editor/terrain_tool_options_dialog.cpp	-		
 constant	k_rock_message	src/campaign_editor/terrain_tool_options_dialog.cpp	-		
 variable	map_window_details::s_initializer	include/campaign_editor/map_window.h	-		
-variable	SECDockBar::s_edge_height	include/campaign_editor/objective_toolkit.h	-		
-variable	SECDockBar::s_edge_width	include/campaign_editor/objective_toolkit.h	-		
-variable	SECDockBar::s_splitter_height	include/campaign_editor/objective_toolkit.h	-		
-variable	SECDockBar::s_splitter_width	include/campaign_editor/objective_toolkit.h	-		
-variable	g_sec_moves_without_redraw	include/campaign_editor/objective_toolkit.h	-		
-variable	g_sec_shows_tabs	include/campaign_editor/objective_toolkit.h	-		
-variable	g_sec_system_data	include/campaign_editor/objective_toolkit.h	-		
+variable	SECControlBar::m_bOptimizedRedrawEnabled	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar__m_boptimizedredrawenabled.htm
+variable	SECDockBar::s_edge_height	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+variable	SECDockBar::s_edge_width	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+variable	SECDockBar::s_splitter_height	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+variable	SECDockBar::s_splitter_width	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+variable	g_sec_shows_tabs	include/campaign_editor/objective_toolkit.h	-	keep	SetWorkbookMode copies its parameter to it; no published page names it
+variable	g_sec_system_data	include/campaign_editor/objective_toolkit.h	-	keep	MFC's afxData, which the copies of its functions read; no published page names it
 variable	-::s_clipboard_format	src/campaign_editor/adv_object_listing_window_base.cpp	-		
 variable	-::g_view_infos	src/campaign_editor/adv_object_palette_window.cpp	-		
 variable	-::g_window_count	src/campaign_editor/adv_object_palette_window.cpp	as in game_window		
@@ -4902,15 +4833,7 @@ member	t_edit_adv_object_palette_dialog::m_size	include/campaign_editor/edit_adv
 member	t_edit_adv_object_palette_dialog::m_template	include/campaign_editor/edit_adv_object_palette_dialog.h	-		
 member	t_edit_adv_object_palette_dialog::m_window	include/campaign_editor/edit_adv_object_palette_dialog.h	-		
 member	t_editor_army_events::m_data	include/campaign_editor/editor_abstract_scriptable_army.h	-		
-member	t_editor_army_events::t_data::m_built_in_events	include/campaign_editor/editor_abstract_scriptable_army.h	-		
-member	t_editor_army_events::t_data::m_continuous_events	include/campaign_editor/editor_abstract_scriptable_army.h	-		
-member	t_editor_army_events::t_data::m_timed_events	include/campaign_editor/editor_abstract_scriptable_army.h	-		
-member	t_editor_army_events::t_data::m_triggerable_events	include/campaign_editor/editor_abstract_scriptable_army.h	-		
 member	t_editor_hero_events::m_data	include/campaign_editor/editor_abstract_scriptable_hero.h	-		
-member	t_editor_hero_events::t_data::m_built_in_events	include/campaign_editor/editor_abstract_scriptable_hero.h	-		
-member	t_editor_hero_events::t_data::m_continuous_events	include/campaign_editor/editor_abstract_scriptable_hero.h	-		
-member	t_editor_hero_events::t_data::m_timed_events	include/campaign_editor/editor_abstract_scriptable_hero.h	-		
-member	t_editor_hero_events::t_data::m_triggerable_events	include/campaign_editor/editor_abstract_scriptable_hero.h	-		
 member	t_editor_adv_object_subtype_getter::m_object	include/campaign_editor/editor_adv_object_subtype_getter.h	-		
 member	t_editor_adv_object_type_registration::m_entry	include/campaign_editor/editor_adv_object_type_factory.h	-		
 member	t_editor_adv_object_type_registration::m_factory	include/campaign_editor/editor_adv_object_type_factory.h	-		
@@ -5148,12 +5071,10 @@ member	t_main_frame::m_view	include/campaign_editor/main_frame.h	-
 member	t_map_window::m_impl	include/campaign_editor/map_window.h	-		
 member	t_dc_color::m_dc	include/campaign_editor/mfc_dc_state.h	-		
 member	t_dc_color::m_old_color	include/campaign_editor/mfc_dc_state.h	-		
-member	t_dc_drawing_mode::m_dc	include/campaign_editor/mfc_dc_state.h	-		
-member	t_dc_drawing_mode::m_old_mode	include/campaign_editor/mfc_dc_state.h	-		
+member	t_dc_mode::m_dc	include/campaign_editor/mfc_dc_state.h	-		
+member	t_dc_mode::m_old_mode	include/campaign_editor/mfc_dc_state.h	-		
 member	t_dc_selection::m_dc	include/campaign_editor/mfc_dc_state.h	-		
 member	t_dc_selection::m_old_object	include/campaign_editor/mfc_dc_state.h	-		
-member	t_dc_stretch_mode::m_dc	include/campaign_editor/mfc_dc_state.h	-		
-member	t_dc_stretch_mode::m_old_mode	include/campaign_editor/mfc_dc_state.h	-		
 member	t_dc_window_origin::m_dc	include/campaign_editor/mfc_dc_state.h	-		
 member	t_dc_window_origin::m_old_origin	include/campaign_editor/mfc_dc_state.h	-		
 member	t_mfc_file_buffer::m_buffer	include/campaign_editor/mfc_file_buffer.h	-		
@@ -5181,177 +5102,182 @@ member	t_new_map_dialog_base::m_template	include/campaign_editor/new_campaign_di
 member	t_new_map_dialog_base::m_two_level_button	include/campaign_editor/new_campaign_dialog.h	-		
 member	t_new_map_options::m_size	include/campaign_editor/new_campaign_dialog.h	-		
 member	t_new_map_options::m_two_level	include/campaign_editor/new_campaign_dialog.h	-		
-member	SECButtonInfo::button_class	include/campaign_editor/objective_toolkit.h	-		
-member	SECButtonInfo::control_id	include/campaign_editor/objective_toolkit.h	-		
-member	SECButtonInfo::control_style	include/campaign_editor/objective_toolkit.h	-		
-member	SECButtonInfo::height	include/campaign_editor/objective_toolkit.h	-		
-member	SECButtonInfo::id	include/campaign_editor/objective_toolkit.h	-		
-member	SECButtonInfo::smallest_width	include/campaign_editor/objective_toolkit.h	-		
-member	SECButtonInfo::style	include/campaign_editor/objective_toolkit.h	-		
-member	SECButtonInfo::unknown_1c	include/campaign_editor/objective_toolkit.h	-		
-member	SECButtonInfo::width	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_border_space	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_can_contract	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_can_expand	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_close_button_rect	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_close_button_state	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_column	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_expand_button_rect	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_expand_button_state	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_extended_style	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_floating_size	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_gripper	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_height_share	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_horizontal_size	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_is_horizontal	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_last_size	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_manager	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_unknown_12c	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_unknown_130	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_vertical_size	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBar::m_width_share	include/campaign_editor/objective_toolkit.h	-		
-member	SECControlBarManager::m_frame	include/campaign_editor/objective_toolkit.h	-		
-member	SECCustomToolBar::m_buttons	include/campaign_editor/objective_toolkit.h	-		
-member	SECCustomToolBar::m_unknown_134	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::m_changed_bar	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::m_client_edges	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::m_is_redrawing_edges	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::m_moved_bars	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::m_smallest_share	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::m_splitters	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::m_unknown_e0	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::m_unknown_e4	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::m_unknown_e8	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::m_unknown_f4	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::m_unknown_fc	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::t_place::column	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::t_place::is_new_row	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockBar::t_place::row	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockContext::m_last_index	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockContext::m_last_rect	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockContext::m_sizes	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockContext::m_start_point	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockContext::m_unknown_c8	include/campaign_editor/objective_toolkit.h	-		
-member	SECDockContext::m_unknown_d4	include/campaign_editor/objective_toolkit.h	-		
-member	SECGripperInfo::m_border	include/campaign_editor/objective_toolkit.h	-		
-member	SECGripperInfo::m_close_text	include/campaign_editor/objective_toolkit.h	-		
-member	SECGripperInfo::m_contract_text	include/campaign_editor/objective_toolkit.h	-		
-member	SECGripperInfo::m_expand_text	include/campaign_editor/objective_toolkit.h	-		
-member	SECGripperInfo::m_horizontal_spaces	include/campaign_editor/objective_toolkit.h	-		
-member	SECGripperInfo::m_vertical_spaces	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_browse_button	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_button_rects	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_edit	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_flags	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_has_buttons	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_is_attached	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_is_cancelled	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_is_new	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_listbox	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_moved_from	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_moved_to	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_old_text	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_spaces_to_tab	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_tab_on_space	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_title_height	include/campaign_editor/objective_toolkit.h	-		
-member	SECListBoxEditor::m_tool_tip	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIChildWnd::m_menu	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIChildWnd::m_unknown_c4	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIChildWnd::m_unknown_d0	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIChildWnd::m_unknown_d4	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_active_docked_frame	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_child_frame_class	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_default_menu_id	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_dock_bar_class	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_is_activating	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_menu	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_menu_bar	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_menu_id	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_next_child_position	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_tool_bar_manager	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_110	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_114	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_11c	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_120	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_124	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_12c	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_150	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_16c	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_170	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_174	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_188	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_c0	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_ec	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_f8	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::m_unknown_fc	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::t_dock_share::index	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::t_dock_share::length	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIFrameWnd::t_dock_share::share	include/campaign_editor/objective_toolkit.h	-		
-member	SECMDIMenuBar::m_unknown_1ec	include/campaign_editor/objective_toolkit.h	-		
-member	SECMenuBar::m_unknown_1a4	include/campaign_editor/objective_toolkit.h	-		
-member	SECMiniDockFrameWnd::m_sec_dock_bar	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_bars	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_brush	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_button_size	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_face_color	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_font_name	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_has_selection	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_horizontal_font	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_list_bar_class	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_list_class	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_orientation	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_selected_index	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_size	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_style	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_text_color	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_unknown_3c	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_unknown_44	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_unknown_60	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_unknown_b4	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_vertical_font	include/campaign_editor/objective_toolkit.h	-		
-member	SECShortcutBar::m_window_bar_class	include/campaign_editor/objective_toolkit.h	-		
-member	SECStatusBar::m_unknown_134	include/campaign_editor/objective_toolkit.h	-		
-member	SECStdBtn::m_id	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::arrow_cursor	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::border_height	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::border_width	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::cursors	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::dark_shadow	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::face	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::highlight	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::is_windows_4	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::light	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::selected_text	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::selection	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::shadow	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::window	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::window_frame	include/campaign_editor/objective_toolkit.h	-		
-member	SECSystemData::window_text	include/campaign_editor/objective_toolkit.h	-		
-member	SECToolBarCmdPage::m_groups	include/campaign_editor/objective_toolkit.h	-		
-member	SECToolBarCmdPage::m_unknown_a0	include/campaign_editor/objective_toolkit.h	-		
-member	SECToolBarManager::m_unknown_8	include/campaign_editor/objective_toolkit.h	-		
-member	SECToolBarsBase::m_unknown_4	include/campaign_editor/objective_toolkit.h	-		
-member	SECToolBarsPage::m_unknown_ac	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_client	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_client_rect	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_font	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_pens	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_sheets	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_shows_icons	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_shows_tabs	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_tab_height	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_tab_width	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_tool_tip	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_unknown_1b0	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_unknown_1e0	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_unknown_1e4	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_unknown_1e8	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_unknown_1ec	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_unknown_200	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorkbook::m_unknown_204	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorksheet::m_icon	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorksheet::m_index	include/campaign_editor/objective_toolkit.h	-		
-member	SECWorksheet::m_unknown_f0	include/campaign_editor/objective_toolkit.h	-		
+member	SECBtnMapEntry::button_class	include/campaign_editor/objective_toolkit.h	-	keep	chosen by the macro: STD_BUTTON, COMBO_BUTTON, TEXT_BUTTON, TWOPART_BUTTON; no published page names it
+member	SECBtnMapEntry::control_id	include/campaign_editor/objective_toolkit.h	-	keep	the parameter ComboID of the macro COMBO_BUTTON; no published page names it
+member	SECBtnMapEntry::control_style	include/campaign_editor/objective_toolkit.h	-	keep	the parameter ComboStyle of the macro COMBO_BUTTON; no published page names it
+member	SECBtnMapEntry::height	include/campaign_editor/objective_toolkit.h	-	keep	the parameter ComboHeight of the macro COMBO_BUTTON; no published page names it
+member	SECBtnMapEntry::id	include/campaign_editor/objective_toolkit.h	-	keep	the parameter ButtonID of the macro COMBO_BUTTON; no published page names it
+member	SECBtnMapEntry::smallest_width	include/campaign_editor/objective_toolkit.h	-	keep	the parameter ComboMinWidth of the macro COMBO_BUTTON; no published page names it
+member	SECBtnMapEntry::style	include/campaign_editor/objective_toolkit.h	-	keep	the parameter Style of the macro COMBO_BUTTON; no published page names it
+member	SECBtnMapEntry::unknown_1c	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECBtnMapEntry::width	include/campaign_editor/objective_toolkit.h	-	keep	the parameter ComboDefWidth of the macro COMBO_BUTTON; no published page names it
+member	SECControlBar::m_GripperInfo	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_can_contract	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECControlBar::m_can_expand	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECControlBar::m_close_button_state	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECControlBar::m_dwExStyle	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_dwMRUDockingState	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_expand_button_state	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECControlBar::m_fDockedPctWidth	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_fPctWidth	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_is_horizontal	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECControlBar::m_layout_info	include/campaign_editor/objective_toolkit.h	-	keep	the layout information that InitLayoutInfo (0x69054b) makes and DeleteLayoutInfo (0x69060f) deletes; a pointer to an array of windows and rectangles; no published page names it
+member	SECControlBar::m_pManager	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_ptDockHorz	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_rcBorderSpace	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_rcGripperCloseButton	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_rcGripperExpandButton	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_szDockHorz	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_szDockVert	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_szFloat	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar.htm
+member	SECControlBar::m_window_to_redraw	include/campaign_editor/objective_toolkit.h	-	keep	a window that DoPaint redraws; no published page names it
+member	SECControlBarManager::m_frame	include/campaign_editor/objective_toolkit.h	-	keep	GetFrameWnd returns it; no published page names it
+member	SECCustomToolBar::m_btns	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Customizable_T.htm
+member	SECCustomToolBar::m_unknown_134	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECDockBar::m_arrInvalidBars	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seccontrolbar__ondestroy.htm
+member	SECDockBar::m_changed_bar	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECDockBar::m_client_edges	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECDockBar::m_extended_style	include/campaign_editor/objective_toolkit.h	-	keep	the extended style that the frame's EnableDocking hands to Create; SEC_DOCKBAR_NOWEIGHT is the only documented one; no published page names it
+member	SECDockBar::m_is_in_mdi_child	include/campaign_editor/objective_toolkit.h	-	keep	the second parameter of the constructor; TRUE for the dock bar inside a MDI child frame (0x68b516); no published page names it
+member	SECDockBar::m_is_redrawing_edges	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECDockBar::m_smallest_share	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECDockBar::m_splitters	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECDockBar::m_unknown_e8	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECDockBar::m_unknown_f4	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECDockBar::m_unknown_fc	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECDockContext::m_last_index	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECDockContext::m_last_rect	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECDockContext::m_sizes	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECDockContext::m_start_point	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECDockContext::m_unknown_c8	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECDockContext::m_unknown_d4	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECDockPos::column	include/campaign_editor/objective_toolkit.h	-	keep	0x68e366 counts it down at the visible bars of the row, and DockControlBarEx stores nCol here; no published page names it
+member	SECDockPos::flags	include/campaign_editor/objective_toolkit.h	-	keep	1 counts the rows from the end, 2 the columns, 4 is a new row (0x68e366); no published page names it
+member	SECDockPos::row	include/campaign_editor/objective_toolkit.h	-	keep	the first member is the row: 0x68e366 counts it down at the ends of rows, and DockControlBarEx stores nRow here; no published page names it
+member	SECDockSize::height	include/campaign_editor/objective_toolkit.h	-	keep	the parameter nHeight of DockControlBarEx; no published page names it
+member	SECDockSize::index	include/campaign_editor/objective_toolkit.h	-	keep	DockControlBarEx stores 0; nothing reads it there; no published page names it
+member	SECDockSize::share	include/campaign_editor/objective_toolkit.h	-	keep	the parameter fPctWidth of DockControlBarEx; no published page names it
+member	SECGripperInfo::m_border	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECGripperInfo::m_close_text	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECGripperInfo::m_contract_text	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECGripperInfo::m_expand_text	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECGripperInfo::m_horizontal_spaces	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECGripperInfo::m_vertical_spaces	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECListBoxEditor::m_ToolTip	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::m_bAddInProgress	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::m_bEscape	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::m_bInitialized	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::m_bUseButton	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::m_btnBrowse	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::m_calcdHeight	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::m_iFlags	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::m_pEdit	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::m_pHelper	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::m_rcButtons	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::m_strRenameOldName	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::mbQuick	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::mnChangedLine	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::mnNewLine	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECListBoxEditor::mnSpaces	include/campaign_editor/objective_toolkit.h	-	native	published: ref/seclistboxeditor.htm
+member	SECMDIChildWnd::m_menu	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECMDIChildWnd::m_menu_id	include/campaign_editor/objective_toolkit.h	-	keep	the number of the menu that OnMDIActivate hands to ActivateMenu; no published page names it
+member	SECMDIChildWnd::m_unknown_c8	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header; the editor's sources do not touch it
+member	SECMDIChildWnd::m_unknown_d0	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECMDIChildWnd::m_unknown_d4	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECMDIFrameWnd::m_active_docked_frame	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECMDIFrameWnd::m_additional_menus	include/campaign_editor/objective_toolkit.h	-	keep	a map from numbers to menus, which slot 91 searches last; LoadAdditionalMenus is what fills one; no published page names it
+member	SECMDIFrameWnd::m_bActive	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secframewnd.htm
+member	SECMDIFrameWnd::m_bHandleCaption	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secframewnd.htm
+member	SECMDIFrameWnd::m_child_frame_class	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECMDIFrameWnd::m_default_dock_bars	include/campaign_editor/objective_toolkit.h	-	keep	OnSetDefaultDockPosAndSize (0x687d91) takes the next number from this array; five words, as MFC's arrays of numbers have them; no published page names it
+member	SECMDIFrameWnd::m_default_menu_id	include/campaign_editor/objective_toolkit.h	-	keep	the number of the menu without a child, which ActivateMenu shows for 0 and -1; no published page names it
+member	SECMDIFrameWnd::m_dock_bar_class	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECMDIFrameWnd::m_has_bmp_menus	include/campaign_editor/objective_toolkit.h	-	keep	the first parameter of EnableBmpMenus; no published page names it
+member	SECMDIFrameWnd::m_is_activating	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECMDIFrameWnd::m_menu	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECMDIFrameWnd::m_menu_id	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECMDIFrameWnd::m_menu_plug_in	include/campaign_editor/objective_toolkit.h	-	keep	the plug-in that OnCreate makes for the menu bar or for pictures in menus, SECMenuBarFeature or SECBmpMenuPlugIn; no published page names it
+member	SECMDIFrameWnd::m_next_child_position	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECMDIFrameWnd::m_next_default_dock_bar	include/campaign_editor/objective_toolkit.h	-	keep	the place in that array; no published page names it
+member	SECMDIFrameWnd::m_pControlBarManager	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Customizable_T.htm
+member	SECMDIFrameWnd::m_pMenuBar	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Menu_Bar_Class.htm
+member	SECMDIFrameWnd::m_uiTextAlign	include/campaign_editor/objective_toolkit.h	-	native	published: ref/secframewnd.htm
+member	SECMDIFrameWnd::m_unknown_110	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECMDIFrameWnd::m_unknown_114	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECMDIFrameWnd::m_unknown_124	include/campaign_editor/objective_toolkit.h	-	unresolved	the second parameter of EnableBmpMenus. Settled by: the vendor's header, or a page of the reference that names it
+member	SECMDIFrameWnd::m_unknown_150	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECMDIFrameWnd::m_unknown_170	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECMDIFrameWnd::m_unknown_c0	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECMDIFrameWnd::m_unknown_f8	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECMDIFrameWnd::m_unknown_fc	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECMDIFrameWnd::m_workspace_manager	include/campaign_editor/objective_toolkit.h	-	keep	the manager that InitWorkspaceMgrEx makes and returns; no published page names it
+member	SECMDIMenuBar::m_unknown_1ec	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECMenuBar::m_unknown_1a4	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECMiniDockFrameWnd::m_sec_dock_bar	include/campaign_editor/objective_toolkit.h	-	keep	CMiniDockFrameWnd::m_wndDockBar is the member of MFC in the base; no published page names it
+member	SECShortcutBar::m_bars	include/campaign_editor/objective_toolkit.h	-	keep	CreateBarIterator runs through it; no published page names it
+member	SECShortcutBar::m_brush	include/campaign_editor/objective_toolkit.h	-	keep	SetBackFillColor sets it; no published page names it
+member	SECShortcutBar::m_button_size	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECShortcutBar::m_face_color	include/campaign_editor/objective_toolkit.h	-	keep	SetBkColor sets it (0x68121b); no published page names it
+member	SECShortcutBar::m_font_name	include/campaign_editor/objective_toolkit.h	-	keep	GetFontName returns it; no published page names it
+member	SECShortcutBar::m_has_selection	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECShortcutBar::m_horizontal_font	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECShortcutBar::m_list_bar_class	include/campaign_editor/objective_toolkit.h	-	keep	GetListBarClass returns it; no published page names it
+member	SECShortcutBar::m_list_class	include/campaign_editor/objective_toolkit.h	-	keep	GetListCtrlClass returns it; no published page names it
+member	SECShortcutBar::m_orientation	include/campaign_editor/objective_toolkit.h	-	keep	GetAlignStyle returns it: SEC_OBS_VERT 1, SEC_OBS_HORZ 2; no published page names it
+member	SECShortcutBar::m_selected_index	include/campaign_editor/objective_toolkit.h	-	keep	GetActiveIndex returns it; HasActiveBar compares it with -1; no published page names it
+member	SECShortcutBar::m_size	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECShortcutBar::m_style	include/campaign_editor/objective_toolkit.h	-	keep	GetBarStyle returns it: SEC_OBS_ANIMATESCROLL 0x10, SEC_OBS_BUTTONFEEDBACK 0x20; no published page names it
+member	SECShortcutBar::m_text_color	include/campaign_editor/objective_toolkit.h	-	keep	SetTextColor sets it (0x681188); no published page names it
+member	SECShortcutBar::m_unknown_3c	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECShortcutBar::m_unknown_44	include/campaign_editor/objective_toolkit.h	-	unresolved	among them, from 0x50: GetFontPointSize, GetAnimationSpeed and GetAnimationStep return one each. Settled by: the vendor's header, or a page of the reference that names it
+member	SECShortcutBar::m_unknown_60	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECShortcutBar::m_unknown_b4	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECShortcutBar::m_vertical_font	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECShortcutBar::m_window_bar_class	include/campaign_editor/objective_toolkit.h	-	keep	GetBarClass returns it; no published page names it
+member	SECStatusBar::m_nMinHeight	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: AFXEXT.H CStatusBar
+member	SECStdBtn::m_nID	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Using_the_Customizable_T.htm
+member	SECSystemData::bWin4	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: AUXDATA.CPP AUX_DATA::AUX_DATA
+member	SECSystemData::clrBtnFace	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: AUXDATA.CPP AUX_DATA::UpdateSysColors
+member	SECSystemData::clrBtnHilite	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: AUXDATA.CPP AUX_DATA::UpdateSysColors
+member	SECSystemData::clrBtnShadow	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: AUXDATA.CPP AUX_DATA::UpdateSysColors
+member	SECSystemData::clrWindowFrame	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: AUXDATA.CPP AUX_DATA::UpdateSysColors
+member	SECSystemData::cursors	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECSystemData::cxBorder2	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: AUXDATA.CPP AUX_DATA::AUX_DATA
+member	SECSystemData::cyBorder2	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: AUXDATA.CPP AUX_DATA::AUX_DATA
+member	SECSystemData::dark_shadow	include/campaign_editor/objective_toolkit.h	-	keep	COLOR_3DDKSHADOW, not in AUX_DATA; no published page names it
+member	SECSystemData::hcurArrow	include/campaign_editor/objective_toolkit.h	-	native	MFC's own: AUXDATA.CPP AUX_DATA::AUX_DATA
+member	SECSystemData::light	include/campaign_editor/objective_toolkit.h	-	keep	COLOR_3DLIGHT, not in AUX_DATA; no published page names it
+member	SECSystemData::selected_text	include/campaign_editor/objective_toolkit.h	-	keep	COLOR_HIGHLIGHTTEXT, not in AUX_DATA; no published page names it
+member	SECSystemData::selection	include/campaign_editor/objective_toolkit.h	-	keep	COLOR_HIGHLIGHT, not in AUX_DATA; no published page names it
+member	SECSystemData::window	include/campaign_editor/objective_toolkit.h	-	keep	COLOR_WINDOW, not in AUX_DATA; no published page names it
+member	SECSystemData::window_text	include/campaign_editor/objective_toolkit.h	-	keep	COLOR_WINDOWTEXT, not in AUX_DATA; no published page names it
+member	SECToolBarCmdPage::m_groups	include/campaign_editor/objective_toolkit.h	-	keep	what DefineBtnGroup fills; no published page names it
+member	SECToolBarCmdPage::m_manager	include/campaign_editor/objective_toolkit.h	-	keep	what SetManager sets. Two members behind it is an array that the destructor deletes; no published page names it
+member	SECToolBarCmdPage::m_unknown_a4	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header; the editor's sources do not touch it
+member	SECToolBarCmdPage::m_unknown_a8	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header; the editor's sources do not touch it
+member	SECToolBarManager::m_unknown_8	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECToolBarsBase::m_unknown_4	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECToolBarsPage::m_unknown_ac	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECWorkbook::m_bWorkbookMode	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Workspace_Manager.htm
+member	SECWorkbook::m_client	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECWorkbook::m_client_rect	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECWorkbook::m_font	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECWorkbook::m_pens	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECWorkbook::m_sheets	include/campaign_editor/objective_toolkit.h	-	keep	GetWorksheet indexes it, GetSheetCount returns its size; no published page names it
+member	SECWorkbook::m_shows_icons	include/campaign_editor/objective_toolkit.h	-	keep	SetShowIcons sets it; no published page names it
+member	SECWorkbook::m_tab_height	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECWorkbook::m_tab_width	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECWorkbook::m_tool_tip	include/campaign_editor/objective_toolkit.h	-	keep	says what the program does with it; no published page names it
+member	SECWorkbook::m_unknown_1b0	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECWorkbook::m_unknown_1e0	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECWorkbook::m_unknown_1e4	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECWorkbook::m_unknown_1e8	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECWorkbook::m_unknown_1ec	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECWorkbook::m_unknown_200	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECWorkbook::m_unknown_204	include/campaign_editor/objective_toolkit.h	-	unresolved	Settled by: the vendor's header, or a page of the reference that names it
+member	SECWorksheet::m_icon	include/campaign_editor/objective_toolkit.h	-	keep	SetTabIcon sets it, GetTabIcon returns it; no published page names it
+member	SECWorksheet::m_is_pressed	include/campaign_editor/objective_toolkit.h	-	keep	TRUE while the mouse button is down on the tab (0x68708c, 0x687187); no published page names it
+member	SECWorksheet::m_nPosition	include/campaign_editor/objective_toolkit.h	-	native	published: guide/Benefits_of_MDI_Alternat.htm
 member	t_obstacle_brush_customize_page::m_brush_list	include/campaign_editor/obstacle_brush_customize_page.h	-		
 member	t_obstacle_brush_customize_page::m_brushes	include/campaign_editor/obstacle_brush_customize_page.h	-		
 member	t_obstacle_brush_customize_page::m_change_button	include/campaign_editor/obstacle_brush_customize_page.h	-		
@@ -5388,12 +5314,6 @@ member	t_obstacle_paint_brush_layer::m_entries	include/campaign_editor/obstacle_
 member	t_obstacle_paint_brush_layer::m_fill_factor	include/campaign_editor/obstacle_paint_brush_layer.h	-		
 member	t_obstacle_paint_brush_layer::m_outer_extension	include/campaign_editor/obstacle_paint_brush_layer.h	-		
 member	t_obstacle_paint_brush_layer::m_width	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::height_changes	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::height_map	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::object	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::object_id	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::points	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::pos	include/campaign_editor/obstacle_paint_brush_layer.h	-		
 member	t_obstacle_paint_brush_layer_entry::m_frequency	include/campaign_editor/obstacle_paint_brush_layer_entry.h	-		
 member	t_obstacle_paint_brush_layer_entry::m_object	include/campaign_editor/obstacle_paint_brush_layer_entry.h	-		
 member	t_obstacle_paint_brush_list::m_brushes	include/campaign_editor/obstacle_paint_brush_list.h	-		
@@ -5434,6 +5354,12 @@ member	t_patrol_info_pane::m_template	include/campaign_editor/patrol_info_pane.h
 member	t_patrol_info_pane::m_type	include/campaign_editor/patrol_info_pane.h	-		
 member	t_patrol_info_pane::m_type_label	include/campaign_editor/patrol_info_pane.h	-		
 member	t_patrol_info_pane::m_wander_button	include/campaign_editor/patrol_info_pane.h	-		
+member	t_place_object_callback_params::height_changes	include/campaign_editor/place_object_callback_params.h	-		
+member	t_place_object_callback_params::height_map	include/campaign_editor/place_object_callback_params.h	-		
+member	t_place_object_callback_params::object	include/campaign_editor/place_object_callback_params.h	-		
+member	t_place_object_callback_params::object_id	include/campaign_editor/place_object_callback_params.h	-		
+member	t_place_object_callback_params::points	include/campaign_editor/place_object_callback_params.h	-		
+member	t_place_object_callback_params::pos	include/campaign_editor/place_object_callback_params.h	-		
 member	polymorphic_copy_on_write_ptr_details::t_body::copier	include/campaign_editor/polymorphic_copy_on_write_ptr.h	-		
 member	polymorphic_copy_on_write_ptr_details::t_body::count	include/campaign_editor/polymorphic_copy_on_write_ptr.h	-		
 member	polymorphic_copy_on_write_ptr_details::t_body::value	include/campaign_editor/polymorphic_copy_on_write_ptr.h	-		
@@ -5638,8 +5564,6 @@ member	t_single_scenario_campaign_doc_body::t_impl::m_position	src/campaign_edit
 member	t_single_scenario_campaign_doc_body::t_impl::m_saved	src/campaign_editor/campaign_doc.cpp	-		
 member	-::t_about_box::m_template	src/campaign_editor/campaign_editor.cpp	-		
 member	-::t_campaign_doc_template::m_main_frame	src/campaign_editor/campaign_editor.cpp	-		
-member	-::t_dc_background_mode::m_dc	src/campaign_editor/campaign_editor.cpp	-		
-member	-::t_dc_background_mode::m_old_mode	src/campaign_editor/campaign_editor.cpp	-		
 member	-::t_new_handler::m_old_handler	src/campaign_editor/campaign_editor.cpp	-		
 member	-::t_campaign_window::m_client	src/campaign_editor/campaign_view.cpp	-		
 member	-::t_campaign_window::m_doc_body	src/campaign_editor/campaign_view.cpp	-		
@@ -6472,6 +6396,14 @@ member	-::t_town_sheet_base::m_general_page	src/campaign_editor/edit_town.cpp	-
 member	-::t_town_sheet_base::m_ok_button	src/campaign_editor/edit_town.cpp	-		
 member	-::t_town_sheet_base::m_ok_button_disable_count	src/campaign_editor/edit_town.cpp	-		
 member	-::t_town_sheet_base::m_skills_page	src/campaign_editor/edit_town.cpp	-		
+member	t_editor_army_events::t_data::m_built_in_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
+member	t_editor_army_events::t_data::m_continuous_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
+member	t_editor_army_events::t_data::m_timed_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
+member	t_editor_army_events::t_data::m_triggerable_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
+member	t_editor_hero_events::t_data::m_built_in_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
+member	t_editor_hero_events::t_data::m_continuous_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
+member	t_editor_hero_events::t_data::m_timed_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
+member	t_editor_hero_events::t_data::m_triggerable_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
 member	-::t_editor_adv_object_writer::m_stream	src/campaign_editor/editor_adv_object_io.cpp	-		
 member	t_factory_entry::m_factory	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 member	t_major_subtype_entry::m_minor_subtypes	src/campaign_editor/editor_adv_object_type_factory.cpp	-		

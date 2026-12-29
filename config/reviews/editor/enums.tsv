@@ -32,8 +32,8 @@ include/campaign_editor/event_player_type.h	t_event_player_type	k_event_player_h
 include/campaign_editor/main_frame.h	t_main_frame::t_type_search_result	k_type_is_selected=0 k_type_found=1 k_type_not_found=2	ours	-		
 include/campaign_editor/map_window.h	t_map_window_mode	k_map_window_select=0 k_map_window_erase=1 k_map_window_terrain=2 k_map_window_road=3 k_map_window_rock_terrain=4 k_map_window_elevation=5 k_map_window_obstacles=6 k_map_window_mode_count=7	ours	-		
 include/campaign_editor/mfc_file_buffer.h	t_mfc_file_buffer::{k_buffer_size}	k_buffer_size=512	no name	one value		
-include/campaign_editor/objective_toolkit.h	t_sec_bar_style	k_sec_bar_fixed_size=4 k_sec_bar_in_fixed_row=8 k_sec_bar_border_space=16 k_sec_bar_maximized=128 k_sec_bar_own_borders=256 k_sec_bar_gripper=512 k_sec_bar_close_button=1024 k_sec_bar_expand_button=2048	ours	nothing has this type		
 include/campaign_editor/objective_toolkit.h	{k_sec_drag_help_id}	k_sec_drag_help_id=20535	no name	one value		
+include/campaign_editor/objective_toolkit.h	SECListBoxEditor::{NUM_BUTTONS}	NUM_BUTTONS=4	no name	one value		
 include/campaign_editor/timed_event_properties_general_page.h	t_timed_event_properties_general_page::{k_day_digits}	k_day_digits	no name	one value		
 src/campaign_editor/adv_object_listing_window_base.cpp	t_adv_object_listing_window_base::t_impl::t_scroll_direction	k_scroll_none=0 k_scroll_up=1 k_scroll_down=2	ours	-		
 src/campaign_editor/campaign_doc.cpp	-::{k_history_size}	k_history_size=100 k_no_saved_state=101	no name	-		

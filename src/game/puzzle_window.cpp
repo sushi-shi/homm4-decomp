@@ -87,7 +87,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 
 	m_player = player;
 	m_map = frame->get_map();
-	m_color = color;
+	m_selected_color = color;
 	m_treasure_map = NULL;
 	m_alpha = 0;
 	m_fader = new t_fader(this);
@@ -179,10 +179,10 @@ void t_puzzle_window::display_artifact_location()
 {
 	int i;
 
-	if (m_color < 0 || m_color > k_obelisk_color_count)
+	if (m_selected_color < 0 || m_selected_color > k_obelisk_color_count)
 		return;
 
-	t_level_map_point_2d position = m_map->get_obelisk_artifact_position(static_cast<t_obelisk_color>(m_color));
+	t_level_map_point_2d position = m_map->get_obelisk_artifact_position(static_cast<t_obelisk_color>(m_selected_color));
 
 	if (position.row == -1 && position.column == -1)
 		return;
@@ -240,7 +240,7 @@ void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 {
 	if (color < 0 || color > k_obelisk_color_count)
 		return;
-	if (button != NULL && color == m_color)
+	if (button != NULL && color == m_selected_color)
 		return;
 
 	t_help_block const& help = get_help_block("puzzle_map"); // Dead in retail (never read)
@@ -248,7 +248,7 @@ void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 	if (m_treasure_map != NULL)
 		m_treasure_map->close();
 	m_alpha = 0;
-	m_color = color;
+	m_selected_color = color;
 
 	int         required = m_map->get_required_obelisks(color);
 	int         visited = m_player->get_obelisk_count(color);

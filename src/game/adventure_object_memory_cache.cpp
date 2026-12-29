@@ -248,6 +248,7 @@ bool t_adventure_object_cache_manager::write(std::streambuf& stream)
 	put<unsigned long>(stream, count);
 
 	t_cache_map::const_iterator cache;
+
 	for (cache = m_caches.begin(); cache != m_caches.end(); cache++)
 	{
 		write_adventure_global_id(stream, cache->first);

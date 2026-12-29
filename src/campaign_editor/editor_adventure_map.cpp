@@ -58,11 +58,6 @@ namespace
 	int const k_no_object = -1;
 	int const k_bits_per_byte = 8;
 
-	// The versions of a record of an object advance independently of the map version.
-	int const k_original_object_version = 0;
-	int const k_object_version_with_data = 1;
-	int const k_object_version_with_army_data = 2;
-	int const k_object_version_with_qualified_type = 3;
 
 	// In version 10 the single script event list has a version for each entry.
 	int const k_old_script_event_version = 0;

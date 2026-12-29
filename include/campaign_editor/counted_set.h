@@ -49,33 +49,48 @@ public:
 		typename t_map::const_iterator m_iterator;
 	};
 
-	explicit t_counted_set(t_less const& less = t_less(), t_allocator const& allocator = t_allocator())
-		: m_map(less, allocator)
-	{
-	}
+	explicit t_counted_set(t_less const& less = t_less(), t_allocator const& allocator = t_allocator());
 
-	const_iterator begin() const
-	{
-		return m_map.begin();
-	}
-	bool empty() const
-	{
-		return m_map.empty();
-	}
-	const_iterator end() const
-	{
-		return m_map.end();
-	}
-	const_iterator find(t_key const& key) const
-	{
-		return m_map.find(key);
-	}
+	const_iterator begin() const;
+	bool empty() const;
+	const_iterator end() const;
+	const_iterator find(t_key const& key) const;
 	size_t                          erase(t_key const& key); // how many keys were found, as std::set has it
 	std::pair<const_iterator, bool> insert(t_key const& key);
 
 private:
 	t_map m_map;
 };
+
+template <class t_key, class t_less, class t_allocator>
+t_counted_set<t_key, t_less, t_allocator>::t_counted_set(t_less const& less, t_allocator const& allocator)
+	: m_map(less, allocator)
+{
+}
+
+template <class t_key, class t_less, class t_allocator>
+t_counted_set<t_key, t_less, t_allocator>::const_iterator t_counted_set<t_key, t_less, t_allocator>::begin() const
+{
+	return m_map.begin();
+}
+
+template <class t_key, class t_less, class t_allocator>
+bool t_counted_set<t_key, t_less, t_allocator>::empty() const
+{
+	return m_map.empty();
+}
+
+template <class t_key, class t_less, class t_allocator>
+t_counted_set<t_key, t_less, t_allocator>::const_iterator t_counted_set<t_key, t_less, t_allocator>::end() const
+{
+	return m_map.end();
+}
+
+template <class t_key, class t_less, class t_allocator>
+t_counted_set<t_key, t_less, t_allocator>::const_iterator t_counted_set<t_key, t_less, t_allocator>::find(t_key const& key) const
+{
+	return m_map.find(key);
+}
 
 template <class t_key, class t_less, class t_allocator>
 size_t t_counted_set<t_key, t_less, t_allocator>::erase(t_key const& key)

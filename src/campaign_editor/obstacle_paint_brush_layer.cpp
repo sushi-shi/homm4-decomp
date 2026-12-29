@@ -19,6 +19,16 @@ namespace
 
 	typedef t_vector_set<t_map_point_2d> t_point_set;
 
+	// An obstacle with no impassable cells covers its whole footprint.
+	bool covers_cell(t_footprint const& footprint, t_map_point_2d const& cell, bool any_cells_impassable)
+	{
+		bool result = true;
+
+		if (any_cells_impassable)
+			result = footprint.is_cell_impassable(cell);
+		return result;
+	}
+
 	// A tile where the obstacle fits.
 	struct t_candidate
 	{
@@ -96,9 +106,10 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 			point.level = level;
 			for (point.row = 0; point.row < layers.get_size(); ++point.row)
 			{
+				int row_start = layers.get_row_start(point.row);
 				int row_end = layers.get_row_end(point.row);
 
-				for (point.column = layers.get_row_start(point.row); point.column < row_end; ++point.column)
+				for (point.column = row_start; point.column < row_end; ++point.column)
 				{
 					if (layers.get(point) != layer)
 						continue;
@@ -169,9 +180,9 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 
 				if (any_cells_impassable)
 				{
-					t_map_point_2d offset;
-
 					cell_count = 0;
+
+					t_map_point_2d offset;
 					for (offset.row = 0; offset.row < size.row; ++offset.row)
 					{
 						for (offset.column = 0; offset.column < size.column; ++offset.column)
@@ -192,15 +203,15 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 
 				for (t_point_set::iterator pos = allowed_points.begin(); pos != allowed_points.end(); ++pos)
 				{
-					bool           is_blocked = false;
 					int            covered_count = 0;
+					bool           is_blocked = false;
 					t_map_point_2d cell;
 
 					for (cell.row = 0; !is_blocked && cell.row < size.row; ++cell.row)
 					{
 						for (cell.column = 0; !is_blocked && cell.column < size.column; ++cell.column)
 						{
-							if (any_cells_impassable && !footprint.is_cell_impassable(cell))
+							if (!covers_cell(footprint, cell, any_cells_impassable))
 								continue;
 
 							t_map_point_2d covered_point = *pos + cell;
@@ -218,7 +229,7 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 					}
 					if (is_blocked || covered_count <= 0)
 						continue;
-					if (covered_count == cell_count && !fits_exactly)
+					if (cell_count == covered_count && !fits_exactly)
 					{
 						fits_exactly = true;
 						candidates.clear();
@@ -273,10 +284,9 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 					for (std::map<int, int>::iterator change = params.height_changes.begin(); change != params.height_changes.end();
 					     ++change)
 					{
-						std::pair<std::map<int, int>::iterator, bool> insertion;
+						std::map<int, int>::iterator insertion = height_changes.insert(std::make_pair(change->first, 0)).first;
 
-						insertion = height_changes.insert(std::map<int, int>::value_type(change->first, 0));
-						insertion.first->second += change->second;
+						insertion->second += change->second;
 					}
 
 					t_map_point_2d offset;
@@ -285,13 +295,15 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 					{
 						for (offset.column = 0; offset.column < size.column; ++offset.column)
 						{
-							if (any_cells_impassable && !footprint.is_cell_impassable(offset))
+							if (!covers_cell(footprint, offset, any_cells_impassable))
 								continue;
 
 							t_level_map_point_2d covered_point(candidate->pos + offset, level);
 
+							// Evidence: the multiply at 0x60c7bb uses the loop level. Passing covered_point
+							// directly to get makes VC6 read the level from the checked point.
 							if (occupied_tiles.is_valid(covered_point))
-								occupied_tiles.get(covered_point) = true;
+								occupied_tiles.get(t_level_map_point_2d(covered_point, level)) = true;
 							free_points.erase(covered_point);
 						}
 					}

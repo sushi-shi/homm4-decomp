@@ -35,7 +35,7 @@ namespace
 }
 
 t_animator::t_animator(t_scroll_menu* menu)
-	: t_idle_processor(0, 20), m_menu(menu)
+	: t_idle_processor(0, k_minimum_idle_delay), m_menu(menu)
 {
 }
 

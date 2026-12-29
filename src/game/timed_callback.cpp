@@ -3,7 +3,7 @@
 
 VA(0x0088c4f0, 0x1d)
 t_timed_callback::t_timed_callback()
-	: t_idle_processor(1, 20)
+	: t_idle_processor(1, k_minimum_idle_delay)
 {
 }
 

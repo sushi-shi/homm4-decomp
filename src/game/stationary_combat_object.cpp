@@ -17,7 +17,7 @@ static int const k_stationary_object_version = 1;
 VA(0x00876520, 0x1c1)
 t_stationary_combat_object::t_stationary_combat_object(t_battlefield& battlefield, t_combat_object_model_cache const& cache,
                                                        bool has_id)
-	: t_abstract_combat_object(&battlefield), t_idle_processor(1, 20), m_battlefield(battlefield)
+	: t_abstract_combat_object(&battlefield), t_idle_processor(1, k_minimum_idle_delay), m_battlefield(battlefield)
 {
 	m_model = cache.get();
 	m_model_name = cache.get_name();
@@ -38,7 +38,7 @@ t_stationary_combat_object::t_stationary_combat_object(t_battlefield& battlefiel
 
 VA(0x008766f0, 0x10d)
 t_stationary_combat_object::t_stationary_combat_object(t_battlefield& battlefield, t_compound_object* object)
-	: t_abstract_combat_object(&battlefield), t_idle_processor(1, 20), m_battlefield(battlefield)
+	: t_abstract_combat_object(&battlefield), t_idle_processor(1, k_minimum_idle_delay), m_battlefield(battlefield)
 {
 	m_compound_object = object;
 	m_segment = NULL;

@@ -434,7 +434,7 @@ static t_external_string const k_text_damage_range_2("text_damage_range_2");
 
 VA(0x0055f840, 0x4b2)
 t_battlefield::t_battlefield(t_creature_array* attacker, t_creature_array* defender, t_combat_escape_data const& escape_data, int seed)
-	: t_idle_processor(0, 20), m_escape_data(&escape_data)
+	: t_idle_processor(0, k_minimum_idle_delay), m_escape_data(&escape_data)
 {
 	// Chosen for the match, not proven: the name.
 	t_window* window = t_window::get_main_window();
@@ -450,7 +450,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
                              t_combat_window* window,
                              std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle,
                              t_combat_escape_data const* escape_data, int seed)
-	: t_idle_processor(0, 20), m_map(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell()),
+	: t_idle_processor(0, k_minimum_idle_delay), m_map(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell()),
 	  m_vertices(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell_vertex()),
 	  m_escape_data(escape_data),
 	  m_view_size(compute_view_size_id(view_size))
@@ -496,7 +496,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
                              std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle,
                              int const* magic_dampener_bonus, t_combat_escape_data const* escape_data,
                              t_town_image_level castle_level, t_town_type town_type, bool is_garrison, int seed)
-	: t_idle_processor(0, 20), m_map(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell()),
+	: t_idle_processor(0, k_minimum_idle_delay), m_map(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell()),
 	  m_vertices(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell_vertex()),
 	  m_escape_data(escape_data),
 	  m_view_size(compute_view_size_id(view_size))

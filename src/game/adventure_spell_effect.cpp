@@ -262,7 +262,7 @@ bool t_adventure_spell_effect::is_trigger_cell(t_map_point_2d const& cell) const
 VA(0x00509680, 0x187)
 t_adventure_animation_spell_effect::t_adventure_animation_spell_effect(t_adventure_object const& object, bool is_underlay,
                                                                        t_cached_ptr<t_animation> animation)
-	: t_adventure_spell_effect(object, is_underlay), t_idle_processor(1, 20), m_animation(animation), m_frame(0)
+	: t_adventure_spell_effect(object, is_underlay), t_idle_processor(1, k_minimum_idle_delay), m_animation(animation), m_frame(0)
 {
 	assert(m_animation.get() != NULL);
 }

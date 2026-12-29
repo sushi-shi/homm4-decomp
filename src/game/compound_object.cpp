@@ -13,7 +13,7 @@ static int const k_compound_object_version = 0;
 
 VA(0x00637a90, 0x94)
 t_compound_object::t_compound_object()
-	: t_idle_processor(1, 20)
+	: t_idle_processor(1, k_minimum_idle_delay)
 {
 	m_is_animated = true;
 	m_is_removed = false;
@@ -21,7 +21,7 @@ t_compound_object::t_compound_object()
 
 VA(0x00637c40, 0x96)
 t_compound_object::t_compound_object(t_battlefield& battlefield)
-	: t_idle_processor(1, 20)
+	: t_idle_processor(1, k_minimum_idle_delay)
 {
 	m_is_animated = true;
 	m_is_removed = false;
@@ -29,7 +29,7 @@ t_compound_object::t_compound_object(t_battlefield& battlefield)
 
 VA(0x00637ce0, 0xf5)
 t_compound_object::t_compound_object(t_combat_object_model_cache const& cache)
-	: t_idle_processor(1, 20), m_model(cache.get())
+	: t_idle_processor(1, k_minimum_idle_delay), m_model(cache.get())
 {
 	m_model_name = cache.get_name();
 	m_is_animated = true;

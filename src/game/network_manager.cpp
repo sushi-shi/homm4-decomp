@@ -33,7 +33,7 @@ t_network_message_processor_registration::~t_network_message_processor_registrat
 
 VA(0x007a76e0, 0x121)
 t_network_manager::t_network_manager()
-	: t_idle_processor(0, 20), m_accepts_players(false), m_operation(0), m_handler(NULL), m_is_connected(false),
+	: t_idle_processor(0, k_minimum_idle_delay), m_accepts_players(false), m_operation(0), m_handler(NULL), m_is_connected(false),
 	  m_host_search_finished(true), m_host_search(0), m_local_player_id(0), m_max_payload(0x1400), m_is_suspended(false)
 {
 }

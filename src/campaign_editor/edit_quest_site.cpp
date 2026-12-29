@@ -146,6 +146,8 @@ namespace
 		DDX_Control(pDX, IDC_QUEST_MESSAGE, m_message_edit);
 	}
 
+	// Retail bug: this page returns its cleared change flag without setting
+	// the focus. The other pages return the result from CPropertyPage.
 	VA(0x0052d0e0, 0x8e)
 	BOOL t_message_page_base::OnInitDialog()
 	{

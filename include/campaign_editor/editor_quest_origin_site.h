@@ -101,10 +101,11 @@ public:
 class t_editor_quest_site : public t_editor_quest_origin_site
 {
 public:
-	// Chosen for the match, not proven: the class in between. Without it the constructor of the
-	// site's data is copied into the readers of the guard and of the hut. A class named t_state has
-	// a reason for it: this compiler takes t_editor_quest_origin_site::t_state::read() in it for a
-	// call without an object.
+	// The gate reads the origin state directly. The guard and the hut share this base.
+	//
+	// Evidence: the gate unwinds through 0x585090. The guard and hut unwind the same
+	// four bytes through a second destructor at 0x585390 (0x706900 and 0x706a70).
+	// A typedef loses that destructor and changes the guard and hut readers.
 	struct t_base_state : public t_editor_quest_origin_site::t_state
 	{
 	};

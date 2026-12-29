@@ -19,9 +19,9 @@ namespace
 
 	namespace quest_gate_details
 	{
-		int const k_version = 1;
+		int const k_map_version = 1;
 
-		inline int to_base_format_version(int version)
+		inline int to_base_map_format_version(int version)
 		{
 			if (version < 1)
 				return 0;
@@ -31,7 +31,7 @@ namespace
 
 	namespace quest_site_details
 	{
-		inline int to_base_format_version(int version)
+		inline int to_base_map_format_version(int version)
 		{
 			if (version < 1)
 				return 0;
@@ -41,9 +41,9 @@ namespace
 
 	namespace quest_guard_details
 	{
-		int const k_version = 2;
+		int const k_map_version = 2;
 
-		inline int to_base_format_version(int version)
+		inline int to_base_map_format_version(int version)
 		{
 			if (version < 1)
 				return 0;
@@ -55,9 +55,9 @@ namespace
 
 	namespace seers_hut_details
 	{
-		int const k_version = 2;
+		int const k_map_version = 2;
 
-		inline int to_base_format_version(int version)
+		inline int to_base_map_format_version(int version)
 		{
 			if (version < 1)
 				return 0;
@@ -333,12 +333,12 @@ bool t_editor_quest_gate::read(std::streambuf& stream)
 	{
 		int version = get<unsigned short>(stream);
 
-		if (version < 0 || version > quest_gate_details::k_version)
+		if (version < 0 || version > quest_gate_details::k_map_version)
 			return false;
 
 		t_state state;
 
-		if (!state.read(stream, quest_gate_details::to_base_format_version(version)))
+		if (!state.read(stream, quest_gate_details::to_base_map_format_version(version)))
 			return false;
 		m_data.swap(state.m_data);
 	}
@@ -354,7 +354,7 @@ bool t_editor_quest_gate::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, quest_gate_details::k_version);
+		put<unsigned short>(stream, quest_gate_details::k_map_version);
 		if (!write_data(stream))
 			return false;
 	}
@@ -379,7 +379,7 @@ t_editor_quest_site::t_state::t_state()
 // The question came with version 1, the script with version 2.
 bool t_editor_quest_site::t_state::read(std::streambuf& stream, int version)
 {
-	if (!t_base_state::read(stream, quest_site_details::to_base_format_version(version)))
+	if (!t_base_state::read(stream, quest_site_details::to_base_map_format_version(version)))
 		return false;
 	if (version < 1)
 		return true;
@@ -519,12 +519,12 @@ bool t_editor_quest_guard::read(std::streambuf& stream)
 	{
 		int version = get<unsigned short>(stream);
 
-		if (version < 0 || version > quest_guard_details::k_version)
+		if (version < 0 || version > quest_guard_details::k_map_version)
 			return false;
 
 		t_state state;
 
-		if (!state.read(stream, quest_guard_details::to_base_format_version(version)))
+		if (!state.read(stream, quest_guard_details::to_base_map_format_version(version)))
 			return false;
 		swap(state);
 	}
@@ -540,7 +540,7 @@ bool t_editor_quest_guard::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, quest_guard_details::k_version);
+		put<unsigned short>(stream, quest_guard_details::k_map_version);
 		if (!write_data(stream))
 			return false;
 	}
@@ -614,12 +614,12 @@ bool t_editor_seers_hut::read(std::streambuf& stream)
 	{
 		int version = get<unsigned short>(stream);
 
-		if (version < 0 || version > seers_hut_details::k_version)
+		if (version < 0 || version > seers_hut_details::k_map_version)
 			return false;
 
 		t_state state;
 
-		if (!state.read(stream, seers_hut_details::to_base_format_version(version)))
+		if (!state.read(stream, seers_hut_details::to_base_map_format_version(version)))
 			return false;
 
 		std::string completed_message;
@@ -627,7 +627,7 @@ bool t_editor_seers_hut::read(std::streambuf& stream)
 		if (version >= 1)
 		{
 			if (!read_string16(stream, completed_message)
-			    || version < 2 && !state.read_completion_script(stream))
+			    || (version < 2 && !state.read_completion_script(stream)))
 				return false;
 		}
 		swap(state);
@@ -645,7 +645,7 @@ bool t_editor_seers_hut::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, seers_hut_details::k_version);
+		put<unsigned short>(stream, seers_hut_details::k_map_version);
 	}
 	catch (t_streambuf_write_failure const&)
 	{

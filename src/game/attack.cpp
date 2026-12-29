@@ -25,9 +25,9 @@
 DATA_AT(0x00aa0b70)
 t_external_string const k_combat_action_cause_effect("combat_action.cause_effect");
 DATA_AT(0x00aa0b58)
-static t_external_string const k_text_devour("combat_action.devour");
+static t_external_string const k_combat_action_devour("combat_action.devour");
 DATA_AT(0x00aa0b40)
-static t_external_string const k_text_freeze("combat_action.freeze_enemy");
+static t_external_string const k_combat_action_freeze_enemy("combat_action.freeze_enemy");
 
 VA(0x00554320, 0x12d)
 static std::string get_effect_text(t_spell spell)
@@ -89,7 +89,7 @@ namespace
 	VA(0x00552490, 0x170)
 	void t_devour::operator()()
 	{
-		t_combat_action_message message(m_attacker, k_text_devour, k_combat_action_message_priority_normal);
+		t_combat_action_message message(m_attacker, k_combat_action_devour, k_combat_action_message_priority_normal);
 		t_handler_1<t_window*>  handler = new t_devour_end(m_battlefield, m_target, m_count, message);
 
 		m_battlefield.start_animation(m_target, k_spell_devour, handler, message);
@@ -154,7 +154,7 @@ static void start_freeze(t_counted_ptr<t_combat_creature> attacker, t_counted_pt
 {
 	if (target->get_number() > 0)
 	{
-		t_combat_action_message message(*attacker, k_text_freeze, k_combat_action_message_priority_normal);
+		t_combat_action_message message(*attacker, k_combat_action_freeze_enemy, k_combat_action_message_priority_normal);
 
 		target->set_spell(k_spell_frozen, message, 0, k_spell_source_cast);
 
@@ -244,7 +244,7 @@ void t_attack::check_random_curse()
 }
 
 DATA_AT(0x00aa0b28)
-static t_external_string const k_text_stone_gaze("combat_action.stone_gaze");
+static t_external_string const k_combat_action_stone_gaze("combat_action.stone_gaze");
 
 VA(0x005532c0, 0x179)
 static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counted_ptr<t_combat_creature> target, int count)
@@ -253,7 +253,7 @@ static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counte
 		count = target->get_number();
 	if (count > 0)
 	{
-		t_combat_action_message            message(*attacker, k_text_stone_gaze, k_combat_action_message_priority_normal);
+		t_combat_action_message            message(*attacker, k_combat_action_stone_gaze, k_combat_action_message_priority_normal);
 		t_counted_ptr<t_stoning_animation> animation = new t_stoning_animation(*target, count);
 		t_battlefield&                     battlefield = target->get_battlefield();
 
@@ -529,7 +529,7 @@ namespace
 }
 
 DATA_AT(0x00aa0b10)
-static t_external_string const k_text_vampirism("combat_action.vampirism");
+static t_external_string const k_combat_action_vampirism("combat_action.vampirism");
 
 // Half of the damage heals the attacker and brings its dead back to life, a quarter if the target
 // is protected from death.
@@ -562,7 +562,7 @@ void t_attack::check_vampirism()
 	}
 
 	t_handler_1<t_window*>  handler;
-	t_combat_action_message message(*m_attacker, k_text_vampirism, k_combat_action_message_priority_normal);
+	t_combat_action_message message(*m_attacker, k_combat_action_vampirism, k_combat_action_message_priority_normal);
 
 	handler = new t_vampirism(*m_battlefield, *m_attacker, hits);
 	battlefield.start_animation(*m_attacker, k_spell_vampirism, handler, message);

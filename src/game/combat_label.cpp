@@ -80,7 +80,7 @@ void t_combat_label::set_creature(t_combat_creature const* creature, t_player_co
 		status_position = status_caches.insert(std::make_pair(scale, cache)).first;
 	}
 	m_status_bitmaps = status_position->second.get();
-	m_is_selected = false;
+	m_selected = false;
 	for (i = 0; i < m_bitmaps->size(); i++)
 	{
 		if (strnicmp((*m_bitmaps)[i].get_name().c_str(), "frame", 5) == 0)
@@ -124,9 +124,9 @@ void t_combat_label::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsign
 void t_combat_label::set_frame(int frame)
 {
 	m_frame = frame;
-	if (m_frame >= m_frames[m_is_selected].size())
+	if (m_frame >= m_frames[m_selected].size())
 		m_frame = 0;
-	m_layer = m_frames[m_is_selected][m_frame];
+	m_layer = m_frames[m_selected][m_frame];
 }
 
 VA(0x00601070, 0x71)
@@ -218,9 +218,9 @@ t_screen_rect t_combat_label::get_rect() const
 {
 	t_screen_rect result;
 
-	result = (*m_bitmaps)[m_frames[m_is_selected][0]].get_rect();
-	for (int i = 1; i < m_frames[m_is_selected].size(); i++)
-		result = get_extent(result, (*m_bitmaps)[m_frames[m_is_selected][i]].get_rect());
+	result = (*m_bitmaps)[m_frames[m_selected][0]].get_rect();
+	for (int i = 1; i < m_frames[m_selected].size(); i++)
+		result = get_extent(result, (*m_bitmaps)[m_frames[m_selected][i]].get_rect());
 	return result + m_offset;
 }
 
@@ -316,7 +316,7 @@ bool t_combat_label::read(t_combat_reader& reader)
 	t_player_color color = battlefield.get_player_color(m_creature->belongs_to_defender());
 
 	set_creature(m_creature, color, battlefield.get_model_scale());
-	m_is_selected = get<unsigned char>(stream) != 0;
+	m_selected = get<unsigned char>(stream) != 0;
 	return true;
 }
 
@@ -329,7 +329,7 @@ bool t_combat_label::write(t_combat_writer& writer) const
 	if (!write_data(stream))
 		return false;
 	writer.write(m_creature);
-	put<unsigned char>(stream, m_is_selected);
+	put<unsigned char>(stream, m_selected);
 	return true;
 }
 

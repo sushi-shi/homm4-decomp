@@ -56,7 +56,7 @@ public:
 	bool write(std::streambuf& stream) const;
 
 private:
-	t_editor_army_stack& operator=(t_editor_army_stack const&); // not used
+	t_editor_army_stack& operator=(t_editor_army_stack const&);
 
 	t_artifact_vector m_artifacts;
 }; // SIZE(t_editor_army_stack, 0x14)

@@ -20,14 +20,14 @@ class t_editor_artifact_visitor
 public:
 	virtual void visit(t_editor_simple_artifact& artifact)
 	{
-		visit(const_cast<t_editor_simple_artifact const&>(artifact));
+		visit(static_cast<t_editor_simple_artifact const&>(artifact));
 	}
 	virtual void visit(t_editor_simple_artifact const& artifact)
 	{
 	}
 	virtual void visit(t_editor_spell_artifact& artifact)
 	{
-		visit(const_cast<t_editor_spell_artifact const&>(artifact));
+		visit(static_cast<t_editor_spell_artifact const&>(artifact));
 	}
 	virtual void visit(t_editor_spell_artifact const& artifact)
 	{
@@ -93,7 +93,7 @@ private:
 }; // SIZE(t_editor_spell_artifact, 0x8)
 
 std::auto_ptr<t_editor_artifact> create_artifact(t_artifact_type type);
-std::auto_ptr<t_editor_artifact> read_artifact(std::streambuf& stream); // null if the stream has none
+std::auto_ptr<t_editor_artifact> read_artifact(std::streambuf& stream); // empty on a read failure or bad type
 bool                             write_artifact(std::streambuf& stream, t_editor_artifact const& artifact);
 bool                             operator==(t_editor_artifact const& left, t_editor_artifact const& right);
 

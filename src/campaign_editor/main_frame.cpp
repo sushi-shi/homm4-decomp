@@ -435,18 +435,16 @@ inline std::bitset<k_map_window_mode_count> const& get_modes_with_options()
 VA(0x005ccc90, 0x79f)
 void t_main_frame::create_tool_options()
 {
-	t_map_window::set_terrain_type(static_cast<t_terrain_type>(1), 0);
-	t_map_window::set_road_type(static_cast<t_road_type>(0));
-	t_map_window::set_rock_terrain_type(static_cast<t_rock_terrain_type>(0));
+	t_map_window::set_terrain_type(k_terrain_grass, 0);
+	t_map_window::set_road_type(k_road_none);
+	t_map_window::set_rock_terrain_type(k_rock_none);
 	t_map_window::set_brush_size(1);
 	t_map_window::set_elevation_brush_size(1);
 	t_map_window::set_max_elevation_distance(1);
 	m_eraser_tool_options = new t_eraser_tool_options_dialog(this, *this, 1);
-	m_terrain_tool_options =
-	    new t_terrain_tool_options_dialog(this, *this, static_cast<t_terrain_type>(1), 0, 1);
-	m_road_tool_options = new t_road_tool_options_dialog(this, *this, static_cast<t_road_type>(0), 1);
-	m_rock_terrain_tool_options =
-	    new t_rock_terrain_tool_options_dialog(this, *this, static_cast<t_rock_terrain_type>(0), 1);
+	m_terrain_tool_options = new t_terrain_tool_options_dialog(this, *this, k_terrain_grass, 0, 1);
+	m_road_tool_options = new t_road_tool_options_dialog(this, *this, k_road_none, 1);
+	m_rock_terrain_tool_options = new t_rock_terrain_tool_options_dialog(this, *this, k_rock_none, 1);
 	m_elevation_tool_options = new t_elevation_tool_options_dialog(this, *this, 1, 1);
 	m_obstacle_tool_options = new t_obstacle_tool_options_dialog(this);
 

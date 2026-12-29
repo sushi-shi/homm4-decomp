@@ -1364,9 +1364,9 @@ bool operator<=(t_qualified_adv_object_type const& left, t_qualified_adv_object_
 VA(0x00465e50, 0x402)
 bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 {
-	int type_num;
-	int major_subtype;
-	int minor_subtype;
+	t_adv_object_type type_num;
+	int               major_subtype;
+	int               minor_subtype;
 
 	try
 	{
@@ -1379,7 +1379,7 @@ bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 		std::string major_keyword;
 		std::string minor_keyword;
 
-		type_num = get<unsigned short>(stream);
+		type_num = static_cast<t_adv_object_type>(get<unsigned short>(stream));
 		stream >> type_keyword;
 		major_subtype = get<unsigned short>(stream);
 		stream >> major_keyword;
@@ -1393,7 +1393,7 @@ bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 		}
 
 		t_adv_object_type_properties const* properties
-			= &get_adv_object_type_properties(t_adv_object_type(type_num));
+			= &get_adv_object_type_properties(type_num);
 
 		if (type_keyword != properties->get_keyword())
 		{
@@ -1455,7 +1455,7 @@ bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 	{
 		return false;
 	}
-	t_qualified_adv_object_type result(t_adv_object_type(type_num), major_subtype, minor_subtype);
+	t_qualified_adv_object_type result(type_num, major_subtype, minor_subtype);
 
 	type = result;
 	return true;

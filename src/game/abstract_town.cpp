@@ -597,17 +597,17 @@ bool t_abstract_town::read_name_from_map(std::streambuf& stream, int version)
 
 bool t_abstract_town::read_player_color_from_map(std::streambuf& stream, int version)
 {
-	int color;
+	t_player_color color;
 
 	if (version >= 1)
 	{
-		color = get<unsigned char>(stream);
+		color = static_cast<t_player_color>(get<unsigned char>(stream));
 		if (color < 0 || color >= k_player_color_count)
 			return false;
 	}
 	else
 		color = k_player_gray;
-	set_player_color(t_player_color(color));
+	set_player_color(color);
 	return true;
 }
 

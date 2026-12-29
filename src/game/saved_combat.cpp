@@ -73,7 +73,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 		return false;
 
 	t_counted_ptr<t_combat_context> context;
-	int                             type = get<signed char>(stream);
+	t_combat_context_type           type = static_cast<t_combat_context_type>(get<signed char>(stream));
 
 	switch (type)
 	{

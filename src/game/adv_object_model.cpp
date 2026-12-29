@@ -273,7 +273,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 	std::vector<bool>           cells_impassable;
 	std::vector<bool>           left_edge_triggers;
 	std::vector<bool>           right_edge_triggers;
-	int                         flatness;
+	t_adv_object_flatness       flatness;
 	int                         footprint_version;
 	int                         frames_per_second;
 	bool                        has_flag;
@@ -331,7 +331,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 			::read(stream, type);
 		if (version >= 4)
 		{
-			flatness = get<unsigned char>(stream);
+			flatness = static_cast<t_adv_object_flatness>(get<unsigned char>(stream));
 			if (flatness < 0 || flatness >= k_adv_object_flatness_count)
 				return false;
 		}
@@ -354,7 +354,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 	}
 	m_frames_per_second = frames_per_second;
 	m_type = type;
-	m_flatness = static_cast<t_adv_object_flatness>(flatness);
+	m_flatness = flatness;
 	m_has_flag = has_flag;
 	m_size = size;
 	m_flag_offset = flag_offset;

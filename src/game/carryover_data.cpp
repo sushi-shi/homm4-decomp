@@ -303,12 +303,12 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 
 	for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))
 	{
-		int mastery = get<signed char>(stream);
+		t_skill_mastery mastery = static_cast<t_skill_mastery>(get<signed char>(stream));
 
 		if (mastery < k_mastery_none || mastery >= k_skill_mastery_count)
 			return false;
 		else
-			m_skills[skill] = static_cast<t_skill_mastery>(mastery);
+			m_skills[skill] = mastery;
 	}
 	if (!::read(stream, m_spellbook))
 		return false;

@@ -28,7 +28,7 @@ protected:
 	virtual int  get_footprint_size() const = 0; // in cells
 
 	t_map_point_2d                          m_target_cell;
-	t_counted_ptr<t_abstract_combat_object> m_shadow;
+	t_counted_ptr<t_abstract_combat_object> m_target_shadow;
 }; // SIZE(t_combat_spell_cell_target, 0x44)
 
 #endif

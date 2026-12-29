@@ -614,7 +614,7 @@ t_combat_window::t_combat_window(t_saved_combat& saved_combat, t_window* parent)
 
 	m_is_message_processor = false;
 	m_context = context;
-	m_is_defender = saved_combat.is_remote();
+	m_is_remote_combat = saved_combat.is_remote();
 	m_terrain_map = saved_combat.get_terrain_map();
 	m_battlefield = saved_combat.get_battlefield();
 	m_battlefield->set_combat_window(this);
@@ -639,7 +639,7 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 {
 	m_is_message_processor = false;
 	m_context = context;
-	m_is_defender = false;
+	m_is_remote_combat = false;
 	m_terrain_map = new t_battlefield_terrain_map;
 
 	t_normal_battlefield_creator creator(this, m_context, escape_data);
@@ -661,7 +661,7 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, in
 {
 	m_is_message_processor = false;
 	m_context = context;
-	m_is_defender = true;
+	m_is_remote_combat = true;
 	m_terrain_map = new t_battlefield_terrain_map;
 
 	t_remote_battlefield_creator creator(this, m_context, dampener_bonuses, escape_data, castle_level, town_type, is_garrison);
@@ -695,22 +695,22 @@ void t_combat_window::initialize()
 		if (defender && !defender->is_local())
 		{
 			m_remote_opponent_player_id = defender->get_network_id();
-			m_is_network_game = !defender->is_computer();
+			m_is_networked_combat = !defender->is_computer();
 		}
 		else if (attacker && !attacker->is_local())
 		{
 			m_remote_opponent_player_id = attacker->get_network_id();
-			m_is_network_game = !attacker->is_computer();
+			m_is_networked_combat = !attacker->is_computer();
 		}
 		else
 		{
-			m_is_network_game = false;
+			m_is_networked_combat = false;
 			m_remote_opponent_player_id = 0;
 		}
 	}
 	else
 	{
-		m_is_network_game = false;
+		m_is_networked_combat = false;
 		m_remote_opponent_player_id = 0;
 	}
 	frame->get_map_window()->enable_animation(false);
@@ -721,23 +721,23 @@ void t_combat_window::initialize()
 	switch (rect.width())
 	{
 		case 800:
-			m_layout = k_bitmaps_800.get();
+			m_bitmaps = k_bitmaps_800.get();
 			break;
 		case 1024:
-			m_layout = k_bitmaps_1024.get();
+			m_bitmaps = k_bitmaps_1024.get();
 			break;
 		case 1280:
-			m_layout = k_bitmaps_1280.get();
+			m_bitmaps = k_bitmaps_1280.get();
 			break;
 	}
 	m_ready_creature = NULL;
 
 	t_window*             background;
 	t_window*             border; // Dead in retail (never read)
-	t_bitmap_layer const* layer = m_layout->find("background");
+	t_bitmap_layer const* layer = m_bitmaps->find("background");
 
 	background = new t_bitmap_layer_window(layer, point, this);
-	layer = m_layout->find("border");
+	layer = m_bitmaps->find("border");
 	border = new t_bitmap_layer_window(layer, point, this);
 	create_buttons(background);
 	create_displays(background);
@@ -929,13 +929,13 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 		for (position.column = start_column; position.column < end_column; position.column++)
 		{
 			t_battlefield_terrain_tile& tile = map.get_tile(position);
-			int                         value = random(total, position.row, position.column, k_combat_random_terrain);
+			int                         roll = random(total, position.row, position.column, k_combat_random_terrain);
 
 			terrain = t_terrain_type(k_basic_terrain_count);
 			while (enum_decr(terrain) > k_terrain_grass)
 			{
-				value -= weights[terrain];
-				if (value < 0)
+				roll -= weights[terrain];
+				if (roll < 0)
 					break;
 			}
 			tile.set_terrain(terrain);
@@ -1973,7 +1973,7 @@ static t_button_cache const k_defend_button("button.combat.defend");
 DATA_AT(0x00aaedd8)
 static t_button_cache const k_melee_button("button.combat.melee");
 DATA_AT(0x00aaedc8)
-static t_button_cache const k_shoot_button("button.combat.shoot");
+static t_button_cache const k_ranged_button("button.combat.shoot");
 DATA_AT(0x00aaedb8)
 static t_button_cache const k_move_button("button.combat.move");
 DATA_AT(0x00aaeda8)
@@ -1997,13 +1997,13 @@ void t_combat_window::create_buttons(t_window* background)
 	t_help_block const& help = get_help_block("combat_screen");
 
 	origin = to_client(origin);
-	point = m_layout->find("auto_attack")->get_rect().top_left() - origin;
+	point = m_bitmaps->find("auto_attack")->get_rect().top_left() - origin;
 	m_auto_combat_button = new t_toggle_button(k_auto_combat_button.get(), point, background, false, "");
 	m_auto_combat_button->set_click_handler(bound_handler(*this, &t_combat_window::auto_combat_click));
 	set_help(m_auto_combat_button, help, "auto_combat");
 	m_auto_combat_button->add_hotkey(t_key_event(k_hot_key_auto_combat.c_str()[0]));
 
-	point = m_layout->find("cast_spell")->get_rect().top_left() - origin;
+	point = m_bitmaps->find("cast_spell")->get_rect().top_left() - origin;
 	m_cast_spell_button = new t_button(k_cast_spell_button.get(), point, background, "");
 	m_cast_spell_button->set_click_handler(bound_handler(*this, &t_combat_window::cast_spell_click));
 	set_help(m_cast_spell_button, help, "cast_spell");
@@ -2015,43 +2015,43 @@ void t_combat_window::create_buttons(t_window* background)
 	m_cancel_spell_button->set_visible(false);
 	m_cancel_spell_button->add_hotkey(t_key_event(k_hot_key_cast_spell_combat.c_str()[0]));
 
-	point = m_layout->find("defend")->get_rect().top_left() - origin;
+	point = m_bitmaps->find("defend")->get_rect().top_left() - origin;
 	m_defend_button = new t_button(k_defend_button.get(), point, background, "");
 	m_defend_button->set_click_handler(bound_handler(*this, &t_combat_window::defend_click));
 	set_help(m_defend_button, help, "defend");
 	m_defend_button->add_hotkey(t_key_event(k_hot_key_defend.c_str()[0]));
 
-	point = m_layout->find("combat_options")->get_rect().top_left() - origin;
+	point = m_bitmaps->find("combat_options")->get_rect().top_left() - origin;
 	m_options_button = new t_button(k_options_button.get(), point, background, "");
 	m_options_button->set_click_handler(bound_handler(*this, &t_combat_window::options_click));
 	set_help(m_options_button, help, "options");
 	m_options_button->add_hotkey(t_key_event(k_hot_key_combat_options.c_str()[0]));
 
-	point = m_layout->find("retreat")->get_rect().top_left() - origin;
+	point = m_bitmaps->find("retreat")->get_rect().top_left() - origin;
 	m_retreat_button = new t_button(k_retreat_button.get(), point, background, "");
 	m_retreat_button->set_click_handler(bound_handler(*this, &t_combat_window::retreat_click));
 	set_help(m_retreat_button, help, "retreat");
 	m_retreat_button->add_hotkey(t_key_event(k_hot_key_retreat.c_str()[0]));
 
-	point = m_layout->find("surrender")->get_rect().top_left() - origin;
+	point = m_bitmaps->find("surrender")->get_rect().top_left() - origin;
 	m_surrender_button = new t_button(k_surrender_button.get(), point, background, "");
 	m_surrender_button->set_click_handler(bound_handler(*this, &t_combat_window::surrender_click));
 	set_help(m_surrender_button, help, "surrender");
 	m_surrender_button->add_hotkey(t_key_event(k_hot_key_surrender.c_str()[0]));
 
-	point = m_layout->find("wait")->get_rect().top_left() - origin;
+	point = m_bitmaps->find("wait")->get_rect().top_left() - origin;
 	m_wait_button = new t_button(k_wait_button.get(), point, background, "");
 	m_wait_button->set_click_handler(bound_handler(*this, &t_combat_window::wait_click));
 	set_help(m_wait_button, help, "wait");
 	m_wait_button->add_hotkey(t_key_event(k_hot_key_wait.c_str()[0]));
 
-	point = m_layout->find("melee")->get_rect().top_left() - origin;
+	point = m_bitmaps->find("melee")->get_rect().top_left() - origin;
 	m_cursor_mode_buttons[k_combat_cursor_mode_melee] = new t_button(k_melee_button.get(), point, background, "");
 	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_melee], help, "melee_mode");
 	m_cursor_mode_buttons[k_combat_cursor_mode_strike_and_return] =
 		new t_button(k_strike_and_return_button.get(), point, background, "");
 	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_strike_and_return], help, "strike_and_return_mode");
-	m_cursor_mode_buttons[k_combat_cursor_mode_ranged] = new t_button(k_shoot_button.get(), point, background, "");
+	m_cursor_mode_buttons[k_combat_cursor_mode_ranged] = new t_button(k_ranged_button.get(), point, background, "");
 	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_ranged], help, "ranged_mode");
 	m_cursor_mode_buttons[k_combat_cursor_mode_move] = new t_button(k_move_button.get(), point, background, "");
 	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_move], help, "cursor_mode");
@@ -2082,11 +2082,11 @@ void t_combat_window::create_displays(t_window* background)
 	int                   i;
 
 	origin = to_client(origin);
-	layer = m_layout->find("creature_icon");
+	layer = m_bitmaps->find("creature_icon");
 	rect = layer->get_rect() - origin;
 	m_creature_icon = new t_combat_creature_icon(rect, background, this);
 
-	layer = m_layout->find("health_icon");
+	layer = m_bitmaps->find("health_icon");
 	if (layer != NULL)
 	{
 		m_health_icon = new t_bitmap_layer_window(layer, -origin, background);
@@ -2095,7 +2095,7 @@ void t_combat_window::create_displays(t_window* background)
 	else
 		m_health_icon = NULL;
 
-	layer = m_layout->find("health_text");
+	layer = m_bitmaps->find("health_text");
 	if (layer != NULL)
 	{
 		m_health_text = new t_text_window(get_font(14), layer->get_rect() - origin, background, "", t_pixel_24(0, 0, 0));
@@ -2106,7 +2106,7 @@ void t_combat_window::create_displays(t_window* background)
 	else
 		m_health_text = NULL;
 
-	layer = m_layout->find("spell_points_icon");
+	layer = m_bitmaps->find("spell_points_icon");
 	if (layer != NULL)
 	{
 		m_spell_points_icon = new t_bitmap_layer_window(layer, -origin, background);
@@ -2115,7 +2115,7 @@ void t_combat_window::create_displays(t_window* background)
 	else
 		m_spell_points_icon = NULL;
 
-	layer = m_layout->find("spell_points_text");
+	layer = m_bitmaps->find("spell_points_text");
 	if (layer != NULL)
 	{
 		m_spell_points_text =
@@ -2127,7 +2127,7 @@ void t_combat_window::create_displays(t_window* background)
 	else
 		m_spell_points_text = NULL;
 
-	layer = m_layout->find("shots_icon");
+	layer = m_bitmaps->find("shots_icon");
 	if (layer != NULL)
 	{
 		m_shots_icon = new t_bitmap_layer_window(layer, -origin, background);
@@ -2136,7 +2136,7 @@ void t_combat_window::create_displays(t_window* background)
 	else
 		m_shots_icon = NULL;
 
-	layer = m_layout->find("shots_text");
+	layer = m_bitmaps->find("shots_text");
 	if (layer != NULL)
 	{
 		m_shots_text = new t_text_window(get_font(14), layer->get_rect() - origin, background, "", t_pixel_24(0, 0, 0));
@@ -2151,17 +2151,17 @@ void t_combat_window::create_displays(t_window* background)
 	{
 		std::string name = format_string("spell_%d", i + 1);
 
-		layer = m_layout->find(name);
+		layer = m_bitmaps->find(name);
 		if (layer != NULL)
 		{
 			rect = layer->get_rect() - origin;
-			m_spell_icons[i] = new t_spell_icon_window(k_spell_none, rect, background);
+			m_active_spell_icons[i] = new t_spell_icon_window(k_spell_none, rect, background);
 		}
 		else
-			m_spell_icons[i] = NULL;
+			m_active_spell_icons[i] = NULL;
 	}
 
-	layer = m_layout->find("action_text");
+	layer = m_bitmaps->find("action_text");
 	m_action_text = new t_text_window(get_font(14), layer->get_rect() - origin, background, "", t_pixel_24(0, 0, 0));
 	m_action_text->set_center_horizontal();
 	m_action_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
@@ -2171,15 +2171,15 @@ void t_combat_window::create_displays(t_window* background)
 VA(0x00631940, 0x123)
 void t_combat_window::update_status_icons()
 {
-	bool shows_icons = m_displayers.empty();
-	bool shows_creature = m_ready_creature != NULL && m_displayers.empty();
-	bool shows_action = !m_displayers.empty();
+	bool shows_icons = m_action_displayers.empty();
+	bool shows_creature = m_ready_creature != NULL && m_action_displayers.empty();
+	bool shows_action = !m_action_displayers.empty();
 	int  i;
 
 	if (shows_action)
 	{
-		assert(m_message.is_displayable());
-		m_creature_icon->set_creature(m_message.get_creature(), true);
+		assert(m_action_message.is_displayable());
+		m_creature_icon->set_creature(m_action_message.get_creature(), true);
 	}
 	else if (shows_creature)
 		m_creature_icon->set_creature(m_ready_creature, false);
@@ -2199,12 +2199,12 @@ void t_combat_window::update_status_icons()
 		m_shots_text->set_visible(shows_creature);
 	for (i = 0; i < k_spell_icon_count; i++)
 	{
-		if (m_spell_icons[i] != NULL)
+		if (m_active_spell_icons[i] != NULL)
 		{
-			if (m_spell_icons[i]->get_spell() == k_spell_none)
-				m_spell_icons[i]->set_visible(false);
+			if (m_active_spell_icons[i]->get_spell() == k_spell_none)
+				m_active_spell_icons[i]->set_visible(false);
 			else
-				m_spell_icons[i]->set_visible(shows_creature);
+				m_active_spell_icons[i]->set_visible(shows_creature);
 		}
 	}
 	m_action_text->set_visible(shows_action);
@@ -2256,23 +2256,23 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 
 		if (creature->get_guardian_robe() > 0)
 		{
-			if (m_spell_icons[0] != NULL)
-				m_spell_icons[0]->set_spell(k_spell_robe_of_the_guardian);
+			if (m_active_spell_icons[0] != NULL)
+				m_active_spell_icons[0]->set_spell(k_spell_robe_of_the_guardian);
 			i = 1;
 		}
 		while (it != spells.end() && i != k_spell_icon_count)
 		{
-			if (m_spell_icons[i] != NULL)
+			if (m_active_spell_icons[i] != NULL)
 			{
-				m_spell_icons[i]->set_spell(*it);
+				m_active_spell_icons[i]->set_spell(*it);
 				it++;
 			}
 			i++;
 		}
 		while (i != k_spell_icon_count)
 		{
-			if (m_spell_icons[i] != NULL)
-				m_spell_icons[i]->set_spell(k_spell_none);
+			if (m_active_spell_icons[i] != NULL)
+				m_active_spell_icons[i]->set_spell(k_spell_none);
 			i++;
 		}
 	}
@@ -2284,19 +2284,19 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 {
 	if (!message.is_displayable())
 		return;
-	if (!m_displayers.empty())
+	if (!m_action_displayers.empty())
 	{
-		if (m_message.get_creature() != message.get_creature() || m_message.get_text() != message.get_text())
+		if (m_action_message.get_creature() != message.get_creature() || m_action_message.get_text() != message.get_text())
 		{
-			if (message.get_priority() <= m_message.get_priority())
+			if (message.get_priority() <= m_action_message.get_priority())
 				return;
-			m_displayers.clear();
+			m_action_displayers.clear();
 		}
 		else
-			assert(message.get_priority() == m_message.get_priority());
+			assert(message.get_priority() == m_action_message.get_priority());
 	}
-	m_displayers.push_back(&displayer);
-	m_message = message;
+	m_action_displayers.push_back(&displayer);
+	m_action_message = message;
 	m_action_text->set_text(message.get_text());
 	update_status_icons();
 }
@@ -2306,14 +2306,14 @@ void t_combat_window::end_displayed_creature_action(t_combat_action_message_disp
 {
 	t_displayer_list::iterator it;
 
-	for (it = m_displayers.begin(); it != m_displayers.end() && *it != &displayer; it++)
+	for (it = m_action_displayers.begin(); it != m_action_displayers.end() && *it != &displayer; it++)
 		;
-	if (it == m_displayers.end())
+	if (it == m_action_displayers.end())
 		return;
-	m_displayers.erase(it);
-	if (m_displayers.empty())
+	m_action_displayers.erase(it);
+	if (m_action_displayers.empty())
 	{
-		m_message.clear();
+		m_action_message.clear();
 		update_status_icons();
 	}
 }
@@ -2330,7 +2330,7 @@ void t_combat_window::set_cursor_mode(t_combat_cursor_mode mode)
 VA(0x00631fc0, 0x111)
 void t_combat_window::defend_click(t_button*)
 {
-	if (m_is_network_game)
+	if (m_is_networked_combat)
 	{
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_defend);
 
@@ -2566,7 +2566,7 @@ void t_combat_window::surrender_click(t_button*)
 VA(0x00633020, 0x111)
 void t_combat_window::wait_click(t_button*)
 {
-	if (m_is_network_game)
+	if (m_is_networked_combat)
 	{
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_wait);
 
@@ -2821,7 +2821,7 @@ bool t_combat_window::process_message(t_counted_ptr<t_network_message> message)
 		case k_message_auto_combat_off:
 		case k_message_retreat:
 		case k_message_request_surrender:
-			m_messages.push_back(message);
+			m_pending_messages.push_back(message);
 			return true;
 	}
 	return false;
@@ -2848,23 +2848,23 @@ void t_combat_window::process_start_messages()
 	{
 		t_counted_ptr<t_combat_window> self = this;
 
-		while (is_open() && m_battlefield->get_state() == k_combat_state_turn_start && m_messages.size() != 0)
+		while (is_open() && m_battlefield->get_state() == k_combat_state_turn_start && m_pending_messages.size() != 0)
 		{
-			t_counted_ptr<t_network_message> message = m_messages.front();
+			t_counted_ptr<t_network_message> message = m_pending_messages.front();
 
 			message->reset_for_read();
 			switch (message->get_type())
 			{
 				case k_message_action_started:
-					m_messages.pop_front();
+					m_pending_messages.pop_front();
 					net_action_started(message);
 					break;
 				case k_message_first_action_received:
-					m_messages.pop_front();
+					m_pending_messages.pop_front();
 					net_first_action_received(message);
 					break;
 				case k_message_auto_combat_off:
-					m_messages.pop_front();
+					m_pending_messages.pop_front();
 					net_auto_combat_off(message);
 					break;
 				default:
@@ -2905,10 +2905,10 @@ void t_combat_window::process_action_messages()
 				return;
 			if (m_battlefield->get_state() != k_combat_state_remote_turn)
 				return;
-			if (m_messages.size() == 0)
+			if (m_pending_messages.size() == 0)
 				return;
 
-			t_counted_ptr<t_network_message> message = m_messages.front();
+			t_counted_ptr<t_network_message> message = m_pending_messages.front();
 
 			message->reset_for_read();
 
@@ -2918,7 +2918,7 @@ void t_combat_window::process_action_messages()
 				return;
 			if (m_battlefield->has_creature_dialog())
 				m_battlefield->close_creature_dialog();
-			m_messages.pop_front();
+			m_pending_messages.pop_front();
 			switch (type)
 			{
 				case k_message_begin_move:
@@ -2948,7 +2948,7 @@ void t_combat_window::process_action_messages()
 				case k_message_request_surrender:
 					if (m_battlefield->is_dialog_delay())
 					{
-						m_messages.push_front(message);
+						m_pending_messages.push_front(message);
 						return;
 					}
 					net_surrender_requested(message);
@@ -2984,20 +2984,20 @@ void t_combat_window::process_retreat_messages()
 			return;
 		if (m_battlefield->get_state() != k_combat_state_computer_turn)
 			return;
-		if (m_messages.size() == 0)
+		if (m_pending_messages.size() == 0)
 			return;
 
-		t_counted_ptr<t_network_message> message = m_messages.front();
+		t_counted_ptr<t_network_message> message = m_pending_messages.front();
 
 		message->reset_for_read();
 		switch (message->get_type())
 		{
 			case k_message_retreat:
-				m_messages.pop_front();
+				m_pending_messages.pop_front();
 				net_retreat(message);
 				break;
 			case k_message_request_surrender:
-				m_messages.pop_front();
+				m_pending_messages.pop_front();
 				net_surrender_requested(message);
 				break;
 			default:
@@ -3024,7 +3024,7 @@ void t_combat_window::net_drop_player(t_network_message* message)
 
 	if (player_id != m_remote_opponent_player_id)
 		return;
-	if (is_defender())
+	if (is_remote_combat())
 	{
 		ok_dialog(k_text_remote_opponent_dropped, false);
 		close();
@@ -3032,10 +3032,10 @@ void t_combat_window::net_drop_player(t_network_message* message)
 	}
 	if (is_network_game())
 	{
-		bool is_defending = !is_defender();
+		bool is_defending = !is_remote_combat();
 
 		ok_dialog(k_text_networked_opponent_dropped, false);
-		m_is_network_game = false;
+		m_is_networked_combat = false;
 		m_battlefield->lost_remote_player(is_defending);
 	}
 }
@@ -3043,7 +3043,7 @@ void t_combat_window::net_drop_player(t_network_message* message)
 VA(0x00634c80, 0x2eb)
 void t_combat_window::net_send_action_started(unsigned long action_id)
 {
-	if (!m_is_network_game)
+	if (!m_is_networked_combat)
 		return;
 	try
 	{
@@ -3080,7 +3080,7 @@ void t_combat_window::net_action_started(t_network_message* message)
 VA(0x00634f70, 0x21e)
 void t_combat_window::net_send_first_action_received()
 {
-	if (!m_is_network_game)
+	if (!m_is_networked_combat)
 		return;
 	try
 	{
@@ -3104,7 +3104,7 @@ void t_combat_window::net_first_action_received(t_network_message* message)
 VA(0x00635190, 0x25a)
 void t_combat_window::net_send_begin_move(t_map_point_2d const& position)
 {
-	if (!m_is_network_game)
+	if (!m_is_networked_combat)
 		return;
 	try
 	{
@@ -3134,7 +3134,7 @@ void t_combat_window::net_begin_move(t_network_message* message)
 VA(0x006353f0, 0x294)
 void t_combat_window::net_send_begin_ranged_attack(t_combat_target const& target)
 {
-	if (!m_is_network_game)
+	if (!m_is_networked_combat)
 		return;
 	try
 	{
@@ -3170,7 +3170,7 @@ void t_combat_window::net_begin_ranged_attack(t_network_message* message)
 VA(0x00635690, 0x2fe)
 void t_combat_window::net_send_move_to_attack(t_combat_target const& target, t_map_point_2d const& position, bool returns)
 {
-	if (!m_is_network_game)
+	if (!m_is_networked_combat)
 		return;
 	try
 	{
@@ -3211,7 +3211,7 @@ void t_combat_window::net_move_to_attack(t_network_message* message)
 VA(0x00635990, 0x285)
 void t_combat_window::net_send_auto_combat()
 {
-	if (!m_is_network_game)
+	if (!m_is_networked_combat)
 		return;
 	try
 	{
@@ -3282,7 +3282,7 @@ void t_combat_window::net_cast_spell(t_network_message* message)
 VA(0x00635fb0, 0x21e)
 void t_combat_window::net_send_retreat()
 {
-	if (!m_is_network_game)
+	if (!m_is_networked_combat)
 		return;
 	try
 	{
@@ -3300,7 +3300,7 @@ void t_combat_window::net_send_retreat()
 
 void t_combat_window::net_retreat(t_network_message* message)
 {
-	bool opponent_is_defender = !m_is_defender;
+	bool opponent_is_defender = !m_is_remote_combat;
 
 	if (opponent_is_defender)
 		force_combat_termination(k_combat_result_defender_retreated);
@@ -3322,7 +3322,7 @@ bool t_combat_window::net_request_surrender()
 			return true;
 		}
 
-		bool          is_defender = m_is_defender || !m_is_network_game;
+		bool          is_defender = m_is_remote_combat || !m_is_networked_combat;
 		t_hero const* hero;
 		t_skill       skill;
 
@@ -3349,7 +3349,7 @@ bool t_combat_window::net_request_surrender()
 VA(0x00636610, 0x205)
 void t_combat_window::net_surrender_requested(t_network_message* message)
 {
-	bool is_defender = !m_is_defender;
+	bool is_defender = !m_is_remote_combat;
 	bool was_forced;
 	bool is_accepted = request_surrender(*m_battlefield, is_defender, was_forced);
 
@@ -3370,7 +3370,7 @@ void t_combat_window::net_send_skip_creature_id()
 {
 	try
 	{
-		if (m_is_network_game)
+		if (m_is_networked_combat)
 		{
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_skip_creature_id);
 

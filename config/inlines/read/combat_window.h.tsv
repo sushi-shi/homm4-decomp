@@ -7,7 +7,7 @@ t_combat_window::get_battlefield_window() const	440be566c476	Complete's own, not
 t_combat_window::get_context() const	bcdc7cac966d	equal to 2002
 t_combat_window::get_remote_opponent_player_id() const	1b5f46228465	equal to 2002
 t_combat_window::get_result() const	ac9e37a4a8fd	equal to 2002
-t_combat_window::is_defender() const	e76041a199bb	Complete's own, not in 2002; read, nothing written out
+t_combat_window::is_remote_combat() const	e76041a199bb	Complete's own, not in 2002; net_drop_player needs the call: with the member read directly it is 71.71
 t_combat_window::is_local(bool) const	31dd63744c69	Complete's own; its own condition: as !is_remote(defender) ai_check_retreat falls to 94.95 and set_buttons to 94.90 with both compilers. net_request_surrender writes the condition out itself: with is_local(true) 79.30
 t_combat_window::is_network_game() const	4a7deae825f7	Complete's own, not in 2002; read, nothing written out
 t_combat_window::is_remote(bool) const	8341d53bbcb1	Complete's own, not in 2002; read, nothing written out

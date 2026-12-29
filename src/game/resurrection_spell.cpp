@@ -63,7 +63,7 @@ VA(0x00803bd0, 0x1fc)
 t_combat_creature_list t_resurrection_spell::get_targets(t_screen_point const& point) const
 {
 	t_combat_creature_list targets;
-	bool                             defender = get_caster()->belongs_to_defender();
+	bool                   defender = get_caster()->belongs_to_defender();
 	t_battlefield&         battlefield = m_battlefield;
 
 	targets = battlefield.get_resurrection_targets(point, defender, m_spell);
@@ -750,7 +750,7 @@ namespace
 		virtual void resurrect(t_counted_ptr<t_combat_creature> creature);
 
 		t_counted_ptr<t_combat_creature> m_client; // the one that gets the hit points
-		int                              m_health;
+		int                              m_health_power;
 		t_bitmap_cursor                  m_client_cursor;
 		t_bitmap_cursor                  m_sacrifice_cursor;
 		bool                             m_is_choosing_sacrifice;
@@ -785,7 +785,7 @@ bool t_sacrifice::can_cast(t_screen_point const& point) const
 // creature asks for it before that, and gets whatever the memory held.
 int t_sacrifice::get_basic_health_power() const
 {
-	return m_health;
+	return m_health_power;
 }
 
 static t_external_string const k_text_sacrifice_is("sacrifice.is.spells");
@@ -819,7 +819,7 @@ void t_sacrifice::do_resurrection(t_window* window, t_combat_action_message mess
 	m_battlefield.start_animation(*m_client, k_spell_resurrection, message);
 	if (m_client->get_number() == 0)
 		m_client->show_resurrection(message);
-	m_client->resurrect(m_health, true);
+	m_client->resurrect(m_health_power, true);
 }
 
 VA(0x00808130, 0x21f)
@@ -833,7 +833,7 @@ void t_sacrifice::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int p
 	// the spell; that it is these two is a guess.
 	assert(m_client != m_target);
 	handler = add_2nd_argument(bound_handler(*this, &t_sacrifice::do_resurrection), message);
-	m_health = target->get_total_hits() * 2;
+	m_health_power = target->get_total_hits() * 2;
 	m_battlefield.start_animation(*m_target, k_spell_sacrifice, handler, message);
 	m_target->clear_spell(k_spell_guardian_angel, message);
 	m_target->kill_permanently(number, message);

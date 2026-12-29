@@ -108,10 +108,7 @@ namespace
 	class t_conservatory_properties_dialog : public t_conservatory_properties_dialog_base
 	{
 	public:
-		t_conservatory_properties_dialog(CWnd* parent, t_editor_conservatory& object)
-			: t_conservatory_properties_dialog_base(parent, object, IDD_CONSERVATORY_PROPERTIES), m_object(object)
-		{
-		}
+		t_conservatory_properties_dialog(CWnd* parent, t_editor_conservatory& object);
 
 	protected:
 		virtual BOOL OnInitDialog();
@@ -124,11 +121,7 @@ namespace
 	{
 	public:
 		t_random_conservatory_properties_dialog(CWnd* parent, t_editor_random_conservatory& object,
-		                                        t_edit_adv_object_context const& context)
-			: t_conservatory_properties_dialog_base(parent, object, IDD_RANDOM_CONSERVATORY_PROPERTIES),
-			  m_context(context), m_object(object)
-		{
-		}
+		                                        t_edit_adv_object_context const& context);
 
 	protected:
 		virtual BOOL OnInitDialog();
@@ -441,6 +434,11 @@ void t_conservatory_properties_dialog_base::OnOK()
 		set_changed();
 }
 
+t_conservatory_properties_dialog::t_conservatory_properties_dialog(CWnd* parent, t_editor_conservatory& object)
+	: t_conservatory_properties_dialog_base(parent, object, IDD_CONSERVATORY_PROPERTIES), m_object(object)
+{
+}
+
 VA(0x00519030, 0xf5)
 BOOL t_conservatory_properties_dialog::OnInitDialog()
 {
@@ -448,6 +446,13 @@ BOOL t_conservatory_properties_dialog::OnInitDialog()
 	m_spells_pane->set_alignment(m_object.get_alignment());
 	m_spells_pane->enable_alignment(false);
 	return TRUE;
+}
+
+t_random_conservatory_properties_dialog::t_random_conservatory_properties_dialog(
+	CWnd* parent, t_editor_random_conservatory& object, t_edit_adv_object_context const& context)
+	: t_conservatory_properties_dialog_base(parent, object, IDD_RANDOM_CONSERVATORY_PROPERTIES),
+	  m_context(context), m_object(object)
+{
 }
 
 VA(0x00519200, 0xff)

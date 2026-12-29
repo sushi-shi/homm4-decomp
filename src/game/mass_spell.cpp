@@ -275,7 +275,7 @@ VA(0x0078d5d0, 0x1c7)
 bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
                                     bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*target, m_spell, message);
 	for (t_spell spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
@@ -365,7 +365,7 @@ VA(0x0078d9c0, 0x129)
 bool t_mass_only_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
                                 bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	return m_battlefield.cast_spell(*caster, *target, m_spell, message, power);
 }
@@ -597,7 +597,7 @@ VA(0x0078e320, 0x154)
 bool t_spell_plague::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
                              bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 	int                     poison = target->modify_spell_damage(caster, power, m_spell);
 
 	target->set_spell(m_spell, message, poison, k_spell_source_cast);
@@ -885,7 +885,7 @@ bool t_life_drain::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_pt
 		return false;
 
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	damage = target->add_damage(damage, caster, false, false, message);
 	target->check_flinch(message);

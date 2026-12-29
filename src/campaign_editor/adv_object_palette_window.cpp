@@ -21,7 +21,85 @@
 namespace
 {
 
-class t_view_info;
+typedef t_adv_object_palette_window::t_impl t_window_impl;
+
+// The thumbnails ask for their objects when they are made.
+VA(0x00433120, 0xc)
+void get_object(t_adv_object_palette::t_object_node& node, t_editor_adv_object const*& object)
+{
+	object = &node.get_object();
+}
+
+VA(0x00433130, 0x2f)
+t_handler_1<t_editor_adv_object const*&> object_getter(t_adv_object_palette::t_object_node& node)
+{
+	return add_1st_argument<t_adv_object_palette::t_object_node&, t_editor_adv_object const*&>(
+		function_2_handler(get_object), node);
+}
+
+// The two pictures of an object.
+struct t_thumbnails
+{
+	t_thumbnails(t_adv_object_palette::t_object_node& node)
+		: m_normal(object_getter(node), false, k_adv_object_thumbnail_size),
+		  m_selected(object_getter(node), true, k_adv_object_thumbnail_size)
+	{
+	}
+
+	t_thumbnail_cache m_normal;
+	t_thumbnail_cache m_selected;
+}; // SIZE(t_thumbnails, 0x10)
+
+// What all windows with one palette share: the thumbnails of its objects.
+class t_view_info : private t_adv_object_palette_viewer
+{
+public:
+	typedef t_vector_set<t_window_impl*> t_window_set;
+
+	t_view_info(t_adv_object_palette& palette);
+	~t_view_info();
+
+	t_cached_ptr<t_abstract_bitmap<unsigned short> > get_thumbnail(int index)
+	{
+		return m_thumbnails[index].m_normal.get();
+	}
+	t_cached_ptr<t_abstract_bitmap<unsigned short> > get_selected_thumbnail(int index)
+	{
+		return m_thumbnails[index].m_selected.get();
+	}
+
+	// Chosen for the match, not proven: report the first window, just as
+	// remove_window reports the last. The constructor ignores the result.
+	//
+	// Evidence: 0x433c00 calls lower_bound and vector::insert. Returning void
+	// expands the insert. Returning the comparison directly changes the calls too.
+	bool add_window(t_window_impl* window)
+	{
+		m_windows.insert(window);
+		if (m_windows.size() == 1)
+			return true;
+		return false;
+	}
+	// Whether it was the last window.
+	bool remove_window(t_window_impl* window)
+	{
+		m_windows.erase(window);
+		return m_windows.empty();
+	}
+
+	virtual void on_adv_object_inserted(t_adv_object_palette& palette, int index);
+	virtual void on_adv_object_moved(t_adv_object_palette& palette, int old_index, int new_index);
+	virtual void on_adv_object_removed(t_adv_object_palette& palette, t_editor_adv_object& object);
+	virtual void on_adv_object_replaced(t_adv_object_palette& palette, int index);
+	virtual void on_cleared(t_adv_object_palette& palette);
+	virtual void on_clearing(t_adv_object_palette& palette);
+	virtual void on_removing_adv_object(t_adv_object_palette& palette, int index);
+	virtual void on_replacing_adv_object(t_adv_object_palette& palette, int index);
+
+	t_adv_object_palette&     m_palette;
+	t_window_set              m_windows;
+	std::vector<t_thumbnails> m_thumbnails;
+}; // SIZE(t_view_info, 0x28)
 
 typedef std::map<t_adv_object_palette*, t_shared_ptr<t_view_info> > t_view_info_map;
 
@@ -86,86 +164,6 @@ public:
 
 namespace
 {
-
-typedef t_adv_object_palette_window::t_impl t_window_impl;
-
-// The thumbnails ask for their objects when they are made.
-VA(0x00433120, 0xc)
-void get_object(t_adv_object_palette::t_object_node& node, t_editor_adv_object const*& object)
-{
-	object = &node.get_object();
-}
-
-VA(0x00433130, 0x2f)
-t_handler_1<t_editor_adv_object const*&> object_getter(t_adv_object_palette::t_object_node& node)
-{
-	return add_1st_argument<t_adv_object_palette::t_object_node&, t_editor_adv_object const*&>(
-		function_2_handler(get_object), node);
-}
-
-// The two pictures of an object.
-struct t_thumbnails
-{
-	t_thumbnails(t_adv_object_palette::t_object_node& node)
-		: m_normal(object_getter(node), false, k_adv_object_thumbnail_size),
-		  m_selected(object_getter(node), true, k_adv_object_thumbnail_size)
-	{
-	}
-
-	t_thumbnail_cache m_normal;
-	t_thumbnail_cache m_selected;
-}; // SIZE(t_thumbnails, 0x10)
-
-// What all windows with one palette share: the thumbnails of its objects.
-class t_view_info : private t_adv_object_palette_viewer
-{
-public:
-	typedef t_vector_set<t_window_impl*> t_window_set;
-
-	t_view_info(t_adv_object_palette& palette);
-	~t_view_info();
-
-	t_cached_ptr<t_abstract_bitmap<unsigned short> > get_selected_thumbnail(int index)
-	{
-		return m_thumbnails[index].m_selected.get();
-	}
-	t_cached_ptr<t_abstract_bitmap<unsigned short> > get_thumbnail(int index)
-	{
-		return m_thumbnails[index].m_normal.get();
-	}
-
-	// Chosen for the match, not proven: report the first window, just as
-	// remove_window reports the last. The constructor ignores the result.
-	//
-	// Evidence: 0x433c00 calls lower_bound and vector::insert. Returning void
-	// expands the insert. Returning the comparison directly changes the calls too.
-	bool add_window(t_window_impl* window)
-	{
-		m_windows.insert(window);
-		if (m_windows.size() == 1)
-			return true;
-		return false;
-	}
-	// Whether it was the last window.
-	bool remove_window(t_window_impl* window)
-	{
-		m_windows.erase(window);
-		return m_windows.empty();
-	}
-
-	virtual void on_adv_object_inserted(t_adv_object_palette& palette, int index);
-	virtual void on_adv_object_moved(t_adv_object_palette& palette, int old_index, int new_index);
-	virtual void on_adv_object_removed(t_adv_object_palette& palette, t_editor_adv_object& object);
-	virtual void on_adv_object_replaced(t_adv_object_palette& palette, int index);
-	virtual void on_cleared(t_adv_object_palette& palette);
-	virtual void on_clearing(t_adv_object_palette& palette);
-	virtual void on_removing_adv_object(t_adv_object_palette& palette, int index);
-	virtual void on_replacing_adv_object(t_adv_object_palette& palette, int index);
-
-	t_adv_object_palette&     m_palette;
-	t_window_set              m_windows;
-	std::vector<t_thumbnails> m_thumbnails;
-}; // SIZE(t_view_info, 0x28)
 
 VA(0x00433160, 0x20c)
 t_view_info::t_view_info(t_adv_object_palette& palette)

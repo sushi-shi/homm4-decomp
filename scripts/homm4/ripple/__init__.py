@@ -59,7 +59,7 @@ BINARY = re.compile(r"\.(exe|dll|lib|obj|pdb|pch|h4r|h4c|h4s|h4d|pef|zip|7z|rar|
 # environment rather than a fresh clone's.
 CHECK_ENV = ("HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TERM", "TZ", "NIX_PATH",
              "NIX_REMOTE", "NIX_SSL_CERT_FILE", "SSL_CERT_FILE", "XDG_RUNTIME_DIR",
-             "XDG_CACHE_HOME", "CMAKE_BUILD_PARALLEL_LEVEL")
+             "XDG_CACHE_HOME", "CMAKE_BUILD_PARALLEL_LEVEL", "HOMM4_DATA")
 
 
 class RippleError(Exception):

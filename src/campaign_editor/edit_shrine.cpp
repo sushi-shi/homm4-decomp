@@ -60,22 +60,14 @@ namespace
 	class t_shrine_properties_dialog : public t_shrine_properties_dialog_base
 	{
 	public:
-		t_shrine_properties_dialog(CWnd* parent, t_editor_shrine& object)
-			: t_shrine_properties_dialog_base(parent, object, t_alignment_set(1) << object.get_alignment(),
-			                                  IDD_SHRINE_PROPERTIES)
-		{
-		}
+		t_shrine_properties_dialog(CWnd* parent, t_editor_shrine& object);
 	};
 
 	class t_random_shrine_properties_dialog : public t_shrine_properties_dialog_base
 	{
 	public:
 		t_random_shrine_properties_dialog(CWnd* parent, t_editor_random_shrine& object,
-		                                  t_edit_adv_object_context const& context)
-			: t_shrine_properties_dialog_base(parent, object, ~t_alignment_set(), IDD_RANDOM_SHRINE_PROPERTIES),
-			  m_context(context), m_object(object)
-		{
-		}
+		                                  t_edit_adv_object_context const& context);
 
 	protected:
 		virtual BOOL OnInitDialog();
@@ -181,6 +173,19 @@ void t_shrine_properties_dialog_base::fill_spell_list()
 		if (get_spell_level(spell) == level && m_alignments[get_spell_alignment(spell)] && is_teachable(spell))
 			insert_item(m_spell_list, get_spell_name(spell), spell);
 	}
+}
+
+t_shrine_properties_dialog::t_shrine_properties_dialog(CWnd* parent, t_editor_shrine& object)
+	: t_shrine_properties_dialog_base(parent, object, t_alignment_set(1) << object.get_alignment(),
+	                                  IDD_SHRINE_PROPERTIES)
+{
+}
+
+t_random_shrine_properties_dialog::t_random_shrine_properties_dialog(CWnd* parent, t_editor_random_shrine& object,
+                                  t_edit_adv_object_context const& context)
+	: t_shrine_properties_dialog_base(parent, object, ~t_alignment_set(), IDD_RANDOM_SHRINE_PROPERTIES),
+	  m_context(context), m_object(object)
+{
 }
 
 VA(0x00532740, 0x144)

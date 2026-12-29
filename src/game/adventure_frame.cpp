@@ -847,6 +847,8 @@ extern t_external_string const k_text_new_campaigns[k_expansion_version_count] =
 	t_external_string("new_campaign_x2"),
 };
 
+// Evidence: the loop has a variable of its own for the menu. With a single t_expansion_version for
+// both the compiler makes another dig() behind this function.
 VA(0x004a7870, 0x30b)
 void t_adventure_frame::new_campaign()
 {
@@ -3537,84 +3539,84 @@ void t_adventure_frame::replay_turn()
 DATA_AT(0x009793f8)
 static unsigned long const k_no_sender = 0; // the messages of the connection itself
 
-// The creatures of the cheat menu. Rows of command and t_creature_type: VC6 would put an array of
-// structures at a multiple of 8.
+// The creatures of the cheat menu. Rows of t_cheat_command and t_creature_type: VC6 would put an
+// array of structures at a multiple of 8.
 DATA_AT(0x009793fc)
 static int const k_creature_cheats[][2] = {
-	{ 0x801b, k_creature_peasant },
-	{ 0x801c, k_creature_crossbowman },
-	{ 0x801d, k_creature_squire },
-	{ 0x801e, k_creature_ballista },
-	{ 0x801f, k_creature_pikeman },
+	{ k_cheat_peasants, k_creature_peasant },
+	{ k_cheat_crossbowmen, k_creature_crossbowman },
+	{ k_cheat_squires, k_creature_squire },
+	{ k_cheat_ballistae, k_creature_ballista },
+	{ k_cheat_pikemen, k_creature_pikeman },
 	{ k_cheat_crusaders, k_creature_crusader },
-	{ 0x8021, k_creature_monk },
+	{ k_cheat_monks, k_creature_monk },
 	{ k_cheat_angels, k_creature_archangel },
 	{ k_cheat_champions, k_creature_champion },
 	{ k_cheat_dwarves, k_creature_dwarf },
-	{ 0x8025, k_creature_halfling },
-	{ 0x8026, k_creature_gold_golem },
+	{ k_cheat_halflings, k_creature_halfling },
+	{ k_cheat_golems, k_creature_gold_golem },
 	{ k_cheat_magi, k_creature_mage },
-	{ 0x8028, k_creature_genie },
-	{ 0x8029, k_creature_naga },
-	{ 0x802a, k_creature_dragon_golem },
+	{ k_cheat_genies, k_creature_genie },
+	{ k_cheat_nagas, k_creature_naga },
+	{ k_cheat_dragon_golems, k_creature_dragon_golem },
 	{ k_cheat_titans, k_creature_titan },
-	{ 0x802c, k_creature_imp },
-	{ 0x802d, k_creature_skeleton },
-	{ 0x802e, k_creature_zombie },
-	{ 0x802f, k_creature_cerberus },
-	{ 0x8030, k_creature_gargoyle },
-	{ 0x8031, k_creature_ghost },
-	{ 0x8032, k_creature_mummy },
-	{ 0x8033, k_creature_ice_demon },
+	{ k_cheat_imps, k_creature_imp },
+	{ k_cheat_skeletons, k_creature_skeleton },
+	{ k_cheat_zombies, k_creature_zombie },
+	{ k_cheat_cerberi, k_creature_cerberus },
+	{ k_cheat_gargoyles, k_creature_gargoyle },
+	{ k_cheat_ghosts, k_creature_ghost },
+	{ k_cheat_mummies, k_creature_mummy },
+	{ k_cheat_ice_demons, k_creature_ice_demon },
 	{ k_cheat_vampires, k_creature_vampire },
-	{ 0x8035, k_creature_venom_spawn },
+	{ k_cheat_venom_spawn, k_creature_venom_spawn },
 	{ k_cheat_devils, k_creature_archdevil },
-	{ 0x8037, k_creature_bone_dragon },
-	{ 0x8039, k_creature_bandit },
-	{ 0x803a, k_creature_orc },
-	{ 0x803b, k_creature_pirate },
-	{ 0x803c, k_creature_troglodyte },
-	{ 0x803d, k_creature_beholder },
-	{ 0x803e, k_creature_medusa },
+	{ k_cheat_bone_dragons, k_creature_bone_dragon },
+	{ k_cheat_bandits, k_creature_bandit },
+	{ k_cheat_orcs, k_creature_orc },
+	{ k_cheat_pirates, k_creature_pirate },
+	{ k_cheat_troglodytes, k_creature_troglodyte },
+	{ k_cheat_beholders, k_creature_beholder },
+	{ k_cheat_medusae, k_creature_medusa },
 	{ k_cheat_minotaur, k_creature_minotaur },
 	{ k_cheat_trolls, k_creature_troll },
-	{ 0x8041, k_creature_efreet },
+	{ k_cheat_efreeti, k_creature_efreet },
 	{ k_cheat_nightmares, k_creature_nightmare },
 	{ k_cheat_black_dragons, k_creature_black_dragon },
-	{ 0x8044, k_creature_hydra },
-	{ 0x8046, k_creature_leprechaun },
+	{ k_cheat_hydras, k_creature_hydra },
+	{ k_cheat_leprechauns, k_creature_leprechaun },
 	{ k_cheat_sprites, k_creature_sprite },
 	{ k_cheat_wolves, k_creature_wolf },
-	{ 0x8049, k_creature_air_elemental },
-	{ 0x804a, k_creature_earth_elemental },
+	{ k_cheat_air_elementals, k_creature_air_elemental },
+	{ k_cheat_earth_elementals, k_creature_earth_elemental },
 	{ k_cheat_elves, k_creature_elf },
-	{ 0x804c, k_creature_fire_elemental },
-	{ 0x804d, k_creature_satyr },
-	{ 0x804e, k_creature_water_elemental },
-	{ 0x804f, k_creature_white_tiger },
-	{ 0x8050, k_creature_griffin },
+	{ k_cheat_fire_elementals, k_creature_fire_elemental },
+	{ k_cheat_satyrs, k_creature_satyr },
+	{ k_cheat_water_elementals, k_creature_water_elemental },
+	{ k_cheat_white_tigers, k_creature_white_tiger },
+	{ k_cheat_griffins, k_creature_griffin },
 	{ k_cheat_unicorn, k_creature_unicorn },
-	{ 0x8052, k_creature_faerie_dragon },
-	{ 0x8053, k_creature_mantis },
+	{ k_cheat_faerie_dragons, k_creature_faerie_dragon },
+	{ k_cheat_mantises, k_creature_mantis },
 	{ k_cheat_phoenix, k_creature_phoenix },
-	{ 0x8055, k_creature_berserker },
-	{ 0x8056, k_creature_centaur },
-	{ 0x8057, k_creature_harpy },
-	{ 0x8058, k_creature_mermaid },
-	{ 0x8059, k_creature_nomad },
-	{ 0x805a, k_creature_cyclops },
+	{ k_cheat_berserkers, k_creature_berserker },
+	{ k_cheat_centaurs, k_creature_centaur },
+	{ k_cheat_harpies, k_creature_harpy },
+	{ k_cheat_mermaids, k_creature_mermaid },
+	{ k_cheat_nomads, k_creature_nomad },
+	{ k_cheat_cyclopes, k_creature_cyclops },
 	{ k_cheat_ogre_magi, k_creature_ogre_mage },
 	{ k_cheat_behemoth, k_creature_behemoth },
 	{ k_cheat_sea_monster, k_creature_sea_monster },
-	{ 0x805e, k_creature_thunderbird },
-	{ 0x808c, k_creature_waspwort },
-	{ 0x8090, k_creature_goblin_knight },
-	{ 0x808d, k_creature_catapult },
-	{ 0x808e, k_creature_evil_sorceress },
-	{ 0x808f, k_creature_dark_champion },
-	{ 0x8091, k_creature_mega_dragon },
-	{ 0x8092, k_creature_gargantuan },
-	{ 0x8093, k_creature_frenzied_gnasher },
+	{ k_cheat_thunderbirds, k_creature_thunderbird },
+	{ k_cheat_waspworts, k_creature_waspwort },
+	{ k_cheat_goblin_knights, k_creature_goblin_knight },
+	{ k_cheat_catapults, k_creature_catapult },
+	{ k_cheat_evil_sorceresses, k_creature_evil_sorceress },
+	{ k_cheat_dark_champions, k_creature_dark_champion },
+	{ k_cheat_mega_dragons, k_creature_mega_dragon },
+	{ k_cheat_gargantuans, k_creature_gargantuan },
+	{ k_cheat_frenzied_gnashers, k_creature_frenzied_gnasher },
 };
 
 unsigned int const k_creature_cheat_count = ELEMENTS_OF(k_creature_cheats);
@@ -4597,7 +4599,7 @@ void t_adventure_frame::view_world()
 VA(0x004c0920, 0x524)
 bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message)
 {
-	int type = message->get_type();
+	t_network_message_type type = message->get_type();
 
 	switch (type)
 	{
@@ -4720,7 +4722,7 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 
 		message->reset_for_read();
 
-		int type = message->get_type();
+		t_network_message_type type = message->get_type();
 
 		// These can open a dialog or change the map under one.
 		switch (type)

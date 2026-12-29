@@ -396,10 +396,10 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 			window.m_ability_icons[i]->set_ability(k_ability_none);
 	}
 
-	int count = 0;
-	int material;
+	int        count = 0;
+	t_material material;
 
-	for (material = 0; material < k_material_count; material++)
+	for (material = k_gold; material < k_material_count; enum_incr(material))
 	{
 		int cost = traits.cost[material];
 

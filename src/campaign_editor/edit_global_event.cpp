@@ -75,10 +75,7 @@ namespace
 		{
 		}
 
-		bool is_changed() const
-		{
-			return t_base::is_changed() || m_changed;
-		}
+		bool is_changed() const;
 
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX);
@@ -99,6 +96,12 @@ namespace
 		CButton                                                  m_player_buttons[k_max_players];
 		CButton                                                  m_player_type_buttons[k_event_player_type_count];
 	};
+
+	template <class t_base>
+	bool t_player_filtered_event_properties_general_page<t_base>::is_changed() const
+	{
+		return t_base::is_changed() || m_changed;
+	}
 
 	template <class t_base>
 	void t_player_filtered_event_properties_general_page<t_base>::DoDataExchange(CDataExchange* pDX)
@@ -209,11 +212,7 @@ namespace
 	class t_timed_event_general_page : public t_player_filtered_event_properties_general_page<t_named_timed_event_general_page>
 	{
 	public:
-		t_timed_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_global_timed_event& event)
-			: t_player_filtered_event_properties_general_page<t_named_timed_event_general_page>(
-				  IDD_GLOBAL_TIMED_EVENT, "global_timed_event_properties_general", sheet, event)
-		{
-		}
+		t_timed_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_global_timed_event& event);
 	};
 
 	class t_timed_event_properties_sheet : public t_discrete_event_properties_sheet
@@ -239,11 +238,14 @@ namespace
 	class t_custom_event_general_page : public t_named_event_general_page
 	{
 	public:
-		t_custom_event_general_page(t_event_properties_parent_sheet& sheet, t_event& event)
-			: t_named_event_general_page(IDD_GLOBAL_CUSTOM_EVENT, "global_custom_event_properties_general", sheet, event)
-		{
-		}
+		t_custom_event_general_page(t_event_properties_parent_sheet& sheet, t_event& event);
 	};
+
+	template <class t_event>
+	t_custom_event_general_page<t_event>::t_custom_event_general_page(t_event_properties_parent_sheet& sheet, t_event& event)
+		: t_named_event_general_page(IDD_GLOBAL_CUSTOM_EVENT, "global_custom_event_properties_general", sheet, event)
+	{
+	}
 
 	class t_triggerable_event_properties_sheet : public t_discrete_event_properties_sheet
 	{
@@ -286,11 +288,7 @@ namespace
 	class t_placed_event_general_page : public t_player_filtered_event_properties_general_page<t_named_event_general_page>
 	{
 	public:
-		t_placed_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_global_placed_event& event)
-			: t_player_filtered_event_properties_general_page<t_named_event_general_page>(
-				  IDD_GLOBAL_PLACED_EVENT, "global_placed_event_properties_general", sheet, event)
-		{
-		}
+		t_placed_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_global_placed_event& event);
 	};
 
 	class t_placed_event_properties_sheet : public t_discrete_event_properties_sheet
@@ -331,6 +329,12 @@ namespace
 	}
 }
 
+t_timed_event_general_page::t_timed_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_global_timed_event& event)
+	: t_player_filtered_event_properties_general_page<t_named_timed_event_general_page>(
+		  IDD_GLOBAL_TIMED_EVENT, "global_timed_event_properties_general", sheet, event)
+{
+}
+
 VA(0x0051e7e0, 0x158)
 t_timed_event_properties_sheet::t_timed_event_properties_sheet(CWnd* parent, t_editor_global_timed_event& event,
                                                                t_script_context script_context,
@@ -362,6 +366,12 @@ t_continuous_event_properties_sheet::t_continuous_event_properties_sheet(CWnd* p
 {
 	AddPage(m_general_page.get());
 	add_pages();
+}
+
+t_placed_event_general_page::t_placed_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_global_placed_event& event)
+	: t_player_filtered_event_properties_general_page<t_named_event_general_page>(
+		  IDD_GLOBAL_PLACED_EVENT, "global_placed_event_properties_general", sheet, event)
+{
 }
 
 VA(0x0051eea0, 0x158)

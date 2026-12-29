@@ -19,7 +19,7 @@ t_network_message::t_network_message(t_network_message_type type)
 }
 
 VA(0x007aa410, 0x3f)
-int t_network_message::get_type()
+t_network_message_type t_network_message::get_type()
 {
 	return get<t_network_message_type>(*this);
 }

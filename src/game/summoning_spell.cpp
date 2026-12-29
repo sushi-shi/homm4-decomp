@@ -187,7 +187,7 @@ void t_summoning_spell::execute(t_combat_creature& caster)
 {
 	t_counted_ptr<t_combat_spell> self = this;
 	t_battlefield&                battlefield = m_battlefield;
-	t_combat_action_message       message(caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message       message(caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	pay_cost();
 	if (m_creature->get_alpha() == 0)
@@ -392,7 +392,7 @@ void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 	t_battlefield&                         battlefield = m_battlefield;
 	// Evidence: the game asks for the army and gives none to the creature.
 	t_creature_array&                      army = battlefield.get_army(m_caster->get_controller());
-	t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message                message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 	t_counted_ptr<t_translation_animation> animation;
 	t_combat_creature*                     summoned = battlefield.find_summoned_creature(m_spell, target->get_creature_type(),
 	                                                                                     caster->get_controller());

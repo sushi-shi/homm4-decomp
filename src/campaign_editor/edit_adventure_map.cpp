@@ -261,7 +261,7 @@ namespace
 					std::bitset<k_spell_count> allowed_spells;
 
 					allowed_spells.set();
-					for (t_spell_ai_importance_map::iterator used = spells.begin(); used != spells.end(); ++used)
+					for (t_spell_ai_importance_map::iterator used = spells.begin(); used != spells.end(); used++)
 						allowed_spells.reset(used->first);
 					for (t_spell spell = t_spell(0); spell < k_spell_count; spell = t_spell(spell + 1))
 					{
@@ -390,7 +390,9 @@ namespace
 
 		t_artifact_ai_importance_listbox_index_ptr index;
 
-		for (t_artifact_ai_importance_map::const_iterator i = m_artifacts.begin(); i != m_artifacts.end(); i++)
+		t_artifact_ai_importance_map::iterator i;
+
+		for (i = m_artifacts.begin(); i != m_artifacts.end(); i++)
 		{
 			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", get_artifact_type_name(i->first), "%importance",
 			                                    i->second == k_ai_importance_high ? k_ai_importance_high_str
@@ -1058,7 +1060,7 @@ namespace
 		m_needed_count_button.SetCheck(has_needed_count);
 		m_needed_count_edit.EnableWindow(has_needed_count);
 		m_reward_list.ResetContent();
-		for (t_reward_map::iterator reward = get_rewards().begin(); reward != get_rewards().end(); ++reward)
+		for (t_reward_map::iterator reward = get_rewards().begin(); reward != get_rewards().end(); reward++)
 		{
 			std::string description = reward->second.get_description();
 			int         index = m_reward_list.AddString(description.c_str());
@@ -3168,9 +3170,7 @@ namespace
 	class t_cut_scene_image_static : public CStatic
 	{
 	public:
-		t_cut_scene_image_static() : m_image_id(k_scenario_cut_scene_image_count)
-		{
-		}
+		t_cut_scene_image_static();
 
 		// k_scenario_cut_scene_image_count for none
 		void set_image(t_scenario_cut_scene_image_id id)
@@ -3204,6 +3204,11 @@ namespace
 		ON_WM_PAINT()
 		ON_WM_SIZE()
 	END_MESSAGE_MAP()
+
+	t_cut_scene_image_static::t_cut_scene_image_static()
+		: m_image_id(k_scenario_cut_scene_image_count)
+	{
+	}
 
 	VA(0x004f40c0, 0x17d)
 	t_bitmap_group_cache& get_small_image(t_scenario_cut_scene_image_id id)
@@ -3517,15 +3522,17 @@ namespace
 	class t_prologue_info_page : public t_cut_scene_info_page_base
 	{
 	public:
-		t_prologue_info_page(t_editor_adventure_map& map)
-			: t_cut_scene_info_page_base(map, k_adventure_map_prologue_page_title_str)
-		{
-		}
+		t_prologue_info_page(t_editor_adventure_map& map);
 
 	protected:
 		virtual t_editor_scenario_cut_scene_info const* get_info(t_editor_adventure_map const& map) const;
 		virtual void set_info(t_editor_adventure_map& map, std::auto_ptr<t_editor_scenario_cut_scene_info> info) const;
 	}; // SIZE(t_prologue_info_page, 0x2f0)
+
+	t_prologue_info_page::t_prologue_info_page(t_editor_adventure_map& map)
+		: t_cut_scene_info_page_base(map, k_adventure_map_prologue_page_title_str)
+	{
+	}
 
 	VA(0x004f53d0, 0xc)
 	t_editor_scenario_cut_scene_info const* t_prologue_info_page::get_info(t_editor_adventure_map const& map) const
@@ -3543,15 +3550,17 @@ namespace
 	class t_epilogue_info_page : public t_cut_scene_info_page_base
 	{
 	public:
-		t_epilogue_info_page(t_editor_adventure_map& map)
-			: t_cut_scene_info_page_base(map, k_adventure_map_epilogue_page_title_str)
-		{
-		}
+		t_epilogue_info_page(t_editor_adventure_map& map);
 
 	protected:
 		virtual t_editor_scenario_cut_scene_info const* get_info(t_editor_adventure_map const& map) const;
 		virtual void set_info(t_editor_adventure_map& map, std::auto_ptr<t_editor_scenario_cut_scene_info> info) const;
 	}; // SIZE(t_epilogue_info_page, 0x2f0)
+
+	t_epilogue_info_page::t_epilogue_info_page(t_editor_adventure_map& map)
+		: t_cut_scene_info_page_base(map, k_adventure_map_epilogue_page_title_str)
+	{
+	}
 
 	VA(0x004f5540, 0xc)
 	t_editor_scenario_cut_scene_info const* t_epilogue_info_page::get_info(t_editor_adventure_map const& map) const

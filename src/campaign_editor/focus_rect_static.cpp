@@ -2,12 +2,6 @@
 
 #include "focus_rect_static.h"
 
-BEGIN_MESSAGE_MAP(t_focus_rect_static, CStatic)
-	//{{AFX_MSG_MAP(t_focus_rect_static)
-	ON_WM_PAINT()
-	//}}AFX_MSG_MAP
-END_MESSAGE_MAP()
-
 // Shows or hides the focus rectangle, and has the control painted again when that changes.
 VA(0x005c2830, 0x1f)
 void t_focus_rect_static::show_focus_rect(bool show)
@@ -18,6 +12,12 @@ void t_focus_rect_static::show_focus_rect(bool show)
 		Invalidate();
 	}
 }
+
+BEGIN_MESSAGE_MAP(t_focus_rect_static, CStatic)
+	//{{AFX_MSG_MAP(t_focus_rect_static)
+	ON_WM_PAINT()
+	//}}AFX_MSG_MAP
+END_MESSAGE_MAP()
 
 // Lets the control paint itself and then draws the focus rectangle on top,
 // inside what had to be painted.

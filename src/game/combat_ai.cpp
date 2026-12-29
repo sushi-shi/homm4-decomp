@@ -137,7 +137,7 @@ void t_suggest_retreat_done_listener::on_combat_terminated()
 // Evidence: fcomp with the quiet NaN at 0x0099a830, then test ah, 0x40, which is C3 alone. The same
 // stands where the function is expanded, at 0x005dfca1 and 0x005dfe71.
 VA(0x005dfbc0, 0x62)
-void t_abstract_combat_ai_action::set_weight(double weight, int id_1, int id_2, int purpose)
+void t_abstract_combat_ai_action::set_weight(double weight, int id_1, int id_2, t_combat_random_purpose purpose)
 {
 	m_weight = weight;
 	if (weight == std::numeric_limits<double>::quiet_NaN())

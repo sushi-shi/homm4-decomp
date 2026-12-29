@@ -125,7 +125,7 @@ declared in a source	src/game/adventure_spell.cpp	k_text_spells_*	With combat_sp
 declared in a source	src/game/hero_portrait.cpp	initialize_available_portraits	The function stands behind its first caller in the executable, and no other unit calls it.
 declared in a source	src/game/windows_game.cpp	g_ignore_input	The variable itself is defined further down: .bss has it there.
 enum kept as int	include/game/string_pair.h	*t_char_ptr_pair::value: *	The number beside a keyword: the lists of all enums have the same pair.
-enum kept as int	src/game/combat_window.cpp	*choose_center_point/i: *	The loop counts the elements of an array.
+enum kept as int	src/game/combat_window.cpp	*choose_center_point/i: *	The debug build has the function with an i++: enum_incr would be one call more.
 enum kept as int	include/game/key_event.h	*t_key_event::code: *	The code of an event is that of a key or a character.
 enum kept as int	include/game/puzzle_window.h	*t_puzzle_window::m_color: *	The constructor gets the color as an int, as its name in the debug build says; -1 is none.
 number for an enum	src/game/adventure_ai.cpp	army->get_patrol_type() == -1*	A mistake of the game: the author meant the radius of the patrol, which is -1 without one.
@@ -355,7 +355,7 @@ enum kept as int	src/game/battlefield.cpp	*::get_castle_wall_bonus/level: *	An i
 needless cast:step of an enum	src/game/skill_properties.cpp	*t_skill_mastery(mastery + 1)*	The debug build has no call of enum_add there.
 needless cast:step of an enum	src/game/town.cpp	*k_building_library_1 + i*	The debug build has no call of enum_add there.
 reinterpret_cast	src/game/network_manager.cpp	*unsigned long const[*]>(data)*	The numbers stand in front of the bytes of the message.
-same constant twice	src/game/*	*k_basic_terrain_count *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+same constant twice	src/game/*	*k_basic_terrain_count *	The two files share no header that is known to hold it. As an enumerator of t_terrain_type it would serve both, but with it the campaign editor's save_undo_state falls to 94.39.
 same constant twice	src/game/*	*k_drop_shadow_size *	The four dialogs share no header that is known to hold it, and a new one would change what the compiler has seen.
 same constant twice	src/game/*	*k_team_view_nothing *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
 same constant twice	src/game/*	*k_view_cell_shift *	The adventure map and the battlefield have cells of their own; the two files of the map share abstract_adventure_map.h, see docs/cleanup/code-review.md.
@@ -753,3 +753,10 @@ warning of clang:sometimes-uninitialized	src/game/town.cpp	else if (has(k_buildi
 warning of clang:conditional-uninitialized	src/game/town_window.cpp	handler->increment_maximum(interface_cache->get_load_cost());	Never happens: the game has these three resolutions.
 warning of clang:conditional-uninitialized	src/game/town_window.cpp	if (in_backpack)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/town_window.cpp	holder->remove_backpack(slot);	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+enum kept as int:result	src/game/artifact_properties.cpp	return get_properties(artifact).expansion;	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int:result	src/game/version.cpp	return k_winds_of_war;	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int:assignment	src/game/creature_traits.cpp	*.expansion = k_*;	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int:assignment	src/game/image_sequence.cpp	m_sequence_type = k_sequence_*;	An unsigned short in the file and, by its name in the debug build, in get_sequence_type.
+placeholder	include/game/adventure_path.h	*k_army_path_unknown_*	No place of the game gives it or asks for it; only the numbers of the others show that it was there.
+placeholder	include/game/combat_context.h	*k_combat_context_unknown_2*	Only the reader of a saved combat knows the number, and refuses it.
+placeholder	include/game/path_search_type.h	*k_path_search_unknown_*	The head of the file says who sets it and what was tried.

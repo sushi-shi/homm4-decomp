@@ -117,7 +117,7 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 	{
 		message.set_creature(*caster);
 		message.set_text(replace_keywords(k_text_steal_enchantment, "%spell", get_short_spell_name(*spell)));
-		message.set_priority(k_combat_action_message_priority_4);
+		message.set_priority(k_combat_action_message_priority_highest);
 	}
 	(*creature)->set_spell(*spell, message, target->get_effect_power(*spell), k_spell_source_cast);
 	if (*spell == k_spell_martyr)
@@ -170,7 +170,7 @@ void t_steal_all::execute(t_combat_creature&)
 {
 	t_counted_ptr<t_steal_enchantment> spell;
 	t_combat_creature_list             done;
-	t_combat_action_message            message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message            message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	spell = new t_steal_enchantment(m_battlefield, k_spell_steal_enchantment);
 	spell->set_cast_spell(m_spell);

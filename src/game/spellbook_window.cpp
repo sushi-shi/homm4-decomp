@@ -137,7 +137,7 @@ t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell)
 	is_artifact = false;
 	spell_points = 0;
 	max_spell_points = 0;
-	slot = static_cast<t_artifact_slot>(-1);
+	slot = k_artifact_slot_none;
 	potion_count = 0;
 	backpack_index = -1;
 }
@@ -165,7 +165,7 @@ t_spellbook_window_data::t_spellbook_window_data(t_spell new_spell, int new_spel
 	spell_points = new_spell_points;
 	max_spell_points = spell_points; // is set again at once
 	max_spell_points = new_max_spell_points;
-	slot = static_cast<t_artifact_slot>(-1);
+	slot = k_artifact_slot_none;
 	potion_count = 1;
 	backpack_index = new_backpack_index;
 }

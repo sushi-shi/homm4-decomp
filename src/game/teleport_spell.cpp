@@ -53,7 +53,7 @@ void t_teleport_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 	if (m_battlefield.check_resistance(*m_battlefield.get_acting_creature(), *target, m_spell))
 	{
 		t_handler               handler;
-		t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+		t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 		m_battlefield.set_spell(this);
 		play_sound();
@@ -161,7 +161,7 @@ VA(0x0087f300, 0x16b)
 void t_teleport_spell::move_creature()
 {
 	t_battlefield&          battlefield = m_battlefield;
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	m_target->clear_influence();
 	if (m_target->is_in_tower())

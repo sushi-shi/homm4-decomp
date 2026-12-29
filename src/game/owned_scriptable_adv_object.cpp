@@ -43,18 +43,18 @@ bool t_owned_scriptable_adv_object::write(std::streambuf& stream) const
 VA(0x007d7270, 0x8e)
 bool t_owned_scriptable_adv_object::read_from_map(std::streambuf& stream, t_progress_handler* handler, int version)
 {
-	int color;
+	t_player_color color;
 
 	assert(version >= 0 && version <= k_version);
 	if (version >= 1)
 	{
-		color = get<unsigned char>(stream);
+		color = static_cast<t_player_color>(get<unsigned char>(stream));
 		if (color < 0 || color >= k_player_color_count)
 			return false;
 	}
 	else
 		color = k_player_gray;
-	set_player_color(t_player_color(color));
+	set_player_color(color);
 	return version < 2 || read_events_from_map(stream, version);
 }
 

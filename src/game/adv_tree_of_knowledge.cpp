@@ -117,7 +117,7 @@ void t_adv_tree_of_knowledge::select_heroes_dialog(std::vector<t_hero*> const& h
 	t_counted_ptr<t_dialog_tree_of_knowledge> dialog;
 	std::string                               text;
 
-	if (m_cost_type == 0)
+	if (m_cost_type == k_tree_of_knowledge_price_gold)
 		text = replace_keywords(get_text("Initial"), k_gold_cost, k_gold);
 	else
 		text = replace_keywords(get_text("Initial"), k_gems_cost, k_gems);
@@ -140,7 +140,7 @@ void t_adv_tree_of_knowledge::select_heroes_dialog(std::vector<t_hero*> const& h
 
 	t_basic_dialog* result_dialog = new t_basic_dialog(NULL);
 
-	if (m_cost_type == 0)
+	if (m_cost_type == k_tree_of_knowledge_price_gold)
 		message = replace_keywords(get_text("Paid"), buyers.size() * k_gold_cost, k_gold);
 	else
 		message = replace_keywords(get_text("Paid"), buyers.size() * k_gems_cost, k_gems);

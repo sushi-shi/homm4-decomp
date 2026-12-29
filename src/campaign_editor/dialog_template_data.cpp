@@ -147,102 +147,94 @@ namespace
 
 		return table;
 	}
-}
 
-namespace
-{
-
-// The dialog in the resources of the program, or NULL.
-//
-// Evidence: LINK met the three names of the resource functions in front of those of to_wide and
-// to_narrow, so an ordinary function in front of these two names them. The constructor at
-// 0x004d7180 has its body, where each failure jumps to the same throw. Its name is ours.
-BYTE const* load_dialog(UINT id)
-{
-	HINSTANCE instance = AfxGetResourceHandle();
-
-	if (instance == NULL)
-		return NULL;
-
-	HRSRC resource = FindResource(instance, MAKEINTRESOURCE(id), RT_DIALOG);
-
-	if (resource == NULL)
-		return NULL;
-
-	HGLOBAL global = LoadResource(instance, resource);
-
-	if (global == NULL)
-		return NULL;
-	return static_cast<BYTE const*>(LockResource(global));
-}
-
-// Reads a string of 16-bit characters that ends with a zero.
-VA(0x004d6450, 0xf8)
-std::wstring read_string(BYTE const*& ptr)
-{
-	std::wstring result;
-
-	while (true)
+	// The dialog in the resources of the program, or NULL.
+	//
+	// Evidence: LINK met the three names of the resource functions in front of those of to_wide and
+	// to_narrow, so an ordinary function in front of these two names them. The constructor at
+	// 0x004d7180 has its body, where each failure jumps to the same throw. Its name is ours.
+	BYTE const* load_dialog(UINT id)
 	{
-		wchar_t character;
+		HINSTANCE instance = AfxGetResourceHandle();
 
-		read_binary(ptr, character);
-		if (character == L'\0')
-			break;
-		result += character;
+		if (instance == NULL)
+			return NULL;
+
+		HRSRC resource = FindResource(instance, MAKEINTRESOURCE(id), RT_DIALOG);
+
+		if (resource == NULL)
+			return NULL;
+
+		HGLOBAL global = LoadResource(instance, resource);
+
+		if (global == NULL)
+			return NULL;
+		return static_cast<BYTE const*>(LockResource(global));
 	}
-	return result;
-}
 
-VA(0x004d6550, 0x1f4)
-void write_string(std::vector<BYTE>& buffer, std::wstring const& text)
-{
-	buffer.reserve(buffer.size() + text.size() * sizeof(wchar_t) + sizeof(wchar_t));
-	std::wstring::const_iterator end = text.end();
+	// Reads a string of 16-bit characters that ends with a zero.
+	VA(0x004d6450, 0xf8)
+	std::wstring read_string(BYTE const*& ptr)
+	{
+		std::wstring result;
 
-	for (std::wstring::const_iterator i = text.begin(); i != end; ++i)
-		write_binary(buffer, *i);
-	write_binary(buffer, L'\0');
-}
+		while (true)
+		{
+			wchar_t character;
 
-// Fills the buffer with zeros up to the next multiple of the alignment.
-VA(0x004d6750, 0x217)
-void align(std::vector<BYTE>& buffer, unsigned int alignment)
-{
-	unsigned int size = buffer.size();
+			read_binary(ptr, character);
+			if (character == L'\0')
+				break;
+			result += character;
+		}
+		return result;
+	}
 
-	size += alignment - 1;
-	size -= size % alignment;
-	if (size != buffer.size())
-		buffer.resize(size);
-}
+	VA(0x004d6550, 0x1f4)
+	void write_string(std::vector<BYTE>& buffer, std::wstring const& text)
+	{
+		buffer.reserve(buffer.size() + text.size() * sizeof(wchar_t) + sizeof(wchar_t));
+		std::wstring::const_iterator end = text.end();
 
-VA(0x004d6970, 0xf3)
-std::wstring to_wide(std::string const& text)
-{
-	int                    length = MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, text.c_str(), text.size(), NULL, 0);
-	t_owned_array<wchar_t> buffer(new wchar_t[length + 1]);
+		for (std::wstring::const_iterator i = text.begin(); i != end; ++i)
+			write_binary(buffer, *i);
+		write_binary(buffer, L'\0');
+	}
 
-	MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, text.c_str(), text.size(), buffer.get(), length);
-	buffer.get()[length] = L'\0';
-	return buffer.get();
-}
+	// Fills the buffer with zeros up to the next multiple of the alignment.
+	VA(0x004d6750, 0x217)
+	void align(std::vector<BYTE>& buffer, unsigned int alignment)
+	{
+		unsigned int size = buffer.size();
 
-VA(0x004d6a70, 0xfb)
-std::string to_narrow(std::wstring const& text)
-{
-	int                 length = WideCharToMultiByte(CP_ACP, 0, text.c_str(), text.size(), NULL, 0, NULL, NULL);
-	t_owned_array<char> buffer(new char[length + 1]);
+		size += alignment - 1;
+		size -= size % alignment;
+		if (size != buffer.size())
+			buffer.resize(size);
+	}
 
-	WideCharToMultiByte(CP_ACP, 0, text.c_str(), text.size(), buffer.get(), length, NULL, NULL);
-	buffer.get()[length] = '\0';
-	return buffer.get();
-}
+	VA(0x004d6970, 0xf3)
+	std::wstring to_wide(std::string const& text)
+	{
+		int                    length = MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, text.c_str(), text.size(), NULL, 0);
+		t_owned_array<wchar_t> buffer(new wchar_t[length + 1]);
 
-}
+		MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, text.c_str(), text.size(), buffer.get(), length);
+		buffer.get()[length] = L'\0';
+		return buffer.get();
+	}
 
-namespace
-{
+	VA(0x004d6a70, 0xfb)
+	std::string to_narrow(std::wstring const& text)
+	{
+		int                 length = WideCharToMultiByte(CP_ACP, 0, text.c_str(), text.size(), NULL, 0, NULL, NULL);
+		t_owned_array<char> buffer(new char[length + 1]);
+
+		WideCharToMultiByte(CP_ACP, 0, text.c_str(), text.size(), buffer.get(), length, NULL, NULL);
+		buffer.get()[length] = '\0';
+		return buffer.get();
+	}
+
 	// One control of the dialog.
 	struct t_item
 	{

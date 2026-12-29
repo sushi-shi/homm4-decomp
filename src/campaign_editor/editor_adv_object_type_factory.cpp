@@ -106,6 +106,19 @@ struct t_type_table_reference
 
 static t_type_table_reference s_table;
 
+namespace
+{
+	// The factory of all types that have no class of their own.
+	//
+	// Evidence: its variables stand behind those of all units (0x85aa30), so it is inline.
+	inline t_abstract_editor_adv_object_type_factory const& get_default_factory()
+	{
+		static t_editor_adv_object_type_factory<t_editor_stationary_adv_object> factory;
+
+		return factory;
+	}
+}
+
 VA(0x005406c0, 0x108)
 t_major_subtype_entry& t_type_entry::add(int major_subtype, t_abstract_editor_adv_object_type_factory const& factory)
 {
@@ -130,24 +143,17 @@ t_type_entry& add_type(t_adv_object_type type, t_abstract_editor_adv_object_type
 	return entry->second;
 }
 
-// The factory of all types that have no class of their own.
-//
-// Evidence: its variables stand behind those of all units (0x85aa30), so it is inline.
-inline t_abstract_editor_adv_object_type_factory const& get_default_factory()
+namespace
 {
-	static t_editor_adv_object_type_factory<t_editor_stationary_adv_object> factory;
+	// The entry of a type that has classes for its major subtypes.
+	t_type_entry& get_type_entry(t_adv_object_type type)
+	{
+		t_type_table::iterator entry = s_table.m_types->find(type);
 
-	return factory;
-}
-
-// The entry of a type that has classes for its major subtypes.
-static t_type_entry& get_type_entry(t_adv_object_type type)
-{
-	t_type_table::iterator entry = s_table.m_types->find(type);
-
-	if (entry == s_table.m_types->end())
-		entry = s_table.m_types->insert(std::make_pair(type, t_type_entry(get_default_factory()))).first;
-	return entry->second;
+		if (entry == s_table.m_types->end())
+			entry = s_table.m_types->insert(std::make_pair(type, t_type_entry(get_default_factory()))).first;
+		return entry->second;
+	}
 }
 
 VA(0x00540b00, 0x11e)

@@ -17,7 +17,7 @@ VA(0x0049a7b0, 0x22)
 t_adventure_event_look_trigger::t_adventure_event_look_trigger()
 	: t_adventure_event_base(k_adventure_event_look_trigger)
 {
-	m_direction = t_direction(0);
+	m_direction = k_direction_northeast;
 }
 
 VA(0x0049a850, 0x2e)

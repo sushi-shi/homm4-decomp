@@ -368,14 +368,17 @@ class Listing:
     def __init__(self) -> None:
         self.places = chosen.places(FOLDER)
         self.numbers: dict[str, dict[str, int]] = {}
+        #: the sections of the initializers `_$E`: LINK cannot merge them and does not list them, but they take their place
+        self.initializers: dict[str, list[int]] = {}
 
     def section(self, entry: Entry) -> int | None:
         """Where the function stands in the folder's copy of its object."""
         if "/" in entry.unit:
             return entry.section
         if entry.unit not in self.numbers:
-            self.numbers[entry.unit] = {other.name: other.section for other in
-                                        reversed(entries(entry.unit, coff.Coff.read(FOLDER / f"base/{entry.unit}.obj")))}
+            object_ = coff.Coff.read(FOLDER / f"base/{entry.unit}.obj")
+            self.numbers[entry.unit] = {other.name: other.section for other in reversed(entries(entry.unit, object_))}
+            self.initializers[entry.unit] = [number for number, _, name in parts(object_)[0] if name.startswith(exact_link.INITIALIZER)]
         return self.numbers[entry.unit].get(entry.name)
 
     def place(self, entry: Entry) -> int | None:
@@ -399,7 +402,8 @@ def needed(rows: list[tuple], choices: dict[int, tuple[Entry, list[Entry]]], lis
         if first is not None and first is not kept and first.unit == kept.unit:
             low, high = sorted((listing.section(first), listing.section(kept)))
             copies = {listing.section(entry) for entry in equal if entry.unit == kept.unit}
-            first = kept if all(number in copies for number in functions[kept.unit] if low < number < high) else first
+            others = functions[kept.unit] + listing.initializers.get(kept.unit, [])
+            first = kept if all(number in copies for number in others if low < number < high) else first
         if first is not kept:
             stay.append(row)
     return stay
@@ -439,8 +443,9 @@ def blocks(names: list[str]) -> list[int]:
 def with_merged(equal: list[tuple[int, str]], names: list[str]) -> list[tuple[tuple[int, int], str]]:
     """The functions of an object that have a place in the original, and with them the adjustors that have none because LINK merged them
     with an equal one: such a one stays inside the block of its class, behind the adjustor in front of it (in front of the first one, if
-    the block begins with it), and only whole blocks move. `names`: every function of the object in its order. The key of each is its
-    place and how far from it it stands."""
+    the block begins with it), and only whole blocks move. The deleting destructor and the destructor, which the first adjustor needs,
+    stand inside the block, and such a one stays behind them, too. `names`: every function of the object in its order. The key of each
+    is its place and how far from it it stands."""
     place = {name: there for there, name in equal}
     thunks = [name for name in names if THUNK.search(name)]
     block = dict(zip(thunks, blocks(thunks)))
@@ -449,6 +454,10 @@ def with_merged(equal: list[tuple[int, str]], names: list[str]) -> list[tuple[tu
         if name in place:
             first.setdefault(block[name], place[name])
     found, last, ahead = [], {}, Counter(block[name] for name in thunks)
+    open_, behind = None, defaultdict(list)             # the block that the walk is in, and the places of its adjustors still to come
+    for name in reversed(thunks):
+        if name in place:
+            behind[block[name]].append(place[name])
     for name in names:
         if name in place:
             key = (place[name], 0)
@@ -459,9 +468,14 @@ def with_merged(equal: list[tuple[int, str]], names: list[str]) -> list[tuple[tu
         else:
             continue                                    # nothing of its block has a place: it stays where it is
         if name in block:
-            ahead[block[name]] -= 1
+            open_ = block[name]
+            ahead[open_] -= 1
             if key[1] >= 0:
-                last[block[name]] = key
+                last[open_] = key
+            if name in place:
+                behind[open_].pop()
+        elif open_ in last and last[open_][0] < key[0] < min(behind[open_], default=key[0] + 1):
+            last[open_] = key
         found.append((key, name))
     return found
 

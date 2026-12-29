@@ -76,11 +76,7 @@ namespace map_window_details
 	class t_drop_target : public COleDropTarget
 	{
 	public:
-		t_drop_target(t_map_window* window)
-			: m_window(window)
-		{
-			Register(window);
-		}
+		t_drop_target(t_map_window* window);
 
 		virtual DROPEFFECT OnDragEnter(CWnd* pWnd, COleDataObject* pDataObject, DWORD dwKeyState, CPoint point);
 		virtual void       OnDragLeave(CWnd* pWnd);
@@ -186,197 +182,10 @@ namespace
 
 	typedef t_isometric_vertex_map<t_cell> t_cell_map;
 
-	// A heap whose values know where they stand in it, so that a value can move up when it changes.
-	// t_functor tells which value comes first and keeps the index of each.
-	template <class t_type, class t_functor>
-	class t_indexed_heap
-	{
-	public:
-		t_indexed_heap(t_functor& functor)
-			: m_functor(functor)
-		{
-		}
-
-		bool empty() const
-		{
-			return m_values.empty();
-		}
-
-		t_type const& top() const
-		{
-			return m_values.front();
-		}
-
-		void pop();
-		void push(t_type const& value);
-		void sift_up(unsigned index);
-		void update(t_type const& value) // it comes earlier than before
-		{
-			sift_up(m_functor.get_index(value));
-		}
-
-	private:
-		void sift_down(unsigned index);
-
-		t_functor&          m_functor;
-		std::vector<t_type> m_values;
-	}; // SIZE(t_indexed_heap, 0x14)
-
-	template <class t_type, class t_functor>
-	void t_indexed_heap<t_type, t_functor>::pop()
-	{
-		m_functor.set_index(m_values.front(), -1);
-		m_values.front() = m_values.back();
-		m_values.pop_back();
-		if (m_values.size() > 0)
-		{
-			m_functor.set_index(m_values.front(), 0);
-			sift_down(0);
-		}
-	}
-
-	template <class t_type, class t_functor>
-	void t_indexed_heap<t_type, t_functor>::push(t_type const& value)
-	{
-		unsigned index = m_values.size();
-
-		m_values.push_back(value);
-		m_functor.set_index(value, index);
-		sift_up(index);
-	}
-
-	template <class t_type, class t_functor>
-	void t_indexed_heap<t_type, t_functor>::sift_down(unsigned index)
-	{
-		t_type value = m_values[index];
-
-		while (true)
-		{
-			unsigned child = index * 2 + 1;
-
-			if (child >= m_values.size())
-				break;
-
-			unsigned right = child + 1;
-
-			if (right < m_values.size())
-			{
-				if (m_functor(value, m_values[child]) && m_functor(value, m_values[right]))
-					break;
-
-				unsigned next = m_functor(m_values[right], m_values[child]) ? right : child;
-
-				m_values[index] = m_values[next];
-				m_functor.set_index(m_values[index], index);
-				index = next;
-			}
-			else
-			{
-				if (m_functor(value, m_values[child]))
-					break;
-				m_values[index] = m_values[child];
-				m_functor.set_index(m_values[index], index);
-				index = child;
-			}
-		}
-		m_values[index] = value;
-		m_functor.set_index(value, index);
-	}
-
-	template <class t_type, class t_functor>
-	void t_indexed_heap<t_type, t_functor>::sift_up(unsigned index)
-	{
-		t_type value = m_values[index];
-
-		while (index > 0)
-		{
-			unsigned parent = (index + 1) / 2 - 1;
-
-			if (!m_functor(value, m_values[parent]))
-				break;
-			m_values[index] = m_values[parent];
-			m_functor.set_index(m_values[index], index);
-			index = parent;
-		}
-		m_values[index] = value;
-		m_functor.set_index(value, index);
-	}
-
-	class t_cell_functor
-	{
-	public:
-		t_cell_functor(t_cell_map& cells)
-			: m_cells(cells)
-		{
-		}
-
-		int get_index(t_map_point_2d const& point) const
-		{
-			return m_cells.get(t_level_map_point_2d(point, 0)).heap_index;
-		}
-		void set_index(t_map_point_2d const& point, int index)
-		{
-			m_cells.get(t_level_map_point_2d(point, 0)).heap_index = index;
-		}
-
-	protected:
-		t_cell_map& m_cells;
-	};
-
 	inline int absolute_value(int value)
 	{
 		return value < 0 ? -value : value;
 	}
-
-	// The corner whose height is the nearest to the wanted one comes first.
-	class t_nearest_height_functor : public t_cell_functor
-	{
-	public:
-		t_nearest_height_functor(t_cell_map& cells, int height)
-			: t_cell_functor(cells), m_height(height)
-		{
-		}
-
-		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
-		{
-			int left_height = m_cells.get(t_level_map_point_2d(left, 0)).new_height;
-			int right_height = m_cells.get(t_level_map_point_2d(right, 0)).new_height;
-
-			int left_distance = left_height - m_height;
-			left_distance = absolute_value(left_distance);
-
-			int right_distance = right_height - m_height;
-			right_distance = absolute_value(right_distance);
-
-			return left_distance < right_distance;
-		}
-
-	private:
-		int m_height;
-	}; // SIZE(t_nearest_height_functor, 0x8)
-
-	// The highest corner comes first when the ground rises, the lowest one when it sinks.
-	class t_elevation_functor : public t_cell_functor
-	{
-	public:
-		t_elevation_functor(t_cell_map& cells, bool rises)
-			: t_cell_functor(cells), m_rises(rises)
-		{
-		}
-
-		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
-		{
-			int left_height = m_cells.get(t_level_map_point_2d(left, 0)).new_height;
-			int right_height = m_cells.get(t_level_map_point_2d(right, 0)).new_height;
-
-			if (m_rises)
-				return left_height > right_height;
-			return left_height < right_height;
-		}
-
-	private:
-		bool m_rises;
-	}; // SIZE(t_elevation_functor, 0x8)
 
 	struct t_map_key
 	{
@@ -521,6 +330,12 @@ inline void t_map_window::t_impl::on_undo_or_redo()
 		m_renderer->set_view_level(level);
 	}
 	m_renderer->set_num_levels(num_levels);
+}
+
+map_window_details::t_drop_target::t_drop_target(t_map_window* window)
+	: m_window(window)
+{
+	Register(window);
 }
 
 VA(0x005e4330, 0x22)
@@ -1101,6 +916,312 @@ namespace
 			return k_max_diagonal_rise;
 		return k_max_side_rise;
 	}
+
+	// A heap whose values know where they stand in it, so that a value can move up when it changes.
+	// t_functor tells which value comes first and keeps the index of each. update is for a value
+	// that comes earlier than before.
+	template <class t_type, class t_functor>
+	class t_indexed_heap
+	{
+	public:
+		t_indexed_heap(t_functor& functor);
+
+		bool empty() const;
+
+		t_type const& top() const;
+
+		void pop();
+		void push(t_type const& value);
+		void update(t_type const& value);
+
+	private:
+		void sift_down(unsigned index);
+		void sift_up(unsigned index);
+
+		t_functor&          m_functor;
+		std::vector<t_type> m_values;
+	}; // SIZE(t_indexed_heap, 0x14)
+
+	template <class t_type, class t_functor>
+	t_indexed_heap<t_type, t_functor>::t_indexed_heap(t_functor& functor)
+		: m_functor(functor)
+	{
+	}
+
+	template <class t_type, class t_functor>
+	bool t_indexed_heap<t_type, t_functor>::empty() const
+	{
+		return m_values.empty();
+	}
+
+	template <class t_type, class t_functor>
+	t_type const& t_indexed_heap<t_type, t_functor>::top() const
+	{
+		return m_values.front();
+	}
+
+	template <class t_type, class t_functor>
+	void t_indexed_heap<t_type, t_functor>::update(t_type const& value)
+	{
+		sift_up(m_functor.get_index(value));
+	}
+
+	template <class t_type, class t_functor>
+	void t_indexed_heap<t_type, t_functor>::pop()
+	{
+		m_functor.set_index(m_values.front(), -1);
+		m_values.front() = m_values.back();
+		m_values.pop_back();
+		if (m_values.size() > 0)
+		{
+			m_functor.set_index(m_values.front(), 0);
+			sift_down(0);
+		}
+	}
+
+	template <class t_type, class t_functor>
+	void t_indexed_heap<t_type, t_functor>::push(t_type const& value)
+	{
+		unsigned index = m_values.size();
+
+		m_values.push_back(value);
+		m_functor.set_index(value, index);
+		sift_up(index);
+	}
+
+	template <class t_type, class t_functor>
+	void t_indexed_heap<t_type, t_functor>::sift_down(unsigned index)
+	{
+		t_type value = m_values[index];
+
+		while (true)
+		{
+			unsigned child = index * 2 + 1;
+
+			if (child >= m_values.size())
+				break;
+
+			unsigned right = child + 1;
+
+			if (right < m_values.size())
+			{
+				if (m_functor(value, m_values[child]) && m_functor(value, m_values[right]))
+					break;
+
+				unsigned next = m_functor(m_values[right], m_values[child]) ? right : child;
+
+				m_values[index] = m_values[next];
+				m_functor.set_index(m_values[index], index);
+				index = next;
+			}
+			else
+			{
+				if (m_functor(value, m_values[child]))
+					break;
+				m_values[index] = m_values[child];
+				m_functor.set_index(m_values[index], index);
+				index = child;
+			}
+		}
+		m_values[index] = value;
+		m_functor.set_index(value, index);
+	}
+
+	template <class t_type, class t_functor>
+	void t_indexed_heap<t_type, t_functor>::sift_up(unsigned index)
+	{
+		t_type value = m_values[index];
+
+		while (index > 0)
+		{
+			unsigned parent = (index + 1) / 2 - 1;
+
+			if (!m_functor(value, m_values[parent]))
+				break;
+			m_values[index] = m_values[parent];
+			m_functor.set_index(m_values[index], index);
+			index = parent;
+		}
+		m_values[index] = value;
+		m_functor.set_index(value, index);
+	}
+
+	class t_cell_functor
+	{
+	public:
+		t_cell_functor(t_cell_map& cells)
+			: m_cells(cells)
+		{
+		}
+
+		int get_index(t_map_point_2d const& point) const
+		{
+			return m_cells.get(t_level_map_point_2d(point, 0)).heap_index;
+		}
+		void set_index(t_map_point_2d const& point, int index)
+		{
+			m_cells.get(t_level_map_point_2d(point, 0)).heap_index = index;
+		}
+
+	protected:
+		t_cell_map& m_cells;
+	};
+
+	// The corner whose height is the nearest to the wanted one comes first.
+	class t_nearest_height_functor : public t_cell_functor
+	{
+	public:
+		t_nearest_height_functor(t_cell_map& cells, int height)
+			: t_cell_functor(cells), m_height(height)
+		{
+		}
+
+		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
+		{
+			int left_height = m_cells.get(t_level_map_point_2d(left, 0)).new_height;
+			int right_height = m_cells.get(t_level_map_point_2d(right, 0)).new_height;
+
+			int left_distance = left_height - m_height;
+			left_distance = absolute_value(left_distance);
+
+			int right_distance = right_height - m_height;
+			right_distance = absolute_value(right_distance);
+
+			return left_distance < right_distance;
+		}
+
+	private:
+		int m_height;
+	}; // SIZE(t_nearest_height_functor, 0x8)
+
+	// The highest corner comes first when the ground rises, the lowest one when it sinks.
+	class t_elevation_functor : public t_cell_functor
+	{
+	public:
+		t_elevation_functor(t_cell_map& cells, bool rises)
+			: t_cell_functor(cells), m_rises(rises)
+		{
+		}
+
+		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
+		{
+			int left_height = m_cells.get(t_level_map_point_2d(left, 0)).new_height;
+			int right_height = m_cells.get(t_level_map_point_2d(right, 0)).new_height;
+
+			if (m_rises)
+				return left_height > right_height;
+			return left_height < right_height;
+		}
+
+	private:
+		bool m_rises;
+	}; // SIZE(t_elevation_functor, 0x8)
+
+	// How far a corner may go in one direction, so that the ground outside of the reach of the tool
+	// can stay as it is.
+	struct t_limit
+	{
+		t_limit(int new_height);
+
+		int  heap_index; // -1 if it is not in the heap
+		int  height;
+		bool is_open; // the height is not final
+	}; // SIZE(t_limit, 0xc)
+
+	struct t_limits
+	{
+		t_limits()
+			: minimum(0), maximum(255)
+		{
+		}
+
+		t_limit minimum;
+		t_limit maximum;
+	}; // SIZE(t_limits, 0x18)
+
+	// Those of all corners in a square.
+	class t_limit_map
+	{
+	public:
+		t_limit_map(t_map_point_2d start, int width)
+			: m_start(start)
+			, m_width(width)
+			, m_limits(width * width)
+		{
+		}
+
+		t_limits& get(t_map_point_2d const& point)
+		{
+			return m_limits[get_index(point)];
+		}
+
+		t_limit& get_maximum(t_map_point_2d const& point)
+		{
+			return get(point).maximum;
+		}
+
+		t_limit& get_minimum(t_map_point_2d const& point)
+		{
+			return get(point).minimum;
+		}
+
+	private:
+		int get_index(t_map_point_2d const& point) const;
+
+		t_map_point_2d        m_start;
+		int                   m_width;
+		std::vector<t_limits> m_limits;
+	}; // SIZE(t_limit_map, 0x1c)
+
+	class t_maximum_functor
+	{
+	public:
+		t_maximum_functor(t_limit_map& limits)
+			: m_limits(limits)
+		{
+		}
+
+		int get_index(t_map_point_2d const& point) const
+		{
+			return m_limits.get_maximum(point).heap_index;
+		}
+		void set_index(t_map_point_2d const& point, int index)
+		{
+			m_limits.get_maximum(point).heap_index = index;
+		}
+		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
+		{
+			return m_limits.get_maximum(left).height < m_limits.get_maximum(right).height;
+		}
+
+	private:
+		t_limit_map& m_limits;
+	}; // SIZE(t_maximum_functor, 0x4)
+
+	class t_minimum_functor
+	{
+	public:
+		t_minimum_functor(t_limit_map& limits)
+			: m_limits(limits)
+		{
+		}
+
+		int get_index(t_map_point_2d const& point) const
+		{
+			return m_limits.get_minimum(point).heap_index;
+		}
+		void set_index(t_map_point_2d const& point, int index)
+		{
+			m_limits.get_minimum(point).heap_index = index;
+		}
+		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
+		{
+			return m_limits.get_minimum(left).height > m_limits.get_minimum(right).height;
+		}
+
+	private:
+		t_limit_map& m_limits;
+	}; // SIZE(t_minimum_functor, 0x4)
 
 	inline t_map_point_2d get_brush_size(int size)
 	{
@@ -1776,6 +1897,31 @@ void t_map_window::t_impl::drag_elevation(int y)
 	}
 }
 
+namespace
+{
+	class t_is_system_object_func
+	{
+	public:
+		t_is_system_object_func(t_editor_adventure_map const& adventure_map)
+			: m_adventure_map(adventure_map)
+		{
+		}
+
+		int operator()(int object_id) const
+		{
+			return get_subtype<t_editor_system_adv_object>(m_adventure_map.get_editor_object(object_id)) != NULL;
+		}
+
+	private:
+		t_editor_adventure_map const& m_adventure_map;
+	}; // SIZE(t_is_system_object_func, 0x4)
+}
+
+inline int t_map_window::t_impl::get_object_at(t_screen_point const& point) const
+{
+	return m_renderer->adv_object_hit_test(point, t_is_system_object_func(m_adventure_map));
+}
+
 inline void t_map_window::t_impl::draw_brush(CDC& dc) const
 {
 	CRect rect;
@@ -2239,31 +2385,6 @@ void t_map_window::t_impl::on_mouse_left()
 		m_client.on_mouse_left(m_window);
 }
 
-namespace
-{
-	class t_is_system_object_func
-	{
-	public:
-		t_is_system_object_func(t_editor_adventure_map const& adventure_map)
-			: m_adventure_map(adventure_map)
-		{
-		}
-
-		int operator()(int object_id) const
-		{
-			return get_subtype<t_editor_system_adv_object>(m_adventure_map.get_editor_object(object_id)) != NULL;
-		}
-
-	private:
-		t_editor_adventure_map const& m_adventure_map;
-	}; // SIZE(t_is_system_object_func, 0x4)
-}
-
-inline int t_map_window::t_impl::get_object_at(t_screen_point const& point) const
-{
-	return m_renderer->adv_object_hit_test(point, t_is_system_object_func(m_adventure_map));
-}
-
 // Windows does not tell when the mouse leaves the window.
 VA(0x005ea000, 0x264)
 void t_map_window::t_impl::on_idle()
@@ -2425,115 +2546,6 @@ void t_map_window::t_impl::set_tool_tip_object(int object_id)
 	}
 	else
 		clear_tool_tip();
-}
-
-namespace
-{
-	// How far a corner may go in one direction, so that the ground outside of the reach of the tool
-	// can stay as it is.
-	struct t_limit
-	{
-		t_limit(int new_height);
-
-		int  heap_index; // -1 if it is not in the heap
-		int  height;
-		bool is_open; // the height is not final
-	}; // SIZE(t_limit, 0xc)
-
-	struct t_limits
-	{
-		t_limits()
-			: minimum(0), maximum(255)
-		{
-		}
-
-		t_limit minimum;
-		t_limit maximum;
-	}; // SIZE(t_limits, 0x18)
-
-	// Those of all corners in a square.
-	class t_limit_map
-	{
-	public:
-		t_limit_map(t_map_point_2d start, int width)
-			: m_start(start)
-			, m_width(width)
-			, m_limits(width * width)
-		{
-		}
-
-		t_limits& get(t_map_point_2d const& point)
-		{
-			return m_limits[get_index(point)];
-		}
-
-		t_limit& get_maximum(t_map_point_2d const& point)
-		{
-			return get(point).maximum;
-		}
-
-		t_limit& get_minimum(t_map_point_2d const& point)
-		{
-			return get(point).minimum;
-		}
-
-	private:
-		int get_index(t_map_point_2d const& point) const;
-
-		t_map_point_2d        m_start;
-		int                   m_width;
-		std::vector<t_limits> m_limits;
-	}; // SIZE(t_limit_map, 0x1c)
-
-	class t_maximum_functor
-	{
-	public:
-		t_maximum_functor(t_limit_map& limits)
-			: m_limits(limits)
-		{
-		}
-
-		int get_index(t_map_point_2d const& point) const
-		{
-			return m_limits.get_maximum(point).heap_index;
-		}
-		void set_index(t_map_point_2d const& point, int index)
-		{
-			m_limits.get_maximum(point).heap_index = index;
-		}
-		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
-		{
-			return m_limits.get_maximum(left).height < m_limits.get_maximum(right).height;
-		}
-
-	private:
-		t_limit_map& m_limits;
-	}; // SIZE(t_maximum_functor, 0x4)
-
-	class t_minimum_functor
-	{
-	public:
-		t_minimum_functor(t_limit_map& limits)
-			: m_limits(limits)
-		{
-		}
-
-		int get_index(t_map_point_2d const& point) const
-		{
-			return m_limits.get_minimum(point).heap_index;
-		}
-		void set_index(t_map_point_2d const& point, int index)
-		{
-			m_limits.get_minimum(point).heap_index = index;
-		}
-		bool operator()(t_map_point_2d const& left, t_map_point_2d const& right) const
-		{
-			return m_limits.get_minimum(left).height > m_limits.get_minimum(right).height;
-		}
-
-	private:
-		t_limit_map& m_limits;
-	}; // SIZE(t_minimum_functor, 0x4)
 }
 
 // Finds how high and how low each corner in the reach of the tool may go.

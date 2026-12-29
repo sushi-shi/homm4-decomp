@@ -31,16 +31,6 @@ namespace
 	}
 }
 
-BEGIN_MESSAGE_MAP(t_obstacle_tool_options_dialog, CDialog)
-	ON_CBN_SELCHANGE(IDC_OBSTACLE_BRUSH, on_brush_selected)
-	ON_CBN_SELCHANGE(IDC_OBSTACLE_BRUSH_SIZE, on_brush_size_selected)
-	ON_BN_CLICKED(IDC_PAINT_OBSTACLE_AREA, on_paint_clicked)
-	ON_BN_CLICKED(IDC_ERASE_OBSTACLE_AREA, on_erase_clicked)
-	ON_BN_CLICKED(IDC_OBSTACLE_BRUSH_INFO, on_info_clicked)
-	ON_BN_CLICKED(IDC_FILL_OBSTACLE_AREA, on_fill_clicked)
-	ON_WM_DESTROY()
-END_MESSAGE_MAP()
-
 VA(0x0060de80, 0x1e7)
 t_obstacle_tool_options_dialog::t_obstacle_tool_options_dialog(CWnd* parent)
 	: m_document(NULL)
@@ -76,6 +66,16 @@ void t_obstacle_tool_options_dialog::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_FILL_OBSTACLE_AREA, m_fill_button);
 	DDX_Control(pDX, IDC_OBSTACLE_BRUSH_INFO, m_info_button);
 }
+
+BEGIN_MESSAGE_MAP(t_obstacle_tool_options_dialog, CDialog)
+	ON_CBN_SELCHANGE(IDC_OBSTACLE_BRUSH, on_brush_selected)
+	ON_CBN_SELCHANGE(IDC_OBSTACLE_BRUSH_SIZE, on_brush_size_selected)
+	ON_BN_CLICKED(IDC_PAINT_OBSTACLE_AREA, on_paint_clicked)
+	ON_BN_CLICKED(IDC_ERASE_OBSTACLE_AREA, on_erase_clicked)
+	ON_BN_CLICKED(IDC_OBSTACLE_BRUSH_INFO, on_info_clicked)
+	ON_BN_CLICKED(IDC_FILL_OBSTACLE_AREA, on_fill_clicked)
+	ON_WM_DESTROY()
+END_MESSAGE_MAP()
 
 VA(0x0060e3d0, 0x29)
 void t_obstacle_tool_options_dialog::OnDestroy()

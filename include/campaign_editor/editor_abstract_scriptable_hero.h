@@ -64,19 +64,6 @@ inline bool operator!=(t_editor_hero_events const& left, t_editor_hero_events co
 	return !(left == right);
 }
 
-struct t_editor_hero_events::t_data
-{
-	t_data()
-	{
-	}
-	t_data(std::streambuf& stream, int version);
-
-	t_built_in_event_vector    m_built_in_events;
-	t_timed_event_vector       m_timed_events;
-	t_triggerable_event_vector m_triggerable_events;
-	t_continuous_event_vector  m_continuous_events;
-};
-
 class t_editor_abstract_scriptable_hero : public t_editor_scriptable_object
 {
 public:

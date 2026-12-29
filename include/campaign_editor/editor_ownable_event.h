@@ -154,21 +154,27 @@ public:
 	}
 	t_editor_ownable_event(std::streambuf& stream);
 
-	t_editor_ownable_event const& operator=(t_editor_ownable_event const& other)
-	{
-		t_editor_ownable_event(other).swap(*this);
-		return *this;
-	}
+	t_editor_ownable_event const& operator=(t_editor_ownable_event const& other);
 
 	void import_text(std::istream& stream);
 	bool read(std::streambuf& stream);
-	void swap(t_editor_ownable_event& other)
-	{
-		t_base::swap(other);
-		t_editor_ownable_event_base::swap(other);
-	}
+	void swap(t_editor_ownable_event& other);
 	bool write(std::streambuf& stream) const;
 };
+
+template <class t_base, class t_traits>
+t_editor_ownable_event<t_base, t_traits> const& t_editor_ownable_event<t_base, t_traits>::operator=(t_editor_ownable_event const& other)
+{
+	t_editor_ownable_event(other).swap(*this);
+	return *this;
+}
+
+template <class t_base, class t_traits>
+void t_editor_ownable_event<t_base, t_traits>::swap(t_editor_ownable_event& other)
+{
+	t_base::swap(other);
+	t_editor_ownable_event_base::swap(other);
+}
 
 template <class t_base, class t_traits>
 inline bool operator==(t_editor_ownable_event<t_base, t_traits> const& left, t_editor_ownable_event<t_base, t_traits> const& right)

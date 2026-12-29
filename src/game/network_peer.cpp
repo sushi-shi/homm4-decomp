@@ -300,7 +300,7 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 		address->AddRef();
 	if (data == NULL)
 	{
-		info.map_difficulty = 0;
+		info.map_difficulty = k_difficulty_novice;
 		info.map_name = "Not selected";
 		info.is_started = false;
 		info.has_password = false;

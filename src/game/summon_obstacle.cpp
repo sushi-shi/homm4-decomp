@@ -149,7 +149,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	std::list<t_obstacle_weight>                      choices;
 	int                                               total = 0;
 	t_map_point_2d                                    position = m_target_cell - t_map_point_2d(1, 1);
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 	t_terrain_type          terrain = get_nearby_terrain(m_battlefield, position, get_footprint_size());
 	t_obstacle_weight       choice;
 	t_obstacle_type         type;
@@ -255,7 +255,7 @@ void t_summon_smoke::execute(t_combat_creature& caster)
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_map_point_3d                                                start;
 	t_map_point_2d                                                cell;
-	t_combat_action_message message(caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	start = caster.get_spell_origin();
 	cell = start >> 4; // Dead in retail (never used): the debug build has it
@@ -307,7 +307,7 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 	t_map_point_2d                         corner;
 	int                                    size = get_footprint_size();
 	int                                    half_size = (size - 1) / 2;
-	t_combat_action_message                message(*caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message                message(*caster, get_action_text(false), k_combat_action_message_priority_normal);
 	t_counted_ptr<t_spell_actor_animation> animation;
 
 	model = models.get(battlefield.get_model_scale());

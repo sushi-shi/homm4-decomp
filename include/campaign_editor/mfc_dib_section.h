@@ -10,16 +10,22 @@ template <class t_pixel>
 class t_mfc_dib_section : public t_dib_section<t_pixel>, public CBitmap
 {
 public:
-	t_mfc_dib_section(int width, int height)
-		: t_dib_section<t_pixel>(width, height)
-	{
-		Attach(get_handle());
-	}
-	// t_dib_section deletes the handle.
-	~t_mfc_dib_section()
-	{
-		Detach();
-	}
+	t_mfc_dib_section(int width, int height);
+	~t_mfc_dib_section();
 };
+
+template <class t_pixel>
+t_mfc_dib_section<t_pixel>::t_mfc_dib_section(int width, int height)
+	: t_dib_section<t_pixel>(width, height)
+{
+	Attach(get_handle());
+}
+
+// t_dib_section deletes the handle.
+template <class t_pixel>
+t_mfc_dib_section<t_pixel>::~t_mfc_dib_section()
+{
+	Detach();
+}
 
 #endif

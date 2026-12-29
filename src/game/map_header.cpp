@@ -70,7 +70,7 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		return false;
 	if (!read_string16(stream, header.name))
 		return false;
-	header.difficulty = get<unsigned char>(stream);
+	header.difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
 	if (header.difficulty < 0 || header.difficulty >= k_difficulty_count)
 		return false;
 	if (!read_string16(stream, header.description))

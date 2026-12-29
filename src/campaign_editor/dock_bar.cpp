@@ -652,6 +652,12 @@ BEGIN_MESSAGE_MAP(t_mini_dock_frame_window, SECMiniDockFrameWnd)
 	ON_WM_NCLBUTTONDBLCLK()
 END_MESSAGE_MAP()
 
+t_mini_dock_frame_window::t_mini_dock_frame_window()
+	: m_dock_bar(new t_floating_dock_bar)
+{
+	m_dock_bar->m_bAutoDelete = FALSE;
+}
+
 VA(0x004dc770, 0x1a8)
 BOOL t_mini_dock_frame_window::Create(CWnd* parent, DWORD bar_style)
 {

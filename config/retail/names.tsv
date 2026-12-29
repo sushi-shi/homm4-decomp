@@ -339,8 +339,8 @@ rva	kind	unit	name
 0x236ff0	function	-	?insert@?$list@Vt_combat_target@@V?$allocator@Vt_combat_target@@@std@@@std@@QAE?AViterator@12@V312@ABVt_combat_target@@@Z
 0x237050	function	-	?erase@?$list@Vt_combat_target@@V?$allocator@Vt_combat_target@@@std@@@std@@QAE?AViterator@12@V312@0@Z
 0x237450	function	combat_window	?_Ufill@?$vector@Ut_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@V?$allocator@Ut_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@@std@@@std@@IAEXPAUt_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@IABU34@@Z
-0x2376a0	function	-	??Rt_combat_random_number_generator@@QAEHHHHH@Z
-0x2376c0	function	-	??Rt_combat_random_number_generator@@QAEHHHHHH@Z
+0x2376a0	function	-	??Rt_combat_random_number_generator@@QAEHHHHW4t_combat_random_purpose@@@Z
+0x2376c0	function	-	??Rt_combat_random_number_generator@@QAEHHHHHW4t_combat_random_purpose@@@Z
 0x2377b0	function	-	?get@@YA?AUt_map_point_2d@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x23e940	function	-	?_Xran@?$bitset@$0FG@@std@@ABEXXZ
 0x247c20	function	-	?discard_argument@@YA?AV?$t_handler_1@W4t_creature_array_window_change_type@@@@PAVt_handler_base@@@Z
@@ -652,7 +652,7 @@ rva	kind	unit	name
 0x3bcf90	function	new_map_dialog	?_Median@std@@YA?AV?$t_counted_ptr@Vt_new_map_file_info@@@@V2@00Vt_sort_map_type@?%C:\Work\game\new_map_dialog.cpp2259221435@@@Z
 0x3bd310	function	new_map_dialog	?_Unguarded_partition@std@@YAPAV?$t_counted_ptr@Vt_new_map_file_info@@@@PAV2@0V2@Vt_sort_map_type@?%C:\Work\game\new_map_dialog.cpp2259221435@@@Z
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
-0x3d8950	function	-	??Rt_combat_random_number_generator@@QAEIIHHH@Z
+0x3d8950	function	-	??Rt_combat_random_number_generator@@QAEIIHHW4t_combat_random_purpose@@@Z
 0x3d8ac0	function	-	??1?$map@W4t_player_color@@Ut_entry@t_password_challenge_listener@@U?$less@W4t_player_color@@@std@@V?$allocator@Ut_entry@t_password_challenge_listener@@@5@@std@@QAE@XZ
 0x3d8e40	function	-	??1t_string_pair@@QAE@XZ
 0x3d9480	function	-	??Eiterator@?$_Tree@W4t_player_color@@U?$pair@$$CBW4t_player_color@@Ut_entry@t_password_challenge_listener@@@std@@U_Kfn@?$map@W4t_player_color@@Ut_entry@t_password_challenge_listener@@U?$less@W4t_player_color@@@std@@V?$allocator@Ut_entry@t_password_challenge_listener@@@5@@3@U?$less@W4t_player_color@@@3@V?$allocator@Ut_entry@t_password_challenge_listener@@@3@@std@@QAE?AV012@H@Z

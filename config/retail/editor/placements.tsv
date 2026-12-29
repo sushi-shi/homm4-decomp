@@ -1587,6 +1587,8 @@ rva	size	kind	name	unit	evidence
 0x32190	0x90	function	??1t_tab_ctrl@t_adv_object_palette_metagroup_window@@UAE@XZ	-	referent
 0x32220	0x1e	function	??_Gt_adv_object_palette_metagroup_window@@UAEPAXI@Z	-	referent
 0x32240	0x15a	function	??0?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
+0x326e0	0x3	function	?DoDataExchange@t_about_box@?%c:\work\campaign_editor\campaign_editor.cpp@@MAEXPAVCDataExchange@@@Z	-	referent
+0x326e0	0x3	function	?DoDataExchange@t_adv_object_palette_metagroup_page@@MAEXPAVCDataExchange@@@Z	-	referent
 0x326e0	0x3	function	?OnDraw@t_campaign_view@@MAEXPAVCDC@@@Z	-	referent
 0x326e0	0x3	function	?export_text@t_editor_adv_object@@UBEXAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z	-	referent
 0x326e0	0x3	function	?export_text@t_editor_creature_stack@@UBEXAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z	-	referent
@@ -13770,7 +13772,9 @@ rva	size	kind	name	unit	evidence
 0x21ed50	0x55	function	??1?$t_static_vector@V?$t_vector_set@W4t_wall_shape@?%c:\work\campaign_editor\rock_terrain.cpp@@U?$less@W4t_wall_shape@?%c:\work\campaign_editor\rock_terrain.cpp@@@std@@V?$allocator@W4t_wall_shape@?%c:\work\campaign_editor\rock_terrain.cpp@@@4@@@$0BAA@@@QAE@XZ	-	body
 0x21edb0	0x79	function	??1?$t_static_vector@Ut_shape_models@?%c:\work\campaign_editor\rock_terrain.cpp@@$01@@QAE@XZ	-	body
 0x21ee30	0x1a	function	?get@?$t_editor_adv_object_subtype_getter@Vt_editor_rock_terrain_wall@@@@QAEPBVt_editor_rock_terrain_wall@@ABVt_editor_adv_object@@@Z	-	body
+0x21ee50	0xc	function	?visit@?$t_editor_adv_object_subtype_getter@Vt_editor_rock_terrain_wall@@@@UAE_NAAVt_editor_rock_terrain_wall@@@Z	-	body
 0x21ee50	0xc	function	?visit@?$t_editor_adv_object_subtype_getter@Vt_editor_rock_terrain_wall@@@@UAE_NABVt_editor_rock_terrain_wall@@@Z	-	body
+0x21ee50	0xc	function	?visit@?$t_editor_adv_object_subtype_getter@Vt_editor_system_adv_object@@@@UAE_NAAVt_editor_system_adv_object@@@Z	-	body
 0x21ee50	0xc	function	?visit@?$t_editor_adv_object_subtype_getter@Vt_editor_system_adv_object@@@@UAE_NABVt_editor_system_adv_object@@@Z	-	body
 0x21ee60	0x20	function	_$E245	rock_terrain	body
 0x21ee80	0x3f	function	_$E255	rock_terrain	body
@@ -25931,9 +25935,6 @@ rva	size	kind	name	unit	evidence
 0x3c48e0	0x0	data	__CT??_R0?AV?$t_constructor_failure@Vt_main_frame@@Vruntime_error@std@@@@@8??0?$t_constructor_failure@Vt_main_frame@@Vruntime_error@std@@@@QAE@ABV0@@Z28	-	referent
 0x3c4900	0x0	data	__CTA3?AV?$t_constructor_failure@Vt_main_frame@@Vruntime_error@std@@@@	-	referent
 0x3c4910	0x0	data	__TI3?AV?$t_constructor_failure@Vt_main_frame@@Vruntime_error@std@@@@	-	referent
-0x3c5d78	0x0	data	__CT??_R0?AVt_incorrect_type_name@?%c:\work\campaign_editor\map_window.cpp@@@81	-	referent
-0x3c5d98	0x0	data	__CTA1?AVt_incorrect_type_name@?%c:\work\campaign_editor\map_window.cpp@@	-	referent
-0x3c5da0	0x0	data	__TI1?AVt_incorrect_type_name@?%c:\work\campaign_editor\map_window.cpp@@	-	referent
 0x3c66d0	0x0	data	__CT??_R0?AV?$t_constructor_failure@Vt_map_window@@Vruntime_error@std@@@@@8??0?$t_constructor_failure@Vt_map_window@@Vruntime_error@std@@@@QAE@ABV0@@Z28	-	referent
 0x3c66f0	0x0	data	__CTA3?AV?$t_constructor_failure@Vt_map_window@@Vruntime_error@std@@@@	-	referent
 0x3c6700	0x0	data	__TI3?AV?$t_constructor_failure@Vt_map_window@@Vruntime_error@std@@@@	-	referent
@@ -29656,7 +29657,6 @@ rva	size	kind	name	unit	evidence
 0x40f2c8	0x0	data	??_R0?AVt_drop_target@map_window_details@@@8	-	referent
 0x40f2f8	0x0	data	??_R0?AVt_internal_map_data@map_window_details@@@8	-	referent
 0x40f330	0x0	data	??_R0?AVt_map_window@@@8	-	referent
-0x40f350	0x0	data	??_R0?AVt_incorrect_type_name@?%c:\work\campaign_editor\map_window.cpp@@@8	-	referent
 0x40f3a8	0x0	data	??_R0?AVt_adv_object_data_source@?%c:\work\campaign_editor\map_window.cpp@@@8	-	referent
 0x40f400	0x0	data	??_R0?AVt_map_renderer_client@@@8	-	referent
 0x40f428	0x0	data	??_R0?AVt_impl@t_map_window@@@8	-	referent

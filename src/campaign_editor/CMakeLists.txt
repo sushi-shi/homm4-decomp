@@ -227,6 +227,7 @@ add_library(CampaignWindow OBJECT
   inventory.cpp
   object_palettes.cpp
   map_choices.cpp
+  artifact_priorities.cpp
   object_properties.cpp
   properties.cpp
   work_area.cpp)

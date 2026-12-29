@@ -80,7 +80,7 @@ namespace editor
 		};
 	}
 
-	bool choose_spell(t_spell& spell)
+	bool choose_spell(t_spell& spell, std::bitset<k_spell_count> const& allowed)
 	{
 		t_choice dialog(IDD_SELECT_SPELL, IDC_SPELLS);
 
@@ -88,13 +88,40 @@ namespace editor
 		{
 			auto type = t_spell(i);
 
-			if (is_teachable(type))
+			if (allowed[i] && is_teachable(type))
 				dialog.list.setItemData(dialog.list.add(get_spell_name(type)), type);
 		}
+		if (dialog.list.count() == 0)
+			return false;
 		dialog.list.select(std::max(0, dialog.list.itemWith(spell)));
 		if (dialog.run() != IDOK)
 			return false;
 		spell = t_spell(dialog.list.itemData(dialog.list.selected()));
+		return true;
+	}
+
+	bool choose_artifact_priority(t_artifact_set const& available, t_artifact_type& type, t_ai_importance& priority)
+	{
+		t_choice dialog(IDD_ARTIFACT_AI_IMPORTANCE, IDC_ARTIFACT_LIST);
+		auto& choice = dialog.get<Combo>(IDC_AI_IMPORTANCE);
+
+		for (i32 i = 0; i < k_artifact_type_count; ++i)
+			if (available[i])
+				dialog.list.setItemData(dialog.list.add(get_artifact_type_name(t_artifact_type(i))), i);
+
+		if (dialog.list.count() == 0)
+		{
+			messageBox(k_no_more_artifacts_for_ai_importance_str, dialog.text(), Buttons::OK, Sign::Warning);
+			return false;
+		}
+		dialog.list.select(0);
+		choice.add(k_ai_importance_high_str);
+		choice.add(k_ai_importance_vital_str);
+		choice.select(0);
+		if (dialog.run() != IDOK)
+			return false;
+		type = t_artifact_type(dialog.list.itemData(dialog.list.selected()));
+		priority = choice.selected() == 0 ? k_ai_importance_high : k_ai_importance_vital;
 		return true;
 	}
 

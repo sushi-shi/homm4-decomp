@@ -41,6 +41,7 @@ namespace editor
 
 	using t_map_pages = std::vector<std::unique_ptr<t_map_page>>;
 
+	std::unique_ptr<t_map_page> artifact_priorities(t_editor_adventure_map& map);
 	void add_map_choices(t_map_pages& pages, t_editor_adventure_map& map, bool campaign);
 }
 

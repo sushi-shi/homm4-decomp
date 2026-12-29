@@ -256,6 +256,64 @@ namespace
 		      "Wrong spell, bonuses or AI priority.");
 	}
 
+	void assign_priorities(Dialog& dialog)
+	{
+		auto& page = tab(dialog, IDD_MAP_PROPERTIES_ARTIFACT_AI_IMPORTANCE);
+		auto& list = page.get<List>(IDC_AI_IMPORTANCE_LIST);
+
+		check(!page.text().starts_with('%') && list.count() == 0 && !page.control(IDC_EDIT_BUTTON).isEnabled(),
+		      "New map had assigned artifact priorities.");
+		press(page, IDC_ADD_AI_IMPORTANCE);
+		check(list.count() == 1 && list.selected() == 0, "New priority wasn't selected.");
+		press(page, IDC_EDIT_BUTTON);
+		press(page, IDC_ADD_AI_IMPORTANCE);
+		press(page, IDC_ADD_AI_IMPORTANCE);
+		press(page, IDC_ADD_AI_IMPORTANCE);
+		check(list.count() == 3, "Cancelling a spell added an entry.");
+	}
+
+	void select_priorities(Script& player)
+	{
+		auto add = [&](t_artifact_type type, i32 priority) {
+			player.then([=](Dialog& dialog) {
+				auto& list = dialog.get<List>(IDC_ARTIFACT_LIST);
+
+				check(dialog.id() == IDD_ARTIFACT_AI_IMPORTANCE && list.itemWith(type) >= 0, "Missing priority item.");
+				if (type != k_artifact_adamantine_shield)
+					check(list.itemWith(k_artifact_adamantine_shield) < 0, "Priority could be assigned twice.");
+				choose(dialog, IDC_ARTIFACT_LIST, list.itemWith(type));
+				choose(dialog, IDC_AI_IMPORTANCE, priority);
+				press(dialog, IDOK);
+			});
+		};
+		add(k_artifact_adamantine_shield, 0);
+		player.thenDesktop([](Desktop& desktop) { desktop.chooseFromContextMenu(ID_AI_IMPORTANCE_VITAL); });
+		for (auto type : { k_artifact_scroll, k_artifact_parchment })
+		{
+			add(type, type == k_artifact_scroll ? 1 : 0);
+			player.then([](Dialog& dialog) {
+				auto& list = dialog.get<List>(IDC_SPELLS);
+
+				check(list.itemWith(k_spell_bless) >= 0, "The scroll and parchment share an exclusion.");
+				choose(dialog, IDC_SPELLS, list.itemWith(k_spell_bless));
+				press(dialog, IDOK);
+			});
+		}
+		add(k_artifact_scroll, 0);
+		player.then([](Dialog& dialog) {
+			check(dialog.get<List>(IDC_SPELLS).itemWith(k_spell_bless) < 0, "Duplicate scroll spell.");
+			press(dialog, IDCANCEL);
+		});
+	}
+
+	void check_priorities(t_editor_adventure_map const& map)
+	{
+		check(map.get_artifact_ai_importance_map().at(k_artifact_adamantine_shield) == k_ai_importance_vital
+		      && map.get_scroll_ai_importance_map().at(k_spell_bless) == k_ai_importance_vital
+		      && map.get_parchment_ai_importance_map().at(k_spell_bless) == k_ai_importance_high,
+		      "Lost artifact priorities.");
+	}
+
 	struct t_restrictions
 	{
 		i32 hero = -1;
@@ -697,18 +755,26 @@ namespace
 
 			check(!players.control(IDC_MAX_LEVEL).isEnabled(), "A level cap was available with no players.");
 			restrictions.customize(dialog);
+			assign_priorities(dialog);
 			press(dialog, IDOK);
 		});
+		select_priorities(player);
 		check(window.command(ID_CAMPAIGN_MAP_PROPERTIES), "The general page failed.");
 		restrictions.check_map(doc->map());
+		check_priorities(doc->map());
 		player.then([](Dialog& dialog) {
 			auto& page = tab(dialog, IDD_MAP_PROPERTIES_ALLOWED);
 
 			press(page, IDC_CUSTOM_ALLOWED);
+			auto& priorities = tab(dialog, IDD_MAP_PROPERTIES_ARTIFACT_AI_IMPORTANCE);
+
+			press(priorities, IDC_REMOVE_BUTTON);
+			check(priorities.get<List>(IDC_AI_IMPORTANCE_LIST).count() == 2, "Remove did not change the list.");
 			press(dialog, IDCANCEL);
 		});
 		check(window.command(ID_CAMPAIGN_MAP_PROPERTIES), "Could not cancel map restrictions.");
 		restrictions.check_map(doc->map());
+		check_priorities(doc->map());
 		check(doc->map().get_map_name() == "The gate", "The map name was not applied.");
 		check(doc->map().get_map_description() == "At the castle\nunder the hill.", "The description changed.");
 		player.then([](Dialog& dialog) {
@@ -769,6 +835,7 @@ namespace
 		window.show_scenario(1);
 		check(doc->map().get_num_levels() == 2 && doc->map().get_map_name() == "The gate", "Map order or levels lost on save.");
 		restrictions.check_map(doc->map());
+		check_priorities(doc->map());
 		check(doc->map().get_const_tile(road).get_road_type() == k_road_dirt, "The road disappeared on save.");
 		check(doc->map().get_custom_victory_condition_enabled() && !doc->map().is_standard_victory_condition_enabled()
 		      && doc->map().get_victory_condition() == "Capture the gate.", "Win conditions disappeared on save.");

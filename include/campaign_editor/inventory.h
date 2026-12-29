@@ -2,9 +2,11 @@
 #ifndef EDITOR_INVENTORY_H
 #define EDITOR_INVENTORY_H
 
+#include <bitset>
 #include <memory>
 
 #include "ai_importance.h"
+#include "artifact_set.h"
 #include "dialogs/Dialog.h"
 #include "editor_army_troops.h"
 #include "editor_patroller.h"
@@ -19,7 +21,8 @@ namespace editor
 	t_player_color selected_owner(dialogs::Dialog& dialog);
 	bool edit_town(t_editor_town_base& town);
 	void place_panel(dialogs::Dialog& owner, i32 frame, dialogs::Dialog& panel);
-	bool choose_spell(t_spell& spell);
+	bool choose_spell(t_spell& spell, std::bitset<k_spell_count> const& allowed = ~std::bitset<k_spell_count>());
+	bool choose_artifact_priority(t_artifact_set const& available, t_artifact_type& type, t_ai_importance& priority);
 	std::unique_ptr<t_editor_artifact> choose_artifact(t_artifact_slot slot = k_artifact_slot_none, bool one_handed = false,
 	                                                    t_artifact_type selected = k_artifact_none);
 	bool edit_hero(t_editor_hero& hero);

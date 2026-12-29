@@ -378,6 +378,6 @@ void t_obstacle_brush_layer_window::replace_adv_object(i32 index, std::auto_ptr<
 void t_obstacle_brush_layer_window::write_drag_data(std::streambuf& stream) const
 {
 	stream << std::string(typeid(t_obstacle_paint_brush_layer).name());
-	stream << GetCurrentProcessId();
+	put(stream, GetCurrentProcessId());
 	put(stream, &m_impl->m_layer);
 }

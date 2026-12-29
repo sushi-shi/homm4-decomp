@@ -353,7 +353,7 @@ void t_adv_object_palette_window::write_drag_data(std::streambuf& stream) const
 	t_impl const& impl = *m_impl;
 
 	stream << std::string(typeid(t_adv_object_palette).name());
-	stream << GetCurrentProcessId();
+	put(stream, GetCurrentProcessId());
 	put(stream, &impl.m_palette);
 }
 

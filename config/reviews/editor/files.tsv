@@ -395,5 +395,5 @@ include/campaign_editor/campaign_editor.h	1	0		6c1b3f37504ff7c1b4732fe642f5dc358
 src/campaign_editor/campaign_editor.cpp	26	4	Check the splash CreateEx result in another MFC build.	a0df56ae3e6227e2e4491a294f6bf42e9d4cbea87df1bc92f4cc302172052d21
 include/campaign_editor/stdafx.h	0	0	Verify the AppWizard includes and common string initializer with an earlier editor object list.	2348c96f03c4712d0ef955e78cfb2c84401bfda7d31b445ff39e9d29fd1ab19d
 src/campaign_editor/stdafx.cpp	0	0		93169d8b687a1e249606e7fa3153c17a774585b2d3f82da7b3006e2998044e56
-include/campaign_editor/campaign_editor_strings.h	0	0	Look for native spellings of the 21 text names outside compiler address order.	fea08261c6c12235b46422bacbd2adee0a204b4876dd9a8b8b707d0b3ab26439
+include/campaign_editor/campaign_editor_strings.h	0	0	Look for native spellings of the 21 text names outside compiler address order.	b6142fd409f503a5cc5490beb7a876ff7bd139cd219110c29c8d46a3ed5bcd29
 src/campaign_editor/campaign_editor_strings.cpp	1	0		68a0e28dc51de4068156c4a42ebf8957e66fb8bff42e556d56f3fdbf0c8c70d6

@@ -17,14 +17,14 @@ public:
 		: m_radius(0)
 	{
 	}
-	t_obelisk_marker(t_level_map_point_2d const& position, unsigned short radius)
-		: m_position(position), m_radius(radius)
+	t_obelisk_marker(t_level_map_point_2d const& location, unsigned short radius)
+		: m_location(location), m_radius(radius)
 	{
 	}
 
 	t_level_map_point_2d get_location() const
 	{
-		return m_position;
+		return m_location;
 	}
 	unsigned short get_radius() const
 	{
@@ -34,7 +34,7 @@ public:
 	bool write(std::streambuf& stream) const;
 
 private:
-	t_level_map_point_2d m_position;
+	t_level_map_point_2d m_location;
 	unsigned short       m_radius;
 };
 

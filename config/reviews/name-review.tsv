@@ -5710,26 +5710,26 @@ constant	k_grass_2_description_str	src/game/terrain.cpp	key: grass_2.description
 constant	k_grass_2_name_str	src/game/terrain.cpp	key: grass_2	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
 constant	k_ice_river_description_str	src/game/terrain.cpp	key: ice_river.description	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
 constant	k_ice_river_name_str	src/game/terrain.cpp	key: ice_river	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_lava_1_description_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_lava_1_name_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_lava_2_description_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_lava_2_name_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
+constant	k_lava_1_description_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_lava_1_name_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_lava_2_description_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_lava_2_name_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
 constant	k_lava_river_description_str	src/game/terrain.cpp	key: lava_river.description	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
 constant	k_lava_river_name_str	src/game/terrain.cpp	key: lava_river	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_all_description_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_all_name_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_chaos_description_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_chaos_name_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_death_description_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_death_name_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_life_description_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_life_name_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_nature_description_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_nature_name_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_order_description_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_magic_order_name_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_might_description_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
-constant	k_might_name_str	src/game/terrain.cpp	-	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
+constant	k_magic_all_description_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_magic_all_name_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_magic_chaos_description_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_magic_chaos_name_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_magic_death_description_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_magic_death_name_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_magic_life_description_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_magic_life_name_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_magic_nature_description_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_magic_nature_name_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_magic_order_description_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_magic_order_name_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_might_description_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
+constant	k_might_name_str	src/game/terrain.cpp	-	keep	Its place in .bss, which follows from the name, is that of the original; names after the words of its key do not fit there
 constant	k_road_1_description_str	src/game/terrain.cpp	key: Road_1.description	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
 constant	k_road_1_name_str	src/game/terrain.cpp	key: Road_1	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original
 constant	k_road_2_description_str	src/game/terrain.cpp	key: Road_2.description	keep	The place of all 70 texts of this file in .bss, which follows from the names, is that of the original

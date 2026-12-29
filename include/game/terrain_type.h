@@ -17,8 +17,7 @@ enum t_terrain_type
 	k_terrain_sand,
 	k_terrain_dirt,
 	k_terrain_subterranean,
-	k_basic_terrain_count, // the others are variants of these: get_basic_terrain
-	k_terrain_river = k_basic_terrain_count,
+	k_terrain_river,
 	k_terrain_lava,
 	k_terrain_ice,
 	k_terrain_special_all,    // Magic Plains

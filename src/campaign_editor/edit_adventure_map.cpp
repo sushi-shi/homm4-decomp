@@ -1829,26 +1829,24 @@ namespace
 	t_player_page::t_player_page(t_editor_adventure_map& map)
 		: m_human_check(FALSE), m_max_level_check(FALSE), m_map(map), m_changed(false)
 	{
-		for (int i = 0; i < k_max_players; i++)
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 		{
-			t_player_color color = static_cast<t_player_color>(i);
-
 			if (m_map.is_player_present(color))
 			{
 				t_editor_player_info const& info
 					= implicit_cast<t_editor_adventure_map const&>(m_map).get_player_info(color);
 
-				m_is_present[i] = true;
-				info.get_alignments(m_alignments[i]);
-				m_has_custom_alignments[i] = info.get_alignments_customized();
-				m_can_be_human[i] = info.can_be_human();
-				m_max_level[i] = info.get_max_level();
-				m_has_max_level[i] = info.has_max_level();
-				info.get_legal_alignments(m_legal_alignments[i]);
-				m_ai_importance[i] = info.get_ai_importance();
+				m_is_present[color] = true;
+				info.get_alignments(m_alignments[color]);
+				m_has_custom_alignments[color] = info.get_alignments_customized();
+				m_can_be_human[color] = info.can_be_human();
+				m_max_level[color] = info.get_max_level();
+				m_has_max_level[color] = info.has_max_level();
+				info.get_legal_alignments(m_legal_alignments[color]);
+				m_ai_importance[color] = info.get_ai_importance();
 			}
 			else
-				m_is_present[i] = false;
+				m_is_present[color] = false;
 		}
 		create_dialog_template(IDD_MAP_PROPERTIES_PLAYER, "map_properties_player", m_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
@@ -2012,27 +2010,27 @@ namespace
 		if (m_player != k_max_players)
 		{
 			store_player();
-			for (int i = 0; i < k_max_players; i++)
+			for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 			{
-				if (m_is_present[i])
+				if (m_is_present[color])
 				{
-					t_editor_player_info& info = m_map.get_player_info(static_cast<t_player_color>(i));
+					t_editor_player_info& info = m_map.get_player_info(color);
 
-					if (m_legal_alignments[i].count() > 1)
+					if (m_legal_alignments[color].count() > 1)
 					{
-						if (m_has_custom_alignments[i])
+						if (m_has_custom_alignments[color])
 						{
 							if (info.get_alignments_customized())
 							{
 								t_alignment_set alignments;
 
 								info.get_alignments(alignments);
-								if (alignments != m_alignments[i])
+								if (alignments != m_alignments[color])
 									m_changed = true;
 							}
 							else
 								m_changed = true;
-							info.set_alignments(m_alignments[i]);
+							info.set_alignments(m_alignments[color]);
 						}
 						else
 						{
@@ -2041,17 +2039,17 @@ namespace
 							info.clear_custom_alignments();
 						}
 					}
-					if (m_can_be_human[i] != info.can_be_human())
+					if (m_can_be_human[color] != info.can_be_human())
 					{
 						m_changed = true;
-						info.set_can_be_human(m_can_be_human[i]);
+						info.set_can_be_human(m_can_be_human[color]);
 					}
-					if (m_has_max_level[i])
+					if (m_has_max_level[color])
 					{
-						if (!info.has_max_level() || info.get_max_level() != m_max_level[i])
+						if (!info.has_max_level() || info.get_max_level() != m_max_level[color])
 						{
 							m_changed = true;
-							info.set_max_level(m_max_level[i]);
+							info.set_max_level(m_max_level[color]);
 						}
 					}
 					else if (info.has_max_level())
@@ -2059,9 +2057,9 @@ namespace
 						m_changed = true;
 						info.clear_max_level();
 					}
-					if (info.get_ai_importance() != m_ai_importance[i])
+					if (info.get_ai_importance() != m_ai_importance[color])
 					{
-						info.set_ai_importance(m_ai_importance[i]);
+						info.set_ai_importance(m_ai_importance[color]);
 						m_changed = true;
 					}
 				}
@@ -2099,29 +2097,29 @@ namespace
 		bool has_humans = false;
 
 		store_player();
-		for (int i = 0; i < k_max_players; i++)
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 		{
-			if (m_is_present[i])
+			if (m_is_present[color])
 			{
 				has_players = true;
-				if (m_can_be_human[i])
+				if (m_can_be_human[color])
 					has_humans = true;
-				if (m_has_max_level[i] && m_max_level[i] <= 0)
+				if (m_has_max_level[color] && m_max_level[color] <= 0)
 				{
 					sheet.SetActivePage(this);
 					MessageBox(k_player_properties_error_max_level_too_low_str.c_str(), NULL, MB_ICONERROR);
 
 					int count = m_player_box.GetCount();
 
-					for (int j = 0; j < count; j++)
+					for (int i = 0; i < count; i++)
 					{
-						if (m_player_box.GetItemData(j) == i)
+						if (m_player_box.GetItemData(i) == color)
 						{
-							m_player_box.SetCurSel(j);
+							m_player_box.SetCurSel(i);
 							break;
 						}
 					}
-					show_player(static_cast<t_player_color>(i));
+					show_player(color);
 					m_max_level_edit.SetFocus();
 					return false;
 				}

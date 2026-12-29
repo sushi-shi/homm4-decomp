@@ -1614,9 +1614,8 @@ void t_main_frame::on_player_tool()
 	{
 		if (!menu.AppendMenu(MF_STRING, k_player_commands[k_player_gray], k_gray_player_name_str.c_str()))
 			return;
-		for (int player = 0; player < k_max_players; player++)
-			if (!menu.AppendMenu(MF_STRING, k_player_commands[player],
-			                     get_editor_player_name(static_cast<t_player_color>(player)).c_str()))
+		for (t_player_color player = k_player_red; player < k_max_players; enum_incr(player))
+			if (!menu.AppendMenu(MF_STRING, k_player_commands[player], get_editor_player_name(player).c_str()))
 				return;
 
 		CPoint pos;

@@ -180,8 +180,19 @@ place without a review, and for a flagged lever without a row.
 the texts of the unit and of the headers it reaches, the scan and clang. A worktree reads only the units whose texts nobody has read yet;
 a record that nobody has asked for in a week goes away. `homm4 inlines` keeps the trees of its functions there in the same way.
 
-`homm4 name-review` reads the declarations of the same scan and `config/symbols`, and writes the names that no witness has into
-`config/reviews/name-review.tsv`: [names that are ours](../cleanup/name-review.md).
+`homm4 name-review` reads the declarations of the same scan, `config/symbols` and the type information in both programs, and writes the
+names that no witness has into `config/reviews/name-review.tsv`: [names that are ours](../cleanup/name-review.md). `homm4 enums` does the
+same for [each enumeration](../cleanup/enums-constants.md#one-row-for-each-enumeration). Both read the table that they write, for the
+verdicts that somebody put there by hand:
+
+```
+ shared/debt/UNIT.HASH.json --------------------+
+ symbols/*.tsv  orig/heroes4.exe ---------------+--> name-review --write --> reviews/name-review.tsv
+ orig/editor-3.0/campaign_editor.exe -----------+--> enums --write --------> reviews/enums.tsv
+ the verdicts in the same two tables -----------+
+```
+
+Lists of places, such as the output of `homm4 debt --sites`, are made when somebody needs them and are not kept.
 
 `homm4 name-guess` reads the `DATA_AT` lines of the source, `retail/bss-order.tsv` and `symbols/variables.tsv`, and prints names that fit the
 place of a variable. It writes nothing: [looking for a name](../matching/README.md#looking-for-a-name).

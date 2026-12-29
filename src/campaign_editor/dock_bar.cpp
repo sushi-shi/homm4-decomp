@@ -410,8 +410,8 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 										}
 									}
 								}
-								bar->RecalcDelayShow(&layout);
 							}
+							bar->RecalcDelayShow(&layout);
 						}
 						else if (entry == NULL && !m_bFloating)
 						{
@@ -557,8 +557,8 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 									position.y = rect.top + bar_size.cy - max_vertical_border;
 									row_length = __max(row_length, bar_size.cx);
 								}
-								bar->RecalcDelayShow(&layout);
 							}
+							bar->RecalcDelayShow(&layout);
 						}
 						else if (entry == NULL)
 							break;

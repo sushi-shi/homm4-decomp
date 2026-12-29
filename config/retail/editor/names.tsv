@@ -7,8 +7,10 @@ rva	kind	unit	name
 0x2c6c1e	function	-	?SetStretchBltMode@CDC@@QAEHH@Z
 # SetWindowExtEx through the GDI import at 0x71e130, not OffsetWindowOrgEx.
 0x2c6e31	function	-	?SetWindowExt@CDC@@UAE?AVCSize@@HH@Z
-# Both routines install the CPtrArray table at 0x7510f8. The CUIntArray routines have the same fixed instructions.
+# The constructor and destructor install the CPtrArray table at 0x7510f8.
+# The deleting destructor calls the latter at 0x6bde9d. The fixed bytes alone also match CUIntArray.
 0x2bde83	function	-	??0CPtrArray@@QAE@XZ
+0x2bde9a	function	-	??_GCPtrArray@@UAEPAXI@Z
 0x2bdeb6	function	-	??1CPtrArray@@UAE@XZ
 # These getters return class records at 0x7510d0, 0x751950 and 0x81dc18, each with its class name.
 0x2da0f2	function	-	?GetRuntimeClass@CPtrArray@@UBEPAUCRuntimeClass@@XZ

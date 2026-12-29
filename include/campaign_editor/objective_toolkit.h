@@ -873,14 +873,22 @@ public:
 	int m_selected_index;
 	int m_unknown_44[6];
 	BOOL m_has_selection;
-	int m_unknown_60[8];
+	int m_unknown_60;
+	// Create separates the direction from the flags used by select_bar.
+	DWORD m_orientation;
+	DWORD m_style;
+	CRuntimeClass* m_window_bar_class;
+	CRuntimeClass* m_list_bar_class;
+	CRuntimeClass* m_list_class;
+	int m_size;
+	int m_button_size;
 	CString m_font_name;
 	CBrush* m_brush;
 	CObArray m_bars;
 	CFont m_horizontal_font;
 	CFont m_vertical_font;
-	COLORREF m_unknown_ac;
-	COLORREF m_unknown_b0;
+	COLORREF m_text_color;
+	COLORREF m_face_color;
 	int m_unknown_b4;
 }; // SIZE(SECShortcutBar, 0xb8)
 

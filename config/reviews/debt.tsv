@@ -592,7 +592,7 @@ bare number:in code	src/game/dialog_save_game.cpp	&& get_file_name().length() <=
 bare number:in code	src/game/dib_section.cpp	header.bV4BitCount = 16;	The bits of a pixel.
 bare number:in code	src/game/dib_section.cpp	int bytes_per_line = width * sizeof(unsigned short) + 3;	Rounds up to four bytes, as Windows wants for each line.
 bare number:in code	src/game/dump_entire_map_image.cpp	info_header.biBitCount = 24;	The bits of a pixel.
-bare number:in code	src/game/draw_adventure_tile.cpp	mask_shift = 4 - mask_shift;	A byte of the mask holds two columns of four bits: the shift goes from one to the other.
+bare number:in code	src/game/draw_adventure_tile.cpp	mask_shift = 4 - mask_shift;	A byte of the mask holds two pixels of four bits: the shift goes from one to the other.
 bare number:in code	src/game/draw_adventure_tile.cpp	*+ column + 32;	The right half of a tile of 64 pixels.
 bare number:in code	src/game/draw_adventure_tile.cpp	if (light <= 16)	The light goes from 0 to 32, and this is its lower half.
 bare number:in code	src/game/draw_adventure_tile.cpp	unsigned int background_opacity = 16 - opacity;	The two opacities make 16.

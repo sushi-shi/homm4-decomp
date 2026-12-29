@@ -746,8 +746,8 @@ include/game/drag_creature.h	5	0	-	09f9f3567a1b0d6a23b3392c78808ec3e1d13c4e7f4c7
 src/game/drag_creature.cpp	5	0	-	009b4e488d54defd5610d32740aceb8cbb1f25ad868a470adc392312ee7c7aa4
 include/game/drag_object.h	0	0	-	6822eb50610633feaa255480bd9272f5d1d2fe4eee861eaddb3f6f81e57c0f0e
 src/game/drag_object.cpp	2	0	-	c727df29080fc2fdeca6e83af26b1c8ba53cfec666b0a900e81013b79bbd1529
-include/game/draw_adventure_tile.h	7	0	-	726409cf80272690ddb18081cfeb63ed3df53adefc6fc1c07ac45bd2fe7da48d
-src/game/draw_adventure_tile.cpp	34	0	do_apply_lighting: the breaks and defaults are chosen for the match; read twice	d2b230471aaddd7ebb2d1c479242e07361a68f35446d1c940411072aecc74109
+include/game/draw_adventure_tile.h	7	0	-	a8943947b64081a97d1cf4c00dfc275b31d6082c180359f2c60a1bbc41b7c86d
+src/game/draw_adventure_tile.cpp	34	0	do_apply_lighting: the breaks and defaults are chosen for the match; read twice	9ac9235125378b5c2ee12b9b78095549e20ce219a8b9d3acc57999af6e9315cf
 include/game/draw_terrain.h	13	0	enumerate_tile_points_within_screen_rect: a test of the debug build for a negative y, Complete does it otherwise	dd51df7f51c852f187d0a946223aabf8c16979e3d886c8ef7dd4717f4d6e9561
 src/game/draw_terrain.cpp	1	0	-	a0b5bebbc761a3d7476a1e6b83f8c0054e65466d1850d0e203798149abdae541
 include/game/dump_entire_map_image.h	0	0	-	843af97eb35240b1084b7bd039be747d64ffcc7edbc43e0280a6e42ec2211a77

@@ -8452,8 +8452,8 @@ member	t_drag_creature::m_source	include/game/drag_creature.h	-
 member	t_drag_creature::m_stack	include/game/drag_creature.h	-		
 member	t_drag_creature::m_transfer_charge	include/game/drag_creature.h	get_transfer_charge		
 member	t_drag_creature::m_use_split_dialog	include/game/drag_creature.h	use_split_dialog		
-member	t_composite_tile_texture::m_data	include/game/draw_adventure_tile.h	-		
-member	t_composite_transition_mask::m_columns	include/game/draw_adventure_tile.h	-		
+member	t_composite_tile_texture::m_data	include/game/draw_adventure_tile.h	-	keep	The pixels of the diamond; get_column_ptr points into them
+member	t_composite_transition_mask::m_columns	include/game/draw_adventure_tile.h	-	keep	One number for each column; get_column_mask returns it
 member	draw_terrain_details::t_draw_tile_func::m_dest	include/game/draw_terrain.h	-		
 member	draw_terrain_details::t_draw_tile_func::m_grid	include/game/draw_terrain.h	-		
 member	t_enum_map::m_default	include/game/enum_map.h	-		

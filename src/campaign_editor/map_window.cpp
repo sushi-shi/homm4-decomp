@@ -1048,10 +1048,14 @@ namespace
 		return result;
 	}
 
+	// Evidence: get_flat_points keeps the first height in EDI and the row in EBP.
+	// The coordinate references are chosen, not proven. Copies exchange those registers.
 	inline bool is_flat(t_editor_adventure_map const& adventure_map, t_map_point_2d const& pos, int level)
 	{
-		t_level_map_point_2d point(pos.row, pos.column, level);
-		int height = adventure_map.get_tile_vertex(point).get_height();
+		int const&           row = pos.row;
+		int const&           column = pos.column;
+		t_level_map_point_2d point(row, column, level);
+		int                  height = adventure_map.get_tile_vertex(point).get_height();
 
 		point.row++;
 		if (adventure_map.get_tile_vertex(point).get_height() != height)

@@ -61,8 +61,11 @@ F3 and F2 move to the next and previous matches. The editor reads
 Select an object and press Enter or double-click it to open its properties.
 Delete removes the selection. Change a town's name, owner, AI priority and
 garrison, or change an army's owner, AI priority, troops and patrol. Add a
-creature stack in a free slot or edit its quantity and backpack. You can also
-edit signs, spell scrolls, garrisons and the owner of other flagged objects.
+creature stack or a hero to a free slot. For a hero you can choose a class,
+gender and portrait, edit the name and biography and set the level, skills,
+equipment, backpack, spells, bonuses and AI priority. A secondary skill
+brings its prerequisites with it. For a creature stack, set its quantity
+and backpack. You can also edit signs, spell scrolls, garrisons and the owner of other flagged objects.
 Cancel discards changes to the object and its contents. Undo reverts a
 committed edit in one step.
 
@@ -89,7 +92,7 @@ campaign. Save on an installed map asks where to write a copy. Writes finish
 in a separate file before replacing the destination. The editor reads earlier
 formats and saves in Complete's current format. Keep backups of valuable work.
 
-Commands whose handlers still need porting are disabled. Hero editing, additional
+Commands whose handlers still need porting are disabled. Additional
 object property pages and script and event editing are still in progress.
 
 ## Check a build

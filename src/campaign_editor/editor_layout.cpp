@@ -129,6 +129,92 @@ namespace
 		{ Kind::PushButton, IDC_REMOVE_ALL_BUTTON, { 138, 62, 50, 14 }, 0, "%remove_all_button" },
 	};
 
+	ControlTemplate const hero_properties[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 9, 55, 8 }, kGroupStart | kRightAligned, "%base_class_label" },
+		{ Kind::Combo, IDC_HERO_CLASS, { 69, 7, 90, 96 }, 0, "" },
+		{ Kind::Text, IDC_STATIC, { 7, 23, 55, 8 }, kGroupStart | kRightAligned, "%actual_class_label" },
+		{ Kind::Text, IDC_ACTUAL_CLASS, { 69, 23, 154, 8 }, kGroupStart, "" },
+		{ Kind::Text, IDC_STATIC, { 7, 37, 55, 8 }, kGroupStart | kRightAligned, "%gender_label" },
+		{ Kind::Combo, IDC_GENDER, { 69, 35, 90, 96 }, 0, "" },
+		{ Kind::Text, IDC_STATIC, { 7, 65, 55, 8 }, kGroupStart | kRightAligned, "%portrait_label" },
+		{ Kind::Picture, IDC_PORTRAIT, { 69, 52, 38, 35 }, kGroupStart | kFrame, "" },
+		{ Kind::Spin, IDC_PORTRAIT_SPIN, { 107, 52, 9, 35 }, 0, "Spin1" },
+		{ Kind::CheckBox, IDC_CUSTOM_PORTRAIT, { 123, 64, 100, 10 }, kTabStop, "%custom_portrait" },
+		{ Kind::CheckBox, IDC_CUSTOM_HERO_NAME, { 69, 91, 154, 10 }, kTabStop, "%custom_name" },
+		{ Kind::Text, IDC_STATIC, { 7, 99, 55, 8 }, kGroupStart | kRightAligned, "%name_label" },
+		{ Kind::Edit, IDC_NAME, { 69, 101, 154, 14 }, 0, "" },
+		{ Kind::CheckBox, IDC_CUSTOM_BIOGRAPHY, { 69, 119, 154, 10 }, kTabStop, "%custom_biography" },
+		{ Kind::Text, IDC_STATIC, { 7, 151, 55, 8 }, kGroupStart | kRightAligned, "%biography_label" },
+		{ Kind::Edit, IDC_BIOGRAPHY, { 69, 129, 154, 62 }, kLines, "" },
+	};
+
+	ControlTemplate const hero_artifacts[] = {
+		{ Kind::Group, IDC_STATIC, { 7, 7, 216, 97 }, 0, "%equipped_label" },
+		{ Kind::List, IDC_EQUIPPED_ARTIFACTS, { 15, 19, 200, 60 }, 0, "" },
+		{ Kind::PushButton, IDC_NEW_EDIT_BUTTON, { 35, 83, 50, 14 }, 0, "%new_edit_button" },
+		{ Kind::PushButton, IDC_REMOVE_BUTTON, { 90, 83, 50, 14 }, 0, "%remove_button" },
+		{ Kind::PushButton, IDC_REMOVE_ALL_BUTTON, { 145, 83, 50, 14 }, 0, "%remove_all_button" },
+		{ Kind::Group, IDC_STATIC, { 7, 107, 216, 97 }, 0, "%backpack_label" },
+		{ Kind::Text, IDC_PANE, { 15, 119, 200, 78 }, kGroupStart | kFrame, "" },
+	};
+
+	ControlTemplate const hero_backpack[] = {
+		{ Kind::List, IDC_ARTIFACT_LIST, { 0, 0, 200, 60 }, 0, "" },
+		{ Kind::PushButton, IDC_NEW_BUTTON, { 20, 64, 50, 14 }, 0, "%new_button" },
+		{ Kind::PushButton, IDC_REMOVE_BUTTON, { 75, 64, 50, 14 }, 0, "%remove_button" },
+		{ Kind::PushButton, IDC_REMOVE_ALL_BUTTON, { 130, 64, 50, 14 }, 0, "%remove_all_button" },
+	};
+
+	ControlTemplate const hero_skills[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 10, 70, 8 }, kGroupStart | kRightAligned, "%exp_level_label" },
+		{ Kind::Edit, IDC_EXP_LEVEL, { 84, 7, 25, 14 }, kDigits | kRightAligned, "" },
+		{ Kind::Spin, IDC_EXP_LEVEL_SPIN, { 99, 7, 10, 14 }, kInsideEdit, "Spin1" },
+		{ Kind::CheckBox, IDC_CUSTOM_EXP_LEVEL, { 116, 9, 107, 10 }, kTabStop, "%custom_exp_level" },
+		{ Kind::Group, IDC_STATIC, { 7, 25, 216, 178 }, 0, "%skills_label" },
+		{ Kind::CheckBox, IDC_CUSTOM_HERO_SKILLS, { 15, 36, 200, 10 }, kTabStop, "%custom_skills" },
+		{ Kind::List, IDC_HERO_SKILLS, { 15, 48, 200, 130 }, 0, "" },
+		{ Kind::PushButton, IDC_NEW_BUTTON, { 15, 182, 47, 14 }, 0, "%new_button" },
+		{ Kind::PushButton, IDC_EDIT_BUTTON, { 66, 182, 47, 14 }, 0, "%edit_button" },
+		{ Kind::PushButton, IDC_REMOVE_BUTTON, { 117, 182, 47, 14 }, 0, "%remove_button" },
+		{ Kind::PushButton, IDC_REMOVE_ALL_BUTTON, { 168, 182, 47, 14 }, 0, "%remove_all_button" },
+	};
+
+	ControlTemplate const select_skill[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 7, 115, 8 }, kGroupStart, "%skill_label" },
+		{ Kind::List, IDC_SELECT_SKILL_SKILLS, { 7, 17, 115, 99 }, 0, "" },
+		{ Kind::Group, IDC_STATIC, { 129, 41, 85, 75 }, 0, "%mastery_label" },
+		{ Kind::RadioButton, IDC_SELECT_SKILL_BASIC, { 137, 52, 70, 10 }, kGroupStart, "%basic" },
+		{ Kind::RadioButton, 1069, { 137, 64, 70, 10 }, 0, "%advanced" },
+		{ Kind::RadioButton, 1070, { 137, 76, 70, 10 }, 0, "%expert" },
+		{ Kind::RadioButton, 1071, { 137, 88, 70, 10 }, 0, "%master" },
+		{ Kind::RadioButton, 1072, { 137, 100, 70, 10 }, 0, "%grandmaster" },
+		{ Kind::PushButton, IDOK, { 164, 7, 50, 14 }, kGroupStart | kDefault, "%ok_button" },
+		{ Kind::PushButton, IDCANCEL, { 164, 24, 50, 14 }, 0, "%cancel_button" },
+	};
+
+	ControlTemplate const hero_spells[] = {
+		{ Kind::CheckList, IDC_HERO_SPELLS, { 7, 7, 216, 196 }, kSorted | kColumns, "" },
+	};
+
+	ControlTemplate const hero_bonuses[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 10, 70, 8 }, kGroupStart | kRightAligned, "%damage_label" },
+		{ Kind::Text, IDC_STATIC, { 80, 10, 8, 8 }, kGroupStart | kCentered, "+" },
+		{ Kind::Edit, IDC_DAMAGE_BONUS, { 88, 7, 25, 14 }, kDigits | kRightAligned, "" },
+		{ Kind::Spin, IDC_DAMAGE_BONUS_SPIN, { 104, 7, 9, 14 }, kInsideEdit, "Spin1" },
+		{ Kind::Text, IDC_STATIC, { 7, 28, 70, 8 }, kGroupStart | kRightAligned, "%hit_point_label" },
+		{ Kind::Text, IDC_STATIC, { 80, 28, 8, 8 }, kGroupStart | kCentered, "+" },
+		{ Kind::Edit, IDC_HIT_POINT_BONUS, { 88, 25, 25, 14 }, kDigits | kRightAligned, "" },
+		{ Kind::Spin, IDC_HIT_POINT_BONUS_SPIN, { 104, 25, 9, 14 }, kInsideEdit, "Spin2" },
+		{ Kind::Text, IDC_STATIC, { 7, 46, 70, 8 }, kGroupStart | kRightAligned, "%spell_point_label" },
+		{ Kind::Text, IDC_STATIC, { 80, 46, 8, 8 }, kGroupStart | kCentered, "+" },
+		{ Kind::Edit, IDC_SPELL_POINT_BONUS, { 88, 43, 25, 14 }, kDigits | kRightAligned, "" },
+		{ Kind::Spin, IDC_SPELL_POINT_BONUS_SPIN, { 104, 43, 9, 14 }, kInsideEdit, "Spin3" },
+		{ Kind::Text, IDC_STATIC, { 7, 64, 70, 8 }, kGroupStart | kRightAligned, "%speed_label" },
+		{ Kind::Text, IDC_STATIC, { 80, 64, 8, 8 }, kGroupStart | kCentered, "+" },
+		{ Kind::Edit, IDC_SPEED_BONUS, { 88, 61, 25, 14 }, kDigits | kRightAligned, "" },
+		{ Kind::Spin, IDC_SPEED_BONUS_SPIN, { 104, 61, 9, 14 }, kInsideEdit, "Spin4" },
+	};
+
 	ControlTemplate const army_properties[] = {
 		{ Kind::Text, IDC_STATIC, { 7, 9, 65, 8 }, kGroupStart, "%owner_label" },
 		{ Kind::Combo, IDC_OWNER, { 79, 7, 90, 100 }, 0, "" },
@@ -344,6 +430,13 @@ namespace
 		{ IDD_CREATURE_STACK_PROPERTIES, "creature_stack_properties", 247, 143, 0, "%title", creature_stack_properties },
 		{ IDD_ARTIFACT_BACKPACK, "artifact_backpack", 160, 78, kInside, "", artifact_backpack },
 		{ IDD_ARMY_TROOPS, "army_troops", 216, 77, kInside, "", army_troops },
+		{ IDD_HERO_PROPERTIES, "hero_properties_general", 230, 198, 0, "%title", hero_properties },
+		{ IDD_HERO_ARTIFACTS, "hero_properties_artifacts", 230, 210, 0, "%title", hero_artifacts },
+		{ IDD_HERO_BACKPACK, "artifact_backpack", 200, 78, kInside, "", hero_backpack },
+		{ IDD_HERO_SKILLS, "hero_properties_skills", 230, 210, 0, "%title", hero_skills },
+		{ IDD_SELECT_SKILL, "select_skill", 221, 122, 0, "%title", select_skill },
+		{ IDD_HERO_SPELLS, "hero_properties_spells", 230, 210, 0, "%title", hero_spells },
+		{ IDD_HERO_BONUSES, "hero_properties_bonuses", 230, 82, 0, "%title", hero_bonuses },
 		{ IDD_ARMY_PROPERTIES, "army_properties_general", 230, 212, 0, "%title", army_properties },
 		{ IDD_SIGN_PROPERTIES, "sign_properties", 245, 252, 0, "%title", sign_properties },
 		{ IDD_TOWN_TROOPS, "army_troops", 200, 77, kInside, "", town_troops },

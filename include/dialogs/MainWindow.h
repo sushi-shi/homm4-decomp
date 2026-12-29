@@ -102,8 +102,9 @@ private:
     std::vector<MenuItem> m_items;
 };
 
-// Opens a menu at the pointer and waits. The main window carries out the
-// command, whose number it returns, 0 for none.
+// Opens a menu at the pointer and waits. Returns the command to the
+// dialog that asked, or 0 for none. Outside a dialog the main window
+// carries out the command.
 i32 runContextMenu(Menu& menu);
 
 // A row of buttons for commands, in a main window or on a panel. Their

@@ -581,10 +581,25 @@ async function editorTest(session, base, work, data) {
   await key('Enter', 'Enter', 13);
   const page = await sample(await shot('town-properties'));
   if (changes(town, page) < 500) throw new Error('editor did not open the town properties');
+  // Enable the custom garrison, select its first slot and pick Hero
+  // from the two commands under New. Escape goes back one sheet at a time.
+  const townClick = (dx, dy) => click(canvas.x + canvas.width / 2 + dx, canvas.y + canvas.height / 2 + dy);
+  await townClick(-192, -63);
+  await townClick(-145, -38);
+  await townClick(-112, 88);
+  await shot('new-stack');
+  await townClick(-85, 125);
+  await sleep(500);
+  const hero = await sample(await shot('hero'));
+  if (changes(page, hero) < 500) throw new Error('editor did not open the hero properties');
+  await key('Escape', 'Escape', 27);
+  const back = await sample(await shot('back-to-town'));
+  if (changes(hero, back) < 500 || changes(page, back) > changes(page, hero) / 2)
+    throw new Error('cancelling the hero did not return to the town');
   await key('Escape', 'Escape', 27);
   await key('z', 'KeyZ', 90, 2);
   await wait('!' + dirty, 'undo town placement');
-  log('editor: opened map properties, placed a town, inspected it and undid the placement');
+  log('editor: opened map properties, opened a town and a garrison hero, cancelled and undid the placement');
   log('editor: opened a campaign, drew its grid and created a map');
 }
 

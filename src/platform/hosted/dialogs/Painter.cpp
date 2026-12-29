@@ -722,7 +722,11 @@ private:
                 ImGui::Separator();
                 continue;
             }
-            const CommandState state = main && item.command ? main->state(item.command) : CommandState();
+            CommandState state;
+            if (main && item.command)
+                state = main->state(item.command);
+            else
+                state.enabled = true;
             if (state.hidden)
                 continue;
             const std::string& text = state.text.empty() ? item.text : state.text;
@@ -795,7 +799,7 @@ private:
         if (ImGui::BeginPopup("##context")) {
             if (ImGui::IsKeyPressed(ImGuiKey_Escape, false))
                 ImGui::CloseCurrentPopup();
-            paintMenu(desktop, *menu, desktop.mainWindow(), false);
+            paintMenu(desktop, *menu, desktop.front() ? nullptr : desktop.mainWindow(), false);
             ImGui::EndPopup();
         } else {
             m_controls->act(nullptr, [&desktop] { desktop.chooseFromContextMenu(0); });

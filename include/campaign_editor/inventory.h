@@ -4,15 +4,31 @@
 
 #include <memory>
 
+#include "ai_importance.h"
 #include "dialogs/Dialog.h"
 #include "editor_army_troops.h"
 #include "editor_patroller.h"
+
+class t_editor_hero;
 
 namespace editor
 {
 	void place_panel(dialogs::Dialog& owner, i32 frame, dialogs::Dialog& panel);
 	bool choose_spell(t_spell& spell);
-	std::unique_ptr<t_editor_artifact> choose_artifact();
+	std::unique_ptr<t_editor_artifact> choose_artifact(t_artifact_slot slot = k_artifact_slot_none, bool one_handed = false,
+	                                                    t_artifact_type selected = k_artifact_none);
+	bool edit_hero(t_editor_hero& hero);
+
+	class t_ai_page : public dialogs::Page
+	{
+	public:
+		explicit t_ai_page(t_ai_importance current);
+		t_ai_importance importance;
+
+	private:
+		void onInit() override;
+		void onOK() override;
+	};
 
 	class t_backpack : public dialogs::Dialog
 	{

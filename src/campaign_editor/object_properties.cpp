@@ -41,33 +41,6 @@ namespace editor
 			return t_player_color(dialog.get<Combo>(IDC_OWNER).selectedData(k_player_gray));
 		}
 
-		class t_ai_page : public Page
-		{
-		public:
-			explicit t_ai_page(t_ai_importance current)
-				: Page(IDD_AI_DATA_PROPERTY_PAGE), importance(current)
-			{
-				translate_dialog(*this);
-			}
-
-			void onInit() override
-			{
-				auto& choice = get<Combo>(IDC_AI_IMPORTANCE);
-
-				choice.add(k_ai_importance_normal_str);
-				choice.add(k_ai_importance_high_str);
-				choice.add(k_ai_importance_vital_str);
-				choice.select(importance);
-			}
-
-			void onOK() override
-			{
-				importance = t_ai_importance(get<Combo>(IDC_AI_IMPORTANCE).selected());
-			}
-
-			t_ai_importance importance;
-		};
-
 		class t_town_page : public Page
 		{
 		public:

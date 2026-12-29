@@ -28,6 +28,7 @@ add_library(CampaignModel OBJECT
   ../game/artifact_keyword.cpp
   ../game/artifact_properties.cpp
   ../game/artifact_set.cpp
+  artifact_slot.cpp
   ../game/bitmap_group.cpp
   ../game/bitmap_group_cache.cpp
   ../game/bitmap_layer.cpp
@@ -221,6 +222,7 @@ add_library(CampaignWindow OBJECT
   editor_layout.cpp
   editor_window.cpp
   map_view.cpp
+  hero_properties.cpp
   inventory.cpp
   object_palettes.cpp
   object_properties.cpp

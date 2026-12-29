@@ -36,6 +36,7 @@ public:
 extern t_hero_class const k_random_hero_class;
 
 i32 const k_maximum_hero_level = 40;
+i32 const k_maximum_hero_bonus = 99;
 
 class t_editor_hero : public t_editor_army_stack, public t_editor_abstract_scriptable_hero
 {

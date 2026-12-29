@@ -8,9 +8,12 @@
 #include <utility>
 
 #include "artifact_properties.h"
+#include "artifact_slot.h"
 #include "campaign_editor_strings.h"
 #include "creature_traits.h"
+#include "dialogs/MainWindow.h"
 #include "editor_creature_stack.h"
+#include "editor_hero.h"
 #include "editor_layout.h"
 #include "get_editor_army_stack_description.h"
 #include "installed_expansion.h"
@@ -19,6 +22,26 @@
 namespace editor
 {
 	using namespace dialogs;
+
+	t_ai_page::t_ai_page(t_ai_importance current) : Page(IDD_AI_DATA_PROPERTY_PAGE), importance(current)
+	{
+		translate_dialog(*this);
+	}
+
+	void t_ai_page::onInit()
+	{
+		auto& choice = get<Combo>(IDC_AI_IMPORTANCE);
+
+		choice.add(k_ai_importance_normal_str);
+		choice.add(k_ai_importance_high_str);
+		choice.add(k_ai_importance_vital_str);
+		choice.select(importance);
+	}
+
+	void t_ai_page::onOK()
+	{
+		importance = t_ai_importance(get<Combo>(IDC_AI_IMPORTANCE).selected());
+	}
 
 	void place_panel(Dialog& owner, i32 frame, Dialog& panel)
 	{
@@ -75,7 +98,7 @@ namespace editor
 		return true;
 	}
 
-	std::unique_ptr<t_editor_artifact> choose_artifact()
+	std::unique_ptr<t_editor_artifact> choose_artifact(t_artifact_slot slot, bool one_handed, t_artifact_type selected)
 	{
 		t_choice dialog(IDD_CREATE_ARTIFACT, IDC_ARTIFACT_LIST);
 
@@ -83,9 +106,18 @@ namespace editor
 		{
 			auto type = t_artifact_type(i);
 
-			if (!is_cut(type))
-				dialog.list.setItemData(dialog.list.add(get_artifact_type_name(type)), type);
+			if (is_cut(type))
+				continue;
+			auto kind = get_slot(type);
+
+			if (slot != k_artifact_slot_none && (kind == k_artifact_slot_none || !get_hero_slots(kind)[slot]))
+				continue;
+			if (one_handed && kind == k_artifact_slot_both_hands)
+				continue;
+			dialog.list.setItemData(dialog.list.add(get_artifact_type_name(type)), type);
 		}
+		if (selected != k_artifact_none)
+			dialog.list.select(dialog.list.itemWith(selected));
 		if (dialog.run() != IDOK)
 			return {};
 		auto artifact = create_artifact(t_artifact_type(dialog.list.itemData(dialog.list.selected())));
@@ -281,7 +313,26 @@ namespace editor
 		if (slot == -1)
 			return;
 		auto* original = troops.get_stack(slot);
-		auto copy = original ? original->clone() : std::make_unique<t_editor_creature_stack>();
+		std::unique_ptr<t_editor_army_stack> copy;
+
+		if (original)
+			copy = original->clone();
+		else
+		{
+			MenuItemTemplate const rows[] = {
+				{ 0, MenuItemKind::Command, ID_NEW_CREATURE_STACK },
+				{ 0, MenuItemKind::Command, ID_NEW_HERO },
+			};
+			Menu menu(rows);
+
+			menu.setTexts({ k_new_stack_menu_creature_str, k_new_stack_menu_hero_str });
+			switch (runContextMenu(menu))
+			{
+			case ID_NEW_CREATURE_STACK: copy = std::make_unique<t_editor_creature_stack>(); break;
+			case ID_NEW_HERO: copy = std::make_unique<t_editor_hero>(k_random_hero_class, k_gender_unknown); break;
+			default: return;
+			}
+		}
 
 		if (auto* stack = dynamic_cast<t_editor_creature_stack*>(copy.get()))
 		{
@@ -289,11 +340,11 @@ namespace editor
 
 			if (dialog.run() != IDOK)
 				return;
-			troops.set_stack(slot, std::move(copy));
-			refresh(slot);
 		}
-		else
-			messageBox("Editing heroes is unavailable in this build.", k_new_stack_menu_hero_str);
+		else if (!edit_hero(dynamic_cast<t_editor_hero&>(*copy)))
+			return;
+		troops.set_stack(slot, std::move(copy));
+		refresh(slot);
 	}
 
 	void t_troops::remove_one()

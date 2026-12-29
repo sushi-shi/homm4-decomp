@@ -19,7 +19,6 @@ extern t_hero_class const k_random_hero_class = k_hero_class_none;
 namespace
 {
 	i32 const k_gender_count = 2;
-	i32 const k_maximum_bonus = 99;
 	i32 const k_oldest_version = 8;
 	i32 const k_version = 10;
 
@@ -343,7 +342,7 @@ void t_editor_hero::read_biography(std::streambuf& stream)
 
 static bool is_valid_bonus(i32 bonus)
 {
-	return bonus >= 0 && bonus <= k_maximum_bonus;
+	return bonus >= 0 && bonus <= k_maximum_hero_bonus;
 }
 
 static i32 read_bonus(std::streambuf& stream)
@@ -379,11 +378,11 @@ void t_editor_hero::read_bonuses(std::streambuf& stream, i32 version)
 	else
 	{
 		m_bonuses[k_bonus_attack] = read_old_bonus(stream, 999);
-		if (m_bonuses[k_bonus_attack] > k_maximum_bonus)
-			m_bonuses[k_bonus_attack] = k_maximum_bonus;
+		if (m_bonuses[k_bonus_attack] > k_maximum_hero_bonus)
+			m_bonuses[k_bonus_attack] = k_maximum_hero_bonus;
 		m_bonuses[k_bonus_defense] = read_old_bonus(stream, 9999);
-		if (m_bonuses[k_bonus_defense] > k_maximum_bonus)
-			m_bonuses[k_bonus_defense] = k_maximum_bonus;
+		if (m_bonuses[k_bonus_defense] > k_maximum_hero_bonus)
+			m_bonuses[k_bonus_defense] = k_maximum_hero_bonus;
 	}
 	m_bonuses[k_bonus_speed] = read_bonus(stream);
 	m_bonuses[k_bonus_spell_points] = read_bonus(stream);

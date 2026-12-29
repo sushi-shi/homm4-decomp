@@ -6,12 +6,14 @@
 #include <fstream>
 #include <iterator>
 #include <iostream>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 
 #include "adv_object_palette_metagroup.h"
 #include "adv_object_palette_group.h"
 #include "adv_object_palette.h"
+#include "campaign_io.h"
 #include "objects.h"
 #include "dialogs/Layout.h"
 #include "dialogs/Script.h"
@@ -20,6 +22,7 @@
 #include "editor_army.h"
 #include "editor_army_troops.h"
 #include "editor_creature_stack.h"
+#include "editor_hero.h"
 #include "editor_resources.h"
 #include "editor_town.h"
 #include "editor_window.h"
@@ -171,6 +174,87 @@ namespace
 		check(!doc.map().get_player_count(), "Undo left players without towns.");
 	}
 
+	void add_hero(Script& player)
+	{
+		player.thenDesktop([](Desktop& desktop) {
+			check(desktop.contextMenu() && desktop.contextMenu()->items().size() == 2, "Missing New Stack menu.");
+			desktop.chooseFromContextMenu(ID_NEW_HERO);
+		});
+		player.then([](Dialog& dialog) {
+			auto& general = tab(dialog, IDD_HERO_PROPERTIES);
+
+			choose(general, IDC_HERO_CLASS, general.get<Combo>(IDC_HERO_CLASS).itemWith(k_hero_class_knight));
+			choose(general, IDC_GENDER, general.get<Combo>(IDC_GENDER).itemWith(k_gender_female));
+			press(general, IDC_CUSTOM_PORTRAIT);
+			check(general.get<Picture>(IDC_PORTRAIT).image().width == 52, "No portrait.");
+			step(general, IDC_PORTRAIT_SPIN, 1);
+			press(general, IDC_CUSTOM_HERO_NAME);
+			type(general, IDC_NAME, "Warden");
+			press(general, IDC_CUSTOM_BIOGRAPHY);
+			type(general, IDC_BIOGRAPHY, "At the castle gate.");
+			auto& skills = tab(dialog, IDD_HERO_SKILLS);
+
+			check(skills.get<List>(IDC_HERO_SKILLS).count() > 0, "The hero lost the starting skills.");
+			press(skills, IDC_CUSTOM_EXP_LEVEL);
+			type(skills, IDC_EXP_LEVEL, "18");
+			press(skills, IDC_CUSTOM_HERO_SKILLS);
+			press(skills, IDC_NEW_BUTTON);
+			auto& list = skills.get<List>(IDC_HERO_SKILLS);
+
+			check(list.itemWith(k_skill_estates) >= 0 && list.itemWith(k_skill_nobility) >= 0,
+			      "Adding a secondary skill did not add its prerequisite.");
+			choose(skills, IDC_HERO_SKILLS, list.itemWith(k_skill_nobility));
+			press(skills, IDC_REMOVE_BUTTON);
+			check(list.itemWith(k_skill_estates) == -1, "Removing a primary skill left its dependent skill.");
+			press(skills, IDC_NEW_BUTTON);
+			auto& equipment = tab(dialog, IDD_HERO_ARTIFACTS);
+
+			choose(equipment, IDC_EQUIPPED_ARTIFACTS, k_artifact_slot_torso);
+			press(equipment, IDC_NEW_EDIT_BUTTON);
+			auto& spells = tab(dialog, IDD_HERO_SPELLS);
+
+			toggle(spells, IDC_HERO_SPELLS, 0);
+			auto& bonuses = tab(dialog, IDD_HERO_BONUSES);
+
+			type(bonuses, IDC_DAMAGE_BONUS, "9");
+			type(bonuses, IDC_SPEED_BONUS, "4");
+			auto& ai = tab(dialog, IDD_AI_DATA_PROPERTY_PAGE);
+
+			choose(ai, IDC_AI_IMPORTANCE, k_ai_importance_vital);
+			press(dialog, IDOK);
+		});
+		for (i32 i = 0; i < 2; ++i)
+			player.then([](Dialog& dialog) {
+				auto& list = dialog.get<List>(IDC_SELECT_SKILL_SKILLS);
+
+				choose(dialog, IDC_SELECT_SKILL_SKILLS, list.itemWith(k_skill_estates));
+				press(dialog, IDC_SELECT_SKILL_BASIC + i32(k_mastery_advanced));
+				press(dialog, IDOK);
+			});
+		player.then([](Dialog& dialog) {
+			auto& list = dialog.get<List>(IDC_ARTIFACT_LIST);
+
+			choose(dialog, IDC_ARTIFACT_LIST, list.itemWith(k_artifact_adamantine_armor));
+			press(dialog, IDOK);
+		});
+	}
+
+	void check_hero(t_editor_army_troops const& troops)
+	{
+		auto* hero = dynamic_cast<t_editor_hero const*>(troops.get_stack(3));
+
+		check(hero && hero->get_name() == "Warden" && hero->get_hero_class() == k_hero_class_knight &&
+		      hero->get_portrait_id() != -1 && hero->get_gender() == k_gender_female, "Wrong hero or portrait.");
+		check(hero->get_biography() == "At the castle gate." && hero->get_level() == 18 && hero->get_skills() &&
+		      (*hero->get_skills())[k_skill_estates] == k_mastery_advanced, "Wrong hero details.");
+		auto* armor = hero->get_artifact(k_artifact_slot_torso);
+
+		check(armor && armor->get_type() == k_artifact_adamantine_armor, "The hero did not equip the armor.");
+		check(hero->get_spells().count() == 1 && hero->get_bonus(t_editor_hero::k_bonus_attack) == 9 &&
+		      hero->get_bonus(t_editor_hero::k_bonus_speed) == 4 && hero->get_ai_importance() == k_ai_importance_vital,
+		      "Wrong spell, bonuses or AI priority.");
+	}
+
 	void exercise_town(editor::t_editor_window& window, Script& player, i32 id)
 	{
 		auto& view = window.view();
@@ -196,11 +280,15 @@ namespace
 
 			choose(troops, IDC_ARMY_TROOPS_LIST, 2);
 			press(troops, IDC_NEW_EDIT_BUTTON);
+			choose(troops, IDC_ARMY_TROOPS_LIST, 3);
+			press(troops, IDC_NEW_EDIT_BUTTON);
+			press(troops, IDC_NEW_EDIT_BUTTON);
 			auto& ai = tab(dialog, IDD_AI_DATA_PROPERTY_PAGE);
 
 			choose(ai, IDC_AI_IMPORTANCE, k_ai_importance_high);
 			press(dialog, IDOK);
 		});
+		player.thenDesktop([](Desktop& desktop) { desktop.chooseFromContextMenu(ID_NEW_CREATURE_STACK); });
 		player.then([](Dialog& dialog) {
 			check(dialog.id() == IDD_CREATURE_STACK_PROPERTIES, "No creature dialog.");
 			choose(dialog, IDC_CREATURE_TYPE, 2);
@@ -216,12 +304,31 @@ namespace
 			choose(dialog, IDC_ARTIFACT_LIST, list.itemWith(k_artifact_adamantine_armor));
 			press(dialog, IDOK);
 		});
+		add_hero(player);
+		player.then([](Dialog& dialog) {
+			auto& general = tab(dialog, IDD_HERO_PROPERTIES);
+
+			check(general.control(IDC_NAME).text() == "Warden", "Hero did not reopen.");
+			choose(general, IDC_HERO_CLASS, general.get<Combo>(IDC_HERO_CLASS).itemWith(k_hero_class_priest));
+			type(general, IDC_NAME, "Cancelled");
+			press(dialog, IDCANCEL);
+		});
 		check(window.command(ID_EDIT_PROPERTIES), "The town properties command failed.");
 		auto const& town = check_town();
 
 		check(town.get_given_name() == "The north gate" && town.get_owner() == k_player_red &&
 		      town.get_ai_importance() == k_ai_importance_high, "The town did not keep its name, owner and priority.");
 		check(town.get_garrison(), "No custom garrison.");
+		check_hero(*town.get_garrison());
+		std::stringbuf saved;
+
+		editor::write_campaign(saved, doc.campaign(), "Guard.h4c");
+		editor::t_document reopened(editor::read_campaign(saved, "Guard.h4c"));
+		auto const& map = std::as_const(reopened.map());
+		auto const& restored = dynamic_cast<t_editor_town_base const&>(map.get_editor_object(map.get_first_object_id()));
+
+		check(restored.get_garrison(), "Saved campaign lost the town garrison.");
+		check_hero(*restored.get_garrison());
 		auto stack = dynamic_cast<t_editor_creature_stack const*>(town.get_garrison()->get_stack(2));
 
 		check(stack && stack->get_count() == 38 && stack->get_artifact_count() == 1, "The garrison changed.");

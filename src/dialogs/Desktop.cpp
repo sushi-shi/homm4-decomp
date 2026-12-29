@@ -134,7 +134,7 @@ i32 runContextMenu(Menu& menu)
     while (desktop.m_contextMenu)
         desktop.frame();
     const i32 command = desktop.m_chosen;
-    if (command != 0 && desktop.mainWindow())
+    if (command != 0 && !desktop.front() && desktop.mainWindow())
         desktop.mainWindow()->command(command);
     return command;
 }

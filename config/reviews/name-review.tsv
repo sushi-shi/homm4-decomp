@@ -5263,7 +5263,7 @@ constant	k_text_overwrite	src/game/dialog_save_game.cpp	key: overwrite.dialog
 constant	k_text_save	src/game/dialog_save_game.cpp	key: Save.dialog		
 constant	k_text_save_game	src/game/dialog_save_game.cpp	key: Save_Game.dialog		
 constant	k_bitmaps	src/game/dialog_school_of_magic.cpp	-		
-constant	k_price	src/game/dialog_school_of_magic.cpp	-		
+constant	k_cost	src/game/dialog_school_of_magic.cpp	-		
 constant	-::k_army_size_title	src/game/dialog_score.cpp	key: army_size_title.score		
 constant	-::k_army_value	src/game/dialog_score.cpp	key: army_value.score		
 constant	-::k_artifacts_collected	src/game/dialog_score.cpp	key: artifacts_collected.score		
@@ -5304,8 +5304,8 @@ constant	k_price_in_gold	src/game/dialog_tree_of_knowledge.cpp	-
 constant	k_text_plus_1_level	src/game/dialog_tree_of_knowledge.cpp	key: plus_1_level.tree_of_knowledge		
 constant	-::k_icon_type_count	src/game/dialog_view_world.cpp	-		
 constant	k_bitmaps	src/game/dialog_war_institute.cpp	-		
+constant	k_cost	src/game/dialog_war_institute.cpp	-		
 constant	k_material_icons	src/game/dialog_war_institute.cpp	-		
-constant	k_price	src/game/dialog_war_institute.cpp	-		
 constant	k_diff_changed	src/game/diff.cpp	-		
 constant	k_diff_end	src/game/diff.cpp	-		
 constant	k_diff_same	src/game/diff.cpp	-		
@@ -8562,10 +8562,10 @@ member	t_dialog_file::m_background	include/game/dialog_file.h	-
 member	t_dialog_file::m_bitmaps	include/game/dialog_file.h	-		
 member	t_dialog_file::m_button_group	include/game/dialog_file.h	-		
 member	t_dialog_file::m_cancel_button	include/game/dialog_file.h	-		
-member	t_dialog_file::m_directory	include/game/dialog_file.h	-		
 member	t_dialog_file::m_file_buttons	include/game/dialog_file.h	-		
 member	t_dialog_file::m_files	include/game/dialog_file.h	-		
 member	t_dialog_file::m_first_file	include/game/dialog_file.h	-		
+member	t_dialog_file::m_folder	include/game/dialog_file.h	-		
 member	t_dialog_file::m_offset	include/game/dialog_file.h	-		
 member	t_dialog_file::m_scrollbar	include/game/dialog_file.h	-		
 member	t_dialog_file::m_selected_file	include/game/dialog_file.h	-		
@@ -8724,12 +8724,12 @@ member	t_dialog_save_game::m_edit_window	include/game/dialog_save_game.h	-
 member	t_dialog_save_game::m_save_button	include/game/dialog_save_game.h	-		
 member	t_dialog_school_of_magic::m_bitmaps	include/game/dialog_school_of_magic.h	-		
 member	t_dialog_school_of_magic::m_buy_button	include/game/dialog_school_of_magic.h	-		
-member	t_dialog_school_of_magic::m_funds	include/game/dialog_school_of_magic.h	-		
+member	t_dialog_school_of_magic::m_cost	include/game/dialog_school_of_magic.h	-		
+member	t_dialog_school_of_magic::m_cost_window	include/game/dialog_school_of_magic.h	-		
+member	t_dialog_school_of_magic::m_gold	include/game/dialog_school_of_magic.h	-		
 member	t_dialog_school_of_magic::m_hero_window	include/game/dialog_school_of_magic.h	-		
 member	t_dialog_school_of_magic::m_object	include/game/dialog_school_of_magic.h	-		
 member	t_dialog_school_of_magic::m_player	include/game/dialog_school_of_magic.h	-		
-member	t_dialog_school_of_magic::m_price	include/game/dialog_school_of_magic.h	-		
-member	t_dialog_school_of_magic::m_price_window	include/game/dialog_school_of_magic.h	-		
 member	t_dialog_school_of_magic::m_rejected_text	include/game/dialog_school_of_magic.h	-		
 member	t_dialog_school_of_magic::m_skill_buttons	include/game/dialog_school_of_magic.h	-		
 member	t_dialog_school_of_magic::m_skill_frames	include/game/dialog_school_of_magic.h	-		
@@ -8773,13 +8773,13 @@ member	t_dialog_tree_of_knowledge::m_selected_heroes	include/game/dialog_tree_of
 member	t_view_world_dialog::m_impl	include/game/dialog_view_world.h	-		
 member	t_dialog_war_institute::m_bitmaps	include/game/dialog_war_institute.h	-		
 member	t_dialog_war_institute::m_buy_button	include/game/dialog_war_institute.h	-		
-member	t_dialog_war_institute::m_funds	include/game/dialog_war_institute.h	-		
+member	t_dialog_war_institute::m_cost	include/game/dialog_war_institute.h	-		
+member	t_dialog_war_institute::m_cost_window	include/game/dialog_war_institute.h	-		
+member	t_dialog_war_institute::m_gold	include/game/dialog_war_institute.h	-		
 member	t_dialog_war_institute::m_hero_window	include/game/dialog_war_institute.h	-		
 member	t_dialog_war_institute::m_heroes	include/game/dialog_war_institute.h	-		
 member	t_dialog_war_institute::m_object	include/game/dialog_war_institute.h	-		
 member	t_dialog_war_institute::m_player	include/game/dialog_war_institute.h	-		
-member	t_dialog_war_institute::m_price	include/game/dialog_war_institute.h	-		
-member	t_dialog_war_institute::m_price_window	include/game/dialog_war_institute.h	-		
 member	t_dialog_war_institute::m_rejected_heroes	include/game/dialog_war_institute.h	-		
 member	t_dialog_war_institute::m_selected_heroes	include/game/dialog_war_institute.h	get_selected_heroes		
 member	t_dib_section::m_handle	include/game/dib_section.h	get_handle	keep	get_handle returns it
@@ -8936,9 +8936,9 @@ member	t_hire_hero_dialog::m_bitmaps	include/game/hire_hero_dialog.h	-
 member	t_hire_hero_dialog::m_buy_button	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::m_class_window	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::m_cost_window	include/game/hire_hero_dialog.h	-		
+member	t_hire_hero_dialog::m_data	include/game/hire_hero_dialog.h	get_data		
 member	t_hire_hero_dialog::m_female_button	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::m_gold	include/game/hire_hero_dialog.h	-		
-member	t_hire_hero_dialog::m_hero	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::m_hero_data	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::m_highlight_offset	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::m_magic_highlight	include/game/hire_hero_dialog.h	-		
@@ -8946,8 +8946,8 @@ member	t_hire_hero_dialog::m_male_button	include/game/hire_hero_dialog.h	-
 member	t_hire_hero_dialog::m_map	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::m_might_highlight	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::m_name_window	include/game/hire_hero_dialog.h	-		
-member	t_hire_hero_dialog::m_portrait	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::m_scrollbar	include/game/hire_hero_dialog.h	-		
+member	t_hire_hero_dialog::m_selected_portrait	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::m_sex_buttons	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::m_skill_icons	include/game/hire_hero_dialog.h	-		
 member	t_hire_hero_dialog::t_hero_data::cost	include/game/hire_hero_dialog.h	-		
@@ -9707,6 +9707,7 @@ member	t_random_town::m_linkage_data	include/game/random_town.h	-
 member	t_random_town::m_required_skills	include/game/random_town.h	-		
 member	t_random_town::m_town	include/game/random_town.h	-		
 member	t_recruit_dialog::m_ability_icons	include/game/recruit_dialog.h	set_ability_icons		
+member	t_recruit_dialog::m_amount	include/game/recruit_dialog.h	get_amount		
 member	t_recruit_dialog::m_attack_text	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_available	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_available_text	include/game/recruit_dialog.h	-		
@@ -9714,8 +9715,6 @@ member	t_recruit_dialog::m_bitmaps	include/game/recruit_dialog.h	-
 member	t_recruit_dialog::m_cost	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_cost_icons	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_cost_texts	include/game/recruit_dialog.h	-		
-member	t_recruit_dialog::m_count	include/game/recruit_dialog.h	-		
-member	t_recruit_dialog::m_count_text	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_creature_type	include/game/recruit_dialog.h	get_creature_type		
 member	t_recruit_dialog::m_damage_text	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_defense_text	include/game/recruit_dialog.h	-		
@@ -9726,6 +9725,7 @@ member	t_recruit_dialog::m_maximum	include/game/recruit_dialog.h	-
 member	t_recruit_dialog::m_model_window	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_movement_text	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_purchase_button	include/game/recruit_dialog.h	-		
+member	t_recruit_dialog::m_recruit_text	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_scrollbar	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_speed_text	include/game/recruit_dialog.h	-		
 member	t_recruit_dialog::m_title	include/game/recruit_dialog.h	-		

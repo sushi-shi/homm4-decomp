@@ -1,8 +1,9 @@
 // An object of the editor's map that would move in the game: an army. Here it stands and waits,
 // and looks to the east.
 //
-// Evidence: the tables of the class. get_frame is ours: every function that draws at a time has
-// its body.
+// Evidence: the editor table at 0x73ee54 and the actor table at 0x73ee24 precede the
+// t_abstract_adv_object table at 0x73eda4, at offset 0x18. Each timed drawing operation
+// contains the frame calculation. Its helper name is inferred.
 #ifndef EDITOR_ADV_ACTOR_H
 #define EDITOR_ADV_ACTOR_H
 
@@ -32,6 +33,6 @@ private:
 	virtual bool          do_needs_redrawing(unsigned long old_time, unsigned long new_time) const;
 
 	int get_frame(unsigned long time) const;
-};
+}; // SIZE(t_editor_adv_actor, 0x1c)
 
 #endif

@@ -5,6 +5,11 @@
 #include "adv_actor_model.h"
 #include "editor_adv_object_visitor.h"
 
+namespace
+{
+	int const k_milliseconds_per_second = 1000;
+}
+
 VA(0x0053dec0, 0x24)
 void t_editor_adv_actor::accept(t_editor_adv_object_visitor& visitor)
 {
@@ -23,7 +28,7 @@ inline int t_editor_adv_actor::get_frame(unsigned long time) const
 {
 	int frame_count = get_model().get_frame_count(k_adv_actor_action_wait, k_direction_east);
 
-	return time * get_model().get_frames_per_second(k_adv_actor_action_wait) / 1000 % frame_count;
+	return time * get_model().get_frames_per_second(k_adv_actor_action_wait) / k_milliseconds_per_second % frame_count;
 }
 
 VA(0x0053df20, 0x6f)

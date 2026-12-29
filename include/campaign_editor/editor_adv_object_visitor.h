@@ -1,10 +1,11 @@
 // Visits an object of the editor's map by its class. The answer says whether the visitor took the
 // object: an object that nobody took offers itself as its base class next.
 //
-// Evidence: the table of the class has 100 slots, two for each of fifty classes in the reverse
-// order of their names; the functions that the editor keeps stand in the order of the names. The
-// names of the members are ours. The destructor is not virtual and stands here: a function that
-// has a visitor as a local sets the table of this class when it unwinds.
+// Evidence: 0x7234e4 has fifty pairs of visits in reverse declaration order. The
+// non-const visits dispatch to their const partners, which all return false at 0x544500.
+// The bodies need not follow declaration order. Prison at 0x544350 calls slot 56,
+// then the placed event trigger at 0x544360 calls slot 58. The destructor has no slot.
+// Unwinding a local visitor restores this table.
 #ifndef EDITOR_ADV_OBJECT_VISITOR_H
 #define EDITOR_ADV_OBJECT_VISITOR_H
 
@@ -166,6 +167,6 @@ public:
 	virtual bool visit(t_editor_windmill const& object);
 	virtual bool visit(t_editor_witchs_hut& object);
 	virtual bool visit(t_editor_witchs_hut const& object);
-};
+}; // SIZE(t_editor_adv_object_visitor, 0x4)
 
 #endif

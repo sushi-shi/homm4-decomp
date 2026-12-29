@@ -1,7 +1,8 @@
 // Asks an object of the editor's map whether it is of one class, without dynamic_cast.
 //
-// Evidence: the type information has the class. The names of its members and of the function are
-// ours.
+// Evidence: the tables at 0x7232c8 and 0x749d94 override just one const visit each,
+// at slots 12 and 28. Both call 0x61ee50, which stores the object at offset 4 and
+// returns true.
 #ifndef EDITOR_ADV_OBJECT_SUBTYPE_GETTER_H
 #define EDITOR_ADV_OBJECT_SUBTYPE_GETTER_H
 
@@ -27,9 +28,9 @@ public:
 
 private:
 	t_subtype const* m_object;
-};
+}; // SIZE(t_editor_adv_object_subtype_getter, 0x8)
 
-// Null for an object of another class.
+// Returns NULL for an object of another class.
 template <class t_subtype>
 t_subtype const* get_subtype(t_editor_adv_object const& object)
 {

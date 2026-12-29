@@ -8,6 +8,14 @@
 #include <memory>
 #include <streambuf>
 
+// The panel and the map reader use the same bounds. The starting radius of a
+// guard also identifies an army without a patrol of its own in version 4.
+int const k_min_patrol_radius = 3;
+int const k_max_guard_radius = 5;
+int const k_max_wander_radius = 40;
+int const k_unlimited_patrol_radius = -1;
+int const k_default_guard_radius = 5;
+
 class t_editor_patrol_info
 {
 public:
@@ -51,7 +59,7 @@ protected:
 	}
 }; // SIZE(t_editor_patroller, 0x4)
 
-// A radius of less than 3 is read as 3.
+// The reader raises a radius of 1 or 2 to k_min_patrol_radius and keeps k_unlimited_patrol_radius.
 bool read(std::streambuf& stream, t_editor_patrol_info& info);
 bool write(std::streambuf& stream, t_editor_patrol_info const& info);
 

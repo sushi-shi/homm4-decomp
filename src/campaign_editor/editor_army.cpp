@@ -90,18 +90,19 @@ std::auto_ptr<t_editor_patrol_info> read_patrol_info(std::streambuf& stream, int
 	{
 		if (get<bool>(stream))
 		{
-			result = std::auto_ptr<t_editor_patrol_info>(new t_editor_patrol_info(t_editor_patrol_info::k_type_guard, 5));
+			result = std::auto_ptr<t_editor_patrol_info>(
+			    new t_editor_patrol_info(t_editor_patrol_info::k_type_guard, k_default_guard_radius));
 			if (!::read(stream, *result))
 				throw t_streambuf_read_failure();
 		}
 	}
 	else if (version >= 4)
 	{
-		t_editor_patrol_info info(t_editor_patrol_info::k_type_guard, 5);
+		t_editor_patrol_info info(t_editor_patrol_info::k_type_guard, k_default_guard_radius);
 
 		if (!::read(stream, info))
 			throw t_streambuf_read_failure();
-		if (info.get_type() != t_editor_patrol_info::k_type_guard || info.get_radius() != 5)
+		if (info.get_type() != t_editor_patrol_info::k_type_guard || info.get_radius() != k_default_guard_radius)
 			result = std::auto_ptr<t_editor_patrol_info>(new t_editor_patrol_info(info));
 	}
 	return result;

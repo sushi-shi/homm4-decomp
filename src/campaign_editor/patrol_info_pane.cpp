@@ -11,27 +11,22 @@
 
 namespace
 {
-	int const k_unlimited_radius = -1;
-	int const k_min_radius = 3;
-	int const k_max_radius = 40;
-	int const k_max_guard_radius = 5;
-
 	inline int get_max_radius(int type)
 	{
-		return type == t_editor_patrol_info::k_type_guard ? k_max_guard_radius : k_unlimited_radius;
+		return type == t_editor_patrol_info::k_type_guard ? k_max_guard_radius : k_unlimited_patrol_radius;
 	}
 
 	// The slider has one place more than there are radii, for the one without a limit.
 	inline int get_slider_position(int radius)
 	{
-		return radius == k_unlimited_radius ? k_max_radius + 1 : radius;
+		return radius == k_unlimited_patrol_radius ? k_max_wander_radius + 1 : radius;
 	}
 
 	inline int get_radius(int slider_position)
 	{
-		if (slider_position >= k_min_radius && slider_position <= k_max_radius)
+		if (slider_position >= k_min_patrol_radius && slider_position <= k_max_wander_radius)
 			return slider_position;
-		return k_unlimited_radius;
+		return k_unlimited_patrol_radius;
 	}
 }
 
@@ -40,7 +35,7 @@ namespace
 	VA(0x00615c50, 0x161)
 	std::string get_radius_text(int radius)
 	{
-		if (radius == k_unlimited_radius)
+		if (radius == k_unlimited_patrol_radius)
 			return k_unlimited_str;
 		return format_string("%i", radius);
 	}
@@ -153,7 +148,7 @@ void t_patrol_info_pane::on_custom_patrol_clicked()
 	else
 	{
 		m_type = -1;
-		m_radius_slider.SetRange(k_min_radius, k_max_guard_radius);
+		m_radius_slider.SetRange(k_min_patrol_radius, k_max_guard_radius);
 		m_radius_slider.SetPos(k_max_guard_radius);
 		m_radius_slider.Invalidate();
 		set_window_text(m_radius_text, std::string());
@@ -172,7 +167,7 @@ void t_patrol_info_pane::on_type_clicked()
 	int max_radius = get_max_radius(m_type);
 	int position = get_slider_position(max_radius);
 
-	m_radius_slider.SetRange(k_min_radius, position);
+	m_radius_slider.SetRange(k_min_patrol_radius, position);
 	m_radius_slider.SetPos(position);
 	m_radius_slider.Invalidate();
 
@@ -225,13 +220,13 @@ void t_patrol_info_pane::update_controls()
 	else
 	{
 		type = t_editor_patrol_info::k_type_guard;
-		radius = k_max_radius;
+		radius = k_max_wander_radius;
 	}
 
 	int max_radius = get_max_radius(type);
 
-	m_radius_slider.SetRange(k_min_radius, get_slider_position(max_radius));
-	set_window_text(m_min_radius_text, get_radius_text(k_min_radius));
+	m_radius_slider.SetRange(k_min_patrol_radius, get_slider_position(max_radius));
+	set_window_text(m_min_radius_text, get_radius_text(k_min_patrol_radius));
 	set_window_text(m_max_radius_text, get_radius_text(max_radius));
 	m_radius_slider.SetPos(get_slider_position(radius));
 	m_radius_slider.Invalidate();

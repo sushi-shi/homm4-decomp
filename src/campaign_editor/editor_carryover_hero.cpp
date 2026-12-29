@@ -162,7 +162,8 @@ bool t_editor_carryover_hero::read(std::streambuf& stream)
 		{
 			if (get<bool>(stream))
 			{
-				patrol_info.reset(new t_editor_patrol_info(t_editor_patrol_info::k_type_guard, 5));
+				patrol_info.reset(
+				    new t_editor_patrol_info(t_editor_patrol_info::k_type_guard, k_default_guard_radius));
 				if (!::read(stream, *patrol_info))
 					return false;
 			}

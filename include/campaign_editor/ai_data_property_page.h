@@ -16,9 +16,9 @@ public:
 	// The handler is called with the new importance if the user changed it.
 	t_ai_data_property_page(t_ai_importance importance, t_handler_1<t_ai_importance> handler);
 
-	bool is_changed() const
+	bool is_modified() const
 	{
-		return m_changed;
+		return m_modified;
 	}
 
 protected:
@@ -27,10 +27,10 @@ protected:
 	virtual void OnOK();
 
 private:
-	t_dialog_template            m_template;
+	t_dialog_template            m_dialog_template;
 	t_ai_importance              m_importance;
 	CComboBox                    m_importance_box;
-	bool                         m_changed;
+	bool                         m_modified;
 	t_handler_1<t_ai_importance> m_handler;
 }; // SIZE(t_ai_data_property_page, 0xd8)
 

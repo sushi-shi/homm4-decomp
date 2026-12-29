@@ -23,7 +23,7 @@ public:
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();
-	afx_msg void OnHScroll(UINT code, UINT position, CScrollBar* bar);
+	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
 	afx_msg void on_custom_patrol_clicked();
 	afx_msg void on_type_clicked();
 	DECLARE_MESSAGE_MAP()
@@ -35,7 +35,7 @@ private:
 	void                                update_controls();
 
 	t_editor_patroller& m_patroller;
-	t_dialog_template   m_template;
+	t_dialog_template   m_dialog_template;
 	bool                m_is_custom;
 	CButton             m_custom_button;
 	CStatic             m_type_label;

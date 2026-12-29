@@ -7776,7 +7776,7 @@ rva	size	kind	name	unit	evidence
 0x12dea0	0x1e	function	??_Gt_quest_guard_properties_sheet@?%c:\work\campaign_editor\edit_quest_site.cpp@@UAEPAXI@Z	-	referent
 0x12dec0	0x90	function	??1t_quest_guard_properties_sheet@?%c:\work\campaign_editor\edit_quest_site.cpp@@UAE@XZ	-	referent
 0x12df50	0x1e	function	??_Gt_seers_hut_properties_sheet@?%c:\work\campaign_editor\edit_quest_site.cpp@@UAEPAXI@Z	-	referent
-0x12e460	0x59	function	?is_changed@t_quest_origin_site_properties_sheet@?%c:\work\campaign_editor\edit_quest_site.cpp@@QBE_NXZ	-	body
+0x12e460	0x59	function	?is_modified@t_quest_origin_site_properties_sheet@?%c:\work\campaign_editor\edit_quest_site.cpp@@QBE_NXZ	-	body
 0x12e4c0	0x61	function	??4?$t_owned_ptr@V?$t_script_expression_pane@Vt_editor_script_boolean_expression@@@@@@QAEAAV0@V?$auto_ptr@V?$t_script_expression_pane@Vt_editor_script_boolean_expression@@@@@std@@@Z	-	referent
 0x12e530	0x61	function	??4?$t_owned_ptr@Vt_script_action_pane@@@@QAEAAV0@V?$auto_ptr@Vt_script_action_pane@@@std@@@Z	-	referent
 0x12e5a0	0xb	function	?get_script@?$t_script_page@Ut_triggered_script_traits@?%c:\work\campaign_editor\edit_quest_site.cpp@@@?%c:\work\campaign_editor\edit_quest_site.cpp@@MBEABVt_editor_script_action@@XZ	-	referent

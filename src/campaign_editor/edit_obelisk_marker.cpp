@@ -18,9 +18,9 @@ namespace
 	public:
 		t_marker_properties_dialog(CWnd* parent, t_editor_obelisk_marker& object);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -30,11 +30,11 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
-		t_dialog_template        m_template;
+		t_dialog_template        m_dialog_template;
 		CButton                  m_ok_button;
 		CEdit                    m_radius_edit;
 		CString                  m_radius_text;
-		bool                     m_changed;
+		bool                     m_modified;
 		t_editor_obelisk_marker& m_object;
 	};
 
@@ -43,7 +43,7 @@ namespace
 	END_MESSAGE_MAP()
 }
 
-// Retail bug: m_changed is not set, so that the editor can take a marker for changed whose radius
+// Retail bug: m_modified is not set, so that the editor can take a marker for changed whose radius
 // is the one it had.
 VA(0x00527f70, 0x27b)
 t_marker_properties_dialog::t_marker_properties_dialog(CWnd* parent, t_editor_obelisk_marker& object)
@@ -55,8 +55,8 @@ t_marker_properties_dialog::t_marker_properties_dialog(CWnd* parent, t_editor_ob
 
 	translate(data, "obelisk_marker_properties");
 	data.set_title(replace_keywords(data.get_title(), "%type_name", object.get_name()));
-	data.create_template(m_template);
-	InitModalIndirect(m_template.get(), parent);
+	data.create_template(m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x00528290, 0x3d)
@@ -86,7 +86,7 @@ void t_marker_properties_dialog::OnOK()
 	}
 
 	if (radius != m_object.get_radius())
-		m_changed = true;
+		m_modified = true;
 	m_object.set_radius(radius);
 }
 
@@ -108,5 +108,5 @@ bool edit_obelisk_marker(CWnd* parent, t_editor_obelisk_marker& object, t_edit_a
 {
 	t_marker_properties_dialog dialog(parent, object);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

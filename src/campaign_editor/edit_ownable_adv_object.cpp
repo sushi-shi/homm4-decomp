@@ -22,9 +22,9 @@ namespace
 		t_ownable_properties_dialog(CWnd* parent, t_editor_ownable_adv_object& object,
 		                            t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -35,8 +35,8 @@ namespace
 	private:
 		t_editor_ownable_adv_object&      m_object;
 		t_edit_adv_object_context const&  m_context;
-		t_dialog_template                 m_template;
-		bool                              m_changed;
+		t_dialog_template                 m_dialog_template;
+		bool                              m_modified;
 		t_player_color                    m_owner;
 		t_owned_ptr<t_ownable_owner_pane> m_owner_pane;
 	};
@@ -45,15 +45,15 @@ namespace
 VA(0x00528440, 0x22e)
 t_ownable_properties_dialog::t_ownable_properties_dialog(CWnd* parent, t_editor_ownable_adv_object& object,
                                                          t_edit_adv_object_context const& context)
-	: m_object(object), m_context(context), m_changed(false)
+	: m_object(object), m_context(context), m_modified(false)
 {
 	t_editor_adv_object&   adv_object = object.get_object();
 	t_dialog_template_data data(IDD_OWNABLE_PROPERTIES);
 
 	translate(data, "ownable_properties");
 	data.set_title(replace_keywords(data.get_title(), "%type_name", adv_object.get_name()));
-	data.create_template(m_template);
-	InitModalIndirect(m_template.get(), parent);
+	data.create_template(m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x005286f0, 0x23)
@@ -66,7 +66,7 @@ void t_ownable_properties_dialog::DoDataExchange(CDataExchange* pDX)
 VA(0x00528720, 0x9b)
 BOOL t_ownable_properties_dialog::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 	m_owner = m_object.get_owner();
 	CDialog::OnInitDialog();
 	m_owner_pane.reset(new t_ownable_owner_pane(this, m_owner, m_context));
@@ -80,7 +80,7 @@ void t_ownable_properties_dialog::OnOK()
 	CDialog::OnOK();
 	if (m_owner != m_object.get_owner())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_object.set_owner(m_owner);
 	}
 }
@@ -90,5 +90,5 @@ bool edit_ownable_adv_object(CWnd* parent, t_editor_ownable_adv_object& object, 
 {
 	t_ownable_properties_dialog dialog(parent, object, context);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

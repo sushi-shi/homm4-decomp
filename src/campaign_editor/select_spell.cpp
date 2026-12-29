@@ -28,7 +28,7 @@ namespace
 
 		std::bitset<k_spell_count> const& m_allowed_spells;
 		t_spell&                          m_spell;
-		t_dialog_template                 m_template;
+		t_dialog_template                 m_dialog_template;
 		CListBox                          m_spell_list;
 	};
 
@@ -42,8 +42,8 @@ t_select_spell_dialog::t_select_spell_dialog(CWnd* parent, t_spell& spell,
                                              std::bitset<k_spell_count> const& allowed_spells)
 	: m_allowed_spells(allowed_spells), m_spell(spell)
 {
-	create_dialog_template(IDD_SELECT_SPELL, "select_spell", m_template);
-	InitModalIndirect(m_template.get(), parent);
+	create_dialog_template(IDD_SELECT_SPELL, "select_spell", m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x0062bc40, 0x16)

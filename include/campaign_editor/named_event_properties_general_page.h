@@ -19,11 +19,11 @@ public:
 	template <class t_event>
 	t_named_event_properties_general_page(UINT id, char const* table_name, t_event_properties_parent_sheet& sheet,
 	                                      t_event& event)
-		: t_base(id, table_name, sheet, event), m_sheet(sheet), m_event(event), m_changed(false)
+		: t_base(id, table_name, sheet, event), m_sheet(sheet), m_event(event), m_modified(false)
 	{
 	}
 
-	bool is_changed() const;
+	bool is_modified() const;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
@@ -36,15 +36,15 @@ private:
 
 	t_event_properties_parent_sheet& m_sheet;
 	t_editor_named_event&            m_event;
-	bool                             m_changed;
+	bool                             m_modified;
 	std::string                      m_name;
 	CEdit                            m_name_edit;
 };
 
 template <class t_base>
-bool t_named_event_properties_general_page<t_base>::is_changed() const
+bool t_named_event_properties_general_page<t_base>::is_modified() const
 {
-	return t_base::is_changed() || m_changed;
+	return t_base::is_modified() || m_modified;
 }
 
 template <class t_base>
@@ -68,7 +68,7 @@ BOOL t_named_event_properties_general_page<t_base>::OnCommand(WPARAM wParam, LPA
 template <class t_base>
 BOOL t_named_event_properties_general_page<t_base>::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 	m_name = m_event.get_name();
 
 	BOOL result = t_base::OnInitDialog();
@@ -84,7 +84,7 @@ void t_named_event_properties_general_page<t_base>::OnOK()
 	get_window_text(m_name_edit).swap(m_name);
 	if (m_name != m_event.get_name())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_event.set_name(m_name);
 	}
 }

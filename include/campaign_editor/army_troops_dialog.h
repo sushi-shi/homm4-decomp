@@ -71,14 +71,14 @@ public:
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();
-	afx_msg void on_list_double_clicked();
+	afx_msg void on_double_clicked();
 	afx_msg void on_new_creature_stack();
 	afx_msg void on_new_edit_clicked();
 	afx_msg void on_new_hero();
 	afx_msg void on_remove_clicked();
 	afx_msg void on_remove_all_clicked();
 	afx_msg void on_selection_changed();
-	afx_msg void OnEnable(BOOL enable);
+	afx_msg void OnEnable(BOOL bEnable);
 	afx_msg int  OnVKeyToItem(UINT nKey, CListBox* pListBox, UINT nIndex);
 	DECLARE_MESSAGE_MAP()
 
@@ -98,7 +98,7 @@ private:
 	t_editor_army_troops&            m_troops;
 	t_edit_script_context_info const& m_context;
 	bool                             m_only_creatures;
-	t_dialog_template                m_template;
+	t_dialog_template                m_dialog_template;
 	t_editor_army_troops             m_stacks;
 	t_army_troops_listbox            m_listbox;
 	CButton                          m_new_edit_button;

@@ -18,11 +18,11 @@ namespace
 	VA(0x00617010, 0x5dd)
 	void draw_transparent_bitmap(CDC& dc, CBitmap* bitmap, int x, int y)
 	{
-		BITMAP info;
+		BITMAP bitmap_info;
 
-		bitmap->GetBitmap(&info);
+		bitmap->GetBitmap(&bitmap_info);
 
-		CSize size(info.bmWidth, info.bmHeight);
+		CSize size(bitmap_info.bmWidth, bitmap_info.bmHeight);
 		CDC   image_dc;
 
 		image_dc.CreateCompatibleDC(&dc);

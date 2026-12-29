@@ -57,7 +57,7 @@ namespace
 		bool edit(t_editor_adv_object& object)
 		{
 			object.accept(*this);
-			return m_result;
+			return m_modified;
 		}
 
 		VA(0x004e73f0, 0xd)
@@ -68,235 +68,235 @@ namespace
 		VA(0x004e7400, 0x1c)
 		virtual bool visit(t_editor_adv_spell_artifact& object)
 		{
-			m_result = edit_adv_spell_artifact(m_parent, object, m_context);
+			m_modified = edit_adv_spell_artifact(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7420, 0x1c)
 		virtual bool visit(t_editor_army& object)
 		{
-			m_result = edit_army(m_parent, object, m_context);
+			m_modified = edit_army(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_beastmasters_hut& object)
 		{
-			m_result = edit_school(m_parent, object, m_context);
+			m_modified = edit_school(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7440, 0x1c)
 		virtual bool visit(t_editor_carryover_hero& object)
 		{
-			m_result = edit_carryover_hero(m_parent, object, m_context);
+			m_modified = edit_carryover_hero(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7460, 0x1c)
 		virtual bool visit(t_editor_conservatory& object)
 		{
-			m_result = edit_conservatory(m_parent, object, m_context);
+			m_modified = edit_conservatory(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_creature_dwelling& object)
 		{
-			m_result = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
+			m_modified = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7480, 0x1c)
 		virtual bool visit(t_editor_deletion_marker& object)
 		{
-			m_result = edit_deletion_marker(m_parent, object, m_context);
+			m_modified = edit_deletion_marker(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e74a0, 0x1c)
 		virtual bool visit(t_editor_garrisoned_adv_object& object)
 		{
-			m_result = edit_garrisoned_adv_object(m_parent, object, m_context);
+			m_modified = edit_garrisoned_adv_object(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e74c0, 0x1c)
 		virtual bool visit(t_editor_gateway& object)
 		{
-			m_result = edit_gateway(m_parent, object, m_context);
+			m_modified = edit_gateway(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_library& object)
 		{
-			m_result = edit_school(m_parent, object, m_context);
+			m_modified = edit_school(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_lighthouse& object)
 		{
-			m_result = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
+			m_modified = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_magic_university& object)
 		{
-			m_result = edit_school(m_parent, object, m_context);
+			m_modified = edit_school(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e74e0, 0x1c)
 		virtual bool visit(t_editor_obelisk& object)
 		{
-			m_result = edit_obelisk(m_parent, object, m_context);
+			m_modified = edit_obelisk(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7500, 0x1c)
 		virtual bool visit(t_editor_obelisk_marker& object)
 		{
-			m_result = edit_obelisk_marker(m_parent, object, m_context);
+			m_modified = edit_obelisk_marker(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7520, 0x27)
 		virtual bool visit(t_editor_outpost& object)
 		{
-			m_result = edit_ownable_adv_object(m_parent, object, m_context);
+			m_modified = edit_ownable_adv_object(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7550, 0x1c)
 		virtual bool visit(t_editor_ownable_garrisoned_adv_object& object)
 		{
-			m_result = edit_garrisoned_adv_object(m_parent, object, m_context);
+			m_modified = edit_garrisoned_adv_object(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7570, 0x1c)
 		virtual bool visit(t_editor_placed_event_trigger& object)
 		{
-			m_result = edit_placed_event_trigger(m_parent, object, m_context);
+			m_modified = edit_placed_event_trigger(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7590, 0x1c)
 		virtual bool visit(t_editor_prison& object)
 		{
-			m_result = edit_prison(m_parent, object, m_context);
+			m_modified = edit_prison(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e75b0, 0x1c)
 		virtual bool visit(t_editor_quest_gate& object)
 		{
-			m_result = edit_quest_site(m_parent, object, m_context);
+			m_modified = edit_quest_site(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e75d0, 0x1c)
 		virtual bool visit(t_editor_quest_guard& object)
 		{
-			m_result = edit_quest_site(m_parent, object, m_context);
+			m_modified = edit_quest_site(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e75f0, 0x1c)
 		virtual bool visit(t_editor_random_altar& object)
 		{
-			m_result = edit_random_altar(m_parent, object, m_context);
+			m_modified = edit_random_altar(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7610, 0x1c)
 		virtual bool visit(t_editor_random_conservatory& object)
 		{
-			m_result = edit_conservatory(m_parent, object, m_context);
+			m_modified = edit_conservatory(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7630, 0x1c)
 		virtual bool visit(t_editor_random_creature_dwelling& object)
 		{
-			m_result = edit_random_dwelling(m_parent, object, m_context);
+			m_modified = edit_random_dwelling(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7650, 0x1c)
 		virtual bool visit(t_editor_random_monster& object)
 		{
-			m_result = edit_random_monster(m_parent, object, m_context);
+			m_modified = edit_random_monster(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7670, 0x1c)
 		virtual bool visit(t_editor_random_random_monster& object)
 		{
-			m_result = edit_random_monster(m_parent, object, m_context);
+			m_modified = edit_random_monster(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7690, 0x1c)
 		virtual bool visit(t_editor_random_shrine& object)
 		{
-			m_result = edit_shrine(m_parent, object, m_context);
+			m_modified = edit_shrine(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e76b0, 0x27)
 		virtual bool visit(t_editor_random_temple& object)
 		{
-			m_result = edit_linked_object(m_parent, object, m_context);
+			m_modified = edit_linked_object(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e76e0, 0x1c)
 		virtual bool visit(t_editor_random_town& object)
 		{
-			m_result = edit_town(m_parent, object, m_context);
+			m_modified = edit_town(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7700, 0x1c)
 		virtual bool visit(t_editor_random_weekly_material_generator& object)
 		{
-			m_result = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
+			m_modified = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7720, 0x1c)
 		virtual bool visit(t_editor_school_of_magic& object)
 		{
-			m_result = edit_school(m_parent, object, m_context);
+			m_modified = edit_school(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_school_of_war& object)
 		{
-			m_result = edit_school(m_parent, object, m_context);
+			m_modified = edit_school(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7740, 0x1c)
 		virtual bool visit(t_editor_seers_hut& object)
 		{
-			m_result = edit_quest_site(m_parent, object, m_context);
+			m_modified = edit_quest_site(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_shipyard& object)
 		{
-			m_result = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
+			m_modified = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7760, 0x1c)
 		virtual bool visit(t_editor_shrine& object)
 		{
-			m_result = edit_shrine(m_parent, object, m_context);
+			m_modified = edit_shrine(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e7780, 0x1c)
 		virtual bool visit(t_editor_sign& object)
 		{
-			m_result = edit_sign(m_parent, object, m_context);
+			m_modified = edit_sign(m_parent, object, m_context);
 			return true;
 		}
 		VA(0x004e77a0, 0x1c)
 		virtual bool visit(t_editor_town& object)
 		{
-			m_result = edit_town(m_parent, object, m_context);
+			m_modified = edit_town(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_war_college& object)
 		{
-			m_result = edit_school(m_parent, object, m_context);
+			m_modified = edit_school(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_war_institute& object)
 		{
-			m_result = edit_school(m_parent, object, m_context);
+			m_modified = edit_school(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_weekly_material_generator& object)
 		{
-			m_result = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
+			m_modified = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_windmill& object)
 		{
-			m_result = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
+			m_modified = edit_ownable_scriptable_stationary_adv_object(m_parent, object, m_context);
 			return true;
 		}
 		virtual bool visit(t_editor_witchs_hut& object)
 		{
-			m_result = edit_school(m_parent, object, m_context);
+			m_modified = edit_school(m_parent, object, m_context);
 			return true;
 		}
 
@@ -305,7 +305,7 @@ namespace
 
 		CWnd*                            m_parent;
 		t_edit_adv_object_context const& m_context;
-		bool                             m_result;
+		bool                             m_modified;
 	};
 
 	// Tells the user that objects of this kind have no properties.
@@ -316,7 +316,7 @@ namespace
 
 		replace_keywords(k_object_properties_fmt_str, "%type_name", object.get_name()).swap(title);
 		m_parent->MessageBox(k_cant_edit_object_str.c_str(), title.c_str());
-		m_result = false;
+		m_modified = false;
 		return true;
 	}
 }

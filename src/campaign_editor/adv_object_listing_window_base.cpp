@@ -454,15 +454,22 @@ t_adv_object_listing_window_base::t_impl::~t_impl()
 {
 }
 
+// Evidence: the two loops share one exit that restores the bitmap. The label is chosen, not proven.
+// A return inside the inner loop makes VC6 emit a second copy of the cleanup.
 VA(0x0041c0d0, 0x36d)
 void t_adv_object_listing_window_base::t_impl::draw(t_screen_rect const& rect)
 {
-	t_screen_point grid_size = get_grid_size(get_client_rect().width());
+	t_screen_rect  client_rect = get_client_rect();
+	t_screen_point grid_size = get_grid_size(client_rect.width());
 	int            scroll_pos = m_window.GetScrollPos(SB_VERT);
 	t_screen_point cell_size = m_window.get_cell_size();
 	CDC            dc;
 
-	dc.CreateCompatibleDC(&CClientDC(NULL));
+	{
+		CClientDC client_dc(NULL);
+
+		dc.CreateCompatibleDC(&client_dc);
+	}
 
 	t_dc_selection<CBitmap> bitmap_selection(dc, m_back_buffer.get());
 
@@ -476,13 +483,13 @@ void t_adv_object_listing_window_base::t_impl::draw(t_screen_rect const& rect)
 
 	int first_row = rect.top / cell_size.y + scroll_pos;
 	int end_row = (rect.bottom + cell_size.y - 1) / cell_size.y + scroll_pos;
-	int first_column;
-	int end_column;
 
 	if (end_row > grid_size.y)
 		end_row = grid_size.y;
-	first_column = rect.left / cell_size.x;
-	end_column = (rect.right + cell_size.x - 1) / cell_size.x;
+
+	int first_column = rect.left / cell_size.x;
+	int end_column = (rect.right + cell_size.x - 1) / cell_size.x;
+
 	if (end_column > grid_size.x)
 		end_column = grid_size.x;
 
@@ -490,17 +497,20 @@ void t_adv_object_listing_window_base::t_impl::draw(t_screen_rect const& rect)
 
 	for (int row = first_row; row < end_row; row++)
 	{
-		int index = row * grid_size.x + first_column;
-
 		for (int column = first_column; column < end_column; column++)
 		{
+			int index = row * grid_size.x + column;
+
 			if (index >= num_objects)
-				return;
-			draw_object(index, dc, t_screen_point(column * cell_size.x, (row - scroll_pos) * cell_size.y),
-			            index == m_selection);
-			index++;
+				goto done;
+
+			t_screen_point pos(column * cell_size.x, (row - scroll_pos) * cell_size.y);
+
+			draw_object(index, dc, pos, index == m_selection);
 		}
 	}
+done:
+	return;
 }
 
 VA(0x0041c500, 0x27f)
@@ -637,17 +647,17 @@ t_screen_rect t_adv_object_listing_window_base::t_impl::get_client_rect() const
 	return to_screen_rect(rect);
 }
 
+// Evidence: draw and register_tool_tips keep both dimensions together in the frame. Writing
+// result.x with a conditional expression also preserves the calls in OnKeyDown.
 VA(0x0041d7d0, 0x8b)
 t_screen_point t_adv_object_listing_window_base::t_impl::get_grid_size(int width) const
 {
 	t_screen_point cell_size = m_window.get_cell_size();
-	int            num_columns;
+	t_screen_point result;
 
-	if (width >= cell_size.x * 2)
-		num_columns = width / cell_size.x;
-	else
-		num_columns = 1;
-	return t_screen_point(num_columns, (m_window.get_num_objects() + num_columns - 1) / num_columns);
+	result.x = width >= cell_size.x * 2 ? width / cell_size.x : 1;
+	result.y = (m_window.get_num_objects() + result.x - 1) / result.x;
+	return result;
 }
 
 VA(0x0041d860, 0x159)

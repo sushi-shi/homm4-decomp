@@ -16,7 +16,6 @@
 #include "owned_ptr.h"
 #include "static_vector.h"
 #include "string_insensitive_compare.h"
-#include "tile_size.h"
 #include "vector_set.h"
 
 namespace

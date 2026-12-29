@@ -4,6 +4,10 @@ See [match-only forms](editor.md#match-only-forms) for the alternatives tried an
 
 | Function | Unit | What the lever is | What is known |
 | --- | --- | --- | --- |
+| `0x00518b10` `t_spells_pane::check_spells` | `edit_conservatory` | `bool const& is_required` and `bool const& is_allowed` bound to the values of the two bit sets | proven: each flag is stored as a byte in the frame and read again for `SetCheck`, and the function costs 175 or more, since its three callers call it. Ten forms compiled: values, const values, ints, one variable for both, the flags in the call, a cast, `test`, `BST_CHECKED : BST_UNCHECKED`, the reference class of the bit set and a function that takes a `bool`. All keep the flag in a register (81.48) |
+| `t_adjustment_action_dialog` | `create_script_action` | the constructor with a target takes `t_script_context` and the amount by const reference | proven: the constructor costs 9 to 11 more than with values (compiled with 1 to 8 empty statements: five fit), or eleven factories copy other calls. Not the action itself as a parameter: the target and the amount are read in front of the base class's constructor (`0x004ab640`) |
+| `0x00465fc0` `t_campaign_doc_body::paint_obstacles` | `campaign_doc` | `impl.m_modified = true; impl.m_document.SetModifiedFlag();`, the body of `t_impl::set_modified`, which every other function calls | with the call `vector::size` of `old_ids` stays a call: the function lacks 14 to 54 of its own cost, or has one call too many behind it (97.61). `!old_ids.empty()`, a copy initialization of `old_ids` and the handler built in one step do not help |
+| `0x0060b7a0` `t_obstacle_paint_brush_layer::paint` | `obstacle_paint_brush_layer` | `occupied_tiles.get(t_level_map_point_2d(covered_point, level))`, although `covered_point` has the level already | proven: `is_valid` tests the level of a point in the frame, and `get` multiplies with the level of the loop (`0x0060c7bb`). With a flat point (two spellings) the test of the level goes or the registers of the whole function change (98.82, 94.59) |
 
 ## Modelled inputs of the link
 

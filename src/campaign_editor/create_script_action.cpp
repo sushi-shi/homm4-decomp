@@ -1526,6 +1526,9 @@ namespace
 
 	protected:
 		t_adjustment_action_dialog(t_script_context script_context, int minimum, int maximum);
+		// FLAGGED FOR CLEANUP (accepted for 100%): the references to an enumeration and an int, for the inliner alone. By
+		// value the constructor lacks 9 to 11 of its cost, and eleven factories copy other calls. See
+		// docs/cleanup/levers.editor.md.
 		t_adjustment_action_dialog(t_script_context const& script_context, int minimum, int maximum, t_target target,
 		                           int const& adjustment);
 
@@ -1552,8 +1555,6 @@ namespace
 	{
 	}
 
-	// FLAGGED FOR CLEANUP (accepted for 100%): the references to an enumeration and an int, for the inliner alone. By value
-	// the constructor lacks 9 to 11 of its cost, and eleven factories copy other calls. See docs/cleanup/levers.editor.md.
 	template <class t_target>
 	t_adjustment_action_dialog<t_target>::t_adjustment_action_dialog(t_script_context const& script_context, int minimum,
 	                                                                 int maximum, t_target target, int const& adjustment)

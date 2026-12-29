@@ -21,6 +21,8 @@ namespace
 	typedef t_vector_set<t_map_point_2d> t_point_set;
 
 	// An obstacle with no impassable cells covers its whole footprint.
+	//
+	// Evidence: with the test written out in paint both times, the calls behind it get another budget.
 	bool covers_cell(t_footprint const& footprint, t_map_point_2d const& cell, bool any_cells_impassable)
 	{
 		bool result = true;
@@ -87,6 +89,10 @@ void t_obstacle_paint_brush_layer::move_entry(int from, int to)
 
 // Evidence: the way out for a layer without a usable obstacle has the destructors of the level once
 // more and goes on with the next level, which a `break` out of the inner loop does not give.
+//
+// FLAGGED FOR CLEANUP (accepted for 100%): at the end covered_point is made again from itself for get. The original takes the
+// level of the loop for the multiplication at 0x0060c7bb, and that of the point for the test in front of it. See
+// docs/cleanup/levers.editor.md.
 VA(0x0060b7a0, 0x129d)
 bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventure_map& adventure_map,
                                          t_vector_set<int>& object_ids, std::vector<t_vector_set<t_map_point_2d> >& points,
@@ -301,8 +307,6 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 
 							t_level_map_point_2d covered_point(candidate->pos + offset, level);
 
-							// Evidence: the multiply at 0x60c7bb reads the loop level.
-							// With get(covered_point), VC6 reads the level from the point.
 							if (occupied_tiles.is_valid(covered_point))
 								occupied_tiles.get(t_level_map_point_2d(covered_point, level)) = true;
 							free_points.erase(covered_point);

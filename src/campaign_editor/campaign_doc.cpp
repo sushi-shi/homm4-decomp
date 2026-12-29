@@ -50,7 +50,6 @@
 #include "streambuf_operators.h"
 #include "string_import_export.h"
 #include "text_tag.h"
-#include "tile_size.h"
 #include "transition_calculator.h"
 
 namespace
@@ -1432,6 +1431,8 @@ void t_campaign_doc_body::t_impl::place_object_callback(t_place_object_callback_
 	params.object_id = place_map_object(map, params.object, params.pos);
 }
 
+// Evidence: the area is gone before the viewers hear of the change. It was no function's: VC6 copies none that has
+// objects to destroy into one that has no others.
 VA(0x00464760, 0x29a)
 void t_campaign_doc_body::t_impl::update_transitions(int map_id, int level, t_vector_set<t_map_point_2d>& points)
 {
@@ -1777,6 +1778,8 @@ void t_campaign_doc_body::paint_road(int map_id, t_road_type type, int level, t_
 }
 
 // Work on a copy so that the viewers can still find the objects that the rock will cover.
+//
+// Evidence: the area is gone before the last test. With the loop in a function the registers and the frame are others.
 VA(0x004665c0, 0x5d0)
 void t_campaign_doc_body::paint_rock_terrain(int map_id, t_rock_terrain_type type, int level,
                                              t_vector_set<t_map_point_2d> const& points)
@@ -2876,6 +2879,8 @@ void t_multi_scenario_campaign_doc_body::add_viewer(t_multi_scenario_campaign_do
 	impl.m_viewers.insert(&viewer);
 }
 
+// Evidence: the dialog is gone before the size is looked up, on both ways out of the test. A function that shows it and
+// returns whether OK was pressed gives a value that is kept and tested again. The same in OnNewDocument.
 VA(0x00469f40, 0x222)
 int t_multi_scenario_campaign_doc_body::create_map()
 {
@@ -3126,6 +3131,7 @@ t_editor_multi_scenario_campaign const& t_multi_scenario_campaign_doc_body::get_
 	return m_impl->m_campaign;
 }
 
+// Evidence: the file goes back to the document before the map is added to the campaign.
 VA(0x0046b090, 0x3b5)
 int t_multi_scenario_campaign_doc_body::import_map()
 {

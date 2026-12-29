@@ -25,8 +25,6 @@
 #include "simple_dialog.h"
 #include "spell_properties.h"
 
-// How much of the enemy army belongs to the town, from 0 to 1.
-
 VA(0x006143d0, 0x1fc)
 bool t_combat_spell_single_target::begin_casting()
 {
@@ -121,7 +119,7 @@ void t_combat_spell_single_target::initiate_remote_casting()
 VA(0x00614930, 0xa5)
 void t_combat_spell_single_target::execute(t_combat_creature& target)
 {
-	t_counted_ptr<t_combat_spell> hold = this; // the battlefield forgets the spell now
+	t_counted_ptr<t_combat_spell> self = this; // the battlefield forgets the spell now
 
 	pay_cost();
 	m_battlefield.set_spell(NULL);
@@ -362,7 +360,7 @@ VA(0x006156e0, 0x34a)
 double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 {
 	t_spell_list::const_iterator spell;
-	t_spell_list::const_iterator unused_end; // Dead in retail (never used)
+	t_spell_list::const_iterator end; // Dead in retail (never used)
 	t_spell_list const&          active_spells = target.get_active_spells();
 	t_spell_list                 spells;
 	t_battlefield&               battlefield = m_battlefield;
@@ -2981,7 +2979,7 @@ void t_self_target_spell::initiate_remote_casting()
 VA(0x0061d230, 0x125)
 void t_self_target_spell::execute(t_combat_creature& target)
 {
-	t_counted_ptr<t_combat_spell> hold = this; // the battlefield forgets the spell now
+	t_counted_ptr<t_combat_spell> self = this; // the battlefield forgets the spell now
 	t_combat_action_message       message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	pay_cost();
@@ -3762,6 +3760,7 @@ t_combat_spell* t_ward_factory::create(t_battlefield& battlefield, t_spell spell
 	return new t_spell_ward(battlefield, spell, m_alignment);
 }
 
+// How much of the enemy army belongs to the town, from 0 to 1.
 VA(0x0061fa90, 0xed)
 static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defender, t_town_type alignment)
 {

@@ -192,9 +192,8 @@ void t_main_frame::fill_object_names()
 {
 	std::set<std::string> names;
 
-	for (int i = 0; i < k_adv_object_type_count; i++)
+	for (t_adv_object_type type = t_adv_object_type(0); type < k_adv_object_type_count; enum_incr(type))
 	{
-		t_adv_object_type                   type = static_cast<t_adv_object_type>(i);
 		t_adv_object_type_properties const& properties = get_adv_object_type_properties(type);
 
 		if (!properties.has_subtypes())

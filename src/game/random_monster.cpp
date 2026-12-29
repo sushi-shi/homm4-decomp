@@ -113,7 +113,7 @@ bool t_random_monster_base::read_from_map(std::streambuf& stream, t_progress_han
 	else
 		m_patrol_type = k_patrol_guard;
 	if (m_patrol_type == k_patrol_guard)
-		m_patrol_radius = 3;
+		m_patrol_radius = k_guard_radius;
 	if (version >= k_random_monster_map_version_with_events && !m_events.read_from_map(stream, 0))
 		return false;
 	if (version >= k_random_monster_map_version_with_link)
@@ -198,7 +198,7 @@ bool t_random_monster_base::preplacement(t_adventure_map& map, int pass)
 	if (alignment == t_linkage_data::k_link_not_ready)
 		return true;
 	if (!map.guards_can_move() && m_patrol_type == k_patrol_guard)
-		m_patrol_radius = 1;
+		m_patrol_radius = k_guard_radius_in_place;
 	m_alignment = t_linkage_data::link_alignment_to_town_type(alignment);
 	return false;
 }

@@ -1120,8 +1120,7 @@ void t_army::take_events(t_events& events)
 	m_triggerable_events.swap(events.m_triggerable_events);
 }
 
-// The radius that a map gives does not count for an army that guards: it gets 3, and
-// 1 if guards do not move.
+// The radius that a map gives does not count for an army that guards.
 VA(0x00523a30, 0x525)
 bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
@@ -1161,12 +1160,12 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 			if (get_patrol_radius() < 0)
 				set_patrol_type(k_patrol_none);
 			if (get_patrol_type() == k_patrol_guard)
-				set_patrol_radius(3);
+				set_patrol_radius(k_guard_radius);
 		}
 		else if (m_initial_color == k_player_gray)
 		{
 			set_patrol_type(k_patrol_guard);
-			set_patrol_radius(3);
+			set_patrol_radius(k_guard_radius);
 		}
 		else
 		{
@@ -1244,7 +1243,7 @@ VA(0x005242b0, 0xe6)
 bool t_army::preplacement(t_adventure_map& map, int pass)
 {
 	if (!map.guards_can_move() && get_patrol_type() == k_patrol_guard)
-		set_patrol_radius(1);
+		set_patrol_radius(k_guard_radius_in_place);
 
 	t_player* player = map.get_player(m_initial_color);
 

@@ -24,14 +24,14 @@ VA(0x0049c890, 0x2e)
 t_adventure_event_set_action::t_adventure_event_set_action(t_actor* actor, t_adv_actor_action_id action)
 	: t_adventure_event_base(k_adventure_event_set_action)
 {
-	m_object_id = actor->get_global_id();
+	m_global_id = actor->get_global_id();
 	m_action = action;
 }
 
 VA(0x0049c8c0, 0x45)
 void t_adventure_event_set_action::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 	t_army*             army = dynamic_cast<t_army*>(object);
 
 	if (army == NULL)

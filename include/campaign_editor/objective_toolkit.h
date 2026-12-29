@@ -752,7 +752,7 @@ public:
 	virtual BOOL attach(CWnd* parent, UINT id, DWORD flags);
 	virtual BOOL attach(UINT id, CWnd* parent, DWORD flags);
 
-	virtual void set_unknown_148(int value);
+	virtual void set_tab_on_space(BOOL enabled);
 	virtual void end_edit();
 	virtual void on_begin_edit();
 	virtual void on_end_edit();
@@ -773,7 +773,7 @@ public:
 	virtual BOOL begin_edit(int index, char const* text, BOOL is_new);
 	virtual void exchange_with_previous(int index);
 	virtual BOOL remove_item(int index);
-	virtual void set_unknown_14c(int value);
+	virtual void set_spaces_to_tab(int count);
 	virtual void unknown_70();
 
 	CListBox* get_listbox() const;
@@ -792,8 +792,8 @@ public:
 	BOOL m_is_cancelled;
 	int m_moved_from;
 	int m_moved_to;
-	int m_unknown_148;
-	int m_unknown_14c;
+	BOOL m_tab_on_space; // Space advances the focus and Backspace goes back.
+	int m_spaces_to_tab; // consecutive trailing spaces that finish an edit
 }; // SIZE(SECListBoxEditor, 0x150)
 
 // One bar of a SECShortcutBar: a button with its name, and the window that it opens. Only what a

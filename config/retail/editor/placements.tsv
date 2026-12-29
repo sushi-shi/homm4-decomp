@@ -15053,8 +15053,8 @@ rva	size	kind	name	unit	evidence
 0x2845f8	0x94	function	?on_end_edit@SECListBoxEditor@@UAEXXZ	-	referent
 0x28468c	0x182	function	?begin_edit@SECListBoxEditor@@UAEHHPBDH@Z	-	referent
 0x2848fb	0x20c	function	?end_edit@SECListBoxEditor@@UAEXXZ	-	referent
-0x284b07	0xd	function	?set_unknown_148@SECListBoxEditor@@UAEXH@Z	-	referent
-0x284b14	0xd	function	?set_unknown_14c@SECListBoxEditor@@UAEXH@Z	-	referent
+0x284b07	0xd	function	?set_tab_on_space@SECListBoxEditor@@UAEXH@Z	-	referent
+0x284b14	0xd	function	?set_spaces_to_tab@SECListBoxEditor@@UAEXH@Z	-	referent
 0x284b21	0x17	function	?attach@SECListBoxEditor@@UAEHIPAVCWnd@@K@Z	-	referent
 0x284b38	0x2c7	function	?attach@SECListBoxEditor@@UAEHPAVCWnd@@IK@Z	-	referent
 0x284e2c	0xf2	function	?layout@SECListBoxEditor@@UAEXXZ	-	referent

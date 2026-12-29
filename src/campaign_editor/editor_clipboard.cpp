@@ -91,24 +91,24 @@ VA(0x00571e00, 0x2a5)
 std::auto_ptr<t_editor_adv_object> paste_from_clipboard(CWnd& window, t_adv_object_source source, unsigned int format)
 {
 	if (get_installed_expansion() < 2)
-		return std::auto_ptr<t_editor_adv_object>(0);
+		return std::auto_ptr<t_editor_adv_object>(NULL);
 
 	try
 	{
 		if (!window.OpenClipboard())
-			return std::auto_ptr<t_editor_adv_object>(0);
+			return std::auto_ptr<t_editor_adv_object>(NULL);
 
 		t_clipboard_closer clipboard_closer;
 		HGLOBAL            global = GetClipboardData(format);
 
 		if (global == NULL)
-			return std::auto_ptr<t_editor_adv_object>(0);
+			return std::auto_ptr<t_editor_adv_object>(NULL);
 
 		int   size = GlobalSize(global);
 		void* data = GlobalLock(global);
 
 		if (data == NULL)
-			return std::auto_ptr<t_editor_adv_object>(0);
+			return std::auto_ptr<t_editor_adv_object>(NULL);
 
 		t_global_unlocker lock(global);
 		CMemFile          mem_file;
@@ -119,22 +119,22 @@ std::auto_ptr<t_editor_adv_object> paste_from_clipboard(CWnd& window, t_adv_obje
 		int                                version = get<int>(file_buffer);
 		std::auto_ptr<t_editor_adv_object> object = read_editor_adv_object(file_buffer, source, version);
 
-		if (object.get() == 0)
-			return std::auto_ptr<t_editor_adv_object>(0);
+		if (object.get() == NULL)
+			return std::auto_ptr<t_editor_adv_object>(NULL);
 
 		t_expansion_version_visitor visitor;
 
 		if (!visitor.is_supported(*object))
-			return std::auto_ptr<t_editor_adv_object>(0);
+			return std::auto_ptr<t_editor_adv_object>(NULL);
 		return object;
 	}
 	catch (std::exception const&)
 	{
-		return std::auto_ptr<t_editor_adv_object>(0);
+		return std::auto_ptr<t_editor_adv_object>(NULL);
 	}
 	catch (CException* exception)
 	{
 		exception->Delete();
-		return std::auto_ptr<t_editor_adv_object>(0);
+		return std::auto_ptr<t_editor_adv_object>(NULL);
 	}
 }

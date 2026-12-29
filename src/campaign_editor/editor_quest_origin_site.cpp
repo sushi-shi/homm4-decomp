@@ -108,13 +108,13 @@ bool t_editor_quest_origin_site::t_state::read(std::streambuf& stream, int versi
 
 	t_owned_ptr<t_editor_script_action> script(read_script_action(stream));
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	data.m_triggered_script.swap(script);
 
 	t_owned_ptr<t_editor_script_boolean_expression> condition(read_script_boolean_expression(stream));
 
-	if (condition.get() == 0)
+	if (condition.get() == NULL)
 		return false;
 	data.m_completion_condition.swap(condition);
 	return true;
@@ -391,7 +391,7 @@ bool t_editor_quest_site::t_state::read_completion_script(std::streambuf& stream
 {
 	t_owned_ptr<t_editor_script_action> script(read_script_action(stream));
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	m_completion_script.swap(script);
 	return true;

@@ -68,10 +68,10 @@ t_editor_hero::t_editor_hero(t_editor_hero const& other)
 	{
 		t_owned_ptr<t_editor_artifact> const& artifact = other.m_artifacts[slot];
 
-		if (artifact.get() != 0)
+		if (artifact.get() != NULL)
 			m_artifacts[slot] = artifact->clone();
 	}
-	if (other.m_skills.get() != 0)
+	if (other.m_skills.get() != NULL)
 		m_skills.reset(new t_skill_masteries(*other.m_skills));
 }
 
@@ -342,7 +342,7 @@ void t_editor_hero::read_artifacts(std::streambuf& stream, int version)
 			t_owned_ptr<t_editor_artifact>& artifact = m_artifacts[slot];
 
 			artifact = read_artifact(stream);
-			if (artifact.get() == 0)
+			if (artifact.get() == NULL)
 				throw t_hero_read_failure();
 		}
 	}
@@ -447,7 +447,7 @@ void t_editor_hero::write_artifacts(std::streambuf& stream) const
 {
 	for (int slot = 0; slot < k_artifact_slot_hero_count; ++slot)
 	{
-		if (m_artifacts[slot].get() != 0)
+		if (m_artifacts[slot].get() != NULL)
 		{
 			put<bool>(stream, true);
 			if (!write_artifact(stream, *m_artifacts[slot]))
@@ -468,7 +468,7 @@ void t_editor_hero::write_bonuses(std::streambuf& stream) const
 
 void t_editor_hero::write_skills(std::streambuf& stream) const
 {
-	if (m_skills.get() != 0)
+	if (m_skills.get() != NULL)
 	{
 		put<bool>(stream, true);
 
@@ -517,14 +517,14 @@ bool operator==(t_editor_hero const& left, t_editor_hero const& right)
 		t_editor_artifact const* left_artifact = left.m_artifacts[slot].get();
 		t_editor_artifact const* right_artifact = right.m_artifacts[slot].get();
 
-		if ((left_artifact != 0) != (right_artifact != 0))
+		if ((left_artifact != NULL) != (right_artifact != NULL))
 			return false;
-		if (left_artifact != 0 && !(*left_artifact == *right_artifact))
+		if (left_artifact != NULL && !(*left_artifact == *right_artifact))
 			return false;
 	}
-	if ((left.m_skills.get() != 0) != (right.m_skills.get() != 0))
+	if ((left.m_skills.get() != NULL) != (right.m_skills.get() != NULL))
 		return false;
-	if (left.m_skills.get() == 0)
+	if (left.m_skills.get() == NULL)
 		return true;
 	return *left.m_skills == *right.m_skills;
 }
@@ -545,7 +545,7 @@ t_hero_class get_hero_class(t_hero_class hero_class, t_skill_masteries const* ma
 {
 	if (hero_class == k_hero_class_none)
 		return hero_class;
-	if (masteries == 0)
+	if (masteries == NULL)
 		return hero_class;
 
 	std::vector<t_skill> skills = get_skills(*masteries);

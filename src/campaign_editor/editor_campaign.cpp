@@ -264,7 +264,7 @@ int t_editor_multi_scenario_campaign::allocate_map_id()
 	int       map_id;
 
 	for (map_id = 0; map_id < count; map_id++)
-		if (impl.m_map_info[map_id].map.get() == 0)
+		if (impl.m_map_info[map_id].map.get() == NULL)
 			return map_id;
 	impl.m_map_info.push_back(t_impl::t_map_info());
 	return map_id;
@@ -414,7 +414,7 @@ void t_editor_multi_scenario_campaign::remove_map(int map_id)
 		impl.move(position + 1, position);
 	}
 	impl.m_map_ids.pop_back();
-	info.map = 0;
+	info.map = NULL;
 }
 
 VA(0x0056f9e0, 0x1b3)

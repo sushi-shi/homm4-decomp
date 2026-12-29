@@ -157,7 +157,7 @@ namespace
 	{
 		t_editor_ownable_adv_object* ownable = dynamic_cast<t_editor_ownable_adv_object*>(object);
 
-		if (ownable != 0)
+		if (ownable != NULL)
 			ownable->set_owner(k_player_gray);
 	}
 }
@@ -481,9 +481,9 @@ bool t_adv_object_palette::t_impl::write(std::streambuf& stream) const
 			std::string    text;
 			t_object_node& node = **i;
 
-			if (node.m_object.get() == 0 && node.m_is_old)
+			if (node.m_object.get() == NULL && node.m_is_old)
 				node.load();
-			if (node.m_object.get() != 0)
+			if (node.m_object.get() != NULL)
 			{
 				std::stringbuf buffer;
 
@@ -596,7 +596,7 @@ bool t_adv_object_palette::write(std::streambuf& stream) const
 VA(0x004281f0, 0x2c)
 t_editor_adv_object& t_adv_object_palette::t_object_node::get_object()
 {
-	if (m_object.get() == 0)
+	if (m_object.get() == NULL)
 	{
 		load();
 		unlink();

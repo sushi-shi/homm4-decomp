@@ -30,7 +30,7 @@ t_fixed_size_docking_frame::~t_fixed_size_docking_frame()
 VA(0x005c2650, 0x13e)
 void t_fixed_size_docking_frame::set_client(t_shared_ptr<CWnd> client)
 {
-	if (client.get() != 0)
+	if (client.get() != NULL)
 	{
 		CRect rect;
 
@@ -44,7 +44,7 @@ VA(0x005c2790, 0x61)
 void t_fixed_size_docking_frame::OnSize(UINT nType, int cx, int cy)
 {
 	t_fixed_size_control_bar::OnSize(nType, cx, cy);
-	if (m_client.get() != 0)
+	if (m_client.get() != NULL)
 	{
 		CRect rect;
 

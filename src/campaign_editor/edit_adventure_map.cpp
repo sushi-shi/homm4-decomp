@@ -228,7 +228,7 @@ namespace
 		}
 		if (!has_artifacts)
 		{
-			MessageBox(k_no_more_artifacts_for_ai_importance_str.c_str(), 0, MB_ICONWARNING);
+			MessageBox(k_no_more_artifacts_for_ai_importance_str.c_str(), NULL, MB_ICONWARNING);
 			EndDialog(IDCANCEL);
 		}
 		else
@@ -639,7 +639,7 @@ namespace
 	VA(0x004ebc90, 0x146)
 	void t_artifact_ai_importance_page::select(t_artifact_ai_importance_listbox_index_ptr const& index)
 	{
-		if (index == 0)
+		if (index == NULL)
 		{
 			m_artifact_list.SetCurSel(-1);
 			update_buttons();
@@ -1227,7 +1227,7 @@ namespace
 			if (m_has_custom_rewards[color] && m_rewards[color].empty())
 			{
 				sheet.SetActivePage(this);
-				MessageBox(k_error_obelisk_no_reward_str.c_str(), 0, MB_ICONERROR);
+				MessageBox(k_error_obelisk_no_reward_str.c_str(), NULL, MB_ICONERROR);
 				select_color(color);
 				m_reward_list.SetFocus();
 				return false;
@@ -1241,7 +1241,7 @@ namespace
 				else
 					message = k_error_obelisk_needed_too_high_str.c_str();
 				sheet.SetActivePage(this);
-				MessageBox(message, 0, MB_ICONERROR);
+				MessageBox(message, NULL, MB_ICONERROR);
 				select_color(color);
 				m_needed_count_edit.SetFocus();
 				return false;
@@ -1359,7 +1359,7 @@ namespace
 		int                              amount;
 		std::auto_ptr<t_editor_artifact> artifact = create_editor_artifact(this, amount);
 
-		if (artifact.get() != 0)
+		if (artifact.get() != NULL)
 		{
 			t_editor_obelisk_reward reward(t_editor_obelisk_reward::t_artifact_ptr(artifact), amount);
 			unsigned                number = get_unused_number();
@@ -1719,7 +1719,7 @@ namespace
 	VA(0x004f0400, 0x1e6)
 	bool t_winloss_page::validate(CPropertySheet& sheet)
 	{
-		if (m_hWnd != 0)
+		if (m_hWnd != NULL)
 		{
 			if (m_custom_loss_button.GetCheck() != 0)
 			{
@@ -1731,7 +1731,7 @@ namespace
 				if (text.IsEmpty())
 				{
 					sheet.SetActivePage(this);
-					MessageBox(k_map_properties_winloss_error_no_loss_condition_str.c_str(), 0, MB_ICONERROR);
+					MessageBox(k_map_properties_winloss_error_no_loss_condition_str.c_str(), NULL, MB_ICONERROR);
 					m_loss_edit.SetFocus();
 					return false;
 				}
@@ -1746,7 +1746,7 @@ namespace
 				if (text.IsEmpty())
 				{
 					sheet.SetActivePage(this);
-					MessageBox(k_map_properties_winloss_error_no_victory_condition_str.c_str(), 0, MB_ICONERROR);
+					MessageBox(k_map_properties_winloss_error_no_victory_condition_str.c_str(), NULL, MB_ICONERROR);
 					m_victory_edit.SetFocus();
 					return false;
 				}
@@ -1819,7 +1819,7 @@ namespace
 
 	inline void t_player_page::disable_controls()
 	{
-		for (CWnd* control = GetWindow(GW_CHILD); control != 0; control = control->GetNextWindow())
+		for (CWnd* control = GetWindow(GW_CHILD); control != NULL; control = control->GetNextWindow())
 			control->EnableWindow(false);
 	}
 
@@ -1856,7 +1856,7 @@ namespace
 	VA(0x004f0900, 0x1c3)
 	void t_player_page::store_player()
 	{
-		if (m_hWnd != 0)
+		if (m_hWnd != NULL)
 		{
 			UpdateData();
 			for (int i = 0; i < k_town_type_count; i++)
@@ -2107,7 +2107,7 @@ namespace
 				if (m_has_max_level[i] && m_max_level[i] <= 0)
 				{
 					sheet.SetActivePage(this);
-					MessageBox(k_player_properties_error_max_level_too_low_str.c_str(), 0, MB_ICONERROR);
+					MessageBox(k_player_properties_error_max_level_too_low_str.c_str(), NULL, MB_ICONERROR);
 
 					int count = m_player_box.GetCount();
 
@@ -2128,7 +2128,7 @@ namespace
 		if (has_players && !has_humans)
 		{
 			sheet.SetActivePage(this);
-			MessageBox(k_player_properties_error_no_humans_str.c_str(), 0, MB_ICONERROR);
+			MessageBox(k_player_properties_error_no_humans_str.c_str(), NULL, MB_ICONERROR);
 			GetDlgItem(IDC_HUMAN_CHECKBOX)->SetFocus();
 			return false;
 		}
@@ -2332,7 +2332,7 @@ namespace
 			m_enable_button.EnableWindow(true);
 		if (m_enable_button.GetCheck() != 0)
 		{
-			for (CWnd* control = m_enable_button.GetNextWindow(); control != 0; control = control->GetNextWindow())
+			for (CWnd* control = m_enable_button.GetNextWindow(); control != NULL; control = control->GetNextWindow())
 				control->EnableWindow(true);
 
 			int i;
@@ -2376,13 +2376,13 @@ namespace
 		}
 		else
 		{
-			for (CWnd* control = m_enable_button.GetNextWindow(); control != 0; control = control->GetNextWindow())
+			for (CWnd* control = m_enable_button.GetNextWindow(); control != NULL; control = control->GetNextWindow())
 			{
 				control->EnableWindow(false);
 
 				CButton* button = dynamic_cast<CButton*>(control);
 
-				if (button != 0)
+				if (button != NULL)
 					button->SetCheck(0);
 			}
 		}
@@ -3249,11 +3249,11 @@ namespace
 			t_owned_ptr<CBitmap>         bitmap;
 			t_cached_ptr<t_bitmap_group> group = get_small_image(id).get();
 
-			if (group != 0 && !group->empty())
+			if (group != NULL && !group->empty())
 			{
 				t_bitmap_layer const* layer = group->front().get();
 
-				if (layer != 0)
+				if (layer != NULL)
 				{
 					bitmap.reset(new CBitmap);
 					if (bitmap->CreateCompatibleBitmap(&dc, size.cx, size.cy))
@@ -3287,7 +3287,7 @@ namespace
 		bool     is_enabled = IsWindowEnabled() != 0;
 		CBitmap* bitmap;
 
-		if (is_enabled && m_image_id < k_scenario_cut_scene_image_count && (bitmap = m_images[m_image_id].get()) != 0)
+		if (is_enabled && m_image_id < k_scenario_cut_scene_image_count && (bitmap = m_images[m_image_id].get()) != NULL)
 		{
 			CDC image_dc;
 
@@ -3427,7 +3427,7 @@ namespace
 
 		t_editor_scenario_cut_scene_info const* info = get_info(m_map);
 
-		m_is_enabled = info != 0;
+		m_is_enabled = info != NULL;
 
 		BOOL result = CPropertyPage::OnInitDialog();
 		int  i;
@@ -3478,7 +3478,7 @@ namespace
 
 		t_editor_scenario_cut_scene_info const* old_info = get_info(m_map);
 
-		if (old_info != 0 ? info.get() == 0 || *info != *old_info : info.get() != 0)
+		if (old_info != NULL ? info.get() == NULL || *info != *old_info : info.get() != NULL)
 			m_changed = true;
 		if (is_changed())
 			set_info(m_map, info);
@@ -3742,7 +3742,7 @@ namespace
 		AddPage(m_prologue_page.get());
 		AddPage(m_epilogue_page.get());
 		AddPage(m_artifact_ai_importance_page.get());
-		if (m_carryover_artifacts_page.get() != 0)
+		if (m_carryover_artifacts_page.get() != NULL)
 			AddPage(m_carryover_artifacts_page.get());
 	}
 
@@ -3766,7 +3766,7 @@ namespace
 		       || m_allowed_skills_page->is_changed() || m_allowed_artifacts_page->is_changed()
 		       || m_prologue_page->is_changed() || m_epilogue_page->is_changed()
 		       || m_artifact_ai_importance_page->is_changed()
-		       || (m_carryover_artifacts_page.get() != 0 && m_carryover_artifacts_page->is_changed());
+		       || (m_carryover_artifacts_page.get() != NULL && m_carryover_artifacts_page->is_changed());
 	}
 
 	VA(0x004f6370, 0x61)

@@ -188,7 +188,7 @@ bool t_fixed_size_control_bar::create(char const* class_name, char const* window
 	style = (style & ~CBRS_SIZE_DYNAMIC) | CBRS_SIZE_FIXED;
 	extended_style = (extended_style & ~k_sec_bar_expand_button) | k_sec_bar_fixed_size;
 	return SECControlBar::Create(class_name, window_name, id, style, extended_style,
-	                             CRect(0, 0, 0, 0), parent, 0) != 0;
+	                             CRect(0, 0, 0, 0), parent, NULL) != 0;
 }
 
 VA(0x005c1f20, 0xa9)

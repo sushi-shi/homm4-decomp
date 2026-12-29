@@ -99,7 +99,7 @@ bool t_expansion_version_visitor::visit(t_editor_army const& object)
 		{
 			t_editor_army_stack const* stack = troops.get_stack(i);
 
-			if (stack != 0)
+			if (stack != NULL)
 			{
 				t_stack_supported_visitor visitor;
 

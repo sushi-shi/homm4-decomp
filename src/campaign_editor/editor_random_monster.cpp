@@ -22,7 +22,7 @@ t_editor_random_monster_base::t_editor_random_monster_base(t_editor_random_monst
 	  t_editor_patroller(other), m_events(other.m_events), m_minimum_strength(other.m_minimum_strength),
 	  m_maximum_strength(other.m_maximum_strength)
 {
-	if (other.m_patrol_info.get() != 0)
+	if (other.m_patrol_info.get() != NULL)
 		m_patrol_info.reset(new t_editor_patrol_info(*other.m_patrol_info));
 }
 
@@ -137,7 +137,7 @@ bool t_editor_random_monster_base::write(std::streambuf& stream) const
 	try
 	{
 		put<unsigned short>(stream, k_version);
-		if (m_patrol_info.get() != 0)
+		if (m_patrol_info.get() != NULL)
 		{
 			put(stream, true);
 			if (!::write(stream, *m_patrol_info))

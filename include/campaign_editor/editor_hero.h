@@ -78,7 +78,7 @@ public:
 		return m_ai_importance;
 	}
 	void                     get_alignments(std::bitset<k_town_type_count>& result) const;
-	t_editor_artifact const* get_artifact(t_artifact_slot slot) const // 0 for an empty slot
+	t_editor_artifact const* get_artifact(t_artifact_slot slot) const // NULL for an empty slot
 	{
 		return m_artifacts[slot].get();
 	}
@@ -114,7 +114,7 @@ public:
 	{
 		return m_portrait_id;
 	}
-	t_skill_masteries const* get_skills() const // 0: those of the class
+	t_skill_masteries const* get_skills() const // NULL: those of the class
 	{
 		return m_skills.get();
 	}

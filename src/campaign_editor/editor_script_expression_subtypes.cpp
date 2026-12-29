@@ -47,7 +47,7 @@ namespace
 			{
 			}
 
-			return std::auto_ptr<t_editor_script_numeric_expression>(0);
+			return std::auto_ptr<t_editor_script_numeric_expression>(NULL);
 		}
 
 	private:
@@ -82,7 +82,7 @@ namespace
 			{
 			}
 
-			return std::auto_ptr<t_editor_script_boolean_expression>(0);
+			return std::auto_ptr<t_editor_script_boolean_expression>(NULL);
 		}
 
 	private:
@@ -884,7 +884,7 @@ t_editor_script_has_artifact::t_editor_script_has_artifact(std::streambuf& strea
 	}
 
 	m_artifact = read_artifact(stream);
-	if (m_artifact.get() == 0)
+	if (m_artifact.get() == NULL)
 		throw t_failed_to_read_expression();
 }
 

@@ -116,9 +116,9 @@ t_editor_town_base::t_data::t_data(t_data const& other)
 	  m_required_skills(other.m_required_skills),
 	  m_ai_importance(other.m_ai_importance)
 {
-	if (other.m_garrison.get() != 0)
+	if (other.m_garrison.get() != NULL)
 		m_garrison.reset(new t_editor_army_troops(*other.m_garrison));
-	if (other.m_buildings.get() != 0)
+	if (other.m_buildings.get() != NULL)
 		m_buildings.reset(new t_building_states(*other.m_buildings));
 }
 
@@ -258,7 +258,7 @@ bool t_editor_town_base::t_data::read_triggerable_and_continuous_events(std::str
 		bool                                  is_continuous = get<unsigned char>(stream) != 0;
 		std::auto_ptr<t_editor_script_action> script = read_script_action(stream);
 
-		if (script.get() == 0)
+		if (script.get() == NULL)
 			return false;
 		if (is_continuous)
 		{
@@ -290,7 +290,7 @@ bool t_editor_town_base::t_data::read_triggerable_and_continuous_events(std::str
 VA(0x005b7f60, 0x23e)
 bool t_editor_town_base::t_data::write_buildings(std::streambuf& stream) const
 {
-	if (m_buildings.get() != 0)
+	if (m_buildings.get() != NULL)
 	{
 		put<bool>(stream, true);
 
@@ -318,7 +318,7 @@ bool t_editor_town_base::t_data::write_buildings(std::streambuf& stream) const
 
 bool t_editor_town_base::t_data::write_garrison(std::streambuf& stream) const
 {
-	if (m_garrison.get() != 0)
+	if (m_garrison.get() != NULL)
 	{
 		put<bool>(stream, true);
 		return m_garrison->write(stream);
@@ -501,7 +501,7 @@ t_editor_town_base::~t_editor_town_base()
 VA(0x005b88d0, 0x16)
 void t_editor_town_base::enumerate_hero_names(t_editor_hero_name_enumeration_client& client) const
 {
-	if (m_data->m_garrison.get() != 0)
+	if (m_data->m_garrison.get() != NULL)
 		::enumerate_hero_names(*m_data->m_garrison, client);
 }
 
@@ -515,7 +515,7 @@ void t_editor_town_base::enumerate_script_actions(t_editor_script_action_enumera
 	enumerate_scripts(client, m_data->m_timed_events, k_script_context_town);
 	enumerate_scripts(client, m_data->m_triggerable_events, k_script_context_town);
 	enumerate_scripts(client, m_data->m_continuous_events, k_script_context_town);
-	if (m_data->m_garrison.get() != 0)
+	if (m_data->m_garrison.get() != NULL)
 		::enumerate_script_actions(*m_data->m_garrison, client);
 }
 
@@ -527,7 +527,7 @@ void t_editor_town_base::enumerate_triggerable_event_names(t_editor_triggerable_
 
 	for (t_triggerable_event_vector::const_iterator event = events.begin(); event != end; ++event)
 		client.receive(event->get_name());
-	if (m_data->m_garrison.get() != 0)
+	if (m_data->m_garrison.get() != NULL)
 		::enumerate_triggerable_event_names(*m_data->m_garrison, client);
 }
 
@@ -540,7 +540,7 @@ void t_editor_town_base::export_text(std::ostream& stream) const
 
 	if (!data.m_name.empty())
 		::export_text(stream, data.m_name);
-	if (data.m_garrison.get() != 0)
+	if (data.m_garrison.get() != NULL)
 		::export_text(stream, *data.m_garrison);
 	export_events(stream, data.m_built_in_events);
 	export_events(stream, data.m_timed_events);
@@ -643,7 +643,7 @@ bool t_editor_town_base::has_text() const
 	t_data const& data = *m_data;
 
 	return t_editor_stationary_adv_object::has_text() || !data.m_name.empty()
-	    || data.m_garrison.get() != 0 && ::has_text(*data.m_garrison) || have_text(data.m_built_in_events)
+	    || data.m_garrison.get() != NULL && ::has_text(*data.m_garrison) || have_text(data.m_built_in_events)
 	    || have_text(data.m_timed_events) || have_text(data.m_triggerable_events) || have_text(data.m_continuous_events);
 }
 
@@ -658,7 +658,7 @@ void t_editor_town_base::import_text(std::istream& stream)
 
 		if (!data.m_name.empty())
 			::import_text(stream).swap(data.m_name);
-		if (data.m_garrison.get() != 0)
+		if (data.m_garrison.get() != NULL)
 			::import_text(stream, *data.m_garrison);
 
 		// Chosen for the match, not proven: a loop of its own for the built-in events. With
@@ -712,7 +712,7 @@ void t_editor_town_base::set_buildings(std::auto_ptr<t_building_states> building
 	t_data& data = *m_data;
 
 	data.m_buildings = buildings;
-	if (data.m_buildings.get() != 0)
+	if (data.m_buildings.get() != NULL)
 		data.m_has_fort = false;
 }
 

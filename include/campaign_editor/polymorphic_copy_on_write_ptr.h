@@ -129,7 +129,7 @@ inline t_polymorphic_copy_on_write_ptr<t_type, t_copier>::~t_polymorphic_copy_on
 template <class t_type, class t_copier>
 inline t_type* t_polymorphic_copy_on_write_ptr<t_type, t_copier>::get()
 {
-	if (m_body->value.get() != 0 && m_body->count > 1)
+	if (m_body->value.get() != NULL && m_body->count > 1)
 		split();
 	return m_body->value.get();
 }
@@ -137,7 +137,7 @@ inline t_type* t_polymorphic_copy_on_write_ptr<t_type, t_copier>::get()
 template <class t_type, class t_copier>
 std::auto_ptr<t_type> t_polymorphic_copy_on_write_ptr<t_type, t_copier>::release()
 {
-	if (m_body->value.get() == 0)
+	if (m_body->value.get() == NULL)
 		return std::auto_ptr<t_type>();
 	if (m_body->count > 1)
 		split();
@@ -150,7 +150,7 @@ std::auto_ptr<t_type> t_polymorphic_copy_on_write_ptr<t_type, t_copier>::release
 template <class t_type, class t_copier>
 void t_polymorphic_copy_on_write_ptr<t_type, t_copier>::reset(std::auto_ptr<t_type> value)
 {
-	if (m_body->value.get() == 0 && value.get() == 0)
+	if (m_body->value.get() == NULL && value.get() == NULL)
 		return;
 	if (m_body->count > 1)
 	{

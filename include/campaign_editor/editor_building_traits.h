@@ -17,7 +17,7 @@ t_town_building get_alternative_building(t_town_type town, t_town_building build
 // builds one, each beside random_town_has_building.
 inline bool town_has_building(t_town_type town, t_town_building building)
 {
-	return get_traits(town, building).layer_name != 0;
+	return get_traits(town, building).layer_name != NULL;
 }
 
 #endif

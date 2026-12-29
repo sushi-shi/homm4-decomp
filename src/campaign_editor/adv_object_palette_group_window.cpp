@@ -55,7 +55,7 @@ t_editor_adv_object const* t_adv_object_palette_group_window::get_selected_objec
 
 	// Chosen for the match, not proven: the end on the left.
 	if (m_windows.end() == window)
-		return 0;
+		return NULL;
 	return window->second->get_selected_object();
 }
 
@@ -86,7 +86,7 @@ void t_adv_object_palette_group_window::on_palette_inserted(t_adv_object_palette
 		bar = add_window(window.get(), palette.get_name().c_str());
 	else
 		bar = insert_window(index, window.get(), palette.get_name().c_str());
-	if (bar == 0)
+	if (bar == NULL)
 		throw std::runtime_error("");
 	try
 	{
@@ -139,7 +139,7 @@ void t_adv_object_palette_group_window::insert_palettes()
 
 		SECBar* bar = add_window(window.get(), palette.get_name().c_str(), FALSE);
 
-		if (bar == 0)
+		if (bar == NULL)
 			throw t_constructor_failure<t_adv_object_palette_group_window>("");
 		try
 		{

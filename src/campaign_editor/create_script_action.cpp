@@ -994,7 +994,7 @@ namespace
 		t_shared_ptr<t_editor_script_action> action(create_script_action(this, m_script_context, m_context,
 		                                                                k_script_no_op, m_allowed));
 
-		if (action.get() != 0)
+		if (action.get() != NULL)
 		{
 			m_actions.push_back(action);
 			try
@@ -2467,7 +2467,7 @@ namespace
 		bool has_building(t_town_type town, t_town_building building) const
 		{
 			if (town != k_town_none)
-				return get_traits(town, building).layer_name != 0;
+				return get_traits(town, building).layer_name != NULL;
 			return random_town_has_building(building);
 		}
 
@@ -2598,7 +2598,7 @@ namespace
 					AfxMessageBox(k_script_action_requires_at_least_one_stack_str.c_str(), MB_ICONEXCLAMATION);
 					pDX->Fail();
 				}
-				if (m_troops.get_stack(i) != 0)
+				if (m_troops.get_stack(i) != NULL)
 					break;
 			}
 		}
@@ -3378,7 +3378,7 @@ namespace
 	VA(0x004a1a70, 0x13f)
 	t_action_pane::t_action_pane(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
 	                             t_script_action_type type, t_action_set const& allowed)
-		: m_script_context(script_context), m_context(context), m_action(0), m_type(type), m_allowed(allowed)
+		: m_script_context(script_context), m_context(context), m_action(NULL), m_type(type), m_allowed(allowed)
 	{
 		create_dialog_template(IDD_SCRIPT_ACTION_PANE, "script_action_pane", m_template);
 		if (!CreateIndirect(m_template.get(), parent))

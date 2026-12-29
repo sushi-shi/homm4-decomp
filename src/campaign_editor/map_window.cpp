@@ -154,7 +154,7 @@ namespace
 	struct t_drag_data
 	{
 		t_drag_data()
-			: source_map(0)
+			: source_map(NULL)
 		{
 		}
 
@@ -798,13 +798,13 @@ namespace
 		try
 		{
 			result->object = read_editor_adv_object(stream, k_adv_object_source_drag, 3);
-			if (result->object.get() == 0)
+			if (result->object.get() == NULL)
 				throw t_streambuf_read_failure();
 
 			t_expansion_version_visitor visitor;
 
 			if (!visitor.is_supported(*result->object))
-				return std::auto_ptr<t_drag_data>(0);
+				return std::auto_ptr<t_drag_data>(NULL);
 			try
 			{
 				std::string name;
@@ -832,13 +832,13 @@ namespace
 		}
 		catch (t_streambuf_read_failure const&)
 		{
-			return std::auto_ptr<t_drag_data>(0);
+			return std::auto_ptr<t_drag_data>(NULL);
 		}
-		if (result->source_map == 0)
+		if (result->source_map == NULL)
 		{
 			t_editor_ownable_adv_object* ownable = dynamic_cast<t_editor_ownable_adv_object*>(result->object.get());
 
-			if (ownable != 0 && ownable->get_owner() != s_player)
+			if (ownable != NULL && ownable->get_owner() != s_player)
 				ownable->set_owner(s_player);
 		}
 		return result;
@@ -1118,9 +1118,9 @@ void map_window_details::t_internal_map_data::update_obstacle_brush_layer_map()
 {
 	t_counted_ptr<t_obstacle_brush_layer_map> layer_map;
 
-	if (s_obstacle_brush != 0)
+	if (s_obstacle_brush != NULL)
 		layer_map = s_obstacle_brush->create_layer_map(m_adventure_map, true);
-	if (layer_map.get() != 0)
+	if (layer_map.get() != NULL)
 		t_map_renderer::set_obstacle_brush_layer_map(m_adventure_map, *layer_map);
 	else
 		t_map_renderer::clear_obstacle_brush_layer_map(m_adventure_map);
@@ -1370,7 +1370,7 @@ bool t_map_window::t_impl::can_paste() const
 	std::auto_ptr<t_editor_adv_object> object(
 		paste_from_clipboard(m_window, k_adv_object_source_paste_test, s_adv_object_clipboard_format));
 
-	return object.get() != 0;
+	return object.get() != NULL;
 }
 
 // Pastes at the mouse or, if that is not on the map, beside the selected object or in the middle of
@@ -1381,7 +1381,7 @@ void t_map_window::t_impl::paste(bool at_mouse, CPoint point)
 	std::auto_ptr<t_editor_adv_object> object
 		= paste_from_clipboard(m_window, k_adv_object_source_paste_test, s_adv_object_clipboard_format);
 
-	if (object.get() == 0)
+	if (object.get() == NULL)
 		return;
 
 	t_level_map_point_2d pos;
@@ -2109,7 +2109,7 @@ inline DROPEFFECT t_map_window::t_impl::get_drop_effect(DWORD key_state) const
 	if (!m_doc_body.can_place_object(m_map_id, *m_drag_data->object,
 	                                 t_level_map_point_2d(m_drag_pos, m_renderer->get_view_level())))
 		return DROPEFFECT_NONE;
-	if ((m_drag_data->source_map == 0 && !(key_state & MK_SHIFT)) || (key_state & MK_CONTROL))
+	if ((m_drag_data->source_map == NULL && !(key_state & MK_SHIFT)) || (key_state & MK_CONTROL))
 		return DROPEFFECT_COPY;
 	return DROPEFFECT_MOVE;
 }
@@ -2128,7 +2128,7 @@ DROPEFFECT t_map_window::t_impl::on_drag_enter(COleDataObject* data_object, DWOR
 
 		data = read(buffer);
 	}
-	if (data.get() == 0)
+	if (data.get() == NULL)
 		return DROPEFFECT_NONE;
 	m_drag_data.reset(data.release());
 	m_drag_pos = get_drag_pos(t_screen_point(point.x, point.y));
@@ -2141,7 +2141,7 @@ DROPEFFECT t_map_window::t_impl::on_drag_enter(COleDataObject* data_object, DWOR
 
 inline void t_map_window::t_impl::on_drag_leave()
 {
-	if (m_drag_data.get() != 0)
+	if (m_drag_data.get() != NULL)
 	{
 		t_screen_rect rect = get_drag_rect(m_drag_pos);
 
@@ -2157,7 +2157,7 @@ inline void t_map_window::t_impl::on_drag_leave()
 VA(0x005e9ac0, 0x205)
 DROPEFFECT t_map_window::t_impl::on_drag_over(COleDataObject* data_object, DWORD key_state, CPoint point)
 {
-	if (m_drag_data.get() == 0)
+	if (m_drag_data.get() == NULL)
 		return DROPEFFECT_NONE;
 
 	t_map_point_2d pos = get_drag_pos(t_screen_point(point.x, point.y));
@@ -2187,7 +2187,7 @@ DROPEFFECT t_map_window::t_impl::on_drag_over(COleDataObject* data_object, DWORD
 VA(0x005e9cd0, 0x2c1)
 bool t_map_window::t_impl::on_drop(COleDataObject* data_object, DROPEFFECT effect, CPoint point)
 {
-	if (m_drag_data.get() == 0)
+	if (m_drag_data.get() == NULL)
 		return false;
 
 	t_screen_rect            rect = get_drag_rect(m_drag_pos);
@@ -2247,7 +2247,7 @@ namespace
 
 		int operator()(int object_id) const
 		{
-			return get_subtype<t_editor_system_adv_object>(m_adventure_map.get_editor_object(object_id)) != 0;
+			return get_subtype<t_editor_system_adv_object>(m_adventure_map.get_editor_object(object_id)) != NULL;
 		}
 
 	private:
@@ -3165,7 +3165,7 @@ void t_map_window::on_minimize()
 	if (impl.m_minimized_count++ == 0)
 	{
 		impl.m_renderer->move_view(impl.m_renderer->get_view_pos(), t_screen_point(0, 0));
-		impl.m_back_buffer = 0;
+		impl.m_back_buffer = NULL;
 	}
 	t_minimization_noticer::on_minimize();
 }
@@ -3198,7 +3198,7 @@ void t_map_window::resize_view(t_screen_point const& pos, t_screen_point const& 
 	if (size.x > 0 && size.y > 0)
 		UpdateWindow();
 	else
-		impl.m_back_buffer = 0;
+		impl.m_back_buffer = NULL;
 }
 
 VA(0x005ec6e0, 0x13)
@@ -3258,7 +3258,7 @@ void t_map_window::OnPaint()
 {
 	t_impl& impl = *m_impl;
 
-	if (impl.m_back_buffer.get() == 0)
+	if (impl.m_back_buffer.get() == NULL)
 	{
 		CPaintDC dc(this);
 
@@ -3315,7 +3315,7 @@ void t_map_window::OnPaint()
 			{
 				t_screen_rect rect = to_screen_rect(rects[i]);
 
-				if (impl.m_drag_data.get() == 0)
+				if (impl.m_drag_data.get() == NULL)
 					copy_rect(dc, memory_dc, rect);
 				else
 				{
@@ -3613,7 +3613,7 @@ void t_map_window::OnLButtonDown(UINT nFlags, CPoint point)
 				{
 					t_owned_ptr<t_level_map_point_2d> drop_pos(impl.m_info->second->remove_drop_pos());
 
-					if (drop_pos.get() != 0)
+					if (drop_pos.get() != NULL)
 						impl.move_object(object_id, *drop_pos);
 					else
 						impl.m_doc_body.remove_object(impl.m_map_id, object_id);
@@ -3842,7 +3842,7 @@ void t_map_window::OnEditCut()
 	t_editor_adv_object const* object
 		= dynamic_cast<t_editor_adv_object const*>(&impl.m_adventure_map.get_object(impl.m_selected_object_id));
 
-	if (object != 0 && copy_to_clipboard(impl.m_window, *object, s_adv_object_clipboard_format))
+	if (object != NULL && copy_to_clipboard(impl.m_window, *object, s_adv_object_clipboard_format))
 		impl.m_doc_body.remove_object(impl.m_map_id, impl.m_selected_object_id);
 }
 
@@ -3853,7 +3853,7 @@ void t_map_window::OnEditCopy()
 	t_editor_adv_object const* object
 		= dynamic_cast<t_editor_adv_object const*>(&impl.m_adventure_map.get_object(impl.m_selected_object_id));
 
-	if (object != 0)
+	if (object != NULL)
 		copy_to_clipboard(impl.m_window, *object, s_adv_object_clipboard_format);
 }
 

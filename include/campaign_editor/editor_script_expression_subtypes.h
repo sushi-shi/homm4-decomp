@@ -33,10 +33,10 @@ public:
 	t_editor_script_binary_expression(std::streambuf& stream, int version)
 	{
 		m_left_subexpression = t_subexpression::read(stream, version);
-		if (m_left_subexpression.get() == 0)
+		if (m_left_subexpression.get() == NULL)
 			throw t_failed_to_read_expression();
 		m_right_subexpression = t_subexpression::read(stream, version);
-		if (m_right_subexpression.get() == 0)
+		if (m_right_subexpression.get() == NULL)
 			throw t_failed_to_read_expression();
 	}
 	t_editor_script_binary_expression(t_editor_script_binary_expression const& other)
@@ -86,7 +86,7 @@ public:
 	t_editor_script_unary_expression(std::streambuf& stream, int version)
 	{
 		m_subexpression = t_subexpression::read(stream, version);
-		if (m_subexpression.get() == 0)
+		if (m_subexpression.get() == NULL)
 			throw t_failed_to_read_expression();
 	}
 	t_editor_script_unary_expression(t_editor_script_unary_expression const& other)

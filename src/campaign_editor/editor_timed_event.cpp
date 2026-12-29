@@ -101,7 +101,7 @@ bool read_old_timed_event(std::streambuf& stream, t_editor_timed_event& event)
 
 		std::auto_ptr<t_editor_script_action> script(read_script_action(stream));
 
-		if (script.get() == 0)
+		if (script.get() == NULL)
 			return false;
 		event.set_script(script);
 	}

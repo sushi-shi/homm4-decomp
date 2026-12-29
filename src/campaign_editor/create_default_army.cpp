@@ -149,7 +149,7 @@ std::auto_ptr<t_editor_army> create_default_army(std::string const& model_name)
 		while (true)
 		{
 			if (i >= k_town_type_count)
-				return std::auto_ptr<t_editor_army>(0);
+				return std::auto_ptr<t_editor_army>(NULL);
 			if (string_insensitive_compare(alignment, k_town_keyword[i]) == 0)
 				break;
 			i++;
@@ -161,7 +161,7 @@ std::auto_ptr<t_editor_army> create_default_army(std::string const& model_name)
 	t_factory_map::const_iterator iterator  = factories.find(model_name);
 
 	if (iterator == factories.end())
-		return std::auto_ptr<t_editor_army>(0);
+		return std::auto_ptr<t_editor_army>(NULL);
 
 	t_army_stack_factory const& factory = *iterator->second;
 

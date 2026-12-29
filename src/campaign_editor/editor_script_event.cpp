@@ -28,7 +28,7 @@ VA(0x005a7800, 0x12c)
 t_editor_script_event::t_editor_script_event(std::streambuf& stream, int version)
 {
 	m_script.reset(read_script_action(stream));
-	if (m_script.get() == 0)
+	if (m_script.get() == NULL)
 		throw t_read_failure();
 }
 
@@ -84,7 +84,7 @@ bool read_old_script_event(std::streambuf& stream, t_editor_script_event& event)
 
 		std::auto_ptr<t_editor_script_action> script(read_script_action(stream));
 
-		if (script.get() == 0)
+		if (script.get() == NULL)
 			return false;
 		event.set_script(script);
 	}

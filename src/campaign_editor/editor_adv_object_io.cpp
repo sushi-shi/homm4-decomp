@@ -100,21 +100,21 @@ static std::auto_ptr<t_editor_stationary_adv_object> read_stationary_adv_object(
 	}
 	catch (t_streambuf_read_failure const&)
 	{
-		return std::auto_ptr<t_editor_stationary_adv_object>(0);
+		return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
 	}
 
 	t_resource_cache<t_adv_object_model> model_cache = get_adv_object_model_cache(model_name);
 	t_cached_ptr<t_adv_object_model>     model = model_cache.get();
 
-	if (model.get() == 0)
-		return std::auto_ptr<t_editor_stationary_adv_object>(0);
+	if (model.get() == NULL)
+		return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
 
 	t_qualified_adv_object_type type;
 
 	if (version >= 3)
 	{
 		if (!read(stream, type))
-			return std::auto_ptr<t_editor_stationary_adv_object>(0);
+			return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
 	}
 	else
 		type = model->get_qualified_type();
@@ -140,20 +140,20 @@ static std::auto_ptr<t_editor_stationary_adv_object> read_stationary_adv_object(
 			std::auto_ptr<t_editor_stationary_adv_object> old_object = create_editor_adv_object(type, model_cache);
 
 			if (!old_object->read(stream))
-				return std::auto_ptr<t_editor_stationary_adv_object>(0);
+				return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
 
 			std::auto_ptr<t_editor_stationary_adv_object> new_object = create_editor_adv_object(model->get_qualified_type(), model_cache);
 
 			return new_object;
 		}
-		return std::auto_ptr<t_editor_stationary_adv_object>(0);
+		return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
 	}
 	else
 	{
 		std::auto_ptr<t_editor_stationary_adv_object> object = create_editor_adv_object(type, model_cache);
 
 		if (version >= 1 && !object->read(stream))
-			return std::auto_ptr<t_editor_stationary_adv_object>(0);
+			return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
 		return object;
 	}
 }
@@ -171,7 +171,7 @@ static std::auto_ptr<t_editor_army> read_army(std::streambuf& stream, int versio
 		}
 		catch (t_streambuf_read_failure const&)
 		{
-			return std::auto_ptr<t_editor_army>(0);
+			return std::auto_ptr<t_editor_army>(NULL);
 		}
 		map_adv_actor_model_name(model_name).swap(model_name);
 		return create_default_army(model_name);
@@ -180,7 +180,7 @@ static std::auto_ptr<t_editor_army> read_army(std::streambuf& stream, int versio
 	std::auto_ptr<t_editor_army> army(new t_editor_army);
 
 	if (version >= 1 && !army->read(stream))
-		return std::auto_ptr<t_editor_army>(0);
+		return std::auto_ptr<t_editor_army>(NULL);
 	return army;
 }
 
@@ -197,7 +197,7 @@ std::auto_ptr<t_editor_adv_object> read_editor_adv_object(std::streambuf& stream
                                                           t_adv_object_type_change_set& accepted_changes)
 {
 	if (version < 0 || version > k_adv_object_version)
-		return std::auto_ptr<t_editor_adv_object>(0);
+		return std::auto_ptr<t_editor_adv_object>(NULL);
 
 	int kind;
 
@@ -205,11 +205,11 @@ std::auto_ptr<t_editor_adv_object> read_editor_adv_object(std::streambuf& stream
 	{
 		kind = get<unsigned char>(stream);
 		if (kind < 0 || kind >= k_adv_object_kind_count)
-			return std::auto_ptr<t_editor_adv_object>(0);
+			return std::auto_ptr<t_editor_adv_object>(NULL);
 	}
 	catch (t_streambuf_read_failure const&)
 	{
-		return std::auto_ptr<t_editor_adv_object>(0);
+		return std::auto_ptr<t_editor_adv_object>(NULL);
 	}
 
 	std::auto_ptr<t_editor_adv_object> result;

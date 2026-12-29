@@ -60,7 +60,7 @@ namespace
 	VA(0x00562e30, 0xb3)
 	bool t_stack_writer::write(std::streambuf& stream, t_editor_army_stack const* stack)
 	{
-		if (stack == 0)
+		if (stack == NULL)
 		{
 			try
 			{
@@ -164,7 +164,7 @@ t_editor_army_troops::t_editor_army_troops(t_editor_army_troops const& other)
 	{
 		t_editor_army_stack const* const stack = other.get_stack(slot);
 
-		if (stack != 0)
+		if (stack != NULL)
 			m_stacks[slot] = stack->clone();
 	}
 }
@@ -183,7 +183,7 @@ void t_editor_army_troops::get_alignments(std::bitset<k_town_type_count>& result
 
 	for (int slot = 0; slot < k_stack_count && result.count() < k_town_type_count; ++slot)
 	{
-		if (m_stacks[slot].get() != 0)
+		if (m_stacks[slot].get() != NULL)
 			result |= getter.get_alignments(*m_stacks[slot]);
 	}
 }
@@ -193,7 +193,7 @@ bool t_editor_army_troops::is_empty() const
 {
 	for (unsigned slot = 0; slot < k_stack_count; ++slot)
 	{
-		if (m_stacks[slot].get() != 0)
+		if (m_stacks[slot].get() != NULL)
 			return false;
 	}
 	return true;
@@ -307,7 +307,7 @@ t_editor_army_troops& t_editor_army_troops::operator=(t_editor_army_troops const
 
 	for (int slot = 0; slot < k_stack_count; ++slot)
 	{
-		if (other.m_stacks[slot].get() != 0)
+		if (other.m_stacks[slot].get() != NULL)
 			stacks[slot] = other.m_stacks[slot]->clone();
 	}
 	std::copy(stacks, stacks + k_stack_count, m_stacks);
@@ -322,12 +322,12 @@ bool operator==(t_editor_army_troops const& left, t_editor_army_troops const& ri
 		t_editor_army_stack const* const left_stack = left.get_stack(slot);
 		t_editor_army_stack const* const right_stack = right.get_stack(slot);
 
-		if (left_stack != 0)
+		if (left_stack != NULL)
 		{
-			if (right_stack == 0 || !equivalent(*left_stack, *right_stack))
+			if (right_stack == NULL || !equivalent(*left_stack, *right_stack))
 				return false;
 		}
-		else if (right_stack != 0)
+		else if (right_stack != NULL)
 			return false;
 	}
 	return true;
@@ -340,12 +340,12 @@ void enumerate_hero_names(t_editor_army_troops const& troops, t_editor_hero_name
 	{
 		t_editor_army_stack const* const stack = troops.get_stack(slot);
 
-		if (stack == 0)
+		if (stack == NULL)
 			continue;
 
 		t_editor_hero const* const hero = dynamic_cast<t_editor_hero const*>(stack);
 
-		if (hero != 0)
+		if (hero != NULL)
 		{
 			std::string const& name = hero->get_name();
 
@@ -362,12 +362,12 @@ void enumerate_script_actions(t_editor_army_troops const& troops, t_editor_scrip
 	{
 		t_editor_army_stack const* const stack = troops.get_stack(slot);
 
-		if (stack == 0)
+		if (stack == NULL)
 			continue;
 
 		t_editor_scriptable_object const* const object = dynamic_cast<t_editor_scriptable_object const*>(stack);
 
-		if (object != 0)
+		if (object != NULL)
 			object->enumerate_script_actions(client);
 	}
 }
@@ -380,12 +380,12 @@ void enumerate_triggerable_event_names(t_editor_army_troops const& troops,
 	{
 		t_editor_army_stack const* const stack = troops.get_stack(slot);
 
-		if (stack == 0)
+		if (stack == NULL)
 			continue;
 
 		t_editor_scriptable_object const* const object = dynamic_cast<t_editor_scriptable_object const*>(stack);
 
-		if (object != 0)
+		if (object != NULL)
 			object->enumerate_triggerable_event_names(client);
 	}
 }
@@ -397,7 +397,7 @@ void export_text(std::ostream& stream, t_editor_army_troops const& troops)
 	{
 		t_editor_army_stack const* const stack = troops.get_stack(slot);
 
-		if (stack != 0)
+		if (stack != NULL)
 			stack->export_text(stream);
 	}
 }
@@ -409,7 +409,7 @@ bool has_text(t_editor_army_troops const& troops)
 	{
 		t_editor_army_stack const* const stack = troops.get_stack(slot);
 
-		if (stack != 0 && stack->has_text())
+		if (stack != NULL && stack->has_text())
 			return true;
 	}
 	return false;
@@ -422,7 +422,7 @@ void import_text(std::istream& stream, t_editor_army_troops& troops)
 	{
 		t_editor_army_stack* const stack = troops.get_stack(slot);
 
-		if (stack != 0)
+		if (stack != NULL)
 			stack->import_text(stream);
 	}
 }

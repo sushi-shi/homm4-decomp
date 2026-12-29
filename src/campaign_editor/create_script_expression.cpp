@@ -2278,7 +2278,7 @@ namespace
 
 	public:
 		t_expression_pane(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: m_script_context(script_context), m_context(context), m_expression(0), m_type(t_traits::default_type())
+			: m_script_context(script_context), m_context(context), m_expression(NULL), m_type(t_traits::default_type())
 		{
 			create(parent);
 		}

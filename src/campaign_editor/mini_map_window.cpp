@@ -39,13 +39,13 @@ public:
 
 	void clear()
 	{
-		if (m_document == 0)
+		if (m_document == NULL)
 			return;
 		m_renderer.reset();
 		m_document->get_body().remove_viewer(*this);
-		m_document = 0;
+		m_document = NULL;
 		m_map_id = -1;
-		m_adventure_map = 0;
+		m_adventure_map = NULL;
 		Invalidate(FALSE);
 		UpdateWindow();
 	}
@@ -68,7 +68,7 @@ public:
 	             int level);
 	void set_view_level(int level)
 	{
-		if (m_document == 0)
+		if (m_document == NULL)
 			return;
 		m_renderer->set_view_level(level);
 		UpdateWindow();
@@ -157,7 +157,7 @@ END_MESSAGE_MAP()
 
 VA(0x005fe7f0, 0x1a1)
 t_mini_map_inner_window::t_mini_map_inner_window(t_mini_map_window& window, t_mini_map_window_client& client)
-	: m_window(window), m_client(client), m_document(0), m_map_id(-1), m_adventure_map(0), m_is_dragging(false)
+	: m_window(window), m_client(client), m_document(NULL), m_map_id(-1), m_adventure_map(NULL), m_is_dragging(false)
 {
 	static CString const s_class_name = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
 
@@ -177,7 +177,7 @@ void t_mini_map_inner_window::set_map(t_campaign_doc& document, int map_id, t_sc
 	if (&document == m_document && map_id == m_map_id && level == m_renderer->get_view_level()
 	    && t_screen_rect(view_pos, view_size) == m_renderer->get_viewport_rect())
 		return;
-	if (m_document != 0)
+	if (m_document != NULL)
 		m_document->get_body().remove_viewer(*this);
 	m_document = &document;
 	m_map_id = map_id;
@@ -202,7 +202,7 @@ void t_mini_map_inner_window::OnPaint()
 	CRect    rect;
 
 	dc.GetClipBox(&rect);
-	if (m_document != 0)
+	if (m_document != NULL)
 	{
 		m_renderer->update(to_screen_rect(rect));
 
@@ -231,15 +231,15 @@ void t_mini_map_inner_window::OnSize(UINT nType, int cx, int cy)
 	if (cx > 0 && cy > 0)
 		m_back_buffer = t_shared_ptr<t_back_buffer>(new t_back_buffer(cx, cy));
 	else
-		m_back_buffer = t_shared_ptr<t_back_buffer>(0);
-	if (m_document != 0)
+		m_back_buffer = t_shared_ptr<t_back_buffer>(NULL);
+	if (m_document != NULL)
 		m_renderer->resize(t_screen_point(cx, cy));
 }
 
 VA(0x005ff1d0, 0x69)
 void t_mini_map_inner_window::OnLButtonDown(UINT nFlags, CPoint point)
 {
-	if (m_document == 0)
+	if (m_document == NULL)
 		return;
 	SetCapture();
 	m_is_dragging = true;
@@ -441,15 +441,15 @@ void t_mini_map_inner_window::on_undo()
 VA(0x005ff6c0, 0xc1)
 void t_mini_map_inner_window::update_obstacle_brush_layers()
 {
-	if (m_adventure_map == 0)
+	if (m_adventure_map == NULL)
 		return;
 
 	t_obstacle_paint_brush const*             brush = t_map_window::get_obstacle_brush();
 	t_counted_ptr<t_obstacle_brush_layer_map> layer_map;
 
-	if (brush != 0)
+	if (brush != NULL)
 		layer_map = brush->create_layer_map(*m_adventure_map, true);
-	if (layer_map.get() != 0)
+	if (layer_map.get() != NULL)
 		t_mini_map_renderer::set_obstacle_brush_layer_map(*m_adventure_map, *layer_map);
 	else
 		t_mini_map_renderer::clear_obstacle_brush_layer_map(*m_adventure_map);

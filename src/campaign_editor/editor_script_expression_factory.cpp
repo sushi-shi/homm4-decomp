@@ -16,12 +16,12 @@ std::auto_ptr<t_editor_script_numeric_expression> t_editor_script_numeric_expres
 	std::string keyword;
 
 	if (!read_string16(stream, keyword))
-		return std::auto_ptr<t_editor_script_numeric_expression>(0);
+		return std::auto_ptr<t_editor_script_numeric_expression>(NULL);
 
 	t_script_numeric_expression_type type = get_script_numeric_expression_type(keyword);
 
 	if (type < 0 || type >= k_script_numeric_expression_type_count)
-		return std::auto_ptr<t_editor_script_numeric_expression>(0);
+		return std::auto_ptr<t_editor_script_numeric_expression>(NULL);
 	return g_numeric_factories[type]->read(stream, version);
 }
 
@@ -43,12 +43,12 @@ std::auto_ptr<t_editor_script_boolean_expression> t_editor_script_boolean_expres
 	std::string keyword;
 
 	if (!read_string16(stream, keyword))
-		return std::auto_ptr<t_editor_script_boolean_expression>(0);
+		return std::auto_ptr<t_editor_script_boolean_expression>(NULL);
 
 	t_script_boolean_expression_type type = get_script_boolean_expression_type(keyword);
 
 	if (type < 0 || type >= k_script_boolean_expression_type_count)
-		return std::auto_ptr<t_editor_script_boolean_expression>(0);
+		return std::auto_ptr<t_editor_script_boolean_expression>(NULL);
 	return g_boolean_factories[type]->read(stream, version);
 }
 

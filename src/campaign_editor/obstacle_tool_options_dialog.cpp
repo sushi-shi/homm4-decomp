@@ -25,7 +25,7 @@ namespace
 
 		t_main_frame* main_frame = theApp.get_main_frame();
 
-		if (main_frame == 0)
+		if (main_frame == NULL)
 			return false;
 		return main_frame->can_paint_obstacles();
 	}
@@ -43,7 +43,7 @@ END_MESSAGE_MAP()
 
 VA(0x0060de80, 0x1e7)
 t_obstacle_tool_options_dialog::t_obstacle_tool_options_dialog(CWnd* parent)
-	: m_document(0)
+	: m_document(NULL)
 {
 	create_dialog_template(IDD_OBSTACLE_TOOL, "obstacle_tool", m_template);
 	if (!CreateIndirect(m_template.get(), parent))
@@ -54,7 +54,7 @@ VA(0x0060e1f0, 0x14c)
 t_obstacle_tool_options_dialog::~t_obstacle_tool_options_dialog()
 {
 	clear_document();
-	if (m_hWnd != 0)
+	if (m_hWnd != NULL)
 		DestroyWindow();
 }
 
@@ -72,7 +72,7 @@ void t_obstacle_tool_options_dialog::DoDataExchange(CDataExchange* pDX)
 VA(0x0060e3d0, 0x29)
 void t_obstacle_tool_options_dialog::OnDestroy()
 {
-	DestroyIcon(m_fill_button.SetIcon(0));
+	DestroyIcon(m_fill_button.SetIcon(NULL));
 	CDialog::OnDestroy();
 }
 
@@ -113,7 +113,7 @@ inline t_obstacle_paint_brush const* t_obstacle_tool_options_dialog::get_selecte
 		std::advance(brush, index);
 		return &*brush;
 	}
-	return 0;
+	return NULL;
 }
 
 VA(0x0060e5e0, 0x48)
@@ -130,7 +130,7 @@ void t_obstacle_tool_options_dialog::on_brush_selected()
 		t_map_window::set_obstacle_brush(&*brush);
 	}
 	else
-		t_map_window::set_obstacle_brush(0);
+		t_map_window::set_obstacle_brush(NULL);
 }
 
 VA(0x0060e630, 0x38)
@@ -154,7 +154,7 @@ void t_obstacle_tool_options_dialog::on_info_clicked()
 {
 	t_obstacle_paint_brush const* brush = get_selected_brush();
 
-	if (brush != 0)
+	if (brush != NULL)
 		MessageBox(brush->get_description().c_str(), brush->get_name().c_str());
 }
 
@@ -166,14 +166,14 @@ void t_obstacle_tool_options_dialog::on_brush_size_selected()
 
 inline void t_obstacle_tool_options_dialog::update_fill_button()
 {
-	if (m_fill_button.m_hWnd != 0)
+	if (m_fill_button.m_hWnd != NULL)
 		m_fill_button.EnableWindow(can_paint_obstacles());
 }
 
 VA(0x0060e740, 0x299)
 void t_obstacle_tool_options_dialog::fill_brush_box()
 {
-	if (m_brush_box.m_hWnd == 0)
+	if (m_brush_box.m_hWnd == NULL)
 		return;
 	if (g_obstacle_paint_brushes.size() == 0 || get_installed_expansion() < k_winds_of_war)
 	{
@@ -239,10 +239,10 @@ void t_obstacle_tool_options_dialog::set_brush_size(int size)
 VA(0x0060ea70, 0x77)
 void t_obstacle_tool_options_dialog::clear_document()
 {
-	if (m_document != 0)
+	if (m_document != NULL)
 	{
 		m_document->get_body().remove_viewer(*this);
-		m_document = 0;
+		m_document = NULL;
 	}
 	update_fill_button();
 }

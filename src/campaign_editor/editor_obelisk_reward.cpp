@@ -30,7 +30,7 @@ bool t_editor_obelisk_reward::read(std::streambuf& stream)
 		{
 			t_artifact_ptr const artifact(read_artifact(stream));
 
-			if (artifact.get() == 0)
+			if (artifact.get() == NULL)
 				return false;
 			m_artifact = artifact;
 			break;

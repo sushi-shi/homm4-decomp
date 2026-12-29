@@ -211,10 +211,10 @@ namespace
 		{
 			t_editor_army_troops const* garrison = m_object.get_garrison();
 
-			is_garrison_changed = garrison == 0 || !(*m_garrison == *garrison);
+			is_garrison_changed = garrison == NULL || !(*m_garrison == *garrison);
 		}
 		else
-			is_garrison_changed = m_object.get_garrison() != 0;
+			is_garrison_changed = m_object.get_garrison() != NULL;
 
 		t_player_color owner = static_cast<t_player_color>(m_owner_box.GetItemData(m_owner_box.GetCurSel()));
 		std::string    name;
@@ -240,7 +240,7 @@ namespace
 
 		t_editor_army_troops const* garrison = m_object.get_garrison();
 
-		if (garrison != 0)
+		if (garrison != NULL)
 		{
 			m_has_custom_garrison = true;
 			*m_garrison = *garrison;
@@ -309,7 +309,7 @@ namespace
 	VA(0x00533cc0, 0x27)
 	void t_general_page_base::OnDestroy()
 	{
-		m_troops_dialog.reset(0);
+		m_troops_dialog.reset(NULL);
 		CPropertyPage::OnDestroy();
 	}
 
@@ -579,17 +579,17 @@ namespace
 	VA(0x00534940, 0x67)
 	HTREEITEM t_building_tree_control::find_item(DWORD data, HTREEITEM parent) const
 	{
-		for (HTREEITEM item = GetChildItem(parent); item != 0; item = GetNextSiblingItem(item))
+		for (HTREEITEM item = GetChildItem(parent); item != NULL; item = GetNextSiblingItem(item))
 		{
 			if (GetItemData(item) == data)
 				return item;
 
 			HTREEITEM result = find_item(data, item);
 
-			if (result != 0)
+			if (result != NULL)
 				return result;
 		}
-		return 0;
+		return NULL;
 	}
 
 	inline HTREEITEM t_building_tree_control::insert_item(HTREEITEM parent, std::string const& text, DWORD data)
@@ -618,7 +618,7 @@ namespace
 		UINT      hit_flags;
 		HTREEITEM item = HitTest(point, &hit_flags);
 
-		if (item != 0 && (hit_flags & TVHT_ONITEMSTATEICON))
+		if (item != NULL && (hit_flags & TVHT_ONITEMSTATEICON))
 			select_next_state(item);
 	}
 
@@ -628,7 +628,7 @@ namespace
 		UINT      hit_flags;
 		HTREEITEM item = HitTest(point, &hit_flags);
 
-		if (item != 0 && (hit_flags & TVHT_ONITEMSTATEICON))
+		if (item != NULL && (hit_flags & TVHT_ONITEMSTATEICON))
 			select_next_state(item);
 		else
 			CTreeCtrl::OnLButtonDblClk(nFlags, point);
@@ -672,7 +672,7 @@ namespace
 	private:
 		void                             add_buildings(t_town_building base_building, HTREEITEM parent);
 		void                             clear_states(HTREEITEM parent);
-		std::auto_ptr<t_building_states> get_states() const; // 0 for the usual buildings
+		std::auto_ptr<t_building_states> get_states() const; // NULL for the usual buildings
 		void                             get_states(t_building_states& states, HTREEITEM parent) const;
 		void                             on_building_built(HTREEITEM item);
 		void                             on_building_removed(HTREEITEM item);
@@ -717,7 +717,7 @@ namespace
 
 		t_building_states const* states = m_object.get_buildings();
 
-		m_has_custom_buildings = states != 0;
+		m_has_custom_buildings = states != NULL;
 		m_has_fort = m_object.get_fort();
 		CPropertyPage::OnInitDialog();
 		add_buildings(k_building_none, TVI_ROOT);
@@ -738,9 +738,9 @@ namespace
 
 	bool are_different(t_building_states const* states, t_building_states const* other_states)
 	{
-		if ((states != 0) != (other_states != 0))
+		if ((states != NULL) != (other_states != NULL))
 			return true;
-		if (states == 0)
+		if (states == NULL)
 			return false;
 		return *states != *other_states;
 	}
@@ -759,7 +759,7 @@ namespace
 			m_changed = true;
 			m_object.set_buildings(states);
 		}
-		if (m_object.get_buildings() == 0 && m_has_fort != m_object.get_fort())
+		if (m_object.get_buildings() == NULL && m_has_fort != m_object.get_fort())
 		{
 			m_changed = true;
 			m_object.set_fort(m_has_fort);
@@ -781,7 +781,7 @@ namespace
 	{
 		HTREEITEM parent = m_building_tree.GetParentItem(item);
 
-		if (parent != 0 && m_building_tree.get_state(parent) != t_editor_town_base::k_building_built)
+		if (parent != NULL && m_building_tree.get_state(parent) != t_editor_town_base::k_building_built)
 		{
 			m_building_tree.set_state(parent, t_editor_town_base::k_building_built);
 			on_building_built(parent);
@@ -822,7 +822,7 @@ namespace
 	VA(0x00535490, 0xbb)
 	void t_building_page_base::on_building_removed(HTREEITEM item)
 	{
-		for (HTREEITEM child = m_building_tree.GetChildItem(item); child != 0; child = m_building_tree.GetNextSiblingItem(child))
+		for (HTREEITEM child = m_building_tree.GetChildItem(item); child != NULL; child = m_building_tree.GetNextSiblingItem(child))
 		{
 			if (m_building_tree.get_state(child) == t_editor_town_base::k_building_built)
 			{
@@ -859,7 +859,7 @@ namespace
 	VA(0x00535690, 0x82)
 	void t_building_page_base::clear_states(HTREEITEM parent)
 	{
-		for (HTREEITEM item = m_building_tree.GetChildItem(parent); item != 0; item = m_building_tree.GetNextSiblingItem(item))
+		for (HTREEITEM item = m_building_tree.GetChildItem(parent); item != NULL; item = m_building_tree.GetNextSiblingItem(item))
 		{
 			m_building_tree.set_state(item, t_editor_town_base::k_building_not_built);
 			clear_states(item);
@@ -882,7 +882,7 @@ namespace
 	VA(0x00535860, 0x9a)
 	void t_building_page_base::get_states(t_building_states& states, HTREEITEM parent) const
 	{
-		for (HTREEITEM item = m_building_tree.GetChildItem(parent); item != 0; item = m_building_tree.GetNextSiblingItem(item))
+		for (HTREEITEM item = m_building_tree.GetChildItem(parent); item != NULL; item = m_building_tree.GetNextSiblingItem(item))
 		{
 			int building = m_building_tree.GetItemData(item);
 
@@ -894,7 +894,7 @@ namespace
 	VA(0x00535900, 0x99)
 	void t_building_page_base::set_states(t_building_states const& states, HTREEITEM parent)
 	{
-		for (HTREEITEM item = m_building_tree.GetChildItem(parent); item != 0; item = m_building_tree.GetNextSiblingItem(item))
+		for (HTREEITEM item = m_building_tree.GetChildItem(parent); item != NULL; item = m_building_tree.GetNextSiblingItem(item))
 		{
 			int building = m_building_tree.GetItemData(item);
 
@@ -1712,7 +1712,7 @@ namespace
 		bool is_changed() const
 		{
 			return m_general_page->is_changed() || m_building_page->is_changed() || m_events_page->is_changed()
-			       || m_ai_data_page->is_changed() || (m_skills_page.get() != 0 && m_skills_page->is_changed());
+			       || m_ai_data_page->is_changed() || (m_skills_page.get() != NULL && m_skills_page->is_changed());
 		}
 
 		virtual void disable_ok_button();
@@ -1726,10 +1726,10 @@ namespace
 	private:
 		t_shared_ptr<t_general_page_base>    m_general_page;
 		t_shared_ptr<t_building_page_base>   m_building_page;
-		t_shared_ptr<t_skills_page_base>     m_skills_page; // 0 for a town without a school
+		t_shared_ptr<t_skills_page_base>     m_skills_page; // NULL for a town without a school
 		t_owned_ptr<t_events_page>           m_events_page;
 		t_owned_ptr<t_ai_data_property_page> m_ai_data_page;
-		CWnd*                                m_ok_button; // 0 without a window
+		CWnd*                                m_ok_button; // NULL without a window
 		int                                  m_ok_button_disable_count;
 	}; // SIZE(t_town_sheet_base, 0xc0)
 
@@ -1748,12 +1748,12 @@ namespace
 		  m_events_page(new t_events_page(object, context, town_type)),
 		  m_ai_data_page(
 			  new t_ai_data_property_page(object.get_ai_importance(), bound_handler(object, &t_editor_town_base::set_ai_importance))),
-		  m_ok_button(0), m_ok_button_disable_count(0)
+		  m_ok_button(NULL), m_ok_button_disable_count(0)
 	{
 		m_psh.dwFlags |= PSH_NOAPPLYNOW;
 		AddPage(m_general_page.get());
 		AddPage(m_building_page.get());
-		if (m_skills_page.get() != 0)
+		if (m_skills_page.get() != NULL)
 			AddPage(m_skills_page.get());
 		AddPage(m_events_page.get());
 		AddPage(m_ai_data_page.get());
@@ -1764,7 +1764,7 @@ namespace
 	{
 		RemovePage(m_ai_data_page.get());
 		RemovePage(m_events_page.get());
-		if (m_skills_page.get() != 0)
+		if (m_skills_page.get() != NULL)
 			RemovePage(m_skills_page.get());
 		RemovePage(m_building_page.get());
 		RemovePage(m_general_page.get());
@@ -1773,7 +1773,7 @@ namespace
 	VA(0x00537fb0, 0x13)
 	void t_town_sheet_base::OnDestroy()
 	{
-		m_ok_button = 0;
+		m_ok_button = NULL;
 		m_ok_button_disable_count = 0;
 		CPropertySheet::OnDestroy();
 	}
@@ -1806,13 +1806,13 @@ namespace
 		t_town_sheet(CWnd* parent, t_editor_town& object, t_edit_adv_object_context const& context);
 		virtual ~t_town_sheet()
 		{
-			if (m_spells_page.get() != 0)
+			if (m_spells_page.get() != NULL)
 				RemovePage(m_spells_page.get());
 		}
 
 		bool is_changed() const
 		{
-			return t_town_sheet_base::is_changed() || (m_spells_page.get() != 0 && m_spells_page->is_changed());
+			return t_town_sheet_base::is_changed() || (m_spells_page.get() != NULL && m_spells_page->is_changed());
 		}
 
 	private:
@@ -1821,7 +1821,7 @@ namespace
 		                                                       t_edit_adv_object_context const& context);
 		t_shared_ptr<t_skills_page_base>   create_skills_page(t_editor_town& object);
 
-		t_owned_ptr<t_spells_page> m_spells_page; // 0 for a town of might
+		t_owned_ptr<t_spells_page> m_spells_page; // NULL for a town of might
 	}; // SIZE(t_town_sheet, 0xc4)
 
 	VA(0x00538030, 0x122)

@@ -7,7 +7,7 @@
 VA(0x004966e0, 0xc)
 unsigned long compute_crc()
 {
-	return crc32(0, 0, 0);
+	return crc32(0, NULL, 0);
 }
 
 VA(0x004966f0, 0xd)

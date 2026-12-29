@@ -44,7 +44,7 @@ namespace
 		int count = 0;
 
 		for (int slot = 0; slot < t_editor_army_troops::k_stack_count; slot++)
-			if (troops.get_stack(slot) != 0)
+			if (troops.get_stack(slot) != NULL)
 				count++;
 		return count;
 	}

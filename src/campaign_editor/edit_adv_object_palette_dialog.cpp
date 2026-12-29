@@ -198,7 +198,7 @@ void t_edit_adv_object_palette_dialog::on_begin_drag(NMHDR* pNMHDR, LRESULT* pRe
 	std::auto_ptr<t_editor_adv_object> object = create_adv_object(
 		m_model_list.GetItemData(reinterpret_cast<NM_LISTVIEW*>(pNMHDR)->iItem));
 
-	if (object.get() != 0)
+	if (object.get() != NULL)
 	{
 		t_adv_object_data_source source(object);
 
@@ -219,7 +219,7 @@ void t_edit_adv_object_palette_dialog::OnSize(UINT nType, int cx, int cy)
 		int  y_offset = cy - m_size.cy;
 		HDWP positions = BeginDeferWindowPos(3);
 
-		if (positions == 0)
+		if (positions == NULL)
 			throw std::runtime_error("");
 		try
 		{
@@ -228,18 +228,18 @@ void t_edit_adv_object_palette_dialog::OnSize(UINT nType, int cx, int cy)
 			m_model_list.GetWindowRect(&rect);
 			ScreenToClient(&rect);
 			rect.bottom += y_offset;
-			DeferWindowPos(positions, m_model_list.m_hWnd, 0, rect.left, rect.top, rect.Width(), rect.Height(),
+			DeferWindowPos(positions, m_model_list.m_hWnd, NULL, rect.left, rect.top, rect.Width(), rect.Height(),
 			               SWP_NOZORDER);
 			m_window->GetWindowRect(&rect);
 			ScreenToClient(&rect);
 			rect.right += x_offset;
 			rect.bottom += y_offset;
-			DeferWindowPos(positions, m_window->m_hWnd, 0, rect.left, rect.top, rect.Width(), rect.Height(),
+			DeferWindowPos(positions, m_window->m_hWnd, NULL, rect.left, rect.top, rect.Width(), rect.Height(),
 			               SWP_NOZORDER);
 			m_close_button.GetWindowRect(&rect);
 			ScreenToClient(&rect);
 			rect.OffsetRect(x_offset, y_offset);
-			DeferWindowPos(positions, m_close_button.m_hWnd, 0, rect.left, rect.top, rect.Width(), rect.Height(),
+			DeferWindowPos(positions, m_close_button.m_hWnd, NULL, rect.left, rect.top, rect.Width(), rect.Height(),
 			               SWP_NOZORDER);
 			EndDeferWindowPos(positions);
 		}
@@ -268,7 +268,7 @@ void t_edit_adv_object_palette_dialog::on_model_double_clicked(NMHDR* pNMHDR, LR
 	{
 		std::auto_ptr<t_editor_adv_object> object = create_adv_object(m_model_list.GetItemData(item));
 
-		if (object.get() != 0)
+		if (object.get() != NULL)
 		{
 			int index = m_palette.get_object_count();
 

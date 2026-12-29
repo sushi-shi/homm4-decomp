@@ -45,7 +45,7 @@ namespace
 			{
 			}
 
-			return std::auto_ptr<t_editor_script_action>(0);
+			return std::auto_ptr<t_editor_script_action>(NULL);
 		}
 
 	private:
@@ -740,12 +740,12 @@ bool t_editor_script_branch_action_base::read(std::streambuf& stream, int versio
 {
 	t_owned_ptr<t_editor_script_action> true_subaction(t_editor_script_action::read(stream, version));
 
-	if (true_subaction.get() == 0)
+	if (true_subaction.get() == NULL)
 		return false;
 
 	t_owned_ptr<t_editor_script_action> false_subaction(t_editor_script_action::read(stream, version));
 
-	if (false_subaction.get() == 0)
+	if (false_subaction.get() == NULL)
 		return false;
 	m_true_subaction.swap(true_subaction);
 	m_false_subaction.swap(false_subaction);
@@ -771,7 +771,7 @@ VA(0x0059e600, 0xb5)
 t_editor_script_conditional::t_editor_script_conditional(std::streambuf& stream, int version)
 	: m_condition(t_editor_script_boolean_expression::read(stream, version))
 {
-	if (m_condition.get() == 0 || !t_editor_script_branch_action_base::read(stream, version))
+	if (m_condition.get() == NULL || !t_editor_script_branch_action_base::read(stream, version))
 		throw t_failed_to_read_script_action();
 }
 
@@ -910,7 +910,7 @@ bool t_editor_script_sequence_base::read(std::streambuf& stream, int version)
 		{
 			std::auto_ptr<t_editor_script_action> action = t_editor_script_action::read(stream, version);
 
-			if (action.get() == 0)
+			if (action.get() == NULL)
 				return false;
 			m_actions.push_back(action);
 			--count;
@@ -1119,7 +1119,7 @@ t_editor_script_artifact_action_base::t_editor_script_artifact_action_base(std::
 		while (count > 0)
 		{
 			m_artifacts.push_back(read_artifact(stream));
-			if (m_artifacts.back().get() == 0)
+			if (m_artifacts.back().get() == NULL)
 				throw t_failed_to_read_script_action();
 			--count;
 		}

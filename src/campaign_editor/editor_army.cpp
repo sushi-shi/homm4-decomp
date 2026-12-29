@@ -75,7 +75,7 @@ static t_cached_ptr<t_adv_actor_model> get_model(std::string const& name)
 {
 	t_cached_ptr<t_adv_actor_model> model = get_adv_actor_model_cache(name).get();
 
-	if (model.get() == 0)
+	if (model.get() == NULL)
 		throw std::runtime_error("");
 	return model;
 }
@@ -127,7 +127,7 @@ inline std::string get_model_name(t_editor_army_troops const& troops, t_town_typ
 	{
 		t_editor_army_stack const* stack = slot->get();
 
-		if (stack != 0)
+		if (stack != NULL)
 			return get_model_name(*stack);
 	}
 }
@@ -169,7 +169,7 @@ public:
 	t_editor_army_troops              m_troops;
 	std::string                       m_model_name;
 	t_cached_ptr<t_adv_actor_model>   m_model;
-	t_owned_ptr<t_editor_patrol_info> m_patrol_info; // 0 without a patrol
+	t_owned_ptr<t_editor_patrol_info> m_patrol_info; // NULL without a patrol
 	t_editor_army_events              m_events;
 	t_town_type                       m_boat_type; // k_town_none on land
 	t_ai_importance                   m_ai_importance;
@@ -271,7 +271,7 @@ t_editor_army::t_impl::t_impl(t_editor_army* owner, t_impl const& other)
 	  m_events(other.m_events), m_boat_type(other.m_boat_type), m_ai_importance(other.m_ai_importance),
 	  m_add_start_creatures(other.m_add_start_creatures)
 {
-	if (other.m_patrol_info.get() != 0)
+	if (other.m_patrol_info.get() != NULL)
 		m_patrol_info.reset(new t_editor_patrol_info(*other.m_patrol_info));
 }
 
@@ -540,7 +540,7 @@ bool t_editor_army::write(std::streambuf& stream) const
 		put<unsigned char>(stream, get_owner());
 		if (!impl.m_troops.write(stream))
 			return false;
-		if (impl.m_patrol_info.get() != 0)
+		if (impl.m_patrol_info.get() != NULL)
 		{
 			put(stream, true);
 			if (!::write(stream, *impl.m_patrol_info))

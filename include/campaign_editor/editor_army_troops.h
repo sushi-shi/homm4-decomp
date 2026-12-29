@@ -37,7 +37,7 @@ public:
 		return m_stacks;
 	}
 	void                       get_alignments(std::bitset<k_town_type_count>& result) const;
-	t_editor_army_stack*       get_stack(int slot) // 0 for an empty slot
+	t_editor_army_stack*       get_stack(int slot) // NULL for an empty slot
 	{
 		return m_stacks[slot].get();
 	}

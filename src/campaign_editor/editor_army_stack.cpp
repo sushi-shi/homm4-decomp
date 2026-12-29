@@ -37,7 +37,7 @@ bool t_editor_army_stack::read(std::streambuf& stream)
 		{
 			std::auto_ptr<t_editor_artifact> artifact = read_artifact(stream);
 
-			if (artifact.get() == 0)
+			if (artifact.get() == NULL)
 				return false;
 			artifacts.push_back(artifact);
 			--count;

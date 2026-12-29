@@ -70,12 +70,12 @@ public:
 	virtual void                           export_text(std::ostream& stream) const;
 	t_ai_importance                        get_ai_importance() const;
 	t_skill_set const&                     get_allowed_skills() const; // that its school may teach
-	t_building_states const*               get_buildings() const;      // 0 for the usual ones
+	t_building_states const*               get_buildings() const;      // NULL for the usual ones
 	t_editor_ownable_built_in_event const& get_built_in_event(int event) const;
 	t_continuous_event_vector const&       get_continuous_events() const;
 	virtual t_two_way_facing               get_facing() const = 0;
 	bool                                   get_fort() const;       // whether one of the usual buildings is a fort
-	t_editor_army_troops const*            get_garrison() const;   // 0 for the usual one
+	t_editor_army_troops const*            get_garrison() const;   // NULL for the usual one
 	std::string const&                     get_given_name() const; // empty if the game chooses the name
 	virtual t_editor_adv_object&           get_object();
 	virtual t_editor_adv_object const&     get_object() const;

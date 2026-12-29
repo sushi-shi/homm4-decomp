@@ -21,7 +21,7 @@ t_editor_carryover_hero::t_editor_carryover_hero(t_editor_carryover_hero const& 
 	  t_editor_abstract_scriptable_hero(other), t_editor_patroller(other), m_hero_name(other.m_hero_name),
 	  m_events(other.m_events)
 {
-	if (other.m_patrol_info.get() != 0)
+	if (other.m_patrol_info.get() != NULL)
 		m_patrol_info.reset(new t_editor_patrol_info(*other.m_patrol_info));
 }
 
@@ -207,7 +207,7 @@ bool t_editor_carryover_hero::write(std::streambuf& stream) const
 		put<unsigned char>(stream, get_owner());
 		if (!write_string16(stream, m_hero_name))
 			return false;
-		if (m_patrol_info.get() != 0)
+		if (m_patrol_info.get() != NULL)
 		{
 			put(stream, true);
 			if (!::write(stream, *m_patrol_info))

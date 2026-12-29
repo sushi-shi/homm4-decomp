@@ -486,7 +486,7 @@ namespace
 
 		m_object_count++;
 		object.get_alignments(alignments);
-		if (dynamic_cast<t_editor_town_base const*>(&object) != 0)
+		if (dynamic_cast<t_editor_town_base const*>(&object) != NULL)
 		{
 			for (int i = 0; i < alignments.size(); i++)
 				if (alignments.test(i))
@@ -616,7 +616,7 @@ namespace
 
 		m_object_count--;
 		object.get_alignments(alignments);
-		if (dynamic_cast<t_editor_town_base const*>(&object) != 0)
+		if (dynamic_cast<t_editor_town_base const*>(&object) != NULL)
 		{
 			for (int i = 0; i < alignments.size(); i++)
 				if (alignments.test(i))
@@ -846,7 +846,7 @@ namespace
 			std::auto_ptr<t_editor_adv_object> object(
 				read_editor_adv_object(stream, k_adv_object_source_file, object_version, accepted_changes));
 
-			if (object.get() == 0)
+			if (object.get() == NULL)
 				throw t_editor_adventure_map::t_load_failure();
 			objects.push_back(t_object_placement(object, pos));
 			count--;
@@ -1168,7 +1168,7 @@ inline void t_editor_adventure_map_impl::add_owner(t_editor_adv_object const& ob
 {
 	t_editor_abstract_playable_adv_object const* playable = dynamic_cast<t_editor_abstract_playable_adv_object const*>(&object);
 
-	if (playable != 0 && playable->is_playable())
+	if (playable != NULL && playable->is_playable())
 	{
 		t_player_color const owner = playable->get_owner();
 
@@ -1246,22 +1246,22 @@ void t_editor_adventure_map_impl::on_adding_object(int id)
 
 	t_editor_abstract_playable_adv_object const* playable = dynamic_cast<t_editor_abstract_playable_adv_object const*>(&object);
 
-	if (playable != 0 && playable->get_owner() != k_player_gray && playable->is_playable())
+	if (playable != NULL && playable->get_owner() != k_player_gray && playable->is_playable())
 		get_player_info(playable->get_owner()).add_object(*playable);
 
 	t_editor_hero_holder const* hero_holder = dynamic_cast<t_editor_hero_holder const*>(&object);
 
-	if (hero_holder != 0)
+	if (hero_holder != NULL)
 		enumerate_hero_names(t_hero_name_enumerator<t_hero_name_inserter>(*this), *hero_holder);
 
 	t_editor_town_base const* town = dynamic_cast<t_editor_town_base const*>(&object);
 
-	if (town != 0 && !town->get_given_name().empty())
+	if (town != NULL && !town->get_given_name().empty())
 		m_names->m_town_names->insert(town->get_given_name());
 
 	t_editor_scriptable_object const* scriptable = dynamic_cast<t_editor_scriptable_object const*>(&object);
 
-	if (scriptable != 0)
+	if (scriptable != NULL)
 	{
 		enumerate_script_variables(t_object_script_variable_enumerator<t_script_variable_name_inserter>(*this), *scriptable);
 		enumerate_triggerable_event_names(t_triggerable_event_name_enumerator<t_triggerable_event_name_inserter>(*this), *scriptable);
@@ -1269,7 +1269,7 @@ void t_editor_adventure_map_impl::on_adding_object(int id)
 
 	t_editor_deletion_marker const* marker = dynamic_cast<t_editor_deletion_marker const*>(&object);
 
-	if (marker != 0 && !marker->get_marker_name().empty())
+	if (marker != NULL && !marker->get_marker_name().empty())
 		m_names->m_deletion_marker_names->insert(marker->get_marker_name());
 }
 
@@ -1280,12 +1280,12 @@ void t_editor_adventure_map_impl::on_removing_object(int id)
 
 	t_editor_deletion_marker const* marker = dynamic_cast<t_editor_deletion_marker const*>(&object);
 
-	if (marker != 0 && !marker->get_marker_name().empty())
+	if (marker != NULL && !marker->get_marker_name().empty())
 		m_names->m_deletion_marker_names->erase(marker->get_marker_name());
 
 	t_editor_scriptable_object const* scriptable = dynamic_cast<t_editor_scriptable_object const*>(&object);
 
-	if (scriptable != 0)
+	if (scriptable != NULL)
 	{
 		enumerate_triggerable_event_names(t_triggerable_event_name_enumerator<t_triggerable_event_name_eraser>(*this), *scriptable);
 		enumerate_script_variables(t_object_script_variable_enumerator<t_script_variable_name_eraser>(*this), *scriptable);
@@ -1293,17 +1293,17 @@ void t_editor_adventure_map_impl::on_removing_object(int id)
 
 	t_editor_town_base const* town = dynamic_cast<t_editor_town_base const*>(&object);
 
-	if (town != 0 && !town->get_given_name().empty())
+	if (town != NULL && !town->get_given_name().empty())
 		m_names->m_town_names->erase(town->get_given_name());
 
 	t_editor_hero_holder const* hero_holder = dynamic_cast<t_editor_hero_holder const*>(&object);
 
-	if (hero_holder != 0)
+	if (hero_holder != NULL)
 		enumerate_hero_names(t_hero_name_enumerator<t_hero_name_eraser>(*this), *hero_holder);
 
 	t_editor_abstract_playable_adv_object const* playable = dynamic_cast<t_editor_abstract_playable_adv_object const*>(&object);
 
-	if (playable != 0 && playable->get_owner() != k_player_gray && playable->is_playable())
+	if (playable != NULL && playable->get_owner() != k_player_gray && playable->is_playable())
 		m_properties->m_players->find(playable->get_owner())->second.remove_object(*playable);
 }
 
@@ -1650,7 +1650,7 @@ void t_editor_adventure_map_impl::read_script_events(std::streambuf& stream, int
 			bool                                  is_continuous = get<unsigned char>(stream) != 0;
 			std::auto_ptr<t_editor_script_action> script(read_script_action(stream));
 
-			if (script.get() == 0)
+			if (script.get() == NULL)
 				throw t_editor_adventure_map::t_load_failure();
 			if (is_continuous)
 			{
@@ -1886,7 +1886,7 @@ void t_editor_adventure_map_impl::write_cut_scenes(std::streambuf& stream) const
 {
 	t_properties const& properties = *m_properties;
 
-	if (properties.m_prologue.get() != 0)
+	if (properties.m_prologue.get() != NULL)
 	{
 		put<bool>(stream, true);
 		if (!properties.m_prologue->write(stream))
@@ -1894,7 +1894,7 @@ void t_editor_adventure_map_impl::write_cut_scenes(std::streambuf& stream) const
 	}
 	else
 		put<bool>(stream, false);
-	if (properties.m_epilogue.get() != 0)
+	if (properties.m_epilogue.get() != NULL)
 	{
 		put<bool>(stream, true);
 		if (!properties.m_epilogue->write(stream))
@@ -2241,12 +2241,12 @@ void t_editor_adventure_map::export_text(std::ostream& stream, t_text_tag tag) c
 		write_text_tag(stream, make_text_tag("victory_condition", tag));
 		::export_text(stream, victory_condition);
 	}
-	if (properties.m_prologue.get() != 0 && properties.m_prologue->has_text())
+	if (properties.m_prologue.get() != NULL && properties.m_prologue->has_text())
 	{
 		write_text_tag(stream, make_text_tag("prologue_info", tag));
 		properties.m_prologue->export_text(stream);
 	}
-	if (properties.m_epilogue.get() != 0 && properties.m_epilogue->has_text())
+	if (properties.m_epilogue.get() != NULL && properties.m_epilogue->has_text())
 	{
 		write_text_tag(stream, make_text_tag("epilogue_info", tag));
 		properties.m_epilogue->export_text(stream);
@@ -2806,7 +2806,7 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 			read_text_tag(stream, make_text_tag("victory_condition", tag));
 			::import_text(stream).swap(*properties.m_victory_condition);
 		}
-		if (properties.m_prologue.get() != 0 && properties.m_prologue->has_text())
+		if (properties.m_prologue.get() != NULL && properties.m_prologue->has_text())
 		{
 			read_text_tag(stream, make_text_tag("prologue_info", tag));
 
@@ -2815,7 +2815,7 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 			info->import_text(stream);
 			properties.m_prologue = info;
 		}
-		if (properties.m_epilogue.get() != 0 && properties.m_epilogue->has_text())
+		if (properties.m_epilogue.get() != NULL && properties.m_epilogue->has_text())
 		{
 			read_text_tag(stream, make_text_tag("epilogue_info", tag));
 

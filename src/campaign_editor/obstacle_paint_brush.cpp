@@ -55,7 +55,7 @@ t_obstacle_paint_brush::create_layer_map(t_editor_adventure_map const& adventure
 		}
 	}
 	if (!is_changed)
-		return t_counted_ptr<t_obstacle_brush_layer_map>(0);
+		return t_counted_ptr<t_obstacle_brush_layer_map>(NULL);
 
 	// Behind the other layers everything belongs to the last one.
 	int                          total_width = 1;
@@ -192,7 +192,7 @@ bool t_obstacle_paint_brush::paint(t_map_window& window, t_editor_adventure_map&
 
 	t_counted_ptr<t_obstacle_brush_layer_map> layer_map = create_layer_map(adventure_map, false);
 
-	if (layer_map == 0)
+	if (layer_map == NULL)
 		return false;
 
 	t_isometric_map<bool>                occupied_tiles(adventure_map.get_size(), adventure_map.get_num_levels(), 1, false);

@@ -255,7 +255,7 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 
 					t_editor_ownable_adv_object* ownable = dynamic_cast<t_editor_ownable_adv_object*>(params.object.get());
 
-					if (ownable != 0)
+					if (ownable != NULL)
 					{
 						t_player_color player = window.get_player();
 

@@ -88,8 +88,8 @@ bool t_patrol_info_pane::apply()
 	t_editor_patrol_info const*         info = new_info.get();
 	t_editor_patrol_info const*         old_info = m_patroller.get_patrol_info();
 
-	if ((info != 0) != (old_info != 0) ||
-	    (info != 0 && (info->get_type() != old_info->get_type() || info->get_radius() != old_info->get_radius())))
+	if ((info != NULL) != (old_info != NULL) ||
+	    (info != NULL && (info->get_type() != old_info->get_type() || info->get_radius() != old_info->get_radius())))
 	{
 		changed = true;
 		m_patroller.set_patrol_info(new_info);
@@ -117,7 +117,7 @@ BOOL t_patrol_info_pane::OnInitDialog()
 {
 	t_editor_patrol_info const* info = m_patroller.get_patrol_info();
 
-	if (info != 0)
+	if (info != NULL)
 	{
 		m_is_custom = true;
 		m_type = info->get_type();

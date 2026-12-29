@@ -110,7 +110,7 @@ BOOL t_campaign_window::OnCmdMsg(UINT nID, int nCode, void* pExtra, AFX_CMDHANDL
 {
 	t_map_window* window = get_map_window();
 
-	return (window != 0 && window->OnCmdMsg(nID, nCode, pExtra, pHandlerInfo))
+	return (window != NULL && window->OnCmdMsg(nID, nCode, pExtra, pHandlerInfo))
 	       || CWnd::OnCmdMsg(nID, nCode, pExtra, pHandlerInfo);
 }
 
@@ -273,7 +273,7 @@ void t_single_scenario_campaign_window::OnSetFocus(CWnd* pOldWnd)
 VA(0x0048f940, 0x1f)
 void t_single_scenario_campaign_window::OnSize(UINT nType, int cx, int cy)
 {
-	if (m_map_window.get() != 0)
+	if (m_map_window.get() != NULL)
 		m_map_window->MoveWindow(0, 0, cx, cy);
 }
 
@@ -371,7 +371,7 @@ t_multi_scenario_campaign_window::t_multi_scenario_campaign_window(CWnd* parent,
                                                                    t_multi_scenario_campaign_doc_body& doc_body,
                                                                    int minimized_count)
 	: t_campaign_window(client, doc_body, minimized_count), m_doc_body(doc_body), m_campaign(doc_body.get_campaign()),
-	  m_map_id(-1), m_map_window(0)
+	  m_map_id(-1), m_map_window(NULL)
 {
 	static CString const s_class_name = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
 	CRect                rect;
@@ -426,7 +426,7 @@ void t_multi_scenario_campaign_window::select_map(int map_id)
 
 		CWnd* old_window = m_map_window;
 
-		if (old_window == 0)
+		if (old_window == NULL)
 			old_window = this;
 		if (GetFocus() == old_window)
 			window->SetFocus();
@@ -434,11 +434,11 @@ void t_multi_scenario_campaign_window::select_map(int map_id)
 	else
 	{
 		m_tab_control->SetCurSel(-1);
-		window = 0;
+		window = NULL;
 	}
 	m_map_id = map_id;
 	std::swap(m_map_window, window);
-	if (window != 0)
+	if (window != NULL)
 		window->SetWindowPos(NULL, 0, 0, 0, 0, SWP_HIDEWINDOW | SWP_NOZORDER);
 }
 
@@ -670,21 +670,21 @@ void t_multi_scenario_campaign_window::on_update_remove_scenario(CCmdUI* command
 VA(0x00490b20, 0x12)
 void t_multi_scenario_campaign_window::OnSetFocus(CWnd* pOldWnd)
 {
-	if (m_map_window != 0)
+	if (m_map_window != NULL)
 		m_map_window->SetFocus();
 }
 
 VA(0x00490b40, 0x7e)
 void t_multi_scenario_campaign_window::OnSize(UINT nType, int cx, int cy)
 {
-	if (m_tab_control.get() == 0)
+	if (m_tab_control.get() == NULL)
 		return;
 
 	int border_height = GetSystemMetrics(SM_CYBORDER);
 	int border_width = GetSystemMetrics(SM_CXBORDER);
 
 	m_tab_control->MoveWindow(border_width, border_height, cx - 2 * border_width, cy - 2 * border_height);
-	if (m_map_window != 0)
+	if (m_map_window != NULL)
 		m_map_window->MoveWindow(get_display_rect(*m_tab_control));
 }
 
@@ -927,14 +927,14 @@ BOOL t_campaign_view::PreCreateWindow(CREATESTRUCT& cs)
 VA(0x004914a0, 0x22)
 void t_campaign_view::OnSize(UINT nType, int cx, int cy)
 {
-	if (m_impl->m_window.get() != 0)
+	if (m_impl->m_window.get() != NULL)
 		m_impl->m_window->MoveWindow(0, 0, cx, cy);
 }
 
 VA(0x004914d0, 0x4f)
 BOOL t_campaign_view::OnCmdMsg(UINT nID, int nCode, void* pExtra, AFX_CMDHANDLERINFO* pHandlerInfo)
 {
-	if (m_impl->m_window.get() != 0 && m_impl->m_window->OnCmdMsg(nID, nCode, pExtra, pHandlerInfo))
+	if (m_impl->m_window.get() != NULL && m_impl->m_window->OnCmdMsg(nID, nCode, pExtra, pHandlerInfo))
 		return true;
 	return CView::OnCmdMsg(nID, nCode, pExtra, pHandlerInfo);
 }
@@ -967,7 +967,7 @@ void t_campaign_view::OnDraw(CDC* pDC)
 VA(0x004916e0, 0x12)
 void t_campaign_view::OnSetFocus(CWnd* pOldWnd)
 {
-	if (m_impl->m_window.get() != 0)
+	if (m_impl->m_window.get() != NULL)
 		m_impl->m_window->SetFocus();
 }
 

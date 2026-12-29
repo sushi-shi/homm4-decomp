@@ -80,7 +80,7 @@ t_thumbnail_cache_data::~t_thumbnail_cache_data()
 	if (--s_count == 0)
 	{
 		delete s_unused;
-		s_unused = 0;
+		s_unused = NULL;
 	}
 }
 
@@ -95,9 +95,9 @@ void t_thumbnail_cache_data::add_reference()
 VA(0x00601570, 0x58)
 t_abstract_bitmap<unsigned short>* t_thumbnail_cache_data::do_get(t_progress_handler* handler)
 {
-	if (m_bitmap.get() == 0)
+	if (m_bitmap.get() == NULL)
 	{
-		t_editor_adv_object const* object = 0;
+		t_editor_adv_object const* object = NULL;
 
 		m_get_object(object);
 		m_bitmap = create_object_thumbnail(*object, m_is_selected, m_size);

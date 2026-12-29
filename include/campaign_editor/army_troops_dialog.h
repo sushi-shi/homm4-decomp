@@ -88,13 +88,13 @@ private:
 	void fill_list();
 	void notify_client()
 	{
-		if (m_client != 0)
+		if (m_client != NULL)
 			m_client->on_troops_changed(*this, m_stacks);
 	}
 	void set_selected_stack(std::auto_ptr<t_editor_army_stack> stack);
 	void split_button_text();
 
-	t_army_troops_dialog_client*     m_client; // can be 0
+	t_army_troops_dialog_client*     m_client; // can be NULL
 	t_editor_army_troops&            m_troops;
 	t_edit_script_context_info const& m_context;
 	bool                             m_only_creatures;

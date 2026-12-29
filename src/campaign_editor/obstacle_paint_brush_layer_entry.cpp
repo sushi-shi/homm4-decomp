@@ -32,8 +32,8 @@ VA(0x0060d410, 0xaf)
 std::auto_ptr<t_editor_adv_object>
 t_obstacle_paint_brush_layer_entry::copy_object(t_obstacle_paint_brush_layer_entry const& entry)
 {
-	if (entry.m_object.get() == 0)
-		return std::auto_ptr<t_editor_adv_object>(0);
+	if (entry.m_object.get() == NULL)
+		return std::auto_ptr<t_editor_adv_object>(NULL);
 	return std::auto_ptr<t_editor_adv_object>(dynamic_cast<t_editor_adv_object*>(entry.m_object->clone().release()));
 }
 
@@ -64,7 +64,7 @@ bool t_obstacle_paint_brush_layer_entry::read(std::streambuf& stream, unsigned s
 	if (version > k_version)
 		return false;
 	m_object.reset(read_editor_adv_object(stream, source, object_version, accepted_changes).release());
-	if (m_object.get() == 0)
+	if (m_object.get() == NULL)
 		return false;
 	m_frequency = get<int>(stream);
 	return true;

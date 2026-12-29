@@ -17,11 +17,11 @@ namespace
 	template <class t_function>
 	void notify_descendants(CWnd& window, t_function function)
 	{
-		for (CWnd* child = window.GetWindow(GW_CHILD); child != 0; child = child->GetNextWindow())
+		for (CWnd* child = window.GetWindow(GW_CHILD); child != NULL; child = child->GetNextWindow())
 		{
 			t_minimization_noticer* noticer = dynamic_cast<t_minimization_noticer*>(child);
 
-			if (noticer != 0)
+			if (noticer != NULL)
 				function(*noticer);
 			notify_descendants(*child, function);
 		}

@@ -35,7 +35,7 @@ namespace
 
 		CBitmap inverse_mask;
 
-		inverse_mask.CreateBitmap(size.cx, size.cy, 1, 1, 0);
+		inverse_mask.CreateBitmap(size.cx, size.cy, 1, 1, NULL);
 
 		t_dc_selection<CBitmap> inverse_mask_selection(inverse_mask_dc, &inverse_mask);
 		CDC                     mask_dc;
@@ -44,7 +44,7 @@ namespace
 
 		CBitmap mask;
 
-		mask.CreateBitmap(size.cx, size.cy, 1, 1, 0);
+		mask.CreateBitmap(size.cx, size.cy, 1, 1, NULL);
 
 		t_dc_selection<CBitmap> mask_selection(mask_dc, &mask);
 		CDC                     result_dc;
@@ -97,12 +97,12 @@ t_portrait_control::t_portrait_control(CWnd* parent)
 	m_frame_resource = FindResource(m_frame_instance, MAKEINTRESOURCE(IDB_PORTRAIT_FRAME), RT_BITMAP);
 	load_frame();
 	{
-		CClientDC screen_dc(0);
+		CClientDC screen_dc(NULL);
 
 		m_picture.CreateCompatibleBitmap(&screen_dc, k_frame_size.x, k_frame_size.y);
 	}
 	update_picture();
-	if (!Create(0, 0, WS_VISIBLE, CRect(0, 0, 0, 0), parent, 0))
+	if (!Create(NULL, NULL, WS_VISIBLE, CRect(0, 0, 0, 0), parent, 0))
 		throw t_constructor_failure<t_portrait_control>();
 }
 
@@ -141,7 +141,7 @@ void t_portrait_control::update_picture()
 	CDC image_dc;
 
 	{
-		CClientDC screen_dc(0);
+		CClientDC screen_dc(NULL);
 
 		dc.CreateCompatibleDC(&screen_dc);
 		image_dc.CreateCompatibleDC(&screen_dc);
@@ -154,7 +154,7 @@ void t_portrait_control::update_picture()
 
 		dc.BitBlt(0, 0, k_frame_size.x, k_frame_size.y, &image_dc, 0, 0, SRCCOPY);
 	}
-	if (m_portrait != 0)
+	if (m_portrait != NULL)
 	{
 		t_mfc_dib_section<unsigned short> image(k_portrait_size.x, k_portrait_size.y);
 

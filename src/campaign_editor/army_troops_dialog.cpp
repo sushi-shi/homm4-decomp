@@ -56,7 +56,7 @@ namespace
 	VA(0x0044ed70, 0x158)
 	std::string get_description(t_editor_army_stack const* stack)
 	{
-		if (stack == 0)
+		if (stack == NULL)
 			return k_empty_slot_str;
 		return get_editor_army_stack_description(*stack);
 	}
@@ -64,7 +64,7 @@ namespace
 	bool has_stacks(t_editor_army_troops const& troops)
 	{
 		for (int slot = 0; slot < t_editor_army_troops::k_stack_count; slot++)
-			if (troops.get_stack(slot) != 0)
+			if (troops.get_stack(slot) != NULL)
 				return true;
 		return false;
 	}
@@ -132,7 +132,7 @@ t_army_troops_dialog::t_army_troops_dialog(t_army_troops_dialog_client* client, 
 VA(0x0044f400, 0x24c)
 t_army_troops_dialog::t_army_troops_dialog(UINT id, CWnd* parent, t_editor_army_troops& troops,
                                            t_edit_script_context_info const& context, bool only_creatures)
-	: m_client(0), m_troops(troops), m_context(context), m_only_creatures(only_creatures), m_listbox(*this)
+	: m_client(NULL), m_troops(troops), m_context(context), m_only_creatures(only_creatures), m_listbox(*this)
 {
 	create_dialog_template(id, "army_troops", m_template);
 	if (!CreateIndirect(m_template.get(), parent))
@@ -197,7 +197,7 @@ void t_army_troops_dialog::on_list_double_clicked()
 
 	if (index == LB_ERR)
 		return;
-	if (m_stacks.get_stack(index) != 0)
+	if (m_stacks.get_stack(index) != NULL)
 		edit_stack();
 	else
 	{
@@ -255,7 +255,7 @@ void t_army_troops_dialog::on_new_edit_clicked()
 {
 	int index = m_listbox.GetCurSel();
 
-	if (m_stacks.get_stack(index) != 0)
+	if (m_stacks.get_stack(index) != NULL)
 		edit_stack();
 	else
 	{
@@ -290,7 +290,7 @@ void t_army_troops_dialog::on_remove_all_clicked()
 {
 	for (int i = 0; i < t_editor_army_troops::k_stack_count; i++)
 	{
-		if (m_stacks.get_stack(i) != 0)
+		if (m_stacks.get_stack(i) != NULL)
 		{
 			m_stacks.release_stack(i);
 			set_item_text(m_listbox, i, k_empty_slot_str);
@@ -310,7 +310,7 @@ void t_army_troops_dialog::on_selection_changed()
 
 	if (index != LB_ERR)
 	{
-		if (m_stacks.get_stack(index) != 0)
+		if (m_stacks.get_stack(index) != NULL)
 		{
 			text = &m_edit_text;
 			m_remove_button.EnableWindow(true);
@@ -356,7 +356,7 @@ int t_army_troops_dialog::OnVKeyToItem(UINT nKey, CListBox* pListBox, UINT nInde
 	{
 		int index = m_listbox.GetCurSel();
 
-		if (index != LB_ERR && m_stacks.get_stack(index) != 0)
+		if (index != LB_ERR && m_stacks.get_stack(index) != NULL)
 		{
 			on_remove_clicked();
 			return -2; // the list box does nothing more with the key
@@ -368,7 +368,7 @@ int t_army_troops_dialog::OnVKeyToItem(UINT nKey, CListBox* pListBox, UINT nInde
 VA(0x00450480, 0x14b)
 void t_army_troops_dialog::set_selected_stack(std::auto_ptr<t_editor_army_stack> stack)
 {
-	if (stack.get() == 0)
+	if (stack.get() == NULL)
 		return;
 
 	int index = m_listbox.GetCurSel();

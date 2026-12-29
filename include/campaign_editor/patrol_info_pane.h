@@ -29,7 +29,7 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 private:
-	std::auto_ptr<t_editor_patrol_info> get_patrol_info() const; // 0 without a patrol of its own
+	std::auto_ptr<t_editor_patrol_info> get_patrol_info() const; // NULL without a patrol of its own
 	void                                enable_controls(bool enable);
 	void                                show_radius(bool show);
 	void                                update_controls();

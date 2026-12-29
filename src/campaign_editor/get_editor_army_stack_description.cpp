@@ -37,7 +37,7 @@ namespace
 	{
 		if (hero.get_level() != 0)
 			return hero.get_level();
-		if (hero.get_skills() != 0)
+		if (hero.get_skills() != NULL)
 			return compute_default_experience_level(hero.get_hero_class(), get_skills(*hero.get_skills()));
 		return 1;
 	}
@@ -47,7 +47,7 @@ namespace
 		int count = 0;
 
 		for (int slot = 0; slot < k_artifact_slot_hero_count; slot++)
-			if (hero.get_artifact(static_cast<t_artifact_slot>(slot)) != 0)
+			if (hero.get_artifact(static_cast<t_artifact_slot>(slot)) != NULL)
 				count++;
 		return count;
 	}

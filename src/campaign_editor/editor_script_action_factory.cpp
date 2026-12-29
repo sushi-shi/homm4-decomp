@@ -15,12 +15,12 @@ std::auto_ptr<t_editor_script_action> t_editor_script_action::read(std::streambu
 	std::string keyword;
 
 	if (!read_string16(stream, keyword))
-		return std::auto_ptr<t_editor_script_action>(0);
+		return std::auto_ptr<t_editor_script_action>(NULL);
 
 	t_script_action_type type = get_script_action_type(keyword);
 
 	if (type < 0 || type >= k_script_action_type_count)
-		return std::auto_ptr<t_editor_script_action>(0);
+		return std::auto_ptr<t_editor_script_action>(NULL);
 	return g_factories[type]->read(stream, version);
 }
 

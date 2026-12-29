@@ -14,7 +14,7 @@ class t_editor_adv_object_subtype_getter : public t_editor_adv_object_visitor
 public:
 	t_subtype const* get(t_editor_adv_object const& object)
 	{
-		m_object = 0;
+		m_object = NULL;
 		object.accept(*this);
 		return m_object;
 	}

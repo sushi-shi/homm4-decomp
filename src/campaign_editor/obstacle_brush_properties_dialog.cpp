@@ -44,7 +44,7 @@ END_MESSAGE_MAP()
 
 VA(0x006082a0, 0x2f3)
 t_obstacle_brush_properties_dialog::t_obstacle_brush_properties_dialog(CWnd* parent, t_obstacle_paint_brush& brush)
-	: m_layer(0), m_brush(brush), m_copy(brush)
+	: m_layer(NULL), m_brush(brush), m_copy(brush)
 {
 	m_name = m_copy.get_name().c_str();
 	m_description = m_copy.get_description().c_str();
@@ -111,7 +111,7 @@ void t_obstacle_brush_properties_dialog::OnOK()
 	name.TrimRight();
 	if (name.IsEmpty())
 	{
-		MessageBox(k_brush_not_named_error.c_str(), 0, MB_ICONERROR);
+		MessageBox(k_brush_not_named_error.c_str(), NULL, MB_ICONERROR);
 		return;
 	}
 	m_copy.set_name(std::string(m_name));
@@ -231,7 +231,7 @@ bool t_obstacle_brush_properties_dialog::save_layer()
 
 	if (fill_factor > 100 || fill_factor < 0)
 	{
-		MessageBox(k_brush_layer_fill_factor_range_error.c_str(), 0, MB_ICONERROR);
+		MessageBox(k_brush_layer_fill_factor_range_error.c_str(), NULL, MB_ICONERROR);
 		return false;
 	}
 
@@ -239,7 +239,7 @@ bool t_obstacle_brush_properties_dialog::save_layer()
 
 	if (width <= 0)
 	{
-		MessageBox(k_brush_layer_depth_range_error.c_str(), 0, MB_ICONERROR);
+		MessageBox(k_brush_layer_depth_range_error.c_str(), NULL, MB_ICONERROR);
 		return false;
 	}
 	if (width > USHRT_MAX)
@@ -255,7 +255,7 @@ bool t_obstacle_brush_properties_dialog::save_layer()
 		outer_extension = atoi(text);
 		if (outer_extension <= 0)
 		{
-			MessageBox(k_brush_layer_extend_amount_range_error.c_str(), 0, MB_ICONERROR);
+			MessageBox(k_brush_layer_extend_amount_range_error.c_str(), NULL, MB_ICONERROR);
 			return false;
 		}
 		if (outer_extension > UCHAR_MAX)

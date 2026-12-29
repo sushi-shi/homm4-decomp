@@ -17,7 +17,7 @@ t_docking_frame::t_docking_frame(CWnd* parent, char const* window_name, UINT id)
 
 	if (!Create(s_class_name, window_name, id, WS_CHILD | WS_VISIBLE | CBRS_LEFT | CBRS_TOOLTIPS | CBRS_SIZE_DYNAMIC,
 	            k_sec_bar_own_borders | k_sec_bar_gripper | k_sec_bar_close_button | k_sec_bar_expand_button,
-	            CRect(0, 0, 0, 0), parent, 0))
+	            CRect(0, 0, 0, 0), parent, NULL))
 		throw t_constructor_failure<t_docking_frame>();
 }
 
@@ -29,7 +29,7 @@ t_docking_frame::~t_docking_frame()
 VA(0x004dcff0, 0x13e)
 void t_docking_frame::set_client(t_shared_ptr<CWnd> client)
 {
-	if (client.get() != 0)
+	if (client.get() != NULL)
 	{
 		CRect rect;
 
@@ -43,7 +43,7 @@ VA(0x004dd130, 0x61)
 void t_docking_frame::OnSize(UINT nType, int cx, int cy)
 {
 	SECControlBar::OnSize(nType, cx, cy);
-	if (m_client.get() != 0)
+	if (m_client.get() != NULL)
 	{
 		CRect rect;
 

@@ -109,7 +109,7 @@ t_abstract_bitmap<unsigned short> const& t_obstacle_brush_layer_window::t_impl::
 {
 	t_picture& picture = (is_selected ? m_selected_pictures : m_pictures)[index];
 
-	if (picture.get() == 0)
+	if (picture.get() == NULL)
 	{
 		static t_screen_point const k_picture_size(k_adv_object_thumbnail_size + t_screen_point(0, k_weight_size.y));
 
@@ -123,7 +123,7 @@ t_abstract_bitmap<unsigned short> const& t_obstacle_brush_layer_window::t_impl::
 		t_mfc_dib_section<unsigned short> image(k_weight_size.x, k_weight_size.y);
 		CDC                               dc;
 
-		dc.CreateCompatibleDC(0);
+		dc.CreateCompatibleDC(NULL);
 
 		t_dc_selection<CBitmap> image_selection(dc, &image);
 		char                    text[100];
@@ -253,8 +253,8 @@ void t_obstacle_brush_layer_window::t_impl::on_change_fill_factor()
 	if (enter_number(&m_window, weight, title, k_enter_weight_text, 1, INT_MAX) && weight != entry.get_frequency())
 	{
 		entry.set_frequency(weight);
-		m_pictures[index] = 0;
-		m_selected_pictures[index] = 0;
+		m_pictures[index] = NULL;
+		m_selected_pictures[index] = NULL;
 		m_window.redraw();
 	}
 }
@@ -288,8 +288,8 @@ void t_obstacle_brush_layer_window::t_impl::replace(int index, std::auto_ptr<t_e
 		t_thumbnail_cache(add_1st_argument<t_obstacle_paint_brush_layer_entry const&, t_editor_adv_object const*&>(
 		                      function_2_handler(get_object), entry),
 		                  true, k_adv_object_thumbnail_size);
-	m_pictures[index] = 0;
-	m_selected_pictures[index] = 0;
+	m_pictures[index] = NULL;
+	m_selected_pictures[index] = NULL;
 	m_window.redraw();
 }
 

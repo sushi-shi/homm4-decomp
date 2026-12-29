@@ -301,7 +301,7 @@ public:
 		: t_editor_script_set_variable_base(stream, version)
 	{
 		m_expression = t_expression::read(stream, version);
-		if (m_expression.get() == 0)
+		if (m_expression.get() == NULL)
 			throw t_failed_to_read_script_action();
 	}
 	t_editor_script_set_variable(t_editor_script_set_variable const& other)

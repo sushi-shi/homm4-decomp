@@ -85,7 +85,7 @@ namespace
 	VA(0x005131e0, 0x149)
 	bool t_name_page::validate(CPropertySheet& sheet)
 	{
-		if (m_hWnd == 0)
+		if (m_hWnd == NULL)
 			return true;
 
 		std::string name = get_window_text(m_name_edit);
@@ -93,7 +93,7 @@ namespace
 		if (is_blank(name))
 		{
 			sheet.SetActivePage(this);
-			MessageBox(k_campaign_error_no_name_str.c_str(), 0, MB_ICONERROR);
+			MessageBox(k_campaign_error_no_name_str.c_str(), NULL, MB_ICONERROR);
 			m_name_edit.SetFocus();
 			return false;
 		}
@@ -108,10 +108,10 @@ namespace
 
 		bool validate(CPropertySheet& sheet) // shows what is wrong
 		{
-			if (m_hWnd != 0 && m_carryin_button.GetCheck() != 0 && m_carryin_campaigns.empty())
+			if (m_hWnd != NULL && m_carryin_button.GetCheck() != 0 && m_carryin_campaigns.empty())
 			{
 				sheet.SetActivePage(this);
-				MessageBox(k_campaign_error_no_carryin_names_str.c_str(), 0, MB_ICONERROR);
+				MessageBox(k_campaign_error_no_carryin_names_str.c_str(), NULL, MB_ICONERROR);
 				m_new_button.SetFocus();
 				return false;
 			}
@@ -668,7 +668,7 @@ namespace
 	VA(0x005150c0, 0x36e)
 	bool t_choose_position_page::validate(CPropertySheet& sheet)
 	{
-		if (m_hWnd == 0 || m_enable_button.GetCheck() == 0)
+		if (m_hWnd == NULL || m_enable_button.GetCheck() == 0)
 			return true;
 
 		std::string text = get_window_text(m_text_edit);
@@ -676,7 +676,7 @@ namespace
 		if (is_blank(text))
 		{
 			sheet.SetActivePage(this);
-			MessageBox(k_campaign_error_no_choice_text_str.c_str(), 0, MB_ICONERROR);
+			MessageBox(k_campaign_error_no_choice_text_str.c_str(), NULL, MB_ICONERROR);
 			m_text_edit.SetFocus();
 			return false;
 		}
@@ -690,7 +690,7 @@ namespace
 			std::string message = replace_keywords(k_campaign_error_max_human_positions_range_str, "%max",
 			                                       format_string("%d", k_max_players));
 
-			MessageBox(message.c_str(), 0, MB_ICONERROR);
+			MessageBox(message.c_str(), NULL, MB_ICONERROR);
 			m_maximum_count_edit.SetFocus();
 			return false;
 		}
@@ -709,7 +709,7 @@ namespace
 				{
 					sheet.SetActivePage(this);
 					select_item(m_player_box, color);
-					MessageBox(k_campaign_error_no_choice_portrait_str.c_str(), 0, MB_ICONERROR);
+					MessageBox(k_campaign_error_no_choice_portrait_str.c_str(), NULL, MB_ICONERROR);
 					m_portrait_spin.SetFocus();
 					return false;
 				}
@@ -718,14 +718,14 @@ namespace
 		if (count < k_minimum_choice_count)
 		{
 			sheet.SetActivePage(this);
-			MessageBox(k_campaign_error_not_enough_choices_str.c_str(), 0, MB_ICONERROR);
+			MessageBox(k_campaign_error_not_enough_choices_str.c_str(), NULL, MB_ICONERROR);
 			m_player_box.SetFocus();
 			return false;
 		}
 		if (count < maximum_count)
 		{
 			sheet.SetActivePage(this);
-			MessageBox(k_campaign_error_max_less_than_choices_str.c_str(), 0, MB_ICONERROR);
+			MessageBox(k_campaign_error_max_less_than_choices_str.c_str(), NULL, MB_ICONERROR);
 			m_player_box.SetFocus();
 			return false;
 		}
@@ -762,7 +762,7 @@ namespace
 		m_psh.dwFlags |= PSH_NOAPPLYNOW;
 		AddPage(m_name_page.get());
 		AddPage(m_carryover_page.get());
-		if (m_choose_position_page.get() != 0)
+		if (m_choose_position_page.get() != NULL)
 			AddPage(m_choose_position_page.get());
 	}
 
@@ -781,7 +781,7 @@ namespace
 		if (LOWORD(wParam) == IDOK && HIWORD(wParam) == BN_CLICKED)
 		{
 			if (!m_name_page->validate(*this) || !m_carryover_page->validate(*this)
-			    || m_choose_position_page.get() != 0 && !m_choose_position_page->validate(*this))
+			    || m_choose_position_page.get() != NULL && !m_choose_position_page->validate(*this))
 				return true;
 		}
 		return CPropertySheet::OnCommand(wParam, lParam);

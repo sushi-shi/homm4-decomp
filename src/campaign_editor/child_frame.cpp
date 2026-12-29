@@ -19,7 +19,7 @@ t_child_frame::t_child_frame(CWnd* parent, UINT id, CCreateContext* context, t_c
                              bool parent_is_minimized)
 	: m_client(&client), m_is_minimized(false), m_parent_is_minimized(parent_is_minimized)
 {
-	if (!LoadFrame(id, WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, 0, context))
+	if (!LoadFrame(id, WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, NULL, context))
 		throw t_constructor_failure<t_child_frame>();
 }
 
@@ -51,7 +51,7 @@ BOOL t_child_frame::OnCmdMsg(UINT nID, int nCode, void* pExtra, AFX_CMDHANDLERIN
 	{
 		CWnd* focus = GetFocus();
 
-		if (focus != 0 && focus->OnCmdMsg(nID, nCode, pExtra, pHandlerInfo))
+		if (focus != NULL && focus->OnCmdMsg(nID, nCode, pExtra, pHandlerInfo))
 			return TRUE;
 	}
 	return SECWorksheet::OnCmdMsg(nID, nCode, pExtra, pHandlerInfo);

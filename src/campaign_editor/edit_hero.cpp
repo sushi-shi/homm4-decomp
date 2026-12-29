@@ -60,7 +60,7 @@ namespace
 		{
 			return m_changed;
 		}
-		void on_skills_changed(t_skill_masteries const* skills) // 0: those of the class
+		void on_skills_changed(t_skill_masteries const* skills) // NULL: those of the class
 		{
 			t_hero_class actual_class = get_hero_class(m_hero_class, skills);
 
@@ -126,7 +126,7 @@ namespace
 		bool                            m_has_valid_name;
 		bool                            m_has_custom_biography;
 		bool                            m_has_valid_biography;
-		std::vector<int> const*         m_portrait_ids; // 0 for a random hero
+		std::vector<int> const*         m_portrait_ids; // NULL for a random hero
 		CComboBox                       m_hero_class_box;
 		CStatic                         m_actual_class_text;
 		CComboBox                       m_gender_box;
@@ -202,7 +202,7 @@ namespace
 			}
 		}
 		else
-			m_portrait_ids = 0;
+			m_portrait_ids = NULL;
 		m_has_custom_name = !m_hero.get_name().empty();
 		m_has_valid_name = true;
 		m_has_custom_biography = !m_hero.get_biography().empty();
@@ -412,7 +412,7 @@ namespace
 			{
 				if (m_has_custom_portrait)
 					set_custom_portrait(false);
-				m_portrait_ids = 0;
+				m_portrait_ids = NULL;
 				m_custom_portrait_button.EnableWindow(false);
 			}
 			else
@@ -567,13 +567,13 @@ namespace
 	}
 
 	VA(0x00522e20, 0x1b1)
-	std::string get_slot_text(t_artifact_slot slot, t_editor_artifact const* artifact) // 0 for an empty slot
+	std::string get_slot_text(t_artifact_slot slot, t_editor_artifact const* artifact) // NULL for an empty slot
 	{
 		std::string result;
 
 		get_artifact_slot_name(slot).swap(result);
 		result += '\t';
-		if (artifact != 0)
+		if (artifact != NULL)
 			result += artifact->get_name();
 		else
 			result += k_empty_slot_str;
@@ -613,7 +613,7 @@ namespace
 		bool has_artifacts() const;
 		bool is_left_hand_blocked() const // by a weapon for both hands
 		{
-			return m_artifacts[k_artifact_slot_right_hand].get() != 0
+			return m_artifacts[k_artifact_slot_right_hand].get() != NULL
 			       && get_slot(m_artifacts[k_artifact_slot_right_hand]->get_type()) == k_artifact_slot_both_hands;
 		}
 		void new_artifact();
@@ -681,7 +681,7 @@ namespace
 	{
 		for (int i = 0; i < k_artifact_slot_hero_count; i++)
 		{
-			if (m_artifacts[i].get() != 0)
+			if (m_artifacts[i].get() != NULL)
 				return true;
 		}
 		return false;
@@ -697,10 +697,10 @@ namespace
 		{
 			t_editor_artifact const* artifact = m_hero.get_artifact(static_cast<t_artifact_slot>(i));
 
-			if (artifact != 0)
+			if (artifact != NULL)
 				m_artifacts[i] = artifact->clone();
 			else
-				m_artifacts[i].reset(0);
+				m_artifacts[i].reset(NULL);
 		}
 		CPropertyPage::OnInitDialog();
 		read_button_texts();
@@ -735,9 +735,9 @@ namespace
 			t_editor_artifact const* old_artifact = m_hero.get_artifact(static_cast<t_artifact_slot>(i));
 			t_editor_artifact const* artifact = m_artifacts[i].get();
 
-			if ((artifact != 0) != (old_artifact != 0))
+			if ((artifact != NULL) != (old_artifact != NULL))
 				return true;
-			if (artifact != 0 && !(*artifact == *old_artifact))
+			if (artifact != NULL && !(*artifact == *old_artifact))
 				return true;
 		}
 		return false;
@@ -773,11 +773,11 @@ namespace
 	{
 		t_artifact_slot                slot = get_selected_slot();
 		t_owned_ptr<t_editor_artifact>& old_artifact = m_artifacts[slot];
-		bool one_handed_only = slot == k_artifact_slot_right_hand && m_artifacts[k_artifact_slot_left_hand].get() != 0;
+		bool one_handed_only = slot == k_artifact_slot_right_hand && m_artifacts[k_artifact_slot_left_hand].get() != NULL;
 		t_owned_ptr<t_editor_artifact> artifact(
 			create_editor_artifact(this, slot, one_handed_only, old_artifact->get_type()));
 
-		if (artifact.get() != 0 && !(*old_artifact == *artifact))
+		if (artifact.get() != NULL && !(*old_artifact == *artifact))
 		{
 			old_artifact.swap(artifact);
 			update_slot(slot);
@@ -789,10 +789,10 @@ namespace
 	{
 		t_artifact_slot slot = get_selected_slot();
 		t_owned_ptr<t_editor_artifact>& artifact = m_artifacts[slot];
-		bool one_handed_only = slot == k_artifact_slot_right_hand && m_artifacts[k_artifact_slot_left_hand].get() != 0;
+		bool one_handed_only = slot == k_artifact_slot_right_hand && m_artifacts[k_artifact_slot_left_hand].get() != NULL;
 
 		artifact = create_editor_artifact(this, slot, one_handed_only, k_artifact_none);
-		if (artifact.get() != 0)
+		if (artifact.get() != NULL)
 		{
 			update_slot(slot);
 			set_window_text(m_new_edit_button, m_edit_text);
@@ -804,7 +804,7 @@ namespace
 	VA(0x00523a90, 0x4a)
 	void t_artifacts_page::on_new_edit_clicked()
 	{
-		if (m_artifacts[get_selected_slot()].get() != 0)
+		if (m_artifacts[get_selected_slot()].get() != NULL)
 			edit_artifact();
 		else
 			new_artifact();
@@ -815,7 +815,7 @@ namespace
 	{
 		t_artifact_slot slot = get_selected_slot();
 
-		m_artifacts[slot].reset(0);
+		m_artifacts[slot].reset(NULL);
 		update_slot(slot);
 		set_window_text(m_new_edit_button, m_new_text);
 		m_remove_button.EnableWindow(false);
@@ -827,8 +827,8 @@ namespace
 	{
 		for (int i = 0; i < k_artifact_slot_hero_count; i++)
 		{
-			if (m_artifacts[i].get() != 0)
-				m_artifacts[i].reset(0);
+			if (m_artifacts[i].get() != NULL)
+				m_artifacts[i].reset(NULL);
 			update_slot(i);
 		}
 		set_window_text(m_new_edit_button, m_new_text);
@@ -846,7 +846,7 @@ namespace
 			int slot = m_slot_list.GetItemData(index);
 
 			m_new_edit_button.EnableWindow(true);
-			if (m_artifacts[slot].get() != 0)
+			if (m_artifacts[slot].get() != NULL)
 			{
 				set_window_text(m_new_edit_button, m_edit_text);
 				m_remove_button.EnableWindow(true);
@@ -869,7 +869,7 @@ namespace
 	VA(0x00523cd0, 0xfd)
 	int t_artifacts_page::OnVKeyToItem(UINT nKey, CListBox* pListBox, UINT nIndex)
 	{
-		if (nKey == VK_DELETE && m_artifacts[m_slot_list.GetItemData(nIndex)].get() != 0)
+		if (nKey == VK_DELETE && m_artifacts[m_slot_list.GetItemData(nIndex)].get() != NULL)
 		{
 			on_remove_clicked();
 			return -2;
@@ -884,7 +884,7 @@ namespace
 		{
 			t_artifact_slot slot = static_cast<t_artifact_slot>(i);
 
-			if (m_artifacts[i].get() != 0)
+			if (m_artifacts[i].get() != NULL)
 				m_hero.set_artifact(std::auto_ptr<t_editor_artifact>(m_artifacts[i].release()), slot);
 			else
 				m_hero.remove_artifact(slot);
@@ -907,7 +907,7 @@ namespace
 	class t_skills_page_client
 	{
 	public:
-		virtual void on_skills_changed(t_skill_masteries const* skills) = 0; // 0: those of the class
+		virtual void on_skills_changed(t_skill_masteries const* skills) = 0; // NULL: those of the class
 
 	protected:
 		~t_skills_page_client()
@@ -1017,9 +1017,9 @@ namespace
 		t_skill_set              get_allowed_skills() const;
 		int                      get_default_level() const;
 		t_skill_mastery          get_starting_mastery(t_skill_type skill) const;
-		t_skill_masteries const* get_custom_skills() const // 0: those of the class
+		t_skill_masteries const* get_custom_skills() const // NULL: those of the class
 		{
-			return m_has_custom_skills ? &m_masteries : 0;
+			return m_has_custom_skills ? &m_masteries : NULL;
 		}
 		int          get_primary_skill_count() const;
 		t_skill_type get_selected_skill() const;
@@ -1135,7 +1135,7 @@ namespace
 
 		t_skill_masteries const* skills = m_hero.get_skills();
 
-		if (skills != 0)
+		if (skills != NULL)
 		{
 			m_has_custom_skills = true;
 			m_masteries = *skills;
@@ -1214,8 +1214,8 @@ namespace
 		t_skill_masteries const* skills = m_hero.get_skills();
 
 		if (m_has_custom_skills)
-			return skills == 0 || *skills != m_masteries;
-		return skills != 0;
+			return skills == NULL || *skills != m_masteries;
+		return skills != NULL;
 	}
 
 	VA(0x00524c60, 0xdb)

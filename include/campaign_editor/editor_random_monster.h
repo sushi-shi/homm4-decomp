@@ -55,7 +55,7 @@ public:
 
 private:
 	t_editor_army_events              m_events;
-	t_owned_ptr<t_editor_patrol_info> m_patrol_info; // 0 without a patrol
+	t_owned_ptr<t_editor_patrol_info> m_patrol_info; // NULL without a patrol
 	int                               m_minimum_strength;
 	int                               m_maximum_strength; // 0, both, for the range of the level
 }; // SIZE(t_editor_random_monster_base, 0x4c)

@@ -26,7 +26,7 @@ typedef std::map<t_adv_object_palette*, t_shared_ptr<t_view_info> > t_view_info_
 
 // The palettes that windows show now. The map lives as long as there is a window.
 int              g_window_count = 0;
-t_view_info_map* g_view_infos = 0;
+t_view_info_map* g_view_infos = NULL;
 
 }
 
@@ -330,7 +330,7 @@ t_adv_object_palette_window::~t_adv_object_palette_window()
 	if (--g_window_count == 0)
 	{
 		delete g_view_infos;
-		g_view_infos = 0;
+		g_view_infos = NULL;
 	}
 }
 

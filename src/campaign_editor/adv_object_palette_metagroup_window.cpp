@@ -186,7 +186,7 @@ public:
 	t_editor_adv_object const* get_selected_object() const // null for none
 	{
 		if (get_selection() == -1)
-			return 0;
+			return NULL;
 		return static_cast<t_adv_object_palette_group_window*>(get_window(get_selection()))->get_selected_object();
 	}
 }; // SIZE(t_adv_object_palette_metagroup_window::t_tab_ctrl, 0x68)
@@ -351,6 +351,6 @@ VA(0x00432c30, 0x28)
 void t_adv_object_palette_metagroup_window::OnSize(UINT nType, int cx, int cy)
 {
 	CWnd::OnSize(nType, cx, cy);
-	if (m_tab_ctrl.get() != 0)
+	if (m_tab_ctrl.get() != NULL)
 		m_tab_ctrl->MoveWindow(0, 0, cx, cy);
 }

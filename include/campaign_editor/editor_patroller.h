@@ -49,7 +49,7 @@ private:
 class t_editor_patroller
 {
 public:
-	virtual t_editor_patrol_info const*         get_patrol_info() const = 0; // 0 without a patrol
+	virtual t_editor_patrol_info const*         get_patrol_info() const = 0; // NULL without a patrol
 	virtual std::auto_ptr<t_editor_patrol_info> release_patrol_info() = 0;
 	virtual void                                set_patrol_info(std::auto_ptr<t_editor_patrol_info> info) = 0;
 

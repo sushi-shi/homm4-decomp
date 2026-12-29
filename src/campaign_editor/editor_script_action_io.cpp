@@ -19,11 +19,11 @@ namespace
 		{
 			version = get<unsigned short>(stream);
 			if (version < 0 || version > k_version)
-				return std::auto_ptr<t_type>(0);
+				return std::auto_ptr<t_type>(NULL);
 		}
 		catch (t_streambuf_read_failure const&)
 		{
-			return std::auto_ptr<t_type>(0);
+			return std::auto_ptr<t_type>(NULL);
 		}
 		return t_type::read(stream, version);
 	}

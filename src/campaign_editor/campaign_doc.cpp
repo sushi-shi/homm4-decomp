@@ -137,7 +137,7 @@ namespace
 	VA(0x004618e0, 0x12a)
 	void t_internal_edit_context::add_boolean_variable_name(std::string const& name) const
 	{
-		if (m_boolean_names.get() == 0)
+		if (m_boolean_names.get() == NULL)
 			m_boolean_names.reset(new t_editor_name_set(m_campaign.get_map(m_map_id).get_boolean_variable_names()));
 		m_boolean_names->insert(name);
 	}
@@ -145,7 +145,7 @@ namespace
 	VA(0x00461a10, 0x12a)
 	void t_internal_edit_context::add_numeric_variable_name(std::string const& name) const
 	{
-		if (m_numeric_names.get() == 0)
+		if (m_numeric_names.get() == NULL)
 			m_numeric_names.reset(new t_editor_name_set(m_campaign.get_map(m_map_id).get_numeric_variable_names()));
 		m_numeric_names->insert(name);
 	}
@@ -153,7 +153,7 @@ namespace
 	VA(0x00461b40, 0x1d)
 	t_editor_name_set const& t_internal_edit_context::get_boolean_variable_names() const
 	{
-		if (m_boolean_names.get() != 0)
+		if (m_boolean_names.get() != NULL)
 			return *m_boolean_names;
 		return get_map().get_boolean_variable_names();
 	}
@@ -168,7 +168,7 @@ namespace
 	VA(0x00461b60, 0x108)
 	t_editor_name_set const& t_internal_edit_context::get_campaign_hero_names() const
 	{
-		if (m_campaign_hero_names.get() == 0)
+		if (m_campaign_hero_names.get() == NULL)
 		{
 			m_campaign_hero_names.reset(new t_editor_name_set);
 			for (int i = m_campaign.get_map_position(m_map_id); i > 0; )
@@ -198,7 +198,7 @@ namespace
 	VA(0x00461cb0, 0x1d)
 	t_editor_name_set const& t_internal_edit_context::get_numeric_variable_names() const
 	{
-		if (m_numeric_names.get() != 0)
+		if (m_numeric_names.get() != NULL)
 			return *m_numeric_names;
 		return get_map().get_numeric_variable_names();
 	}
@@ -229,7 +229,7 @@ namespace
 		{
 		}
 
-		virtual BOOL GetErrorMessage(LPTSTR text, UINT max_error, PUINT help_context = 0);
+		virtual BOOL GetErrorMessage(LPTSTR text, UINT max_error, PUINT help_context = NULL);
 		virtual std::string get_message() const = 0;
 		virtual std::string get_message(char const* file_name) const = 0;
 	};
@@ -242,7 +242,7 @@ namespace
 			strncpy(text, get_message().c_str(), max_error);
 			text[max_error - 1] = 0;
 		}
-		if (help_context != 0)
+		if (help_context != NULL)
 			*help_context = 0;
 		return TRUE;
 	}
@@ -629,7 +629,7 @@ namespace
 				continue;
 			t_editor_adv_object const& object = map.get_editor_object(id);
 
-			if (get_subtype<t_editor_system_adv_object>(object) != 0)
+			if (get_subtype<t_editor_system_adv_object>(object) != NULL)
 				continue;
 			t_footprint const& footprint = object.get_footprint();
 
@@ -691,11 +691,11 @@ namespace
 				return;
 			t_editor_army_stack const* stack = troops.get_stack(i);
 
-			if (stack != 0)
+			if (stack != NULL)
 			{
 				t_editor_creature_stack const* creatures = dynamic_cast<t_editor_creature_stack const*>(stack);
 
-				if (creatures == 0 || !is_sea_creature(creatures->get_creature_type()))
+				if (creatures == NULL || !is_sea_creature(creatures->get_creature_type()))
 					break;
 			}
 		}
@@ -705,7 +705,7 @@ namespace
 		{
 			t_editor_army_stack const* stack = troops.get_stack(i);
 
-			if (stack != 0)
+			if (stack != NULL)
 			{
 				t_town_type alignment = getter.get_alignment(*stack);
 
@@ -727,7 +727,7 @@ namespace
 
 			for (int i = 0; i < t_editor_army_troops::k_stack_count; ++i)
 			{
-				if (troops.get_stack(i) != 0)
+				if (troops.get_stack(i) != NULL)
 				{
 					army.set_boat_type(k_town_none);
 					break;
@@ -763,7 +763,7 @@ namespace
 		t_editor_adv_object const& object = source.get_editor_object(id);
 		t_editor_army const* army = dynamic_cast<t_editor_army const*>(&object);
 
-		if (army != 0)
+		if (army != NULL)
 		{
 			bool in_boat = army->get_boat_type() != k_town_none;
 			t_level_map_point_2d pos = map.get_object_pos(id);
@@ -800,7 +800,7 @@ namespace
 		t_editor_abstract_playable_adv_object const* playable =
 			dynamic_cast<t_editor_abstract_playable_adv_object const*>(object);
 
-		return playable != 0 && playable->is_playable() ? playable : 0;
+		return playable != NULL && playable->is_playable() ? playable : NULL;
 	}
 
 	inline void add_player(t_editor_adventure_map& map, t_player_color color)
@@ -823,7 +823,7 @@ namespace
 	{
 		t_editor_army* army = dynamic_cast<t_editor_army*>(object.get());
 
-		if (army != 0)
+		if (army != NULL)
 		{
 			if (is_on_water(map, pos))
 				put_in_boat(*army);
@@ -832,7 +832,7 @@ namespace
 		}
 		t_editor_abstract_playable_adv_object const* playable = get_playable(object.get());
 
-		if (playable != 0)
+		if (playable != NULL)
 			add_player(map, playable->get_owner());
 		return map.place_object(object, pos);
 	}
@@ -843,7 +843,7 @@ namespace
 		std::auto_ptr<t_editor_adv_object>           object(map.remove_object(id));
 		t_editor_abstract_playable_adv_object const* playable = get_playable(object.get());
 
-		if (playable != 0)
+		if (playable != NULL)
 			remove_player(map, playable->get_owner());
 		return object;
 	}
@@ -860,12 +860,12 @@ namespace
 	{
 		t_editor_abstract_playable_adv_object const* playable = get_playable(object.get());
 
-		if (playable != 0)
+		if (playable != NULL)
 			add_player(map, playable->get_owner());
 
 		object = map.replace_object(id, object);
 		playable = get_playable(object.get());
-		if (playable != 0)
+		if (playable != NULL)
 			remove_player(map, playable->get_owner());
 		return object;
 	}
@@ -895,7 +895,7 @@ namespace
 	{
 		char name[_MAX_FNAME];
 
-		_splitpath(path.c_str(), 0, 0, name, 0);
+		_splitpath(path.c_str(), NULL, NULL, name, NULL);
 		return name;
 	}
 
@@ -1641,7 +1641,7 @@ VA(0x00465d70, 0x24f)
 void t_campaign_doc_body::paint_obstacle_area(int map_id, t_obstacle_paint_brush const* brush, bool erase, int level,
                                               t_vector_set<t_map_point_2d> const& points)
 {
-	if (get_installed_expansion() < k_winds_of_war || brush == 0)
+	if (get_installed_expansion() < k_winds_of_war || brush == NULL)
 		return;
 	t_impl& impl = *m_impl;
 	t_editor_adventure_map& map = impl.m_campaign.get_map(map_id);
@@ -2964,7 +2964,7 @@ namespace
 	VA(0x0046ada0, 0x1f)
 	t_document_file::~t_document_file()
 	{
-		if (m_file != 0)
+		if (m_file != NULL)
 			m_document.ReleaseFile(m_file, m_abort);
 	}
 }
@@ -3375,7 +3375,7 @@ void t_campaign_doc::ReportSaveLoadException(LPCTSTR lpszPathName, CException* e
 {
 	t_file_io_failure* failure = dynamic_cast<t_file_io_failure*>(e);
 
-	if (failure != 0)
+	if (failure != NULL)
 	{
 		std::string message;
 
@@ -3389,7 +3389,7 @@ void t_campaign_doc::ReportSaveLoadException(LPCTSTR lpszPathName, CException* e
 VA(0x0046ca90, 0x339)
 void t_campaign_doc::on_file_export_text()
 {
-	if (m_campaign.get() == 0)
+	if (m_campaign.get() == NULL)
 		return;
 	std::string path;
 
@@ -3425,7 +3425,7 @@ void t_campaign_doc::on_file_export_text()
 VA(0x0046cdf0, 0x34d)
 void t_campaign_doc::on_file_import_text()
 {
-	if (m_campaign.get() == 0)
+	if (m_campaign.get() == NULL)
 		return;
 	std::string path;
 

@@ -130,7 +130,7 @@ public:
 	{
 		t_editor_scriptable_object const* scriptable_object = dynamic_cast<t_editor_scriptable_object const*>(&object);
 
-		if (scriptable_object != 0)
+		if (scriptable_object != NULL)
 		{
 			scriptable_object->enumerate_script_actions(*this);
 			scriptable_object->enumerate_script_expressions(*this);
@@ -186,7 +186,7 @@ public:
 	}
 	void on_drag_leave()
 	{
-		if (m_dragged_object.get() == 0)
+		if (m_dragged_object.get() == NULL)
 			return;
 
 		CRect rect(get_drag_rect());
@@ -707,7 +707,7 @@ DROPEFFECT t_adv_object_listing_window_base::t_impl::on_drag_enter(COleDataObjec
 		t_mfc_file_buffer  buffer(*file);
 
 		object = read_editor_adv_object(buffer, k_adv_object_source_drag, k_adv_object_version);
-		if (object.get() == 0)
+		if (object.get() == NULL)
 			return DROPEFFECT_NONE;
 		is_own_object = m_window.is_own_drag_data(buffer);
 	}
@@ -735,7 +735,7 @@ DROPEFFECT t_adv_object_listing_window_base::t_impl::on_drag_enter(COleDataObjec
 VA(0x0041e050, 0x389)
 DROPEFFECT t_adv_object_listing_window_base::t_impl::on_drag_over(COleDataObject* data_object, DWORD key_state, CPoint point)
 {
-	if (m_dragged_object.get() == 0)
+	if (m_dragged_object.get() == NULL)
 		return DROPEFFECT_NONE;
 
 	t_screen_point cell_size = m_window.get_cell_size();
@@ -1090,7 +1090,7 @@ void t_adv_object_listing_window_base::OnSize(UINT nType, int cx, int cy)
 			info.nMin = 0;
 			info.nMax = grid_size.y - 1;
 			SetScrollInfo(SB_VERT, &info);
-			if (impl.m_back_buffer.get() != 0 && pos == old_pos)
+			if (impl.m_back_buffer.get() != NULL && pos == old_pos)
 			{
 				int height = cy < old_size.y ? cy : old_size.y;
 				int width = cx < old_size.x ? cx : old_size.x;
@@ -1171,7 +1171,7 @@ void t_adv_object_listing_window_base::OnPaint()
 	{
 		t_screen_rect rect(to_screen_rect(rects[i]));
 
-		if (impl.m_dragged_object.get() == 0)
+		if (impl.m_dragged_object.get() == NULL)
 		{
 			paint_dc.BitBlt(rect.left, rect.top, rect.width(), rect.height(), &dc, rect.left, rect.top, SRCCOPY);
 			continue;
@@ -1437,7 +1437,7 @@ VA(0x004214f0, 0x19)
 t_editor_adv_object const* t_adv_object_listing_window_base::get_selected_object() const
 {
 	if (m_impl->m_selection == -1)
-		return 0;
+		return NULL;
 	return &get_adv_object(m_impl->m_selection);
 }
 
@@ -1488,7 +1488,7 @@ void t_adv_object_listing_window_base::OnEditPaste()
 	std::auto_ptr<t_editor_adv_object> object
 		= paste_from_clipboard(*this, k_adv_object_source_paste, s_clipboard_format);
 
-	if (object.get() == 0)
+	if (object.get() == NULL)
 		return;
 
 	int index;
@@ -1509,7 +1509,7 @@ void t_adv_object_listing_window_base::OnUpdateEditPaste(CCmdUI* pCmdUI)
 	std::auto_ptr<t_editor_adv_object> object
 		= paste_from_clipboard(*this, k_adv_object_source_paste_test, s_clipboard_format);
 
-	pCmdUI->Enable(object.get() != 0);
+	pCmdUI->Enable(object.get() != NULL);
 }
 
 VA(0x004218a0, 0x5)

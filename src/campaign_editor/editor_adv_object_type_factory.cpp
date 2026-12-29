@@ -45,7 +45,7 @@ struct t_major_subtype_entry : public t_factory_entry
 		std::map<int, t_factory_entry>::const_iterator entry = m_minor_subtypes.find(minor_subtype);
 
 		if (entry == m_minor_subtypes.end())
-			return 0;
+			return NULL;
 		return &entry->second;
 	}
 
@@ -53,7 +53,7 @@ struct t_major_subtype_entry : public t_factory_entry
 	{
 		t_factory_entry const* entry = find(minor_subtype);
 
-		if (entry == 0)
+		if (entry == NULL)
 			return this;
 		return entry;
 	}
@@ -75,7 +75,7 @@ struct t_type_entry : public t_factory_entry
 		std::map<int, t_major_subtype_entry>::const_iterator entry = m_major_subtypes.find(major_subtype);
 
 		if (entry == m_major_subtypes.end())
-			return 0;
+			return NULL;
 		return &entry->second;
 	}
 
@@ -100,7 +100,7 @@ struct t_type_table_reference
 		if (--m_count == 0)
 		{
 			delete m_types;
-			m_types = 0;
+			m_types = NULL;
 		}
 	}
 
@@ -179,13 +179,13 @@ t_editor_adv_object_type_entry::~t_editor_adv_object_type_entry()
 // The table is not there before the first class has entered itself.
 static t_type_entry const* find_type_entry(t_qualified_adv_object_type const& type)
 {
-	if (s_table.m_types == 0)
-		return 0;
+	if (s_table.m_types == NULL)
+		return NULL;
 
 	t_type_table::const_iterator entry = s_table.m_types->find(type.get());
 
 	if (entry == s_table.m_types->end())
-		return 0;
+		return NULL;
 	return &entry->second;
 }
 
@@ -193,13 +193,13 @@ static t_abstract_editor_adv_object_type_factory const& find_factory(t_qualified
 {
 	t_type_entry const* type_entry = find_type_entry(type);
 
-	if (type_entry == 0)
+	if (type_entry == NULL)
 		return get_default_factory();
 
 	t_factory_entry const*       entry;
 	t_major_subtype_entry const* major_entry = type_entry->find(type.major_subtype());
 
-	if (major_entry != 0)
+	if (major_entry != NULL)
 		entry = major_entry->get_entry(type.minor_subtype());
 	else
 		entry = type_entry;

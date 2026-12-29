@@ -277,10 +277,10 @@ gone (168 texts and one). Two keep their flagged line: `map_renderer` (`surface_
 texts) and `adv_object_type` (`adv_object_strings.h` for `read`, 29 and 12). In both every text that compiles leaves that one
 function and no other.
 On 29 December 2026 neither line was needed any more: other headers had changed since, and both functions are exact without them. And
-a plainer order was found for `adv_dwelling` and `adventure_frame`, which had a header in front of their own: the headers of the library
-first, then the own header, then the others in the order of the alphabet. `read` and `dig` are exact with it, and the table of the exact link
-needs 1 row for 7 in `adv_dwelling` and 4 for 9 in `adventure_ai`. In `adventure_frame` other orders give an exact `dig` as well.
-[The lead](leads.md#order-of-the-headers) asks for the other units.
+a plainer order was found for the two that had a header in front of their own. `adv_dwelling` reads the headers of the library first, then its
+own, then the others in the order of the alphabet: `read` is exact, and the table of the exact link needs 1 row for 7. (`adventure_ai` has the
+same order now, 4 rows for 9.) `adventure_frame` reads its own header first and that of its listeners behind it: `dig` is exact in both
+editions. [The lead](leads.md#order-of-the-headers) asks for the other units.
 
 **The rows of handlers have no source behind them.** The compiler makes these classes at the end of the file, in the order of their
 first use, 3 to 14 KB apart; in a table of 16 KB that is an order of chance. Read in the order of the original, their places in the

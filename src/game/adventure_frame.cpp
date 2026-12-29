@@ -1,8 +1,10 @@
 #include "precompiled.h"
 
-// Evidence: with the own header first dig() takes two of its values in the other order. With the
-// headers of the library in front of it the function is exact, and as few parts of the object stand
-// elsewhere than in the original as with any order that was tried.
+#include "adventure_frame.h"
+// Evidence: with the header of its listeners read this early dig() has the code of Complete and of
+// the Chinese edition. At its place in the alphabet two values change places.
+#include "adventure_frame_listener.h"
+
 #include <algorithm>
 #include <assert.h>
 #include <fstream>
@@ -11,11 +13,9 @@
 // it any more, but the place of the constructor of streambuf shows that it still reads the header.
 #include <strstream>
 
-#include "adventure_frame.h"
 #include "adventure_ai.h"
 #include "adventure_event_playback_base.h"
 #include "adventure_events_playback.h"
-#include "adventure_frame_listener.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "adventure_path_finder.h"

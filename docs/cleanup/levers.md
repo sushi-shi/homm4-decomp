@@ -62,9 +62,9 @@ decides the order of type information. A line that only does that holds as long 
 from time to time: on 29 December 2026 three such lines had become needless, `surface_description.h` in `map_renderer`,
 `adv_object_strings.h` in `adv_object_type` and `rect_list_cache.h` in `battlefield`. (With the first one `t_impl::dirty` of the map
 renderer was the Chinese edition's as well, 98.66 there without it, in five orders of the includes. So a few names more did stand in
-front of it: [a lead](../todos/leads.md#order-of-the-headers).) Two others stood in front of the own header of
-`adventure_frame` and `adv_dwelling`, for `dig` and `t_adv_dwelling::read`. Both functions are exact when the headers of the library come
-first, then the own header, and all others in the order of the alphabet.
+front of it: [a lead](../todos/leads.md#order-of-the-headers).) Two others stood in front of the own header of `adventure_frame` and
+`adv_dwelling`, for `dig` and `t_adv_dwelling::read`. `adventure_frame` reads its own header first again and that of its listeners behind
+it, `adv_dwelling` the header of the library, then its own and all others in the order of the alphabet. Both functions are exact so.
 
 | Include | Unit | What it gives | What is known |
 | --- | --- | --- | --- |

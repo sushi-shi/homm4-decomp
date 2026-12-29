@@ -597,7 +597,7 @@ bare number:in code	src/game/draw_adventure_tile.cpp	*+ column + 32;	The right h
 bare number:in code	src/game/draw_adventure_tile.cpp	if (light <= 16)	The light goes from 0 to 32, and this is its lower half.
 bare number:in code	src/game/draw_adventure_tile.cpp	unsigned int background_opacity = 16 - opacity;	The two opacities make 16.
 bare number:in code	src/game/draw_adventure_tile.cpp	: m_data(1024)	The first size of a list that grows.
-bare number:in code	src/game/font.cpp	?ptr = 0xf*;	A pixel of four bits that is quite opaque.
+bare number:in code	src/game/font.cpp	?pixel = 0xf*;	A pixel of four bits that is quite opaque.
 bare number:in code	src/game/get_artifact_damage_modifier.cpp	m_percentage = 100;	A percentage.
 bare number:in code	src/game/hero.cpp	int result = *	What a hero of the first level has.
 bare number:in code	src/game/hero.cpp	result += 10 * (mastery + 1);	Ten points for each step of the skill.
@@ -639,7 +639,7 @@ bare number:in code	src/game/os_file.cpp	if (result == 0xffffffff)	What SetFileP
 bare number:in code	src/game/player.cpp	result += 10;	What each building gives, as a percentage.
 bare number:in code	src/game/player.cpp	while (best_option != last && ++count <= 3)	The three best.
 bare number:in code	src/game/player.cpp	index = [34];	The column of the table above, by the ratio.
-bare number:in code	src/game/progress_bar.cpp	if (elapsed_time(m_paint_time) > 100)	A time in milliseconds.
+bare number:in code	src/game/progress_bar.cpp	if (elapsed_time(m_last_paint_time) > 100)	A time in milliseconds.
 bare number:in code	src/game/random_monster.cpp	maximum_level = 5;	More than any level of a creature.
 bare number:in code	src/game/random_monster.cpp	maximum = 5;	More than any level of a creature.
 bare number:in code	src/game/random_monster.cpp	count = (2 * experience + 3 * creature_experience - 1) / (3 * creature_experience);	Two thirds, rounded up.

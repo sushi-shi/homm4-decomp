@@ -137,8 +137,9 @@ them. It:
    `git branch source-complete-3.0 origin/source-complete-3.0`). Both
    refusals come before any generation;
 2. runs `homm4 clean --publish source-complete-3.0`, which adds the generated
-   commit on top of the local source branch (or changes nothing when it
-   already has this tree), and checks that the tip records HEAD;
+   commit on top of the local source branch, and checks that the tip records
+   HEAD. A decomp commit that changes nothing there, such as one of a tool,
+   gives a commit with the same tree: the record is what `status` reads;
 3. clones the local source branch (`--depth 1`) into
    `build/ripple/export-<time>/clone` and runs the edge's checks there;
 4. on success removes the run directory and, with `--push`, searches the

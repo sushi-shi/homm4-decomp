@@ -19,11 +19,7 @@ namespace
 	class t_built_in_event_general_page : public t_ownable_event_properties_general_page<t_script_event_properties_general_page>
 	{
 	public:
-		t_built_in_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_ownable_built_in_event& event)
-			: t_ownable_event_properties_general_page<t_script_event_properties_general_page>(
-				  IDD_OWNABLE_BUILT_IN_EVENT, "ownable_built_in_event_properties_general", sheet, event)
-		{
-		}
+		t_built_in_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_ownable_built_in_event& event);
 	};
 
 	class t_built_in_event_properties_sheet : public t_discrete_event_properties_sheet
@@ -51,11 +47,7 @@ namespace
 	class t_timed_event_general_page : public t_timed_event_properties_general_page<t_ownable_named_event_general_page>
 	{
 	public:
-		t_timed_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_ownable_timed_event& event)
-			: t_timed_event_properties_general_page<t_ownable_named_event_general_page>(
-				  IDD_OWNABLE_TIMED_EVENT, "ownable_timed_event_properties_general", sheet, event)
-		{
-		}
+		t_timed_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_ownable_timed_event& event);
 	};
 
 	class t_timed_event_properties_sheet : public t_discrete_event_properties_sheet
@@ -80,11 +72,7 @@ namespace
 	class t_triggerable_event_general_page : public t_ownable_named_event_general_page
 	{
 	public:
-		t_triggerable_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_ownable_triggerable_event& event)
-			: t_ownable_named_event_general_page(IDD_OWNABLE_TRIGGERABLE_EVENT, "ownable_triggerable_event_properties_general",
-		                                         sheet, event)
-		{
-		}
+		t_triggerable_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_ownable_triggerable_event& event);
 	};
 
 	class t_triggerable_event_properties_sheet : public t_discrete_event_properties_sheet
@@ -109,12 +97,7 @@ namespace
 	class t_continuous_event_general_page : public t_ownable_named_event_general_page
 	{
 	public:
-		t_continuous_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_ownable_continuous_event& event)
-			: t_ownable_named_event_general_page(IDD_OWNABLE_CONTINUOUS_EVENT, "ownable_continuous_event_properties_general",
-		                                         sheet, event),
-			  m_event(event), m_changed(false)
-		{
-		}
+		t_continuous_event_general_page(t_event_properties_parent_sheet& sheet, t_editor_ownable_continuous_event& event);
 
 		bool is_changed() const
 		{
@@ -170,6 +153,16 @@ namespace
 	}
 }
 
+// Evidence: each page's deleting destructor precedes the first function of its sheet.
+// The out-of-line triggerable page constructor also emits bitset<2>::_Tidy at 0x0052aee0.
+// LINK drops the constructor itself.
+t_built_in_event_general_page::t_built_in_event_general_page(t_event_properties_parent_sheet& sheet,
+                                                             t_editor_ownable_built_in_event& event)
+	: t_ownable_event_properties_general_page<t_script_event_properties_general_page>(
+		  IDD_OWNABLE_BUILT_IN_EVENT, "ownable_built_in_event_properties_general", sheet, event)
+{
+}
+
 VA(0x00528960, 0x158)
 t_built_in_event_properties_sheet::t_built_in_event_properties_sheet(CWnd* parent, t_editor_ownable_built_in_event& event,
                                                                      t_script_context script_context,
@@ -179,6 +172,13 @@ t_built_in_event_properties_sheet::t_built_in_event_properties_sheet(CWnd* paren
 {
 	AddPage(m_general_page.get());
 	add_pages();
+}
+
+t_timed_event_general_page::t_timed_event_general_page(t_event_properties_parent_sheet& sheet,
+                                                       t_editor_ownable_timed_event& event)
+	: t_timed_event_properties_general_page<t_ownable_named_event_general_page>(
+		  IDD_OWNABLE_TIMED_EVENT, "ownable_timed_event_properties_general", sheet, event)
+{
 }
 
 VA(0x00528e30, 0x15f)
@@ -192,6 +192,13 @@ t_timed_event_properties_sheet::t_timed_event_properties_sheet(CWnd* parent, t_e
 	add_pages();
 }
 
+t_triggerable_event_general_page::t_triggerable_event_general_page(t_event_properties_parent_sheet& sheet,
+                                                                   t_editor_ownable_triggerable_event& event)
+	: t_ownable_named_event_general_page(
+		  IDD_OWNABLE_TRIGGERABLE_EVENT, "ownable_triggerable_event_properties_general", sheet, event)
+{
+}
+
 VA(0x00529130, 0x132)
 t_triggerable_event_properties_sheet::t_triggerable_event_properties_sheet(CWnd* parent, t_editor_ownable_triggerable_event& event,
                                                                            t_script_context script_context,
@@ -201,6 +208,14 @@ t_triggerable_event_properties_sheet::t_triggerable_event_properties_sheet(CWnd*
 {
 	AddPage(m_general_page.get());
 	add_pages();
+}
+
+t_continuous_event_general_page::t_continuous_event_general_page(t_event_properties_parent_sheet& sheet,
+                                                                 t_editor_ownable_continuous_event& event)
+	: t_ownable_named_event_general_page(
+		  IDD_OWNABLE_CONTINUOUS_EVENT, "ownable_continuous_event_properties_general", sheet, event),
+	  m_event(event), m_changed(false)
+{
 }
 
 VA(0x00529420, 0x7b)

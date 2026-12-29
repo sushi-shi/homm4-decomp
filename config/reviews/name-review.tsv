@@ -4457,7 +4457,7 @@ constant	k_not_enough_slots	src/game/castle_window.cpp	key: not_enough_slots.cas
 constant	k_statistic_font_size	src/game/castle_window.cpp	-		
 constant	k_weekly_growth	src/game/castle_window.cpp	key: weekly_growth.castle_window		
 constant	-::k_maximum_targets	src/game/chain_lightning.cpp	-	keep	get_next_target ends the lightning after so many creatures
-constant	-::k_registration	src/game/chain_lightning.cpp	as in adv_altar	keep	registers t_chain_lightning for k_spell_chain_lightning; the proven k_registration of adv_altar and nine other units does so for theirs
+constant	-::k_registration	src/game/chain_lightning.cpp	as in adv_altar	keep	registers t_chain_lightning for k_spell_chain_lightning; the proven k_registration of adv_altar and seventeen other units does so for theirs
 constant	-::k_bitmaps	src/game/chat_window.cpp	-		
 constant	-::k_text_everyone	src/game/chat_window.cpp	key: multiplayer_chat_everyone		
 constant	-::k_text_send_to	src/game/chat_window.cpp	key: multiplayer_chat_send_to		
@@ -5079,7 +5079,7 @@ constant	k_enemy_charm_result_title	src/game/enemy_charm_result.cpp	key: enemy_c
 constant	k_enemy_diplomacy_result	src/game/enemy_charm_result.cpp	key: enemy_diplomacy_result	keep	the text "enemy_diplomacy_result", for show_enemy_charm_result
 constant	k_enemy_diplomacy_result_title	src/game/enemy_charm_result.cpp	key: enemy_diplomacy_result_title	keep	the text "enemy_diplomacy_result_title", for show_enemy_charm_result
 constant	k_text_outcome	src/game/estimate_outcome.cpp	-	keep	what the table or the number is for shows in get_outcome_text
-constant	-::k_registration	src/game/fire_ring.cpp	as in adv_altar	keep	registers t_fire_ring for k_spell_fire_ring; the proven k_registration of adv_altar and nine other units does so for theirs
+constant	-::k_registration	src/game/fire_ring.cpp	as in adv_altar	keep	registers t_fire_ring for k_spell_fire_ring; the proven k_registration of adv_altar and seventeen other units does so for theirs
 constant	-::k_armageddon_registration	src/game/fireball.cpp	-	keep	registers t_armageddon for k_spell_armageddon; the proven ones of combat_spell_single_target are named so
 constant	-::k_choking_gas_registration	src/game/fireball.cpp	-	keep	registers t_choking_gas for k_spell_choking_gas; the proven ones of combat_spell_single_target are named so
 constant	-::k_cloud_of_confusion_registration	src/game/fireball.cpp	-	keep	registers t_cloud_of_confusion for k_spell_cloud_of_confusion; the proven ones of combat_spell_single_target are named so
@@ -5342,7 +5342,7 @@ constant	-::k_view_cell_shift	src/game/map_renderer.cpp	-
 constant	-::k_view_cell_size	src/game/map_renderer.cpp	-		
 constant	k_client_cursor	src/game/martyr.cpp	key: cursor.combat.martyr_client	keep	the text "cursor.combat.martyr_client", for t_spell_martyr::t_spell_martyr and others
 constant	k_martyr_cursor	src/game/martyr.cpp	key: cursor.combat.martyr	keep	the text "cursor.combat.martyr", for t_spell_martyr::t_spell_martyr
-constant	k_registration	src/game/martyr.cpp	as in adv_altar	keep	registers t_spell_martyr for k_spell_martyr; the proven k_registration of adv_altar and nine other units does so for theirs
+constant	k_registration	src/game/martyr.cpp	as in adv_altar	keep	registers t_spell_martyr for k_spell_martyr; the proven k_registration of adv_altar and seventeen other units does so for theirs
 constant	k_text_choose_client	src/game/martyr.cpp	key: choose_client.spells	keep	the text "choose_client.spells", for t_spell_martyr::left_click
 constant	k_text_martyr_protector	src/game/martyr.cpp	key: combat_action.martyr_protector_effect	keep	the text "combat_action.martyr_protector_effect", for t_martyr_action::operator()
 constant	k_text_protect_creatures	src/game/martyr.cpp	key: protect_creatures.spells	keep	the text "protect_creatures.spells", for t_spell_martyr::mouse_move
@@ -5659,7 +5659,7 @@ constant	-::k_version_0_conversion	src/game/spell_set.cpp	-
 constant	-::k_version_0_conversion_count	src/game/spell_set.cpp	-		
 constant	-::k_version_1_conversion	src/game/spell_set.cpp	-		
 constant	-::k_version_1_conversion_count	src/game/spell_set.cpp	-		
-constant	-::k_registration	src/game/spell_sparks.cpp	as in adv_altar	keep	registers t_spell_sparks for k_spell_burning_hands; the proven k_registration of adv_altar and nine other units does so for theirs
+constant	-::k_registration	src/game/spell_sparks.cpp	as in adv_altar	keep	registers t_spell_sparks for k_spell_burning_hands; the proven k_registration of adv_altar and seventeen other units does so for theirs
 constant	k_sparks_models	src/game/spell_sparks.cpp	-	keep	the text "spells.sparks", for t_spell_sparks::cast
 constant	k_text_no_angle	src/game/spell_sparks.cpp	key: no_angle.sparks	keep	the text "no_angle.sparks", for t_spell_sparks::mouse_move
 constant	k_text_too_far	src/game/spell_sparks.cpp	key: too_far.sparks	keep	the text "too_far.sparks", for t_spell_sparks::mouse_move
@@ -5683,7 +5683,7 @@ constant	k_text_title	src/game/split_creatures_dialog.cpp	-
 constant	-::k_font_count	src/game/standard_fonts.cpp	-		
 constant	k_font_name	src/game/standard_fonts.cpp	-		
 constant	k_stationary_object_version	src/game/stationary_combat_object.cpp	-		
-constant	-::k_registration	src/game/steal_enchantment.cpp	as in adv_altar	keep	registers t_steal_enchantment for k_spell_steal_enchantment; the proven k_registration of adv_altar and nine other units does so for theirs
+constant	-::k_registration	src/game/steal_enchantment.cpp	as in adv_altar	keep	registers t_steal_enchantment for k_spell_steal_enchantment; the proven k_registration of adv_altar and seventeen other units does so for theirs
 constant	-::k_steal_all_registration	src/game/steal_enchantment.cpp	-	keep	registers t_steal_all for k_spell_steal_all_enchantments; the proven ones of combat_spell_single_target are named so
 constant	k_text_steal_enchantment	src/game/steal_enchantment.cpp	key: combat_action.steal_enchantment	keep	the text "combat_action.steal_enchantment", for t_steal_enchantment::steal
 constant	-::k_smoke_registration	src/game/summon_obstacle.cpp	-	keep	registers t_summon_smoke for k_spell_smoke; the proven ones of combat_spell_single_target are named so

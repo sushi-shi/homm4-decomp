@@ -3,7 +3,7 @@
 //
 // Evidence: the debug map has the names of the classes and functions. The two constructors
 // (0x008462f0, 0x00846850) and the destructor have all members of the combat, the constructor
-// 0x00845410 those of the creature. The names of the members are ours.
+// 0x00845410 those of the creature.
 #ifndef SIMULATED_COMBAT_H
 #define SIMULATED_COMBAT_H
 

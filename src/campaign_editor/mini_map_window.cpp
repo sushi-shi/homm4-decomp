@@ -18,18 +18,12 @@
 #include "obstacle_brush_layer_map.h"
 #include "obstacle_paint_brush.h"
 #include "shared_ptr.h"
+#include "tile_height.h"
 
 namespace
 {
 
 int const k_mini_map_size = 150;
-
-// The top of the view may stand so far above the map: high ground on its first
-// tiles is drawn there.
-//
-// Evidence: draw_terrain.h has this number, but the original does not read that header here: its
-// object has no initializer of k_tile_size.
-int const k_max_tile_height = 255;
 
 class t_mini_map_inner_window : public CWnd, public t_campaign_doc_body_viewer, public t_mini_map_renderer_client
 {

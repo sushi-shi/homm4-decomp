@@ -41,6 +41,7 @@
 #include "resource.h"
 #include "shared_ptr.h"
 #include "streambuf_operators.h"
+#include "tile_height.h"
 #include "vector_set.h"
 
 namespace
@@ -742,7 +743,6 @@ namespace
 	int const k_max_side_rise = static_cast<int>(k_tile_side * k_max_slope);
 	int const k_max_diagonal_rise = static_cast<int>(k_max_slope * k_adventure_tile_width);
 
-	int const k_max_tile_height = 255;
 	int const k_scroll_step = 32;
 
 	int const k_unlimited_elevation_distance = 4; // stands behind the numbers of the distances
@@ -827,7 +827,7 @@ namespace
 			{
 				t_screen_rect rect = result->object->get_rect();
 
-				result->offset = t_screen_point(rect.right + rect.left, rect.bottom + rect.top) / 2;
+				result->offset = t_screen_point(rect.left + rect.right, rect.top + rect.bottom) / 2;
 			}
 		}
 		catch (t_streambuf_read_failure const&)

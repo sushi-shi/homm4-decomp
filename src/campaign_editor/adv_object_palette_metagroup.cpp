@@ -223,6 +223,9 @@ void t_adv_object_palette_metagroup::move(int old_index, int new_index)
 	       *this);
 }
 
+// The expansion byte can hold values beyond the two known additions. Keep it
+// across a save. Only the group list waits for a successful read before replacing
+// the previous contents.
 VA(0x0042d5e0, 0x6e0)
 bool t_adv_object_palette_metagroup::read(std::streambuf& stream)
 {

@@ -26,8 +26,8 @@ VA(0x006000d0, 0x36)
 void t_new_map_dialog_base::OnOK()
 {
 	CDialog::OnOK();
-	m_options.m_size = m_size;
-	m_options.m_two_level = m_two_level_button.GetCheck() != 0;
+	m_options.m_size = static_cast<t_map_size>(m_size);
+	m_options.m_two_level = m_two_level_button.GetCheck() != BST_UNCHECKED;
 }
 
 VA(0x00600110, 0x11a)

@@ -16,8 +16,10 @@ namespace
 char const k_registry_section[] = "adv_object_palette";
 char const k_registry_entry[] = "bar";
 
-// Two styles of the toolkit. What they do is not known.
-DWORD const k_bar_styles = 0x11;
+// Evidence: 0x680486 stores the low two bits separately. Bit 0 selects height
+// in layout at 0x6817fe. Bit 4 makes 0x6809a0 scroll between bars at 0x68163e.
+DWORD const k_vertical_bars = 0x1;
+DWORD const k_scroll_to_bar = 0x10;
 
 }
 
@@ -26,7 +28,7 @@ t_adv_object_palette_group_window::t_adv_object_palette_group_window(CWnd*      
                                                                      t_adv_object_palette_group& group)
 	: m_group(group)
 {
-	if (!Create(parent, WS_CHILD | WS_VISIBLE | k_bar_styles))
+	if (!Create(parent, WS_CHILD | WS_VISIBLE | k_vertical_bars | k_scroll_to_bar))
 		throw t_constructor_failure<t_adv_object_palette_group_window>();
 	ModifyStyleEx(0, WS_EX_CLIENTEDGE);
 	m_font.CreateStockObject(DEFAULT_GUI_FONT);
@@ -48,12 +50,14 @@ t_adv_object_palette_group_window::~t_adv_object_palette_group_window()
 	m_group.remove_viewer(this);
 }
 
+// Chosen for the match, not proven: compare end() on the left.
+//
+// Evidence: the first operand at 0x42badf holds the end pointer.
 VA(0x0042ba90, 0x66)
 t_editor_adv_object const* t_adv_object_palette_group_window::get_selected_object() const
 {
 	t_window_map::const_iterator window = m_windows.find(get_selected_bar());
 
-	// Chosen for the match, not proven: the end on the left.
 	if (m_windows.end() == window)
 		return NULL;
 	return window->second->get_selected_object();

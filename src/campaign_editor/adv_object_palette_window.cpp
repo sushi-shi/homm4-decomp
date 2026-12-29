@@ -133,9 +133,11 @@ public:
 		return m_thumbnails[index].m_normal.get();
 	}
 
-	// Whether it is the first window.
-	// Chosen for the match, not proven: the result, which nobody uses. Without the size behind it
-	// the insertion is expanded.
+	// Chosen for the match, not proven: report the first window, just as
+	// remove_window reports the last. The constructor ignores the result.
+	//
+	// Evidence: 0x433c00 calls lower_bound and vector::insert. Returning void
+	// expands the insert. Returning the comparison directly changes the calls too.
 	bool add_window(t_window_impl* window)
 	{
 		m_windows.insert(window);

@@ -124,8 +124,8 @@ The path is the English one of GOG. You can name `heroes4.exe` in the same
 command, and then both are built. The command writes to
 `build/exact/src/campaign_editor`, and it ends with the same comparison.
 **The comparison fails at present**: nearly all functions have the machine
-code of the original, but not all of them stand at its places yet. The command
-prints how many bytes are different and exits with an error.
+code of the original, but not all of them stand where the original has them.
+The command prints how many bytes are different and exits with an error.
 
 The exact build of the editor does the same as that of the game, with
 [tables of its own](../cmake/campaign_editor): the folder of its makers was
@@ -136,7 +136,8 @@ functions lead to other equal ones, and whether the linker makes one of them
 depends on which it meets first. The functions of this table go in front of
 all others of their length, in the order of the table.
 
-Nobody changed the editor's file after the link, so there is no second one.
+Nobody changed the editor's file after the link, so the build writes no second
+one.
 
 Both builds of the editor, the usual one and the exact one, need your
 `campaign_editor.exe` as an input. The original was linked with **Objective

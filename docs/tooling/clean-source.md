@@ -2,8 +2,9 @@
 
 `source-complete-3.0` is the C++ of the game and of its campaign editor for readers who do not know the executables: ordinary source
 without the marks of the decompilation, with two builds of its own for each: the usual one, which tells LINK nothing, and the exact one,
-which ends with the [exact link](../reference/exact-link.md) and is there to give the byte-identical executable. It follows the source branch of Heroes III, from its folders to the
-names of its commands. `homm4 clean` makes it from this branch, and nobody edits it by hand: what is wrong there is put right here.
+which ends with the [exact link](../reference/exact-link.md) and is there to give the byte-identical executable. It follows the source
+branch of Heroes III, from its folders to the names of its commands. `homm4 clean` makes it from this branch, and nobody edits it by
+hand: what is wrong there is put right here.
 
 ```sh
 homm4 clean                                  # write build/clean and say what was left out

@@ -1407,6 +1407,11 @@ source = "src/campaign_editor/minimization_noticer.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "missile_type"
+source = "src/game/missile_type.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "named_event_list_dialog"
 source = "src/campaign_editor/named_event_list_dialog.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -1825,11 +1830,6 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "unit_94d50"
-source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_1fff40"
 source = "src/campaign_editor/stdafx.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 

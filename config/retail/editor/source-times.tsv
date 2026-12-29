@@ -4,16 +4,33 @@
 # The seconds follow from the same calculation as ../source-times.tsv.
 # Two seconds in 2002 give edit_hero's number. Only the November one fits
 # the build between edit_global_event and edit_linked_object.
+# adv_object_type, metatile_texture_cache and terrain have no such type information. The order of their variables
+# in .bss gives the second (docs/matching/README.md, "What .bss says"): of all seconds between the compilations before
+# and behind them, only this one puts 116 of 120, 92 of 95 and 93 of 93 variables in the order of the program. The next
+# best second gives 25, 22 and 74.
+# The seconds of these units are chosen: each is one of several between its neighbours that put the variables in the order of
+# the program (adv_object_model_cache, artifact_properties and idle_processor have only this one). Nothing else in the program
+# depends on them: abstract_stationary_adv_object adv_object_flag adv_object_model_cache adv_object_strings artifact_keyword
+# artifact_properties creature_traits disabled_check_listbox external_string hero_class_properties hero_portrait idle_processor
+# obstacle_brush_layer_window obstacle_paint_brush random_town_building_traits rock_terrain scenario_cut_scene_id
+# skill_properties spell_properties transition_calculator transitions
 unit	second	utc	number
 abstract_adv_actor	1037210551	2002-11-13 18:02:31	848419283
+abstract_stationary_adv_object	1037210564	2002-11-13 18:02:44	158713310
 abstract_tile	1037210578	2002-11-13 18:02:58	2963216650
 actor_sequence_cache	1037210582	2002-11-13 18:03:02	63827865
 adv_actor_model_cache	1037210588	2002-11-13 18:03:08	146657238
+adv_object_flag	1037210594	2002-11-13 18:03:14	767831805
 adv_object_listing_window_base	1037210600	2002-11-13 18:03:20	749821361
+adv_object_model_cache	1037210629	2002-11-13 18:03:49	87548452
 adv_object_palette	1037210631	2002-11-13 18:03:51	27417310
 adv_object_palette_metagroup_window	1037210655	2002-11-13 18:04:15	1493929508
 adv_object_palette_window	1037210663	2002-11-13 18:04:23	3085624881
+adv_object_strings	1037210665	2002-11-13 18:04:25	622718457
+adv_object_type	1037210667	2002-11-13 18:04:27	772214938
 army_troops_dialog	1037210684	2002-11-13 18:04:44	29395661
+artifact_keyword	1037210689	2002-11-13 18:04:49	328624146
+artifact_properties	1037210691	2002-11-13 18:04:51	40717580
 bad_type_dialog	1037210733	2002-11-13 18:05:33	291071304
 bitmap_group_cache	1037210736	2002-11-13 18:05:36	158112911
 campaign_doc	1040342423	2002-12-20 00:00:23	3072810352
@@ -23,6 +40,8 @@ create_default_army	1037210837	2002-11-13 18:07:17	31612673
 create_editor_artifact	1037210843	2002-11-13 18:07:23	15710444
 create_script_action	1037210859	2002-11-13 18:07:39	2212630171
 create_script_expression	1037210869	2002-11-13 18:07:49	156757585
+creature_traits	1037210881	2002-11-13 18:08:01	85463824
+disabled_check_listbox	1037210908	2002-11-13 18:08:28	43354616
 draw_adventure_tile	1037210967	2002-11-13 18:09:27	252692957
 edit_adv_object	1037210978	2002-11-13 18:09:38	2447412078
 edit_adv_object_palette_dialog	1037210986	2002-11-13 18:09:46	4768721
@@ -62,13 +81,28 @@ editor_script_action_subtypes	1037211402	2002-11-13 18:16:42	1347025501
 editor_script_expression_subtypes	1037211413	2002-11-13 18:16:53	1608014337
 enter_string	1037211446	2002-11-13 18:17:26	13275952
 expansion_version_visitor	1037211476	2002-11-13 18:17:56	1795515656
+external_string	1037211478	2002-11-13 18:17:58	3034513047
 fixed_size_control_bar	1037211486	2002-11-13 18:18:06	2427624969
 get_editor_army_stack_description	1037211506	2002-11-13 18:18:26	930312504
+hero_class_properties	1037211507	2002-11-13 18:18:27	253357664
+hero_portrait	1037211511	2002-11-13 18:18:31	1304418623
+idle_processor	1037211518	2002-11-13 18:18:38	207038635
 map_renderer	1039722621	2002-12-12 19:50:21	688410155
 map_window	1038243592	2002-11-25 16:59:52	74302002
+metatile_texture_cache	1037211574	2002-11-13 18:19:34	81984371
 mini_map_renderer	1037211589	2002-11-13 18:19:49	306211998
 mini_map_window	1038243601	2002-11-25 17:00:01	3131331463
 object_thumbnail_cache	1037211647	2002-11-13 18:20:47	91757453
+obstacle_brush_layer_window	1037211659	2002-11-13 18:20:59	313456035
+obstacle_paint_brush	1037211668	2002-11-13 18:21:08	391331664
+random_town_building_traits	1037211701	2002-11-13 18:21:41	643015500
+rock_terrain	1037211720	2002-11-13 18:22:00	398810292
+scenario_cut_scene_id	1037211739	2002-11-13 18:22:19	3274927703
 select_skill	1037211794	2002-11-13 18:23:14	720025175
 select_spell	1037211814	2002-11-13 18:23:34	2894919740
+skill_properties	1037211820	2002-11-13 18:23:40	237993135
+spell_properties	1037211827	2002-11-13 18:23:47	66993340
+terrain	1037211859	2002-11-13 18:24:19	2941929697
 terrain_tool_options_dialog	1037211866	2002-11-13 18:24:26	238237455
+transition_calculator	1037211880	2002-11-13 18:24:40	2273922201
+transitions	1037211887	2002-11-13 18:24:47	199143698

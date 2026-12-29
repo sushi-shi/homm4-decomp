@@ -49,7 +49,10 @@ Four more files now come from the game. Compare the addresses of their data and 
   the initializer fits at `0x0044e730`. Its position between `ai_data_property_page` and `animation` supports this file
   without proving its name.
 
-Nine objects named `unit_<rva>` still have just this initializer in the image. All 32 bytes agree with the
+`missile_type` stands between `minimization_noticer` and `named_event_list_dialog` (`0x005fff40`) with the same
+initializer and nothing else in the code. Its table of keywords, from "armageddon" to "thorn", is at `0x00810008`.
+
+Eight objects named `unit_<rva>` still have just this initializer in the image. All 32 bytes agree with the
 one at `0x00637940` in `stdafx`, allowing for the distance of the call to `atexit`.
 They share the guard at `0x0085afe0` and the exit function at `0x00555d40`. Each has
 its own entry in the initializer table. The manifest compiles the single include in

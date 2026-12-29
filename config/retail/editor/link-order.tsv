@@ -251,7 +251,7 @@ mfc_file_buffer	0x1fa970	-	ours
 mini_map_renderer	0x1faf50	-	name
 mini_map_window	0x1fe7b0	-	class
 minimization_noticer	0x1ffd50	-	ours
-unit_1fff40	0x1fff40	-	-
+missile_type	0x1fff40	-	data
 named_event_list_dialog	0x1fff60	-	ours
 new_campaign_dialog	0x1fffe0	-	ours
 obelisk_color_names	0x2004a0	-	ours

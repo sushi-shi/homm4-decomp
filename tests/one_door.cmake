@@ -49,7 +49,7 @@ set(tests_of_the_door "${SOURCE}/tests/editor_window.cpp" "${SOURCE}/tests/campa
     "${SOURCE}/tests/engine_types.cpp" "${SOURCE}/tests/platform.cpp" "${SOURCE}/tests/window.cpp")
 file(GLOB_RECURSE game "${SOURCE}/src/game/*.cpp" "${SOURCE}/src/game/*.h" "${SOURCE}/include/game/*.h"
      "${SOURCE}/include/platform/*.h")
-foreach(folder campaign_editor dialogs editor_resources)
+foreach(folder campaign_editor editor dialogs editor_resources)
   file(GLOB_RECURSE editor_files "${SOURCE}/include/${folder}/*.h" "${SOURCE}/src/${folder}/*.cpp"
        "${SOURCE}/src/${folder}/*.h")
   list(APPEND game ${editor_files})

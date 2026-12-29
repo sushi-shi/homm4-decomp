@@ -100,7 +100,8 @@ cmake --build --preset linux
 | Folder | Contents |
 | --- | --- |
 | [src/game](src/game) | The game: adventure map, towns, combat, computer players, campaigns, network play |
-| [src/campaign_editor](src/campaign_editor) | The campaign editor and map format |
+| [src/editor](src/editor), [include/editor](include/editor) | The campaign editor's window for these systems |
+| [src/campaign_editor](src/campaign_editor), [include/campaign_editor](include/campaign_editor) | The part of the original editor that knows campaigns, maps and their objects |
 | [src/dialogs](src/dialogs) | The editor controls, file picker and scripted input |
 | [include/game](include/game) | Its headers |
 | [include/platform](include/platform) | What the game asks of the system: window, sound, films, files |

@@ -15,6 +15,9 @@ this branch.
 
 ```text
 src/game, include/game       the game. It calls platform:: and never asks which system it runs on
+src/campaign_editor          the original editor's campaigns, maps, objects and scripts, from the engine branch
+src/editor                   the editor's own window, commands and undo steps, written for this branch
+src/dialogs                  its controls and dialogs
 include/platform/            what the game asks of the system, written like the game (snake_case, t_, k_)
 
 src/platform/hosted/         that interface on every system: clock, tasks, files, settings, sound mixer,
@@ -155,6 +158,16 @@ cut Objective Toolkit out of the original. A new file of the engine that needs
 neither belongs in the build, another one in the list. Most of these files
 read no common header. The few that read `stdafx.h`, which names MFC on the
 engine branch, get the game's `precompiled.h` through it here.
+
+The window of this branch is another program in `src/editor`
+([Campaign editor](campaign-editor.md)), and
+[its build](../src/editor/CMakeLists.txt) compiles the files above with those
+of the game that the original editor has. It stops when a file has come from
+the engine that is neither built nor in the list. Three small headers stand
+between the two: `include/editor/map_window.h` has the two answers that a brush
+for obstacles wants from the original's map window, `class_name.h` the names of
+Visual C++ for the classes in an exported text, and `describe.h` the call by
+which the script classes find their descriptions.
 
 ### Merging the engine branch
 
@@ -542,6 +555,8 @@ branch does not have.
   flag arrays of maps, the footprints of combat and the visited places of
   a hero and of a creature bank use it. The other vectors of bool are only
   set and asked and stay the library's.
+- An owning pointer that goes on into a call, a member or a list says
+  `std::move`. The campaign editor does it in some sixty places.
 - `setp` has two arguments, `bitset::at` is `test`, `what()` is
   `noexcept`, `requires` (a keyword of C++20) is `required` in three
   locals of town.cpp, and files include `<string.h>`, `<cmath>` and

@@ -32,6 +32,7 @@ protected:
 class t_editor_artifact
 {
 public:
+	t_editor_artifact();
 	virtual ~t_editor_artifact()
 	{
 	}

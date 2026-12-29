@@ -618,7 +618,7 @@
 #define ID_EDIT_FIND_NEXT                            32887
 #define ID_EDIT_FIND_SELECTED_TYPE                   32888
 #define ID_TOOLS_FOREST_MOUNTAIN_TOOL                32889
-#define ID_CHANGE_FILL_FACTOR                        32890
+#define ID_CHANGE_WEIGHT                             32890
 #define ID_PASTE_OBJECT                              32891 // Ctrl+V
 
 #endif

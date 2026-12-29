@@ -31,7 +31,7 @@ public:
 	virtual void write_drag_data(std::streambuf& stream) const;
 
 protected:
-	afx_msg void OnChangeFillFactor();
+	afx_msg void OnChangeWeight();
 	DECLARE_MESSAGE_MAP()
 
 private:

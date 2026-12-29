@@ -37,6 +37,18 @@ namespace
 		result.swap(events);
 		return true;
 	}
+
+	bool write_built_in_events(std::streambuf& stream, t_editor_army_events::t_built_in_event_vector const& events)
+	{
+		typedef t_editor_army_events::t_built_in_event_vector::const_iterator t_iterator;
+
+		t_iterator const end = events.end();
+
+		for (t_iterator event = events.begin(); event != end; ++event)
+			if (!event->write(stream))
+				return false;
+		return true;
+	}
 }
 
 struct t_editor_army_events::t_data
@@ -174,8 +186,8 @@ bool t_editor_army_events::write(std::streambuf& stream) const
 {
 	t_data const& data = *m_data;
 
-	return write_events(stream, data.m_built_in_events) && write_vector(stream, data.m_timed_events) && write_vector(stream, data.m_triggerable_events)
-	    && write_vector(stream, data.m_continuous_events);
+	return write_built_in_events(stream, data.m_built_in_events) && write_vector(stream, data.m_timed_events)
+	    && write_vector(stream, data.m_triggerable_events) && write_vector(stream, data.m_continuous_events);
 }
 
 VA(0x0053ad70, 0x8)

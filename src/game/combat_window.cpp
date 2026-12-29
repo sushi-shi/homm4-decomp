@@ -780,6 +780,7 @@ t_battlefield_terrain_map* t_combat_window::get_terrain_map()
 }
 
 int const k_normal_height = 30;
+int const k_greatest_height = 255;
 int const k_height_shift = 4; // neighboring corners differ by 16 at the most
 
 // Gives the corner halfway between two others their average height. Near the edge of
@@ -1177,8 +1178,8 @@ static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& r
 	height += add_point(map, rect.bottom_right, point, low, high);
 	if (low < 0)
 		low = 0;
-	if (high > 255)
-		high = 255;
+	if (high > k_greatest_height)
+		high = k_greatest_height;
 	height >>= 1;
 	if (range > high - low)
 		range = high - low;

@@ -476,8 +476,8 @@ bool t_creature::read_from_map(std::streambuf& stream)
 
 		number = get_random_monster_experience(traits.level) << 8;
 		number /= traits.experience;
-		if (number < 256)
-			number = 256;
+		if (number < k_creature_unit)
+			number = k_creature_unit;
 		m_fraction = number & 0xff;
 		number >>= 8;
 	}
@@ -502,8 +502,8 @@ bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 	int number = (m_number << 8) + m_fraction;
 
 	number = number * get_monster_difficulty(map.get_player_difficulty());
-	if (number < 256)
-		number = 256;
+	if (number < k_creature_unit)
+		number = k_creature_unit;
 	m_number = number >> 8;
 	m_fraction = number & 0xff;
 	return false;

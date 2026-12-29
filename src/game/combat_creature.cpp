@@ -345,6 +345,8 @@ double t_combat_creature::get_ai_ranged_reduction() const
 	return 1.0 / best;
 }
 
+static int const k_turns_without_target = 5;
+
 VA(0x005ec2d0, 0x47)
 double t_combat_creature::get_ai_melee_reduction() const
 {
@@ -352,7 +354,7 @@ double t_combat_creature::get_ai_melee_reduction() const
 	int                time;
 
 	if (target == NULL)
-		time = 5;
+		time = k_turns_without_target;
 	else
 	{
 		t_battlefield&          battlefield = m_battlefield;
@@ -2720,6 +2722,8 @@ bool t_combat_creature::got_bad_morale() const
 	return m_got_bad_morale;
 }
 
+static int const k_morale_speed = 1000; // more than any speed
+
 // The order of the creatures in a round: all with bad morale come after the others, those with good
 // morale before, and creatures that wait act in the reverse order at the end.
 VA(0x005f3110, 0x62)
@@ -2728,9 +2732,9 @@ int t_combat_creature::get_adjusted_speed() const
 	int speed = get_speed();
 
 	if (!got_bad_morale())
-		speed += 1000;
+		speed += k_morale_speed;
 	if (got_good_morale())
-		speed += 1000;
+		speed += k_morale_speed;
 	if (is_waiting())
 		speed = -speed;
 	return speed;

@@ -2287,6 +2287,9 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	army.ai_set_wander_direction(direction);
 }
 
+static int const k_wander_radius = 6;       // in cells
+static int const k_direction_tolerance = 5; // directions with so few cells less than the best one count as well
+
 // Sets the path of the army to an enemy near it, or to a free cell. The new direction is one
 // where it has much space.
 //
@@ -2330,7 +2333,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		int row_offset = point.row - position.row;
 		int column_offset = point.column - position.column;
 
-		if (row_offset * row_offset + column_offset * column_offset > 36)
+		if (row_offset * row_offset + column_offset * column_offset > k_wander_radius * k_wander_radius)
 			continue;
 
 		int patrol_radius = army.get_patrol_radius();
@@ -2458,7 +2461,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 
 		if (difference < 0)
 			difference *= -1;
-		if (difference < 5)
+		if (difference < k_direction_tolerance)
 			best_directions.push_back(i);
 	}
 	int direction_choices = best_directions.size();

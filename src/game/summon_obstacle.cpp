@@ -43,6 +43,8 @@ t_summon_obstacle::t_summon_obstacle(t_battlefield& battlefield, t_spell spell) 
 DATA_AT(0x00aceeb8)
 static t_external_string const k_text_too_close("too_close.spells");
 
+static int const k_free_distance = 5; // in cells: nearer to an enemy nothing is placed
+
 // Retail bug: `cell` is the middle of the rock, but can_place takes it for the corner at the back.
 // So this looks one cell too far in both directions: the rock may grow into a friendly creature or
 // an obstacle behind the middle, and is refused where something stands two cells in front of it.
@@ -67,7 +69,7 @@ bool t_summon_obstacle::can_cast_here(t_map_point_2d const& cell, std::string* r
 
 		int distance = (*iterator)->get_edge_distance(cell);
 
-		if (distance < 5)
+		if (distance < k_free_distance)
 			break;
 	}
 	if (iterator == end)

@@ -882,9 +882,11 @@ t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_c
 	return column_offsets;
 }
 
+static int const k_first_data_size = 1024; // the list grows
+
 VA(0x007097b0, 0x41)
 t_composite_tile_texture::t_composite_tile_texture()
-	: m_data(1024)
+	: m_data(k_first_data_size)
 {
 }
 

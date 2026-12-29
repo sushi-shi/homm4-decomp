@@ -105,6 +105,10 @@ t_abstract_creature::~t_abstract_creature()
 {
 }
 
+// In cells: from here on a shot has half of its effect.
+static int const k_far_range = 40;
+static int const k_far_short_range = 20; // of a creature with short range, which has a quarter from k_far_range on
+
 VA(0x00650dc0, 0x6d)
 int t_abstract_creature::get_range_effect(int range, bool is_obscured) const
 {
@@ -114,14 +118,14 @@ int t_abstract_creature::get_range_effect(int range, bool is_obscured) const
 		result = 1;
 	else if (has_ability(k_ability_short_range))
 	{
-		if (range >= 40)
+		if (range >= k_far_range)
 			result = 4;
-		else if (range >= 20)
+		else if (range >= k_far_short_range)
 			result = 2;
 		else
 			result = 1;
 	}
-	else if (range >= 40)
+	else if (range >= k_far_range)
 		result = 2;
 	else
 		result = 1;

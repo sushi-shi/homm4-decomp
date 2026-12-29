@@ -712,7 +712,7 @@ void t_creature_bank::add_value(int days, t_adventure_map& map)
 	for (i = 0; i < m_growth.size(); i++)
 	{
 		m_growth[i].amount += traits.growth[i] * days * get_monster_difficulty(map.get_player_difficulty());
-		if (m_growth[i].amount >= 0x100)
+		if (m_growth[i].amount >= k_creature_unit)
 		{
 			int count = m_growth[i].amount >> 8;
 

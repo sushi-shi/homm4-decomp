@@ -17,6 +17,7 @@
 namespace
 {
 	int const k_map_version = k_random_monster_map_version_with_strength;
+	int const k_level_limit = 5; // more than the level of any creature
 
 	t_object_registration<t_random_random_monster> k_registration(k_adv_object_random_random_monster);
 	t_object_registration<t_random_monster>        k_level_registration(k_adv_object_random_monster);
@@ -75,7 +76,7 @@ void add_random_helpers(t_army* army, bool in_water, int experience, int expansi
 	{
 		maximum_experience = experience;
 		minimum_level = 0;
-		maximum_level = 5;
+		maximum_level = k_level_limit;
 	}
 
 	t_creature_type type = choose_creature(leader.get_alignment(), in_water, maximum_experience, leader_type, minimum_level,
@@ -213,7 +214,7 @@ VA(0x007f3d40, 0x17)
 void t_random_random_monster::get_valid_creatue_levels(int& minimum, int& maximum) const
 {
 	minimum = 0;
-	maximum = 5;
+	maximum = k_level_limit;
 }
 
 VA(0x007f3d60, 0x1c)

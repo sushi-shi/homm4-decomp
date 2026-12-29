@@ -1119,6 +1119,8 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 	}
 }
 
+static int const k_idle_check_delay = 500; // while no creature stands and waits, in milliseconds
+
 // Now and then one of the creatures that have nothing to do moves.
 VA(0x00563870, 0x1b2)
 void t_battlefield::on_idle()
@@ -1137,7 +1139,7 @@ void t_battlefield::on_idle()
 	}
 	if (count == 0)
 	{
-		set_delay(500);
+		set_delay(k_idle_check_delay);
 		return;
 	}
 
@@ -5436,7 +5438,7 @@ static void check_transparency(t_abstract_combat_object& object, t_battlefield& 
 				break;
 		}
 		if (i >= 0)
-			alpha = 8;
+			alpha = k_covering_alpha;
 		else
 			alpha = object.get_normal_alpha();
 	}

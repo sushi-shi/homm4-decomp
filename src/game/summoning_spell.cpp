@@ -74,13 +74,13 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	t_map_point_2d_list points;
 
 	offset.row = offset.column = creature->get_footprint_size() << 3;
-	points = battlefield.get_placement_points(center, *creature, 64);
+	points = battlefield.get_placement_points(center, *creature, k_search_margin);
 	if (points.empty())
 		return false;
 
 	t_map_point_2d_list::iterator iterator;
 	t_map_point_2d_list::iterator current;
-	int                           best = 7;
+	int                           best = k_direction_count - 1;
 
 	for (iterator = points.begin(); iterator != points.end(); iterator++)
 	{

@@ -71,7 +71,7 @@ BOOL t_ownable_properties_dialog::OnInitDialog()
 	CDialog::OnInitDialog();
 	m_owner_pane.reset(new t_ownable_owner_pane(this, m_owner, m_context));
 	replace_dlg_item(*this, IDC_PANE, *m_owner_pane);
-	return true;
+	return TRUE;
 }
 
 VA(0x005287c0, 0x1f)

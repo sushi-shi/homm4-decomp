@@ -59,7 +59,7 @@ BOOL t_linked_object_properties_dialog::OnInitDialog()
 	m_link_pane.reset(new t_linked_object_link_pane(this, m_object, m_context));
 	replace_dlg_item(*this, IDC_PANE, *m_link_pane);
 	m_link_pane->SetFocus();
-	return false;
+	return FALSE;
 }
 
 VA(0x00527c20, 0x15)

@@ -5,6 +5,7 @@
 #include "artifact_backpack_dialog.h"
 #include "creature_traits.h"
 #include "dialog_template_data.h"
+#include "enum_operators.h"
 #include "installed_expansion.h"
 #include "mfc_control_item_insert_failure.h"
 #include "owned_ptr.h"
@@ -12,6 +13,7 @@
 
 namespace
 {
+	int const k_quantity_digits = 5;
 	int const k_maximum_quantity = 0x7fff;
 
 	// Evidence: the class's name stands in the type information. The names of the members are ours.
@@ -76,22 +78,19 @@ t_creature_stack_properties_dialog::t_creature_stack_properties_dialog(CWnd* par
 VA(0x00519840, 0x117)
 BOOL t_creature_stack_properties_dialog::OnInitDialog()
 {
-	int type;
-	int index;
-
 	m_is_changed = false;
 	m_has_custom_quantity = m_stack.get_count() > 0;
 	CDialog::OnInitDialog();
-	for (type = 0; type < k_creature_count; type++)
+	for (t_creature_type type = k_creature_air_elemental; type < k_creature_count; enum_incr(type))
 	{
-		if (get_traits(t_creature_type(type)).expansion <= get_installed_expansion())
-			insert_item(m_type_box, get_traits(t_creature_type(type)).name, type);
+		if (get_traits(type).expansion <= get_installed_expansion())
+			insert_item(m_type_box, get_traits(type).name, type);
 	}
-	index = find_item(m_type_box, m_stack.get_creature_type());
+	int index = find_item(m_type_box, m_stack.get_creature_type());
 	if (index == CB_ERR)
 		index = 0;
 	m_type_box.SetCurSel(index);
-	m_quantity_edit.LimitText(5);
+	m_quantity_edit.LimitText(k_quantity_digits);
 	m_quantity_spin.SetRange(1, k_maximum_quantity);
 	m_custom_quantity_button.SetCheck(m_has_custom_quantity);
 	if (m_has_custom_quantity)
@@ -99,7 +98,7 @@ BOOL t_creature_stack_properties_dialog::OnInitDialog()
 	else
 		disable_quantity();
 	create_backpack_dialog();
-	return true;
+	return TRUE;
 }
 
 VA(0x00519960, 0xbc)
@@ -108,7 +107,7 @@ void t_creature_stack_properties_dialog::OnOK()
 	CDialog::OnOK();
 	m_backpack_dialog->apply();
 
-	t_creature_type type = t_creature_type(m_type_box.GetItemData(m_type_box.GetCurSel()));
+	t_creature_type type = static_cast<t_creature_type>(m_type_box.GetItemData(m_type_box.GetCurSel()));
 	int             count;
 
 	if (!m_has_custom_quantity)
@@ -135,14 +134,18 @@ void t_creature_stack_properties_dialog::on_custom_quantity_clicked()
 	if (m_has_custom_quantity)
 	{
 		set_window_int(m_quantity_edit, 1);
-		m_quantity_edit.EnableWindow(true);
-		m_quantity_spin.EnableWindow(true);
+		m_quantity_edit.EnableWindow();
+		m_quantity_spin.EnableWindow();
 		GotoDlgCtrl(&m_quantity_edit);
 	}
 	else
 		disable_quantity();
 }
 
+// Only write the count back if the player needs to see a correction.
+//
+// Evidence: 0x519ac0 calls set_window_int for a high count and jumps to
+// it for a low one. A flat if and else if changes the two paths.
 VA(0x00519ac0, 0x35)
 void t_creature_stack_properties_dialog::on_quantity_kill_focus()
 {
@@ -173,8 +176,8 @@ void t_creature_stack_properties_dialog::create_backpack_dialog()
 
 void t_creature_stack_properties_dialog::disable_quantity()
 {
-	m_quantity_spin.EnableWindow(false);
-	m_quantity_edit.EnableWindow(false);
+	m_quantity_spin.EnableWindow(FALSE);
+	m_quantity_edit.EnableWindow(FALSE);
 	m_quantity_edit.SetWindowText("");
 }
 

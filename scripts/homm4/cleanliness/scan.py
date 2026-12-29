@@ -635,7 +635,7 @@ class Scan:
 @cache
 def programs(*files: str) -> list[bytes]:
     """What the facts of every unit depend on. The caller names its own files."""
-    return [*(Path(file).read_bytes() for file in (*files, __file__, cpp_tokens.__file__)), *clang.surroundings()]
+    return [*(Path(file).read_bytes() for file in (*files, __file__, cpp_tokens.__file__)), *clang.surroundings(*FOLDERS)]
 
 
 @lru_cache(maxsize=1)

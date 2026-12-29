@@ -9,6 +9,7 @@
 #include "dialog_template_data.h"
 #include "disabled_check_listbox.h"
 #include "editor_school_of_magic.h"
+#include "enum_operators.h"
 #include "resource.h"
 #include "skill_properties.h"
 
@@ -83,7 +84,7 @@ void t_school_properties_dialog::enable_skills()
 	else
 	{
 		for (i = 0; i < count; i++)
-			m_skill_list.Enable(i, true);
+			m_skill_list.Enable(i);
 	}
 }
 
@@ -109,6 +110,7 @@ void t_school_properties_dialog::OnOK()
 {
 	CDialog::OnOK();
 
+	// Dead in retail (never read): OnOK asks for the available skills and uses only the list.
 	t_skill_set const& available_skills = m_object.get_default_available_skill_set();
 	t_skill_set        allowed_skills;
 	t_skill_set        preferred_skills;
@@ -117,7 +119,7 @@ void t_school_properties_dialog::OnOK()
 
 	for (i = 0; i < count; i++)
 	{
-		int skill = m_skill_list.GetItemData(i);
+		t_skill_type skill = static_cast<t_skill_type>(m_skill_list.GetItemData(i));
 
 		if (m_skill_list.is_checked(i))
 		{
@@ -148,14 +150,13 @@ BOOL t_school_properties_dialog::OnInitDialog()
 
 	t_skill_set const&          available_skills = m_object.get_default_available_skill_set();
 	t_editor_school_base const& object = m_object;
-	int                         skill;
 
-	for (skill = 0; skill < k_skill_type_count; skill++)
+	for (t_skill_type skill = k_skill_tactics; skill < k_skill_type_count; enum_incr(skill))
 	{
 		if (!available_skills.test(skill))
 			continue;
 
-		std::string name = get_name(t_skill_type(skill));
+		std::string name = get_name(skill);
 		int         index = m_skill_list.AddString(name.c_str());
 
 		m_skill_list.SetItemData(index, skill);
@@ -174,7 +175,7 @@ BOOL t_school_properties_dialog::OnInitDialog()
 			m_skill_list.set_disabled(index);
 	}
 	enable_skills();
-	return true;
+	return TRUE;
 }
 
 VA(0x00531d70, 0x9b)

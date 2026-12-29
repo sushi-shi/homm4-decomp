@@ -9,6 +9,7 @@
 #include "constructor_failure.h"
 #include "dialog_template_data.h"
 #include "editor_conservatory.h"
+#include "enum_operators.h"
 #include "format_string.h"
 #include "linked_object_link_pane.h"
 #include "mfc_control_item_insert_failure.h"
@@ -148,7 +149,7 @@ namespace
 		for (int i = 0; i < count; i++)
 		{
 			if (list.GetCheck(i))
-				list.Enable(i, false);
+				list.Enable(i, FALSE);
 		}
 	}
 
@@ -160,7 +161,7 @@ namespace
 		for (int i = 0; i < count; i++)
 		{
 			if (!list.GetCheck(i))
-				list.Enable(i, false);
+				list.Enable(i, FALSE);
 		}
 	}
 
@@ -170,7 +171,7 @@ namespace
 		int count = list.GetCount();
 
 		for (int i = 0; i < count; i++)
-			list.Enable(i, true);
+			list.Enable(i);
 	}
 }
 
@@ -236,7 +237,7 @@ inline void t_spells_pane::update_required_list()
 
 inline void t_spells_pane::update_potential_spell(int index)
 {
-	t_spell spell = t_spell(m_potential_list.GetItemData(index));
+	t_spell spell = static_cast<t_spell>(m_potential_list.GetItemData(index));
 
 	if (m_potential_list.GetCheck(index))
 	{
@@ -252,7 +253,7 @@ inline void t_spells_pane::update_potential_spell(int index)
 
 inline void t_spells_pane::update_required_spell(int index)
 {
-	t_spell spell = t_spell(m_required_list.GetItemData(index));
+	t_spell spell = static_cast<t_spell>(m_required_list.GetItemData(index));
 
 	if (m_required_list.GetCheck(index))
 	{
@@ -287,7 +288,7 @@ BOOL t_spells_pane::OnInitDialog()
 	check_spells();
 	update_potential_list();
 	update_required_list();
-	return true;
+	return TRUE;
 }
 
 VA(0x00518090, 0x8c)
@@ -312,12 +313,12 @@ void t_spells_pane::on_potential_spell_checked()
 
 	update_potential_spell(index);
 
-	t_spell spell = t_spell(m_potential_list.GetItemData(index));
+	t_spell spell = static_cast<t_spell>(m_potential_list.GetItemData(index));
 
 	if (!m_allowed_spells[spell] && m_required_spells[spell])
 	{
 		index = find_item(m_required_list, spell);
-		m_required_list.SetCheck(index, false);
+		m_required_list.SetCheck(index, BST_UNCHECKED);
 		update_required_spell(index);
 	}
 	update_potential_list();
@@ -330,12 +331,12 @@ void t_spells_pane::on_required_spell_checked()
 
 	update_required_spell(index);
 
-	t_spell spell = t_spell(m_required_list.GetItemData(index));
+	t_spell spell = static_cast<t_spell>(m_required_list.GetItemData(index));
 
 	if (m_required_spells[spell] && !m_allowed_spells[spell])
 	{
 		index = find_item(m_potential_list, spell);
-		m_potential_list.SetCheck(index, true);
+		m_potential_list.SetCheck(index, BST_CHECKED);
 		update_potential_spell(index);
 	}
 	update_required_list();
@@ -353,15 +354,13 @@ void t_spells_pane::on_selection_changed()
 VA(0x00518870, 0x13e)
 void t_spells_pane::fill_spell_lists()
 {
-	t_town_type alignment = t_town_type(m_alignment_box.GetItemData(m_alignment_box.GetCurSel()));
+	t_town_type alignment = static_cast<t_town_type>(m_alignment_box.GetItemData(m_alignment_box.GetCurSel()));
 	int         level = get_level();
 
 	m_required_list.ResetContent();
 	m_potential_list.ResetContent();
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell spell = k_spell_acid; spell < k_spell_count; enum_incr(spell))
 	{
-		t_spell spell = static_cast<t_spell>(i);
-
 		if (is_teachable(spell) && get_spell_alignment(spell) == alignment && get_spell_level(spell) == level)
 		{
 			std::string name = get_spell_name(spell);
@@ -383,11 +382,15 @@ void t_spells_pane::fill_level_box()
 VA(0x00518a60, 0xab)
 void t_spells_pane::fill_alignment_box()
 {
-	for (int i = 0; i < k_town_type_count; i++)
-		insert_item(m_alignment_box, get_town_type_name(static_cast<t_town_type>(i)), i);
+	for (t_town_type alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
+		insert_item(m_alignment_box, get_town_type_name(alignment), alignment);
 	m_alignment_box.SetCurSel(0);
 }
 
+// Chosen for the match, not proven: bind the two spell flags to const references.
+//
+// Evidence: the two SetCheck calls reload bytes at esp+16 and esp+20.
+// Taking the values directly omits the stores.
 VA(0x00518b10, 0xf0)
 void t_spells_pane::check_spells()
 {
@@ -395,7 +398,6 @@ void t_spells_pane::check_spells()
 
 	for (int i = 0; i < count; i++)
 	{
-		// Chosen for the match, not proven: the two references.
 		bool const& is_required = m_required_spells[m_required_list.GetItemData(i)];
 		m_required_list.SetCheck(i, is_required);
 
@@ -424,7 +426,7 @@ BOOL t_conservatory_properties_dialog_base::OnInitDialog()
 	CDialog::OnInitDialog();
 	m_spells_pane.reset(new t_spells_pane(this, m_object));
 	replace_dlg_item(*this, IDC_CONSERVATORY_SPELLS_PANE, *m_spells_pane);
-	return true;
+	return TRUE;
 }
 
 VA(0x00518f30, 0x77)
@@ -441,7 +443,7 @@ BOOL t_conservatory_properties_dialog::OnInitDialog()
 	t_conservatory_properties_dialog_base::OnInitDialog();
 	m_spells_pane->set_alignment(m_object.get_alignment());
 	m_spells_pane->enable_alignment(false);
-	return true;
+	return TRUE;
 }
 
 VA(0x00519200, 0xff)
@@ -450,7 +452,7 @@ BOOL t_random_conservatory_properties_dialog::OnInitDialog()
 	t_conservatory_properties_dialog_base::OnInitDialog();
 	m_link_pane.reset(new t_linked_object_link_pane(this, m_object, m_context));
 	replace_dlg_item(*this, IDC_CONSERVATORY_LINK_PANE, *m_link_pane);
-	return true;
+	return TRUE;
 }
 
 VA(0x00519300, 0x6c)

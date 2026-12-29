@@ -9,6 +9,7 @@
 #include "edit_adv_object_context.h"
 #include "editor_carryover_hero.h"
 #include "editor_player_name.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "is_blank.h"
 #include "mfc_control_item_insert_failure.h"
@@ -135,20 +136,20 @@ namespace
 	void t_general_page::fill_owner_box()
 	{
 		insert_item(m_owner_box, get_editor_player_name(k_player_gray), k_player_gray);
-		for (int i = 0; i < k_max_players; i++)
-			insert_item(m_owner_box, get_editor_player_name(static_cast<t_player_color>(i)), i);
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
+			insert_item(m_owner_box, get_editor_player_name(color), color);
 		select_item(m_owner_box, m_object.get_owner());
 		m_owner_box.EnableWindow(m_context.has_players());
 	}
 
 	void t_general_page::init_hero_controls()
 	{
-		(m_specific_hero ? m_specific_hero_button : m_any_hero_button).SetCheck(true);
+		(m_specific_hero ? m_specific_hero_button : m_any_hero_button).SetCheck(BST_CHECKED);
 		fill_hero_name_box();
 		if (m_specific_hero)
 			set_window_text(m_hero_name_box, m_object.get_hero_name());
 		else
-			m_hero_name_box.EnableWindow(false);
+			m_hero_name_box.EnableWindow(FALSE);
 	}
 
 	void t_general_page::fill_hero_name_box()
@@ -207,11 +208,11 @@ namespace
 	VA(0x00516270, 0x119)
 	void t_general_page::on_hero_kind_clicked()
 	{
-		if (m_specific_hero_button.GetCheck() != 0)
+		if (m_specific_hero_button.GetCheck() != BST_UNCHECKED)
 		{
 			if (!m_specific_hero)
 			{
-				m_hero_name_box.EnableWindow(true);
+				m_hero_name_box.EnableWindow();
 				m_has_valid_name = false;
 				m_client.disable_ok_button();
 				m_specific_hero = true;
@@ -220,7 +221,7 @@ namespace
 		else if (m_specific_hero)
 		{
 			set_window_text(m_hero_name_box, std::string());
-			m_hero_name_box.EnableWindow(false);
+			m_hero_name_box.EnableWindow(FALSE);
 			if (!m_has_valid_name)
 				m_client.enable_ok_button();
 			m_specific_hero = false;
@@ -275,7 +276,7 @@ namespace
 	{
 		BOOL result = CPropertySheet::OnInitDialog();
 
-		UpdateData(false);
+		UpdateData(FALSE);
 		m_ok_button_disable_count = 0;
 		return result;
 	}
@@ -284,14 +285,14 @@ namespace
 	void t_properties_sheet::disable_ok_button()
 	{
 		if (m_ok_button_disable_count++ == 0)
-			m_ok_button.EnableWindow(false);
+			m_ok_button.EnableWindow(FALSE);
 	}
 
 	VA(0x00516760, 0x14)
 	void t_properties_sheet::enable_ok_button()
 	{
 		if (--m_ok_button_disable_count == 0)
-			m_ok_button.EnableWindow(true);
+			m_ok_button.EnableWindow();
 	}
 }
 

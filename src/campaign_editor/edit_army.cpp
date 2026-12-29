@@ -12,6 +12,7 @@
 #include "editor_army.h"
 #include "editor_army_troops.h"
 #include "editor_player_name.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "handler.h"
 #include "mfc_control_item_insert_failure.h"
@@ -25,8 +26,7 @@
 // of the members are ours.
 namespace
 {
-	// An army without a stack is only possible on a ship: the sheet cannot be
-	// closed with OK before.
+	// An army without a stack needs a ship.
 	class t_general_page_parent_sheet
 	{
 	public:
@@ -112,6 +112,8 @@ namespace
 		DDX_Control(pDX, IDC_BOAT_TYPE, m_boat_type_box);
 	}
 
+	// Retail bug: on opening the page, an empty stack list disables OK even on
+	// a ship. Changing to a ship with the same empty list enables OK.
 	VA(0x00507370, 0xb2)
 	BOOL t_general_page::OnInitDialog()
 	{
@@ -127,7 +129,7 @@ namespace
 		if (m_stack_count <= 0)
 			m_parent_sheet.disable_ok_button();
 		m_add_start_creatures_button.SetCheck(m_object.get_add_start_creatures());
-		return true;
+		return TRUE;
 	}
 
 	VA(0x00507430, 0x159)
@@ -157,7 +159,7 @@ namespace
 		}
 		m_changed = m_patrol_info_pane->apply() || m_changed;
 
-		bool add_start_creatures = m_add_start_creatures_button.GetCheck() != 0;
+		bool add_start_creatures = m_add_start_creatures_button.GetCheck() != BST_UNCHECKED;
 
 		if (add_start_creatures != m_object.get_add_start_creatures())
 		{
@@ -208,8 +210,8 @@ namespace
 	void t_general_page::fill_owner_box()
 	{
 		insert_item(m_owner_box, get_editor_player_name(k_player_gray), k_player_gray);
-		for (int i = 0; i < k_max_players; i++)
-			insert_item(m_owner_box, get_editor_player_name(static_cast<t_player_color>(i)), i);
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
+			insert_item(m_owner_box, get_editor_player_name(color), color);
 		select_item(m_owner_box, m_object.get_owner());
 		m_owner_box.EnableWindow(m_context.has_players());
 	}
@@ -225,8 +227,8 @@ namespace
 	void t_general_page::fill_boat_type_box()
 	{
 		insert_item(m_boat_type_box, k_none_str, k_town_none);
-		for (int i = 0; i < k_town_type_count; i++)
-			insert_item(m_boat_type_box, get_town_type_name(static_cast<t_town_type>(i)), i);
+		for (t_town_type type = k_town_life; type < k_town_type_count; enum_incr(type))
+			insert_item(m_boat_type_box, get_town_type_name(type), type);
 		select_item(m_boat_type_box, m_boat_type);
 	}
 
@@ -298,7 +300,7 @@ namespace
 	{
 		BOOL result = CPropertySheet::OnInitDialog();
 
-		UpdateData(false);
+		UpdateData(FALSE);
 		m_ok_button_disable_count = 0;
 		return result;
 	}
@@ -307,14 +309,14 @@ namespace
 	void t_army_properties_sheet::disable_ok_button()
 	{
 		if (m_ok_button_disable_count++ == 0)
-			m_ok_button.EnableWindow(false);
+			m_ok_button.EnableWindow(FALSE);
 	}
 
 	VA(0x00507eb0, 0x14)
 	void t_army_properties_sheet::enable_ok_button()
 	{
 		if (--m_ok_button_disable_count == 0)
-			m_ok_button.EnableWindow(true);
+			m_ok_button.EnableWindow();
 	}
 }
 

@@ -12,6 +12,7 @@
 #include "editor_army_troops.h"
 #include "editor_ownable_garrisoned_adv_object.h"
 #include "editor_player_name.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "mfc_control_item_insert_failure.h"
 #include "owned_ptr.h"
@@ -124,20 +125,20 @@ namespace
 	{
 		m_garrison.reset(new t_editor_army_troops(m_object.get_garrison()));
 		CPropertyPage::OnInitDialog();
-		m_custom_garrison_button.SetCheck(m_object.has_garrison() ? 1 : 0);
+		m_custom_garrison_button.SetCheck(m_object.has_garrison() ? BST_CHECKED : BST_UNCHECKED);
 		m_troops_dialog.reset(new t_army_troops_dialog(IDD_GARRISON_TROOPS, this, *m_garrison, m_context, false));
 		replace_dlg_item(*this, IDC_PANE, *m_troops_dialog);
 		on_custom_garrison_clicked();
-		return true;
+		return TRUE;
 	}
 
 	VA(0x0051a950, 0x3b)
 	void t_garrison_page_base::on_custom_garrison_clicked()
 	{
 		if (m_custom_garrison_button.GetCheck())
-			m_troops_dialog->EnableWindow(true);
+			m_troops_dialog->EnableWindow();
 		else
-			m_troops_dialog->EnableWindow(false);
+			m_troops_dialog->EnableWindow(FALSE);
 	}
 
 	VA(0x0051a990, 0xd2)
@@ -212,12 +213,12 @@ namespace
 	{
 		t_garrison_page_base::OnInitDialog();
 		insert_item(m_owner_box, get_editor_player_name(k_player_gray), k_player_gray);
-		for (int i = 0; i < k_max_players; i++)
-			insert_item(m_owner_box, get_editor_player_name(static_cast<t_player_color>(i)), i);
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
+			insert_item(m_owner_box, get_editor_player_name(color), color);
 		select_item(m_owner_box, m_object.get_owner());
-		m_can_remove_garrison_button.SetCheck(m_object.can_remove_garrison() ? 1 : 0);
+		m_can_remove_garrison_button.SetCheck(m_object.can_remove_garrison() ? BST_CHECKED : BST_UNCHECKED);
 		m_can_remove_garrison_button.EnableWindow(get_owner() != k_player_gray);
-		return true;
+		return TRUE;
 	}
 
 	VA(0x0051ade0, 0x10d)
@@ -233,7 +234,7 @@ namespace
 			m_object.set_owner(owner);
 		}
 
-		bool can_remove_garrison = m_can_remove_garrison_button.GetCheck() != 0;
+		bool can_remove_garrison = m_can_remove_garrison_button.GetCheck() != BST_UNCHECKED;
 
 		if (can_remove_garrison != m_object.can_remove_garrison() && owner != k_player_gray)
 		{

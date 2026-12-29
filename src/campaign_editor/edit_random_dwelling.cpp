@@ -104,7 +104,7 @@ BOOL t_owner_page::OnInitDialog()
 	CPropertyPage::OnInitDialog();
 	m_owner_pane.reset(new t_ownable_owner_pane(this, m_owner, m_context));
 	replace_dlg_item(*this, IDC_PANE, *m_owner_pane);
-	return true;
+	return TRUE;
 }
 
 VA(0x0052f840, 0x3c)
@@ -134,7 +134,7 @@ BOOL t_linkage_page::OnInitDialog()
 	m_link_pane.reset(new t_linked_object_link_pane(this, m_object, m_context));
 	replace_dlg_item(*this, IDC_PANE, *m_link_pane);
 	m_link_pane->SetFocus();
-	return false;
+	return FALSE;
 }
 
 VA(0x0052fae0, 0x20)

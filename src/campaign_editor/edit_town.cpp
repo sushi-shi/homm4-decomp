@@ -16,6 +16,7 @@
 #include "editor_building_traits.h"
 #include "editor_player_name.h"
 #include "editor_town.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
@@ -197,7 +198,7 @@ namespace
 		init_owner_box();
 		show_name();
 		create_troops_dialog();
-		return true;
+		return TRUE;
 	}
 
 	VA(0x00533730, 0x234)
@@ -249,8 +250,11 @@ namespace
 			m_has_custom_garrison = false;
 	}
 
-	// Chosen for the match, not proven: this small function. Without it the page of a random town
-	// has a copy of show_alignment.
+	// Chosen for the match, not proven: read the name and its validity here.
+	//
+	// Evidence: the random town at 0x5344f0 calls show_alignment. Moving the two
+	// assignments to OnInitDialog inlines it. Moving the custom-name test here
+	// changes the base page at 0x533590.
 	void t_general_page_base::read_name()
 	{
 		m_name = m_object.get_given_name();
@@ -294,12 +298,12 @@ namespace
 			if (!m_has_valid_name)
 				m_client.disable_ok_button();
 			set_window_text(m_name_edit, m_name);
-			m_name_edit.EnableWindow(true);
+			m_name_edit.EnableWindow();
 			GotoDlgCtrl(&m_name_edit);
 		}
 		else
 		{
-			m_name_edit.EnableWindow(false);
+			m_name_edit.EnableWindow(FALSE);
 			set_window_text(m_name_edit, k_unknown_str);
 			if (!m_has_valid_name)
 				m_client.enable_ok_button();
@@ -309,7 +313,7 @@ namespace
 	VA(0x00533cc0, 0x27)
 	void t_general_page_base::OnDestroy()
 	{
-		m_troops_dialog.reset(NULL);
+		m_troops_dialog.reset();
 		CPropertyPage::OnDestroy();
 	}
 
@@ -336,7 +340,7 @@ namespace
 		replace_dlg_item(*this, IDC_PANE, *m_troops_dialog);
 		m_custom_garrison_button.SetCheck(m_has_custom_garrison);
 		if (!m_has_custom_garrison)
-			m_troops_dialog->EnableWindow(false);
+			m_troops_dialog->EnableWindow(FALSE);
 	}
 
 	VA(0x00533f10, 0x6f)
@@ -346,7 +350,7 @@ namespace
 			set_window_text(m_name_edit, m_name);
 		else
 		{
-			m_name_edit.EnableWindow(false);
+			m_name_edit.EnableWindow(FALSE);
 			set_window_text(m_name_edit, k_unknown_str);
 		}
 		m_custom_name_button.SetCheck(m_has_custom_name);
@@ -356,8 +360,8 @@ namespace
 	void t_general_page_base::init_owner_box()
 	{
 		insert_item(m_owner_box, get_editor_player_name(k_player_gray), k_player_gray);
-		for (int i = 0; i < k_max_players; i++)
-			insert_item(m_owner_box, get_editor_player_name(static_cast<t_player_color>(i)), i);
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
+			insert_item(m_owner_box, get_editor_player_name(color), color);
 		select_item(m_owner_box, m_owner);
 		m_owner_box.EnableWindow(m_context.has_players());
 	}
@@ -393,7 +397,7 @@ namespace
 		t_general_page_base::OnInitDialog();
 		m_link_button.ShowWindow(SW_HIDE);
 		m_linked_player_box.ShowWindow(SW_HIDE);
-		return true;
+		return TRUE;
 	}
 
 	class t_random_town_general_page : public t_general_page_base
@@ -432,20 +436,20 @@ namespace
 		t_general_page_base::OnInitDialog();
 		m_link_button.ShowWindow(SW_SHOW);
 		m_linked_player_box.ShowWindow(SW_SHOW);
-		for (int i = 0; i < k_max_players; i++)
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 		{
-			std::string name = get_player_color_name(static_cast<t_player_color>(i));
+			std::string name = get_player_color_name(color);
 			int         index = m_linked_player_box.AddString(name.c_str());
 
-			m_linked_player_box.SetItemData(index, i);
-			if (i == m_object.get_linked_player())
+			m_linked_player_box.SetItemData(index, color);
+			if (color == m_object.get_linked_player())
 				m_linked_player_box.SetCurSel(index);
 		}
 		if (m_object.get_linked_player() == k_player_gray)
 			m_linked_player_box.SetCurSel(0);
 		m_link_button.SetCheck(m_object.get_link_type() == k_link_player);
 		on_link_clicked();
-		return true;
+		return TRUE;
 	}
 
 	VA(0x00534690, 0x98)
@@ -475,10 +479,12 @@ namespace
 	void t_random_town_general_page::on_link_clicked()
 	{
 		if (m_link_button.GetCheck())
-			m_linked_player_box.EnableWindow(true);
+			m_linked_player_box.EnableWindow();
 		else
-			m_linked_player_box.EnableWindow(false);
+			m_linked_player_box.EnableWindow(FALSE);
 	}
+
+	int const k_building_state_count = t_editor_town_base::k_building_disabled + 1;
 
 	class t_building_tree_control;
 
@@ -486,7 +492,8 @@ namespace
 	class t_building_tree_control_client
 	{
 	public:
-		virtual void on_state_changed(t_building_tree_control& tree, HTREEITEM item, int old_state, int new_state) = 0;
+		virtual void on_state_changed(t_building_tree_control& tree, HTREEITEM item,
+		                              t_building_state old_state, t_building_state new_state) = 0;
 
 	protected:
 		~t_building_tree_control_client()
@@ -504,19 +511,19 @@ namespace
 		{
 		}
 
-		HTREEITEM find_item(DWORD data, HTREEITEM parent = TVI_ROOT) const;
-		int       get_state(HTREEITEM item) const
+		HTREEITEM        find_item(DWORD data, HTREEITEM parent = TVI_ROOT) const;
+		t_building_state get_state(HTREEITEM item) const
 		{
 			TVITEM tree_item;
 
 			tree_item.mask = TVIF_HANDLE | TVIF_STATE;
 			tree_item.hItem = item;
 			tree_item.stateMask = TVIS_STATEIMAGEMASK;
-			::SendMessage(m_hWnd, TVM_GETITEM, 0, reinterpret_cast<LPARAM>(&tree_item));
-			return (tree_item.state >> 12) - 1;
+			GetItem(&tree_item);
+			return static_cast<t_building_state>(tree_item.state / INDEXTOSTATEIMAGEMASK(1) - 1);
 		}
 		HTREEITEM insert_item(HTREEITEM parent, std::string const& text, DWORD data);
-		void      set_state(HTREEITEM item, int state)
+		void      set_state(HTREEITEM item, t_building_state state)
 		{
 			TVITEM tree_item;
 
@@ -524,7 +531,7 @@ namespace
 			tree_item.hItem = item;
 			tree_item.stateMask = TVIS_STATEIMAGEMASK;
 			tree_item.state = INDEXTOSTATEIMAGEMASK(state + 1);
-			::SendMessage(m_hWnd, TVM_SETITEM, 0, reinterpret_cast<LPARAM>(&tree_item));
+			SetItem(&tree_item);
 		}
 
 	protected:
@@ -566,7 +573,7 @@ namespace
 			int width = ::GetSystemMetrics(SM_CXSMICON);
 			int height = ::GetSystemMetrics(SM_CYSMICON);
 
-			images.Create(width, height, ILC_MASK, 4, 0);
+			images.Create(width, height, ILC_MASK, k_building_state_count + 1, 0);
 			images.Add(load_small_icon(IDI_CHECK_NONE)); // a state of 0 has no picture
 			images.Add(load_small_icon(IDI_CHECK_LISTBOX_UNCHECKED));
 			images.Add(load_small_icon(IDI_CHECK_LISTBOX_CHECKED));
@@ -605,7 +612,7 @@ namespace
 		insertion.item.pszText = const_cast<char*>(string);
 		insertion.item.cchTextMax = text.size();
 		insertion.item.stateMask = TVIS_STATEIMAGEMASK;
-		insertion.item.state = INDEXTOSTATEIMAGEMASK(1);
+		insertion.item.state = INDEXTOSTATEIMAGEMASK(t_editor_town_base::k_building_not_built + 1);
 		insertion.item.lParam = data;
 		return InsertItem(&insertion);
 	}
@@ -636,11 +643,11 @@ namespace
 
 	inline void t_building_tree_control::select_next_state(HTREEITEM item)
 	{
-		int old_state = get_state(item);
-		int new_state = old_state + 1;
+		t_building_state old_state = get_state(item);
+		t_building_state new_state = enum_add(old_state, 1);
 
-		if (new_state >= 3)
-			new_state = 0;
+		if (new_state >= k_building_state_count)
+			new_state = t_editor_town_base::k_building_not_built;
 		set_state(item, new_state);
 		m_client.on_state_changed(*this, item, old_state, new_state);
 	}
@@ -655,7 +662,8 @@ namespace
 			return m_changed;
 		}
 
-		virtual void on_state_changed(t_building_tree_control& tree, HTREEITEM item, int old_state, int new_state);
+		virtual void on_state_changed(t_building_tree_control& tree, HTREEITEM item,
+		                              t_building_state old_state, t_building_state new_state);
 
 	protected:
 		virtual void               DoDataExchange(CDataExchange* pDX);
@@ -724,16 +732,16 @@ namespace
 		m_building_tree.EnsureVisible(m_building_tree.GetChildItem(TVI_ROOT));
 		if (m_has_custom_buildings)
 		{
-			m_custom_buildings_button.SetCheck(1);
-			m_fort_button.EnableWindow(false);
+			m_custom_buildings_button.SetCheck(BST_CHECKED);
+			m_fort_button.EnableWindow(FALSE);
 			set_states(*states, TVI_ROOT);
 		}
 		else
 		{
 			m_fort_button.SetCheck(m_has_fort);
-			m_building_tree.EnableWindow(false);
+			m_building_tree.EnableWindow(FALSE);
 		}
-		return true;
+		return TRUE;
 	}
 
 	bool are_different(t_building_states const* states, t_building_states const* other_states)
@@ -767,7 +775,8 @@ namespace
 	}
 
 	VA(0x00535080, 0xef)
-	void t_building_page_base::on_state_changed(t_building_tree_control& tree, HTREEITEM item, int old_state, int new_state)
+	void t_building_page_base::on_state_changed(t_building_tree_control& tree, HTREEITEM item,
+	                                             t_building_state old_state, t_building_state new_state)
 	{
 		if (new_state == t_editor_town_base::k_building_built)
 			on_building_built(item);
@@ -810,7 +819,7 @@ namespace
 		if (m_has_custom_buildings)
 		{
 			m_has_fort = false;
-			m_fort_button.SetCheck(0);
+			m_fort_button.SetCheck(BST_UNCHECKED);
 		}
 		else
 			clear_states(TVI_ROOT);
@@ -842,10 +851,8 @@ namespace
 	VA(0x00535580, 0x10e)
 	void t_building_page_base::add_buildings(t_town_building base_building, HTREEITEM parent)
 	{
-		for (int i = 0; i < k_town_building_count; i++)
+		for (t_town_building building = k_building_village_hall; building < k_town_building_count; enum_incr(building))
 		{
-			t_town_building building = static_cast<t_town_building>(i);
-
 			if (building != k_building_village_hall && has_building(building) && get_base_building(building) == base_building)
 			{
 				HTREEITEM item = m_building_tree.insert_item(parent, get_building_name(building), building);
@@ -884,9 +891,9 @@ namespace
 	{
 		for (HTREEITEM item = m_building_tree.GetChildItem(parent); item != NULL; item = m_building_tree.GetNextSiblingItem(item))
 		{
-			int building = m_building_tree.GetItemData(item);
+			t_town_building building = static_cast<t_town_building>(m_building_tree.GetItemData(item));
 
-			states[building] = static_cast<t_building_state>(m_building_tree.get_state(item));
+			states[building] = m_building_tree.get_state(item);
 			get_states(states, item);
 		}
 	}
@@ -896,7 +903,7 @@ namespace
 	{
 		for (HTREEITEM item = m_building_tree.GetChildItem(parent); item != NULL; item = m_building_tree.GetNextSiblingItem(item))
 		{
-			int building = m_building_tree.GetItemData(item);
+			t_town_building building = static_cast<t_town_building>(m_building_tree.GetItemData(item));
 
 			m_building_tree.set_state(item, states[building]);
 			set_states(states, item);
@@ -984,6 +991,8 @@ namespace
 		return random_town_has_building(building);
 	}
 
+	int const k_max_spell_level = 5;
+
 	// The buildings that teach spells.
 	enum t_spell_building
 	{
@@ -1011,7 +1020,7 @@ namespace
 		int count = list.GetCount();
 
 		for (int i = 0; i < count; i++)
-			list.Enable(i, true);
+			list.Enable(i);
 	}
 
 	inline void disable_checked(CCheckListBox& list)
@@ -1020,7 +1029,7 @@ namespace
 
 		for (int i = 0; i < count; i++)
 			if (list.GetCheck(i))
-				list.Enable(i, false);
+				list.Enable(i, FALSE);
 	}
 
 	inline void disable_unchecked(CCheckListBox& list)
@@ -1029,7 +1038,7 @@ namespace
 
 		for (int i = 0; i < count; i++)
 			if (!list.GetCheck(i))
-				list.Enable(i, false);
+				list.Enable(i, FALSE);
 	}
 
 	class t_spells_page : public CPropertyPage
@@ -1052,9 +1061,9 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
-		int get_selected_building() const
+		t_spell_building get_selected_building() const
 		{
-			return m_building_box.GetItemData(m_building_box.GetCurSel());
+			return static_cast<t_spell_building>(m_building_box.GetItemData(m_building_box.GetCurSel()));
 		}
 		int get_selected_level() const
 		{
@@ -1119,7 +1128,7 @@ namespace
 		init_level_box();
 		init_spell_lists();
 		show_spells();
-		return true;
+		return TRUE;
 	}
 
 	VA(0x00536270, 0x8a)
@@ -1141,12 +1150,12 @@ namespace
 
 		read_allowed_spell(index);
 
-		int spell = m_allowed_spell_list.GetItemData(index);
+		t_spell spell = static_cast<t_spell>(m_allowed_spell_list.GetItemData(index));
 
 		if (!m_allowed_spells[spell] && m_required_spells[spell])
 		{
 			index = find_item(m_required_spell_list, spell);
-			m_required_spell_list.SetCheck(index, 0);
+			m_required_spell_list.SetCheck(index, BST_UNCHECKED);
 			read_required_spell(index);
 		}
 	}
@@ -1158,12 +1167,12 @@ namespace
 
 		read_required_spell(index);
 
-		int spell = m_required_spell_list.GetItemData(index);
+		t_spell spell = static_cast<t_spell>(m_required_spell_list.GetItemData(index));
 
 		if (m_required_spells[spell] && !m_allowed_spells[spell])
 		{
 			index = find_item(m_allowed_spell_list, spell);
-			m_allowed_spell_list.SetCheck(index, 1);
+			m_allowed_spell_list.SetCheck(index, BST_CHECKED);
 			read_allowed_spell(index);
 		}
 	}
@@ -1172,7 +1181,7 @@ namespace
 	VA(0x00536460, 0x229)
 	void t_spells_page::read_allowed_spell(int index)
 	{
-		int spell = m_allowed_spell_list.GetItemData(index);
+		t_spell spell = static_cast<t_spell>(m_allowed_spell_list.GetItemData(index));
 
 		if (m_allowed_spell_list.GetCheck(index))
 		{
@@ -1211,7 +1220,7 @@ namespace
 	VA(0x005366b0, 0x233)
 	void t_spells_page::read_required_spell(int index)
 	{
-		int spell = m_required_spell_list.GetItemData(index);
+		t_spell spell = static_cast<t_spell>(m_required_spell_list.GetItemData(index));
 
 		if (m_required_spell_list.GetCheck(index))
 		{
@@ -1242,14 +1251,14 @@ namespace
 	VA(0x005368f0, 0x172)
 	void t_spells_page::init_spell_lists()
 	{
-		int building = get_selected_building();
-		int level = get_selected_level();
+		t_spell_building building = get_selected_building();
+		int              level = get_selected_level();
 
 		m_required_spell_list.ResetContent();
 		m_allowed_spell_list.ResetContent();
 
 		t_town_type town_type = m_object.get_type();
-		int         alignment;
+		t_town_type alignment;
 
 		if (building == k_spell_building_mage_guild)
 			alignment = town_type;
@@ -1258,19 +1267,17 @@ namespace
 			if (town_type == k_town_life)
 				alignment = k_town_nature;
 			else
-				alignment = town_type - 1;
+				alignment = enum_subtract(town_type, 1);
 		}
 		else
 		{
 			if (town_type == k_town_nature)
 				alignment = k_town_life;
 			else
-				alignment = town_type + 1;
+				alignment = enum_add(town_type, 1);
 		}
-		for (int i = 0; i < k_spell_count; i++)
+		for (t_spell spell = k_spell_acid; spell < k_spell_count; enum_incr(spell))
 		{
-			t_spell spell = static_cast<t_spell>(i);
-
 			if (spell_is(spell, k_spell_property_teachable) && get_spell_alignment(spell) == alignment
 			    && get_spell_level(spell) == level)
 			{
@@ -1285,7 +1292,7 @@ namespace
 	VA(0x00536a70, 0xa6)
 	void t_spells_page::init_level_box()
 	{
-		for (int level = 1; level <= 5; level++)
+		for (int level = 1; level <= k_max_spell_level; level++)
 			insert_item(m_level_box, format_string("%i", level), level);
 		select_item(m_level_box, 1);
 	}
@@ -1293,8 +1300,8 @@ namespace
 	VA(0x00536b20, 0x98)
 	void t_spells_page::init_building_box()
 	{
-		for (int i = 0; i < k_spell_building_count; i++)
-			insert_item(m_building_box, get_spell_building_name(static_cast<t_spell_building>(i)), i);
+		for (t_spell_building building = k_spell_building_mage_guild; building < k_spell_building_count; enum_incr(building))
+			insert_item(m_building_box, get_spell_building_name(building), building);
 		select_item(m_building_box, k_spell_building_mage_guild);
 	}
 
@@ -1330,7 +1337,7 @@ namespace
 	}
 
 	// How many skills a school teaches.
-	int const k_school_skill_count = 4;
+	int const k_town_school_skill_count = 4;
 
 	class t_skills_page_base : public CPropertyPage
 	{
@@ -1391,20 +1398,20 @@ namespace
 		t_skill_set const& allowed_skills = m_object.get_allowed_skills();
 		t_skill_set const& required_skills = m_object.get_required_skills();
 
-		for (int i = 0; i < k_skill_type_count; i++)
+		for (t_skill_type skill = k_skill_tactics; skill < k_skill_type_count; enum_incr(skill))
 		{
-			if (!m_possible_skills[i])
+			if (!m_possible_skills[skill])
 				continue;
 
-			std::string name = get_name(static_cast<t_skill_type>(i));
+			std::string name = get_name(skill);
 			int         index = m_skill_list.AddString(name.c_str());
 
 			if (index >= 0)
 			{
-				m_skill_list.SetItemData(index, i);
-				if (required_skills[i])
+				m_skill_list.SetItemData(index, skill);
+				if (required_skills[skill])
 					m_skill_list.set_checked(index);
-				else if (allowed_skills[i])
+				else if (allowed_skills[skill])
 					m_skill_list.set_unchecked(index);
 				else
 					m_skill_list.set_disabled(index);
@@ -1412,7 +1419,7 @@ namespace
 		}
 		m_custom_skills_button.SetCheck(m_object.has_custom_skills());
 		update_controls();
-		return true;
+		return TRUE;
 	}
 
 	VA(0x00537130, 0x1ff)
@@ -1420,7 +1427,7 @@ namespace
 	{
 		CPropertyPage::OnOK();
 
-		bool has_custom_skills = m_custom_skills_button.GetCheck() != 0;
+		bool has_custom_skills = m_custom_skills_button.GetCheck() != BST_UNCHECKED;
 
 		if (has_custom_skills != m_object.has_custom_skills())
 		{
@@ -1434,7 +1441,7 @@ namespace
 
 		for (int i = 0; i < count; i++)
 		{
-			int skill = m_skill_list.GetItemData(i);
+			t_skill_type skill = static_cast<t_skill_type>(m_skill_list.GetItemData(i));
 
 			if (m_skill_list.is_checked(i))
 			{
@@ -1481,7 +1488,7 @@ namespace
 	VA(0x00537340, 0xde)
 	void t_town_skills_page::update_controls()
 	{
-		m_skill_list.EnableWindow(m_custom_skills_button.GetCheck() != 0);
+		m_skill_list.EnableWindow(m_custom_skills_button.GetCheck() != BST_UNCHECKED);
 
 		int count = m_skill_list.GetCount();
 		int allowed_count = 0;
@@ -1497,19 +1504,19 @@ namespace
 			}
 			else if (!m_skill_list.is_disabled(i))
 				allowed_count++;
-			m_skill_list.Enable(i, true);
+			m_skill_list.Enable(i);
 		}
-		if (allowed_count <= k_school_skill_count)
+		if (allowed_count <= k_town_school_skill_count)
 		{
 			for (i = 0; i < count; i++)
 				if (!m_skill_list.is_disabled(i))
-					m_skill_list.Enable(i, false);
+					m_skill_list.Enable(i, FALSE);
 		}
-		else if (required_count >= k_school_skill_count)
+		else if (required_count >= k_town_school_skill_count)
 		{
 			for (i = 0; i < count; i++)
 				if (!m_skill_list.is_checked(i))
-					m_skill_list.Enable(i, false);
+					m_skill_list.Enable(i, FALSE);
 		}
 	}
 
@@ -1538,7 +1545,7 @@ namespace
 	VA(0x005374b0, 0x35d)
 	void t_random_town_skills_page::update_controls()
 	{
-		m_skill_list.EnableWindow(m_custom_skills_button.GetCheck() != 0);
+		m_skill_list.EnableWindow(m_custom_skills_button.GetCheck() != BST_UNCHECKED);
 
 		t_skill_set const& order_skills = get_possible_town_school_skills(k_town_order);
 		t_skill_set const& life_skills = get_possible_town_school_skills(k_town_life);
@@ -1551,7 +1558,7 @@ namespace
 
 		for (i = 0; i < count; i++)
 		{
-			int skill = m_skill_list.GetItemData(i);
+			t_skill_type skill = static_cast<t_skill_type>(m_skill_list.GetItemData(i));
 
 			if (m_skill_list.is_checked(i))
 			{
@@ -1573,31 +1580,31 @@ namespace
 				if (life_skills[skill])
 					allowed_life_count++;
 			}
-			m_skill_list.Enable(i, true);
+			m_skill_list.Enable(i);
 		}
-		if (allowed_order_count <= k_school_skill_count)
+		if (allowed_order_count <= k_town_school_skill_count)
 		{
 			for (i = 0; i < count; i++)
 				if (!m_skill_list.is_disabled(i) && order_skills[m_skill_list.GetItemData(i)])
-					m_skill_list.Enable(i, false);
+					m_skill_list.Enable(i, FALSE);
 		}
-		else if (required_order_count >= k_school_skill_count)
+		else if (required_order_count >= k_town_school_skill_count)
 		{
 			for (i = 0; i < count; i++)
 				if (!m_skill_list.is_checked(i) && order_skills[m_skill_list.GetItemData(i)])
-					m_skill_list.Enable(i, false);
+					m_skill_list.Enable(i, FALSE);
 		}
-		if (allowed_life_count <= k_school_skill_count)
+		if (allowed_life_count <= k_town_school_skill_count)
 		{
 			for (i = 0; i < count; i++)
 				if (!m_skill_list.is_disabled(i) && life_skills[m_skill_list.GetItemData(i)])
-					m_skill_list.Enable(i, false);
+					m_skill_list.Enable(i, FALSE);
 		}
-		else if (required_life_count >= k_school_skill_count)
+		else if (required_life_count >= k_town_school_skill_count)
 		{
 			for (i = 0; i < count; i++)
 				if (!m_skill_list.is_checked(i) && life_skills[m_skill_list.GetItemData(i)])
-					m_skill_list.Enable(i, false);
+					m_skill_list.Enable(i, FALSE);
 		}
 	}
 
@@ -1783,21 +1790,21 @@ namespace
 	{
 		CPropertySheet::OnInitDialog();
 		m_ok_button = GetDlgItem(IDOK);
-		return true;
+		return TRUE;
 	}
 
 	VA(0x00537ff0, 0x14)
 	void t_town_sheet_base::enable_ok_button()
 	{
 		if (--m_ok_button_disable_count == 0)
-			m_ok_button->EnableWindow(true);
+			m_ok_button->EnableWindow();
 	}
 
 	VA(0x00538010, 0x17)
 	void t_town_sheet_base::disable_ok_button()
 	{
 		if (m_ok_button_disable_count++ == 0)
-			m_ok_button->EnableWindow(false);
+			m_ok_button->EnableWindow(FALSE);
 	}
 
 	class t_town_sheet : public t_town_sheet_base

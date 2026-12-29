@@ -206,12 +206,14 @@ def kept(text: str, wanted: set[tuple[str, int]]) -> str:
     return text
 
 
-def surroundings() -> list[bytes]:
-    """What a tree depends on beside the texts of the game: this file, clang, and all headers that are not the game's."""
-    folders = [path for path in includes() if path != ROOT / "include/game"]
-    headers = sorted({file for folder in folders for file in folder.glob("*.h")})
+def surroundings(*local: Path) -> list[bytes]:
+    """The compiler, search order and headers outside the per-source dependency walk."""
+    folders = includes()
+    separate = {ROOT / "include/game", *local}
+    headers = sorted({file for folder in folders if folder not in separate for file in folder.glob("*.h")})
     compiler = SPEC["toolchain"]["default"]
-    names = [os.environ.get("LIBCLANG_PATH", ""), str(toolchain(compiler)), str(directx()), *toolchain_includes(compiler)]
+    names = [os.environ.get("LIBCLANG_PATH", ""), str(toolchain(compiler)), str(directx()), *toolchain_includes(compiler),
+             *(str(folder.relative_to(ROOT)) for folder in folders)]
     return [Path(__file__).read_bytes(), "\n".join(names).encode(),
             *(part for file in headers for part in (str(file.relative_to(ROOT)).encode(), file.read_bytes()))]
 

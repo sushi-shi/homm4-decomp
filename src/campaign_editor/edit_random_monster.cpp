@@ -11,6 +11,7 @@
 #include "dialog_template_data.h"
 #include "edit_adv_object_context.h"
 #include "editor_random_monster.h"
+#include "enum_operators.h"
 #include "format_string.h"
 #include "linked_object_link_pane.h"
 #include "mfc_control_item_insert_failure.h"
@@ -24,6 +25,7 @@
 // of the members are ours.
 namespace
 {
+	int const k_strength_digits = 9;
 	int const k_maximum_strength = 999999999;
 
 	class t_general_page : public CPropertyPage
@@ -112,7 +114,7 @@ namespace
 
 	private:
 		std::string     get_configurations() const;
-		t_creature_type get_next_allowed_type(int type) const; // `type` itself, or one behind it
+		t_creature_type get_next_allowed_type(t_creature_type type) const; // starting with type
 		void            update_configurations();
 
 		t_dialog_template             m_template;
@@ -165,9 +167,9 @@ namespace
 		BOOL result = CPropertyPage::OnInitDialog();
 
 		m_custom_button.SetCheck(m_is_custom);
-		m_minimum_edit.LimitText(9);
+		m_minimum_edit.LimitText(k_strength_digits);
 		m_minimum_spin.SetRange(1, UD_MAXVAL);
-		m_maximum_edit.LimitText(9);
+		m_maximum_edit.LimitText(k_strength_digits);
 		m_maximum_spin.SetRange(1, UD_MAXVAL);
 		if (m_is_custom)
 		{
@@ -176,10 +178,10 @@ namespace
 		}
 		else
 		{
-			m_minimum_edit.EnableWindow(false);
-			m_minimum_spin.EnableWindow(false);
-			m_maximum_edit.EnableWindow(false);
-			m_maximum_spin.EnableWindow(false);
+			m_minimum_edit.EnableWindow(FALSE);
+			m_minimum_spin.EnableWindow(FALSE);
+			m_maximum_edit.EnableWindow(FALSE);
+			m_maximum_spin.EnableWindow(FALSE);
 		}
 		update_configurations();
 		return result;
@@ -209,12 +211,11 @@ namespace
 		}
 	}
 
-	t_creature_type t_strength_page_base::get_next_allowed_type(int type) const
+	t_creature_type t_strength_page_base::get_next_allowed_type(t_creature_type type) const
 	{
-		while (type < k_creature_count
-		       && (is_sea_creature(static_cast<t_creature_type>(type)) || !is_allowed(static_cast<t_creature_type>(type))))
-			type++;
-		return static_cast<t_creature_type>(type);
+		while (type < k_creature_count && (is_sea_creature(type) || !is_allowed(type)))
+			enum_incr(type);
+		return type;
 	}
 
 	// Evidence: the range of the map's maker counts peasants.
@@ -235,7 +236,7 @@ namespace
 			get_strength_range(minimum, maximum);
 
 		std::string     result;
-		t_creature_type type = get_next_allowed_type(0);
+		t_creature_type type = get_next_allowed_type(k_creature_air_elemental);
 
 		while (true)
 		{
@@ -254,7 +255,7 @@ namespace
 			else
 				result += format_string("%i ", minimum_count);
 			result += get_creature_name(type, maximum_count, false, false);
-			type = get_next_allowed_type(type + 1);
+			type = get_next_allowed_type(static_cast<t_creature_type>(type + 1));
 			if (type >= k_creature_count)
 				break;
 			result += "\r\n";

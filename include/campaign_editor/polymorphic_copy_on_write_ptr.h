@@ -16,9 +16,9 @@ template <class t_type>
 class t_cloner
 {
 public:
-	std::auto_ptr<t_type> operator()(t_type const* ptr) const
+	std::auto_ptr<t_type> operator()(t_type const* object) const
 	{
-		return ptr->clone();
+		return object->clone();
 	}
 };
 

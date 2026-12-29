@@ -1446,9 +1446,9 @@ void t_adv_object_listing_window_base::set_context_menu_handler(t_handler_1<CMen
 }
 
 VA(0x00421490, 0xd)
-void t_adv_object_listing_window_base::set_moves_by_default(bool value)
+void t_adv_object_listing_window_base::set_moves_by_default(bool moves_by_default)
 {
-	m_impl->m_moves_by_default = value;
+	m_impl->m_moves_by_default = moves_by_default;
 }
 
 VA(0x004214a0, 0xd)

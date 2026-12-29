@@ -69,17 +69,17 @@ namespace
 		return *table;
 	}
 
-	inline void read_binary(BYTE const*& ptr, BYTE* buffer, unsigned int size)
+	inline void read_binary(BYTE const*& source, BYTE* buffer, unsigned int size)
 	{
-		memcpy(buffer, ptr, size);
-		ptr += size;
+		memcpy(buffer, source, size);
+		source += size;
 	}
 
 	template <class t_type>
-	inline void read_binary(BYTE const*& ptr, t_type& value)
+	inline void read_binary(BYTE const*& source, t_type& value)
 	{
-		memcpy(&value, ptr, sizeof(t_type));
-		ptr += sizeof(t_type);
+		memcpy(&value, source, sizeof(t_type));
+		source += sizeof(t_type);
 	}
 
 	template <class t_type>
@@ -90,12 +90,12 @@ namespace
 	}
 
 	// Moves the pointer to the next multiple of the alignment behind the start.
-	inline void align_pointer(BYTE const* start, BYTE const*& ptr, unsigned int alignment)
+	inline void align_pointer(BYTE const* start, BYTE const*& source, unsigned int alignment)
 	{
-		unsigned int offset = ptr - start + alignment - 1;
+		unsigned int offset = source - start + alignment - 1;
 
 		offset -= offset % alignment;
-		ptr = start + offset;
+		source = start + offset;
 	}
 }
 
@@ -178,7 +178,7 @@ namespace
 
 	// Reads a string of 16-bit characters that ends with a zero.
 	VA(0x004d6450, 0xf8)
-	std::wstring read_string(BYTE const*& ptr)
+	std::wstring read_string(BYTE const*& source)
 	{
 		std::wstring result;
 
@@ -186,7 +186,7 @@ namespace
 		{
 			wchar_t character;
 
-			read_binary(ptr, character);
+			read_binary(source, character);
 			if (character == L'\0')
 				break;
 			result += character;
@@ -242,7 +242,7 @@ namespace
 	// One control of the dialog.
 	struct t_item
 	{
-		t_item(BYTE const*& ptr, bool extended);
+		t_item(BYTE const*& source, bool extended);
 
 		void write(std::vector<BYTE>& buffer, bool extended) const;
 
@@ -262,54 +262,54 @@ namespace
 }
 
 VA(0x004d6b70, 0x2ae)
-t_item::t_item(BYTE const*& ptr, bool extended)
+t_item::t_item(BYTE const*& source, bool extended)
 {
-	BYTE const* start = ptr;
+	BYTE const* start = source;
 
 	if (extended)
-		read_binary(ptr, m_header.extended);
+		read_binary(source, m_header.extended);
 	else
-		read_binary(ptr, m_header.plain);
-	align_pointer(start, ptr, sizeof(WORD));
+		read_binary(source, m_header.plain);
+	align_pointer(start, source, sizeof(WORD));
 
 	WORD marker;
 
-	read_binary(ptr, marker);
+	read_binary(source, marker);
 	if (marker == k_ordinal_marker)
 	{
 		m_class_is_string = false;
-		read_binary(ptr, m_class_ordinal);
+		read_binary(source, m_class_ordinal);
 	}
 	else
 	{
 		m_class_is_string = true;
-		ptr -= sizeof(WORD);
-		read_string(ptr).swap(m_class_name);
+		source -= sizeof(WORD);
+		read_string(source).swap(m_class_name);
 	}
 
-	read_binary(ptr, marker);
+	read_binary(source, marker);
 	if (marker == k_ordinal_marker)
 	{
 		m_text_is_string = false;
-		read_binary(ptr, m_text_ordinal);
+		read_binary(source, m_text_ordinal);
 	}
 	else
 	{
 		m_text_is_string = true;
-		ptr -= sizeof(WORD);
-		to_narrow(read_string(ptr)).swap(m_text);
+		source -= sizeof(WORD);
+		to_narrow(read_string(source)).swap(m_text);
 	}
 
 	WORD size;
 
-	read_binary(ptr, size);
+	read_binary(source, size);
 	if (size == 0)
 		write_binary(m_creation_data, WORD(0));
 	else
 	{
 		m_creation_data.resize(size);
-		ptr -= sizeof(WORD);
-		read_binary(ptr, m_creation_data.begin(), size);
+		source -= sizeof(WORD);
+		read_binary(source, m_creation_data.begin(), size);
 	}
 }
 
@@ -387,58 +387,58 @@ t_dialog_template_data::t_dialog_template_data(UINT id)
 
 	t_impl&     impl = *m_impl;
 	bool        extended = reinterpret_cast<t_dialog_template_ex const*>(start)->signature == k_extended_signature;
-	BYTE const* ptr = start;
+	BYTE const* source = start;
 
 	if (extended)
-		read_binary(ptr, impl.m_header.extended);
+		read_binary(source, impl.m_header.extended);
 	else
-		read_binary(ptr, impl.m_header.plain);
-	align_pointer(start, ptr, sizeof(WORD));
+		read_binary(source, impl.m_header.plain);
+	align_pointer(start, source, sizeof(WORD));
 
 	WORD marker;
 
-	read_binary(ptr, marker);
+	read_binary(source, marker);
 	if (marker == k_ordinal_marker)
 	{
 		impl.m_menu_is_string = false;
-		read_binary(ptr, impl.m_menu_ordinal);
+		read_binary(source, impl.m_menu_ordinal);
 	}
 	else
 	{
 		impl.m_menu_is_string = true;
-		ptr -= sizeof(WORD);
-		read_string(ptr).swap(impl.m_menu_name);
+		source -= sizeof(WORD);
+		read_string(source).swap(impl.m_menu_name);
 	}
 
-	read_binary(ptr, marker);
+	read_binary(source, marker);
 	if (marker == k_ordinal_marker)
 	{
 		impl.m_class_is_string = false;
-		read_binary(ptr, impl.m_class_ordinal);
+		read_binary(source, impl.m_class_ordinal);
 	}
 	else
 	{
 		impl.m_class_is_string = true;
-		ptr -= sizeof(WORD);
-		read_string(ptr).swap(impl.m_class_name);
+		source -= sizeof(WORD);
+		read_string(source).swap(impl.m_class_name);
 	}
 
-	to_narrow(read_string(ptr)).swap(impl.m_title);
+	to_narrow(read_string(source)).swap(impl.m_title);
 
 	if (impl.has_font())
 	{
-		read_binary(ptr, impl.m_font_size);
+		read_binary(source, impl.m_font_size);
 		if (extended)
 		{
-			read_binary(ptr, impl.m_font_weight);
-			read_binary(ptr, impl.m_font_italic_and_charset);
+			read_binary(source, impl.m_font_weight);
+			read_binary(source, impl.m_font_italic_and_charset);
 		}
 		else
 		{
 			impl.m_font_weight = 0;
 			impl.m_font_italic_and_charset = 0;
 		}
-		read_string(ptr).swap(impl.m_font_name);
+		read_string(source).swap(impl.m_font_name);
 	}
 
 	int count = impl.get_item_count();
@@ -446,8 +446,8 @@ t_dialog_template_data::t_dialog_template_data(UINT id)
 	impl.m_items.reserve(count);
 	for (; count > 0; count--)
 	{
-		align_pointer(start, ptr, sizeof(DWORD));
-		impl.m_items.push_back(t_shared_ptr<t_item>(new t_item(ptr, extended)));
+		align_pointer(start, source, sizeof(DWORD));
+		impl.m_items.push_back(t_shared_ptr<t_item>(new t_item(source, extended)));
 	}
 }
 

@@ -81,7 +81,7 @@ private:
 	// Dead in retail (never read): the constructor clears both coordinates.
 	//
 	// Evidence: 0x48f1a0 writes zeros at offsets 0x50 and 0x54. Their meaning is unknown.
-	t_screen_point            m_unused;
+	t_screen_point            m_unknown_50;
 	int                       m_minimized_count;
 }; // SIZE(t_campaign_window, 0x5c)
 
@@ -123,7 +123,7 @@ BOOL t_campaign_window::OnCmdMsg(UINT nID, int nCode, void* pExtra, AFX_CMDHANDL
 VA(0x0048f1a0, 0x9e)
 t_campaign_window::t_campaign_window(t_campaign_window_client& client, t_campaign_doc_body& doc_body,
                                      int minimized_count)
-	: m_client(client), m_doc_body(doc_body), m_unused(0, 0), m_minimized_count(minimized_count)
+	: m_client(client), m_doc_body(doc_body), m_unknown_50(0, 0), m_minimized_count(minimized_count)
 {
 	m_doc_body.add_viewer(*this);
 }

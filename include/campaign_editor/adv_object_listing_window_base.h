@@ -44,7 +44,7 @@ public:
 	void                       select_object(int index);
 	void                       set_context_menu_handler(t_handler_1<CMenu*> handler);
 	// Whether an object of another window is moved, and not copied, without a key.
-	void                       set_moves_by_default(bool value);
+	void                       set_moves_by_default(bool moves_by_default);
 	void                       set_selection(int index); // draws nothing
 	void                       update_scroll_bar();
 	void                       update_tool_tips();

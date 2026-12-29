@@ -28,7 +28,7 @@ t_shared_file::t_shared_file(std::string name, std::string mode, t_derived_file_
 		break;
 	}
 	m_file->open(name.c_str(), mode.c_str());
-	m_name = name;
+	m_filename = name;
 	m_file_system = file_system;
 }
 
@@ -65,7 +65,7 @@ bool t_resource_shared_file::open(char const* name, char const* mode, t_derived_
 	bool result = m_file->open(name, mode);
 
 	if (result == true)
-		m_name = name;
+		m_filename = name;
 	return result;
 }
 

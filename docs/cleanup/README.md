@@ -58,9 +58,9 @@ is reported as spent.
 - [Warnings of the compilers](compiler-warnings.md)
 - [Names that are ours](name-review.md), and what proves the others
 
-## Two forms that both are original
+## Pointers and loop variables
 
-- **A null pointer** is `0`: [null pointer constants](null-constants.md).
+- **A null pointer** is written [`NULL`](null-constants.md) in both the game and the campaign editor.
 - **The variable of a loop** stands in the loop, `for (int i = 0; ...)`, or in front of it, `int i;` at the top of the function.
   The authors wrote both, so neither is a mistake to clean up. Three things tell them apart: the first form costs the
   inliner [three tuples more](../vc6/inliner.md#the-same-code-at-another-cost); a variable whose address is taken has

@@ -136,6 +136,9 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
   player's function, stood above the branch in which the computer's hero gets experience and Necromancy raises skeletons. If the meaning is
   not proven, choose a neutral name. A comment about what the player sees needs the code, a text or a table as its proof, not a name.
 - A type is `bool` where the decorated name says so, and receives `true` or `false`.
+- Use `NULL` for null pointers in the game and the editor, including defaults and assertions. Keep
+  numeric zeros, character terminators and file sentinels in their own types. See
+  [null pointer constants](docs/cleanup/null-constants.md) and `homm4 null-constants`.
 - No C-style casts. Use an enum type where the decorated name proves one.
 - [Naming conventions](docs/matching/naming.md) says what proves a name and in which order the witnesses count.
 

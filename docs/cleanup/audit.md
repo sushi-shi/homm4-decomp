@@ -137,14 +137,16 @@ Two asserts of 2002 point at errors of the original:
 - `get_direction_offset` wants a valid direction. `t_adventure_enemy_marker::mark_enemy` never sets that of the enemy's own
   cell. A debug build fills the variables with `0xcc`, which makes a valid 6 here, so the authors never saw it.
 
+## Since the game audit
+
+The game and the campaign editor both use [`NULL` for null pointers](null-constants.md).
+The [editor review](editor.md) covers MFC and the campaign editor's own code.
+
 ## Does not apply
 
-- **`NULL` for null pointers.** The asserts of the debug build compare with 0, and none has `NULL`:
-  [null-constants.md](null-constants.md).
 - **`g_` and `s_` in front of variables.** The debug map proves 116 of the 122 names without a prefix.
 - **Line numbers of another build.** The debug map has none, and the Mac program has no symbols.
 - **`land`.** One checkout merges and pushes, so nobody has to wait for a lock.
-- **Pages on the editors and on MFC.** So far only the game is reconstructed, and it does not use MFC.
 
 ## What the comparison found in the game
 

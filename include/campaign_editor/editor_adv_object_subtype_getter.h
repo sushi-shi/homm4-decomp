@@ -1,7 +1,7 @@
 // Asks an object of the editor's map whether it is of one class, without dynamic_cast.
 //
-// Evidence: the tables at 0x7232c8 and 0x749d94 override just one const visit each,
-// at slots 12 and 28. Both call 0x61ee50, which stores the object at offset 4 and
+// Evidence: the tables at 0x7232c8 and 0x749d94 override both visits of their class, at
+// slots 12, 13 and 28, 29. All four are 0x61ee50, which stores the object at offset 4 and
 // returns true.
 #ifndef EDITOR_ADV_OBJECT_SUBTYPE_GETTER_H
 #define EDITOR_ADV_OBJECT_SUBTYPE_GETTER_H
@@ -20,6 +20,11 @@ public:
 		return m_object;
 	}
 	using t_editor_adv_object_visitor::visit;
+	virtual bool visit(t_subtype& object)
+	{
+		m_object = &object;
+		return true;
+	}
 	virtual bool visit(t_subtype const& object)
 	{
 		m_object = &object;

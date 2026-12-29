@@ -333,7 +333,7 @@ t_adv_conservatory::t_adv_conservatory(std::string const& model_name)
 		ok_dialog(k_map_needs_addition);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
-	m_allowed_spells.set();
+	m_potential_spells.set();
 }
 
 VA(0x00437560, 0x85)
@@ -346,7 +346,7 @@ bool t_adv_conservatory::read_from_map(std::streambuf& stream, t_progress_handle
 	switch (version)
 	{
 		case 1:
-			if (!::read(stream, m_allowed_spells))
+			if (!::read(stream, m_potential_spells))
 				return false;
 			if (!::read(stream, m_required_spells))
 				return false;
@@ -386,7 +386,7 @@ void t_adv_conservatory::create_items_list()
 			continue;
 		if (!is_teachable(spell))
 			continue;
-		if (!m_allowed_spells[spell])
+		if (!m_potential_spells[spell])
 			continue;
 		spells[get_spell_level(spell) - 1].set(spell);
 	}
@@ -448,7 +448,7 @@ t_adv_random_conservatory::t_adv_random_conservatory(std::string const& model_na
 		ok_dialog(k_map_needs_second_addition);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
-	m_allowed_spells.set();
+	m_potential_spells.set();
 }
 
 VA(0x00437ea0, 0xa4)
@@ -464,7 +464,7 @@ bool t_adv_random_conservatory::read_from_map(std::streambuf& stream, t_progress
 			m_linkage_data.reset();
 			break;
 		case 2:
-			if (!::read(stream, m_allowed_spells))
+			if (!::read(stream, m_potential_spells))
 				return false;
 			if (!::read(stream, m_required_spells))
 				return false;
@@ -512,7 +512,7 @@ void t_adv_random_conservatory::place(t_adventure_map& map, t_adv_map_point cons
 {
 	t_adv_conservatory* conservatory = new t_adv_conservatory(k_conservatory_model_names[m_alignment]);
 
-	conservatory->set_allowed_spells(m_allowed_spells);
+	conservatory->set_potential_spells(m_potential_spells);
 	conservatory->set_required_spells(m_required_spells);
 	conservatory->place(map, point);
 }

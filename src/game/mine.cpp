@@ -399,7 +399,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	t_player*                     player = army->get_owner();
 	t_material_array              missing;
 	t_adv_map_point               position;
-	std::string                   unused_text;
+	std::string                   message; // Dead in retail (never used)
 	t_counted_ptr<t_basic_dialog> dialog;
 	std::string                   text;
 

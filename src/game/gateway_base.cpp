@@ -31,17 +31,17 @@ namespace
 
 std::string t_gateway_base::get_balloon_help() const
 {
-	if (m_name.empty())
+	if (m_identifier.empty())
 		return t_stationary_adventure_object::get_balloon_help();
-	return replace_keywords(k_named_object_balloon_help, "%name", m_name, "%type", get_text("name"));
+	return replace_keywords(k_named_object_balloon_help, "%name", m_identifier, "%type", get_text("name"));
 }
 
 VA(0x00723280, 0x141)
 std::string t_gateway_base::get_name() const
 {
-	if (m_name.empty())
+	if (m_identifier.empty())
 		return t_stationary_adventure_object::get_name();
-	return m_name;
+	return m_identifier;
 }
 
 int t_gateway_base::get_version() const
@@ -53,14 +53,14 @@ VA(0x007233d0, 0x190)
 void t_gateway_base::initialize(t_adventure_map& map)
 {
 	t_stationary_adventure_object::initialize(map);
-	if (m_name.empty())
-		m_name = map.get_random_name(get_model_type());
+	if (m_identifier.empty())
+		m_identifier = map.get_random_name(get_model_type());
 }
 
 VA(0x00723560, 0x29)
 bool t_gateway_base::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	return version < 1 || read_string16(stream, m_name);
+	return version < 1 || read_string16(stream, m_identifier);
 }
 
 bool t_gateway_base::read_from_map(std::streambuf& stream, t_progress_handler* handler)
@@ -69,13 +69,13 @@ bool t_gateway_base::read_from_map(std::streambuf& stream, t_progress_handler* h
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	return version < 1 || read_string16(stream, m_name);
+	return version < 1 || read_string16(stream, m_identifier);
 }
 
 VA(0x00723590, 0x62)
 bool t_gateway_base::write(std::streambuf& stream) const
 {
-	return write_string16(stream, m_name);
+	return write_string16(stream, m_identifier);
 }
 
 VA(0x00723600, 0x211)
@@ -145,14 +145,14 @@ namespace
 
 	t_army* t_exit_scanner::get_blocking_army(t_adv_map_point& point)
 	{
-		// Evidence: the debug build has the 8 bytes of this test in front of `unused`, the Mac
-		// compares the 0 of the constructor with 0 and jumps behind the scan. `== 0` for the first
-		// and `!= 0` for the second exchange two operands in teleport_army.
+		// Evidence: the debug build has the 8 bytes of this test in front of `trigger_point`, the
+		// Mac compares the 0 of the constructor with 0 and jumps behind the scan. `== 0` for the
+		// first and `!= 0` for the second exchange two operands in teleport_army.
 		if (!m_blocking_army)
 		{
-			t_adv_map_point unused;
+			t_adv_map_point trigger_point;
 
-			m_exit.scan_adjacent_spaces(bound_handler(*this, &t_exit_scanner::scan_callback), unused);
+			m_exit.scan_adjacent_spaces(bound_handler(*this, &t_exit_scanner::scan_callback), trigger_point);
 		}
 		if (m_blocking_army)
 			point = m_point;
@@ -163,11 +163,11 @@ namespace
 	void t_exit_scanner::scan_callback(t_adv_map_point const& trigger_point, t_adv_map_point const& point, bool& stop)
 	{
 		t_adventure_tile const& tile = m_map.get_adv_tile(trigger_point);
-		int const*              object;
+		int const*              id;
 
-		for (object = tile.triggers_begin(trigger_point.on_bridge); object != tile.triggers_end(trigger_point.on_bridge); object++)
+		for (id = tile.triggers_begin(trigger_point.on_bridge); id != tile.triggers_end(trigger_point.on_bridge); id++)
 		{
-			t_army* army = m_map.get_adv_object(*object).get_army();
+			t_army* army = m_map.get_adv_object(*id).get_army();
 
 			if (army != NULL)
 			{

@@ -184,6 +184,16 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   text keys. Compiler order supports 396 names. The header lists the remaining 21. All 1,316 comparisons held.
   `2151ab243` distinguished the script exception owners and the owner pane offsets +0x70, +0x9c and +0xa0.
 
+- **Mechanical passes, 29 December.** The toolkit's header has the published names and signatures, by slot
+  ([toolkit-names.tsv](../../config/reviews/editor/toolkit-names.tsv)). Steps through an enumeration use `enum_incr` and its type
+  where the functions stay exact. They do not in
+  `t_discrete_event_properties_effects_page::OnInitDialog` (`0x4daaf0`, 81.23) and in the edges of `0x5e5260` (94.54).
+  Every enumeration has a verdict in [enums.tsv](../../config/reviews/editor/enums.tsv). The versions of objects go by the names of
+  `map_version.h`, those of an object's record stand in `editor_adv_object_io.h`. Check boxes are `BST_CHECKED` and
+  `BST_UNCHECKED`. The bit from a `bool` is written with `?:`, since the five pages that set a box from the map make 0 or 1 with
+  `setne` (90.84 to 96.32 without). Compiled and worse: a `for` loop in `create_default_army` (`0x497d20`, 79.85), a `while` with
+  the test in the search for a portrait (`0x5216c0`, 95.83), a typed step in the page of the obelisks (`0x4eea10`, 89.50), one search in front of the toolbar loops (`0x5cc480`, 92.26).
+
 ## Match-only forms
 
 The 395 files in these groups cover 4,513 authored bodies, with 493 changed. Of 37 provisional choices, five
@@ -212,6 +222,9 @@ homm4 --image editor null-constants --errors
 
 Record one row per completed file in [files.tsv](../../config/reviews/editor/files.tsv) with counts, remaining questions and the
 `sha256sum` of the reviewed file, which `debt --read FILE` puts there. `--unread` reopens a file whose contents changed. Record exceptions by site and reason
-in [debt.tsv](../../config/reviews/editor/debt.tsv), removing spent rows. Pair each flag with [its row](levers.editor.md) in the
+in [debt.tsv](../../config/reviews/editor/debt.tsv), removing spent rows. A reason begins with `Score only:` if nothing but the
+comparison speaks for the place: a plainer form was compiled and costs a function its score, and no witness says what the original
+had. `grep "Score only:" config/reviews/editor/debt.tsv` lists these, and `debt --kept KIND` shows them at their lines. Try them again when a
+header or another unit changes. Pair each flag with [its row](levers.editor.md) in the
 [game table's format](levers.md). Keep this queue for active families and decisions. Finish when no files are unread,
 all findings are fixed or justified, all lever records pair, and every affected comparison has been verified.

@@ -137,7 +137,7 @@ void t_gateway_properties_dialog::on_name_change()
 VA(0x0051e170, 0x118)
 void t_gateway_properties_dialog::on_name_type_clicked()
 {
-	if (m_custom_button.GetCheck())
+	if (m_custom_button.GetCheck() != BST_UNCHECKED)
 	{
 		if (!m_is_custom)
 		{

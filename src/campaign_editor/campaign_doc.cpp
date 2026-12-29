@@ -57,7 +57,9 @@ char const k_text_file_extension[] = "txt";
 namespace
 {
 	int const k_first_file_version = 3;
-	int const k_file_version = 22;
+	int const k_file_version_with_campaigns = 21; // before, a file held one map
+	int const k_file_version_with_transitions = 22; // before, those of the terrain are made when the file is read
+	int const k_file_version = k_file_version_with_transitions;
 	char const k_signature[] = "H4CAMPAIGN";
 
 	// The marks in the file with the texts of a campaign.
@@ -537,7 +539,7 @@ namespace
 				t_inflate_filter filter(stream);
 
 				read_header(filter, version);
-				if (version < 21)
+				if (version < k_file_version_with_campaigns)
 					return std::auto_ptr<t_editor_campaign>(read_old_campaign(filter, version, name).release());
 			}
 			catch (t_inflate_filter::t_data_error const&)
@@ -551,7 +553,7 @@ namespace
 			else
 				campaign.reset(read_campaign<t_editor_single_scenario_campaign>(stream).release());
 
-			if (version < 22)
+			if (version < k_file_version_with_transitions)
 				update_transitions(*campaign);
 		}
 		catch (t_streambuf_read_failure const&)
@@ -574,7 +576,7 @@ namespace
 				int version;
 
 				read_header(filter, version);
-				if (version < 21)
+				if (version < k_file_version_with_campaigns)
 					return read_old_campaign(filter, version, name);
 			}
 			catch (t_inflate_filter::t_data_error const&)
@@ -704,9 +706,9 @@ namespace
 
 		for (t_vector_set<t_map_point_2d>::const_iterator end = points.end(), point = points.begin(); point != end; ++point)
 		{
-			for (int direction = 0; direction < k_direction_count; ++direction)
+			for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 			{
-				t_map_point_2d neighbor = *point + get_direction_offset(t_direction(direction));
+				t_map_point_2d neighbor = *point + get_direction_offset(direction);
 
 				if (map.is_valid(neighbor))
 					result.insert(neighbor);

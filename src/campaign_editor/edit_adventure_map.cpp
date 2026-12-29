@@ -67,11 +67,11 @@ namespace
 	public:
 		t_redraw_lock(CWnd& window) : m_window(window)
 		{
-			window.SetRedraw(false);
+			window.SetRedraw(FALSE);
 		}
 		~t_redraw_lock()
 		{
-			m_window.SetRedraw(true);
+			m_window.SetRedraw();
 		}
 
 	private:
@@ -201,7 +201,7 @@ namespace
 
 		bool has_artifacts = false;
 
-		for (t_artifact_type type = t_artifact_type(0); type < k_artifact_type_count; type = t_artifact_type(type + 1))
+		for (t_artifact_type type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 		{
 			if (is_cut(type))
 				continue;
@@ -210,7 +210,7 @@ namespace
 				t_spell_ai_importance_map& spells = type == k_artifact_parchment ? m_parchments : m_scrolls;
 				bool                       has_free_spell = false;
 
-				for (t_spell spell = t_spell(0); !has_free_spell && spell != k_spell_count; spell = t_spell(spell + 1))
+				for (t_spell spell = t_spell(0); !has_free_spell && spell != k_spell_count; enum_incr(spell))
 				{
 					if (spell_is(spell, k_spell_property_teachable) && spells.find(spell) == spells.end())
 						has_free_spell = true;
@@ -238,7 +238,7 @@ namespace
 			insert_item(m_importance_box, k_ai_importance_vital_str, k_ai_importance_vital);
 			select_item(m_importance_box, k_ai_importance_high);
 		}
-		return true;
+		return TRUE;
 	}
 
 	VA(0x004ea080, 0x272)
@@ -263,7 +263,7 @@ namespace
 					allowed_spells.set();
 					for (t_spell_ai_importance_map::iterator used = spells.begin(); used != spells.end(); used++)
 						allowed_spells.reset(used->first);
-					for (t_spell spell = t_spell(0); spell < k_spell_count; spell = t_spell(spell + 1))
+					for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 					{
 						if (!spell_is(spell, k_spell_property_teachable))
 							allowed_spells.reset(spell);
@@ -597,7 +597,7 @@ namespace
 		m_artifact_list.SetCurSel(0);
 		update_buttons();
 		m_modified = false;
-		return true;
+		return TRUE;
 	}
 
 	VA(0x004ebad0, 0x185)
@@ -720,7 +720,7 @@ namespace
 		t_editor_adventure_map::t_triggerable_event_list m_triggerable_events;
 		t_editor_adventure_map::t_continuous_event_list  m_continuous_events;
 		t_editor_adventure_map::t_placed_event_list      m_placed_events;
-		int                                              m_category; // the list that can be seen
+		t_map_event_category                             m_category; // the list that can be seen
 		CComboBox                                        m_category_box;
 		t_owned_ptr<CDialog>                             m_event_lists[k_map_event_category_count];
 	}; // SIZE(t_events_page, 0x12c)
@@ -824,7 +824,7 @@ namespace
 	VA(0x004ed140, 0x64)
 	void t_events_page::on_category_selected()
 	{
-		int category = m_category_box.GetItemData(m_category_box.GetCurSel());
+		t_map_event_category category = static_cast<t_map_event_category>(m_category_box.GetItemData(m_category_box.GetCurSel()));
 
 		if (category != m_category)
 		{
@@ -837,8 +837,9 @@ namespace
 	VA(0x004ed1b0, 0xa6)
 	void t_events_page::init_category_box()
 	{
-		for (int i = 0; i < k_map_event_category_count; i++)
-			insert_item(m_category_box, get_map_event_category_name(static_cast<t_map_event_category>(i)), i);
+		for (t_map_event_category category = k_map_event_category_timed; category < k_map_event_category_count;
+		     enum_incr(category))
+			insert_item(m_category_box, get_map_event_category_name(category), category);
 		m_category = k_map_event_category_timed;
 		select_item(m_category_box, k_map_event_category_timed);
 	}
@@ -898,9 +899,9 @@ namespace
 
 		m_amount_edit.GetWindowText(text);
 		if (atoi(text) <= 0)
-			m_ok_button.EnableWindow(false);
+			m_ok_button.EnableWindow(FALSE);
 		else
-			m_ok_button.EnableWindow(true);
+			m_ok_button.EnableWindow();
 	}
 
 	VA(0x004ed690, 0x116)
@@ -910,12 +911,12 @@ namespace
 
 		int selection = 0;
 
-		for (int i = 0; i < k_material_count; i++)
+		for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 		{
-			int index = m_material_box.AddString(get_material_name(static_cast<t_material>(i)).c_str());
+			int index = m_material_box.AddString(get_material_name(material).c_str());
 
-			m_material_box.SetItemData(index, i);
-			if (i == m_reward.get_material())
+			m_material_box.SetItemData(index, material);
+			if (material == m_reward.get_material())
 				selection = index;
 		}
 		m_material_box.SetCurSel(selection);
@@ -923,7 +924,7 @@ namespace
 		std::string text = format_string("%u", m_reward.get_amount());
 
 		m_amount_edit.SetWindowText(text.c_str());
-		return true;
+		return TRUE;
 	}
 
 	VA(0x004ed7b0, 0xae)
@@ -985,7 +986,7 @@ namespace
 			return m_rewards[m_color];
 		}
 		unsigned get_unused_reward_id();
-		void select_color(int color);
+		void select_color(t_obelisk_color color);
 		void show_color();
 		void update_controls();
 
@@ -999,7 +1000,7 @@ namespace
 		CEdit                         m_needed_count_edit;
 		t_listbox_with_delete_handler m_reward_list;
 		bool                          m_has_custom_rewards[k_obelisk_color_count];
-		int                           m_color;
+		t_obelisk_color               m_color;
 		t_dialog_template             m_dialog_template;
 		t_editor_adventure_map&       m_map;
 		bool                          m_modified;
@@ -1023,13 +1024,12 @@ namespace
 	END_MESSAGE_MAP()
 
 	VA(0x004ed870, 0x2f4)
-	t_obelisk_page::t_obelisk_page(t_editor_adventure_map& map) : m_color(0), m_map(map), m_modified(false)
+	t_obelisk_page::t_obelisk_page(t_editor_adventure_map& map) : m_color(k_obelisk_gold), m_map(map), m_modified(false)
 	{
 		m_reward_list.set_delete_handler(bound_handler(*this, &t_obelisk_page::on_delete_clicked));
-		for (int color = 0; color < k_obelisk_color_count; color++)
+		for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 		{
-			t_editor_obelisk_data const& data
-				= static_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(static_cast<t_obelisk_color>(color));
+			t_editor_obelisk_data const& data = static_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color);
 			unsigned reward_id = 1;
 
 			m_has_custom_rewards[color] = data.has_custom_rewards();
@@ -1161,34 +1161,34 @@ namespace
 	VA(0x004ee660, 0xd0)
 	void t_obelisk_page::update_controls()
 	{
-		if (m_custom_rewards_button.GetCheck() != 0)
+		if (m_custom_rewards_button.GetCheck() != BST_UNCHECKED)
 		{
-			m_reward_list.EnableWindow(true);
-			m_add_artifact_button.EnableWindow(true);
-			m_add_material_button.EnableWindow(true);
+			m_reward_list.EnableWindow();
+			m_add_artifact_button.EnableWindow();
+			m_add_material_button.EnableWindow();
 			if (get_rewards().empty())
 			{
-				m_delete_button.EnableWindow(false);
-				m_edit_button.EnableWindow(false);
+				m_delete_button.EnableWindow(FALSE);
+				m_edit_button.EnableWindow(FALSE);
 			}
 			else if (m_reward_list.GetCurSel() < 0)
 			{
-				m_delete_button.EnableWindow(false);
-				m_edit_button.EnableWindow(false);
+				m_delete_button.EnableWindow(FALSE);
+				m_edit_button.EnableWindow(FALSE);
 			}
 			else
 			{
-				m_delete_button.EnableWindow(true);
-				m_edit_button.EnableWindow(true);
+				m_delete_button.EnableWindow();
+				m_edit_button.EnableWindow();
 			}
 		}
 		else
 		{
-			m_reward_list.EnableWindow(false);
-			m_add_artifact_button.EnableWindow(false);
-			m_add_material_button.EnableWindow(false);
-			m_delete_button.EnableWindow(false);
-			m_edit_button.EnableWindow(false);
+			m_reward_list.EnableWindow(FALSE);
+			m_add_artifact_button.EnableWindow(FALSE);
+			m_add_material_button.EnableWindow(FALSE);
+			m_delete_button.EnableWindow(FALSE);
+			m_edit_button.EnableWindow(FALSE);
 		}
 	}
 
@@ -1198,7 +1198,7 @@ namespace
 		delete_reward();
 	}
 
-	inline void t_obelisk_page::select_color(int color)
+	inline void t_obelisk_page::select_color(t_obelisk_color color)
 	{
 		int index;
 
@@ -1224,7 +1224,7 @@ namespace
 	VA(0x004ee740, 0x21c)
 	bool t_obelisk_page::validate(CPropertySheet& sheet)
 	{
-		for (int color = 0; color < k_obelisk_color_count; color++)
+		for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 		{
 			if (m_has_custom_rewards[color] && m_rewards[color].empty())
 			{
@@ -1259,17 +1259,17 @@ namespace
 
 		int selection = 0;
 
-		for (int i = 0; i < k_obelisk_color_count; i++)
+		for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 		{
-			int index = m_color_box.AddString(k_obelisk_color_names[i]->c_str());
+			int index = m_color_box.AddString(k_obelisk_color_names[color]->c_str());
 
-			m_color_box.SetItemData(index, i);
-			if (i == m_color)
+			m_color_box.SetItemData(index, color);
+			if (color == m_color)
 				selection = index;
 		}
 		m_color_box.SetCurSel(selection);
 		show_color();
-		return true;
+		return TRUE;
 	}
 
 	// Evidence: naming the comparison gives the iterator of the new rewards
@@ -1306,7 +1306,7 @@ namespace
 					for (t_editor_obelisk_data::t_reward_list::const_iterator new_reward = rewards.begin();
 					     !is_different && new_reward != rewards.end(); new_reward++)
 					{
-						bool equal = (*old_reward == *new_reward);
+						bool equal = *old_reward == *new_reward;
 
 						if (!equal)
 							is_different = true;
@@ -1420,14 +1420,14 @@ namespace
 			index = 0;
 			m_color_box.SetCurSel(0);
 		}
-		m_color = m_color_box.GetItemData(index);
+		m_color = static_cast<t_obelisk_color>(m_color_box.GetItemData(index));
 		show_color();
 	}
 
 	VA(0x004ef2d0, 0x34)
 	void t_obelisk_page::on_custom_rewards_clicked()
 	{
-		m_has_custom_rewards[m_color] = m_custom_rewards_button.GetCheck() != 0;
+		m_has_custom_rewards[m_color] = m_custom_rewards_button.GetCheck() != BST_UNCHECKED;
 		update_controls();
 	}
 
@@ -1440,7 +1440,7 @@ namespace
 	VA(0x004ef320, 0x49)
 	void t_obelisk_page::on_needed_count_clicked()
 	{
-		bool has_needed_count = m_needed_count_button.GetCheck() != 0;
+		bool has_needed_count = m_needed_count_button.GetCheck() != BST_UNCHECKED;
 
 		m_has_needed_count[m_color] = has_needed_count;
 		m_needed_count_edit.EnableWindow(has_needed_count);
@@ -1621,7 +1621,7 @@ namespace
 	VA(0x004efb20, 0x18e)
 	t_winloss_page::t_winloss_page(t_editor_adventure_map& map) : m_map(map), m_modified(false)
 	{
-		// Dead in retail (never read): the text of the general page.
+		// Dead in retail (never used): the page shows the descriptions that OnInitDialog reads.
 		std::string description = add_carriage_returns(map.get_map_description());
 
 		create_dialog_template(IDD_MAP_PROPERTIES_WINLOSS, "map_properties_winloss", m_dialog_template);
@@ -1643,19 +1643,19 @@ namespace
 	BOOL t_winloss_page::OnInitDialog()
 	{
 		CPropertyPage::OnInitDialog();
-		m_enable_standard_victory_button.SetCheck(m_map.is_standard_victory_condition_enabled() ? 1 : 0);
-		m_loss_customize_button.SetCheck(m_map.get_custom_loss_condition_enabled() ? 1 : 0);
+		m_enable_standard_victory_button.SetCheck(m_map.is_standard_victory_condition_enabled() ? BST_CHECKED : BST_UNCHECKED);
+		m_loss_customize_button.SetCheck(m_map.get_custom_loss_condition_enabled() ? BST_CHECKED : BST_UNCHECKED);
 
 		std::string loss_condition = add_carriage_returns(m_map.get_loss_condition());
 
 		m_loss_edit.SetWindowText(loss_condition.c_str());
-		m_victory_customize_button.SetCheck(m_map.get_custom_victory_condition_enabled() ? 1 : 0);
+		m_victory_customize_button.SetCheck(m_map.get_custom_victory_condition_enabled() ? BST_CHECKED : BST_UNCHECKED);
 
 		std::string victory_condition = add_carriage_returns(m_map.get_victory_condition());
 
 		m_victory_edit.SetWindowText(victory_condition.c_str());
-		m_loss_edit.EnableWindow(m_loss_customize_button.GetCheck() != 0);
-		m_victory_edit.EnableWindow(m_victory_customize_button.GetCheck() != 0);
+		m_loss_edit.EnableWindow(m_loss_customize_button.GetCheck() != BST_UNCHECKED);
+		m_victory_edit.EnableWindow(m_victory_customize_button.GetCheck() != BST_UNCHECKED);
 		return TRUE;
 	}
 
@@ -1664,14 +1664,14 @@ namespace
 	{
 		CPropertyPage::OnOK();
 
-		bool is_standard_victory_enabled = m_enable_standard_victory_button.GetCheck() != 0;
+		bool is_standard_victory_enabled = m_enable_standard_victory_button.GetCheck() != BST_UNCHECKED;
 
 		if (is_standard_victory_enabled != m_map.is_standard_victory_condition_enabled())
 		{
 			m_modified = true;
 			m_map.enable_standard_victory_condition(is_standard_victory_enabled);
 		}
-		if (m_loss_customize_button.GetCheck() != 0)
+		if (m_loss_customize_button.GetCheck() != BST_UNCHECKED)
 		{
 			CString text;
 
@@ -1690,7 +1690,7 @@ namespace
 			m_modified = true;
 			m_map.clear_custom_loss_condition();
 		}
-		if (m_victory_customize_button.GetCheck() != 0)
+		if (m_victory_customize_button.GetCheck() != BST_UNCHECKED)
 		{
 			CString text;
 
@@ -1714,8 +1714,8 @@ namespace
 	VA(0x004f03a0, 0x57)
 	void t_winloss_page::on_customize_clicked()
 	{
-		m_loss_edit.EnableWindow(m_loss_customize_button.GetCheck() != 0);
-		m_victory_edit.EnableWindow(m_victory_customize_button.GetCheck() != 0);
+		m_loss_edit.EnableWindow(m_loss_customize_button.GetCheck() != BST_UNCHECKED);
+		m_victory_edit.EnableWindow(m_victory_customize_button.GetCheck() != BST_UNCHECKED);
 	}
 
 	// A text of the author's own may not be empty.
@@ -1724,7 +1724,7 @@ namespace
 	{
 		if (m_hWnd != NULL)
 		{
-			if (m_loss_customize_button.GetCheck() != 0)
+			if (m_loss_customize_button.GetCheck() != BST_UNCHECKED)
 			{
 				CString text;
 
@@ -1739,7 +1739,7 @@ namespace
 					return false;
 				}
 			}
-			if (m_victory_customize_button.GetCheck() != 0)
+			if (m_victory_customize_button.GetCheck() != BST_UNCHECKED)
 			{
 				CString text;
 
@@ -1823,33 +1823,31 @@ namespace
 	inline void t_player_page::disable_controls()
 	{
 		for (CWnd* control = GetWindow(GW_CHILD); control != NULL; control = control->GetNextWindow())
-			control->EnableWindow(false);
+			control->EnableWindow(FALSE);
 	}
 
 	VA(0x004f0600, 0x22f)
 	t_player_page::t_player_page(t_editor_adventure_map& map)
-		: m_human_check(false), m_max_level_check(false), m_map(map), m_modified(false)
+		: m_human_check(FALSE), m_max_level_check(FALSE), m_map(map), m_modified(false)
 	{
-		for (int i = 0; i < k_max_players; i++)
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 		{
-			t_player_color color = static_cast<t_player_color>(i);
-
 			if (m_map.is_player_present(color))
 			{
 				t_editor_player_info const& info
 					= implicit_cast<t_editor_adventure_map const&>(m_map).get_player_info(color);
 
-				m_is_present[i] = true;
-				info.get_alignments(m_alignments[i]);
-				m_has_custom_alignments[i] = info.get_alignments_customized();
-				m_can_be_human[i] = info.can_be_human();
-				m_max_level[i] = info.get_max_level();
-				m_has_max_level[i] = info.has_max_level();
-				info.get_legal_alignments(m_legal_alignments[i]);
-				m_ai_importance[i] = info.get_ai_importance();
+				m_is_present[color] = true;
+				info.get_alignments(m_alignments[color]);
+				m_has_custom_alignments[color] = info.get_alignments_customized();
+				m_can_be_human[color] = info.can_be_human();
+				m_max_level[color] = info.get_max_level();
+				m_has_max_level[color] = info.has_max_level();
+				info.get_legal_alignments(m_legal_alignments[color]);
+				m_ai_importance[color] = info.get_ai_importance();
 			}
 			else
-				m_is_present[i] = false;
+				m_is_present[color] = false;
 		}
 		create_dialog_template(IDD_MAP_PROPERTIES_PLAYER, "map_properties_player", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
@@ -1863,8 +1861,8 @@ namespace
 		{
 			UpdateData();
 			for (int i = 0; i < k_town_type_count; i++)
-				m_alignments[m_player][i] = m_alignment_buttons[i].GetCheck() != 0;
-			m_has_custom_alignments[m_player] = m_custom_alignments_button.GetCheck() != 0;
+				m_alignments[m_player][i] = m_alignment_buttons[i].GetCheck() != BST_UNCHECKED;
+			m_has_custom_alignments[m_player] = m_custom_alignments_button.GetCheck() != BST_UNCHECKED;
 			m_can_be_human[m_player] = m_human_check != 0;
 			m_has_max_level[m_player] = m_max_level_check != 0;
 
@@ -1907,14 +1905,14 @@ namespace
 		}
 		if (m_legal_alignments[m_player].count() <= 1)
 		{
-			m_custom_alignments_button.EnableWindow(false);
+			m_custom_alignments_button.EnableWindow(FALSE);
 			for (i = 0; i < k_town_type_count; i++)
-				m_alignment_buttons[i].EnableWindow(false);
+				m_alignment_buttons[i].EnableWindow(FALSE);
 		}
 		else
 		{
-			m_custom_alignments_button.EnableWindow(true);
-			if (m_custom_alignments_button.GetCheck() != 0)
+			m_custom_alignments_button.EnableWindow();
+			if (m_custom_alignments_button.GetCheck() != BST_UNCHECKED)
 			{
 				int count = 0;
 
@@ -1922,26 +1920,26 @@ namespace
 				{
 					if (m_legal_alignments[m_player].test(i))
 					{
-						m_alignment_buttons[i].EnableWindow(true);
-						if (m_alignment_buttons[i].GetCheck() != 0)
+						m_alignment_buttons[i].EnableWindow();
+						if (m_alignment_buttons[i].GetCheck() != BST_UNCHECKED)
 							count++;
 					}
 					else
-						m_alignment_buttons[i].EnableWindow(false);
+						m_alignment_buttons[i].EnableWindow(FALSE);
 				}
 				if (count <= 1)
 				{
 					for (i = 0; i < k_town_type_count; i++)
 					{
-						if (m_legal_alignments[m_player].test(i) && m_alignment_buttons[i].GetCheck() != 0)
-							m_alignment_buttons[i].EnableWindow(false);
+						if (m_legal_alignments[m_player].test(i) && m_alignment_buttons[i].GetCheck() != BST_UNCHECKED)
+							m_alignment_buttons[i].EnableWindow(FALSE);
 					}
 				}
 			}
 			else
 			{
 				for (i = 0; i < k_town_type_count; i++)
-					m_alignment_buttons[i].EnableWindow(false);
+					m_alignment_buttons[i].EnableWindow(FALSE);
 			}
 		}
 		m_max_level_edit.EnableWindow(m_max_level_check);
@@ -2013,27 +2011,27 @@ namespace
 		if (m_player != k_max_players)
 		{
 			store_player();
-			for (int i = 0; i < k_max_players; i++)
+			for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 			{
-				if (m_is_present[i])
+				if (m_is_present[color])
 				{
-					t_editor_player_info& info = m_map.get_player_info(static_cast<t_player_color>(i));
+					t_editor_player_info& info = m_map.get_player_info(color);
 
-					if (m_legal_alignments[i].count() > 1)
+					if (m_legal_alignments[color].count() > 1)
 					{
-						if (m_has_custom_alignments[i])
+						if (m_has_custom_alignments[color])
 						{
 							if (info.get_alignments_customized())
 							{
 								t_alignment_set alignments;
 
 								info.get_alignments(alignments);
-								if (alignments != m_alignments[i])
+								if (alignments != m_alignments[color])
 									m_modified = true;
 							}
 							else
 								m_modified = true;
-							info.set_alignments(m_alignments[i]);
+							info.set_alignments(m_alignments[color]);
 						}
 						else
 						{
@@ -2042,17 +2040,17 @@ namespace
 							info.clear_custom_alignments();
 						}
 					}
-					if (m_can_be_human[i] != info.can_be_human())
+					if (m_can_be_human[color] != info.can_be_human())
 					{
 						m_modified = true;
-						info.set_can_be_human(m_can_be_human[i]);
+						info.set_can_be_human(m_can_be_human[color]);
 					}
-					if (m_has_max_level[i])
+					if (m_has_max_level[color])
 					{
-						if (!info.has_max_level() || info.get_max_level() != m_max_level[i])
+						if (!info.has_max_level() || info.get_max_level() != m_max_level[color])
 						{
 							m_modified = true;
-							info.set_max_level(m_max_level[i]);
+							info.set_max_level(m_max_level[color]);
 						}
 					}
 					else if (info.has_max_level())
@@ -2060,9 +2058,9 @@ namespace
 						m_modified = true;
 						info.clear_max_level();
 					}
-					if (info.get_ai_importance() != m_ai_importance[i])
+					if (info.get_ai_importance() != m_ai_importance[color])
 					{
-						info.set_ai_importance(m_ai_importance[i]);
+						info.set_ai_importance(m_ai_importance[color]);
 						m_modified = true;
 					}
 				}
@@ -2077,7 +2075,7 @@ namespace
 		for (int i = 0; i < k_town_type_count; i++)
 			m_alignment_buttons[i].SetCheck(m_alignments[m_player][i]);
 		if (m_legal_alignments[m_player].count() <= 1)
-			m_custom_alignments_button.SetCheck(false);
+			m_custom_alignments_button.SetCheck(BST_UNCHECKED);
 		else
 			m_custom_alignments_button.SetCheck(m_has_custom_alignments[m_player]);
 		select_item(m_ai_importance_box, m_ai_importance[m_player]);
@@ -2088,7 +2086,7 @@ namespace
 
 		text.Format("%u", m_max_level[m_player]);
 		m_max_level_edit.SetWindowText(text);
-		UpdateData(false);
+		UpdateData(FALSE);
 		update_controls();
 	}
 
@@ -2100,29 +2098,29 @@ namespace
 		bool has_humans = false;
 
 		store_player();
-		for (int i = 0; i < k_max_players; i++)
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 		{
-			if (m_is_present[i])
+			if (m_is_present[color])
 			{
 				has_players = true;
-				if (m_can_be_human[i])
+				if (m_can_be_human[color])
 					has_humans = true;
-				if (m_has_max_level[i] && m_max_level[i] <= 0)
+				if (m_has_max_level[color] && m_max_level[color] <= 0)
 				{
 					sheet.SetActivePage(this);
 					MessageBox(k_error_player_max_level_too_low_str.c_str(), NULL, MB_ICONERROR);
 
 					int count = m_player_box.GetCount();
 
-					for (int j = 0; j < count; j++)
+					for (int i = 0; i < count; i++)
 					{
-						if (m_player_box.GetItemData(j) == i)
+						if (m_player_box.GetItemData(i) == color)
 						{
-							m_player_box.SetCurSel(j);
+							m_player_box.SetCurSel(i);
 							break;
 						}
 					}
-					show_player(static_cast<t_player_color>(i));
+					show_player(color);
 					m_max_level_edit.SetFocus();
 					return false;
 				}
@@ -2328,30 +2326,30 @@ namespace
 
 		if (player_count <= 1)
 		{
-			m_enable_button.EnableWindow(false);
-			m_enable_button.SetCheck(0);
+			m_enable_button.EnableWindow(FALSE);
+			m_enable_button.SetCheck(BST_UNCHECKED);
 		}
 		else
-			m_enable_button.EnableWindow(true);
-		if (m_enable_button.GetCheck() != 0)
+			m_enable_button.EnableWindow();
+		if (m_enable_button.GetCheck() != BST_UNCHECKED)
 		{
 			for (CWnd* control = m_enable_button.GetNextWindow(); control != NULL; control = control->GetNextWindow())
-				control->EnableWindow(true);
+				control->EnableWindow();
 
 			int i;
 			int team_count = 0;
 
 			for (i = 0; i < player_count - 1; i++)
 			{
-				if (m_number_teams_buttons[i].GetCheck() != 0)
+				if (m_number_teams_buttons[i].GetCheck() != BST_UNCHECKED)
 					team_count = i + 1;
-				m_number_teams_buttons[i].EnableWindow(true);
+				m_number_teams_buttons[i].EnableWindow();
 			}
 			for (; i < ELEMENTS_OF(m_number_teams_buttons); i++)
-				m_number_teams_buttons[i].EnableWindow(false);
+				m_number_teams_buttons[i].EnableWindow(FALSE);
 			if (team_count == 0)
 			{
-				m_number_teams_buttons[0].SetCheck(1);
+				m_number_teams_buttons[0].SetCheck(BST_CHECKED);
 				team_count = 1;
 			}
 			for (i = 0; i < k_max_players; i++)
@@ -2363,17 +2361,17 @@ namespace
 				{
 					if (team < team_count && is_present)
 					{
-						m_team_buttons[team][i].EnableWindow(true);
-						has_team = has_team || m_team_buttons[team][i].GetCheck() != 0;
+						m_team_buttons[team][i].EnableWindow();
+						has_team = has_team || m_team_buttons[team][i].GetCheck() != BST_UNCHECKED;
 					}
 					else
 					{
-						m_team_buttons[team][i].EnableWindow(false);
-						m_team_buttons[team][i].SetCheck(0);
+						m_team_buttons[team][i].EnableWindow(FALSE);
+						m_team_buttons[team][i].SetCheck(BST_UNCHECKED);
 					}
 				}
 				if (is_present && !has_team)
-					m_team_buttons[0][i].SetCheck(1);
+					m_team_buttons[0][i].SetCheck(BST_CHECKED);
 				m_player_labels[i].EnableWindow(is_present);
 			}
 		}
@@ -2381,12 +2379,12 @@ namespace
 		{
 			for (CWnd* control = m_enable_button.GetNextWindow(); control != NULL; control = control->GetNextWindow())
 			{
-				control->EnableWindow(false);
+				control->EnableWindow(FALSE);
 
 				CButton* button = dynamic_cast<CButton*>(control);
 
 				if (button != NULL)
-					button->SetCheck(0);
+					button->SetCheck(BST_UNCHECKED);
 			}
 		}
 	}
@@ -2528,11 +2526,11 @@ namespace
 		{
 			if (m_map.has_player_teams())
 			{
-				m_enable_button.SetCheck(1);
+				m_enable_button.SetCheck(BST_CHECKED);
 
 				t_editor_team_list const& teams = m_map.get_teams();
 
-				m_number_teams_buttons[teams.size() - 1].SetCheck(1);
+				m_number_teams_buttons[teams.size() - 1].SetCheck(BST_CHECKED);
 				for (i = 0; i < k_max_players; i++)
 				{
 					if (m_map.is_player_present(static_cast<t_player_color>(i)))
@@ -2543,17 +2541,17 @@ namespace
 						{
 							if ((*team)[i])
 							{
-								m_team_buttons[team - teams.begin()][i].SetCheck(1);
+								m_team_buttons[team - teams.begin()][i].SetCheck(BST_CHECKED);
 								break;
 							}
 						}
 						if (team == teams.end())
-							m_team_buttons[0][i].SetCheck(1);
+							m_team_buttons[0][i].SetCheck(BST_CHECKED);
 					}
 				}
 			}
 			else
-				m_enable_button.SetCheck(0);
+				m_enable_button.SetCheck(BST_UNCHECKED);
 		}
 		update_controls();
 		return TRUE;
@@ -2568,7 +2566,7 @@ namespace
 
 		for (i = 0; i < ELEMENTS_OF(m_number_teams_buttons); i++)
 		{
-			if (m_number_teams_buttons[i].GetCheck() != 0)
+			if (m_number_teams_buttons[i].GetCheck() != BST_UNCHECKED)
 			{
 				count = i + 1;
 				break;
@@ -2585,7 +2583,7 @@ namespace
 	void t_teams_page::OnOK()
 	{
 		CPropertyPage::OnOK();
-		if (m_enable_button.GetCheck() != 0)
+		if (m_enable_button.GetCheck() != BST_UNCHECKED)
 		{
 			t_editor_team_list teams;
 			int                team_count = get_team_count();
@@ -2597,7 +2595,7 @@ namespace
 				{
 					for (int team = 0; team < team_count; team++)
 					{
-						if (m_team_buttons[team][player].GetCheck() != 0)
+						if (m_team_buttons[team][player].GetCheck() != BST_UNCHECKED)
 						{
 							teams[team][player] = true;
 							break;
@@ -2714,18 +2712,18 @@ namespace
 	BOOL t_allowed_heroes_page::OnInitDialog()
 	{
 		CPropertyPage::OnInitDialog();
-		m_custom_button.SetCheck(m_map.get_allowed_heroes_customized() ? 1 : 0);
+		m_custom_button.SetCheck(m_map.get_allowed_heroes_customized() ? BST_CHECKED : BST_UNCHECKED);
 
 		t_bool_array const& allowed_heroes = m_map.get_allowed_heroes();
 		t_default_hero_list hero_list;
 
-		for (int hero_class = 0; hero_class < k_hero_class_basic_count; hero_class++)
+		for (t_hero_class hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
 		{
 			bool is_male = false;
 
 			do
 			{
-				std::vector<t_default_hero>           heroes = hero_list.get_unused(static_cast<t_hero_class>(hero_class), is_male);
+				std::vector<t_default_hero>           heroes = hero_list.get_unused(hero_class, is_male);
 				std::vector<t_default_hero>::iterator hero;
 
 				for (hero = heroes.begin(); hero != heroes.end(); hero++)
@@ -2733,7 +2731,7 @@ namespace
 					int index = m_allowed_list.InsertString(-1, hero->name.c_str());
 
 					m_allowed_list.SetItemData(index, hero->portrait_id);
-					m_allowed_list.SetCheck(index, allowed_heroes[hero->portrait_id] ? 1 : 0);
+					m_allowed_list.SetCheck(index, allowed_heroes[hero->portrait_id] ? BST_CHECKED : BST_UNCHECKED);
 				}
 				is_male = !is_male;
 			} while (is_male);
@@ -2745,7 +2743,7 @@ namespace
 	VA(0x004f2ab0, 0x2c3)
 	void t_allowed_heroes_page::OnOK()
 	{
-		if (m_custom_button.GetCheck() != 0)
+		if (m_custom_button.GetCheck() != BST_UNCHECKED)
 		{
 			t_bool_array      allowed_heroes;
 			std::vector<bool> is_listed; // the others have no name of their own
@@ -2760,7 +2758,7 @@ namespace
 				int portrait_id = m_allowed_list.GetItemData(i);
 
 				is_listed[portrait_id] = true;
-				allowed_heroes[portrait_id] = m_allowed_list.GetCheck(i) != 0;
+				allowed_heroes[portrait_id] = m_allowed_list.GetCheck(i) != BST_UNCHECKED;
 			}
 			if (!m_map.get_allowed_heroes_customized())
 				m_modified = true;
@@ -2790,10 +2788,10 @@ namespace
 		int count = m_allowed_list.GetCount();
 		int i;
 
-		if (m_custom_button.GetCheck() == 0)
+		if (m_custom_button.GetCheck() == BST_UNCHECKED)
 		{
 			for (i = 0; i < count; i++)
-				m_allowed_list.Enable(i, false);
+				m_allowed_list.Enable(i, FALSE);
 		}
 		else
 		{
@@ -2802,7 +2800,7 @@ namespace
 			memset(counts, 0, sizeof(counts));
 			for (i = 0; i < count; i++)
 			{
-				if (m_allowed_list.GetCheck(i) != 0)
+				if (m_allowed_list.GetCheck(i) != BST_UNCHECKED)
 				{
 					int biography_id = get_default_biography_id_from_portrait_id(m_allowed_list.GetItemData(i));
 
@@ -2816,7 +2814,7 @@ namespace
 
 				m_allowed_list.Enable(i, biography_id < 0
 				                     || counts[get_default_hero_class(biography_id)][get_default_is_male(biography_id)] > 1
-				                     || m_allowed_list.GetCheck(i) == 0);
+				                     || m_allowed_list.GetCheck(i) == BST_UNCHECKED);
 			}
 		}
 	}
@@ -2877,7 +2875,7 @@ namespace
 	inline void t_allowed_spells_page::update_controls()
 	{
 		int  count = m_allowed_list.GetCount();
-		bool is_custom = m_custom_button.GetCheck() != 0;
+		bool is_custom = m_custom_button.GetCheck() != BST_UNCHECKED;
 
 		for (int i = 0; i < count; i++)
 			m_allowed_list.Enable(i, is_custom);
@@ -2887,21 +2885,19 @@ namespace
 	BOOL t_allowed_spells_page::OnInitDialog()
 	{
 		CPropertyPage::OnInitDialog();
-		m_custom_button.SetCheck(m_map.get_allowed_spells_customized() ? 1 : 0);
+		m_custom_button.SetCheck(m_map.get_allowed_spells_customized() ? BST_CHECKED : BST_UNCHECKED);
 
 		t_editor_adventure_map::t_spell_set const& allowed_spells = m_map.get_allowed_spells();
 
-		for (int i = 0; i < k_spell_count; i++)
+		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 		{
-			t_spell spell = static_cast<t_spell>(i);
-
 			if (spell_is(spell, k_spell_property_teachable))
 			{
 				std::string name = get_spell_name(spell);
 				int         index = m_allowed_list.AddString(name.c_str());
 
 				m_allowed_list.SetItemData(index, spell);
-				m_allowed_list.SetCheck(index, allowed_spells[spell] ? 1 : 0);
+				m_allowed_list.SetCheck(index, allowed_spells[spell] ? BST_CHECKED : BST_UNCHECKED);
 			}
 		}
 		update_controls();
@@ -2911,7 +2907,7 @@ namespace
 	VA(0x004f3330, 0x1b1)
 	void t_allowed_spells_page::OnOK()
 	{
-		if (m_custom_button.GetCheck() != 0)
+		if (m_custom_button.GetCheck() != BST_UNCHECKED)
 		{
 			t_editor_adventure_map::t_spell_set allowed_spells = ~t_editor_adventure_map::t_spell_set();
 			int count = m_allowed_list.GetCount();
@@ -2920,7 +2916,7 @@ namespace
 			{
 				int spell = m_allowed_list.GetItemData(i);
 
-				allowed_spells.set(spell, m_allowed_list.GetCheck(i) != 0);
+				allowed_spells.set(spell, m_allowed_list.GetCheck(i) != BST_UNCHECKED);
 			}
 			if (!m_map.get_allowed_spells_customized() || m_map.get_allowed_spells() != allowed_spells)
 			{
@@ -2991,7 +2987,7 @@ namespace
 	inline void t_allowed_skills_page::update_controls()
 	{
 		int  count = m_allowed_list.GetCount();
-		bool is_custom = m_custom_button.GetCheck() != 0;
+		bool is_custom = m_custom_button.GetCheck() != BST_UNCHECKED;
 
 		for (int i = 0; i < count; i++)
 			m_allowed_list.Enable(i, is_custom);
@@ -3001,19 +2997,17 @@ namespace
 	BOOL t_allowed_skills_page::OnInitDialog()
 	{
 		CPropertyPage::OnInitDialog();
-		m_custom_button.SetCheck(m_map.get_allowed_skills_customized() ? 1 : 0);
+		m_custom_button.SetCheck(m_map.get_allowed_skills_customized() ? BST_CHECKED : BST_UNCHECKED);
 
 		t_skill_set const& allowed_skills = m_map.get_allowed_skills();
 
-		for (int i = 0; i < k_skill_type_count; i++)
+		for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 		{
-			t_skill_type skill = static_cast<t_skill_type>(i);
-
 			std::string name = get_name(skill);
 			int         index = m_allowed_list.AddString(name.c_str());
 
 			m_allowed_list.SetItemData(index, skill);
-			m_allowed_list.SetCheck(index, allowed_skills[skill] ? 1 : 0);
+			m_allowed_list.SetCheck(index, allowed_skills[skill] ? BST_CHECKED : BST_UNCHECKED);
 		}
 		update_controls();
 		return TRUE;
@@ -3022,7 +3016,7 @@ namespace
 	VA(0x004f38c0, 0x164)
 	void t_allowed_skills_page::OnOK()
 	{
-		if (m_custom_button.GetCheck() != 0)
+		if (m_custom_button.GetCheck() != BST_UNCHECKED)
 		{
 			t_skill_set allowed_skills;
 			int count = m_allowed_list.GetCount();
@@ -3031,7 +3025,7 @@ namespace
 			{
 				int skill = m_allowed_list.GetItemData(i);
 
-				allowed_skills.set(skill, m_allowed_list.GetCheck(i) != 0);
+				allowed_skills.set(skill, m_allowed_list.GetCheck(i) != BST_UNCHECKED);
 			}
 			if (!m_map.get_allowed_skills_customized() || m_map.get_allowed_skills() != allowed_skills)
 			{
@@ -3102,7 +3096,7 @@ namespace
 	inline void t_allowed_artifacts_page::update_controls()
 	{
 		int  count = m_allowed_list.GetCount();
-		bool is_custom = m_custom_button.GetCheck() != 0;
+		bool is_custom = m_custom_button.GetCheck() != BST_UNCHECKED;
 
 		for (int i = 0; i < count; i++)
 			m_allowed_list.Enable(i, is_custom);
@@ -3112,21 +3106,19 @@ namespace
 	BOOL t_allowed_artifacts_page::OnInitDialog()
 	{
 		CPropertyPage::OnInitDialog();
-		m_custom_button.SetCheck(m_map.get_allowed_artifacts_customized() ? 1 : 0);
+		m_custom_button.SetCheck(m_map.get_allowed_artifacts_customized() ? BST_CHECKED : BST_UNCHECKED);
 
 		t_artifact_set const& allowed_artifacts = m_map.get_allowed_artifacts();
 
-		for (int i = 0; i < k_artifact_type_count; i++)
+		for (t_artifact_type artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
 		{
-			t_artifact_type artifact = static_cast<t_artifact_type>(i);
-
 			if (!is_cut(artifact))
 			{
 				std::string name = ::get_name(artifact, false);
 				int         index = m_allowed_list.AddString(name.c_str());
 
 				m_allowed_list.SetItemData(index, artifact);
-				m_allowed_list.SetCheck(index, allowed_artifacts[artifact] ? 1 : 0);
+				m_allowed_list.SetCheck(index, allowed_artifacts[artifact] ? BST_CHECKED : BST_UNCHECKED);
 			}
 		}
 		update_controls();
@@ -3136,7 +3128,7 @@ namespace
 	VA(0x004f3e20, 0x167)
 	void t_allowed_artifacts_page::OnOK()
 	{
-		if (m_custom_button.GetCheck() != 0)
+		if (m_custom_button.GetCheck() != BST_UNCHECKED)
 		{
 			t_artifact_set allowed_artifacts;
 			int count = m_allowed_list.GetCount();
@@ -3145,7 +3137,7 @@ namespace
 			{
 				int artifact = m_allowed_list.GetItemData(i);
 
-				allowed_artifacts.set(artifact, m_allowed_list.GetCheck(i) != 0);
+				allowed_artifacts.set(artifact, m_allowed_list.GetCheck(i) != BST_UNCHECKED);
 			}
 			if (!m_map.get_allowed_artifacts_customized() || m_map.get_allowed_artifacts() != allowed_artifacts)
 			{
@@ -3219,12 +3211,11 @@ namespace
 
 		if (!initialized)
 		{
-			for (int i = 0; i < k_scenario_cut_scene_image_count; i++)
+			for (t_scenario_cut_scene_image_id image_id = t_scenario_cut_scene_image_id(0);
+			     image_id < k_scenario_cut_scene_image_count; enum_incr(image_id))
 			{
-				t_scenario_cut_scene_image_id image_id = static_cast<t_scenario_cut_scene_image_id>(i);
-
 				if (is_available(image_id))
-					caches[i].reset(new t_bitmap_group_cache("campaign_splashscreens.192x154." + get_resource_name(image_id)));
+					caches[image_id].reset(new t_bitmap_group_cache("campaign_splashscreens.192x154." + get_resource_name(image_id)));
 			}
 			initialized = true;
 		}
@@ -3245,10 +3236,9 @@ namespace
 		CClientDC dc(this);
 		CSize     size = get_client_size(*this);
 
-		for (int i = 0; i < k_scenario_cut_scene_image_count; i++)
+		for (t_scenario_cut_scene_image_id id = t_scenario_cut_scene_image_id(0); id < k_scenario_cut_scene_image_count;
+		     enum_incr(id))
 		{
-			t_scenario_cut_scene_image_id id = static_cast<t_scenario_cut_scene_image_id>(i);
-
 			if (!is_available(id))
 				continue;
 
@@ -3274,7 +3264,7 @@ namespace
 						bitmap.reset();
 				}
 			}
-			m_images[i].swap(bitmap);
+			m_images[id].swap(bitmap);
 		}
 	}
 
@@ -3291,9 +3281,11 @@ namespace
 		CPaintDC dc(this);
 		CSize    size = get_client_size(*this);
 		bool     is_enabled = IsWindowEnabled() != 0;
-		CBitmap* bitmap;
+		CBitmap* bitmap = NULL;
 
-		if (is_enabled && m_image_id < k_scenario_cut_scene_image_count && (bitmap = m_images[m_image_id].get()) != NULL)
+		if (is_enabled && m_image_id < k_scenario_cut_scene_image_count)
+			bitmap = m_images[m_image_id].get();
+		if (bitmap != NULL)
 		{
 			CDC image_dc;
 
@@ -3436,22 +3428,19 @@ namespace
 		m_is_enabled = info != NULL;
 
 		BOOL result = CPropertyPage::OnInitDialog();
-		int  i;
 
-		for (i = 0; i < k_scenario_cut_scene_image_count; i++)
+		for (t_scenario_cut_scene_image_id image_id = t_scenario_cut_scene_image_id(0);
+		     image_id < k_scenario_cut_scene_image_count; enum_incr(image_id))
 		{
-			t_scenario_cut_scene_image_id id = static_cast<t_scenario_cut_scene_image_id>(i);
-
-			if (is_available(id))
-				insert_item(m_image_list, ::get_name(id), id);
+			if (is_available(image_id))
+				insert_item(m_image_list, ::get_name(image_id), image_id);
 		}
 		insert_item(m_voice_over_box, k_none_str, k_scenario_cut_scene_voice_over_none);
-		for (i = 0; i < k_scenario_cut_scene_voice_over_count; i++)
+		for (t_scenario_cut_scene_voice_over_id voice_over_id = t_scenario_cut_scene_voice_over_id(0);
+		     voice_over_id < k_scenario_cut_scene_voice_over_count; enum_incr(voice_over_id))
 		{
-			t_scenario_cut_scene_voice_over_id id = static_cast<t_scenario_cut_scene_voice_over_id>(i);
-
-			if (is_available(id))
-				insert_item(m_voice_over_box, ::get_name(id), id);
+			if (is_available(voice_over_id))
+				insert_item(m_voice_over_box, ::get_name(voice_over_id), voice_over_id);
 		}
 		m_enable_button.SetCheck(m_is_enabled);
 		if (m_is_enabled)
@@ -3639,7 +3628,7 @@ namespace
 		{
 			int artifact = list.GetItemData(i);
 
-			artifacts[artifact] = list.GetCheck(i) != 0;
+			artifacts[artifact] = list.GetCheck(i) != BST_UNCHECKED;
 		}
 		return artifacts;
 	}
@@ -3667,10 +3656,8 @@ namespace
 	VA(0x004f5a30, 0x19a)
 	void fill_artifact_list(CCheckListBox& list, t_artifact_set const& artifacts)
 	{
-		for (int i = 0; i < k_artifact_type_count; i++)
+		for (t_artifact_type artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
 		{
-			t_artifact_type artifact = static_cast<t_artifact_type>(i);
-
 			if (!is_cut(artifact))
 			{
 				int index = insert_item(list, ::get_name(artifact, false), artifact);
@@ -3804,7 +3791,7 @@ namespace
 		if (m_name_is_empty)
 		{
 			m_name_is_empty = false;
-			m_ok_button.EnableWindow(TRUE);
+			m_ok_button.EnableWindow();
 		}
 	}
 

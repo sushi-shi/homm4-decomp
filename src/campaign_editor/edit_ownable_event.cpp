@@ -241,7 +241,7 @@ void t_continuous_event_general_page::OnOK()
 {
 	t_ownable_named_event_general_page::OnOK();
 
-	bool run_only_during_owners_turn = m_run_only_during_owners_turn_button.GetCheck() != 0;
+	bool run_only_during_owners_turn = m_run_only_during_owners_turn_button.GetCheck() != BST_UNCHECKED;
 	if (run_only_during_owners_turn != m_event.get_run_only_during_owners_turn())
 	{
 		m_modified = true;

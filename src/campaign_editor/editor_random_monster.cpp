@@ -72,7 +72,7 @@ bool t_editor_random_monster_base::read(std::streambuf& stream)
 
 		t_owned_ptr<t_editor_patrol_info> patrol_info;
 
-		if (version >= 3 && get<bool>(stream))
+		if (version >= k_random_monster_map_version_with_patrol && get<bool>(stream))
 		{
 			patrol_info.reset(
 			    new t_editor_patrol_info(t_editor_patrol_info::k_type_guard, k_default_guard_radius));
@@ -82,7 +82,7 @@ bool t_editor_random_monster_base::read(std::streambuf& stream)
 
 		t_editor_army_events events;
 
-		if (version >= 2)
+		if (version >= k_random_monster_map_version_with_events)
 			t_editor_army_events(stream, 0).swap(events);
 		if (!t_editor_linked_object::read(stream))
 			return false;
@@ -90,7 +90,7 @@ bool t_editor_random_monster_base::read(std::streambuf& stream)
 		int minimum_strength;
 		int maximum_strength;
 
-		if (version >= 4)
+		if (version >= k_random_monster_map_version_with_strength)
 		{
 			minimum_strength = get<long>(stream);
 			if (minimum_strength < 0)

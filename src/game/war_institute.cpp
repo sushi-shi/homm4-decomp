@@ -139,7 +139,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	std::vector<t_hero*> eligible_heroes;
 	t_creature_array*    creatures = &army->get_creatures();
 	std::vector<t_skill> skills;
-	std::string          name;
+	std::string          name; // Dead in retail (never used)
 	bool                 are_dead = true;
 	bool                 has_heroes = false;
 	int                  index = 0;

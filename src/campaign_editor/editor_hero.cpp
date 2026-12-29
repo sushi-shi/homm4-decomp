@@ -8,6 +8,7 @@
 #include "constructor_failure.h"
 #include "default_heroes.h"
 #include "editor_army_stack_visitor.h"
+#include "enum_operators.h"
 #include "hero_class_properties.h"
 #include "hero_portrait.h"
 #include "map_version.h"
@@ -165,7 +166,7 @@ t_editor_hero::t_editor_hero(std::streambuf& stream)
 			if (m_gender == k_gender_unknown)
 				m_gender = get_default_gender(biography_id);
 		}
-		if (version >= 5)
+		if (version >= k_hero_map_version_with_level)
 			m_level = read_level(stream);
 		else
 			m_level = 0;
@@ -177,9 +178,9 @@ t_editor_hero::t_editor_hero(std::streambuf& stream)
 		read_artifacts(stream, version);
 		if (version >= 1 && !t_editor_army_stack::read(stream))
 			throw t_constructor_failure<t_editor_hero>();
-		if (version >= 8)
+		if (version >= k_hero_map_version_with_events)
 			t_editor_hero_events(stream, 0).swap(m_events);
-		if (version < 9)
+		if (version < k_hero_map_version_with_ai_importance)
 			m_ai_importance = k_ai_importance_normal;
 		else
 			m_ai_importance = t_ai_importance(get<unsigned char>(stream));
@@ -347,7 +348,7 @@ t_editor_hero_events const& t_editor_hero::get_events() const
 
 void t_editor_hero::read_artifacts(std::streambuf& stream, int version)
 {
-	if (version < 2)
+	if (version < k_hero_map_version_with_artifacts)
 		return;
 	for (int slot = 0; slot < k_artifact_slot_hero_count; ++slot)
 	{
@@ -396,12 +397,12 @@ static int read_old_bonus(std::streambuf& stream, int maximum)
 VA(0x0057c240, 0x273)
 void t_editor_hero::read_bonuses(std::streambuf& stream, int version)
 {
-	if (version < 5)
+	if (version < k_hero_map_version_with_level)
 	{
 		std::fill(m_bonuses.begin(), m_bonuses.end(), 0);
 		return;
 	}
-	if (version >= 10)
+	if (version >= k_hero_map_version_with_small_bonuses)
 	{
 		m_bonuses[k_bonus_attack] = read_bonus(stream);
 		m_bonuses[k_bonus_defense] = read_bonus(stream);
@@ -433,7 +434,7 @@ void t_editor_hero::read_name(std::streambuf& stream)
 VA(0x0057c4c0, 0x159)
 void t_editor_hero::read_skills(std::streambuf& stream, int version)
 {
-	if (version < 3 || !get<bool>(stream))
+	if (version < k_hero_map_version_with_skills || !get<bool>(stream))
 		return;
 	m_skills.reset(new t_skill_masteries);
 
@@ -449,7 +450,7 @@ void t_editor_hero::read_skills(std::streambuf& stream, int version)
 
 void t_editor_hero::read_spells(std::streambuf& stream, int version)
 {
-	if (version >= 4 && !::read(stream, m_spells))
+	if (version >= k_hero_map_version_with_spells && !::read(stream, m_spells))
 		throw t_hero_read_failure();
 }
 
@@ -551,9 +552,9 @@ std::vector<t_skill> get_skills(t_skill_masteries const& masteries)
 {
 	std::vector<t_skill> result;
 
-	for (int skill = 0; skill < k_skill_type_count; ++skill)
+	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 		if (masteries[skill] != k_mastery_none)
-			result.push_back(t_skill(t_skill_type(skill), masteries[skill]));
+			result.push_back(t_skill(skill, masteries[skill]));
 	return result;
 }
 

@@ -14,7 +14,7 @@
 namespace
 {
 	int const k_quantity_digits = 5;
-	int const k_maximum_quantity = 0x7fff;
+	int const k_maximum_quantity = SHRT_MAX; // the map has 16 bits for it
 
 	// Evidence: the class's name stands in the type information. The names of the members are ours.
 	class t_creature_stack_properties_dialog : public CDialog

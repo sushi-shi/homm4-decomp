@@ -140,7 +140,7 @@ namespace
 
 		for (int i = 0; i < count; i++)
 		{
-			if (list.GetCheck(i))
+			if (list.GetCheck(i) != BST_UNCHECKED)
 				list.Enable(i, FALSE);
 		}
 	}
@@ -152,7 +152,7 @@ namespace
 
 		for (int i = 0; i < count; i++)
 		{
-			if (!list.GetCheck(i))
+			if (list.GetCheck(i) == BST_UNCHECKED)
 				list.Enable(i, FALSE);
 		}
 	}
@@ -236,7 +236,7 @@ inline void t_spells_pane::update_potential_spell(int index)
 {
 	t_spell spell = static_cast<t_spell>(m_potential_list.GetItemData(index));
 
-	if (m_potential_list.GetCheck(index))
+	if (m_potential_list.GetCheck(index) != BST_UNCHECKED)
 	{
 		if (!m_potential_spells[spell])
 		{
@@ -252,7 +252,7 @@ inline void t_spells_pane::update_required_spell(int index)
 {
 	t_spell spell = static_cast<t_spell>(m_required_list.GetItemData(index));
 
-	if (m_required_list.GetCheck(index))
+	if (m_required_list.GetCheck(index) != BST_UNCHECKED)
 	{
 		if (!m_required_spells[spell])
 			m_required_spells.set(spell);

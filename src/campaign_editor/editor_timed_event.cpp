@@ -2,13 +2,16 @@
 
 #include "editor_timed_event.h"
 
+#include <limits.h>
+
 #include "campaign_editor_strings.h"
 #include "editor_script_action_io.h"
 #include "streambuf_operators.h"
 
 namespace
 {
-	int const k_maximum_day = 0x7fff;
+	// Both day controls use a signed short, even though the file holds unsigned shorts.
+	int const k_maximum_day = SHRT_MAX;
 }
 
 VA(0x005b62e0, 0x166)

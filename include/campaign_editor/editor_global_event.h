@@ -1,16 +1,14 @@
 // The events of the editor's map itself: what belongs to no object, or to a trigger on the map.
 // Timed and placed ones happen only for some of the players.
 //
-// Evidence: the type information has t_editor_global_event with its four instances and their
-// traits, the two bases, and the filter through its error. edit_global_event is a proven name of a
-// file, so this one is named after the template. The names of the members are ours. The bases have
-// an operator= and the template has none: the one that the lists of events call, 0x004fab90 for the
-// timed ones, copies the base and nothing of the template. That the filter and the placed events
-// have a written copy constructor, as the filter of the ownable events, shows in what this function
-// and that of the placed ones, 0x004f7120, copy inline.
+// Evidence: RTTI names the template, four instances, their traits, both bases
+// and the filter's error. Member names are ours. In 0x004fab90 and 0x004f7120
+// only the bases are assigned. A compiler-generated filter copy changes the
+// call at 0x004fab90. One for placed events changes the sort at 0x00504650.
 #ifndef EDITOR_GLOBAL_EVENT_H
 #define EDITOR_GLOBAL_EVENT_H
 
+#include <algorithm>
 #include <bitset>
 
 #include "editor_continuous_event.h"
@@ -115,9 +113,10 @@ inline bool operator==(t_editor_global_timed_event_base const& left, t_editor_gl
 }
 
 // What a trigger on the map starts when somebody steps on it.
-class t_editor_global_placed_event_base : public t_editor_discrete_event,
-										  public t_editor_global_player_filtered_event,
-										  public t_editor_named_event
+class t_editor_global_placed_event_base
+	: public t_editor_discrete_event,
+	  public t_editor_global_player_filtered_event,
+	  public t_editor_named_event
 {
 public:
 	t_editor_global_placed_event_base();

@@ -180,8 +180,8 @@ BOOL t_timed_event_list_dialog<t_event>::OnInitDialog()
 	BOOL result = CDialog::OnInitDialog();
 
 	fill_list();
-	m_edit_button.EnableWindow(false);
-	m_remove_button.EnableWindow(false);
+	m_edit_button.EnableWindow(FALSE);
+	m_remove_button.EnableWindow(FALSE);
 	m_remove_all_button.EnableWindow(!m_events.empty());
 	return result;
 }
@@ -202,6 +202,8 @@ void t_timed_event_list_dialog<t_event>::on_event_double_clicked()
 		on_edit_clicked();
 }
 
+// Retail bug: upper_bound also searches the event whose day just changed.
+// Changing day 5 to 1 in [3, 5] leaves [3, 1].
 template <class t_event>
 void t_timed_event_list_dialog<t_event>::on_edit_clicked()
 {
@@ -242,9 +244,9 @@ void t_timed_event_list_dialog<t_event>::on_new_clicked()
 	insert_item(*m_event_list, index, get_description(event), 0);
 	m_event_list->SetCurSel(index);
 	m_events.insert(m_events.begin() + index, event);
-	m_edit_button.EnableWindow(true);
-	m_remove_button.EnableWindow(true);
-	m_remove_all_button.EnableWindow(true);
+	m_edit_button.EnableWindow();
+	m_remove_button.EnableWindow();
+	m_remove_all_button.EnableWindow();
 }
 
 template <class t_event>
@@ -262,9 +264,9 @@ void t_timed_event_list_dialog<t_event>::on_remove_clicked()
 	}
 	else
 	{
-		m_edit_button.EnableWindow(false);
-		m_remove_button.EnableWindow(false);
-		m_remove_all_button.EnableWindow(false);
+		m_edit_button.EnableWindow(FALSE);
+		m_remove_button.EnableWindow(FALSE);
+		m_remove_all_button.EnableWindow(FALSE);
 	}
 }
 
@@ -273,9 +275,9 @@ void t_timed_event_list_dialog<t_event>::on_remove_all_clicked()
 {
 	m_event_list->ResetContent();
 	m_events.clear();
-	m_edit_button.EnableWindow(false);
-	m_remove_button.EnableWindow(false);
-	m_remove_all_button.EnableWindow(false);
+	m_edit_button.EnableWindow(FALSE);
+	m_remove_button.EnableWindow(FALSE);
+	m_remove_all_button.EnableWindow(FALSE);
 }
 
 template <class t_event>

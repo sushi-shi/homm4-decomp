@@ -46,7 +46,8 @@ private:
 }; // SIZE(t_editor_script_event, 0x4)
 
 bool operator==(t_editor_script_event const& left, t_editor_script_event const& right);
-// Of a town of an old map: false if the stream ends or holds no script.
+// In older town records a clear presence flag leaves the event alone and
+// succeeds. A set flag must be followed by a readable script.
 bool read_old_script_event(std::streambuf& stream, t_editor_script_event& event);
 
 #endif

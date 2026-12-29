@@ -4297,9 +4297,9 @@ rva	size	kind	name	unit	evidence
 0x9baa0	0x1e	function	??_Gt_set_variable_dialog_base@?%c:\work\campaign_editor\create_script_action.cpp@@UAEPAXI@Z	-	referent
 0x9bac0	0xa1	function	??1t_set_variable_dialog_base@?%c:\work\campaign_editor\create_script_action.cpp@@UAE@XZ	-	body
 0x9be90	0x6	function	?GetMessageMap@t_sequence_dialog_base@?%c:\work\campaign_editor\create_script_action.cpp@@MBEPBUAFX_MSGMAP@@XZ	-	referent
-0x9bea0	0x10	function	_$E234	create_script_action	referent
-0x9beb0	0x10	function	_$E237	create_script_action	body
-0x9bec0	0x10	function	_$E240	create_script_action	referent
+0x9bea0	0x10	function	_$E236	create_script_action	referent
+0x9beb0	0x10	function	_$E239	create_script_action	body
+0x9bec0	0x10	function	_$E242	create_script_action	referent
 0x9d350	0x12	function	??0CButton@@QAE@XZ	-	referent
 0x9d370	0x7	function	??1t_sequence_subaction_listbox_client@?%c:\work\campaign_editor\create_script_action.cpp@@IAE@XZ	-	referent
 0x9d380	0x1e	function	??_Gt_army_troops_listbox@@UAEPAXI@Z	-	referent
@@ -4498,7 +4498,7 @@ rva	size	kind	name	unit	evidence
 0xa42d0	0x133	function	?create@?$t_action_subtype_dialog_factory@$0A@@?%c:\work\campaign_editor\create_script_action.cpp@@UBE?AV?$auto_ptr@Vt_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@@std@@PAVCWnd@@W4t_script_context@@ABVt_edit_script_context_info@@ABVt_editor_script_action@@@Z	-	body
 0xa4410	0x16b	function	?create@?$t_action_subtype_dialog_factory@$0A@@?%c:\work\campaign_editor\create_script_action.cpp@@UBE?AV?$auto_ptr@Vt_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@@std@@PAVCWnd@@W4t_script_context@@ABVt_edit_script_context_info@@@Z	-	body
 0xa4580	0xa	function	?factory@?1???0?$t_action_dialog_factories@$00@?%c:\work\campaign_editor\create_script_action.cpp@@QAE@XZ@$AV?$t_action_subtype_dialog_factory@$00@1@B	-	referent
-0xa4590	0x20	function	_$E318	create_script_action	body
+0xa4590	0x20	function	_$E266	create_script_action	body
 0xa45b0	0xa3	function	??0?$t_action_dialog_factories@$01@?%c:\work\campaign_editor\create_script_action.cpp@@QAE@XZ	-	body
 0xa4660	0x12c	function	?create@?$t_action_subtype_dialog_factory@$00@?%c:\work\campaign_editor\create_script_action.cpp@@UBE?AV?$auto_ptr@Vt_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@@std@@PAVCWnd@@W4t_script_context@@ABVt_edit_script_context_info@@ABVt_editor_script_action@@@Z	-	body
 0xa4790	0x129	function	?create@?$t_action_subtype_dialog_factory@$00@?%c:\work\campaign_editor\create_script_action.cpp@@UBE?AV?$auto_ptr@Vt_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@@std@@PAVCWnd@@W4t_script_context@@ABVt_edit_script_context_info@@@Z	-	body
@@ -25939,6 +25939,9 @@ rva	size	kind	name	unit	evidence
 0x3c48e0	0x0	data	__CT??_R0?AV?$t_constructor_failure@Vt_main_frame@@Vruntime_error@std@@@@@8??0?$t_constructor_failure@Vt_main_frame@@Vruntime_error@std@@@@QAE@ABV0@@Z28	-	referent
 0x3c4900	0x0	data	__CTA3?AV?$t_constructor_failure@Vt_main_frame@@Vruntime_error@std@@@@	-	referent
 0x3c4910	0x0	data	__TI3?AV?$t_constructor_failure@Vt_main_frame@@Vruntime_error@std@@@@	-	referent
+0x3c5d78	0x0	data	__CT??_R0?AVt_incorrect_type_name@?%c:\work\campaign_editor\map_window.cpp@@@81	-	referent
+0x3c5d98	0x0	data	__CTA1?AVt_incorrect_type_name@?%c:\work\campaign_editor\map_window.cpp@@	-	referent
+0x3c5da0	0x0	data	__TI1?AVt_incorrect_type_name@?%c:\work\campaign_editor\map_window.cpp@@	-	referent
 0x3c66d0	0x0	data	__CT??_R0?AV?$t_constructor_failure@Vt_map_window@@Vruntime_error@std@@@@@8??0?$t_constructor_failure@Vt_map_window@@Vruntime_error@std@@@@QAE@ABV0@@Z28	-	referent
 0x3c66f0	0x0	data	__CTA3?AV?$t_constructor_failure@Vt_map_window@@Vruntime_error@std@@@@	-	referent
 0x3c6700	0x0	data	__TI3?AV?$t_constructor_failure@Vt_map_window@@Vruntime_error@std@@@@	-	referent
@@ -29661,6 +29664,7 @@ rva	size	kind	name	unit	evidence
 0x40f2c8	0x0	data	??_R0?AVt_drop_target@map_window_details@@@8	-	referent
 0x40f2f8	0x0	data	??_R0?AVt_internal_map_data@map_window_details@@@8	-	referent
 0x40f330	0x0	data	??_R0?AVt_map_window@@@8	-	referent
+0x40f350	0x0	data	??_R0?AVt_incorrect_type_name@?%c:\work\campaign_editor\map_window.cpp@@@8	-	referent
 0x40f3a8	0x0	data	??_R0?AVt_adv_object_data_source@?%c:\work\campaign_editor\map_window.cpp@@@8	-	referent
 0x40f400	0x0	data	??_R0?AVt_map_renderer_client@@@8	-	referent
 0x40f428	0x0	data	??_R0?AVt_impl@t_map_window@@@8	-	referent
@@ -31410,10 +31414,10 @@ rva	size	kind	name	unit	evidence
 0x434980	0x0	data	_k_border	create_script_action	referent
 0x434988	0x0	data	_?allowed@?1??allowed_actions@t_display_text_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@CIABV?$bitset@$0DG@@std@@XZ@4V45@A	create_script_action	referent
 0x434990	0x0	data	_?initialized@?1??allowed_actions@t_display_text_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@CIABV?$bitset@$0DG@@std@@XZ@4_NA	create_script_action	referent
-0x434994	0x0	data	?table@?1??get_boolean_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_boolean_expression@@@2@XZ@4PAPBV32@A	-	referent
-0x4349f4	0x0	data	?table@?1??get_numeric_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_numeric_expression@@@2@XZ@4PAPBV32@A	-	referent
-0x434a48	0x0	data	?initialized@?1??get_numeric_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_numeric_expression@@@2@XZ@4_NA	-	referent
-0x434a49	0x0	data	?initialized@?1??get_boolean_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_boolean_expression@@@2@XZ@4_NA	-	referent
+0x434994	0x0	data	_?table@?1??get_boolean_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_boolean_expression@@@2@XZ@4PAPBV32@A	create_script_expression	referent
+0x4349f4	0x0	data	_?table@?1??get_numeric_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_numeric_expression@@@2@XZ@4PAPBV32@A	create_script_expression	referent
+0x434a48	0x0	data	_?initialized@?1??get_numeric_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_numeric_expression@@@2@XZ@4_NA	create_script_expression	referent
+0x434a49	0x0	data	_?initialized@?1??get_boolean_dialog_factories@?%c:\work\campaign_editor\create_script_expression.cpp@@YIPBQBV?$t_expression_dialog_factory@Vt_editor_script_boolean_expression@@@2@XZ@4_NA	create_script_expression	referent
 0x434a50	0x0	data	?k_creature_traits@?%c:\work\campaign_editor\creature_traits.cpp@@3PAUt_creature_traits@@A	-	referent
 0x438b10	0x0	data	?g_creature_table@?%c:\work\campaign_editor\creature_traits.cpp@@3V?$t_pointer_cache@Vt_table@@@@A	-	referent
 0x438b18	0x0	data	_k_abilities	creature_traits	referent

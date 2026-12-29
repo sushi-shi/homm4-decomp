@@ -4002,7 +4002,7 @@ constant	-::k_hot_key_wake_army	src/game/adventure_frame.cpp	-	keep	the text or 
 constant	-::k_text_army_sleep	src/game/adventure_frame.cpp	key: army_sleep.misc	keep	the text or picture "army_sleep.misc"
 constant	-::k_text_army_wake	src/game/adventure_frame.cpp	key: army_wake.misc	keep	the text or picture "army_wake.misc"
 constant	k_and	src/game/adventure_frame.cpp	key: and.combat	keep	the text or picture "and.combat"
-constant	k_army_list_button	src/game/adventure_frame.cpp	key: button.army_list	unresolved	the text "button.army_list". Its place in .bss asks for another name. Settled by: a witness for it; candidates in config/reviews/bss-names.tsv
+constant	k_army_list_button	src/game/adventure_frame.cpp	key: button.army_list	unresolved	the picture "button.army_list". Its place in .bss asks for another name: k_army_mode_button fits. Settled by: a witness for it
 constant	k_blue_color	src/game/adventure_frame.cpp	-	keep	the text or picture "blue.adventure_map"
 constant	k_caravan_arrival_separator	src/game/adventure_frame.cpp	key: caravan.arrival_separator	keep	the text or picture "caravan.arrival_separator"
 constant	k_caravan_arrived_full_dropped_plural_1_town	src/game/adventure_frame.cpp	key: caravan.arrived_full_dropped_plural_1_town	keep	the text or picture "caravan.arrived_full_dropped_plural_1_town"
@@ -4045,7 +4045,7 @@ constant	k_no_text	src/game/adventure_frame.cpp	-	keep	an empty text that nothin
 constant	k_orange_color	src/game/adventure_frame.cpp	-	keep	the text or picture "orange.adventure_map"
 constant	k_overview_button	src/game/adventure_frame.cpp	key: button.overview	keep	the text or picture "button.overview"
 constant	k_overview_help	src/game/adventure_frame.cpp	-	keep	the text or picture "overview.adventure_frame"
-constant	k_player_eliminated	src/game/adventure_frame.cpp	-	keep	the text or picture "eliminated.adventure_map"
+constant	k_player_eliminated	src/game/adventure_frame.cpp	-	keep	the text "eliminated.adventure_map"; the name fits the place in .bss, which k_text_eliminated did not, and net_player_eliminated of the debug map has the words
 constant	k_purple_color	src/game/adventure_frame.cpp	-	keep	the text or picture "purple.adventure_map"
 constant	k_quest_log_button	src/game/adventure_frame.cpp	key: button.quest_log	keep	the text or picture "button.quest_log"
 constant	k_red_color	src/game/adventure_frame.cpp	-	keep	the text or picture "red.adventure_map"
@@ -4056,7 +4056,7 @@ constant	k_spell_button	src/game/adventure_frame.cpp	key: button.spell	keep	the 
 constant	k_spell_help	src/game/adventure_frame.cpp	-	keep	the text or picture "cast_spell.adventure_frame"
 constant	k_surface_help	src/game/adventure_frame.cpp	-	keep	the text or picture "view_surface.adventure_frame"
 constant	k_teal_color	src/game/adventure_frame.cpp	-	keep	the text or picture "teal.adventure_map"
-constant	k_text_army_list	src/game/adventure_frame.cpp	key: army_list.adventure_frame	unresolved	the text "army_list.adventure_frame". Its place in .bss asks for another name. Settled by: a witness for it; candidates in config/reviews/bss-names.tsv
+constant	k_text_army_list	src/game/adventure_frame.cpp	key: army_list.adventure_frame	unresolved	the text "army_list.adventure_frame". Its place in .bss asks for another name: k_army_button_help fits. Settled by: a witness for it
 constant	k_text_autosave_failure	src/game/adventure_frame.cpp	-	keep	the text or picture "auto_save_failed.misc"
 constant	k_text_autosave_last_turn	src/game/adventure_frame.cpp	-	keep	the text or picture "auto_save_last_turn.misc"
 constant	k_text_autosave_this_turn	src/game/adventure_frame.cpp	-	keep	the text or picture "auto_save_this_turn.misc"
@@ -4091,7 +4091,7 @@ constant	k_text_new_scenario	src/game/adventure_frame.cpp	key: new_scenario	keep
 constant	k_text_no_obelisks_visited	src/game/adventure_frame.cpp	key: no_obelisks_visited.dialog	keep	the text or picture "no_obelisks_visited.dialog"
 constant	k_text_options	src/game/adventure_frame.cpp	key: options	keep	the text or picture "options"
 constant	k_text_player_retired_message	src/game/adventure_frame.cpp	key: player_retired_message	keep	the text or picture "player_retired_message"
-constant	k_text_player_turn	src/game/adventure_frame.cpp	key: player_turn.adventure_frame	unresolved	the text "player_turn.adventure_frame". Its place in .bss asks for another name. Settled by: a witness for it; candidates in config/reviews/bss-names.tsv
+constant	k_text_player_turn	src/game/adventure_frame.cpp	key: player_turn.adventure_frame	unresolved	the text "player_turn.adventure_frame". Its place in .bss asks for another name: k_text_players_turn and k_players_turn both fit. Settled by: a witness for one of them
 constant	k_text_puzzle_help	src/game/adventure_frame.cpp	key: puzzle_help.misc	keep	the text or picture "puzzle_help.misc"
 constant	k_text_quest_log_help	src/game/adventure_frame.cpp	-	keep	the text or picture "view_quests.misc"
 constant	k_text_quests	src/game/adventure_frame.cpp	key: quests	keep	the text or picture "quests"
@@ -4112,14 +4112,14 @@ constant	k_text_scenario_information	src/game/adventure_frame.cpp	key: scenario_
 constant	k_text_system_menu	src/game/adventure_frame.cpp	key: system_menu	keep	the text or picture "system_menu"
 constant	k_text_thieves_guild	src/game/adventure_frame.cpp	key: thieves_guild	keep	the text or picture "thieves_guild"
 constant	k_text_thieves_guild_help	src/game/adventure_frame.cpp	key: thieves_guild_help.misc	keep	the text or picture "thieves_guild_help.misc"
-constant	k_text_town_list	src/game/adventure_frame.cpp	key: town_list.adventure_frame	unresolved	the text "town_list.adventure_frame". Its place in .bss asks for another name. Settled by: a witness for it; candidates in config/reviews/bss-names.tsv
+constant	k_text_town_list	src/game/adventure_frame.cpp	key: town_list.adventure_frame	unresolved	the text "town_list.adventure_frame". Its place in .bss asks for another name: k_town_button_help fits. Settled by: a witness for it
 constant	k_text_trade	src/game/adventure_frame.cpp	key: trade	keep	the text or picture "trade"
 constant	k_text_trade_help	src/game/adventure_frame.cpp	key: trade_help.misc	keep	the text or picture "trade_help.misc"
 constant	k_text_view_caravans	src/game/adventure_frame.cpp	key: view_caravans	keep	the text or picture "view_caravans"
 constant	k_text_view_puzzle	src/game/adventure_frame.cpp	key: view_puzzle	keep	the text or picture "view_puzzle"
 constant	k_text_view_world	src/game/adventure_frame.cpp	key: view_world	keep	the text or picture "view_world"
 constant	k_thieves_guild_button	src/game/adventure_frame.cpp	key: button.thieves_guild	keep	the text or picture "button.thieves_guild"
-constant	k_town_list_button	src/game/adventure_frame.cpp	key: button.town_list	unresolved	the text "button.town_list". Its place in .bss asks for another name. Settled by: a witness for it; candidates in config/reviews/bss-names.tsv
+constant	k_town_list_button	src/game/adventure_frame.cpp	key: button.town_list	unresolved	the picture "button.town_list". Its place in .bss asks for another name: k_town_button fits. Settled by: a witness for it
 constant	k_underground_help	src/game/adventure_frame.cpp	-	keep	the text or picture "view_underground.adventure_frame"
 constant	k_victory_initiated	src/game/adventure_frame.cpp	key: victory_initiated.adventure_map	keep	the text or picture "victory_initiated.adventure_map"
 constant	k_victory_pending_plural	src/game/adventure_frame.cpp	key: victory_pending_plural.adventure_map	keep	the text or picture "victory_pending_plural.adventure_map"

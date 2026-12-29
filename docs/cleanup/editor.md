@@ -11,6 +11,17 @@ RTTI, serialized bytes, message maps, dialog controls and strings. Inspect the M
 Only original symbols can prove a spelling or signature. A generated label describes our declaration. The October 2002
 game map can settle a shared definition. No such map is known for the editor.
 
+Three things say more about our names in the editor than their sound does:
+
+- **The proven getter of the game's class for the same thing.** The scripts, quests, events and obelisks of the editor write what
+  the game reads: `t_script_sequence::get_subaction` and `t_script_change_owner::get_owner_color` of the debug map named the
+  editor's functions, and the asserts named `m_condition_ptr` and `m_left_subexpression_ptr`.
+- **The labels of the dialogs.** `campaign_editor.rc` has a keyword such as `%potential_spells_label` beside each control, and
+  `resource.h` ties the control to a member. The English text can be younger than its key: `damage_label` reads "Attack Bonus".
+- **The address of a function.** In the 29 classes of the `editor_*.cpp` files that have six or more functions with an address,
+  361 of 401 neighbours stand in the alphabet of the names. So `get_given_name` of a town begins with a word between
+  `garrison` and `object`. A function that a later version added can stand behind the others.
+
 Before each batch save the output of the following commands under `build/`. Repeat after the change with the same units.
 
 ```sh

@@ -49,12 +49,22 @@ Four more files now come from the game. Compare the addresses of their data and 
   the initializer fits at `0x0044e730`. Its position between `ai_data_property_page` and `animation` supports this file
   without proving its name.
 
-Nine objects named `unit_<rva>` still have just this initializer in the image. All 32 bytes agree with the
-one at `0x00637940` in `stdafx`, allowing for the distance of the call to `atexit`.
-They share the guard at `0x0085afe0` and the exit function at `0x00555d40`. Each has
-its own entry in the initializer table. The manifest compiles the single include in
-`stdafx.cpp` once for each object. Their original filenames and any discarded code
-are unknown.
+Eight more of the objects that kept only this initializer are files of the game, too. Each stands where the alphabet puts
+the file, and in the game most of them keep the same single initializer.
+
+| Address | File | What says so |
+| --- | --- | --- |
+| `0x0040c3c0` | `abstract_file` | the only file of the game between `abstract_bitmap` and `abstract_resource_cache` that the editor can link; `os_file` derives from its class |
+| `0x00494d10`, `0x00494d30`, `0x00494d50` | `color_count`, `color_cube`, `color_sum` | three objects between `clip_list` and `complex_scriptable_event_category`, as in the game. `t_color_sum::get_delta` names `__alldiv` and `__allmul`: their objects stand in the runtime between those that `capitalize` and `dialog_template_data` ask for, and nothing calls them |
+| `0x005fff40` | `missile_type` | the names of its missiles, `0x008100b8` to `0x00810173`, between the data of `mini_map_window` and `new_campaign_dialog` |
+| `0x00615c30` | `palette_creator` | uses the three color files; the only file in question between `ownable_owner_pane` and `patrol_info_pane` |
+| `0x00618690` | `progress_handler` | the alphabet alone: between `profile` and `prompt_for_file_name` |
+| `0x0062cf40` | `skill` | the alphabet alone: between `simple_adv_object_image` and `skill_properties` |
+
+The object at `0x00401000` is a second copy of `stdafx`: the same two pointers to SmartHeap's variables stand in front of the
+data of all objects, at `0x007dd230`, and at the place of `stdafx`, at `0x00814898`. All 32 bytes of these initializers agree
+with the one at `0x00637940` in `stdafx`, allowing for the distance of the call to `atexit`. They share the guard at `0x0085afe0`
+and the exit function at `0x00555d40`. Each has its own entry in the initializer table.
 
 The last thunk of `main_frame` at `0x005d1890` adjusts the receiver by `0x228` and goes
 to the deleting destructor at `0x005cba90`. The first initializer of `map_renderer`

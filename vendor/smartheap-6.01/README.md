@@ -48,11 +48,13 @@ All 141 functions that the program has of SmartHeap, and all of its data: `.data
 
 ### The campaign editor
 
-The editor shares 140 functions with the game. Its `shi_new.cpp` uses `SHI_MFC` to call
-`AfxThrowMemoryException` when neither handler can provide memory. The game returns a null pointer there.
-`afx_new.cpp` supplies MFC's two handlers. We compile that pair with VC6 SP5 for its MFC headers.
-The two bodies agree with the editor, but the bytes alone do not identify their compiler or the original
-object boundary. The other functions still use VC5. See [the editor's libraries](../../docs/reference/editor-libraries.md).
+The editor shares 140 functions with the game. SmartHeap has a library of its own for programs with MFC, which LINK
+searches first, and `shi_new.cpp` with `SHI_MFC` is its one object there: what operator new calls, which throws
+`CMemoryException` when neither handler can provide memory where the game returns a null pointer, MFC's two handlers, and
+`SmartHeap_new`, the second variable that the editor's own files name (`src/campaign_editor/stdafx.cpp`). That the three
+functions are one object shows in the program: they stand together in front of operator new, although the editor names operator
+delete first; each is filled up with `nop`, as by VC5; the mark stands in front of `SmartHeap_malloc`; and the Rich header has
+no further object of VC6. The names of the library and of the variable are ours. See [the editor's libraries](../../docs/reference/editor-libraries.md).
 
 ### Exact, but not proven
 

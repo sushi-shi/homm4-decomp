@@ -19,7 +19,7 @@ abstract_adv_actor	0x1020	-	name
 abstract_adv_object	0x3960	-	name
 abstract_adventure_map	0x3a50	-	name
 abstract_bitmap	0xc160	-	name
-unit_c3c0	0xc3c0	-	-
+abstract_file	0xc3c0	-	order
 abstract_resource_cache	0xc3e0	-	name
 abstract_scriptable_army_traits	0xcdc0	-	ours
 abstract_scriptable_hero_traits	0xcde0	-	ours
@@ -75,9 +75,9 @@ capitalize	0x92660	-	ours
 child_frame	0x928a0	-	ours
 circle_calculator	0x92e30	-	data
 clip_list	0x92e50	-	name
-unit_94d10	0x94d10	-	-
-unit_94d30	0x94d30	-	-
-unit_94d50	0x94d50	-	-
+color_count	0x94d10	-	order
+color_cube	0x94d30	-	order
+color_sum	0x94d50	-	order
 complex_scriptable_event_category	0x94d70	-	ours
 compressed_filter	0x94db0	-	name
 compute_crc	0x966e0	-	ours
@@ -251,7 +251,7 @@ mfc_file_buffer	0x1fa970	-	ours
 mini_map_renderer	0x1faf50	-	name
 mini_map_window	0x1fe7b0	-	class
 minimization_noticer	0x1ffd50	-	ours
-unit_1fff40	0x1fff40	-	-
+missile_type	0x1fff40	-	data
 named_event_list_dialog	0x1fff60	-	ours
 new_campaign_dialog	0x1fffe0	-	ours
 obelisk_color_names	0x2004a0	-	ours
@@ -271,13 +271,13 @@ os_file	0x20ed50	-	name
 overlay_adv_object_image	0x20f0a0	-	name
 ownable_event_properties_general_page	0x215300	-	ours
 ownable_owner_pane	0x215360	-	ours
-unit_215c30	0x215c30	-	-
+palette_creator	0x215c30	-	order
 patrol_info_pane	0x215c50	-	ours
 player_color	0x216c20	-	name
 portrait_control	0x217010	-	ours
 portrait_ids	0x218310	-	ours
 profile	0x218620	-	name
-unit_218690	0x218690	-	-
+progress_handler	0x218690	-	order
 prompt_for_file_name	0x2186b0	-	ours
 random	0x218ac0	-	name
 random_monster_experience	0x218b00	-	name
@@ -298,7 +298,7 @@ select_spell	0x22ba80	-	class
 shared_file	0x22bef0	-	name
 signal	0x22c570	-	name
 simple_adv_object_image	0x22c630	-	name
-unit_22cf40	0x22cf40	-	-
+skill	0x22cf40	-	order
 skill_properties	0x22cf60	-	name
 skill_set	0x2324b0	-	name
 sorted_clip_list	0x232860	-	name
@@ -341,8 +341,7 @@ inftrees	0x251940	zlib	name
 infutil	0x252050	zlib	name
 inffast	0x2521a0	zlib	name
 htmlhelp	0x252560	htmlhelp	lib
-shi_new	0x252660	haw32m	lib
-afx_new	0x2526e0	haw32m	lib
+shi_new	0x252660	shmfc	lib
 shnew	0x252710	haw32m	lib
 shmalloc	0x252730	haw32m	lib
 defpool	0x2529e0	haw32m	lib

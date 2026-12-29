@@ -204,9 +204,10 @@ def objects(units: list[str]) -> list[str]:
 
 
 def editor_libraries(order: list[tables.Unit]) -> list[str]:
-    """The editor links HTML Help and MFC. Its zlib and SmartHeap have their own flags and members."""
+    """The editor links HTML Help and MFC. Its zlib and SmartHeap have their own flags and members, and SmartHeap's library for MFC
+    stands in front of the other."""
     files = []
-    for name in ("zlib", "htmlhelp", "haw32m"):
+    for name in ("zlib", "htmlhelp", "shmfc", "haw32m"):
         members = [unit.unit for unit in order if unit.lib == name]
         members.extend(unit for unit, start in tables.library_units(name).items() if start is None)
         files.append(name + ".lib")

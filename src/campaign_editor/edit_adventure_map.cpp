@@ -911,12 +911,12 @@ namespace
 
 		int selection = 0;
 
-		for (int i = 0; i < k_material_count; i++)
+		for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 		{
-			int index = m_material_box.AddString(get_material_name(static_cast<t_material>(i)).c_str());
+			int index = m_material_box.AddString(get_material_name(material).c_str());
 
-			m_material_box.SetItemData(index, i);
-			if (i == m_reward.get_material())
+			m_material_box.SetItemData(index, material);
+			if (material == m_reward.get_material())
 				selection = index;
 		}
 		m_material_box.SetCurSel(selection);

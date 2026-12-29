@@ -46,7 +46,7 @@ namespace
 	private:
 		std::string&      m_name;
 		std::string&      m_description;
-		t_dialog_template m_template;
+		t_dialog_template m_dialog_template;
 		CEdit             m_name_edit;
 		CEdit             m_description_edit;
 	}; // SIZE(t_name_page, 0x110)
@@ -54,9 +54,9 @@ namespace
 	VA(0x00512db0, 0x142)
 	t_name_page::t_name_page(std::string& name, std::string& description) : m_name(name), m_description(description)
 	{
-		create_dialog_template(IDD_CAMPAIGN_PROPERTIES_NAME, "campaign_properties_name", m_template);
+		create_dialog_template(IDD_CAMPAIGN_PROPERTIES_NAME, "campaign_properties_name", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x00512f90, 0xa1)
@@ -139,7 +139,7 @@ namespace
 		bool&                         m_has_carryin;
 		t_string_vector&              m_carryin_campaigns;
 		bool&                         m_has_carryout;
-		t_dialog_template             m_template;
+		t_dialog_template             m_dialog_template;
 		CButton                       m_carryout_button;
 		CButton                       m_carryin_button;
 		CStatic                       m_carryin_label;
@@ -164,9 +164,9 @@ namespace
 	                                                                 bool& has_carryout)
 		: m_has_carryin(has_carryin), m_carryin_campaigns(carryin_campaigns), m_has_carryout(has_carryout)
 	{
-		create_dialog_template(IDD_CAMPAIGN_PROPERTIES_CARRYOVER, "campaign_properties_carryover", m_template);
+		create_dialog_template(IDD_CAMPAIGN_PROPERTIES_CARRYOVER, "campaign_properties_carryover", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 		m_carryin_list.set_delete_handler(bound_handler(*this, &t_cross_campaign_carryover_page::on_remove_clicked));
 	}
 
@@ -333,6 +333,8 @@ namespace
 	}
 
 	// Whether the player of the first map chooses among several positions, each with a portrait.
+	// The portrait has a help balloon and a text for the right mouse button: the name of its hero,
+	// or two texts of the author's own.
 	class t_choose_position_page : public CPropertyPage
 	{
 	public:
@@ -351,9 +353,9 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
-		void create_portrait_control();
-		void fill_hero_class_box();
-		void fill_player_box();
+		void init_portrait_control();
+		void init_hero_class_box();
+		void init_player_box();
 		void read_position(); // from the choice
 		void update_controls();
 		void update_portrait();
@@ -363,17 +365,17 @@ namespace
 		t_campaign_position_choice&     m_choice;
 		CEdit                           m_text_edit;
 		CStatic                         m_text_label;
-		CEdit                           m_name_edit;
-		CButton                         m_custom_text_button;
-		CEdit                           m_biography_edit;
+		CEdit                           m_balloon_help_edit;
+		CButton                         m_custom_help_button;
+		CEdit                           m_right_click_text_edit;
 		t_player_color                  m_color;
-		t_dialog_template               m_template;
+		t_dialog_template               m_dialog_template;
 		CComboBox                       m_gender_box;
 		CButton                         m_human_button;
 		CComboBox                       m_hero_class_box;
-		CEdit                           m_maximum_count_edit;
-		CStatic                         m_maximum_count_label;
-		CSpinButtonCtrl                 m_maximum_count_spin;
+		CEdit                           m_max_human_positions_edit;
+		CStatic                         m_max_human_positions_label;
+		CSpinButtonCtrl                 m_max_human_positions_spin;
 		CComboBox                       m_player_box;
 		CStatic                         m_player_label;
 		t_owned_ptr<t_portrait_control> m_portrait_control;
@@ -395,9 +397,9 @@ namespace
 	VA(0x00513e30, 0x270)
 	t_choose_position_page::t_choose_position_page(t_campaign_position_choice& choice) : m_choice(choice)
 	{
-		create_dialog_template(IDD_CAMPAIGN_PROPERTIES_CHOOSE_POSITION, "campaign_properties_choose_position", m_template);
+		create_dialog_template(IDD_CAMPAIGN_PROPERTIES_CHOOSE_POSITION, "campaign_properties_choose_position", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x00514230, 0x12d)
@@ -406,9 +408,9 @@ namespace
 		DDX_Control(pDX, IDC_ENABLE_POSITION_CHOICE, m_enable_button);
 		DDX_Control(pDX, IDC_CHOICE_TEXT_LABEL, m_text_label);
 		DDX_Control(pDX, IDC_CHOICE_TEXT, m_text_edit);
-		DDX_Control(pDX, IDC_MAXIMUM_CHOICE_COUNT_LABEL, m_maximum_count_label);
-		DDX_Control(pDX, IDC_MAXIMUM_CHOICE_COUNT, m_maximum_count_edit);
-		DDX_Control(pDX, IDC_MAXIMUM_CHOICE_COUNT_SPIN, m_maximum_count_spin);
+		DDX_Control(pDX, IDC_MAXIMUM_CHOICE_COUNT_LABEL, m_max_human_positions_label);
+		DDX_Control(pDX, IDC_MAXIMUM_CHOICE_COUNT, m_max_human_positions_edit);
+		DDX_Control(pDX, IDC_MAXIMUM_CHOICE_COUNT_SPIN, m_max_human_positions_spin);
 		DDX_Control(pDX, IDC_CHOICE_PLAYER_LABEL, m_player_label);
 		DDX_Control(pDX, IDC_CHOICE_PLAYER, m_player_box);
 		DDX_Control(pDX, IDC_HUMAN_CHECKBOX, m_human_button);
@@ -416,9 +418,9 @@ namespace
 		DDX_Control(pDX, IDC_HERO_CLASS, m_hero_class_box);
 		DDX_Control(pDX, IDC_GENDER, m_gender_box);
 		DDX_Control(pDX, IDC_PORTRAIT_SPIN, m_portrait_spin);
-		DDX_Control(pDX, IDC_CUSTOM_POSITION_TEXT, m_custom_text_button);
-		DDX_Control(pDX, IDC_POSITION_NAME, m_name_edit);
-		DDX_Control(pDX, IDC_POSITION_BIOGRAPHY, m_biography_edit);
+		DDX_Control(pDX, IDC_CUSTOM_POSITION_TEXT, m_custom_help_button);
+		DDX_Control(pDX, IDC_POSITION_NAME, m_balloon_help_edit);
+		DDX_Control(pDX, IDC_POSITION_BIOGRAPHY, m_right_click_text_edit);
 	}
 
 	VA(0x00514360, 0x203)
@@ -437,8 +439,8 @@ namespace
 				m_choice.set_portrait(m_color, portrait_ids[m_portrait_index]);
 			else
 				m_choice.set_portrait(m_color, -1);
-			if (m_custom_text_button.GetCheck() != BST_UNCHECKED)
-				m_choice.set_custom_text(m_color, get_window_text(m_name_edit), get_window_text(m_biography_edit));
+			if (m_custom_help_button.GetCheck() != BST_UNCHECKED)
+				m_choice.set_custom_text(m_color, get_window_text(m_balloon_help_edit), get_window_text(m_right_click_text_edit));
 			else
 				m_choice.clear_custom_text(m_color);
 		}
@@ -454,23 +456,23 @@ namespace
 	{
 		bool is_choice_enabled = m_enable_button.GetCheck() != BST_UNCHECKED;
 		bool is_position_enabled = m_human_button.GetCheck() != BST_UNCHECKED;
-		bool has_custom_text = m_custom_text_button.GetCheck() != BST_UNCHECKED;
+		bool has_custom_help = m_custom_help_button.GetCheck() != BST_UNCHECKED;
 
 		m_text_edit.EnableWindow(is_choice_enabled);
 		m_text_label.EnableWindow(is_choice_enabled);
 		m_player_label.EnableWindow(is_choice_enabled);
 		m_player_box.EnableWindow(is_choice_enabled);
 		m_human_button.EnableWindow(is_choice_enabled);
-		m_maximum_count_edit.EnableWindow(is_choice_enabled);
-		m_maximum_count_label.EnableWindow(is_choice_enabled);
-		m_maximum_count_spin.EnableWindow(is_choice_enabled);
+		m_max_human_positions_edit.EnableWindow(is_choice_enabled);
+		m_max_human_positions_label.EnableWindow(is_choice_enabled);
+		m_max_human_positions_spin.EnableWindow(is_choice_enabled);
 		m_portrait_label.EnableWindow(is_choice_enabled && is_position_enabled);
 		m_hero_class_box.EnableWindow(is_choice_enabled && is_position_enabled);
 		m_gender_box.EnableWindow(is_choice_enabled && is_position_enabled);
 		m_portrait_spin.EnableWindow(is_choice_enabled && is_position_enabled);
-		m_custom_text_button.EnableWindow(is_choice_enabled && is_position_enabled);
-		m_name_edit.EnableWindow(is_choice_enabled && is_position_enabled && has_custom_text);
-		m_biography_edit.EnableWindow(is_choice_enabled && is_position_enabled && has_custom_text);
+		m_custom_help_button.EnableWindow(is_choice_enabled && is_position_enabled);
+		m_balloon_help_edit.EnableWindow(is_choice_enabled && is_position_enabled && has_custom_help);
+		m_right_click_text_edit.EnableWindow(is_choice_enabled && is_position_enabled && has_custom_help);
 		update_portrait();
 	}
 
@@ -499,17 +501,17 @@ namespace
 		CPropertyPage::OnInitDialog();
 		m_enable_button.SetCheck(m_choice.is_enabled());
 		set_window_text(m_text_edit, m_choice.get_text());
-		set_window_int(m_maximum_count_edit, m_choice.get_maximum_count());
-		create_portrait_control();
-		fill_hero_class_box();
+		set_window_int(m_max_human_positions_edit, m_choice.get_maximum_count());
+		init_portrait_control();
+		init_hero_class_box();
 		insert_item(m_gender_box, k_male_str, TRUE);
 		insert_item(m_gender_box, k_female_str, FALSE);
 		m_gender_box.SetCurSel(0);
-		fill_player_box();
+		init_player_box();
 		read_position();
 		update_controls();
-		m_maximum_count_spin.SetRange(1, k_max_players);
-		m_maximum_count_spin.SetPos(m_choice.get_maximum_count());
+		m_max_human_positions_spin.SetRange(1, k_max_players);
+		m_max_human_positions_spin.SetPos(m_choice.get_maximum_count());
 		return TRUE;
 	}
 
@@ -520,7 +522,7 @@ namespace
 		write_position();
 		m_choice.set_enabled(m_enable_button.GetCheck() != BST_UNCHECKED);
 		m_choice.set_text(get_window_text(m_text_edit));
-		m_choice.set_maximum_count(get_window_int(m_maximum_count_edit));
+		m_choice.set_maximum_count(get_window_int(m_max_human_positions_edit));
 	}
 
 	VA(0x00514960, 0x25)
@@ -543,7 +545,7 @@ namespace
 
 		bool is_portrait_missing = true;
 
-		m_custom_text_button.SetCheck(BST_UNCHECKED);
+		m_custom_help_button.SetCheck(BST_UNCHECKED);
 		if (m_choice.is_enabled(color))
 		{
 			int portrait_id = m_choice.get_portrait(color);
@@ -577,9 +579,9 @@ namespace
 			}
 			if (m_choice.has_custom_text(color))
 			{
-				m_custom_text_button.SetCheck(BST_CHECKED);
-				m_name_edit.SetWindowText(m_choice.get_name(color).c_str());
-				m_biography_edit.SetWindowText(m_choice.get_biography(color).c_str());
+				m_custom_help_button.SetCheck(BST_CHECKED);
+				m_balloon_help_edit.SetWindowText(m_choice.get_name(color).c_str());
+				m_right_click_text_edit.SetWindowText(m_choice.get_biography(color).c_str());
 			}
 		}
 		if (is_portrait_missing)
@@ -611,29 +613,29 @@ namespace
 			m_portrait_control->set_portrait(get_hero_portrait(portrait_id, t_portrait_control::k_portrait_size.y));
 			m_portrait_spin.SetRange(0, portrait_ids.size() - 1);
 			m_portrait_spin.SetPos(m_portrait_index);
-			if (m_custom_text_button.GetCheck() == BST_UNCHECKED)
+			if (m_custom_help_button.GetCheck() == BST_UNCHECKED)
 			{
 				std::string name;
 				int         biography_id = get_default_biography_id_from_portrait_id(portrait_id);
 
 				if (biography_id >= 0)
 					name = get_default_name(biography_id);
-				m_name_edit.SetWindowText(name.c_str());
-				// Retail bug: the name stands in the place of the biography too.
-				m_biography_edit.SetWindowText(name.c_str());
+				// Both texts are the hero's name then, as in the dialog of the game.
+				m_balloon_help_edit.SetWindowText(name.c_str());
+				m_right_click_text_edit.SetWindowText(name.c_str());
 			}
 		}
 		else
 		{
 			m_portrait_control->set_portrait(t_cached_ptr<t_bitmap_layer>());
-			m_custom_text_button.SetCheck(BST_UNCHECKED);
-			m_name_edit.SetWindowText("");
-			m_biography_edit.SetWindowText("");
+			m_custom_help_button.SetCheck(BST_UNCHECKED);
+			m_balloon_help_edit.SetWindowText("");
+			m_right_click_text_edit.SetWindowText("");
 		}
 	}
 
 	VA(0x00514e60, 0xab)
-	void t_choose_position_page::fill_hero_class_box()
+	void t_choose_position_page::init_hero_class_box()
 	{
 		for (t_hero_class hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
 			insert_item(m_hero_class_box, get_class_name(hero_class), hero_class);
@@ -641,7 +643,7 @@ namespace
 	}
 
 	VA(0x00514f10, 0xab)
-	void t_choose_position_page::fill_player_box()
+	void t_choose_position_page::init_player_box()
 	{
 		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 			insert_item(m_player_box, get_player_color_name(color), color);
@@ -649,7 +651,7 @@ namespace
 	}
 
 	VA(0x00514fc0, 0xf6)
-	void t_choose_position_page::create_portrait_control()
+	void t_choose_position_page::init_portrait_control()
 	{
 		CWnd* placeholder = GetDlgItem(IDC_PORTRAIT);
 		CRect rect;
@@ -683,9 +685,9 @@ namespace
 			return false;
 		}
 
-		int maximum_count = get_window_int(m_maximum_count_edit);
+		int max_human_positions = get_window_int(m_max_human_positions_edit);
 
-		if (maximum_count < 1 || maximum_count > k_max_players)
+		if (max_human_positions < 1 || max_human_positions > k_max_players)
 		{
 			sheet.SetActivePage(this);
 
@@ -693,7 +695,7 @@ namespace
 			                                       format_string("%d", k_max_players));
 
 			MessageBox(message.c_str(), NULL, MB_ICONERROR);
-			m_maximum_count_edit.SetFocus();
+			m_max_human_positions_edit.SetFocus();
 			return false;
 		}
 		write_position();
@@ -722,7 +724,7 @@ namespace
 			m_player_box.SetFocus();
 			return false;
 		}
-		if (count < maximum_count)
+		if (count < max_human_positions)
 		{
 			sheet.SetActivePage(this);
 			MessageBox(k_error_campaign_max_less_than_choices_str.c_str(), NULL, MB_ICONERROR);

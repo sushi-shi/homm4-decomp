@@ -32,11 +32,11 @@ public:
 	template <class t_event>
 	t_ownable_event_properties_general_page(UINT id, char const* table_name, t_event_properties_parent_sheet& sheet,
 	                                        t_event& event)
-		: t_base(id, table_name, sheet, event), m_event(event), m_changed(false)
+		: t_base(id, table_name, sheet, event), m_event(event), m_modified(false)
 	{
 	}
 
-	bool is_changed() const;
+	bool is_modified() const;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
@@ -51,7 +51,7 @@ private:
 	void toggle_player_type(int player_type);
 
 	t_editor_ownable_event_base&                   m_event;
-	bool                                           m_changed;
+	bool                                           m_modified;
 	t_editor_ownable_event_base::t_player_set      m_players;
 	t_editor_ownable_event_base::t_player_type_set m_player_types;
 	CButton                                        m_player_buttons[k_player_color_count];
@@ -59,9 +59,9 @@ private:
 };
 
 template <class t_base>
-bool t_ownable_event_properties_general_page<t_base>::is_changed() const
+bool t_ownable_event_properties_general_page<t_base>::is_modified() const
 {
-	return t_base::is_changed() || m_changed;
+	return t_base::is_modified() || m_modified;
 }
 
 template <class t_base>
@@ -103,7 +103,7 @@ BOOL t_ownable_event_properties_general_page<t_base>::OnCommand(WPARAM wParam, L
 template <class t_base>
 BOOL t_ownable_event_properties_general_page<t_base>::OnInitDialog()
 {
-	m_changed = false;
+	m_modified = false;
 	m_players = m_event.get_players();
 	m_player_types = m_event.get_player_types();
 
@@ -120,12 +120,12 @@ void t_ownable_event_properties_general_page<t_base>::OnOK()
 	t_base::OnOK();
 	if (m_players != m_event.get_players())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_event.set_players(m_players);
 	}
 	if (m_player_types != m_event.get_player_types())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_event.set_player_types(m_player_types);
 	}
 }

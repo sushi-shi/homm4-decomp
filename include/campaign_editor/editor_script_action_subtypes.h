@@ -232,46 +232,46 @@ public:
 	VA(0x0059e570, 0x85)
 	t_editor_script_branch_action_base(std::auto_ptr<t_editor_script_action> true_subaction,
 	                                   std::auto_ptr<t_editor_script_action> false_subaction)
-		: m_true_subaction(true_subaction), m_false_subaction(false_subaction)
+		: m_true_subaction_ptr(true_subaction), m_false_subaction_ptr(false_subaction)
 	{
 	}
 	t_editor_script_branch_action_base(t_editor_script_branch_action_base const& other)
-		: m_true_subaction(other.m_true_subaction->clone()), m_false_subaction(other.m_false_subaction->clone())
+		: m_true_subaction_ptr(other.m_true_subaction_ptr->clone()), m_false_subaction_ptr(other.m_false_subaction_ptr->clone())
 	{
 	}
 
 	t_editor_script_action const& get_false_subaction() const
 	{
-		return *m_false_subaction;
+		return *m_false_subaction_ptr;
 	}
 	t_editor_script_action const& get_true_subaction() const
 	{
-		return *m_true_subaction;
+		return *m_true_subaction_ptr;
 	}
 
 protected:
 	void export_text(std::ostream& stream) const
 	{
-		m_true_subaction->export_text(stream);
-		m_false_subaction->export_text(stream);
+		m_true_subaction_ptr->export_text(stream);
+		m_false_subaction_ptr->export_text(stream);
 	}
 	bool has_text() const
 	{
-		return m_true_subaction->has_text() || m_false_subaction->has_text();
+		return m_true_subaction_ptr->has_text() || m_false_subaction_ptr->has_text();
 	}
 	void import_text(std::istream& stream)
 	{
-		m_true_subaction->import_text(stream);
-		m_false_subaction->import_text(stream);
+		m_true_subaction_ptr->import_text(stream);
+		m_false_subaction_ptr->import_text(stream);
 	}
 	bool read(std::streambuf& stream, int version);
 	bool write(std::streambuf& stream) const
 	{
-		return m_true_subaction->write(stream) && m_false_subaction->write(stream);
+		return m_true_subaction_ptr->write(stream) && m_false_subaction_ptr->write(stream);
 	}
 
-	t_owned_ptr<t_editor_script_action> m_true_subaction;
-	t_owned_ptr<t_editor_script_action> m_false_subaction;
+	t_owned_ptr<t_editor_script_action> m_true_subaction_ptr;
+	t_owned_ptr<t_editor_script_action> m_false_subaction_ptr;
 }; // SIZE(t_editor_script_branch_action_base, 0x8)
 
 inline bool operator==(t_editor_script_branch_action_base const& left, t_editor_script_branch_action_base const& right)
@@ -302,7 +302,7 @@ public:
 	virtual void                              export_text(std::ostream& stream) const;
 	t_editor_script_boolean_expression const& get_condition() const
 	{
-		return *m_condition;
+		return *m_condition_ptr;
 	}
 	virtual bool has_text() const;
 	virtual void import_text(std::istream& stream);
@@ -311,7 +311,7 @@ protected:
 	virtual bool write_data(std::streambuf& stream) const;
 
 private:
-	t_owned_ptr<t_editor_script_boolean_expression> m_condition;
+	t_owned_ptr<t_editor_script_boolean_expression> m_condition_ptr;
 }; // SIZE(t_editor_script_conditional, 0x10)
 
 inline bool operator==(t_editor_script_conditional const& left, t_editor_script_conditional const& right)
@@ -375,13 +375,13 @@ public:
 	t_editor_script_sequence_base(t_action_vector const& actions);
 	t_editor_script_sequence_base(t_editor_script_sequence_base const& other);
 
-	t_editor_script_action const& get_action(int index) const
+	t_editor_script_action const& get_subaction(int index) const
 	{
-		return *m_actions[index];
+		return *m_subactions[index];
 	}
-	int get_action_count() const
+	int get_subaction_count() const
 	{
-		return m_actions.size();
+		return m_subactions.size();
 	}
 
 protected:
@@ -391,7 +391,7 @@ protected:
 	bool read(std::streambuf& stream, int version);
 	bool write(std::streambuf& stream) const;
 
-	t_action_vector m_actions;
+	t_action_vector m_subactions;
 }; // SIZE(t_editor_script_sequence_base, 0x10)
 
 bool        operator==(t_editor_script_sequence_base const& left, t_editor_script_sequence_base const& right);
@@ -473,7 +473,7 @@ public:
 	virtual void export_text(std::ostream& stream) const;
 	t_expression const& get_expression() const
 	{
-		return *m_expression;
+		return *m_expression_ptr;
 	}
 	virtual bool has_text() const;
 	virtual void import_text(std::istream& stream);
@@ -482,13 +482,13 @@ protected:
 	virtual bool write_data(std::streambuf& stream) const;
 
 private:
-	t_owned_ptr<t_expression> m_expression;
+	t_owned_ptr<t_expression> m_expression_ptr;
 }; // SIZE(t_editor_script_set_variable, 0x18)
 
 template <t_script_action_type t_type, class t_expression>
 t_editor_script_set_variable<t_type, t_expression>::t_editor_script_set_variable(std::string const& variable_name,
                                                                                  std::auto_ptr<t_expression> expression)
-	: t_editor_script_set_variable_base(variable_name), m_expression(expression)
+	: t_editor_script_set_variable_base(variable_name), m_expression_ptr(expression)
 {
 }
 
@@ -496,15 +496,15 @@ template <t_script_action_type t_type, class t_expression>
 t_editor_script_set_variable<t_type, t_expression>::t_editor_script_set_variable(std::streambuf& stream, int version)
 	: t_editor_script_set_variable_base(stream, version)
 {
-	m_expression = t_expression::read(stream, version);
-	if (m_expression.get() == NULL)
+	m_expression_ptr = t_expression::read(stream, version);
+	if (m_expression_ptr.get() == NULL)
 		throw t_failed_to_read_script_action();
 }
 
 template <t_script_action_type t_type, class t_expression>
 t_editor_script_set_variable<t_type, t_expression>::t_editor_script_set_variable(t_editor_script_set_variable const& other)
 	: t_editor_script_action_subtype_base<t_type>(other), t_editor_script_set_variable_base(other),
-	  m_expression(other.m_expression->clone())
+	  m_expression_ptr(other.m_expression_ptr->clone())
 {
 }
 
@@ -512,13 +512,13 @@ template <t_script_action_type t_type, class t_expression>
 void t_editor_script_set_variable<t_type, t_expression>::export_text(std::ostream& stream) const
 {
 	t_editor_script_action::export_text(stream);
-	m_expression->export_text(stream);
+	m_expression_ptr->export_text(stream);
 }
 
 template <t_script_action_type t_type, class t_expression>
 bool t_editor_script_set_variable<t_type, t_expression>::has_text() const
 {
-	return t_editor_script_action::has_text() || m_expression->has_text();
+	return t_editor_script_action::has_text() || m_expression_ptr->has_text();
 }
 
 template <t_script_action_type t_type, class t_expression>
@@ -527,7 +527,7 @@ void t_editor_script_set_variable<t_type, t_expression>::import_text(std::istrea
 	try
 	{
 		t_editor_script_action::import_text(stream);
-		m_expression->import_text(stream);
+		m_expression_ptr->import_text(stream);
 	}
 	catch (t_import_text_error const&)
 	{
@@ -540,7 +540,7 @@ void t_editor_script_set_variable<t_type, t_expression>::import_text(std::istrea
 template <t_script_action_type t_type, class t_expression>
 bool t_editor_script_set_variable<t_type, t_expression>::write_data(std::streambuf& stream) const
 {
-	return write_string16(stream, m_variable_name) && m_expression->write(stream);
+	return write_string16(stream, m_variable_name) && m_expression_ptr->write(stream);
 }
 
 template <t_script_action_type t_type, class t_expression>
@@ -1433,27 +1433,27 @@ std::string get_description(t_editor_script_change_owner const& action,
 class t_editor_script_change_owner : public t_editor_script_action_subtype_base<k_script_change_owner>
 {
 public:
-	t_editor_script_change_owner(t_player_color owner)
-		: m_owner(owner)
+	t_editor_script_change_owner(t_player_color owner_color)
+		: m_owner_color(owner_color)
 	{
 	}
 	t_editor_script_change_owner(std::streambuf& stream, int version);
 
-	t_player_color get_owner() const
+	t_player_color get_owner_color() const
 	{
-		return m_owner;
+		return m_owner_color;
 	}
 
 protected:
 	virtual bool write_data(std::streambuf& stream) const;
 
 private:
-	t_player_color m_owner;
+	t_player_color m_owner_color;
 }; // SIZE(t_editor_script_change_owner, 0x8)
 
 inline bool operator==(t_editor_script_change_owner const& left, t_editor_script_change_owner const& right)
 {
-	return left.get_owner() == right.get_owner();
+	return left.get_owner_color() == right.get_owner_color();
 }
 
 template <>

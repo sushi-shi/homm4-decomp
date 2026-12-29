@@ -49,8 +49,8 @@ VA(0x00615dd0, 0x254)
 t_patrol_info_pane::t_patrol_info_pane(CWnd* parent, t_editor_patroller& patroller)
 	: m_patroller(patroller)
 {
-	create_dialog_template(IDD_PATROL_INFO, "patrol_info_pane", m_template);
-	if (!CreateIndirect(m_template.get(), parent))
+	create_dialog_template(IDD_PATROL_INFO, "patrol_info_pane", m_dialog_template);
+	if (!CreateIndirect(m_dialog_template.get(), parent))
 		throw t_constructor_failure<t_patrol_info_pane>();
 }
 
@@ -177,7 +177,7 @@ void t_patrol_info_pane::on_type_clicked()
 }
 
 VA(0x00616810, 0xa4)
-void t_patrol_info_pane::OnHScroll(UINT code, UINT position, CScrollBar* bar)
+void t_patrol_info_pane::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
 	int radius = get_radius(m_radius_slider.GetPos());
 

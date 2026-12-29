@@ -24,9 +24,9 @@ namespace
 	public:
 		t_owner_page(t_editor_random_creature_dwelling& object, t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -36,9 +36,9 @@ namespace
 
 	private:
 		t_edit_adv_object_context const&   m_context;
-		t_dialog_template                  m_template;
+		t_dialog_template                  m_dialog_template;
 		t_editor_random_creature_dwelling& m_object;
-		bool                               m_changed;
+		bool                               m_modified;
 		t_player_color                     m_owner;
 		t_owned_ptr<t_ownable_owner_pane>  m_owner_pane;
 	};
@@ -49,9 +49,9 @@ namespace
 	public:
 		t_linkage_page(t_editor_random_creature_dwelling& object, t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -60,9 +60,9 @@ namespace
 
 	private:
 		t_edit_adv_object_context const&       m_context;
-		t_dialog_template                      m_template;
+		t_dialog_template                      m_dialog_template;
 		t_editor_random_creature_dwelling&     m_object;
-		bool                                   m_changed;
+		bool                                   m_modified;
 		t_owned_ptr<t_linked_object_link_pane> m_link_pane;
 	};
 
@@ -77,9 +77,9 @@ namespace
 			RemovePage(m_owner_page.get());
 		}
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_owner_page->is_changed() || m_linkage_page->is_changed() || m_events_page->is_changed();
+			return m_owner_page->is_modified() || m_linkage_page->is_modified() || m_events_page->is_changed();
 		}
 
 	private:
@@ -91,11 +91,11 @@ namespace
 
 VA(0x0052f5d0, 0x11f)
 t_owner_page::t_owner_page(t_editor_random_creature_dwelling& object, t_edit_adv_object_context const& context)
-	: m_context(context), m_object(object), m_changed(false)
+	: m_context(context), m_object(object), m_modified(false)
 {
-	create_dialog_template(IDD_RANDOM_DWELLING_OWNER, "random_dwelling_properties_owner", m_template);
+	create_dialog_template(IDD_RANDOM_DWELLING_OWNER, "random_dwelling_properties_owner", m_dialog_template);
 	m_psp.dwFlags |= PSP_DLGINDIRECT;
-	m_psp.pResource = m_template.get();
+	m_psp.pResource = m_dialog_template.get();
 }
 
 void t_owner_page::DoDataExchange(CDataExchange* pDX)
@@ -120,18 +120,18 @@ void t_owner_page::OnOK()
 	CPropertyPage::OnOK();
 	if (m_owner != m_object.get_owner())
 	{
-		m_changed = true;
+		m_modified = true;
 		m_object.set_owner(m_owner);
 	}
 }
 
 VA(0x0052f880, 0x11f)
 t_linkage_page::t_linkage_page(t_editor_random_creature_dwelling& object, t_edit_adv_object_context const& context)
-	: m_context(context), m_object(object), m_changed(false)
+	: m_context(context), m_object(object), m_modified(false)
 {
-	create_dialog_template(IDD_RANDOM_DWELLING_LINKAGE, "random_dwelling_properties_linkage", m_template);
+	create_dialog_template(IDD_RANDOM_DWELLING_LINKAGE, "random_dwelling_properties_linkage", m_dialog_template);
 	m_psp.dwFlags |= PSP_DLGINDIRECT;
-	m_psp.pResource = m_template.get();
+	m_psp.pResource = m_dialog_template.get();
 }
 
 VA(0x0052fa30, 0xaf)
@@ -149,7 +149,7 @@ void t_linkage_page::OnOK()
 {
 	CPropertyPage::OnOK();
 	if (m_link_pane->apply())
-		m_changed = true;
+		m_modified = true;
 }
 
 VA(0x0052fb00, 0x28e)
@@ -170,5 +170,5 @@ bool edit_random_dwelling(CWnd* parent, t_editor_random_creature_dwelling& objec
 {
 	t_properties_sheet sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }

@@ -21,9 +21,9 @@ namespace
 		t_random_altar_properties_dialog(CWnd* parent, t_editor_random_altar& object,
 		                                 t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -36,8 +36,8 @@ namespace
 	private:
 
 		t_edit_adv_object_context const&       m_context;
-		t_dialog_template                      m_template;
-		bool                                   m_changed;
+		t_dialog_template                      m_dialog_template;
+		bool                                   m_modified;
 		CCheckListBox                          m_skill_list;
 		t_owned_ptr<t_linked_object_link_pane> m_link_pane;
 		t_editor_random_altar&                 m_object;
@@ -51,14 +51,14 @@ namespace
 VA(0x0052ed70, 0x24b)
 t_random_altar_properties_dialog::t_random_altar_properties_dialog(CWnd* parent, t_editor_random_altar& object,
                                                                    t_edit_adv_object_context const& context)
-	: m_context(context), m_changed(false), m_object(object)
+	: m_context(context), m_modified(false), m_object(object)
 {
 	t_dialog_template_data data(IDD_RANDOM_ALTAR_PROPERTIES);
 
 	translate(data, "altar_properties");
 	data.set_title(replace_keywords(data.get_title(), "%type_name", m_object.get_name()));
-	data.create_template(m_template);
-	InitModalIndirect(m_template.get(), parent);
+	data.create_template(m_dialog_template);
+	InitModalIndirect(m_dialog_template.get(), parent);
 }
 
 VA(0x0052f050, 0x16)
@@ -94,7 +94,7 @@ void t_random_altar_properties_dialog::OnOK()
 {
 	CDialog::OnOK();
 	if (m_link_pane->apply())
-		m_changed = true;
+		m_modified = true;
 
 	int count = m_skill_list.GetCount();
 
@@ -105,7 +105,7 @@ void t_random_altar_properties_dialog::OnOK()
 
 		if (is_checked != m_object.is_skill_allowed(skill))
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_skill_allowed(skill, is_checked);
 		}
 	}
@@ -141,5 +141,5 @@ bool edit_random_altar(CWnd* parent, t_editor_random_altar& object, t_edit_adv_o
 {
 	t_random_altar_properties_dialog dialog(parent, object, context);
 
-	return dialog.DoModal() == IDOK && dialog.is_changed();
+	return dialog.DoModal() == IDOK && dialog.is_modified();
 }

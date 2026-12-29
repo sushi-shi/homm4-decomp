@@ -110,12 +110,12 @@ public:
 	t_editor_town(std::string const& model_name)
 		: t_editor_town_base(model_name)
 	{
-		m_allowed_spells.set();
+		m_potential_spells.set();
 	}
 	t_editor_town(t_resource_cache<t_adv_object_model> const& model)
 		: t_editor_town_base(model)
 	{
-		m_allowed_spells.set();
+		m_potential_spells.set();
 	}
 
 	virtual void                                 accept(t_editor_adv_object_visitor& visitor);
@@ -124,7 +124,7 @@ public:
 	virtual void                                 get_alignments(t_alignment_set& result) const; // its own
 	t_spell_set const&                           get_allowed_spells() const                     // that its mage guild may teach
 	{
-		return m_allowed_spells;
+		return m_potential_spells;
 	}
 	virtual t_two_way_facing get_facing() const;
 	t_spell_set const&       get_required_spells() const // that its mage guild must teach
@@ -135,7 +135,7 @@ public:
 	virtual bool read(std::streambuf& stream);
 	void         set_allowed_spells(t_spell_set const& spells)
 	{
-		m_allowed_spells = spells;
+		m_potential_spells = spells;
 	}
 	void set_required_spells(t_spell_set const& spells)
 	{
@@ -145,7 +145,7 @@ public:
 
 private:
 	t_spell_set m_required_spells;
-	t_spell_set m_allowed_spells;
+	t_spell_set m_potential_spells;
 }; // SIZE(t_editor_town, 0x60)
 
 class t_editor_random_town : public t_editor_town_base, public t_editor_linked_object_no_town

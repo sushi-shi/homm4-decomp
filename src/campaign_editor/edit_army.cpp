@@ -55,9 +55,9 @@ namespace
 		t_general_page(t_general_page_parent_sheet& parent_sheet, t_editor_army& object,
 		               t_edit_adv_object_context const& context);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 		virtual void on_troops_changed(t_army_troops_dialog& dialog, t_editor_army_troops const& troops);
@@ -66,24 +66,24 @@ namespace
 		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
 		virtual void OnOK();
-		afx_msg void on_boat_type_changed();
+		afx_msg void on_ship_alignment_changed();
 		DECLARE_MESSAGE_MAP()
 
 	private:
-		void create_patrol_info_pane();
-		void create_troops_dialog();
-		void fill_boat_type_box();
-		void fill_owner_box();
+		void init_patrol_info_pane();
+		void init_troops_dialog();
+		void init_ship_alignment_box();
+		void init_owner_box();
 
 		t_general_page_parent_sheet&      m_parent_sheet;
 		t_editor_army&                    m_object;
 		t_edit_adv_object_context const&  m_context;
-		t_dialog_template                 m_template;
-		bool                              m_changed;
+		t_dialog_template                 m_dialog_template;
+		bool                              m_modified;
 		CButton                           m_add_start_creatures_button;
 		CComboBox                         m_owner_box;
 		t_town_type                       m_boat_type; // k_town_none on land
-		CComboBox                         m_boat_type_box;
+		CComboBox                         m_ship_alignment_box;
 		t_editor_army_troops              m_troops;
 		int                               m_stack_count;
 		t_owned_ptr<t_army_troops_dialog> m_troops_dialog;
@@ -91,17 +91,17 @@ namespace
 	}; // SIZE(t_general_page, 0x184)
 
 	BEGIN_MESSAGE_MAP(t_general_page, CPropertyPage)
-		ON_CBN_SELCHANGE(IDC_BOAT_TYPE, on_boat_type_changed)
+		ON_CBN_SELCHANGE(IDC_BOAT_TYPE, on_ship_alignment_changed)
 	END_MESSAGE_MAP()
 
 	VA(0x00507070, 0x1ab)
 	t_general_page::t_general_page(t_general_page_parent_sheet& parent_sheet, t_editor_army& object,
 	                               t_edit_adv_object_context const& context)
-		: m_parent_sheet(parent_sheet), m_object(object), m_context(context), m_changed(false)
+		: m_parent_sheet(parent_sheet), m_object(object), m_context(context), m_modified(false)
 	{
-		create_dialog_template(IDD_ARMY_PROPERTIES, "army_properties_general", m_template);
+		create_dialog_template(IDD_ARMY_PROPERTIES, "army_properties_general", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x00507320, 0x43)
@@ -109,7 +109,7 @@ namespace
 	{
 		DDX_Control(pDX, IDC_ADD_START_CREATURES, m_add_start_creatures_button);
 		DDX_Control(pDX, IDC_OWNER, m_owner_box);
-		DDX_Control(pDX, IDC_BOAT_TYPE, m_boat_type_box);
+		DDX_Control(pDX, IDC_BOAT_TYPE, m_ship_alignment_box);
 	}
 
 	// Retail bug: on opening the page, an empty stack list disables OK even on
@@ -117,15 +117,15 @@ namespace
 	VA(0x00507370, 0xb2)
 	BOOL t_general_page::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 		m_troops = m_object.get_troops();
 		m_stack_count = get_stack_count(m_troops);
 		m_boat_type = m_object.get_boat_type();
 		CPropertyPage::OnInitDialog();
-		fill_owner_box();
-		fill_boat_type_box();
-		create_troops_dialog();
-		create_patrol_info_pane();
+		init_owner_box();
+		init_ship_alignment_box();
+		init_troops_dialog();
+		init_patrol_info_pane();
 		if (m_stack_count <= 0)
 			m_parent_sheet.disable_ok_button();
 		m_add_start_creatures_button.SetCheck(m_object.get_add_start_creatures());
@@ -141,12 +141,12 @@ namespace
 
 		if (!(m_troops == troops))
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_troops(m_troops, m_boat_type);
 		}
 		else if (m_boat_type != m_object.get_boat_type())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_boat_type(m_boat_type);
 		}
 
@@ -154,25 +154,25 @@ namespace
 
 		if (owner != m_object.get_owner())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_owner(owner);
 		}
-		m_changed = m_patrol_info_pane->apply() || m_changed;
+		m_modified = m_patrol_info_pane->apply() || m_modified;
 
 		bool add_start_creatures = m_add_start_creatures_button.GetCheck() != BST_UNCHECKED;
 
 		if (add_start_creatures != m_object.get_add_start_creatures())
 		{
-			m_changed = true;
+			m_modified = true;
 			m_object.set_add_start_creatures(add_start_creatures);
 		}
 		EndDialog(IDOK);
 	}
 
 	VA(0x00507590, 0x71)
-	void t_general_page::on_boat_type_changed()
+	void t_general_page::on_ship_alignment_changed()
 	{
-		t_town_type boat_type = static_cast<t_town_type>(m_boat_type_box.GetItemData(m_boat_type_box.GetCurSel()));
+		t_town_type boat_type = static_cast<t_town_type>(m_ship_alignment_box.GetItemData(m_ship_alignment_box.GetCurSel()));
 		bool        had_boat = m_boat_type != k_town_none;
 
 		m_boat_type = boat_type;
@@ -207,7 +207,7 @@ namespace
 	}
 
 	VA(0x00507670, 0x111)
-	void t_general_page::fill_owner_box()
+	void t_general_page::init_owner_box()
 	{
 		insert_item(m_owner_box, get_editor_player_name(k_player_gray), k_player_gray);
 		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
@@ -217,23 +217,23 @@ namespace
 	}
 
 	VA(0x00507790, 0x9f)
-	void t_general_page::create_patrol_info_pane()
+	void t_general_page::init_patrol_info_pane()
 	{
 		m_patrol_info_pane.reset(new t_patrol_info_pane(this, m_object));
 		replace_dlg_item(*this, IDC_ARMY_PATROL_INFO_PANE, *m_patrol_info_pane);
 	}
 
 	VA(0x00507830, 0xc7)
-	void t_general_page::fill_boat_type_box()
+	void t_general_page::init_ship_alignment_box()
 	{
-		insert_item(m_boat_type_box, k_none_str, k_town_none);
+		insert_item(m_ship_alignment_box, k_none_str, k_town_none);
 		for (t_town_type type = k_town_life; type < k_town_type_count; enum_incr(type))
-			insert_item(m_boat_type_box, get_alignment_name(type), type);
-		select_item(m_boat_type_box, m_boat_type);
+			insert_item(m_ship_alignment_box, get_alignment_name(type), type);
+		select_item(m_ship_alignment_box, m_boat_type);
 	}
 
 	VA(0x00507900, 0xa8)
-	void t_general_page::create_troops_dialog()
+	void t_general_page::init_troops_dialog()
 	{
 		m_troops_dialog.reset(new t_army_troops_dialog(this, IDD_ARMY_TROOPS, this, m_troops, m_context, false));
 		replace_dlg_item(*this, IDC_PANE, *m_troops_dialog);
@@ -247,9 +247,9 @@ namespace
 		t_army_properties_sheet(CWnd* parent, t_editor_army& object, t_edit_adv_object_context const& context);
 		virtual ~t_army_properties_sheet();
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_general_page->is_changed() || m_ai_data_page->is_changed() || m_events_page->is_changed();
+			return m_general_page->is_modified() || m_ai_data_page->is_modified() || m_events_page->is_modified();
 		}
 
 		virtual void disable_ok_button();
@@ -325,5 +325,5 @@ bool edit_army(CWnd* parent, t_editor_army& object, t_edit_adv_object_context co
 {
 	t_army_properties_sheet sheet(parent, object, context);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }

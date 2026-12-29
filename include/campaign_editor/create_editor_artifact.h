@@ -21,7 +21,7 @@ inline std::auto_ptr<t_editor_artifact> create_editor_artifact(CWnd* parent, t_a
 }
 
 // These ask for a number as well.
-std::auto_ptr<t_editor_artifact> create_editor_artifact(CWnd* parent, int& count);
-bool edit_editor_artifact(CWnd* parent, std::auto_ptr<t_editor_artifact>& artifact, int& count); // false if canceled
+std::auto_ptr<t_editor_artifact> create_editor_artifact(CWnd* parent, int& amount);
+bool edit_editor_artifact(CWnd* parent, std::auto_ptr<t_editor_artifact>& artifact, int& amount); // false if canceled
 
 #endif

@@ -29,9 +29,9 @@ namespace
 
 	private:
 		CStatic                            m_icon;
-		t_dialog_template                  m_template;
-		t_qualified_adv_object_type const& m_file_type;
-		t_qualified_adv_object_type const& m_model_type;
+		t_dialog_template                  m_dialog_template;
+		t_qualified_adv_object_type const& m_in_file_type;
+		t_qualified_adv_object_type const& m_in_model_type;
 		CStatic                            m_message;
 		std::string const&                 m_model_name;
 		t_adv_object_source                m_source;
@@ -78,13 +78,13 @@ VA(0x00454fd0, 0x17b)
 t_bad_type_in_file_dialog::t_bad_type_in_file_dialog(t_qualified_adv_object_type const& file_type,
                                                      t_qualified_adv_object_type const& model_type,
                                                      std::string const& model_name, t_adv_object_source source)
-	: m_file_type(file_type), m_model_type(model_type), m_model_name(model_name), m_source(source)
+	: m_in_file_type(file_type), m_in_model_type(model_type), m_model_name(model_name), m_source(source)
 {
 	t_dialog_template_data data(IDD_BAD_TYPE);
 
 	translate(data, "bad_type_dialog");
-	data.create_template(m_template);
-	InitModalIndirect(m_template.get());
+	data.create_template(m_dialog_template);
+	InitModalIndirect(m_dialog_template.get());
 }
 
 VA(0x00455200, 0x2e)
@@ -117,8 +117,8 @@ BOOL t_bad_type_in_file_dialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
-	std::string file_type = get_type_name(m_file_type);
-	std::string model_type = get_type_name(m_model_type);
+	std::string file_type = get_type_name(m_in_file_type);
+	std::string model_type = get_type_name(m_in_model_type);
 	std::string message;
 
 	if (m_source == k_adv_object_source_file)

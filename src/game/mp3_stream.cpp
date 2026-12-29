@@ -53,7 +53,7 @@ namespace
 	};
 }
 
-// Dead in retail (never used). The name is ours.
+// Dead in retail (never used).
 //
 // Evidence: every release from 1.0 on has one byte here that nothing refers to, in front of the two
 // flags of the class. All three lie behind the function pointers, so they were written with

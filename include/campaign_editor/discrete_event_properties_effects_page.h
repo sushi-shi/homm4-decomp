@@ -14,9 +14,9 @@ class t_discrete_event_properties_effects_page : public CPropertyPage
 public:
 	t_discrete_event_properties_effects_page(t_editor_discrete_event& event);
 
-	bool is_changed() const
+	bool is_modified() const
 	{
-		return m_changed;
+		return m_modified;
 	}
 
 protected:
@@ -34,9 +34,9 @@ private:
 		CButton         take_button;
 	};
 
-	t_dialog_template        m_template;
+	t_dialog_template        m_dialog_template;
 	t_editor_discrete_event& m_event;
-	bool                     m_changed;
+	bool                     m_modified;
 	CEdit                    m_message_edit;
 	t_material_controls      m_controls[k_material_count];
 }; // SIZE(t_discrete_event_properties_effects_page, 0x764)

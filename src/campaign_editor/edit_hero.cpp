@@ -56,9 +56,9 @@ namespace
 	public:
 		t_general_page(t_general_page_client& client, t_editor_hero& hero);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 		void on_skills_changed(t_skill_masteries const* skills) // NULL: those of the class
 		{
@@ -76,8 +76,8 @@ namespace
 		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
 		virtual void OnOK();
-		afx_msg void on_biography_changed();
-		afx_msg void on_name_changed();
+		afx_msg void on_change_biography();
+		afx_msg void on_change_name();
 		afx_msg void on_custom_biography_clicked();
 		afx_msg void on_custom_portrait_clicked();
 		afx_msg void on_custom_name_clicked();
@@ -88,7 +88,7 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
-		void        create_portrait_control();
+		void        init_portrait_control();
 		std::string get_biography() const; // empty if the hero has that of the portrait
 		std::string get_default_biography() const;
 		std::string get_default_name() const;
@@ -103,7 +103,6 @@ namespace
 				result = (*m_portrait_ids)[m_portrait_index];
 			return result;
 		}
-		void init_gender_box();
 		void init_hero_class_box();
 		void init_portrait_spin();
 		void set_custom_portrait(bool custom_portrait);
@@ -114,8 +113,8 @@ namespace
 
 		t_general_page_client&          m_client;
 		t_editor_hero&                  m_hero;
-		t_dialog_template               m_template;
-		bool                            m_changed;
+		t_dialog_template               m_dialog_template;
+		bool                            m_modified;
 		bool                            m_is_initialized;
 		t_hero_class                    m_hero_class;
 		t_hero_class                    m_actual_class; // the one that the skills lead to
@@ -141,8 +140,8 @@ namespace
 	}; // SIZE(t_general_page, 0x2d8)
 
 	BEGIN_MESSAGE_MAP(t_general_page, CPropertyPage)
-		ON_EN_CHANGE(IDC_BIOGRAPHY, on_biography_changed)
-		ON_EN_CHANGE(IDC_NAME, on_name_changed)
+		ON_EN_CHANGE(IDC_BIOGRAPHY, on_change_biography)
+		ON_EN_CHANGE(IDC_NAME, on_change_name)
 		ON_BN_CLICKED(IDC_CUSTOM_BIOGRAPHY, on_custom_biography_clicked)
 		ON_BN_CLICKED(IDC_CUSTOM_PORTRAIT, on_custom_portrait_clicked)
 		ON_BN_CLICKED(IDC_CUSTOM_HERO_NAME, on_custom_name_clicked)
@@ -154,12 +153,12 @@ namespace
 
 	VA(0x005212d0, 0x21a)
 	t_general_page::t_general_page(t_general_page_client& client, t_editor_hero& hero)
-		: m_client(client), m_hero(hero), m_changed(false), m_is_initialized(false), m_hero_class(m_hero.get_hero_class()),
+		: m_client(client), m_hero(hero), m_modified(false), m_is_initialized(false), m_hero_class(m_hero.get_hero_class()),
 		  m_actual_class(get_hero_class(m_hero_class, m_hero.get_skills()))
 	{
-		create_dialog_template(IDD_HERO_PROPERTIES, "hero_properties_general", m_template);
+		create_dialog_template(IDD_HERO_PROPERTIES, "hero_properties_general", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x00521610, 0xaf)
@@ -185,7 +184,7 @@ namespace
 	{
 		int portrait_id;
 
-		m_changed = false;
+		m_modified = false;
 		m_gender = m_hero.get_gender();
 		m_is_random = m_hero_class == k_random_hero_class || m_gender == k_gender_unknown;
 		portrait_id = m_hero.get_portrait_id();
@@ -212,7 +211,10 @@ namespace
 		m_has_valid_biography = true;
 		CPropertyPage::OnInitDialog();
 		init_hero_class_box();
-		init_gender_box();
+		insert_item(m_gender_box, k_random_str, k_gender_unknown);
+		insert_item(m_gender_box, k_male_str, k_gender_male);
+		insert_item(m_gender_box, k_female_str, k_gender_female);
+		select_item(m_gender_box, m_gender);
 		m_custom_name_button.SetCheck(m_has_custom_name);
 		if (m_has_custom_name)
 			set_window_text(m_name_edit, m_hero.get_name());
@@ -223,7 +225,7 @@ namespace
 			set_window_text(m_biography_edit, m_hero.get_biography());
 		else
 			m_biography_edit.SetReadOnly();
-		create_portrait_control();
+		init_portrait_control();
 		m_is_initialized = true;
 		return TRUE;
 	}
@@ -241,7 +243,7 @@ namespace
 		std::string biography;
 
 		get_biography().swap(biography);
-		m_changed = m_changed || m_hero_class != m_hero.get_hero_class() || m_gender != m_hero.get_gender()
+		m_modified = m_modified || m_hero_class != m_hero.get_hero_class() || m_gender != m_hero.get_gender()
 		            || portrait_id != m_hero.get_portrait_id() || name != m_hero.get_name()
 		            || biography != m_hero.get_biography();
 		m_hero.set_hero_class(m_hero_class);
@@ -282,7 +284,7 @@ namespace
 	}
 
 	VA(0x00521ee0, 0x130)
-	void t_general_page::on_biography_changed()
+	void t_general_page::on_change_biography()
 	{
 		if (m_biography_edit.GetStyle() & ES_READONLY)
 			return;
@@ -306,7 +308,7 @@ namespace
 	}
 
 	VA(0x00522010, 0x130)
-	void t_general_page::on_name_changed()
+	void t_general_page::on_change_name()
 	{
 		if (m_name_edit.GetStyle() & ES_READONLY)
 			return;
@@ -517,16 +519,8 @@ namespace
 		show_actual_class();
 	}
 
-	void t_general_page::init_gender_box()
-	{
-		insert_item(m_gender_box, k_random_str, k_gender_unknown);
-		insert_item(m_gender_box, k_male_str, k_gender_male);
-		insert_item(m_gender_box, k_female_str, k_gender_female);
-		select_item(m_gender_box, m_gender);
-	}
-
 	VA(0x00522b00, 0x265)
-	void t_general_page::create_portrait_control()
+	void t_general_page::init_portrait_control()
 	{
 		CWnd* placeholder = GetDlgItem(IDC_PORTRAIT);
 		CRect rect;
@@ -589,9 +583,9 @@ namespace
 	public:
 		t_artifacts_page(t_editor_hero& hero);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -627,8 +621,8 @@ namespace
 		void write_artifacts();
 
 		t_editor_hero&                          m_hero;
-		t_dialog_template                       m_template;
-		bool                                    m_changed;
+		t_dialog_template                       m_dialog_template;
+		bool                                    m_modified;
 		t_owned_ptr<t_editor_artifact>          m_artifacts[k_artifact_slot_hero_count];
 		std::string                             m_new_text; // the two texts of the one button
 		std::string                             m_edit_text;
@@ -650,11 +644,11 @@ namespace
 
 	VA(0x00522ff0, 0x194)
 	t_artifacts_page::t_artifacts_page(t_editor_hero& hero)
-		: m_hero(hero), m_changed(false)
+		: m_hero(hero), m_modified(false)
 	{
-		create_dialog_template(IDD_HERO_ARTIFACTS, "hero_properties_artifacts", m_template);
+		create_dialog_template(IDD_HERO_ARTIFACTS, "hero_properties_artifacts", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x005232f0, 0x55)
@@ -693,7 +687,7 @@ namespace
 	VA(0x00523350, 0x2a9)
 	BOOL t_artifacts_page::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			t_editor_artifact const* artifact = m_hero.get_artifact(slot);
@@ -752,7 +746,7 @@ namespace
 
 		bool artifacts_changed = have_artifacts_changed();
 
-		m_changed = m_changed || artifacts_changed || m_backpack_dialog->is_changed();
+		m_modified = m_modified || artifacts_changed || m_backpack_dialog->is_modified();
 		if (artifacts_changed)
 			write_artifacts();
 	}
@@ -933,9 +927,9 @@ namespace
 	public:
 		t_skills_page(t_skills_page_client& client, t_editor_hero& hero);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 		void set_hero_class(t_hero_class hero_class)
 		{
@@ -953,7 +947,7 @@ namespace
 				else
 					m_custom_skills_button.EnableWindow();
 				init_custom_skills_button();
-				fill_skill_list();
+				update_skill_list();
 				update_buttons();
 			}
 		}
@@ -1003,43 +997,38 @@ namespace
 	private:
 		typedef std::bitset<k_skill_type_count> t_skill_set;
 
-		bool                     can_add_skill() const;
-		bool                     can_have(t_skill_type skill, t_skill_mastery mastery) const; // the skills that it needs are there
-		bool                     can_remove(t_skill_type skill) const;
-		bool                     can_remove_any() const;
-		void                     enable_level_controls(bool enable)
+		bool            can_add_skill() const;
+		bool            can_have(t_skill_type skill, t_skill_mastery mastery) const; // the skills that it needs are there
+		bool            can_remove(t_skill_type skill) const;
+		bool            can_remove_any() const;
+		void            enable_level_controls(bool enable)
 		{
 			m_level_edit.EnableWindow(enable);
 			m_level_spin.EnableWindow(enable);
 		}
-		void                     fill_skill_list();
-		t_skill_set              get_allowed_skills() const;
-		int                      get_default_level() const;
-		t_skill_mastery          get_starting_mastery(t_skill_type skill) const;
-		t_skill_masteries const* get_custom_skills() const // NULL: those of the class
-		{
-			return m_has_custom_skills ? &m_masteries : NULL;
-		}
-		int          get_primary_skill_count() const;
-		t_skill_type get_selected_skill() const;
-		bool         have_skills_changed() const;
-		void         init_custom_skills_button();
-		void         lower_skill(t_skill_type skill, t_skill_mastery mastery); // and those that need it
-		void         on_skills_changed();
-		void         raise_skill(t_skill_type skill, t_skill_mastery mastery); // and those that it needs
-
-		void         select_skill(t_skill_type skill);
-		void         set_selected_mastery(t_skill_mastery mastery);
-		void         show_mastery_menu(CPoint position);
-		void         update_buttons();
-		void         set_mastery(t_skill_type skill, t_skill_mastery mastery);
-		void         update_level();
-		void         write_skills();
+		void            update_skill_list();
+		t_skill_set     get_allowed_skills() const;
+		int             get_default_level() const;
+		t_skill_mastery get_starting_mastery(t_skill_type skill) const;
+		int             get_primary_skill_count() const;
+		t_skill_type    get_selected_skill() const;
+		bool            have_skills_changed() const;
+		void            init_custom_skills_button();
+		void            lower_skill(t_skill_type skill, t_skill_mastery mastery); // and those that need it
+		void            on_skills_changed();
+		void            raise_skill(t_skill_type skill, t_skill_mastery mastery); // and those that it needs
+		void            select_skill(t_skill_type skill);
+		void            set_selected_mastery(t_skill_mastery mastery);
+		void            show_mastery_menu(CPoint position);
+		void            update_buttons();
+		void            set_mastery(t_skill_type skill, t_skill_mastery mastery);
+		void            update_level();
+		void            write_skills();
 
 		t_skills_page_client& m_client;
 		t_editor_hero&        m_hero;
-		t_dialog_template     m_template;
-		bool                  m_changed;
+		t_dialog_template     m_dialog_template;
+		bool                  m_modified;
 		bool                  m_is_initialized;
 		t_hero_class          m_hero_class;
 		bool                  m_has_custom_skills;
@@ -1073,9 +1062,9 @@ namespace
 
 	void t_skills_page::on_skills_changed()
 	{
-		fill_skill_list();
+		update_skill_list();
 		update_level();
-		m_client.on_skills_changed(get_custom_skills());
+		m_client.on_skills_changed(m_has_custom_skills ? &m_masteries : NULL);
 	}
 
 	void t_skills_page::select_skill(t_skill_type skill)
@@ -1126,11 +1115,11 @@ namespace
 
 	VA(0x005246f0, 0x294)
 	t_skills_page::t_skills_page(t_skills_page_client& client, t_editor_hero& hero)
-		: m_client(client), m_hero(hero), m_changed(false), m_is_initialized(false), m_hero_class(hero.get_hero_class())
+		: m_client(client), m_hero(hero), m_modified(false), m_is_initialized(false), m_hero_class(hero.get_hero_class())
 	{
-		create_dialog_template(IDD_HERO_SKILLS, "hero_properties_skills", m_template);
+		create_dialog_template(IDD_HERO_SKILLS, "hero_properties_skills", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 
 		t_skill_masteries const* skills = m_hero.get_skills();
 
@@ -1163,7 +1152,7 @@ namespace
 	VA(0x00524b50, 0x108)
 	BOOL t_skills_page::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 		m_has_custom_level = m_hero.get_level() != 0;
 		CPropertyPage::OnInitDialog();
 		m_level_edit.SetLimitText(2);
@@ -1179,7 +1168,7 @@ namespace
 			set_window_int(m_level_edit, get_default_level());
 		}
 		init_custom_skills_button();
-		fill_skill_list();
+		update_skill_list();
 		update_buttons();
 		m_is_initialized = true;
 		return TRUE;
@@ -1225,7 +1214,7 @@ namespace
 		bool skills_changed = have_skills_changed();
 		int  level = m_has_custom_level ? limit(get_window_int(m_level_edit), 1, k_maximum_hero_level) : 0;
 
-		m_changed = m_changed || skills_changed || level != m_hero.get_level();
+		m_modified = m_modified || skills_changed || level != m_hero.get_level();
 		if (skills_changed)
 			write_skills();
 		m_hero.set_level(level);
@@ -1421,9 +1410,9 @@ namespace
 	{
 		if (nKey == VK_DELETE)
 		{
-			int item = m_skill_list.GetCurSel();
+			int index = m_skill_list.GetCurSel();
 
-			if (item != LB_ERR && can_remove(static_cast<t_skill_type>(m_skill_list.GetItemData(item))))
+			if (index != LB_ERR && can_remove(static_cast<t_skill_type>(m_skill_list.GetItemData(index))))
 			{
 				on_remove_clicked();
 				return -2;
@@ -1530,12 +1519,13 @@ namespace
 		{
 			m_new_button.EnableWindow(can_add_skill());
 			m_remove_all_button.EnableWindow(can_remove_any());
-			int item = m_skill_list.GetCurSel();
 
-			if (item != LB_ERR)
+			int index = m_skill_list.GetCurSel();
+
+			if (index != LB_ERR)
 			{
 				m_edit_button.EnableWindow();
-				m_remove_button.EnableWindow(can_remove(static_cast<t_skill_type>(m_skill_list.GetItemData(item))));
+				m_remove_button.EnableWindow(can_remove(static_cast<t_skill_type>(m_skill_list.GetItemData(index))));
 			}
 		}
 		else
@@ -1549,7 +1539,7 @@ namespace
 
 	// Every primary skill has its secondary skills below it.
 	VA(0x00525c20, 0x26c)
-	void t_skills_page::fill_skill_list()
+	void t_skills_page::update_skill_list()
 	{
 		m_skill_list.ResetContent();
 		if (m_hero_class == k_random_hero_class)
@@ -1579,7 +1569,6 @@ namespace
 		m_skill_list.EnableWindow(m_has_custom_skills);
 	}
 
-
 	VA(0x00525e90, 0x74)
 	void t_skills_page::raise_skill(t_skill_type skill, t_skill_mastery mastery)
 	{
@@ -1599,9 +1588,9 @@ namespace
 	public:
 		t_spells_page(t_editor_hero& hero);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -1614,18 +1603,18 @@ namespace
 		void init_spell_list();
 
 		t_editor_hero&    m_hero;
-		t_dialog_template m_template;
-		bool              m_changed;
+		t_dialog_template m_dialog_template;
+		bool              m_modified;
 		CCheckListBox     m_spell_list;
 	}; // SIZE(t_spells_page, 0xdc)
 
 	VA(0x00525f10, 0x12b)
 	t_spells_page::t_spells_page(t_editor_hero& hero)
-		: m_hero(hero), m_changed(false)
+		: m_hero(hero), m_modified(false)
 	{
-		create_dialog_template(IDD_HERO_SPELLS, "hero_properties_spells", m_template);
+		create_dialog_template(IDD_HERO_SPELLS, "hero_properties_spells", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x005260c0, 0x19)
@@ -1660,7 +1649,7 @@ namespace
 		t_editor_hero::t_spell_set spells = get_checked_spells();
 		bool                       spells_changed = spells != m_hero.get_spells();
 
-		m_changed = m_changed || spells_changed;
+		m_modified = m_modified || spells_changed;
 		if (spells_changed)
 			m_hero.set_spells(spells);
 	}
@@ -1686,18 +1675,18 @@ namespace
 		}
 	}
 
-	// The first two controls are labeled for damage and hit points. The game applies their
-	// bonuses to attack and defense.
+	// The first two controls have the names of an older version. The user reads "Attack Bonus" and
+	// "Defense Bonus", and that is where the game applies them.
 	//
-	// Evidence: dialog 272 uses %damage_label and %hit_point_label. See hero.cpp.
+	// Evidence: dialog 272 has the keys %damage_label and %hit_point_label for these two texts.
 	class t_bonuses_page : public CPropertyPage
 	{
 	public:
 		t_bonuses_page(t_editor_hero& hero);
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_changed;
+			return m_modified;
 		}
 
 	protected:
@@ -1713,8 +1702,8 @@ namespace
 
 	private:
 		t_editor_hero&    m_hero;
-		t_dialog_template m_template;
-		bool              m_changed;
+		t_dialog_template m_dialog_template;
+		bool              m_modified;
 		bool              m_is_initialized;
 		CEdit             m_damage_edit;
 		CSpinButtonCtrl   m_damage_spin;
@@ -1736,11 +1725,11 @@ namespace
 
 	VA(0x005264b0, 0x1a7)
 	t_bonuses_page::t_bonuses_page(t_editor_hero& hero)
-		: m_hero(hero), m_changed(false), m_is_initialized(false)
+		: m_hero(hero), m_modified(false), m_is_initialized(false)
 	{
-		create_dialog_template(IDD_HERO_BONUSES, "hero_properties_bonuses", m_template);
+		create_dialog_template(IDD_HERO_BONUSES, "hero_properties_bonuses", m_dialog_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
-		m_psp.pResource = m_template.get();
+		m_psp.pResource = m_dialog_template.get();
 	}
 
 	VA(0x00526750, 0x9d)
@@ -1759,7 +1748,7 @@ namespace
 	VA(0x005267f0, 0x102)
 	BOOL t_bonuses_page::OnInitDialog()
 	{
-		m_changed = false;
+		m_modified = false;
 		CPropertyPage::OnInitDialog();
 		m_is_initialized = true;
 		m_damage_edit.SetLimitText(2);
@@ -1787,7 +1776,7 @@ namespace
 		int spell_points = limit(get_window_int(m_spell_point_edit), 0, k_maximum_hero_bonus);
 		int speed = limit(get_window_int(m_speed_edit), 0, k_maximum_hero_bonus);
 
-		m_changed = m_changed || damage != m_hero.get_bonus(t_editor_hero::k_bonus_attack)
+		m_modified = m_modified || damage != m_hero.get_bonus(t_editor_hero::k_bonus_attack)
 		            || hit_points != m_hero.get_bonus(t_editor_hero::k_bonus_defense)
 		            || spell_points != m_hero.get_bonus(t_editor_hero::k_bonus_spell_points)
 		            || speed != m_hero.get_bonus(t_editor_hero::k_bonus_speed);
@@ -1839,11 +1828,11 @@ namespace
 		t_hero_sheet(CWnd* parent, t_editor_hero& hero, t_edit_script_context_info const& context, std::string const& title);
 		virtual ~t_hero_sheet();
 
-		bool is_changed() const
+		bool is_modified() const
 		{
-			return m_general_page->is_changed() || m_skills_page->is_changed() || m_artifacts_page->is_changed()
-			       || m_spells_page->is_changed() || m_bonuses_page->is_changed() || m_ai_data_page->is_changed()
-			       || m_events_page->is_changed();
+			return m_general_page->is_modified() || m_skills_page->is_modified() || m_artifacts_page->is_modified()
+			       || m_spells_page->is_modified() || m_bonuses_page->is_modified() || m_ai_data_page->is_modified()
+			       || m_events_page->is_modified();
 		}
 
 		virtual void disable_ok_button();
@@ -1963,5 +1952,5 @@ bool edit_hero(CWnd* parent, t_editor_hero& hero, t_edit_script_context_info con
 {
 	t_hero_sheet sheet(parent, hero, context, title);
 
-	return sheet.DoModal() == IDOK && sheet.is_changed();
+	return sheet.DoModal() == IDOK && sheet.is_modified();
 }

@@ -245,12 +245,12 @@ void t_window_background::open_around(t_screen_rect const& rect)
 	screen_rect.left = rect.left - offset.x;
 	screen_rect.top = rect.top - offset.y;
 
-	t_window_list::iterator ptr = get_children_begin();
+	t_window_list::iterator i = get_children_begin();
 	t_window_list::iterator end = get_children_end();
 
-	for (; ptr != end; ++ptr)
+	for (; i != end; ++i)
 	{
-		t_window* child = *ptr;
+		t_window* child = *i;
 
 		child->move_screen_rect(child->get_screen_rect() + offset, true);
 	}

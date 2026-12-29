@@ -531,31 +531,36 @@ t_adventure_ai::~t_adventure_ai()
 {
 }
 
-// FLAGGED FOR CLEANUP (accepted for 100%): the two blocks under `if (false)`. They stand for blocks
-// of the original whose content is not known. Their calls only have the right cost and the right
-// places.
+// A switch of the developers, off in the game: shows the map while a computer player moves.
 //
-// Evidence: something is missing here. The function costs 62 to 74 tuples more than without the
-// blocks, with both compilers, and the marks of do_turn and start_turn lie 71 lines apart in the
-// original. It is as old as version 1.0: there, in 1.x and in 2.2 the marks lie 68 lines apart, and
-// Complete has three lines more in front of the first return. The Mac version has nothing at these
-// places, no call and no object in its frame.
+// Evidence: that there is a constant that is false is proven, see do_turn. The name is ours.
+static bool const k_shows_computer_turns = false;
+
+// FLAGGED FOR CLEANUP (accepted for 100%): what the two blocks under k_shows_computer_turns call.
+// That the blocks are there, how many calls they have and what the calls look like is proven; which
+// functions they call is not.
 //
-// Evidence: the debug build has four more calls behind the first flush and one behind the second,
-// and none has a name. By the size of the code in front of each, the first and the fifth stand
-// behind a test of a constant that is false and take a local; the second has no arguments, the
-// third a small constant, and the fourth takes what the third gives. docs/cleanup/levers.md has the
-// forms. The block also has a new local: with one of 4 bytes the first flush stands where it does
-// there.
+// Evidence: the debug build tests a constant that is false behind each flush of the log and keeps
+// the code: four calls behind the first and one behind the second. In front of the calls stand 7,
+// 12, 8, 40 and 7 bytes. So the first and the fifth are a function of an object near at hand with
+// one local variable as argument, and of all functions of 2002 that take one number or pointer and
+// that frame and progress_bar have, only set_team_view makes sense at both places. The second has
+// no arguments and belongs to m_map or another member; the third gets a small constant and belongs
+// to what the second returned. The three and the fifth stand here so that all of them lie where
+// they do there, and the window is the one new local variable that the places in front ask for. By
+// the bytes the argument is `color`, although the function takes a team.
 //
-// Evidence: of 1,794 forms measured, the cheapest set with all these places costs 72 to 74 tuples,
-// the upper end of what fits here, and every set with a virtual function of m_map 77 or more. So
-// Complete's block probably has less in it than the debug build's, whose places then do not tell
-// what stands here.
+// Evidence: the fourth call is left out. Its 40 bytes fit a virtual function of m_map, one of
+// Windows or one with several arguments, and with a fourth call the function is too dear in
+// Complete, which lacks 62 to 74 tuples without the blocks, with both compilers. So Complete's
+// block probably has less in it than the debug build's.
 //
-// Evidence: no object with a destructor is built there, for the exception table has no state
-// without an action. Functions that are empty in the release are out: beside five copies of them no
-// cost from 0 to 48 tuples gives the calls of the original.
+// Evidence: the marks of do_turn and start_turn lie 71 lines apart in the original, 19 more than
+// without the blocks. They are as old as version 1.0: there, in 1.x and in 2.2 the marks lie 68
+// lines apart, and Complete has three lines more in front of the first return. The Mac version has
+// nothing at these places. No object with a destructor is built there, for the exception table has
+// no state without an action. Functions that are empty in the release are out: beside five copies
+// of them no cost from 0 to 48 tuples gives the calls of the original.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {
@@ -583,12 +588,13 @@ void t_adventure_ai::do_turn(t_adventure_frame* frame)
 		m_log << '<' << get_player_color_name(m_player->get_color()) << ">\n";
 		m_log.flush();
 	}
-	if (false)
+	if (k_shows_computer_turns)
 	{
-		m_map.is_game_over();
-		m_map.is_game_over();
-		m_map.is_game_over();
-		m_map.is_game_over();
+		frame->set_team_view(color);
+
+		t_adventure_map_window* window = m_map.get_map_window();
+
+		window->set_visible(true);
 	}
 	start_turn();
 
@@ -621,8 +627,8 @@ void t_adventure_ai::do_turn(t_adventure_frame* frame)
 		m_log << "<**>\n";
 		m_log.flush();
 	}
-	if (false)
-		m_map.is_game_over();
+	if (k_shows_computer_turns)
+		frame->set_team_view(color);
 	progress_bar->close();
 	t_game_application::set_cursor_visible(true);
 }

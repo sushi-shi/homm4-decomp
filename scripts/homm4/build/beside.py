@@ -22,6 +22,7 @@ from __future__ import annotations
 import re
 import struct
 from bisect import bisect_left, bisect_right
+from pathlib import Path
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from typing import NamedTuple
@@ -96,8 +97,15 @@ class OurNames:
             self.names[rva].add(("-", name))
         for path in sorted(images.objects.glob("[!.]*.obj")):         # a stopped compile leaves `.unit.PID.obj`
             self.follow(path.stem, coff.Coff.read(path), public, static)
-        if not images_config.IS_GAME and (library := images.folder / "stingray.obj").is_file():
-            self.follow(library.stem, coff.Coff.read(library), public, static)
+        if not images_config.IS_GAME:
+            from homm4.build import stingray
+            for name in stingray.LIBRARIES:
+                if (library := images.folder / name).is_file():
+                    for member, body in coff.members(library):
+                        self.follow(Path(member).stem, coff.Coff.parse(body, member), public, static)
+            # Images kept before the libraries were separated have a single object.
+            if (request := images.folder / "stingray.obj").is_file():
+                self.follow(request.stem, coff.Coff.read(request), public, static)
         self.sites = sorted(set(self.sites))
         self.placed = sorted(set(self.placed))
 

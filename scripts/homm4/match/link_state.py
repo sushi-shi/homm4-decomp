@@ -18,7 +18,7 @@ from homm4.core.project import ROOT
 
 SOURCE = "source.txt"                                    # beside an image: the commit that its objects were compiled from
 STATE = ROOT / image.path("config/link_state.tsv")
-EXACT = ROOT / "config/exact/link_state.tsv"           # the same of `homm4 link --exact`, as long as there is one
+EXACT = ROOT / image.path("config/exact/link_state.tsv")           # the same of `homm4 link --exact`, as long as there is one
 HEADER = ["part", "same", "bytes", "size", "our_size", "memory", "our_memory", "beside", "unknown"]
 BANNER = """Written by `{command}`; do not edit. The linked program against the original, at the same file offsets.
 linked: {linked}
@@ -75,9 +75,9 @@ def measure(there: Pe, here: Pe, beside: dict[str, tuple[int, int]]) -> State:
 
 
 def write(state: State, path: Path = STATE) -> bool:
-    command = "homm4 link-diff --write" + (" --image build/link/exact" if path == EXACT else "")
-    if not image.IS_GAME:
-        command = f"homm4 --image {image.KEY} link-diff --write"
+    command = ("homm4" if image.IS_GAME else f"homm4 --image {image.KEY}") + " link-diff --write"
+    if path == EXACT:
+        command += " --image " + image.path("build/link/exact")
     return tsv.write(path, HEADER, state.parts, BANNER.format(linked=state.linked, command=command))
 
 

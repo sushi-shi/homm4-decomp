@@ -38,7 +38,7 @@ from homm4 import model
 from homm4.build import vendor
 from homm4.build.beside import EQUAL, Beside
 from homm4.compare.order import THUNK
-from homm4.core import coff
+from homm4.core import coff, image
 
 SECTIONS = (".rdata", ".data", ".bss")
 AMBIGUOUS = 4                           # of the attributes at the offset 4 of ??_R3
@@ -73,7 +73,7 @@ class InOrder:
     def __init__(self, beside: Beside):
         folder, objects = beside.images.folder, beside.images.objects
         self.beside, self.theirs, self.ours = beside, beside.theirs, beside.ours
-        self.units = [Path(line.strip().replace("\\", "/")).stem for line in (folder / "heroes4.rsp").read_text().splitlines()
+        self.units = [Path(line.strip().replace("\\", "/")).stem for line in (folder / image.filename(".rsp")).read_text().splitlines()
                       if line.strip().endswith(".obj")]
         self.rank = {unit: at for at, unit in enumerate(self.units)}
         self.symbols = beside.images.symbols
@@ -153,6 +153,9 @@ class InOrder:
             if len(votes) > 1 and self.where(self.ours, here) == ".bss":
                 labels = [at for at in self.beside.labels[bisect_left(self.beside.labels, here):] if at < here + part.size]
                 ends = [there + after - at for at, after in zip(labels, [*labels[1:], here + part.size]) for there in self.back[at]]
+                # Interior pointers alone do not identify the extent of any named variable.
+                if not ends:
+                    continue
                 self.moved[here], self.mixed[here] = min(there for at in labels for there in self.back[at]), max(ends)
             elif votes:
                 self.moved[here] = here + votes.most_common(1)[0][0]

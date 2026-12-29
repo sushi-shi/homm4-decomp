@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import io
 import os
+import struct
 import subprocess
 import sys
 import unittest
@@ -13,8 +14,8 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from homm4.build import build
-from homm4.core import image, project, tables
+from homm4.build import build, chosen, in_order
+from homm4.core import coff, image, project, tables
 from homm4.init import toolchain
 from homm4.match import page
 
@@ -62,7 +63,11 @@ class Images(unittest.TestCase):
         self.assertEqual(image.path("config/reviews/files.tsv"), "config/reviews/editor/files.tsv")
         self.assertEqual(image.path("docs/todos/reconstruction_debt.md"), "docs/todos/reconstruction_debt.editor.md")
         self.assertEqual(image.path("docs/cleanup/levers.md"), "docs/cleanup/levers.editor.md")
-        for path in ("debug", "vc6", "objdiff", "gen", "delink", "pdb"):
+        self.assertEqual(image.path("docs/todos/order-of-sections.md"), "docs/todos/order-of-sections.editor.md")
+        self.assertEqual(image.path("config/exact/fold.tsv"), "config/exact/editor/fold.tsv")
+        self.assertEqual(image.filename(".rsp"), "editor.rsp")
+        self.assertEqual(image.command(), "homm4 --image editor")
+        for path in ("link", "debug", "vc6", "objdiff", "gen", "delink", "pdb"):
             self.assertEqual(image.path(f"build/{path}/a"), f"build/editor/{path}/a")
         self.assertEqual(image.path("build/orig/a"), "build/orig/a")
         self.assertEqual(image.path("build.ninja"), "build/editor/build.ninja")
@@ -70,6 +75,65 @@ class Images(unittest.TestCase):
         self.assertEqual(image.path("build.ninja"), "build.ninja")
         self.assertEqual(image.path("config/retail/functions.tsv"), "config/retail/functions.tsv")
         self.assertEqual(image.path("config/reviews/debt.tsv"), "config/reviews/debt.tsv")
+
+    def test_editor_link_reads_its_own_archives_in_the_order_of_the_default_requests(self):
+        image.select(["--image", "editor"])
+        sdk = self.root / "sdk"
+        sdk.mkdir()
+        (self.root / "editor.rsp").write_text("one.obj\nzlib.lib\nstingray.obj\n")
+        def write_object(name, directive):
+            data = coff.Coff([coff.Section(".drectve", 0x00100A00, directive, len(directive))]).write()
+            (self.root / name).write_bytes(data)
+            return data
+
+        one = write_object("one.obj", b'/DEFAULTLIB:nafxcw.lib /DEFAULTLIB:"libcmt.lib" -defaultlib:libcpmt /DEFAULTLIB:OLDNAMES')
+        request = write_object("stingray.obj", b'/DEFAULTLIB:"foundation.lib" /DEFAULTLIB:"toolkit.lib" /DEFAULTLIB:libcmt')
+        for name in ("zlib.lib", "toolkit.lib", "foundation.lib", "libcmt.lib"):
+            (self.root / name).touch()
+        for name in ("nafxcw.lib", "LIBCMT.LIB", "libcpmt.lib", "oldnames.lib", "ctl3d32s.lib"):
+            (sdk / name).touch()
+        with patch.object(chosen.vendor, "places", return_value=[sdk]):
+            objects, libraries = chosen.command_line(self.root)
+        self.assertEqual(objects, [("one", one), ("stingray", request)])
+        self.assertEqual(libraries, [self.root / "zlib.lib", sdk / "nafxcw.lib", self.root / "libcmt.lib",
+                                     sdk / "libcpmt.lib", sdk / "oldnames.lib", self.root / "foundation.lib",
+                                     self.root / "toolkit.lib"])
+        image.select(["--image", "game"])
+        self.assertEqual(image.path("config/exact/fold.tsv"), "config/exact/fold.tsv")
+        self.assertEqual(image.filename(), "game.exe")
+        self.assertEqual(image.command(), "homm4")
+
+    def test_neutral_oldnames_member_requests_the_runtime_symbol(self):
+        alias = coff.Symbol("_chdir", 0, 0, 0, coff.WEAK, struct.pack("<II10x", 0, coff.ALIAS))
+        target = coff.Symbol("__chdir", 0, 0, 0, coff.EXTERNAL)
+        data = coff.Coff([coff.Section(".text", 0, b"", 0)], [target, alias]).write()
+        data = b"\0\0" + data[2:]
+        self.assertEqual(chosen.wanted(data), (["__chdir"], ["_chdir"]))
+        with self.assertRaises(ValueError):
+            coff.Coff.parse(data, "ordinary i386 input")
+
+    def test_default_library_can_be_requested_by_another_library(self):
+        first = self.root / "BASE.LIB"
+        second = self.root / "more.lib"
+        directive = b" /DEFAULTLIB:MORE "
+        use = coff.Symbol("use", 0, 0, 0, coff.EXTERNAL)
+        call = coff.Symbol("call", 0, 0, 0, coff.EXTERNAL)
+        entry = coff.Coff([], [use]).write()
+        code = coff.Section(".text", 0x60000020, b"\xc3", 1)
+        member = coff.Coff([code, coff.Section(".drectve", 0, directive, len(directive))],
+                           [coff.Symbol("use", 0, 1, 0, coff.EXTERNAL), call])
+        coff.archive(first, [("one.obj", member.write())])
+        coff.archive(second, [("two.obj", coff.Coff([code], [coff.Symbol("call", 0, 1, 0, coff.EXTERNAL)]).write())])
+        self.assertEqual([unit for unit, _ in chosen.taken([("app", entry)], [first])], ["base/one", "more/two"])
+
+    def test_interior_addresses_alone_do_not_bound_a_reordered_bss_part(self):
+        subject = SimpleNamespace(ours=None, where=lambda *_: ".bss", beside=SimpleNamespace(labels=[]),
+                                  parts={100: SimpleNamespace(size=16)}, back={104: {204}, 108: {308}}, moved={}, mixed={})
+        in_order.InOrder.place(subject)
+        self.assertEqual((subject.moved, subject.mixed), ({}, {}))
+        subject.beside.labels = [104, 108]
+        in_order.InOrder.place(subject)
+        self.assertEqual((subject.moved, subject.mixed), ({100: 204}, {100: 316}))
 
     def test_library_compilers_do_not_inherit_the_editor_mfc_tree(self):
         project.toolchain_includes.cache_clear()

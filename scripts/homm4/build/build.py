@@ -124,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
     status.movements(units)
     for unit in units:
         findings(unit)
-        for line in marks.wrong(unit) if image.IS_GAME else ():     # that table is the game's
+        for line in marks.wrong(unit) if marks.MARKS.is_file() else ():
             print(f"[build]   {line}")
     for line in debt.devices(units):
         print(f"[build] {line}")

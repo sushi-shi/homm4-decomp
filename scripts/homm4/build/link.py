@@ -67,7 +67,7 @@ from homm4.core.project import MANIFEST, ROOT, SPEC, find_ci, sources, toolchain
 from homm4.match.link_state import SOURCE
 
 FOLDER = ROOT / image.path("build/link")
-IMAGE = FOLDER / Path(image.pin()["path"]).name
+IMAGE = FOLDER / image.filename()
 UNRESOLVED = FOLDER / "unresolved.tsv"
 SCRIPT = ROOT / "src" / image.pin().get("sources", "game") / IMAGE.with_suffix(".rc").name
 TOOLKIT = ROOT / "vendor/objective-toolkit/resources"
@@ -246,13 +246,13 @@ def run() -> tuple[int, str]:
     """Start LINK: its exit code and what it said."""
     tree = toolchain(SPEC["toolchain"]["default"])
     IMAGE.unlink(missing_ok=True)
-    libraries = vendor.folders() if image.IS_GAME else ";".join(map(wine.windows, [tree / "lib", tree / "mfc/LIB"]))
+    libraries = vendor.folders()
     return wine.run([str(find_ci(tree / "bin", "link.exe")), "@" + IMAGE.with_suffix(".rsp").name], cwd=FOLDER, outputs=[IMAGE],
                     clock=Pe(VIEW).stamp, limit=LIMIT, native=True, LIB=libraries)
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="homm4 link", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(prog=f"{image.command()} link", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--force", action="store_true", help="write the executable although symbols are missing")
     parser.add_argument("--debug", nargs="?", const="", metavar="FOLDER", help="link the debug objects, those that this checkout lacks from FOLDER")
     parser.add_argument("--exact", nargs="?", const="", metavar="KINDS", help="tell a copy of LINK the original's decisions")
@@ -264,8 +264,10 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("--resources is a separate step")
         compile_script()
         return 0
-    if not image.IS_GAME and (args.debug is not None or args.exact is not None or args.write):
-        parser.error("--debug, --exact and --write need the game linker tables")
+    if not image.IS_GAME and args.debug is not None:
+        parser.error("--debug needs the game debug objects")
+    if args.write and args.exact is None:
+        parser.error("--write needs --exact")
     if args.exact is not None:
         from homm4.build import exact              # it reads the image of this link, by link_diff, which imports this module
         return exact.run(args.exact, args.write)

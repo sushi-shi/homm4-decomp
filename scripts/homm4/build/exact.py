@@ -10,7 +10,8 @@ Structure that is recovered goes into the source and shortens them; a line that 
         |  LINK merges, lays out, pads and fills in the addresses
     build/link/exact/heroes4.exe     `homm4 link-diff --image build/link/exact` compares it with the original
 
-This step takes no byte from the original.
+Both links use the same inputs. For the editor these include the parts of Objective Toolkit and Foundation from the installed
+executable. The tables contain no code from it.
 What the copies have otherwise is only in the tables of the objects:
 
     fold        LINK keeps one of several equal functions: the first one of a list that it sorts by length and number of relocations.
@@ -53,25 +54,29 @@ from typing import NamedTuple
 
 from homm4 import model
 from homm4.build import chosen, exact_page, link_diff, marks, merged, vendor
-from homm4.build.link import name_source, stale
+from homm4.build.link import IMAGE, name_source, stale
 from homm4.build.beside import Beside
 from homm4.build.laid import Laid
 from homm4.census.link_order import in_order
 from homm4.compare.order import THUNK
 from homm4.compile import cc
 from homm4.compile.claims import CLAIMS
-from homm4.core import coff, exact_link, tables, tsv, wine
+from homm4.core import coff, exact_link, image, tables, tsv, wine
 from homm4.core.exact_link import KINDS, Doubts, parts
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
 
 LIMIT = 1800                                    # seconds, as in homm4.build.link
-FOLDER = ROOT / "build/link/exact"
-TABLES = ROOT / "config/exact"
+FOLDER = IMAGE.parent / "exact"
+TABLES = ROOT / image.path("config/exact")
+RESPONSE = IMAGE.with_suffix(".rsp").name
 FOLD, CHECKSUMS, ORDER, MARKS = (TABLES / name for name in (exact_link.FOLD, exact_link.CHECKSUMS, exact_link.ORDER, exact_link.MARKS))
 HEAD = ("GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK (homm4.build.exact, "
         "homm4.core.exact_link); `homm4 clean` copies it for the source branch, and no other step reads it.\n")
+if not image.IS_GAME:
+    HEAD = (f"GENERATED: `{image.command()} link --exact --write` records the editor link decisions. "
+            "These tables describe the current comparison with the original editor.\n")
 FOLD_HEAD = HEAD + """Which one of several equal functions the original kept, where the stock LINK keeps another one of ours: rva is
 its place there, unit and name are the copy of ours. A choice that LINK makes right by itself has no row."""
 ORDER_HEAD = HEAD + """What stands at another place inside its object than in the original, by blocks: sections that stand side by
@@ -80,7 +85,7 @@ side in ours and in the original, in the same order. rva is the place of the fir
 CHECKSUM_HEAD = HEAD + "The functions at the places where LINK merges more or less of ours than in the original: rva is the place there."
 MARK_HEAD = HEAD + """The descriptors (??_R3) whose attributes in our object are not the original's: this kind changes a byte in the copy of
 the object, no order. rva is the place in the original, ours and original are the attributes: 5 calls a base ambiguous, 1 does not."""
-ADVICE = "`homm4 link --exact --write` renews the tables"
+ADVICE = f"`{image.command()} link --exact --write` renews the tables"
 
 
 Key = tuple[str, str]                           # the unit of a static or `-`, and the name as in symbol_names.tsv
@@ -431,25 +436,26 @@ def came_true(doubts: Doubts) -> None:
 def prepare(kinds: tuple[str, ...], doubts: Doubts) -> None:
     """The folder that LINK runs in: links to what the last `homm4 link` read, and the copies in which a decision is written."""
     given = FOLDER.parent
-    if not (given / "heroes4.rsp").is_file():
-        raise SystemExit("[exact] run `homm4 link` first: this link reads the same files")
+    if not (given / RESPONSE).is_file():
+        raise SystemExit(f"[exact] run `{image.command()} link` first: this link reads the same files")
     shutil.rmtree(FOLDER, ignore_errors=True)
     (FOLDER / "base").mkdir(parents=True)
+    libraries = runtime()
     for path in given.iterdir():
-        if path.suffix in (".obj", ".lib", ".res"):
+        if path.suffix in (".obj", ".lib", ".res") and path not in libraries.values():
             (FOLDER / path.name).symlink_to(path)
     (FOLDER / model.OUTPUT.name).symlink_to(model.OUTPUT)
     decisions, lines = exact_link.read(TABLES, kinds), []
-    for library, path in runtime().items():
+    for library, path in libraries.items():
         (FOLDER / path.name).write_bytes(exact_link.library(library, path, decisions, doubts))
-    for line in (given / "heroes4.rsp").read_text().splitlines():
+    for line in (given / RESPONSE).read_text().splitlines():
         if line.startswith("..\\"):
             unit = Path(line.replace("\\", "/")).stem
             source, copy, line = cc.BASE / f"{unit}.obj", FOLDER / f"base/{unit}.obj", f"base\\{unit}.obj"
             data = exact_link.changed(unit, source.read_bytes(), decisions, doubts)
             copy.symlink_to(source) if data is None else copy.write_bytes(data)
         lines.append(line)
-    (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
+    (FOLDER / RESPONSE).write_text("\n".join(lines) + "\n")
     print(f"[exact] fold: {sum(map(len, decisions.kept.values())):,} functions where LINK would keep another copy, the original's goes "
           f"first; checksum: {sum(map(len, decisions.merged.values()))}; order: {sum(map(len, decisions.moved.values())):,} blocks of "
           f"sections; mark: {sum(map(len, decisions.attributes.values()))} descriptors")
@@ -457,11 +463,11 @@ def prepare(kinds: tuple[str, ...], doubts: Doubts) -> None:
 
 def link() -> tuple[int, str]:
     """Start the copy of LINK, as homm4.build.link starts LINK."""
-    tree, image = toolchain(SPEC["toolchain"]["default"]) / "bin", FOLDER / "heroes4.exe"
+    tree, image = toolchain(SPEC["toolchain"]["default"]) / "bin", FOLDER / IMAGE.name
     for name in exact_link.PARTS:
         shutil.copyfile(find_ci(tree, name), FOLDER / name)
     (FOLDER / "link.exe").write_bytes(exact_link.linker(find_ci(tree, "link.exe").read_bytes()))
-    return wine.run([str(FOLDER / "link.exe"), "@heroes4.rsp"], cwd=FOLDER, outputs=[image], clock=Pe(VIEW).stamp, limit=LIMIT,
+    return wine.run([str(FOLDER / "link.exe"), "@" + RESPONSE], cwd=FOLDER, outputs=[image], clock=Pe(VIEW).stamp, limit=LIMIT,
                     native=True, LIB=wine.windows(FOLDER) + ";" + vendor.folders())
 
 
@@ -474,14 +480,19 @@ def run(names: str, write: bool) -> int:
     if write:
         if bare := [unit for unit in sources() if (cc.BASE / f"{unit}.obj").is_file() and not (CLAIMS / f"{unit}.tsv").is_file()]:
             raise SystemExit(f"[exact] --write needs the name of every function of the original, and {len(bare)} units have an object "
-                             f"and no claims ({' '.join(bare[:5])}{' ...' if len(bare) > 5 else ''}): `homm4 claims UNIT` makes "
-                             "them, `homm4 model` the names")
+                             f"and no claims ({' '.join(bare[:5])}{' ...' if len(bare) > 5 else ''}): `{image.command()} claims UNIT` makes "
+                             f"them, `{image.command()} model` the names")
         with timed("choices and checksums"):
             fold, checksums, choices = decide()
             for path, rows, head in zip((FOLD, CHECKSUMS), (fold, checksums), (FOLD_HEAD, CHECKSUM_HEAD)):
                 tsv.write(path, ["rva", "unit", "name"], rows, head)
         if marks.MARKS.is_file():
             tsv.write(MARKS, ["rva", "unit", "name", "ours", "original"], marks.differing(), MARK_HEAD)
+        # On the first run the first link shows which blocks need moving.
+        if not ORDER.exists():
+            tsv.write(ORDER, ["rva", "unit", "section", "name", "last", "behind", "was"], [], ORDER_HEAD)
+    elif not ORDER.is_file():
+        raise SystemExit(f"[exact] generate this image's tables first with `{image.command()} link --exact --write`")
     if old := stale():
         print(f"[exact] {len(old)} objects are older than their sources")
     for again in (False, True) if write else (False,):          # a second link only if the first one shows another order than the table
@@ -504,7 +515,7 @@ def run(names: str, write: bool) -> int:
                              list(tsv.read(MARKS)) if MARKS.is_file() else [])
             if not changed:
                 break
-    (FOLDER / "heroes4.log").write_text(said + "\n")
+    (FOLDER / IMAGE.with_suffix(".log").name).write_text(said + "\n")
     for line in said.splitlines()[:40]:
         print(f"[exact] {line}")
     if not code:
@@ -515,5 +526,5 @@ def run(names: str, write: bool) -> int:
                 if tsv.write(MARKS, ["rva", "unit", "name", "ours", "original"], marks.differing(), MARK_HEAD):
                     print(f"[exact] {MARKS.relative_to(ROOT)} has changed: link once more, and the marks are the original's")
         doubts.show(ADVICE)
-        print(f"[exact] {(FOLDER / 'heroes4.exe').relative_to(ROOT)}; `homm4 link-diff --image {FOLDER.relative_to(ROOT)}` compares it")
+        print(f"[exact] {(FOLDER / IMAGE.name).relative_to(ROOT)}; `{image.command()} link-diff --image {FOLDER.relative_to(ROOT)}` compares it")
     return code

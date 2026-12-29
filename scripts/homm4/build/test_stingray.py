@@ -41,12 +41,21 @@ class LibraryInput(unittest.TestCase):
         with patch.object(stingray, "parts", return_value=spans), patch.object(stingray.tables, "functions", return_value=[]), \
                 patch.object(stingray, "fields", return_value=fixups), patch.object(stingray, "callers", return_value=(set(), set())), \
                 patch.object(stingray, "bindings", return_value=(define, outside)):
-            obj = coff.Coff.parse(stingray.make(program).write(), "test.obj")
-        first, second = obj.sections
+            files = stingray.make(program)
+        toolkit = coff.Coff.parse(files["toolkit.lib"].write(), "toolkit.obj")
+        foundation = coff.Coff.parse(files["foundation.lib"].write(), "foundation.obj")
+        obj = coff.Coff.parse(files["stingray.obj"].write(), "stingray.obj")
+        first, = toolkit.sections
+        second, = foundation.sections
+        self.assertEqual(obj.sections[0].name, ".drectve")
+        self.assertLess(obj.sections[0].data.index(b"foundation.lib"), obj.sections[0].data.index(b"toolkit.lib"))
         self.assertEqual(second.align, 16)
         self.assertEqual(first.data, code[:6] + bytes(4) + b"\xa1\x10\0\0\0\xc3")
         self.assertEqual([(r.offset, r.kind, r.symbol.section) for r in first.relocations],
-                         [(6, coff.REL32, 2), (11, coff.DIR32, 0)])
+                         [(6, coff.REL32, 0), (11, coff.DIR32, 0)])
+        self.assertEqual(first.relocations[0].symbol.storage, coff.EXTERNAL)
+        other, = foundation.symbols
+        self.assertEqual((other.name, other.section, other.storage), (first.relocations[0].symbol.name, 1, coff.EXTERNAL))
         self.assertEqual(first.relocations[1].symbol.name, "object")
         targets, index, weak = {}, 0, {}
         for symbol in obj.symbols:

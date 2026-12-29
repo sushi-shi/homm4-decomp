@@ -67,9 +67,9 @@ class Coff:
         return cls.parse(Path(path).read_bytes(), str(path))
 
     @classmethod
-    def parse(cls, data: bytes, where: str) -> Coff:
+    def parse(cls, data: bytes, where: str, *, neutral: bool = False) -> Coff:
         machine, count, stamp, table, total, optional, _ = struct.unpack_from("<HHIIIHH", data)
-        if machine != 0x14C:
+        if machine != 0x14C and not (neutral and machine == 0):
             raise ValueError(f"{where}: not an i386 COFF object (machine {machine:#x})")
         strings = table + 18 * total
 

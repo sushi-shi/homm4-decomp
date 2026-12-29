@@ -180,12 +180,21 @@ libraries for Objective Toolkit and Foundation are absent from this SDK. A DLL w
 matching class sizes cannot supply this static link.
 
 [The reader](../../scripts/homm4/build/stingray.py) verifies the executable against the
-size and digest in `config/project.toml`, then builds `build/editor/link/stingray.obj`
-from the [16 section ranges](../../config/retail/editor/toolkit-sections.tsv).
+size and digest in `config/project.toml`, then stages `toolkit.lib` and `foundation.lib` under
+`build/editor/link/` from the [16 section ranges](../../config/retail/editor/toolkit-sections.tsv).
 These include the status bar code among the named MFC sections, exception handlers,
 RTTI, static initializers and data. Two adjacent getters for OLE classes remain in MFC.
 The ranges describe the grouped contributions, without assuming the boundaries of
 the original 48 library objects.
+
+The small `stingray.obj` holds the aliases for outside folds and two default
+library requests. LINK searches Foundation before Toolkit. The editor initially
+has no references to Foundation, so its member waits for the second pass. On
+the first pass, Toolkit adds references to MFC, the C runtime and Foundation.
+This gives the [observed order](../../config/retail/editor/library-zones.tsv)
+of Toolkit, CTL3D, the last MFC and C runtime members, then Foundation.
+All 15 targets shared across the two archives have public symbols in the
+archive that owns them.
 
 Direct transfers inside a section keep their displacements. Crossings get relative
 relocations. The absolute fields come from the census, the exception handlers and

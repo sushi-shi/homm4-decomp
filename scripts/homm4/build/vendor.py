@@ -38,7 +38,7 @@ import shutil
 from pathlib import Path
 
 from homm4.compile import cc
-from homm4.core import coff, tables, wine
+from homm4.core import coff, image, tables, wine
 from homm4.core.project import ROOT, SPEC, directx, toolchain
 
 #: Library -> what its DLL exports, as a source file and, where the names are plain, a list of them beside it.
@@ -87,7 +87,8 @@ def libraries(folder: Path) -> list[str]:
 
 def places() -> list[Path]:
     """Where the finished libraries stand: the SDK's folder in front of Visual C++'s, as its dxsetenv.bat sets it."""
-    return [directx() / "lib", toolchain(SPEC["toolchain"]["default"]) / "lib"]
+    tree = toolchain(SPEC["toolchain"]["default"])
+    return [directx() / "lib", tree / "lib"] if image.IS_GAME else [tree / "lib", tree / "mfc/LIB"]
 
 
 def folders() -> str:

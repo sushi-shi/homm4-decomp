@@ -72,7 +72,7 @@ from homm4.core.post_link import VIEW
 from homm4.core.project import sources
 from homm4.match import link_state
 
-IMAGE = Path(image.pin()["path"]).name
+IMAGE = image.filename()
 CAUSES = ("length", "fold", "object", "missing", "ours only")
 #: What the compiler numbers in our objects: a static initializer, and there also what destroys a static variable of a function,
 #: which names.tsv calls after its variable.
@@ -242,7 +242,7 @@ def whole(images: Images) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="homm4 link-diff", description=__doc__,
+    parser = argparse.ArgumentParser(prog=f"{image.command()} link-diff", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*", help="show its functions")
     parser.add_argument("--shifts", type=int, metavar="N", help="the first N places where .text gets out of step, 0 for the sums alone")
@@ -260,13 +260,13 @@ def main(argv: list[str] | None = None) -> int:
     kept = options.image.resolve() != FOLDER.resolve()
     for path in (options.image / IMAGE, options.image / model.OUTPUT.name if kept else model.OUTPUT):
         if not path.is_file():
-            raise SystemExit(f"[link-diff] {path} does not exist: run `homm4 link`")
+            raise SystemExit(f"[link-diff] {path} does not exist: run `{image.command()} link`")
     images = Images(options.image)
     if newer := images.newer():
         print(f"[link-diff] newer than the image, so what is said of them may be wrong: {len(newer)} objects, " + " ".join(newer[:8]))
     if options.write:
-        if kept and (not image.IS_GAME or options.image.resolve() != (FOLDER / "exact").resolve()):
-            raise SystemExit("[link-diff] --write is for the last `homm4 link` and the last `homm4 link --exact`")
+        if kept and options.image.resolve() != (FOLDER / "exact").resolve():
+            raise SystemExit(f"[link-diff] --write is for the last `{image.command()} link` and `{image.command()} link --exact`")
         sections = {name: (row[EQUAL], row[UNKNOWN]) for name, row in Beside(images).measure().items() if name != ".rsrc"}
         state = link_state.measure(images.theirs, images.ours, sections)
         link_state.write(state, link_state.EXACT if kept else link_state.STATE)

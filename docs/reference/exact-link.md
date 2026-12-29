@@ -4,6 +4,25 @@
 decided in the original. This is the link that gives the byte-identical executable. `homm4 link` is the stock LINK, which gets
 nothing but our objects; [Match scores](../scores.md) measures both.
 
+## Campaign editor
+
+The editor has its own independent tables under `config/exact/editor/`. To measure a change after building the editor, run
+
+```sh
+homm4 --image editor link
+homm4 --image editor link --exact --write
+homm4 --image editor link-diff --image build/editor/link/exact --shifts 10
+```
+
+Both links need the [pinned editor](editor-libraries.md) for Objective Toolkit and Foundation.
+The first command runs stock LINK. The second uses the same objects and resources, records the decisions
+and links again. Omit `--write` to try the recorded decisions unchanged. The last command checks the resulting
+executable against the original. The editor still has differences. In particular, `--exact` selects the link
+method and only the comparison shows whether all the bytes match. Check the [editor's section order](../todos/order-of-sections.editor.md)
+for decisions that better source evidence could remove.
+
+## How the tables work
+
 Two things decided bytes of the original that no source says: which of several equal functions LINK kept, and where the memory
 of the compiler happened to lie when it wrote an object. The tables of this link are the list of that, and nothing else belongs
 into them:

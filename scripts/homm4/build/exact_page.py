@@ -11,13 +11,13 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 
 from homm4.compare import order
-from homm4.core import tsv
+from homm4.core import image, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT
 from homm4.core.undname import spelled
 
-PAGE = ROOT / "docs/todos/order-of-sections.md"
+PAGE = ROOT / image.path("docs/todos/order-of-sections.md")
 FUNCTIONS, TYPES, DATA = "functions", "type information", "strings and tables"
 KEYS = "the keys of the classes"
 LEADS, LEADS_END = "<!-- leads: written by hand, kept when the page is made again -->", "<!-- end of the leads -->"
@@ -91,7 +91,9 @@ def write(rows: list[dict[str, str]], marks: list[dict[str, str]]) -> None:
     with ProcessPoolExecutor(8) as pool:
         known = dict(zip(units, pool.map(causes, units)))
     ranked = sorted(units.items(), key=lambda item: (-len(item[1]), item[0]))
-    text = [HEAD.format(blocks=f"{len(rows):,}", sections=f"{sum(len(row['names']) for row in rows):,}", units=len(units), marks=len(marks)),
+    head = HEAD if image.IS_GAME else HEAD.replace("homm4 link", f"homm4 --image {image.KEY} link").replace(
+        "config/exact/", image.path("config/exact/"))
+    text = [head.format(blocks=f"{len(rows):,}", sections=f"{sum(len(row['names']) for row in rows):,}", units=len(units), marks=len(marks)),
             *([leads, ""] if leads else []),
             "| Unit | Moved | Functions | Type information | Strings and tables | Likely causes of the functions |",
             "| :-- | --: | --: | --: | --: | :-- |"]

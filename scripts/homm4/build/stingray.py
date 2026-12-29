@@ -8,8 +8,9 @@ function comparisons and the repository.
 Each range becomes a relocatable section. Local transfers within a section
 already have the right displacement. Crossings need symbols, as do the
 addresses of code, data and imports. Resolve references out of the libraries
-against the editor's objects, the SDK and the import libraries. The caller
-writes one object in the build folder, not a purported original .lib.
+against the editor's objects, the SDK and the import libraries. The local
+archives group sections by library. No original library member boundaries
+are assumed.
 """
 from __future__ import annotations
 
@@ -244,69 +245,109 @@ def bindings(program: Pe, spans: list[Part], destinations: set[int], given: set[
     return define, external
 
 
-def make(program: Pe) -> coff.Coff:
+# LINK scans Foundation before the first reference to it. Toolkit brings
+# in those references and more MFC and CRT members. On the next pass LINK
+# takes these members before Foundation. See library-zones.tsv.
+LIBRARIES = ("foundation.lib", "toolkit.lib")
+
+
+def make(program: Pe) -> dict[str, coff.Coff]:
+    """One local member per library, plus the default library requests and aliases for outside folds."""
     spans = parts()
-    sections = [part.section(program) for part in spans]
-    obj = coff.Coff(sections)
+    objects = {name: coff.Coff() for name in LIBRARIES}
+    owner = {}
+    for part in spans:
+        library = part.library + ".lib"
+        obj = objects[library]
+        obj.sections.append(part.section(program))
+        owner[part] = library, len(obj.sections)
+
+    def address(rva: int) -> tuple[str, int, int]:
+        for part in spans:
+            if rva in part:
+                library, index = owner[part]
+                return library, index, rva - part.start
+        return "", 0, 0
+
     bodies = {f.rva for f in tables.functions()}
     fixups = sorted(fields(program, spans))
     define, external = bindings(program, spans, {dest for _, dest, _ in fixups}, *callers())
-    symbols = {}
-    aliases = []
+    # Only references across the two archives need additional public names.
+    # An interior target has an offset within its own section, just like a
+    # jump across two sections of the same archive.
+    for site, dest, _ in fixups:
+        library, _, _ = address(dest)
+        if library and library != address(site)[0] and not define.get(dest):
+            define[dest] = {f"stingray_{dest:x}"}
 
-    def address(rva: int) -> tuple[int, int]:
-        for index, part in enumerate(spans, 1):
-            if rva in part:
-                return index, rva - part.start
-        return 0, 0
+    directive = "".join(f' /DEFAULTLIB:"{name}"' for name in LIBRARIES).encode("ascii") + b" "
+    request = coff.Coff([coff.Section(".drectve", 0x00100A00, directive, len(directive))])
+    symbols: dict[tuple[str, int], coff.Symbol] = {}
 
-    def symbol(rva: int) -> coff.Symbol:
-        if rva not in symbols:
-            index, offset = address(rva)
+    def symbol(library: str, rva: int) -> coff.Symbol:
+        key = library, rva
+        if key in symbols:
+            return symbols[key]
+        target, index, offset = address(rva)
+        obj = objects[library]
+        kind = coff.FUNCTION_TYPE if rva in bodies else 0
+        if not target:
+            name, _ = external[rva]
+            item = coff.Symbol(name, 0, 0, kind, coff.EXTERNAL)
+        elif target != library:
+            item = coff.Symbol(min(define[rva]), 0, 0, kind, coff.EXTERNAL)
+        else:
             names = sorted(define.get(rva, ()))
-            storage = coff.EXTERNAL if not index or names else coff.STATIC
-            kind = coff.FUNCTION_TYPE if rva in bodies else 0
-            if index:
-                name = names[0] if names else f"stingray_{rva:x}"
-                for other in names[1:]:
-                    obj.symbols.append(coff.Symbol(other, offset, index, kind, coff.EXTERNAL))
-            else:
-                name, _ = external[rva]
-                aliases.extend((other, len(obj.symbols)) for other in names)
-            symbols[rva] = coff.Symbol(name, offset, index, kind, storage)
-            obj.symbols.append(symbols[rva])
-        return symbols[rva]
+            for other in names[1:]:
+                obj.symbols.append(coff.Symbol(other, offset, index, kind, coff.EXTERNAL))
+            item = coff.Symbol(names[0] if names else f"stingray_{rva:x}", offset, index, kind,
+                               coff.EXTERNAL if names else coff.STATIC)
+        obj.symbols.append(item)
+        symbols[key] = item
+        return item
 
+    aliases = []
     for rva in sorted(define):
-        symbol(rva)
-    data = [bytearray(s.data) for s in sections]
+        library, _, _ = address(rva)
+        if library:
+            symbol(library, rva)
+        else:
+            # LINK merged these overrides with existing functions outside
+            # both libraries. A weak alias refers to the surviving name.
+            name, _ = external[rva]
+            aliases.extend((other, len(request.symbols)) for other in sorted(define[rva]))
+            request.symbols.append(coff.Symbol(name, 0, 0, coff.FUNCTION_TYPE, coff.EXTERNAL))
+    # Auxiliary records occupy symbol indices, so append the aliases last.
+    for name, index in aliases:
+        request.symbols.append(coff.Symbol(name, 0, 0, 0, coff.WEAK, struct.pack("<II10x", index, coff.ALIAS)))
+
+    data = {part: bytearray(objects[lib].sections[index - 1].data) for part, (lib, index) in owner.items()}
     last = -4
     for site, dest, kind in fixups:
-        index, offset = address(site)
-        if site < last + 4 or not index or offset + 4 > len(data[index - 1]):
+        part = next((span for span in spans if site in span), None)
+        if part is None or site < last + 4 or site + 4 > part.start + len(data[part]):
             raise SystemExit(f"[link] overlapping or out-of-range Stingray relocation at {site:#x}")
         last = site
-        if kind == coff.REL32 and dest in spans[index - 1]:
+        if kind == coff.REL32 and dest in part:
             continue
-        target = symbol(dest)
-        addend = external[dest][1] if not target.section else 0
-        struct.pack_into("<I", data[index - 1], offset, addend)
-        obj.sections[index - 1].relocations.append(coff.Relocation(offset, target, kind))
-    for section, block in zip(sections, data):
-        section.data = bytes(block)
-
-    # LINK folded a few one-instruction overrides with identical functions outside
-    # these ranges. Refer to the surviving definition. Append all weak aliases
-    # last because each of their auxiliary records takes a COFF symbol index.
-    for name, index in aliases:
-        obj.symbols.append(coff.Symbol(name, 0, 0, 0, coff.WEAK, struct.pack("<II10x", index, coff.ALIAS)))
-    return obj
+        library, index = owner[part]
+        target = symbol(library, dest)
+        offset = site - part.start
+        struct.pack_into("<I", data[part], offset, external[dest][1] if dest in external else 0)
+        objects[library].sections[index - 1].relocations.append(coff.Relocation(offset, target, kind))
+    for part, (library, index) in owner.items():
+        objects[library].sections[index - 1].data = bytes(data[part])
+    return objects | {"stingray.obj": request}
 
 
 def write(folder: Path) -> str:
-    file = folder / "stingray.obj"
-    obj = make(original())
-    tsv.write_if_changed(file, obj.write())
-    count = sum(len(s.relocations) for s in obj.sections)
-    print(f"[link] Objective Toolkit and Foundation from the original editor, {len(obj.sections)} sections, {count:,} relocations")
-    return file.name
+    files = make(original())
+    count = sections = 0
+    for name in LIBRARIES:
+        obj = files[name]
+        coff.archive(folder / name, [(Path(name).with_suffix(".obj").name, obj.write())])
+        count += sum(len(s.relocations) for s in obj.sections)
+        sections += len(obj.sections)
+    tsv.write_if_changed(folder / "stingray.obj", files["stingray.obj"].write())
+    print(f"[link] Objective Toolkit and Foundation from the original editor, {sections} sections, {count:,} relocations")
+    return "stingray.obj"

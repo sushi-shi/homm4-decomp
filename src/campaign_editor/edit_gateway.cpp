@@ -86,16 +86,14 @@ BOOL t_gateway_properties_dialog::OnInitDialog()
 	std::string const& name = m_object.get_custom_name();
 	bool               is_custom = !name.empty();
 
-	(is_custom ? m_custom_button : m_random_button).SetCheck(1);
+	(is_custom ? m_custom_button : m_random_button).SetCheck(BST_CHECKED);
 	if (is_custom)
 	{
 		m_ok_enabled = true;
 		set_window_text(m_name_edit, name);
 	}
 	else
-	{
-		m_name_edit.EnableWindow(false);
-	}
+		m_name_edit.EnableWindow(FALSE);
 	m_is_custom = is_custom;
 	return result;
 }
@@ -143,9 +141,9 @@ void t_gateway_properties_dialog::on_name_type_clicked()
 	{
 		if (!m_is_custom)
 		{
-			m_name_edit.EnableWindow(true);
+			m_name_edit.EnableWindow();
 			m_ok_enabled = false;
-			m_ok_button.EnableWindow(false);
+			m_ok_button.EnableWindow(FALSE);
 			m_is_custom = true;
 			GotoDlgCtrl(&m_name_edit);
 		}
@@ -154,9 +152,9 @@ void t_gateway_properties_dialog::on_name_type_clicked()
 	{
 		m_is_custom = false;
 		if (!m_ok_enabled)
-			m_ok_button.EnableWindow(true);
+			m_ok_button.EnableWindow();
 		set_window_text(m_name_edit, std::string());
-		m_name_edit.EnableWindow(false);
+		m_name_edit.EnableWindow(FALSE);
 	}
 }
 

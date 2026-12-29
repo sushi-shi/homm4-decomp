@@ -365,6 +365,11 @@ namespace
 		{ Kind::RadioButton, IDC_PLAYER_6_TEAM_5, { 145, 150, 8, 10 }, 0, "" },
 	};
 
+	ControlTemplate const map_properties_allowed[] = {
+		{ Kind::CheckList, IDC_ALLOWED_LIST, { 10, 15, 220, 170 }, kSorted | kColumns, "" },
+		{ Kind::CheckBox, IDC_CUSTOM_ALLOWED, { 5, 5, 180, 10 }, kTabStop, "%custom_label" },
+	};
+
 	ControlTemplate const patrol_info[] = {
 		{ Kind::Group, IDC_STATIC, { 0, 0, 216, 67 }, 0, "%patrol_label" },
 		{ Kind::CheckBox, IDC_CUSTOM_PATROL, { 8, 10, 200, 10 }, kTabStop, "%custom_patrol" },
@@ -416,6 +421,13 @@ namespace
 		{ Kind::CheckBox, IDC_NEW_MAP_TWO_LEVEL, { 7, 50, 143, 10 }, kGroupStart | kTabStop, "%two_level" },
 		{ Kind::PushButton, IDOK, { 157, 7, 50, 14 }, kDefault, "%ok_button" },
 		{ Kind::PushButton, IDCANCEL, { 157, 24, 50, 14 }, 0, "%cancel_button" },
+	};
+
+	ControlTemplate const map_properties_carryover_artifacts[] = {
+		{ Kind::Group, IDC_STATIC, { 7, 7, 225, 90 }, 0, "%previous" },
+		{ Kind::Group, IDC_STATIC, { 7, 99, 225, 91 }, 0, "%subsequent" },
+		{ Kind::CheckList, IDC_CARRYOVER_IN_ARTIFACTS, { 14, 18, 211, 72 }, kSorted | kColumns, "" },
+		{ Kind::CheckList, IDC_CARRYOVER_OUT_ARTIFACTS, { 14, 111, 211, 72 }, kSorted | kColumns, "" },
 	};
 
 	ControlTemplate const ai_data_property_page[] = {
@@ -472,12 +484,14 @@ namespace
 		{ IDD_OWNABLE_SCRIPTABLE_GENERAL, "ownable_scriptable_properties_general", 230, 146, 0, "%title", ownable_scriptable_general },
 		{ IDD_MAP_PROPERTIES_PLAYER, "map_properties_player", 199, 207, 0, "%title", map_properties_player },
 		{ IDD_MAP_PROPERTIES_TEAMS, "map_properties_teams", 179, 177, 0, "%title", map_properties_teams },
+		{ IDD_MAP_PROPERTIES_ALLOWED, "map_properties_allowed_heroes", 239, 197, 0, "%title", map_properties_allowed },
 		{ IDD_PATROL_INFO, "patrol_info_pane", 216, 67, kInside, "", patrol_info },
 		{ IDD_GARRISON_PROPERTIES, "garrisoned_properties_garrison", 230, 107, 0, "%title", garrison_properties },
 		{ IDD_GARRISON_TROOPS, "army_troops", 200, 77, kInside, "", garrison_troops },
 		{ IDD_OWNABLE_GARRISON_PROPERTIES, "ownable_garrisoned_properties_general", 230, 147, 0, "%title", ownable_garrison_properties },
 		{ IDD_MAP_PROPERTIES_WINLOSS, "map_properties_winloss", 239, 206, 0, "%title", map_properties_winloss },
 		{ IDD_NEW_MAP, "new_map", 214, 68, 0, "%title", new_map },
+		{ IDD_MAP_PROPERTIES_CARRYOVER_ARTIFACTS, "carryover_artifacts_page", 239, 197, 0, "%title", map_properties_carryover_artifacts },
 		{ IDD_AI_DATA_PROPERTY_PAGE, "properties_ai_importance", 169, 52, 0, "%title", ai_data_property_page },
 		{ IDD_CAMPAIGN_PROPERTIES_NAME, "campaign_properties_name", 307, 201, 0, "%title", campaign_properties_name },
 		{ IDD_OBSTACLE_TOOL, "obstacle_tool", 100, 71, kInside, "", obstacle_tool },

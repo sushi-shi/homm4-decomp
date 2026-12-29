@@ -12,6 +12,7 @@
 #include "dialogs/Dialog.h"
 #include "document.h"
 #include "editor_layout.h"
+#include "map_page.h"
 #include "map_sizes.h"
 #include "replace_keywords.h"
 #include "town_properties.h"
@@ -37,33 +38,8 @@ namespace
 			return false;
 		}
 	};
-	// All pages edit a copy. The sheet validates the pages that were opened
-	// before calling any of their onOK handlers.
-	class t_map_page : public dialogs::Page
-	{
-	public:
-		t_map_page(i32 id, t_editor_adventure_map& map) : Page(id), m_map(map)
-		{
-			editor::translate_dialog(*this);
-		}
 
-		bool changed() const { return m_changed; }
-
-	protected:
-		bool checked(i32 id) const { return get<dialogs::Button>(id).check() != 0; }
-		void check(i32 id, bool state) { get<dialogs::Button>(id).setCheck(state); }
-
-		bool reject(i32 field, std::string const& message)
-		{
-			static_cast<dialogs::Sheet*>(parent())->setActivePage(*this);
-			dialogs::messageBox(message, text(), dialogs::Buttons::OK, dialogs::Sign::Error);
-			control(field).focus();
-			return false;
-		}
-
-		t_editor_adventure_map& m_map;
-		bool m_changed = false;
-	};
+	using editor::t_map_page;
 
 	class t_winloss_page : public t_map_page
 	{
@@ -466,19 +442,24 @@ void editor::edit_map_properties(t_document& document)
 	t_winloss_page winloss(map);
 	t_player_page players(map);
 	t_teams_page teams(map);
+	t_map_pages pages;
 	dialogs::Sheet sheet(k_map_properties_str);
 
 	sheet.addPage(general);
 	sheet.addPage(winloss);
 	sheet.addPage(players);
 	sheet.addPage(teams);
+	add_map_choices(pages, map, document.multiple() != nullptr);
+	for (auto& page : pages)
+		sheet.addPage(*page);
 	if (sheet.run() != IDOK)
 		return;
 	std::erase(description, '\r');
 	std::erase(carryover, '\r');
 	if (name == map.get_map_name() && description == map.get_map_description()
 	    && carryover == map.get_carryover_description() && difficulty == map.get_map_difficulty()
-	    && multiplayer == map.get_is_multiplayer() && !winloss.changed() && !players.changed() && !teams.changed())
+	    && multiplayer == map.get_is_multiplayer() && !winloss.changed() && !players.changed() && !teams.changed()
+	    && std::none_of(pages.begin(), pages.end(), [](auto const& page) { return page->changed(); }))
 		return;
 	if (name != map.get_map_name())
 		map.set_map_name(name);

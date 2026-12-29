@@ -226,6 +226,7 @@ add_library(CampaignWindow OBJECT
   hero_properties.cpp
   inventory.cpp
   object_palettes.cpp
+  map_choices.cpp
   object_properties.cpp
   properties.cpp
   work_area.cpp)

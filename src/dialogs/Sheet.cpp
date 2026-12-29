@@ -10,8 +10,8 @@ enum { kTabsId = 0x3020, kMargin = 10, kInset = 6, kButtonWidth = 100, kButtonHe
 
 const DialogTemplate kSheet = { 0, "kSheet", 0, 0, 0, "", {} };
 
-// The eleven pages of Map Specifications have two rows of tabs.
-constexpr i32 kMostTabRows = 2;
+// Leave room for the translated tabs in Map Properties.
+constexpr i32 kMostTabRows = 3;
 
 //     +-kMargin-----------------+
 //     | tabs                    |

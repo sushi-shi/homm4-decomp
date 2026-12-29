@@ -15,6 +15,7 @@
 #include "adv_object_palette.h"
 #include "campaign_io.h"
 #include "objects.h"
+#include "default_heroes.h"
 #include "dialogs/Layout.h"
 #include "dialogs/Script.h"
 #include "dialogs/WindowPainter.h"
@@ -254,6 +255,91 @@ namespace
 		      hero->get_bonus(t_editor_hero::k_bonus_speed) == 4 && hero->get_ai_importance() == k_ai_importance_vital,
 		      "Wrong spell, bonuses or AI priority.");
 	}
+
+	struct t_restrictions
+	{
+		i32 hero = -1;
+		i32 spell = -1;
+		i32 skill = -1;
+		i32 artifact = -1;
+		i32 incoming = -1;
+		i32 outgoing = -1;
+		bool allowed_in = false;
+		bool allowed_out = false;
+
+		void customize(Dialog& dialog)
+		{
+			auto& sheet = dynamic_cast<Sheet&>(dialog);
+			i32 index = 0;
+
+			for (auto* page : sheet.pages())
+			{
+				if (page->id() != IDD_MAP_PROPERTIES_ALLOWED)
+					continue;
+				sheet.setActivePage(*page);
+				check(!page->text().starts_with('%'), "Untranslated restriction title.");
+				auto& list = page->get<CheckList>(IDC_ALLOWED_LIST);
+
+				check(list.count() > 5 && !list.isItemEnabled(0), "Default restriction was editable.");
+				press(*page, IDC_CUSTOM_ALLOWED);
+				if (index == 0)
+				{
+					// Leave exactly one hero of the first portrait's class and gender.
+					auto id = [&](i32 row) { return get_default_biography_id_from_portrait_id(list.itemData(row)); };
+					auto first = id(0);
+					i32 left = -1;
+
+					for (i32 row = 0; row < list.count(); ++row)
+					{
+						if (!list.check(row) || id(row) < 0 || get_default_hero_class(id(row)) != get_default_hero_class(first)
+						    || get_default_is_male(id(row)) != get_default_is_male(first))
+							continue;
+						if (list.isItemEnabled(row))
+						{
+							toggle(*page, IDC_ALLOWED_LIST, row);
+							hero = list.itemData(row);
+						}
+						else
+							left = row;
+					}
+					check(hero >= 0 && left >= 0 && list.check(left), "The last hero could be excluded.");
+				}
+				else
+				{
+					auto& id = index == 1 ? spell : index == 2 ? skill : artifact;
+					i32 row = 0;
+
+					while (row < list.count() && !list.check(row))
+						++row;
+					check(row < list.count(), "No checked map choice.");
+					id = list.itemData(row);
+					toggle(*page, IDC_ALLOWED_LIST, row);
+				}
+				++index;
+			}
+			check(index == 4, "Missing a restriction list.");
+			auto& page = tab(dialog, IDD_MAP_PROPERTIES_CARRYOVER_ARTIFACTS);
+			auto& in = page.get<CheckList>(IDC_CARRYOVER_IN_ARTIFACTS);
+			auto& out = page.get<CheckList>(IDC_CARRYOVER_OUT_ARTIFACTS);
+
+			incoming = in.itemData(0);
+			outgoing = out.itemData(1);
+			toggle(page, IDC_CARRYOVER_IN_ARTIFACTS, 0);
+			toggle(page, IDC_CARRYOVER_OUT_ARTIFACTS, 1);
+			allowed_in = in.check(0) != 0;
+			allowed_out = out.check(1) != 0;
+		}
+
+		void check_map(t_editor_adventure_map const& map) const
+		{
+			check(map.get_allowed_heroes_customized() && !map.get_allowed_heroes()[hero], "Lost a hero restriction.");
+			check(map.get_allowed_spells_customized() && !map.get_allowed_spells()[spell], "Lost a spell restriction.");
+			check(map.get_allowed_skills_customized() && !map.get_allowed_skills()[skill], "Lost a skill restriction.");
+			check(map.get_allowed_artifacts_customized() && !map.get_allowed_artifacts()[artifact], "Lost an artifact restriction.");
+			check(map.get_carryover_in_artifacts()[incoming] == allowed_in && map.get_carryover_out_artifacts()[outgoing] == allowed_out,
+			      "Changed the artifacts that cross scenario boundaries.");
+		}
+	};
 
 	void customize_buildings(Dialog& dialog)
 	{
@@ -595,7 +681,8 @@ namespace
 		exercise_palettes(window, player, road);
 		exercise_obstacles(window);
 
-		player.then([](Dialog& dialog) {
+		t_restrictions restrictions;
+		player.then([&](Dialog& dialog) {
 			auto& page = *dynamic_cast<Sheet&>(dialog).activePage();
 
 			type(page, IDC_NAME, "The gate");
@@ -609,9 +696,19 @@ namespace
 			auto& players = tab(dialog, IDD_MAP_PROPERTIES_PLAYER);
 
 			check(!players.control(IDC_MAX_LEVEL).isEnabled(), "A level cap was available with no players.");
+			restrictions.customize(dialog);
 			press(dialog, IDOK);
 		});
 		check(window.command(ID_CAMPAIGN_MAP_PROPERTIES), "The general page failed.");
+		restrictions.check_map(doc->map());
+		player.then([](Dialog& dialog) {
+			auto& page = tab(dialog, IDD_MAP_PROPERTIES_ALLOWED);
+
+			press(page, IDC_CUSTOM_ALLOWED);
+			press(dialog, IDCANCEL);
+		});
+		check(window.command(ID_CAMPAIGN_MAP_PROPERTIES), "Could not cancel map restrictions.");
+		restrictions.check_map(doc->map());
 		check(doc->map().get_map_name() == "The gate", "The map name was not applied.");
 		check(doc->map().get_map_description() == "At the castle\nunder the hill.", "The description changed.");
 		player.then([](Dialog& dialog) {
@@ -671,6 +768,7 @@ namespace
 		check(doc->campaign().get_map_count() == 2, "Wrong number of scenarios after save.");
 		window.show_scenario(1);
 		check(doc->map().get_num_levels() == 2 && doc->map().get_map_name() == "The gate", "Map order or levels lost on save.");
+		restrictions.check_map(doc->map());
 		check(doc->map().get_const_tile(road).get_road_type() == k_road_dirt, "The road disappeared on save.");
 		check(doc->map().get_custom_victory_condition_enabled() && !doc->map().is_standard_victory_condition_enabled()
 		      && doc->map().get_victory_condition() == "Capture the gate.", "Win conditions disappeared on save.");

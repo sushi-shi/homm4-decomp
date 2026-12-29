@@ -525,11 +525,15 @@ async function editorTest(session, base, work, data) {
   await key('Enter', 'Enter', 13, 1);
   const properties = await shot('properties');
   // Click on the Win / Loss tab. The browser reserves Ctrl+Tab.
-  await click(canvas.x + canvas.width / 2 - 150, canvas.y + canvas.height / 2 - 218);
+  await click(canvas.x + canvas.width / 2 - 150, canvas.y + canvas.height / 2 - 230);
   const objectives = await shot('objectives');
   const general = await sample(properties);
   if (changes(drawn, general) < 500 || changes(general, await sample(objectives)) < 100)
     throw new Error('editor did not switch map properties pages');
+  await click(canvas.x + canvas.width / 2 + 60, canvas.y + canvas.height / 2 - 230);
+  const restrictions = await shot('restrictions');
+  if (changes(await sample(objectives), await sample(restrictions)) < 100)
+    throw new Error('editor did not open the allowed heroes page');
   await key('Escape', 'Escape', 27);
   await key('g', 'KeyG', 71, 2);
   await sleep(1200);

@@ -91,7 +91,11 @@ Use **Campaign → Map Properties** to change the title, descriptions, difficult
 multiplayer flag and win and loss conditions. **Player Specs** shows the players
 with towns or other starting objects. Set the human players, hero level caps,
 available alignments and AI priorities here. **Teams** groups players into
-alliances. Cancel discards all the pages together. OK makes one undo step.
+alliances. The **Heroes**, **Spells**, **Skills** and **Artifacts** tabs let
+you customize what is available. Keep at least one hero of each gender for
+each starting class. In a campaign you can choose which artifacts enter and
+leave the scenario. Cancel discards changes on all pages. OK makes one undo
+step.
 
 The Campaign menu also sets the campaign name and description, adds a second
 level, adds and removes scenarios, changes their order and imports and exports

@@ -17,17 +17,12 @@ For Windows, take the
 You need your own copy of Heroes IV Complete, for example from GOG. The maps,
 graphics and sound come from there.
 
-The [campaign editor](docs/campaign-editor.md) uses the same game files.
-It opens, edits and saves scenarios and multi-map campaigns. More of the
-original editor's tools and dialogs are being ported.
-
 ## Run it on Linux
 
 With [Nix](https://nixos.org/download):
 
 ```sh
 nix run .#play -- /path/to/heroes4
-nix run .#campaign-editor -- /path/to/heroes4
 ```
 
 The path is the installed game's folder, the one with `Data` and `Maps`. It is
@@ -48,10 +43,9 @@ With the Apple command line tools, CMake and Ninja installed, run
 ```sh
 tools/mac/build.sh
 open "build/mac/Heroes IV.app"
-open "build/mac/Heroes IV Campaign Editor.app"
 ```
 
-The build script downloads pinned releases of SDL3, FFmpeg and Dear ImGui. Use
+The build script downloads pinned releases of SDL3 and FFmpeg. Use
 `tools/mac/build.sh --universal` for an application with both Apple silicon
 and Intel code. On first start choose the installed Heroes IV folder. Saved
 games, settings and recordings go under `~/Library/Application Support/homm4`.
@@ -65,8 +59,7 @@ nix run .#web
 node web/serve.mjs build/web
 ```
 
-Open the game (`heroes4.html`) or the editor (`campaign_editor.html`) at
-the printed address in Chromium, Chrome or Edge.
+Open the address that the second command prints, in Chromium, Chrome or Edge.
 Press "Choose your Heroes IV folder…" and pick the installed game's folder,
 the one with `Data` and `Maps`. The page reads the files from your disk as the
 game needs them; nothing is uploaded.
@@ -81,12 +74,10 @@ Firefox and Safari have not been tried.
 
 | Command | Result |
 | --- | --- |
-| `nix run .` | Linux game, campaign editor and tests in `build/linux` |
-| `nix run .#web` | Browser game, campaign editor and tests in `build/web` |
+| `nix run .` | Linux: `build/linux/heroes4`, and its tests |
+| `nix run .#web` | Browser: `build/web`, and its test |
 
-Without Nix you need Clang, CMake 3.25 or newer, Ninja, SDL3 and FFmpeg.
-For the editor, also set `HOMM4_IMGUI` to the source directory of Dear ImGui
-1.93.1 before configuring.
+Without Nix you need Clang, CMake 3.25 or newer, Ninja, SDL3 and FFmpeg:
 
 ```sh
 cmake --preset linux
@@ -100,12 +91,10 @@ cmake --build --preset linux
 | Folder | Contents |
 | --- | --- |
 | [src/game](src/game) | The game: adventure map, towns, combat, computer players, campaigns, network play |
-| [src/campaign_editor](src/campaign_editor) | The campaign editor and map format |
-| [src/dialogs](src/dialogs) | The editor controls, file picker and scripted input |
 | [include/game](include/game) | Its headers |
 | [include/platform](include/platform) | What the game asks of the system: window, sound, films, files |
-| [src/platform](src/platform) | Services shared by the hosts and implementations for Linux, macOS and the browser |
-| [vendor](vendor) | zlib and the editor font |
+| [src/platform](src/platform) | The answers: common ones, and those of Linux and the browser |
+| [vendor](vendor) | zlib |
 | [map-scripts](map-scripts/README.md) | What the events and quests of the game's 156 maps do, one folder for each map |
 
 - [How the port works](docs/porting.md)

@@ -76,7 +76,6 @@ public:
 
 	virtual ~t_abstract_bitmap() = 0;
 
-	void          draw_to(t_abstract_bitmap<t_pixel>& dest) const;
 	t_screen_rect get_rect() const;
 
 protected:
@@ -184,12 +183,5 @@ void fill(t_abstract_bitmap<u16>& bitmap, t_screen_rect const& rect, u16 color, 
 // has to lie in the source.
 void draw(t_abstract_bitmap<u16>& dest, t_screen_point const& dest_point,
           t_abstract_bitmap<u16> const& source, t_screen_rect const& source_rect);
-
-// Copy the whole picture to the origin of another.
-template <class t_pixel>
-inline void t_abstract_bitmap<t_pixel>::draw_to(t_abstract_bitmap<t_pixel>& dest) const
-{
-	::draw(dest, t_screen_point(0, 0), *this, get_rect());
-}
 
 #endif

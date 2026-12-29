@@ -5,7 +5,6 @@
 #include <algorithm>
 #include <new>
 #include <stddef.h>
-#include <stdexcept>
 
 template <class t_type, size_t t_size>
 class t_static_vector
@@ -54,34 +53,7 @@ public:
 		return begin()[index];
 	}
 
-	reference at(size_t index) // throws std::out_of_range
-	{
-		if (index >= t_size)
-			throw_out_of_range();
-		return begin()[index];
-	}
-	const_reference at(size_t index) const // throws std::out_of_range
-	{
-		if (index >= t_size)
-			throw_out_of_range();
-		return begin()[index];
-	}
-
-	bool operator==(t_static_vector const& other) const
-	{
-		return std::equal(begin(), end(), other.begin());
-	}
-	bool operator!=(t_static_vector const& other) const
-	{
-		return !(*this == other);
-	}
-
 private:
-	void throw_out_of_range() const
-	{
-		throw std::out_of_range("Invalid t_static_vector subscript.");
-	}
-
 	t_type m_first;
 	char   m_rest[(t_size - 1) * sizeof(t_type)];
 };

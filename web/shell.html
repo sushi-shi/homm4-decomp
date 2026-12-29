@@ -28,13 +28,11 @@
       outline: none;
       image-rendering: pixelated;
     }
-    body.editor #canvas { width: 100vw; height: 100vh; }
     body.running #canvas { display: block; }
     body.running #panel { display: none; }
     #panel { max-width: 40rem; padding: 1rem; text-align: center; }
     #panel h1 { font-size: 1.4rem; font-weight: normal; }
     #panel p { line-height: 1.4; }
-    a { color: #b7daf7; }
     button { font: inherit; margin: .4rem; padding: .6rem 1.2rem; cursor: pointer; }
     button[hidden] { display: none; }
     #problem { color: #f88; white-space: pre-wrap; text-align: left; }
@@ -54,8 +52,6 @@
     <button id="start" hidden>Start</button>
     <button id="choose" hidden>Choose your Heroes IV folder…</button>
     <button id="again" hidden onclick="location.reload()">Start again</button>
-    <p id="licences" hidden><a href="licences/Dear%20ImGui.txt">Dear ImGui</a> ·
-      <a href="licences/Source%20Sans%203.txt">Source Sans 3</a></p>
     <input id="picker" type="file" webkitdirectory>
   </div>
   <div id="loading"></div>
@@ -76,13 +72,6 @@
       loading: document.getElementById('loading'),
       canvas: document.getElementById('canvas'),
     };
-    const editor = location.pathname.endsWith('/campaign_editor.html');
-    if (editor) {
-      document.body.classList.add('editor');
-      document.getElementById('licences').hidden = false;
-      document.title = document.querySelector('h1').textContent = 'Heroes IV Campaign Editor';
-    }
-    const program = editor ? 'editor' : 'game';
     const query = new URLSearchParams(location.search);
 
     // What a test driver reads (web/test/browser-test.mjs).
@@ -112,7 +101,6 @@
     function installation(entries) {
       const files = entries.filter((file) => {
         const top = file.path.split('/')[0].toLowerCase();
-        if (editor && file.path.toLowerCase() === 'campaign_editor.exe') return true;
         return kFolders.includes(top) && file.path.includes('/');
       });
       const names = new Set(files.map((file) => file.path.toLowerCase()));
@@ -303,7 +291,7 @@
       // page play sound.
       const served = await fromServer().catch(() => null);
       if (served && use(served, 'The packaged data')) {
-        setStatus('The ' + program + ' is ready.');
+        setStatus('The game is ready.');
         offer(start);
         if (query.has('replay')) start();
         return;
@@ -316,13 +304,13 @@
             if (await remembered.requestPermission({ mode: 'read' }) !== 'granted') return;
             setStatus('Reading the folder…');
             if (!use(await fromDirectory(remembered), `The folder ${remembered.name}`)) return;
-            setStatus('The ' + program + ' is ready.');
+            setStatus('The game is ready.');
           }
           start();
         });
         return;
       }
-      setStatus('The ' + program + ' runs from your own copy of Heroes IV Complete. ' +
+      setStatus('The game runs from your own copy of Heroes IV Complete. ' +
         'Choose the folder it is installed in; its files stay on your computer.');
     }
 
@@ -371,14 +359,14 @@
       onRuntimeInitialized() {
         offerStart().catch((error) => fail(String(error?.stack || error)));
       },
-      // The ${program} has ended: its folder is written out before the page says so.
+      // The game has ended: its folder is written out before the page says so.
       homm4Exited(status) {
         if (homm4.status !== null) return;
         homm4.status = status;
         Module.FS.syncfs(false, () => {
           homm4.state = 'exited';
           document.body.classList.remove('running');
-          setStatus(`The ${program} has ended${status ? ` (status ${status})` : ''}.`);
+          setStatus(`The game has ended${status ? ` (status ${status})` : ''}.`);
           ui.start.hidden = ui.choose.hidden = true;
           ui.again.hidden = false;
         });

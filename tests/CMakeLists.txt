@@ -34,13 +34,6 @@ if(HOMM4_PLATFORM STREQUAL "web")
             --saved "new-game=games/browser.h4s" --differ "new-game=00-menu,01-map"
             --run "load-game=${CMAKE_CURRENT_SOURCE_DIR}/replay/browser/load-game.replay"
             --differ "load-game=01-menu,02-loaded" --input)
-  if(HOMM4_BUILD_EDITOR)
-    add_test(NAME browser_editor
-      COMMAND "${HOMM4_NODE}" "${PROJECT_SOURCE_DIR}/web/test/browser-test.mjs" --page "$<TARGET_FILE_DIR:CampaignEditor>"
-              --data "${HOMM4_DATA}" --chromium "${HOMM4_CHROMIUM}" --work "${CMAKE_CURRENT_BINARY_DIR}/browser-editor"
-              --editor)
-    set_tests_properties(browser_editor PROPERTIES TIMEOUT 360 SKIP_REGULAR_EXPRESSION "skipped:")
-  endif()
   set_tests_properties(browser PROPERTIES TIMEOUT 1800 SKIP_REGULAR_EXPRESSION "skipped:")
   return()
 endif()
@@ -61,21 +54,4 @@ heroes4_port(homm4_sound_files)
 heroes4_program(homm4_sound_files)
 if(HOMM4_DATA)
   add_test(NAME sound_files COMMAND homm4_sound_files "${HOMM4_DATA}")
-endif()
-
-if(HOMM4_BUILD_EDITOR AND HOMM4_DATA)
-  add_executable(homm4_campaign_files campaign_files.cpp $<TARGET_OBJECTS:platform_main>)
-  heroes4_game(homm4_campaign_files)
-  target_link_libraries(homm4_campaign_files PRIVATE CampaignModel)
-  heroes4_program(homm4_campaign_files)
-  add_test(NAME campaign_files COMMAND homm4_campaign_files)
-  add_executable(homm4_editor_window editor_window.cpp $<TARGET_OBJECTS:platform_main>)
-  heroes4_game(homm4_editor_window)
-  target_link_libraries(homm4_editor_window PRIVATE CampaignWindow CampaignModel)
-  heroes4_program(homm4_editor_window)
-  add_test(NAME editor_window COMMAND homm4_editor_window)
-  set_tests_properties(editor_window PROPERTIES TIMEOUT 120
-    ENVIRONMENT "HOMM4_DATA=${HOMM4_DATA};HOMM4_USER_DATA=${CMAKE_CURRENT_BINARY_DIR}/editor-player;HOMM4_INPUT_RECORD=off;SDL_VIDEODRIVER=dummy;SDL_AUDIODRIVER=dummy")
-  set_tests_properties(campaign_files PROPERTIES TIMEOUT 600
-    ENVIRONMENT "HOMM4_DATA=${HOMM4_DATA};HOMM4_USER_DATA=${CMAKE_CURRENT_BINARY_DIR}/campaign-player;HOMM4_INPUT_RECORD=off;SDL_VIDEODRIVER=dummy;SDL_AUDIODRIVER=dummy")
 endif()

@@ -37,10 +37,6 @@ namespace platform
 	std::string file_to_write(char const* path);
 	std::string file_to_update(char const* path);
 
-	// The editor offers both Maps folders even when the player already has maps.
-	std::string installed_maps();
-	bool belongs_to_installation(std::string const& host_path);
-
 	// remove and rename. Both leave the installed game as it is: an installed file that is deleted stays, until the
 	// player's folder has one of its name, which then is the one the game sees; an installed file that is renamed
 	// is copied to the new name in the player's folder. False if there is no such file.

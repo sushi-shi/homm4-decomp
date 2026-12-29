@@ -3,7 +3,7 @@
 
     package_web_data.py --game-data /path/to/Heroes4 --output BUNDLE [--link]
 
-BUNDLE is the folder of heroes4.html and campaign_editor.html. The game's folders that the program
+BUNDLE is the folder of heroes4.html. The game's folders that the program
 reads (Data, Maps, Games, in any letter case) go to BUNDLE/data/ as they are,
 with data/index.json listing every file and its size. The page reads the
 files in pieces with HTTP range requests, so nothing is packed or loaded
@@ -30,9 +30,6 @@ def installed_files(root: Path) -> list[Path]:
     """The files of the game's folders under root, relative to it."""
     files = []
     for top in sorted(root.iterdir()):
-        if top.name.lower() == "campaign_editor.exe" and top.is_file():
-            files.append(top.relative_to(root))  # Optional toolbar and window icons.
-            continue
         if not top.is_dir() or top.name.lower() not in FOLDERS:
             continue
         for folder, _, names in os.walk(top, followlinks=True):

@@ -155,12 +155,12 @@ t_army* find_enemy(t_adventure_map& map, t_adventure_enemy_marker const& marker,
 	if (!tile.is_trigger(point.on_bridge))
 		return NULL;
 
-	int const* number = tile.triggers_begin(point.on_bridge);
+	int const* trigger = tile.triggers_begin(point.on_bridge);
 	int const* end = tile.triggers_end(point.on_bridge);
 
-	while (number != end)
+	while (trigger != end)
 	{
-		t_army* enemy = map.get_adv_object(*number++).get_army();
+		t_army* enemy = map.get_adv_object(*trigger++).get_army();
 
 		if (enemy != NULL && !enemy->is_graveyard() && enemy->is_triggered_by(army))
 			return enemy;
@@ -177,16 +177,16 @@ t_adventure_path_finder::t_adventure_path_finder(t_adventure_map& map)
 
 // Whether a hero of the army can call an empty ship of the player.
 //
-// Retail bug: the answer is meant to be kept, but m_boat_checked never becomes true, so it
+// Retail bug: the answer is meant to be kept, but m_summon_boat_checked never becomes true, so it
 // is worked out every time.
 VA(0x004fe1c0, 0x80)
 bool t_adventure_path_finder::can_summon_boat()
 {
-	if (m_boat_checked)
+	if (m_summon_boat_checked)
 		return m_can_summon_boat;
 	if (m_path_type != k_path_search_destinations)
 		return false;
-	m_boat_checked = false;
+	m_summon_boat_checked = false;
 	m_can_summon_boat = false;
 
 	int i;
@@ -217,7 +217,7 @@ void t_adventure_path_finder::initialize()
 		return;
 	t_adventure_enemy_marker::initialize();
 	m_can_summon_boat = false;
-	m_boat_checked = false;
+	m_summon_boat_checked = false;
 
 	int radius = m_army->get_patrol_radius();
 
@@ -330,8 +330,8 @@ bool t_adventure_path_finder::push(t_path_step& step)
 	}
 	// Evidence: the debug build has two assertions here. The second one asks a condition of
 	// nine bytes, calls something with step.from and compares a member of the answer with one
-	// of the step: what the text says is a guess of that shape. The costs of a caravan can
-	// overflow by the penalty above.
+	// of the step. The words are ours, after that shape. The costs of a caravan can overflow by
+	// the penalty above.
 	assert(step.to.previous == step.from);
 	assert(m_path_type == k_path_search_caravan
 	       || step.to.adjusted_move_cost >= m_path_map.get(step.from, true).adjusted_move_cost);
@@ -543,7 +543,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 	// destination_data within 0x80 bytes of the frame pointer, the other three beyond. Other
 	// names would do that too.
 	bool simple_search = m_path_type == k_path_search_visible || m_path_type == k_path_search_enemy_attack;
-	bool computer_search = m_path_type == k_path_search_destinations; // Dead in retail (never read); which type is a guess.
+	bool computer_search = m_path_type == k_path_search_destinations; // Dead in retail (never read); which type is ours.
 	bool at_sea = m_army->is_boat() || m_army->is_aquatic();
 #line 688
 	static t_profile_marker marker("search to", format_string("%s(%d)", __FILE__, __LINE__));
@@ -590,8 +590,8 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 		// a shorter way to the cell was found since
 		if (step.from.adjusted_move_cost > data.adjusted_move_cost)
 			continue;
-		// The debug build has two assertions here; what they say is a guess. Its tests are 3 and 9
-		// bytes shorter than these, 12 and 8 bytes.
+		// Evidence: the debug build has two assertions here, and their words are ours. Its tests are
+		// 3 and 9 bytes shorter than these, 12 and 8 bytes.
 		assert(data.is_reached);
 		assert(step.from.adjusted_move_cost == data.adjusted_move_cost);
 		step.from = t_adventure_path_point(step.from, data);

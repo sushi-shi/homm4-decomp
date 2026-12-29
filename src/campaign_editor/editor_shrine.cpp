@@ -91,7 +91,7 @@ bool t_editor_shrine::read(std::streambuf& stream)
 
 		t_spell_set allowed_spells;
 
-		if (version >= 2)
+		if (version >= k_shrine_map_version_with_spell_set_version)
 			::read(stream, allowed_spells);
 		else
 			read_version(stream, allowed_spells, 0);
@@ -188,12 +188,12 @@ bool t_editor_random_shrine::read(std::streambuf& stream)
 
 		t_spell_set allowed_spells;
 
-		if (version >= 2)
+		if (version >= k_shrine_map_version_with_spell_set_version)
 			::read(stream, allowed_spells);
 		else
 			read_version(stream, allowed_spells, 0);
 		set_allowed_spells(allowed_spells);
-		if (version >= 3)
+		if (version >= k_random_shrine_map_version_with_link)
 		{
 			if (!t_editor_linked_object::read(stream))
 				return false;

@@ -103,7 +103,7 @@ bool t_editor_creature_dwelling::read(std::streambuf& stream)
 		else
 			owner = k_player_gray;
 
-		int const state_version = version >= 2 ? 1 : 0;
+		int const state_version = version >= k_dwelling_map_version_with_events ? 1 : 0;
 		t_state   state(stream, state_version);
 
 		set_owner(owner);
@@ -222,12 +222,12 @@ bool t_editor_random_creature_dwelling::read(std::streambuf& stream)
 		else
 			owner = k_player_gray;
 
-		int const state_version = version >= 3 ? 1 : 0;
+		int const state_version = version >= k_random_dwelling_map_version_with_events ? 1 : 0;
 		t_state   state(stream, state_version);
 
 		set_owner(owner);
 		swap(state);
-		if (version >= 2)
+		if (version >= k_random_dwelling_map_version_with_link)
 		{
 			if (!t_editor_linked_object::read(stream))
 				return false;

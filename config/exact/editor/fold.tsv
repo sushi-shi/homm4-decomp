@@ -152,7 +152,6 @@ rva	unit	name
 0xb8850	create_script_expression	?get_type@?$t_editor_script_boolean_expression_subtype_base@$0BF@@@UBE?AW4t_script_boolean_expression_type@@XZ
 0xb8860	create_script_expression	?get_type@?$t_editor_script_boolean_expression_subtype_base@$07@@UBE?AW4t_script_boolean_expression_type@@XZ
 0xb9a50	create_script_expression	?default_expression@?$t_expression_traits@Vt_editor_script_numeric_expression@@@?%c:\work\campaign_editor\create_script_expression.cpp@@SI?AV?$auto_ptr@Vt_editor_script_numeric_expression@@@std@@XZ
-0xc0940	create_script_expression	?accept@?$t_editor_script_numeric_expression_subtype_base@$0N@@@UBEXAAVt_editor_script_numeric_expression_visitor@@@Z
 0xc0950	create_script_expression	?accept@?$t_editor_script_numeric_expression_subtype_base@$0N@@@UAEXAAVt_editor_script_numeric_expression_visitor@@@Z
 0xc0ac0	create_script_expression	?accept@?$t_editor_script_numeric_expression_subtype_base@$04@@UBEXAAVt_editor_script_numeric_expression_visitor@@@Z
 0xc0ad0	create_script_expression	?accept@?$t_editor_script_numeric_expression_subtype_base@$04@@UAEXAAVt_editor_script_numeric_expression_visitor@@@Z
@@ -217,7 +216,6 @@ rva	unit	name
 0xd9900	dialog_template_data	?insert@?$vector@DV?$allocator@D@std@@@std@@QAEPADPADABD@Z
 0xd9a90	dialog_template_data	?_Ufill@?$vector@DV?$allocator@D@std@@@std@@IAEXPADIABD@Z
 0xd9f80	direction	??1t_direction_properties@?%c:\work\campaign_editor\direction.cpp@@QAE@XZ
-0xda050	disabled_check_listbox	??1CCheckListBox@@UAE@XZ
 0xdc5c0	dock_bar	??_Gt_floating_dock_bar@@UAEPAXI@Z
 0xdc5e0	dock_bar	??1t_floating_dock_bar@@UAE@XZ
 0xe7700	edit_adv_object	?visit@t_adv_object_editor@?%c:\work\campaign_editor\edit_adv_object.cpp@@UAE_NAAVt_editor_random_weekly_material_generator@@@Z
@@ -338,12 +336,12 @@ rva	unit	name
 0x182120	editor_ownable_stationary_adv_object	?set_owner@t_editor_ownable_stationary_adv_object@@UAEXW4t_player_color@@@Z
 0x187fd0	editor_random_altar	?export_text@t_editor_random_altar@@UBEXAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z
 0x187ff0	editor_random_altar	?has_text@t_editor_random_altar@@UBE_NXZ
-0x18caa0	editor_scenario_cut_scene_info	??1?$t_names@W4t_scenario_cut_scene_voice_over_id@@$0P@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
-0x18cac0	editor_scenario_cut_scene_info	??1?$t_names@W4t_scenario_cut_scene_voice_over_id@@$0BI@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
-0x18caf0	editor_scenario_cut_scene_info	??1?$t_names@W4t_scenario_cut_scene_voice_over_id@@$0CK@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
-0x18cb10	editor_scenario_cut_scene_info	??1?$t_names@W4t_scenario_cut_scene_voice_over_id@@$0DD@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
-0x18cb30	editor_scenario_cut_scene_info	??1?$t_names@W4t_scenario_cut_scene_voice_over_id@@$0DM@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
-0x18d420	editor_scenario_cut_scene_info	??1?$t_names@W4t_scenario_cut_scene_image_id@@$0EI@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+0x18caa0	editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0P@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+0x18cac0	editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0BI@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+0x18caf0	editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0CK@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+0x18cb10	editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0DD@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+0x18cb30	editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0DM@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+0x18d420	editor_scenario_cut_scene_info	??1?$t_image_names@$0EI@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
 0x196020	editor_school_of_magic	?get_maximum_preferred_skills@t_editor_war_college@@UBEHXZ
 0x1966d0	editor_school_of_magic	?get_maximum_preferred_skills@t_editor_war_institute@@UBEHXZ
 0x196880	editor_school_of_magic	?get_default_available_skill_set@t_editor_witchs_hut@@UBEABVt_skill_set@@XZ
@@ -401,7 +399,6 @@ rva	unit	name
 0x212c80	overlay_adv_object_image	?get_shadow_rect@?$t_simple_adv_object_image_base@Vt_adv_object_image@@Vt_simple_adv_object_image@@Vt_image_sequence@@@@UBE?AUt_screen_rect@@XZ
 0x214850	overlay_adv_object_image	?_Ucopy@?$vector@V?$t_shared_ptr@Vt_bitmap_layer@@@@V?$allocator@V?$t_shared_ptr@Vt_bitmap_layer@@@@@std@@@std@@IAEPAV?$t_shared_ptr@Vt_bitmap_layer@@@@PBV3@0PAV3@@Z
 0x214bf0	overlay_adv_object_image	?copy_backward@std@@YIPAVt_overlay_adv_object_subimage_24@@PAV2@00@Z
-0x218a40	prompt_for_file_name	??1CCommonDialog@@UAE@XZ
 0x21c130	resource_file_dir	?clear@?$list@Ut_empty_block@t_resource_file_dir@@V?$allocator@Ut_empty_block@t_resource_file_dir@@@std@@@std@@QAEXXZ
 0x21d940	rock_terrain	?erase@?$vector@PBDV?$allocator@PBD@std@@@std@@QAEPAPBDPAPBD0@Z
 0x21eb40	rock_terrain	?insert@?$vector@W4t_wall_shape@?%c:\work\campaign_editor\rock_terrain.cpp@@V?$allocator@W4t_wall_shape@?%c:\work\campaign_editor\rock_terrain.cpp@@@std@@@std@@QAEXPAW4t_wall_shape@?%c:\work\campaign_editor\rock_terrain.cpp@@IABW434@@Z

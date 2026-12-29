@@ -1783,7 +1783,7 @@ What is likely the cause:
 
 | Address | What | In the original behind | In ours behind | Likely cause |
 | :-- | :-- | :-- | :-- | :-- |
-| `0x595630` | `t_static_vector<string, 74>::t_static_vector<string, 74>()`<br>`t_static_vector<string, 72>::t_static_vector<string, 72>()` | `?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp::get_id_from_keyword(string const &)` | `?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp::t_names<t_scenario_cut_scene_image_id, 72>::t_names<t_scenario_cut_scene_image_id, 72>()` | the order in which bodies are read |
+| `0x595630` | `t_static_vector<string, 74>::t_static_vector<string, 74>()`<br>`t_static_vector<string, 72>::t_static_vector<string, 72>()` | `?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp::get_id_from_keyword(string const &)` | `?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp::t_image_names<72>::t_image_names<72>()` | the order in which bodies are read |
 
 ## elevation_tool_options_dialog
 

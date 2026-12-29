@@ -1,0 +1,6 @@
+# Editor files read in full. Count authored bodies, including inline bodies. "homm4 --image editor debt --unread" reopens a changed file.
+file	functions	changed	left	sha256
+src/campaign_editor/editor_patroller.cpp	2	1		09c72a6b23b04c55b8faa384ee5fbf151affeb0f5611c51ea06fff44ce800e1a
+include/campaign_editor/editor_patroller.h	4	0		bdaa3d576fe706fb81eb80bf9daa7098560091c2a3cd223b1c4460f6cc1fdbb7
+src/campaign_editor/patrol_info_pane.cpp	15	8		db7a4cdf9d9e324d38c3318443250f57389b907cbe16de6f5f19adca6a3ee985
+include/campaign_editor/patrol_info_pane.h	0	0		afe3f8394d42584bbdda1d3c59494b026279e49646be2590ca16c5694f22bb60

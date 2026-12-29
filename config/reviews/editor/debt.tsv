@@ -1,0 +1,2 @@
+kind	file	text	reason
+enum kept as int:assignment	src/campaign_editor/patrol_info_pane.cpp	m_type = *;	MFC's DDX_Radio takes int&. OnInitDialog also writes -1 when no button is selected.

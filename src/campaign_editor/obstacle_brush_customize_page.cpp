@@ -37,20 +37,6 @@ unsigned short const k_brush_file_version = 0;
 
 } // namespace
 
-BEGIN_MESSAGE_MAP(t_obstacle_brush_customize_page, CPropertyPage)
-	ON_BN_CLICKED(IDC_RESET_OBSTACLE_BRUSHES, on_reset_button_clicked)
-	ON_LBN_SELCHANGE(IDC_OBSTACLE_BRUSHES, on_brush_selected)
-	ON_BN_CLICKED(IDC_CHANGE_OBSTACLE_BRUSH, on_change_button_clicked)
-	ON_BN_CLICKED(IDC_ADD_OBSTACLE_BRUSH, on_add_button_clicked)
-	ON_BN_CLICKED(IDC_COPY_OBSTACLE_BRUSH, on_copy_button_clicked)
-	ON_BN_CLICKED(IDC_DELETE_OBSTACLE_BRUSH, on_delete_button_clicked)
-	ON_BN_CLICKED(IDC_EXPORT_OBSTACLE_BRUSH, on_export_brush_clicked)
-	ON_BN_CLICKED(IDC_IMPORT_OBSTACLE_BRUSH, on_import_brush_clicked)
-	ON_BN_CLICKED(IDC_EXPORT_OBSTACLE_BRUSH_TEXT, on_export_brush_text_clicked)
-	ON_BN_CLICKED(IDC_IMPORT_OBSTACLE_BRUSH_TEXT, on_import_brush_text_clicked)
-	ON_LBN_DBLCLK(IDC_OBSTACLE_BRUSHES, on_change_button_clicked)
-END_MESSAGE_MAP()
-
 VA(0x006019a0, 0x188)
 t_obstacle_brush_customize_page::t_obstacle_brush_customize_page()
 	: m_brushes(g_obstacle_paint_brushes)
@@ -75,6 +61,20 @@ void t_obstacle_brush_customize_page::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EXPORT_OBSTACLE_BRUSH, m_export_button);
 	DDX_Control(pDX, IDC_COPY_OBSTACLE_BRUSH, m_copy_button);
 }
+
+BEGIN_MESSAGE_MAP(t_obstacle_brush_customize_page, CPropertyPage)
+	ON_BN_CLICKED(IDC_RESET_OBSTACLE_BRUSHES, on_reset_button_clicked)
+	ON_LBN_SELCHANGE(IDC_OBSTACLE_BRUSHES, on_brush_selected)
+	ON_BN_CLICKED(IDC_CHANGE_OBSTACLE_BRUSH, on_change_button_clicked)
+	ON_BN_CLICKED(IDC_ADD_OBSTACLE_BRUSH, on_add_button_clicked)
+	ON_BN_CLICKED(IDC_COPY_OBSTACLE_BRUSH, on_copy_button_clicked)
+	ON_BN_CLICKED(IDC_DELETE_OBSTACLE_BRUSH, on_delete_button_clicked)
+	ON_BN_CLICKED(IDC_EXPORT_OBSTACLE_BRUSH, on_export_brush_clicked)
+	ON_BN_CLICKED(IDC_IMPORT_OBSTACLE_BRUSH, on_import_brush_clicked)
+	ON_BN_CLICKED(IDC_EXPORT_OBSTACLE_BRUSH_TEXT, on_export_brush_text_clicked)
+	ON_BN_CLICKED(IDC_IMPORT_OBSTACLE_BRUSH_TEXT, on_import_brush_text_clicked)
+	ON_LBN_DBLCLK(IDC_OBSTACLE_BRUSHES, on_change_button_clicked)
+END_MESSAGE_MAP()
 
 VA(0x00601d20, 0x9f)
 BOOL t_obstacle_brush_customize_page::OnInitDialog()
@@ -430,7 +430,7 @@ void t_obstacle_brush_customize_page::on_export_brush_text_clicked()
 
 			t_obstacle_paint_brush::t_layer_list::iterator layer;
 
-			for (layer = brush->begin(); layer != brush->end(); ++layer)
+			for (layer = brush->begin(); layer != brush->end(); layer++)
 			{
 				t_obstacle_paint_brush_layer::t_entry_list::iterator entry;
 
@@ -494,7 +494,7 @@ void t_obstacle_brush_customize_page::on_import_brush_text_clicked()
 
 			t_obstacle_paint_brush::t_layer_list::iterator layer;
 
-			for (layer = brush->begin(); layer != brush->end(); ++layer)
+			for (layer = brush->begin(); layer != brush->end(); layer++)
 			{
 				for (int i = 0; i < layer->get_entries().size(); ++i)
 					layer->get_entry(i).get_object()->import_text(stream);

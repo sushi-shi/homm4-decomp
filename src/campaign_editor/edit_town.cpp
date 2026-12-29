@@ -506,10 +506,7 @@ namespace
 	class t_building_tree_control : public CTreeCtrl
 	{
 	public:
-		t_building_tree_control(t_building_tree_control_client& client)
-			: m_client(client)
-		{
-		}
+		t_building_tree_control(t_building_tree_control_client& client);
 
 		HTREEITEM        find_item(DWORD data, HTREEITEM parent = TVI_ROOT) const;
 		t_building_state get_state(HTREEITEM item) const
@@ -560,11 +557,12 @@ namespace
 			::LoadImage(AfxGetResourceHandle(), MAKEINTRESOURCE(id), IMAGE_ICON, width, height, LR_DEFAULTCOLOR));
 	}
 
-	VA(0x005347c0, 0x176)
-	void t_building_tree_control::PreSubclassWindow()
+	// The pictures of the states.
+	//
+	// Evidence: the function that destroys the list stands in front of the
+	// constructor of the control.
+	CImageList& get_state_images()
 	{
-		CTreeCtrl::PreSubclassWindow();
-
 		static CImageList images;
 		static bool       is_initialized = false;
 
@@ -580,7 +578,19 @@ namespace
 			images.Add(load_small_icon(IDI_CHECK_LISTBOX_DISABLED));
 			is_initialized = true;
 		}
-		SetImageList(&images, TVSIL_STATE);
+		return images;
+	}
+
+	t_building_tree_control::t_building_tree_control(t_building_tree_control_client& client)
+		: m_client(client)
+	{
+	}
+
+	VA(0x005347c0, 0x176)
+	void t_building_tree_control::PreSubclassWindow()
+	{
+		CTreeCtrl::PreSubclassWindow();
+		SetImageList(&get_state_images(), TVSIL_STATE);
 	}
 
 	VA(0x00534940, 0x67)
@@ -913,10 +923,7 @@ namespace
 	class t_town_building_page : public t_building_page_base
 	{
 	public:
-		t_town_building_page(t_editor_town& object)
-			: t_building_page_base(object), m_object(object)
-		{
-		}
+		t_town_building_page(t_editor_town& object);
 
 	protected:
 		virtual t_town_building get_alternative_building(t_town_building building) const;
@@ -927,6 +934,11 @@ namespace
 	private:
 		t_editor_town& m_object;
 	}; // SIZE(t_town_building_page, 0x158)
+
+	t_town_building_page::t_town_building_page(t_editor_town& object)
+		: t_building_page_base(object), m_object(object)
+	{
+	}
 
 	VA(0x00535a60, 0x19)
 	t_town_building t_town_building_page::get_alternative_building(t_town_building building) const
@@ -955,10 +967,7 @@ namespace
 	class t_random_town_building_page : public t_building_page_base
 	{
 	public:
-		t_random_town_building_page(t_editor_random_town& object)
-			: t_building_page_base(object)
-		{
-		}
+		t_random_town_building_page(t_editor_random_town& object);
 
 	protected:
 		virtual t_town_building get_alternative_building(t_town_building building) const;
@@ -966,6 +975,11 @@ namespace
 		virtual t_town_building get_base_building(t_town_building building) const;
 		virtual bool            has_building(t_town_building building) const;
 	}; // SIZE(t_random_town_building_page, 0x154)
+
+	t_random_town_building_page::t_random_town_building_page(t_editor_random_town& object)
+		: t_building_page_base(object)
+	{
+	}
 
 	VA(0x00535cc0, 0xc)
 	t_town_building t_random_town_building_page::get_alternative_building(t_town_building building) const
@@ -1003,17 +1017,6 @@ namespace
 		k_spell_building_count
 	};
 
-	VA(0x00535e30, 0x130)
-	std::string get_spell_building_name(t_spell_building building)
-	{
-		static t_external_string const* const k_names[k_spell_building_count] = {
-			&k_mage_guild_edit_town_str,
-			&k_first_library_edit_town_str,
-			&k_second_library_edit_town_str,
-		};
-
-		return *k_names[building];
-	}
 
 	inline void enable_all(CCheckListBox& list)
 	{
@@ -1099,6 +1102,17 @@ namespace
 		ON_CBN_SELCHANGE(IDC_SPELL_LEVEL, on_selection_changed)
 	END_MESSAGE_MAP()
 
+	VA(0x00535e30, 0x130)
+	std::string get_spell_building_name(t_spell_building building)
+	{
+		static t_external_string const* const k_names[k_spell_building_count] = {
+			&k_mage_guild_edit_town_str,
+			&k_first_library_edit_town_str,
+			&k_second_library_edit_town_str,
+		};
+
+		return *k_names[building];
+	}
 	VA(0x00535f60, 0x19d)
 	t_spells_page::t_spells_page(t_editor_town& object)
 		: m_object(object), m_changed(false)
@@ -1523,10 +1537,7 @@ namespace
 	class t_random_town_skills_page : public t_skills_page_base
 	{
 	public:
-		t_random_town_skills_page(t_editor_random_town& object)
-			: t_skills_page_base(object, get_possible_skills(), "town_properties_skills_random")
-		{
-		}
+		t_random_town_skills_page(t_editor_random_town& object);
 
 	protected:
 		virtual void update_controls();
@@ -1534,6 +1545,11 @@ namespace
 	private:
 		static t_skill_set const& get_possible_skills();
 	}; // SIZE(t_random_town_skills_page, 0x11c)
+
+	t_random_town_skills_page::t_random_town_skills_page(t_editor_random_town& object)
+		: t_skills_page_base(object, get_possible_skills(), "town_properties_skills_random")
+	{
+	}
 
 	// Nobody knows yet which of the two schools the town has: there must be enough skills for both.
 	VA(0x005374b0, 0x35d)
@@ -1703,13 +1719,14 @@ namespace
 	class t_events_page : private t_events_page_base, public t_complex_scriptable_properties_events_page<t_editor_town_base>
 	{
 	public:
-		t_events_page(t_editor_town_base& object, t_edit_script_context_info const& context, t_town_type town_type)
-			: t_events_page_base(context, town_type),
-			  t_complex_scriptable_properties_events_page<t_editor_town_base>(object, t_events_page_base::m_context)
-		{
-		}
+		t_events_page(t_editor_town_base& object, t_edit_script_context_info const& context, t_town_type town_type);
 	}; // SIZE(t_events_page, 0x208)
 
+	t_events_page::t_events_page(t_editor_town_base& object, t_edit_script_context_info const& context, t_town_type town_type)
+		: t_events_page_base(context, town_type),
+		  t_complex_scriptable_properties_events_page<t_editor_town_base>(object, t_events_page_base::m_context)
+	{
+	}
 	class t_town_sheet_base : public CPropertySheet, protected t_general_page_client
 	{
 	public:
@@ -1746,6 +1763,7 @@ namespace
 		ON_WM_CREATE()
 		ON_WM_DESTROY()
 	END_MESSAGE_MAP()
+
 
 	VA(0x00537a60, 0x363)
 	t_town_sheet_base::t_town_sheet_base(CWnd* parent, t_editor_town_base& object, t_edit_adv_object_context const& context,

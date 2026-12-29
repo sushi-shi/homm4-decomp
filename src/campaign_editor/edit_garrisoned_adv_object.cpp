@@ -163,20 +163,18 @@ namespace
 	class t_garrison_page : public t_garrison_page_base
 	{
 	public:
-		t_garrison_page(t_editor_garrisoned_adv_object& object, t_edit_adv_object_context const& context)
-			: t_garrison_page_base(object, context, IDD_GARRISON_PROPERTIES, "garrisoned_properties_garrison")
-		{
-		}
+		t_garrison_page(t_editor_garrisoned_adv_object& object, t_edit_adv_object_context const& context);
 	}; // SIZE(t_garrison_page, 0xe0)
+
+	t_garrison_page::t_garrison_page(t_editor_garrisoned_adv_object& object, t_edit_adv_object_context const& context)
+		: t_garrison_page_base(object, context, IDD_GARRISON_PROPERTIES, "garrisoned_properties_garrison")
+	{
+	}
 
 	class t_ownable_garrison_page : public t_garrison_page_base
 	{
 	public:
-		t_ownable_garrison_page(t_editor_ownable_garrisoned_adv_object& object, t_edit_adv_object_context const& context)
-			: t_garrison_page_base(object, context, IDD_OWNABLE_GARRISON_PROPERTIES, "ownable_garrisoned_properties_general"),
-			  m_object(object)
-		{
-		}
+		t_ownable_garrison_page(t_editor_ownable_garrisoned_adv_object& object, t_edit_adv_object_context const& context);
 
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX);
@@ -199,6 +197,12 @@ namespace
 	BEGIN_MESSAGE_MAP(t_ownable_garrison_page, t_garrison_page_base)
 		ON_CBN_SELCHANGE(IDC_OWNER, on_owner_changed)
 	END_MESSAGE_MAP()
+
+	t_ownable_garrison_page::t_ownable_garrison_page(t_editor_ownable_garrisoned_adv_object& object, t_edit_adv_object_context const& context)
+		: t_garrison_page_base(object, context, IDD_OWNABLE_GARRISON_PROPERTIES, "ownable_garrisoned_properties_general"),
+		  m_object(object)
+	{
+	}
 
 	VA(0x0051ac20, 0x60)
 	void t_ownable_garrison_page::DoDataExchange(CDataExchange* pDX)
@@ -288,23 +292,30 @@ namespace
 	{
 	public:
 		t_garrisoned_adv_object_properties_sheet(CWnd* parent, t_editor_garrisoned_adv_object& object,
-		                                         t_edit_adv_object_context const& context)
-			: t_garrisoned_adv_object_properties_sheet_base(
-				  parent, object, context, std::auto_ptr<t_garrison_page_base>(new t_garrison_page(object, context)))
-		{
-		}
+		                                         t_edit_adv_object_context const& context);
 	}; // SIZE(t_garrisoned_adv_object_properties_sheet, 0x90)
+
+
+	t_garrisoned_adv_object_properties_sheet::t_garrisoned_adv_object_properties_sheet(
+		CWnd* parent, t_editor_garrisoned_adv_object& object, t_edit_adv_object_context const& context)
+		: t_garrisoned_adv_object_properties_sheet_base(
+			  parent, object, context, std::auto_ptr<t_garrison_page_base>(new t_garrison_page(object, context)))
+	{
+	}
 
 	class t_ownable_garrisoned_adv_object_properties_sheet : public t_garrisoned_adv_object_properties_sheet_base
 	{
 	public:
 		t_ownable_garrisoned_adv_object_properties_sheet(CWnd* parent, t_editor_ownable_garrisoned_adv_object& object,
-		                                                 t_edit_adv_object_context const& context)
-			: t_garrisoned_adv_object_properties_sheet_base(
-				  parent, object, context, std::auto_ptr<t_garrison_page_base>(new t_ownable_garrison_page(object, context)))
-		{
-		}
+		                                                 t_edit_adv_object_context const& context);
 	}; // SIZE(t_ownable_garrisoned_adv_object_properties_sheet, 0x90)
+
+	t_ownable_garrisoned_adv_object_properties_sheet::t_ownable_garrisoned_adv_object_properties_sheet(
+		CWnd* parent, t_editor_ownable_garrisoned_adv_object& object, t_edit_adv_object_context const& context)
+		: t_garrisoned_adv_object_properties_sheet_base(
+			  parent, object, context, std::auto_ptr<t_garrison_page_base>(new t_ownable_garrison_page(object, context)))
+	{
+	}
 }
 
 VA(0x0051b3b0, 0x1bc)

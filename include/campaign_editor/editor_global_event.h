@@ -188,12 +188,15 @@ public:
 
 	void import_text(std::istream& stream);
 	bool read(std::streambuf& stream);
-	void swap(t_editor_global_event& other)
-	{
-		t_base::swap(other);
-	}
+	void swap(t_editor_global_event& other);
 	bool write(std::streambuf& stream) const;
 };
+
+template <class t_base, class t_traits>
+void t_editor_global_event<t_base, t_traits>::swap(t_editor_global_event& other)
+{
+	t_base::swap(other);
+}
 
 template <class t_base, class t_traits>
 t_editor_global_event<t_base, t_traits>::t_editor_global_event(std::streambuf& stream)

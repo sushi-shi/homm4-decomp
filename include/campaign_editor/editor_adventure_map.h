@@ -26,19 +26,19 @@
 #include "difficulty.h"
 #include "edit_script_context_info.h"
 #include "editor_global_event.h"
-#include "editor_obelisk_data.h"
 #include "editor_scenario_cut_scene_info.h"
-#include "editor_team_list.h"
 #include "obelisk_color.h"
 #include "player_color.h"
 #include "skill_set.h"
 #include "spell.h"
-#include "spell_ai_importance_map.h"
 #include "text_tag.h"
 #include "town_type.h"
 #include "vector_set.h"
 
 class t_editor_adv_object;
+class t_editor_obelisk_data;
+class t_editor_team_list;
+class t_spell_ai_importance_map;
 
 // A tile also counts the objects that stand on it with a cell that has to be flat.
 class t_editor_adventure_tile : public t_abstract_adventure_tile

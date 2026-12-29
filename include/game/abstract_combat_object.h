@@ -148,7 +148,7 @@ public:
 	}
 	bool is_on_draw_list() const
 	{
-		return m_is_on_draw_list;
+		return m_on_draw_list;
 	}
 	void move(t_battlefield& battlefield, t_map_point_3d const& position);
 	void set_list_position(t_combat_object_list::iterator position)
@@ -161,7 +161,7 @@ public:
 	}
 	void set_on_draw_list(bool is_on_list)
 	{
-		m_is_on_draw_list = is_on_list;
+		m_on_draw_list = is_on_list;
 	}
 	void set_screen_position(t_screen_point const& position);
 	void set_shadow_displacement(int displacement, t_battlefield const& battlefield);
@@ -183,7 +183,7 @@ private:
 	t_counted_ptr<t_combat_object_fader> m_fader;
 	t_combat_object_list::iterator       m_list_position; // among the objects of the battlefield; NULL while it is not there
 	int                                  m_maximum_alpha; // 15, goes into a saved game behind the alpha
-	bool                                 m_is_on_draw_list;
+	bool                                 m_on_draw_list;
 	t_screen_point                       m_screen_position;
 	int                                  m_shadow_displacement;
 	t_screen_point                       m_shadow_screen_point;

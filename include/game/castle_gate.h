@@ -13,7 +13,9 @@
 #include "town_type.h"
 
 // What the gate is doing.
-enum t_gate_animation // the names are guesses
+//
+// Evidence: the names of the values are ours.
+enum t_gate_animation
 {
 	k_gate_animation_none,
 	k_gate_animation_open,

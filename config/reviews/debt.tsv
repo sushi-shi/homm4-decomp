@@ -417,7 +417,7 @@ bare number:in code	include/game/draw_terrain.h	if (mask.get_bits() == 4*	One bi
 bare number:in code	include/game/material_array.h	int *result = 1000000000;	More than any number of times that the materials can suffice.
 bare number:in code	src/game/battlefield.cpp	*m_magic_dampener_bonus* 100*	A percentage.
 bare number:in code	src/game/battlefield.cpp	if (point.column + point.row <= 54)	The corner at the top, as the comment above says.
-bare number:in code	src/game/battlefield.cpp	m_vertices.get(*(height + 2) / 4);	The mean of four heights, rounded.
+bare number:in code	src/game/battlefield.cpp	m_cell_vertex_map.get(*(height + 2) / 4);	The mean of four heights, rounded.
 bare number:in code	src/game/battlefield.cpp	*new t_timed_window(*	The times are in milliseconds.
 bare number:in code	src/game/battlefield.cpp	amount = *	What regeneration gives back, by the level for a hero.
 bare number:in code	src/game/battlefield.cpp	int *best = 500;	More than any difference of two angles.
@@ -425,7 +425,7 @@ bare number:in code	src/game/battlefield.cpp	*wall_step > 4)	More than four step
 bare number:in code	src/game/battlefield.cpp	*previous_step > 4)	More than four steps behind the wall nothing is seen.
 bare number:in code	src/game/battlefield.cpp	} while (step > 0 && turns < 4);	No path of more than four turns is looked for.
 bare number:in code	src/game/battlefield.cpp	result?direction + 4? = false;	The opposite direction.
-bare number:in code	src/game/battlefield.cpp	losses?i? = * * 10 / m_initial_hits?i?;	In tenths of the army.
+bare number:in code	src/game/battlefield.cpp	losses?i? = * * 10 / m_original_hits?i?;	In tenths of the army.
 bare number:in code	src/game/battlefield.cpp	alpha = 8;	About half of k_opaque_alpha: another object covers this one.
 bare number:in code	src/game/battlefield_terrain_map.cpp	maximum = *	How far two neighbours may differ in height; a diagonal step is one and a half.
 bare number:in code	src/game/castle_gate.cpp	*t_attackable_obstacle(cache, 100)*	The hit points of the gate.

@@ -109,15 +109,15 @@ bool t_combat_writer::write(t_combat_saveable_object const* object)
 		return true;
 	}
 
-	t_counted_const_ptr<t_combat_saveable_object>                          pointer = object;
+	t_counted_const_ptr<t_combat_saveable_object>                          counted_object = object;
 	std::map<t_counted_const_ptr<t_combat_saveable_object>, int>::iterator position;
 
-	position = m_objects.find(pointer);
+	position = m_objects.find(counted_object);
 	if (position == m_objects.end())
 	{
 		int index = m_objects.size() + 1;
 
-		m_objects.insert(std::make_pair(pointer, index));
+		m_objects.insert(std::make_pair(counted_object, index));
 		put<unsigned long>(m_stream, index);
 		put<short>(m_stream, object->get_object_type());
 		return object->write(*this);

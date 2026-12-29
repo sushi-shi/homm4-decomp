@@ -93,13 +93,13 @@ void t_stationary_combat_object::draw_to(unsigned long time, t_abstract_bitmap<u
 VA(0x00876fd0, 0x48)
 bool t_stationary_combat_object::can_be_attacked() const
 {
-	t_attackable_obstacle const* object = dynamic_cast<t_attackable_obstacle const*>(m_compound_object.get());
+	t_attackable_obstacle const* obstacle = dynamic_cast<t_attackable_obstacle const*>(m_compound_object.get());
 
-	if (object == NULL)
+	if (obstacle == NULL)
 		return false;
 	if (is_underlay())
 		return false;
-	return object->is_alive();
+	return obstacle->is_alive();
 }
 
 VA(0x00877020, 0x23)

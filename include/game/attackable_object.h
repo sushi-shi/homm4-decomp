@@ -75,7 +75,7 @@ public:
 protected:
 	bool                    m_is_elevated; // on a tower
 	int                     m_new_damage;  // that apply_damage has yet to take off
-	t_combat_action_message m_damage_message;
+	t_combat_action_message m_new_damage_message;
 };
 
 #endif

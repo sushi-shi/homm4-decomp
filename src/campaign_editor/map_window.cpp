@@ -778,9 +778,7 @@ namespace
 			for (point.column = 0; point.column < k_table_size; ++point.column)
 			{
 				for (point.row = 0; point.row < k_table_size; ++point.row)
-				{
 					table[point.column][point.row] = distance(point);
-				}
 			}
 			is_empty = false;
 		}
@@ -867,7 +865,7 @@ namespace
 	}
 
 	// FLAGGED FOR CLEANUP (accepted for 100%): the references to the two coordinates, for the
-	// registers alone. In get_flat_points (0x005e5860) the first height stands in EDI and the row
+	// registers alone. In get_flat_points the first height stands in EDI and the row
 	// in EBP, and without them the two exchange. See docs/cleanup/levers.editor.md.
 	inline bool is_flat(t_editor_adventure_map const& adventure_map, t_map_point_2d const& pos, int level)
 	{
@@ -908,6 +906,8 @@ namespace
 	// A tile has 16 by 16 parts for the position of the mouse.
 	int const k_subtile_shift = 4;
 	int const k_subtile_count = 1 << k_subtile_shift;
+
+	int const k_max_vertex_height = UCHAR_MAX; // of a corner of the tiles, which has one byte in the map
 
 	inline int get_max_rise(t_editor_adventure_map const& adventure_map, t_level_map_point_2d const& point, int direction)
 	{
@@ -1136,7 +1136,7 @@ namespace
 	struct t_limits
 	{
 		t_limits()
-			: minimum(0), maximum(255)
+			: minimum(0), maximum(k_max_vertex_height)
 		{
 		}
 
@@ -1259,7 +1259,7 @@ void map_window_details::t_internal_map_data::update_obstacle_brush_layer_map()
 VA(0x005e5bd0, 0x523)
 t_map_window::t_impl::t_impl(t_map_window& window, t_campaign_doc_body& doc_body, int map_id, t_map_window_client& client,
                              int minimized_count)
-	: t_idle_processor(1, 20),
+	: t_idle_processor(1, k_minimum_idle_delay),
 	  m_window(window),
 	  m_doc_body(doc_body),
 	  m_map_id(map_id),
@@ -1460,9 +1460,9 @@ int t_map_window::t_impl::compute_height_change(t_editor_adventure_map const& ad
 		cell.height = cell.new_height;
 		cell.is_open = false;
 
-		for (int direction = 0; direction < k_direction_count; direction++)
+		for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 		{
-			t_map_point_2d const& offset = get_direction_offset(t_direction(direction));
+			t_map_point_2d const& offset = get_direction_offset(direction);
 			t_map_point_2d        neighbor(point + offset);
 
 			if (!adventure_map.is_vertex_valid(neighbor))
@@ -1683,9 +1683,9 @@ t_height_map t_map_window::t_impl::get_height_changes(t_editor_adventure_map con
 		}
 		cell.is_open = false;
 
-		for (int direction = 0; direction < k_direction_count; direction++)
+		for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 		{
-			t_map_point_2d const& offset = get_direction_offset(t_direction(direction));
+			t_map_point_2d const& offset = get_direction_offset(direction);
 			t_map_point_2d        neighbor(point + offset);
 
 			if (!adventure_map.is_vertex_valid(neighbor))
@@ -1816,7 +1816,7 @@ void t_map_window::t_impl::drag_elevation(int y)
 			if (s_max_elevation_distance == k_unlimited_elevation_distance)
 			{
 				minimum = 0;
-				maximum = 255;
+				maximum = k_max_vertex_height;
 			}
 			else
 			{
@@ -2624,7 +2624,7 @@ void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 			if (!edge)
 				continue;
 
-			int maximum = 255;
+			int maximum = k_max_vertex_height;
 			int minimum = 0;
 
 			for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
@@ -3417,7 +3417,7 @@ void t_map_window::OnPaint()
 
 						saved_dc.BitBlt(0, 0, area.width(), area.height(), &memory_dc, area.left, area.top, SRCCOPY);
 
-						// The editor computes this rectangle twice. The first result is unused.
+						// Dead in retail (never used): the editor computes this rectangle twice.
 						//
 						// Evidence: the subtraction at 0x5ece08 and the one at 0x5ece34
 						// write separate rectangles. Only the latter reaches draw_to.

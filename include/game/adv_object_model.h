@@ -39,8 +39,8 @@ class t_adv_object_model_base_base : public t_footprint
 public:
 	t_adv_object_model_base_base()
 		: m_cells_impassable(1, false), m_flag_offset(0, 0), m_flatness(k_adv_object_flat_where_impassable),
-		  m_frames_per_second(10), m_has_flag(false), m_left_edges_blocked(4, false), m_left_edge_triggers(2, false),
-		  m_right_edges_blocked(4, false), m_right_edge_triggers(2, false), m_size(1, 1), m_vertex_heights(4, 0)
+		  m_frames_per_second(10), m_has_flag(false), m_left_edge_blocked(4, false), m_left_edge_triggers(2, false),
+		  m_right_edge_blocked(4, false), m_right_edge_triggers(2, false), m_size(1, 1), m_vertex_heights(4, 0)
 	{
 	}
 	virtual ~t_adv_object_model_base_base();
@@ -58,7 +58,7 @@ public:
 	}
 	t_qualified_adv_object_type const& get_qualified_type() const
 	{
-		return m_type;
+		return m_qualified_type;
 	}
 	virtual t_map_point_2d get_size() const;
 	virtual int            get_vertex_height(t_map_point_2d const& point) const;
@@ -96,10 +96,10 @@ private:
 	t_adv_object_flatness       m_flatness;
 	int                         m_frames_per_second;
 	bool                        m_has_flag;
-	std::vector<bool>           m_left_edges_blocked;  // two flags for each edge
+	std::vector<bool>           m_left_edge_blocked; // two flags for each edge
 	std::vector<bool>           m_left_edge_triggers;
-	t_qualified_adv_object_type m_type;
-	std::vector<bool>           m_right_edges_blocked; // two flags for each edge
+	t_qualified_adv_object_type m_qualified_type;
+	std::vector<bool>           m_right_edge_blocked; // two flags for each edge
 	std::vector<bool>           m_right_edge_triggers;
 	t_map_point_2d              m_size;
 	std::vector<unsigned char>  m_vertex_heights;

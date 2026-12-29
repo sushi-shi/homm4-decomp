@@ -1,7 +1,7 @@
 // A building of the editor's map that offers spells, and the one whose alignment the game chooses.
 //
-// Evidence: the names of the members are ours, after those of the blacksmith of the game, whose
-// class keeps the same two sets.
+// Evidence: the names of the members are ours, after the labels of the dialog that shows the two
+// sets, required_spells_label and potential_spells_label.
 #ifndef EDITOR_CONSERVATORY_H
 #define EDITOR_CONSERVATORY_H
 
@@ -20,17 +20,17 @@ public:
 	t_editor_conservatory_base(std::string const& model_name)
 		: t_editor_stationary_adv_object(model_name)
 	{
-		m_allowed_spells.set();
+		m_potential_spells.set();
 	}
 	t_editor_conservatory_base(t_resource_cache<t_adv_object_model> const& model)
 		: t_editor_stationary_adv_object(model)
 	{
-		m_allowed_spells.set();
+		m_potential_spells.set();
 	}
 
 	t_spell_set const& get_allowed_spells() const
 	{
-		return m_allowed_spells;
+		return m_potential_spells;
 	}
 	t_spell_set const& get_required_spells() const
 	{
@@ -38,7 +38,7 @@ public:
 	}
 	void set_allowed_spells(t_spell_set const& spells)
 	{
-		m_allowed_spells = spells;
+		m_potential_spells = spells;
 	}
 	void set_required_spells(t_spell_set const& spells)
 	{
@@ -47,7 +47,7 @@ public:
 
 private:
 	t_spell_set m_required_spells;
-	t_spell_set m_allowed_spells;
+	t_spell_set m_potential_spells;
 }; // SIZE(t_editor_conservatory_base, 0x48)
 
 class t_editor_conservatory : public t_editor_conservatory_base

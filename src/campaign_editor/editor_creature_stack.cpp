@@ -5,7 +5,7 @@
 #include "editor_army_stack_visitor.h"
 #include "streambuf_operators.h"
 
-static int const k_file_version = 1; // 0 had no artifacts
+static int const k_version = 1; // 0 had no artifacts
 
 void t_editor_creature_stack::accept(t_editor_army_stack_visitor& visitor)
 {
@@ -41,19 +41,19 @@ VA(0x00576520, 0x146)
 bool t_editor_creature_stack::read(std::streambuf& stream)
 {
 	int creature_type;
-	int count;
+	int quantity;
 
 	try
 	{
 		int version = get<unsigned short>(stream);
 
-		if (version < 0 || version > k_file_version)
+		if (version < 0 || version > k_version)
 			return false;
 		creature_type = get<short>(stream);
 		if (creature_type != k_creature_none && (creature_type < 0 || creature_type >= k_creature_count))
 			return false;
-		count = get<short>(stream);
-		if (count != 0 && (creature_type == k_creature_none || count <= 0))
+		quantity = get<short>(stream);
+		if (quantity != 0 && (creature_type == k_creature_none || quantity <= 0))
 			return false;
 		if (version >= 1 && !t_editor_army_stack::read(stream))
 			return false;
@@ -62,7 +62,7 @@ bool t_editor_creature_stack::read(std::streambuf& stream)
 	{
 		return false;
 	}
-	m_count = count;
+	m_quantity = quantity;
 	m_creature_type = t_creature_type(creature_type);
 	return true;
 }
@@ -72,9 +72,9 @@ bool t_editor_creature_stack::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, k_file_version);
+		put<unsigned short>(stream, k_version);
 		put<short>(stream, m_creature_type);
-		put<short>(stream, m_count);
+		put<short>(stream, m_quantity);
 	}
 	catch (t_streambuf_write_failure const&)
 	{

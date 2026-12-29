@@ -39,7 +39,7 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 	int row_begin = 0;
 	BOOL is_after_splitters = FALSE;
 	BOOL is_first_splitter = TRUE;
-	int border = g_sec_system_data.is_windows_4 ? 2 : 1;
+	int border = g_sec_system_data.bWin4 ? 2 : 1;
 	int horizontal_border = 0;
 	int vertical_border = 0;
 	int max_horizontal_border = 0;
@@ -93,7 +93,7 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 				if (bar->IsKindOf(RUNTIME_CLASS(SECCustomToolBar))
 				    || dynamic_cast<t_fixed_size_control_bar*>(bar) != NULL)
 				{
-					if (bar->m_extended_style & k_sec_bar_own_borders)
+					if (bar->m_dwExStyle & CBRS_EX_COOLBORDERS)
 					{
 						horizontal_border = 0;
 						vertical_border = 0;
@@ -178,7 +178,7 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 					CWnd* parent = GetParent();
 
 					if (parent->IsKindOf(RUNTIME_CLASS(SECWorkbook))
-					    && static_cast<SECWorkbook*>(parent)->m_shows_tabs)
+					    && static_cast<SECWorkbook*>(parent)->m_bWorkbookMode)
 						offset = 0;
 				}
 				else
@@ -188,7 +188,7 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 					CWnd* parent = GetParent();
 
 					if (parent->IsKindOf(RUNTIME_CLASS(SECWorkbook))
-					    && !static_cast<SECWorkbook*>(parent)->m_shows_tabs)
+					    && !static_cast<SECWorkbook*>(parent)->m_bWorkbookMode)
 						offset = 2;
 				}
 
@@ -314,7 +314,7 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 						{
 							if (bar->IsVisible())
 							{
-								bar->m_extended_style &= ~k_sec_bar_in_fixed_row;
+								bar->m_dwExStyle &= ~CBRS_EX_DRAWBORDERS;
 
 								DWORD mode = 0;
 
@@ -339,7 +339,7 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 
 									int width = bar_size.cx;
 
-									if (next_bar == NULL && !(bar->m_extended_style & k_sec_bar_fixed_size)
+									if (next_bar == NULL && !(bar->m_dwExStyle & CBRS_EX_UNIDIRECTIONAL)
 									    && !(bar->m_dwStyle & CBRS_FLOATING))
 									{
 										width = max_size.cx - position.x;
@@ -367,7 +367,7 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 
 									int height = bar_size.cy;
 
-									if (next_bar == NULL && !(bar->m_extended_style & k_sec_bar_fixed_size))
+									if (next_bar == NULL && !(bar->m_dwExStyle & CBRS_EX_UNIDIRECTIONAL))
 									{
 										height = max_size.cy - position.y;
 										if (height != bar_size.cy)
@@ -398,13 +398,13 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 									{
 										if (rect.Size() == old_rect.Size())
 											sec_reposition_window(&layout, bar->m_hWnd, &rect,
-											                      (g_sec_moves_without_redraw ? SWP_NOREDRAW : 0)
+											                      (SECControlBar::m_bOptimizedRedrawEnabled ? SWP_NOREDRAW : 0)
 											                          | SWP_NOSIZE);
 										else
 										{
 											sec_reposition_window(&layout, bar->m_hWnd, &rect,
-											                      g_sec_moves_without_redraw ? SWP_NOREDRAW : 0);
-											m_moved_bars.Add(bar);
+											                      SECControlBar::m_bOptimizedRedrawEnabled ? SWP_NOREDRAW : 0);
+											m_arrInvalidBars.Add(bar);
 
 											if ((horizontal && rect.Height() != old_rect.Height())
 											    || (!horizontal && rect.Width() != old_rect.Width()))
@@ -471,7 +471,7 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 						{
 							if (bar->IsVisible())
 							{
-								bar->m_extended_style |= k_sec_bar_in_fixed_row;
+								bar->m_dwExStyle |= CBRS_EX_DRAWBORDERS;
 
 								DWORD mode = 0;
 
@@ -489,11 +489,11 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 								bar->GetWindowRect(&old_rect);
 								ScreenToClient(&old_rect);
 
-								if ((bar->m_extended_style & k_sec_bar_maximized) && !horizontal)
+								if ((bar->m_dwExStyle & CBRS_EX_FULL_ROW) && !horizontal)
 								{
 									rect.bottom = max_size.cy - rect.top;
 									sec_reposition_window(&layout, bar->m_hWnd, &rect,
-									                      g_sec_moves_without_redraw ? SWP_NOREDRAW : 0);
+									                      SECControlBar::m_bOptimizedRedrawEnabled ? SWP_NOREDRAW : 0);
 								}
 								else if (horizontal)
 								{
@@ -517,12 +517,12 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 
 										if (rect.Size() == old_rect.Size())
 											sec_reposition_window(&layout, bar->m_hWnd, &rect,
-											                      (g_sec_moves_without_redraw ? SWP_NOREDRAW : 0)
+											                      (SECControlBar::m_bOptimizedRedrawEnabled ? SWP_NOREDRAW : 0)
 											                          | SWP_NOSIZE);
 										else
 											sec_reposition_window(&layout, bar->m_hWnd, &rect,
-											                      g_sec_moves_without_redraw ? SWP_NOREDRAW : 0);
-										m_moved_bars.Add(bar);
+											                      SECControlBar::m_bOptimizedRedrawEnabled ? SWP_NOREDRAW : 0);
+										m_arrInvalidBars.Add(bar);
 									}
 									position.x = rect.left + bar_size.cx - max_horizontal_border;
 									row_length = __max(row_length, bar_size.cy);
@@ -549,12 +549,12 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 
 										if (rect.Size() == old_rect.Size())
 											sec_reposition_window(&layout, bar->m_hWnd, &rect,
-											                      (g_sec_moves_without_redraw ? SWP_NOREDRAW : 0)
+											                      (SECControlBar::m_bOptimizedRedrawEnabled ? SWP_NOREDRAW : 0)
 											                          | SWP_NOSIZE);
 										else
 											sec_reposition_window(&layout, bar->m_hWnd, &rect,
-											                      g_sec_moves_without_redraw ? SWP_NOREDRAW : 0);
-										m_moved_bars.Add(bar);
+											                      SECControlBar::m_bOptimizedRedrawEnabled ? SWP_NOREDRAW : 0);
+										m_arrInvalidBars.Add(bar);
 									}
 									position.y = rect.top + bar_size.cy - max_vertical_border;
 									row_length = __max(row_length, bar_size.cx);
@@ -733,7 +733,7 @@ void t_mini_dock_frame_window::move_and_recalc_layout(int x, int y, BOOL notify)
 			CRect rect(0, 0, 32767, 32767);
 
 			RepositionBars(0, 0xffff, AFX_IDW_PANE_FIRST, reposQuery, &rect, &rect, FALSE);
-			RepositionBars(0, 0xffff, AFX_IDW_PANE_FIRST, reposExtra, &m_rectBorder, &rect, TRUE);
+			RepositionBars(0, 0xffff, AFX_IDW_PANE_FIRST, reposExtra, &m_rectBorder, &rect);
 			CalcWindowRect(&rect);
 			SetWindowPos(NULL, x, y, rect.Width(), rect.Height(), SWP_NOACTIVATE | SWP_NOZORDER);
 		}

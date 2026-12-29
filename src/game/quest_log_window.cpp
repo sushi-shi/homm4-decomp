@@ -28,7 +28,7 @@ namespace
 }
 
 DATA_AT(0x00ac1620)
-static t_external_string const k_text_quest_log("quest_log_title.misc");
+static t_external_string const k_text_quest_log_title("quest_log_title.misc");
 
 static int const k_visible_quests = 3;
 
@@ -72,7 +72,7 @@ t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* fram
 
 	rect = m_bitmaps->find("title")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
-	text_window->set_text(k_text_quest_log);
+	text_window->set_text(k_text_quest_log_title);
 	text_window->set_justification(k_justify_center);
 
 	gather_data();
@@ -185,7 +185,7 @@ void t_quest_log_window::create_quests_windows()
 		button->update_size();
 		button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_quest_log_window::mini_map_clicked), i - 1));
 		m_buttons.push_back(button);
-		m_maps.push_back(map_window);
+		m_mini_maps.push_back(map_window);
 
 		layer = m_bitmaps->find("frame");
 		window = new t_bitmap_layer_window(layer, frame_point - layer->get_rect().top_left(), this);
@@ -216,12 +216,12 @@ void t_quest_log_window::show_quests(int first)
 	if (m_quests.size() == 0)
 		return;
 
-	t_center_map_window* map_window = m_maps[0];
+	t_center_map_window* map_window = m_mini_maps[0];
 
 	while (quest < m_quests.size() && i < k_visible_quests)
 	{
 		m_text_windows[i]->set_text(m_quests[quest].text);
-		m_maps[i]->set_view_level(m_quests[quest].position.level);
+		m_mini_maps[i]->set_view_level(m_quests[quest].position.level);
 		rect = map_window->get_tile_rect(m_quests[quest].position);
 		m_markers[i]->move(rect.top_left());
 		i++;

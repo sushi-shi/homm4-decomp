@@ -41,7 +41,7 @@ t_help_balloon::t_help_balloon(t_screen_point point, char const* text)
 static void draw_horizontal(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int right, unsigned short color)
 {
 	t_screen_rect   rect = bitmap.get_rect();
-	unsigned short* ptr;
+	unsigned short* pixel;
 	int             count;
 
 	if (point.y < rect.top)
@@ -55,9 +55,9 @@ static void draw_horizontal(t_abstract_bitmap<unsigned short>& bitmap, t_screen_
 	if (right <= point.x)
 		return;
 	count = right - point.x;
-	ptr = bitmap.advance_line(bitmap.get_data_ptr() + point.x, point.y);
+	pixel = bitmap.advance_line(bitmap.get_data_ptr() + point.x, point.y);
 	while (count--)
-		*ptr++ = color;
+		*pixel++ = color;
 }
 
 // Retail bug: the second test compares the y with the right edge, and not the x. A balloon that is
@@ -67,7 +67,7 @@ VA(0x00727b00, 0x59)
 static void draw_vertical(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int bottom, unsigned short color)
 {
 	t_screen_rect   rect = bitmap.get_rect();
-	unsigned short* ptr;
+	unsigned short* pixel;
 	int             count;
 
 	if (point.x < rect.left)
@@ -81,11 +81,11 @@ static void draw_vertical(t_abstract_bitmap<unsigned short>& bitmap, t_screen_po
 	if (bottom <= point.y)
 		return;
 	count = bottom - point.y;
-	ptr = bitmap.advance_line(bitmap.get_data_ptr() + point.x, point.y);
+	pixel = bitmap.advance_line(bitmap.get_data_ptr() + point.x, point.y);
 	while (count--)
 	{
-		*ptr = color;
-		ptr = bitmap.advance_line(ptr);
+		*pixel = color;
+		pixel = bitmap.advance_line(pixel);
 	}
 }
 

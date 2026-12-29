@@ -2,7 +2,7 @@
 // floating. The small window of the map and a frame around another window derive from it.
 //
 // Evidence: the names of the classes are in the type information. The functions that replace
-// those of MFC have MFC's names, all other names are ours.
+// those of MFC and of the toolkit have their names, all other names are ours.
 #ifndef FIXED_SIZE_CONTROL_BAR_H
 #define FIXED_SIZE_CONTROL_BAR_H
 
@@ -32,9 +32,9 @@ protected:
 	bool create(char const* class_name, char const* window_name, UINT id, DWORD style,
 	            DWORD extended_style, CSize const& size, CWnd* parent);
 
-	virtual void calc_client_rect(CRect& rect);
-	virtual CDockContext* create_dock_context();
-	virtual void draw_borders(CDC* dc, CRect& rect);
+	virtual void GetInsideRect(CRect& rect) const;
+	virtual SECDockContext* NewDockContext();
+	virtual void DrawBorders(CDC* dc, CRect& rect);
 
 	afx_msg void OnWindowPosChanging(WINDOWPOS* position);
 	DECLARE_MESSAGE_MAP()

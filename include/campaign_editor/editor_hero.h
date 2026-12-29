@@ -43,7 +43,7 @@ int const k_maximum_hero_bonus = 99;
 // Evidence: the game has the same enumeration in hero.h, but this header does not read that one:
 // five units with it have no copy of k_pi, which hero.h brings, and three of them use the
 // values. No unit of the editor reads hero.h. In a header that the game reads, too, import_text
-// at 0x54be90 is not exact.
+// at 0x54be90 is another function.
 enum t_gender
 {
 	k_gender_unknown = -1, // until the map is ready
@@ -54,6 +54,9 @@ enum t_gender
 class t_editor_hero : public t_editor_army_stack, public t_editor_abstract_scriptable_hero
 {
 public:
+	// The page calls the first two "Attack Bonus" and "Defense Bonus", and the game adds them to
+	// the stats of these names. Only the keys of the texts, damage_label and hit_point_label, say
+	// something else.
 	enum t_bonus
 	{
 		k_bonus_attack,
@@ -106,7 +109,7 @@ public:
 	}
 	t_hero_class get_hero_class() const // the one that the hero starts in
 	{
-		return m_hero_class;
+		return m_class;
 	}
 	int get_level() const // 0: what the skills are worth
 	{
@@ -153,7 +156,7 @@ public:
 	}
 	void set_hero_class(t_hero_class hero_class)
 	{
-		m_hero_class = hero_class;
+		m_class = hero_class;
 	}
 	void set_level(int level)
 	{
@@ -195,7 +198,7 @@ private:
 
 	t_ai_importance                m_ai_importance;
 	std::string                    m_biography;
-	t_hero_class                   m_hero_class;
+	t_hero_class                   m_class;
 	t_gender                       m_gender;
 	std::string                    m_name;
 	int                            m_portrait_id;

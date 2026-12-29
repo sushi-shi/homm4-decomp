@@ -1,8 +1,9 @@
 // The shops of the adventure map that sell artifacts to the heroes: the blacksmith, and the
 // conservatories, which sell parchments with spells.
 //
-// Evidence: the debug map has t_adv_blacksmith alone; Complete split it in two. The names of the
-// base class and of the conservatories come from the notes of config/symbols and are ours.
+// Evidence: the debug map has t_adv_blacksmith alone; Complete split it in two, and its type
+// information names all four classes. The spells that a conservatory must sell and may sell have
+// the words of the campaign editor's dialog, %required_spells_label and %potential_spells_label.
 #ifndef ADV_BLACKSMITH_H
 #define ADV_BLACKSMITH_H
 
@@ -66,9 +67,9 @@ class t_adv_conservatory : public t_adv_blacksmith_base
 public:
 	t_adv_conservatory(std::string const& model_name);
 
-	void set_allowed_spells(std::bitset<k_spell_count> spells)
+	void set_potential_spells(std::bitset<k_spell_count> spells)
 	{
-		m_allowed_spells = spells;
+		m_potential_spells = spells;
 	}
 	void set_required_spells(std::bitset<k_spell_count> spells)
 	{
@@ -83,7 +84,7 @@ protected:
 private:
 	void add_item(t_artifact*& item, t_spell spell);
 
-	std::bitset<k_spell_count> m_allowed_spells;
+	std::bitset<k_spell_count> m_potential_spells;
 	std::bitset<k_spell_count> m_required_spells;
 }; // SIZE(t_adv_conservatory, 0x3d8)
 
@@ -100,7 +101,7 @@ public:
 private:
 	t_town_type                m_alignment;
 	t_linkage_data             m_linkage_data;
-	std::bitset<k_spell_count> m_allowed_spells;
+	std::bitset<k_spell_count> m_potential_spells;
 	std::bitset<k_spell_count> m_required_spells;
 }; // SIZE(t_adv_random_conservatory, 0xa8)
 

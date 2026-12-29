@@ -8,7 +8,7 @@
 
 VA(0x007d24e0, 0x42)
 t_override_input::t_override_input()
-	: m_handler(NULL)
+	: m_input_handler(NULL)
 {
 	common_constructor();
 }
@@ -75,7 +75,7 @@ VA(0x007d2870, 0x34)
 void t_override_input::char_event(char* character, bool* handled)
 {
 	if (m_characters_call_handler)
-		m_handler();
+		m_input_handler();
 	*handled = true;
 }
 
@@ -83,7 +83,7 @@ VA(0x007d28b0, 0x34)
 void t_override_input::key_event(t_key_code* code, bool* handled)
 {
 	if (m_keys_call_handler)
-		m_handler();
+		m_input_handler();
 	*handled = true;
 }
 
@@ -91,7 +91,7 @@ VA(0x007d28f0, 0x34)
 void t_override_input::mouse_event(t_mouse_event* event, bool* handled)
 {
 	if (m_mouse_calls_handler)
-		m_handler();
+		m_input_handler();
 	*handled = true;
 }
 

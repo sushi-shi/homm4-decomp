@@ -72,11 +72,6 @@ namespace
 	int const k_no_object = -1;
 	int const k_bits_per_byte = 8;
 
-	// The versions of a record of an object advance independently of the map version.
-	int const k_original_object_version = 0;
-	int const k_object_version_with_data = 1;
-	int const k_object_version_with_army_data = 2;
-	int const k_object_version_with_qualified_type = 3;
 
 	// In version 10 the single script event list has a version for each entry.
 	int const k_old_script_event_version = 0;
@@ -774,7 +769,7 @@ namespace
 		t_object_info_array                       m_object_infos;
 		int                                       m_first_object_id;
 		int                                       m_last_object_id;
-		int                                       m_free_object_id; // the first of a list of the unused ones
+		int                                       m_free_object_id; // the first of a list of the free ones
 		t_copy_on_write_ptr<t_names>              m_names;
 		t_copy_on_write_ptr<t_properties>         m_properties;
 		t_copy_on_write_ptr<t_obstacle_area>      m_obstacle_area;          // marked and not filled yet
@@ -2294,12 +2289,8 @@ t_artifact_set const& t_editor_adventure_map::get_allowed_artifacts() const
 	if (!is_initialized)
 	{
 		is_initialized = true;
-		for (int i = 0; i < k_artifact_type_count; i++)
-		{
-			t_artifact_type artifact = static_cast<t_artifact_type>(i);
-
-			default_artifacts.set(i, !is_cut(artifact) && allowed_by_default(artifact));
-		}
+		for (t_artifact_type artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
+			default_artifacts.set(artifact, !is_cut(artifact) && allowed_by_default(artifact));
 	}
 	return default_artifacts;
 }
@@ -3270,9 +3261,7 @@ namespace
 		int result = 0;
 
 		for (int id = map.get_first_object_id(); id != k_no_object; id = map.get_next_object_id(id))
-		{
 			result++;
-		}
 		return result;
 	}
 }

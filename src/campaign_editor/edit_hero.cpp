@@ -844,7 +844,7 @@ namespace
 
 		if (index != LB_ERR)
 		{
-			int slot = m_slot_list.GetItemData(index);
+			t_artifact_slot slot = static_cast<t_artifact_slot>(m_slot_list.GetItemData(index));
 
 			m_new_edit_button.EnableWindow();
 			if (m_artifacts[slot].get() != NULL)
@@ -1648,7 +1648,7 @@ namespace
 		int                        count = m_spell_list.GetCount();
 
 		for (int i = 0; i < count; i++)
-			result.set(m_spell_list.GetItemData(i), m_spell_list.GetCheck(i) != 0);
+			result.set(m_spell_list.GetItemData(i), m_spell_list.GetCheck(i) != BST_UNCHECKED);
 		return result;
 	}
 

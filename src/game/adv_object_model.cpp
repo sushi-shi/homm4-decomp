@@ -305,8 +305,8 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 		cells_impassable.resize(size.row * size.column);
 		left_edge_triggers.resize(left_edge_count);
 		right_edge_triggers.resize(right_edge_count);
-		m_left_edges_blocked.resize(left_edge_count * 2);
-		m_right_edges_blocked.resize(right_edge_count * 2);
+		m_left_edge_blocked.resize(left_edge_count * 2);
+		m_right_edge_blocked.resize(right_edge_count * 2);
 		m_vertex_heights.resize((size.row + 1) * (size.column + 1));
 		if (!read_bool_array(stream, cells_impassable))
 			return false;
@@ -326,9 +326,9 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 		}
 		if (version >= k_version_with_blocked_edges)
 		{
-			if (!read_bool_array(stream, m_left_edges_blocked))
+			if (!read_bool_array(stream, m_left_edge_blocked))
 				return false;
-			if (!read_bool_array(stream, m_right_edges_blocked))
+			if (!read_bool_array(stream, m_right_edge_blocked))
 				return false;
 			::read(stream, &m_vertex_heights[0], m_vertex_heights.size());
 		}
@@ -358,7 +358,7 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 		return false;
 	}
 	m_frames_per_second = frames_per_second;
-	m_type = type;
+	m_qualified_type = type;
 	m_flatness = flatness;
 	m_has_flag = has_flag;
 	m_size = size;
@@ -384,8 +384,8 @@ void t_adv_object_model_base_base::resize(t_map_point_2d const& size)
 	cells_impassable.swap(m_cells_impassable);
 	left_edge_triggers.swap(m_left_edge_triggers);
 	right_edge_triggers.swap(m_right_edge_triggers);
-	m_left_edges_blocked.resize(left_edge_count * 2);
-	m_right_edges_blocked.resize(right_edge_count * 2);
+	m_left_edge_blocked.resize(left_edge_count * 2);
+	m_right_edge_blocked.resize(right_edge_count * 2);
 	m_vertex_heights.resize((size.row + 1) * (size.column + 1));
 }
 
@@ -395,7 +395,7 @@ bool t_adv_object_model_base_base::write(std::streambuf& stream) const
 	try
 	{
 		put<unsigned char>(stream, m_frames_per_second);
-		if (!write_footprint(stream) || !::write(stream, m_type))
+		if (!write_footprint(stream) || !::write(stream, m_qualified_type))
 			return false;
 		put<unsigned char>(stream, m_flatness);
 		put<unsigned char>(stream, m_has_flag);
@@ -442,9 +442,9 @@ bool t_adv_object_model_base_base::write_footprint(std::streambuf& stream) const
 			return false;
 		if (!write_bool_array(stream, m_right_edge_triggers))
 			return false;
-		if (!write_bool_array(stream, m_left_edges_blocked))
+		if (!write_bool_array(stream, m_left_edge_blocked))
 			return false;
-		if (!write_bool_array(stream, m_right_edges_blocked))
+		if (!write_bool_array(stream, m_right_edge_blocked))
 			return false;
 
 		::write(stream, &m_vertex_heights[0], m_vertex_heights.size());
@@ -459,25 +459,25 @@ bool t_adv_object_model_base_base::write_footprint(std::streambuf& stream) const
 VA(0x0044d7d0, 0x27)
 bool t_adv_object_model_base_base::is_left_edge_blocked(t_map_point_2d const& point, bool on_ground) const
 {
-	return m_left_edges_blocked[get_blocked_left_edge_index(point, on_ground)];
+	return m_left_edge_blocked[get_blocked_left_edge_index(point, on_ground)];
 }
 
 VA(0x0044d800, 0x27)
 bool t_adv_object_model_base_base::is_right_edge_blocked(t_map_point_2d const& point, bool on_ground) const
 {
-	return m_right_edges_blocked[get_blocked_right_edge_index(point, on_ground)];
+	return m_right_edge_blocked[get_blocked_right_edge_index(point, on_ground)];
 }
 
 // Dead in retail (never called).
 void t_adv_object_model_base_base::set_left_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked)
 {
-	m_left_edges_blocked[get_blocked_left_edge_index(point, on_ground)] = blocked;
+	m_left_edge_blocked[get_blocked_left_edge_index(point, on_ground)] = blocked;
 }
 
 // Dead in retail (never called).
 void t_adv_object_model_base_base::set_right_edge_blocked(t_map_point_2d const& point, bool on_ground, bool blocked)
 {
-	m_right_edges_blocked[get_blocked_right_edge_index(point, on_ground)] = blocked;
+	m_right_edge_blocked[get_blocked_right_edge_index(point, on_ground)] = blocked;
 }
 
 VA(0x0044d830, 0x22)

@@ -93,14 +93,14 @@ void t_marker_properties_dialog::OnOK()
 VA(0x00528320, 0x3c)
 void t_marker_properties_dialog::on_radius_change()
 {
-	UpdateData(true);
+	UpdateData();
 
 	int radius = atol(m_radius_text);
 
 	if (radius >= 0 && radius <= USHRT_MAX)
-		m_ok_button.EnableWindow(true);
+		m_ok_button.EnableWindow();
 	else
-		m_ok_button.EnableWindow(false);
+		m_ok_button.EnableWindow(FALSE);
 }
 
 VA(0x00528360, 0xc0)

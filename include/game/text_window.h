@@ -118,7 +118,7 @@ protected:
 	bool                       m_scrollbar_is_visible;
 	int                        m_scroll_range;
 	int                        m_scroll_position; // the first row that shows, or a number of pixels
-	int                        m_scroll_step;
+	int                        m_scroll_step; // Dead in retail (never read)
 }; // SIZE(t_text_window, 0x120)
 
 // One that moves its text up until all of it has been shown.

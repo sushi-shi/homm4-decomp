@@ -25,7 +25,7 @@ namespace
 
 	// The size of one of the three check boxes of MFC's bitmap.
 	//
-	// Retail bug: nothing sets `loaded`, so the bitmap is loaded for every item that is drawn.
+	// Retail bug: nothing sets `size_loaded`, so the bitmap is loaded for every item that is drawn.
 	//
 	// Evidence: the function that destroys `size` at the program's end is the first of the object,
 	// in front of the constructor, and no body stands there: an ordinary function that DrawItem
@@ -34,9 +34,9 @@ namespace
 	CSize const& get_check_size()
 	{
 		static t_check_size size;
-		static bool         loaded;
+		static bool         size_loaded;
 
-		if (!loaded)
+		if (!size_loaded)
 		{
 			CBitmap bitmap;
 

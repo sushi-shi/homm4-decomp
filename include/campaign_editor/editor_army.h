@@ -28,7 +28,7 @@ class t_editor_army : public t_editor_adv_actor,
 					  public t_editor_patroller
 {
 public:
-	t_editor_army(); // with a stack of creatures without a type
+	t_editor_army(); // one stack of air elementals with the count left to the game
 	t_editor_army(std::auto_ptr<t_editor_army_stack> stack);
 	t_editor_army(t_town_type boat_type); // an empty ship
 	t_editor_army(t_editor_army const& other);

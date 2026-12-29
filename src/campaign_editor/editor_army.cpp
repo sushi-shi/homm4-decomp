@@ -80,7 +80,7 @@ static t_cached_ptr<t_adv_actor_model> get_model(std::string const& name)
 	return model;
 }
 
-// Version 4 always has the patrol and says with the values of a new one that there is none.
+// In version 4 a guard with the default radius stands for no patrol. Version 5 adds a presence flag.
 VA(0x0055fce0, 0x194)
 std::auto_ptr<t_editor_patrol_info> read_patrol_info(std::streambuf& stream, int version)
 {
@@ -145,9 +145,6 @@ public:
 	t_impl(t_editor_army* owner, std::streambuf& stream, int version); // throws t_read_failure
 	t_impl(t_editor_army* owner, t_impl const& other);
 
-	// Chosen for the match, not proven: that the constructor from a map has the first statement of
-	// create_model() itself and the second one in load_model(). With create_model() there, or with
-	// both statements, the compiler copies other members into it.
 	void create_model()
 	{
 		get_model_name(m_troops, m_boat_type).swap(m_model_name);
@@ -180,7 +177,7 @@ VA(0x0055fe80, 0x185)
 t_editor_army::t_impl::t_impl(t_editor_army* owner)
 	: m_owner(owner), m_boat_type(k_town_none)
 {
-	m_troops.set_stack(0, std::auto_ptr<t_editor_army_stack>(new t_editor_creature_stack(t_creature_type(0), 0)));
+	m_troops.set_stack(0, std::auto_ptr<t_editor_army_stack>(new t_editor_creature_stack(k_creature_air_elemental, 0)));
 	create_model();
 	m_ai_importance = k_ai_importance_normal;
 	m_add_start_creatures = false;
@@ -205,6 +202,9 @@ t_editor_army::t_impl::t_impl(t_editor_army* owner, t_town_type boat_type)
 	m_add_start_creatures = false;
 }
 
+// Chosen for the match, not proven: the map reader gets the name and calls load_model separately.
+// Calling create_model here loses an unwind state. Making create_model call load_model instead
+// loses one in the constructors for a new army and an army with one stack.
 VA(0x005603e0, 0x3a2)
 t_editor_army::t_impl::t_impl(t_editor_army* owner, std::streambuf& stream, int version)
 	: m_owner(owner)
@@ -218,14 +218,14 @@ t_editor_army::t_impl::t_impl(t_editor_army* owner, std::streambuf& stream, int 
 		}
 		else
 		{
-			int type = get<unsigned char>(stream);
+			int const summary_only = get<unsigned char>(stream);
 
-			if (type == 0)
+			if (summary_only == 0)
 			{
 				if (!m_troops.read(stream))
 					throw t_read_failure();
 			}
-			else if (type == 1)
+			else if (summary_only == 1)
 			{
 				if (!m_troops.read_stack(stream))
 					throw t_read_failure();
@@ -461,9 +461,11 @@ bool t_editor_army::is_playable() const
 	return !m_impl->m_troops.is_empty();
 }
 
-// The owner came with version 2, the troops with version 3, the patrol with version 4, the events
-// with version 6, the ship with version 7, the importance with version 8 and the creatures at the
-// start with version 9.
+// Version 2 added the owner. Version 3 dropped the single-stack summary. The patrol came with
+// version 4, events with 6, the ship with 7, importance with 8 and starting creatures with 9.
+//
+// Retail bug: set_owner updates the highlight from the old troops before the new ones take their
+// place. An empty ship loaded into a new army can keep its highlight.
 VA(0x00561a50, 0x1d0)
 bool t_editor_army::read(std::streambuf& stream)
 {

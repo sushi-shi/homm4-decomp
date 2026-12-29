@@ -489,7 +489,7 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	if (with_first_movie)
 		name = bink_info_array[result].name;
 	loop_name = bink_info_array[result].loop_name;
-	m_bink_window = new t_bink_window(point, name, loop_name, parent, 100, bink_info_array[result].loops, false, 0);
+	m_bink_window = new t_bink_window(point, name, loop_name, parent, k_full_volume, bink_info_array[result].loops, false, 0);
 
 	t_cached_ptr<t_bitmap_group> bitmaps;
 	t_bitmap_layer const*        layer;
@@ -576,7 +576,7 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	// Chosen for the match, not proven: the debug build keeps the answer of this new in a local
 	// of 4 bytes that nothing reads; the name is ours.
 	t_animated_window* animation =
-		new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, m_sample_cursor);
+		new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), k_normal_animation_speed, m_sample_cursor);
 
 	set_cursor(m_sample_cursor);
 	suspend_idle_processing();
@@ -1368,7 +1368,7 @@ void t_adventure_frame::create_buttons()
 	t_screen_rect  hourglass_rect = m_hourglass->front()->get_rect();
 	t_screen_point position = rect.top_left() - hourglass_rect.top_left() - origin;
 
-	m_hourglass_window = new t_animated_window(m_hourglass, position, 100, m_right_window);
+	m_hourglass_window = new t_animated_window(m_hourglass, position, k_normal_animation_speed, m_right_window);
 	m_hourglass_window->set_visible(false);
 	m_hourglass_window->enable_animation(false);
 	m_hourglass_window->set_range(0, m_hourglass->size(), false);

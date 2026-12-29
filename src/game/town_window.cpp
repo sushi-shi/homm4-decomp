@@ -1481,7 +1481,7 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 		}
 	}
 
-	t_animated_window* animated_window = new t_animated_window(animation, origin, 100, window); // the parent keeps it
+	t_animated_window* animated_window = new t_animated_window(animation, origin, k_normal_animation_speed, window); // the parent keeps it
 
 	return window;
 }

@@ -661,7 +661,7 @@ t_main_menu::t_main_menu(t_window* parent)
 
 	t_mouse_window* cursor = new t_mouse_window(t_screen_point(0, 0));
 
-	new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
+	new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), k_normal_animation_speed, cursor);
 	set_cursor(cursor);
 	set_resolution(rect.width());
 	move_memory_window_to_front();

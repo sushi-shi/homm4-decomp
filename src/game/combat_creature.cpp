@@ -3826,7 +3826,7 @@ void t_combat_creature::change_active_spell_effect()
 	t_screen_point position;
 
 	position = get_animation_position(m_active_spell_animation.get());
-	m_active_spell_window = new t_animated_window(m_active_spell_animation, position, 100, battlefield.get_window());
+	m_active_spell_window = new t_animated_window(m_active_spell_animation, position, k_normal_animation_speed, battlefield.get_window());
 }
 
 VA(0x005f7420, 0xce)

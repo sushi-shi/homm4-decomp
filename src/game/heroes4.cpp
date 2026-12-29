@@ -276,7 +276,7 @@ void t_game::initialize()
 	// The parent keeps it. That animation is a t_window is chosen, not proven: the function costs
 	// 3 to 16 tuples more than with a t_animated_window, and brackets for desktop_size would do,
 	// too. The local for the edges of t_progress_bar is a t_window for certain.
-	t_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
+	t_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), k_normal_animation_speed, cursor);
 	m_window->set_cursor(cursor);
 
 	int width;

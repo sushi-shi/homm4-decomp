@@ -596,7 +596,7 @@ void t_battlefield::initialize(int seed)
 	m_spell_cursor->set_hot_spot(rect.size() / 2);
 
 	// the parent keeps it
-	t_animated_window* window = new t_animated_window(m_spell_cursor_animation, t_screen_point(0, 0), 100, m_spell_cursor);
+	t_animated_window* window = new t_animated_window(m_spell_cursor_animation, t_screen_point(0, 0), k_normal_animation_speed, m_spell_cursor);
 
 	m_animation_count = 0;
 	for (i = 0; i < 2; i++)
@@ -1853,7 +1853,7 @@ void t_battlefield::add_damage_text(t_combat_creature const& creature, int damag
 	t_screen_point  drift(-1, -1);
 	t_screen_point  size(0, 0);
 	int             duration = 300000 / get_combat_animation_speed();
-	t_timed_window* window = new t_timed_window(point, m_window, duration, drift, 100);
+	t_timed_window* window = new t_timed_window(point, m_window, duration, drift, k_text_drift_delay);
 	t_text_window*  text_window;
 
 	if (get_show_combat_damage())
@@ -1905,7 +1905,7 @@ void t_battlefield::add_text(t_abstract_combat_object& object, std::string const
 	point = subcell_to_screen_point(position);
 	t_screen_point  drift(-1, -1);
 	int             duration = 300000 / get_combat_animation_speed();
-	t_timed_window* window = new t_timed_window(point, m_window, duration, drift, 100);
+	t_timed_window* window = new t_timed_window(point, m_window, duration, drift, k_text_drift_delay);
 	t_text_window*  text_window
 		= new t_text_window(get_font(int(get_model_scale() * 40.0)),
 	                        t_screen_point(0, 0), window, text, color);
@@ -2045,7 +2045,7 @@ void t_battlefield::add_prompt(t_combat_creature& creature, std::string const& t
 	position.height += creature.get_height();
 	point = subcell_to_screen_point(position);
 
-	t_timed_window* window = new t_timed_window(point, m_window, 3000, t_screen_point(0, 0), 100);
+	t_timed_window* window = new t_timed_window(point, m_window, k_text_duration, t_screen_point(0, 0), k_text_drift_delay);
 	t_text_window*  text_window
 		= new t_text_window(get_font(int(get_model_scale() * 30.0)),
 	                        t_screen_point(0, 0), window, text, t_pixel_24(0, 255, 0));

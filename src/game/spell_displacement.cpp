@@ -102,7 +102,7 @@ t_mouse_window* t_spell_displacement::get_cursor(int direction)
 	end_point = m_cursors[direction]->find("end_point")->get_rect().top_left();
 	point = end_point - animation->get_rect().size() / 2;
 
-	t_window*      window = new t_animated_window(animation, point, 100, cursor.window);
+	t_window*      window = new t_animated_window(animation, point, k_normal_animation_speed, cursor.window);
 	t_screen_point offset; // Dead in retail (never used); the name is ours
 
 	point = cursor.bitmap_window->get_screen_rect().top_left();

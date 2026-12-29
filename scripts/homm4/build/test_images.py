@@ -10,6 +10,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from homm4.build import build
@@ -92,6 +93,23 @@ class Images(unittest.TestCase):
             self.assertEqual(set(compiled), {"deflate", "htmlhelp", "shi_new"})
             functions.return_value = [tables.Function(16, 8, 8)]
             self.assertEqual(set(page.totals({})[1]), {"zlib"})
+
+    def test_text_shifts_use_the_selected_link_order(self):
+        from homm4.build import steps
+
+        for start in (0x4D3E70, 0x24CCF0):
+            with self.subTest(start=start):
+                order = [tables.Unit("main", 0x1000, "-", "name"), tables.Unit("deflate", start, "zlib", "name")]
+                text = SimpleNamespace(end=start + 0x100)
+                pe = SimpleNamespace(text=text, in_text=lambda at: 0x1000 <= at < text.end)
+                images = SimpleNamespace(home={0x1000: "main", start + 0x10: "deflate"}, names={}, folded=set())
+                mapping = SimpleNamespace(images=images, theirs=pe, ours=pe, mine=SimpleNamespace(placed=[]),
+                                          place={start: start + 0x10})
+                with patch.object(tables, "link_order", return_value=order), patch.object(tables, "functions", return_value=[]), \
+                        patch.object(steps.tsv, "read", return_value=[]):
+                    self.assertEqual(steps.Walk(mapping).library, start + 0x10)
+                    mapping.place.clear()
+                    self.assertEqual(steps.Walk(mapping).library, start + 0x10)
 
     def test_init_editor_needs_only_its_own_program(self):
         image.select(["--image", "editor"])

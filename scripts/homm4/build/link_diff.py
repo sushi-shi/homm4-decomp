@@ -234,7 +234,8 @@ def whole(images: Images) -> None:
         f"{product}/{build} {rich[0].get((product, build), 0)} there {rich[1].get((product, build), 0)} here"
         for product, build in sorted(rich[0].keys() | rich[1].keys())
         if rich[0].get((product, build)) != rich[1].get((product, build))) or "the same"))
-    print("[link-diff] C files stand for GameSpy's library (docs/cleanup/levers.md)")
+    if image.IS_GAME:
+        print("[link-diff] C files stand for GameSpy's library (docs/cleanup/levers.md)")
     for gap in tables.gaps():
         print(f"[link-diff] known gap: {gap.section} {gap.start + theirs.base:#x}, {gap.end - gap.start:,} bytes between "
               f"{gap.before} and {gap.after}: {gap.conclusion}")

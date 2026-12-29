@@ -32,7 +32,7 @@ from collections.abc import Container, Iterator
 from functools import cached_property
 from typing import NamedTuple
 
-from homm4.census.link_order import END, in_order
+from homm4.census.link_order import in_order
 from homm4.compare.order import THUNK
 from homm4.core import tables, tsv
 from homm4.core.pe import Pe
@@ -81,6 +81,7 @@ class Walk:
     def __init__(self, beside):
         """`beside` is homm4.build.beside.Beside: which function there is which one in ours."""
         self.beside, self.images = beside, beside.images
+        self.library_start = next(unit.start for unit in tables.link_order() if unit.lib != "-")
         self.pairs: dict[int, int] = {}         # RVA there -> in ours, of functions and of cleanups
         self.there = self.their_items()
         self.here = self.our_items()
@@ -89,7 +90,7 @@ class Walk:
     def their_items(self) -> list[Item]:
         """All functions, but of a library only those that have a place in ours: the others are labels and filler."""
         starts = {function.rva: (function.size, function.rva) for function in tables.functions()
-                  if function.rva < END or function.rva in self.beside.place}
+                  if function.rva < self.library_start or function.rva in self.beside.place}
         cleanups = defaultdict(list)
         for row in tsv.read(FUNCLETS):
             cleanups[int(row["owner"], 16)].append((int(row["rva"], 16), int(row["size"], 16)))
@@ -103,7 +104,8 @@ class Walk:
         """The functions of LINK's map. Of a library the map also has labels inside functions, so only what lies beside one there."""
         text, placed = self.beside.ours.text, dict(self.beside.mine.placed)
         homes, place = self.images.home, self.beside.place
-        self.library = min(rva for rva in homes if rva >= self.edge())
+        edge = self.edge()
+        self.library = min((rva for rva in homes if rva >= edge), default=edge)
         starts = {rva: (placed.get(rva, rva) - rva, rva) for rva in homes if rva < self.library}
         taken = set()
         for item in self.there:
@@ -136,7 +138,14 @@ class Walk:
 
     def edge(self) -> int:
         """Where the libraries begin in ours."""
-        return next(at for rva in sorted(self.beside.place) if rva >= END for at in [self.beside.place[rva]])
+        # Follow the first paired library function in the selected image. With
+        # no pair the map can still tell us where the source objects end.
+        here = self.beside.place
+        for rva in sorted(here):
+            if rva >= self.library_start and self.beside.ours.in_text(here[rva]):
+                return here[rva]
+        libraries = {unit.unit for unit in tables.link_order() if unit.lib != "-"}
+        return min((at for at, home in self.images.home.items() if home in libraries), default=self.beside.ours.text.end)
 
     def keep_steady(self) -> list[tuple[Item, Item]]:
         """The longest row in the same order on both sides. Where two things changed places either could be the one that moved:
@@ -147,7 +156,8 @@ class Walk:
         there, here = ({item.rva: item for item in items} for items in (self.there, self.here))
         pairs = [(there[rva], here[at]) for rva, at in sorted(self.pairs.items()) if rva in there and at in here]
         fixed = [pair for pair in pairs if self.cause(pair[0]) not in ("fold", "thunk")]
-        fixed = [fixed[index] for index in sorted(in_order([ours.rva for _, ours in fixed]))]
+        if fixed:
+            fixed = [fixed[index] for index in sorted(in_order([ours.rva for _, ours in fixed]))]
         ends, between = [ours.rva for _, ours in fixed], defaultdict(list)
         starts = [theirs.rva for theirs, _ in fixed]
         for theirs, ours in pairs:
@@ -182,7 +192,7 @@ class Walk:
     def length(self, theirs: Item, ours: Item) -> Part:
         same = theirs.size == ours.size or theirs.rva == theirs.function \
             and self.beside.compare(theirs.rva, ours.rva, theirs.size)[0]
-        return Part("filler" if same else "library" if theirs.function >= END else "length", ours.span - theirs.span, theirs, ours)
+        return Part("filler" if same else "library" if theirs.function >= self.library_start else "length", ours.span - theirs.span, theirs, ours)
 
     def cause(self, item: Item) -> str:
         """Why something of the original stands at another place in ours, or not at all."""
@@ -193,7 +203,7 @@ class Walk:
         names = [name for _, name in images.names[function]]
         if len(names) > 1 or ours in images.folded:
             return "fold"
-        if function >= END:
+        if function >= self.library_start:
             return "library"
         if any(THUNK.search(name) for name in names) or self.follows_adjustor(function):
             return "thunk"
@@ -209,10 +219,9 @@ class Walk:
 
     def follows_adjustor(self, function: int) -> bool:
         """Whether it stands there behind an adjustor of its own, because nothing in front of that needed it: it goes where that goes."""
-        rvas = [item.rva for item in self.there]
-        at = bisect_left(rvas, function) - 1
+        at = bisect_left(self.there, function, key=lambda item: item.rva) - 1
         return at >= 0 and jump_target(self.beside.theirs, self.there[at]) == function \
-            and any(THUNK.search(name) for _, name in self.images.names[rvas[at]])
+            and any(THUNK.search(name) for _, name in self.images.names[self.there[at].rva])
 
     def jumps_to_merged(self, item: Item) -> bool:
         """Whether it is an adjustor of a function that LINK merged there. Then its own equals are merged there, too, and here only the
@@ -271,7 +280,10 @@ class Walk:
         for step in self.steps:
             for part in step.parts:
                 parts[part.cause].append((step, part))
-        share = lambda gone: f"{100 * self.in_place(gone) / size:.1f}%"
+
+        def share(gone: Container[str]) -> str:
+            return f"{100 * self.in_place(gone) / size:.1f}%"
+
         yield (f"{'cause':<11}{'steps':>7}{'functions':>11}{'cleanups':>10}{'bytes':>9}{'sum':>8}{'first step':>12}"
                f"{'alone gone':>12}{'alone left':>12}")
         for cause in (cause for cause in CAUSES if cause in parts):

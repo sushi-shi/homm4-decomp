@@ -16,7 +16,6 @@
 #include "editor_abstract_scriptable_hero.h"
 #include "editor_army_stack.h"
 #include "editor_artifact.h"
-#include "hero.h"
 #include "hero_class.h"
 #include "owned_ptr.h"
 #include "skill.h"

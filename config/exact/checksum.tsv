@@ -3,8 +3,10 @@
 rva	unit	name
 0x1a020	abstract_town	?clone@t_adventure_object@@$4PPPPPPPM@A@BE?AV?$auto_ptr@Vt_abstract_adv_object@@@std@@XZ
 0x1a020	adventure_spell_effect	?clone@t_adventure_spell_effect@@$4PPPPPPPM@A@BE?AV?$auto_ptr@Vt_abstract_adv_object@@@std@@XZ
+0x1a810	academy	?get_adventure_object@t_adventure_object@@$4PPPPPPPM@M@AEPAV1@XZ
 0x35560	actor	?is_actor@t_actor@@$4PPPPPPPM@A@BE_NXZ
 0x35560	adv_artifact_pile	?can_be_hidden@t_adv_artifact_pile@@$4PPPPPPPM@A@BE_NXZ
+0x97260	adventure_ai	?get_creature_array@t_creature_array@@$4PPPPPPPM@M@AEPAV1@XZ
 0x127af0	army	?can_be_hidden@t_army@@$4PPPPPPPM@A@BE_NXZ
 0x23eab0	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eac0	attackable_obstacle	?get_defense_basic@t_attackable_obstacle@@$4PPPPPPPM@A@BEM_N@Z

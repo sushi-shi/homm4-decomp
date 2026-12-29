@@ -1722,8 +1722,8 @@ rva	kind	unit	name
 0x68d9c0	data	-	_k_prefix
 0x68d9d0	data	abstract_stationary_adv_object	_k_tile_size
 0x68d9e0	data	-	_?k_edge_length@?1??compute_edge_light@@YAHHH@Z@4NB
-0x68d9e8	data	-	_?k_full_angle@?1??compute_edge_light@@YAHHH@Z@4NB
-0x68d9f0	data	-	_?k_minimum_angle@?1??compute_edge_light@@YAHHH@Z@4NB
+0x68d9e8	data	-	_?k_two_pi@?1??compute_edge_light@@YAHHH@Z@4NB
+0x68d9f0	data	-	_?k_half_pi@?1??compute_edge_light@@YAHHH@Z@4NB
 0x68da00	data	abstract_tile	_k_tile_size
 0x68da28	data	abstract_town	_k_tile_size
 0x68da30	data	-	?_Nilrefs@?$_Tree@PAVt_hero@@PAV1@U_Kfn@?$set@PAVt_hero@@U?$less@PAVt_hero@@@std@@V?$allocator@PAVt_hero@@@3@@std@@U?$less@PAVt_hero@@@4@V?$allocator@PAVt_hero@@@4@@std@@1IA
@@ -1773,7 +1773,7 @@ rva	kind	unit	name
 0x68f0d0	data	adv_obelisk	_k_tile_size
 0x68f0e0	data	adv_object_deletion_marker	_k_tile_size
 0x68f0e8	data	-	_?extent@?1??get_rect@t_adv_object_flag@@UBE?AUt_screen_rect@@XZ@4ABU3@B
-0x68f0f0	data	-	_?extent@?1??get_flag_extent@t_adv_object_flag@@SAABUt_screen_rect@@XZ@4U3@A
+0x68f0f0	data	-	_?result@?1??get_flag_extent@t_adv_object_flag@@SAABUt_screen_rect@@XZ@4U3@A
 0x68f4b0	data	-	??_B?1??get_adv_object_type_info_table@?%C:\Work\game\adv_object_icon_type.cpp224409126@@YAPBUt_adv_object_type_info@1@XZ@51
 0x68f4c8	data	adv_object_list_image	_k_tile_size
 0x68f4d8	data	adv_object_map_info	_k_tile_size
@@ -2903,7 +2903,7 @@ rva	kind	unit	name
 0x6d0a18	data	-	?_Nilrefs@?$_Tree@PAVt_town@@U?$pair@QAVt_town@@V?$t_counted_ptr@Vt_army@@@@@std@@U_Kfn@?$map@PAVt_town@@V?$t_counted_ptr@Vt_army@@@@U?$less@PAVt_town@@@std@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@4@@3@U?$less@PAVt_town@@@3@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@std@@1IA
 0x6d0a1c	data	-	?_Nil@?$_Tree@PAVt_town@@U?$pair@QAVt_town@@V?$t_counted_ptr@Vt_army@@@@@std@@U_Kfn@?$map@PAVt_town@@V?$t_counted_ptr@Vt_army@@@@U?$less@PAVt_town@@@std@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@4@@3@U?$less@PAVt_town@@@3@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@std@@1PAU_Node@12@A
 0x6d0a28	data	transition_calculator	_?types@?1??get_terrain_evaluation_type_vector@?%C:\Work\game\transition_calculator.cpp62883336@@YAABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@XZ@4V34@A
-0x6d0a3c	data	transition_calculator	_?k_water_terrains@?1??choose_set@?%C:\Work\game\transition_calculator.cpp62883336@@YAHVt_full_terrain_type@@0@Z@4V?$bitset@$0BD@@std@@B
+0x6d0a3c	data	transition_calculator	_?water_terrains@?1??choose_set@?%C:\Work\game\transition_calculator.cpp62883336@@YAHVt_full_terrain_type@@0@Z@4V?$bitset@$0BD@@std@@B
 0x6d0a44	data	transition_calculator	?g_corner_transitions@?%c:\work\game\transition_calculator.cpp@@3PAEA
 0x6d0a48	data	transition_calculator	?g_transition_ids@?%c:\work\game\transition_calculator.cpp@@3PAV?$vector@EV?$allocator@E@std@@@std@@A
 0x6d1a48	data	transition_calculator	_k_tile_size

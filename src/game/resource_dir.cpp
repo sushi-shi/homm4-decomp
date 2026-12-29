@@ -23,6 +23,11 @@ namespace
 }
 
 // Null for a resource that does not exist or is not in a file.
+//
+// Evidence: the game has a second "rb" for this function alone, so it is not the pooled text
+// of add_resource_file. The campaign editor drops the function and has no second "rb"
+// either, although LINK keeps the plain data of a unit: the original's was a COMDAT, and
+// which form gave that is open.
 VA(0x007feda0, 0x1dd)
 t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 {

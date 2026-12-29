@@ -132,7 +132,7 @@ void t_keyword_replacer::add_to_list(std::string const& keyword, int count, std:
 
 // "%capitalize_creatures" is "%creatures" with a capital at each word.
 DATA_AT(0x00abdd00)
-static std::string const k_capitalize = "%capitalize_";
+static std::string const k_capitalize_prefix = "%capitalize_";
 
 VA(0x0074f600, 0x1c5)
 std::string capitalize_words(std::string const& text)
@@ -164,9 +164,9 @@ std::string t_keyword_replacer::replace_word(std::string const& word) const
 	std::string keyword = word;
 	bool        capitalize;
 
-	if (string_insensitive_compare(k_capitalize, keyword.substr(0, k_capitalize.size())) == 0)
+	if (string_insensitive_compare(k_capitalize_prefix, keyword.substr(0, k_capitalize_prefix.size())) == 0)
 	{
-		keyword.erase(1, k_capitalize.size() - 1);
+		keyword.erase(1, k_capitalize_prefix.size() - 1);
 		capitalize = true;
 	}
 	else
@@ -194,8 +194,8 @@ static bool is_character_part_of_word(char character)
 VA(0x0074fb30, 0x23d)
 std::string t_keyword_replacer::operator()(std::string const& text) const
 {
-	for (int i = 0; i < k_capitalize.size(); i++)
-		assert(is_character_part_of_word(k_capitalize[i]));
+	for (int i = 0; i < k_capitalize_prefix.size(); i++)
+		assert(is_character_part_of_word(k_capitalize_prefix[i]));
 
 	std::string                 result;
 	std::string::const_iterator character = text.begin();

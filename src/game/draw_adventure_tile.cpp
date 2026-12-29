@@ -851,7 +851,7 @@ t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_c
 	DATA_AT(0x00a6ccd8)
 	static bool is_first_call = true;
 	DATA_AT(0x00aba4ec)
-	static int column_offsets[k_adventure_tile_width];
+	static int column_offset_array[k_adventure_tile_width];
 
 	if (is_first_call)
 	{
@@ -863,7 +863,7 @@ t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_c
 		{
 			for (int i = 0; i < 2; i++)
 			{
-				column_offsets[column + i] = offset;
+				column_offset_array[column + i] = offset;
 				offset += height;
 			}
 		}
@@ -871,13 +871,13 @@ t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_c
 		{
 			for (int i = 0; i < 2; i++)
 			{
-				column_offsets[column + i] = offset;
+				column_offset_array[column + i] = offset;
 				offset += height;
 			}
 		}
 		is_first_call = false;
 	}
-	return column_offsets;
+	return column_offset_array;
 }
 
 VA(0x007097b0, 0x41)

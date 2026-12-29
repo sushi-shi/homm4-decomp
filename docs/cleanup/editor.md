@@ -118,10 +118,19 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   town name helper boundary if another build shows which side owns the custom-name check. `dc5096d4a` kept the
   creature and spell enums. In `0x518b10` both check flags use stack bytes. Keep the inferred const references until
   another declaration is available.
-- **Next, events and scripts.** Follow the player masks and day limits from the map to the property sheets and lists.
-  Check the event copy constructors against unwind targets. Then review the two `is_valid(...) == false` loops in
-  `create_script_action` alongside its script model. Take toolkit layout, map windows and brush control flow after
-  their current matching work.
+- **Event dialogs and lists.** `6bf40d430` kept the six and seven player masks separate. Use the material type for
+  the range, but an integer for the control index in `0x4daaf0`. An enum step changes the string cleanup. In `85478966d`
+  all seven trials of generated event copy constructors changed a copy or sort. The triggerable, discrete and named
+  copies each affect `0x503230`. An absent script in an old town record succeeds at `0x5a7af0`. Keep the two list bugs
+  in `0x4fa560` and `0x4fb250`. A changed key participates in its own search. All 4,397 comparisons in 73 units held.
+- **Object controls and dialog templates.** `48b3efdd2` shared the creature creation handler and kept the owner
+  conversion local. A direct return stores zero too early at `0x615ac0`. `2abc78a5d` paired `malloc` with `free`.
+  LINK folded `free` and `operator delete` at `0x652870`. All 4,498 comparisons in 63 consumers held. Removing any one
+  of the five remaining pairs of braces in `0x4d7880` introduces a call to `t_impl::get_item_count`. Revisit these
+  when a second build shows the count accessor and the surrounding operation sizes.
+- **Next, scripts.** Trace the four hero attributes through the adjustment templates, both factory passes, the visitor
+  and `create_script_action`. Compare reader limits with edit controls. Review the two `is_valid(...) == false` loops
+  alongside the script model. Take toolkit layout, map windows and brush control flow after their current matching work.
 
 Choose the next group from the inventory. A unit selects its source and same-named header from a scan across all files,
 so duplicates in other units remain visible.

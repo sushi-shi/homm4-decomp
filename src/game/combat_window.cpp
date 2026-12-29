@@ -1973,7 +1973,7 @@ static t_button_cache const k_defend_button("button.combat.defend");
 DATA_AT(0x00aaedd8)
 static t_button_cache const k_melee_button("button.combat.melee");
 DATA_AT(0x00aaedc8)
-static t_button_cache const k_shoot_button("button.combat.shoot");
+static t_button_cache const k_ranged_button("button.combat.shoot");
 DATA_AT(0x00aaedb8)
 static t_button_cache const k_move_button("button.combat.move");
 DATA_AT(0x00aaeda8)
@@ -2051,7 +2051,7 @@ void t_combat_window::create_buttons(t_window* background)
 	m_cursor_mode_buttons[k_combat_cursor_mode_strike_and_return] =
 		new t_button(k_strike_and_return_button.get(), point, background, "");
 	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_strike_and_return], help, "strike_and_return_mode");
-	m_cursor_mode_buttons[k_combat_cursor_mode_ranged] = new t_button(k_shoot_button.get(), point, background, "");
+	m_cursor_mode_buttons[k_combat_cursor_mode_ranged] = new t_button(k_ranged_button.get(), point, background, "");
 	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_ranged], help, "ranged_mode");
 	m_cursor_mode_buttons[k_combat_cursor_mode_move] = new t_button(k_move_button.get(), point, background, "");
 	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_move], help, "cursor_mode");

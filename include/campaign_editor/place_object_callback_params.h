@@ -1,8 +1,11 @@
 // What an obstacle brush passes to the function that places its obstacles.
 //
-// Evidence: the name of the class is in the type information. map_window reads the brushes, and its
-// maps of heights are completed behind all classes of its headers, so the class stands in none that
-// it reads.
+// Chosen for the match, not proven: a header of its own. The struct has members of
+// std::map<t_map_point_2d, int>, and map_window has the functions of that map behind those of the map
+// that is keyed by its own t_map_key, so no header that it reads defines the struct. It reads all
+// headers that the two users of the struct have in common, that of the layer too: it calls a member
+// of t_obstacle_paint_brush, which holds the layers by value, and std::list of VC6 does not take an
+// undefined class. The name of the struct is in the type information.
 #ifndef PLACE_OBJECT_CALLBACK_PARAMS_H
 #define PLACE_OBJECT_CALLBACK_PARAMS_H
 

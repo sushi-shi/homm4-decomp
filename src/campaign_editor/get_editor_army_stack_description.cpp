@@ -9,6 +9,7 @@
 #include "editor_army_stack_visitor.h"
 #include "editor_creature_stack.h"
 #include "editor_hero.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "hero_class_properties.h"
@@ -46,8 +47,8 @@ namespace
 	{
 		int count = 0;
 
-		for (int slot = 0; slot < k_artifact_slot_hero_count; slot++)
-			if (hero.get_artifact(static_cast<t_artifact_slot>(slot)) != NULL)
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
+			if (hero.get_artifact(slot) != NULL)
 				count++;
 		return count;
 	}
@@ -79,6 +80,7 @@ namespace
 		t_creature_type type = stack.get_creature_type();
 		int             count = stack.get_count();
 
+		// A stack without a fixed count uses the plural name alone.
 		if (count == 0)
 			get_creature_name(type, 2, false, false).swap(description);
 		else

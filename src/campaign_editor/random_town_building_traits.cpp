@@ -9,8 +9,8 @@ namespace
 {
 	std::string const k_no_name;
 
-	// Evidence: the members are const. The constructor with them costs just as much as get_traits
-	// needs to expand 22 of its 27 calls; docs/vc6/invisible-cost.md has the numbers.
+	// Evidence: the first 22 named buildings are initialized in place at 0x618be0. The last five
+	// call the constructor at 0x618fe0. Making the members mutable changes that boundary.
 	struct t_random_town_building_traits
 	{
 		VA(0x00618fc0, 0x16)

@@ -4,6 +4,7 @@
 
 #include "editor_adv_object_type_factory.h"
 #include "editor_adv_object_visitor.h"
+#include "school_subtype.h"
 #include "streambuf_operators.h"
 
 // Evidence: LINK folded the equal functions of the eight classes into one each; those without an
@@ -12,14 +13,22 @@ namespace
 {
 	int const k_version = 1;
 
-	t_editor_adv_object_type_registration<t_editor_magic_university> const k_magic_university_registration(k_adv_object_school, 0);
-	t_editor_adv_object_type_registration<t_editor_war_college> const k_war_college_registration(k_adv_object_school, 1);
-	t_editor_adv_object_type_registration<t_editor_school_of_magic> const k_school_of_magic_registration(k_adv_object_school, 2);
-	t_editor_adv_object_type_registration<t_editor_school_of_war> const k_school_of_war_registration(k_adv_object_school, 3);
-	t_editor_adv_object_type_registration<t_editor_library> const k_library_registration(k_adv_object_school, 4);
-	t_editor_adv_object_type_registration<t_editor_war_institute> const k_war_institute_registration(k_adv_object_school, 5);
-	t_editor_adv_object_type_registration<t_editor_witchs_hut> const k_witchs_hut_registration(k_adv_object_school, 6);
-	t_editor_adv_object_type_registration<t_editor_beastmasters_hut> const k_beastmasters_hut_registration(k_adv_object_school, 7);
+	t_editor_adv_object_type_registration<t_editor_magic_university> const k_magic_university_registration(
+		k_adv_object_school, k_magic_university_subtype);
+	t_editor_adv_object_type_registration<t_editor_war_college> const k_war_college_registration(
+		k_adv_object_school, k_war_college_subtype);
+	t_editor_adv_object_type_registration<t_editor_school_of_magic> const k_school_of_magic_registration(
+		k_adv_object_school, k_school_of_magic_subtype);
+	t_editor_adv_object_type_registration<t_editor_school_of_war> const k_school_of_war_registration(
+		k_adv_object_school, k_school_of_war_subtype);
+	t_editor_adv_object_type_registration<t_editor_library> const k_library_registration(
+		k_adv_object_school, k_library_subtype);
+	t_editor_adv_object_type_registration<t_editor_war_institute> const k_war_institute_registration(
+		k_adv_object_school, k_war_institute_subtype);
+	t_editor_adv_object_type_registration<t_editor_witchs_hut> const k_witchs_hut_registration(
+		k_adv_object_school, k_witch_hut_subtype);
+	t_editor_adv_object_type_registration<t_editor_beastmasters_hut> const k_beastmasters_hut_registration(
+		k_adv_object_school, k_beastmaster_hut_subtype);
 }
 
 // The skills came with version 1.

@@ -15,6 +15,7 @@
 #include "player.h"
 // Chosen for the match, not proven: the place of this line among the others.
 #include "school_of_magic.h"
+#include "school_subtype.h"
 #include "select_skill_from_set.h"
 #include "simple_dialog.h"
 #include "skill.h"
@@ -25,8 +26,6 @@
 namespace
 {
 	int const k_price = 2000;
-	int const k_school_of_magic_subtype = 2;
-	int const k_school_of_war_subtype = 3;
 	int const k_map_version = 1;
 	int const k_version = 2;
 

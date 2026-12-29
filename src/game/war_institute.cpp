@@ -20,6 +20,7 @@
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
+#include "school_subtype.h"
 #include "simple_dialog.h"
 #include "skill_icon.h"
 #include "skill_properties.h"
@@ -34,11 +35,10 @@
 namespace
 {
 	int const k_price = 2000;
-	int const k_subtype = 5;
 	int const k_version = 1;
 
 	DATA_AT(0x00ad2080)
-	t_object_registration<t_war_institute> k_registration(k_adv_object_school, k_subtype);
+	t_object_registration<t_war_institute> k_registration(k_adv_object_school, k_war_institute_subtype);
 	DATA_AT(0x00ad2078)
 	t_bitmap_group_cache const             k_bitmaps("dialog.war_institute"); // Dead in retail (never used)
 }

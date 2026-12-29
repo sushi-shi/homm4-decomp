@@ -885,7 +885,7 @@ void t_network_join::update_servers()
 		{
 			t_server_info const& listed = m_servers[i];
 
-			if (is_same_session(listed.session_id, host->id))
+			if (is_same_session(listed.session_id, host->session_id))
 			{
 				is_known = true;
 				break;
@@ -900,9 +900,9 @@ void t_network_join::update_servers()
 			server.ping = host->ping;
 			server.map_difficulty = host->map_difficulty;
 			server.map_name = host->map_name;
-			server.server_name = host->name;
+			server.server_name = host->session_name;
 			server.address = host->address;
-			server.session_id = host->id;
+			server.session_id = host->session_id;
 			server.description = host->map_description;
 			server.expansion = host->expansion;
 			m_servers.push_back(server);

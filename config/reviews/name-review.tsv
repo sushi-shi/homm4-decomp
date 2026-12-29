@@ -824,18 +824,18 @@ function	t_network_peer::close	src/game/network_peer.cpp	-
 function	t_network_peer::connect	src/game/network_peer.cpp	proposed C		
 function	t_network_peer::destroy_peer	src/game/network_peer.cpp	proposed C		
 function	t_network_peer::enumerate_hosts	src/game/network_peer.cpp	proposed C		
+function	t_network_peer::get_application_description	src/game/network_peer.cpp	-		
 function	t_network_peer::get_host_player_id	src/game/network_peer.cpp	-		
 function	t_network_peer::get_hosts	src/game/network_peer.cpp	-		
 function	t_network_peer::get_player_info	src/game/network_peer.cpp	proposed C		
 function	t_network_peer::get_players	src/game/network_peer.cpp	proposed C		
-function	t_network_peer::get_session_description	src/game/network_peer.cpp	proposed C		
 function	t_network_peer::host	src/game/network_peer.cpp	proposed C		
 function	t_network_peer::lock	src/game/network_peer.cpp	proposed C		
 function	t_network_peer::remove_player	src/game/network_peer.cpp	proposed C		
 function	t_network_peer::send	src/game/network_peer.cpp	proposed C		
+function	t_network_peer::set_application_description	src/game/network_peer.cpp	-		
 function	t_network_peer::set_host_player_id	src/game/network_peer.cpp	-		
 function	t_network_peer::set_player_name	src/game/network_peer.cpp	proposed C		
-function	t_network_peer::set_session_description	src/game/network_peer.cpp	proposed C		
 function	t_network_player_map::contains	src/game/network_player_map.cpp	proposed C		
 function	t_network_player_map::get_network_id	src/game/network_player_map.cpp	proposed C		
 function	receive_new_class	src/game/new_class_dialog.cpp	proposed C		
@@ -7715,7 +7715,7 @@ member	t_chat_window::m_background	include/game/chat_window.h	-
 member	t_chat_window::m_bitmaps	include/game/chat_window.h	-		
 member	t_chat_window::m_drag_point	include/game/chat_window.h	-		
 member	t_chat_window::m_input	include/game/chat_window.h	-		
-member	t_chat_window::m_is_dragged	include/game/chat_window.h	-		
+member	t_chat_window::m_is_dragging	include/game/chat_window.h	-		
 member	t_chat_window::m_output	include/game/chat_window.h	-		
 member	t_chat_window::m_processor	include/game/chat_window.h	-		
 member	t_chat_window::m_target	include/game/chat_window.h	-		
@@ -8711,8 +8711,8 @@ member	t_dialog_options_base::m_old_sound_volume	include/game/dialog_options_bas
 member	t_dialog_options_base::m_sound_text	include/game/dialog_options_base.h	-		
 member	t_dialog_options_base::m_sound_volume	include/game/dialog_options_base.h	-		
 member	t_dialog_password::m_bitmaps	include/game/dialog_password.h	-		
-member	t_dialog_password::m_edit_window	include/game/dialog_password.h	-		
 member	t_dialog_password::m_password	include/game/dialog_password.h	-		
+member	t_dialog_password::m_password_edit	include/game/dialog_password.h	-		
 member	t_dialog_resurrect::m_bitmaps	include/game/dialog_resurrect.h	-	keep	the group of pictures of the dialog or window, asked with find() for each layer
 member	t_dialog_resurrect::m_buy_button	include/game/dialog_resurrect.h	-	keep	set in the constructor, read in selection_change
 member	t_dialog_resurrect::m_hero_window	include/game/dialog_resurrect.h	-	keep	set in the constructor, read in buy_clicked, selection_change
@@ -9217,8 +9217,8 @@ member	t_network_application_data::map_difficulty	include/game/network_applicati
 member	t_network_application_data::text	include/game/network_application_description.h	-		
 member	t_network_application_description::m_application_data	include/game/network_application_description.h	-		
 member	t_network_application_description::m_description	include/game/network_application_description.h	-		
-member	t_network_application_description::m_name	include/game/network_application_description.h	-		
 member	t_network_application_description::m_password	include/game/network_application_description.h	-		
+member	t_network_application_description::m_session_name	include/game/network_application_description.h	-		
 member	t_network_direct_connect::m_background	include/game/network_direct_connect.h	-		
 member	t_network_direct_connect::m_bitmaps	include/game/network_direct_connect.h	-		
 member	t_network_direct_connect::m_ip_address	include/game/network_direct_connect.h	-		
@@ -9239,30 +9239,30 @@ member	t_network_game_info::m_unknown_c	include/game/network_game_info.h	-
 member	t_network_host_info::address	include/game/network_host_info.h	-		
 member	t_network_host_info::expansion	include/game/network_host_info.h	-		
 member	t_network_host_info::has_password	include/game/network_host_info.h	-		
-member	t_network_host_info::id	include/game/network_host_info.h	-		
 member	t_network_host_info::is_started	include/game/network_host_info.h	-		
 member	t_network_host_info::map_description	include/game/network_host_info.h	-		
 member	t_network_host_info::map_difficulty	include/game/network_host_info.h	-		
 member	t_network_host_info::map_name	include/game/network_host_info.h	-		
-member	t_network_host_info::name	include/game/network_host_info.h	-		
 member	t_network_host_info::ping	include/game/network_host_info.h	-		
 member	t_network_host_info::player_count	include/game/network_host_info.h	-		
+member	t_network_host_info::session_id	include/game/network_host_info.h	-		
+member	t_network_host_info::session_name	include/game/network_host_info.h	-		
 member	t_network_lobby::m_application	include/game/network_lobby.h	-		
 member	t_network_manager::m_accepts_players	include/game/network_manager.h	-		
+member	t_network_manager::m_async_operation	include/game/network_manager.h	-		
 member	t_network_manager::m_handler	include/game/network_manager.h	-		
-member	t_network_manager::m_host_search	include/game/network_manager.h	-		
 member	t_network_manager::m_host_search_finished	include/game/network_manager.h	-		
+member	t_network_manager::m_host_search_operation	include/game/network_manager.h	-		
 member	t_network_manager::m_hosts	include/game/network_manager.h	-		
 member	t_network_manager::m_is_connected	include/game/network_manager.h	-		
-member	t_network_manager::m_is_suspended	include/game/network_manager.h	-		
 member	t_network_manager::m_lobby	include/game/network_manager.h	-		
 member	t_network_manager::m_local_player_id	include/game/network_manager.h	-		
 member	t_network_manager::m_lock	include/game/network_manager.h	-		
 member	t_network_manager::m_max_payload	include/game/network_manager.h	-		
-member	t_network_manager::m_messages	include/game/network_manager.h	-		
-member	t_network_manager::m_operation	include/game/network_manager.h	-		
+member	t_network_manager::m_messages_suspended	include/game/network_manager.h	-		
 member	t_network_manager::m_partial_messages	include/game/network_manager.h	-		
 member	t_network_manager::m_peer	include/game/network_manager.h	-		
+member	t_network_manager::m_pending_messages	include/game/network_manager.h	-		
 member	t_network_manager::m_processors	include/game/network_manager.h	-		
 member	t_network_manager::t_partial_message::buffer	include/game/network_manager.h	-		
 member	t_network_manager::t_partial_message::bytes_left	include/game/network_manager.h	-		

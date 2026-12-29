@@ -8228,7 +8228,7 @@ mac	rva	name	how
 0x62c320	0x2eb0d0	?set_ready_button_locked@t_player_panel@t_network_setup@@QAEX_N@Z	calls
 0x62c330	0x2eafd0	?set_ready@t_player_panel@t_network_setup@@QAEX_N@Z	unit
 0x62c490	0x2eafb0	?set_visible@t_player_panel@t_network_setup@@QAEX_N@Z	calls
-0x62c4c0	0x2ead40	?set_taken@t_player_panel@t_network_setup@@QAEX_N@Z	unit
+0x62c4c0	0x2ead40	?set_human@t_player_panel@t_network_setup@@QAEX_N@Z	unit
 0x62c720	0x2eabd0	?set_network_id@t_player_panel@t_network_setup@@QAEXK@Z	unit
 0x62c7c0	0x2eabc0	?set_human_button_locked@t_player_panel@t_network_setup@@QAEX_N@Z	calls
 0x62c7d0	0x2eab90	?set_can_be_human@t_player_panel@t_network_setup@@QAEX_N@Z	calls
@@ -8252,7 +8252,7 @@ mac	rva	name	how
 0x62e6a0	-	?get_network_id@t_player_panel@t_network_setup@@QBEKXZ	calls
 0x62e6b0	0x2e8590	?get_setup@t_player_panel@t_network_setup@@QBEXAAUt_player_setup@@@Z	unit
 0x62e760	0x2e8580	?is_ready@t_player_panel@t_network_setup@@QBE_NXZ	calls
-0x62e770	0x2e8570	?is_taken@t_player_panel@t_network_setup@@QBE_NXZ	calls
+0x62e770	0x2e8570	?is_human@t_player_panel@t_network_setup@@QBE_NXZ	calls
 0x62e780	0x2e8560	?can_be_human@t_player_panel@t_network_setup@@QBE_NXZ	calls
 0x62e790	0x2e8530	?set_name_dimmed@t_player_panel@t_network_setup@@QAEX_N@Z	calls
 0x62e830	0x2e81c0	?set_pressed@@YAXPAVt_button@@_N@Z	calls
@@ -8270,12 +8270,12 @@ mac	rva	name	how
 0x631660	0x3ad5a0	?send_new_class@@YAXPAVt_player@@PAVt_hero@@@Z	unit
 0x6318a0	0x3ad090	?show_new_class@@YAXPAVt_hero@@@Z	calls
 0x631e80	0x3abf70	?destroy_peer@t_network_peer@@QAEXK@Z	calls
-0x631ec0	0x3abe70	?get_session_description@t_network_peer@@QBE?AV?$auto_ptr@Vt_network_application_description@@@std@@XZ	calls
+0x631ec0	0x3abe70	?get_application_description@t_network_peer@@QBE?AV?$auto_ptr@Vt_network_application_description@@@std@@XZ	calls
 0x632200	0x3abe60	?get_players@t_network_peer@@QBEABV?$map@KUt_network_player_info@@U?$less@K@std@@V?$allocator@Ut_network_player_info@@@3@@std@@XZ	calls
 0x632210	0x3abe40	?lock@t_network_peer@@QAEX_N@Z	calls
 0x632280	0x3abbf0	?add_player@t_network_peer@@QAE?AUt_network_player_info@@K@Z	unit
 0x632510	0x3abaf0	?enumerate_hosts@t_network_peer@@QAE_NABVt_network_address@@PAK@Z	unit
-0x632630	0x3abab0	?set_session_description@t_network_peer@@QBE_NABVt_network_application_description@@@Z	calls
+0x632630	0x3abab0	?set_application_description@t_network_peer@@QBE_NABVt_network_application_description@@@Z	calls
 0x632690	0x3ab6a0	?add_host@t_network_peer@@QAEXPBU_DPNMSG_ENUM_HOSTS_RESPONSE@@@Z	unit
 0x632910	0x3ab530	?get_player_info@t_network_peer@@QBE_NKAAUt_network_player_info@@@Z	unit
 0x6329f0	0x3aad60	?send@t_network_peer@@QAE_NKV?$t_counted_ptr@Vt_network_message@@@@_N1@Z	unit

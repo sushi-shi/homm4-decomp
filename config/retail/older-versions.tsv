@@ -18854,7 +18854,7 @@ function	1.0	1.1	2.2
 ?is_ocean_transition_code@@YA_NH@Z	same	same	same
 ?is_ready@t_player_panel@t_network_setup@@QBE_NXZ	-	-	same
 ?is_river_transition_code@@YA_NH@Z	same	same	same
-?is_taken@t_player_panel@t_network_setup@@QBE_NXZ	-	-	same
+?is_human@t_player_panel@t_network_setup@@QBE_NXZ	-	-	same
 ?is_triggered_by@t_sanctuary@@UBE_NABVt_creature_array@@@Z	same	same	same
 ?is_triggered_by@t_town@@UBE_NABVt_creature_array@@@Z	same	same	same
 ?is_valid@?$t_terrain_map_adapter@Vt_impl@t_battlefield_terrain_map@@@transition_calculator_details@@UBE_NABUt_map_point_2d@@@Z	same	same	same
@@ -19083,7 +19083,7 @@ function	1.0	1.1	2.2
 ?set_pressed@@YAXPAVt_button@@_N@Z	-	-	same
 ?set_ready@t_player_panel@t_network_setup@@QAEX_N@Z	-	-	offsets
 ?set_score@t_high_score_entry@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	offsets	offsets	offsets
-?set_taken@t_player_panel@t_network_setup@@QAEX_N@Z	-	-	offsets
+?set_human@t_player_panel@t_network_setup@@QAEX_N@Z	-	-	offsets
 ?set_team@t_player_panel@t_network_setup@@QAEXH@Z	-	-	same
 ?set_text@t_campaign_position_choice@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	same	same	same
 ?set_text@t_scroll_window@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	-	-	same

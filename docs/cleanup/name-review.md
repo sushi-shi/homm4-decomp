@@ -11,7 +11,7 @@ The game:
 <!-- names:start -->
 | Kind | All | Proven | Ours, with a hint | Ours, without | Of ours, judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| functions | 10,365 | 9,373 | 646 | 346 | 233 |
+| functions | 10,365 | 9,373 | 644 | 348 | 233 |
 | classes | 1,714 | 1,650 | 2 | 62 | 12 |
 | enumerations | 158 | 116 | 3 | 39 | 13 |
 | values of enumerations | 2,629 | 6 | 1,533 | 1,090 | 397 |

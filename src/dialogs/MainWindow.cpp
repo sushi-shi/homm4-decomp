@@ -201,6 +201,8 @@ void MainWindow::pressKey(KeyPress press)
             command(shortcut.command);
             return;
         }
+    if (m_contents)
+        m_contents->pressKey(press);
 }
 
 }

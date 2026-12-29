@@ -58,6 +58,14 @@ F3 and F2 move to the next and previous matches. The editor reads
 `Data/current.aop` or `Data/default.aop` and the expansion palettes
 `storm.aop` and `winds.aop` from the installation.
 
+Select an object and press Enter or double-click it to open its properties.
+Delete removes the selection. Change a town's name, owner, AI priority and
+garrison, or change an army's owner, AI priority, troops and patrol. Add a
+creature stack in a free slot or edit its quantity and backpack. You can also
+edit signs, spell scrolls, garrisons and the owner of other flagged objects.
+Cancel discards changes to the object and its contents. Undo reverts a
+committed edit in one step.
+
 With Forest and Mountain, choose a brush and size, use **Mark** or **Clear**
 to outline the area and press **Fill**. Press it again for a different
 arrangement. Undo reverts one fill at a time. Changing tools clears the
@@ -81,9 +89,8 @@ campaign. Save on an installed map asks where to write a copy. Writes finish
 in a separate file before replacing the destination. The editor reads earlier
 formats and saves in Complete's current format. Keep backups of valuable work.
 
-Commands whose handlers still need porting are disabled. The original
-editor's object property sheets and script and event editing
-are still in progress.
+Commands whose handlers still need porting are disabled. Hero editing, additional
+object property pages and script and event editing are still in progress.
 
 ## Check a build
 

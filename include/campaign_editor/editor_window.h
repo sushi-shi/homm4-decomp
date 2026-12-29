@@ -25,6 +25,7 @@ namespace editor
 	public:
 		explicit t_work_area(t_editor_window& window);
 		void onSize() override;
+		void onCancel() override { view.cancel_drag(); }
 		void list_documents(std::vector<std::unique_ptr<t_document>> const& documents, t_document* current);
 		void list_scenarios(t_document* document);
 

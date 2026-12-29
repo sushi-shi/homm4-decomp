@@ -20,6 +20,7 @@ namespace editor
 	};
 
 	std::optional<t_new_map> new_map_options(bool new_campaign);
+	void edit_object_properties(t_document& document, i32 id);
 	void edit_map_properties(t_document& document);
 	void edit_campaign_properties(t_document& document);
 }

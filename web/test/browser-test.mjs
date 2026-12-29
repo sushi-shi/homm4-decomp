@@ -462,9 +462,11 @@ async function editorTest(session, base, work, data) {
       });
       await sleep(160);
     };
+    if (modifiers & 1) await send('rawKeyDown', 'Alt', 'AltLeft', 18, 1);
     if (modifiers & 2) await send('rawKeyDown', 'Control', 'ControlLeft', 17, 2);
     await send('rawKeyDown', key, code, number, modifiers);
     await send('keyUp', key, code, number, modifiers);
+    if (modifiers & 1) await send('keyUp', 'Alt', 'AltLeft', 18, 0);
     if (modifiers & 2) await send('keyUp', 'Control', 'ControlLeft', 17, 0);
   };
   const wait = async (expression, label) => {
@@ -494,11 +496,6 @@ async function editorTest(session, base, work, data) {
   await wait('document.title.includes(" - Heroes IV Campaign Editor")', 'load a map');
   await sleep(1500);
   log('editor: ' + await session.evaluate('document.title'));
-  const map = await shot('map');
-  await key('g', 'KeyG', 71, 2);
-  await sleep(1200);
-  const grid = await shot('grid');
-  if (map === empty || grid === map) throw new Error('editor map did not change');
   const click = async (x, y) => {
     for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) {
       await session.send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' ? 'none' : 'left',
@@ -507,6 +504,37 @@ async function editorTest(session, base, work, data) {
     }
   };
   const canvas = await session.evaluate('document.getElementById("canvas").getBoundingClientRect().toJSON()');
+  const map = await shot('map');
+  // Sample the map only. A title, a blinking caret or a working overview
+  // used to conceal a black view until the first grid command.
+  const sample = async (image) => session.evaluate(`(async () => {
+    const bytes = Uint8Array.from(atob('${image}'), c => c.charCodeAt(0));
+    const bmp = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const context = new OffscreenCanvas(160, 110).getContext('2d');
+    context.drawImage(bmp, 0, 0, 160, 110);
+    bmp.close();
+    const data = context.getImageData(2, 12, 118, 88).data;
+    const pixels = [];
+    for (let i = 0; i < data.length; i += 4)
+      pixels.push((data[i] << 16) | (data[i + 1] << 8) | data[i + 2]);
+    return pixels;
+  })()`);
+  const drawn = await sample(map);
+  if (new Set(drawn).size < 100) throw new Error('editor did not draw the initial map');
+  const changes = (left, right) => left.filter((color, i) => color !== right[i]).length;
+  await key('Enter', 'Enter', 13, 1);
+  const properties = await shot('properties');
+  // Click on the Win / Loss tab. The browser reserves Ctrl+Tab.
+  await click(canvas.x + canvas.width / 2 - 150, canvas.y + canvas.height / 2 - 218);
+  const objectives = await shot('objectives');
+  const general = await sample(properties);
+  if (changes(drawn, general) < 500 || changes(general, await sample(objectives)) < 100)
+    throw new Error('editor did not switch map properties pages');
+  await key('Escape', 'Escape', 27);
+  await key('g', 'KeyG', 71, 2);
+  await sleep(1200);
+  const grid = await shot('grid');
+  if (map === empty || changes(drawn, await sample(grid)) < 500) throw new Error('editor map did not change');
   const dirty = 'document.title.includes(" * - ")';
   // A site's installed maps vary. Try a few tiles to find one that takes
   // dry grass. Painting the same ground twice makes no undo entry.
@@ -528,10 +556,11 @@ async function editorTest(session, base, work, data) {
     const folder = '/user/' + directory;
     const name = fs.readdir(folder).find(name => name.toLowerCase() === 'test.h4c');
     const bytes = fs.readFile(folder + '/' + name);
-    return [String.fromCharCode(...bytes.slice(0, 10)), bytes[10], bytes.length];
+    return [String.fromCharCode(...bytes.slice(0, 10)), bytes[10], bytes.length, bytes[14], bytes[24]];
   })()`);
   if (saved[0] !== 'H4CAMPAIGN' || saved[1] !== 22 || saved[2] <= 20)
     throw new Error('editor saved an invalid campaign');
+  if (saved[3] === 0 && saved[4] !== 11) throw new Error('editor changed the scenario gzip header');
   log('editor: painted a stroke, undid it, redid it and saved ' + saved[2] + ' bytes');
   // The leftmost toolbar button creates a new document.
   await click(canvas.x + 18, canvas.y + 42);
@@ -543,6 +572,19 @@ async function editorTest(session, base, work, data) {
   await sleep(1800);
   await shot('new-map');
   if (title === await session.evaluate('document.title')) throw new Error('editor did not create a new scenario');
+  // The new map is flat and empty. Pick the first town on the right,
+  // put it in the middle, open Properties and undo the placement.
+  await click(canvas.x + canvas.width - 206, canvas.y + 710);
+  await click(canvas.x + 450, canvas.y + 380);
+  await wait(dirty, 'place a town');
+  const town = await sample(await shot('town'));
+  await key('Enter', 'Enter', 13);
+  const page = await sample(await shot('town-properties'));
+  if (changes(town, page) < 500) throw new Error('editor did not open the town properties');
+  await key('Escape', 'Escape', 27);
+  await key('z', 'KeyZ', 90, 2);
+  await wait('!' + dirty, 'undo town placement');
+  log('editor: opened map properties, placed a town, inspected it and undid the placement');
   log('editor: opened a campaign, drew its grid and created a map');
 }
 

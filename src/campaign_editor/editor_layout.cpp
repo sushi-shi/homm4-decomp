@@ -58,6 +58,101 @@ namespace
 		{ Kind::Slider, IDC_ELEVATION_DISTANCE, { 3, 54, 94, 15 }, kTabStop, "Slider1" },
 	};
 
+	ControlTemplate const shrine_properties[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 7, 115, 8 }, kGroupStart, "%spells_label" },
+		{ Kind::List, IDC_SPELLS, { 7, 17, 115, 114 }, kSorted, "" },
+		{ Kind::PushButton, IDOK, { 129, 7, 50, 14 }, kDefault, "%ok_button" },
+		{ Kind::PushButton, IDCANCEL, { 129, 24, 50, 14 }, 0, "%cancel_button" },
+	};
+
+	ControlTemplate const ownable_properties[] = {
+		{ Kind::Text, IDC_PANE, { 7, 7, 91, 98 }, kGroupStart | kFrame, "" },
+		{ Kind::PushButton, IDOK, { 105, 7, 50, 14 }, kGroupStart | kDefault, "%ok_button" },
+		{ Kind::PushButton, IDCANCEL, { 105, 24, 50, 14 }, 0, "%cancel_button" },
+	};
+
+	ControlTemplate const town_properties[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 7, 55, 8 }, kGroupStart | kRightAligned, "%alignment_label" },
+		{ Kind::Text, IDC_ALIGNMENT, { 69, 7, 154, 8 }, kGroupStart, "" },
+		{ Kind::Text, IDC_STATIC, { 7, 20, 55, 8 }, kGroupStart | kRightAligned, "%owner_label" },
+		{ Kind::Combo, IDC_OWNER, { 69, 18, 90, 100 }, 0, "" },
+		{ Kind::Text, IDC_STATIC, { 7, 36, 55, 8 }, kGroupStart | kRightAligned, "%name_label" },
+		{ Kind::Edit, IDC_NAME, { 69, 33, 90, 14 }, 0, "" },
+		{ Kind::CheckBox, IDC_CUSTOM_TOWN_NAME, { 166, 35, 57, 10 }, kTabStop, "%custom_name" },
+		{ Kind::Group, IDC_STATIC, { 7, 50, 216, 107 }, 0, "%garrison_label" },
+		{ Kind::CheckBox, IDC_CUSTOM_TOWN_GARRISON, { 15, 61, 200, 10 }, kTabStop, "%custom_garrison" },
+		{ Kind::Text, IDC_PANE, { 15, 73, 200, 77 }, kGroupStart | kFrame, "" },
+		{ Kind::CheckBox, IDC_LINK_TOWN_TO_PLAYER, { 10, 165, 210, 10 }, kTabStop, "%link_to_player" },
+		{ Kind::Combo, IDC_LINK_PLAYER_COLOR, { 20, 175, 145, 70 }, 0, "" },
+	};
+
+	ControlTemplate const select_spell[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 7, 115, 8 }, kGroupStart, "%spells_label" },
+		{ Kind::List, IDC_SPELLS, { 7, 17, 115, 101 }, kSorted, "" },
+		{ Kind::PushButton, IDOK, { 129, 7, 50, 14 }, kDefault, "%ok_button" },
+		{ Kind::PushButton, IDCANCEL, { 129, 24, 50, 14 }, 0, "%cancel_button" },
+	};
+
+	ControlTemplate const create_artifact[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 7, 115, 8 }, kGroupStart, "%artifacts_label" },
+		{ Kind::List, IDC_ARTIFACT_LIST, { 7, 17, 115, 101 }, kSorted, "" },
+		{ Kind::PushButton, IDOK, { 129, 7, 50, 14 }, kDefault, "%ok_button" },
+		{ Kind::PushButton, IDCANCEL, { 129, 24, 50, 14 }, 0, "%cancel_button" },
+		{ Kind::Text, IDC_CREATE_ARTIFACT_AMOUNT_LABEL, { 10, 125, 15, 10 }, kGroupStart, "%amount_label" },
+		{ Kind::Edit, IDC_CREATE_ARTIFACT_AMOUNT, { 30, 125, 50, 12 }, kDigits, "" },
+	};
+
+	ControlTemplate const creature_stack_properties[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 9, 50, 8 }, kGroupStart | kRightAligned, "%type_label" },
+		{ Kind::Combo, IDC_CREATURE_TYPE, { 64, 7, 119, 96 }, kSorted, "" },
+		{ Kind::Text, IDC_STATIC, { 7, 25, 50, 8 }, kGroupStart | kRightAligned, "%quantity_label" },
+		{ Kind::Edit, IDC_CREATURE_QUANTITY, { 64, 22, 40, 14 }, kDigits, "" },
+		{ Kind::Spin, IDC_CREATURE_QUANTITY_SPIN, { 95, 22, 9, 14 }, kInsideEdit, "Spin1" },
+		{ Kind::CheckBox, IDC_CREATURE_CUSTOM_QUANTITY, { 108, 24, 75, 10 }, kTabStop, "%custom_quantity" },
+		{ Kind::Group, IDC_STATIC, { 7, 39, 176, 98 }, 0, "%artifacts_label" },
+		{ Kind::Text, IDC_PANE, { 15, 51, 160, 78 }, kGroupStart | kFrame, "" },
+		{ Kind::PushButton, IDOK, { 190, 7, 50, 14 }, kDefault, "%ok_button" },
+		{ Kind::PushButton, IDCANCEL, { 190, 24, 50, 14 }, 0, "%cancel_button" },
+	};
+
+	ControlTemplate const artifact_backpack[] = {
+		{ Kind::List, IDC_ARTIFACT_LIST, { 0, 0, 160, 60 }, 0, "" },
+		{ Kind::PushButton, IDC_NEW_BUTTON, { 0, 64, 50, 14 }, 0, "%new_button" },
+		{ Kind::PushButton, IDC_REMOVE_BUTTON, { 55, 64, 50, 14 }, 0, "%remove_button" },
+		{ Kind::PushButton, IDC_REMOVE_ALL_BUTTON, { 110, 64, 50, 14 }, 0, "%remove_all_button" },
+	};
+
+	ControlTemplate const army_troops[] = {
+		{ Kind::List, IDC_ARMY_TROOPS_LIST, { 0, 0, 216, 59 }, 0, "" },
+		{ Kind::PushButton, IDC_NEW_EDIT_BUTTON, { 28, 62, 50, 14 }, 0, "%new_edit_button" },
+		{ Kind::PushButton, IDC_REMOVE_BUTTON, { 83, 62, 50, 14 }, 0, "%remove_button" },
+		{ Kind::PushButton, IDC_REMOVE_ALL_BUTTON, { 138, 62, 50, 14 }, 0, "%remove_all_button" },
+	};
+
+	ControlTemplate const army_properties[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 9, 65, 8 }, kGroupStart, "%owner_label" },
+		{ Kind::Combo, IDC_OWNER, { 79, 7, 90, 100 }, 0, "" },
+		{ Kind::Text, IDC_STATIC, { 7, 24, 65, 8 }, kGroupStart, "%ship_alignment_label" },
+		{ Kind::Combo, IDC_BOAT_TYPE, { 79, 22, 90, 100 }, 0, "" },
+		{ Kind::Text, IDC_PANE, { 7, 41, 216, 77 }, kGroupStart | kFrame, "" },
+		{ Kind::Text, IDC_ARMY_PATROL_INFO_PANE, { 7, 122, 216, 67 }, kGroupStart | kFrame, "" },
+		{ Kind::CheckBox, IDC_ADD_START_CREATURES, { 15, 195, 135, 10 }, kTabStop, "%give_starting_troops_label" },
+	};
+
+	ControlTemplate const sign_properties[] = {
+		{ Kind::PushButton, IDOK, { 64, 231, 50, 14 }, kDefault, "%ok_button" },
+		{ Kind::PushButton, IDCANCEL, { 130, 231, 50, 14 }, 0, "%cancel_button" },
+		{ Kind::Edit, IDC_MESSAGE, { 15, 25, 215, 186 }, kLines | kEnterIsText, "" },
+		{ Kind::Text, IDC_STATIC, { 15, 10, 215, 10 }, kGroupStart, "%message_label" },
+	};
+
+	ControlTemplate const town_troops[] = {
+		{ Kind::List, IDC_ARMY_TROOPS_LIST, { 0, 0, 200, 59 }, 0, "" },
+		{ Kind::PushButton, IDC_NEW_EDIT_BUTTON, { 20, 62, 50, 14 }, 0, "%new_edit_button" },
+		{ Kind::PushButton, IDC_REMOVE_BUTTON, { 75, 62, 50, 14 }, 0, "%remove_button" },
+		{ Kind::PushButton, IDC_REMOVE_ALL_BUTTON, { 130, 62, 50, 14 }, 0, "%remove_all_button" },
+	};
+
 	ControlTemplate const map_properties_general[] = {
 		{ Kind::Text, IDC_STATIC, { 7, 2, 225, 8 }, kGroupStart, "%map_name_label" },
 		{ Kind::Edit, IDC_NAME, { 7, 12, 225, 15 }, 0, "" },
@@ -72,6 +167,21 @@ namespace
 		{ Kind::Text, IDC_STATIC, { 7, 134, 225, 8 }, kGroupStart, "%carryover_description_label" },
 		{ Kind::Edit, IDC_CARRYOVER_DESCRIPTION, { 7, 144, 225, 50 }, kLines | kEnterIsText, "" },
 		{ Kind::CheckBox, IDC_MULTIPLAYER, { 7, 195, 220, 10 }, kTabStop, "%intended_for_multiplayer" },
+	};
+
+	ControlTemplate const ownable_owner[] = {
+		{ Kind::Group, IDC_STATIC, { 0, 0, 91, 98 }, kGroupStart, "%owner_label" },
+		{ Kind::RadioButton, IDC_OWNER_NO_PLAYER, { 8, 10, 75, 10 }, kGroupStart, "%no_player" },
+		{ Kind::RadioButton, IDC_OWNER_RED, { 8, 22, 75, 8 }, 0, "" },
+		{ Kind::RadioButton, IDC_OWNER_BLUE, { 8, 34, 75, 8 }, 0, "" },
+		{ Kind::RadioButton, IDC_OWNER_GREEN, { 8, 46, 75, 8 }, 0, "" },
+		{ Kind::RadioButton, IDC_OWNER_ORANGE, { 8, 58, 75, 8 }, 0, "" },
+		{ Kind::RadioButton, IDC_OWNER_PURPLE, { 8, 70, 75, 8 }, 0, "" },
+		{ Kind::RadioButton, IDC_OWNER_TEAL, { 8, 82, 75, 8 }, 0, "" },
+	};
+
+	ControlTemplate const ownable_scriptable_general[] = {
+		{ Kind::Text, IDC_PANE, { 7, 7, 216, 132 }, kGroupStart | kFrame, "" },
 	};
 
 	ControlTemplate const map_properties_player[] = {
@@ -145,6 +255,39 @@ namespace
 		{ Kind::RadioButton, IDC_PLAYER_6_TEAM_5, { 145, 150, 8, 10 }, 0, "" },
 	};
 
+	ControlTemplate const patrol_info[] = {
+		{ Kind::Group, IDC_STATIC, { 0, 0, 216, 67 }, 0, "%patrol_label" },
+		{ Kind::CheckBox, IDC_CUSTOM_PATROL, { 8, 10, 200, 10 }, kTabStop, "%custom_patrol" },
+		{ Kind::Text, IDC_PATROL_TYPE_LABEL, { 8, 26, 37, 8 }, kGroupStart | kRightAligned, "%patrol_type" },
+		{ Kind::RadioButton, IDC_PATROL_GUARD, { 52, 24, 50, 10 }, kGroupStart, "%guard" },
+		{ Kind::RadioButton, IDC_PATROL_WANDER, { 102, 24, 106, 10 }, 0, "%wander" },
+		{ Kind::Text, IDC_PATROL_RADIUS_LABEL, { 8, 45, 37, 8 }, kGroupStart | kRightAligned, "%patrol_radius" },
+		{ Kind::Slider, IDC_PATROL_RADIUS_SLIDER, { 52, 39, 116, 15 }, kTabStop, "Slider1" },
+		{ Kind::Text, IDC_PATROL_RADIUS, { 168, 42, 40, 8 }, kGroupStart, "radius" },
+		{ Kind::Text, IDC_PATROL_MIN_RADIUS, { 52, 53, 58, 8 }, kGroupStart, "min radius" },
+		{ Kind::Text, IDC_PATROL_MAX_RADIUS, { 110, 53, 58, 8 }, kGroupStart | kRightAligned, "max radius" },
+	};
+
+	ControlTemplate const garrison_properties[] = {
+		{ Kind::CheckBox, IDC_CUSTOM_GARRISON, { 5, 10, 85, 10 }, kTabStop, "%custom_label" },
+		{ Kind::Text, IDC_PANE, { 5, 20, 216, 77 }, kGroupStart | kFrame, "" },
+	};
+
+	ControlTemplate const garrison_troops[] = {
+		{ Kind::List, IDC_ARMY_TROOPS_LIST, { 0, 0, 200, 59 }, 0, "" },
+		{ Kind::PushButton, IDC_NEW_EDIT_BUTTON, { 20, 62, 50, 14 }, 0, "%new_edit_button" },
+		{ Kind::PushButton, IDC_REMOVE_BUTTON, { 75, 62, 50, 14 }, 0, "%remove_button" },
+		{ Kind::PushButton, IDC_REMOVE_ALL_BUTTON, { 130, 62, 50, 14 }, 0, "%remove_all_button" },
+	};
+
+	ControlTemplate const ownable_garrison_properties[] = {
+		{ Kind::Text, IDC_STATIC, { 5, 5, 50, 10 }, kGroupStart, "%owner_label" },
+		{ Kind::Combo, IDC_OWNER, { 55, 5, 85, 85 }, 0, "" },
+		{ Kind::CheckBox, IDC_CUSTOM_GARRISON, { 5, 30, 85, 10 }, kTabStop, "%custom_label" },
+		{ Kind::Text, IDC_PANE, { 5, 40, 216, 77 }, kGroupStart | kFrame, "" },
+		{ Kind::CheckBox, IDC_CAN_REMOVE_GARRISON, { 5, 125, 200, 10 }, kTabStop, "%can_remove_label" },
+	};
+
 	ControlTemplate const map_properties_winloss[] = {
 		{ Kind::CheckBox, IDC_STANDARD_VICTORY, { 7, 7, 225, 10 }, kTabStop, "%enable_standard_victory_checkbox" },
 		{ Kind::CheckBox, IDC_CUSTOM_VICTORY, { 7, 19, 225, 10 }, kTabStop, "%victory_customize_checkbox" },
@@ -163,6 +306,11 @@ namespace
 		{ Kind::CheckBox, IDC_NEW_MAP_TWO_LEVEL, { 7, 50, 143, 10 }, kGroupStart | kTabStop, "%two_level" },
 		{ Kind::PushButton, IDOK, { 157, 7, 50, 14 }, kDefault, "%ok_button" },
 		{ Kind::PushButton, IDCANCEL, { 157, 24, 50, 14 }, 0, "%cancel_button" },
+	};
+
+	ControlTemplate const ai_data_property_page[] = {
+		{ Kind::Text, IDC_STATIC, { 10, 5, 85, 10 }, kGroupStart, "%ai_importance_label" },
+		{ Kind::Combo, IDC_AI_IMPORTANCE, { 15, 15, 135, 60 }, 0, "" },
 	};
 
 	ControlTemplate const campaign_properties_name[] = {
@@ -188,11 +336,29 @@ namespace
 		{ IDD_NEW_CAMPAIGN, "new_campaign", 214, 111, 0, "%title", new_campaign },
 		{ IDD_TERRAIN_TOOL, "terrain_tool", 100, 87, kInside, "", terrain_tool },
 		{ IDD_ELEVATION_TOOL, "elevation_tool", 100, 87, kInside, "", elevation_tool },
+		{ IDD_SHRINE_PROPERTIES, "shrine_properties", 186, 138, 0, "%title", shrine_properties },
+		{ IDD_OWNABLE_PROPERTIES, "ownable_properties", 162, 111, 0, "%title", ownable_properties },
+		{ IDD_TOWN_PROPERTIES, "town_properties_general", 230, 202, 0, "%title", town_properties },
+		{ IDD_SELECT_SPELL, "select_spell", 186, 125, 0, "%title", select_spell },
+		{ IDD_CREATE_ARTIFACT, "create_artifact", 186, 147, 0, "%title", create_artifact },
+		{ IDD_CREATURE_STACK_PROPERTIES, "creature_stack_properties", 247, 143, 0, "%title", creature_stack_properties },
+		{ IDD_ARTIFACT_BACKPACK, "artifact_backpack", 160, 78, kInside, "", artifact_backpack },
+		{ IDD_ARMY_TROOPS, "army_troops", 216, 77, kInside, "", army_troops },
+		{ IDD_ARMY_PROPERTIES, "army_properties_general", 230, 212, 0, "%title", army_properties },
+		{ IDD_SIGN_PROPERTIES, "sign_properties", 245, 252, 0, "%title", sign_properties },
+		{ IDD_TOWN_TROOPS, "army_troops", 200, 77, kInside, "", town_troops },
 		{ IDD_MAP_PROPERTIES_GENERAL, "map_properties_general", 239, 206, 0, "%title", map_properties_general },
+		{ IDD_OWNABLE_OWNER, "ownable_owner", 91, 98, kInside, "", ownable_owner },
+		{ IDD_OWNABLE_SCRIPTABLE_GENERAL, "ownable_scriptable_properties_general", 230, 146, 0, "%title", ownable_scriptable_general },
 		{ IDD_MAP_PROPERTIES_PLAYER, "map_properties_player", 199, 207, 0, "%title", map_properties_player },
 		{ IDD_MAP_PROPERTIES_TEAMS, "map_properties_teams", 179, 177, 0, "%title", map_properties_teams },
+		{ IDD_PATROL_INFO, "patrol_info_pane", 216, 67, kInside, "", patrol_info },
+		{ IDD_GARRISON_PROPERTIES, "garrisoned_properties_garrison", 230, 107, 0, "%title", garrison_properties },
+		{ IDD_GARRISON_TROOPS, "army_troops", 200, 77, kInside, "", garrison_troops },
+		{ IDD_OWNABLE_GARRISON_PROPERTIES, "ownable_garrisoned_properties_general", 230, 147, 0, "%title", ownable_garrison_properties },
 		{ IDD_MAP_PROPERTIES_WINLOSS, "map_properties_winloss", 239, 206, 0, "%title", map_properties_winloss },
 		{ IDD_NEW_MAP, "new_map", 214, 68, 0, "%title", new_map },
+		{ IDD_AI_DATA_PROPERTY_PAGE, "properties_ai_importance", 169, 52, 0, "%title", ai_data_property_page },
 		{ IDD_CAMPAIGN_PROPERTIES_NAME, "campaign_properties_name", 307, 201, 0, "%title", campaign_properties_name },
 		{ IDD_OBSTACLE_TOOL, "obstacle_tool", 100, 71, kInside, "", obstacle_tool },
 	};
@@ -320,6 +486,7 @@ namespace
 	};
 
 	ShortcutTemplate const keys[] = {
+		{ { Key::Delete, 0 }, ID_EDIT_DELETE },
 		{ { Key(65), kControl }, ID_VIEW_ANIMATION },
 		{ { Key(66), kControl | kAlt }, ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD },
 		{ { Key(67), kControl }, ID_EDIT_COPY },

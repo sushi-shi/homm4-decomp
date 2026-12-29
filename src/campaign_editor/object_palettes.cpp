@@ -26,7 +26,7 @@ namespace
 	// copy. Keep the shadow and the aspect ratio, even for tall buildings.
 	void thumbnail(t_editor_adv_object const& object, t_memory_bitmap<u16>& grid, i32 x, i32 y, i32 side, bool selected)
 	{
-		auto bounds = object.get_rect();
+		auto bounds = get_extent(object.get_rect(0), object.get_shadow_rect(0));
 		i32 width = bounds.width();
 		i32 height = bounds.height();
 		i32 size = std::max({ side, width, height });

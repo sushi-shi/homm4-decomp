@@ -17,7 +17,11 @@
 #include "dialogs/Script.h"
 #include "dialogs/WindowPainter.h"
 #include "editor_layout.h"
+#include "editor_army.h"
+#include "editor_army_troops.h"
+#include "editor_creature_stack.h"
 #include "editor_resources.h"
+#include "editor_town.h"
 #include "editor_window.h"
 #include "map_size.h"
 #include "platform/file.h"
@@ -167,6 +171,99 @@ namespace
 		check(!doc.map().get_player_count(), "Undo left players without towns.");
 	}
 
+	void exercise_town(editor::t_editor_window& window, Script& player, i32 id)
+	{
+		auto& view = window.view();
+		auto& doc = *window.current();
+		auto check_town = [&]() -> t_editor_town_base const& {
+			auto const& map = doc.map();
+
+			return dynamic_cast<t_editor_town_base const&>(map.get_editor_object(id));
+		};
+		auto name = check_town().get_given_name();
+		auto owner = check_town().get_owner();
+
+		player.then([](Dialog& dialog) {
+			auto& page = tab(dialog, IDD_TOWN_PROPERTIES);
+
+			choose(page, IDC_OWNER, 1);
+			if (!page.get<Button>(IDC_CUSTOM_TOWN_NAME).check())
+				press(page, IDC_CUSTOM_TOWN_NAME);
+			type(page, IDC_NAME, "The north gate");
+			if (!page.get<Button>(IDC_CUSTOM_TOWN_GARRISON).check())
+				press(page, IDC_CUSTOM_TOWN_GARRISON);
+			auto& troops = page.get<Dialog>(IDD_TOWN_TROOPS);
+
+			choose(troops, IDC_ARMY_TROOPS_LIST, 2);
+			press(troops, IDC_NEW_EDIT_BUTTON);
+			auto& ai = tab(dialog, IDD_AI_DATA_PROPERTY_PAGE);
+
+			choose(ai, IDC_AI_IMPORTANCE, k_ai_importance_high);
+			press(dialog, IDOK);
+		});
+		player.then([](Dialog& dialog) {
+			check(dialog.id() == IDD_CREATURE_STACK_PROPERTIES, "No creature dialog.");
+			choose(dialog, IDC_CREATURE_TYPE, 2);
+			press(dialog, IDC_CREATURE_CUSTOM_QUANTITY);
+			type(dialog, IDC_CREATURE_QUANTITY, "38");
+			press(dialog.get<Dialog>(IDD_ARTIFACT_BACKPACK), IDC_NEW_BUTTON);
+			press(dialog, IDOK);
+		});
+		player.then([](Dialog& dialog) {
+			auto& list = dialog.get<List>(IDC_ARTIFACT_LIST);
+
+			check(list.count() > 0, "Empty artifact list.");
+			choose(dialog, IDC_ARTIFACT_LIST, list.itemWith(k_artifact_adamantine_armor));
+			press(dialog, IDOK);
+		});
+		check(window.command(ID_EDIT_PROPERTIES), "The town properties command failed.");
+		auto const& town = check_town();
+
+		check(town.get_given_name() == "The north gate" && town.get_owner() == k_player_red &&
+		      town.get_ai_importance() == k_ai_importance_high, "The town did not keep its name, owner and priority.");
+		check(town.get_garrison(), "No custom garrison.");
+		auto stack = dynamic_cast<t_editor_creature_stack const*>(town.get_garrison()->get_stack(2));
+
+		check(stack && stack->get_count() == 38 && stack->get_artifact_count() == 1, "The garrison changed.");
+		check(doc.map().is_player_present(k_player_red), "A player was not added for the town.");
+		player.then([](Dialog& dialog) {
+			auto& page = tab(dialog, IDD_TOWN_PROPERTIES);
+
+			type(page, IDC_NAME, "Cancelled");
+			press(dialog, IDCANCEL);
+		});
+		Desktop::current().pressKey({ Key::Enter, 0 });
+		check(check_town().get_given_name() == "The north gate", "Cancel renamed a town.");
+		check(window.command(ID_EDIT_UNDO) && check_town().get_given_name() == name && check_town().get_owner() == owner,
+		      "Undo did not restore the town.");
+		view.select(id);
+	}
+
+	void exercise_army(editor::t_editor_window& window, Script& player, t_level_map_point_2d pos)
+	{
+		auto& doc = *window.current();
+		i32 id = editor::place_object(doc, std::make_unique<t_editor_army>(), pos);
+
+		window.view().select(id);
+		player.then([](Dialog& dialog) {
+			auto& page = tab(dialog, IDD_ARMY_PROPERTIES);
+			auto& patrol = page.get<Dialog>(IDD_PATROL_INFO);
+
+			press(patrol, IDC_CUSTOM_PATROL);
+			press(patrol, IDC_PATROL_WANDER);
+			patrol.get<Gauge>(IDC_PATROL_RADIUS_SLIDER).slide(11);
+			press(dialog, IDOK);
+		});
+		check(window.command(ID_EDIT_PROPERTIES), "No army properties.");
+		auto const& map = doc.map();
+		auto const& army = dynamic_cast<t_editor_army const&>(map.get_editor_object(id));
+		auto* patrol = army.get_patrol_info();
+
+		check(patrol && patrol->get_type() == t_editor_patrol_info::k_type_wander && patrol->get_radius() == 11,
+		      "Patrol settings did not reach the army.");
+		check(window.command(ID_EDIT_UNDO) && window.command(ID_EDIT_UNDO), "Unable to undo the army.");
+	}
+
 	void exercise_palettes(editor::t_editor_window& window, Script& player, t_level_map_point_2d pos)
 	{
 		t_adv_object_palette_metagroup palettes;
@@ -198,6 +295,7 @@ namespace
 		std::cout << objects << " objects\n";
 		check(first && objects, "There are no objects for the editor.");
 		exercise_players(window, player, *first, pos);
+		exercise_army(window, player, pos);
 		auto name = first->get_name();
 		std::cout << "Placing " << name << '\n';
 		i32 id = editor::place_object(doc, std::move(first), pos);
@@ -229,6 +327,7 @@ namespace
 		i32 picked = view.selected();
 
 		check(picked != -1 && doc.map().get_editor_object(picked).get_name() == name, "Wrong object dropped.");
+		exercise_town(window, player, picked);
 		check(window.command(ID_EDIT_COPY) && window.command(ID_EDIT_PASTE), "Copy and paste failed.");
 		check(view.selected() != picked && view.selected() >= 0, "Paste did not create an object.");
 		auto pasted = view.selected();
@@ -236,6 +335,9 @@ namespace
 		check(window.command(ID_EDIT_FIND_SELECTED_TYPE) && view.selected() == picked, "Find did not wrap to the first match.");
 		check(window.command(ID_EDIT_FIND_PREVIOUS) && view.selected() == pasted, "Find Previous did not wrap.");
 		check(window.command(ID_EDIT_FIND_NEXT) && view.selected() == picked, "Find Next missed a matching object.");
+		Desktop::current().pressKey({ Key::Delete, 0 });
+		check(view.selected() == -1 && window.command(ID_EDIT_UNDO), "Could not delete the selection with the keyboard.");
+		view.select(picked);
 		check(window.command(ID_EDIT_CUT) && view.selected() == -1, "Cut left an active selection.");
 		check(window.command(ID_EDIT_UNDO) && window.command(ID_EDIT_UNDO) && window.command(ID_EDIT_UNDO),
 		      "Couldn't undo cut, paste and placement.");
@@ -420,6 +522,22 @@ namespace
 		window.command(ID_VIEW_TILE_GRID);
 		desktop.refresh();
 		check(painter->savePicture(platform::file_to_write("editor-map.png")), "Could not capture the map.");
+		auto& grid = dynamic_cast<editor::t_work_area&>(*window.contents()).palettes.grid;
+
+		grid.movePointer({ 20, 20 }, true);
+		grid.pressButton(MouseButton::Left);
+		grid.releaseButton(MouseButton::Left);
+		check(view.holding(), "No object attached to the pointer for preview.");
+		for (i32 y = 0; y < area.height && !view.drop_allowed(); y += 24)
+			for (i32 x = 0; x < area.width && !view.drop_allowed(); x += 24)
+				view.movePointer({ x, y }, true);
+		if (view.drop_allowed())
+		{
+			desktop.refresh();
+			check(painter->savePicture(platform::file_to_write("editor-preview.png")), "Could not capture the preview.");
+		}
+		view.cancel_drag();
+		grid.clear_selection();
 		window.command(ID_VIEW_PASSABILITY);
 		desktop.refresh();
 		check(!window.hasChanges(), "Changing the view marked an installed map as changed.");

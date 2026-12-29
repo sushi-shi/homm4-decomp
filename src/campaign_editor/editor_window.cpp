@@ -128,7 +128,7 @@ namespace editor
 		                ID_CAMPAIGN_MOVE_SCENARIO_FORWARD, ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD, ID_CAMPAIGN_ADD_SECOND_LEVEL,
 		                ID_VIEW_TOOL_OPTIONS, ID_TOOLS_ELEVATION_TOOL, ID_TOOLS_TERRAIN_TOOL, ID_TOOLS_ROAD_TOOL,
 		                ID_TOOLS_ROCK_TERRAIN_TOOL, ID_TOOLS_FOREST_MOUNTAIN_TOOL,
-		                ID_TOOLS_ERASER, ID_EDIT_DELETE, ID_TOOLS_SELECTION_TOOL, ID_NEXT_PANE, ID_PREV_PANE,
+		                ID_TOOLS_ERASER, ID_EDIT_DELETE, ID_EDIT_PROPERTIES, ID_TOOLS_SELECTION_TOOL, ID_NEXT_PANE, ID_PREV_PANE,
 		                ID_EDIT_CUT, ID_EDIT_COPY, ID_EDIT_PASTE, ID_VIEW_OBJECT_PALETTES, ID_TOOLS_PLAYER,
 		                ID_EDIT_FIND_OBJECT_TYPE, ID_EDIT_FIND_SELECTED_TYPE, ID_EDIT_FIND_NEXT, ID_EDIT_FIND_PREVIOUS,
 		                ID_FILE_IMPORT_TEXT, ID_FILE_EXPORT_TEXT };
@@ -148,6 +148,10 @@ namespace editor
 			onStates(id, id, &t_editor_window::update);
 		}
 		view().indicate = [this] { indicate(); };
+		view().inspect = [this] {
+			if (m_area.tool() == ID_TOOLS_SELECTION_TOOL && !view().holding())
+				command(ID_EDIT_PROPERTIES);
+		};
 		view().press_left = [this](u32 modifiers) {
 			if (m_area.tool() == ID_TOOLS_SELECTION_TOOL)
 				begin_drag(modifiers);
@@ -314,7 +318,7 @@ namespace editor
 		bar.setText(2, "");
 		if (!m_document)
 			return;
-		auto& map = m_document->map();
+		auto const& map = std::as_const(m_document->map());
 		i32 id = view().object_at_pointer();
 
 		if (id == -1)
@@ -744,6 +748,10 @@ namespace editor
 			edit_map_properties(*m_document);
 			update_lists();
 			break;
+		case ID_EDIT_PROPERTIES:
+			edit_object_properties(*m_document, view().selected());
+			update_lists();
+			break;
 		case ID_EDIT_CUT:
 		case ID_EDIT_DELETE:
 		{
@@ -828,6 +836,7 @@ namespace editor
 		case ID_EDIT_FIND_SELECTED_TYPE:
 		case ID_EDIT_CUT:
 		case ID_EDIT_COPY:
+		case ID_EDIT_PROPERTIES:
 		case ID_EDIT_DELETE: state.enabled = doc && view().selected() != -1; break;
 		case ID_VIEW_TOOL_OPTIONS: state.checked = m_area.shows_options(); break;
 		case ID_TOOLS_FOREST_MOUNTAIN_TOOL:

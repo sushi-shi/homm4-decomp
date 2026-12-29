@@ -89,7 +89,12 @@ namespace editor
 
 		pos.x = std::clamp(pos.x, 0, limit.x);
 		pos.y = std::clamp(pos.y, -k_max_tile_height, limit.y);
-		m_renderer->move_view(pos, size);
+		// Resizing rebuilds the dirty list. A panel layout pass between
+		// opening a map and the first paint must leave that list intact.
+		if (size == m_renderer->get_view_size())
+			m_renderer->move_view(pos);
+		else
+			m_renderer->move_view(pos, size);
 		track_brush();
 	}
 
@@ -498,6 +503,10 @@ namespace editor
 
 		switch (press.key)
 		{
+		case dialogs::Key::Enter:
+			if (m_selection != -1 && inspect)
+				inspect();
+			return true;
 		case dialogs::Key::Left: pos.x -= k_tile_size.x; break;
 		case dialogs::Key::Right: pos.x += k_tile_size.x; break;
 		case dialogs::Key::Up: pos.y -= k_tile_size.y; break;

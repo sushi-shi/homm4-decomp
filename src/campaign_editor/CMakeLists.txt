@@ -221,7 +221,9 @@ add_library(CampaignWindow OBJECT
   editor_layout.cpp
   editor_window.cpp
   map_view.cpp
+  inventory.cpp
   object_palettes.cpp
+  object_properties.cpp
   properties.cpp
   work_area.cpp)
 heroes4_game(CampaignWindow)

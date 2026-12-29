@@ -126,7 +126,7 @@ enum t_wall_bonus
 // What a missile meets on its way to a target. get_ranged_target finds it, and get_range_factor
 // halves the effect for the second.
 //
-// Evidence: the names of the type and of its values are ours.
+// Evidence: only the type has a known name.
 enum t_ranged_result
 {
 	k_ranged_result_clear,

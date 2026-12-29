@@ -124,7 +124,7 @@ float const k_ai_town_value = 1000000;
 DATA_AT(0x00995d18)
 double const k_weekly_interest = 0.1;
 DATA_AT(0x00acffe8)
-double const k_daily_interest = pow(1.0 + k_weekly_interest, 1.0 / 7.0) - 1.0;
+double const k_daily_interest = pow(1.0 + k_weekly_interest, 1.0 / k_days_in_week) - 1.0;
 
 // The part of their spell points that a visit gives back to the heroes, in percent, by the
 // level of the mage guild.

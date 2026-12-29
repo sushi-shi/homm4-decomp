@@ -3094,7 +3094,7 @@ VA(0x004d8910, 0x335)
 void t_adventure_map::process_new_day()
 {
 	m_day++;
-	if (m_day % 28 == 0)
+	if (m_day % k_days_in_month == 0)
 		do_new_month();
 
 	int id = m_first_object_id;
@@ -3232,7 +3232,7 @@ void t_adventure_map::choose_next_month_creature()
 	else
 		points = &m_respawn_points;
 
-	int                                  day = (m_day / 28 + 1) * 28;
+	int                                  day = (m_day / k_days_in_month + 1) * k_days_in_month;
 	std::list<t_respawn_point>::iterator point;
 
 	for (point = points->begin(); point != points->end(); point++)
@@ -3322,7 +3322,7 @@ void t_adventure_map::choose_next_month_creature()
 				{
 					if (creature_counts[creature] * 4 < group_counts[group])
 						continue;
-					if (traits.level > 2 && day <= 28)
+					if (traits.level > 2 && day <= k_days_in_month)
 						continue;
 				}
 				else if (creature_counts[creature] == 0)

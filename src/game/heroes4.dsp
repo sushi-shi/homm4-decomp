@@ -3521,6 +3521,10 @@ SOURCE=..\..\include\game\cached_ptr.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\calendar.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\campaign_file.h
 # End Source File
 # Begin Source File

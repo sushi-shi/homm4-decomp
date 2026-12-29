@@ -2364,7 +2364,7 @@ void t_adventure_frame::start_human_turn()
 		select_first_item();
 		update();
 		refresh_path();
-		if (m_map->get_day() != 0 && m_map->get_day() % 28 == 0)
+		if (m_map->get_day() != 0 && m_map->get_day() % k_days_in_month == 0)
 		{
 			std::string text
 				= replace_keywords(k_new_month_message, "%creature", get_traits(m_map->get_previous_month_creature()).name);

@@ -24,6 +24,7 @@
 #include "artifact_ai_importance_map.h"
 #include "artifact_set.h"
 #include "bool_array.h"
+#include "calendar.h"
 #include "campaign_file_ref.h"
 #include "caravan_set.h"
 #include "counted_object.h"
@@ -101,8 +102,6 @@ enum t_increase_visibility_type
 	k_increase_visibility_land, // only the land
 	k_increase_visibility_water // only the water
 };
-
-int const k_days_in_week = 7;
 
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
 {

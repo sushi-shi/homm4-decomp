@@ -761,3 +761,10 @@ warning of clang:sometimes-uninitialized	src/game/town.cpp	else if (has(k_buildi
 warning of clang:conditional-uninitialized	src/game/town_window.cpp	handler->increment_maximum(interface_cache->get_load_cost());	Never happens: the game has these three resolutions.
 warning of clang:conditional-uninitialized	src/game/town_window.cpp	if (in_backpack)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/town_window.cpp	holder->remove_backpack(slot);	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+enum kept as int:result	src/game/artifact_properties.cpp	return get_properties(artifact).expansion;	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int:result	src/game/version.cpp	return k_winds_of_war;	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int:assignment	src/game/creature_traits.cpp	*.expansion = k_*;	The numbers of the expansions are ints by the code: include/game/expansion_version.h.
+enum kept as int:assignment	src/game/image_sequence.cpp	m_sequence_type = k_sequence_*;	An unsigned short in the file and, by its name in the debug build, in get_sequence_type.
+placeholder	include/game/adventure_path.h	*k_army_path_unknown_*	No place of the game gives it or asks for it; only the numbers of the others show that it was there.
+placeholder	include/game/combat_context.h	*k_combat_context_unknown_2*	Only the reader of a saved combat knows the number, and refuses it.
+placeholder	include/game/path_search_type.h	*k_path_search_unknown_*	The head of the file says who sets it and what was tried.

@@ -131,12 +131,12 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 		file_button.button->set_released_image(window);
 
 		window = new t_window(name_rect, k_invisible, file_button.button);
-		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), 8, name_rect, window);
+		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), k_selection_opacity, name_rect, window);
 		file_button.selected_name = new t_text_window(get_font(name_rect.height()), name_rect - name_rect.top_left(),
 		                                              blend_window, "", t_pixel_24(255, 255, 255));
 		file_button.selected_name->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 		set_help(file_button.selected_name, menu_help, "load_game");
-		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), 8, time_rect, window);
+		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), k_selection_opacity, time_rect, window);
 		file_button.selected_time = new t_text_window(get_font(time_rect.height()), time_rect - time_rect.top_left(),
 		                                              blend_window, "", t_pixel_24(255, 255, 255));
 		file_button.selected_time->set_drop_shadow(true, t_pixel_24(0, 0, 0));

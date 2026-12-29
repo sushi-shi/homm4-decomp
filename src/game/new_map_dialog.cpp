@@ -474,7 +474,7 @@ void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group
 
 	t_screen_rect name_rect(name_x, 0, width - 8, rect.height());
 
-	t_window* window = new t_blend_window(t_pixel_24(0, 0, 200), 8, window_rect, m_highlighted_window.get());
+	t_window* window = new t_blend_window(t_pixel_24(0, 0, 200), k_selection_opacity, window_rect, m_highlighted_window.get());
 
 	t_pixel_24 black(0, 0, 0);
 	t_pixel_24 white(255, 255, 255);

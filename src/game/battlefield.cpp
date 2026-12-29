@@ -5409,6 +5409,8 @@ void t_battlefield::update_morale()
 	}
 }
 
+static int const k_covering_alpha = 8; // about half of k_opaque_alpha, for what stands in front of others
+
 // What stands in front of a selected creature is half transparent.
 VA(0x00576660, 0xfb)
 static void check_transparency(t_abstract_combat_object& object, t_battlefield& battlefield, std::vector<t_screen_rect> const& rects,

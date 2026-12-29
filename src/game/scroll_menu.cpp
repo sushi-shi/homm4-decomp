@@ -85,7 +85,7 @@ void t_scroll_menu::add_item(std::string const& text, t_handler handler, std::st
 	text_window->set_center_vertical();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
-	t_blend_window* highlighted_window = new t_blend_window(t_pixel_24(0, 0, 200), 8, rect, button);
+	t_blend_window* highlighted_window = new t_blend_window(t_pixel_24(0, 0, 200), k_selection_opacity, rect, button);
 	t_text_window*  highlighted_text_window
 		= new t_text_window(font, text_rect, highlighted_window, text.c_str(), t_pixel_24(255, 255, 255));
 

@@ -11,6 +11,8 @@
 
 namespace
 {
+	int const k_mask_bits = 4; // of a column in the mask of a transition, where a byte holds two
+
 	// The bits just above each color, where the sum of two colors runs over. A color that ran
 	// over is set to its maximum.
 	DATA_AT(0x00aba610) int g_blue_overflow_mask;
@@ -109,7 +111,7 @@ namespace
 					mask_ptr += count >> 1;
 					if (count & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -123,7 +125,7 @@ namespace
 						*dest_ptr = alpha_blend16(*dest_ptr, palette[index], (*mask_ptr >> mask_shift) & 15);
 						dest_ptr++;
 						source_ptr++;
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -443,7 +445,7 @@ namespace
 						mask_ptr += source_skipped >> 1;
 						if (source_skipped & 1)
 						{
-							mask_shift = 4 - mask_shift;
+							mask_shift = k_mask_bits - mask_shift;
 							if (mask_shift == 0)
 								mask_ptr++;
 						}
@@ -476,7 +478,7 @@ namespace
 							mask_ptr += count >> 1;
 							if (count & 1)
 							{
-								mask_shift = 4 - mask_shift;
+								mask_shift = k_mask_bits - mask_shift;
 								if (mask_shift == 0)
 									mask_ptr++;
 							}
@@ -514,7 +516,7 @@ namespace
 								if (row_count <= 0)
 									break;
 								source_ptr++;
-								mask_shift = 4 - mask_shift;
+								mask_shift = k_mask_bits - mask_shift;
 								if (mask_shift == 0)
 									mask_ptr++;
 								remainder += height;
@@ -588,7 +590,7 @@ namespace
 						mask_ptr += source_skipped >> 1;
 						if (source_skipped & 1)
 						{
-							mask_shift = 4 - mask_shift;
+							mask_shift = k_mask_bits - mask_shift;
 							if (mask_shift == 0)
 								mask_ptr++;
 						}
@@ -621,7 +623,7 @@ namespace
 							mask_ptr += count >> 1;
 							if (count & 1)
 							{
-								mask_shift = 4 - mask_shift;
+								mask_shift = k_mask_bits - mask_shift;
 								if (mask_shift == 0)
 									mask_ptr++;
 							}
@@ -659,7 +661,7 @@ namespace
 								if (row_count <= 0)
 									break;
 								source_ptr++;
-								mask_shift = 4 - mask_shift;
+								mask_shift = k_mask_bits - mask_shift;
 								if (mask_shift == 0)
 									mask_ptr++;
 								remainder += height;
@@ -1793,7 +1795,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					mask_ptr += source_skipped >> 1;
 					if (source_skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -1818,7 +1820,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					while (remainder >= height)
 					{
 						source_ptr++;
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						remainder -= height;
@@ -1888,7 +1890,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					mask_ptr += source_skipped >> 1;
 					if (source_skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -1913,7 +1915,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					while (remainder >= height)
 					{
 						source_ptr++;
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						remainder -= height;
@@ -2207,7 +2209,7 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -2227,7 +2229,7 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 					surplus += mask_height;
 					while (surplus >= height)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						surplus -= height;
@@ -2283,7 +2285,7 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -2303,7 +2305,7 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 					surplus += mask_height;
 					while (surplus >= height)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						surplus -= height;
@@ -2378,7 +2380,7 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -2398,7 +2400,7 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 					surplus += mask_height;
 					while (surplus >= height)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						surplus -= height;
@@ -2454,7 +2456,7 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 					}
@@ -2474,7 +2476,7 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 					surplus += mask_height;
 					while (surplus >= height)
 					{
-						mask_shift = 4 - mask_shift;
+						mask_shift = k_mask_bits - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
 						surplus -= height;

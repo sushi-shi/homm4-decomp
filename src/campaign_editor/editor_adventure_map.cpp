@@ -52,8 +52,55 @@ static t_external_string const k_default_victory_condition("default_victory_cond
 namespace
 {
 	int const k_no_object = -1;
-	int const k_first_version = 20;
-	int const k_version = 29;
+	int const k_bits_per_byte = 8;
+
+	// The first map version with each change in the file format. Old campaigns supply the
+	// version themselves. A map with its own version field must be at least version 20.
+	int const k_map_version_with_wide_size = 1;
+	int const k_map_version_with_vertex_heights = 2;
+	int const k_map_version_with_object_data = 4;
+	int const k_map_version_with_army_data = 5;
+	int const k_map_version_with_rock_terrain = 6;
+	int const k_map_version_with_player_list = 7;
+	int const k_map_version_with_new_terrain_types = 8;
+	int const k_map_version_with_timed_events = 9;
+	int const k_map_version_with_script_events = 10;
+	int const k_map_version_with_separate_event_lists = 11;
+	int const k_map_version_with_placed_events = 12;
+	int const k_map_version_with_obelisk_data = 13;
+	int const k_map_version_with_qualified_object_type = 14;
+	int const k_map_version_with_description = 15;
+	int const k_map_version_with_player_options = 16;
+	int const k_map_version_with_teams = 17;
+	int const k_map_version_with_custom_lists = 18;
+	int const k_map_version_with_tile_visibility = 19;
+	int const k_map_version_with_custom_conditions = 20;
+	int const k_map_version_with_cut_scenes = 21;
+	int const k_map_version_with_carryover_artifacts = 22;
+	int const k_map_version_with_ai_importance = 23;
+	int const k_map_version_with_cut_scenes_in_header = 24;
+	int const k_map_version_with_standard_victory_option = 25;
+	int const k_map_version_with_anti_stealth = 26;
+	int const k_map_version_with_carryover_description = 27;
+	int const k_map_version_with_expansion = 28;
+	int const k_map_version_with_multiplayer = 29;
+	int const k_oldest_map_header_version = 20;
+	int const k_map_version = k_map_version_with_multiplayer;
+
+	// The versions of tile and object records advance independently of the map version.
+	int const k_original_tile_version = 0;
+	int const k_tile_version_with_rock_terrain = 1;
+	int const k_tile_version_with_new_terrain_types = 2;
+	int const k_tile_version_with_visibility = 3;
+	int const k_tile_version_with_anti_stealth = 4;
+
+	int const k_original_object_version = 0;
+	int const k_object_version_with_data = 1;
+	int const k_object_version_with_army_data = 2;
+	int const k_object_version_with_qualified_type = 3;
+
+	// In version 10 the single script event list has a version for each entry.
+	int const k_old_script_event_version = 0;
 
 	// The tiles in blocks of 4 by 4, so that a copy of a map shares all but what has changed.
 	class t_tile_map
@@ -773,27 +820,27 @@ namespace
 	VA(0x00546030, 0x2a)
 	int get_tile_version(int version)
 	{
-		if (version >= 26)
-			return 4;
-		if (version >= 19)
-			return 3;
-		if (version >= 8)
-			return 2;
-		if (version >= 6)
-			return 1;
-		return 0;
+		if (version >= k_map_version_with_anti_stealth)
+			return k_tile_version_with_anti_stealth;
+		if (version >= k_map_version_with_tile_visibility)
+			return k_tile_version_with_visibility;
+		if (version >= k_map_version_with_new_terrain_types)
+			return k_tile_version_with_new_terrain_types;
+		if (version >= k_map_version_with_rock_terrain)
+			return k_tile_version_with_rock_terrain;
+		return k_original_tile_version;
 	}
 
 	inline int get_object_version(int version)
 	{
-		if (version >= 14)
-			return 3;
-		else if (version >= 5)
-			return 2;
-		else if (version >= 4)
-			return 1;
+		if (version >= k_map_version_with_qualified_object_type)
+			return k_object_version_with_qualified_type;
+		else if (version >= k_map_version_with_army_data)
+			return k_object_version_with_army_data;
+		else if (version >= k_map_version_with_object_data)
+			return k_object_version_with_data;
 		else
-			return 0;
+			return k_original_object_version;
 	}
 
 	VA(0x00546060, 0x151)
@@ -803,7 +850,7 @@ namespace
 		{
 			t_abstract_adventure_map::t_params result;
 
-			if (version >= 1)
+			if (version >= k_map_version_with_wide_size)
 				result.size = get<unsigned short>(stream);
 			else
 			{
@@ -1324,7 +1371,7 @@ inline void t_editor_adventure_map_impl::read_allowed_artifacts(std::streambuf& 
 {
 	t_properties& properties = *m_properties;
 
-	if (version < 18)
+	if (version < k_map_version_with_custom_lists)
 	{
 		properties.m_has_custom_artifacts = false;
 		return;
@@ -1342,7 +1389,7 @@ void t_editor_adventure_map_impl::read_allowed_heroes(std::streambuf& stream, in
 {
 	t_properties& properties = *m_properties;
 
-	if (version < 18)
+	if (version < k_map_version_with_custom_lists)
 	{
 		properties.m_has_custom_heroes = false;
 		return;
@@ -1367,7 +1414,7 @@ inline void t_editor_adventure_map_impl::read_allowed_skills(std::streambuf& str
 {
 	t_properties& properties = *m_properties;
 
-	if (version < 18)
+	if (version < k_map_version_with_custom_lists)
 	{
 		properties.m_has_custom_skills = false;
 		return;
@@ -1385,7 +1432,7 @@ void t_editor_adventure_map_impl::read_allowed_spells(std::streambuf& stream, in
 {
 	t_properties& properties = *m_properties;
 
-	if (version < 18)
+	if (version < k_map_version_with_custom_lists)
 	{
 		properties.m_has_custom_spells = false;
 		return;
@@ -1399,13 +1446,13 @@ void t_editor_adventure_map_impl::read_allowed_spells(std::streambuf& stream, in
 		if (bit_count > properties.m_allowed_spells->size())
 			throw t_editor_adventure_map::t_load_failure();
 
-		unsigned short               byte_count = (bit_count + 7) / 8;
+		unsigned short               byte_count = (bit_count + k_bits_per_byte - 1) / k_bits_per_byte;
 		t_owned_array<unsigned char> buffer(new unsigned char[byte_count]);
 
 		if (::read(stream, buffer.get(), byte_count) == 0)
 			throw t_editor_adventure_map::t_load_failure();
 		for (i = 0; i < bit_count; i++)
-			properties.m_allowed_spells->set(i, (buffer[i / 8] >> i % 8) & 1);
+			properties.m_allowed_spells->set(i, (buffer[i / k_bits_per_byte] >> i % k_bits_per_byte) & 1);
 		for (; i < properties.m_allowed_spells->size(); i++)
 			properties.m_allowed_spells->set(i, is_teachable(static_cast<t_spell>(i)));
 	}
@@ -1416,7 +1463,7 @@ void t_editor_adventure_map_impl::read_ai_importance_maps(std::streambuf& stream
 {
 	t_properties& properties = *m_properties;
 
-	if (version < 23)
+	if (version < k_map_version_with_ai_importance)
 	{
 		properties.m_artifact_importance->clear();
 		properties.m_parchment_importance->clear();
@@ -1432,7 +1479,7 @@ void t_editor_adventure_map_impl::read_ai_importance_maps(std::streambuf& stream
 
 inline void t_editor_adventure_map_impl::read_carryover_artifacts(std::streambuf& stream, int version)
 {
-	if (version < 22)
+	if (version < k_map_version_with_carryover_artifacts)
 		return;
 
 	t_properties& properties = *m_properties;
@@ -1443,7 +1490,7 @@ inline void t_editor_adventure_map_impl::read_carryover_artifacts(std::streambuf
 
 inline void t_editor_adventure_map_impl::read_carryover_description(std::streambuf& stream, int version)
 {
-	if (version < 27)
+	if (version < k_map_version_with_carryover_description)
 		return;
 	if (!read_string16(stream, *m_properties->m_carryover_description))
 		throw t_editor_adventure_map::t_load_failure();
@@ -1458,7 +1505,7 @@ inline void t_editor_adventure_map_impl::read_continuous_events(std::streambuf& 
 VA(0x00547c70, 0x20d)
 void t_editor_adventure_map_impl::read_cut_scenes(std::streambuf& stream, int version)
 {
-	if (version < 21)
+	if (version < k_map_version_with_cut_scenes)
 		return;
 
 	t_properties& properties = *m_properties;
@@ -1478,7 +1525,7 @@ void t_editor_adventure_map_impl::read_cut_scenes(std::streambuf& stream, int ve
 
 inline void t_editor_adventure_map_impl::read_is_multiplayer(std::streambuf& stream, int version)
 {
-	if (version < 29)
+	if (version < k_map_version_with_multiplayer)
 		m_properties->m_is_multiplayer = false;
 	else
 		m_properties->m_is_multiplayer = get<unsigned char>(stream) != 0;
@@ -1486,7 +1533,7 @@ inline void t_editor_adventure_map_impl::read_is_multiplayer(std::streambuf& str
 
 inline void t_editor_adventure_map_impl::read_obelisk_data(std::streambuf& stream, int version)
 {
-	if (version < 13)
+	if (version < k_map_version_with_obelisk_data)
 		return;
 
 	t_properties& properties = *m_properties;
@@ -1498,7 +1545,7 @@ inline void t_editor_adventure_map_impl::read_obelisk_data(std::streambuf& strea
 
 inline void t_editor_adventure_map_impl::read_placed_events(std::streambuf& stream, int version)
 {
-	if (version < 12)
+	if (version < k_map_version_with_placed_events)
 		return;
 
 	t_placed_event_list& events = *m_properties->m_placed_events;
@@ -1510,7 +1557,7 @@ inline void t_editor_adventure_map_impl::read_placed_events(std::streambuf& stre
 VA(0x00547e80, 0x332)
 void t_editor_adventure_map_impl::read_players(std::streambuf& stream, int version)
 {
-	if (version < 7)
+	if (version < k_map_version_with_player_list)
 		return;
 
 	t_player_map& players = *m_properties->m_players;
@@ -1527,7 +1574,7 @@ void t_editor_adventure_map_impl::read_players(std::streambuf& stream, int versi
 
 		t_player_map::iterator iterator = players.insert(std::make_pair(color, t_internal_player_info(color))).first;
 
-		if (version >= 16)
+		if (version >= k_map_version_with_player_options)
 		{
 			t_internal_player_info& player = iterator->second;
 
@@ -1553,7 +1600,7 @@ void t_editor_adventure_map_impl::read_players(std::streambuf& stream, int versi
 VA(0x005481c0, 0x1bf)
 void t_editor_adventure_map_impl::read_player_data(std::streambuf& stream, int version)
 {
-	if (version < 16)
+	if (version < k_map_version_with_player_options)
 		return;
 
 	t_player_map& players = *m_properties->m_players;
@@ -1572,7 +1619,7 @@ void t_editor_adventure_map_impl::read_player_data(std::streambuf& stream, int v
 			player.set_max_level(get<unsigned short>(stream));
 		else
 			player.clear_max_level();
-		if (version < 23)
+		if (version < k_map_version_with_ai_importance)
 			player.set_ai_importance(k_ai_importance_normal);
 		else
 			player.set_ai_importance(static_cast<t_ai_importance>(get<unsigned char>(stream)));
@@ -1583,7 +1630,7 @@ void t_editor_adventure_map_impl::read_player_data(std::streambuf& stream, int v
 VA(0x00548380, 0x22b)
 void t_editor_adventure_map_impl::read_timed_events(std::streambuf& stream, int version)
 {
-	if (version < 9)
+	if (version < k_map_version_with_timed_events)
 		return;
 
 	t_timed_event_list& events = *m_properties->m_timed_events;
@@ -1596,7 +1643,7 @@ void t_editor_adventure_map_impl::read_timed_events(std::streambuf& stream, int 
 	{
 		bool is_read;
 
-		if (version < 11)
+		if (version < k_map_version_with_separate_event_lists)
 			is_read = read_old_timed_event(stream, *event);
 		else
 			is_read = event->read(stream);
@@ -1618,9 +1665,9 @@ inline void t_editor_adventure_map_impl::read_triggerable_events(std::streambuf&
 VA(0x005485b0, 0x4d4)
 void t_editor_adventure_map_impl::read_script_events(std::streambuf& stream, int version)
 {
-	if (version < 10)
+	if (version < k_map_version_with_script_events)
 		return;
-	if (version >= 11)
+	if (version >= k_map_version_with_separate_event_lists)
 	{
 		read_triggerable_events(stream);
 		read_continuous_events(stream);
@@ -1634,7 +1681,7 @@ void t_editor_adventure_map_impl::read_script_events(std::streambuf& stream, int
 		{
 			int event_version = get<unsigned short>(stream);
 
-			if (event_version != 0)
+			if (event_version != k_old_script_event_version)
 				throw t_editor_adventure_map::t_load_failure();
 
 			std::string name;
@@ -1691,7 +1738,7 @@ void t_editor_adventure_map_impl::read_teams(std::streambuf& stream, int version
 {
 	t_editor_team_list& teams = *m_properties->m_teams;
 
-	if (version < 17)
+	if (version < k_map_version_with_teams)
 	{
 		t_editor_team_list new_teams; // each player alone
 
@@ -1718,7 +1765,7 @@ void t_editor_adventure_map_impl::read_conditions(std::streambuf& stream, int ve
 {
 	t_properties& properties = *m_properties;
 
-	if (version < 20)
+	if (version < k_map_version_with_custom_conditions)
 	{
 		properties.m_has_custom_loss_condition = false;
 		properties.m_has_custom_victory_condition = false;
@@ -1836,13 +1883,13 @@ void t_editor_adventure_map_impl::write_allowed_spells(std::streambuf& stream) c
 
 		put<unsigned short>(stream, bit_count);
 
-		unsigned short               byte_count = (bit_count + 7) / 8;
+		unsigned short               byte_count = (bit_count + k_bits_per_byte - 1) / k_bits_per_byte;
 		t_owned_array<unsigned char> buffer(new unsigned char[byte_count]);
 
 		memset(buffer.get(), 0, byte_count);
 		for (int i = 0; i < bit_count; i++)
 			if (properties.m_allowed_spells->test(i))
-				buffer[i / 8] |= 1 << i % 8;
+				buffer[i / k_bits_per_byte] |= 1 << i % k_bits_per_byte;
 		if (::write(stream, buffer.get(), byte_count) == 0)
 			throw t_streambuf_write_failure();
 	}
@@ -2068,9 +2115,9 @@ t_editor_adventure_map::t_editor_adventure_map(std::streambuf& stream)
 	try
 	{
 		version = get<unsigned short>(stream);
-		if (version < k_first_version || version > k_version)
+		if (version < k_oldest_map_header_version || version > k_map_version)
 			throw t_load_failure();
-		if (version >= 28)
+		if (version >= k_map_version_with_expansion)
 		{
 			int expansion = get<unsigned short>(stream);
 
@@ -3260,7 +3307,7 @@ bool t_editor_adventure_map::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, k_version);
+		put<unsigned short>(stream, k_map_version);
 		put<unsigned short>(stream, get_installed_expansion());
 		put<unsigned short>(stream, get_size());
 		put<unsigned char>(stream, get_num_levels());
@@ -3419,9 +3466,6 @@ void t_editor_adventure_map::unstamp_object(int object_id)
 }
 
 // The files of the first versions have no name for the map.
-//
-// Two reloads stand in the other order than in the program, 99.96. That depends on nothing but the
-// number of declarations in front of the function: with 23 or 24 more it is exact.
 VA(0x0054fdd0, 0x87c)
 void t_editor_adventure_map::read(std::streambuf& stream, int version, std::string const& name)
 {
@@ -3435,7 +3479,7 @@ void t_editor_adventure_map::read(std::streambuf& stream, int version, std::stri
 		std::string  description;
 		t_difficulty difficulty;
 
-		if (version < 15)
+		if (version < k_map_version_with_description)
 		{
 			map_name = name;
 			difficulty = k_difficulty_intermediate;
@@ -3455,11 +3499,11 @@ void t_editor_adventure_map::read(std::streambuf& stream, int version, std::stri
 		set_map_description(description);
 		impl.read_teams(stream, version);
 		impl.read_conditions(stream, version);
-		if (version >= 25)
+		if (version >= k_map_version_with_standard_victory_option)
 			impl.m_properties->m_standard_victory_enabled = get<unsigned char>(stream) != 0;
 		else
 			impl.m_properties->m_standard_victory_enabled = true;
-		if (version >= 24)
+		if (version >= k_map_version_with_cut_scenes_in_header)
 			impl.read_cut_scenes(stream, version);
 		impl.read_carryover_description(stream, version);
 		impl.read_is_multiplayer(stream, version);
@@ -3472,7 +3516,7 @@ void t_editor_adventure_map::read(std::streambuf& stream, int version, std::stri
 		impl.read_allowed_heroes(stream, version);
 		impl.read_allowed_skills(stream, version);
 		impl.read_allowed_spells(stream, version);
-		if (version < 24)
+		if (version < k_map_version_with_cut_scenes_in_header)
 			impl.read_cut_scenes(stream, version);
 		impl.read_carryover_artifacts(stream, version);
 		impl.read_ai_importance_maps(stream, version);
@@ -3496,7 +3540,7 @@ void t_editor_adventure_map::read(std::streambuf& stream, int version, std::stri
 					impl.read_tile(stream, version, point);
 			}
 		}
-		if (version >= 2)
+		if (version >= k_map_version_with_vertex_heights)
 		{
 			t_isometric_vertex_map<int> heights(size, level_count, k_adventure_tile_height, 0);
 

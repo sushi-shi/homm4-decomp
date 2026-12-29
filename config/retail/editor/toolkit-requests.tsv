@@ -1,0 +1,61 @@
+# Kept by hand. What the original's objects of Objective Toolkit asked for beyond what the program shows of them. LINK loads an object
+# of a library for a name even if it later drops the function that needs it. scripts/homm4/build/stingray.py puts the names into the
+# staged library.
+#
+# kind  dropped  a function that LINK dropped named it. `at` is a kept function of the same object; the name stands behind those that
+#                this function needs.
+#       folded   the function at `at` is one body of several classes, and this class is the one that the Toolkit named.
+#       site     the same for the one call whose field is at `at`.
+#       inline   the function at `at` is an inline one of MFC, which the Toolkit's object had for itself. LINK met it there first.
+#       equal    LINK merged this function of a library with the equal one of the Toolkit at `at`, and kept that.
+#
+# Two witnesses found the dropped names:
+#   the program    LINK sorts each import table with a sort that is not stable, so the order of a table shows how many names
+#                  were met and dropped, and where in the order of loading: 3 of KERNEL32, 1 of GDI32, 13 of ADVAPI32 and 4 of
+#                  SHELL32 behind the names of the editor. With them all 515 places of the 13 tables are the original's. The Rich
+#                  header counts the same 21, and one more object of the C runtime.
+#   the DLL        OTP70as.dll, the release of June 2000 for programs that load the Toolkit (docs/reference/editor-libraries.md). It
+#                  has the dropped functions. `DLL 0x...` is the place there that names the import. In the objects that the editor
+#                  has too it names exactly these imports beyond the ones that the editor has.
+kind	at	name	evidence
+folded	0x2bdee3	?Copy@CPtrArray@@QAEXABV1@@Z	CUIntArray's object would be the 130th of MFC, and the Rich header counts 129
+folded	0x2be49e	?SetSize@CPtrArray@@QAEXHH@Z	CDWordArray's object stands behind CStringArray's, which is first named at 0x29a14b (.data 0x41dc48, 0x41dc80)
+folded	0x2be5b7	?RemoveAt@CPtrArray@@QAEXHH@Z	the same: named at 0x28663b as CDWordArray's it would load that object in front of CDockState's
+folded	0x2be9ef	?RemoveAll@CPtrList@@QAEXXZ	CObList's object is the last of its kind (.data 0x41dd40), behind CByteArray's
+folded	0x2bea90	?AddTail@CPtrList@@QAEPAU__POSITION@@PAX@Z	the same
+site	0x29d10f	?SetSize@CDWordArray@@QAEXHH@Z	on the member at +8 of SECToolBarManager, which 0x29c5b7 builds as a CDWordArray
+site	0x2b1c8f	?RemoveAt@CDWordArray@@QAEXHH@Z	on the member at +0x14c of SECListBaseC, which 0x2ae106 builds as a CDWordArray and 0x2ae302 destroys as one
+site	0x2b24ae	?RemoveAt@CDWordArray@@QAEXHH@Z	the same member
+site	0x2b2546	?SetSize@CDWordArray@@QAEXHH@Z	the same member
+inline	0x2a6e3d	??1CControlBarInfo@@QAE@XZ	MFC's dockstat.obj calls this address, and has no such function itself
+equal	0x28bc31	??1COccManager@@UAE@XZ	the slot of its virtual table leads here; `ret`
+equal	0x29d8f3	__matherr	fpexcept.obj calls this address, and the table of setlocal.obj has it for two more functions; `return 0`
+dropped	0x28007a	__imp__CreateBrushIndirect@4	SECShortcutBar, DLL 0x5f521: the one of GDI32, in front of GetRgnBox
+dropped	0x283d74	__imp__SHGetMalloc@4	the choice of a folder beside SECListBoxEditor, DLL 0x2b542
+dropped	0x283d74	__imp__SHGetDesktopFolder@4	the choice of a folder beside SECListBoxEditor, DLL 0x2b559
+dropped	0x283d74	__imp__SHBrowseForFolderA@4	the choice of a folder beside SECListBoxEditor, DLL 0x2b65f
+dropped	0x283d74	__imp__SHGetPathFromIDListA@8	the choice of a folder beside SECListBoxEditor, DLL 0x2b671
+dropped	0x290282	?ReadObject@CArchive@@QAEPAVCObject@@PBUCRuntimeClass@@@Z	the operator>> that IMPLEMENT_SERIAL defines: the class record of SECControlBar (.data 0x41c878) has a schema number, DLL 0x819ec. The exception handlers of MFC's arcobj.obj (0x31d410) stand between those of dockstat.obj and array_s.obj
+dropped	0x2a1bed	?Close@COleClientItem@@QAEXW4tagOLECLOSE@@@Z	SECMultiDocTemplate, whose class record stands between those of SECIcon and ScxButtonMsgFilter, DLL 0x8187c
+dropped	0x2a1bed	?GetNextClientItem@COleDocument@@QBEPAVCOleClientItem@@AAPAU__POSITION@@@Z	SECMultiDocTemplate, whose class record stands between those of SECIcon and ScxButtonMsgFilter, DLL 0x8185a. The class record of CDocItem (.data 0x41dcb8), of the same object of MFC, stands between those of CDWordArray and CStringList
+dropped	0x2a1bed	?Activate@COleClientItem@@QAEXJPAVCView@@PAUtagMSG@@@Z	SECMultiDocTemplate, whose class record stands between those of SECIcon and ScxButtonMsgFilter, DLL 0x818ba. With the three LINK takes 18 objects of MFC, as many as were missing, and they name the 14 GUIDs that stand in .rdata from 0x35c310, in this order
+dropped	0x2ac243	__imp__CreateDirectoryA@8	the files in front of SECPersistentTreeNode, DLL 0xfbbc7
+dropped	0x2ac243	__imp__RemoveDirectoryA@4	the files in front of SECPersistentTreeNode, DLL 0xfbecb
+dropped	0x2ac243	__getdrive	the files in front of SECPersistentTreeNode, DLL 0xfc091: drive.obj, the one object of the C runtime that was missing
+dropped	0x2ac243	__chdrive	the files in front of SECPersistentTreeNode, DLL 0xfc126: drive.obj, the one object of the C runtime that was missing
+dropped	0x2b77ed	__imp__RegConnectRegistryA@12	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x101315
+dropped	0x2b77ed	__imp__GetComputerNameA@8	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x10138b
+dropped	0x2b77ed	__imp__RegEnumKeyExA@32	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x1019e6
+dropped	0x2b77ed	__imp__RegEnumValueA@32	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x101b7e
+dropped	0x2b77ed	?SetAtGrow@CByteArray@@QAEXHE@Z	SECRegistry, DLL 0x101c7a: the only function there that names CByteArray. Its class record (.data 0x41dd08) stands between those of CStringList and CObList
+dropped	0x2b77ed	?SetSize@CByteArray@@QAEXHH@Z	SECRegistry, DLL 0x101c61
+dropped	0x2b77ed	__imp__RegFlushKey@4	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x101bd7
+dropped	0x2b77ed	__imp__RegGetKeySecurity@16	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x101d25
+dropped	0x2b77ed	__imp__RegLoadKeyA@12	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x101f99
+dropped	0x2b77ed	__imp__RegNotifyChangeKeyValue@20	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x101fdb
+dropped	0x2b77ed	__imp__RegQueryInfoKeyA@48	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x10213f
+dropped	0x2b77ed	__imp__RegReplaceKeyA@16	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x102212
+dropped	0x2b77ed	__imp__RegRestoreKeyA@12	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x102260
+dropped	0x2b77ed	__imp__RegSaveKeyA@12	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x1022a0
+dropped	0x2b77ed	__imp__RegSetKeySecurity@12	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x1023a2
+dropped	0x2b77ed	__imp__RegUnLoadKeyA@8	SECRegistry, whose class record (0x35bcb0) is the Toolkit's last, DLL 0x1026bb

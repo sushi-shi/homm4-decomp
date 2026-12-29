@@ -48,11 +48,16 @@ All 141 functions that the program has of SmartHeap, and all of its data: `.data
 
 ### The campaign editor
 
-The editor shares 140 functions with the game. Its `shi_new.cpp` uses `SHI_MFC` to call
-`AfxThrowMemoryException` when neither handler can provide memory. The game returns a null pointer there.
-`afx_new.cpp` supplies MFC's two handlers. We compile that pair with VC6 SP5 for its MFC headers.
-The two bodies agree with the editor, but the bytes alone do not identify their compiler or the original
-object boundary. The other functions still use VC5. See [the editor's libraries](../../docs/reference/editor-libraries.md).
+The editor shares 140 functions with the game. SmartHeap has a library of its own for programs with MFC, which LINK
+searches first, and `shi_new.cpp` with `SHI_MFC` is its one object there: what operator new calls, which throws
+`CMemoryException` when neither handler can provide memory where the game returns a null pointer, MFC's two handlers, and
+`SmartHeap_new`, the second variable that the editor's own files name (`src/campaign_editor/stdafx.cpp`). That the three
+functions are one object shows in the program: they stand together in front of operator new, although the editor names operator
+delete first; each is filled up with `nop`, as by VC5; the mark stands in front of `SmartHeap_malloc`; and the Rich header has
+no further object of VC6. The name of the library is ours; the variable's is that of
+SmartHeap's published header. The editor also shows one more dropped function, `shi_sysYield` in `syswin32.c`, by its import
+`Sleep`. The game's library has it as well, but the game's own code names `Sleep` first, and its source here waits for the next
+writing of the game's forced link. See [the editor's libraries](../../docs/reference/editor-libraries.md).
 
 ### Exact, but not proven
 

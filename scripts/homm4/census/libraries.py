@@ -23,6 +23,8 @@ object, so a short one is taken where it stands next to a found one:
 
 What is still open between two found sections is tried against every section of
 the libraries, at that very address. `how` says which of the three it was.
+
+Where a table has the order in which LINK loaded the objects, that decides instead: loading.py.
 """
 from __future__ import annotations
 
@@ -169,7 +171,8 @@ class Placed:
     name: bool = True                       # no other section of other bytes' name could stand here as well
 
 
-def sections() -> list[Section]:
+def sections(empty: bool = False) -> list[Section]:
+    """The code sections of all objects of the libraries; `empty`: also those that hold nothing and still ask for an alignment."""
     found = []
     for compiler, path in archives():
         for member, body in coff.members(toolchain(compiler) / path):
@@ -177,7 +180,7 @@ def sections() -> list[Section]:
             stamp = next((symbol.value for symbol in object_.symbols if symbol.name == coff.COMPILER), None)
             compiler = "-" if stamp is None else f"{stamp >> 16}/{stamp & 0xFFFF}"
             for number, section in enumerate(object_.sections, 1):
-                if section.code and section.data:
+                if section.code and (section.data or empty):
                     found.append(Section(path.rpartition("/")[2], member, compiler, number, section, runs(section),
                                          functions(object_, number)))
     return found
@@ -295,8 +298,9 @@ def placed(image: Pe, low: int, high: int) -> list[Placed]:
 
 
 def beside(image: Pe, low: int, high: int) -> list[Function]:
+    from homm4.census import loading            # it reads the sections by this module
     found = []
-    for place in placed(image, low, high):
+    for place in loading.placed(image, low, high):
         section = place.section
         fields = [fixup.offset for fixup in section.section.relocations
                   if fixup.kind == coff.DIR32 and fixup.symbol.name != "__except_list"]

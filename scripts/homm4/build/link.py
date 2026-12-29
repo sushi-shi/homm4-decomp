@@ -6,6 +6,7 @@
                             KINDS, `fold,text` and so on, takes some of them, and --write renews their tables
     homm4 --image editor link   link the campaign editor in build/editor/link
     homm4 link --resources      compile the selected resource script and check it against the original
+    homm4 --image editor link --order   write library-order.tsv, the library objects in the order of loading
     homm4 link --force      write the executable although symbols are missing (LINK /FORCE:UNRESOLVED): only to look at it
 
     objdiff/base/*.obj  in the order of link-order.tsv --+
@@ -59,6 +60,7 @@ from pathlib import Path
 
 from homm4 import model
 from homm4.build import debug_link, vendor
+from homm4.census import libraries, loading
 from homm4.compile import cc
 from homm4.core import coff, image, placeholders, resources, tables, tsv, wine
 from homm4.core.pe import Pe
@@ -75,6 +77,8 @@ TOOLKIT = ROOT / "vendor/objective-toolkit/resources"
 C_FILES = {"smart_heap_first": "abbreviate_number", "smart_heap": "sorted_clip_list",
            **dict.fromkeys(("gamespy_rest_1", "gamespy_rest_2", "gamespy_rest_3", "gamespy_rest_4", "gamespy_query", "gamespy_md5",
                             "gamespy_platform"))}
+#: The object of the editor that left nothing in the program but its count in the Rich header.
+UNTRACED = ROOT / "src/campaign_editor/untraced_object.cpp"
 #: Seconds. LINK needs three minutes alone, and the machine is shared.
 LIMIT = 1800
 READ = ("src", "include", "vendor", str(MANIFEST.relative_to(ROOT)))       # what the compiler reads
@@ -165,11 +169,17 @@ def compile_script() -> Path:
     return out
 
 
+def compile_rest(source: Path) -> Path:
+    """The object of a source that is no unit."""
+    out = FOLDER / f"{source.stem}.obj"
+    wine.gather()
+    wine.tool("cl.exe", ["/c", "/O2", "/MT", "/DNDEBUG", f"/Fo{out.name}", wine.drive(source)], out)
+    return out
+
+
 def compile_c(name: str) -> str:
     """The object of one of C_FILES, with the flags of the game."""
-    out = FOLDER / f"{name}.obj"
-    wine.gather()
-    wine.tool("cl.exe", ["/c", "/O2", "/MT", "/DNDEBUG", f"/Fo{out.name}", wine.drive(ROOT / f"src/game/{name}.c")], out)
+    out = compile_rest(ROOT / f"src/game/{name}.c")
     placeholders.add(out, vendor.GAMESPY)
     return out.name
 
@@ -183,15 +193,22 @@ def objects(units: list[str]) -> list[str]:
 
 
 def editor_libraries(order: list[tables.Unit]) -> list[str]:
-    """The editor links HTML Help and MFC. Its zlib and SmartHeap have their own flags and members."""
+    """The editor links HTML Help and MFC. Its zlib and SmartHeap have their own flags and members, and SmartHeap's library for MFC
+    stands in front of the other.
+
+    The Rich header has the order: zlib's compiler, then the kinds of an import library and of an import, of which only WINMM's was
+    met so early, then the objects without a compiler, which are HTML Help and SmartHeap, and then MFC. All other libraries come
+    from the directives in stdafx.h and the headers that it includes.
+    """
     files = []
-    for name in ("zlib", "htmlhelp", "haw32m"):
+    for name in ("zlib", "htmlhelp", "shmfc", "haw32m"):
         members = [unit.unit for unit in order if unit.lib == name]
         members.extend(unit for unit, start in tables.library_units(name).items() if start is None)
         files.append(name + ".lib")
         coff.archive(FOLDER / files[-1], [(unit + ".obj", (cc.BASE / f"{unit}.obj").read_bytes()) for unit in members])
     from homm4.build import stingray
-    return [*files, "winmm.lib", stingray.write(FOLDER)]
+    stingray.write(FOLDER)
+    return [files[0], "winmm.lib", *files[1:]]
 
 
 def prepare(force: bool) -> None:
@@ -206,7 +223,7 @@ def prepare(force: bool) -> None:
         inputs = objects(units)
     else:
         libraries = editor_libraries(order)
-        inputs = [f"..\\objdiff\\base\\{unit}.obj" for unit in units]
+        inputs = [*(f"..\\objdiff\\base\\{unit}.obj" for unit in units), compile_rest(UNTRACED).name]
     lines = [*OPTIONS, *(["/FORCE:UNRESOLVED"] if force else []), f"/OUT:{IMAGE.name}", f"/MAP:{IMAGE.stem}.map",
              *inputs, compile_script().name, *libraries]
     IMAGE.with_suffix(".rsp").write_text("\n".join(lines) + "\n")
@@ -230,14 +247,42 @@ def run() -> tuple[int, str]:
                     clock=Pe(VIEW).stamp, limit=LIMIT, native=True, LIB=libraries)
 
 
+def write_order() -> int:
+    """library-order.tsv, by the model of LINK's search (chosen.py) and the inputs of the last link."""
+    from homm4.build import chosen
+    names = {Path(path).stem.lower(): Path(path).name for _, path in libraries.archives()}
+    objects, shelves = chosen.command_line(FOLDER)
+    seen, rows = set(), []
+    for module, data in [*objects, *chosen.taken(objects, shelves)]:
+        if data[:2] != b"\x4c\x01":
+            continue
+        object_, (library, _, member) = coff.Coff.parse(data, module), module.rpartition("/")
+        once = {symbol.name for symbol in object_.symbols if symbol.storage == coff.EXTERNAL and symbol.section > 0
+                and object_.sections[symbol.section - 1].once and object_.sections[symbol.section - 1].code}
+        if library in names:
+            rows.append((names[library], member if member.lower().endswith(".obj") else member + ".obj", " ".join(sorted(once & seen)) or "-"))
+        seen |= once
+    tsv.write(loading.TABLE, ["library", "member", "elsewhere"], rows,
+              f"Written by `{image.command()} link --order` from the inputs of the last link. Do not edit.\n\n"
+              "The objects of Visual C++'s libraries in the order in which LINK loads them, also those of which it drops all.\n"
+              "`elsewhere`: functions that LINK leaves out here because an object in front has one of the same name.\n"
+              "scripts/homm4/census/loading.py reads the original's code by it.")
+    print(f"[link] wrote {loading.TABLE.relative_to(ROOT)}: {len(rows)} objects")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog=f"{image.command()} link", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--force", action="store_true", help="write the executable although symbols are missing")
     parser.add_argument("--debug", nargs="?", const="", metavar="FOLDER", help="link the debug objects, those that this checkout lacks from FOLDER")
     parser.add_argument("--exact", nargs="?", const="", metavar="KINDS", help="tell a copy of LINK the original's decisions")
     parser.add_argument("--write", action="store_true", help="renew the tables of the exact link")
+    parser.add_argument("--order", action="store_true",
+                        help="write the table of the library objects in the order in which the last link loaded them")
     parser.add_argument("--resources", action="store_true", help="compile and compare the selected resource script alone")
     args = parser.parse_args(argv)
+    if args.order:
+        return write_order()
     if args.resources:
         if args.debug is not None or args.exact is not None or args.write or args.force:
             parser.error("--resources is a separate step")

@@ -337,9 +337,10 @@ rva	size	kind	name	unit	evidence
 0xc1f0	0x7b	function	?fill@@YIXAAV?$t_abstract_bitmap@G@@ABUt_screen_rect@@G@Z	-	body
 0xc270	0x125	function	?draw@@YIXAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABV1@ABUt_screen_rect@@@Z	-	body
 0xc3a0	0x20	function	_$E19	abstract_bitmap	body
-0xc3c0	0x20	function	_$E217	unit_c3c0	body
+0xc3c0	0x20	function	_$E19	abstract_file	body
 0xc3e0	0x165	function	??0t_abstract_resource_cache_base@@IAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	-	body
 0xc550	0x1e	function	??_Gt_abstract_resource_cache_base@@UAEPAXI@Z	-	name
+0xc570	0x16	function	??1?$t_counted_ptr@Ut_color_count@@@@QAE@XZ	-	body
 0xc570	0x16	function	??1?$t_counted_ptr@Vt_abstract_cache_base@@@@QAE@XZ	-	body
 0xc570	0x16	function	??1?$t_counted_ptr@Vt_abstract_file@@@@QAE@XZ	-	body
 0xc570	0x16	function	??1?$t_counted_ptr@Vt_abstract_resource_file@@@@QAE@XZ	-	body
@@ -4050,9 +4051,9 @@ rva	size	kind	name	unit	evidence
 0x94c90	0x3a	function	?_Splice@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEXViterator@12@AAV12@00@Z	-	body
 0x94cd0	0x1b	function	?_Construct@std@@YIXPAUt_screen_rect@@ABU2@@Z	-	body
 0x94cf0	0x20	function	_$E21	clip_list	body
-0x94d10	0x20	function	_$E217	unit_94d10	body
-0x94d30	0x20	function	_$E217	unit_94d30	body
-0x94d50	0x20	function	_$E217	unit_94d50	body
+0x94d10	0x20	function	_$E19	color_count	body
+0x94d30	0x20	function	_$E19	color_cube	body
+0x94d50	0x20	function	_$E19	color_sum	body
 0x94d90	0x20	function	_$E217	complex_scriptable_event_category	body
 0x94db0	0x2b0	function	??0t_deflate_filter@@QAE@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@J@Z	-	body
 0x95060	0x1e	function	??_Gt_deflate_filter@@UAEPAXI@Z	-	name
@@ -4296,9 +4297,9 @@ rva	size	kind	name	unit	evidence
 0x9baa0	0x1e	function	??_Gt_set_variable_dialog_base@?%c:\work\campaign_editor\create_script_action.cpp@@UAEPAXI@Z	-	referent
 0x9bac0	0xa1	function	??1t_set_variable_dialog_base@?%c:\work\campaign_editor\create_script_action.cpp@@UAE@XZ	-	body
 0x9be90	0x6	function	?GetMessageMap@t_sequence_dialog_base@?%c:\work\campaign_editor\create_script_action.cpp@@MBEPBUAFX_MSGMAP@@XZ	-	referent
-0x9bea0	0x10	function	_$E232	create_script_action	referent
-0x9beb0	0x10	function	_$E235	create_script_action	body
-0x9bec0	0x10	function	_$E238	create_script_action	referent
+0x9bea0	0x10	function	_$E234	create_script_action	referent
+0x9beb0	0x10	function	_$E237	create_script_action	body
+0x9bec0	0x10	function	_$E240	create_script_action	referent
 0x9d350	0x12	function	??0CButton@@QAE@XZ	-	referent
 0x9d370	0x7	function	??1t_sequence_subaction_listbox_client@?%c:\work\campaign_editor\create_script_action.cpp@@IAE@XZ	-	referent
 0x9d380	0x1e	function	??_Gt_army_troops_listbox@@UAEPAXI@Z	-	referent
@@ -4310,7 +4311,7 @@ rva	size	kind	name	unit	evidence
 0x9d580	0x10	function	??0CBrush@@QAE@XZ	-	referent
 0x9d590	0x11	function	?get_action@t_editor_script_sequence_base@@QBEABVt_editor_script_action@@H@Z	-	body
 0x9d5b0	0x1e	function	??_Gt_sequence_dialog_base@?%c:\work\campaign_editor\create_script_action.cpp@@UAEPAXI@Z	-	referent
-0x9d650	0x1	function	_$E243	create_script_action	referent
+0x9d650	0x1	function	_$E245	create_script_action	referent
 0x9d660	0x22	function	??0t_sequence_subaction_listbox@?%c:\work\campaign_editor\create_script_action.cpp@@QAE@AAVt_sequence_subaction_listbox_client@1@@Z	-	referent
 0x9d690	0x1e	function	??_Gt_display_text_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@UAEPAXI@Z	-	referent
 0x9d6b0	0x12a	function	??1t_display_text_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@UAE@XZ	-	body
@@ -4497,7 +4498,7 @@ rva	size	kind	name	unit	evidence
 0xa42d0	0x133	function	?create@?$t_action_subtype_dialog_factory@$0A@@?%c:\work\campaign_editor\create_script_action.cpp@@UBE?AV?$auto_ptr@Vt_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@@std@@PAVCWnd@@W4t_script_context@@ABVt_edit_script_context_info@@ABVt_editor_script_action@@@Z	-	body
 0xa4410	0x16b	function	?create@?$t_action_subtype_dialog_factory@$0A@@?%c:\work\campaign_editor\create_script_action.cpp@@UBE?AV?$auto_ptr@Vt_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@@std@@PAVCWnd@@W4t_script_context@@ABVt_edit_script_context_info@@@Z	-	body
 0xa4580	0xa	function	?factory@?1???0?$t_action_dialog_factories@$00@?%c:\work\campaign_editor\create_script_action.cpp@@QAE@XZ@$AV?$t_action_subtype_dialog_factory@$00@1@B	-	referent
-0xa4590	0x20	function	_$E316	create_script_action	body
+0xa4590	0x20	function	_$E318	create_script_action	body
 0xa45b0	0xa3	function	??0?$t_action_dialog_factories@$01@?%c:\work\campaign_editor\create_script_action.cpp@@QAE@XZ	-	body
 0xa4660	0x12c	function	?create@?$t_action_subtype_dialog_factory@$00@?%c:\work\campaign_editor\create_script_action.cpp@@UBE?AV?$auto_ptr@Vt_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@@std@@PAVCWnd@@W4t_script_context@@ABVt_edit_script_context_info@@ABVt_editor_script_action@@@Z	-	body
 0xa4790	0x129	function	?create@?$t_action_subtype_dialog_factory@$00@?%c:\work\campaign_editor\create_script_action.cpp@@UBE?AV?$auto_ptr@Vt_action_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@@std@@PAVCWnd@@W4t_script_context@@ABVt_edit_script_context_info@@@Z	-	body
@@ -7020,6 +7021,7 @@ rva	size	kind	name	unit	evidence
 0xf9690	0x264	function	?_Insert@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_spell@@W4t_ai_importance@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBW4t_spell@@W4t_ai_importance@@@2@@Z	-	referent
 0xf9900	0x19	function	?_Min@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_spell@@W4t_ai_importance@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@KIPAU_Node@12@PAU312@@Z	-	referent
 0xf9920	0x43	function	?_Inc@const_iterator@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_spell@@W4t_ai_importance@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@QAEXXZ	-	referent
+0xf9970	0x2a2	function	?insert@?$vector@V?$t_counted_ptr@Ut_color_count@@@@V?$allocator@V?$t_counted_ptr@Ut_color_count@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Ut_color_count@@@@IABV3@@Z	-	body
 0xf9970	0x2a2	function	?insert@?$vector@V?$t_counted_ptr@Vt_artifact_ai_importance_listbox_index@?%c:\work\campaign_editor\edit_adventure_map.cpp@@@@V?$allocator@V?$t_counted_ptr@Vt_artifact_ai_importance_listbox_index@?%c:\work\campaign_editor\edit_adventure_map.cpp@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Vt_artifact_ai_importance_listbox_index@?%c:\work\campaign_editor\edit_adventure_map.cpp@@@@IABV3@@Z	-	body
 0xf9c20	0x3c	function	?lower_bound@?$_Tree@IU?$pair@$$CBIVt_editor_obelisk_reward@@@std@@U_Kfn@?$map@IVt_editor_obelisk_reward@@U?$less@I@std@@V?$allocator@Vt_editor_obelisk_reward@@@3@@2@U?$less@I@2@V?$allocator@Vt_editor_obelisk_reward@@@2@@std@@QAE?AViterator@12@ABI@Z	-	body
 0xf9c60	0x43	function	?_Erase@?$_Tree@IU?$pair@$$CBIVt_editor_obelisk_reward@@@std@@U_Kfn@?$map@IVt_editor_obelisk_reward@@U?$less@I@std@@V?$allocator@Vt_editor_obelisk_reward@@@3@@2@U?$less@I@2@V?$allocator@Vt_editor_obelisk_reward@@@2@@std@@IAEXPAU_Node@12@@Z	-	referent
@@ -7101,6 +7103,7 @@ rva	size	kind	name	unit	evidence
 0xfcbe0	0x22	function	?_Construct@std@@YIXPAVt_editor_obelisk_reward@@ABV2@@Z	-	body
 0xfcc10	0x3f	function	?fill@std@@YIXPAV?$t_counted_ptr@Vt_artifact_ai_importance_listbox_index@?%c:\work\campaign_editor\edit_adventure_map.cpp@@@@0ABV2@@Z	-	body
 0xfcc50	0x4d	function	?copy_backward@std@@YIPAV?$t_counted_ptr@Vt_artifact_ai_importance_listbox_index@?%c:\work\campaign_editor\edit_adventure_map.cpp@@@@PAV2@00@Z	-	body
+0xfcca0	0x10	function	?_Construct@std@@YIXPAV?$t_counted_ptr@Ut_color_count@@@@ABV2@@Z	-	body
 0xfcca0	0x10	function	?_Construct@std@@YIXPAV?$t_counted_ptr@Vt_artifact_ai_importance_listbox_index@?%c:\work\campaign_editor\edit_adventure_map.cpp@@@@ABV2@@Z	-	body
 0xfccb0	0xe0	function	?_Construct@std@@YIXPAV?$t_editor_global_event@Vt_editor_global_timed_event_base@@Ut_editor_global_timed_event_traits@@@@ABV2@@Z	-	referent
 0xfcd90	0xaf	function	?_Construct@std@@YIXPAV?$t_editor_global_event@Vt_editor_triggerable_event@@Ut_editor_global_triggerable_event_traits@@@@ABV2@@Z	-	body
@@ -13183,7 +13186,7 @@ rva	size	kind	name	unit	evidence
 0x1ffe40	0x65	function	?notify_descendants@?%c:\work\campaign_editor\minimization_noticer.cpp@@YIXAAVCWnd@@V?$t_notification@$1??_9@$BA@AE@1@@Z	-	referent
 0x1ffeb0	0x65	function	?notify_descendants@?%c:\work\campaign_editor\minimization_noticer.cpp@@YIXAAVCWnd@@V?$t_notification@$1??_9@$B3AE@1@@Z	-	referent
 0x1fff20	0x20	function	_$E217	minimization_noticer	body
-0x1fff40	0x20	function	_$E217	unit_1fff40	body
+0x1fff40	0x20	function	_$E23	missile_type	body
 0x1fff70	0x20	function	_$E225	named_event_list_dialog	body
 0x1fff90	0x8	function	??_9@$BNM@AE	-	body
 0x1fffa0	0x8	function	??_9@$BOA@AE	-	body
@@ -13605,7 +13608,7 @@ rva	size	kind	name	unit	evidence
 0x2158a0	0x15a	function	??0?$t_constructor_failure@Vt_ownable_owner_pane@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
 0x215a00	0xb8	function	??1t_ownable_owner_pane@@UAE@XZ	-	body
 0x215c10	0x20	function	_$E223	ownable_owner_pane	body
-0x215c30	0x20	function	_$E217	unit_215c30	body
+0x215c30	0x20	function	_$E19	palette_creator	body
 0x216030	0x1e	function	??_Gt_patrol_info_pane@@UAEPAXI@Z	-	referent
 0x216050	0x15a	function	??0?$t_constructor_failure@Vt_patrol_info_pane@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
 0x2161b0	0xd8	function	??1t_patrol_info_pane@@UAE@XZ	-	body
@@ -13628,7 +13631,7 @@ rva	size	kind	name	unit	evidence
 0x218620	0x29	function	_$E17	profile	body
 0x218650	0x20	function	_$E15	profile	body
 0x218670	0x20	function	_$E24	profile	body
-0x218690	0x20	function	_$E217	unit_218690	body
+0x218690	0x20	function	_$E19	progress_handler	body
 0x218a40	0x5	function	??1?$t_script_expression_pane@Vt_editor_script_boolean_expression@@@@UAE@XZ	-	referent
 0x218a40	0x5	function	??1?$t_script_expression_pane@Vt_editor_script_numeric_expression@@@@UAE@XZ	-	referent
 0x218a40	0x5	function	??1CCommonDialog@@UAE@XZ	-	referent
@@ -13928,7 +13931,7 @@ rva	size	kind	name	unit	evidence
 0x22ccb0	0x143	function	?draw_shadow_to@t_simple_adv_object_image@@UBEXHABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z	-	body
 0x22ce00	0x111	function	?draw_shadow_to@t_simple_adv_object_image@@UBEXHAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z	-	body
 0x22cf20	0x20	function	_$E21	simple_adv_object_image	body
-0x22cf40	0x20	function	_$E217	unit_22cf40	body
+0x22cf40	0x20	function	_$E19	skill	body
 0x22cf60	0x24	function	_$E23	skill_properties	body
 0x22cf90	0xa	function	_$E21	skill_properties	referent
 0x22cfa0	0x24	function	_$E28	skill_properties	body
@@ -13978,6 +13981,7 @@ rva	size	kind	name	unit	evidence
 0x231010	0x130	function	??A?$t_enum_map@W4t_artifact_slot@@@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_artifact_slot@@@Z	-	body
 0x231010	0x130	function	??A?$t_enum_map@W4t_artifact_type@@@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_artifact_type@@@Z	-	body
 0x231010	0x130	function	??A?$t_enum_map@W4t_creature_type@@@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_creature_type@@@Z	-	body
+0x231010	0x130	function	??A?$t_enum_map@W4t_missile_type@@@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_missile_type@@@Z	-	body
 0x231010	0x130	function	??A?$t_enum_map@W4t_skill_mastery@@@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_skill_mastery@@@Z	-	body
 0x231010	0x130	function	??A?$t_enum_map@W4t_skill_type@@@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_skill_type@@@Z	-	body
 0x231010	0x130	function	??A?$t_enum_map@W4t_spell@@@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_spell@@@Z	-	body
@@ -14977,8 +14981,8 @@ rva	size	kind	name	unit	evidence
 0x2630d8	0x6	function	?_query_new_mode@@YAHXZ	-	referent
 0x2630e8	0xbd	function	__except_handler3	-	referent
 0x2631c0	0x17	function	_abort	-	referent
-0x274664	0x97	function	?_Xlen@std@@YAXXZ	-	referent
-0x27474c	0x84	function	?_Xran@std@@YAXXZ	-	referent
+0x274664	0x5a	function	?_Xlen@std@@YAXXZ	-	referent
+0x27474c	0x5a	function	?_Xran@std@@YAXXZ	-	referent
 0x2747e8	0x7e	function	??0_Lockit@std@@QAE@XZ	-	referent
 0x274884	0x15	function	??1_Lockit@std@@QAE@XZ	-	referent
 0x2748ba	0x56	function	?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z	-	referent
@@ -31400,7 +31404,7 @@ rva	size	kind	name	unit	evidence
 0x43495b	0x0	data	_?is_initialized@?1??get_factories@@YIABV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@@2@@std@@XZ@4_NA	create_default_army	referent
 0x43495c	0x0	data	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@@2@@std@@1IA	-	referent
 0x434960	0x0	data	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$t_shared_ptr@Vt_army_stack_factory@?%c:\work\campaign_editor\create_default_army.cpp@@@@@2@@std@@1PAU_Node@12@A	-	referent
-0x434968	0x0	data	_?$S242@?1??allowed_actions@t_display_text_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@CIABV?$bitset@$0DG@@std@@XZ@4EA	create_script_action	referent
+0x434968	0x0	data	_?$S244@?1??allowed_actions@t_display_text_dialog@?%c:\work\campaign_editor\create_script_action.cpp@@CIABV?$bitset@$0DG@@std@@XZ@4EA	create_script_action	referent
 0x434970	0x0	data	_k_shadow	create_script_action	referent
 0x434978	0x0	data	_k_margin	create_script_action	referent
 0x434980	0x0	data	_k_border	create_script_action	referent
@@ -32118,9 +32122,9 @@ rva	size	kind	name	unit	evidence
 0x457a00	0x0	data	_g_transitions	transitions	referent
 0x457a08	0x0	data	?g_transition_masks@@3Vt_transition_set_group@@A	-	referent
 0x457a0a	0x0	data	?g_initialized@?%c:\work\campaign_editor\transitions.cpp@@3_NA	-	referent
-0x457a10	0x0	data	_g_control	htmlhelp	referent
-0x457a18	0x0	data	_g_failed	htmlhelp	referent
-0x457a20	0x0	data	_g_html_help	htmlhelp	referent
+0x457a10	0x0	data	_g_control$S28972	htmlhelp	referent
+0x457a18	0x0	data	_g_failed$S28973	htmlhelp	referent
+0x457a20	0x0	data	_g_html_help$S28974	htmlhelp	referent
 0x457a24	0x0	data	?_new_handler@@3P6AXXZA	-	referent
 0x457a28	0x0	data	_?entry@?1??_heapwalk@@9@9$S8580	shmalloc	referent
 0x457a4c	0x0	data	_MemDefaultPool	-	referent
@@ -32135,7 +32139,7 @@ rva	size	kind	name	unit	evidence
 0x457a8c	0x0	data	__shi_mutexMov	-	referent
 0x457a90	0x0	data	_shi_sharedPools$S22688	syswin32	referent
 0x457a94	0x0	data	_shi_poolsToFree	-	referent
-0x457a98	0x0	data	_?version@?1??shi_isNT@@9@9$S23050	syswin32	referent
+0x457a98	0x0	data	_?version@?1??shi_isNT@@9@9$S23052	syswin32	referent
 0x457a9c	0x0	data	__shi_poolTerminating	-	referent
 0x457aa0	0x0	data	_MemDefaultPoolPageSize	-	referent
 0x457aa4	0x0	data	_shi_unusedExtents$S8583	region	referent

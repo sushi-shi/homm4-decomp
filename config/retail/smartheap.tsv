@@ -17,9 +17,10 @@
 #                      `6.01`: the DLL of 6.01.3. It is the build for several processors, which locks a pool with more code.
 #                      `6.00`: a function that locks a pool, by the DLL of 6.00.3, the common build. Of the ten functions of the program
 #                              that do so seven are as long as there, two are 5 and 10 bytes shorter, and MemPoolCheck is 95 shorter.
+#                      `6.02`: the DLLs of 6.02. The campaign editor shows that 6.01 has the function: LINK met its import there.
 #                      `3.12`, `1996`: HA312W32.DLL and the library of 1996. No DLL of 6.0 has these five; LINK drops from a DLL, too,
 #                              what nothing calls. There may be more of their kind in the library.
-#                @shi_sysReallocNear@8, _shi_closePoolInitMutex and _shi_isTaskRegistered are names of ours.
+#                @shi_sysReallocNear@8, _shi_closePoolInitMutex, @shi_sysYield@0 and _shi_isTaskRegistered are names of ours.
 # refers_to      what a dropped function names, in the order in which an object lists it: by the last use, from behind. An address
 #                is a variable of the program, or a function whose name is not known.
 object	unit	position	name	rva	length	relocs	state	refers_to
@@ -135,7 +136,8 @@ object	unit	position	name	rva	length	relocs	state	refers_to
 8	syswin32	38	_shi_leavePoolInitMutexWriter	0x4dd210	-	-	probable	-
 8	syswin32	39	_shi_closePoolInitMutex	-	64	7	6.01	0x688fe8 __imp__DeleteCriticalSection@4 0x6d4340 0x6d30f8 __imp__CloseHandle@4
 8	syswin32	40	@_shi_getCurrentThreadID@0	0x4dd220	-	-	certain	-
-8	syswin32	41	_shi_isNT	0x4dd230	-	-	certain	-
+8	syswin32	41	@shi_sysYield@0	-	16	1	6.02	__imp__Sleep@4
+8	syswin32	42	_shi_isNT	0x4dd230	-	-	certain	-
 9	pool	1	_MemPoolInit@4	0x4dd250	-	-	certain	-
 9	pool	2	_MemPoolInitFS@12	-	48	1	6.01	@_shi_initPool@36
 9	pool	3	_MemPoolInitRegion@12	-	32	1	6.01	_MemPoolInitRegionEx@16

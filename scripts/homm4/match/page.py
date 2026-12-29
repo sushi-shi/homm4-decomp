@@ -24,7 +24,7 @@ from homm4.match.ledger import Row
 PAGE = ROOT / "docs/scores.md"
 START, END = "<!-- match-score:start -->", "<!-- match-score:end -->"
 #: What we compile, by the library that the linker map names: `-` are the objects of the program itself.
-MODULES = {"-": "game", "haw32m": "smartheap-6.01", "zlib": "zlib-1.1.3", "htmlhelp": "htmlhelp"}
+MODULES = {"-": "game", "haw32m": "smartheap-6.01", "shmfc": "smartheap-6.01", "zlib": "zlib-1.1.3", "htmlhelp": "htmlhelp"}
 #: The rest comes as objects.
 LIBRARIES = {
     "libcmt": ("C and C++ runtime", "linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`"),

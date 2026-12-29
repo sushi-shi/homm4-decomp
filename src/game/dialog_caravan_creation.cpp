@@ -17,6 +17,7 @@
 #include "creature_array_window.h"
 #include "creature_icon_window.h"
 #include "creature_traits.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
 #include "footprint.h"
@@ -654,7 +655,7 @@ void t_dialog_caravan_creation::on_towns_changed()
 	bool changed = false;
 	int  position = m_visible_locations[0].index;
 
-	for (int type = 0; type < k_location_type_count; type++)
+	for (t_location_type type = k_to_town; type < k_location_type_count; enum_incr(type))
 	{
 		std::vector<t_location_ptr>::iterator i;
 

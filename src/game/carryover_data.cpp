@@ -527,17 +527,17 @@ void t_carryover_data::take_artifacts_from_heroes(t_artifact_set const& artifact
 	for (i = m_human_heroes.begin(); i != m_human_heroes.end(); i++)
 	{
 		t_counted_ptr<t_hero_carryover_data> hero = *i;
-		int                                  slot;
+		t_artifact_slot                      slot;
 
-		for (slot = 0; slot < k_artifact_slot_hero_count; enum_incr(slot))
+		for (slot = static_cast<t_artifact_slot>(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
-			t_artifact const& artifact = hero->get_artifact(static_cast<t_artifact_slot>(slot));
+			t_artifact const& artifact = hero->get_artifact(slot);
 			t_artifact_type   type = artifact.get_icon();
 
 			if (type >= 0 && artifacts[type])
 			{
 				m_artifacts[type].push_back(t_carryover_artifact(artifact, hero->get_player_color()));
-				hero->set_artifact(static_cast<t_artifact_slot>(slot), t_artifact());
+				hero->set_artifact(slot, t_artifact());
 			}
 		}
 

@@ -8,7 +8,9 @@ release. Machine code may change.
 
 - Prefer clearer control flow, safer interfaces and incremental C++17
   migration. Keep the Visual C++ 6.0 and Clang C++17 builds working. Both use
-  the standard library of Visual C++ 6.0.
+  the standard library of Visual C++ 6.0. The campaign editor, which compiles
+  over 100 files of `src/game` again, has the first of the two builds
+  ([The campaign editor](docs/campaign-editor.md)).
 - Preserve file layouts, numeric IDs, maps, campaigns, saved games, network
   messages and random number consumption. For example, an early return that
   skips a random draw can change every later battle roll. Keep the results of

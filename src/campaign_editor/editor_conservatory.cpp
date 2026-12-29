@@ -44,7 +44,7 @@ t_town_type t_editor_conservatory::get_alignment() const
 	return t_town_type(get_model().get_qualified_type().major_subtype());
 }
 
-// The spells came with version 1. Nobody looks whether they could be read.
+// Version 1 added the spells. A failed spell read throws t_streambuf_read_failure.
 VA(0x00572870, 0x100)
 bool t_editor_conservatory::read(std::streambuf& stream)
 {
@@ -144,8 +144,11 @@ void t_editor_random_conservatory::import_text(std::istream& stream)
 	}
 }
 
-// The link came with version 1 and the spells with version 2. Nobody looks whether
-// the spells could be read.
+// Version 1 added the link. Version 2 puts the spells before it.
+//
+// Chosen for the match, not proven: a switch for the spell lists.
+//
+// Evidence: the reader subtracts 2 before skipping both lists. An if changes the branch.
 VA(0x005730e0, 0x11d)
 bool t_editor_random_conservatory::read(std::streambuf& stream)
 {
@@ -157,10 +160,10 @@ bool t_editor_random_conservatory::read(std::streambuf& stream)
 			return true;
 		if (version < 0 || version > k_random_version)
 			return false;
-		switch (version) // Chosen for the match, not proven: that it is no if
+		switch (version)
 		{
 		case 2:
-			{
+		{
 			t_spell_set allowed_spells;
 			t_spell_set required_spells;
 
@@ -168,7 +171,7 @@ bool t_editor_random_conservatory::read(std::streambuf& stream)
 			::read(stream, required_spells);
 			set_allowed_spells(allowed_spells);
 			set_required_spells(required_spells);
-			}
+		}
 		}
 		if (!t_editor_linked_object::read(stream))
 			return false;

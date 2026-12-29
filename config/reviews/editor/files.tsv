@@ -57,3 +57,5 @@ src/campaign_editor/editor_garrisoned_adv_object.cpp	25	0		9ebf136a777e1d3a1cc1f
 include/campaign_editor/editor_garrisoned_adv_object.h	14	0		e9fc77ef050561e4b9df23c779274f435b47d46da651d4a67178fbee89578236
 src/campaign_editor/editor_town.cpp	82	3	Built-in import loop inferred from the exception path	b4744ef765ee42065a493ccadadccd011b5fa5e670d9e4c149636053af971c3f
 include/campaign_editor/editor_town.h	8	0		33bb1a651d48bba318c6600635b29ad0eb1181d69a4876c3bbf4e9c034564b97
+src/campaign_editor/editor_conservatory.cpp	15	1	Version 2 switch inferred	bdbe1eb1e44ba86bab2a2686227375845a3b880bde9d3721eb049166088cc4f4
+include/campaign_editor/editor_conservatory.h	10	0		b861efce2f57f43474931763a84c8015531cbd9d597309c143015324eff1e81c

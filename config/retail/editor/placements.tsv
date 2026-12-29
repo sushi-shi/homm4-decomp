@@ -17489,6 +17489,7 @@ rva	size	kind	name	unit	evidence
 0x341c34	0x0	data	??_8t_editor_carryover_hero@@7Bt_editor_adv_object@@@	-	referent
 0x341c40	0x0	data	??_7?$t_typed_import_text_error@Vt_editor_carryover_hero@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@6B@	-	referent
 0x341c50	0x0	data	??_7?$t_editor_adv_object_type_factory@Vt_editor_carryover_hero@@@@6B@	-	referent
+0x341c60	0x0	data	_k_adv_object_version	editor_clipboard	referent
 0x341c60	0x0	data	_k_version	editor_clipboard	referent
 0x341c68	0x0	data	??_7t_expansion_version_visitor@@6B@	-	referent
 0x341e04	0x0	data	??_7t_editor_coliseum@@6Bt_abstract_adv_object@@@	-	referent
@@ -18156,6 +18157,7 @@ rva	size	kind	name	unit	evidence
 0x348914	0x0	data	?k_obelisk_color_names@@3QBQBVt_external_string@@B	-	referent
 0x348954	0x0	data	??_7t_thumbnail_cache_data@?%c:\work\campaign_editor\object_thumbnail_cache.cpp@@6B@	-	referent
 0x34896c	0x0	data	??_7?$t_abstract_cache_data@V?$t_abstract_bitmap@G@@@@6B@	-	referent
+0x348988	0x0	data	_k_adv_object_version	obstacle_brush_customize_page	referent
 0x348988	0x0	data	_k_object_version	obstacle_brush_customize_page	referent
 0x34898c	0x0	data	_k_brush_file_signature	obstacle_brush_customize_page	referent
 0x348994	0x0	data	_k_brush_file_version	obstacle_brush_customize_page	referent
@@ -18186,6 +18188,7 @@ rva	size	kind	name	unit	evidence
 0x348e74	0x0	data	??_7t_obstacle_brush_properties_dialog@@6B@	-	referent
 0x348f50	0x0	data	_k_first_tile_distance	obstacle_paint_brush	referent
 0x348f58	0x0	data	_k_distance_tolerance	obstacle_paint_brush	referent
+0x348f80	0x0	data	_k_adv_object_version	obstacle_paint_brush_list	referent
 0x348f80	0x0	data	_k_object_version	obstacle_paint_brush_list	referent
 0x348f84	0x0	data	_k_version	obstacle_paint_brush_list	referent
 0x348f90	0x0	data	?messageMap@t_obstacle_tool_options_dialog@@1UAFX_MSGMAP@@B	-	referent

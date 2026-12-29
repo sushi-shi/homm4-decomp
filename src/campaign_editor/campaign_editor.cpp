@@ -21,6 +21,7 @@
 #include "constructor_failure.h"
 #include "convert_16_bit.h"
 #include "dialog_template_data.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "game_time.h"
 #include "idle_processor.h"
@@ -295,8 +296,8 @@ void load_resources(std::string const& directory, std::string const& data_direct
 	add_resource_file((data_directory + "new.h4r").c_str());
 	add_resource_folder(data_directory.c_str());
 
-	bool has_storm = get_installed_expansion() >= 1;
-	bool has_x2 = get_installed_expansion() >= 2;
+	bool has_storm = get_installed_expansion() >= k_gathering_storm;
+	bool has_x2 = get_installed_expansion() >= k_winds_of_war;
 
 	if (has_x2)
 	{

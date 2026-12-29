@@ -81,4 +81,8 @@ inline bool operator==(t_editor_script_boolean_expression const& left, t_editor_
 	return left.equals(right);
 }
 
+// Variable names in expressions and assignments use letters, digits and underscores.
+bool is_variable_name_char(char ch);
+bool is_valid_variable_name(std::string const& name);
+
 #endif

@@ -27,8 +27,6 @@ enum t_adv_object_kind
 	k_adv_object_kind_count
 };
 
-int const k_adv_object_version = 3;
-
 namespace
 {
 	// Writes what read_editor_adv_object must know to make the object.
@@ -44,6 +42,8 @@ namespace
 	};
 }
 
+// Retail bug: if writing a stationary object type fails, visit returns false. This only asks
+// accept to visit the base class. The writer still reports success unless an exception escapes.
 VA(0x0053eaf0, 0x66)
 bool t_editor_adv_object_writer::write(std::streambuf& stream, t_editor_adv_object const& object)
 {
@@ -120,6 +120,8 @@ static std::auto_ptr<t_editor_stationary_adv_object> read_stationary_adv_object(
 		type = model->get_qualified_type();
 	if (type != model->get_qualified_type())
 	{
+		typedef t_adv_object_type_change_set::value_type t_adv_object_type_change;
+
 		bool                     accepted = true;
 		t_adv_object_type_change change(model->get_qualified_type(), type);
 
@@ -179,6 +181,7 @@ static std::auto_ptr<t_editor_army> read_army(std::streambuf& stream, int versio
 
 	std::auto_ptr<t_editor_army> army(new t_editor_army);
 
+	// Evidence: 0x53f240+0x160 tests the version again even though it is at least 2 here.
 	if (version >= 1 && !army->read(stream))
 		return std::auto_ptr<t_editor_army>(NULL);
 	return army;

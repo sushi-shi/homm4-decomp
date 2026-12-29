@@ -8,8 +8,6 @@
 #include "editor_script_action_subtype_base.h"
 #include "shared_ptr.h"
 
-class t_editor_script_sequence;
-
 class t_failed_to_read_script_action : public std::exception
 {
 };

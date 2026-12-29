@@ -6,18 +6,10 @@
 
 #include "escape_sequences.h"
 
-// Chosen for the match, not proven: that this is a function. The text without its special
-// characters lives until both parts are written.
-static void write_line(std::ostream& stream, std::string const& line)
-{
-	stream << line.c_str();
-	stream << "\r\n";
-}
-
 VA(0x00637bd0, 0x8f)
 void export_text(std::ostream& stream, std::string const& text)
 {
-	write_line(stream, add_escape_sequences(text));
+	stream << add_escape_sequences(text) << "\r\n";
 }
 
 // The line may still have the carriage return of Windows at its end.

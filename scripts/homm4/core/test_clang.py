@@ -12,6 +12,40 @@ from homm4.core import clang
 
 
 class HeaderMirror(unittest.TestCase):
+    def test_editor_conversions_keep_source_positions(self):
+        source = """namespace std { struct string { string(const char*); }; }
+struct CString { operator const char*() const; };
+template<class T> T maximum(T a, T b);
+template<class T> struct t_hero_name_enumerator {};
+template<class t_client> void visit(t_hero_name_enumerator<t_client>& enumerator);
+void run(CString m_name, long cyItem) {
+\tstd::string  name = m_name;
+\tstruct { long cy; } sizeCheck;
+\tmaximum(0, (cyItem - sizeCheck.cy) / 2);
+\tvisit(t_hero_name_enumerator<int>());
+}
+"""
+        with patch.object(clang.image, "IS_GAME", True):
+            self.assertEqual(clang.for_clang(source), source)
+        with patch.object(clang.image, "IS_GAME", False):
+            parsed = clang.for_clang(source)
+        self.assertEqual(list(map(len, source.splitlines())), list(map(len, parsed.splitlines())))
+        for token in ("name ", "m_name", "enumerator);", "cyItem", "sizeCheck"):
+            self.assertEqual(parsed.rindex(token), source.rindex(token))
+        unit = cindex.Index.create().parse("page.cpp", ["-std=c++98"], [("page.cpp", parsed)])
+        self.assertEqual([d.spelling for d in unit.diagnostics], [])
+
+    def test_script_description_lookup_before_subtype_definitions(self):
+        text = clang.descriptions("namespace std { struct string {}; }") + """
+template<class T> struct script {
+    std::string get_description(T const& value) const { return ::get_description(value); }
+};
+template struct script<t_editor_script_boolean_expression>;
+template struct script<t_editor_script_numeric_expression>;
+"""
+        unit = cindex.Index.create().parse("script.cpp", ["-std=c++98"], [("script.cpp", text)])
+        self.assertEqual([d.spelling for d in unit.diagnostics], [])
+
     def test_compiler_search_order_and_mfc_include(self):
         root = Path(self.enterContext(TemporaryDirectory()))
         for folder in ("sdk/include", "vc/include", "vc/mfc/INCLUDE"):

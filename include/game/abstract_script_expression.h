@@ -192,7 +192,7 @@ inline t_counted_ptr<t_abstract_script_numeric_expression> t_script_numeric_expr
 {
 	typedef t_script_numeric_expression<t_type> t_actual;
 
-	assert(dynamic_cast<t_actual const*>(this) != 0);
+	assert(dynamic_cast<t_actual const*>(this) != NULL);
 	return new t_actual(static_cast<t_actual const&>(*this));
 }
 
@@ -223,7 +223,7 @@ inline t_counted_ptr<t_abstract_script_boolean_expression> t_script_boolean_expr
 {
 	typedef t_script_boolean_expression<t_type> t_actual;
 
-	assert(dynamic_cast<t_actual const*>(this) != 0);
+	assert(dynamic_cast<t_actual const*>(this) != NULL);
 	return new t_actual(static_cast<t_actual const&>(*this));
 }
 

@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from homm4.core.pe import Pe
 from homm4.core.project import SPEC
 
-CURSOR, ICON, GROUP_CURSOR, GROUP_ICON, MANIFEST = 1, 3, 12, 14, 24
+CURSOR, BITMAP, ICON, GROUP_CURSOR, GROUP_ICON, MANIFEST = 1, 2, 3, 12, 14, 24
 
 
 @dataclass(frozen=True)
@@ -112,3 +112,15 @@ def picture_file(resources: list[Resource], group: Resource) -> bytes:
         bodies.append(body)
         at += len(body)
     return group.data[:6] + b"".join(entries) + b"".join(bodies)
+
+
+def bitmap_file(bitmap: Resource) -> bytes:
+    """Prepend BITMAPFILEHEADER. The editor uses indexed, uncompressed Windows DIBs."""
+    dib = bitmap.data
+    header, bits, compression, used = struct.unpack_from("<I10xHI12xI", dib)
+    if header != 40 or bits not in (1, 4, 8) or compression:
+        raise ValueError(f"{bitmap} is not an indexed RGB bitmap")
+    offset = header + 4 * (used or 1 << bits)
+    if offset > len(dib):
+        raise ValueError(f"{bitmap} has an incomplete palette")
+    return struct.pack("<2sIHHI", b"BM", 14 + len(dib), 0, 0, 14 + offset) + dib

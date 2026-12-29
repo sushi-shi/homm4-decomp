@@ -31,7 +31,7 @@ files as the game.
 | `map_renderer` | 221 / 221 |
 
 Use the [ledger](../../config/match_baseline.editor.tsv) for the last checkpoint and
-`homm4 --image editor status functions --unit UNIT --non-exact` after building a unit.
+`homm4 --image editor status functions --unit UNIT --non-exact --cur` after building a unit.
 
 ### Earlier inventory
 
@@ -72,10 +72,12 @@ functions matched in the game with the vector set's range insertion and the bitm
    members of a dialog in `dialogs.tsv` there.
 3. **Read [the leads](leads.md#the-campaign-editor)** before a new object: they say what was tried and what a class is known to hold.
 
-The main work left is in the campaign document and its undo actions, the map window, the
-remaining controls and the unidentified objects. `edit_gateway` shows the pattern of a dialog
-that edits a map object. [The link](editor-image.md) and [Objective Toolkit](objective-toolkit.md)
-have their own plans.
+The [current ledger](../../config/match_baseline.editor.tsv) and the missing-function
+reports take precedence over the historical groups below. The campaign document
+has two small library functions missing in its object. Check their actual owners
+in the editor link. The map window and palette controls still need instruction
+matches. See [the link](editor-image.md#the-link) and the
+[Stingray inputs](objective-toolkit.md) for the next steps.
 
 ## small own objects without templates
 

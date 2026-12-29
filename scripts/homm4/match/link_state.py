@@ -47,6 +47,8 @@ class State(NamedTuple):
 
 def original(there: Pe, here: Pe) -> bytes:
     """The original's file as LINK wrote it, with the resources, too, once ours are the same."""
+    if not image.IS_GAME:
+        return there.data
     data, section = bytearray(there.data), there.section(".rsrc")
     if (linked := resources.as_linked(there, here)) is not None:
         data[section.raw:section.raw + section.raw_size] = linked.ljust(section.raw_size, b"\0")
@@ -74,6 +76,8 @@ def measure(there: Pe, here: Pe, beside: dict[str, tuple[int, int]]) -> State:
 
 def write(state: State, path: Path = STATE) -> bool:
     command = "homm4 link-diff --write" + (" --image build/link/exact" if path == EXACT else "")
+    if not image.IS_GAME:
+        command = f"homm4 --image {image.KEY} link-diff --write"
     return tsv.write(path, HEADER, state.parts, BANNER.format(linked=state.linked, command=command))
 
 

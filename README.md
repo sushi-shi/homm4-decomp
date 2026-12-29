@@ -88,8 +88,21 @@ homm4 --image editor status functions --unit listbox_with_delete_handler
 The [image guide](docs/tooling/images.md) covers shared code, placements
 and checkpoints. `homm4 build --fast UNIT` targets the game by default.
 A full `homm4 build` checks both programs. Use `homm4 build --skip-image editor`
-for a game-only checkout. The editor has function comparisons today.
-Its [link is still open](docs/todos/editor-image.md).
+for a game-only checkout.
+
+To build and link the Windows editor after `init`, run
+
+```sh
+homm4 --image editor build
+homm4 --image editor link
+homm4 --image editor link-diff
+```
+
+The result and the linker's map are in `build/editor/link/`. The editor uses your
+original executable for the two commercial Stingray libraries and binary resources.
+The [link guide](docs/tooling/images.md#linking-the-editor) explains the inputs and
+the [remaining differences](docs/todos/editor-image.md#the-link). The function scores
+above cover the compiled sources. They exclude Objective Toolkit and Foundation.
 
 ## Working on a function
 

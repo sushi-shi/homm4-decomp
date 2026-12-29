@@ -4,6 +4,8 @@
     homm4 link --debug      the debug objects, for the map that `homm4 debug-map` compares: debug_link.py
     homm4 link --exact     a second link of the same objects, in which a copy of LINK is told the original's decisions: exact.py.
                             KINDS, `fold,text` and so on, takes some of them, and --write renews their tables
+    homm4 --image editor link   link the campaign editor in build/editor/link
+    homm4 link --resources      compile the selected resource script and check it against the original
     homm4 link --force      write the executable although symbols are missing (LINK /FORCE:UNRESOLVED): only to look at it
 
     objdiff/base/*.obj  in the order of link-order.tsv --+
@@ -58,23 +60,24 @@ from pathlib import Path
 from homm4 import model
 from homm4.build import debug_link, vendor
 from homm4.compile import cc
-from homm4.core import coff, placeholders, resources, tables, tsv, wine
+from homm4.core import coff, image, placeholders, resources, tables, tsv, wine
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
-from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
+from homm4.core.project import MANIFEST, ROOT, SPEC, find_ci, sources, toolchain
 from homm4.match.link_state import SOURCE
 
-FOLDER = ROOT / "build/link"
-IMAGE = FOLDER / "heroes4.exe"
+FOLDER = ROOT / image.path("build/link")
+IMAGE = FOLDER / Path(image.pin()["path"]).name
 UNRESOLVED = FOLDER / "unresolved.tsv"
-SCRIPT = ROOT / "src/game/heroes4.rc"
+SCRIPT = ROOT / "src" / image.pin().get("sources", "game") / IMAGE.with_suffix(".rc").name
+TOOLKIT = ROOT / "vendor/objective-toolkit/resources"
 #: The C files of the game's project -> the unit in front of which the object stands, None behind the last one.
 C_FILES = {"smart_heap_first": "abbreviate_number", "smart_heap": "sorted_clip_list",
            **dict.fromkeys(("gamespy_rest_1", "gamespy_rest_2", "gamespy_rest_3", "gamespy_rest_4", "gamespy_query", "gamespy_md5",
                             "gamespy_platform"))}
 #: Seconds. LINK needs three minutes alone, and the machine is shared.
 LIMIT = 1800
-READ = ("src", "include", "vendor", "config/units.toml")       # what the compiler reads
+READ = ("src", "include", "vendor", str(MANIFEST.relative_to(ROOT)))       # what the compiler reads
 OPTIONS = ("/NOLOGO", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO", "/OPT:REF", "/MACHINE:IX86")
 LIBRARIES = ("wsock32", "kernel32", "user32", "gdi32", "winspool", "comdlg32", "advapi32", "shell32", "ole32", "oleaut32", "uuid",
              "odbc32", "odbccp32", "zlib", "ddraw", "winmm", "dsound", "dxguid", "binkw32", "mss32", "version", "haw32m")
@@ -110,7 +113,7 @@ def definitions() -> dict[str, set[str]]:
 def causes(missing: dict[str, set[str]]) -> list[tuple[str, ...]]:
     """(cause, name, its address in the executable, its unit in the map of 2002, who needs it, what we or the original have)"""
     ours, places, kept = definitions(), {}, {}
-    homes = {row["name"]: row["unit"] for file in ("shapes.tsv", "variables.tsv") for row in tsv.read(tables.SYMBOLS / file)}
+    homes = {row["name"]: row["unit"] for file in ("shapes.tsv", "variables.tsv") for row in tables.rows(tables.SYMBOLS / file)}
     for row in tsv.read(model.OUTPUT):
         places.setdefault(row["name"], row)
         if row["kind"] == "function":
@@ -119,7 +122,7 @@ def causes(missing: dict[str, set[str]]) -> list[tuple[str, ...]]:
     for name, users in missing.items():
         place, match = places.get(name, {"rva": "-", "kind": "-"}), ENTITY.match(name)
         others = " ".join(sorted(ours[match[0]])) if match else ""
-        if match is None:
+        if match is None or (not image.IS_GAME and ("SEC" in name or name.startswith("?sec_") or name.startswith("?g_sec_"))):
             cause = "library"
         elif others and name not in homes:
             cause = "wrong name"
@@ -130,25 +133,56 @@ def causes(missing: dict[str, set[str]]) -> list[tuple[str, ...]]:
     return sorted(rows, key=lambda row: (CAUSES.index(row[0]), row[1]))
 
 
+def script_files(script: Path, original: list[resources.Resource]) -> dict[Path, bytes]:
+    """The binary inputs named by this script. Only the editor uses a res subfolder."""
+    kinds = {"ICON": resources.GROUP_ICON, "CURSOR": resources.GROUP_CURSOR, "BITMAP": resources.BITMAP, "TYPELIB": "TYPELIB"}
+    files = {}
+    pattern = r'^(\d+) (ICON|CURSOR|BITMAP|TYPELIB) "((?:res\\\\)?[\w.-]+)"$'
+    for number, statement, name in re.findall(pattern, script.read_text("latin-1"), re.M):
+        key = kinds[statement], int(number)
+        matches = [item for item in original if (item.kind, item.name) == key]
+        if len(matches) != 1:
+            raise SystemExit(f"[link] {script.name} needs one {statement} {number}, found {len(matches)}")
+        item, = matches
+        if statement == "BITMAP":
+            data = resources.bitmap_file(item)
+        elif statement == "TYPELIB":
+            data = item.data
+        else:
+            data = resources.picture_file(original, item)
+        files[Path(name.replace("\\\\", "/"))] = data
+    return files
+
+
 def compile_script() -> Path:
-    """The .res of the script. Its binary files come out of the executable, and every resource must be the executable's."""
-    folder, out, original = FOLDER / "rc", FOLDER / "heroes4.res", resources.of_image(Pe(VIEW))
+    """Run RC, then compare every compiled resource to the selected program."""
+    folder, out, original = FOLDER / "rc", IMAGE.with_suffix(".res"), resources.of_image(Pe(VIEW))
     folder.mkdir(parents=True, exist_ok=True)
-    text = SCRIPT.read_text()
-    (folder / SCRIPT.name).write_text(text)
-    for name, statement, file in re.findall(r'^(\d+) (ICON|CURSOR) "(.+)"$', text, re.M):
-        kind = resources.GROUP_ICON if statement == "ICON" else resources.GROUP_CURSOR
-        group = next(resource for resource in original if (resource.kind, resource.name) == (kind, int(name)))
-        (folder / file).write_bytes(resources.picture_file(original, group))
+    (folder / SCRIPT.name).write_bytes(SCRIPT.read_bytes())
     tree = toolchain(SPEC["toolchain"]["default"])
+    scripts, includes = [SCRIPT], [tree / "include"]
+    if not image.IS_GAME:
+        (folder / "resource.h").write_bytes(SCRIPT.with_name("resource.h").read_bytes())
+        scripts.extend(TOOLKIT.glob("*.rc"))
+        includes = [tree / "mfc/INCLUDE", *includes, TOOLKIT]
+    for script in scripts:
+        for name, data in script_files(script, original).items():
+            (folder / name).parent.mkdir(exist_ok=True)
+            (folder / name).write_bytes(data)
     out.unlink(missing_ok=True)
     code, said = wine.run([str(find_ci(tree / "bin", "rc.exe")), "/r", f"/fo{wine.windows(out)}", SCRIPT.name], cwd=folder,
-                          outputs=[out], INCLUDE=wine.windows(tree / "include"))
+                          outputs=[out], INCLUDE=";".join(map(wine.windows, includes)))
     if code:
         raise SystemExit(f"[link] {SCRIPT.name}:\n{said}")
-    # GOG added the manifest.
-    if wrong := set(resources.of_script(out.read_bytes())) ^ {theirs for theirs in original if theirs.kind != resources.MANIFEST}:
+    # GOG sorted the game's resources and added a manifest. The editor still has LINK's order.
+    built = resources.of_script(out.read_bytes())
+    if image.IS_GAME:
+        original = [item for item in original if item.kind != resources.MANIFEST]
+    if wrong := set(built) ^ set(original):
         raise SystemExit(f"[link] {SCRIPT.name} and the executable differ in " + ", ".join(sorted(map(str, wrong))))
+    if len(built) != len(original) or (not image.IS_GAME and built != original):
+        raise SystemExit(f"[link] {SCRIPT.name} differs from the executable in resource count or order")
+    print(f"[link] {out.name} agrees with {len(built)} resources of {IMAGE.name}")
     return out
 
 
@@ -169,16 +203,34 @@ def objects(units: list[str]) -> list[str]:
             *(compile_c(name) for name, unit in C_FILES.items() if unit is None)]
 
 
+def editor_libraries(order: list[tables.Unit]) -> list[str]:
+    """The editor links HTML Help and MFC. Its zlib and SmartHeap have their own flags and members."""
+    files = []
+    for name in ("zlib", "htmlhelp", "haw32m"):
+        members = [unit.unit for unit in order if unit.lib == name]
+        members.extend(unit for unit, start in tables.library_units(name).items() if start is None)
+        files.append(name + ".lib")
+        coff.archive(FOLDER / files[-1], [(unit + ".obj", (cc.BASE / f"{unit}.obj").read_bytes()) for unit in members])
+    from homm4.build import stingray
+    return [*files, "winmm.lib", stingray.write(FOLDER)]
+
+
 def prepare(force: bool) -> None:
     """Write all that LINK reads: the C objects, the resources, the libraries and the command."""
     order = [unit for unit in tables.link_order() if unit.unit in sources()]
     FOLDER.mkdir(parents=True, exist_ok=True)
-    coff.archive(FOLDER / "zlib.lib", [(f"{unit.unit}.obj", (cc.BASE / f"{unit.unit}.obj").read_bytes())
-                                       for unit in order if unit.lib == "zlib"])
-    libraries = vendor.command(LIBRARIES, {"zlib", *vendor.libraries(FOLDER)})
+    units = [unit.unit for unit in order if unit.lib == "-"]
+    if image.IS_GAME:
+        coff.archive(FOLDER / "zlib.lib", [(f"{unit.unit}.obj", (cc.BASE / f"{unit.unit}.obj").read_bytes())
+                                           for unit in order if unit.lib == "zlib"])
+        libraries = vendor.command(LIBRARIES, {"zlib", *vendor.libraries(FOLDER)})
+        inputs = objects(units)
+    else:
+        libraries = editor_libraries(order)
+        inputs = [f"..\\objdiff\\base\\{unit}.obj" for unit in units]
     lines = [*OPTIONS, *(["/FORCE:UNRESOLVED"] if force else []), f"/OUT:{IMAGE.name}", f"/MAP:{IMAGE.stem}.map",
-             *objects([unit.unit for unit in order if unit.lib == "-"]), compile_script().name, *libraries]
-    (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
+             *inputs, compile_script().name, *libraries]
+    IMAGE.with_suffix(".rsp").write_text("\n".join(lines) + "\n")
 
 
 def name_source(folder: Path, old: list[str]) -> None:
@@ -194,8 +246,9 @@ def run() -> tuple[int, str]:
     """Start LINK: its exit code and what it said."""
     tree = toolchain(SPEC["toolchain"]["default"])
     IMAGE.unlink(missing_ok=True)
-    return wine.run([str(find_ci(tree / "bin", "link.exe")), "@heroes4.rsp"], cwd=FOLDER, outputs=[IMAGE],
-                    clock=Pe(VIEW).stamp, limit=LIMIT, native=True, LIB=vendor.folders())
+    libraries = vendor.folders() if image.IS_GAME else ";".join(map(wine.windows, [tree / "lib", tree / "mfc/LIB"]))
+    return wine.run([str(find_ci(tree / "bin", "link.exe")), "@" + IMAGE.with_suffix(".rsp").name], cwd=FOLDER, outputs=[IMAGE],
+                    clock=Pe(VIEW).stamp, limit=LIMIT, native=True, LIB=libraries)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -204,7 +257,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--debug", nargs="?", const="", metavar="FOLDER", help="link the debug objects, those that this checkout lacks from FOLDER")
     parser.add_argument("--exact", nargs="?", const="", metavar="KINDS", help="tell a copy of LINK the original's decisions")
     parser.add_argument("--write", action="store_true", help="renew the tables of the exact link")
+    parser.add_argument("--resources", action="store_true", help="compile and compare the selected resource script alone")
     args = parser.parse_args(argv)
+    if args.resources:
+        if args.debug is not None or args.exact is not None or args.write or args.force:
+            parser.error("--resources is a separate step")
+        compile_script()
+        return 0
+    if not image.IS_GAME and (args.debug is not None or args.exact is not None or args.write):
+        parser.error("--debug, --exact and --write need the game linker tables")
     if args.exact is not None:
         from homm4.build import exact              # it reads the image of this link, by link_diff, which imports this module
         return exact.run(args.exact, args.write)
@@ -217,14 +278,14 @@ def main(argv: list[str] | None = None) -> int:
     prepare(args.force)
     name_source(FOLDER, old)
     code, text = run()
-    (FOLDER / "heroes4.log").write_text(text + "\n")
+    IMAGE.with_suffix(".log").write_text(text + "\n")
     missing, other = defaultdict(set), []
     for line in text.splitlines():
         if match := MISSING.match(line.strip()):
             missing[match[2] or match[3]].add(match[1].removesuffix(".obj"))
         else:
             other.append(line)
-    rows = causes(missing)
+    rows = causes(missing) if missing else []
     tsv.write(UNRESOLVED, ["cause", "name", "rva", "home", "users", "note"], rows)
     for line in other[:40]:
         print(f"[link] {line}")

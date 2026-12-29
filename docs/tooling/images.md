@@ -63,7 +63,7 @@ or incorrect executable stops it. A failure in either image fails the command.
 Each editor build compiles the objects, reads the source claims, checks the
 placements table and then compares the functions. Use `--write-placements` on
 a full build to refresh that table instead of checking it. None of these
-commands banks scores. The editor's link is still [in progress](../todos/editor-image.md).
+commands banks scores. Linking is a separate step.
 
 To run those stages separately, use the graph in the editor's own directory.
 `objects` stops after compilation. `placements-inputs` also makes the editor's
@@ -77,6 +77,41 @@ ninja -f build/editor/build.ninja -j6 all
 homm4 --image editor status check
 homm4 --image editor status update --write-readme
 ```
+
+## Linking the editor
+
+Start with the complete English 3.0 executable specified in [config/project.toml](../../config/project.toml).
+Keep that input separate from the build outputs. No copy of `heroes4.exe` is needed for these commands.
+
+```sh
+homm4 --image editor init --exe /path/to/campaign_editor.exe
+homm4 --image editor build
+homm4 --image editor link
+homm4 --image editor link-diff
+```
+
+`link` uses the objects of the last build. If it lists stale objects, rebuild those units
+before comparing. It archives the compiled zlib, HTML Help and SmartHeap objects and uses
+the SDK's static MFC, C and C++ libraries. It also reads the selected executable to supply
+[Objective Toolkit and Foundation](../reference/editor-libraries.md#linking-the-stingray-libraries).
+These inputs are local to the Windows rebuild. The portable editor on `new-world` uses the
+shared dialog implementation instead.
+
+The command compiles `src/campaign_editor/campaign_editor.rc`, including the Toolkit scripts.
+It takes icons, bitmaps, cursors and the type library from the original, then checks the
+contents and order of all 357 resources. Use `homm4 --image editor link --resources` to
+repeat just that step.
+
+LINK writes `campaign_editor.exe` and `campaign_editor.map` in `build/editor/link/`.
+The response file records the inputs. `unresolved.tsv` lists any missing symbols.
+The normal link fails on unresolved symbols. Use `--force` only to diagnose a partial link.
+
+`link-diff` compares sections, imports, object order and the lengths of functions.
+A unit name restricts the report to that unit. Use `--beside` to compare corresponding
+functions and data despite changes in their positions. `--write` records both measures
+in `config/link_state.editor.tsv`. Equal section starts, equal file size and even an
+exact function comparison leave the linked bytes to be checked. The game's `--exact`
+tables only apply to the game.
 
 ## Where an image keeps its state
 

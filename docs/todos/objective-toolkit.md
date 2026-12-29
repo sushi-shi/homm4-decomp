@@ -1,27 +1,22 @@
-# Objective Toolkit: what a reconstruction has to make
+# Objective Toolkit and Foundation in the Windows editor
 
-The campaign editor is linked with Stingray's Objective Toolkit Pro 7.0 and the Foundation Library that belongs to it
-([how that is known](../reference/editor-libraries.md#the-toolkit)). The exact link of the editor needs both byte for byte, and
-nothing may come from the program's bytes or from the vendor's source. So they are reconstructed, as SmartHeap was for the game
-([vendor/smartheap-6.01](../../vendor/smartheap-6.01/README.md)). This page is the list for whoever does it. Nothing of it is
-started: the editor's own code comes first, because it shows how the toolkit is used.
+The [Windows link](../reference/editor-libraries.md#linking-the-stingray-libraries)
+takes the libraries from the original campaign editor. This inventory documents
+the ABI of the [editor's declarations](../../include/campaign_editor/objective_toolkit.h).
+The portable editor uses neither library.
 
-The source goes to `vendor/objective-toolkit/`, where the toolkit's resource scripts already stand.
+## Which functions belong to the libraries
 
-## What is to be made
-
-| Part | From | Functions | Bytes | How it is compiled |
+| Part | From | Functions | Code bytes | Layout |
 | --- | --- | ---: | ---: | --- |
-| the toolkit | 0x280045 | 1,966 | 227,254 | for size, every function a section of its own, packed: five bytes of padding in all |
-| its status bar among MFC's sections | 0x2ceed9, 0x2db7cc | 35 | 2,579 | MFC's section names (`.text$AFX_CORE3`, `.text$AFX_INIT`) |
-| the Foundation Library | 0x2bb590 | 17 | 1,746 | for speed, every function on a multiple of 16 |
+| Toolkit | 0x280045 | 1,967 | 227,254 | Packed code ends five bytes before CTL3D |
+| Toolkit status bar | 0x2ceed9, 0x2db7cc | 33 | 2,567 | `.text$AFX_CORE3` and `.text$AFX_INIT` |
+| Foundation | 0x2bb590 | 17 | 1,746 | Functions aligned to 16 bytes |
 
-The compiler is Visual C++ 6.0 with Service Pack 3, build 8447: `msvc6-sp3` in [config/project.toml](../../config/project.toml),
-the one that compiles zlib. The Rich header counts 48 C++ objects of that build. MFC is the static one, with type information
-and exception handling on. All addresses are RVAs of `campaign_editor.exe`.
-
-Half of the functions are short: the median is 55 bytes, 686 are under 32 bytes, 69 are over 500 and hold a quarter of the code.
-1,047 are virtual functions of the toolkit's classes.
+The Rich header records 48 C++ objects of Visual C++ 6.0 Service Pack 3, build 8447.
+The two MFC getters immediately preceding the status bar name `COleDispatchException`
+and `COleBusyDialog`. Their six-byte bodies stay with MFC. All addresses on this
+page are RVAs in `campaign_editor.exe`.
 
 ## The tables
 
@@ -139,19 +134,13 @@ So the order of work follows the editor: rows 1, 7, 8, 12, 13, 14 and 18 with th
 (15 to 17, 20 to 28, 49 to 53), the message filters (31 to 43), and the list control last (row 54, a seventh of all code,
 used through the shortcut bar).
 
-## What comes for nearly nothing
+## Resources and interfaces
 
-- **The status bar.** `SECStatusBar` and `SECStatusCmdUI` are MFC's own source file of the status bar, compiled for a base class
-  `SECControlBar`: 25 of the 35 functions have the very bytes of `barstat.obj` in `NAFXCW.LIB`, the other 10 differ where they
-  call the base class. MFC's source is part of Visual C++.
-- **Pieces of MFC's toolbar and views** inside the toolkit's stretch, with MFC's bytes and section names: five functions of
-  `bartool.obj`, one each of `viewform.obj` and `winsplit.obj`. The toolkit's classes take these from MFC's source in the same way.
-- **MFC's collection templates**: `CArray`, `CMap`, `CList` and the typed pointer lists for the toolkit's types, 19 functions
-  that only such tables hold. They come from MFC's headers.
-- **What the macros write**: `CreateObject` and `GetRuntimeClass` for the 55 classes with a record, `GetMessageMap` for the 32 with
-  a message map, and the destructor that deletes for every class with a table.
-- **The resources**: the toolkit's dialogs, menus, toolbars and texts are already rebuilt as resource scripts in
-  `vendor/objective-toolkit/resources/`.
+The Toolkit's dialog, menu, toolbar and string resources are in
+`vendor/objective-toolkit/resources/`. The Windows editor derives from Toolkit
+classes. Their declarations must preserve the virtual slots and the MFC message
+map chain even when no editor function calls a method directly. For example,
+the main frame needs `SECMDIFrameWnd::OnCreateClient` when opening a map.
 
 ## What is open
 

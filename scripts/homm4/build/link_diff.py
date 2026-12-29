@@ -66,13 +66,13 @@ from homm4.build.steps import CAUSES as STEP_CAUSES
 from homm4.build.steps import Walk
 from homm4.census.link_order import in_order
 from homm4.compile import cc
-from homm4.core import linker_map, tables, tsv
+from homm4.core import image, linker_map, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import sources
 from homm4.match import link_state
 
-IMAGE = "heroes4.exe"
+IMAGE = Path(image.pin()["path"]).name
 CAUSES = ("length", "fold", "object", "missing", "ours only")
 #: What the compiler numbers in our objects: a static initializer, and there also what destroys a static variable of a function,
 #: which names.tsv calls after its variable.
@@ -159,6 +159,10 @@ class Images:
 
     def lengths(self, functions: dict[str, list[int]], all_: list[int]) -> dict[int, int]:
         """The span of every function of the units. What follows the last unit ends it."""
+        # Libraries need not be taken in source order. The editor also has
+        # library code between its reconstructed objects.
+        if not image.IS_GAME:
+            return spans(sorted(set(all_)), (self.ours if functions is self.here else self.theirs).text.end)
         last = functions[self.units[-1].unit][-1]
         starts = [rva for unit in self.units for rva in functions[unit.unit]]
         return spans(starts, next(rva for rva in sorted(all_) if rva > last))
@@ -209,7 +213,7 @@ def whole(images: Images) -> None:
     own = {rva for functions in images.there.values() for rva in functions}
     paired = sorted(own & images.place.keys())
     alone = [rva for rva in paired if len(images.names[rva]) == 1 and images.place[rva] not in images.folded]
-    print(f"[link-diff] {len(own):,} functions of the game, {len(paired):,} have a name of ours; "
+    print(f"[link-diff] {len(own):,} functions of the {image.KEY}, {len(paired):,} have a name of ours; "
           f"{sum(images.place[rva] == rva for rva in paired)} stand at their address. Of {len(alone):,} that are not merged with "
           f"others {len(in_order([images.place[rva] for rva in alone])):,} are in order")
     lists = [list(image.imports().values()) for image in (theirs, ours)]
@@ -246,7 +250,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--causes", action="store_true", help="why each byte that is not equal by name is not, and all mistakes")
     parser.add_argument("--laid", action="store_true", help="what is wrong in the file apart from the places of the things")
     parser.add_argument("--merged", action="store_true", help="functions that are one in one image and several in the other")
-    parser.add_argument("--write", action="store_true", help="write config/link_state.tsv, or with --image build/link/exact the one of the exact link")
+    parser.add_argument("--write", action="store_true", help="record the selected program in its own link_state table")
     parser.add_argument("--image", type=Path, default=FOLDER, metavar="FOLDER", help="an image that was kept, not the last one")
     options = parser.parse_args(argv)
     named = options.unit
@@ -260,7 +264,7 @@ def main(argv: list[str] | None = None) -> int:
     if newer := images.newer():
         print(f"[link-diff] newer than the image, so what is said of them may be wrong: {len(newer)} objects, " + " ".join(newer[:8]))
     if options.write:
-        if kept and options.image.resolve() != (FOLDER / "exact").resolve():
+        if kept and (not image.IS_GAME or options.image.resolve() != (FOLDER / "exact").resolve()):
             raise SystemExit("[link-diff] --write is for the last `homm4 link` and the last `homm4 link --exact`")
         sections = {name: (row[EQUAL], row[UNKNOWN]) for name, row in Beside(images).measure().items() if name != ".rsrc"}
         state = link_state.measure(images.theirs, images.ours, sections)

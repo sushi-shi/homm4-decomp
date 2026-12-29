@@ -24,7 +24,7 @@ places.
 | 0x260169 | C runtime | 565 | 82,824 | `LIBCMT.LIB` |
 | 0x27461c | imports | 12 | 72 | jumps through the import table |
 | 0x274664 | C++ runtime | 432 | 47,585 | `LIBCPMT.LIB` |
-| 0x280045 | the toolkit | 1,966 | 227,254 | the classes `SEC*`, packed without padding as MFC is: five bytes of padding in all |
+| 0x280045 | the toolkit | 1,967 | 227,254 | the classes `SEC*`, packed without padding as MFC is: five bytes of padding in all |
 | 0x2b7800 | 3D controls | 57 | 13,758 | `CTL3D32S.LIB`, which MFC asks for; one object |
 | 0x2baf37 | MFC, `.text` | 5 | 135 | `appmodul.obj` and `ppgpict.obj`, which only the toolkit asked for |
 | 0x2bafbe | C runtime | 8 | 1,488 | `ungetwc`, `fgetwc`, `strtod`, `mbsicmp`, `_filwbuf`, `cfin`, asked for behind the toolkit |
@@ -136,7 +136,7 @@ its classes stand in the same order.
 The released DLLs export their functions by number, as MFC's do, so they give no names of members. What they give is the
 classes, the sizes and the virtual tables of each version.
 
-**What the program has of it**: 1,983 functions and 229,000 bytes in the two stretches, half of them short (the median is 55
+**What the program has of it**: 1,984 functions and 229,000 bytes in the two stretches, half of them short (the median is 55
 bytes, 686 are under 32), 69 over 500 bytes with a quarter of the code. 1,047 are virtual functions of its classes. The
 editor's own code calls 70 of them directly, at 123 places; everything else is reached through virtual tables and message maps.
 
@@ -164,28 +164,30 @@ list of windows, a tip of the day, and those of parts such as scripted forms and
 
 Beside these the editor creates the toolkit's toolbars, menu bar and status bar as they are.
 
-## What a reconstruction of the toolkit would take
+## Linking the Stingray libraries
 
-The exact link of the editor needs every byte of the toolkit, and nothing of it may be copied from the program or from the
-vendor's source. So it is the task that SmartHeap was for the game ([vendor/smartheap-6.01](../../vendor/smartheap-6.01/README.md)),
-ten times as large: 1,983 functions against 141, in C++ on MFC against C, a seventh of what the editor's own code is.
+The Windows link requires the user's original `campaign_editor.exe`. Matching static
+libraries for Objective Toolkit and Foundation are absent from this SDK. A DLL with
+matching class sizes cannot supply this static link.
 
-- **What is known without the vendor**: the names, sizes and bases of the classes, the virtual tables, the message maps, the
-  texts and keys that the code names, the resources, and from the published class reference the public members and the names of
-  the header files. Names of private functions and of all variables would be ours, and say so.
-- **What comes almost free**: the status bar is MFC's own source file compiled for another base class, and MFC's source is part
-  of Visual C++; the collections are MFC's templates; each class with `DECLARE_DYNCREATE` has three functions that a macro
-  writes.
-- **The compiler** is the one of Heroes III, Service Pack 3, with optimization for size: the functions are packed without
-  padding. The second stretch, two classes of the namespace `stingray::foundation`, is compiled for speed.
-- **The order of work**: the editor's own code first. It shows how the nine base classes are used, and the 70 functions that it
-  calls give parameters and return types. Then the docking classes that the editor derives from, then toolbars and the menu bar.
-- **The model** is `vendor/smartheap-6.01`: one file for each object of the library, a README that says what is the program's and
-  what is ours, the library made by LIB and taken by LINK as the original was. The 48 objects are told apart as far as the
-  classes show it: the library is packed, so no padding marks a border.
+[The reader](../../scripts/homm4/build/stingray.py) verifies the executable against the
+size and digest in `config/project.toml`, then builds `build/editor/link/stingray.obj`
+from the [16 section ranges](../../config/retail/editor/toolkit-sections.tsv).
+These include the status bar code among the named MFC sections, exception handlers,
+RTTI, static initializers and data. Two adjacent getters for OLE classes remain in MFC.
+The ranges describe the grouped contributions, without assuming the boundaries of
+the original 48 library objects.
 
-[The list for whoever rebuilds it](../todos/objective-toolkit.md) has the classes in the order of the code, what the editor uses
-and what MFC's own source gives.
+Direct transfers inside a section keep their displacements. Crossings get relative
+relocations. The absolute fields come from the census, the exception handlers and
+the libraries' data. The editor's compiled objects determine which names must be
+defined. The original class records, library sections, Windows imports and source
+placements identify external references. The few virtuals LINK folded into another
+library refer to that definition by alias. The SDK supplies MFC as usual.
+
+The binary input never enters the repository or the source score. The
+[class and slot inventory](../todos/objective-toolkit.md) documents the interface
+used by the Windows sources. The portable editor uses its own dialog controls.
 
 ## What is not known
 

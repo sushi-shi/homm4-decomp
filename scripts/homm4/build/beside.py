@@ -27,7 +27,7 @@ from collections.abc import Iterator
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.core import coff, tables, tsv
+from homm4.core import coff, image as images_config, tables, tsv
 from homm4.core.pe import Pe
 
 #: `call`, `jmp` and the long conditional jumps, each in front of a distance of 4 bytes.
@@ -96,6 +96,8 @@ class OurNames:
             self.names[rva].add(("-", name))
         for path in sorted(images.objects.glob("[!.]*.obj")):         # a stopped compile leaves `.unit.PID.obj`
             self.follow(path.stem, coff.Coff.read(path), public, static)
+        if not images_config.IS_GAME and (library := images.folder / "stingray.obj").is_file():
+            self.follow(library.stem, coff.Coff.read(library), public, static)
         self.sites = sorted(set(self.sites))
         self.placed = sorted(set(self.placed))
 

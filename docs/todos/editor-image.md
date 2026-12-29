@@ -90,31 +90,30 @@ twelve groups of edge masks with cavern and stone wall models. The campaign docu
 calls `0x0061d830` from `0x004665c0` for each affected tile. The getter at `0x0061ee30`
 and its visitor at `0x0061ee50` identify a wall among the objects on that tile.
 
-## The link: `homm4 --image editor link`
+## The link
 
-Not begun. The plan, in the order in which each step can be checked:
+The [normal Windows link](../tooling/images.md#linking-the-editor) builds a working
+`campaign_editor.exe` from the editor and shared game sources, the SDK, and the two
+[Stingray libraries](../reference/editor-libraries.md#linking-the-stingray-libraries)
+from the user's original program. This link resolves all symbols without `/FORCE`.
+In Wine the rebuilt editor opened a scenario, toggled the grid, opened Map Properties
+and saved a copy. The original editor saved the same 48,859 bytes from the same input.
+The imported names agree (515 in 13 DLLs), though the order differs within ten DLLs.
+The entire resource section agrees, including the 357 compiled resources and padding.
 
-1. Objects. Every unit of `link-order.tsv` gets an object: ours where the unit has source, else a stand-in that the build cuts
-   out of the player's own `campaign_editor.exe`, as the delink step already does for the comparison
-   (`build/editor/objdiff/raw/UNIT.obj`: code, relocations and names from the census). Nothing of these bytes goes into Git. The
-   game's link did this for SmartHeap before it had source: `git log --grep "stand-in"` shows how (commit 5979b5691 and those
-   around it), and `homm4.core.placeholders` is what is left of it.
-2. Data. The stand-ins need the data that their code names: the delink step writes code only. The stretches of `.rdata`, `.data`
-   and `.bss` between the names of `placements.tsv` and of the census's relocation targets have to be cut the same way, each
-   into the object whose code names it first.
-3. Libraries. `NAFXCW.LIB`, `CTL3D32S.LIB`, `LIBCMT.LIB` and `LIBCPMT.LIB` are in the toolchain.
-   The editor builds eleven zlib objects, its MFC version of SmartHeap and the two HTML Help functions from source.
-   The Objective Toolkit has no library file. Its stretches
-   (`config/retail/editor/library-zones.tsv`) become stand-ins, one for each group of `toolkit-classes.tsv` where the borders
-   allow it, so that one group after the other can be replaced by source of `vendor/objective-toolkit`.
-4. Resources. `src/campaign_editor/campaign_editor.rc` gives all 357 resources byte for byte with `RC.EXE /r` when the build
-   first writes the 44 binary files that its statements name into `res\`, each from the executable's resource of that kind and
-   id (`homm4.core.resources` does it for the game), and when `INCLUDE` has MFC's headers and `vendor/objective-toolkit/resources`.
-5. The link itself with the stock `LINK.EXE` and the order of `link-order.tsv`; then `link-diff` per section, with one figure
-   more: how many bytes still come from the player's file.
+The file still differs. Separate the remaining work into three measurements.
 
-`homm4.build.link`, `link_diff` and `homm4.match.link_state` take their paths from `homm4.core.image` only in part: `link` and
-`link-diff` are not among the commands that know another image yet.
+1. For the compiled sources check current function bytes and the functions the compiler
+   omitted from the expected object. Use `homm4 --image editor status functions --non-exact --cur`
+   and the unit's missing and extra reports.
+2. Use `homm4 --image editor link-diff UNIT` to distinguish changed object order,
+   different folds and different lengths. Check library selection and section order
+   against the program's layout before recording a linker decision. Keep one source
+   definition for each operation even when the linker folded several copies.
+3. Compare headers, exception data, addresses, imports and sections with
+   `homm4 --image editor link-diff --write`. Record the first difference that still
+   requires a linker decision. Compare every byte, including padding and resources,
+   before reporting an exact link.
 
 ## Smaller things
 

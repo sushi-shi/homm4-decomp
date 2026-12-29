@@ -60,6 +60,18 @@ namespace
 		return size;
 	}
 
+	// Draws a check box at the left of an item, in the middle of its height.
+	//
+	// Evidence: LINK met DrawIconEx behind the names of get_check_size and in front of those
+	// of get_check_icon, so an ordinary function between the two calls it, and LINK dropped
+	// it. Its name and parameters are ours. With the coordinates as parameters DrawItem
+	// computes them too early.
+	void draw_check_icon(CDC* dc, CRect const& rect, int height, HICON icon, CSize const& size)
+	{
+		DrawIconEx(dc->GetSafeHdc(), rect.left + 1, rect.top + maximum(0, (height - size.cy) / 2),
+			icon, size.cx, size.cy, 0, NULL, DI_NORMAL);
+	}
+
 	// The small icon for a state of a check box, loaded when it is first asked for.
 	//
 	// Evidence: DrawItem has the body; that it was a function of its own is chosen, not proven.
@@ -130,8 +142,7 @@ void t_disabled_check_listbox::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 		int nCheck = GetCheck(lpDrawItemStruct->itemID);
 		HICON hIcon = get_check_icon(nCheck);
 
-		DrawIconEx(pDC->GetSafeHdc(), rectItem.left + 1, rectItem.top + maximum(0, (cyItem - sizeCheck.cy) / 2),
-			hIcon, sizeCheck.cx, sizeCheck.cy, 0, NULL, DI_NORMAL);
+		draw_check_icon(pDC, rectItem, cyItem, hIcon, sizeCheck);
 		rectItem.left = rectItem.left + sizeCheck.cx + 2;
 
 		COLORREF newTextColor = fDisabled ?

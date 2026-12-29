@@ -1,8 +1,8 @@
 // Visits an action of a script by its class.
 //
-// Evidence: the table of the class has 108 slots, two for each of the 54 kinds of actions in the
-// reverse order of t_script_action_type. The functions for an action that may be changed are the
-// only ones with a body: they pass it on as one that may not. The names of the members are ours.
+// Evidence: the 108 entries at 0x71f78c pair the 54 actions in reverse t_script_action_type order.
+// Each mutable visit calls the const visit for that action. The const visits share the empty body
+// at 0x428460. The crawler's base array at 0x75dca8 places its three visitors at 0, 4 and 8.
 #ifndef EDITOR_SCRIPT_ACTION_VISITOR_H
 #define EDITOR_SCRIPT_ACTION_VISITOR_H
 
@@ -458,6 +458,6 @@ protected:
 	~t_editor_script_action_visitor()
 	{
 	}
-};
+}; // SIZE(t_editor_script_action_visitor, 0x4)
 
 #endif

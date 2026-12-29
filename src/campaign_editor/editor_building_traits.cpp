@@ -10,6 +10,7 @@ namespace
 		t_town_building m_alternative_building;
 	}; // SIZE(t_editor_building_traits, 0x8)
 
+	// Evidence: all six rows at 0x741268 are identical. Both readers still index by town.
 	t_editor_building_traits const k_traits[k_town_type_count][k_town_building_count] = {
 		{
 			// k_town_life

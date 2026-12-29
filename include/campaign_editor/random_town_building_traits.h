@@ -1,5 +1,5 @@
-// The buildings of a town whose kind the game chooses: their names, and how they depend on each
-// other. Only the buildings that every kind of town has are there.
+// The buildings the editor offers for a random town run from the village hall through the
+// two libraries. They include the mage guild even though a town of Might cannot build one.
 //
 // Evidence: the names of the file and of the functions are ours; in the alphabet of the linked
 // objects it stands between random_monster_experience and resource_dir.

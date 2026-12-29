@@ -677,7 +677,7 @@ bool t_seers_hut::read(std::streambuf& stream, t_qualified_adv_object_type const
 		return false;
 	if (version < 1)
 		return true;
-	return read_string16(stream, m_completed_text)
+	return read_string16(stream, m_completed_message)
 	       && (version >= seers_hut_details::k_version_with_completion_script || read_completion_script(stream, script_version));
 }
 
@@ -692,19 +692,19 @@ bool t_seers_hut::read_from_map(std::streambuf& stream, t_progress_handler* hand
 		return false;
 	if (version < 1)
 		return true;
-	return read_string16(stream, m_completed_text)
+	return read_string16(stream, m_completed_message)
 	       && (version >= seers_hut_details::k_map_version_with_completion_script || read_completion_script_from_map(stream));
 }
 
 VA(0x007efbd0, 0x113)
 bool t_seers_hut::write(std::streambuf& stream) const
 {
-	return write_impl(stream) && write_string16(stream, m_completed_text);
+	return write_impl(stream) && write_string16(stream, m_completed_message);
 }
 
 VA(0x007efcf0, 0x111)
 void t_seers_hut::on_completed(t_army* army, t_level_map_point_2d point, t_direction direction, t_adventure_frame* frame)
 {
-	if (!m_completed_text.empty() && !army->get_owner()->is_computer())
-		ok_dialog(m_completed_text, false);
+	if (!m_completed_message.empty() && !army->get_owner()->is_computer())
+		ok_dialog(m_completed_message, false);
 }

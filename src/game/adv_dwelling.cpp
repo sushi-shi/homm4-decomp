@@ -289,9 +289,9 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 	}
 	else
 		t_creature_array::read(stream);
-	m_population = get<int>(stream);
+	m_fractional_population = get<int>(stream);
 	if (version < k_version_with_finer_population)
-		m_population = m_population * k_population_unit / k_old_population_unit;
+		m_fractional_population = m_fractional_population * k_population_unit / k_old_population_unit;
 	return true;
 }
 
@@ -303,7 +303,7 @@ bool t_adv_dwelling::write(std::streambuf& stream) const
 	if (!t_owned_scriptable_adv_object::write(stream))
 		return false;
 	t_creature_array::write(stream);
-	put<int>(stream, m_population);
+	put<int>(stream, m_fractional_population);
 	return true;
 }
 
@@ -315,12 +315,12 @@ void t_adv_dwelling::set_initial_values(t_creature_type type)
 	clear();
 	if (get_owner_number() < 0 && experience > 0)
 		add(type, (experience + traits.experience / 2) / traits.experience);
-	m_population = traits.growth * k_population_unit;
+	m_fractional_population = traits.growth * k_population_unit;
 }
 
 void t_adv_dwelling::grow(int population)
 {
-	m_population += population;
+	m_fractional_population += population;
 }
 
 VA(0x0043cdb0, 0x47)
@@ -452,7 +452,7 @@ void t_adv_dwelling::visit(t_army* army, t_adventure_frame* frame)
 
 	std::string text;
 
-	if (m_population < k_population_unit)
+	if (m_fractional_population < k_population_unit)
 	{
 		if (player->is_computer())
 			return;
@@ -484,7 +484,7 @@ void t_adv_dwelling::run_recruit_dialog(t_window* parent, t_adventure_frame* fra
 {
 	t_creature_type          type = get_creature_type();
 	t_creature_traits const& traits = get_traits(type);
-	int                      count = m_population / k_population_unit;
+	int                      count = m_fractional_population / k_population_unit;
 	int                      cost = traits.cost[k_gold] * count;
 
 	cost /= count;
@@ -501,7 +501,7 @@ void t_adv_dwelling::run_recruit_dialog(t_window* parent, t_adventure_frame* fra
 	count = dialog->get_amount();
 	if (count == 0)
 		return;
-	m_population -= count * k_population_unit;
+	m_fractional_population -= count * k_population_unit;
 	army.add(type, count);
 	player->spend(dialog->get_total_cost());
 }
@@ -529,7 +529,7 @@ void t_adv_dwelling::right_click(t_mouse_event const& event, t_adventure_frame* 
 		text = get_text("help");
 	else if (is_ally(get_owner(), &get_map()->get_local_player()))
 		text = get_text("help_ally");
-	else if (m_population < k_population_unit)
+	else if (m_fractional_population < k_population_unit)
 		text = get_text("help_empty");
 	else if (get_owner_number() == player_number || empty())
 		text = get_text("help_visited");
@@ -554,7 +554,7 @@ void t_adv_dwelling::right_click(t_mouse_event const& event, t_adventure_frame* 
 			text += get_outcome_text(*this);
 		}
 	}
-	text = replace_keywords(text, m_population / k_population_unit, type, false);
+	text = replace_keywords(text, m_fractional_population / k_population_unit, type, false);
 	dialog->set_text(text);
 	dialog->open(t_screen_point(0, 0), main_window->get_client_rect() - point, true, k_align_top, false);
 	popup->fit_to_parent_rect();

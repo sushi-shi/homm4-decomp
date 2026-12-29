@@ -76,18 +76,19 @@ namespace
 	int const k_reward_artifact_value[k_reward_artifact_type_count] = {
 		250, 450, 500, 500, 500, 800, 900, 1500, 1600, 2000, 2500, 3000, 4000, 5000, 8000,
 	};
-	int const k_growth_scale = 256; // the table gives the growth in creatures
 
+	// The columns of the table, after its titles: "Initial" and "Per Day" of each creature,
+	// "Initial" and "Added" of the reward, and "Artifact Maximums" with their "Total".
 	enum
 	{
 		k_column_keyword,
 		k_column_creatures, // for each kind: the number at the start, the growth in a day and the creature
 		k_columns_of_creature = 3,
 		k_creature_kinds = 3,
-		k_column_start_materials = k_column_creatures + k_columns_of_creature * k_creature_kinds,
-		k_column_start_artifacts = k_column_start_materials + k_material_count,
-		k_column_growth_materials,
-		k_column_growth_artifacts = k_column_growth_materials + k_material_count,
+		k_column_initial_materials = k_column_creatures + k_columns_of_creature * k_creature_kinds,
+		k_column_initial_artifacts = k_column_initial_materials + k_material_count,
+		k_column_added_materials,
+		k_column_added_artifacts = k_column_added_materials + k_material_count,
 		k_column_parchments,
 		k_column_scrolls,
 		k_column_potions,
@@ -95,21 +96,21 @@ namespace
 		k_column_treasures,
 		k_column_minors,
 		k_column_majors,
-		k_column_artifacts
+		k_column_total
 	};
 
 	struct t_bank_traits
 	{
 		std::vector<t_creature_type> creatures;
-		std::vector<int>             counts;
-		std::vector<int>             growth;
-		// The shares of the materials and of the artifacts in the reward of the start
-		// and in what comes to it.
-		t_material_array start_materials;
-		t_material_array growth_materials;
-		int              start_artifacts;
-		int              growth_artifacts;
-		int              value; // of the reward at the start
+		std::vector<int>             initial_counts;
+		std::vector<int>             growth; // in a day; k_creature_unit is one creature
+		// The shares of the materials and of the artifacts in the reward that the bank begins with
+		// and in what is added to it.
+		t_material_array initial_materials;
+		t_material_array added_materials;
+		int              initial_artifacts;
+		int              added_artifacts;
+		int              value; // of the initial reward
 		int              maximum[k_reward_artifact_type_count];
 		int              maximum_artifacts; // of all kinds together
 	}; // SIZE(t_bank_traits, 0xb4)
@@ -164,20 +165,20 @@ namespace
 
 				int number = atoi(cells[k_column_creatures + i * k_columns_of_creature].c_str());
 
-				traits.counts.push_back(number);
+				traits.initial_counts.push_back(number);
 
 				double growth = atof(cells[k_column_creatures + i * k_columns_of_creature + 1].c_str());
 
-				number = growth * k_growth_scale;
+				number = growth * k_creature_unit;
 				traits.growth.push_back(number);
 			}
 			for (i = 0; i < k_material_count; i++)
 			{
-				traits.start_materials[i] = atoi(cells[k_column_start_materials + i].c_str());
-				traits.growth_materials[i] = atoi(cells[k_column_growth_materials + i].c_str());
+				traits.initial_materials[i] = atoi(cells[k_column_initial_materials + i].c_str());
+				traits.added_materials[i] = atoi(cells[k_column_added_materials + i].c_str());
 			}
-			traits.start_artifacts = atoi(cells[k_column_start_artifacts].c_str());
-			traits.growth_artifacts = atoi(cells[k_column_growth_artifacts].c_str());
+			traits.initial_artifacts = atoi(cells[k_column_initial_artifacts].c_str());
+			traits.added_artifacts = atoi(cells[k_column_added_artifacts].c_str());
 
 			int parchments = atoi(cells[k_column_parchments].c_str());
 			int scrolls = atoi(cells[k_column_scrolls].c_str());
@@ -197,12 +198,12 @@ namespace
 			traits.maximum[k_reward_treasure] = atoi(cells[k_column_treasures].c_str());
 			traits.maximum[k_reward_minor] = atoi(cells[k_column_minors].c_str());
 			traits.maximum[k_reward_major] = atoi(cells[k_column_majors].c_str());
-			traits.maximum_artifacts = atoi(cells[k_column_artifacts].c_str());
+			traits.maximum_artifacts = atoi(cells[k_column_total].c_str());
 
 			int value = 0;
 
 			for (i = 0; i < traits.creatures.size(); i++)
-				value += ::get_traits(traits.creatures[i]).experience * traits.counts[i];
+				value += ::get_traits(traits.creatures[i]).experience * traits.initial_counts[i];
 			// 1000 for every bank, however few creatures it has.
 			value = value * k_value_of_experience + 1000.0;
 			traits.value = value;
@@ -387,7 +388,7 @@ void t_creature_bank::reset()
 	for (i = 0; i < traits.creatures.size(); i++)
 	{
 		m_growth[i].amount = 0;
-		add(m_growth[i].type, traits.counts[i]);
+		add(m_growth[i].type, traits.initial_counts[i]);
 	}
 	m_value = traits.value;
 	m_visited.clear();
@@ -731,51 +732,51 @@ void t_creature_bank::add_value(int days, t_adventure_map& map)
 VA(0x0064af80, 0x1ea)
 void t_creature_bank::set_reward()
 {
-	int                  start_shares = 0;
-	int                  growth_shares = 0;
+	int                  initial_shares = 0;
+	int                  added_shares = 0;
 	t_bank_traits const& traits = get_traits(m_type);
-	int                  start_value = traits.value;
-	int                  growth_value = m_value - start_value;
+	int                  initial_value = traits.value;
+	int                  added_value = m_value - initial_value;
 
-	start_shares = traits.start_artifacts + traits.start_materials.get_sum();
-	growth_shares = traits.growth_materials.get_sum();
+	initial_shares = traits.initial_artifacts + traits.initial_materials.get_sum();
+	added_shares = traits.added_materials.get_sum();
 	if (traits.maximum_artifacts > 0)
 	{
-		growth_shares += traits.growth_artifacts;
+		added_shares += traits.added_artifacts;
 
-		int value = traits.growth_artifacts * growth_value / growth_shares
-		            + traits.start_artifacts * start_value / start_shares;
+		int value = traits.added_artifacts * added_value / added_shares
+		            + traits.initial_artifacts * initial_value / initial_shares;
 
 		value = create_artifacts(value);
 
-		int start_part = value * start_value / (start_value + growth_value);
+		int initial_part = value * initial_value / (initial_value + added_value);
 
-		start_value -= start_part;
-		growth_value -= value - start_part;
+		initial_value -= initial_part;
+		added_value -= value - initial_part;
 	}
-	start_shares = traits.start_materials.get_sum();
-	growth_shares = traits.growth_materials.get_sum();
+	initial_shares = traits.initial_materials.get_sum();
+	added_shares = traits.added_materials.get_sum();
 	for (int i = k_material_count - 1; i >= 0; i--)
 	{
-		if (start_value + growth_value <= 0)
+		if (initial_value + added_value <= 0)
 			break;
 
 		int amount = 0;
 
-		if (start_shares > 0)
-			amount += start_value * traits.start_materials[i] / start_shares;
-		if (growth_shares > 0)
-			amount += growth_value * traits.growth_materials[i] / growth_shares;
+		if (initial_shares > 0)
+			amount += initial_value * traits.initial_materials[i] / initial_shares;
+		if (added_shares > 0)
+			amount += added_value * traits.added_materials[i] / added_shares;
 		amount /= k_material_value[i];
 		m_materials[i] = amount;
 
 		int value = amount * k_material_value[i];
-		int start_part = value * start_value / (start_value + growth_value);
+		int initial_part = value * initial_value / (initial_value + added_value);
 
-		start_value -= start_part;
-		growth_value -= value - start_part;
-		start_shares -= traits.start_materials[i];
-		growth_shares -= traits.growth_materials[i];
+		initial_value -= initial_part;
+		added_value -= value - initial_part;
+		initial_shares -= traits.initial_materials[i];
+		added_shares -= traits.added_materials[i];
 	}
 	m_materials[k_gold] = m_materials[k_gold] / k_gold_unit * k_gold_unit;
 }

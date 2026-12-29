@@ -24,7 +24,7 @@ public:
 	}
 	std::vector<t_counted_ptr<t_obelisk_reward> > const& get_reward_list() const
 	{
-		return m_rewards;
+		return m_reward_list;
 	}
 	bool read(t_obelisk_color color, std::streambuf& stream, int saved_game_version);
 	bool read_from_map(t_obelisk_color color, std::streambuf& stream, int map_format_version);
@@ -35,7 +35,7 @@ private:
 	void set_reward_list_to_defaults(t_obelisk_color color);
 
 	unsigned short                                m_needed_count; // 65535 for all
-	std::vector<t_counted_ptr<t_obelisk_reward> > m_rewards;
+	std::vector<t_counted_ptr<t_obelisk_reward> > m_reward_list;
 }; // SIZE(t_obelisk_data, 0x14)
 
 #endif

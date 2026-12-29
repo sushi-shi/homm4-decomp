@@ -60,9 +60,9 @@ functions of its unit fall.
 What stands in front of a function moves the state in which the compiler meets it, and the place of a class in the compiler's memory
 decides the order of type information. A line that only does that holds as long as nothing changes in front of it, so try without it
 from time to time: on 29 December 2026 three such lines had become needless, `surface_description.h` in `map_renderer`,
-`adv_object_strings.h` in `adv_object_type` and `rect_list_cache.h` in `battlefield`. (The first one had also made `t_impl::dirty` of
-the map renderer the Chinese edition's. What stood wrong in front of it was a helper of ours, `positive_modulo`: without it both are
-equal, see [the helpers that went](../reference/removed-helpers.md).) Two others stood in front of the own header of `adventure_frame` and
+`adv_object_strings.h` in `adv_object_type` and `rect_list_cache.h` in `battlefield`. (With the first one `t_impl::dirty` of the map
+renderer was the Chinese edition's as well, 98.66 there without it, in five orders of the includes. So a few names more did stand in
+front of it: [a lead](../todos/leads.md#order-of-the-headers).) Two others stood in front of the own header of `adventure_frame` and
 `adv_dwelling`, for `dig` and `t_adv_dwelling::read`. `adventure_frame` reads its own header first again and that of its listeners behind
 it, `adv_dwelling` the header of the library, then its own and all others in the order of the alphabet. Both functions are exact so.
 

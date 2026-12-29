@@ -6,4 +6,4 @@ twice.
 
 | Helper | File | Why it went | Commit |
 | --- | --- | --- | --- |
-| `positive_modulo(int value, int divisor)`, the rest of a division that is never negative | `src/game/map_renderer.cpp` | Only `wrap_draw_helper` called it. The debug build has no call there, and `bit_blt_shroud_with_mask` has the same formula written out: with a call it is 0x2c bytes too short for the debug build. With the formula written out in both, `t_map_renderer::t_impl::dirty`, which stands behind them, is exact with the compiler of the Chinese edition as well; with the helper it was 98.66 there | |
+| `positive_modulo(int value, int divisor)`, the rest of a division that is never negative | `src/game/map_renderer.cpp` | Only `wrap_draw_helper` called it, and the debug build has no call there. `bit_blt_shroud_with_mask` beside it has the same formula written out: with a call it is 0x2c bytes too short for the debug build. Written out in `wrap_draw_helper` as well, all that expand it stay exact in the game, the campaign editor and the Chinese edition | 218485458 |

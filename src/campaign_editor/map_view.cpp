@@ -6,6 +6,7 @@
 
 #include "draw_terrain.h"
 #include "editor_adventure_map.h"
+#include "paint.h"
 #include "tile_size.h"
 
 namespace
@@ -48,6 +49,7 @@ namespace editor
 		m_renderer.reset();
 		m_bitmap = nullptr;
 		m_map = map;
+		m_brush.reset();
 		m_selection = -1;
 		if (!map)
 			return;
@@ -85,6 +87,7 @@ namespace editor
 		pos.x = std::clamp(pos.x, 0, limit.x);
 		pos.y = std::clamp(pos.y, -k_max_tile_height, limit.y);
 		m_renderer->move_view(pos, size);
+		track_brush();
 	}
 
 	void t_map_view::move(t_screen_point pos)
@@ -106,6 +109,7 @@ namespace editor
 		m_selection = -1;
 		m_level = level;
 		m_renderer->set_view_level(level);
+		m_brush.reset();
 	}
 
 	void t_map_view::select(i32 id)
@@ -122,6 +126,72 @@ namespace editor
 		auto rect = m_renderer->get_adv_object_extent(id);
 
 		center(m_position + rect.top_left() + rect.size() / 2);
+	}
+
+	void t_map_view::set_brush(i32 side)
+	{
+		m_brush_side = side;
+		m_brush.reset();
+		track_brush();
+	}
+
+	// Sixteen subtiles per tile. The half-tile margin stops the brush
+	// oscillating as the pointer crosses the edge of a raised tile.
+	void t_map_view::track_brush()
+	{
+		if (!m_renderer || !m_brush_side || !isPointerOver() || !m_bitmap.get())
+		{
+			m_brush.reset();
+			return;
+		}
+		t_map_point_2d subtile;
+
+		if (!m_renderer->subtile_hit_test(m_renderer->clamp_to_map(pixels(pointer())), subtile))
+		{
+			m_brush.reset();
+			return;
+		}
+		constexpr i32 shift = 4;
+		constexpr i32 unit = 1 << shift;
+		i32 inset = (m_brush_side - 1) * unit / 2;
+
+		subtile -= t_map_point_2d(inset, inset);
+		if (m_brush)
+		{
+			auto offset = subtile - (static_cast<t_map_point_2d const&>(*m_brush) << shift);
+
+			if (offset.row >= -unit / 2 && offset.row < 3 * unit / 2 && offset.column >= -unit / 2
+			    && offset.column < 3 * unit / 2)
+				return;
+		}
+		m_brush = t_level_map_point_2d(subtile >> shift, m_level);
+	}
+
+	void t_map_view::draw_brush(dialogs::Drawing& drawing) const
+	{
+		auto const& map = *m_map;
+
+		for (i32 row = 0; row < m_brush_side; ++row)
+			for (i32 column = 0; column < m_brush_side; ++column)
+			{
+				auto pos = *m_brush + t_map_point_2d(row, column);
+
+				if (!map.is_valid(pos))
+					continue;
+				auto point = map.get_screen_point(pos) - m_position;
+				auto corners = map.get_tile_vertex_quad(pos);
+				i32 mid = point.y + k_tile_size.y / 2;
+				dialogs::Point left{ point.x - k_tile_size.x / 2, mid - corners.left.get_height() };
+				dialogs::Point top{ point.x, point.y - corners.top.get_height() };
+				dialogs::Point right{ point.x + k_tile_size.x / 2, mid - corners.right.get_height() };
+				dialogs::Point bottom{ point.x, point.y + k_tile_size.y - corners.bottom.get_height() };
+				constexpr u32 ink = 0xffffffff;
+
+				drawing.line(left, top, ink);
+				drawing.line(top, right, ink);
+				drawing.line(right, bottom, ink);
+				drawing.line(bottom, left, ink);
+			}
 	}
 
 	void t_map_view::show_grid(bool enabled)
@@ -185,11 +255,26 @@ namespace editor
 		{
 			m_renderer->update(m_bitmap->get_rect());
 			draw(drawing, *m_bitmap, m_version);
+			if (m_brush)
+				draw_brush(drawing);
 			if (m_selection != -1)
 				outline(drawing, m_renderer->get_adv_object_extent(m_selection));
 		}
 		else
 			drawing.text(client(), "New scenario or campaign (Ctrl+N)     Open map (Ctrl+O)", 0xffeeeeee);
+	}
+
+	std::optional<t_level_map_point_2d> t_map_view::vertex_at_pointer() const
+	{
+		t_map_point_2d point;
+
+		if (!isPointerOver() || !m_renderer || !m_renderer->subtile_hit_test(m_renderer->clamp_to_map(pixels(pointer())), point))
+			return std::nullopt;
+		// Choose the nearest of the four corners, in sixteenths of a tile.
+		point = (point + t_map_point_2d(8, 8)) >> 4;
+		if (!m_map->is_vertex_valid(point))
+			return std::nullopt;
+		return t_level_map_point_2d(point, m_level);
 	}
 
 	std::optional<t_level_map_point_2d> t_map_view::tile_at_pointer() const
@@ -204,7 +289,7 @@ namespace editor
 	i32 t_map_view::object_at_pointer() const
 	{
 		if (isPointerOver() && m_renderer)
-			return m_renderer->adv_object_hit_test(pixels(pointer()));
+			return m_renderer->adv_object_hit_test(pixels(pointer()), [this](i32 id) { return is_system_object(*m_map, id); });
 		return -1;
 	}
 
@@ -213,6 +298,7 @@ namespace editor
 		if (!m_renderer || hasCapture())
 			return;
 		focus();
+		track_brush();
 		if (button == dialogs::MouseButton::Left)
 		{
 			capture();
@@ -230,6 +316,7 @@ namespace editor
 	{
 		if (!m_renderer)
 			return;
+		track_brush();
 		if (m_pan_origin)
 			move(*m_pan_origin - pixels(point));
 		else if (hasCapture() && drag)
@@ -240,6 +327,7 @@ namespace editor
 
 	void t_map_view::onPointerLeft()
 	{
+		m_brush.reset();
 		if (indicate)
 			indicate();
 	}

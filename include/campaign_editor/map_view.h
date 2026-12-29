@@ -52,6 +52,8 @@ namespace editor
 		void show_object(i32 id);
 		i32 selected() const { return m_selection; }
 		i32 level() const { return m_level; }
+		void set_brush(i32 side);
+		std::optional<t_level_map_point_2d> brush_position() const { return m_brush; }
 		void show_grid(bool enabled);
 		void show_passability(bool enabled);
 		void animate(bool enabled);
@@ -63,6 +65,7 @@ namespace editor
 		// Coordinates and the object under the pointer are both useful. An
 		// object's image can cover other tiles than the ones it stands on.
 		std::optional<t_level_map_point_2d> tile_at_pointer() const;
+		std::optional<t_level_map_point_2d> vertex_at_pointer() const;
 		i32 object_at_pointer() const;
 		std::function<void()> indicate;
 		std::function<void(u32)> press_left;
@@ -83,6 +86,8 @@ namespace editor
 		void onCaptureLost() override;
 		void onWheel(i32 notches, u32 modifiers) override;
 		void onScroll(dialogs::Axis axis, dialogs::ScrollStep step, i32 to) override;
+		void track_brush();
+		void draw_brush(dialogs::Drawing& drawing) const;
 		void position_view(t_screen_point pos, t_screen_point const& size);
 
 		t_editor_adventure_map* m_map = nullptr;
@@ -94,6 +99,8 @@ namespace editor
 		bool m_grid = false;
 		bool m_passability = false;
 		bool m_animation = false;
+		i32 m_brush_side = 0;
+		std::optional<t_level_map_point_2d> m_brush;
 		t_screen_point m_position;
 		std::optional<t_screen_point> m_pan_origin;
 	};

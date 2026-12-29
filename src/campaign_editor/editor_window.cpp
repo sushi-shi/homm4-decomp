@@ -118,7 +118,8 @@ namespace editor
 		                ID_VIEW_MINI_MAP, ID_CAMPAIGN_MAP_PROPERTIES, ID_CAMPAIGN_CAMPAIGN_PROPERTIES, ID_CAMPAIGN_NEW_SCENARIO,
 		                ID_CAMPAIGN_REMOVE_SCENARIO, ID_CAMPAIGN_IMPORT_SCENARIO, ID_CAMPAIGN_EXPORT_SCENARIO,
 		                ID_CAMPAIGN_MOVE_SCENARIO_FORWARD, ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD, ID_CAMPAIGN_ADD_SECOND_LEVEL,
-		                ID_TOOLS_SELECTION_TOOL, ID_NEXT_PANE, ID_PREV_PANE };
+		                ID_VIEW_TOOL_OPTIONS, ID_TOOLS_ELEVATION_TOOL, ID_TOOLS_TERRAIN_TOOL, ID_TOOLS_ROAD_TOOL, ID_TOOLS_ROCK_TERRAIN_TOOL,
+		                ID_TOOLS_ERASER, ID_EDIT_DELETE, ID_TOOLS_SELECTION_TOOL, ID_NEXT_PANE, ID_PREV_PANE };
 
 		for (i32 id : commands)
 		{
@@ -136,8 +137,28 @@ namespace editor
 		}
 		view().indicate = [this] { indicate(); };
 		view().press_left = [this](u32) {
-			view().select(view().object_at_pointer());
+			if (m_area.tool() == ID_TOOLS_SELECTION_TOOL)
+				view().select(view().object_at_pointer());
+			else if (m_area.tool() == ID_TOOLS_ELEVATION_TOOL)
+			{
+				if (auto center = view().vertex_at_pointer())
+					m_elevation.emplace(*m_document, *center, view().pointer().y, m_area.elevation());
+			}
+			else
+			{
+				m_stroke.emplace(*m_document, m_area.paint(), m_area.brush_side());
+				paint();
+			}
 			indicate();
+		};
+		view().drag = [this] { paint(); };
+		view().release_left = [this] {
+			if (m_stroke || m_elevation)
+			{
+				m_elevation.reset();
+				m_stroke.reset();
+				update_lists();
+			}
 		};
 		update_lists();
 	}
@@ -387,6 +408,16 @@ namespace editor
 		}
 	}
 
+	void t_editor_window::paint()
+	{
+		if (m_elevation)
+			m_elevation->drag(view().pointer().y);
+		auto position = view().brush_position();
+
+		if (m_stroke && position)
+			m_stroke->visit(*position);
+	}
+
 	void t_editor_window::perform(i32 id)
 	{
 		switch (id)
@@ -437,7 +468,11 @@ namespace editor
 		case ID_VIEW_ANIMATION: view().animate(m_animation = !m_animation); break;
 		case ID_VIEW_TOOLBAR: m_toolbar.show(!m_toolbar.isVisible()); break;
 		case ID_VIEW_STATUS_BAR: statusBar().show(!statusBar().isVisible()); break;
-		case ID_VIEW_MINI_MAP: m_area.overview.show(!m_area.overview.isVisible()); break;
+		case ID_VIEW_MINI_MAP:
+			m_area.overview.show(!m_area.overview.isVisible());
+			m_area.onSize();
+			break;
+		case ID_VIEW_TOOL_OPTIONS: m_area.show_options(!m_area.shows_options()); break;
 		case ID_CAMPAIGN_NEW_SCENARIO: add_scenario(); break;
 		case ID_CAMPAIGN_REMOVE_SCENARIO: remove_scenario(); break;
 		case ID_CAMPAIGN_IMPORT_SCENARIO: import_scenario(); break;
@@ -463,7 +498,21 @@ namespace editor
 			edit_map_properties(*m_document);
 			update_lists();
 			break;
-		case ID_TOOLS_SELECTION_TOOL: view().select(-1); break;
+		case ID_EDIT_DELETE:
+		{
+			i32 object = view().selected();
+
+			view().select(-1);
+			delete_object(*m_document, object);
+			update_lists();
+			break;
+		}
+		case ID_TOOLS_ELEVATION_TOOL:
+		case ID_TOOLS_TERRAIN_TOOL:
+		case ID_TOOLS_ROAD_TOOL:
+		case ID_TOOLS_ROCK_TERRAIN_TOOL:
+		case ID_TOOLS_ERASER:
+		case ID_TOOLS_SELECTION_TOOL: m_area.set_tool(id); break;
 		case ID_NEXT_PANE:
 		case ID_PREV_PANE:
 		{
@@ -516,7 +565,18 @@ namespace editor
 		case ID_CAMPAIGN_IMPORT_SCENARIO:
 		case ID_CAMPAIGN_EXPORT_SCENARIO:
 		case ID_CAMPAIGN_CAMPAIGN_PROPERTIES: state.enabled = campaign != nullptr; break;
-		case ID_TOOLS_SELECTION_TOOL: state.checked = true; break;
+		case ID_EDIT_DELETE: state.enabled = doc && view().selected() != -1; break;
+		case ID_VIEW_TOOL_OPTIONS: state.checked = m_area.shows_options(); break;
+		case ID_TOOLS_ELEVATION_TOOL:
+		case ID_TOOLS_TERRAIN_TOOL:
+		case ID_TOOLS_ROAD_TOOL:
+		case ID_TOOLS_ROCK_TERRAIN_TOOL:
+		case ID_TOOLS_ERASER:
+		case ID_TOOLS_SELECTION_TOOL:
+			state.enabled = doc != nullptr;
+			state.isChoice = true;
+			state.checked = m_area.tool() == id;
+			break;
 		case ID_NEXT_PANE:
 		case ID_PREV_PANE: state.enabled = m_documents.size() > 1; break;
 		default: state.enabled = doc != nullptr; break;

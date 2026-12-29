@@ -43,6 +43,13 @@ scenario of a campaign. Drag the overview or drag the map with the right mouse
 button. The wheel scrolls vertically, Shift and the wheel horizontally.
 The View menu switches the grid, passability, animation and underground.
 
+Choose Terrain, Road, Rock or Eraser under Tools. Pick the material and
+size next to the map and drag to paint. The first entry in Road and Rock
+clears that material. Eraser removes objects. Select an object and use
+Delete to remove it individually. Elevation raises or lowers the ground
+as you drag up or down. Its two sliders set the brush size and the range
+over which the ground can follow. Undo and Redo cover a whole stroke.
+
 Use Campaign for map properties, the campaign name and description, a second
 level, adding and removing scenarios, their order, and importing and exporting
 a scenario. An undo step remembers the selected scenario and the whole
@@ -51,7 +58,7 @@ in a separate file before replacing the destination. The editor reads earlier
 formats and saves in Complete's current format. Keep backups of valuable work.
 
 Commands whose handlers still need porting are disabled. The original
-editor's object property sheets, script and event editing and map tools
+editor's object property sheets, script and event editing and the obstacle tools
 are still in progress.
 
 ## Check a build

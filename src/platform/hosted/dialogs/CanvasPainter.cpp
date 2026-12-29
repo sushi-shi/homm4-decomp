@@ -22,6 +22,13 @@ public:
         ImGui::GetWindowDrawList()->AddCallback(fillArea, &fill, sizeof(fill));
     }
 
+    void line(Point from, Point to, u32 color) override
+    {
+        const auto start = placed({ from.x, from.y, 0, 0 }, m_origin).from;
+        const auto end = placed({ to.x, to.y, 0, 0 }, m_origin).from;
+        ImGui::GetWindowDrawList()->AddLine(start, end, color, scaled(1));
+    }
+
     void picture(Point at, const u16* pixels, i32 width, i32 height, i32 pitch, u32 version) override
     {
         const Area area = placed({ at.x, at.y, width, height }, m_origin);

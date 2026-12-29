@@ -506,8 +506,34 @@ async function editorTest(session, base, work, data) {
       await sleep(220);
     }
   };
-  // The leftmost toolbar button creates a new document.
   const canvas = await session.evaluate('document.getElementById("canvas").getBoundingClientRect().toJSON()');
+  const dirty = 'document.title.includes(" * - ")';
+  // A site's installed maps vary. Try a few tiles to find one that takes
+  // dry grass. Painting the same ground twice makes no undo entry.
+  for (const [x, y] of [[320, 300], [400, 180], [150, 500], [260, 440], [96, 120]]) {
+    await click(canvas.x + x, canvas.y + y);
+    if (await session.evaluate(dirty)) break;
+  }
+  await shot('paint');
+  if (!(await session.evaluate(dirty))) throw new Error('editor did not mark the painted map as changed');
+  await key('z', 'KeyZ', 90, 2);
+  await wait('!' + dirty, 'undo the stroke');
+  await key('y', 'KeyY', 89, 2);
+  await wait(dirty, 'redo the stroke');
+  await key('s', 'KeyS', 83, 2);
+  await wait('!' + dirty, 'save the imported file');
+  const saved = await session.evaluate(`(() => {
+    const fs = Module.FS;
+    const directory = fs.readdir('/user').find(name => name.toLowerCase() === 'maps');
+    const folder = '/user/' + directory;
+    const name = fs.readdir(folder).find(name => name.toLowerCase() === 'test.h4c');
+    const bytes = fs.readFile(folder + '/' + name);
+    return [String.fromCharCode(...bytes.slice(0, 10)), bytes[10], bytes.length];
+  })()`);
+  if (saved[0] !== 'H4CAMPAIGN' || saved[1] !== 22 || saved[2] <= 20)
+    throw new Error('editor saved an invalid campaign');
+  log('editor: painted a stroke, undid it, redid it and saved ' + saved[2] + ' bytes');
+  // The leftmost toolbar button creates a new document.
   await click(canvas.x + 18, canvas.y + 42);
   await sleep(1000);
   const dialog = await shot('new');

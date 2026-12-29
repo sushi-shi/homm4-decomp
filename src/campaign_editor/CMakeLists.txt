@@ -205,6 +205,8 @@ add_library(CampaignModel OBJECT
   ../game/version.cpp
   campaign_io.cpp
   document.cpp
+  paint.cpp
+  elevation.cpp
   editor_resources.cpp)
 target_include_directories(CampaignModel PUBLIC "${PROJECT_SOURCE_DIR}/include/campaign_editor")
 heroes4_game(CampaignModel)

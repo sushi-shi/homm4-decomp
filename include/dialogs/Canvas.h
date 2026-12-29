@@ -41,6 +41,7 @@ public:
     virtual ~Drawing() = default;
 
     virtual void fill(const Rect& area, u32 color) = 0;
+    virtual void line(Point from, Point to, u32 color) = 0;
     // The editors' own pixels (imageFrom15Bit), in their size at a place. The
     // version changes with the pixels.
     virtual void picture(Point at, const u16* pixels, i32 width, i32 height, i32 pitch, u32 version) = 0;

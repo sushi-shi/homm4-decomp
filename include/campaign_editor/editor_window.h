@@ -9,6 +9,8 @@
 #include "dialogs/MainWindow.h"
 #include "document.h"
 #include "map_view.h"
+#include "paint.h"
+#include "elevation.h"
 
 namespace editor
 {
@@ -24,6 +26,14 @@ namespace editor
 		void list_documents(std::vector<std::unique_ptr<t_document>> const& documents, t_document* current);
 		void list_scenarios(t_document* document);
 
+		i32 tool() const { return m_tool; }
+		void set_tool(i32 command);
+		void show_options(bool visible);
+		bool shows_options() const { return m_show_options; }
+		t_paint paint() const;
+		t_elevation_options elevation() const;
+		i32 brush_side() const;
+
 		t_map_view& view;
 		t_overview& overview;
 
@@ -34,6 +44,15 @@ namespace editor
 		void open_campaign();
 
 		t_editor_window& m_window;
+		dialogs::Dialog* active_options();
+		dialogs::Dialog m_options;
+		dialogs::Dialog m_elevation;
+		bool m_show_options = true;
+		i32 m_tool = 0;
+		t_full_terrain_type m_terrain{ k_terrain_grass, 0 };
+		t_road_type m_road = k_road_none;
+		t_rock_terrain_type m_rock = k_rock_none;
+		std::vector<t_paint> m_choices;
 	};
 
 	class t_editor_window : public dialogs::MainWindow
@@ -56,6 +75,7 @@ namespace editor
 		std::string tip(i32 command) const override;
 
 	private:
+		void paint();
 		void perform(i32 id);
 		void update(i32 id, dialogs::CommandState& state);
 		void insert(std::unique_ptr<t_document> document);
@@ -73,6 +93,8 @@ namespace editor
 		std::vector<std::unique_ptr<t_document>> m_documents;
 		t_document* m_document = nullptr;
 		t_work_area m_area;
+		std::optional<t_stroke> m_stroke;
+		std::optional<t_elevation> m_elevation;
 		dialogs::Toolbar& m_toolbar;
 		std::string m_recent;
 		bool m_grid = false;

@@ -267,7 +267,7 @@ void t_abstract_cache<t_type>::set(t_abstract_cache_data<t_type>* cache)
 template <class t_type>
 t_cached_ptr<t_type> t_abstract_cache<t_type>::get(t_progress_handler* handler) const
 {
-	assert(m_cache != NULL);
+	assert(m_cache != 0);
 	m_cache->m_lock.lock();
 	m_cache->add_reference();
 

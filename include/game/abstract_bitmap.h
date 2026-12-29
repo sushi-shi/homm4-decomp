@@ -120,7 +120,7 @@ t_abstract_bitmap<t_pixel>::t_abstract_bitmap(int width, int height, int pitch, 
 	assert(width > 0);
 	assert(height > 0);
 	assert(pitch >= width * sizeof(t_pixel));
-	assert(data_ptr != NULL);
+	assert(data_ptr != 0);
 }
 
 template <class t_pixel>
@@ -129,7 +129,7 @@ void t_abstract_bitmap<t_pixel>::init(int width, int height, int pitch, t_pixel*
 	assert(width > 0);
 	assert(height > 0);
 	assert(static_cast<unsigned int>(pitch) >= width * sizeof(t_pixel));
-	assert(data_ptr != NULL);
+	assert(data_ptr != 0);
 	m_width = width;
 	m_height = height;
 	m_pitch = pitch;

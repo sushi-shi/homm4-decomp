@@ -51,6 +51,8 @@ public:
 	t_about_box();
 
 protected:
+	virtual void DoDataExchange(CDataExchange* pDX);
+
 	DECLARE_MESSAGE_MAP()
 
 private:
@@ -63,6 +65,13 @@ inline t_about_box::t_about_box()
 {
 	create_dialog_template(IDD_ABOUTBOX, "about_box", m_template);
 	InitModalIndirect(m_template.get());
+}
+
+// Evidence: the table leads to 0x4326e0, where LINK keeps empty functions that are not
+// inline. That of CWnd is inline and stands at 0x428460.
+void t_about_box::DoDataExchange(CDataExchange* pDX)
+{
+	CDialog::DoDataExchange(pDX);
 }
 
 BEGIN_MESSAGE_MAP(t_about_box, CDialog)

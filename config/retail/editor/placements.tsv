@@ -1587,6 +1587,8 @@ rva	size	kind	name	unit	evidence
 0x32190	0x90	function	??1t_tab_ctrl@t_adv_object_palette_metagroup_window@@UAE@XZ	-	referent
 0x32220	0x1e	function	??_Gt_adv_object_palette_metagroup_window@@UAEPAXI@Z	-	referent
 0x32240	0x15a	function	??0?$t_constructor_failure@Vt_adv_object_palette_metagroup_window@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
+0x326e0	0x3	function	?DoDataExchange@t_about_box@?%c:\work\campaign_editor\campaign_editor.cpp@@MAEXPAVCDataExchange@@@Z	-	referent
+0x326e0	0x3	function	?DoDataExchange@t_adv_object_palette_metagroup_page@@MAEXPAVCDataExchange@@@Z	-	referent
 0x326e0	0x3	function	?OnDraw@t_campaign_view@@MAEXPAVCDC@@@Z	-	referent
 0x326e0	0x3	function	?export_text@t_editor_adv_object@@UBEXAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z	-	referent
 0x326e0	0x3	function	?export_text@t_editor_creature_stack@@UBEXAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z	-	referent
@@ -8380,7 +8382,6 @@ rva	size	kind	name	unit	evidence
 0x14ac20	0x1	function	_$E279	editor_adventure_map	referent
 0x14b9e0	0x19	function	??0t_level_map_point_2d@@QAE@HHH@Z	-	referent
 0x14ba00	0x21	function	?get_block_index@t_vertex_map@?%c:\work\campaign_editor\editor_adventure_map.cpp@@ABEHABUt_level_map_point_2d@@@Z	-	body
-0x14c870	0x161	function	??0?$t_typed_import_text_error@Vt_editor_adventure_map@@Vt_import_text_error@@@@QAE@ABV0@@Z	-	referent
 0x14dc90	0x13	function	?get_row_offset@t_isometric_map_base_base@@IBEHH@Z	-	body
 0x14de60	0xf3	function	??1t_abstract_adventure_tile@@QAE@XZ	-	body
 0x14f9a0	0x72	function	??6@YIAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAV01@ABUt_map_point_2d@@@Z	-	body
@@ -13770,7 +13771,9 @@ rva	size	kind	name	unit	evidence
 0x21ed50	0x55	function	??1?$t_static_vector@V?$t_vector_set@W4t_wall_shape@?%c:\work\campaign_editor\rock_terrain.cpp@@U?$less@W4t_wall_shape@?%c:\work\campaign_editor\rock_terrain.cpp@@@std@@V?$allocator@W4t_wall_shape@?%c:\work\campaign_editor\rock_terrain.cpp@@@4@@@$0BAA@@@QAE@XZ	-	body
 0x21edb0	0x79	function	??1?$t_static_vector@Ut_shape_models@?%c:\work\campaign_editor\rock_terrain.cpp@@$01@@QAE@XZ	-	body
 0x21ee30	0x1a	function	?get@?$t_editor_adv_object_subtype_getter@Vt_editor_rock_terrain_wall@@@@QAEPBVt_editor_rock_terrain_wall@@ABVt_editor_adv_object@@@Z	-	body
+0x21ee50	0xc	function	?visit@?$t_editor_adv_object_subtype_getter@Vt_editor_rock_terrain_wall@@@@UAE_NAAVt_editor_rock_terrain_wall@@@Z	-	body
 0x21ee50	0xc	function	?visit@?$t_editor_adv_object_subtype_getter@Vt_editor_rock_terrain_wall@@@@UAE_NABVt_editor_rock_terrain_wall@@@Z	-	body
+0x21ee50	0xc	function	?visit@?$t_editor_adv_object_subtype_getter@Vt_editor_system_adv_object@@@@UAE_NAAVt_editor_system_adv_object@@@Z	-	body
 0x21ee50	0xc	function	?visit@?$t_editor_adv_object_subtype_getter@Vt_editor_system_adv_object@@@@UAE_NABVt_editor_system_adv_object@@@Z	-	body
 0x21ee60	0x20	function	_$E245	rock_terrain	body
 0x21ee80	0x3f	function	_$E255	rock_terrain	body
@@ -25778,9 +25781,6 @@ rva	size	kind	name	unit	evidence
 0x3aec48	0x0	data	__CT??_R0?AVt_unsupported_campaign_version@t_editor_adventure_map@@@8??0t_unsupported_campaign_version@t_editor_adventure_map@@QAE@ABV01@@Z16	-	referent
 0x3aec68	0x0	data	__CTA2?AVt_unsupported_campaign_version@t_editor_adventure_map@@	-	referent
 0x3aec78	0x0	data	__TI2?AVt_unsupported_campaign_version@t_editor_adventure_map@@	-	referent
-0x3aede0	0x0	data	__CT??_R0?AV?$t_typed_import_text_error@Vt_editor_adventure_map@@Vt_import_text_error@@@@@8??0?$t_typed_import_text_error@Vt_editor_adventure_map@@Vt_import_text_error@@@@QAE@ABV0@@Z28	-	referent
-0x3aee00	0x0	data	__CTA4?AV?$t_typed_import_text_error@Vt_editor_adventure_map@@Vt_import_text_error@@@@	-	referent
-0x3aee18	0x0	data	__TI4?AV?$t_typed_import_text_error@Vt_editor_adventure_map@@Vt_import_text_error@@@@	-	referent
 0x3afdf8	0x0	data	__CT??_R0?AV?$t_typed_import_text_error@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits@@@@V?$t_typed_import_text_error@Vt_editor_script_event@@Vt_import_text_error@@@@@@@8??0?$t_typed_import_text_error@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits@@@@V?$t_typed_import_text_error@Vt_editor_script_event@@Vt_import_text_error@@@@@@QAE@ABV0@@Z28	-	referent
 0x3afe18	0x0	data	__CTA5?AV?$t_typed_import_text_error@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits@@@@V?$t_typed_import_text_error@Vt_editor_script_event@@Vt_import_text_error@@@@@@	-	referent
 0x3afe30	0x0	data	__TI5?AV?$t_typed_import_text_error@V?$t_editor_global_event@Vt_editor_continuous_event@@Ut_editor_global_continuous_event_traits@@@@V?$t_typed_import_text_error@Vt_editor_script_event@@Vt_import_text_error@@@@@@	-	referent

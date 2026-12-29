@@ -19,6 +19,8 @@ What the copies have otherwise is only in the tables of the objects:
                 that first one is not the copy that the original kept (config/exact/fold.tsv), the section of the right copy gets
                 MARK as its number of source lines, of which our objects have none. LINK's copy sorts as LINK does and then moves
                 the marked functions in front of the others of their length; what has no row comes out as in `homm4 link`.
+                Equal functions that lead to other equal ones become one or not by their order in that list (homm4.build.turns).
+                Where that needs more than a mark, config/exact/turn.tsv has the functions that go in front of all others, in order.
                 To drop it: every function that LINK saw in the original and dropped (docs/reference/linked-objects.md)
     checksum    LINK merges equal functions only if the compiler wrote the same checksum for them, and for an adjustor that depends on
                 the one behind it in the object. The adjustors of config/exact/checksum.tsv get their place in the original as checksum:
@@ -53,7 +55,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build import chosen, exact_page, link_diff, marks, merged, vendor
+from homm4.build import chosen, exact_page, link_diff, marks, merged, turns, vendor
 from homm4.build.link import IMAGE, name_source, stale
 from homm4.build.beside import Beside
 from homm4.build.laid import Laid
@@ -73,6 +75,7 @@ FOLDER = IMAGE.parent / "exact"
 TABLES = ROOT / image.path("config/exact")
 RESPONSE = IMAGE.with_suffix(".rsp").name
 FOLD, CHECKSUMS, ORDER, MARKS = (TABLES / name for name in (exact_link.FOLD, exact_link.CHECKSUMS, exact_link.ORDER, exact_link.MARKS))
+TURNS = TABLES / exact_link.TURNS
 HEAD = ("GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK (homm4.build.exact, "
         "homm4.core.exact_link); `homm4 clean` copies it for the source branch, and no other step reads it.\n")
 if not image.IS_GAME:
@@ -80,6 +83,8 @@ if not image.IS_GAME:
             "These tables describe the current comparison with the original editor.\n")
 FOLD_HEAD = HEAD + """Which one of several equal functions the original kept, where the stock LINK keeps another one of ours: rva is
 its place there, unit and name are the copy of ours. A choice that LINK makes right by itself has no row."""
+TURN_HEAD = HEAD + """Equal functions that lead to other equal ones: these stand in front of all others of their length, in this order, so that
+LINK makes one function of those that are one in the original, and of no others (homm4.build.turns). rva is the place there."""
 ORDER_HEAD = HEAD + """What stands at another place inside its object than in the original, by blocks: sections that stand side by
 side in ours and in the original, in the same order. rva is the place of the first one there. The block from `name` through `last`
 (empty for a block of one) goes behind `behind`, - for the front, row by row. In ours it stands behind `was`."""
@@ -100,6 +105,10 @@ class Entry(NamedTuple):
     static: bool
     own: tuple                                  # what must agree with another one: the flags, the kind, the checksum, the bytes
     refers: tuple[tuple[int, str, str], ...]    # (offset, and the key of what stands there)
+
+    @property
+    def length(self) -> tuple[int, int]:
+        return len(self.own[-1]), len(self.refers)
 
 
 def key_of(unit: str, symbol: coff.Symbol) -> Key:
@@ -244,7 +253,15 @@ def candidates(images: link_diff.Images) -> dict[Key, Entry]:
     return everything
 
 
-def decide() -> tuple[list[tuple], list[tuple], dict[int, tuple[Entry, list[Entry]]]]:
+class Decided(NamedTuple):
+    fold: list[tuple]
+    checksum: list[tuple]
+    choices: dict[int, tuple[Entry, list[Entry]]]       # place there -> our copy that stands for it, and all that are equal to it
+    functions: dict[Key, Entry]                         # all of ours that can become one with another
+    there: dict[Key, int]                               # their places in the original, as far as they are known
+
+
+def decide() -> Decided:
     """The rows of fold.tsv, each function of the original that was several in our objects, or to which another one of ours is equal as far
     as LINK can see; and those of checksum.tsv, all functions at the places where LINK merged more or less than in the original, unless the
     objects of today are right there: the last `homm4 link` can be older than they are. For `needed`: each row's copy with all that
@@ -316,42 +333,72 @@ def decide() -> tuple[list[tuple], list[tuple], dict[int, tuple[Entry, list[Entr
     apart = {rva for equal in like.values() if len(there := {places[key] for key in equal if key in places}) > 1 for rva in there}
     checksum = [(rva, entry.unit, entry.name) for rva in wrong if rva in apart or len({entry.own for _, entry in at[rva]}) > 1
                 for _, entry in at[rva]]
-    return *([(f"{rva:#x}", unit, name) for rva, unit, name in sorted(rows)] for rows in (fold, checksum)), choices
+    here = {(symbol.object if symbol.static else "-", model.plain(symbol.name)): symbol.rva for symbol in reversed(images.symbols)}
+    outside = {key: ("=", f"{rva:#x}") for key, rva in here.items() if key not in everything}      # as the stock LINK merged it
+    return Decided(*([(f"{rva:#x}", unit, name) for rva, unit, name in sorted(rows)] for rows in (fold, checksum)), choices, {
+        key: entry._replace(refers=tuple((offset, *outside.get((scope, name), (scope, name))) for offset, scope, name in entry.refers))
+        for key, entry in everything.items()}, places)
 
 
-def needed(rows: list[tuple], choices: dict[int, tuple[Entry, list[Entry]]]) -> list[tuple]:
+class Listing:
+    """LINK's sorted list (homm4.build.chosen) for the files of the folder, in which the sections of an object can have another order."""
+
+    def __init__(self) -> None:
+        self.places = chosen.places(FOLDER)
+        self.numbers: dict[str, dict[str, int]] = {}
+
+    def section(self, entry: Entry) -> int | None:
+        """Where the function stands in the folder's copy of its object."""
+        if "/" in entry.unit:
+            return entry.section
+        if entry.unit not in self.numbers:
+            self.numbers[entry.unit] = {other.name: other.section for other in
+                                        reversed(entries(entry.unit, coff.Coff.read(FOLDER / f"base/{entry.unit}.obj")))}
+        return self.numbers[entry.unit].get(entry.name)
+
+    def place(self, entry: Entry) -> int | None:
+        return self.places.get((entry.unit, self.section(entry)))
+
+
+def needed(rows: list[tuple], choices: dict[int, tuple[Entry, list[Entry]]], listing: Listing) -> list[tuple]:
     """The rows that the stock LINK does not make true by itself, for the objects as they stand in the folder. `chosen` gives LINK's
     sorted list, and of the copies that are equal the first one of it stays. A row is left out if that one is the row's own copy, or
     one of the same object with nothing but other copies of it between the two: then the same bytes come to stand at the same
     address. A row whose copies the list does not have stays."""
-    places = chosen.places(FOLDER)
-    numbers: dict[str, dict[str, int]] = {}
     functions = defaultdict(list)               # the object -> the sections of all its functions
-    for module, number in places:
+    for module, number in listing.places:
         functions[module].append(number)
-
-    def section(entry: Entry) -> int | None:
-        """Where the function stands in the folder's copy of its object, whose sections may be in another order."""
-        if "/" in entry.unit:
-            return entry.section
-        if entry.unit not in numbers:
-            numbers[entry.unit] = {other.name: other.section for other in
-                                   reversed(entries(entry.unit, coff.Coff.read(FOLDER / f"base/{entry.unit}.obj")))}
-        return numbers[entry.unit].get(entry.name)
 
     stay = []
     for row in rows:
         kept, equal = choices[int(row[0], 16)]
-        listed = [(places[entry.unit, number], entry) for entry in equal
-                  if (number := section(entry)) is not None and (entry.unit, number) in places]
+        listed = [(place, entry) for entry in equal if (place := listing.place(entry)) is not None]
         first = min(listed, key=itemgetter(0))[1] if listed else None
         if first is not None and first is not kept and first.unit == kept.unit:
-            low, high = sorted((section(first), section(kept)))
-            copies = {section(entry) for entry in equal if entry.unit == kept.unit}
+            low, high = sorted((listing.section(first), listing.section(kept)))
+            copies = {listing.section(entry) for entry in equal if entry.unit == kept.unit}
             first = kept if all(number in copies for number in functions[kept.unit] if low < number < high) else first
         if first is not kept:
             stay.append(row)
     return stay
+
+
+def in_turn(decided: Decided, fold: list[tuple], listing: Listing) -> list[tuple]:
+    """The rows of turn.tsv. `fold`: the rows of fold.tsv, whose functions stand in front of their equals already."""
+    ours, marked = {row.unit for row in tables.link_order() if row.lib == "-"}, {(unit, name) for _, unit, name in fold}
+    told = {(unit, name): int(rva, 16) for rva, unit, name in decided.checksum}         # LINK reads these checksums
+    # What leads to a static of its object is equal to nothing for LINK: five pairs of the game stand side by side for that reason.
+    functions = {key: entry._replace(own=(*entry.own[:2], told.get((entry.unit, entry.name), entry.own[2]), entry.own[3]), refers=tuple(
+        (offset, scope, name) if scope in ("-", "=") else (offset, *key) for offset, scope, name in entry.refers))
+                 for key, entry in decided.functions.items()}
+    order = sorted((key for key, entry in functions.items() if listing.place(entry) is not None), key=lambda key: (
+        (entry := functions[key]).length, (entry.unit, entry.name) not in marked, listing.place(entry)))
+    front = turns.first(order, functions,
+                        {key: rva for key, rva in decided.there.items() if "/" not in functions[key].unit and tables.unit_of(rva) in ours},
+                        {rva: (kept.unit if kept.static else "-", kept.name) for rva, (kept, _) in decided.choices.items()})
+    if front is None:
+        print("[exact] no order of the equal functions was found that gives the original's groups")
+    return [(f"{decided.there[key]:#x}", functions[key].unit, key[1]) for key in front or ()]
 
 
 def blocks(names: list[str]) -> list[int]:
@@ -483,7 +530,7 @@ def prepare(kinds: tuple[str, ...], doubts: Doubts) -> None:
             copy.symlink_to(source) if data is None else copy.write_bytes(data)
         lines.append(line)
     (FOLDER / RESPONSE).write_text("\n".join(lines) + "\n")
-    print(f"[exact] fold: {sum(map(len, decisions.kept.values())):,} functions where LINK would keep another copy, the original's goes "
+    print(f"[exact] fold: {sum(map(len, decisions.ranks.values())):,} functions where LINK would keep another copy, the original's goes "
           f"first; checksum: {sum(map(len, decisions.merged.values()))}; order: {sum(map(len, decisions.moved.values())):,} blocks of "
           f"sections; mark: {sum(map(len, decisions.attributes.values()))} descriptors")
 
@@ -510,8 +557,8 @@ def run(names: str, write: bool) -> int:
                              f"and no claims ({' '.join(bare[:5])}{' ...' if len(bare) > 5 else ''}): `{image.command()} claims UNIT` makes "
                              f"them, `{image.command()} model` the names")
         with timed("choices and checksums"):
-            fold, checksums, choices = decide()
-            for path, rows, head in zip((FOLD, CHECKSUMS), (fold, checksums), (FOLD_HEAD, CHECKSUM_HEAD)):
+            decided = decide()
+            for path, rows, head in zip((FOLD, CHECKSUMS), (decided.fold, decided.checksum), (FOLD_HEAD, CHECKSUM_HEAD)):
                 tsv.write(path, ["rva", "unit", "name"], rows, head)
         if marks.MARKS.is_file():
             tsv.write(MARKS, ["rva", "unit", "name", "ours", "original"], marks.differing(), MARK_HEAD)
@@ -527,7 +574,11 @@ def run(names: str, write: bool) -> int:
         prepare(kinds, doubts)
         if write:                                               # the order of the folder's objects decides which rows it takes
             with timed("the choices that the stock LINK gets wrong"):
-                tsv.write(FOLD, ["rva", "unit", "name"], needed(fold, choices), FOLD_HEAD)
+                listing = Listing()
+                marked = needed(decided.fold, decided.choices, listing)
+                tsv.write(FOLD, ["rva", "unit", "name"], marked, FOLD_HEAD)
+                if (ahead := in_turn(decided, marked, listing)) or TURNS.is_file():
+                    tsv.write(TURNS, ["rva", "unit", "name"], ahead, TURN_HEAD)
             doubts = Doubts()
             prepare(kinds, doubts)
         name_source(FOLDER, old)
@@ -536,7 +587,7 @@ def run(names: str, write: bool) -> int:
         if code or again or not write:
             break
         with timed("order"):
-            rows, members = order(fold)
+            rows, members = order(decided.fold)
             changed = tsv.write(ORDER, ["rva", "unit", "section", "name", "last", "behind", "was"], rows, ORDER_HEAD)
             exact_page.write([row | {"names": members[row["unit"], row["section"], row["name"]]} for row in tsv.read(ORDER)],
                              list(tsv.read(MARKS)) if MARKS.is_file() else [])

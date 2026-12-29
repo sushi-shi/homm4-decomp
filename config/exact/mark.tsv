@@ -10,7 +10,6 @@ rva	unit	name	ours	original
 0x59d558	adv_actor_model_cache	??_R3?$t_abstract_resource_cache_data@Vt_adv_actor_model_definition@@@@8	1	5
 0x5a0260	adv_object_model_cache	??_R3?$t_conversion_cache_data@Vt_adv_object_model_24@@Vt_adv_object_model@@@@8	5	1
 0x5a0390	adv_object_model_cache	??_R3?$t_abstract_resource_cache_data@Vt_adv_object_model@@@@8	1	5
-0x5a2f78	adventure_frame	??_R3?$t_conversion_cache_data@Vt_bitmap_group_24@@Vt_button_bitmaps@@@@8	5	1
 0x5a8e38	basic_dialog	??_R3?$t_abstract_resource_cache_data@Vt_dialog_box_bitmaps@@@@8	1	5
 0x5a8f50	battlefield	??_R3?$t_ptr_cache_data@Vt_combat_castle@@@@8	1	5
 0x5aaf08	bitmap_group_cache	??_R3t_scaled_bitmap_group_cache_data@?%C:\Work\game\bitmap_group_cache.cpp2754610759@@8	5	1

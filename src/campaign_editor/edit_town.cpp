@@ -557,16 +557,12 @@ namespace
 			::LoadImage(AfxGetResourceHandle(), MAKEINTRESOURCE(id), IMAGE_ICON, width, height, LR_DEFAULTCOLOR));
 	}
 
-	t_building_tree_control::t_building_tree_control(t_building_tree_control_client& client)
-		: m_client(client)
+	// The pictures of the states.
+	//
+	// Evidence: the function that destroys the list stands in front of the
+	// constructor of the control.
+	CImageList& get_state_images()
 	{
-	}
-
-	VA(0x005347c0, 0x176)
-	void t_building_tree_control::PreSubclassWindow()
-	{
-		CTreeCtrl::PreSubclassWindow();
-
 		static CImageList images;
 		static bool       is_initialized = false;
 
@@ -582,7 +578,19 @@ namespace
 			images.Add(load_small_icon(IDI_CHECK_LISTBOX_DISABLED));
 			is_initialized = true;
 		}
-		SetImageList(&images, TVSIL_STATE);
+		return images;
+	}
+
+	t_building_tree_control::t_building_tree_control(t_building_tree_control_client& client)
+		: m_client(client)
+	{
+	}
+
+	VA(0x005347c0, 0x176)
+	void t_building_tree_control::PreSubclassWindow()
+	{
+		CTreeCtrl::PreSubclassWindow();
+		SetImageList(&get_state_images(), TVSIL_STATE);
 	}
 
 	VA(0x00534940, 0x67)
@@ -1009,17 +1017,6 @@ namespace
 		k_spell_building_count
 	};
 
-	VA(0x00535e30, 0x130)
-	std::string get_spell_building_name(t_spell_building building)
-	{
-		static t_external_string const* const k_names[k_spell_building_count] = {
-			&k_mage_guild_edit_town_str,
-			&k_first_library_edit_town_str,
-			&k_second_library_edit_town_str,
-		};
-
-		return *k_names[building];
-	}
 
 	inline void enable_all(CCheckListBox& list)
 	{
@@ -1105,6 +1102,17 @@ namespace
 		ON_CBN_SELCHANGE(IDC_SPELL_LEVEL, on_selection_changed)
 	END_MESSAGE_MAP()
 
+	VA(0x00535e30, 0x130)
+	std::string get_spell_building_name(t_spell_building building)
+	{
+		static t_external_string const* const k_names[k_spell_building_count] = {
+			&k_mage_guild_edit_town_str,
+			&k_first_library_edit_town_str,
+			&k_second_library_edit_town_str,
+		};
+
+		return *k_names[building];
+	}
 	VA(0x00535f60, 0x19d)
 	t_spells_page::t_spells_page(t_editor_town& object)
 		: m_object(object), m_changed(false)
@@ -1714,6 +1722,11 @@ namespace
 		t_events_page(t_editor_town_base& object, t_edit_script_context_info const& context, t_town_type town_type);
 	}; // SIZE(t_events_page, 0x208)
 
+	t_events_page::t_events_page(t_editor_town_base& object, t_edit_script_context_info const& context, t_town_type town_type)
+		: t_events_page_base(context, town_type),
+		  t_complex_scriptable_properties_events_page<t_editor_town_base>(object, t_events_page_base::m_context)
+	{
+	}
 	class t_town_sheet_base : public CPropertySheet, public t_general_page_client
 	{
 	public:
@@ -1751,11 +1764,6 @@ namespace
 		ON_WM_DESTROY()
 	END_MESSAGE_MAP()
 
-	t_events_page::t_events_page(t_editor_town_base& object, t_edit_script_context_info const& context, t_town_type town_type)
-		: t_events_page_base(context, town_type),
-		  t_complex_scriptable_properties_events_page<t_editor_town_base>(object, t_events_page_base::m_context)
-	{
-	}
 
 	VA(0x00537a60, 0x363)
 	t_town_sheet_base::t_town_sheet_base(CWnd* parent, t_editor_town_base& object, t_edit_adv_object_context const& context,

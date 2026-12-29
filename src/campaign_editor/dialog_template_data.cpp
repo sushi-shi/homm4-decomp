@@ -147,73 +147,70 @@ namespace
 
 		return table;
 	}
-}
 
-// Reads a string of 16-bit characters that ends with a zero.
-VA(0x004d6450, 0xf8)
-static std::wstring read_string(BYTE const*& ptr)
-{
-	std::wstring result;
-
-	while (true)
+	// Reads a string of 16-bit characters that ends with a zero.
+	VA(0x004d6450, 0xf8)
+	std::wstring read_string(BYTE const*& ptr)
 	{
-		wchar_t character;
+		std::wstring result;
 
-		read_binary(ptr, character);
-		if (character == L'\0')
-			break;
-		result += character;
+		while (true)
+		{
+			wchar_t character;
+
+			read_binary(ptr, character);
+			if (character == L'\0')
+				break;
+			result += character;
+		}
+		return result;
 	}
-	return result;
-}
 
-VA(0x004d6550, 0x1f4)
-static void write_string(std::vector<BYTE>& buffer, std::wstring const& text)
-{
-	buffer.reserve(buffer.size() + text.size() * sizeof(wchar_t) + sizeof(wchar_t));
-	std::wstring::const_iterator end = text.end();
+	VA(0x004d6550, 0x1f4)
+	void write_string(std::vector<BYTE>& buffer, std::wstring const& text)
+	{
+		buffer.reserve(buffer.size() + text.size() * sizeof(wchar_t) + sizeof(wchar_t));
+		std::wstring::const_iterator end = text.end();
 
-	for (std::wstring::const_iterator i = text.begin(); i != end; ++i)
-		write_binary(buffer, *i);
-	write_binary(buffer, L'\0');
-}
+		for (std::wstring::const_iterator i = text.begin(); i != end; ++i)
+			write_binary(buffer, *i);
+		write_binary(buffer, L'\0');
+	}
 
-// Fills the buffer with zeros up to the next multiple of the alignment.
-VA(0x004d6750, 0x217)
-static void align(std::vector<BYTE>& buffer, unsigned int alignment)
-{
-	unsigned int size = buffer.size();
+	// Fills the buffer with zeros up to the next multiple of the alignment.
+	VA(0x004d6750, 0x217)
+	void align(std::vector<BYTE>& buffer, unsigned int alignment)
+	{
+		unsigned int size = buffer.size();
 
-	size += alignment - 1;
-	size -= size % alignment;
-	if (size != buffer.size())
-		buffer.resize(size);
-}
+		size += alignment - 1;
+		size -= size % alignment;
+		if (size != buffer.size())
+			buffer.resize(size);
+	}
 
-VA(0x004d6970, 0xf3)
-static std::wstring to_wide(std::string const& text)
-{
-	int                    length = MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, text.c_str(), text.size(), NULL, 0);
-	t_owned_array<wchar_t> buffer(new wchar_t[length + 1]);
+	VA(0x004d6970, 0xf3)
+	std::wstring to_wide(std::string const& text)
+	{
+		int                    length = MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, text.c_str(), text.size(), NULL, 0);
+		t_owned_array<wchar_t> buffer(new wchar_t[length + 1]);
 
-	MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, text.c_str(), text.size(), buffer.get(), length);
-	buffer.get()[length] = L'\0';
-	return buffer.get();
-}
+		MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, text.c_str(), text.size(), buffer.get(), length);
+		buffer.get()[length] = L'\0';
+		return buffer.get();
+	}
 
-VA(0x004d6a70, 0xfb)
-static std::string to_narrow(std::wstring const& text)
-{
-	int                 length = WideCharToMultiByte(CP_ACP, 0, text.c_str(), text.size(), NULL, 0, NULL, NULL);
-	t_owned_array<char> buffer(new char[length + 1]);
+	VA(0x004d6a70, 0xfb)
+	std::string to_narrow(std::wstring const& text)
+	{
+		int                 length = WideCharToMultiByte(CP_ACP, 0, text.c_str(), text.size(), NULL, 0, NULL, NULL);
+		t_owned_array<char> buffer(new char[length + 1]);
 
-	WideCharToMultiByte(CP_ACP, 0, text.c_str(), text.size(), buffer.get(), length, NULL, NULL);
-	buffer.get()[length] = '\0';
-	return buffer.get();
-}
+		WideCharToMultiByte(CP_ACP, 0, text.c_str(), text.size(), buffer.get(), length, NULL, NULL);
+		buffer.get()[length] = '\0';
+		return buffer.get();
+	}
 
-namespace
-{
 	// One control of the dialog.
 	struct t_item
 	{

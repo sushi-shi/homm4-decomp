@@ -1423,16 +1423,16 @@ namespace
 			k_script_take_creatures,
 			k_script_take_materials,
 		};
-		static t_action_set allowed;
+		static t_action_set result;
 		static bool initialized = false;
 
 		if (!initialized)
 		{
 			for (int i = 0; i < sizeof(types) / sizeof(types[0]); ++i)
-				allowed.set(types[i]);
+				result.set(types[i]);
 			initialized = true;
 		}
-		return allowed;
+		return result;
 	}
 
 	t_display_text_dialog::t_display_text_dialog(CWnd* parent, t_script_context script_context,

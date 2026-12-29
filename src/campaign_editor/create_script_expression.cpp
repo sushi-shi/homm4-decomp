@@ -1341,15 +1341,15 @@ namespace
 	// for the Boolean pair below, at 0x834994, 0x834a49 and 0x85ab50.
 	t_numeric_dialog_factory const* const* get_numeric_dialog_factories()
 	{
-		static t_numeric_dialog_factory const* table[k_script_numeric_expression_type_count];
+		static t_numeric_dialog_factory const* array[k_script_numeric_expression_type_count];
 		static bool initialized = false;
 
 		if (!initialized)
 		{
-			t_add_numeric_dialog_factory<k_script_numeric_creatures_in_army>::add(table);
+			t_add_numeric_dialog_factory<k_script_numeric_creatures_in_army>::add(array);
 			initialized = true;
 		}
-		return table;
+		return array;
 	}
 
 	inline t_numeric_dialog_factory const& get_dialog_factory(t_script_numeric_expression_type type)
@@ -2459,15 +2459,15 @@ namespace
 
 	t_boolean_dialog_factory const* const* get_boolean_dialog_factories()
 	{
-		static t_boolean_dialog_factory const* table[k_script_boolean_expression_type_count];
+		static t_boolean_dialog_factory const* array[k_script_boolean_expression_type_count];
 		static bool initialized = false;
 
 		if (!initialized)
 		{
-			t_add_boolean_dialog_factory<k_script_boolean_and>::add(table);
+			t_add_boolean_dialog_factory<k_script_boolean_and>::add(array);
 			initialized = true;
 		}
-		return table;
+		return array;
 	}
 
 	inline t_boolean_dialog_factory const& get_dialog_factory(t_script_boolean_expression_type type)

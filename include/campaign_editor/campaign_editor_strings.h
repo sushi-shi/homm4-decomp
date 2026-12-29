@@ -16,8 +16,8 @@
 //   k_no_players_str, k_basic_edit_hero_str
 //   k_advanced_edit_hero_str, k_expert_edit_hero_str
 //   k_master_edit_hero_str, k_grandmaster_edit_hero_str
-//   k_mage_guild_edit_town_str, k_first_library_edit_town_str
-//   k_second_library_edit_town_str
+//   k_town_properties_spell_mage_guild_str, k_town_properties_spell_first_library_str
+//   k_town_properties_spell_second_library_str
 #ifndef CAMPAIGN_EDITOR_STRINGS_H
 #define CAMPAIGN_EDITOR_STRINGS_H
 
@@ -429,9 +429,9 @@ extern t_external_string const k_artifact_slot_shield_str;
 extern t_external_string const k_artifact_slot_shoulders_str;
 extern t_external_string const k_artifact_slot_torso_str;
 extern t_external_string const k_artifact_slot_weapon_str;
-extern t_external_string const k_mage_guild_edit_town_str;
-extern t_external_string const k_first_library_edit_town_str;
-extern t_external_string const k_second_library_edit_town_str;
+extern t_external_string const k_town_properties_spell_mage_guild_str;
+extern t_external_string const k_town_properties_spell_first_library_str;
+extern t_external_string const k_town_properties_spell_second_library_str;
 extern t_external_string const k_bad_type_load_from_brush_import_message_str;
 extern t_external_string const k_bad_type_load_from_brush_message_str;
 extern t_external_string const k_no_obstacle_brushes_str;

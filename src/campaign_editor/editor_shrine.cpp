@@ -18,7 +18,7 @@ namespace
 	int const k_version = 2;
 	int const k_random_version = 3;
 
-	t_editor_adv_object_type_registration<t_editor_shrine> const k_registration(k_adv_object_shrine);
+	t_editor_adv_object_type_registration<t_editor_shrine> const k_shrine_of_magic_registration(k_adv_object_shrine);
 	t_editor_adv_object_type_registration<t_editor_random_shrine> const k_random_registration(k_adv_object_random_shrine);
 }
 

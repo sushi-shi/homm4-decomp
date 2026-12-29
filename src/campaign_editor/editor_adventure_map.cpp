@@ -47,13 +47,14 @@
 #include "tile_size.h"
 #include "town_type_set.h"
 
-DATA_AT(0x0083a2b8)
-static t_external_string const k_default_loss_condition("default_loss_condition");
-DATA_AT(0x0083a2a0)
-static t_external_string const k_default_victory_condition("default_victory_condition");
-
 namespace
 {
+	// The names are those of the same two texts in map_header.cpp of the game.
+	DATA_AT(0x0083a2b8)
+	t_external_string const k_default_loss_condition("default_loss_condition");
+	DATA_AT(0x0083a2a0)
+	t_external_string const k_default_victory_condition("default_victory_condition");
+
 	// The marks in the file with the texts of a map.
 	char const k_map_name_tag[] = "map_name";
 	char const k_map_description_tag[] = "map_description";
@@ -2382,9 +2383,9 @@ t_skill_set const& t_editor_adventure_map::get_allowed_skills() const
 	if (properties.m_has_custom_skills)
 		return *properties.m_allowed_skills;
 
-	static t_skill_set const all_skills = ~t_skill_set();
+	static t_skill_set const allowed_skills = ~t_skill_set();
 
-	return all_skills;
+	return allowed_skills;
 }
 
 VA(0x0054ab50, 0x12)

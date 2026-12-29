@@ -1234,13 +1234,13 @@ DATA_AT(0x008334b0)
 t_external_string const k_artifact_slot_weapon_str(get_table_key("weapon.slot_properties"));
 
 DATA_AT(0x00833c00)
-t_external_string const k_mage_guild_edit_town_str(get_table_key("mage_guild.edit_town"));
+t_external_string const k_town_properties_spell_mage_guild_str(get_table_key("mage_guild.edit_town"));
 
 DATA_AT(0x00832d48)
-t_external_string const k_first_library_edit_town_str(get_table_key("first_library.edit_town"));
+t_external_string const k_town_properties_spell_first_library_str(get_table_key("first_library.edit_town"));
 
 DATA_AT(0x008321f0)
-t_external_string const k_second_library_edit_town_str(get_table_key("second_library.edit_town"));
+t_external_string const k_town_properties_spell_second_library_str(get_table_key("second_library.edit_town"));
 
 DATA_AT(0x00832190)
 t_external_string const k_bad_type_load_from_brush_import_message_str(get_table_key("bad_type_load_from_brush_import_message"));

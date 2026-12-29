@@ -160,9 +160,9 @@ VA(0x005fe7f0, 0x1a1)
 t_mini_map_inner_window::t_mini_map_inner_window(t_mini_map_window& window, t_mini_map_window_client& client)
 	: m_window(window), m_client(client), m_document(NULL), m_map_id(-1), m_adventure_map(NULL), m_is_dragging(false)
 {
-	static CString const s_class_name = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
+	static CString const s_class_string = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
 
-	if (!CreateEx(k_extended_style, s_class_name, NULL, k_style, CRect(0, 0, 0, 0), &m_window, 0))
+	if (!CreateEx(k_extended_style, s_class_string, NULL, k_style, CRect(0, 0, 0, 0), &m_window, 0))
 		throw t_constructor_failure<t_mini_map_inner_window>();
 }
 
@@ -479,11 +479,11 @@ static CSize get_window_size()
 
 static t_fixed_size_control_bar::t_creation_info get_creation_info(CWnd* parent, UINT id)
 {
-	static CString const s_class_name = AfxRegisterWndClass(
+	static CString const s_class_string = AfxRegisterWndClass(
 		CS_DBLCLKS | CS_HREDRAW | CS_VREDRAW, LoadCursor(NULL, IDC_ARROW), reinterpret_cast<HBRUSH>(COLOR_3DFACE + 1));
 	t_fixed_size_control_bar::t_creation_info info;
 
-	info.class_name = s_class_name;
+	info.class_name = s_class_string;
 	info.window_name = k_mini_map_caption_str.c_str();
 	info.id = id;
 	info.style = WS_CHILD | WS_VISIBLE | CBRS_LEFT | CBRS_TOOLTIPS;

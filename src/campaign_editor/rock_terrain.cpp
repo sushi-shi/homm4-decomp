@@ -320,9 +320,9 @@ namespace
 	VA(0x0061c670, 0x299)
 	t_wall_masks const& get_wall_masks()
 	{
-		static t_owned_ptr<t_wall_masks> masks;
+		static t_owned_ptr<t_wall_masks> wall_mask_table;
 
-		if (!masks.get())
+		if (!wall_mask_table.get())
 		{
 			t_owned_ptr<t_wall_masks> result(new t_wall_masks);
 
@@ -340,9 +340,9 @@ namespace
 					choices.insert(k_wall_south_west);
 				}
 			}
-			masks.swap(result);
+			wall_mask_table.swap(result);
 		}
-		return *masks;
+		return *wall_mask_table;
 	}
 
 	// Evidence: its variables stand behind those of all units (0x85a6e0), where LINK puts the ones
@@ -434,9 +434,9 @@ namespace
 	VA(0x0061cb70, 0x235)
 	t_wall_map const& get_wall_map()
 	{
-		static t_owned_ptr<t_wall_map> walls;
+		static t_owned_ptr<t_wall_map> map;
 
-		if (!walls.get())
+		if (!map.get())
 		{
 			t_owned_ptr<t_wall_map> result(new t_wall_map);
 
@@ -451,17 +451,17 @@ namespace
 						result->insert(std::make_pair(*it, t_wall_info(type, shape)));
 				}
 			}
-			walls.swap(result);
+			map.swap(result);
 		}
-		return *walls;
+		return *map;
 	}
 
 	VA(0x0061cdd0, 0x74)
 	t_wall_info const& get_wall_info(std::string const& name)
 	{
-		static t_wall_map const& walls = get_wall_map();
+		static t_wall_map const& k_walls = get_wall_map();
 
-		return walls.find(name)->second;
+		return k_walls.find(name)->second;
 	}
 
 	bool is_valid_wall(t_editor_rock_terrain_wall const& wall, t_rock_terrain_type type, unsigned char mask)

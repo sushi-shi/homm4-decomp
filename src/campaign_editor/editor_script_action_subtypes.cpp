@@ -267,7 +267,7 @@ std::string get_description(t_editor_script_action const& action,
 {
 	typedef std::map<t_script_action_type, t_external_string const*> t_table;
 
-	static t_table table;
+	static t_table names;
 	static bool    initialized = false;
 
 	if (!initialized)
@@ -278,11 +278,11 @@ std::string get_description(t_editor_script_action const& action,
 			t_table::value_type(k_script_remove_this_adv_object, &k_script_remove_this_adv_object_description_str),
 		};
 
-		table.insert(k_names, k_names + sizeof(k_names) / sizeof(k_names[0]));
+		names.insert(k_names, k_names + sizeof(k_names) / sizeof(k_names[0]));
 		initialized = true;
 	}
 
-	t_table::const_iterator entry = table.find(action.get_type());
+	t_table::const_iterator entry = names.find(action.get_type());
 
 	return indent_text(*entry->second, indent);
 }

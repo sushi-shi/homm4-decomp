@@ -10,7 +10,7 @@ namespace
 {
 	int const k_version = 2;
 
-	t_editor_adv_object_type_registration<t_editor_ownable_garrisoned_adv_object> const k_mine_registration(k_adv_object_mine);
+	t_editor_adv_object_type_registration<t_editor_ownable_garrisoned_adv_object> const k_registration(k_adv_object_mine);
 	t_editor_adv_object_type_registration<t_editor_ownable_garrisoned_adv_object> const k_garrison_registration(k_adv_object_garrison);
 }
 

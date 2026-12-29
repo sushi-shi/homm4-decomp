@@ -47,11 +47,11 @@ private:
 }; // SIZE(t_thumbnail_cache_data, 0x28)
 
 DATA_AT(0x00848e50)
-int t_thumbnail_cache_data::s_count;
+int t_thumbnail_cache_data::s_count = 0;
 DATA_AT(0x00848e54)
-t_thumbnail_cache_data::t_list* t_thumbnail_cache_data::s_unused;
+t_thumbnail_cache_data::t_list* t_thumbnail_cache_data::s_unused = NULL;
 DATA_AT(0x00848e58)
-unsigned t_thumbnail_cache_data::s_unused_count;
+unsigned t_thumbnail_cache_data::s_unused_count = 0;
 
 } // namespace
 

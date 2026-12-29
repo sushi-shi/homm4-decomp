@@ -24,7 +24,7 @@ protected:
 
 private:
 	static t_screen_point const k_frame_size;
-	static t_screen_point const k_portrait_offset; // in the frame
+	static t_screen_point const k_portrait_pos; // in the frame
 
 	CPoint get_frame_position() const; // in the middle of the window
 	void   load_frame();

@@ -30,7 +30,7 @@
 #include "streambuf_operators.h"
 
 DATA_AT(0x0081e350)
-extern t_screen_point const k_adv_object_thumbnail_size(60, 60);
+extern t_screen_point const k_palette_thumbnail_size(60, 60);
 
 namespace
 {
@@ -39,7 +39,7 @@ namespace
 int const k_scroll_delay = 333;
 
 DATA_AT(0x0081e440)
-UINT s_clipboard_format;
+UINT s_clipboard_format = 0;
 
 class t_adv_object_data_source : public COleDataSource
 {
@@ -184,7 +184,7 @@ public:
 	//
 	// Evidence: the code keeps the copies that operator* makes of them, which VC6 leaves out for
 	// constants that only this file knows. That they are members is our guess.
-	static t_screen_point const k_border_size;
+	static t_screen_point const k_frame_size;
 	static t_screen_point const k_shadow_size;
 	static t_screen_point const k_margin_size;
 
@@ -209,7 +209,7 @@ public:
 }; // SIZE(t_adv_object_listing_window_base::t_impl, 0x48)
 
 DATA_AT(0x0081e370)
-t_screen_point const t_adv_object_listing_window_base::t_impl::k_border_size(1, 1);
+t_screen_point const t_adv_object_listing_window_base::t_impl::k_frame_size(1, 1);
 DATA_AT(0x0081e360)
 t_screen_point const t_adv_object_listing_window_base::t_impl::k_shadow_size(4, 4);
 DATA_AT(0x0081e348)
@@ -426,7 +426,7 @@ void t_adv_object_listing_window_base::t_impl::clear_tool_tips()
 // these and of the other helpers without an address are ours.
 t_screen_rect t_adv_object_listing_window_base::t_impl::compute_drag_rect() const
 {
-	t_screen_rect rect(-(m_window.get_image_size() / 2 + k_border_size), m_window.get_image_size() + k_border_size * 2);
+	t_screen_rect rect(-(m_window.get_image_size() / 2 + k_frame_size), m_window.get_image_size() + k_frame_size * 2);
 
 	rect += m_drag_point;
 	return intersection(rect, get_client_rect());
@@ -494,7 +494,7 @@ done:
 VA(0x0041c500, 0x27f)
 void t_adv_object_listing_window_base::t_impl::draw_drag_image(CDC& dc, t_screen_point const& point)
 {
-	t_screen_rect rect(-(m_window.get_image_size() / 2 + k_border_size), m_window.get_image_size() + k_border_size * 2);
+	t_screen_rect rect(-(m_window.get_image_size() / 2 + k_frame_size), m_window.get_image_size() + k_frame_size * 2);
 
 	rect += point;
 	{
@@ -515,7 +515,7 @@ void t_adv_object_listing_window_base::t_impl::draw_drag_image(CDC& dc, t_screen
 
 	t_dc_selection<CBitmap> image_selection(image_dc, m_drag_image.get());
 
-	dc.BitBlt(rect.left + k_border_size.x, rect.top + k_border_size.y, m_window.get_image_size().x,
+	dc.BitBlt(rect.left + k_frame_size.x, rect.top + k_frame_size.y, m_window.get_image_size().x,
 	          m_window.get_image_size().y, &image_dc, 0, 0, SRCCOPY);
 }
 
@@ -529,16 +529,16 @@ void t_adv_object_listing_window_base::t_impl::draw_object(int index, CDC& dc, t
 		t_dc_selection<CBrush> brush_selection(dc, &brush);
 		t_screen_rect          rect;
 
-		rect.left = k_margin_size.x + m_window.get_image_size().x + k_border_size.x * 2;
+		rect.left = k_margin_size.x + m_window.get_image_size().x + k_frame_size.x * 2;
 		rect.right = rect.left + k_shadow_size.x;
 		rect.top = k_margin_size.y + k_shadow_size.y;
-		rect.bottom = rect.top + m_window.get_image_size().y + k_border_size.y * 2 - k_shadow_size.y;
+		rect.bottom = rect.top + m_window.get_image_size().y + k_frame_size.y * 2 - k_shadow_size.y;
 		rect += pos;
 		dc.PatBlt(rect.left, rect.top, rect.width(), rect.height(), PATCOPY);
 
 		rect.left = k_margin_size.x + k_shadow_size.x;
-		rect.right = rect.left + m_window.get_image_size().x + k_border_size.x * 2;
-		rect.top = k_margin_size.y + m_window.get_image_size().y + k_border_size.y * 2;
+		rect.right = rect.left + m_window.get_image_size().x + k_frame_size.x * 2;
+		rect.top = k_margin_size.y + m_window.get_image_size().y + k_frame_size.y * 2;
 		rect.bottom = rect.top + k_shadow_size.y;
 		rect += pos;
 		dc.PatBlt(rect.left, rect.top, rect.width(), rect.height(), PATCOPY);
@@ -554,9 +554,9 @@ void t_adv_object_listing_window_base::t_impl::draw_object(int index, CDC& dc, t
 		t_screen_rect          rect;
 
 		rect.left = k_margin_size.x;
-		rect.right = rect.left + m_window.get_image_size().x + k_border_size.x * 2;
+		rect.right = rect.left + m_window.get_image_size().x + k_frame_size.x * 2;
 		rect.top = k_margin_size.y;
-		rect.bottom = rect.top + m_window.get_image_size().y + k_border_size.y * 2;
+		rect.bottom = rect.top + m_window.get_image_size().y + k_frame_size.y * 2;
 		rect += pos;
 		dc.Rectangle(rect.left, rect.top, rect.right, rect.bottom);
 	}
@@ -571,16 +571,16 @@ void t_adv_object_listing_window_base::t_impl::draw_object(int index, CDC& dc, t
 	image_dc.CreateCompatibleDC(&dc);
 
 	t_dc_selection<CBitmap> image_selection(image_dc, &image);
-	t_screen_point          image_pos = pos + k_margin_size + k_border_size;
+	t_screen_point          image_pos = pos + k_margin_size + k_frame_size;
 
 	dc.BitBlt(image_pos.x, image_pos.y, m_window.get_image_size().x, m_window.get_image_size().y, &image_dc, 0, 0, SRCCOPY);
 	if (is_selected)
 	{
 		CRect rect;
 
-		rect.left = k_margin_size.x + k_border_size.x + 1;
+		rect.left = k_margin_size.x + k_frame_size.x + 1;
 		rect.right = rect.left + m_window.get_image_size().x - 2;
-		rect.top = k_margin_size.y + k_border_size.y + 1;
+		rect.top = k_margin_size.y + k_frame_size.y + 1;
 		rect.bottom = rect.top + m_window.get_image_size().y - 2;
 		rect.OffsetRect(pos.x, pos.y);
 		dc.DrawFocusRect(rect);
@@ -678,7 +678,7 @@ int t_adv_object_listing_window_base::t_impl::hit_test(t_screen_point const& poi
 		return -1;
 
 	t_screen_point rest(point.x - column * cell_size.x, point.y - (row - scroll_pos) * cell_size.y);
-	t_screen_rect  rect(k_margin_size, k_border_size * 2 + m_window.get_image_size());
+	t_screen_rect  rect(k_margin_size, k_frame_size * 2 + m_window.get_image_size());
 
 	if (!is_point_in_rect(rest, rect))
 		return -1;
@@ -927,7 +927,7 @@ void t_adv_object_listing_window_base::t_impl::register_tool_tips()
 	{
 		for (int column = 0; column < num_columns; column++)
 		{
-			t_screen_rect rect(k_margin_size, m_window.get_image_size() + k_border_size * 2);
+			t_screen_rect rect(k_margin_size, m_window.get_image_size() + k_frame_size * 2);
 
 			rect += t_screen_point(column * cell_size.x, (row - first_row) * cell_size.y);
 			rect = intersection(rect, client_rect);
@@ -1362,18 +1362,18 @@ BOOL t_adv_object_listing_window_base::PreTranslateMessage(MSG* pMsg)
 VA(0x004211b0, 0xab)
 BOOL t_adv_object_listing_window_base::OnToolTipText(UINT id, NMHDR* pNMHDR, LRESULT* pResult)
 {
-	static char s_text[200];
+	static char tooltip_text[200];
 
 	int index = pNMHDR->idFrom - 1;
 
 	if (index < 0 || index >= get_num_objects())
 		return FALSE;
-	strncpy(s_text, get_adv_object(index).get_name().c_str(), sizeof(s_text) - 1);
-	s_text[sizeof(s_text) - 1] = 0;
+	strncpy(tooltip_text, get_adv_object(index).get_name().c_str(), sizeof(tooltip_text) - 1);
+	tooltip_text[sizeof(tooltip_text) - 1] = 0;
 
 	TOOLTIPTEXT* text = reinterpret_cast<TOOLTIPTEXT*>(pNMHDR);
 
-	text->lpszText = s_text;
+	text->lpszText = tooltip_text;
 	text->hinst = NULL;
 	return TRUE;
 }
@@ -1399,7 +1399,7 @@ void t_adv_object_listing_window_base::OnContextMenu(CWnd* pWnd, CPoint point)
 VA(0x004212d0, 0x6e)
 t_screen_point t_adv_object_listing_window_base::get_cell_size() const
 {
-	return get_image_size() + t_impl::k_border_size * 2 + t_impl::k_shadow_size + t_impl::k_margin_size * 2;
+	return get_image_size() + t_impl::k_frame_size * 2 + t_impl::k_shadow_size + t_impl::k_margin_size * 2;
 }
 
 VA(0x00421340, 0x59)

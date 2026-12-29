@@ -83,7 +83,7 @@ namespace
 
 t_screen_point const t_portrait_control::k_portrait_size(52, 52);
 t_screen_point const t_portrait_control::k_frame_size(56, 56);
-t_screen_point const t_portrait_control::k_portrait_offset((k_frame_size - k_portrait_size) / 2);
+t_screen_point const t_portrait_control::k_portrait_pos((k_frame_size - k_portrait_size) / 2);
 
 BEGIN_MESSAGE_MAP(t_portrait_control, CWnd)
 	ON_WM_PAINT()
@@ -129,7 +129,7 @@ void t_portrait_control::set_portrait(t_cached_ptr<t_bitmap_layer> portrait)
 		return;
 	m_portrait = portrait;
 	update_picture();
-	InvalidateRect(CRect(get_frame_position() + CSize(k_portrait_offset.x, k_portrait_offset.y),
+	InvalidateRect(CRect(get_frame_position() + CSize(k_portrait_pos.x, k_portrait_pos.y),
 	                     CSize(k_portrait_size.x, k_portrait_size.y)),
 	               FALSE);
 }
@@ -166,7 +166,7 @@ void t_portrait_control::update_picture()
 			image_dc.PatBlt(0, 0, k_portrait_size.x, k_portrait_size.y, PATCOPY);
 		}
 		m_portrait->draw_to(image);
-		draw_transparent_bitmap(dc, &image, k_portrait_offset.x, k_portrait_offset.y);
+		draw_transparent_bitmap(dc, &image, k_portrait_pos.x, k_portrait_pos.y);
 	}
 }
 

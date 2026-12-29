@@ -64,9 +64,9 @@ namespace
 
 	t_static_state_viewer_set& get_static_state_viewers()
 	{
-		static t_static_state_viewer_set viewers;
+		static t_static_state_viewer_set s_window_viewers;
 
-		return viewers;
+		return s_window_viewers;
 	}
 }
 
@@ -558,7 +558,7 @@ namespace
 	double const k_max_slope = 16.0 / k_tile_side;
 	// How much higher one corner of a tile may be than the next, and than the one across.
 	int const k_max_side_rise = static_cast<int>(k_tile_side * k_max_slope);
-	int const k_max_diagonal_rise = static_cast<int>(k_max_slope * k_adventure_tile_width);
+	int const k_max_opposite_rise = static_cast<int>(k_max_slope * k_adventure_tile_width);
 
 	int const k_scroll_step = 32;
 
@@ -570,12 +570,12 @@ namespace
 	bool                          s_enable_animation = true;
 	t_player_color                s_player = k_player_gray;
 	int                           s_brush_size;
-	UINT                          s_adv_object_clipboard_format;
-	int                           s_terrain_subtype;
-	t_road_type                   s_road_type;
-	t_rock_terrain_type           s_rock_terrain_type;
-	t_obstacle_paint_brush const* s_obstacle_brush;
-	bool                          s_obstacle_brush_erases;
+	UINT                          s_adv_object_clipboard_format = 0;
+	int                           s_terrain_subtype = 0;
+	t_road_type                   s_road_type = k_road_none;
+	t_rock_terrain_type           s_rock_terrain_type = k_rock_none;
+	t_obstacle_paint_brush const* s_obstacle_brush = NULL;
+	bool                          s_obstacle_brush_erases = false;
 }
 
 namespace
@@ -737,7 +737,7 @@ namespace
 	double get_gauss_weight(int brush_size, t_map_point_2d const& offset)
 	{
 		int const     k_table_size = 17;
-		static double table[k_table_size][k_table_size];
+		static double weights[k_table_size][k_table_size];
 		static bool   is_empty = true;
 
 		if (is_empty)
@@ -750,7 +750,7 @@ namespace
 				{
 					double d = distance(point) / 4.0;
 
-					table[point.column][point.row] = pow(k_e, -(d * d / 2.0));
+					weights[point.column][point.row] = pow(k_e, -(d * d / 2.0));
 				}
 			}
 			is_empty = false;
@@ -761,7 +761,7 @@ namespace
 		point.column = absolute_value(offset.column);
 		point.row = absolute_value(offset.row);
 		point <<= k_maximum_elevation_brush_size - brush_size;
-		return table[point.column][point.row];
+		return weights[point.column][point.row];
 	}
 
 	VA(0x005e51e0, 0x80)
@@ -913,7 +913,7 @@ namespace
 		if (is_blocked_beside(adventure_map, point, direction))
 			return 0;
 		if (direction & 1)
-			return k_max_diagonal_rise;
+			return k_max_opposite_rise;
 		return k_max_side_rise;
 	}
 
@@ -3172,9 +3172,9 @@ t_map_window::t_map_window(CWnd* parent, t_campaign_doc_body& doc_body, int map_
                            int minimized_count)
 	: m_impl(new t_impl(*this, doc_body, map_id, client, minimized_count))
 {
-	static CString const s_class_name = AfxRegisterWndClass(CS_DBLCLKS, ::LoadCursor(NULL, IDC_ARROW));
+	static CString const s_class_string = AfxRegisterWndClass(CS_DBLCLKS, ::LoadCursor(NULL, IDC_ARROW));
 
-	if (!CreateEx(WS_EX_CLIENTEDGE, s_class_name, NULL, WS_CHILD | WS_VISIBLE | WS_HSCROLL | WS_VSCROLL,
+	if (!CreateEx(WS_EX_CLIENTEDGE, s_class_string, NULL, WS_CHILD | WS_VISIBLE | WS_HSCROLL | WS_VSCROLL,
 	              CRect(0, 0, 0, 0), parent, 0))
 		throw t_constructor_failure<t_map_window>();
 

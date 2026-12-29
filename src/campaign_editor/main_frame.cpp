@@ -55,11 +55,11 @@
 std::string const k_current_obstacle_brush_file_name = "current.pbg";
 std::string const k_default_obstacle_brush_file_name = "default.pbg";
 
+// The toolbar has created one of its boxes, or something has happened to it.
+static UINT const k_tool_bar_window_notify = RegisterWindowMessage("WM_SECTOOLBARWNDNOTIFY");
+
 namespace
 {
-
-// The toolbar has created one of its boxes, or something has happened to it.
-UINT const k_tool_bar_window_notify = RegisterWindowMessage("WM_SECTOOLBARWNDNOTIFY");
 
 // The high word of the first argument for a box that has just been created.
 UINT const k_tool_bar_window_created = 0x101;

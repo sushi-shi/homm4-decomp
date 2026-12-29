@@ -20,7 +20,7 @@ template <class t_pixel>
 class t_abstract_bitmap;
 
 // The size of the pictures in the lists of the editor.
-extern t_screen_point const k_adv_object_thumbnail_size;
+extern t_screen_point const k_palette_thumbnail_size;
 
 class t_adv_object_listing_window_base : public CWnd
 {

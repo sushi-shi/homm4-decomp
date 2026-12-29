@@ -1109,9 +1109,9 @@ namespace
 	inline std::string get_spell_building_name(t_spell_building building)
 	{
 		static t_external_string const* const k_names[k_spell_building_count] = {
-			&k_mage_guild_edit_town_str,
-			&k_first_library_edit_town_str,
-			&k_second_library_edit_town_str,
+			&k_town_properties_spell_mage_guild_str,
+			&k_town_properties_spell_first_library_str,
+			&k_town_properties_spell_second_library_str,
 		};
 
 		return *k_names[building];

@@ -10,17 +10,12 @@
 #include "tile_size.h"
 #include "town.h"
 
-namespace
-{
-	int const k_block_size = 200;
-}
-
 VA(0x0049e1b0, 0x110)
 t_adventure_event_update_caravan::t_adventure_event_update_caravan()
 	: t_adventure_event_base(k_adventure_event_update_caravan)
 {
-	m_new_state = new t_memory_buffer_counted(k_block_size);
-	m_old_state = new t_memory_buffer_counted(k_block_size);
+	m_new_state = new t_memory_buffer_counted(k_caravan_block_size);
+	m_old_state = new t_memory_buffer_counted(k_caravan_block_size);
 }
 
 VA(0x0049e2e0, 0x188)
@@ -29,7 +24,7 @@ t_adventure_event_update_caravan::t_adventure_event_update_caravan(t_caravan* ca
                                                                    unsigned short old_version)
 	: t_adventure_event_base(k_adventure_event_update_caravan)
 {
-	m_new_state = new t_memory_buffer_counted(k_block_size);
+	m_new_state = new t_memory_buffer_counted(k_caravan_block_size);
 	m_old_state = old_state->clone();
 	m_old_version = old_version;
 	m_caravan_id = caravan->get_id();

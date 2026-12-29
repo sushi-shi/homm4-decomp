@@ -22,7 +22,7 @@ t_caravan_memory_cache::~t_caravan_memory_cache()
 VA(0x005b86b0, 0xd5)
 bool t_caravan_memory_cache::update_state(t_caravan* caravan)
 {
-	m_data = new t_memory_buffer_counted(200);
+	m_data = new t_memory_buffer_counted(k_caravan_block_size);
 	if (!caravan->write(*m_data))
 		return false;
 	m_data->compact();
@@ -48,7 +48,7 @@ bool t_caravan_memory_cache::read(std::streambuf& stream)
 
 	if (has_data)
 	{
-		m_data = new t_memory_buffer_counted(200);
+		m_data = new t_memory_buffer_counted(k_caravan_block_size);
 		if (!m_data->read(stream))
 			return false;
 		m_version = get<unsigned short>(stream);

@@ -10,6 +10,8 @@
 
 #include <assert.h>
 
+static int const k_block_size = 200; // by which the buffer grows
+
 t_adventure_object_memory_cache::t_adventure_object_memory_cache()
 {
 	m_data = NULL;
@@ -55,7 +57,7 @@ bool t_adventure_object_memory_cache::read(std::streambuf& stream)
 	if (size != 0)
 	{
 		if (m_data == NULL)
-			m_data = new t_memory_buffer_counted(200);
+			m_data = new t_memory_buffer_counted(k_block_size);
 		m_data->read(stream);
 	}
 	m_unused_flag = get<bool>(stream);

@@ -2367,10 +2367,7 @@ namespace
 		class t_set_carryin_action : public t_action
 		{
 		public:
-			t_set_carryin_action(bool has_carryin, t_string_vector const& campaigns)
-				: m_campaigns(campaigns), m_has_carryin(has_carryin)
-			{
-			}
+			t_set_carryin_action(bool has_carryin, t_string_vector const& campaigns);
 
 			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
 			virtual void perform(t_multi_scenario_body_impl& impl) const;
@@ -2583,6 +2580,15 @@ namespace
 	void t_multi_scenario_body_impl::t_set_name_action::perform(t_multi_scenario_body_impl& impl) const
 	{
 		impl.m_campaign.set_name(m_name, m_is_set);
+	}
+
+	// Evidence: The vector copy reaches VC6's inline depth limit in this out-of-class constructor.
+	// It emits char_traits<char>::assign (0x468d80) before the deleting destructor and
+	// string::_Nullstr (0x46d610) after rfind.
+	t_multi_scenario_body_impl::t_set_carryin_action::t_set_carryin_action(
+		bool has_carryin, t_string_vector const& campaigns)
+		: m_campaigns(campaigns), m_has_carryin(has_carryin)
+	{
 	}
 
 	VA(0x00468e20, 0xd9)

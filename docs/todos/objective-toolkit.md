@@ -25,6 +25,10 @@ page are RVAs in `campaign_editor.exe`.
 - [toolkit-virtuals.tsv](../../config/retail/editor/toolkit-virtuals.tsv): the 4,308 slots of the virtual tables. 1,815 are
   slots of an MFC class and have MFC's name; 2,481 are the toolkit's own and have none.
 - [toolkit-headers.tsv](../../config/retail/editor/toolkit-headers.tsv): the header of 31 classes.
+- [toolkit-names.tsv](../../config/reviews/editor/toolkit-names.tsv): the 399 names of ours in the editor's header of the toolkit, each with
+  the name in the vendor's published class reference. Five are settled without it, because `SECStatusBar` is MFC's `CStatusBar`
+  compiled anew. Twelve more have a lead, a function of MFC with the same parameters. The others need the reference; no
+  header or source of the vendor enters the repository.
 - [library-objects.tsv](../../config/retail/editor/library-objects.tsv) and
   [library-zones.tsv](../../config/retail/editor/library-zones.tsv): what stands around the toolkit.
 

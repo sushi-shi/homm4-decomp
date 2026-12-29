@@ -509,7 +509,7 @@ inline bool same_group(int left, int right)
 
 inline t_full_terrain_type t_terrain_transition_traits::get_type(t_abstract_tile const* tile)
 {
-	assert(tile != NULL);
+	assert(tile != 0);
 	return t_full_terrain_type(tile->get_terrain(), tile->get_terrain_subtype());
 }
 
@@ -520,7 +520,7 @@ inline t_full_terrain_type t_terrain_transition_traits::get_type(t_terrain_trans
 
 inline t_road_type t_road_transition_traits::get_type(t_abstract_tile const* tile)
 {
-	assert(tile != NULL);
+	assert(tile != 0);
 	return tile->get_road_type();
 }
 
@@ -531,7 +531,7 @@ inline t_road_type t_road_transition_traits::get_type(t_road_transition const& t
 
 inline t_tile_visibility t_shroud_transition_traits::get_type(t_shroud_tile tile)
 {
-	assert(tile.tile_ptr != NULL);
+	assert(tile.tile_ptr != 0);
 	return tile.tile_ptr->get_visibility(tile.team);
 }
 

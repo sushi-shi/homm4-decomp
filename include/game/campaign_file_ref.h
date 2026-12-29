@@ -41,7 +41,7 @@ public:
 
 	void accept(t_campaign_file_ref_accessor& accessor) const
 	{
-		assert(m_body_ptr.get() != NULL);
+		assert(m_body_ptr.get() != 0);
 		m_body_ptr->accept(accessor);
 	}
 	bool read(std::streambuf& stream);

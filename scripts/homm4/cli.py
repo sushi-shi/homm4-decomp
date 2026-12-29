@@ -32,6 +32,7 @@ GROUPS = (
         ("inlines",        "sema.inlines",             "the database for `homm4 sema inlines`",           "build/; --write: config/"),
         ("debt",           "sema.debt",                "reconstruction debt, one row for each kind",      "build/shared/; --write-readme: docs/"),
         ("name-review",    "cleanliness.names",        "names that are ours and not the original's",      "build/shared/; --write: config/, docs/"),
+        ("enums",          "cleanliness.enums",        "every enumeration, its proof and its verdict",    "--write: config/reviews/"),
         ("name-guess",     "cleanliness.name_guess",   "names that fit a variable's place in .bss",       "-"),
         ("defaults",       "cleanliness.defaults",     "calls that write out a default argument",         "--fix: src/, include/"),
         ("null-constants", "cleanliness.null_constants", "spell pointer zeros NULL, by target type",     "--fix: src/, include/"),
@@ -69,7 +70,7 @@ GROUPS = (
 MODULES = {name: module for _, verbs in GROUPS for name, module, _, _ in verbs}
 #: The commands that work on any image (homm4.core.image). The others read tables that only the game has.
 IMAGES = {"init", "configure", "build", "status", "cc", "claims", "model", "delink", "normalize", "report", "census", "link-view", "link", "link-diff",
-          "placements", "library-objects", "sema", "vc6", "debt", "null-constants", "defaults", "claim-comments", "clean"}
+          "placements", "library-objects", "sema", "vc6", "debt", "name-review", "enums", "null-constants", "defaults", "claim-comments", "clean"}
 #: An option that is a module of its own, because it needs layers behind that of its command.
 OPTIONS = {("order", "--states"): "vc6.order_states"}
 #: What homm3-decomp calls the same thing.

@@ -13,6 +13,28 @@ and members have that type. A number that means something has a name. Two values
 Enumerations are called `t_...` and their values `k_...`, as in the debug map. A name of ours says so in the comment above:
 [naming](../matching/naming.md).
 
+## One row for each enumeration
+
+[config/reviews/enums.tsv](../../config/reviews/enums.tsv) has every enumeration of the game, and
+[the editor's table](../../config/reviews/editor/enums.tsv) those of its own files: the file, the type with the classes around it, the values,
+what proves the name of the type, and leads. A block without a name is called after its first value, `t_font::{k_width}`. The leads
+come from comparing words: a type that nothing uses, values that nobody uses or that are only numbered, a block
+with half of its words in another one. They ask a question and prove nothing. That two blocks have equal numbers proves nothing either;
+they are one only if the same code makes and reads both.
+
+`homm4 enums --write` writes the tables and keeps the last two columns, which are written by hand:
+
+| Verdict | Meaning, and what `why` says |
+| --- | --- |
+| `canonical` | the block for its quantity, which others use: who makes the value and who reads it |
+| `retain` | it stays as it is although a lead speaks against it: why the two are different quantities, or what proves the unused value |
+| `reuse ENUM` | its values belong to that enumeration. The row goes with the block |
+| `constant` | no kind of thing but a number with a name, which may stay in an enumeration as the authors did it |
+| `unresolved` | what would settle it |
+
+If the values change after the verdict, it becomes `check` and tells what it was. Every block starts without a verdict.
+`homm4 enums NAME` prints one of them, `--open` those without a verdict. The table and the rule are those of Heroes III (`homm3 enums`).
+
 ## Steps and sums
 
 Visual C++ 6 does not add a number to an enumeration without a cast. The authors had three helpers for it, which the debug map
@@ -48,7 +70,13 @@ homm4 debt --sites "bare number" | less
 homm4 debt --sites "same constant twice"
 ```
 
-On 25 December 2026: no number in place of an enumeration (1 stays, a mistake of the game itself), no enumeration kept as `int`
-(23 stay), 651 bare numbers in 158 files (1,879 stay). 22 constants stand in several files: a header of their own would change
+"Enum kept as int" is a question about a declaration: a member, a bit field, a parameter, a result or a variable of a whole type that
+meets the values of one enumeration, in any unit, and of no other. Meeting is a comparison, an assignment, an argument, a `return`, a
+`case`, or a cast of it to that type; a comment that names the type counts, too. What a decorated name proves to be an `int`
+is not shown. A type that is right as `int` gets a row, for example because the number is an index or a dialog's control wants an
+`int&`. With the right type at the declaration most casts and bare numbers show up by themselves, so begin there.
+
+On 25 December 2026: no number in place of an enumeration (1 stays, a mistake of the game itself), 651 bare numbers in 158 files
+(1,879 stay). 22 constants stand in several files: a header of their own would change
 what the compiler has seen before the code, and nothing says that there was one.
 [Reconstruction debt](../todos/reconstruction_debt.md) has the numbers of the last round.

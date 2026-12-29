@@ -19,6 +19,8 @@ namespace
 //
 // Retail bug: nobody catches t_state::t_read_failure here, as the lighthouse does. A map that ends
 // in the events of such a place is not refused; the exception goes on to whoever loads the map.
+//
+// Chosen for the match, not proven: state_version as a separate local.
 VA(0x005bc0b0, 0x150)
 bool t_editor_weekly_material_generator_base::read(std::streambuf& stream)
 {
@@ -29,21 +31,21 @@ bool t_editor_weekly_material_generator_base::read(std::streambuf& stream)
 		if (version < 0 || version > k_version)
 			return false;
 
-		int owner;
+		t_player_color owner;
 
 		if (version >= 1)
 		{
-			owner = get<unsigned char>(stream);
+			owner = t_player_color(get<unsigned char>(stream));
 			if (owner < 0 || owner >= k_player_color_count)
 				return false;
 		}
 		else
 			owner = k_player_gray;
 
-		int     state_version = version >= 2 ? 1 : 0; // Chosen for the match, not proven: that it has a name
-		t_state state(stream, state_version);
+		int const state_version = version >= 2 ? 1 : 0;
+		t_state   state(stream, state_version);
 
-		set_owner(t_player_color(owner));
+		set_owner(owner);
 		swap(state);
 	}
 	catch (t_streambuf_read_failure const&)

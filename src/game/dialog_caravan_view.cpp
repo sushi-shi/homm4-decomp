@@ -152,7 +152,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	ok_button->add_hotkey(t_key_event(k_key_enter));
 	// Retail bug: the title gets the help of the button.
 	set_help(title_window, help, "close");
-	m_position = 0;
+	m_first_visible = 0;
 
 	int count = minimum<unsigned int>(k_visible_count, m_caravans.size());
 
@@ -266,7 +266,7 @@ VA(0x00698130, 0x5e)
 void t_dialog_caravan_view::scroll(t_scrollbar* scrollbar, int position)
 {
 	assert(m_caravans.size() <= k_visible_count || position + k_visible_count <= m_caravans.size());
-	m_position = position;
+	m_first_visible = position;
 
 	int count = minimum<unsigned int>(k_visible_count, m_caravans.size());
 
@@ -289,7 +289,7 @@ void t_dialog_caravan_view::selection_changed(t_creature_info_window* window, in
 VA(0x006981d0, 0x6ec)
 void t_dialog_caravan_view::update_visible(int index)
 {
-	int number = m_position + index;
+	int number = m_first_visible + index;
 
 	assert(number < m_caravans.size());
 

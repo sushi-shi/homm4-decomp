@@ -86,7 +86,7 @@ protected:
 	virtual void on_armies_changed();
 	virtual void on_towns_changed();
 
-	t_adventure_map_window*              m_map_window;
+	t_adventure_map_window*              m_adventure_map_window;
 	t_counted_ptr<t_bitmap_layer_window> m_army_highlight;
 	t_window*                            m_army_list_window;
 	t_cached_ptr<t_bitmap_group>         m_army_layout;
@@ -107,7 +107,7 @@ protected:
 	t_luck_icon_window*                  m_luck_window;
 	t_morale_icon_window*                m_morale_window;
 	t_player*                            m_player;
-	std::vector<t_toggle_button*>        m_hero_buttons;
+	std::vector<t_toggle_button*>        m_portrait_buttons;
 	t_scrollbar*                         m_scrollbar;
 	t_window*                            m_town_list_window;
 	t_cached_ptr<t_bitmap_group>         m_town_layout;

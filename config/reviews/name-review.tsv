@@ -4668,12 +4668,12 @@ constant	k_file_version	src/game/castle_gate.cpp	-	keep	write puts it first, rea
 constant	k_hit_points	src/game/castle_gate.cpp	-	keep	the constructor takes the hit points of the level from it
 constant	k_maximum_damage	src/game/castle_gate.cpp	-	keep	apply_damage takes off no more than this for one blow
 constant	k_text_gate	src/game/castle_gate.cpp	key: gate.misc	keep	the text or picture "gate.misc"
-constant	k_creatures_recruited	src/game/castle_window.cpp	key: creatures_recruited.castle_window		
-constant	k_not_enough_creatures	src/game/castle_window.cpp	key: not_enough_creatures.castle_window		
 constant	k_not_enough_resources	src/game/castle_window.cpp	key: not_enough_resources.castle_window		
-constant	k_not_enough_slots	src/game/castle_window.cpp	key: not_enough_slots.castle_window		
 constant	k_statistic_font_size	src/game/castle_window.cpp	-		
-constant	k_weekly_growth	src/game/castle_window.cpp	key: weekly_growth.castle_window		
+constant	k_text_creatures_recruited	src/game/castle_window.cpp	key: creatures_recruited.castle_window		
+constant	k_text_not_enough_creatures	src/game/castle_window.cpp	key: not_enough_creatures.castle_window		
+constant	k_text_not_enough_slots	src/game/castle_window.cpp	key: not_enough_slots.castle_window		
+constant	k_text_weekly_growth	src/game/castle_window.cpp	key: weekly_growth.castle_window		
 constant	-::k_maximum_targets	src/game/chain_lightning.cpp	-	keep	get_next_target ends the lightning after so many creatures
 constant	-::k_registration	src/game/chain_lightning.cpp	as in adv_altar	keep	registers t_chain_lightning for k_spell_chain_lightning; the proven k_registration of adv_altar and seventeen other units does so for theirs
 constant	-::k_bitmaps	src/game/chat_window.cpp	-		
@@ -5681,14 +5681,14 @@ constant	-::k_keywords	src/game/obstacle_type.cpp	as in creature_bank_type	keep	
 constant	k_default_army_speed	src/game/options.cpp	-		
 constant	k_default_combat_speed	src/game/options.cpp	-		
 constant	k_default_enemy_speed	src/game/options.cpp	-		
-constant	-::k_text_adventure_animations	src/game/options_dialog.cpp	key: options_adventure_animations.misc		
-constant	-::k_text_army_reminder	src/game/options_dialog.cpp	key: options_army_reminder.misc		
 constant	-::k_text_full_screen	src/game/options_dialog.cpp	key: full_screen		
+constant	-::k_text_move_army_reminder	src/game/options_dialog.cpp	-		
 constant	-::k_text_movement_path	src/game/options_dialog.cpp	key: options_movement_path.misc		
 constant	-::k_text_options_title	src/game/options_dialog.cpp	key: options_title.misc		
 constant	-::k_text_quick_combat	src/game/options_dialog.cpp	key: options_quick_combat.misc		
 constant	-::k_text_right_options	src/game/options_dialog.cpp	key: options_right_options.misc		
 constant	-::k_text_screen_resolution	src/game/options_dialog.cpp	key: screen_resolution		
+constant	-::k_text_show_adventure_animations	src/game/options_dialog.cpp	-		
 constant	-::k_text_show_coordinates	src/game/options_dialog.cpp	key: options_show_coordinates.misc		
 constant	k_enemy_speed_off	src/game/options_dialog.cpp	-		
 constant	k_options_bitmaps	src/game/options_dialog.cpp	-		
@@ -7529,6 +7529,7 @@ member	t_blacksmith_window::m_army	include/game/blacksmith_window.h	-
 member	t_blacksmith_window::m_army_window	include/game/blacksmith_window.h	-		
 member	t_blacksmith_window::m_bitmaps	include/game/blacksmith_window.h	-		
 member	t_blacksmith_window::m_buy_button	include/game/blacksmith_window.h	-		
+member	t_blacksmith_window::m_garrison_window	include/game/blacksmith_window.h	-		
 member	t_blacksmith_window::m_gold	include/game/blacksmith_window.h	-		
 member	t_blacksmith_window::m_gold_window	include/game/blacksmith_window.h	-		
 member	t_blacksmith_window::m_player	include/game/blacksmith_window.h	-		
@@ -7539,7 +7540,6 @@ member	t_blacksmith_window::m_total_cost	include/game/blacksmith_window.h	-
 member	t_blacksmith_window::m_total_cost_window	include/game/blacksmith_window.h	-		
 member	t_blacksmith_window::m_town	include/game/blacksmith_window.h	-		
 member	t_blacksmith_window::m_town_bitmaps	include/game/blacksmith_window.h	-		
-member	t_blacksmith_window::m_town_window	include/game/blacksmith_window.h	-		
 member	t_blend_window::m_color	include/game/blend_window.h	-	keep	The color that paint mixes into what lies behind
 member	t_blend_window::m_opacity	include/game/blend_window.h	-	keep	How much of it, 0 to 15: the last argument of fill
 member	t_blended_bitmap_window::m_alpha	include/game/blended_bitmap_window.h	get_alpha	keep	get_alpha returns it
@@ -8416,12 +8416,12 @@ member	t_campaign_selection_dialog::m_unknown_d8	include/game/dialog_campaign_se
 member	t_campaign_selection_dialog::m_unknown_ec	include/game/dialog_campaign_selection.h	-		
 member	t_campaign_selection_dialog::m_version	include/game/dialog_campaign_selection.h	-		
 member	t_dialog_caravan_arrivals::m_bitmaps	include/game/dialog_caravan_arrivals.h	-		
-member	t_dialog_caravan_arrivals::m_caravan_windows	include/game/dialog_caravan_arrivals.h	-		
 member	t_dialog_caravan_arrivals::m_caravans	include/game/dialog_caravan_arrivals.h	-		
 member	t_dialog_caravan_arrivals::m_garrison_window	include/game/dialog_caravan_arrivals.h	-		
 member	t_dialog_caravan_arrivals::m_map	include/game/dialog_caravan_arrivals.h	-		
 member	t_dialog_caravan_arrivals::m_town	include/game/dialog_caravan_arrivals.h	-		
 member	t_dialog_caravan_arrivals::m_town_window	include/game/dialog_caravan_arrivals.h	-		
+member	t_dialog_caravan_arrivals::m_visible_caravan_windows	include/game/dialog_caravan_arrivals.h	-		
 member	t_dialog_caravan_arrivals::m_visiting_window	include/game/dialog_caravan_arrivals.h	-		
 member	t_dialog_caravan_creation::m_bitmaps	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_buy_button	include/game/dialog_caravan_creation.h	-		
@@ -8440,7 +8440,6 @@ member	t_dialog_caravan_creation::m_garrison_text	include/game/dialog_caravan_cr
 member	t_dialog_caravan_creation::m_garrison_text_background	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_garrison_window	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_image	include/game/dialog_caravan_creation.h	-		
-member	t_dialog_caravan_creation::m_is_enclosed	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_location_type	include/game/dialog_caravan_creation.h	set_location_type		
 member	t_dialog_caravan_creation::m_locations	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_map	include/game/dialog_caravan_creation.h	-		
@@ -8448,23 +8447,24 @@ member	t_dialog_caravan_creation::m_move_caravan_button	include/game/dialog_cara
 member	t_dialog_caravan_creation::m_move_garrison_button	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_move_single_button	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_move_visiting_button	include/game/dialog_caravan_creation.h	-		
-member	t_dialog_caravan_creation::m_new_army	include/game/dialog_caravan_creation.h	-		
+member	t_dialog_caravan_creation::m_origin_is_enclosed	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_origin_path_finders	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_path_armies	include/game/dialog_caravan_creation.h	-		
-member	t_dialog_caravan_creation::m_path_finder	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_scrollbar	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_selection	include/game/dialog_caravan_creation.h	set_selection		
 member	t_dialog_caravan_creation::m_single_ring_background	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_single_split_button	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_single_window	include/game/dialog_caravan_creation.h	-		
+member	t_dialog_caravan_creation::m_temporary_army	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_text	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_text_background	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_to_town_button	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_town	include/game/dialog_caravan_creation.h	-		
+member	t_dialog_caravan_creation::m_town_is_enclosed	include/game/dialog_caravan_creation.h	-		
+member	t_dialog_caravan_creation::m_town_path_finder	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_town_window	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_transport_button	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_unknown_1d8	include/game/dialog_caravan_creation.h	-		
-member	t_dialog_caravan_creation::m_unreachable_origins	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_visible_locations	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_visiting_army	include/game/dialog_caravan_creation.h	-		
 member	t_dialog_caravan_creation::m_visiting_window	include/game/dialog_caravan_creation.h	-		
@@ -8484,8 +8484,8 @@ member	t_dialog_caravan_initial::m_town	include/game/dialog_caravan_initial.h	-
 member	t_dialog_caravan_view::m_banners	include/game/dialog_caravan_view.h	-		
 member	t_dialog_caravan_view::m_bitmaps	include/game/dialog_caravan_view.h	-		
 member	t_dialog_caravan_view::m_caravans	include/game/dialog_caravan_view.h	-		
+member	t_dialog_caravan_view::m_first_visible	include/game/dialog_caravan_view.h	-		
 member	t_dialog_caravan_view::m_map	include/game/dialog_caravan_view.h	-		
-member	t_dialog_caravan_view::m_position	include/game/dialog_caravan_view.h	-		
 member	t_dialog_caravan_view::m_town	include/game/dialog_caravan_view.h	-		
 member	t_dialog_caravan_view::m_visible_caravans	include/game/dialog_caravan_view.h	-		
 member	t_dialog_caravan_view::t_visible_caravan::creatures	include/game/dialog_caravan_view.h	-		
@@ -9004,6 +9004,7 @@ member	t_key_event::shift_key	include/game/key_event.h	-
 member	t_keyword_replacer::m_creature_count	include/game/keyword_replacer.h	-		
 member	t_keyword_replacer::m_material_count	include/game/keyword_replacer.h	-		
 member	t_keyword_replacer::m_replacements	include/game/keyword_replacer.h	-		
+member	t_kingdom_overview_window::m_adventure_map_window	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_army_frames	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_army_highlight	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_army_layout	include/game/kingdom_overview_window.h	-		
@@ -9016,7 +9017,6 @@ member	t_kingdom_overview_window::m_first_visible_hero	include/game/kingdom_over
 member	t_kingdom_overview_window::m_first_visible_town	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_hero_armies	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_hero_background	include/game/kingdom_overview_window.h	-		
-member	t_kingdom_overview_window::m_hero_buttons	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_hero_frames	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_hero_layout	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_hero_list_window	include/game/kingdom_overview_window.h	-		
@@ -9026,11 +9026,11 @@ member	t_kingdom_overview_window::m_hit_points_text	include/game/kingdom_overvie
 member	t_kingdom_overview_window::m_layout	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_luck_text	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_luck_window	include/game/kingdom_overview_window.h	-		
-member	t_kingdom_overview_window::m_map_window	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_morale_text	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_morale_window	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_movement_text	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_player	include/game/kingdom_overview_window.h	-		
+member	t_kingdom_overview_window::m_portrait_buttons	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_scrollbar	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_selected_army	include/game/kingdom_overview_window.h	-		
 member	t_kingdom_overview_window::m_selected_hero	include/game/kingdom_overview_window.h	-		
@@ -9050,8 +9050,9 @@ member	t_luck_object::m_bonus	include/game/luck_object.h	-	keep	add_bonus of the
 member	t_mage_guild_window::m_army	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_background_bitmaps	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_bitmaps	include/game/mage_guild_window.h	-		
+member	t_mage_guild_window::m_current_page	include/game/mage_guild_window.h	-		
+member	t_mage_guild_window::m_current_spell	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_description	include/game/mage_guild_window.h	-		
-member	t_mage_guild_window::m_description_height	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_detail_window	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_first_hero	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_flavor_text	include/game/mage_guild_window.h	-		
@@ -9064,12 +9065,11 @@ member	t_mage_guild_window::m_last_page_button	include/game/mage_guild_window.h	
 member	t_mage_guild_window::m_last_spell_button	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_level_backgrounds	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_level_texts	include/game/mage_guild_window.h	-		
+member	t_mage_guild_window::m_max_description_height	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_next_hero_button	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_next_page_button	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_next_spell_button	include/game/mage_guild_window.h	-		
-member	t_mage_guild_window::m_page	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_silhouette_window	include/game/mage_guild_window.h	-		
-member	t_mage_guild_window::m_spell	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_spell_backgrounds	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_spell_bitmap	include/game/mage_guild_window.h	-		
 member	t_mage_guild_window::m_spell_buttons	include/game/mage_guild_window.h	-		
@@ -9467,12 +9467,12 @@ member	t_open_gate_animation::m_creature	include/game/open_gate_animation.h	-	ke
 member	t_open_gate_animation::m_destination	include/game/open_gate_animation.h	-	keep	operator() gives it to begin_move
 member	t_open_gate_animation::m_handler	include/game/open_gate_animation.h	-	keep	operator() gives it to begin_move
 member	t_open_gate_animation::m_path	include/game/open_gate_animation.h	-	keep	operator() gives it to begin_move
-member	t_options_dialog::m_army_movement_reminder	include/game/options_dialog.h	-		
 member	t_options_dialog::m_army_speed	include/game/options_dialog.h	-		
 member	t_options_dialog::m_army_speed_text	include/game/options_dialog.h	-		
 member	t_options_dialog::m_enemy_speed	include/game/options_dialog.h	-		
 member	t_options_dialog::m_enemy_speed_text	include/game/options_dialog.h	-		
 member	t_options_dialog::m_full_screen	include/game/options_dialog.h	-		
+member	t_options_dialog::m_move_army_reminder	include/game/options_dialog.h	-		
 member	t_options_dialog::m_quick_combat	include/game/options_dialog.h	-		
 member	t_options_dialog::m_resolution	include/game/options_dialog.h	get_resolution		
 member	t_options_dialog::m_resolution_buttons	include/game/options_dialog.h	-		

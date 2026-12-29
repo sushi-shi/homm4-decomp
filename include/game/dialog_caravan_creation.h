@@ -162,7 +162,7 @@ private:
 	t_counted_ptr<t_button>                             m_move_single_button;
 	t_counted_ptr<t_button>                             m_move_visiting_button;
 	t_counted_ptr<t_button>                             m_unknown_1d8; // Dead in retail (never used): neither the debug build nor Complete names it
-	t_bool_array                                        m_unreachable_origins; // in step with m_locations[k_to_town]
+	t_bool_array                                        m_origin_is_enclosed; // no way leads out of the place; in step with m_locations[k_to_town]
 	std::deque<t_shared_ptr<t_adventure_path_finder> >  m_origin_path_finders; // in step with it, too
 	t_town_window*                                      m_town_window;
 	std::list<t_counted_ptr<t_creature_array_wrapper> > m_path_armies; // empty; one walks for each path finder
@@ -171,13 +171,13 @@ private:
 	t_counted_ptr<t_bitmap_layer_window>                m_single_ring_background;
 	t_counted_ptr<t_button>                             m_single_split_button;
 	t_counted_ptr<t_creature_array_window>              m_single_window;
-	t_counted_ptr<t_army>                               m_new_army; // waits beside the town for creatures that leave it
+	t_counted_ptr<t_army>                               m_temporary_army; // waits beside the town for creatures that leave it
 	t_counted_ptr<t_bitmap_layer_window>                m_text_background;
 	t_counted_ptr<t_text_window>                        m_text;
 	t_counted_ptr<t_button>                             m_to_town_button;
 	t_town*                                             m_town;
-	bool                                                m_is_enclosed; // no way leads out of the town
-	t_adventure_path_finder                             m_path_finder; // from the town
+	bool                                                m_town_is_enclosed; // no way leads out of the town
+	t_adventure_path_finder                             m_town_path_finder; // from the town
 	t_counted_ptr<t_button>                             m_transport_button;
 	t_visible_location                                  m_visible_locations[k_visible_count];
 	t_counted_ptr<t_army>                               m_visiting_army;

@@ -422,13 +422,13 @@ void t_blacksmith_window::create_creature_windows()
 		layout = t_creature_array_window::k_layout_single;
 		rect = m_bitmaps->find("army_display_single")->get_rect();
 	}
-	m_town_window = new t_creature_array_window(rect.top_left(), &const_cast<t_town*>(m_town)->get_garrison(), layout, 0,
+	m_garrison_window = new t_creature_array_window(rect.top_left(), &const_cast<t_town*>(m_town)->get_garrison(), layout, 0,
 	                                            this, m_frame, true);
-	m_town_window->set_select_handler(bound_handler(*this, &t_blacksmith_window::hero_select));
+	m_garrison_window->set_select_handler(bound_handler(*this, &t_blacksmith_window::hero_select));
 	if (is_foreign)
-		setup_foreign_creature_array_window_controls(*map, m_town_window);
+		setup_foreign_creature_array_window_controls(*map, m_garrison_window);
 	if (m_army_window != NULL)
-		m_town_window->link_selection(m_army_window);
+		m_garrison_window->link_selection(m_army_window);
 
 	t_bitmap_layer const* layer = m_bitmaps->find("large_portrait_frame");
 
@@ -442,14 +442,14 @@ void t_blacksmith_window::create_creature_windows()
 		m_selected_window = m_army_window;
 		if (m_army_window->get_selected_slot() < 0)
 		{
-			m_town_window->select_first();
-			m_selected_window = m_town_window;
+			m_garrison_window->select_first();
+			m_selected_window = m_garrison_window;
 		}
 	}
 	else
 	{
-		m_town_window->select_first();
-		m_selected_window = m_town_window;
+		m_garrison_window->select_first();
+		m_selected_window = m_garrison_window;
 	}
 }
 
@@ -553,8 +553,8 @@ t_creature_stack* t_blacksmith_window::get_selected_creature()
 
 	if (m_selected_window->get_selected_slot() < 0)
 		return NULL;
-	if (m_selected_window == m_town_window)
-		stack = &(*army)[m_town_window->get_selected_slot()];
+	if (m_selected_window == m_garrison_window)
+		stack = &(*army)[m_garrison_window->get_selected_slot()];
 	else if (m_selected_window == m_army_window)
 		stack = &(*army)[m_army_window->get_selected_slot()];
 	return stack;

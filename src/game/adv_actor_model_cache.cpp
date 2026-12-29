@@ -5,12 +5,14 @@
 #include <map>
 
 #include "adv_actor_model.h"
+#include "adv_actor_model_definition.h"
 #include "cache_base.h"
 #include "enum_operators.h"
 #include "hero_class_properties.h"
 #include "owned_ptr.h"
 #include "pointer_cache.h"
 #include "resource_directory.h"
+#include "resource_traits.h"
 #include "shared_ptr.h"
 #include "string_insensitive_compare.h"
 
@@ -128,7 +130,7 @@ t_abstract_cache<t_adv_actor_model>& get_adv_actor_model_cache(std::string const
 // Dead in retail (never called).
 std::string map_adv_actor_model_name(std::string const& name)
 {
-	static std::string const k_prefix = "adv_actor";
+	static std::string const k_prefix = t_resource_traits<t_adv_actor_model_definition>::prefix;
 	static std::string const k_extension = ".h4d";
 	static int const         k_prefix_size = k_prefix.size();
 	static int const         k_extension_size = k_extension.size();

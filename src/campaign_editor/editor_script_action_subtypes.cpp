@@ -82,8 +82,9 @@ namespace
 
 	t_action_subtype_factory<k_script_build_building> g_factories;
 
-	int const k_indent_width = 4;
-	int const k_ellipsis_size = sizeof("...") - 1;
+	int const  k_indent_width = 4;
+	char const k_ellipsis[] = "...";
+	int const  k_ellipsis_size = sizeof(k_ellipsis) - 1;
 }
 
 VA(0x005993a0, 0x194)
@@ -108,7 +109,7 @@ std::string first_line(std::string const& text)
 
 	result.reserve(end + k_ellipsis_size);
 	result.append(text, 0, end);
-	result += "...";
+	result += k_ellipsis;
 	return result;
 }
 
@@ -266,7 +267,7 @@ std::string get_description(t_editor_script_action const& action,
 {
 	typedef std::map<t_script_action_type, t_external_string const*> t_table;
 
-	static t_table table;
+	static t_table names;
 	static bool    initialized = false;
 
 	if (!initialized)
@@ -277,11 +278,11 @@ std::string get_description(t_editor_script_action const& action,
 			t_table::value_type(k_script_remove_this_adv_object, &k_script_remove_this_adv_object_description_str),
 		};
 
-		table.insert(k_names, k_names + sizeof(k_names) / sizeof(k_names[0]));
+		names.insert(k_names, k_names + sizeof(k_names) / sizeof(k_names[0]));
 		initialized = true;
 	}
 
-	t_table::const_iterator entry = table.find(action.get_type());
+	t_table::const_iterator entry = names.find(action.get_type());
 
 	return indent_text(*entry->second, indent);
 }
@@ -302,6 +303,8 @@ std::string get_description(t_editor_script_conditional const& action,
 {
 	std::string result;
 
+	// Evidence: the condition is gone before the end of the line is added. VC6 never copies a
+	// function that returns an object and has a string of its own, so this was no function.
 	{
 		std::string condition;
 
@@ -1291,6 +1294,8 @@ bool t_editor_script_material_action_base::write(std::streambuf& stream) const
 	return true;
 }
 
+// Evidence: the target is stored before its test, so it was not read with
+// read_script_target_from_map.
 VA(0x005a0b90, 0x144)
 t_editor_script_give_spell::t_editor_script_give_spell(std::streambuf& stream, int version)
 {

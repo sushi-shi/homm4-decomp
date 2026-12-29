@@ -7,7 +7,7 @@
 VA(0x004544f0, 0x130)
 std::string get_artifact_slot_name(t_artifact_slot slot)
 {
-	static t_external_string const* const k_names[k_artifact_slot_hero_count] = {
+	static t_external_string const* k_names[k_artifact_slot_hero_count] = {
 		&k_artifact_slot_bow_str,
 		&k_artifact_slot_feet_str,
 		&k_artifact_slot_head_str,

@@ -114,6 +114,7 @@ VA(0x00519000, 0x2c)
 bool player_can_afford(t_creature_array const* army, int gold)
 {
 	t_player const* player = army->get_owner();
+
 	assert(player != NULL);
 
 	t_material_array const& funds = player->get_funds();

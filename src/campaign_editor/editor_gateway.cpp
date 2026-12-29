@@ -12,8 +12,8 @@ namespace
 	int const k_version = 1;
 
 	t_editor_adv_object_type_registration<t_editor_gateway> const k_gateway_registration(k_adv_object_gateway);
-	t_editor_adv_object_type_registration<t_editor_gateway> const k_teleporter_entrance_registration(k_adv_object_teleporter_entrance);
-	t_editor_adv_object_type_registration<t_editor_gateway> const k_teleporter_exit_registration(k_adv_object_teleporter_exit);
+	t_editor_adv_object_type_registration<t_editor_gateway> const k_entry_registration(k_adv_object_teleporter_entrance);
+	t_editor_adv_object_type_registration<t_editor_gateway> const k_exit_registration(k_adv_object_teleporter_exit);
 }
 
 VA(0x00579950, 0x24)

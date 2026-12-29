@@ -50,8 +50,9 @@
 #include "streambuf_operators.h"
 #include "string_import_export.h"
 #include "text_tag.h"
-#include "tile_size.h"
 #include "transition_calculator.h"
+
+char const k_text_file_extension[] = "txt";
 
 namespace
 {
@@ -59,8 +60,18 @@ namespace
 	int const k_file_version = 22;
 	char const k_signature[] = "H4CAMPAIGN";
 
-	t_external_string const k_gathering_storm_required_error("gathering_storm_required_error");
-	t_external_string const k_x2_required_error("x2_required_error");
+	// The marks in the file with the texts of a campaign.
+	char const k_single_tag[] = "single";
+	char const k_multi_tag[] = "multi";
+	char const k_begin_tag[] = "begin";
+	char const k_end_tag[] = "end";
+	char const k_campaign_name_tag[] = "campaign_name";
+	char const k_campaign_description_tag[] = "campaign_description";
+	char const k_campaign_carryin_name_tag[] = "campaign_carryin_name_%d";
+	char const k_campaign_position_choice_tag[] = "campaign_position_choice_text_checkpoint";
+
+	t_external_string const k_gathering_storm_required_str("gathering_storm_required_error");
+	t_external_string const k_x2_required_str("x2_required_error");
 
 	class t_army_stack_alignment_getter : private t_editor_army_stack_visitor
 	{
@@ -155,7 +166,7 @@ namespace
 		return get_map().get_boolean_variable_names();
 	}
 
-	inline void collect_names(t_editor_name_set& all, t_editor_name_set const& names)
+	void collect_names(t_editor_name_set& all, t_editor_name_set const& names)
 	{
 		for (t_editor_name_set::const_iterator end = names.end(), name = names.begin(); name != end; ++name)
 			all.insert(*name);
@@ -168,13 +179,15 @@ namespace
 		if (m_campaign_hero_names.get() == NULL)
 		{
 			m_campaign_hero_names.reset(new t_editor_name_set);
-			for (int i = m_campaign.get_map_position(m_map_id); i > 0; )
-			{
-				int map_id = m_campaign.get_map_id(--i);
-				t_editor_name_set& all = *m_campaign_hero_names;
-				t_editor_name_set const& names = m_campaign.get_map(map_id).get_hero_names();
+			int position = m_campaign.get_map_position(m_map_id);
 
-				collect_names(all, names);
+			while (position > 0)
+			{
+				--position;
+
+				int map_id = m_campaign.get_map_id(position);
+
+				collect_names(*m_campaign_hero_names, m_campaign.get_map(map_id).get_hero_names());
 			}
 		}
 		return *m_campaign_hero_names;
@@ -301,8 +314,8 @@ namespace
 	std::string t_unsupported_campaign_file::get_message(char const* file_name) const
 	{
 		if (m_expansion == k_gathering_storm)
-			return k_gathering_storm_required_error.get();
-		return k_x2_required_error.get();
+			return k_gathering_storm_required_str.get();
+		return k_x2_required_str.get();
 	}
 
 	class t_incorrect_campaign_file_format_version : public t_campaign_file_load_failure
@@ -322,7 +335,7 @@ namespace
 	VA(0x004620c0, 0x42)
 	std::string t_incorrect_campaign_file_format_version::get_message(char const* file_name) const
 	{
-		return format_string(k_incorrect_campaign_file_version_str.get(), file_name, k_file_version, m_version);
+		return format_string(k_incorrect_campaign_version_str.get(), file_name, k_file_version, m_version);
 	}
 
 	class t_campaign_file_is_not_single_scenario : public t_campaign_file_load_failure
@@ -353,7 +366,7 @@ namespace
 	VA(0x00462240, 0x14b)
 	std::string t_campaign_file_save_failure::get_message() const
 	{
-		return k_failed_to_save_unnamed_campaign_file_str.get();
+		return k_failed_to_save_campaign_file_str.get();
 	}
 
 	VA(0x00462390, 0x3c)
@@ -502,6 +515,14 @@ namespace
 	//
 	// Evidence: !! and the loop initializer are choices. With != 0 or the count
 	// before the loop VC6 expands one more base constructor in the second catch.
+	void update_transitions(t_editor_campaign& campaign)
+	{
+		int count = campaign.get_map_count();
+
+		for (int i = 0; i < count; ++i)
+			update_transitions(campaign.get_map(campaign.get_map_id(i)));
+	}
+
 	VA(0x00462c20, 0x22c)
 	std::auto_ptr<t_editor_campaign> load_campaign(std::streambuf& stream, std::string const& name)
 	{
@@ -523,20 +544,15 @@ namespace
 			{
 				throw new t_campaign_file_invalid();
 			}
-			bool multiple = !!get<unsigned char>(stream);
+			bool multiple = get<unsigned char>(stream) != 0;
 
 			if (multiple)
 				campaign.reset(read_campaign<t_editor_multi_scenario_campaign>(stream).release());
 			else
 				campaign.reset(read_campaign<t_editor_single_scenario_campaign>(stream).release());
 
-			t_editor_campaign const& source = *campaign;
-			int                      count;
-			int                      i;
-
 			if (version < 22)
-				for (count = source.get_map_count(), i = 0; i < count; ++i)
-					update_transitions(campaign->get_map(source.get_map_id(i)));
+				update_transitions(*campaign);
 		}
 		catch (t_streambuf_read_failure const&)
 		{
@@ -590,6 +606,7 @@ namespace
 		{
 			campaign.accept(*this);
 		}
+
 		virtual void visit(t_editor_multi_scenario_campaign& campaign);
 		virtual void visit(t_editor_single_scenario_campaign& campaign);
 
@@ -625,7 +642,7 @@ namespace
 			throw new t_campaign_file_save_failure();
 		try
 		{
-			stream << int(k_file_version);
+			stream << k_file_version;
 			t_campaign_saver saver(stream, name);
 
 			saver.save(campaign);
@@ -932,13 +949,13 @@ namespace
 			name.erase(dot + 1);
 		else
 			name += '.';
-		name += "txt";
+		name += k_text_file_extension;
 		return name;
 	}
 	bool prompt_for_text_file_name(t_campaign_doc const& document, bool is_open, std::string& path)
 	{
 		return prompt_for_file_name(get_text_file_name(document), k_text_file_filter_name_str,
-		                            std::string(".") + "txt", is_open, path);
+		                            std::string(".") + k_text_file_extension, is_open, path);
 	}
 
 }
@@ -1427,6 +1444,8 @@ void t_campaign_doc_body::t_impl::place_object_callback(t_place_object_callback_
 	params.object_id = place_map_object(map, params.object, params.pos);
 }
 
+// Evidence: the area is gone before the viewers hear of the change. It was no function's: VC6
+// copies none that has objects to destroy into one that has no others.
 VA(0x00464760, 0x29a)
 void t_campaign_doc_body::t_impl::update_transitions(int map_id, int level, t_vector_set<t_map_point_2d>& points)
 {
@@ -1702,6 +1721,10 @@ void t_campaign_doc_body::paint_obstacle_area(int map_id, t_obstacle_paint_brush
 }
 
 // With no new area selected, paint the last one again, removing its old obstacles first.
+//
+// FLAGGED FOR CLEANUP (accepted for 100%): the two statements of t_impl::set_modified, for the
+// inliner alone. With the call the function lacks 14 to 54 of its cost. See
+// docs/cleanup/levers.editor.md.
 VA(0x00465fc0, 0x468)
 void t_campaign_doc_body::paint_obstacles(t_map_window& window, int map_id, t_obstacle_paint_brush const& brush)
 {
@@ -1770,6 +1793,9 @@ void t_campaign_doc_body::paint_road(int map_id, t_road_type type, int level, t_
 }
 
 // Work on a copy so that the viewers can still find the objects that the rock will cover.
+//
+// Evidence: the area is gone before the last test. With the loop in a function the registers
+// and the frame are others.
 VA(0x004665c0, 0x5d0)
 void t_campaign_doc_body::paint_rock_terrain(int map_id, t_rock_terrain_type type, int level,
                                              t_vector_set<t_map_point_2d> const& points)
@@ -2090,11 +2116,11 @@ void t_single_scenario_campaign_doc_body::accept(t_campaign_doc_body_visitor& vi
 VA(0x00467b20, 0x55)
 void t_single_scenario_campaign_doc_body::export_text(std::ostream& stream) const
 {
-	t_text_tag tag = make_text_tag("single");
+	t_text_tag tag = make_text_tag(k_single_tag);
 
-	write_text_tag(stream, make_text_tag("begin", tag));
+	write_text_tag(stream, make_text_tag(k_begin_tag, tag));
 	m_impl->m_campaign.get_map().export_text(stream, tag);
-	write_text_tag(stream, make_text_tag("end", tag));
+	write_text_tag(stream, make_text_tag(k_end_tag, tag));
 }
 
 VA(0x00467b80, 0x105)
@@ -2104,11 +2130,11 @@ void t_single_scenario_campaign_doc_body::import_text(std::istream& stream)
 	{
 		t_editor_adventure_map& map = m_impl->m_campaign.get_map();
 		t_editor_adventure_map copy(map);
-		t_text_tag tag = make_text_tag("single");
+		t_text_tag tag = make_text_tag(k_single_tag);
 
-		read_text_tag(stream, make_text_tag("begin", tag));
+		read_text_tag(stream, make_text_tag(k_begin_tag, tag));
 		copy.import_text(stream, tag);
-		read_text_tag(stream, make_text_tag("end", tag));
+		read_text_tag(stream, make_text_tag(k_end_tag, tag));
 		save_undo_state(0, map);
 		map = copy;
 		get_document().SetModifiedFlag();
@@ -2322,7 +2348,10 @@ namespace
 		}
 
 		void add_undo_action(std::auto_ptr<t_action> action);
+		void insert_map(t_editor_adventure_map const& map, int position, int map_id);
+		void move_map(int map_id, int position);
 		void redo();
+		void remove_map(int map_id);
 		void save_undo_state();
 		void undo();
 
@@ -2478,10 +2507,7 @@ namespace
 	VA(0x00468450, 0x2f)
 	void t_multi_scenario_body_impl::t_insert_map_action::perform(t_multi_scenario_body_impl& impl) const
 	{
-		int map_id = m_map_id;
-
-		impl.m_campaign.insert_map(m_map, m_position, map_id);
-		notify(impl.m_viewers, t_on_map_inserted(map_id));
+		impl.insert_map(m_map, m_position, m_map_id);
 	}
 
 	t_multi_scenario_body_impl::t_remove_map_action::t_remove_map_action(int map_id)
@@ -2504,11 +2530,7 @@ namespace
 	VA(0x00468530, 0x38)
 	void t_multi_scenario_body_impl::t_remove_map_action::perform(t_multi_scenario_body_impl& impl) const
 	{
-		int map_id = m_map_id;
-
-		notify(impl.m_viewers, t_on_removing_map(map_id));
-		impl.m_campaign.remove_map(map_id);
-		impl.m_body.get_document().SetModifiedFlag();
+		impl.remove_map(m_map_id);
 	}
 
 	VA(0x00468570, 0xba)
@@ -2561,18 +2583,7 @@ namespace
 	VA(0x004689e0, 0x69)
 	void t_multi_scenario_body_impl::t_move_map_action::perform(t_multi_scenario_body_impl& impl) const
 	{
-		int new_position = m_position;
-
-		int map_id = m_map_id;
-
-		int old_position = impl.m_campaign.get_map_position(map_id);
-
-		if (old_position != new_position)
-		{
-			notify(impl.m_viewers, t_on_moving_map(map_id, old_position, new_position));
-			impl.m_campaign.move_map(map_id, new_position);
-			notify(impl.m_viewers, t_on_map_moved(map_id, old_position, new_position));
-		}
+		impl.move_map(m_map_id, m_position);
 	}
 
 	t_multi_scenario_body_impl::t_replace_map_action::t_replace_map_action(int map_id, t_editor_adventure_map const& map)
@@ -2711,6 +2722,35 @@ namespace
 	                                                       t_editor_multi_scenario_campaign& campaign)
 		: m_body(body), m_campaign(campaign), m_position(0), m_saved(k_no_saved_state)
 	{
+	}
+
+	// Evidence: the actions that call insert_map, move_map and remove_map read their members from
+	// the last to the first, as arguments are. The instances of notify stand in the order of
+	// these three (0x0046f060 to 0x0046f350) and not in that of the actions. LINK dropped the
+	// three. Their names are ours.
+	void t_multi_scenario_body_impl::insert_map(t_editor_adventure_map const& map, int position, int map_id)
+	{
+		m_campaign.insert_map(map, position, map_id);
+		notify(m_viewers, t_on_map_inserted(map_id));
+	}
+
+	void t_multi_scenario_body_impl::move_map(int map_id, int position)
+	{
+		int old_position = m_campaign.get_map_position(map_id);
+
+		if (old_position != position)
+		{
+			notify(m_viewers, t_on_moving_map(map_id, old_position, position));
+			m_campaign.move_map(map_id, position);
+			notify(m_viewers, t_on_map_moved(map_id, old_position, position));
+		}
+	}
+
+	void t_multi_scenario_body_impl::remove_map(int map_id)
+	{
+		notify(m_viewers, t_on_removing_map(map_id));
+		m_campaign.remove_map(map_id);
+		m_body.get_document().SetModifiedFlag();
 	}
 
 	VA(0x004693b0, 0x1d7)
@@ -2856,6 +2896,9 @@ void t_multi_scenario_campaign_doc_body::add_viewer(t_multi_scenario_campaign_do
 	impl.m_viewers.insert(&viewer);
 }
 
+// Evidence: the dialog is gone before the size is looked up, on both ways out of the test. A
+// function that shows it and returns whether OK was pressed gives a value that is kept and tested
+// again. The same in OnNewDocument.
 VA(0x00469f40, 0x222)
 int t_multi_scenario_campaign_doc_body::create_map()
 {
@@ -2989,8 +3032,8 @@ namespace
 	};
 }
 
-// Evidence: in the four import and export commands the file pointer and the spelling of
-// wait_cursor give the empty CWaitCursor its offset in the exception cleanup.
+// Evidence: in the four import and export commands the place of the empty CWaitCursor in the
+// exception cleanup counts one more local of four bytes than the file's guard has.
 VA(0x0046aa50, 0x2e5)
 void t_multi_scenario_campaign_doc_body::export_map(int map_id)
 {
@@ -3044,17 +3087,17 @@ VA(0x0046adc0, 0x2b3)
 void t_multi_scenario_campaign_doc_body::export_text(std::ostream& stream) const
 {
 	t_impl const& impl = *m_impl;
-	t_text_tag tag = make_text_tag("multi");
+	t_text_tag tag = make_text_tag(k_multi_tag);
 
-	write_text_tag(stream, make_text_tag("begin", tag));
+	write_text_tag(stream, make_text_tag(k_begin_tag, tag));
 	if (impl.m_campaign.is_name_set() && !impl.m_campaign.get_name().empty())
 	{
-		write_text_tag(stream, make_text_tag("campaign_name", tag));
+		write_text_tag(stream, make_text_tag(k_campaign_name_tag, tag));
 		::export_text(stream, impl.m_campaign.get_name());
 	}
 	if (!impl.m_campaign.get_description().empty())
 	{
-		write_text_tag(stream, make_text_tag("campaign_description", tag));
+		write_text_tag(stream, make_text_tag(k_campaign_description_tag, tag));
 		::export_text(stream, impl.m_campaign.get_description());
 	}
 	if (impl.m_campaign.has_carryin())
@@ -3064,7 +3107,7 @@ void t_multi_scenario_campaign_doc_body::export_text(std::ostream& stream) const
 
 		for (t_string_vector::const_iterator it = campaigns.begin(); it != campaigns.end(); ++it, ++index)
 		{
-			t_text_tag name_tag = make_text_tag(format_string("campaign_carryin_name_%d", index), tag);
+			t_text_tag name_tag = make_text_tag(format_string(k_campaign_carryin_name_tag, index), tag);
 
 			write_text_tag(stream, name_tag);
 			::export_text(stream, *it);
@@ -3074,7 +3117,7 @@ void t_multi_scenario_campaign_doc_body::export_text(std::ostream& stream) const
 
 	if (choice.is_enabled())
 	{
-		t_text_tag checkpoint = make_text_tag("campaign_position_choice_text_checkpoint", tag);
+		t_text_tag checkpoint = make_text_tag(k_campaign_position_choice_tag, tag);
 
 		write_text_tag(stream, checkpoint);
 		::export_text(stream, choice.get_text());
@@ -3097,7 +3140,7 @@ void t_multi_scenario_campaign_doc_body::export_text(std::ostream& stream) const
 
 		impl.m_campaign.get_map(id).export_text(stream, map_tag);
 	}
-	write_text_tag(stream, make_text_tag("end", tag));
+	write_text_tag(stream, make_text_tag(k_end_tag, tag));
 }
 
 VA(0x0046b080, 0x7)
@@ -3106,6 +3149,7 @@ t_editor_multi_scenario_campaign const& t_multi_scenario_campaign_doc_body::get_
 	return m_impl->m_campaign;
 }
 
+// Evidence: the file goes back to the document before the map is added to the campaign.
 VA(0x0046b090, 0x3b5)
 int t_multi_scenario_campaign_doc_body::import_map()
 {
@@ -3156,14 +3200,14 @@ void t_multi_scenario_campaign_doc_body::import_text(std::istream& stream)
 	try
 	{
 		t_impl& impl = *m_impl;
-		t_text_tag tag = make_text_tag("multi");
+		t_text_tag tag = make_text_tag(k_multi_tag);
 
-		read_text_tag(stream, make_text_tag("begin", tag));
+		read_text_tag(stream, make_text_tag(k_begin_tag, tag));
 		t_impl::t_multi_action action;
 
 		if (impl.m_campaign.is_name_set() && !impl.m_campaign.get_name().empty())
 		{
-			read_text_tag(stream, make_text_tag("campaign_name", tag));
+			read_text_tag(stream, make_text_tag(k_campaign_name_tag, tag));
 			std::string name;
 
 			::import_text(stream).swap(name);
@@ -3177,7 +3221,7 @@ void t_multi_scenario_campaign_doc_body::import_text(std::istream& stream)
 		}
 		if (!impl.m_campaign.get_description().empty())
 		{
-			read_text_tag(stream, make_text_tag("campaign_description", tag));
+			read_text_tag(stream, make_text_tag(k_campaign_description_tag, tag));
 			std::string description;
 
 			::import_text(stream).swap(description);
@@ -3198,7 +3242,7 @@ void t_multi_scenario_campaign_doc_body::import_text(std::istream& stream)
 			names.reserve(campaigns.size());
 			for (int index = 0; index < campaigns.size(); ++index)
 			{
-				t_text_tag name_tag = make_text_tag(format_string("campaign_carryin_name_%d", index), tag);
+				t_text_tag name_tag = make_text_tag(format_string(k_campaign_carryin_name_tag, index), tag);
 
 				read_text_tag(stream, name_tag);
 				std::string name = ::import_text(stream);
@@ -3219,7 +3263,7 @@ void t_multi_scenario_campaign_doc_body::import_text(std::istream& stream)
 		if (original.is_enabled())
 		{
 			t_campaign_position_choice choice = original;
-			t_text_tag checkpoint = make_text_tag("campaign_position_choice_text_checkpoint", tag);
+			t_text_tag checkpoint = make_text_tag(k_campaign_position_choice_tag, tag);
 
 			read_text_tag(stream, checkpoint);
 			choice.set_text(::import_text(stream));
@@ -3255,7 +3299,7 @@ void t_multi_scenario_campaign_doc_body::import_text(std::istream& stream)
 
 			action.add(change);
 		}
-		read_text_tag(stream, make_text_tag("end", tag));
+		read_text_tag(stream, make_text_tag(k_end_tag, tag));
 		impl.execute(action);
 		get_document().SetModifiedFlag();
 		for (i = 0; i < count; ++i)

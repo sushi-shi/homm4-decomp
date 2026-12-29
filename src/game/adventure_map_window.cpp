@@ -50,7 +50,7 @@ VA(0x004f4b60, 0x4c9)
 t_adventure_map_window::t_adventure_map_window(t_screen_rect const& rect, t_adventure_frame* frame)
 	: t_adventure_map_window_base(rect, frame, frame)
 {
-	m_is_dragging = false;
+	m_dragging = false;
 	enable_animation(show_adventure_animations());
 	m_move_cursor.create(k_move_cursor.get());
 	m_boat_move_cursor.create(k_boat_move_cursor.get());
@@ -139,7 +139,7 @@ void t_adventure_map_window::left_button_down(t_mouse_event const& event)
 {
 	if (capture_mouse())
 	{
-		m_is_dragging = true;
+		m_dragging = true;
 		m_drag_point = event.screen_point;
 	}
 }
@@ -154,11 +154,11 @@ void t_adventure_map_window::left_button_up(t_mouse_event const& event)
 {
 	// Evidence: place and length of the assertion are those of the debug build, the words are ours.
 	assert(m_frame != NULL);
-	if (m_is_dragging)
+	if (m_dragging)
 	{
 		drag(event.screen_point);
 		release_mouse();
-		m_is_dragging = false;
+		m_dragging = false;
 	}
 	if (!m_frame->can_act())
 		return;
@@ -207,7 +207,7 @@ void t_adventure_map_window::left_button_up(t_mouse_event const& event)
 VA(0x004f6060, 0x22c)
 void t_adventure_map_window::left_double_click(t_mouse_event const& event)
 {
-	if (m_is_dragging)
+	if (m_dragging)
 		return;
 
 	t_army*             army = m_frame->get_selected_army();
@@ -366,7 +366,7 @@ void t_adventure_map_window::update_cursor()
 VA(0x004f6ac0, 0x108)
 void t_adventure_map_window::mouse_move(t_mouse_event const& event)
 {
-	if (!m_is_dragging)
+	if (!m_dragging)
 	{
 		if (get_mouse_position(this) != event.point)
 			return;
@@ -376,7 +376,7 @@ void t_adventure_map_window::mouse_move(t_mouse_event const& event)
 	if (!event.left_button)
 	{
 		release_mouse();
-		m_is_dragging = false;
+		m_dragging = false;
 		return;
 	}
 	if (get_mouse_position(this) != event.point)
@@ -721,7 +721,7 @@ void t_adventure_map_window::on_close()
 VA(0x004f7f50, 0xcc)
 bool t_adventure_map_window::halt_movement()
 {
-	if (m_enemy_army != NULL)
+	if (m_attacking_army != NULL)
 		return false;
 	if (m_object_mover != NULL)
 	{
@@ -763,7 +763,7 @@ void t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover> mover,
 VA(0x004f81e0, 0x52b)
 void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 {
-	if (m_enemy_army != NULL)
+	if (m_attacking_army != NULL)
 		return;
 	if (army->empty() || army->is_graveyard())
 		return;
@@ -830,7 +830,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	t_counted_ptr<t_army_mover>           mover; // Dead in retail (never used): the debug build has it
 	t_counted_ptr<t_adventure_map_window> window = this;
 
-	m_enemy_army = enemy;
+	m_attacking_army = enemy;
 	enemy->set_path(path);
 	m_adventure_map->clear_path();
 	m_adventure_map->clear_selection();
@@ -864,7 +864,7 @@ static bool attempt_retreat(t_army* army, t_direction direction, t_adventure_map
 VA(0x004f8710, 0x28)
 void t_adventure_map_window::clear_enemy_attack()
 {
-	m_enemy_army = NULL;
+	m_attacking_army = NULL;
 }
 
 VA(0x004f8740, 0x2ac)
@@ -877,7 +877,7 @@ void t_adventure_map_window::move_enemy_army(t_army* army, t_adv_map_point const
 	path_finder.set_path_type(k_path_search_enemy_attack);
 	if (!path_finder.get_path(point, path))
 		return;
-	m_enemy_army = army;
+	m_attacking_army = army;
 	army->set_path(path);
 	m_adventure_map->clear_path();
 	m_adventure_map->clear_selection();
@@ -887,7 +887,7 @@ void t_adventure_map_window::move_enemy_army(t_army* army, t_adv_map_point const
 // Dead in retail (never called).
 t_army* t_adventure_map_window::get_attacking_army() const
 {
-	return m_enemy_army;
+	return m_attacking_army;
 }
 
 bool t_adventure_map_window::hidden_by_fog_of_war(t_adventure_object const& object) const
@@ -909,7 +909,7 @@ VA(0x004f8a90, 0xe4)
 void t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter> targeter)
 {
 	// Evidence: the second assertion of the debug build is about a counted pointer among the
-	// members; that it is the map is a guess, m_spell_cursor would fit too.
+	// members; that it is the map is ours, m_spell_cursor would fit too.
 	assert(targeter.get());
 	assert(m_adventure_map);
 	m_spell_targeter = targeter;

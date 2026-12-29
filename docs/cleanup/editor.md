@@ -191,7 +191,8 @@ concern headers, text or helper placement. Another 31 are ordinary C++ with mult
 visible under `chosen form`, including the dialog braces, the six state versions and the bit set operator. Recheck
 the remaining questions in [files.tsv](../../config/reviews/editor/files.tsv) when another build supplies evidence.
 
-No [flagged lever](levers.editor.md) is left. The last one, a check in the constructors of the cut-scene names that could not
+The [flagged levers](levers.editor.md) are what is left of a review of all devices of the editor's sources on 29 December. A flag that is
+gone, a check in the constructors of the cut-scene names that could not
 fail, stood for a common template that asked a trait for its suffix. Two templates with their own suffix have one inline
 call fewer in each constructor and give the copies of the original.
 

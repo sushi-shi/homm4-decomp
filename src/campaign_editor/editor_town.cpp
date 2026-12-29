@@ -85,11 +85,7 @@ public:
 	t_state()
 	{
 	}
-	t_state(std::streambuf& stream)
-	{
-		if (!read(stream))
-			throw t_read_failure();
-	}
+	t_state(std::streambuf& stream);
 
 	bool read(std::streambuf& stream);
 	bool read(std::streambuf& stream, int version);
@@ -444,6 +440,14 @@ bool t_editor_town_base::t_data::read_ai_importance(std::streambuf& stream, int 
 	return true;
 }
 
+// Evidence: what it throws stands in front of the exception table of read() (0x007c2348), so it was
+// compiled first. The compiler expands it in its only caller, and LINK dropped the body.
+t_editor_town_base::t_state::t_state(std::streambuf& stream)
+{
+	if (!read(stream))
+		throw t_read_failure();
+}
+
 VA(0x005b81a0, 0x156)
 bool t_editor_town_base::t_state::read(std::streambuf& stream)
 {
@@ -648,9 +652,6 @@ bool t_editor_town_base::has_text() const
 	    || have_text(data.m_timed_events) || have_text(data.m_triggerable_events) || have_text(data.m_continuous_events);
 }
 
-// Chosen for the match, not proven: the built-in events have their own loop.
-//
-// Evidence: using import_events for these as well changes the exception path.
 VA(0x005b8c80, 0x15c)
 void t_editor_town_base::import_text(std::istream& stream)
 {
@@ -665,11 +666,7 @@ void t_editor_town_base::import_text(std::istream& stream)
 		if (data.m_garrison.get() != NULL)
 			::import_text(stream, *data.m_garrison);
 
-		t_built_in_event_vector&          built_in_events = data.m_built_in_events;
-		t_built_in_event_vector::iterator end = built_in_events.end();
-
-		for (t_built_in_event_vector::iterator event = built_in_events.begin(); event != end; ++event)
-			event->import_text(stream);
+		import_events(stream, data.m_built_in_events);
 		import_events(stream, data.m_timed_events);
 		import_events(stream, data.m_triggerable_events);
 		import_events(stream, data.m_continuous_events);

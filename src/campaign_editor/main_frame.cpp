@@ -2,8 +2,11 @@
 //
 // Evidence: the names of the functions are ours, but for those that stand for one of MFC.
 //
-// The two bad_cast constructors in this object, at 0x005d05f0 and 0x005d17d0,
-// belong to the global class. VC6 selects it when <typeinfo.h> precedes <string>.
+// The two bad_cast constructors in this object, at 0x005d05f0 and 0x005d17d0, belong to the
+// global class. Only <typeinfo.h> has it. It shares its guard with <typeinfo>, which <string>
+// reads, so the first of the two counts and <typeinfo.h> was read before stdafx.h. No other unit
+// has the class. Which header brought it is not known: one of the toolkit's, which we lack,
+// would be the likely one.
 #include <typeinfo.h>
 
 #include "stdafx.h"
@@ -55,11 +58,11 @@
 std::string const k_current_obstacle_brush_file_name = "current.pbg";
 std::string const k_default_obstacle_brush_file_name = "default.pbg";
 
+// The toolbar has created one of its boxes, or something has happened to it.
+static UINT const k_tool_bar_window_notify = RegisterWindowMessage("WM_SECTOOLBARWNDNOTIFY");
+
 namespace
 {
-
-// The toolbar has created one of its boxes, or something has happened to it.
-UINT const k_tool_bar_window_notify = RegisterWindowMessage("WM_SECTOOLBARWNDNOTIFY");
 
 // The high word of the first argument for a box that has just been created.
 UINT const k_tool_bar_window_created = 0x101;
@@ -560,9 +563,10 @@ t_shared_ptr<CWnd> t_main_frame::get_tool_options(t_map_window_mode mode) const
 namespace
 {
 
-// Evidence: with a short-lived TEXTMETRIC, VC6 loads tmAveCharWidth into EDI just
-// after GetTextExtent at 0x005cd896. We use a helper for the measurement.
-// A local block in set_pane_sizes gives the same code.
+// Chosen, not proven: that this is a function, like the one for the width of a text.
+//
+// Evidence: VC6 loads tmAveCharWidth at 0x005cd896, behind GetTextExtent, which it does only when
+// the TEXTMETRIC is gone by then. A TEXTMETRIC in set_pane_sizes itself is read before that call.
 inline int get_average_char_width(CDC& dc)
 {
 	TEXTMETRIC metrics;
@@ -692,7 +696,7 @@ void t_main_frame::save_layout()
 	if (GetWindowPlacement(&placement))
 		AfxGetApp()->WriteProfileBinary(k_layout_key, k_window_placement_key, reinterpret_cast<BYTE*>(&placement),
 		                                sizeof(placement));
-	theApp.WriteProfileInt(k_layout_key, k_last_layout_version_key, get_installed_expansion());
+	g_app.WriteProfileInt(k_layout_key, k_last_layout_version_key, get_installed_expansion());
 
 	static std::bitset<k_map_window_mode_count> const& modes_with_options = get_modes_with_options();
 	bool                                               is_shown = false;
@@ -726,7 +730,7 @@ void t_main_frame::load_layout()
 		SetWindowPlacement(placement);
 	}
 
-	UINT last_layout_version = theApp.GetProfileInt(k_layout_key, k_last_layout_version_key, 0);
+	UINT last_layout_version = g_app.GetProfileInt(k_layout_key, k_last_layout_version_key, 0);
 
 	if (last_layout_version >= k_winds_of_war || get_installed_expansion() < k_winds_of_war)
 		load_bar_state(k_bar_state_key);

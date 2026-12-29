@@ -14,7 +14,7 @@
 #include "tile_size.h"
 
 DATA_AT(0x00a8d748)
-static t_animation_cache g_highlight_animation("highlight_ring");
+static t_animation_cache g_highlight_ring("highlight_ring");
 
 namespace
 {
@@ -66,7 +66,7 @@ private:
 }; // SIZE(t_highlight_subimage, 0x18)
 
 t_highlight_subimage::t_highlight_subimage()
-	: m_animation(g_highlight_animation.get()), m_base_point(get_base_point(*m_animation)), m_time_offset(pick_time_offset())
+	: m_animation(g_highlight_ring.get()), m_base_point(get_base_point(*m_animation)), m_time_offset(pick_time_offset())
 {
 }
 

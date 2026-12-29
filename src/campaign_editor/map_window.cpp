@@ -64,9 +64,9 @@ namespace
 
 	t_static_state_viewer_set& get_static_state_viewers()
 	{
-		static t_static_state_viewer_set viewers;
+		static t_static_state_viewer_set s_window_viewers;
 
-		return viewers;
+		return s_window_viewers;
 	}
 }
 
@@ -558,7 +558,7 @@ namespace
 	double const k_max_slope = 16.0 / k_tile_side;
 	// How much higher one corner of a tile may be than the next, and than the one across.
 	int const k_max_side_rise = static_cast<int>(k_tile_side * k_max_slope);
-	int const k_max_diagonal_rise = static_cast<int>(k_max_slope * k_adventure_tile_width);
+	int const k_max_opposite_rise = static_cast<int>(k_max_slope * k_adventure_tile_width);
 
 	int const k_scroll_step = 32;
 
@@ -570,12 +570,12 @@ namespace
 	bool                          s_enable_animation = true;
 	t_player_color                s_player = k_player_gray;
 	int                           s_brush_size;
-	UINT                          s_adv_object_clipboard_format;
-	int                           s_terrain_subtype;
-	t_road_type                   s_road_type;
-	t_rock_terrain_type           s_rock_terrain_type;
-	t_obstacle_paint_brush const* s_obstacle_brush;
-	bool                          s_obstacle_brush_erases;
+	UINT                          s_adv_object_clipboard_format = 0;
+	int                           s_terrain_subtype = 0;
+	t_road_type                   s_road_type = k_road_none;
+	t_rock_terrain_type           s_rock_terrain_type = k_rock_none;
+	t_obstacle_paint_brush const* s_obstacle_brush = NULL;
+	bool                          s_obstacle_brush_erases = false;
 }
 
 namespace
@@ -632,7 +632,7 @@ namespace
 				{
 					throw t_incorrect_type_name();
 				}
-				if (name.compare(typeid(t_map_window).name()) != 0)
+				if (name != typeid(t_map_window).name())
 					throw t_incorrect_type_name();
 				result->offset = get<t_screen_point>(stream);
 				if (get<DWORD>(stream) == GetCurrentProcessId())
@@ -737,20 +737,20 @@ namespace
 	double get_gauss_weight(int brush_size, t_map_point_2d const& offset)
 	{
 		int const     k_table_size = 17;
-		static double table[k_table_size][k_table_size];
+		static double weights[k_table_size][k_table_size];
 		static bool   is_empty = true;
 
 		if (is_empty)
 		{
 			t_map_point_2d point;
 
-			for (; point.column < k_table_size; ++point.column)
+			for (point.column = 0; point.column < k_table_size; ++point.column)
 			{
 				for (point.row = 0; point.row < k_table_size; ++point.row)
 				{
 					double d = distance(point) / 4.0;
 
-					table[point.column][point.row] = pow(k_e, -(d * d / 2.0));
+					weights[point.column][point.row] = pow(k_e, -(d * d / 2.0));
 				}
 			}
 			is_empty = false;
@@ -761,7 +761,7 @@ namespace
 		point.column = absolute_value(offset.column);
 		point.row = absolute_value(offset.row);
 		point <<= k_maximum_elevation_brush_size - brush_size;
-		return table[point.column][point.row];
+		return weights[point.column][point.row];
 	}
 
 	VA(0x005e51e0, 0x80)
@@ -866,8 +866,9 @@ namespace
 		return result;
 	}
 
-	// Evidence: get_flat_points keeps the first height in EDI and the row in EBP.
-	// We use coordinate references here. Copies exchange those registers.
+	// FLAGGED FOR CLEANUP (accepted for 100%): the references to the two coordinates, for the
+	// registers alone. In get_flat_points (0x005e5860) the first height stands in EDI and the row
+	// in EBP, and without them the two exchange. See docs/cleanup/levers.editor.md.
 	inline bool is_flat(t_editor_adventure_map const& adventure_map, t_map_point_2d const& pos, int level)
 	{
 		int const&           row = pos.row;
@@ -913,7 +914,7 @@ namespace
 		if (is_blocked_beside(adventure_map, point, direction))
 			return 0;
 		if (direction & 1)
-			return k_max_diagonal_rise;
+			return k_max_opposite_rise;
 		return k_max_side_rise;
 	}
 
@@ -989,6 +990,7 @@ namespace
 		sift_up(index);
 	}
 
+	// Evidence: each branch moves the smaller corner up by itself, in all four instances.
 	template <class t_type, class t_functor>
 	void t_indexed_heap<t_type, t_functor>::sift_down(unsigned index)
 	{
@@ -1068,6 +1070,9 @@ namespace
 	};
 
 	// The corner whose height is the nearest to the wanted one comes first.
+	//
+	// Evidence: the difference is a variable before its sign is tested, here and in
+	// find_best_height (0x005e8ac0).
 	class t_nearest_height_functor : public t_cell_functor
 	{
 	public:
@@ -2060,10 +2065,7 @@ int t_map_window::t_impl::find_best_height(t_editor_adventure_map const& adventu
 	{
 		int middle = (maximum + minimum) / 2;
 		int change = compute_height_change(adventure_map, object, pos, middle);
-		int size = change;
-
-		if (size < 0)
-			size = -size;
+		int size = change < 0 ? -change : change;
 
 		if (size < best_change)
 		{
@@ -2150,8 +2152,12 @@ void t_map_window::t_impl::move_object(int object_id, t_map_point_2d const& pos)
 
 // When the two squares overlap, redraw only the tiles outside the other square.
 //
-// Evidence: the two outside tests follow the row-first test in get_brush_pos, down to
-// the order of the four branches. Both compute the screen position before the quad.
+// Evidence: the box of the clip shares its place in the frame with later objects, so it has a scope
+// of its own, as in OnPaint. None of the seven functions tried for it fits: the clip rectangle is
+// set to zero in front of the call and assigned behind it.
+//
+// FLAGGED FOR CLEANUP (accepted for 100%): the two tests for a tile outside of the other square,
+// written out where a function belongs. See docs/cleanup/levers.editor.md.
 VA(0x005e9190, 0x62e)
 void t_map_window::t_impl::move_brush(t_map_point_2d const& pos)
 {
@@ -2301,9 +2307,9 @@ inline void t_map_window::t_impl::on_drag_leave()
 	}
 }
 
-// Evidence: as in the object list, one CRect serves for both invalidations. The two
-// calls to CopyRect at 0x5e9bf6 and 0x5e9c38 write the place previously used for
-// the screen positions. The scope of the conversion is inferred.
+// Evidence: as in the object list, one CRect serves for both invalidations. The two calls to
+// CopyRect at 0x5e9bf6 and 0x5e9c38 write the place previously used for the screen positions, so it
+// has a scope of its own. With two temporaries the second one takes the place of new_rect.
 VA(0x005e9ac0, 0x205)
 DROPEFFECT t_map_window::t_impl::on_drag_over(COleDataObject* data_object, DWORD key_state, CPoint point)
 {
@@ -2370,7 +2376,7 @@ void map_window_details::t_internal_map_data::set_drop_pos(std::auto_ptr<t_level
 	m_drop_pos = pos;
 }
 
-inline void t_map_window::t_impl::on_mouse_left()
+void t_map_window::t_impl::on_mouse_left()
 {
 	m_is_mouse_inside = false;
 	suspend_idle_processing();
@@ -2549,6 +2555,10 @@ void t_map_window::t_impl::set_tool_tip_object(int object_id)
 }
 
 // Finds how high and how low each corner in the reach of the tool may go.
+//
+// FLAGGED FOR CLEANUP (accepted for 100%): the two loops at the end do the same in two shapes, one
+// with `continue` and one with a nested test. In one shape only the order of the frame differs. See
+// docs/cleanup/levers.editor.md.
 VA(0x005ea920, 0xbdb)
 void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 {
@@ -3172,9 +3182,9 @@ t_map_window::t_map_window(CWnd* parent, t_campaign_doc_body& doc_body, int map_
                            int minimized_count)
 	: m_impl(new t_impl(*this, doc_body, map_id, client, minimized_count))
 {
-	static CString const s_class_name = AfxRegisterWndClass(CS_DBLCLKS, ::LoadCursor(NULL, IDC_ARROW));
+	static CString const s_class_string = AfxRegisterWndClass(CS_DBLCLKS, ::LoadCursor(NULL, IDC_ARROW));
 
-	if (!CreateEx(WS_EX_CLIENTEDGE, s_class_name, NULL, WS_CHILD | WS_VISIBLE | WS_HSCROLL | WS_VSCROLL,
+	if (!CreateEx(WS_EX_CLIENTEDGE, s_class_string, NULL, WS_CHILD | WS_VISIBLE | WS_HSCROLL | WS_VSCROLL,
 	              CRect(0, 0, 0, 0), parent, 0))
 		throw t_constructor_failure<t_map_window>();
 
@@ -3321,6 +3331,7 @@ namespace
 	}
 }
 
+// Evidence: the scope of the clip's box is shown by the frame, as in move_brush.
 VA(0x005ec820, 0x872)
 void t_map_window::OnPaint()
 {

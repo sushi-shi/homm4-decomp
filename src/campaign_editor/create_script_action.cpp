@@ -25,9 +25,13 @@
 #include "installed_expansion.h"
 #include "mfc_control_item_insert_failure.h"
 #include "mfc_dc_state.h"
+#include "mfc_screen_rect.h"
 #include "owned_ptr.h"
 #include "random_town_building_traits.h"
 #include "resource.h"
+// Evidence: the original has a copy of k_pi in front of the names of the actions (0x727678).
+// Another header may have brought it.
+#include "screen_point.h"
 #include "skill_properties.h"
 #include "spell_properties.h"
 #include "static_vector.h"
@@ -37,6 +41,63 @@
 // of the methods and data members are inferred.
 namespace
 {
+	t_external_string const* const k_action_names[k_script_action_type_count] = {
+		&k_script_action_build_building_str,
+		&k_script_action_change_owner_str,
+		&k_script_action_clear_loss_condition_text_str,
+		&k_script_action_clear_loss_message_str,
+		&k_script_action_clear_victory_condition_text_str,
+		&k_script_action_clear_victory_message_str,
+		&k_script_action_combat_str,
+		&k_script_action_conditional_str,
+		&k_script_action_decrease_cur_spell_points_str,
+		&k_script_action_decrease_damage_str,
+		&k_script_action_decrease_luck_str,
+		&k_script_action_decrease_max_hit_points_str,
+		&k_script_action_decrease_max_spell_points_str,
+		&k_script_action_decrease_morale_str,
+		&k_script_action_decrease_population_str,
+		&k_script_action_decrease_speed_str,
+		&k_script_action_delete_adv_objects_str,
+		&k_script_action_disable_std_victory_condition_str,
+		&k_script_action_display_text_str,
+		&k_script_action_enable_std_victory_condition_str,
+		&k_script_action_give_artifacts_str,
+		&k_script_action_give_creatures_str,
+		&k_script_action_give_materials_str,
+		&k_script_action_give_skill_str,
+		&k_script_action_give_spell_str,
+		&k_script_action_increase_cur_movement_str,
+		&k_script_action_increase_cur_spell_points_str,
+		&k_script_action_increase_damage_str,
+		&k_script_action_increase_experience_str,
+		&k_script_action_increase_experience_level_str,
+		&k_script_action_increase_luck_str,
+		&k_script_action_increase_max_hit_points_str,
+		&k_script_action_increase_max_spell_points_str,
+		&k_script_action_increase_morale_str,
+		&k_script_action_increase_population_str,
+		&k_script_action_increase_skill_str,
+		&k_script_action_increase_speed_str,
+		&k_script_action_no_op_str,
+		&k_script_action_lose_str,
+		&k_script_action_question_str,
+		&k_script_action_remove_script_str,
+		&k_script_action_remove_this_adv_object_str,
+		&k_script_action_sequence_str,
+		&k_script_action_set_boolean_variable_str,
+		&k_script_action_set_loss_condition_text_str,
+		&k_script_action_set_loss_message_str,
+		&k_script_action_set_numeric_variable_str,
+		&k_script_action_set_victory_condition_text_str,
+		&k_script_action_set_victory_message_str,
+		&k_script_action_take_artifacts_str,
+		&k_script_action_take_creatures_str,
+		&k_script_action_take_materials_str,
+		&k_script_action_trigger_event_str,
+		&k_script_action_win_str,
+	};
+
 	// The action itself is made when the containing dialog has accepted its controls.
 	// The context and the containing dialog each restrict which actions are offered.
 	typedef std::bitset<k_script_action_type_count> t_action_set;
@@ -114,17 +175,14 @@ namespace
 		CComboBox        m_target_box;
 	}; // SIZE(t_targeted_action_dialog, 0xa4)
 
-	// Chosen for the match, not proven: break at the first valid target.
-	//
-	// Evidence: 0x4aae20 tests the first target before incrementing it. A while loop
-	// with a negated test also changes the exception construction at the end of the factory.
+	// Evidence: the dialogs for the actions and for the expressions both fit the comparison with
+	// false. A negation costs the inliner 3 less, which changes ten factories of the two files.
 	template <class t_target>
 	t_targeted_action_dialog<t_target>::t_targeted_action_dialog(t_script_context script_context)
 		: m_script_context(script_context), m_target(static_cast<t_target>(0))
 	{
-		for (;; enum_incr(m_target))
-			if (is_valid(m_script_context, m_target))
-				break;
+		while (is_valid(m_script_context, m_target) == false)
+			enum_incr(m_target);
 	}
 
 	template <class t_target>
@@ -453,6 +511,9 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
+		// Evidence: at 0x0049b6c0 the registers behind the call of the editor are one step behind a
+		// direct read of m_context. VC6 gives the result of a getter EAX without counting it. The
+		// same in t_set_variable_dialog.
 		t_edit_script_context_info const& get_context() const
 		{
 			return m_context;
@@ -878,40 +939,25 @@ namespace
 
 		int   add_action(t_editor_script_action const& action);
 		CSize get_item_size(CDC& dc, std::string const& text);
-		void  draw_panel(CDC& dc, CRect& rect, bool selected, bool focused);
-		void  draw_margin(CDC& dc, CRect& rect);
-		void  draw_shadow(CDC& dc, CRect& rect);
-		void  draw_text(CDC& dc, CRect const& rect, std::string const& text, bool selected);
+		void  draw_panel(CDC& dc, t_screen_rect& rect, bool selected, bool focused);
+		void  draw_border(CDC& dc, t_screen_rect& rect);
+		void  draw_shadow(CDC& dc, t_screen_rect& rect);
+		void  draw_text(CDC& dc, t_screen_rect const& rect, std::string const& text, bool selected);
+		void  init_actions();
 		void  init_padding();
 
-		// Evidence: OnDrawItem at 0x49cf60 evaluates the four coordinates from
-		// bottom to left before the two flags. A row helper taking the coordinates
-		// individually gives that evaluation order and the spill of the left edge.
-		void draw_item(CDC& dc, int index, bool selected, bool focused,
-		               int left, int top, int right, int bottom)
+		// Evidence: 0x0049cf60 reads the rectangle, then the two flags from the last to the
+		// first, and stores the rectangle at last. A copy of a CRect in draw_panel and
+		// draw_text would call CopyRect.
+		void draw_item(CDC& dc, int index, t_screen_rect rect, bool selected, bool focused)
 		{
-			CRect rect(left, top, right, bottom);
-
-			draw_margin(dc, rect);
+			draw_border(dc, rect);
 			draw_shadow(dc, rect);
 			draw_panel(dc, rect, selected, focused);
 			draw_text(dc, rect, get_item_text(m_list, index), selected);
 		}
 
-		// Evidence: 0x49c1b0 copies each coordinate and insets each side separately.
-		// The MFC RECT constructor calls CopyRect and DeflateRect calls InflateRect.
-		static CRect make_rect(RECT const& rect)
-		{
-			CRect result;
-
-			result.left = rect.left;
-			result.top = rect.top;
-			result.right = rect.right;
-			result.bottom = rect.bottom;
-			return result;
-		}
-
-		static void inset(CRect& rect, CSize const& amount)
+		static void inset(t_screen_rect& rect, CSize const& amount)
 		{
 			rect.left += amount.cx;
 			rect.right -= amount.cx;
@@ -945,9 +991,9 @@ namespace
 
 	// Each row has a raised panel around the action's description. Its height
 	// depends on the number of lines in the text.
-	CSize const k_margin(1, 1);
-	CSize const k_shadow(2, 2);
 	CSize const k_border(1, 1);
+	CSize const k_shadow(2, 2);
+	CSize const k_margin(1, 1);
 
 	VA(0x0049bed0, 0x43)
 	void t_sequence_dialog_base::DoDataExchange(CDataExchange* pDX)
@@ -966,13 +1012,21 @@ namespace
 		BOOL result = CDialog::OnInitDialog();
 
 		init_padding();
+		init_actions();
+		m_edit_button.EnableWindow(FALSE);
+		m_remove_button.EnableWindow(FALSE);
+		return result;
+	}
+
+	// Evidence: VC6 copies OnInitDialog into that of the dialog for a text (0x0049d9a0), and
+	// init_padding with the selection of the font into it. Its budget has room for both only if
+	// this loop is one call there.
+	void t_sequence_dialog_base::init_actions()
+	{
 		t_action_vector::iterator const end = m_actions.end();
 
 		for (t_action_vector::iterator i = m_actions.begin(); i != end; ++i)
 			add_action(**i);
-		m_edit_button.EnableWindow(FALSE);
-		m_remove_button.EnableWindow(FALSE);
-		return result;
 	}
 
 	VA(0x0049bfa0, 0xbf)
@@ -988,16 +1042,16 @@ namespace
 		CRect rect;
 
 		m_list.GetClientRect(&rect);
-		int width = rect.Width() - 2 * (m_padding.cx + k_margin.cx + k_border.cx) - k_shadow.cx;
+		int width = rect.Width() - 2 * (m_padding.cx + k_border.cx + k_margin.cx) - k_shadow.cx;
 		CRect bounds(0, 0, width, 0);
 
 		dc.DrawText(text.c_str(), text.size(), &bounds, DT_CALCRECT | DT_NOPREFIX | DT_EXPANDTABS | DT_END_ELLIPSIS);
-		return CSize(bounds.Width() + 2 * (m_padding.cx + k_margin.cx + k_border.cx) + k_shadow.cx,
-		             bounds.Height() + 2 * (m_padding.cy + k_margin.cy + k_border.cy) + k_shadow.cy);
+		return CSize(bounds.Width() + 2 * (m_padding.cx + k_border.cx + k_margin.cx) + k_shadow.cx,
+		             bounds.Height() + 2 * (m_padding.cy + k_border.cy + k_margin.cy) + k_shadow.cy);
 	}
 
 	VA(0x0049c1b0, 0x1a1)
-	void t_sequence_dialog_base::draw_panel(CDC& dc, CRect& rect, bool selected, bool focused)
+	void t_sequence_dialog_base::draw_panel(CDC& dc, t_screen_rect& rect, bool selected, bool focused)
 	{
 		CPen pen(PS_SOLID, 1, GetSysColor(COLOR_WINDOWFRAME));
 		t_dc_selection<CPen> select_pen(dc, &pen);
@@ -1005,10 +1059,10 @@ namespace
 		t_dc_selection<CBrush> select_brush(dc, &brush);
 
 		dc.Rectangle(rect.left, rect.top, rect.right, rect.bottom);
-		inset(rect, k_border);
+		inset(rect, k_margin);
 		if (focused)
 		{
-			CRect focus_rect = make_rect(rect);
+			RECT focus_rect = rect;
 
 			dc.DrawFocusRect(&focus_rect);
 		}
@@ -1016,35 +1070,35 @@ namespace
 	}
 
 	VA(0x0049c360, 0x14e)
-	void t_sequence_dialog_base::draw_margin(CDC& dc, CRect& rect)
+	void t_sequence_dialog_base::draw_border(CDC& dc, t_screen_rect& rect)
 	{
 		t_dc_selection<CBrush> brush(dc, &m_background);
 
-		dc.PatBlt(rect.left, rect.top, rect.Width(), k_margin.cy, PATCOPY);
-		dc.PatBlt(rect.left, rect.bottom - k_margin.cy, rect.Width(), k_margin.cy, PATCOPY);
-		dc.PatBlt(rect.left, rect.top + k_margin.cy, k_margin.cx, rect.Height() - 2 * k_margin.cy, PATCOPY);
-		dc.PatBlt(rect.right - k_margin.cx, rect.top + k_margin.cy, k_margin.cx,
-		          rect.Height() - 2 * k_margin.cy, PATCOPY);
-		inset(rect, k_margin);
+		dc.PatBlt(rect.left, rect.top, rect.width(), k_border.cy, PATCOPY);
+		dc.PatBlt(rect.left, rect.bottom - k_border.cy, rect.width(), k_border.cy, PATCOPY);
+		dc.PatBlt(rect.left, rect.top + k_border.cy, k_border.cx, rect.height() - 2 * k_border.cy, PATCOPY);
+		dc.PatBlt(rect.right - k_border.cx, rect.top + k_border.cy, k_border.cx,
+		          rect.height() - 2 * k_border.cy, PATCOPY);
+		inset(rect, k_border);
 		dc.PatBlt(rect.left, rect.bottom - k_shadow.cy, k_shadow.cx, k_shadow.cy, PATCOPY);
 		dc.PatBlt(rect.right - k_shadow.cx, rect.top, k_shadow.cx, k_shadow.cy, PATCOPY);
 	}
 
 	VA(0x0049c4b0, 0x119)
-	void t_sequence_dialog_base::draw_shadow(CDC& dc, CRect& rect)
+	void t_sequence_dialog_base::draw_shadow(CDC& dc, t_screen_rect& rect)
 	{
 		CBrush brush(GetSysColor(COLOR_BTNSHADOW));
 		t_dc_selection<CBrush> select_brush(dc, &brush);
 
-		dc.PatBlt(rect.left + k_shadow.cx, rect.bottom - k_shadow.cy, rect.Width() - k_shadow.cx, k_shadow.cy, PATCOPY);
+		dc.PatBlt(rect.left + k_shadow.cx, rect.bottom - k_shadow.cy, rect.width() - k_shadow.cx, k_shadow.cy, PATCOPY);
 		dc.PatBlt(rect.right - k_shadow.cx, rect.top + k_shadow.cy, k_shadow.cx,
-		          rect.Height() - 2 * k_shadow.cy, PATCOPY);
+		          rect.height() - 2 * k_shadow.cy, PATCOPY);
 		rect.right -= k_shadow.cx;
 		rect.bottom -= k_shadow.cy;
 	}
 
 	VA(0x0049c5d0, 0x131)
-	void t_sequence_dialog_base::draw_text(CDC& dc, CRect const& rect, std::string const& text, bool selected)
+	void t_sequence_dialog_base::draw_text(CDC& dc, t_screen_rect const& rect, std::string const& text, bool selected)
 	{
 		t_dc_selection<CFont> font(dc, m_list.GetFont());
 		int foreground;
@@ -1062,29 +1116,25 @@ namespace
 		}
 		t_dc_text_color text_color(dc, GetSysColor(foreground));
 		t_dc_background_color background_color(dc, GetSysColor(background));
-		CRect bounds = make_rect(rect);
+		RECT bounds = rect;
 
 		dc.DrawText(text.c_str(), text.size(), &bounds, DT_NOPREFIX | DT_EXPANDTABS | DT_END_ELLIPSIS);
 	}
 
-	// Chosen for the match, not proven: select and restore the font through a CDC reference.
-	//
-	// Evidence: both calls at 0x49c710 use slot 0x28. Using t_dc_selection here changes
-	// the expansion of the sequence dialog initialization in 0x49d9a0.
 	VA(0x0049c710, 0xc1)
 	void t_sequence_dialog_base::init_padding()
 	{
-		CClientDC client_dc(&m_list);
-		CDC& dc = client_dc;
-		CFont* old_font = dc.SelectObject(m_list.GetFont());
+		CClientDC dc(&m_list);
+		t_dc_selection<CFont> font(dc, m_list.GetFont());
 		TEXTMETRIC metrics;
 
 		dc.GetTextMetrics(&metrics);
 		m_padding.cx = metrics.tmAveCharWidth / 2;
 		m_padding.cy = (metrics.tmHeight - metrics.tmInternalLeading) / 4;
-		dc.SelectObject(old_font);
 	}
 
+	// Evidence: the second loop is entered without a test (0x0049c900), so it tests at its end.
+	// Dropped has left out equal positions.
 	VA(0x0049c7e0, 0x229)
 	void t_sequence_dialog_base::on_drop(t_sequence_subaction_listbox& listbox, int destination)
 	{
@@ -1222,11 +1272,9 @@ namespace
 
 			if (index >= 0)
 			{
-				RECT const& item = lpDrawItemStruct->rcItem;
-
-				draw_item(dc, index, (lpDrawItemStruct->itemState & ODS_SELECTED) != 0,
-				          (lpDrawItemStruct->itemState & ODS_FOCUS) != 0,
-				          item.left, item.top, item.right, item.bottom);
+				draw_item(dc, index, to_screen_rect(lpDrawItemStruct->rcItem),
+				          (lpDrawItemStruct->itemState & ODS_SELECTED) != 0,
+				          (lpDrawItemStruct->itemState & ODS_FOCUS) != 0);
 			}
 			else
 			{
@@ -1363,16 +1411,16 @@ namespace
 			k_script_take_creatures,
 			k_script_take_materials,
 		};
-		static t_action_set allowed;
+		static t_action_set result;
 		static bool initialized = false;
 
 		if (!initialized)
 		{
 			for (int i = 0; i < sizeof(types) / sizeof(types[0]); ++i)
-				allowed.set(types[i]);
+				result.set(types[i]);
 			initialized = true;
 		}
-		return allowed;
+		return result;
 	}
 
 	t_display_text_dialog::t_display_text_dialog(CWnd* parent, t_script_context script_context,
@@ -1541,6 +1589,9 @@ namespace
 
 	protected:
 		t_adjustment_action_dialog(t_script_context script_context, int minimum, int maximum);
+		// FLAGGED FOR CLEANUP (accepted for 100%): the references to an enumeration and an int, for
+		// the inliner alone. By value the constructor lacks 9 to 11 of its cost, and eleven
+		// factories copy other calls. See docs/cleanup/levers.editor.md.
 		t_adjustment_action_dialog(t_script_context const& script_context, int minimum, int maximum, t_target target,
 		                           int const& adjustment);
 
@@ -1567,10 +1618,6 @@ namespace
 	{
 	}
 
-	// Chosen for the match, not proven: the references to the context and adjustment.
-	//
-	// Evidence: a context by value changes the editing factories at 0x4ab640,
-	// 0x4ac310 and 0x4ac700. An adjustment by value also changes 0x4a6160.
 	template <class t_target>
 	t_adjustment_action_dialog<t_target>::t_adjustment_action_dialog(t_script_context const& script_context, int minimum,
 	                                                                 int maximum, t_target target, int const& adjustment)
@@ -1664,7 +1711,9 @@ namespace
 	{
 		BOOL result = t_base::OnInitDialog();
 
-		(m_is_permanent ? m_permanent_button : m_next_battle_button).SetCheck(BST_CHECKED);
+		CButton& button = m_is_permanent ? m_permanent_button : m_next_battle_button;
+
+		button.SetCheck(BST_CHECKED);
 		return result;
 	}
 
@@ -1893,22 +1942,6 @@ namespace
 		return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_adjustment()));
 	}
 
-	struct t_material_control_ids
-	{
-		int edit;
-		int spin;
-	};
-
-	t_material_control_ids const k_material_ids[k_material_count] = {
-		{IDC_SCRIPT_GOLD, IDC_SCRIPT_GOLD_SPIN},
-		{IDC_SCRIPT_WOOD, IDC_SCRIPT_WOOD_SPIN},
-		{IDC_SCRIPT_ORE, IDC_SCRIPT_ORE_SPIN},
-		{IDC_SCRIPT_CRYSTAL, IDC_SCRIPT_CRYSTAL_SPIN},
-		{IDC_SCRIPT_SULFUR, IDC_SCRIPT_SULFUR_SPIN},
-		{IDC_SCRIPT_MERCURY, IDC_SCRIPT_MERCURY_SPIN},
-		{IDC_SCRIPT_GEMS, IDC_SCRIPT_GEMS_SPIN},
-	};
-
 	class t_material_action_dialog_base : public t_targeted_action_dialog<t_script_player_target>
 	{
 		typedef t_targeted_action_dialog<t_script_player_target> t_base;
@@ -1999,6 +2032,22 @@ namespace
 		ON_EN_KILLFOCUS(IDC_SCRIPT_SULFUR, on_kill_focus_sulfur)
 		ON_EN_KILLFOCUS(IDC_SCRIPT_WOOD, on_kill_focus_wood)
 	END_MESSAGE_MAP()
+
+	struct t_material_control_ids
+	{
+		int edit;
+		int spin;
+	};
+
+	t_material_control_ids const k_material_ids[k_material_count] = {
+		{IDC_SCRIPT_GOLD, IDC_SCRIPT_GOLD_SPIN},
+		{IDC_SCRIPT_WOOD, IDC_SCRIPT_WOOD_SPIN},
+		{IDC_SCRIPT_ORE, IDC_SCRIPT_ORE_SPIN},
+		{IDC_SCRIPT_CRYSTAL, IDC_SCRIPT_CRYSTAL_SPIN},
+		{IDC_SCRIPT_SULFUR, IDC_SCRIPT_SULFUR_SPIN},
+		{IDC_SCRIPT_MERCURY, IDC_SCRIPT_MERCURY_SPIN},
+		{IDC_SCRIPT_GEMS, IDC_SCRIPT_GEMS_SPIN},
+	};
 
 	VA(0x0049e7c0, 0x106)
 	t_material_action_dialog_base::t_material_action_dialog_base(t_script_context script_context)
@@ -2959,6 +3008,8 @@ namespace
 			throw t_action_dialog::t_create_failure();
 	}
 
+	// Evidence: behind Fail the code goes on to the test of the same stack, so the message
+	// stands inside of the search.
 	VA(0x004a0660, 0x70)
 	void t_combat_troops_dialog::DoDataExchange(CDataExchange* pDX)
 	{
@@ -3630,6 +3681,8 @@ namespace
 	{
 	};
 
+	// Evidence: with the first factory as the type of the table the destructors lack one level, and
+	// 28 functions copy others.
 	class t_action_dialog_table : public t_action_dialog_factories<k_script_build_building>
 	{
 	};
@@ -3657,63 +3710,6 @@ namespace
 
 		return get_dialog_factory(type).create(parent, script_context, context, action);
 	}
-
-	t_external_string const* const k_action_names[k_script_action_type_count] = {
-		&k_script_action_build_building_str,
-		&k_script_action_change_owner_str,
-		&k_script_action_clear_loss_condition_text_str,
-		&k_script_action_clear_loss_message_str,
-		&k_script_action_clear_victory_condition_text_str,
-		&k_script_action_clear_victory_message_str,
-		&k_script_action_combat_str,
-		&k_script_action_conditional_str,
-		&k_script_action_decrease_cur_spell_points_str,
-		&k_script_action_decrease_damage_str,
-		&k_script_action_decrease_luck_str,
-		&k_script_action_decrease_max_hit_points_str,
-		&k_script_action_decrease_max_spell_points_str,
-		&k_script_action_decrease_morale_str,
-		&k_script_action_decrease_population_str,
-		&k_script_action_decrease_speed_str,
-		&k_script_action_delete_adv_objects_str,
-		&k_script_action_disable_std_victory_condition_str,
-		&k_script_action_display_text_str,
-		&k_script_action_enable_std_victory_condition_str,
-		&k_script_action_give_artifacts_str,
-		&k_script_action_give_creatures_str,
-		&k_script_action_give_materials_str,
-		&k_script_action_give_skill_str,
-		&k_script_action_give_spell_str,
-		&k_script_action_increase_cur_movement_str,
-		&k_script_action_increase_cur_spell_points_str,
-		&k_script_action_increase_damage_str,
-		&k_script_action_increase_experience_str,
-		&k_script_action_increase_experience_level_str,
-		&k_script_action_increase_luck_str,
-		&k_script_action_increase_max_hit_points_str,
-		&k_script_action_increase_max_spell_points_str,
-		&k_script_action_increase_morale_str,
-		&k_script_action_increase_population_str,
-		&k_script_action_increase_skill_str,
-		&k_script_action_increase_speed_str,
-		&k_script_action_no_op_str,
-		&k_script_action_lose_str,
-		&k_script_action_question_str,
-		&k_script_action_remove_script_str,
-		&k_script_action_remove_this_adv_object_str,
-		&k_script_action_sequence_str,
-		&k_script_action_set_boolean_variable_str,
-		&k_script_action_set_loss_condition_text_str,
-		&k_script_action_set_loss_message_str,
-		&k_script_action_set_numeric_variable_str,
-		&k_script_action_set_victory_condition_text_str,
-		&k_script_action_set_victory_message_str,
-		&k_script_action_take_artifacts_str,
-		&k_script_action_take_creatures_str,
-		&k_script_action_take_materials_str,
-		&k_script_action_trigger_event_str,
-		&k_script_action_win_str,
-	};
 
 	class t_action_pane : public t_script_action_pane
 	{

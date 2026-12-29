@@ -103,6 +103,23 @@ back to the label:
 
 This is why a function has several epilogues: each `return` jumps to the one at the end, and the copy replaces the jump.
 
+## A flag behind a loop
+
+A comparison whose result is known on one way into it is taken out there. So a flag that a loop sets in front of `break`, and that is
+tested right behind the loop, leaves no trace: the jump goes straight to where the test would lead.
+
+    bool is_past_last = false;
+    for (...)
+    {
+        for (...)
+            if (index >= count) { is_past_last = true; break; }     the original jumps from here out of both loops
+        if (is_past_last)
+            break;
+    }
+
+A single exit from nested loops is therefore no sign of a `goto`. A `return` there gives each object with a destructor a second
+end, `0x0041c0d0` of the editor. A test of the counter behind the loop is taken out only on the way that the loop's own test has just decided.
+
 ## Not covered
 
 The other passes over jumps do not measure anything, so the function before cannot change them: jumps to jumps, comparisons

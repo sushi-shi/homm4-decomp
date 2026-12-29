@@ -783,6 +783,12 @@ An object that reads the precompiled header with `/Yu` lists its uninitialized v
 3. The static variable of an `inline` function is a common symbol: LINK puts all of them behind the units, from `0x00ad3a78` on.
    So the address of a function's static variable says whether the function was `inline`.
 
+4. A local static that no statement uses, or only an `assert` of the debug build, leaves nothing. An unused static of the file, one of an
+   unused function and one in a branch that is never taken keep their place.
+
+Without `/Yu` all of them keep it, in every mode of optimization (measured with one table of each kind). So a gap in `.bss` of the
+campaign editor to which nothing refers, and which the game does not have, is a forgotten local static. `artifact_properties` has one.
+
 Without `/Yu`, also with `/Yc` or `/YX`, the first group has the order of a table with 1,024 places that is sorted by a hash of
 the names. A namespace has a table of its own with 256 places, which stands at the place of the namespace's own name. The hash is
 that of the locals in the debug build: `h = (h >> 4) + 4 * h + c` over the characters of the bare name, then

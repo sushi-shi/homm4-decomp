@@ -3,7 +3,8 @@
 //
 // Evidence: the class is in the type information, once with each of two function objects in
 // editor_adventure_map.cpp and once with a reference to the context that adv_object_listing_window
-// edits scripts in. The names of the file and of the member are ours.
+// edits scripts in. Its bases are private there, so the class itself hands them to a script. The
+// names of the file and of the members are ours.
 #ifndef EDITOR_SCRIPT_VARIABLE_ENUMERATOR_H
 #define EDITOR_SCRIPT_VARIABLE_ENUMERATOR_H
 

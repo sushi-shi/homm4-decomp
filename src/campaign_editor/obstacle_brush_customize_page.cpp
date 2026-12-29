@@ -8,6 +8,7 @@
 #include <stdexcept>
 #include <string.h>
 
+#include "campaign_doc.h"
 #include "campaign_editor.h"
 #include "campaign_editor_strings.h"
 #include "compressed_filter.h"
@@ -34,6 +35,13 @@ std::string const k_brush_file_extension = "h4b";
 // A file with one brush.
 char const           k_brush_file_signature[] = "H4BRUSH";
 unsigned short const k_brush_file_version = 0;
+
+// The texts of all brushes.
+char const k_brush_text_file_name[] = "brush_test.txt";
+char const k_brush_list_tag[] = "obstacle_brush_list";
+char const k_end_brush_list_tag[] = "end_obstacle_brush_list";
+char const k_brush_tag[] = "obstacle_brush";
+char const k_brush_description_tag[] = "obstacle_brush_description";
 
 } // namespace
 
@@ -94,7 +102,7 @@ void t_obstacle_brush_customize_page::OnOK()
 
 		g_obstacle_paint_brushes.swap(m_brushes);
 
-		t_main_frame*       main_frame = theApp.get_main_frame();
+		t_main_frame*       main_frame = g_app.get_main_frame();
 		std::string const&  path = main_frame->get_directory();
 		t_directory_changer directory_changer(path.c_str());
 		std::string         file_name = make_temporary_file(path);
@@ -135,6 +143,8 @@ void t_obstacle_brush_customize_page::OnOK()
 	}
 }
 
+// Evidence: the filter is gone before the page counts as changed. A function that reads the
+// brushes gets other calls.
 VA(0x006021b0, 0x32d)
 void t_obstacle_brush_customize_page::on_reset_button_clicked()
 {
@@ -142,7 +152,7 @@ void t_obstacle_brush_customize_page::on_reset_button_clicked()
 		return;
 	try
 	{
-		t_directory_changer directory_changer(theApp.get_main_frame()->get_directory().c_str());
+		t_directory_changer directory_changer(g_app.get_main_frame()->get_directory().c_str());
 		std::filebuf        file;
 
 		if (file.open(k_default_obstacle_brush_file_name.c_str(), std::ios::in | std::ios::binary) != NULL)
@@ -399,7 +409,7 @@ void t_obstacle_brush_customize_page::on_export_brush_text_clicked()
 {
 	std::string path;
 
-	if (!prompt_for_file_name("brush_test.txt", k_text_file_filter_name_str, std::string(".") + "txt", false, path))
+	if (!prompt_for_file_name(k_brush_text_file_name, k_text_file_filter_name_str, std::string(".") + k_text_file_extension, false, path))
 		return;
 
 	CFileException exception;
@@ -415,7 +425,7 @@ void t_obstacle_brush_customize_page::on_export_brush_text_clicked()
 		CWaitCursor       wait_cursor;
 		t_mfc_file_buffer buffer(file);
 		std::ostream      stream(&buffer);
-		t_text_tag        tag = make_text_tag("obstacle_brush_list");
+		t_text_tag        tag = make_text_tag(k_brush_list_tag);
 
 		write_text_tag(stream, tag);
 
@@ -423,9 +433,9 @@ void t_obstacle_brush_customize_page::on_export_brush_text_clicked()
 
 		for (brush = m_brushes.begin(); brush != m_brushes.end(); ++brush)
 		{
-			write_text_tag(stream, make_text_tag("obstacle_brush", tag));
+			write_text_tag(stream, make_text_tag(k_brush_tag, tag));
 			export_text(stream, brush->get_name());
-			write_text_tag(stream, make_text_tag("obstacle_brush_description", tag));
+			write_text_tag(stream, make_text_tag(k_brush_description_tag, tag));
 			export_text(stream, brush->get_description());
 
 			t_obstacle_paint_brush::t_layer_list::iterator layer;
@@ -438,7 +448,7 @@ void t_obstacle_brush_customize_page::on_export_brush_text_clicked()
 					entry->get_object()->export_text(stream);
 			}
 		}
-		write_text_tag(stream, make_text_tag("end_obstacle_brush_list", tag));
+		write_text_tag(stream, make_text_tag(k_end_brush_list_tag, tag));
 	}
 	catch (CException* exception)
 	{
@@ -462,7 +472,7 @@ void t_obstacle_brush_customize_page::on_import_brush_text_clicked()
 {
 	std::string path;
 
-	if (!prompt_for_file_name("brush_test.txt", k_text_file_filter_name_str, std::string(".") + "txt", true, path))
+	if (!prompt_for_file_name(k_brush_text_file_name, k_text_file_filter_name_str, std::string(".") + k_text_file_extension, true, path))
 		return;
 
 	CFileException exception;
@@ -479,7 +489,7 @@ void t_obstacle_brush_customize_page::on_import_brush_text_clicked()
 		t_obstacle_paint_brush_list brushes = m_brushes;
 		t_mfc_file_buffer           buffer(file);
 		std::istream                stream(&buffer);
-		t_text_tag                  tag = make_text_tag("obstacle_brush_list");
+		t_text_tag                  tag = make_text_tag(k_brush_list_tag);
 
 		read_text_tag(stream, tag);
 
@@ -487,9 +497,9 @@ void t_obstacle_brush_customize_page::on_import_brush_text_clicked()
 
 		for (brush = brushes.begin(); brush != brushes.end(); ++brush)
 		{
-			read_text_tag(stream, make_text_tag("obstacle_brush", tag));
+			read_text_tag(stream, make_text_tag(k_brush_tag, tag));
 			brush->set_name(import_text(stream));
-			read_text_tag(stream, make_text_tag("obstacle_brush_description", tag));
+			read_text_tag(stream, make_text_tag(k_brush_description_tag, tag));
 			brush->set_description(import_text(stream));
 
 			t_obstacle_paint_brush::t_layer_list::iterator layer;
@@ -500,7 +510,7 @@ void t_obstacle_brush_customize_page::on_import_brush_text_clicked()
 					layer->get_entry(i).get_object()->import_text(stream);
 			}
 		}
-		read_text_tag(stream, make_text_tag("end_obstacle_brush_list", tag));
+		read_text_tag(stream, make_text_tag(k_end_brush_list_tag, tag));
 		m_brushes.swap(brushes);
 	}
 	catch (CException* exception)

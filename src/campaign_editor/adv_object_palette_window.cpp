@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "adv_object_palette.h"
+#include "editor_adv_object.h"
 #include "function_handler.h"
 #include "object_thumbnail_cache.h"
 #include "shared_ptr.h"
@@ -40,8 +41,8 @@ t_handler_1<t_editor_adv_object const*&> object_getter(t_adv_object_palette::t_o
 struct t_thumbnails
 {
 	t_thumbnails(t_adv_object_palette::t_object_node& node)
-		: m_normal(object_getter(node), false, k_adv_object_thumbnail_size),
-		  m_selected(object_getter(node), true, k_adv_object_thumbnail_size)
+		: m_normal(object_getter(node), false, k_palette_thumbnail_size),
+		  m_selected(object_getter(node), true, k_palette_thumbnail_size)
 	{
 	}
 
@@ -391,7 +392,7 @@ t_editor_adv_object const& t_adv_object_palette_window::get_adv_object(int index
 VA(0x004344f0, 0x18)
 t_screen_point t_adv_object_palette_window::get_image_size() const
 {
-	return k_adv_object_thumbnail_size;
+	return k_palette_thumbnail_size;
 }
 
 VA(0x00434510, 0xb)

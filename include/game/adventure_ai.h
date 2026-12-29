@@ -139,7 +139,7 @@ public:
 	t_army*                     get_army(); // the current one; a garrison marches out of its town for it
 	t_adv_ai_data_cache&        get_cache() const
 	{
-		return m_cache;
+		return m_data_cache;
 	}
 	int                         get_buildable_mage_guild_level() const;
 	int                         get_mage_guild_level() const;
@@ -151,7 +151,7 @@ public:
 	float                       get_rough_coverage() const; // the part of the map where an army moves slowly
 	t_material_array const&     get_boat_cost() const
 	{
-		return m_ship_cost;
+		return m_boat_cost;
 	}
 	float                       get_ship_construction_barrier() const;
 	t_material_array const&     get_ship_cost() const;
@@ -237,23 +237,23 @@ private:
 	int                               m_army_count; // armies and garrisons
 	int                               m_level_count;
 	int                               m_map_size;
-	t_material_array                  m_ship_cost;
+	t_material_array                  m_boat_cost;
 	int                               m_buildable_mage_guild_level; // Dead in retail (never read)
 	bool                              m_bounties_are_counted; // on the map of the danger, in this turn
-	t_creature_array*                 m_army;            // that is moved now
-	t_counted_ptr<t_adventure_object> m_army_object;     // keeps it alive
-	t_ai_army_data_cache*             m_army_data;
-	float                             m_current_danger;  // where the army stands
-	bool                              m_is_in_danger;
-	int                               m_position_index;  // in the danger map
-	t_adv_map_point                   m_position;
-	float                             m_army_value;
-	int                               m_team;
-	t_adventure_path                  m_path;
-	t_player*                         m_player;
+	t_creature_array*                 m_current_army;           // that is moved now
+	t_counted_ptr<t_adventure_object> m_current_army_object;    // keeps it alive
+	t_ai_army_data_cache*             m_current_army_data;
+	float                             m_current_danger;         // where the army stands
+	bool                              m_ignore_pathing_danger;  // it would be lost where it stands, so it cannot get worse
+	int                               m_current_position_index; // in the danger map
+	t_adv_map_point                   m_current_position;
+	float                             m_current_army_value;
+	int                               m_current_team;
+	t_adventure_path                  m_current_path;
+	t_player*                         m_current_player;
 	std::vector<t_spell>              m_damage_spells;
 	t_counted_ptr<t_danger_map>       m_danger_map;
-	mutable t_adv_ai_data_cache       m_cache;
+	mutable t_adv_ai_data_cache       m_data_cache;
 	// Dead in retail (never used): how far the nearest of the player's other armies is from each
 	// cell, by get_map_index().
 	//
@@ -270,10 +270,10 @@ private:
 	t_creature_array*                 m_last_army;
 	std::ofstream                     m_log;
 	std::ofstream                     m_unknown_1fc; // Dead in retail (never used): a file for output that nobody opens
-	bool                              m_is_logging;
+	bool                              m_logging;
 	t_adventure_map&                  m_map;
-	int                               m_cell_count;
-	std::list<t_adventure_tile*>      m_shipyard_tiles; // where the player can put a new ship
+	int                               m_map_cell_count;
+	std::list<t_adventure_tile*>      m_marked_shipyards; // the water where the player can put a new ship
 	t_counted_ptr<t_ai_army_mover>    m_mover;
 	int                               m_move_number;
 	bool                              m_moving_last_army;
@@ -283,7 +283,7 @@ private:
 	float                             m_rough_coverage;
 	bool                              m_has_single_threat;
 	int                               m_spell_immunity_levels;
-	int                               m_ship_cost_value;
+	int                               m_ship_construction_barrier; // the value of what a ship costs
 	bool                              m_town_is_threatened;
 	std::vector<float>                m_value_map; // by get_map_index()
 }; // SIZE(t_adventure_ai, 0x348)
@@ -337,7 +337,7 @@ private:
 	bool                                  m_prefers_first;
 	t_ai_army                             m_strong_army;
 	std::bitset<t_creature_array::k_size> m_strong_locks;
-	float                                 m_old_value; // of the stronger army
+	float                                 m_strong_old_value; // of the stronger army
 	t_ai_army                             m_weak_army;
 	std::bitset<t_creature_array::k_size> m_weak_locks;
 	bool                                  m_is_target_stronger;
@@ -385,7 +385,7 @@ private:
 	bool                                          m_can_hire_heroes;
 	t_material_array                              m_funds; // that are left
 	std::vector<t_default_hero>                   m_default_heroes; // the options have used them already
-	std::vector<t_counted_ptr<t_creature_stack> > m_stacks; // keep the heroes of the options
+	std::vector<t_counted_ptr<t_creature_stack> > m_hero_stacks; // keep the heroes of the options
 	t_adventure_map*                              m_map;
 	std::vector<t_production_option>              m_options;
 	t_player*                                     m_player;
@@ -393,8 +393,8 @@ private:
 	t_creature_array const*                       m_original_other;
 	t_owned_ptr<t_creature_array>                 m_other;
 	bool                                          m_has_built; // the town cannot build any more today
-	t_town_building                               m_building; // to be built, or k_building_none
-	t_hero*                                       m_hero; // to be hired
+	t_town_building                               m_purchased_building; // k_building_none for none
+	t_hero*                                       m_purchased_hero;     // NULL for none
 	bool                                          m_uses_discretionary_funds;
 }; // SIZE(t_creature_purchaser, 0xac)
 

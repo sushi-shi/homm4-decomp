@@ -14,7 +14,7 @@ namespace
 	int const k_version = 1;
 	int const k_random_version = 2;
 
-	t_editor_adv_object_type_registration<t_editor_conservatory> const k_registration(k_adv_object_conservatory);
+	t_editor_adv_object_type_registration<t_editor_conservatory> const k_conservatory_registration(k_adv_object_conservatory);
 	t_editor_adv_object_type_registration<t_editor_random_conservatory> const k_random_registration(k_adv_object_random_conservatory);
 }
 
@@ -146,9 +146,8 @@ void t_editor_random_conservatory::import_text(std::istream& stream)
 
 // Version 1 added the link. Version 2 puts the spells before it.
 //
-// Chosen for the match, not proven: a switch for the spell lists.
-//
-// Evidence: the reader subtracts 2 before skipping both lists. An if changes the branch.
+// Evidence: the reader subtracts 2 before it skips both lists, so version 2 is a case that runs on
+// into the link. An if compares.
 VA(0x005730e0, 0x11d)
 bool t_editor_random_conservatory::read(std::streambuf& stream)
 {
@@ -172,9 +171,11 @@ bool t_editor_random_conservatory::read(std::streambuf& stream)
 			set_allowed_spells(allowed_spells);
 			set_required_spells(required_spells);
 		}
+		// fall through
+		default:
+			if (!t_editor_linked_object::read(stream))
+				return false;
 		}
-		if (!t_editor_linked_object::read(stream))
-			return false;
 	}
 	catch (t_streambuf_read_failure const&)
 	{

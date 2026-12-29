@@ -93,8 +93,8 @@ bool t_patrol_info_pane::apply()
 	t_editor_patrol_info const*         info = new_info.get();
 	t_editor_patrol_info const*         old_info = m_patroller.get_patrol_info();
 
-	if ((info != NULL) != (old_info != NULL) ||
-	    info != NULL && (info->get_type() != old_info->get_type() || info->get_radius() != old_info->get_radius()))
+	if ((info != 0) != (old_info != 0) ||
+	    (info != 0 && (info->get_type() != old_info->get_type() || info->get_radius() != old_info->get_radius())))
 	{
 		changed = true;
 		m_patroller.set_patrol_info(new_info);
@@ -122,7 +122,7 @@ BOOL t_patrol_info_pane::OnInitDialog()
 {
 	t_editor_patrol_info const* info = m_patroller.get_patrol_info();
 
-	if (info != NULL)
+	if (info != 0)
 	{
 		m_is_custom = true;
 		m_type = info->get_type();
@@ -161,13 +161,13 @@ void t_patrol_info_pane::on_custom_patrol_clicked()
 		enable_controls(false);
 		show_radius(false);
 	}
-	UpdateData(false);
+	UpdateData(FALSE);
 }
 
 VA(0x006166d0, 0x132)
 void t_patrol_info_pane::on_type_clicked()
 {
-	UpdateData(true);
+	UpdateData();
 
 	int max_radius = get_max_radius(m_type);
 	int position = get_slider_position(max_radius);
@@ -212,8 +212,8 @@ void t_patrol_info_pane::update_controls()
 {
 	m_custom_button.SetCheck(m_is_custom);
 
-	int type;
-	int radius;
+	t_editor_patrol_info::t_type type;
+	int                          radius;
 
 	if (m_is_custom)
 	{

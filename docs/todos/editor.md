@@ -27,6 +27,7 @@ files as the game.
 | `rock_terrain` | 51 / 51 |
 | `map_window` | 233 / 238 |
 | `adv_object_listing_window_base` | 201 / 205 |
+| `edit_adventure_map` | 499 / 499 |
 | `map_renderer` | 221 / 221 |
 
 Use the [ledger](../../config/match_baseline.editor.tsv) for the last checkpoint and

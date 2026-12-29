@@ -1270,11 +1270,16 @@ namespace
 		return true;
 	}
 
+	// Evidence: naming the comparison gives the iterator of the new rewards
+	// priority over this in VC6. The spelling of the loop is a choice.
 	VA(0x004eea10, 0x21c)
 	void t_obelisk_page::OnOK()
 	{
 		CPropertyPage::OnOK();
-		for (int i = 0; i < k_obelisk_color_count; i++)
+
+		int i;
+
+		for (i = 0; i < k_obelisk_color_count; i++)
 		{
 			t_obelisk_color              color = static_cast<t_obelisk_color>(i);
 			t_editor_obelisk_data const& data = implicit_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color);
@@ -1299,7 +1304,9 @@ namespace
 					for (t_editor_obelisk_data::t_reward_list::const_iterator new_reward = rewards.begin();
 					     !is_different && new_reward != rewards.end(); new_reward++)
 					{
-						if (!(*old_reward == *new_reward))
+						bool equal = (*old_reward == *new_reward);
+
+						if (!equal)
 							is_different = true;
 						old_reward++;
 					}
@@ -1325,13 +1332,10 @@ namespace
 					m_map.get_obelisk_data(color).set_needed_count(needed_count);
 				}
 			}
-			else
+			else if (implicit_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color).has_needed_count())
 			{
-				if (implicit_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color).has_needed_count())
-				{
-					m_changed = true;
-					m_map.get_obelisk_data(color).clear_needed_count();
-				}
+				m_changed = true;
+				m_map.get_obelisk_data(color).clear_needed_count();
 			}
 		}
 	}

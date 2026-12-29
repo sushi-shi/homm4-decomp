@@ -41,7 +41,7 @@ t_combat_random_number_generator::t_combat_random_number_generator(long seed, t_
 // code with SP5, but with the compiler of the Chinese edition (VC6 without a service pack) a frame
 // that is 8 bytes larger than in that edition.
 VA(0x00603690, 0x1ae)
-int t_combat_random_number_generator::operator()(int id_1, int id_2, int purpose)
+int t_combat_random_number_generator::operator()(int id_1, int id_2, t_combat_random_purpose purpose)
 {
 	unsigned int id_count = purpose < k_first_place_purpose ? m_battlefield->get_last_battlefield_id() : k_place_count;
 
@@ -92,7 +92,7 @@ void t_combat_random_number_generator::set_seed(long seed)
 // Evidence: the two asserts and the name of div are those of
 // t_random_number_generator::operator()(double) in the debug map, whose callers ask this one now.
 VA(0x00603930, 0x29)
-double t_combat_random_number_generator::operator()(double maximum, int id_1, int id_2, int purpose)
+double t_combat_random_number_generator::operator()(double maximum, int id_1, int id_2, t_combat_random_purpose purpose)
 {
 	double div = (*this)(id_1, id_2, purpose) / 32767.0;
 

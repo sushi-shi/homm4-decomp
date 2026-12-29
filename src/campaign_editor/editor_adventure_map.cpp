@@ -755,7 +755,7 @@ namespace
 		t_object_info_array                       m_object_infos;
 		int                                       m_first_object_id;
 		int                                       m_last_object_id;
-		int                                       m_free_object_id; // the first of a list of the unused ones
+		int                                       m_free_object_id; // the first of a list of the free ones
 		t_copy_on_write_ptr<t_names>              m_names;
 		t_copy_on_write_ptr<t_properties>         m_properties;
 		t_copy_on_write_ptr<t_obstacle_area>      m_obstacle_area;          // marked and not filled yet
@@ -3244,9 +3244,7 @@ namespace
 		int result = 0;
 
 		for (int id = map.get_first_object_id(); id != k_no_object; id = map.get_next_object_id(id))
-		{
 			result++;
-		}
 		return result;
 	}
 }

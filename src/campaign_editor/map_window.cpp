@@ -778,9 +778,7 @@ namespace
 			for (point.column = 0; point.column < k_table_size; ++point.column)
 			{
 				for (point.row = 0; point.row < k_table_size; ++point.row)
-				{
 					table[point.column][point.row] = distance(point);
-				}
 			}
 			is_empty = false;
 		}
@@ -3419,7 +3417,7 @@ void t_map_window::OnPaint()
 
 						saved_dc.BitBlt(0, 0, area.width(), area.height(), &memory_dc, area.left, area.top, SRCCOPY);
 
-						// The editor computes this rectangle twice. The first result is unused.
+						// Dead in retail (never used): the editor computes this rectangle twice.
 						//
 						// Evidence: the subtraction at 0x5ece08 and the one at 0x5ece34
 						// write separate rectangles. Only the latter reaches draw_to.

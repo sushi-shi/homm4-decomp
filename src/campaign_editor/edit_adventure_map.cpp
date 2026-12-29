@@ -1306,7 +1306,7 @@ namespace
 					for (t_editor_obelisk_data::t_reward_list::const_iterator new_reward = rewards.begin();
 					     !is_different && new_reward != rewards.end(); new_reward++)
 					{
-						bool equal = (*old_reward == *new_reward);
+						bool equal = *old_reward == *new_reward;
 
 						if (!equal)
 							is_different = true;
@@ -1621,7 +1621,8 @@ namespace
 	VA(0x004efb20, 0x18e)
 	t_winloss_page::t_winloss_page(t_editor_adventure_map& map) : m_map(map), m_changed(false)
 	{
-		std::string description = add_carriage_returns(map.get_map_description()); // never used
+		// Dead in retail (never used): the page shows the descriptions that OnInitDialog reads.
+		std::string description = add_carriage_returns(map.get_map_description());
 
 		create_dialog_template(IDD_MAP_PROPERTIES_WINLOSS, "map_properties_winloss", m_template);
 		m_psp.dwFlags |= PSP_DLGINDIRECT;
@@ -3280,9 +3281,11 @@ namespace
 		CPaintDC dc(this);
 		CSize    size = get_client_size(*this);
 		bool     is_enabled = IsWindowEnabled() != 0;
-		CBitmap* bitmap;
+		CBitmap* bitmap = NULL;
 
-		if (is_enabled && m_image_id < k_scenario_cut_scene_image_count && (bitmap = m_images[m_image_id].get()) != NULL)
+		if (is_enabled && m_image_id < k_scenario_cut_scene_image_count)
+			bitmap = m_images[m_image_id].get();
+		if (bitmap != NULL)
 		{
 			CDC image_dc;
 

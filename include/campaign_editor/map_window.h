@@ -3,7 +3,8 @@
 //
 // Evidence: the names of the classes are in the type information. The names of the functions are
 // ours. The static functions, the members and the functions of the viewer stand in the executable
-// in the order of the alphabet each, and the names here keep to that.
+// in the order of the alphabet each, and the names here keep to that, but for
+// get_selected_object_id and select_object.
 #ifndef MAP_WINDOW_H
 #define MAP_WINDOW_H
 

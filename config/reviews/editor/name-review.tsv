@@ -1329,17 +1329,17 @@ function	-::t_single_scenario_campaign_window::select_map	src/campaign_editor/ca
 function	t_campaign_view::get_document	src/campaign_editor/campaign_view.cpp	-	keep	the t_campaign_doc; MFC's GetDocument() of a view does the same
 function	t_campaign_view::get_map_id	src/campaign_editor/campaign_view.cpp	as t_adventure_object::get_map_id	keep	the number of the map that is shown
 function	t_campaign_view::get_map_window	src/campaign_editor/campaign_view.cpp	-	keep	the proven t_map_window of the map that is shown, or of all maps
-function	t_campaign_view::get_selected_object_id	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; the functions of the class stand in the executable in the order of the alphabet
-function	t_campaign_view::get_view_level	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; the functions of the class stand in the executable in the order of the alphabet
-function	t_campaign_view::get_view_rect	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; the functions of the class stand in the executable in the order of the alphabet
-function	t_campaign_view::move_view	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; the functions of the class stand in the executable in the order of the alphabet
+function	t_campaign_view::get_selected_object_id	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; most functions of the class stand in the executable in the order of the alphabet
+function	t_campaign_view::get_view_level	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; most functions of the class stand in the executable in the order of the alphabet
+function	t_campaign_view::get_view_rect	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; most functions of the class stand in the executable in the order of the alphabet
+function	t_campaign_view::move_view	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; most functions of the class stand in the executable in the order of the alphabet
 function	t_campaign_view::on_minimize	src/campaign_editor/campaign_view.cpp	-	keep	the functions of the proven t_minimization_noticer, and how many windows round this one are icons
 function	t_campaign_view::on_restore	src/campaign_editor/campaign_view.cpp	-	keep	the functions of the proven t_minimization_noticer, and how many windows round this one are icons
-function	t_campaign_view::resize_view	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; the functions of the class stand in the executable in the order of the alphabet
+function	t_campaign_view::resize_view	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; most functions of the class stand in the executable in the order of the alphabet
 function	t_campaign_view::select_map	src/campaign_editor/campaign_view.cpp	-	keep	shows another map of the campaign
-function	t_campaign_view::select_object	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; the functions of the class stand in the executable in the order of the alphabet
-function	t_campaign_view::set_num_levels	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; the functions of the class stand in the executable in the order of the alphabet
-function	t_campaign_view::set_view_level	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; the functions of the class stand in the executable in the order of the alphabet
+function	t_campaign_view::select_object	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; most functions of the class stand in the executable in the order of the alphabet
+function	t_campaign_view::set_num_levels	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; most functions of the class stand in the executable in the order of the alphabet
+function	t_campaign_view::set_view_level	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; most functions of the class stand in the executable in the order of the alphabet
 function	t_campaign_view::t_impl::on_map_selected	src/campaign_editor/campaign_view.cpp	-	keep	the function of the client's class with this name
 function	t_campaign_view::t_impl::on_mouse_at	src/campaign_editor/campaign_view.cpp	-	keep	the function of the client's class with this name
 function	t_campaign_view::t_impl::on_mouse_left	src/campaign_editor/campaign_view.cpp	-	keep	the function of the client's class with this name
@@ -5615,7 +5615,7 @@ member	-::t_single_scenario_campaign_window::m_doc_body	src/campaign_editor/camp
 member	-::t_single_scenario_campaign_window::m_map_window	src/campaign_editor/campaign_view.cpp	-	keep	the proven t_map_window of the map that is shown, or of all maps
 member	t_campaign_view::t_impl::m_client	src/campaign_editor/campaign_view.cpp	-	keep	the client that the constructor got
 member	t_campaign_view::t_impl::m_minimized_count	src/campaign_editor/campaign_view.cpp	-	keep	the functions of the proven t_minimization_noticer, and how many windows round this one are icons
-member	t_campaign_view::t_impl::m_view	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; the functions of the class stand in the executable in the order of the alphabet
+member	t_campaign_view::t_impl::m_view	src/campaign_editor/campaign_view.cpp	-	keep	calls the function of the map window with this name; most functions of the class stand in the executable in the order of the alphabet
 member	t_campaign_view::t_impl::m_window	src/campaign_editor/campaign_view.cpp	-	keep	the proven t_campaign_window that fills the view
 member	-::t_creature_stack_factory::m_type	src/campaign_editor/create_default_army.cpp	-	keep	the t_creature_type of the stack
 member	-::t_hero_factory::m_hero_class	src/campaign_editor/create_default_army.cpp	-	keep	the t_hero_class of the new hero

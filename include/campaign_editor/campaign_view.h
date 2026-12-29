@@ -1,8 +1,8 @@
 // The view of a campaign: the window of its map, or of its maps with a tab for each.
 //
 // Evidence: the names of the classes are in the type information. The names of the functions are
-// ours; those of the view stand in the executable in the order of the alphabet, and the names here
-// keep to that.
+// ours. Those of the view stand in the executable in the order of the alphabet, and the names here
+// keep to that, but for get_selected_object_id, select_map, select_object and get_map_window.
 #ifndef CAMPAIGN_VIEW_H
 #define CAMPAIGN_VIEW_H
 

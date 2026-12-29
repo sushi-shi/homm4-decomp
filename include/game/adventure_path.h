@@ -20,9 +20,9 @@ class t_creature_array;
 enum t_army_path_state
 {
 	k_army_path_on_land,    // over land
-	k_army_path_state_1,
+	k_army_path_unknown_1,
 	k_army_path_at_sea,     // on a ship; it goes on board there
-	k_army_path_state_3,
+	k_army_path_unknown_3,
 	k_army_path_keep_state, // for push(): as before; it comes out of a gateway there
 	k_army_path_by_terrain  // for push(): over land or on a ship, by the terrain
 };

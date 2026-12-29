@@ -958,7 +958,7 @@ void t_adventure_ai::calculate_threat()
 	int                                          count = players.size();        // Dead in retail (never used)
 	t_adventure_path_finder                      finder(m_map);                 // Dead in retail (never used)
 
-	finder.set_path_type(k_path_search_14);
+	finder.set_path_type(k_path_search_unknown_14);
 
 	std::list<t_counted_ptr<t_army> >::iterator army_iter = m_map.get_armies_begin();
 	std::list<t_counted_ptr<t_army> >::iterator army_end = m_map.get_armies_end();
@@ -3651,7 +3651,7 @@ void t_adv_ai_data_cache::build_distance_points(t_adventure_map& map, t_distance
 	t_adventure_path_finder    finder(map);
 
 	finder.set_army(army);
-	finder.set_path_type(k_path_search_10);
+	finder.set_path_type(k_path_search_unknown_10);
 	finder.seed_position(cells, max_distance);
 	info.points.resize(cells.size());
 

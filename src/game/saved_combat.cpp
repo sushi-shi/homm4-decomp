@@ -86,7 +86,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 	case k_combat_context_coliseum:
 		context = new t_combat_context_coliseum;
 		break;
-	case k_combat_context_2:
+	case k_combat_context_unknown_2:
 	case k_combat_context_remote:
 	case k_combat_context_script:
 		return false;

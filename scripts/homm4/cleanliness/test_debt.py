@@ -33,19 +33,21 @@ class EditorDebt(unittest.TestCase):
         units = {"extra": "stdafx.cpp", "page": "page.cpp", "stdafx": "stdafx.cpp"}
         sources = {unit: project.Source(unit, src / name, (), (), "") for unit, name in units.items()}
         sources["colors"] = project.Source("colors", root / "src/game/colors.cpp", (), (), "")
-        for module in scan, cc, debt, levers:
+        for module in scan, cc, debt, levers, scan.clang:
             self.enterContext(patch.object(module, "ROOT", root))
         self.enterContext(patch.multiple(image, IS_GAME=False, KEY="editor"))
         self.enterContext(patch.object(debt, "COMMAND", "homm4 --image editor debt"))
         self.enterContext(patch.object(scan, "FOLDERS", (src, inc)))
         self.enterContext(patch.object(scan, "sources", return_value=sources))
-        self.enterContext(patch.object(scan, "programs", return_value=[]))
-        self.enterContext(patch.object(cc, "includes", return_value=[inc, src, game]))
+        self.enterContext(patch.object(cc, "includes", return_value=[inc, src, game, root / "include"]))
+        self.enterContext(patch.multiple(scan.clang, includes=cc.includes, toolchain=lambda _: root / "vc",
+                                         directx=lambda: root / "sdk", toolchain_includes=lambda _: []))
         self.enterContext(patch.object(debt, "READ", root / image.path("config/reviews/files.tsv")))
         self.enterContext(patch.object(debt, "REVIEWS", root / image.path("config/reviews/debt.tsv")))
         self.enterContext(patch.object(debt, "PAGE", root / image.path("docs/todos/reconstruction_debt.md")))
         self.enterContext(patch.object(levers, "PAGE", root / image.path("docs/cleanup/levers.md")))
-        for function in (scan.texts, scan.units, scan.included, scan.closure, scan.owners, scan.dependencies, levers.flags, cc.entries):
+        for function in (scan.texts, scan.units, scan.included, scan.closure, scan.owners, scan.dependencies,
+                         scan.programs, levers.flags, cc.entries):
             function.cache_clear()
             self.addCleanup(function.cache_clear)
 
@@ -59,6 +61,36 @@ class EditorDebt(unittest.TestCase):
         self.shared.write_text("typedef int color;\n")
         scan.dependencies.cache_clear()
         self.assertNotEqual(first, scan.key("page"))
+
+    def test_only_reached_editor_headers_change_the_key(self):
+        def key():
+            # Each command reads the directories and the dependencies again.
+            for function in scan.texts, scan.included, scan.closure, scan.owners, scan.dependencies, scan.programs, cc.entries:
+                function.cache_clear()
+            return scan.key("page")
+
+        source, include = scan.FOLDERS
+        fallback = include.parent / "fallback.h"
+        fallback.write_text("int fallback;\n")
+        self.shared.write_text('#include "fallback.h"\n')
+        before = key()
+        self.assertIn(fallback, scan.dependencies(self.cpp))
+        fallback.write_text("long fallback;\n")
+        self.assertNotEqual(key(), before)
+        first = key()
+        (include / "other.h").write_text("int other;\n")
+        self.assertEqual(key(), first)
+        (source / "resource.h").write_text("#define IDC_RED 1002\n")
+        resource = key()
+        self.assertNotEqual(resource, first)
+        # A local declaration shadows the shared one, even when both files have the same bytes.
+        (include / "colors.h").write_bytes(self.shared.read_bytes())
+        local = key()
+        self.assertNotEqual(local, resource)
+        self.shared.write_text("enum color { blue };\n")
+        self.assertEqual(key(), local)
+        (include / "colors.h").write_text("enum color { blue };\n")
+        self.assertNotEqual(key(), local)
 
     def test_defaults_of_shared_declarations_are_removed_only_at_editor_calls(self):
         self.shared.write_text("void draw(int x, int depth = 1);\n")

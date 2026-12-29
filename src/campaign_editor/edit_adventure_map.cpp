@@ -985,7 +985,7 @@ namespace
 			return m_rewards[m_color];
 		}
 		unsigned get_unused_number();
-		void select_color(int color);
+		void select_color(t_obelisk_color color);
 		void show_color();
 		void update_controls();
 
@@ -999,7 +999,7 @@ namespace
 		CEdit                         m_needed_count_edit;
 		t_listbox_with_delete_handler m_reward_list;
 		bool                          m_has_custom_rewards[k_obelisk_color_count];
-		int                           m_color;
+		t_obelisk_color               m_color;
 		t_dialog_template             m_template;
 		t_editor_adventure_map&       m_map;
 		bool                          m_changed;
@@ -1023,13 +1023,12 @@ namespace
 	END_MESSAGE_MAP()
 
 	VA(0x004ed870, 0x2f4)
-	t_obelisk_page::t_obelisk_page(t_editor_adventure_map& map) : m_color(0), m_map(map), m_changed(false)
+	t_obelisk_page::t_obelisk_page(t_editor_adventure_map& map) : m_color(k_obelisk_gold), m_map(map), m_changed(false)
 	{
 		m_reward_list.set_delete_handler(bound_handler(*this, &t_obelisk_page::on_delete_clicked));
-		for (int color = 0; color < k_obelisk_color_count; color++)
+		for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 		{
-			t_editor_obelisk_data const& data
-				= static_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(static_cast<t_obelisk_color>(color));
+			t_editor_obelisk_data const& data = static_cast<t_editor_adventure_map const&>(m_map).get_obelisk_data(color);
 			unsigned number = 1;
 
 			m_has_custom_rewards[color] = data.has_custom_rewards();
@@ -1198,7 +1197,7 @@ namespace
 		delete_reward();
 	}
 
-	inline void t_obelisk_page::select_color(int color)
+	inline void t_obelisk_page::select_color(t_obelisk_color color)
 	{
 		int index;
 
@@ -1224,7 +1223,7 @@ namespace
 	VA(0x004ee740, 0x21c)
 	bool t_obelisk_page::validate(CPropertySheet& sheet)
 	{
-		for (int color = 0; color < k_obelisk_color_count; color++)
+		for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 		{
 			if (m_has_custom_rewards[color] && m_rewards[color].empty())
 			{
@@ -1259,12 +1258,12 @@ namespace
 
 		int selection = 0;
 
-		for (int i = 0; i < k_obelisk_color_count; i++)
+		for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 		{
-			int index = m_color_box.AddString(k_obelisk_color_names[i]->c_str());
+			int index = m_color_box.AddString(k_obelisk_color_names[color]->c_str());
 
-			m_color_box.SetItemData(index, i);
-			if (i == m_color)
+			m_color_box.SetItemData(index, color);
+			if (color == m_color)
 				selection = index;
 		}
 		m_color_box.SetCurSel(selection);
@@ -1420,7 +1419,7 @@ namespace
 			index = 0;
 			m_color_box.SetCurSel(0);
 		}
-		m_color = m_color_box.GetItemData(index);
+		m_color = static_cast<t_obelisk_color>(m_color_box.GetItemData(index));
 		show_color();
 	}
 

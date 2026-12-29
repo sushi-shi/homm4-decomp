@@ -57,8 +57,7 @@ public:
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 
 	void add_termination_listener(t_combat_termination_listener* listener);
-	// Whether the player at the other computer does not want to retreat, and has said so before
-	// anybody waited for the answer.
+	// Whether the player at the other computer has answered that the army does not retreat.
 	bool declined_retreat() const
 	{
 		return m_declined_retreat;

@@ -1448,7 +1448,7 @@ include/game/obstacle_brush_layer_map.h	4	0	the constructor and set_layer are re
 src/game/obstacle_brush_layer_map.cpp	1	0	-	95e4dbf0baa03a2753cf0b4d60778cd0440c36f0a69ca68f424a8c0c98df3c5b
 src/game/version.cpp	1	0	-	30e322037bf677fe4f6244da2e1524640ffa64894bed5ab0d29cddd56291ec15
 include/game/vector_set.h	15	0	-	aaebbc8403694515e9329c3a398c56b82efa0cdf4a4b2e5d672dbced62da0af2
-include/game/combat_window.h	12	0	names marked as guesses in the header stay so; nothing shows a better one	637d5f2ceafeaa8fb34fb1a35a46f680486e12b313f6fb6b234a6db6f9e62050
+include/game/combat_window.h	12	0	names marked as guesses in the header stay so; nothing shows a better one	b199c1693064ed150bec9c00f7b9051396092ce8de54b8a37003ebb55e37bd33
 src/game/combat_window.cpp	119	0	auto_arrange: living_count is never different from own_stacks, what it was for is not known	8bf07fabae7c5aa098257a5a1d1e5ec8a5c55d79b30cd8a23542c9c963566977
 include/game/combat_header_obstacle_data.h	0	0		7c84a2887d02703d927b7e7552c7abab8569a40837cf256c7021dc9acdbaf909
 include/game/combat_path.h	4	0		0d45b74a38120c9c547595286f4bdd54775a8a37d115723223db1e6182797782

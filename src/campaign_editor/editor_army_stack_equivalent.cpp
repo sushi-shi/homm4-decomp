@@ -12,7 +12,7 @@ namespace
 {
 	// Asks the second stack for its class, which must be that of the first.
 	template <class t_stack>
-	class t_second_equivalency_tester : public t_editor_army_stack_visitor
+	class t_second_equivalency_tester : private t_editor_army_stack_visitor
 	{
 	public:
 		t_second_equivalency_tester(t_stack const& first)
@@ -37,7 +37,7 @@ namespace
 	};
 
 	// Asks the first stack for its class.
-	class t_equivalency_tester : public t_editor_army_stack_visitor
+	class t_equivalency_tester : private t_editor_army_stack_visitor
 	{
 	public:
 		bool test(t_editor_army_stack const& first, t_editor_army_stack const& second)

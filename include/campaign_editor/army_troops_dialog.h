@@ -56,7 +56,7 @@ private:
 	t_army_troops_listbox_client& m_client;
 }; // SIZE(t_army_troops_listbox, 0x44)
 
-class t_army_troops_dialog : public CDialog, public t_army_troops_listbox_client
+class t_army_troops_dialog : public CDialog, private t_army_troops_listbox_client
 {
 public:
 	t_army_troops_dialog(t_army_troops_dialog_client* client, UINT id, CWnd* parent, t_editor_army_troops& troops,

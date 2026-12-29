@@ -11,25 +11,39 @@ addresses of code, data and imports. Resolve references out of the libraries
 against the editor's objects, the SDK and the import libraries. The local
 archives group sections by library. No original library member boundaries
 are assumed.
+
+What a member needs decides which objects of MFC and of the runtime LINK loads
+behind the Toolkit, and where. It looks for the names in their order in the
+member, so they stand here as Visual C++ would have written them (mentions).
+Functions that LINK dropped named more than the program shows. Their names
+are in toolkit-requests.tsv, each with what proves it.
 """
 from __future__ import annotations
 
 import hashlib
 import struct
+from bisect import bisect_right
 from collections import defaultdict
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from itertools import accumulate
 from pathlib import Path
 
 import capstone
 
 from homm4 import model
-from homm4.census import libraries, library_objects, rtti
+from homm4.census import libraries, library_objects, loading, rtti
 from homm4.compile import cc
 from homm4.core import coff, image, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.project import ROOT, find_ci, sources, toolchain
 from homm4.delink import targets
+
+
+REQUESTS = tables.RETAIL / "toolkit-requests.tsv"
+#: The compiler of the Toolkit by its number in the Rich header, C++ of Service Pack 3, and how many of its objects LINK met.
+COMPILER = 11, 8447
+OBJECTS = 48
 
 
 @dataclass(frozen=True)
@@ -39,6 +53,7 @@ class Part:
     start: int
     end: int
     alignment: int
+    once: str = ""              # the library function that has these bytes, too: LINK chooses one of the two
 
     def __contains__(self, address: int) -> bool:
         return self.start <= address < self.end
@@ -53,6 +68,8 @@ class Part:
             flags = 0xC0000040
         else:
             flags = 0x40000040
+        if self.once:
+            flags |= coff.COMDAT
         data = b"" if self.name == ".bss" else program.read(self.start, size)
         return coff.Section(self.name, flags | (self.alignment.bit_length() << 20), data, size)
 
@@ -61,11 +78,36 @@ def parts() -> list[Part]:
     spans = []
     for row in tsv.read(tables.RETAIL / "toolkit-sections.tsv"):
         span = Part(row["library"], row["section"], int(row["start"], 16), int(row["end"], 16), int(row["alignment"]))
-        if (span.start >= span.end or span.library not in ("toolkit", "foundation") or span.alignment not in (1, 4, 16)
+        if (span.start >= span.end or span.library not in ("toolkit", "foundation") or span.alignment not in (1, 4, 8, 16)
                 or span.start % span.alignment or any(p.start < span.end and span.start < p.end for p in spans)):
             raise SystemExit(f"[link] invalid or overlapping Stingray contribution at {span.start:#x}")
         spans.append(span)
     return spans
+
+
+def apart(spans: list[Part], program: Pe) -> list[Part]:
+    """`spans` with the functions that LINK chose between ours and a library's in sections of their own."""
+    size = {function.rva: function.size for function in tables.functions()}
+    for row in tsv.read(REQUESTS):
+        if row["kind"] in ("inline", "equal"):
+            at, name = int(row["at"], 16), row["name"]
+            index = next(index for index, part in enumerate(spans) if at in part)
+            whole, stop = spans[index], at + size[at]
+            pieces = [replace(whole, end=at), replace(whole, start=at, end=stop, once=name), replace(whole, start=stop)]
+            spans[index:index + 1] = [piece for piece in pieces if piece.start < piece.end]
+    return spans
+
+
+def twin(name: str) -> bytes:
+    """What the library's object says of the section of this function: its length, relocations, checksum, and how LINK chooses."""
+    for compiler, relative in libraries.archives():
+        for member, data in coff.members(toolchain(compiler) / relative):
+            if name.encode("latin-1") in data:
+                object_ = coff.Coff.parse(data, member)
+                for symbol in object_.symbols:
+                    if symbol.name == name and symbol.section > 0 and object_.sections[symbol.section - 1].once:
+                        return next(s.aux for s in object_.symbols if s.section == symbol.section and s.storage == coff.STATIC and s.aux)
+    raise SystemExit(f"[link] no library has {name} in a section of its own")
 
 
 def original() -> Pe:
@@ -161,7 +203,7 @@ def sdk(program: Pe, spans: list[Part]) -> tuple[set[str], dict[bytes, str], dic
     """
     sdk_names, constants, locations = set(), {}, defaultdict(set)
     zones = [(a, b) for lib, a, b in library_objects.zones(program.text.end) if lib == "nafxcw"]
-    placed = [p for p in libraries.placed(program, zones[0][0], zones[-1][1]) if not any(p.at in part for part in spans)]
+    placed = [p for p in loading.placed(program, zones[0][0], zones[-1][1]) if not any(p.at in part for part in spans)]
     for p in placed:
         for offset, _, name in p.section.parts:
             locations[p.at + offset].add(name)
@@ -195,6 +237,43 @@ def descriptor(program: Pe, types: rtti.Types, at: int) -> str:
         name = program.cstring(head).decode("latin-1")
         return f"?class{name}@{name}@@2UCRuntimeClass@@B"
     return ""
+
+
+def mentions(program: Pe, spans: list[Part], fixups: list[tuple[int, int, int]]) -> Iterator[tuple[int, int, int]]:
+    """(site, destination, function) in the order in which the compiler listed what its objects need.
+
+    Visual C++ writes the functions as they are defined, and behind each one the names that it is the first to use: the functions
+    of the virtual tables that it names, from the last slot to the first, then its own references, from the last to the first.
+    The names in a class record or a message map are taken where a function first refers to it. What only data and exception
+    handlers name comes last, as function 0.
+    """
+    inside = [part for part in spans if not part.name.startswith(".text")]
+    virtual = rtti.Types(program).tables
+    data = sorted({at for _, at, _ in fixups} | virtual.keys())
+    data = [at for at in data if any(at in part for part in inside)]
+    starts = [f.rva for f in tables.functions() if any(f.rva in part for part in spans)]
+    ends = {f.rva: f.rva + f.size for f in tables.functions()}
+    used, held, seen = defaultdict(dict), defaultdict(list), set()
+    for site, at, _ in fixups:
+        if any(site in part for part in inside):
+            if (place := bisect_right(data, site)) and data[place - 1] not in seen:
+                held[data[place - 1]].append((site, at))
+        elif (place := bisect_right(starts, site)) and site < ends[starts[place - 1]]:
+            used[starts[place - 1]].setdefault(at, site)
+
+    def follow(site: int, at: int, function: int) -> Iterator[tuple[int, int, int]]:
+        yield site, at, function
+        if at not in seen:
+            seen.add(at)
+            for inner in reversed(held[at]) if at in virtual else held[at]:
+                yield from follow(*inner, function)
+
+    for function in starts:
+        needs = [(site, at) for at, site in reversed(used[function].items())]
+        for site, at in sorted(needs, key=lambda need: need[1] not in virtual):
+            yield from follow(site, at, function)
+    for site, at, _ in fixups:
+        yield from follow(site, at, 0)
 
 
 def bindings(program: Pe, spans: list[Part], destinations: set[int], given: set[str],
@@ -242,25 +321,30 @@ def bindings(program: Pe, spans: list[Part], destinations: set[int], given: set[
             external[at] = name, 0
         else:
             raise SystemExit(f"[link] no public name for a Stingray reference to {at:#x}")
+    # LINK merged equal functions of several classes. The order of the objects says which one the Toolkit named.
+    external.update({int(row["at"], 16): (row["name"], 0) for row in tsv.read(REQUESTS) if row["kind"] == "folded"})
     return define, external
 
 
 # LINK scans Foundation before the first reference to it. Toolkit brings
 # in those references and more MFC and CRT members. On the next pass LINK
 # takes these members before Foundation. See library-zones.tsv.
+# objective_toolkit.h requests the two libraries in this order.
 LIBRARIES = ("foundation.lib", "toolkit.lib")
 
 
-def make(program: Pe) -> dict[str, coff.Coff]:
-    """One local member per library, plus the default library requests and aliases for outside folds."""
-    spans = parts()
-    objects = {name: coff.Coff() for name in LIBRARIES}
+def make(program: Pe) -> dict[str, list[coff.Coff]]:
+    """The members of the two libraries: one with all that the program has, and in the Toolkit's those that only count."""
+    spans = apart(parts(), program)
+    objects = {name: coff.Coff(symbols=coff.signature(COMPILER)) for name in LIBRARIES}
     owner = {}
     for part in spans:
         library = part.library + ".lib"
         obj = objects[library]
         obj.sections.append(part.section(program))
         owner[part] = library, len(obj.sections)
+        if part.once:                       # the name of the section comes first, the function behind it
+            obj.symbols.append(coff.Symbol(part.name, 0, len(obj.sections), 0, coff.STATIC, twin(part.once)[:18]))
 
     def address(rva: int) -> tuple[str, int, int]:
         for part in spans:
@@ -279,14 +363,20 @@ def make(program: Pe) -> dict[str, coff.Coff]:
         library, _, _ = address(dest)
         if library and library != address(site)[0] and not define.get(dest):
             define[dest] = {f"stingray_{dest:x}"}
+    for row in tsv.read(REQUESTS):
+        if row["kind"] in ("inline", "equal"):
+            define[at] = define.get(at := int(row["at"], 16), set()) | {row["name"] if row["kind"] == "inline" else f"stingray_{at:x}"}
 
-    directive = "".join(f' /DEFAULTLIB:"{name}"' for name in LIBRARIES).encode("ascii") + b" "
-    request = coff.Coff([coff.Section(".drectve", 0x00100A00, directive, len(directive))])
-    symbols: dict[tuple[str, int], coff.Symbol] = {}
+    symbols: dict[tuple[str, int | str], coff.Symbol] = {}
+    called = {int(row["at"], 16): row["name"] for row in tsv.read(REQUESTS) if row["kind"] == "site"}
 
-    def symbol(library: str, rva: int) -> coff.Symbol:
-        key = library, rva
+    def symbol(library: str, rva: int, site: int = 0) -> coff.Symbol:
+        key = library, called.get(site, rva)
         if key in symbols:
+            return symbols[key]
+        if site in called:
+            symbols[key] = coff.Symbol(called[site], 0, 0, coff.FUNCTION_TYPE, coff.EXTERNAL)
+            objects[library].symbols.append(symbols[key])
             return symbols[key]
         target, index, offset = address(rva)
         obj = objects[library]
@@ -306,20 +396,38 @@ def make(program: Pe) -> dict[str, coff.Coff]:
         symbols[key] = item
         return item
 
-    aliases = []
     for rva in sorted(define):
-        library, _, _ = address(rva)
-        if library:
+        if library := address(rva)[0]:
             symbol(library, rva)
-        else:
-            # LINK merged these overrides with existing functions outside
-            # both libraries. A weak alias refers to the surviving name.
-            name, _ = external[rva]
-            aliases.extend((other, len(request.symbols)) for other in sorted(define[rva]))
-            request.symbols.append(coff.Symbol(name, 0, 0, coff.FUNCTION_TYPE, coff.EXTERNAL))
-    # Auxiliary records occupy symbol indices, so append the aliases last.
-    for name, index in aliases:
-        request.symbols.append(coff.Symbol(name, 0, 0, 0, coff.WEAK, struct.pack("<II10x", index, coff.ALIAS)))
+    # The names that the libraries need, in their order. A request follows those of the function in front of it.
+    requests = defaultdict(list)
+    for row in tsv.read(REQUESTS):
+        if row["kind"] == "dropped":
+            requests[int(row["at"], 16)].append(row["name"])
+    last = 0
+    for site, dest, function in [*mentions(program, spans, fixups), (0, 0, 0)]:
+        if function != last:
+            for behind in sorted(at for at in requests if last <= at < (function or program.end)):
+                objects[address(behind)[0]].symbols.extend(
+                    coff.Symbol(name, 0, 0, 0, coff.EXTERNAL) for name in requests.pop(behind))
+            last = function
+        if site:
+            symbol(address(site)[0], dest, site)
+
+    # LINK merged these overrides with existing functions outside both libraries.
+    # A weak alias refers to the surviving name. Its auxiliary records occupy
+    # symbol indices, so the aliases come last.
+    aliases = []
+    toolkit = objects["toolkit.lib"]
+    for rva in sorted(define):
+        if not address(rva)[0]:
+            target = symbol("toolkit.lib", rva)
+            aliases.extend((other, target) for other in sorted(define[rva]))
+    places = dict(zip(map(id, toolkit.symbols), accumulate((1 + len(item.aux) // 18 for item in toolkit.symbols), initial=0)))
+    counted = [f"stingray_object_{number}" for number in range(len(LIBRARIES) + 1, OBJECTS + 1)]
+    toolkit.symbols.extend(coff.Symbol(name, 0, 0, 0, coff.EXTERNAL) for name in counted)
+    for name, target in aliases:
+        toolkit.symbols.append(coff.Symbol(name, 0, 0, 0, coff.WEAK, struct.pack("<II10x", places[id(target)], coff.ALIAS)))
 
     data = {part: bytearray(objects[lib].sections[index - 1].data) for part, (lib, index) in owner.items()}
     last = -4
@@ -331,23 +439,23 @@ def make(program: Pe) -> dict[str, coff.Coff]:
         if kind == coff.REL32 and dest in part:
             continue
         library, index = owner[part]
-        target = symbol(library, dest)
+        target = symbol(library, dest, site)
         offset = site - part.start
         struct.pack_into("<I", data[part], offset, external[dest][1] if dest in external else 0)
         objects[library].sections[index - 1].relocations.append(coff.Relocation(offset, target, kind))
     for part, (library, index) in owner.items():
         objects[library].sections[index - 1].data = bytes(data[part])
-    return objects | {"stingray.obj": request}
+    # Where one of the vendor's objects ends is not known. LINK met 48, so the others stand here with nothing but their mark.
+    empty = [coff.Coff(symbols=[*coff.signature(COMPILER), coff.Symbol(name, 0, -1, 0, coff.EXTERNAL)]) for name in counted]
+    return {"foundation.lib": [objects["foundation.lib"]], "toolkit.lib": [toolkit, *empty]}
 
 
-def write(folder: Path) -> str:
+def write(folder: Path) -> None:
     files = make(original())
     count = sections = 0
-    for name in LIBRARIES:
-        obj = files[name]
-        coff.archive(folder / name, [(Path(name).with_suffix(".obj").name, obj.write())])
-        count += sum(len(s.relocations) for s in obj.sections)
-        sections += len(obj.sections)
-    tsv.write_if_changed(folder / "stingray.obj", files["stingray.obj"].write())
+    for name, members in files.items():
+        stem = Path(name).stem
+        coff.archive(folder / name, [(f"{stem}{number or ''}.obj", obj.write()) for number, obj in enumerate(members)])
+        count += sum(len(s.relocations) for s in members[0].sections)
+        sections += len(members[0].sections)
     print(f"[link] Objective Toolkit and Foundation from the original editor, {sections} sections, {count:,} relocations")
-    return "stingray.obj"

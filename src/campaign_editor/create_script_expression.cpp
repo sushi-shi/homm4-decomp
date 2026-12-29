@@ -511,8 +511,23 @@ namespace
 		select_item(m_material_box, m_material);
 	}
 
+	// An expression without operands has nothing to edit.
+	//
+	// Evidence: the type information names this class as the base of the seven simple
+	// dialogs. They set their own table before the window is created, so a constructor
+	// of the base cannot create it. The function is a choice.
+	template <class t_expression>
+	class t_simple_expression_dialog_base : public t_expression_dialog<t_expression>
+	{
+	protected:
+		void create(CWnd* parent)
+		{
+			t_expression_dialog_base::create(IDD_SIMPLE_EXPRESSION, "", parent);
+		}
+	};
+
 	template <t_script_numeric_expression_type t_type>
-	class t_simple_numeric_expression_dialog : public t_expression_dialog<t_editor_script_numeric_expression>
+	class t_simple_numeric_expression_dialog : public t_simple_expression_dialog_base<t_editor_script_numeric_expression>
 	{
 		typedef t_editor_script_simple_numeric_expression<t_type> t_subtype;
 
@@ -520,13 +535,13 @@ namespace
 		t_simple_numeric_expression_dialog(CWnd* parent, t_script_context script_context,
 		                                   t_edit_script_context_info const& context)
 		{
-			create(IDD_SIMPLE_EXPRESSION, "", parent);
+			create(parent);
 		}
 		t_simple_numeric_expression_dialog(CWnd* parent, t_script_context script_context,
 		                                   t_edit_script_context_info const& context,
 		                                   t_subtype const& expression)
 		{
-			create(IDD_SIMPLE_EXPRESSION, "", parent);
+			create(parent);
 		}
 
 		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const
@@ -659,6 +674,9 @@ namespace
 		t_variable_name_edit              m_name_edit;
 	}; // SIZE(t_variable_dialog, 0xec)
 
+	// Evidence: LINK kept the default expressions of this object, 0x004b8ce0 and
+	// 0x004b9a50, although create_script_action stands in front and calls the same
+	// addresses. So the action dialogs have functions of their own with equal code.
 	template <class t_expression>
 	struct t_expression_traits;
 
@@ -701,6 +719,10 @@ namespace
 		static t_type default_type()
 		{
 			return k_script_numeric_literal;
+		}
+		static std::auto_ptr<t_editor_script_numeric_expression> default_expression()
+		{
+			return std::auto_ptr<t_editor_script_numeric_expression>(new t_editor_script_numeric_literal(0));
 		}
 		static char const* pane_name()
 		{
@@ -758,6 +780,11 @@ namespace
 		static t_type default_type()
 		{
 			return k_script_boolean_false;
+		}
+		static std::auto_ptr<t_editor_script_boolean_expression> default_expression()
+		{
+			return std::auto_ptr<t_editor_script_boolean_expression>(
+				new t_editor_script_simple_boolean_expression<k_script_boolean_false>);
 		}
 		static char const* pane_name()
 		{
@@ -835,8 +862,8 @@ namespace
 	public:
 		t_binary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context)
 			: m_script_context(script_context), m_context(context),
-			  m_left(t_editor_script_expression_traits<t_operand>::default_expression()),
-			  m_right(t_editor_script_expression_traits<t_operand>::default_expression())
+			  m_left(t_expression_traits<t_operand>::default_expression()),
+			  m_right(t_expression_traits<t_operand>::default_expression())
 		{
 		}
 		t_binary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context,
@@ -900,7 +927,7 @@ namespace
 	public:
 		t_unary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context)
 			: m_script_context(script_context), m_context(context),
-			  m_operand(t_editor_script_expression_traits<t_operand>::default_expression())
+			  m_operand(t_expression_traits<t_operand>::default_expression())
 		{
 		}
 		t_unary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context,
@@ -1520,7 +1547,7 @@ namespace
 	}
 
 	template <t_script_boolean_expression_type t_type>
-	class t_simple_boolean_expression_dialog : public t_expression_dialog<t_editor_script_boolean_expression>
+	class t_simple_boolean_expression_dialog : public t_simple_expression_dialog_base<t_editor_script_boolean_expression>
 	{
 		typedef t_editor_script_simple_boolean_expression<t_type> t_subtype;
 
@@ -1528,13 +1555,13 @@ namespace
 		t_simple_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
 		                                   t_edit_script_context_info const& context)
 		{
-			create(IDD_SIMPLE_EXPRESSION, "", parent);
+			create(parent);
 		}
 		t_simple_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
 		                                   t_edit_script_context_info const& context,
 		                                   t_subtype const& expression)
 		{
-			create(IDD_SIMPLE_EXPRESSION, "", parent);
+			create(parent);
 		}
 
 		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const

@@ -112,9 +112,9 @@ private:
 }; // SIZE(t_internal_edit_context, 0x74)
 
 class t_internal_edit_context::t_variable_enumerator
-	: public t_editor_script_variable_enumerator<t_internal_edit_context&>
-	, public t_editor_script_action_enumeration_client
-	, public t_editor_script_expression_enumeration_client
+	: private t_editor_script_variable_enumerator<t_internal_edit_context&>
+	, private t_editor_script_action_enumeration_client
+	, private t_editor_script_expression_enumeration_client
 {
 public:
 	t_variable_enumerator(t_internal_edit_context& context)
@@ -148,12 +148,16 @@ public:
 	t_impl(t_adv_object_listing_window_base& window);
 	~t_impl();
 
+	void           clear_drag_object();
+	void           clear_tool_tips();
+	t_screen_rect  compute_drag_rect() const;
 	void           draw(t_screen_rect const& rect);
 	void           draw_drag_image(CDC& dc, t_screen_point const& point);
 	void           draw_object(int index, CDC& dc, t_screen_point const& pos, bool is_selected);
 	void           edit_object(int index);
 	void           ensure_visible(int index);
 	t_screen_rect  get_client_rect() const;
+	DROPEFFECT     get_drop_effect(DWORD key_state) const;
 	t_screen_point get_grid_size(int width) const; // the columns and the rows in a window of this width
 	t_screen_rect  get_object_rect(int index) const;
 	int            hit_test(t_screen_point const& point) const; // -1 beside the pictures
@@ -161,53 +165,13 @@ public:
 	DROPEFFECT     on_drag_over(COleDataObject* data_object, DWORD key_state, CPoint point);
 	bool           on_drop(COleDataObject* data_object, DROPEFFECT effect, CPoint point);
 	void           on_v_scroll(UINT code, int new_pos);
+	void           redraw();
 	void           redraw_object(int index);
 	void           redraw_selection();
-	void           select_object(int index);
 	void           register_tool_tips();
+	void           select_object(int index);
 	void           update_scroll_bar();
-
-	// The part of the dragged picture that is inside of the window.
-	t_screen_rect get_drag_rect() const
-	{
-		t_screen_rect rect(-(m_window.get_image_size() / 2 + k_border_size), m_window.get_image_size() + k_border_size * 2);
-
-		rect += m_drag_point;
-		return intersection(rect, get_client_rect());
-	}
-	// What the user would get by dropping the object now.
-	DROPEFFECT get_drop_effect(DWORD key_state) const
-	{
-		if (!m_moves_by_default && !m_is_own_object)
-			return key_state & MK_SHIFT ? DROPEFFECT_MOVE : DROPEFFECT_COPY;
-		return key_state & MK_CONTROL ? DROPEFFECT_COPY : DROPEFFECT_MOVE;
-	}
-	void on_drag_leave()
-	{
-		if (m_dragged_object.get() == NULL)
-			return;
-
-		CRect rect(get_drag_rect());
-
-		m_dragged_object.reset();
-		m_drag_image.reset();
-		m_window.InvalidateRect(&rect, FALSE);
-		m_window.UpdateWindow();
-	}
-	void redraw()
-	{
-		draw(get_client_rect());
-		m_window.InvalidateRect(NULL, FALSE);
-	}
-
-	void update_tool_tips()
-	{
-		for (int i = m_first_tool; i < m_end_tool; i++)
-			m_tool_tips->DelTool(&m_window, i + 1);
-		m_end_tool = 0;
-		m_first_tool = 0;
-		register_tool_tips();
-	}
+	void           update_tool_tips();
 
 	enum t_scroll_direction
 	{
@@ -288,7 +252,6 @@ t_drop_target::t_drop_target(t_adv_object_listing_window_base::t_impl& window)
 	Register(&m_window.m_window);
 }
 
-
 VA(0x0041b540, 0x1f)
 DROPEFFECT t_drop_target::OnDragEnter(CWnd* pWnd, COleDataObject* pDataObject, DWORD dwKeyState, CPoint point)
 {
@@ -298,7 +261,7 @@ DROPEFFECT t_drop_target::OnDragEnter(CWnd* pWnd, COleDataObject* pDataObject, D
 VA(0x0041b560, 0x151)
 void t_drop_target::OnDragLeave(CWnd* pWnd)
 {
-	m_window.on_drag_leave();
+	m_window.clear_drag_object();
 }
 
 VA(0x0041b720, 0x1f)
@@ -316,25 +279,21 @@ BOOL t_drop_target::OnDrop(CWnd* pWnd, COleDataObject* pDataObject, DROPEFFECT d
 VA(0x0041b770, 0x12)
 void t_internal_edit_context::t_variable_enumerator::receive(t_editor_script_action const& action, t_script_context context)
 {
-	action.accept(*this);
+	t_editor_script_variable_enumerator<t_internal_edit_context&>::enumerate(action);
 }
 
 VA(0x0041b790, 0x26)
 void t_internal_edit_context::t_variable_enumerator::receive(t_editor_script_boolean_expression const& expression,
                                                              t_script_context                          context)
 {
-	t_editor_script_crawler& visitor = *this;
-
-	expression.accept(visitor);
+	t_editor_script_variable_enumerator<t_internal_edit_context&>::enumerate(expression);
 }
 
 VA(0x0041b7c0, 0x26)
 void t_internal_edit_context::t_variable_enumerator::receive(t_editor_script_numeric_expression const& expression,
                                                              t_script_context                          context)
 {
-	t_editor_script_crawler& visitor = *this;
-
-	expression.accept(visitor);
+	t_editor_script_variable_enumerator<t_internal_edit_context&>::enumerate(expression);
 }
 
 VA(0x0041b7f0, 0x187)
@@ -436,6 +395,41 @@ t_adv_object_listing_window_base::t_impl::t_impl(t_adv_object_listing_window_bas
 VA(0x0041c010, 0xb8)
 t_adv_object_listing_window_base::t_impl::~t_impl()
 {
+}
+
+void t_adv_object_listing_window_base::t_impl::clear_drag_object()
+{
+	if (m_dragged_object.get() == NULL)
+		return;
+
+	CRect rect(compute_drag_rect());
+
+	m_dragged_object.reset();
+	m_drag_image.reset();
+	m_window.InvalidateRect(&rect, FALSE);
+	m_window.UpdateWindow();
+}
+
+void t_adv_object_listing_window_base::t_impl::clear_tool_tips()
+{
+	for (int i = m_first_tool; i < m_end_tool; i++)
+		m_tool_tips->DelTool(&m_window, i + 1);
+	m_end_tool = 0;
+	m_first_tool = 0;
+}
+
+// The part of the dragged picture that is inside of the window.
+//
+// Evidence: the order in which LINK met the imports. GetClientRect stands behind the names of
+// OnDragLeave and in front of those of draw, CToolTipCtrl's object in front of CGdiObject's, so
+// ordinary functions that name them stand between the two, and LINK dropped them. The names of
+// these and of the other helpers without an address are ours.
+t_screen_rect t_adv_object_listing_window_base::t_impl::compute_drag_rect() const
+{
+	t_screen_rect rect(-(m_window.get_image_size() / 2 + k_border_size), m_window.get_image_size() + k_border_size * 2);
+
+	rect += m_drag_point;
+	return intersection(rect, get_client_rect());
 }
 
 // Evidence: we use a label for the shared exit that restores the bitmap after both loops.
@@ -631,6 +625,14 @@ t_screen_rect t_adv_object_listing_window_base::t_impl::get_client_rect() const
 	return to_screen_rect(rect);
 }
 
+// What the user would get by dropping the object now.
+DROPEFFECT t_adv_object_listing_window_base::t_impl::get_drop_effect(DWORD key_state) const
+{
+	if (!m_moves_by_default && !m_is_own_object)
+		return key_state & MK_SHIFT ? DROPEFFECT_MOVE : DROPEFFECT_COPY;
+	return key_state & MK_CONTROL ? DROPEFFECT_COPY : DROPEFFECT_MOVE;
+}
+
 // Evidence: draw and register_tool_tips keep both dimensions together in the frame. Writing
 // result.x with a conditional expression also preserves the calls in OnKeyDown.
 VA(0x0041d7d0, 0x8b)
@@ -717,7 +719,7 @@ DROPEFFECT t_adv_object_listing_window_base::t_impl::on_drag_enter(COleDataObjec
 	m_scroll_direction = k_scroll_none;
 	m_drag_point = t_screen_point(point.x, point.y);
 	m_is_own_object = is_own_object;
-	m_window.InvalidateRect(&CRect(get_drag_rect()), FALSE);
+	m_window.InvalidateRect(&CRect(compute_drag_rect()), FALSE);
 	m_window.UpdateWindow();
 	return get_drop_effect(key_state);
 }
@@ -730,11 +732,11 @@ DROPEFFECT t_adv_object_listing_window_base::t_impl::on_drag_over(COleDataObject
 
 	t_screen_point cell_size = m_window.get_cell_size();
 
-	CRect rect(get_drag_rect());
+	CRect rect(compute_drag_rect());
 
 	m_window.InvalidateRect(&rect, FALSE);
 	m_drag_point = t_screen_point(point.x, point.y);
-	rect = get_drag_rect();
+	rect = compute_drag_rect();
 	m_window.InvalidateRect(&rect, FALSE);
 	m_window.UpdateWindow();
 
@@ -799,7 +801,7 @@ bool t_adv_object_listing_window_base::t_impl::on_drop(COleDataObject* data_obje
 		m_window.insert_adv_object(index, std::auto_ptr<t_editor_adv_object>(object.release()));
 		select_object(index);
 	}
-	m_window.InvalidateRect(&CRect(get_drag_rect()), FALSE);
+	m_window.InvalidateRect(&CRect(compute_drag_rect()), FALSE);
 	m_window.UpdateWindow();
 	return true;
 }
@@ -885,6 +887,12 @@ void t_adv_object_listing_window_base::t_impl::on_v_scroll(UINT code, int new_po
 	update_tool_tips();
 }
 
+void t_adv_object_listing_window_base::t_impl::redraw()
+{
+	draw(get_client_rect());
+	m_window.InvalidateRect(NULL, FALSE);
+}
+
 VA(0x0041eac0, 0x19f)
 void t_adv_object_listing_window_base::t_impl::redraw_object(int index)
 {
@@ -904,21 +912,6 @@ void t_adv_object_listing_window_base::t_impl::redraw_selection()
 		redraw_object(m_selection);
 }
 
-void t_adv_object_listing_window_base::t_impl::select_object(int index)
-{
-	int old_selection = m_selection;
-
-	if (index == old_selection)
-		return;
-	m_selection = index;
-	if (m_selection != -1)
-		ensure_visible(m_selection);
-	if (old_selection != -1)
-		redraw_object(old_selection);
-	if (m_selection != -1)
-		redraw_object(m_selection);
-	m_window.UpdateWindow();
-}
 VA(0x0041ece0, 0x277)
 void t_adv_object_listing_window_base::t_impl::register_tool_tips()
 {
@@ -950,6 +943,22 @@ void t_adv_object_listing_window_base::t_impl::register_tool_tips()
 	m_end_tool = index;
 }
 
+void t_adv_object_listing_window_base::t_impl::select_object(int index)
+{
+	int old_selection = m_selection;
+
+	if (index == old_selection)
+		return;
+	m_selection = index;
+	if (m_selection != -1)
+		ensure_visible(m_selection);
+	if (old_selection != -1)
+		redraw_object(old_selection);
+	if (m_selection != -1)
+		redraw_object(m_selection);
+	m_window.UpdateWindow();
+}
+
 VA(0x0041ef60, 0x1bb)
 void t_adv_object_listing_window_base::t_impl::update_scroll_bar()
 {
@@ -971,6 +980,12 @@ void t_adv_object_listing_window_base::t_impl::update_scroll_bar()
 	info.nMin = 0;
 	info.nMax = num_rows - 1;
 	m_window.SetScrollInfo(SB_VERT, &info);
+}
+
+void t_adv_object_listing_window_base::t_impl::update_tool_tips()
+{
+	clear_tool_tips();
+	register_tool_tips();
 }
 
 BEGIN_MESSAGE_MAP(t_adv_object_listing_window_base, CWnd)
@@ -1193,7 +1208,7 @@ void t_adv_object_listing_window_base::OnPaint()
 			continue;
 		}
 
-		t_screen_rect drag_rect = impl.get_drag_rect();
+		t_screen_rect drag_rect = impl.compute_drag_rect();
 
 		if (!intersect(drag_rect, rect))
 		{

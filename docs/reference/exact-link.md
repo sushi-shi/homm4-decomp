@@ -44,7 +44,7 @@ always. Without any decision the image is the one of the stock link, byte for by
 
 | Kind | What is told | How | What has to be found to drop it |
 | --- | --- | --- | --- |
-| `fold` | which one of several equal functions stays, where LINK alone keeps another one | the section of the copy that the original kept gets 0xFFFF as its number of source lines, and the copy of LINK moves such a function in front of the others of its length when it has sorted its list | every function that LINK saw in the original and dropped: one more or fewer changes the choice everywhere ([objects by compiler](linked-objects.md)) |
+| `fold` | which one of several equal functions stays, where LINK alone keeps another one | the section of the copy that the original kept gets 0xFF00 as its number of source lines, and the copy of LINK moves such a function in front of the others of its length when it has sorted its list. Where [equal functions lead to equal ones](#functions-that-lead-to-equal-functions), 0xFFFF and the numbers below it give a whole order | every function that LINK saw in the original and dropped: one more or fewer changes the choice everywhere ([objects by compiler](linked-objects.md)) |
 | `checksum` | which equal adjustors become one | they get the address in the original as checksum: one place, one number. LINK merges only what has the same checksum, and that of an adjustor depends on the one behind it | the order of the adjustors in `adventure_ai`, `actor` and their neighbours, which follows from the keys of the classes ([the last step](../todos/last-step.md)) |
 | `text` | the order of the functions in an object | the sections of the object are written in another order, a function together with its exception parts; a row moves a block of functions that stand side by side in ours and in the original | in the source of the unit: where a function is defined, and where an inline one is needed first |
 | `data` | the order of strings, tables, type information and the records of `throw` | the same | mostly the same, since these follow the functions that need them; for type information the keys of the classes |
@@ -68,7 +68,7 @@ among equal functions stays told, as in Heroes III.
 The exact build of [the source branch](../tooling/clean-source.md) ends with this link, by the same code. What writes the copies
 of the objects, of the runtime's two libraries and of LINK is [homm4.core.exact_link](../../scripts/homm4/core/exact_link.py);
 `homm4 link --exact` calls it for `build/link/exact`, and the branch has the file as `tools/heroes4/exact_link.py`, called where its
-CMake build links the game. `homm4 clean` copies the four tables with the columns that the link reads. So a table made again here
+CMake build links the game. `homm4 clean` copies the four tables of the game with the columns that the link reads. So a table made again here
 is the branch's table after the next `homm4 clean`, and the two links cannot differ in what they tell LINK.
 
 Checked on 27 December 2026 with the objects of the exact link of that day: the branch's own step wrote the same 243 copies, the
@@ -76,7 +76,7 @@ same libraries and the same LINK, byte for byte, and a link through the branch's
 
 ## Its tables
 
-`config/exact` holds names and addresses, no code: `fold.tsv`, `checksum.tsv`, `order.tsv` and `mark.tsv`. All four are generated, and
+`config/exact` holds names and addresses, no code: `fold.tsv`, `checksum.tsv`, `order.tsv` and `mark.tsv`, and `turn.tsv` where it is needed. All are generated, and
 `homm4 link --exact --write` makes them again from the objects of the last build. It links once, and a second time only if the
 order inside some object is another one than before. Every change of a source can make a decision wrong. So the command says which
 ones are in doubt:
@@ -121,17 +121,31 @@ same two functions as in the original, and is not if it stands between others.
 
 LINK 6.00.8447 sorts the functions by length and number of relocations with the `qsort` of MSVCRT.DLL, and of what is equal in
 both the first one stays. That sort does not keep the order of equal entries. The copy sorts in the same way, with LINK's own
-comparison: where LINK calls `qsort` for this list, the copy calls 126 bytes of ours, which stand in a fourth section behind
-LINK's three. They call `qsort` as LINK does and then go through the list once: a function whose section has 0xFFFF lines changes
-places with the one in front of it as long as that one has no such number and LINK's comparison calls the two equal. So the
-marked ones come to stand in front of the others of their length, and every other order is the one of LINK's sort. Our objects have
-no line numbers; some of the runtime's do, so any other number counts as none. With the mark on no function the image is the one of
+comparison: where LINK calls `qsort` for this list, the copy calls 134 bytes of ours, which stand in a fourth section behind
+LINK's three. They call `qsort` as LINK does and then go through the list once: a function whose section has 0xFF00 lines or more
+changes places with the one in front of it as long as that one has a lower number and LINK's comparison calls the two equal. So the
+marked ones come to stand in front of the others of their length, the highest number first, and every other order is the one of
+LINK's sort. Our objects have no line numbers; some of the runtime's do, so a number below 0xFF00 counts as none. With the mark on no function the image is the one of
 the stock link.
 
 That is why the table is short. A choice without a row comes out as in `homm4 link`, so a row is needed only where the stock LINK
 keeps another copy than the original, and each row stands for itself: taking one out or putting one in changes no other choice.
 Until 26 December 2026 the copy had another comparison instead, which sorted a marked function in front of an unmarked one. That
 made the sort itself another one, a mark changed the choices of all functions of its length, and every choice needed its row.
+
+## Functions that lead to equal functions
+
+`jmp a` and `jmp b` are equal once LINK has made one function of `a` and `b`. LINK goes through its sorted list twice, and a function
+takes in the later ones that are equal to it at that moment. So in a chain of such functions the order of the list decides how many
+of them become one, and a mark on the copy that stays is not enough. The model of this, [`homm4.build.turns`](../../scripts/homm4/build/turns.py),
+gives the same groups as LINK in both programs (29 December 2026): 3,796 functions of the editor and 5,260 of the game were merged.
+It also knows that a function which leads to a static of its object is equal to nothing.
+
+The editor has one case: the destructors of the 72 and 74 classes behind the names of the cut scenes, where each jumps to the ninth
+one behind it. In the original two levels of the pictures became one and eight of the voices, in ours the voices stopped after
+three levels and the unit was 0xe0 longer. `turn.tsv` holds the 13 functions that go in front of all others there, in their order.
+`link --exact --write` looks for such an order when the groups are not the original's, and leaves out every function that is not needed.
+Like the rows of `fold` it goes away when LINK sees the list of the original.
 
 ## Which rows the table needs
 

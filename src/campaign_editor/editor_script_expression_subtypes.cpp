@@ -26,7 +26,7 @@
 namespace
 {
 	template <t_script_numeric_expression_type t_type>
-	class t_numeric_expression_subtype_factory : public t_editor_script_numeric_expression_factory
+	class t_numeric_expression_subtype_factory : private t_editor_script_numeric_expression_factory
 	{
 	public:
 		t_numeric_expression_subtype_factory();
@@ -68,7 +68,7 @@ namespace
 	t_numeric_expression_subtype_factory<k_script_numeric_creatures_in_army> g_numeric_factories;
 
 	template <t_script_boolean_expression_type t_type>
-	class t_boolean_expression_subtype_factory : public t_editor_script_boolean_expression_factory
+	class t_boolean_expression_subtype_factory : private t_editor_script_boolean_expression_factory
 	{
 	public:
 		t_boolean_expression_subtype_factory();
@@ -256,6 +256,12 @@ std::string get_description(t_editor_script_boolean_expression const& expression
 	t_table::const_iterator entry = table.find(expression.get_type());
 
 	return *entry->second;
+}
+
+VA(0x005a9620, 0x19)
+std::string get_description(t_editor_script_boolean_variable const& expression)
+{
+	return quote(expression.get_name());
 }
 
 VA(0x005a9640, 0x3e)
@@ -461,6 +467,12 @@ std::string get_description(t_editor_script_numeric_expression const& expression
 	return bracket(*table.find(expression.get_type())->second);
 }
 
+// Evidence: LINK made one function of this and the one for a Boolean variable.
+std::string get_description(t_editor_script_numeric_variable const& expression)
+{
+	return quote(expression.get_name());
+}
+
 VA(0x005ab400, 0x23)
 std::string get_description(t_editor_script_numeric_literal const& expression)
 {
@@ -578,17 +590,6 @@ std::string get_description(
 {
 	return bracket(replace_keywords(k_script_player_number_description_fmt_str,
 	                                "%target", get_target_name(expression.get_target())));
-}
-
-std::string get_description(t_editor_script_numeric_variable const& expression)
-{
-	return quote(expression.get_name());
-}
-
-VA(0x005a9620, 0x19)
-std::string get_description(t_editor_script_boolean_variable const& expression)
-{
-	return quote(expression.get_name());
 }
 
 VA(0x005ac840, 0x21)

@@ -52,6 +52,8 @@ public:
 	t_about_box();
 
 protected:
+	virtual void DoDataExchange(CDataExchange* pDX);
+
 	DECLARE_MESSAGE_MAP()
 
 private:
@@ -60,10 +62,17 @@ private:
 
 } // namespace
 
-inline t_about_box::t_about_box()
+t_about_box::t_about_box()
 {
 	create_dialog_template(IDD_ABOUTBOX, "about_box", m_template);
 	InitModalIndirect(m_template.get());
+}
+
+// Evidence: the table leads to 0x4326e0, where LINK keeps empty functions that are not
+// inline. That of CWnd is inline and stands at 0x428460.
+void t_about_box::DoDataExchange(CDataExchange* pDX)
+{
+	CDialog::DoDataExchange(pDX);
 }
 
 BEGIN_MESSAGE_MAP(t_about_box, CDialog)
@@ -79,29 +88,6 @@ CString load_resource_string(UINT id)
 
 	result.LoadString(id);
 	return result;
-}
-
-inline void show_fatal_error(char const* text)
-{
-	CString message = load_resource_string(IDS_FATAL_ERROR);
-
-	if (*text != '\0')
-	{
-		message += "\n\n";
-		message += text;
-	}
-	AfxMessageBox(message, MB_ICONSTOP);
-}
-
-// Called inside the MFC exception handlers. Rethrow if there is no message.
-inline void show_fatal_error(CException* error)
-{
-	char text[k_error_message_size];
-
-	if (!error->GetErrorMessage(text, sizeof(text)))
-		throw;
-	error->Delete();
-	show_fatal_error(text);
 }
 
 // MFC's operator new throws a CMemoryException, the game's code expects the exception of the
@@ -258,7 +244,30 @@ void t_splash_window::OnPaint()
 namespace
 {
 
-inline bool contains_game(std::string const& directory)
+void show_fatal_error(char const* text)
+{
+	CString message = load_resource_string(IDS_FATAL_ERROR);
+
+	if (*text != '\0')
+	{
+		message += "\n\n";
+		message += text;
+	}
+	AfxMessageBox(message, MB_ICONSTOP);
+}
+
+// Called inside the MFC exception handlers. Rethrow if there is no message.
+void show_fatal_error(CException* error)
+{
+	char text[k_error_message_size];
+
+	if (!error->GetErrorMessage(text, sizeof(text)))
+		throw;
+	error->Delete();
+	show_fatal_error(text);
+}
+
+bool contains_game(std::string const& directory)
 {
 	WIN32_FIND_DATA find_data;
 	HANDLE          file = FindFirstFile((directory + "data\\heroes4.h4r").c_str(), &find_data);
@@ -335,6 +344,16 @@ void load_resources(std::string const& directory, std::string const& data_direct
 	}
 }
 
+void register_adv_object_clipboard_format() // throw( std::runtime_error )
+{
+	UINT format = RegisterClipboardFormat("Heroes of Might and Magic IV Campaign Editor adventure object clipboard format");
+
+	if (format == 0)
+		throw std::runtime_error(k_failed_to_register_clipboard_format_str);
+	t_map_window::set_adv_object_clipboard_format(format);
+	t_adv_object_listing_window_base::set_clipboard_format(format);
+}
+
 // Evidence: the text is an array of its own, not the empty literal that the other functions share.
 DATA_AT(0x007236d8) static char const k_no_dialog_texts_message[] = "";
 
@@ -370,16 +389,6 @@ VA(0x00471950, 0x20)
 inline std::string get_data_directory(std::string const& directory)
 {
 	return directory + "data\\";
-}
-
-inline void register_adv_object_clipboard_format() // throw( std::runtime_error )
-{
-	UINT format = RegisterClipboardFormat("Heroes of Might and Magic IV Campaign Editor adventure object clipboard format");
-
-	if (format == 0)
-		throw std::runtime_error(k_failed_to_register_clipboard_format_str);
-	t_map_window::set_adv_object_clipboard_format(format);
-	t_adv_object_listing_window_base::set_clipboard_format(format);
 }
 
 } // namespace

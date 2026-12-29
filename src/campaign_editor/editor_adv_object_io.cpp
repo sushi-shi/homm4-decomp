@@ -30,7 +30,7 @@ enum t_adv_object_kind
 namespace
 {
 	// Writes what read_editor_adv_object must know to make the object.
-	class t_editor_adv_object_writer : public t_editor_adv_object_visitor
+	class t_editor_adv_object_writer : private t_editor_adv_object_visitor
 	{
 	public:
 		virtual bool visit(t_editor_army const& object);

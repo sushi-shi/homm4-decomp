@@ -49,7 +49,7 @@ namespace
 		return count;
 	}
 
-	class t_general_page : public CPropertyPage, public t_army_troops_dialog_client
+	class t_general_page : public CPropertyPage, private t_army_troops_dialog_client
 	{
 	public:
 		t_general_page(t_general_page_parent_sheet& parent_sheet, t_editor_army& object,
@@ -241,7 +241,7 @@ namespace
 
 	typedef t_complex_scriptable_properties_events_page<t_editor_abstract_scriptable_army> t_events_page;
 
-	class t_army_properties_sheet : public CPropertySheet, public t_general_page_parent_sheet
+	class t_army_properties_sheet : public CPropertySheet, private t_general_page_parent_sheet
 	{
 	public:
 		t_army_properties_sheet(CWnd* parent, t_editor_army& object, t_edit_adv_object_context const& context);

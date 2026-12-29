@@ -1054,11 +1054,15 @@ namespace
 	};
 
 	template <class t_client>
-	class t_hero_name_enumerator : public t_editor_hero_name_enumeration_client
+	class t_hero_name_enumerator : private t_editor_hero_name_enumeration_client
 	{
 	public:
 		t_hero_name_enumerator(t_client client);
 
+		void enumerate(t_editor_hero_holder const& holder)
+		{
+			holder.enumerate_hero_names(*this);
+		}
 		virtual void receive(std::string const& name);
 
 	private:
@@ -1078,11 +1082,15 @@ namespace
 	}
 
 	template <class t_client>
-	class t_triggerable_event_name_enumerator : public t_editor_triggerable_event_name_enumeration_client
+	class t_triggerable_event_name_enumerator : private t_editor_triggerable_event_name_enumeration_client
 	{
 	public:
 		t_triggerable_event_name_enumerator(t_client client);
 
+		void enumerate(t_editor_scriptable_object const& object)
+		{
+			object.enumerate_triggerable_event_names(*this);
+		}
 		virtual void receive(std::string const& name);
 
 	private:
@@ -1102,13 +1110,18 @@ namespace
 	}
 
 	template <class t_client>
-	class t_object_script_variable_enumerator : public t_editor_script_variable_enumerator<t_client>,
-												public t_editor_script_action_enumeration_client,
-												public t_editor_script_expression_enumeration_client
+	class t_object_script_variable_enumerator : private t_editor_script_variable_enumerator<t_client>,
+												private t_editor_script_action_enumeration_client,
+												private t_editor_script_expression_enumeration_client
 	{
 	public:
 		t_object_script_variable_enumerator(t_client client);
 
+		void enumerate(t_editor_scriptable_object const& object)
+		{
+			object.enumerate_script_actions(*this);
+			object.enumerate_script_expressions(*this);
+		}
 		virtual void receive(t_editor_script_boolean_expression const& expression, t_script_context context);
 		virtual void receive(t_editor_script_numeric_expression const& expression, t_script_context context);
 		virtual void receive(t_editor_script_action const& action, t_script_context context);
@@ -1123,46 +1136,19 @@ namespace
 	template <class t_client>
 	void t_object_script_variable_enumerator<t_client>::receive(t_editor_script_boolean_expression const& expression, t_script_context context)
 	{
-		t_editor_script_crawler& visitor = *this;
-
-		expression.accept(visitor);
+		t_editor_script_variable_enumerator<t_client>::enumerate(expression);
 	}
 
 	template <class t_client>
 	void t_object_script_variable_enumerator<t_client>::receive(t_editor_script_numeric_expression const& expression, t_script_context context)
 	{
-		t_editor_script_crawler& visitor = *this;
-
-		expression.accept(visitor);
+		t_editor_script_variable_enumerator<t_client>::enumerate(expression);
 	}
 
 	template <class t_client>
 	void t_object_script_variable_enumerator<t_client>::receive(t_editor_script_action const& action, t_script_context context)
 	{
-		t_editor_script_crawler& visitor = *this;
-
-		action.accept(visitor);
-	}
-
-	template <class t_client>
-	inline void enumerate_hero_names(t_hero_name_enumerator<t_client>& enumerator, t_editor_hero_holder const& holder)
-	{
-		holder.enumerate_hero_names(enumerator);
-	}
-
-	template <class t_client>
-	inline void enumerate_triggerable_event_names(t_triggerable_event_name_enumerator<t_client>& enumerator,
-	                                              t_editor_scriptable_object const&              object)
-	{
-		object.enumerate_triggerable_event_names(enumerator);
-	}
-
-	template <class t_client>
-	inline void enumerate_script_variables(t_object_script_variable_enumerator<t_client>& enumerator,
-	                                       t_editor_scriptable_object const&              object)
-	{
-		object.enumerate_script_actions(enumerator);
-		object.enumerate_script_expressions(enumerator);
+		t_editor_script_variable_enumerator<t_client>::enumerate(action);
 	}
 
 	template <class t_event, class t_client>
@@ -1173,7 +1159,7 @@ namespace
 		std::vector<t_event>::const_iterator end = events.end();
 
 		for (event = events.begin(); event != end; ++event)
-			event->get_script().accept(enumerator);
+			enumerator.enumerate(event->get_script());
 	}
 
 	template <class t_event>
@@ -1297,7 +1283,7 @@ void t_editor_adventure_map_impl::on_adding_object(int id)
 	t_editor_hero_holder const* hero_holder = dynamic_cast<t_editor_hero_holder const*>(&object);
 
 	if (hero_holder != NULL)
-		enumerate_hero_names(t_hero_name_enumerator<t_hero_name_inserter>(*this), *hero_holder);
+		t_hero_name_enumerator<t_hero_name_inserter>(*this).enumerate(*hero_holder);
 
 	t_editor_town_base const* town = dynamic_cast<t_editor_town_base const*>(&object);
 
@@ -1308,8 +1294,8 @@ void t_editor_adventure_map_impl::on_adding_object(int id)
 
 	if (scriptable != NULL)
 	{
-		enumerate_script_variables(t_object_script_variable_enumerator<t_script_variable_name_inserter>(*this), *scriptable);
-		enumerate_triggerable_event_names(t_triggerable_event_name_enumerator<t_triggerable_event_name_inserter>(*this), *scriptable);
+		t_object_script_variable_enumerator<t_script_variable_name_inserter>(*this).enumerate(*scriptable);
+		t_triggerable_event_name_enumerator<t_triggerable_event_name_inserter>(*this).enumerate(*scriptable);
 	}
 
 	t_editor_deletion_marker const* marker = dynamic_cast<t_editor_deletion_marker const*>(&object);
@@ -1332,8 +1318,8 @@ void t_editor_adventure_map_impl::on_removing_object(int id)
 
 	if (scriptable != NULL)
 	{
-		enumerate_triggerable_event_names(t_triggerable_event_name_enumerator<t_triggerable_event_name_eraser>(*this), *scriptable);
-		enumerate_script_variables(t_object_script_variable_enumerator<t_script_variable_name_eraser>(*this), *scriptable);
+		t_triggerable_event_name_enumerator<t_triggerable_event_name_eraser>(*this).enumerate(*scriptable);
+		t_object_script_variable_enumerator<t_script_variable_name_eraser>(*this).enumerate(*scriptable);
 	}
 
 	t_editor_town_base const* town = dynamic_cast<t_editor_town_base const*>(&object);
@@ -1344,7 +1330,7 @@ void t_editor_adventure_map_impl::on_removing_object(int id)
 	t_editor_hero_holder const* hero_holder = dynamic_cast<t_editor_hero_holder const*>(&object);
 
 	if (hero_holder != NULL)
-		enumerate_hero_names(t_hero_name_enumerator<t_hero_name_eraser>(*this), *hero_holder);
+		t_hero_name_enumerator<t_hero_name_eraser>(*this).enumerate(*hero_holder);
 
 	t_editor_abstract_playable_adv_object const* playable = dynamic_cast<t_editor_abstract_playable_adv_object const*>(&object);
 

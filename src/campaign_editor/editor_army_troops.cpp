@@ -27,7 +27,7 @@ namespace
 		k_stack_type_hero
 	};
 
-	class t_stack_writer : public t_editor_army_stack_visitor
+	class t_stack_writer : private t_editor_army_stack_visitor
 	{
 	public:
 		virtual void visit(t_editor_creature_stack const& stack);

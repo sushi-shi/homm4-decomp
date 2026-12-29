@@ -148,6 +148,30 @@ namespace
 		return table;
 	}
 
+	// The dialog in the resources of the program, or NULL.
+	//
+	// Evidence: LINK met the three names of the resource functions in front of those of to_wide and
+	// to_narrow, so an ordinary function in front of these two names them. The constructor at
+	// 0x004d7180 has its body, where each failure jumps to the same throw. Its name is ours.
+	BYTE const* load_dialog(UINT id)
+	{
+		HINSTANCE instance = AfxGetResourceHandle();
+
+		if (instance == NULL)
+			return NULL;
+
+		HRSRC resource = FindResource(instance, MAKEINTRESOURCE(id), RT_DIALOG);
+
+		if (resource == NULL)
+			return NULL;
+
+		HGLOBAL global = LoadResource(instance, resource);
+
+		if (global == NULL)
+			return NULL;
+		return static_cast<BYTE const*>(LockResource(global));
+	}
+
 	// Reads a string of 16-bit characters that ends with a zero.
 	VA(0x004d6450, 0xf8)
 	std::wstring read_string(BYTE const*& ptr)
@@ -347,30 +371,6 @@ struct t_dialog_template_data::t_impl
 	std::wstring                       m_font_name;
 	std::vector<t_shared_ptr<t_item> > m_items;
 };
-
-// The dialog in the resources of the program, or NULL.
-//
-// Chosen for the match, not proven: the load_dialog helper.
-//
-// Evidence: in 0x004d7180 each failure jumps to the same throw in the constructor.
-static BYTE const* load_dialog(UINT id)
-{
-	HINSTANCE instance = AfxGetResourceHandle();
-
-	if (instance == NULL)
-		return NULL;
-
-	HRSRC resource = FindResource(instance, MAKEINTRESOURCE(id), RT_DIALOG);
-
-	if (resource == NULL)
-		return NULL;
-
-	HGLOBAL global = LoadResource(instance, resource);
-
-	if (global == NULL)
-		return NULL;
-	return static_cast<BYTE const*>(LockResource(global));
-}
 
 VA(0x004d7180, 0x427)
 t_dialog_template_data::t_dialog_template_data(UINT id)

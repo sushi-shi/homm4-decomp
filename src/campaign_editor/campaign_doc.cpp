@@ -62,7 +62,7 @@ namespace
 	t_external_string const k_gathering_storm_required_error("gathering_storm_required_error");
 	t_external_string const k_x2_required_error("x2_required_error");
 
-	class t_army_stack_alignment_getter : public t_editor_army_stack_visitor
+	class t_army_stack_alignment_getter : private t_editor_army_stack_visitor
 	{
 	public:
 		virtual void visit(t_editor_creature_stack const& stack);
@@ -387,7 +387,7 @@ namespace
 		return replace_keywords(k_failed_to_import_text_fmt_str, "%file_name", file_name);
 	}
 
-	class t_campaign_doc_body_creater : public t_editor_campaign_visitor
+	class t_campaign_doc_body_creater : private t_editor_campaign_visitor
 	{
 	public:
 		t_campaign_doc_body_creater(t_campaign_doc& document)
@@ -578,7 +578,7 @@ namespace
 		return campaign;
 	}
 
-	class t_campaign_saver : public t_editor_campaign_visitor
+	class t_campaign_saver : private t_editor_campaign_visitor
 	{
 	public:
 		t_campaign_saver(std::streambuf& stream, std::string const& name)
@@ -586,6 +586,10 @@ namespace
 		{
 		}
 
+		void save(t_editor_campaign& campaign)
+		{
+			campaign.accept(*this);
+		}
 		virtual void visit(t_editor_multi_scenario_campaign& campaign);
 		virtual void visit(t_editor_single_scenario_campaign& campaign);
 
@@ -624,7 +628,7 @@ namespace
 			stream << int(k_file_version);
 			t_campaign_saver saver(stream, name);
 
-			campaign.accept(saver);
+			saver.save(campaign);
 		}
 		catch (t_streambuf_write_failure const&)
 		{

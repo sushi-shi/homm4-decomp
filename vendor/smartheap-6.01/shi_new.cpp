@@ -1,11 +1,22 @@
-/* What operator new calls. The maker's name of this file is not known. */
-#include "shi.h"
-
+/*
+ * What operator new calls. The maker's name of this file is not known.
+ *
+ * With SHI_MFC it is the object of a library for programs with MFC, which LINK searches in front of haw32m.lib: it throws MFC's
+ * exception, and MFC's two handlers and the mark of the linker for operator new stand beside it.
+ */
 #ifdef SHI_MFC
-void __stdcall AfxThrowMemoryException();
+#include <afxwin.h>
+#include <afxstat_.h>
 #endif
 
+#include "shi.h"
+
 typedef void (__cdecl* t_new_handler)(void);
+
+#ifdef SHI_MFC
+/* The program's own files name it as they name SmartHeap_malloc. */
+extern "C" int SmartHeap_new = 1;
+#endif
 
 DATA_AT(0x00ad30cc)
 t_new_handler _new_handler = 0;
@@ -40,3 +51,20 @@ void* __cdecl shi_New(unsigned long size, unsigned int flags, t_pool* pool)
 		}
 	}
 }
+
+#ifdef SHI_MFC
+int AFX_CDECL AfxNewHandler(size_t)
+{
+	AfxThrowMemoryException();
+	return 0;
+}
+
+_PNH AFXAPI AfxSetNewHandler(_PNH handler)
+{
+	AFX_MODULE_THREAD_STATE* state = AfxGetModuleThreadState();
+	_PNH previous = state->m_pfnNewHandler;
+
+	state->m_pfnNewHandler = handler;
+	return previous;
+}
+#endif

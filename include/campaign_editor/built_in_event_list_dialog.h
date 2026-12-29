@@ -43,23 +43,32 @@ template <int t_count>
 class t_built_in_event_list_dialog : public t_built_in_event_list_dialog_base
 {
 public:
-	t_built_in_event_list_dialog(t_edit_script_context_info const& context, t_editor_ownable_built_in_event* events)
-		: t_built_in_event_list_dialog_base(context), m_events(events)
-	{
-	}
+	t_built_in_event_list_dialog(t_edit_script_context_info const& context, t_editor_ownable_built_in_event* events);
 
 protected:
-	virtual t_editor_ownable_built_in_event& get_event(int index)
-	{
-		return m_events[index];
-	}
-	virtual int get_event_count() const
-	{
-		return t_count;
-	}
+	virtual t_editor_ownable_built_in_event& get_event(int index);
+	virtual int get_event_count() const;
 
 private:
 	t_editor_ownable_built_in_event* m_events;
 }; // SIZE(t_built_in_event_list_dialog, 0xdc)
+
+template <int t_count>
+t_built_in_event_list_dialog<t_count>::t_built_in_event_list_dialog(t_edit_script_context_info const& context, t_editor_ownable_built_in_event* events)
+	: t_built_in_event_list_dialog_base(context), m_events(events)
+{
+}
+
+template <int t_count>
+t_editor_ownable_built_in_event& t_built_in_event_list_dialog<t_count>::get_event(int index)
+{
+	return m_events[index];
+}
+
+template <int t_count>
+int t_built_in_event_list_dialog<t_count>::get_event_count() const
+{
+	return t_count;
+}
 
 #endif

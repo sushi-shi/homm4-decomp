@@ -88,57 +88,75 @@ namespace
 	class t_index_notification
 	{
 	public:
-		t_index_notification(int index)
-			: m_index(index)
-		{
-		}
+		t_index_notification(int index);
 
-		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
-		{
-			(viewer.*k_function)(palette, m_index);
-		}
+		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const;
 
 	private:
 		int m_index;
 	};
 
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int)>
+	t_index_notification<k_function>::t_index_notification(int index)
+		: m_index(index)
+	{
+	}
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int)>
+	void t_index_notification<k_function>::operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
+	{
+		(viewer.*k_function)(palette, m_index);
+	}
+
 	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int, int)>
 	class t_move_notification
 	{
 	public:
-		t_move_notification(int old_index, int new_index)
-			: m_old_index(old_index),
-			  m_new_index(new_index)
-		{
-		}
+		t_move_notification(int old_index, int new_index);
 
-		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
-		{
-			(viewer.*k_function)(palette, m_old_index, m_new_index);
-		}
+		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const;
 
 	private:
 		int m_old_index;
 		int m_new_index;
 	};
 
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int, int)>
+	t_move_notification<k_function>::t_move_notification(int old_index, int new_index)
+		: m_old_index(old_index),
+		  m_new_index(new_index)
+	{
+	}
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int, int)>
+	void t_move_notification<k_function>::operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
+	{
+		(viewer.*k_function)(palette, m_old_index, m_new_index);
+	}
+
 	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, t_editor_adv_object&)>
 	class t_object_notification
 	{
 	public:
-		t_object_notification(t_editor_adv_object& object)
-			: m_object(object)
-		{
-		}
+		t_object_notification(t_editor_adv_object& object);
 
-		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
-		{
-			(viewer.*k_function)(palette, m_object);
-		}
+		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const;
 
 	private:
 		t_editor_adv_object& m_object;
 	};
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, t_editor_adv_object&)>
+	t_object_notification<k_function>::t_object_notification(t_editor_adv_object& object)
+		: m_object(object)
+	{
+	}
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, t_editor_adv_object&)>
+	void t_object_notification<k_function>::operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
+	{
+		(viewer.*k_function)(palette, m_object);
+	}
 
 	// The viewers may come and go while they are told, so this walks through a copy of the set.
 	template <class t_function>

@@ -30,20 +30,20 @@ namespace
 	int const k_weight_text_capacity = 100;
 
 	t_screen_point const k_weight_size(60, 10);
+}
 
-	// The thumbnails ask for their objects when they are made.
-	VA(0x00605d50, 0x5)
-	void get_object(t_obstacle_paint_brush_layer_entry const& entry, t_editor_adv_object const*& object)
-	{
-		object = entry.get_object();
-	}
+// The thumbnails ask for their objects when they are made.
+VA(0x00605d50, 0x5)
+static void get_object(t_obstacle_paint_brush_layer_entry const& entry, t_editor_adv_object const*& object)
+{
+	object = entry.get_object();
+}
 
-	// Adds to the menu of an obstacle what only this window has.
-	VA(0x00606fe0, 0x38)
-	void add_menu_items(CMenu* menu)
-	{
-		menu->AppendMenu(MF_STRING, ID_CHANGE_WEIGHT, k_context_menu_weight_str.c_str());
-	}
+// Adds to the menu of an obstacle what only this window has.
+VA(0x00606fe0, 0x38)
+static void add_menu_items(CMenu* menu)
+{
+	menu->AppendMenu(MF_STRING, ID_CHANGE_WEIGHT, k_context_menu_weight_str.c_str());
 }
 
 class t_obstacle_brush_layer_window::t_impl

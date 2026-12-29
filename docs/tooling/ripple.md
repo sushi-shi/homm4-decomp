@@ -25,11 +25,12 @@ repaired there: correct it on decomp and run the full sequence.
 decomp --export--> source --merge--> engine --merge--> new-world
 ```
 
-`new-world` is the game for Linux and the browser. It has one build with a
-modern compiler, without Visual C++ 6.0 and Wine, and keeps the feel and the
-rules of the original rather than its last digits. The engine branch keeps
-both compilers, so that a change can be compared with the original there
-before it goes on.
+`new-world` is the game and the campaign editor for Linux and the browser. It
+has one build with a modern compiler, without Visual C++ 6.0 and Wine, and
+keeps the feel and the rules of the original rather than its last digits. Of
+the original editor it takes the files that know maps and leaves the window of
+MFC (its `docs/porting.md`). The engine branch keeps both compilers, so that a
+change can be compared with the original there before it goes on.
 [config/branches.toml](../../config/branches.toml) defines each step. The
 [ripple skill](../../.agents/skills/ripple/SKILL.md) covers the publication
 procedure.
@@ -74,7 +75,8 @@ file the command must write and its digest; `needs` names a path the tree
 must have for the check to apply (the C++17 build of the engine needs
 `cmake/clang-cl.cmake`, which arrives with that build). A check runs as from
 a fresh shell: only `HOME`, `USER`, the locale, `TERM`, `TZ`, Nix's own
-variables and `CMAKE_BUILD_PARALLEL_LEVEL` pass through, and `PATH` without
+variables, `CMAKE_BUILD_PARALLEL_LEVEL` and `HOMM4_DATA` (an installed game,
+which the tests of `new-world` read if it is named) pass through, and `PATH` without
 its `/nix/store` entries, so the build shell's toolchain, Wine prefix and
 compiler variables cannot stand in for the flake's.
 
@@ -85,7 +87,9 @@ compiler variables cannot stand in for the flake's.
 | decomp -> source | `nix run . -- campaign_editor.exe` | so does that of the campaign editor, with nothing of the game's executable |
 | decomp -> source | `nix run .#exact -- campaign_editor.exe` writes `campaign_editor.exe` with the digest of the original | the exact build gives the original editor, byte for byte. It fails, and the export with it, until `homm4 --image editor link --exact` does |
 | source -> engine | `nix run . -- heroes4.exe` | the engine builds with Visual C++ 6.0 |
+| source -> engine | `nix run . -- campaign_editor.exe` | so does its campaign editor, which only that compiler builds: Objective Toolkit is compiled code of Visual C++ 6.0 |
 | source -> engine | `nix run .#cxx17 -- heroes4.exe`, once the branch has it | and as C++17 |
+| engine -> new-world | `nix run .` | the game and the campaign editor build for Linux and pass their tests; those that open maps run only with `HOMM4_DATA` |
 
 ## status
 

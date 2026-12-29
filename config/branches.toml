@@ -27,7 +27,7 @@ about = "Generated C++ of the game and its campaign editor that reproduces the o
 
 [branch.engine]
 ref = "engine-complete-3.0"
-about = "Small C++ improvements and optional bug fixes. Keep Complete behavior, bugs and file formats by default. Bytes may change."
+about = "Small C++ improvements and optional bug fixes of the game and its campaign editor. Keep Complete behavior, bugs and file formats by default. Bytes may change."
 
 [branch.new-world]
 ref = "new-world"
@@ -71,11 +71,16 @@ kind = "merge"
 # The engine names its integers by size (docs/integer-types.md there).
 merge_with = "tools/fixed_ints.py"
 
-# Check that the game still builds as the engine evolves. Only the generated
-# source above must reproduce the original game link.
+# Check that both programs still build as the engine evolves. Only the
+# generated source above must reproduce the original links.
 [[edge.check]]
 name = "engine build"
 run = ["nix", "run", ".", "--", "{exe:retail}"]
+
+[[edge.check]]
+name = "engine build of the campaign editor"
+run = ["nix", "run", ".", "--", "{exe:editor-3_0}"]
+needs = "src/campaign_editor"
 
 [[edge.check]]
 name = "C++17 build"
@@ -86,7 +91,8 @@ needs = "cmake/clang-cl.cmake"
 from = "engine"
 to = "new-world"
 kind = "merge"
-# That branch is standard C++20 (docs/porting.md there).
+# That branch is standard C++20 (docs/porting.md there). Of the campaign editor
+# it takes the part that names no MFC, for an editor of its own.
 merge_with = "tools/standard_cxx.py"
 
 [[edge.check]]

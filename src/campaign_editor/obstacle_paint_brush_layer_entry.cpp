@@ -11,20 +11,20 @@ namespace
 
 VA(0x0060d360, 0x5b)
 t_obstacle_paint_brush_layer_entry::t_obstacle_paint_brush_layer_entry(std::auto_ptr<t_editor_adv_object> object,
-                                                                       int                                frequency)
-	: m_object(object), m_frequency(frequency)
+                                                                       int                                weight)
+	: m_object(object), m_weight(weight)
 {
 }
 
 VA(0x0060d3c0, 0x12)
-t_obstacle_paint_brush_layer_entry::t_obstacle_paint_brush_layer_entry(int frequency)
-	: m_frequency(frequency)
+t_obstacle_paint_brush_layer_entry::t_obstacle_paint_brush_layer_entry(int weight)
+	: m_weight(weight)
 {
 }
 
 VA(0x0060d3e0, 0x2e)
 t_obstacle_paint_brush_layer_entry::t_obstacle_paint_brush_layer_entry(t_obstacle_paint_brush_layer_entry const& other)
-	: m_object(copy_object(other)), m_frequency(other.m_frequency)
+	: m_object(copy_object(other)), m_weight(other.m_weight)
 {
 }
 
@@ -42,7 +42,7 @@ t_obstacle_paint_brush_layer_entry&
 t_obstacle_paint_brush_layer_entry::operator=(t_obstacle_paint_brush_layer_entry const& other)
 {
 	m_object.swap(t_owned_ptr<t_editor_adv_object>(copy_object(other)));
-	m_frequency = other.m_frequency;
+	m_weight = other.m_weight;
 	return *this;
 }
 
@@ -66,7 +66,7 @@ bool t_obstacle_paint_brush_layer_entry::read(std::streambuf& stream, unsigned s
 	m_object.reset(read_editor_adv_object(stream, source, object_version, accepted_changes).release());
 	if (m_object.get() == NULL)
 		return false;
-	m_frequency = get<int>(stream);
+	m_weight = get<int>(stream);
 	return true;
 }
 
@@ -81,6 +81,6 @@ bool t_obstacle_paint_brush_layer_entry::write(std::streambuf& stream) const
 {
 	if (!write_editor_adv_object(stream, *m_object))
 		return false;
-	put(stream, m_frequency);
+	put(stream, m_weight);
 	return true;
 }

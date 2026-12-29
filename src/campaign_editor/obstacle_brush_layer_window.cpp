@@ -128,7 +128,7 @@ t_abstract_bitmap<unsigned short> const& t_obstacle_brush_layer_window::t_impl::
 		t_dc_selection<CBitmap> image_selection(dc, &image);
 		char                    text[k_weight_text_capacity];
 
-		sprintf(text, "%d", get_layer().get_entry(index).get_frequency());
+		sprintf(text, "%d", get_layer().get_entry(index).get_weight());
 
 		CFont font;
 
@@ -247,12 +247,12 @@ void t_obstacle_brush_layer_window::t_impl::on_change_weight()
 		return;
 
 	t_obstacle_paint_brush_layer_entry& entry = m_layer.get_entry(index);
-	int                                 weight = entry.get_frequency();
+	int                                 weight = entry.get_weight();
 	std::string title = replace_keywords(k_enter_weight_title, "%object", entry.get_object()->get_name());
 
-	if (enter_number(&m_window, weight, title, k_enter_weight_text, 1, INT_MAX) && weight != entry.get_frequency())
+	if (enter_number(&m_window, weight, title, k_enter_weight_text, 1, INT_MAX) && weight != entry.get_weight())
 	{
-		entry.set_frequency(weight);
+		entry.set_weight(weight);
 		m_pictures[index] = NULL;
 		m_selected_pictures[index] = NULL;
 		m_window.redraw();

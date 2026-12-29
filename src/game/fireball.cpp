@@ -372,7 +372,7 @@ void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> 
 	t_combat_creature_list::iterator                              iterator;
 	t_combat_creature_list::iterator                              list_end;
 	t_ranged_result                                               result;
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	start = caster->get_missile_offset();
 	cell = start >> 4;
@@ -483,7 +483,7 @@ VA(0x00717e70, 0x300)
 void t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model> model, t_map_point_2d position, bool mirrored)
 {
 	t_counted_ptr<t_combat_actor> actor;
-	t_combat_action_message       message(*m_caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message       message(*m_caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_prewalk, k_direction_northeast);
 	if (!actor->has_action(k_combat_actor_action_prewalk, k_direction_northeast))
@@ -535,7 +535,7 @@ VA(0x007183e0, 0x166)
 bool t_fireball::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
 {
 	int                     damage = target->modify_spell_damage(caster, power, m_spell);
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	target->add_damage(damage, caster, false, false, message);
 	target->check_flinch(message);
@@ -723,7 +723,7 @@ void t_armageddon::execute(t_combat_creature& target)
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
 	t_map_point_2d                   position;
-	t_combat_action_message          message(target, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message          message(target, get_action_text(false), k_combat_action_message_priority_normal);
 
 	m_releaser.display_action_message(message);
 	for (; iterator != end; iterator++)
@@ -883,7 +883,7 @@ VA(0x00719900, 0x127)
 bool t_cloud_of_confusion::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
                                    bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	return m_battlefield.cast_spell(*caster, *target, k_spell_confusion, message, power);
 }
@@ -952,7 +952,7 @@ bool t_choking_gas::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_p
 	if (!m_battlefield.check_resistance(*caster, *target, m_spell))
 		return false;
 
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*target, m_spell, message);
 	target->set_animation(k_combat_actor_action_flinch, message);

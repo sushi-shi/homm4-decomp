@@ -74,7 +74,7 @@ VA(0x00714b50, 0x15e)
 bool t_fire_ring::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
                           bool mirrored)
 {
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 	int                     damage = target->modify_spell_damage(caster, power, m_spell);
 
 	target->add_damage(damage, caster, false, false, message);
@@ -134,7 +134,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 	int                                    circumference = static_cast<int>(radius * k_pi * 2.0);
 	int                                    count = circumference / actor->get_footprint_size() >> 4;
 	t_map_point_2d                         position;
-	t_combat_action_message                message(target, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message                message(target, get_action_text(false), k_combat_action_message_priority_normal);
 	t_counted_ptr<t_spell_actor_animation> animation;
 
 	for (int i = 0; i < count; i++)
@@ -165,7 +165,7 @@ void t_fire_ring::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, 
 	t_counted_ptr<t_combat_actor>          actor;
 	t_cached_ptr<t_combat_actor_model>     model;
 	t_map_point_2d                         position;
-	t_combat_action_message                message(*target, get_action_text(true), k_combat_action_message_priority_2);
+	t_combat_action_message                message(*target, get_action_text(true), k_combat_action_message_priority_normal);
 	t_counted_ptr<t_spell_actor_animation> animation;
 
 	model = s_fire_ring_cache.get(m_battlefield.get_model_scale());

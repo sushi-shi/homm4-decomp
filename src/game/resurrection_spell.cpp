@@ -110,7 +110,7 @@ bool t_resurrection_spell::can_cast(t_screen_point const& point) const
 VA(0x00804020, 0x11f)
 void t_resurrection_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
 {
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*target, m_spell, message);
 	if (target->get_number() == 0)
@@ -386,7 +386,7 @@ VA(0x008058f0, 0x503)
 void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
 {
 	t_battlefield&          battlefield = m_battlefield;
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	battlefield.start_animation(*target, m_spell, message);
 
@@ -641,7 +641,7 @@ void t_acid::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_map_point_3d                                                start;
 	t_combat_action_message                                       message(*m_caster, get_action_text(false),
-	                                                                      k_combat_action_message_priority_2);
+	                                                                      k_combat_action_message_priority_normal);
 
 	start = m_caster->get_spell_origin();
 	handler = add_3rd_argument(bound_handler(*this, &t_acid::potion_impact), false);
@@ -685,7 +685,7 @@ t_combat_creature_list t_acid::get_targets(t_screen_point const& point) const
 VA(0x008070c0, 0x1ef)
 void t_acid::potion_impact(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, bool mirrored)
 {
-	t_combat_action_message message(*attacker, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*attacker, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	m_battlefield.start_animation(*m_target, m_spell, message);
 	if (m_target->get_number() == 0)
@@ -827,7 +827,7 @@ void t_sacrifice::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int p
 {
 	t_handler_1<t_window*>  handler;
 	int                     number = m_target->get_number();
-	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	// Evidence: the debug build has an assertion here that compares two counted pointers of
 	// the spell; that it is these two is a guess.

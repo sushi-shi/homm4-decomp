@@ -267,7 +267,7 @@ void t_quicksand_spell::execute(t_combat_creature& caster)
 	t_counted_ptr<t_quicksand>         quicksand;
 	t_counted_ptr<t_quicksand_creator> animation;
 	t_battlefield&                     battlefield = m_battlefield;
-	t_combat_action_message            message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message            message(*m_caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	pay_cost();
 	play_sound();

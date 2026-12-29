@@ -210,7 +210,7 @@ namespace
 				t_spell_ai_importance_map& spells = type == k_artifact_parchment ? m_parchments : m_scrolls;
 				bool                       has_free_spell = false;
 
-				for (t_spell spell = t_spell(0); !has_free_spell && spell != k_spell_count; spell = t_spell(spell + 1))
+				for (t_spell spell = t_spell(0); !has_free_spell && spell != k_spell_count; enum_incr(spell))
 				{
 					if (spell_is(spell, k_spell_property_teachable) && spells.find(spell) == spells.end())
 						has_free_spell = true;
@@ -263,7 +263,7 @@ namespace
 					allowed_spells.set();
 					for (t_spell_ai_importance_map::iterator used = spells.begin(); used != spells.end(); used++)
 						allowed_spells.reset(used->first);
-					for (t_spell spell = t_spell(0); spell < k_spell_count; spell = t_spell(spell + 1))
+					for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 					{
 						if (!spell_is(spell, k_spell_property_teachable))
 							allowed_spells.reset(spell);
@@ -2890,10 +2890,8 @@ namespace
 
 		t_editor_adventure_map::t_spell_set const& allowed_spells = m_map.get_allowed_spells();
 
-		for (int i = 0; i < k_spell_count; i++)
+		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 		{
-			t_spell spell = static_cast<t_spell>(i);
-
 			if (spell_is(spell, k_spell_property_teachable))
 			{
 				std::string name = get_spell_name(spell);

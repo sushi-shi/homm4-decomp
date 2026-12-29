@@ -2,11 +2,11 @@
 //
 // Evidence: the names of the functions are ours, but for those that stand for one of MFC.
 //
-// The two bad_cast constructors in this object, at 0x005d05f0 and 0x005d17d0, belong to the
-// global class. Only <typeinfo.h> has it. It shares its guard with <typeinfo>, which <string>
-// reads, so the first of the two counts and <typeinfo.h> was read before stdafx.h. No other unit
-// has the class. Which header brought it is not known: one of the toolkit's, which we lack,
-// would be the likely one.
+// Evidence: the two bad_cast constructors in this object, at 0x005d05f0 and 0x005d17d0, belong
+// to the global class. Only <typeinfo.h> has it. It shares its guard with <typeinfo>, which
+// <string> reads, so the first of the two counts and <typeinfo.h> was read before stdafx.h. No
+// other unit has the class. Which header brought it is not known: one of the toolkit's, which we
+// lack, would be the likely one.
 #include <typeinfo.h>
 
 #include "stdafx.h"
@@ -73,6 +73,11 @@ UINT const k_adv_object_palettes_id = 0xe807;
 
 UINT const k_status_bar_indicators[] = {ID_SEPARATOR, ID_SEPARATOR, ID_SEPARATOR, ID_SEPARATOR};
 
+// The panes behind the one for the messages: where the mouse stands, and the level that is shown.
+int const k_row_pane = 1;
+int const k_column_pane = 2;
+int const k_level_pane = 3;
+
 UINT const k_second_expansion_commands[] = {ID_TOOLS_FOREST_MOUNTAIN_TOOL, ID_EDIT_FIND_PREVIOUS,
                                             ID_EDIT_FIND_OBJECT_TYPE, ID_EDIT_FIND_NEXT};
 
@@ -83,7 +88,7 @@ char const k_last_layout_version_key[] = "last_layout_version";
 char const k_bar_state_key[] = "bar_state";
 
 // The buttons of the toolbar that are boxes.
-SECButtonInfo const k_button_infos[] = {
+SECBtnMapEntry const k_button_infos[] = {
     {RUNTIME_CLASS(SECComboBtn), ID_TOOLS_PLAYER, 0x30000000, IDC_CHOICE_PLAYER, CBS_DROPDOWNLIST | WS_VSCROLL,
      150, 40, 450, 0},
     {RUNTIME_CLASS(SECComboBtn), ID_EDIT_FIND_OBJECT_TYPE, 0x30000000, IDC_FIND_OBJECT_TYPE,
@@ -172,10 +177,10 @@ t_main_frame::t_main_frame(UINT id, std::string const& directory)
 {
 	fill_object_names();
 	m_owned_tool_bar_manager.reset(new SECToolBarManager(this));
-	m_tool_bar_manager = m_owned_tool_bar_manager.get();
+	m_pControlBarManager = m_owned_tool_bar_manager.get();
 	m_owned_menu_bar.reset(new SECMDIMenuBar);
-	m_menu_bar = m_owned_menu_bar.get();
-	set_menu_bar_options(TRUE, TRUE);
+	m_pMenuBar = m_owned_menu_bar.get();
+	EnableBmpMenus(TRUE, TRUE);
 	if (!LoadFrame(id, WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, NULL, NULL))
 		throw t_constructor_failure<t_main_frame>("");
 	t_map_window::add_static_state_viewer(this);
@@ -192,14 +197,13 @@ void t_main_frame::fill_object_names()
 {
 	std::set<std::string> names;
 
-	for (int i = 0; i < k_adv_object_type_count; i++)
+	for (t_adv_object_type type = t_adv_object_type(0); type < k_adv_object_type_count; enum_incr(type))
 	{
-		t_adv_object_type                   type = static_cast<t_adv_object_type>(i);
 		t_adv_object_type_properties const& properties = get_adv_object_type_properties(type);
 
 		if (!properties.has_subtypes())
 		{
-			t_qualified_adv_object_type qualified_type(type, 0, 0);
+			t_qualified_adv_object_type qualified_type(type);
 
 			names.insert(get_name(qualified_type));
 		}
@@ -211,7 +215,7 @@ void t_main_frame::fill_object_names()
 
 				if (!subtype_properties.has_subtypes())
 				{
-					t_qualified_adv_object_type qualified_type(type, major_subtype, 0);
+					t_qualified_adv_object_type qualified_type(type, major_subtype);
 
 					names.insert(get_name(qualified_type));
 				}
@@ -263,8 +267,8 @@ inline void t_main_frame::remove_second_expansion_buttons()
 		{
 			int index;
 
-			while ((index = bar->find_button(k_second_expansion_commands[i])) >= 0)
-				bar->remove_button(index);
+			while ((index = bar->CommandToIndex(k_second_expansion_commands[i])) >= 0)
+				bar->RemoveButton(index);
 		}
 	}
 }
@@ -282,14 +286,14 @@ int t_main_frame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	try
 	{
 		m_is_minimized = IsIconic() != 0;
-		m_owned_tool_bar_manager->set_button_infos(k_button_infos);
-		if (!m_owned_tool_bar_manager->load_pictures(IDR_MAINFRAME, IDR_MAINFRAME))
+		m_owned_tool_bar_manager->SetButtonMap(k_button_infos);
+		if (!m_owned_tool_bar_manager->LoadToolBarResource(IDR_MAINFRAME, IDR_MAINFRAME))
 			return -1;
 
 		UINT* ids;
 
-		m_owned_tool_bar_manager->define_tool_bar(AFX_IDW_TOOLBAR, CString(k_standard_toolbar_str.c_str()), IDR_MAINFRAME,
-		                                          m_num_tool_bar_ids, ids);
+		m_owned_tool_bar_manager->DefineDefaultToolBar(AFX_IDW_TOOLBAR, CString(k_standard_toolbar_str.c_str()),
+		                                               IDR_MAINFRAME, m_num_tool_bar_ids, ids);
 		if (get_installed_expansion() < k_winds_of_war)
 		{
 			UINT i = 0;
@@ -312,7 +316,7 @@ int t_main_frame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 			}
 		}
 		m_tool_bar_ids.reset(ids);
-		m_owned_tool_bar_manager->set_look(1, 0x300);
+		m_owned_tool_bar_manager->EnableCoolLook();
 		m_status_bar.reset(new SECStatusBar);
 		if (!m_status_bar->Create(this))
 			return -1;
@@ -321,17 +325,17 @@ int t_main_frame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		m_pFloatingFrameClass = RUNTIME_CLASS(t_mini_dock_frame_window);
 		m_dock_bar_class = RUNTIME_CLASS(t_dock_bar);
 		EnableDocking(CBRS_ALIGN_ANY);
-		SECToolBarManager::add_menus(m_owned_tool_bar_manager.get(), 2, IDR_MAINFRAME, IDR_CAMPAIGN);
-		m_owned_tool_bar_manager->create_tool_bars();
+		m_owned_tool_bar_manager->SetMenuInfo(2, IDR_MAINFRAME, IDR_CAMPAIGN);
+		m_owned_tool_bar_manager->SetDefaultDockState();
 		m_find_start_id = -1;
 		load_obstacle_brushes();
 		m_mini_map_window.reset(new t_mini_map_window(this, k_mini_map_id, *this));
 		m_mini_map_window->EnableDocking(CBRS_ALIGN_ANY);
-		dock_control_bar(m_mini_map_window.get(), AFX_IDW_DOCKBAR_LEFT, 0, 0, 1.0f, 150);
+		DockControlBarEx(m_mini_map_window.get(), AFX_IDW_DOCKBAR_LEFT);
 		create_tool_options();
 		create_adv_object_palettes();
 		set_pane_sizes();
-		show_tabs(TRUE);
+		SetWorkbookMode();
 		load_layout();
 		if (get_installed_expansion() < k_winds_of_war)
 			remove_second_expansion_buttons();
@@ -374,7 +378,7 @@ void t_main_frame::create_adv_object_palettes()
 	window->SetParent(m_adv_object_palette_frame.get());
 	m_adv_object_palette_frame->set_client(window);
 	m_adv_object_palette_frame->EnableDocking(CBRS_ALIGN_LEFT | CBRS_ALIGN_RIGHT);
-	dock_control_bar(m_adv_object_palette_frame.get(), AFX_IDW_DOCKBAR_RIGHT, 0, 0, 1.0f, 245);
+	DockControlBarEx(m_adv_object_palette_frame.get(), AFX_IDW_DOCKBAR_RIGHT, 0, 0, 1.0f, 245);
 }
 
 VA(0x005cca10, 0x274)
@@ -390,7 +394,7 @@ void t_main_frame::load_obstacle_brushes()
 			if (file.open(k_current_obstacle_brush_file_name.c_str(), std::ios::in | std::ios::binary) != NULL
 			    || file.open(k_default_obstacle_brush_file_name.c_str(), std::ios::in | std::ios::binary) != NULL)
 			{
-				t_inflate_filter             stream(file, 3);
+				t_inflate_filter             stream(file);
 				t_adv_object_type_change_set accepted_changes;
 
 				if (!g_obstacle_paint_brushes.read(stream, k_adv_object_source_brush, accepted_changes))
@@ -436,18 +440,16 @@ inline std::bitset<k_map_window_mode_count> const& get_modes_with_options()
 VA(0x005ccc90, 0x79f)
 void t_main_frame::create_tool_options()
 {
-	t_map_window::set_terrain_type(static_cast<t_terrain_type>(1), 0);
-	t_map_window::set_road_type(static_cast<t_road_type>(0));
-	t_map_window::set_rock_terrain_type(static_cast<t_rock_terrain_type>(0));
+	t_map_window::set_terrain_type(k_terrain_grass, 0);
+	t_map_window::set_road_type(k_road_none);
+	t_map_window::set_rock_terrain_type(k_rock_none);
 	t_map_window::set_brush_size(1);
 	t_map_window::set_elevation_brush_size(1);
 	t_map_window::set_max_elevation_distance(1);
 	m_eraser_tool_options = new t_eraser_tool_options_dialog(this, *this, 1);
-	m_terrain_tool_options =
-	    new t_terrain_tool_options_dialog(this, *this, static_cast<t_terrain_type>(1), 0, 1);
-	m_road_tool_options = new t_road_tool_options_dialog(this, *this, static_cast<t_road_type>(0), 1);
-	m_rock_terrain_tool_options =
-	    new t_rock_terrain_tool_options_dialog(this, *this, static_cast<t_rock_terrain_type>(0), 1);
+	m_terrain_tool_options = new t_terrain_tool_options_dialog(this, *this, k_terrain_grass, 0, 1);
+	m_road_tool_options = new t_road_tool_options_dialog(this, *this, k_road_none, 1);
+	m_rock_terrain_tool_options = new t_rock_terrain_tool_options_dialog(this, *this, k_rock_none, 1);
 	m_elevation_tool_options = new t_elevation_tool_options_dialog(this, *this, 1, 1);
 	m_obstacle_tool_options = new t_obstacle_tool_options_dialog(this);
 
@@ -480,7 +482,7 @@ void t_main_frame::create_tool_options()
 	else
 		m_tool_options_frame->ShowWindow(SW_HIDE);
 	m_tool_options_frame->EnableDocking(CBRS_ALIGN_ANY);
-	dock_control_bar(m_tool_options_frame.get(), AFX_IDW_DOCKBAR_LEFT, 1, 0, 1.0f, 150);
+	DockControlBarEx(m_tool_options_frame.get(), AFX_IDW_DOCKBAR_LEFT, 1);
 }
 
 // Makes the type of that name the one that is looked for.
@@ -589,15 +591,15 @@ void t_main_frame::set_pane_sizes()
 	t_dc_selection<CFont> font(dc, m_status_bar->GetFont());
 	int                   char_width = get_average_char_width(dc);
 
-	m_status_bar->SetPaneInfo(1, 0, 0,
+	m_status_bar->SetPaneInfo(k_row_pane, ID_SEPARATOR, SBPS_NORMAL,
 	                          get_text_width(dc, k_row_coordinate_label_str) + char_width * 5);
-	m_status_bar->SetPaneText(1, k_row_coordinate_label_str.c_str());
-	m_status_bar->SetPaneInfo(2, 0, 0,
+	m_status_bar->SetPaneText(k_row_pane, k_row_coordinate_label_str.c_str());
+	m_status_bar->SetPaneInfo(k_column_pane, ID_SEPARATOR, SBPS_NORMAL,
 	                          get_text_width(dc, k_column_coordinate_label_str) + char_width * 5);
-	m_status_bar->SetPaneText(2, k_column_coordinate_label_str.c_str());
-	m_status_bar->SetPaneInfo(3, 0, 0,
+	m_status_bar->SetPaneText(k_column_pane, k_column_coordinate_label_str.c_str());
+	m_status_bar->SetPaneInfo(k_level_pane, ID_SEPARATOR, SBPS_NORMAL,
 	                          get_text_width(dc, k_level_coordinate_label_str) + char_width * 3);
-	m_status_bar->SetPaneText(3, k_level_coordinate_label_str.c_str());
+	m_status_bar->SetPaneText(k_level_pane, k_level_coordinate_label_str.c_str());
 }
 
 VA(0x005cda70, 0x27)
@@ -615,13 +617,13 @@ void t_main_frame::on_customize()
 	SECToolBarSheet sheet;
 	SECToolBarsPage tool_bars_page;
 
-	tool_bars_page.set_manager(m_owned_tool_bar_manager.get());
+	tool_bars_page.SetManager(m_owned_tool_bar_manager.get());
 	sheet.AddPage(&tool_bars_page);
 
 	SECToolBarCmdPage commands_page;
 
-	commands_page.set_manager(m_owned_tool_bar_manager.get());
-	commands_page.add_group(k_standard_button_group_name_str.c_str(), m_num_tool_bar_ids, m_tool_bar_ids.get());
+	commands_page.SetManager(m_owned_tool_bar_manager.get());
+	commands_page.DefineBtnGroup(k_standard_button_group_name_str.c_str(), m_num_tool_bar_ids, m_tool_bar_ids.get());
 	commands_page.add_menu_group(k_menu_group_name_str.c_str());
 	sheet.AddPage(&commands_page);
 
@@ -707,7 +709,7 @@ void t_main_frame::save_layout()
 		is_shown = true;
 		ShowControlBar(m_tool_options_frame.get(), TRUE, FALSE);
 	}
-	save_bar_state(k_bar_state_key);
+	SaveBarState(k_bar_state_key);
 	if (is_shown)
 		ShowControlBar(m_tool_options_frame.get(), FALSE, FALSE);
 }
@@ -733,7 +735,7 @@ void t_main_frame::load_layout()
 	UINT last_layout_version = g_app.GetProfileInt(k_layout_key, k_last_layout_version_key, 0);
 
 	if (last_layout_version >= k_winds_of_war || get_installed_expansion() < k_winds_of_war)
-		load_bar_state(k_bar_state_key);
+		LoadBarState(k_bar_state_key);
 }
 
 VA(0x005ce3e0, 0x1e)
@@ -810,13 +812,13 @@ void t_main_frame::set_find_index(int index)
 
 	while ((bar = get_next_tool_bar(m_listControlBars, position)) != NULL)
 	{
-		int count = bar->get_button_count();
+		int count = bar->GetBtnCount();
 
 		for (int i = 0; i < count; i++)
 		{
 			SECStdBtn* button = bar->get_button(i);
 
-			if (button->m_id == ID_EDIT_FIND_OBJECT_TYPE)
+			if (button->m_nID == ID_EDIT_FIND_OBJECT_TYPE)
 			{
 				SECComboBtn* box = dynamic_cast<SECComboBtn*>(button);
 
@@ -1136,10 +1138,10 @@ void t_main_frame::on_mouse_at(t_campaign_view& view, t_map_point_2d const& poin
 	std::string text = k_row_coordinate_label_str;
 
 	text += format_string("%i", point.row + 1);
-	m_status_bar->SetPaneText(1, text.c_str());
+	m_status_bar->SetPaneText(k_row_pane, text.c_str());
 	text = k_column_coordinate_label_str;
 	text += format_string("%i", point.column + 1);
-	m_status_bar->SetPaneText(2, text.c_str());
+	m_status_bar->SetPaneText(k_column_pane, text.c_str());
 }
 
 VA(0x005cef40, 0x79)
@@ -1148,8 +1150,8 @@ void t_main_frame::on_mouse_left(t_campaign_view& view)
 	if (&view == m_mouse_view)
 	{
 		m_mouse_view = NULL;
-		m_status_bar->SetPaneText(1, k_row_coordinate_label_str.c_str());
-		m_status_bar->SetPaneText(2, k_column_coordinate_label_str.c_str());
+		m_status_bar->SetPaneText(k_row_pane, k_row_coordinate_label_str.c_str());
+		m_status_bar->SetPaneText(k_column_pane, k_column_coordinate_label_str.c_str());
 	}
 }
 
@@ -1160,7 +1162,7 @@ void t_main_frame::show_map(t_campaign_view& view, int map_id)
 	std::string text = k_level_coordinate_label_str;
 
 	text += format_string("%i", level + 1);
-	m_status_bar->SetPaneText(3, text.c_str());
+	m_status_bar->SetPaneText(k_level_pane, text.c_str());
 
 	t_screen_rect rect = view.get_view_rect();
 
@@ -1170,7 +1172,7 @@ void t_main_frame::show_map(t_campaign_view& view, int map_id)
 
 inline void t_main_frame::clear_map()
 {
-	m_status_bar->SetPaneText(3, k_level_coordinate_label_str.c_str());
+	m_status_bar->SetPaneText(k_level_pane, k_level_coordinate_label_str.c_str());
 	m_mini_map_window->clear();
 	m_obstacle_tool_options->clear_document();
 }
@@ -1315,7 +1317,7 @@ void t_main_frame::on_view_level_changed(t_campaign_view& view, int level)
 		std::string text = k_level_coordinate_label_str;
 
 		text += format_string("%i", level + 1);
-		m_status_bar->SetPaneText(3, text.c_str());
+		m_status_bar->SetPaneText(k_level_pane, text.c_str());
 		m_mini_map_window->set_view_level(level);
 	}
 	view.set_view_level(level);
@@ -1430,13 +1432,13 @@ void t_main_frame::on_player_changed(t_player_color old_player, t_player_color n
 
 	while ((bar = get_next_tool_bar(m_listControlBars, position)) != NULL)
 	{
-		int count = bar->get_button_count();
+		int count = bar->GetBtnCount();
 
 		for (int i = 0; i < count; i++)
 		{
 			SECStdBtn* button = bar->get_button(i);
 
-			if (button->m_id == ID_TOOLS_PLAYER)
+			if (button->m_nID == ID_TOOLS_PLAYER)
 			{
 				SECComboBtn* box = dynamic_cast<SECComboBtn*>(button);
 
@@ -1614,9 +1616,8 @@ void t_main_frame::on_player_tool()
 	{
 		if (!menu.AppendMenu(MF_STRING, k_player_commands[k_player_gray], k_gray_player_name_str.c_str()))
 			return;
-		for (int player = 0; player < k_max_players; player++)
-			if (!menu.AppendMenu(MF_STRING, k_player_commands[player],
-			                     get_editor_player_name(static_cast<t_player_color>(player)).c_str()))
+		for (t_player_color player = k_player_red; player < k_max_players; enum_incr(player))
+			if (!menu.AppendMenu(MF_STRING, k_player_commands[player], get_editor_player_name(player).c_str()))
 				return;
 
 		CPoint pos;

@@ -16,24 +16,8 @@
 
 namespace
 {
-	// Evidence: SECListBoxEditorHelper handles WM_CHAR, Insert, Delete, Alt+Up, Alt+Down
-	// and dragging at 0x683902 through 0x683b16. The editor paints the buttons at 0x685073,
-	// relays mouse moves to the tooltips at 0x68578b and skips the blank row at 0x684d22.
-	// 0x685723 sets four button flags in the order of the click handlers at 0x68536c.
-	DWORD const k_open_on_char      = 0x002;
-	DWORD const k_show_buttons      = 0x004;
-	DWORD const k_show_tool_tips    = 0x008;
-	DWORD const k_keyboard_commands = 0x010;
-	DWORD const k_drag_items        = 0x020;
-	DWORD const k_no_blank_item     = 0x040;
-	DWORD const k_add_button        = 0x100;
-	DWORD const k_delete_button     = 0x200;
-	DWORD const k_move_up_button    = 0x400;
-	DWORD const k_move_down_button  = 0x800;
-
-	DWORD const k_listbox_flags = k_open_on_char | k_show_buttons | k_show_tool_tips | k_keyboard_commands
-	                              | k_drag_items | k_no_blank_item | k_add_button | k_delete_button
-	                              | k_move_up_button | k_move_down_button;
+	int const k_listbox_flags = LBE_AUTOEDIT | LBE_BUTTONS | LBE_TOOLTIPS | LBE_SHORTCUTS | LBE_DRAGNDROP
+	                            | LBE_NOTRAILBLANK | LBE_NEWBUTTON | LBE_DELBUTTON | LBE_UPBUTTON | LBE_DOWNBUTTON;
 }
 
 // The list of the palettes of a group. The key that opens an item opens the dialog for the palette.
@@ -45,10 +29,10 @@ public:
 	{
 	}
 
-	virtual void on_added(int index, CString text);
-	virtual void on_moved(int old_index, int index, CString text, DWORD data);
-	virtual BOOL on_removing(int index, CString text);
-	virtual BOOL open_item(char key);
+	virtual void OnItemAdded(int nIndexNewItem, CString strTextInserted);
+	virtual void OnItemMoved(int nOldIndex, int nNewIndex, CString strTextMoved, BOOL WasDragged);
+	virtual BOOL OnItemDelete(int nIndexToBeDeleted, CString strTextDeleted);
+	virtual BOOL StartEditing(TCHAR c = NULL);
 
 private:
 	t_adv_object_palette_listbox_client* m_client;
@@ -63,46 +47,46 @@ public:
 	{
 	}
 
-	virtual BOOL remove_item(int index);
-	virtual void on_added(int index, CString text);
-	virtual void on_moved(int old_index, int index, CString text, DWORD data);
-	virtual BOOL on_removing(int index, CString text);
+	virtual BOOL DeleteItem(int nItem);
+	virtual void OnItemAdded(int nIndexNewItem, CString strTextInserted);
+	virtual void OnItemMoved(int nOldIndex, int nNewIndex, CString strTextMoved, BOOL WasDragged);
+	virtual BOOL OnItemDelete(int nIndexToBeDeleted, CString strTextDeleted);
 
 	// A double-click or a character typed without Ctrl opens a palette. Groups have no such dialog.
-	virtual BOOL open_item(char key);
+	virtual BOOL StartEditing(TCHAR c = NULL);
 
 private:
 	t_adv_object_palette_group_listbox_client* m_client;
 }; // SIZE(t_adv_object_palette_group_listbox, 0x154)
 
 VA(0x00430390, 0x6f)
-void t_adv_object_palette_listbox::on_added(int index, CString text)
+void t_adv_object_palette_listbox::OnItemAdded(int nIndexNewItem, CString strTextInserted)
 {
-	m_client->on_inserted(*this, index);
-	SECListBoxEditor::on_added(index, text);
+	m_client->on_inserted(*this, nIndexNewItem);
+	SECListBoxEditor::OnItemAdded(nIndexNewItem, strTextInserted);
 }
 
 VA(0x00430400, 0x7c)
-void t_adv_object_palette_listbox::on_moved(int old_index, int index, CString text, DWORD data)
+void t_adv_object_palette_listbox::OnItemMoved(int nOldIndex, int nNewIndex, CString strTextMoved, BOOL WasDragged)
 {
-	m_client->on_moved(*this, old_index, index);
-	SECListBoxEditor::on_moved(old_index, index, text, data);
+	m_client->on_moved(*this, nOldIndex, nNewIndex);
+	SECListBoxEditor::OnItemMoved(nOldIndex, nNewIndex, strTextMoved, WasDragged);
 }
 
 VA(0x00430480, 0x7a)
-BOOL t_adv_object_palette_listbox::on_removing(int index, CString text)
+BOOL t_adv_object_palette_listbox::OnItemDelete(int nIndexToBeDeleted, CString strTextDeleted)
 {
-	BOOL result = SECListBoxEditor::on_removing(index, text);
+	BOOL result = SECListBoxEditor::OnItemDelete(nIndexToBeDeleted, strTextDeleted);
 
 	if (result)
-		m_client->on_removing(*this, index);
+		m_client->on_removing(*this, nIndexToBeDeleted);
 	return result;
 }
 
 VA(0x00430500, 0x32)
-BOOL t_adv_object_palette_listbox::open_item(char key)
+BOOL t_adv_object_palette_listbox::StartEditing(TCHAR c)
 {
-	int index = get_listbox()->GetCurSel();
+	int index = GetListBoxPtr()->GetCurSel();
 
 	if (index != LB_ERR)
 		m_client->on_edit(*this, index);
@@ -110,40 +94,40 @@ BOOL t_adv_object_palette_listbox::open_item(char key)
 }
 
 VA(0x00430540, 0x2a)
-BOOL t_adv_object_palette_group_listbox::remove_item(int index)
+BOOL t_adv_object_palette_group_listbox::DeleteItem(int nItem)
 {
-	BOOL result = SECListBoxEditor::remove_item(index);
+	BOOL result = SECListBoxEditor::DeleteItem(nItem);
 
 	if (result)
-		m_client->on_removed(*this, index);
+		m_client->on_removed(*this, nItem);
 	return result;
 }
 
 VA(0x00430570, 0x6e)
-void t_adv_object_palette_group_listbox::on_added(int index, CString text)
+void t_adv_object_palette_group_listbox::OnItemAdded(int nIndexNewItem, CString strTextInserted)
 {
-	m_client->on_inserted(*this, index);
-	SECListBoxEditor::on_added(index, text);
+	m_client->on_inserted(*this, nIndexNewItem);
+	SECListBoxEditor::OnItemAdded(nIndexNewItem, strTextInserted);
 }
 
 VA(0x004305e0, 0x7c)
-void t_adv_object_palette_group_listbox::on_moved(int old_index, int index, CString text, DWORD data)
+void t_adv_object_palette_group_listbox::OnItemMoved(int nOldIndex, int nNewIndex, CString strTextMoved, BOOL WasDragged)
 {
-	m_client->on_moved(*this, old_index, index);
-	SECListBoxEditor::on_moved(old_index, index, text, data);
+	m_client->on_moved(*this, nOldIndex, nNewIndex);
+	SECListBoxEditor::OnItemMoved(nOldIndex, nNewIndex, strTextMoved, WasDragged);
 }
 
 VA(0x00430660, 0x7a)
-BOOL t_adv_object_palette_group_listbox::on_removing(int index, CString text)
+BOOL t_adv_object_palette_group_listbox::OnItemDelete(int nIndexToBeDeleted, CString strTextDeleted)
 {
-	BOOL result = SECListBoxEditor::on_removing(index, text);
+	BOOL result = SECListBoxEditor::OnItemDelete(nIndexToBeDeleted, strTextDeleted);
 
 	if (result)
-		m_client->on_removing(*this, index);
+		m_client->on_removing(*this, nIndexToBeDeleted);
 	return result;
 }
 
-BOOL t_adv_object_palette_group_listbox::open_item(char key)
+BOOL t_adv_object_palette_group_listbox::StartEditing(TCHAR c)
 {
 	return FALSE;
 }
@@ -192,7 +176,7 @@ void t_adv_object_palette_metagroup_page::on_inserted(t_adv_object_palette_listb
 	t_adv_object_palette_group& group = m_metagroup.get_group(m_selected_group);
 	CString                     name;
 
-	m_palette_listbox->get_listbox()->GetText(index, name);
+	m_palette_listbox->GetListBoxPtr()->GetText(index, name);
 
 	std::auto_ptr<t_adv_object_palette> palette(new t_adv_object_palette(std::string(name)));
 
@@ -204,7 +188,7 @@ void t_adv_object_palette_metagroup_page::on_inserted(t_adv_object_palette_group
 {
 	CString name;
 
-	m_group_listbox->get_listbox()->GetText(index, name);
+	m_group_listbox->GetListBoxPtr()->GetText(index, name);
 
 	std::auto_ptr<t_adv_object_palette_group> group(new t_adv_object_palette_group(std::string(name)));
 
@@ -232,9 +216,9 @@ void t_adv_object_palette_metagroup_page::on_moved(t_adv_object_palette_group_li
 VA(0x00430e30, 0xa8)
 void t_adv_object_palette_metagroup_page::on_removed(t_adv_object_palette_group_listbox& listbox, int index)
 {
-	if (index >= m_group_listbox->get_listbox()->GetCount())
+	if (index >= m_group_listbox->GetListBoxPtr()->GetCount())
 		index--;
-	m_group_listbox->get_listbox()->SetCurSel(index);
+	m_group_listbox->GetListBoxPtr()->SetCurSel(index);
 	on_group_selected();
 }
 
@@ -257,10 +241,10 @@ BOOL t_adv_object_palette_metagroup_page::OnInitDialog()
 {
 	m_selected_group = -1;
 	CPropertyPage::OnInitDialog();
-	if (!m_group_listbox->attach(this, IDC_PALETTE_GROUPS, k_listbox_flags))
+	if (!m_group_listbox->Initialize(this, IDC_PALETTE_GROUPS, k_listbox_flags))
 		throw std::runtime_error("");
 	m_group_listbox->SetWindowText(k_palette_group_listbox_str.c_str());
-	if (!m_palette_listbox->attach(this, IDC_PALETTES, k_listbox_flags))
+	if (!m_palette_listbox->Initialize(this, IDC_PALETTES, k_listbox_flags))
 		throw std::runtime_error("");
 	m_palette_listbox->SetWindowText(k_palette_listbox_str.c_str());
 	on_groups_changed();
@@ -270,7 +254,7 @@ BOOL t_adv_object_palette_metagroup_page::OnInitDialog()
 VA(0x004311e0, 0x65)
 void t_adv_object_palette_metagroup_page::on_group_selected()
 {
-	int index = m_group_listbox->get_listbox()->GetCurSel();
+	int index = m_group_listbox->GetListBoxPtr()->GetCurSel();
 
 	if (index < m_metagroup.get_group_count() && index != m_selected_group)
 	{
@@ -283,13 +267,13 @@ void t_adv_object_palette_metagroup_page::on_group_selected()
 VA(0x00431250, 0x1c2)
 void t_adv_object_palette_metagroup_page::on_groups_changed()
 {
-	m_group_listbox->get_listbox()->ResetContent();
+	m_group_listbox->GetListBoxPtr()->ResetContent();
 
 	int count = m_metagroup.get_group_count();
 
 	if (count > 0)
 	{
-		CListBox* listbox = m_group_listbox->get_listbox();
+		CListBox* listbox = m_group_listbox->GetListBoxPtr();
 
 		for (int i = 0; i < count; i++)
 		{
@@ -310,18 +294,18 @@ void t_adv_object_palette_metagroup_page::on_groups_changed()
 VA(0x00431420, 0x207)
 void t_adv_object_palette_metagroup_page::on_palettes_changed()
 {
-	m_palette_listbox->get_listbox()->ResetContent();
+	m_palette_listbox->GetListBoxPtr()->ResetContent();
 	if (m_selected_group >= 0 && m_selected_group < m_metagroup.get_group_count())
 	{
 		m_palette_listbox->ShowWindow(SW_SHOW);
-		m_palette_listbox->get_listbox()->ShowWindow(SW_SHOW);
+		m_palette_listbox->GetListBoxPtr()->ShowWindow(SW_SHOW);
 
 		t_adv_object_palette_group& group = m_metagroup.get_group(m_selected_group);
 		int                         count = group.get_palette_count();
 
 		if (count > 0)
 		{
-			CListBox* listbox = m_palette_listbox->get_listbox();
+			CListBox* listbox = m_palette_listbox->GetListBoxPtr();
 
 			for (int i = 0; i < count; i++)
 			{
@@ -335,7 +319,7 @@ void t_adv_object_palette_metagroup_page::on_palettes_changed()
 	else
 	{
 		m_palette_listbox->ShowWindow(SW_HIDE);
-		m_palette_listbox->get_listbox()->ShowWindow(SW_HIDE);
+		m_palette_listbox->GetListBoxPtr()->ShowWindow(SW_HIDE);
 	}
 }
 

@@ -15,8 +15,8 @@ class t_dock_bar : public SECDockBar
 	friend class t_mini_dock_frame_window;
 
 public:
-	t_dock_bar(BOOL is_floating = FALSE, BOOL unknown = FALSE)
-		: SECDockBar(is_floating, unknown)
+	t_dock_bar(BOOL is_floating = FALSE, BOOL is_in_mdi_child = FALSE)
+		: SECDockBar(is_floating, is_in_mdi_child)
 	{
 	}
 

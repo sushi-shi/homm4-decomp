@@ -15,8 +15,13 @@
 
 class t_editor_adv_object;
 
-// The object format written by write_editor_adv_object. Maps and palettes have their own versions.
-int const k_adv_object_version = 3;
+// The versions of the record of an object, which write_editor_adv_object writes. Maps and palettes
+// have their own.
+int const k_original_object_version = 0;
+int const k_object_version_with_data = 1;
+int const k_object_version_with_army_data = 2;
+int const k_object_version_with_qualified_type = 3;
+int const k_adv_object_version = k_object_version_with_qualified_type;
 
 // The type that a model has now, and the one that an object with that model was stored under. The
 // set has those that the user wants to change without another question.

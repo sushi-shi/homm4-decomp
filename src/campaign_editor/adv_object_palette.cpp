@@ -16,8 +16,11 @@
 
 namespace
 {
-	int const           k_version = 3;
-	unsigned long const k_object_load_delay = 20; // milliseconds between objects
+	// Each version of a palette came with that of its objects.
+	int const           k_version_with_object_data = 1;
+	int const           k_version_with_army_data = 2;
+	int const           k_version_with_qualified_types = 3;
+	int const           k_version = k_version_with_qualified_types;
 
 	typedef t_vector_set<t_adv_object_palette_viewer*> t_viewer_set;
 
@@ -95,7 +98,7 @@ void t_adv_object_palette::t_object_node::load()
 }
 
 inline t_adv_object_loader::t_adv_object_loader()
-	: t_idle_processor(1, k_object_load_delay),
+	: t_idle_processor(1, k_minimum_idle_delay),
 	  m_is_suspended(true)
 {
 }
@@ -411,14 +414,14 @@ bool t_adv_object_palette::t_impl::read(std::streambuf& stream)
 
 		if (version < 0 || version > k_version)
 			return false;
-		if (version >= 3)
-			object_version = 3;
-		else if (version >= 2)
-			object_version = 2;
-		else if (version >= 1)
-			object_version = 1;
+		if (version >= k_version_with_qualified_types)
+			object_version = k_object_version_with_qualified_type;
+		else if (version >= k_version_with_army_data)
+			object_version = k_object_version_with_army_data;
+		else if (version >= k_version_with_object_data)
+			object_version = k_object_version_with_data;
 		else
-			object_version = 0;
+			object_version = k_original_object_version;
 		stream >> name;
 
 		unsigned int count = get<unsigned short>(stream);
@@ -430,7 +433,7 @@ bool t_adv_object_palette::t_impl::read(std::streambuf& stream)
 
 			stream >> text;
 
-			t_shared_ptr<t_object_node> node(new t_object_node(text, version < 3, object_version));
+			t_shared_ptr<t_object_node> node(new t_object_node(text, version < k_version_with_qualified_types, object_version));
 
 			objects.push_back(node);
 			loader.add(*node);

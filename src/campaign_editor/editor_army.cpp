@@ -90,7 +90,7 @@ std::auto_ptr<t_editor_patrol_info> read_patrol_info(std::streambuf& stream, int
 {
 	std::auto_ptr<t_editor_patrol_info> result;
 
-	if (version >= 5)
+	if (version >= k_army_map_version_with_optional_patrol)
 	{
 		if (get<bool>(stream))
 		{
@@ -100,7 +100,7 @@ std::auto_ptr<t_editor_patrol_info> read_patrol_info(std::streambuf& stream, int
 				throw t_streambuf_read_failure();
 		}
 	}
-	else if (version >= 4)
+	else if (version >= k_army_map_version_with_patrol)
 	{
 		t_editor_patrol_info info(t_editor_patrol_info::k_type_guard, k_default_guard_radius);
 
@@ -216,7 +216,7 @@ t_editor_army::t_impl::t_impl(t_editor_army* owner, std::streambuf& stream, int 
 {
 	try
 	{
-		if (version >= 3)
+		if (version >= k_army_map_version_with_all_stacks)
 		{
 			if (!m_troops.read(stream))
 				throw t_read_failure();
@@ -239,9 +239,9 @@ t_editor_army::t_impl::t_impl(t_editor_army* owner, std::streambuf& stream, int 
 				throw t_read_failure();
 		}
 		m_patrol_info = read_patrol_info(stream, version);
-		if (version >= 6)
+		if (version >= k_army_map_version_with_events)
 			t_editor_army_events(stream, 0).swap(m_events);
-		if (version >= 7)
+		if (version >= k_army_map_version_with_boat)
 		{
 			m_boat_type = t_town_type(get<signed char>(stream));
 			if (m_boat_type != k_town_none && (m_boat_type < 0 || m_boat_type >= k_town_type_count))
@@ -249,11 +249,11 @@ t_editor_army::t_impl::t_impl(t_editor_army* owner, std::streambuf& stream, int 
 		}
 		else
 			m_boat_type = k_town_none;
-		if (version < 8)
+		if (version < k_army_map_version_with_ai_importance)
 			m_ai_importance = k_ai_importance_normal;
 		else
 			m_ai_importance = t_ai_importance(get<unsigned char>(stream));
-		if (version < 9)
+		if (version < k_army_map_version_with_start_creatures)
 			m_add_start_creatures = false;
 		else
 			m_add_start_creatures = get<unsigned char>(stream) != 0;
@@ -485,7 +485,7 @@ bool t_editor_army::read(std::streambuf& stream)
 			return false;
 		if (version >= 1)
 		{
-			if (version >= 2)
+			if (version >= k_army_map_version_with_owner)
 			{
 				owner = t_player_color(get<unsigned char>(stream));
 				if (owner < 0 || owner >= k_player_color_count)

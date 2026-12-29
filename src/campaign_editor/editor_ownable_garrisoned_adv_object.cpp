@@ -76,7 +76,7 @@ bool t_editor_ownable_garrisoned_adv_object::read(std::streambuf& stream)
 
 	t_player_color owner;
 
-	if (version >= 1)
+	if (version >= k_garrison_map_version_with_owner)
 	{
 		owner = t_player_color(get<unsigned char>(stream));
 		if (owner < 0 || owner >= k_player_color_count)
@@ -88,7 +88,7 @@ bool t_editor_ownable_garrisoned_adv_object::read(std::streambuf& stream)
 
 	unsigned short garrison_version;
 
-	if (version >= 2)
+	if (version >= k_garrison_map_version_with_garrison)
 	{
 		if (owner != k_player_gray)
 			m_can_remove_garrison = get<unsigned char>(stream) != 0;

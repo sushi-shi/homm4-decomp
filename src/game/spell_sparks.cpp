@@ -245,9 +245,9 @@ int t_spell_sparks::get_value(t_combat_creature*) const
 }
 
 DATA_AT(0x00acea20)
-static t_external_string const k_text_no_angle("no_angle.sparks");
+static t_external_string const k_text_sparks_no_angle("no_angle.sparks");
 DATA_AT(0x00acea08)
-static t_external_string const k_text_too_far("too_far.sparks");
+static t_external_string const k_text_sparks_too_far("too_far.sparks");
 
 VA(0x008674a0, 0x26b)
 t_mouse_window* t_spell_sparks::mouse_move(t_screen_point const& point, std::string& help_text)
@@ -268,12 +268,12 @@ t_mouse_window* t_spell_sparks::mouse_move(t_screen_point const& point, std::str
 		return cursor;
 	if (!m_battlefield.get_attack_angle(point, creature, angle))
 	{
-		help_text = replace_spell_keywords(k_text_no_angle, *m_caster, m_spell, creature);
+		help_text = replace_spell_keywords(k_text_sparks_no_angle, *m_caster, m_spell, creature);
 		return cursor;
 	}
 	if (angle.path_cost > m_caster->get_combat_movement())
 	{
-		help_text = replace_spell_keywords(k_text_too_far, *m_caster, m_spell, creature);
+		help_text = replace_spell_keywords(k_text_sparks_too_far, *m_caster, m_spell, creature);
 		return cursor;
 	}
 

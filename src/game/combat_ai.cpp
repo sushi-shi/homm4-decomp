@@ -556,7 +556,7 @@ static t_external_string const k_text_suggest_retreat("suggest_retreat.misc");
 DATA_AT(0x00aa6a70)
 static t_external_string const k_text_request_surrender("request_surrender.misc");
 DATA_AT(0x00aa6a58)
-static t_external_string const k_text_forced_surrender("forced_surrender.combat");
+static t_external_string const k_forced_surrender("forced_surrender.combat");
 
 // Asks the player of the other side whether the computer player may surrender.
 VA(0x005e1cb0, 0x3ab)
@@ -575,7 +575,7 @@ bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forc
 	{
 		replacer.add_hero(hero);
 		replacer.add_skill(skill);
-		text = replacer(k_text_forced_surrender);
+		text = replacer(k_forced_surrender);
 		ok_dialog(text);
 		return true;
 	}

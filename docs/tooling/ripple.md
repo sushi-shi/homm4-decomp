@@ -249,16 +249,3 @@ and after the commit there:
 [ripple] pushed engine-complete-3.0 a72ce3134..794b2f824 to origin
 ```
 
-## Tests
-
-`scripts/homm4/ripple/test_ripple.py` builds temporary repositories with a
-local bare repository as `origin`; the export's generator and every check
-are stubs, so nothing compiles and nothing goes to the network. It holds
-only what guards against a wrong push or a lost edit: the refusals of the
-export, a failed check that puts the branch back, a merge that keeps the
-engine's own commit, a conflict that leaves its checkout, and both kinds of
-search before a push.
-
-```sh
-PYTHONPATH=scripts python3 -m unittest homm4.ripple.test_ripple
-```

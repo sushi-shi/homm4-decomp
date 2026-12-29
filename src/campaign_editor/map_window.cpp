@@ -865,7 +865,7 @@ namespace
 	}
 
 	// FLAGGED FOR CLEANUP (accepted for 100%): the references to the two coordinates, for the
-	// registers alone. In get_flat_points (0x005e5860) the first height stands in EDI and the row
+	// registers alone. In get_flat_points the first height stands in EDI and the row
 	// in EBP, and without them the two exchange. See docs/cleanup/levers.editor.md.
 	inline bool is_flat(t_editor_adventure_map const& adventure_map, t_map_point_2d const& pos, int level)
 	{

@@ -92,7 +92,7 @@ void t_obstacle_paint_brush_layer::move_entry(int from, int to)
 // more and goes on with the next level, which a `break` out of the inner loop does not give.
 //
 // FLAGGED FOR CLEANUP (accepted for 100%): at the end covered_point is made again from itself for
-// get. The original takes the level of the loop for the multiplication at 0x0060c7bb, and that of
+// get. The original takes the level of the loop for the multiplication there, and that of
 // the point for the test in front of it. See docs/cleanup/levers.editor.md.
 VA(0x0060b7a0, 0x129d)
 bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventure_map& adventure_map,

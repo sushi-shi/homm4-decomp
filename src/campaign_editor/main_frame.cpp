@@ -2,11 +2,11 @@
 //
 // Evidence: the names of the functions are ours, but for those that stand for one of MFC.
 //
-// The two bad_cast constructors in this object, at 0x005d05f0 and 0x005d17d0, belong to the
-// global class. Only <typeinfo.h> has it. It shares its guard with <typeinfo>, which <string>
-// reads, so the first of the two counts and <typeinfo.h> was read before stdafx.h. No other unit
-// has the class. Which header brought it is not known: one of the toolkit's, which we lack,
-// would be the likely one.
+// Evidence: the two bad_cast constructors in this object, at 0x005d05f0 and 0x005d17d0, belong
+// to the global class. Only <typeinfo.h> has it. It shares its guard with <typeinfo>, which
+// <string> reads, so the first of the two counts and <typeinfo.h> was read before stdafx.h. No
+// other unit has the class. Which header brought it is not known: one of the toolkit's, which we
+// lack, would be the likely one.
 #include <typeinfo.h>
 
 #include "stdafx.h"

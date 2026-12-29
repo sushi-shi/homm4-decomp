@@ -138,7 +138,7 @@ template <class t_expression, class t_subexpression>
 inline t_subexpression const& t_script_binary_expression<t_expression, t_subexpression>::get_left_subexpression()
 	const
 {
-	assert(m_left_subexpression_ptr.get() != NULL);
+	assert(m_left_subexpression_ptr.get() != 0);
 	return *m_left_subexpression_ptr;
 }
 
@@ -146,7 +146,7 @@ template <class t_expression, class t_subexpression>
 inline t_subexpression const& t_script_binary_expression<t_expression, t_subexpression>::get_right_subexpression()
 	const
 {
-	assert(m_right_subexpression_ptr.get() != NULL);
+	assert(m_right_subexpression_ptr.get() != 0);
 	return *m_right_subexpression_ptr;
 }
 

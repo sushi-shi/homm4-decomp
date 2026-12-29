@@ -175,7 +175,7 @@ bare number:array size	src/game/format_string.cpp	static char g_buffer?1024?;	Ro
 bare number:array size	src/game/heroes4.cpp	char *buffer?400?;	Room for the path of the game from the registry.
 bare number:array size	src/game/network_manager.cpp	char *name?256?;	Room for the name of the computer, for gethostname.
 bare number:array size	src/game/streambuf_operators.cpp	char *chunk?512?;	The text is read in pieces of this size.
-bare number:array size	src/game/windows_game.cpp	char buffer?512?;	Room for a path, for _getcwd.
+bare number:array size	src/game/windows_game.cpp	char buffer?512?;	Room for a path, for getcwd.
 bare number:array size	include/game/circle_calculator.h	t_map_point_2d *m_points?8?;*	One offset of an eighth of the circle stands for up to eight points.
 bare number:array size	include/game/university_diploma.h	t_skill skills?4?;	The four places of a university.
 bare number:array size	src/game/ai_value.cpp	static t_spell const k_generic_spells?5? = {	One for each alignment that has magic: all but might.

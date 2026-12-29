@@ -18,8 +18,8 @@ How much of the original program the source reproduces. `homm4 status update` wr
 
 - Functions exact: 23,711 / 23,711 (100.00%), 100.00% of the code by size
 - Not solved: 4 of them are exact only through a [flagged lever](cleanup/levers.md), source of ours that steers the compiler
-- Linked executable: 16.63% of the file identical to the original at the same offsets (1,145,456 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-29 from 74ecad4bf
-- Exact link: the same objects with [what only chance decided told to a copy of LINK](reference/exact-link.md). Recovered structure goes into the source and shortens its tables (496 choices among equal functions, 14 checksums, 447 blocks of sections moved inside their objects, 20 marks of the type information): no byte is wrong, linked 2026-12-29 from 74ecad4bf
+- Linked executable: 16.63% of the file identical to the original at the same offsets (1,145,456 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-29 from 35ee9790a with changes
+- Exact link: the same objects with [what only chance decided told to a copy of LINK](reference/exact-link.md). Recovered structure goes into the source and shortens its tables (496 choices among equal functions, 14 checksums, 447 blocks of sections moved inside their objects, 20 marks of the type information): no byte is wrong, linked 2026-12-29 from 35ee9790a with changes
 
 <details><summary>Details</summary>
 
@@ -30,7 +30,7 @@ Weighted by size over 4,921,875 bytes of code. A function that is not exact coun
 | CUR   |          23,711 |  100.00% | last measured score                            |
 | MAX   |          23,711 |  100.00% | best result for each function's current source |
 
-**Linked executable and the original** (linked 2026-12-29 from 74ecad4bf): each section byte for byte at the same file offset, so one
+**Linked executable and the original** (linked 2026-12-29 from 35ee9790a with changes): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
 original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](../config/retail/post-link-edits.tsv) lists what was
 changed in the file later. GOG also wrote `.rsrc` anew; there the section of the disc copy counts, whose SHA-256 is known.

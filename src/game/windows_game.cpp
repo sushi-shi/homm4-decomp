@@ -1609,7 +1609,7 @@ std::string get_current_folder()
 {
 	char buffer[512];
 
-	_getcwd(buffer, sizeof(buffer));
+	getcwd(buffer, sizeof(buffer));
 	return buffer;
 }
 

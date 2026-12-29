@@ -12,14 +12,14 @@ class t_directory_changer
 public:
 	t_directory_changer(char const* path)
 	{
-		getcwd(m_old_path, sizeof(m_old_path));
+		_getcwd(m_old_path, sizeof(m_old_path));
 		m_old_path[sizeof(m_old_path) - 1] = 0;
-		if (chdir(path) != 0)
+		if (_chdir(path) != 0)
 			throw t_constructor_failure<t_directory_changer>();
 	}
 	~t_directory_changer()
 	{
-		chdir(m_old_path);
+		_chdir(m_old_path);
 	}
 
 private:

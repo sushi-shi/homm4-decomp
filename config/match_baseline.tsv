@@ -17761,7 +17761,7 @@ new_map_dialog	?set_top_line@t_new_map_dialog@@IAEXH@Z	100.0000	100.0000	0x3b659
 new_map_dialog	?file_scroll@t_new_map_dialog@@IAEXPAVt_scrollbar@@H@Z	100.0000	100.0000	0x3b6790	tokens1:c6414ebd608c
 new_map_dialog	?set_highlight@t_new_map_dialog@@IAEXH@Z	100.0000	100.0000	0x3b67a0	tokens1:86c8f84c40ee
 new_map_dialog	?file_clicked@t_new_map_dialog@@IAEXH@Z	100.0000	100.0000	0x3b6870	tokens1:f1be695817ff
-new_map_dialog	?file_double_clicked@t_new_map_dialog@@IAEXH@Z	100.0000	100.0000	0x3b6a30	tokens1:99be39327eb4
+new_map_dialog	?file_double_clicked@t_new_map_dialog@@IAEXH@Z	100.0000	100.0000	0x3b6a30	tokens1:123f931d8894
 new_map_dialog	?begin@t_new_map_dialog@@IAEXPAVt_button@@@Z	100.0000	100.0000	0x3b6d80	tokens1:1c46bb2262f6
 new_map_dialog	?cancel@t_new_map_dialog@@IAEXPAVt_button@@@Z	100.0000	100.0000	0x3b7030	tokens1:cc3fc9ba6bc9
 new_map_dialog	?scenario_details@t_new_map_dialog@@IAEXPAVt_button@@@Z	100.0000	100.0000	0x3b7050	tokens1:a6e4ddf0cc3c
@@ -23508,7 +23508,7 @@ windows_game	?in_full_screen_mode@@YA_NXZ	100.0000	100.0000	0x4d3700	tokens1:f59
 windows_game	?toggle_fullscreen@@YAXXZ	100.0000	100.0000	0x4d3710	tokens1:9d37ba76dd4b
 windows_game	?set_resolution@@YAXHH_N0@Z	100.0000	100.0000	0x4d3750	tokens1:af7b003a4604
 windows_game	?fatal_error@@YAXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	100.0000	100.0000	0x4d3aa0	tokens1:ab19cd75172d
-windows_game	?get_current_folder@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	100.0000	100.0000	0x4d3ad0	tokens1:7437154a4758
+windows_game	?get_current_folder@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	100.0000	100.0000	0x4d3ad0	tokens1:a101710ba8bf
 windows_game	?is_game_inactive@@YA_NXZ	100.0000	100.0000	0x4d3bc0	tokens1:3563987ec670
 windows_game	?run_program@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	100.0000	100.0000	0x4d3bd0	tokens1:cd9e562e0ac8
 windows_game	?get_product_version@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	100.0000	100.0000	0x4d3c80	tokens1:2b106baf2251

@@ -89,9 +89,10 @@ What follows from the lines that are missing:
   - On which side of `unit_4d3e30` and `unit_4d3e50` the files stand does not show. The two units have one initializer each and
     no other code, data or .bss of their own, and an initializer is no COMDAT, so LINK's list is the same both ways.
 - **Five aliases in every version, a sixth with GameSpy.** `stricmp`, `strnicmp`, `memicmp`, `chdir` and `getcwd`: the map of 2002
-  lists the last two under both spellings, at one address. `t_directory_changer` in directory_changer.h is the only place that
-  calls both, and has them without the underscore now. The copy of that class in `dialog_file` must keep it: LINK finds the
-  runtime's object one round later through an alias, and then `chdir`'s and `getcwd`'s stand behind where they are.
+  lists the last two under both spellings at one address. The game needs `_chdir` and `_getcwd` in `dialog_file` so that
+  LINK loads their runtime objects on the first pass. The [editor link](editor-libraries.md#directory-functions) gives
+  the same evidence for the shared `directory_changer.h`. The game's map also requires `chdir` and `getcwd`. The direct
+  calls when changing folders in `new_map_dialog` and in `get_current_folder` are our choice of callers for these aliases.
 - **Four further imports** are named by dropped functions of the game: `GetExitCodeThread` (`t_thread::get_exit_code`),
   `ShowCursor` (`set_hardware_cursor_visible`), `AIL_set_redist_directory` (`t_mp3_stream::initialize_miles`), and one of ole32,
   probably `CoUninitialize`. Of the names of ole32 in 1.0 it is the only one that Complete does not import. There CommSession

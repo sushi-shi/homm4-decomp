@@ -14943,8 +14943,8 @@ rva	size	kind	name	unit	evidence
 0x261f9f	0x50	function	__vsnprintf	-	referent
 0x261ff0	0xd0	function	__strcmpi	-	referent
 0x261ff0	0xd0	function	_stricmp	-	referent
-0x2620c0	0x86	function	_chdir	-	referent
-0x262146	0x27	function	_getcwd	-	referent
+0x2620c0	0x86	function	__chdir	-	referent
+0x262146	0x27	function	__getcwd	-	referent
 0x262280	0x19	function	__CIpow	-	referent
 0x2624a0	0x2f	function	__chkstk	-	referent
 0x2624cf	0x52	function	_sprintf	-	referent

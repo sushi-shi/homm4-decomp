@@ -11654,7 +11654,7 @@ main_frame	_$E351	100.0000	100.0000	0x1cb1f0	-
 main_frame	_$E356	100.0000	100.0000	0x1cb240	-
 main_frame	?load@?%c:\work\campaign_editor\main_frame.cpp@@YI?AV?$auto_ptr@Vt_adv_object_palette_metagroup@@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z	100.0000	100.0000	0x1cb260	tokens1:d87b8d1617b1
 main_frame	??0?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@QAE@ABV0@@Z	100.0000	100.0000	0x1cb490	-
-main_frame	??1t_directory_changer@@QAE@XZ	100.0000	100.0000	0x1cb5f0	tokens1:56ce95c821dc
+main_frame	??1t_directory_changer@@QAE@XZ	100.0000	100.0000	0x1cb5f0	tokens1:3095aaf33ac6
 main_frame	?GetMessageMap@t_main_frame@@MBEPBUAFX_MSGMAP@@XZ	100.0000	100.0000	0x1cb600	-
 main_frame	??0t_main_frame@@QAE@IABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	100.0000	100.0000	0x1cb610	tokens1:b36b6d31c11c
 main_frame	?get_menu_bar@SECMDIFrameWnd@@UAEPAVSECMenuBar@@XZ	100.0000	100.0000	0x1cba10	tokens1:2388e2788a65

@@ -164,6 +164,15 @@ list of windows, a tip of the day, and those of parts such as scripted forms and
 
 Beside these the editor creates the toolkit's toolbars, menu bar and status bar as they are.
 
+## Directory functions
+
+The [library order](../../config/retail/editor/library-objects.tsv) places `chdir.obj` and `getcwd.obj` at RVAs
+`0x2620c0` and `0x262146`. They stand between `stricmp.obj`, requested by `hero_portrait`, and `pow.obj`, requested
+by `map_window`. The intervening `main_frame` first uses `t_directory_changer`. Its calls to `_chdir` and `_getcwd`
+supply both references on the first library pass. With the old names the two objects stand after `strtod.obj`
+on the second pass. The original Rich header counts two aliases from OLDNAMES, already accounted for by
+`stricmp` and `memicmp`. The shared directory helper also serves the game.
+
 ## Linking the Stingray libraries
 
 The Windows link requires the user's original `campaign_editor.exe`. Matching static

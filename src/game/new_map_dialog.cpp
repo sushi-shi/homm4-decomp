@@ -1076,9 +1076,9 @@ void t_new_map_dialog::file_double_clicked(int line)
 	{
 		std::string old_folder = get_current_folder();
 
-		_chdir(m_folder.c_str());
+		chdir(m_folder.c_str());
 		read_directory(m_folder_entries[index]->get_name());
-		_chdir(old_folder.c_str());
+		chdir(old_folder.c_str());
 		return;
 	}
 

@@ -71,7 +71,7 @@ namespace
 		}
 		~t_redraw_lock()
 		{
-			m_window.SetRedraw(TRUE);
+			m_window.SetRedraw();
 		}
 
 	private:
@@ -901,7 +901,7 @@ namespace
 		if (atoi(text) <= 0)
 			m_ok_button.EnableWindow(FALSE);
 		else
-			m_ok_button.EnableWindow(TRUE);
+			m_ok_button.EnableWindow();
 	}
 
 	VA(0x004ed690, 0x116)
@@ -1163,9 +1163,9 @@ namespace
 	{
 		if (m_custom_rewards_button.GetCheck() != BST_UNCHECKED)
 		{
-			m_reward_list.EnableWindow(TRUE);
-			m_add_artifact_button.EnableWindow(TRUE);
-			m_add_material_button.EnableWindow(TRUE);
+			m_reward_list.EnableWindow();
+			m_add_artifact_button.EnableWindow();
+			m_add_material_button.EnableWindow();
 			if (get_rewards().empty())
 			{
 				m_delete_button.EnableWindow(FALSE);
@@ -1178,8 +1178,8 @@ namespace
 			}
 			else
 			{
-				m_delete_button.EnableWindow(TRUE);
-				m_edit_button.EnableWindow(TRUE);
+				m_delete_button.EnableWindow();
+				m_edit_button.EnableWindow();
 			}
 		}
 		else
@@ -1910,7 +1910,7 @@ namespace
 		}
 		else
 		{
-			m_custom_alignments_button.EnableWindow(TRUE);
+			m_custom_alignments_button.EnableWindow();
 			if (m_custom_alignments_button.GetCheck() != BST_UNCHECKED)
 			{
 				int count = 0;
@@ -1919,7 +1919,7 @@ namespace
 				{
 					if (m_legal_alignments[m_player].test(i))
 					{
-						m_alignment_buttons[i].EnableWindow(TRUE);
+						m_alignment_buttons[i].EnableWindow();
 						if (m_alignment_buttons[i].GetCheck() != BST_UNCHECKED)
 							count++;
 					}
@@ -2329,11 +2329,11 @@ namespace
 			m_enable_button.SetCheck(BST_UNCHECKED);
 		}
 		else
-			m_enable_button.EnableWindow(TRUE);
+			m_enable_button.EnableWindow();
 		if (m_enable_button.GetCheck() != BST_UNCHECKED)
 		{
 			for (CWnd* control = m_enable_button.GetNextWindow(); control != NULL; control = control->GetNextWindow())
-				control->EnableWindow(TRUE);
+				control->EnableWindow();
 
 			int i;
 			int team_count = 0;
@@ -2342,7 +2342,7 @@ namespace
 			{
 				if (m_team_count_buttons[i].GetCheck() != BST_UNCHECKED)
 					team_count = i + 1;
-				m_team_count_buttons[i].EnableWindow(TRUE);
+				m_team_count_buttons[i].EnableWindow();
 			}
 			for (; i < ELEMENTS_OF(m_team_count_buttons); i++)
 				m_team_count_buttons[i].EnableWindow(FALSE);
@@ -2360,7 +2360,7 @@ namespace
 				{
 					if (team < team_count && is_present)
 					{
-						m_team_buttons[team][i].EnableWindow(TRUE);
+						m_team_buttons[team][i].EnableWindow();
 						has_team = has_team || m_team_buttons[team][i].GetCheck() != BST_UNCHECKED;
 					}
 					else
@@ -3788,7 +3788,7 @@ namespace
 		if (m_name_is_empty)
 		{
 			m_name_is_empty = false;
-			m_ok_button.EnableWindow(TRUE);
+			m_ok_button.EnableWindow();
 		}
 	}
 

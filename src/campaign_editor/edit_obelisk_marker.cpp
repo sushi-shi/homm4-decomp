@@ -98,7 +98,7 @@ void t_marker_properties_dialog::on_radius_change()
 	int radius = atol(m_radius_text);
 
 	if (radius >= 0 && radius <= USHRT_MAX)
-		m_ok_button.EnableWindow(TRUE);
+		m_ok_button.EnableWindow();
 	else
 		m_ok_button.EnableWindow(FALSE);
 }

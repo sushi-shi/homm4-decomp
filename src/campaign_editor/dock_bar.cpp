@@ -733,7 +733,7 @@ void t_mini_dock_frame_window::move_and_recalc_layout(int x, int y, BOOL notify)
 			CRect rect(0, 0, 32767, 32767);
 
 			RepositionBars(0, 0xffff, AFX_IDW_PANE_FIRST, reposQuery, &rect, &rect, FALSE);
-			RepositionBars(0, 0xffff, AFX_IDW_PANE_FIRST, reposExtra, &m_rectBorder, &rect, TRUE);
+			RepositionBars(0, 0xffff, AFX_IDW_PANE_FIRST, reposExtra, &m_rectBorder, &rect);
 			CalcWindowRect(&rect);
 			SetWindowPos(NULL, x, y, rect.Width(), rect.Height(), SWP_NOACTIVATE | SWP_NOZORDER);
 		}

@@ -203,7 +203,7 @@ void t_main_frame::fill_object_names()
 
 		if (!properties.has_subtypes())
 		{
-			t_qualified_adv_object_type qualified_type(type, 0, 0);
+			t_qualified_adv_object_type qualified_type(type);
 
 			names.insert(get_name(qualified_type));
 		}
@@ -215,7 +215,7 @@ void t_main_frame::fill_object_names()
 
 				if (!subtype_properties.has_subtypes())
 				{
-					t_qualified_adv_object_type qualified_type(type, major_subtype, 0);
+					t_qualified_adv_object_type qualified_type(type, major_subtype);
 
 					names.insert(get_name(qualified_type));
 				}

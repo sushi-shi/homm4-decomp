@@ -13,7 +13,6 @@
 #include "table.h"
 #include "terrain.h"
 
-int const k_terrain_colors_count = k_terrain_subterranean + 1;
 // Behind the keyword and the alpha. Each has four columns: transparent or not, red, green and blue.
 int const k_odd_squares_column = 2;
 int const k_even_squares_column = 6;
@@ -21,7 +20,7 @@ int const k_even_squares_column = 6;
 DATA_AT(0x00aa6f50)
 static t_combat_grid_colors g_bridge_colors;
 DATA_AT(0x00aa6ee0)
-static t_combat_grid_colors g_terrain_colors[k_terrain_colors_count];
+static t_combat_grid_colors g_terrain_colors[k_basic_terrain_count];
 
 DATA_AT(0x00aa6ed8)
 static t_pointer_cache<t_table> g_colors_table("combat_grid_colors");
@@ -68,7 +67,7 @@ void read_combat_grid_colors()
 		{
 			t_terrain_type terrain = get_terrain_type(keyword);
 
-			if (terrain < k_terrain_colors_count && terrain >= 0)
+			if (terrain < k_basic_terrain_count && terrain >= 0)
 				colors = &g_terrain_colors[terrain];
 		}
 		if (colors == NULL)

@@ -362,7 +362,6 @@ enum kept as int	src/game/battlefield.cpp	int*level*=*get_castle_level();	An ind
 needless cast:step of an enum	src/game/skill_properties.cpp	*t_skill_mastery(mastery + 1)*	The debug build has no call of enum_add there.
 needless cast:step of an enum	src/game/town.cpp	*k_building_library_1 + i*	The debug build has no call of enum_add there.
 reinterpret_cast	src/game/network_manager.cpp	*unsigned long const[*]>(data)*	The numbers stand in front of the bytes of the message.
-same constant twice	src/game/*	*k_basic_terrain_count *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
 same constant twice	src/game/*	*k_drop_shadow_size *	The four dialogs share no header that is known to hold it, and a new one would change what the compiler has seen.
 same constant twice	src/game/*	*k_team_view_nothing *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
 same constant twice	src/game/*	*k_view_cell_shift *	The adventure map and the battlefield have cells of their own; the two files of the map share abstract_adventure_map.h, see docs/cleanup/code-review.md.

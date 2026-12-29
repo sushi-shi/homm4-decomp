@@ -139,7 +139,6 @@ static t_terrain_texture const k_terrain_textures[] = {
 	{k_terrain_snow, 0, 1},     {k_terrain_sand, 0, 0},  {k_terrain_dirt, 0, 1},  {k_terrain_subterranean, 0, 1}};
 
 unsigned int const k_terrain_texture_count = ELEMENTS_OF(k_terrain_textures);
-int const          k_basic_terrain_count = k_terrain_subterranean + 1;
 
 namespace
 {
@@ -931,7 +930,7 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 			t_battlefield_terrain_tile& tile = map.get_tile(position);
 			int                         value = random(total, position.row, position.column, k_combat_random_terrain);
 
-			terrain = t_terrain_type(k_basic_terrain_count);
+			terrain = k_basic_terrain_count;
 			while (enum_decr(terrain) > k_terrain_grass)
 			{
 				value -= weights[terrain];

@@ -10,7 +10,7 @@
 
 static int const k_buffer_size = 0x4000;
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_shared_file::t_shared_file()
 {
 }
@@ -39,7 +39,7 @@ t_shared_file::~t_shared_file()
 		m_file->close();
 }
 
-// Dead in retail (never called), like the other functions of this class:
+// Dead in retail (never called), like the other functions of this class.
 t_resource_shared_file::t_resource_shared_file()
 {
 }

@@ -70,14 +70,17 @@ void t_stack_model_name_getter::visit(t_editor_hero const& hero)
 	}
 }
 
-VA(0x0055fb20, 0x1b8)
-static t_cached_ptr<t_adv_actor_model> get_model(std::string const& name)
+namespace
 {
-	t_cached_ptr<t_adv_actor_model> model = get_adv_actor_model_cache(name).get();
+	VA(0x0055fb20, 0x1b8)
+	t_cached_ptr<t_adv_actor_model> get_actor_model(std::string const& name)
+	{
+		t_cached_ptr<t_adv_actor_model> model = get_adv_actor_model_cache(name).get();
 
-	if (model.get() == NULL)
-		throw std::runtime_error("");
-	return model;
+		if (model.get() == NULL)
+			throw std::runtime_error("");
+		return model;
+	}
 }
 
 // In version 4 a guard at the default radius means no patrol. Version 5 adds a presence flag.
@@ -148,11 +151,11 @@ public:
 	void create_model()
 	{
 		get_model_name(m_troops, m_boat_type).swap(m_model_name);
-		m_model = ::get_model(m_model_name);
+		m_model = get_actor_model(m_model_name);
 	}
 	void load_model()
 	{
-		m_model = ::get_model(m_model_name);
+		m_model = get_actor_model(m_model_name);
 	}
 	void set_boat_type(t_town_type boat_type)
 	{
@@ -284,7 +287,7 @@ void t_editor_army::t_impl::update_model()
 	get_model_name(m_troops, m_boat_type).swap(name);
 	if (string_insensitive_compare(name, m_model_name) != 0)
 	{
-		m_model = ::get_model(name);
+		m_model = get_actor_model(name);
 		m_model_name.swap(name);
 		m_owner->on_model_changed();
 	}

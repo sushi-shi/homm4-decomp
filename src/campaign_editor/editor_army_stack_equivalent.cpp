@@ -66,7 +66,16 @@ namespace
 		    && left.get_creature_type() == right.get_creature_type()
 		    && left.get_count() == right.get_count();
 	}
+}
 
+VA(0x00562c70, 0x49)
+bool equivalent(t_editor_army_stack const& left, t_editor_army_stack const& right)
+{
+	return t_equivalency_tester().test(left, right);
+}
+
+namespace
+{
 	VA(0x00562cc0, 0xd)
 	void t_equivalency_tester::visit(t_editor_creature_stack const& first)
 	{
@@ -78,10 +87,4 @@ namespace
 	{
 		compare(first);
 	}
-}
-
-VA(0x00562c70, 0x49)
-bool equivalent(t_editor_army_stack const& left, t_editor_army_stack const& right)
-{
-	return t_equivalency_tester().test(left, right);
 }

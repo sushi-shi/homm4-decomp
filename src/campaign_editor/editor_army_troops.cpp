@@ -92,51 +92,54 @@ namespace
 	t_stack_writer g_stack_writer;
 }
 
-VA(0x00562f70, 0x29c)
-static bool read(std::streambuf& stream, std::auto_ptr<t_editor_army_stack>& result)
+namespace
 {
-	int type;
-
-	try
+	VA(0x00562f70, 0x29c)
+	bool read_army_stack(std::streambuf& stream, std::auto_ptr<t_editor_army_stack>& result)
 	{
-		type = get<signed char>(stream);
-	}
-	catch (t_streambuf_read_failure const&)
-	{
-		return false;
-	}
+		int type;
 
-	bool success;
-
-	switch (type)
-	{
-		case k_stack_type_none:
-			success = true;
-			result = std::auto_ptr<t_editor_army_stack>();
-			break;
-		case k_stack_type_creatures:
+		try
 		{
-			std::auto_ptr<t_editor_creature_stack> stack(new t_editor_creature_stack);
-
-			success = stack->read(stream);
-			if (success)
-				result = std::auto_ptr<t_editor_army_stack>(stack.release());
-			break;
+			type = get<signed char>(stream);
 		}
-		case k_stack_type_hero:
+		catch (t_streambuf_read_failure const&)
 		{
-			std::auto_ptr<t_editor_hero> hero(new t_editor_hero(k_random_hero_class, k_gender_unknown));
-
-			success = hero->read(stream);
-			if (success)
-				result = std::auto_ptr<t_editor_army_stack>(hero.release());
-			break;
+			return false;
 		}
-		default:
-			success = false;
-			break;
+
+		bool success;
+
+		switch (type)
+		{
+			case k_stack_type_none:
+				success = true;
+				result = std::auto_ptr<t_editor_army_stack>();
+				break;
+			case k_stack_type_creatures:
+			{
+				std::auto_ptr<t_editor_creature_stack> stack(new t_editor_creature_stack);
+
+				success = stack->read(stream);
+				if (success)
+					result = std::auto_ptr<t_editor_army_stack>(stack.release());
+				break;
+			}
+			case k_stack_type_hero:
+			{
+				std::auto_ptr<t_editor_hero> hero(new t_editor_hero(k_random_hero_class, k_gender_unknown));
+
+				success = hero->read(stream);
+				if (success)
+					result = std::auto_ptr<t_editor_army_stack>(hero.release());
+				break;
+			}
+			default:
+				success = false;
+				break;
+		}
+		return success;
 	}
-	return success;
 }
 
 namespace
@@ -242,7 +245,7 @@ bool t_editor_army_troops::read(std::streambuf& stream)
 	{
 		std::auto_ptr<t_editor_army_stack> stack;
 
-		if (!::read(stream, stack))
+		if (!read_army_stack(stream, stack))
 			return false;
 		stacks[slot] = stack;
 	}
@@ -267,7 +270,7 @@ bool t_editor_army_troops::read_stack(std::streambuf& stream)
 
 	std::auto_ptr<t_editor_army_stack> stack;
 
-	if (!::read(stream, stack))
+	if (!read_army_stack(stream, stack))
 		return false;
 	m_stacks[0] = stack;
 	std::fill(m_stacks + 1, m_stacks + k_stack_count, std::auto_ptr<t_editor_army_stack>());

@@ -76,94 +76,26 @@ bool t_editor_adv_object_writer::visit(t_editor_stationary_adv_object const& obj
 	return true;
 }
 
-// Older files have the directories of the models in the name.
-VA(0x0053ecf0, 0x151)
-static std::string read_model_name(std::streambuf& stream)
+namespace
 {
-	std::string result;
-
-	stream >> result;
-	std::replace(result.begin(), result.end(), '/', '-');
-	return result;
-}
-
-VA(0x0053ee50, 0x3b3)
-static std::auto_ptr<t_editor_stationary_adv_object> read_stationary_adv_object(std::streambuf& stream, t_adv_object_source source,
-                                                                                int version,
-                                                                                t_adv_object_type_change_set& accepted_changes)
-{
-	std::string model_name;
-
-	try
+	// Older files have the directories of the models in the name.
+	VA(0x0053ecf0, 0x151)
+	std::string read_model_name(std::streambuf& stream)
 	{
-		read_model_name(stream).swap(model_name);
-	}
-	catch (t_streambuf_read_failure const&)
-	{
-		return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
-	}
+		std::string result;
 
-	t_resource_cache<t_adv_object_model> model_cache = get_adv_object_model_cache(model_name);
-	t_cached_ptr<t_adv_object_model>     model = model_cache.get();
-
-	if (model.get() == NULL)
-		return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
-
-	t_qualified_adv_object_type type;
-
-	if (version >= 3)
-	{
-		if (!read(stream, type))
-			return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
-	}
-	else
-		type = model->get_qualified_type();
-	if (type != model->get_qualified_type())
-	{
-		typedef t_adv_object_type_change_set::value_type t_adv_object_type_change;
-
-		bool                     accepted = true;
-		t_adv_object_type_change change(model->get_qualified_type(), type);
-
-		if (accepted_changes.find(change) == accepted_changes.end())
-			switch (ask_bad_type(type, model->get_qualified_type(), model_name, source))
-			{
-			case k_bad_type_change:
-				break;
-			case k_bad_type_change_all:
-				accepted_changes.insert(t_adv_object_type_change(model->get_qualified_type(), type));
-				break;
-			default:
-				accepted = false;
-				break;
-			}
-		if (accepted)
-		{
-			std::auto_ptr<t_editor_stationary_adv_object> old_object = create_editor_adv_object(type, model_cache);
-
-			if (!old_object->read(stream))
-				return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
-
-			std::auto_ptr<t_editor_stationary_adv_object> new_object = create_editor_adv_object(model->get_qualified_type(), model_cache);
-
-			return new_object;
-		}
-		return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
-	}
-	else
-	{
-		std::auto_ptr<t_editor_stationary_adv_object> object = create_editor_adv_object(type, model_cache);
-
-		if (version >= 1 && !object->read(stream))
-			return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
-		return object;
+		stream >> result;
+		std::replace(result.begin(), result.end(), '/', '-');
+		return result;
 	}
 }
 
-VA(0x0053f240, 0x1c8)
-static std::auto_ptr<t_editor_army> read_army(std::streambuf& stream, int version)
+namespace
 {
-	if (version < 2)
+	VA(0x0053ee50, 0x3b3)
+	std::auto_ptr<t_editor_stationary_adv_object> read_stationary_adv_object(std::streambuf& stream, t_adv_object_source source,
+	                                                                                int version,
+	                                                                                t_adv_object_type_change_set& accepted_changes)
 	{
 		std::string model_name;
 
@@ -173,18 +105,95 @@ static std::auto_ptr<t_editor_army> read_army(std::streambuf& stream, int versio
 		}
 		catch (t_streambuf_read_failure const&)
 		{
-			return std::auto_ptr<t_editor_army>(NULL);
+			return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
 		}
-		map_adv_actor_model_name(model_name).swap(model_name);
-		return create_default_army(model_name);
+
+		t_resource_cache<t_adv_object_model> model_cache = get_adv_object_model_cache(model_name);
+		t_cached_ptr<t_adv_object_model>     model = model_cache.get();
+
+		if (model.get() == NULL)
+			return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
+
+		t_qualified_adv_object_type type;
+
+		if (version >= 3)
+		{
+			if (!read(stream, type))
+				return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
+		}
+		else
+			type = model->get_qualified_type();
+		if (type != model->get_qualified_type())
+		{
+			typedef t_adv_object_type_change_set::value_type t_adv_object_type_change;
+
+			bool                     accepted = true;
+			t_adv_object_type_change change(model->get_qualified_type(), type);
+
+			if (accepted_changes.find(change) == accepted_changes.end())
+				switch (ask_bad_type(type, model->get_qualified_type(), model_name, source))
+				{
+				case k_bad_type_change:
+					break;
+				case k_bad_type_change_all:
+					accepted_changes.insert(t_adv_object_type_change(model->get_qualified_type(), type));
+					break;
+				default:
+					accepted = false;
+					break;
+				}
+			if (accepted)
+			{
+				std::auto_ptr<t_editor_stationary_adv_object> old_object = create_editor_adv_object(type, model_cache);
+
+				if (!old_object->read(stream))
+					return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
+
+				std::auto_ptr<t_editor_stationary_adv_object> new_object = create_editor_adv_object(model->get_qualified_type(), model_cache);
+
+				return new_object;
+			}
+			return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
+		}
+		else
+		{
+			std::auto_ptr<t_editor_stationary_adv_object> object = create_editor_adv_object(type, model_cache);
+
+			if (version >= 1 && !object->read(stream))
+				return std::auto_ptr<t_editor_stationary_adv_object>(NULL);
+			return object;
+		}
 	}
+}
 
-	std::auto_ptr<t_editor_army> army(new t_editor_army);
+namespace
+{
+	VA(0x0053f240, 0x1c8)
+	std::auto_ptr<t_editor_army> read_army(std::streambuf& stream, int version)
+	{
+		if (version < 2)
+		{
+			std::string model_name;
 
-	// Evidence: 0x53f240+0x160 tests the version again even though it is at least 2 here.
-	if (version >= 1 && !army->read(stream))
-		return std::auto_ptr<t_editor_army>(NULL);
-	return army;
+			try
+			{
+				read_model_name(stream).swap(model_name);
+			}
+			catch (t_streambuf_read_failure const&)
+			{
+				return std::auto_ptr<t_editor_army>(NULL);
+			}
+			map_adv_actor_model_name(model_name).swap(model_name);
+			return create_default_army(model_name);
+		}
+
+		std::auto_ptr<t_editor_army> army(new t_editor_army);
+
+		// Evidence: 0x53f240+0x160 tests the version again even though it is at least 2 here.
+		if (version >= 1 && !army->read(stream))
+			return std::auto_ptr<t_editor_army>(NULL);
+		return army;
+	}
 }
 
 VA(0x0053f410, 0x6f)

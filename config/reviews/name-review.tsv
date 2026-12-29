@@ -175,8 +175,8 @@ function	t_abstract_script_action::execute	src/game/abstract_script_action.cpp	m
 function	t_abstract_script_action::finish_execute	src/game/abstract_script_action.cpp	proposed C		
 function	t_abstract_stationary_adv_object::get_subimage_depth_offset	src/game/abstract_stationary_adv_object.cpp	map		
 function	t_abstract_stationary_adv_object::is_decorative	src/game/abstract_stationary_adv_object.cpp	map		
-function	t_abstract_tile::get_anti_stealth	src/game/abstract_tile.cpp	map		
-function	t_abstract_tile::get_visibility	src/game/abstract_tile.cpp	map		
+function	t_abstract_tile::get_anti_stealth	src/game/abstract_tile.cpp	map	native	The debug map has this function of the class, and ours at 0x413640 is the one that every caller asks for the mastery
+function	t_abstract_tile::get_visibility	src/game/abstract_tile.cpp	map	native	The debug map has this function of the class, and ours at 0x413670 is the one that every caller asks for the visibility
 function	t_abstract_town::compute_scouting_range	src/game/abstract_town.cpp	map		
 function	t_abstract_town::destroy	src/game/abstract_town.cpp	map		
 function	t_abstract_town::get_castle_level	src/game/abstract_town.cpp	map		
@@ -1103,10 +1103,10 @@ enumerator	t_spell_source::k_spell_source_count	include/game/abstract_combat_cre
 enumerator	t_spell_source::k_spell_source_influence	include/game/abstract_combat_creature.h	-		
 enumerator	t_file_state::k_file_closed	include/game/abstract_file.h	-		
 enumerator	t_file_state::k_file_open	include/game/abstract_file.h	text: open		
-enumerator	t_tile_visibility::k_tile_explored	include/game/abstract_tile.h	-		
-enumerator	t_tile_visibility::k_tile_unexplored	include/game/abstract_tile.h	-		
-enumerator	t_tile_visibility::k_tile_visibility_count	include/game/abstract_tile.h	-		
-enumerator	t_tile_visibility::k_tile_visible	include/game/abstract_tile.h	-		
+enumerator	t_tile_visibility::k_tile_explored	include/game/abstract_tile.h	-	keep	Seen before and not now: the darkness is half opaque, and objects stand still
+enumerator	t_tile_visibility::k_tile_unexplored	include/game/abstract_tile.h	-	keep	The darkness is opaque and no object is found there; the state 0 of get_visibility
+enumerator	t_tile_visibility::k_tile_visibility_count	include/game/abstract_tile.h	-	native	The assert "visibility >= 0 && visibility < k_tile_visibility_count" of the debug map, whole by its length and checksum
+enumerator	t_tile_visibility::k_tile_visible	include/game/abstract_tile.h	-	keep	Seen now: no darkness, objects move
 enumerator	-::k_action_count	include/game/actor_model.h	-		
 enumerator	-::k_action_count	include/game/actor_model_definition.h	-		
 enumerator	-::k_cell_height	include/game/actor_model_definition.h	-		
@@ -3657,7 +3657,7 @@ enumerator	-::t_calculator_base::t_edge::k_edge_corner	src/game/transition_calcu
 enumerator	-::t_calculator_base::t_edge::k_edge_left	src/game/transition_calculator.cpp	text: left		
 enumerator	-::t_calculator_base::t_edge::k_edge_right	src/game/transition_calculator.cpp	text: right		
 constant	k_underlay_depth	include/game/abstract_combat_object.h	-		
-constant	k_max_tile_vertex_height	include/game/abstract_tile.h	-		
+constant	k_max_tile_vertex_height	include/game/abstract_tile.h	-	native	The assert "new_height >= 0 && new_height <= k_max_tile_vertex_height" of the debug map, whole by its length and checksum
 constant	k_ship_gold_cost	include/game/adv_shipyard.h	-		
 constant	k_ship_wood_cost	include/game/adv_shipyard.h	-		
 constant	k_gold_minus_experience	include/game/adv_treasure_chest.h	-		
@@ -3756,10 +3756,10 @@ constant	k_version	src/game/abstract_combat_creature.cpp	as in battlefield_passa
 constant	k_grail_spell_bonus	src/game/abstract_grail_data_source.cpp	-		
 constant	-::k_extension	src/game/abstract_stationary_adv_object.cpp	-		
 constant	-::k_prefix	src/game/abstract_stationary_adv_object.cpp	-		
-constant	-::k_maximum_light	src/game/abstract_tile.cpp	-		
-constant	-::k_minimum_light	src/game/abstract_tile.cpp	-		
-constant	-::k_visibility_bits	src/game/abstract_tile.cpp	-		
-constant	-::k_visibility_mask	src/game/abstract_tile.cpp	-		
+constant	-::k_maximum_light	src/game/abstract_tile.cpp	-	keep	compute_edge_light returns no more
+constant	-::k_minimum_light	src/game/abstract_tile.cpp	-	keep	compute_edge_light returns no less
+constant	-::k_visibility_bits	src/game/abstract_tile.cpp	-	keep	The state of a team in m_visibility_data has so many bits
+constant	-::k_visibility_mask	src/game/abstract_tile.cpp	-	keep	These bits, all set
 constant	k_map_version	src/game/abstract_town.cpp	-		
 constant	k_oldest_map_version	src/game/abstract_town.cpp	-		
 constant	-::k_experience	src/game/academy.cpp	-		
@@ -6060,24 +6060,24 @@ member	t_sound_header::m_size	include/game/abstract_sound.h	get_size
 member	t_sound_header::m_unknown_c	include/game/abstract_sound.h	-		
 member	t_abstract_stationary_adv_object::m_impl	include/game/abstract_stationary_adv_object.h	-		
 member	t_abstract_target::m_wounds	include/game/abstract_target.h	get_wounds		
-member	t_abstract_tile::m_has_rock_terrain_transition	include/game/abstract_tile.h	has_rock_terrain_transition		
-member	t_abstract_tile::m_road_type	include/game/abstract_tile.h	get_road_type		
-member	t_abstract_tile::m_rock_terrain_type	include/game/abstract_tile.h	get_rock_terrain_type		
-member	t_abstract_tile::m_terrain	include/game/abstract_tile.h	get_terrain		
-member	t_abstract_tile::m_terrain_subtype	include/game/abstract_tile.h	get_terrain_subtype		
-member	t_abstract_tile::m_transition_info_ptr	include/game/abstract_tile.h	-		
-member	t_abstract_tile::m_visibility_data	include/game/abstract_tile.h	-		
-member	t_abstract_tile::t_transition_info::road_vector	include/game/abstract_tile.h	-		
-member	t_abstract_tile::t_transition_info::terrain_vector	include/game/abstract_tile.h	-		
-member	t_abstract_tile_vertex::m_height	include/game/abstract_tile.h	get_height		
-member	t_abstract_tile_vertex::m_light	include/game/abstract_tile.h	get_light		
-member	t_road_transition::m_id	include/game/abstract_tile.h	get_id		
-member	t_road_transition::m_mask_set	include/game/abstract_tile.h	get_mask_set		
-member	t_road_transition::m_road_type	include/game/abstract_tile.h	get_road_type		
-member	t_terrain_transition::m_id	include/game/abstract_tile.h	get_id		
-member	t_terrain_transition::m_mask_set	include/game/abstract_tile.h	get_mask_set		
-member	t_terrain_transition::m_terrain	include/game/abstract_tile.h	get_terrain		
-member	t_terrain_transition::m_terrain_subtype	include/game/abstract_tile.h	get_terrain_subtype		
+member	t_abstract_tile::m_has_rock_terrain_transition	include/game/abstract_tile.h	has_rock_terrain_transition	keep	has_rock_terrain_transition returns it
+member	t_abstract_tile::m_road_type	include/game/abstract_tile.h	get_road_type	keep	get_road_type returns it
+member	t_abstract_tile::m_rock_terrain_type	include/game/abstract_tile.h	get_rock_terrain_type	keep	get_rock_terrain_type returns it
+member	t_abstract_tile::m_terrain	include/game/abstract_tile.h	get_terrain	keep	get_terrain returns it
+member	t_abstract_tile::m_terrain_subtype	include/game/abstract_tile.h	get_terrain_subtype	keep	get_terrain_subtype returns it
+member	t_abstract_tile::m_transition_info_ptr	include/game/abstract_tile.h	-	native	The assert "transition_num >= 0 && transition_num < m_transition_info_ptr->road_vector.size()" of the debug map, whole by its length and checksum
+member	t_abstract_tile::m_visibility_data	include/game/abstract_tile.h	-	keep	compute_default_visibility_data, a proven name, makes its first value; the state of each team in three bits
+member	t_abstract_tile::t_transition_info::road_vector	include/game/abstract_tile.h	-	native	The assert "transition_num >= 0 && transition_num < m_transition_info_ptr->road_vector.size()" of the debug map, whole by its length and checksum
+member	t_abstract_tile::t_transition_info::terrain_vector	include/game/abstract_tile.h	-	native	The assert "transition_num >= 0 && transition_num < m_transition_info_ptr->terrain_vector.size()" of the debug map, whole by its length and checksum
+member	t_abstract_tile_vertex::m_height	include/game/abstract_tile.h	get_height	keep	get_height returns it
+member	t_abstract_tile_vertex::m_light	include/game/abstract_tile.h	get_light	keep	get_light returns it
+member	t_road_transition::m_id	include/game/abstract_tile.h	get_id	keep	get_id returns it
+member	t_road_transition::m_mask_set	include/game/abstract_tile.h	get_mask_set	keep	get_mask_set returns it
+member	t_road_transition::m_road_type	include/game/abstract_tile.h	get_road_type	keep	get_road_type returns it
+member	t_terrain_transition::m_id	include/game/abstract_tile.h	get_id	keep	get_id returns it
+member	t_terrain_transition::m_mask_set	include/game/abstract_tile.h	get_mask_set	keep	get_mask_set returns it
+member	t_terrain_transition::m_terrain	include/game/abstract_tile.h	get_terrain	keep	get_terrain returns it
+member	t_terrain_transition::m_terrain_subtype	include/game/abstract_tile.h	get_terrain_subtype	keep	get_terrain_subtype returns it
 member	t_abstract_town::m_ai_importance	include/game/abstract_town.h	-		
 member	t_abstract_town::m_buildings	include/game/abstract_town.h	get_buildings		
 member	t_abstract_town::m_built_in_events	include/game/abstract_town.h	-		

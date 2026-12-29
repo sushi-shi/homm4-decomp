@@ -13,7 +13,7 @@
 # depends on them: abstract_stationary_adv_object adv_object_flag adv_object_model_cache adv_object_strings artifact_keyword
 # artifact_properties creature_traits disabled_check_listbox external_string hero_class_properties hero_portrait idle_processor
 # obstacle_brush_layer_window obstacle_paint_brush random_town_building_traits rock_terrain scenario_cut_scene_id
-# skill_properties spell_properties transition_calculator transitions
+# script_action_type script_expression_type skill_properties spell_properties transition_calculator transitions
 unit	second	utc	number
 abstract_adv_actor	1037210551	2002-11-13 18:02:31	848419283
 abstract_stationary_adv_object	1037210564	2002-11-13 18:02:44	158713310
@@ -98,6 +98,8 @@ obstacle_paint_brush	1037211668	2002-11-13 18:21:08	391331664
 random_town_building_traits	1037211701	2002-11-13 18:21:41	643015500
 rock_terrain	1037211720	2002-11-13 18:22:00	398810292
 scenario_cut_scene_id	1037211739	2002-11-13 18:22:19	3274927703
+script_action_type	1037211744	2002-11-13 18:22:24	314322728
+script_expression_type	1037211786	2002-11-13 18:23:06	3038814481
 select_skill	1037211794	2002-11-13 18:23:14	720025175
 select_spell	1037211814	2002-11-13 18:23:34	2894919740
 skill_properties	1037211820	2002-11-13 18:23:40	237993135

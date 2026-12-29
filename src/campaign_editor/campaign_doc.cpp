@@ -55,7 +55,9 @@
 namespace
 {
 	int const k_first_file_version = 3;
-	int const k_file_version = 22;
+	int const k_file_version_with_campaigns = 21; // before, a file held one map
+	int const k_file_version_with_transitions = 22; // before, those of the terrain are made when the file is read
+	int const k_file_version = k_file_version_with_transitions;
 	char const k_signature[] = "H4CAMPAIGN";
 
 	t_external_string const k_gathering_storm_required_error("gathering_storm_required_error");
@@ -525,7 +527,7 @@ namespace
 				t_inflate_filter filter(stream);
 
 				read_header(filter, version);
-				if (version < 21)
+				if (version < k_file_version_with_campaigns)
 					return std::auto_ptr<t_editor_campaign>(read_old_campaign(filter, version, name).release());
 			}
 			catch (t_inflate_filter::t_data_error const&)
@@ -539,7 +541,7 @@ namespace
 			else
 				campaign.reset(read_campaign<t_editor_single_scenario_campaign>(stream).release());
 
-			if (version < 22)
+			if (version < k_file_version_with_transitions)
 				update_transitions(*campaign);
 		}
 		catch (t_streambuf_read_failure const&)
@@ -562,7 +564,7 @@ namespace
 				int version;
 
 				read_header(filter, version);
-				if (version < 21)
+				if (version < k_file_version_with_campaigns)
 					return read_old_campaign(filter, version, name);
 			}
 			catch (t_inflate_filter::t_data_error const&)

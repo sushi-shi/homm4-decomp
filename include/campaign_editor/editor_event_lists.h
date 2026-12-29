@@ -44,12 +44,15 @@ void export_events(std::ostream& stream, t_events const& events)
 		event->export_text(stream);
 }
 
+// Evidence: with the iterator declared in the loop, import_text of the towns (0x005b8c80), which
+// reads four lists, calls string::_Tidy in its handler. The original has a copy of it there.
 template <class t_events>
 void import_events(std::istream& stream, t_events& events)
 {
+	t_events::iterator event;
 	t_events::iterator end = events.end();
 
-	for (t_events::iterator event = events.begin(); event != end; ++event)
+	for (event = events.begin(); event != end; ++event)
 		event->import_text(stream);
 }
 

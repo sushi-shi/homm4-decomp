@@ -432,8 +432,11 @@ t_screen_rect t_adv_object_listing_window_base::t_impl::compute_drag_rect() cons
 	return intersection(rect, get_client_rect());
 }
 
-// Evidence: we use a label for the shared exit that restores the bitmap after both loops.
-// A return inside the inner loop makes VC6 emit a second copy of the cleanup.
+// Evidence: there is one exit, so no return stands in the inner loop: VC6 would write the end of
+// the selection twice. It follows the flag at once, and no test of it is left.
+//
+// The screen DC is gone before the bitmap is selected, here and in the two other places. It is no
+// temporary in the call: VC6 would test the address of that one.
 VA(0x0041c0d0, 0x36d)
 void t_adv_object_listing_window_base::t_impl::draw(t_screen_rect const& rect)
 {
@@ -471,7 +474,8 @@ void t_adv_object_listing_window_base::t_impl::draw(t_screen_rect const& rect)
 	if (end_column > grid_size.x)
 		end_column = grid_size.x;
 
-	int num_objects = m_window.get_num_objects();
+	int  num_objects = m_window.get_num_objects();
+	bool is_past_last = false;
 
 	for (int row = first_row; row < end_row; row++)
 	{
@@ -480,15 +484,18 @@ void t_adv_object_listing_window_base::t_impl::draw(t_screen_rect const& rect)
 			int index = row * grid_size.x + column;
 
 			if (index >= num_objects)
-				goto done;
+			{
+				is_past_last = true;
+				break;
+			}
 
 			t_screen_point pos(column * cell_size.x, (row - scroll_pos) * cell_size.y);
 
 			draw_object(index, dc, pos, index == m_selection);
 		}
+		if (is_past_last)
+			break;
 	}
-done:
-	return;
 }
 
 VA(0x0041c500, 0x27f)

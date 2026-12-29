@@ -158,6 +158,9 @@ bool t_editor_script_simple_player_action<t_type>::write_data(std::streambuf& st
 	return t_editor_script_player_action_base::write(stream);
 }
 
+// Evidence: this, the player messages and the variables compare in their own type.
+// Through an operator of the base, as for the sequences, VC6 forms the address of the
+// base in all fourteen equals.
 template <t_script_action_type t_type>
 inline bool operator==(t_editor_script_simple_player_action<t_type> const& left,
                        t_editor_script_simple_player_action<t_type> const& right)

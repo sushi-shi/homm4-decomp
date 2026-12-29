@@ -198,7 +198,7 @@ namespace
 		int                  m_map_id;
 	}; // SIZE(t_map_key, 0x8)
 
-	struct t_info_less
+	struct t_map_key_less
 	{
 		bool operator()(t_map_key const& left, t_map_key const& right) const
 		{
@@ -207,7 +207,7 @@ namespace
 		}
 	};
 
-	typedef std::map<t_map_key, t_shared_ptr<map_window_details::t_internal_map_data>, t_info_less> t_internal_map_list;
+	typedef std::map<t_map_key, t_shared_ptr<map_window_details::t_internal_map_data>, t_map_key_less> t_internal_map_list;
 
 	// Evidence: the list guard at 0x85a789 immediately follows the guard of get_brush_size.
 	// With inline linkage both guards have common storage. VC6 then loads the list head
@@ -284,7 +284,7 @@ public:
 	t_editor_adventure_map const&                    m_adventure_map;
 	t_map_window_client&                             m_client;
 	int                                              m_minimized_count;
-	t_internal_map_list::iterator                    m_info; // of the map, with the other windows that show it
+	t_internal_map_list::iterator                    m_map_data; // of the map, with the other windows that show it
 	t_owned_ptr<t_map_renderer>                      m_renderer;
 	t_shared_ptr<t_mfc_dib_section<unsigned short> > m_back_buffer;
 	t_owned_ptr<map_window_details::t_drop_target>   m_drop_target;
@@ -748,9 +748,9 @@ namespace
 			{
 				for (point.row = 0; point.row < k_table_size; ++point.row)
 				{
-					double d = distance(point) / 4.0;
+					double deviation = distance(point) / 4.0;
 
-					weights[point.column][point.row] = pow(k_e, -(d * d / 2.0));
+					weights[point.column][point.row] = pow(k_e, -(deviation * deviation / 2.0));
 				}
 			}
 			is_empty = false;
@@ -760,7 +760,7 @@ namespace
 
 		point.column = absolute_value(offset.column);
 		point.row = absolute_value(offset.row);
-		point <<= k_maximum_elevation_brush_size - brush_size;
+		point <<= k_max_elevation_brush_size - brush_size;
 		return weights[point.column][point.row];
 	}
 
@@ -1293,22 +1293,22 @@ t_map_window::t_impl::t_impl(t_map_window& window, t_campaign_doc_body& doc_body
 
 		if (i != list.end())
 		{
-			m_info = i;
-			m_info->second->add_window(&m_window);
+			m_map_data = i;
+			m_map_data->second->add_window(&m_window);
 		}
 		else
 		{
 			t_shared_ptr<map_window_details::t_internal_map_data> data(
 				new map_window_details::t_internal_map_data(m_doc_body, m_map_id));
 
-			m_info = list.insert(std::make_pair(t_map_key(m_doc_body, m_map_id), data)).first;
+			m_map_data = list.insert(std::make_pair(t_map_key(m_doc_body, m_map_id), data)).first;
 			try
 			{
-				m_info->second->add_window(&m_window);
+				m_map_data->second->add_window(&m_window);
 			}
 			catch (...)
 			{
-				list.erase(m_info);
+				list.erase(m_map_data);
 				throw;
 			}
 		}
@@ -1323,13 +1323,13 @@ t_map_window::t_impl::t_impl(t_map_window& window, t_campaign_doc_body& doc_body
 VA(0x005e63a0, 0x218)
 t_map_window::t_impl::~t_impl()
 {
-	int count = m_info->second->remove_window(&m_window);
+	int count = m_map_data->second->remove_window(&m_window);
 
 	if (count <= 0)
 	{
 		t_internal_map_list& list = get_internal_map_list();
 
-		list.erase(m_info);
+		list.erase(m_map_data);
 	}
 	get_windows().erase(&m_window);
 }
@@ -2365,7 +2365,7 @@ bool t_map_window::t_impl::on_drop(COleDataObject* data_object, DROPEFFECT effec
 		std::auto_ptr<t_level_map_point_2d> drop_pos(new t_level_map_point_2d);
 
 		*drop_pos = t_level_map_point_2d(pos, m_renderer->get_view_level());
-		m_info->second->set_drop_pos(drop_pos);
+		m_map_data->second->set_drop_pos(drop_pos);
 	}
 	return true;
 }
@@ -3690,7 +3690,7 @@ void t_map_window::OnLButtonDown(UINT nFlags, CPoint point)
 
 				if (source.DoDragDrop(DROPEFFECT_COPY | DROPEFFECT_MOVE) & DROPEFFECT_MOVE)
 				{
-					t_owned_ptr<t_level_map_point_2d> drop_pos(impl.m_info->second->remove_drop_pos());
+					t_owned_ptr<t_level_map_point_2d> drop_pos(impl.m_map_data->second->remove_drop_pos());
 
 					if (drop_pos.get() != NULL)
 						impl.move_object(object_id, *drop_pos);

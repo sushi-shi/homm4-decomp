@@ -1500,7 +1500,6 @@ namespace
 
 	protected:
 		t_adjustment_action_dialog(t_script_context script_context, int minimum, int maximum);
-
 		t_adjustment_action_dialog(t_script_context const& script_context, int minimum, int maximum, t_target target,
 		                           int const& adjustment);
 
@@ -2305,9 +2304,12 @@ namespace
 	public:
 		t_give_skill_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 
-		// Evidence: 0x4aaca0 has a copy of this constructor. Its cost is the first one at which VC6
-		// does not keep an ordinary function for that, so the body stands in the class. The
-		// deleting destructor at 0x49f570 shows that the other constructor is an ordinary one.
+		// Chosen for the match, not proven: the body in the class.
+		//
+		// Evidence: 0x4aaca0 has a copy of this constructor, and the deleting destructor
+		// at 0x49f570 shows that at least one of the two is an ordinary function. As one,
+		// this text costs 175, the first number at which VC6 keeps no body for copies. A
+		// cheaper text would do as well.
 		t_give_skill_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
 		                    t_editor_script_give_skill const& action)
 			: t_base(script_context, action.get_target()), m_skill_type(action.get_skill_type()),

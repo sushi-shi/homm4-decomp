@@ -56,9 +56,9 @@ namespace
 			auto const& after = copy->get_map(copy->get_map_id(i));
 
 			if (before.get_size() != after.get_size() || before.get_num_levels() != after.get_num_levels()
-			    || before.get_map_name() != after.get_map_name()
-			    || before.get_map_description() != after.get_map_description()
-			    || before.get_map_difficulty() != after.get_map_difficulty())
+       || before.get_map_name() != after.get_map_name()
+       || before.get_map_description() != after.get_map_description()
+       || before.get_map_difficulty() != after.get_map_difficulty())
 				throw std::runtime_error("The scenario properties changed.");
 		}
 		std::stringstream text;

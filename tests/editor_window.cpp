@@ -70,7 +70,7 @@ namespace
 		check(tile(*start).get_terrain() == first && tile(*end).get_terrain() == first, "A stroke missed its end.");
 		check(tile(*end + t_map_point_2d(1, 1)).get_terrain() == first, "Medium brush did not cover two tiles.");
 		check(window.command(ID_EDIT_UNDO) && tile(*start).get_terrain() == original && tile(*end).get_terrain() == original,
-		      "One stroke should be one change.");
+        "One stroke should be one change.");
 		check(window.command(ID_EDIT_REDO) && tile(*start).get_terrain() == first, "Redo lost a terrain change.");
 		check(window.command(ID_TOOLS_ROAD_TOOL), "Could not switch to roads.");
 		press(options, IDC_SMALL_BRUSH);
@@ -91,7 +91,7 @@ namespace
 		view.releaseButton(MouseButton::Left);
 		check(tile(road).get_rock_terrain_type() == k_rock_none, "Rock eraser failed.");
 		check(window.command(ID_TOOLS_ROAD_TOOL) && options.get<Combo>(IDC_TERRAIN_TYPE).selected() == k_road_dirt,
-		      "Tool switch lost the road type.");
+        "Tool switch lost the road type.");
 		check(window.command(ID_TOOLS_ELEVATION_TOOL), "Could not switch to elevation.");
 		auto& sliders = window.contents()->get<Dialog>(IDD_ELEVATION_TOOL);
 
@@ -108,7 +108,7 @@ namespace
 		check(window.command(ID_EDIT_UNDO) && height() == start_height, "Undo lost the original height.");
 		check(window.command(ID_EDIT_REDO) && height() == start_height + 32, "Redo lost a height change.");
 		check(window.command(ID_TOOLS_SELECTION_TOOL) && !options.isVisible() && !view.brush_position(),
-		      "Selection left a brush active.");
+        "Selection left a brush active.");
 		return road;
 	}
 
@@ -127,7 +127,7 @@ namespace
 	}
 
 	void exercise_players(editor::t_editor_window& window, Script& player, t_editor_adv_object const& town,
-	                      t_level_map_point_2d pos)
+                       t_level_map_point_2d pos)
 	{
 		auto& doc = *window.current();
 		auto& map = doc.map();
@@ -168,7 +168,7 @@ namespace
 		auto const& red = map.get_player_info(k_player_red);
 
 		check(red.has_max_level() && red.get_max_level() == 17 && red.get_ai_importance() == k_ai_importance_vital,
-		      "Player settings were lost.");
+        "Player settings were lost.");
 		check(map.has_player_teams() && map.get_teams().size() == 1, "The alliance was not applied.");
 		check(window.command(ID_EDIT_UNDO) && !doc.map().has_player_teams(), "Undo left the players allied.");
 		check(window.command(ID_EDIT_UNDO) && window.command(ID_EDIT_UNDO), "Could not undo the two towns.");
@@ -203,7 +203,7 @@ namespace
 			auto& list = skills.get<List>(IDC_HERO_SKILLS);
 
 			check(list.itemWith(k_skill_estates) >= 0 && list.itemWith(k_skill_nobility) >= 0,
-			      "Adding a secondary skill did not add its prerequisite.");
+         "Adding a secondary skill did not add its prerequisite.");
 			choose(skills, IDC_HERO_SKILLS, list.itemWith(k_skill_nobility));
 			press(skills, IDC_REMOVE_BUTTON);
 			check(list.itemWith(k_skill_estates) == -1, "Removing a primary skill left its dependent skill.");
@@ -245,15 +245,15 @@ namespace
 		auto* hero = dynamic_cast<t_editor_hero const*>(troops.get_stack(3));
 
 		check(hero && hero->get_name() == "Warden" && hero->get_hero_class() == k_hero_class_knight &&
-		      hero->get_portrait_id() != -1 && hero->get_gender() == k_gender_female, "Wrong hero or portrait.");
+        hero->get_portrait_id() != -1 && hero->get_gender() == k_gender_female, "Wrong hero or portrait.");
 		check(hero->get_biography() == "At the castle gate." && hero->get_level() == 18 && hero->get_skills() &&
-		      (*hero->get_skills())[k_skill_estates] == k_mastery_advanced, "Wrong hero details.");
+        (*hero->get_skills())[k_skill_estates] == k_mastery_advanced, "Wrong hero details.");
 		auto* armor = hero->get_artifact(k_artifact_slot_torso);
 
 		check(armor && armor->get_type() == k_artifact_adamantine_armor, "The hero did not equip the armor.");
 		check(hero->get_spells().count() == 1 && hero->get_bonus(t_editor_hero::k_bonus_attack) == 9 &&
-		      hero->get_bonus(t_editor_hero::k_bonus_speed) == 4 && hero->get_ai_importance() == k_ai_importance_vital,
-		      "Wrong spell, bonuses or AI priority.");
+        hero->get_bonus(t_editor_hero::k_bonus_speed) == 4 && hero->get_ai_importance() == k_ai_importance_vital,
+        "Wrong spell, bonuses or AI priority.");
 	}
 
 	void assign_priorities(Dialog& dialog)
@@ -262,7 +262,7 @@ namespace
 		auto& list = page.get<List>(IDC_AI_IMPORTANCE_LIST);
 
 		check(!page.text().starts_with('%') && list.count() == 0 && !page.control(IDC_EDIT_BUTTON).isEnabled(),
-		      "New map had assigned artifact priorities.");
+        "New map had assigned artifact priorities.");
 		press(page, IDC_ADD_AI_IMPORTANCE);
 		check(list.count() == 1 && list.selected() == 0, "New priority wasn't selected.");
 		press(page, IDC_EDIT_BUTTON);
@@ -309,9 +309,9 @@ namespace
 	void check_priorities(t_editor_adventure_map const& map)
 	{
 		check(map.get_artifact_ai_importance_map().at(k_artifact_adamantine_shield) == k_ai_importance_vital
-		      && map.get_scroll_ai_importance_map().at(k_spell_bless) == k_ai_importance_vital
-		      && map.get_parchment_ai_importance_map().at(k_spell_bless) == k_ai_importance_high,
-		      "Lost artifact priorities.");
+        && map.get_scroll_ai_importance_map().at(k_spell_bless) == k_ai_importance_vital
+        && map.get_parchment_ai_importance_map().at(k_spell_bless) == k_ai_importance_high,
+        "Lost artifact priorities.");
 	}
 
 	struct t_restrictions
@@ -350,7 +350,7 @@ namespace
 					for (i32 row = 0; row < list.count(); ++row)
 					{
 						if (!list.check(row) || id(row) < 0 || get_default_hero_class(id(row)) != get_default_hero_class(first)
-						    || get_default_is_male(id(row)) != get_default_is_male(first))
+          || get_default_is_male(id(row)) != get_default_is_male(first))
 							continue;
 						if (list.isItemEnabled(row))
 						{
@@ -395,7 +395,7 @@ namespace
 			check(map.get_allowed_skills_customized() && !map.get_allowed_skills()[skill], "Lost a skill restriction.");
 			check(map.get_allowed_artifacts_customized() && !map.get_allowed_artifacts()[artifact], "Lost an artifact restriction.");
 			check(map.get_carryover_in_artifacts()[incoming] == allowed_in && map.get_carryover_out_artifacts()[outgoing] == allowed_out,
-			      "Changed the artifacts that cross scenario boundaries.");
+         "Changed the artifacts that cross scenario boundaries.");
 		}
 	};
 
@@ -474,15 +474,15 @@ namespace
 		auto const* states = town.get_buildings();
 
 		check(states && (*states)[k_building_fort] == t_editor_town_base::k_building_built &&
-		      (*states)[k_building_castle] == t_editor_town_base::k_building_built &&
-		      (*states)[k_building_dwelling_3] == t_editor_town_base::k_building_not_built &&
-		      (*states)[k_building_dwelling_4] == t_editor_town_base::k_building_built, "Wrong town buildings.");
+        (*states)[k_building_castle] == t_editor_town_base::k_building_built &&
+        (*states)[k_building_dwelling_3] == t_editor_town_base::k_building_not_built &&
+        (*states)[k_building_dwelling_4] == t_editor_town_base::k_building_built, "Wrong town buildings.");
 		check(town.has_custom_skills() && town.get_required_skills().count() == 4 &&
-		      (town.get_allowed_skills() & town.get_required_skills()) == town.get_required_skills(), "Wrong town school.");
+        (town.get_allowed_skills() & town.get_required_skills()) == town.get_required_skills(), "Wrong town school.");
 		auto const& fixed = dynamic_cast<t_editor_town const&>(town);
 
 		check(fixed.get_required_spells().count() == 4 &&
-		      (fixed.get_allowed_spells() & fixed.get_required_spells()) == fixed.get_required_spells(), "Wrong guild spells.");
+        (fixed.get_allowed_spells() & fixed.get_required_spells()) == fixed.get_required_spells(), "Wrong guild spells.");
 	}
 
 	void exercise_town(editor::t_editor_window& window, Script& player, i32 id)
@@ -550,7 +550,7 @@ namespace
 		auto const& town = check_town();
 
 		check(town.get_given_name() == "The north gate" && town.get_owner() == k_player_red &&
-		      town.get_ai_importance() == k_ai_importance_high, "The town did not keep its name, owner and priority.");
+        town.get_ai_importance() == k_ai_importance_high, "The town did not keep its name, owner and priority.");
 		check(town.get_garrison(), "No custom garrison.");
 		check_hero(*town.get_garrison());
 		check_town_upgrades(town);
@@ -577,7 +577,7 @@ namespace
 		Desktop::current().pressKey({ Key::Enter, 0 });
 		check(check_town().get_given_name() == "The north gate", "Cancel renamed a town.");
 		check(window.command(ID_EDIT_UNDO) && check_town().get_given_name() == name && check_town().get_owner() == owner,
-		      "Undo did not restore the town.");
+        "Undo did not restore the town.");
 		view.select(id);
 	}
 
@@ -602,7 +602,7 @@ namespace
 		auto* patrol = army.get_patrol_info();
 
 		check(patrol && patrol->get_type() == t_editor_patrol_info::k_type_wander && patrol->get_radius() == 11,
-		      "Patrol settings did not reach the army.");
+        "Patrol settings did not reach the army.");
 		check(window.command(ID_EDIT_UNDO) && window.command(ID_EDIT_UNDO), "Unable to undo the army.");
 	}
 
@@ -682,7 +682,7 @@ namespace
 		view.select(picked);
 		check(window.command(ID_EDIT_CUT) && view.selected() == -1, "Cut left an active selection.");
 		check(window.command(ID_EDIT_UNDO) && window.command(ID_EDIT_UNDO) && window.command(ID_EDIT_UNDO),
-		      "Couldn't undo cut, paste and placement.");
+        "Couldn't undo cut, paste and placement.");
 	}
 
 	void exercise_obstacles(editor::t_editor_window& window)
@@ -707,7 +707,7 @@ namespace
 		press(panel, IDC_FILL_OBSTACLE_AREA);
 		check(!map.get_recorded_obstacles().empty(), "Refill left the area empty.");
 		check(window.command(ID_EDIT_UNDO) && window.current()->map().get_recorded_obstacles().size() == count,
-		      "Refill could not be undone.");
+        "Refill could not be undone.");
 		check(window.command(ID_EDIT_UNDO) && window.current()->map().has_obstacle_area(), "Undo lost the obstacle area.");
 		check(window.command(ID_EDIT_UNDO) && !window.current()->map().has_obstacle_area(), "Undo left an area.");
 		window.command(ID_TOOLS_SELECTION_TOOL);
@@ -838,10 +838,10 @@ namespace
 		check_priorities(doc->map());
 		check(doc->map().get_const_tile(road).get_road_type() == k_road_dirt, "The road disappeared on save.");
 		check(doc->map().get_custom_victory_condition_enabled() && !doc->map().is_standard_victory_condition_enabled()
-		      && doc->map().get_victory_condition() == "Capture the gate.", "Win conditions disappeared on save.");
+        && doc->map().get_victory_condition() == "Capture the gate.", "Win conditions disappeared on save.");
 		player.then([](Dialog& dialog) { press(dialog, IDYES); });
 		check(window.command(ID_CAMPAIGN_REMOVE_SCENARIO) && doc->campaign().get_map_count() == 1,
-		      "Remove Scenario failed.");
+        "Remove Scenario failed.");
 		check(!window.command(ID_CAMPAIGN_REMOVE_SCENARIO), "Cannot remove the last scenario.");
 		check(window.command(ID_EDIT_UNDO) && doc->campaign().get_map_count() == 2, "Undo failed to restore the map.");
 		check(player.isDone(), "The editor did not show an expected dialog.");

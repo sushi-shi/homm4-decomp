@@ -111,14 +111,11 @@ t_vector_set<t_key, t_less, t_allocator>::find(t_key const& key) const
 	const_iterator stop = end();
 	const_iterator i = lower_bound(key);
 
-	if (i == stop || !key_comp()(key, *i))
-		return i;
-	return stop;
+	if (i != stop && key_comp()(key, *i))
+		return stop;
+	return i;
 }
 
-// Evidence: the editor's get_footprint_vertices expands three inserts, calls the
-// fourth and expands the set copy. Giving the else a block keeps that copy out of
-// line. With the local in lower_bound, get_differing_points also fits this form.
 template <class t_key, class t_less, class t_allocator>
 inline std::pair<t_vector_set<t_key, t_less, t_allocator>::iterator, bool>
 t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
@@ -147,13 +144,14 @@ inline void t_vector_set<t_key, t_less, t_allocator>::insert(iterator first, ite
 		insert(*first++);
 }
 
+// Evidence: five functions of the campaign editor, two of them the same since 1.0, copy or
+// call this only if it costs 57 or 58. With the begin() and end() of the set it costs 53. The
+// debug build has the same code for both.
 template <class t_key, class t_less, class t_allocator>
 inline typename t_vector_set<t_key, t_less, t_allocator>::const_iterator
 t_vector_set<t_key, t_less, t_allocator>::lower_bound(t_key const& key) const
 {
-	const_iterator result = std::lower_bound(begin(), end(), key, key_comp());
-
-	return result;
+	return std::lower_bound(m_data.begin(), m_data.end(), key, key_comp());
 }
 
 template <class t_key, class t_less, class t_allocator>

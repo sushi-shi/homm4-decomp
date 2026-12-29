@@ -389,7 +389,7 @@ void t_main_frame::load_obstacle_brushes()
 			if (file.open(k_current_obstacle_brush_file_name.c_str(), std::ios::in | std::ios::binary) != NULL
 			    || file.open(k_default_obstacle_brush_file_name.c_str(), std::ios::in | std::ios::binary) != NULL)
 			{
-				t_inflate_filter             stream(file, 3);
+				t_inflate_filter             stream(file);
 				t_adv_object_type_change_set accepted_changes;
 
 				if (!g_obstacle_paint_brushes.read(stream, k_adv_object_source_brush, accepted_changes))

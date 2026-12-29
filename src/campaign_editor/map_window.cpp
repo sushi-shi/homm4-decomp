@@ -1259,7 +1259,7 @@ void map_window_details::t_internal_map_data::update_obstacle_brush_layer_map()
 VA(0x005e5bd0, 0x523)
 t_map_window::t_impl::t_impl(t_map_window& window, t_campaign_doc_body& doc_body, int map_id, t_map_window_client& client,
                              int minimized_count)
-	: t_idle_processor(1, 20),
+	: t_idle_processor(1, k_minimum_idle_delay),
 	  m_window(window),
 	  m_doc_body(doc_body),
 	  m_map_id(map_id),

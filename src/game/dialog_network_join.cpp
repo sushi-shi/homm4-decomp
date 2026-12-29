@@ -220,6 +220,8 @@ inline t_server_info::t_server_info() // expansion is not set
 	has_password = false;
 }
 
+// Evidence: update_servers() compares the parts one by one, where IsEqualGUID() of the library
+// calls memcmp(), and with the comparison written into its loop it has other code.
 static inline bool is_same_session(GUID const& left, GUID const& right)
 {
 	return left.Data1 == right.Data1 && left.Data2 == right.Data2 && left.Data3 == right.Data3

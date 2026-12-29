@@ -66,3 +66,5 @@ include/campaign_editor/portrait_control.h	0	0		2b2d59d37efbb2edac714bed2ddb4f99
 include/campaign_editor/mfc_dc_state.h	10	0		4a6a8fc429c49815f46a78dbc06445b5d9ba44dad41e5c4d09187fcb5a41f5b2
 include/campaign_editor/mfc_dib_section.h	2	0		5b9f3e531c178803306c77f82a3093a633deb6aadc261fe0b608aa87556a33de
 include/campaign_editor/mfc_screen_rect.h	2	0		8f1f1251608a0a7096acdb53909bc60d9d68a0956a0ba151a69c3ef53ce2dfb4
+include/campaign_editor/editor_hero.h	25	0		4801903637d6f389d779260599eba4fce089ab12f44e408d3a8b6f1cf43f2021
+src/campaign_editor/editor_hero.cpp	43	7	Skill writer tests end first	e05e4fb7ad149440461188ec33e993a9fddbd31016fa87105dd388c2cb82adef

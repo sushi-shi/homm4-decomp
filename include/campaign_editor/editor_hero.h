@@ -17,13 +17,13 @@
 #include "editor_army_stack.h"
 #include "editor_army_stack_visitor.h"
 #include "editor_artifact.h"
-#include "town_type.h"
 #include "hero.h"
 #include "hero_class.h"
 #include "owned_ptr.h"
 #include "skill.h"
 #include "spell.h"
 #include "static_vector.h"
+#include "town_type.h"
 
 // How well a hero masters each skill.
 class t_skill_masteries : public t_static_vector<t_skill_mastery, k_skill_type_count>
@@ -38,6 +38,7 @@ public:
 extern t_hero_class const k_random_hero_class;
 
 int const k_maximum_hero_level = 40;
+int const k_maximum_hero_bonus = 99;
 
 class t_editor_hero : public t_editor_army_stack, public t_editor_abstract_scriptable_hero
 {
@@ -124,7 +125,7 @@ public:
 	}
 	t_editor_hero& operator=(t_editor_hero const& other);
 	bool           read(std::streambuf& stream);
-	std::auto_ptr<t_editor_artifact> remove_artifact(t_artifact_slot slot) // null from an empty slot
+	std::auto_ptr<t_editor_artifact> remove_artifact(t_artifact_slot slot) // empty if the slot was empty
 	{
 		return std::auto_ptr<t_editor_artifact>(m_artifacts[slot].release());
 	}

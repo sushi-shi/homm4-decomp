@@ -30917,8 +30917,8 @@ rva	size	kind	name	unit	evidence
 0x426dbd	0x0	data	_?$S23@?1??get_level_map@@YIABV?$t_enum_map@W4t_artifact_level@@@@XZ@4EA	artifact_keyword	referent
 0x426dc0	0x0	data	_?slot_map@?1??get_slot_map@@YIABV?$t_enum_map@W4t_artifact_slot@@@@XZ@4V2@B	artifact_keyword	referent
 0x426de8	0x0	data	_k_type_map	artifact_keyword	referent
-0x426e10	0x0	data	_k_parchment_text	artifact_properties	referent
-0x427208	0x0	data	_k_scroll_text	artifact_properties	referent
+0x426e10	0x0	data	_k_text_parchment	artifact_properties	referent
+0x427208	0x0	data	_k_text_scroll	artifact_properties	referent
 0x42721c	0x0	data	_?$S28@?1??get_properties@@YIABUt_artifact_properties@?%c:\work\campaign_editor\artifact_properties.cpp@@W4t_artifact_type@@@Z@4EA	artifact_properties	referent
 0x427620	0x0	data	_?s_properties@?1??get_properties@@YIABUt_artifact_properties@?%c:\work\campaign_editor\artifact_properties.cpp@@W4t_artifact_type@@@Z@4PAU23@A	artifact_properties	referent
 0x42db00	0x0	data	_?s_properties_read@?1??get_properties@@YIABUt_artifact_properties@?%c:\work\campaign_editor\artifact_properties.cpp@@W4t_artifact_type@@@Z@4_NA	artifact_properties	referent

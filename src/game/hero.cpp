@@ -348,8 +348,8 @@ t_hero::t_hero(t_default_hero const& hero, t_town_type alignment)
 	m_portrait_id = hero.portrait_id;
 	m_gender = hero.is_male ? k_gender_male : k_gender_female;
 	m_uses_spellcaster_model = is_spellcaster(get_class());
-	m_ranged_model_name = hero.ranged_model_name;
-	m_model_name = hero.model_name;
+	m_custom_ranged_model_name = hero.ranged_model_name;
+	m_custom_model_name = hero.model_name;
 	if (get_class() < k_hero_class_basic_count)
 	{
 		std::vector<t_skill> const& skills = get_starting_skills(get_class());
@@ -385,13 +385,13 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 	{
 		t_default_hero hero = get_default_hero(m_biography_id);
 
-		m_ranged_model_name = hero.ranged_model_name;
-		m_model_name = hero.model_name;
+		m_custom_ranged_model_name = hero.ranged_model_name;
+		m_custom_model_name = hero.model_name;
 	}
 	else
 	{
-		m_ranged_model_name.erase();
-		m_model_name.erase();
+		m_custom_ranged_model_name.erase();
+		m_custom_model_name.erase();
 	}
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		m_artifacts[slot] = data.get_artifact(slot);
@@ -1567,7 +1567,7 @@ VA(0x0072de50, 0x228)
 t_cached_ptr<t_combat_actor_model> t_hero::get_combat_model(double scale) const
 {
 	bool               is_ranged = get_skill(k_skill_archery) > k_mastery_none || artifact_gives_ability(*this, k_ability_ranged);
-	std::string const& name = is_ranged ? m_ranged_model_name : m_model_name;
+	std::string const& name = is_ranged ? m_custom_ranged_model_name : m_custom_model_name;
 
 	if (name.size() != 0)
 	{
@@ -1583,9 +1583,9 @@ t_cached_ptr<t_combat_actor_model> t_hero::get_combat_model(double scale) const
 VA(0x0072e080, 0x19b)
 t_cached_ptr<t_adv_actor_model> t_hero::get_adv_model() const
 {
-	if (m_model_name.size() != 0)
+	if (m_custom_model_name.size() != 0)
 	{
-		t_cached_ptr<t_adv_actor_model> model = get_adv_actor_model_cache(m_model_name).get();
+		t_cached_ptr<t_adv_actor_model> model = get_adv_actor_model_cache(m_custom_model_name).get();
 
 		if (model.get() != NULL)
 			return model;
@@ -1652,7 +1652,7 @@ bool t_hero::write(std::streambuf& stream) const
 	put<unsigned char>(stream, m_ai_importance);
 	put<unsigned char>(stream, m_max_experience_flag);
 
-	if (!write_string16(stream, m_ranged_model_name) || !write_string16(stream, m_model_name))
+	if (!write_string16(stream, m_custom_ranged_model_name) || !write_string16(stream, m_custom_model_name))
 		return false;
 	return true;
 }
@@ -1795,18 +1795,18 @@ bool t_hero::read(std::streambuf& stream)
 		{
 			t_default_hero const& hero = get_default_hero(m_biography_id);
 
-			m_ranged_model_name = hero.ranged_model_name;
-			m_model_name = hero.model_name;
+			m_custom_ranged_model_name = hero.ranged_model_name;
+			m_custom_model_name = hero.model_name;
 		}
 		else
 		{
-			m_model_name.erase();
-			m_ranged_model_name.erase();
+			m_custom_model_name.erase();
+			m_custom_ranged_model_name.erase();
 		}
 	}
 	else
 	{
-		if (!read_string16(stream, m_ranged_model_name) || !read_string16(stream, m_model_name))
+		if (!read_string16(stream, m_custom_ranged_model_name) || !read_string16(stream, m_custom_model_name))
 			return false;
 	}
 	update_artifact_spells();
@@ -2418,8 +2418,8 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 		m_name = hero.name;
 	map.record_hero_usage(hero.biography_id, hero.portrait_id);
 	m_biography_id = hero.biography_id;
-	m_ranged_model_name = hero.ranged_model_name;
-	m_model_name = hero.model_name;
+	m_custom_ranged_model_name = hero.ranged_model_name;
+	m_custom_model_name = hero.model_name;
 	m_alignment = ::get_alignment(get_class());
 
 	bool has_skills = std::find_if(m_skills, m_skills + k_skill_type_count,

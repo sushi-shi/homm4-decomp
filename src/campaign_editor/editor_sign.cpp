@@ -64,9 +64,10 @@ void t_editor_sign::import_text(std::istream& stream)
 	}
 }
 
-// The text came with version 1.
+// Version 1 added the text.
 //
-// Retail bug: nobody looks whether the text could be read.
+// Retail bug: a short read leaves the previous text intact. The sign still
+// reports success because it ignores the return value of read_string16.
 VA(0x005b5840, 0xbe)
 bool t_editor_sign::read(std::streambuf& stream)
 {
@@ -87,7 +88,7 @@ bool t_editor_sign::read(std::streambuf& stream)
 	return true;
 }
 
-// Retail bug: nobody looks whether the text could be written.
+// Retail bug: the sign reports success even if write_string16 returns false.
 VA(0x005b5900, 0xc8)
 bool t_editor_sign::write(std::streambuf& stream) const
 {

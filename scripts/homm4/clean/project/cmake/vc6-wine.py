@@ -54,6 +54,8 @@ LONGEST = 16000
 CLOCK = 1040688000
 #: The folder of the tables for the link, and that beside the program for the copies that this link reads.
 TOLD = "exact-link"
+#: How the build tells the linker of a folder with libraries. The linker looks there before it looks into LIB.
+LIBPATH = "/libpath:"
 #: Folder of the source tree -> its place on drive C:, for both programs.
 PLACES = {"include": "Work/include", "vendor": "Work/vendor"}
 
@@ -287,6 +289,7 @@ def exact_link(program: Program, arguments: list[str], environment: dict[str, st
     from heroes4 import exact_link as told
     decisions, doubts = told.read(ROOT / program.tables / TOLD), told.Doubts()
     folder.mkdir(parents=True, exist_ok=True)
+    given, own = set(), [Path(argument[len(LIBPATH):]) for argument in arguments if argument.lower().startswith(LIBPATH)]
     for at, argument in enumerate(arguments):
         path = Path(argument.strip('"'))
         if path.suffix.lower() == ".obj":
@@ -297,10 +300,14 @@ def exact_link(program: Program, arguments: list[str], environment: dict[str, st
         elif path.stem in told.VENDORS and path.suffix.lower() == ".lib":
             (folder / path.name).write_bytes(told.library(path.stem, path, decisions, doubts))
             arguments[at] = str(folder / path.name)
+            given.add(path.stem)
+    # The libraries that an object asks for: the compiler's own two, and all others that a table names. LINK has to find the copies first.
     named = {unit.partition("/")[0] for unit in decisions.ranks if "/" in unit}
-    for name in [*told.RUNTIME, *sorted(named.difference(told.RUNTIME, told.VENDORS))]:
-        library = find(msvc / "lib", f"{name}.lib") or find(msvc / "mfc/LIB", f"{name}.lib")
+    for name in sorted({*told.RUNTIME, *named} - given):
+        library = next(found for shelf in (*own, msvc / "lib", msvc / "mfc/LIB") if (found := find(shelf, f"{name}.lib")))
         (folder / library.name).write_bytes(told.library(name, library, decisions, doubts))
+    if own:
+        arguments.insert(0, f"{LIBPATH}{folder}")
     for name in told.PARTS:
         shutil.copyfile(find(msvc / "bin", name), folder / name)
     (folder / TOOLS["link"]).write_bytes(told.linker(find(msvc / "bin", TOOLS["link"]).read_bytes()))

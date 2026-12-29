@@ -47,6 +47,8 @@ struct t_timed_bonus : public t_temporary_bonus
 
 int get_terrain_cost(t_terrain_type terrain); // of a step of an army
 
+int const k_front_of_backpack = 32000; // a place for add_to_backpack: what lies behind the end goes to the front
+
 class t_creature_stack : public t_counted_object, public t_abstract_creature
 {
 public:

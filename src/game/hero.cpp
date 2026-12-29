@@ -66,7 +66,6 @@ static int const k_max_level = 70;
 static int const k_archery_shots = 12;
 static int const k_skill_choice_count = 3; // after a new level
 static int const k_mining_divisor = 200;   // of k_mining_income
-static int const k_front_of_backpack = 32000; // what lies behind the end goes to the front
 
 // The versions of a hero in a saved game, by what came with them. t_stack_with_backpack reads the
 // number, which counts for a creature as well.

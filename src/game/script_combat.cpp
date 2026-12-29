@@ -12,11 +12,6 @@
 #include "script_context.h"
 #include "streambuf_operators.h"
 
-namespace
-{
-	int const k_front_of_backpack = 32000; // what lies behind the end goes to the front
-}
-
 // The combat between the creatures of the script, which attack, and the army.
 class t_combat_context_script : public t_combat_context
 {

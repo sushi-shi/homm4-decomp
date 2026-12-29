@@ -8,6 +8,7 @@
 #include "constructor_failure.h"
 #include "default_heroes.h"
 #include "editor_army_stack_visitor.h"
+#include "enum_operators.h"
 #include "hero_class_properties.h"
 #include "hero_portrait.h"
 #include "map_version.h"
@@ -551,9 +552,9 @@ std::vector<t_skill> get_skills(t_skill_masteries const& masteries)
 {
 	std::vector<t_skill> result;
 
-	for (int skill = 0; skill < k_skill_type_count; ++skill)
+	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 		if (masteries[skill] != k_mastery_none)
-			result.push_back(t_skill(t_skill_type(skill), masteries[skill]));
+			result.push_back(t_skill(skill, masteries[skill]));
 	return result;
 }
 

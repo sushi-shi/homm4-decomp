@@ -3002,10 +3002,8 @@ namespace
 
 		t_skill_set const& allowed_skills = m_map.get_allowed_skills();
 
-		for (int i = 0; i < k_skill_type_count; i++)
+		for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 		{
-			t_skill_type skill = static_cast<t_skill_type>(i);
-
 			std::string name = get_name(skill);
 			int         index = m_list.AddString(name.c_str());
 

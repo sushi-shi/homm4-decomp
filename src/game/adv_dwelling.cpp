@@ -1,12 +1,12 @@
 #include "precompiled.h"
 
-// Chosen for the match, not proven: the place of this line, in front of the own header. With it
-// there t_adv_dwelling::read is the original's.
-#include "adventure_ai.h"
-#include "adv_dwelling.h"
-
+// Evidence: the header of the library stands in front of the own header. With the own header first
+// t_adv_dwelling::read has three values at other places of its frame, and the exact link has to
+// move seven parts of the object and not one.
 #include <vector>
 
+#include "adv_dwelling.h"
+#include "adventure_ai.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"

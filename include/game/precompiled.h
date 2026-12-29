@@ -7,9 +7,10 @@
 #ifndef PRECOMPILED_H
 #define PRECOMPILED_H
 
-// Chosen for the match, not proven: <stddef.h>. <string> reads it anyway, so it brings no name. In
-// front it moves the streams' classes in the compiler's memory to where the type information of
-// adventure_ai has them. <iosfwd> or <utility> would do the same.
+// FLAGGED FOR CLEANUP (accepted for 100%): <stddef.h>. Some header stood in front of <string>: only
+// then the streams' classes lie in the compiler's memory where the type information of adventure_ai
+// has them. Which one is not known. <string> reads <stddef.h> anyway, so it brings no name;
+// <functional>, <iosfwd>, <limits>, <math.h>, <memory> or <utility> would do the same.
 #include <stddef.h>
 // Evidence: the debug build had no common header, and in its adventure_ai other headers stand in
 // front of <string>.

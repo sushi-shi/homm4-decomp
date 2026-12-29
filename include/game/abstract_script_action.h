@@ -149,13 +149,15 @@ template <t_script_action_type t_type, class t_base>
 t_script_action_factory<t_type> const t_script_action_base<t_type, t_base>::k_factory;
 
 // The compiler makes a static member of a template only where something names it, and it reads the
-// virtual functions of every class it sees. So this line enters the factory in the table, also in
-// a program that never creates such an action itself.
+// virtual functions of every class it sees. So the line that does nothing but name k_factory is
+// needed: without it no factory exists, and the game could not read such an action from a map.
 //
-// Evidence: quest_site constructs the factories of all classes in its headers, used or not, and
-// the debug build has no code for the line. In which virtual function it stood is not known, but it
-// was defined outside of its class: only then does the compiler construct the factory in the same
-// initializer as ctype<wchar_t>::id, and behind it.
+// Evidence: quest_site constructs the factories of all classes in its headers, used or not, so a
+// virtual function names them, and it was defined outside of its class: only then does the compiler
+// construct the factory in the same initializer as ctype<wchar_t>::id, and behind it.
+//
+// Chosen for the match, not proven: that this function does it, and in this form. The debug build
+// has no call here, so nothing of the factory is asked for.
 template <t_script_action_type t_type, class t_base>
 inline t_script_action_type t_script_action_base<t_type, t_base>::get_type() const
 {

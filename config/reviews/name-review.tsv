@@ -54,7 +54,6 @@ function	t_combat_area_shader_map::get_colors	include/game/combat_area_shader_ma
 function	t_combat_area_shader_map::is_empty	include/game/combat_area_shader_map.h	-
 function	t_combat_creature::get_guardian_robe	include/game/combat_creature.h	-
 function	t_combat_escape_data::get_position	include/game/combat_escape_data.h	-
-function	t_combat_escape_data::get_town_id	include/game/combat_escape_data.h	-
 function	t_combat_escape_data::get_town_name	include/game/combat_escape_data.h	-
 function	t_combat_random_number_generator::get_seed	include/game/combat_random_number_generator.h	-
 function	t_combat_reader::get_version	include/game/combat_reader.h	-

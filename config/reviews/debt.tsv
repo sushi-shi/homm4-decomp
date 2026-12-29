@@ -250,8 +250,6 @@ enum kept as int	src/game/adventure_events_spells_effect.cpp	m_effect = *	An int
 bare block	src/game/adventure_ai.cpp	{	PROFILE_BLOCK measures until the end of the block, and that is the whole move.
 bare block	src/game/new_map_dialog.cpp	{	t_directory_changer goes back to the old folder there.
 device for the inliner	src/game/adventure_ai.cpp	t_material_array*total_cost*=*option.cost***option.count;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/sorted_clip_list.cpp	bool*is_equal*=*false;*	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.
-device for the inliner	src/game/sorted_clip_list.cpp	int*next*=*count*1;*	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.
 warning of clang:conditional-uninitialized	src/game/adv_move_booster.cpp	stack.add_timed_bonus(stat,*	Never happens: this object has five kinds, and the switch has a case for each.
 warning of clang:conditional-uninitialized	src/game/adventure_ai.cpp	execute_best_purchase(best_option, best_index, *	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	*resources_layer->*	Not read before it has a value: the same test stands in front of the place that sets it.
@@ -332,7 +330,6 @@ warning of clang:dangling-gsl	src/game/default_artifacts.cpp	*spell_name = *	The
 warning of clang:dangling-assignment-gsl	src/game/quest_log_window.cpp	entry.text = *	The string dies, but its letters live on in the table of the texts. The source says so.
 warning of clang:tautological-undefined-compare	include/game/counted_object.h	if (this != 0)	The authors called it for null pointers, and the game has the test.
 warning of clang:constant-conversion	src/game/compressed_filter.cpp	header[[]1] = gz_magic[[]1];	The second byte of every gzip file, 0x8b, in an array of char.
-warning of clang:unreachable-code	src/game/adventure_ai.cpp	m_map.is_game_over();	The flagged block of do_turn, see docs/cleanup/levers.md.
 warning of clang:unreachable-code	src/game/sorted_clip_list.cpp	int missing = 0;	The return in front switches the test off. The source says so.
 goto	src/game/draw_adventure_tile.cpp	*next_*_column*	Nothing of the column is to be drawn. The jump leaves two blocks and still counts the light for the next column, which continue would not.
 comma operator	src/game/compressed_filter.cpp	*deflate(*	The debug build of 2002 has one call of deflate and these distances; a loop that calls it at its head and tests in its body gives other code there and in the game.

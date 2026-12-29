@@ -12,9 +12,6 @@
 
 #include "adv_object_type_properties.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it read() of a
-// t_qualified_adv_object_type is the original's.
-#include "adv_object_strings.h"
 #include "artifact_keyword.h"
 #include "artifact_type.h"
 #include "elements_of.h"

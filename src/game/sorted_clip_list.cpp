@@ -722,8 +722,9 @@ void t_sorted_clip_list::clear(t_screen_rect const& rect)
 //
 // Evidence: size and calls of both functions are those of the debug build, and the Mac version
 // still has the name of the file and the four texts. Neither says what the 22 bytes behind the
-// first "j++" and the 7 bytes behind "duplicates++" set, because nothing reads it: what happens to
-// count, next and is_equal is a guess, and so are all names of locals.
+// first "j++" and the 7 bytes behind "duplicates++" set, because nothing reads it. A counter, a
+// copy of it and a number set to 0 have the 22 bytes, and the same number set to 1 has the 7; so
+// these three are a guess that makes sense, and all names of locals are ours.
 void check_for_duplicates(std::list<t_screen_rect>& rects)
 {
 	std::list<t_screen_rect>::iterator i;
@@ -731,7 +732,7 @@ void check_for_duplicates(std::list<t_screen_rect>& rects)
 
 	i = rects.begin();
 
-	int count = 0;
+	int index = 0;
 
 	DEBUG_MESSAGE(format_string("m_rect size %i\n", rects.size()).c_str());
 
@@ -742,17 +743,17 @@ void check_for_duplicates(std::list<t_screen_rect>& rects)
 	t_screen_rect overlap;
 	int           duplicates = 0;
 	bool          found = false;
-	bool          is_equal = false; // Dead in retail (never read)
+	bool          overlaps = false; // Dead in retail (never read)
+	int           other_index; // of the rectangle that j begins with. Dead in retail (never read)
+	int           is_duplicate; // the rectangle of i has an equal one. Dead in retail (never read)
 
 	while (i != rects.end())
 	{
 		j = i;
 		j++;
-		count++;
-
-		int next = count + 1; // Dead in retail (never read)
-
-		is_equal = false;
+		index++;
+		other_index = index;
+		is_duplicate = 0;
 		while (j != rects.end())
 		{
 			if (::intersect(*i, *j))
@@ -767,7 +768,7 @@ void check_for_duplicates(std::list<t_screen_rect>& rects)
 					found = true;
 					j++;
 					duplicates++;
-					next = 0;
+					is_duplicate = 1;
 				}
 				if (overlap.width() > 0 && overlap.height() > 0)
 				{
@@ -806,7 +807,7 @@ void t_sorted_clip_list::verify_tree()
 
 	i = m_rects.begin();
 
-	int count = 0;
+	int index = 0;
 
 	DEBUG_MESSAGE(format_string("m_rect size %i\n", m_rects.size()).c_str());
 
@@ -817,17 +818,17 @@ void t_sorted_clip_list::verify_tree()
 	t_screen_rect overlap;
 	int           duplicates = 0;
 	bool          found = false;
-	bool          is_equal = false; // Dead in retail (never read)
+	bool          overlaps = false; // Dead in retail (never read)
+	int           other_index; // of the rectangle that j begins with. Dead in retail (never read)
+	int           is_duplicate; // the rectangle of i has an equal one. Dead in retail (never read)
 
 	while (i != m_rects.end())
 	{
 		j = i;
 		j++;
-		count++;
-
-		int next = count + 1; // Dead in retail (never read)
-
-		is_equal = false;
+		index++;
+		other_index = index;
+		is_duplicate = 0;
 		while (j != m_rects.end())
 		{
 			if (::intersect(*i, *j))
@@ -842,7 +843,7 @@ void t_sorted_clip_list::verify_tree()
 					found = true;
 					j++;
 					duplicates++;
-					next = 0;
+					is_duplicate = 1;
 				}
 				if (overlap.width() > 0 && overlap.height() > 0)
 				{

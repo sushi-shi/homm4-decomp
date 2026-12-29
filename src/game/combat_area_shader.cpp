@@ -70,6 +70,10 @@ static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned 
 // too large (t_combat_area_shader_map::set).
 //
 // Evidence: the Mac version, too, counts row_count itself down behind the loop.
+//
+// Evidence: the first two statements are those of clear(), but no call of it: inside of a copy of
+// clear() only 32 tuples would be left for t_owned_ptr::reset(), which costs 56, and the game has
+// it expanded.
 VA(0x005e7ad0, 0xa5d)
 void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battlefield& battlefield)
 {

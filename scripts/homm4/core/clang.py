@@ -19,7 +19,7 @@ from homm4.core.project import ROOT, SPEC, directx, includes, toolchain, toolcha
 
 MIRROR = ROOT / image.path("build/gen/clang-include")
 #: Part of the mirror's stamp: raise it when a patch changes.
-VERSION = "4"
+VERSION = "5"
 
 DEFAULT_TRAITS = ("class _Tr = char_traits<_E> >", "class _Tr >")               # a default given twice
 
@@ -71,6 +71,21 @@ def message_maps(text: str) -> str:
         begin, begin + " struct theClass::_MessageMapOwner { typedef theClass type; };")
 
 
+def descriptions(text: str) -> str:
+    """VC6 looks up ::get_description when it instantiates the script subtype templates. Give clang the base overloads
+    of editor_script_action_values.h, editor_script_simple_boolean_expression.h and editor_script_expression_values.h
+    as soon as the return type is known."""
+    return text + """
+class t_editor_script_action;
+class t_edit_script_context_info;
+class t_editor_script_boolean_expression;
+class t_editor_script_numeric_expression;
+std::string get_description(t_editor_script_action const&, t_edit_script_context_info const&, int);
+std::string get_description(t_editor_script_boolean_expression const&);
+std::string get_description(t_editor_script_numeric_expression const&);
+"""
+
+
 PATCHES = {
     "algorithm": lambda text: declared(text, "for_each", r"_[A-Z]\w*", "merge"),
     "xutility": lambda text: declared(text, "equal", "mismatch"),
@@ -95,6 +110,13 @@ PATCHES = {
     # The C runtime takes void*. VC6 lets both string literals through without a cast.
     "assert.h": lambda text: text.replace("_assert(#exp, __FILE__,", "_assert((void*)#exp, (void*)__FILE__,"),
 }
+if not image.IS_GAME:
+    PATCHES.update({
+        "string": descriptions,
+        # remove_drop_pos returns the pointer, and the brush passes a temporary to map::swap.
+        "memory": lambda text: text.replace("explicit auto_ptr(_Ty *", "auto_ptr(_Ty *"),
+        "map": lambda text: text.replace("void swap(_Myt& _X)", "void swap(_Myt _X)"),
+    })
 
 
 @cache
@@ -134,6 +156,8 @@ def arguments(warnings: tuple[str, ...] = ()) -> list[str]:
 #: whole statement is gone from its tree. It reads the parameter by value instead.
 LENT = re.compile(r"(\bt_cached_ptr<[\w ]+>|\bt_screen_point(?=& point, t_window\* parent, (?:int|t_\w+) \w+)|(?<=swap\()t_vector_set)"
                   r"&(?= \w+[,)])")
+EDITOR_LENT = re.compile(r"(t_(?:hero_name|triggerable_event_name|object_script_variable)_enumerator<t_client>|(?<=swap\()t_owned_ptr)"
+                         r"&(?= \w+)")
 
 #: The template in clip_list.h uses a class that its users read later. VC6 looks at the body when it is used, clang at once. It reads
 #: the header of the class in place of the comment and the declaration.
@@ -153,6 +177,13 @@ def for_clang(text: str) -> str:
         return line.rjust(len(match[0]))
 
     text = UNTYPED.sub(lambda match: "int".ljust(len(match[0])), LATER.sub(include, text))
+    if not image.IS_GAME:
+        text = EDITOR_LENT.sub(r"\1 ", text)
+        # VC6 chains CString::operator LPCTSTR and the string constructor in the properties page.
+        # Direct initialization leaves both names at their offsets if the semicolon takes the next tab.
+        text = text.replace("std::string  name = m_name;\n\t", "std::string  name ( m_name)\n;")
+        # In DrawItem VC6 accepts 0 beside the LONG of a CSize. Clang needs the two template arguments to agree.
+        text = text.replace("maximum(0, (cyItem - sizeCheck.cy)", "maximum(0L,(cyItem - sizeCheck.cy)")
     return LENT.sub(r"\1 ", GLOBAL.sub(r"\1  ", text))
 
 

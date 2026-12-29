@@ -134,8 +134,8 @@ namespace
 
 		t_editor_campaign const&               m_campaign;
 		int                                    m_map_id;
-		mutable t_owned_ptr<t_editor_name_set> m_boolean_names;
-		mutable t_owned_ptr<t_editor_name_set> m_numeric_names;
+		mutable t_owned_ptr<t_editor_name_set> m_boolean_variable_names;
+		mutable t_owned_ptr<t_editor_name_set> m_numeric_variable_names;
 		mutable t_owned_ptr<t_editor_name_set> m_campaign_hero_names;
 	}; // SIZE(t_internal_edit_context, 0x18)
 
@@ -147,24 +147,24 @@ namespace
 	VA(0x004618e0, 0x12a)
 	void t_internal_edit_context::add_boolean_variable_name(std::string const& name) const
 	{
-		if (m_boolean_names.get() == NULL)
-			m_boolean_names.reset(new t_editor_name_set(m_campaign.get_map(m_map_id).get_boolean_variable_names()));
-		m_boolean_names->insert(name);
+		if (m_boolean_variable_names.get() == NULL)
+			m_boolean_variable_names.reset(new t_editor_name_set(m_campaign.get_map(m_map_id).get_boolean_variable_names()));
+		m_boolean_variable_names->insert(name);
 	}
 
 	VA(0x00461a10, 0x12a)
 	void t_internal_edit_context::add_numeric_variable_name(std::string const& name) const
 	{
-		if (m_numeric_names.get() == NULL)
-			m_numeric_names.reset(new t_editor_name_set(m_campaign.get_map(m_map_id).get_numeric_variable_names()));
-		m_numeric_names->insert(name);
+		if (m_numeric_variable_names.get() == NULL)
+			m_numeric_variable_names.reset(new t_editor_name_set(m_campaign.get_map(m_map_id).get_numeric_variable_names()));
+		m_numeric_variable_names->insert(name);
 	}
 
 	VA(0x00461b40, 0x1d)
 	t_editor_name_set const& t_internal_edit_context::get_boolean_variable_names() const
 	{
-		if (m_boolean_names.get() != NULL)
-			return *m_boolean_names;
+		if (m_boolean_variable_names.get() != NULL)
+			return *m_boolean_variable_names;
 		return get_map().get_boolean_variable_names();
 	}
 
@@ -210,8 +210,8 @@ namespace
 	VA(0x00461cb0, 0x1d)
 	t_editor_name_set const& t_internal_edit_context::get_numeric_variable_names() const
 	{
-		if (m_numeric_names.get() != NULL)
-			return *m_numeric_names;
+		if (m_numeric_variable_names.get() != NULL)
+			return *m_numeric_variable_names;
 		return get_map().get_numeric_variable_names();
 	}
 
@@ -513,10 +513,6 @@ namespace
 		return std::auto_ptr<t_campaign>(result.release());
 	}
 
-	// Before version 21 the compressed stream continues straight into one map.
-	//
-	// Evidence: !! and the loop initializer are choices. With != 0 or the count
-	// before the loop VC6 expands one more base constructor in the second catch.
 	void update_transitions(t_editor_campaign& campaign)
 	{
 		int count = campaign.get_map_count();
@@ -525,6 +521,7 @@ namespace
 			update_transitions(campaign.get_map(campaign.get_map_id(i)));
 	}
 
+	// Before version 21 the compressed stream goes straight on into one map.
 	VA(0x00462c20, 0x22c)
 	std::auto_ptr<t_editor_campaign> load_campaign(std::streambuf& stream, std::string const& name)
 	{
@@ -801,8 +798,8 @@ namespace
 	VA(0x004638e0, 0x12b)
 	void update_boat(t_editor_adventure_map& map, int id)
 	{
-		t_editor_adventure_map const& source = map;
-		t_editor_adv_object const& object = source.get_editor_object(id);
+		t_editor_adventure_map const& const_map = map;
+		t_editor_adv_object const& object = const_map.get_editor_object(id);
 		t_editor_army const* army = dynamic_cast<t_editor_army const*>(&object);
 
 		if (army != NULL)
@@ -853,9 +850,9 @@ namespace
 
 	inline void remove_player(t_editor_adventure_map& map, t_player_color color)
 	{
-		t_editor_adventure_map const& source = map;
+		t_editor_adventure_map const& const_map = map;
 
-		if (color != k_player_gray && !source.get_player_info(color).has_objects())
+		if (color != k_player_gray && !const_map.get_player_info(color).has_objects())
 			map.remove_player(color);
 	}
 
@@ -954,12 +951,12 @@ namespace
 		name += k_text_file_extension;
 		return name;
 	}
+
 	bool prompt_for_text_file_name(t_campaign_doc const& document, bool is_open, std::string& path)
 	{
 		return prompt_for_file_name(get_text_file_name(document), k_text_file_filter_name_str,
 		                            std::string(".") + k_text_file_extension, is_open, path);
 	}
-
 }
 
 void t_editor_campaign_visitor::visit(t_editor_multi_scenario_campaign& campaign)
@@ -1582,8 +1579,8 @@ void t_campaign_doc_body::edit_object(CWnd* parent, int map_id, int object_id)
 {
 	t_impl& impl = *m_impl;
 	t_editor_adventure_map& map = impl.m_campaign.get_map(map_id);
-	t_editor_adventure_map const& source = map;
-	std::auto_ptr<t_abstract_adv_object> copy = source.get_editor_object(object_id).clone();
+	t_editor_adventure_map const& const_map = map;
+	std::auto_ptr<t_abstract_adv_object> copy = const_map.get_editor_object(object_id).clone();
 	std::auto_ptr<t_editor_adv_object> object(dynamic_cast<t_editor_adv_object*>(copy.release()));
 	t_internal_edit_context context(impl.m_campaign, map_id);
 
@@ -1773,14 +1770,14 @@ void t_campaign_doc_body::paint_road(int map_id, t_road_type type, int level, t_
 {
 	t_impl& impl = *m_impl;
 	t_editor_adventure_map& map = impl.m_campaign.get_map(map_id);
-	t_editor_adventure_map const& source = map;
+	t_editor_adventure_map const& const_map = map;
 	t_vector_set<t_map_point_2d> changed;
 
 	for (t_vector_set<t_map_point_2d>::const_iterator end = points.end(), it = points.begin(); it != end; ++it)
 	{
 		if (!map.is_valid(*it))
 			continue;
-		t_abstract_adventure_tile const& tile = source.get_tile(t_level_map_point_2d(*it, level));
+		t_abstract_adventure_tile const& tile = const_map.get_tile(t_level_map_point_2d(*it, level));
 
 		if (type != tile.get_road_type())
 		{
@@ -1814,11 +1811,11 @@ void t_campaign_doc_body::paint_rock_terrain(int map_id, t_rock_terrain_type typ
 	}
 
 	t_vector_set<t_map_point_2d> changed;
-	t_editor_adventure_map const& source = copy;
+	t_editor_adventure_map const& const_copy = copy;
 
 	for (t_vector_set<t_map_point_2d>::const_iterator end = points.end(), it = points.begin(); it != end; ++it)
 	{
-		if (copy.is_valid(*it) && type != source.get_tile(t_level_map_point_2d(*it, level)).get_rock_terrain_type())
+		if (copy.is_valid(*it) && type != const_copy.get_tile(t_level_map_point_2d(*it, level)).get_rock_terrain_type())
 		{
 			copy.get_tile(t_level_map_point_2d(*it, level)).set_rock_terrain_type(type);
 			changed.insert(*it);
@@ -1861,14 +1858,14 @@ void t_campaign_doc_body::paint_terrain(int map_id, t_terrain_type type, int sub
 {
 	t_impl& impl = *m_impl;
 	t_editor_adventure_map& map = impl.m_campaign.get_map(map_id);
-	t_editor_adventure_map const& source = map;
+	t_editor_adventure_map const& const_map = map;
 	t_vector_set<t_map_point_2d> changed;
 
 	for (t_vector_set<t_map_point_2d>::const_iterator end = points.end(), it = points.begin(); it != end; ++it)
 	{
 		if (!map.is_valid(*it))
 			continue;
-		t_abstract_adventure_tile const& tile = source.get_tile(t_level_map_point_2d(*it, level));
+		t_abstract_adventure_tile const& tile = const_map.get_tile(t_level_map_point_2d(*it, level));
 
 		if (type != tile.get_terrain() || subtype != tile.get_terrain_subtype())
 		{
@@ -2069,7 +2066,7 @@ namespace
 	enum
 	{
 		k_history_size = 100,
-		k_no_saved_state = k_history_size + 1
+		k_no_saved_position = k_history_size + 1
 	};
 }
 
@@ -2084,13 +2081,13 @@ public:
 	t_editor_single_scenario_campaign&   m_campaign;
 	std::deque<t_editor_adventure_map>   m_history;
 	unsigned                             m_position;
-	unsigned                             m_saved;
+	unsigned                             m_saved_position;
 }; // SIZE(t_single_scenario_campaign_doc_body::t_impl, 0x40)
 
 VA(0x004678c0, 0x46)
 t_single_scenario_campaign_doc_body::t_impl::t_impl(t_single_scenario_campaign_doc_body& body,
                                                 t_editor_single_scenario_campaign& campaign)
-	: m_body(body), m_campaign(campaign), m_position(0), m_saved(k_no_saved_state)
+	: m_body(body), m_campaign(campaign), m_position(0), m_saved_position(k_no_saved_position)
 {
 }
 
@@ -2159,7 +2156,7 @@ void t_single_scenario_campaign_doc_body::save(std::streambuf& stream, std::stri
 		map.set_map_name(name);
 	}
 	t_campaign_doc_body::save(stream, name);
-	impl.m_saved = k_no_saved_state;
+	impl.m_saved_position = k_no_saved_position;
 }
 
 VA(0x00467ce0, 0x10)
@@ -2189,13 +2186,13 @@ void t_single_scenario_campaign_doc_body::redo()
 
 	if (!document.IsModified())
 	{
-		impl.m_saved = impl.m_position;
+		impl.m_saved_position = impl.m_position;
 		document.SetModifiedFlag();
 	}
 	std::swap(impl.m_campaign.get_map(), impl.m_history[impl.m_position++]);
-	if (impl.m_position == impl.m_saved)
+	if (impl.m_position == impl.m_saved_position)
 	{
-		impl.m_saved = k_no_saved_state;
+		impl.m_saved_position = k_no_saved_position;
 		document.SetModifiedFlag(FALSE);
 	}
 }
@@ -2214,17 +2211,17 @@ void t_single_scenario_campaign_doc_body::save_undo_state(int map_id, t_editor_a
 	if (impl.m_history.size() > impl.m_position)
 	{
 		impl.m_history.erase(impl.m_history.begin() + impl.m_position, impl.m_history.end());
-		if (impl.m_saved >= impl.m_position)
-			impl.m_saved = k_no_saved_state;
+		if (impl.m_saved_position >= impl.m_position)
+			impl.m_saved_position = k_no_saved_position;
 	}
 	if (impl.m_history.size() >= k_history_size)
 	{
 		impl.m_history.pop_front();
 		--impl.m_position;
-		if (impl.m_saved == 0)
-			impl.m_saved = k_no_saved_state;
+		if (impl.m_saved_position == 0)
+			impl.m_saved_position = k_no_saved_position;
 		else
-			--impl.m_saved;
+			--impl.m_saved_position;
 	}
 	impl.m_history.push_back(adventure_map);
 	impl.m_position = impl.m_history.size();
@@ -2238,13 +2235,13 @@ void t_single_scenario_campaign_doc_body::undo()
 
 	if (!document.IsModified())
 	{
-		impl.m_saved = impl.m_position;
+		impl.m_saved_position = impl.m_position;
 		document.SetModifiedFlag();
 	}
 	std::swap(impl.m_campaign.get_map(), impl.m_history[--impl.m_position]);
-	if (impl.m_position == impl.m_saved)
+	if (impl.m_position == impl.m_saved_position)
 	{
-		impl.m_saved = k_no_saved_state;
+		impl.m_saved_position = k_no_saved_position;
 		document.SetModifiedFlag(FALSE);
 	}
 }
@@ -2361,7 +2358,7 @@ namespace
 		t_editor_multi_scenario_campaign&                       m_campaign;
 		std::deque<t_shared_ptr<t_action> >                     m_history;
 		unsigned                                              m_position;
-		unsigned                                              m_saved;
+		unsigned                                              m_saved_position;
 		t_vector_set<t_multi_scenario_campaign_doc_body_viewer*> m_viewers;
 	}; // SIZE(t_multi_scenario_body_impl, 0x50)
 
@@ -2471,13 +2468,13 @@ namespace
 	class t_multi_scenario_body_impl::t_set_carryout_action : public t_multi_scenario_body_impl::t_action
 	{
 	public:
-		t_set_carryout_action(bool carryout);
+		t_set_carryout_action(bool has_carryout);
 
 		virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
 		virtual void perform(t_multi_scenario_body_impl& impl) const;
 
 	private:
-		bool m_carryout;
+		bool m_has_carryout;
 	};
 
 	class t_multi_scenario_body_impl::t_set_position_choice_action : public t_multi_scenario_body_impl::t_action
@@ -2676,8 +2673,8 @@ namespace
 			impl.m_campaign.clear_carryin();
 	}
 
-	t_multi_scenario_body_impl::t_set_carryout_action::t_set_carryout_action(bool carryout)
-		: m_carryout(carryout)
+	t_multi_scenario_body_impl::t_set_carryout_action::t_set_carryout_action(bool has_carryout)
+		: m_has_carryout(has_carryout)
 	{
 	}
 
@@ -2693,7 +2690,7 @@ namespace
 	VA(0x00468fb0, 0x25)
 	void t_multi_scenario_body_impl::t_set_carryout_action::perform(t_multi_scenario_body_impl& impl) const
 	{
-		if (m_carryout)
+		if (m_has_carryout)
 			impl.m_campaign.set_carryout();
 		else
 			impl.m_campaign.clear_carryout();
@@ -2722,7 +2719,7 @@ namespace
 	VA(0x00469350, 0x56)
 	t_multi_scenario_body_impl::t_multi_scenario_body_impl(t_multi_scenario_campaign_doc_body& body,
 	                                                       t_editor_multi_scenario_campaign& campaign)
-		: m_body(body), m_campaign(campaign), m_position(0), m_saved(k_no_saved_state)
+		: m_body(body), m_campaign(campaign), m_position(0), m_saved_position(k_no_saved_position)
 	{
 	}
 
@@ -2779,17 +2776,17 @@ namespace
 		if (m_history.size() > m_position)
 		{
 			m_history.erase(m_history.begin() + m_position, m_history.end());
-			if (m_saved >= m_position)
-				m_saved = k_no_saved_state;
+			if (m_saved_position >= m_position)
+				m_saved_position = k_no_saved_position;
 		}
 		if (m_history.size() >= k_history_size)
 		{
 			m_history.pop_front();
 			--m_position;
-			if (m_saved == 0)
-				m_saved = k_no_saved_state;
+			if (m_saved_position == 0)
+				m_saved_position = k_no_saved_position;
 			else
-				--m_saved;
+				--m_saved_position;
 		}
 		m_history.push_back(action);
 		m_position = m_history.size();
@@ -2802,7 +2799,7 @@ namespace
 
 		if (!document.IsModified())
 		{
-			m_saved = m_position;
+			m_saved_position = m_position;
 			document.SetModifiedFlag();
 		}
 		t_shared_ptr<t_action>& action = m_history[m_position];
@@ -2811,9 +2808,9 @@ namespace
 		action->perform(*this);
 		action = inverse;
 		++m_position;
-		if (m_position == m_saved)
+		if (m_position == m_saved_position)
 		{
-			m_saved = k_no_saved_state;
+			m_saved_position = k_no_saved_position;
 			document.SetModifiedFlag(FALSE);
 		}
 	}
@@ -2844,7 +2841,7 @@ namespace
 
 		if (!document.IsModified())
 		{
-			m_saved = m_position;
+			m_saved_position = m_position;
 			document.SetModifiedFlag();
 		}
 		t_shared_ptr<t_action>& action = m_history[--m_position];
@@ -2852,9 +2849,9 @@ namespace
 
 		action->perform(*this);
 		action = inverse;
-		if (m_position == m_saved)
+		if (m_position == m_saved_position)
 		{
-			m_saved = k_no_saved_state;
+			m_saved_position = k_no_saved_position;
 			document.SetModifiedFlag(FALSE);
 		}
 	}
@@ -3046,11 +3043,11 @@ void t_multi_scenario_campaign_doc_body::export_map(int map_id)
 		return;
 	t_campaign_doc& document = get_document();
 	CFileException error;
-	t_document_file file(document, path.c_str(), CFile::modeCreate | CFile::modeReadWrite | CFile::shareExclusive, &error);
+	t_document_file document_file(document, path.c_str(), CFile::modeCreate | CFile::modeReadWrite | CFile::shareExclusive, &error);
 
-	CFile* handle = file.get();
+	CFile* file = document_file.get();
 
-	if (!handle)
+	if (!file)
 	{
 		document.ReportSaveLoadException(path.c_str(), &error, TRUE, AFX_IDP_INVALID_FILENAME);
 		return;
@@ -3060,7 +3057,7 @@ void t_multi_scenario_campaign_doc_body::export_map(int map_id)
 	try
 	{
 		CWaitCursor       wait_cursor;
-		t_mfc_file_buffer stream(*handle);
+		t_mfc_file_buffer stream(*file);
 
 		save_campaign(stream, campaign, get_file_name(path));
 		if (stream.pubsync() == -1)
@@ -3072,7 +3069,7 @@ void t_multi_scenario_campaign_doc_body::export_map(int map_id)
 		exception->Delete();
 		return;
 	}
-	file.done();
+	document_file.done();
 }
 
 namespace
@@ -3165,11 +3162,11 @@ int t_multi_scenario_campaign_doc_body::import_map()
 
 	{
 		CFileException error;
-		t_document_file file(document, path.c_str(), CFile::modeRead | CFile::shareDenyWrite, &error);
+		t_document_file document_file(document, path.c_str(), CFile::modeRead | CFile::shareDenyWrite, &error);
 
-		CFile* handle = file.get();
+		CFile* file = document_file.get();
 
-		if (!handle)
+		if (!file)
 		{
 			document.ReportSaveLoadException(path.c_str(), &error, FALSE, AFX_IDP_FAILED_TO_OPEN_DOC);
 			return -1;
@@ -3177,7 +3174,7 @@ int t_multi_scenario_campaign_doc_body::import_map()
 		try
 		{
 			CWaitCursor       wait_cursor;
-			t_mfc_file_buffer stream(*handle);
+			t_mfc_file_buffer stream(*file);
 
 			campaign = load_single_scenario(stream, get_file_name(path));
 		}
@@ -3187,7 +3184,7 @@ int t_multi_scenario_campaign_doc_body::import_map()
 			exception->Delete();
 			return -1;
 		}
-		file.done();
+		document_file.done();
 	}
 	int id = impl.m_campaign.allocate_map_id();
 
@@ -3351,7 +3348,7 @@ void t_multi_scenario_campaign_doc_body::save(std::streambuf& stream, std::strin
 	if (!impl.m_campaign.is_name_set())
 		set_name(name);
 	t_campaign_doc_body::save(stream, name);
-	impl.m_saved = k_no_saved_state;
+	impl.m_saved_position = k_no_saved_position;
 }
 
 VA(0x0046c070, 0x105)
@@ -3515,11 +3512,11 @@ void t_campaign_doc::on_file_export_text()
 	if (!prompt_for_text_file_name(*this, false, path))
 		return;
 	CFileException error;
-	t_document_file file(*this, path.c_str(), CFile::modeCreate | CFile::modeWrite | CFile::shareExclusive, &error);
+	t_document_file document_file(*this, path.c_str(), CFile::modeCreate | CFile::modeWrite | CFile::shareExclusive, &error);
 
-	CFile* handle = file.get();
+	CFile* file = document_file.get();
 
-	if (!handle)
+	if (!file)
 	{
 		ReportSaveLoadException(path.c_str(), &error, TRUE, AFX_IDP_INVALID_FILENAME);
 		return;
@@ -3527,7 +3524,7 @@ void t_campaign_doc::on_file_export_text()
 	try
 	{
 		CWaitCursor       wait_cursor;
-		t_mfc_file_buffer buffer(*handle);
+		t_mfc_file_buffer buffer(*file);
 		std::ostream stream(&buffer);
 
 		m_body->export_text(stream);
@@ -3538,7 +3535,7 @@ void t_campaign_doc::on_file_export_text()
 		exception->Delete();
 		return;
 	}
-	file.done();
+	document_file.done();
 }
 
 VA(0x0046cdf0, 0x34d)
@@ -3551,11 +3548,11 @@ void t_campaign_doc::on_file_import_text()
 	if (!prompt_for_text_file_name(*this, true, path))
 		return;
 	CFileException error;
-	t_document_file file(*this, path.c_str(), CFile::modeRead | CFile::shareDenyWrite, &error);
+	t_document_file document_file(*this, path.c_str(), CFile::modeRead | CFile::shareDenyWrite, &error);
 
-	CFile* handle = file.get();
+	CFile* file = document_file.get();
 
-	if (!handle)
+	if (!file)
 	{
 		ReportSaveLoadException(path.c_str(), &error, FALSE, AFX_IDP_FAILED_TO_OPEN_DOC);
 		return;
@@ -3563,7 +3560,7 @@ void t_campaign_doc::on_file_import_text()
 	try
 	{
 		CWaitCursor       wait_cursor;
-		t_mfc_file_buffer buffer(*handle);
+		t_mfc_file_buffer buffer(*file);
 		std::istream stream(&buffer);
 
 		m_body->import_text(stream);
@@ -3574,5 +3571,5 @@ void t_campaign_doc::on_file_import_text()
 		exception->Delete();
 		return;
 	}
-	file.done();
+	document_file.done();
 }

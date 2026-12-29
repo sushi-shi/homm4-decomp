@@ -45,16 +45,15 @@ namespace
 	};
 
 	// Fill the names from the last ID down to the first.
-	//
-	// Chosen for the match, not proven: the count specialization ends the recursion before
-	// this check can fail. The original source of the check is unknown.
-	//
-	// Evidence: dropping the check changes the constructors at 0x58b720 and 0x58bac0.
-	// Using t_static_vector::at also changes the following pairs of initializers.
 	template <class t_id, int t_first>
 	class t_names : public t_names<t_id, t_first + 1>
 	{
 	public:
+		// FLAGGED FOR CLEANUP (accepted for 100%): the bound check only affects inlining.
+		// The specialization at the count ends the recursion before it can fail.
+		//
+		// Evidence: without it VC6 inlines an extra string copy in 0x58b720 and 0x58bac0.
+		// No instruction in either table constructor proves a throw here.
 		t_names()
 		{
 			if (t_first >= t_id_traits<t_id>::k_count)

@@ -162,8 +162,43 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   restored the existing change handlers when opening two dialogs. Keep the count guarded in `0x499630` and the
   campaign portrait choice as the control's male flag. A direct `hero.h` include adds a global initializer.
   Check the ship lookup against the next available town loop. All 159 comparisons held.
-- **Next, object and campaign readers.** Compare marker versions, the team bit set and cut-scene tables. Then
-  review terrain controls, palette windows, campaign I/O, frame and view lifetimes, and the string tables.
+- **Controls, markers and teams.** `32156af83` kept the one-argument callback with its caller. `3b6f0ac0a` checked the
+  three 40-byte allocations and the marker, team and scene records. The version fields are unsigned words, but the
+  signed comparison and the integer version constant still matter to the readers and writers. At `0x5b6050` direct
+  calls to `get_bitset` change construction of the set. Keep the stream extraction operator. All 1,017 comparisons held.
+- **Object factory and terrain.** `6d69e9eed` removed the empty factory map subclass and refreshed the destructor
+  placement at `0x540eb0`. All 63 comparisons held. `c3bac4703` shared the largest brush index and the unlimited
+  distance index with the map window. All 1,112 comparisons held. `d76bdf40a` recovered the road, rock and terrain
+  ranges. Keep separate storage for the two empty messages next to the MFC message maps. `5766e620e` derived 256
+  wall masks from four sides with two ends each. Aliasing the model vector changes `0x61ea20`. Aliasing the wall
+  map removes a call to `0x61d980`. The dialogs and walls kept 59 and 63 comparisons respectively.
+- **Palette windows.** `e15a9be9a` traced the vertical and scroll flags through layout and bar selection. Keep the
+  expansion number as an integer. The reader accepts every byte and the writer emits it unchanged. Keep the
+  first-window result pending a caller that uses it. Returning void expands the insert at `0x433c00`. All 315
+  comparisons held.
+- **Documents, frames and views.** `80616ee5f` kept the integer radio index inside the dialog and a `t_map_size` in
+  the options. Both creation commands and the frame units kept all 351 available comparisons. `7a98f0a75` shared
+  the campaign version and named the additions in versions 1 to 3. Keep the compressor lifetime inside the map
+  loop at `0x570050`. The view clears two words at +0x50 and +0x54 whose roles remain unknown. All 182 comparisons held.
+- **Startup and texts.** `329c322bc` shared the MFC error handler, named the RGB555 masks and checked all 417 unique
+  text keys. Compiler order supports 396 names. The header lists the remaining 21. All 1,316 comparisons held.
+  `2151ab243` distinguished the script exception owners and the owner pane offsets +0x70, +0x9c and +0xa0.
+
+## Match-only forms
+
+The 395 files in these groups cover 4,513 authored bodies, with 493 changed. Of 37 provisional choices, five
+concern headers, text or helper placement. Another 31 are ordinary C++ with multiple possible spellings. Keep those
+visible under `chosen form`, including the dialog braces, the six state versions and the bit set operator. Recheck
+the remaining questions in [files.tsv](../../config/reviews/editor/files.tsv) when another build supplies evidence.
+
+The [flagged check](levers.editor.md) in `t_names` cannot fail. Both cut-scene tables specialize the count before
+reaching its constructor. Without the check VC6 inlines an extra string copy for ID 1 in `0x58b720` and `0x58bac0`.
+Each object section grows from 496 to 528 bytes. Named IDs, composition and an out-of-line constructor do not bring
+the call back. Using `t_static_vector::at` changes 73 emitted functions. A checked index conversion affects the
+last pairs at `0x5950b0` and `0x5952b0`. Sharing the keyword reader's check still needs the redundant call. Keep
+the original reconstruction until another build shows how the first two names were initialized separately.
+
+## Tracking the remaining review
 
 Choose the next group from the inventory. A unit selects its source and same-named header from a scan across all files,
 so duplicates in other units remain visible.
@@ -179,6 +214,6 @@ homm4 --image editor null-constants --errors
 
 Record one row per completed file in [files.tsv](../../config/reviews/editor/files.tsv) with counts, remaining questions and the
 `sha256sum` of the reviewed file. `--unread` reopens a file whose contents changed. Record exceptions by site and reason
-in [debt.tsv](../../config/reviews/editor/debt.tsv), removing spent rows. The first flag starts `docs/cleanup/levers.editor.md` in the
+in [debt.tsv](../../config/reviews/editor/debt.tsv), removing spent rows. Pair each flag with [its row](levers.editor.md) in the
 [game table's format](levers.md). Keep this queue for active families and decisions. Finish when no files are unread,
 all findings are fixed or justified, all lever records pair, and every affected comparison has been verified.

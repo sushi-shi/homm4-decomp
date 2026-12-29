@@ -762,6 +762,11 @@ Open is `script_target_type.h`. In `script_army_boolean_expression`, `script_adj
 function template for all kinds of targets *and* the header completes `t_read_script_target_from_map_helper` for the army, the hero
 and the stack. Either alone, explicit specializations, `friend`, a typedef and a base class do not do it. What the header had there is
 not known.
+The campaign editor says the same of the function: its copy for a player (0x5a2bb0) stands among the class templates of the headers, between
+the ranges of the materials and the actions, where a function template stands that `t_read_script_target_from_map_helper` asks for.
+Written so, with the number of targets from `t_script_target_count`, it stands there in ours too. The 31 units of the game that read the
+header stay in order and exact but for one function: `choose_next_month_creature` (0x4d8ef0) exchanges two loads, since the header has
+another number of symbols then. One more would do. So the header stays as it is until it is known which.
 
 ## What .bss says
 
@@ -1286,6 +1291,12 @@ in two rows (measured with small sources):
 2. classes with a member function defined outside of the class, together with function templates and the members of
    `std::_Tree`, in the order in which they are asked for.
 
+The second row is one row for all of them: a class takes its place where it is completed, a function template where it is first
+asked for, whichever comes first in the text. In the editor's `editor_script_action_subtypes` the factories stand behind the actions of
+the header and in front of `describe_set_variable` (0x5a3620, 0x5a3f00), because the object that completes them stands above the
+function that asks for the other. A member with its body in the class stands in front of the other members of its class even there:
+`get_type` of the common base of the actions (0x5a1fa0, 0x4b3430).
+
 In a class of the second row a constructor with its body in the class still stands in the first: `t_cached_ptr` has its
 copy constructor there, and its destructor in the second. A static data member defined outside does not move a class to
 the second row. A `typedef`, a reference or a pointer does not complete a class; a member access, `sizeof`, a parameter
@@ -1334,6 +1345,18 @@ LINK dropped that function, no address shows whether the original had a call the
 `homm4 vc6 cb --calls UNIT FUNCTION` lists the decisions in it with what was left for each. In `adventure_ai` the only user of
 `t_adventure_tile::is_blocked` is `get_point_indices`, which is dropped. Our call had 47 left and cost 45, so it became a
 copy, and the function moved to its next user. In the original it is a call, so it costs 48 or more there.
+
+**An ordinary function that LINK dropped** leaves what it alone needed first. The compiler copies a short constructor into every
+caller, so nothing refers to the function itself, but the virtual table that it sets has been written behind it, and with it the
+deleting destructor. So where the destructors of a class stand in front of its first method, its constructors are ordinary functions
+there: 23 dialogs of `create_script_action` show it. The same holds for what a function throws or names. The copy of an
+exception stands behind `OnInitDialog` and not behind the two constructors that contain the `throw` (0x4a1dd0), so both call one
+function that stands there. A string stands between the type information of two classes (0x7ea2b4), so a method of the first names it
+and not the class template behind them.
+
+**The first function of a unit** is compiled after none, which decides some shared exits
+([the function before](../vc6/control-flow.md#the-function-before-decides)). `quote` (0x598be0) opens the interval of its unit and is
+right only behind a function without a frame by EBP: `what()` of the exception, which LINK merged with others.
 
 **A virtual function that only adjustors name** stands behind the first of its own adjustors, and that order is chance (below).
 `get_owner_number` and `get_position` in `abstract_town` are out of order for this reason alone.

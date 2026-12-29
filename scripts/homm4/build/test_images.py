@@ -15,7 +15,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from homm4.build import build, chosen, exact, in_order
-from homm4.core import coff, image, project, tables
+from homm4.core import coff, image, pe, project, tables
 from homm4.init import toolchain
 from homm4.match import page
 
@@ -153,6 +153,23 @@ class Images(unittest.TestCase):
         coff.archive(first, [("one.obj", member.write())])
         coff.archive(second, [("two.obj", coff.Coff([code], [coff.Symbol("call", 0, 1, 0, coff.EXTERNAL)]).write())])
         self.assertEqual([unit for unit, _ in chosen.taken([("app", entry)], [first])], ["base/one", "more/two"])
+
+    def test_data_gap_can_reach_past_either_neighbour_in_a_shorter_link(self):
+        image_ = pe.Pe.__new__(pe.Pe)
+        image_.sections = [pe.Section(".rdata", 0x1000, 4, 0, 4), pe.Section(".data", 0x2000, 8, 4, 8)]
+        image_.data = b"abcdabcd1234"
+        image_.base, image_.end = 0x400000, 0x2008
+        data = SimpleNamespace(ours=image_, theirs=image_)
+
+        def gap(left, right):
+            before = in_order.Part(left, 0, 1, "left")
+            after = in_order.Part(right, 0, 1, "right")
+            return in_order.InOrder.as_ours(data, 0x2000, 0x2004, before, after, ".data")
+
+        self.assertEqual(gap(0x2000, 0x2000), 0x2000)
+        self.assertEqual(gap(0x2006, 0x2004), 0x2000)
+        self.assertIsNone(gap(0x2004, 0x2000))
+        self.assertIsNone(gap(0x1000, 0x2000))
 
     def test_interior_addresses_alone_do_not_bound_a_reordered_bss_part(self):
         subject = SimpleNamespace(ours=None, where=lambda *_: ".bss", beside=SimpleNamespace(labels=[]),

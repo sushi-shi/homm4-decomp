@@ -327,6 +327,10 @@ class InOrder:
             return before.here + before.size if after.here - before.here - before.size == size else None
         theirs = self.theirs.read(low, size)
         for here in (before.here + before.size, after.here - size):
+            # A shorter section can put one neighbour's guess outside the section.
+            candidate = self.ours.section_at(here)
+            if candidate is None or candidate.name != section or here + size > candidate.end:
+                continue
             ours = bytearray(self.ours.read(here, size))
             for at in range(-low % 4, size - 3, 4):
                 (field,), (own,) = struct.unpack_from("<I", theirs, at), struct.unpack_from("<I", ours, at)

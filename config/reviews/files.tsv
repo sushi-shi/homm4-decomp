@@ -345,8 +345,8 @@ include/game/bitmap_group_cache.h	2	0	-	f0f4bac7dc4eea94dbd4ea21edbafbccf8ab1a75
 src/game/bitmap_group_cache.cpp	5	0	-	6f6cd46661341c23c7347a532a65b4659510bf064aa8849dfc1bbe49b416a583
 include/game/bitmap_group_window.h	1	0	-	5533df116a1833ccbd503d4a05aff11d7aec7bdeb99f29a6d7e3409185ac3f1f
 src/game/bitmap_group_window.cpp	9	0	comments	b8cac64ff06dd30469fb1aad6f94ddc32ea9d41425f0f4e0e3120791de83b3d8
-include/game/bitmap_layer.h	18	0	comments	1c3d13b4d34cea3e25dd6885a67a179769ec63e916867aaaee84a9a357a2fa4b
-src/game/bitmap_layer.cpp	55	0	comments; draw with blocks: two locals of the debug build are not known	c8d0bb4d23671bdf5a68a1b16953e860d5e6a3a54745d5dda484a0ab42c45e0f
+include/game/bitmap_layer.h	18	0	comments	fc4d876fc85e33515a149a9527ed0975ef3a5342ef90e2dda1d607dc0555de1e
+src/game/bitmap_layer.cpp	55	0	comments; draw with blocks: two locals of the debug build are not known	e0b78b877d546c3a2e00dda6083a53825de7b6dfa1bc481aa73f3906273b0c21
 include/game/bitmap_layer_cache.h	3	0	comments	2266720832f4c00cb2129e0c6e9682c64fad1989f4c187a8a3dbe2a2b0a0ce6c
 src/game/bitmap_layer_cache.cpp	4	0	-	382e7bc124bbdf562bd04feb822e846ddb3ca700215dde4f0712a46cc88073ee
 include/game/bitmap_layer_cache_window.h	0	0	-	3f94e446fdfbb64d2784bb4e65031ff2fb302cf30754bb4830509f684dd72f41

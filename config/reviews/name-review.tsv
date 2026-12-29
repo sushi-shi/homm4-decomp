@@ -3671,7 +3671,7 @@ constant	k_battlefield_tile_size	include/game/battlefield_size.h	-
 constant	k_battlefield_width	include/game/battlefield_size.h	-		
 constant	k_combat_tile_height	include/game/battlefield_size.h	-		
 constant	k_half_battlefield_cell	include/game/battlefield_size.h	-		
-constant	k_opaque_alpha	include/game/bitmap_layer.h	-		
+constant	k_opaque_alpha	include/game/bitmap_layer.h	-	keep	With an opacity of so much draw_to draws without mixing; the greatest value of four bits
 constant	k_caravan_movement	include/game/caravan.h	-		
 constant	k_normal_brightness	include/game/combat_actor.h	-		
 constant	k_normal_saturation	include/game/combat_actor.h	-		
@@ -7129,21 +7129,21 @@ member	t_bitmap_group_window::m_bitmap	include/game/bitmap_group_window.h	-
 member	t_bitmap_group_window::m_bitmaps	include/game/bitmap_group_window.h	get_bitmaps		
 member	t_bitmap_group_window::m_frame	include/game/bitmap_group_window.h	set_frame		
 member	t_bitmap_group_window::m_origin	include/game/bitmap_group_window.h	-		
-member	t_bitmap_layer::m_alpha_depth	include/game/bitmap_layer.h	get_alpha_depth		
-member	t_bitmap_layer::m_alpha_mask	include/game/bitmap_layer.h	get_alpha_mask		
-member	t_bitmap_layer::m_block_alpha	include/game/bitmap_layer.h	set_block_alpha		
-member	t_bitmap_layer::m_name	include/game/bitmap_layer.h	get_name		
-member	t_bitmap_layer::m_rect	include/game/bitmap_layer.h	get_rect		
-member	t_bitmap_layer::m_rows	include/game/bitmap_layer.h	-		
-member	t_bitmap_layer_16::m_data	include/game/bitmap_layer.h	-		
-member	t_bitmap_layer_24::m_palette	include/game/bitmap_layer.h	get_palette		
-member	t_bitmap_line::left	include/game/bitmap_layer.h	-		
-member	t_bitmap_line::right	include/game/bitmap_layer.h	-		
-member	t_bitmap_row::left	include/game/bitmap_layer.h	-		
-member	t_bitmap_row::offset	include/game/bitmap_layer.h	-		
-member	t_bitmap_row::right	include/game/bitmap_layer.h	-		
-member	t_paletted_16_layer::m_palette	include/game/bitmap_layer.h	-		
-member	t_paletted_layer::m_data	include/game/bitmap_layer.h	get_data		
+member	t_bitmap_layer::m_alpha_depth	include/game/bitmap_layer.h	get_alpha_depth	keep	get_alpha_depth returns it
+member	t_bitmap_layer::m_alpha_mask	include/game/bitmap_layer.h	get_alpha_mask	keep	get_alpha_mask returns it
+member	t_bitmap_layer::m_block_alpha	include/game/bitmap_layer.h	set_block_alpha	keep	set_block_alpha fills it
+member	t_bitmap_layer::m_name	include/game/bitmap_layer.h	get_name	keep	get_name returns it
+member	t_bitmap_layer::m_rect	include/game/bitmap_layer.h	get_rect	keep	get_rect returns it
+member	t_bitmap_layer::m_rows	include/game/bitmap_layer.h	-	keep	get_row returns one of them
+member	t_bitmap_layer_16::m_data	include/game/bitmap_layer.h	-	keep	The pixels, as the proven get_data of t_paletted_layer calls them
+member	t_bitmap_layer_24::m_palette	include/game/bitmap_layer.h	get_palette	keep	get_palette returns it
+member	t_bitmap_line::left	include/game/bitmap_layer.h	-	keep	copy cuts a line of the layer there
+member	t_bitmap_line::right	include/game/bitmap_layer.h	-	keep	copy cuts a line of the layer there
+member	t_bitmap_row::left	include/game/bitmap_layer.h	-	keep	get_width is right less left; no pixel of the line is stored in front of it
+member	t_bitmap_row::offset	include/game/bitmap_layer.h	-	keep	The place of the first pixel of the line in the data
+member	t_bitmap_row::right	include/game/bitmap_layer.h	-	keep	get_width is right less left; no pixel of the line is stored from there on
+member	t_paletted_16_layer::m_palette	include/game/bitmap_layer.h	-	keep	Filled from get_palette of the layer with 24 bits
+member	t_paletted_layer::m_data	include/game/bitmap_layer.h	get_data	keep	get_data returns it
 member	t_bitmap_layer_cache::m_layer_data	include/game/bitmap_layer_cache.h	-		
 member	t_bitmap_layer_cache_data::m_bitmaps	include/game/bitmap_layer_cache.h	-		
 member	t_bitmap_layer_cache_data::m_group	include/game/bitmap_layer_cache.h	-		
@@ -10330,12 +10330,12 @@ member	-::t_bitmap16_scaler::t_work_pixel::blue	src/game/battlefield_window.cpp	
 member	-::t_bitmap16_scaler::t_work_pixel::green	src/game/battlefield_window.cpp	-		
 member	-::t_bitmap16_scaler::t_work_pixel::red	src/game/battlefield_window.cpp	-		
 member	-::t_scaled_bitmap_group_cache_data::m_scale	src/game/bitmap_group_cache.cpp	-		
-member	-::t_blended_paletted_24_source::m_opacity	src/game/bitmap_layer.cpp	-		
-member	-::t_draw_alpha_1::m_source	src/game/bitmap_layer.cpp	-		
-member	-::t_draw_alpha_4::m_alpha_mask	src/game/bitmap_layer.cpp	-		
-member	-::t_draw_alpha_4::m_source	src/game/bitmap_layer.cpp	-		
-member	-::t_paletted_24_source::m_palette	src/game/bitmap_layer.cpp	-		
-member	-::t_simple_draw::m_source	src/game/bitmap_layer.cpp	-		
+member	-::t_blended_paletted_24_source::m_opacity	src/game/bitmap_layer.cpp	-	keep	How much of the layer as a whole covers what lies behind
+member	-::t_draw_alpha_1::m_source	src/game/bitmap_layer.cpp	-	keep	A t_paletted_24_source or its blended form: where the colors come from
+member	-::t_draw_alpha_4::m_alpha_mask	src/game/bitmap_layer.cpp	-	keep	The mask of the layer, from its m_alpha_mask
+member	-::t_draw_alpha_4::m_source	src/game/bitmap_layer.cpp	-	keep	A t_paletted_24_source or its blended form: where the colors come from
+member	-::t_paletted_24_source::m_palette	src/game/bitmap_layer.cpp	-	keep	The table of colors that a pixel looks up
+member	-::t_simple_draw::m_source	src/game/bitmap_layer.cpp	-	keep	A t_paletted_24_source or its blended form: where the colors come from
 member	-::t_find::pool	src/game/bitmap_pool.cpp	-		
 member	-::t_sort::pool	src/game/bitmap_pool.cpp	-		
 member	-::t_scaled_bitmap_raw_cache_data::m_scale	src/game/bitmap_raw_cache.cpp	-		

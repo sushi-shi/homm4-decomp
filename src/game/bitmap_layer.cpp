@@ -79,32 +79,32 @@ void t_bitmap_layer::set_block_alpha()
 			count = size;
 		size -= count;
 
-		int value = *alpha & 0xf;
+		int opacity = *alpha & 0xf;
 
 		count--;
 
-		int bits = 4;
+		int alpha_shift = 4;
 		int state;
 
-		if (value == 0)
+		if (opacity == 0)
 			state = 0;
-		else if (value == 0xf)
+		else if (opacity == 0xf)
 			state = 1;
 		else
 			state = 3;
 		while (count > 0 && state != 3)
 		{
-			value = (*alpha >> bits) & 0xf;
+			opacity = (*alpha >> alpha_shift) & 0xf;
 
-			bits ^= 4;
-			if (bits == 0)
+			alpha_shift ^= 4;
+			if (alpha_shift == 0)
 				alpha++;
-			if (value == 0)
+			if (opacity == 0)
 			{
 				if (state == 1)
 					state = 2;
 			}
-			else if (value == 0xf)
+			else if (opacity == 0xf)
 			{
 				if (state == 0)
 					state = 2;
@@ -226,8 +226,9 @@ t_bitmap_layer* t_bitmap_layer_16::adjust_saturation(int saturation) const
 // The part of the layer that the lines cover. Transparent pixels at both ends of a line are left
 // out, and so are the lines above the first pixel.
 //
-// Evidence: the debug build has room for one more variable that is set to 0 in front of row_count:
-// here and in the copy of the paletted layer it is `i`, which the loops below set again.
+// Evidence: size and calls are those of the debug build, here and in the copy of the paletted layer.
+// That `i` has the number of lines first, and counts in the loops later, shows there: with a variable
+// for each, the operands of `i + next` change places.
 VA(0x005910d0, 0x84b)
 t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
 {
@@ -1622,7 +1623,7 @@ int read(std::streambuf& stream, void* data, unsigned long size, t_progress_hand
 	if (handler == NULL)
 		return read(stream, data, size);
 
-	char* ptr = static_cast<char*>(data);
+	char* dest = static_cast<char*>(data);
 	int   result = 0;
 
 	while (size > 0)
@@ -1632,14 +1633,14 @@ int read(std::streambuf& stream, void* data, unsigned long size, t_progress_hand
 		if (part > 0x10000)
 			part = 0x10000;
 
-		int count = read(stream, ptr, part);
+		int count = read(stream, dest, part);
 
 		if (count < part)
 			size = 0;
 		else
 			size -= count;
 		handler->increment(count);
-		ptr += count;
+		dest += count;
 		result += count;
 	}
 	return result;

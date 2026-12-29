@@ -353,10 +353,11 @@ t_spell get_potion_effect(t_artifact_type artifact)
 
 	// Dead in retail (never used).
 	//
-	// Evidence: the campaign editor has a place for a second table of this size, four bytes for each
-	// artifact, to which nothing refers (0x00827220). Without a precompiled header the compiler keeps the
-	// place of a local static that no statement uses. With one, as in the game, it leaves none. The size
-	// is proven, but which function of this file had the table, its type and its name are not.
+	// Evidence: the campaign editor has a place for a second table of this size, four bytes for
+	// each artifact, to which nothing refers (0x00827220). Without a precompiled header the
+	// compiler keeps the place of a local static that no statement uses. With one, as in the
+	// game, it leaves none. The size is proven, but which function of this file had the table,
+	// its type and its name are not.
 	static t_spell s_effects[k_artifact_type_count];
 	DATA_AT(0x00a9a1f0)
 	static t_spell potion_effects[k_artifact_type_count];

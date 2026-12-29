@@ -12,10 +12,11 @@ namespace
 	int const k_spell_count_version_0 = 184;
 	int const k_spell_count_version_1 = 186;
 
-	// Two effects came between the spells. The columns of both tables are the number of a spell in the
-	// old version, and the spell.
+	// Two effects came between the spells. The columns of both tables are the number of a spell in
+	// the old version, and the spell.
 	//
-	// Evidence: the editor has this table at 0x00813cf4. An array of a structure has a place divisible by 8.
+	// Evidence: the editor has this table at 0x00813cf4. An array of a structure
+	// has a place divisible by 8.
 	DATA_AT(0x00a83268)
 	static int k_version_0_conversion[][2] = {
 		{ 0, k_spell_acid },

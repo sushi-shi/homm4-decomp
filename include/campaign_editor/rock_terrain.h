@@ -7,6 +7,6 @@ struct t_level_map_point_2d;
 
 // Returns true if the tile's transition flag changed. A wall can be exchanged
 // without changing that flag. Each ID is -1 when there was no such change of object.
-bool update_rock_terrain(t_editor_adventure_map& map, t_level_map_point_2d const& point, int& added, int& removed);
+bool update_rock_terrain(t_editor_adventure_map& map, t_level_map_point_2d const& point, int& added_id, int& removed_id);
 
 #endif

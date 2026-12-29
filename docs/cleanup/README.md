@@ -5,8 +5,8 @@ what a reconstruction leaves behind, without giving up what is proven. It follow
 [homm3-decomp](https://github.com/sushi-shi/homm3-decomp/blob/decomp-complete-4.0/docs/cleanup/README.md). As there,
 a lever is accepted only for a function that it makes exact, and it is flagged: [levers.md](levers.md).
 
-**[The list of all tasks](audit.md)** says what is done and what is missing, with the command that gives the present number. Every
-file [has been read whole](code-review.md).
+The [game audit](audit.md) lists the tasks and the commands that count what remains. Every game
+file [has been read whole](code-review.md). The [campaign editor review](editor.md) has its own queue and evidence.
 
 ## How to find it
 

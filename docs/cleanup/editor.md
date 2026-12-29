@@ -1,0 +1,86 @@
+# Campaign editor cleanup
+
+Start with exact units that nobody is matching. Read the editor as C++ of 2000–2002, including functions that already
+match. The [game audit](audit.md) and [H3 cleanup](https://github.com/sushi-shi/homm3-decomp/blob/decomp-complete-4.0/docs/cleanup/README.md)
+explain how the earlier passes worked. Their verdicts cover other sources. Commit IDs below refer to H4 unless marked H3.
+
+## What counts as evidence
+
+Use `homm4 --image editor sema read VA` and `xref VA`. Follow producers and consumers through calls, virtual slots,
+RTTI, serialized bytes, message maps, dialog controls and strings. Inspect the MFC 6 declaration or macro expansion.
+Only original symbols can prove a spelling or signature. A generated label describes our declaration. The October 2002
+game map can settle a shared definition. No such map is known for the editor.
+
+Before each batch save the output of the following commands under `build/`. Repeat after the change with the same units.
+
+```sh
+homm4 --image editor build --fast editor_patroller patrol_info_pane
+homm4 --image editor status functions --unit editor_patroller --unit patrol_info_pane --json
+```
+
+For a header take **every consumer** from the compiler dependencies. Compare addresses, CUR and MAX individually, including
+untouched functions. Check missing bodies, call targets, constants and exception handlers too. For a shared change repeat
+with `--image game` on its consumers. Keep one definition under `game` with its game claim. Check any change to the editor's
+[placements](../tooling/images.md) separately. H3 `a3f379ea2a` undid a change that kept the game exact and lost editor matches.
+Keep the last exact source when a conjecture costs a match. Record the failed case. If stronger evidence contradicts the
+source, resolve the affected functions before integrating. Leave whole builds and score updates to integration.
+
+## Order of review
+
+Work through these steps for one related group at a time. Take an interface change and its callers together. Commit each
+independently verified change. Recheck earlier steps when a new fact changes a declaration.
+
+1. **Establish coverage.** At `b91228740`, `src/campaign_editor` and `include/campaign_editor` have 192 C++ files and
+   229 headers including `resource.h`. Count each once, including sources used by several units. Compare the inventory with
+   the manifest and investigate any file without an owner or with a parse error. Check `campaign_editor.rc` by hand against
+   resource IDs, DDX, handlers and command ranges. Finish with all files accounted for and a list of open findings by kind.
+2. **Recover meanings and ownership.** Trace every placeholder, offset name and ambiguous local through all reads and
+   writes. Check strings before naming what the player sees. H3 `c566107f4b` used Help.txt, H4 `f7139edb8` used editor
+   keywords for expressions and `8e173e989` corrected two difficulty labels. Apply [names](../matching/naming.md) throughout.
+   Put declarations in the owner's header (`1eede770d`). Check direct includes, PCH order, duplicate classes, tables,
+   globals and functions. Leave a neutral name with the missing evidence where a meaning remains open.
+3. **Prove types and lifetimes.** Check parameter and return types, ownership, access, qualifiers, calling convention,
+   base order, virtual slots, field offsets, packing and size. Distinguish alignment from saved bytes (H3 `36adc50760`,
+   `817db25a11`), single objects from arrays (H3 `5b02e60729`), and message payloads from fields. Follow construction,
+   copies, failure paths and destruction. Remove casts at the declaration where possible (`47d9112c3`). Explain every
+   surviving cast across an API, stream or layout boundary. Verify both the layout and its users.
+4. **Recover enums, constants and defaults.** Trace the domain from storage to use. Check signed sentinels, counts,
+   endpoints, flags, table bounds, resource IDs, file versions and coordinates separately. Use the actual enum in loops
+   where `enum_incr` belongs (`b55ed347d`). H3 `4c7076d4fe` restricted its direction count to eight neighbors. H4
+   `7c13a2360` named the outpost version and `0fb12100f` moved two constants back out of broad headers. Check default
+   arguments against declarations and all calls before omitting a matching suffix (`8e8d1a0a9`, `f94810bf3`).
+   Finish with each repeated value assigned to a proven owner or explained locally.
+5. **Classify zeros and ones by destination.** First prove the contract, then change literals (H3 `31c7257489`,
+   `274a4f3709`, H4 `8836d0d42`). Use `true` and `false` for `bool`, preserve Win32 `BOOL`, byte widths and integer
+   return codes. Use `NULL` for null pointers in both H4 images, superseding `c69cea4f6`. Include arguments, defaults,
+   returns, comparisons, initializers and assertions (H3 `3f7be95ee4`, `023ff3db23`). Verify overload resolution and
+   recheck every ambiguous macro or template manually. Keep a reason for explicit Boolean comparisons (`e2ed7398e`).
+6. **Revisit matching devices.** Try the ordinary helper, getter or framework call first (H3 `2691585758` recovered
+   `CWnd::GetMenu`). Inspect bare scopes, short lifetimes, hand expansions, jumps, duplicate tests, trailing returns,
+   dummy names, inlining switches and synthetic assertions. Compare the natural form with VC6. H4 replaced twelve unused
+   names (`a027a914a`, `95606ff79`), removed unsupported declarations (`e70f10253`) and documented three with evidence
+   for their order (`a9bab78ec`). Revisit every chosen form as evidence improves (`b94f14ebf`). Pair each necessary
+   [flagged lever](levers.md) with its exact function, trial and reason.
+7. **Finish the whole file.** Judge every warning and assertion (`d2bec369d`, `694add0b5`). Preserve witnessed bugs and
+   dead code with the [required headings](../../AGENTS.md#claims-and-comments). Check order, formatting and claims.
+   Separate evidence from behavior and remove score narration (`58631d416`, H3 `d9182f7876`). Read source and header in
+   order with [era-review](../../.agents/skills/era-review/SKILL.md), including inline and unclaimed bodies. Close a file
+   only when every function has a verdict and each unresolved finding has a reason and a next test.
+
+## Queue and progress
+
+- **Patrol pane and reader.** `d39139155` kept the DDX radio value as an integer, including its unselected value, and
+  used the enum where only patrol types reach the control. `fbad0c618` shared bounds and the unlimited radius. The
+  version 4 guard default also marks an absent patrol. All 13 consumers and `edit_adventure_map` kept their comparisons.
+  The three other readers touched for the default still need a whole-file review.
+- **Next, object readers.** Compare `editor_creature_dwelling` and `editor_weekly_material_generator` on the chosen
+  `state_version` local. Trace it into the state reader before treating 0 and 1 as Boolean. Follow with the army,
+  random monster and carryover hero readers. Check each version's presence flag and failure path.
+- **Then dialogs and scripts.** Review `edit_army` constructor warning C4355, the two `is_valid(...) == false` loops
+  in `create_script_action`, and the tree control casts in `edit_town`. Compare with MFC headers and the paired model.
+  Take toolkit layout, map windows and brush control flow after their current matching work.
+
+Use the editor's debt inventory to choose the next group. Record one row per completed file with counts and remaining
+questions. Record exceptions by site and reason, removing spent entries. Reopen changed files. Keep this queue for active
+families and decisions. Finish when no files are unread, all findings are fixed or justified, all lever records pair,
+and every affected comparison has been verified.

@@ -33,8 +33,11 @@ protected:
 	virtual int  get_footprint_size() const;
 }; // SIZE(t_summon_obstacle, 0x44)
 
+namespace
+{
 DATA_AT(0x00aceecc)
-static t_combat_spell_registration<t_summon_obstacle> const k_rock_growth_registration(k_spell_rock_growth);
+t_combat_spell_registration<t_summon_obstacle> const k_rock_growth_registration(k_spell_rock_growth);
+}
 
 t_summon_obstacle::t_summon_obstacle(t_battlefield& battlefield, t_spell spell) : t_combat_spell_cell_target(battlefield, spell)
 {

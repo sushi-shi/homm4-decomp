@@ -191,7 +191,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	int                         power = m_caster->get_spell_power(m_spell);
 	t_attackable_obstacle*      obstacle = new t_attackable_obstacle(model, power);
 
-	obstacle->place(m_battlefield, position << 4);
+	obstacle->place(m_battlefield, position << k_subcell_shift);
 	obstacle->fade_in(m_battlefield, k_opaque_alpha, message);
 	pay_cost();
 	play_sound();
@@ -258,7 +258,7 @@ void t_summon_smoke::execute(t_combat_creature& caster)
 	t_combat_action_message message(caster, get_action_text(false), k_combat_action_message_priority_normal);
 
 	start = caster.get_spell_origin();
-	cell = start >> 4; // Dead in retail (never used): the debug build has it
+	cell = start >> k_subcell_shift; // Dead in retail (never used): the debug build has it
 	end = m_battlefield.get_cell_center(m_target_cell);
 	handler = bound_handler(*this, &t_summon_smoke::impact);
 	m_battlefield.launch_missile(k_missile_potion, caster, start, end, handler, message);
@@ -318,7 +318,7 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 	if (battlefield.off_map(*actor, corner))
 		return;
 	handler = bound_handler(*this, &t_summon_smoke::place_smoke);
-	battlefield.place_object(actor, corner << 4);
+	battlefield.place_object(actor, corner << k_subcell_shift);
 	animation = new t_spell_actor_animation(m_battlefield, *actor, this, handler);
 	animation->display_action_message(message);
 	actor->set_animation(animation);
@@ -335,6 +335,6 @@ void t_summon_smoke::place_smoke()
 	corner = m_target_cell;
 	corner.row -= half_size;
 	corner.column -= half_size;
-	m_battlefield.place_obstacle(m_model_cache, corner << 4);
+	m_battlefield.place_obstacle(m_model_cache, corner << k_subcell_shift);
 }
 }

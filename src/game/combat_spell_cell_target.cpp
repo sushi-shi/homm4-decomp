@@ -84,9 +84,9 @@ t_mouse_window* t_combat_spell_cell_target::mouse_move(t_screen_point const& poi
 	t_map_point_2d corner = cell - t_map_point_2d(offset, offset);
 
 	if (m_shadow->get_list_position() == NULL)
-		m_battlefield.place_object(m_shadow, corner << 4);
+		m_battlefield.place_object(m_shadow, corner << k_subcell_shift);
 	else if (corner != m_shadow->get_cell_position())
-		m_battlefield.move_object(*m_shadow, corner << 4);
+		m_battlefield.move_object(*m_shadow, corner << k_subcell_shift);
 	help_text = replace_keywords(k_text_cast_spell, "%spell_name", get_spell_name(m_spell));
 	return m_battlefield.get_spell_cursor();
 }

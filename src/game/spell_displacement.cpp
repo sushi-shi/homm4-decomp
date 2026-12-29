@@ -132,8 +132,8 @@ t_map_point_3d find_displacement_destination(t_combat_creature const& creature, 
 
 	if (steps < abs(direction.row))
 		steps = abs(direction.row);
-	steps <<= 4;
-	direction <<= 4;
+	steps <<= k_subcell_shift;
+	direction <<= k_subcell_shift;
 	result = start;
 	for (i = 0; i < k_max_displacement; i++)
 	{
@@ -148,7 +148,7 @@ t_map_point_3d find_displacement_destination(t_combat_creature const& creature, 
 		result = cell;
 	}
 
-	t_map_point_3d position(result << 4, 0);
+	t_map_point_3d position(result << k_subcell_shift, 0);
 
 	position.height = battlefield.compute_terrain_height_under_object(creature, position);
 	return position;

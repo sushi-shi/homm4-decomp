@@ -2254,7 +2254,7 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	length -= get_footprint_size() << 3;
 	length -= object.get_footprint_size() << 3;
 	length += 8;
-	return length >> 4;
+	return length >> k_subcell_shift;
 }
 
 // Retail bug: under the lowered bridge of an open gate lies the moat. Who stands there counts as
@@ -3031,7 +3031,7 @@ void t_combat_creature::set_active_shadow(bool enabled)
 VA(0x005f44a0, 0x92)
 int t_combat_creature::get_edge_distance(t_map_point_2d const& position) const
 {
-	return get_edge_subcell_distance(get_cell_center(position)) >> 4;
+	return get_edge_subcell_distance(get_cell_center(position)) >> k_subcell_shift;
 }
 
 VA(0x005f4540, 0x6e)
@@ -3535,7 +3535,7 @@ bool t_combat_creature::interferes(t_map_point_2d const& center, int angle, t_co
 	offset = target_center - center;
 
 	int target_distance = sqrt(offset.row * offset.row + offset.column * offset.column) + 0.5;
-	int range = (get_attack_range() + 1) << 4;
+	int range = (get_attack_range() + 1) << k_subcell_shift;
 
 	if (target_distance > range + target.get_half_footprint_size() + get_half_footprint_size())
 		return false;
@@ -3694,7 +3694,7 @@ int t_combat_creature::get_depth() const
 	{
 		int excess = size - 4;
 
-		depth -= excess << 4;
+		depth -= excess << k_subcell_shift;
 	}
 	if (m_is_elevated && is_underlay())
 		depth -= k_underlay_depth;

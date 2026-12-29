@@ -99,7 +99,7 @@ void t_play_combat_flight::on_idle()
 				suspend_idle_processing();
 				animation_ended();
 				battlefield.check_gate_close();
-				if (battlefield.get_tower(position >> 4, m_creature.get_footprint()) != NULL)
+				if (battlefield.get_tower(position >> k_subcell_shift, m_creature.get_footprint()) != NULL)
 					m_creature.place_in_tower();
 				assert(m_sound == NULL);
 				m_handler(m_creature);
@@ -184,11 +184,11 @@ void t_play_combat_flight::compute_next_waypoint()
 	if (m_steps < m_distance.row)
 		m_steps = m_distance.row;
 
-	int step_count = m_steps >> 4;
+	int step_count = m_steps >> k_subcell_shift;
 
 	waypoint_step = step_count;
 	m_waypoint = m_end;
-	m_distance <<= 4;
+	m_distance <<= k_subcell_shift;
 	points.push_back(position);
 	m_obstacle = NULL;
 	for (int i = 0; i < step_count; i++)
@@ -209,7 +209,7 @@ void t_play_combat_flight::compute_next_waypoint()
 			m_obstacle = NULL;
 		}
 
-		t_abstract_combat_object* tallest = get_tallest_object(position >> 4);
+		t_abstract_combat_object* tallest = get_tallest_object(position >> k_subcell_shift);
 
 		if (tallest != obstacle || i + 1 == step_count)
 		{

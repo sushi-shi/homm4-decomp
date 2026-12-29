@@ -335,7 +335,7 @@ static void flatten_area(t_compound_object_model const& model, t_map_point_2d co
 	t_map_rect_2d  rect;
 	t_map_point_2d point;
 
-	size <<= 4;
+	size <<= k_subcell_shift;
 	rect.top_left = position;
 	rect.bottom_right = position + size;
 	rect.top_left >>= 5;
@@ -381,7 +381,7 @@ static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_p
 		model = models[i];
 
 		position = items[i].position;
-		row = model->get_footprint_size().row + (position.row >> 4);
+		row = model->get_footprint_size().row + (position.row >> k_subcell_shift);
 		if (row > result)
 			result = row;
 	}
@@ -398,7 +398,7 @@ static int find_castle_inside_row(t_combat_castle const& castle, std::vector<t_c
 	for (int i = 0; i < items.size(); i++)
 	{
 		position = items[i].position;
-		row = position.row >> 4;
+		row = position.row >> k_subcell_shift;
 		if (row > result)
 			result = row;
 	}
@@ -695,13 +695,13 @@ static void mark_as_grass(t_compound_object_model const& model, t_map_point_2d c
 	t_map_rect_2d  rect;
 	t_map_point_2d point;
 
-	size <<= 4;
+	size <<= k_subcell_shift;
 	rect.top_left = position;
 	rect.bottom_right = position + size;
-	rect.top_left >>= 4;
+	rect.top_left >>= k_subcell_shift;
 	rect.bottom_right.column += 15;
 	rect.bottom_right.row += 15;
-	rect.bottom_right >>= 4;
+	rect.bottom_right >>= k_subcell_shift;
 
 	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
 	{
@@ -733,7 +733,7 @@ void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_co
 		model = cache.get();
 		position = items[i].position;
 
-		int row = model->get_footprint_size().row + (position.row >> 4);
+		int row = model->get_footprint_size().row + (position.row >> k_subcell_shift);
 
 		if (row > m_castle_row)
 			m_castle_row = row;
@@ -953,7 +953,7 @@ int t_battlefield::compute_terrain_height_under_object(t_abstract_combat_object 
 VA(0x005632e0, 0x149)
 int t_battlefield::compute_terrain_height(t_map_point_2d const& position) const
 {
-	t_map_point_2d cell = position >> 4;
+	t_map_point_2d cell = position >> k_subcell_shift;
 	t_map_point_2d offset = position & 15;
 
 	if (!is_valid(cell))
@@ -1315,7 +1315,7 @@ void t_battlefield::move_object(t_abstract_combat_object& object, t_map_point_3d
 	t_map_point_2d old_cell = object.get_cell_position();
 	t_map_point_2d new_cell = position;
 
-	new_cell >>= 4;
+	new_cell >>= k_subcell_shift;
 
 	invalidate(object);
 	if (new_cell != old_cell)
@@ -1538,7 +1538,7 @@ bool t_battlefield::cell_hit_test(t_screen_point const& point, t_map_point_2d& c
 			continue;
 		if (!object_hit_test(**position, time, point))
 			continue;
-		cell = object->get_footprint_center() >> 4;
+		cell = object->get_footprint_center() >> k_subcell_shift;
 		return true;
 	}
 	return raw_cell_hit_test(point, cell);
@@ -2428,7 +2428,7 @@ void t_battlefield::begin_ranged_attack(t_map_point_2d const& target)
 	m_target = NULL;
 	begin_action(true);
 	add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks - 1), false);
-	position <<= 4;
+	position <<= k_subcell_shift;
 	position += k_half_battlefield_cell;
 	position.height = compute_terrain_height(position);
 	m_target_position = position;
@@ -2702,7 +2702,7 @@ void t_battlefield::missile_strike(t_counted_ptr<t_combat_creature> attacker, t_
 		break;
 	}
 
-	t_map_point_2d cell = position >> 4;
+	t_map_point_2d cell = position >> k_subcell_shift;
 
 	if (data.get_is_physical_attack() && attacker->has_area_effect_attack())
 	{
@@ -2907,7 +2907,7 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 	{
 		t_map_point_3d end(destination, 0);
 
-		end <<= 4;
+		end <<= k_subcell_shift;
 		end.height = compute_terrain_height_under_object(creature, end);
 
 		// Retail bug: `end` counts sixteenths of a cell here, but get_tower takes a cell. So it
@@ -3220,7 +3220,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	length = distance.column;
 	if (length < distance.row)
 		length = distance.row;
-	distance <<= 4;
+	distance <<= k_subcell_shift;
 	checked.push_back(const_cast<t_combat_creature*>(&attacker));
 	checked.push_back(const_cast<t_attackable_object*>(&target));
 	assert(length != 0);
@@ -3240,7 +3240,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 
 		if (travelled > limit)
 			break;
-		cell = point >> 4;
+		cell = point >> k_subcell_shift;
 		if (!is_valid(cell))
 			break;
 
@@ -3784,12 +3784,12 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 	int length = abs(distance.row);
 	if (length < abs(distance.column))
 		length = abs(distance.column);
-	length >>= 4;
+	length >>= k_subcell_shift;
 	result = k_ranged_result_clear;
 	for (int i = length; i-- != 0;)
 	{
 		cell = position - distance * i / length;
-		cell = cell >> 4;
+		cell = cell >> k_subcell_shift;
 		if (!is_valid(cell))
 			continue;
 
@@ -3863,7 +3863,7 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 VA(0x00570350, 0x1f5)
 t_wall_bonus t_battlefield::crosses_wall(t_map_point_2d const& start, t_map_point_2d const& end) const
 {
-	t_map_point_2d position = start >> 4;
+	t_map_point_2d position = start >> k_subcell_shift;
 	t_map_point_2d distance = end - start;
 	t_map_point_2d sign;
 	t_map_point_2d remainder;
@@ -3883,9 +3883,9 @@ t_wall_bonus t_battlefield::crosses_wall(t_map_point_2d const& start, t_map_poin
 	length = distance.row;
 	if (length < distance.column)
 		length = distance.column;
-	steps = length >> 4;
-	remainder = start - (position << 4);
-	remainder = remainder * length >> 4;
+	steps = length >> k_subcell_shift;
+	remainder = start - (position << k_subcell_shift);
+	remainder = remainder * length >> k_subcell_shift;
 	while (steps-- != 0)
 	{
 		remainder += distance;
@@ -3935,7 +3935,7 @@ bool t_battlefield::can_see_subcell(t_combat_creature const& creature, t_map_poi
 VA(0x00570550, 0xc0)
 bool t_battlefield::can_see_subcell(t_combat_creature const& creature, t_map_point_2d const& position, t_ranged_result& result) const
 {
-	assert(is_valid(position >> 4));
+	assert(is_valid(position >> k_subcell_shift));
 
 	t_combat_creature* target = get_ranged_target(creature, position, result, false, NULL);
 
@@ -3958,13 +3958,13 @@ bool t_battlefield::can_see_cell(t_combat_creature const& creature, t_map_point_
 {
 	t_ranged_result result;
 
-	return can_see_subcell(creature, (position << 4) + k_half_battlefield_cell, result);
+	return can_see_subcell(creature, (position << k_subcell_shift) + k_half_battlefield_cell, result);
 }
 
 VA(0x00570700, 0xe2)
 bool t_battlefield::can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position, t_ranged_result& result) const
 {
-	return can_see_subcell(creature, (position << 4) + k_half_battlefield_cell, result);
+	return can_see_subcell(creature, (position << k_subcell_shift) + k_half_battlefield_cell, result);
 }
 
 VA(0x005707f0, 0x85)
@@ -4100,10 +4100,10 @@ bool t_battlefield::get_area_range_target(t_combat_creature* creature, t_map_poi
 			return false;
 
 		t_map_point_2d center = attacker->get_footprint_center();
-		t_map_point_2d start = center >> 4;
+		t_map_point_2d start = center >> k_subcell_shift;
 
 		target = creature->get_footprint_center();
-		target >>= 4;
+		target >>= k_subcell_shift;
 		target = creature->get_impact_point(start, target);
 		if (!can_see_cell(*attacker, target))
 			return false;
@@ -4364,7 +4364,7 @@ bool t_battlefield::enemy_adjacent(t_combat_creature const& creature, t_map_poin
 	int half_size = creature.get_half_footprint_size();
 
 	center = position;
-	center <<= 4;
+	center <<= k_subcell_shift;
 	center.row += half_size;
 	center.column += creature.get_half_footprint_size();
 	for (it = m_creatures.begin(); it != end; it++)
@@ -4375,7 +4375,7 @@ bool t_battlefield::enemy_adjacent(t_combat_creature const& creature, t_map_poin
 			continue;
 
 		int distance = other.get_edge_subcell_distance(center);
-		int maximum_distance = ((other.get_attack_range() + 1) << 4) + half_size;
+		int maximum_distance = ((other.get_attack_range() + 1) << k_subcell_shift) + half_size;
 
 		if (distance > maximum_distance)
 			continue;
@@ -4411,7 +4411,7 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 	t_map_point_2d                         other_center; // Dead in retail (never used)
 	bool                                   is_flying = creature.is_flying();
 
-	center = position << 4;
+	center = position << k_subcell_shift;
 	footprint_size <<= 3;
 	center.row += footprint_size;
 	center.column += footprint_size;
@@ -5543,7 +5543,7 @@ t_combat_creature_list t_battlefield::get_area_targets(t_map_point_2d const& poi
 			continue;
 		if (is_fire && creature->has_ability(k_ability_fire_resistance) && distance > 0)
 			continue;
-		if (is_in_castle(creature->get_cell_position()) && !is_in_castle(point >> 4))
+		if (is_in_castle(creature->get_cell_position()) && !is_in_castle(point >> k_subcell_shift))
 			continue;
 		if (distance < radius)
 			result.push_back(*position);
@@ -5640,7 +5640,7 @@ t_map_point_2d_list t_battlefield::get_placement_points(t_map_point_2d const& po
 		{
 			if (!can_place(creature, cell))
 				continue;
-			offset = cell << 4;
+			offset = cell << k_subcell_shift;
 			offset += half_size;
 			offset -= position;
 			cell_distance = sqrt(offset.row * offset.row + offset.column * offset.column);
@@ -5666,7 +5666,7 @@ t_map_point_2d_list t_battlefield::get_placement_points(t_map_point_2d const& po
 		current = place;
 		place++;
 		cell = *current;
-		offset = cell << 4;
+		offset = cell << k_subcell_shift;
 		offset += half_size;
 		offset -= position;
 		cell_distance = sqrt(offset.row * offset.row + offset.column * offset.column);
@@ -5874,7 +5874,7 @@ bool t_battlefield::has_gate() const
 VA(0x00577d00, 0x2f)
 t_map_point_2d t_battlefield::get_gate_position() const
 {
-	return m_gate->get_position() >> 4;
+	return m_gate->get_position() >> k_subcell_shift;
 }
 
 VA(0x00577d30, 0x31)

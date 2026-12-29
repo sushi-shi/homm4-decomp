@@ -1770,7 +1770,7 @@ static bool shift_creature(t_battlefield& battlefield, t_combat_creature& creatu
 	position -= offset;
 	if (position == start)
 		return false;
-	position <<= 4;
+	position <<= k_subcell_shift;
 	battlefield.move_object(creature, position);
 	return true;
 }
@@ -1816,7 +1816,7 @@ static void move_away_from_wall(t_battlefield& battlefield, t_combat_creature& c
 	}
 	if (position.row != start.row)
 	{
-		position <<= 4;
+		position <<= k_subcell_shift;
 		battlefield.move_object(creature, position);
 	}
 }
@@ -1873,7 +1873,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 		position = k_combat_start_position[formation][defender][i] - t_map_point_2d(size - 1, size - 1) / 2;
 		assert(!battlefield.off_map(*creature, position));
 		assert(battlefield.can_place(*creature, position, NULL));
-		battlefield.place_object(creature, position << 4);
+		battlefield.place_object(creature, position << k_subcell_shift);
 		creature->set_wait_animation();
 
 		int frame_count = creature->get_frame_count();

@@ -2632,7 +2632,7 @@ double t_spell_precision::get_value(t_combat_creature const& target, t_abstract_
 		if (enemy->is_active(k_spell_sanctuary))
 			continue;
 		// Dead in retail (never read): the height.
-		int                height = enemy->get_footprint_center().height >> 4;
+		int                height = enemy->get_footprint_center().height >> k_subcell_shift;
 		t_combat_creature* found = battlefield.get_ranged_target(target, enemy->get_footprint_center(), result, false, NULL);
 
 		if (result == k_ranged_result_blocked || found != enemy)

@@ -575,7 +575,7 @@ inline t_combat_cursor_mode t_combat_creature::get_preferred_action() const
 
 inline int t_combat_creature::get_range_factor(t_map_point_2d const& target) const
 {
-	int distance = get_edge_distance(target) >> 4;
+	int distance = get_edge_distance(target) >> k_subcell_shift;
 
 	return get_range_effect(distance, false);
 }

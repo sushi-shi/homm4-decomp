@@ -94,7 +94,7 @@ void t_attackable_obstacle::place(t_battlefield& battlefield, t_map_point_2d con
 {
 	t_map_point_2d center;
 	t_map_point_2d size;
-	t_map_point_2d cell = position >> 4;
+	t_map_point_2d cell = position >> k_subcell_shift;
 	int            segment_size;
 	int            i;
 

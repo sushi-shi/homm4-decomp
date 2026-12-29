@@ -25,7 +25,7 @@ t_play_combat_walk::t_play_combat_walk(t_combat_creature& creature, t_combat_pat
 		t_combat_path_point point = m_path[m_path_index];
 
 		creature.remove_from_tower();
-		m_battlefield.move_object(creature, point.last_point << 4);
+		m_battlefield.move_object(creature, point.last_point << k_subcell_shift);
 	}
 	m_sound = creature.play_sound(k_combat_actor_action_walk, true);
 	creature.clear_influence();
@@ -141,7 +141,7 @@ void t_play_combat_walk::enter_tower()
 
 	t_map_point_2d position = m_path[m_path_index];
 
-	position <<= 4;
+	position <<= k_subcell_shift;
 	battlefield.move_object(m_creature, position);
 	if (m_path[m_path_index].is_tower)
 	{
@@ -220,14 +220,14 @@ void t_play_combat_walk::on_idle()
 				if (m_path_index < 0)
 				{
 					position = point;
-					position <<= 4;
+					position <<= k_subcell_shift;
 					break;
 				}
 				point = m_path[m_path_index];
 				if (point.direction != direction)
 				{
 					position = point;
-					position <<= 4;
+					position <<= k_subcell_shift;
 					m_cell_distance = k_step_distance;
 				}
 			}
@@ -263,7 +263,7 @@ void t_play_combat_walk::on_idle()
 
 			end_move();
 			position = m_path.front();
-			position <<= 4;
+			position <<= k_subcell_shift;
 			battlefield.move_object(m_creature, position);
 			return;
 		}

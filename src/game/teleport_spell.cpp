@@ -166,7 +166,7 @@ void t_teleport_spell::move_creature()
 	m_target->clear_influence();
 	if (m_target->is_in_tower())
 		m_target->remove_from_tower();
-	battlefield.move_object(*m_target, m_destination << 4);
+	battlefield.move_object(*m_target, m_destination << k_subcell_shift);
 	if (battlefield.get_tower(m_destination, m_target->get_footprint()) != NULL)
 		m_target->place_in_tower();
 	m_target->set_influence();

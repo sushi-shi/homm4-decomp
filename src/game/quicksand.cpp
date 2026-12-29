@@ -274,7 +274,7 @@ void t_quicksand_spell::execute(t_combat_creature& caster)
 	for (; iterator != end; iterator++)
 	{
 		quicksand = new t_quicksand(m_battlefield);
-		battlefield.place_object(quicksand, *iterator << 4);
+		battlefield.place_object(quicksand, *iterator << k_subcell_shift);
 		animation = new t_quicksand_creator(m_battlefield, *quicksand);
 		animation->display_action_message(message);
 		quicksand->set_animation(animation.get());

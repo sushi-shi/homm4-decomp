@@ -100,7 +100,7 @@ void t_compound_object::place_segment(t_battlefield& battlefield, t_stationary_c
 
 	object->set_segment(segment);
 	position = m_position + segment->get_segment_offset();
-	offset = t_map_point_3d(segment->get_segment_offset() >> 4, 0);
+	offset = t_map_point_3d(segment->get_segment_offset() >> k_subcell_shift, 0);
 	screen_position = get_base_point(offset, scale) + base;
 	battlefield.place_object(object, position);
 	object->set_screen_position(screen_position);

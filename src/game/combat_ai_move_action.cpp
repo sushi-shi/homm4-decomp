@@ -187,7 +187,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_tower_action(t_comba
 		if (object->get_obstacle_type() != k_obstacle_castle_tower)
 			continue;
 		point = object->get_footprint_center();
-		point >>= 4;
+		point >>= k_subcell_shift;
 		point.row -= half_size;
 		point.column -= half_size;
 

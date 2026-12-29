@@ -126,7 +126,7 @@ bool t_transition_mask::write(std::streambuf& stream) const
 bool t_transition_set::read(std::streambuf& stream)
 {
 	int      count;
-	iterator ptr;
+	iterator mask;
 
 	if (!read_string16(stream, m_name))
 		return false;
@@ -134,9 +134,9 @@ bool t_transition_set::read(std::streambuf& stream)
 	if (count < 0 || count > 1000)
 		return false;
 	resize(count);
-	for (ptr = begin(); ptr != end(); ptr++)
+	for (mask = begin(); mask != end(); mask++)
 	{
-		if (!ptr->read(stream))
+		if (!mask->read(stream))
 			return false;
 	}
 	return true;
@@ -145,14 +145,14 @@ bool t_transition_set::read(std::streambuf& stream)
 // Dead in retail (never called).
 bool t_transition_set::write(std::streambuf& stream) const
 {
-	const_iterator ptr;
+	const_iterator mask;
 
 	if (!write_string16(stream, m_name))
 		return false;
 	stream << size();
-	for (ptr = begin(); ptr != end(); ptr++)
+	for (mask = begin(); mask != end(); mask++)
 	{
-		if (!ptr->write(stream))
+		if (!mask->write(stream))
 			return false;
 	}
 	return true;

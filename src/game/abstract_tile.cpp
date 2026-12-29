@@ -39,10 +39,10 @@ namespace
 		return k_tile_visible << (k_max_players * k_visibility_bits);
 	}
 
-	inline int get_visibility_state(unsigned long data, int team_num)
+	inline int get_visibility_state(unsigned long visibility_data, int team_num)
 	{
 		assert(team_num >= 0 && team_num < k_player_color_count);
-		return (data >> (team_num * k_visibility_bits)) & k_visibility_mask;
+		return (visibility_data >> (team_num * k_visibility_bits)) & k_visibility_mask;
 	}
 
 	inline t_terrain_type read_terrain_type(std::streambuf& stream, int version)
@@ -65,15 +65,15 @@ namespace
 
 		// Version 3 has two bits for each team, and nothing about stealth.
 		unsigned long  result = get_default_visibility_data();
-		unsigned short data = get<unsigned short>(stream);
+		unsigned short old_data = get<unsigned short>(stream);
 		int            shift = 0;
 
 		for (int i = 0; i < k_max_players; i++)
 		{
-			int state = data & 3;
+			int state = old_data & 3;
 
 			result |= state << shift;
-			data >>= 2;
+			old_data >>= 2;
 			shift += k_visibility_bits;
 		}
 		return result;
@@ -119,20 +119,22 @@ void t_abstract_tile::set_anti_stealth(int team_num, t_skill_mastery level)
 
 	new_state += k_tile_visible + 1;
 
-	unsigned long data = m_visibility_data;
-	int           state = get_visibility_state(data, team_num);
+	unsigned long visibility_data = m_visibility_data;
+	int           state = get_visibility_state(visibility_data, team_num);
 
 	if (state >= k_tile_visible)
 	{
 		assert(new_state > k_tile_visible); // as above
 		team_num *= k_visibility_bits;
-		data = m_visibility_data;
-		data &= ~(k_visibility_mask << team_num);
-		data |= new_state << team_num;
-		m_visibility_data = data;
+		visibility_data = m_visibility_data;
+		visibility_data &= ~(k_visibility_mask << team_num);
+		visibility_data |= new_state << team_num;
+		m_visibility_data = visibility_data;
 	}
 }
 
+// Evidence: team_num becomes the shift. With a local for that the function is three bytes longer
+// than in the debug build.
 VA(0x004136f0, 0x4d)
 void t_abstract_tile::set_visibility(int team_num, t_tile_visibility visibility, t_skill_mastery anti_stealth)
 {
@@ -151,14 +153,14 @@ void t_abstract_tile::set_visibility(int team_num, t_tile_visibility visibility,
 
 	assert(new_state > k_tile_visible); // as above
 
-	unsigned long data = m_visibility_data;
+	unsigned long visibility_data = m_visibility_data;
 
 	if (visibility >= k_tile_visible)
 		state = new_state;
 	team_num *= k_visibility_bits;
 	state <<= team_num;
-	data = (data & ~(k_visibility_mask << team_num)) | state;
-	m_visibility_data = data;
+	visibility_data = (visibility_data & ~(k_visibility_mask << team_num)) | state;
+	m_visibility_data = visibility_data;
 }
 
 VA(0x00413740, 0x3e3)

@@ -40,7 +40,7 @@ int calcualte_quadtree_size(int levels)
 VA(0x00858100, 0x184)
 t_sorted_clip_list::t_sorted_clip_list()
 {
-	m_free_rects = get_global_free_rect_list();
+	m_free_rect_list = get_global_free_rect_list();
 	m_nodes.resize(0);
 	m_level_count = 0;
 	m_node_count = 0;
@@ -52,7 +52,7 @@ t_sorted_clip_list::t_sorted_clip_list()
 // Dead in retail (never called).
 t_sorted_clip_list::t_sorted_clip_list(int levels, t_screen_rect area)
 {
-	m_free_rects = get_global_free_rect_list();
+	m_free_rect_list = get_global_free_rect_list();
 	m_nodes.resize(0);
 	m_level_count = 0;
 	m_node_count = 0;
@@ -65,9 +65,9 @@ t_sorted_clip_list::t_sorted_clip_list(int levels, t_screen_rect area)
 VA(0x008582e0, 0x157)
 t_sorted_clip_list::~t_sorted_clip_list()
 {
-	m_free_rects->clear_rect_list(m_rects);
-	m_free_rects->clear_rect_list(m_new_rects);
-	m_free_rects = NULL;
+	m_free_rect_list->clear_rect_list(m_rects);
+	m_free_rect_list->clear_rect_list(m_new_rects);
+	m_free_rect_list = NULL;
 }
 
 VA(0x00858440, 0x7a)
@@ -124,6 +124,7 @@ bool t_sorted_clip_list::assign_nodes(t_quadtree_node* node, int& next, int leve
 	node->top_right = next++;
 	node->bottom_left = next++;
 	node->bottom_right = next++;
+
 	bool result = calcuate_quadtree_child_area(m_nodes[node->top_left].area, m_nodes[node->top_right].area,
 	                                             m_nodes[node->bottom_left].area, m_nodes[node->bottom_right].area, node->area);
 
@@ -178,7 +179,7 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect, std::list<t_screen
 		std::list<t_screen_rect>::iterator position = m_rects.begin();
 		t_screen_rect                      overlap;
 
-		m_free_rects->clear_rect_list(m_new_rects);
+		m_free_rect_list->clear_rect_list(m_new_rects);
 		while (position != m_rects.end())
 		{
 			if (::intersect(*position, bounds) == true)
@@ -189,7 +190,7 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect, std::list<t_screen
 					position++;
 					continue;
 				}
-				m_free_rects->push_back_use_free_list(m_new_rects, overlap);
+				m_free_rect_list->push_back_use_free_list(m_new_rects, overlap);
 			}
 			position++;
 		}
@@ -199,7 +200,7 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect, std::list<t_screen
 			result.push_back(*position);
 			position++;
 		}
-		m_free_rects->clear_rect_list(m_new_rects);
+		m_free_rect_list->clear_rect_list(m_new_rects);
 	}
 	else
 	{
@@ -222,7 +223,7 @@ void t_sorted_clip_list::insert(t_screen_rect const& rect, bool)
 	int           level = 0;
 	t_screen_rect new_rect = rect;
 
-	m_free_rects->clear_rect_list(m_new_rects);
+	m_free_rect_list->clear_rect_list(m_new_rects);
 	if ((rect.width() * rect.height() > m_insert_limit || m_rects.size() < k_min_tree_size) && g_enable_flag)
 	{
 		std::list<t_screen_rect>::iterator position = m_rects.begin();
@@ -241,20 +242,20 @@ void t_sorted_clip_list::insert(t_screen_rect const& rect, bool)
 				return;
 			if (new_rect.contains(*position) == true)
 			{
-				m_free_rects->add_to_free_list(m_rects, position);
+				m_free_rect_list->add_to_free_list(m_rects, position);
 				position = next;
 				continue;
 			}
 			if (split_rect(new_rect, *position, m_new_rects) == true)
 			{
-				m_free_rects->add_to_free_list(m_rects, position);
+				m_free_rect_list->add_to_free_list(m_rects, position);
 				position = next;
 				continue;
 			}
 			position = next;
 		}
 		merge_rects_with(new_rect, m_new_rects);
-		m_free_rects->push_back_use_free_list(m_rects, new_rect);
+		m_free_rect_list->push_back_use_free_list(m_rects, new_rect);
 		m_rects.splice(m_rects.begin(), m_new_rects, m_new_rects.begin(), m_new_rects.end());
 		resort_all();
 	}
@@ -285,7 +286,7 @@ void t_sorted_clip_list::insert(t_screen_rect const& rect, bool)
 				add_rect(*node, new_rect);
 			}
 		}
-		m_free_rects->clear_rect_list(m_new_rects);
+		m_free_rect_list->clear_rect_list(m_new_rects);
 	}
 }
 
@@ -311,13 +312,13 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect)
 		std::list<t_screen_rect>::iterator position = m_rects.begin();
 		std::list<t_screen_rect>::iterator next;
 
-		m_free_rects->clear_rect_list(m_new_rects);
+		m_free_rect_list->clear_rect_list(m_new_rects);
 		while (position != m_rects.end())
 		{
 			next = position;
 			next++;
 			if (!::intersect(bounds, *position))
-				m_free_rects->add_to_free_list(m_rects, position);
+				m_free_rect_list->add_to_free_list(m_rects, position);
 			position = next;
 		}
 		resort_all();
@@ -325,7 +326,7 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect)
 	else
 	{
 		intersect(m_root, rect, m_new_rects, level);
-		m_free_rects->clear_rect_list(m_rects);
+		m_free_rect_list->clear_rect_list(m_rects);
 		m_rects.swap(m_new_rects);
 		resort_all();
 		check_m_rects();
@@ -341,13 +342,13 @@ void t_sorted_clip_list::remove(t_screen_rect const& rect)
 	int           level = 0;
 	t_screen_rect hole = rect;
 
-	m_free_rects->clear_rect_list(m_new_rects);
+	m_free_rect_list->clear_rect_list(m_new_rects);
 	if ((rect.width() * rect.height() > m_remove_limit || m_rects.size() < k_min_tree_size) && g_enable_flag)
 	{
 		std::list<t_screen_rect>::iterator position = m_rects.begin();
 		std::list<t_screen_rect>::iterator next;
 
-		m_free_rects->clear_rect_list(m_new_rects);
+		m_free_rect_list->clear_rect_list(m_new_rects);
 		while (position != m_rects.end())
 		{
 			next = position;
@@ -358,12 +359,12 @@ void t_sorted_clip_list::remove(t_screen_rect const& rect)
 				continue;
 			}
 			if (split_rect(hole, *position, m_new_rects) == true)
-				m_free_rects->add_to_free_list(m_rects, position);
+				m_free_rect_list->add_to_free_list(m_rects, position);
 			position = next;
 		}
 		m_rects.splice(m_rects.begin(), m_new_rects, m_new_rects.begin(), m_new_rects.end());
 		resort_all();
-		m_free_rects->clear_rect_list(m_new_rects);
+		m_free_rect_list->clear_rect_list(m_new_rects);
 	}
 	else
 	{
@@ -382,7 +383,7 @@ void t_sorted_clip_list::remove(t_screen_rect const& rect)
 				}
 			}
 		}
-		m_free_rects->clear_rect_list(m_new_rects);
+		m_free_rect_list->clear_rect_list(m_new_rects);
 	}
 }
 
@@ -470,7 +471,7 @@ inline void t_sorted_clip_list::merge_rects_with(t_screen_rect& rect, std::list<
 		{
 			next = position;
 			next++;
-			m_free_rects->add_to_free_list(rects, position);
+			m_free_rect_list->add_to_free_list(rects, position);
 			position = next;
 		}
 		else
@@ -480,7 +481,7 @@ inline void t_sorted_clip_list::merge_rects_with(t_screen_rect& rect, std::list<
 
 inline void t_sorted_clip_list::add_rect(t_quadtree_node& node, t_screen_rect& rect)
 {
-	m_free_rects->push_back_use_free_list(m_rects, rect);
+	m_free_rect_list->push_back_use_free_list(m_rects, rect);
 	node.rects.push_back(--m_rects.end());
 }
 
@@ -544,14 +545,14 @@ inline void t_sorted_clip_list::insert_rect(t_quadtree_node& node, t_screen_rect
 			}
 			if (rect.contains(**position) == true)
 			{
-				m_free_rects->add_to_free_list(m_rects, *position);
+				m_free_rect_list->add_to_free_list(m_rects, *position);
 				position = node.rects.erase(position);
 				check_m_rects();
 				continue;
 			}
 			if (split_rect(rect, **position, pieces) == true)
 			{
-				m_free_rects->add_to_free_list(m_rects, *position);
+				m_free_rect_list->add_to_free_list(m_rects, *position);
 				position = node.rects.erase(position);
 				check_m_rects();
 				continue;
@@ -579,20 +580,20 @@ inline bool t_sorted_clip_list::split_rect(t_screen_rect& hole, t_screen_rect& r
 	piece = rect;
 	piece.bottom = overlap.top;
 	if (piece.height() > 0)
-		m_free_rects->push_back_use_free_list(pieces, piece);
+		m_free_rect_list->push_back_use_free_list(pieces, piece);
 	piece.right = overlap.left;
 	piece.top = overlap.top;
 	piece.bottom = overlap.bottom;
 	if (piece.width() > 0)
-		m_free_rects->push_back_use_free_list(pieces, piece);
+		m_free_rect_list->push_back_use_free_list(pieces, piece);
 	piece.right = rect.right;
 	piece.left = overlap.right;
 	if (piece.width() > 0)
-		m_free_rects->push_back_use_free_list(pieces, piece);
+		m_free_rect_list->push_back_use_free_list(pieces, piece);
 	piece = rect;
 	piece.top = overlap.bottom;
 	if (piece.height() > 0)
-		m_free_rects->push_back_use_free_list(pieces, piece);
+		m_free_rect_list->push_back_use_free_list(pieces, piece);
 	return true;
 }
 
@@ -626,14 +627,14 @@ inline void t_sorted_clip_list::split_rect(t_quadtree_node& node, t_screen_rect&
 		{
 			if (hole.contains(**position) == true)
 			{
-				m_free_rects->add_to_free_list(m_rects, *position);
+				m_free_rect_list->add_to_free_list(m_rects, *position);
 				position = node.rects.erase(position);
 				check_m_rects();
 				continue;
 			}
 			if (split_rect(hole, **position, pieces) == true)
 			{
-				m_free_rects->add_to_free_list(m_rects, *position);
+				m_free_rect_list->add_to_free_list(m_rects, *position);
 				position = node.rects.erase(position);
 				check_m_rects();
 				continue;
@@ -662,7 +663,7 @@ inline t_quadtree_node* t_sorted_clip_list::find_insert_node(t_quadtree_node& no
 inline void t_sorted_clip_list::resort_all()
 {
 	check_m_rects();
-	m_free_rects->clear_rect_list(m_new_rects);
+	m_free_rect_list->clear_rect_list(m_new_rects);
 
 	std::vector<t_quadtree_node>::iterator node = m_nodes.begin();
 
@@ -712,7 +713,7 @@ void t_sorted_clip_list::clear(t_screen_rect const& rect)
 			node->rects.clear();
 		node++;
 	}
-	m_free_rects->clear_rect_list(m_rects);
+	m_free_rect_list->clear_rect_list(m_rects);
 	insert(rect, false);
 	check_m_rects();
 }

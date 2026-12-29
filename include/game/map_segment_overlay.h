@@ -6,7 +6,6 @@
 #define MAP_SEGMENT_OVERLAY_H
 
 #include <assert.h>
-#include <cassert>
 #include <vector>
 
 #include "map_rect_2d.h"

@@ -1,5 +1,5 @@
-// Allow this much room above a map for the raised corners of its top row.
-// A tile vertex stores its height in an unsigned short and has a separate storage limit.
+// The room above a map in pixels, for the raised corners of its first row. How high a corner can
+// be is another question: k_max_tile_vertex_height.
 #ifndef TILE_HEIGHT_H
 #define TILE_HEIGHT_H
 

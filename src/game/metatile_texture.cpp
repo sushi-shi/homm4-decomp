@@ -115,8 +115,8 @@ t_metatile_texture::t_metatile_texture(t_metatile_texture_24 const& other)
 
 	m_palette.resize(palette.size());
 
-	std::vector<t_pixel_24>::const_iterator  source = palette.begin();
-	std::vector<unsigned short>::iterator    dest = m_palette.begin();
+	std::vector<t_pixel_24>::const_iterator source = palette.begin();
+	std::vector<unsigned short>::iterator   dest = m_palette.begin();
 
 	while (source != palette.end())
 		*dest++ = convert_to_16_bit(*source++);

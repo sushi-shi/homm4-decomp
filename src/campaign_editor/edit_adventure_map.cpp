@@ -390,7 +390,9 @@ namespace
 
 		t_artifact_ai_importance_listbox_index_ptr index;
 
-		for (t_artifact_ai_importance_map::const_iterator i = m_artifacts.begin(); i != m_artifacts.end(); i++)
+		t_artifact_ai_importance_map::iterator i;
+
+		for (i = m_artifacts.begin(); i != m_artifacts.end(); i++)
 		{
 			std::string text = replace_keywords(k_artifact_ai_importance_format_str, "%artifact", get_artifact_type_name(i->first), "%importance",
 			                                    i->second == k_ai_importance_high ? k_ai_importance_high_str

@@ -1,6 +1,7 @@
 #include "fixed_ints.h"
 #include "editor_campaign.h"
 
+#include <limits>
 #include <vector>
 
 #include "campaign_editor_strings.h"
@@ -207,17 +208,24 @@ t_editor_multi_scenario_campaign::t_editor_multi_scenario_campaign(std::streambu
 		i32               i;
 
 		for (i = 0; i < map_count; i++)
+		{
 			map_lengths[i] = get<u32>(stream);
+			if (map_lengths[i] <= 0)
+				throw t_load_failure();
+		}
 		impl.m_map_ids.resize(map_count);
 		impl.m_map_info.resize(map_count);
 
 		std::streampos start = stream.pubseekoff(0, std::ios::cur, std::ios::in);
 
+		if (start == std::streampos(-1))
+			throw t_load_failure();
 		for (i = 0; i < map_count; i++)
 		{
 			impl.m_map_ids[i] = i;
 			impl.m_map_info[i].position = i;
-			stream.pubseekpos(start, std::ios::in);
+			if (stream.pubseekpos(start, std::ios::in) == std::streampos(-1))
+				throw t_load_failure();
 			try
 			{
 				t_inflate_filter filter(stream);
@@ -448,6 +456,9 @@ bool t_editor_multi_scenario_campaign::write(std::streambuf& stream) const
 		std::streampos lengths_pos = stream.pubseekoff(0, std::ios::cur, std::ios::out);
 		i32            i;
 
+		if (map_count == 0 || lengths_pos == std::streampos(-1))
+			return false;
+
 		// Reserve the length table and fill it in after compressing all maps.
 		for (i = 0; i < map_count; i++)
 			put<i32>(stream, 0);
@@ -472,6 +483,8 @@ bool t_editor_multi_scenario_campaign::write(std::streambuf& stream) const
 
 			std::streampos end = stream.pubseekoff(0, std::ios::cur, std::ios::out);
 
+			if (start == std::streampos(-1) || end <= start || end - start > std::numeric_limits<i32>::max())
+				return false;
 			map_lengths[i] = end - start;
 			i++;
 			if (i >= map_count)

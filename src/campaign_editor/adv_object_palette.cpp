@@ -1,6 +1,7 @@
 #include "fixed_ints.h"
 #include "adv_object_palette.h"
 
+#include <stdexcept>
 #include <algorithm>
 #include <sstream>
 #include <vector>
@@ -592,13 +593,15 @@ bool t_adv_object_palette::write(std::streambuf& stream) const
 	return m_impl->write(stream);
 }
 
-// Retail bug: a failed load leaves no object for the reference below.
 t_editor_adv_object& t_adv_object_palette::t_object_node::get_object()
 {
-	if (m_object.get() == NULL)
+	// The original read the object again after its text was gone, and went on with none.
+	if (m_object.get() == NULL && !m_text.empty())
 	{
 		load();
 		unlink();
 	}
+	if (m_object.get() == NULL)
+		throw std::runtime_error("Could not load an object of a palette.");
 	return *m_object;
 }

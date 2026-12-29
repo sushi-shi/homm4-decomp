@@ -44,6 +44,8 @@ bool t_obstacle_paint_brush_list::read(std::streambuf& stream, t_adv_object_sour
 	i32            count = get<i32>(stream);
 
 	m_brushes.clear();
+	if (count < 0)
+		return false;
 	for (; count != 0; --count)
 	{
 		m_brushes.push_back(t_obstacle_paint_brush());

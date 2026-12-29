@@ -13,6 +13,7 @@
 #include "configuration.h"
 #include "adventure_sounds.h"
 #include "difficulty.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
@@ -213,7 +214,7 @@ inline t_server_info::t_server_info() // expansion is not set
 
 	players = 0;
 	ping = 0;
-	map_difficulty = 0;
+	map_difficulty = k_difficulty_novice;
 	id = next_id;
 	next_id++;
 	has_password = false;
@@ -402,7 +403,7 @@ void t_network_join::join_clicked(t_button* button)
 
 	if (server.expansion > get_installed_expansion())
 	{
-		if (server.expansion == 1)
+		if (server.expansion == k_gathering_storm)
 			ok_dialog(k_map_needs_addition);
 		else
 			ok_dialog(k_map_needs_second_addition);

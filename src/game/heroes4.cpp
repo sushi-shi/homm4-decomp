@@ -12,6 +12,7 @@
 #include "convert_16_bit.h"
 #include "counted_ptr.h"
 #include "dialog_cinematic.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "idle_processor.h"
 #include "installed_expansion.h"
@@ -202,8 +203,8 @@ void t_game::initialize()
 	else
 		_chdir("..");
 
-	bool has_storm = get_installed_expansion() >= 1;
-	bool has_x2 = get_installed_expansion() >= 2;
+	bool has_storm = get_installed_expansion() >= k_gathering_storm;
+	bool has_x2 = get_installed_expansion() >= k_winds_of_war;
 
 	add_resource_file("data/new.h4r");
 	if (has_x2)
@@ -220,7 +221,7 @@ void t_game::initialize()
 
 	add_resource_file("data/music.h4r");
 	add_resource_file("data/movies.h4r");
-	if (has_x2 && !add_resource_file("data/x2.h4r") && get_installed_expansion() == 2)
+	if (has_x2 && !add_resource_file("data/x2.h4r") && get_installed_expansion() == k_winds_of_war)
 	{
 		if (has_text)
 		{
@@ -232,7 +233,7 @@ void t_game::initialize()
 		else
 			fatal_error("Unable to open x2.h4r");
 	}
-	if (has_storm && !add_resource_file("data/storm.h4r") && get_installed_expansion() == 1)
+	if (has_storm && !add_resource_file("data/storm.h4r") && get_installed_expansion() == k_gathering_storm)
 	{
 		if (has_text)
 		{
@@ -331,8 +332,8 @@ void t_game::initialize()
 		window->run_modal(true);
 	}
 
-	bool        is_x2 = get_installed_expansion() == 2;
-	bool        is_storm = get_installed_expansion() == 1;
+	bool        is_x2 = get_installed_expansion() == k_winds_of_war;
+	bool        is_storm = get_installed_expansion() == k_gathering_storm;
 	int         was_shown = 0;
 	char const* name;
 

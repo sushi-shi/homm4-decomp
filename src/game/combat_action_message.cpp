@@ -21,7 +21,7 @@ void t_combat_action_message::clear()
 {
 	m_creature = NULL;
 	m_text.erase();
-	m_priority = k_combat_action_message_priority_2;
+	m_priority = k_combat_action_message_priority_normal;
 }
 
 VA(0x005d4a30, 0x3)

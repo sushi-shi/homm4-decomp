@@ -59,8 +59,8 @@ homm4 ripple merge engine --push
 ```
 
 Omit `--push` for a local run. The branch is hand-edited. It merges source,
-then builds the game with `nix run .`, and as C++17 with `nix run .#cxx17`
-once the branch has that build. Changed machine code is allowed. Check
+then builds the game and the campaign editor with `nix run .`, and the game as
+C++17 with `nix run .#cxx17`. Changed machine code is allowed. Check
 behavior and file compatibility for the affected code.
 
 Source keeps the original integer types and the engine names them by size.
@@ -68,10 +68,27 @@ The command merges with the engine's `tools/fixed_ints.py`, which converts
 what comes in, and its first check finds old types that are left. Write the
 engine's names when you resolve a conflict.
 
+What the exact build alone needs (`docs/exact-build.md`, the tables of
+`cmake/exact-link` and `cmake/campaign_editor/exact-link`, `tools/compare.py`)
+stays out of the engine: remove it again when the merge brings it.
+
 On conflicts, keep the intent of both changes. Adapt source fixes to engine
 refactors in `build/ripple/merge-engine`. Never replace the branch with the
 exported tree. Commit the resolution in that checkout and repeat the same
 command for the checks and push.
+
+## New World (merge)
+
+```sh
+HOMM4_DATA=/path/to/heroes4 homm4 ripple merge new-world --push
+```
+
+The branch converts both sides with its `tools/standard_cxx.py`, and removes
+at the end what `tools/removed-paths.txt` names: the files of Windows, among
+them the window of the campaign editor. A file of the editor that is new and
+needs no MFC belongs in the list of `src/editor/CMakeLists.txt`, another one in
+that of the removed paths; the configuration stops until it is in one of them.
+With `HOMM4_DATA` the check also opens and saves the installed maps.
 
 ## Before a push
 

@@ -9,6 +9,7 @@
 
 #include "editor_ownable_event.h"
 #include "script_context_type.h"
+#include "static_vector.h"
 
 class t_edit_script_context_info;
 
@@ -39,27 +40,39 @@ private:
 	CButton                           m_edit_button;
 }; // SIZE(t_built_in_event_list_dialog_base, 0xd8)
 
-template <int t_count>
+template <size_t t_count>
 class t_built_in_event_list_dialog : public t_built_in_event_list_dialog_base
 {
 public:
-	t_built_in_event_list_dialog(t_edit_script_context_info const& context, t_editor_ownable_built_in_event* events)
-		: t_built_in_event_list_dialog_base(context), m_events(events)
-	{
-	}
+	typedef t_static_vector<t_editor_ownable_built_in_event, t_count> t_event_vector;
+
+	t_built_in_event_list_dialog(t_edit_script_context_info const& context, t_event_vector& events);
 
 protected:
-	virtual t_editor_ownable_built_in_event& get_event(int index)
-	{
-		return m_events[index];
-	}
-	virtual int get_event_count() const
-	{
-		return t_count;
-	}
+	virtual t_editor_ownable_built_in_event& get_event(int index);
+	virtual int                              get_event_count() const;
 
 private:
-	t_editor_ownable_built_in_event* m_events;
+	t_event_vector& m_events;
 }; // SIZE(t_built_in_event_list_dialog, 0xdc)
+
+template <size_t t_count>
+t_built_in_event_list_dialog<t_count>::t_built_in_event_list_dialog(t_edit_script_context_info const& context,
+                                                                    t_event_vector& events)
+	: t_built_in_event_list_dialog_base(context), m_events(events)
+{
+}
+
+template <size_t t_count>
+t_editor_ownable_built_in_event& t_built_in_event_list_dialog<t_count>::get_event(int index)
+{
+	return m_events[index];
+}
+
+template <size_t t_count>
+int t_built_in_event_list_dialog<t_count>::get_event_count() const
+{
+	return t_count;
+}
 
 #endif

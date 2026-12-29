@@ -17,13 +17,15 @@ public:
 		if (_chdir(path) != 0)
 			throw t_constructor_failure<t_directory_changer>();
 	}
-	~t_directory_changer()
-	{
-		_chdir(m_old_path);
-	}
+	~t_directory_changer();
 
 private:
 	char m_old_path[_MAX_PATH];
 };
+
+inline t_directory_changer::~t_directory_changer()
+{
+	_chdir(m_old_path);
+}
 
 #endif

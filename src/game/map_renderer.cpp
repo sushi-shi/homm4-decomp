@@ -30,6 +30,7 @@
 #include "isometric_map.h"
 #include "draw_adventure_tile.h"
 #include "draw_terrain.h"
+#include "expansion_version.h"
 #include "footprint.h"
 #include "game_time.h"
 #include "idle_processor.h"
@@ -1155,7 +1156,7 @@ namespace
 
 		t_abstract_adventure_tile const& tile = adventure_map.get_tile(point);
 
-		info.is_water = installed_expansion >= 2 && !tile.is_land();
+		info.is_water = installed_expansion >= k_winds_of_war && !tile.is_land();
 		if (tile.get_terrain() == k_terrain_lava)
 			info.is_impassable = true;
 

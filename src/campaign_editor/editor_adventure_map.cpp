@@ -14,6 +14,7 @@
 #include "campaign_editor_strings.h"
 #include "compute_crc.h"
 #include "default_heroes.h"
+#include "editor_obelisk_data.h"
 #include "editor_adv_object.h"
 #include "editor_adv_object_io.h"
 #include "editor_deletion_marker.h"
@@ -24,6 +25,7 @@
 #include "editor_script_action_io.h"
 #include "editor_script_variable_enumerator.h"
 #include "editor_scriptable_object.h"
+#include "editor_team_list.h"
 #include "editor_town.h"
 #include "external_string.h"
 #include "footprint.h"
@@ -35,6 +37,7 @@
 #include "owned_ptr.h"
 #include "polymorphic_copy_on_write_ptr.h"
 #include "shared_ptr.h"
+#include "spell_ai_importance_map.h"
 #include "spell_properties.h"
 #include "static_vector.h"
 #include "streambuf_adv_map_point.h"
@@ -2983,7 +2986,7 @@ std::auto_ptr<t_editor_adv_object> t_editor_adventure_map::remove_object(int obj
 	t_impl& impl = *m_impl;
 
 	impl.on_removing_object(object_id);
-	on_floating_object(object_id);
+	on_removing_object(object_id);
 
 	t_object_info& info = impl.m_object_infos[object_id];
 
@@ -3013,7 +3016,7 @@ std::auto_ptr<t_editor_adv_object> t_editor_adventure_map::replace_object(int   
 	t_impl& impl = *m_impl;
 
 	impl.on_removing_object(object_id);
-	on_floating_object(object_id);
+	on_removing_object(object_id);
 
 	t_object_info&                     info = impl.m_object_infos[object_id];
 	std::auto_ptr<t_editor_adv_object> old_object = info.object.release();

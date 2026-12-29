@@ -10,6 +10,7 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_pool.h"
 #include "elements_of.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "installed_expansion.h"
 #include "pointer_cache.h"
@@ -397,28 +398,28 @@ static void read_traits()
 		traits.help_text = (*row)[k_column_help_text];
 		traits.dwelling = k_building_none;
 		traits.enabled = true;
-		traits.expansion = 0;
+		traits.expansion = k_original_game;
 		k_creature_traits[type] = traits;
 	}
 
 	bool         enabled;
 	unsigned int i;
 
-	enabled = get_installed_expansion() >= 1;
+	enabled = get_installed_expansion() >= k_gathering_storm;
 	for (i = 0; i < k_gathering_storm_count; i++)
 	{
 		t_creature_traits& creature = k_creature_traits[k_gathering_storm_creatures[i]];
 
 		creature.enabled = enabled;
-		creature.expansion = 1;
+		creature.expansion = k_gathering_storm;
 	}
-	enabled = get_installed_expansion() >= 2;
+	enabled = get_installed_expansion() >= k_winds_of_war;
 	for (i = 0; i < k_winds_of_war_count; i++)
 	{
 		t_creature_traits& creature = k_creature_traits[k_winds_of_war_creatures[i]];
 
 		creature.enabled = enabled;
-		creature.expansion = 2;
+		creature.expansion = k_winds_of_war;
 	}
 	set_creature_dwellings();
 	set_portraits();

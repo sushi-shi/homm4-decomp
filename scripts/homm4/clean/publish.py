@@ -47,7 +47,8 @@ def publish(branch: str) -> None:
         git("-c", "core.fileMode=true", f"--work-tree={OUT}", "add", "--all", "--force", ".", **index)
         tree = git("write-tree", **index)
     last, commit = tip(branch), git("rev-parse", "HEAD")
-    if last and git("rev-parse", f"{last}^{{tree}}") == tree:
+    # A commit of ours that changes nothing there gets one, too: `homm4 ripple` reads in the last one how far the branch is.
+    if last and git("rev-parse", f"{last}^{{tree}}") == tree and f"Source-Commit: {commit}" in git("log", "-1", "--format=%B", last):
         print(f"[clean] {branch} has this tree already")
         return
     text = (f"{TITLE}\n\nThe C++ of heroes4.exe and campaign_editor.exe as ordinary source, with a build of its own. Do not edit\n"

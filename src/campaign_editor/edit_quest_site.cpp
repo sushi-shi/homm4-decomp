@@ -177,23 +177,33 @@ namespace
 	public:
 		typedef typename t_traits::t_site t_site;
 
-		t_message_page(t_site& site) : t_message_page_base(t_traits::get_title()), m_site(site)
-		{
-		}
+		t_message_page(t_site& site);
 
 	protected:
-		virtual std::string const& get_message() const
-		{
-			return t_traits::get_message(m_site);
-		}
-		virtual void set_message(std::string const& message)
-		{
-			t_traits::set_message(m_site, message);
-		}
+		virtual std::string const& get_message() const;
+		virtual void set_message(std::string const& message);
 
 	private:
 		t_site& m_site;
 	}; // SIZE(t_message_page, 0xd4)
+
+	template <class t_traits>
+	t_message_page<t_traits>::t_message_page(t_site& site)
+		: t_message_page_base(t_traits::get_title()), m_site(site)
+	{
+	}
+
+	template <class t_traits>
+	std::string const& t_message_page<t_traits>::get_message() const
+	{
+		return t_traits::get_message(m_site);
+	}
+
+	template <class t_traits>
+	void t_message_page<t_traits>::set_message(std::string const& message)
+	{
+		t_traits::set_message(m_site, message);
+	}
 
 	struct t_proposal_message_traits
 	{
@@ -415,24 +425,33 @@ namespace
 	public:
 		typedef typename t_traits::t_site t_site;
 
-		t_script_page(t_site& site, t_script_context script_context, t_edit_adv_object_context const& context)
-			: t_script_page_base(t_traits::get_title(), script_context, context), m_site(site)
-		{
-		}
+		t_script_page(t_site& site, t_script_context script_context, t_edit_adv_object_context const& context);
 
 	protected:
-		virtual t_editor_script_action const& get_script() const
-		{
-			return t_traits::get_script(m_site);
-		}
-		virtual void set_script(std::auto_ptr<t_editor_script_action> script)
-		{
-			t_traits::set_script(m_site, script);
-		}
+		virtual t_editor_script_action const& get_script() const;
+		virtual void set_script(std::auto_ptr<t_editor_script_action> script);
 
 	private:
 		t_site& m_site;
 	}; // SIZE(t_script_page, 0xa4)
+
+	template <class t_traits>
+	t_script_page<t_traits>::t_script_page(t_site& site, t_script_context script_context, t_edit_adv_object_context const& context)
+		: t_script_page_base(t_traits::get_title(), script_context, context), m_site(site)
+	{
+	}
+
+	template <class t_traits>
+	t_editor_script_action const& t_script_page<t_traits>::get_script() const
+	{
+		return t_traits::get_script(m_site);
+	}
+
+	template <class t_traits>
+	void t_script_page<t_traits>::set_script(std::auto_ptr<t_editor_script_action> script)
+	{
+		t_traits::set_script(m_site, script);
+	}
 
 	struct t_triggered_script_traits
 	{
@@ -522,22 +541,20 @@ namespace
 	class t_quest_gate_properties_sheet : public t_quest_origin_site_properties_sheet
 	{
 	public:
-		t_quest_gate_properties_sheet(CWnd* parent, t_editor_quest_gate& gate, t_edit_adv_object_context const& context)
-			: t_quest_origin_site_properties_sheet(parent, gate, context, k_script_context_quest_gate)
-		{
-		}
+		t_quest_gate_properties_sheet(CWnd* parent, t_editor_quest_gate& gate, t_edit_adv_object_context const& context);
 	}; // SIZE(t_quest_gate_properties_sheet, 0x9c)
+
+	t_quest_gate_properties_sheet::t_quest_gate_properties_sheet(CWnd* parent, t_editor_quest_gate& gate, t_edit_adv_object_context const& context)
+		: t_quest_origin_site_properties_sheet(parent, gate, context, k_script_context_quest_gate)
+	{
+	}
 
 	class t_quest_site_properties_sheet : public t_quest_origin_site_properties_sheet
 	{
 	public:
 		t_quest_site_properties_sheet(CWnd* parent, t_editor_quest_site& site, t_edit_adv_object_context const& context,
 		                              t_script_context script_context);
-		~t_quest_site_properties_sheet()
-		{
-			RemovePage(m_completion_script_page.get());
-			RemovePage(m_completion_question_page.get());
-		}
+		~t_quest_site_properties_sheet();
 
 		bool is_changed() const
 		{
@@ -562,28 +579,29 @@ namespace
 		AddPage(m_completion_script_page.get());
 	}
 
+	VA(0x0052de10, 0x90)
+	t_quest_site_properties_sheet::~t_quest_site_properties_sheet()
+	{
+		RemovePage(m_completion_script_page.get());
+		RemovePage(m_completion_question_page.get());
+	}
+
 	class t_quest_guard_properties_sheet : public t_quest_site_properties_sheet
 	{
 	public:
-		t_quest_guard_properties_sheet(CWnd* parent, t_editor_quest_guard& guard, t_edit_adv_object_context const& context)
-			: t_quest_site_properties_sheet(parent, guard, context, k_script_context_quest_guard)
-		{
-		}
+		t_quest_guard_properties_sheet(CWnd* parent, t_editor_quest_guard& guard, t_edit_adv_object_context const& context);
 	}; // SIZE(t_quest_guard_properties_sheet, 0xa4)
+
+	t_quest_guard_properties_sheet::t_quest_guard_properties_sheet(CWnd* parent, t_editor_quest_guard& guard, t_edit_adv_object_context const& context)
+		: t_quest_site_properties_sheet(parent, guard, context, k_script_context_quest_guard)
+	{
+	}
 
 	class t_seers_hut_properties_sheet : public t_quest_site_properties_sheet
 	{
 	public:
-		t_seers_hut_properties_sheet(CWnd* parent, t_editor_seers_hut& hut, t_edit_adv_object_context const& context)
-			: t_quest_site_properties_sheet(parent, hut, context, k_script_context_seers_hut),
-			  m_completed_message_page(new t_message_page<t_completed_message_traits>(hut))
-		{
-			AddPage(m_completed_message_page.get());
-		}
-		~t_seers_hut_properties_sheet()
-		{
-			RemovePage(m_completed_message_page.get());
-		}
+		t_seers_hut_properties_sheet(CWnd* parent, t_editor_seers_hut& hut, t_edit_adv_object_context const& context);
+		~t_seers_hut_properties_sheet();
 
 		bool is_changed() const
 		{
@@ -593,6 +611,19 @@ namespace
 	private:
 		t_owned_ptr< t_message_page<t_completed_message_traits> > m_completed_message_page;
 	}; // SIZE(t_seers_hut_properties_sheet, 0xa8)
+
+	t_seers_hut_properties_sheet::t_seers_hut_properties_sheet(CWnd* parent, t_editor_seers_hut& hut, t_edit_adv_object_context const& context)
+		: t_quest_site_properties_sheet(parent, hut, context, k_script_context_seers_hut),
+		  m_completed_message_page(new t_message_page<t_completed_message_traits>(hut))
+	{
+		AddPage(m_completed_message_page.get());
+	}
+
+	VA(0x0052df70, 0xc2)
+	t_seers_hut_properties_sheet::~t_seers_hut_properties_sheet()
+	{
+		RemovePage(m_completed_message_page.get());
+	}
 }
 
 VA(0x0052e040, 0xcb)

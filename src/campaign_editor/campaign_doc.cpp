@@ -40,6 +40,7 @@
 #include "mfc_file_buffer.h"
 #include "new_campaign_dialog.h"
 #include "obstacle_paint_brush.h"
+#include "place_object_callback_params.h"
 #include "player_color.h"
 #include "prompt_for_file_name.h"
 #include "replace_keywords.h"
@@ -97,10 +98,7 @@ namespace
 	class t_internal_edit_context : public t_edit_adv_object_context
 	{
 	public:
-		t_internal_edit_context(t_editor_campaign const& campaign, int map_id)
-			: m_campaign(campaign), m_map_id(map_id)
-		{
-		}
+		t_internal_edit_context(t_editor_campaign const& campaign, int map_id);
 
 		virtual void                     add_boolean_variable_name(std::string const& name) const;
 		virtual void                     add_numeric_variable_name(std::string const& name) const;
@@ -127,6 +125,11 @@ namespace
 		mutable t_owned_ptr<t_editor_name_set> m_numeric_names;
 		mutable t_owned_ptr<t_editor_name_set> m_campaign_hero_names;
 	}; // SIZE(t_internal_edit_context, 0x18)
+
+	t_internal_edit_context::t_internal_edit_context(t_editor_campaign const& campaign, int map_id)
+		: m_campaign(campaign), m_map_id(map_id)
+	{
+	}
 
 	VA(0x004618e0, 0x12a)
 	void t_internal_edit_context::add_boolean_variable_name(std::string const& name) const
@@ -325,8 +328,14 @@ namespace
 	class t_campaign_file_is_not_single_scenario : public t_campaign_file_load_failure
 	{
 	public:
+		t_campaign_file_is_not_single_scenario();
+
 		virtual std::string get_message(char const* file_name) const;
 	};
+
+	t_campaign_file_is_not_single_scenario::t_campaign_file_is_not_single_scenario()
+	{
+	}
 
 	VA(0x00462110, 0x124)
 	std::string t_campaign_file_is_not_single_scenario::get_message(char const* file_name) const
@@ -356,9 +365,15 @@ namespace
 	class t_text_file_import_failure : public t_file_io_failure
 	{
 	public:
+		t_text_file_import_failure();
+
 		virtual std::string get_message() const;
 		virtual std::string get_message(char const* file_name) const;
 	};
+
+	t_text_file_import_failure::t_text_file_import_failure()
+	{
+	}
 
 	VA(0x004623d0, 0x14b)
 	std::string t_text_file_import_failure::get_message() const
@@ -1116,14 +1131,17 @@ namespace
 		{
 		}
 
-		void operator()(t_campaign_doc_body_viewer* viewer) const
-		{
-			(viewer->*t_method)(m_map_id);
-		}
+		void operator()(t_campaign_doc_body_viewer* viewer) const;
 
 	private:
 		int m_map_id;
 	};
+
+	template <void (t_campaign_doc_body_viewer::*t_method)(int)>
+	void t_map_notification<t_method>::operator()(t_campaign_doc_body_viewer* viewer) const
+	{
+		(viewer->*t_method)(m_map_id);
+	}
 
 	template <void (t_campaign_doc_body_viewer::*t_method)(int, int)>
 	class t_object_notification
@@ -1134,15 +1152,18 @@ namespace
 		{
 		}
 
-		void operator()(t_campaign_doc_body_viewer* viewer) const
-		{
-			(viewer->*t_method)(m_map_id, m_object_id);
-		}
+		void operator()(t_campaign_doc_body_viewer* viewer) const;
 
 	private:
 		int m_map_id;
 		int m_object_id;
 	};
+
+	template <void (t_campaign_doc_body_viewer::*t_method)(int, int)>
+	void t_object_notification<t_method>::operator()(t_campaign_doc_body_viewer* viewer) const
+	{
+		(viewer->*t_method)(m_map_id, m_object_id);
+	}
 
 	template <void (t_campaign_doc_body_viewer::*t_method)(int, int, int,
 	                                                       t_vector_set<t_map_point_2d> const&,
@@ -1157,10 +1178,7 @@ namespace
 		{
 		}
 
-		void operator()(t_campaign_doc_body_viewer* viewer) const
-		{
-			(viewer->*t_method)(m_map_id, m_object_id, m_level, m_points, m_height_changes);
-		}
+		void operator()(t_campaign_doc_body_viewer* viewer) const;
 
 	private:
 		int                                 m_map_id;
@@ -1169,6 +1187,14 @@ namespace
 		t_vector_set<t_map_point_2d> const& m_points;
 		std::map<int, int> const&           m_height_changes;
 	};
+
+	template <void (t_campaign_doc_body_viewer::*t_method)(int, int, int,
+	                                                       t_vector_set<t_map_point_2d> const&,
+	                                                       std::map<int, int> const&)>
+	void t_object_height_notification<t_method>::operator()(t_campaign_doc_body_viewer* viewer) const
+	{
+		(viewer->*t_method)(m_map_id, m_object_id, m_level, m_points, m_height_changes);
+	}
 
 	typedef t_map_notification<&t_campaign_doc_body_viewer::on_map_properties_changed> t_on_map_properties_changed;
 	typedef t_map_notification<&t_campaign_doc_body_viewer::on_multiple_adv_objects_removed> t_on_multiple_adv_objects_removed;
@@ -2206,14 +2232,17 @@ namespace
 		{
 		}
 
-		void operator()(t_multi_scenario_campaign_doc_body_viewer* viewer) const
-		{
-			(viewer->*t_method)(m_map_id);
-		}
+		void operator()(t_multi_scenario_campaign_doc_body_viewer* viewer) const;
 
 	private:
 		int m_map_id;
 	};
+
+	template <void (t_multi_scenario_campaign_doc_body_viewer::*t_method)(int)>
+	void t_campaign_notification<t_method>::operator()(t_multi_scenario_campaign_doc_body_viewer* viewer) const
+	{
+		(viewer->*t_method)(m_map_id);
+	}
 
 	template <void (t_multi_scenario_campaign_doc_body_viewer::*t_method)(int, int, int)>
 	class t_move_map_notification
@@ -2224,16 +2253,19 @@ namespace
 		{
 		}
 
-		void operator()(t_multi_scenario_campaign_doc_body_viewer* viewer) const
-		{
-			(viewer->*t_method)(m_map_id, m_old_position, m_new_position);
-		}
+		void operator()(t_multi_scenario_campaign_doc_body_viewer* viewer) const;
 
 	private:
 		int m_map_id;
 		int m_old_position;
 		int m_new_position;
 	};
+
+	template <void (t_multi_scenario_campaign_doc_body_viewer::*t_method)(int, int, int)>
+	void t_move_map_notification<t_method>::operator()(t_multi_scenario_campaign_doc_body_viewer* viewer) const
+	{
+		(viewer->*t_method)(m_map_id, m_old_position, m_new_position);
+	}
 
 	typedef t_campaign_notification<&t_multi_scenario_campaign_doc_body_viewer::on_map_inserted> t_on_map_inserted;
 	typedef t_campaign_notification<&t_multi_scenario_campaign_doc_body_viewer::on_removing_map> t_on_removing_map;
@@ -2260,156 +2292,16 @@ namespace
 			virtual void perform(t_multi_scenario_body_impl& impl) const = 0;
 		};
 
-		class t_insert_map_action : public t_action
-		{
-		public:
-			t_insert_map_action(t_editor_adventure_map const& map, int position, int map_id)
-				: m_map(map), m_position(position), m_map_id(map_id)
-			{
-			}
-
-			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
-			virtual void perform(t_multi_scenario_body_impl& impl) const;
-
-		private:
-			t_editor_adventure_map m_map;
-			int                    m_position;
-			int                    m_map_id;
-		};
-
-		class t_remove_map_action : public t_action
-		{
-		public:
-			t_remove_map_action(int map_id)
-				: m_map_id(map_id)
-			{
-			}
-
-			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
-			virtual void perform(t_multi_scenario_body_impl& impl) const;
-
-		private:
-			int m_map_id;
-		};
-
-		class t_multi_action : public t_action
-		{
-			typedef std::vector<t_shared_ptr<t_action> > t_action_list;
-
-		public:
-			void add(std::auto_ptr<t_action> action);
-			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
-			virtual void perform(t_multi_scenario_body_impl& impl) const;
-
-		private:
-			t_action_list m_actions;
-		};
-
-		class t_move_map_action : public t_action
-		{
-		public:
-			t_move_map_action(int map_id, int position)
-				: m_map_id(map_id), m_position(position)
-			{
-			}
-
-			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
-			virtual void perform(t_multi_scenario_body_impl& impl) const;
-
-		private:
-			int m_map_id;
-			int m_position;
-		};
-
-		class t_replace_map_action : public t_action
-		{
-		public:
-			t_replace_map_action(int map_id, t_editor_adventure_map const& map)
-				: m_map_id(map_id), m_map(map)
-			{
-			}
-
-			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
-			virtual void perform(t_multi_scenario_body_impl& impl) const;
-
-		private:
-			int                    m_map_id;
-			t_editor_adventure_map m_map;
-		};
-
-		class t_set_description_action : public t_action
-		{
-		public:
-			t_set_description_action(std::string const& description)
-				: m_description(description)
-			{
-			}
-
-			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
-			virtual void perform(t_multi_scenario_body_impl& impl) const;
-
-		private:
-			std::string m_description;
-		};
-
-		class t_set_name_action : public t_action
-		{
-		public:
-			t_set_name_action(std::string const& name, bool is_set)
-				: m_name(name), m_is_set(is_set)
-			{
-			}
-
-			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
-			virtual void perform(t_multi_scenario_body_impl& impl) const;
-
-		private:
-			std::string m_name;
-			bool        m_is_set;
-		};
-
-		class t_set_carryin_action : public t_action
-		{
-		public:
-			t_set_carryin_action(bool has_carryin, t_string_vector const& campaigns);
-
-			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
-			virtual void perform(t_multi_scenario_body_impl& impl) const;
-
-		private:
-			t_string_vector m_campaigns;
-			bool            m_has_carryin;
-		};
-
-		class t_set_carryout_action : public t_action
-		{
-		public:
-			t_set_carryout_action(bool carryout)
-				: m_carryout(carryout)
-			{
-			}
-
-			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
-			virtual void perform(t_multi_scenario_body_impl& impl) const;
-
-		private:
-			bool m_carryout;
-		};
-
-		class t_set_position_choice_action : public t_action
-		{
-		public:
-			t_set_position_choice_action(t_campaign_position_choice const& choice)
-				: m_choice(choice)
-			{
-			}
-
-			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
-			virtual void perform(t_multi_scenario_body_impl& impl) const;
-
-		private:
-			t_campaign_position_choice m_choice;
-		};
+		class t_insert_map_action;
+		class t_remove_map_action;
+		class t_multi_action;
+		class t_move_map_action;
+		class t_replace_map_action;
+		class t_set_description_action;
+		class t_set_name_action;
+		class t_set_carryin_action;
+		class t_set_carryout_action;
+		class t_set_position_choice_action;
 
 		bool prompt_for_export(int map_id, std::string& path) const;
 		bool prompt_for_import(std::string& path) const
@@ -2442,6 +2334,138 @@ namespace
 		t_vector_set<t_multi_scenario_campaign_doc_body_viewer*> m_viewers;
 	}; // SIZE(t_multi_scenario_body_impl, 0x50)
 
+	class t_multi_scenario_body_impl::t_insert_map_action : public t_multi_scenario_body_impl::t_action
+	{
+	public:
+		t_insert_map_action(t_editor_adventure_map const& map, int position, int map_id);
+
+		virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
+		virtual void perform(t_multi_scenario_body_impl& impl) const;
+
+	private:
+		t_editor_adventure_map m_map;
+		int                    m_position;
+		int                    m_map_id;
+	};
+
+	class t_multi_scenario_body_impl::t_remove_map_action : public t_multi_scenario_body_impl::t_action
+	{
+	public:
+		t_remove_map_action(int map_id);
+
+		virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
+		virtual void perform(t_multi_scenario_body_impl& impl) const;
+
+	private:
+		int m_map_id;
+	};
+
+	class t_multi_scenario_body_impl::t_multi_action : public t_multi_scenario_body_impl::t_action
+	{
+		typedef std::vector<t_shared_ptr<t_action> > t_action_list;
+
+	public:
+		void add(std::auto_ptr<t_action> action);
+		virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
+		virtual void perform(t_multi_scenario_body_impl& impl) const;
+
+	private:
+		t_action_list m_actions;
+	};
+
+	class t_multi_scenario_body_impl::t_move_map_action : public t_multi_scenario_body_impl::t_action
+	{
+	public:
+		t_move_map_action(int map_id, int position);
+
+		virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
+		virtual void perform(t_multi_scenario_body_impl& impl) const;
+
+	private:
+		int m_map_id;
+		int m_position;
+	};
+
+	class t_multi_scenario_body_impl::t_replace_map_action : public t_multi_scenario_body_impl::t_action
+	{
+	public:
+		t_replace_map_action(int map_id, t_editor_adventure_map const& map);
+
+		virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
+		virtual void perform(t_multi_scenario_body_impl& impl) const;
+
+	private:
+		int                    m_map_id;
+		t_editor_adventure_map m_map;
+	};
+
+	class t_multi_scenario_body_impl::t_set_description_action : public t_multi_scenario_body_impl::t_action
+	{
+	public:
+		t_set_description_action(std::string const& description);
+
+		virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
+		virtual void perform(t_multi_scenario_body_impl& impl) const;
+
+	private:
+		std::string m_description;
+	};
+
+	class t_multi_scenario_body_impl::t_set_name_action : public t_multi_scenario_body_impl::t_action
+	{
+	public:
+		t_set_name_action(std::string const& name, bool is_set);
+
+		virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
+		virtual void perform(t_multi_scenario_body_impl& impl) const;
+
+	private:
+		std::string m_name;
+		bool        m_is_set;
+	};
+
+	class t_multi_scenario_body_impl::t_set_carryin_action : public t_multi_scenario_body_impl::t_action
+	{
+	public:
+		t_set_carryin_action(bool has_carryin, t_string_vector const& campaigns);
+
+		virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
+		virtual void perform(t_multi_scenario_body_impl& impl) const;
+
+	private:
+		t_string_vector m_campaigns;
+		bool            m_has_carryin;
+	};
+
+	class t_multi_scenario_body_impl::t_set_carryout_action : public t_multi_scenario_body_impl::t_action
+	{
+	public:
+		t_set_carryout_action(bool carryout);
+
+		virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
+		virtual void perform(t_multi_scenario_body_impl& impl) const;
+
+	private:
+		bool m_carryout;
+	};
+
+	class t_multi_scenario_body_impl::t_set_position_choice_action : public t_multi_scenario_body_impl::t_action
+	{
+	public:
+		t_set_position_choice_action(t_campaign_position_choice const& choice);
+
+		virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const;
+		virtual void perform(t_multi_scenario_body_impl& impl) const;
+
+	private:
+		t_campaign_position_choice m_choice;
+	};
+
+	t_multi_scenario_body_impl::t_insert_map_action::t_insert_map_action(t_editor_adventure_map const& map, int position, int map_id)
+		: m_map(map), m_position(position), m_map_id(map_id)
+	{
+	}
+
 	VA(0x004683e0, 0x61)
 	std::auto_ptr<t_multi_scenario_body_impl::t_action>
 	t_multi_scenario_body_impl::t_insert_map_action::get_inverse(t_multi_scenario_body_impl& impl) const
@@ -2458,6 +2482,11 @@ namespace
 
 		impl.m_campaign.insert_map(m_map, m_position, map_id);
 		notify(impl.m_viewers, t_on_map_inserted(map_id));
+	}
+
+	t_multi_scenario_body_impl::t_remove_map_action::t_remove_map_action(int map_id)
+		: m_map_id(map_id)
+	{
 	}
 
 	VA(0x00468480, 0xaa)
@@ -2513,6 +2542,11 @@ namespace
 			(*it)->perform(impl);
 	}
 
+	t_multi_scenario_body_impl::t_move_map_action::t_move_map_action(int map_id, int position)
+		: m_map_id(map_id), m_position(position)
+	{
+	}
+
 	VA(0x00468960, 0x78)
 	std::auto_ptr<t_multi_scenario_body_impl::t_action>
 	t_multi_scenario_body_impl::t_move_map_action::get_inverse(t_multi_scenario_body_impl& impl) const
@@ -2541,6 +2575,11 @@ namespace
 		}
 	}
 
+	t_multi_scenario_body_impl::t_replace_map_action::t_replace_map_action(int map_id, t_editor_adventure_map const& map)
+		: m_map_id(map_id), m_map(map)
+	{
+	}
+
 	VA(0x00468ac0, 0x95)
 	std::auto_ptr<t_multi_scenario_body_impl::t_action>
 	t_multi_scenario_body_impl::t_replace_map_action::get_inverse(t_multi_scenario_body_impl& impl) const
@@ -2556,6 +2595,11 @@ namespace
 		impl.m_campaign.get_map(m_map_id) = m_map;
 	}
 
+	t_multi_scenario_body_impl::t_set_description_action::t_set_description_action(std::string const& description)
+		: m_description(description)
+	{
+	}
+
 	VA(0x00468ba0, 0x9c)
 	std::auto_ptr<t_multi_scenario_body_impl::t_action>
 	t_multi_scenario_body_impl::t_set_description_action::get_inverse(t_multi_scenario_body_impl& impl) const
@@ -2569,6 +2613,11 @@ namespace
 	void t_multi_scenario_body_impl::t_set_description_action::perform(t_multi_scenario_body_impl& impl) const
 	{
 		impl.m_campaign.set_description(m_description);
+	}
+
+	t_multi_scenario_body_impl::t_set_name_action::t_set_name_action(std::string const& name, bool is_set)
+		: m_name(name), m_is_set(is_set)
+	{
 	}
 
 	VA(0x00468cb0, 0xad)
@@ -2614,6 +2663,11 @@ namespace
 			impl.m_campaign.clear_carryin();
 	}
 
+	t_multi_scenario_body_impl::t_set_carryout_action::t_set_carryout_action(bool carryout)
+		: m_carryout(carryout)
+	{
+	}
+
 	VA(0x00468f30, 0x78)
 	std::auto_ptr<t_multi_scenario_body_impl::t_action>
 	t_multi_scenario_body_impl::t_set_carryout_action::get_inverse(t_multi_scenario_body_impl& impl) const
@@ -2630,6 +2684,11 @@ namespace
 			impl.m_campaign.set_carryout();
 		else
 			impl.m_campaign.clear_carryout();
+	}
+
+	t_multi_scenario_body_impl::t_set_position_choice_action::t_set_position_choice_action(t_campaign_position_choice const& choice)
+		: m_choice(choice)
+	{
 	}
 
 	VA(0x00469100, 0xea)

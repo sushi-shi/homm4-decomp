@@ -147,7 +147,7 @@ static void execute_spell_shackle(t_counted_ptr<t_combat_creature> creature, int
 		return;
 
 	t_battlefield&          battlefield = creature->get_battlefield();
-	t_combat_action_message message(*creature, k_combat_action_spell_shackle_effect, k_combat_action_message_priority_2);
+	t_combat_action_message message(*creature, k_combat_action_spell_shackle_effect, k_combat_action_message_priority_normal);
 
 	damage = creature->modify_spell_damage(creature.get(), damage, k_spell_spell_shackle);
 	battlefield.start_animation(*creature, k_spell_spell_shackle, message);
@@ -298,7 +298,7 @@ void t_magic_leech_action::operator()()
 	t_battlefield&                                                battlefield = m_client->get_battlefield();
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_handler                                                     self = this;
-	t_combat_action_message message(*m_client, k_combat_action_mana_leech, k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_client, k_combat_action_mana_leech, k_combat_action_message_priority_normal);
 
 	battlefield.start_animation(*m_caster, k_spell_magic_leech, message);
 	handler = add_3rd_argument(bound_handler(*this, &t_magic_leech_action::receive_power), self);

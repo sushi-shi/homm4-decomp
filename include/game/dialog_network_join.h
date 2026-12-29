@@ -12,6 +12,7 @@
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
+#include "difficulty.h"
 #include "network_address.h"
 #include "network_message_processor.h"
 #include "owned_ptr.h"
@@ -36,12 +37,12 @@ struct t_server_info
 	bool              has_password;
 	int               ping; // in thousandths of a second
 	std::string       description;
-	int               map_difficulty;
+	t_difficulty      map_difficulty;
 	int               id; // a number of the dialog
 	std::string       server_name;
 	std::string       map_name;
 	GUID              session_id;
-	int               expansion; // the addition to the game that the map needs
+	int               expansion; // the t_expansion_version that the map needs
 }; // SIZE(t_server_info, 0x60)
 
 class t_network_join : public t_window, public t_network_message_processor

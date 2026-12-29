@@ -49,6 +49,28 @@ names; they stand in [enum_operators.h](../../include/game/enum_operators.h):
 The debug build also shows where they are not: `homm4 sema shape` lists the calls of a function there, and `enum_add` is one of
 them. Where it is missing, the authors wrote a cast, and it stays.
 
+## An int that is a kind
+
+A variable, member, parameter or result that takes the values of one enumeration has its type, unless something proves the
+number. These are the witnesses, of which each has decided some places:
+
+| Where | What tells |
+| --- | --- |
+| parameter, result | the decorated name: `H` is an `int`, `W4t_x` the enumeration. A member that such a parameter fills without a cast is an `int`, too |
+| bits of a class | Visual C++ 6 reads the bits of an enumeration with their sign. `direction : 5` of a path is one, the terrain and the road of a tile are not |
+| short or byte in a class | the size of the class: `config/retail/class-sizes.tsv` |
+| value that goes into a file | `put` and `get` make a copy for each type, and the debug map has all of them: no `put<t_object_kind>`, so that member is an `int` |
+| step of a loop | `enum_incr` is a call in the debug build. Where `homm4 sema shape` says "equal", an `i++` in our source is the original's |
+| byte from a file | the size that is read; the cast stands there, and the variable behind it has the type |
+| result of a dialog | `run_modal` gives an `int` |
+
+If nothing tells, the code decides: where a function falls with the type, the number stays, with the reason beside it. So
+[expansion_version.h](../../include/game/expansion_version.h) says why a map and a creature keep an `int`: with the enumeration
+declared in front of them the compiler makes another function of the map.
+
+A subtype of an object on the map is an `int`, for each kind of object numbers its own. Its values have the names of the
+keywords in `adv_object_type.cpp`, once for each kind of object.
+
 ## Numbers
 
 A number needs no name if the code beside it says what it is: a percentage of 100, seven days of a week, a mask, a version of

@@ -43,11 +43,7 @@ class t_mini_dock_frame_window : public SECMiniDockFrameWnd
 	DECLARE_DYNCREATE(t_mini_dock_frame_window)
 
 public:
-	t_mini_dock_frame_window()
-		: m_dock_bar(new t_floating_dock_bar)
-	{
-		m_dock_bar->m_bAutoDelete = FALSE;
-	}
+	t_mini_dock_frame_window();
 
 	virtual BOOL Create(CWnd* parent, DWORD bar_style);
 	virtual void RecalcLayout(BOOL notify = TRUE);

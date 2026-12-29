@@ -7625,8 +7625,8 @@ mac	rva	name	how
 0x5d65b0	0x1e0880	??0t_combat_ai_ranged_single_action@@QAE@AAVt_battlefield@@V?$t_counted_ptr@Vt_combat_creature@@@@H@Z	calls
 0x5d6730	0x1dff30	??0t_combat_ai@@QAE@AAVt_combat_creature@@@Z	calls
 0x5d6740	0x1dfe00	??0t_abstract_combat_ai_spell_action@@QAE@AAVt_battlefield@@V?$t_counted_ptr@Vt_combat_spell@@@@_NNN@Z	calls
-0x5d6890	-	??0t_abstract_combat_ai_action@@QAE@AAVt_battlefield@@_NNHHH@Z	calls
-0x5d69c0	0x1dfbc0	?set_weight@t_abstract_combat_ai_action@@IAEXNHHH@Z	calls
+0x5d6890	-	??0t_abstract_combat_ai_action@@QAE@AAVt_battlefield@@_NNHHW4t_combat_random_purpose@@@Z	calls
+0x5d69c0	0x1dfbc0	?set_weight@t_abstract_combat_ai_action@@IAEXNHHW4t_combat_random_purpose@@@Z	calls
 0x5d6a30	0x1dfbb0	?on_combat_terminated@t_suggest_retreat_done_listener@?%C:\Work\game\combat_ai.cpp3221110111@@UAEXXZ	table
 0x5d6a40	0x1dfa90	?process_message@t_suggest_retreat_done_listener@?%C:\Work\game\combat_ai.cpp3221110111@@UAE_NV?$t_counted_ptr@Vt_network_message@@@@@Z	table
 0x5d6ae0	0x1df9c0	??1t_suggest_retreat_done_listener@?%C:\Work\game\combat_ai.cpp3221110111@@UAE@XZ	unit
@@ -8312,7 +8312,7 @@ mac	rva	name	how
 0x636dc0	-	?get_description@t_network_application_description@@QBEPAU_DPN_APPLICATION_DESC@@XZ	calls
 0x636dd0	0x3a5760	?set_max_players@t_network_application_description@@QAEXH@Z	calls
 0x636de0	0x3a56f0	?set_password@t_network_application_description@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	calls
-0x636e70	0x3a5620	?set_application_data@t_network_application_description@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0H_NH@Z	calls
+0x636e70	0x3a5620	?set_application_data@t_network_application_description@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0W4t_difficulty@@_NH@Z	calls
 0x636f40	0x3a55a0	??0t_network_application_description@@QAE@K@Z	unit
 0x637030	0x3a54a0	??0t_network_application_description@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	calls
 0x637170	0x3a53f0	??0t_network_application_description@@QAE@_N@Z	calls
@@ -8407,8 +8407,8 @@ mac	rva	name	how
 0x63ff10	0x4c9230	??1t_turn_duration_timer@@UAE@XZ	unit
 0x640030	0x4c8f00	??0t_turn_duration_timer@@QAE@PAVt_adventure_frame@@@Z	unit
 0x640450	-	?get_installed_expansion@@YAHXZ	calls
-0x6404c0	0x203930	??Rt_combat_random_number_generator@@QAENNHHH@Z	unit
-0x640570	0x203690	??Rt_combat_random_number_generator@@QAEHHHH@Z	calls
+0x6404c0	0x203930	??Rt_combat_random_number_generator@@QAENNHHW4t_combat_random_purpose@@@Z	unit
+0x640570	0x203690	??Rt_combat_random_number_generator@@QAEHHHW4t_combat_random_purpose@@@Z	calls
 0x6406f0	0x2035c0	??0t_combat_random_number_generator@@QAE@JPBVt_battlefield@@@Z	calls
 0x640d70	-	??0?$auto_ptr@Vt_network_application_description@@@std@@QAE@PAVt_network_application_description@@@Z	calls
 0x641150	-	?copy@std@@YAPADPBG0PAD@Z	calls

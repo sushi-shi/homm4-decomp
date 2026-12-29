@@ -3,7 +3,6 @@
 #include "elevation_tool_options_dialog.h"
 
 #include "constructor_failure.h"
-#include "map_window.h"
 #include "resource.h"
 
 void t_elevation_tool_options_dialog_client::on_brush_size_changed(t_elevation_tool_options_dialog& dialog, int size)

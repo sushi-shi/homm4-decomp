@@ -36,10 +36,7 @@ public:
 	{
 	}
 
-	bool is_changed() const
-	{
-		return t_base::is_changed() || m_changed;
-	}
+	bool is_changed() const;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
@@ -60,6 +57,12 @@ private:
 	CButton                                        m_player_buttons[k_player_color_count];
 	CButton                                        m_player_type_buttons[k_event_player_type_count];
 };
+
+template <class t_base>
+bool t_ownable_event_properties_general_page<t_base>::is_changed() const
+{
+	return t_base::is_changed() || m_changed;
+}
 
 template <class t_base>
 void t_ownable_event_properties_general_page<t_base>::DoDataExchange(CDataExchange* pDX)

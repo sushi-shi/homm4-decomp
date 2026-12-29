@@ -26,7 +26,7 @@ enum class Event : u8 {
     DoubleClick,
     Change,      // the text of an edit or of a combo with an edit
     Select,      // another item, or none
-    Check,       // the box of a check list's item
+    Check,       // the box of a list or tree item
     Focus,
     FocusLost,
     Step,        // a spin is about to move: its position and the step
@@ -370,6 +370,7 @@ public:
         intptr_t data = 0;
         bool bold = false;
         bool open = false;
+        i32 check = 0;
         Item* parent = nullptr;
         std::vector<std::unique_ptr<Item>> children;
     };
@@ -388,6 +389,8 @@ public:
     void select(Item* item);
     // A selected item that a closing one hides leaves the selection to that one.
     void expand(Item* item, bool open);
+    // Select the item and cycle its box, by mouse or space bar.
+    void toggle(Item* item);
     void scrollTo(Item* item);
     const Item* scrollTarget() const { return m_scrollTarget; }
     u32 scrolls() const { return m_scrolls; }

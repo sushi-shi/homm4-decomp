@@ -671,8 +671,11 @@ void ControlPainter::paintTree(Tree& tree, const Area& area)
                 ++level;
             const Area sign{ { line.from.x + scaled(level * kIndent), line.from.y },
                              { line.from.x + scaled((level + 1) * kIndent), line.to.y } };
-            const Area text{ { sign.to.x, line.from.y }, line.to };
+            const bool checks = tree.has(kThreeStates);
+            const Area box = shrunk({ { sign.to.x, line.from.y }, { sign.to.x + row, line.to.y } }, (kRowHeight - kBoxSize) / 2);
+            const Area text{ { sign.to.x + (checks ? row : 0), line.from.y }, line.to };
             ImGui::PushID(item);
+            const Touch boxTouch = checks ? touch("##box", box, usable) : Touch();
             const Touch signTouch = touch("##sign", sign, usable && !item->children.empty());
             const Touch itemTouch = touch("##item", text, usable);
             ImGui::PopID();
@@ -682,7 +685,11 @@ void ControlPainter::paintTree(Tree& tree, const Area& area)
                 fill(line, color::RowHovered);
             if (!item->children.empty())
                 arrow(sign, item->open ? ImGuiDir_Down : ImGuiDir_Right, textColor(usable));
+            if (checks)
+                paintBox(box, item->check, usable, boxTouch.hovered && usable);
             drawLine(padded(text, 2, 0), item->text, { textColor(usable), 0, item->bold });
+            if (boxTouch.clicked)
+                act(m_window, [&tree, item] { tree.toggle(item); });
             if (signTouch.clicked || (itemTouch.twice && !item->children.empty()))
                 act(m_window, [&tree, item] { tree.expand(item, !item->open); });
             if (itemTouch.pressed)

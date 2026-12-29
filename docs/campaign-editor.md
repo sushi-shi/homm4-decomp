@@ -60,12 +60,20 @@ F3 and F2 move to the next and previous matches. The editor reads
 
 Select an object and press Enter or double-click it to open its properties.
 Delete removes the selection. Change a town's name, owner, AI priority and
-garrison, or change an army's owner, AI priority, troops and patrol. Add a
+garrison. Under **Buildings**, choose a fort or customize the tree. Click a
+box or use Space to cycle between available, built and disabled. A castle
+adds its fort and citadel. Choosing a dwelling removes its alternative.
+Havens and Academies can choose the four skills for their school. Random
+towns must leave enough choices for both schools. In a magic town, choose
+required and possible spells for each level of the guild and its libraries.
+
+You can also change an army's owner, AI priority, troops and patrol. Add a
 creature stack or a hero to a free slot. For a hero you can choose a class,
 gender and portrait, edit the name and biography and set the level, skills,
 equipment, backpack, spells, bonuses and AI priority. A secondary skill
 brings its prerequisites with it. For a creature stack, set its quantity
-and backpack. You can also edit signs, spell scrolls, garrisons and the owner of other flagged objects.
+and backpack. You can also edit signs, spell scrolls, garrisons and the
+owner of other flagged objects.
 Cancel discards changes to the object and its contents. Undo reverts a
 committed edit in one step.
 

@@ -271,7 +271,7 @@ void CheckList::toggle(i32 index)
         focus();
     if (!isItemEnabled(index))
         return;
-    setCheck(index, !check(index));
+    setCheck(index, has(kThreeStates) ? (check(index) + 1) % 3 : !check(index));
     tell(Event::Check);
 }
 
@@ -324,6 +324,18 @@ void Tree::select(Item* item)
     tell(Event::Select);
 }
 
+void Tree::toggle(Item* item)
+{
+    if (!isUsable() || !has(kThreeStates) || !item)
+        return;
+    focus();
+    select(item);
+    if (item != selected())
+        return;
+    item->check = (item->check + 1) % 3;
+    tell(Event::Check);
+}
+
 void Tree::expand(Item* item, bool open)
 {
     item->open = open;
@@ -363,6 +375,10 @@ bool Tree::press(KeyPress press)
     const std::vector<Item*> items = itemsInSight();
     if (items.empty())
         return false;
+    if (m_selected && has(kThreeStates) && press.key == Key::Space) {
+        toggle(m_selected);
+        return true;
+    }
     if (m_selected && press.key == Key::Left) {
         if (m_selected->open && !m_selected->children.empty())
             m_selected->open = false;

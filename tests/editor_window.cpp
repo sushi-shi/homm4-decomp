@@ -255,6 +255,92 @@ namespace
 		      "Wrong spell, bonuses or AI priority.");
 	}
 
+	void customize_buildings(Dialog& dialog)
+	{
+		auto& page = tab(dialog, IDD_TOWN_BUILDINGS);
+		auto& tree = page.get<Tree>(IDC_BUILDING_TREE);
+		auto building = [&](t_town_building kind) -> Tree::Item* {
+			for (auto* item : tree.itemsInSight())
+				if (item->data == kind)
+					return item;
+			throw std::runtime_error("Missing building " + std::to_string(kind));
+		};
+
+		check(!tree.isUsable(), "Editing standard town buildings was possible.");
+		press(page, IDC_CUSTOM_BUILDINGS);
+		check(tree.isUsable() && !page.control(IDC_HAS_FORT).isUsable(), "Fort remained editable.");
+		auto* fort = building(k_building_fort);
+		auto* citadel = building(k_building_citadel);
+		auto* castle = building(k_building_castle);
+
+		tree.select(castle);
+		tree.press({ Key::Space, 0 });
+		check(fort->check == 1 && citadel->check == 1 && castle->check == 1, "Castle lost its prerequisites.");
+		tree.toggle(fort);
+		check(fort->check == 2 && !citadel->check && !castle->check, "A castle remained without a fort.");
+		tree.toggle(castle);
+		tree.toggle(building(k_building_dwelling_3));
+		tree.toggle(building(k_building_dwelling_4));
+		check(!building(k_building_dwelling_3)->check, "Mutually exclusive dwellings were both built.");
+	}
+
+	void customize_school(Dialog& dialog)
+	{
+		auto& page = tab(dialog, IDD_TOWN_SKILLS);
+		auto& list = page.get<CheckList>(IDC_TOWN_SKILLS);
+
+		check(!list.isUsable() && list.count() > 5, "Town school has no choice of skills.");
+		press(page, IDC_CUSTOM_SKILLS);
+		for (i32 i = 0; i < 4; ++i)
+			toggle(page, IDC_TOWN_SKILLS, i);
+		check(!list.isItemEnabled(4), "School can teach more than four skills.");
+		toggle(page, IDC_TOWN_SKILLS, 0);
+		check(list.check(0) == 2 && list.isItemEnabled(4), "School did not release a skill slot.");
+		toggle(page, IDC_TOWN_SKILLS, 4);
+	}
+
+	void customize_guild(Dialog& dialog)
+	{
+		auto& page = tab(dialog, IDD_TOWN_SPELLS);
+		auto& required = page.get<CheckList>(IDC_REQUIRED_SPELLS);
+		auto& allowed = page.get<CheckList>(IDC_POTENTIAL_SPELLS);
+
+		check(allowed.count() > 3 && allowed.count() == required.count(), "Missing first-level spells.");
+		toggle(page, IDC_REQUIRED_SPELLS, 0);
+		toggle(page, IDC_POTENTIAL_SPELLS, 0);
+		check(!required.check(0) && !allowed.check(0), "Forbidden spell is required.");
+		for (i32 i = 0; i < 3; ++i)
+			toggle(page, IDC_REQUIRED_SPELLS, i);
+		check(allowed.check(0) && !required.isItemEnabled(3), "Inconsistent mage guild requirements.");
+		for (i32 row = 3; row < allowed.count(); ++row)
+			toggle(page, IDC_POTENTIAL_SPELLS, row);
+		check(!allowed.isItemEnabled(0), "Can forbid all the spells.");
+		choose(page, IDC_MAGE_GUILD_BUILDING, 1);
+		choose(page, IDC_SPELL_LEVEL, 4);
+		check(required.count() >= 2, "Missing fifth-level library spells.");
+		toggle(page, IDC_REQUIRED_SPELLS, 1);
+		check(!required.isItemEnabled(0), "Library can teach too many fifth-level spells.");
+		choose(page, IDC_MAGE_GUILD_BUILDING, 0);
+		choose(page, IDC_SPELL_LEVEL, 0);
+		check(required.check(2) && !allowed.check(3), "Changing spell levels lost a change.");
+	}
+
+	void check_town_upgrades(t_editor_town_base const& town)
+	{
+		auto const* states = town.get_buildings();
+
+		check(states && (*states)[k_building_fort] == t_editor_town_base::k_building_built &&
+		      (*states)[k_building_castle] == t_editor_town_base::k_building_built &&
+		      (*states)[k_building_dwelling_3] == t_editor_town_base::k_building_not_built &&
+		      (*states)[k_building_dwelling_4] == t_editor_town_base::k_building_built, "Wrong town buildings.");
+		check(town.has_custom_skills() && town.get_required_skills().count() == 4 &&
+		      (town.get_allowed_skills() & town.get_required_skills()) == town.get_required_skills(), "Wrong town school.");
+		auto const& fixed = dynamic_cast<t_editor_town const&>(town);
+
+		check(fixed.get_required_spells().count() == 4 &&
+		      (fixed.get_allowed_spells() & fixed.get_required_spells()) == fixed.get_required_spells(), "Wrong guild spells.");
+	}
+
 	void exercise_town(editor::t_editor_window& window, Script& player, i32 id)
 	{
 		auto& view = window.view();
@@ -283,6 +369,9 @@ namespace
 			choose(troops, IDC_ARMY_TROOPS_LIST, 3);
 			press(troops, IDC_NEW_EDIT_BUTTON);
 			press(troops, IDC_NEW_EDIT_BUTTON);
+			customize_buildings(dialog);
+			customize_school(dialog);
+			customize_guild(dialog);
 			auto& ai = tab(dialog, IDD_AI_DATA_PROPERTY_PAGE);
 
 			choose(ai, IDC_AI_IMPORTANCE, k_ai_importance_high);
@@ -320,6 +409,7 @@ namespace
 		      town.get_ai_importance() == k_ai_importance_high, "The town did not keep its name, owner and priority.");
 		check(town.get_garrison(), "No custom garrison.");
 		check_hero(*town.get_garrison());
+		check_town_upgrades(town);
 		std::stringbuf saved;
 
 		editor::write_campaign(saved, doc.campaign(), "Guard.h4c");
@@ -329,6 +419,7 @@ namespace
 
 		check(restored.get_garrison(), "Saved campaign lost the town garrison.");
 		check_hero(*restored.get_garrison());
+		check_town_upgrades(restored);
 		auto stack = dynamic_cast<t_editor_creature_stack const*>(town.get_garrison()->get_stack(2));
 
 		check(stack && stack->get_count() == 38 && stack->get_artifact_count() == 1, "The garrison changed.");

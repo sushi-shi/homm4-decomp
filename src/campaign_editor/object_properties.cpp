@@ -24,140 +24,22 @@
 
 namespace editor
 {
+	void fill_owners(dialogs::Combo& choices, t_player_color owner)
+	{
+		choices.setItemData(choices.add(get_editor_player_name(k_player_gray)), k_player_gray);
+		for (i32 i = 0; i < k_max_players; ++i)
+			choices.setItemData(choices.add(get_editor_player_name(t_player_color(i))), i);
+		choices.select(choices.itemWith(owner));
+	}
+
+	t_player_color selected_owner(dialogs::Dialog& dialog)
+	{
+		return t_player_color(dialog.get<dialogs::Combo>(IDC_OWNER).selectedData(k_player_gray));
+	}
+
 	namespace
 	{
 		using namespace dialogs;
-
-		void fill_owners(Combo& choices, t_player_color owner)
-		{
-			choices.setItemData(choices.add(get_editor_player_name(k_player_gray)), k_player_gray);
-			for (i32 i = 0; i < k_max_players; ++i)
-				choices.setItemData(choices.add(get_editor_player_name(t_player_color(i))), i);
-			choices.select(choices.itemWith(owner));
-		}
-
-		t_player_color selected_owner(Dialog& dialog)
-		{
-			return t_player_color(dialog.get<Combo>(IDC_OWNER).selectedData(k_player_gray));
-		}
-
-		class t_town_page : public Page
-		{
-		public:
-			explicit t_town_page(t_editor_town_base& town)
-				: Page(IDD_TOWN_PROPERTIES), m_town(town), m_troops(IDD_TOWN_TROOPS, town.get_garrison()),
-				  m_name(town.get_given_name())
-			{
-				translate_dialog(*this);
-				onClick(IDC_CUSTOM_TOWN_NAME, &t_town_page::toggle_name);
-				onClick(IDC_CUSTOM_TOWN_GARRISON, &t_town_page::update_garrison);
-				onClick(IDC_LINK_TOWN_TO_PLAYER, &t_town_page::update_link);
-			}
-
-			void onInit() override
-			{
-				fill_owners(get<Combo>(IDC_OWNER), m_town.get_owner());
-				if (auto* town = dynamic_cast<t_editor_town*>(&m_town))
-				{
-					auto type = town->get_type();
-
-					control(IDC_ALIGNMENT).setText(replace_keywords(k_town_alignment_fmt_str, "%alignment",
-					                                get_alignment_name(type), "%town_type", get_town_type_name(type)));
-					control(IDC_LINK_TOWN_TO_PLAYER).show(false);
-					control(IDC_LINK_PLAYER_COLOR).show(false);
-				}
-				else if (auto* random = dynamic_cast<t_editor_random_town*>(&m_town))
-				{
-					control(IDC_ALIGNMENT).setText(k_unknown_str);
-					auto& players = get<Combo>(IDC_LINK_PLAYER_COLOR);
-
-					for (i32 i = 0; i < k_max_players; ++i)
-						players.setItemData(players.add(get_player_color_name(t_player_color(i))), i);
-					players.select(std::max(0, players.itemWith(random->get_linked_player())));
-					get<Button>(IDC_LINK_TOWN_TO_PLAYER).setCheck(random->get_link_type() == k_link_player);
-					update_link();
-				}
-				get<Button>(IDC_CUSTOM_TOWN_NAME).setCheck(!m_name.empty());
-				show_name();
-				place_panel(*this, IDC_PANE, m_troops);
-				get<Button>(IDC_CUSTOM_TOWN_GARRISON).setCheck(m_town.get_garrison() != nullptr);
-				update_garrison();
-			}
-
-			bool onApply() override
-			{
-				if (!get<Button>(IDC_CUSTOM_TOWN_NAME).check() || !control(IDC_NAME).text().empty())
-					return true;
-				static_cast<Sheet*>(parent())->setActivePage(*this);
-				messageBox("Enter a town name.", text(), Buttons::OK, Sign::Warning);
-				control(IDC_NAME).focus();
-				return false;
-			}
-
-			bool apply()
-			{
-				std::string name = get<Button>(IDC_CUSTOM_TOWN_NAME).check() ? control(IDC_NAME).text() : "";
-				auto owner = selected_owner(*this);
-				bool changed = owner != m_town.get_owner() || name != m_town.get_given_name();
-
-				m_town.set_owner(owner);
-				m_town.set_given_name(name);
-				if (get<Button>(IDC_CUSTOM_TOWN_GARRISON).check())
-				{
-					if (!m_town.get_garrison() || !(m_troops.troops == *m_town.get_garrison()))
-					{
-						m_town.set_garrison(std::make_unique<t_editor_army_troops>(m_troops.troops));
-						changed = true;
-					}
-				}
-				else if (m_town.get_garrison())
-				{
-					m_town.set_garrison(nullptr);
-					changed = true;
-				}
-				if (auto* random = dynamic_cast<t_editor_random_town*>(&m_town))
-				{
-					if (get<Button>(IDC_LINK_TOWN_TO_PLAYER).check())
-					{
-						auto player = t_player_color(get<Combo>(IDC_LINK_PLAYER_COLOR).selectedData(k_player_red));
-
-						changed |= random->get_link_type() != k_link_player || random->get_linked_player() != player;
-						random->set_linked_player(player);
-					}
-					else if (random->get_link_type() != k_link_none)
-					{
-						random->set_link_type(k_link_none);
-						changed = true;
-					}
-				}
-				return changed;
-			}
-
-		private:
-			t_editor_town_base& m_town;
-			t_troops m_troops;
-			std::string m_name;
-
-			void show_name()
-			{
-				bool custom = get<Button>(IDC_CUSTOM_TOWN_NAME).check() != 0;
-
-				control(IDC_NAME).enable(custom);
-				control(IDC_NAME).setText(custom ? m_name : k_unknown_str.get());
-			}
-
-			void toggle_name()
-			{
-				if (!get<Button>(IDC_CUSTOM_TOWN_NAME).check())
-					m_name = control(IDC_NAME).text();
-				show_name();
-				if (get<Button>(IDC_CUSTOM_TOWN_NAME).check())
-					control(IDC_NAME).focus();
-			}
-
-			void update_garrison() { m_troops.enable(get<Button>(IDC_CUSTOM_TOWN_GARRISON).check() != 0); }
-			void update_link() { control(IDC_LINK_PLAYER_COLOR).enable(get<Button>(IDC_LINK_TOWN_TO_PLAYER).check() != 0); }
-		};
 
 		class t_army_page : public Page
 		{
@@ -332,24 +214,7 @@ namespace editor
 		bool edit_properties(t_editor_adv_object& object)
 		{
 			if (auto* town = dynamic_cast<t_editor_town_base*>(&object))
-			{
-				t_town_page general(*town);
-				t_ai_page ai(town->get_ai_importance());
-				Sheet sheet(object.get_name());
-
-				sheet.addPage(general);
-				sheet.addPage(ai);
-				if (sheet.run() != IDOK)
-					return false;
-				bool changed = general.apply();
-
-				if (ai.importance != town->get_ai_importance())
-				{
-					town->set_ai_importance(ai.importance);
-					changed = true;
-				}
-				return changed;
-			}
+				return edit_town(*town);
 			if (auto* army = dynamic_cast<t_editor_army*>(&object))
 			{
 				t_army_page general(*army);

@@ -87,7 +87,7 @@ enum Style : u32 {
     kRightAligned = 1 << 7,
     kClickable = 1 << 8,    // a text that tells of clicks
     kDefault = 1 << 9,      // the button of the Enter key
-    kThreeStates = 1 << 10, // a check box that its dialog checks, with a state between
+    kThreeStates = 1 << 10, // a check box, list or tree with a third state
     kDigits = 1 << 11,
     kLines = 1 << 12,       // an edit of several lines
     kReadOnly = 1 << 13,

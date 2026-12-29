@@ -225,6 +225,24 @@ namespace
 		{ Kind::CheckBox, IDC_ADD_START_CREATURES, { 15, 195, 135, 10 }, kTabStop, "%give_starting_troops_label" },
 	};
 
+	ControlTemplate const town_buildings[] = {
+		{ Kind::CheckBox, IDC_CUSTOM_BUILDINGS, { 7, 7, 60, 10 }, kTabStop, "%custom_buildings" },
+		{ Kind::CheckBox, IDC_HAS_FORT, { 74, 7, 149, 10 }, kTabStop, "%has_fort" },
+		{ Kind::Tree, IDC_BUILDING_TREE, { 7, 19, 216, 168 }, kTabStop | kThreeStates, "Tree1" },
+	};
+
+	ControlTemplate const town_spells[] = {
+		{ Kind::Combo, IDC_MAGE_GUILD_BUILDING, { 7, 7, 100, 96 }, 0, "" },
+		{ Kind::Text, IDC_STATIC, { 114, 9, 45, 8 }, kGroupStart | kRightAligned, "%spell_level_label" },
+		{ Kind::Combo, IDC_SPELL_LEVEL, { 166, 7, 25, 96 }, 0, "" },
+		{ Kind::Text, IDC_STATIC, { 7, 23, 216, 1 }, kGroupStart, "" },
+		{ Kind::Text, IDC_STATIC, { 114, 28, 1, 159 }, kGroupStart, "" },
+		{ Kind::Text, IDC_STATIC, { 7, 28, 100, 8 }, kGroupStart, "%required_spells_label" },
+		{ Kind::CheckList, IDC_REQUIRED_SPELLS, { 7, 38, 100, 149 }, kSorted, "" },
+		{ Kind::Text, IDC_STATIC, { 122, 28, 101, 8 }, kGroupStart, "%potential_spells_label" },
+		{ Kind::CheckList, IDC_POTENTIAL_SPELLS, { 122, 38, 101, 149 }, kSorted, "" },
+	};
+
 	ControlTemplate const sign_properties[] = {
 		{ Kind::PushButton, IDOK, { 64, 231, 50, 14 }, kDefault, "%ok_button" },
 		{ Kind::PushButton, IDCANCEL, { 130, 231, 50, 14 }, 0, "%cancel_button" },
@@ -237,6 +255,12 @@ namespace
 		{ Kind::PushButton, IDC_NEW_EDIT_BUTTON, { 20, 62, 50, 14 }, 0, "%new_edit_button" },
 		{ Kind::PushButton, IDC_REMOVE_BUTTON, { 75, 62, 50, 14 }, 0, "%remove_button" },
 		{ Kind::PushButton, IDC_REMOVE_ALL_BUTTON, { 130, 62, 50, 14 }, 0, "%remove_all_button" },
+	};
+
+	ControlTemplate const town_skills[] = {
+		{ Kind::Text, IDC_STATIC, { 10, 10, 210, 10 }, kGroupStart, "%skill_label" },
+		{ Kind::CheckBox, IDC_CUSTOM_SKILLS, { 15, 20, 205, 10 }, kTabStop, "%customize" },
+		{ Kind::CheckList, IDC_TOWN_SKILLS, { 15, 35, 205, 155 }, kColumns | kThreeStates, "" },
 	};
 
 	ControlTemplate const map_properties_general[] = {
@@ -438,8 +462,11 @@ namespace
 		{ IDD_HERO_SPELLS, "hero_properties_spells", 230, 210, 0, "%title", hero_spells },
 		{ IDD_HERO_BONUSES, "hero_properties_bonuses", 230, 82, 0, "%title", hero_bonuses },
 		{ IDD_ARMY_PROPERTIES, "army_properties_general", 230, 212, 0, "%title", army_properties },
+		{ IDD_TOWN_BUILDINGS, "town_properties_buildings", 230, 194, 0, "%title", town_buildings },
+		{ IDD_TOWN_SPELLS, "town_properties_spells", 230, 194, 0, "%title", town_spells },
 		{ IDD_SIGN_PROPERTIES, "sign_properties", 245, 252, 0, "%title", sign_properties },
 		{ IDD_TOWN_TROOPS, "army_troops", 200, 77, kInside, "", town_troops },
+		{ IDD_TOWN_SKILLS, "town_properties_skills_random", 230, 202, 0, "%title", town_skills },
 		{ IDD_MAP_PROPERTIES_GENERAL, "map_properties_general", 239, 206, 0, "%title", map_properties_general },
 		{ IDD_OWNABLE_OWNER, "ownable_owner", 91, 98, kInside, "", ownable_owner },
 		{ IDD_OWNABLE_SCRIPTABLE_GENERAL, "ownable_scriptable_properties_general", 230, 146, 0, "%title", ownable_scriptable_general },
@@ -669,14 +696,15 @@ namespace
 
 dialogs::Resources const editor::layout = { templates, menus, shortcuts, toolbars, {} };
 
-void editor::translate_dialog(dialogs::Dialog& dialog)
+void editor::translate_dialog(dialogs::Dialog& dialog, std::string name)
 {
 	t_pointer_cache<t_string_table> cache("campaign_editor.dialogs");
 	auto table = cache.get();
 
 	if (!table.get())
 		throw std::runtime_error("Missing campaign_editor.dialogs in the installed game.");
-	std::string const name = layout.dialog(dialog.id()).name;
+	if (name.empty())
+		name = layout.dialog(dialog.id()).name;
 
 	dialog.setText(translate(*table, name, dialog.text()));
 	for (auto* control : dialog.children())

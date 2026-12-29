@@ -222,6 +222,7 @@ add_library(CampaignWindow OBJECT
   editor_layout.cpp
   editor_window.cpp
   map_view.cpp
+  edit_town.cpp
   hero_properties.cpp
   inventory.cpp
   object_palettes.cpp

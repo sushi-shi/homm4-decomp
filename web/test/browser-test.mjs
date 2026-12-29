@@ -596,10 +596,20 @@ async function editorTest(session, base, work, data) {
   const back = await sample(await shot('back-to-town'));
   if (changes(hero, back) < 500 || changes(page, back) > changes(page, hero) / 2)
     throw new Error('cancelling the hero did not return to the town');
+  await townClick(-142, -213);
+  await townClick(-212, -174);
+  const buildings = await sample(await shot('buildings'));
+  await townClick(-84, -213);
+  await townClick(-190, -149);
+  const school = await sample(await shot('school'));
+  await townClick(55, -213);
+  const guild = await sample(await shot('guild'));
+  if (changes(back, buildings) < 100 || changes(buildings, school) < 100 || changes(school, guild) < 100)
+    throw new Error('town buildings, school or mage guild page did not open');
   await key('Escape', 'Escape', 27);
   await key('z', 'KeyZ', 90, 2);
   await wait('!' + dirty, 'undo town placement');
-  log('editor: opened map properties, opened a town and a garrison hero, cancelled and undid the placement');
+  log('editor: opened map properties, edited a town with its buildings, school, spells and garrison hero, cancelled and undid the placement');
   log('editor: opened a campaign, drew its grid and created a map');
 }
 

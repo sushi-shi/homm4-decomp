@@ -8,11 +8,16 @@
 #include "dialogs/Dialog.h"
 #include "editor_army_troops.h"
 #include "editor_patroller.h"
+#include "player_color.h"
 
 class t_editor_hero;
+class t_editor_town_base;
 
 namespace editor
 {
+	void fill_owners(dialogs::Combo& choices, t_player_color owner);
+	t_player_color selected_owner(dialogs::Dialog& dialog);
+	bool edit_town(t_editor_town_base& town);
 	void place_panel(dialogs::Dialog& owner, i32 frame, dialogs::Dialog& panel);
 	bool choose_spell(t_spell& spell);
 	std::unique_ptr<t_editor_artifact> choose_artifact(t_artifact_slot slot = k_artifact_slot_none, bool one_handed = false,

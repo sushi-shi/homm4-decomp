@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "adv_object_palette.h"
+#include "editor_adv_object.h"
 #include "function_handler.h"
 #include "object_thumbnail_cache.h"
 #include "shared_ptr.h"
@@ -116,7 +117,7 @@ struct t_thumbnails
 }; // SIZE(t_thumbnails, 0x10)
 
 // What all windows with one palette share: the thumbnails of its objects.
-class t_view_info : public t_adv_object_palette_viewer
+class t_view_info : private t_adv_object_palette_viewer
 {
 public:
 	typedef t_vector_set<t_window_impl*> t_window_set;

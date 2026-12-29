@@ -387,8 +387,8 @@ namespace
 	{
 		t_town_type type = m_object.get_type();
 
-		return replace_keywords(k_town_alignment_fmt_str, "%alignment", get_alignment_name(type), "%town_type",
-		                        get_town_type_name(type));
+		return replace_keywords(k_town_alignment_fmt_str, "%town_type", get_town_type_name(type), "%alignment",
+		                        get_alignment_name(type));
 	}
 
 	VA(0x00534290, 0xfe)
@@ -652,7 +652,7 @@ namespace
 		m_client.on_state_changed(*this, item, old_state, new_state);
 	}
 
-	class t_building_page_base : public CPropertyPage, public t_building_tree_control_client
+	class t_building_page_base : public CPropertyPage, private t_building_tree_control_client
 	{
 	public:
 		t_building_page_base(t_editor_town_base& object);
@@ -1004,7 +1004,7 @@ namespace
 	};
 
 	VA(0x00535e30, 0x130)
-	std::string get_spell_building_name(t_spell_building building)
+	inline std::string get_spell_building_name(t_spell_building building)
 	{
 		static t_external_string const* const k_names[k_spell_building_count] = {
 			&k_mage_guild_edit_town_str,
@@ -1710,7 +1710,7 @@ namespace
 		}
 	}; // SIZE(t_events_page, 0x208)
 
-	class t_town_sheet_base : public CPropertySheet, public t_general_page_client
+	class t_town_sheet_base : public CPropertySheet, protected t_general_page_client
 	{
 	public:
 		t_town_sheet_base(CWnd* parent, t_editor_town_base& object, t_edit_adv_object_context const& context,

@@ -3,7 +3,8 @@
 //
 // Evidence: the class is in the type information, once with each of two function objects in
 // editor_adventure_map.cpp and once with a reference to the context that adv_object_listing_window
-// edits scripts in. The names of the file and of the member are ours.
+// edits scripts in. Its bases are private there, so the class itself hands them to a script. The
+// names of the file and of the members are ours.
 #ifndef EDITOR_SCRIPT_VARIABLE_ENUMERATOR_H
 #define EDITOR_SCRIPT_VARIABLE_ENUMERATOR_H
 
@@ -12,12 +13,25 @@
 #include "editor_script_expression_subtypes.h"
 
 template <class t_client>
-class t_editor_script_variable_enumerator : public t_editor_script_crawler
+class t_editor_script_variable_enumerator : private t_editor_script_crawler
 {
 public:
 	t_editor_script_variable_enumerator(t_client client);
 	virtual ~t_editor_script_variable_enumerator()
 	{
+	}
+
+	void enumerate(t_editor_script_action const& action)
+	{
+		action.accept(*this);
+	}
+	void enumerate(t_editor_script_boolean_expression const& expression)
+	{
+		expression.accept(*this);
+	}
+	void enumerate(t_editor_script_numeric_expression const& expression)
+	{
+		expression.accept(*this);
 	}
 
 	using t_editor_script_crawler::visit;

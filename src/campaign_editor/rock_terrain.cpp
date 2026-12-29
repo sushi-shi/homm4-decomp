@@ -162,18 +162,18 @@ namespace
 		"Internal.Walls.Stone.05c",
 		"Internal.Walls.Stone.05d",
 	};
+	char const* const k_stone_03[] = {
+		"Internal.Walls.Stone.03",
+		"Internal.Walls.Stone.03a",
+		"Internal.Walls.Stone.03b",
+		"Internal.Walls.Stone.03c",
+	};
 	char const* const k_stone_01[] = {
 		"Internal.Walls.Stone.01",
 		"Internal.Walls.Stone.01a",
 		"Internal.Walls.Stone.01b",
 		"Internal.Walls.Stone.01c",
 		"Internal.Walls.Stone.01d",
-	};
-	char const* const k_stone_03[] = {
-		"Internal.Walls.Stone.03",
-		"Internal.Walls.Stone.03a",
-		"Internal.Walls.Stone.03b",
-		"Internal.Walls.Stone.03c",
 	};
 	char const* const k_stone_07[] = {
 		"Internal.Walls.Stone.07",
@@ -322,7 +322,9 @@ namespace
 		return *masks;
 	}
 
-	t_wall_choices const& get_wall_choices(unsigned char mask)
+	// Evidence: its variables stand behind those of all units (0x85a6e0), where LINK puts the ones
+	// of inline functions. So do those of get_model_names.
+	inline t_wall_choices const& get_wall_choices(unsigned char mask)
 	{
 		static t_wall_masks const& masks = get_wall_masks();
 
@@ -381,7 +383,7 @@ namespace
 		return *models;
 	}
 
-	t_model_names const& get_model_names(t_rock_terrain_type type, int group)
+	inline t_model_names const& get_model_names(t_rock_terrain_type type, int group)
 	{
 		static t_wall_models const& models = get_wall_models();
 		t_group_models const& groups = models[type - k_rock_cave];

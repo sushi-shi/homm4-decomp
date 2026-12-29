@@ -70,7 +70,7 @@ std::string t_editor_shrine::get_name() const
 
 	format_string("%i", get_spell_level()).swap(level);
 	replace_keywords(name, "%spell_level", level).swap(name);
-	replace_keywords(name, "%magic_type", get_town_type_name(get_alignment())).swap(name);
+	replace_keywords(name, "%magic_type", get_alignment_name(get_alignment())).swap(name);
 	return name;
 }
 

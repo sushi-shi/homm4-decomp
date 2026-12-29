@@ -28,7 +28,7 @@ DATA_AT(0x008344e8)
 t_external_string const k_artifact_ai_importance_format_str(get_table_key("artifact_ai_importance_format"));
 
 DATA_AT(0x008342d8)
-t_external_string const k_edit_artifact_title_str(get_table_key("Edit Artifact Title"));
+t_external_string const k_artifact_dialog_edit_title_str(get_table_key("Edit Artifact Title"));
 
 DATA_AT(0x008338e8)
 t_external_string const k_bad_type_load_from_aop_message_str(get_table_key("bad_type_load_from_aop_message"));
@@ -103,31 +103,31 @@ DATA_AT(0x00833870)
 t_external_string const k_enter_weight_text(get_table_key("obstacle_brush.enter_weight_text"));
 
 DATA_AT(0x00834638)
-t_external_string const k_campaign_error_max_human_positions_range_str(get_table_key("campaign.error_max_human_positions_range"));
+t_external_string const k_error_campaign_max_human_positions_range_str(get_table_key("campaign.error_max_human_positions_range"));
 
 DATA_AT(0x008325e0)
-t_external_string const k_campaign_error_max_less_than_choices_str(get_table_key("campaign.error_max_less_than_choices"));
+t_external_string const k_error_campaign_max_less_than_choices_str(get_table_key("campaign.error_max_less_than_choices"));
 
 DATA_AT(0x00834410)
-t_external_string const k_campaign_error_no_choice_text_str(get_table_key("campaign.error_no_choice_text"));
+t_external_string const k_error_campaign_no_choice_text_str(get_table_key("campaign.error_no_choice_text"));
 
 DATA_AT(0x00833db0)
-t_external_string const k_campaign_error_no_carryin_names_str(get_table_key("campaign.error_no_carryin_names"));
+t_external_string const k_error_campaign_no_carryin_names_str(get_table_key("campaign.error_no_carryin_names"));
 
 DATA_AT(0x00833c90)
-t_external_string const k_campaign_error_no_choice_portrait_str(get_table_key("campaign.error_no_choice_portrait"));
+t_external_string const k_error_campaign_no_choice_portrait_str(get_table_key("campaign.error_no_choice_portrait"));
 
 DATA_AT(0x00832358)
-t_external_string const k_campaign_error_no_name_str(get_table_key("campaign.error_no_name"));
+t_external_string const k_error_campaign_no_name_str(get_table_key("campaign.error_no_name"));
 
 DATA_AT(0x00832658)
-t_external_string const k_campaign_error_not_enough_choices_str(get_table_key("campaign.error_not_enough_choices"));
+t_external_string const k_error_campaign_not_enough_choices_str(get_table_key("campaign.error_not_enough_choices"));
 
 DATA_AT(0x00832808)
-t_external_string const k_map_properties_winloss_error_no_loss_condition_str(get_table_key("map_properties_winloss.error_no_loss_condition"));
+t_external_string const k_error_map_no_loss_condition_str(get_table_key("map_properties_winloss.error_no_loss_condition"));
 
 DATA_AT(0x00834758)
-t_external_string const k_map_properties_winloss_error_no_victory_condition_str(get_table_key("map_properties_winloss.error_no_victory_condition"));
+t_external_string const k_error_map_no_victory_condition_str(get_table_key("map_properties_winloss.error_no_victory_condition"));
 
 DATA_AT(0x00832748)
 t_external_string const k_error_obelisk_needed_too_high_str(get_table_key("Error Obelisk Needed Too High"));
@@ -139,10 +139,10 @@ DATA_AT(0x008338a0)
 t_external_string const k_error_obelisk_no_reward_str(get_table_key("Error Obelisk No Reward"));
 
 DATA_AT(0x008342a8)
-t_external_string const k_player_properties_error_max_level_too_low_str(get_table_key("player_properties.error_max_level_too_low"));
+t_external_string const k_error_player_max_level_too_low_str(get_table_key("player_properties.error_max_level_too_low"));
 
 DATA_AT(0x00833d08)
-t_external_string const k_player_properties_error_no_humans_str(get_table_key("player_properties.error_no_humans"));
+t_external_string const k_error_player_no_humans_str(get_table_key("player_properties.error_no_humans"));
 
 DATA_AT(0x00834698)
 t_external_string const k_error_rereading_default_obstacle_brushes(get_table_key("error_rereading_default_obstacle_brushes"));
@@ -163,7 +163,7 @@ DATA_AT(0x008345a8)
 t_external_string const k_failed_to_save_campaign_file_fmt_str(get_table_key("failed_to_save_campaign_file"));
 
 DATA_AT(0x00834068)
-t_external_string const k_failed_to_save_unnamed_campaign_file_str(get_table_key("failed_to_save_unnamed_campaign_file"));
+t_external_string const k_failed_to_save_campaign_file_str(get_table_key("failed_to_save_unnamed_campaign_file"));
 
 DATA_AT(0x008340e0)
 t_external_string const k_female_str(get_table_key("female"));
@@ -190,7 +190,7 @@ DATA_AT(0x00833138)
 t_external_string const k_hero_level_fmt_str(get_table_key("hero_level"));
 
 DATA_AT(0x00834368)
-t_external_string const k_incorrect_campaign_file_version_str(get_table_key("incorrect_campaign_file_version"));
+t_external_string const k_incorrect_campaign_version_str(get_table_key("incorrect_campaign_file_version"));
 
 DATA_AT(0x00832730)
 t_external_string const k_leveled_hero_fmt_str(get_table_key("leveled_hero"));
@@ -241,7 +241,7 @@ DATA_AT(0x00832610)
 t_external_string const k_no_more_artifacts_for_ai_importance_str(get_table_key("no_more_artifacts_for_ai_importance"));
 
 DATA_AT(0x00832898)
-t_external_string const k_player_properties_no_players_message_str(get_table_key("player_properties.no_players_message"));
+t_external_string const k_no_players_str(get_table_key("player_properties.no_players_message"));
 
 DATA_AT(0x008322f8)
 t_external_string const k_obelisk_object_message_str(get_table_key("obelisk object message"));

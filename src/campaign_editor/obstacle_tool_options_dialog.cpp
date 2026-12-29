@@ -15,15 +15,15 @@
 
 namespace
 {
-	t_external_string const* const k_brush_size_names[] = {&k_brush_size_small_str, &k_brush_size_medium_str,
-	                                                       &k_brush_size_large_str, &k_brush_size_extra_large_str};
+	t_external_string const* k_brush_size_names[] = {&k_brush_size_small_str, &k_brush_size_medium_str,
+	                                                 &k_brush_size_large_str, &k_brush_size_extra_large_str};
 
 	bool can_paint_obstacles()
 	{
 		if (g_obstacle_paint_brushes.size() == 0)
 			return false;
 
-		t_main_frame* main_frame = theApp.get_main_frame();
+		t_main_frame* main_frame = g_app.get_main_frame();
 
 		if (main_frame == NULL)
 			return false;
@@ -92,7 +92,7 @@ BOOL t_obstacle_tool_options_dialog::OnInitDialog()
 	CBitmap bitmap;
 
 	m_fill_button.SetIcon(static_cast<HICON>(
-		LoadImage(theApp.m_hInstance, MAKEINTRESOURCE(IDI_FILL_OBSTACLE_AREA), IMAGE_ICON, 0, 0, 0)));
+		LoadImage(g_app.m_hInstance, MAKEINTRESOURCE(IDI_FILL_OBSTACLE_AREA), IMAGE_ICON, 0, 0, 0)));
 	bitmap.LoadMappedBitmap(IDB_ERASE_OBSTACLE_AREA);
 	m_erase_button.SetBitmap(bitmap);
 	bitmap.Detach();
@@ -238,7 +238,7 @@ void t_obstacle_tool_options_dialog::refresh_brushes()
 VA(0x0060ea40, 0xb)
 void t_obstacle_tool_options_dialog::on_fill_clicked()
 {
-	theApp.get_main_frame()->paint_obstacles();
+	g_app.get_main_frame()->paint_obstacles();
 }
 
 VA(0x0060ea50, 0x19)

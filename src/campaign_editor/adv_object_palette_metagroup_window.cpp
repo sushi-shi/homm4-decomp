@@ -15,9 +15,6 @@ namespace
 
 UINT const k_tab_ctrl_id = 1;
 
-char const k_registry_section[] = "adv_object_palette";
-char const k_registry_entry[] = "metagroup";
-
 // Tabs with a window for each. The control owns the windows and shows the selected one.
 class t_tab_ctrl_base : public CTabCtrl
 {
@@ -212,8 +209,8 @@ inline void t_adv_object_palette_metagroup_window::select_group(int index)
 }
 
 BEGIN_MESSAGE_MAP(t_adv_object_palette_metagroup_window, CWnd)
-	ON_NOTIFY(TCN_SELCHANGE, k_tab_ctrl_id, on_select_group)
 	ON_WM_SIZE()
+	ON_NOTIFY(TCN_SELCHANGE, k_tab_ctrl_id, on_select_group)
 END_MESSAGE_MAP()
 
 VA(0x00431f00, 0x254)
@@ -229,7 +226,7 @@ t_adv_object_palette_metagroup_window::t_adv_object_palette_metagroup_window(CWn
 		select_group(0);
 	m_metagroup.add_viewer(this);
 
-	int selection = AfxGetApp()->GetProfileInt(k_registry_section, k_registry_entry, 0);
+	int selection = AfxGetApp()->GetProfileInt("adv_object_palette", "metagroup", 0);
 
 	if (m_metagroup.get_group_count() <= selection)
 		selection = 0;
@@ -344,7 +341,7 @@ VA(0x00432ba0, 0x8f)
 void t_adv_object_palette_metagroup_window::on_select_group(NMHDR* header, LRESULT* result)
 {
 	m_tab_ctrl->select(m_tab_ctrl->GetCurSel());
-	AfxGetApp()->WriteProfileInt(k_registry_section, k_registry_entry, m_tab_ctrl->GetCurSel());
+	AfxGetApp()->WriteProfileInt("adv_object_palette", "metagroup", m_tab_ctrl->GetCurSel());
 }
 
 VA(0x00432c30, 0x28)

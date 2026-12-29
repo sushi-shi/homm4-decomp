@@ -53,7 +53,7 @@ namespace
 		return count;
 	}
 
-	class t_description_getter : public t_editor_army_stack_visitor
+	class t_description_getter : private t_editor_army_stack_visitor
 	{
 	public:
 		std::string get_description(t_editor_army_stack const& stack);

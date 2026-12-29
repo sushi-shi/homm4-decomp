@@ -27,6 +27,122 @@
 // fields. The member names are inferred.
 namespace
 {
+	// What the pane and the dialog need to know of each kind of expression.
+	//
+	// Evidence: the default type, the names of the dialogs and those of the types stand in front of
+	// all message maps (0x72d180).
+	template <class t_expression>
+	struct t_expression_traits;
+
+	template <>
+	struct t_expression_traits<t_editor_script_numeric_expression>
+	{
+		typedef t_script_numeric_expression_type t_type;
+
+		enum
+		{
+			k_pane_id = IDD_NUMERIC_EXPRESSION_PANE,
+			k_dialog_id = IDD_CREATE_NUMERIC_EXPRESSION,
+			k_count = k_script_numeric_expression_type_count
+		};
+
+		static t_external_string const& get_name(t_type type);
+
+		static t_type const k_default_type;
+		static char const   k_dialog_name[];
+		static char const   k_pane_name[];
+	};
+
+	t_script_numeric_expression_type const t_expression_traits<t_editor_script_numeric_expression>::k_default_type
+		= k_script_numeric_literal;
+	char const t_expression_traits<t_editor_script_numeric_expression>::k_dialog_name[] = "create_script_numeric_expression";
+	char const t_expression_traits<t_editor_script_numeric_expression>::k_pane_name[] = "script_numeric_expression_pane";
+
+	template <>
+	struct t_expression_traits<t_editor_script_boolean_expression>
+	{
+		typedef t_script_boolean_expression_type t_type;
+
+		enum
+		{
+			k_pane_id = IDD_BOOLEAN_EXPRESSION_PANE,
+			k_dialog_id = IDD_CREATE_BOOLEAN_EXPRESSION,
+			k_count = k_script_boolean_expression_type_count
+		};
+
+		static t_external_string const& get_name(t_type type);
+
+		static t_type const k_default_type;
+		static char const   k_dialog_name[];
+		static char const   k_pane_name[];
+	};
+
+	t_script_boolean_expression_type const t_expression_traits<t_editor_script_boolean_expression>::k_default_type
+		= k_script_boolean_false;
+	char const t_expression_traits<t_editor_script_boolean_expression>::k_dialog_name[] = "create_script_boolean_expression";
+	char const t_expression_traits<t_editor_script_boolean_expression>::k_pane_name[] = "script_boolean_expression_pane";
+
+	t_external_string const* const k_numeric_names[k_script_numeric_expression_type_count] = {
+		&k_script_numeric_creatures_in_army_str,
+		&k_script_numeric_day_str,
+		&k_script_numeric_day_of_week_str,
+		&k_script_numeric_divided_by_str,
+		&k_script_numeric_hero_experience_level_str,
+		&k_script_numeric_hero_skill_mastery_str,
+		&k_script_numeric_literal_str,
+		&k_script_numeric_material_quantity_str,
+		&k_script_numeric_minus_str,
+		&k_script_numeric_month_str,
+		&k_script_numeric_negate_str,
+		&k_script_numeric_player_number_str,
+		&k_script_numeric_plus_str,
+		&k_script_numeric_random_str,
+		&k_script_numeric_remainder_str,
+		&k_script_numeric_times_str,
+		&k_script_numeric_total_creatures_in_army_str,
+		&k_script_numeric_total_heroes_in_army_str,
+		&k_script_numeric_variable_str,
+		&k_script_numeric_week_str,
+		&k_script_numeric_week_of_month_str,
+	};
+
+	t_external_string const* const k_boolean_names[k_script_boolean_expression_type_count] = {
+		&k_script_boolean_and_str,
+		&k_script_boolean_army_has_alignment_str,
+		&k_script_boolean_army_has_hero_str,
+		&k_script_boolean_can_give_skill_str,
+		&k_script_boolean_equals_str,
+		&k_script_boolean_false_str,
+		&k_script_boolean_greater_than_str,
+		&k_script_boolean_greater_than_or_equals_str,
+		&k_script_boolean_has_artifact_str,
+		&k_script_boolean_hero_is_dead_str,
+		&k_script_boolean_hero_is_imprisoned_str,
+		&k_script_boolean_less_than_str,
+		&k_script_boolean_less_than_or_equals_str,
+		&k_script_boolean_not_str,
+		&k_script_boolean_or_str,
+		&k_script_boolean_player_is_alignment_str,
+		&k_script_boolean_player_is_color_str,
+		&k_script_boolean_player_is_computer_str,
+		&k_script_boolean_player_is_eliminated_str,
+		&k_script_boolean_player_is_human_str,
+		&k_script_boolean_player_owns_hero_str,
+		&k_script_boolean_player_owns_town_str,
+		&k_script_boolean_true_str,
+		&k_script_boolean_variable_str,
+	};
+
+	inline t_external_string const& t_expression_traits<t_editor_script_numeric_expression>::get_name(t_type type)
+	{
+		return *k_numeric_names[type];
+	}
+
+	inline t_external_string const& t_expression_traits<t_editor_script_boolean_expression>::get_name(t_type type)
+	{
+		return *k_boolean_names[type];
+	}
+
 	// The dialogs live inside the expression pane. Their controls hold the values until
 	// the parent asks for an expression, at which time the dialog makes a new copy.
 	class t_expression_dialog_base : public CDialog
@@ -658,120 +774,6 @@ namespace
 		CComboBox                         m_name_box;
 		t_variable_name_edit              m_name_edit;
 	}; // SIZE(t_variable_dialog, 0xec)
-
-	template <class t_expression>
-	struct t_expression_traits;
-
-	t_external_string const* const k_numeric_names[k_script_numeric_expression_type_count] = {
-		&k_script_numeric_creatures_in_army_str,
-		&k_script_numeric_day_str,
-		&k_script_numeric_day_of_week_str,
-		&k_script_numeric_divided_by_str,
-		&k_script_numeric_hero_experience_level_str,
-		&k_script_numeric_hero_skill_mastery_str,
-		&k_script_numeric_literal_str,
-		&k_script_numeric_material_quantity_str,
-		&k_script_numeric_minus_str,
-		&k_script_numeric_month_str,
-		&k_script_numeric_negate_str,
-		&k_script_numeric_player_number_str,
-		&k_script_numeric_plus_str,
-		&k_script_numeric_random_str,
-		&k_script_numeric_remainder_str,
-		&k_script_numeric_times_str,
-		&k_script_numeric_total_creatures_in_army_str,
-		&k_script_numeric_total_heroes_in_army_str,
-		&k_script_numeric_variable_str,
-		&k_script_numeric_week_str,
-		&k_script_numeric_week_of_month_str,
-	};
-
-	template <>
-	struct t_expression_traits<t_editor_script_numeric_expression>
-	{
-		typedef t_script_numeric_expression_type t_type;
-
-		enum
-		{
-			k_pane_id = IDD_NUMERIC_EXPRESSION_PANE,
-			k_dialog_id = IDD_CREATE_NUMERIC_EXPRESSION,
-			k_count = k_script_numeric_expression_type_count
-		};
-
-		static t_type default_type()
-		{
-			return k_script_numeric_literal;
-		}
-		static char const* pane_name()
-		{
-			return "script_numeric_expression_pane";
-		}
-		static char const* dialog_name()
-		{
-			return "create_script_numeric_expression";
-		}
-		static t_external_string const& get_name(t_type type)
-		{
-			return *k_numeric_names[type];
-		}
-	};
-
-	t_external_string const* const k_boolean_names[k_script_boolean_expression_type_count] = {
-		&k_script_boolean_and_str,
-		&k_script_boolean_army_has_alignment_str,
-		&k_script_boolean_army_has_hero_str,
-		&k_script_boolean_can_give_skill_str,
-		&k_script_boolean_equals_str,
-		&k_script_boolean_false_str,
-		&k_script_boolean_greater_than_str,
-		&k_script_boolean_greater_than_or_equals_str,
-		&k_script_boolean_has_artifact_str,
-		&k_script_boolean_hero_is_dead_str,
-		&k_script_boolean_hero_is_imprisoned_str,
-		&k_script_boolean_less_than_str,
-		&k_script_boolean_less_than_or_equals_str,
-		&k_script_boolean_not_str,
-		&k_script_boolean_or_str,
-		&k_script_boolean_player_is_alignment_str,
-		&k_script_boolean_player_is_color_str,
-		&k_script_boolean_player_is_computer_str,
-		&k_script_boolean_player_is_eliminated_str,
-		&k_script_boolean_player_is_human_str,
-		&k_script_boolean_player_owns_hero_str,
-		&k_script_boolean_player_owns_town_str,
-		&k_script_boolean_true_str,
-		&k_script_boolean_variable_str,
-	};
-
-	template <>
-	struct t_expression_traits<t_editor_script_boolean_expression>
-	{
-		typedef t_script_boolean_expression_type t_type;
-
-		enum
-		{
-			k_pane_id = IDD_BOOLEAN_EXPRESSION_PANE,
-			k_dialog_id = IDD_CREATE_BOOLEAN_EXPRESSION,
-			k_count = k_script_boolean_expression_type_count
-		};
-
-		static t_type default_type()
-		{
-			return k_script_boolean_false;
-		}
-		static char const* pane_name()
-		{
-			return "script_boolean_expression_pane";
-		}
-		static char const* dialog_name()
-		{
-			return "create_script_boolean_expression";
-		}
-		static t_external_string const& get_name(t_type type)
-		{
-			return *k_boolean_names[type];
-		}
-	};
 
 	template <class t_expression>
 	bool edit_expression(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
@@ -1844,7 +1846,7 @@ namespace
 		void init_alignment_box()
 		{
 			for (t_town_type type = k_town_life; type < k_town_type_count; enum_incr(type))
-				insert_item(m_alignment_box, get_town_type_name(type), type);
+				insert_item(m_alignment_box, get_alignment_name(type), type);
 			select_item(m_alignment_box, m_alignment);
 		}
 
@@ -2289,7 +2291,7 @@ namespace
 
 	public:
 		t_expression_pane(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: m_script_context(script_context), m_context(context), m_expression(NULL), m_type(t_traits::default_type())
+			: m_script_context(script_context), m_context(context), m_expression(NULL), m_type(t_traits::k_default_type)
 		{
 			create(parent);
 		}
@@ -2346,7 +2348,7 @@ namespace
 	private:
 		void create(CWnd* parent)
 		{
-			create_dialog_template(t_traits::k_pane_id, t_traits::pane_name(), m_template);
+			create_dialog_template(t_traits::k_pane_id, t_traits::k_pane_name, m_template);
 			if (!CreateIndirect(m_template.get(), parent))
 				throw t_expression_pane_create_failure();
 		}
@@ -2389,7 +2391,7 @@ namespace
 		                           t_owned_ptr<t_expression>& expression)
 			: m_script_context(script_context), m_context(context), m_expression(expression)
 		{
-			create_dialog_template(t_expression_traits<t_expression>::k_dialog_id, t_expression_traits<t_expression>::dialog_name(), m_template);
+			create_dialog_template(t_expression_traits<t_expression>::k_dialog_id, t_expression_traits<t_expression>::k_dialog_name, m_template);
 			InitModalIndirect(m_template.get(), parent);
 		}
 

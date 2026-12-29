@@ -27,6 +27,9 @@
 #include "owned_ptr.h"
 #include "random_town_building_traits.h"
 #include "resource.h"
+// Evidence: the original has a copy of k_pi in front of the names of the actions (0x727678).
+// Another header may have brought it.
+#include "screen_point.h"
 #include "skill_properties.h"
 #include "spell_properties.h"
 #include "static_vector.h"
@@ -36,6 +39,63 @@
 // of the methods and data members are inferred.
 namespace
 {
+	t_external_string const* const k_action_names[k_script_action_type_count] = {
+		&k_script_action_build_building_str,
+		&k_script_action_change_owner_str,
+		&k_script_action_clear_loss_condition_text_str,
+		&k_script_action_clear_loss_message_str,
+		&k_script_action_clear_victory_condition_text_str,
+		&k_script_action_clear_victory_message_str,
+		&k_script_action_combat_str,
+		&k_script_action_conditional_str,
+		&k_script_action_decrease_cur_spell_points_str,
+		&k_script_action_decrease_damage_str,
+		&k_script_action_decrease_luck_str,
+		&k_script_action_decrease_max_hit_points_str,
+		&k_script_action_decrease_max_spell_points_str,
+		&k_script_action_decrease_morale_str,
+		&k_script_action_decrease_population_str,
+		&k_script_action_decrease_speed_str,
+		&k_script_action_delete_adv_objects_str,
+		&k_script_action_disable_std_victory_condition_str,
+		&k_script_action_display_text_str,
+		&k_script_action_enable_std_victory_condition_str,
+		&k_script_action_give_artifacts_str,
+		&k_script_action_give_creatures_str,
+		&k_script_action_give_materials_str,
+		&k_script_action_give_skill_str,
+		&k_script_action_give_spell_str,
+		&k_script_action_increase_cur_movement_str,
+		&k_script_action_increase_cur_spell_points_str,
+		&k_script_action_increase_damage_str,
+		&k_script_action_increase_experience_str,
+		&k_script_action_increase_experience_level_str,
+		&k_script_action_increase_luck_str,
+		&k_script_action_increase_max_hit_points_str,
+		&k_script_action_increase_max_spell_points_str,
+		&k_script_action_increase_morale_str,
+		&k_script_action_increase_population_str,
+		&k_script_action_increase_skill_str,
+		&k_script_action_increase_speed_str,
+		&k_script_action_no_op_str,
+		&k_script_action_lose_str,
+		&k_script_action_question_str,
+		&k_script_action_remove_script_str,
+		&k_script_action_remove_this_adv_object_str,
+		&k_script_action_sequence_str,
+		&k_script_action_set_boolean_variable_str,
+		&k_script_action_set_loss_condition_text_str,
+		&k_script_action_set_loss_message_str,
+		&k_script_action_set_numeric_variable_str,
+		&k_script_action_set_victory_condition_text_str,
+		&k_script_action_set_victory_message_str,
+		&k_script_action_take_artifacts_str,
+		&k_script_action_take_creatures_str,
+		&k_script_action_take_materials_str,
+		&k_script_action_trigger_event_str,
+		&k_script_action_win_str,
+	};
+
 	// The action itself is made when the containing dialog has accepted its controls.
 	// The context and the containing dialog each restrict which actions are offered.
 	typedef std::bitset<k_script_action_type_count> t_action_set;
@@ -692,11 +752,11 @@ namespace
 
 	// Each row has a raised panel around the action's description. Its height
 	// depends on the number of lines in the text.
-	CSize const k_margin(1, 1);
-	CSize const k_shadow(2, 2);
 	CSize const k_border(1, 1);
+	CSize const k_shadow(2, 2);
+	CSize const k_margin(1, 1);
 
-	class t_sequence_dialog_base : public t_action_dialog, public t_sequence_subaction_listbox_client
+	class t_sequence_dialog_base : public t_action_dialog, private t_sequence_subaction_listbox_client
 	{
 		typedef t_editor_script_sequence_base::t_action_vector t_action_vector;
 
@@ -741,7 +801,7 @@ namespace
 		int   add_action(t_editor_script_action const& action);
 		CSize get_item_size(CDC& dc, std::string const& text);
 		void  draw_panel(CDC& dc, CRect& rect, bool selected, bool focused);
-		void  draw_margin(CDC& dc, CRect& rect);
+		void  draw_border(CDC& dc, CRect& rect);
 		void  draw_shadow(CDC& dc, CRect& rect);
 		void  draw_text(CDC& dc, CRect const& rect, std::string const& text, bool selected);
 		void  init_padding();
@@ -754,7 +814,7 @@ namespace
 		{
 			CRect rect(left, top, right, bottom);
 
-			draw_margin(dc, rect);
+			draw_border(dc, rect);
 			draw_shadow(dc, rect);
 			draw_panel(dc, rect, selected, focused);
 			draw_text(dc, rect, get_item_text(m_list, index), selected);
@@ -844,12 +904,12 @@ namespace
 		CRect rect;
 
 		m_list.GetClientRect(&rect);
-		int width = rect.Width() - 2 * (m_padding.cx + k_margin.cx + k_border.cx) - k_shadow.cx;
+		int width = rect.Width() - 2 * (m_padding.cx + k_border.cx + k_margin.cx) - k_shadow.cx;
 		CRect bounds(0, 0, width, 0);
 
 		dc.DrawText(text.c_str(), text.size(), &bounds, DT_CALCRECT | DT_NOPREFIX | DT_EXPANDTABS | DT_END_ELLIPSIS);
-		return CSize(bounds.Width() + 2 * (m_padding.cx + k_margin.cx + k_border.cx) + k_shadow.cx,
-		             bounds.Height() + 2 * (m_padding.cy + k_margin.cy + k_border.cy) + k_shadow.cy);
+		return CSize(bounds.Width() + 2 * (m_padding.cx + k_border.cx + k_margin.cx) + k_shadow.cx,
+		             bounds.Height() + 2 * (m_padding.cy + k_border.cy + k_margin.cy) + k_shadow.cy);
 	}
 
 	VA(0x0049c1b0, 0x1a1)
@@ -861,7 +921,7 @@ namespace
 		t_dc_selection<CBrush> select_brush(dc, &brush);
 
 		dc.Rectangle(rect.left, rect.top, rect.right, rect.bottom);
-		inset(rect, k_border);
+		inset(rect, k_margin);
 		if (focused)
 		{
 			CRect focus_rect = make_rect(rect);
@@ -872,16 +932,16 @@ namespace
 	}
 
 	VA(0x0049c360, 0x14e)
-	void t_sequence_dialog_base::draw_margin(CDC& dc, CRect& rect)
+	void t_sequence_dialog_base::draw_border(CDC& dc, CRect& rect)
 	{
 		t_dc_selection<CBrush> brush(dc, &m_background);
 
-		dc.PatBlt(rect.left, rect.top, rect.Width(), k_margin.cy, PATCOPY);
-		dc.PatBlt(rect.left, rect.bottom - k_margin.cy, rect.Width(), k_margin.cy, PATCOPY);
-		dc.PatBlt(rect.left, rect.top + k_margin.cy, k_margin.cx, rect.Height() - 2 * k_margin.cy, PATCOPY);
-		dc.PatBlt(rect.right - k_margin.cx, rect.top + k_margin.cy, k_margin.cx,
-		          rect.Height() - 2 * k_margin.cy, PATCOPY);
-		inset(rect, k_margin);
+		dc.PatBlt(rect.left, rect.top, rect.Width(), k_border.cy, PATCOPY);
+		dc.PatBlt(rect.left, rect.bottom - k_border.cy, rect.Width(), k_border.cy, PATCOPY);
+		dc.PatBlt(rect.left, rect.top + k_border.cy, k_border.cx, rect.Height() - 2 * k_border.cy, PATCOPY);
+		dc.PatBlt(rect.right - k_border.cx, rect.top + k_border.cy, k_border.cx,
+		          rect.Height() - 2 * k_border.cy, PATCOPY);
+		inset(rect, k_border);
 		dc.PatBlt(rect.left, rect.bottom - k_shadow.cy, k_shadow.cx, k_shadow.cy, PATCOPY);
 		dc.PatBlt(rect.right - k_shadow.cx, rect.top, k_shadow.cx, k_shadow.cy, PATCOPY);
 	}
@@ -1657,22 +1717,6 @@ namespace
 		return std::auto_ptr<t_editor_script_action>(new t_editor_script_increase_experience_level(get_target(), get_adjustment()));
 	}
 
-	struct t_material_control_ids
-	{
-		int edit;
-		int spin;
-	};
-
-	t_material_control_ids const k_material_ids[k_material_count] = {
-		{IDC_SCRIPT_GOLD, IDC_SCRIPT_GOLD_SPIN},
-		{IDC_SCRIPT_WOOD, IDC_SCRIPT_WOOD_SPIN},
-		{IDC_SCRIPT_ORE, IDC_SCRIPT_ORE_SPIN},
-		{IDC_SCRIPT_CRYSTAL, IDC_SCRIPT_CRYSTAL_SPIN},
-		{IDC_SCRIPT_SULFUR, IDC_SCRIPT_SULFUR_SPIN},
-		{IDC_SCRIPT_MERCURY, IDC_SCRIPT_MERCURY_SPIN},
-		{IDC_SCRIPT_GEMS, IDC_SCRIPT_GEMS_SPIN},
-	};
-
 	class t_material_action_dialog_base : public t_targeted_action_dialog<t_script_player_target>
 	{
 		typedef t_targeted_action_dialog<t_script_player_target> t_base;
@@ -1724,6 +1768,22 @@ namespace
 		ON_EN_KILLFOCUS(IDC_SCRIPT_SULFUR, on_kill_focus_sulfur)
 		ON_EN_KILLFOCUS(IDC_SCRIPT_WOOD, on_kill_focus_wood)
 	END_MESSAGE_MAP()
+
+	struct t_material_control_ids
+	{
+		int edit;
+		int spin;
+	};
+
+	t_material_control_ids const k_material_ids[k_material_count] = {
+		{IDC_SCRIPT_GOLD, IDC_SCRIPT_GOLD_SPIN},
+		{IDC_SCRIPT_WOOD, IDC_SCRIPT_WOOD_SPIN},
+		{IDC_SCRIPT_ORE, IDC_SCRIPT_ORE_SPIN},
+		{IDC_SCRIPT_CRYSTAL, IDC_SCRIPT_CRYSTAL_SPIN},
+		{IDC_SCRIPT_SULFUR, IDC_SCRIPT_SULFUR_SPIN},
+		{IDC_SCRIPT_MERCURY, IDC_SCRIPT_MERCURY_SPIN},
+		{IDC_SCRIPT_GEMS, IDC_SCRIPT_GEMS_SPIN},
+	};
 
 	VA(0x0049e6d0, 0x1d)
 	void t_material_action_dialog_base::on_kill_focus_crystal()
@@ -3283,63 +3343,6 @@ namespace
 
 		return get_dialog_factory(type).create(parent, script_context, context, action);
 	}
-
-	t_external_string const* const k_action_names[k_script_action_type_count] = {
-		&k_script_action_build_building_str,
-		&k_script_action_change_owner_str,
-		&k_script_action_clear_loss_condition_text_str,
-		&k_script_action_clear_loss_message_str,
-		&k_script_action_clear_victory_condition_text_str,
-		&k_script_action_clear_victory_message_str,
-		&k_script_action_combat_str,
-		&k_script_action_conditional_str,
-		&k_script_action_decrease_cur_spell_points_str,
-		&k_script_action_decrease_damage_str,
-		&k_script_action_decrease_luck_str,
-		&k_script_action_decrease_max_hit_points_str,
-		&k_script_action_decrease_max_spell_points_str,
-		&k_script_action_decrease_morale_str,
-		&k_script_action_decrease_population_str,
-		&k_script_action_decrease_speed_str,
-		&k_script_action_delete_adv_objects_str,
-		&k_script_action_disable_std_victory_condition_str,
-		&k_script_action_display_text_str,
-		&k_script_action_enable_std_victory_condition_str,
-		&k_script_action_give_artifacts_str,
-		&k_script_action_give_creatures_str,
-		&k_script_action_give_materials_str,
-		&k_script_action_give_skill_str,
-		&k_script_action_give_spell_str,
-		&k_script_action_increase_cur_movement_str,
-		&k_script_action_increase_cur_spell_points_str,
-		&k_script_action_increase_damage_str,
-		&k_script_action_increase_experience_str,
-		&k_script_action_increase_experience_level_str,
-		&k_script_action_increase_luck_str,
-		&k_script_action_increase_max_hit_points_str,
-		&k_script_action_increase_max_spell_points_str,
-		&k_script_action_increase_morale_str,
-		&k_script_action_increase_population_str,
-		&k_script_action_increase_skill_str,
-		&k_script_action_increase_speed_str,
-		&k_script_action_no_op_str,
-		&k_script_action_lose_str,
-		&k_script_action_question_str,
-		&k_script_action_remove_script_str,
-		&k_script_action_remove_this_adv_object_str,
-		&k_script_action_sequence_str,
-		&k_script_action_set_boolean_variable_str,
-		&k_script_action_set_loss_condition_text_str,
-		&k_script_action_set_loss_message_str,
-		&k_script_action_set_numeric_variable_str,
-		&k_script_action_set_victory_condition_text_str,
-		&k_script_action_set_victory_message_str,
-		&k_script_action_take_artifacts_str,
-		&k_script_action_take_creatures_str,
-		&k_script_action_take_materials_str,
-		&k_script_action_trigger_event_str,
-		&k_script_action_win_str,
-	};
 
 	class t_action_pane : public t_script_action_pane
 	{

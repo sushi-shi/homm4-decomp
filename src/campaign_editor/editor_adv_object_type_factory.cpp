@@ -131,7 +131,9 @@ t_type_entry& add_type(t_adv_object_type type, t_abstract_editor_adv_object_type
 }
 
 // The factory of all types that have no class of their own.
-static t_abstract_editor_adv_object_type_factory const& get_default_factory()
+//
+// Evidence: its variables stand behind those of all units (0x85aa30), so it is inline.
+inline t_abstract_editor_adv_object_type_factory const& get_default_factory()
 {
 	static t_editor_adv_object_type_factory<t_editor_stationary_adv_object> factory;
 

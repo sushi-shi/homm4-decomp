@@ -14,10 +14,10 @@
 #include <memory>
 #include <string>
 
-#include "editor_adv_object.h"
 #include "owned_ptr.h"
 
 class t_adv_object_palette;
+class t_editor_adv_object;
 
 // Learns what happens to a palette.
 class t_adv_object_palette_viewer

@@ -25,9 +25,12 @@ namespace
 
 int const k_mini_map_size = 150;
 
-class t_mini_map_inner_window : public CWnd, public t_campaign_doc_body_viewer, public t_mini_map_renderer_client
+class t_mini_map_inner_window : public CWnd, private t_campaign_doc_body_viewer, private t_mini_map_renderer_client
 {
 public:
+	static DWORD const k_style;
+	static DWORD const k_extended_style;
+
 	t_mini_map_inner_window(t_mini_map_window& window, t_mini_map_window_client& client);
 	virtual ~t_mini_map_inner_window();
 
@@ -149,13 +152,17 @@ BEGIN_MESSAGE_MAP(t_mini_map_inner_window, CWnd)
 	ON_WM_CAPTURECHANGED()
 END_MESSAGE_MAP()
 
+// Evidence: both values stand between the two message maps (0x7481c8), where no code reads them.
+DWORD const t_mini_map_inner_window::k_style = WS_CHILD | WS_VISIBLE;
+DWORD const t_mini_map_inner_window::k_extended_style = WS_EX_CLIENTEDGE;
+
 VA(0x005fe7f0, 0x1a1)
 t_mini_map_inner_window::t_mini_map_inner_window(t_mini_map_window& window, t_mini_map_window_client& client)
 	: m_window(window), m_client(client), m_document(NULL), m_map_id(-1), m_adventure_map(NULL), m_is_dragging(false)
 {
 	static CString const s_class_name = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
 
-	if (!CreateEx(WS_EX_CLIENTEDGE, s_class_name, NULL, WS_CHILD | WS_VISIBLE, CRect(0, 0, 0, 0), &m_window, 0))
+	if (!CreateEx(k_extended_style, s_class_name, NULL, k_style, CRect(0, 0, 0, 0), &m_window, 0))
 		throw t_constructor_failure<t_mini_map_inner_window>();
 }
 
@@ -466,7 +473,7 @@ static CSize get_window_size()
 {
 	CRect rect(0, 0, k_mini_map_size, k_mini_map_size);
 
-	AdjustWindowRectEx(&rect, WS_CHILD | WS_VISIBLE, FALSE, WS_EX_CLIENTEDGE);
+	AdjustWindowRectEx(&rect, t_mini_map_inner_window::k_style, FALSE, t_mini_map_inner_window::k_extended_style);
 	return rect.Size();
 }
 

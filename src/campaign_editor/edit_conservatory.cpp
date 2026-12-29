@@ -387,7 +387,7 @@ VA(0x00518a60, 0xab)
 void t_spells_pane::fill_alignment_box()
 {
 	for (t_town_type alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
-		insert_item(m_alignment_box, get_town_type_name(alignment), alignment);
+		insert_item(m_alignment_box, get_alignment_name(alignment), alignment);
 	m_alignment_box.SetCurSel(0);
 }
 

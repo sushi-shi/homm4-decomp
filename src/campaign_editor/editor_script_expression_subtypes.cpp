@@ -27,7 +27,7 @@
 namespace
 {
 	template <t_script_numeric_expression_type t_type>
-	class t_numeric_expression_subtype_factory : public t_editor_script_numeric_expression_factory
+	class t_numeric_expression_subtype_factory : private t_editor_script_numeric_expression_factory
 	{
 	public:
 		t_numeric_expression_subtype_factory()
@@ -62,7 +62,7 @@ namespace
 	t_numeric_expression_subtype_factory<k_script_numeric_creatures_in_army> g_numeric_factories;
 
 	template <t_script_boolean_expression_type t_type>
-	class t_boolean_expression_subtype_factory : public t_editor_script_boolean_expression_factory
+	class t_boolean_expression_subtype_factory : private t_editor_script_boolean_expression_factory
 	{
 	public:
 		t_boolean_expression_subtype_factory()
@@ -336,7 +336,7 @@ std::string get_description(
 {
 	return replace_keywords(k_script_player_is_alignment_description_fmt_str,
 	                        "%player", get_target_name(expression.get_target()),
-	                        "%town_type", get_town_type_name(expression.get_alignment()));
+	                        "%alignment", get_alignment_name(expression.get_alignment()));
 }
 
 VA(0x005aa350, 0x203)
@@ -397,7 +397,7 @@ std::string get_description(
 {
 	return replace_keywords(k_script_army_has_alignment_description_fmt_str,
 	                        "%target", get_target_name(expression.get_target()),
-	                        "%town_type", get_town_type_name(expression.get_alignment()));
+	                        "%alignment", get_alignment_name(expression.get_alignment()));
 }
 
 VA(0x005aafa0, 0x1d0)

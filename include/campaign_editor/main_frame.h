@@ -42,15 +42,15 @@ UINT const k_message_map_deactivated = WM_APP + 3;
 UINT const k_message_palette_deactivated = WM_APP + 4;
 
 class t_main_frame : public SECWorkbook,
-					 public t_campaign_view_client,
-					 public t_map_window_static_state_viewer,
-					 public t_mini_map_window_client,
-					 public t_eraser_tool_options_dialog_client,
-					 public t_terrain_tool_options_dialog_client,
-					 public t_road_tool_options_dialog_client,
-					 public t_rock_terrain_tool_options_dialog_client,
-					 public t_elevation_tool_options_dialog_client,
-					 public t_campaign_doc_body_viewer
+					 private t_campaign_view_client,
+					 private t_map_window_static_state_viewer,
+					 private t_mini_map_window_client,
+					 private t_eraser_tool_options_dialog_client,
+					 private t_terrain_tool_options_dialog_client,
+					 private t_road_tool_options_dialog_client,
+					 private t_rock_terrain_tool_options_dialog_client,
+					 private t_elevation_tool_options_dialog_client,
+					 private t_campaign_doc_body_viewer
 {
 public:
 	t_main_frame(UINT id, std::string const& directory); // throw( t_constructor_failure<t_main_frame> )

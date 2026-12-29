@@ -1436,7 +1436,7 @@ namespace
 	VA(0x00525770, 0x172)
 	void t_skills_page::show_mastery_menu(CPoint position)
 	{
-		static t_external_string const* const k_names[k_skill_mastery_count] = {
+		static t_external_string const* k_names[k_skill_mastery_count] = {
 			&k_basic_edit_hero_str,
 			&k_advanced_edit_hero_str,
 			&k_expert_edit_hero_str,
@@ -1833,7 +1833,7 @@ namespace
 		CPropertyPage::OnDestroy();
 	}
 
-	class t_hero_sheet : public CPropertySheet, public t_general_page_client, public t_skills_page_client
+	class t_hero_sheet : public CPropertySheet, private t_general_page_client, private t_skills_page_client
 	{
 	public:
 		t_hero_sheet(CWnd* parent, t_editor_hero& hero, t_edit_script_context_info const& context, std::string const& title);

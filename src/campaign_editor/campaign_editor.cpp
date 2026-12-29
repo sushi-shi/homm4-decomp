@@ -33,7 +33,7 @@
 #include "resource_directory.h"
 #include "string_table.h"
 
-t_campaign_editor_app theApp;
+t_campaign_editor_app g_app;
 
 namespace
 {

@@ -94,7 +94,7 @@ namespace
 		if (is_blank(name))
 		{
 			sheet.SetActivePage(this);
-			MessageBox(k_campaign_error_no_name_str.c_str(), NULL, MB_ICONERROR);
+			MessageBox(k_error_campaign_no_name_str.c_str(), NULL, MB_ICONERROR);
 			m_name_edit.SetFocus();
 			return false;
 		}
@@ -112,7 +112,7 @@ namespace
 			if (m_hWnd != NULL && m_carryin_button.GetCheck() != BST_UNCHECKED && m_carryin_campaigns.empty())
 			{
 				sheet.SetActivePage(this);
-				MessageBox(k_campaign_error_no_carryin_names_str.c_str(), NULL, MB_ICONERROR);
+				MessageBox(k_error_campaign_no_carryin_names_str.c_str(), NULL, MB_ICONERROR);
 				m_new_button.SetFocus();
 				return false;
 			}
@@ -677,7 +677,7 @@ namespace
 		if (is_blank(text))
 		{
 			sheet.SetActivePage(this);
-			MessageBox(k_campaign_error_no_choice_text_str.c_str(), NULL, MB_ICONERROR);
+			MessageBox(k_error_campaign_no_choice_text_str.c_str(), NULL, MB_ICONERROR);
 			m_text_edit.SetFocus();
 			return false;
 		}
@@ -688,7 +688,7 @@ namespace
 		{
 			sheet.SetActivePage(this);
 
-			std::string message = replace_keywords(k_campaign_error_max_human_positions_range_str, "%max",
+			std::string message = replace_keywords(k_error_campaign_max_human_positions_range_str, "%max",
 			                                       format_string("%d", k_max_players));
 
 			MessageBox(message.c_str(), NULL, MB_ICONERROR);
@@ -708,7 +708,7 @@ namespace
 				{
 					sheet.SetActivePage(this);
 					select_item(m_player_box, color);
-					MessageBox(k_campaign_error_no_choice_portrait_str.c_str(), NULL, MB_ICONERROR);
+					MessageBox(k_error_campaign_no_choice_portrait_str.c_str(), NULL, MB_ICONERROR);
 					m_portrait_spin.SetFocus();
 					return false;
 				}
@@ -717,14 +717,14 @@ namespace
 		if (count < k_minimum_choice_count)
 		{
 			sheet.SetActivePage(this);
-			MessageBox(k_campaign_error_not_enough_choices_str.c_str(), NULL, MB_ICONERROR);
+			MessageBox(k_error_campaign_not_enough_choices_str.c_str(), NULL, MB_ICONERROR);
 			m_player_box.SetFocus();
 			return false;
 		}
 		if (count < maximum_count)
 		{
 			sheet.SetActivePage(this);
-			MessageBox(k_campaign_error_max_less_than_choices_str.c_str(), NULL, MB_ICONERROR);
+			MessageBox(k_error_campaign_max_less_than_choices_str.c_str(), NULL, MB_ICONERROR);
 			m_player_box.SetFocus();
 			return false;
 		}

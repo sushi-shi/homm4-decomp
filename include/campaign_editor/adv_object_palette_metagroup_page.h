@@ -46,8 +46,8 @@ protected:
 }; // SIZE(t_adv_object_palette_group_listbox_client, 0x4)
 
 class t_adv_object_palette_metagroup_page : public CPropertyPage,
-                                            public t_adv_object_palette_listbox_client,
-                                            public t_adv_object_palette_group_listbox_client
+                                            private t_adv_object_palette_listbox_client,
+                                            private t_adv_object_palette_group_listbox_client
 {
 public:
 	// The handler reads the palettes of the program again.

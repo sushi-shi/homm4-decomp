@@ -92,7 +92,7 @@ namespace map_window_details
 	}; // SIZE(t_drop_target, 0x38)
 
 	// One map with all windows that show it.
-	class t_internal_map_data : public t_campaign_doc_body_viewer
+	class t_internal_map_data : private t_campaign_doc_body_viewer
 	{
 	public:
 		t_internal_map_data(t_campaign_doc_body& doc_body, int map_id);
@@ -2224,7 +2224,7 @@ void map_window_details::t_internal_map_data::set_drop_pos(std::auto_ptr<t_level
 	m_drop_pos = pos;
 }
 
-inline void t_map_window::t_impl::on_mouse_left()
+void t_map_window::t_impl::on_mouse_left()
 {
 	m_is_mouse_inside = false;
 	suspend_idle_processing();

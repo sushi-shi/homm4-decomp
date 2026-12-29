@@ -11,12 +11,13 @@
 #include <memory>
 #include <streambuf>
 
-#include "abstract_bitmap.h"
 #include "handler.h"
 #include "owned_ptr.h"
-#include "screen_point.h"
 
 class t_editor_adv_object;
+struct t_screen_point;
+template <class t_pixel>
+class t_abstract_bitmap;
 
 // The size of the pictures in the lists of the editor.
 extern t_screen_point const k_adv_object_thumbnail_size;

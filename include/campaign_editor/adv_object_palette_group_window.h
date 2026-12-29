@@ -15,7 +15,7 @@
 class t_adv_object_palette_window;
 class t_editor_adv_object;
 
-class t_adv_object_palette_group_window : public SECShortcutBar, public t_adv_object_palette_group_viewer
+class t_adv_object_palette_group_window : public SECShortcutBar, private t_adv_object_palette_group_viewer
 {
 public:
 	t_adv_object_palette_group_window(CWnd* parent, t_adv_object_palette_group& group);

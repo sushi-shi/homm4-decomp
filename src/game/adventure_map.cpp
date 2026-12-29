@@ -3464,7 +3464,8 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_type const* arti
 	return artifacts[i];
 }
 
-// Evidence: the debug build does not test the expansion.
+// Evidence: the debug build does not test the expansion. Its distances from call to call ask for the
+// copy of the count.
 VA(0x004d9c30, 0x2b4)
 t_artifact_type t_adventure_map::get_random_potion()
 {
@@ -3509,7 +3510,9 @@ t_artifact_type t_adventure_map::get_random_potion()
 		}
 	}
 
-	int index = random(count);
+	int index = count;
+
+	index = random(index);
 
 	for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 	{

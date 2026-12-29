@@ -6,11 +6,13 @@ would: could we have written this in 2002? It finds what no search knows, such a
 says more than the code does, or a comment that the code contradicts.
 
 ```sh
-homm4 debt --unread        # the files that nobody has read whole yet, and how many are done
+homm4 debt --unread        # the files that nobody has read whole as they are now, and how many are done
+homm4 debt --read FILE...  # after reading them again: their rows get the hash of the present text
 ```
 
-**All files have been read whole**, 643 sources and 796 headers, from 25 to 27 December 2026. A file that is added counts as unread
-until it has its row.
+**All files have been read whole once**, 643 sources and 796 headers, from 25 to 27 December 2026. A file that is added counts as unread
+until it has its row, and one that changed since it was read counts as unread again. That holds for 900 files, 517 of them changed
+by the pass that wrote `NULL` for null pointers; the [second round](audit.md#the-second-round) reads them again.
 
 ## How a file is read
 
@@ -19,7 +21,7 @@ decides first: 10,486 of 12,986 functions have its size and all its calls at the
 what is left to judge is names, constants and comments. The others get the full look.
 
 - [config/reviews/files.tsv](../../config/reviews/files.tsv) has a row for each file that was read: its functions, how many
-  changed, and in a few words what is left. A file gets its row only when all of it was read.
+  changed, in a few words what is left, and the hash of its text. A file gets its row, or a new hash, only when all of it was read.
 - A verdict other than "natural" stands with its reason beside the function in `config/inlines/read`
   (`homm4 sema inlines FUNCTION --read --note "..."`).
 - What stays open, and why, goes into the table below.

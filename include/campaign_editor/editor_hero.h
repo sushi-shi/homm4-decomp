@@ -42,8 +42,8 @@ int const k_maximum_hero_bonus = 99;
 //
 // Evidence: the game has the same enumeration in hero.h, but this header does not read that one:
 // five units with it have no copy of k_pi, which hero.h brings, and three of them use the
-// values. No unit of the editor reads hero.h. In a header that the game reads, too, import_text
-// at 0x54be90 is not exact.
+// values. No unit of the editor reads hero.h. In a header that the game reads, too, it changes
+// import_text at 0x54be90.
 enum t_gender
 {
 	k_gender_unknown = -1, // until the map is ready

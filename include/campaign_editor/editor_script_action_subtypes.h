@@ -375,13 +375,13 @@ public:
 	t_editor_script_sequence_base(t_action_vector const& actions);
 	t_editor_script_sequence_base(t_editor_script_sequence_base const& other);
 
-	t_editor_script_action const& get_action(int index) const
+	t_editor_script_action const& get_subaction(int index) const
 	{
-		return *m_actions[index];
+		return *m_subactions[index];
 	}
-	int get_action_count() const
+	int get_subaction_count() const
 	{
-		return m_actions.size();
+		return m_subactions.size();
 	}
 
 protected:
@@ -391,7 +391,7 @@ protected:
 	bool read(std::streambuf& stream, int version);
 	bool write(std::streambuf& stream) const;
 
-	t_action_vector m_actions;
+	t_action_vector m_subactions;
 }; // SIZE(t_editor_script_sequence_base, 0x10)
 
 bool        operator==(t_editor_script_sequence_base const& left, t_editor_script_sequence_base const& right);
@@ -1433,27 +1433,27 @@ std::string get_description(t_editor_script_change_owner const& action,
 class t_editor_script_change_owner : public t_editor_script_action_subtype_base<k_script_change_owner>
 {
 public:
-	t_editor_script_change_owner(t_player_color owner)
-		: m_owner(owner)
+	t_editor_script_change_owner(t_player_color owner_color)
+		: m_owner_color(owner_color)
 	{
 	}
 	t_editor_script_change_owner(std::streambuf& stream, int version);
 
-	t_player_color get_owner() const
+	t_player_color get_owner_color() const
 	{
-		return m_owner;
+		return m_owner_color;
 	}
 
 protected:
 	virtual bool write_data(std::streambuf& stream) const;
 
 private:
-	t_player_color m_owner;
+	t_player_color m_owner_color;
 }; // SIZE(t_editor_script_change_owner, 0x8)
 
 inline bool operator==(t_editor_script_change_owner const& left, t_editor_script_change_owner const& right)
 {
-	return left.get_owner() == right.get_owner();
+	return left.get_owner_color() == right.get_owner_color();
 }
 
 template <>

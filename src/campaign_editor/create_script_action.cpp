@@ -905,16 +905,16 @@ namespace
 		                       t_action_set const& allowed, t_editor_script_sequence_base const& action)
 			: m_script_context(script_context), m_context(context), m_allowed(allowed), m_padding(0, 0), m_list(*this)
 		{
-			int count = action.get_action_count();
+			int count = action.get_subaction_count();
 
-			m_actions.reserve(count);
+			m_subactions.reserve(count);
 			for (int i = 0; i < count; ++i)
-				m_actions.push_back(action.get_action(i).clone());
+				m_subactions.push_back(action.get_subaction(i).clone());
 		}
 
-		t_action_vector const& get_actions() const
+		t_action_vector const& get_subactions() const
 		{
-			return m_actions;
+			return m_subactions;
 		}
 		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
@@ -969,7 +969,7 @@ namespace
 		t_script_context                  m_script_context;
 		t_edit_script_context_info const& m_context;
 		t_action_set const&               m_allowed;
-		t_action_vector                   m_actions;
+		t_action_vector                   m_subactions;
 		CSize                             m_padding;
 		t_sequence_subaction_listbox      m_list;
 		CBrush                            m_background;
@@ -1024,9 +1024,9 @@ namespace
 	// this loop is one call there.
 	void t_sequence_dialog_base::init_actions()
 	{
-		t_action_vector::iterator const end = m_actions.end();
+		t_action_vector::iterator const end = m_subactions.end();
 
-		for (t_action_vector::iterator i = m_actions.begin(); i != end; ++i)
+		for (t_action_vector::iterator i = m_subactions.begin(); i != end; ++i)
 			add_action(**i);
 	}
 
@@ -1147,13 +1147,13 @@ namespace
 		m_list.DeleteString(destination > source ? source : source + 1);
 		m_list.SetCurSel(destination);
 
-		t_shared_ptr<t_editor_script_action> action = m_actions[source];
+		t_shared_ptr<t_editor_script_action> action = m_subactions[source];
 
 		if (source < destination)
 		{
 			do
 			{
-				m_actions[source] = m_actions[source + 1];
+				m_subactions[source] = m_subactions[source + 1];
 				++source;
 			} while (source < destination);
 		}
@@ -1161,11 +1161,11 @@ namespace
 		{
 			do
 			{
-				m_actions[source] = m_actions[source - 1];
+				m_subactions[source] = m_subactions[source - 1];
 				--source;
 			} while (source > destination);
 		}
-		m_actions[destination] = action;
+		m_subactions[destination] = action;
 	}
 
 	VA(0x0049ca10, 0x27)
@@ -1179,7 +1179,7 @@ namespace
 	void t_sequence_dialog_base::on_edit_clicked()
 	{
 		int index = m_list.GetCurSel();
-		t_owned_ptr<t_editor_script_action> action(m_actions[index].release());
+		t_owned_ptr<t_editor_script_action> action(m_subactions[index].release());
 		bool changed;
 
 		try
@@ -1188,13 +1188,13 @@ namespace
 		}
 		catch (...)
 		{
-			m_actions[index] = action.release();
+			m_subactions[index] = action.release();
 			throw;
 		}
-		m_actions[index] = action.release();
+		m_subactions[index] = action.release();
 		if (changed)
 		{
-			insert_action(index + 1, *m_actions[index]);
+			insert_action(index + 1, *m_subactions[index]);
 			m_list.DeleteString(index);
 			m_list.SetCurSel(index);
 		}
@@ -1208,7 +1208,7 @@ namespace
 
 		if (action.get() != NULL)
 		{
-			m_actions.push_back(action);
+			m_subactions.push_back(action);
 			try
 			{
 				m_list.SetCurSel(add_action(*action));
@@ -1216,7 +1216,7 @@ namespace
 			}
 			catch (...)
 			{
-				m_actions.pop_back();
+				m_subactions.pop_back();
 				throw;
 			}
 		}
@@ -1228,7 +1228,7 @@ namespace
 		int index = m_list.GetCurSel();
 
 		m_list.DeleteString(index);
-		m_actions.erase(m_actions.begin() + index);
+		m_subactions.erase(m_subactions.begin() + index);
 		int count = m_list.GetCount();
 
 		if (count > 0)
@@ -1355,7 +1355,7 @@ namespace
 	VA(0x0049d5d0, 0x80)
 	std::auto_ptr<t_editor_script_action> t_sequence_dialog::get_action() const
 	{
-		return std::auto_ptr<t_editor_script_action>(new t_editor_script_sequence(get_actions()));
+		return std::auto_ptr<t_editor_script_action>(new t_editor_script_sequence(get_subactions()));
 	}
 
 	class t_display_text_dialog : public t_sequence_dialog_base
@@ -1442,7 +1442,7 @@ namespace
 	VA(0x0049d7e0, 0x73)
 	std::auto_ptr<t_editor_script_action> t_display_text_dialog::get_action() const
 	{
-		return std::auto_ptr<t_editor_script_action>(new t_editor_script_display_text(m_text, get_actions()));
+		return std::auto_ptr<t_editor_script_action>(new t_editor_script_display_text(m_text, get_subactions()));
 	}
 
 	VA(0x0049d860, 0x131)
@@ -2281,7 +2281,7 @@ namespace
 	t_change_owner_dialog::t_change_owner_dialog(CWnd* parent, t_script_context script_context,
 	                                             t_edit_script_context_info const& context,
 	                                             t_editor_script_change_owner const& action)
-		: m_owner(action.get_owner())
+		: m_owner(action.get_owner_color())
 	{
 		create(IDD_SCRIPT_CHANGE_OWNER, "script_change_owner", parent);
 	}

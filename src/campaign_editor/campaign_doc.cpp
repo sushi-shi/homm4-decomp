@@ -102,8 +102,8 @@ namespace
 		{
 		}
 
-		virtual void add_boolean_variable_name(std::string const& name) const;
-		virtual void add_numeric_variable_name(std::string const& name) const;
+		virtual void                     add_boolean_variable_name(std::string const& name) const;
+		virtual void                     add_numeric_variable_name(std::string const& name) const;
 		virtual t_editor_name_set const& get_boolean_variable_names() const;
 		virtual t_editor_name_set const& get_campaign_hero_names() const;
 		virtual t_editor_name_set const& get_deletion_marker_names() const;
@@ -111,15 +111,9 @@ namespace
 		virtual t_editor_name_set const& get_numeric_variable_names() const;
 		virtual t_editor_name_set const& get_placed_event_names() const;
 		virtual t_editor_name_set const& get_town_names() const;
+		virtual t_town_type              get_town_type() const;
 		virtual t_editor_name_set const& get_triggerable_event_names() const;
-		virtual t_town_type get_town_type() const
-		{
-			return k_town_none;
-		}
-		virtual bool has_players() const
-		{
-			return true;
-		}
+		virtual bool                     has_players() const;
 
 	private:
 		t_editor_adventure_map const& get_map() const
@@ -215,10 +209,20 @@ namespace
 		return get_map().get_town_names();
 	}
 
+	t_town_type t_internal_edit_context::get_town_type() const
+	{
+		return k_town_none;
+	}
+
 	VA(0x00461d10, 0x15)
 	t_editor_name_set const& t_internal_edit_context::get_triggerable_event_names() const
 	{
 		return get_map().get_triggerable_event_names();
+	}
+
+	bool t_internal_edit_context::has_players() const
+	{
+		return true;
 	}
 
 	class t_file_io_failure : public CException
@@ -2244,7 +2248,10 @@ namespace
 		class t_action : private t_uncopyable
 		{
 		public:
-			virtual ~t_action();
+			VA(0x00468340, 0x7)
+			virtual ~t_action()
+			{
+			}
 			virtual std::auto_ptr<t_action> get_inverse(t_multi_scenario_body_impl& impl) const = 0;
 			virtual void perform(t_multi_scenario_body_impl& impl) const = 0;
 		};
@@ -2433,11 +2440,6 @@ namespace
 		unsigned                                              m_saved;
 		t_vector_set<t_multi_scenario_campaign_doc_body_viewer*> m_viewers;
 	}; // SIZE(t_multi_scenario_body_impl, 0x50)
-
-	VA(0x00468340, 0x7)
-	t_multi_scenario_body_impl::t_action::~t_action()
-	{
-	}
 
 	VA(0x004683e0, 0x61)
 	std::auto_ptr<t_multi_scenario_body_impl::t_action>

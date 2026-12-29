@@ -91,6 +91,26 @@ namespace
 	};
 }
 
+VA(0x00563d20, 0xd)
+void t_editor_artifact_visitor::visit(t_editor_simple_artifact& artifact)
+{
+	visit(static_cast<t_editor_simple_artifact const&>(artifact));
+}
+
+void t_editor_artifact_visitor::visit(t_editor_simple_artifact const& artifact)
+{
+}
+
+VA(0x00563d30, 0xc)
+void t_editor_artifact_visitor::visit(t_editor_spell_artifact& artifact)
+{
+	visit(static_cast<t_editor_spell_artifact const&>(artifact));
+}
+
+void t_editor_artifact_visitor::visit(t_editor_spell_artifact const& artifact)
+{
+}
+
 void t_editor_simple_artifact::accept(t_editor_artifact_visitor& visitor)
 {
 	visitor.visit(*this);

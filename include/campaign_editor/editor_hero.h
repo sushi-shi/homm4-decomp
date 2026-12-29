@@ -15,7 +15,6 @@
 #include "artifact_type.h"
 #include "editor_abstract_scriptable_hero.h"
 #include "editor_army_stack.h"
-#include "editor_army_stack_visitor.h"
 #include "editor_artifact.h"
 #include "hero.h"
 #include "hero_class.h"
@@ -59,14 +58,8 @@ public:
 	t_editor_hero(std::streambuf& stream); // throws t_constructor_failure<t_editor_hero>
 	t_editor_hero(t_editor_hero const& other);
 
-	virtual void accept(t_editor_army_stack_visitor& visitor)
-	{
-		visitor.visit(*this);
-	}
-	virtual void accept(t_editor_army_stack_visitor& visitor) const
-	{
-		visitor.visit(*this);
-	}
+	virtual void                               accept(t_editor_army_stack_visitor& visitor);
+	virtual void                               accept(t_editor_army_stack_visitor& visitor) const;
 	virtual std::auto_ptr<t_editor_army_stack> clone() const;
 	virtual void                               export_text(std::ostream& stream) const;
 	virtual t_editor_hero_events&              get_events();

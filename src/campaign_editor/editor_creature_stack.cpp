@@ -2,9 +2,20 @@
 
 #include "editor_creature_stack.h"
 
+#include "editor_army_stack_visitor.h"
 #include "streambuf_operators.h"
 
 static int const k_file_version = 1; // 0 had no artifacts
+
+void t_editor_creature_stack::accept(t_editor_army_stack_visitor& visitor)
+{
+	visitor.visit(*this);
+}
+
+void t_editor_creature_stack::accept(t_editor_army_stack_visitor& visitor) const
+{
+	visitor.visit(*this);
+}
 
 VA(0x00576490, 0x7d)
 std::auto_ptr<t_editor_army_stack> t_editor_creature_stack::clone() const

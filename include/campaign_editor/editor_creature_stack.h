@@ -6,7 +6,6 @@
 
 #include "creature_type.h"
 #include "editor_army_stack.h"
-#include "editor_army_stack_visitor.h"
 
 class t_editor_creature_stack : public t_editor_army_stack
 {
@@ -20,14 +19,8 @@ public:
 	{
 	}
 
-	virtual void accept(t_editor_army_stack_visitor& visitor)
-	{
-		visitor.visit(*this);
-	}
-	virtual void accept(t_editor_army_stack_visitor& visitor) const
-	{
-		visitor.visit(*this);
-	}
+	virtual void                               accept(t_editor_army_stack_visitor& visitor);
+	virtual void                               accept(t_editor_army_stack_visitor& visitor) const;
 	virtual std::auto_ptr<t_editor_army_stack> clone() const;
 	virtual void                               export_text(std::ostream& stream) const;
 	virtual bool                               has_text() const;

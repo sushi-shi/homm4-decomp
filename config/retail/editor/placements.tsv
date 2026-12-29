@@ -9041,12 +9041,10 @@ rva	size	kind	name	unit	evidence
 0x163d20	0xd	function	?visit@t_campaign_doc_body_visitor@@UAEXAAVt_multi_scenario_campaign_doc_body@@@Z	-	referent
 0x163d20	0xd	function	?visit@t_editor_adv_object_visitor@@UAE_NAAVt_editor_windmill@@@Z	-	referent
 0x163d20	0xd	function	?visit@t_editor_army_stack_visitor@@UAEXAAVt_editor_creature_stack@@@Z	-	referent
-0x163d20	0xd	function	?visit@t_editor_artifact_visitor@@UAEXAAVt_editor_simple_artifact@@@Z	-	referent
 0x163d20	0xd	function	?visit@t_editor_campaign_visitor@@UAEXAAVt_editor_multi_scenario_campaign@@@Z	-	referent
 0x163d30	0xc	function	?visit@t_campaign_doc_body_visitor@@UAEXAAVt_single_scenario_campaign_doc_body@@@Z	-	referent
 0x163d30	0xc	function	?visit@t_editor_adv_object_visitor@@UAE_NAAVt_editor_witchs_hut@@@Z	-	referent
 0x163d30	0xc	function	?visit@t_editor_army_stack_visitor@@UAEXAAVt_editor_hero@@@Z	-	referent
-0x163d30	0xc	function	?visit@t_editor_artifact_visitor@@UAEXAAVt_editor_spell_artifact@@@Z	-	referent
 0x163d30	0xc	function	?visit@t_editor_campaign_visitor@@UAEXAAVt_editor_single_scenario_campaign@@@Z	-	referent
 0x163d70	0x5	function	?data_contains@t_bitmap_layer_16@@MBE_NH@Z	-	referent
 0x163d70	0x5	function	?is_allowed@t_random_random_strength_page@?%c:\work\campaign_editor\edit_random_monster.cpp@@MBE_NW4t_creature_type@@@Z	-	referent

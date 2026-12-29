@@ -80,11 +80,6 @@ namespace
 		typedef t_static_vector<t_static_vector<t_editor_adventure_tile, k_block_size>, k_block_size> t_block;
 		typedef t_copy_on_write_ptr<t_block>                                                          t_block_ptr;
 
-		static t_level_map_point_2d get_block_point(t_level_map_point_2d const& point)
-		{
-			return t_level_map_point_2d(point / k_block_size, point.level);
-		}
-
 		t_copy_on_write_ptr<t_isometric_map<t_block_ptr> > m_blocks;
 	};
 
@@ -1683,11 +1678,11 @@ void t_editor_adventure_map_impl::read_script_events(std::streambuf& stream, int
 			count--;
 		}
 
-		t_triggerable_event_list const& triggerable_events = *static_cast<t_properties const&>(properties).m_triggerable_events;
+		t_triggerable_event_list const& triggerable_events = *properties.m_triggerable_events.get_const();
 
 		enumerate_script_variables(triggerable_events, t_script_variable_name_inserter(*this));
 		enumerate_event_names(triggerable_events, t_triggerable_event_name_inserter(*this));
-		enumerate_script_variables(*static_cast<t_properties const&>(properties).m_continuous_events, t_script_variable_name_inserter(*this));
+		enumerate_script_variables(*properties.m_continuous_events.get_const(), t_script_variable_name_inserter(*this));
 	}
 }
 
@@ -1746,7 +1741,7 @@ void t_editor_adventure_map_impl::remove_player(t_player_color color)
 
 	properties.m_players->erase(color);
 
-	t_editor_team_list const& teams = *static_cast<t_properties const&>(properties).m_teams;
+	t_editor_team_list const& teams = *properties.m_teams.get_const();
 
 	for (int i = 0; i < teams.size(); i++)
 		if (teams[i].test(color))
@@ -2796,12 +2791,12 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 			import_events(stream, make_text_tag("placed_event", tag), events);
 			swap_placed_events(events);
 		}
-		if (!static_cast<t_impl::t_properties const&>(properties).m_loss_condition->empty())
+		if (!properties.m_loss_condition.get_const()->empty())
 		{
 			read_text_tag(stream, make_text_tag("loss_condition", tag));
 			::import_text(stream).swap(*properties.m_loss_condition);
 		}
-		if (!static_cast<t_impl::t_properties const&>(properties).m_victory_condition->empty())
+		if (!properties.m_victory_condition.get_const()->empty())
 		{
 			read_text_tag(stream, make_text_tag("victory_condition", tag));
 			::import_text(stream).swap(*properties.m_victory_condition);

@@ -7,6 +7,7 @@
 
 #include "constructor_failure.h"
 #include "default_heroes.h"
+#include "editor_army_stack_visitor.h"
 #include "hero_class_properties.h"
 #include "hero_portrait.h"
 #include "spell_set.h"
@@ -194,6 +195,16 @@ t_editor_hero::t_editor_hero(std::streambuf& stream)
 	{
 		throw t_constructor_failure<t_editor_hero>();
 	}
+}
+
+void t_editor_hero::accept(t_editor_army_stack_visitor& visitor)
+{
+	visitor.visit(*this);
+}
+
+void t_editor_hero::accept(t_editor_army_stack_visitor& visitor) const
+{
+	visitor.visit(*this);
 }
 
 VA(0x0057b750, 0x6c)

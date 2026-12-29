@@ -2,9 +2,28 @@
 
 #include "editor_army_stack.h"
 
+#include "editor_army_stack_visitor.h"
 #include "streambuf_operators.h"
 
 static t_editor_army_stack::t_artifact_vector copy(t_editor_army_stack::t_artifact_vector const& artifacts);
+
+void t_editor_army_stack_visitor::visit(t_editor_creature_stack& stack)
+{
+	visit(static_cast<t_editor_creature_stack const&>(stack));
+}
+
+void t_editor_army_stack_visitor::visit(t_editor_creature_stack const& stack)
+{
+}
+
+void t_editor_army_stack_visitor::visit(t_editor_hero& hero)
+{
+	visit(static_cast<t_editor_hero const&>(hero));
+}
+
+void t_editor_army_stack_visitor::visit(t_editor_hero const& hero)
+{
+}
 
 VA(0x00562450, 0xb4)
 t_editor_army_stack::t_editor_army_stack(t_editor_army_stack const& other)

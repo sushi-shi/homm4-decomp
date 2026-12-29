@@ -18,20 +18,10 @@ class t_editor_spell_artifact;
 class t_editor_artifact_visitor
 {
 public:
-	virtual void visit(t_editor_simple_artifact& artifact)
-	{
-		visit(static_cast<t_editor_simple_artifact const&>(artifact));
-	}
-	virtual void visit(t_editor_simple_artifact const& artifact)
-	{
-	}
-	virtual void visit(t_editor_spell_artifact& artifact)
-	{
-		visit(static_cast<t_editor_spell_artifact const&>(artifact));
-	}
-	virtual void visit(t_editor_spell_artifact const& artifact)
-	{
-	}
+	virtual void visit(t_editor_simple_artifact& artifact);
+	virtual void visit(t_editor_simple_artifact const& artifact);
+	virtual void visit(t_editor_spell_artifact& artifact);
+	virtual void visit(t_editor_spell_artifact const& artifact);
 
 protected:
 	~t_editor_artifact_visitor()

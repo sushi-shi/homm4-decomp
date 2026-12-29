@@ -11,20 +11,10 @@ class t_editor_hero;
 class t_editor_army_stack_visitor
 {
 public:
-	virtual void visit(t_editor_creature_stack& stack)
-	{
-		visit(static_cast<t_editor_creature_stack const&>(stack));
-	}
-	virtual void visit(t_editor_creature_stack const& stack)
-	{
-	}
-	virtual void visit(t_editor_hero& hero)
-	{
-		visit(static_cast<t_editor_hero const&>(hero));
-	}
-	virtual void visit(t_editor_hero const& hero)
-	{
-	}
+	virtual void visit(t_editor_creature_stack& stack);
+	virtual void visit(t_editor_creature_stack const& stack);
+	virtual void visit(t_editor_hero& hero);
+	virtual void visit(t_editor_hero const& hero);
 
 protected:
 	~t_editor_army_stack_visitor()

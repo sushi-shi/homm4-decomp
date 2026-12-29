@@ -947,8 +947,8 @@ namespace
 		}
 	}
 
-	// What the obelisks of each color give, and how many of them have to be visited for it. The user
-	// reads "Oracles" for them.
+	// What the obelisks of each color give, and how many of them have to be visited for it. The
+	// user reads "Oracles" for them.
 	class t_obelisk_page : public CPropertyPage
 	{
 	public:

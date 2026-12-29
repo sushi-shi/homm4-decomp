@@ -108,22 +108,22 @@ void t_creature_stack_properties_dialog::OnOK()
 	m_backpack_dialog->apply();
 
 	t_creature_type type = static_cast<t_creature_type>(m_type_box.GetItemData(m_type_box.GetCurSel()));
-	int             count;
+	int             quantity;
 
 	if (!m_has_custom_quantity)
-		count = 0;
+		quantity = 0;
 	else
 	{
-		count = get_window_int(m_quantity_edit);
-		if (count < 1)
-			count = 1;
-		else if (count > k_maximum_quantity)
-			count = k_maximum_quantity;
+		quantity = get_window_int(m_quantity_edit);
+		if (quantity < 1)
+			quantity = 1;
+		else if (quantity > k_maximum_quantity)
+			quantity = k_maximum_quantity;
 	}
 	m_modified = m_modified || m_backpack_dialog->is_modified() || type != m_stack.get_creature_type()
-	               || count != m_stack.get_count();
+	               || quantity != m_stack.get_count();
 	m_stack.set_creature_type(type);
-	m_stack.set_count(count);
+	m_stack.set_count(quantity);
 }
 
 VA(0x00519a20, 0x9b)
@@ -142,18 +142,18 @@ void t_creature_stack_properties_dialog::on_custom_quantity_clicked()
 		disable_quantity();
 }
 
-// Only write the count back if the player needs to see a correction.
+// Only write the quantity back if the player needs to see a correction.
 //
-// Evidence: 0x519ac0 calls set_window_int for a high count and jumps to it for a low one: the
+// Evidence: 0x519ac0 calls set_window_int for a high quantity and jumps to it for a low one: the
 // range is tested before the bound is chosen, as in limit_window_int, which has both in one call.
 VA(0x00519ac0, 0x35)
 void t_creature_stack_properties_dialog::on_quantity_kill_focus()
 {
-	int count = get_window_int(m_quantity_edit);
+	int quantity = get_window_int(m_quantity_edit);
 
-	if (count < 1 || count > k_maximum_quantity)
+	if (quantity < 1 || quantity > k_maximum_quantity)
 	{
-		if (count < 1)
+		if (quantity < 1)
 			set_window_int(m_quantity_edit, 1);
 		else
 			set_window_int(m_quantity_edit, k_maximum_quantity);

@@ -451,6 +451,8 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
+		// Evidence: at 0x0049b6c0 the registers behind the call of the editor are one step behind a direct read of
+		// m_context. VC6 gives the result of a getter EAX without counting it. The same in t_set_variable_dialog.
 		t_edit_script_context_info const& get_context() const
 		{
 			return m_context;
@@ -1550,10 +1552,8 @@ namespace
 	{
 	}
 
-	// Chosen for the match, not proven: the references to the context and adjustment.
-	//
-	// Evidence: a context by value changes the editing factories at 0x4ab640,
-	// 0x4ac310 and 0x4ac700. An adjustment by value also changes 0x4a6160.
+	// FLAGGED FOR CLEANUP (accepted for 100%): the references to an enumeration and an int, for the inliner alone. By value
+	// the constructor lacks 9 to 11 of its cost, and eleven factories copy other calls. See docs/cleanup/levers.editor.md.
 	template <class t_target>
 	t_adjustment_action_dialog<t_target>::t_adjustment_action_dialog(t_script_context const& script_context, int minimum,
 	                                                                 int maximum, t_target target, int const& adjustment)
@@ -3616,6 +3616,7 @@ namespace
 	{
 	};
 
+	// Evidence: with the first factory as the type of the table the destructors lack one level, and 28 functions copy others.
 	class t_action_dialog_table : public t_action_dialog_factories<k_script_build_building>
 	{
 	};

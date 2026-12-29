@@ -4,7 +4,10 @@
 
 #include <algorithm>
 #include <map>
+#include <memory>
 #include <stdexcept>
+#include <string.h>
+#include <utility>
 
 #include "campaign_doc.h"
 #include "constructor_failure.h"
@@ -75,7 +78,10 @@ protected:
 private:
 	t_campaign_window_client& m_client;
 	t_campaign_doc_body&      m_doc_body;
-	t_screen_point            m_unused; // Dead in retail (never read). Two zeros; its meaning is not known.
+	// Dead in retail (never read): the constructor clears both coordinates.
+	//
+	// Evidence: 0x48f1a0 writes zeros at offsets 0x50 and 0x54. Their meaning is unknown.
+	t_screen_point            m_unused;
 	int                       m_minimized_count;
 }; // SIZE(t_campaign_window, 0x5c)
 
@@ -181,7 +187,7 @@ BOOL t_campaign_window::OnEraseBkgnd(CDC* pDC)
 
 	pDC->PatBlt(rect.left, rect.top, rect.Width(), rect.Height(), PATCOPY);
 	pDC->SelectObject(old_brush);
-	return true;
+	return TRUE;
 }
 
 VA(0x0048f480, 0x46)
@@ -349,15 +355,16 @@ END_MESSAGE_MAP()
 VA(0x0048f970, 0xbc)
 CRect get_display_rect(CTabCtrl& tab_control)
 {
-	CRect rect;
+	int const k_tab_margin = 2;
+	CRect     rect;
 
 	tab_control.GetWindowRect(&rect);
-	tab_control.AdjustRect(false, &rect);
+	tab_control.AdjustRect(FALSE, &rect);
 	rect.DeflateRect(GetSystemMetrics(SM_CXBORDER), GetSystemMetrics(SM_CYBORDER));
 	if (!(tab_control.GetStyle() & TCS_BOTTOM))
-		rect.top += 2;
+		rect.top += k_tab_margin;
 	else
-		rect.bottom -= 2;
+		rect.bottom -= k_tab_margin;
 	if (rect.right < rect.left)
 		rect.right = rect.left;
 	if (rect.bottom < rect.top)
@@ -464,6 +471,7 @@ void t_multi_scenario_campaign_window::update_tab(int position)
 	int                 map_id = m_campaign.get_map_id(position);
 	char const*         name = m_campaign.get_map(map_id).get_map_name().c_str();
 	int                 length = strlen(name);
+	// Read one extra character to detect an old name that starts with the whole new name.
 	t_owned_array<char> buffer(new char[length + 2]);
 	TCITEM              item;
 
@@ -935,7 +943,7 @@ VA(0x004914d0, 0x4f)
 BOOL t_campaign_view::OnCmdMsg(UINT nID, int nCode, void* pExtra, AFX_CMDHANDLERINFO* pHandlerInfo)
 {
 	if (m_impl->m_window.get() != NULL && m_impl->m_window->OnCmdMsg(nID, nCode, pExtra, pHandlerInfo))
-		return true;
+		return TRUE;
 	return CView::OnCmdMsg(nID, nCode, pExtra, pHandlerInfo);
 }
 
@@ -957,7 +965,7 @@ VA(0x004916a0, 0x31)
 void t_campaign_view::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView)
 {
 	CView::OnActivateView(bActivate, pActivateView, pDeactiveView);
-	m_impl->m_client.on_activated(*this, bActivate != 0);
+	m_impl->m_client.on_activated(*this, bActivate != FALSE);
 }
 
 void t_campaign_view::OnDraw(CDC* pDC)

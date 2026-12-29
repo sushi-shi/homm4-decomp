@@ -592,7 +592,7 @@ namespace
 
 	private:
 		std::string m_text;
-		CEdit       m_question;
+		CEdit       m_text_edit;
 	}; // SIZE(t_question_dialog, 0x134)
 
 	t_question_dialog::t_question_dialog(CWnd* parent, t_script_context script_context,
@@ -620,9 +620,9 @@ namespace
 	void t_question_dialog::DoDataExchange(CDataExchange* pDX)
 	{
 		t_branch_action_dialog_base::DoDataExchange(pDX);
-		DDX_Control(pDX, IDC_SCRIPT_QUESTION, m_question);
+		DDX_Control(pDX, IDC_SCRIPT_QUESTION, m_text_edit);
 		if (pDX->m_bSaveAndValidate)
-			get_window_text(m_question).swap(m_text);
+			get_window_text(m_text_edit).swap(m_text);
 	}
 
 	VA(0x0049ba60, 0x21)
@@ -630,7 +630,7 @@ namespace
 	{
 		BOOL result = t_branch_action_dialog_base::OnInitDialog();
 
-		set_window_text(m_question, m_text);
+		set_window_text(m_text_edit, m_text);
 		return result;
 	}
 
@@ -1379,7 +1379,7 @@ namespace
 
 	t_action_set const& t_display_text_dialog::allowed_actions()
 	{
-		static t_script_action_type const types[] = {
+		static t_script_action_type const k_types[] = {
 			k_script_build_building,
 			k_script_decrease_cur_spell_points,
 			k_script_decrease_damage,
@@ -1416,8 +1416,8 @@ namespace
 
 		if (!initialized)
 		{
-			for (int i = 0; i < sizeof(types) / sizeof(types[0]); ++i)
-				result.set(types[i]);
+			for (int i = 0; i < sizeof(k_types) / sizeof(k_types[0]); ++i)
+				result.set(k_types[i]);
 			initialized = true;
 		}
 		return result;
@@ -1572,11 +1572,11 @@ namespace
 		return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_artifacts()));
 	}
 
-	int digit_count(int value)
+	int digit_count(int number)
 	{
 		int count = 0;
 
-		for (; value != 0; value /= 10)
+		for (; number != 0; number /= 10)
 			++count;
 		return count;
 	}
@@ -2073,7 +2073,7 @@ namespace
 		}
 		if (pDX->m_bSaveAndValidate)
 		{
-			bool any = false;
+			bool has_materials = false;
 
 			for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 			{
@@ -2082,9 +2082,9 @@ namespace
 				int& amount = m_materials[material];
 				amount = get_window_int(m_edits[material], range.minimum, range.maximum);
 				if (amount > 0)
-					any = true;
+					has_materials = true;
 			}
-			if (!any)
+			if (!has_materials)
 			{
 				AfxMessageBox(k_script_action_requires_at_least_one_material_str.c_str(), MB_ICONEXCLAMATION);
 				pDX->PrepareEditCtrl(IDC_SCRIPT_GOLD);
@@ -3215,7 +3215,7 @@ namespace
 	VA(0x004a1230, 0xf4)
 	BOOL t_combat_dialog::OnInitDialog()
 	{
-		static t_external_string const* const labels[k_page_count] = {
+		static t_external_string const* const k_labels[k_page_count] = {
 			&k_script_combat_target_tab_label_str,
 			&k_script_combat_troops_tab_label_str,
 			&k_script_combat_subaction_tab_label_str
@@ -3228,7 +3228,7 @@ namespace
 			TCITEM item;
 
 			item.mask = TCIF_TEXT | TCIF_PARAM;
-			item.pszText = const_cast<char*>(labels[page]->c_str());
+			item.pszText = const_cast<char*>(k_labels[page]->c_str());
 			item.lParam = page;
 			m_tabs.InsertItem(m_tabs.GetItemCount(), &item);
 		}

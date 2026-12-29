@@ -86,6 +86,10 @@ namespace
 			CEdit::OnChar(ch, repeat, flags);
 	}
 
+	// The literal and random number controls take magnitudes through SHRT_MAX.
+	// The literal has a separate checkbox for the sign.
+	int const k_script_number_digits = 5;
+
 	class t_numeric_literal_dialog : public t_expression_dialog<t_editor_script_numeric_expression>
 	{
 	public:
@@ -136,7 +140,7 @@ namespace
 		DDX_Control(pDX, IDC_NEGATIVE, m_negative);
 		if (pDX->m_bSaveAndValidate)
 		{
-			int negative = m_negative.GetCheck();
+			bool negative = m_negative.GetCheck() != BST_UNCHECKED;
 
 			m_value = get_window_int(m_literal, 0, SHRT_MAX);
 			if (negative)
@@ -150,10 +154,10 @@ namespace
 		BOOL result = CDialog::OnInitDialog();
 		int  value = m_value < 0 ? -m_value : m_value;
 
-		m_literal.LimitText(5);
+		m_literal.LimitText(k_script_number_digits);
 		set_window_int(m_literal, value);
 		m_spin.SetRange(0, SHRT_MAX);
-		m_negative.SetCheck(m_value < 0);
+		m_negative.SetCheck(m_value < 0 ? BST_CHECKED : BST_UNCHECKED);
 		return result;
 	}
 
@@ -237,10 +241,10 @@ namespace
 	{
 		BOOL result = CDialog::OnInitDialog();
 
-		m_min_edit.LimitText(5);
+		m_min_edit.LimitText(k_script_number_digits);
 		m_min_spin.SetRange(0, SHRT_MAX);
 		set_window_int(m_min_edit, m_min);
-		m_max_edit.LimitText(5);
+		m_max_edit.LimitText(k_script_number_digits);
 		m_max_spin.SetRange(0, SHRT_MAX);
 		set_window_int(m_max_edit, m_max);
 		return result;
@@ -305,13 +309,10 @@ namespace
 	template <class t_expression, class t_target>
 	void t_targeted_expression_dialog<t_expression, t_target>::init_target_box()
 	{
-		for (int i = 0; i < t_script_target_count<t_target>::k_count; ++i)
-		{
-			t_target target = static_cast<t_target>(i);
-
+		for (t_target target = static_cast<t_target>(0);
+		     target < t_script_target_count<t_target>::k_count; enum_incr(target))
 			if (is_valid(m_script_context, target))
-				insert_item(m_target_box, get_target_name(target), i);
-		}
+				insert_item(m_target_box, get_target_name(target), target);
 		select_item(m_target_box, m_target);
 	}
 
@@ -374,8 +375,8 @@ namespace
 	VA(0x004b6230, 0xa8)
 	void t_creatures_in_army_dialog::init_creature_box()
 	{
-		for (int i = 0; i < k_creature_count; ++i)
-			insert_item(m_creature_box, get_creature_name(static_cast<t_creature_type>(i), 1, false, false), i);
+		for (t_creature_type type = k_creature_air_elemental; type < k_creature_count; enum_incr(type))
+			insert_item(m_creature_box, get_creature_name(type, 1, false, false), type);
 		select_item(m_creature_box, m_creature_type);
 	}
 
@@ -440,8 +441,8 @@ namespace
 	VA(0x004b64d0, 0xa4)
 	void t_hero_skill_mastery_dialog::init_skill_box()
 	{
-		for (int i = 0; i < k_skill_type_count; ++i)
-			insert_item(m_skill_box, get_name(static_cast<t_skill_type>(i)), i);
+		for (t_skill_type i = k_skill_tactics; i < k_skill_type_count; enum_incr(i))
+			insert_item(m_skill_box, get_name(i), i);
 		select_item(m_skill_box, m_skill_type);
 	}
 
@@ -503,8 +504,8 @@ namespace
 
 	void t_material_quantity_dialog::init_material_box()
 	{
-		for (int i = 0; i < k_material_count; ++i)
-			insert_item(m_material_box, get_material_name(static_cast<t_material>(i)), i);
+		for (t_material material = k_gold; material < k_material_count; enum_incr(material))
+			insert_item(m_material_box, get_material_name(material), material);
 		select_item(m_material_box, m_material);
 	}
 
@@ -659,7 +660,7 @@ namespace
 	template <class t_expression>
 	struct t_expression_traits;
 
-	t_external_string const* const k_numeric_names[] = {
+	t_external_string const* const k_numeric_names[k_script_numeric_expression_type_count] = {
 		&k_script_numeric_creatures_in_army_str,
 		&k_script_numeric_day_str,
 		&k_script_numeric_day_of_week_str,
@@ -713,7 +714,7 @@ namespace
 		}
 	};
 
-	t_external_string const* const k_boolean_names[] = {
+	t_external_string const* const k_boolean_names[k_script_boolean_expression_type_count] = {
 		&k_script_boolean_and_str,
 		&k_script_boolean_army_has_alignment_str,
 		&k_script_boolean_army_has_hero_str,
@@ -1414,7 +1415,7 @@ namespace
 		t_base::DoDataExchange(pDX);
 		DDX_Control(pDX, IDC_SCRIPT_SKILL, m_skill_box);
 
-		static int const k_ids[] = {
+		static int const k_ids[k_skill_mastery_count] = {
 			IDC_MASTERY_BASIC, IDC_MASTERY_ADVANCED, IDC_MASTERY_EXPERT, IDC_MASTERY_MASTER, IDC_MASTERY_GRANDMASTER
 		};
 
@@ -1427,7 +1428,7 @@ namespace
 			t_skill_mastery mastery;
 
 			for (mastery = k_mastery_basic; true; enum_incr(mastery))
-				if (m_mastery_buttons[mastery].GetCheck())
+				if (m_mastery_buttons[mastery].GetCheck() != BST_UNCHECKED)
 					break;
 			m_mastery = mastery;
 		}
@@ -1439,16 +1440,16 @@ namespace
 		BOOL result = t_base::OnInitDialog();
 
 		init_skill_box();
-		for (int i = 0; i < k_skill_mastery_count; ++i)
-			m_mastery_buttons[i].SetCheck(i == m_mastery);
+		for (t_skill_mastery i = k_mastery_basic; i < k_skill_mastery_count; enum_incr(i))
+			m_mastery_buttons[i].SetCheck(i == m_mastery ? BST_CHECKED : BST_UNCHECKED);
 		return result;
 	}
 
 	VA(0x004b6e30, 0xa4)
 	void t_can_give_skill_dialog::init_skill_box()
 	{
-		for (int i = 0; i < k_skill_type_count; ++i)
-			insert_item(m_skill_box, get_name(static_cast<t_skill_type>(i)), i);
+		for (t_skill_type i = k_skill_tactics; i < k_skill_type_count; enum_incr(i))
+			insert_item(m_skill_box, get_name(i), i);
 		select_item(m_skill_box, m_skill_type);
 	}
 
@@ -1511,8 +1512,8 @@ namespace
 	VA(0x004b70d0, 0xa4)
 	void t_player_is_color_dialog::init_color_box()
 	{
-		for (int i = 0; i < k_player_color_count; ++i)
-			insert_item(m_color_box, get_player_color_name(static_cast<t_player_color>(i)), i);
+		for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
+			insert_item(m_color_box, get_player_color_name(color), color);
 		select_item(m_color_box, m_color);
 	}
 
@@ -1840,8 +1841,8 @@ namespace
 	private:
 		void init_alignment_box()
 		{
-			for (int i = 0; i < k_town_type_count; ++i)
-				insert_item(m_alignment_box, get_town_type_name(static_cast<t_town_type>(i)), i);
+			for (t_town_type type = k_town_life; type < k_town_type_count; enum_incr(type))
+				insert_item(m_alignment_box, get_town_type_name(type), type);
 			select_item(m_alignment_box, m_alignment);
 		}
 
@@ -1887,6 +1888,9 @@ namespace
 	private:
 		void show_artifact();
 		void init_target_box();
+
+		// The target box stores this tag in the high word of its item data.
+		enum { k_stack_target, k_player_target };
 
 		union t_target
 		{
@@ -1957,7 +1961,7 @@ namespace
 		{
 			DWORD data = m_target_box.GetItemData(m_target_box.GetCurSel());
 
-			m_is_player_target = HIWORD(data) != 0;
+			m_is_player_target = HIWORD(data) != k_stack_target;
 			if (m_is_player_target)
 				m_target.player = static_cast<t_script_player_target>(LOWORD(data));
 			else
@@ -1996,23 +2000,16 @@ namespace
 	VA(0x004b8180, 0x13e)
 	void t_has_artifact_dialog::init_target_box()
 	{
-		int i;
-
-		for (i = 0; i < k_script_stack_target_count; ++i)
-		{
-			t_script_stack_target target = static_cast<t_script_stack_target>(i);
-
-			if (is_valid(m_script_context, target))
-				insert_item(m_target_box, get_target_name(target), MAKELONG(i, 0));
-		}
-		for (i = 0; i < k_script_player_target_count; ++i)
-		{
-			t_script_player_target target = static_cast<t_script_player_target>(i);
-
-			if (is_valid(m_script_context, target))
-				insert_item(m_target_box, get_target_name(target), MAKELONG(i, 1));
-		}
-		select_item(m_target_box, m_is_player_target ? MAKELONG(m_target.player, 1) : MAKELONG(m_target.stack, 0));
+		for (t_script_stack_target stack = k_script_stack_target_this;
+		     stack < k_script_stack_target_count; enum_incr(stack))
+			if (is_valid(m_script_context, stack))
+				insert_item(m_target_box, get_target_name(stack), MAKELONG(stack, k_stack_target));
+		for (t_script_player_target player = k_script_player_target_owner;
+		     player < k_script_player_target_count; enum_incr(player))
+			if (is_valid(m_script_context, player))
+				insert_item(m_target_box, get_target_name(player), MAKELONG(player, k_player_target));
+		select_item(m_target_box, m_is_player_target ? MAKELONG(m_target.player, k_player_target)
+		                                             : MAKELONG(m_target.stack, k_stack_target));
 	}
 
 	template <t_script_boolean_expression_type t_type>
@@ -2308,7 +2305,7 @@ namespace
 		virtual void DoDataExchange(CDataExchange* pDX)
 		{
 			DDX_Control(pDX, IDC_EXPRESSION_TYPE, m_type_box);
-			if (pDX->m_bSaveAndValidate && !m_dialog->UpdateData(TRUE))
+			if (pDX->m_bSaveAndValidate && !m_dialog->UpdateData())
 				pDX->Fail();
 		}
 		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam)
@@ -2330,13 +2327,9 @@ namespace
 			else
 				dialog = create_expression_dialog(this, m_script_context, m_context, m_type);
 
-			for (int i = 0; i < t_traits::k_count; ++i)
-			{
-				t_type type = static_cast<t_type>(i);
-
+			for (t_type type = static_cast<t_type>(0); type < t_traits::k_count; enum_incr(type))
 				if (available(type, m_script_context))
-					insert_item(m_type_box, t_traits::get_name(type), i);
-			}
+					insert_item(m_type_box, t_traits::get_name(type), type);
 			select_item(m_type_box, m_type);
 
 			CWnd* place = GetDlgItem(IDC_PANE);
@@ -2399,7 +2392,7 @@ namespace
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX)
 		{
-			if (pDX->m_bSaveAndValidate && !m_pane->UpdateData(TRUE))
+			if (pDX->m_bSaveAndValidate && !m_pane->UpdateData())
 				pDX->Fail();
 		}
 		virtual BOOL OnInitDialog()
@@ -2415,7 +2408,7 @@ namespace
 		}
 		virtual void OnOK()
 		{
-			if (UpdateData(TRUE))
+			if (UpdateData())
 			{
 				EndDialog(IDOK);
 				m_expression = m_pane->get_expression();

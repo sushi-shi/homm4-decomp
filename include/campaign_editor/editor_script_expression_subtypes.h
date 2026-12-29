@@ -64,6 +64,26 @@ public:
 		return *m_right_subexpression;
 	}
 
+protected:
+	void export_operands(std::ostream& stream) const
+	{
+		get_left_subexpression().export_text(stream);
+		get_right_subexpression().export_text(stream);
+	}
+	void import_operands(std::istream& stream)
+	{
+		get_left_subexpression().import_text(stream);
+		get_right_subexpression().import_text(stream);
+	}
+	bool operands_have_text() const
+	{
+		return get_left_subexpression().has_text() || get_right_subexpression().has_text();
+	}
+	bool write_operands(std::streambuf& stream) const
+	{
+		return get_left_subexpression().write(stream) && get_right_subexpression().write(stream);
+	}
+
 private:
 	t_owned_ptr<t_subexpression> m_left_subexpression;
 	t_owned_ptr<t_subexpression> m_right_subexpression;
@@ -134,22 +154,19 @@ public:
 	virtual void export_text(std::ostream& stream) const
 	{
 		t_editor_script_numeric_expression::export_text(stream);
-		get_left_subexpression().export_text(stream);
-		get_right_subexpression().export_text(stream);
+		export_operands(stream);
 	}
 	virtual bool has_text() const
 	{
 		return t_editor_script_numeric_expression::has_text()
-		    || get_left_subexpression().has_text()
-		    || get_right_subexpression().has_text();
+		    || operands_have_text();
 	}
 	virtual void import_text(std::istream& stream)
 	{
 		try
 		{
 			t_editor_script_numeric_expression::import_text(stream);
-			get_left_subexpression().import_text(stream);
-			get_right_subexpression().import_text(stream);
+			import_operands(stream);
 		}
 		catch (t_import_text_error const&)
 		{
@@ -162,7 +179,7 @@ public:
 protected:
 	virtual bool write_data(std::streambuf& stream) const
 	{
-		return get_left_subexpression().write(stream) && get_right_subexpression().write(stream);
+		return write_operands(stream);
 	}
 }; // SIZE(t_editor_script_binary_arithmetic_expression, 0xc)
 
@@ -353,22 +370,19 @@ public:
 	virtual void export_text(std::ostream& stream) const
 	{
 		t_editor_script_boolean_expression::export_text(stream);
-		get_left_subexpression().export_text(stream);
-		get_right_subexpression().export_text(stream);
+		export_operands(stream);
 	}
 	virtual bool has_text() const
 	{
 		return t_editor_script_boolean_expression::has_text()
-		    || get_left_subexpression().has_text()
-		    || get_right_subexpression().has_text();
+		    || operands_have_text();
 	}
 	virtual void import_text(std::istream& stream)
 	{
 		try
 		{
 			t_editor_script_boolean_expression::import_text(stream);
-			get_left_subexpression().import_text(stream);
-			get_right_subexpression().import_text(stream);
+			import_operands(stream);
 		}
 		catch (t_import_text_error const&)
 		{
@@ -385,7 +399,7 @@ public:
 protected:
 	virtual bool write_data(std::streambuf& stream) const
 	{
-		return get_left_subexpression().write(stream) && get_right_subexpression().write(stream);
+		return write_operands(stream);
 	}
 }; // SIZE(t_editor_script_binary_logical_expression, 0xc)
 
@@ -422,22 +436,19 @@ public:
 	virtual void export_text(std::ostream& stream) const
 	{
 		t_editor_script_boolean_expression::export_text(stream);
-		get_left_subexpression().export_text(stream);
-		get_right_subexpression().export_text(stream);
+		export_operands(stream);
 	}
 	virtual bool has_text() const
 	{
 		return t_editor_script_boolean_expression::has_text()
-		    || get_left_subexpression().has_text()
-		    || get_right_subexpression().has_text();
+		    || operands_have_text();
 	}
 	virtual void import_text(std::istream& stream)
 	{
 		try
 		{
 			t_editor_script_boolean_expression::import_text(stream);
-			get_left_subexpression().import_text(stream);
-			get_right_subexpression().import_text(stream);
+			import_operands(stream);
 		}
 		catch (t_import_text_error const&)
 		{
@@ -450,7 +461,7 @@ public:
 protected:
 	virtual bool write_data(std::streambuf& stream) const
 	{
-		return get_left_subexpression().write(stream) && get_right_subexpression().write(stream);
+		return write_operands(stream);
 	}
 }; // SIZE(t_editor_script_relational_expression, 0xc)
 

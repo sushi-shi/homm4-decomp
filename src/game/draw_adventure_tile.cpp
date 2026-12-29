@@ -612,7 +612,7 @@ namespace
 					}
 
 					bool            is_odd_row = ((y - pos.y) & 1) != 0;
-					unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+					unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 					int             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 					int             row_count = row_stop - y;
 
@@ -766,7 +766,7 @@ namespace
 						if (height > 0)
 						{
 							int             y = start_y > draw_rect.top ? start_y : draw_rect.top;
-							unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+							unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 
 							int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 							int row_count = row_stop - y;
@@ -1336,7 +1336,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				}
 
 				bool            is_odd_row = ((y - pos.y) & 1) != 0;
-				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 				int             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 				int             row_count = row_stop - y;
 
@@ -1653,7 +1653,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					}
 
 					bool            is_odd_row = ((y - pos.y) & 1) != 0;
-					unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+					unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 					int             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 					int             row_count = row_stop - y;
 
@@ -1897,7 +1897,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 				}
 
 				bool            is_odd_row = ((y - pos.y) & 1) != 0;
-				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 				int             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 				int             row_count = row_stop - y;
 
@@ -2107,7 +2107,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					}
 
 					bool            is_odd_row = ((y - pos.y) & 1) != 0;
-					unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+					unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 					int             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 					int             row_count = row_stop - y;
 
@@ -2291,7 +2291,7 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 					}
 				}
 
-				unsigned char* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				unsigned char* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 				int            row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 				int            row_count = row_stop - y;
 
@@ -2462,7 +2462,7 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 					}
 				}
 
-				unsigned char* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				unsigned char* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 				int            row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 				int            row_count = row_stop - y;
 
@@ -2604,7 +2604,7 @@ void shade_adventure_tile_quarter(unsigned short color, t_abstract_bitmap<unsign
 					if (height > 0)
 					{
 						int             y = start_y > draw_rect.top ? start_y : draw_rect.top;
-						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + k_adventure_tile_width / 2;
 
 						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
 						int row_count = row_stop - y;

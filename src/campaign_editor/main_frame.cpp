@@ -591,13 +591,13 @@ void t_main_frame::set_pane_sizes()
 	t_dc_selection<CFont> font(dc, m_status_bar->GetFont());
 	int                   char_width = get_average_char_width(dc);
 
-	m_status_bar->SetPaneInfo(k_row_pane, 0, 0,
+	m_status_bar->SetPaneInfo(k_row_pane, ID_SEPARATOR, SBPS_NORMAL,
 	                          get_text_width(dc, k_row_coordinate_label_str) + char_width * 5);
 	m_status_bar->SetPaneText(k_row_pane, k_row_coordinate_label_str.c_str());
-	m_status_bar->SetPaneInfo(k_column_pane, 0, 0,
+	m_status_bar->SetPaneInfo(k_column_pane, ID_SEPARATOR, SBPS_NORMAL,
 	                          get_text_width(dc, k_column_coordinate_label_str) + char_width * 5);
 	m_status_bar->SetPaneText(k_column_pane, k_column_coordinate_label_str.c_str());
-	m_status_bar->SetPaneInfo(k_level_pane, 0, 0,
+	m_status_bar->SetPaneInfo(k_level_pane, ID_SEPARATOR, SBPS_NORMAL,
 	                          get_text_width(dc, k_level_coordinate_label_str) + char_width * 3);
 	m_status_bar->SetPaneText(k_level_pane, k_level_coordinate_label_str.c_str());
 }

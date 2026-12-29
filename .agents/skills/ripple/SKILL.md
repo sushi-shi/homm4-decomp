@@ -14,8 +14,8 @@ decomp --export--> source --merge--> engine --merge--> new-world
 ```
 
 Start a reconstruction, matching tool or export fix on `decomp-complete-3.0`.
-The generated `source-complete-3.0` proves the exact game link and never
-takes hand edits. Small C++ improvements, fixed compiler warnings, optional
+The generated `source-complete-3.0` proves the exact links of the game and
+of the campaign editor, and never takes hand edits. Small C++ improvements, fixed compiler warnings, optional
 bug fixes and C++17 work go directly to `engine-complete-3.0`. Keep Complete
 behavior, file formats, network compatibility and original bugs by default.
 Gate targeted fixes behind opt-in compile-time switches and build both
@@ -41,9 +41,13 @@ nice -n 19 homm4 ripple export          # generate, publish locally, check a fre
 nice -n 19 homm4 ripple export --push   # the same, then a fast-forward push
 ```
 
-The checks prove that a fresh clone of the generated tree builds the
-byte-exact game (`nix run .#exact`, the SHA-256 of `config/project.toml`)
-and that the usual build links. On a failure the local source branch is put
+Before it, build the editor's objects with `homm4 --image editor build`: the
+generator takes the tables of the editor's libraries from them. The checks
+prove that a fresh clone of the generated tree builds the byte-exact game and
+the byte-exact campaign editor (`nix run .#exact`, each with the SHA-256 of
+`config/project.toml`) and that the usual build of each links. The exact
+editor fails until its forced link gives the original; do not take the check
+out to get an export through. On a failure the local source branch is put
 back and the clone stays under `build/ripple/export-*/clone`: find the cause
 there, fix it in the decomp source or the generator (`scripts/homm4/clean`)
 on decomp, merge it and export again. Never commit to the source branch.

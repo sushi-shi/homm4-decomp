@@ -162,6 +162,9 @@ It reads the objects, too: ask right after the link.
  core/exact_link.py --------------+                       CMake, Ninja
  scripts/homm4/clean/project/ ----+                             |
  objdiff/base/*.obj  link/exact/heroes4.exe --> clean --verify <+--> build/clean-exact/
+
+ editor/objdiff/base/*.obj --link.prepare--> clean.editor --> cmake/campaign_editor/, src/campaign_editor/CMakeLists.txt
+ editor/link/exact/campaign_editor.exe --> homm4 --image editor clean --verify --> build/clean-exact.editor/
 ```
 
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
@@ -411,7 +414,7 @@ names the branches, how each takes the work of the one before it, and the checks
  decomp-complete-3.0 --export--> source-complete-3.0 --merge--> engine-complete-3.0 --merge--> new-world
         |                              |                               |
    homm4 clean --publish        a fresh clone:                  build/ripple/merge-engine:
-                                nix run .#exact = the original  nix run .
+                                nix run .#exact = the originals nix run .
                                 nix run .       links           nix run .#cxx17, once it is there
 ```
 

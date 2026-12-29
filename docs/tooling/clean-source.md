@@ -1,8 +1,8 @@
 # The source branch
 
-`source-complete-3.0` is the C++ of the game for readers who do not know the executable: ordinary source without the marks of the
-decompilation, with two builds of its own: the usual one, which tells LINK nothing, and the exact one, which ends with the
-[exact link](../reference/exact-link.md) and gives the byte-identical executable. It follows the source branch of Heroes III, from its folders to the
+`source-complete-3.0` is the C++ of the game and of its campaign editor for readers who do not know the executables: ordinary source
+without the marks of the decompilation, with two builds of its own for each: the usual one, which tells LINK nothing, and the exact one,
+which ends with the [exact link](../reference/exact-link.md) and is there to give the byte-identical executable. It follows the source branch of Heroes III, from its folders to the
 names of its commands. `homm4 clean` makes it from this branch, and nobody edits it by hand: what is wrong there is put right here.
 
 ```sh
@@ -12,6 +12,7 @@ homm4 clean --verify                         # its exact build: compare every ob
 homm4 clean --usual                          # its usual build, which has to link
 homm4 clean --without-lines --verify         # the same check without the empty lines of the exact build: which files need them
 homm4 clean --publish source-complete-3.0    # commit it on the local branch; nothing is pushed
+homm4 --image editor clean --verify          # the same checks for the campaign editor: --verify, --usual, --without-lines --verify
 ```
 
 ```
@@ -20,6 +21,7 @@ homm4 clean --publish source-complete-3.0    # commit it on the local branch; no
  units.toml  link-order.tsv  link.py  vendor.py --> CMakeLists --+--> build/clean/ --publish--> source-complete-3.0
  config/exact/*.tsv -------------------> cmake/exact-link/ ------+         |
  projects.py --------------------------> *.dsw, *.dsp -----------+         |
+ units.editor.toml  the editor's link --> CMakeLists, tables ----+         |
  docs/ --------------------------------> guide pages ------------+       verify --> build/clean-exact/
  scripts/homm4/clean/project/ ---------- as it is ---------------+
 ```
@@ -69,6 +71,36 @@ writes it.
 The dropped functions of GameSpy go into the objects of three C files right after the compiler, in `cmake/vc6-wine.py`. Both branches use
 [placeholders.py](../../scripts/homm4/core/placeholders.py) for that, so they cannot differ.
 
+## The campaign editor
+
+It is a second program beside the game, with a target and a folder of its own: `src/campaign_editor/CMakeLists.txt`, and
+`cmake/campaign_editor/` for the tables that the game has in `cmake/`. It needs the reader's `campaign_editor.exe` in both builds; a
+reader who has only one of the two executables builds only that program. [editor.py](../../scripts/homm4/clean/editor.py) writes its part.
+Every table is read for one image, so it runs as a process of the image `editor`, which `homm4 clean` starts.
+
+It holds no list of units, libraries or options. It lets `homm4 --image editor link` prepare its files in a folder of its own
+(`link.prepare`) and reads back what LINK would read, so a change of the link in [link.py](../../scripts/homm4/build/link.py) or
+[stingray.py](../../scripts/homm4/build/stingray.py) goes over by itself:
+
+| In the folder of the link | In the source branch |
+| --- | --- |
+| an object of `objdiff/base/` | its source, with the flags and the compiler of `config/units.editor.toml` |
+| another object with a source in `src/campaign_editor` | the source, with the flags of `link.compile_c` |
+| a library of our units | a library target of the same units |
+| a library or object of anything else | cut out of the reader's executable, by three tables |
+| a name that is not there | a library of Visual C++ |
+
+The last but one is [Objective Toolkit with its Foundation Library](../reference/editor-libraries.md#linking-the-stingray-libraries).
+`homm4.build.stingray` finds the parts with the whole apparatus of the comparison, which does not go over. What it hands to LINK does: the
+places and sizes of the sections, the names in their order, and each field that LINK fills in. The command looks for the bytes of
+each section in the executable, writes the place, and stops if they are not there, so no byte of the original can come into a table. Then
+it makes the libraries again from the tables with [cut.py](../../scripts/homm4/core/cut.py), which goes over as
+`tools/heroes4/cut.py`, and compares them with those that our link reads. This is why `homm4 clean` needs the objects of the
+editor, `homm4 --image editor build`: they say which names of the toolkit the program needs.
+
+In the exact build the shared sources stand in `C:\Work\campaign_editor`, without the game's precompiled header, and MFC's folder
+follows that of the compiler. `cmake/vc6-wine.py` knows both programs (`PROGRAMS`).
+
 ## The exact build
 
 It repeats what our build has and the sources do not show: folder names, the clock of each source, the C runtime of the linker,
@@ -98,20 +130,24 @@ missing, every file with a line behind 127 gets its rows, 413 of them. On 27 Dec
 35 units compiled without the empty lines and without `va.h`, among them `compressed_filter` and the units of the two functions that
 `va.h` moved, gave the same objects as ours. The table is written when all units have been asked.
 
+The campaign editor has a table of its own, `config/exact/editor/clean-lines.tsv`, and there the lines matter: measured on 29 December
+2026, 105 of its 342 objects are other ones without them, nearly all only in the order of their sections. Its sources read MFC's headers
+and have no precompiled header. The table is not committed while the editor's sources change: a file that begins to need its lines would
+be missing in it, and the exact build would differ without a word about the reason. So every file gets its lines, and
+`homm4 --image editor clean --without-lines --verify` is a step for the end.
+
 `homm4 clean --verify` needs up-to-date objects (`homm4 build`) and compares the image with that of `homm4 link --exact` if that
 was run after them; then it lets the branch's build run to its end, the comparison with the original. It leaves out
 what LINK does not read: line numbers, which ours have from `/Zd`, the time in the header, and the numbers of the compiler's labels.
+With `--image editor` it is the editor's objects, its `link --exact` and its original. That build is given `campaign_editor.exe` alone.
 `homm4 clean --usual` builds the tree as a reader does without options, in `build/clean-usual`.
 
 ## Publishing
-
-The sources of the campaign editor and its toolkit stay here until the editor is a whole program (`UNFINISHED` in
-`scripts/homm4/clean/source.py`).
 
 `--publish` wants a checkout without changes. It commits on top of the last commit of the branch and names the commit that the tree was
 made from. It refuses a branch that is checked out or that has a commit of another origin. `source-complete-3.0` is the default
 branch of the repository since 27 December 2026.
 
 [`homm4 ripple export`](ripple.md#export) does the whole step: it runs `--publish`, lets both commands of the branch's README run on a
-fresh clone (`nix run .#exact`, which has to give the original, and `nix run .`), searches the new commit and pushes it as a
+fresh clone for each program (`nix run .#exact`, which has to give the original, and `nix run .`), searches the new commit and pushes it as a
 fast-forward. From there `homm4 ripple merge engine` carries the export into `engine-complete-3.0`.

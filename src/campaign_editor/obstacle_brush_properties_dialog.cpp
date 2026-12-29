@@ -248,7 +248,7 @@ bool t_obstacle_brush_properties_dialog::save_layer()
 
 	int outer_extension = 0;
 
-	if (m_extend_past_outer_button.GetCheck())
+	if (m_extend_past_outer_button.GetCheck() != BST_UNCHECKED)
 	{
 		CString text;
 

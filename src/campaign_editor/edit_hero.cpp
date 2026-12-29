@@ -1648,7 +1648,7 @@ namespace
 		int                        count = m_spell_list.GetCount();
 
 		for (int i = 0; i < count; i++)
-			result.set(m_spell_list.GetItemData(i), m_spell_list.GetCheck(i) != 0);
+			result.set(m_spell_list.GetItemData(i), m_spell_list.GetCheck(i) != BST_UNCHECKED);
 		return result;
 	}
 

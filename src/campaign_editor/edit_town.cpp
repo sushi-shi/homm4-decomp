@@ -456,7 +456,7 @@ namespace
 	void t_random_town_general_page::OnOK()
 	{
 		t_general_page_base::OnOK();
-		if (m_link_button.GetCheck())
+		if (m_link_button.GetCheck() != BST_UNCHECKED)
 		{
 			if (m_object.get_link_type() != k_link_player)
 				set_changed();
@@ -478,7 +478,7 @@ namespace
 	VA(0x00534730, 0x3b)
 	void t_random_town_general_page::on_link_clicked()
 	{
-		if (m_link_button.GetCheck())
+		if (m_link_button.GetCheck() != BST_UNCHECKED)
 			m_linked_player_box.EnableWindow();
 		else
 			m_linked_player_box.EnableWindow(FALSE);
@@ -1029,7 +1029,7 @@ namespace
 		int count = list.GetCount();
 
 		for (int i = 0; i < count; i++)
-			if (list.GetCheck(i))
+			if (list.GetCheck(i) != BST_UNCHECKED)
 				list.Enable(i, FALSE);
 	}
 
@@ -1038,7 +1038,7 @@ namespace
 		int count = list.GetCount();
 
 		for (int i = 0; i < count; i++)
-			if (!list.GetCheck(i))
+			if (list.GetCheck(i) == BST_UNCHECKED)
 				list.Enable(i, FALSE);
 	}
 
@@ -1195,7 +1195,7 @@ namespace
 	{
 		t_spell spell = static_cast<t_spell>(m_allowed_spell_list.GetItemData(index));
 
-		if (m_allowed_spell_list.GetCheck(index))
+		if (m_allowed_spell_list.GetCheck(index) != BST_UNCHECKED)
 		{
 			if (m_allowed_spells[spell])
 				return;
@@ -1234,7 +1234,7 @@ namespace
 	{
 		t_spell spell = static_cast<t_spell>(m_required_spell_list.GetItemData(index));
 
-		if (m_required_spell_list.GetCheck(index))
+		if (m_required_spell_list.GetCheck(index) != BST_UNCHECKED)
 		{
 			if (m_required_spells[spell])
 				return;

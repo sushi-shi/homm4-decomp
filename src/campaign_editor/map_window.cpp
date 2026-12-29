@@ -632,7 +632,7 @@ namespace
 				{
 					throw t_incorrect_type_name();
 				}
-				if (name.compare(typeid(t_map_window).name()) != 0)
+				if (name != typeid(t_map_window).name())
 					throw t_incorrect_type_name();
 				result->offset = get<t_screen_point>(stream);
 				if (get<DWORD>(stream) == GetCurrentProcessId())
@@ -744,7 +744,7 @@ namespace
 		{
 			t_map_point_2d point;
 
-			for (; point.column < k_table_size; ++point.column)
+			for (point.column = 0; point.column < k_table_size; ++point.column)
 			{
 				for (point.row = 0; point.row < k_table_size; ++point.row)
 				{
@@ -866,8 +866,9 @@ namespace
 		return result;
 	}
 
-	// Evidence: get_flat_points keeps the first height in EDI and the row in EBP.
-	// We use coordinate references here. Copies exchange those registers.
+	// FLAGGED FOR CLEANUP (accepted for 100%): the references to the two coordinates, for the registers alone. In
+	// get_flat_points (0x005e5860) the first height stands in EDI and the row in EBP, and without them the two exchange.
+	// See docs/cleanup/levers.editor.md.
 	inline bool is_flat(t_editor_adventure_map const& adventure_map, t_map_point_2d const& pos, int level)
 	{
 		int const&           row = pos.row;
@@ -989,6 +990,7 @@ namespace
 		sift_up(index);
 	}
 
+	// Evidence: each branch moves the smaller corner up by itself, in all four instances.
 	template <class t_type, class t_functor>
 	void t_indexed_heap<t_type, t_functor>::sift_down(unsigned index)
 	{
@@ -1068,6 +1070,8 @@ namespace
 	};
 
 	// The corner whose height is the nearest to the wanted one comes first.
+	//
+	// Evidence: the difference is a variable before its sign is tested, here and in find_best_height (0x005e8ac0).
 	class t_nearest_height_functor : public t_cell_functor
 	{
 	public:
@@ -2060,10 +2064,7 @@ int t_map_window::t_impl::find_best_height(t_editor_adventure_map const& adventu
 	{
 		int middle = (maximum + minimum) / 2;
 		int change = compute_height_change(adventure_map, object, pos, middle);
-		int size = change;
-
-		if (size < 0)
-			size = -size;
+		int size = change < 0 ? -change : change;
 
 		if (size < best_change)
 		{
@@ -2150,8 +2151,11 @@ void t_map_window::t_impl::move_object(int object_id, t_map_point_2d const& pos)
 
 // When the two squares overlap, redraw only the tiles outside the other square.
 //
-// Evidence: the two outside tests follow the row-first test in get_brush_pos, down to
-// the order of the four branches. Both compute the screen position before the quad.
+// Evidence: the box of the clip shares its place in the frame with later objects, so it has a scope of its own, as in OnPaint.
+// None of the seven functions tried for it fits: the clip rectangle is set to zero in front of the call and assigned behind it.
+//
+// FLAGGED FOR CLEANUP (accepted for 100%): the two tests for a tile outside of the other square, written out where a function
+// belongs. See docs/cleanup/levers.editor.md.
 VA(0x005e9190, 0x62e)
 void t_map_window::t_impl::move_brush(t_map_point_2d const& pos)
 {
@@ -2303,7 +2307,7 @@ inline void t_map_window::t_impl::on_drag_leave()
 
 // Evidence: as in the object list, one CRect serves for both invalidations. The two
 // calls to CopyRect at 0x5e9bf6 and 0x5e9c38 write the place previously used for
-// the screen positions. The scope of the conversion is inferred.
+// the screen positions, so it has a scope of its own. With two temporaries the second one takes the place of new_rect.
 VA(0x005e9ac0, 0x205)
 DROPEFFECT t_map_window::t_impl::on_drag_over(COleDataObject* data_object, DWORD key_state, CPoint point)
 {
@@ -2549,6 +2553,9 @@ void t_map_window::t_impl::set_tool_tip_object(int object_id)
 }
 
 // Finds how high and how low each corner in the reach of the tool may go.
+//
+// FLAGGED FOR CLEANUP (accepted for 100%): the two loops at the end do the same in two shapes, one with `continue` and one with a
+// nested test. In one shape only the order of the frame differs. See docs/cleanup/levers.editor.md.
 VA(0x005ea920, 0xbdb)
 void t_map_window::t_impl::begin_elevation_drag(t_screen_point const& point)
 {
@@ -3321,6 +3328,7 @@ namespace
 	}
 }
 
+// Evidence: the scope of the clip's box is shown by the frame, as in move_brush.
 VA(0x005ec820, 0x872)
 void t_map_window::OnPaint()
 {

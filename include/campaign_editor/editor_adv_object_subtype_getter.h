@@ -13,22 +13,28 @@ template <class t_subtype>
 class t_editor_adv_object_subtype_getter : public t_editor_adv_object_visitor
 {
 public:
-	t_subtype const* get(t_editor_adv_object const& object)
-	{
-		m_object = NULL;
-		object.accept(*this);
-		return m_object;
-	}
+	t_subtype const* get(t_editor_adv_object const& object);
 	using t_editor_adv_object_visitor::visit;
-	virtual bool visit(t_subtype const& object)
-	{
-		m_object = &object;
-		return true;
-	}
+	virtual bool visit(t_subtype const& object);
 
 private:
 	t_subtype const* m_object;
 }; // SIZE(t_editor_adv_object_subtype_getter, 0x8)
+
+template <class t_subtype>
+t_subtype const* t_editor_adv_object_subtype_getter<t_subtype>::get(t_editor_adv_object const& object)
+{
+	m_object = NULL;
+	object.accept(*this);
+	return m_object;
+}
+
+template <class t_subtype>
+bool t_editor_adv_object_subtype_getter<t_subtype>::visit(t_subtype const& object)
+{
+	m_object = &object;
+	return true;
+}
 
 // Returns NULL for an object of another class.
 template <class t_subtype>

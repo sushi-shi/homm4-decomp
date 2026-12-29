@@ -193,6 +193,7 @@ def original_places(images: link_diff.Images) -> tuple[dict[Key, int], dict[Key,
     places of all that is one in one image and several in the other."""
     known = {(row["scope"], model.plain(row["name"])): int(row["rva"], 16) for row in tsv.read(model.OUTPUT)
              if row["kind"] in ("function", "fold")}
+    known |= {("-", name): int(match[1], 16) for symbol in images.symbols if (match := link_diff.STAGED.fullmatch(name := symbol.name))}
     there, here = defaultdict(set), defaultdict(set)
     for original, ours in merged.slots(images):
         there[ours].add(original)

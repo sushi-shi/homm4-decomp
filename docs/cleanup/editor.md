@@ -190,9 +190,9 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   `t_discrete_event_properties_effects_page::OnInitDialog` (`0x4daaf0`, 81.23) and in the edges of `0x5e5260` (94.54).
   Every enumeration has a verdict in [enums.tsv](../../config/reviews/editor/enums.tsv). The versions of objects go by the names of
   `map_version.h`, those of an object's record stand in `editor_adv_object_io.h`. Check boxes are `BST_CHECKED` and
-  `BST_UNCHECKED`. The bit from a `bool` is written with `?:`, since the six pages that set a box from the map make 0 or 1 with
+  `BST_UNCHECKED`. The bit from a `bool` is written with `?:`, since the five pages that set a box from the map make 0 or 1 with
   `setne` (90.84 to 96.32 without). Compiled and worse: a `for` loop in `create_default_army` (`0x497d20`, 79.85), a `while` with
-  the test in the search for a portrait (`0x5216c0`, 95.83), one search in front of the toolbar loops (`0x5cc480`, 92.26).
+  the test in the search for a portrait (`0x5216c0`, 95.83), a typed step in the page of the obelisks (`0x4eea10`, 89.50), one search in front of the toolbar loops (`0x5cc480`, 92.26).
 
 ## Match-only forms
 

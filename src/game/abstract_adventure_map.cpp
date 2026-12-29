@@ -875,11 +875,6 @@ void t_abstract_adventure_map::unstamp_object(int object_id)
 	}
 }
 
-void t_abstract_adventure_map::on_floating_object(int object_id)
-{
-	on_removing_object(object_id);
-}
-
 // Dead in retail (never called).
 void t_abstract_adventure_map::on_moving_object(int object_id)
 {
@@ -911,6 +906,11 @@ void t_abstract_adventure_map::on_object_placed(int object_id)
 	info->height = compute_height(object, object_pos);
 	info->placement_num = impl.m_next_placement_num++;
 	stamp_object(object_id);
+}
+
+void t_abstract_adventure_map::on_floating_object(int object_id)
+{
+	on_removing_object(object_id);
 }
 
 void t_abstract_adventure_map::on_object_sunk(int object_id)

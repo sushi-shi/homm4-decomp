@@ -4,6 +4,9 @@
                                                         and then the branch's own comparison with the original
     build/clean --CMake, Ninja--> build/clean-usual/    --usual: the build of a reader without options, which only has to link
 
+`homm4 --image editor clean` does the same for the campaign editor, in build/clean-exact.editor/ and build/clean-usual.editor/. Each
+build is given one of the two originals, as by a reader who has no other, and makes that program alone.
+
 What LINK does not see is left out: the line numbers and the marks of functions that only our objects have (/Zd), the time in the header,
 and the numbers of the compiler's labels, which count every name in the headers.
 """
@@ -18,22 +21,27 @@ from pathlib import Path
 
 from homm4.build import exact, link
 from homm4.clean import exact_lines
+from homm4.clean import editor
 from homm4.clean.source import OUT
 from homm4.compile import cc
-from homm4.core import coff, tables
+from homm4.core import coff, image, tables
 from homm4.core.project import ROOT, directx, toolchain, trees
 
-BUILD = ROOT / "build/clean-exact"
-USUAL = ROOT / "build/clean-usual"
-GAME = "Heroes4"                        # the target of the program, without the comparison behind it
+BUILD, USUAL = (ROOT / f"build/{name}{'' if image.IS_GAME else f'.{image.KEY}'}" for name in ("clean-exact", "clean-usual"))
+#: The target of the program, without the comparison behind it, the folder of its build and the variable with the original.
+TARGET, FOLDER, ORIGINAL = (("Heroes4", "src/game", "HOMM4_GAME_EXE") if image.IS_GAME
+                            else (editor.TARGET, f"src/{editor.NAME}", "HOMM4_EDITOR_EXE"))
+PROGRAM = link.IMAGE.name
 #: As many compilers as a shared machine allows.
 JOBS = 6
 LABEL = re.compile(r"^(\$[A-Z]+)\d+$")
+#: The same number behind the name of a static variable inside of a function, as Visual C++ 5.0 writes it.
+NUMBER = re.compile(r"(?<=\$S)\d+$")
 DEBUG = (coff.FILE, coff.FUNCTION)
 
 
 def compile_tree(build: Path, target: str | None, **more: object) -> None:
-    settings = {"HOMM4_GAME_EXE": ROOT / "build/orig/heroes4.exe", "HOMM4_MSVC_DIR": toolchain("msvc6-sp5"), "HOMM4_DIRECTX_DIR": directx(), **more}
+    settings = {ORIGINAL: ROOT / image.pin()["path"], "HOMM4_MSVC_DIR": toolchain("msvc6-sp5"), "HOMM4_DIRECTX_DIR": directx(), **more}
     for command in (["cmake", "-S", str(OUT), "-B", str(build), "-G", "Ninja", *(f"-D{name}={value}" for name, value in settings.items())],
                     ["cmake", "--build", str(build), "-j", str(JOBS), *(["--target", target] if target else [])]):
         # The usual build runs in the prefix that the environment names. Ours is in its build folder, never the one of the home folder.
@@ -44,10 +52,10 @@ def compile_tree(build: Path, target: str | None, **more: object) -> None:
 def usual() -> int:
     """The build without options, as the README has it: the stock LINK and nothing told. Its program is another one than the original,
     since it has two files of ours for SmartHeap and Miles; it has to link."""
-    compile_tree(USUAL, None)
-    image = USUAL / "src/game/heroes4.exe"
-    print(f"[clean] the usual build: {image.relative_to(ROOT)}, {image.stat().st_size:,} bytes; no folder {USUAL.name}/src/game/exact-link: "
-          f"{not (image.parent / 'exact-link').exists()}")
+    compile_tree(USUAL, TARGET)
+    made = USUAL / FOLDER / PROGRAM
+    print(f"[clean] the usual build: {made.relative_to(ROOT)}, {made.stat().st_size:,} bytes; no folder {USUAL.name}/{FOLDER}/exact-link: "
+          f"{not (made.parent / 'exact-link').exists()}")
     return 0
 
 
@@ -61,12 +69,12 @@ def contents(path: Path) -> tuple[list[tuple], list[tuple]]:
 
     for symbol in object_.symbols:
         if symbol.section > 0 and symbol.storage in (coff.EXTERNAL, coff.STATIC) and not section_name(symbol) and not LABEL.match(symbol.name):
-            homes.setdefault(symbol.section, symbol.name)
+            homes.setdefault(symbol.section, NUMBER.sub("", symbol.name))
 
     def name(symbol: coff.Symbol) -> tuple:
         if match := LABEL.match(symbol.name):
             return match[1], homes.get(symbol.section), symbol.value
-        return (symbol.name, homes.get(symbol.section), symbol.value) if section_name(symbol) else (symbol.name,)
+        return (symbol.name, homes.get(symbol.section), symbol.value) if section_name(symbol) else (NUMBER.sub("", symbol.name),)
 
     return ([(homes.get(number), section.name, section.flags, section.size, section.data,
               tuple((fixup.offset, fixup.kind, name(fixup.symbol)) for fixup in section.relocations))
@@ -86,9 +94,9 @@ def run(measure: set[str] | None = None) -> int:
     """`measure`: the tree has no empty lines, and these files would have some. Then the units whose objects differ say which files
     need them (config/exact/clean-lines.tsv)."""
     if old := link.stale():
-        print(f"[clean] {len(old)} of our objects are older than their sources, `homm4 build` first: {' '.join(old[:8])}")
+        print(f"[clean] {len(old)} of our objects are older than their sources, `{image.command()} build` first: {' '.join(old[:8])}")
         return 1
-    compile_tree(BUILD, GAME, HOMM4_EXACT="ON", HOMM4_MSVC_SP3_DIR=toolchain("msvc6-sp3"), HOMM4_MSVC5_DIR=toolchain("msvc5.0-rtm"),
+    compile_tree(BUILD, TARGET, HOMM4_EXACT="ON", HOMM4_MSVC_SP3_DIR=toolchain("msvc6-sp3"), HOMM4_MSVC5_DIR=toolchain("msvc5.0-rtm"),
                  HOMM4_MSVCRT=trees() / "runtime/MSVCRT.DLL",
                  HOMM4_FAKETIME_LIB=os.environ["HOMM4_FAKETIME_LIB"])
     made = {path.name.split(".")[0]: path for path in BUILD.rglob("*.obj") if "CMakeFiles" in path.parts}
@@ -102,17 +110,17 @@ def run(measure: set[str] | None = None) -> int:
         exact_lines.measured(differ, measure)
         rows = len(exact_lines.needed())
         print(f"[clean] {exact_lines.NEEDED.relative_to(ROOT)}: {rows} of {len(measure)} files need their lines"
-              + (": `homm4 clean --verify` once more, with them" if rows else ", and the tree of `homm4 clean` is this one from now on"))
+              + (f": `{image.command()} clean --verify` once more, with them" if rows else ", and the tree of `homm4 clean` is this one from now on"))
         if rows:
             return 1
-    image, ours = BUILD / "src/game/heroes4.exe", exact.FOLDER / "heroes4.exe"
+    built, ours = BUILD / FOLDER / PROGRAM, exact.FOLDER / PROGRAM
     if not ours.is_file() or ours.stat().st_mtime < max((cc.BASE / f"{unit}.obj").stat().st_mtime for unit in tables.game_units()):
-        print("[clean] heroes4.exe is not compared: `homm4 link --exact` writes ours")
+        print(f"[clean] {PROGRAM} is not compared: `{image.command()} link --exact` writes ours")
         return int(set(found) != {"the same"})
-    same = image.read_bytes() == ours.read_bytes()
-    print(f"[clean] heroes4.exe, SHA-256 {hashlib.sha256(image.read_bytes()).hexdigest()}, is "
-          + ("the same as ours of the exact link, byte for byte" if same else f"NOT the same: {image} and {ours}"))
-    # The end of the branch's own build: its comparison with the original, which writes GOG's file.
+    same = built.read_bytes() == ours.read_bytes()
+    print(f"[clean] {PROGRAM}, SHA-256 {hashlib.sha256(built.read_bytes()).hexdigest()}, is "
+          + ("the same as ours of the exact link, byte for byte" if same else f"NOT the same: {built} and {ours}"))
+    # The end of the branch's own build: its comparison with the original, which of the game also writes GOG's file.
     holds = subprocess.run(["cmake", "--build", str(BUILD), "-j", str(JOBS)], check=False).returncode == 0
     print("[clean] the branch's comparison with the original " + ("holds" if holds else "FAILS"))
     return int(set(found) != {"the same"} or not same or not holds)

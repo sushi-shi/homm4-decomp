@@ -8,7 +8,7 @@
     config/exact/*.tsv ------------------>  cmake/exact-link/, what the exact link tells the linker
     scripts/homm4/core ------------------>  tools/heroes4/
 
-None of them holds a part of the original: the pictures come out of the reader's own executable.
+These are the game's; homm4.clean.editor writes those of the campaign editor, with the functions of this file. None of them holds a part of the original: the pictures come out of the reader's own executable.
 """
 from __future__ import annotations
 
@@ -18,19 +18,17 @@ from collections import Counter
 from pathlib import Path
 
 from homm4.build import link, projects, vendor
-from homm4.core import exact_link, resources, tables, tsv
+from homm4.core import exact_link, image, resources, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import EDITS, VIEW
 from homm4.core.project import ROOT, SPEC, includes, sources
 
 WRITTEN = "Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost."
 #: What the tools of the source branch take over from ours, and how the package is called there.
-CORE, PACKAGE = ("coff", "exact_link", "pe", "placeholders", "resources", "tsv"), "heroes4"
-#: The tables of `homm4 link --exact`, and where the source branch has them.
-EXACT, EXACT_THERE = ROOT / "config/exact", "cmake/exact-link"
+CORE, PACKAGE = ("coff", "cut", "exact_link", "pe", "placeholders", "resources", "tsv"), "heroes4"
+#: The tables of `homm4 link --exact`, and where the source branch has those of the game.
+EXACT, EXACT_THERE = ROOT / image.path("config/exact"), "cmake/exact-link"
 ZLIB, SMARTHEAP, MILES = "zlib", "haw32m", "mss32"
-#: The compiler that signed the object of Miles: that of the Processor Pack.
-SIGNED = tables.signature(MILES)
 #: The flags of link.compile_c.
 C_FLAGS = ("/O2", "/MT", "/DNDEBUG")
 OPTIONS_OF_LINK = [option.lower() for option in link.OPTIONS if option not in ("/NOLOGO", "/MACHINE:IX86")]
@@ -44,22 +42,26 @@ def table(header: list[str], rows: list[tuple], banner: str) -> bytes:
 # CMake
 
 def linked() -> tuple[list[str], list[str]]:
-    """The files of the game, with the C files of link.py at their places, and the units of zlib, in the order of the link."""
+    """The units of the game, with the C files of link.py at their places, and the units of zlib, in the order of the link."""
     order = [unit for unit in tables.link_order() if unit.unit in sources()]
-    before = {unit: name for name, unit in link.C_FILES.items() if unit}
+    before = {unit: f"{name}.c" for name, unit in link.C_FILES.items() if unit}
     game = [name for unit in order if unit.lib == "-" for name in (before.get(unit.unit), unit.unit) if name]
-    return [*game, *(name for name, unit in link.C_FILES.items() if unit is None)], [unit.unit for unit in order if unit.lib == ZLIB]
+    return [*game, *(f"{name}.c" for name, unit in link.C_FILES.items() if unit is None)], [unit.unit for unit in order if unit.lib == ZLIB]
 
 
 def compile_calls(target: str, names: list[str], folder: Path) -> list[str]:
-    """heroes4_compile() for all sources with the usual flags, then once more for those with others."""
-    flags, file = {}, {}
+    """heroes4_compile() for all sources with the usual flags, then once more for those with others. A name with an ending is a file of
+    `folder` that is no unit. CMake compiles a file once for a target, so a second unit of the same file is told by heroes4_again()."""
+    flags, file, again, times = {}, {}, [], Counter(sources()[name].path for name in names if name in sources())
     for name in names:
         unit = sources().get(name)
-        file[name] = Path(projects.os.path.relpath(unit.path, folder)).as_posix() if unit else f"{name}.c"
+        file[name] = Path(projects.os.path.relpath(unit.path, folder)).as_posix() if unit else name
+        if unit and times[unit.path] > 1 and unit.path.stem != name:
+            again.append(f"heroes4_again({name} {file[name]})")
+            file[name] = f"${{CMAKE_CURRENT_BINARY_DIR}}/again/{name}{unit.path.suffix}"
         flags[name] = tuple(flag for flag in unit.flags if flag not in ("/nologo", "/c") and not flag.startswith("/Fp")) if unit else C_FLAGS
     usual = Counter(flags.values()).most_common(1)[0][0]
-    lines = [f"heroes4_compile({target} FLAGS {' '.join(usual)}", "  SOURCES", *(f"    {file[name]}" for name in names), ")"]
+    lines = [*again, f"heroes4_compile({target} FLAGS {' '.join(usual)}", "  SOURCES", *(f"    {file[name]}" for name in names), ")"]
     for other in sorted(set(flags.values()) - {usual}):
         lines += ["", f"heroes4_compile({target} FLAGS {' '.join(other)}", "  SOURCES",
                   *(f"    {file[name]}" for name in names if flags[name] == other), ")"]
@@ -68,6 +70,7 @@ def compile_calls(target: str, names: list[str], folder: Path) -> list[str]:
 
 def cmake() -> dict[str, bytes]:
     game, zlib = linked()
+    product, build = tables.signature(MILES)            # of the compiler that signed the object of Miles: that of the Processor Pack
     folders = (path.relative_to(ROOT) for path in includes())
     top = [f"# {WRITTEN}", "", "set(HEROES4_INCLUDES", *(f'  "${{PROJECT_SOURCE_DIR}}/{folder}"' for folder in folders), ")", "",
            "# zlib 1.1.3. The original was compiled with Service Pack 3, the game with Service Pack 5.",
@@ -77,7 +80,7 @@ def cmake() -> dict[str, bytes]:
            f"heroes4_compiler({SMARTHEAP} HOMM4_MSVC5_DIR msvc5.0-rtm)", "",
            "# The one function of the Miles Sound System that is not in its DLL. It stands in mss32.lib, behind the imports.",
            f"add_library({MILES} OBJECT)", *compile_calls(MILES, list(tables.library_units(MILES)), ROOT / "src"),
-           f"heroes4_sign({MILES} {SIGNED[0]} {SIGNED[1]})", "",
+           f"heroes4_sign({MILES} {product} {build})", "",
            "add_subdirectory(game)", ""]
     libraries = [name if name in (ZLIB, SMARTHEAP) else f"{name}.lib" for name in link.LIBRARIES]
     lines = [f"# {WRITTEN}", "",
@@ -203,35 +206,41 @@ def retail_tables() -> dict[str, bytes]:
             "length and relocs, the number of the relocations: measured on the published library, compiled with this compiler.")}
 
 
-def exact_tables() -> dict[str, bytes]:
-    """What the exact link tells the linker: our four tables with the columns that the link reads. The places in the original stay
-    here, except where the place is the number that the link writes."""
+def exact_tables(there: str = EXACT_THERE) -> dict[str, bytes]:
+    """What the exact link tells the linker: our tables with the columns that the link reads. The places in the original stay
+    here, except where the place is the number that the link writes. An image has the last two only if it needs them."""
     def rows(name: str, *columns: str) -> list[tuple[str, ...]]:
         return [tuple(row[column] for column in columns) for row in tsv.read(EXACT / name)]
 
     about = "docs/exact-build.md says what the exact link does with it. unit: the source file without its ending"
-    return {
-        f"{EXACT_THERE}/{exact_link.FOLD}": table(["unit", "name"], sorted(rows(exact_link.FOLD, "unit", "name")),
+    found = {
+        f"{there}/{exact_link.FOLD}": table(["unit", "name"], sorted(rows(exact_link.FOLD, "unit", "name")),
             "Of several functions with the same code the linker keeps one. These are the ones that the original kept, where the linker\n"
             f"by itself would keep another copy. {about};\n"
             "`libcmt/x` is the object x of the compiler's own library. name: the function as the compiler writes it."),
-        f"{EXACT_THERE}/{exact_link.CHECKSUMS}": table(["rva", "unit", "name"], rows(exact_link.CHECKSUMS, "rva", "unit", "name"),
+        f"{there}/{exact_link.CHECKSUMS}": table(["rva", "unit", "name"], rows(exact_link.CHECKSUMS, "rva", "unit", "name"),
             "Small functions that correct `this` and jump on. The linker makes one of equal ones only if the compiler gave them the same\n"
             "checksum, and for these the compiler's checksum depends on the function behind them. Here those with the same number become\n"
             f"one, as in the original. {about}.\n"
             "rva: the number, which is the place of the function in the original."),
-        f"{EXACT_THERE}/{exact_link.ORDER}": table(["unit", "section", "name", "last", "behind"],
+        f"{there}/{exact_link.ORDER}": table(["unit", "section", "name", "last", "behind"],
                                                    rows(exact_link.ORDER, "unit", "section", "name", "last", "behind"),
             "What stands at another place inside its object than in the original. A row moves a block: what the compiler wrote from `name`\n"
             "through `last` (empty: `name` alone) goes behind `behind`, or to the front for `-`. The rows of a unit are done one after the\n"
             f"other. {about}.\n"
-            "section: `.text` for functions, the others are data."),
-        f"{EXACT_THERE}/{exact_link.MARKS}": table(["unit", "name", "original"], rows(exact_link.MARKS, "unit", "name", "original"),
+            "section: `.text` for functions, the others are data.")}
+    if (EXACT / exact_link.TURNS).is_file():
+        found[f"{there}/{exact_link.TURNS}"] = table(["unit", "name"], rows(exact_link.TURNS, "unit", "name"),
+            "Functions with the same code that lead to other such functions. The linker makes one of them or not by their order in its list.\n"
+            f"These stand in front of all others of their length, in this order. {about}.")
+    if (EXACT / exact_link.MARKS).is_file():
+        found[f"{there}/{exact_link.MARKS}"] = table(["unit", "name", "original"], rows(exact_link.MARKS, "unit", "name", "original"),
             "Type information of classes that have the same base twice. In one object the compiler calls at most one such class ambiguous,\n"
             "and which one depends on where its memory lay. These are the classes that it marks otherwise than the original has them.\n"
             f"{about}.\n"
             "original: the value there, 5 with the mark and 1 without. This is the one table that changes data of an object: one number in\n"
-            "the copy that the linker reads.")}
+            "the copy that the linker reads.")
+    return found
 
 
 def pictures() -> bytes:
@@ -264,11 +273,13 @@ def tools() -> dict[str, bytes]:
     for name in CORE:
         text = (ROOT / f"scripts/homm4/core/{name}.py").read_text()
         found[f"tools/{PACKAGE}/{name}.py"] = text.replace("homm4.core", PACKAGE).encode()
-    retail = SPEC["inputs"]["retail"]
-    known = {key: retail[key] for key in ("size", "sha256", "resources_sha256")}
-    text = (f'"""{PACKAGE}.project - the original that this source belongs to. {WRITTEN}"""\n'
+    pins = image.pins()
+    known = {"retail": {key: pins[image.GAME][key] for key in ("size", "sha256", "resources_sha256")},
+             "editor": {key: pins["editor"][key] for key in ("size", "sha256")}}
+    text = (f'"""{PACKAGE}.project - the two originals that this source belongs to. {WRITTEN}"""\n'
             "from pathlib import Path\n\nROOT = Path(__file__).resolve().parents[2]\n"
-            f"#: heroes4.exe of the English Complete 3.0 of GOG; `resources_sha256` is that of the linker's own .rsrc.\nSPEC = {{'inputs': {{'retail': {known!r}}}}}\n")
+            "#: heroes4.exe and campaign_editor.exe of the English Complete 3.0 of GOG; `resources_sha256` is that of the linker's own .rsrc.\n"
+            "SPEC = {'inputs': {\n" + "".join(f"    {key!r}: {row!r},\n" for key, row in known.items()) + "}}\n")
     return found | {f"tools/{PACKAGE}/project.py": text.encode(), f"tools/{PACKAGE}/__init__.py": b""}
 
 

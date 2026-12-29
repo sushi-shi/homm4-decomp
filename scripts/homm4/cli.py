@@ -69,7 +69,7 @@ GROUPS = (
 MODULES = {name: module for _, verbs in GROUPS for name, module, _, _ in verbs}
 #: The commands that work on any image (homm4.core.image). The others read tables that only the game has.
 IMAGES = {"init", "configure", "build", "status", "cc", "claims", "model", "delink", "normalize", "report", "census", "link-view", "link", "link-diff",
-          "placements", "library-objects", "sema", "vc6", "debt", "null-constants", "defaults", "claim-comments"}
+          "placements", "library-objects", "sema", "vc6", "debt", "null-constants", "defaults", "claim-comments", "clean"}
 #: An option that is a module of its own, because it needs layers behind that of its command.
 OPTIONS = {("order", "--states"): "vc6.order_states"}
 #: What homm3-decomp calls the same thing.

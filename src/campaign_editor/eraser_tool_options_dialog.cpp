@@ -42,7 +42,7 @@ void t_eraser_tool_options_dialog::set_brush_size(int size)
 		return;
 	m_brush_size = size;
 	if (m_initialized)
-		UpdateData(false);
+		UpdateData(FALSE);
 }
 
 VA(0x005bf4d0, 0x3d)
@@ -57,10 +57,10 @@ VA(0x005bf510, 0x29)
 BOOL t_eraser_tool_options_dialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	m_terrain_type_label.EnableWindow(false);
-	m_terrain_type_box.EnableWindow(false);
+	m_terrain_type_label.EnableWindow(FALSE);
+	m_terrain_type_box.EnableWindow(FALSE);
 	m_initialized = true;
-	return true;
+	return TRUE;
 }
 
 VA(0x005bf540, 0x21)

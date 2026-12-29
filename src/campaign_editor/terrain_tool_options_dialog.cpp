@@ -7,6 +7,7 @@
 #include "campaign_editor_strings.h"
 #include "constructor_failure.h"
 #include "dialog_template_data.h"
+#include "enum_operators.h"
 #include "full_terrain_type.h"
 #include "resource.h"
 
@@ -244,10 +245,9 @@ void t_terrain_tool_options_dialog::t_impl::on_type_changed()
 VA(0x00640000, 0x6a)
 void t_terrain_tool_options_dialog::t_impl::fill_type_box()
 {
-	for (int i = 0; i < k_terrain_count; i++)
+	for (t_terrain_type terrain = k_terrain_water; terrain < k_terrain_count; enum_incr(terrain))
 	{
-		t_terrain_type terrain = static_cast<t_terrain_type>(i);
-		int            subtype_count = get_terrain_subtype_count(terrain);
+		int subtype_count = get_terrain_subtype_count(terrain);
 
 		for (int subtype = 0; subtype < subtype_count; subtype++)
 			add_type(m_type_box, get_terrain_type_name(terrain, subtype).c_str(),
@@ -311,7 +311,7 @@ BOOL t_terrain_tool_options_dialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 	m_impl->on_init_dialog();
-	return true;
+	return TRUE;
 }
 
 VA(0x006405a0, 0x1f)
@@ -332,8 +332,11 @@ void t_terrain_tool_options_dialog::OnDestroy()
 	CDialog::OnDestroy();
 }
 
-// Chosen, not proven: the empty texts of the exception for the roads and for the rocks. The release
-// build has two such constants; the terrain's call takes the literal that every empty text shares.
+// Chosen for the match, not proven: separate arrays for the road and rock error messages.
+//
+// Evidence: the two calls in 0x640650 use 0x74b0e8. Those in 0x640b60 use
+// 0x74b1a0. Both point to zero bytes just before the respective MFC message
+// maps. Terrain at 0x640000 uses the common empty string at 0x81e44c.
 static char const k_road_message[] = "";
 
 void t_road_tool_options_dialog_client::on_brush_size_changed(t_road_tool_options_dialog& dialog, int size)
@@ -385,12 +388,8 @@ VA(0x00640650, 0x67)
 void t_road_tool_options_dialog::t_impl::fill_type_box()
 {
 	add_type(m_type_box, k_road_eraser_str.c_str(), k_road_none, k_road_message);
-	for (int i = k_road_none + 1; i < k_road_type_count; i++)
-	{
-		t_road_type type = static_cast<t_road_type>(i);
-
+	for (t_road_type type = k_road_gravel; type < k_road_type_count; enum_incr(type))
 		add_type(m_type_box, get_road_type_description(type).c_str(), type, k_road_message);
-	}
 }
 
 void t_road_tool_options_dialog::t_impl::update_data(bool save)
@@ -447,7 +446,7 @@ BOOL t_road_tool_options_dialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 	m_impl->on_init_dialog();
-	return true;
+	return TRUE;
 }
 
 void t_road_tool_options_dialog::on_brush_size_clicked()
@@ -518,12 +517,8 @@ VA(0x00640b60, 0x67)
 void t_rock_terrain_tool_options_dialog::t_impl::fill_type_box()
 {
 	add_type(m_type_box, k_rock_terrain_eraser_str.c_str(), k_rock_none, k_rock_message);
-	for (int i = k_rock_none + 1; i < k_rock_terrain_type_count; i++)
-	{
-		t_rock_terrain_type type = static_cast<t_rock_terrain_type>(i);
-
+	for (t_rock_terrain_type type = k_rock_cave; type < k_rock_terrain_type_count; enum_incr(type))
 		add_type(m_type_box, get_rock_terrain_type_description(type).c_str(), type, k_rock_message);
-	}
 }
 
 VA(0x00640bd0, 0x15)
@@ -581,7 +576,7 @@ BOOL t_rock_terrain_tool_options_dialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 	m_impl->on_init_dialog();
-	return true;
+	return TRUE;
 }
 
 void t_rock_terrain_tool_options_dialog::on_brush_size_clicked()

@@ -22,7 +22,19 @@
 namespace
 {
 	int const k_group_count = 12;
-	int const k_rock_count = k_rock_terrain_type_count - 1;
+	int const k_rock_count = k_rock_terrain_type_count - k_rock_cave;
+
+	// Each side has a bit for each end, in clockwise order.
+	// Bits:  7 6   5 4   3 2   1 0
+	// Side:   N     W     S     E
+	int const k_side_count = k_direction_count / 2;
+	int const k_bits_per_side = 2;
+	int const k_mask_bits = k_side_count * k_bits_per_side;
+	int const k_mask_count = 1 << k_mask_bits;
+
+	unsigned char const k_counter_clockwise_end = 1;
+	unsigned char const k_clockwise_end = 2;
+	unsigned char const k_whole_side = k_counter_clockwise_end | k_clockwise_end;
 
 	struct t_mask_list
 	{
@@ -249,18 +261,20 @@ namespace
 
 	typedef t_vector_set<int> t_wall_choices;
 
-	typedef t_static_vector<t_wall_choices, 256> t_wall_masks;
+	typedef t_static_vector<t_wall_choices, k_mask_count> t_wall_masks;
 
 	bool has_diagonal_gap(unsigned char mask)
 	{
-		for (int i = 0; i < 4; ++i)
+		// Examine each adjacent pair for the same exposed end (01 01 or 10 10).
+		for (int i = 0; i < k_side_count; ++i)
 		{
 			if ((mask & 0xf0) == 0x50 || (mask & 0xf0) == 0xa0)
 				return true;
 
 			unsigned value = mask;
 
-			mask = (value >> 2) | (value << 6);
+			mask = static_cast<unsigned char>((value >> k_bits_per_side)
+			                                  | (value << (k_mask_bits - k_bits_per_side)));
 		}
 		return false;
 	}
@@ -291,12 +305,13 @@ namespace
 
 			fill_masks(*result);
 
-			for (int mask = 1; mask < 256; ++mask)
+			for (int mask = 1; mask < k_mask_count; ++mask)
 			{
 				t_wall_choices& choices = (*result)[mask];
 
-				if (choices.empty() && !has_diagonal_gap(mask))
+				if (choices.empty() && !has_diagonal_gap(static_cast<unsigned char>(mask)))
 				{
+					// The same two fallback groups serve both cave and stone walls.
 					choices.reserve(2);
 					choices.insert(1);
 					choices.insert(2);
@@ -314,6 +329,8 @@ namespace
 		return masks[mask];
 	}
 
+	// Evidence: the vector constructor for an array of names is shared at
+	// 0x61ea20. A typedef replaces it with a different default constructor.
 	class t_model_names : public std::vector<char const*>
 	{
 	};
@@ -346,9 +363,9 @@ namespace
 			static t_model_lists const lists;
 			t_owned_ptr<t_wall_models> result(new t_wall_models);
 
-			for (t_rock_terrain_type i = k_rock_cave; i < k_rock_terrain_type_count; enum_incr(i))
+			for (t_rock_terrain_type type = k_rock_cave; type < k_rock_terrain_type_count; enum_incr(type))
 			{
-				int index = i - k_rock_cave;
+				int index = type - k_rock_cave;
 
 				for (int j = 0; j < k_group_count; ++j)
 				{
@@ -383,6 +400,8 @@ namespace
 		int                 m_group;
 	};
 
+	// Evidence: get_wall_map at 0x61cb70 calls the tree constructor at
+	// 0x61d980. A map typedef expands it in the caller.
 	class t_wall_map : public std::map<std::string, t_wall_info, t_string_insensitive_less>
 	{
 	};
@@ -516,7 +535,7 @@ namespace
 
 		void next_side()
 		{
-			m_shift += 2;
+			m_shift += k_bits_per_side;
 		}
 
 		bool update_wall();
@@ -550,14 +569,14 @@ namespace
 			if (get_rock(counter_clockwise(direction, 1)) != get_type())
 			{
 				if (get_rock(clockwise(direction, 1)) != get_type())
-					add_mask(3);
+					add_mask(k_whole_side);
 				else
-					add_mask(1);
+					add_mask(k_counter_clockwise_end);
 			}
 			else if (get_rock(clockwise(direction, 1)) != get_type())
-				add_mask(2);
+				add_mask(k_clockwise_end);
 			else if (get_rock(direction) != get_type())
-				add_mask(3);
+				add_mask(k_whole_side);
 
 			enum_incr(direction, 2);
 			next_side();

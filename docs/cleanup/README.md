@@ -8,6 +8,12 @@ a lever is accepted only for a function that it makes exact, and it is flagged: 
 The [game audit](audit.md) lists the tasks and the commands that count what remains. Its [whole-file review](code-review.md)
 covered the game files present at the time. The [campaign editor review](editor.md) has its own queue and evidence.
 
+A second round goes through both programs with one rule: **what comes from a real source stays, and everything else is questioned**,
+names, enumerations, constants and helpers alike. Real sources are the names and assert texts of the debug build, the type
+information of both programs, decorated names, strings and names of resources, the symbols of the Mac program, the Chinese edition,
+the headers of the libraries and their published documentation. [The passes of the second round](audit.md#the-second-round) says
+which questions are asked and in which order.
+
 ## How to find it
 
 ```sh
@@ -43,7 +49,26 @@ sees there is the [era-review](../../.agents/skills/era-review/SKILL.md) skill.
 
 A place that was read and stays gets a row in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) with the reason, such as a
 witness of the debug build or a rule of a library. "It is exact this way" is no reason alone. A row that covers nothing any more
-is reported as spent.
+is reported as spent. Before you delete it, look whether its place is still there under another spelling: when `NULL` replaced `0`,
+six rows lost their places in this way and kept their reasons.
+
+Two comments keep a place without a row: `Dead in retail (...)` at a local that nobody reads, and `Chosen for the match, not proven` or
+a flag above a function, for what moves the inliner in it. `homm4 debt` counts these in a column of their own, and `--kept` prints
+the comment as the reason. The witness of such a local is the debug build, so in a function that the debug build does not have the
+heading keeps nothing, and the same goes for a row that cites the debug build for a unit that it lacks. Such a place needs
+another witness: a row that names the address in the game.
+
+## What is fitting, and what a person leaves behind
+
+The project's owner has settled two questions that came up again and again:
+
+- **What a person leaves behind is fine.** A forgotten local, braces round one statement, a closing `return;`, a subexpression with a
+  name: programmers write these every day. They need a word that they are chosen, and no time is spent on removing them. Not fine
+  is what nobody writes for its own sake: a jump to a bare `return`, a bare block that only ends a lifetime, a reference
+  or pointer that only holds a register, the body of a helper pasted beside the helper, a helper with one caller that nothing shows, a
+  declaration that is there for its number.
+- **Dead code under `if (false)` is first a lead.** Such a branch, or an expression whose result is dropped, is what the release build leaves
+  of a macro that is empty there: a trace, a log, a timer, an assert. Look for the macro before you call the code a device.
 
 ## One page for each kind
 
@@ -56,7 +81,7 @@ is reported as spent.
 - [Null pointer constants](null-constants.md)
 - [Default arguments](default-arguments.md)
 - [Warnings of the compilers](compiler-warnings.md)
-- [Names that are ours](name-review.md), and what proves the others
+- [Names that are ours](name-review.md), what proves the others, and the verdict on each
 
 ## Pointers and loop variables
 

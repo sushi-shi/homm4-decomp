@@ -216,7 +216,7 @@ void t_spell_sparks::cast(t_counted_ptr<t_combat_creature> caster, t_direction d
 VA(0x008670a0, 0x1c5)
 void t_spell_sparks::execute(t_combat_creature& target)
 {
-	t_counted_ptr<t_combat_spell> hold = this; // the battlefield forgets the spell now
+	t_counted_ptr<t_combat_spell> self = this; // the battlefield forgets the spell now
 	t_direction                   direction = target.get_current_direction();
 	t_combat_creature_list        targets = get_sparks_targets(m_caster, direction);
 

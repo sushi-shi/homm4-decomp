@@ -148,7 +148,7 @@ VA(0x0080dfa0, 0x715)
 bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 {
 	t_turn_duration_timer_suspender   suspender(frame->get_turn_duration_timer());
-	t_counted_ptr<t_saved_combat>     holder(this);
+	t_counted_ptr<t_saved_combat>     self(this);
 	t_combat_result                   result = k_combat_result_none;
 	t_counted_ptr<t_army>             new_army;
 	t_counted_ptr<t_adventure_object> defending_object;

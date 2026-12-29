@@ -8,6 +8,7 @@
   homm4 debt --unread                the files that nobody has read whole, by config/reviews/files.tsv; the last line counts them
   homm4 debt --against FILE          the table beside one saved with --save FILE; --json prints it as JSON
   homm4 debt --write-readme          the table into docs/todos/reconstruction_debt.md
+  homm4 --image editor debt          the editor's files and reviews, without the game's debug map
 
 A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two files because the original
 had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted. Its kind can name a
@@ -18,6 +19,7 @@ detail as well, as in --sites. What moves the inliner in a function that is flag
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -29,15 +31,16 @@ from functools import cache
 from pathlib import Path
 
 from homm4.cleanliness import levers, scan
-from homm4.core import tables, tsv
+from homm4.core import image, tables, tsv
 from homm4.core.project import ROOT
 
-REVIEWS = ROOT / "config/reviews/debt.tsv"
-READ = ROOT / "config/reviews/files.tsv"
-PAGE = ROOT / "docs/todos/reconstruction_debt.md"
+COMMAND = "homm4 debt" if image.IS_GAME else f"homm4 --image {image.KEY} debt"
+REVIEWS = ROOT / image.path("config/reviews/debt.tsv")
+READ = ROOT / image.path("config/reviews/files.tsv")
+PAGE = ROOT / image.path("docs/todos/reconstruction_debt.md")
 #: Kind -> what it means. The order is that of the table.
 KINDS = {
-    "flagged": "a lever that makes its function exact, or a body of ours for a lost one; each has a row in docs/cleanup/levers.md",
+    "flagged": f"a lever that makes its function exact, or a body of ours for a lost one; each has a row in {levers.PAGE.relative_to(ROOT)}",
     "chosen form": "a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals",
     "proven name": "a variable, class or assert of the debug build that no source has under this name",
     "call 2002 lacks": "an inline function that the debug build has first in a later object, or nowhere, and a sister of it here",
@@ -72,6 +75,8 @@ KINDS = {
     "said to be unused": "a comment that calls something unused, without the heading Dead in retail",
     "dead code": "a function without a claim and without that heading whose name stands nowhere else, or a heading in other words",
 }
+if not image.IS_GAME:
+    del KINDS["proven name"], KINDS["call 2002 lacks"]
 #: Kind -> what finds its places. The packages behind this one fill it: homm4.sema.debt, which is the command.
 LATER: dict[str, Callable[[list[str]], list[tuple[str, str, int, str]]]] = {}
 #: Kind -> whether its question was not asked of a file. Filled from there, too.
@@ -193,9 +198,9 @@ def words(values: str) -> set[str]:
 
 
 def twice(records: dict[str, list], sites: dict[str, list]) -> None:
-    ours = known()
+    ours = known() if image.IS_GAME else set()
     types = {name for table in ("shapes.tsv", "variables.tsv") for row in tsv.read(tables.SYMBOLS / table)
-             for name in re.findall(r"W4(\w+)@", row["name"])}
+             for name in re.findall(r"W4(\w+)@", row["name"])} if image.IS_GAME else set()
 
     def original(row: tuple) -> bool:
         """The game or the debug build has this copy, so the original wrote it twice as well."""
@@ -291,11 +296,11 @@ def devices(names: list[str]) -> list[str]:
     """What `homm4 build --fast` prints about these units: levers without a row or a flag, and one line for each unit that has a place of
     WATCHED which nobody has reviewed."""
     headers = {path: unit for unit, paths in scan.owners().items() for path in paths}
-    rows, lines = tsv.read(REVIEWS), levers.unpaired(names)
+    rows, lines = tables.rows(REVIEWS), levers.unpaired(names)
     for name in names:
         if name not in scan.units():
             continue
-        header = ROOT / f"include/game/{name}.h"
+        header = scan.FOLDERS[1] / f"{name}.h"
         read = {name, headers.get(header, name)}
         own = {str(path.relative_to(ROOT)) for path in (scan.units()[name], header)}
         found = [site for unit in sorted(read) for site in scan.read(unit)["sites"]
@@ -305,7 +310,7 @@ def devices(names: list[str]) -> list[str]:
             groups = defaultdict(list)
             for kind, detail, file, line, _ in found:
                 groups[detail or kind].append(str(line) if file.endswith(".cpp") else f"{Path(file).name}:{line}")
-            lines.append(f"{name}: not reviewed, and it only moves the inliner (`homm4 debt`): " + "; ".join(
+            lines.append(f"{name}: not reviewed, and it only moves the inliner (`{COMMAND}`): " + "; ".join(
                 f"{what} {', '.join(places[:4])}" + (f" and {len(places) - 4} more" if len(places) > 4 else "")
                 for what, places in groups.items()))
     return lines
@@ -313,9 +318,10 @@ def devices(names: list[str]) -> list[str]:
 
 def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     sites, records, errors = scan.gather(names)
-    written(sites)
+    if image.IS_GAME:
+        written(sites)
+        proven(sites)
     twice(records, sites)
-    proven(sites)
     for kind, find in LATER.items():
         sites[kind] += find(names)
     unclaimed(sites)
@@ -371,32 +377,40 @@ def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
 
 
 def page(sites: dict[str, list], kept: dict[str, list]) -> str:
-    lines = ["<!-- Written by `homm4 debt --write-readme`; do not edit. -->", "# Reconstruction debt", "",
-             "What a reconstruction leaves in the source and its authors would probably not have written, over `src/game` and",
-             "`include/game`. A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two",
-             "files because the original had it so. `homm4 debt --sites KIND` lists the places. What was read and stays has a row with",
-             "the reason in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) and counts as kept. The",
-             "[source cleanup](../cleanup/README.md) says how a place is closed.", "",
-             "|  | Kind | Open | Kept | What it is |", "| --- | --- | ---: | ---: | --- |"]
+    lines = [f"<!-- Written by `{COMMAND} --write-readme`; do not edit. -->"]
+    if image.IS_GAME:
+        lines += ["# Reconstruction debt", "",
+                  "What a reconstruction leaves in the source and its authors would probably not have written, over `src/game` and",
+                  "`include/game`. A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two",
+                  "files because the original had it so. `homm4 debt --sites KIND` lists the places. What was read and stays has a row with",
+                  "the reason in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) and counts as kept. The",
+                  "[source cleanup](../cleanup/README.md) says how a place is closed."]
+    else:
+        lines += ["# Editor reconstruction debt", "",
+                  f"Use `{COMMAND} --sites KIND` to review the editor's own files. The [editor review](../cleanup/editor.md)",
+                  f"tracks the work. Exceptions belong in `{REVIEWS.relative_to(ROOT)}`. The two game debug checks do not apply."]
+    lines += ["", "|  | Kind | Open | Kept | What it is |", "| --- | --- | ---: | ---: | --- |"]
     lines += [f"| [{' ' if found else 'x'}] | {kind} | {len(found):,} | {len(kept[kind]):,} | {KINDS[kind].replace('|', chr(92) + '|')} |"
               for kind, found in sites.items()]
     return "\n".join(lines) + "\n"
 
 
 def unread() -> int:
-    """Print the sources and headers without a row in files.tsv. A row whose file is gone is an error."""
+    """Files without a current review. The editor records the file hash in place of the game's per-function debug reviews."""
     files = {str(path.relative_to(ROOT)) for path in scan.texts()}
-    rows = [row["file"] for row in tsv.read(READ)]
-    if wrong := sorted({file for file in rows if file not in files or rows.count(file) > 1}):
+    rows = tables.rows(READ)
+    names = Counter(row["file"] for row in rows)
+    if wrong := sorted(file for file, count in names.items() if file not in files or count > 1):
         raise SystemExit(f"[debt] {READ.relative_to(ROOT)}: no such file, or two rows: {', '.join(wrong)}")
-    print("\n".join(sorted(files - set(rows))))
-    print("[debt] read whole: " + ", ".join(f"{sum(file.endswith(kind) for file in rows)} of {sum(file.endswith(kind) for file in files)} {what}"
+    read = {row["file"] for row in rows if image.IS_GAME or row["sha256"] == hashlib.sha256((ROOT / row["file"]).read_bytes()).hexdigest()}
+    print("\n".join(sorted(files - read)))
+    print("[debt] read whole: " + ", ".join(f"{sum(file.endswith(kind) for file in read)} of {sum(file.endswith(kind) for file in files)} {what}"
                                             for kind, what in ((".cpp", "sources"), (".h", "headers"))))
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="homm4 debt", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(prog=COMMAND, description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*")
     parser.add_argument("--sites", action="append", metavar="KIND[:DETAIL]")
     parser.add_argument("--kept", action="append", metavar="KIND[:DETAIL]")
@@ -410,13 +424,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--write-readme", action="store_true", help=f"write {PAGE.relative_to(ROOT)}")
     args = parser.parse_args(argv)
     if strangers := set(args.unit) - set(scan.units()):
-        raise SystemExit(f"[debt] no source of the game: {', '.join(sorted(strangers))}")
+        raise SystemExit(f"[debt] no source of the {image.KEY}: {', '.join(sorted(strangers))}")
     if args.unread:
         return unread()
     # What stands in two files shows only when both are read, so every unit is; the named ones choose the files.
     sites, errors = measure(list(scan.units()))
     if refused := sorted({error.partition(":")[0] for error in errors}):
-        print(f"[debt] clang refuses something in {', '.join(refused)} (--errors), and warns of nothing behind it")
+        print(f"[debt] clang refuses something in {', '.join(refused)} (--errors), and warns of nothing behind it", file=sys.stderr)
     kept, spent = reviewed(sites)
     if args.write_readme:
         if args.unit:
@@ -428,7 +442,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.stale:
         return spent > 0                # reviewed has named them
     if args.unit:
-        files = {str(path.relative_to(ROOT)) for name in args.unit for path in (scan.units()[name], ROOT / f"include/game/{name}.h")}
+        files = {str(path.relative_to(ROOT)) for name in args.unit for path in (scan.units()[name], scan.FOLDERS[1] / f"{name}.h")}
         sites, kept = ({kind: [site for site in found if site[1] in files] for kind, found in both.items()} for both in (sites, kept))
     if args.errors:
         print("\n".join(errors))

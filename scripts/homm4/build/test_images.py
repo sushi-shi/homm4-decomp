@@ -44,6 +44,9 @@ class Images(unittest.TestCase):
         self.assertEqual(os.environ[image.ENV], "editor")
         self.assertEqual(image.path("config/units.toml"), "config/units.editor.toml")
         self.assertEqual(image.path("config/match_baseline.tsv"), "config/match_baseline.editor.tsv")
+        self.assertEqual(image.path("config/reviews/files.tsv"), "config/reviews/editor/files.tsv")
+        self.assertEqual(image.path("docs/todos/reconstruction_debt.md"), "docs/todos/reconstruction_debt.editor.md")
+        self.assertEqual(image.path("docs/cleanup/levers.md"), "docs/cleanup/levers.editor.md")
         for path in ("debug", "vc6", "objdiff", "gen", "delink", "pdb"):
             self.assertEqual(image.path(f"build/{path}/a"), f"build/editor/{path}/a")
         self.assertEqual(image.path("build/orig/a"), "build/orig/a")
@@ -51,6 +54,7 @@ class Images(unittest.TestCase):
         image.select(["--image", "game", "init"])
         self.assertEqual(image.path("build.ninja"), "build.ninja")
         self.assertEqual(image.path("config/retail/functions.tsv"), "config/retail/functions.tsv")
+        self.assertEqual(image.path("config/reviews/debt.tsv"), "config/reviews/debt.tsv")
 
     def test_library_compilers_do_not_inherit_the_editor_mfc_tree(self):
         project.toolchain_includes.cache_clear()

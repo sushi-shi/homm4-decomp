@@ -5,6 +5,7 @@ from pathlib import Path
 
 from homm4.build import debug_link
 from homm4.cleanliness import debt
+from homm4.core import image
 from homm4.sema import first
 
 
@@ -15,6 +16,7 @@ def changed(file: str) -> bool:
 
 
 def main(argv: list[str] | None = None) -> int:
-    debt.LATER["call 2002 lacks"] = first.all_sisters
-    debt.UNASKED["call 2002 lacks"] = changed
+    if image.IS_GAME:
+        debt.LATER["call 2002 lacks"] = first.all_sisters
+        debt.UNASKED["call 2002 lacks"] = changed
     return debt.main(argv)

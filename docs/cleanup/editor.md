@@ -80,7 +80,20 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   in `create_script_action`, and the tree control casts in `edit_town`. Compare with MFC headers and the paired model.
   Take toolkit layout, map windows and brush control flow after their current matching work.
 
-Use the editor's debt inventory to choose the next group. Record one row per completed file with counts and remaining
-questions. Record exceptions by site and reason, removing spent entries. Reopen changed files. Keep this queue for active
-families and decisions. Finish when no files are unread, all findings are fixed or justified, all lever records pair,
-and every affected comparison has been verified.
+Choose the next group from the inventory. A unit selects its source and same-named header from a scan across all files,
+so duplicates in other units remain visible.
+
+```sh
+homm4 --image editor debt --unread
+homm4 --image editor debt --errors
+homm4 --image editor debt --files
+homm4 --image editor debt edit_army --sites "warning of clang"
+homm4 --image editor debt --stale
+homm4 --image editor null-constants --errors
+```
+
+Record one row per completed file in `config/reviews/editor/files.tsv` with counts, remaining questions and the
+`sha256sum` of the reviewed file. `--unread` reopens a file whose contents changed. Record exceptions by site and reason
+in `config/reviews/editor/debt.tsv`, removing spent rows. The first flag starts `docs/cleanup/levers.editor.md` in the
+[game table's format](levers.md). Keep this queue for active families and decisions. Finish when no files are unread,
+all findings are fixed or justified, all lever records pair, and every affected comparison has been verified.

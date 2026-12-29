@@ -1,6 +1,6 @@
-"""homm4.cleanliness.scan - what clang sees in the game's sources, for `homm4 debt`.
+"""homm4.cleanliness.scan - what clang sees in the selected image's sources, for `homm4 debt`.
 
-    src/game/*.cpp  include/game/*.h  --libclang-->  build/shared/debt/     sites: kind, detail, file, line, text
+    src/ and include/ of this image  --libclang-->   build/shared/debt/     sites: kind, detail, file, line, text
                                                                             declarations: what `debt` compares between files
 
 A header is read with the first unit that includes it. A unit is read again when one of its files or this one changes.
@@ -11,7 +11,7 @@ import json
 import re
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from functools import cache
+from functools import cache, lru_cache
 from itertools import takewhile
 from pathlib import Path
 
@@ -20,11 +20,12 @@ from clang.cindex import CursorKind as K
 from clang.cindex import TypeKind as T
 
 from homm4.compile import cc
-from homm4.core import clang, cpp_tokens, shared
+from homm4.core import clang, cpp_tokens, image, shared
 from homm4.core.project import ROOT, sources
 
 JOBS = 6
-FOLDERS = (ROOT / "src/game", ROOT / "include/game")
+SOURCE = image.GAME if image.IS_GAME else image.pin()["sources"]
+FOLDERS = (ROOT / "src" / SOURCE, ROOT / "include" / SOURCE)
 #: A name that says only where the thing lies, or that nobody knows it.
 PLACEHOLDER = re.compile(r"(?:^|_)(?:unknown|unk|field|sub|fn)(?:_?\d*|_[0-9a-f]+)?$|unknown", re.I)
 THROUGH = (K.UNEXPOSED_EXPR, K.PAREN_EXPR)
@@ -65,12 +66,13 @@ def texts() -> dict[Path, str]:
 
 @cache
 def included(path: Path) -> tuple[Path, ...]:
-    return tuple(header for name in cc.INCLUDE.findall(texts()[path]) if (header := FOLDERS[1] / name) in texts())
+    # resource.h lives beside the source files of the editor.
+    return tuple(header for name in cc.INCLUDE.findall(texts()[path]) for folder in FOLDERS if (header := folder / name) in texts())
 
 
 @cache
 def closure(path: Path) -> list[Path]:
-    """The game's headers that a file reaches, in the order in which they are met."""
+    """The image's own headers that a file reaches, in the order in which they are met."""
     found, open_ = {}, [path]
     while open_:
         for header in included(open_.pop()):
@@ -80,8 +82,14 @@ def closure(path: Path) -> list[Path]:
     return list(found)
 
 
+@cache
 def units() -> dict[str, Path]:
-    return {unit: row.path for unit, row in sources().items() if row.path in texts()}
+    """One unit per source. Twelve further objects in the editor compile stdafx.cpp for the same initializer."""
+    names = {}
+    for unit, row in sources().items():
+        if row.path in texts() and (row.path not in names or unit == row.path.stem):
+            names[row.path] = unit
+    return {unit: path for path, unit in names.items()}
 
 
 @cache
@@ -176,7 +184,10 @@ def repeated(call, text) -> list:
 def outside(cursor) -> bool:
     """Declared by Windows or by a library."""
     named = cursor.referenced if cursor is not None else None
-    return bool(named and named.location.file and Path(named.location.file.name) not in texts())
+    if not named or not named.location.file:
+        return False
+    path = Path(named.location.file.name)
+    return path not in texts() and (image.IS_GAME or not path.is_relative_to(ROOT / "include/game"))
 
 
 def demanded(cursor, above) -> bool:
@@ -196,7 +207,8 @@ class Scan:
         self.sites, self.records, self.locals = {}, [], {}
         self.enums, self.numbers = [], set()
         self.lines = {name: texts()[path].split("\n") for name, path in self.files.items()}
-        self.unit = clang.parse(units()[unit], texts(), WARNINGS)
+        source = units()[unit]
+        self.unit = clang.parse(source, texts() if image.IS_GAME else dependencies(source), WARNINGS)
         for cursor in self.unit.cursor.get_children():
             if cursor.location.file and cursor.location.file.name in self.files:
                 self.walk(cursor, [])
@@ -346,8 +358,9 @@ class Scan:
                 self.site("number for an enum", "case", cursor)
 
     def integer_literal(self, cursor, above):
-        text = self.text(cursor)
-        if not text or not text[0].isdigit() or (value := int(re.sub(r"[uUlL]+$|i64$", "", text), 0)) < 3:
+        # A literal may be wider in clang's text (0L for 0). Read just its token in the original.
+        token = next(cpp_tokens.tokens(self.text(cursor)), None)
+        if token is None or token.kind != "number" or (value := int(re.sub(r"[uUlL]+$|i64$", "", token.text), 0)) < 3:
             return
         detail = self.meaning(cursor, value, above)
         outer = [parent.kind for parent in above]
@@ -621,11 +634,19 @@ def programs(*files: str) -> list[bytes]:
     return [*(Path(file).read_bytes() for file in (*files, __file__, cpp_tokens.__file__)), *clang.surroundings()]
 
 
+@lru_cache(maxsize=1)
+def dependencies(source: Path) -> dict[Path, str]:
+    """Inputs to the key and the following parse. Shared headers can change an editor expression without owning a finding."""
+    if image.IS_GAME:
+        return {path: texts()[path] for path in (source, *closure(source))}
+    return cc.project_texts(source)
+
+
 def key(unit: str, *files: str) -> str:
     """Everything that the facts of a unit come from."""
-    reached = (units()[unit], *closure(units()[unit]))
+    reached = dependencies(units()[unit])
     names = [" ".join(str(path.relative_to(ROOT)) for path in paths).encode() for paths in (owners()[unit], reached)]
-    return shared.digest([*programs(*files), *names, *(texts()[path].encode("latin-1") for path in reached)])
+    return shared.digest([*programs(*files), *names, *(text.encode("latin-1") for text in reached.values())])
 
 
 def read(unit: str) -> dict:

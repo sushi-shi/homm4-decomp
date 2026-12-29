@@ -18,9 +18,10 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4.cleanliness import scan
+from homm4.core import image
 from homm4.core.project import ROOT
 
-PAGE = ROOT / "docs/cleanup/levers.md"
+PAGE = ROOT / image.path("docs/cleanup/levers.md")
 #: "The FLAGGED FOR CLEANUP note there" points to another flag.
 FLAG = re.compile(r"//.*\bFLAGGED FOR CLEANUP\b(?!\s+note\b)")
 CHOSEN = re.compile(r"//\s*Chosen for the match, not proven: ")
@@ -77,6 +78,8 @@ def inside(file: str, line: int) -> bool:
 
 
 def rows() -> list[Row]:
+    if not image.IS_GAME and not PAGE.exists():  # a page starts with its first flag
+        return []
     found = []
     for line in PAGE.read_text().split("\n"):
         if match := re.match(r"\| (none in Complete: )?(?:`(0x[0-9a-fA-F]+)` )?`([^`]+)` \| `(\w+)` \| ([^|]*)", line):

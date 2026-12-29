@@ -14,7 +14,7 @@ homm4 --image editor status functions --unit listbox_with_delete_handler
 `--image KEY` stands in front of the command. It sets `HOMM4_IMAGE`, which every step of the build inherits (`homm4.core.image`).
 The game is the default for a single command. A full `homm4 build` without a selection runs all images.
 The commands that know another image are `init`, `configure`, `build`, `status`, `sema`, `vc6`, `cc`, `claims`,
-`model`, `delink`, `normalize`, `report`, `census`, `link-view`, `placements` and `library-objects`.
+`model`, `delink`, `normalize`, `report`, `census`, `link-view`, `placements`, `library-objects`, `debt` and `null-constants`.
 The `sema` commands `diff`, `disasm`, `read`, `find`, `xref` and `rva` show unclaimed functions
 with their names and evidence tiers from `config/symbols/<image>/`. The other views use the game's
 debug build. Use `vc6 predict-inline`, `states`, `flow` and `registers` for the editor's functions.
@@ -83,6 +83,7 @@ homm4 --image editor status update --write-readme
 | --- | --- | --- |
 | Tables of the program | `config/retail/` | `config/retail/<image>/` |
 | Imported names | `config/symbols/` | `config/symbols/<image>/` |
+| Source reviews | `config/reviews/` | `config/reviews/<image>/` |
 | Units and flags | `config/units.toml` | `config/units.<image>.toml` |
 | Ledger of the scores | `config/match_baseline.tsv` | `config/match_baseline.<image>.tsv` |
 | State of the link | `config/link_state.tsv` | `config/link_state.<image>.tsv` |
@@ -103,8 +104,24 @@ score and open-function pages stay unchanged.
 One fact stands in one place. A source that both programs compile is one file, in `src/game` or `include/game`, and is compiled
 twice: `config/units.editor.toml` names it again, with the editor's flags. Its `VA` and `DATA_AT` lines are the game's and are
 not read for the editor. The editor's own sources stand in `src/campaign_editor` and `include/campaign_editor`, the name of the
-folder that its makers compiled in; there a plain `VA` line is the editor's address. The compiler sees the files of all four
-folders in one, as the makers had them, so no two of them may have the same name.
+folder that its makers compiled in. A plain `VA` there is the editor's address. VC6 sees the four folders as one.
+When both programs have a file of the same name, such as `mini_map_window.h`, the editor uses its own copy.
+
+## Reviewing sources
+
+```sh
+homm4 --image game debt --unread
+homm4 --image editor debt --unread
+homm4 --image editor debt patrol_info_pane --sites "enum kept as int"
+homm4 --image game null-constants --errors
+homm4 --image editor null-constants --errors
+```
+
+Both tools read the headers a unit needs. The editor reports only its own sources and headers. Review shared files
+with the game and build their consumers in both images. The [editor review](../cleanup/editor.md) counts a source
+once even if several objects compile it. The two questions that need the game's debug map are absent. An editor
+`debt --write-readme` writes `docs/todos/reconstruction_debt.editor.md`. The [pointer check](../cleanup/null-constants.md)
+also reads assertions and can apply reviewed conversions with `--fix`.
 
 ## Where a shared source stands in the editor
 

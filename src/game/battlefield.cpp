@@ -3792,11 +3792,11 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 		if (!is_valid(cell))
 			continue;
 
-		t_battlefield_cell const& map_cell = m_cell_map.get(cell);
+		t_battlefield_cell const& battlefield_cell = m_cell_map.get(cell);
 
-		if (map_cell.is_obscured())
+		if (battlefield_cell.is_obscured())
 		{
-			t_stationary_combat_object* obstacle = map_cell.get_obstacle();
+			t_stationary_combat_object* obstacle = battlefield_cell.get_obstacle();
 
 			if (obstacle != NULL
 			    && (obstacle->get_obstacle_type() == k_obstacle_castle_wall
@@ -3811,7 +3811,7 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 				result = k_ranged_result_obscured;
 		}
 
-		target = map_cell.get_creature();
+		target = battlefield_cell.get_creature();
 		if (target == &creature)
 		{
 			own_step = i;
@@ -4425,8 +4425,8 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 
 				point = position + offset;
 
-				t_battlefield_cell const&     map_cell = m_cell_map.get(point);
-				t_combat_creature_list const& threats = map_cell.get_threat_list();
+				t_battlefield_cell const&     battlefield_cell = m_cell_map.get(point);
+				t_combat_creature_list const& threats = battlefield_cell.get_threat_list();
 
 				for (threat = threats.begin(); threat != threats.end(); threat++)
 				{

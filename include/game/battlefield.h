@@ -123,8 +123,8 @@ enum t_wall_bonus
 	k_wall_bonus_defender  // a wall lies between them, and the target stands inside: less damage
 };
 
-// What a missile meets on its way to a target. get_ranged_target finds it, get_range_factor halves the
-// effect for the second.
+// What a missile meets on its way to a target. get_ranged_target finds it, and get_range_factor
+// halves the effect for the second.
 //
 // Evidence: the names of the type and of its values are ours.
 enum t_ranged_result

@@ -59,13 +59,13 @@ bool t_combat_path_finder::contains_water(t_map_point_2d const& position) const
 				continue;
 			point = position + offset;
 
-			t_battlefield_cell const& data = battlefield.get_cell(point);
+			t_battlefield_cell const& battlefield_cell = battlefield.get_cell(point);
 
-			if (data.get_creature() == m_creature)
+			if (battlefield_cell.get_creature() == m_creature)
 				continue;
-			if (data.has_gate())
+			if (battlefield_cell.has_gate())
 				continue;
-			if (data.get_terrain_type() == k_terrain_river)
+			if (battlefield_cell.get_terrain_type() == k_terrain_river)
 				return true;
 		}
 	}
@@ -93,11 +93,11 @@ bool t_combat_path_finder::contains_quicksand(t_map_point_2d const& position) co
 				continue;
 			point = position + offset;
 
-			t_battlefield_cell const& data = battlefield.get_cell(point);
+			t_battlefield_cell const& battlefield_cell = battlefield.get_cell(point);
 
-			if (data.get_creature() == m_creature || data.has_gate())
+			if (battlefield_cell.get_creature() == m_creature || battlefield_cell.has_gate())
 				continue;
-			if (data.is_quicksand())
+			if (battlefield_cell.is_quicksand())
 				return true;
 		}
 	}

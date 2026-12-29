@@ -176,10 +176,10 @@ template <class t_file_type, class t_type>
 t_type* t_conversion_cache_data<t_file_type, t_type>::do_read(std::streambuf& stream, t_progress_handler* handler)
 {
 	t_type*     result = NULL;
-	t_file_type data;
+	t_file_type file_data;
 
-	if (::read(stream, data))
-		result = new t_type(data);
+	if (::read(stream, file_data))
+		result = new t_type(file_data);
 	return result;
 }
 

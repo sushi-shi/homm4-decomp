@@ -339,14 +339,14 @@ include/game/bink_wrapper.h	4	0	-	8cc00cd1afc8e6b1bcfd91455e4f457e8bae2db61ee658
 src/game/bink_wrapper.cpp	18	0	comments; the body of t_bink_wrapper::write is a placeholder (docs/cleanup/levers.md)	a8df803f452db5f5b017ac3b951a9ebf235a0df5ccb97a056ad51f8a7ada507d
 include/game/bitmap_cursor.h	0	0	-	865bc5939201e42153ad77117863450b0e3e7b4b9727c6e1f0f2c84bb9d64c41
 src/game/bitmap_cursor.cpp	2	0	-	ad4593528a66ef6ad0cbe0c9102fbd38c93b7a5a573f046673397571f7b2612a
-include/game/bitmap_group.h	5	0	-	d7dc5ee5a48745a66498e03b75e7452f67a611d2fd5203c3c8a0ca10b9257a1a
-src/game/bitmap_group.cpp	16	0	comments	b6c1edfa6e258c08729b909838dd59fe2962a713b625c2cb663f5f3ee733d211
+include/game/bitmap_group.h	5	0	-	a099d7123bcaf4aea517429def0a290004eee69d21119cd2c18f1036337dbd08
+src/game/bitmap_group.cpp	16	0	comments	f05a0b4a85c3b6744390db802289421da52e782fbd89e26ac81b9a57970eac2f
 include/game/bitmap_group_cache.h	2	0	-	f0f4bac7dc4eea94dbd4ea21edbafbccf8ab1a752ef9ca7c7eb1e0f5ab41fe90
 src/game/bitmap_group_cache.cpp	5	0	-	6f6cd46661341c23c7347a532a65b4659510bf064aa8849dfc1bbe49b416a583
 include/game/bitmap_group_window.h	1	0	-	5533df116a1833ccbd503d4a05aff11d7aec7bdeb99f29a6d7e3409185ac3f1f
-src/game/bitmap_group_window.cpp	9	0	comments	b8cac64ff06dd30469fb1aad6f94ddc32ea9d41425f0f4e0e3120791de83b3d8
+src/game/bitmap_group_window.cpp	9	0	comments	fd2c599da237c22abbd6cf842539d1c1fabadc4d92fb7a460a8e259a61c5119d
 include/game/bitmap_layer.h	18	0	comments	fc4d876fc85e33515a149a9527ed0975ef3a5342ef90e2dda1d607dc0555de1e
-src/game/bitmap_layer.cpp	55	0	comments; draw with blocks: two locals of the debug build are not known	e0b78b877d546c3a2e00dda6083a53825de7b6dfa1bc481aa73f3906273b0c21
+src/game/bitmap_layer.cpp	55	0	comments; draw with blocks: two locals of the debug build are not known	ea991dbae492ff7a0adfa85afafe4ad8f6d432cd06f490aae19c3d4a2c8899cd
 include/game/bitmap_layer_cache.h	3	0	comments	2266720832f4c00cb2129e0c6e9682c64fad1989f4c187a8a3dbe2a2b0a0ce6c
 src/game/bitmap_layer_cache.cpp	4	0	-	382e7bc124bbdf562bd04feb822e846ddb3ca700215dde4f0712a46cc88073ee
 include/game/bitmap_layer_cache_window.h	0	0	-	3f94e446fdfbb64d2784bb4e65031ff2fb302cf30754bb4830509f684dd72f41
@@ -747,7 +747,7 @@ src/game/drag_creature.cpp	5	0	-	009b4e488d54defd5610d32740aceb8cbb1f25ad868a470
 include/game/drag_object.h	0	0	-	6822eb50610633feaa255480bd9272f5d1d2fe4eee861eaddb3f6f81e57c0f0e
 src/game/drag_object.cpp	2	0	-	c727df29080fc2fdeca6e83af26b1c8ba53cfec666b0a900e81013b79bbd1529
 include/game/draw_adventure_tile.h	7	0	-	a8943947b64081a97d1cf4c00dfc275b31d6082c180359f2c60a1bbc41b7c86d
-src/game/draw_adventure_tile.cpp	34	0	do_apply_lighting: the breaks and defaults are chosen for the match; read twice	9ac9235125378b5c2ee12b9b78095549e20ce219a8b9d3acc57999af6e9315cf
+src/game/draw_adventure_tile.cpp	34	0	do_apply_lighting: the breaks and defaults are chosen for the match; read twice	965b3324b947e412405389aa2989ff0f38ad718d04386c4c123265c0c9ea9817
 include/game/draw_terrain.h	13	0	enumerate_tile_points_within_screen_rect: a test of the debug build for a negative y, Complete does it otherwise	dd51df7f51c852f187d0a946223aabf8c16979e3d886c8ef7dd4717f4d6e9561
 src/game/draw_terrain.cpp	1	0	-	a0b5bebbc761a3d7476a1e6b83f8c0054e65466d1850d0e203798149abdae541
 include/game/dump_entire_map_image.h	0	0	-	843af97eb35240b1084b7bd039be747d64ffcc7edbc43e0280a6e42ec2211a77
@@ -1234,7 +1234,7 @@ src/game/scenario_info_window.cpp	5	0	-	0be62e24a3f0037e10ff6aeac214e701d99598bb
 src/game/school_of_magic.cpp	16	0	read twice	f6ade1ca7262c4eaf010a1f92b51e12de47389aa4444af033b451e7eabe61ddc
 src/game/score_computer.cpp	6	0	read twice	6b54af4ca562875601bf123b05946c810d51e275a60ec0e18682817fea025f38
 include/game/map_renderer.h	4	0	-	12de672603d85a41b8111ce7489b2e8564a3ee005e4a02a834119ee6efc297ba
-src/game/map_renderer.cpp	230	0	draw_tile_passability: two lines chosen against the debug build	e9f3b35edc5e5cf2c65eddda04b2bc2e7a720319b5cdc287e0bc09e5cb8312f5
+src/game/map_renderer.cpp	230	0	draw_tile_passability: two lines chosen against the debug build	57004fa56c9bc78af41edebd6e0b6f7b133edbbc04cf19cf5c621a6a25ef12f4
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-	28127e7d28f65426d1d4a28eef88f6fd44999fce481f2701fdc2b097b4f63902

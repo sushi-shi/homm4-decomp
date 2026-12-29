@@ -1900,7 +1900,7 @@ public:
 	t_sorted_clip_list                                 m_sorted_dirty_list;
 	int                                                m_team_view; // less than 0 shows everything
 	bool                                               m_view_passability;
-	t_clip_list                                        m_unknown_114; // Dead in retail (never read): on_idle clears it
+	t_clip_list                                        m_unknown_114; // Dead in retail (never read)
 	t_clip_list                                        m_unknown_134; // Dead in retail (never used)
 	t_border_frame_layers                              m_border_frame;
 	t_margin_texture_layers                            m_margin_texture;

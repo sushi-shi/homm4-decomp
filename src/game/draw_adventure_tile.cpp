@@ -202,9 +202,9 @@ namespace
 	//
 	// Evidence: the Chinese edition and the Traditional Chinese 2.2 call this function in 0x70d2e0,
 	// so it costs 28 or 29 tuples more than without these forms, which make no code and bring 28.
-	// Without any one of the three both copy the call. `long more` with the breaks and one `default`
-	// fits as well, but not without a `default` (27), nor with two. The other programs fit all that
-	// cost no more.
+	// Without any one of the three both copy the call. `long more` with the breaks and one
+	// `default` fits as well, but not without a `default` (27), nor with two. The other programs
+	// fit all that cost no more.
 	VA(0x00709820, 0x6f0)
 	inline unsigned short do_apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column)
 	{

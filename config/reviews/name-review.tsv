@@ -7125,10 +7125,10 @@ member	t_bink_wrapper::m_unknown_30	include/game/bink_wrapper.h	-
 member	t_bink_wrapper::m_volume	include/game/bink_wrapper.h	-		
 member	t_bitmap_cursor::bitmap_window	include/game/bitmap_cursor.h	-		
 member	t_bitmap_cursor::window	include/game/bitmap_cursor.h	-		
-member	t_bitmap_group_window::m_bitmap	include/game/bitmap_group_window.h	-		
-member	t_bitmap_group_window::m_bitmaps	include/game/bitmap_group_window.h	get_bitmaps		
-member	t_bitmap_group_window::m_frame	include/game/bitmap_group_window.h	set_frame		
-member	t_bitmap_group_window::m_origin	include/game/bitmap_group_window.h	-		
+member	t_bitmap_group_window::m_bitmap	include/game/bitmap_group_window.h	-	keep	The layer that is shown now; t_bitmap_layer_window has get_bitmap for the same thing
+member	t_bitmap_group_window::m_bitmaps	include/game/bitmap_group_window.h	get_bitmaps	keep	get_bitmaps returns it
+member	t_bitmap_group_window::m_frame	include/game/bitmap_group_window.h	set_frame	keep	set_frame sets it
+member	t_bitmap_group_window::m_origin	include/game/bitmap_group_window.h	-	keep	The point of the image in the upper left corner of the window, as in the proven get_window_origin
 member	t_bitmap_layer::m_alpha_depth	include/game/bitmap_layer.h	get_alpha_depth	keep	get_alpha_depth returns it
 member	t_bitmap_layer::m_alpha_mask	include/game/bitmap_layer.h	get_alpha_mask	keep	get_alpha_mask returns it
 member	t_bitmap_layer::m_block_alpha	include/game/bitmap_layer.h	set_block_alpha	keep	set_block_alpha fills it

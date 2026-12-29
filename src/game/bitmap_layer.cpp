@@ -226,9 +226,9 @@ t_bitmap_layer* t_bitmap_layer_16::adjust_saturation(int saturation) const
 // The part of the layer that the lines cover. Transparent pixels at both ends of a line are left
 // out, and so are the lines above the first pixel.
 //
-// Evidence: size and calls are those of the debug build, here and in the copy of the paletted layer.
-// That `i` has the number of lines first, and counts in the loops later, shows there: with a variable
-// for each, the operands of `i + next` change places.
+// Evidence: size and calls are those of the debug build, here and in the copy of the paletted
+// layer. That `i` has the number of lines first, and counts in the loops later, shows there: with a
+// variable for each, the operands of `i + next` change places.
 VA(0x005910d0, 0x84b)
 t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
 {

@@ -258,9 +258,16 @@ def data_rows(object_: coff.Coff, files: set[Path], reached: set[Path]) -> list[
                 words.append(token)
             found = names.get(words[-1].text, set())
             if len(found) > 1 or path not in files: # statics of functions: the function is the last one named above
-                owners = {match[1]: symbol for symbol in found if (match := re.search(r"\?\?(?:\?[01])?(\w+)@", symbol))}
-                named = [token.text for token in text.items[:at] if token.text in owners]
-                found = {owners[named[-1]]} if named else found if path in files else set()
+                owners = defaultdict(set)
+                for symbol in found:
+                    if match := re.search(r"\?\?(?:\?[01])?(\w+)@", symbol):
+                        owners[match[1]].add(symbol)
+                named = [i for i, token in enumerate(text.items[:at]) if token.text in owners]
+                found = owners[text.items[named[-1]].text] if named else found if path in files else set()
+                if named and len(found) > 1: # get_keyword(t_numeric_type) and get_keyword(t_boolean_type): the parameters
+                    behind = [token.text for token in text.items[named[-1]:at]]
+                    types = [name for name in behind[:behind.index(")")] if name.startswith("t_")] if ")" in behind else []
+                    found = {symbol for symbol in found if all(f"{name}@" in symbol for name in types)} or found
             if len(found) > 1:              # t_traits<t_table>::prefix and t_traits<t_font>::prefix: the names in front of ::
                 classes = [token.text for token in words[:-1] if token.text.startswith("t_")]
                 found = {symbol for symbol in found if all(f"{name}@" in symbol for name in classes)} or found

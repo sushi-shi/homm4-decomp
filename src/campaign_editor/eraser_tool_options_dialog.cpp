@@ -4,6 +4,9 @@
 
 #include "constructor_failure.h"
 #include "resource.h"
+// Evidence: the original has a copy of k_pi here and none of k_tile_size, which map_window.h
+// brings. Another header may have brought it.
+#include "screen_point.h"
 
 void t_eraser_tool_options_dialog_client::on_brush_size_changed(t_eraser_tool_options_dialog& dialog, int size)
 {

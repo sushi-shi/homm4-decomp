@@ -1209,7 +1209,7 @@ src/game/script_victory.cpp	4	0	-	55ba46d93227efd4687aa5c929e3b4d25a985ededd9076
 src/game/scroll_menu.cpp	11	0	-	a4870abb92bf8e816360f02eaf5f8ef2b408ab0b2fa3067efcb8eae9f93c92d8
 src/game/scroll_window.cpp	13	0	-	d9dba37c1f57229bb733a65e464e896ada87f33109b7f0e689ab46c211e1320f
 src/game/scrollbar.cpp	19	0	an error of the original; the name button_released is ours	d52770c6ecc2556d51cdfb63f9fe47f0b5154f42605725640224f06c53f428cd
-src/game/resource_dir.cpp	11	1	braces around the loop of add_resource_folder; add_alias stands in front of its callers	08b0deede685e77762bc0b3ef9b4953482f7ad37439889c816280506ac2e908d
+src/game/resource_dir.cpp	11	1	braces around the loop of add_resource_folder; add_alias stands in front of its callers	228deba313cd61d833e3b6caa4ac0f225922236865ab4477173ce87763c1d6bd
 src/game/resource_file.cpp	4	0	-	6096985d308dedc36c06df27118ffd77cad6c6aa98710202d587971d2b4a8507
 src/game/resource_file_dir.cpp	13	2	write has the assert and the pointer of 2002; allocate fills one block for both pieces, as the sizes of 2002 say; read twice	46b984daf625181d25b17ef13987ccb9d93c6ea2decebd066c71c605f3f98765
 src/game/respawn_point.cpp	6	0	-	97d454d650529c5b90d34792a3e84045252d76bf845ebbcd8763f8e8e33a0484

@@ -15,14 +15,16 @@
 
 namespace
 {
-	DATA_AT(0x00a78cb4)
-	static char g_read_mode[] = "rb"; // not the string of add_resource_file
-
 	DATA_AT(0x00ac1a00)
 	static t_resource_directory g_directory;
 }
 
 // Null for a resource that does not exist or is not in a file.
+//
+// Evidence: the game has a second "rb" for this function alone (0x00a78cb4), and so has every
+// version since 1.0. No campaign editor has it: LINK dropped the text together with the function,
+// so it was a literal, but not the one of add_resource_file. With the second zero it has a name
+// of its own.
 VA(0x007feda0, 0x1dd)
 t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 {
@@ -39,7 +41,7 @@ t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 
 	t_counted_ptr<t_os_file> file(new t_os_file);
 
-	if (!file->open(file_name.c_str(), g_read_mode))
+	if (!file->open(file_name.c_str(), "rb\0"))
 		return no_file;
 	return file;
 }

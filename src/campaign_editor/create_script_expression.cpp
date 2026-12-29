@@ -67,11 +67,73 @@ namespace
 		virtual std::auto_ptr<t_expression> get_expression() const = 0;
 	};
 
-	// Evidence: LINK kept the default expressions of this object, 0x004b8ce0 and
+	// What the pane and the dialog need to know of each kind of expression.
+	//
+	// Evidence: the default type, the names of the dialogs and those of the types stand in front of
+	// all message maps (0x72d180).
+	//
+	// LINK kept the default expressions of this object, 0x004b8ce0 and
 	// 0x004b9a50, although create_script_action stands in front and calls the same
 	// addresses. So the action dialogs have functions of their own with equal code.
 	template <class t_expression>
 	struct t_expression_traits;
+
+	template <>
+	struct t_expression_traits<t_editor_script_numeric_expression>
+	{
+		typedef t_script_numeric_expression_type t_type;
+
+		enum
+		{
+			k_pane_id = IDD_NUMERIC_EXPRESSION_PANE,
+			k_dialog_id = IDD_CREATE_NUMERIC_EXPRESSION,
+			k_count = k_script_numeric_expression_type_count
+		};
+
+		static std::auto_ptr<t_editor_script_numeric_expression> default_expression()
+		{
+			return std::auto_ptr<t_editor_script_numeric_expression>(new t_editor_script_numeric_literal(0));
+		}
+		static t_external_string const& get_name(t_type type);
+
+		static t_type const k_default_type;
+		static char const   k_dialog_name[];
+		static char const   k_pane_name[];
+	};
+
+	t_script_numeric_expression_type const t_expression_traits<t_editor_script_numeric_expression>::k_default_type
+		= k_script_numeric_literal;
+	char const t_expression_traits<t_editor_script_numeric_expression>::k_dialog_name[] = "create_script_numeric_expression";
+	char const t_expression_traits<t_editor_script_numeric_expression>::k_pane_name[] = "script_numeric_expression_pane";
+
+	template <>
+	struct t_expression_traits<t_editor_script_boolean_expression>
+	{
+		typedef t_script_boolean_expression_type t_type;
+
+		enum
+		{
+			k_pane_id = IDD_BOOLEAN_EXPRESSION_PANE,
+			k_dialog_id = IDD_CREATE_BOOLEAN_EXPRESSION,
+			k_count = k_script_boolean_expression_type_count
+		};
+
+		static std::auto_ptr<t_editor_script_boolean_expression> default_expression()
+		{
+			return std::auto_ptr<t_editor_script_boolean_expression>(
+				new t_editor_script_simple_boolean_expression<k_script_boolean_false>);
+		}
+		static t_external_string const& get_name(t_type type);
+
+		static t_type const k_default_type;
+		static char const   k_dialog_name[];
+		static char const   k_pane_name[];
+	};
+
+	t_script_boolean_expression_type const t_expression_traits<t_editor_script_boolean_expression>::k_default_type
+		= k_script_boolean_false;
+	char const t_expression_traits<t_editor_script_boolean_expression>::k_dialog_name[] = "create_script_boolean_expression";
+	char const t_expression_traits<t_editor_script_boolean_expression>::k_pane_name[] = "script_boolean_expression_pane";
 
 	t_external_string const* const k_numeric_names[k_script_numeric_expression_type_count] = {
 		&k_script_numeric_creatures_in_army_str,
@@ -95,40 +157,6 @@ namespace
 		&k_script_numeric_variable_str,
 		&k_script_numeric_week_str,
 		&k_script_numeric_week_of_month_str,
-	};
-
-	template <>
-	struct t_expression_traits<t_editor_script_numeric_expression>
-	{
-		typedef t_script_numeric_expression_type t_type;
-
-		enum
-		{
-			k_pane_id = IDD_NUMERIC_EXPRESSION_PANE,
-			k_dialog_id = IDD_CREATE_NUMERIC_EXPRESSION,
-			k_count = k_script_numeric_expression_type_count
-		};
-
-		static t_type default_type()
-		{
-			return k_script_numeric_literal;
-		}
-		static std::auto_ptr<t_editor_script_numeric_expression> default_expression()
-		{
-			return std::auto_ptr<t_editor_script_numeric_expression>(new t_editor_script_numeric_literal(0));
-		}
-		static char const* pane_name()
-		{
-			return "script_numeric_expression_pane";
-		}
-		static char const* dialog_name()
-		{
-			return "create_script_numeric_expression";
-		}
-		static t_external_string const& get_name(t_type type)
-		{
-			return *k_numeric_names[type];
-		}
 	};
 
 	t_external_string const* const k_boolean_names[k_script_boolean_expression_type_count] = {
@@ -158,40 +186,15 @@ namespace
 		&k_script_boolean_variable_str,
 	};
 
-	template <>
-	struct t_expression_traits<t_editor_script_boolean_expression>
+	inline t_external_string const& t_expression_traits<t_editor_script_numeric_expression>::get_name(t_type type)
 	{
-		typedef t_script_boolean_expression_type t_type;
+		return *k_numeric_names[type];
+	}
 
-		enum
-		{
-			k_pane_id = IDD_BOOLEAN_EXPRESSION_PANE,
-			k_dialog_id = IDD_CREATE_BOOLEAN_EXPRESSION,
-			k_count = k_script_boolean_expression_type_count
-		};
-
-		static t_type default_type()
-		{
-			return k_script_boolean_false;
-		}
-		static std::auto_ptr<t_editor_script_boolean_expression> default_expression()
-		{
-			return std::auto_ptr<t_editor_script_boolean_expression>(
-				new t_editor_script_simple_boolean_expression<k_script_boolean_false>);
-		}
-		static char const* pane_name()
-		{
-			return "script_boolean_expression_pane";
-		}
-		static char const* dialog_name()
-		{
-			return "create_script_boolean_expression";
-		}
-		static t_external_string const& get_name(t_type type)
-		{
-			return *k_boolean_names[type];
-		}
-	};
+	inline t_external_string const& t_expression_traits<t_editor_script_boolean_expression>::get_name(t_type type)
+	{
+		return *k_boolean_names[type];
+	}
 
 	class t_variable_name_edit : public CEdit
 	{
@@ -1338,15 +1341,15 @@ namespace
 	// for the Boolean pair below, at 0x834994, 0x834a49 and 0x85ab50.
 	t_numeric_dialog_factory const* const* get_numeric_dialog_factories()
 	{
-		static t_numeric_dialog_factory const* table[k_script_numeric_expression_type_count];
+		static t_numeric_dialog_factory const* array[k_script_numeric_expression_type_count];
 		static bool initialized = false;
 
 		if (!initialized)
 		{
-			t_add_numeric_dialog_factory<k_script_numeric_creatures_in_army>::add(table);
+			t_add_numeric_dialog_factory<k_script_numeric_creatures_in_army>::add(array);
 			initialized = true;
 		}
-		return table;
+		return array;
 	}
 
 	inline t_numeric_dialog_factory const& get_dialog_factory(t_script_numeric_expression_type type)
@@ -2124,7 +2127,7 @@ namespace
 	void t_targeted_alignment_boolean_expression_dialog<t_type, t_target>::init_alignment_box()
 	{
 		for (t_town_type type = k_town_life; type < k_town_type_count; enum_incr(type))
-			insert_item(m_alignment_box, get_town_type_name(type), type);
+			insert_item(m_alignment_box, get_alignment_name(type), type);
 		select_item(m_alignment_box, m_alignment);
 	}
 
@@ -2456,15 +2459,15 @@ namespace
 
 	t_boolean_dialog_factory const* const* get_boolean_dialog_factories()
 	{
-		static t_boolean_dialog_factory const* table[k_script_boolean_expression_type_count];
+		static t_boolean_dialog_factory const* array[k_script_boolean_expression_type_count];
 		static bool initialized = false;
 
 		if (!initialized)
 		{
-			t_add_boolean_dialog_factory<k_script_boolean_and>::add(table);
+			t_add_boolean_dialog_factory<k_script_boolean_and>::add(array);
 			initialized = true;
 		}
-		return table;
+		return array;
 	}
 
 	inline t_boolean_dialog_factory const& get_dialog_factory(t_script_boolean_expression_type type)
@@ -2539,7 +2542,7 @@ namespace
 	template <class t_expression>
 	t_expression_pane<t_expression>::t_expression_pane(CWnd* parent, t_script_context script_context,
 	                                                   t_edit_script_context_info const& context)
-		: m_script_context(script_context), m_context(context), m_expression(NULL), m_type(t_traits::default_type())
+		: m_script_context(script_context), m_context(context), m_expression(NULL), m_type(t_traits::k_default_type)
 	{
 		create(parent);
 	}
@@ -2604,7 +2607,7 @@ namespace
 	template <class t_expression>
 	void t_expression_pane<t_expression>::create(CWnd* parent)
 	{
-		create_dialog_template(t_traits::k_pane_id, t_traits::pane_name(), m_template);
+		create_dialog_template(t_traits::k_pane_id, t_traits::k_pane_name, m_template);
 		if (!CreateIndirect(m_template.get(), parent))
 			throw t_expression_pane_create_failure();
 	}
@@ -2660,7 +2663,7 @@ namespace
 	                                                                     t_owned_ptr<t_expression>& expression)
 		: m_script_context(script_context), m_context(context), m_expression(expression)
 	{
-		create_dialog_template(t_expression_traits<t_expression>::k_dialog_id, t_expression_traits<t_expression>::dialog_name(), m_template);
+		create_dialog_template(t_expression_traits<t_expression>::k_dialog_id, t_expression_traits<t_expression>::k_dialog_name, m_template);
 		InitModalIndirect(m_template.get(), parent);
 	}
 

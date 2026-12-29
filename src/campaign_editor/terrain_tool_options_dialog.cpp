@@ -10,6 +10,9 @@
 #include "enum_operators.h"
 #include "full_terrain_type.h"
 #include "resource.h"
+// Evidence: the original has a copy of k_pi here and none of k_tile_size, which map_window.h
+// brings. Another header may have brought it.
+#include "screen_point.h"
 
 namespace
 {

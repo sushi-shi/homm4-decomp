@@ -85,11 +85,7 @@ public:
 	t_state()
 	{
 	}
-	t_state(std::streambuf& stream)
-	{
-		if (!read(stream))
-			throw t_read_failure();
-	}
+	t_state(std::streambuf& stream);
 
 	bool read(std::streambuf& stream);
 	bool read(std::streambuf& stream, int version);
@@ -442,6 +438,14 @@ bool t_editor_town_base::t_data::read_ai_importance(std::streambuf& stream, int 
 	else
 		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
 	return true;
+}
+
+// Evidence: what it throws stands in front of the exception table of read() (0x007c2348), so it was
+// compiled first. The compiler expands it in its only caller, and LINK dropped the body.
+t_editor_town_base::t_state::t_state(std::streambuf& stream)
+{
+	if (!read(stream))
+		throw t_read_failure();
 }
 
 VA(0x005b81a0, 0x156)

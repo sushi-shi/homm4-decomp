@@ -35,6 +35,6 @@ private:
 	t_owned_ptr<t_main_frame> m_main_frame;
 }; // SIZE(t_campaign_editor_app, 0xd4)
 
-extern t_campaign_editor_app theApp;
+extern t_campaign_editor_app g_app;
 
 #endif

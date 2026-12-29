@@ -136,3 +136,13 @@ rva	kind	unit	name
 0x1d17d0	function	-	??0bad_cast@@QAE@ABV0@@Z
 # SECControlBar's BEGIN_MESSAGE_MAP points back to the base class table in MFC.
 0x350bc0	data	-	?messageMap@CControlBar@@1UAFX_MSGMAP@@B
+# Both functions of town_properties have the same code and only their texts tell them apart. The first one reads the texts
+# from "Haven.town" (0x8153e4) to "Stronghold.town", the second one those from "Life.town" (0x81542c) to "Might.town". So they
+# stand in the order of the source, and nine of the ten calls go to the second one.
+0x247570	function	-	?get_town_type_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z
+0x2479c0	function	-	?get_alignment_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z
+# What t_editor_adventure_map::import_text throws at the end: the constructor has all bytes of ours, and the destructor in the
+# description of the thrown object is that of the same class (0x4b1480). Without these rows they have a place only while
+# import_text itself is exact.
+0x14c870	function	-	??0?$t_typed_import_text_error@Vt_editor_adventure_map@@Vt_import_text_error@@@@QAE@ABV0@@Z
+0x3aee18	data	-	__TI4?AV?$t_typed_import_text_error@Vt_editor_adventure_map@@Vt_import_text_error@@@@

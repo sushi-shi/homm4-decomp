@@ -1475,6 +1475,8 @@ void t_adv_object_listing_window_base::OnUpdateEditCopy(CCmdUI* pCmdUI)
 	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != -1);
 }
 
+// Evidence: VC6 merges the two assignments of get_num_objects(). An else-if chain
+// also fits. Combining the conditions with || changes both virtual calls' registers.
 VA(0x004215e0, 0x228)
 void t_adv_object_listing_window_base::OnEditPaste()
 {
@@ -1487,12 +1489,17 @@ void t_adv_object_listing_window_base::OnEditPaste()
 	if (object.get() == NULL)
 		return;
 
+	int selection = get_selection();
 	int index;
 
-	if (m_impl->m_selection == -1 || m_impl->m_selection + 1 > get_num_objects())
+	if (selection == -1)
 		index = get_num_objects();
 	else
-		index = m_impl->m_selection + 1;
+	{
+		index = selection + 1;
+		if (index > get_num_objects())
+			index = get_num_objects();
+	}
 	insert_adv_object(index, object);
 	m_impl->select_object(index);
 	SetFocus();

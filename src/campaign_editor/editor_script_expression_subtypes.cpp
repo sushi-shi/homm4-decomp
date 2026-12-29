@@ -157,6 +157,10 @@ std::string describe_relational(std::string const& op,
 	return result;
 }
 
+// Retail bug: The description of a - (b + c) reads a - b + c.
+//
+// Evidence: 0x5ab510 passes both operands to 0x5a8f20. The multiplicative helper
+// at 0x5a90d0 adds parentheses around a sum or difference on the right.
 VA(0x005a8f20, 0x1ad)
 std::string describe_additive(std::string const& op,
                               t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
@@ -643,7 +647,7 @@ t_editor_script_creatures_in_army::t_editor_script_creatures_in_army(std::stream
 		if (!read_script_target_from_map(stream, version, m_target))
 			throw t_failed_to_read_expression();
 		m_creature_type = static_cast<t_creature_type>(get<unsigned short>(stream));
-		if (m_creature_type < 0 || m_creature_type >= k_creature_count)
+		if (m_creature_type < k_creature_air_elemental || m_creature_type >= k_creature_count)
 			throw t_failed_to_read_expression();
 	}
 	catch (t_streambuf_read_failure const&)
@@ -675,7 +679,7 @@ t_editor_script_hero_skill_mastery::t_editor_script_hero_skill_mastery(std::stre
 		if (!read_script_target_from_map(stream, version, m_target))
 			throw t_failed_to_read_expression();
 		m_skill_type = static_cast<t_skill_type>(get<unsigned char>(stream));
-		if (m_skill_type < 0 || m_skill_type >= k_skill_type_count)
+		if (m_skill_type < k_skill_tactics || m_skill_type >= k_skill_type_count)
 			throw t_failed_to_read_expression();
 	}
 	catch (t_streambuf_read_failure const&)
@@ -707,7 +711,7 @@ t_editor_script_material_quantity::t_editor_script_material_quantity(std::stream
 		if (!read_script_target_from_map(stream, version, m_target))
 			throw t_failed_to_read_expression();
 		m_material = static_cast<t_material>(get<unsigned char>(stream));
-		if (m_material < 0 || m_material >= k_material_count)
+		if (m_material < k_gold || m_material >= k_material_count)
 			throw t_failed_to_read_expression();
 	}
 	catch (t_streambuf_read_failure const&)
@@ -750,10 +754,10 @@ t_editor_script_can_give_skill::t_editor_script_can_give_skill(std::streambuf& s
 		if (!read_script_target_from_map(stream, version, m_target))
 			throw t_failed_to_read_expression();
 		m_skill_type = static_cast<t_skill_type>(get<unsigned char>(stream));
-		if (m_skill_type < 0 || m_skill_type >= k_skill_type_count)
+		if (m_skill_type < k_skill_tactics || m_skill_type >= k_skill_type_count)
 			throw t_failed_to_read_expression();
 		m_mastery = static_cast<t_skill_mastery>(get<unsigned char>(stream));
-		if (m_mastery < 0 || m_mastery >= k_skill_mastery_count)
+		if (m_mastery < k_mastery_basic || m_mastery >= k_skill_mastery_count)
 			throw t_failed_to_read_expression();
 	}
 	catch (t_streambuf_read_failure const&)
@@ -786,7 +790,7 @@ t_editor_script_player_is_color::t_editor_script_player_is_color(std::streambuf&
 		if (!read_script_target_from_map(stream, version, m_target))
 			throw t_failed_to_read_expression();
 		m_color = static_cast<t_player_color>(get<unsigned char>(stream));
-		if (m_color < 0 || m_color >= k_player_color_count)
+		if (m_color < k_player_red || m_color >= k_player_color_count)
 			throw t_failed_to_read_expression();
 	}
 	catch (t_streambuf_read_failure const&)

@@ -726,7 +726,7 @@ public:
 			if (!read_script_target_from_map(stream, version, m_target))
 				throw t_failed_to_read_expression();
 			m_alignment = static_cast<t_town_type>(get<unsigned char>(stream));
-			if (m_alignment < 0 || m_alignment >= k_town_type_count)
+			if (m_alignment < k_town_life || m_alignment >= k_town_type_count)
 				throw t_failed_to_read_expression();
 		}
 		catch (t_streambuf_read_failure const&)

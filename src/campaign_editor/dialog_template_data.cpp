@@ -57,15 +57,15 @@ namespace
 
 	t_cached_ptr<t_string_table>& get_string_table();
 
-	// The read side of set_dialog_string_table.
+	// The table itself, for reading.
 	//
-	// Evidence: the call at 0x004d5f4d and its absence in the setter fit a const
-	// accessor here. Calling get_string_table directly in both copies it in both.
-	inline t_cached_ptr<t_string_table> const& get_dialog_string_table()
+	// Evidence: get_string_table costs 42 for the inliner, so translate_text would copy a direct call. Its
+	// call at 0x004d5f4d is left because it stands inside of another copied function. The name is ours.
+	inline t_string_table const& get_dialog_string_table()
 	{
 		t_cached_ptr<t_string_table> const& table = get_string_table();
 
-		return table;
+		return *table;
 	}
 
 	inline void read_binary(BYTE const*& ptr, BYTE* buffer, unsigned int size)
@@ -111,12 +111,15 @@ std::string translate_text(std::string const& text, std::string const& table_nam
 	if (key[0] == '%')
 		return key;
 
-	static t_string_table const& table = *get_dialog_string_table();
+	static t_string_table const& table = get_dialog_string_table();
 
 	t_string_table_const_iterator end = table.end();
 	t_string_table_const_iterator result;
 
 	// The qualified key is gone before the lookup in the common part of the table.
+	//
+	// Evidence: its destructor stands behind the first lookup. VC6 never copies a function that
+	// returns an object and has a string of its own, so the lookup was no function either.
 	{
 		std::string name = table_name;
 

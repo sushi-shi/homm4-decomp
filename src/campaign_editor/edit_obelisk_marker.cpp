@@ -67,8 +67,8 @@ void t_marker_properties_dialog::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDOK, m_ok_button);
 }
 
-// Evidence: testing the range as in on_radius_change before choosing a bound puts
-// the negative case after the return. A single if / else if puts it first.
+// Evidence: the test of the range stands in front of the choice of the bound, as in limit_window_int and
+// the quantity of a stack of creatures. A single if / else if puts the negative case first.
 VA(0x005282d0, 0x48)
 void t_marker_properties_dialog::OnOK()
 {

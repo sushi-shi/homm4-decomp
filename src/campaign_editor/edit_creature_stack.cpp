@@ -144,8 +144,8 @@ void t_creature_stack_properties_dialog::on_custom_quantity_clicked()
 
 // Only write the count back if the player needs to see a correction.
 //
-// Evidence: 0x519ac0 calls set_window_int for a high count and jumps to
-// it for a low one. A flat if and else if changes the two paths.
+// Evidence: 0x519ac0 calls set_window_int for a high count and jumps to it for a low one: the
+// range is tested before the bound is chosen, as in limit_window_int, which has both in one call.
 VA(0x00519ac0, 0x35)
 void t_creature_stack_properties_dialog::on_quantity_kill_focus()
 {

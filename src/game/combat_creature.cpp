@@ -183,10 +183,10 @@ void t_combat_creature::initialize()
 	m_ai_data.reset(new t_combat_creature_ai_data);
 	m_added_movement = 0;
 	m_artifact_spell_cost = 0;
-	m_is_blocking = false;
+	m_blocking = false;
 	m_block_chance = 0;
 	m_battlefield_id = 0;
-	m_is_defending = false;
+	m_defending = false;
 	m_got_bad_luck = false;
 	m_got_bad_morale = false;
 	m_got_good_luck = false;
@@ -211,7 +211,7 @@ void t_combat_creature::initialize()
 	m_plague_checked = false;
 	m_poison_checked = false;
 	m_robe_blocked_damage = false;
-	m_is_selected = false;
+	m_selected = false;
 	m_waiting = false;
 	m_influence_set = false;
 	m_speed_bonus = 0;
@@ -1448,7 +1448,7 @@ void t_combat_creature::resolve_damage()
 	std::string             text = format_string("-%i", m_new_damage); // Dead in retail (never read)
 	int                     poison = get_new_poison();
 	t_battlefield&          battlefield = m_battlefield;
-	t_combat_action_message message = m_damage_message;
+	t_combat_action_message message = m_new_damage_message;
 
 	if (poison > 0)
 	{
@@ -1491,7 +1491,7 @@ void t_combat_creature::resolve_damage()
 	if (damage > 0 || losses > 0)
 		battlefield.add_damage_text(*this, damage, losses);
 	m_new_damage = 0;
-	m_damage_message.clear();
+	m_new_damage_message.clear();
 	m_got_good_luck = false;
 	m_got_bad_luck = false;
 	if (is_active(k_spell_blind))
@@ -1541,7 +1541,7 @@ void t_combat_creature::apply_damage(t_battlefield& battlefield, bool show)
 	if (damage == 0 && poison == 0)
 		return;
 
-	t_combat_action_message message = m_damage_message;
+	t_combat_action_message message = m_new_damage_message;
 
 	resolve_damage();
 	if (get_number() == 0)
@@ -2353,7 +2353,7 @@ float t_combat_creature::get_defense_bonus(bool ranged) const
 	if (ranged && is_active(k_spell_blur))
 		bonus *= 1.5f;
 	bonus = (m_defense_bonus + 100) * bonus * 0.01f;
-	if (m_is_defending)
+	if (m_defending)
 	{
 		bonus *= 1.25f;
 		if (is_active(k_spell_divine_protection))
@@ -2687,8 +2687,8 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 	if (damage < 0)
 		damage = 0;
 	m_new_damage += damage;
-	if (!m_damage_message.is_displayable() || m_damage_message.get_priority() <= message.get_priority())
-		m_damage_message = message;
+	if (!m_new_damage_message.is_displayable() || m_new_damage_message.get_priority() <= message.get_priority())
+		m_new_damage_message = message;
 	damage += martyr_damage;
 	if (is_active(k_spell_pain_mirror) && attacker != NULL && can_affect(k_spell_pain_mirror, *attacker))
 		m_battlefield.add_action(new t_pain_mirror_action(this, attacker, damage, is_permanent), true);
@@ -2925,14 +2925,14 @@ bool t_combat_creature::is_underlay() const
 VA(0x005f3f20, 0x7d)
 void t_combat_creature::check_blocking()
 {
-	m_is_blocking = false;
+	m_blocking = false;
 	if (is_active(k_spell_frozen) || is_active(k_spell_stun))
 		return;
 	if (m_block_chance <= 0)
 		return;
 	if (get_battlefield().get_random()(100, get_battlefield_id(), 0, k_combat_random_block) >= m_block_chance)
 		return;
-	m_is_blocking = true;
+	m_blocking = true;
 }
 
 VA(0x005f3fa0, 0x20)
@@ -4547,10 +4547,10 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_added_movement = get<short>(stream);
 	m_artifact_spell_cost = get<short>(stream);
 	::read(stream, m_unused_values, sizeof(m_unused_values));
-	assert(!m_is_blocking);
+	assert(!m_blocking);
 	m_block_chance = get<short>(stream);
 	m_default_spell = t_spell(get<short>(stream));
-	m_is_defending = get<unsigned char>(stream) != 0;
+	m_defending = get<unsigned char>(stream) != 0;
 	m_defense_bonus = get<short>(stream);
 	::read(stream, m_defense_factors, sizeof(m_defense_factors));
 	m_got_bad_luck = get<unsigned char>(stream) != 0;
@@ -4604,7 +4604,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_preferred_action = t_combat_cursor_mode(get<signed char>(stream));
 	m_retaliation_time = get<long>(stream);
 	m_robe_blocked_damage = false;
-	m_is_selected = get<unsigned char>(stream) != 0;
+	m_selected = get<unsigned char>(stream) != 0;
 	m_selection_shadow = reader.read_abstract_object();
 	assert(m_spell_animation == NULL);
 	m_speed_bonus = get<short>(stream);
@@ -4714,7 +4714,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	::write(stream, m_unused_values, sizeof(m_unused_values));
 	put<short>(stream, m_block_chance);
 	put<short>(stream, m_default_spell);
-	put<signed char>(stream, m_is_defending);
+	put<signed char>(stream, m_defending);
 	put<short>(stream, m_defense_bonus);
 	::write(stream, m_defense_factors, sizeof(m_defense_factors));
 	put<unsigned char>(stream, m_got_bad_luck);
@@ -4748,7 +4748,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	put<unsigned char>(stream, m_poison_checked);
 	put<signed char>(stream, m_preferred_action);
 	put<long>(stream, m_retaliation_time);
-	put<unsigned char>(stream, m_is_selected);
+	put<unsigned char>(stream, m_selected);
 	writer.write(m_selection_shadow.get());
 	put<short>(stream, m_speed_bonus);
 	put<unsigned char>(stream, m_waiting);

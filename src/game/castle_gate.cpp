@@ -74,17 +74,16 @@ namespace
 			sound_name += name;
 			m_sounds[i + 1] = t_sound_cache(sound_name);
 		}
-}
+	}
 
-void t_gate_sound_set::play(t_town_type town_type) const
-{
-	t_cached_ptr<t_sound> sound;
+	void t_gate_sound_set::play(t_town_type town_type) const
+	{
+		t_cached_ptr<t_sound> sound;
 
-	sound = m_sounds[town_type + 1].get();
-	if (sound != NULL)
-		sound->play(get_sound_volume());
-}
-
+		sound = m_sounds[town_type + 1].get();
+		if (sound != NULL)
+			sound->play(get_sound_volume());
+	}
 } // namespace
 
 VA(0x005bfe60, 0x10f)
@@ -301,7 +300,7 @@ bool t_castle_gate::write(t_combat_writer& writer) const
 VA(0x005c0bb0, 0x15c)
 void t_castle_gate::remove(t_battlefield& battlefield)
 {
-	if (m_is_removed)
+	if (m_removed)
 		return;
 
 	typedef std::list<t_counted_ptr<t_stationary_combat_object> > t_segment_list;

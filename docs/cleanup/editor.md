@@ -74,9 +74,13 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   version 4 guard default also marks an absent patrol. All 13 consumers and `edit_adventure_map` kept their comparisons.
   Removing the two single-statement braces in `update_controls` also kept all 15 comparisons. The pane, the patrol
   reader and their headers have been read in full. The three other readers touched for the default still need review.
-- **Next, object readers.** Compare `editor_creature_dwelling` and `editor_weekly_material_generator` on the chosen
-  `state_version` local. Trace it into the state reader before treating 0 and 1 as Boolean. Follow with the army,
-  random monster and carryover hero readers. Check each version's presence flag and failure path.
+- **Ownable object events.** All six callers of `t_state` at `0x581750` pass an integer version. The constructor compares
+  it with 1 before reading events. Random dwellings gained them in version 3, the other dwellings, lighthouse, shipyard,
+  windmill and weekly generator in version 2. Only the lighthouse catches the state's read failure. Keep the six
+  `state_version` locals marked as inferred. Passing the expression directly changes register allocation at `set_owner`
+  in both dwellings and loses all six read matches. Using `t_player_color` for the owner kept all 256 comparisons.
+- **Next, army, random monster and carryover hero.** Follow their version-specific patrol flags and failure paths into
+  the event and troop readers. Check the army and hero visitors together.
 - **Then dialogs and scripts.** Review `edit_army` constructor warning C4355, the two `is_valid(...) == false` loops
   in `create_script_action`, and the tree control casts in `edit_town`. Compare with MFC headers and the paired model.
   Take toolkit layout, map windows and brush control flow after their current matching work.

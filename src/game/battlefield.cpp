@@ -2941,10 +2941,10 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 		creature.set_animation(animation);
 		return true;
 	}
-	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_prewalk, t_direction(path.back().direction)));
+	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_prewalk, path.back().direction));
 	for (unsigned int i = path.size() - 1; i-- != 0;)
-		m_sequence_loader.add(creature.get_cache(k_combat_actor_action_walk, t_direction(path[i].direction)));
-	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_postwalk, t_direction(path.front().direction)));
+		m_sequence_loader.add(creature.get_cache(k_combat_actor_action_walk, path[i].direction));
+	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_postwalk, path.front().direction));
 	if (!gate_is_open() && crosses_gate(*this, path, creature.get_footprint_size()))
 	{
 		t_counted_ptr<t_open_gate_animation> animation;

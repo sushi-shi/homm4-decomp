@@ -184,20 +184,32 @@ namespace
 		}
 	};
 
+	// Evidence: the type information names this class. The table of t_simple_action_dialog is
+	// set before the window is created, so a constructor of the base cannot create it. The
+	// function is a choice.
+	class t_simple_action_dialog_base : public t_action_dialog
+	{
+	protected:
+		void create(CWnd* parent)
+		{
+			t_action_dialog::create(IDD_SCRIPT_SIMPLE, "", parent);
+		}
+	};
+
 	template <t_script_action_type t_type>
-	class t_simple_action_dialog : public t_action_dialog
+	class t_simple_action_dialog : public t_simple_action_dialog_base
 	{
 		typedef t_editor_script_simple_action<t_type> t_action;
 
 	public:
 		t_simple_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
 		{
-			create(IDD_SCRIPT_SIMPLE, "", parent);
+			create(parent);
 		}
 		t_simple_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
 		                       t_action const& action)
 		{
-			create(IDD_SCRIPT_SIMPLE, "", parent);
+			create(parent);
 		}
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const

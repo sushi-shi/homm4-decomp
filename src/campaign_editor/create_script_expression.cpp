@@ -511,8 +511,23 @@ namespace
 		select_item(m_material_box, m_material);
 	}
 
+	// An expression without operands has nothing to edit.
+	//
+	// Evidence: the type information names this class as the base of the seven simple
+	// dialogs. They set their own table before the window is created, so a constructor
+	// of the base cannot create it. The function is a choice.
+	template <class t_expression>
+	class t_simple_expression_dialog_base : public t_expression_dialog<t_expression>
+	{
+	protected:
+		void create(CWnd* parent)
+		{
+			t_expression_dialog_base::create(IDD_SIMPLE_EXPRESSION, "", parent);
+		}
+	};
+
 	template <t_script_numeric_expression_type t_type>
-	class t_simple_numeric_expression_dialog : public t_expression_dialog<t_editor_script_numeric_expression>
+	class t_simple_numeric_expression_dialog : public t_simple_expression_dialog_base<t_editor_script_numeric_expression>
 	{
 		typedef t_editor_script_simple_numeric_expression<t_type> t_subtype;
 
@@ -520,13 +535,13 @@ namespace
 		t_simple_numeric_expression_dialog(CWnd* parent, t_script_context script_context,
 		                                   t_edit_script_context_info const& context)
 		{
-			create(IDD_SIMPLE_EXPRESSION, "", parent);
+			create(parent);
 		}
 		t_simple_numeric_expression_dialog(CWnd* parent, t_script_context script_context,
 		                                   t_edit_script_context_info const& context,
 		                                   t_subtype const& expression)
 		{
-			create(IDD_SIMPLE_EXPRESSION, "", parent);
+			create(parent);
 		}
 
 		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const
@@ -1532,7 +1547,7 @@ namespace
 	}
 
 	template <t_script_boolean_expression_type t_type>
-	class t_simple_boolean_expression_dialog : public t_expression_dialog<t_editor_script_boolean_expression>
+	class t_simple_boolean_expression_dialog : public t_simple_expression_dialog_base<t_editor_script_boolean_expression>
 	{
 		typedef t_editor_script_simple_boolean_expression<t_type> t_subtype;
 
@@ -1540,13 +1555,13 @@ namespace
 		t_simple_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
 		                                   t_edit_script_context_info const& context)
 		{
-			create(IDD_SIMPLE_EXPRESSION, "", parent);
+			create(parent);
 		}
 		t_simple_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
 		                                   t_edit_script_context_info const& context,
 		                                   t_subtype const& expression)
 		{
-			create(IDD_SIMPLE_EXPRESSION, "", parent);
+			create(parent);
 		}
 
 		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const

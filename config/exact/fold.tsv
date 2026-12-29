@@ -85,7 +85,6 @@ rva	unit	name
 0x67380	adv_object_type	?_Buynode@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z
 0x675a0	adv_object_type	??_G?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@std@@QAEPAXI@Z
 0x67ed0	adv_prison	?get_version@t_adv_prison@@UBEHXZ
-0x6f3a0	adv_subterranean_gate	?capacity@?$vector@Ut_gate_pair@?%c:\work\game\adv_subterranean_gate.cpp@@V?$allocator@Ut_gate_pair@?%c:\work\game\adv_subterranean_gate.cpp@@@std@@@std@@QBEIXZ
 0x6f3c0	adv_subterranean_gate	?size@?$vector@Ut_gate_pair@?%c:\work\game\adv_subterranean_gate.cpp@@V?$allocator@Ut_gate_pair@?%c:\work\game\adv_subterranean_gate.cpp@@@std@@@std@@QBEIXZ
 0x757e0	adv_treasure_chest	?write@t_adv_treasure_chest@@MBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x77b90	adv_whirlpool	??_G?$t_bound_handler_1@Vt_adv_whirlpool@@PAVt_army@@@@UAEPAXI@Z
@@ -108,7 +107,6 @@ rva	unit	name
 0xca1f0	adventure_frame	?add_reference@?$t_abstract_resource_cache_data@Vt_button_bitmaps@@@@MAEXXZ
 0xca210	adventure_frame	?remove_reference@?$t_abstract_resource_cache_data@Vt_button_bitmaps@@@@MAEXXZ
 0xca350	adventure_frame	??1t_bitmap_group_24@@QAE@XZ
-0xca8d0	adventure_frame	??_E?$t_handler_base_1@PAVt_button@@@@W7AEPAXI@Z
 0xd01b0	adventure_map	??1t_global_continuous_event@@UAE@XZ
 0xe69a0	adventure_map	??1?$list@V?$t_counted_ptr@Vt_town@@@@V?$allocator@V?$t_counted_ptr@Vt_town@@@@@std@@@std@@QAE@XZ
 0xe6af0	adventure_map	??1?$vector@V?$vector@V?$t_counted_const_ptr@Vt_adv_ferry@@@@V?$allocator@V?$t_counted_const_ptr@Vt_adv_ferry@@@@@std@@@std@@V?$allocator@V?$vector@V?$t_counted_const_ptr@Vt_adv_ferry@@@@V?$allocator@V?$t_counted_const_ptr@Vt_adv_ferry@@@@@std@@@std@@@2@@std@@QAE@XZ
@@ -218,13 +216,11 @@ rva	unit	name
 0x181630	battlefield	??1?$t_bound_handler_1@Vt_battlefield@@H@@UAE@XZ
 0x182f60	battlefield	??4t_combat_creature_list@@QAEAAV0@ABV0@@Z
 0x183060	battlefield	??4?$list@V?$t_counted_ptr@Vt_abstract_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
-0x183fe0	battlefield_cell	?set_height@t_battlefield_cell_vertex@@QAEXH@Z
 0x185130	battlefield_preset_map_cache	??_Gt_battlefield_preset_map_cache@@UAEPAXI@Z
 0x185860	battlefield_terrain_map	??0t_isometric_vertex_map_base@@IAE@XZ
 0x18df00	bink_wrapper	?reset@?$t_owned_ptr@V?$t_memory_bitmap@G@@@@QAEXPAV?$t_memory_bitmap@G@@@Z
 0x196a00	bitmap_layer	?insert@?$vector@Ut_bitmap_row@@V?$allocator@Ut_bitmap_row@@@std@@@std@@QAEXPAUt_bitmap_row@@IABU3@@Z
 0x196ca0	bitmap_layer	??1?$t_shared_array@G@@QAE@XZ
-0x197450	bitmap_layer	?copy@std@@YAPAGPBG0PAG@Z
 0x199d20	bitmap_raw_cache	??_G?$t_abstract_cache@Vt_bitmap_raw_16@@@@UAEPAXI@Z
 0x199f80	bitmap_raw_window	??_Gt_bitmap_raw_window@@UAEPAXI@Z
 0x199fa0	bitmap_raw_window	?is_contained@t_bitmap_raw_window@@UBE_NUt_screen_point@@@Z
@@ -249,7 +245,6 @@ rva	unit	name
 0x1e3710	combat_ai_defend_action	?weigh_action@t_combat_ai_defend_action@@UAEXABVt_combat_ai@@@Z
 0x1e5e90	combat_ai_melee_action	?size@?$vector@Ut_combat_path_point@@V?$allocator@Ut_combat_path_point@@@std@@@std@@QBEIXZ
 0x1ea0c0	combat_context_coliseum	?get_type@t_combat_context_coliseum@@UBE?AW4t_combat_context_type@@XZ
-0x1f0820	combat_creature	?change_spell_points@t_combat_creature@@QAEXH@Z
 0x1fb7a0	combat_creature	?lower_bound@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@Ut_artifact_spell_immunity@@@std@@U_Kfn@?$map@W4t_spell@@Ut_artifact_spell_immunity@@U?$less@W4t_spell@@@std@@V?$allocator@Ut_artifact_spell_immunity@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@Ut_artifact_spell_immunity@@@3@@std@@QAE?AViterator@12@ABW4t_spell@@@Z
 0x1fbd80	combat_creature	??_Gt_artifact_spell_immunity@@QAEPAXI@Z
 0x1fc420	combat_creature_icon	?get_battlefield@t_combat_window@@QAE?AV?$t_counted_ptr@Vt_battlefield@@@@XZ
@@ -286,7 +281,6 @@ rva	unit	name
 0x25e9f0	default_artifacts	??1t_combat@t_artifact_prop@@UAE@XZ
 0x265f40	default_artifacts	??0?$t_artifact_trait@W4t_hero_class@@@?%c:\work\game\default_artifacts.cpp@@QAE@ABV01@@Z
 0x26eb00	dialog_altar	??_G?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@UAEPAXI@Z
-0x26ebc0	dialog_altar	??_E?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x27e660	dialog_campaign_score	??1t_line_data@t_dialog_campaign_score@@QAE@XZ
 0x27fc30	dialog_campaign_score	??1?$vector@Ut_line_data@t_dialog_campaign_score@@V?$allocator@Ut_line_data@t_dialog_campaign_score@@@std@@@std@@QAE@XZ
 0x27ff80	dialog_campaign_score	?insert@?$vector@Ut_line_display@t_dialog_campaign_score@@V?$allocator@Ut_line_display@t_dialog_campaign_score@@@std@@@std@@QAEXPAUt_line_display@t_dialog_campaign_score@@IABU34@@Z
@@ -302,9 +296,7 @@ rva	unit	name
 0x2bc1b0	dialog_high_score	??R?$t_bound_handler_2@Vt_impl@t_high_score_dialog@@PAVt_scrollbar@@H@@UAEXPAVt_scrollbar@@H@Z
 0x2e5540	dialog_network_setup	?get_difficulty@t_network_setup@@QBE?AW4t_difficulty@@XZ
 0x2e7850	dialog_network_setup	??R?$t_add_1st_handler_1@HPAVt_button@@@@UAEXPAVt_button@@@Z
-0x2e86e0	dialog_network_setup_player_panel	?get_color@t_player_panel@t_network_setup@@QBE?AW4t_player_color@@XZ
 0x2e86f0	dialog_network_setup_player_panel	?get_ready_button@t_player_panel@t_network_setup@@QBEPAVt_toggle_button@@XZ
-0x2e8700	dialog_network_setup_player_panel	?get_alignment_down_button@t_player_panel@t_network_setup@@QBEPAVt_button@@XZ
 0x2f7fd0	dialog_score	??1?$t_bound_handler_1@Vt_score_dialog@@PAVt_text_edit_window@@@@UAE@XZ
 0x2f8650	dialog_teleporter_entrance	?on_size_change@t_mini_map_marker_window@@MAEXABUt_screen_rect@@@Z
 0x2fa390	dialog_teleporter_entrance	?capacity@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QBEIXZ
@@ -312,7 +304,6 @@ rva	unit	name
 0x2fcdb0	dialog_tree_of_knowledge	??1?$t_bound_handler_2@Vt_dialog_tree_of_knowledge@@PAVt_creature_select_window@@PAVt_creature_stack@@@@UAE@XZ
 0x3054e0	direct_paint_surface	??_Gt_buffered_direct_paint_surface@@UAEPAXI@Z
 0x305500	direct_paint_surface	?draw_direct@t_buffered_direct_paint_surface@@UAEXABUt_screen_point@@ABV?$t_dib_section@G@@ABUt_screen_rect@@@Z
-0x306c90	drag_artifact	?get_drag_source@t_drag_artifact@@UBEPAVt_window@@XZ
 0x313340	external_resource	??1t_compressed_buffer_base@@QAE@XZ
 0x31a240	fireball	??1?$list@Ut_ai_area_target@@V?$allocator@Ut_ai_area_target@@@std@@@std@@QAE@XZ
 0x334110	hero	??0?$vector@V?$t_counted_ptr@Vt_ownable_continuous_event@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_continuous_event@@@@@std@@@std@@QAE@ABV01@@Z
@@ -352,7 +343,6 @@ rva	unit	name
 0x3b7030	new_map_dialog	?cancel@t_new_map_dialog@@IAEXPAVt_button@@@Z
 0x3b75f0	new_map_dialog	?insert@?$vector@V?$t_counted_ptr@Vt_new_map_file_info@@@@V?$allocator@V?$t_counted_ptr@Vt_new_map_file_info@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_new_map_file_info@@@@PAV3@ABV3@@Z
 0x3c5f60	null_grail_data_source	??1t_null_grail_data_source@@UAE@XZ
-0x3c7f50	object_registration	?_Destroy@?$vector@Vt_subtype_table@?%c:\work\game\object_registration.cpp@@V?$allocator@Vt_subtype_table@?%c:\work\game\object_registration.cpp@@@std@@@std@@IAEXPAVt_subtype_table@?%c:\work\game\object_registration.cpp@@0@Z
 0x3cfc70	overlay_adv_object_image	?get_shadow_rect@?$t_simple_adv_object_image_base@Vt_adv_object_image_24@@Vt_simple_adv_object_image_24@@Vt_image_sequence_24@@@@UBE?AUt_screen_rect@@H@Z
 0x3cfd80	overlay_adv_object_image	?hit_test@?$t_simple_adv_object_image_base@Vt_adv_object_image_24@@Vt_simple_adv_object_image_24@@Vt_image_sequence_24@@@@UBE_NHABUt_screen_point@@@Z
 0x3cfe90	overlay_adv_object_image	?get_rect@?$t_simple_adv_object_image_base@Vt_adv_object_image@@Vt_simple_adv_object_image@@Vt_image_sequence@@@@UBE?AUt_screen_rect@@H@Z
@@ -367,13 +357,11 @@ rva	unit	name
 0x3e4e80	player	??R?$t_function_handler_3@P6AXABUt_adv_map_point@@AA_NAAUt_enemy_point_filterer_data@?%c:\work\game\player.cpp@@@ZABU1@AA_NAAU23@@@UAEXABUt_adv_map_point@@AA_NAAUt_enemy_point_filterer_data@?%c:\work\game\player.cpp@@@Z
 0x3e4fa0	player	?insert@?$vector@V?$t_counted_ptr@Vt_army@@@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Vt_army@@@@IABV3@@Z
 0x3e5c20	player_scroll_window	??1t_player_scroll_window@@UAE@XZ
-0x3e8ad0	progress_bar_dialog	?get_handler@t_progress_bar_dialog@@QAEPAVt_progress_handler@@XZ
 0x3eab30	puzzle_window	??R?$t_add_2nd_handler_1@PAVt_button@@W4t_obelisk_color@@@@UAEXPAVt_button@@@Z
 0x3ed010	quest_log_window	?_Construct@std@@YAXPAPAVt_text_window@@ABQAV2@@Z
 0x3ed030	quest_log_window	??R?$t_bound_handler_1@Vt_quest_log_window@@PAVt_button@@@@UAEXPAVt_button@@@Z
 0x3ed050	quest_log_window	??R?$t_bound_handler_2@Vt_quest_log_window@@PAVt_button@@H@@UAEXPAVt_button@@H@Z
 0x3eebc0	quest_site	?update_state@t_quest_origin_site@@UAEXXZ
-0x3ef8b0	quest_site	?write@t_quest_guard@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x3efe10	quest_site	?evaluate@?$t_abstract_script_expression_base@Vt_abstract_script_boolean_expression@@W4t_script_boolean_expression_type@@_N@@UBE_NABUt_expression_context_object@@@Z
 0x3efe30	quest_site	?evaluate@?$t_abstract_script_expression_base@Vt_abstract_script_boolean_expression@@W4t_script_boolean_expression_type@@_N@@UBE_NABUt_expression_context_town@@@Z
 0x3efe50	quest_site	?evaluate@?$t_abstract_script_expression_base@Vt_abstract_script_boolean_expression@@W4t_script_boolean_expression_type@@_N@@UBE_NABUt_expression_context_hero@@@Z
@@ -442,7 +430,6 @@ rva	unit	name
 0x444070	shroud_removers	??1?$t_bound_handler@Vt_magi_hut@@@@UAE@XZ
 0x4467f0	simulated_combat	??1t_simulated_combat_creature_list@@QAE@XZ
 0x452350	skill_properties	??1?$t_enum_map@W4t_skill_type@@@@QAE@XZ
-0x457ad0	skill_properties	??0?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@QAE@ABV01@@Z
 0x45a8e0	sorted_clip_list	?clear@?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAEXXZ
 0x45b0c0	sorted_clip_list	?insert@?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAEXViterator@12@Vconst_iterator@12@1@Z
 0x45b150	sound	??1t_direct_sound_wrapper_base@@UAE@XZ
@@ -490,7 +477,6 @@ rva	unit	name
 0x4f425c	libcpmt/wlocale	?do_grouping@?$_Mpunct@G@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
 0x4f4653	libcpmt/wlocale	??1?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@UAE@XZ
 0x4f478c	libcpmt/wlocale	??1?$moneypunct@G$00@std@@UAE@XZ
-0x4f5259	libcpmt/wlocale	?_Ifmt@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@KAPADPADDH@Z
 0x4f6bbb	libcpmt/wlocale	?curr_symbol@?$_Mpunct@G@std@@QBE?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ
 0x4f6bd2	libcpmt/wlocale	?positive_sign@?$_Mpunct@G@std@@QBE?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ
 0x4f902f	libcpmt/xlocale	?do_pos_format@?$_Mpunct@D@std@@MBE?AUpattern@money_base@2@XZ

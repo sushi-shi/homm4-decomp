@@ -57,6 +57,7 @@ from homm4.build import chosen, exact_page, link_diff, marks, merged, vendor
 from homm4.build.link import IMAGE, name_source, stale
 from homm4.build.beside import Beside
 from homm4.build.laid import Laid
+from homm4.census import libraries as census
 from homm4.census.link_order import in_order
 from homm4.compare.order import THUNK
 from homm4.compile import cc
@@ -125,7 +126,7 @@ def timed(what: str) -> Iterator[None]:
 
 def runtime() -> dict[str, Path]:
     """The libraries that have several equal functions of their own: Microsoft's, and SmartHeap, which `homm4 link` builds."""
-    found = {name: find_ci(toolchain(SPEC["toolchain"]["default"]) / "lib", f"{name}.lib") for name in exact_link.RUNTIME}
+    found = {Path(path).stem.lower(): toolchain(compiler) / path for compiler, path in census.archives()}
     return found | {name: path for name in exact_link.VENDORS if (path := FOLDER.parent / f"{name}.lib").is_file()}
 
 
@@ -143,10 +144,22 @@ def objects(images: link_diff.Images) -> Iterator[tuple[str, coff.Coff]]:
                 yield f"{library}/{short}", object_
 
 
+def archive(unit: tables.Unit) -> str:
+    """The library for an interval of the compiler's code. A second search can put the same library in several intervals."""
+    return "ctl3d32s" if unit.lib == "ctl3d" else unit.lib
+
+
 def stands_in(unit: str, rva: int) -> bool:
     """Whether the original's function there can be one of this object."""
     library, _, name = unit.rpartition("/")
-    return tables.unit_of(rva) == ("runtime" if library in exact_link.RUNTIME else name)
+    home = tables.unit_of(rva)
+    if not library or library in exact_link.VENDORS:
+        return home == name
+    # The game's single runtime interval includes both C and C++. The
+    # editor has a separate interval for each, and a second run of libcmt.
+    if image.IS_GAME:
+        return home == "runtime" and library in exact_link.RUNTIME
+    return any(row.unit == home and archive(row) == library for row in tables.link_order())
 
 
 def table_slots(images: link_diff.Images) -> dict[Key, int]:
@@ -216,6 +229,21 @@ def longest_row(places: dict[int, dict[int, bool]]) -> dict[int, int]:
     return found
 
 
+def candidates(images: link_diff.Images) -> dict[Key, Entry]:
+    """The functions LINK can keep in a fold. A discarded public function can still affect the sort (chosen.places)."""
+    # The map gives even the public names that lost a fold. A missing
+    # one was discarded, like the editor's on_removing_object which is
+    # equal to the surviving on_floating_object. For statics the map
+    # can repeat the winner's object for every copy (libcmt's _strncnt).
+    live = {model.plain(symbol.name) for symbol in images.symbols if symbol.function}
+    everything: dict[Key, Entry] = {}
+    for unit, object_ in objects(images):
+        for entry in entries(unit, object_):
+            if entry.static or entry.name in live:
+                everything.setdefault((unit if entry.static else "-", entry.name), entry)   # LINK takes the first of a name
+    return everything
+
+
 def decide() -> tuple[list[tuple], list[tuple], dict[int, tuple[Entry, list[Entry]]]]:
     """The rows of fold.tsv, each function of the original that was several in our objects, or to which another one of ours is equal as far
     as LINK can see; and those of checksum.tsv, all functions at the places where LINK merged more or less than in the original, unless the
@@ -228,10 +256,7 @@ def decide() -> tuple[list[tuple], list[tuple], dict[int, tuple[Entry, list[Entr
     def one(scope: str, name: str) -> object:
         return known.get((scope, name), known.get(("-", name), (scope, name)))
 
-    everything: dict[Key, Entry] = {}
-    for unit, object_ in objects(images):
-        for entry in entries(unit, object_):
-            everything.setdefault((unit if entry.static else "-", entry.name), entry)       # LINK takes the first of a name
+    everything = candidates(images)
     places = {key: place for key in everything if isinstance(place := one(*key), int)}
     while True:                                 # until nothing more becomes equal by what it calls
         like, learned = defaultdict(list), False
@@ -259,8 +284,10 @@ def decide() -> tuple[list[tuple], list[tuple], dict[int, tuple[Entry, list[Entr
                 min((abs(other - rva) for _, other in others), default=len(images.theirs.data)))
 
     #: Which copy the stock link kept of the runtime's functions, and the places there of what stands around it in ours.
+    system = runtime().keys() - set(exact_link.VENDORS)
+    intervals = {row.unit for row in tables.link_order() if archive(row) in system}
     kept_by_stock, line = {}, sorted({(symbol.rva, model.plain(symbol.name), symbol.library.lower(), symbol.object)
-                                      for symbol in images.symbols if symbol.function and symbol.library.lower() in exact_link.RUNTIME})
+                                      for symbol in images.symbols if symbol.function and symbol.library.lower() in system})
     fixed = [(here, written["-", name]) for here, name, *_ in line if ("-", name) in written and len(at.get(written["-", name], ())) < 2]
     for here, name, library, object_ in line:
         after = bisect_right(fixed, (here, 0))
@@ -279,7 +306,7 @@ def decide() -> tuple[list[tuple], list[tuple], dict[int, tuple[Entry, list[Entr
             near[tables.unit_of(rva)][rva] = own
     fold, choices = [], {}
     for unit, there in near.items():
-        row = {} if unit == "runtime" else longest_row({rva: {section: True} for section, rva in alone[unit]} | {
+        row = {} if unit in intervals else longest_row({rva: {section: True} for section, rva in alone[unit]} | {
             rva: {entry.section: not unknown for unknown, entry in equal} for rva, equal in there.items()})
         for rva, equal in there.items():
             _, kept = min(equal, key=lambda pair: (row.get(rva) != pair[1].section, pair[0] and "/" not in pair[1].unit,    # the tables

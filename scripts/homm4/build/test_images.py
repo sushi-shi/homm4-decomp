@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from homm4.build import build, chosen, in_order
+from homm4.build import build, chosen, exact, in_order
 from homm4.core import coff, image, project, tables
 from homm4.init import toolchain
 from homm4.match import page
@@ -102,6 +102,34 @@ class Images(unittest.TestCase):
         self.assertEqual(image.path("config/exact/fold.tsv"), "config/exact/fold.tsv")
         self.assertEqual(image.filename(), "game.exe")
         self.assertEqual(image.command(), "homm4")
+
+    def test_fold_candidates_include_static_copies_but_exclude_discarded_public_names(self):
+        def entry(unit, name, static=False):
+            return exact.Entry(unit, 1, name, static, (), ())
+
+        first = entry("a", "kept")
+        local = entry("a", "local", True)
+        second = entry("b", "local", True)
+        symbols = [SimpleNamespace(function=True, name=name) for name in ("kept", "local")]
+        objects = [("a", [first, local, entry("a", "discarded")]), ("b", [second, entry("b", "kept")])]
+        with patch.object(exact, "objects", return_value=objects), patch.object(exact, "entries", side_effect=lambda _, rows: rows):
+            self.assertEqual(exact.candidates(SimpleNamespace(symbols=symbols)),
+                             {("-", "kept"): first, ("a", "local"): local, ("b", "local"): second})
+
+    def test_fold_copy_belongs_to_the_library_of_the_interval(self):
+        rows = [tables.Unit(name, start, lib, "lib") for start, (name, lib) in enumerate((
+            ("runtime", "libcmt"), ("libcpmt", "libcpmt"), ("ctl3d", "ctl3d"),
+            ("mfc_first", "nafxcw"), ("mfc_tail", "nafxcw"), ("runtime_tail", "libcmt")))]
+        with patch.object(tables, "link_order", return_value=rows), patch.object(tables, "unit_of", side_effect=lambda i: rows[i].unit):
+            self.assertTrue(exact.stands_in("libcpmt/xlocale", 0))
+            image.select(["--image", "editor"])
+            self.assertFalse(exact.stands_in("libcpmt/xlocale", 0))
+            self.assertTrue(exact.stands_in("libcpmt/xlocale", 1))
+            self.assertTrue(exact.stands_in("ctl3d32s/CTL3D", 2))
+            self.assertTrue(exact.stands_in("nafxcw/wincore", 3))
+            self.assertTrue(exact.stands_in("nafxcw/wincore", 4))
+            self.assertFalse(exact.stands_in("libcmt/frame", 4))
+            self.assertTrue(exact.stands_in("libcmt/frame", 5))
 
     def test_neutral_oldnames_member_requests_the_runtime_symbol(self):
         alias = coff.Symbol("_chdir", 0, 0, 0, coff.WEAK, struct.pack("<II10x", 0, coff.ALIAS))

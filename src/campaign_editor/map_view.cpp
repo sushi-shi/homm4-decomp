@@ -1,0 +1,380 @@
+#include "precompiled.h"
+
+#include "map_view.h"
+
+#include <algorithm>
+
+#include "draw_terrain.h"
+#include "editor_adventure_map.h"
+#include "tile_size.h"
+
+namespace
+{
+	t_screen_point pixels(dialogs::Point point)
+	{
+		return t_screen_point(point.x, point.y);
+	}
+
+	void draw(dialogs::Drawing& drawing, t_abstract_bitmap<u16> const& bitmap, u32 version)
+	{
+		drawing.picture({}, bitmap.get_data_ptr(), bitmap.get_width(), bitmap.get_height(),
+		                bitmap.get_pitch() / sizeof(u16), version);
+	}
+
+	void outline(dialogs::Drawing& drawing, t_screen_rect const& area)
+	{
+		constexpr u32 color = 0xff52deff;
+
+		drawing.fill({ area.left, area.top, area.width(), 2 }, color);
+		drawing.fill({ area.left, area.bottom - 2, area.width(), 2 }, color);
+		drawing.fill({ area.left, area.top, 2, area.height() }, color);
+		drawing.fill({ area.right - 2, area.top, 2, area.height() }, color);
+	}
+}
+
+namespace editor
+{
+	t_map_view::t_map_view() : Canvas(dialogs::kScrollsAcross | dialogs::kScrollsDown)
+	{
+		show();
+	}
+
+	void t_map_view::attach(t_editor_adventure_map* map, bool keep_view)
+	{
+		if (hasCapture())
+			releaseCapture();
+		if (overview)
+			overview->attach(nullptr);
+		m_renderer.reset();
+		m_bitmap = nullptr;
+		m_map = map;
+		m_selection = -1;
+		if (!map)
+			return;
+
+		m_renderer = std::make_unique<t_map_renderer>(*this, *map);
+		m_renderer->enable_animation(m_animation);
+		m_renderer->set_view_grid(m_grid);
+		m_renderer->set_view_passability(m_passability);
+		if (overview)
+			overview->attach(map);
+		if (!keep_view)
+		{
+			m_position = map->get_view_size() / 2 - t_screen_point(client().width, client().height) / 2;
+			m_level = 0;
+		}
+		set_level(std::min(m_level, map->get_num_levels() - 1));
+		resize();
+	}
+
+	void t_map_view::resize()
+	{
+		auto area = client();
+
+		if (!m_renderer || area.width <= 0 || area.height <= 0)
+			return;
+		auto size = m_map->get_view_size();
+
+		position_view(m_position, { std::min(area.width, size.x), std::min(area.height, size.y) });
+	}
+
+	void t_map_view::position_view(t_screen_point pos, t_screen_point const& size)
+	{
+		t_screen_point limit = m_map->get_view_size() - size;
+
+		pos.x = std::clamp(pos.x, 0, limit.x);
+		pos.y = std::clamp(pos.y, -k_max_tile_height, limit.y);
+		m_renderer->move_view(pos, size);
+	}
+
+	void t_map_view::move(t_screen_point pos)
+	{
+		if (m_renderer)
+			position_view(pos, m_renderer->get_view_size());
+	}
+
+	void t_map_view::center(t_screen_point const& point)
+	{
+		if (m_renderer)
+			move(point - m_renderer->get_view_size() / 2);
+	}
+
+	void t_map_view::set_level(i32 level)
+	{
+		if (!m_renderer || level < 0 || level >= m_map->get_num_levels())
+			return;
+		m_selection = -1;
+		m_level = level;
+		m_renderer->set_view_level(level);
+	}
+
+	void t_map_view::select(i32 id)
+	{
+		m_selection = id;
+	}
+
+	void t_map_view::show_object(i32 id)
+	{
+		t_level_map_point_2d pos = m_map->get_object_pos(id);
+
+		set_level(pos.level);
+		select(id);
+		auto rect = m_renderer->get_adv_object_extent(id);
+
+		center(m_position + rect.top_left() + rect.size() / 2);
+	}
+
+	void t_map_view::show_grid(bool enabled)
+	{
+		m_grid = enabled;
+		if (m_renderer)
+			m_renderer->set_view_grid(enabled);
+	}
+
+	void t_map_view::show_passability(bool enabled)
+	{
+		m_passability = enabled;
+		if (m_renderer)
+			m_renderer->set_view_passability(enabled);
+	}
+
+	void t_map_view::animate(bool enabled)
+	{
+		m_animation = enabled;
+		if (m_renderer)
+			m_renderer->enable_animation(enabled);
+	}
+
+	void t_map_view::refresh()
+	{
+		if (m_map)
+		{
+			t_map_renderer::refresh(*m_map);
+			t_mini_map_renderer::refresh(*m_map);
+		}
+	}
+
+	t_shared_ptr<t_abstract_bitmap<u16>> t_map_view::create_back_buffer(t_screen_point const& size)
+	{
+		m_bitmap = new t_memory_bitmap<u16>(size.x, size.y);
+		++m_version;
+		return m_bitmap;
+	}
+
+	void t_map_view::on_rects_dirtied(std::vector<t_screen_rect> const&)
+	{
+		++m_version;
+	}
+
+	void t_map_view::on_view_moved(i32 level, t_screen_point const& pos, t_screen_point const& size)
+	{
+		m_position = pos;
+		auto extent = m_map->get_view_size();
+
+		setScrollBar(dialogs::Axis::Across, { extent.x, size.x, pos.x });
+		setScrollBar(dialogs::Axis::Down, { extent.y + k_max_tile_height, size.y, pos.y + k_max_tile_height });
+		if (overview)
+			overview->follow(level, t_screen_rect(pos, size));
+		++m_version;
+	}
+
+	void t_map_view::onPaint(dialogs::Drawing& drawing)
+	{
+		drawing.fill(client(), 0xff303030);
+		if (m_renderer && m_bitmap.get())
+		{
+			m_renderer->update(m_bitmap->get_rect());
+			draw(drawing, *m_bitmap, m_version);
+			if (m_selection != -1)
+				outline(drawing, m_renderer->get_adv_object_extent(m_selection));
+		}
+		else
+			drawing.text(client(), "New scenario or campaign (Ctrl+N)     Open map (Ctrl+O)", 0xffeeeeee);
+	}
+
+	std::optional<t_level_map_point_2d> t_map_view::tile_at_pointer() const
+	{
+		t_map_point_2d point;
+
+		if (!isPointerOver() || !m_renderer || !m_renderer->tile_hit_test(pixels(pointer()), point))
+			return std::nullopt;
+		return t_level_map_point_2d(point, m_level);
+	}
+
+	i32 t_map_view::object_at_pointer() const
+	{
+		if (isPointerOver() && m_renderer)
+			return m_renderer->adv_object_hit_test(pixels(pointer()));
+		return -1;
+	}
+
+	void t_map_view::onButtonDown(dialogs::MouseButton button, u32 modifiers)
+	{
+		if (!m_renderer || hasCapture())
+			return;
+		focus();
+		if (button == dialogs::MouseButton::Left)
+		{
+			capture();
+			if (press_left)
+				press_left(modifiers);
+		}
+		else
+		{
+			m_pan_origin = m_position + pixels(pointer());
+			capture();
+		}
+	}
+
+	void t_map_view::onPointerMoved(dialogs::Point point)
+	{
+		if (!m_renderer)
+			return;
+		if (m_pan_origin)
+			move(*m_pan_origin - pixels(point));
+		else if (hasCapture() && drag)
+			drag();
+		if (indicate)
+			indicate();
+	}
+
+	void t_map_view::onPointerLeft()
+	{
+		if (indicate)
+			indicate();
+	}
+
+	void t_map_view::onButtonUp(dialogs::MouseButton)
+	{
+		if (hasCapture())
+			releaseCapture();
+	}
+
+	void t_map_view::onCaptureLost()
+	{
+		if (!m_pan_origin && release_left)
+			release_left();
+		m_pan_origin.reset();
+	}
+
+	void t_map_view::onDoubleClick()
+	{
+		if (m_renderer && inspect)
+			inspect();
+	}
+
+	void t_map_view::onWheel(i32 notches, u32 modifiers)
+	{
+		if (modifiers & dialogs::kShift)
+			move(m_position - t_screen_point(notches * k_tile_size.x, 0));
+		else
+			move(m_position - t_screen_point(0, notches * k_tile_size.y * 2));
+	}
+
+	void t_map_view::onScroll(dialogs::Axis axis, dialogs::ScrollStep step, i32 to)
+	{
+		auto pos = m_position;
+
+		if (axis == dialogs::Axis::Across)
+			pos.x = scrollBar(axis).after(step, to, k_tile_size.x);
+		else
+			pos.y = scrollBar(axis).after(step, to, k_tile_size.y) - k_max_tile_height;
+		move(pos);
+	}
+
+	bool t_map_view::press(dialogs::KeyPress press)
+	{
+		if (!m_renderer || press.modifiers)
+			return false;
+		auto pos = m_position;
+
+		switch (press.key)
+		{
+		case dialogs::Key::Left: pos.x -= k_tile_size.x; break;
+		case dialogs::Key::Right: pos.x += k_tile_size.x; break;
+		case dialogs::Key::Up: pos.y -= k_tile_size.y; break;
+		case dialogs::Key::Down: pos.y += k_tile_size.y; break;
+		case dialogs::Key::PageUp: pos.y -= client().height; break;
+		case dialogs::Key::PageDown: pos.y += client().height; break;
+		default: return false;
+		}
+		move(pos);
+		return true;
+	}
+
+	t_overview::t_overview(t_map_view& view) : m_view(view)
+	{
+		m_view.overview = this;
+		show();
+	}
+
+	void t_overview::attach(t_editor_adventure_map* map)
+	{
+		m_renderer.reset();
+		m_bitmap = nullptr;
+		if (map)
+		{
+			m_renderer = std::make_unique<t_mini_map_renderer>(*this, *map, -1);
+			resize();
+		}
+	}
+
+	void t_overview::resize()
+	{
+		auto area = client();
+
+		if (m_renderer && area.width > 0 && area.height > 0)
+			m_renderer->resize({ area.width, area.height });
+	}
+
+	void t_overview::follow(i32 level, t_screen_rect const& view)
+	{
+		if (m_renderer)
+		{
+			m_renderer->set_view_level(level);
+			m_renderer->set_viewport_rect(view);
+		}
+	}
+
+	t_shared_ptr<t_abstract_bitmap<u16>> t_overview::create_back_buffer(t_screen_point const& size)
+	{
+		m_bitmap = new t_memory_bitmap<u16>(size.x, size.y);
+		++m_version;
+		return m_bitmap;
+	}
+
+	void t_overview::on_rect_dirtied(t_screen_rect const&)
+	{
+		++m_version;
+	}
+
+	void t_overview::onPaint(dialogs::Drawing& drawing)
+	{
+		if (m_renderer && m_bitmap.get())
+		{
+			m_renderer->update(m_bitmap->get_rect());
+			draw(drawing, *m_bitmap, m_version);
+		}
+	}
+
+	void t_overview::onButtonDown(dialogs::MouseButton button, u32)
+	{
+		if (button == dialogs::MouseButton::Left && m_renderer)
+		{
+			capture();
+			onPointerMoved(pointer());
+		}
+	}
+
+	void t_overview::onPointerMoved(dialogs::Point point)
+	{
+		if (m_renderer && hasCapture())
+			m_view.center(m_renderer->mini_to_view(pixels(point)));
+	}
+
+	void t_overview::onButtonUp(dialogs::MouseButton)
+	{
+		if (hasCapture())
+			releaseCapture();
+	}
+}

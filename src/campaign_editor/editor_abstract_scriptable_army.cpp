@@ -1,0 +1,180 @@
+#include "precompiled.h"
+
+#include "editor_abstract_scriptable_army.h"
+
+#include "editor_event_lists.h"
+#include "streambuf_operators.h"
+#include "string_import_export.h"
+
+namespace
+{
+	t_script_context const k_built_in_event_context[k_army_scriptable_event_count] =
+	{
+		k_script_context_army_and_enemy,
+		k_script_context_army_and_enemy,
+		k_script_context_army_and_enemy
+	};
+
+	template <class t_event>
+	bool read_events(std::streambuf& stream, i32 version, std::vector<t_event>& result)
+	{
+		i32                  count = get<u16>(stream);
+		std::vector<t_event> events;
+
+		events.reserve(count);
+		try
+		{
+			for (; count > 0; --count)
+				events.push_back(t_event(stream));
+		}
+		catch (t_editor_script_event::t_read_failure const&)
+		{
+			return false;
+		}
+		result.swap(events);
+		return true;
+	}
+}
+
+t_editor_army_events::t_data::t_data(std::streambuf& stream, i32 version)
+{
+	t_built_in_event_vector::iterator const end = m_built_in_events.end();
+
+	for (t_built_in_event_vector::iterator event = m_built_in_events.begin(); event != end; ++event)
+		if (!event->read(stream))
+			throw t_read_failure();
+	if (!read_events(stream, version, m_timed_events) || !read_events(stream, version, m_triggerable_events)
+     || !read_events(stream, version, m_continuous_events))
+		throw t_read_failure();
+}
+
+t_editor_army_events::t_editor_army_events()
+	: m_data(new t_data)
+{
+}
+
+t_editor_army_events::t_editor_army_events(std::streambuf& stream, i32 version)
+	: m_data(new t_data(stream, version))
+{
+}
+
+t_editor_army_events::t_editor_army_events(t_editor_army_events const& other)
+	: m_data(new t_data(*other.m_data))
+{
+}
+
+t_editor_army_events::~t_editor_army_events()
+{
+}
+
+void t_editor_army_events::export_text(std::ostream& stream) const
+{
+	t_data const& data = *m_data;
+
+	export_events(stream, data.m_built_in_events);
+	export_events(stream, data.m_timed_events);
+	export_events(stream, data.m_triggerable_events);
+	export_events(stream, data.m_continuous_events);
+}
+
+t_editor_ownable_built_in_event const& t_editor_army_events::get_built_in_event(i32 event) const
+{
+	return m_data->m_built_in_events[event];
+}
+
+t_editor_army_events::t_continuous_event_vector const& t_editor_army_events::get_continuous_events() const
+{
+	return m_data->m_continuous_events;
+}
+
+t_editor_army_events::t_timed_event_vector const& t_editor_army_events::get_timed_events() const
+{
+	return m_data->m_timed_events;
+}
+
+t_editor_army_events::t_triggerable_event_vector const& t_editor_army_events::get_triggerable_events() const
+{
+	return m_data->m_triggerable_events;
+}
+
+bool t_editor_army_events::has_text() const
+{
+	t_data const& data = *m_data;
+
+	return have_text(data.m_built_in_events) || have_text(data.m_timed_events) || have_text(data.m_triggerable_events)
+	    || have_text(data.m_continuous_events);
+}
+
+void t_editor_army_events::import_text(std::istream& stream)
+{
+	try
+	{
+		t_data& data = *m_data;
+
+		import_events(stream, data.m_built_in_events);
+		import_events(stream, data.m_timed_events);
+		import_events(stream, data.m_triggerable_events);
+		import_events(stream, data.m_continuous_events);
+	}
+	catch (t_import_text_error const&)
+	{
+		throw t_typed_import_text_error<t_editor_army_events, t_import_text_error>();
+	}
+}
+
+void t_editor_army_events::set_built_in_event(i32 event, t_editor_ownable_built_in_event const& new_event)
+{
+	m_data->m_built_in_events[event] = new_event;
+}
+
+void t_editor_army_events::set_continuous_events(t_continuous_event_vector& events)
+{
+	m_data->m_continuous_events.swap(events);
+	events.clear();
+}
+
+void t_editor_army_events::set_timed_events(t_timed_event_vector& events)
+{
+	m_data->m_timed_events.swap(events);
+	events.clear();
+}
+
+void t_editor_army_events::set_triggerable_events(t_triggerable_event_vector& events)
+{
+	m_data->m_triggerable_events.swap(events);
+	events.clear();
+}
+
+bool t_editor_army_events::write(std::streambuf& stream) const
+{
+	t_data const& data = *m_data;
+
+	return write_events(stream, data.m_built_in_events) && write_vector(stream, data.m_timed_events) && write_vector(stream, data.m_triggerable_events)
+	    && write_vector(stream, data.m_continuous_events);
+}
+
+t_script_context t_editor_abstract_scriptable_army::get_script_context(i32 event)
+{
+	return k_built_in_event_context[event];
+}
+
+void t_editor_abstract_scriptable_army::enumerate_script_actions(t_editor_script_action_enumeration_client& client) const
+{
+	t_editor_army_events const& events = get_events();
+
+	for (i32 i = 0; i < k_army_scriptable_event_count; ++i)
+		client.receive(events.get_built_in_event(i).get_script(), k_built_in_event_context[i]);
+
+	enumerate_scripts(client, events.get_timed_events(), k_script_context_army);
+	enumerate_scripts(client, events.get_triggerable_events(), k_script_context_army);
+	enumerate_scripts(client, events.get_continuous_events(), k_script_context_army);
+}
+
+void t_editor_abstract_scriptable_army::enumerate_triggerable_event_names(t_editor_triggerable_event_name_enumeration_client& client) const
+{
+	t_editor_army_events::t_triggerable_event_vector const&               events = get_events().get_triggerable_events();
+	t_editor_army_events::t_triggerable_event_vector::const_iterator const end = events.end();
+
+	for (t_editor_army_events::t_triggerable_event_vector::const_iterator event = events.begin(); event != end; ++event)
+		client.receive(event->get_name());
+}

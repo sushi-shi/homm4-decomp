@@ -447,6 +447,79 @@ async function inputTest(session, base, work) {
   return opened > 5000 && back > 5000 && audio === 'running';
 }
 
+// The same tab as a player. Let the editor start, import a map from the
+// computer, then issue normal keyboard commands and look at the result.
+async function editorTest(session, base, work, data) {
+  const shot = async (name) => {
+    const { data } = await session.send('Page.captureScreenshot', { format: 'png' });
+    await fs.writeFile(path.join(work, name + '.png'), Buffer.from(data, 'base64'));
+    return data;
+  };
+  const key = async (key, code, number, modifiers = 0) => {
+    const send = async (type, key, code, number, modifiers) => {
+      await session.send('Input.dispatchKeyEvent', {
+        type, key, code, windowsVirtualKeyCode: number, nativeVirtualKeyCode: number, modifiers,
+      });
+      await sleep(160);
+    };
+    if (modifiers & 2) await send('rawKeyDown', 'Control', 'ControlLeft', 17, 2);
+    await send('rawKeyDown', key, code, number, modifiers);
+    await send('keyUp', key, code, number, modifiers);
+    if (modifiers & 2) await send('keyUp', 'Control', 'ControlLeft', 17, 0);
+  };
+  const wait = async (expression, label) => {
+    const until = Date.now() + 90000;
+    while (!(await session.evaluate(expression))) {
+      if (Date.now() > until) throw new Error('editor did not ' + label);
+      await sleep(200);
+    }
+  };
+  await session.send('Page.navigate', { url: base + '/campaign_editor.html' });
+  await waitFor(session, ['ready'], 120000);
+  await wait('!document.getElementById("start").hidden', 'offer Start');
+  log('editor: offered Start');
+  await session.evaluate('document.getElementById("start").click()');
+  await waitFor(session, ['running'], 30000);
+  await wait('Module._homm4_page_editor_ready()', 'open its window');
+  log('editor: opened window');
+  await sleep(2500);
+  log('editor: ' + await session.evaluate('document.title'));
+  const empty = await shot('empty');
+  const folder = path.join(data, (await fs.readdir(data)).find((name) => name.toLowerCase() === 'maps'));
+  const filename = (await fs.readdir(folder)).find((name) => name.toLowerCase().endsWith('.h4c'));
+  if (!filename) throw new Error('No installed scenario for the editor test');
+  await copyIn(session, '/tmp', { 'Test.h4c': await fs.readFile(path.join(folder, filename)) });
+  log('editor: importing ' + filename);
+  await session.evaluate('Module.ccall("homm4_page_file_chosen", null, ["string"], ["/tmp/Test.h4c"])');
+  await wait('document.title.includes(" - Heroes IV Campaign Editor")', 'load a map');
+  await sleep(1500);
+  log('editor: ' + await session.evaluate('document.title'));
+  const map = await shot('map');
+  await key('g', 'KeyG', 71, 2);
+  await sleep(1200);
+  const grid = await shot('grid');
+  if (map === empty || grid === map) throw new Error('editor map did not change');
+  const click = async (x, y) => {
+    for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) {
+      await session.send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' ? 'none' : 'left',
+        buttons: type === 'mousePressed' ? 1 : 0, clickCount: type === 'mouseMoved' ? 0 : 1 });
+      await sleep(220);
+    }
+  };
+  // The leftmost toolbar button creates a new document.
+  const canvas = await session.evaluate('document.getElementById("canvas").getBoundingClientRect().toJSON()');
+  await click(canvas.x + 18, canvas.y + 42);
+  await sleep(1000);
+  const dialog = await shot('new');
+  if (dialog === grid) throw new Error('editor did not open the New dialog');
+  const title = await session.evaluate('document.title');
+  await key('Enter', 'Enter', 13);
+  await sleep(1800);
+  await shot('new-map');
+  if (title === await session.evaluate('document.title')) throw new Error('editor did not create a new scenario');
+  log('editor: opened a campaign, drew its grid and created a map');
+}
+
 async function main() {
   const option = options();
   if (!option.data || !existsSync(option.data)) {
@@ -462,7 +535,8 @@ async function main() {
   const site = path.join(work, 'site');
   mkdirSync(path.join(site, 'replays'), { recursive: true });
   let download = 0;
-  for (const name of ['heroes4.html', 'heroes4.js', 'heroes4.wasm']) {
+  const program = option.editor !== undefined ? 'campaign_editor' : 'heroes4';
+  for (const name of ['html', 'js', 'wasm'].map((suffix) => program + '.' + suffix)) {
     symlinkSync(path.resolve(option.page, name), path.join(site, name));
     download += (await fs.stat(path.join(site, name))).size;
   }
@@ -487,6 +561,7 @@ async function main() {
   const { browser, session } = await launch(option.chromium, path.join(work, 'profile'));
   const failures = [];
   try {
+    if (option.editor !== undefined) await editorTest(session, base, work, option.data);
     if (option.user) {
       await session.send('Page.navigate', { url: `${base}/heroes4.html` });
       await waitFor(session, ['ready'], 120 * 1000);

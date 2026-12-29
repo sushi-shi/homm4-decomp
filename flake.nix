@@ -1,5 +1,5 @@
 {
-  description = "Heroes of Might and Magic IV Complete for Linux and the browser";
+  description = "Heroes IV Complete and its campaign editor for Linux and the browser";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/64c08a7ca051951c8eae34e3e3cb1e202fe36786";
 
@@ -13,6 +13,11 @@
       tools = [ pkgs.cmake pkgs.ninja pkgs.pkg-config pkgs.python3 ];
       # The game's window, input, sound and films.
       libraries = [ pkgs.sdl3 pkgs.ffmpeg-headless ];
+      # Same release as tools/mac/build.sh. Only the editor uses it.
+      imgui = pkgs.fetchzip {
+        url = "https://github.com/ocornut/imgui/archive/refs/tags/v1.93.1.tar.gz";
+        hash = "sha256-CuEeHIhNvUYhIEgsRDHHt0e1scO8dcBkoWnP6sL4wdg=";
+      };
       # nixpkgs' hardening without the overflow checks that the game was built without (cmake/heroes4.cmake).
       hardening = "bindnow format pic relro stackclashprotection strictoverflow";
 
@@ -35,10 +40,10 @@
           export NIX_HARDENING_ENABLE="${hardening}"
           export CMAKE_PREFIX_PATH="${pkgs.lib.concatMapStringsSep ":" pkgs.lib.getDev libraries}''${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
           export PKG_CONFIG_PATH="${pkgs.lib.concatMapStringsSep ":" (library: "${pkgs.lib.getDev library}/lib/pkgconfig") libraries}''${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
-          cmake --preset linux
+          cmake --preset linux -DHOMM4_BUILD_EDITOR=ON -DHOMM4_IMGUI="${imgui}"
           cmake --build --preset linux "$@"
           ctest --preset linux
-          echo "Built build/linux/heroes4"
+          echo "Built build/linux/heroes4 and build/linux/campaign_editor"
         '';
       };
 
@@ -62,11 +67,35 @@
         buildInputs = libraries;
         hardeningDisable = [ "fortify" "stackprotector" ];
         cmakeBuildType = "RelWithDebInfo";
-        cmakeFlags = [ "-DHOMM4_DATA=" ];
+        cmakeFlags = [ "-DHOMM4_DATA=" "-DHOMM4_BUILD_EDITOR=OFF" ];
         ninjaFlags = [ "Heroes4" ];
         dontStrip = true;
         installPhase = ''
           install -Dm755 heroes4 "$out/bin/heroes4"
+        '';
+      };
+
+      campaignEditor = heroes4.overrideAttrs (_: {
+        pname = "homm4-campaign-editor";
+        cmakeFlags = [ "-DHOMM4_DATA=" "-DHOMM4_BUILD_EDITOR=ON" "-DHOMM4_IMGUI=${imgui}" ];
+        ninjaFlags = [ "CampaignEditor" ];
+        installPhase = ''
+          install -Dm755 campaign_editor "$out/bin/campaign_editor"
+          mkdir -p "$out/share/homm4"
+          cp -r licences "$out/share/homm4/"
+        '';
+      });
+      edit = pkgs.writeShellApplication {
+        name = "homm4-campaign-editor";
+        runtimeInputs = [ pkgs.coreutils ];
+        text = ''
+          if [[ -d "''${1:-}" ]]; then
+            HOMM4_DATA="$(cd "$1" && pwd)"
+            export HOMM4_DATA
+            shift
+          fi
+          export HOMM4_INPUT_RECORD=off
+          exec ${campaignEditor}/bin/campaign_editor "$@"
         '';
       };
 
@@ -241,6 +270,7 @@
 
       webTools = [ pkgs.cmake pkgs.ninja pkgs.emscripten pkgs.nodejs pkgs.python3 ];
       webEnvironment = ''
+        export HOMM4_IMGUI=${imgui}
         export HOMM4_WEB_SDL3=${sdl3Web}
         export HOMM4_WEB_FFMPEG=${ffmpegWeb}
         export HOMM4_CHROMIUM="''${HOMM4_CHROMIUM:-${pkgs.chromium}/bin/chromium}"
@@ -253,22 +283,24 @@
         text = ''
           ${inTree "homm4-web"}
           ${webEnvironment}
-          emcmake cmake --preset web
+          emcmake cmake --preset web -DHOMM4_BUILD_EDITOR=ON -DHOMM4_IMGUI="$HOMM4_IMGUI"
           cmake --build --preset web "$@"
           ctest --preset web
-          echo "Built build/web/heroes4.html; serve it with: node web/serve.mjs build/web"
+          echo "Built heroes4.html and campaign_editor.html. Run node web/serve.mjs build/web"
         '';
       };
     in {
       packages.${system} = {
         default = build;
         inherit build heroes4 play web;
+        campaign-editor = campaignEditor;
         sdl3-web = sdl3Web;
         ffmpeg-web = ffmpegWeb;
       };
 
       apps.${system} = {
         default = { type = "app"; program = "${build}/bin/homm4-build"; };
+        campaign-editor = { type = "app"; program = "${edit}/bin/homm4-campaign-editor"; };
         play = { type = "app"; program = "${play}/bin/homm4-play"; };
         web = { type = "app"; program = "${web}/bin/homm4-web"; };
       };
@@ -279,6 +311,7 @@
           name = "homm4";
           nativeBuildInputs = tools ++ [ pkgs.gdb ];
           buildInputs = libraries;
+          HOMM4_IMGUI = imgui;
           hardeningDisable = [ "fortify" "stackprotector" ];
         };
         # `emcmake cmake --preset web`, with the browser for the test.

@@ -615,14 +615,14 @@ void t_adventure_map::initialize(i32 size, i32 level_count, i32 terrain_random_s
 	params.terrain_random_seed = terrain_random_seed;
 	init(params);
 
-	m_tiles.initialize(size, k_adventure_tile_height, level_count, t_adventure_tile());
+	m_tiles.initialize(size, level_count, k_adventure_tile_height, t_adventure_tile());
 	m_map_window = 0;
 	m_first_object_id = -1;
 	m_last_object_id = -1;
 	m_first_free_node = 0;
 	m_next_single_use_id = 0;
 	m_is_recording_events = false;
-	m_vertices.initialize(size, k_adventure_tile_height, level_count, t_adventure_tile_vertex());
+	m_vertices.initialize(size, level_count, k_adventure_tile_height, t_adventure_tile_vertex());
 	m_standard_victory_condition = true;
 	m_is_game_over = false;
 	m_next_caravan_id = 1;

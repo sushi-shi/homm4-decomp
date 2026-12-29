@@ -152,11 +152,12 @@ public:
 	t_type&       get(t_level_map_point_2d const& point);
 	t_type const& get(t_level_map_point_2d const& point) const;
 	i32           get_levels() const;
-	void          initialize(i32 size, i32 tile_height, i32 levels, t_type const& value);
+	void          initialize(i32 size, i32 levels, i32 tile_height, t_type const& value);
 	void          initialize(i32 size, i32 tile_height, t_screen_point const& view_size, t_type const& value);
 	void          initialize(t_screen_point const& view_size, i32 tile_height, t_type const& value);
 	bool          is_valid(t_map_point_2d const& point) const;
 	bool          is_valid(t_level_map_point_2d const& point) const;
+	void          set_levels(i32 levels, t_type const& value = t_type());
 
 protected:
 	t_basic_isometric_map(i32 size, i32 levels, i32 tile_height, t_type const& value);
@@ -222,7 +223,7 @@ bool t_basic_isometric_map<t_base, t_type>::is_valid(t_level_map_point_2d const&
 }
 
 template <class t_base, class t_type>
-void t_basic_isometric_map<t_base, t_type>::initialize(i32 size, i32 tile_height, i32 levels, t_type const& value)
+void t_basic_isometric_map<t_base, t_type>::initialize(i32 size, i32 levels, i32 tile_height, t_type const& value)
 {
 	m_levels = levels;
 	t_base::initialize(size, tile_height);
@@ -246,6 +247,13 @@ void t_basic_isometric_map<t_base, t_type>::initialize(t_screen_point const& vie
 }
 
 template <class t_base, class t_type>
+void t_basic_isometric_map<t_base, t_type>::set_levels(i32 levels, t_type const& value)
+{
+	m_levels = levels;
+	m_values.resize(this->m_cell_count * levels, value);
+}
+
+template <class t_base, class t_type>
 t_basic_isometric_map<t_base, t_type>::t_basic_isometric_map()
 	: m_levels(0)
 {
@@ -254,7 +262,7 @@ t_basic_isometric_map<t_base, t_type>::t_basic_isometric_map()
 template <class t_base, class t_type>
 t_basic_isometric_map<t_base, t_type>::t_basic_isometric_map(i32 size, i32 levels, i32 tile_height, t_type const& value)
 {
-	initialize(size, tile_height, levels, value);
+	initialize(size, levels, tile_height, value);
 }
 
 template <class t_base, class t_type>

@@ -15,6 +15,7 @@ public:
 	t_campaign_position_choice();
 
 	void clear();
+	void clear_custom_text(t_player_color color);
 	bool read(std::streambuf& stream);
 	void set_custom_text(t_player_color color, std::string const& name, std::string const& biography);
 	void set_enabled(bool is_enabled);
@@ -68,8 +69,6 @@ private:
 		i32         portrait;
 	};
 
-	void clear_custom_text(t_player_color color);
-
 	bool          m_is_enabled;
 	std::string   m_text; // of the dialog
 	u8 m_maximum_count; // how many positions may be chosen
@@ -77,5 +76,10 @@ private:
 };
 
 bool operator==(t_campaign_position_choice const& left, t_campaign_position_choice const& right);
+
+inline bool operator!=(t_campaign_position_choice const& left, t_campaign_position_choice const& right)
+{
+	return !(left == right);
+}
 
 #endif

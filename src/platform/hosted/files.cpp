@@ -459,6 +459,19 @@ FILE* platform::open_file(char const* path, char const* mode)
 	return fopen(found->c_str(), kept ? "rb" : mode);
 }
 
+std::string platform::installed_maps()
+{
+	std::string folder;
+
+	spell_in(host::data_root(), { "Maps" }, folder);
+	return folder;
+}
+
+bool platform::belongs_to_installation(std::string const& host_path)
+{
+	return files::in_installed_game(host_path);
+}
+
 std::string platform::file_to_read(char const* path)
 {
 	t_parsed const                   parsed = parse(path);

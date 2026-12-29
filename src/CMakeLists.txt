@@ -26,3 +26,7 @@ endif()
 
 add_subdirectory(platform)
 add_subdirectory(game)
+if(HOMM4_BUILD_EDITOR)
+  add_subdirectory(dialogs)
+  add_subdirectory(campaign_editor)
+endif()

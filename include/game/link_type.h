@@ -14,6 +14,8 @@ enum t_random_object_link_type : i32
 	k_link_type_count
 };
 
+extern char const* const k_link_type_keyword[k_link_type_count];
+
 t_random_object_link_type get_link_type(std::string const& keyword); // k_link_none if unknown
 
 #endif

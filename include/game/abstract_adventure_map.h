@@ -156,6 +156,12 @@ public:
 	{
 		t_vector_set<t_map_point_2d> points;         // the corners that have another height or another light now
 		std::map<i32, i32>           height_changes; // of the objects, by their number
+
+		void swap(t_apply_height_map_result& other)
+		{
+			points.swap(other.points);
+			height_changes.swap(other.height_changes);
+		}
 	};
 
 	t_abstract_adventure_map(t_params const& params);

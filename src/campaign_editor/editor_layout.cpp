@@ -1,0 +1,362 @@
+// Dialog units and command numbers from the campaign editor resources.
+// The campaign_editor.dialogs table in the installed game supplies the texts.
+#include "precompiled.h"
+
+#include "editor_layout.h"
+
+#include <algorithm>
+#include <string>
+
+#include "dialogs/Dialog.h"
+#include "dialogs/MainWindow.h"
+#include "pointer_cache.h"
+#include "string_table.h"
+
+namespace
+{
+	using namespace dialogs;
+
+	ControlTemplate const about_box[] = {
+		{ Kind::Picture, IDC_STATIC, { 11, 17, 20, 20 }, 0, "" },
+		{ Kind::Text, IDC_STATIC, { 40, 7, 131, 16 }, kGroupStart, "%text" },
+		{ Kind::Text, IDC_STATIC, { 40, 25, 131, 16 }, kGroupStart, "%copyright" },
+		{ Kind::PushButton, IDOK, { 178, 7, 50, 14 }, kGroupStart | kDefault, "%ok_button" },
+	};
+
+	ControlTemplate const new_campaign[] = {
+		{ Kind::Group, IDC_STATIC, { 7, 7, 143, 40 }, 0, "%type_label" },
+		{ Kind::RadioButton, IDC_NEW_CAMPAIGN_SINGLE_SCENARIO, { 15, 17, 127, 10 }, kGroupStart, "%single_scenario" },
+		{ Kind::RadioButton, IDC_NEW_CAMPAIGN_MULTI_SCENARIO, { 15, 30, 127, 10 }, 0, "%multi_scenario" },
+		{ Kind::Group, IDC_STATIC, { 7, 51, 143, 40 }, kGroupStart, "%map_size" },
+		{ Kind::RadioButton, IDC_NEW_MAP_SMALL, { 15, 61, 60, 10 }, kGroupStart, "%small" },
+		{ Kind::RadioButton, IDC_NEW_MAP_MEDIUM, { 15, 74, 60, 10 }, 0, "%medium" },
+		{ Kind::RadioButton, IDC_NEW_MAP_LARGE, { 82, 61, 60, 10 }, 0, "%large" },
+		{ Kind::RadioButton, IDC_NEW_MAP_EXTRA_LARGE, { 82, 74, 60, 10 }, 0, "%extra_large" },
+		{ Kind::CheckBox, IDC_NEW_MAP_TWO_LEVEL, { 7, 95, 143, 10 }, kGroupStart | kTabStop, "%two_level" },
+		{ Kind::PushButton, IDOK, { 157, 7, 50, 14 }, kDefault, "%ok_button" },
+		{ Kind::PushButton, IDCANCEL, { 157, 24, 50, 14 }, 0, "%cancel_button" },
+	};
+
+	ControlTemplate const terrain_tool[] = {
+		{ Kind::Text, IDC_TERRAIN_TYPE_LABEL, { 0, 0, 100, 8 }, kGroupStart, "%terrain_type_label" },
+		{ Kind::Combo, IDC_TERRAIN_TYPE, { 0, 10, 100, 300 }, 0, "" },
+		{ Kind::Group, IDC_STATIC, { 0, 26, 100, 61 }, 0, "%brush_size_label" },
+		{ Kind::RadioButton, IDC_SMALL_BRUSH, { 6, 36, 88, 10 }, kGroupStart, "%small_brush" },
+		{ Kind::RadioButton, IDC_MEDIUM_BRUSH, { 6, 48, 88, 10 }, 0, "%medium_brush" },
+		{ Kind::RadioButton, IDC_LARGE_BRUSH, { 6, 60, 88, 10 }, 0, "%large_brush" },
+		{ Kind::RadioButton, IDC_EXTRA_LARGE_BRUSH, { 6, 72, 88, 10 }, 0, "%extra_large_brush" },
+	};
+
+	ControlTemplate const elevation_tool[] = {
+		{ Kind::Group, IDC_STATIC, { 0, 0, 100, 34 }, 0, "%brush_size" },
+		{ Kind::Text, IDC_STATIC, { 3, 9, 46, 8 }, kGroupStart, "%small_brush" },
+		{ Kind::Text, IDC_STATIC, { 51, 9, 46, 8 }, kGroupStart | kRightAligned, "%large_brush" },
+		{ Kind::Slider, IDC_ELEVATION_BRUSH_SIZE, { 3, 17, 94, 15 }, kTabStop, "Slider1" },
+		{ Kind::Group, IDC_STATIC, { 0, 36, 100, 34 }, 0, "%max_distance" },
+		{ Kind::Text, IDC_STATIC, { 3, 46, 46, 8 }, kGroupStart, "%small_distance" },
+		{ Kind::Text, IDC_STATIC, { 51, 46, 46, 8 }, kGroupStart | kRightAligned, "%unlimited_distance" },
+		{ Kind::Slider, IDC_ELEVATION_DISTANCE, { 3, 54, 94, 15 }, kTabStop, "Slider1" },
+	};
+
+	ControlTemplate const map_properties_general[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 2, 225, 8 }, kGroupStart, "%map_name_label" },
+		{ Kind::Edit, IDC_NAME, { 7, 12, 225, 15 }, 0, "" },
+		{ Kind::Group, IDC_STATIC, { 7, 31, 225, 35 }, kGroupStart, "%map_difficulty_label" },
+		{ Kind::RadioButton, IDC_MAP_DIFFICULTY, { 14, 41, 65, 10 }, kGroupStart, "%easy_diff" },
+		{ Kind::RadioButton, 1288, { 14, 51, 65, 10 }, 0, "%normal_diff" },
+		{ Kind::RadioButton, 1289, { 86, 41, 65, 10 }, 0, "%hard_diff" },
+		{ Kind::RadioButton, 1290, { 86, 51, 65, 10 }, 0, "%expert_diff" },
+		{ Kind::RadioButton, 1291, { 158, 41, 65, 10 }, 0, "%impossible_diff" },
+		{ Kind::Text, IDC_STATIC, { 7, 70, 225, 8 }, kGroupStart, "%map_description_label" },
+		{ Kind::Edit, IDC_MAP_DESCRIPTION, { 7, 80, 225, 50 }, kLines | kEnterIsText, "" },
+		{ Kind::Text, IDC_STATIC, { 7, 134, 225, 8 }, kGroupStart, "%carryover_description_label" },
+		{ Kind::Edit, IDC_CARRYOVER_DESCRIPTION, { 7, 144, 225, 50 }, kLines | kEnterIsText, "" },
+		{ Kind::CheckBox, IDC_MULTIPLAYER, { 7, 195, 220, 10 }, kTabStop, "%intended_for_multiplayer" },
+	};
+
+	ControlTemplate const new_map[] = {
+		{ Kind::Group, IDC_STATIC, { 7, 7, 143, 40 }, kGroupStart, "%map_size" },
+		{ Kind::RadioButton, IDC_NEW_MAP_SMALL, { 15, 17, 60, 10 }, kGroupStart, "%small" },
+		{ Kind::RadioButton, IDC_NEW_MAP_MEDIUM, { 15, 30, 60, 10 }, 0, "%medium" },
+		{ Kind::RadioButton, IDC_NEW_MAP_LARGE, { 82, 17, 60, 10 }, 0, "%large" },
+		{ Kind::RadioButton, IDC_NEW_MAP_EXTRA_LARGE, { 82, 30, 60, 10 }, 0, "%extra_large" },
+		{ Kind::CheckBox, IDC_NEW_MAP_TWO_LEVEL, { 7, 50, 143, 10 }, kGroupStart | kTabStop, "%two_level" },
+		{ Kind::PushButton, IDOK, { 157, 7, 50, 14 }, kDefault, "%ok_button" },
+		{ Kind::PushButton, IDCANCEL, { 157, 24, 50, 14 }, 0, "%cancel_button" },
+	};
+
+	ControlTemplate const campaign_properties_name[] = {
+		{ Kind::Text, IDC_STATIC, { 7, 7, 216, 8 }, kGroupStart, "%name" },
+		{ Kind::Edit, IDC_NAME, { 7, 17, 283, 14 }, 0, "" },
+		{ Kind::Text, IDC_STATIC, { 7, 35, 216, 8 }, kGroupStart, "%description" },
+		{ Kind::Edit, IDC_CAMPAIGN_DESCRIPTION, { 7, 45, 283, 145 }, kLines | kEnterIsText, "" },
+	};
+
+	DialogTemplate const templates[] = {
+		{ IDD_ABOUTBOX, "about_box", 235, 55, 0, "%title", about_box },
+		{ IDD_NEW_CAMPAIGN, "new_campaign", 214, 111, 0, "%title", new_campaign },
+		{ IDD_TERRAIN_TOOL, "terrain_tool", 100, 87, kInside, "", terrain_tool },
+		{ IDD_ELEVATION_TOOL, "elevation_tool", 100, 87, kInside, "", elevation_tool },
+		{ IDD_MAP_PROPERTIES_GENERAL, "map_properties_general", 239, 206, 0, "%title", map_properties_general },
+		{ IDD_NEW_MAP, "new_map", 214, 68, 0, "%title", new_map },
+		{ IDD_CAMPAIGN_PROPERTIES_NAME, "campaign_properties_name", 307, 201, 0, "%title", campaign_properties_name },
+	};
+
+	MenuItemTemplate const commands[] = {
+		{ 0, MenuItemKind::Submenu, 0 },
+		{ 1, MenuItemKind::Command, ID_FILE_NEW },
+		{ 1, MenuItemKind::Command, ID_FILE_OPEN },
+		{ 1, MenuItemKind::Command, ID_FILE_CLOSE },
+		{ 1, MenuItemKind::Command, ID_FILE_SAVE },
+		{ 1, MenuItemKind::Command, ID_FILE_SAVE_AS },
+		{ 1, MenuItemKind::Separator, 0 },
+		{ 1, MenuItemKind::Command, ID_FILE_EXPORT_TEXT },
+		{ 1, MenuItemKind::Command, ID_FILE_IMPORT_TEXT },
+		{ 1, MenuItemKind::Separator, 0 },
+		{ 1, MenuItemKind::Command, ID_FILE_MRU_FIRST },
+		{ 1, MenuItemKind::Separator, 0 },
+		{ 1, MenuItemKind::Command, ID_APP_EXIT },
+		{ 0, MenuItemKind::Submenu, 0 },
+		{ 1, MenuItemKind::Command, ID_EDIT_UNDO },
+		{ 1, MenuItemKind::Command, ID_EDIT_REDO },
+		{ 1, MenuItemKind::Separator, 0 },
+		{ 1, MenuItemKind::Command, ID_EDIT_CUT },
+		{ 1, MenuItemKind::Command, ID_EDIT_COPY },
+		{ 1, MenuItemKind::Command, ID_EDIT_PASTE },
+		{ 1, MenuItemKind::Command, ID_EDIT_DELETE },
+		{ 1, MenuItemKind::Separator, 0 },
+		{ 1, MenuItemKind::Command, ID_EDIT_FIND_OBJECT_TYPE },
+		{ 1, MenuItemKind::Command, ID_EDIT_FIND_SELECTED_TYPE },
+		{ 1, MenuItemKind::Command, ID_EDIT_FIND_NEXT },
+		{ 1, MenuItemKind::Command, ID_EDIT_FIND_PREVIOUS },
+		{ 1, MenuItemKind::Separator, 0 },
+		{ 1, MenuItemKind::Command, ID_EDIT_PROPERTIES },
+		{ 0, MenuItemKind::Submenu, 0 },
+		{ 1, MenuItemKind::Command, ID_VIEW_ANIMATION },
+		{ 1, MenuItemKind::Command, ID_VIEW_UNDERGROUND },
+		{ 1, MenuItemKind::Command, ID_VIEW_TILE_GRID },
+		{ 1, MenuItemKind::Command, ID_VIEW_PASSABILITY },
+		{ 1, MenuItemKind::Separator, 0 },
+		{ 1, MenuItemKind::Command, ID_VIEW_TOOLBAR },
+		{ 1, MenuItemKind::Command, ID_VIEW_STATUS_BAR },
+		{ 1, MenuItemKind::Command, ID_VIEW_MINI_MAP },
+		{ 1, MenuItemKind::Command, ID_VIEW_TOOL_OPTIONS },
+		{ 1, MenuItemKind::Command, ID_VIEW_OBJECT_PALETTES },
+		{ 0, MenuItemKind::Submenu, 0 },
+		{ 1, MenuItemKind::Command, ID_TOOLS_SELECTION_TOOL },
+		{ 1, MenuItemKind::Command, ID_TOOLS_ERASER },
+		{ 1, MenuItemKind::Command, ID_TOOLS_TERRAIN_TOOL },
+		{ 1, MenuItemKind::Command, ID_TOOLS_ROAD_TOOL },
+		{ 1, MenuItemKind::Command, ID_TOOLS_ROCK_TERRAIN_TOOL },
+		{ 1, MenuItemKind::Command, ID_TOOLS_FOREST_MOUNTAIN_TOOL },
+		{ 1, MenuItemKind::Command, ID_TOOLS_ELEVATION_TOOL },
+		{ 0, MenuItemKind::Submenu, 0 },
+		{ 1, MenuItemKind::Command, ID_CAMPAIGN_NEW_SCENARIO },
+		{ 1, MenuItemKind::Command, ID_CAMPAIGN_IMPORT_SCENARIO },
+		{ 1, MenuItemKind::Command, ID_CAMPAIGN_REMOVE_SCENARIO },
+		{ 1, MenuItemKind::Command, ID_CAMPAIGN_EXPORT_SCENARIO },
+		{ 1, MenuItemKind::Separator, 0 },
+		{ 1, MenuItemKind::Command, ID_CAMPAIGN_MOVE_SCENARIO_FORWARD },
+		{ 1, MenuItemKind::Command, ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD },
+		{ 1, MenuItemKind::Separator, 0 },
+		{ 1, MenuItemKind::Command, ID_CAMPAIGN_ADD_SECOND_LEVEL },
+		{ 1, MenuItemKind::Separator, 0 },
+		{ 1, MenuItemKind::Command, ID_CAMPAIGN_CAMPAIGN_PROPERTIES },
+		{ 1, MenuItemKind::Command, ID_CAMPAIGN_MAP_PROPERTIES },
+		{ 0, MenuItemKind::Submenu, 0 },
+		{ 1, MenuItemKind::Command, ID_HELP_USING },
+		{ 1, MenuItemKind::Command, ID_APP_ABOUT },
+	};
+
+	char const* const labels[] = {
+		"&File",
+		"&New\tCtrl+N",
+		"&Open...\tCtrl+O",
+		"&Close",
+		"&Save\tCtrl+S",
+		"Save &As...",
+		"&Export Text...\tCtrl+E",
+		"&Import Text...\tCtrl+I",
+		"Recent File",
+		"E&xit",
+		"&Edit",
+		"&Undo\tCtrl+Z",
+		"&Redo\tCtrl-Y",
+		"Cu&t\tCtrl+X",
+		"&Copy\tCtrl+C",
+		"&Paste\tCtrl+V",
+		"&Delete\tDelete",
+		"&Find...",
+		"Find Selected Type\tCtrl+F",
+		"Find &Next\tF3",
+		"Find Pre&vious\tF2",
+		"Pr&operties...\tEnter",
+		"&View",
+		"&Animation\tCtrl+A",
+		"&Underground\tCtrl+U",
+		"Tile &Grid\tCtrl+G",
+		"Passability\tCtrl+P",
+		"&Toolbar",
+		"&Status Bar",
+		"&Mini-Map",
+		"Tool &Options",
+		"Object &Palettes",
+		"&Tools",
+		"&Selection Tool",
+		"&Eraser",
+		"&Terrain Tool",
+		"&Road Tool",
+		"Roc&k Terrain Tool",
+		"&Forest / Mountain Tool",
+		"E&levation Tool",
+		"&Campaign",
+		"&New Scenario\tCtrl+Alt+N",
+		"&Import Scenario...\tCtrl+Alt+I",
+		"&Remove Scenario\tCtrl+Alt+R",
+		"E&xport Scenario...\tCtrl+Alt+X",
+		"Move Scenario &Forward\tCtrl+Alt+F",
+		"Move Scenario &Backward\tCtrl+Alt+B",
+		"&Add Second Level",
+		"&Campaign Properties...\tCtrl-Alt-P",
+		"&Map Properties...\tAlt-Enter",
+		"&Help",
+		"&Contents",
+		"&About Campaign Editor...",
+	};
+
+	ShortcutTemplate const keys[] = {
+		{ { Key(65), kControl }, ID_VIEW_ANIMATION },
+		{ { Key(66), kControl | kAlt }, ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD },
+		{ { Key(67), kControl }, ID_EDIT_COPY },
+		{ { Key(69), kControl }, ID_FILE_EXPORT_TEXT },
+		{ { Key(70), kControl }, ID_EDIT_FIND_SELECTED_TYPE },
+		{ { Key(70), kControl | kAlt }, ID_CAMPAIGN_MOVE_SCENARIO_FORWARD },
+		{ { Key(71), kControl }, ID_VIEW_TILE_GRID },
+		{ { Key(73), kControl }, ID_FILE_IMPORT_TEXT },
+		{ { Key(73), kControl | kAlt }, ID_CAMPAIGN_IMPORT_SCENARIO },
+		{ { Key(78), kControl }, ID_FILE_NEW },
+		{ { Key(78), kControl | kAlt }, ID_CAMPAIGN_NEW_SCENARIO },
+		{ { Key(79), kControl }, ID_FILE_OPEN },
+		{ { Key(80), kControl }, ID_VIEW_PASSABILITY },
+		{ { Key(80), kControl | kAlt }, ID_CAMPAIGN_CAMPAIGN_PROPERTIES },
+		{ { Key(82), kControl | kAlt }, ID_CAMPAIGN_REMOVE_SCENARIO },
+		{ { Key(83), kControl }, ID_FILE_SAVE },
+		{ { Key(85), kControl }, ID_VIEW_UNDERGROUND },
+		{ { Key(86), kControl }, ID_EDIT_PASTE },
+		{ { Key(8), kAlt }, ID_EDIT_UNDO },
+		{ { Key(46), kShift }, ID_EDIT_CUT },
+		{ { Key(112), 0 }, ID_HELP_USING },
+		{ { Key(113), 0 }, ID_EDIT_FIND_PREVIOUS },
+		{ { Key(114), 0 }, ID_EDIT_FIND_NEXT },
+		{ { Key(117), 0 }, ID_NEXT_PANE },
+		{ { Key(117), kShift }, ID_PREV_PANE },
+		{ { Key(45), kControl }, ID_EDIT_COPY },
+		{ { Key(45), kShift }, ID_EDIT_PASTE },
+		{ { Key(13), kAlt }, ID_CAMPAIGN_MAP_PROPERTIES },
+		{ { Key(88), kControl }, ID_EDIT_CUT },
+		{ { Key(88), kControl | kAlt }, ID_CAMPAIGN_EXPORT_SCENARIO },
+		{ { Key(89), kControl }, ID_EDIT_REDO },
+		{ { Key(90), kControl }, ID_EDIT_UNDO },
+	};
+
+	i32 const buttons[] = {
+		ID_FILE_NEW,
+		ID_FILE_OPEN,
+		ID_FILE_SAVE,
+		0,
+		ID_EDIT_CUT,
+		ID_EDIT_COPY,
+		ID_EDIT_PASTE,
+		0,
+		ID_EDIT_UNDO,
+		ID_EDIT_REDO,
+		0,
+		ID_EDIT_PROPERTIES,
+		ID_EDIT_DELETE,
+		0,
+		ID_EDIT_FIND_PREVIOUS,
+		ID_EDIT_FIND_OBJECT_TYPE,
+		ID_EDIT_FIND_NEXT,
+		0,
+		ID_VIEW_UNDERGROUND,
+		ID_VIEW_TILE_GRID,
+		ID_VIEW_PASSABILITY,
+		0,
+		ID_TOOLS_PLAYER,
+		0,
+		ID_TOOLS_SELECTION_TOOL,
+		ID_TOOLS_ERASER,
+		ID_TOOLS_TERRAIN_TOOL,
+		ID_TOOLS_ROAD_TOOL,
+		ID_TOOLS_ROCK_TERRAIN_TOOL,
+		ID_TOOLS_FOREST_MOUNTAIN_TOOL,
+		ID_TOOLS_ELEVATION_TOOL,
+	};
+	MenuTemplate const menus[] = { { IDR_CAMPAIGN, "Campaign", commands } };
+	ShortcutsTemplate const shortcuts[] = { { IDR_MAINFRAME, "Main", keys } };
+	ToolbarTemplate const toolbars[] = { { IDR_MAINFRAME, "Main", 16, 15, buttons } };
+
+	std::string translate(t_string_table const& table, std::string const& name, std::string const& text)
+	{
+		if (text.empty() || text[0] != '%')
+			return text;
+		std::string key = text.substr(1);
+
+		if (key.starts_with('%'))
+			return key;
+		auto match = table.find(name + "." + key);
+
+		if (match == table.end())
+			match = table.find(key);
+		return match == table.end() ? text : match->second;
+	}
+}
+
+dialogs::Resources const editor::layout = { templates, menus, shortcuts, toolbars, {} };
+
+void editor::translate_dialog(dialogs::Dialog& dialog)
+{
+	t_pointer_cache<t_string_table> cache("campaign_editor.dialogs");
+	auto table = cache.get();
+
+	if (!table.get())
+		throw std::runtime_error("Missing campaign_editor.dialogs in the installed game.");
+	std::string const name = layout.dialog(dialog.id()).name;
+
+	dialog.setText(translate(*table, name, dialog.text()));
+	for (auto* control : dialog.children())
+		control->setText(translate(*table, name, control->text()));
+}
+
+void editor::label_menu(dialogs::Menu& menu)
+{
+	auto label = std::begin(labels);
+
+	for (auto& item : menu.items())
+	{
+		item.text = *label++;
+		for (auto& child : item.submenu->items())
+			if (child.kind != dialogs::MenuItemKind::Separator)
+				child.text = *label++;
+	}
+}
+
+std::string editor::command_text(i32 id)
+{
+	auto label = std::begin(labels);
+
+	for (auto const& item : commands)
+	{
+		if (item.kind == dialogs::MenuItemKind::Separator)
+			continue;
+		std::string text = *label++;
+
+		if (item.command == id)
+		{
+			text = text.substr(0, text.find('\t'));
+			std::erase(text, '&');
+			return text;
+		}
+	}
+	return id == ID_TOOLS_PLAYER ? "Player" : "";
+}

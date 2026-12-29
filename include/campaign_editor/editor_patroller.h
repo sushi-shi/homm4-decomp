@@ -1,0 +1,65 @@
+// The patrol of an army, a hero or a random monster on the editor's map.
+#ifndef EDITOR_PATROLLER_H
+#define EDITOR_PATROLLER_H
+
+#include <memory>
+#include <streambuf>
+
+#include "fixed_ints.h"
+
+// The panel and the map reader use the same bounds. The starting radius of a
+// guard also identifies an army without a patrol of its own in version 4.
+i32 const k_min_patrol_radius = 3;
+i32 const k_max_guard_radius = 5;
+i32 const k_max_wander_radius = 40;
+i32 const k_unlimited_patrol_radius = -1;
+i32 const k_default_guard_radius = 5;
+
+class t_editor_patrol_info
+{
+public:
+	enum t_type : i32 // each is one less than in t_patrol_type of the game, whose first is that of no patrol
+	{
+		k_type_guard,
+		k_type_wander,
+
+		k_type_count
+	};
+
+	t_editor_patrol_info(t_type type, i32 radius)
+		: m_type(type), m_radius(radius)
+	{
+	}
+
+	i32 get_radius() const // -1 without a limit, only for one who wanders
+	{
+		return m_radius;
+	}
+	t_type get_type() const
+	{
+		return m_type;
+	}
+
+private:
+	t_type m_type;
+	i32    m_radius;
+};
+
+class t_editor_patroller
+{
+public:
+	virtual t_editor_patrol_info const*         get_patrol_info() const = 0; // NULL without a patrol
+	virtual std::unique_ptr<t_editor_patrol_info> release_patrol_info() = 0;
+	virtual void                                set_patrol_info(std::unique_ptr<t_editor_patrol_info> info) = 0;
+
+protected:
+	~t_editor_patroller()
+	{
+	}
+};
+
+// The reader raises a radius of 1 or 2 to k_min_patrol_radius and keeps k_unlimited_patrol_radius.
+bool read(std::streambuf& stream, t_editor_patrol_info& info);
+bool write(std::streambuf& stream, t_editor_patrol_info const& info);
+
+#endif

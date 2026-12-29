@@ -14,10 +14,10 @@ set(standard
   # C
   assert.h ctype.h errno.h float.h limits.h math.h memory.h stdarg.h stddef.h stdint.h stdio.h stdlib.h string.h time.h
   # C++
-  algorithm array bitset cassert cctype cerrno chrono cmath cstdarg cstddef cstdint cstdio cstdlib cstring ctime deque
-  exception filesystem fstream functional ios iostream iterator limits list map memory mutex new numeric optional
+  algorithm array bitset cassert cctype cerrno cfloat charconv chrono cmath cstdarg cstddef cstdint cstdio cstdlib cstring ctime deque
+  exception filesystem fstream functional ios iosfwd iostream iterator limits list map memory mutex new numeric optional
   ostream queue set sstream stdexcept streambuf string strstream system_error typeinfo utility variant vector)
-set(hosted_too dirent.h fcntl.h strings.h sys/stat.h unistd.h zlib.h)
+set(hosted_too imgui_internal.h imgui_impl_sdl3.h imgui_impl_sdlrenderer3.h imgui.h dirent.h fcntl.h strings.h sys/stat.h unistd.h zlib.h)
 set(hosted_folders SDL3 libavcodec libavformat libavutil)
 set(system_names "_WIN32|WIN32|_MSC_VER|__linux__|__unix__|__APPLE__|__ANDROID__|__EMSCRIPTEN__|__GNUC__|__clang__")
 
@@ -45,9 +45,15 @@ function(check_files kind)
   set(problems "${problems}" PARENT_SCOPE)
 endfunction()
 
-set(tests_of_the_door "${SOURCE}/tests/engine_types.cpp" "${SOURCE}/tests/platform.cpp" "${SOURCE}/tests/window.cpp")
+set(tests_of_the_door "${SOURCE}/tests/editor_window.cpp" "${SOURCE}/tests/campaign_files.cpp"
+    "${SOURCE}/tests/engine_types.cpp" "${SOURCE}/tests/platform.cpp" "${SOURCE}/tests/window.cpp")
 file(GLOB_RECURSE game "${SOURCE}/src/game/*.cpp" "${SOURCE}/src/game/*.h" "${SOURCE}/include/game/*.h"
      "${SOURCE}/include/platform/*.h")
+foreach(folder campaign_editor dialogs editor_resources)
+  file(GLOB_RECURSE editor_files "${SOURCE}/include/${folder}/*.h" "${SOURCE}/src/${folder}/*.cpp"
+       "${SOURCE}/src/${folder}/*.h")
+  list(APPEND game ${editor_files})
+endforeach()
 list(APPEND game ${tests_of_the_door})
 file(GLOB_RECURSE hosted "${SOURCE}/src/platform/hosted/*.cpp" "${SOURCE}/src/platform/hosted/*.h"
      "${SOURCE}/tests/*.cpp")

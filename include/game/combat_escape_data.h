@@ -64,15 +64,14 @@ struct t_combat_escape_data
 	                t_ownable_garrisonable_adv_object const* garrison);
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
+
+	// Chosen for the match, not proven: the names of the two functions. That the game asks for the
+	// point and for the name through an inline function where a combat is over is shown by its
+	// calls: post_process_apply_combat_surrender() and post_process_combat_results() have six small
+	// copies more there than with the members read directly.
 	t_adv_map_point const& get_position(int index) const
 	{
 		return positions[index];
-	}
-	// Evidence: the reference is Complete's. Returned by value, post_process_apply_combat_surrender
-	// 0x007fd530 loads town_id before it copies the point.
-	unsigned int const& get_town_id(int index) const
-	{
-		return town_ids[index];
 	}
 	std::string const& get_town_name(int index) const
 	{

@@ -92,11 +92,16 @@ namespace
 	class t_targeted_action_dialog : public t_action_dialog
 	{
 	protected:
+		// Chosen for the match, not proven: break at the first valid target.
+		//
+		// Evidence: 0x4aae20 tests the first target before incrementing it. A while loop
+		// with a negated test also changes the exception construction at the end of the factory.
 		explicit t_targeted_action_dialog(t_script_context script_context)
 			: m_script_context(script_context), m_target(static_cast<t_target>(0))
 		{
-			while (is_valid(m_script_context, m_target) == false)
-				enum_incr(m_target);
+			for (;; enum_incr(m_target))
+				if (is_valid(m_script_context, m_target))
+					break;
 		}
 		t_targeted_action_dialog(t_script_context script_context, t_target target)
 			: m_script_context(script_context), m_target(target)
@@ -133,13 +138,10 @@ namespace
 	template <class t_target>
 	void t_targeted_action_dialog<t_target>::init_target_box()
 	{
-		for (int i = 0; i < t_script_target_count<t_target>::k_count; ++i)
-		{
-			t_target target = static_cast<t_target>(i);
-
+		for (t_target target = static_cast<t_target>(0); target < t_script_target_count<t_target>::k_count;
+		     enum_incr(target))
 			if (is_valid(m_script_context, target))
-				insert_item(m_target_box, get_target_name(target), i);
-		}
+				insert_item(m_target_box, get_target_name(target), target);
 		select_item(m_target_box, m_target);
 	}
 
@@ -754,6 +756,8 @@ namespace
 			draw_text(dc, rect, get_item_text(m_list, index), selected);
 		}
 
+		// Evidence: 0x49c1b0 copies each coordinate and insets each side separately.
+		// The MFC RECT constructor calls CopyRect and DeflateRect calls InflateRect.
 		static CRect make_rect(RECT const& rect)
 		{
 			CRect result;
@@ -818,8 +822,8 @@ namespace
 
 		for (t_action_vector::iterator i = m_actions.begin(); i != end; ++i)
 			add_action(**i);
-		m_edit_button.EnableWindow(false);
-		m_remove_button.EnableWindow(false);
+		m_edit_button.EnableWindow(FALSE);
+		m_remove_button.EnableWindow(FALSE);
 		return result;
 	}
 
@@ -915,6 +919,10 @@ namespace
 		dc.DrawText(text.c_str(), text.size(), &bounds, DT_NOPREFIX | DT_EXPANDTABS | DT_END_ELLIPSIS);
 	}
 
+	// Chosen for the match, not proven: select and restore the font through a CDC reference.
+	//
+	// Evidence: both calls at 0x49c710 use slot 0x28. Using t_dc_selection here changes
+	// the expansion of the sequence dialog initialization in 0x49d9a0.
 	VA(0x0049c710, 0xc1)
 	void t_sequence_dialog_base::init_padding()
 	{
@@ -1032,8 +1040,8 @@ namespace
 		}
 		else
 		{
-			m_edit_button.EnableWindow(false);
-			m_remove_button.EnableWindow(false);
+			m_edit_button.EnableWindow(FALSE);
+			m_remove_button.EnableWindow(FALSE);
 		}
 	}
 
@@ -1310,7 +1318,7 @@ namespace
 		t_base::DoDataExchange(pDX);
 		if (pDX->m_bSaveAndValidate)
 		{
-			if (!m_list->UpdateData(TRUE))
+			if (!m_list->UpdateData())
 				pDX->Fail();
 			if (m_artifacts.empty())
 			{
@@ -1362,6 +1370,15 @@ namespace
 		}
 	};
 
+	int digit_count(int value)
+	{
+		int count = 0;
+
+		for (; value != 0; value /= 10)
+			++count;
+		return count;
+	}
+
 	// Values larger than the spin control can reach can still be entered in the edit box.
 	template <class t_target>
 	class t_adjustment_action_dialog : public t_targeted_action_dialog<t_target>
@@ -1374,8 +1391,10 @@ namespace
 		{
 		}
 
-		// The references are a choice. They reproduce the inlining in the edit
-		// factories for attributes, movement, experience and level.
+		// Chosen for the match, not proven: the references to the context and adjustment.
+		//
+		// Evidence: a context by value changes the editing factories at 0x4ab640,
+		// 0x4ac310 and 0x4ac700. An adjustment by value also changes 0x4a6160.
 		t_adjustment_action_dialog(t_script_context const& script_context, int minimum, int maximum,
 		                           t_target target, int const& adjustment)
 			: t_base(script_context, target), m_minimum(minimum), m_maximum(maximum), m_adjustment(adjustment)
@@ -1398,11 +1417,8 @@ namespace
 		virtual BOOL OnInitDialog()
 		{
 			BOOL result = t_base::OnInitDialog();
-			int digits = 0;
 
-			for (int rest = m_maximum; rest != 0; rest /= 10)
-				++digits;
-			m_edit.LimitText(digits);
+			m_edit.LimitText(digit_count(m_maximum));
 			m_spin.SetRange(m_minimum, __min(m_maximum, UD_MAXVAL));
 			set_window_int(m_edit, m_adjustment);
 			return result;
@@ -1433,11 +1449,12 @@ namespace
 
 	protected:
 		explicit t_adjust_cur_spell_points_dialog_base(t_script_context script_context)
-			: t_base(script_context, 1, 99)
+			: t_base(script_context, 1, t_editor_script_adjust_cur_spell_points_base::k_maximum_adjustment)
 		{
 		}
 		t_adjust_cur_spell_points_dialog_base(t_script_context script_context, t_editor_script_adjust_cur_spell_points_base const& action)
-			: t_base(script_context, 1, 99, action.get_target(), action.get_adjustment())
+			: t_base(script_context, 1, t_editor_script_adjust_cur_spell_points_base::k_maximum_adjustment,
+			         action.get_target(), action.get_adjustment())
 		{
 		}
 	}; // SIZE(t_adjust_cur_spell_points_dialog_base, 0x128)
@@ -1472,11 +1489,12 @@ namespace
 
 	protected:
 		explicit t_adjust_luck_or_morale_dialog_base(t_script_context script_context)
-			: t_base(script_context, 1, 20)
+			: t_base(script_context, 1, t_editor_script_adjust_luck_or_morale_base::k_maximum_adjustment)
 		{
 		}
 		t_adjust_luck_or_morale_dialog_base(t_script_context script_context, t_editor_script_adjust_luck_or_morale_base const& action)
-			: t_base(script_context, 1, 20, action.get_target(), action.get_adjustment())
+			: t_base(script_context, 1, t_editor_script_adjust_luck_or_morale_base::k_maximum_adjustment,
+			         action.get_target(), action.get_adjustment())
 		{
 		}
 	}; // SIZE(t_adjust_luck_or_morale_dialog_base, 0x128)
@@ -1511,11 +1529,13 @@ namespace
 
 	protected:
 		explicit t_adjust_hero_attribute_dialog_base(t_script_context script_context)
-			: t_base(script_context, 1, 99), m_is_permanent(false)
+			: t_base(script_context, 1, t_editor_script_adjust_hero_attribute_base::k_maximum_adjustment),
+			  m_is_permanent(false)
 		{
 		}
 		t_adjust_hero_attribute_dialog_base(t_script_context script_context, t_editor_script_adjust_hero_attribute_base const& action)
-			: t_base(script_context, 1, 99, action.get_target(), action.get_adjustment()),
+			: t_base(script_context, 1, t_editor_script_adjust_hero_attribute_base::k_maximum_adjustment,
+			         action.get_target(), action.get_adjustment()),
 			  m_is_permanent(action.is_permanent())
 		{
 		}
@@ -1541,7 +1561,7 @@ namespace
 		DDX_Control(pDX, IDC_SCRIPT_NEXT_BATTLE, m_next_battle_button);
 		DDX_Control(pDX, IDC_SCRIPT_PERMANENT, m_permanent_button);
 		if (pDX->m_bSaveAndValidate)
-			m_is_permanent = m_permanent_button.GetCheck() != 0;
+			m_is_permanent = m_permanent_button.GetCheck() != BST_UNCHECKED;
 	}
 
 	VA(0x0049e310, 0xbf)
@@ -1549,7 +1569,7 @@ namespace
 	{
 		BOOL result = t_base::OnInitDialog();
 
-		(m_is_permanent ? m_permanent_button : m_next_battle_button).SetCheck(true);
+		(m_is_permanent ? m_permanent_button : m_next_battle_button).SetCheck(BST_CHECKED);
 		return result;
 	}
 
@@ -1583,13 +1603,14 @@ namespace
 
 	public:
 		t_increase_experience_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context, 1, 9999999)
+			: t_base(script_context, 1, t_editor_script_increase_experience::k_maximum_adjustment)
 		{
 			create(IDD_SCRIPT_INCREASE_EXPERIENCE, "script_increase_experience", parent);
 		}
 		t_increase_experience_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
 		                             t_editor_script_increase_experience const& action)
-			: t_base(script_context, 1, 9999999, action.get_target(), action.get_adjustment())
+			: t_base(script_context, 1, t_editor_script_increase_experience::k_maximum_adjustment,
+			         action.get_target(), action.get_adjustment())
 		{
 			create(IDD_SCRIPT_INCREASE_EXPERIENCE, "script_increase_experience", parent);
 		}
@@ -1609,13 +1630,14 @@ namespace
 
 	public:
 		t_increase_experience_level_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context, 1, 70)
+			: t_base(script_context, 1, t_editor_script_increase_experience_level::k_maximum_adjustment)
 		{
 			create(IDD_SCRIPT_INCREASE_EXPERIENCE_LEVEL, "script_increase_experience_level", parent);
 		}
 		t_increase_experience_level_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
 		                                   t_editor_script_increase_experience_level const& action)
-			: t_base(script_context, 1, 70, action.get_target(), action.get_adjustment())
+			: t_base(script_context, 1, t_editor_script_increase_experience_level::k_maximum_adjustment,
+			         action.get_target(), action.get_adjustment())
 		{
 			create(IDD_SCRIPT_INCREASE_EXPERIENCE_LEVEL, "script_increase_experience_level", parent);
 		}
@@ -1750,18 +1772,18 @@ namespace
 	void t_material_action_dialog_base::DoDataExchange(CDataExchange* pDX)
 	{
 		t_base::DoDataExchange(pDX);
-		for (int i = 0; i < k_material_count; ++i)
+		for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 		{
-			DDX_Control(pDX, k_material_ids[i].edit, m_edits[i]);
-			DDX_Control(pDX, k_material_ids[i].spin, m_spins[i]);
+			DDX_Control(pDX, k_material_ids[material].edit, m_edits[material]);
+			DDX_Control(pDX, k_material_ids[material].spin, m_spins[material]);
 		}
 		if (pDX->m_bSaveAndValidate)
 		{
 			bool any = false;
 
-			for (int material = 0; material < k_material_count; ++material)
+			for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 			{
-				t_material_range range = get_script_material_range(static_cast<t_material>(material));
+				t_material_range range = get_script_material_range(material);
 
 				int& amount = m_materials[material];
 				amount = get_window_int(m_edits[material], range.minimum, range.maximum);
@@ -1782,16 +1804,13 @@ namespace
 	{
 		BOOL result = t_base::OnInitDialog();
 
-		for (int i = 0; i < k_material_count; ++i)
+		for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 		{
-			t_material_range range = get_script_material_range(static_cast<t_material>(i));
-			int digits = 0;
+			t_material_range range = get_script_material_range(material);
 
-			for (int n = range.maximum; n; n /= 10)
-				++digits;
-			m_edits[i].LimitText(digits);
-			m_spins[i].SetRange(range.minimum, __min(range.maximum, UD_MAXVAL));
-			set_window_int(m_edits[i], m_materials[i]);
+			m_edits[material].LimitText(digit_count(range.maximum));
+			m_spins[material].SetRange(range.minimum, __min(range.maximum, UD_MAXVAL));
+			set_window_int(m_edits[material], m_materials[material]);
 		}
 		return result;
 	}
@@ -1889,13 +1908,14 @@ namespace
 
 	public:
 		t_increase_cur_movement_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context, 1, 50)
+			: t_base(script_context, 1, t_editor_script_increase_cur_movement::k_maximum_adjustment)
 		{
 			create(IDD_SCRIPT_INCREASE_CUR_MOVEMENT, "script_increase_cur_movement", parent);
 		}
 		t_increase_cur_movement_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
 		                               t_editor_script_increase_cur_movement const& action)
-			: t_base(script_context, 1, 50, action.get_target(), action.get_adjustment())
+			: t_base(script_context, 1, t_editor_script_increase_cur_movement::k_maximum_adjustment,
+			         action.get_target(), action.get_adjustment())
 		{
 			create(IDD_SCRIPT_INCREASE_CUR_MOVEMENT, "script_increase_cur_movement", parent);
 		}
@@ -2079,7 +2099,7 @@ namespace
 		t_base::DoDataExchange(pDX);
 		DDX_Control(pDX, IDC_SCRIPT_SKILL, m_skill_box);
 
-		static int const k_ids[] = {
+		static int const k_ids[k_skill_mastery_count] = {
 			IDC_MASTERY_BASIC, IDC_MASTERY_ADVANCED, IDC_MASTERY_EXPERT, IDC_MASTERY_MASTER, IDC_MASTERY_GRANDMASTER
 		};
 
@@ -2092,7 +2112,7 @@ namespace
 			t_skill_mastery mastery;
 
 			for (mastery = k_mastery_basic; true; enum_incr(mastery))
-				if (m_mastery_buttons[mastery].GetCheck())
+				if (m_mastery_buttons[mastery].GetCheck() != BST_UNCHECKED)
 					break;
 			m_mastery = mastery;
 		}
@@ -2104,16 +2124,16 @@ namespace
 		BOOL result = t_base::OnInitDialog();
 
 		init_skill_box();
-		for (int i = 0; i < k_skill_mastery_count; ++i)
-			m_mastery_buttons[i].SetCheck(i == m_mastery);
+		for (t_skill_mastery i = k_mastery_basic; i < k_skill_mastery_count; enum_incr(i))
+			m_mastery_buttons[i].SetCheck(i == m_mastery ? BST_CHECKED : BST_UNCHECKED);
 		return result;
 	}
 
 	VA(0x0049f7d0, 0xa4)
 	void t_give_skill_dialog::init_skill_box()
 	{
-		for (int i = 0; i < k_skill_type_count; ++i)
-			insert_item(m_skill_box, get_name(static_cast<t_skill_type>(i)), i);
+		for (t_skill_type i = k_skill_tactics; i < k_skill_type_count; enum_incr(i))
+			insert_item(m_skill_box, get_name(i), i);
 		select_item(m_skill_box, m_skill_type);
 	}
 
@@ -2171,7 +2191,7 @@ namespace
 		if (pDX->m_bSaveAndValidate)
 		{
 			m_creature_type = static_cast<t_creature_type>(m_creature_box.GetItemData(m_creature_box.GetCurSel()));
-			m_quantity = get_window_int(m_quantity_edit, 1, 9999);
+			m_quantity = get_window_int(m_quantity_edit, 1, t_editor_script_creature_action_base::k_maximum_quantity);
 		}
 	}
 
@@ -2181,8 +2201,8 @@ namespace
 		BOOL result = t_base::OnInitDialog();
 
 		init_creature_box();
-		m_quantity_edit.LimitText(4);
-		m_quantity_spin.SetRange(1, 9999);
+		m_quantity_edit.LimitText(t_editor_script_creature_action_base::k_digit_count);
+		m_quantity_spin.SetRange(1, t_editor_script_creature_action_base::k_maximum_quantity);
 		set_window_int(m_quantity_edit, m_quantity);
 		return result;
 	}
@@ -2190,19 +2210,15 @@ namespace
 	VA(0x0049fa50, 0x16)
 	void t_creature_action_dialog_base::on_kill_focus_quantity()
 	{
-		limit_window_int(m_quantity_edit, 1, 9999);
+		limit_window_int(m_quantity_edit, 1, t_editor_script_creature_action_base::k_maximum_quantity);
 	}
 
 	VA(0x0049fa70, 0xbc)
 	void t_creature_action_dialog_base::init_creature_box()
 	{
-		for (int i = 0; i < k_creature_count; ++i)
-		{
-			t_creature_type type = static_cast<t_creature_type>(i);
-
+		for (t_creature_type type = k_creature_air_elemental; type < k_creature_count; enum_incr(type))
 			if (get_traits(type).expansion <= get_installed_expansion())
-				insert_item(m_creature_box, get_creature_name(type, 2, false, false), i);
-		}
+				insert_item(m_creature_box, get_creature_name(type, 2, false, false), type);
 		select_item(m_creature_box, m_creature_type);
 	}
 
@@ -2388,7 +2404,7 @@ namespace
 		if (pDX->m_bSaveAndValidate)
 		{
 			m_dwelling_number = m_dwelling_box.GetItemData(m_dwelling_box.GetCurSel());
-			m_adjustment = get_window_int(m_edit, 1, 9999);
+			m_adjustment = get_window_int(m_edit, 1, t_editor_script_adjust_population_base::k_maximum_adjustment);
 		}
 	}
 
@@ -2398,17 +2414,15 @@ namespace
 		BOOL result = CDialog::OnInitDialog();
 		t_town_type town = m_context.get_town_type();
 
-		for (int i = 0; i < k_building_dwelling_8 - k_building_dwelling_1 + 1; ++i)
+		for (int i = 0; i < t_editor_script_adjust_population_base::k_dwelling_count; ++i)
 		{
-			t_town_building dwelling = static_cast<t_town_building>(k_building_dwelling_1 + i);
-			std::string const& name = town != k_town_none ? get_traits(town, dwelling).name
-			                                             : get_random_town_building_name(dwelling);
+			t_town_building dwelling = enum_add(k_building_dwelling_1, i);
 
-			insert_item(m_dwelling_box, name, i);
+			insert_item(m_dwelling_box, get_building_name(town, dwelling), i);
 		}
 		select_item(m_dwelling_box, m_dwelling_number);
-		m_edit.LimitText(4);
-		m_spin.SetRange(1, 9999);
+		m_edit.LimitText(t_editor_script_adjust_population_base::k_digit_count);
+		m_spin.SetRange(1, t_editor_script_adjust_population_base::k_maximum_adjustment);
 		set_window_int(m_edit, m_adjustment);
 		return result;
 	}
@@ -2416,7 +2430,7 @@ namespace
 	VA(0x004a02a0, 0x16)
 	void t_adjust_population_dialog_base::on_kill_focus_adjustment()
 	{
-		limit_window_int(m_edit, 1, 9999);
+		limit_window_int(m_edit, 1, t_editor_script_adjust_population_base::k_maximum_adjustment);
 	}
 
 	template <t_script_action_type t_type>
@@ -2502,15 +2516,8 @@ namespace
 		t_town_type town = m_context.get_town_type();
 
 		for (t_town_building building = k_building_village_hall; building < k_town_building_count; enum_incr(building))
-		{
 			if (has_building(town, building))
-			{
-				std::string const& name = town != k_town_none ? get_traits(town, building).name
-				                                             : get_random_town_building_name(building);
-
-				insert_item(m_building_box, name, building);
-			}
-		}
+				insert_item(m_building_box, get_building_name(town, building), building);
 		select_item(m_building_box, m_building);
 		return result;
 	}
@@ -2557,13 +2564,10 @@ namespace
 	VA(0x004a0530, 0xa7)
 	void t_combat_target_dialog::init_target_box()
 	{
-		for (int i = 0; i < k_script_army_target_count; ++i)
-		{
-			t_script_army_target target = static_cast<t_script_army_target>(i);
-
+		for (t_script_army_target target = k_script_army_target_this; target < k_script_army_target_count;
+		     enum_incr(target))
 			if (is_valid(m_script_context, target))
-				insert_item(m_target_box, get_target_name(target), i);
-		}
+				insert_item(m_target_box, get_target_name(target), target);
 		select_item(m_target_box, m_target);
 	}
 
@@ -2573,7 +2577,7 @@ namespace
 		t_combat_troops_dialog(CWnd* parent, t_edit_script_context_info const& context, t_editor_army_troops& troops)
 			: m_context(context), m_troops(troops)
 		{
-			if (!Create(IDD_SCRIPT_COMBAT_TROOPS, parent))
+			if (Create(IDD_SCRIPT_COMBAT_TROOPS, parent) == FALSE)
 				throw t_action_dialog::t_create_failure();
 		}
 
@@ -2594,7 +2598,7 @@ namespace
 	{
 		if (pDX->m_bSaveAndValidate)
 		{
-			if (!m_dialog->UpdateData(TRUE))
+			if (!m_dialog->UpdateData())
 				pDX->Fail();
 			for (int i = 0; ; ++i)
 			{
@@ -2757,7 +2761,7 @@ namespace
 		: m_script_context(script_context), m_context(context), m_target(k_script_army_target_this),
 		  m_victory(new t_editor_script_sequence), m_defeat(new t_editor_script_sequence)
 	{
-		while (is_valid(m_script_context, m_target) == false)
+		while (!is_valid(m_script_context, m_target))
 			enum_incr(m_target);
 		create(IDD_SCRIPT_COMBAT, "script_combat", parent);
 	}
@@ -2785,8 +2789,8 @@ namespace
 		DDX_Control(pDX, IDC_SCRIPT_COMBAT_TABS, m_tabs);
 		if (pDX->m_bSaveAndValidate)
 		{
-			for (int i = 0; i < k_page_count; ++i)
-				if (!m_pages[i]->UpdateData(TRUE))
+			for (t_page page = k_target; page < k_page_count; enum_incr(page))
+				if (!m_pages[page]->UpdateData())
 					pDX->Fail();
 		}
 	}
@@ -2802,13 +2806,13 @@ namespace
 		BOOL result = CDialog::OnInitDialog();
 
 		init_pages();
-		for (int i = 0; i < k_page_count; ++i)
+		for (t_page page = k_target; page < k_page_count; enum_incr(page))
 		{
 			TCITEM item;
 
 			item.mask = TCIF_TEXT | TCIF_PARAM;
-			item.pszText = const_cast<char*>(labels[i]->c_str());
-			item.lParam = i;
+			item.pszText = const_cast<char*>(labels[page]->c_str());
+			item.lParam = page;
 			m_tabs.InsertItem(m_tabs.GetItemCount(), &item);
 		}
 
@@ -3274,7 +3278,7 @@ namespace
 		return get_dialog_factory(type).create(parent, script_context, context, action);
 	}
 
-	t_external_string const* const k_action_names[] = {
+	t_external_string const* const k_action_names[k_script_action_type_count] = {
 		&k_script_action_build_building_str,
 		&k_script_action_change_owner_str,
 		&k_script_action_clear_loss_condition_text_str,
@@ -3405,7 +3409,7 @@ namespace
 	void t_action_pane::DoDataExchange(CDataExchange* pDX)
 	{
 		DDX_Control(pDX, IDC_ACTION_TYPE, m_type_box);
-		if (pDX->m_bSaveAndValidate && !m_dialog->UpdateData(TRUE))
+		if (pDX->m_bSaveAndValidate && !m_dialog->UpdateData())
 			pDX->Fail();
 	}
 
@@ -3466,7 +3470,7 @@ namespace
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX)
 		{
-			if (pDX->m_bSaveAndValidate && !m_pane->UpdateData(TRUE))
+			if (pDX->m_bSaveAndValidate && !m_pane->UpdateData())
 				pDX->Fail();
 		}
 		virtual BOOL OnInitDialog();
@@ -3519,7 +3523,7 @@ namespace
 	VA(0x004a22f0, 0x3f)
 	void t_create_action_dialog::OnOK()
 	{
-		if (UpdateData(TRUE))
+		if (UpdateData())
 		{
 			EndDialog(IDOK);
 			m_action = m_pane->get_action();

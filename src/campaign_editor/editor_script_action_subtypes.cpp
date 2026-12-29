@@ -4,7 +4,6 @@
 
 #include <map>
 
-#include "building_traits.h"
 #include "campaign_editor_strings.h"
 #include "creature_traits.h"
 #include "edit_script_context_info.h"
@@ -12,11 +11,11 @@
 #include "editor_script_action_factory.h"
 #include "editor_script_quote.h"
 #include "editor_script_target_names.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "get_editor_army_stack_description.h"
 #include "keyword_replacer.h"
-#include "random_town_building_traits.h"
 #include "replace_keywords.h"
 #include "skill_properties.h"
 #include "spell_properties.h"
@@ -58,6 +57,9 @@ namespace
 	};
 
 	t_action_subtype_factory<k_script_build_building> g_factories;
+
+	int const k_indent_width = 4;
+	int const k_ellipsis_size = sizeof("...") - 1;
 }
 
 VA(0x005993a0, 0x194)
@@ -65,8 +67,8 @@ std::string indent_text(std::string const& text, int indent)
 {
 	std::string result;
 
-	result.reserve(indent * 4 + text.size());
-	result.append(indent * 4, ' ');
+	result.reserve(indent * k_indent_width + text.size());
+	result.append(indent * k_indent_width, ' ');
 	result += text;
 	return result;
 }
@@ -80,7 +82,7 @@ std::string first_line(std::string const& text)
 
 	std::string result;
 
-	result.reserve(end + 3);
+	result.reserve(end + k_ellipsis_size);
 	result.append(text, 0, end);
 	result += "...";
 	return result;
@@ -154,12 +156,12 @@ std::string describe_materials(std::string const& format,
 {
 	t_keyword_replacer replace;
 
-	for (int i = 0; i < k_material_count; ++i)
+	for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 	{
-		int amount = action.get_materials()[i];
+		int amount = action.get_materials()[material];
 
 		if (amount > 0)
-			replace.add_material(amount, static_cast<t_material>(i));
+			replace.add_material(amount, material);
 	}
 	replace.add_keyword("%target", get_target_name(action.get_target()));
 	return indent_text(replace(format), indent);
@@ -176,20 +178,13 @@ std::string describe_creatures(std::string const& format,
 	                                    "%target", get_target_name(action.get_target())), indent);
 }
 
-inline std::string const& get_building_name(t_town_type town, t_town_building building)
-{
-	if (town != k_town_none)
-		return get_traits(town, building).name;
-	return get_random_town_building_name(building);
-}
-
 VA(0x0059a9e0, 0x20b)
 std::string describe_population(std::string const& format, t_editor_script_adjust_population_base const& action,
                                 t_town_type town, int indent)
 {
 	return indent_text(replace_keywords(format,
-	                                    "%dwelling", get_building_name(town, static_cast<t_town_building>(
-	                                        k_building_dwelling_1 + action.get_dwelling_number())),
+	                                    "%dwelling", get_building_name(town, enum_add(
+	                                        k_building_dwelling_1, action.get_dwelling_number())),
 	                                    "%adjustment_amount", format_string("%i", action.get_adjustment())), indent);
 }
 
@@ -1219,16 +1214,16 @@ t_editor_script_material_action_base::t_editor_script_material_action_base(std::
 
 		bool has_materials = false;
 
-		for (int i = 0; i < k_material_count; ++i)
+		for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 		{
 			int              amount = get<int>(stream);
-			t_material_range range = get_script_material_range(static_cast<t_material>(i));
+			t_material_range range = get_script_material_range(material);
 
 			if (amount < range.minimum || amount > range.maximum)
 				throw t_failed_to_read_script_action();
 			if (amount > 0)
 				has_materials = true;
-			m_materials[i] = amount;
+			m_materials[material] = amount;
 		}
 		if (!has_materials)
 			throw t_failed_to_read_script_action();
@@ -1246,8 +1241,8 @@ bool t_editor_script_material_action_base::write(std::streambuf& stream) const
 	try
 	{
 		put<unsigned char>(stream, get_target());
-		for (int i = 0; i < k_material_count; ++i)
-			put<long>(stream, m_materials[i]);
+		for (t_material material = k_gold; material < k_material_count; enum_incr(material))
+			put<long>(stream, m_materials[material]);
 	}
 	catch (t_streambuf_read_failure const&)
 	{
@@ -1262,10 +1257,10 @@ t_editor_script_give_spell::t_editor_script_give_spell(std::streambuf& stream, i
 	try
 	{
 		m_target = static_cast<t_script_hero_target>(get<unsigned char>(stream));
-		if (m_target < 0 || m_target >= k_script_hero_target_count)
+		if (m_target < k_script_hero_target_this || m_target >= k_script_hero_target_count)
 			throw t_failed_to_read_script_action();
 		m_spell = static_cast<t_spell>(get<unsigned short>(stream));
-		if (m_spell < 0 || m_spell >= k_spell_count || !is_teachable(m_spell))
+		if (m_spell < k_spell_acid || m_spell >= k_spell_count || !is_teachable(m_spell))
 			throw t_failed_to_read_script_action();
 	}
 	catch (t_streambuf_read_failure const&)
@@ -1295,7 +1290,7 @@ t_editor_script_change_owner::t_editor_script_change_owner(std::streambuf& strea
 	try
 	{
 		m_owner = static_cast<t_player_color>(get<unsigned char>(stream));
-		if (m_owner < 0 || m_owner >= k_player_color_count)
+		if (m_owner < k_player_red || m_owner >= k_player_color_count)
 			throw t_failed_to_read_script_action();
 	}
 	catch (t_streambuf_read_failure const&)
@@ -1320,12 +1315,13 @@ bool t_editor_script_change_owner::write_data(std::streambuf& stream) const
 
 VA(0x005a0f10, 0xe1)
 t_editor_script_increase_skill::t_editor_script_increase_skill(std::streambuf& stream, int version)
-	: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned char>(stream, version, 1, 5)
+	: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned char>(
+	      stream, version, 1, k_skill_mastery_count)
 {
 	try
 	{
 		m_skill_type = static_cast<t_skill_type>(get<unsigned char>(stream));
-		if (m_skill_type < 0 || m_skill_type >= k_skill_type_count)
+		if (m_skill_type < k_skill_tactics || m_skill_type >= k_skill_type_count)
 			throw t_failed_to_read_script_action();
 	}
 	catch (t_streambuf_read_failure const&)
@@ -1358,10 +1354,10 @@ t_editor_script_give_skill::t_editor_script_give_skill(std::streambuf& stream, i
 		if (!read_script_target_from_map(stream, version, m_target))
 			throw t_failed_to_read_script_action();
 		m_skill_type = static_cast<t_skill_type>(get<unsigned char>(stream));
-		if (m_skill_type < 0 || m_skill_type >= k_skill_type_count)
+		if (m_skill_type < k_skill_tactics || m_skill_type >= k_skill_type_count)
 			throw t_failed_to_read_script_action();
 		m_mastery = static_cast<t_skill_mastery>(get<unsigned char>(stream));
-		if (m_mastery < 0 || m_mastery >= k_skill_mastery_count)
+		if (m_mastery < k_mastery_basic || m_mastery >= k_skill_mastery_count)
 			throw t_failed_to_read_script_action();
 	}
 	catch (t_streambuf_read_failure const&)
@@ -1394,10 +1390,10 @@ t_editor_script_creature_action_base::t_editor_script_creature_action_base(std::
 		if (!read_script_target_from_map(stream, version, m_target))
 			throw t_failed_to_read_script_action();
 		m_creature_type = static_cast<t_creature_type>(get<unsigned short>(stream));
-		if (m_creature_type < 0 || m_creature_type >= k_creature_count)
+		if (m_creature_type < k_creature_air_elemental || m_creature_type >= k_creature_count)
 			throw t_failed_to_read_script_action();
 		m_quantity = get<unsigned short>(stream);
-		if (m_quantity < 1 || m_quantity > 9999)
+		if (m_quantity < 1 || m_quantity > k_maximum_quantity)
 			throw t_failed_to_read_script_action();
 	}
 	catch (t_streambuf_read_failure const&)
@@ -1439,10 +1435,10 @@ t_editor_script_adjust_population_base::t_editor_script_adjust_population_base(s
 	try
 	{
 		m_dwelling_number = get<unsigned char>(stream);
-		if (m_dwelling_number < 0 || m_dwelling_number >= 8)
+		if (m_dwelling_number < 0 || m_dwelling_number >= k_dwelling_count)
 			throw t_failed_to_read_script_action();
 		m_adjustment = get<unsigned short>(stream);
-		if (m_adjustment < 1 || m_adjustment > 9999)
+		if (m_adjustment < 1 || m_adjustment > k_maximum_adjustment)
 			throw t_failed_to_read_script_action();
 	}
 	catch (t_streambuf_read_failure const&)
@@ -1472,7 +1468,7 @@ t_editor_script_build_building::t_editor_script_build_building(std::streambuf& s
 	try
 	{
 		m_building = static_cast<t_town_building>(get<unsigned char>(stream));
-		if (m_building < 0 || m_building >= k_town_building_count)
+		if (m_building < k_building_village_hall || m_building >= k_town_building_count)
 			throw t_failed_to_read_script_action();
 	}
 	catch (t_streambuf_read_failure const&)

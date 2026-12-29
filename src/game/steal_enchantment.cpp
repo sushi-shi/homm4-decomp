@@ -18,7 +18,7 @@
 #include "spell_properties.h"
 
 DATA_AT(0x00acee08)
-static t_external_string const k_text_steal_enchantment("combat_action.steal_enchantment");
+static t_external_string const k_combat_action_steal_enchantment("combat_action.steal_enchantment");
 
 namespace
 {
@@ -116,7 +116,7 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 	if (set_text)
 	{
 		message.set_creature(*caster);
-		message.set_text(replace_keywords(k_text_steal_enchantment, "%spell", get_short_spell_name(*spell)));
+		message.set_text(replace_keywords(k_combat_action_steal_enchantment, "%spell", get_short_spell_name(*spell)));
 		message.set_priority(k_combat_action_message_priority_highest);
 	}
 	(*creature)->set_spell(*spell, message, target->get_effect_power(*spell), k_spell_source_cast);

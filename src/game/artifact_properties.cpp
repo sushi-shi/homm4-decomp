@@ -229,9 +229,9 @@ t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
 	assert(!is_cut(artifact));
 
 	DATA_AT(0x00a9a5f0)
-	static t_bitmap_pool        s_icons;
+	static t_bitmap_pool        artifact_pool;
 	DATA_AT(0x00a9a5d0)
-	static t_bitmap_group_cache s_icon_groups[k_file_count] =
+	static t_bitmap_group_cache icon_groups[k_file_count] =
 	{
 		t_bitmap_group_cache("icons.artifacts.armor"),
 		t_bitmap_group_cache("icons.artifacts.item"),
@@ -258,9 +258,9 @@ t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
 			else
 				pair.value = 0;
 		}
-		s_icons = t_bitmap_pool(s_icon_groups, names.begin(), names.end());
+		artifact_pool = t_bitmap_pool(icon_groups, names.begin(), names.end());
 	}
-	return s_icons.get(artifact);
+	return artifact_pool.get(artifact);
 }
 
 VA(0x00550ac0, 0x11)
@@ -350,8 +350,15 @@ t_spell get_potion_effect(t_artifact_type artifact)
 		t_spell         effect;
 	};
 
-	DATA_AT(0x00a9a1f0)
+	// Dead in retail (never used).
+	//
+	// Evidence: the campaign editor has a place for a second table of this size, four bytes for each
+	// artifact, to which nothing refers (0x00827220). Without a precompiled header the compiler keeps the
+	// place of a local static that no statement uses. With one, as in the game, it leaves none. The size
+	// is proven, but which function of this file had the table, its type and its name are not.
 	static t_spell s_effects[k_artifact_type_count];
+	DATA_AT(0x00a9a1f0)
+	static t_spell potion_effects[k_artifact_type_count];
 	DATA_AT(0x00aa0b0e)
 	static bool    s_effects_ready = false;
 
@@ -386,11 +393,11 @@ t_spell get_potion_effect(t_artifact_type artifact)
 
 		s_effects_ready = true;
 		for (i = 0; i < k_artifact_type_count; i++)
-			s_effects[i] = k_spell_acid_potion;
+			potion_effects[i] = k_spell_acid_potion;
 		for (i = 0; i < potion_count; i++)
-			s_effects[potions[i].artifact] = potions[i].effect;
+			potion_effects[potions[i].artifact] = potions[i].effect;
 	}
-	return s_effects[artifact];
+	return potion_effects[artifact];
 }
 
 VA(0x005510b0, 0x11)

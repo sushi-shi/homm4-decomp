@@ -66,11 +66,6 @@ data of all objects, at `0x007dd230`, and at the place of `stdafx`, at `0x008148
 with the one at `0x00637940` in `stdafx`, allowing for the distance of the call to `atexit`. They share the guard at `0x0085afe0`
 and the exit function at `0x00555d40`. Each has its own entry in the initializer table.
 
-`artifact_properties` lacks a table. Between `k_parchment_text` at `0x00826e10` and the end of the unit at `0x0082db01` the original has
-0x800 bytes that no code refers to: 0x3e0 from `0x00826e28`, 0x400 from `0x00827220` and 0x20 from `0x0082dae0`. The variables of our
-dropped `get_icon` and `get_potion_effect` fill 0x420 of them. The other 0x3e0 are four bytes for each of the 248 artifacts, so a
-function that LINK dropped has a table of its own there, as `s_effects` is one. The game has no such table, and no symbol names it.
-
 The last thunk of `main_frame` at `0x005d1890` adjusts the receiver by `0x228` and goes
 to the deleting destructor at `0x005cba90`. The first initializer of `map_renderer`
 follows at `0x005d18a0`. The first function of `transition_coordinates` is

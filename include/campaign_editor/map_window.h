@@ -103,12 +103,12 @@ public:
 	             int minimized_count); // throw( t_constructor_failure<t_map_window> )
 	virtual ~t_map_window();
 
-	static void add_static_state_viewer(t_map_window_static_state_viewer& viewer);
+	static void add_static_state_viewer(t_map_window_static_state_viewer* viewer);
 	static bool get_enable_animation();
 	static t_map_window_mode             get_mode();
 	static t_obstacle_paint_brush const* get_obstacle_brush(); // null for none
 	static t_player_color                get_player();         // that owns the objects that are placed
-	static void                          remove_static_state_viewer(t_map_window_static_state_viewer& viewer);
+	static void                          remove_static_state_viewer(t_map_window_static_state_viewer* viewer);
 	static void                          set_adv_object_clipboard_format(UINT format);
 	static void                          set_brush_size(int size);
 	static void                          set_elevation_brush_size(int size);

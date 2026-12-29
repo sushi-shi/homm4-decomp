@@ -175,13 +175,13 @@ t_main_frame::t_main_frame(UINT id, std::string const& directory)
 	set_menu_bar_options(TRUE, TRUE);
 	if (!LoadFrame(id, WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, NULL, NULL))
 		throw t_constructor_failure<t_main_frame>("");
-	t_map_window::add_static_state_viewer(*this);
+	t_map_window::add_static_state_viewer(this);
 }
 
 VA(0x005cbc10, 0x39d)
 t_main_frame::~t_main_frame()
 {
-	t_map_window::remove_static_state_viewer(*this);
+	t_map_window::remove_static_state_viewer(this);
 }
 
 VA(0x005cbfb0, 0x33d)

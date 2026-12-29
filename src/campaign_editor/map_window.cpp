@@ -2898,10 +2898,14 @@ void t_map_window_static_state_viewer::on_terrain_type_changed(t_terrain_type ol
 {
 }
 
+// Chosen, not proven: add also compiles identically with a reference.
+//
+// Evidence: both calls in t_main_frame adjust this for the viewer base and preserve NULL.
+// Taking the address of a reference in remove reverses the loads at 0x005eb767.
 VA(0x005eb680, 0x91)
-void t_map_window::add_static_state_viewer(t_map_window_static_state_viewer& viewer)
+void t_map_window::add_static_state_viewer(t_map_window_static_state_viewer* viewer)
 {
-	get_static_state_viewers().insert(&viewer);
+	get_static_state_viewers().insert(viewer);
 }
 
 VA(0x005eb720, 0x6)
@@ -2929,9 +2933,9 @@ t_player_color t_map_window::get_player()
 }
 
 VA(0x005eb760, 0xff)
-void t_map_window::remove_static_state_viewer(t_map_window_static_state_viewer& viewer)
+void t_map_window::remove_static_state_viewer(t_map_window_static_state_viewer* viewer)
 {
-	get_static_state_viewers().erase(&viewer);
+	get_static_state_viewers().erase(viewer);
 }
 
 VA(0x005eb860, 0x7)

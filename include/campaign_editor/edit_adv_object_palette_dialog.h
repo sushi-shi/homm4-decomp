@@ -39,7 +39,7 @@ private:
 	t_dialog_template                        m_template;
 	bool                                     m_is_initialized;
 	t_owned_ptr<t_adv_object_palette_window> m_window;
-	CSize                                    m_size; // of the client area
+	CSize                                    m_size; // window size at initialization, then client size after OnSize
 }; // SIZE(t_edit_adv_object_palette_dialog, 0xec)
 
 #endif

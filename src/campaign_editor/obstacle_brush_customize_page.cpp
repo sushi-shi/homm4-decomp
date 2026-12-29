@@ -430,7 +430,7 @@ void t_obstacle_brush_customize_page::on_export_brush_text_clicked()
 
 			t_obstacle_paint_brush::t_layer_list::iterator layer;
 
-			for (layer = brush->begin(); layer != brush->end(); ++layer)
+			for (layer = brush->begin(); layer != brush->end(); layer++)
 			{
 				t_obstacle_paint_brush_layer::t_entry_list::iterator entry;
 
@@ -494,7 +494,7 @@ void t_obstacle_brush_customize_page::on_import_brush_text_clicked()
 
 			t_obstacle_paint_brush::t_layer_list::iterator layer;
 
-			for (layer = brush->begin(); layer != brush->end(); ++layer)
+			for (layer = brush->begin(); layer != brush->end(); layer++)
 			{
 				for (int i = 0; i < layer->get_entries().size(); ++i)
 					layer->get_entry(i).get_object()->import_text(stream);

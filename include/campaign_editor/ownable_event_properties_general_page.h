@@ -83,7 +83,7 @@ BOOL t_ownable_event_properties_general_page<t_base>::OnCommand(WPARAM wParam, L
 		if (player < k_player_color_count)
 		{
 			toggle_player(player);
-			return true;
+			return TRUE;
 		}
 
 		int player_type = find_player_type_button(LOWORD(wParam));
@@ -91,7 +91,7 @@ BOOL t_ownable_event_properties_general_page<t_base>::OnCommand(WPARAM wParam, L
 		if (player_type < k_event_player_type_count)
 		{
 			toggle_player_type(player_type);
-			return true;
+			return TRUE;
 		}
 	}
 	return t_base::OnCommand(wParam, lParam);

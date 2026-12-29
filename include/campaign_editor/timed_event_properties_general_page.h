@@ -36,6 +36,8 @@ protected:
 	virtual void OnOK();
 
 private:
+	enum { k_day_digits = 5 };
+
 	void init_first_occurrence_controls();
 	void init_recurrence_controls();
 	void on_recurrence_clicked();
@@ -85,21 +87,21 @@ BOOL t_timed_event_properties_general_page<t_base>::OnCommand(WPARAM wParam, LPA
 				if (HIWORD(wParam) == BN_CLICKED)
 				{
 					on_recurrence_clicked();
-					return true;
+					return TRUE;
 				}
 				break;
 			case IDC_FIRST_OCCURRENCE:
 				if (HIWORD(wParam) == EN_KILLFOCUS)
 				{
 					limit_window_int(m_first_occurrence_edit, 1, SHRT_MAX);
-					return true;
+					return TRUE;
 				}
 				break;
 			case IDC_RECURRENCE_INTERVAL:
 				if (HIWORD(wParam) == EN_KILLFOCUS)
 				{
 					limit_window_int(m_recurrence_interval_edit, 1, SHRT_MAX);
-					return true;
+					return TRUE;
 				}
 				break;
 		}
@@ -141,7 +143,7 @@ void t_timed_event_properties_general_page<t_base>::OnOK()
 template <class t_base>
 void t_timed_event_properties_general_page<t_base>::init_first_occurrence_controls()
 {
-	m_first_occurrence_edit.SetLimitText(5);
+	m_first_occurrence_edit.SetLimitText(k_day_digits);
 	m_first_occurrence_spin.SetRange(1, SHRT_MAX);
 	set_window_int(m_first_occurrence_edit, m_event.get_first_occurrence());
 }
@@ -151,7 +153,7 @@ void t_timed_event_properties_general_page<t_base>::init_recurrence_controls()
 {
 	CButton* button;
 
-	m_recurrence_interval_edit.SetLimitText(5);
+	m_recurrence_interval_edit.SetLimitText(k_day_digits);
 	m_recurrence_interval_spin.SetRange(1, SHRT_MAX);
 	if (m_recurs)
 	{
@@ -162,16 +164,16 @@ void t_timed_event_properties_general_page<t_base>::init_recurrence_controls()
 	{
 		button = &m_never_recur_button;
 		set_window_text(m_recurrence_interval_edit, std::string());
-		m_recurrence_interval_edit.EnableWindow(false);
-		m_recurrence_interval_spin.EnableWindow(false);
+		m_recurrence_interval_edit.EnableWindow(FALSE);
+		m_recurrence_interval_spin.EnableWindow(FALSE);
 	}
-	button->SetCheck(true);
+	button->SetCheck(BST_CHECKED);
 }
 
 template <class t_base>
 void t_timed_event_properties_general_page<t_base>::on_recurrence_clicked()
 {
-	bool recurs = m_recur_button.GetCheck() != 0;
+	bool recurs = m_recur_button.GetCheck() != BST_UNCHECKED;
 
 	if (recurs == m_recurs)
 		return;

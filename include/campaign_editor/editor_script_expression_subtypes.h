@@ -29,15 +29,7 @@ public:
 		: m_left_subexpression(left_subexpression), m_right_subexpression(right_subexpression)
 	{
 	}
-	t_editor_script_binary_expression(std::streambuf& stream, int version)
-	{
-		m_left_subexpression = t_subexpression::read(stream, version);
-		if (m_left_subexpression.get() == NULL)
-			throw t_failed_to_read_expression();
-		m_right_subexpression = t_subexpression::read(stream, version);
-		if (m_right_subexpression.get() == NULL)
-			throw t_failed_to_read_expression();
-	}
+	t_editor_script_binary_expression(std::streambuf& stream, int version);
 	t_editor_script_binary_expression(t_editor_script_binary_expression const& other)
 		: m_left_subexpression(other.m_left_subexpression->clone()),
 		  m_right_subexpression(other.m_right_subexpression->clone())
@@ -85,6 +77,17 @@ private:
 	t_owned_ptr<t_subexpression> m_left_subexpression;
 	t_owned_ptr<t_subexpression> m_right_subexpression;
 }; // SIZE(t_editor_script_binary_expression, 0x8)
+
+template <class t_subexpression>
+t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(std::streambuf& stream, int version)
+{
+	m_left_subexpression = t_subexpression::read(stream, version);
+	if (m_left_subexpression.get() == NULL)
+		throw t_failed_to_read_expression();
+	m_right_subexpression = t_subexpression::read(stream, version);
+	if (m_right_subexpression.get() == NULL)
+		throw t_failed_to_read_expression();
+}
 
 template <class t_subexpression>
 inline bool operator==(t_editor_script_binary_expression<t_subexpression> const& left,
@@ -143,10 +146,7 @@ public:
 		: t_editor_script_binary_expression<t_editor_script_numeric_expression>(left, right)
 	{
 	}
-	t_editor_script_binary_arithmetic_expression(std::streambuf& stream, int version)
-		: t_editor_script_binary_expression<t_editor_script_numeric_expression>(stream, version)
-	{
-	}
+	t_editor_script_binary_arithmetic_expression(std::streambuf& stream, int version);
 
 	virtual void export_text(std::ostream& stream) const
 	{
@@ -179,6 +179,12 @@ protected:
 		return write_operands(stream);
 	}
 }; // SIZE(t_editor_script_binary_arithmetic_expression, 0xc)
+
+template <t_script_numeric_expression_type t_type>
+t_editor_script_binary_arithmetic_expression<t_type>::t_editor_script_binary_arithmetic_expression(std::streambuf& stream, int version)
+	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(stream, version)
+{
+}
 
 template <t_script_numeric_expression_type t_type>
 class t_editor_script_additive_expression : public t_editor_script_binary_arithmetic_expression<t_type>
@@ -326,11 +332,7 @@ public:
 		: m_name(name)
 	{
 	}
-	t_editor_script_numeric_variable(std::streambuf& stream, int version)
-	{
-		if (!read_string16(stream, m_name))
-			throw t_failed_to_read_expression();
-	}
+	t_editor_script_numeric_variable(std::streambuf& stream, int version);
 
 	std::string const& get_name() const
 	{
@@ -356,10 +358,7 @@ public:
 		: t_editor_script_binary_expression<t_editor_script_boolean_expression>(left, right)
 	{
 	}
-	t_editor_script_binary_logical_expression(std::streambuf& stream, int version)
-		: t_editor_script_binary_expression<t_editor_script_boolean_expression>(stream, version)
-	{
-	}
+	t_editor_script_binary_logical_expression(std::streambuf& stream, int version);
 
 	virtual void export_text(std::ostream& stream) const
 	{
@@ -397,6 +396,12 @@ protected:
 	}
 }; // SIZE(t_editor_script_binary_logical_expression, 0xc)
 
+template <t_script_boolean_expression_type t_type>
+t_editor_script_binary_logical_expression<t_type>::t_editor_script_binary_logical_expression(std::streambuf& stream, int version)
+	: t_editor_script_binary_expression<t_editor_script_boolean_expression>(stream, version)
+{
+}
+
 std::string get_description(t_editor_script_binary_logical_expression<k_script_boolean_and> const& expression);
 std::string get_description(t_editor_script_binary_logical_expression<k_script_boolean_or> const& expression);
 
@@ -422,10 +427,7 @@ public:
 		: t_editor_script_binary_expression<t_editor_script_numeric_expression>(left, right)
 	{
 	}
-	t_editor_script_relational_expression(std::streambuf& stream, int version)
-		: t_editor_script_binary_expression<t_editor_script_numeric_expression>(stream, version)
-	{
-	}
+	t_editor_script_relational_expression(std::streambuf& stream, int version);
 
 	virtual void export_text(std::ostream& stream) const
 	{
@@ -458,6 +460,12 @@ protected:
 		return write_operands(stream);
 	}
 }; // SIZE(t_editor_script_relational_expression, 0xc)
+
+template <t_script_boolean_expression_type t_type>
+t_editor_script_relational_expression<t_type>::t_editor_script_relational_expression(std::streambuf& stream, int version)
+	: t_editor_script_binary_expression<t_editor_script_numeric_expression>(stream, version)
+{
+}
 
 std::string get_description(t_editor_script_relational_expression<k_script_boolean_equals> const& expression);
 std::string get_description(t_editor_script_relational_expression<k_script_boolean_greater_than> const& expression);
@@ -564,11 +572,7 @@ public:
 		: m_name(name)
 	{
 	}
-	t_editor_script_boolean_variable(std::streambuf& stream, int version)
-	{
-		if (!read_string16(stream, m_name))
-			throw t_failed_to_read_expression();
-	}
+	t_editor_script_boolean_variable(std::streambuf& stream, int version);
 
 	std::string const& get_name() const
 	{

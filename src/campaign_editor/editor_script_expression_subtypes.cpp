@@ -613,6 +613,28 @@ bool is_valid_variable_name(std::string const& name)
 	    && std::find_if(name.begin(), name.end(), is_invalid_variable_name_char) == name.end();
 }
 
+t_editor_script_numeric_variable::t_editor_script_numeric_variable(std::streambuf& stream, int version)
+{
+	if (!read_string16(stream, m_name))
+		throw t_failed_to_read_expression();
+}
+
+bool t_editor_script_numeric_variable::write_data(std::streambuf& stream) const
+{
+	return write_string16(stream, m_name);
+}
+
+t_editor_script_boolean_variable::t_editor_script_boolean_variable(std::streambuf& stream, int version)
+{
+	if (!read_string16(stream, m_name))
+		throw t_failed_to_read_expression();
+}
+
+bool t_editor_script_boolean_variable::write_data(std::streambuf& stream) const
+{
+	return write_string16(stream, m_name);
+}
+
 VA(0x005ac8f0, 0x9f)
 t_editor_script_numeric_literal::t_editor_script_numeric_literal(std::streambuf& stream, int version)
 {
@@ -624,16 +646,6 @@ t_editor_script_numeric_literal::t_editor_script_numeric_literal(std::streambuf&
 	{
 		throw t_failed_to_read_expression();
 	}
-}
-
-bool t_editor_script_numeric_variable::write_data(std::streambuf& stream) const
-{
-	return write_string16(stream, m_name);
-}
-
-bool t_editor_script_boolean_variable::write_data(std::streambuf& stream) const
-{
-	return write_string16(stream, m_name);
 }
 
 VA(0x005ac990, 0x8e)

@@ -67,6 +67,10 @@ enum t_map_window_mode
 	k_map_window_mode_count
 };
 
+// The brush and distance sliders index separate tables in the map window.
+int const k_maximum_elevation_brush_size = 3;
+int const k_unlimited_elevation_distance = 4;
+
 // Learns when a tool or one of its options is chosen.
 class t_map_window_static_state_viewer
 {

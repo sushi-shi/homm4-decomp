@@ -744,8 +744,6 @@ namespace
 
 	int const k_scroll_step = 32;
 
-	int const k_unlimited_elevation_distance = 4; // stands behind the numbers of the distances
-
 	// The tool and its options, for all windows.
 	t_terrain_type                s_terrain_type = k_terrain_grass;
 	t_map_window_mode             s_mode = k_map_window_terrain;
@@ -944,7 +942,7 @@ namespace
 
 		point.column = absolute_value(offset.column);
 		point.row = absolute_value(offset.row);
-		point <<= 3 - brush_size;
+		point <<= k_maximum_elevation_brush_size - brush_size;
 		return table[point.column][point.row];
 	}
 

@@ -370,8 +370,9 @@ def blocks(names: list[str]) -> list[int]:
 def with_merged(equal: list[tuple[int, str]], names: list[str]) -> list[tuple[tuple[int, int], str]]:
     """The functions of an object that have a place in the original, and with them the adjustors that have none because LINK merged them
     with an equal one: such a one stays inside the block of its class, behind the adjustor in front of it (in front of the first one, if
-    the block begins with it), and only whole blocks move. `names`: every function of the object in its order. The key of each is its
-    place and how far from it it stands."""
+    the block begins with it), and only whole blocks move. The deleting destructor and the destructor, which the first adjustor needs,
+    stand inside the block, and such a one stays behind them, too. `names`: every function of the object in its order. The key of each
+    is its place and how far from it it stands."""
     place = {name: there for there, name in equal}
     thunks = [name for name in names if THUNK.search(name)]
     block = dict(zip(thunks, blocks(thunks)))
@@ -380,6 +381,10 @@ def with_merged(equal: list[tuple[int, str]], names: list[str]) -> list[tuple[tu
         if name in place:
             first.setdefault(block[name], place[name])
     found, last, ahead = [], {}, Counter(block[name] for name in thunks)
+    open_, behind = None, defaultdict(list)             # the block that the walk is in, and the places of its adjustors still to come
+    for name in reversed(thunks):
+        if name in place:
+            behind[block[name]].append(place[name])
     for name in names:
         if name in place:
             key = (place[name], 0)
@@ -390,9 +395,14 @@ def with_merged(equal: list[tuple[int, str]], names: list[str]) -> list[tuple[tu
         else:
             continue                                    # nothing of its block has a place: it stays where it is
         if name in block:
-            ahead[block[name]] -= 1
+            open_ = block[name]
+            ahead[open_] -= 1
             if key[1] >= 0:
-                last[block[name]] = key
+                last[open_] = key
+            if name in place:
+                behind[open_].pop()
+        elif open_ in last and last[open_][0] < key[0] < min(behind[open_], default=key[0] + 1):
+            last[open_] = key
         found.append((key, name))
     return found
 

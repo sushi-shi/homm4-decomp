@@ -103,7 +103,6 @@ namespace
 				result = (*m_portrait_ids)[m_portrait_index];
 			return result;
 		}
-		void init_gender_box();
 		void init_hero_class_box();
 		void init_portrait_spin();
 		void set_custom_portrait(bool custom_portrait);
@@ -212,7 +211,10 @@ namespace
 		m_has_valid_biography = true;
 		CPropertyPage::OnInitDialog();
 		init_hero_class_box();
-		init_gender_box();
+		insert_item(m_gender_box, k_random_str, k_gender_unknown);
+		insert_item(m_gender_box, k_male_str, k_gender_male);
+		insert_item(m_gender_box, k_female_str, k_gender_female);
+		select_item(m_gender_box, m_gender);
 		m_custom_name_button.SetCheck(m_has_custom_name);
 		if (m_has_custom_name)
 			set_window_text(m_name_edit, m_hero.get_name());
@@ -515,14 +517,6 @@ namespace
 			insert_item(m_hero_class_box, get_class_name(hero_class), hero_class);
 		select_item(m_hero_class_box, m_hero_class);
 		show_actual_class();
-	}
-
-	void t_general_page::init_gender_box()
-	{
-		insert_item(m_gender_box, k_random_str, k_gender_unknown);
-		insert_item(m_gender_box, k_male_str, k_gender_male);
-		insert_item(m_gender_box, k_female_str, k_gender_female);
-		select_item(m_gender_box, m_gender);
 	}
 
 	VA(0x00522b00, 0x265)
@@ -1003,38 +997,33 @@ namespace
 	private:
 		typedef std::bitset<k_skill_type_count> t_skill_set;
 
-		bool                     can_add_skill() const;
-		bool                     can_have(t_skill_type skill, t_skill_mastery mastery) const; // the skills that it needs are there
-		bool                     can_remove(t_skill_type skill) const;
-		bool                     can_remove_any() const;
-		void                     enable_level_controls(bool enable)
+		bool            can_add_skill() const;
+		bool            can_have(t_skill_type skill, t_skill_mastery mastery) const; // the skills that it needs are there
+		bool            can_remove(t_skill_type skill) const;
+		bool            can_remove_any() const;
+		void            enable_level_controls(bool enable)
 		{
 			m_level_edit.EnableWindow(enable);
 			m_level_spin.EnableWindow(enable);
 		}
-		void                     update_skill_list();
-		t_skill_set              get_allowed_skills() const;
-		int                      get_default_level() const;
-		t_skill_mastery          get_starting_mastery(t_skill_type skill) const;
-		t_skill_masteries const* get_custom_skills() const // NULL: those of the class
-		{
-			return m_has_custom_skills ? &m_masteries : NULL;
-		}
-		int          get_primary_skill_count() const;
-		t_skill_type get_selected_skill() const;
-		bool         have_skills_changed() const;
-		void         init_custom_skills_button();
-		void         lower_skill(t_skill_type skill, t_skill_mastery mastery); // and those that need it
-		void         on_skills_changed();
-		void         raise_skill(t_skill_type skill, t_skill_mastery mastery); // and those that it needs
-
-		void         select_skill(t_skill_type skill);
-		void         set_selected_mastery(t_skill_mastery mastery);
-		void         show_mastery_menu(CPoint position);
-		void         update_buttons();
-		void         set_mastery(t_skill_type skill, t_skill_mastery mastery);
-		void         update_level();
-		void         write_skills();
+		void            update_skill_list();
+		t_skill_set     get_allowed_skills() const;
+		int             get_default_level() const;
+		t_skill_mastery get_starting_mastery(t_skill_type skill) const;
+		int             get_primary_skill_count() const;
+		t_skill_type    get_selected_skill() const;
+		bool            have_skills_changed() const;
+		void            init_custom_skills_button();
+		void            lower_skill(t_skill_type skill, t_skill_mastery mastery); // and those that need it
+		void            on_skills_changed();
+		void            raise_skill(t_skill_type skill, t_skill_mastery mastery); // and those that it needs
+		void            select_skill(t_skill_type skill);
+		void            set_selected_mastery(t_skill_mastery mastery);
+		void            show_mastery_menu(CPoint position);
+		void            update_buttons();
+		void            set_mastery(t_skill_type skill, t_skill_mastery mastery);
+		void            update_level();
+		void            write_skills();
 
 		t_skills_page_client& m_client;
 		t_editor_hero&        m_hero;
@@ -1075,7 +1064,7 @@ namespace
 	{
 		update_skill_list();
 		update_level();
-		m_client.on_skills_changed(get_custom_skills());
+		m_client.on_skills_changed(m_has_custom_skills ? &m_masteries : NULL);
 	}
 
 	void t_skills_page::select_skill(t_skill_type skill)

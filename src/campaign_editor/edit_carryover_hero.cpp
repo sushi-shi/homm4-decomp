@@ -58,7 +58,6 @@ namespace
 	private:
 		void apply_owner();
 		void init_hero_name_box();
-		void init_owner_box();
 		void init_hero_controls();
 		void on_hero_name_changed(std::string const& name)
 		{
@@ -126,20 +125,15 @@ namespace
 
 		BOOL result = CPropertyPage::OnInitDialog();
 
-		init_owner_box();
-		init_hero_controls();
-		m_patrol_info_pane.reset(new t_patrol_info_pane(this, m_object));
-		replace_dlg_item(*this, IDC_PATROL_INFO_PANE, *m_patrol_info_pane);
-		return result;
-	}
-
-	void t_general_page::init_owner_box()
-	{
 		insert_item(m_owner_box, get_editor_player_name(k_player_gray), k_player_gray);
 		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 			insert_item(m_owner_box, get_editor_player_name(color), color);
 		select_item(m_owner_box, m_object.get_owner());
 		m_owner_box.EnableWindow(m_context.has_players());
+		init_hero_controls();
+		m_patrol_info_pane.reset(new t_patrol_info_pane(this, m_object));
+		replace_dlg_item(*this, IDC_PATROL_INFO_PANE, *m_patrol_info_pane);
+		return result;
 	}
 
 	void t_general_page::init_hero_controls()

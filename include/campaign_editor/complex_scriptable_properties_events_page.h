@@ -118,7 +118,6 @@ private:
 	bool have_built_in_events_changed() const;
 	void init_category_box();
 	void read_built_in_events();
-	void select_category(t_event_category category);
 	void write_built_in_events();
 
 	t_object&                         m_object;
@@ -212,14 +211,8 @@ void t_complex_scriptable_properties_events_page<t_object>::init_category_box()
 {
 	for (t_event_category category = k_event_category_built_in; category < k_event_category_count; enum_incr(category))
 		insert_item(m_category_box, get_event_category_name(category), category);
-	select_category(k_event_category_built_in);
-}
-
-template <class t_object>
-void t_complex_scriptable_properties_events_page<t_object>::select_category(t_event_category category)
-{
-	m_category = category;
-	select_item(m_category_box, category);
+	m_category = k_event_category_built_in;
+	select_item(m_category_box, k_event_category_built_in);
 }
 
 template <class t_object>

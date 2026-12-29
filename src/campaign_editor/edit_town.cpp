@@ -1015,7 +1015,6 @@ namespace
 		k_spell_building_count
 	};
 
-
 	inline void enable_all_items(CCheckListBox& list)
 	{
 		int count = list.GetCount();
@@ -1729,6 +1728,7 @@ namespace
 		  t_complex_scriptable_properties_events_page<t_editor_town_base>(object, t_events_page_base::m_context)
 	{
 	}
+
 	class t_town_sheet_base : public CPropertySheet, protected t_general_page_client
 	{
 	public:
@@ -1765,7 +1765,6 @@ namespace
 		ON_WM_CREATE()
 		ON_WM_DESTROY()
 	END_MESSAGE_MAP()
-
 
 	VA(0x00537a60, 0x363)
 	t_town_sheet_base::t_town_sheet_base(CWnd* parent, t_editor_town_base& object, t_edit_adv_object_context const& context,

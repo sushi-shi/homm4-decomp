@@ -22,7 +22,10 @@ public:
 	virtual std::auto_ptr<t_editor_script_numeric_expression> clone() const;
 	virtual bool                                              equals(t_editor_script_numeric_expression const& other) const;
 	virtual std::string                                       get_description() const;
-	virtual t_script_numeric_expression_type                  get_type() const;
+	virtual t_script_numeric_expression_type                  get_type() const
+	{
+		return t_type;
+	}
 
 private:
 	typedef typename t_editor_script_numeric_expression_class<t_type>::t_class t_class;
@@ -67,12 +70,6 @@ template <t_script_numeric_expression_type t_type>
 std::string t_editor_script_numeric_expression_subtype_base<t_type>::get_description() const
 {
 	return ::get_description(get_this());
-}
-
-template <t_script_numeric_expression_type t_type>
-t_script_numeric_expression_type t_editor_script_numeric_expression_subtype_base<t_type>::get_type() const
-{
-	return t_type;
 }
 
 #endif

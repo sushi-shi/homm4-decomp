@@ -42,7 +42,7 @@ public:
 protected:
 	enum
 	{
-		k_skill_count = 4
+		k_skill_count = k_school_skill_count
 	};
 
 	void buy_clicked(t_button* button);

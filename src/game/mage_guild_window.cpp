@@ -31,7 +31,6 @@
 
 #include <algorithm>
 
-int const k_spell_level_count = 5;
 int const k_guild_column_count = 3; // the town's own alignment, then the two of the library
 
 namespace

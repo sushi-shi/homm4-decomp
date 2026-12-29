@@ -2162,7 +2162,7 @@ void t_adventure_ai::calculate_mage_guild_level()
 	{
 		t_counted_ptr<t_town> town = (*towns)[i];
 
-		for (int level = 4; level > highest; level--)
+		for (int level = k_spell_level_count - 1; level > highest; level--)
 		{
 			if (town->can_build(enum_add(k_building_mage_guild_1, level)))
 				highest = level;
@@ -2818,10 +2818,10 @@ float t_adventure_ai::get_product_value(t_town* town, t_town_building building)
 	switch (building)
 	{
 	case k_building_town_hall:
-		result += m_player->get_material_value(k_gold) * 1750;
+		result += m_player->get_material_value(k_gold) * ((k_town_hall_gold - k_village_hall_gold) * k_days_in_week);
 		break;
 	case k_building_city_hall:
-		result += m_player->get_material_value(k_gold) * 3500;
+		result += m_player->get_material_value(k_gold) * ((k_city_hall_gold - k_village_hall_gold) * k_days_in_week);
 		// no break: the City Hall gets the value of the walls, too
 	case k_building_fort:
 	case k_building_citadel:

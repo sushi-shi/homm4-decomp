@@ -105,16 +105,14 @@ int const k_version_with_mana_vortex_delay = 14;
 int const k_version_with_finer_population = 17;
 int const k_version_with_building_delay = 18;
 int const k_version = 19;
-int const k_max_spell_level = 5;
+// What four buildings give to each hero on the first visit.
+int const k_grove_spell_points = 3;
+int const k_arena_defense = 3;
+int const k_academy_experience = 1000;
+int const k_training_grounds_attack = 3;
 int const k_start_portal_experience = 350;
 int const k_daily_portal_experience = 100;
 int const k_weekly_portal_experience = k_daily_portal_experience * k_days_in_week;
-
-// The gold of a day.
-int const k_village_hall_gold = 500;
-int const k_town_hall_gold = 750;
-int const k_city_hall_gold = 1000;
-int const k_grail_gold = 3000;
 
 // What a town is worth for the computer.
 DATA_AT(0x00995d10)
@@ -129,7 +127,7 @@ double const k_daily_interest = pow(1.0 + k_weekly_interest, 1.0 / k_days_in_wee
 // The part of their spell points that a visit gives back to the heroes, in percent, by the
 // level of the mage guild.
 DATA_AT(0x00995d20)
-int const k_mage_guild_spell_points[k_max_spell_level + 1] = { 0, 35, 50, 65, 80, 100 };
+int const k_mage_guild_spell_points[k_spell_level_count + 1] = { 0, 35, 50, 65, 80, 100 };
 
 // The towns whose magic each library teaches.
 DATA_AT(0x00995d38)
@@ -1270,16 +1268,16 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 				switch (building)
 				{
 				case k_building_grove:
-					add_to_spell_points(hero, 3);
+					add_to_spell_points(hero, k_grove_spell_points);
 					break;
 				case k_building_arena:
-					hero->add_bonus(k_stat_defense, 3);
+					hero->add_bonus(k_stat_defense, k_arena_defense);
 					break;
 				case k_building_academy:
-					hero->add_experience(1000);
+					hero->add_experience(k_academy_experience);
 					break;
 				case k_building_training_grounds:
-					hero->add_bonus(k_stat_attack, 3);
+					hero->add_bonus(k_stat_attack, k_training_grounds_attack);
 					break;
 				default:
 					assert(false);
@@ -1307,28 +1305,28 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 		{
 		case k_building_grove:
 			get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume());
-			dialog->add_spell_points(3);
+			dialog->add_spell_points(k_grove_spell_points);
 			key = "sacred_grove.";
 			keyword = "%spell_points";
 			amount = "3";
 			break;
 		case k_building_arena:
 			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume());
-			dialog->add_defense(3);
+			dialog->add_defense(k_arena_defense);
 			key = "arena_of_honor.";
 			keyword = "%defense";
 			amount = "3";
 			break;
 		case k_building_academy:
 			get_dialog_sound(k_dialog_sound_experience)->play(get_sound_volume());
-			dialog->add_experience(1000);
+			dialog->add_experience(k_academy_experience);
 			key = "battle_academy.";
 			keyword = "%experience";
 			amount = "1000";
 			break;
 		case k_building_training_grounds:
 			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume());
-			dialog->add_attack(3);
+			dialog->add_attack(k_training_grounds_attack);
 			key = "training_grounds.";
 			keyword = "%attack";
 			amount = "3";
@@ -2746,7 +2744,7 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 	t_spell                           spell;
 
 	chosen_spells.reset();
-	for (level = 1; level <= k_max_spell_level; level++)
+	for (level = 1; level <= k_spell_level_count; level++)
 	{
 		for (alignment = k_town_life; alignment < k_town_might; enum_incr(alignment))
 		{
@@ -2836,7 +2834,7 @@ void t_town::update_spells()
 	if (m_temp_read_from_map_data.get() != NULL)
 		return;
 	assert(!m_spells.empty());
-	for (level = k_max_spell_level; level > 0; level--)
+	for (level = k_spell_level_count; level > 0; level--)
 	{
 		if (has(static_cast<t_town_building>(k_building_mage_guild_1 + level - 1)))
 			break;
@@ -2844,7 +2842,7 @@ void t_town::update_spells()
 	if (level == 0)
 		return;
 	if (m_type == k_town_order && gets_global_grail_effects(k_town_order))
-		level = k_max_spell_level;
+		level = k_spell_level_count;
 	memset(has_library, 0, sizeof(has_library));
 	has_library[m_type] = true;
 	for (i = 0; i < 2; i++)
@@ -2880,7 +2878,7 @@ void t_town::setup_school_skills(t_skill_set allowed_skills, t_skill_set require
 
 	t_skill_set preferred_skills = allowed_skills & map_skills;
 
-	while (i < 4 && possible_skills.any())
+	while (i < k_school_skill_count && possible_skills.any())
 	{
 		t_skill_set const* skills;
 

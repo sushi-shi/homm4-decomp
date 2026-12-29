@@ -3828,7 +3828,6 @@ enum	t_main_frame::t_type_search_result	include/campaign_editor/main_frame.h	-
 enum	t_map_window_mode	include/campaign_editor/map_window.h	-		
 enum	t_adv_object_listing_window_base::t_impl::t_scroll_direction	src/campaign_editor/adv_object_listing_window_base.cpp	-		
 enum	-::t_combat_dialog::t_page	src/campaign_editor/create_script_action.cpp	-		
-enum	-::t_check_state	src/campaign_editor/disabled_check_listbox.cpp	-		
 enum	-::t_artifact_ai_importance_listbox_index::t_type	src/campaign_editor/edit_adventure_map.cpp	-		
 enum	-::t_map_event_category	src/campaign_editor/edit_adventure_map.cpp	-		
 enum	-::t_spell_building	src/campaign_editor/edit_town.cpp	-		
@@ -3918,9 +3917,6 @@ enumerator	-::k_player_target	src/campaign_editor/create_script_expression.cpp	-
 enumerator	-::k_stack_target	src/campaign_editor/create_script_expression.cpp	-		
 enumerator	-::k_extended_signature	src/campaign_editor/dialog_template_data.cpp	-		
 enumerator	-::k_ordinal_marker	src/campaign_editor/dialog_template_data.cpp	-		
-enumerator	-::t_check_state::k_checked	src/campaign_editor/disabled_check_listbox.cpp	-		
-enumerator	-::t_check_state::k_disabled	src/campaign_editor/disabled_check_listbox.cpp	-		
-enumerator	-::t_check_state::k_unchecked	src/campaign_editor/disabled_check_listbox.cpp	-		
 enumerator	-::t_artifact_ai_importance_listbox_index::t_type::k_artifact	src/campaign_editor/edit_adventure_map.cpp	-		
 enumerator	-::t_artifact_ai_importance_listbox_index::t_type::k_parchment	src/campaign_editor/edit_adventure_map.cpp	-		
 enumerator	-::t_artifact_ai_importance_listbox_index::t_type::k_scroll	src/campaign_editor/edit_adventure_map.cpp	-		
@@ -3977,6 +3973,10 @@ constant	t_complex_scriptable_traits::k_events_page_table_name	include/campaign_
 constant	t_complex_scriptable_traits::k_named_event_list_table_name	include/campaign_editor/abstract_scriptable_army_traits.h	-		
 constant	t_complex_scriptable_traits::k_timed_event_list_table_name	include/campaign_editor/abstract_scriptable_army_traits.h	-		
 constant	k_adv_object_version	include/campaign_editor/editor_adv_object_io.h	-		
+constant	k_object_version_with_army_data	include/campaign_editor/editor_adv_object_io.h	-	keep	from here on an army has its data; read_army makes a default one before
+constant	k_object_version_with_data	include/campaign_editor/editor_adv_object_io.h	-	keep	from here on an object is followed by its own data
+constant	k_object_version_with_qualified_type	include/campaign_editor/editor_adv_object_io.h	-	keep	from here on the type follows the name of the model
+constant	k_original_object_version	include/campaign_editor/editor_adv_object_io.h	-	keep	get_object_version gives it for the oldest maps
 constant	k_maximum_hero_bonus	include/campaign_editor/editor_hero.h	-		
 constant	k_maximum_hero_level	include/campaign_editor/editor_hero.h	-		
 constant	k_default_guard_radius	include/campaign_editor/editor_patroller.h	-		
@@ -4001,8 +4001,10 @@ constant	k_adv_object_thumbnail_size	src/campaign_editor/adv_object_listing_wind
 constant	t_adv_object_listing_window_base::t_impl::k_border_size	src/campaign_editor/adv_object_listing_window_base.cpp	-		
 constant	t_adv_object_listing_window_base::t_impl::k_margin_size	src/campaign_editor/adv_object_listing_window_base.cpp	-		
 constant	t_adv_object_listing_window_base::t_impl::k_shadow_size	src/campaign_editor/adv_object_listing_window_base.cpp	-		
-constant	-::k_object_load_delay	src/campaign_editor/adv_object_palette.cpp	-		
 constant	-::k_version	src/campaign_editor/adv_object_palette.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_army_data	src/campaign_editor/adv_object_palette.cpp	-	keep	the palette's reader takes the object version of the same name from here on
+constant	-::k_version_with_object_data	src/campaign_editor/adv_object_palette.cpp	-	keep	the palette's reader takes the object version of the same name from here on
+constant	-::k_version_with_qualified_types	src/campaign_editor/adv_object_palette.cpp	-	keep	the palette's reader takes the object version of the same name from here on
 constant	-::k_version	src/campaign_editor/adv_object_palette_group.cpp	as in battlefield_passablity_map		
 constant	-::k_registry_entry	src/campaign_editor/adv_object_palette_group_window.cpp	-		
 constant	-::k_registry_section	src/campaign_editor/adv_object_palette_group_window.cpp	-		
@@ -4012,6 +4014,8 @@ constant	-::k_registry_entry	src/campaign_editor/adv_object_palette_metagroup_wi
 constant	-::k_registry_section	src/campaign_editor/adv_object_palette_metagroup_window.cpp	-		
 constant	-::k_tab_ctrl_id	src/campaign_editor/adv_object_palette_metagroup_window.cpp	-		
 constant	-::k_file_version	src/campaign_editor/campaign_doc.cpp	-		
+constant	-::k_file_version_with_campaigns	src/campaign_editor/campaign_doc.cpp	-	keep	load_campaign reads one map from an older file
+constant	-::k_file_version_with_transitions	src/campaign_editor/campaign_doc.cpp	-	keep	load_campaign makes the transitions of an older file
 constant	-::k_first_file_version	src/campaign_editor/campaign_doc.cpp	-		
 constant	-::k_gathering_storm_required_error	src/campaign_editor/campaign_doc.cpp	key: gathering_storm_required_error		
 constant	-::k_signature	src/campaign_editor/campaign_doc.cpp	-		
@@ -4470,11 +4474,7 @@ constant	-::k_scroll_registration	src/campaign_editor/editor_adv_spell_artifact.
 constant	-::k_version	src/campaign_editor/editor_adv_spell_artifact.cpp	as in battlefield_passablity_map		
 constant	-::k_bits_per_byte	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_no_object	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_object_version_with_army_data	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_object_version_with_data	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_object_version_with_qualified_type	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_old_script_event_version	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	-::k_original_object_version	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	k_default_loss_condition	src/campaign_editor/editor_adventure_map.cpp	key: default_loss_condition		
 constant	k_default_victory_condition	src/campaign_editor/editor_adventure_map.cpp	key: default_victory_condition		
 constant	-::k_version	src/campaign_editor/editor_army.cpp	as in battlefield_passablity_map		
@@ -4571,6 +4571,8 @@ constant	-::k_built_in_event_context	src/campaign_editor/editor_town.cpp	-
 constant	-::k_random_town_registration	src/campaign_editor/editor_town.cpp	-		
 constant	-::k_random_town_version	src/campaign_editor/editor_town.cpp	-		
 constant	-::k_state_version	src/campaign_editor/editor_town.cpp	-		
+constant	-::k_state_version_with_events	src/campaign_editor/editor_town.cpp	-	keep	read_built_in_events and read_timed_events start with this version
+constant	-::k_state_version_with_named_events	src/campaign_editor/editor_town.cpp	-	keep	read_triggerable_and_continuous_events starts with this version
 constant	-::k_town_registration	src/campaign_editor/editor_town.cpp	-		
 constant	-::k_town_version	src/campaign_editor/editor_town.cpp	-		
 constant	-::k_random_registration	src/campaign_editor/editor_weekly_material_generator.cpp	as in adv_altar		
@@ -4583,9 +4585,12 @@ constant	k_escape_sequences	src/campaign_editor/escape_sequences.cpp	-
 constant	-::k_adv_object_palettes_id	src/campaign_editor/main_frame.cpp	-		
 constant	-::k_bar_state_key	src/campaign_editor/main_frame.cpp	-		
 constant	-::k_button_infos	src/campaign_editor/main_frame.cpp	-		
+constant	-::k_column_pane	src/campaign_editor/main_frame.cpp	-	keep	the pane that on_mouse_at gives the column
 constant	-::k_last_layout_version_key	src/campaign_editor/main_frame.cpp	-		
 constant	-::k_layout_key	src/campaign_editor/main_frame.cpp	-		
+constant	-::k_level_pane	src/campaign_editor/main_frame.cpp	-	keep	the pane that show_map gives the level
 constant	-::k_mini_map_id	src/campaign_editor/main_frame.cpp	-		
+constant	-::k_row_pane	src/campaign_editor/main_frame.cpp	-	keep	the pane that on_mouse_at gives the row
 constant	-::k_second_expansion_commands	src/campaign_editor/main_frame.cpp	-		
 constant	-::k_status_bar_indicators	src/campaign_editor/main_frame.cpp	-		
 constant	-::k_tool_bar_window_created	src/campaign_editor/main_frame.cpp	-		
@@ -4602,6 +4607,7 @@ constant	-::k_elevation_brush_sizes	src/campaign_editor/map_window.cpp	-
 constant	-::k_max_diagonal_rise	src/campaign_editor/map_window.cpp	-		
 constant	-::k_max_side_rise	src/campaign_editor/map_window.cpp	-		
 constant	-::k_max_slope	src/campaign_editor/map_window.cpp	-		
+constant	-::k_max_vertex_height	src/campaign_editor/map_window.cpp	-	keep	the limit of the heights that a dragged corner can take
 constant	-::k_scroll_step	src/campaign_editor/map_window.cpp	-		
 constant	-::k_subtile_count	src/campaign_editor/map_window.cpp	-		
 constant	-::k_subtile_shift	src/campaign_editor/map_window.cpp	-		

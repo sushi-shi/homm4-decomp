@@ -844,7 +844,7 @@ namespace
 
 		if (index != LB_ERR)
 		{
-			int slot = m_slot_list.GetItemData(index);
+			t_artifact_slot slot = static_cast<t_artifact_slot>(m_slot_list.GetItemData(index));
 
 			m_new_edit_button.EnableWindow();
 			if (m_artifacts[slot].get() != NULL)

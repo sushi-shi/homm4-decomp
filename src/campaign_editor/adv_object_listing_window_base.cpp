@@ -1041,7 +1041,11 @@ void t_adv_object_listing_window_base::OnSize(UINT nType, int cx, int cy)
 		t_screen_point       old_size = impl.m_client_size;
 		t_owned_ptr<CBitmap> bitmap(new CBitmap);
 
-		bitmap->CreateCompatibleBitmap(&CClientDC(NULL), cx, cy);
+		{
+			CClientDC client_dc(NULL);
+
+			bitmap->CreateCompatibleBitmap(&client_dc, cx, cy);
+		}
 
 		t_screen_point cell_size = get_cell_size();
 		t_screen_point grid_size = impl.get_grid_size(cx);
@@ -1067,7 +1071,8 @@ void t_adv_object_listing_window_base::OnSize(UINT nType, int cx, int cy)
 			double old_top = static_cast<double>(info.nPos) / old_grid_size.y;
 			double old_height = static_cast<double>(old_num_visible_rows) / old_grid_size.y;
 			double height = static_cast<double>(num_visible_rows) / grid_size.y;
-			int    pos = ((old_height - height) * 0.5 + old_top) * grid_size.y + 0.5;
+			double top = old_top + (old_height - height) * 0.5;
+			int    pos = static_cast<int>(top * grid_size.y + 0.5);
 
 			if (pos + num_visible_rows > grid_size.y)
 				pos = grid_size.y - num_visible_rows;
@@ -1086,15 +1091,15 @@ void t_adv_object_listing_window_base::OnSize(UINT nType, int cx, int cy)
 		{
 			int pos = old_pos;
 
-			if (pos + num_visible_rows > grid_size.y)
-				pos = grid_size.y - num_visible_rows;
+			if (pos + num_visible_rows > old_grid_size.y)
+				pos = old_grid_size.y - num_visible_rows;
 			if (pos < 0)
 				pos = 0;
 			info.fMask = SIF_RANGE | SIF_PAGE | SIF_POS | SIF_DISABLENOSCROLL;
 			info.nPos = pos;
 			info.nPage = num_visible_rows;
 			info.nMin = 0;
-			info.nMax = grid_size.y - 1;
+			info.nMax = old_grid_size.y - 1;
 			SetScrollInfo(SB_VERT, &info);
 			if (impl.m_back_buffer.get() != NULL && pos == old_pos)
 			{

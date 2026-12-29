@@ -762,7 +762,7 @@ protected:
 	t_combat_state                                      m_state;
 	t_counted_ptr<t_abstract_combat_object>             m_target;
 	t_map_point_3d                                      m_target_position;
-	t_bitmap_cursor                                     m_tower_cursor;
+	t_bitmap_cursor                                     m_tower_move_cursor;
 	int                                                 m_turn;
 	t_battlefield_view_size_id                          m_view_size;
 	t_battlefield_window*                               m_viewer; // NULL if the player does not watch

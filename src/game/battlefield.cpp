@@ -253,7 +253,7 @@ static t_bitmap_group_cache const k_fly_cursor("cursor.combat.fly");
 DATA_AT(0x00aa1280)
 static t_bitmap_group_cache const k_shoot_cursor("cursor.combat.shoot");
 DATA_AT(0x00aa1278)
-static t_bitmap_group_cache const k_tower_cursor("cursor.combat.tower");
+static t_bitmap_group_cache const k_tower_move_cursor("cursor.combat.tower");
 
 DATA_AT(0x00aa11f8)
 static t_bitmap_group_cache const k_melee_cursors[k_melee_cursor_count] =
@@ -585,7 +585,7 @@ void t_battlefield::initialize(int seed)
 		m_melee_cursors[i].create(k_melee_cursors[i].get());
 	m_info_cursor.create(k_info_cursor.get());
 	m_spell_cannot_cast_cursor.create(k_spell_cannot_cast_cursor.get());
-	m_tower_cursor.create(k_tower_cursor.get());
+	m_tower_move_cursor.create(k_tower_move_cursor.get());
 
 	t_screen_rect rect;
 
@@ -4986,7 +4986,7 @@ t_mouse_window* t_battlefield::get_spell_cannot_cast_cursor() const
 // Dead in retail (never called). So the cursor for a tower is loaded, but nobody sees it.
 t_mouse_window* t_battlefield::get_tower_move_cursor() const
 {
-	return m_tower_cursor.window;
+	return m_tower_move_cursor.window;
 }
 
 VA(0x005743f0, 0x250)

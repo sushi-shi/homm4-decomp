@@ -25,13 +25,14 @@ import struct
 from bisect import bisect_right
 from collections import defaultdict
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from itertools import accumulate
 from pathlib import Path
 
 import capstone
 
 from homm4 import model
-from homm4.census import libraries, library_objects, rtti
+from homm4.census import libraries, library_objects, loading, rtti
 from homm4.compile import cc
 from homm4.core import coff, image, tables, tsv
 from homm4.core.pe import Pe
@@ -52,6 +53,7 @@ class Part:
     start: int
     end: int
     alignment: int
+    once: str = ""              # the library function that has these bytes, too: LINK chooses one of the two
 
     def __contains__(self, address: int) -> bool:
         return self.start <= address < self.end
@@ -66,6 +68,8 @@ class Part:
             flags = 0xC0000040
         else:
             flags = 0x40000040
+        if self.once:
+            flags |= coff.COMDAT
         data = b"" if self.name == ".bss" else program.read(self.start, size)
         return coff.Section(self.name, flags | (self.alignment.bit_length() << 20), data, size)
 
@@ -74,11 +78,36 @@ def parts() -> list[Part]:
     spans = []
     for row in tsv.read(tables.RETAIL / "toolkit-sections.tsv"):
         span = Part(row["library"], row["section"], int(row["start"], 16), int(row["end"], 16), int(row["alignment"]))
-        if (span.start >= span.end or span.library not in ("toolkit", "foundation") or span.alignment not in (1, 4, 16)
+        if (span.start >= span.end or span.library not in ("toolkit", "foundation") or span.alignment not in (1, 4, 8, 16)
                 or span.start % span.alignment or any(p.start < span.end and span.start < p.end for p in spans)):
             raise SystemExit(f"[link] invalid or overlapping Stingray contribution at {span.start:#x}")
         spans.append(span)
     return spans
+
+
+def apart(spans: list[Part], program: Pe) -> list[Part]:
+    """`spans` with the functions that LINK chose between ours and a library's in sections of their own."""
+    size = {function.rva: function.size for function in tables.functions()}
+    for row in tsv.read(REQUESTS):
+        if row["kind"] in ("inline", "equal"):
+            at, name = int(row["at"], 16), row["name"]
+            index = next(index for index, part in enumerate(spans) if at in part)
+            whole, stop = spans[index], at + size[at]
+            pieces = [replace(whole, end=at), replace(whole, start=at, end=stop, once=name), replace(whole, start=stop)]
+            spans[index:index + 1] = [piece for piece in pieces if piece.start < piece.end]
+    return spans
+
+
+def twin(name: str) -> bytes:
+    """What the library's object says of the section of this function: its length, relocations, checksum, and how LINK chooses."""
+    for compiler, relative in libraries.archives():
+        for member, data in coff.members(toolchain(compiler) / relative):
+            if name.encode("latin-1") in data:
+                object_ = coff.Coff.parse(data, member)
+                for symbol in object_.symbols:
+                    if symbol.name == name and symbol.section > 0 and object_.sections[symbol.section - 1].once:
+                        return next(s.aux for s in object_.symbols if s.section == symbol.section and s.storage == coff.STATIC and s.aux)
+    raise SystemExit(f"[link] no library has {name} in a section of its own")
 
 
 def original() -> Pe:
@@ -174,7 +203,7 @@ def sdk(program: Pe, spans: list[Part]) -> tuple[set[str], dict[bytes, str], dic
     """
     sdk_names, constants, locations = set(), {}, defaultdict(set)
     zones = [(a, b) for lib, a, b in library_objects.zones(program.text.end) if lib == "nafxcw"]
-    placed = [p for p in libraries.placed(program, zones[0][0], zones[-1][1]) if not any(p.at in part for part in spans)]
+    placed = [p for p in loading.placed(program, zones[0][0], zones[-1][1]) if not any(p.at in part for part in spans)]
     for p in placed:
         for offset, _, name in p.section.parts:
             locations[p.at + offset].add(name)
@@ -306,7 +335,7 @@ LIBRARIES = ("foundation.lib", "toolkit.lib")
 
 def make(program: Pe) -> dict[str, list[coff.Coff]]:
     """The members of the two libraries: one with all that the program has, and in the Toolkit's those that only count."""
-    spans = parts()
+    spans = apart(parts(), program)
     objects = {name: coff.Coff(symbols=coff.signature(COMPILER)) for name in LIBRARIES}
     owner = {}
     for part in spans:
@@ -314,6 +343,8 @@ def make(program: Pe) -> dict[str, list[coff.Coff]]:
         obj = objects[library]
         obj.sections.append(part.section(program))
         owner[part] = library, len(obj.sections)
+        if part.once:                       # the name of the section comes first, the function behind it
+            obj.symbols.append(coff.Symbol(part.name, 0, len(obj.sections), 0, coff.STATIC, twin(part.once)[:18]))
 
     def address(rva: int) -> tuple[str, int, int]:
         for part in spans:
@@ -332,12 +363,20 @@ def make(program: Pe) -> dict[str, list[coff.Coff]]:
         library, _, _ = address(dest)
         if library and library != address(site)[0] and not define.get(dest):
             define[dest] = {f"stingray_{dest:x}"}
+    for row in tsv.read(REQUESTS):
+        if row["kind"] in ("inline", "equal"):
+            define[at] = define.get(at := int(row["at"], 16), set()) | {row["name"] if row["kind"] == "inline" else f"stingray_{at:x}"}
 
-    symbols: dict[tuple[str, int], coff.Symbol] = {}
+    symbols: dict[tuple[str, int | str], coff.Symbol] = {}
+    called = {int(row["at"], 16): row["name"] for row in tsv.read(REQUESTS) if row["kind"] == "site"}
 
-    def symbol(library: str, rva: int) -> coff.Symbol:
-        key = library, rva
+    def symbol(library: str, rva: int, site: int = 0) -> coff.Symbol:
+        key = library, called.get(site, rva)
         if key in symbols:
+            return symbols[key]
+        if site in called:
+            symbols[key] = coff.Symbol(called[site], 0, 0, coff.FUNCTION_TYPE, coff.EXTERNAL)
+            objects[library].symbols.append(symbols[key])
             return symbols[key]
         target, index, offset = address(rva)
         obj = objects[library]
@@ -373,7 +412,7 @@ def make(program: Pe) -> dict[str, list[coff.Coff]]:
                     coff.Symbol(name, 0, 0, 0, coff.EXTERNAL) for name in requests.pop(behind))
             last = function
         if site:
-            symbol(address(site)[0], dest)
+            symbol(address(site)[0], dest, site)
 
     # LINK merged these overrides with existing functions outside both libraries.
     # A weak alias refers to the surviving name. Its auxiliary records occupy
@@ -384,7 +423,7 @@ def make(program: Pe) -> dict[str, list[coff.Coff]]:
         if not address(rva)[0]:
             target = symbol("toolkit.lib", rva)
             aliases.extend((other, target) for other in sorted(define[rva]))
-    places = {id(item): index for index, item in enumerate(toolkit.symbols)}
+    places = dict(zip(map(id, toolkit.symbols), accumulate((1 + len(item.aux) // 18 for item in toolkit.symbols), initial=0)))
     counted = [f"stingray_object_{number}" for number in range(len(LIBRARIES) + 1, OBJECTS + 1)]
     toolkit.symbols.extend(coff.Symbol(name, 0, 0, 0, coff.EXTERNAL) for name in counted)
     for name, target in aliases:
@@ -400,7 +439,7 @@ def make(program: Pe) -> dict[str, list[coff.Coff]]:
         if kind == coff.REL32 and dest in part:
             continue
         library, index = owner[part]
-        target = symbol(library, dest)
+        target = symbol(library, dest, site)
         offset = site - part.start
         struct.pack_into("<I", data[part], offset, external[dest][1] if dest in external else 0)
         objects[library].sections[index - 1].relocations.append(coff.Relocation(offset, target, kind))

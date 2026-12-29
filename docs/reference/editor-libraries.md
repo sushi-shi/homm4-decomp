@@ -20,19 +20,19 @@ places.
 | 0x24ccf0 | zlib 1.1.3 | 54 | 22,244 | 11 objects in the game's order, without `compress` and `uncompr` |
 | 0x252560 | HTML Help | 2 | 248 | `HtmlHelpA` of `htmlhelp.lib`, which loads `hhctrl.ocx` and calls its export 14 |
 | 0x252660 | SmartHeap 6.01 | 143 | 23,314 | the game's functions and two more |
-| 0x2585b0 | MFC, `.text` | 302 | 31,673 | `NAFXCW.LIB` |
+| 0x2585b0 | MFC, `.text` | 303 | 31,672 | `NAFXCW.LIB` |
 | 0x260169 | C runtime | 565 | 82,824 | `LIBCMT.LIB` |
 | 0x27461c | imports | 12 | 72 | jumps through the import table |
-| 0x274664 | C++ runtime | 432 | 47,585 | `LIBCPMT.LIB` |
+| 0x274664 | C++ runtime | 434 | 47,585 | `LIBCPMT.LIB` |
 | 0x280045 | the toolkit | 1,967 | 227,254 | the classes `SEC*`, packed without padding as MFC is: five bytes of padding in all |
 | 0x2b7800 | 3D controls | 57 | 13,758 | `CTL3D32S.LIB`, which MFC asks for; one object |
-| 0x2baf37 | MFC, `.text` | 5 | 135 | `appmodul.obj` and `ppgpict.obj`, which only the toolkit asked for |
+| 0x2baf37 | MFC, `.text` | 6 | 135 | `appmodul.obj` and `ppgpict.obj`, which only the toolkit asked for |
 | 0x2bafbe | C runtime | 8 | 1,488 | `ungetwc`, `fgetwc`, `strtod`, `mbsicmp`, `_filwbuf`, `cfin`, asked for behind the toolkit |
 | 0x2bb590 | the toolkit | 17 | 1,746 | `SECWndPlugIn` and `SECMemDC` of the namespace `stingray::foundation`, each function on a multiple of 16 |
-| 0x2bbce0 | MFC, named sections | 1,741 | 146,646 | `.text$AFX_AUX` to `.text$AFX_PRINT` |
+| 0x2bbce0 | MFC, named sections | 1,762 | 146,645 | `.text$AFX_AUX` to `.text$AFX_PRINT` |
 | 0x2df9c0 | | | | the exception band |
 
-Together 5,304 functions and 598,987 bytes of code; the rest is padding.
+Together 5,330 functions and 598,985 bytes of code; the rest is padding.
 
 ## The objects by compiler
 
@@ -67,14 +67,16 @@ section of the four libraries was held against the program with its relocated fi
 
 | Library | Objects with code here | Functions | Bytes | Of them found by their bytes alone |
 | --- | ---: | ---: | ---: | ---: |
-| `NAFXCW.LIB` | 121 | 2,047 | 176,682 | 1,360 |
-| `LIBCMT.LIB` | 194 | 569 | 84,290 | 506 |
-| `LIBCPMT.LIB` | 17 | 424 | 47,113 | 123 |
+| `NAFXCW.LIB` | 110 | 2,047 | 176,703 | 1,346 |
+| `LIBCMT.LIB` | 197 | 569 | 84,312 | 503 |
+| `LIBCPMT.LIB` | 19 | 434 | 47,585 | 123 |
 | `CTL3D32S.LIB` | 1 | 57 | 13,758 | 55 |
 
 A function is found by its bytes when its section fits at one place of the program only. MFC's functions are sections of their
-own, and a destructor of 28 bytes fits a hundred classes; such a one is taken where it stands between found sections of its own
-object, in the object's order. So all of MFC's and the runtime's stretches are covered, except:
+own, and a destructor of 28 bytes fits a hundred classes. The order of loading tells those apart: it is known for all objects
+([library-order.tsv](../../config/retail/editor/library-order.tsv), written by `link --order`), and with it
+[the reader](../../scripts/homm4/census/loading.py) goes through each stretch from its start to its end. All of the C and the C++
+runtime and of the 3D controls is read so, and of MFC everything except:
 
 - **The toolkit's status bar, 10 functions and 1,241 bytes among MFC's named sections** (0x2cefe0 to 0x2cf341 and 0x2db7cc to
   0x2dbb42). The program has no class `CStatusBar` or `CToolBar`: the virtual tables with these functions belong to
@@ -82,12 +84,8 @@ object, in the object's order. So all of MFC's and the runtime's stretches are c
   from `SECControlBar`, with MFC's section names. Most of its functions have the bytes of `barstat.obj`, so the table lists
   them under that name, and the ten that differ call into the toolkit. Small pieces of `bartool.obj`, `viewform.obj` and
   `winsplit.obj` inside the toolkit's stretch are the same kind: 25 functions, 981 bytes.
-- **11 functions and 495 bytes of the runtime**: nine at the start of `LIBCPMT.LIB` (`_Xlen`, `_Xran` and the destructors of the
-  exceptions, which the program has twice with the same bytes), `_Getcvt` or `_Getcoll` at its end, and one of 22 bytes in
-  `LIBCMT.LIB`. Each fits a section of its library; the place alone does not say which.
 
-The names of 2,934 relocations of the placed sections stand at one address each in the program. 44 stand at several: they
-are functions of the same bytes that the place alone cannot tell apart, and the copies named above.
+The names of 3,012 relocations of the placed sections stand at one address each in the program. 8 stand at several.
 
 The toolchain release lacks HTML Help Workshop and the toolkit with its Foundation Library.
 The editor uses our [declaration](../../include/htmlhelp.h) and the two functions we recovered from the
@@ -227,7 +225,10 @@ archive that owns them.
   imports, three members of `COleDocument` and `COleClientItem`, two of `CByteArray`, and `_getdrive` and `_chdrive`.
   `SECRegistry`, of which the program has nothing but the class record, names 14 of the imports. `SECMultiDocTemplate`,
   of which it has no more, brings the 18 objects of MFC's OLE documents, all of them without a function in the program.
-- The same table says which class the toolkit meant where LINK kept one body for several.
+- The same table says which class the toolkit meant where LINK kept one body for several, for the whole body or for one call. The
+  class of a call is that of the constructor of the member it is made on.
+- Three functions of the toolkit are equal to functions of MFC and of the runtime, and LINK kept the toolkit's. They are sections of
+  their own in the staged object, so LINK can merge them again.
 
 Direct transfers inside a section keep their displacements. Crossings get relative
 relocations. The absolute fields come from the census, the exception handlers and
@@ -241,6 +242,15 @@ Both staged objects have the mark of the toolkit's compiler. 46 more in `toolkit
 The binary input never enters the repository or the source score. The
 [class and slot inventory](../todos/objective-toolkit.md) documents the interface
 used by the Windows sources. The portable editor uses its own dialog controls.
+
+## What LINK still chooses otherwise
+
+Where several functions have the same bytes, LINK keeps the first of a sorted list of all functions of the program. The sort is not
+stable, so which of the equal ones comes first depends on the whole list, the editor's own functions included. The objects of the
+libraries, their order and the imports are the original's, and still LINK keeps another copy in places: `link-diff --shifts` counts
+88 steps of the cause `fold` in the libraries for the stock link of 29 December 2026, and 47 for the link with the
+[tables](../../config/exact/editor/fold.tsv). The list of the editor's own functions is not the original's yet. Whether these
+choices come right with it is not known: the finished game needs 18 rows for its libraries in the same table.
 
 ## What is not known
 

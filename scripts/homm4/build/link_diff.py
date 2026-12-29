@@ -77,6 +77,8 @@ CAUSES = ("length", "fold", "object", "missing", "ours only")
 #: What the compiler numbers in our objects: a static initializer, and there also what destroys a static variable of a function,
 #: which names.tsv calls after its variable.
 NUMBERED = re.compile(r"_\$E\d+$")
+#: A function of the staged Toolkit that has no other name (stingray.py).
+STAGED = re.compile(r"stingray_([0-9a-f]+)")
 NUMBERED_THERE = re.compile(r"_\$E\d+$|@\$A")
 
 
@@ -108,6 +110,9 @@ class Images:
                 self.names[int(row["rva"], 16)].append((row["scope"], model.plain(row["name"])))
         self.symbols = linker_map.symbols((folder / IMAGE).with_suffix(".map").read_text("latin-1"))
         symbols = [symbol for symbol in self.symbols if symbol.function and self.ours.in_text(symbol.rva)]
+        for symbol in symbols:                  # what the link took from the original has its place there in the name
+            if match := STAGED.fullmatch(symbol.name):
+                self.names[int(match[1], 16)].append(("-", symbol.name))
         self.titles = {symbol.rva: symbol.name for symbol in reversed(symbols)}
         self.folded = {rva for rva, count in Counter(symbol.rva for symbol in symbols).items() if count > 1}
         everywhere = {model.plain(symbol.name): symbol.rva for symbol in symbols}

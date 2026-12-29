@@ -4,20 +4,22 @@
 # GetRuntimeClass functions name COleDispatchException and COleBusyDialog and stay with NAFXCW.
 # The first and last class records, exception handlers, initializers and type descriptors delimit data.
 # The Foundation code has 16-byte alignment, the Toolkit code is byte packed.
+# `alignment` is that of the first piece, or the largest inside: MFC's objects of the same kind have 4 for exception handlers and 8
+# for type information, exception tables and data with both, and in front of the Toolkit's handlers the program has two bytes of fill.
 library	section	start	end	alignment
 toolkit	.text	0x280045	0x2b77fb	1
 toolkit	.text$AFX_CORE3	0x2ceed9	0x2cf430	1
 toolkit	.text$AFX_INIT	0x2db7cc	0x2dbc7c	1
-toolkit	.text$x	0x31a848	0x31d38a	1
-toolkit	.rdata	0x354d38	0x35bf04	4
-toolkit	.rdata$r	0x384020	0x386768	4
-toolkit	.xdata$x	0x3d40f8	0x3d86f0	4
+toolkit	.text$x	0x31a848	0x31d38a	4
+toolkit	.rdata	0x354d38	0x35bf04	8
+toolkit	.rdata$r	0x384020	0x386768	8
+toolkit	.xdata$x	0x3d40f8	0x3d86f0	8
 toolkit	.CRT$XCU	0x3dd164	0x3dd1cc	4
-toolkit	.data	0x41c348	0x41db74	4
+toolkit	.data	0x41c348	0x41db74	8
 toolkit	.bss	0x45a4c4	0x45a658	4
 foundation	.text	0x2bb590	0x2bbce0	16
-foundation	.text$x	0x31d4d0	0x31d54f	1
-foundation	.rdata	0x35c3f0	0x35c58c	4
-foundation	.rdata$r	0x386998	0x386a24	4
-foundation	.xdata$x	0x3d8958	0x3d8a20	4
-foundation	.data	0x41dd78	0x41ddb4	4
+foundation	.text$x	0x31d4d0	0x31d54f	16
+foundation	.rdata	0x35c3f0	0x35c58c	8
+foundation	.rdata$r	0x386998	0x386a24	8
+foundation	.xdata$x	0x3d8958	0x3d8a20	8
+foundation	.data	0x41dd78	0x41ddb4	8

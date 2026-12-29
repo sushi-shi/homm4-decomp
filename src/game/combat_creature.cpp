@@ -2583,7 +2583,7 @@ t_spell t_combat_creature::get_default_spell() const
 }
 
 DATA_AT(0x00aa6dc0)
-static t_external_string const k_combat_action_martyr_protected("combat_action.martyr_protected_effect");
+static t_external_string const k_combat_action_martyr_protected_effect("combat_action.martyr_protected_effect");
 
 namespace
 {
@@ -2672,7 +2672,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 		damage -= martyr_damage;
 		if (martyr_damage > 0)
 		{
-			t_combat_action_message martyr_message(*this, k_combat_action_martyr_protected, k_combat_action_message_priority_normal);
+			t_combat_action_message martyr_message(*this, k_combat_action_martyr_protected_effect, k_combat_action_message_priority_normal);
 
 			m_battlefield.start_animation(*this, k_spell_martyr_client, martyr_message);
 			martyr_action = new t_martyr_action(this, m_martyr_protector, martyr_damage, is_permanent);
@@ -2835,14 +2835,14 @@ void t_combat_creature::resurrect(int hit_points, bool show)
 }
 
 DATA_AT(0x00aa6d78)
-static t_external_string const k_combat_action_guardian_robe("combat_action.guardian_robe_effect");
+static t_external_string const k_combat_action_guardian_robe_effect("combat_action.guardian_robe_effect");
 
 VA(0x005f3b60, 0xf0)
 bool t_combat_creature::check_guardian_robe()
 {
 	if (m_robe_blocked_damage)
 	{
-		t_combat_action_message message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_normal);
+		t_combat_action_message message(*this, k_combat_action_guardian_robe_effect, k_combat_action_message_priority_normal);
 
 		m_battlefield.start_animation(*this, k_spell_robe_of_the_guardian, message);
 		m_robe_blocked_damage = false;
@@ -2889,7 +2889,7 @@ void t_combat_creature::kill_permanently(int count, t_combat_action_message cons
 		if (m_robe_blocked_damage)
 			return;
 
-		t_combat_action_message robe_message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_normal);
+		t_combat_action_message robe_message(*this, k_combat_action_guardian_robe_effect, k_combat_action_message_priority_normal);
 
 		m_guardian_robe--;
 		battlefield.start_animation(*this, k_spell_robe_of_the_guardian, robe_message);
@@ -3169,7 +3169,7 @@ void t_combat_creature::show_angels(t_window* window, int count)
 }
 
 DATA_AT(0x00aa6d60)
-static t_external_string const k_combat_action_guardian_angel("combat_action.guardian_angel_effect");
+static t_external_string const k_combat_action_guardian_angel_effect("combat_action.guardian_angel_effect");
 
 VA(0x005f4f20, 0x1dc)
 void t_combat_creature::use_guardian_angel()
@@ -3177,7 +3177,7 @@ void t_combat_creature::use_guardian_angel()
 	int                     count = m_last_losses;
 	int                     bodies = get_salvageable_bodies();
 	t_handler_1<t_window*>  handler;
-	t_combat_action_message message(*this, k_combat_action_guardian_angel, k_combat_action_message_priority_normal);
+	t_combat_action_message message(*this, k_combat_action_guardian_angel_effect, k_combat_action_message_priority_normal);
 
 	if (count > m_spell_effects[k_spell_guardian_angel].power)
 		count = m_spell_effects[k_spell_guardian_angel].power;
@@ -3198,7 +3198,7 @@ void t_combat_creature::begin_rebirth()
 		return;
 	if (is_active(k_spell_guardian_angel))
 	{
-		t_combat_action_message message(*this, k_combat_action_guardian_angel, k_combat_action_message_priority_normal);
+		t_combat_action_message message(*this, k_combat_action_guardian_angel_effect, k_combat_action_message_priority_normal);
 
 		use_guardian_angel();
 		show_resurrection(message);

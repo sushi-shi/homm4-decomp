@@ -72,7 +72,8 @@ independently verified change. Recheck earlier steps when a new fact changes a d
 - **Patrol pane and reader.** `d39139155` kept the DDX radio value as an integer, including its unselected value, and
   used the enum where only patrol types reach the control. `fbad0c618` shared bounds and the unlimited radius. The
   version 4 guard default also marks an absent patrol. All 13 consumers and `edit_adventure_map` kept their comparisons.
-  The three other readers touched for the default still need a whole-file review.
+  Removing the two single-statement braces in `update_controls` also kept all 15 comparisons. The pane, the patrol
+  reader and their headers have been read in full. The three other readers touched for the default still need review.
 - **Next, object readers.** Compare `editor_creature_dwelling` and `editor_weekly_material_generator` on the chosen
   `state_version` local. Trace it into the state reader before treating 0 and 1 as Boolean. Follow with the army,
   random monster and carryover hero readers. Check each version's presence flag and failure path.
@@ -92,8 +93,8 @@ homm4 --image editor debt --stale
 homm4 --image editor null-constants --errors
 ```
 
-Record one row per completed file in `config/reviews/editor/files.tsv` with counts, remaining questions and the
+Record one row per completed file in [files.tsv](../../config/reviews/editor/files.tsv) with counts, remaining questions and the
 `sha256sum` of the reviewed file. `--unread` reopens a file whose contents changed. Record exceptions by site and reason
-in `config/reviews/editor/debt.tsv`, removing spent rows. The first flag starts `docs/cleanup/levers.editor.md` in the
+in [debt.tsv](../../config/reviews/editor/debt.tsv), removing spent rows. The first flag starts `docs/cleanup/levers.editor.md` in the
 [game table's format](levers.md). Keep this queue for active families and decisions. Finish when no files are unread,
 all findings are fixed or justified, all lever records pair, and every affected comparison has been verified.

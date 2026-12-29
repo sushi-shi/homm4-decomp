@@ -28,10 +28,7 @@ namespace
 			return slider_position;
 		return k_unlimited_patrol_radius;
 	}
-}
 
-namespace
-{
 	VA(0x00615c50, 0x161)
 	std::string get_radius_text(int radius)
 	{
@@ -231,16 +228,12 @@ void t_patrol_info_pane::update_controls()
 	m_radius_slider.SetPos(get_slider_position(radius));
 	m_radius_slider.Invalidate();
 	if (m_is_custom)
-	{
 		set_window_text(m_radius_text, get_radius_text(radius));
-	}
 	else
 	{
 		set_window_text(m_radius_text, std::string());
 		enable_controls(false);
 	}
 	if (type == t_editor_patrol_info::k_type_guard)
-	{
 		show_radius(false);
-	}
 }

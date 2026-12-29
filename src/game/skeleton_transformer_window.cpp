@@ -294,16 +294,16 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 
 	switch (level)
 	{
-		case 1:
-		case 2:
-			new_type = k_creature_skeleton;
-			break;
-		case 3:
-			new_type = k_creature_ghost;
-			break;
-		case 4:
-			new_type = k_creature_vampire;
-			break;
+	case 1:
+	case 2:
+		new_type = k_creature_skeleton;
+		break;
+	case 3:
+		new_type = k_creature_ghost;
+		break;
+	case 4:
+		new_type = k_creature_vampire;
+		break;
 	}
 	if (type == k_creature_faerie_dragon || type == k_creature_black_dragon)
 		new_type = k_creature_bone_dragon;

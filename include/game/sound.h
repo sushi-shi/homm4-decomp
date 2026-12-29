@@ -35,7 +35,7 @@ public:
 	}
 
 protected:
-	bool                          m_release;
+	bool                          m_release; // Dead in retail (never read): whether stop() gives the buffer back
 	bool                          m_loop;
 	bool                          m_unknown_a; // Dead in retail (never read): always false; neither the debug build nor Complete names it
 	bool                          m_is_playing;

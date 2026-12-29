@@ -5,10 +5,10 @@
 #include <fstream>
 #include <windows.h>
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 //
 // Evidence: size and calls are those of the debug build. The two texts between and behind the
-// parts are a guess, in the form that the output window of Visual C++ can follow. The first is
+// parts are chosen, in the form that the output window of Visual C++ can follow. The first is
 // not ": ": in Complete that string belongs to mage_guild_window, a later unit.
 // The release compiled the function, too: OutputDebugStringA stands in the game's import table at
 // the place of this unit, and nothing else in front of profile.cpp uses it.
@@ -20,7 +20,7 @@ void do_debug_message(std::string const& place, char const* text)
 DATA_AT(0x00ab6038)
 std::ofstream debug_logfile;
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 //
 // Evidence: that the unit opens a file is known from the initializer of codecvt's id, the last one
 // of the unit. The name of the file is ours.

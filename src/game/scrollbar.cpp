@@ -228,7 +228,7 @@ void t_scrollbar::down_button_down_clicked(t_button* button)
 //
 // Evidence: the debug build and the Mac version have click_up() and click_down(), equal and each in
 // front of the function for its press. This one stands behind both of those, so Complete has a new
-// function in their place. The name is ours.
+// function in their place.
 VA(0x0083b540, 0x26)
 void t_scrollbar::button_released(t_button* button)
 {

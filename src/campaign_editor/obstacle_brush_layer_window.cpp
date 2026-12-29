@@ -27,7 +27,7 @@
 
 namespace
 {
-	int const k_default_weight = 100;
+	int const k_weight_text_capacity = 100;
 
 	t_screen_point const k_weight_size(60, 10);
 
@@ -126,7 +126,7 @@ t_abstract_bitmap<unsigned short> const& t_obstacle_brush_layer_window::t_impl::
 		dc.CreateCompatibleDC(NULL);
 
 		t_dc_selection<CBitmap> image_selection(dc, &image);
-		char                    text[100];
+		char                    text[k_weight_text_capacity];
 
 		sprintf(text, "%d", get_layer().get_entry(index).get_frequency());
 
@@ -166,7 +166,7 @@ void t_obstacle_brush_layer_window::t_impl::insert(int index, std::auto_ptr<t_ed
 {
 	t_obstacle_paint_brush_layer::t_entry_list::iterator entry;
 
-	entry = m_layer.add_entry(index, t_obstacle_paint_brush_layer_entry(object, k_default_weight));
+	entry = m_layer.add_entry(index, t_obstacle_paint_brush_layer_entry(object));
 
 	m_thumbnails.insert(
 		m_thumbnails.begin() + index,

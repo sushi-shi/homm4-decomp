@@ -797,8 +797,17 @@ namespace
 			: m_script_context(script_context), m_context(context), m_allowed(allowed), m_padding(0, 0), m_list(*this)
 		{
 		}
+		VA(0x004a92e0, 0x25c)
 		t_sequence_dialog_base(t_script_context script_context, t_edit_script_context_info const& context,
-		                       t_action_set const& allowed, t_editor_script_sequence_base const& action);
+		                       t_action_set const& allowed, t_editor_script_sequence_base const& action)
+			: m_script_context(script_context), m_context(context), m_allowed(allowed), m_padding(0, 0), m_list(*this)
+		{
+			int count = action.get_action_count();
+
+			m_actions.reserve(count);
+			for (int i = 0; i < count; ++i)
+				m_actions.push_back(action.get_action(i).clone());
+		}
 
 		t_action_vector const& get_actions() const
 		{
@@ -1226,23 +1235,6 @@ namespace
 			return -2;
 		}
 		return CDialog::OnVKeyToItem(nKey, pListBox, nIndex);
-	}
-
-	// Evidence: the editing constructor follows its first use by a factory,
-	// after the ordinary dialog methods. The sequence constructors below
-	// precede the factory that builds an empty sequence. By then VC6 knows
-	// that CBrush construction cannot throw (0x4a9570).
-	VA(0x004a92e0, 0x25c)
-	inline t_sequence_dialog_base::t_sequence_dialog_base(
-	    t_script_context script_context, t_edit_script_context_info const& context,
-	    t_action_set const& allowed, t_editor_script_sequence_base const& action)
-		: m_script_context(script_context), m_context(context), m_allowed(allowed), m_padding(0, 0), m_list(*this)
-	{
-		int count = action.get_action_count();
-
-		m_actions.reserve(count);
-		for (int i = 0; i < count; ++i)
-			m_actions.push_back(action.get_action(i).clone());
 	}
 
 	class t_sequence_dialog : public t_sequence_dialog_base
@@ -2653,6 +2645,8 @@ namespace
 		t_adjust_population_dialog_base(t_edit_script_context_info const& context,
 		                                t_editor_script_adjust_population_base const& action);
 
+		void create(CWnd* parent);
+
 		int get_dwelling_number() const
 		{
 			return m_dwelling_number;
@@ -2690,6 +2684,14 @@ namespace
 	                                                                 t_editor_script_adjust_population_base const& action)
 		: m_context(context), m_dwelling_number(action.get_dwelling_number()), m_adjustment(action.get_adjustment())
 	{
+	}
+
+	// Evidence: the name of the template stands at 0x7ea2b4, behind the type information of
+	// this class and in front of the next dialog. So an ordinary function of the base names it
+	// and not the class template.
+	void t_adjust_population_dialog_base::create(CWnd* parent)
+	{
+		t_action_dialog::create(IDD_SCRIPT_ADJUST_POPULATION, "adjust_population", parent);
 	}
 
 	VA(0x004a0170, 0x87)
@@ -2748,7 +2750,7 @@ namespace
 	                                                               t_edit_script_context_info const& context)
 		: t_adjust_population_dialog_base(context)
 	{
-		create(IDD_SCRIPT_ADJUST_POPULATION, "adjust_population", parent);
+		create(parent);
 	}
 
 	template <t_script_action_type t_type>
@@ -2757,7 +2759,7 @@ namespace
 	                                                               t_action const& action)
 		: t_adjust_population_dialog_base(context, action)
 	{
-		create(IDD_SCRIPT_ADJUST_POPULATION, "adjust_population", parent);
+		create(parent);
 	}
 
 	template <t_script_action_type t_type>
@@ -3695,6 +3697,7 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
+		void create(CWnd* parent);
 		void replace_dialog(CWnd* previous, std::auto_ptr<t_action_dialog> dialog);
 
 		t_dialog_template                  m_template;
@@ -3721,9 +3724,7 @@ namespace
 	                             t_editor_script_action const& action, t_action_set const& allowed)
 		: m_script_context(script_context), m_context(context), m_action(&action), m_type(action.get_type()), m_allowed(allowed)
 	{
-		create_dialog_template(IDD_SCRIPT_ACTION_PANE, "script_action_pane", m_template);
-		if (!CreateIndirect(m_template.get(), parent))
-			throw t_create_failure();
+		create(parent);
 	}
 
 	VA(0x004a1a70, 0x13f)
@@ -3731,9 +3732,7 @@ namespace
 	                             t_script_action_type type, t_action_set const& allowed)
 		: m_script_context(script_context), m_context(context), m_action(NULL), m_type(type), m_allowed(allowed)
 	{
-		create_dialog_template(IDD_SCRIPT_ACTION_PANE, "script_action_pane", m_template);
-		if (!CreateIndirect(m_template.get(), parent))
-			throw t_create_failure();
+		create(parent);
 	}
 
 	VA(0x004a1bb0, 0x21)
@@ -3771,6 +3770,15 @@ namespace
 		replace_dialog(place, dialog);
 		place->DestroyWindow();
 		return result;
+	}
+
+	// Evidence: the copy of the exception stands at 0x4a1dd0, behind OnInitDialog and not behind
+	// the two constructors that contain its throw. So an ordinary function here has it.
+	void t_action_pane::create(CWnd* parent)
+	{
+		create_dialog_template(IDD_SCRIPT_ACTION_PANE, "script_action_pane", m_template);
+		if (!CreateIndirect(m_template.get(), parent))
+			throw t_create_failure();
 	}
 
 	VA(0x004a1df0, 0x91)

@@ -9,21 +9,12 @@
 #include <exception>
 #include <vector>
 
+#include "army_scriptable_event.h"
 #include "editor_ownable_event.h"
 #include "editor_scriptable_object.h"
 #include "owned_ptr.h"
 #include "script_context_type.h"
 #include "static_vector.h"
-
-// The numbers of t_army_scriptable_event in the game's army.h.
-enum
-{
-	k_army_event_begin_combat,
-	k_army_event_lose_combat,
-	k_army_event_win_combat,
-
-	k_army_scriptable_event_count
-};
 
 // Copies of it have events of their own.
 class t_editor_army_events

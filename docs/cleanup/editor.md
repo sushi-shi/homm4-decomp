@@ -72,15 +72,23 @@ independently verified change. Recheck earlier steps when a new fact changes a d
 - **Patrol pane and reader.** `d39139155` kept the DDX radio value as an integer, including its unselected value, and
   used the enum where only patrol types reach the control. `fbad0c618` shared bounds and the unlimited radius. The
   version 4 guard default also marks an absent patrol. All 13 consumers and `edit_adventure_map` kept their comparisons.
-  Removing the two single-statement braces in `update_controls` also kept all 15 comparisons. The pane, the patrol
-  reader and their headers have been read in full. The three other readers touched for the default still need review.
+  Removing the two single-statement braces in `update_controls` also kept all 15 comparisons. The patrol pane and reader,
+  including both headers, have been read in full.
 - **Ownable object events.** All six callers of `t_state` at `0x581750` pass an integer version. The constructor compares
   it with 1 before reading events. Random dwellings gained them in version 3, the other dwellings, lighthouse, shipyard,
   windmill and weekly generator in version 2. Only the lighthouse catches the state's read failure. Keep the six
   `state_version` locals marked as inferred. Passing the expression directly changes register allocation at `set_owner`
   in both dwellings and loses all six read matches. Using `t_player_color` for the owner kept all 256 comparisons.
-- **Next, army, random monster and carryover hero.** Follow their version-specific patrol flags and failure paths into
-  the event and troop readers. Check the army and hero visitors together.
+- **Armies and stacks.** The army, carryover hero and random monster each use the default guard radius. Their patrol
+  flags start in versions 5, 2 and 3 respectively. Only the army also reads version 4 without a presence flag. In
+  `fc9387ef0` creature type zero is an air elemental. The old summary flag stays an integer since only 0 and 1 are valid.
+  Loading an empty ship can leave the old highlight. Keep the order of the flag update and troop swap. The constructors
+  that pass `this` only store it until the army exists (C4355). Sharing `load_model` costs an unwind state in the
+  constructors at `0x55fe80` and `0x560180`. A common `create_model` loses one at `0x5603e0`. Revisit that split if
+  another version retains either call. The visitor overloads in `eb180a880` only add const. All 6,720 comparisons across
+  the 52 consumers were unchanged.
+- **Next, events.** Check the army, hero, garrison and town event lists against the corresponding game readers. Share
+  the built-in event definitions with the game where both images agree on order, meaning and count.
 - **Then dialogs and scripts.** Review `edit_army` constructor warning C4355, the two `is_valid(...) == false` loops
   in `create_script_action`, and the tree control casts in `edit_town`. Compare with MFC headers and the paired model.
   Take toolkit layout, map windows and brush control flow after their current matching work.

@@ -30,7 +30,7 @@ struct t_complex_scriptable_traits<t_editor_garrisoned_adv_object>
 		k_timed_event_list_id = IDD_GARRISON_TIMED_EVENT_LIST,
 		k_named_event_list_id = IDD_GARRISON_NAMED_EVENT_LIST,
 
-		k_built_in_event_count = t_editor_garrisoned_adv_object::k_garrison_scriptable_event_count
+		k_built_in_event_count = k_garrison_scriptable_event_count
 	};
 
 	static char const k_events_page_table_name[];

@@ -1,13 +1,11 @@
 // The texts of the editor's own windows, from the table `camp_ed` of the game's texts.
 //
-// Evidence: the editor was compiled without a precompiled header in use, so the compiler laid the
-// variables of each source down in the order of a number that it makes from the name alone
-// (docs/matching/README.md, What .bss says). 396 of the 417 names here stand in that order, where
-// chance gives one: `k_<key>` for 303 of them, `k_<key>_str` for 56, `k_<key>_fmt_str` for 12,
-// `k_artifact_slot_<slot>_str` for the 14 slots, and for 11 the part of the key behind its dot,
-// alone or in front of the other part (`k_edit_carryin_title`, `k_context_menu_delete_str`).
-// The 21 names of the list below do not stand in order: they are ours, in the form of the others,
-// and the original spelled them otherwise.
+// Evidence: without a precompiled header VC6 orders the variables by a number derived from the
+// name (docs/matching/README.md, What .bss says). 396 of 417 names fit that order, against one by
+// chance. 303 use k_<key>, 56 add _str and 12 add _fmt_str. The 14 slots use k_artifact_slot_<slot>_str.
+// Another 11 start with the part after the dot, as in k_edit_carryin_title or k_context_menu_delete_str.
+//
+// The 21 names below follow the same patterns but fall out of order. Their spellings are provisional.
 //
 //   k_edit_artifact_title_str, k_campaign_error_max_less_than_choices_str
 //   k_campaign_error_no_choice_text_str, k_campaign_error_no_carryin_names_str

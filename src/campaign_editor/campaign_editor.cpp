@@ -28,7 +28,6 @@
 #include "installed_expansion.h"
 #include "main_frame.h"
 #include "map_window.h"
-#include "mfc_dc_state.h"
 #include "pointer_cache.h"
 #include "resource.h"
 #include "resource_directory.h"
@@ -38,6 +37,13 @@ t_campaign_editor_app theApp;
 
 namespace
 {
+
+int const k_error_message_size = 256;
+
+// The editor uses RGB555 for 16-bit pixels.
+unsigned short const k_red_mask = 0x7c00;
+unsigned short const k_green_mask = 0x03e0;
+unsigned short const k_blue_mask = 0x001f;
 
 class t_about_box : public CDialog
 {
@@ -56,7 +62,7 @@ private:
 inline t_about_box::t_about_box()
 {
 	create_dialog_template(IDD_ABOUTBOX, "about_box", m_template);
-	InitModalIndirect(m_template.get(), NULL);
+	InitModalIndirect(m_template.get());
 }
 
 BEGIN_MESSAGE_MAP(t_about_box, CDialog)
@@ -86,6 +92,17 @@ inline void show_fatal_error(char const* text)
 	AfxMessageBox(message, MB_ICONSTOP);
 }
 
+// Called inside the MFC exception handlers. Rethrow if there is no message.
+inline void show_fatal_error(CException* error)
+{
+	char text[k_error_message_size];
+
+	if (!error->GetErrorMessage(text, sizeof(text)))
+		throw;
+	error->Delete();
+	show_fatal_error(text);
+}
+
 // MFC's operator new throws a CMemoryException, the game's code expects the exception of the
 // standard.
 VA(0x00470230, 0x20)
@@ -108,7 +125,7 @@ public:
 
 private:
 	_PNH m_old_handler;
-};
+}; // SIZE(t_new_handler, 0x4)
 
 t_new_handler g_new_handler(throw_bad_alloc);
 
@@ -182,7 +199,7 @@ public:
 private:
 	CDC& m_dc;
 	int  m_old_mode;
-};
+}; // SIZE(t_dc_background_mode, 0x8)
 
 } // namespace
 
@@ -190,6 +207,9 @@ BEGIN_MESSAGE_MAP(t_splash_window, CWnd)
 	ON_WM_PAINT()
 END_MESSAGE_MAP()
 
+// Chosen for the match, not proven: keep the CreateEx result in a local.
+//
+// Evidence: testing the call directly changes the comparison at 0x4704eb.
 VA(0x00470440, 0x274)
 t_splash_window::t_splash_window(CWinApp* app)
 {
@@ -199,7 +219,6 @@ t_splash_window::t_splash_window(CWinApp* app)
 
 	title.LoadString(IDR_MAINFRAME);
 
-	// Chosen for the match, not proven: the result in a variable.
 	BOOL is_created = CreateEx(0, class_name, title, WS_POPUP | WS_CAPTION | WS_SYSMENU, CRect(0, 0, 0, 0), NULL, 0);
 
 	if (!is_created)
@@ -394,12 +413,13 @@ BOOL t_campaign_editor_app::InitInstance()
 		t_owned_ptr<t_splash_window> splash_window(new t_splash_window(this));
 
 		register_adv_object_clipboard_format();
-		set_pixel_masks(0x7c00, 0x03e0, 0x001f);
+		set_pixel_masks(k_red_mask, k_green_mask, k_blue_mask);
 		load_dialog_texts();
 		AfxOleInit();
 		AfxEnableControlContainer();
 		Enable3dControlsStatic();
 		SetRegistryKey("New World Computing");
+		// SetRegistryKey duplicates the application name. Replace its copy.
 		if (m_pszProfileName != NULL)
 			free(const_cast<char*>(m_pszProfileName));
 		m_pszProfileName = _tcsdup("Heroes of Might and Magic IV Campaign Editor");
@@ -411,7 +431,7 @@ BOOL t_campaign_editor_app::InitInstance()
 		m_pMainWnd = m_main_frame.get();
 		m_pMainWnd->DragAcceptFiles();
 		EnableShellOpen();
-		RegisterShellFileTypes(FALSE);
+		RegisterShellFileTypes();
 		m_pMainWnd->ShowWindow(m_nCmdShow);
 		m_pMainWnd->UpdateWindow();
 
@@ -431,12 +451,7 @@ BOOL t_campaign_editor_app::InitInstance()
 	}
 	catch (CException* error)
 	{
-		char text[256];
-
-		if (!error->GetErrorMessage(text, sizeof(text)))
-			throw;
-		error->Delete();
-		show_fatal_error(text);
+		show_fatal_error(error);
 	}
 	return FALSE;
 }
@@ -468,12 +483,7 @@ int t_campaign_editor_app::Run()
 	}
 	catch (CException* error)
 	{
-		char text[256];
-
-		if (!error->GetErrorMessage(text, sizeof(text)))
-			throw;
-		error->Delete();
-		show_fatal_error(text);
+		show_fatal_error(error);
 	}
 	return -1;
 }

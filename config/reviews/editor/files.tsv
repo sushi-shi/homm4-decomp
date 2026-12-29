@@ -387,3 +387,13 @@ include/campaign_editor/child_frame.h	0	0		e8ed067686d83a20067c75d306388b11161b5
 src/campaign_editor/child_frame.cpp	8	0		e0df6fca1eefa1ecdb1ccaff9bbace197ae42a4d6edbd58f2d4c34fa7762c2de
 include/campaign_editor/docking_frame.h	1	0		f4e4097e85fcbf856fbb25b1d269dce80d38ad1b3fb161e9a1bc5b2bd2af3168
 src/campaign_editor/docking_frame.cpp	5	0		754e7761d9b1f85ee17819149ace2f074a87a3e1951cc8aeb9e9f971129ce6f3
+include/campaign_editor/editor_campaign.h	3	0		dc2505ffcf09a8568e498ed7ad1bb1e5651d5e7438d8dc3d80a8fa88edb98c92
+src/campaign_editor/editor_campaign.cpp	46	4		4f5a14f64d832b145998c6f834174888f7f33ac8c03effc44a3241f35ef8203a
+include/campaign_editor/campaign_view.h	2	0		9d589bb4eb845cfb74778daeb653a83c7324b6c7523a453163f75fdd712a30eb
+src/campaign_editor/campaign_view.cpp	89	4	Check what the two zeroed words at offsets 0x50 and 0x54 once held if an earlier campaign window appears.	8c78abc7b76d1c273a0c93df732bd14f6c8d5628fe03392d44984c4b1fc4a391
+include/campaign_editor/campaign_editor.h	1	0		6c1b3f37504ff7c1b4732fe642f5dc358f04d4ca5453fb40f135a9bd46b468cb
+src/campaign_editor/campaign_editor.cpp	26	4	Check the splash CreateEx result in another MFC build.	a0df56ae3e6227e2e4491a294f6bf42e9d4cbea87df1bc92f4cc302172052d21
+include/campaign_editor/stdafx.h	0	0	Verify the AppWizard includes and common string initializer with an earlier editor object list.	2348c96f03c4712d0ef955e78cfb2c84401bfda7d31b445ff39e9d29fd1ab19d
+src/campaign_editor/stdafx.cpp	0	0		93169d8b687a1e249606e7fa3153c17a774585b2d3f82da7b3006e2998044e56
+include/campaign_editor/campaign_editor_strings.h	0	0	Look for native spellings of the 21 text names outside compiler address order.	fea08261c6c12235b46422bacbd2adee0a204b4876dd9a8b8b707d0b3ab26439
+src/campaign_editor/campaign_editor_strings.cpp	1	0		68a0e28dc51de4068156c4a42ebf8957e66fb8bff42e556d56f3fdbf0c8c70d6

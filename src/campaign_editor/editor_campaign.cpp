@@ -11,6 +11,12 @@
 
 namespace
 {
+	// Versions of the campaign header. Each map has its own compressed stream.
+	int const k_description_version = 1;
+	int const k_carryover_version = 2;
+	int const k_position_choice_version = 3;
+	int const k_campaign_version = k_position_choice_version;
+
 	// Goes to another place of the stream and, at its end, back to the place where the stream was.
 	class t_position_restorer : private t_uncopyable
 	{
@@ -176,17 +182,16 @@ t_editor_multi_scenario_campaign::t_editor_multi_scenario_campaign(std::streambu
 
 	try
 	{
-		int const k_current_version = 3;
-		int       version = get<unsigned short>(stream);
+		int const version = get<unsigned short>(stream);
 
-		if (version < 0 || version > k_current_version)
+		if (version < 0 || version > k_campaign_version)
 			throw t_load_failure();
 		if (!read_string16(stream, impl.m_name))
 			throw t_load_failure();
 		impl.m_is_name_set = true;
-		if (version >= 1 && !read_string16(stream, impl.m_description))
+		if (version >= k_description_version && !read_string16(stream, impl.m_description))
 			throw t_load_failure();
-		if (version < 2)
+		if (version < k_carryover_version)
 		{
 			impl.m_has_carryin = false;
 			impl.m_has_carryout = false;
@@ -201,7 +206,7 @@ t_editor_multi_scenario_campaign::t_editor_multi_scenario_campaign(std::streambu
 			}
 			impl.m_has_carryout = get<bool>(stream);
 		}
-		if (version < 3)
+		if (version < k_position_choice_version)
 			impl.m_choice.clear();
 		else if (!impl.m_choice.read(stream))
 			throw t_load_failure();
@@ -357,9 +362,7 @@ void t_editor_multi_scenario_campaign::insert_map(t_editor_adventure_map const& 
 
 	impl.m_map_ids.push_back(0);
 	for (; i > position; i--)
-	{
 		impl.move(i - 1, i);
-	}
 	impl.m_map_ids[position] = map_id;
 
 	t_impl::t_map_info& info = impl.m_map_info[map_id];
@@ -374,6 +377,9 @@ bool t_editor_multi_scenario_campaign::is_name_set() const
 	return m_impl->m_is_name_set;
 }
 
+// The caller skips moves to the current position. Both loops shift at least one map.
+//
+// Evidence: t_move_map_action checks the positions at 0x4689e0.
 VA(0x0056f890, 0x82)
 void t_editor_multi_scenario_campaign::move_map(int map_id, int new_position)
 {
@@ -410,9 +416,7 @@ void t_editor_multi_scenario_campaign::remove_map(int map_id)
 	int const           last = impl.m_map_ids.size() - 1;
 
 	for (; position < last; position++)
-	{
 		impl.move(position + 1, position);
-	}
 	impl.m_map_ids.pop_back();
 	info.map = NULL;
 }
@@ -460,9 +464,7 @@ bool t_editor_multi_scenario_campaign::write(std::streambuf& stream) const
 
 	try
 	{
-		int const k_version = 3;
-
-		put<unsigned short>(stream, k_version);
+		put<unsigned short>(stream, k_campaign_version);
 		if (!write_string16(stream, impl.m_name) || !write_string16(stream, impl.m_description))
 			return false;
 		put<bool>(stream, impl.m_has_carryin);
@@ -479,9 +481,9 @@ bool t_editor_multi_scenario_campaign::write(std::streambuf& stream) const
 		std::streampos lengths_pos = stream.pubseekoff(0, std::ios::cur);
 		int            i;
 
-		// The lengths are only known behind the maps.
+		// Reserve the length table and fill it in after compressing all maps.
 		for (i = 0; i < map_count; i++)
-			put<long>(stream, 0);
+			put<int>(stream, 0);
 
 		std::vector<long> map_lengths(map_count);
 
@@ -493,6 +495,7 @@ bool t_editor_multi_scenario_campaign::write(std::streambuf& stream) const
 		{
 			t_editor_adventure_map const& map = *impl.m_map_info[impl.m_map_ids[i]].map;
 
+			// Close and destroy the compressor before measuring this map.
 			{
 				t_deflate_filter filter(stream);
 

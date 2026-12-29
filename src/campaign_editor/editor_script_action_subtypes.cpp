@@ -415,59 +415,59 @@ std::string get_description(t_editor_script_artifact_action<k_script_take_artifa
 }
 
 VA(0x0059c250, 0x2e)
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_decrease_damage, 0> const& action,
+std::string get_description(t_editor_script_decrease_damage const& action,
                             t_edit_script_context_info const& context, int indent)
 {
-	return describe_hero_attribute(action, indent, false, k_hero_attribute_damage);
+	return describe_hero_attribute(action, indent, false, action.get_attribute());
 }
 
 VA(0x0059c280, 0x2e)
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_decrease_max_hit_points, 1> const& action,
+std::string get_description(t_editor_script_decrease_max_hit_points const& action,
                             t_edit_script_context_info const& context, int indent)
 {
-	return describe_hero_attribute(action, indent, false, k_hero_attribute_max_hit_points);
+	return describe_hero_attribute(action, indent, false, action.get_attribute());
 }
 
 VA(0x0059c2b0, 0x2e)
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_decrease_max_spell_points, 3> const& action,
+std::string get_description(t_editor_script_decrease_max_spell_points const& action,
                             t_edit_script_context_info const& context, int indent)
 {
-	return describe_hero_attribute(action, indent, false, k_hero_attribute_max_spell_points);
+	return describe_hero_attribute(action, indent, false, action.get_attribute());
 }
 
 VA(0x0059c2e0, 0x2e)
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_decrease_speed, 2> const& action,
+std::string get_description(t_editor_script_decrease_speed const& action,
                             t_edit_script_context_info const& context, int indent)
 {
-	return describe_hero_attribute(action, indent, false, k_hero_attribute_speed);
+	return describe_hero_attribute(action, indent, false, action.get_attribute());
 }
 
 VA(0x0059c310, 0x2e)
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_increase_damage, 0> const& action,
+std::string get_description(t_editor_script_increase_damage const& action,
                             t_edit_script_context_info const& context, int indent)
 {
-	return describe_hero_attribute(action, indent, true, k_hero_attribute_damage);
+	return describe_hero_attribute(action, indent, true, action.get_attribute());
 }
 
 VA(0x0059c340, 0x2e)
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_increase_max_hit_points, 1> const& action,
+std::string get_description(t_editor_script_increase_max_hit_points const& action,
                             t_edit_script_context_info const& context, int indent)
 {
-	return describe_hero_attribute(action, indent, true, k_hero_attribute_max_hit_points);
+	return describe_hero_attribute(action, indent, true, action.get_attribute());
 }
 
 VA(0x0059c370, 0x2e)
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_increase_max_spell_points, 3> const& action,
+std::string get_description(t_editor_script_increase_max_spell_points const& action,
                             t_edit_script_context_info const& context, int indent)
 {
-	return describe_hero_attribute(action, indent, true, k_hero_attribute_max_spell_points);
+	return describe_hero_attribute(action, indent, true, action.get_attribute());
 }
 
 VA(0x0059c3a0, 0x2e)
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_increase_speed, 2> const& action,
+std::string get_description(t_editor_script_increase_speed const& action,
                             t_edit_script_context_info const& context, int indent)
 {
-	return describe_hero_attribute(action, indent, true, k_hero_attribute_speed);
+	return describe_hero_attribute(action, indent, true, action.get_attribute());
 }
 
 VA(0x0059c3d0, 0x2c)

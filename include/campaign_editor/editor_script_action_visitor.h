@@ -6,6 +6,7 @@
 #ifndef EDITOR_SCRIPT_ACTION_VISITOR_H
 #define EDITOR_SCRIPT_ACTION_VISITOR_H
 
+#include "editor_hero_attribute.h"
 #include "script_action_type.h"
 
 class t_editor_script_boolean_expression;
@@ -27,7 +28,7 @@ class t_editor_script_sequence;
 class t_editor_script_trigger_event;
 template <t_script_action_type t_type>
 class t_editor_script_adjust_cur_spell_points;
-template <t_script_action_type t_type, int t_attribute>
+template <t_script_action_type t_type, t_editor_hero_attribute t_attribute>
 class t_editor_script_adjust_hero_attribute;
 template <t_script_action_type t_type>
 class t_editor_script_adjust_luck_or_morale;
@@ -47,6 +48,23 @@ template <t_script_action_type t_type>
 class t_editor_script_simple_action;
 template <t_script_action_type t_type>
 class t_editor_script_simple_player_action;
+
+typedef t_editor_script_adjust_hero_attribute<k_script_decrease_damage, k_hero_attribute_damage>
+	t_editor_script_decrease_damage;
+typedef t_editor_script_adjust_hero_attribute<k_script_decrease_max_hit_points, k_hero_attribute_max_hit_points>
+	t_editor_script_decrease_max_hit_points;
+typedef t_editor_script_adjust_hero_attribute<k_script_decrease_max_spell_points, k_hero_attribute_max_spell_points>
+	t_editor_script_decrease_max_spell_points;
+typedef t_editor_script_adjust_hero_attribute<k_script_decrease_speed, k_hero_attribute_speed>
+	t_editor_script_decrease_speed;
+typedef t_editor_script_adjust_hero_attribute<k_script_increase_damage, k_hero_attribute_damage>
+	t_editor_script_increase_damage;
+typedef t_editor_script_adjust_hero_attribute<k_script_increase_max_hit_points, k_hero_attribute_max_hit_points>
+	t_editor_script_increase_max_hit_points;
+typedef t_editor_script_adjust_hero_attribute<k_script_increase_max_spell_points, k_hero_attribute_max_spell_points>
+	t_editor_script_increase_max_spell_points;
+typedef t_editor_script_adjust_hero_attribute<k_script_increase_speed, k_hero_attribute_speed>
+	t_editor_script_increase_speed;
 
 class t_editor_script_action_visitor
 {
@@ -114,11 +132,11 @@ public:
 	virtual void visit(t_editor_script_adjust_cur_spell_points<k_script_decrease_cur_spell_points> const& action)
 	{
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_decrease_damage, 0>& action)
+	virtual void visit(t_editor_script_decrease_damage& action)
 	{
-		visit(static_cast<t_editor_script_adjust_hero_attribute<k_script_decrease_damage, 0> const&>(action));
+		visit(static_cast<t_editor_script_decrease_damage const&>(action));
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_decrease_damage, 0> const& action)
+	virtual void visit(t_editor_script_decrease_damage const& action)
 	{
 	}
 	virtual void visit(t_editor_script_adjust_luck_or_morale<k_script_decrease_luck>& action)
@@ -128,18 +146,18 @@ public:
 	virtual void visit(t_editor_script_adjust_luck_or_morale<k_script_decrease_luck> const& action)
 	{
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_decrease_max_hit_points, 1>& action)
+	virtual void visit(t_editor_script_decrease_max_hit_points& action)
 	{
-		visit(static_cast<t_editor_script_adjust_hero_attribute<k_script_decrease_max_hit_points, 1> const&>(action));
+		visit(static_cast<t_editor_script_decrease_max_hit_points const&>(action));
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_decrease_max_hit_points, 1> const& action)
+	virtual void visit(t_editor_script_decrease_max_hit_points const& action)
 	{
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_decrease_max_spell_points, 3>& action)
+	virtual void visit(t_editor_script_decrease_max_spell_points& action)
 	{
-		visit(static_cast<t_editor_script_adjust_hero_attribute<k_script_decrease_max_spell_points, 3> const&>(action));
+		visit(static_cast<t_editor_script_decrease_max_spell_points const&>(action));
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_decrease_max_spell_points, 3> const& action)
+	virtual void visit(t_editor_script_decrease_max_spell_points const& action)
 	{
 	}
 	virtual void visit(t_editor_script_adjust_luck_or_morale<k_script_decrease_morale>& action)
@@ -156,11 +174,11 @@ public:
 	virtual void visit(t_editor_script_adjust_population<k_script_decrease_population> const& action)
 	{
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_decrease_speed, 2>& action)
+	virtual void visit(t_editor_script_decrease_speed& action)
 	{
-		visit(static_cast<t_editor_script_adjust_hero_attribute<k_script_decrease_speed, 2> const&>(action));
+		visit(static_cast<t_editor_script_decrease_speed const&>(action));
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_decrease_speed, 2> const& action)
+	virtual void visit(t_editor_script_decrease_speed const& action)
 	{
 	}
 	virtual void visit(t_editor_script_delete_adv_objects& action)
@@ -240,11 +258,11 @@ public:
 	virtual void visit(t_editor_script_adjust_cur_spell_points<k_script_increase_cur_spell_points> const& action)
 	{
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_increase_damage, 0>& action)
+	virtual void visit(t_editor_script_increase_damage& action)
 	{
-		visit(static_cast<t_editor_script_adjust_hero_attribute<k_script_increase_damage, 0> const&>(action));
+		visit(static_cast<t_editor_script_increase_damage const&>(action));
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_increase_damage, 0> const& action)
+	virtual void visit(t_editor_script_increase_damage const& action)
 	{
 	}
 	virtual void visit(t_editor_script_increase_experience& action)
@@ -268,18 +286,18 @@ public:
 	virtual void visit(t_editor_script_adjust_luck_or_morale<k_script_increase_luck> const& action)
 	{
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_increase_max_hit_points, 1>& action)
+	virtual void visit(t_editor_script_increase_max_hit_points& action)
 	{
-		visit(static_cast<t_editor_script_adjust_hero_attribute<k_script_increase_max_hit_points, 1> const&>(action));
+		visit(static_cast<t_editor_script_increase_max_hit_points const&>(action));
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_increase_max_hit_points, 1> const& action)
+	virtual void visit(t_editor_script_increase_max_hit_points const& action)
 	{
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_increase_max_spell_points, 3>& action)
+	virtual void visit(t_editor_script_increase_max_spell_points& action)
 	{
-		visit(static_cast<t_editor_script_adjust_hero_attribute<k_script_increase_max_spell_points, 3> const&>(action));
+		visit(static_cast<t_editor_script_increase_max_spell_points const&>(action));
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_increase_max_spell_points, 3> const& action)
+	virtual void visit(t_editor_script_increase_max_spell_points const& action)
 	{
 	}
 	virtual void visit(t_editor_script_adjust_luck_or_morale<k_script_increase_morale>& action)
@@ -303,11 +321,11 @@ public:
 	virtual void visit(t_editor_script_increase_skill const& action)
 	{
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_increase_speed, 2>& action)
+	virtual void visit(t_editor_script_increase_speed& action)
 	{
-		visit(static_cast<t_editor_script_adjust_hero_attribute<k_script_increase_speed, 2> const&>(action));
+		visit(static_cast<t_editor_script_increase_speed const&>(action));
 	}
-	virtual void visit(t_editor_script_adjust_hero_attribute<k_script_increase_speed, 2> const& action)
+	virtual void visit(t_editor_script_increase_speed const& action)
 	{
 	}
 	virtual void visit(t_editor_script_simple_action<k_script_no_op>& action)

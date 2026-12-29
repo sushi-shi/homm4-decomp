@@ -1,2 +1,5 @@
 kind	file	text	reason
 enum kept as int:assignment	src/campaign_editor/patrol_info_pane.cpp	m_type = *;	MFC's DDX_Radio takes int&. OnInitDialog also writes -1 when no button is selected.
+bare number:file version	src/campaign_editor/editor_army.cpp	*if (version *	Map versions 3 through 9 change the troop layout, patrol, events, ship, importance and starting creatures. The game reads the same fields in t_army::read_from_map.
+bare number:file version	src/campaign_editor/editor_random_monster.cpp	if (version >= *	Map version 3 adds the optional patrol and version 4 adds the strength limits.
+same function twice:member, same name	src/campaign_editor/editor_artifact.cpp	-::t_*equivalence_tester::test *editor_army_stack_equivalent.cpp:*	The tests dispatch by different visitor interfaces. Stacks compare by class and contents. Artifacts have already passed get_type and only spell items carry more state.

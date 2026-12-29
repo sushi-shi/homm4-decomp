@@ -9,7 +9,6 @@
 #include "campaign_editor_strings.h"
 #include "creature_traits.h"
 #include "editor_script_expression_factory.h"
-#include "editor_script_quote.h"
 #include "editor_script_target_names.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -116,108 +115,123 @@ char const* t_failed_to_read_expression::what() const
 	return "";
 }
 
-VA(0x005a8600, 0x1b4)
-std::string parenthesize(std::string const& text)
+namespace
 {
-	std::string result;
+	VA(0x005a8600, 0x1b4)
+	std::string parenthesize(std::string const& text)
+	{
+		std::string result;
 
-	result.reserve(text.size() + 2);
-	result += '(';
-	result += text;
-	result += ')';
-	return result;
-}
+		result.reserve(text.size() + 2);
+		result += '(';
+		result += text;
+		result += ')';
+		return result;
+	}
 
-VA(0x005a8980, 0x1b4)
-std::string bracket(std::string const& text)
-{
-	std::string result;
+	VA(0x005a87c0, 0x1b4)
+	std::string quote(std::string const& text)
+	{
+		std::string result;
 
-	result.reserve(text.size() + 2);
-	result += '[';
-	result += text;
-	result += ']';
-	return result;
-}
+		result.reserve(text.size() + 2);
+		result += '\'';
+		result += text;
+		result += '\'';
+		return result;
+	}
 
-VA(0x005a8b40, 0x247)
-std::string describe_logical(t_script_boolean_expression_type type, std::string const& op,
-                             t_editor_script_boolean_expression const& left, t_editor_script_boolean_expression const& right)
-{
-	std::string result;
+	VA(0x005a8980, 0x1b4)
+	std::string bracket(std::string const& text)
+	{
+		std::string result;
 
-	left.get_description().swap(result);
-	if (left.is_binary_logical() && left.get_type() != type)
-		parenthesize(result).swap(result);
-	result += ' ';
-	result += op;
-	result += ' ';
+		result.reserve(text.size() + 2);
+		result += '[';
+		result += text;
+		result += ']';
+		return result;
+	}
 
-	std::string operand;
+	VA(0x005a8b40, 0x247)
+	std::string describe_logical(t_script_boolean_expression_type type, std::string const& op,
+	                             t_editor_script_boolean_expression const& left, t_editor_script_boolean_expression const& right)
+	{
+		std::string result;
 
-	right.get_description().swap(operand);
-	if (right.is_binary_logical() && right.get_type() != type)
-		parenthesize(operand).swap(operand);
-	result += operand;
-	return result;
-}
+		left.get_description().swap(result);
+		if (left.is_binary_logical() && left.get_type() != type)
+			parenthesize(result).swap(result);
+		result += ' ';
+		result += op;
+		result += ' ';
 
-VA(0x005a8d90, 0x18b)
-std::string describe_relational(std::string const& op,
-                                t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
-{
-	std::string result;
+		std::string operand;
 
-	left.get_description().swap(result);
-	result += ' ';
-	result += op;
-	result += ' ';
-	result += right.get_description();
-	return result;
-}
+		right.get_description().swap(operand);
+		if (right.is_binary_logical() && right.get_type() != type)
+			parenthesize(operand).swap(operand);
+		result += operand;
+		return result;
+	}
 
-// Retail bug: The description of a - (b + c) reads a - b + c.
-//
-// Evidence: 0x5ab510 passes both operands to 0x5a8f20. The multiplicative helper
-// at 0x5a90d0 adds parentheses around a sum or difference on the right.
-VA(0x005a8f20, 0x1ad)
-std::string describe_additive(std::string const& op,
-                              t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
-{
-	std::string result;
+	VA(0x005a8d90, 0x18b)
+	std::string describe_relational(std::string const& op,
+	                                t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
+	{
+		std::string result;
 
-	left.get_description().swap(result);
-	result += ' ';
-	result += op;
-	result += ' ';
+		left.get_description().swap(result);
+		result += ' ';
+		result += op;
+		result += ' ';
+		result += right.get_description();
+		return result;
+	}
 
-	std::string operand;
+	// Retail bug: The description of a - (b + c) reads a - b + c.
+	//
+	// Evidence: 0x5ab510 passes both operands to 0x5a8f20. The multiplicative helper
+	// at 0x5a90d0 adds parentheses around a sum or difference on the right.
+	VA(0x005a8f20, 0x1ad)
+	std::string describe_additive(std::string const& op,
+	                              t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
+	{
+		std::string result;
 
-	right.get_description().swap(operand);
-	result += operand;
-	return result;
-}
+		left.get_description().swap(result);
+		result += ' ';
+		result += op;
+		result += ' ';
 
-VA(0x005a90d0, 0x239)
-std::string describe_multiplicative(std::string const& op,
-                                    t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
-{
-	std::string result;
+		std::string operand;
 
-	left.get_description().swap(result);
-	if (left.is_additive())
-		parenthesize(result).swap(result);
-	result += ' ';
-	result += op;
-	result += ' ';
+		right.get_description().swap(operand);
+		result += operand;
+		return result;
+	}
 
-	std::string operand;
+	VA(0x005a90d0, 0x239)
+	std::string describe_multiplicative(std::string const& op,
+	                                    t_editor_script_numeric_expression const& left, t_editor_script_numeric_expression const& right)
+	{
+		std::string result;
 
-	right.get_description().swap(operand);
-	if (right.is_additive() || right.is_multiplicative())
-		parenthesize(operand).swap(operand);
-	result += operand;
-	return result;
+		left.get_description().swap(result);
+		if (left.is_additive())
+			parenthesize(result).swap(result);
+		result += ' ';
+		result += op;
+		result += ' ';
+
+		std::string operand;
+
+		right.get_description().swap(operand);
+		if (right.is_additive() || right.is_multiplicative())
+			parenthesize(operand).swap(operand);
+		result += operand;
+		return result;
+	}
 }
 
 VA(0x005a9310, 0x1f6)
@@ -598,6 +612,28 @@ bool is_valid_variable_name(std::string const& name)
 	    && std::find_if(name.begin(), name.end(), is_invalid_variable_name_char) == name.end();
 }
 
+t_editor_script_numeric_variable::t_editor_script_numeric_variable(std::streambuf& stream, int version)
+{
+	if (!read_string16(stream, m_name))
+		throw t_failed_to_read_expression();
+}
+
+bool t_editor_script_numeric_variable::write_data(std::streambuf& stream) const
+{
+	return write_string16(stream, m_name);
+}
+
+t_editor_script_boolean_variable::t_editor_script_boolean_variable(std::streambuf& stream, int version)
+{
+	if (!read_string16(stream, m_name))
+		throw t_failed_to_read_expression();
+}
+
+bool t_editor_script_boolean_variable::write_data(std::streambuf& stream) const
+{
+	return write_string16(stream, m_name);
+}
+
 VA(0x005ac8f0, 0x9f)
 t_editor_script_numeric_literal::t_editor_script_numeric_literal(std::streambuf& stream, int version)
 {
@@ -609,16 +645,6 @@ t_editor_script_numeric_literal::t_editor_script_numeric_literal(std::streambuf&
 	{
 		throw t_failed_to_read_expression();
 	}
-}
-
-bool t_editor_script_numeric_variable::write_data(std::streambuf& stream) const
-{
-	return write_string16(stream, m_name);
-}
-
-bool t_editor_script_boolean_variable::write_data(std::streambuf& stream) const
-{
-	return write_string16(stream, m_name);
 }
 
 VA(0x005ac990, 0x8e)

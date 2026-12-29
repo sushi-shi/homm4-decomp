@@ -107,18 +107,7 @@ public:
 		: m_target(target)
 	{
 	}
-	t_editor_script_targeted_numeric_expression(std::streambuf& stream, int version)
-	{
-		try
-		{
-			if (!read_script_target_from_map(stream, version, m_target))
-				throw t_failed_to_read_expression();
-		}
-		catch (t_streambuf_read_failure const&)
-		{
-			throw t_failed_to_read_expression();
-		}
-	}
+	t_editor_script_targeted_numeric_expression(std::streambuf& stream, int version);
 	t_target get_target() const
 	{
 		return m_target;
@@ -141,6 +130,20 @@ protected:
 private:
 	t_target m_target;
 }; // SIZE(t_editor_script_targeted_numeric_expression, 0x8)
+
+template <t_script_numeric_expression_type t_type, class t_target>
+t_editor_script_targeted_numeric_expression<t_type, t_target>::t_editor_script_targeted_numeric_expression(std::streambuf& stream, int version)
+{
+	try
+	{
+		if (!read_script_target_from_map(stream, version, m_target))
+			throw t_failed_to_read_expression();
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+		throw t_failed_to_read_expression();
+	}
+}
 
 template <t_script_numeric_expression_type t_type, class t_target>
 inline bool operator==(t_editor_script_targeted_numeric_expression<t_type, t_target> const& left,
@@ -486,18 +489,7 @@ public:
 		: m_target(target)
 	{
 	}
-	t_editor_script_simple_player_boolean_expression(std::streambuf& stream, int version)
-	{
-		try
-		{
-			if (!read_script_target_from_map(stream, version, m_target))
-				throw t_failed_to_read_expression();
-		}
-		catch (t_streambuf_read_failure const&)
-		{
-			throw t_failed_to_read_expression();
-		}
-	}
+	t_editor_script_simple_player_boolean_expression(std::streambuf& stream, int version);
 	t_script_player_target get_target() const
 	{
 		return m_target;
@@ -509,6 +501,20 @@ protected:
 private:
 	t_script_player_target m_target;
 }; // SIZE(t_editor_script_simple_player_boolean_expression, 0x8)
+
+template <t_script_boolean_expression_type t_type>
+t_editor_script_simple_player_boolean_expression<t_type>::t_editor_script_simple_player_boolean_expression(std::streambuf& stream, int version)
+{
+	try
+	{
+		if (!read_script_target_from_map(stream, version, m_target))
+			throw t_failed_to_read_expression();
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+		throw t_failed_to_read_expression();
+	}
+}
 
 template <t_script_boolean_expression_type t_type>
 bool t_editor_script_simple_player_boolean_expression<t_type>::write_data(std::streambuf& stream) const
@@ -554,11 +560,7 @@ public:
 		: m_hero_name(hero_name)
 	{
 	}
-	t_editor_script_specific_hero_boolean_expression(std::streambuf& stream, int version)
-	{
-		if (!read_string16(stream, m_hero_name) || m_hero_name.empty())
-			throw t_failed_to_read_expression();
-	}
+	t_editor_script_specific_hero_boolean_expression(std::streambuf& stream, int version);
 	std::string const& get_hero_name() const
 	{
 		return m_hero_name;
@@ -596,6 +598,13 @@ private:
 }; // SIZE(t_editor_script_specific_hero_boolean_expression, 0x14)
 
 template <t_script_boolean_expression_type t_type>
+t_editor_script_specific_hero_boolean_expression<t_type>::t_editor_script_specific_hero_boolean_expression(std::streambuf& stream, int version)
+{
+	if (!read_string16(stream, m_hero_name) || m_hero_name.empty())
+		throw t_failed_to_read_expression();
+}
+
+template <t_script_boolean_expression_type t_type>
 inline bool operator==(t_editor_script_specific_hero_boolean_expression<t_type> const& left,
                        t_editor_script_specific_hero_boolean_expression<t_type> const& right)
 {
@@ -625,19 +634,7 @@ public:
 		: m_target(target), m_hero_name(hero_name)
 	{
 	}
-	t_editor_script_targeted_specific_hero_boolean_expression(std::streambuf& stream, int version)
-	{
-		try
-		{
-			if (!read_script_target_from_map(stream, version, m_target)
-			    || !read_string16(stream, m_hero_name) || m_hero_name.empty())
-				throw t_failed_to_read_expression();
-		}
-		catch (t_streambuf_read_failure const&)
-		{
-			throw t_failed_to_read_expression();
-		}
-	}
+	t_editor_script_targeted_specific_hero_boolean_expression(std::streambuf& stream, int version);
 	t_target get_target() const
 	{
 		return m_target;
@@ -690,6 +687,21 @@ private:
 }; // SIZE(t_editor_script_targeted_specific_hero_boolean_expression, 0x18)
 
 template <t_script_boolean_expression_type t_type, class t_target>
+t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target>::t_editor_script_targeted_specific_hero_boolean_expression(std::streambuf& stream, int version)
+{
+	try
+	{
+		if (!read_script_target_from_map(stream, version, m_target)
+		    || !read_string16(stream, m_hero_name) || m_hero_name.empty())
+			throw t_failed_to_read_expression();
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+		throw t_failed_to_read_expression();
+	}
+}
+
+template <t_script_boolean_expression_type t_type, class t_target>
 inline bool operator==(t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target> const& left,
                        t_editor_script_targeted_specific_hero_boolean_expression<t_type, t_target> const& right)
 {
@@ -719,21 +731,7 @@ public:
 		: m_target(target), m_alignment(alignment)
 	{
 	}
-	t_editor_script_targeted_alignment_boolean_expression(std::streambuf& stream, int version)
-	{
-		try
-		{
-			if (!read_script_target_from_map(stream, version, m_target))
-				throw t_failed_to_read_expression();
-			m_alignment = static_cast<t_town_type>(get<unsigned char>(stream));
-			if (m_alignment < k_town_life || m_alignment >= k_town_type_count)
-				throw t_failed_to_read_expression();
-		}
-		catch (t_streambuf_read_failure const&)
-		{
-			throw t_failed_to_read_expression();
-		}
-	}
+	t_editor_script_targeted_alignment_boolean_expression(std::streambuf& stream, int version);
 	t_target get_target() const
 	{
 		return m_target;
@@ -762,6 +760,23 @@ private:
 	t_target    m_target;
 	t_town_type m_alignment;
 }; // SIZE(t_editor_script_targeted_alignment_boolean_expression, 0xc)
+
+template <t_script_boolean_expression_type t_type, class t_target>
+t_editor_script_targeted_alignment_boolean_expression<t_type, t_target>::t_editor_script_targeted_alignment_boolean_expression(std::streambuf& stream, int version)
+{
+	try
+	{
+		if (!read_script_target_from_map(stream, version, m_target))
+			throw t_failed_to_read_expression();
+		m_alignment = static_cast<t_town_type>(get<unsigned char>(stream));
+		if (m_alignment < k_town_life || m_alignment >= k_town_type_count)
+			throw t_failed_to_read_expression();
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+		throw t_failed_to_read_expression();
+	}
+}
 
 template <t_script_boolean_expression_type t_type, class t_target>
 inline bool operator==(t_editor_script_targeted_alignment_boolean_expression<t_type, t_target> const& left,

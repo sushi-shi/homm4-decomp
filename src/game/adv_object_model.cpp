@@ -87,7 +87,7 @@ namespace
 		int type = get<signed char>(stream);
 
 		if (type < 0 || type >= k_image_type_count)
-			return std::auto_ptr<t_adv_object_image_24>(0);
+			return std::auto_ptr<t_adv_object_image_24>(NULL);
 
 		std::auto_ptr<t_adv_object_image_24> result;
 
@@ -505,7 +505,7 @@ bool t_adv_object_model_24::read(std::streambuf& stream)
 
 	std::auto_ptr<t_adv_object_image_24> image = reconstruct_adv_object_image(stream, version);
 
-	if (image.get() == 0)
+	if (image.get() == NULL)
 		return false;
 	set_image(image);
 	return true;

@@ -129,7 +129,7 @@ void t_play_combat_animation::on_idle()
 					m_creature->set_underlay(true);
 					suspend_idle_processing();
 					animation_ended();
-					m_creature->set_animation(0);
+					m_creature->set_animation(NULL);
 					m_end_handler(*m_creature);
 					return;
 				}

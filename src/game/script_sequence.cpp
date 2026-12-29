@@ -28,7 +28,7 @@ bool t_script_sequence::read_from_map(std::streambuf& stream, int version)
 	while (count > 0)
 	{
 		subactions.push_back(reconstruct_from_map(stream, version));
-		if (subactions.back().get() == 0)
+		if (subactions.back().get() == NULL)
 			return false;
 		count--;
 	}
@@ -46,7 +46,7 @@ bool t_script_sequence::read(std::streambuf& stream, int version)
 	while (count > 0)
 	{
 		subactions.push_back(reconstruct(stream, version));
-		if (subactions.back().get() == 0)
+		if (subactions.back().get() == NULL)
 			return false;
 		count--;
 	}

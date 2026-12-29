@@ -64,7 +64,7 @@ void t_shroud_remover::activate_trigger(t_army* army, t_adv_map_point const& poi
 {
 	t_player* owner = army->get_owner();
 
-	if (owner == 0)
+	if (owner == NULL)
 		return;
 	army->get_map()->record_visiblity_event(army, point, direction, this);
 	m_visited.set(owner->get_team());
@@ -102,13 +102,13 @@ VA(0x008423b0, 0x91)
 void t_cartographer::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                       t_adventure_frame* frame)
 {
-	if (army == 0 || frame == 0)
+	if (army == NULL || frame == NULL)
 		return;
 
 	bool visited = get_visited(army->get_owner()->get_team());
 
 	do_logic(army, point, direction, frame);
-	if (army->get_owner() != 0 && !army->get_owner()->is_computer())
+	if (army->get_owner() != NULL && !army->get_owner()->is_computer())
 		show_dialog(visited, point);
 }
 
@@ -116,7 +116,7 @@ VA(0x00842450, 0x18d)
 void t_cartographer::do_logic(t_army* army, t_adv_map_point const& point, t_direction direction,
                               t_adventure_frame* frame)
 {
-	if (army == 0 || frame == 0)
+	if (army == NULL || frame == NULL)
 		return;
 
 	t_vector_set<t_visibility_point> changes;
@@ -128,11 +128,11 @@ void t_cartographer::do_logic(t_army* army, t_adv_map_point const& point, t_dire
 
 	t_player* owner = army->get_owner();
 
-	if (map != 0)
+	if (map != NULL)
 	{
 		t_map_point_2d const& size = get_footprint().get_size();
 
-		if (owner != 0)
+		if (owner != NULL)
 		{
 			map->increase_visibility(owner->get_team(), point, size, k_cartographer_water_range, k_tile_explored, changes,
 			                         k_increase_visibility_water);
@@ -147,7 +147,7 @@ VA(0x008425e0, 0x3a1)
 void t_cartographer::show_dialog(bool visited, t_adv_map_point const& point)
 {
 	std::string     text;
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	if (!visited)
 		text = replace_keywords(k_first_visit_text, "%name", get_name());
@@ -179,18 +179,18 @@ VA(0x00842b60, 0x274)
 void t_magi_hut::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                   t_adventure_frame* frame)
 {
-	if (army == 0 || frame == 0)
+	if (army == NULL || frame == NULL)
 		return;
 	assert(!is_active());
 	assert(!m_is_eye_visible);
 	m_old_position = frame->get_map_window()->get_view_pos();
 	m_old_level = frame->get_map_window()->get_view_level();
 	m_is_first_eye = true;
-	if (army->get_owner() != 0)
+	if (army->get_owner() != NULL)
 		m_team = army->get_owner()->get_team();
 	else
 		m_team = -1;
-	if (army->get_owner() == 0 || army->get_owner()->is_computer())
+	if (army->get_owner() == NULL || army->get_owner()->is_computer())
 	{
 		do_logic(army, point, direction, frame);
 		return;
@@ -222,7 +222,7 @@ void t_magi_hut::do_logic(t_army* army, t_adv_map_point const& point, t_directio
 VA(0x00842e70, 0x76)
 void t_magi_hut::cancel()
 {
-	assert(get_map_window() != 0);
+	assert(get_map_window() != NULL);
 	while (visit_next_eye(k_tile_explored))
 	{
 	}
@@ -246,7 +246,7 @@ void t_magi_hut::on_idle()
 VA(0x00842f80, 0x2f4)
 bool t_magi_hut::visit_next_eye(t_tile_visibility visibility)
 {
-	assert(get_map() != 0);
+	assert(get_map() != NULL);
 	if (m_team >= 0)
 	{
 		t_vector_set<t_visibility_point> changes;
@@ -290,7 +290,7 @@ VA(0x00843280, 0x275)
 void t_magi_hut::show_dialog(bool visited, t_adv_map_point const& point)
 {
 	std::string     text;
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	if (!visited)
 		text = k_magi_first_visit_text;
@@ -319,13 +319,13 @@ t_tower::t_tower(t_stationary_adventure_object const& other)
 void t_tower::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                t_adventure_frame* frame)
 {
-	if (army == 0 || frame == 0)
+	if (army == NULL || frame == NULL)
 		return;
 
 	bool visited = get_visited(army->get_owner()->get_team());
 
 	do_logic(army, point, direction, frame);
-	if (army->get_owner() != 0 && !army->get_owner()->is_computer())
+	if (army->get_owner() != NULL && !army->get_owner()->is_computer())
 		show_dialog(visited, point);
 }
 
@@ -333,7 +333,7 @@ VA(0x00843650, 0x197)
 void t_tower::do_logic(t_army* army, t_adv_map_point const& point, t_direction direction,
                        t_adventure_frame* frame)
 {
-	if (army == 0 || frame == 0)
+	if (army == NULL || frame == NULL)
 		return;
 
 	t_vector_set<t_visibility_point> changes;
@@ -345,11 +345,11 @@ void t_tower::do_logic(t_army* army, t_adv_map_point const& point, t_direction d
 
 	t_player* owner = army->get_owner();
 
-	if (map != 0)
+	if (map != NULL)
 	{
 		t_map_point_2d const& size = get_footprint().get_size();
 
-		if (owner != 0)
+		if (owner != NULL)
 		{
 			map->increase_visibility(owner->get_team(), point, size, k_tower_range, k_tile_explored, changes,
 			                         k_increase_visibility_all);
@@ -362,7 +362,7 @@ VA(0x008437f0, 0x3a1)
 void t_tower::show_dialog(bool visited, t_adv_map_point const& point)
 {
 	std::string     text;
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	if (!visited)
 		text = replace_keywords(k_first_visit_text, "%name", get_name());

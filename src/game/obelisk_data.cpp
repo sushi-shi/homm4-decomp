@@ -45,7 +45,7 @@ bool t_obelisk_data::read(t_obelisk_color color, std::streambuf& stream, int sav
 		{
 			t_counted_ptr<t_obelisk_reward> reward = t_obelisk_reward::read(stream);
 
-			if (reward.get() == 0)
+			if (reward.get() == NULL)
 				return false;
 			m_rewards.push_back(reward);
 			count--;
@@ -87,7 +87,7 @@ bool t_obelisk_data::read_from_map(t_obelisk_color color, std::streambuf& stream
 		{
 			t_counted_ptr<t_obelisk_reward> reward = t_obelisk_reward::read_from_map(stream);
 
-			if (reward.get() == 0)
+			if (reward.get() == NULL)
 				return false;
 			m_rewards.push_back(reward);
 			count--;

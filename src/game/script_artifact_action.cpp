@@ -94,7 +94,7 @@ void t_script_artifact_action::add_icons(t_basic_dialog*                        
 {
 	t_artifact_execution_context const* context = dynamic_cast<t_artifact_execution_context const*>(execution.get());
 
-	if (context != 0)
+	if (context != NULL)
 	{
 		t_artifact_list const& artifacts = context->get_artifacts();
 
@@ -115,8 +115,8 @@ void t_script_give_artifact::make_adjustment(t_creature_stack* stack, t_creature
 
 	for (int i = 0; i < count; i++)
 		stack->add(artifacts[i], true);
-	if (army != 0 && army->is_graveyard())
-		t_adv_artifact_pile::drop_graveyard_artifacts(*army, 0);
+	if (army != NULL && army->is_graveyard())
+		t_adv_artifact_pile::drop_graveyard_artifacts(*army, NULL);
 }
 
 VA(0x00822050, 0x12e)
@@ -131,8 +131,8 @@ void t_script_give_artifact::make_adjustment(t_creature_array* army,
 
 	for (int i = 0; i < count; i++)
 		army->add(artifacts[i]);
-	if (army != 0 && army->is_graveyard())
-		t_adv_artifact_pile::drop_graveyard_artifacts(*army, 0);
+	if (army != NULL && army->is_graveyard())
+		t_adv_artifact_pile::drop_graveyard_artifacts(*army, NULL);
 }
 
 VA(0x00822180, 0x398)
@@ -162,7 +162,7 @@ void t_script_take_artifact::make_adjustment(t_creature_stack* stack, t_creature
 
 		t_hero* hero = stack->get_hero();
 
-		if (hero != 0)
+		if (hero != NULL)
 		{
 			for (t_artifact_slot slot = k_artifact_slot_bow; !found && slot < k_artifact_slot_hero_count; enum_incr(slot))
 			{
@@ -197,7 +197,7 @@ void t_script_take_artifact::make_adjustment(t_creature_array* army,
 		{
 			t_creature_stack* stack = &(*army)[j];
 
-			if (stack == 0)
+			if (stack == NULL)
 				continue;
 
 			int backpack_count = stack->get_backpack_count();
@@ -217,12 +217,12 @@ void t_script_take_artifact::make_adjustment(t_creature_array* army,
 		{
 			t_creature_stack* stack = &(*army)[j];
 
-			if (stack == 0)
+			if (stack == NULL)
 				continue;
 
 			t_hero* hero = stack->get_hero();
 
-			if (hero != 0)
+			if (hero != NULL)
 			{
 				for (t_artifact_slot slot = k_artifact_slot_bow; !found && slot < k_artifact_slot_hero_count; enum_incr(slot))
 				{

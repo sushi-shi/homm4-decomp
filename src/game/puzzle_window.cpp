@@ -88,7 +88,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	m_player = player;
 	m_map = frame->get_map();
 	m_color = color;
-	m_treasure_map = 0;
+	m_treasure_map = NULL;
 	m_alpha = 0;
 	m_fader = new t_fader(this);
 
@@ -153,7 +153,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 		window->set_visible(false);
 		m_pieces.push_back(window);
 	}
-	obelisk_clicked(0, static_cast<t_obelisk_color>(color));
+	obelisk_clicked(NULL, static_cast<t_obelisk_color>(color));
 }
 
 VA(0x007ea130, 0x188)
@@ -240,12 +240,12 @@ void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 {
 	if (color < 0 || color > k_obelisk_color_count)
 		return;
-	if (button != 0 && color == m_color)
+	if (button != NULL && color == m_color)
 		return;
 
 	t_help_block const& help = get_help_block("puzzle_map"); // Dead in retail (never read)
 
-	if (m_treasure_map != 0)
+	if (m_treasure_map != NULL)
 		m_treasure_map->close();
 	m_alpha = 0;
 	m_color = color;
@@ -260,13 +260,13 @@ void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 	if (visited >= m_map->get_required_obelisks(color))
 		display_artifact_location();
 	else
-		reveal_picture(visible, 0);
+		reveal_picture(visible, NULL);
 }
 
 VA(0x007ea940, 0x2b)
 void t_puzzle_window::close_click(t_button* button)
 {
-	if (m_treasure_map != 0)
+	if (m_treasure_map != NULL)
 		m_treasure_map->close();
 	m_alpha = 0;
 	close();
@@ -276,5 +276,5 @@ VA(0x007ea970, 0x31)
 void t_puzzle_window::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }

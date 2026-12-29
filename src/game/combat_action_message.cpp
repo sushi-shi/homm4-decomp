@@ -19,7 +19,7 @@ t_combat_action_message::t_combat_action_message(t_combat_creature const& creatu
 VA(0x005d4930, 0x100)
 void t_combat_action_message::clear()
 {
-	m_creature = 0;
+	m_creature = NULL;
 	m_text.erase();
 	m_priority = k_combat_action_message_priority_2;
 }
@@ -44,7 +44,7 @@ t_combat_action_message_priority t_combat_action_message::get_priority() const
 VA(0x005d4a50, 0x15)
 bool t_combat_action_message::is_displayable() const
 {
-	return m_creature != 0 && !m_text.empty();
+	return m_creature != NULL && !m_text.empty();
 }
 
 VA(0x005d4a70, 0x2b)

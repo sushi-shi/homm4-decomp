@@ -48,11 +48,11 @@ t_army_dialog::t_army_dialog(t_army* army, t_army* other_army, t_adventure_frame
 
 	t_help_block const& help = get_help_block("army_screen");
 
-	m_army_up_button = create_button("army_up", 0);
+	m_army_up_button = create_button("army_up", NULL);
 	m_army_up_button->set_click_handler(bound_handler(*this, &t_army_dialog::army_up_clicked));
 	set_help(m_army_up_button, help, "click_army_up");
 	m_army_up_button->add_hotkey(t_key_event(k_key_page_up));
-	m_army_down_button = create_button("army_down", 0);
+	m_army_down_button = create_button("army_down", NULL);
 	m_army_down_button->set_click_handler(bound_handler(*this, &t_army_dialog::army_down_clicked));
 	set_help(m_army_down_button, help, "click_army_down");
 	m_army_down_button->add_hotkey(t_key_event(k_key_page_down));
@@ -89,9 +89,9 @@ void t_army_dialog::setup_temp_army()
 	// Chosen for the match, not proven: the debug build tests one bool of the dialog here. Which of
 	// its two flags for the closing it is, is not known.
 	assert(!m_is_closing);
-	if (m_army != 0)
+	if (m_army != NULL)
 		return;
-	if (m_main_army->get_owner() == 0 || !m_main_army->get_owner()->can_create_army() || m_main_army->is_graveyard())
+	if (m_main_army->get_owner() == NULL || !m_main_army->get_owner()->can_create_army() || m_main_army->is_graveyard())
 		return;
 
 	t_adv_map_point position;
@@ -99,7 +99,7 @@ void t_army_dialog::setup_temp_army()
 	m_temp_army = new t_army;
 	m_temp_army->get_creatures().clear();
 	m_temp_army->set_owner(m_main_army->get_owner_number());
-	if (!m_main_army->find_adjacent_space(position, *m_main_army, false, 0))
+	if (!m_main_army->find_adjacent_space(position, *m_main_army, false, NULL))
 		return;
 	m_army = m_temp_army;
 	m_temp_army_position = position;
@@ -110,7 +110,7 @@ void t_army_dialog::setup_temp_army()
 VA(0x00528e80, 0x1c8)
 void t_army_dialog::get_transfer_costs(int& creature_cost, int& army_cost) const
 {
-	if (m_army == 0 || m_main_army->is_graveyard() || m_army->is_graveyard())
+	if (m_army == NULL || m_main_army->is_graveyard() || m_army->is_graveyard())
 	{
 		creature_cost = 0;
 		army_cost = 0;
@@ -150,7 +150,7 @@ void t_army_dialog::close_creature_windows()
 
 	t_army* new_army = m_frame->create_army(m_main_army, m_army, m_temp_army);
 
-	if (new_army == 0 && m_army != 0)
+	if (new_army == NULL && m_army != NULL)
 	{
 		t_army_map::iterator it = m_other_armies.find(m_army);
 
@@ -163,30 +163,30 @@ void t_army_dialog::close_creature_windows()
 
 		if (it != m_other_armies.end())
 			m_other_armies.erase(it);
-		m_main_army = 0;
+		m_main_army = NULL;
 	}
-	if (m_main_army != 0)
+	if (m_main_army != NULL)
 		m_other_armies[m_main_army] = new_army;
-	if (new_army != 0)
+	if (new_army != NULL)
 		m_other_armies[new_army] = m_main_army;
 	t_army_dialog_base::close_creature_windows();
 	m_army = new_army;
-	if (new_army != 0)
+	if (new_army != NULL)
 	{
 		t_adventure_map_window* window = m_frame->get_map_window();
 
 		window->check_enemy_attack(new_army, bound_handler(*this, &t_army_dialog::enemy_attack_handler));
-		if (m_frame == 0 || m_frame->get_map() == 0 || m_frame->get_map()->is_game_over())
+		if (m_frame == NULL || m_frame->get_map() == NULL || m_frame->get_map()->is_game_over())
 			return;
 	}
 
 	t_adventure_map* map = m_frame->get_map();
 
-	if (m_army != 0 && m_army->get_owner_number() == map->get_local_player_number())
+	if (m_army != NULL && m_army->get_owner_number() == map->get_local_player_number())
 		m_frame->select_army(m_army);
-	else if (m_main_army != 0 && m_main_army->get_owner_number() == map->get_local_player_number())
+	else if (m_main_army != NULL && m_main_army->get_owner_number() == map->get_local_player_number())
 		m_frame->select_army(m_main_army);
-	m_temp_army = 0;
+	m_temp_army = NULL;
 }
 
 VA(0x00529450, 0x22f)
@@ -201,7 +201,7 @@ void t_army_dialog::select_army(t_army* army)
 	if (new_army->empty())
 	{
 		new_army = m_main_army;
-		if (new_army == 0)
+		if (new_army == NULL)
 			new_army = m_army;
 	}
 	m_main_army = new_army;
@@ -210,7 +210,7 @@ void t_army_dialog::select_army(t_army* army)
 	t_army_map::iterator it = m_other_armies.find(m_main_army);
 
 	if (it == m_other_armies.end())
-		m_army = 0;
+		m_army = NULL;
 	else
 		m_army = it->second;
 	setup_temp_army();
@@ -220,7 +220,7 @@ void t_army_dialog::select_army(t_army* army)
 
 	t_adventure_map* map = m_frame->get_map();
 
-	if (m_main_army != 0 && m_main_army->get_owner_number() == map->get_local_player_number())
+	if (m_main_army != NULL && m_main_army->get_owner_number() == map->get_local_player_number())
 		m_frame->select_army(m_main_army);
 	check_for_allied_and_graveyard();
 	m_creature_window->select_leader();
@@ -233,7 +233,7 @@ void t_army_dialog::validate_graveyard_drag_drop(
 {
 	t_drag_creature* drag = dynamic_cast<t_drag_creature*>(data.object);
 
-	if (drag != 0)
+	if (drag != NULL)
 	{
 		t_creature_array_window* window; // of the army that lives
 		t_creature_array_window* grave_window;
@@ -291,8 +291,8 @@ void t_army_dialog::validate_allied_graveyard_drag_drop(
 VA(0x00529800, 0x289)
 void t_army_dialog::check_for_allied_and_graveyard()
 {
-	bool has_graveyard = (m_main_army.get() != 0 && m_main_army->is_graveyard())
-	                  || (m_army != 0 && m_army->is_graveyard());
+	bool has_graveyard = (m_main_army.get() != NULL && m_main_army->is_graveyard())
+	                  || (m_army != NULL && m_army->is_graveyard());
 
 	if (check_for_allied())
 	{
@@ -351,15 +351,15 @@ void t_army_dialog::drop_graveyard_artifacts()
 {
 	t_player* player = &m_frame->get_map()->get_local_player();
 
-	if (m_main_army.get() != 0 && m_main_army->is_graveyard())
+	if (m_main_army.get() != NULL && m_main_army->is_graveyard())
 		t_adv_artifact_pile::drop_graveyard_artifacts(*m_main_army, player);
-	if (m_army != 0 && m_army->is_graveyard())
+	if (m_army != NULL && m_army->is_graveyard())
 		t_adv_artifact_pile::drop_graveyard_artifacts(*m_army, player);
 	for (t_army_map::iterator it = m_other_armies.begin(); it != m_other_armies.end(); it++)
 	{
-		if (it->first.get() != 0 && it->first->is_graveyard())
+		if (it->first.get() != NULL && it->first->is_graveyard())
 			t_adv_artifact_pile::drop_graveyard_artifacts(*it->first, player);
-		if (it->second.get() != 0 && it->second->is_graveyard())
+		if (it->second.get() != NULL && it->second->is_graveyard())
 			t_adv_artifact_pile::drop_graveyard_artifacts(*it->second, player);
 	}
 }
@@ -370,7 +370,7 @@ void t_army_dialog::on_close()
 	t_flag_guard guard(m_is_closing);
 
 	t_army_dialog_base::on_close();
-	if (m_frame != 0)
+	if (m_frame != NULL)
 	{
 		drop_graveyard_artifacts();
 		m_frame->update();
@@ -385,11 +385,11 @@ void t_army_dialog::trigger_events()
 
 	for (it = m_other_armies.begin(); it != m_other_armies.end(); it++)
 	{
-		if (it->first.get() != 0)
+		if (it->first.get() != NULL)
 			it->first->trigger_events();
 		if (map->is_game_over())
 			return;
-		if (it->second.get() != 0)
+		if (it->second.get() != NULL)
 			it->second->trigger_events();
 		if (map->is_game_over())
 			return;
@@ -415,7 +415,7 @@ void t_army_dialog::on_armies_changed()
 {
 	if (!is_open() || m_is_closing || m_is_closing_creature_windows)
 		return;
-	if (m_main_army != 0 && m_main_army->is_on_map() && m_main_army->get_information_level() >= k_mastery_grandmaster)
+	if (m_main_army != NULL && m_main_army->is_on_map() && m_main_army->get_information_level() >= k_mastery_grandmaster)
 	{
 		t_army_dialog_base::on_armies_changed();
 		m_army_list->update();

@@ -90,7 +90,7 @@ t_cloud_animation* start_cloud_animation(t_combat_creature* creature, t_battlefi
 
 	position -= t_map_point_2d(half_size, half_size);
 	if (battlefield.off_map(*actor, get_cell(position)))
-		return 0;
+		return NULL;
 	battlefield.place_object(actor, position);
 
 	t_cloud_animation* animation = new t_cloud_animation(battlefield, *actor);

@@ -74,7 +74,7 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 		hero = m_heroes[i];
 		toggle_button = new t_toggle_button(portrait_rect.top_left() + display_origin, this, true);
 		create_creature_button(toggle_button, m_portrait_bitmaps.get(), hero->get_portrait(portrait_rect.height(), false), "",
-		                       false, 0);
+		                       false, NULL);
 		if (i == 0)
 			toggle_button->set_pressed(true);
 		handler = add_2nd_argument(bound_handler(*this, &t_dialog_adv_spell_target::select_hero), hero);

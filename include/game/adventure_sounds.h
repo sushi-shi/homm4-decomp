@@ -124,7 +124,7 @@ t_cached_ptr<t_sound> get_adventure_sound(t_adventure_sound_type type);
 t_cached_ptr<t_sound> get_adventure_sound(t_qualified_adv_object_type const& type);
 t_cached_ptr<t_sound> get_dialog_sound(t_dialog_sound_type type);
 void                  handle_adventure_sound_minimization(bool minimized);
-// Returns 0 if the object plays a sound already, or if the game cannot play this one.
+// Returns NULL if the object plays a sound already, or if the game cannot play this one.
 t_counted_ptr<t_managed_sound> play_adventure_sound(t_adventure_object const& owner, t_cached_ptr<t_sound> sound,
                                                     t_level_map_point_2d const& position, int volume, bool fade_in);
 // Ends the sound that the object plays as long as it is near.

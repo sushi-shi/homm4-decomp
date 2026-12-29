@@ -51,7 +51,7 @@ protected:
 	// t_dialog_booty, which has both as such pointers.
 	struct t_item
 	{
-		t_army*                                    army; // 0 for an empty ring
+		t_army*                                    army; // NULL for an empty ring
 		t_button*                                  button;
 		t_counted_ptr<t_window>                    background; // of an empty ring
 		t_counted_ptr<t_bitmap_layer_window>       highlight;
@@ -86,7 +86,7 @@ protected:
 	int                          m_selected;      // -1 for none
 	t_handler_1<t_army*>         m_select_handler;
 	t_handler_1<t_army*>         m_double_click_handler;
-	t_counted_ptr<t_scrollbar>   m_scrollbar; // 0 if there is none
+	t_counted_ptr<t_scrollbar>   m_scrollbar; // NULL if there is none
 }; // SIZE(t_army_list_window, 0x100)
 
 inline int t_army_list_window::get_num_rings()

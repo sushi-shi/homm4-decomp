@@ -39,8 +39,8 @@ t_adventure_event_mover::t_adventure_event_mover(t_army* army, t_adventure_path 
 VA(0x0049ade0, 0x28)
 void t_adventure_event_mover::cancel_event()
 {
-	if (m_mover != 0)
-		m_mover = 0;
+	if (m_mover != NULL)
+		m_mover = NULL;
 }
 
 VA(0x0049ae10, 0xcd)
@@ -49,7 +49,7 @@ void t_adventure_event_mover::execute_event(t_adventure_map* map, t_saved_game_h
 	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
 	t_army*             army = dynamic_cast<t_army*>(object);
 
-	if (army == 0)
+	if (army == NULL)
 		return;
 	army->set_path(m_path);
 	m_mover = new t_replay_mover(map->get_map_window(), army, m_path, m_only_today);
@@ -61,7 +61,7 @@ void t_adventure_event_mover::undo_event(t_adventure_map* map, t_saved_game_head
 	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
 	t_army*             army = dynamic_cast<t_army*>(object);
 
-	if (army == 0)
+	if (army == NULL)
 		return;
 	army->teleport(m_start);
 }
@@ -94,7 +94,7 @@ void t_adventure_event_mover::preprocess_path(t_adventure_path const& path, t_le
 
 void t_adventure_event_mover::mover_finish()
 {
-	m_mover = 0;
+	m_mover = NULL;
 	m_end_time = get_time();
 }
 
@@ -103,9 +103,9 @@ void t_adventure_event_mover::update()
 {
 	if (m_is_finished)
 		return;
-	if (m_mover != 0 && m_mover->is_done() == true)
+	if (m_mover != NULL && m_mover->is_done() == true)
 		mover_finish();
-	if (m_end_time < get_time() && m_mover == 0)
+	if (m_end_time < get_time() && m_mover == NULL)
 		finished();
 }
 
@@ -152,13 +152,13 @@ bool t_adventure_event_mover::write(std::streambuf& stream)
 VA(0x0049b3c0, 0x22)
 void t_adventure_event_mover::pause()
 {
-	if (m_mover.get() != 0)
+	if (m_mover.get() != NULL)
 		m_mover->pause();
 }
 
 VA(0x0049b3f0, 0x22)
 void t_adventure_event_mover::resume()
 {
-	if (m_mover.get() != 0)
+	if (m_mover.get() != NULL)
 		m_mover->unpause();
 }

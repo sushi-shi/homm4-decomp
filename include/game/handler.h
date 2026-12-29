@@ -93,7 +93,7 @@ public:
 	// Does nothing without a handler.
 	void operator()() const
 	{
-		if (m_handler != 0)
+		if (m_handler != NULL)
 			(*m_handler)();
 	}
 	operator t_handler_base*() const
@@ -120,7 +120,7 @@ public:
 	// Does nothing without a handler.
 	void operator()(t_arg_1 arg_1) const
 	{
-		if (m_handler != 0)
+		if (m_handler != NULL)
 			(*m_handler)(arg_1);
 	}
 	operator t_handler_base_1<t_arg_1>*() const
@@ -151,7 +151,7 @@ public:
 	// Does nothing without a handler.
 	void operator()(t_arg_1 arg_1, t_arg_2 arg_2) const
 	{
-		if (m_handler != 0)
+		if (m_handler != NULL)
 			(*m_handler)(arg_1, arg_2);
 	}
 	operator t_handler_base_2<t_arg_1, t_arg_2>*() const
@@ -178,7 +178,7 @@ public:
 	// Does nothing without a handler.
 	void operator()(t_arg_1 arg_1, t_arg_2 arg_2, t_arg_3 arg_3) const
 	{
-		if (m_handler != 0)
+		if (m_handler != NULL)
 			(*m_handler)(arg_1, arg_2, arg_3);
 	}
 	operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*() const

@@ -30,7 +30,7 @@ VA(0x007e6150, 0x2d)
 void t_popup_window::on_close()
 {
 	release_mouse();
-	m_window_under_mouse = 0;
+	m_window_under_mouse = NULL;
 }
 
 // Whether the children get the events that happen above them.
@@ -47,7 +47,7 @@ void t_popup_window::pass_event(t_event_handler handler, t_mouse_event const& ev
 
 	t_counted_ptr<t_window> window = get_child(event.point, false);
 
-	if (window == 0)
+	if (window == NULL)
 	{
 		window = get_modal_window();
 
@@ -60,7 +60,7 @@ void t_popup_window::pass_event(t_event_handler handler, t_mouse_event const& ev
 		close();
 		window = get_mouse_window(event.screen_point);
 	}
-	if (window != 0 && (children_handle_mouse() || always_passes))
+	if (window != NULL && (children_handle_mouse() || always_passes))
 	{
 		t_mouse_event window_event = event;
 
@@ -98,7 +98,7 @@ void t_popup_window::mouse_move(t_mouse_event const& event)
 
 	t_counted_ptr<t_window> window = get_child(event.point, false);
 
-	if (window == 0)
+	if (window == NULL)
 	{
 		window = get_modal_window();
 
@@ -106,7 +106,7 @@ void t_popup_window::mouse_move(t_mouse_event const& event)
 
 		window = window->get_child(point, false);
 	}
-	if (window != m_window_under_mouse && m_window_under_mouse != 0)
+	if (window != m_window_under_mouse && m_window_under_mouse != NULL)
 	{
 		t_mouse_event window_event = event;
 
@@ -114,7 +114,7 @@ void t_popup_window::mouse_move(t_mouse_event const& event)
 		m_window_under_mouse->mouse_leaving(m_window_under_mouse, window, window_event);
 	}
 	m_window_under_mouse = window;
-	if (window != 0)
+	if (window != NULL)
 	{
 		t_mouse_event window_event = event;
 

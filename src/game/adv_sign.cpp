@@ -37,10 +37,10 @@ VA(0x0046db80, 0x230)
 void t_adv_sign::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                   t_adventure_frame* frame)
 {
-	if (army->get_owner() == 0 || army->get_owner()->is_computer())
+	if (army->get_owner() == NULL || army->get_owner()->is_computer())
 		return;
 
-	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 	m_was_read[army->get_owner_number()] = true;
 	dialog->set_text(m_text, k_justify_left);

@@ -70,7 +70,7 @@ t_bitmap_group_cache& get_cache(t_scenario_cut_scene_image_id id)
 {
 	static t_owned_ptr<t_bitmap_group_cache> caches[k_scenario_cut_scene_image_count];
 
-	if (caches[id].get() == 0)
+	if (caches[id].get() == NULL)
 	{
 		std::string name;
 
@@ -90,8 +90,8 @@ t_scenario_dialog::t_scenario_dialog(t_window* parent, t_counted_ptr<t_campaign_
 	  m_guards_can_move(true), m_scenario(scenario), m_parent_window(parent), m_is_pause_pressed(false),
 	  m_is_paused(false), m_is_prologue(is_prologue)
 {
-	m_voice_text = 0;
-	m_voice_over = 0;
+	m_voice_text = NULL;
+	m_voice_over = NULL;
 	initialize();
 }
 
@@ -102,14 +102,14 @@ void t_scenario_dialog::set_difficulty(t_difficulty difficulty)
 	m_difficulty_icon->set_help_balloon_text(k_difficult_balloon_help[difficulty]);
 	m_difficulty_icon->set_right_click_text(k_difficulty_help[difficulty]);
 	m_difficulty_text->set_text(k_difficult_balloon_help[difficulty]);
-	if (m_difficulty_left_button.get() != 0)
+	if (m_difficulty_left_button.get() != NULL)
 	{
 		if (m_difficulty == k_difficulty_novice)
 			m_difficulty_left_button->enable(false);
 		else
 			m_difficulty_left_button->enable(true);
 	}
-	if (m_difficulty_right_button.get() != 0)
+	if (m_difficulty_right_button.get() != NULL)
 	{
 		if (m_difficulty == k_difficulty_champion)
 			m_difficulty_right_button->enable(false);
@@ -128,8 +128,8 @@ t_toggle_button* t_scenario_dialog::add_tab(char const* name, std::string const&
 	t_help_block const&   help = get_help_block("campaign");
 	t_bitmap_layer const* layer = m_bitmaps->find((base_name + "_pressed").c_str());
 
-	if (layer == 0)
-		return 0;
+	if (layer == NULL)
+		return NULL;
 	rect = layer->get_rect();
 	origin = rect.top_left();
 	rect -= origin;
@@ -161,7 +161,7 @@ void t_scenario_dialog::add_tab(char const* name, std::string const& text, std::
 {
 	t_toggle_button* button = add_tab(name, text, help_name, pressed);
 
-	if (button == 0)
+	if (button == NULL)
 		return;
 	button->set_click_handler(bound_handler(*this, handler));
 	m_tabs.add(button);
@@ -176,8 +176,8 @@ t_text_window* t_scenario_dialog::add_text(std::string const& text, std::string 
 	t_cached_ptr<t_font>  font;
 	t_bitmap_layer const* layer = m_bitmaps->find(layer_name);
 
-	if (layer == 0)
-		return 0;
+	if (layer == NULL)
+		return NULL;
 	rect = layer->get_rect();
 	if (size_is_height)
 		font = get_font(size);
@@ -186,7 +186,7 @@ t_text_window* t_scenario_dialog::add_text(std::string const& text, std::string 
 
 	t_window* text_parent;
 
-	if (parent == 0)
+	if (parent == NULL)
 		text_parent = this;
 	else
 		text_parent = parent;
@@ -424,7 +424,7 @@ void t_scenario_dialog::initialize()
 {
 	t_map_header const& map_header = m_header->get_map_header(m_scenario); // Dead in retail (never read)
 
-	if (m_scenario > 0 && m_map != 0)
+	if (m_scenario > 0 && m_map != NULL)
 		m_difficulty = m_map->get_player_difficulty();
 	g_old_music_volume = get_music_volume();
 
@@ -436,7 +436,7 @@ void t_scenario_dialog::initialize()
 	set_music_volume(minimum(volume, g_old_music_volume));
 	play_music(k_main_menu_music);
 	init_voice_over();
-	assert(m_header != 0);
+	assert(m_header != NULL);
 	if (m_is_prologue)
 		m_bitmaps = k_campaign_bitmaps.get();
 	else
@@ -618,7 +618,7 @@ void t_scenario_dialog::play_voice_over_sound()
 
 		t_cached_ptr<t_sound> sound = cache.get();
 
-		if (sound->m_sound.get() != 0)
+		if (sound->m_sound.get() != NULL)
 			m_voice_over = sound->play(0);
 
 		t_abstract_sound* data = sound->m_sound.get();
@@ -749,7 +749,7 @@ void t_multi_scenario_dialog::player_difficulty_left_clicked(t_button* button)
 	if (m_difficulty < k_difficulty_novice)
 		m_difficulty = k_difficulty_novice;
 	set_difficulty(m_difficulty);
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->set_player_difficulty(m_difficulty);
 }
 
@@ -760,7 +760,7 @@ void t_multi_scenario_dialog::player_difficulty_right_clicked(t_button* button)
 	if (m_difficulty >= k_difficulty_count)
 		m_difficulty = k_difficulty_champion;
 	set_difficulty(m_difficulty);
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->set_player_difficulty(m_difficulty);
 }
 

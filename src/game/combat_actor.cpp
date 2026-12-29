@@ -30,7 +30,7 @@ t_combat_actor::t_combat_actor(t_battlefield* battlefield, t_cached_ptr<t_combat
                                t_combat_actor_action_id action, t_direction direction)
 	: t_abstract_combat_object(battlefield), m_model(model)
 {
-	assert(m_model.get() != 0);
+	assert(m_model.get() != NULL);
 	m_current_action = action;
 	m_current_direction = direction;
 	initialize();
@@ -62,7 +62,7 @@ VA(0x005d5440, 0x7f)
 void t_combat_actor::draw_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
                              t_screen_point const& position) const
 {
-	if (m_adjusted_frame.get() != 0)
+	if (m_adjusted_frame.get() != NULL)
 		m_model->draw_to(m_adjusted_frame.get(), source, bitmap, position + m_adjusted_frame_offset, get_alpha());
 	else
 		m_model->draw_to(m_current_action, m_current_direction, m_current_frame, source, bitmap, position, get_alpha());
@@ -72,7 +72,7 @@ VA(0x005d54c0, 0x75)
 void t_combat_actor::draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
                              t_screen_point const& position) const
 {
-	if (m_adjusted_frame.get() != 0)
+	if (m_adjusted_frame.get() != NULL)
 		m_model->draw_to(m_adjusted_frame.get(), bitmap, position + m_adjusted_frame_offset, get_alpha());
 	else
 		m_model->draw_to(m_current_action, m_current_direction, m_current_frame, bitmap, position, get_alpha());

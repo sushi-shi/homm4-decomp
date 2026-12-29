@@ -140,7 +140,7 @@ namespace
 		bool                                 m_is_finished;  // the half that was filled last holds only silence
 		int                                  m_last_position; // where the sound ends in the buffer
 		unsigned long                        m_fade_time;
-		IDirectSoundNotify*                  m_notify;       // always 0
+		IDirectSoundNotify*                  m_notify;       // always NULL
 		int                                  m_half_size;
 		bool                                 m_is_streamed;
 		int                                  m_half_size_percent; // Dead in retail (never read)
@@ -157,27 +157,27 @@ t_direct_sound_wrapper_base::~t_direct_sound_wrapper_base()
 
 IDirectSound* const t_direct_sound_wrapper_base::get_directsound_ptr()
 {
-	return 0;
+	return NULL;
 }
 
 _DIG_DRIVER* const t_direct_sound_wrapper_base::get_miles_digitial_driver()
 {
-	return 0;
+	return NULL;
 }
 
 VA(0x0085b160, 0x148)
 t_direct_sound_object::t_direct_sound_object()
 {
 	m_is_initialized = false;
-	m_primary_buffer = 0;
+	m_primary_buffer = NULL;
 	m_is_shut_down = false;
-	m_direct_sound = 0;
+	m_direct_sound = NULL;
 
-	HRESULT result = DirectSoundCreate(0, &m_direct_sound, 0);
+	HRESULT result = DirectSoundCreate(NULL, &m_direct_sound, NULL);
 
-	if (result != DS_OK || m_direct_sound == 0)
+	if (result != DS_OK || m_direct_sound == NULL)
 	{
-		m_direct_sound = 0;
+		m_direct_sound = NULL;
 		return;
 	}
 	m_direct_sound->SetCooperativeLevel(t_operating_system_interface::get_game_windows_handle(), DSSCL_PRIORITY);
@@ -187,7 +187,7 @@ t_direct_sound_object::t_direct_sound_object()
 	memset(&buffer_description, 0, sizeof(buffer_description));
 	buffer_description.dwSize = sizeof(buffer_description);
 	buffer_description.dwFlags = DSBCAPS_PRIMARYBUFFER;
-	m_direct_sound->CreateSoundBuffer(&buffer_description, &m_primary_buffer, 0);
+	m_direct_sound->CreateSoundBuffer(&buffer_description, &m_primary_buffer, NULL);
 
 	WAVEFORMATEX format;
 
@@ -208,10 +208,10 @@ t_direct_sound_object::~t_direct_sound_object()
 	stop_sounds();
 	m_thread.stop(true);
 	t_mp3_stream::shutdown_asi_interface();
-	if (m_direct_sound != 0 && m_is_initialized)
+	if (m_direct_sound != NULL && m_is_initialized)
 	{
 		m_direct_sound->Release();
-		m_direct_sound = 0;
+		m_direct_sound = NULL;
 	}
 }
 
@@ -282,15 +282,15 @@ IDirectSoundBuffer* t_direct_sound_object::create_buffer(WAVEFORMATEX* format, i
 	DSBUFFERDESC        description;
 	IDirectSoundBuffer* buffer;
 
-	assert(m_direct_sound != 0);
+	assert(m_direct_sound != NULL);
 	memset(&description, 0, sizeof(description));
 	description.dwSize = sizeof(description);
 	description.dwFlags = DSBCAPS_STATIC | DSBCAPS_CTRLPAN | DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLPOSITIONNOTIFY
 	                    | DSBCAPS_GLOBALFOCUS | DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_LOCDEFER;
 	description.dwBufferBytes = size;
 	description.lpwfxFormat = format;
-	if (FAILED(m_direct_sound->CreateSoundBuffer(&description, &buffer, 0)))
-		return 0;
+	if (FAILED(m_direct_sound->CreateSoundBuffer(&description, &buffer, NULL)))
+		return NULL;
 	return buffer;
 }
 
@@ -403,7 +403,7 @@ namespace
 		: t_playing_sound(sound)
 	{
 		m_direct_sound = &get_direct_sound();
-		assert(m_direct_sound.get() != 0);
+		assert(m_direct_sound.get() != NULL);
 		m_is_streamed = true;
 		m_is_finished = false;
 		m_buffer_size = m_sound.m_sound->get_samples_per_second() * m_sound.m_sound->get_channels()
@@ -417,8 +417,8 @@ namespace
 		m_half_size_percent = m_half_size * 0.01;
 		m_bytes_left = m_sound.m_sound->get_size();
 		m_volume = m_target_volume = DSBVOLUME_MIN;
-		m_notify = 0;
-		m_buffer = 0;
+		m_notify = NULL;
+		m_buffer = NULL;
 		m_state = k_play_state_none;
 		m_type = 0;
 	}
@@ -431,9 +431,9 @@ namespace
 
 		t_data_locker locker(get_direct_sound().get_data_lock());
 
-		if (m_notify != 0)
+		if (m_notify != NULL)
 			m_notify->Release();
-		if (m_buffer != 0)
+		if (m_buffer != NULL)
 			m_buffer->Release();
 	}
 
@@ -445,10 +445,10 @@ namespace
 
 		t_data_locker locker(get_direct_sound().get_data_lock());
 
-		if (m_buffer != 0)
+		if (m_buffer != NULL)
 			return;
 
-		m_buffer = 0;
+		m_buffer = NULL;
 		m_state = k_play_state_none;
 
 		WAVEFORMATEX format;
@@ -462,7 +462,7 @@ namespace
 		format.nAvgBytesPerSec = format.nBlockAlign * format.nSamplesPerSec;
 		m_last_position = m_bytes_left % m_buffer_size;
 		m_buffer = get_direct_sound().create_buffer(&format, m_buffer_size, m_is_streamed);
-		assert(m_buffer != 0);
+		assert(m_buffer != NULL);
 		if (m_is_streamed)
 			fill_first_half();
 		else
@@ -476,15 +476,15 @@ namespace
 
 		t_data_locker locker(get_direct_sound().get_data_lock());
 
-		if (m_notify != 0)
+		if (m_notify != NULL)
 		{
 			m_notify->Release();
-			m_notify = 0;
+			m_notify = NULL;
 		}
-		if (m_buffer != 0)
+		if (m_buffer != NULL)
 		{
 			m_buffer->Release();
-			m_buffer = 0;
+			m_buffer = NULL;
 		}
 		m_sync_list.clear();
 	}
@@ -624,9 +624,9 @@ namespace
 				m_volume = DSBVOLUME_MIN;
 			else
 				m_volume = volume;
-			if (m_buffer == 0)
+			if (m_buffer == NULL)
 				create_buffer();
-			assert(m_buffer != 0);
+			assert(m_buffer != NULL);
 			assert(m_volume >= DSBVOLUME_MIN && m_volume <= DSBVOLUME_MAX);
 			m_buffer->SetVolume(m_volume);
 
@@ -643,7 +643,7 @@ namespace
 	VA(0x0085c640, 0x2a6)
 	void t_sound_player::stop(bool release)
 	{
-		if (m_buffer == 0)
+		if (m_buffer == NULL)
 			return;
 
 		t_data_locker locker(get_direct_sound().get_data_lock());
@@ -796,8 +796,8 @@ namespace
 VA(0x0085cff0, 0x18e)
 t_counted_ptr<t_playing_sound> t_sound::play(int volume, bool loop, bool fade_in) const
 {
-	if (m_sound.get() == 0 || get_direct_sound().get_directsound_ptr() == 0)
-		return 0;
+	if (m_sound.get() == NULL || get_direct_sound().get_directsound_ptr() == NULL)
+		return NULL;
 
 	t_counted_ptr<t_sound_player> player = new t_sound_player(m_sound.get());
 

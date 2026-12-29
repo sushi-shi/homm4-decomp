@@ -350,7 +350,7 @@ bool t_abstract_combat_creature::has_artifact_immunity(t_spell spell, std::strin
 		immunity = m_influence_immunities.find(spell);
 	if (immunity == m_influence_immunities.end())
 		return false;
-	if (artifact_name != 0)
+	if (artifact_name != NULL)
 		*artifact_name = immunity->second.artifact_name;
 	return true;
 }
@@ -384,9 +384,9 @@ int t_abstract_combat_creature::modify_spell_damage(t_abstract_combat_creature c
 {
 	int resistance;
 
-	if (caster != 0 && caster->has_ability(k_ability_ignore_magic_resistance))
+	if (caster != NULL && caster->has_ability(k_ability_ignore_magic_resistance))
 		resistance = 0;
-	else if (caster != 0 && caster->has_ability(k_ability_ignore_wards))
+	else if (caster != NULL && caster->has_ability(k_ability_ignore_wards))
 		resistance = get_magic_resistance(k_spell_none);
 	else
 		resistance = get_magic_resistance(spell);
@@ -413,7 +413,7 @@ void t_abstract_combat_creature::record_losses(t_creature_array* losses) const
 	t_counted_ptr<t_creature_stack> stack = get_creature_stack();
 	t_creature_array&               army = losses[m_belongs_to_defender];
 
-	if (get_hero() != 0)
+	if (get_hero() != NULL)
 		army.add(stack, -1);
 	else
 		army.add(get_creature_type(), count);
@@ -436,7 +436,7 @@ void t_abstract_combat_creature::update_original_army(t_creature_array** armies)
 VA(0x0040d1d0, 0x3b)
 void t_abstract_combat_creature::redistribute_artifacts(t_creature_array** armies, t_artifact_list& artifacts)
 {
-	if (is_summoned() || m_number > 0 || get_hero() != 0)
+	if (is_summoned() || m_number > 0 || get_hero() != NULL)
 		return;
 
 	t_creature_array* army = armies[m_belongs_to_defender];
@@ -451,7 +451,7 @@ void t_abstract_combat_creature::do_update_original_army(t_creature_array** armi
 	int               number = army[m_original_place].get_number();
 	t_hero*           hero = army[m_original_place].get_hero();
 
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		hero->set_wounds(get_wounds());
 		hero->set_spell_points(get_spell_points());
@@ -459,7 +459,7 @@ void t_abstract_combat_creature::do_update_original_army(t_creature_array** armi
 	}
 	if (m_number >= number)
 		return;
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		hero->set_dead(true);
 		hero->set_wounds(hero->get_hit_points());

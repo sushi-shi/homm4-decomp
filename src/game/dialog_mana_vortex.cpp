@@ -44,8 +44,8 @@ t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* seco
 	m_bitmaps = k_mana_vortex_bitmaps.get();
 	layer = m_bitmaps->find("background");
 	window = new t_bitmap_layer_window(layer, origin, this);
-	assert(army != 0);
-	if (second_army != 0)
+	assert(army != NULL);
+	if (second_army != NULL)
 	{
 		layer = m_bitmaps->find("double_ring_background");
 		new t_bitmap_layer_window(layer, origin, this);
@@ -120,7 +120,7 @@ t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* seco
 	init(rect);
 
 	// At first the hero who gains the most is selected.
-	t_creature_array_window* best_window = 0;
+	t_creature_array_window* best_window = NULL;
 	int                      best_slot;
 	int                      best_gain = std::numeric_limits<int>::min();
 
@@ -139,7 +139,7 @@ t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* seco
 				best_window = m_army_window;
 			}
 		}
-		if (second_army != 0)
+		if (second_army != NULL)
 		{
 			t_hero* hero = (*second_army)[i].get_hero();
 
@@ -156,33 +156,33 @@ t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* seco
 			}
 		}
 	}
-	assert(best_window != 0);
-	if (best_window != 0)
+	assert(best_window != NULL);
+	if (best_window != NULL)
 		best_window->select_creature(best_slot);
 }
 
 VA(0x006c31b0, 0x167)
 void t_dialog_mana_vortex::close_click(t_button* button)
 {
-	t_hero* hero = 0;
+	t_hero* hero = NULL;
 	int     slot = m_army_window->get_selected_slot();
 
 	if (slot >= 0)
 		hero = (*m_army_window->get_army())[slot].get_hero();
-	if (m_second_army_window != 0 && hero == 0)
+	if (m_second_army_window != NULL && hero == NULL)
 	{
 		slot = m_second_army_window->get_selected_slot();
 		if (slot >= 0)
 			hero = (*m_second_army_window->get_army())[slot].get_hero();
 	}
-	if (hero == 0)
+	if (hero == NULL)
 	{
 		m_modal_result = 0;
 		close();
 		return;
 	}
 
-	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 	int                           maximum = hero->get_maximum_spell_points();
 	int                           gain = maximum * 2 - hero->get_spell_points();
 
@@ -209,7 +209,7 @@ void t_dialog_mana_vortex::cancel_click(t_button* button)
 void t_dialog_mana_vortex::close_dialog()
 {
 	if (is_open())
-		cancel_click(0);
+		cancel_click(NULL);
 }
 
 DATA_AT(0x00ab9390)
@@ -227,7 +227,7 @@ void t_dialog_mana_vortex::hero_selection_change(t_creature_array_window* window
 	t_creature_array* army = window->get_army();
 	t_hero*           hero = (*army)[slot].get_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 	{
 		m_gain_window->set_text("");
 		return;

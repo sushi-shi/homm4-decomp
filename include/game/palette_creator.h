@@ -46,7 +46,7 @@ protected:
 		k_table_size = 256
 	};
 
-	t_color_count* find(t_pixel_24 const& color, bool add); // 0 if it is not there and not added
+	t_color_count* find(t_pixel_24 const& color, bool add); // NULL if it is not there and not added
 	void           set_reserved_colors(int count);
 
 	std::vector<t_counted_ptr<t_color_count> > m_table[k_table_size]; // by hash, sorted by color

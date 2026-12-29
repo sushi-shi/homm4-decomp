@@ -55,8 +55,8 @@ VA(0x007a32f0, 0x1fe)
 t_morale_icon_window::t_morale_icon_window(t_screen_rect const& rect, t_window* parent)
 	: t_morale_icon_display(rect, parent, 0)
 {
-	m_creature = 0;
-	m_army = 0;
+	m_creature = NULL;
+	m_army = NULL;
 }
 
 VA(0x007a35b0, 0x43)
@@ -72,7 +72,7 @@ void t_morale_icon_window::set_creature(t_creature_stack const* creature, t_crea
 VA(0x007a3600, 0x27)
 void t_morale_icon_window::update()
 {
-	if (m_creature == 0 || m_army == 0)
+	if (m_creature == NULL || m_army == NULL)
 		return;
 	set_value(m_creature->get_morale(*m_army));
 }

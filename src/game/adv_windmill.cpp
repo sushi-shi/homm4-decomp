@@ -102,7 +102,7 @@ void t_adv_windmill::activate_trigger(t_army* army, t_adv_map_point const& point
 		}
 		set_owner(army->get_owner_number());
 	}
-	if (army->get_owner() == 0)
+	if (army->get_owner() == NULL)
 	{
 		if (army->is_local_human())
 			play_music(music);
@@ -114,7 +114,7 @@ void t_adv_windmill::activate_trigger(t_army* army, t_adv_map_point const& point
 	{
 		std::string                   text;
 		std::string                   title; // Dead in retail (never used)
-		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 		if (m_days_left == 0)
 		{

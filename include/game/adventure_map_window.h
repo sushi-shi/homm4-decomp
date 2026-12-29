@@ -66,7 +66,7 @@ public:
 	void                   clear_spell_targeter();
 	bool                   enemy_is_moving() const
 	{
-		return m_enemy_army != 0;
+		return m_enemy_army != NULL;
 	}
 	t_bitmap_cursor const& get_activate_cursor() const
 	{

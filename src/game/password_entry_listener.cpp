@@ -58,7 +58,7 @@ bool t_password_entry_listener::wait_for_passwords()
 {
 	if (!is_finished())
 	{
-		m_dialog = new t_basic_dialog(0);
+		m_dialog = new t_basic_dialog(NULL);
 		m_dialog->set_text(k_waiting_for_remote_player);
 		m_dialog->add_cancel_button();
 		m_dialog->open();
@@ -102,7 +102,7 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 				if (entry->second.player->get_network_id() == player_id)
 				{
 					m_entries.erase(entry);
-					if (is_finished() && m_dialog != 0 && m_dialog->is_open())
+					if (is_finished() && m_dialog != NULL && m_dialog->is_open())
 						m_dialog->close();
 					break;
 				}
@@ -123,7 +123,7 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 			else
 				entry->second.player->clear_password();
 			entry->second.is_done = true;
-			if (is_finished() && m_dialog != 0 && m_dialog->is_open())
+			if (is_finished() && m_dialog != NULL && m_dialog->is_open())
 				m_dialog->close();
 			return true;
 		}
@@ -131,7 +131,7 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 	catch (...)
 	{
 		m_is_cancelled = true;
-		if (m_dialog != 0 && m_dialog->is_open())
+		if (m_dialog != NULL && m_dialog->is_open())
 			m_dialog->close();
 	}
 	return false;

@@ -31,7 +31,7 @@ t_button_cache g_max_button("button.max");
 VA(0x007f5b00, 0x1ce)
 t_recruit_dialog::t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, int available,
                                    t_material_array const& funds, int cost)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0), t_adventure_frame_listener(frame)
+	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), NULL), t_adventure_frame_listener(frame)
 {
 	initialize(type, available, funds, k_bitmaps.get(), cost);
 }
@@ -39,7 +39,7 @@ t_recruit_dialog::t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t
 VA(0x007f5cf0, 0x222)
 t_recruit_dialog::t_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_type type, int available,
                                    t_material_array const& funds, t_cached_ptr<t_bitmap_group> bitmaps, int cost)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0), t_adventure_frame_listener(frame)
+	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), NULL), t_adventure_frame_listener(frame)
 {
 	initialize(type, available, funds, bitmaps, cost);
 }
@@ -513,5 +513,5 @@ VA(0x007fafd0, 0x1c)
 void t_recruit_dialog::close_dialog()
 {
 	if (is_open())
-		cancel_clicked(0);
+		cancel_clicked(NULL);
 }

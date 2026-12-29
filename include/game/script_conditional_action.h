@@ -14,7 +14,7 @@ public:
 
 	t_abstract_script_boolean_expression const& get_condition() const
 	{
-		assert(m_condition_ptr.get() != 0);
+		assert(m_condition_ptr.get() != NULL);
 		return *m_condition_ptr;
 	}
 

@@ -377,8 +377,8 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 		t_hero_keyword_replacer         replacer;
 		t_counted_ptr<t_combat_context> context;
 
-		context = new t_combat_context_adv_object(army, this, point, 0, 0);
-		if (player != 0 && !player->is_computer())
+		context = new t_combat_context_adv_object(army, this, point, NULL, NULL);
+		if (player != NULL && !player->is_computer())
 		{
 			t_skill_mastery level = get_information_level();
 			bool            approximate = level < k_mastery_advanced;
@@ -388,7 +388,7 @@ void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point
 			if (level >= k_mastery_expert)
 				text += "  " + get_outcome_text(*this);
 
-			t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+			t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 			dialog->set_text(text);
 			dialog->add_creatures(*this, approximate);
@@ -441,7 +441,7 @@ void t_adv_dwelling::visit(t_army* army, t_adventure_frame* frame)
 	t_creature_type          type = get_creature_type();
 	t_creature_traits const& traits = get_traits(type);
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 
 	std::string text;
@@ -557,10 +557,10 @@ void t_adv_dwelling::right_click(t_mouse_event const& event, t_adventure_frame* 
 VA(0x0043eba0, 0x67)
 void t_adv_dwelling::set_owner(int player_number)
 {
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->remove(this);
 	t_owned_scriptable_adv_object::set_owner(player_number);
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->add(this);
 }
 
@@ -570,7 +570,7 @@ void t_adv_dwelling::initialize(t_adventure_map& map)
 	t_owned_scriptable_adv_object::initialize(map);
 	if (get_owner_number() >= 0)
 		get_owner()->add(this);
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -578,7 +578,7 @@ VA(0x0043ec60, 0x19)
 void t_adv_dwelling::update_state()
 {
 	t_owned_scriptable_adv_object::update_state();
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->record_update_event(this, false);
 }
 
@@ -593,7 +593,7 @@ void t_adv_dwelling::read_postplacement(t_adventure_map& map)
 void t_adv_dwelling::on_event_record_start()
 {
 	t_owned_scriptable_adv_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
 		m_map->cache_adventure_object_state(this);
 }
 

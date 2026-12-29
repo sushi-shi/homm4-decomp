@@ -81,7 +81,7 @@ void t_toggle_button::mouse_move(t_mouse_event const& event)
 		return;
 	if (event.screen_point != get_mouse_screen_position())
 		return;
-	if (get_drag_object() != 0)
+	if (get_drag_object() != NULL)
 		return;
 	m_is_highlighted = true;
 	set_image();

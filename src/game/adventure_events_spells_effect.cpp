@@ -24,7 +24,7 @@ namespace
 
 		t_cached_ptr<t_sound> sound = get_combat_sound(spell);
 
-		if (sound.get() != 0)
+		if (sound.get() != NULL)
 			sound->play(get_sound_volume());
 	}
 }
@@ -56,12 +56,12 @@ void t_adventure_event_spells_effect::execute_event(t_adventure_map* map, t_save
 {
 	t_adventure_object* object = map->get_adventure_object_with_gid(m_army_id);
 
-	if (object == 0)
+	if (object == NULL)
 		return;
 
 	t_army* army = dynamic_cast<t_army*>(object);
 
-	if (army == 0)
+	if (army == NULL)
 		return;
 
 	switch (m_effect)

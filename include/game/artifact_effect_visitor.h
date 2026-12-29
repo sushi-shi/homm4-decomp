@@ -29,7 +29,7 @@ class t_artifact_effect_visitor
 public:
 	t_artifact_effect_visitor()
 	{
-		m_artifact = 0;
+		m_artifact = NULL;
 	}
 	virtual ~t_artifact_effect_visitor();
 

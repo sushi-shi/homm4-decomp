@@ -38,7 +38,7 @@ private:
 	t_attack_angle                          m_attack_angle;
 	bool                                    m_is_obstructed; // something that stands in the way has to go first
 	t_map_point_2d                          m_move_target;   // how far the creature can go until then
-	t_counted_ptr<t_abstract_combat_object> m_obstacle;      // that it can destroy itself, or 0
+	t_counted_ptr<t_abstract_combat_object> m_obstacle;      // that it can destroy itself, or NULL
 	t_counted_ptr<t_combat_creature>        m_target;
 	int                                     m_turns;         // until the attack
 	bool                                    m_unreachable;

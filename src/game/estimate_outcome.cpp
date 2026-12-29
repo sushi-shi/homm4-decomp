@@ -73,10 +73,10 @@ std::string get_outcome_text(t_creature_array& defender)
 {
 	t_adventure_map*   map = defender.get_map(); // Dead in retail (never read)
 	t_adventure_frame* frame = defender.get_adventure_frame();
-	t_creature_array*  attacker = 0;
+	t_creature_array*  attacker = NULL;
 
 	attacker = frame->get_selected_creatures();
-	if (attacker == 0)
+	if (attacker == NULL)
 		return "";
 
 	if (same_team(attacker->get_owner(), defender.get_owner()))

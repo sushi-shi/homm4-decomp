@@ -36,7 +36,7 @@ bool read_old_built_in_event(std::streambuf& stream, int script_version, t_ownab
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	event.set_script(script);
 	return true;
@@ -57,7 +57,7 @@ bool read_old_timed_event(std::streambuf& stream, int script_version, t_ownable_
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	event.set_first_occurrence(first_occurrence);
 	event.set_recurrence_interval(recurrence_interval);
@@ -178,7 +178,7 @@ int t_abstract_town::get_magic_dampener_bonus() const
 {
 	t_player* owner = get_owner();
 
-	if (owner != 0)
+	if (owner != NULL)
 		return owner->get_magic_dampener_bonus();
 	return has(k_building_magic_dampener) ? 10 : 0;
 }
@@ -188,7 +188,7 @@ int t_abstract_town::get_nobility_bonus() const
 {
 	t_hero* hero = get_best_nobility_hero();
 
-	if (hero != 0)
+	if (hero != NULL)
 		return hero->get_skill_power(k_skill_nobility);
 	return 0;
 }
@@ -200,7 +200,7 @@ t_hero* t_abstract_town::get_best_nobility_hero() const
 {
 	int                               best_power = 0;
 	int                               best_priority = std::numeric_limits<int>::min();
-	t_hero*                           result = 0;
+	t_hero*                           result = NULL;
 	std::set<t_hero*>::const_iterator i;
 
 	for (i = m_nobility_heroes.begin(); i != m_nobility_heroes.end(); i++)
@@ -273,7 +273,7 @@ bool t_abstract_town::gets_global_grail_effects(t_town_type town_type) const
 
 	t_player* owner = get_owner();
 
-	if (owner != 0 && owner->gets_global_grail_effects(town_type))
+	if (owner != NULL && owner->gets_global_grail_effects(town_type))
 		return true;
 	return false;
 }
@@ -389,7 +389,7 @@ bool t_abstract_town::read_events(std::streambuf& stream, int version)
 
 			t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
 
-			if (script.get() == 0)
+			if (script.get() == NULL)
 				return false;
 			if (is_continuous)
 			{
@@ -709,7 +709,7 @@ void t_abstract_town::set_owner(int player_number)
 
 		t_player* owner = get_owner();
 
-		if (owner != 0)
+		if (owner != NULL)
 			owner->force_garrison_visits();
 	}
 	t_owned_adv_object::set_owner(player_number);

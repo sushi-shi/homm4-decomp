@@ -84,7 +84,7 @@ t_gateway_base const* ai_select_gateway_exit(t_adventure_path const& path, std::
 			break;
 		}
 	}
-	return 0;
+	return NULL;
 }
 
 void receive_gateway_battle(t_adventure_frame* frame, t_network_message* message);

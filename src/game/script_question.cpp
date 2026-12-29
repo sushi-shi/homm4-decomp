@@ -32,7 +32,7 @@ bool t_script_question::write(std::streambuf& stream) const
 VA(0x00832360, 0x3a)
 bool t_script_question::choose_branch(t_script_context_hero const& context) const
 {
-	if (context.adventure_map != 0 && context.adventure_map->get_map_window() != 0)
+	if (context.adventure_map != NULL && context.adventure_map->get_map_window() != NULL)
 		context.adventure_map->get_map_window()->halt_movement();
 	return yes_no_dialog(get_text());
 }
@@ -40,14 +40,14 @@ bool t_script_question::choose_branch(t_script_context_hero const& context) cons
 VA(0x008323a0, 0x3a)
 bool t_script_question::choose_branch(t_script_context_town const& context) const
 {
-	if (context.adventure_map != 0 && context.adventure_map->get_map_window() != 0)
+	if (context.adventure_map != NULL && context.adventure_map->get_map_window() != NULL)
 		context.adventure_map->get_map_window()->halt_movement();
 	return yes_no_dialog(get_text());
 }
 
 bool t_script_question::choose_branch(t_script_context_object const& context) const
 {
-	if (context.adventure_map != 0 && context.adventure_map->get_map_window() != 0)
+	if (context.adventure_map != NULL && context.adventure_map->get_map_window() != NULL)
 		context.adventure_map->get_map_window()->halt_movement();
 	return yes_no_dialog(get_text());
 }
@@ -55,7 +55,7 @@ bool t_script_question::choose_branch(t_script_context_object const& context) co
 VA(0x008323e0, 0x3a)
 bool t_script_question::choose_branch(t_script_context_army const& context) const
 {
-	if (context.adventure_map != 0 && context.adventure_map->get_map_window() != 0)
+	if (context.adventure_map != NULL && context.adventure_map->get_map_window() != NULL)
 		context.adventure_map->get_map_window()->halt_movement();
 	return yes_no_dialog(get_text());
 }
@@ -63,7 +63,7 @@ bool t_script_question::choose_branch(t_script_context_army const& context) cons
 VA(0x00832420, 0x38)
 bool t_script_question::choose_branch(t_script_context_global const& context) const
 {
-	if (context.adventure_map != 0 && context.adventure_map->get_map_window() != 0)
+	if (context.adventure_map != NULL && context.adventure_map->get_map_window() != NULL)
 		context.adventure_map->get_map_window()->halt_movement();
 	return yes_no_dialog(get_text());
 }

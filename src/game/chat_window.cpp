@@ -138,7 +138,7 @@ namespace
 	VA(0x005c99f0, 0x17)
 	void t_custom_text_window::set_scroll_position(int position)
 	{
-		if (m_scrollbar != 0)
+		if (m_scrollbar != NULL)
 			m_scrollbar->set_position(position);
 	}
 }
@@ -244,7 +244,7 @@ void t_chat_window::change_target_click(t_window* window)
 {
 	t_network_peer* peer = get_network_manager()->get_peer();
 
-	if (peer != 0)
+	if (peer != NULL)
 	{
 		peer->lock(true);
 

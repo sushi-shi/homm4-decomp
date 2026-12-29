@@ -73,7 +73,7 @@ protected:
 	void set_hero_list(t_creature_array const& creatures);
 	void spell_click(t_button* button, t_spell spell);
 
-	t_army const*                m_army; // the visiting one, or 0
+	t_army const*                m_army; // the visiting one, or NULL
 	t_cached_ptr<t_bitmap_group> m_background_bitmaps;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	int                          m_page;

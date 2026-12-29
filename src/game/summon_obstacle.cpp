@@ -72,7 +72,7 @@ bool t_summon_obstacle::can_cast_here(t_map_point_2d const& cell, std::string* r
 	}
 	if (iterator == end)
 		return true;
-	if (reason != 0)
+	if (reason != NULL)
 		*reason = replace_spell_keywords(k_text_too_close, *m_caster, m_spell, *iterator);
 	return false;
 }

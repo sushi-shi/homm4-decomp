@@ -26,10 +26,10 @@ namespace
 VA(0x007feda0, 0x1dd)
 t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 {
-	t_counted_ptr<t_os_file> no_file(0);
+	t_counted_ptr<t_os_file> no_file(NULL);
 	t_resource_entry const*  entry = find_resource(name);
 
-	if (entry == 0)
+	if (entry == NULL)
 		return no_file;
 
 	std::string file_name = entry->m_file->get_filename();
@@ -49,7 +49,7 @@ int find_resource_offset(std::string name)
 {
 	t_resource_entry const* entry = find_resource(name);
 
-	if (entry == 0)
+	if (entry == NULL)
 		return -1;
 	return entry->m_offset;
 }
@@ -209,7 +209,7 @@ t_resource_entry const* find_resource(std::string name, t_resource_directory& di
 	std::map<std::string, int, t_string_insensitive_less>::iterator index = directory.m_indices.find(name);
 
 	if (index == directory.m_indices.end())
-		return 0;
+		return NULL;
 	return &directory.m_entries[index->second];
 }
 

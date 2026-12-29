@@ -27,7 +27,7 @@ void t_material_display::init(t_cached_ptr<t_bitmap_group> bitmaps, t_player* pl
 		if (m_visible_materials.test(i))
 		{
 			layer = bitmaps->find(k_material_keyword[i]);
-			if (layer == 0)
+			if (layer == NULL)
 				continue;
 			m_icons[i] = new t_bitmap_layer_window(layer, -origin, parent);
 			set_help(m_icons[i].get(), help, k_material_keyword[i]);
@@ -37,7 +37,7 @@ void t_material_display::init(t_cached_ptr<t_bitmap_group> bitmaps, t_player* pl
 			name = k_material_keyword[i];
 			name += "_number";
 			layer = bitmaps->find(name);
-			if (layer == 0)
+			if (layer == NULL)
 				continue;
 
 			t_screen_rect rect = layer->get_rect() - origin;
@@ -59,9 +59,9 @@ void t_material_display::set_material_visible(t_material material, bool visible)
 	m_visible_materials.set(material, visible);
 	if (m_is_visible)
 	{
-		if (m_icons[material] != 0)
+		if (m_icons[material] != NULL)
 			m_icons[material]->set_visible(visible);
-		if (m_numbers[material] != 0)
+		if (m_numbers[material] != NULL)
 			m_numbers[material]->set_visible(visible);
 	}
 }
@@ -76,9 +76,9 @@ void t_material_display::set_visible(bool visible)
 	{
 		if (!m_visible_materials[i])
 			continue;
-		if (m_icons[i] != 0)
+		if (m_icons[i] != NULL)
 			m_icons[i]->set_visible(m_is_visible);
-		if (m_numbers[i] != 0)
+		if (m_numbers[i] != NULL)
 			m_numbers[i]->set_visible(m_is_visible);
 	}
 }
@@ -94,7 +94,7 @@ void t_material_display::update()
 		{
 			t_text_window* number = m_numbers[i].get();
 
-			if (number == 0)
+			if (number == NULL)
 				continue;
 
 			t_font& font = *number->get_font();

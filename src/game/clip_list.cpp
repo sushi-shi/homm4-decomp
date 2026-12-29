@@ -94,7 +94,7 @@ VA(0x005d1a30, 0xea)
 t_clip_list::~t_clip_list()
 {
 	clear();
-	m_free_rects = 0;
+	m_free_rects = NULL;
 }
 
 VA(0x005d1b20, 0x8c)

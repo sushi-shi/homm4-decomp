@@ -219,7 +219,7 @@ t_mouse_window* t_spell_displacement::mouse_move(t_screen_point const& point, st
 
 	m_battlefield.select_target(target);
 	cursor = m_battlefield.get_blocked_cursor();
-	if (target == 0)
+	if (target == NULL)
 		return cursor;
 	cursor = m_battlefield.get_spell_cannot_cast_cursor();
 	if (::can_cast(*m_caster, m_spell, *target, &help_text))
@@ -239,9 +239,9 @@ bool t_spell_displacement::left_click(t_screen_point const& point)
 {
 	t_combat_creature* target = m_battlefield.creature_hit_test(point);
 
-	if (target == 0)
+	if (target == NULL)
 		return false;
-	if (!::can_cast(*m_caster, m_spell, *target, 0))
+	if (!::can_cast(*m_caster, m_spell, *target, NULL))
 		return false;
 
 	t_map_point_3d position = target->get_footprint_center();

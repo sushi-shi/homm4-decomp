@@ -55,7 +55,7 @@ void t_adventure_event_set_owner::undo_event(t_adventure_map* map, t_saved_game_
 
 void t_adventure_event_set_owner::set_owner(t_adventure_object* object, int player_number)
 {
-	if (object == 0)
+	if (object == NULL)
 		return;
 
 	switch (m_kind)
@@ -64,7 +64,7 @@ void t_adventure_event_set_owner::set_owner(t_adventure_object* object, int play
 		{
 			t_army* army = dynamic_cast<t_army*>(object);
 
-			if (army == 0)
+			if (army == NULL)
 				return;
 			army->set_owner(player_number);
 			break;
@@ -74,7 +74,7 @@ void t_adventure_event_set_owner::set_owner(t_adventure_object* object, int play
 		{
 			t_owned_adv_object* owned_object = dynamic_cast<t_owned_adv_object*>(object);
 
-			if (owned_object == 0)
+			if (owned_object == NULL)
 				return;
 			owned_object->set_owner(player_number);
 			break;

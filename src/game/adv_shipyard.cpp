@@ -67,7 +67,7 @@ void t_adv_shipyard::build_ship(t_town_type type)
 		t_counted_ptr<t_basic_dialog> dialog;
 		bool                          can_build = false;
 
-		dialog = new t_basic_dialog(0);
+		dialog = new t_basic_dialog(NULL);
 		if (!find_new_ship_position(position))
 			text = get_text("full");
 		else
@@ -133,7 +133,7 @@ void t_adv_shipyard::activate_trigger(t_army* army, t_adv_map_point const& point
 
 	t_player* player = army->get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return;
 	build_ship(army->get_creatures().get_leader().get_alignment());
 }

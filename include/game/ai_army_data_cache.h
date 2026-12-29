@@ -18,7 +18,7 @@ class t_ai_army_data_cache : public t_counted_object
 {
 public:
 	t_ai_army_data_cache()
-		: m_bounty(0), m_is_sleeping(false), m_has_target(false), m_has_moved_once(false), m_nearest_town(0),
+		: m_bounty(0), m_is_sleeping(false), m_has_target(false), m_has_moved_once(false), m_nearest_town(NULL),
 		  m_nearest_town_distance(-1), m_unknown_18(false), m_target_move_cost(-1), m_urgent_target(false)
 	{
 	}
@@ -96,7 +96,7 @@ public:
 		m_threats.clear();
 		m_unknown_18 = false;
 		m_urgent_target = false;
-		m_nearest_town = 0;
+		m_nearest_town = NULL;
 		m_nearest_town_distance = std::numeric_limits<int>::max();
 		m_bounty = 0;
 	}

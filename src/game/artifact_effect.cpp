@@ -108,7 +108,7 @@ t_counted_ptr<t_artifact_effect> create_effect(t_artifact_effect_type type)
 		}
 #ifndef NDEBUG
 		for (i = 0; i < k_artifact_effect_type_count; i++)
-			assert(k_create_table[i] != 0);
+			assert(k_create_table[i] != NULL);
 #endif
 	}
 	return k_create_table[type]();

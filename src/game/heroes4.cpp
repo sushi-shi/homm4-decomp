@@ -76,7 +76,7 @@ private:
 };
 
 DATA_AT(0x00abd828)
-static t_gray_window* s_window = 0;
+static t_gray_window* s_window = NULL;
 
 } // namespace
 
@@ -189,7 +189,7 @@ void t_game::initialize()
 
 		size = 390;
 
-		result = RegQueryValueEx(key, "apppath", 0, &type, reinterpret_cast<unsigned char*>(buffer), &size);
+		result = RegQueryValueEx(key, "apppath", NULL, &type, reinterpret_cast<unsigned char*>(buffer), &size);
 
 		RegCloseKey(key);
 		if (result != ERROR_SUCCESS)
@@ -267,7 +267,7 @@ void t_game::initialize()
 
 	t_screen_point desktop_size = get_desktop_size();
 
-	s_window = new t_gray_window(t_screen_rect(0, 0, 1024, 768), 0);
+	s_window = new t_gray_window(t_screen_rect(0, 0, 1024, 768), NULL);
 	m_window = s_window;
 
 	t_mouse_window* cursor = new t_mouse_window(t_screen_point(0, 0));
@@ -351,7 +351,7 @@ void t_game::initialize()
 		bool selects_sound_track = false;
 		int  sound_track = 0;
 
-		if (k_text_cinematic_sound_track.c_str() != 0)
+		if (k_text_cinematic_sound_track.c_str() != NULL)
 		{
 			sound_track = atoi(k_text_cinematic_sound_track.c_str());
 			selects_sound_track = true;

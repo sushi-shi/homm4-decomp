@@ -33,7 +33,7 @@ t_network_message_processor_registration::~t_network_message_processor_registrat
 
 VA(0x007a76e0, 0x121)
 t_network_manager::t_network_manager()
-	: t_idle_processor(0, 20), m_accepts_players(false), m_operation(0), m_handler(0), m_is_connected(false),
+	: t_idle_processor(0, 20), m_accepts_players(false), m_operation(0), m_handler(NULL), m_is_connected(false),
 	  m_host_search_finished(true), m_host_search(0), m_local_player_id(0), m_max_payload(0x1400), m_is_suspended(false)
 {
 }
@@ -48,16 +48,16 @@ VA(0x007a7ae0, 0xbf)
 void t_network_manager::set_accepting_players(bool accepting_players)
 {
 	m_accepts_players = accepting_players;
-	if (!accepting_players && m_peer.get() != 0)
+	if (!accepting_players && m_peer.get() != NULL)
 	{
 		t_owned_ptr<t_network_application_description> description(m_peer->get_session_description());
 
-		if (description.get() == 0)
+		if (description.get() == NULL)
 			return;
 
 		t_network_application_data* data = description->get_application_data();
 
-		if (data != 0)
+		if (data != NULL)
 		{
 			data->is_started = true;
 			m_peer->set_session_description(*description);
@@ -68,15 +68,15 @@ void t_network_manager::set_accepting_players(bool accepting_players)
 VA(0x007a7ba0, 0xb)
 bool t_network_manager::is_active() const
 {
-	return m_peer.get() != 0;
+	return m_peer.get() != NULL;
 }
 
 VA(0x007a7bb0, 0xcc)
 bool t_network_manager::create_peer(t_notification_handler* handler)
 {
-	if (m_peer.get() != 0)
+	if (m_peer.get() != NULL)
 		m_peer.reset();
-	if (handler == 0)
+	if (handler == NULL)
 		m_handler = this;
 	else
 		m_handler = handler;
@@ -99,7 +99,7 @@ VA(0x007a7c80, 0x2d)
 bool t_network_manager::start_host(std::string const& player_name, t_network_application_description const& description,
                                    t_network_address const& address)
 {
-	create_peer(0);
+	create_peer(NULL);
 	m_peer->set_player_name(player_name);
 	return m_peer->host(description, address);
 }
@@ -108,7 +108,7 @@ VA(0x007a7cb0, 0x31)
 bool t_network_manager::start_join(std::string const& player_name, t_network_application_description const& description,
                                    t_network_address const& address)
 {
-	create_peer(0);
+	create_peer(NULL);
 	m_peer->set_player_name(player_name);
 	return m_peer->connect(description, address, &m_operation);
 }
@@ -117,7 +117,7 @@ VA(0x007a7cf0, 0xd7)
 bool t_network_manager::send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
                              bool returns_at_once)
 {
-	if (m_peer.get() == 0)
+	if (m_peer.get() == NULL)
 		return false;
 	return m_peer->send(player_id, message, in_one_piece, returns_at_once);
 }
@@ -125,7 +125,7 @@ bool t_network_manager::send(unsigned long player_id, t_counted_ptr<t_network_me
 VA(0x007a7dd0, 0x22)
 long __stdcall t_network_manager::DirectPlayMessageHandler(void* context, unsigned long message_id, void* message)
 {
-	if (context != 0)
+	if (context != NULL)
 		return static_cast<t_network_manager*>(context)->handle_message(message_id, message);
 	return E_POINTER;
 }
@@ -228,7 +228,7 @@ void t_network_manager::create_player(unsigned long player_id)
 VA(0x007a82e0, 0x104)
 void t_network_manager::destroy_player(unsigned long player_id, unsigned long reason)
 {
-	if (m_peer.get() == 0)
+	if (m_peer.get() == NULL)
 		return;
 	m_peer->remove_player(player_id);
 
@@ -404,14 +404,14 @@ void t_network_manager::disconnect()
 	m_local_player_id = 0;
 	m_accepts_players = false;
 	if (m_handler != this)
-		m_handler = 0;
+		m_handler = NULL;
 	m_peer.reset();
 }
 
 VA(0x007a8e60, 0x8d)
 void t_network_manager::terminate()
 {
-	if (m_peer.get() != 0 && m_peer->cancel_async_operation(m_operation))
+	if (m_peer.get() != NULL && m_peer->cancel_async_operation(m_operation))
 		m_operation = 0;
 	clear_pending_messages();
 	m_processors.clear();
@@ -432,7 +432,7 @@ bool t_network_manager::get_player_name(unsigned long player_id, std::string& re
 VA(0x007a90a0, 0x2e)
 bool t_network_manager::enumerate_hosts(t_network_address const& address)
 {
-	create_peer(0);
+	create_peer(NULL);
 
 	bool result = m_peer->enumerate_hosts(address, &m_operation);
 
@@ -450,7 +450,7 @@ t_network_peer* t_network_manager::get_peer() const
 VA(0x007a90e0, 0xf)
 unsigned long t_network_manager::get_host_player_id() const
 {
-	if (m_peer.get() != 0)
+	if (m_peer.get() != NULL)
 		return m_peer->get_host_player_id();
 	return 0;
 }
@@ -458,7 +458,7 @@ unsigned long t_network_manager::get_host_player_id() const
 VA(0x007a90f0, 0x18a)
 bool t_network_manager::get_local_ip_address(std::string& result) const
 {
-	if (m_peer.get() == 0)
+	if (m_peer.get() == NULL)
 		return false;
 
 	char        name[256];
@@ -469,7 +469,7 @@ bool t_network_manager::get_local_ip_address(std::string& result) const
 	{
 		hostent* host = gethostbyname(name);
 
-		if (host != 0)
+		if (host != NULL)
 			address.sin_addr = *reinterpret_cast<in_addr*>(host->h_addr_list[0]);
 	}
 	if (address.sin_addr.s_addr == 0)
@@ -501,7 +501,7 @@ bool t_network_manager::get_local_ip_address(std::string& result) const
 VA(0x007a9280, 0x14)
 void t_network_manager::kick_player(unsigned long player_id)
 {
-	if (m_peer.get() != 0)
+	if (m_peer.get() != NULL)
 		m_peer->destroy_peer(player_id);
 }
 

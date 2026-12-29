@@ -89,7 +89,7 @@ void t_adv_object_flag::draw_to(int frame_num, t_screen_rect const& rect, t_abst
                                 t_screen_point const& point, int opacity) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	t_screen_point        offset = m_position - m_base_point;
 	t_screen_rect         clip_rect = rect - offset;
@@ -106,7 +106,7 @@ VA(0x0044b360, 0x7a)
 void t_adv_object_flag::draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	m_animation->get_frame(frame_num)->draw_to(bitmap, point + m_position - m_base_point);
 }
@@ -135,7 +135,7 @@ VA(0x0044b470, 0x69)
 t_screen_rect t_adv_object_flag::get_rect(int frame_num) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	return m_animation->get_frame(frame_num)->get_rect() + m_position - m_base_point;
 }
@@ -144,7 +144,7 @@ VA(0x0044b4e0, 0x4c)
 bool t_adv_object_flag::hit_test(int frame_num, t_screen_point const& point) const
 {
 	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
-	assert(m_animation->get_frame(frame_num) != 0);
+	assert(m_animation->get_frame(frame_num) != NULL);
 
 	return m_animation->get_frame(frame_num)->contains(point - m_position + m_base_point);
 }

@@ -21,7 +21,7 @@ void t_owned_adv_object::set_owner(int player_number)
 {
 	if (player_number == m_owner)
 		return;
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->record_set_owner_event(this, player_number);
 
 	int old_owner_number = m_owner;
@@ -53,7 +53,7 @@ bool t_owned_adv_object::read(std::streambuf& stream, t_qualified_adv_object_typ
 VA(0x007d6cc0, 0x63)
 void t_owned_adv_object::initialize(t_adventure_map& map)
 {
-	assert(m_map != 0);
+	assert(m_map != NULL);
 	t_stationary_adventure_object::initialize(map);
 	if (m_initial_color != k_player_gray)
 	{
@@ -130,7 +130,7 @@ t_player_color t_owned_adv_object::get_player_color() const
 	t_player*      owner = get_owner();
 	t_player_color color;
 
-	if (owner != 0)
+	if (owner != NULL)
 		color = owner->get_color();
 	else
 		color = m_initial_color;

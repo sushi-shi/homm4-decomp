@@ -33,7 +33,7 @@ t_combat_context_coliseum::t_combat_context_coliseum(t_army* army, t_hero* hero,
 
 	m_defenders = new t_creature_array_wrapper(coliseum->get_map(), -1, k_creature_array_wrapper_movement);
 	m_attackers = new t_creature_array_wrapper(coliseum->get_map(), army->get_owner_number(), k_creature_array_wrapper_movement);
-	m_opponent = coliseum->get_opponent(*hero, player != 0 && !player->is_computer());
+	m_opponent = coliseum->get_opponent(*hero, player != NULL && !player->is_computer());
 	if (m_opponent->get_creature_type() == k_creature_faerie_dragon)
 	{
 		m_defenders->add(m_opponent->clone(), 3);
@@ -119,7 +119,7 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 
 	get_adventure_frame()->update_army(m_army);
 	get_adventure_frame()->update_armies();
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		replacer.add_hero(hero);
 		replacer.add_creature(m_opponent->get_number(), m_opponent->get_creature_type(), false);
@@ -129,11 +129,11 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 
 			int experience = hero->add_experience_level();
 
-			if (player != 0 && !player->is_computer())
+			if (player != NULL && !player->is_computer())
 			{
 				t_screen_rect                 rect = t_window::get_main_window()->get_screen_rect();
 				t_screen_point                center((rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2);
-				t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+				t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 				dialog->set_text(replacer(m_coliseum->get_text("Victory")));
 				dialog->add_experience(experience, hero);
@@ -143,7 +143,7 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 			}
 			hero->check_level(*get_adventure_map(), get_adventure_frame(), player);
 		}
-		else if (player != 0 && !player->is_computer())
+		else if (player != NULL && !player->is_computer())
 			ok_dialog(replacer(m_coliseum->get_text("Loss")));
 	}
 	if (m_army->is_graveyard())
@@ -157,12 +157,12 @@ void t_combat_context_coliseum::on_combat_end(t_combat_result result)
 			t_counted_ptr<t_adv_artifact_pile> pile;
 
 			t_adv_artifact_pile::is_good_creation_point(point, pile, get_adventure_map());
-			if (pile == 0)
+			if (pile == NULL)
 			{
 				pile = new t_adv_artifact_pile(get_adventure_map()->is_ocean(point));
 				pile->place(*get_adventure_map(), point);
 			}
-			pile->add_artifacts(artifacts, player, 0);
+			pile->add_artifacts(artifacts, player, NULL);
 		}
 	}
 	get_adventure_map()->post_trigger(m_army, m_coliseum, get_adventure_frame());
@@ -185,14 +185,14 @@ bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& ma
 	if (!saved_combat.is_remote())
 	{
 		m_coliseum = dynamic_cast<t_adv_coliseum*>(map.get_object_by_global_id(id));
-		if (m_coliseum == 0)
+		if (m_coliseum == NULL)
 			return false;
 	}
 	id = read_adventure_global_id(stream);
 	if (!saved_combat.is_remote())
 	{
 		m_army = dynamic_cast<t_army*>(map.get_object_by_global_id(id));
-		if (m_army == 0)
+		if (m_army == NULL)
 			return false;
 	}
 	m_defenders = new t_creature_array_wrapper(&map, -1, k_creature_array_wrapper_movement);

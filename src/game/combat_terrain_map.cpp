@@ -108,7 +108,7 @@ static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2
 
 			if (cell.has_gate())
 				terrain = k_terrain_grass;
-			else if (creature == 0 || cell.get_creature() != creature)
+			else if (creature == NULL || cell.get_creature() != creature)
 			{
 				if (terrain == k_terrain_river)
 					result |= k_terrain_bit_water;
@@ -144,7 +144,7 @@ t_combat_terrain_map::t_combat_terrain_map(int footprint_size, t_battlefield& ba
 		flags = &get(point);
 		while (point.column < end)
 		{
-			*flags = get_terrain_flags(battlefield, point, footprint, 0);
+			*flags = get_terrain_flags(battlefield, point, footprint, NULL);
 			flags++;
 			point.column++;
 		}
@@ -225,7 +225,7 @@ void t_terrain_bit_cost_array::compute(t_combat_creature const& creature)
 	t_hero const*   hero = creature.get_hero();
 	int             movement;
 
-	if (hero != 0)
+	if (hero != NULL)
 		pathfinding = hero->get_skill(k_skill_pathfinding);
 	movement = creature.get_combat_movement();
 	// Half of a turn, but never less than a step on good ground.

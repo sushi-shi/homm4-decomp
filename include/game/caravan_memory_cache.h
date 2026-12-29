@@ -41,7 +41,7 @@ public:
 	virtual ~t_caravan_cache_manager();
 
 	bool                    attach_caravans_to_their_cache(t_adventure_map* map);
-	t_caravan_memory_cache* get_memory_cache(t_caravan* caravan); // 0 if it has none
+	t_caravan_memory_cache* get_memory_cache(t_caravan* caravan); // NULL if it has none
 	void                    insert(t_caravan* caravan);
 	bool                    read(std::streambuf& stream);
 	void                    remove(t_caravan* caravan);

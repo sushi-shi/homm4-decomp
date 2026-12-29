@@ -104,7 +104,7 @@ bool t_bink_wrapper::write(std::streambuf& stream) const
 {
 	FILE* file = fopen(m_resource_name.c_str(), "rb");
 
-	if (file == 0)
+	if (file == NULL)
 		return false;
 	fseek(file, 0, SEEK_END);
 
@@ -123,7 +123,7 @@ bool t_bink_wrapper::write(std::streambuf& stream) const
 VA(0x0058d7b0, 0x11)
 void t_bink_wrapper::pause()
 {
-	if (m_bink == 0)
+	if (m_bink == NULL)
 		return;
 	BinkPause(m_bink, 1);
 }
@@ -131,7 +131,7 @@ void t_bink_wrapper::pause()
 // Dead in retail (never called).
 void t_bink_wrapper::resume()
 {
-	if (m_bink == 0)
+	if (m_bink == NULL)
 		return;
 	BinkPause(m_bink, 0);
 }
@@ -150,7 +150,7 @@ void t_bink_wrapper::set_bink_resource_name(std::string name)
 void t_bink_wrapper::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& source_rect,
                              t_screen_rect const& rect)
 {
-	if (m_bitmap.get() == 0)
+	if (m_bitmap.get() == NULL)
 		return;
 
 	t_screen_point point(rect.left, rect.top);
@@ -163,7 +163,7 @@ t_screen_rect t_bink_wrapper::get_bink_rect() const
 {
 	t_screen_rect result(0, 0, 0, 0);
 
-	if (m_bink == 0)
+	if (m_bink == NULL)
 		return result;
 	result.right = m_bink->Width;
 	result.bottom = m_bink->Height;
@@ -175,7 +175,7 @@ t_screen_rect t_bink_wrapper::get_bink_rect() const
 VA(0x0058d970, 0x8b)
 void t_bink_wrapper::step_bink()
 {
-	if (m_bink == 0)
+	if (m_bink == NULL)
 		return;
 	if (m_is_frame_due)
 	{
@@ -208,7 +208,7 @@ void t_bink_wrapper::next_frame()
 VA(0x0058da00, 0xcb)
 void t_bink_wrapper::get_dirty_screen_rects(std::list<t_screen_rect>& rects) const
 {
-	if (m_bink == 0)
+	if (m_bink == NULL)
 		return;
 	for (int i = 0; i < m_bink->NumRects; i++)
 	{
@@ -232,7 +232,7 @@ bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound
 	if (m_resource_name.empty())
 		return false;
 	m_file = find_resource_file_handle(m_resource_name);
-	if (m_file.get() == 0)
+	if (m_file.get() == NULL)
 		return false;
 
 	int offset = find_resource_offset(m_resource_name);
@@ -255,7 +255,7 @@ bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound
 	}
 	else
 		m_bink = BinkOpen(m_file->get_file_handle(), BINKFILEHANDLE);
-	if (m_bink == 0)
+	if (m_bink == NULL)
 	{
 		cleanup();
 		return false;
@@ -298,25 +298,25 @@ bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound
 VA(0x0058de30, 0x77)
 void t_bink_wrapper::cleanup()
 {
-	if (m_bink != 0)
+	if (m_bink != NULL)
 		BinkClose(m_bink);
 	reset_vars();
-	if (m_file.get() != 0)
+	if (m_file.get() != NULL)
 	{
 		m_file->close();
-		m_file = 0;
+		m_file = NULL;
 	}
 }
 
 VA(0x0058deb0, 0x44)
 void t_bink_wrapper::reset_vars()
 {
-	m_bink = 0;
+	m_bink = NULL;
 	m_bitmap.reset();
 	m_surface_type = 0;
 	m_is_finished = false;
 	m_is_new_frame = false;
 	m_loops = false;
-	m_direct_sound = 0;
+	m_direct_sound = NULL;
 	m_volume = 0;
 }

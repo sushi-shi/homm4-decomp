@@ -52,23 +52,23 @@ std::vector<std::string> t_network_setup::t_player_panel::g_color_frames;
 VA(0x006e84e0, 0x4a)
 t_network_setup::t_player_panel::t_player_panel()
 {
-	m_color_window = 0;
-	m_alignment_down_button = 0;
+	m_color_window = NULL;
+	m_alignment_down_button = NULL;
 	m_alignment = 0;
-	m_alignment_window = 0;
-	m_alignment_up_button = 0;
-	m_human_button = 0;
-	m_ready_button = 0;
+	m_alignment_window = NULL;
+	m_alignment_up_button = NULL;
+	m_human_button = NULL;
+	m_ready_button = NULL;
 	m_is_taken = false;
 	m_can_be_human = false;
 	m_is_local = false;
 	m_is_ready = false;
 	m_is_visible = true;
 	m_network_id = 0;
-	m_name_window = 0;
-	m_name_background = 0;
-	m_team_color_window = 0;
-	m_team_window = 0;
+	m_name_window = NULL;
+	m_name_background = NULL;
+	m_team_color_window = NULL;
+	m_team_window = NULL;
 }
 
 VA(0x006e8530, 0x2e)

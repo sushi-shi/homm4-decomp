@@ -170,7 +170,7 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		header.is_multiplayer = false;
 	else
 		header.is_multiplayer = get<unsigned char>(stream) != 0;
-	if (handler != 0)
+	if (handler != NULL)
 		handler->increment(k_progress);
 	return true;
 }

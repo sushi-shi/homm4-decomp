@@ -28,7 +28,7 @@ t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char cons
 
 	m_bitmaps = g_bitmaps.get();
 	layer = m_bitmaps->find(bar_name);
-	assert(layer != 0);
+	assert(layer != NULL);
 	m_bar = new t_bitmap_layer_window(layer, origin, this);
 	rect = layer->get_rect();
 	m_width = rect.width();

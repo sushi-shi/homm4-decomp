@@ -130,7 +130,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 	button->set_click_handler(handler);
 	set_help(button, help, "ok");
 	button->add_hotkey(t_key_event(k_key_escape));
-	selection_change(0, 0);
+	selection_change(NULL, NULL);
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
@@ -192,5 +192,5 @@ std::vector<t_hero*> t_dialog_war_institute::get_selected_heroes()
 void t_dialog_war_institute::close_dialog()
 {
 	if (is_open())
-		close_clicked(0);
+		close_clicked(NULL);
 }

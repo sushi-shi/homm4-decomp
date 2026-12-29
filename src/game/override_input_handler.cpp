@@ -8,7 +8,7 @@
 
 VA(0x007d24e0, 0x42)
 t_override_input::t_override_input()
-	: m_handler(0)
+	: m_handler(NULL)
 {
 	common_constructor();
 }
@@ -61,14 +61,14 @@ void t_override_input::common_constructor()
 VA(0x007d2790, 0xe0)
 t_override_input::~t_override_input()
 {
-	set_left_button_down_handler(0);
-	set_left_button_up_handler(0);
-	set_left_button_double_clicked_handler(0);
-	set_right_button_down_handler(0);
-	set_right_button_up_handler(0);
-	set_right_button_double_clicked_handler(0);
-	set_key_pressed_handler(0);
-	set_char_pressed_handler(0);
+	set_left_button_down_handler(NULL);
+	set_left_button_up_handler(NULL);
+	set_left_button_double_clicked_handler(NULL);
+	set_right_button_down_handler(NULL);
+	set_right_button_up_handler(NULL);
+	set_right_button_double_clicked_handler(NULL);
+	set_key_pressed_handler(NULL);
+	set_char_pressed_handler(NULL);
 }
 
 VA(0x007d2870, 0x34)

@@ -52,7 +52,7 @@ public:
 	{
 		t_counted_ptr<t_bitmap_layer_cache_window> portrait;
 		t_creature_type                            creature;
-		t_button*                                  button; // 0 if the image has no place for it
+		t_button*                                  button; // NULL if the image has no place for it
 		t_counted_ptr<t_bitmap_layer_window>       inset;
 		t_counted_ptr<t_text_window>               text; // the number of creatures
 	}; // SIZE(t_dwelling_icon, 0x14)

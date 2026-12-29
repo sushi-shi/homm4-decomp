@@ -85,7 +85,7 @@ protected:
 	int                                   m_frame;
 	t_cached_ptr<t_compound_object_model> m_model;
 	std::string                           m_model_name;
-	t_counted_ptr<t_compound_object>      m_compound_object; // 0 for one that stands alone, such as a shadow
+	t_counted_ptr<t_compound_object>      m_compound_object; // NULL for one that stands alone, such as a shadow
 	t_counted_ptr<t_object_segment>       m_segment;
 	unsigned long                         m_id; // names it for the other player of a network game
 }; // SIZE(t_stationary_combat_object, 0xa8)

@@ -81,7 +81,7 @@ void t_portrait_window::select()
 {
 	t_creature_array const* army = m_window->get_army();
 
-	if (army != 0)
+	if (army != NULL)
 	{
 		if ((*army)[m_slot].get_number() == 0)
 			return;
@@ -142,7 +142,7 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	portrait_position.y = 0;
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_window*                   window = 0;
+		t_window*                   window = NULL;
 		t_creature_portrait_window& portrait = m_portraits[i];
 		t_bitmap_layer const*       ring;
 
@@ -192,7 +192,7 @@ t_creature_stack const* t_creature_info_window::get_selected_army()
 {
 	if (m_selected_slot >= 0 && (*m_army)[m_selected_slot].get_number() != 0)
 		return &(*m_army)[m_selected_slot];
-	return 0;
+	return NULL;
 }
 
 VA(0x0064f3c0, 0x70b)
@@ -201,7 +201,7 @@ void t_creature_info_window::update()
 	std::string name;
 	int         i;
 
-	if (m_army == 0)
+	if (m_army == NULL)
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
@@ -224,7 +224,7 @@ void t_creature_info_window::update()
 
 		portrait.m_portrait->set_bitmap(stack.get_portrait(k_small_portrait_size, false), false);
 		position = portrait.m_portrait->get_screen_rect().top_left();
-		if (hero != 0)
+		if (hero != NULL)
 		{
 			portrait.m_number_text->set_text("");
 			name = stack.get_name(false);
@@ -239,7 +239,7 @@ void t_creature_info_window::update()
 		}
 		else
 		{
-			if (stack.get_creature() == 0)
+			if (stack.get_creature() == NULL)
 			{
 				name = stack.get_name(false);
 				portrait.m_inset_text->set_visible(false);
@@ -300,7 +300,7 @@ void t_creature_info_window::select_first()
 {
 	int i;
 
-	if (m_army == 0)
+	if (m_army == NULL)
 		return;
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{

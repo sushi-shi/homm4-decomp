@@ -32,7 +32,7 @@ void t_script_increase_cur_spell_points::add_icons(t_basic_dialog* dialog, t_cou
 {
 	t_adjust_spell_points_execution_context const* context = dynamic_cast<t_adjust_spell_points_execution_context const*>(execution.get());
 
-	if (context != 0 && context->has_hero())
+	if (context != NULL && context->has_hero())
 		dialog->add_spell_points(get_adjustment());
 }
 
@@ -40,8 +40,8 @@ VA(0x0081d480, 0x85)
 void t_script_increase_cur_spell_points::make_adjustment(t_adventure_map* map, t_hero* hero,
                                                          t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	execution = new t_adjust_spell_points_execution_context(hero != 0);
-	if (hero != 0)
+	execution = new t_adjust_spell_points_execution_context(hero != NULL);
+	if (hero != NULL)
 	{
 		int spell_points = hero->get_spell_points() + get_adjustment();
 		int maximum = hero->get_maximum_spell_points();
@@ -57,7 +57,7 @@ void t_script_decrease_cur_spell_points::add_icons(t_basic_dialog* dialog, t_cou
 {
 	t_adjust_spell_points_execution_context const* context = dynamic_cast<t_adjust_spell_points_execution_context const*>(execution.get());
 
-	if (context != 0 && context->has_hero())
+	if (context != NULL && context->has_hero())
 		dialog->add_spell_points(-get_adjustment());
 }
 
@@ -65,8 +65,8 @@ VA(0x0081d5a0, 0x7f)
 void t_script_decrease_cur_spell_points::make_adjustment(t_adventure_map* map, t_hero* hero,
                                                          t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	execution = new t_adjust_spell_points_execution_context(hero != 0);
-	if (hero != 0)
+	execution = new t_adjust_spell_points_execution_context(hero != NULL);
+	if (hero != NULL)
 	{
 		int spell_points = hero->get_spell_points() - get_adjustment();
 

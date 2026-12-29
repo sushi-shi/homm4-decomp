@@ -244,7 +244,7 @@ public:
 		return m_scenario_scores.size();
 	}
 	std::vector<t_carryover_artifact> retrieve_artifacts(t_artifact_set const& artifacts);
-	// The hero is no longer there afterwards; 0 if there is none.
+	// The hero is no longer there afterwards; NULL if there is none.
 	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero(t_player_color color);
 	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero_for_human();
 	t_counted_ptr<t_hero_carryover_data> retrieve_named_hero(std::string const& name);

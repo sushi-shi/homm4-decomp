@@ -51,7 +51,7 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		hero = creatures[i].get_hero();
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		if (hero->is_dead())
 			continue;
@@ -138,7 +138,7 @@ void t_adv_tree_of_knowledge::select_heroes_dialog(std::vector<t_hero*> const& h
 	else
 		experience = dialog->get_gained_experience();
 
-	t_basic_dialog* result_dialog = new t_basic_dialog(0);
+	t_basic_dialog* result_dialog = new t_basic_dialog(NULL);
 
 	if (m_cost_type == 0)
 		message = replace_keywords(get_text("Paid"), buyers.size() * k_gold_cost, k_gold);

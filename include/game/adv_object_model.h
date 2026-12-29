@@ -136,7 +136,7 @@ t_adv_object_model_base<t_image>::t_adv_object_model_base(t_shared_ptr<t_image> 
 template <class t_image>
 t_image const& t_adv_object_model_base<t_image>::get_image() const
 {
-	assert(m_image_ptr.get() != 0);
+	assert(m_image_ptr.get() != NULL);
 	return *m_image_ptr;
 }
 

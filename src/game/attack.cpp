@@ -209,7 +209,7 @@ void t_attack::check_random_curse()
 
 	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
 
-	if (target == 0)
+	if (target == NULL)
 		return;
 
 	std::list<t_spell> candidates;
@@ -274,7 +274,7 @@ void t_attack::check_stone_gaze()
 
 	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
 
-	if (target == 0)
+	if (target == NULL)
 		return;
 
 	int count = 0;
@@ -319,7 +319,7 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 {
 	t_hero const* hero = attacker->get_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 		return;
 
 	std::vector<int> damage;
@@ -335,7 +335,7 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 	}
 	if (damage[k_damage_fire] > 0 && can_affect(k_spell_fire_aura_effect, *target))
 	{
-		int fire_damage = target->modify_spell_damage(0, damage[k_damage_fire], k_spell_fire_aura_effect);
+		int fire_damage = target->modify_spell_damage(NULL, damage[k_damage_fire], k_spell_fire_aura_effect);
 
 		battlefield.add_action(new t_fire_shield(battlefield, target, attacker, fire_damage, k_spell_firebreathing), true);
 	}
@@ -358,7 +358,7 @@ void t_attack::resolve()
 {
 	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
 
-	if (target != 0 && m_attacker->is_active(k_spell_poison_attack) && can_affect(*m_attacker, k_spell_poison, *target))
+	if (target != NULL && m_attacker->is_active(k_spell_poison_attack) && can_affect(*m_attacker, k_spell_poison, *target))
 	{
 		int damage = m_attacker->get_effect_power(k_spell_poison_attack);
 
@@ -366,7 +366,7 @@ void t_attack::resolve()
 			damage >>= 1;
 		target->add_poison(damage, *m_attacker);
 	}
-	if (!m_is_ranged && target != 0)
+	if (!m_is_ranged && target != NULL)
 	{
 		if (target->has_ability(k_ability_fire_shield) && can_affect(k_spell_fire_shield, *m_attacker))
 		{
@@ -380,7 +380,7 @@ void t_attack::resolve()
 		{
 			int damage = target->get_effect_power(k_spell_holy_retribution);
 
-			damage = m_attacker->modify_spell_damage(0, damage, k_spell_holy_retribution);
+			damage = m_attacker->modify_spell_damage(NULL, damage, k_spell_holy_retribution);
 			if (damage > 0)
 				m_battlefield->add_action(new t_fire_shield(*m_battlefield, m_attacker, target, damage, k_spell_holy_retribution),
 				                          true);
@@ -394,7 +394,7 @@ void t_attack::resolve()
 		return;
 	check_random_curse();
 	check_stone_gaze();
-	if (target != 0)
+	if (target != NULL)
 	{
 		if (m_attacker->has_ability(k_ability_weakness) && target->is_living_creature())
 			cast_and_mirror(m_attacker, target, k_spell_weakness, "");
@@ -417,7 +417,7 @@ void t_attack::resolve()
 			}
 		}
 	}
-	if (!m_is_ranged && target != 0)
+	if (!m_is_ranged && target != NULL)
 	{
 		if (m_attacker->has_ability(k_ability_aging))
 			cast_and_mirror(m_attacker, target, k_spell_aging, "");
@@ -496,7 +496,7 @@ void t_attack::resolve()
 		{
 			int damage = m_attacker->get_effect_power(k_spell_firebreathing);
 
-			damage = target->modify_spell_damage(0, damage, k_spell_fire_aura_effect);
+			damage = target->modify_spell_damage(NULL, damage, k_spell_fire_aura_effect);
 			m_battlefield->add_action(new t_fire_shield(*m_battlefield, target, m_attacker, damage, k_spell_firebreathing), true);
 		}
 	}
@@ -544,7 +544,7 @@ void t_attack::check_vampirism()
 	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
 	t_battlefield&     battlefield = *m_battlefield;
 
-	if (target == 0 || !target->is_living_creature())
+	if (target == NULL || !target->is_living_creature())
 		return;
 	if (!m_attacker->has_ability(k_ability_vampire) && !m_attacker->is_active(k_spell_vampiric_touch))
 		return;

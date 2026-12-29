@@ -157,10 +157,10 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 	t_adventure_map_window*           map_window;
 
 	army = m_context->get_defender();
-	if (army->get_adventure_object() != 0)
+	if (army->get_adventure_object() != NULL)
 		defending_object = army->get_adventure_object();
 	army = m_context->get_attacker();
-	if (army->get_adventure_object() != 0)
+	if (army->get_adventure_object() != NULL)
 		attacking_object = army->get_adventure_object();
 	m_context->get_attacker()->set_in_combat(true);
 	m_context->get_defender()->set_in_combat(true);
@@ -171,21 +171,21 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 
 	t_player* attacker = m_context->get_attacker()->get_owner();
 	t_player* defender = m_context->get_defender()->get_owner();
-	bool      attacker_is_human = attacker != 0 && !attacker->is_computer();
-	bool      defender_is_human = defender != 0 && !defender->is_computer();
+	bool      attacker_is_human = attacker != NULL && !attacker->is_computer();
+	bool      defender_is_human = defender != NULL && !defender->is_computer();
 	bool      attacker_is_local = false;
 	bool      defender_is_local = false;
 	bool      connection_failed = false;
 
 	if (m_is_remote)
 	{
-		attacker_is_local = attacker != 0 && !attacker->is_computer() && attacker->is_local();
-		defender_is_local = defender != 0 && !defender->is_computer() && defender->is_local();
+		attacker_is_local = attacker != NULL && !attacker->is_computer() && attacker->is_local();
+		defender_is_local = defender != NULL && !defender->is_computer() && defender->is_local();
 	}
 	else
 	{
-		attacker_is_local = attacker == 0 || attacker->is_computer() || attacker->is_local();
-		defender_is_local = defender == 0 || defender->is_computer() || defender->is_local();
+		attacker_is_local = attacker == NULL || attacker->is_computer() || attacker->is_local();
+		defender_is_local = defender == NULL || defender->is_computer() || defender->is_local();
 	}
 	if (!m_is_remote)
 	{
@@ -199,7 +199,7 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 			ok_dialog(k_no_humans_in_combat);
 			return false;
 		}
-		if (defender != 0 && !defender->is_computer() && !defender->is_local())
+		if (defender != NULL && !defender->is_computer() && !defender->is_local())
 		{
 			try
 			{
@@ -223,7 +223,7 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 	}
 	else
 	{
-		t_counted_ptr<t_combat_window> window(new t_combat_window(*this, 0));
+		t_counted_ptr<t_combat_window> window(new t_combat_window(*this, NULL));
 
 		window->start();
 		if (connection_failed)
@@ -269,7 +269,7 @@ t_adventure_map* t_combat_context::get_adventure_map() const
 {
 	t_adventure_map* result = m_attacker->get_map();
 
-	if (result == 0)
+	if (result == NULL)
 		result = m_defender->get_map();
 	return result;
 }
@@ -279,7 +279,7 @@ t_adventure_frame* t_combat_context::get_adventure_frame() const
 {
 	t_adventure_frame* result = m_attacker->get_adventure_frame();
 
-	if (result == 0)
+	if (result == NULL)
 		result = m_defender->get_adventure_frame();
 	return result;
 }
@@ -353,12 +353,12 @@ bool t_combat_context::write(std::streambuf& stream) const
 	unsigned int id;
 
 	put<unsigned short>(stream, 1);
-	if (m_garrison == 0)
+	if (m_garrison == NULL)
 		id = 0;
 	else
 		id = m_garrison->get_global_id();
 	write_adventure_global_id(stream, id);
-	if (m_town == 0)
+	if (m_town == NULL)
 		id = 0;
 	else
 		id = m_town->get_global_id();

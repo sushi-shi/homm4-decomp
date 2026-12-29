@@ -8,9 +8,9 @@
 VA(0x007a7540, 0x17)
 t_network_lobby::~t_network_lobby()
 {
-	if (m_application != 0)
+	if (m_application != NULL)
 	{
 		m_application->Release();
-		m_application = 0;
+		m_application = NULL;
 	}
 }

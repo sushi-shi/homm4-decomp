@@ -365,7 +365,7 @@ void t_network_join::specific_ip_clicked(t_button* button)
 VA(0x006d0700, 0x1df)
 void t_network_join::enumerate_servers()
 {
-	if (m_address.get() == 0)
+	if (m_address.get() == NULL)
 		return;
 	m_servers.clear();
 	m_scrollbar->set_visible(false);
@@ -477,7 +477,7 @@ VA(0x006d1140, 0x14)
 void t_network_join::server_double_clicked(int row)
 {
 	if (m_selected_id > 0)
-		join_clicked(0);
+		join_clicked(NULL);
 }
 
 VA(0x006d1160, 0x3a)
@@ -863,7 +863,7 @@ void t_network_join::update_servers()
 {
 	t_network_peer* peer = get_network_manager()->get_peer();
 
-	if (peer == 0)
+	if (peer == NULL)
 		return;
 
 	t_network_peer::t_host_list const&          hosts = peer->get_hosts();

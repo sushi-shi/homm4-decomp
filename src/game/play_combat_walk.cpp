@@ -35,10 +35,10 @@ t_play_combat_walk::t_play_combat_walk(t_combat_creature& creature, t_combat_pat
 VA(0x007deb80, 0xfa)
 t_play_combat_walk::~t_play_combat_walk()
 {
-	if (m_sound != 0)
+	if (m_sound != NULL)
 	{
 		m_sound->stop(true);
-		m_sound = 0;
+		m_sound = NULL;
 	}
 }
 
@@ -123,10 +123,10 @@ void t_play_combat_walk::end_move()
 		battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame);
 	else
 		battlefield.set_current_action(m_creature, k_combat_actor_action_wait);
-	if (m_sound != 0)
+	if (m_sound != NULL)
 	{
 		m_sound->stop(true);
-		m_sound = 0;
+		m_sound = NULL;
 	}
 	m_path_index = -1;
 }
@@ -180,7 +180,7 @@ void t_play_combat_walk::on_idle()
 				suspend_idle_processing();
 				animation_ended();
 				battlefield.check_gate_close();
-				assert(m_sound == 0);
+				assert(m_sound == NULL);
 				m_handler(m_creature);
 				return;
 			}

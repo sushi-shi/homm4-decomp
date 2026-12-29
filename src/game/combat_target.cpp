@@ -6,7 +6,7 @@
 VA(0x00624d00, 0x33)
 t_combat_target::t_combat_target(t_combat_creature* creature) : m_creature(creature), m_type(k_combat_target_creature)
 {
-	if (m_creature == 0)
+	if (m_creature == NULL)
 		m_type = k_combat_target_none;
 }
 
@@ -15,7 +15,7 @@ t_combat_target::t_combat_target(t_abstract_combat_object* object)
 {
 	t_combat_creature* creature = dynamic_cast<t_combat_creature*>(object);
 
-	if (creature != 0)
+	if (creature != NULL)
 	{
 		m_type = k_combat_target_creature;
 		m_creature = creature;
@@ -24,7 +24,7 @@ t_combat_target::t_combat_target(t_abstract_combat_object* object)
 
 	t_stationary_combat_object* stationary_object = dynamic_cast<t_stationary_combat_object*>(object);
 
-	if (stationary_object != 0)
+	if (stationary_object != NULL)
 	{
 		m_type = k_combat_target_object;
 		m_object = stationary_object;
@@ -48,7 +48,7 @@ t_abstract_combat_object* t_combat_target::get_object() const
 	case k_combat_target_object:
 		return m_object;
 	}
-	return 0;
+	return NULL;
 }
 
 VA(0x00624eb0, 0x21d)
@@ -64,12 +64,12 @@ bool t_combat_target::read(std::streambuf& stream, t_battlefield& battlefield)
 		break;
 	case k_combat_target_creature:
 		m_creature = battlefield.get_creature(get<unsigned long>(stream));
-		if (m_creature == 0)
+		if (m_creature == NULL)
 			return false;
 		break;
 	case k_combat_target_object:
 		m_object = battlefield.get_stationary_object(get<unsigned long>(stream));
-		if (m_object == 0)
+		if (m_object == NULL)
 			return false;
 		break;
 	}

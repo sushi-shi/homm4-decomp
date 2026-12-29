@@ -186,7 +186,7 @@ void t_steal_all::execute(t_combat_creature&)
 				continue;
 			if ((*target)->get_controller() == m_caster->get_controller())
 				continue;
-			if (can_cast_on(*target, 0))
+			if (can_cast_on(*target, NULL))
 				break;
 		}
 		if (target == end)

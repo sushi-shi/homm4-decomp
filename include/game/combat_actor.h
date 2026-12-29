@@ -123,7 +123,7 @@ protected:
 	t_combat_actor_action_id                m_current_action;
 	t_direction                             m_current_direction;
 	int                                     m_current_frame;
-	t_owned_ptr<t_bitmap_layer>             m_adjusted_frame; // the current one in other colors, 0 for the colors of the model
+	t_owned_ptr<t_bitmap_layer>             m_adjusted_frame; // the current one in other colors, NULL for the colors of the model
 	t_screen_point                          m_adjusted_frame_offset;
 	int                                     m_hue_delta; // 0 for the colors of the model
 	int                                     m_hue;

@@ -158,11 +158,11 @@ public:
 		m_diplomas[university].skills[index] = skill;
 	}
 	// With a player and a map the hero may choose skills for the levels that it reaches.
-	void add_experience(int experience, t_adventure_map const* map = 0, t_player* player = 0,
-	                    t_adventure_frame* frame = 0)
+	void add_experience(int experience, t_adventure_map const* map = NULL, t_player* player = NULL,
+	                    t_adventure_frame* frame = NULL)
 	{
 		m_experience += experience;
-		if (frame != 0 && player != 0 && map != 0)
+		if (frame != NULL && player != NULL && map != NULL)
 			check_level(*map, frame, player);
 	}
 	int         add_experience_level(); // returns the experience that the hero got for it
@@ -225,13 +225,13 @@ public:
 	{
 		return m_nobility_priority;
 	}
-	t_university_diploma const* get_diploma(int university) const // 0 if the hero has learned nothing there
+	t_university_diploma const* get_diploma(int university) const // NULL if the hero has learned nothing there
 	{
 		t_university_diploma_array::const_iterator diploma;
 
 		diploma = m_diplomas.find(university);
 		if (diploma == m_diplomas.end())
-			return 0;
+			return NULL;
 		return &diploma->second;
 	}
 	t_counted_ptr<t_abstract_town> get_nobility_town() const // that the hero governs

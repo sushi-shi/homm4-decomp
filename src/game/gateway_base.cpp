@@ -139,7 +139,7 @@ namespace
 	};
 
 	t_exit_scanner::t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_base const& exit, bool meet_own_army)
-		: m_blocking_army(0), m_is_poor_choice(false), m_exit(exit), m_map(map), m_army(army), m_meet_own_army(meet_own_army)
+		: m_blocking_army(NULL), m_is_poor_choice(false), m_exit(exit), m_map(map), m_army(army), m_meet_own_army(meet_own_army)
 	{
 	}
 
@@ -169,7 +169,7 @@ namespace
 		{
 			t_army* army = m_map.get_adv_object(*object).get_army();
 
-			if (army != 0)
+			if (army != NULL)
 			{
 				if (m_meet_own_army)
 				{
@@ -180,13 +180,13 @@ namespace
 						stop = true;
 						return;
 					}
-					if ((m_blocking_army == 0 || m_is_poor_choice) && !same_team(army->get_owner(), m_army->get_owner()))
+					if ((m_blocking_army == NULL || m_is_poor_choice) && !same_team(army->get_owner(), m_army->get_owner()))
 					{
 						m_point = point;
 						m_blocking_army = army;
 						m_is_poor_choice = false;
 					}
-					else if (m_blocking_army == 0)
+					else if (m_blocking_army == NULL)
 					{
 						m_point = point;
 						m_blocking_army = army;
@@ -202,13 +202,13 @@ namespace
 						stop = true;
 						return;
 					}
-					if ((m_blocking_army == 0 || m_is_poor_choice) && army->get_owner_number() == m_army->get_owner_number())
+					if ((m_blocking_army == NULL || m_is_poor_choice) && army->get_owner_number() == m_army->get_owner_number())
 					{
 						m_point = point;
 						m_blocking_army = army;
 						m_is_poor_choice = false;
 					}
-					else if (m_blocking_army == 0)
+					else if (m_blocking_army == NULL)
 					{
 						m_point = point;
 						m_blocking_army = army;
@@ -241,7 +241,7 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 		t_exit_scanner scanner(*map, army, exit, meet_own_army);
 		t_army*        blocking_army = scanner.get_blocking_army(trigger_point);
 
-		if (blocking_army == 0)
+		if (blocking_army == NULL)
 		{
 			if (!army->get_owner()->is_computer())
 			{
@@ -259,7 +259,7 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 			}
 			if (!meet_own_army && same_team(army->get_owner(), blocking_army->get_owner()))
 			{
-				if (army->get_owner() != 0 && !army->get_owner()->is_computer())
+				if (army->get_owner() != NULL && !army->get_owner()->is_computer())
 				{
 					get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume());
 
@@ -275,7 +275,7 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 				}
 				return;
 			}
-			if (blocking_army->get_owner() != 0 && !blocking_army->get_owner()->is_computer()
+			if (blocking_army->get_owner() != NULL && !blocking_army->get_owner()->is_computer()
 			    && !blocking_army->get_owner()->is_local())
 				send_battle_message(blocking_army, exit.get_name());
 			if (map->get_local_player_number() == army->get_owner_number()
@@ -315,7 +315,7 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 	handler(army);
 	army->update_state();
 	frame->update_armies();
-	if (!army->is_graveyard() && army->get_owner() != 0 && !army->get_owner()->is_computer())
+	if (!army->is_graveyard() && army->get_owner() != NULL && !army->get_owner()->is_computer())
 		frame->select_army(army);
 	frame->reset_pathfinder();
 	frame->refresh_path();

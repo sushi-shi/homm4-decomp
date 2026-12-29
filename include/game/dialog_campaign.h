@@ -66,7 +66,7 @@ protected:
 	virtual void     scenario_info_clicked(t_button* button);
 	void             set_difficulty(t_difficulty difficulty);
 
-	t_adventure_map*                      m_map;                     // 0 in front of the first scenario and after one
+	t_adventure_map*                      m_map;                     // NULL in front of the first scenario and after one
 	t_counted_ptr<t_window>               m_background;
 	t_difficulty                          m_difficulty;
 	t_cached_ptr<t_bitmap_group>          m_difficulty_icons;

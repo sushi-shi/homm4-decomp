@@ -9,7 +9,7 @@
 VA(0x00810780, 0x20e)
 t_animation* t_scaled_animation_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 {
-	t_animation*   result = 0;
+	t_animation*   result = NULL;
 	t_animation_24 animation;
 
 	if (animation.read(stream, handler))
@@ -42,7 +42,7 @@ t_animation* t_scaled_animation_cache_data::do_read(std::streambuf& stream, t_pr
 
 VA(0x00810990, 0xf3)
 t_scaled_animation_cache::t_scaled_animation_cache(std::string const& name, double scale)
-	: t_animation_cache(0)
+	: t_animation_cache(NULL)
 {
 	m_data = new t_scaled_animation_cache_data(name, scale);
 	set(m_data);

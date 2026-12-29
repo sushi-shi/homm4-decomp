@@ -36,7 +36,7 @@ void t_translation_animation::on_idle()
 		// Evidence: the debug build has an assert here that asks t_attackable_object of the
 		// creature one thing; what it asks is ours.
 		assert(!m_creature.is_in_tower());
-		if (m_battlefield.get_tower(m_creature.get_cell_position(), m_creature.get_footprint()) != 0)
+		if (m_battlefield.get_tower(m_creature.get_cell_position(), m_creature.get_footprint()) != NULL)
 			m_creature.place_in_tower();
 
 		t_counted_ptr<t_translation_animation> self(this); // the creature lets it go

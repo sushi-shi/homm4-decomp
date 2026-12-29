@@ -30,7 +30,7 @@ public:
 	virtual t_mouse_window*      get_cursor(t_battlefield& battlefield, std::string& help_text);
 
 private:
-	t_combat_creature* m_creature; // 0 if there is none
+	t_combat_creature* m_creature; // NULL if there is none
 	t_map_point_2d     m_position;
 }; // SIZE(t_combat_user_action_area, 0x1c)
 
@@ -202,7 +202,7 @@ t_combat_cursor_mode t_combat_user_action_move::get_action() const
 VA(0x00626360, 0x26)
 t_mouse_window* t_combat_user_action_move::get_cursor(t_battlefield& battlefield, std::string& help_text)
 {
-	battlefield.select_target(0);
+	battlefield.select_target(NULL);
 	return battlefield.get_move_cursor(m_position, help_text);
 }
 
@@ -220,7 +220,7 @@ t_combat_user_action_none::t_combat_user_action_none(t_battlefield& battlefield,
 
 	m_creature = creature;
 	battlefield.select_target(creature);
-	if (creature == 0)
+	if (creature == NULL)
 		return;
 	m_help_text = creature->get_name(false);
 	if (!acting_creature->is_friendly(*creature))
@@ -258,7 +258,7 @@ VA(0x00626cb0, 0x14e)
 t_mouse_window* t_combat_user_action_none::get_cursor(t_battlefield& battlefield, std::string& help_text)
 {
 	help_text = m_help_text;
-	if (m_creature != 0)
+	if (m_creature != NULL)
 		return battlefield.get_info_cursor();
 	return battlefield.get_normal_cursor();
 }
@@ -318,7 +318,7 @@ t_mouse_window* t_combat_user_action_spell::get_cursor(t_battlefield& battlefiel
 VA(0x00626ef0, 0xb9)
 t_counted_ptr<t_combat_user_action> compare_user_actions(t_combat_user_action* old_action, t_combat_user_action* new_action)
 {
-	if (old_action == 0)
+	if (old_action == NULL)
 		return new_action;
 	if (old_action->get_action() == new_action->get_action())
 		return new_action;
@@ -344,7 +344,7 @@ static t_counted_ptr<t_combat_user_action> create_melee_action(t_battlefield& ba
 	t_combat_creature* creature = battlefield.get_acting_creature();
 	t_attack_angle     angle;
 
-	if (target != 0)
+	if (target != NULL)
 	{
 		if (!creature->check_cowardice(*target) && !creature->is_active(k_spell_song_of_peace) && !creature->is_friendly(*target)
 		    && battlefield.get_attack_angle(point, target, angle))
@@ -354,18 +354,18 @@ static t_counted_ptr<t_combat_user_action> create_melee_action(t_battlefield& ba
 	{
 		t_abstract_combat_object* object = battlefield.attackable_hit_test(point);
 
-		if (object == 0)
-			return 0;
+		if (object == NULL)
+			return NULL;
 
 		t_attackable_object* attackable_object = object->get_attackable_object();
 
 		if (creature->is_friendly(*attackable_object))
-			return 0;
+			return NULL;
 		if (!battlefield.get_attack_angle(point, attackable_object, angle))
-			return 0;
+			return NULL;
 		return new t_combat_user_action_melee(point, angle, object);
 	}
-	return 0;
+	return NULL;
 }
 
 VA(0x006275c0, 0x131)
@@ -374,18 +374,18 @@ static t_counted_ptr<t_combat_user_action> create_move_action(t_battlefield& bat
 	t_map_point_2d position;
 
 	if (!battlefield.cell_hit_test(point, position))
-		return 0;
+		return NULL;
 
 	t_combat_creature*        creature = battlefield.get_acting_creature();
 	t_combat_path_finder&     path_finder = creature->get_path_finder(false);
 	t_combat_path_data const* data = &path_finder.get_data(position);
 
 	if (!data->can_land)
-		return 0;
+		return NULL;
 	position = data->landing_point;
 	data = &path_finder.get_data(position);
 	if (data->cost == 0)
-		return 0;
+		return NULL;
 	return new t_combat_user_action_move(point, position);
 }
 
@@ -396,32 +396,32 @@ static t_counted_ptr<t_combat_user_action> create_ranged_action(t_battlefield& b
 	t_combat_creature* creature = battlefield.get_acting_creature();
 
 	if (!battlefield.can_shoot(*creature))
-		return 0;
+		return NULL;
 	if (creature->is_active(k_spell_song_of_peace))
-		return 0;
+		return NULL;
 	if (creature->has_area_effect_attack())
 	{
 		t_map_point_2d position;
 
 		if (!battlefield.cell_hit_test(point, position))
-			return 0;
+			return NULL;
 
 		int factor = battlefield.get_area_range_factor(target, position, get_area_attack_radius(*creature));
 
 		if (factor == 0)
-			return 0;
+			return NULL;
 		return new t_combat_user_action_area(point, position, target);
 	}
-	if (target == 0)
-		return 0;
+	if (target == NULL)
+		return NULL;
 	if (creature->check_cowardice(*target) || creature->is_friendly(*target))
-		return 0;
+		return NULL;
 
 	int factor = battlefield.get_range_factor(*creature, *target);
 
 	if (factor > 0)
 		return new t_combat_user_action_ranged(point, target);
-	return 0;
+	return NULL;
 }
 
 VA(0x006278a0, 0x7f)
@@ -429,10 +429,10 @@ static t_counted_ptr<t_combat_user_action> create_spell_action(t_battlefield& ba
 {
 	t_combat_spell* spell = battlefield.get_default_spell();
 
-	if (spell == 0)
-		return 0;
+	if (spell == NULL)
+		return NULL;
 	if (!spell->can_cast(point))
-		return 0;
+		return NULL;
 	return new t_combat_user_action_spell(point);
 }
 
@@ -459,19 +459,19 @@ t_counted_ptr<t_combat_user_action> get_combat_user_action(t_battlefield& battle
 		result = create_spell_action(battlefield, point);
 		break;
 	}
-	if (result != 0)
+	if (result != NULL)
 		return result;
 	result = create_ranged_action(battlefield, point, target);
-	if (result != 0)
+	if (result != NULL)
 		return result;
 	result = create_melee_action(battlefield, point, target);
-	if (result != 0)
+	if (result != NULL)
 		return result;
 	result = create_spell_action(battlefield, point);
-	if (result != 0)
+	if (result != NULL)
 		return result;
 	result = create_move_action(battlefield, point);
-	if (result != 0)
+	if (result != NULL)
 		return result;
 	return new t_combat_user_action_none(battlefield, point, target);
 }

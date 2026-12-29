@@ -733,7 +733,7 @@ static t_artifact_effect* get_combined_effect(int set)
 		break;
 	default:
 		delete result;
-		return 0;
+		return NULL;
 	}
 	result->init(set, artifacts, trait.get_effects());
 	return result;

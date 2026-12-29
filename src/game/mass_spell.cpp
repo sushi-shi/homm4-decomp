@@ -137,13 +137,13 @@ bool t_mass_spell_base::begin_casting()
 		ok_dialog(text);
 		return false;
 	}
-	m_battlefield.begin_spell(0);
+	m_battlefield.begin_spell(NULL);
 	return true;
 }
 
 void t_mass_spell_base::begin_remote_casting(t_combat_target_list const&)
 {
-	m_battlefield.begin_spell(0);
+	m_battlefield.begin_spell(NULL);
 }
 
 VA(0x0078cda0, 0xb2)
@@ -158,7 +158,7 @@ void t_mass_spell_base::execute(t_combat_creature&)
 	t_counted_ptr<t_mass_spell_base> hold = this; // the battlefield forgets the spell now
 
 	pay_cost();
-	m_battlefield.set_spell(0);
+	m_battlefield.set_spell(NULL);
 
 	std::string                      reason; // Dead in retail (never used): the game constructs and destroys it
 	int                              power = m_caster->get_spell_power(m_spell);
@@ -285,7 +285,7 @@ bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_c
 	}
 	if (target->get_wounds() > 0 || target->get_number() == 0)
 	{
-		if (target->get_hero() == 0)
+		if (target->get_hero() == NULL)
 			target->heal(power);
 		else
 		{

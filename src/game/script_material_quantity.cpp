@@ -41,39 +41,39 @@ bool t_script_material_quantity::write(std::streambuf& stream) const
 VA(0x008303d0, 0x39)
 int t_script_material_quantity::evaluate(t_expression_context_hero const& context) const
 {
-	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, context.player, context.other_player);
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, NULL, context.player, context.other_player);
 
-	return player != 0 ? player->get_funds()[get_material()] : 0;
+	return player != NULL ? player->get_funds()[get_material()] : 0;
 }
 
 VA(0x00830410, 0x54)
 int t_script_material_quantity::evaluate(t_expression_context_town const& context) const
 {
 	t_player const* player = select_player_by_target(get_target(), context.adventure_map, context.object,
-	                                                 context.army != 0 ? context.army->get_owner() : 0, context.other_player);
+	                                                 context.army != NULL ? context.army->get_owner() : NULL, context.other_player);
 
-	return player != 0 ? player->get_funds()[get_material()] : 0;
+	return player != NULL ? player->get_funds()[get_material()] : 0;
 }
 
 int t_script_material_quantity::evaluate(t_expression_context_object const& context) const
 {
-	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, 0, 0);
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, NULL, NULL, NULL);
 
-	return player != 0 ? player->get_funds()[get_material()] : 0;
+	return player != NULL ? player->get_funds()[get_material()] : 0;
 }
 
 VA(0x00830470, 0x39)
 int t_script_material_quantity::evaluate(t_expression_context_army const& context) const
 {
-	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, context.player, context.other_player);
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, NULL, context.player, context.other_player);
 
-	return player != 0 ? player->get_funds()[get_material()] : 0;
+	return player != NULL ? player->get_funds()[get_material()] : 0;
 }
 
 VA(0x008304b0, 0x34)
 int t_script_material_quantity::evaluate(t_expression_context_global const& context) const
 {
-	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, 0, 0);
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, NULL, NULL, NULL);
 
-	return player != 0 ? player->get_funds()[get_material()] : 0;
+	return player != NULL ? player->get_funds()[get_material()] : 0;
 }

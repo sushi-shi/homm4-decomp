@@ -33,7 +33,7 @@ public:
 protected:
 	void close_click(t_button* button);
 	void display_artifact_location();
-	void obelisk_clicked(t_button* button, t_obelisk_color color); // the button is 0 for the first color
+	void obelisk_clicked(t_button* button, t_obelisk_color color); // the button is NULL for the first color
 	void reveal_picture(int count, int* order);                    // the order is not used
 
 	t_cached_ptr<t_bitmap_group>          m_bitmaps;
@@ -45,7 +45,7 @@ protected:
 	std::vector<t_blended_bitmap_window*> m_fading_pieces;
 	t_player*                             m_player;
 	int                                   m_color; // that is shown, -1 for none
-	t_adventure_treasure_map*             m_treasure_map; // 0 until the place of the artifact is known
+	t_adventure_treasure_map*             m_treasure_map; // NULL until the place of the artifact is known
 	t_text_window*                        m_text_window;
 }; // SIZE(t_puzzle_window, 0x118)
 

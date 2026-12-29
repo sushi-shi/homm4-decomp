@@ -1119,7 +1119,7 @@ void t_view_world_dialog::t_impl::close_dialog()
 VA(0x00700700, 0x28b)
 void t_view_world_dialog::t_impl::create_close_button(t_help_block const& help)
 {
-	assert(m_bitmaps->find("close_button") != 0);
+	assert(m_bitmaps->find("close_button") != NULL);
 
 	t_screen_rect           rect = m_bitmaps->find("close_button")->get_rect();
 	t_counted_ptr<t_button> button = new t_button(g_ok_button.get(), rect.top_left(), &m_dialog, "");
@@ -1143,7 +1143,7 @@ void t_view_world_dialog::t_impl::create_legend_icon(t_adv_object_icon_type type
 {
 	char const* name = get_icon_layout_name(type);
 
-	assert(m_bitmaps->find(name) != 0);
+	assert(m_bitmaps->find(name) != NULL);
 
 	t_screen_rect rect = m_bitmaps->find(name)->get_rect();
 
@@ -1155,7 +1155,7 @@ void t_view_world_dialog::t_impl::create_legend_text(t_adv_object_icon_type type
 {
 	std::string const& name = std::string(get_text_layout_name(type)) + "_text";
 
-	assert(m_bitmaps->find(name) != 0);
+	assert(m_bitmaps->find(name) != NULL);
 
 	t_screen_rect                rect = m_bitmaps->find(name)->get_rect();
 	t_counted_ptr<t_text_window> window = new t_text_window(get_font(rect.height() / 2), rect, &m_dialog, get_text(type),
@@ -1168,7 +1168,7 @@ VA(0x00700cf0, 0x200)
 void t_view_world_dialog::t_impl::create_map_pane(t_adventure_map const& adventure_map, t_screen_point const& view_center,
                                                   int level, int team)
 {
-	assert(m_bitmaps->find("adventure_window") != 0);
+	assert(m_bitmaps->find("adventure_window") != NULL);
 
 	t_screen_rect  rect = m_bitmaps->find("adventure_window")->get_rect();
 	t_screen_point size = t_map_pane::get_viewport_size(rect.size(), t_map_pane::k_zoom_4);
@@ -1182,7 +1182,7 @@ void t_view_world_dialog::t_impl::create_map_pane(t_adventure_map const& adventu
 VA(0x00700ef0, 0x1b2)
 void t_view_world_dialog::t_impl::create_mini_map_pane(t_adventure_map const& adventure_map, int level, int team)
 {
-	assert(m_bitmaps->find("mini_map") != 0);
+	assert(m_bitmaps->find("mini_map") != NULL);
 
 	t_screen_rect rect = m_bitmaps->find("mini_map")->get_rect();
 
@@ -1194,7 +1194,7 @@ void t_view_world_dialog::t_impl::create_mini_map_pane(t_adventure_map const& ad
 VA(0x007010b0, 0x42d)
 void t_view_world_dialog::t_impl::create_view_level_buttons(bool has_underground, t_help_block const& help)
 {
-	assert(m_bitmaps->find("underground") != 0);
+	assert(m_bitmaps->find("underground") != NULL);
 
 	t_screen_rect rect = m_bitmaps->find("underground")->get_rect();
 
@@ -1220,7 +1220,7 @@ void t_view_world_dialog::t_impl::create_zoom_button(std::string const& factor, 
 	std::string name("magnify_");
 
 	name += factor;
-	assert(m_bitmaps->find(name) != 0);
+	assert(m_bitmaps->find(name) != NULL);
 
 	t_screen_rect                  rect = m_bitmaps->find(name)->get_rect();
 	t_counted_ptr<t_toggle_button> button = new t_toggle_button(rect.top_left(), &m_dialog, true);
@@ -1277,7 +1277,7 @@ void t_view_world_dialog::t_impl::zoom_clicked(t_button* button, t_map_pane::t_z
 VA(0x007019c0, 0xae)
 t_view_world_dialog::t_view_world_dialog(t_window* parent, t_adventure_map const& adventure_map,
                                          t_screen_point const& view_center, int level, int team)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), parent)
+	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), parent)
 	, t_adventure_frame_listener(static_cast<t_adventure_frame*>(parent))
 	, m_impl(new t_impl(*this, adventure_map, view_center, level, team))
 {

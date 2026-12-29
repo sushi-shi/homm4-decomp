@@ -52,7 +52,7 @@ public:
 	}
 
 protected:
-	// Each is 0, and its rectangle empty, if the image lacks the layer.
+	// Each is NULL, and its rectangle empty, if the image lacks the layer.
 	t_bitmap_layer const* m_up_bitmap;
 	t_screen_rect         m_up_rect;
 	t_bitmap_layer const* m_down_bitmap;

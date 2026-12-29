@@ -40,7 +40,7 @@ static t_cached_ptr<t_sound> get_sound(t_creature_type type, t_combat_actor_acti
 
 	t_cached_ptr<t_sound> result = creature_sounds[type][action].get();
 
-	if (result == 0 && (action == k_combat_actor_action_melee_down || action == k_combat_actor_action_melee_up))
+	if (result == NULL && (action == k_combat_actor_action_melee_down || action == k_combat_actor_action_melee_up))
 		return get_sound(type, k_combat_actor_action_melee);
 	return result;
 }
@@ -87,7 +87,7 @@ static t_cached_ptr<t_sound> get_sound(t_town_type alignment, bool is_mage, bool
 
 	t_cached_ptr<t_sound> result = hero_sounds[alignment][type][is_male][action].get();
 
-	if (result == 0)
+	if (result == NULL)
 		result = get_sound(k_creature_mage, action);
 	return result;
 }
@@ -97,7 +97,7 @@ t_cached_ptr<t_sound> get_combat_sound(t_creature_stack const& stack, t_combat_a
 {
 	t_hero const* hero = stack.get_hero();
 
-	if (hero != 0)
+	if (hero != NULL)
 		return get_sound(hero->get_alignment(), hero->uses_spellcaster_model(), hero->has_ability(k_ability_ranged), hero->is_male(),
 		                 action);
 	return get_sound(stack.get_creature_type(), action);
@@ -160,7 +160,7 @@ t_cached_ptr<t_sound> get_combat_sound(t_spell spell)
 
 	t_cached_ptr<t_sound> result = spell_sounds[spell].get();
 
-	if (result == 0)
+	if (result == NULL)
 		result = spell_sounds[k_spell_curse].get();
 	return result;
 }

@@ -36,9 +36,9 @@ void t_creature_select_window::add(t_creature_stack const* creature, bool releas
 	std::string                  text;
 	t_toggle_button*             button = new t_toggle_button(t_screen_point(0, 0), this, m_select_one);
 
-	if (stack->get_creature() != 0)
+	if (stack->get_creature() != NULL)
 		text = format_string("%i", stack->get_number());
-	create_creature_button(button, m_bitmaps.get(), portrait, text, released_only, 0);
+	create_creature_button(button, m_bitmaps.get(), portrait, text, released_only, NULL);
 	handler = add_2nd_argument(bound_handler(*this, &t_creature_select_window::button_click), stack);
 	button->set_click_handler(handler);
 	m_buttons.push_back(button);

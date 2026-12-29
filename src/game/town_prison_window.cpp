@@ -279,7 +279,7 @@ void t_town_prison_window::set_highlight(int frame)
 void t_town_prison_window::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }
 
 VA(0x008a8b50, 0x1b)

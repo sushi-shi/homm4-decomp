@@ -170,7 +170,7 @@ void t_combat_label::draw_to(unsigned long time, t_screen_rect const& source, t_
 	t_screen_rect rect = source - m_offset;
 
 	layer.draw_to(rect, bitmap, position + source.top_left(), get_alpha());
-	if (hero == 0)
+	if (hero == NULL)
 	{
 		std::string text = abbreviate_number(m_creature->get_number(), *m_font, m_text_rect.width());
 		int         width = m_font->get_width(text.c_str());
@@ -276,7 +276,7 @@ int t_combat_label::get_depth() const
 VA(0x006018f0, 0x14)
 void t_combat_label::on_placed()
 {
-	if (m_creature == 0)
+	if (m_creature == NULL)
 		return;
 
 	t_battlefield& battlefield = m_creature->get_battlefield();
@@ -287,7 +287,7 @@ void t_combat_label::on_placed()
 VA(0x00601910, 0x14)
 void t_combat_label::on_removed()
 {
-	if (m_creature == 0)
+	if (m_creature == NULL)
 		return;
 
 	t_battlefield& battlefield = m_creature->get_battlefield();

@@ -84,7 +84,7 @@ void t_scrollbar::left_button_down(t_mouse_event const& event)
 {
 	if (!is_point_in_rect(event.point, m_rect))
 		return;
-	if (m_thumb == 0)
+	if (m_thumb == NULL)
 		return;
 	if (m_thumb->is_contained(m_thumb->to_client(event.screen_point)))
 	{
@@ -165,7 +165,7 @@ void t_scrollbar::set_position(int position)
 	if (position > m_max_value)
 		position = m_max_value;
 	m_position = position;
-	if (m_thumb != 0)
+	if (m_thumb != NULL)
 	{
 		t_screen_point point = to_client(m_thumb->get_screen_rect().top_left());
 		int            range = m_max_value - m_min_value;
@@ -362,7 +362,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 
 			position.y += background->get_height();
 		}
-		if (thumb != 0 && m_rect.height() >= thumb->get_height())
+		if (thumb != NULL && m_rect.height() >= thumb->get_height())
 			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this);
 		position.x = down_origin.x;
 		position.y = m_rect.bottom;
@@ -396,7 +396,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 
 			position.x += background->get_width();
 		}
-		if (thumb != 0 && m_rect.width() >= thumb->get_width())
+		if (thumb != NULL && m_rect.width() >= thumb->get_width())
 			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this);
 		position.x = m_rect.right;
 		position.y = down_origin.y;

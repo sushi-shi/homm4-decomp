@@ -19,7 +19,7 @@ t_abstract_resource_cache_base::t_abstract_resource_cache_base(std::string const
 VA(0x00410210, 0x130)
 std::string t_abstract_resource_cache_base::get_name()
 {
-	find_resource(0);
+	find_resource(NULL);
 	return m_name;
 }
 
@@ -28,7 +28,7 @@ bool t_abstract_resource_cache_base::find_resource(t_resource_directory* directo
 {
 	if (!m_is_valid)
 		return false;
-	if (m_file == 0)
+	if (m_file == NULL)
 	{
 		std::string name = get_prefix();
 
@@ -39,11 +39,11 @@ bool t_abstract_resource_cache_base::find_resource(t_resource_directory* directo
 
 		t_resource_entry const* entry;
 
-		if (directory != 0)
+		if (directory != NULL)
 			entry = ::find_resource(name, *directory);
 		else
 			entry = ::find_resource(name);
-		if (entry == 0)
+		if (entry == NULL)
 		{
 			m_is_valid = false;
 			return false;
@@ -59,19 +59,19 @@ bool t_abstract_resource_cache_base::find_resource(t_resource_directory* directo
 VA(0x00410540, 0xf)
 int t_abstract_resource_cache_base::get_size()
 {
-	find_resource(0);
+	find_resource(NULL);
 	return m_data_size;
 }
 
 VA(0x00410550, 0x147)
 bool t_abstract_resource_cache_base::create(t_progress_handler* handler)
 {
-	if (!find_resource(0))
+	if (!find_resource(NULL))
 		return false;
 
 	t_shared_ptr<std::streambuf> stream = m_file->get_stream(m_offset);
 
-	if (stream == 0)
+	if (stream == NULL)
 	{
 		m_is_valid = false;
 		return false;

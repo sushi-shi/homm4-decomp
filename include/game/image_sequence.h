@@ -188,13 +188,13 @@ public:
 	t_image_sequence_base();
 	t_image_sequence_base(t_image_sequence_base_base const& sequence, t_group const& frames);
 
-	// 0 for a frame without a layer.
+	// NULL for a frame without a layer.
 	t_bitmap_layer const* get_frame_ptr(int frame_num) const
 	{
 		unsigned long index = get_frame_index(frame_num);
 
 		if (index == empty_frame_index())
-			return 0;
+			return NULL;
 		return &m_frames[index];
 	}
 
@@ -205,7 +205,7 @@ protected:
 		unsigned long index = get_shadow_index(frame_num);
 
 		if (index == empty_frame_index())
-			return 0;
+			return NULL;
 		return &m_frames[index];
 	}
 	virtual t_bitmap_layer&       get_layer_base(unsigned long layer_index);
@@ -310,7 +310,7 @@ public:
 
 		t_bitmap_layer const* layer = &m_frames[m_base_frame];
 
-		if (layer != 0)
+		if (layer != NULL)
 			layer->draw_to(rect, bitmap, point, opacity);
 	}
 	void draw_base_frame_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const
@@ -325,7 +325,7 @@ public:
 
 		t_bitmap_layer const* layer = &m_frames[m_base_frame];
 
-		if (layer != 0)
+		if (layer != NULL)
 			layer->draw_to(bitmap, point, opacity);
 	}
 	void draw_base_shadow_to(t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point,
@@ -341,7 +341,7 @@ public:
 
 		t_bitmap_layer const* layer = &m_frames[m_base_shadow];
 
-		if (layer != 0)
+		if (layer != NULL)
 			layer->draw_to(rect, bitmap, point, opacity);
 	}
 	void draw_base_shadow_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const
@@ -356,7 +356,7 @@ public:
 
 		t_bitmap_layer const* layer = &m_frames[m_base_shadow];
 
-		if (layer != 0)
+		if (layer != NULL)
 			layer->draw_to(bitmap, point, opacity);
 	}
 	// The base frame, and the frame on it. The point belongs to the upper left
@@ -370,7 +370,7 @@ public:
 
 		t_bitmap_layer const* layer = get_frame_ptr(frame_num);
 
-		if (layer != 0)
+		if (layer != NULL)
 			layer->draw_to(rect - get_offset(), bitmap, point + rect.top_left(), opacity);
 	}
 	void draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const
@@ -381,7 +381,7 @@ public:
 
 		t_bitmap_layer const* layer = get_frame_ptr(frame_num);
 
-		if (layer != 0)
+		if (layer != NULL)
 			layer->draw_to(bitmap, point + get_offset(), opacity);
 	}
 	void draw_shadow_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
@@ -393,7 +393,7 @@ public:
 
 		t_bitmap_layer const* layer = get_frame_shadow_ptr(frame_num);
 
-		if (layer != 0)
+		if (layer != NULL)
 			layer->draw_to(rect - get_offset(), bitmap, point + rect.top_left(), opacity);
 	}
 	void draw_shadow_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point, int opacity) const
@@ -404,7 +404,7 @@ public:
 
 		t_bitmap_layer const* layer = get_frame_shadow_ptr(frame_num);
 
-		if (layer != 0)
+		if (layer != NULL)
 			layer->draw_to(bitmap, point + get_offset(), opacity);
 	}
 }; // SIZE(t_image_sequence, 0x68)

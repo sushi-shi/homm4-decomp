@@ -50,7 +50,7 @@ bool t_placed_event_base::write(std::streambuf& stream) const
 VA(0x007dc390, 0x96)
 bool t_placed_event_base::trigger_event(t_army& army)
 {
-	if (army.get_owner() != 0)
+	if (army.get_owner() != NULL)
 	{
 		get_map()->process_placed_events(get_event_name(), army, this);
 		return true;

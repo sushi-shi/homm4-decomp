@@ -27,7 +27,7 @@ enum
 // written. An unknown compression value gets the default level.
 VA(0x00639cc0, 0x2b8)
 t_deflate_filter::t_deflate_filter(std::streambuf& stream, long compression)
-	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, 0, 0)), m_is_open(false)
+	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, NULL, 0)), m_is_open(false)
 {
 	int   level;
 	int   strategy;
@@ -60,19 +60,19 @@ t_deflate_filter::t_deflate_filter(std::streambuf& stream, long compression)
 	buffer = get_input_buffer();
 	if (m_compression == k_uncompressed)
 	{
-		setg(0, 0, 0);
+		setg(NULL, NULL, NULL);
 		setp(buffer, buffer, buffer + 2 * k_buffer_size);
 	}
 	else
 	{
-		setg(0, 0, 0);
+		setg(NULL, NULL, NULL);
 		setp(buffer, buffer, buffer + k_buffer_size);
 		m_zlib.next_in = reinterpret_cast<unsigned char*>(buffer);
 		m_zlib.avail_in = 0;
 		m_zlib.next_out = reinterpret_cast<unsigned char*>(get_output_buffer());
 		m_zlib.avail_out = k_buffer_size;
-		m_zlib.zalloc = 0;
-		m_zlib.zfree = 0;
+		m_zlib.zalloc = NULL;
+		m_zlib.zfree = NULL;
 
 		int result = deflateInit2(&m_zlib, level, Z_DEFLATED, -MAX_WBITS, DEF_MEM_LEVEL, strategy);
 
@@ -312,7 +312,7 @@ void t_inflate_filter::put_back_char(char c)
 // A stream without the two bytes of a .gz file is read as it is.
 VA(0x0063a970, 0x622)
 t_inflate_filter::t_inflate_filter(std::streambuf& stream, long compression)
-	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, 0, 0)), m_compression(compression),
+	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, NULL, 0)), m_compression(compression),
 	  m_is_compressed(true), m_at_end(false), m_is_inflating(false), m_is_open(false)
 {
 	if (m_compression == k_uncompressed)
@@ -320,20 +320,20 @@ t_inflate_filter::t_inflate_filter(std::streambuf& stream, long compression)
 		char* buffer = get_input_buffer();
 
 		setg(buffer, buffer, buffer);
-		setp(0, 0, 0);
+		setp(NULL, NULL, NULL);
 	}
 	else
 	{
 		char* output = get_output_buffer();
 
 		setg(output, output, output);
-		setp(0, 0, 0);
+		setp(NULL, NULL, NULL);
 		m_zlib.next_in = reinterpret_cast<unsigned char*>(get_input_buffer());
 		m_zlib.avail_in = 0;
 		m_zlib.next_out = reinterpret_cast<unsigned char*>(output);
 		m_zlib.avail_out = k_buffer_size;
-		m_zlib.zalloc = 0;
-		m_zlib.zfree = 0;
+		m_zlib.zalloc = NULL;
+		m_zlib.zfree = NULL;
 		try
 		{
 			int first = get_char();

@@ -155,7 +155,7 @@ bool t_abstract_creature::can_cast_spells() const
 {
 	if (get_spell_points() > 0)
 		return true;
-	if (get_hero() == 0)
+	if (get_hero() == NULL)
 		return false;
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
@@ -251,7 +251,7 @@ float t_creature_stack::get_adventure_movement_modifier(float bonus, float multi
 {
 	float movement = get_raw_adventure_movement();
 
-	if (get_hero() != 0 && movement < hero_movement)
+	if (get_hero() != NULL && movement < hero_movement)
 		multiplier *= hero_movement / movement;
 	return multiplier + bonus / movement;
 }
@@ -364,7 +364,7 @@ bool t_creature_stack::can_add(t_creature_stack const& stack) const
 
 t_creature const* t_creature_stack::get_const_creature() const
 {
-	return 0;
+	return NULL;
 }
 
 bool t_creature_stack::can_cast(t_spell spell) const
@@ -455,7 +455,7 @@ float t_creature_stack::ai_get_average_defense() const
 
 t_hero const* t_creature_stack::get_const_hero() const
 {
-	return 0;
+	return NULL;
 }
 
 int t_creature_stack::get_hit_points() const
@@ -629,7 +629,7 @@ int t_creature_stack::get_luck(t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		int bonus = get_luck_bonus(*hero);
@@ -655,7 +655,7 @@ int t_creature_stack::get_morale(t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		int bonus = get_morale_bonus(*hero);
@@ -1124,18 +1124,18 @@ int t_stack_with_backpack::get_army_move_cost(t_terrain_type terrain) const
 VA(0x00653b30, 0x22d)
 void t_stack_with_backpack::redistribute_artifacts(t_creature_array& army, t_artifact_list& artifacts)
 {
-	t_creature_stack* target = 0;
-	t_creature_stack* creatures = 0;
-	t_hero*           dead_hero = 0;
+	t_creature_stack* target = NULL;
+	t_creature_stack* creatures = NULL;
+	t_hero*           dead_hero = NULL;
 
-	for (int i = 0; i < t_creature_array::k_size && target == 0; i++)
+	for (int i = 0; i < t_creature_array::k_size && target == NULL; i++)
 	{
 		if (&army[i] == this)
 			continue;
 
 		t_hero* hero = army[i].get_hero();
 
-		if (hero != 0)
+		if (hero != NULL)
 		{
 			if (hero->is_dead())
 				dead_hero = hero;
@@ -1145,9 +1145,9 @@ void t_stack_with_backpack::redistribute_artifacts(t_creature_array& army, t_art
 		else if (army[i].get_number() > 0)
 			creatures = &army[i];
 	}
-	if (target == 0)
+	if (target == NULL)
 	{
-		if (dead_hero == 0)
+		if (dead_hero == NULL)
 			target = creatures;
 		else
 			target = dead_hero;
@@ -1157,7 +1157,7 @@ void t_stack_with_backpack::redistribute_artifacts(t_creature_array& army, t_art
 		t_artifact artifact = remove_backpack(0);
 
 		assert(artifact.get_icon() != k_artifact_none);
-		if (target == 0 || !target->add(artifact, true))
+		if (target == NULL || !target->add(artifact, true))
 			artifacts.push_back(artifact);
 	}
 }

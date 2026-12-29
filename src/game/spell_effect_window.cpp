@@ -47,7 +47,7 @@ t_cached_ptr<t_animation> t_spell_effect_cache::get_effect(t_spell spell) const
 {
 	t_cached_ptr<t_animation> result = m_effects[spell].get();
 
-	if (result == 0)
+	if (result == NULL)
 		result = m_effects[k_spell_misfortune].get();
 	return result;
 }
@@ -63,8 +63,8 @@ t_spell_effect_window::t_spell_effect_window(t_combat_creature* creature, t_cach
 VA(0x008620e0, 0x83)
 void t_spell_effect_window::on_animation_end()
 {
-	m_creature->set_spell_animation(0);
-	m_creature = 0;
+	m_creature->set_spell_animation(NULL);
+	m_creature = NULL;
 	close();
 	animation_ended();
 }

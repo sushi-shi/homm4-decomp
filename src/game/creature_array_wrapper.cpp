@@ -14,14 +14,14 @@ t_adventure_frame* t_creature_array_wrapper::get_adventure_frame() const
 {
 	t_adventure_map* map = get_map();
 
-	if (map != 0)
+	if (map != NULL)
 	{
 		t_adventure_map_window* window = map->get_map_window();
 
-		if (window != 0)
+		if (window != NULL)
 			return window->get_frame();
 	}
-	return 0;
+	return NULL;
 }
 
 VA(0x00647f10, 0x4)

@@ -36,7 +36,7 @@ void t_ai_town_data_cache::get_threat_list(std::list<t_creature_array*>& result,
 
 		if (!army->empty())
 		{
-			if (moved != 0 && army->get_movement() != element.movement)
+			if (moved != NULL && army->get_movement() != element.movement)
 				moved->push_back(army);
 			else
 				result.push_back(army);

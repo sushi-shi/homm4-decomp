@@ -31,13 +31,13 @@ namespace
 	// together.
 	inline t_compare compare_objects(t_adventure_object const* left, t_adventure_object const* right)
 	{
-		if (left == 0)
+		if (left == NULL)
 		{
-			if (right == 0)
+			if (right == NULL)
 				return k_equal;
 			return k_less;
 		}
-		if (right == 0)
+		if (right == NULL)
 			return k_greater;
 
 		std::string left_name = left->get_name();
@@ -116,11 +116,11 @@ bool t_caravan_sorting_predicate::operator()(t_counted_ptr<t_caravan> const& lef
 VA(0x005ba2f0, 0x10a)
 t_caravan_set::iterator t_caravan_set::get_lower_bound_of_destination(t_town* town)
 {
-	return lower_bound(new t_caravan(town->get_map(), -1, 0, town, -1));
+	return lower_bound(new t_caravan(town->get_map(), -1, NULL, town, -1));
 }
 
 VA(0x005ba400, 0x10a)
 t_caravan_set::const_iterator t_caravan_set::get_lower_bound_of_destination(t_town* town) const
 {
-	return lower_bound(new t_caravan(town->get_map(), -1, 0, town, -1));
+	return lower_bound(new t_caravan(town->get_map(), -1, NULL, town, -1));
 }

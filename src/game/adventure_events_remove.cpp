@@ -51,11 +51,11 @@ VA(0x0049c5d0, 0x6a)
 void t_adventure_event_remove::undo_event(t_adventure_map* map, t_saved_game_header const& header)
 {
 	t_adventure_event_functions::create_and_place_adv_object(map, m_object, header);
-	if (m_state.get() != 0 && m_has_state == true)
+	if (m_state.get() != NULL && m_has_state == true)
 	{
 		t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
 
-		if (object == 0)
+		if (object == NULL)
 			return;
 		t_adventure_event_functions::read_object_from_state_cache(object, m_state);
 	}
@@ -82,14 +82,14 @@ bool t_adventure_event_remove::read(std::streambuf& stream, int version)
 
 bool t_adventure_event_remove::write(std::streambuf& stream)
 {
-	if (m_object.get() != 0)
+	if (m_object.get() != NULL)
 	{
 		put<unsigned long>(stream, 1);
 		m_object->write(stream);
 	}
 	else
 		put<unsigned long>(stream, 0);
-	if (m_state.get() != 0)
+	if (m_state.get() != NULL)
 	{
 		put<unsigned long>(stream, 1);
 		m_state->write(stream);

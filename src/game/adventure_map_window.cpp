@@ -77,8 +77,8 @@ t_adventure_map_window::t_adventure_map_window(t_screen_rect const& rect, t_adve
 VA(0x004f5160, 0x281)
 t_adventure_map_window::~t_adventure_map_window()
 {
-	if (m_adventure_map != 0)
-		m_adventure_map->attach(0);
+	if (m_adventure_map != NULL)
+		m_adventure_map->attach(NULL);
 }
 
 VA(0x004f53f0, 0x8d)
@@ -91,7 +91,7 @@ void t_adventure_map_window::paint(t_paint_surface& surface)
 VA(0x004f5480, 0x9d)
 void t_adventure_map_window::on_size_change(t_screen_rect const& rect)
 {
-	bool is_changed = m_back_buffer == 0;
+	bool is_changed = m_back_buffer == NULL;
 
 	if (get_screen_rect().height() != rect.height() || get_screen_rect().width() != rect.width())
 		is_changed = true;
@@ -153,7 +153,7 @@ VA(0x004f5c80, 0x3d3)
 void t_adventure_map_window::left_button_up(t_mouse_event const& event)
 {
 	// Evidence: place and length of the assertion are those of the debug build, the words are ours.
-	assert(m_frame != 0);
+	assert(m_frame != NULL);
 	if (m_is_dragging)
 	{
 		drag(event.screen_point);
@@ -162,12 +162,12 @@ void t_adventure_map_window::left_button_up(t_mouse_event const& event)
 	}
 	if (!m_frame->can_act())
 		return;
-	if (m_object_mover != 0)
+	if (m_object_mover != NULL)
 	{
 		halt_movement();
 		return;
 	}
-	if (m_spell_targeter != 0)
+	if (m_spell_targeter != NULL)
 	{
 		m_spell_targeter->cast_spell(*this, event.point);
 		clear_spell_targeter();
@@ -176,7 +176,7 @@ void t_adventure_map_window::left_button_up(t_mouse_event const& event)
 
 	t_army* army = m_frame->get_selected_army();
 
-	if (army == 0)
+	if (army == NULL)
 		return;
 
 	t_adventure_path_point point;
@@ -213,9 +213,9 @@ void t_adventure_map_window::left_double_click(t_mouse_event const& event)
 	t_army*             army = m_frame->get_selected_army();
 	t_adventure_object* object = get_object(event.point);
 
-	if (army != 0)
+	if (army != NULL)
 	{
-		if (m_object_mover != 0)
+		if (m_object_mover != NULL)
 			return;
 		if (army == object)
 		{
@@ -238,7 +238,7 @@ void t_adventure_map_window::left_double_click(t_mouse_event const& event)
 			}
 		}
 	}
-	if (object != 0 && object->is_visible_to(get_team_view()))
+	if (object != NULL && object->is_visible_to(get_team_view()))
 		object->left_double_click(event, m_frame);
 }
 
@@ -252,7 +252,7 @@ void t_adventure_map_window::right_button_up(t_mouse_event const& event)
 {
 	t_adventure_object* object = get_object(event.point);
 
-	if (object != 0 && object->is_visible_to(get_team_view()))
+	if (object != NULL && object->is_visible_to(get_team_view()))
 	{
 		object->right_click(event, m_frame);
 		return;
@@ -287,7 +287,7 @@ t_bitmap_cursor const& t_adventure_map_window::get_move_cursor(t_adventure_path_
 	t_army*             army = m_frame->get_selected_army();
 	t_adventure_object* object = m_adventure_map->get_trigger_object(point.previous, point.direction, army);
 
-	if (object != 0 && !hidden_by_fog_of_war(*object))
+	if (object != NULL && !hidden_by_fog_of_war(*object))
 		return object->get_cursor(*this, army);
 	if (point.visible_enemy_near)
 		return m_attack_cursor;
@@ -299,9 +299,9 @@ t_bitmap_cursor const& t_adventure_map_window::get_move_cursor(t_adventure_path_
 VA(0x004f68c0, 0x177)
 t_mouse_window* t_adventure_map_window::get_new_cursor(t_screen_point point) const
 {
-	if (m_object_mover != 0)
+	if (m_object_mover != NULL)
 		return m_normal_cursor.window;
-	if (m_spell_targeter != 0)
+	if (m_spell_targeter != NULL)
 	{
 		if (m_spell_targeter->is_valid_target(*this, point))
 			return m_spell_cursor;
@@ -310,7 +310,7 @@ t_mouse_window* t_adventure_map_window::get_new_cursor(t_screen_point point) con
 
 	t_army* army = m_frame->get_selected_army();
 
-	if (army == 0)
+	if (army == NULL)
 		return m_normal_cursor.window;
 
 	int max_movement = army->get_max_movement();
@@ -439,7 +439,7 @@ bool t_adventure_map_window::get_path_point(t_adv_map_point const& point, t_adve
 {
 	t_army* army = m_frame->get_selected_army();
 
-	if (army == 0)
+	if (army == NULL)
 		return false;
 	if (!m_adventure_map->is_valid(point))
 		return false;
@@ -458,7 +458,7 @@ bool t_adventure_map_window::get_path_point(t_adv_map_point const& point, t_adve
 		t_adventure_object* object = m_adventure_map->get_trigger_object(point, direction, army);
 		t_army*             enemy = dynamic_cast<t_army*>(object);
 
-		if (enemy != 0)
+		if (enemy != NULL)
 		{
 			destination += get_direction_offset(direction);
 			data = &path_finder->get_data(destination);
@@ -511,7 +511,7 @@ bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adven
 {
 	t_army* army = m_frame->get_selected_army();
 
-	if (army == 0)
+	if (army == NULL)
 		return false;
 
 	t_adv_map_point map_point;
@@ -586,14 +586,14 @@ t_adventure_object* t_adventure_map_window::get_object(t_screen_point point) con
 		t_adventure_object* object = m_adventure_map->get_trigger_object(path_point.previous, path_point.direction,
 		                                                       m_frame->get_selected_army());
 
-		if (object != 0 && !hidden_by_fog_of_war(*object))
+		if (object != NULL && !hidden_by_fog_of_war(*object))
 			return object;
 	}
 
 	int id = adv_object_hit_test(point);
 
 	if (id == -1)
-		return 0;
+		return NULL;
 	return &m_adventure_map->get_adv_object(id);
 }
 
@@ -657,7 +657,7 @@ std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 
 	map_point.level = get_view_level();
 	map_point.on_bridge = false;
-	if (army == 0 || !army->is_boat())
+	if (army == NULL || !army->is_boat())
 		is_on_map = get_bridge_point(point, map_point);
 	if (!is_on_map)
 		is_on_map = tile_hit_test(point, map_point);
@@ -677,7 +677,7 @@ std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 
 	t_adventure_object* object = get_object(point);
 
-	if (object != 0 && object->is_visible_to(team))
+	if (object != NULL && object->is_visible_to(team))
 	{
 		std::string const& help_text = object->get_balloon_help();
 
@@ -711,23 +711,23 @@ std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 VA(0x004f7ed0, 0x74)
 void t_adventure_map_window::on_close()
 {
-	if (m_adventure_map != 0)
-		m_adventure_map->attach(0);
-	m_object_mover = 0;
-	m_adventure_map = 0;
+	if (m_adventure_map != NULL)
+		m_adventure_map->attach(NULL);
+	m_object_mover = NULL;
+	m_adventure_map = NULL;
 	enable_animation(false);
 }
 
 VA(0x004f7f50, 0xcc)
 bool t_adventure_map_window::halt_movement()
 {
-	if (m_enemy_army != 0)
+	if (m_enemy_army != NULL)
 		return false;
-	if (m_object_mover != 0)
+	if (m_object_mover != NULL)
 	{
 		t_counted_ptr<t_army_mover> mover = m_object_mover;
 
-		m_object_mover = 0;
+		m_object_mover = NULL;
 		get_frame()->refresh_path();
 		mover->cancel_move();
 	}
@@ -763,7 +763,7 @@ void t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover> mover,
 VA(0x004f81e0, 0x52b)
 void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 {
-	if (m_enemy_army != 0)
+	if (m_enemy_army != NULL)
 		return;
 	if (army->empty() || army->is_graveyard())
 		return;
@@ -790,8 +790,8 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	t_direction direction;
 	t_army*     enemy = find_enemy(*m_adventure_map, *path_finder, position, *army, &direction);
 
-	assert(enemy != 0);
-	if (enemy == 0)
+	assert(enemy != NULL);
+	if (enemy == NULL)
 		return;
 
 	t_level_map_point_2d enemy_position = enemy->get_position(); // Dead in retail (never read)
@@ -864,7 +864,7 @@ static bool attempt_retreat(t_army* army, t_direction direction, t_adventure_map
 VA(0x004f8710, 0x28)
 void t_adventure_map_window::clear_enemy_attack()
 {
-	m_enemy_army = 0;
+	m_enemy_army = NULL;
 }
 
 VA(0x004f8740, 0x2ac)
@@ -898,9 +898,9 @@ bool t_adventure_map_window::hidden_by_fog_of_war(t_adventure_object const& obje
 VA(0x004f89f0, 0x9e)
 void t_adventure_map_window::clear_spell_targeter()
 {
-	if (m_spell_targeter.get() != 0)
+	if (m_spell_targeter.get() != NULL)
 	{
-		m_spell_targeter = 0;
+		m_spell_targeter = NULL;
 		update_cursor();
 	}
 }
@@ -921,7 +921,7 @@ bool t_adventure_map_window::use_boat_cursors() const
 {
 	t_army* army = m_frame->get_selected_army();
 
-	if (army == 0)
+	if (army == NULL)
 		return false;
 	return army->is_boat();
 }

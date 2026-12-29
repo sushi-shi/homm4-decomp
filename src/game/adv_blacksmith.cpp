@@ -193,7 +193,7 @@ void t_adv_blacksmith_base::calculate_purchase_options(std::map<float, int>& opt
 	{
 		t_hero const* hero = army[i].get_const_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		for (j = 0; j < k_potion_count; j++)
 		{

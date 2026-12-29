@@ -17,14 +17,14 @@ t_direct_surface_16::t_direct_surface_16(int width, int height, IDirectDraw7* di
 	set_16_bit(format, red_mask, green_mask, blue_mask);
 	set_size(description, width, height);
 	set_pixel_format(description, format);
-	m_surface = 0;
-	if (direct_draw->CreateSurface(&description, &m_surface, 0) != DD_OK)
-		m_surface = 0;
+	m_surface = NULL;
+	if (direct_draw->CreateSurface(&description, &m_surface, NULL) != DD_OK)
+		m_surface = NULL;
 }
 
 t_direct_surface_16::~t_direct_surface_16()
 {
-	if (m_surface != 0)
+	if (m_surface != NULL)
 		m_surface->Release();
 }
 
@@ -34,7 +34,7 @@ t_surface_adaptor_16::t_surface_adaptor_16(IDirectDrawSurface7* surface, t_scree
 {
 	t_surface_description description;
 
-	if (surface->Lock(0, &description, DDLOCK_WAIT | DDLOCK_NOSYSLOCK, 0) == DD_OK)
+	if (surface->Lock(NULL, &description, DDLOCK_WAIT | DDLOCK_NOSYSLOCK, NULL) == DD_OK)
 	{
 		if (size.x > description.dwWidth)
 			size.x = description.dwWidth;
@@ -47,8 +47,8 @@ t_surface_adaptor_16::t_surface_adaptor_16(IDirectDrawSurface7* surface, t_scree
 VA(0x00705720, 0x56)
 t_surface_adaptor_16::~t_surface_adaptor_16()
 {
-	if (get_data_ptr() != 0)
-		m_surface->Unlock(0);
+	if (get_data_ptr() != NULL)
+		m_surface->Unlock(NULL);
 }
 
 // Dead in retail (never called).
@@ -57,6 +57,6 @@ IDirectDraw7* get_direct_draw(IDirectDrawSurface7* surface)
 	IDirectDraw7* result;
 
 	if (surface->GetDDInterface(reinterpret_cast<void**>(&result)) != DD_OK)
-		return 0;
+		return NULL;
 	return result;
 }

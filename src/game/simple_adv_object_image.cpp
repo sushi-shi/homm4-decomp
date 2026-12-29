@@ -72,7 +72,7 @@ bool t_simple_adv_object_image_24::read_version(std::streambuf& stream, int vers
 	if (version >= 1)
 		result = m_sequence.read(stream);
 	else
-		result = m_sequence.read_version(stream, 0, 0);
+		result = m_sequence.read_version(stream, 0, NULL);
 	if (!result)
 		return false;
 

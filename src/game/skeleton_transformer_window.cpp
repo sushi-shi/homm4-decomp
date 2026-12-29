@@ -167,9 +167,9 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 			item->number->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 			item->number->set_text(format_string("%d", creature->get_number()));
 		}
-		if (portrait == 0)
+		if (portrait == NULL)
 			button->enable(false);
-		if (creature->get_hero() != 0)
+		if (creature->get_hero() != NULL)
 			button->enable(false);
 		if (creature->has_ability(k_ability_mechanical))
 			button->enable(false);
@@ -222,7 +222,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	t_cached_ptr<t_bitmap_group>             rings = g_creature_rings.get();
 	t_creature_select_array_window::t_layout layout;
 
-	if (m_army != 0)
+	if (m_army != NULL)
 	{
 		rect = m_bitmaps->find("garrison_rings")->get_rect();
 		layer = rings->find("top");
@@ -375,5 +375,5 @@ void t_skeleton_transformer_window::close_click(t_button* button)
 void t_skeleton_transformer_window::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }

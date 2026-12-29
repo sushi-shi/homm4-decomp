@@ -95,12 +95,12 @@ private:
 
 t_campaign_file_header* t_subfolder_info::get_file_header_ptr()
 {
-	return 0;
+	return NULL;
 }
 
 t_campaign_file_header const* t_subfolder_info::get_file_header_ptr() const
 {
-	return 0;
+	return NULL;
 }
 
 VA(0x007af9f0, 0x4)
@@ -139,7 +139,7 @@ t_campaign_file_info::t_campaign_file_info(std::string const& file_name, t_count
 	: m_file_name(file_name)
 	, m_header(header)
 {
-	assert(m_header.get() != 0);
+	assert(m_header.get() != NULL);
 }
 
 t_campaign_file_header* t_campaign_file_info::get_file_header_ptr()
@@ -191,7 +191,7 @@ t_map_header const& get_map_header(t_new_map_file_info const& info)
 {
 	t_campaign_file_header const* header = info.get_file_header_ptr();
 
-	assert(header != 0);
+	assert(header != NULL);
 	assert(header->get_map_count() >= 1);
 	return header->get_map_header(0);
 }
@@ -326,24 +326,24 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 	t_string_vector         missing_campaigns; // Dead in retail (never used): the game constructs it
 
 	if (!check_carryin_data(header))
-		return 0;
+		return NULL;
 	if (header.is_multi_scenario())
 	{
 		t_campaign_file_ref                                  file(file_name);
 		t_counted_ptr<t_multi_scenario_campaign_file_header> campaign_header
-			= create_multi_scenario_campaign_file_header(file, 0);
+			= create_multi_scenario_campaign_file_header(file, NULL);
 
-		if (campaign_header.get() == 0)
+		if (campaign_header.get() == NULL)
 		{
 			file_open_failure(file);
-			return 0;
+			return NULL;
 		}
 
 		t_counted_ptr<t_multi_scenario_dialog> scenario_dialog
-			= new t_multi_scenario_dialog(t_window::get_main_window(), campaign_header, 0, true, 0);
+			= new t_multi_scenario_dialog(t_window::get_main_window(), campaign_header, 0, true, NULL);
 
 		if (scenario_dialog->run_modal() == 0)
-			return 0;
+			return NULL;
 		dialog->close();
 		paint_windows();
 
@@ -353,7 +353,7 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		{
 			if (!do_campaign_position_choice_dialog(campaign_header->get_position_choice(),
 			                                        campaign_header->get_map_header(0), setups))
-				return 0;
+				return NULL;
 		}
 		else
 			create_default_player_setup_vector(campaign_header->get_map_header(0)).swap(setups);
@@ -367,7 +367,7 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 
 		options_dialog = new t_new_map_options_dialog(t_window::get_main_window(), header.get_map_header(0));
 		if (options_dialog->run_modal() == 0)
-			return 0;
+			return NULL;
 		dialog->close();
 		paint_windows();
 
@@ -523,8 +523,8 @@ void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group
 	m_highlighted_line.allies->set_drop_shadow(true, black);
 	m_highlighted_line.allies->set_center_vertical();
 	m_highlighted_line.allies->set_center_horizontal();
-	m_map_type_window = new t_bitmap_layer_window(0, t_screen_point(0, point.y), parent);
-	m_difficulty_window = new t_bitmap_layer_window(0, t_screen_point(0, point.y), parent);
+	m_map_type_window = new t_bitmap_layer_window(NULL, t_screen_point(0, point.y), parent);
+	m_difficulty_window = new t_bitmap_layer_window(NULL, t_screen_point(0, point.y), parent);
 }
 
 VA(0x007b18e0, 0x26)
@@ -602,8 +602,8 @@ void t_new_map_item::set(t_new_map_file_info const& info)
 		m_highlighted_line.humans->set_text("");
 		m_normal_line.allies->set_text("");
 		m_highlighted_line.allies->set_text("");
-		m_difficulty_window->set_bitmap(0, false);
-		m_map_type_window->set_bitmap(0, false);
+		m_difficulty_window->set_bitmap(NULL, false);
+		m_map_type_window->set_bitmap(NULL, false);
 		m_map_type_window->set_help_balloon_text("");
 		m_map_type_window->set_right_click_text("");
 	}
@@ -880,14 +880,14 @@ void t_new_map_dialog::read_directory(std::string const& path)
 				else
 				{
 					extension = strrchr(data.name, '.');
-					if (extension == 0 || stricmp(extension, ".h4c") != 0)
+					if (extension == NULL || stricmp(extension, ".h4c") != 0)
 						continue;
 
 					// Retail bug: a map that breaks off inside its header throws a
 					// t_streambuf_read_failure here, and nothing catches it.
-					t_counted_ptr<t_campaign_file_header> header = create_campaign_file_header(std::string(data.name), 0);
+					t_counted_ptr<t_campaign_file_header> header = create_campaign_file_header(std::string(data.name), NULL);
 
-					if (header.get() != 0)
+					if (header.get() != NULL)
 						files.push_back(new t_campaign_file_info(data.name, header));
 				}
 			} while (_findnext(handle, &data) == 0);
@@ -901,7 +901,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 	m_scrollbar->set_position(m_top_line);
 	m_items[0].set_highlighted(true);
 	m_last_sort_order = k_sort_order_count;
-	sort_maps(0, m_sort_order);
+	sort_maps(NULL, m_sort_order);
 	for (int i = 0; i < m_folder_entries.size(); i++)
 	{
 		if (!m_folder_entries[i]->is_folder())
@@ -1095,7 +1095,7 @@ void t_new_map_dialog::file_double_clicked(int line)
 	set_visible(false);
 	if (!m_only_select)
 	{
-		if ((m_adventure_map = do_adventure_map_dialogs(this)) == 0)
+		if ((m_adventure_map = do_adventure_map_dialogs(this)) == NULL)
 		{
 			set_visible(true);
 			return;
@@ -1121,7 +1121,7 @@ void t_new_map_dialog::begin(t_button* button)
 	set_visible(false);
 	if (!m_only_select)
 	{
-		if ((m_adventure_map = do_adventure_map_dialogs(this)) == 0)
+		if ((m_adventure_map = do_adventure_map_dialogs(this)) == NULL)
 		{
 			set_visible(true);
 			return;

@@ -105,7 +105,7 @@ bool t_adventure_spell_effect::animates() const
 std::auto_ptr<t_abstract_adv_object> t_adventure_spell_effect::clone() const
 {
 	assert(false);
-	return std::auto_ptr<t_abstract_adv_object>(0);
+	return std::auto_ptr<t_abstract_adv_object>(NULL);
 }
 
 VA(0x00509480, 0x3)
@@ -264,7 +264,7 @@ t_adventure_animation_spell_effect::t_adventure_animation_spell_effect(t_adventu
                                                                        t_cached_ptr<t_animation> animation)
 	: t_adventure_spell_effect(object, is_underlay), t_idle_processor(1, 20), m_animation(animation), m_frame(0)
 {
-	assert(m_animation.get() != 0);
+	assert(m_animation.get() != NULL);
 }
 
 VA(0x00509910, 0x100)
@@ -277,7 +277,7 @@ void t_adventure_animation_spell_effect::draw_to(unsigned long time, t_screen_re
 
 	t_bitmap_layer const* layer = m_animation->get_frame(m_frame);
 
-	if (layer == 0)
+	if (layer == NULL)
 		return;
 
 	t_screen_point offset = get_base_point(*m_animation);

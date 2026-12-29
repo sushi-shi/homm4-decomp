@@ -19,7 +19,7 @@ void resurrect_heroes(t_creature_array& army, std::string const& text, t_window*
 	{
 		t_hero* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		hero->set_wounds(0);
 		if (!hero->is_dead())
@@ -30,13 +30,13 @@ void resurrect_heroes(t_creature_array& army, std::string const& text, t_window*
 	}
 	if (heroes.empty())
 		return;
-	if (army.get_owner() == 0 || army.get_owner()->is_computer() || window == 0 || !army.get_owner()->is_local())
+	if (army.get_owner() == NULL || army.get_owner()->is_computer() || window == NULL || !army.get_owner()->is_local())
 		return;
 
 	t_counted_ptr<t_basic_dialog> dialog;
 	std::string                   message;
 
-	dialog = new t_basic_dialog(0);
+	dialog = new t_basic_dialog(NULL);
 	message = replace_keywords(text, heroes);
 	for (i = 0; i < heroes.size(); i++)
 		dialog->add_creature_icon(*heroes[i], heroes[i]->get_name(false), heroes[i]->get_name(false));

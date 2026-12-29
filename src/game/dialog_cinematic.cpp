@@ -36,7 +36,7 @@ VA(0x0069f8b0, 0x173)
 t_cinematic_window::t_cinematic_window(t_window* parent)
 	: t_window(parent->get_client_rect(), k_invisible, parent)
 {
-	m_bink_window = 0;
+	m_bink_window = NULL;
 	m_input.reset(new t_override_input);
 
 	t_handler handler = bound_handler(*this, &t_cinematic_window::cancel);

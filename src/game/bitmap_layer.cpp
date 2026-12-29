@@ -42,7 +42,7 @@ bool t_bitmap_layer::contains(t_screen_point point) const
 
 int t_bitmap_layer::get_data_size() const
 {
-	if (m_rows.get() == 0)
+	if (m_rows.get() == NULL)
 		return 0;
 
 	t_bitmap_row const& row = m_rows[m_rect.height() - 1];
@@ -58,7 +58,7 @@ void t_bitmap_layer::set_block_alpha()
 {
 	unsigned char const* alpha = m_alpha_mask.get();
 
-	if (alpha == 0)
+	if (alpha == NULL)
 		return;
 
 	int size = get_data_size();
@@ -138,7 +138,7 @@ t_bitmap_layer_16::t_bitmap_layer_16(std::string const& name, t_screen_rect cons
 	m_alpha_mask = alpha_mask;
 	if (m_rect.height() <= 0)
 	{
-		m_rows = 0;
+		m_rows = NULL;
 		m_alpha_depth = 0;
 		return;
 	}
@@ -295,7 +295,7 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 			int                   dest_shift = (offset & 1) << 2;
 			unsigned char*        alpha_dest = alpha_mask.begin() + dest_offset;
 
-			if (m_alpha_mask.get() == 0)
+			if (m_alpha_mask.get() == NULL)
 			{
 				memcpy(dest, source, count << 1);
 				offset += count;
@@ -745,7 +745,7 @@ t_paletted_16_layer::t_paletted_16_layer(std::string const& name, t_screen_rect 
 	m_alpha_mask = alpha_mask;
 	if (m_rect.height() <= 0)
 	{
-		m_rows = 0;
+		m_rows = NULL;
 		m_alpha_depth = 0;
 		return;
 	}
@@ -885,7 +885,7 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 			int                  dest_shift = (offset & 1) << 2;
 			unsigned char*       alpha_dest = alpha_mask.begin() + dest_offset;
 
-			if (m_alpha_mask.get() == 0)
+			if (m_alpha_mask.get() == NULL)
 			{
 				if (alpha_depth > 0)
 				{
@@ -1508,9 +1508,9 @@ void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect,
 	m_palette = palette;
 	if (m_rect.height() <= 0)
 	{
-		m_rows = 0;
-		m_data = 0;
-		m_alpha_mask = 0;
+		m_rows = NULL;
+		m_data = NULL;
+		m_alpha_mask = NULL;
 		m_alpha_depth = 0;
 		return;
 	}
@@ -1523,7 +1523,7 @@ void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect,
 	m_data = new unsigned char[size];
 	memcpy(m_data.get(), data, size);
 	if (alpha_depth < 4)
-		m_alpha_mask = 0;
+		m_alpha_mask = NULL;
 	else
 	{
 		size = (size + 1) >> 1;
@@ -1546,7 +1546,7 @@ void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect,
 	m_alpha_mask = alpha_mask;
 	if (m_rect.height() <= 0)
 	{
-		m_rows = 0;
+		m_rows = NULL;
 		m_alpha_depth = 0;
 		return;
 	}
@@ -1619,7 +1619,7 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_saturation(int saturation) const
 VA(0x005957f0, 0x88)
 int read(std::streambuf& stream, void* data, unsigned long size, t_progress_handler* handler)
 {
-	if (handler == 0)
+	if (handler == NULL)
 		return read(stream, data, size);
 
 	char* ptr = static_cast<char*>(data);
@@ -1657,12 +1657,12 @@ bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler
 		return false;
 	m_alpha_depth = stream.sbumpc();
 	::read(stream, &m_rect, sizeof(m_rect));
-	if (handler != 0)
+	if (handler != NULL)
 		handler->increment(m_name.length() + 0x17); // the bytes read so far besides the colors
 	if (m_rect.height() <= 0)
 	{
-		m_rows = 0;
-		m_data = 0;
+		m_rows = NULL;
+		m_data = NULL;
 		return true;
 	}
 	m_rows = new t_bitmap_row[m_rect.height()];
@@ -1674,7 +1674,7 @@ bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler
 	m_data = new unsigned char[size];
 	::read(stream, m_data.get(), size, handler);
 	if (m_alpha_depth < 4)
-		m_alpha_mask = 0;
+		m_alpha_mask = NULL;
 	else
 	{
 		int alpha_size = (size + 1) >> 1;
@@ -1971,5 +1971,5 @@ void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 // Nothing cuts a layer before it has the colors of the screen.
 t_bitmap_layer* t_bitmap_layer_24::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
 {
-	return 0;
+	return NULL;
 }

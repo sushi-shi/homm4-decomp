@@ -120,7 +120,7 @@ public:
 	bool                    attach_replay_adventure_map();
 	bool                    can_act() const // not while the game replays the turns of the others
 	{
-		return m_playback == 0;
+		return m_playback == NULL;
 	}
 	bool        cast_adventure_spell(t_creature_array& army, int caster, t_spellbook_window_data const& data,
 	                                 t_town* town);
@@ -155,7 +155,7 @@ public:
 	int                                  get_selected_creature_slot() const; // below 0 without a selection
 	t_creature_stack*                    get_selected_creature() const;
 	int                                  get_team_view() const; // whose shroud is drawn
-	t_counted_ptr<t_turn_duration_timer> get_turn_duration_timer() const; // 0 without a limit
+	t_counted_ptr<t_turn_duration_timer> get_turn_duration_timer() const; // NULL without a limit
 	void                                 hide_player_info();
 	void                                 hold_updates(bool held); // what changes meanwhile is shown afterwards
 	virtual bool                         key_down(t_key_event event);
@@ -386,7 +386,7 @@ bool create_artifact_cheat(int command, t_artifact& artifact);
 // Leaves out the menu commands for the creatures of an addition that is not installed.
 void disable_newer_creature_cheats();
 
-// Asks for a name and saves the game. The combat may be 0. False if the player cancels it.
+// Asks for a name and saves the game. The combat may be NULL. False if the player cancels it.
 bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* combat);
 
 #endif

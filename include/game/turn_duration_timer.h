@@ -39,12 +39,12 @@ public:
 	t_turn_duration_timer_suspender(t_counted_ptr<t_turn_duration_timer> timer)
 		: m_timer(timer)
 	{
-		if (m_timer.get() != 0)
+		if (m_timer.get() != NULL)
 			m_timer->suspend(true);
 	}
 	~t_turn_duration_timer_suspender()
 	{
-		if (m_timer.get() != 0)
+		if (m_timer.get() != NULL)
 			m_timer->suspend(false);
 	}
 

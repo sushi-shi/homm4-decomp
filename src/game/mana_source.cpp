@@ -91,19 +91,19 @@ void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point,
 	std::vector<t_hero*> heroes;
 	int                  charge_rate = get_charge_rate();
 	bool                 has_heroes = false;
-	t_basic_dialog*      dialog = 0;
+	t_basic_dialog*      dialog = NULL;
 	int                  i;
 
 	if (!army->get_owner()->is_computer())
 	{
-		dialog = new t_basic_dialog(0);
+		dialog = new t_basic_dialog(NULL);
 		dialog->add_ok_button();
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = creatures[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (hero->is_dead())
@@ -129,7 +129,7 @@ void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point,
 		hero->set_spell_points(new_spell_points);
 		hero->set_well_recharge_level(level + bonus * 100 / maximum);
 		heroes.push_back(hero);
-		if (dialog != 0)
+		if (dialog != NULL)
 			show_bonus(hero, bonus, dialog);
 	}
 	if (!army->get_owner()->is_computer())
@@ -180,7 +180,7 @@ int t_mana_source::get_charge_rate() const
 VA(0x00779a00, 0x8a)
 bool t_mana_source::benefits(t_army* army) const
 {
-	if (army == 0)
+	if (army == NULL)
 		return false;
 
 	int               charge_rate = get_charge_rate(); // Dead in retail (never read)
@@ -190,7 +190,7 @@ bool t_mana_source::benefits(t_army* army) const
 	{
 		t_hero* hero = creatures[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		int spell_points = hero->get_spell_points();

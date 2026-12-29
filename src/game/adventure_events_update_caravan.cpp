@@ -90,9 +90,9 @@ void t_adventure_event_update_caravan::undo_event(t_adventure_map* map, t_saved_
 VA(0x0049e720, 0x67)
 bool t_adventure_event_update_caravan::is_unchanged() const
 {
-	if (m_new_state.get() == 0)
-		return m_old_state.get() == 0;
-	if (m_old_state.get() == 0)
+	if (m_new_state.get() == NULL)
+		return m_old_state.get() == NULL;
+	if (m_old_state.get() == NULL)
 		return false;
 	return *m_old_state == *m_new_state;
 }

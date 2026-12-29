@@ -116,7 +116,7 @@ bool t_creature::can_add(t_creature_type type) const
 VA(0x0063d620, 0x3e)
 bool t_creature::can_add(t_creature_stack const& stack) const
 {
-	if (stack.get_creature() == 0)
+	if (stack.get_creature() == NULL)
 		return false;
 	return m_type == stack.get_creature()->get_creature_type();
 }
@@ -149,7 +149,7 @@ float t_creature::get_offense(bool ranged, t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		int bonus = get_artifact_creature_attack_bonus(*hero) + hero->get_tactics_offense_bonus(army.is_boat());
@@ -187,7 +187,7 @@ float t_creature::get_defense(bool ranged, t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		int bonus = get_artifact_creature_defense_bonus(*hero, ranged) + hero->get_tactics_defense_bonus(army.is_boat());
@@ -327,7 +327,7 @@ int t_creature::get_speed(t_creature_array const& army) const
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		int bonus = get_artifact_speed_modifier(*hero, k_artifact_target_friendly_creatures)
@@ -495,7 +495,7 @@ bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 {
 	if (t_creature_stack::preplacement(map, pass, player))
 		return true;
-	if (player != 0)
+	if (player != NULL)
 		return false;
 
 	int number = (m_number << 8) + m_fraction;
@@ -519,9 +519,9 @@ VA(0x0063e2e0, 0xbf)
 void t_creature::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
 {
 	t_creature_stack::process_new_day(player, creatures_grow, army, day);
-	if (m_type == k_creature_peasant && player != 0)
+	if (m_type == k_creature_peasant && player != NULL)
 		player->gain(k_gold, get_number());
-	if (player != 0 || !creatures_grow)
+	if (player != NULL || !creatures_grow)
 		return;
 
 	// Without an owner a stack grows by a tenth in a week, but not by more than a dwelling gives.

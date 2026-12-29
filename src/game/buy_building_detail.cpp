@@ -187,5 +187,5 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 void t_buy_building_detail::close_dialog()
 {
 	if (is_open())
-		cancel(0);
+		cancel(NULL);
 }

@@ -35,7 +35,7 @@ t_bink_window::t_bink_window(t_screen_point origin, std::string name, std::strin
 	m_volume = volume;
 	m_is_first_film = true;
 	m_origin = origin;
-	m_end_handler = 0;
+	m_end_handler = NULL;
 	init(t_screen_rect(origin.x, origin.y, origin.x, origin.y));
 
 	std::string resource_name;
@@ -150,5 +150,5 @@ void t_bink_window::paint(t_paint_surface& surface)
 VA(0x0058d420, 0x9a)
 bool bink_exists(std::string name)
 {
-	return find_resource(get_bink_resource_name(name)) != 0;
+	return find_resource(get_bink_resource_name(name)) != NULL;
 }

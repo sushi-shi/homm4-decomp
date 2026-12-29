@@ -46,7 +46,7 @@ void t_campfire::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 		t_screen_point   position; // Dead in retail (never used)
 		std::string      text;
 		t_material_array materials;
-		t_basic_dialog*  dialog = new t_basic_dialog(0);
+		t_basic_dialog*  dialog = new t_basic_dialog(NULL);
 
 		text = get_text("initial");
 		materials[k_gold] = m_gold;

@@ -187,7 +187,7 @@ void t_castle_window::material_update()
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		if (m_material_texts[i] == 0)
+		if (m_material_texts[i] == NULL)
 			continue;
 		m_material_texts[i]->set_text(
 			abbreviate_number(funds[i], *m_material_texts[i]->get_font(), m_material_texts[i]->get_width()));
@@ -309,7 +309,7 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 	{
 		rect = m_bitmaps->find(format_string("resource_%d", i + 1))->get_rect();
 		rect += origin;
-		window.m_cost_icons[i] = new t_bitmap_layer_window(0, rect.top_left(), this);
+		window.m_cost_icons[i] = new t_bitmap_layer_window(NULL, rect.top_left(), this);
 		rect = m_bitmaps->find(format_string("resource_%d_text", i + 1))->get_rect();
 		rect += origin;
 		window.m_cost_texts[i] = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
@@ -620,7 +620,7 @@ void t_castle_window::purchase_all_click(t_button* button)
 	}
 
 	t_screen_point  point = get_mouse_screen_position();
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	dialog->set_text(k_creatures_recruited);
 	for (i = 0; i < types.size(); i++)
@@ -640,5 +640,5 @@ void t_castle_window::close_click(t_button* button)
 void t_castle_window::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }

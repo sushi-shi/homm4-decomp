@@ -53,7 +53,7 @@ t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_directi
 
 			t_combat_creature* target = battlefield.get_creature(cell);
 
-			if (target == 0)
+			if (target == NULL)
 				continue;
 			if (target == creature)
 				continue;
@@ -207,7 +207,7 @@ void t_spell_sparks::cast(t_counted_ptr<t_combat_creature> caster, t_direction d
 
 		animation->display_action_message(message);
 		actor->set_animation(animation);
-		handler = 0;
+		handler = NULL;
 	}
 }
 
@@ -221,7 +221,7 @@ void t_spell_sparks::execute(t_combat_creature& target)
 	t_combat_creature_list        targets = get_sparks_targets(m_caster, direction);
 
 	pay_cost();
-	m_battlefield.set_spell(0);
+	m_battlefield.set_spell(NULL);
 
 	int power = target.get_spell_power(m_spell);
 
@@ -258,9 +258,9 @@ t_mouse_window* t_spell_sparks::mouse_move(t_screen_point const& point, std::str
 
 	m_battlefield.select_target(creature);
 	cursor = m_battlefield.get_blocked_cursor();
-	if (creature == 0)
+	if (creature == NULL)
 	{
-		help_text = replace_spell_keywords(k_text_no_enemies, *m_caster, m_spell, 0);
+		help_text = replace_spell_keywords(k_text_no_enemies, *m_caster, m_spell, NULL);
 		return cursor;
 	}
 	cursor = m_battlefield.get_spell_cannot_cast_cursor();
@@ -302,7 +302,7 @@ void t_spell_sparks::move_to_attack(t_map_point_2d const& position)
 		if (path_point.cost > m_caster->get_combat_movement())
 		{
 			m_battlefield.begin_move(position);
-			m_battlefield.set_spell(0);
+			m_battlefield.set_spell(NULL);
 			return;
 		}
 		handler = bound_handler(*this, &t_spell_sparks::begin_attack);
@@ -322,9 +322,9 @@ bool t_spell_sparks::left_click(t_screen_point const& point)
 	t_combat_creature* creature = m_battlefield.creature_hit_test(point);
 	std::string        text; // Dead in retail (never used): the game constructs and destroys it
 
-	if (creature == 0)
+	if (creature == NULL)
 		return false;
-	if (!::can_cast(*m_caster, m_spell, *creature, 0))
+	if (!::can_cast(*m_caster, m_spell, *creature, NULL))
 		return false;
 
 	t_attack_angle angle;

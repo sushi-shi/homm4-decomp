@@ -122,7 +122,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 			t_hero* hero = (*army)[i].get_hero();
 
-			if (hero == 0 || hero->has_visited(*this) || ai_value_to_hero(hero, army) <= 0.0f)
+			if (hero == NULL || hero->has_visited(*this) || ai_value_to_hero(hero, army) <= 0.0f)
 				continue;
 
 			std::vector<t_skill> skills = get_upgradable_skills(hero);
@@ -149,7 +149,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	{
 		hero = (*creatures)[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (hero->is_dead())
@@ -202,7 +202,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 	t_counted_ptr<t_basic_dialog> dialog;
 
-	dialog = new t_basic_dialog(0);
+	dialog = new t_basic_dialog(NULL);
 	dialog->set_text(get_text("paid"));
 	for (i = 0; i < buyers.size(); i++)
 	{

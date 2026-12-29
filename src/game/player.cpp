@@ -989,7 +989,7 @@ int t_player::get_total_army_experience() const
 	{
 		t_sanctuary* sanctuary = dynamic_cast<t_sanctuary*>(m_objects[i].get());
 
-		if (sanctuary != 0)
+		if (sanctuary != NULL)
 			result += sanctuary->get_experience_value();
 	}
 	return result;
@@ -1239,7 +1239,7 @@ void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* c
 	{
 		t_hero const* hero = army[i].get_const_hero();
 
-		if (hero == 0 || hero->is_dead())
+		if (hero == NULL || hero->is_dead())
 			continue;
 		for (artifact = enum_add(k_artifact_none, 1); artifact < k_artifact_type_count; enum_incr(artifact))
 		{
@@ -1399,13 +1399,13 @@ void t_player::remove_lighthouse(t_lighthouse* lighthouse)
 VA(0x007e3b80, 0x8)
 void t_player::clear_map()
 {
-	m_map = 0;
+	m_map = NULL;
 }
 
 VA(0x007e3b90, 0x160)
 void t_player::net_send_funds()
 {
-	if (m_map == 0 || m_is_local || m_is_computer || m_is_eliminated || !m_map->get_current_player().is_local())
+	if (m_map == NULL || m_is_local || m_is_computer || m_is_eliminated || !m_map->get_current_player().is_local())
 		return;
 	try
 	{
@@ -1581,7 +1581,7 @@ void enemy_point_filterer(t_adv_map_point const& point, bool& is_blocked, t_enem
 	if (data.marker.get_existing_data(point).enemy_near)
 	{
 		is_blocked = true;
-		if (data.enemy_near != 0)
+		if (data.enemy_near != NULL)
 			*data.enemy_near = true;
 	}
 }
@@ -1600,25 +1600,25 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 	int              best_distance;
 	int              i;
 
-	assert(map != 0);
-	assert(player != 0);
+	assert(map != NULL);
+	assert(player != NULL);
 
 	t_adventure_enemy_marker marker(*map);
 
 	minimum_distance *= minimum_distance;
-	if (army != 0)
+	if (army != NULL)
 	{
 		if (army->is_boat())
 			army = &empty_army;
 		marker.set_army(army);
 		marker.initialize();
 	}
-	best_town = 0;
-	if (enemy_near != 0)
+	best_town = NULL;
+	if (enemy_near != NULL)
 		*enemy_near = false;
-	if (no_space != 0)
+	if (no_space != NULL)
 		*no_space = false;
-	if (too_near != 0)
+	if (too_near != NULL)
 		*too_near = false;
 	for (i = 0; i < map->get_player_count(); i++)
 	{
@@ -1645,13 +1645,13 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 
 			if (distance < minimum_distance)
 			{
-				if (too_near != 0)
+				if (too_near != NULL)
 					*too_near = true;
 				continue;
 			}
-			if (best_town != 0 && distance > best_distance)
+			if (best_town != NULL && distance > best_distance)
 				continue;
-			if (army != 0)
+			if (army != NULL)
 			{
 				bool                                       is_enemy_near = false;
 				t_handler_2<t_adv_map_point const&, bool&> filter;
@@ -1664,10 +1664,10 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 				{
 					if (is_enemy_near)
 					{
-						if (enemy_near != 0)
+						if (enemy_near != NULL)
 							*enemy_near = true;
 					}
-					else if (no_space != 0)
+					else if (no_space != NULL)
 						*no_space = true;
 					continue;
 				}

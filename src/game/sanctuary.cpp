@@ -172,7 +172,7 @@ void t_sanctuary::process_new_day()
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		if (!hero->is_dead())
 			hero->set_wounds(0);
@@ -260,7 +260,7 @@ void t_sanctuary::read_postplacement(t_adventure_map& map)
 void t_sanctuary::on_event_record_start()
 {
 	t_owned_adv_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -280,10 +280,10 @@ void t_sanctuary::on_end_turn()
 VA(0x0080bce0, 0x67)
 void t_sanctuary::set_owner(int player_number)
 {
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->remove(this);
 	t_owned_adv_object::set_owner(player_number);
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		get_owner()->add(this);
 }
 
@@ -300,7 +300,7 @@ void t_sanctuary::place(t_adventure_map& map, t_adv_map_point const& point)
 void t_sanctuary::update_state()
 {
 	t_owned_adv_object::update_state();
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->record_update_event(this, false);
 }
 

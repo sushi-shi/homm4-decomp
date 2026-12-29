@@ -13,12 +13,12 @@ public:
 
 	t_abstract_script_action const& get_false_subaction() const
 	{
-		assert(m_false_subaction_ptr.get() != 0);
+		assert(m_false_subaction_ptr.get() != NULL);
 		return *m_false_subaction_ptr;
 	}
 	t_abstract_script_action const& get_true_subaction() const
 	{
-		assert(m_true_subaction_ptr.get() != 0);
+		assert(m_true_subaction_ptr.get() != NULL);
 		return *m_true_subaction_ptr;
 	}
 

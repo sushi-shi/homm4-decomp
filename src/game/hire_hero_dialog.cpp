@@ -52,7 +52,7 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	t_screen_rect rect;
 
 	rect = m_bitmaps->find("selected_portrait")->get_rect();
-	m_portrait = new t_bitmap_layer_window(0, rect.top_left(), this);
+	m_portrait = new t_bitmap_layer_window(NULL, rect.top_left(), this);
 	rect = m_bitmaps->find("scrollbar")->get_rect();
 	m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);
 	m_scrollbar->set_handler(bound_handler(*this, &t_hire_hero_dialog::portrait_change));
@@ -199,7 +199,7 @@ void t_hire_hero_dialog::create_class_buttons()
 		if (data.cost <= lowest_cost)
 			cheapest_classes.push_back(hero_class);
 	}
-	class_selected(0, cheapest_classes[random(cheapest_classes.size())]);
+	class_selected(NULL, cheapest_classes[random(cheapest_classes.size())]);
 }
 
 VA(0x00746dd0, 0x383)

@@ -15,5 +15,5 @@ t_counted_ptr<t_network_manager> get_network_manager()
 VA(0x007a4f40, 0x29)
 void destroy_network_manager()
 {
-	g_network_manager = 0;
+	g_network_manager = NULL;
 }

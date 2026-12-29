@@ -18,14 +18,15 @@ bool t_script_has_artifact::evaluate(t_expression_context_hero const& context) c
 {
 	if (m_is_player_target)
 	{
-		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, 0, context.player, context.other_player);
+		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, NULL, context.player,
+		                                                 context.other_player);
 
 		return do_evaluate(player);
 	}
 	if (m_target.stack == k_script_stack_target_this)
 		return do_evaluate(context.hero);
 
-	t_creature_array const* army = select_creature_array_by_target(m_target.stack, 0, context.army, context.other_army);
+	t_creature_array const* army = select_creature_array_by_target(m_target.stack, NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -36,13 +37,13 @@ bool t_script_has_artifact::evaluate(t_expression_context_town const& context) c
 	if (m_is_player_target)
 	{
 		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, context.object,
-		                                                 context.army != 0 ? context.army->get_owner() : 0,
+		                                                 context.army != NULL ? context.army->get_owner() : NULL,
 		                                                 context.other_player);
 
 		return do_evaluate(player);
 	}
 
-	t_creature_array const* army = select_creature_array_by_target(m_target.stack, context.army, 0, context.other_army);
+	t_creature_array const* army = select_creature_array_by_target(m_target.stack, context.army, NULL, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -52,12 +53,13 @@ bool t_script_has_artifact::evaluate(t_expression_context_army const& context) c
 {
 	if (m_is_player_target)
 	{
-		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, 0, context.player, context.other_player);
+		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, NULL, context.player,
+		                                                 context.other_player);
 
 		return do_evaluate(player);
 	}
 
-	t_creature_array const* army = select_creature_array_by_target(m_target.stack, 0, context.army, context.other_army);
+	t_creature_array const* army = select_creature_array_by_target(m_target.stack, NULL, context.army, context.other_army);
 
 	return do_evaluate(army);
 }
@@ -67,7 +69,7 @@ bool t_script_has_artifact::evaluate(t_expression_context_object const& context)
 {
 	if (m_is_player_target)
 	{
-		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, 0, 0, 0);
+		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, NULL, NULL, NULL);
 
 		return do_evaluate(player);
 	}
@@ -79,7 +81,7 @@ bool t_script_has_artifact::evaluate(t_expression_context_global const& context)
 {
 	if (m_is_player_target)
 	{
-		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, 0, 0, 0);
+		t_player const* player = select_player_by_target(m_target.player, context.adventure_map, NULL, NULL, NULL);
 
 		return do_evaluate(player);
 	}
@@ -90,7 +92,7 @@ bool t_script_has_artifact::evaluate(t_expression_context_global const& context)
 VA(0x0082c3f0, 0x65)
 bool t_script_has_artifact::do_evaluate(t_creature_stack const* stack) const
 {
-	if (stack == 0)
+	if (stack == NULL)
 		return false;
 
 	int i;
@@ -113,7 +115,7 @@ bool t_script_has_artifact::do_evaluate(t_creature_stack const* stack) const
 VA(0x0082c460, 0x39)
 bool t_script_has_artifact::do_evaluate(t_creature_array const* army) const
 {
-	if (army == 0)
+	if (army == NULL)
 		return false;
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -128,12 +130,12 @@ bool t_script_has_artifact::do_evaluate(t_creature_array const* army) const
 VA(0x0082c4a0, 0xec)
 bool t_script_has_artifact::do_evaluate(t_player const* player) const
 {
-	if (player == 0)
+	if (player == NULL)
 		return false;
 
 	t_army_array const* armies = player->get_armies();
 
-	if (armies == 0)
+	if (armies == NULL)
 		return false;
 
 	int count = armies->size();
@@ -142,7 +144,7 @@ bool t_script_has_artifact::do_evaluate(t_player const* player) const
 	{
 		t_counted_ptr<t_army> army = (*armies)[i];
 
-		if (army.get() == 0)
+		if (army.get() == NULL)
 			continue;
 		if (do_evaluate(&army->get_creatures()))
 			return true;

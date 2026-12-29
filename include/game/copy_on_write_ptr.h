@@ -40,10 +40,10 @@ public:
 template <class t_type>
 inline t_default_body_ref<t_type>::~t_default_body_ref()
 {
-	if (m_body != 0 && --m_body->count == 0)
+	if (m_body != NULL && --m_body->count == 0)
 	{
 		delete m_body;
-		m_body = 0;
+		m_body = NULL;
 	}
 }
 
@@ -148,7 +148,7 @@ inline t_type* t_copy_on_write_ptr<t_type>::get()
 template <class t_type>
 inline copy_on_write_ptr_details::t_body<t_type>* t_copy_on_write_ptr<t_type>::get_default_body()
 {
-	if (g_default_body_ref.m_body == 0)
+	if (g_default_body_ref.m_body == NULL)
 		g_default_body_ref.m_body = new t_body;
 	return g_default_body_ref.m_body;
 }

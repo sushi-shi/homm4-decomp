@@ -129,7 +129,7 @@ void t_quicksand_creator::on_idle()
 	t_counted_ptr<t_counted_idle_processor> hold = this;
 
 	animation_ended();
-	m_quicksand.set_animation(0);
+	m_quicksand.set_animation(NULL);
 	m_battlefield.update_state();
 }
 }
@@ -142,7 +142,7 @@ public:
 	VA(0x007f1e70, 0x169)
 	virtual ~t_quicksand_spell()
 	{
-		if (m_shader != 0)
+		if (m_shader != NULL)
 			m_battlefield.remove_object(m_shader.get());
 	}
 
@@ -356,7 +356,7 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 		return m_battlefield.get_blocked_cursor();
 	if (!m_is_drawing)
 	{
-		help_text = replace_spell_keywords(k_text_cast_here, *m_caster, m_spell, 0);
+		help_text = replace_spell_keywords(k_text_cast_here, *m_caster, m_spell, NULL);
 		return m_battlefield.get_spell_cursor();
 	}
 
@@ -364,7 +364,7 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 	t_map_point_2d cell;
 	t_screen_point distance;
 
-	help_text = replace_spell_keywords(k_text_cast_here, *m_caster, m_spell, 0);
+	help_text = replace_spell_keywords(k_text_cast_here, *m_caster, m_spell, NULL);
 
 	distance = point - m_last_point;
 
@@ -409,11 +409,11 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 		{
 			m_battlefield.begin_spell(m_points.back());
 			help_text = "";
-			if (m_shader != 0)
+			if (m_shader != NULL)
 				m_battlefield.remove_object(m_shader.get());
 			return m_battlefield.get_normal_cursor();
 		}
-		if (m_shader == 0)
+		if (m_shader == NULL)
 		{
 			m_shader = new t_combat_area_shader(&m_battlefield);
 			m_shader->set_alpha(m_battlefield, 13);

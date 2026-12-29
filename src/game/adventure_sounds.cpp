@@ -151,7 +151,7 @@ namespace
 							t_stationary_adventure_object const* stationary
 							    = dynamic_cast<t_stationary_adventure_object const*>(&object);
 
-							if (stationary != 0)
+							if (stationary != NULL)
 							{
 								t_qualified_adv_object_type type = stationary->get_type();
 								t_cached_ptr<t_sound>       sound = get_adventure_sound(type);
@@ -368,7 +368,7 @@ t_counted_ptr<t_managed_sound> play_adventure_sound(t_adventure_object const& ow
 		t_managed_sound* active_sound = *i;
 
 		if (&active_sound->get_owner() == &owner)
-			return 0;
+			return NULL;
 	}
 
 	t_counted_ptr<t_playing_sound> playing_sound = sound->play(volume, true, fade_in);
@@ -381,7 +381,7 @@ t_counted_ptr<t_managed_sound> play_adventure_sound(t_adventure_object const& ow
 		active_sounds.push_back(result);
 		return result;
 	}
-	return 0;
+	return NULL;
 }
 
 VA(0x005038c0, 0x130)
@@ -424,7 +424,7 @@ void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map
 	{
 		t_managed_sound* sound = *i;
 
-		if (sound != 0)
+		if (sound != NULL)
 		{
 			int                         distance = update_sound(point, sound, false);
 			t_level_map_point_2d const& position = sound->get_position();
@@ -449,7 +449,7 @@ void close_active_sounds()
 	{
 		t_managed_sound* sound = *i;
 
-		if (sound != 0)
+		if (sound != NULL)
 		{
 			sound->get_sound_ptr()->fade_out(true);
 			i = active_sounds.erase(i);

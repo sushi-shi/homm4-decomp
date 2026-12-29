@@ -116,7 +116,7 @@ static t_external_string const k_text_difficulty[k_difficulty_count] =
 
 VA(0x006f4bf0, 0xea)
 t_score_dialog::t_score_dialog(t_window* parent, t_adventure_map const& map, int team)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0), m_map(&map), m_owner(parent), m_team(team)
+	: t_bitmap_layer_window(NULL, t_screen_point(0, 0), NULL), m_map(&map), m_owner(parent), m_team(team)
 {
 	initialize();
 }
@@ -201,7 +201,7 @@ void t_score_dialog::create_icons()
 
 	layer = m_bitmaps->find("hero_portrait");
 	window = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
-	if (m_scores.strongest_hero != 0)
+	if (m_scores.strongest_hero != NULL)
 	{
 		portrait = m_scores.strongest_hero->get_portrait(k_small_portrait_size, true);
 		window->set_bitmap(portrait, false);

@@ -123,7 +123,7 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	bool              has_unaffected = false; // Dead in retail (never read)
 	t_creature_array& creatures = army->get_creatures();
 	std::string       text;
-	t_basic_dialog*   dialog = new t_basic_dialog(0); // Retail bug: for an army of the computer it is never deleted
+	t_basic_dialog*   dialog = new t_basic_dialog(NULL); // Retail bug: for an army of the computer it is never deleted
 	int               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -216,7 +216,7 @@ void t_adv_temple::right_click(t_mouse_event const& event, t_adventure_frame* fr
 	t_army*     army = frame->get_selected_army();
 	std::string text;
 
-	if (army == 0)
+	if (army == NULL)
 		text = get_text("help.pray.some");
 	else
 	{
@@ -249,7 +249,7 @@ std::string t_adv_temple::get_balloon_help() const
 	std::string        text;
 
 	text = get_name();
-	if (army == 0)
+	if (army == NULL)
 		return text;
 
 	t_temple_result result = get_result(army, get_alignment(), get_type());

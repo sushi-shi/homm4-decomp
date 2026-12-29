@@ -34,19 +34,19 @@ t_combat_saveable_object* t_combat_reader::read_object()
 	t_combat_saveable_object* result;
 
 	if (index == 0)
-		return 0;
+		return NULL;
 	index--;
 	if (index < m_objects.size())
 		return m_objects[index];
 	assert(index == m_objects.size());
 	if (index != m_objects.size())
-		return 0;
+		return NULL;
 	type = get<short>(m_stream);
 	if (type < 0 || type >= k_combat_object_type_count)
-		return 0;
+		return NULL;
 	result = create_combat_object(m_battlefield, t_combat_object_type(type));
-	if (result == 0)
-		return 0;
+	if (result == NULL)
+		return NULL;
 	m_objects.push_back(result);
 	result->read(*this);
 	return result;
@@ -103,7 +103,7 @@ t_stationary_combat_object* t_combat_reader::read_stationary_object()
 VA(0x0060f750, 0x250)
 bool t_combat_writer::write(t_combat_saveable_object const* object)
 {
-	if (object == 0)
+	if (object == NULL)
 	{
 		put<unsigned long>(m_stream, 0);
 		return true;

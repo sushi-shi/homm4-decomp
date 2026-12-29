@@ -175,7 +175,7 @@ namespace
 	VA(0x005ba550, 0x9a)
 	void add_hero_to_pool(std::vector< t_counted_ptr<t_hero_carryover_data> >& pool, t_counted_ptr<t_hero_carryover_data> hero)
 	{
-		assert(hero.get() != 0);
+		assert(hero.get() != NULL);
 		pool.push_back(hero);
 		std::push_heap(pool.begin(), pool.end(), t_sort_by_power());
 	}
@@ -612,12 +612,12 @@ t_counted_ptr<t_hero_carryover_data> t_carryover_data::retrieve_named_hero(std::
 	t_counted_ptr<t_hero_carryover_data> hero = retrieve_named_hero_from_pool(name, m_human_heroes);
 	t_player_color                       color;
 
-	if (hero.get() != 0)
+	if (hero.get() != NULL)
 		return hero;
 	for (color = static_cast<t_player_color>(0); color < k_max_players; enum_incr(color))
 	{
 		hero = retrieve_named_hero_from_pool(name, m_heroes[color]);
-		if (hero.get() != 0)
+		if (hero.get() != NULL)
 			return hero;
 	}
 	return hero;

@@ -438,8 +438,8 @@ public:
 	t_battlefield_cell const&                 get_cell(t_map_point_2d const& position) const;
 	t_combat_window*                          get_combat_window() const;
 	t_combat_creature*                        get_creature(t_map_point_2d const& position) const;
-	t_combat_creature*                        get_creature(int id) const;              // 0 if there is none
-	t_counted_ptr<t_stationary_combat_object> get_stationary_object(int id) const; // 0 if there is none
+	t_combat_creature*                        get_creature(int id) const;              // NULL if there is none
+	t_counted_ptr<t_stationary_combat_object> get_stationary_object(int id) const; // NULL if there is none
 	t_ai_combat_data_cache&                   get_data_cache() const
 	{
 		return m_data_cache;
@@ -528,7 +528,7 @@ public:
 	bool                                is_remote_controlled(t_combat_creature const& creature) const;
 	bool                                has_creature_dialog() const
 	{
-		return m_creature_dialog != 0;
+		return m_creature_dialog != NULL;
 	}
 	bool                                is_dialog_delay() const // whether the dialog of a creature has only just been closed
 	{
@@ -594,7 +594,7 @@ public:
 	void                                remove_viewer(t_battlefield_window* window)
 	{
 		if (m_window == window)
-			m_window = 0;
+			m_window = NULL;
 	}
 	void                                resolve_attacks();
 	void                                right_click(t_screen_point const& point);
@@ -762,7 +762,7 @@ protected:
 	t_bitmap_cursor                                     m_tower_cursor;
 	int                                                 m_turn;
 	t_battlefield_view_size_id                          m_view_size;
-	t_battlefield_window*                               m_window; // 0 if the player does not watch
+	t_battlefield_window*                               m_window; // NULL if the player does not watch
 	bool                                                m_waits_for_remote_action;
 	t_bitmap_cursor                                     m_walk_cursor;
 	t_stationary_combat_object_list                     m_castle_objects;

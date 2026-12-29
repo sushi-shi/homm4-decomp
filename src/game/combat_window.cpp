@@ -384,7 +384,7 @@ namespace
 		{
 			if (!m_is_answered)
 			{
-				m_dialog = new t_basic_dialog(0);
+				m_dialog = new t_basic_dialog(NULL);
 				m_dialog->set_text(k_text_wait_for_surrender_answer);
 				m_dialog->open();
 				m_dialog->run_modal();
@@ -402,7 +402,7 @@ namespace
 	t_surrender_request_listener::~t_surrender_request_listener()
 	{
 		get_network_manager()->remove_message_processor(this);
-		if (m_dialog != 0 && m_dialog->is_open())
+		if (m_dialog != NULL && m_dialog->is_open())
 			m_dialog->close();
 	}
 
@@ -576,9 +576,9 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 		attacker_map = get_battlefield_preset_map_resource_single(attacker_boat_type);
 	else if (attacker_boat_type == k_town_none && defender_boat_type != k_town_none)
 		defender_map = get_battlefield_preset_map_resource_single(defender_boat_type);
-	if (defender_map.get() != 0)
+	if (defender_map.get() != NULL)
 		preset_maps.push_back(defender_map);
-	if (attacker_map.get() != 0)
+	if (attacker_map.get() != NULL)
 		preset_maps.push_back(attacker_map);
 	if (preset_maps.size() != 0)
 		return;
@@ -588,7 +588,7 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 	if (location.on_bridge)
 	{
 		bridge_map = get_battlefield_preset_map_resource_bridge(k_combat_normal_bridge);
-		if (bridge_map.get() != 0)
+		if (bridge_map.get() != NULL)
 			preset_maps.push_back(bridge_map);
 	}
 }
@@ -648,7 +648,7 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 	t_creature_array*            defender = context->get_defender();
 	t_town*                      town = context->get_town();
 
-	create_battlefield(creator, town != 0, attacker->get_boat_type(), defender->get_boat_type(), seed);
+	create_battlefield(creator, town != NULL, attacker->get_boat_type(), defender->get_boat_type(), seed);
 	place_combatants(context->get_defender()->get_castle_level());
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
 }
@@ -731,7 +731,7 @@ void t_combat_window::initialize()
 			m_layout = k_bitmaps_1280.get();
 			break;
 	}
-	m_ready_creature = 0;
+	m_ready_creature = NULL;
 
 	t_window*             background;
 	t_window*             border; // Dead in retail (never read)
@@ -752,11 +752,11 @@ t_combat_window::~t_combat_window()
 {
 	if (m_is_message_processor)
 		get_network_manager()->remove_message_processor(this);
-	if (g_cheats_window != 0)
+	if (g_cheats_window != NULL)
 	{
 		if (g_cheats_window->is_open())
 			g_cheats_window->close();
-		g_cheats_window = 0;
+		g_cheats_window = NULL;
 	}
 }
 
@@ -771,7 +771,7 @@ void t_combat_window::quit()
 	assert(m_context);
 	assert(m_context->get_adventure_frame());
 	if (yes_no_dialog(k_text_do_you_want_to_quit))
-		m_context->get_adventure_frame()->do_quit(0);
+		m_context->get_adventure_frame()->do_quit(NULL);
 }
 
 VA(0x0062be30, 0x7)
@@ -1543,7 +1543,7 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
 	int                        rows = map.get_size(); // Dead in retail (never read)
 	int                        size = map.get_size();
 
-	t_combat_random_number_generator                             random(seed, 0);
+	t_combat_random_number_generator                             random(seed, NULL);
 	std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > preset_maps;
 	bool is_sea_battle = attacker_boat_type != k_town_none || defender_boat_type != k_town_none;
 
@@ -1779,7 +1779,7 @@ static bool shift_creature(t_battlefield& battlefield, t_combat_creature& creatu
 VA(0x0062e830, 0x1ac)
 static bool shift_toward(t_battlefield& battlefield, t_combat_creature* creature, t_combat_creature const* target, int count)
 {
-	if (creature == 0 || target == 0)
+	if (creature == NULL || target == NULL)
 		return false;
 
 	t_map_point_2d offset;
@@ -1860,7 +1860,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		creatures[i] = 0;
+		creatures[i] = NULL;
 		if (army[i].get_number() == 0)
 			continue;
 		if (army[i].get_wounds() >= army[i].get_hit_points() || army[i].is_dead())
@@ -1872,7 +1872,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 
 		position = k_combat_start_position[formation][defender][i] - t_map_point_2d(size - 1, size - 1) / 2;
 		assert(!battlefield.off_map(*creature, position));
-		assert(battlefield.can_place(*creature, position, 0));
+		assert(battlefield.can_place(*creature, position, NULL));
 		battlefield.place_object(creature, position << 4);
 		creature->set_wait_animation();
 
@@ -1883,7 +1883,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 
 		t_stationary_combat_object* tower = battlefield.get_tower(creature->get_cell_position(), creature->get_footprint());
 
-		if (tower != 0)
+		if (tower != NULL)
 			creature->place_in_tower();
 		else if (formation >= k_formation_fort && formation <= k_formation_castle)
 		{
@@ -1892,7 +1892,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 			else
 				move_away_from_wall(battlefield, *creature);
 		}
-		if (army[i].get_hero() != 0)
+		if (army[i].get_hero() != NULL)
 		{
 			t_cast_once_visitor visitor(creature);
 
@@ -1937,14 +1937,14 @@ void t_combat_window::place_combatants(t_town_image_level castle_level)
 			defender_formation = k_formation_castle;
 			break;
 	}
-	if ((attacker_player == 0 || attacker_player->is_computer()) && m_context->allows_auto_arrange(false))
+	if ((attacker_player == NULL || attacker_player->is_computer()) && m_context->allows_auto_arrange(false))
 		auto_arrange(*attacker, *defender);
 	place_army(*m_battlefield, *attacker, attacker_formation,
-	           attacker_player == 0 ? k_player_gray : attacker_player->get_color(), false);
-	if ((defender_player == 0 || defender_player->is_computer()) && m_context->allows_auto_arrange(true))
+	           attacker_player == NULL ? k_player_gray : attacker_player->get_color(), false);
+	if ((defender_player == NULL || defender_player->is_computer()) && m_context->allows_auto_arrange(true))
 		auto_arrange(*defender, *attacker);
 	place_army(*m_battlefield, *defender, defender_formation,
-	           defender_player == 0 ? k_player_gray : defender_player->get_color(), true);
+	           defender_player == NULL ? k_player_gray : defender_player->get_color(), true);
 	m_battlefield->set_influences();
 }
 
@@ -2087,16 +2087,16 @@ void t_combat_window::create_displays(t_window* background)
 	m_creature_icon = new t_combat_creature_icon(rect, background, this);
 
 	layer = m_layout->find("health_icon");
-	if (layer != 0)
+	if (layer != NULL)
 	{
 		m_health_icon = new t_bitmap_layer_window(layer, -origin, background);
 		set_help(m_health_icon, help, "hits_left");
 	}
 	else
-		m_health_icon = 0;
+		m_health_icon = NULL;
 
 	layer = m_layout->find("health_text");
-	if (layer != 0)
+	if (layer != NULL)
 	{
 		m_health_text = new t_text_window(get_font(14), layer->get_rect() - origin, background, "", t_pixel_24(0, 0, 0));
 		m_health_text->set_center_horizontal();
@@ -2104,19 +2104,19 @@ void t_combat_window::create_displays(t_window* background)
 		set_help(m_health_text, help, "hits_left");
 	}
 	else
-		m_health_text = 0;
+		m_health_text = NULL;
 
 	layer = m_layout->find("spell_points_icon");
-	if (layer != 0)
+	if (layer != NULL)
 	{
 		m_spell_points_icon = new t_bitmap_layer_window(layer, -origin, background);
 		set_help(m_spell_points_icon, help, "spell_points_left");
 	}
 	else
-		m_spell_points_icon = 0;
+		m_spell_points_icon = NULL;
 
 	layer = m_layout->find("spell_points_text");
-	if (layer != 0)
+	if (layer != NULL)
 	{
 		m_spell_points_text =
 			new t_text_window(get_font(14), layer->get_rect() - origin, background, "", t_pixel_24(0, 0, 0));
@@ -2125,19 +2125,19 @@ void t_combat_window::create_displays(t_window* background)
 		set_help(m_spell_points_text, help, "spell_points_left");
 	}
 	else
-		m_spell_points_text = 0;
+		m_spell_points_text = NULL;
 
 	layer = m_layout->find("shots_icon");
-	if (layer != 0)
+	if (layer != NULL)
 	{
 		m_shots_icon = new t_bitmap_layer_window(layer, -origin, background);
 		set_help(m_shots_icon, help, "shots_left");
 	}
 	else
-		m_shots_icon = 0;
+		m_shots_icon = NULL;
 
 	layer = m_layout->find("shots_text");
-	if (layer != 0)
+	if (layer != NULL)
 	{
 		m_shots_text = new t_text_window(get_font(14), layer->get_rect() - origin, background, "", t_pixel_24(0, 0, 0));
 		m_shots_text->set_center_horizontal();
@@ -2145,20 +2145,20 @@ void t_combat_window::create_displays(t_window* background)
 		set_help(m_shots_text, help, "shots_left");
 	}
 	else
-		m_shots_text = 0;
+		m_shots_text = NULL;
 
 	for (i = 0; i < k_spell_icon_count; i++)
 	{
 		std::string name = format_string("spell_%d", i + 1);
 
 		layer = m_layout->find(name);
-		if (layer != 0)
+		if (layer != NULL)
 		{
 			rect = layer->get_rect() - origin;
 			m_spell_icons[i] = new t_spell_icon_window(k_spell_none, rect, background);
 		}
 		else
-			m_spell_icons[i] = 0;
+			m_spell_icons[i] = NULL;
 	}
 
 	layer = m_layout->find("action_text");
@@ -2172,7 +2172,7 @@ VA(0x00631940, 0x123)
 void t_combat_window::update_status_icons()
 {
 	bool shows_icons = m_displayers.empty();
-	bool shows_creature = m_ready_creature != 0 && m_displayers.empty();
+	bool shows_creature = m_ready_creature != NULL && m_displayers.empty();
 	bool shows_action = !m_displayers.empty();
 	int  i;
 
@@ -2185,21 +2185,21 @@ void t_combat_window::update_status_icons()
 		m_creature_icon->set_creature(m_ready_creature, false);
 	else
 		m_creature_icon->clear_creature();
-	if (m_health_icon != 0)
+	if (m_health_icon != NULL)
 		m_health_icon->set_visible(shows_icons);
-	if (m_health_text != 0)
+	if (m_health_text != NULL)
 		m_health_text->set_visible(shows_creature);
-	if (m_spell_points_icon != 0)
+	if (m_spell_points_icon != NULL)
 		m_spell_points_icon->set_visible(shows_icons);
-	if (m_spell_points_text != 0)
+	if (m_spell_points_text != NULL)
 		m_spell_points_text->set_visible(shows_creature);
-	if (m_shots_icon != 0)
+	if (m_shots_icon != NULL)
 		m_shots_icon->set_visible(shows_icons);
-	if (m_shots_text != 0)
+	if (m_shots_text != NULL)
 		m_shots_text->set_visible(shows_creature);
 	for (i = 0; i < k_spell_icon_count; i++)
 	{
-		if (m_spell_icons[i] != 0)
+		if (m_spell_icons[i] != NULL)
 		{
 			if (m_spell_icons[i]->get_spell() == k_spell_none)
 				m_spell_icons[i]->set_visible(false);
@@ -2221,19 +2221,19 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 	std::string text;
 
 	m_ready_creature = creature;
-	if (creature != 0)
+	if (creature != NULL)
 	{
-		if (m_health_text != 0)
+		if (m_health_text != NULL)
 		{
 			text = format_string("%d", creature->get_remaining_hitpoints());
 			m_health_text->set_text(text);
 		}
-		if (m_spell_points_text != 0)
+		if (m_spell_points_text != NULL)
 		{
 			text = format_string("%d", creature->get_spell_points());
 			m_spell_points_text->set_text(text);
 		}
-		if (m_shots_text != 0)
+		if (m_shots_text != NULL)
 		{
 			if (creature->has_ability(k_ability_ranged))
 			{
@@ -2256,13 +2256,13 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 
 		if (creature->get_guardian_robe() > 0)
 		{
-			if (m_spell_icons[0] != 0)
+			if (m_spell_icons[0] != NULL)
 				m_spell_icons[0]->set_spell(k_spell_robe_of_the_guardian);
 			i = 1;
 		}
 		while (it != spells.end() && i != k_spell_icon_count)
 		{
-			if (m_spell_icons[i] != 0)
+			if (m_spell_icons[i] != NULL)
 			{
 				m_spell_icons[i]->set_spell(*it);
 				it++;
@@ -2271,7 +2271,7 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 		}
 		while (i != k_spell_icon_count)
 		{
-			if (m_spell_icons[i] != 0)
+			if (m_spell_icons[i] != NULL)
 				m_spell_icons[i]->set_spell(k_spell_none);
 			i++;
 		}
@@ -2358,7 +2358,7 @@ void t_combat_window::new_game()
 
 	t_counted_ptr<t_adventure_map> map = read_new_game(this);
 
-	if (map == 0)
+	if (map == NULL)
 		return;
 
 	t_adventure_frame*             frame = m_context->get_adventure_frame();
@@ -2379,7 +2379,7 @@ void t_combat_window::load_game()
 
 	t_counted_ptr<t_adventure_map> map = read_saved_game(this);
 
-	if (map == 0)
+	if (map == NULL)
 		return;
 
 	t_counted_ptr<t_combat_window> self = this;
@@ -2422,7 +2422,7 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 	t_combat_creature* creature = battlefield.get_acting_creature();
 	t_hero*            hero = creature->get_hero();
 
-	if (hero == 0)
+	if (hero == NULL)
 	{
 		ok_dialog(k_text_not_a_hero);
 		return;
@@ -2485,7 +2485,7 @@ bool t_combat_window::menu_click(int item)
 				t_counted_ptr<t_combat_window> self = this;
 				t_adventure_frame*             frame = m_context->get_adventure_frame();
 
-				if (frame != 0)
+				if (frame != NULL)
 					frame->game_over(t_game_over_result(item == k_cheat_win_scenario),
 					                 frame->get_map()->get_local_player().get_team(), true);
 				return true;
@@ -2511,7 +2511,7 @@ void t_combat_window::options_click(t_button*)
 	dialog->run_modal();
 	if (is_open())
 	{
-		if (get_show_combat_movement_shading() && m_battlefield->get_movement_shading_creature() != 0)
+		if (get_show_combat_movement_shading() && m_battlefield->get_movement_shading_creature() != NULL)
 			m_battlefield->show_movement_shading(m_battlefield->get_movement_shading_creature());
 		else
 			m_battlefield->hide_movement_shading();
@@ -2669,8 +2669,8 @@ VA(0x00633470, 0x121)
 void t_combat_window::on_close()
 {
 	stop_music();
-	m_ready_creature = 0;
-	m_battlefield = 0;
+	m_ready_creature = NULL;
+	m_battlefield = NULL;
 	if (m_is_message_processor)
 	{
 		get_network_manager()->remove_message_processor(this);
@@ -2678,15 +2678,15 @@ void t_combat_window::on_close()
 	}
 
 	t_adventure_frame*      frame = m_context->get_adventure_frame();
-	t_adventure_map_window* window = 0;
+	t_adventure_map_window* window = NULL;
 
-	if (frame != 0)
+	if (frame != NULL)
 		window = frame->get_map_window();
-	if (window != 0)
+	if (window != NULL)
 		window->enable_animation(show_adventure_animations());
-	if (g_cheats_window != 0 && g_cheats_window->is_open())
+	if (g_cheats_window != NULL && g_cheats_window->is_open())
 		g_cheats_window->close();
-	g_cheats_window = 0;
+	g_cheats_window = NULL;
 }
 
 VA(0x006335a0, 0x20)
@@ -2714,25 +2714,25 @@ bool t_combat_window::key_down(t_key_event event)
 	{
 		t_counted_ptr<t_chat_processor> processor = m_context->get_adventure_frame()->get_chat_processor();
 
-		if (processor != 0)
+		if (processor != NULL)
 		{
-			if (m_chat_window == 0)
+			if (m_chat_window == NULL)
 				m_chat_window = new t_chat_window(this, processor);
 			else
 			{
 				m_chat_window->close();
-				m_chat_window = 0;
+				m_chat_window = NULL;
 			}
 		}
 		return true;
 	}
 	if (event.check_key_event(k_key_tab))
 	{
-		if (g_cheats_window != 0 && g_cheats_window->is_open())
+		if (g_cheats_window != NULL && g_cheats_window->is_open())
 			g_cheats_window->close();
 		if (m_context->get_adventure_map()->is_network())
 			return true;
-		g_cheats_window = 0;
+		g_cheats_window = NULL;
 		g_cheats_window = new t_dialog_cheat(this, m_context->get_adventure_map());
 		return true;
 	}
@@ -2751,7 +2751,7 @@ bool t_combat_window::key_down(t_key_event event)
 	{
 		t_combat_creature* creature = m_battlefield->get_acting_creature();
 
-		if (creature != 0)
+		if (creature != NULL)
 		{
 			if (m_battlefield->can_shoot(*creature))
 				m_battlefield->set_cursor_mode(k_combat_cursor_mode_ranged);
@@ -2764,7 +2764,7 @@ bool t_combat_window::key_down(t_key_event event)
 	else if (event.check_key_event(k_key_f10))
 	{
 		set_show_combat_movement_shading(!get_show_combat_movement_shading());
-		if (get_show_combat_movement_shading() && m_battlefield->get_movement_shading_creature() != 0)
+		if (get_show_combat_movement_shading() && m_battlefield->get_movement_shading_creature() != NULL)
 			m_battlefield->show_movement_shading(m_battlefield->get_movement_shading_creature());
 		else
 			m_battlefield->hide_movement_shading();
@@ -2800,7 +2800,7 @@ bool t_combat_window::process_message(t_counted_ptr<t_network_message> message)
 	switch (type)
 	{
 		case k_message_chat:
-			if (type == k_message_chat && m_chat_window == 0)
+			if (type == k_message_chat && m_chat_window == NULL)
 				get_dialog_sound(k_dialog_sound_cyclops_melee)->play(get_sound_volume());
 			return false;
 		case k_message_player_left:
@@ -2830,11 +2830,11 @@ bool t_combat_window::process_message(t_counted_ptr<t_network_message> message)
 VA(0x00633e70, 0x3b)
 void t_combat_window::message_processed()
 {
-	if (m_battlefield == 0)
+	if (m_battlefield == NULL)
 		return;
 	if (m_battlefield->get_state() == k_combat_state_turn_start)
 		process_start_messages();
-	if (m_battlefield != 0 && m_battlefield->get_state() == k_combat_state_remote_turn)
+	if (m_battlefield != NULL && m_battlefield->get_state() == k_combat_state_remote_turn)
 		process_action_messages();
 }
 
@@ -3268,7 +3268,7 @@ void t_combat_window::net_cast_spell(t_network_message* message)
 
 	t_counted_ptr<t_combat_spell> combat_spell = create_combat_spell(*m_battlefield, spell);
 
-	if (combat_spell != 0)
+	if (combat_spell != NULL)
 	{
 		if (from_artifact)
 			combat_spell->set_artifact(slot, backpack_index);

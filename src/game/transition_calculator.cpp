@@ -430,7 +430,7 @@ VA(0x008c1d80, 0xd8)
 t_shroud_tile t_shroud_transition_traits::get_tile(t_shroud_map const& map, t_level_map_point_2d const& point,
                                                    t_direction direction)
 {
-	assert(map.map != 0);
+	assert(map.map != NULL);
 	assert(direction >= 0 && direction < k_direction_count);
 
 	t_level_map_point_2d neighbor = point + get_direction_offset(direction);
@@ -509,7 +509,7 @@ inline bool same_group(int left, int right)
 
 inline t_full_terrain_type t_terrain_transition_traits::get_type(t_abstract_tile const* tile)
 {
-	assert(tile != 0);
+	assert(tile != NULL);
 	return t_full_terrain_type(tile->get_terrain(), tile->get_terrain_subtype());
 }
 
@@ -520,7 +520,7 @@ inline t_full_terrain_type t_terrain_transition_traits::get_type(t_terrain_trans
 
 inline t_road_type t_road_transition_traits::get_type(t_abstract_tile const* tile)
 {
-	assert(tile != 0);
+	assert(tile != NULL);
 	return tile->get_road_type();
 }
 
@@ -531,7 +531,7 @@ inline t_road_type t_road_transition_traits::get_type(t_road_transition const& t
 
 inline t_tile_visibility t_shroud_transition_traits::get_type(t_shroud_tile tile)
 {
-	assert(tile.tile_ptr != 0);
+	assert(tile.tile_ptr != NULL);
 	return tile.tile_ptr->get_visibility(tile.team);
 }
 
@@ -901,7 +901,7 @@ bool t_shroud_transition_calculator::t_impl::set_transitions(t_abstract_adventur
 
 	t_shroud_transition_map const* transition_map = map.get_const_shroud_transition_map_ptr(team);
 
-	if (transition_map == 0)
+	if (transition_map == NULL)
 		return false;
 	m_tile = t_shroud_tile(&map.get_const_tile(point), team);
 

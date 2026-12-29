@@ -35,7 +35,7 @@ t_shared_file::t_shared_file(std::string name, std::string mode, t_derived_file_
 VA(0x00841560, 0xa5)
 t_shared_file::~t_shared_file()
 {
-	if (m_file.get() != 0)
+	if (m_file.get() != NULL)
 		m_file->close();
 }
 
@@ -73,14 +73,14 @@ bool t_resource_shared_file::close()
 {
 	bool result = false;
 
-	if (m_file.get() != 0)
+	if (m_file.get() != NULL)
 		result = m_file->close();
 	return result;
 }
 
 bool t_resource_shared_file::is_open()
 {
-	if (m_file.get() == 0)
+	if (m_file.get() == NULL)
 		return false;
 	return m_file->is_open();
 }

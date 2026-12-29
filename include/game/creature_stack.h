@@ -183,7 +183,7 @@ public:
 		m_raw_adventure_movement_left = movement;
 	}
 
-	t_creature* get_creature() // 0 for heroes
+	t_creature* get_creature() // NULL for heroes
 	{
 		return const_cast<t_creature*>(get_const_creature());
 	}

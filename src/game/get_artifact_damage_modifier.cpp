@@ -436,7 +436,7 @@ int get_artifact_damage(t_creature_stack const& stack, bool ranged)
 	t_hero const*    hero = stack.get_hero();
 	std::vector<int> damage;
 
-	if (hero == 0)
+	if (hero == NULL)
 		return 0;
 	return get_artifact_damage(*hero, ranged, damage);
 }
@@ -724,7 +724,7 @@ bool use_parchment(t_hero& hero, t_artifact const& artifact, std::string* messag
 	t_parchment_visitor visitor(hero);
 
 	artifact.accept(visitor);
-	if (message != 0)
+	if (message != NULL)
 		*message = visitor.get_message();
 	return visitor.used();
 }
@@ -807,7 +807,7 @@ static bool has_effect(t_hero const& hero, t_artifact_effect_type type, t_artifa
 	t_effect_presence_visitor visitor(type);
 	bool                      result = hero.accept(visitor);
 
-	if (result && artifact != 0)
+	if (result && artifact != NULL)
 		*artifact = visitor.get_artifact();
 	return result;
 }
@@ -815,7 +815,7 @@ static bool has_effect(t_hero const& hero, t_artifact_effect_type type, t_artifa
 VA(0x00726780, 0x12)
 bool has_seamans_hat(t_hero const& hero)
 {
-	return has_effect(hero, k_artifact_effect_seamans_hat, 0);
+	return has_effect(hero, k_artifact_effect_seamans_hat, NULL);
 }
 
 VA(0x00726820, 0x15)

@@ -22,7 +22,7 @@ static t_combat_creature* find_leech_target(t_battlefield& battlefield, t_combat
 {
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	t_combat_creature*               result = 0;
+	t_combat_creature*               result = NULL;
 	int                              result_resistance;
 	int                              result_distance;
 
@@ -44,7 +44,7 @@ static t_combat_creature* find_leech_target(t_battlefield& battlefield, t_combat
 		int resistance = target->get_magic_resistance(k_spell_mana_leech);
 		int distance = creature.get_edge_distance(*target);
 
-		if (result != 0)
+		if (result != NULL)
 		{
 			if (resistance > result_resistance)
 				continue;
@@ -74,7 +74,7 @@ static t_combat_creature* find_leech_recipient(t_battlefield& battlefield, t_com
 {
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	t_combat_creature*               result = 0;
+	t_combat_creature*               result = NULL;
 	float                            result_ratio;
 	int                              result_distance;
 
@@ -94,7 +94,7 @@ static t_combat_creature* find_leech_recipient(t_battlefield& battlefield, t_com
 		float ratio = static_cast<float>(recipient->get_spell_points()) / recipient->get_maximum_spell_points();
 		int   distance = creature.get_edge_distance(*recipient);
 
-		if (result != 0)
+		if (result != NULL)
 		{
 			if (ratio > result_ratio)
 				continue;
@@ -134,7 +134,7 @@ static void leech_impact(t_counted_ptr<t_combat_creature> target, t_map_point_2d
 
 	t_combat_creature* recipient = find_leech_recipient(battlefield, *creature);
 
-	if (recipient == 0)
+	if (recipient == NULL)
 	{
 		battlefield.update_state();
 		return;
@@ -181,7 +181,7 @@ bool begin_mana_leech(t_battlefield& battlefield)
 
 	t_combat_creature* target = find_leech_target(battlefield, *creature);
 
-	if (target == 0)
+	if (target == NULL)
 		return false;
 
 	t_handler_1<t_combat_creature&> end_handler;

@@ -28,8 +28,8 @@ t_army_list_window::t_army_list_window(t_screen_rect const& rect, t_window* pare
 	: t_window(rect, k_invisible, parent)
 {
 	m_bitmaps = g_army_rings.get();
-	m_armies = 0;
-	m_scrollbar = 0;
+	m_armies = NULL;
+	m_scrollbar = NULL;
 	m_hide_empty_rings = hide_empty_rings;
 	m_first_visible = 0;
 	m_selected = -1;
@@ -65,7 +65,7 @@ void t_army_list_window::add_item(t_screen_point point, t_bitmap_layer const* mo
 	int           index = m_items.size();
 	t_screen_rect rect;
 
-	item.army = 0;
+	item.army = NULL;
 	item.button = new t_button(point + portrait_point, this);
 	item.background = new t_bitmap_layer_window(background, point, this);
 	rect = move_image->get_rect() + point;
@@ -88,7 +88,7 @@ void t_army_list_window::add_item(t_screen_point point, t_bitmap_layer const* mo
 VA(0x00541000, 0x1d1)
 t_army_list_window::~t_army_list_window()
 {
-	if (m_armies != 0)
+	if (m_armies != NULL)
 		m_armies->detach(this);
 }
 
@@ -96,7 +96,7 @@ VA(0x005411e0, 0x5f)
 void t_army_list_window::attach(t_scrollbar* scrollbar)
 {
 	m_scrollbar = scrollbar;
-	if (scrollbar == 0)
+	if (scrollbar == NULL)
 		return;
 	scrollbar->set_handler(bound_handler(*this, &t_army_list_window::on_scroll));
 	set_scrollbar();
@@ -125,7 +125,7 @@ void t_army_list_window::set_scrollbar()
 VA(0x005413c0, 0x22)
 void t_army_list_window::detach()
 {
-	m_armies = 0;
+	m_armies = NULL;
 }
 
 VA(0x005413f0, 0x28)
@@ -175,7 +175,7 @@ void t_army_list_window::set_army_array(t_army_array* armies)
 {
 	if (armies == m_armies)
 		return;
-	if (m_armies != 0)
+	if (m_armies != NULL)
 		m_armies->detach(this);
 	armies->attach(this);
 	m_armies = armies;
@@ -224,7 +224,7 @@ void t_army_list_window::update()
 
 		t_hero const* hero = leader.get_hero();
 
-		if (hero != 0)
+		if (hero != NULL)
 		{
 			std::string hero_text;
 
@@ -236,7 +236,7 @@ void t_army_list_window::update()
 			text = replace_keywords(k_text_creature, "%number", format_string("%i", leader.get_number()), "%name",
 			                        leader.get_name(false));
 		item.portrait->set_right_click_text(text);
-		if (item.portrait->get_bitmap() != 0)
+		if (item.portrait->get_bitmap() != NULL)
 			item.background->set_visible(false);
 		else
 			item.background->set_visible(true);
@@ -268,7 +268,7 @@ void t_army_list_window::update()
 	{
 		t_item& item = m_items[i];
 
-		item.army = 0;
+		item.army = NULL;
 		item.button->set_visible(false);
 		item.move_window->set_visible(false);
 		item.strength_window->set_visible(false);
@@ -306,7 +306,7 @@ void t_army_list_window::set_highlight(int index)
 VA(0x005426d0, 0x11f)
 void t_army_list_window::select(t_button* button, int index)
 {
-	if (m_armies == 0)
+	if (m_armies == NULL)
 		return;
 	if (index + m_first_visible >= m_armies->size())
 		return;
@@ -317,7 +317,7 @@ void t_army_list_window::select(t_button* button, int index)
 VA(0x005427f0, 0x5a)
 void t_army_list_window::double_click(t_button* button, int index)
 {
-	if (m_armies == 0)
+	if (m_armies == NULL)
 		return;
 	if (index + m_first_visible >= m_armies->size())
 		return;
@@ -333,8 +333,8 @@ void t_army_list_window::on_scroll(t_scrollbar* scrollbar, int position)
 	update();
 }
 
-// Retail bug: for an army that is not in the list, and for 0, the list jumps to its top, because i
-// is -1 then. t_town_list_window::select_town() asks first.
+// Retail bug: for NULL or an army outside the list, i is -1 and the list jumps to the top.
+// t_town_list_window::select_town() checks first.
 VA(0x00542870, 0x2ae)
 void t_army_list_window::select_army(t_army* army)
 {
@@ -372,21 +372,21 @@ VA(0x00542c00, 0x15d)
 void t_army_list_window::move_selection_over_sleepers(int distance, bool wrap)
 {
 	int     moved = 0;
-	t_army* army = 0;
+	t_army* army = NULL;
 
 	do
 	{
 		army = move_selection(distance, wrap);
 		moved += distance;
 	} while (moved < m_armies->size() && army->get_sleeping());
-	select(0, m_selected - m_first_visible);
+	select(NULL, m_selected - m_first_visible);
 }
 
 VA(0x00542d60, 0xcf)
 t_army* t_army_list_window::move_selection(int distance, bool wrap)
 {
 	if (!m_armies || m_armies->empty())
-		return 0;
+		return NULL;
 
 	int index = m_selected + distance;
 
@@ -414,6 +414,6 @@ t_army* t_army_list_window::move_selection(int distance, bool wrap)
 VA(0x00542e30, 0x7c)
 void t_army_list_window::on_visibility_change()
 {
-	if (m_scrollbar != 0)
+	if (m_scrollbar != NULL)
 		m_scrollbar->set_visible(is_visible() && get_max_index() > 0);
 }

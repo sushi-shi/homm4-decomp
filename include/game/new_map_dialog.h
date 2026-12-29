@@ -36,12 +36,12 @@ class t_new_map_file_info : public t_counted_object
 public:
 	bool is_folder() const
 	{
-		return get_file_header_ptr() == 0;
+		return get_file_header_ptr() == NULL;
 	}
 
 	virtual std::string const&            get_description() const = 0;
 	virtual t_campaign_file_header*       get_file_header_ptr() = 0;
-	virtual t_campaign_file_header const* get_file_header_ptr() const = 0; // 0 for a folder
+	virtual t_campaign_file_header const* get_file_header_ptr() const = 0; // NULL for a folder
 	virtual std::string const&            get_file_name() const = 0;
 	virtual std::string const&            get_loss_condition() const = 0;
 	virtual std::string const&            get_name() const = 0;
@@ -193,7 +193,7 @@ protected:
 
 inline t_campaign_file_header& t_new_map_dialog::get_file_header()
 {
-	assert(m_folder_entries[m_selected_item]->get_file_header_ptr() != 0);
+	assert(m_folder_entries[m_selected_item]->get_file_header_ptr() != NULL);
 	return *m_folder_entries[m_selected_item]->get_file_header_ptr();
 }
 

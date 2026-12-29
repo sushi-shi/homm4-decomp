@@ -231,14 +231,14 @@ void t_dialog_file::file_selected(t_button* button, int number)
 class t_directory_changer
 {
 public:
-	explicit t_directory_changer(char const* path, bool* succeeded = 0)
+	explicit t_directory_changer(char const* path, bool* succeeded = NULL)
 	{
 		_getcwd(m_old_path, sizeof(m_old_path));
 		m_old_path[sizeof(m_old_path) - 1] = 0;
 
 		bool result = _chdir(path) == 0;
 
-		if (succeeded != 0)
+		if (succeeded != NULL)
 			*succeeded = result;
 	}
 	~t_directory_changer()
@@ -310,9 +310,9 @@ void t_dialog_file::read_directory(std::string const& path)
 
 			char* extension = strrchr(find_data.name, '.');
 
-			if (extension == 0 || stricmp(extension, ".h4s") != 0)
+			if (extension == NULL || stricmp(extension, ".h4s") != 0)
 				continue;
-			if (file.open(find_data.name, std::ios_base::in | std::ios_base::binary) == 0)
+			if (file.open(find_data.name, std::ios_base::in | std::ios_base::binary) == NULL)
 				continue;
 			try
 			{
@@ -322,7 +322,7 @@ void t_dialog_file::read_directory(std::string const& path)
 				data.name = find_data.name;
 				data.name = data.name.substr(0, extension - find_data.name);
 				data.time = find_data.time_write;
-				if (read(stream, header, 0))
+				if (read(stream, header, NULL))
 				{
 					data.header = header;
 					m_files.push_back(data);
@@ -341,7 +341,7 @@ void t_dialog_file::read_directory(std::string const& path)
 	m_selected_file = 0;
 	std::sort(m_files.begin(), m_files.end());
 	m_scrollbar->set_position(0);
-	file_scroll(0, 0);
+	file_scroll(NULL, 0);
 }
 
 static int const k_oldest_version = 12;

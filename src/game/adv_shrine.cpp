@@ -142,7 +142,7 @@ void t_adv_shrine::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		hero = creatures[i].get_hero();
-		if (hero == 0 || hero->is_dead())
+		if (hero == NULL || hero->is_dead())
 			continue;
 		if (hero->in_spellbook(m_spell))
 			is_known = true;
@@ -156,7 +156,7 @@ void t_adv_shrine::activate_trigger(t_army* army, t_adv_map_point const& point, 
 
 	std::string     text;
 	std::string     title;
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	dialog->add_ok_button();
 	title = get_text("name");
@@ -312,7 +312,7 @@ float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 		{
 			t_hero const* hero = army[i].get_const_hero();
 
-			if (hero != 0 && !hero->in_spellbook(m_spell))
+			if (hero != NULL && !hero->in_spellbook(m_spell))
 				value += ai_value_of_spell(hero, m_spell, &army, false);
 		}
 	}
@@ -322,7 +322,7 @@ float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 		{
 			t_hero const* hero = army[i].get_const_hero();
 
-			if (hero == 0)
+			if (hero == NULL)
 				continue;
 			value += ai_value_of_generic_spell(hero, &army, get_alignment(), get_spell_level());
 		}

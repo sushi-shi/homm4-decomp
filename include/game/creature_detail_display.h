@@ -41,7 +41,7 @@ public:
 	}
 
 protected:
-	// The height of the text is that of the layer if none is given. 0 without a layer.
+	// The height of the text is that of the layer if none is given. NULL without a layer.
 	t_text_window* create_text(std::string name, std::string text, int height);
 	t_text_window* create_text(std::string name, std::string label_name, std::string label, int height);
 	void           set_skills(t_creature const& creature);

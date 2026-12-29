@@ -37,7 +37,7 @@ void t_adv_border_gate::activate_trigger(t_army* army, t_adv_map_point const& po
 
 	if (!player->has_key(color))
 	{
-		if (player != 0 && !player->is_computer())
+		if (player != NULL && !player->is_computer())
 		{
 			std::string                   text;
 			std::string                   tent_name;
@@ -47,7 +47,7 @@ void t_adv_border_gate::activate_trigger(t_army* army, t_adv_map_point const& po
 
 			tent_name = ::get_name(tent_type);
 			text = replace_keywords(get_text("Denied"), "%keymaster_tent_name", tent_name);
-			dialog = new t_basic_dialog(0);
+			dialog = new t_basic_dialog(NULL);
 			dialog->set_text(text, k_justify_left);
 			dialog->add_ok_button();
 			dialog->open(get_dialog_bottom(point));
@@ -67,7 +67,7 @@ bool t_adv_border_gate::blocks_army(t_creature_array const& army, t_path_search_
 {
 	t_player* player = army.get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return true;
 	return !player->has_key(get_major_subtype());
 }
@@ -77,7 +77,7 @@ bool t_adv_border_gate::is_triggered_by(t_creature_array const& army) const
 {
 	t_player* player = army.get_owner();
 
-	if (player == 0)
+	if (player == NULL)
 		return true;
 	return !player->has_key(get_major_subtype());
 }

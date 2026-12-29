@@ -218,7 +218,7 @@ private:
 	bool                                 m_is_host;
 	bool                                 m_is_saved_game;
 	t_window*                            m_game_type_icon;
-	t_player_panel*                      m_local_panel; // that of the player at this computer, or 0
+	t_player_panel*                      m_local_panel; // that of the player at this computer, or NULL
 	std::string                          m_map_name;
 	t_text_window*                       m_map_name_window;
 	bool                                 m_guards_move;

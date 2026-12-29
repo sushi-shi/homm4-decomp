@@ -522,7 +522,7 @@ bool t_image_sequence_24::read(std::streambuf& stream)
 	{
 		return false;
 	}
-	return read_version(stream, version, 0);
+	return read_version(stream, version, NULL);
 }
 
 VA(0x00749c80, 0x23b)
@@ -547,7 +547,7 @@ bool t_image_sequence_24::read_version(std::streambuf& stream, int version, std:
 	if (!set_frames(frames))
 		return false;
 	set_offset(offset);
-	if (name != 0)
+	if (name != NULL)
 		new_name.swap(*name);
 	return true;
 }

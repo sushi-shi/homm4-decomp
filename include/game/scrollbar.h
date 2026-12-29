@@ -72,7 +72,7 @@ protected:
 	int                               m_min_value;
 	int                               m_max_value;
 	int                               m_page_size;
-	t_counted_ptr<t_window>           m_thumb; // 0 if there is no room for it
+	t_counted_ptr<t_window>           m_thumb; // NULL if there is no room for it
 	int                               m_position;
 	bool                              m_is_vertical;
 	t_pressed_button                  m_pressed_button;

@@ -15,7 +15,7 @@ VA(0x005b7990, 0x1dd)
 t_caravan::t_caravan(t_adventure_map* map, int arrival_day, t_adventure_object* origin, t_counted_ptr<t_town> destination,
                      int owner_number)
 	: m_arrival_day(arrival_day), m_destination(destination), m_id(0), m_map(map),
-	  m_origin_name(origin != 0 ? origin->get_name() : ""), m_owner_number(owner_number)
+	  m_origin_name(origin != NULL ? origin->get_name() : ""), m_owner_number(owner_number)
 {
 }
 
@@ -85,11 +85,11 @@ bool t_caravan::has_arrived() const
 {
 	int                day;
 	int                player_number;
-	t_adventure_frame* frame = 0;
+	t_adventure_frame* frame = NULL;
 
-	if (m_map->get_map_window() != 0)
+	if (m_map->get_map_window() != NULL)
 		frame = m_map->get_map_window()->get_frame();
-	if (frame != 0)
+	if (frame != NULL)
 	{
 		day = frame->get_displayed_day();
 		player_number = frame->get_displayed_player_number();
@@ -140,18 +140,18 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 		t_adventure_tile const* tile = &m_map->get_adv_tile(t_level_map_point_2d(map_point));
 		int const*              trigger;
 
-		for (trigger = tile->triggers_begin(false); m_destination.get() == 0 && trigger != tile->triggers_end(false); ++trigger)
+		for (trigger = tile->triggers_begin(false); m_destination.get() == NULL && trigger != tile->triggers_end(false); ++trigger)
 		{
 			t_abstract_adv_object* object = &m_map->get_object(*trigger);
 			t_town*                town = dynamic_cast<t_town*>(object);
 
-			if (town != 0)
+			if (town != NULL)
 				m_destination = town;
 		}
-		if (m_destination.get() == 0)
+		if (m_destination.get() == NULL)
 			return false;
 
-		t_adventure_object* origin = 0;
+		t_adventure_object* origin = NULL;
 
 		map_point.row = get<int>(stream);
 		map_point.column = get<int>(stream);
@@ -178,16 +178,16 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 					origin = owned;
 					is_owned = true;
 				}
-				else if (origin == 0)
+				else if (origin == NULL)
 				{
 					t_stationary_adventure_object* stationary = dynamic_cast<t_stationary_adventure_object*>(object);
 
-					if (stationary != 0)
+					if (stationary != NULL)
 						origin = stationary;
 				}
 			}
 		}
-		if (origin == 0)
+		if (origin == NULL)
 			return false;
 		m_origin_name = origin->get_name();
 	}
@@ -196,7 +196,7 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 		unsigned int id = read_adventure_global_id(stream);
 
 		m_destination = dynamic_cast<t_town*>(m_map->get_object_by_global_id(id));
-		if (m_destination.get() == 0)
+		if (m_destination.get() == NULL)
 			return false;
 		if (!read_string16(stream, m_origin_name))
 			return false;

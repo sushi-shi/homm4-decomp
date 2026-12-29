@@ -34,7 +34,7 @@ VA(0x006088b0, 0x44)
 void t_combat_object_registration_base::register_object(t_combat_object_type          type,
                                                         t_combat_object_factory_base* factory)
 {
-	assert(get_create_functions()[type] == 0);
+	assert(get_create_functions()[type] == NULL);
 	get_create_functions()[type] = factory;
 }
 
@@ -44,8 +44,8 @@ t_combat_saveable_object* create_combat_object(t_battlefield& battlefield, t_com
 	t_combat_object_factory_base* factory = get_create_functions()[type];
 	t_combat_saveable_object*     result;
 
-	if (factory == 0)
-		return 0;
+	if (factory == NULL)
+		return NULL;
 	result = factory->create(battlefield);
 	assert(result->get_object_type() == type);
 	return result;

@@ -13,7 +13,7 @@ int const k_border_size = 4;
 
 VA(0x00727490, 0x1eb)
 t_help_balloon::t_help_balloon(t_screen_point point, char const* text)
-	: t_text_window(::get_font(17), 0, text, t_pixel_24(0, 0, 0))
+	: t_text_window(::get_font(17), NULL, text, t_pixel_24(0, 0, 0))
 {
 	m_transparency = k_opaque;
 	m_has_drop_shadow = false;

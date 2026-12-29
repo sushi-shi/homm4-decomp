@@ -30,7 +30,7 @@ namespace t_adventure_event_functions
 	VA(0x00499020, 0x22d)
 	t_counted_ptr<t_memory_buffer_counted> create_event_buffer(t_adventure_object* object)
 	{
-		assert(object != 0);
+		assert(object != NULL);
 
 		t_counted_ptr<t_memory_buffer_counted> buffer = new t_memory_buffer_counted(k_memory_event_buffer_size);
 
@@ -50,7 +50,7 @@ namespace t_adventure_event_functions
 	VA(0x00499360, 0x205)
 	t_counted_ptr<t_memory_buffer_counted> create_state_cahce_buffer(t_adventure_object* object)
 	{
-		assert(object != 0);
+		assert(object != NULL);
 
 		t_counted_ptr<t_memory_buffer_counted> buffer = new t_memory_buffer_counted(k_memory_event_buffer_size);
 
@@ -69,13 +69,13 @@ namespace t_adventure_event_functions
 	VA(0x00499570, 0x300)
 	void read_object_from_state_cache(t_adventure_object* object, t_counted_ptr<t_memory_buffer_counted> buffer)
 	{
-		assert(object != 0);
+		assert(object != NULL);
 
 		t_inflate_filter stream(*buffer, k_compression);
 		int              version = object->get_version();
 		t_army*          army = dynamic_cast<t_army*>(object);
 
-		if (army != 0)
+		if (army != NULL)
 		{
 			t_float_object float_object(army);
 
@@ -89,7 +89,7 @@ namespace t_adventure_event_functions
 
 		t_stationary_adventure_object* stationary_object = dynamic_cast<t_stationary_adventure_object*>(object);
 
-		if (stationary_object != 0)
+		if (stationary_object != NULL)
 		{
 			t_float_object              float_object(stationary_object);
 			t_qualified_adv_object_type type;
@@ -133,7 +133,7 @@ t_adventure_event_base::t_adventure_event_base(int type)
 	m_player_number = 0;
 	m_end_time = 0;
 	m_is_valid = true;
-	m_playback = 0;
+	m_playback = NULL;
 }
 
 VA(0x00499a70, 0x2e)
@@ -141,7 +141,7 @@ bool t_adventure_event_base::attach_event_to_cache(t_adventure_map* map)
 {
 	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
 
-	if (object == 0)
+	if (object == NULL)
 		return false;
 	map->attach_event_to_state_cache(object, this);
 	return true;
@@ -171,7 +171,7 @@ VA(0x00499aa0, 0x16)
 bool t_adventure_event_base::finished()
 {
 	m_is_finished = true;
-	if (m_playback != 0)
+	if (m_playback != NULL)
 		m_playback->adventure_event_finished(this);
 	return true;
 }

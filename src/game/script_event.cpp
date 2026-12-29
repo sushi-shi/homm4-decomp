@@ -28,14 +28,14 @@ t_script_event::~t_script_event()
 // function that returns the pointer at +8, so the linker may have folded it with one.
 t_abstract_script_action const& t_script_event::get_script() const
 {
-	assert(m_script.get() != 0);
+	assert(m_script.get() != NULL);
 	return *m_script;
 }
 
 VA(0x00827db0, 0x75)
 void t_script_event::set_script(t_counted_ptr<t_abstract_script_action> script)
 {
-	assert(script.get() != 0);
+	assert(script.get() != NULL);
 	m_script = script;
 }
 
@@ -44,7 +44,7 @@ bool t_script_event::read(std::streambuf& stream, int version)
 {
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, version);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	m_script = script;
 	return true;
@@ -55,7 +55,7 @@ bool t_script_event::read_from_map(std::streambuf& stream, int map_format_versio
 {
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct_from_map(stream);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	m_script = script;
 	return true;

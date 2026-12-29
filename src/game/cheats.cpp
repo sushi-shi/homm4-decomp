@@ -111,7 +111,7 @@ t_dialog_cheat::t_dialog_cheat(t_window* window, t_adventure_map* map)
 	t_screen_point                   center;
 	t_handler_1<t_text_edit_window*> handler;
 
-	if (window == 0)
+	if (window == NULL)
 		window = get_main_window();
 	rect = get_main_window()->get_screen_rect();
 
@@ -148,7 +148,7 @@ void t_dialog_cheat::cheat_input_finished(t_text_edit_window* window)
 	std::string text = m_edit_window->get_text();
 
 	m_edit_window->close();
-	m_edit_window = 0;
+	m_edit_window = NULL;
 	close();
 	if (!m_window)
 		return;

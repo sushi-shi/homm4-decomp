@@ -75,7 +75,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 	if (!choice.is_enabled())
 		return true;
 
-	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 	dialog->set_text(choice.get_text());
 	dialog->add_cancel_button();
@@ -95,7 +95,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 			t_toggle_button* button = new t_toggle_button(t_screen_point(0, 0), dialog, data.maximum_count < 2);
 			int              portrait = choice.get_portrait(color);
 
-			create_creature_button(button, bitmaps.get(), get_hero_portrait(portrait, k_small_portrait_size), "", false, 0);
+			create_creature_button(button, bitmaps.get(), get_hero_portrait(portrait, k_small_portrait_size), "", false, NULL);
 
 			std::string name;
 			std::string biography;
@@ -133,7 +133,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 			count++;
 		}
 		else
-			data.buttons[color] = 0;
+			data.buttons[color] = NULL;
 	}
 
 	std::vector<t_player_setup>::iterator setup;
@@ -143,7 +143,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 		if (count == 1)
 		{
 			for (setup = setups.begin(); setup != setups.end(); ++setup)
-				setup->is_human = data.buttons[setup->color] != 0;
+				setup->is_human = data.buttons[setup->color] != NULL;
 		}
 		return true;
 	}

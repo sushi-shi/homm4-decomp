@@ -26,8 +26,8 @@ t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& re
 	m_justification = k_justify_left;
 	m_center_vertical = false;
 	m_has_drop_shadow = false;
-	m_up_button = 0;
-	m_down_button = 0;
+	m_up_button = NULL;
+	m_down_button = NULL;
 	m_buttons_are_visible = false;
 	init(rect);
 
@@ -61,8 +61,8 @@ t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_screen_point point, t
 	m_justification = k_justify_left;
 	m_center_vertical = false;
 	m_has_drop_shadow = false;
-	m_up_button = 0;
-	m_down_button = 0;
+	m_up_button = NULL;
+	m_down_button = NULL;
 	m_buttons_are_visible = false;
 	init(font->get_rect(text.c_str()) + point);
 	m_text_width = m_font->wrap_text(m_wrapped_text, m_text.c_str(), get_screen_rect().width());
@@ -76,8 +76,8 @@ t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_window* parent, char 
 	m_color = convert_to_16_bit(color);
 	m_justification = k_justify_left;
 	m_center_vertical = false;
-	m_up_button = 0;
-	m_down_button = 0;
+	m_up_button = NULL;
+	m_down_button = NULL;
 	m_buttons_are_visible = false;
 }
 
@@ -98,7 +98,7 @@ void t_text_window::init_scrollbar()
 	{
 		if (!m_scrolls_by_itself)
 		{
-			if (m_scrollbar == 0)
+			if (m_scrollbar == NULL)
 			{
 				m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);
 				m_scrollbar->set_handler(bound_handler(*this, &t_text_window::slider_change));
@@ -139,12 +139,12 @@ void t_text_window::init_scrollbar()
 	}
 	else if (rect.height() < text_height && rect.height() >= 60)
 	{
-		if (m_scrollbar != 0)
+		if (m_scrollbar != NULL)
 			m_scrollbar->set_visible(false);
 		m_scrollbar_is_visible = false;
 		if (!m_scrolls_by_itself)
 		{
-			if (m_up_button == 0 && m_down_button == 0)
+			if (m_up_button == NULL && m_down_button == NULL)
 			{
 				m_up_button = create_blacksmith_button("up", k_arrow_button_bitmaps.get(), this);
 				m_down_button = create_blacksmith_button("down", k_arrow_button_bitmaps.get(), this);
@@ -186,12 +186,12 @@ void t_text_window::init_scrollbar()
 	}
 	else
 	{
-		if (m_scrollbar != 0)
+		if (m_scrollbar != NULL)
 			m_scrollbar->set_visible(false);
 		m_scrollbar_is_visible = false;
-		if (m_up_button != 0)
+		if (m_up_button != NULL)
 			m_up_button->set_visible(false);
-		if (m_down_button != 0)
+		if (m_down_button != NULL)
 			m_down_button->set_visible(false);
 		m_buttons_are_visible = false;
 	}
@@ -388,7 +388,7 @@ t_scrolling_text_window::t_scrolling_text_window(t_cached_ptr<t_font>& font, t_s
 	: t_text_window(font, rect, parent, text, color, true, true), t_idle_processor(0, 20), m_delay(k_minimum_delay),
 	  m_time(time)
 {
-	m_end_handler = 0;
+	m_end_handler = NULL;
 	m_elapsed_time = 0;
 	m_pixel_elapsed_time = 0;
 	m_pixel_time = m_time / m_scroll_range;

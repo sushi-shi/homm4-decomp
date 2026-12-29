@@ -24,7 +24,7 @@ t_stationary_combat_object::t_stationary_combat_object(t_battlefield& battlefiel
 	assert(m_model->get_segments().size() == 1);
 	m_segment = m_model->get_segments().front();
 	m_frame = 0;
-	assert(m_segment != 0);
+	assert(m_segment != NULL);
 	if (m_segment->get_frame_count() > 1)
 	{
 		set_delay(m_segment->get_ticks_per_frame());
@@ -41,7 +41,7 @@ t_stationary_combat_object::t_stationary_combat_object(t_battlefield& battlefiel
 	: t_abstract_combat_object(&battlefield), t_idle_processor(1, 20), m_battlefield(battlefield)
 {
 	m_compound_object = object;
-	m_segment = 0;
+	m_segment = NULL;
 	m_frame = 0;
 	m_id = m_battlefield.get_new_stationary_object_id();
 }
@@ -95,7 +95,7 @@ bool t_stationary_combat_object::can_be_attacked() const
 {
 	t_attackable_obstacle const* object = dynamic_cast<t_attackable_obstacle const*>(m_compound_object.get());
 
-	if (object == 0)
+	if (object == NULL)
 		return false;
 	if (is_underlay())
 		return false;
@@ -107,7 +107,7 @@ bool t_stationary_combat_object::is_permanent() const
 {
 	t_attackable_obstacle const* obstacle = dynamic_cast<t_attackable_obstacle const*>(m_compound_object.get());
 
-	return obstacle == 0;
+	return obstacle == NULL;
 }
 
 VA(0x00877050, 0x1e)
@@ -179,7 +179,7 @@ bool t_stationary_combat_object::is_animated() const
 VA(0x00877440, 0x1b)
 bool t_stationary_combat_object::is_underlay() const
 {
-	if (m_compound_object != 0)
+	if (m_compound_object != NULL)
 		return m_compound_object->is_underlay();
 	return m_segment->is_underlay();
 }
@@ -225,7 +225,7 @@ void t_stationary_combat_object::on_idle()
 VA(0x00877540, 0x16)
 void t_stationary_combat_object::on_removed()
 {
-	if (m_compound_object != 0)
+	if (m_compound_object != NULL)
 		m_compound_object->remove(m_battlefield);
 }
 
@@ -313,7 +313,7 @@ bool t_stationary_combat_object::write(t_combat_writer& writer) const
 VA(0x00877aa0, 0x3a)
 void t_stationary_combat_object::place_during_read(t_battlefield& battlefield)
 {
-	if (m_compound_object != 0)
+	if (m_compound_object != NULL)
 		m_compound_object->place_segment(battlefield, this);
 	else
 		battlefield.place_object(this, get_position());
@@ -322,8 +322,8 @@ void t_stationary_combat_object::place_during_read(t_battlefield& battlefield)
 // Evidence: folded with other empty functions. The function stands in the debug map, last in the
 // file, and in the table of the Mac version. Its three calls there are a comparison of a counted
 // pointer with 0, an assertion and the check of the stack. That it is m_segment is our reading:
-// m_compound_object is 0 for an object that stands alone.
+// m_compound_object is NULL for an object that stands alone.
 void t_stationary_combat_object::on_placed()
 {
-	assert(m_segment != 0);
+	assert(m_segment != NULL);
 }

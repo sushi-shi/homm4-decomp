@@ -62,10 +62,10 @@ public:
 		void set(t_button* button, t_text_window* text);
 
 	private:
-		t_window*      m_animation; // Dead in retail (never used): always 0
+		t_window*      m_animation; // Dead in retail (never used): always NULL
 		t_button*      m_button;
 		bool           m_is_locked; // the button stays as it is when the line is selected
-		t_window*      m_still; // Dead in retail (never used): always 0
+		t_window*      m_still; // Dead in retail (never used): always NULL
 		t_text_window* m_text;
 	}; // SIZE(t_item, 0x14)
 
@@ -143,7 +143,7 @@ void                           launch_saved_game(t_counted_ptr<t_adventure_map> 
 // Starts the program that finds games on the Internet, and ends this one.
 void launch_gamespy_arcade();
 
-// The result of these is 0 if the game cannot be read, or if the player closes a
+// The result of these is NULL if the game cannot be read, or if the player closes a
 // dialog without a choice.
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
                                               t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,

@@ -81,7 +81,7 @@ void t_gate_sound_set::play(t_town_type town_type) const
 	t_cached_ptr<t_sound> sound;
 
 	sound = m_sounds[town_type + 1].get();
-	if (sound != 0)
+	if (sound != NULL)
 		sound->play(get_sound_volume());
 }
 

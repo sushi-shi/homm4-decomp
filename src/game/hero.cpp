@@ -173,7 +173,7 @@ bool read_old_built_in_event(std::streambuf& stream, int script_version, t_ownab
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	event.set_script(script);
 	return true;
@@ -194,7 +194,7 @@ bool read_old_timed_event(std::streambuf& stream, int script_version, t_ownable_
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
 
-	if (script.get() == 0)
+	if (script.get() == NULL)
 		return false;
 	event.set_first_occurrence(first_occurrence);
 	event.set_recurrence_interval(recurrence_interval);
@@ -296,7 +296,7 @@ void t_hero::initialize()
 	m_experience = 0;
 	m_is_imprisoned = false;
 	m_max_experience_flag = false;
-	m_nobility_town = 0;
+	m_nobility_town = NULL;
 	m_nobility_town_id = 0;
 	m_nobility_town_location = k_nobility_town_position_not_in_use;
 	m_nobility_priority = 0;
@@ -1032,7 +1032,7 @@ bool t_hero::update_class(t_player* player)
 {
 	if (!update_class())
 		return false;
-	if (player != 0)
+	if (player != NULL)
 	{
 		if (player->is_local())
 			show_new_class(this);
@@ -1122,12 +1122,12 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 {
 	int level = get_level(m_experience);
 
-	if (player != 0 && player->has_max_level() && level > player->get_max_level())
+	if (player != NULL && player->has_max_level() && level > player->get_max_level())
 		level = player->get_max_level();
 
-	bool ask = player != 0 && !player->is_computer() && window != 0 && frame != 0 && !m_max_experience_flag;
+	bool ask = player != NULL && !player->is_computer() && window != NULL && frame != NULL && !m_max_experience_flag;
 
-	if (ask && level > m_level && frame->get_map_window() != 0)
+	if (ask && level > m_level && frame->get_map_window() != NULL)
 		frame->get_map_window()->halt_movement();
 	while (level > m_level)
 	{
@@ -1189,7 +1189,7 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 			learn_skill(skill, player, ask);
 		set_wounds(get_hit_points() - get_hit_points() * health / 100);
 	}
-	if (player != 0 && player->has_max_level() && m_experience > get_experience(player->get_max_level()))
+	if (player != NULL && player->has_max_level() && m_experience > get_experience(player->get_max_level()))
 	{
 		m_experience = get_experience(player->get_max_level());
 		if (ask)
@@ -1220,7 +1220,7 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 VA(0x0072c3a0, 0x53)
 bool t_hero::can_add_experience(t_player* player) const
 {
-	if (player != 0 && player->has_max_level() && m_experience >= get_experience(player->get_max_level()))
+	if (player != NULL && player->has_max_level() && m_experience >= get_experience(player->get_max_level()))
 		return false;
 	if (m_experience < get_experience(k_max_level))
 		return true;
@@ -1430,12 +1430,12 @@ VA(0x0072da20, 0x114)
 void t_hero::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
 {
 	t_creature_stack::process_new_day(player, creatures_grow, army, day);
-	assert(m_nobility_town == 0 || m_nobility_town->is_hero_in_nobility_list(this));
+	assert(m_nobility_town == NULL || m_nobility_town->is_hero_in_nobility_list(this));
 	if (m_is_dead)
 		return;
 	int hit_points = get_hit_points(); // Dead in retail (never used)
 	m_wounds = 0;
-	if (player != 0)
+	if (player != NULL)
 	{
 		t_material_array income;
 
@@ -1443,7 +1443,7 @@ void t_hero::process_new_day(t_player* player, bool creatures_grow, t_creature_a
 		get_income(day, income);
 		player->gain(income);
 	}
-	if (army != 0)
+	if (army != NULL)
 		do_summoning(*army);
 
 	int maximum = get_maximum_spell_points();
@@ -1556,7 +1556,7 @@ t_cached_ptr<t_combat_actor_model> t_hero::get_combat_model(double scale) const
 		t_cached_ptr<t_combat_actor_model> model;
 
 		model = get_combat_actor_model(name, scale);
-		if (model.get() != 0)
+		if (model.get() != NULL)
 			return model;
 	}
 	return get_combat_actor_model(m_alignment, is_male(), is_ranged, m_uses_spellcaster_model, scale);
@@ -1569,7 +1569,7 @@ t_cached_ptr<t_adv_actor_model> t_hero::get_adv_model() const
 	{
 		t_cached_ptr<t_adv_actor_model> model = get_adv_actor_model_cache(m_model_name).get();
 
-		if (model.get() != 0)
+		if (model.get() != NULL)
 			return model;
 	}
 	return ::get_adv_model(m_alignment, is_male(), m_uses_spellcaster_model);
@@ -2031,7 +2031,7 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 
 			t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
 
-			if (script.get() == 0)
+			if (script.get() == NULL)
 				return false;
 			if (is_continuous)
 			{
@@ -2263,10 +2263,10 @@ void t_hero::learn_skill(t_skill const& skill, t_player* player, bool update)
 		learn_spell(spells[i]);
 	if (update)
 		update_class(player);
-	if (update && player != 0 && !spells.empty() && !player->is_computer())
+	if (update && player != NULL && !spells.empty() && !player->is_computer())
 	{
 		if (player->is_local())
-			show_learned_spells(0, this, skill, spells);
+			show_learned_spells(NULL, this, skill, spells);
 		else
 			send_learned_spells(player, this, skill, spells);
 	}
@@ -2275,7 +2275,7 @@ void t_hero::learn_skill(t_skill const& skill, t_player* player, bool update)
 VA(0x00730d80, 0x11)
 void t_hero::learn_skill(t_skill const& skill)
 {
-	learn_skill(skill, 0, false);
+	learn_skill(skill, NULL, false);
 }
 
 VA(0x00730da0, 0x14)
@@ -2349,7 +2349,7 @@ void t_hero::derandomize(t_adventure_map& map, t_player* player)
 	{
 		if (get_class() == k_hero_class_none)
 		{
-			if (player != 0)
+			if (player != NULL)
 			{
 				t_town_type alignment = player->get_alignment();
 
@@ -2428,7 +2428,7 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 		m_experience = get_experience(m_level);
 		if (level < m_level)
 			m_level = level;
-		check_level(map, 0, 0, 0);
+		check_level(map, NULL, NULL, NULL);
 	}
 	update_class();
 	m_spell_points = get_maximum_spell_points();
@@ -2738,9 +2738,9 @@ void t_hero::execute_script(t_hero_scriptable_event event_type, t_script_context
 	script.execute(context);
 	if (context.adventure_map->is_game_over())
 		return;
-	if (context.other_army != 0)
+	if (context.other_army != NULL)
 		post_execute_validate(context.other_army);
-	if (context.army != 0)
+	if (context.army != NULL)
 		post_execute_validate(context.army);
 	if (t_abstract_script_action::pending_removal())
 	{
@@ -2772,7 +2772,7 @@ bool t_hero::process_timed_events(t_adventure_map& map, t_creature_array* army, 
 
 				t_abstract_script_action const& script = event->get_script();
 
-				script.execute(t_script_context_hero(&map, this, army, player, 0, 0, location));
+				script.execute(t_script_context_hero(&map, this, army, player, NULL, NULL, location));
 				if (map.is_game_over())
 					return false;
 				map.get_map_window()->get_frame()->update();
@@ -2810,7 +2810,7 @@ bool t_hero::process_continuous_events(t_adventure_map& map, t_creature_array* a
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_hero(&map, this, army, player, 0, 0, location));
+			script.execute(t_script_context_hero(&map, this, army, player, NULL, NULL, location));
 			if (map.is_game_over())
 				return false;
 			map.get_map_window()->get_frame()->update();
@@ -2843,7 +2843,7 @@ bool t_hero::process_triggerable_events(t_adventure_map& map, std::string const&
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_hero(&map, this, army, player, 0, 0, location));
+			script.execute(t_script_context_hero(&map, this, army, player, NULL, NULL, location));
 			if (map.is_game_over())
 				return false;
 			map.get_map_window()->get_frame()->update();
@@ -2869,11 +2869,11 @@ void t_hero::read_postplacement(t_adventure_map& map)
 		t_adventure_object* object = map.get_object_by_global_id(m_nobility_town_id);
 		t_abstract_town*    town = dynamic_cast<t_abstract_town*>(object);
 
-		assert(town != 0);
-		if (m_nobility_town != 0)
+		assert(town != NULL);
+		if (m_nobility_town != NULL)
 			m_nobility_town->remove_hero_from_nobility_list(this);
 		m_nobility_town = town;
-		if (town != 0)
+		if (town != NULL)
 			town->add_hero_to_nobility_list(this);
 	}
 	else if (m_nobility_town_location != k_nobility_town_position_none)
@@ -2887,16 +2887,16 @@ void t_hero::read_postplacement(t_adventure_map& map)
 			t_abstract_adv_object* object = &map.get_object(*number);
 			t_abstract_town*       town = dynamic_cast<t_abstract_town*>(object);
 
-			if (town != 0)
+			if (town != NULL)
 			{
-				if (m_nobility_town != 0)
+				if (m_nobility_town != NULL)
 					m_nobility_town->remove_hero_from_nobility_list(this);
 				m_nobility_town = town;
 				town->add_hero_to_nobility_list(this);
 				break;
 			}
 		}
-		assert(m_nobility_town != 0);
+		assert(m_nobility_town != NULL);
 	}
 	else
 		clear_nobility_town();
@@ -2908,10 +2908,10 @@ void t_hero::read_postplacement(t_adventure_map& map)
 VA(0x00732d20, 0x42)
 void t_hero::clear_nobility_town()
 {
-	if (m_nobility_town != 0)
+	if (m_nobility_town != NULL)
 	{
 		m_nobility_town->remove_hero_from_nobility_list(this);
-		m_nobility_town = 0;
+		m_nobility_town = NULL;
 		m_nobility_priority = 0;
 	}
 }
@@ -2925,13 +2925,13 @@ void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 		should_move = false;
 	else if (town->get_owner_number() != army.get_owner_number())
 		should_move = false;
-	else if (m_nobility_town.get() == 0)
+	else if (m_nobility_town.get() == NULL)
 		should_move = true;
 	else if (m_nobility_town.get() == town)
 		should_move = false;
 	else if (m_nobility_town->get_best_nobility_hero() == this)
 		should_move = false;
-	else if (town->get_best_nobility_hero() == 0)
+	else if (town->get_best_nobility_hero() == NULL)
 		should_move = true;
 	else if (town->get_best_nobility_hero()->get_skill_power(k_skill_nobility) >= get_skill_power(k_skill_nobility))
 		should_move = false;
@@ -2950,7 +2950,7 @@ void t_hero::set_nobility_town(t_abstract_town* town)
 	if (m_nobility_town.get() != town)
 	{
 		m_nobility_priority = 0;
-		if (m_nobility_town != 0)
+		if (m_nobility_town != NULL)
 			m_nobility_town->remove_hero_from_nobility_list(this);
 		m_nobility_town = town;
 		town->add_hero_to_nobility_list(this);
@@ -2960,8 +2960,8 @@ void t_hero::set_nobility_town(t_abstract_town* town)
 VA(0x00732f40, 0x25)
 void t_hero::raise_nobility_priority()
 {
-	assert(m_nobility_town.get() != 0);
-	if (m_nobility_town.get() != 0)
+	assert(m_nobility_town.get() != NULL);
+	if (m_nobility_town.get() != NULL)
 	{
 		m_nobility_priority = 0;
 		m_nobility_priority = m_nobility_town->get_highest_nobility_priority() + 1;
@@ -2970,8 +2970,8 @@ void t_hero::raise_nobility_priority()
 
 void t_hero::lower_nobility_priority()
 {
-	assert(m_nobility_town.get() != 0);
-	if (m_nobility_town.get() != 0)
+	assert(m_nobility_town.get() != NULL);
+	if (m_nobility_town.get() != NULL)
 	{
 		m_nobility_priority = 0;
 		m_nobility_priority = m_nobility_town->get_lowest_nobility_priority() - 1;
@@ -3118,7 +3118,7 @@ t_skill_mastery t_hero::get_stealth_level() const
 VA(0x00733e20, 0xf8)
 bool t_hero::mark_eluded(t_army const& army)
 {
-	if (army.get_owner() != 0)
+	if (army.get_owner() != NULL)
 		return false;
 	return m_eluded_armies.insert(army.get_global_id()).second;
 }

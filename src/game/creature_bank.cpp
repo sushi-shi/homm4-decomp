@@ -283,7 +283,7 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 		replacer.add_creatures(*this, level < k_mastery_advanced);
 		text = replacer(get_text("initial"));
 
-		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 
 		if (level >= k_mastery_expert)
 			text += "  " + get_outcome_text(*this);
@@ -306,7 +306,7 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 	t_counted_ptr<t_combat_context> context;
 
-	context = new t_combat_context_adv_object(army, this, point, 0, 0);
+	context = new t_combat_context_adv_object(army, this, point, NULL, NULL);
 	run_combat(*context, false, false);
 }
 
@@ -326,7 +326,7 @@ void t_creature_bank::on_combat_end(t_army* army, t_combat_result result, t_crea
 		army->add(m_artifacts[i]);
 	if (!player->is_computer())
 	{
-		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(NULL);
 		t_hero_keyword_replacer       replacer;
 		std::string                   text;
 		int                           i;
@@ -396,7 +396,7 @@ VA(0x00649850, 0x26)
 void t_creature_bank::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -907,6 +907,6 @@ t_skill_mastery t_creature_bank::get_anti_stealth_level() const
 VA(0x0064bad0, 0x12)
 void t_creature_bank::update_state()
 {
-	if (m_map != 0)
+	if (m_map != NULL)
 		m_map->record_update_event(this, false);
 }

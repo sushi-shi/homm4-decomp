@@ -28,7 +28,7 @@ public:
 	{
 	}
 
-	// These read an action of any type; 0 if the file is wrong.
+	// These read an action of any type; NULL if the file is wrong.
 	static t_counted_ptr<t_abstract_script_action> reconstruct(std::streambuf& stream, int version);
 	static t_counted_ptr<t_abstract_script_action> reconstruct_from_map(std::streambuf& stream);
 	static t_counted_ptr<t_abstract_script_action> reconstruct_from_map(std::streambuf& stream, int version);

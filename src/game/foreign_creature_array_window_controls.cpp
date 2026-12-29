@@ -22,7 +22,7 @@ namespace
 	{
 		t_drag_creature* creature = dynamic_cast<t_drag_creature*>(data.object);
 
-		if (creature != 0)
+		if (creature != NULL)
 		{
 			if (creature->get_source_window()->get_army()->get_owner_number() != player_number)
 			{
@@ -34,7 +34,7 @@ namespace
 				valid = true;
 				return;
 			}
-			if (creature->get_data()->get_hero() != 0)
+			if (creature->get_data()->get_hero() != NULL)
 			{
 				valid = false;
 				return;
@@ -67,7 +67,7 @@ namespace
 VA(0x0071cd00, 0xde)
 void setup_foreign_creature_array_window_controls(t_adventure_map& map, t_creature_array_window* window)
 {
-	if (map.get_map_window() != 0 && map.get_map_window()->get_frame() != 0 &&
+	if (map.get_map_window() != NULL && map.get_map_window()->get_frame() != NULL &&
 	    !map.get_map_window()->get_frame()->can_act())
 	{
 		window->set_allow_drags(false);

@@ -38,8 +38,8 @@ void t_direct_paint_surface::copy_buffer()
 	RECT source_rect = to_windows_rect(m_screen_rect - m_screen_rect.top_left());
 
 	// Waits only if the surface cannot do it at once.
-	if (m_surface->Blt(&dest_rect, m_buffer, &source_rect, DDBLT_ASYNC, 0) != DD_OK)
-		m_surface->Blt(&dest_rect, m_buffer, &source_rect, DDBLT_WAIT, 0);
+	if (m_surface->Blt(&dest_rect, m_buffer, &source_rect, DDBLT_ASYNC, NULL) != DD_OK)
+		m_surface->Blt(&dest_rect, m_buffer, &source_rect, DDBLT_WAIT, NULL);
 	m_is_changed = false;
 }
 

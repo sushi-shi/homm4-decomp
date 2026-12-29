@@ -33,7 +33,7 @@ void create_creature_button(t_button* button, t_bitmap_group* ring, t_cached_ptr
 	ring_window = new t_bitmap_layer_window(layer, -origin, window);
 	window->set_size_from_children();
 	button->set_released_image(window);
-	if (portrait_windows != 0)
+	if (portrait_windows != NULL)
 		portrait_windows->push_back(portrait_window);
 
 	if (!released_only)
@@ -44,7 +44,7 @@ void create_creature_button(t_button* button, t_bitmap_group* ring, t_cached_ptr
 		ring_window = new t_bitmap_layer_window(layer, -origin, window);
 		window->set_size_from_children();
 		button->set_pressed_image(window);
-		if (portrait_windows != 0)
+		if (portrait_windows != NULL)
 			portrait_windows->push_back(portrait_window);
 
 		layer = ring->find("ring_disabled");
@@ -53,7 +53,7 @@ void create_creature_button(t_button* button, t_bitmap_group* ring, t_cached_ptr
 		ring_window = new t_bitmap_layer_window(layer, -origin, window);
 		window->set_size_from_children();
 		button->set_disabled_image(window);
-		if (portrait_windows != 0)
+		if (portrait_windows != NULL)
 			portrait_windows->push_back(portrait_window);
 	}
 

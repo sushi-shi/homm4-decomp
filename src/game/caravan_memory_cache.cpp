@@ -11,7 +11,7 @@ static int const k_version = 0;
 
 t_caravan_memory_cache::t_caravan_memory_cache()
 {
-	m_data = 0;
+	m_data = NULL;
 }
 
 VA(0x005b8650, 0x57)
@@ -54,13 +54,13 @@ bool t_caravan_memory_cache::read(std::streambuf& stream)
 		m_version = get<unsigned short>(stream);
 	}
 	else
-		m_data = 0;
+		m_data = NULL;
 	return true;
 }
 
 bool t_caravan_memory_cache::write(std::streambuf& stream)
 {
-	if (m_data == 0)
+	if (m_data == NULL)
 		put<bool>(stream, false);
 	else
 	{
@@ -96,13 +96,13 @@ bool t_caravan_cache_manager::attach_caravans_to_their_cache(t_adventure_map* ma
 VA(0x005b8a30, 0x6d)
 t_caravan_memory_cache* t_caravan_cache_manager::get_memory_cache(t_caravan* caravan)
 {
-	if (caravan == 0)
-		return 0;
+	if (caravan == NULL)
+		return NULL;
 
 	t_cache_map::iterator cache = m_caches.find(caravan->get_id());
 
 	if (cache == m_caches.end())
-		return 0;
+		return NULL;
 	return cache->second;
 }
 
@@ -127,7 +127,7 @@ void t_caravan_cache_manager::update(t_caravan* caravan)
 {
 	t_caravan_memory_cache* cache = get_memory_cache(caravan);
 
-	if (cache != 0)
+	if (cache != NULL)
 		cache->update_state(caravan);
 	else
 		insert(caravan);

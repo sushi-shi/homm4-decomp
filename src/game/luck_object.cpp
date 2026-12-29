@@ -136,7 +136,7 @@ void t_luck_object::activate_trigger(t_army* army, t_adv_map_point const& point,
 		return;
 
 	std::string     text;
-	t_basic_dialog* dialog = new t_basic_dialog(0);
+	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	if (has_effect)
 	{
@@ -161,7 +161,7 @@ void t_luck_object::activate_trigger(t_army* army, t_adv_map_point const& point,
 
 bool t_luck_object::visited(t_army const* army) const
 {
-	if (army == 0)
+	if (army == NULL)
 		return false;
 
 	t_creature_array const& creatures = army->get_creatures();

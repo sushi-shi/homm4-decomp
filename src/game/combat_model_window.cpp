@@ -100,7 +100,7 @@ static t_cached_ptr<t_bitmap_group> get_backdrop(t_town_type town_type, double s
 VA(0x006041f0, 0x220)
 t_combat_actor_display::t_combat_actor_display(t_cached_ptr<t_combat_actor_model> model, t_screen_point position,
                                                t_window* window)
-	: t_unsaved_combat_actor(0, model, k_combat_actor_action_wait, k_direction_southwest), t_idle_processor(0, 20)
+	: t_unsaved_combat_actor(NULL, model, k_combat_actor_action_wait, k_direction_southwest), t_idle_processor(0, 20)
 {
 	m_position = position;
 	m_window = window;
@@ -350,7 +350,7 @@ void t_combat_model_window::paint(t_paint_surface& surface)
 	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
 	int                                              i;
 
-	if (m_backdrop != 0)
+	if (m_backdrop != NULL)
 	{
 		t_bitmap_layer const& layer = **m_backdrop->begin();
 

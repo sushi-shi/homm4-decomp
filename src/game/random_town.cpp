@@ -91,6 +91,6 @@ bool t_random_town::preplacement(t_adventure_map& map, int pass)
 VA(0x007f5650, 0x1c)
 void t_random_town::place(t_adventure_map& map, t_adv_map_point const& point)
 {
-	if (m_town.get() != 0)
+	if (m_town.get() != NULL)
 		m_town->place(map, point);
 }

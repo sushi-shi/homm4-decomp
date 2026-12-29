@@ -211,7 +211,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 
 	t_hero const* hero = creature->get_hero();
 
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		create_text_window("name", text, 0, k_justify_center, "");
 		text = replace_keywords(k_text_class_level, "%level", format_string("%i", hero->get_level()));
@@ -333,7 +333,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 	else
 		text = format_string("%+i", luck);
 	create_text_window("luck_text", text, 0, k_justify_center, "");
-	if (hero != 0)
+	if (hero != NULL)
 	{
 		std::vector<t_skill> skills = hero->get_skills();
 		int                  count = skills.size();
@@ -427,7 +427,7 @@ void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
 	}
 	while (i < k_spell_icon_count)
 	{
-		m_cursed_icons[i] = 0;
+		m_cursed_icons[i] = NULL;
 		i++;
 	}
 	if (m_cursed_spells.size() > k_spell_icon_count)
@@ -458,7 +458,7 @@ void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
 	}
 	while (i < k_spell_icon_count)
 	{
-		m_blessed_icons[i] = 0;
+		m_blessed_icons[i] = NULL;
 		i++;
 	}
 	if (m_blessed_spells.size() > k_spell_icon_count)

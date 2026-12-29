@@ -51,7 +51,7 @@ bool t_adventure_event_place::read(std::streambuf& stream, int version)
 VA(0x0049b990, 0xa7)
 bool t_adventure_event_place::write(std::streambuf& stream)
 {
-	if (m_object.get() != 0)
+	if (m_object.get() != NULL)
 	{
 		put<unsigned long>(stream, 1);
 		m_object->write(stream);

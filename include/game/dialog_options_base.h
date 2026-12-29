@@ -42,7 +42,7 @@ protected:
 
 	// The rectangles have the names of the option with "_checkbox" and "_text" behind it.
 	t_toggle_button* add_checkbox(std::string const& name, t_handler_1<t_button*> handler, bool pressed,
-	                              std::string const& text, t_help_block const* help = 0);
+	                              std::string const& text, t_help_block const* help = NULL);
 	void             combat_speed_change(t_scrollbar* scrollbar, int position);
 	// A speed is a percentage, and each step of the scrollbar multiplies it by the square root of
 	// two. "Linear" is the percentage here, not the position of the scrollbar.

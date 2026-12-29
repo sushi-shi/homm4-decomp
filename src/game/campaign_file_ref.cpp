@@ -150,7 +150,7 @@ bool t_campaign_file_ref::read(std::streambuf& stream)
 VA(0x005ad490, 0x53)
 bool t_campaign_file_ref::write(std::streambuf& stream) const
 {
-	assert(m_body_ptr.get() != 0);
+	assert(m_body_ptr.get() != NULL);
 
 	t_write_helper helper(stream);
 

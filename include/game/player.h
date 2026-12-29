@@ -370,7 +370,7 @@ inline bool same_team(t_player const* left, t_player const* right)
 {
 	if (left == right)
 		return true;
-	return left != 0 && right != 0 && left->get_team() == right->get_team();
+	return left != NULL && right != NULL && left->get_team() == right->get_team();
 }
 
 // Another player of the same team; both still play.
@@ -378,7 +378,7 @@ inline bool is_ally(t_player const* left, t_player const* right)
 {
 	if (left == right)
 		return false;
-	if (left == 0 || right == 0)
+	if (left == NULL || right == NULL)
 		return false;
 	if (left->get_team() != right->get_team())
 		return false;
@@ -386,8 +386,8 @@ inline bool is_ally(t_player const* left, t_player const* right)
 }
 
 // The town of the player or of an ally that is nearest to the start, but not nearer than the
-// minimum distance, and a cell next to it where the army can stand. 0 if there is none; the flags
-// then tell what was in the way.
+// minimum distance, and a cell next to it where the army can stand. Returns NULL if there is
+// none. The flags then tell what was in the way.
 t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_point const& start, t_adv_map_point& destination,
                           t_creature_array* army, t_town const* excluded_town, bool* enemy_near, bool* no_space,
                           bool avoid_enemies, int minimum_distance, bool* too_near);

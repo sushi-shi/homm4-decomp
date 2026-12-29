@@ -36,7 +36,7 @@ void t_blended_bitmap_window::paint(t_paint_surface& surface)
 VA(0x0059f040, 0x48)
 void t_blended_bitmap_window::on_bitmap_changed()
 {
-	if (m_bitmap == 0)
+	if (m_bitmap == NULL)
 		m_transparency = k_invisible;
 	else if (m_alpha == 0)
 		m_transparency = k_invisible;

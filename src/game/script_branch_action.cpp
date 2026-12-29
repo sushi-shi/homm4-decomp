@@ -37,20 +37,20 @@ VA(0x00822e90, 0x10d)
 bool t_script_branch_action::read_from_map(std::streambuf& stream, int version)
 {
 	m_true_subaction_ptr = reconstruct_from_map(stream, version);
-	if (m_true_subaction_ptr.get() == 0)
+	if (m_true_subaction_ptr.get() == NULL)
 		return false;
 	m_false_subaction_ptr = reconstruct_from_map(stream, version);
-	return m_false_subaction_ptr.get() != 0;
+	return m_false_subaction_ptr.get() != NULL;
 }
 
 VA(0x00822fa0, 0x10d)
 bool t_script_branch_action::read(std::streambuf& stream, int version)
 {
 	m_true_subaction_ptr = reconstruct(stream, version);
-	if (m_true_subaction_ptr.get() == 0)
+	if (m_true_subaction_ptr.get() == NULL)
 		return false;
 	m_false_subaction_ptr = reconstruct(stream, version);
-	return m_false_subaction_ptr.get() != 0;
+	return m_false_subaction_ptr.get() != NULL;
 }
 
 VA(0x008230b0, 0x37)
@@ -69,7 +69,7 @@ void t_script_branch_action::add_icons(t_basic_dialog*                          
 {
 	t_branch_execution_context* context = dynamic_cast<t_branch_execution_context*>(execution.get());
 
-	if (context != 0)
+	if (context != NULL)
 	{
 		if (context->get_branch())
 			t_abstract_script_action::add_icons(*m_true_subaction_ptr, dialog, context->get_subaction_context());
@@ -87,7 +87,7 @@ void t_script_branch_action::execute(t_script_context_hero const&               
 {
 	bool branch = choose_branch(context);
 
-	if (context.adventure_map != 0 && context.adventure_map->is_game_over())
+	if (context.adventure_map != NULL && context.adventure_map->is_game_over())
 		return;
 
 	t_counted_ptr<t_script_action_execution_context> subaction_context;
@@ -105,7 +105,7 @@ void t_script_branch_action::execute(t_script_context_town const&               
 {
 	bool branch = choose_branch(context);
 
-	if (context.adventure_map != 0 && context.adventure_map->is_game_over())
+	if (context.adventure_map != NULL && context.adventure_map->is_game_over())
 		return;
 
 	t_counted_ptr<t_script_action_execution_context> subaction_context;
@@ -123,7 +123,7 @@ void t_script_branch_action::execute(t_script_context_object const&             
 {
 	bool branch = choose_branch(context);
 
-	if (context.adventure_map != 0 && context.adventure_map->is_game_over())
+	if (context.adventure_map != NULL && context.adventure_map->is_game_over())
 		return;
 
 	t_counted_ptr<t_script_action_execution_context> subaction_context;
@@ -141,7 +141,7 @@ void t_script_branch_action::execute(t_script_context_army const&               
 {
 	bool branch = choose_branch(context);
 
-	if (context.adventure_map != 0 && context.adventure_map->is_game_over())
+	if (context.adventure_map != NULL && context.adventure_map->is_game_over())
 		return;
 
 	t_counted_ptr<t_script_action_execution_context> subaction_context;
@@ -159,7 +159,7 @@ void t_script_branch_action::execute(t_script_context_global const&             
 {
 	bool branch = choose_branch(context);
 
-	if (context.adventure_map != 0 && context.adventure_map->is_game_over())
+	if (context.adventure_map != NULL && context.adventure_map->is_game_over())
 		return;
 
 	t_counted_ptr<t_script_action_execution_context> subaction_context;
@@ -176,7 +176,7 @@ void t_script_branch_action::finish_execute(t_counted_ptr<t_script_action_execut
 {
 	t_branch_execution_context* context = dynamic_cast<t_branch_execution_context*>(execution.get());
 
-	if (context != 0)
+	if (context != NULL)
 	{
 		if (context->get_branch())
 			t_abstract_script_action::finish_execute(*m_true_subaction_ptr, context->get_subaction_context());

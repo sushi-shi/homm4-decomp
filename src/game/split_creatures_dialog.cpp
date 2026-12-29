@@ -25,7 +25,7 @@ static t_external_string const k_text_title("split_creatures.dialog");
 VA(0x00872ef0, 0xe48)
 t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, int source_count, int dest_count,
                                                    t_adventure_frame* frame, int source_minimum, int dest_minimum)
-	: t_dialog_box(0), t_adventure_frame_listener(frame)
+	: t_dialog_box(NULL), t_adventure_frame_listener(frame)
 {
 	m_type = type;
 	m_dest_count = dest_count;

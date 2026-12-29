@@ -40,7 +40,7 @@ public:
 	unsigned int get_total_time(); // in milliseconds
 	bool         is_bink_open()
 	{
-		if (m_bink != 0)
+		if (m_bink != NULL)
 			return true;
 		return false;
 	}

@@ -161,7 +161,7 @@ public:
 	void                           add(t_army* army);
 	void                           add(t_ownable_garrisonable_adv_object* garrison);
 	void                           add(t_town* town);
-	void                           attach(t_adventure_map_window* window); // 0 when it closes
+	void                           attach(t_adventure_map_window* window); // NULL when it closes
 	void                           clear_path();
 	void                           clear_selection();
 	t_counted_ptr<t_adventure_map> create_replay_map(t_progress_handler* handler);
@@ -244,7 +244,7 @@ public:
 	int                     get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool                    get_boolean_script_variable(std::string const& name, bool& value) const;
 	t_adventure_map_window* get_map_window() const;
-	t_hero*                 get_mapped_hero(std::string const& name); // 0 if the map has no hero of this name
+	t_hero*                 get_mapped_hero(std::string const& name); // NULL if the map has no hero of this name
 	t_hero const*           get_mapped_hero(std::string const& name) const;
 	t_town*                 get_mapped_town(std::string const& name);
 	t_town const*           get_mapped_town(std::string const& name) const;
@@ -496,23 +496,23 @@ public:
 	t_adventure_object const* get_object_by_global_id(unsigned int id) const
 	{
 		if (id == 0)
-			return 0;
+			return NULL;
 
 		t_global_id_map::const_iterator result = m_global_ids.find(id);
 
 		if (result == m_global_ids.end())
-			return 0;
+			return NULL;
 		return result->second;
 	}
 	t_adventure_object* get_object_by_global_id(unsigned int id)
 	{
 		if (id == 0)
-			return 0;
+			return NULL;
 
 		t_global_id_map::iterator result = m_global_ids.find(id);
 
 		if (result == m_global_ids.end())
-			return 0;
+			return NULL;
 		return result->second;
 	}
 	unsigned long get_new_caravan_id()
@@ -653,7 +653,7 @@ public:
 		int number = get_player_number(color);
 
 		if (number < 0)
-			return 0;
+			return NULL;
 		return m_players[number].get();
 	}
 	t_player& get_player(int id) const
@@ -894,7 +894,7 @@ private:
 	t_numeric_variable_map                                       m_numeric_script_variables;
 	int                                                          m_terrain_random_seed;
 	t_mapped_town_map                                            m_mapped_towns;
-	t_adventure_map_window*                                      m_map_window; // 0 while nobody sees the map
+	t_adventure_map_window*                                      m_map_window; // NULL while nobody sees the map
 	std::string                                                  m_victory_condition; // of the map
 	int                                             m_saved_game_version; // of the file that the map comes from; -1 for none
 	bool                                            m_can_choose_position;
@@ -923,7 +923,7 @@ private:
 	t_counted_ptr<t_saved_combat>                   m_saved_combat;
 	t_counted_ptr<t_adventure_object>               m_selection_marker;
 	std::list<t_counted_ptr<t_adv_shipyard> >       m_shipyards;
-	t_owned_ptr<t_shroud_transition_map>            m_shroud_transition_maps[k_max_players]; // by team; 0 for the computer's
+	t_owned_ptr<t_shroud_transition_map>            m_shroud_transition_maps[k_max_players]; // by team; NULL for the computer's
 	int                                             m_next_single_use_id;
 	t_spell_ai_importance_map                       m_scroll_importance; // by the spell on it
 	int  m_spell_counts[k_spell_count]; // how often a mage guild, a shrine or a parchment got it

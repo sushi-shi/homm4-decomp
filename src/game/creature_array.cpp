@@ -109,7 +109,7 @@ int t_creature_array::find(t_creature_type type) const
 {
 	for (int i = 0; i < k_size; i++)
 	{
-		if (m_stacks[i]->get_creature() != 0 && m_stacks[i]->get_creature()->get_creature_type() == type)
+		if (m_stacks[i]->get_creature() != NULL && m_stacks[i]->get_creature()->get_creature_type() == type)
 			return i;
 	}
 	return -1;
@@ -120,7 +120,7 @@ t_abstract_grail_data_source const& t_creature_array::get_grail_data() const
 {
 	t_player* owner = get_owner();
 
-	if (owner != 0)
+	if (owner != NULL)
 		return *owner;
 	return t_null_grail_data_source::get();
 }
@@ -132,7 +132,7 @@ int t_creature_array::get_hero_count() const
 
 	for (int i = 0; i < k_size; i++)
 	{
-		if (m_stacks[i]->get_hero() != 0)
+		if (m_stacks[i]->get_hero() != NULL)
 			result++;
 	}
 	return result;
@@ -145,7 +145,7 @@ int t_creature_array::get_living_hero_count() const
 
 	for (int i = 0; i < k_size; i++)
 	{
-		if (m_stacks[i]->get_hero() != 0 && !m_stacks[i]->is_dead())
+		if (m_stacks[i]->get_hero() != NULL && !m_stacks[i]->is_dead())
 			result++;
 	}
 	return result;
@@ -156,7 +156,7 @@ int t_creature_array::get_magic_dampener_bonus() const
 {
 	t_player* owner = get_owner();
 
-	if (owner != 0)
+	if (owner != NULL)
 		return owner->get_magic_dampener_bonus();
 	return 0;
 }
@@ -257,7 +257,7 @@ int t_creature_array::get_fastest_raw_move() const
 	{
 		t_creature_stack const& stack = *m_stacks[i];
 
-		if (stack.get_creature() == 0)
+		if (stack.get_creature() == NULL)
 			continue;
 
 		int movement = stack.get_raw_adventure_movement();
@@ -317,7 +317,7 @@ int t_creature_array::get_move_cost(t_terrain_type terrain) const
 		stack = &*m_stacks[i];
 		if (stack->get_number() == 0 || stack->is_dead())
 			continue;
-		if (stack->get_hero() != 0)
+		if (stack->get_hero() != NULL)
 			continue;
 		cost = stack->get_move_cost(terrain);
 		if (result < cost)
@@ -357,14 +357,14 @@ int t_creature_array::get_leader_index() const
 				continue;
 			if (leader->is_dead() == m_stacks[i]->is_dead())
 			{
-				if (leading_hero != 0)
+				if (leading_hero != NULL)
 				{
-					if (hero == 0)
+					if (hero == NULL)
 						continue;
 					if (leading_hero->get_level() >= hero->get_level())
 						continue;
 				}
-				else if (hero == 0)
+				else if (hero == NULL)
 				{
 					if (get_traits(leader->get_creature()->get_creature_type()).experience
 					    >= get_traits(m_stacks[i]->get_creature()->get_creature_type()).experience)
@@ -382,14 +382,14 @@ int t_creature_array::get_leader_index() const
 VA(0x00640030, 0xb3)
 t_hero* t_creature_array::get_strongest_hero()
 {
-	t_hero* result = 0;
+	t_hero* result = NULL;
 	int     best_strength = -1;
 
 	for (int i = 0; i < k_size; i++)
 	{
 		t_hero* hero = m_stacks[i]->get_hero();
 
-		if (hero != 0 && !hero->is_dead())
+		if (hero != NULL && !hero->is_dead())
 		{
 			int                         strength = 0;
 			std::vector<t_skill> const& skills = hero->get_skills();
@@ -416,14 +416,14 @@ t_hero const* t_creature_array::get_strongest_hero() const
 VA(0x00640100, 0xbd)
 t_hero* t_creature_array::get_weakest_hero()
 {
-	t_hero* result = 0;
+	t_hero* result = NULL;
 	int     lowest_strength = -1;
 
 	for (int i = 0; i < k_size; i++)
 	{
 		t_hero* hero = m_stacks[i]->get_hero();
 
-		if (hero != 0 && !hero->is_dead())
+		if (hero != NULL && !hero->is_dead())
 		{
 			int                         strength = 0;
 			std::vector<t_skill> const& skills = hero->get_skills();
@@ -454,10 +454,10 @@ t_hero* t_creature_array::get_any_hero()
 	{
 		t_hero* hero = m_stacks[i]->get_hero();
 
-		if (hero != 0 && !hero->is_dead())
+		if (hero != NULL && !hero->is_dead())
 			return hero;
 	}
-	return 0;
+	return NULL;
 }
 
 VA(0x00640210, 0x5)
@@ -479,7 +479,7 @@ void t_creature_array::process_new_day(bool creatures_grow)
 	int              day = 0;
 	bool             at_sea = is_boat(); // Dead in retail (never read)
 
-	if (map != 0)
+	if (map != NULL)
 		day = map->get_day();
 	for (int i = 0; i < k_size; i++)
 	{
@@ -546,7 +546,7 @@ bool t_creature_array::write(std::streambuf& stream) const
 	{
 		t_creature const* creature = m_stacks[i]->get_creature();
 
-		if (creature != 0)
+		if (creature != NULL)
 		{
 			put<unsigned char>(stream, 1);
 			creature->write(stream);
@@ -555,7 +555,7 @@ bool t_creature_array::write(std::streambuf& stream) const
 
 		t_hero const* hero = m_stacks[i]->get_hero();
 
-		if (hero != 0)
+		if (hero != NULL)
 		{
 			put<unsigned char>(stream, 2);
 			hero->write(stream);
@@ -695,7 +695,7 @@ bool t_creature_array::read_from_map(std::streambuf& stream)
 		t_counted_ptr<t_creature_stack>& stack = stacks[i];
 
 		stack = reconstruct_stack_from_map(stream);
-		if (stack.get() == 0)
+		if (stack.get() == NULL)
 			return false;
 	}
 	std::copy(stacks, stacks + k_size, m_stacks);
@@ -715,7 +715,7 @@ bool t_creature_array::read_summary_from_map(std::streambuf& stream)
 	t_counted_ptr<t_creature_stack> stacks[k_size];
 
 	stacks[0] = reconstruct_stack_from_map(stream);
-	if (stacks[0].get() == 0)
+	if (stacks[0].get() == NULL)
 		return false;
 	for (int i = 1; i < k_size; i++)
 		stacks[i] = new t_creature_stack;
@@ -736,7 +736,7 @@ bool t_creature_array::add(t_creature_type type, int count, int index)
 	t_counted_ptr<t_creature_stack> stack;
 
 	stack = new t_creature(type, count);
-	stack->process_new_day(0, false, 0, 0); // it can walk today
+	stack->process_new_day(NULL, false, NULL, 0); // it can walk today
 	return add(stack, index);
 }
 
@@ -769,7 +769,7 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 	{
 		t_hero* hero = m_stacks[i]->get_hero();
 
-		if (hero != 0 && !hero->is_dead())
+		if (hero != NULL && !hero->is_dead())
 		{
 			if (equally)
 				weights[i] = 1;
@@ -804,7 +804,7 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 
 		for (i = 0; i < k_size; i++)
 		{
-			if (heroes[i] == 0)
+			if (heroes[i] == NULL)
 				continue;
 			if (heroes[i]->is_dead())
 				continue;
@@ -818,12 +818,12 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 			experience -= gain;
 			weight_left -= weight;
 		}
-		if (owner != 0 && owner->has_max_level())
+		if (owner != NULL && owner->has_max_level())
 		{
 			again = false;
 			for (i = 0; i < k_size; i++)
 			{
-				if (heroes[i] == 0)
+				if (heroes[i] == NULL)
 					continue;
 				if (heroes[i]->is_dead())
 					continue;
@@ -848,7 +848,7 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 
 	for (i = 0; i < k_size; i++)
 	{
-		if (heroes[i] != 0)
+		if (heroes[i] != NULL)
 			heroes[i]->add_experience(gains[i], get_map(), owner, frame);
 	}
 
@@ -927,7 +927,7 @@ bool can_combine(t_creature_array const& left, t_creature_array const& right)
 
 			if (stack.get_number() == 0)
 				continue;
-			if (stack.get_hero() != 0)
+			if (stack.get_hero() != NULL)
 			{
 				hero_count++;
 				continue;
@@ -979,8 +979,8 @@ t_skill_mastery t_creature_array::get_skill(t_skill_type skill, t_hero** hero) c
 {
 	t_skill_mastery result = k_mastery_none;
 
-	if (hero != 0)
-		*hero = 0;
+	if (hero != NULL)
+		*hero = NULL;
 	for (int i = 0; i < k_size; i++)
 	{
 		if (m_stacks[i]->get_number() == 0 || m_stacks[i]->is_dead())
@@ -993,7 +993,7 @@ t_skill_mastery t_creature_array::get_skill(t_skill_type skill, t_hero** hero) c
 		if (mastery > result)
 		{
 			result = mastery;
-			if (hero != 0)
+			if (hero != NULL)
 				*hero = const_cast<t_hero*>(m_stacks[i]->get_hero());
 		}
 	}
@@ -1003,7 +1003,7 @@ t_skill_mastery t_creature_array::get_skill(t_skill_type skill, t_hero** hero) c
 VA(0x00641bd0, 0x96)
 t_hero const* t_creature_array::get_most_powerful_skill_const(t_skill_type skill) const
 {
-	t_hero const* result = 0;
+	t_hero const* result = NULL;
 	int           best_power = 0;
 	int           power = 0;
 
@@ -1011,7 +1011,7 @@ t_hero const* t_creature_array::get_most_powerful_skill_const(t_skill_type skill
 	{
 		t_hero const* hero = m_stacks[i]->get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		if (hero->get_number() == 0 || hero->is_dead())
 			continue;
@@ -1032,7 +1032,7 @@ int t_creature_array::get_most_powerful_skill_power(t_skill_type skill) const
 {
 	t_hero const* hero = get_most_powerful_skill(skill);
 
-	if (hero == 0)
+	if (hero == NULL)
 		return 0;
 	return hero->get_skill_power(skill);
 }
@@ -1044,7 +1044,7 @@ void t_creature_array::add_bonus(t_stat_type stat, int amount)
 	{
 		t_creature_stack* stack = m_stacks[i].get();
 
-		if (stack != 0)
+		if (stack != NULL)
 			stack->add_temp_bonus(stat, amount);
 	}
 }
@@ -1058,7 +1058,7 @@ int t_creature_array::get_recruitment_discount() const
 	{
 		t_hero const* hero = m_stacks[i]->get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		int discount = get_artifact_recruitment_discount(*hero);
@@ -1076,7 +1076,7 @@ bool t_creature_array::has_seamans_hat() const
 	{
 		t_hero const* hero = m_stacks[i]->get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		if (::has_seamans_hat(*hero))
 			return true;
@@ -1215,7 +1215,7 @@ void t_creature_array::visit_town(t_abstract_town* town)
 	{
 		t_hero* hero = m_stacks[i]->get_hero();
 
-		if (hero != 0)
+		if (hero != NULL)
 			hero->visit_town(town, *this);
 	}
 }
@@ -1256,7 +1256,7 @@ float t_creature_array::ai_value() const
 		t_creature_stack const& stack = *m_stacks[i];
 		float                   value = stack.ai_value(this);
 
-		if (stack.get_const_creature() != 0)
+		if (stack.get_const_creature() != NULL)
 			value *= modifier;
 		result += value;
 	}
@@ -1275,11 +1275,11 @@ float t_creature_array::ai_value_including_dead() const
 		t_hero const*           hero = stack.get_const_hero();
 		float                   value;
 
-		if (hero == 0)
+		if (hero == NULL)
 			value = stack.ai_value(this);
 		else
 			value = hero->ai_value_including_dead();
-		if (stack.get_const_creature() != 0)
+		if (stack.get_const_creature() != NULL)
 			value *= modifier;
 		result += value;
 	}
@@ -1296,7 +1296,7 @@ float t_creature_array::ai_value_creatures(bool) const
 	{
 		t_creature_stack const& stack = *m_stacks[i];
 
-		if (stack.get_creature() != 0)
+		if (stack.get_creature() != NULL)
 			result += stack.ai_value() * modifier;
 	}
 	return result;
@@ -1306,7 +1306,7 @@ VA(0x006422c0, 0x8d)
 t_creature_stack const* t_creature_array::ai_get_most_powerful(float& best, float& total) const
 {
 	float                   modifier = ai_bonus_for_generalship_skills(this, false) + 1.0f;
-	t_creature_stack const* result = 0;
+	t_creature_stack const* result = NULL;
 
 	total = 0;
 	best = 0;
@@ -1315,7 +1315,7 @@ t_creature_stack const* t_creature_array::ai_get_most_powerful(float& best, floa
 		t_creature_stack const& stack = *m_stacks[i];
 		float                   value = stack.ai_value();
 
-		if (stack.get_creature() != 0)
+		if (stack.get_creature() != NULL)
 			value *= modifier;
 		if (best < value)
 		{
@@ -1424,7 +1424,7 @@ float t_creature_array::get_movement_modifier(t_creature_stack const& stack, boo
 	float multiplier = get_move_multiplier(at_sea);
 	float fastest_movement = 0;
 
-	if (stack.get_hero() != 0)
+	if (stack.get_hero() != NULL)
 		fastest_movement = get_fastest_raw_move();
 	return stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
 }
@@ -1441,7 +1441,7 @@ int t_creature_array::get_move_bonus(bool at_sea) const
 		if (result < bonus)
 			result = bonus;
 	}
-	if (at_sea && get_map() != 0)
+	if (at_sea && get_map() != NULL)
 	{
 		if (get_map()->get_team_lighthouse_count(get_owner_number()) > 0)
 			result += 1000;
@@ -1529,14 +1529,14 @@ void t_creature_array::set_in_combat(bool in_combat)
 VA(0x00642910, 0x5f)
 bool t_creature_array::is_aquatic() const
 {
-	if (get_owner() != 0)
+	if (get_owner() != NULL)
 		return false;
 
 	bool result = false;
 
 	for (int i = 0; i < k_size; i++)
 	{
-		if (m_stacks[i]->get_const_hero() != 0)
+		if (m_stacks[i]->get_const_hero() != NULL)
 			return false;
 
 		t_creature_type type = m_stacks[i]->get_creature_type();
@@ -1558,10 +1558,10 @@ void t_creature_array::check_hero_levels(bool show_dialogs)
 	{
 		t_hero* hero = m_stacks[i]->get_hero();
 
-		if (hero != 0)
+		if (hero != NULL)
 		{
-			hero->check_level(*get_map(), show_dialogs ? get_adventure_frame() : 0, get_owner());
-			if (show_dialogs && get_owner() != 0 && !get_owner()->is_computer())
+			hero->check_level(*get_map(), show_dialogs ? get_adventure_frame() : NULL, get_owner());
+			if (show_dialogs && get_owner() != NULL && !get_owner()->is_computer())
 				hero->update_class(get_owner());
 			else
 				hero->update_class();

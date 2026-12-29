@@ -172,10 +172,10 @@ void t_network_setup::initialize(t_window* parent)
 		m_host_id = 0;
 	m_player_count = 0;
 	m_difficulty = k_difficulty_intermediate;
-	m_local_panel = 0;
-	m_turn_limit_scrollbar = 0;
-	m_game_type_icon = 0;
-	m_guards_button = 0;
+	m_local_panel = NULL;
+	m_turn_limit_scrollbar = NULL;
+	m_game_type_icon = NULL;
+	m_guards_button = NULL;
 
 	t_screen_rect rect;
 	t_screen_rect parent_rect;
@@ -204,7 +204,7 @@ void t_network_setup::begin(t_button* button)
 
 	t_network_peer* peer = get_network_manager()->get_peer();
 
-	if (peer == 0)
+	if (peer == NULL)
 		return;
 	peer->lock(true);
 
@@ -281,7 +281,7 @@ t_screen_rect t_network_setup::find_rect(std::string const& name) const
 VA(0x006ddd20, 0x33c)
 void t_network_setup::set_map_header(t_map_header const& header)
 {
-	m_local_panel = 0;
+	m_local_panel = NULL;
 	m_map_name_window->set_text(header.name);
 	set_difficulty(m_difficulty);
 
@@ -345,7 +345,7 @@ void t_network_setup::set_map_header(t_map_header const& header)
 VA(0x006de060, 0x3e8)
 void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 {
-	m_local_panel = 0;
+	m_local_panel = NULL;
 	m_map_name_window->set_text(header.map_name);
 	set_difficulty(header.difficulty);
 	set_guards_move(header.guards_can_move);
@@ -457,10 +457,10 @@ void t_network_setup::create_game_type_icon()
 {
 	t_help_block const& help = get_help_block("multiplayer_setup");
 
-	if (m_game_type_icon != 0)
+	if (m_game_type_icon != NULL)
 	{
 		m_game_type_icon->close();
-		m_game_type_icon = 0;
+		m_game_type_icon = NULL;
 	}
 	if (m_is_saved_game)
 	{
@@ -747,7 +747,7 @@ void t_network_setup::update_begin_button()
 {
 	if (!m_is_host)
 		return;
-	if (m_local_panel == 0)
+	if (m_local_panel == NULL)
 	{
 		m_begin_button->enable(false);
 		return;
@@ -798,7 +798,7 @@ void t_network_setup::lock_free_panels(bool locked)
 VA(0x006e1a20, 0x5c7)
 void t_network_setup::human_clicked(int index, t_button* button)
 {
-	if (m_local_panel == 0)
+	if (m_local_panel == NULL)
 	{
 		if (!m_is_host)
 		{
@@ -831,14 +831,14 @@ void t_network_setup::human_clicked(int index, t_button* button)
 	*message << false;
 	get_network_manager()->send(0, message);
 	m_local_panel->set_taken(false);
-	m_local_panel = 0;
+	m_local_panel = NULL;
 	lock_free_panels(false);
 }
 
 VA(0x006e1ff0, 0x1b1)
 void t_network_setup::next_alignment_clicked(int index, t_button* button)
 {
-	if (m_local_panel == 0 || &m_panels[index] != m_local_panel)
+	if (m_local_panel == NULL || &m_panels[index] != m_local_panel)
 		return;
 	m_local_panel->next_alignment();
 
@@ -852,7 +852,7 @@ void t_network_setup::next_alignment_clicked(int index, t_button* button)
 VA(0x006e21b0, 0x1b1)
 void t_network_setup::previous_alignment_clicked(int index, t_button* button)
 {
-	if (m_local_panel == 0 || &m_panels[index] != m_local_panel)
+	if (m_local_panel == NULL || &m_panels[index] != m_local_panel)
 		return;
 	m_local_panel->previous_alignment();
 
@@ -880,7 +880,7 @@ void t_network_setup::set_turn_limit(int index)
 	else
 		text = k_text_no_time_limit;
 	m_turn_limit_window->set_text(text);
-	if (m_turn_limit_scrollbar != 0)
+	if (m_turn_limit_scrollbar != NULL)
 		m_turn_limit_scrollbar->set_position(m_turn_limit_index);
 }
 
@@ -902,20 +902,20 @@ void t_network_setup::set_guards_move(bool guards_move)
 	t_help_block const& help = get_help_block("shared");
 
 	m_guards_move = guards_move;
-	if (m_guards_button != 0)
+	if (m_guards_button != NULL)
 		set_pressed(m_guards_button, guards_move);
 	if (m_guards_move)
 	{
 		m_guards_window->set_text(k_text_guards_move);
 		set_help(m_guards_window, help, "guards_pressed");
-		if (m_guards_button != 0)
+		if (m_guards_button != NULL)
 			set_help(m_guards_button, help, "guards_pressed");
 	}
 	else
 	{
 		m_guards_window->set_text(k_text_guards_dont_move);
 		set_help(m_guards_window, help, "guards_released");
-		if (m_guards_button != 0)
+		if (m_guards_button != NULL)
 			set_help(m_guards_button, help, "guards_released");
 	}
 }
@@ -1158,7 +1158,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 	}
 
 	case k_message_begin_game:
-		begin(0);
+		begin(NULL);
 		return true;
 
 	case k_message_player_name:
@@ -1179,7 +1179,7 @@ t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned long id)
 		if (panel.get_network_id() == id)
 			return &panel;
 	}
-	return 0;
+	return NULL;
 }
 
 VA(0x006e5050, 0x163)
@@ -1188,7 +1188,7 @@ void t_network_setup::receive_name(t_counted_ptr<t_network_message> message)
 	unsigned long   id = message->get_sender_id();
 	t_player_panel* panel = find_panel(id);
 
-	if (panel == 0)
+	if (panel == NULL)
 		return;
 
 	std::string name;
@@ -1213,7 +1213,7 @@ void t_network_setup::remove_player(unsigned long id)
 			break;
 		}
 	}
-	lock_free_panels(m_local_panel != 0);
+	lock_free_panels(m_local_panel != NULL);
 }
 
 VA(0x006e5270, 0x1c6)
@@ -1221,7 +1221,7 @@ void t_network_setup::update_player_list()
 {
 	t_network_peer* peer = get_network_manager()->get_peer();
 
-	if (peer == 0)
+	if (peer == NULL)
 		return;
 	peer->lock(true);
 
@@ -1331,7 +1331,7 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr
 	t_network_message* message = message_ptr;
 	bool               is_password_protected;
 
-	m_local_panel = 0;
+	m_local_panel = NULL;
 	if (!read_string16(*message, m_map_name))
 		return false;
 	m_map_name_window->set_text(m_map_name);
@@ -1432,14 +1432,14 @@ void t_network_setup::receive_position(t_counted_ptr<t_network_message> message)
 
 	panel.set_network_id(id);
 	panel.set_taken(taken);
-	if (m_local_panel != 0)
+	if (m_local_panel != NULL)
 		panel.set_human_button_locked(true);
 	if (is_local)
 	{
-		m_local_panel = taken ? &panel : 0;
+		m_local_panel = taken ? &panel : NULL;
 		lock_free_panels(taken);
 	}
-	else if (m_local_panel != 0)
+	else if (m_local_panel != NULL)
 		panel.set_human_button_locked(true);
 	update_begin_button();
 }

@@ -158,14 +158,14 @@ t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_sing
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
-	choose_skill(0, 0);
-	hero_selection_change(0, 0);
+	choose_skill(NULL, 0);
+	hero_selection_change(NULL, NULL);
 }
 
 VA(0x006f1c30, 0x46a)
 void t_dialog_school_of_magic::choose_skill(t_button* button, int index)
 {
-	if (button != 0)
+	if (button != NULL)
 	{
 		if (!button->is_pressed())
 			return;
@@ -232,7 +232,7 @@ void t_dialog_school_of_magic::buy_clicked(t_button* button)
 
 		display_skill(skill, this, heroes, text);
 	}
-	choose_skill(0, m_skill_index);
+	choose_skill(NULL, m_skill_index);
 }
 
 VA(0x006f23c0, 0x381)
@@ -274,5 +274,5 @@ void t_dialog_school_of_magic::close_clicked(t_button* button)
 void t_dialog_school_of_magic::close_dialog()
 {
 	if (is_open())
-		close_clicked(0);
+		close_clicked(NULL);
 }

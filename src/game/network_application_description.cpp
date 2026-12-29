@@ -11,7 +11,7 @@
 
 void t_network_application_description::initialize(bool can_migrate_host)
 {
-	if (m_description.get() == 0)
+	if (m_description.get() == NULL)
 		m_description.reset(new char[sizeof(DPN_APPLICATION_DESC)]);
 	memset(m_description.get(), 0, sizeof(DPN_APPLICATION_DESC));
 	get_description()->dwSize = sizeof(DPN_APPLICATION_DESC);
@@ -88,8 +88,8 @@ void t_network_application_description::set_max_players(int max_players)
 VA(0x007a5770, 0xb)
 t_network_application_data* t_network_application_description::get_application_data() const
 {
-	if (m_description.get() == 0)
-		return 0;
+	if (m_description.get() == NULL)
+		return NULL;
 	return static_cast<t_network_application_data*>(get_description()->pvApplicationReservedData);
 }
 

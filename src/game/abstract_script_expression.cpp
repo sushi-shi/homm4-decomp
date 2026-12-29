@@ -47,17 +47,17 @@ inline t_counted_ptr<t_expression> t_expression_type_details<t_expression>::reco
 	std::string keyword;
 
 	if (!read_string16(stream, keyword))
-		return 0;
+		return NULL;
 
 	t_type type = t_traits::get_type(keyword);
 
 	if (type < 0 || type >= k_expression_type_count)
-		return 0;
+		return NULL;
 
 	t_counted_ptr<t_expression> result = get_factory(type).create();
 
 	if (!result->read(stream, version))
-		return 0;
+		return NULL;
 	return result;
 }
 
@@ -68,17 +68,17 @@ inline t_counted_ptr<t_expression> t_expression_type_details<t_expression>::reco
 	std::string keyword;
 
 	if (!read_string16(stream, keyword))
-		return 0;
+		return NULL;
 
 	t_type type = t_traits::get_type(keyword);
 
 	if (type < 0 || type >= k_expression_type_count)
-		return 0;
+		return NULL;
 
 	t_counted_ptr<t_expression> result = get_factory(type).create();
 
 	if (!result->read_from_map(stream, version))
-		return 0;
+		return NULL;
 	return result;
 }
 

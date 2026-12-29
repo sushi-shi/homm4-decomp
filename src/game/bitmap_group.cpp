@@ -94,7 +94,7 @@ bool t_bitmap_group_24::read(std::streambuf& stream, t_progress_handler* handler
 	iterator ptr;
 
 	resize(get<unsigned short>(stream));
-	if (handler != 0)
+	if (handler != NULL)
 		handler->increment(2);
 	for (ptr = begin(); ptr != end(); ptr++)
 	{
@@ -188,10 +188,10 @@ t_bitmap_layer* t_bitmap_group::find(std::string const& name)
 	iterator ptr = binary_find(begin(), size(), name.c_str(), t_find_operator());
 
 	if (ptr == end())
-		return 0;
+		return NULL;
 	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
 		return ptr->get();
-	return 0;
+	return NULL;
 }
 
 // Evidence: folded with the one above.
@@ -200,10 +200,10 @@ t_bitmap_layer const* t_bitmap_group::find(std::string const& name) const
 	const_iterator ptr = binary_find(begin(), size(), name.c_str(), t_find_operator());
 
 	if (ptr == end())
-		return 0;
+		return NULL;
 	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
 		return ptr->get();
-	return 0;
+	return NULL;
 }
 
 VA(0x0058ea30, 0xdc)

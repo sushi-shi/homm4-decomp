@@ -31,7 +31,7 @@ class t_stationary_adventure_object;
 class t_seminary_window : public t_window, public t_adventure_frame_listener
 {
 public:
-	// The other army may be 0. In a town the first one is the garrison and the
+	// The other army may be NULL. In a town the first one is the garrison and the
 	// other one the visiting army.
 	t_seminary_window(t_creature_array* army, t_creature_array* other_army, t_stationary_adventure_object const& object,
 	                  std::string const& name, std::vector<t_skill_type> const& skill_types, t_window* parent,
@@ -71,7 +71,7 @@ protected:
 	t_creature_array                     m_army_heroes;
 	int                                  m_funds;
 	t_player*                            m_player;
-	t_hero*                              m_hero; // the selected one or 0
+	t_hero*                              m_hero; // the selected one or NULL
 	t_counted_ptr<t_toggle_button>       m_skill_buttons[k_skill_count];
 	t_button_group                       m_skill_button_group;
 	t_cached_ptr<t_bitmap_group>         m_skill_frames;
@@ -80,7 +80,7 @@ protected:
 	std::vector<t_skill_type>            m_skill_types; // that are taught here
 	t_creature_array_window*             m_army_window;
 	t_text_window*                       m_text;
-	t_creature_array_window*             m_other_army_window; // 0 without a second row
+	t_creature_array_window*             m_other_army_window; // NULL without a second row
 }; // SIZE(t_seminary_window, 0x20c)
 
 #endif

@@ -141,9 +141,9 @@ static void tally_army(t_creature_array const& army, t_player& player, t_map_siz
 {
 	t_hero const* hero = army.get_strongest_hero();
 
-	if (hero != 0)
+	if (hero != NULL)
 	{
-		if (scores.strongest_hero == 0 || hero->get_level() > scores.strongest_hero->get_level())
+		if (scores.strongest_hero == NULL || hero->get_level() > scores.strongest_hero->get_level())
 		{
 			scores.strongest_hero = hero;
 			if (!player.is_computer())
@@ -158,7 +158,7 @@ static void tally_army(t_creature_array const& army, t_player& player, t_map_siz
 
 		if (stack.get_number() <= 0)
 			continue;
-		if (stack.get_const_hero() == 0)
+		if (stack.get_const_hero() == NULL)
 			scores.total_army_value += stack.get_number() * get_traits(stack.get_creature_type()).cost[k_gold];
 
 		int j;
@@ -190,14 +190,14 @@ static void tally_player_armies(t_player& player, t_final_scores& scores, t_map_
 	t_army_array*          armies = player.get_armies();
 	t_army_array::iterator army;
 
-	assert(armies != 0);
+	assert(armies != NULL);
 	for (army = armies->begin(); army != armies->end(); army++)
 		tally_army(*army->get(), player, map_size, scores);
 
 	t_town_list const*          towns = player.get_towns();
 	t_town_list::const_iterator town;
 
-	assert(towns != 0);
+	assert(towns != NULL);
 	for (town = towns->begin(); town != towns->end(); town++)
 		tally_army(*town->get(), player, map_size, scores);
 
@@ -247,12 +247,12 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	scores.rank_creature = k_creature_none;
 	scores.exploration_score = 0;
 	scores.total_score = 0;
-	scores.human_player = 0;
+	scores.human_player = NULL;
 	scores.hero_score = 0;
 	scores.quest_score = 0;
 	scores.quests_completed = 0;
 	scores.resource_value = 0;
-	scores.strongest_hero = 0;
+	scores.strongest_hero = NULL;
 	scores.time_score = 0;
 	scores.total_army_value = 0;
 	scores.town_count = 0;
@@ -283,7 +283,7 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	scores.army_score = std::_cpp_min(scores.army_score, k_maximum_army_score);
 	scores.quest_score = std::_cpp_min(scores.quests_completed * k_points_per_quest[map_size], k_maximum_quest_score);
 	scores.artifact_score = std::_cpp_min(scores.artifact_score, k_maximum_artifact_score);
-	if (scores.strongest_hero != 0)
+	if (scores.strongest_hero != NULL)
 	{
 		int size;
 

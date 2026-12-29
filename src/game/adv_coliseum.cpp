@@ -68,7 +68,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 	{
 		t_hero* hero = (*creatures)[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		no_heroes = false;
 		if (hero->is_dead())
@@ -108,7 +108,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 
 	if (no_heroes || all_dead || none_can_add_experience || all_visited)
 	{
-		if (owner != 0 && !owner->is_computer())
+		if (owner != NULL && !owner->is_computer())
 		{
 			std::string text;
 
@@ -135,9 +135,9 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 	}
 	else
 	{
-		t_hero* selected_hero = 0;
+		t_hero* selected_hero = NULL;
 
-		if (owner != 0 && !owner->is_computer())
+		if (owner != NULL && !owner->is_computer())
 		{
 			t_sound_cache music(get_music_playing());
 
@@ -159,11 +159,11 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 			{
 				if (!heroes[j].can_fight)
 					continue;
-				if (selected_hero == 0 || heroes[j].hero->get_level() > selected_hero->get_level())
+				if (selected_hero == NULL || heroes[j].hero->get_level() > selected_hero->get_level())
 					selected_hero = heroes[j].hero;
 			}
 		}
-		if (selected_hero != 0)
+		if (selected_hero != NULL)
 		{
 			t_counted_ptr<t_combat_context_coliseum> context(new t_combat_context_coliseum(army, selected_hero, this));
 

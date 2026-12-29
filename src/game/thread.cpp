@@ -22,7 +22,7 @@ VA(0x0088ad90, 0x2a)
 t_thread::t_thread()
 	: m_data(new t_data)
 {
-	m_data->m_handle = 0;
+	m_data->m_handle = NULL;
 	m_data->m_stop_requested = false;
 }
 
@@ -30,7 +30,7 @@ VA(0x0088ade0, 0x40)
 t_thread::~t_thread()
 {
 	stop(true);
-	if (m_data->m_handle != 0)
+	if (m_data->m_handle != NULL)
 		CloseHandle(m_data->m_handle);
 }
 
@@ -40,7 +40,7 @@ unsigned long t_thread::get_exit_code() const
 {
 	unsigned long exit_code;
 
-	if (m_data->m_handle == 0)
+	if (m_data->m_handle == NULL)
 		return 0;
 	return GetExitCodeThread(m_data->m_handle, &exit_code);
 }
@@ -48,7 +48,7 @@ unsigned long t_thread::get_exit_code() const
 // Dead in retail (never called).
 bool t_thread::is_running() const
 {
-	if (m_data->m_handle == 0)
+	if (m_data->m_handle == NULL)
 		return false;
 	return WaitForSingleObject(m_data->m_handle, 0) != WAIT_OBJECT_0;
 }
@@ -63,7 +63,7 @@ void t_thread::stop(bool wait)
 
 void t_thread::wait_to_end()
 {
-	if (m_data->m_handle == 0)
+	if (m_data->m_handle == NULL)
 		return;
 	WaitForSingleObject(m_data->m_handle, INFINITE);
 }
@@ -79,6 +79,6 @@ void t_thread::start()
 {
 	unsigned long thread_id;
 
-	if (m_data->m_handle == 0)
-		m_data->m_handle = CreateThread(0, 0, thread_function, this, 0, &thread_id);
+	if (m_data->m_handle == NULL)
+		m_data->m_handle = CreateThread(NULL, 0, thread_function, this, 0, &thread_id);
 }

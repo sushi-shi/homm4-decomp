@@ -152,7 +152,7 @@ void t_mage_guild_window::close_click(t_button* button)
 void t_mage_guild_window::close_dialog()
 {
 	if (is_open())
-		close_click(0);
+		close_click(NULL);
 }
 
 DATA_AT(0x00abdfa0)
@@ -363,7 +363,7 @@ void t_mage_guild_window::create_spell_icons()
 
 		layer_name = format_string("level_%i_frame_%i", level, position);
 		layer = m_bitmaps->find(layer_name);
-		if (layer == 0)
+		if (layer == NULL)
 		{
 			// Evidence: the debug build has these calls here: one with three constants, as an
 			// assertion has, then the message, with room for a name and two keywords, one of
@@ -417,10 +417,10 @@ void t_mage_guild_window::create_spell_icons()
 	rect = layer->get_rect();
 	window = new t_bitmap_layer_window(layer, rect.top_left(), m_detail_window, false);
 	rect = m_bitmaps->find("spell_frame")->get_rect();
-	m_spell_frame = new t_bitmap_layer_window(0, rect.top_left(), m_detail_window);
+	m_spell_frame = new t_bitmap_layer_window(NULL, rect.top_left(), m_detail_window);
 	m_spell_icon = new t_spell_icon_window(k_spell_none, icon_rect + rect.top_left(), m_detail_window);
 	rect = m_bitmaps->find("icon_silhouette")->get_rect();
-	m_silhouette_window = new t_blended_bitmap_window(0, rect.top_left(), m_detail_window, true, 4);
+	m_silhouette_window = new t_blended_bitmap_window(NULL, rect.top_left(), m_detail_window, true, 4);
 }
 
 VA(0x00763740, 0x21)
@@ -578,7 +578,7 @@ void t_mage_guild_window::spell_click(t_button* button, t_spell spell)
 	m_next_spell_button->set_visible(get_next_spell(spell, m_spells) != k_spell_none);
 	m_heroes.clear();
 	set_hero_list(m_town->get_garrison());
-	if (m_army != 0)
+	if (m_army != NULL)
 		set_hero_list(m_army->get_creatures());
 	scroll_hero_list(0);
 }
@@ -591,7 +591,7 @@ void t_mage_guild_window::set_hero_list(t_creature_array const& creatures)
 	{
 		t_hero const* hero = creatures[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		if (hero->knows_spell(m_spell))
 			m_heroes.push_back(hero);
@@ -618,7 +618,7 @@ void t_mage_guild_window::scroll_hero_list(int index)
 		m_hero_windows[i].portrait->set_visible(true);
 		m_hero_windows[i].text->set_visible(true);
 		m_hero_windows[i].portrait->set_bitmap(hero->get_portrait(k_small_portrait_size, false), false);
-		m_hero_windows[i].text->set_text(replace_keywords(text, hero, m_spell, m_town->get_grail_data(), 0));
+		m_hero_windows[i].text->set_text(replace_keywords(text, hero, m_spell, m_town->get_grail_data(), NULL));
 	}
 	while (i < k_hero_window_count)
 	{

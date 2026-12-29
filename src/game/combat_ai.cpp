@@ -231,11 +231,11 @@ void t_combat_ai::generate_ranged()
 					if (result == k_ranged_result_obscured)
 						range_factor *= 2;
 
-					t_range_map::value_type                entry(range_factor, 0);
+					t_range_map::value_type                entry(range_factor, NULL);
 					std::pair<t_range_map::iterator, bool> insertion(points_by_range.insert(entry));
 					t_counted_ptr<t_area_effect_point>&    new_point = insertion.first->second;
 
-					if (new_point == 0)
+					if (new_point == NULL)
 					{
 						new_point = new t_area_effect_point;
 						new_point->set_range_factor(range_factor);
@@ -328,7 +328,7 @@ void t_combat_ai::generate_spell()
 
 		t_counted_ptr<t_combat_spell> combat_spell = create_combat_spell(battlefield, spell);
 
-		if (combat_spell == 0)
+		if (combat_spell == NULL)
 			continue;
 
 		t_action_list actions;
@@ -342,23 +342,23 @@ void t_combat_ai::generate_spell()
 VA(0x005e0cf0, 0x8a)
 void t_combat_ai::consider_action(t_abstract_combat_ai_action* action)
 {
-	if (action == 0)
+	if (action == NULL)
 		return;
-	if (m_best_action == 0 || action->get_weight(*this) > m_best_action->get_weight(*this))
+	if (m_best_action == NULL || action->get_weight(*this) > m_best_action->get_weight(*this))
 		m_best_action = action;
 }
 
 VA(0x005e0d80, 0x17b)
 t_counted_ptr<t_abstract_combat_ai_action> t_combat_ai::get_best_of_list(t_action_list& list)
 {
-	t_counted_ptr<t_abstract_combat_ai_action> best = 0;
+	t_counted_ptr<t_abstract_combat_ai_action> best = NULL;
 	t_action_list::iterator                    iter;
 
 	for (iter = list.begin(); iter != list.end(); iter++)
 	{
 		t_counted_ptr<t_abstract_combat_ai_action> action = *iter;
 
-		if (!action->get_never_use(*this) && (best == 0 || action->get_weight(*this) > best->get_weight(*this)))
+		if (!action->get_never_use(*this) && (best == NULL || action->get_weight(*this) > best->get_weight(*this)))
 			best = action;
 	}
 	return best;
@@ -367,12 +367,12 @@ t_counted_ptr<t_abstract_combat_ai_action> t_combat_ai::get_best_of_list(t_actio
 VA(0x005e0f00, 0x177)
 t_counted_ptr<t_abstract_combat_ai_action> t_combat_ai::get_best_action()
 {
-	m_best_action = 0;
+	m_best_action = NULL;
 	m_best_action = generate_best_melee_action(*this);
 	generate_ranged();
 	generate_spell();
 	generate_move_actions(*this);
-	if (m_best_action != 0)
+	if (m_best_action != NULL)
 		return m_best_action;
 
 	t_battlefield& battlefield = m_actor.get_battlefield();
@@ -596,7 +596,7 @@ static bool should_retreat(t_battlefield& battlefield, bool defender)
 {
 	t_player* player = battlefield.get_player(defender);
 
-	if (player == 0)
+	if (player == NULL)
 		return false;
 	if (player->is_computer())
 	{
@@ -669,7 +669,7 @@ static bool no_heroes(t_battlefield& battlefield, bool defender)
 
 		if (creature.belongs_to_defender() != defender || creature.is_summoned())
 			continue;
-		if (creature.get_hero() != 0)
+		if (creature.get_hero() != NULL)
 			return false;
 	}
 	return true;
@@ -681,7 +681,7 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 	std::string                 text;
 	t_combat_escape_data const& data = battlefield.get_escape_data();
 
-	if (battlefield.can_surrender(defender, 0))
+	if (battlefield.can_surrender(defender, NULL))
 	{
 		std::string cost = format_string("%i", battlefield.calculate_surrender_cost(defender));
 
@@ -701,7 +701,7 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 	}
 	else
 		text = k_text_suggest_retreat;
-	if (!battlefield.can_retreat(defender, 0))
+	if (!battlefield.can_retreat(defender, NULL))
 		return false;
 	text = replace_keywords(text, "%town_name", data.town_names[defender + k_town_for_retreat]);
 	if (!yes_no_dialog(text, true))
@@ -758,7 +758,7 @@ bool ai_check_retreat(t_battlefield& battlefield)
 	}
 	bool was_forced;
 
-	if (battlefield.can_surrender(defender, 0))
+	if (battlefield.can_surrender(defender, NULL))
 	{
 		if (request_surrender(battlefield, defender, was_forced))
 		{
@@ -766,7 +766,7 @@ bool ai_check_retreat(t_battlefield& battlefield)
 			return true;
 		}
 	}
-	if (!battlefield.can_retreat(defender, 0))
+	if (!battlefield.can_retreat(defender, NULL))
 		return false;
 	if (defender)
 		window->force_combat_termination(k_combat_result_defender_retreated);

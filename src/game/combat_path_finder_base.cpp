@@ -69,7 +69,7 @@ void t_combat_path_map::mark_obstacle(t_combat_object_base const& object, t_comb
 	t_map_point_2d           position = object.get_cell_position();
 	t_combat_creature const* creature = dynamic_cast<t_combat_creature const*>(&object);
 
-	if (creature != 0 && creature->is_in_tower())
+	if (creature != NULL && creature->is_in_tower())
 	{
 		t_stationary_combat_object const* tower = creature->get_tower();
 

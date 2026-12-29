@@ -111,7 +111,7 @@ VA(0x0071bc40, 0x11)
 t_font::t_font()
 {
 	m_character_count = 0;
-	m_characters = 0;
+	m_characters = NULL;
 }
 
 // Dead in retail (never called).
@@ -127,7 +127,7 @@ t_font::t_font(int first_character, int height, int unknown_10, int base_line, i
 
 t_font::~t_font()
 {
-	if (m_characters != 0)
+	if (m_characters != NULL)
 		delete[] m_characters;
 }
 
@@ -226,10 +226,10 @@ bool t_font::read(std::streambuf& stream)
 
 	// Retail bug: this frees an array as if it were one object. The game reads each font once, so
 	// that it never gets here.
-	if (m_characters != 0)
+	if (m_characters != NULL)
 		delete m_characters;
 	m_characters = new t_font_bitmap[m_character_count];
-	if (m_characters == 0)
+	if (m_characters == NULL)
 		return false;
 
 	for (int i = 0; i < m_character_count; i++)

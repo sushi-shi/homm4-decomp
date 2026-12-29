@@ -179,7 +179,7 @@ namespace
 
 		t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, version);
 
-		if (script.get() == 0)
+		if (script.get() == NULL)
 			return false;
 		event.set_first_occurrence(first_occurrence);
 		event.set_recurrence_interval(recurrence_interval);
@@ -412,7 +412,7 @@ namespace
 			if (stacks.empty())
 				continue;
 
-			t_hero*                              best_hero = 0;
+			t_hero*                              best_hero = NULL;
 			int                                  best_power = 0;
 			t_creature_stack_set::const_iterator end = stacks.end();
 			t_creature_stack_set::const_iterator stack = stacks.begin();
@@ -421,42 +421,42 @@ namespace
 			{
 				t_hero* hero = (*stack)->get_hero();
 
-				if (hero == 0)
+				if (hero == NULL)
 					continue;
 
 				int power = compute_power(*hero);
 
-				if (best_hero == 0 || power > best_power)
+				if (best_hero == NULL || power > best_power)
 				{
 					best_hero = hero;
 					best_power = power;
 				}
 			}
-			if (best_hero != 0)
+			if (best_hero != NULL)
 			{
 				give_artifacts(*best_hero, artifacts, by_color, player.get_color());
 				continue;
 			}
 
-			t_creature_stack* best_creature = 0;
+			t_creature_stack* best_creature = NULL;
 			int               best_value = 0;
 
 			for (stack = stacks.begin(); stack != end; stack++)
 			{
 				t_creature* creature = (*stack)->get_creature();
 
-				if (creature == 0)
+				if (creature == NULL)
 					continue;
 
 				int value = creature->get_experience_value(-1);
 
-				if (best_creature == 0 || value > best_value)
+				if (best_creature == NULL || value > best_value)
 				{
 					best_creature = creature;
 					best_value = value;
 				}
 			}
-			if (best_creature != 0)
+			if (best_creature != NULL)
 				give_artifacts(*best_creature, artifacts, by_color, player.get_color());
 		}
 	}
@@ -647,7 +647,7 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	init(params);
 
 	m_tiles.initialize(size, level_count, k_adventure_tile_height, t_adventure_tile());
-	m_map_window = 0;
+	m_map_window = NULL;
 	m_first_object_id = -1;
 	m_last_object_id = -1;
 	m_first_free_node = 0;
@@ -781,7 +781,7 @@ int t_adventure_map::place_object(t_adventure_object* object, t_adv_map_point po
 	}
 	else
 	{
-		assert(m_objects[number].object == 0);
+		assert(m_objects[number].object == NULL);
 		assert(m_objects[number].previous == -1);
 		m_first_free_node = m_objects[number].next;
 	}
@@ -813,7 +813,7 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 
 	unsigned int global_id = object->get_global_id();
 
-	assign_global_id(0, global_id);
+	assign_global_id(NULL, global_id);
 	assert(global_id != 0);
 	assert(m_global_ids[global_id].get() != object);
 	on_removing_object(number);
@@ -830,7 +830,7 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 		m_first_object_id = node.next;
 	else
 	{
-		assert(m_objects[node.previous].object != 0);
+		assert(m_objects[node.previous].object != NULL);
 		m_objects[node.previous].next = node.next;
 	}
 	node.next = m_first_free_node;
@@ -838,7 +838,7 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 	m_first_free_node = number;
 	t_map_renderer::on_adv_object_removed(*this, *object, position);
 	object->on_removed();
-	node.object = 0;
+	node.object = NULL;
 }
 
 VA(0x004cecc0, 0x5c)
@@ -999,7 +999,7 @@ static void set_alignment(t_player_setup const& setup, t_player& player, t_map_h
 VA(0x004cf440, 0x451)
 bool t_adventure_map::set_players(t_map_header const& header, t_player_setup const* setups)
 {
-	if (setups == 0)
+	if (setups == NULL)
 		return true;
 	else
 	{
@@ -1336,7 +1336,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	m_global_id_factory.set_id_counter(k_first_global_id);
 	m_guards_can_move = guards_can_move;
 	m_is_password_protected = is_password_protected;
-	if (handler != 0)
+	if (handler != NULL)
 		handler->increment_maximum(k_map_progress);
 	if (!::read(stream, header, handler))
 		return false;
@@ -1344,14 +1344,14 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	m_victory_condition = header.victory_condition;
 	m_loss_condition = header.loss_condition;
 	m_carry_in_data = carryover_data;
-	if (m_carry_in_data != 0)
+	if (m_carry_in_data != NULL)
 	{
 		m_carry_out_data = new t_carryover_data(*m_carry_in_data);
 		if (is_multi_scenario && can_choose_position)
 			m_carry_out_data->distribute_human_heroes();
 	}
 	else
-		m_carry_out_data = 0;
+		m_carry_out_data = NULL;
 	m_is_carry_out_data_stored = true;
 	if (!set_players(header, setups) || !read_timed_events_from_map(stream, header)
 	    || !read_triggerable_events_from_map(stream, header) || !read_continuous_events_from_map(stream, header)
@@ -1475,7 +1475,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	choose_next_month_creature();
 	start_event_record();
 	t_adv_subterranean_gate::calculate_pairs(this);
-	if (m_carry_out_data.get() != 0)
+	if (m_carry_out_data.get() != NULL)
 		distribute_artifacts(*m_carry_out_data, *this, is_multi_scenario && can_choose_position);
 	m_is_carry_out_data_stored = false;
 	return true;
@@ -1484,7 +1484,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 VA(0x004d2160, 0x28)
 void t_adventure_map::clear_saved_combat()
 {
-	m_saved_combat = 0;
+	m_saved_combat = NULL;
 }
 
 // Retail bug: m_is_cheater is not saved. After loading, the player has the full points and a name
@@ -1662,14 +1662,14 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 
 	for (node = m_objects.begin(); node != m_objects.end(); node++)
 	{
-		if (node->object != 0)
+		if (node->object != NULL)
 			object_count++;
 	}
 	handler->increment((m_objects.size() - object_count) * k_progress_per_object);
 	put<unsigned long>(stream, object_count);
 	for (node = m_objects.begin(); node != m_objects.end(); node++)
 	{
-		if (node->object != 0)
+		if (node->object != NULL)
 		{
 			handler->increment(k_progress_per_object);
 
@@ -1696,7 +1696,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	}
 	m_global_id_factory.write(stream);
 	put(stream, m_event_tick);
-	if (combat == 0)
+	if (combat == NULL)
 		put<signed char>(stream, 0);
 	else
 	{
@@ -1910,7 +1910,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 
 			do
 			{
-				t_counted_ptr<t_dialog_password> dialog = new t_dialog_password(false, color, 0);
+				t_counted_ptr<t_dialog_password> dialog = new t_dialog_password(false, color, NULL);
 
 				if (!dialog->run_modal())
 				{
@@ -1941,7 +1941,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	t_saved_game_header header;
 	int                 i;
 
-	if (!::read(stream, header, 0))
+	if (!::read(stream, header, NULL))
 		return false;
 	m_victory_condition = header.victory_condition;
 	m_loss_condition = header.loss_condition;
@@ -1996,7 +1996,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 			return false;
 		m_players.push_back(player);
 	}
-	if (header.is_password_protected && players != 0 && !check_player_passwords(players))
+	if (header.is_password_protected && players != NULL && !check_player_passwords(players))
 		return false;
 	if (!read_shroud_transition_maps(stream, header.version))
 		return false;
@@ -2097,7 +2097,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 			return false;
 	}
 	else
-		m_saved_combat = 0;
+		m_saved_combat = NULL;
 	if (header.version < 35)
 	{
 		// Retail bug: the wrong way round. A new map has this victory while no team owns all towns.
@@ -2127,9 +2127,9 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		{
 			int score = get<int>(stream);
 
-			if (m_carry_in_data != 0)
+			if (m_carry_in_data != NULL)
 			{
-				assert(m_carry_out_data != 0);
+				assert(m_carry_out_data != NULL);
 				// The debug build checks the count of m_carry_in_data and adds the score there as
 				// well; Complete does neither.
 				assert(m_carry_out_data->get_scenario_score_count() == j);
@@ -2223,9 +2223,9 @@ bool t_adventure_map::read_replay_events(std::streambuf& stream, int version)
 			event = new t_adventure_event_update_caravan;
 			break;
 		default:
-			event = 0;
+			event = NULL;
 		}
-		if (event.get() == 0)
+		if (event.get() == NULL)
 			return false;
 		if (!event->read(stream, version))
 			return false;
@@ -2252,7 +2252,7 @@ void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int 
 {
 	if (global_id == 0)
 		return;
-	else if (object != 0)
+	else if (object != NULL)
 	{
 		object->set_global_id(global_id);
 		if (object->is_event_recordable())
@@ -2266,9 +2266,9 @@ VA(0x004d6190, 0x6c)
 t_adventure_object* t_adventure_map::get_adventure_object_with_gid(unsigned int const& global_id)
 {
 	if (global_id == 0)
-		return 0;
+		return NULL;
 	if (m_global_ids.find(global_id) == m_global_ids.end())
-		return 0;
+		return NULL;
 	return m_global_ids[global_id].get();
 }
 
@@ -2574,17 +2574,17 @@ t_adventure_object* t_adventure_map::get_trigger_object(t_adv_map_point const& p
 	t_map_point_2d  offset = offsets[direction];
 	t_adv_map_point new_point = point + offset;
 
-	t_adventure_object* object = 0;
+	t_adventure_object* object = NULL;
 
 	if (!is_valid(new_point))
-		return 0;
+		return NULL;
 	if (is_ramp_open(point, direction))
 		new_point.on_bridge = !point.on_bridge;
 
 	object = get_trigger_object(new_point, army);
 
-	if (object == 0)
-		return 0;
+	if (object == NULL)
+		return NULL;
 
 	t_adventure_tile const& tile = m_tiles.get(new_point);
 
@@ -2608,7 +2608,7 @@ t_adventure_object* t_adventure_map::get_trigger_object(t_adv_map_point const& p
 		if (m_tiles.is_valid(neighbor) && m_tiles.get(neighbor).right_is_trigger(neighbor.on_bridge))
 			return object;
 	}
-	return 0;
+	return NULL;
 }
 
 VA(0x004d7580, 0xf8)
@@ -2617,19 +2617,19 @@ t_adventure_object* t_adventure_map::get_trigger_object(t_adv_map_point const& p
 	t_adventure_tile const& tile = m_tiles.get(point);
 
 	if (!tile.is_trigger(point.on_bridge))
-		return 0;
+		return NULL;
 
 	int const*          i = tile.triggers_begin(point.on_bridge);
-	t_adventure_object* result = 0;
+	t_adventure_object* result = NULL;
 
 	for (; i != tile.triggers_end(point.on_bridge); i++)
 	{
 		t_adventure_object* object = m_objects[*i].object.get();
 
-		if (army != 0 && !object->is_triggered_by(*army))
+		if (army != NULL && !object->is_triggered_by(*army))
 			continue;
 		// An army goes before everything else.
-		if (dynamic_cast<t_army*>(result) != 0 && dynamic_cast<t_army*>(object) == 0)
+		if (dynamic_cast<t_army*>(result) != NULL && dynamic_cast<t_army*>(object) == NULL)
 			continue;
 		result = object;
 	}
@@ -2643,7 +2643,7 @@ bool t_adventure_map::activate_trigger(t_army* army, t_adv_map_point const& poin
 	t_counted_ptr<t_adventure_object> object = get_trigger_object(point, direction, army);
 	t_counted_ptr<t_army>             army_reference = army; // the object may destroy the army
 
-	if (object == 0)
+	if (object == NULL)
 		return false;
 	army->set_path(t_adventure_path());
 	frame->refresh_path();
@@ -2804,7 +2804,7 @@ void t_adventure_map::mark_danger()
 {
 	if (m_danger_is_valid)
 		return;
-	if (m_map_window == 0)
+	if (m_map_window == NULL)
 		return;
 	clear_danger(*this);
 	m_danger_is_valid = true;
@@ -2812,7 +2812,7 @@ void t_adventure_map::mark_danger()
 	t_adventure_frame* frame = m_map_window->get_frame();
 	t_army*            selected_army = frame->get_selected_army();
 
-	if (selected_army == 0)
+	if (selected_army == NULL)
 		return;
 	if (!selected_army->is_local_human())
 		return;
@@ -2882,10 +2882,10 @@ void t_adventure_map::display_path(t_adventure_path const& path, int movement)
 VA(0x004d84e0, 0x37)
 void t_adventure_map::clear_selection()
 {
-	if (m_selection_marker == 0)
+	if (m_selection_marker == NULL)
 		return;
 	m_selection_marker->destroy();
-	m_selection_marker = 0;
+	m_selection_marker = NULL;
 }
 
 // Evidence: the debug build does not ask the frame.
@@ -2895,11 +2895,11 @@ void t_adventure_map::display_selection(t_adventure_object* object)
 	if (m_is_replay_map == true || object->get_map_id() == -1)
 		return;
 
-	t_adventure_frame* frame = 0;
+	t_adventure_frame* frame = NULL;
 
-	if (m_map_window != 0)
+	if (m_map_window != NULL)
 		frame = m_map_window->get_frame();
-	if (frame != 0 && !frame->can_act())
+	if (frame != NULL && !frame->can_act())
 		return;
 
 	t_adv_map_point position = object->get_position();
@@ -3625,7 +3625,7 @@ t_hero* t_adventure_map::create_hero(t_default_hero const& default_hero, t_town_
 	t_hero* hero = new t_hero(default_hero, alignment);
 
 	m_default_heroes.use(default_hero.biography_id, default_hero.portrait_id);
-	hero->process_new_day(0, false, 0, 0);
+	hero->process_new_day(NULL, false, NULL, 0);
 	return hero;
 }
 
@@ -4305,7 +4305,7 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 
 			t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, version);
 
-			if (script.get() == 0)
+			if (script.get() == NULL)
 				return false;
 			if (is_continuous)
 			{
@@ -4544,7 +4544,7 @@ void t_adventure_map::process_triggerable_events(std::string const& name, t_adve
 		if (string_insensitive_compare(event->get_name(), name) == 0)
 		{
 			event->execute_effects(get_current_player(), frame);
-			if (frame != 0)
+			if (frame != NULL)
 				frame->update();
 
 			t_abstract_script_action const& script = event->get_script();
@@ -4552,7 +4552,7 @@ void t_adventure_map::process_triggerable_events(std::string const& name, t_adve
 			script.execute(t_script_context_global(this));
 			if (is_game_over())
 				return;
-			if (frame != 0)
+			if (frame != NULL)
 				frame->update();
 			if (t_abstract_script_action::pending_removal())
 			{
@@ -4596,7 +4596,8 @@ void t_adventure_map::process_placed_events(std::string const& name, t_army& arm
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_army(this, &army.get_creatures(), army.get_owner(), 0, 0, &army.get_position(), object.get()));
+			script.execute(t_script_context_army(this, &army.get_creatures(), army.get_owner(), NULL, NULL,
+			                                     &army.get_position(), object.get()));
 			if (is_game_over())
 				return;
 			frame->update();
@@ -4860,7 +4861,7 @@ void t_adventure_map::remove_by_deletion_marker(std::string const& name)
 			t_stationary_adventure_object* object
 				= dynamic_cast<t_stationary_adventure_object*>(&get_object(tile.get_intersecting_object_id(j)));
 
-			if (object == 0)
+			if (object == NULL)
 				continue;
 			if (!object->is_deleted_by_deletion_marker())
 				continue;
@@ -4895,7 +4896,7 @@ t_hero* t_adventure_map::get_mapped_hero(std::string const& name)
 	t_mapped_hero_map::iterator i = m_mapped_heroes.find(name);
 
 	if (i == m_mapped_heroes.end())
-		return 0;
+		return NULL;
 	return i->second;
 }
 
@@ -4905,7 +4906,7 @@ t_hero const* t_adventure_map::get_mapped_hero(std::string const& name) const
 	t_mapped_hero_map::const_iterator i = m_mapped_heroes.find(name);
 
 	if (i == m_mapped_heroes.end())
-		return 0;
+		return NULL;
 	return i->second;
 }
 
@@ -4915,7 +4916,7 @@ t_town* t_adventure_map::get_mapped_town(std::string const& name)
 	t_mapped_town_map::iterator i = m_mapped_towns.find(name);
 
 	if (i == m_mapped_towns.end())
-		return 0;
+		return NULL;
 	return i->second;
 }
 
@@ -4925,7 +4926,7 @@ t_town const* t_adventure_map::get_mapped_town(std::string const& name) const
 	t_mapped_town_map::const_iterator i = m_mapped_towns.find(name);
 
 	if (i == m_mapped_towns.end())
-		return 0;
+		return NULL;
 	return i->second;
 }
 
@@ -5189,8 +5190,8 @@ bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 	}
 	else
 	{
-		m_carry_in_data = 0;
-		m_carry_out_data = 0;
+		m_carry_in_data = NULL;
+		m_carry_out_data = NULL;
 	}
 	return true;
 }
@@ -5198,9 +5199,9 @@ bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 // Evidence: the game has only the copies in its callers.
 bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
 {
-	if (m_carry_in_data.get() != 0)
+	if (m_carry_in_data.get() != NULL)
 	{
-		assert(m_carry_out_data.get() != 0);
+		assert(m_carry_out_data.get() != NULL);
 		put<bool>(stream, true);
 		if (!m_carry_in_data->write(stream) || !m_carry_out_data->write(stream))
 			return false;
@@ -5409,7 +5410,7 @@ void t_adventure_map::on_visibility_changed(int team, int level, t_vector_set<t_
 	t_map_point_set points;
 
 	build_visibility_difference_set(*this, team, level, changes).swap(points);
-	if (m_shroud_transition_maps[team].get() != 0)
+	if (m_shroud_transition_maps[team].get() != NULL)
 	{
 		t_shroud_transition_calculator  calculator;
 		t_map_point_set const&          test_points = build_transition_test_set(*this, points);
@@ -5481,7 +5482,7 @@ void t_adventure_map::rebuild_shroud_transitions()
 	create_shroud_transition_maps();
 	for (int team = 0; team < k_max_players; team++)
 	{
-		if (m_shroud_transition_maps[team].get() == 0)
+		if (m_shroud_transition_maps[team].get() == NULL)
 			continue;
 		rebuild_shroud_transitions(team);
 	}
@@ -5495,7 +5496,7 @@ void t_adventure_map::update_shroud_transition_maps()
 	{
 		if (has_human_players(team))
 		{
-			if (m_shroud_transition_maps[team].get() == 0)
+			if (m_shroud_transition_maps[team].get() == NULL)
 			{
 				t_owned_ptr<t_shroud_transition_map> transition_map;
 
@@ -5504,7 +5505,7 @@ void t_adventure_map::update_shroud_transition_maps()
 				rebuild_shroud_transitions(team);
 			}
 		}
-		else if (m_shroud_transition_maps[team].get() != 0)
+		else if (m_shroud_transition_maps[team].get() != NULL)
 			m_shroud_transition_maps[team].reset();
 	}
 }
@@ -5517,13 +5518,13 @@ bool t_adventure_map::write_shroud_transition_maps(std::streambuf& stream) const
 
 	for (team = 0; team < k_max_players; team++)
 	{
-		if (m_shroud_transition_maps[team].get() != 0)
+		if (m_shroud_transition_maps[team].get() != NULL)
 			is_present[team] = true;
 	}
 	put_bitset(stream, is_present);
 	for (team = 0; team < k_max_players; team++)
 	{
-		if (m_shroud_transition_maps[team].get() == 0)
+		if (m_shroud_transition_maps[team].get() == NULL)
 			continue;
 
 		t_shroud_transition_map const& transition_map = *m_shroud_transition_maps[team];
@@ -5750,7 +5751,7 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	{
 		t_deflate_filter filter(buffer);
 
-		write(filter, handler, 0);
+		write(filter, handler, NULL);
 		filter.pubsync();
 	}
 	handler->increment(1);
@@ -5761,7 +5762,7 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	t_inflate_filter    header_filter(buffer);
 
 	if (!::read(header_filter, header, handler))
-		return 0;
+		return NULL;
 	m_event_header = header;
 	buffer.reset_for_read();
 
@@ -5770,8 +5771,8 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	                                                         header.difficulty, header.turn_duration, m_guards_can_move,
 	                                                         header.expansion);
 
-	if (!map->read(stream, handler, 0))
-		return 0;
+	if (!map->read(stream, handler, NULL))
+		return NULL;
 	map->set_event_header(m_event_header);
 	map->stop_event_record();
 	map->rollback_replay_events(m_current_player);
@@ -5797,7 +5798,7 @@ void t_adventure_map::cache_adventure_object_state(t_adventure_object* object)
 VA(0x004e3170, 0x5d)
 void t_adventure_map::attach_event_to_state_cache(t_adventure_object* object, t_adventure_event_base* event)
 {
-	if (object == 0)
+	if (object == NULL)
 		return;
 
 	unsigned int global_id = object->get_global_id();
@@ -5830,7 +5831,7 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 VA(0x004e3440, 0x133)
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event)
 {
-	assert(object != 0 && event != 0);
+	assert(object != NULL && event != NULL);
 	if (!event->is_valid())
 		return;
 	event->set_players_turn_on(m_current_player);
@@ -5846,7 +5847,7 @@ void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, 
 // function above. The words of its assertion are ours: add_caravan is only exact with one.
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base* event)
 {
-	assert(event != 0);
+	assert(event != NULL);
 	if (!event->is_valid())
 		return;
 	event->set_players_turn_on(m_current_player);
@@ -5930,7 +5931,7 @@ bool t_adventure_map::record_remove_event(t_adventure_object* object)
 		t_adventure_object_memory_cache*              cache = m_object_caches->get_memory_cache(object);
 		t_counted_ptr<t_memory_buffer_counted> const& state = cache->get_data_buffer();
 
-		if (state == 0)
+		if (state == NULL)
 			return false;
 		event = new t_adventure_event_remove(object, position, state);
 	}
@@ -6011,7 +6012,7 @@ bool t_adventure_map::record_update_event(t_adventure_object* object, bool has_n
 	t_adventure_object_memory_cache*              cache = m_object_caches->get_memory_cache(object);
 	t_counted_ptr<t_memory_buffer_counted> const& state = cache->get_data_buffer();
 
-	if (state == 0)
+	if (state == NULL)
 		return false;
 
 	t_counted_ptr<t_adventure_event_update> event = new t_adventure_event_update(object, position, state, has_new_model);
@@ -6031,7 +6032,7 @@ bool t_adventure_map::record_update_event(t_caravan* caravan)
 
 	t_caravan_memory_cache* cache = m_caravan_caches->get_memory_cache(caravan);
 
-	if (cache == 0)
+	if (cache == NULL)
 		return false;
 
 	t_counted_ptr<t_memory_buffer_counted> const& state = cache->get_data_buffer();
@@ -6135,7 +6136,7 @@ void t_adventure_map::update_event_buffer()
 	{
 		t_player* player = i->get();
 
-		if (player != 0 && !player->is_eliminated() && player->get_last_event_tick() < first_tick)
+		if (player != NULL && !player->is_eliminated() && player->get_last_event_tick() < first_tick)
 			first_tick = (*i)->get_last_event_tick();
 	}
 
@@ -6297,7 +6298,7 @@ bool t_adventure_map::read_caravans(std::streambuf& stream, int version)
 
 		while (count > 0)
 		{
-			t_counted_ptr<t_caravan> caravan = new t_caravan(this, -1, 0, 0, -1);
+			t_counted_ptr<t_caravan> caravan = new t_caravan(this, -1, NULL, NULL, -1);
 
 			if (!caravan->read(stream, caravan_version))
 				return false;
@@ -6356,7 +6357,7 @@ t_ai_importance t_adventure_map::get_ai_importance_for_artifact(t_artifact const
 		t_counted_ptr<t_artifact_effect> effect = *i;
 		t_artifact_prop::t_single_spell* spell_effect = dynamic_cast<t_artifact_prop::t_single_spell*>(effect.get());
 
-		if (spell_effect != 0)
+		if (spell_effect != NULL)
 			spell = spell_effect->get_spell();
 	}
 	return get_ai_importance_for_artifact(type, spell);
@@ -6475,7 +6476,7 @@ void t_adventure_map::store_carry_out_data()
 		{
 			t_creature_stack const& stack = **i;
 
-			if (stack.get_hero() != 0)
+			if (stack.get_hero() != NULL)
 			{
 				t_hero const&                        hero = *stack.get_hero();
 				t_counted_ptr<t_hero_carryover_data> hero_data = new t_hero_carryover_data;
@@ -6490,7 +6491,7 @@ void t_adventure_map::store_carry_out_data()
 			}
 			else if (is_first_human || m_can_choose_position)
 			{
-				assert(stack.get_creature() != 0);
+				assert(stack.get_creature() != NULL);
 
 				t_creature const& creature = *stack.get_creature();
 
@@ -6538,7 +6539,7 @@ t_carryover_data* t_adventure_map::get_carry_out_data()
 VA(0x004e59b0, 0x2a)
 bool t_adventure_map::is_game_over()
 {
-	return m_is_game_over || m_map_window == 0 || !m_map_window->get_frame()->is_open();
+	return m_is_game_over || m_map_window == NULL || !m_map_window->get_frame()->is_open();
 }
 
 VA(0x004e59e0, 0x8f)
@@ -6567,7 +6568,7 @@ void t_adventure_map::begin_neutral_turn()
 	{
 		t_adventure_object& object = get_adv_object(object_id);
 
-		if (object.get_owner() == 0)
+		if (object.get_owner() == NULL)
 			object.on_begin_turn();
 	}
 }
@@ -6617,7 +6618,7 @@ void t_adventure_map::process_day_end(t_adventure_frame* frame)
 	{
 		t_adventure_object& object = get_adv_object(object_id);
 
-		if (object.get_owner() == 0)
+		if (object.get_owner() == NULL)
 			object.on_end_turn();
 	}
 	m_is_neutral_turn = false;
@@ -6721,7 +6722,7 @@ VA(0x004e6020, 0x2a9)
 void t_adventure_map::store_map_score(int score, int days)
 {
 	assert(is_multi_scenario());
-	if (m_carry_out_data == 0)
+	if (m_carry_out_data == NULL)
 		m_carry_out_data = new t_carryover_data;
 	assert(m_carry_out_data->get_scenario_score_count() == get_map_number());
 	m_carry_out_data->add_scenario_score(score, days);

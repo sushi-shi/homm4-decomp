@@ -51,7 +51,7 @@ t_ai_combat_data_cache::t_ai_combat_data_cache()
 		m_unknown_13c[i] = -1;
 		m_losses_without_spells[i] = -1;
 	}
-	m_battlefield = 0;
+	m_battlefield = NULL;
 }
 
 VA(0x0050bb60, 0x56)
@@ -326,7 +326,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 			t_battlefield_cell&         cell = battlefield.get_cell(center >> 4);
 			t_stationary_combat_object* tower = cell.get_obstacle(k_obstacle_castle_tower);
 
-			assert(tower != 0);
+			assert(tower != NULL);
 			assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
 			stop += tower->get_footprint_size() - object.get_footprint_size();
 			maximum_distance += tower->get_half_footprint_size() - half_object_size;
@@ -645,7 +645,7 @@ t_combat_path_map const& t_ai_combat_data_cache::get_obstacle_map(int footprint_
 		t_combat_path_map  map(battlefield.get_size());
 		t_combat_footprint footprint = get_combat_footprint(footprint_size);
 
-		if (m_blockage_map.get() == 0)
+		if (m_blockage_map.get() == NULL)
 		{
 			int                    size = battlefield.get_size();
 			t_combat_path_blockage blockage;

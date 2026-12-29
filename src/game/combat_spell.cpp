@@ -110,7 +110,7 @@ bool t_combat_spell::can_cast_on(t_combat_creature* target, std::string* reason)
 
 t_mouse_window* t_combat_spell::mouse_move(t_screen_point const& point, std::string& help_text)
 {
-	return 0;
+	return NULL;
 }
 
 bool t_combat_spell::left_click(t_screen_point const& point)
@@ -151,7 +151,7 @@ static void execute_spell_shackle(t_counted_ptr<t_combat_creature> creature, int
 
 	damage = creature->modify_spell_damage(creature.get(), damage, k_spell_spell_shackle);
 	battlefield.start_animation(*creature, k_spell_spell_shackle, message);
-	creature->add_damage(damage, 0, false, false, message);
+	creature->add_damage(damage, NULL, false, false, message);
 	creature->check_flinch(message);
 	creature->apply_damage(battlefield, true);
 }
@@ -197,7 +197,7 @@ void t_combat_spell::pay_cost()
 
 		t_spell_charges* charges = dynamic_cast<t_spell_charges*>(effect);
 
-		if (charges == 0)
+		if (charges == NULL)
 			continue;
 
 		t_spell spell = charges->get_spell();
@@ -215,7 +215,7 @@ void t_combat_spell::play_sound() const
 {
 	t_cached_ptr<t_sound> sound = get_combat_sound(m_spell);
 
-	if (sound != 0)
+	if (sound != NULL)
 		sound->play(get_sound_volume());
 }
 

@@ -46,7 +46,7 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	if (m_is_empty)
 	{
 		std::string     text;
-		t_basic_dialog* message = new t_basic_dialog(0);
+		t_basic_dialog* message = new t_basic_dialog(NULL);
 
 		text = get_text("empty");
 		message->set_text(text);
@@ -64,7 +64,7 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	if (!army->get_creatures().can_add_hero())
 	{
 		std::string     text;
-		t_basic_dialog* message = new t_basic_dialog(0);
+		t_basic_dialog* message = new t_basic_dialog(NULL);
 
 		text = get_text("denied");
 		message->set_text(text);

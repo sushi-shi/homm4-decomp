@@ -67,7 +67,7 @@ t_sorted_clip_list::~t_sorted_clip_list()
 {
 	m_free_rects->clear_rect_list(m_rects);
 	m_free_rects->clear_rect_list(m_new_rects);
-	m_free_rects = 0;
+	m_free_rects = NULL;
 }
 
 VA(0x00858440, 0x7a)

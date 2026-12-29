@@ -63,8 +63,8 @@ VA(0x0081dd80, 0x8f)
 void t_script_adjust_hero_attribute::make_adjustment(t_adventure_map* map, t_hero* hero,
                                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	execution = new t_adjust_attribute_execution_context(hero != 0);
-	if (hero == 0)
+	execution = new t_adjust_attribute_execution_context(hero != NULL);
+	if (hero == NULL)
 		return;
 	if (m_permanent)
 		hero->add_bonus(m_attribute, get_adjustment());
@@ -77,7 +77,7 @@ void t_script_hero_increase_defense::add_icons(t_basic_dialog* dialog, t_counted
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != NULL && context->get_changed())
 		dialog->add_defense(get_adjustment());
 }
 
@@ -86,7 +86,7 @@ void t_script_hero_decrease_defense::add_icons(t_basic_dialog* dialog, t_counted
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != NULL && context->get_changed())
 		dialog->add_defense(get_adjustment());
 }
 
@@ -95,7 +95,7 @@ void t_script_hero_increase_speed::add_icons(t_basic_dialog* dialog, t_counted_p
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != NULL && context->get_changed())
 		dialog->add_speed(get_adjustment());
 }
 
@@ -104,7 +104,7 @@ void t_script_hero_decrease_speed::add_icons(t_basic_dialog* dialog, t_counted_p
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != NULL && context->get_changed())
 		dialog->add_speed(get_adjustment());
 }
 
@@ -114,7 +114,7 @@ void t_script_hero_increase_max_spell_points::add_icons(t_basic_dialog*         
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != NULL && context->get_changed())
 		dialog->add_spell_points(get_adjustment());
 }
 
@@ -124,7 +124,7 @@ void t_script_hero_decrease_max_spell_points::add_icons(t_basic_dialog*         
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != NULL && context->get_changed())
 		dialog->add_spell_points(get_adjustment());
 }
 
@@ -133,6 +133,6 @@ void t_script_adjust_hero_attack::add_icons(t_basic_dialog* dialog, t_counted_pt
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != NULL && context->get_changed())
 		dialog->add_attack(get_adjustment());
 }

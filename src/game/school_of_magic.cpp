@@ -71,7 +71,7 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 		{
 			t_hero* hero = (*army)[i].get_hero();
 
-			if (hero == 0)
+			if (hero == NULL)
 				continue;
 			if (!player_can_afford(army, price))
 				break;
@@ -104,7 +104,7 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 	{
 		hero = (*creatures)[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 		has_heroes = true;
 		if (hero->is_dead())
@@ -285,7 +285,7 @@ float t_school_of_magic::sum_available_skill_values(t_creature_array const& army
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero == 0)
+		if (hero == NULL)
 			continue;
 
 		float first_value = ai_value_of_skill_increase_minus_cost(hero, t_skill(m_first_skill, k_mastery_basic), k_price, &army,

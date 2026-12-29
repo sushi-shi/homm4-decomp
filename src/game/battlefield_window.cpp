@@ -280,7 +280,7 @@ static void remove_underlays(t_battlefield& battlefield, t_abstract_bitmap<unsig
 		// The parts of an object stand one behind the other and go together.
 		t_compound_object* compound_object = object->get_compound_object();
 
-		if (compound_object != 0)
+		if (compound_object != NULL)
 		{
 			while (position != end && (*position)->get_compound_object() == compound_object)
 				++position;
@@ -333,7 +333,7 @@ static void compute_view_rect(t_screen_rect const& rect, t_screen_rect& view_rec
 VA(0x00588370, 0x148)
 static void insert_in_draw_order(t_battlefield& battlefield, t_abstract_combat_object* object, t_combat_object_list& list)
 {
-	if (object->get_list_position() == 0)
+	if (object->get_list_position() == NULL)
 		return;
 
 	t_combat_object_list::iterator position;
@@ -354,7 +354,7 @@ static void insert_in_draw_order(t_battlefield& battlefield, t_abstract_combat_o
 			continue;
 		object_position = object->get_list_position();
 		other_position = other->get_list_position();
-		if (other_position == 0)
+		if (other_position == NULL)
 			continue;
 		objects_end = battlefield.objects_end();
 		object_position++;
@@ -402,7 +402,7 @@ void t_battlefield_window::invalidate_object(t_abstract_combat_object& object)
 	point = object.get_shadow_screen_point();
 	rect = object.get_shadow_rect(0) + point;
 	invalidate(rect);
-	if (object.get_alpha() == 0 || object.get_list_position() == 0)
+	if (object.get_alpha() == 0 || object.get_list_position() == NULL)
 		view_rect = t_screen_rect(0, 0, 0, 0);
 	else
 		compute_view_rect(rect, view_rect, m_cells.get_size());
@@ -411,7 +411,7 @@ void t_battlefield_window::invalidate_object(t_abstract_combat_object& object)
 	point = object.get_screen_position();
 	rect = object.get_rect(0) + point;
 	invalidate(rect);
-	if (object.get_alpha() == 0 || object.get_list_position() == 0)
+	if (object.get_alpha() == 0 || object.get_list_position() == NULL)
 		view_rect = t_screen_rect(0, 0, 0, 0);
 	else
 		compute_view_rect(rect, view_rect, m_cells.get_size());
@@ -445,7 +445,7 @@ static void create_draw_list(t_battlefield& battlefield, t_screen_rect const& vi
 			{
 				t_abstract_combat_object* object = *position;
 
-				if (!object->is_on_draw_list() && object->get_list_position() != 0)
+				if (!object->is_on_draw_list() && object->get_list_position() != NULL)
 				{
 					insert_in_draw_order(battlefield, object, list);
 					object->set_on_draw_list(true);
@@ -569,14 +569,14 @@ void t_battlefield_window::show_combat_grid(bool show)
 {
 	if (show)
 	{
-		if (m_battlefield == 0)
+		if (m_battlefield == NULL)
 			return;
-		if (m_battlefield->get_combat_window() == 0)
+		if (m_battlefield->get_combat_window() == NULL)
 			return;
 
 		t_counted_ptr<t_combat_context> context = m_battlefield->get_combat_window()->get_context();
 
-		if (context == 0)
+		if (context == NULL)
 			return;
 
 		t_adv_map_point const&  location = context->get_location();

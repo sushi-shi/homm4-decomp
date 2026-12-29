@@ -268,14 +268,14 @@ inline t_screen_rect t_window::to_client(t_screen_rect const& rect) const
 
 inline t_screen_point t_window::to_parent(t_screen_point const& point) const
 {
-	if (m_parent != 0)
+	if (m_parent != NULL)
 		return m_parent->to_client(point);
 	return point;
 }
 
 inline t_screen_rect t_window::to_parent(t_screen_rect const& rect) const
 {
-	if (m_parent != 0)
+	if (m_parent != NULL)
 		return m_parent->to_client(rect);
 	return rect;
 }

@@ -104,11 +104,11 @@ void t_quest_log_window::gather_data()
 	for (int number = m_map->get_first_object_id(); number != -1; number = m_map->get_next_object_id(number))
 	{
 		t_adventure_object* object = &m_map->get_adv_object(number);
-		assert(object != 0);
+		assert(object != NULL);
 
 		t_adv_keymaster_tent* tent = dynamic_cast<t_adv_keymaster_tent*>(object);
 
-		if (tent != 0 && player.has_key(tent->get_guard_color()))
+		if (tent != NULL && player.has_key(tent->get_guard_color()))
 		{
 			t_quest_entry entry;
 

@@ -1198,7 +1198,7 @@ t_adv_object_major_subtype_properties::t_adv_object_major_subtype_properties(
 	int i;
 
 	assert(m_subtype_count >= 0);
-	assert(m_subtype_count == 0 || m_subtypes != 0);
+	assert(m_subtype_count == 0 || m_subtypes != NULL);
 	for (i = 0; i < m_subtype_count; i++)
 		m_subtype_map[m_subtypes[i].get_keyword()] = i;
 }
@@ -1229,7 +1229,7 @@ t_adv_object_type_properties::t_adv_object_type_properties(t_adv_object_type typ
 	int i;
 
 	assert(m_subtype_count >= 0);
-	assert(m_subtype_count == 0 || m_subtypes != 0);
+	assert(m_subtype_count == 0 || m_subtypes != NULL);
 	for (i = 0; i < subtype_count; i++)
 		m_subtype_map[subtypes[i].get_keyword()] = i;
 }

@@ -13,12 +13,12 @@ void t_script_win_game::do_action(t_adventure_map* map, t_player* player,
 {
 	t_adventure_map_window* window = map->get_map_window();
 
-	if (window == 0)
+	if (window == NULL)
 		return;
 
 	t_adventure_frame* frame = map->get_map_window()->get_frame();
 
-	if (frame != 0)
+	if (frame != NULL)
 	{
 		window->halt_movement();
 		if (same_team(&map->get_local_player(), player))
@@ -36,12 +36,12 @@ void t_script_lose_game::do_action(t_adventure_map* map, t_player* player,
 
 	t_adventure_map_window* window = map->get_map_window();
 
-	if (window == 0)
+	if (window == NULL)
 		return;
 
 	t_adventure_frame* frame = map->get_map_window()->get_frame();
 
-	if (frame != 0)
+	if (frame != NULL)
 	{
 		window->halt_movement();
 		frame->evaluate_victory_condition();

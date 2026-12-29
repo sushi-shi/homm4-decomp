@@ -26,7 +26,7 @@ public:
 	t_dialog_caravan_view(t_window* parent, t_adventure_frame* frame, t_adventure_map& map);
 
 	virtual void close_dialog();
-	bool         init_dialog(t_town* town); // 0: for all towns; false, after a message, if there are no caravans
+	bool         init_dialog(t_town* town); // NULL: for all towns; false, after a message, if there are no caravans
 
 private:
 	enum

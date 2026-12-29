@@ -32,7 +32,7 @@ t_drag_creature::t_drag_creature(t_creature_stack* stack, t_creature_array_windo
 VA(0x00707000, 0x171)
 t_drag_creature::~t_drag_creature()
 {
-	if (m_source != 0 && !m_use_split_dialog)
+	if (m_source != NULL && !m_use_split_dialog)
 	{
 		m_source->add(m_stack, m_slot, 0, m_transfer_charge);
 		m_source->update();
@@ -47,7 +47,7 @@ t_window* t_drag_creature::get_drag_source() const
 VA(0x00707180, 0xb0)
 void t_drag_creature::accepted(t_window* window)
 {
-	m_source = 0;
+	m_source = NULL;
 	m_stack = new t_creature_stack;
 	close();
 }

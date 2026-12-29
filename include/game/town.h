@@ -86,7 +86,7 @@ public:
 	bool  can_buy(t_town_building building) const;
 	void  check_bonus_buildings(t_army* army, t_window* window, bool visit_garrison);
 	void  create_building(t_town_building building);
-	void  create_spells(std::bitset<k_spell_count> const& required_spells, std::bitset<k_spell_count> const& allowed_spells,
+	void  create_spells(std::bitset<k_spell_count> const& required_spells, std::bitset<k_spell_count> const& potential_spells,
 	                    t_adventure_map& map);
 	void  display_growth_breakdown_window(t_creature_type type, t_window* window);
 	void  display_growth_breakdown_window(t_town_building building, t_window* window);
@@ -217,7 +217,7 @@ private:
 	struct t_temp_read_from_map_data
 	{
 		std::bitset<k_spell_count> required_spells;
-		std::bitset<k_spell_count> allowed_spells;
+		std::bitset<k_spell_count> potential_spells;
 		t_skill_set                allowed_skills;
 		t_skill_set                required_skills;
 	};

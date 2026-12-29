@@ -2505,7 +2505,7 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	if (version >= k_town_map_version_with_spells)
 	{
 		if (!::read(stream, m_temp_read_from_map_data->required_spells)
-		    || !::read(stream, m_temp_read_from_map_data->allowed_spells)
+		    || !::read(stream, m_temp_read_from_map_data->potential_spells)
 		    || !read_map_data(stream, handler, has_custom_garrison, has_custom_buildings, has_custom_school_skills,
 		                      m_temp_read_from_map_data->allowed_skills, m_temp_read_from_map_data->required_skills))
 			return false;
@@ -2513,7 +2513,7 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	else
 	{
 		m_temp_read_from_map_data->required_spells = k_town_default_required_spells;
-		m_temp_read_from_map_data->allowed_spells = k_town_default_potential_spells;
+		m_temp_read_from_map_data->potential_spells = k_town_default_potential_spells;
 		if (!read_map_data(stream, handler, has_custom_garrison, has_custom_buildings, has_custom_school_skills,
 		                   m_temp_read_from_map_data->allowed_skills, m_temp_read_from_map_data->required_skills, version))
 			return false;
@@ -2599,7 +2599,7 @@ void t_town::initialize(t_adventure_map& map)
 	remove_mage_guilds();
 	if (m_temp_read_from_map_data.get() != NULL)
 	{
-		create_spells(m_temp_read_from_map_data->required_spells, m_temp_read_from_map_data->allowed_spells, map);
+		create_spells(m_temp_read_from_map_data->required_spells, m_temp_read_from_map_data->potential_spells, map);
 		setup_school_skills(m_temp_read_from_map_data->allowed_skills, m_temp_read_from_map_data->required_skills,
 		                    map.get_allowed_skills());
 		m_temp_read_from_map_data.reset();
@@ -2726,11 +2726,11 @@ static void get_spells_of_level(std::bitset<k_spell_count>& result, t_town_type 
 		                && is_teachable(spell);
 }
 
-// Fills the mage guild: first the spells that the town must have, then those that the author of the
-// map allows, and when they are not enough, any.
+// Fills the mage guild: first the spells that the town must have, then those that it may have and
+// that the map allows. When they are not enough, it takes those that the map forbids, then any.
 VA(0x0089b010, 0x480)
 void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
-                           std::bitset<k_spell_count> const& allowed_spells, t_adventure_map& map)
+                           std::bitset<k_spell_count> const& potential_spells, t_adventure_map& map)
 {
 	assert(m_spells.empty());
 	if (m_type == k_town_might)
@@ -2770,7 +2770,7 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 
 			get_spells_of_level(possible_spells, alignment, level);
 			candidates = possible_spells;
-			candidates &= allowed_spells;
+			candidates &= potential_spells;
 			candidates &= map_spells;
 			if (count > 0 && add_high_priority_spell(spells, chosen_spells, candidates, map))
 				count--;
@@ -2783,7 +2783,7 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 			if (count)
 			{
 				candidates = possible_spells;
-				candidates &= allowed_spells;
+				candidates &= potential_spells;
 				while (count)
 				{
 					if (!select_new_spell(spells, chosen_spells, candidates, map))

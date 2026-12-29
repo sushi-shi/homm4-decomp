@@ -1433,8 +1433,8 @@ include/game/window_rect.h	1	0	-	d15ac04e4e29c03a15702eda3c453f2430858bc7bb24b7f
 include/game/windows_game.h	0	0	-	76b427df3bb9c3867b1e3a009376d583c4077aa13692e1d8836ca06caff398c6
 src/game/windows_game.cpp	75	0	paint_windows, WinMain, set_resolution, window_handler: a few bytes and calls of the debug build are not known	9e193047cda1f0498b0c0cb4fe45e770d6162192b1d8a504b27624c6efe50b7f
 include/game/windows_rect.h	2	0	-	a04adb9970cdf37e9b67bfbd2004b2ac3ebb9df9476a0c0f2454357adc538e5d
-include/game/town.h	13	0	read twice	1c127a9948ea7491460eb0391720b559902830cf60bf85c8df02383f027b8ea1
-src/game/town.cpp	150	1	read twice; read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known	1c8667b8ca8748b874101c72c9d80c7c5b95056bc090df395535f062173e5067
+include/game/town.h	13	0	read twice	c52cf01f7781e74b7744a9d640934ea7b1a8ccbb038a6f908c9cbf73174dafb8
+src/game/town.cpp	150	1	read twice; read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known	b8626374ea397e9b7ea3cb302b4c93ef44da50cf94e63c243e18a2c9fc9a74fd
 include/game/obstacle_brush_layer_colors.h	0	0	-	2369027e4825a588aac177bb5a900f3bfc81327a1f38b9370c39cd1fb35226a9
 src/game/obstacle_brush_layer_colors.cpp	3	0	-	a5764654c7a8d626fd2ecf3e9beb83255c58812cd2b051e51da884a102a5dcff
 include/game/obstacle_brush_layer_map.h	4	0	the constructor and set_layer are read from the campaign editor; where they stood is not proven	09578e253abb556235e5688e855982bcb7fc28a6760f16b82433ef4b7ab98aa7

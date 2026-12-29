@@ -10300,9 +10300,9 @@ member	t_town::m_temp_read_from_map_data	include/game/town.h	-	keep	the proven t
 member	t_town::m_terrain	include/game/town.h	get_terrain	keep	the word of the proven get_terrain of the class
 member	t_town::m_training_grounds_id	include/game/town.h	-	keep	the same for the building k_building_training_grounds
 member	t_town::t_temp_read_from_map_data::allowed_skills	include/game/town.h	-	keep	what setup_school_skills() takes for the school of the town
-member	t_town::t_temp_read_from_map_data::allowed_spells	include/game/town.h	-	keep	what create_spells() takes: the spells that the guild must have, and those that it may have
+member	t_town::t_temp_read_from_map_data::potential_spells	include/game/town.h	-	keep	what create_spells() takes: the spells that the guild must have, and those that it may have; read_map_data() of the map sets them from the proven k_town_default_required_spells and k_town_default_potential_spells
 member	t_town::t_temp_read_from_map_data::required_skills	include/game/town.h	-	keep	what setup_school_skills() takes for the school of the town
-member	t_town::t_temp_read_from_map_data::required_spells	include/game/town.h	-	keep	what create_spells() takes: the spells that the guild must have, and those that it may have
+member	t_town::t_temp_read_from_map_data::required_spells	include/game/town.h	-	keep	what create_spells() takes: the spells that the guild must have, and those that it may have; read_map_data() of the map sets them from the proven k_town_default_required_spells and k_town_default_potential_spells
 member	t_town_prisoner::hero	include/game/town.h	-	keep	add_prisoner() puts the hero here, free_prisoners() gives it back
 member	t_town_prisoner::player_number	include/game/town.h	-	keep	the owner of the hero; free_prisoners() asks for the team of this player
 member	t_town_drawing_order::buildings	include/game/town_drawing.h	-	keep	create_building_windows() makes the windows in this order

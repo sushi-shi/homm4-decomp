@@ -95,7 +95,7 @@ template <class t_expression>
 inline void t_expression_type_details<t_expression>::register_factory(t_type type, t_factory const& factory)
 {
 	assert(type >= 0 && type < k_expression_type_count);
-	assert(g_factory_ptr_table[type] == 0);
+	assert(g_factory_ptr_table[type] == NULL);
 	g_factory_ptr_table[type] = &factory;
 }
 
@@ -114,8 +114,8 @@ inline bool t_expression_type_details<t_expression>::has_missing_entries(t_facto
 {
 	for (t_type type = static_cast<t_type>(0); type < k_expression_type_count; enum_incr(type))
 	{
-		assert(table[type] != 0);
-		if (table[type] == 0)
+		assert(table[type] != NULL);
+		if (table[type] == NULL)
 			return true;
 	}
 	return false;

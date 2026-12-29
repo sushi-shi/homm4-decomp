@@ -61,6 +61,25 @@ void f(int *p) {
             ("pair(NULL,", "check-NULL"), ("post(", "check-NULL"),
         ])
 
+    def test_template_arguments_are_numbers_and_table_elements_are_pointers(self):
+        code = """
+template<int N> struct B {};
+B<0> *first;
+B<0> *second = 0;
+B<0> *third = static_cast<B<0>*>(0);
+bool operator==(B<1>, int);
+template<class T> struct A {
+    typedef T const *ptr;
+    static ptr entries[T::count];
+    bool empty(ptr *table, typename T::id i) {
+        return entries[i] == 0 || 0 == table[i];
+    }
+};
+"""
+        self.assertEqual(self.cases(code), [(use, "zero-pointer") for use in (
+            "B<0> *second =", "B<0> *third = static_cast<B<0>*>(", "return entries[i] ==", "return entries[i] == 0 ||",
+        )])
+
     def test_members_and_templates(self):
         code = """
 template<class T> struct A {

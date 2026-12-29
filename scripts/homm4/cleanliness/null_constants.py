@@ -38,6 +38,18 @@ def written(location: cindex.SourceLocation) -> tuple[str, int]:
     return (cindex.File(file).name if file else "", offset.value)
 
 
+def operand_type(value) -> str:
+    """A dependent index can hide a known element type, as in the script factory table."""
+    kind = value.type.get_canonical().kind
+    if kind == T.DEPENDENT and value.kind == K.ARRAY_SUBSCRIPT_EXPR:
+        base = next(value.get_children()).type.get_canonical()
+        if base.kind == T.POINTER:
+            return base.get_pointee().get_canonical().kind.name
+        if base.kind in (T.CONSTANTARRAY, T.INCOMPLETEARRAY, T.DEPENDENTSIZEDARRAY):
+            return base.get_array_element_type().get_canonical().kind.name
+    return kind.name
+
+
 def target(literal, parents) -> str:
     """The first conversion of the literal. Stop at an integer cast even inside a pointer cast."""
     operand = literal
@@ -46,6 +58,11 @@ def target(literal, parents) -> str:
         if kind == K.PAREN_EXPR or (kind == K.UNEXPOSED_EXPR and parent.type.kind in (T.INVALID, literal.type.kind)):
             operand = parent
             continue
+        # B<0>* p = 0 has two literals. The first is part of the type.
+        if kind in DECLS and literal.location.offset < parent.location.offset:
+            return "INT"
+        if kind in CASTS and list(parent.get_children())[-1] != operand:
+            return "INT"
         if kind in CASTS or kind in DECLS or kind == K.UNEXPOSED_EXPR:
             return parent.type.get_canonical().kind.name
         # Aggregates and templates can lack an implicit conversion node.
@@ -63,7 +80,13 @@ def target(literal, parents) -> str:
         if kind == K.BINARY_OPERATOR and parent.binary_operator.name.upper() in ("EQ", "NE", "ASSIGN"):
             for other in parent.get_children():
                 if other != operand:
-                    return other.type.get_canonical().kind.name
+                    return operand_type(other)
+        if kind == K.CALL_EXPR and parent.type.kind == T.DEPENDENT:
+            # When other operator overloads are visible clang keeps the unresolved infix call.
+            args = list(parent.get_children())
+            if len(args) == 3 and args[1].type.kind == T.OVERLOAD and args[1].referenced:
+                if args[1].referenced.spelling in ("operator==", "operator!="):
+                    return operand_type(args[2] if args[0] == operand else args[0])
         if kind == K.CONSTRUCTOR:
             member = None
             for child in parent.get_children():

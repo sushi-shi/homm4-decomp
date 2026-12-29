@@ -193,6 +193,7 @@ add_library(CampaignModel OBJECT
   ../game/table.cpp
   ../game/terrain.cpp
   text_tag.cpp
+  translation.cpp
   ../game/town_properties.cpp
   ../game/town_school_skills.cpp
   ../game/town_type.cpp
@@ -205,6 +206,12 @@ add_library(CampaignModel OBJECT
   ../game/version.cpp
   campaign_io.cpp
   document.cpp
+  obstacle_paint_brush.cpp
+  obstacle_paint_brush_layer.cpp
+  obstacle_paint_brush_layer_entry.cpp
+  obstacle_paint_brush_list.cpp
+  ../game/circle_calculator.cpp
+  objects.cpp
   paint.cpp
   elevation.cpp
   editor_resources.cpp)
@@ -214,6 +221,7 @@ add_library(CampaignWindow OBJECT
   editor_layout.cpp
   editor_window.cpp
   map_view.cpp
+  object_palettes.cpp
   properties.cpp
   work_area.cpp)
 heroes4_game(CampaignWindow)

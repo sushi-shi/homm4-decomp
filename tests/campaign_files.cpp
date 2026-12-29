@@ -13,6 +13,8 @@
 #include "campaign_io.h"
 #include "editor_campaign.h"
 #include "editor_resources.h"
+#include "map_size.h"
+#include "translation.h"
 #include "platform/file.h"
 #include "platform/window.h"
 #include "resource_directory.h"
@@ -50,6 +52,15 @@ namespace
 			    || before.get_map_difficulty() != after.get_map_difficulty())
 				throw std::runtime_error("The scenario properties changed.");
 		}
+		std::stringstream text;
+
+		editor::write_translation(text, *copy);
+		editor::read_translation(text, *copy);
+		std::ostringstream translated;
+
+		editor::write_translation(translated, *copy);
+		if (text.str() != translated.str())
+			throw std::runtime_error("The second translation export differed from the first.");
 		std::stringbuf again;
 		editor::write_campaign(again, *copy, "A new campaign");
 		if (again.str() != stream.str())
@@ -69,12 +80,30 @@ i32 game_main(char const*)
 	editor::load_resources();
 	std::vector<fs::path> maps;
 
-	for (auto const& entry : fs::recursive_directory_iterator(platform::file_to_read("Maps")))
+	for (auto const& entry : fs::recursive_directory_iterator(platform::installed_maps()))
 		if (entry.is_regular_file() && is_campaign(entry.path()))
 			maps.push_back(entry.path());
 	std::sort(maps.begin(), maps.end());
 	i32 failures = 0;
 
+	try
+	{
+		t_editor_multi_scenario_campaign made(k_small_map_size, 1);
+
+		made.insert_map(t_editor_adventure_map(k_small_map_size, 2), 1, made.allocate_map_id());
+		made.set_name("Example", true);
+		made.set_description("Chapter 1 and chapter 2");
+		t_string_vector names;
+
+		names.push_back("Introduction");
+		made.set_carryin(names);
+		check(made);
+	}
+	catch (std::exception const& error)
+	{
+		std::cerr << "New multi-scenario campaign failed: " << error.what() << '\n';
+		++failures;
+	}
 	for (auto const& path : maps)
 	{
 		try

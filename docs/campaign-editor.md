@@ -50,6 +50,24 @@ Delete to remove it individually. Elevation raises or lowers the ground
 as you drag up or down. Its two sliders set the brush size and the range
 over which the ground can follow. Undo and Redo cover a whole stroke.
 
+Use the palette beside the map to pick an object and its owner. Click on the
+map to place it or drag it there. Drag an object to move it, or hold Ctrl to
+copy it. Cut, Copy and Paste (Ctrl+X, Ctrl+C and Ctrl+V) work between open
+maps. Use Ctrl+F on a selection to find another object of the same type.
+F3 and F2 move to the next and previous matches. The editor reads
+`Data/current.aop` or `Data/default.aop` and the expansion palettes
+`storm.aop` and `winds.aop` from the installation.
+
+With Forest and Mountain, choose a brush and size, use **Mark** or **Clear**
+to outline the area and press **Fill**. Press it again for a different
+arrangement. Undo reverts one fill at a time. Changing tools clears the
+marks. The editor reads `Data/current.pbg` or `Data/default.pbg`.
+**Info** shows the selected brush's description.
+
+Use File to export text (Ctrl+E), edit it in a text editor, then import
+it into the same map or campaign (Ctrl+I). Keep the record order and the
+identifiers that accompany the text.
+
 Use Campaign for map properties, the campaign name and description, a second
 level, adding and removing scenarios, their order, and importing and exporting
 a scenario. An undo step remembers the selected scenario and the whole
@@ -58,7 +76,7 @@ in a separate file before replacing the destination. The editor reads earlier
 formats and saves in Complete's current format. Keep backups of valuable work.
 
 Commands whose handlers still need porting are disabled. The original
-editor's object property sheets, script and event editing and the obstacle tools
+editor's object property sheets and script and event editing
 are still in progress.
 
 ## Check a build
@@ -66,7 +84,7 @@ are still in progress.
 Set `HOMM4_DATA` before configuring to enable the tests that use installed
 files. The Linux tests use the dummy display and audio drivers. The
 `campaign_files` test saves and reads the installed maps in memory, then
-compares the next save. The `editor_window` test drives the dialogs, round
+compares the next save and checks the text round trip. The `editor_window` test drives the dialogs, round
 trips a campaign, exercises undo and redo, and draws a map and its overview.
 The WebAssembly test `browser_editor` uses Chromium, an isolated profile
 and a local server. None of these tests writes to the installation.

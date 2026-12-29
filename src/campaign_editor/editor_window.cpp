@@ -8,9 +8,11 @@
 #include <iostream>
 #include <iterator>
 #include <stdexcept>
+#include <set>
 #include <utility>
 
 #include "bad_type_dialog.h"
+#include "campaign_editor_strings.h"
 #include "dialogs/FileDialog.h"
 #include "dialogs/WindowPainter.h"
 #include "editor_adv_object.h"
@@ -30,17 +32,23 @@ namespace
 		return fs::path(platform::file_to_write("Maps/Untitled.h4c")).parent_path().string();
 	}
 
-	std::optional<std::string> choose_file(std::string const& title, bool save, std::string const& name = {})
+	enum class t_file { campaign, text };
+
+	std::optional<std::string> choose_file(std::string const& title, bool save, std::string const& name = {},
+	                                       t_file type = t_file::campaign)
 	{
 		FileQuestion question;
 
 		question.purpose = save ? FileQuestion::Purpose::Save : FileQuestion::Purpose::Open;
 		question.title = title;
-		question.filters = { { "Heroes IV campaigns and maps (*.h4c)", "h4c" }, { "All files", "" } };
+		if (type == t_file::text)
+			question.filters = { { "Text files (*.txt)", "txt" }, { "All files", "" } };
+		else
+			question.filters = { { "Heroes IV campaigns and maps (*.h4c)", "h4c" }, { "All files", "" } };
 		std::string const installed = platform::installed_maps();
 		std::string const own = own_maps();
 
-		question.folder = save || !fs::is_directory(installed) ? own : installed;
+		question.folder = save || type == t_file::text || !fs::is_directory(installed) ? own : installed;
 		question.name = name;
 		question.places.push_back({ "My maps", own });
 		if (fs::is_directory(installed))
@@ -118,8 +126,12 @@ namespace editor
 		                ID_VIEW_MINI_MAP, ID_CAMPAIGN_MAP_PROPERTIES, ID_CAMPAIGN_CAMPAIGN_PROPERTIES, ID_CAMPAIGN_NEW_SCENARIO,
 		                ID_CAMPAIGN_REMOVE_SCENARIO, ID_CAMPAIGN_IMPORT_SCENARIO, ID_CAMPAIGN_EXPORT_SCENARIO,
 		                ID_CAMPAIGN_MOVE_SCENARIO_FORWARD, ID_CAMPAIGN_MOVE_SCENARIO_BACKWARD, ID_CAMPAIGN_ADD_SECOND_LEVEL,
-		                ID_VIEW_TOOL_OPTIONS, ID_TOOLS_ELEVATION_TOOL, ID_TOOLS_TERRAIN_TOOL, ID_TOOLS_ROAD_TOOL, ID_TOOLS_ROCK_TERRAIN_TOOL,
-		                ID_TOOLS_ERASER, ID_EDIT_DELETE, ID_TOOLS_SELECTION_TOOL, ID_NEXT_PANE, ID_PREV_PANE };
+		                ID_VIEW_TOOL_OPTIONS, ID_TOOLS_ELEVATION_TOOL, ID_TOOLS_TERRAIN_TOOL, ID_TOOLS_ROAD_TOOL,
+		                ID_TOOLS_ROCK_TERRAIN_TOOL, ID_TOOLS_FOREST_MOUNTAIN_TOOL,
+		                ID_TOOLS_ERASER, ID_EDIT_DELETE, ID_TOOLS_SELECTION_TOOL, ID_NEXT_PANE, ID_PREV_PANE,
+		                ID_EDIT_CUT, ID_EDIT_COPY, ID_EDIT_PASTE, ID_VIEW_OBJECT_PALETTES, ID_TOOLS_PLAYER,
+		                ID_EDIT_FIND_OBJECT_TYPE, ID_EDIT_FIND_SELECTED_TYPE, ID_EDIT_FIND_NEXT, ID_EDIT_FIND_PREVIOUS,
+		                ID_FILE_IMPORT_TEXT, ID_FILE_EXPORT_TEXT };
 
 		for (i32 id : commands)
 		{
@@ -136,9 +148,9 @@ namespace editor
 			onStates(id, id, &t_editor_window::update);
 		}
 		view().indicate = [this] { indicate(); };
-		view().press_left = [this](u32) {
+		view().press_left = [this](u32 modifiers) {
 			if (m_area.tool() == ID_TOOLS_SELECTION_TOOL)
-				view().select(view().object_at_pointer());
+				begin_drag(modifiers);
 			else if (m_area.tool() == ID_TOOLS_ELEVATION_TOOL)
 			{
 				if (auto center = view().vertex_at_pointer())
@@ -152,7 +164,9 @@ namespace editor
 			indicate();
 		};
 		view().drag = [this] { paint(); };
-		view().release_left = [this] {
+		view().release_left = [this](bool drop) {
+			if (view().holding())
+				finish_drag(drop);
 			if (m_stroke || m_elevation)
 			{
 				m_elevation.reset();
@@ -160,6 +174,28 @@ namespace editor
 				update_lists();
 			}
 		};
+		auto& grid = m_area.palettes.grid;
+
+		grid.picked = [this] {
+			m_area.set_tool(ID_TOOLS_SELECTION_TOOL);
+			place_from_palette();
+		};
+		grid.dragged = [this](Point point) {
+			auto map_point = m_area.from_grid(point);
+
+			if (map_point.x < view().rect().width && !view().holding())
+				place_from_palette();
+			view().drag_object(map_point);
+		};
+		grid.dropped = [this](Point point) {
+			auto map_point = m_area.from_grid(point);
+
+			if (!view().holding())
+				place_from_palette();
+			view().drag_object(map_point);
+			finish_drag(true);
+		};
+		grid.cleared = [this] { view().cancel_drag(); };
 		update_lists();
 	}
 
@@ -265,6 +301,7 @@ namespace editor
 	{
 		m_area.list_documents(m_documents, m_document);
 		m_area.list_scenarios(m_document);
+		m_area.update_obstacles();
 		indicate();
 	}
 
@@ -364,6 +401,14 @@ namespace editor
 		}
 	}
 
+	void t_editor_window::fill_obstacles(t_obstacle_paint_brush const& brush)
+	{
+		if (!fill_area(*m_document, brush, m_area.palettes.player()))
+			dialogs::messageBox(k_failed_to_paint_obstacles_warning.c_str(), brush.get_name(),
+			                    dialogs::Buttons::OK, dialogs::Sign::Warning);
+		update_lists();
+	}
+
 	void t_editor_window::add_scenario()
 	{
 		if (auto options = new_map_options(false))
@@ -408,8 +453,193 @@ namespace editor
 		}
 	}
 
+	void t_editor_window::begin_drag(u32 modifiers)
+	{
+		if (view().holding())
+		{
+			view().drag_object(view().pointer());
+			return;
+		}
+		i32 id = view().object_at_pointer();
+
+		view().select(id);
+		if (id == -1)
+			return;
+		m_moving = modifiers & dialogs::kControl ? -1 : id;
+		m_drag_start = view().pointer();
+		view().hold_object(copy_object(std::as_const(m_document->map()).get_editor_object(id)), id);
+	}
+
+	void t_editor_window::place_from_palette()
+	{
+		m_moving = -1;
+		m_drag_start.reset();
+		view().hold_object(m_area.palettes.make_object());
+		if (!view().holding())
+			statusBar().setText(0, "This object needs an expansion that is not installed.");
+	}
+
+	void t_editor_window::finish_drag(bool drop)
+	{
+		bool place = drop && !m_drag_start && view().drop_allowed();
+
+		m_drag_start.reset();
+		if (place)
+		{
+			auto position = view().drop_position();
+			auto object = view().take_held();
+
+			if (m_moving >= 0)
+				move_object(*m_document, m_moving, position);
+			else
+			{
+				m_area.set_tool(ID_TOOLS_SELECTION_TOOL);
+				view().select(place_object(*m_document, std::move(object), position));
+			}
+			update_lists();
+		}
+		else
+			view().cancel_drag();
+		m_area.palettes.grid.clear_selection();
+		m_moving = -1;
+	}
+
+	void t_editor_window::copy_selection()
+	{
+		auto& map = std::as_const(m_document->map());
+
+		m_clipboard = copy_object(map.get_editor_object(view().selected()));
+	}
+
+	void t_editor_window::translate(bool write)
+	{
+		auto name = std::filesystem::path(m_document->path()).stem().string();
+		auto path = choose_file(write ? "Export Campaign Text" : "Import Campaign Text", write,
+		                        name.empty() ? "Untitled.txt" : name + ".txt", t_file::text);
+
+		if (!path)
+			return;
+		if (write)
+		{
+			m_document->export_text(*path);
+			dialogs::fileWritten(*path);
+			return;
+		}
+		view().attach(nullptr);
+		try
+		{
+			m_document->import_text(*path);
+		}
+		catch (...)
+		{
+			reset_view(true);
+			throw;
+		}
+		reset_view(true);
+	}
+
+	void t_editor_window::find_type()
+	{
+		enum : i32 { k_types = 1'200 };
+		static ControlTemplate const controls[] = {
+			{ Kind::List, k_types, { 7, 7, 164, 151 }, kTabStop, "" },
+			{ Kind::PushButton, IDOK, { 64, 164, 50, 14 }, kDefault, "&Find" },
+			{ Kind::PushButton, IDCANCEL, { 121, 164, 50, 14 }, 0, "Cancel" }
+		};
+		static DialogTemplate const shape = { 0, "Find Object Type", 178, 185, 0, "Find Object Type", controls };
+		Dialog dialog(shape);
+		auto& types = dialog.get<List>(k_types);
+		auto& map = std::as_const(m_document->map());
+		std::set<std::string> names;
+
+		for (i32 id = map.get_first_object_id(); id != -1; id = map.get_next_object_id(id))
+			if (!is_system_object(map, id))
+				names.insert(map.get_editor_object(id).get_name());
+		if (names.empty())
+		{
+			statusBar().setText(0, "There are no objects on this map.");
+			return;
+		}
+		for (auto const& name : names)
+		{
+			auto index = types.add(name);
+
+			if (index == 0 || name == m_find)
+				types.select(index);
+		}
+		dialog.on(Event::DoubleClick, k_types, [&dialog](i32, i32) {
+			dialog.close(IDOK);
+			return true;
+		});
+		if (dialog.run() == IDOK && types.selected() >= 0)
+		{
+			m_find = types.itemText(types.selected());
+			find(true, true);
+		}
+	}
+
+	void t_editor_window::find(bool forward, bool from_start)
+	{
+		if (m_find.empty())
+		{
+			find_type();
+			return;
+		}
+		auto& map = std::as_const(m_document->map());
+		i32 first = forward ? map.get_first_object_id() : map.get_last_object_id();
+		auto next = [&](i32 id) {
+			i32 after = forward ? map.get_next_object_id(id) : map.get_prev_object_id(id);
+
+			return after == -1 ? first : after;
+		};
+
+		if (first == -1)
+			return;
+		i32 start = from_start || view().selected() == -1 ? first : next(view().selected());
+		i32 id = start;
+
+		do
+		{
+			if (!is_system_object(map, id) && map.get_editor_object(id).get_name() == m_find)
+			{
+				m_area.set_tool(ID_TOOLS_SELECTION_TOOL);
+				view().show_object(id);
+				indicate();
+				return;
+			}
+			id = next(id);
+		} while (id != start);
+		statusBar().setText(0, "No " + m_find + " on this map.");
+	}
+
+	void t_editor_window::paste()
+	{
+		auto position = view().paste_position();
+
+		if (!can_place(m_document->map(), *m_clipboard, position))
+		{
+			statusBar().setText(0, "This object cannot be pasted on rock terrain.");
+			return;
+		}
+		m_area.set_tool(ID_TOOLS_SELECTION_TOOL);
+		view().set_level(position.level);
+		view().select(place_object(*m_document, copy_object(*m_clipboard), position));
+		view().focus();
+		update_lists();
+	}
+
 	void t_editor_window::paint()
 	{
+		if (view().holding())
+		{
+			auto point = view().pointer();
+
+			if (m_drag_start && std::abs(point.x - m_drag_start->x) < 4 && std::abs(point.y - m_drag_start->y) < 4)
+				return;
+			m_drag_start.reset();
+			view().drag_object(point);
+			return;
+		}
 		if (m_elevation)
 			m_elevation->drag(view().pointer().y);
 		auto position = view().brush_position();
@@ -423,6 +653,15 @@ namespace editor
 		switch (id)
 		{
 		case ID_FILE_NEW: new_document(); break;
+		case ID_FILE_EXPORT_TEXT: translate(true); break;
+		case ID_FILE_IMPORT_TEXT: translate(false); break;
+		case ID_EDIT_FIND_OBJECT_TYPE: find_type(); break;
+		case ID_EDIT_FIND_SELECTED_TYPE:
+			m_find = std::as_const(m_document->map()).get_editor_object(view().selected()).get_name();
+			find(true);
+			break;
+		case ID_EDIT_FIND_NEXT:
+		case ID_EDIT_FIND_PREVIOUS: find(id == ID_EDIT_FIND_NEXT); break;
 		case ID_FILE_OPEN:
 			if (auto path = choose_file("Open Campaign or Scenario", false))
 				open(*path);
@@ -473,6 +712,13 @@ namespace editor
 			m_area.onSize();
 			break;
 		case ID_VIEW_TOOL_OPTIONS: m_area.show_options(!m_area.shows_options()); break;
+		case ID_VIEW_OBJECT_PALETTES: m_area.show_palettes(!m_area.shows_palettes()); break;
+		case ID_TOOLS_PLAYER:
+			m_area.show_palettes(true);
+			m_area.palettes.select_player();
+			break;
+		case ID_EDIT_PASTE: paste(); break;
+		case ID_EDIT_COPY: copy_selection(); break;
 		case ID_CAMPAIGN_NEW_SCENARIO: add_scenario(); break;
 		case ID_CAMPAIGN_REMOVE_SCENARIO: remove_scenario(); break;
 		case ID_CAMPAIGN_IMPORT_SCENARIO: import_scenario(); break;
@@ -498,21 +744,30 @@ namespace editor
 			edit_map_properties(*m_document);
 			update_lists();
 			break;
+		case ID_EDIT_CUT:
 		case ID_EDIT_DELETE:
 		{
 			i32 object = view().selected();
+
+			if (id == ID_EDIT_CUT)
+				copy_selection();
 
 			view().select(-1);
 			delete_object(*m_document, object);
 			update_lists();
 			break;
 		}
+		case ID_TOOLS_FOREST_MOUNTAIN_TOOL:
 		case ID_TOOLS_ELEVATION_TOOL:
 		case ID_TOOLS_TERRAIN_TOOL:
 		case ID_TOOLS_ROAD_TOOL:
 		case ID_TOOLS_ROCK_TERRAIN_TOOL:
 		case ID_TOOLS_ERASER:
-		case ID_TOOLS_SELECTION_TOOL: m_area.set_tool(id); break;
+		case ID_TOOLS_SELECTION_TOOL:
+			m_area.palettes.grid.clear_selection();
+			m_area.set_tool(id);
+			update_lists();
+			break;
 		case ID_NEXT_PANE:
 		case ID_PREV_PANE:
 		{
@@ -543,6 +798,9 @@ namespace editor
 			state.enabled = !m_recent.empty();
 			state.text = dialogs::textOfPath(fs::path(m_recent).filename().string());
 			break;
+		case ID_EDIT_FIND_OBJECT_TYPE:
+		case ID_EDIT_FIND_PREVIOUS:
+		case ID_EDIT_FIND_NEXT: state.enabled = doc && doc->map().get_first_object_id() != -1; break;
 		case ID_EDIT_UNDO: state.enabled = doc && doc->can_undo(); break;
 		case ID_EDIT_REDO: state.enabled = doc && doc->can_redo(); break;
 		case ID_VIEW_UNDERGROUND:
@@ -565,15 +823,21 @@ namespace editor
 		case ID_CAMPAIGN_IMPORT_SCENARIO:
 		case ID_CAMPAIGN_EXPORT_SCENARIO:
 		case ID_CAMPAIGN_CAMPAIGN_PROPERTIES: state.enabled = campaign != nullptr; break;
+		case ID_VIEW_OBJECT_PALETTES: state.checked = m_area.shows_palettes(); break;
+		case ID_EDIT_PASTE: state.enabled = doc && m_clipboard; break;
+		case ID_EDIT_FIND_SELECTED_TYPE:
+		case ID_EDIT_CUT:
+		case ID_EDIT_COPY:
 		case ID_EDIT_DELETE: state.enabled = doc && view().selected() != -1; break;
 		case ID_VIEW_TOOL_OPTIONS: state.checked = m_area.shows_options(); break;
+		case ID_TOOLS_FOREST_MOUNTAIN_TOOL:
 		case ID_TOOLS_ELEVATION_TOOL:
 		case ID_TOOLS_TERRAIN_TOOL:
 		case ID_TOOLS_ROAD_TOOL:
 		case ID_TOOLS_ROCK_TERRAIN_TOOL:
 		case ID_TOOLS_ERASER:
 		case ID_TOOLS_SELECTION_TOOL:
-			state.enabled = doc != nullptr;
+			state.enabled = doc && (id != ID_TOOLS_FOREST_MOUNTAIN_TOOL || m_area.has_brushes());
 			state.isChoice = true;
 			state.checked = m_area.tool() == id;
 			break;

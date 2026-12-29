@@ -2,6 +2,7 @@
 
 #include "editor_campaign.h"
 
+#include <limits>
 #include <vector>
 
 #include "campaign_editor_strings.h"
@@ -206,17 +207,25 @@ t_editor_multi_scenario_campaign::t_editor_multi_scenario_campaign(std::streambu
 		i32               i;
 
 		for (i = 0; i < map_count; i++)
+		{
 			map_lengths[i] = get<u32>(stream);
+			if (map_lengths[i] <= 0)
+				throw t_load_failure();
+		}
 		impl.m_map_ids.resize(map_count);
 		impl.m_map_info.resize(map_count);
 
-		std::streampos start = stream.pubseekoff(0, std::ios::cur);
+		std::streampos start = stream.pubseekoff(0, std::ios::cur, std::ios::in);
+
+		if (start == std::streampos(-1))
+			throw t_load_failure();
 
 		for (i = 0; i < map_count; i++)
 		{
 			impl.m_map_ids[i] = i;
 			impl.m_map_info[i].position = i;
-			stream.pubseekpos(start);
+			if (stream.pubseekpos(start, std::ios::in) == std::streampos(-1))
+				throw t_load_failure();
 			try
 			{
 				t_inflate_filter filter(stream);
@@ -449,10 +458,13 @@ bool t_editor_multi_scenario_campaign::write(std::streambuf& stream) const
 
 		put<u16>(stream, map_count);
 
-		std::streampos lengths_pos = stream.pubseekoff(0, std::ios::cur);
+		std::streampos lengths_pos = stream.pubseekoff(0, std::ios::cur, std::ios::out);
 		i32            i;
 
-		// The lengths are only known behind the maps.
+		// A string buffer has independent read and write positions. Seek
+		// just the writer when returning here to fill the lengths.
+		if (!map_count || lengths_pos == std::streampos(-1))
+			return false;
 		for (i = 0; i < map_count; i++)
 			put<i32>(stream, 0);
 
@@ -460,7 +472,7 @@ bool t_editor_multi_scenario_campaign::write(std::streambuf& stream) const
 
 		i = 0;
 
-		std::streampos start = stream.pubseekoff(0, std::ios::cur);
+		std::streampos start = stream.pubseekoff(0, std::ios::cur, std::ios::out);
 
 		while (true)
 		{
@@ -473,8 +485,10 @@ bool t_editor_multi_scenario_campaign::write(std::streambuf& stream) const
 					return false;
 			}
 
-			std::streampos end = stream.pubseekoff(0, std::ios::cur);
+			std::streampos end = stream.pubseekoff(0, std::ios::cur, std::ios::out);
 
+			if (start == std::streampos(-1) || end <= start || end - start > std::numeric_limits<i32>::max())
+				return false;
 			map_lengths[i] = end - start;
 			i++;
 			if (i >= map_count)
@@ -482,7 +496,7 @@ bool t_editor_multi_scenario_campaign::write(std::streambuf& stream) const
 			start = end;
 		}
 
-		t_position_restorer restorer(stream, lengths_pos);
+		t_position_restorer restorer(stream, lengths_pos, std::ios::out);
 
 		for (i = 0; i < map_count; i++)
 			put<i32>(stream, map_lengths[i]);

@@ -493,10 +493,18 @@ namespace
 			m_cells.initialize(map.get_size(), 1, k_adventure_tile_height, t_cell());
 		}
 
-		t_height_map ground_for(t_editor_adv_object const& object, t_level_map_point_2d const& pos)
+		t_height_map ground_for(t_editor_adv_object const& object, t_level_map_point_2d const& pos, i32 moving)
 		{
 			i32 height = find_best_height(m_adventure_map, object, pos);
 
+			if (moving != -1 && m_adventure_map.get_object_pos(moving).level == pos.level)
+			{
+				// The ground below its old position is free to follow the new slope.
+				t_editor_adventure_map lifted(m_adventure_map);
+
+				lifted.float_object(moving);
+				return get_height_changes(lifted, object, pos, height);
+			}
 			return get_height_changes(m_adventure_map, object, pos, height);
 		}
 
@@ -1111,6 +1119,28 @@ t_height_map t_ground::drag_elevation(i32 y)
 
 namespace editor
 {
+	t_ground_changes apply_ground(t_editor_adventure_map& map, i32 level, t_height_map const& heights)
+	{
+		t_ground_changes changes;
+
+		if (heights.empty())
+			return changes;
+		auto result = map.apply_height_map(level, heights);
+
+		// A corner belongs to as many as four tiles.
+		for (auto const& point : result.points)
+			for (i32 row : { -1, 0 })
+				for (i32 column : { -1, 0 })
+				{
+					auto tile = point + t_map_point_2d(row, column);
+
+					if (map.is_valid(tile))
+						changes.tiles.insert(tile);
+				}
+		changes.objects.swap(result.height_changes);
+		return changes;
+	}
+
 	class t_elevation::t_impl
 	{
 	public:
@@ -1132,21 +1162,10 @@ namespace editor
 				m_changed = true;
 			}
 			auto& map = m_document.map();
-			auto result = map.apply_height_map(m_level, heights);
-			t_point_set tiles;
+			auto changes = apply_ground(map, m_level, heights);
 
-			// A corner belongs to as many as four tiles.
-			for (auto const& point : result.points)
-				for (i32 row : { -1, 0 })
-					for (i32 column : { -1, 0 })
-					{
-						auto tile = point + t_map_point_2d(row, column);
-
-						if (map.is_valid(tile))
-							tiles.insert(tile);
-					}
-			t_map_renderer::on_terrain_changed(map, m_level, tiles, result.height_changes);
-			t_mini_map_renderer::on_terrain_changed(map, m_level, tiles);
+			t_map_renderer::on_terrain_changed(map, m_level, changes.tiles, changes.objects);
+			t_mini_map_renderer::on_terrain_changed(map, m_level, changes.tiles);
 		}
 
 	private:
@@ -1168,8 +1187,11 @@ namespace editor
 		m_impl->drag(y);
 	}
 
-	t_height_map ground_for(t_editor_adventure_map const& map, t_editor_adv_object const& object, t_level_map_point_2d const& pos)
+	t_height_map ground_for(t_editor_adventure_map const& map, t_editor_adv_object const& object,
+	                        t_level_map_point_2d const& pos, i32 moving)
 	{
-		return t_ground(map).ground_for(object, pos);
+		if (!object.get_footprint().are_any_cells_flat())
+			return {};
+		return t_ground(map).ground_for(object, pos, moving);
 	}
 }

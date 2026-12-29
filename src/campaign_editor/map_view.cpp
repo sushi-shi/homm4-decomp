@@ -7,6 +7,8 @@
 #include "draw_terrain.h"
 #include "editor_adventure_map.h"
 #include "paint.h"
+#include "footprint.h"
+#include "objects.h"
 #include "tile_size.h"
 
 namespace
@@ -44,6 +46,7 @@ namespace editor
 	{
 		if (hasCapture())
 			releaseCapture();
+		cancel_drag();
 		if (overview)
 			overview->attach(nullptr);
 		m_renderer.reset();
@@ -107,6 +110,7 @@ namespace editor
 		if (!m_renderer || level < 0 || level >= m_map->get_num_levels())
 			return;
 		m_selection = -1;
+		cancel_drag();
 		m_level = level;
 		m_renderer->set_view_level(level);
 		m_brush.reset();
@@ -126,6 +130,99 @@ namespace editor
 		auto rect = m_renderer->get_adv_object_extent(id);
 
 		center(m_position + rect.top_left() + rect.size() / 2);
+	}
+
+	t_level_map_point_2d t_map_view::paste_position() const
+	{
+		if (auto point = tile_at_pointer())
+			return *point;
+		if (m_selection != -1)
+		{
+			auto point = m_map->get_object_pos(m_selection);
+
+			for (i32 distance : { 2, 1 })
+			{
+				auto other = point + t_map_point_2d(0, distance);
+
+				if (m_map->is_valid(other))
+					return other;
+			}
+			return point;
+		}
+		t_map_point_2d tile;
+		auto center = m_renderer->clamp_to_map(m_renderer->get_view_size() / 2);
+
+		if (!m_renderer->tile_hit_test(center, tile))
+			tile = t_map_point_2d(0, m_map->get_row_start(0));
+		return { tile, m_level };
+	}
+
+	void t_map_view::hold_object(std::unique_ptr<t_editor_adv_object> object, i32 from)
+	{
+		cancel_drag();
+		if (!object)
+			return;
+		if (from != -1)
+		{
+			t_screen_point position = m_map->get_screen_point(m_map->get_object_pos(from)) - m_position;
+
+			position.y -= m_map->get_object_height(from);
+			m_drag_offset = pixels(pointer()) - position;
+		}
+		else
+		{
+			auto bounds = object->get_rect();
+
+			m_drag_offset = (bounds.top_left() + bounds.bottom_right()) / 2;
+		}
+		m_held = std::move(object);
+	}
+
+	void t_map_view::drag_object(dialogs::Point point)
+	{
+		if (m_drop)
+		{
+			m_drop.reset();
+			++m_version;
+		}
+		if (!m_held || !m_renderer || point.x < 0 || point.y < 0 || point.x >= client().width || point.y >= client().height)
+			return;
+
+		// Follow the middle of the footprint in subtiles. The player can
+		// grab an object anywhere on its picture, even above its base.
+		auto position = pixels(point) - m_drag_offset;
+		auto size = m_held->get_footprint().get_size();
+
+		position.x += (size.column - size.row) * k_adventure_tile_width / 4;
+		position.y += (size.row + size.column) * k_adventure_tile_height / 4;
+		t_map_point_2d subtile;
+
+		if (!m_renderer->subtile_hit_test(m_renderer->clamp_to_map(position), subtile))
+			return;
+		subtile -= size * 8;
+		t_level_map_point_2d tile((subtile + t_map_point_2d(8, 8)) >> 4, m_level);
+
+		if (can_place(*m_map, *m_held, tile))
+		{
+			m_drop = tile;
+			++m_version;
+		}
+	}
+
+	void t_map_view::cancel_drag()
+	{
+		m_held.reset();
+		m_preview.reset();
+		m_drop.reset();
+		++m_version;
+	}
+
+	std::unique_ptr<t_editor_adv_object> t_map_view::take_held()
+	{
+		auto object = std::move(m_held);
+
+		cancel_drag();
+		return object;
 	}
 
 	void t_map_view::set_brush(i32 side)
@@ -254,7 +351,22 @@ namespace editor
 		if (m_renderer && m_bitmap.get())
 		{
 			m_renderer->update(m_bitmap->get_rect());
-			draw(drawing, *m_bitmap, m_version);
+			if (m_held && m_drop)
+			{
+				auto position = m_map->get_screen_point(*m_drop) - m_position;
+
+				position.y -= m_map->compute_height(*m_held, *m_drop);
+				if (!m_preview || m_preview->get_width() != m_bitmap->get_width() || m_preview->get_height() != m_bitmap->get_height())
+					m_preview = std::make_unique<t_memory_bitmap<u16>>(m_bitmap->get_width(), m_bitmap->get_height());
+				m_bitmap->draw_to(*m_preview);
+				auto clip = m_preview->get_rect() - position;
+
+				m_held->draw_shadow_to(0, clip, *m_preview, position);
+				m_held->draw_to(0, clip, *m_preview, position);
+				draw(drawing, *m_preview, m_version);
+			}
+			else
+				draw(drawing, *m_bitmap, m_version);
 			if (m_brush)
 				draw_brush(drawing);
 			if (m_selection != -1)
@@ -321,6 +433,8 @@ namespace editor
 			move(*m_pan_origin - pixels(point));
 		else if (hasCapture() && drag)
 			drag();
+		else if (m_held)
+			drag_object(point);
 		if (indicate)
 			indicate();
 	}
@@ -328,20 +442,26 @@ namespace editor
 	void t_map_view::onPointerLeft()
 	{
 		m_brush.reset();
+		if (m_held)
+			drag_object({ -1, -1 });
 		if (indicate)
 			indicate();
 	}
 
-	void t_map_view::onButtonUp(dialogs::MouseButton)
+	void t_map_view::onButtonUp(dialogs::MouseButton button)
 	{
 		if (hasCapture())
+		{
+			m_releasing = button == dialogs::MouseButton::Left;
 			releaseCapture();
+			m_releasing = false;
+		}
 	}
 
 	void t_map_view::onCaptureLost()
 	{
 		if (!m_pan_origin && release_left)
-			release_left();
+			release_left(m_releasing);
 		m_pan_origin.reset();
 	}
 

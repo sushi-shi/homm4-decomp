@@ -3,10 +3,16 @@
 #include "precompiled.h"
 
 #include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <iostream>
 #include <stdexcept>
 #include <string>
 
+#include "adv_object_palette_metagroup.h"
+#include "adv_object_palette_group.h"
+#include "adv_object_palette.h"
+#include "objects.h"
 #include "dialogs/Layout.h"
 #include "dialogs/Script.h"
 #include "dialogs/WindowPainter.h"
@@ -98,6 +104,107 @@ namespace
 		return road;
 	}
 
+	void exercise_palettes(editor::t_editor_window& window, t_level_map_point_2d pos)
+	{
+		t_adv_object_palette_metagroup palettes;
+
+		check(editor::load_palettes(palettes), "The game did not supply object palettes.");
+		i32 objects = 0;
+		auto& doc = *window.current();
+		std::unique_ptr<t_editor_adv_object> first;
+
+		for (i32 group = 0; group < palettes.get_group_count(); ++group)
+		{
+			auto& sets = palettes.get_group(group);
+
+			std::cout << sets.get_name() << "  ";
+			for (i32 index = 0; index < sets.get_palette_count(); ++index)
+			{
+				auto& palette = sets.get_palette(index);
+
+				for (i32 i = 0; i < palette.get_object_count(); ++i)
+				{
+					auto& object = palette.get_object(i);
+
+					if (!first)
+						first = editor::copy_object(object);
+					++objects;
+				}
+			}
+		}
+		std::cout << objects << " objects\n";
+		check(first && objects, "There are no objects for the editor.");
+		auto name = first->get_name();
+		std::cout << "Placing " << name << '\n';
+		i32 id = editor::place_object(doc, std::move(first), pos);
+
+		check(id >= 0 && doc.map().get_editor_object(id).get_name() == name, "Could not place the palette object.");
+		auto other = pos + t_map_point_2d(3, 0);
+
+		check(editor::move_object(doc, id, other) && doc.map().get_object_pos(id) == other, "Object did not move.");
+		window.view().select(id);
+		check(window.command(ID_EDIT_DELETE), "Could not delete the moved object.");
+		check(window.command(ID_EDIT_UNDO) && doc.map().get_object_pos(id) == other, "Undo lost a deleted object.");
+		check(window.command(ID_EDIT_UNDO) && doc.map().get_object_pos(id) == pos, "Undo did not put the object back.");
+		check(window.command(ID_EDIT_UNDO), "Could not undo placement.");
+
+		auto& area = dynamic_cast<editor::t_work_area&>(*window.contents());
+		auto& grid = area.palettes.grid;
+		auto& view = window.view();
+		auto middle = Point{ view.client().width / 2, view.client().height / 2 };
+
+		check(grid.client().height > 0 && area.palettes.isVisible(), "The palette did not open.");
+		grid.movePointer({ 20, 20 }, true);
+		grid.pressButton(MouseButton::Left);
+		grid.releaseButton(MouseButton::Left);
+		check(view.holding(), "No object attached to the pointer.");
+		view.movePointer(middle, true);
+		check(view.drop_allowed(), "An object picked from the palette cannot be placed.");
+		view.pressButton(MouseButton::Left);
+		view.releaseButton(MouseButton::Left);
+		i32 picked = view.selected();
+
+		check(picked != -1 && doc.map().get_editor_object(picked).get_name() == name, "Wrong object dropped.");
+		check(window.command(ID_EDIT_COPY) && window.command(ID_EDIT_PASTE), "Copy and paste failed.");
+		check(view.selected() != picked && view.selected() >= 0, "Paste did not create an object.");
+		auto pasted = view.selected();
+
+		check(window.command(ID_EDIT_FIND_SELECTED_TYPE) && view.selected() == picked, "Find did not wrap to the first match.");
+		check(window.command(ID_EDIT_FIND_PREVIOUS) && view.selected() == pasted, "Find Previous did not wrap.");
+		check(window.command(ID_EDIT_FIND_NEXT) && view.selected() == picked, "Find Next missed a matching object.");
+		check(window.command(ID_EDIT_CUT) && view.selected() == -1, "Cut left an active selection.");
+		check(window.command(ID_EDIT_UNDO) && window.command(ID_EDIT_UNDO) && window.command(ID_EDIT_UNDO),
+		      "Couldn't undo cut, paste and placement.");
+	}
+
+	void exercise_obstacles(editor::t_editor_window& window)
+	{
+		auto& view = window.view();
+		auto& panel = window.contents()->get<Dialog>(IDD_OBSTACLE_TOOL);
+
+		check(window.command(ID_TOOLS_FOREST_MOUNTAIN_TOOL) && panel.isVisible(), "No obstacle brushes.");
+		choose(panel, IDC_OBSTACLE_BRUSH_SIZE, 3);
+		view.movePointer({ view.client().width / 2, view.client().height / 2 }, true);
+		view.pressButton(MouseButton::Left);
+		view.releaseButton(MouseButton::Left);
+		auto& map = window.current()->map();
+
+		check(map.has_obstacle_area(), "Brush left no area.");
+		press(panel, IDC_FILL_OBSTACLE_AREA);
+		check(!map.has_obstacle_area() && map.has_previous_obstacle_area(), "The brush lost the selected area.");
+		auto count = map.get_recorded_obstacles().size();
+
+		check(count > 0, "Filling the area placed nothing.");
+		std::cout << "Placed " << count << " obstacles.\n";
+		press(panel, IDC_FILL_OBSTACLE_AREA);
+		check(!map.get_recorded_obstacles().empty(), "Refill left the area empty.");
+		check(window.command(ID_EDIT_UNDO) && window.current()->map().get_recorded_obstacles().size() == count,
+		      "Refill could not be undone.");
+		check(window.command(ID_EDIT_UNDO) && window.current()->map().has_obstacle_area(), "Undo lost the obstacle area.");
+		check(window.command(ID_EDIT_UNDO) && !window.current()->map().has_obstacle_area(), "Undo left an area.");
+		window.command(ID_TOOLS_SELECTION_TOOL);
+	}
+
 	void exercise_commands()
 	{
 		Script player;
@@ -120,6 +227,9 @@ namespace
 		check(!window.command(ID_VIEW_UNDERGROUND), "A new one-level map cannot show the underground.");
 		check(window.command(ID_CAMPAIGN_ADD_SECOND_LEVEL) && window.view().level() == 1, "Could not add the underground.");
 		auto road = exercise_brush(window);
+
+		exercise_palettes(window, road);
+		exercise_obstacles(window);
 
 		player.then([](Dialog& dialog) {
 			auto& page = *dynamic_cast<Sheet&>(dialog).activePage();
@@ -153,6 +263,33 @@ namespace
 
 		doc->save(path);
 		check(!window.hasChanges(), "Saved file is still marked as changed.");
+		auto exported = platform::file_to_write("Maps/Editor test.txt");
+
+		std::filesystem::remove(exported);
+		player.then([&](Dialog& dialog) { typeFile(dialog, exported); });
+		check(window.command(ID_FILE_EXPORT_TEXT), "Exporting campaign text failed.");
+		std::ifstream lines(exported, std::ios::binary);
+		std::string text(std::istreambuf_iterator<char>(lines), {});
+		auto title = text.find("The gate");
+
+		check(title != std::string::npos, "Missing scenario name in text.");
+		text.replace(title, 8, "Das Tor");
+		std::ofstream(exported, std::ios::binary) << text;
+		player.then([&](Dialog& dialog) { typeFile(dialog, exported); });
+		check(window.command(ID_FILE_IMPORT_TEXT) && doc->map().get_map_name() == "Das Tor", "Translation failed.");
+		check(window.command(ID_EDIT_UNDO) && !window.hasChanges(), "Undo across translation lost the saved version.");
+		std::ofstream(exported, std::ios::binary) << text.substr(0, text.size() - 10);
+		bool rejected = false;
+
+		try
+		{
+			doc->import_text(exported);
+		}
+		catch (std::runtime_error const&)
+		{
+			rejected = true;
+		}
+		check(rejected && !window.hasChanges() && doc->map().get_map_name() == "The gate", "Bad import changed the campaign.");
 		check(window.command(ID_EDIT_UNDO) && window.hasChanges(), "Undo across Save forgot the change.");
 		check(window.command(ID_EDIT_REDO) && !window.hasChanges(), "Redo across Save lost the saved revision.");
 		check(window.command(ID_FILE_CLOSE) && !window.current(), "Close left a document open.");

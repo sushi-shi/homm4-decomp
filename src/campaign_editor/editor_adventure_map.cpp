@@ -7,7 +7,7 @@
 #include <map>
 #include <memory>
 #include <stdlib.h>
-#include <typeinfo>
+#include "editor_adv_object_visitor.h"
 #include <utility>
 
 #include "enum_operators.h"
@@ -2107,17 +2107,78 @@ void t_editor_adventure_map::erase_previous_obstacle_area()
 
 namespace
 {
-	inline void write_object_text_tag(std::ostream& stream, t_editor_adv_object const& object, t_level_map_point_2d const& pos, t_text_tag parent)
+	// The translation file uses the original class name, including its
+	// class key. Compilers on other platforms spell type information differently.
+	class t_object_text_type : public t_editor_adv_object_visitor
 	{
-		t_text_tag tag = make_text_tag(typeid(object).name(), parent);
-		i32        number = pos.row;
+	public:
+		using t_editor_adv_object_visitor::visit;
+		char const* name = nullptr;
 
-		tag = compute_crc(tag, &number, sizeof(number));
-		number = pos.column;
-		tag = compute_crc(tag, &number, sizeof(number));
-		number = pos.level;
-		tag = compute_crc(tag, &number, sizeof(number));
-		write_text_tag(stream, tag);
+		bool visit(t_editor_adv_actor const&) override { name = "class t_editor_adv_actor"; return true; }
+		bool visit(t_editor_adv_artifact const&) override { name = "class t_editor_adv_artifact"; return true; }
+		bool visit(t_editor_adv_object const&) override { name = "class t_editor_adv_object"; return true; }
+		bool visit(t_editor_adv_spell_artifact const&) override { name = "class t_editor_adv_spell_artifact"; return true; }
+		bool visit(t_editor_army const&) override { name = "class t_editor_army"; return true; }
+		bool visit(t_editor_beastmasters_hut const&) override { name = "class t_editor_beastmasters_hut"; return true; }
+		bool visit(t_editor_carryover_hero const&) override { name = "class t_editor_carryover_hero"; return true; }
+		bool visit(t_editor_coliseum const&) override { name = "class t_editor_coliseum"; return true; }
+		bool visit(t_editor_conservatory const&) override { name = "class t_editor_conservatory"; return true; }
+		bool visit(t_editor_creature_dwelling const&) override { name = "class t_editor_creature_dwelling"; return true; }
+		bool visit(t_editor_deletion_marker const&) override { name = "class t_editor_deletion_marker"; return true; }
+		bool visit(t_editor_garrisoned_adv_object const&) override { name = "class t_editor_garrisoned_adv_object"; return true; }
+		bool visit(t_editor_gateway const&) override { name = "class t_editor_gateway"; return true; }
+		bool visit(t_editor_library const&) override { name = "class t_editor_library"; return true; }
+		bool visit(t_editor_lighthouse const&) override { name = "class t_editor_lighthouse"; return true; }
+		bool visit(t_editor_magic_university const&) override { name = "class t_editor_magic_university"; return true; }
+		bool visit(t_editor_obelisk const&) override { name = "class t_editor_obelisk"; return true; }
+		bool visit(t_editor_obelisk_marker const&) override { name = "class t_editor_obelisk_marker"; return true; }
+		bool visit(t_editor_outpost const&) override { name = "class t_editor_outpost"; return true; }
+		bool visit(t_editor_ownable_garrisoned_adv_object const&) override { name = "class t_editor_ownable_garrisoned_adv_object"; return true; }
+		bool visit(t_editor_placed_event_trigger const&) override { name = "class t_editor_placed_event_trigger"; return true; }
+		bool visit(t_editor_prison const&) override { name = "class t_editor_prison"; return true; }
+		bool visit(t_editor_quest_gate const&) override { name = "class t_editor_quest_gate"; return true; }
+		bool visit(t_editor_quest_guard const&) override { name = "class t_editor_quest_guard"; return true; }
+		bool visit(t_editor_quest_origin_site const&) override { name = "class t_editor_quest_origin_site"; return true; }
+		bool visit(t_editor_quest_site const&) override { name = "class t_editor_quest_site"; return true; }
+		bool visit(t_editor_random_altar const&) override { name = "class t_editor_random_altar"; return true; }
+		bool visit(t_editor_random_conservatory const&) override { name = "class t_editor_random_conservatory"; return true; }
+		bool visit(t_editor_random_creature_dwelling const&) override { name = "class t_editor_random_creature_dwelling"; return true; }
+		bool visit(t_editor_random_monster const&) override { name = "class t_editor_random_monster"; return true; }
+		bool visit(t_editor_random_random_monster const&) override { name = "class t_editor_random_random_monster"; return true; }
+		bool visit(t_editor_random_shrine const&) override { name = "class t_editor_random_shrine"; return true; }
+		bool visit(t_editor_random_temple const&) override { name = "class t_editor_random_temple"; return true; }
+		bool visit(t_editor_random_town const&) override { name = "class t_editor_random_town"; return true; }
+		bool visit(t_editor_random_weekly_material_generator const&) override { name = "class t_editor_random_weekly_material_generator"; return true; }
+		bool visit(t_editor_rock_terrain_wall const&) override { name = "class t_editor_rock_terrain_wall"; return true; }
+		bool visit(t_editor_school_of_magic const&) override { name = "class t_editor_school_of_magic"; return true; }
+		bool visit(t_editor_school_of_war const&) override { name = "class t_editor_school_of_war"; return true; }
+		bool visit(t_editor_seers_hut const&) override { name = "class t_editor_seers_hut"; return true; }
+		bool visit(t_editor_shipyard const&) override { name = "class t_editor_shipyard"; return true; }
+		bool visit(t_editor_shrine const&) override { name = "class t_editor_shrine"; return true; }
+		bool visit(t_editor_sign const&) override { name = "class t_editor_sign"; return true; }
+		bool visit(t_editor_stationary_adv_object const&) override { name = "class t_editor_stationary_adv_object"; return true; }
+		bool visit(t_editor_system_adv_object const&) override { name = "class t_editor_system_adv_object"; return true; }
+		bool visit(t_editor_town const&) override { name = "class t_editor_town"; return true; }
+		bool visit(t_editor_war_college const&) override { name = "class t_editor_war_college"; return true; }
+		bool visit(t_editor_war_institute const&) override { name = "class t_editor_war_institute"; return true; }
+		bool visit(t_editor_weekly_material_generator const&) override { name = "class t_editor_weekly_material_generator"; return true; }
+		bool visit(t_editor_windmill const&) override { name = "class t_editor_windmill"; return true; }
+		bool visit(t_editor_witchs_hut const&) override { name = "class t_editor_witchs_hut"; return true; }
+	};
+
+	t_text_tag object_tag(t_editor_adv_object const& object, t_level_map_point_2d const& pos, t_text_tag parent)
+	{
+		t_object_text_type type;
+
+		object.accept(type);
+		if (!type.name)
+			throw std::logic_error("No class name for a map object.");
+		auto tag = make_text_tag(type.name, parent);
+
+		for (i32 number : { pos.row, pos.column, pos.level })
+			tag = compute_crc(tag, &number, sizeof(number));
+		return tag;
 	}
 
 	template <class t_event>
@@ -2194,7 +2255,7 @@ void t_editor_adventure_map::export_text(std::ostream& stream, t_text_tag tag) c
 
 		if (object.has_text())
 		{
-			write_object_text_tag(stream, object, get_object_pos(id), tag);
+			write_text_tag(stream, object_tag(object, get_object_pos(id), tag));
 			object.export_text(stream);
 		}
 	}
@@ -2588,19 +2649,6 @@ namespace
 				event->import_text(stream);
 			}
 	}
-
-	inline void read_object_text_tag(std::istream& stream, t_editor_adv_object const& object, t_level_map_point_2d const& pos, t_text_tag parent)
-	{
-		t_text_tag tag = make_text_tag(typeid(object).name(), parent);
-		i32        number = pos.row;
-
-		tag = compute_crc(tag, &number, sizeof(number));
-		number = pos.column;
-		tag = compute_crc(tag, &number, sizeof(number));
-		number = pos.level;
-		tag = compute_crc(tag, &number, sizeof(number));
-		read_text_tag(stream, tag);
-	}
 }
 
 void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
@@ -2706,7 +2754,7 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 
 			if (object.has_text())
 			{
-				read_object_text_tag(stream, object, get_object_pos(id), tag);
+				read_text_tag(stream, object_tag(object, get_object_pos(id), tag));
 
 				std::unique_ptr<t_editor_adv_object> copy(dynamic_cast<t_editor_adv_object*>(object.clone().release()));
 

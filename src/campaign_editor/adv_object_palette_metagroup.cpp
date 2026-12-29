@@ -8,6 +8,7 @@
 
 #include "expansion_version.h"
 #include "installed_expansion.h"
+#include "platform/file.h"
 #include "streambuf_operators.h"
 
 namespace
@@ -250,7 +251,7 @@ bool t_adv_object_palette_metagroup::read(std::streambuf& stream)
 			std::unique_ptr<t_adv_object_palette_metagroup> expansion(new t_adv_object_palette_metagroup);
 			std::filebuf                                  file;
 
-			if (file.open("storm.aop", std::ios::in | std::ios::binary))
+			if (file.open(platform::file_to_read("Data/storm.aop"), std::ios::in | std::ios::binary))
 			{
 				if (!expansion->read(file))
 					return false;
@@ -266,7 +267,7 @@ bool t_adv_object_palette_metagroup::read(std::streambuf& stream)
 			std::unique_ptr<t_adv_object_palette_metagroup> expansion(new t_adv_object_palette_metagroup);
 			std::filebuf                                  file;
 
-			if (file.open("winds.aop", std::ios::in | std::ios::binary))
+			if (file.open(platform::file_to_read("Data/winds.aop"), std::ios::in | std::ios::binary))
 			{
 				if (!expansion->read(file))
 					return false;

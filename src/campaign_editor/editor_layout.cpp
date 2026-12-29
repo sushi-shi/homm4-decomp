@@ -92,6 +92,17 @@ namespace
 		{ Kind::Edit, IDC_CAMPAIGN_DESCRIPTION, { 7, 45, 283, 145 }, kLines | kEnterIsText, "" },
 	};
 
+	ControlTemplate const obstacle_tool[] = {
+		{ Kind::Text, IDC_TERRAIN_TYPE_LABEL, { 0, 0, 100, 8 }, kGroupStart, "%obstacle_brush_label" },
+		{ Kind::Combo, IDC_OBSTACLE_BRUSH, { 0, 10, 100, 300 }, 0, "" },
+		{ Kind::PushButton, IDC_FILL_OBSTACLE_AREA, { 5, 25, 15, 15 }, 0, "" },
+		{ Kind::PushButton, IDC_OBSTACLE_BRUSH_INFO, { 35, 25, 15, 15 }, 0, "" },
+		{ Kind::PushButton, IDC_PAINT_OBSTACLE_AREA, { 65, 25, 15, 15 }, 0, "" },
+		{ Kind::PushButton, IDC_ERASE_OBSTACLE_AREA, { 80, 25, 15, 15 }, 0, "" },
+		{ Kind::Text, IDC_STATIC, { 0, 45, 95, 10 }, kGroupStart, "%brush_size_label" },
+		{ Kind::Combo, IDC_OBSTACLE_BRUSH_SIZE, { 0, 55, 100, 55 }, 0, "" },
+	};
+
 	DialogTemplate const templates[] = {
 		{ IDD_ABOUTBOX, "about_box", 235, 55, 0, "%title", about_box },
 		{ IDD_NEW_CAMPAIGN, "new_campaign", 214, 111, 0, "%title", new_campaign },
@@ -100,6 +111,7 @@ namespace
 		{ IDD_MAP_PROPERTIES_GENERAL, "map_properties_general", 239, 206, 0, "%title", map_properties_general },
 		{ IDD_NEW_MAP, "new_map", 214, 68, 0, "%title", new_map },
 		{ IDD_CAMPAIGN_PROPERTIES_NAME, "campaign_properties_name", 307, 201, 0, "%title", campaign_properties_name },
+		{ IDD_OBSTACLE_TOOL, "obstacle_tool", 100, 71, kInside, "", obstacle_tool },
 	};
 
 	MenuItemTemplate const commands[] = {

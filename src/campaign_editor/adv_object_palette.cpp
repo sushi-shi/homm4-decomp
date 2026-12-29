@@ -2,6 +2,7 @@
 
 #include "adv_object_palette.h"
 
+#include <stdexcept>
 #include <utility>
 #include <algorithm>
 #include <sstream>
@@ -571,10 +572,12 @@ bool t_adv_object_palette::write(std::streambuf& stream) const
 
 t_editor_adv_object& t_adv_object_palette::t_object_node::get_object()
 {
-	if (m_object.get() == NULL)
+	if (!m_object.get() && !m_text.empty())
 	{
 		load();
 		unlink();
 	}
+	if (!m_object.get())
+		throw std::runtime_error("Could not load a palette object.");
 	return *m_object;
 }

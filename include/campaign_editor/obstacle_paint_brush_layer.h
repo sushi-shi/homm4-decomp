@@ -1,0 +1,92 @@
+// A layer of an obstacle brush: the obstacles that it places, and where. The first layer lies along
+// the border of the painted ground and each further one inside of the one before it.
+#ifndef OBSTACLE_PAINT_BRUSH_LAYER_H
+#define OBSTACLE_PAINT_BRUSH_LAYER_H
+
+#include <iosfwd>
+#include <list>
+#include <map>
+#include <memory>
+#include <vector>
+
+#include "fixed_ints.h"
+#include "adv_map_point.h"
+#include "editor_adv_object.h"
+#include "player_color.h"
+#include "isometric_map.h"
+#include "obstacle_paint_brush_layer_entry.h"
+#include "vector_set.h"
+
+class t_editor_adventure_map;
+class t_obstacle_brush_layer_map;
+
+class t_obstacle_paint_brush_layer
+{
+public:
+	typedef std::list<t_obstacle_paint_brush_layer_entry> t_entry_list;
+
+	t_obstacle_paint_brush_layer()
+		: m_width(1), m_outer_extension(0), m_fill_factor(100)
+	{
+	}
+
+	t_entry_list::iterator add_entry(i32 position, t_obstacle_paint_brush_layer_entry const& entry);
+	t_entry_list&          get_entries()
+	{
+		return m_entries;
+	}
+	t_entry_list const& get_entries() const
+	{
+		return m_entries;
+	}
+	t_obstacle_paint_brush_layer_entry& get_entry(i32 index)
+	{
+		t_entry_list::iterator position = m_entries.begin();
+
+		std::advance(position, index);
+		return *position;
+	}
+	u8 get_fill_factor() const
+	{
+		return m_fill_factor;
+	}
+	u8 get_outer_extension() const
+	{
+		return m_outer_extension;
+	}
+	static u16 get_version();
+	u16        get_width() const
+	{
+		return m_width;
+	}
+	void move_entry(i32 from, i32 to);
+	// Fills the tiles of the layer that nothing covers yet. False if there is
+	// nothing to place there.
+	bool paint(t_player_color player, t_editor_adventure_map& adventure_map, t_vector_set<i32>& object_ids,
+            std::vector<t_vector_set<t_map_point_2d> >& points, std::map<i32, i32>& height_changes,
+            t_obstacle_brush_layer_map const& layer_map, i32 layer, t_isometric_map<bool>& occupied_tiles) const;
+	bool read(std::streambuf& stream, u16 version, u16 entry_version, i32 object_version,
+           t_adv_object_source source, t_adv_object_type_change_set& accepted_changes);
+	void remove_entry(i32 position);
+	void set_fill_factor(i32 fill_factor)
+	{
+		m_fill_factor = fill_factor;
+	}
+	void set_outer_extension(i32 outer_extension)
+	{
+		m_outer_extension = outer_extension;
+	}
+	void set_width(i32 width)
+	{
+		m_width = width;
+	}
+	bool write(std::streambuf& stream) const;
+
+private:
+	u16 m_width; // in tiles
+	t_entry_list   m_entries;
+	u8  m_outer_extension; // by how many tiles an obstacle may reach out of the layer
+	u8  m_fill_factor;                // in percent
+};
+
+#endif

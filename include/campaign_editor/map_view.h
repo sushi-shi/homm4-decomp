@@ -9,6 +9,7 @@
 #include "adv_map_point.h"
 #include "dialogs/Canvas.h"
 #include "map_renderer.h"
+#include "editor_adv_object.h"
 #include "mini_map_renderer.h"
 
 class t_editor_adventure_map;
@@ -50,6 +51,14 @@ namespace editor
 		void set_level(i32 level);
 		void select(i32 id);
 		void show_object(i32 id);
+		t_level_map_point_2d paste_position() const;
+		void hold_object(std::unique_ptr<t_editor_adv_object> object, i32 from = -1);
+		void drag_object(dialogs::Point point);
+		void cancel_drag();
+		bool holding() const { return bool(m_held); }
+		bool drop_allowed() const { return m_drop.has_value(); }
+		t_level_map_point_2d drop_position() const { return *m_drop; }
+		std::unique_ptr<t_editor_adv_object> take_held();
 		i32 selected() const { return m_selection; }
 		i32 level() const { return m_level; }
 		void set_brush(i32 side);
@@ -70,7 +79,7 @@ namespace editor
 		std::function<void()> indicate;
 		std::function<void(u32)> press_left;
 		std::function<void()> drag;
-		std::function<void()> release_left;
+		std::function<void(bool)> release_left;
 		std::function<void()> inspect;
 		t_overview* overview = nullptr;
 
@@ -102,6 +111,11 @@ namespace editor
 		i32 m_brush_side = 0;
 		std::optional<t_level_map_point_2d> m_brush;
 		t_screen_point m_position;
+		std::unique_ptr<t_editor_adv_object> m_held;
+		t_screen_point m_drag_offset;
+		std::optional<t_level_map_point_2d> m_drop;
+		std::unique_ptr<t_memory_bitmap<u16>> m_preview;
+		bool m_releasing = false;
 		std::optional<t_screen_point> m_pan_origin;
 	};
 }

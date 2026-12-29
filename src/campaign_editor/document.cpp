@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "campaign_io.h"
+#include "translation.h"
 
 namespace
 {
@@ -172,4 +173,31 @@ void editor::t_document::redo()
 		m_present = std::move(m_future.back());
 		m_future.pop_back();
 	}
+}
+
+void editor::t_document::export_text(std::string const& path) const
+{
+	t_pending_file pending(path);
+	std::ofstream out(pending.path(), std::ios::binary);
+
+	if (!out)
+		throw std::runtime_error("Cannot write " + path);
+	write_translation(out, campaign());
+	out.close();
+	if (!out)
+		throw std::runtime_error("Could not finish saving " + path);
+	fs::rename(pending.path(), path);
+}
+
+void editor::t_document::import_text(std::string const& path)
+{
+	std::ifstream in(path, std::ios::binary);
+
+	if (!in)
+		throw std::runtime_error("Cannot read " + path);
+	auto changed = snapshot(campaign());
+
+	read_translation(in, *changed);
+	remember();
+	m_present.campaign = std::move(changed);
 }

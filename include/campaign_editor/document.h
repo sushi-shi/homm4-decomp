@@ -30,6 +30,8 @@ namespace editor
 		std::string const& path() const { return m_path; }
 		bool modified() const { return m_present.number != m_saved; }
 		void save(std::string const& path);
+		void export_text(std::string const& path) const;
+		void import_text(std::string const& path);
 
 		// One checkpoint before a command or a whole brush stroke.
 		void remember();

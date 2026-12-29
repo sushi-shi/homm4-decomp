@@ -2,12 +2,18 @@
 
 #include "paint.h"
 
+#include <fstream>
 #include <utility>
 
+#include "compressed_filter.h"
 #include "direction.h"
 #include "document.h"
 #include "editor_adv_object_subtype_getter.h"
-#include "editor_ownable_adv_object.h"
+#include "objects.h"
+#include "obstacle_paint_brush_list.h"
+#include "platform/file.h"
+#include "installed_expansion.h"
+#include "expansion_version.h"
 #include "editor_system_adv_object.h"
 #include "footprint.h"
 #include "map_renderer.h"
@@ -73,18 +79,7 @@ namespace
 	void remove_objects(t_editor_adventure_map& map, t_ids const& objects)
 	{
 		for (i32 id : objects)
-		{
-			auto object = map.remove_object(id);
-			auto* playable = dynamic_cast<t_editor_abstract_playable_adv_object const*>(object.get());
-
-			if (playable && playable->is_playable())
-			{
-				auto owner = playable->get_owner();
-
-				if (owner != k_player_gray && !std::as_const(map).get_player_info(owner).has_objects())
-					map.remove_player(owner);
-			}
-		}
+			editor::take_object(map, id);
 	}
 
 	void before_removal(t_editor_adventure_map const& map, t_ids const& ids)
@@ -156,6 +151,28 @@ namespace
 	{
 		auto& map = document.map();
 
+		if (auto area = std::get_if<editor::t_obstacle_area>(&paint))
+		{
+			bool changed = false;
+
+			for (auto const& point : points)
+			{
+				t_level_map_point_2d tile(point, level);
+
+				if (map.is_in_obstacle_area(tile) != area->erase)
+					continue;
+				if (first && !changed)
+				{
+					document.remember();
+					map.erase_previous_obstacle_area();
+				}
+				map.set_in_obstacle_area(tile, !area->erase);
+				changed = true;
+			}
+			if (changed)
+				editor::show_obstacle_area(map, &area->brush);
+			return changed;
+		}
 		if (std::holds_alternative<editor::t_eraser>(paint))
 		{
 			auto ids = objects_under(map, level, points);
@@ -212,6 +229,99 @@ namespace
 		t_mini_map_renderer::on_terrain_changed(map, level, changed);
 		return true;
 	}
+}
+
+bool editor::load_brushes(t_obstacle_paint_brush_list& brushes)
+{
+	if (get_installed_expansion() < k_winds_of_war)
+		return false;
+	for (auto path : { "Data/current.pbg", "Data/default.pbg" })
+	{
+		std::ifstream file(platform::file_to_read(path), std::ios::binary);
+
+		if (!file)
+			continue;
+		t_adv_object_type_change_set accepted;
+		t_inflate_filter input(*file.rdbuf(), 3);
+		t_obstacle_paint_brush_list available;
+
+		if (available.read(input, k_adv_object_source_brush, accepted) && available.size() > 0)
+		{
+			brushes.swap(available);
+			return true;
+		}
+	}
+	return false;
+}
+
+void editor::show_obstacle_area(t_editor_adventure_map const& map, t_obstacle_paint_brush const* brush)
+{
+	if (brush && map.has_obstacle_area())
+	{
+		auto layers = brush->create_layer_map(map, true);
+
+		if (layers.get())
+		{
+			t_map_renderer::set_obstacle_brush_layer_map(map, *layers);
+			return;
+		}
+	}
+	t_map_renderer::clear_obstacle_brush_layer_map(map);
+}
+
+void editor::clear_obstacle_areas(t_document& document)
+{
+	auto& campaign = document.campaign();
+	bool saved = false;
+
+	for (i32 i = 0; i < campaign.get_map_count(); ++i)
+	{
+		auto& map = campaign.get_map(campaign.get_map_id(i));
+
+		if (!map.has_obstacle_area())
+			continue;
+		if (!saved)
+		{
+			document.remember();
+			saved = true;
+		}
+		map.erase_obstacle_area();
+		show_obstacle_area(map, nullptr);
+	}
+}
+
+bool editor::fill_area(t_document& document, t_obstacle_paint_brush const& brush, t_player_color player)
+{
+	auto& map = document.map();
+
+	if (!map.has_obstacle_area() && !map.has_previous_obstacle_area())
+		return false;
+	document.remember();
+	if (map.has_obstacle_area())
+	{
+		map.keep_obstacle_area();
+		show_obstacle_area(map, nullptr);
+	}
+	else
+	{
+		// A second fill replaces only the objects left by the last brush.
+		t_ids old(map.get_recorded_obstacles());
+
+		if (!old.empty())
+		{
+			map.record_obstacles(t_ids{});
+			erase(map, old);
+		}
+	}
+	t_ids ids;
+	std::vector<t_tiles> tiles;
+	std::map<i32, i32> heights;
+	bool filled = brush.paint(player, map, ids, tiles, heights);
+
+	t_map_renderer::on_multiple_adv_objects_placed(map, ids, tiles, heights);
+	for (i32 id : ids)
+		t_mini_map_renderer::on_adv_object_placed(map, id);
+	return filled;
 }
 
 bool editor::is_system_object(t_editor_adventure_map const& map, i32 id)

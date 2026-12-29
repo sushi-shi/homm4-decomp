@@ -2055,7 +2055,7 @@ void t_adventure_ai::calculate_land_coverage()
 				if (tile.is_blocked(point.on_bridge))
 					continue;
 				count++;
-				if (get_terrain_cost(tile.get_terrain()) > 100)
+				if (get_terrain_cost(tile.get_terrain()) > k_basic_terrain_cost)
 					rough_count += 1;
 				if (m_map.is_land(point))
 					land_count += 1;
@@ -2930,7 +2930,7 @@ bool t_adventure_ai::choose_alternate_destination(t_adv_map_point& destination, 
 {
 	std::vector<t_adv_map_point> destinations;
 
-	find_potential_destinations(destinations, std::_cpp_min(m_army->get_movement(), 600), true);
+	find_potential_destinations(destinations, std::_cpp_min(m_army->get_movement(), 6 * k_basic_terrain_cost), true);
 	if (m_army_data->is_sleeping())
 		return false;
 

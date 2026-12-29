@@ -1454,7 +1454,7 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 		}
 		else if (stat == k_stat_adventure_movement)
 		{
-			dialog->add_movement(amount / 100);
+			dialog->add_movement(amount / k_basic_terrain_cost);
 			get_dialog_sound(k_dialog_sound_stables)->play(get_sound_volume());
 		}
 		else

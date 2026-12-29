@@ -3930,8 +3930,8 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
 			attacker_first = true;
 			target_first = false;
 		}
-		// One step costs 100, so the attacker stood beside the target already.
-		if (!attacker_first && distance < 4)
+		// The attacker stood beside the target already.
+		if (!attacker_first && distance < k_first_strike_distance)
 			target_first = false;
 	}
 	get_melee_exchange_effect(target, distance, result, angle, position, retaliates, attacker_first, target_first);
@@ -4379,8 +4379,8 @@ double t_combat_creature::get_ai_move_value(int movement) const
 	int old_turns = (distance + turn_movement - 1) / turn_movement;
 
 	turn_movement += movement;
-	if (turn_movement < 100)
-		turn_movement = 100;
+	if (turn_movement < k_step_cost)
+		turn_movement = k_step_cost;
 
 	int new_turns = (distance + turn_movement - 1) / turn_movement;
 

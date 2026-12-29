@@ -298,7 +298,7 @@ int get_terrain_cost(t_terrain_type terrain)
 		int i;
 
 		for (i = 0; i < k_terrain_count; i++)
-			s_costs[i] = 100;
+			s_costs[i] = k_basic_terrain_cost;
 		s_costs_initialized = true;
 		for (i = 0; i < k_terrain_cost_count; i++)
 			s_costs[k_terrain_costs[i].terrain] = k_terrain_costs[i].cost;

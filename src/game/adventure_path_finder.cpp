@@ -36,7 +36,10 @@ struct t_path_step
 
 static int const k_enemy_penalty = std::numeric_limits<int>::max(); // for the first cell in the reach of an enemy
 
-// How long a detour is as bad as a barrier of 1 and as a danger of 1; a cell of a dirt road is 100.
+static int const k_good_road_cost = 75; // of a step on any road but one of dirt, and on a bridge
+
+// How long a detour is as bad as a barrier of 1 and as a danger of 1; a cell of a dirt road
+// is k_basic_terrain_cost.
 static float const          k_barrier_weight = 10.0f;
 static float const          k_danger_weight = 1500.0f;
 static unsigned short const k_path_data_version = 0;
@@ -639,9 +642,9 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			if (!check_water(step))
 				continue;
 			if (step.to.on_bridge)
-				step.to.move_cost = 75;
+				step.to.move_cost = k_good_road_cost;
 			else if (at_sea)
-				step.to.move_cost = 100;
+				step.to.move_cost = k_basic_terrain_cost;
 			else
 			{
 				step.to.move_cost = terrain_costs[step.tile->get_terrain()];
@@ -649,9 +652,9 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 				if (tile.get_road_type() != k_road_none && step.tile->get_road_type() != k_road_none)
 				{
 					if (step.tile->get_road_type() == k_road_dirt)
-						step.to.move_cost = 100;
+						step.to.move_cost = k_basic_terrain_cost;
 					else
-						step.to.move_cost = 75;
+						step.to.move_cost = k_good_road_cost;
 				}
 			}
 			if (step.direction & 1) // over a corner of the cell

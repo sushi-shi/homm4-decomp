@@ -62,7 +62,7 @@ void t_adv_move_booster::show_dialog(t_army* army, int amount, int days, t_level
 
 	if (has_effect)
 	{
-		dialog->add_movement(amount / 100);
+		dialog->add_movement(amount / k_basic_terrain_cost);
 		dialog->set_text(get_text("initial"));
 	}
 	else

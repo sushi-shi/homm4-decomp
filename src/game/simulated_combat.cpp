@@ -14,6 +14,7 @@
 #include "can_cast.h"
 #include "combat_action_message.h"
 #include "combat_creature.h"
+#include "combat_path.h"
 #include "combat_start_position.h"
 #include "creature.h"
 #include "creature_traits.h"
@@ -681,7 +682,7 @@ bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 	{
 		if (distance > 0)
 		{
-			int movement = creature.get_combat_movement() / 100;
+			int movement = creature.get_combat_movement() / k_step_cost;
 
 			if (movement > distance)
 				movement = distance;

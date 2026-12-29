@@ -2561,11 +2561,11 @@ int t_hero::get_army_move_cost(t_terrain_type terrain) const
 {
 	int result = t_stack_with_backpack::get_army_move_cost(terrain);
 
-	if (result > 100 && !is_dead())
+	if (result > k_basic_terrain_cost && !is_dead())
 	{
 		result -= k_pathfinding_cost_reduction[m_skills[k_skill_pathfinding] + 1];
-		if (result < 100 || has_terrain_mastery(terrain) || has_terrain_artifact(*this, terrain))
-			result = 100;
+		if (result < k_basic_terrain_cost || has_terrain_mastery(terrain) || has_terrain_artifact(*this, terrain))
+			result = k_basic_terrain_cost;
 	}
 	return result;
 }

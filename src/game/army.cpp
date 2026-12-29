@@ -1888,7 +1888,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 				float larger_value = std::_cpp_max(own_value, army_value);
 				float ratio = value / larger_value;
 
-				if (move_cost > 500 || ratio < 0.2f)
+				if (move_cost > 5 * k_basic_terrain_cost || ratio < 0.2f)
 				{
 					if (ai.moving_last_army())
 						value *= 0.05f;

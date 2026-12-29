@@ -3477,8 +3477,8 @@ void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
 		strikes_first = true;
 		target_strikes_first = false;
 	}
-	// The first strike of the target counts only if the attacker has walked: a step costs 100.
-	if (!strikes_first && m_distance < 4)
+	// The first strike of the target counts only if the attacker has walked.
+	if (!strikes_first && m_distance < k_first_strike_distance)
 		target_strikes_first = false;
 
 	t_combat_creature& target_creature = dynamic_cast<t_combat_creature&>(*m_target);

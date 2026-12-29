@@ -10,6 +10,7 @@
 #include "artifact_effect_type.h"
 #include "bitmap_layer.h"
 #include "combat_actor_model_cache.h"
+#include "combat_path.h"
 #include "creature_array.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
@@ -254,11 +255,11 @@ int t_creature::get_move_cost(t_terrain_type terrain) const
 {
 	int result = t_creature_stack::get_move_cost(terrain);
 
-	if (is_native_terrain(terrain) && result > 100)
+	if (is_native_terrain(terrain) && result > k_basic_terrain_cost)
 	{
 		result -= 50;
-		if (result < 100)
-			result = 100;
+		if (result < k_basic_terrain_cost)
+			result = k_basic_terrain_cost;
 	}
 	return result;
 }
@@ -277,7 +278,7 @@ bool t_creature::is_active() const
 VA(0x0063da80, 0x1c)
 int t_creature::get_combat_movement() const
 {
-	return get_traits().combat_movement * 100;
+	return get_traits().combat_movement * k_step_cost;
 }
 
 VA(0x0063daa0, 0x11a)

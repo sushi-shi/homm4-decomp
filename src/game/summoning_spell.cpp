@@ -253,7 +253,7 @@ double get_summoning_value(t_combat_creature const& caster, t_combat_creature co
 	double                           value = (creature->get_attacks(false) + 1) * damage * creature->get_offense(false) * 0.5;
 	int                              nearest = get_closest_enemy(*creature, target.get_cell_position());
 	int                              movement = creature->get_combat_movement();
-	int                              turns = (nearest * 100 + movement - 1) / movement;
+	int                              turns = (nearest * k_step_cost + movement - 1) / movement;
 
 	if (turns > 1)
 		value /= turns;

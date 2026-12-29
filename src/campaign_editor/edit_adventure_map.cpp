@@ -2716,13 +2716,13 @@ namespace
 		t_bool_array const& allowed_heroes = m_map.get_allowed_heroes();
 		t_default_hero_list hero_list;
 
-		for (int hero_class = 0; hero_class < k_hero_class_basic_count; hero_class++)
+		for (t_hero_class hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
 		{
 			bool is_male = false;
 
 			do
 			{
-				std::vector<t_default_hero>           heroes = hero_list.get_unused(static_cast<t_hero_class>(hero_class), is_male);
+				std::vector<t_default_hero>           heroes = hero_list.get_unused(hero_class, is_male);
 				std::vector<t_default_hero>::iterator hero;
 
 				for (hero = heroes.begin(); hero != heroes.end(); hero++)

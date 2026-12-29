@@ -76,9 +76,12 @@ homm4 --image editor status functions --unit listbox_with_delete_handler
 
 <!-- editor-match-score:start -->
 
-The [editor ledger](config/match_baseline.editor.tsv) records the last
-checkpoint. [Individual comparisons](docs/todos/editor.md) also cover
-functions recovered since then.
+[Last checkpoint](config/match_baseline.editor.tsv) for 2,348,616 bytes of code.
+
+| Score                   | Functions exact | Weighted by size |
+| :---------------------- | --------------: | ---------------: |
+| Per-function best (MAX) | 14,284 / 14,301 |           99.97% |
+| Last build (CUR)        | 14,283 / 14,301 |           99.97% |
 
 <!-- editor-match-score:end -->
 

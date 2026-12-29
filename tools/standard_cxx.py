@@ -14,7 +14,7 @@ game's source", says why each rule is there.
   std::_cpp_min, _cpp_max  ->  std::min, std::max
   stricmp(...)             ->  platform::stricmp(...), and so strnicmp, memicmp, _vsnprintf,
                                with platform/runtime.h
-  std::auto_ptr<t_x>       ->  std::unique_ptr<t_x>, and std::auto_ptr<t_x>(0) -> std::unique_ptr<t_x>()
+  std::auto_ptr<t_x>       ->  std::unique_ptr<t_x>, and std::auto_ptr<t_x>(NULL) or (0) -> std::unique_ptr<t_x>()
 
 Then it names the integers by size (int -> i32, unsigned long -> u32 ...) with the engine's
 tools/fixed_ints.py, so that a file is converted in the same way on both branches.
@@ -72,7 +72,7 @@ def previous_code(tokens, index: int) -> int:
 
 
 def null_arguments(tokens) -> set[int]:
-    """The 0 of every std::auto_ptr<...>(0). std::unique_ptr<...>(0) could mean a pointer or nullptr."""
+    """The NULL or 0 of every std::auto_ptr<...>(NULL). In std::unique_ptr<...>(NULL) it could mean a pointer or nullptr."""
     found = set()
     for index, (kind, value) in enumerate(tokens):
         if value != "auto_ptr":
@@ -89,7 +89,7 @@ def null_arguments(tokens) -> set[int]:
         first = next_code(tokens, position)
         second = next_code(tokens, first)
         third = next_code(tokens, second)
-        if third < len(tokens) and [tokens[i][1] for i in (first, second, third)] == ["(", "0", ")"]:
+        if third < len(tokens) and tokens[first][1] == "(" and tokens[second][1] in ("NULL", "0") and tokens[third][1] == ")":
             found.add(second)
     return found
 

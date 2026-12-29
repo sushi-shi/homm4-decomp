@@ -482,7 +482,7 @@ touch many files. `convert` can run again and then changes nothing;
 | `enum t_x` | `enum t_x : i32` | All enums of Visual C++ 6.0 are `int`. Without the type Clang makes an enum without negative values `unsigned int`: it cannot be declared before it is defined (41 places do), a bit-field of it is unsigned, and a -1 kept in it becomes 4294967295 on the way into a 64-bit integer or a `double`. In a file it has four bytes either way. |
 | `std::_cpp_min`, `std::_cpp_max` | `std::min`, `std::max` | names of the old library |
 | `stricmp`, `strnicmp`, `memicmp`, `_vsnprintf` | `platform::stricmp` ... | The Microsoft runtime's functions, with the same results (`platform/runtime.h`). |
-| `std::auto_ptr<t_x>`, `std::auto_ptr<t_x>(0)` | `std::unique_ptr<t_x>`, `std::unique_ptr<t_x>()` | libc++ has no `auto_ptr` in C++20. One place hands such a pointer on and says `std::move`. |
+| `std::auto_ptr<t_x>`, `std::auto_ptr<t_x>(NULL)` | `std::unique_ptr<t_x>`, `std::unique_ptr<t_x>()` | libc++ has no `auto_ptr` in C++20. One place hands such a pointer on and says `std::move`. |
 
 The integers have the names of their size (`int` is `i32`, `unsigned
 short` `u16`, `long` `i32`; [Integer types](integer-types.md)). That is

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Spell the built-in integer types as i8 ... u64 (include/game/fixed_ints.h).
 
-    fixed_ints.py convert [PATH...]   rewrite files (default: include/game src/game tests)
+    fixed_ints.py convert [PATH...]   rewrite files (default: the folders of the game and of the campaign editor, and tests)
     fixed_ints.py check [PATH...]     list the files convert would change
     fixed_ints.py merge REF           merge a branch that has the original types
 
@@ -18,12 +18,14 @@ import tempfile
 from pathlib import Path
 
 HEADER = "fixed_ints.h"
-# The game's own code. vendor/ and include/smrtheap.h keep the types of their makers.
-FOLDERS = ("include/game", "src/game", "tests")
+# The code of both programs. The campaign editor compiles many files of the game, so it has the game's names, too.
+# vendor/ and the headers right in include/ keep the types of their makers.
+FOLDERS = ("include/game", "src/game", "include/campaign_editor", "src/campaign_editor", "tests")
 SUFFIXES = (".h", ".cpp", ".c", ".inl")
 
-# clang_vc6.cpp supplies names that the compiler and the C library fix.
-SKIPPED = {HEADER, "clang_vc6.cpp"}
+# clang_vc6.cpp supplies names that the compiler and the C library fix. objective_toolkit.h describes a library that
+# the campaign editor gets compiled: the types are a part of the names that the linker looks for.
+SKIPPED = {HEADER, "clang_vc6.cpp", "objective_toolkit.h"}
 
 # The words of each type in sorted order. Plain `char` holds text and stays,
 # and so does `long double`.

@@ -54,9 +54,11 @@ BOOL t_artifact_list_dialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 	fill_list();
-	return true;
+	return TRUE;
 }
 
+// Retail bug: adding the first artifact selects it but leaves Remove disabled.
+// The list sends a selection change only when the user selects an item.
 VA(0x00452270, 0x184)
 void t_artifact_list_dialog::on_new_clicked()
 {
@@ -68,7 +70,7 @@ void t_artifact_list_dialog::on_new_clicked()
 	try
 	{
 		m_artifact_list.SetCurSel(insert_item(m_artifact_list, artifact->get_name(), 0));
-		m_remove_all_button.EnableWindow(true);
+		m_remove_all_button.EnableWindow();
 	}
 	catch (...)
 	{
@@ -92,8 +94,8 @@ void t_artifact_list_dialog::on_remove_clicked()
 	}
 	else
 	{
-		m_remove_button.EnableWindow(false);
-		m_remove_all_button.EnableWindow(false);
+		m_remove_button.EnableWindow(FALSE);
+		m_remove_all_button.EnableWindow(FALSE);
 	}
 }
 
@@ -102,8 +104,8 @@ void t_artifact_list_dialog::on_remove_all_clicked()
 {
 	m_artifact_list.ResetContent();
 	m_artifacts.clear();
-	m_remove_button.EnableWindow(false);
-	m_remove_all_button.EnableWindow(false);
+	m_remove_button.EnableWindow(FALSE);
+	m_remove_all_button.EnableWindow(FALSE);
 }
 
 VA(0x00452670, 0x2f)
@@ -131,6 +133,6 @@ void t_artifact_list_dialog::fill_list()
 
 	for (artifact = m_artifacts.begin(); artifact != end; ++artifact)
 		insert_item(m_artifact_list, (*artifact)->get_name(), 0);
-	m_remove_button.EnableWindow(false);
+	m_remove_button.EnableWindow(FALSE);
 	m_remove_all_button.EnableWindow(m_artifacts.size() != 0);
 }

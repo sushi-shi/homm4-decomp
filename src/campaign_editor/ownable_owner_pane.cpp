@@ -7,19 +7,25 @@
 #include "constructor_failure.h"
 #include "dialog_template_data.h"
 #include "edit_adv_object_context.h"
+#include "enum_operators.h"
 #include "replace_keywords.h"
 #include "resource.h"
 
 namespace
 {
-	int const k_player_button_ids[k_max_players] = { IDC_OWNER_RED, IDC_OWNER_BLUE, IDC_OWNER_GREEN, IDC_OWNER_ORANGE, IDC_OWNER_PURPLE, IDC_OWNER_TEAL };
+	int const k_player_button_ids[k_max_players] = {
+		IDC_OWNER_RED, IDC_OWNER_BLUE, IDC_OWNER_GREEN, IDC_OWNER_ORANGE, IDC_OWNER_PURPLE, IDC_OWNER_TEAL
+	};
 	// Evidence: an empty text of its own behind the numbers of the buttons, not the one that all
 	// objects share. The name is ours.
 	char const k_missing_button_message[] = "";
 
 	// The buttons stand in the order of the players, behind the one for no player.
 	//
-	// Chosen for the match, not proven: the two functions, and the variable of the first.
+	// Chosen for the match, not proven: the two conversions and the local in get_button.
+	//
+	// Evidence: 0x00615ac0 keeps the button number in eax until both paths meet.
+	// Returning the expression directly stores zero in the DDX variable immediately.
 	inline int get_button(t_player_color player)
 	{
 		int button;
@@ -50,16 +56,16 @@ t_ownable_owner_pane::t_ownable_owner_pane(CWnd* parent, t_player_color& owner, 
 	t_vector_set<char> mnemonics;
 
 	get_mnemonics(data).swap(mnemonics);
-	for (int i = 0; i < k_max_players; i++)
+	for (t_player_color player = k_player_red; player < k_max_players; enum_incr(player))
 	{
-		int item = t_dialog_template_data::find_item(data, k_player_button_ids[i]);
+		int item = t_dialog_template_data::find_item(data, k_player_button_ids[player]);
 
 		if (item == -1)
 			throw std::runtime_error(k_missing_button_message);
 
 		std::string text;
 
-		capitalize(get_player_color_name(static_cast<t_player_color>(i))).swap(text);
+		capitalize(get_player_color_name(player)).swap(text);
 		add_mnemonic(text, mnemonics).swap(text);
 		replace_keywords(k_player_name_fmt_str, "%color", text).swap(text);
 		data.set_item_text(item, text);
@@ -92,13 +98,13 @@ BOOL t_ownable_owner_pane::OnInitDialog()
 	CDialog::OnInitDialog();
 	if (!m_context.has_players())
 	{
-		m_no_player_button.EnableWindow(false);
-		m_red_button.EnableWindow(false);
-		m_blue_button.EnableWindow(false);
-		m_green_button.EnableWindow(false);
-		m_orange_button.EnableWindow(false);
-		m_purple_button.EnableWindow(false);
-		m_teal_button.EnableWindow(false);
+		m_no_player_button.EnableWindow(FALSE);
+		m_red_button.EnableWindow(FALSE);
+		m_blue_button.EnableWindow(FALSE);
+		m_green_button.EnableWindow(FALSE);
+		m_orange_button.EnableWindow(FALSE);
+		m_purple_button.EnableWindow(FALSE);
+		m_teal_button.EnableWindow(FALSE);
 	}
-	return true;
+	return TRUE;
 }

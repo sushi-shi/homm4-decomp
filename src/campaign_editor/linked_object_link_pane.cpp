@@ -6,6 +6,7 @@
 #include "dialog_template_data.h"
 #include "edit_adv_object_context.h"
 #include "editor_linked_object.h"
+#include "enum_operators.h"
 #include "resource.h"
 
 BEGIN_MESSAGE_MAP(t_linked_object_link_pane, CDialog)
@@ -42,13 +43,12 @@ BOOL t_linked_object_link_pane::OnInitDialog()
 
 	t_random_object_link_type link_type = m_object.get_link_type();
 	t_editor_name_set const&  towns = m_context.get_town_names();
-	int                       i;
 
 	if (towns.empty())
 	{
 		if (link_type == k_link_town)
 			link_type = k_link_none;
-		m_town_button.EnableWindow(false);
+		m_town_button.EnableWindow(FALSE);
 	}
 	else
 	{
@@ -57,13 +57,13 @@ BOOL t_linked_object_link_pane::OnInitDialog()
 		if (m_town_box.SelectString(-1, m_object.get_linked_town_name().c_str()) == CB_ERR)
 			m_town_box.SetCurSel(0);
 	}
-	for (i = 0; i < k_max_players; i++)
+	for (t_player_color player = k_player_red; player < k_max_players; enum_incr(player))
 	{
-		std::string name = get_player_color_name(static_cast<t_player_color>(i));
+		std::string name = get_player_color_name(player);
 		int         index = m_player_box.AddString(name.c_str());
 
-		m_player_box.SetItemData(index, i);
-		if (i == m_object.get_linked_player())
+		m_player_box.SetItemData(index, player);
+		if (player == m_object.get_linked_player())
 			m_player_box.SetCurSel(index);
 	}
 	if (m_object.get_linked_player() == k_player_gray)
@@ -72,22 +72,22 @@ BOOL t_linked_object_link_pane::OnInitDialog()
 	switch (link_type)
 	{
 		case k_link_town:
-			m_town_button.SetCheck(1);
-			m_player_box.EnableWindow(false);
-			m_town_box.EnableWindow(true);
+			m_town_button.SetCheck(BST_CHECKED);
+			m_player_box.EnableWindow(FALSE);
+			m_town_box.EnableWindow();
 			break;
 		case k_link_player:
-			m_player_button.SetCheck(1);
-			m_player_box.EnableWindow(true);
-			m_town_box.EnableWindow(false);
+			m_player_button.SetCheck(BST_CHECKED);
+			m_player_box.EnableWindow();
+			m_town_box.EnableWindow(FALSE);
 			break;
 		case k_link_none:
-			m_none_button.SetCheck(1);
-			m_player_box.EnableWindow(false);
-			m_town_box.EnableWindow(false);
+			m_none_button.SetCheck(BST_CHECKED);
+			m_player_box.EnableWindow(FALSE);
+			m_town_box.EnableWindow(FALSE);
 			break;
 	}
-	return false;
+	return FALSE;
 }
 
 VA(0x005caca0, 0x20d)
@@ -95,7 +95,7 @@ bool t_linked_object_link_pane::apply()
 {
 	bool changed = false;
 
-	if (m_town_button.GetCheck())
+	if (m_town_button.GetCheck() != BST_UNCHECKED)
 	{
 		if (m_object.get_link_type() != k_link_town)
 			changed = true;
@@ -112,7 +112,7 @@ bool t_linked_object_link_pane::apply()
 			changed = true;
 		m_object.set_linked_town_name(static_cast<char const*>(name));
 	}
-	else if (m_player_button.GetCheck())
+	else if (m_player_button.GetCheck() != BST_UNCHECKED)
 	{
 		if (m_object.get_link_type() != k_link_player)
 			changed = true;
@@ -140,39 +140,39 @@ bool t_linked_object_link_pane::apply()
 VA(0x005caeb0, 0x39)
 void t_linked_object_link_pane::on_link_none_clicked()
 {
-	if (m_none_button.GetCheck())
+	if (m_none_button.GetCheck() != BST_UNCHECKED)
 	{
-		m_player_box.EnableWindow(false);
-		m_town_box.EnableWindow(false);
+		m_player_box.EnableWindow(FALSE);
+		m_town_box.EnableWindow(FALSE);
 	}
 }
 
 VA(0x005caef0, 0x39)
 void t_linked_object_link_pane::on_link_player_clicked()
 {
-	if (m_player_button.GetCheck())
+	if (m_player_button.GetCheck() != BST_UNCHECKED)
 	{
-		m_player_box.EnableWindow(true);
-		m_town_box.EnableWindow(false);
+		m_player_box.EnableWindow();
+		m_town_box.EnableWindow(FALSE);
 	}
 }
 
 VA(0x005caf30, 0x39)
 void t_linked_object_link_pane::on_link_town_clicked()
 {
-	if (m_town_button.GetCheck())
+	if (m_town_button.GetCheck() != BST_UNCHECKED)
 	{
-		m_player_box.EnableWindow(false);
-		m_town_box.EnableWindow(true);
+		m_player_box.EnableWindow(FALSE);
+		m_town_box.EnableWindow();
 	}
 }
 
 VA(0x005caf70, 0x59)
 void t_linked_object_link_pane::OnSetFocus(CWnd* old_window)
 {
-	if (m_none_button.GetCheck())
+	if (m_none_button.GetCheck() != BST_UNCHECKED)
 		m_none_button.SetFocus();
-	else if (m_town_button.GetCheck())
+	else if (m_town_button.GetCheck() != BST_UNCHECKED)
 		m_town_button.SetFocus();
 	else
 		m_player_button.SetFocus();

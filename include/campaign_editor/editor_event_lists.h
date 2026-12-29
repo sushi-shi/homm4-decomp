@@ -44,6 +44,8 @@ void export_events(std::ostream& stream, t_events const& events)
 		event->export_text(stream);
 }
 
+// Evidence: with the iterator declared in the loop a copy costs 3 more, and import_text of the towns
+// (0x005b8c80), which has four of them, calls string::_Tidy in its handler.
 template <class t_events>
 void import_events(std::istream& stream, t_events& events)
 {

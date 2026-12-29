@@ -24,7 +24,14 @@
 #include "streambuf_operators.h"
 #include "terrain_type.h"
 
+// The versions of a stack in a saved game, for creatures and heroes alike, by what came with them.
+// hero.cpp has those of a hero.
+int const k_version_with_timed_bonuses = 6;
+int const k_version_with_more_bonuses = 7; // before, only the first ones of t_stat_type
+int const k_version_with_active_spells = 13;
+int const k_version_with_exact_movement = 18; // before, a whole number
 int const k_version = 23;
+int const k_old_bonus_count = 8; // before k_version_with_more_bonuses
 
 struct t_terrain_mastery
 {
@@ -978,14 +985,14 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, int& version)
 	version = get<unsigned short>(stream);
 	if (version > k_version)
 		return false;
-	if (version >= 7)
+	if (version >= k_version_with_more_bonuses)
 		::read(stream, m_bonuses, sizeof(m_bonuses));
 	else
 	{
 		memset(m_bonuses, 0, sizeof(m_bonuses));
-		::read(stream, m_bonuses, 8 * sizeof(int));
+		::read(stream, m_bonuses, k_old_bonus_count * sizeof(int));
 	}
-	if (version < 18)
+	if (version < k_version_with_exact_movement)
 		set_raw_adventure_movement(get<int>(stream));
 	else
 		set_raw_adventure_movement(get<float>(stream));
@@ -1001,7 +1008,7 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, int& version)
 		m_temporary_bonuses.push_back(bonus);
 	}
 	m_timed_bonuses.clear();
-	if (version >= 6)
+	if (version >= k_version_with_timed_bonuses)
 	{
 		t_timed_bonus timed_bonus;
 
@@ -1022,7 +1029,7 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, int& version)
 		if (!m_backpack.back().read(stream))
 			return false;
 	}
-	if (version >= 13 && !::read(stream, m_active_spells))
+	if (version >= k_version_with_active_spells && !::read(stream, m_active_spells))
 		return false;
 	return true;
 }

@@ -14,6 +14,7 @@
 #include "editor_creature_stack.h"
 #include "editor_hero.h"
 #include "hero_class_properties.h"
+#include "map_version.h"
 #include "streambuf_operators.h"
 #include "string_import_export.h"
 #include "string_insensitive_compare.h"
@@ -21,7 +22,7 @@
 
 namespace
 {
-	int const k_version = 9;
+	int const k_version = k_army_map_version_with_start_creatures;
 
 	class t_stack_model_name_getter : private t_editor_army_stack_visitor
 	{

@@ -136,30 +136,30 @@ namespace
 	VA(0x004cab00, 0x30)
 	int get_tile_version_from_map_version(int version)
 	{
-		if (version >= 26)
-			return 4;
-		if (version >= 19)
-			return 3;
-		if (version >= 8)
-			return 2;
-		if (version >= 6)
-			return 1;
-		return 0;
+		if (version >= k_map_version_with_anti_stealth)
+			return k_tile_version_with_anti_stealth;
+		if (version >= k_map_version_with_tile_visibility)
+			return k_tile_version_with_visibility;
+		if (version >= k_map_version_with_new_terrain_types)
+			return k_tile_version_with_new_terrain_types;
+		if (version >= k_map_version_with_rock_terrain)
+			return k_tile_version_with_rock_terrain;
+		return k_original_tile_version;
 	}
 
 	// Evidence: the debug map has the name; the only caller has it inline, so the
 	// linker dropped its own copy.
 	int get_tile_version_from_saved_game_version(int version)
 	{
-		if (version >= 36)
-			return 4;
-		if (version >= 14)
-			return 3;
-		if (version >= 3)
-			return 2;
-		if (version >= 2)
-			return 1;
-		return 0;
+		if (version >= k_saved_game_version_with_anti_stealth)
+			return k_tile_version_with_anti_stealth;
+		if (version >= k_saved_game_version_with_tile_visibility)
+			return k_tile_version_with_visibility;
+		if (version >= k_saved_game_version_with_new_terrain_types)
+			return k_tile_version_with_new_terrain_types;
+		if (version >= k_saved_game_version_with_rock_terrain)
+			return k_tile_version_with_rock_terrain;
+		return k_original_tile_version;
 	}
 
 	// Dead in retail (never reached): the game refuses saved games from before version 12. This is
@@ -885,7 +885,7 @@ namespace
 				t_counted_ptr<t_stationary_adventure_object> stationary_object;
 
 				stationary_object = create_adv_object(name);
-				if (version >= 14)
+				if (version >= k_map_version_with_qualified_object_type)
 				{
 					t_qualified_adv_object_type type;
 
@@ -898,17 +898,17 @@ namespace
 			}
 			else
 			{
-				if (version < 5)
+				if (version < k_map_version_with_army_data)
 				{
 					if (!read_string16(stream, name))
 						return false;
-					if (version >= 4)
+					if (version >= k_map_version_with_object_data)
 						get<unsigned short>(stream);
 					continue;
 				}
 				object = new t_army;
 			}
-			if (version >= 4 && !object->read_from_map(stream, handler))
+			if (version >= k_map_version_with_object_data && !object->read_from_map(stream, handler))
 				return false;
 			objects.push_back(t_object_position(object.get(), position));
 		}
@@ -1118,7 +1118,7 @@ bool t_adventure_map::read_continuous_events_from_map(std::streambuf& stream, t_
 VA(0x004d0200, 0x280)
 bool t_adventure_map::read_placed_events_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	if (header.version < 12)
+	if (header.version < k_map_version_with_placed_events)
 		return true;
 
 	int                   count = get<unsigned short>(stream);
@@ -1151,7 +1151,7 @@ bool t_adventure_map::read_obelisk_data_from_map(std::streambuf& stream, t_map_h
 VA(0x004d0530, 0x215)
 bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	if (header.version < 16)
+	if (header.version < k_map_version_with_player_options)
 		return true;
 
 	int count = header.player_count;
@@ -1169,7 +1169,7 @@ bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_m
 			m_players[number]->set_max_level(get<unsigned short>(stream));
 		else
 			m_players[number]->clear_max_level();
-		if (header.version < 23)
+		if (header.version < k_map_version_with_ai_importance)
 			m_players[number]->set_ai_importance(k_ai_importance_normal);
 		else
 			m_players[number]->set_ai_importance(static_cast<t_ai_importance>(get<unsigned char>(stream)));
@@ -1183,7 +1183,7 @@ bool t_adventure_map::read_allowed_artifacts_from_map(std::streambuf& stream, t_
 {
 	bool is_changed;
 
-	if (header.version < 18)
+	if (header.version < k_map_version_with_custom_lists)
 		is_changed = false;
 	else
 		is_changed = get<unsigned char>(stream) != 0;
@@ -1205,7 +1205,7 @@ bool t_adventure_map::read_allowed_heroes_from_map(std::streambuf& stream, t_map
 {
 	bool is_changed;
 
-	if (header.version < 18)
+	if (header.version < k_map_version_with_custom_lists)
 		is_changed = false;
 	else
 		is_changed = get<unsigned char>(stream) != 0;
@@ -1232,7 +1232,7 @@ bool t_adventure_map::read_allowed_skills_from_map(std::streambuf& stream, t_map
 {
 	bool is_changed;
 
-	if (header.version < 18)
+	if (header.version < k_map_version_with_custom_lists)
 		is_changed = false;
 	else
 		is_changed = get<unsigned char>(stream) != 0;
@@ -1252,7 +1252,7 @@ bool t_adventure_map::read_allowed_spells_from_map(std::streambuf& stream, t_map
 	int  spell;
 	bool is_changed;
 
-	if (header.version < 18)
+	if (header.version < k_map_version_with_custom_lists)
 		is_changed = false;
 	else
 		is_changed = get<unsigned char>(stream) != 0;
@@ -1280,7 +1280,7 @@ bool t_adventure_map::read_allowed_spells_from_map(std::streambuf& stream, t_map
 
 bool t_adventure_map::read_carryover_artifacts_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	if (header.version >= 22)
+	if (header.version >= k_map_version_with_carryover_artifacts)
 	{
 		if (!m_carry_in_artifacts.read(stream, false) || !m_carry_out_artifacts.read(stream, false))
 			return false;
@@ -1296,12 +1296,12 @@ bool t_adventure_map::read_carryover_artifacts_from_map(std::streambuf& stream, 
 VA(0x004d1080, 0x24f)
 bool t_adventure_map::read_cut_scene_info_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	if (header.version >= 24)
+	if (header.version >= k_map_version_with_cut_scenes_in_header)
 	{
 		m_prologue = header.prologue;
 		m_epilogue = header.epilogue;
 	}
-	else if (header.version >= 21)
+	else if (header.version >= k_map_version_with_cut_scenes)
 	{
 		if (get<bool>(stream) && !m_prologue.read(stream))
 			return false;
@@ -1739,7 +1739,7 @@ VA(0x004d3370, 0x275)
 bool t_adventure_map::read_defeated_heroes(std::streambuf& stream, int version)
 {
 	m_defeated_heroes.clear();
-	if (version < 39)
+	if (version < k_saved_game_version_with_defeated_heroes)
 		return true;
 
 	int count = get<unsigned short>(stream);
@@ -1814,14 +1814,14 @@ bool t_adventure_map::read_and_place_adventure_object(std::streambuf& stream, t_
 	position.row = get<unsigned long>(stream);
 	position.column = get<unsigned long>(stream);
 	position.level = get<unsigned long>(stream);
-	if (header.version >= 5)
+	if (header.version >= k_saved_game_version_with_bridges)
 		position.on_bridge = get<bool>(stream);
 	else
 		position.on_bridge = false;
 
 	int version = get<unsigned short>(stream);
 
-	if (header.version >= 21)
+	if (header.version >= k_saved_game_version_with_global_ids)
 		global_id = read_adventure_global_id(stream);
 
 	bool is_army = get<bool>(stream);
@@ -1834,7 +1834,7 @@ bool t_adventure_map::read_and_place_adventure_object(std::streambuf& stream, t_
 			return false;
 		if (!army->read(stream, version))
 			return false;
-		if (header.version >= 21)
+		if (header.version >= k_saved_game_version_with_global_ids)
 			army->set_global_id(global_id);
 		army->place(*this, position);
 	}
@@ -1844,7 +1844,7 @@ bool t_adventure_map::read_and_place_adventure_object(std::streambuf& stream, t_
 		t_qualified_adv_object_type                  type;
 
 		read_string16(stream, name);
-		if (header.version < 11)
+		if (header.version < k_saved_game_version_with_qualified_object_type)
 		{
 			saved_object = create_adv_object(name);
 			object = saved_object.get();
@@ -1867,7 +1867,7 @@ bool t_adventure_map::read_and_place_adventure_object(std::streambuf& stream, t_
 			return false;
 		if (!saved_object->read(stream, type, version))
 			return false;
-		if (header.version >= 21)
+		if (header.version >= k_saved_game_version_with_global_ids)
 			object->set_global_id(global_id);
 		object->place(*this, position);
 	}
@@ -1964,22 +1964,23 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_is_password_protected = header.is_password_protected;
 	m_current_player = get<signed char>(stream);
 	m_local_player = get<signed char>(stream);
-	if (header.version < 37)
+	if (header.version < k_saved_game_version_with_neutral_turn)
 		m_is_neutral_turn = false;
 	else
 		m_is_neutral_turn = get<signed char>(stream) != 0;
 	m_next_single_use_id = get<unsigned long>(stream);
 	m_day = get<unsigned short>(stream);
-	if (header.version >= 58)
+	if (header.version >= k_saved_game_version_with_position_choice)
 		m_can_choose_position = get<signed char>(stream) != 0;
 	else
 		m_can_choose_position = false;
-	if (header.version == 50 || header.version == 51)
+	if (header.version == k_first_saved_game_version_with_skipped_number
+	    || header.version == k_last_saved_game_version_with_skipped_number)
 		get<long>(stream);
 	read_terrain_map(stream, header.version);
 	read_heights(stream, handler);
 	mark_lava_rivers(*this);
-	if (header.version < 13)
+	if (header.version < k_saved_game_version_with_allowed_lists)
 		m_used_artifacts = get_bitset<k_artifact_type_count>(stream);
 	else if (!m_used_artifacts.read(stream, function_2_handler(handle_used_artifacts)))
 		return false;
@@ -2000,7 +2001,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		return false;
 	if (!read_shroud_transition_maps(stream, header.version))
 		return false;
-	if (header.version > 3)
+	if (header.version > k_last_saved_game_version_without_skipped_byte)
 		get<unsigned char>(stream);
 	if (!read_events(stream, header.version))
 		return false;
@@ -2057,25 +2058,26 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		get_adv_object(object_id).read_postplacement(*this);
 	if (!read_caravans(stream, header.version))
 		return false;
-	if (header.version == 21 || header.version == 22)
+	if (header.version == k_first_saved_game_version_with_states_last
+	    || header.version == k_last_saved_game_version_with_states_last)
 	{
 		if (!read_replay_events(stream, header.version))
 			return false;
 		if (!read_replay_event_state_cache(stream))
 			return false;
 	}
-	if (header.version >= 23)
+	if (header.version >= k_saved_game_version_with_states_first)
 	{
 		if (!read_replay_event_state_cache(stream))
 			return false;
 		if (!read_replay_events(stream, header.version))
 			return false;
 	}
-	if (header.version >= 24)
+	if (header.version >= k_saved_game_version_with_global_id_counter)
 		m_global_id_factory.read(stream);
 	else
 		m_global_id_factory.set_id_counter(0x80000000);
-	if (header.version >= 26 && header.version < 54)
+	if (header.version >= k_saved_game_version_with_replay_buffers && header.version < k_saved_game_version_with_player_replays)
 	{
 		// The buffers belong to the players now.
 		t_memory_buffer terrain;
@@ -2084,13 +2086,13 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		terrain.read(stream);
 		shroud.read(stream);
 	}
-	if (header.version >= 27)
+	if (header.version >= k_saved_game_version_with_event_ticks)
 		m_event_tick = get<unsigned int>(stream);
 	else
 		m_event_tick = 0;
-	if (header.version < 25)
+	if (header.version < k_saved_game_version_with_paired_gates)
 		t_adv_subterranean_gate::calculate_pairs(this);
-	if (header.version >= 34 && get<unsigned char>(stream))
+	if (header.version >= k_saved_game_version_with_combat && get<unsigned char>(stream))
 	{
 		m_saved_combat = new t_saved_combat;
 		if (!m_saved_combat->read(stream, this))
@@ -2098,7 +2100,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	}
 	else
 		m_saved_combat = NULL;
-	if (header.version < 35)
+	if (header.version < k_saved_game_version_with_standard_victory_option)
 	{
 		// Retail bug: the wrong way round. A new map has this victory while no team owns all towns.
 		// No released game that we have writes a version so old.
@@ -2114,11 +2116,11 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		m_victory_timer = get<int>(stream);
 		m_winning_team = get<int>(stream);
 	}
-	if (header.version >= 41)
+	if (header.version >= k_saved_game_version_with_obelisk_treasures)
 		m_obelisk_treasures_placed = get_bitset<k_obelisk_color_count>(stream);
-	if (header.version >= 43)
+	if (header.version >= k_saved_game_version_with_completed_obelisks)
 		m_obelisk_completed = get_bitset<k_obelisk_color_count>(stream);
-	if (header.version == 44 && is_multi_scenario())
+	if (header.version == k_saved_game_version_with_scenario_scores && is_multi_scenario())
 	{
 		int map_number = get_map_number();
 		int j;
@@ -2137,7 +2139,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 			}
 		}
 	}
-	if (header.version >= 47)
+	if (header.version >= k_saved_game_version_with_obelisk_artifacts)
 	{
 		t_obelisk_color color;
 
@@ -2148,7 +2150,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 			m_obelisk_artifact_positions[color].level = get<signed char>(stream);
 		}
 	}
-	if (header.version >= 53)
+	if (header.version >= k_saved_game_version_with_turn_time)
 	{
 		m_turn_duration = get<unsigned long>(stream);
 		m_turn_time = get<unsigned long>(stream);
@@ -4258,7 +4260,7 @@ bool t_adventure_map::write_events(std::streambuf& stream) const
 VA(0x004dce60, 0xa00)
 bool t_adventure_map::read_events(std::streambuf& stream, int version)
 {
-	if (version < 6)
+	if (version < k_saved_game_version_with_events)
 		return true;
 
 	t_timed_event_vector       timed_events;
@@ -4275,7 +4277,7 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 
 		bool success;
 
-		if (version < 8)
+		if (version < k_saved_game_version_with_separate_event_lists)
 			success = read_old_timed_event(stream, version, *event);
 		else
 			success = event->read(stream, script_version);
@@ -4285,7 +4287,7 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 		count--;
 	}
 	count = get<unsigned short>(stream);
-	if (version < 8)
+	if (version < k_saved_game_version_with_separate_event_lists)
 	{
 		// The triggerable and the continuous events stand in one list.
 		while (count > 0)
@@ -4349,7 +4351,7 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 			continuous_events.push_back(event);
 			count--;
 		}
-		if (version > 18)
+		if (version > k_last_saved_game_version_without_placed_events)
 		{
 			count = get<unsigned short>(stream);
 			m_placed_events.reserve(count);
@@ -4753,7 +4755,7 @@ bool t_adventure_map::write_deletion_marker_map(std::streambuf& stream) const
 VA(0x004decf0, 0x268)
 bool t_adventure_map::read_script_variable_maps(std::streambuf& stream, int version)
 {
-	if (version > 5)
+	if (version > k_last_saved_game_version_without_script_variables)
 	{
 		std::string name;
 
@@ -4789,7 +4791,7 @@ bool t_adventure_map::read_script_variable_maps(std::streambuf& stream, int vers
 VA(0x004def60, 0x2e3)
 bool t_adventure_map::read_deletion_marker_map(std::streambuf& stream, int version)
 {
-	if (version > 6)
+	if (version > k_last_saved_game_version_without_deletion_markers)
 	{
 		std::string name;
 
@@ -4965,7 +4967,7 @@ bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 	{
 		std::list<t_obelisk_marker>& markers = m_obelisk_markers[color];
 
-		if (version >= 9)
+		if (version >= k_saved_game_version_with_obelisk_markers)
 		{
 			int count = get<int>(stream);
 
@@ -5029,7 +5031,7 @@ void t_adventure_map::remove_shipyard(t_adv_shipyard& shipyard)
 // Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_allowed_artifacts(std::streambuf& stream, int version)
 {
-	if (version < 13)
+	if (version < k_saved_game_version_with_allowed_lists)
 	{
 		for (t_artifact_type artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
 			m_allowed_artifacts.set(artifact, !is_cut(artifact) && allowed_by_default(artifact));
@@ -5042,7 +5044,7 @@ bool t_adventure_map::read_allowed_artifacts(std::streambuf& stream, int version
 VA(0x004dfe70, 0x2f5)
 bool t_adventure_map::read_allowed_heroes(std::streambuf& stream, int version)
 {
-	if (version < 13)
+	if (version < k_saved_game_version_with_allowed_lists)
 	{
 		for (int i = 0; i < get_hero_portrait_count(); i++)
 			m_allowed_heroes[i] = hero_allowed_by_default(i);
@@ -5070,7 +5072,7 @@ bool t_adventure_map::read_allowed_heroes(std::streambuf& stream, int version)
 // Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_allowed_skills(std::streambuf& stream, int version)
 {
-	if (version < 13)
+	if (version < k_saved_game_version_with_allowed_lists)
 		m_allowed_skills.set();
 	else if (!m_allowed_skills.read(stream))
 		return false;
@@ -5080,7 +5082,7 @@ bool t_adventure_map::read_allowed_skills(std::streambuf& stream, int version)
 VA(0x004e0170, 0x31f)
 bool t_adventure_map::read_allowed_spells(std::streambuf& stream, int version)
 {
-	if (version < 13)
+	if (version < k_saved_game_version_with_allowed_lists)
 	{
 		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 			m_allowed_spells.set(spell, is_teachable(spell));
@@ -5148,7 +5150,7 @@ bool t_adventure_map::write_allowed_spells(std::streambuf& stream) const
 // Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_carryover_artifacts(std::streambuf& stream, int version)
 {
-	if (version >= 32)
+	if (version >= k_saved_game_version_with_carryover)
 	{
 		if (!m_carry_in_artifacts.read(stream, false) || !m_carry_out_artifacts.read(stream, false))
 			return false;
@@ -5170,14 +5172,14 @@ bool t_adventure_map::write_carryover_artifacts(std::streambuf& stream) const
 VA(0x004e0620, 0x324)
 bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 {
-	if (version >= 32 && get<signed char>(stream))
+	if (version >= k_saved_game_version_with_carryover && get<signed char>(stream))
 	{
 		t_counted_ptr<t_carryover_data> carry_in_data = new t_carryover_data;
 
 		if (!carry_in_data->read(stream))
 			return false;
 		m_carry_in_data = carry_in_data;
-		if (version >= 38)
+		if (version >= k_saved_game_version_with_carry_out_data)
 		{
 			t_counted_ptr<t_carryover_data> carry_out_data = new t_carryover_data;
 
@@ -5567,7 +5569,7 @@ bool t_adventure_map::write_shroud_transition_maps(std::streambuf& stream) const
 VA(0x004e1e40, 0x4fb)
 bool t_adventure_map::read_shroud_transition_maps(std::streambuf& stream, int version)
 {
-	if (version < 17)
+	if (version < k_saved_game_version_with_shroud_transitions)
 	{
 		rebuild_shroud_transitions();
 		return true;
@@ -5648,7 +5650,7 @@ bool t_adventure_map::read_terrain_map(std::streambuf& stream, int version)
 // Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_monthly_creatures(std::streambuf& stream, int version)
 {
-	if (version < 18)
+	if (version < k_saved_game_version_with_monthly_creatures)
 		choose_next_month_creature();
 	else
 	{
@@ -6081,7 +6083,7 @@ bool t_adventure_map::read_winloss_strings(std::streambuf& stream, int version)
 {
 	t_player_color color;
 
-	if (version < 16)
+	if (version < k_saved_game_version_with_conditions)
 	{
 		for (color = k_player_red; color < k_max_players; enum_incr(color))
 		{
@@ -6089,7 +6091,7 @@ bool t_adventure_map::read_winloss_strings(std::streambuf& stream, int version)
 			m_loss_condition_strings[color] = k_default_loss_condition;
 		}
 	}
-	else if (version < 46)
+	else if (version < k_saved_game_version_with_player_conditions)
 	{
 		std::string loss_condition;
 		std::string victory_condition;
@@ -6283,9 +6285,9 @@ void t_adventure_map::remove_caravan(t_counted_ptr<t_caravan> caravan)
 VA(0x004e5080, 0x273)
 bool t_adventure_map::read_caravans(std::streambuf& stream, int version)
 {
-	if (version < 20)
+	if (version < k_saved_game_version_with_caravans)
 		return true;
-	if (version < 54)
+	if (version < k_saved_game_version_with_caravan_caches)
 		m_next_caravan_id = 1;
 	else
 		m_next_caravan_id = get<unsigned long>(stream);
@@ -6308,7 +6310,7 @@ bool t_adventure_map::read_caravans(std::streambuf& stream, int version)
 			count--;
 		}
 	}
-	if (version >= 54)
+	if (version >= k_saved_game_version_with_caravan_caches)
 	{
 		if (!m_caravan_caches->read(stream))
 			return false;
@@ -6387,7 +6389,7 @@ t_ai_importance t_adventure_map::get_ai_importance_for_artifact(t_artifact_type 
 // Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int version)
 {
-	if (version < 28)
+	if (version < k_saved_game_version_with_ai_importance)
 	{
 		m_artifact_importance.clear();
 		m_parchment_importance.clear();
@@ -6399,7 +6401,7 @@ bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int versio
 
 bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	if (header.version < 23)
+	if (header.version < k_map_version_with_ai_importance)
 	{
 		m_artifact_importance.clear();
 		m_parchment_importance.clear();
@@ -6418,7 +6420,7 @@ bool t_adventure_map::write_ai_importance_maps(std::streambuf& stream) const
 // Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_cut_scene_info(std::streambuf& stream, int version)
 {
-	if (version >= 29)
+	if (version >= k_saved_game_version_with_cut_scenes)
 	{
 		if (!m_prologue.read(stream) || !m_epilogue.read(stream))
 			return false;

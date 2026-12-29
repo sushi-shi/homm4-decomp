@@ -7,6 +7,7 @@
 
 #include "difficulty.h"
 #include "external_string.h"
+#include "map_version.h"
 #include "player_color.h"
 #include "scenario_cut_scene_info.h"
 #include "town_type_set.h"

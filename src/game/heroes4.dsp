@@ -4605,6 +4605,10 @@ SOURCE=..\..\include\game\map_size.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\map_version.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\martyr.h
 # End Source File
 # Begin Source File
@@ -5126,6 +5130,10 @@ SOURCE=..\..\include\game\saved_combat.h
 # Begin Source File
 
 SOURCE=..\..\include\game\saved_game_header.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\saved_game_version.h
 # End Source File
 # Begin Source File
 

@@ -2071,7 +2071,7 @@ void t_adventure_ai::calculate_land_coverage()
 VA(0x00480cc0, 0xde)
 bool t_adventure_ai::read(std::streambuf& stream, int version)
 {
-	if (version < 15)
+	if (version < k_saved_game_version_with_ai_data)
 	{
 		calculate_land_coverage();
 		return true;

@@ -35,6 +35,7 @@
 #include "format_string.h"
 #include "hero_keyword_replacer.h"
 #include "map_rect_2d.h"
+#include "map_version.h"
 #include "material_values.h"
 #include "music.h"
 #include "network_manager.h"
@@ -86,7 +87,23 @@ public:
 
 namespace
 {
-int const k_map_version = 4;
+int const k_map_version = k_town_map_version_with_spells;
+
+// The versions of a town in a saved game, by what came with them; abstract_town.cpp has
+// those of the common part.
+int const k_version_with_creature_portal = 1;
+int const k_version_with_tavern_delay = 2;
+int const k_version_with_seminary_skills = 3;
+int const k_version_with_university_skills = 4;
+int const k_version_with_single_use_ids = 7;
+int const k_first_version_with_unused_flag = 8;
+int const k_last_version_with_unused_flag = 9;
+int const k_version_with_school_skills = 11; // of the seminary and the university in one
+int const k_version_with_prisoners = 12;
+int const k_version_with_treasury_income = 13;
+int const k_version_with_mana_vortex_delay = 14;
+int const k_version_with_finer_population = 17;
+int const k_version_with_building_delay = 18;
 int const k_version = 19;
 int const k_max_spell_level = 5;
 int const k_start_portal_experience = 350;
@@ -2487,7 +2504,7 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	if (version < 0 || version > k_map_version)
 		return false;
 	m_temp_read_from_map_data = std::auto_ptr<t_temp_read_from_map_data>(new t_temp_read_from_map_data);
-	if (version >= 4)
+	if (version >= k_town_map_version_with_spells)
 	{
 		if (!::read(stream, m_temp_read_from_map_data->required_spells)
 		    || !::read(stream, m_temp_read_from_map_data->allowed_spells)
@@ -2963,7 +2980,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	init();
 	t_abstract_town::read(stream, type, version);
 	::read(stream, m_population, sizeof(m_population));
-	if (version < 17)
+	if (version < k_version_with_finer_population)
 	{
 		// The unit was 1/256 of a creature.
 		for (i = 0; i < k_dwelling_count; i++)
@@ -2981,7 +2998,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		::read(stream, &spell, sizeof(spell));
 		m_spells.push_back(spell);
 	}
-	if (version < 1)
+	if (version < k_version_with_creature_portal)
 	{
 		m_portal_creature = k_creature_waspwort;
 		if (has(k_building_creature_portal))
@@ -2992,7 +3009,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		m_portal_creature = static_cast<t_creature_type>(get<short>(stream));
 		m_portal_experience = get<int>(stream);
 	}
-	if (version < 2)
+	if (version < k_version_with_tavern_delay)
 	{
 		m_tavern_delay = 0;
 	}
@@ -3000,13 +3017,13 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	{
 		m_tavern_delay = get<unsigned char>(stream);
 	}
-	if (version < 11)
+	if (version < k_version_with_school_skills)
 	{
 		// The seminary of Life and the university of Order each had their own skills.
 		std::vector<t_skill_type> seminary_skills;
 		bool                      has_seminary_skills;
 
-		if (version < 3)
+		if (version < k_version_with_seminary_skills)
 		{
 			has_seminary_skills = false;
 		}
@@ -3022,7 +3039,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		std::vector<t_skill_type> university_skills;
 		bool                      has_university_skills;
 
-		if (version < 4)
+		if (version < k_version_with_university_skills)
 		{
 			has_university_skills = false;
 		}
@@ -3076,7 +3093,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	assert(!has(k_building_grove) || !has(k_building_arena));
 	assert(!has(k_building_grove) || !has(k_building_academy));
 	assert(!has(k_building_arena) || !has(k_building_academy));
-	if (version < 7)
+	if (version < k_version_with_single_use_ids)
 	{
 		m_single_use_id = -1;
 		m_training_grounds_id = -1;
@@ -3088,11 +3105,11 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		if (has(k_building_training_grounds))
 			m_training_grounds_id = get<int>(stream);
 	}
-	if (version == 8 || version == 9)
+	if (version == k_first_version_with_unused_flag || version == k_last_version_with_unused_flag)
 	{
 		bool unused = get<bool>(stream); // Dead in retail (never read): only these two versions have it
 	}
-	if (version < 12)
+	if (version < k_version_with_prisoners)
 	{
 		m_prisoners.clear();
 	}
@@ -3111,7 +3128,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			m_prisoners.push_back(prisoner);
 		}
 	}
-	if (version < 13)
+	if (version < k_version_with_treasury_income)
 	{
 		m_treasury_income = 0;
 	}
@@ -3119,7 +3136,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	{
 		m_treasury_income = get<unsigned long>(stream);
 	}
-	if (version < 14)
+	if (version < k_version_with_mana_vortex_delay)
 	{
 		m_mana_vortex_delay = 0;
 	}
@@ -3127,7 +3144,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	{
 		m_mana_vortex_delay = get<unsigned char>(stream);
 	}
-	if (version < 18)
+	if (version < k_version_with_building_delay)
 	{
 		m_building_delay = 0;
 	}

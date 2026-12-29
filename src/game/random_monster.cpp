@@ -8,6 +8,7 @@
 #include "creature_stack.h"
 #include "creature_traits.h"
 #include "enum_operators.h"
+#include "map_version.h"
 #include "object_registration.h"
 #include "random.h"
 #include "random_monster_experience.h"
@@ -15,7 +16,7 @@
 
 namespace
 {
-	int const k_map_version = 4;
+	int const k_map_version = k_random_monster_map_version_with_strength;
 
 	t_object_registration<t_random_random_monster> k_registration(k_adv_object_random_random_monster);
 	t_object_registration<t_random_monster>        k_level_registration(k_adv_object_random_monster);
@@ -104,7 +105,7 @@ bool t_random_monster_base::read_from_map(std::streambuf& stream, t_progress_han
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 3 && get<signed char>(stream))
+	if (version >= k_random_monster_map_version_with_patrol && get<signed char>(stream))
 	{
 		m_patrol_type = static_cast<t_patrol_type>(get<signed char>(stream) + 1);
 		m_patrol_radius = get<signed char>(stream);
@@ -113,16 +114,16 @@ bool t_random_monster_base::read_from_map(std::streambuf& stream, t_progress_han
 		m_patrol_type = k_patrol_guard;
 	if (m_patrol_type == k_patrol_guard)
 		m_patrol_radius = 3;
-	if (version >= 2 && !m_events.read_from_map(stream, 0))
+	if (version >= k_random_monster_map_version_with_events && !m_events.read_from_map(stream, 0))
 		return false;
-	if (version >= 1)
+	if (version >= k_random_monster_map_version_with_link)
 	{
 		if (!m_linkage_data.read_from_map(stream))
 			return false;
 	}
 	else
 		m_linkage_data.reset();
-	if (version >= 4)
+	if (version >= k_random_monster_map_version_with_strength)
 	{
 		m_minimum_strength = get<unsigned long>(stream);
 		if (m_minimum_strength < 0)

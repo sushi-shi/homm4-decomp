@@ -5995,7 +5995,12 @@ t_combat_creature* t_battlefield::find_summoned_creature(t_spell spell, t_creatu
 	return NULL;
 }
 
-static int const k_battlefield_version = 6; // of the saved combat
+// The versions of a saved combat, by what came with them.
+static int const k_battlefield_version_with_cell_version = 3;
+static int const k_battlefield_version_with_magic_dampener = 4;
+static int const k_battlefield_version_with_object_version = 5;
+static int const k_battlefield_version_with_sanctuary_limits = 6;
+static int const k_battlefield_version = k_battlefield_version_with_sanctuary_limits;
 static int const k_turns_without_sanctuary = 3; // for the side whose last sanctuary has ended
 
 static bool read_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_cell>& map, int file_version)
@@ -6004,7 +6009,7 @@ static bool read_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_
 	unsigned short version;
 	int            size;
 
-	if (file_version >= 3)
+	if (file_version >= k_battlefield_version_with_cell_version)
 		version = get<unsigned short>(stream);
 	else
 		version = 0;
@@ -6088,7 +6093,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		::read(stream, m_retreat_checked, sizeof(m_retreat_checked));
 	else
 		memset(m_retreat_checked, 0, sizeof(m_retreat_checked));
-	if (version < 5)
+	if (version < k_battlefield_version_with_object_version)
 	{
 		get<long>(stream);
 		m_next_battlefield_id = 1;
@@ -6142,7 +6147,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 
 		m_castle_objects.push_back(object);
 	}
-	if (version < 4)
+	if (version < k_battlefield_version_with_magic_dampener)
 	{
 		for (i = 0; i < 2; i++)
 			m_magic_dampener_bonus[i] = m_armies[i]->get_magic_dampener_bonus();
@@ -6152,7 +6157,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		for (i = 0; i < 2; i++)
 			m_magic_dampener_bonus[i] = get<unsigned char>(stream);
 	}
-	if (version < 6)
+	if (version < k_battlefield_version_with_sanctuary_limits)
 	{
 		bool                             has_sanctuary[2];
 		t_combat_creature_list::iterator position;

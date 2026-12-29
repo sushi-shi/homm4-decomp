@@ -344,7 +344,6 @@ void t_dialog_file::read_directory(std::string const& path)
 	file_scroll(NULL, 0);
 }
 
-static int const k_oldest_version = 12;
 DATA_AT(0x00986a48)
 static int const k_current_version = 58;
 DATA_AT(0x00986a4c)
@@ -364,14 +363,14 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	if (memcmp(signature, k_signature, sizeof(signature)) != 0)
 		return false;
 	header.version = get<int>(stream);
-	if (header.version < k_oldest_version || header.version > k_current_version)
+	if (header.version < k_oldest_saved_game_version || header.version > k_current_version)
 		return false;
-	if (header.version >= 57)
+	if (header.version >= k_saved_game_version_with_expansion)
 		header.expansion = get<int>(stream);
 	else
 		header.expansion = 0;
 	header.random_seed = get<int>(stream);
-	if (header.version >= 30)
+	if (header.version >= k_saved_game_version_with_campaign)
 	{
 		if (!header.campaign.read(stream))
 			return false;
@@ -386,7 +385,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		header.campaign = file_name;
 		header.scenario_number = 0;
 	}
-	if (header.version >= 31)
+	if (header.version >= k_saved_game_version_with_multi_scenario)
 		header.is_multi_scenario = get<unsigned char>(stream) != 0;
 	else
 		header.is_multi_scenario = false;
@@ -398,29 +397,29 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	header.map_difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
 	if (!read_string16(stream, header.description))
 		return false;
-	if (header.version < 22)
+	if (header.version < k_saved_game_version_with_difficulty)
 		header.difficulty = k_difficulty_novice;
-	else if (header.version < 29)
+	else if (header.version < k_saved_game_version_with_valid_difficulty)
 	{
 		header.difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
 		header.difficulty = k_difficulty_novice;
 	}
 	else
 		header.difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
-	if (header.version < 23)
+	if (header.version < k_saved_game_version_with_turn_limit)
 		header.turn_duration = 0;
-	else if (header.version < 51)
+	else if (header.version < k_saved_game_version_with_turn_duration)
 	{
 		header.turn_duration = get<unsigned char>(stream);
 		header.turn_duration = 0;
 	}
 	else
 		header.turn_duration = get<unsigned long>(stream);
-	if (header.version < 33)
+	if (header.version < k_saved_game_version_with_guards_can_move)
 		header.guards_can_move = true;
 	else
 		header.guards_can_move = get<unsigned char>(stream) != 0;
-	if (header.version < 48)
+	if (header.version < k_saved_game_version_with_players)
 	{
 		header.is_network_game = false;
 		for (color = k_player_red; color < k_max_players; enum_incr(color))
@@ -441,7 +440,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		for (color = k_player_red; color < count; enum_incr(color))
 			header.is_eliminated[color] = get<bool>(stream);
 	}
-	if (header.version < 49)
+	if (header.version < k_saved_game_version_with_teams)
 	{
 		for (color = k_player_red; color < k_max_players; enum_incr(color))
 			header.alignments[color] = k_town_none;
@@ -465,7 +464,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		header.loss_condition = loss_condition;
 		header.victory_condition = victory_condition;
 	}
-	if (header.version < 56)
+	if (header.version < k_saved_game_version_with_password)
 		header.is_password_protected = false;
 	else
 		header.is_password_protected = get<bool>(stream);

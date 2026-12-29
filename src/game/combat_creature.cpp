@@ -4493,7 +4493,8 @@ t_combat_object_type t_combat_creature::get_object_type() const
 	return k_combat_object_creature;
 }
 
-static int const k_version = 3;
+static int const k_version_with_sanctuary_end = 3;
+static int const k_version = k_version_with_sanctuary_end;
 
 static bool read_abilities(std::streambuf& stream, bool* abilities)
 {
@@ -4615,7 +4616,8 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	else
 		m_is_elevated = false;
 	// In an older game the sanctuary had no end.
-	if (version < 3 && m_spell_effects[k_spell_sanctuary].is_active && m_spell_effects[k_spell_sanctuary].duration <= 0)
+	if (version < k_version_with_sanctuary_end && m_spell_effects[k_spell_sanctuary].is_active
+	    && m_spell_effects[k_spell_sanctuary].duration <= 0)
 		m_spell_effects[k_spell_sanctuary].duration = k_sanctuary_turns;
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{

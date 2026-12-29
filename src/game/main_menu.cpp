@@ -1660,7 +1660,7 @@ void t_main_menu::net_host(bool is_new_game)
 		{
 			t_saved_game_header const& header = dialog->get_header();
 
-			if (header.version < 49)
+			if (header.version < k_saved_game_version_with_teams)
 			{
 				ok_dialog(k_text_old_saved_game_multiplayer);
 				return;

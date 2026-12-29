@@ -5,12 +5,13 @@
 #include "adv_object_model.h"
 #include "editor_adv_object_type_factory.h"
 #include "editor_adv_object_visitor.h"
+#include "map_version.h"
 #include "streambuf_operators.h"
 #include "string_import_export.h"
 
 namespace
 {
-	int const k_version = 4;
+	int const k_version = k_random_monster_map_version_with_strength;
 
 	t_editor_adv_object_type_registration<t_editor_random_monster> const k_registration(k_adv_object_random_monster);
 	t_editor_adv_object_type_registration<t_editor_random_random_monster> const k_random_registration(k_adv_object_random_random_monster);

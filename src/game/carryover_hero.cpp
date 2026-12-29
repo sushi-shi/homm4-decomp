@@ -80,8 +80,8 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 
 	if (!m_name.empty())
 	{
-		hero_data = m_data;
-		m_data = NULL;
+		hero_data = m_carryover_data;
+		m_carryover_data = NULL;
 	}
 	else if (player_number < 0)
 		return;
@@ -130,7 +130,7 @@ bool t_carryover_hero::preplacement(t_adventure_map& map, int pass)
 
 	if (data == NULL)
 		return false;
-	m_data = data->retrieve_named_hero(m_name);
+	m_carryover_data = data->retrieve_named_hero(m_name);
 	return false;
 }
 

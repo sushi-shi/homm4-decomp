@@ -239,8 +239,8 @@ namespace
 
 VA(0x005bae00, 0x12d)
 t_hero_carryover_data::t_hero_carryover_data()
-	: m_alignment(k_town_none), m_biography_id(0), m_experience(0), m_class(k_hero_class_none), m_is_male(true),
-	  m_is_named_by_map(false), m_player_color(k_player_gray), m_portrait_id(0)
+	: m_alignment(k_town_none), m_biography_id(0), m_experience(0), m_hero_class(k_hero_class_none), m_is_male(true),
+	  m_named_by_map(false), m_player_color(k_player_gray), m_portrait_id(0)
 {
 	std::fill(m_bonuses, m_bonuses + k_stat_type_count, 0);
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
@@ -290,18 +290,18 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 		return false;
 	m_biography_id = get<short>(stream);
 	m_experience = get<unsigned long>(stream);
-	m_class = static_cast<t_hero_class>(get<unsigned char>(stream));
-	if (m_class < 0 || m_class >= k_hero_class_count)
+	m_hero_class = static_cast<t_hero_class>(get<unsigned char>(stream));
+	if (m_hero_class < 0 || m_hero_class >= k_hero_class_count)
 		return false;
 	m_is_male = get<signed char>(stream) != 0;
 	if (!read_string16(stream, m_name))
 		return false;
-	m_is_named_by_map = get<signed char>(stream) != 0;
+	m_named_by_map = get<signed char>(stream) != 0;
 	m_portrait_id = get<unsigned short>(stream);
 	if (version >= 1)
 		m_use_spellcaster_model = get<bool>(stream);
 	else
-		m_use_spellcaster_model = is_spellcaster(m_class);
+		m_use_spellcaster_model = is_spellcaster(m_hero_class);
 
 	t_skill_type skill;
 
@@ -359,11 +359,11 @@ bool t_hero_carryover_data::write(std::streambuf& stream) const
 		return false;
 	put<short>(stream, m_biography_id);
 	put<unsigned long>(stream, m_experience);
-	put<unsigned char>(stream, m_class);
+	put<unsigned char>(stream, m_hero_class);
 	put<signed char>(stream, m_is_male);
 	if (!write_string16(stream, m_name))
 		return false;
-	put<signed char>(stream, m_is_named_by_map);
+	put<signed char>(stream, m_named_by_map);
 	put<unsigned short>(stream, m_portrait_id);
 	put(stream, m_use_spellcaster_model);
 	for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))

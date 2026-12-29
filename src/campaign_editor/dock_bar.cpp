@@ -9,6 +9,8 @@ IMPLEMENT_DYNCREATE(t_dock_bar, SECDockBar)
 BEGIN_MESSAGE_MAP(t_dock_bar, SECDockBar)
 END_MESSAGE_MAP()
 
+// Evidence: VC6 puts position.x first in both sums with s_edge_width (+0x880 and +0xec6)
+// with the flags and border before position. Their grouping is chosen, not proven.
 VA(0x004db080, 0x145c)
 CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 {
@@ -36,20 +38,20 @@ CSize t_dock_bar::CalcFixedLayout(BOOL stretch, BOOL horizontal)
 	int fixed_count = 0;
 	int row_begin = 0;
 	BOOL is_after_splitters = FALSE;
+	BOOL is_first_splitter = TRUE;
+	int border = g_sec_system_data.is_windows_4 ? 2 : 1;
 	int horizontal_border = 0;
 	int vertical_border = 0;
 	int max_horizontal_border = 0;
 	int max_vertical_border = 0;
 	int total_horizontal_border = 0;
 	int total_vertical_border = 0;
+	BOOL is_row_begin = TRUE;
+	BOOL is_first_row = TRUE;
 	CPoint position(0, 0);
 	CPoint first_position(0, 0);
 	int total_count = 0;
 	int offset = 0;
-	BOOL is_first_splitter = TRUE;
-	int border = g_sec_system_data.is_windows_4 ? 2 : 1;
-	BOOL is_row_begin = TRUE;
-	BOOL is_first_row = TRUE;
 	CControlBar* last_bar = NULL;
 	int last_index = m_arrBars.GetSize() - 1;
 

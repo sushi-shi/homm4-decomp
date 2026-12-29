@@ -610,76 +610,76 @@ inline bool operator==(t_editor_script_adjust_hero_attribute_base const& left,
 template <>
 struct t_editor_script_action_class<k_script_decrease_damage>
 {
-	typedef t_editor_script_adjust_hero_attribute<k_script_decrease_damage, 0> t_class;
+	typedef t_editor_script_decrease_damage t_class;
 };
 
 template <>
 struct t_editor_script_action_class<k_script_decrease_max_hit_points>
 {
-	typedef t_editor_script_adjust_hero_attribute<k_script_decrease_max_hit_points, 1> t_class;
+	typedef t_editor_script_decrease_max_hit_points t_class;
 };
 
 template <>
 struct t_editor_script_action_class<k_script_decrease_max_spell_points>
 {
-	typedef t_editor_script_adjust_hero_attribute<k_script_decrease_max_spell_points, 3> t_class;
+	typedef t_editor_script_decrease_max_spell_points t_class;
 };
 
 template <>
 struct t_editor_script_action_class<k_script_decrease_speed>
 {
-	typedef t_editor_script_adjust_hero_attribute<k_script_decrease_speed, 2> t_class;
+	typedef t_editor_script_decrease_speed t_class;
 };
 
 template <>
 struct t_editor_script_action_class<k_script_increase_damage>
 {
-	typedef t_editor_script_adjust_hero_attribute<k_script_increase_damage, 0> t_class;
+	typedef t_editor_script_increase_damage t_class;
 };
 
 template <>
 struct t_editor_script_action_class<k_script_increase_max_hit_points>
 {
-	typedef t_editor_script_adjust_hero_attribute<k_script_increase_max_hit_points, 1> t_class;
+	typedef t_editor_script_increase_max_hit_points t_class;
 };
 
 template <>
 struct t_editor_script_action_class<k_script_increase_max_spell_points>
 {
-	typedef t_editor_script_adjust_hero_attribute<k_script_increase_max_spell_points, 3> t_class;
+	typedef t_editor_script_increase_max_spell_points t_class;
 };
 
 template <>
 struct t_editor_script_action_class<k_script_increase_speed>
 {
-	typedef t_editor_script_adjust_hero_attribute<k_script_increase_speed, 2> t_class;
+	typedef t_editor_script_increase_speed t_class;
 };
 
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_decrease_damage, 0> const& action,
+std::string get_description(t_editor_script_decrease_damage const& action,
                             t_edit_script_context_info const& context, int indent);
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_decrease_max_hit_points, 1> const& action,
+std::string get_description(t_editor_script_decrease_max_hit_points const& action,
                             t_edit_script_context_info const& context, int indent);
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_decrease_max_spell_points, 3> const& action,
+std::string get_description(t_editor_script_decrease_max_spell_points const& action,
                             t_edit_script_context_info const& context, int indent);
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_decrease_speed, 2> const& action,
+std::string get_description(t_editor_script_decrease_speed const& action,
                             t_edit_script_context_info const& context, int indent);
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_increase_damage, 0> const& action,
+std::string get_description(t_editor_script_increase_damage const& action,
                             t_edit_script_context_info const& context, int indent);
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_increase_max_hit_points, 1> const& action,
+std::string get_description(t_editor_script_increase_max_hit_points const& action,
                             t_edit_script_context_info const& context, int indent);
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_increase_max_spell_points, 3> const& action,
+std::string get_description(t_editor_script_increase_max_spell_points const& action,
                             t_edit_script_context_info const& context, int indent);
-std::string get_description(t_editor_script_adjust_hero_attribute<k_script_increase_speed, 2> const& action,
+std::string get_description(t_editor_script_increase_speed const& action,
                             t_edit_script_context_info const& context, int indent);
 
-template <t_script_action_type t_type, int t_attribute>
+template <t_script_action_type t_type, t_editor_hero_attribute t_attribute>
 class t_editor_script_adjust_hero_attribute : public t_editor_script_action_subtype_base<t_type>,
                                               public t_editor_script_adjust_hero_attribute_base
 {
 public:
 	static t_editor_hero_attribute get_attribute()
 	{
-		return static_cast<t_editor_hero_attribute>(t_attribute);
+		return t_attribute;
 	}
 
 	t_editor_script_adjust_hero_attribute(t_script_hero_target target, int adjustment, bool is_permanent)
@@ -701,7 +701,7 @@ protected:
 // Evidence: at 0x004a6ca0 and the other attribute comparisons, the duration
 // breaks a tie in target and amount. Without this overload VC6 selects the
 // generic comparison of the adjustment alone.
-template <t_script_action_type t_type, int t_attribute>
+template <t_script_action_type t_type, t_editor_hero_attribute t_attribute>
 inline bool operator==(t_editor_script_adjust_hero_attribute<t_type, t_attribute> const& left,
                        t_editor_script_adjust_hero_attribute<t_type, t_attribute> const& right)
 {

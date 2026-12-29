@@ -127,7 +127,7 @@ static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells
 	                                        context.get_location(), battlefield.is_sea_battle(), battlefield.get_grail_data(false),
 	                                        battlefield.get_magic_dampener_bonus(false), battlefield.get_grail_data(true),
 	                                        battlefield.get_magic_dampener_bonus(true), battlefield.get_escape_data());
-	t_simulated_creature_index       data;
+	t_simulated_creature_index       index;
 	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 
@@ -135,10 +135,10 @@ static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells
 	{
 		if ((*iter)->get_number() == 0)
 			continue;
-		data.creature = *iter;
-		data.simulated_creature = new t_simulated_combat_creature(*data.creature);
-		creatures.push_back(data);
-		combat.add(data.simulated_creature);
+		index.creature = *iter;
+		index.simulated_creature = new t_simulated_combat_creature(*index.creature);
+		creatures.push_back(index);
+		combat.add(index.simulated_creature);
 	}
 	combat.enable_spellcasting(false, attacker_casts_spells);
 	combat.enable_spellcasting(true, defender_casts_spells);

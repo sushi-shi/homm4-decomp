@@ -300,8 +300,8 @@ bool t_obstacle_paint_brush_layer::paint(t_map_window& window, t_editor_adventur
 
 							t_level_map_point_2d covered_point(candidate->pos + offset, level);
 
-							// Evidence: the multiply at 0x60c7bb uses the loop level. Passing covered_point
-							// directly to get makes VC6 read the level from the checked point.
+							// Evidence: the multiply at 0x60c7bb reads the loop level.
+							// With get(covered_point), VC6 reads the level from the point.
 							if (occupied_tiles.is_valid(covered_point))
 								occupied_tiles.get(t_level_map_point_2d(covered_point, level)) = true;
 							free_points.erase(covered_point);

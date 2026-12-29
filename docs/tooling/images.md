@@ -101,6 +101,9 @@ The command compiles `src/campaign_editor/campaign_editor.rc`, including the Too
 It takes icons, bitmaps, cursors and the type library from the original, then checks the
 contents and order of all 357 resources. Use `homm4 --image editor link --resources` to
 repeat just that step.
+`link --order` writes `config/retail/editor/library-order.tsv`, the library objects in the order in which the last link
+loaded them. The census and `library-objects` read the original's libraries by it, so write it again when the inputs of
+the libraries change.
 
 LINK writes `campaign_editor.exe` and `campaign_editor.map` in `build/editor/link/`.
 The response file records the inputs. `unresolved.tsv` lists any missing symbols.

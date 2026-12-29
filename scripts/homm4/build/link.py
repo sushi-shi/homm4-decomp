@@ -6,6 +6,7 @@
                             KINDS, `fold,text` and so on, takes some of them, and --write renews their tables
     homm4 --image editor link   link the campaign editor in build/editor/link
     homm4 link --resources      compile the selected resource script and check it against the original
+    homm4 --image editor link --order   write library-order.tsv, the library objects in the order of loading
     homm4 link --force      write the executable although symbols are missing (LINK /FORCE:UNRESOLVED): only to look at it
 
     objdiff/base/*.obj  in the order of link-order.tsv --+
@@ -59,6 +60,7 @@ from pathlib import Path
 
 from homm4 import model
 from homm4.build import debug_link, vendor
+from homm4.census import libraries, loading
 from homm4.compile import cc
 from homm4.core import coff, image, placeholders, resources, tables, tsv, wine
 from homm4.core.pe import Pe
@@ -266,14 +268,42 @@ def run() -> tuple[int, str]:
                     clock=Pe(VIEW).stamp, limit=LIMIT, native=True, LIB=libraries)
 
 
+def write_order() -> int:
+    """library-order.tsv, by the model of LINK's search (chosen.py) and the inputs of the last link."""
+    from homm4.build import chosen
+    names = {Path(path).stem.lower(): Path(path).name for _, path in libraries.archives()}
+    objects, shelves = chosen.command_line(FOLDER)
+    seen, rows = set(), []
+    for module, data in [*objects, *chosen.taken(objects, shelves)]:
+        if data[:2] != b"\x4c\x01":
+            continue
+        object_, (library, _, member) = coff.Coff.parse(data, module), module.rpartition("/")
+        once = {symbol.name for symbol in object_.symbols if symbol.storage == coff.EXTERNAL and symbol.section > 0
+                and object_.sections[symbol.section - 1].once and object_.sections[symbol.section - 1].code}
+        if library in names:
+            rows.append((names[library], member if member.lower().endswith(".obj") else member + ".obj", " ".join(sorted(once & seen)) or "-"))
+        seen |= once
+    tsv.write(loading.TABLE, ["library", "member", "elsewhere"], rows,
+              f"Written by `{image.command()} link --order` from the inputs of the last link. Do not edit.\n\n"
+              "The objects of Visual C++'s libraries in the order in which LINK loads them, also those of which it drops all.\n"
+              "`elsewhere`: functions that LINK leaves out here because an object in front has one of the same name.\n"
+              "scripts/homm4/census/loading.py reads the original's code by it.")
+    print(f"[link] wrote {loading.TABLE.relative_to(ROOT)}: {len(rows)} objects")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog=f"{image.command()} link", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--force", action="store_true", help="write the executable although symbols are missing")
     parser.add_argument("--debug", nargs="?", const="", metavar="FOLDER", help="link the debug objects, those that this checkout lacks from FOLDER")
     parser.add_argument("--exact", nargs="?", const="", metavar="KINDS", help="tell a copy of LINK the original's decisions")
     parser.add_argument("--write", action="store_true", help="renew the tables of the exact link")
+    parser.add_argument("--order", action="store_true",
+                        help="write the table of the library objects in the order in which the last link loaded them")
     parser.add_argument("--resources", action="store_true", help="compile and compare the selected resource script alone")
     args = parser.parse_args(argv)
+    if args.order:
+        return write_order()
     if args.resources:
         if args.debug is not None or args.exact is not None or args.write or args.force:
             parser.error("--resources is a separate step")

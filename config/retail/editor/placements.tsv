@@ -14962,8 +14962,8 @@ rva	size	kind	name	unit	evidence
 0x2630d8	0x6	function	?_query_new_mode@@YAHXZ	-	referent
 0x2630e8	0xbd	function	__except_handler3	-	referent
 0x2631c0	0x17	function	_abort	-	referent
-0x274664	0x97	function	?_Xlen@std@@YAXXZ	-	referent
-0x27474c	0x84	function	?_Xran@std@@YAXXZ	-	referent
+0x274664	0x5a	function	?_Xlen@std@@YAXXZ	-	referent
+0x27474c	0x5a	function	?_Xran@std@@YAXXZ	-	referent
 0x2747e8	0x7e	function	??0_Lockit@std@@QAE@XZ	-	referent
 0x274884	0x15	function	??1_Lockit@std@@QAE@XZ	-	referent
 0x2748ba	0x56	function	?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z	-	referent

@@ -68,3 +68,5 @@ include/campaign_editor/mfc_dib_section.h	2	0		5b9f3e531c178803306c77f82a3093a63
 include/campaign_editor/mfc_screen_rect.h	2	0		8f1f1251608a0a7096acdb53909bc60d9d68a0956a0ba151a69c3ef53ce2dfb4
 include/campaign_editor/editor_hero.h	25	0		4801903637d6f389d779260599eba4fce089ab12f44e408d3a8b6f1cf43f2021
 src/campaign_editor/editor_hero.cpp	43	7	Skill writer tests end first	e05e4fb7ad149440461188ec33e993a9fddbd31016fa87105dd388c2cb82adef
+src/campaign_editor/edit_hero.cpp	132	34	Portrait test inside loop inferred	a6482f9ce981df6aaea74e8ad41971a12d88eefad4592d4e1c9b013a088fbd7b
+include/campaign_editor/edit_hero.h	0	0		730aa534a3221ffaf28cb951dd59277c22fbbe7597a25f524c726b2793c4c7a2

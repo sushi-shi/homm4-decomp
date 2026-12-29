@@ -26,7 +26,7 @@ protected:
 	                                  t_adventure_frame* frame, t_army* army);
 
 private:
-	int          m_cost_type;    // 0 for gold, 1 for gems
+	int          m_cost_type;    // a t_tree_of_knowledge_price
 	t_bool_array m_unused_flags; // Dead in retail (never used): only read and saved
 }; // SIZE(t_adv_tree_of_knowledge, 0x70)
 

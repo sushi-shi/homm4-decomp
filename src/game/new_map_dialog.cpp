@@ -17,6 +17,7 @@
 #include "dialog_campaign.h"
 #include "difficulty.h"
 #include "directory_changer.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "hero_portrait.h"

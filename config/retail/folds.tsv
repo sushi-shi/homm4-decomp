@@ -939,7 +939,7 @@ rva	name	reason
 0x35560	?is_actor@t_actor@@$4PPPPPPPM@A@BE_NXZ	equal bodies and references; the vftable of t_actor (0x0097152c) holds this copy
 0x35c80	?get_attack_range@t_army@@UBEHXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
 0x35c80	?get_castle_level@t_adv_garrison@@UBE?AW4t_town_image_level@@XZ	returns 2; the copy that was kept stands in adv_blacksmith
-0x35c80	?get_installed_expansion@@YA?AW4t_expansion_version@@XZ	equal bodies; the copy that was kept is a get_version of adv_blacksmith
+0x35c80	?get_installed_expansion@@YAHXZ	equal bodies; the copy that was kept is a get_version of adv_blacksmith
 0x35c80	?get_object_type@t_combat_creature@@UBE?AW4t_combat_object_type@@XZ	a body that only returns 2, by its slot of the virtual table
 0x35c80	?get_version@t_magic_university@@UBEHXZ	returns 2; the copy that was kept stands in adv_blacksmith
 0x35c80	?get_version@t_school_of_magic@@UBEHXZ	returns 2; the copy that was kept stands in adv_blacksmith

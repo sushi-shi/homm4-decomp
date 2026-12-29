@@ -9,6 +9,7 @@
 #include "combat_context_coliseum.h"
 #include "creature_traits.h"
 #include "dialog_coliseum.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"

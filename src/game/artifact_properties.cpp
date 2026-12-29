@@ -13,6 +13,7 @@
 #include "elements_of.h"
 #include "external_string.h"
 #include "enum_operators.h"
+#include "expansion_version.h"
 #include "installed_expansion.h"
 #include "pointer_cache.h"
 #include "string_pair.h"

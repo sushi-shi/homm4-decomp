@@ -17,6 +17,7 @@
 #include "dialog_blacksmith.h"
 #include "elements_of.h"
 #include "enum_operators.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "hero_keyword_replacer.h"
 #include "hero_portrait.h"

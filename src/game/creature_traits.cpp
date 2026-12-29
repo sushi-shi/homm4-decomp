@@ -10,6 +10,7 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_pool.h"
 #include "elements_of.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "installed_expansion.h"
 #include "pointer_cache.h"

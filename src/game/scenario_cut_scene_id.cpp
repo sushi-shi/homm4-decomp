@@ -4,6 +4,7 @@
 
 #include <assert.h>
 
+#include "expansion_version.h"
 #include "installed_expansion.h"
 
 namespace

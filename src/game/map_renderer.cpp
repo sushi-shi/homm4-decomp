@@ -30,6 +30,7 @@
 #include "isometric_map.h"
 #include "draw_adventure_tile.h"
 #include "draw_terrain.h"
+#include "expansion_version.h"
 #include "footprint.h"
 #include "game_time.h"
 #include "idle_processor.h"
@@ -1149,7 +1150,7 @@ namespace
 	                                   t_tile_passability_info& info)
 	{
 		DATA_AT(0x00abe618)
-		static t_expansion_version const installed_expansion = get_installed_expansion();
+		static int const installed_expansion = get_installed_expansion();
 
 		info.is_impassable = false;
 		info.top_left_edge_trigger = false;

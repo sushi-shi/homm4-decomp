@@ -12,6 +12,7 @@
 #include "convert_16_bit.h"
 #include "counted_ptr.h"
 #include "dialog_cinematic.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "idle_processor.h"
 #include "installed_expansion.h"

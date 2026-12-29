@@ -17,6 +17,7 @@
 #include "creature_traits.h"
 #include "enum_operators.h"
 #include "estimate_outcome.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "hero_keyword_replacer.h"

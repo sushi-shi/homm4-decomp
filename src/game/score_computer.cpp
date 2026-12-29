@@ -387,7 +387,7 @@ t_creature_type get_rank_creature(int score, int max_score)
 
 	if (!is_sorted)
 	{
-		t_expansion_version expansion = get_installed_expansion();
+		int expansion = get_installed_expansion();
 
 		creatures.reserve(k_creature_count);
 		for (t_creature_type type = t_creature_type(0); type < k_creature_count; enum_incr(type))

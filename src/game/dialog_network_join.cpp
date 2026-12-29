@@ -13,6 +13,7 @@
 #include "configuration.h"
 #include "adventure_sounds.h"
 #include "difficulty.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"

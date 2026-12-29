@@ -8,6 +8,7 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_pool.h"
 #include "elements_of.h"
+#include "expansion_version.h"
 #include "installed_expansion.h"
 #include "portrait_size.h"
 #include "string_pair.h"

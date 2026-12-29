@@ -33,8 +33,8 @@ tracks the work. Exceptions belong in `config/reviews/editor/debt.tsv`. The two 
 | [x] | condition as statement | 0 | 0 | 0 | c ? f() : g(); |
 | [x] | compiler expansion | 0 | 10 | 0 | written out although the compiler writes it |
 | [x] | evidence | 0 | 0 | 0 | an Evidence paragraph longer than six lines |
-| [ ] | address in a comment | 2 | 0 | 0 | outside of an Evidence paragraph |
-| [ ] | score in a comment | 1 | 0 | 0 | a percentage, or what makes a function exact |
+| [x] | address in a comment | 0 | 0 | 0 | outside of an Evidence paragraph |
+| [x] | score in a comment | 0 | 0 | 0 | a percentage, or what makes a function exact |
 | [x] | warning of clang | 0 | 16 | 0 | a value that may be missing, a name that hides another, a case that falls through, and more of this sort |
 | [x] | said to be unused | 0 | 0 | 0 | a comment that calls something unused, without the heading Dead in retail |
 | [x] | dead code | 0 | 0 | 0 | a function without a claim and without that heading whose name stands nowhere else, or a heading in other words |

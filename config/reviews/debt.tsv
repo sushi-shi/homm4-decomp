@@ -128,7 +128,7 @@ declared in a source	src/game/hero_portrait.cpp	initialize_available_portraits	T
 declared in a source	src/game/windows_game.cpp	g_ignore_input	The variable itself is defined further down: .bss has it there.
 enum kept as int	src/game/*	pair.value = *	The number beside a keyword: the lists of all enums have the same pair.
 enum kept as int	src/game/spell_icon.cpp	definition.value = *	The number beside a keyword: the lists of all enums have the same pair.
-enum kept as int	src/game/combat_window.cpp	for (i = k_terrain_grass; *	The loop counts the elements of an array.
+enum kept as int	src/game/combat_window.cpp	for (i = k_terrain_grass; *	The debug build has the function with an i++: enum_incr would be one call more.
 enum kept as int	src/game/override_input_handler.cpp	code = key_code;	The code of an event is that of a key or a character.
 enum kept as int	src/game/puzzle_window.cpp	m_color = color;	The constructor gets the color as an int, as its name in the debug build says; -1 is none.
 enum kept as int	src/game/transition_calculator.cpp	return *	The debug build has int as the result of all priorities.

@@ -3210,12 +3210,11 @@ namespace
 
 		if (!initialized)
 		{
-			for (int i = 0; i < k_scenario_cut_scene_image_count; i++)
+			for (t_scenario_cut_scene_image_id image_id = t_scenario_cut_scene_image_id(0);
+			     image_id < k_scenario_cut_scene_image_count; enum_incr(image_id))
 			{
-				t_scenario_cut_scene_image_id image_id = static_cast<t_scenario_cut_scene_image_id>(i);
-
 				if (is_available(image_id))
-					caches[i].reset(new t_bitmap_group_cache("campaign_splashscreens.192x154." + get_resource_name(image_id)));
+					caches[image_id].reset(new t_bitmap_group_cache("campaign_splashscreens.192x154." + get_resource_name(image_id)));
 			}
 			initialized = true;
 		}
@@ -3236,10 +3235,9 @@ namespace
 		CClientDC dc(this);
 		CSize     size = get_client_size(*this);
 
-		for (int i = 0; i < k_scenario_cut_scene_image_count; i++)
+		for (t_scenario_cut_scene_image_id id = t_scenario_cut_scene_image_id(0); id < k_scenario_cut_scene_image_count;
+		     enum_incr(id))
 		{
-			t_scenario_cut_scene_image_id id = static_cast<t_scenario_cut_scene_image_id>(i);
-
 			if (!is_available(id))
 				continue;
 
@@ -3265,7 +3263,7 @@ namespace
 						bitmap.reset();
 				}
 			}
-			m_images[i].swap(bitmap);
+			m_images[id].swap(bitmap);
 		}
 	}
 
@@ -3427,22 +3425,19 @@ namespace
 		m_is_enabled = info != NULL;
 
 		BOOL result = CPropertyPage::OnInitDialog();
-		int  i;
 
-		for (i = 0; i < k_scenario_cut_scene_image_count; i++)
+		for (t_scenario_cut_scene_image_id image_id = t_scenario_cut_scene_image_id(0);
+		     image_id < k_scenario_cut_scene_image_count; enum_incr(image_id))
 		{
-			t_scenario_cut_scene_image_id id = static_cast<t_scenario_cut_scene_image_id>(i);
-
-			if (is_available(id))
-				insert_item(m_image_list, ::get_name(id), id);
+			if (is_available(image_id))
+				insert_item(m_image_list, ::get_name(image_id), image_id);
 		}
 		insert_item(m_voice_over_box, k_none_str, k_scenario_cut_scene_voice_over_none);
-		for (i = 0; i < k_scenario_cut_scene_voice_over_count; i++)
+		for (t_scenario_cut_scene_voice_over_id voice_over_id = t_scenario_cut_scene_voice_over_id(0);
+		     voice_over_id < k_scenario_cut_scene_voice_over_count; enum_incr(voice_over_id))
 		{
-			t_scenario_cut_scene_voice_over_id id = static_cast<t_scenario_cut_scene_voice_over_id>(i);
-
-			if (is_available(id))
-				insert_item(m_voice_over_box, ::get_name(id), id);
+			if (is_available(voice_over_id))
+				insert_item(m_voice_over_box, ::get_name(voice_over_id), voice_over_id);
 		}
 		m_enable_button.SetCheck(m_is_enabled);
 		if (m_is_enabled)

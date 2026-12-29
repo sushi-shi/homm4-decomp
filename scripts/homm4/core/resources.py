@@ -8,8 +8,10 @@ An icon or a cursor is a group, which lists its pictures, and one resource for e
 from __future__ import annotations
 
 import hashlib
+import re
 import struct
 from dataclasses import dataclass
+from pathlib import Path
 
 from homm4.core.pe import Pe
 from homm4.core.project import SPEC
@@ -124,3 +126,21 @@ def bitmap_file(bitmap: Resource) -> bytes:
     if offset > len(dib):
         raise ValueError(f"{bitmap} has an incomplete palette")
     return struct.pack("<2sIHHI", b"BM", 14 + len(dib), 0, 0, 14 + offset) + dib
+
+
+#: What a script takes out of a file, by its statement.
+FILES = {"ICON": GROUP_ICON, "CURSOR": GROUP_CURSOR, "BITMAP": BITMAP, "TYPELIB": "TYPELIB"}
+STATEMENT = re.compile(r'^(\d+) (' + "|".join(FILES) + r') "((?:res\\\\)?[\w.-]+)"$', re.M)
+
+
+def script_files(script: Path, original: list[Resource]) -> dict[Path, bytes]:
+    """The files that a script names, made from the resources of the original. Only the campaign editor has them in a folder `res`."""
+    files = {}
+    for number, statement, name in STATEMENT.findall(script.read_text("latin-1")):
+        found = [item for item in original if (item.kind, item.name) == (FILES[statement], int(number))]
+        if len(found) != 1:
+            raise SystemExit(f"{script.name} needs one {statement} {number}, and the program has {len(found)}")
+        item, = found
+        files[Path(name.replace("\\\\", "/"))] = (bitmap_file(item) if statement == "BITMAP" else item.data if statement == "TYPELIB"
+                                                  else picture_file(original, item))
+    return files

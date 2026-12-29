@@ -341,10 +341,10 @@ void handle_adventure_sound_minimization(bool minimized)
 			sound->get_sound_ptr()->set_volume(sound->get_former_volume(), false);
 	}
 
-	// Chosen for the match, not proven: the debug build has 8 bytes here that nothing
-	// reads; the names are ours.
-	bool is_playing = false;
-	bool is_muted = false;
+	// Chosen for the match, not proven: the debug build sets two flags here that nothing reads.
+	// They look like the two above, which the game forgets to clear; the names are ours.
+	bool is_minimized = false;
+	bool music_is_stopped = false;
 }
 
 VA(0x00503470, 0x8e)

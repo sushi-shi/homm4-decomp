@@ -29,7 +29,8 @@ FOLDERS = (ROOT / "src" / SOURCE, ROOT / "include" / SOURCE)
 #: A name that says only where the thing lies, or that nobody knows it.
 PLACEHOLDER = re.compile(r"(?:^|_)(?:unknown|unk|field|sub|fn)(?:_?\d*|_[0-9a-f]+)?$|unknown", re.I)
 THROUGH = (K.UNEXPOSED_EXPR, K.PAREN_EXPR)
-NUMBERS = {T.INT, T.UINT, T.SHORT, T.USHORT, T.LONG, T.ULONG, T.CHAR_S, T.SCHAR, T.UCHAR, T.FLOAT, T.DOUBLE, T.LONGLONG}
+INTEGERS = {T.INT, T.UINT, T.SHORT, T.USHORT, T.LONG, T.ULONG, T.CHAR_S, T.SCHAR, T.UCHAR, T.LONGLONG}
+NUMBERS = INTEGERS | {T.FLOAT, T.DOUBLE}
 COMPARE = {"EQ", "NE", "LT", "GT", "LE", "GE"}
 #: Classes and names that measure something on the screen or on the map.
 GEOMETRY = re.compile(r"^(struct |class )?t_(\w+_)?(point|rect)(_[23]d)?$")
@@ -52,6 +53,7 @@ WARNINGS = ("uninitialized", "sometimes-uninitialized", "conditional-uninitializ
 #: One more that clang does not know: a division of whole numbers whose result becomes a float, when the fraction is gone.
 REAL = (T.FLOAT, T.DOUBLE)
 CASTS = (K.CXX_STATIC_CAST_EXPR, K.CSTYLE_CAST_EXPR, K.CXX_FUNCTIONAL_CAST_EXPR)
+FUNCTIONS = (K.FUNCTION_DECL, K.CXX_METHOD, K.CONSTRUCTOR, K.DESTRUCTOR, K.CONVERSION_FUNCTION, K.FUNCTION_TEMPLATE)
 #: The statements that have others inside, and expressions whose result is what they do.
 NESTED = {K.IF_STMT, K.FOR_STMT, K.WHILE_STMT, K.DO_STMT, K.SWITCH_STMT, K.COMPOUND_STMT, K.CXX_TRY_STMT, K.CASE_STMT, K.DEFAULT_STMT,
           K.LABEL_STMT}
@@ -181,6 +183,11 @@ def repeated(call, text) -> list:
     return found[1:] if called.kind == K.CONSTRUCTOR and len(found) == len(list(call.get_arguments())) else found
 
 
+def own(file: str) -> bool:
+    """A file of this project, of whichever program."""
+    return any(Path(file).is_relative_to(ROOT / folder) for folder in ("src", "include"))
+
+
 def outside(cursor) -> bool:
     """Declared by Windows or by a library."""
     named = cursor.referenced if cursor is not None else None
@@ -204,17 +211,13 @@ def demanded(cursor, above) -> bool:
 class Scan:
     def __init__(self, unit: str):
         self.files = {str(path): path for path in owners()[unit]}
-        self.sites, self.records, self.locals = {}, [], {}
-        self.enums, self.numbers = [], set()
+        self.sites, self.records, self.locals, self.around, self.inherited = {}, [], {}, {}, {}
         self.lines = {name: texts()[path].split("\n") for name, path in self.files.items()}
         source = units()[unit]
         self.unit = clang.parse(source, texts() if image.IS_GAME else dependencies(source), WARNINGS)
         for cursor in self.unit.cursor.get_children():
             if cursor.location.file and cursor.location.file.name in self.files:
                 self.walk(cursor, [])
-        for target, detail, cursor in self.enums:
-            if target not in self.numbers:
-                self.site("enum kept as int", detail, cursor)
         for variable, function, reads, values in self.locals.values():
             if not reads:
                 self.only_set(variable, function, values)
@@ -255,6 +258,7 @@ class Scan:
     # casts ----------------------------------------------------------------------------------------------------------
 
     def cxx_static_cast_expr(self, cursor, above):
+        self.cast(cursor)
         if why := needless(cursor):
             self.site("needless cast", why, cursor)
 
@@ -273,6 +277,7 @@ class Scan:
             self.site("C cast", bare(cursor.type), cursor)
 
     def cxx_functional_cast_expr(self, cursor, above):
+        self.cast(cursor)
         if (is_enum(cursor.type) or cursor.type.get_canonical().kind in NUMBERS) and (why := needless(cursor)):
             self.site("needless cast", why, cursor)
 
@@ -291,16 +296,6 @@ class Scan:
                 if target and target.kind == K.FIELD_DECL and target.is_bitfield() and target.get_bitfield_width() == 1:
                     return
             self.site("true or false as number", "compared" if equal else "stored", cursor)
-        elif kind in NUMBERS and is_enum(inner.type) and above and not self.is_count(inner):
-            parent = above[-1]
-            if parent.kind == K.VAR_DECL and bare(parent.type) in ("int", "unsigned int", "short", "char", "unsigned char"):
-                self.enums.append((parent.hash, "local or variable", cursor))
-            elif parent.kind == K.RETURN_STMT:
-                self.site("enum kept as int", "result", cursor)
-            elif parent.kind == K.BINARY_OPERATOR and parent.binary_operator.name == "Assign":
-                target = next(iter(parent.get_children())).referenced
-                if not (target and target.kind == K.FIELD_DECL and target.is_bitfield()):
-                    self.enums.append((target.hash if target else None, "assignment", cursor))
 
     @staticmethod
     def is_count(cursor) -> bool:
@@ -309,13 +304,76 @@ class Scan:
         return bool(named and named.kind == K.ENUM_CONSTANT_DECL
                     and (re.search(r"count|size|max|min", named.spelling) or named.semantic_parent.is_anonymous()))
 
-    def number(self, target, value) -> None:
-        """A local that also takes a value of another kind, one read from a file or an index, is a number and no enum."""
-        if target is not None and target.kind == K.VAR_DECL and (value is None or not is_enum(strip(value).type)):
-            self.numbers.add(target.hash)
+    # an int that meets the values of an enum: `debt` asks over all units whether it is always the same enum
+    #
+    #   if (data.direction == k_north)   t_combat_path_data::direction   k_north
+    #   turn(k_north)                    turn(angle)                     k_north      the parameter of the declaration
+    #   return m_direction;              get()                           m_direction  the result
+    #   t_direction(data.direction)      t_combat_path_data::direction   t_direction  not for a local: what a file gives is a number first
 
-    def compound_assignment_operator(self, cursor, above):
-        self.number(strip(next(iter(cursor.get_children()))).referenced, None)
+    def enum(self, value) -> str:
+        """The enum of an expression or of an enumerator, "" for one without a name and for a count."""
+        value = strip(value)
+        if not is_enum(value.type) or self.is_count(value):
+            return ""
+        declared = value.type.get_canonical().get_declaration()
+        return "" if declared.is_anonymous() or not declared.spelling else self.scope(declared)
+
+    @staticmethod
+    def thing(cursor):
+        """What an expression names: a variable, a member, a parameter, or the function that it calls; for an element the whole."""
+        cursor = strip(cursor)
+        while cursor.kind == K.ARRAY_SUBSCRIPT_EXPR or cursor.kind == K.CALL_EXPR and cursor.spelling == "operator[]" and outside(cursor):
+            cursor = strip(next(iter(cursor.get_children())))
+        if cursor.kind in (K.DECL_REF_EXPR, K.MEMBER_REF_EXPR, K.CALL_EXPR) and (named := cursor.referenced):
+            return named.canonical if named.kind in FUNCTIONS else named
+        return None
+
+    def describe(self, named) -> tuple[str, str, str] | None:
+        """(what it is, its name with what stands around it, the decorated name that would prove its type)"""
+        name, function = self.scope(named), named.semantic_parent
+        if named.kind == K.PARM_DECL and function is not None and function.kind in FUNCTIONS:
+            return "parameter", f"{self.scope(function)}({named.spelling})", function.mangled_name
+        if named.kind == K.FIELD_DECL:
+            return "bit field" if named.is_bitfield() else "member", name, ""
+        if named.kind == K.VAR_DECL and function.kind in FUNCTIONS:
+            return "local", f"{self.scope(function)}/{named.spelling}", ""
+        if named.kind == K.VAR_DECL and not named.type.is_const_qualified():        # a constant is a count or a bound with a name
+            return "variable", name, ""
+        if named.kind in (K.FUNCTION_DECL, K.CXX_METHOD) and named.specialized_template is None:
+            return "result", f"{name}()", named.mangled_name
+        return None
+
+    def meets(self, named, type_, value, place) -> None:
+        """`value` is an expression, or the name of the enum. `type_` is that of the expression, which for an element is not that of the
+        name."""
+        type_ = pointee(type_) or type_.get_canonical()
+        if named is None or type_.kind not in INTEGERS or not named.location.file or not own(named.location.file.name) \
+                or not (enum := value if isinstance(value, str) else self.enum(value)) or (what := self.describe(named)) is None:
+            return
+        at, declared, (detail, name, proof) = place.location if place.location.file else place.extent.start, named.location, what
+        if at.file and at.file.name in self.files:
+            self.records.append(("meets", detail, json.dumps([name, bare(type_), enum, proof, f"{Path(at.file.name).name}:{at.line}"]),
+                                 str(Path(declared.file.name).relative_to(ROOT)), declared.line))
+
+    def remark(self, declared) -> None:
+        """`int m_type; // a t_adventure_event_type`: `debt` knows which of the words is an enum."""
+        lines = self.lines.get(declared.location.file.name)
+        comment = lines[declared.location.line - 1].partition("//")[2] if lines else ""
+        words = sorted(set(re.findall(r"\b[tk]_\w+(?:::\w+)*", comment)))
+        if words and declared.type.get_canonical().kind in INTEGERS and (what := self.describe(declared)) is not None:
+            detail, name, proof = what
+            self.record("remark", detail, json.dumps([name, bare(declared.type), words, proof]), declared)
+
+    def cast(self, cursor) -> None:
+        inner = [child for child in cursor.get_children() if child.kind.is_expression()]
+        if is_enum(cursor.type) and inner and (named := self.thing(inner[-1])) is not None and named.kind != K.VAR_DECL:
+            self.meets(named, strip(inner[-1]).type, self.scope(cursor.type.get_canonical().get_declaration()), cursor)
+
+    def return_stmt(self, cursor, above):
+        function = next((parent for parent in reversed(above) if parent.kind in FUNCTIONS), None)
+        if function is not None and (value := next(iter(cursor.get_children()), None)) is not None:
+            self.meets(function.canonical, function.result_type, value, cursor)
 
     def binary_operator(self, cursor, above):
         name, sides = cursor.binary_operator.name, [strip(child) for child in cursor.get_children()]
@@ -323,8 +381,10 @@ class Scan:
             around = list(takewhile(lambda parent: parent.kind in (*THROUGH, *CASTS), reversed(above)))
             if any(parent.type.get_canonical().kind in REAL for parent in around):
                 self.site(WARNING, "integer-division", cursor)
-        if name == "Assign":
-            self.number(sides[0].referenced, sides[1])
+        if name in COMPARE or name == "Assign":
+            self.meets(self.thing(sides[0]), sides[0].type, sides[1], cursor)
+        if name in COMPARE:
+            self.meets(self.thing(sides[1]), sides[1].type, sides[0], cursor)
         if name == "Assign" and sides[0].kind == K.MEMBER_REF_EXPR and self.text(sides[0]) == self.text(sides[1]):
             self.site(DEVICE, "self-assignment", cursor)
         if name in COMPARE and len(sides) == 2:
@@ -352,9 +412,10 @@ class Scan:
     def case_stmt(self, cursor, above):
         value = next(iter(cursor.get_children()), None)
         switch = next((parent for parent in reversed(above) if parent.kind == K.SWITCH_STMT), None)
-        if switch and value and strip(value).kind == K.INTEGER_LITERAL:
+        if switch and value:
             subject = strip(next(iter(switch.get_children())))
-            if is_enum(subject.type):
+            self.meets(self.thing(subject), subject.type, value, cursor)
+            if strip(value).kind == K.INTEGER_LITERAL and is_enum(subject.type):
                 self.site("number for an enum", "case", cursor)
 
     def integer_literal(self, cursor, above):
@@ -490,6 +551,7 @@ class Scan:
         if len(re.findall(rf"(?<![.\w])(?<!->){variable.spelling}\b", code)) > seen:
             return
         self.site(DEVICE, SAID if "Dead in retail" in said else "only set", variable)
+        self.record("unread", self.around[variable.hash], variable.spelling, variable)
 
     def conditional_operator(self, cursor, above):
         if above and above[-1].kind == K.COMPOUND_STMT:
@@ -507,7 +569,7 @@ class Scan:
             what = re.sub(r"^delete\s*(\[\])?\s*", "", self.text(inside[0]))
             operand = next(iter(inside[0].get_children()), None)
             plain = operand is not None and (to := pointee(strip(operand).type)) and to.get_canonical().kind in NUMBERS
-            if what and not plain and re.fullmatch(rf"{re.escape(what)}\s*(!=\s*0)?", self.text(parts[0])):
+            if what and not plain and re.fullmatch(rf"{re.escape(what)}\s*(!=\s*(0|NULL))?", self.text(parts[0])):
                 self.site("compiler expansion", "check before delete", cursor)
 
     def member_ref_expr(self, cursor, above):
@@ -515,6 +577,10 @@ class Scan:
             self.site("compiler expansion", "destructor call", cursor)
 
     def call_expr(self, cursor, above):
+        if (called := cursor.referenced) and called.kind in FUNCTIONS and called.spelling != "operator[]":
+            for parameter, argument in zip(called.canonical.get_arguments(), cursor.get_arguments()):
+                if argument is not None:
+                    self.meets(parameter, parameter.type, argument, argument)
         if repeated(cursor, self.text):
             self.site(REPEATED, cursor.spelling, cursor)
         if cursor.spelling in ("operator new", "operator delete"):
@@ -522,6 +588,10 @@ class Scan:
 
     def constructor(self, cursor, above):
         self.function(cursor, above)
+        children = list(cursor.get_children())
+        for member, value in zip(children, children[1:]):
+            if member.kind == K.MEMBER_REF and value.kind.is_expression() and member.referenced:
+                self.meets(member.referenced, member.referenced.type, value, value)
         if not cursor.is_definition() or not cursor.is_copy_constructor():
             return
         fields = self.fields(cursor.semantic_parent)
@@ -586,24 +656,64 @@ class Scan:
         values = [(child.spelling, child.enum_value) for child in cursor.get_children() if child.kind == K.ENUM_CONSTANT_DECL]
         if values:
             self.record("enum", self.scope(cursor) if not cursor.is_anonymous() else "-", json.dumps(values), cursor)
+            if cursor.is_anonymous():
+                first = next(child for child in cursor.get_children() if child.kind == K.ENUM_CONSTANT_DECL)
+                self.record("enum without a name", self.scope(first).rpartition("::")[0], "", cursor)
 
     def function(self, cursor, above):
         body = next((child for child in cursor.get_children() if child.kind == K.COMPOUND_STMT), None)
         in_source = cursor.location.file.name.endswith(".cpp")
+        if library := self.library(cursor):
+            self.record("library", self.scope(cursor), library, cursor)
         if body is not None:
             self.record("function", self.scope(cursor), self.tokens(self.text(body)), cursor)
         elif cursor.kind == K.FUNCTION_DECL and in_source and cursor.linkage == cindex.LinkageKind.EXTERNAL:
             self.record("declared in a source", self.scope(cursor), self.tokens(self.text(cursor)), cursor)
+        if not cursor.is_definition():
+            self.record("declared function", self.scope(cursor), "", cursor)
+        if cursor.kind == K.CXX_METHOD and cursor.is_virtual_method():
+            self.record("virtual", self.scope(cursor), "", cursor)
 
     function_decl = destructor = function_template = function
 
+    def library(self, function) -> str:
+        """The class of Windows or of a library that declares a function of this name in front of ours, or the library's header."""
+        if function.kind == K.CXX_METHOD:
+            return self.members(function.semantic_parent).get(function.spelling, "")
+        first = function.canonical.location.file
+        if function.kind != K.FUNCTION_DECL or not first or own(first.name):
+            return ""
+        for argument in function.get_arguments():               # clang.PATCHES declares functions of ours in front of a template
+            declared = (pointee(argument.type) or argument.type.get_canonical()).get_declaration().get_definition()
+            if declared is not None and declared.location.file and own(declared.location.file.name):
+                return ""
+        return Path(first.name).name
+
+    def members(self, class_) -> dict[str, str]:
+        """Function -> the outermost class of a library that has it, over all bases of this class."""
+        if class_.hash not in self.inherited:
+            self.inherited[class_.hash] = found = {}
+            for child in class_.get_children():
+                if child.kind == K.CXX_BASE_SPECIFIER:
+                    base = child.type.get_canonical().get_declaration()
+                    base = (base.specialized_template or base).get_definition()
+                    if base is not None and base.location.file:
+                        if not own(base.location.file.name):
+                            found.update({part.spelling: base.spelling for part in base.get_children() if part.kind == K.CXX_METHOD})
+                        found.update(self.members(base))
+        return self.inherited[class_.hash]
+
     def storage(self, cursor, above):
+        self.remark(cursor)
         if cursor.type.is_volatile_qualified():
             self.site(DEVICE, "volatile", cursor)
         if cursor.storage_class == cindex.StorageClass.REGISTER:
             self.site(DEVICE, "register", cursor)
 
-    parm_decl = storage
+    def parm_decl(self, cursor, above):
+        self.storage(cursor, above)
+        if default := next((child for child in cursor.get_children() if child.kind.is_expression()), None):
+            self.meets(cursor, cursor.type, default, cursor)
 
     def field_decl(self, cursor, above):
         self.storage(cursor, above)
@@ -613,14 +723,16 @@ class Scan:
     def var_decl(self, cursor, above):
         self.storage(cursor, above)
         inside = any(parent.kind == K.COMPOUND_STMT for parent in above)
-        if not inside and cursor.storage_class != cindex.StorageClass.EXTERN:
-            self.record("variable", self.scope(cursor), "", cursor)
+        start = next((child for child in cursor.get_children() if child.kind.is_expression()), None)
+        if not inside:
+            self.record("variable" if cursor.storage_class != cindex.StorageClass.EXTERN or start is not None else "declared variable",
+                        self.scope(cursor), "", cursor)
         if inside and cursor.spelling and above[-1].kind != K.CXX_CATCH_STMT and cursor.storage_class not in (cindex.StorageClass.STATIC, cindex.StorageClass.EXTERN):
             owner = next(parent for parent in above if parent.kind == K.COMPOUND_STMT)
             self.locals[cursor.hash] = (cursor, owner, [], [])
-        start = next((child for child in cursor.get_children() if child.kind.is_expression()), None)
+            self.around[cursor.hash] = next((self.scope(parent) for parent in reversed(above) if parent.kind in FUNCTIONS), "")
         if start is not None:
-            self.number(cursor, start)
+            self.meets(cursor, cursor.type, start, cursor)
         in_source = cursor.location.file.name.endswith(".cpp")
         if cursor.storage_class == cindex.StorageClass.EXTERN and in_source and start is None:
             self.record("declared in a source", self.scope(cursor), self.tokens(self.text(cursor)), cursor)

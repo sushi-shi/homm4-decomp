@@ -42,7 +42,7 @@ public:
 
 	t_expression const& get_expression() const
 	{
-		assert(m_expression_ptr.get() != NULL);
+		assert(m_expression_ptr.get() != 0);
 		return *m_expression_ptr;
 	}
 	std::string const& get_variable_name() const

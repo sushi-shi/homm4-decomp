@@ -1,54 +1,94 @@
 # Names that are ours
 
-[config/reviews/name-review.tsv](../../config/reviews/name-review.tsv) lists every name of the source that no witness of the
-original has: functions, classes, enumerations and their values, constants, variables and members. A name that is not in the
-table and not a parameter or a local is the original one. The rules for choosing a name are in
+Two tables list every name of the source that no witness of the original has: functions, classes, enumerations and their values,
+constants, variables and members. The game's is [config/reviews/name-review.tsv](../../config/reviews/name-review.tsv), that of the
+campaign editor's own files [config/reviews/editor/name-review.tsv](../../config/reviews/editor/name-review.tsv). A name that is in
+neither, and is not a parameter or a local, is the original one, and nobody changes it. The rules for choosing a name are in
 [naming](../matching/naming.md).
 
+The game:
+
 <!-- names:start -->
-| Kind | All | Proven | Ours, with a hint | Ours, without |
-| --- | ---: | ---: | ---: | ---: |
-| functions | 10,073 | 9,102 | 45 | 926 |
-| classes | 1,713 | 1,557 | 0 | 156 |
-| enumerations | 153 | 100 | 0 | 53 |
-| values of enumerations | 2,557 | 6 | 1,523 | 1,028 |
-| constants and tables | 2,395 | 300 | 0 | 2,095 |
-| global variables | 328 | 190 | 0 | 138 |
-| members | 5,042 | 33 | 804 | 4,205 |
+| Kind | All | Proven | Ours, with a hint | Ours, without | Of ours, judged |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| functions | 10,368 | 9,374 | 647 | 347 | 0 |
+| classes | 1,714 | 1,650 | 2 | 62 | 0 |
+| enumerations | 154 | 116 | 3 | 35 | 0 |
+| values of enumerations | 2,565 | 6 | 1,523 | 1,036 | 0 |
+| constants and tables | 2,476 | 277 | 1,039 | 1,160 | 0 |
+| global variables | 330 | 191 | 2 | 137 | 0 |
+| members | 5,043 | 33 | 804 | 4,206 | 0 |
 <!-- names:end -->
+
+The campaign editor. "Proven" means its own type information, the game's map for what it derives from, or a class of MFC:
+
+<!-- names of the editor:start -->
+| Kind | All | Proven | Ours, with a hint | Ours, without | Of ours, judged |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| functions | 4,340 | 682 | 308 | 3,350 | 0 |
+| classes | 849 | 683 | 12 | 154 | 0 |
+| enumerations | 19 | 0 | 0 | 19 | 0 |
+| values of enumerations | 145 | 0 | 1 | 144 | 0 |
+| constants and tables | 766 | 0 | 475 | 291 | 0 |
+| global variables | 42 | 0 | 1 | 41 | 0 |
+| members | 1,971 | 0 | 2 | 1,969 | 0 |
+<!-- names of the editor:end -->
 
 ## What the table says
 
-`homm4 name-review` makes it from the source and from `config/symbols`, so nobody edits it. A row has the kind, the name with
-its class (`-` for an unnamed namespace), the file, and the best hint there is:
+`homm4 name-review --write` makes it from the source, from `config/symbols` and from the type information in both programs. A row has the kind,
+the name with its class (`-` for an unnamed namespace), the file, and the best hint there is:
 
 | Hint | Meaning |
 | --- | --- |
 | `map` | the debug map has a function of this class and name, but that it is the one at this address is a proposal |
+| `proposed B`, `proposed C` | homm4-symbols gives this function to the address, and the debug map has no such name. The letter is its tier. What a B rests on stands in that project and not here: look there before you change such a name |
+| `as X` | a witness has the last part of the name, but in another class. It proves nothing here |
+| `as in UNIT` | the debug map has a constant or variable of this name in another unit, as with the many `k_version` |
 | `get_x`, `is_x`, `has_x`, `x`, `set_x` | the class has this function in the debug map, so the member behind it was most likely called `m_x` |
 | `text: X` | the last part of the value is a text of the source, most often the keyword of a table |
+| `key: X` | the constant is a text, and its name says what its key says |
 | `-` | none: the name says what we think the thing is |
+
+The last two columns are written by hand, and `--write` keeps them:
+
+| Verdict | What `why` says |
+| --- | --- |
+| `keep` | the writer or the reader that shows that the name is right |
+| `native` | the witness that has the name and that the command does not know |
+| `rename NEW` | what the thing does. The row goes when the source has the new name |
+| `unresolved` | what would settle it |
+
+An empty verdict means that nobody has judged the name. If a judged name disappears in another way, the command says so and repeats
+what the verdict was. A name has to be judged again when a reader finds that its thing does something else; the command cannot know that.
 
 ## What counts as proof
 
 - A function: the debug map has its class and name, and the pairing with the address is certain (tier A or B). A function
   without an address, one that is always expanded, needs only the name. The name in a base class is enough, because an
-  override has the name of what it replaces.
-- A class or an enumeration: the name stands in a decorated name of the debug map or in the type information of Complete.
-- A constant or a variable: the debug map has it. It has only those that take a place in memory, so most constants can never
-  be proven.
+  override has the name of what it replaces. So is that of a class of Windows, MFC or the C++ library.
+- A class or an enumeration: the name stands, with the classes around it, in a decorated name of the debug map or in the type
+  information of `heroes4.exe` or `campaign_editor.exe`. In which file an unnamed namespace stood does not count, because classes
+  moved between 2002 and Complete.
+- A constant or a variable: the debug map has it, for one of a source file in the same unit. It has only those that take a place in
+  memory, so most constants can never be proven.
 - A value or a member: an assert of the debug build quotes it, and no other class that this source sees has one of this name.
   The map cuts these texts after 32 characters.
 
-Constructors, destructors and operators have no names of their own. Parameters and locals are not in the table: all of them
-are ours, except the few that an assert quotes.
+`homm4 name-review NAME` prints what proves a name, and `--proven KIND` lists all of a kind.
+
+Constructors, destructors and operators have no names of their own, and what a macro such as `DECLARE_DYNAMIC` declares is no name of
+the source. Parameters and locals are not in the table: all of them are ours, except the few that an assert quotes. The toolkit of the
+editor is a bought library, whose names the vendor published: [toolkit-names.tsv](../../config/reviews/editor/toolkit-names.tsv).
 
 ## How to work on it
 
 ```sh
 homm4 name-review                        # the sums
+homm4 --image editor name-review         # those of the editor
 homm4 name-review m_wounds               # what is known about one name
-grep -P "^function\t.*\tmap$" config/reviews/name-review.tsv
+grep -P "^function\t.*\tmap\t" config/reviews/name-review.tsv
+homm4 name-review --write                # after names changed: the rows anew, with the verdicts that they had
 homm4 sema shape ADDRESS                 # the function of the debug build: its length, and where it calls what
 ```
 

@@ -72,9 +72,9 @@ def flags(mark: re.Pattern = FLAG) -> list[Flag]:
     return found
 
 
-def inside(file: str, line: int) -> bool:
-    """Whether the place is in a function with one of the two comments, so that no other table has to say why it stays."""
-    return any(flag.file == file and flag.line <= line <= flag.last for flag in flags() + flags(CHOSEN))
+def over(file: str, line: int) -> Flag | None:
+    """One of the two comments above the function in which the place stands. `homm4 debt` shows the place as kept by it."""
+    return next((flag for flag in flags() + flags(CHOSEN) if flag.file == file and flag.line <= line <= flag.last), None)
 
 
 def rows() -> list[Row]:

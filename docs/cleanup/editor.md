@@ -210,7 +210,7 @@ homm4 --image editor null-constants --errors
 ```
 
 Record one row per completed file in [files.tsv](../../config/reviews/editor/files.tsv) with counts, remaining questions and the
-`sha256sum` of the reviewed file. `--unread` reopens a file whose contents changed. Record exceptions by site and reason
+`sha256sum` of the reviewed file, which `debt --read FILE` puts there. `--unread` reopens a file whose contents changed. Record exceptions by site and reason
 in [debt.tsv](../../config/reviews/editor/debt.tsv), removing spent rows. Pair each flag with [its row](levers.editor.md) in the
 [game table's format](levers.md). Keep this queue for active families and decisions. Finish when no files are unread,
 all findings are fixed or justified, all lever records pair, and every affected comparison has been verified.

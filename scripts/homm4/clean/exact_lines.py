@@ -19,9 +19,10 @@ that a unit with another object reads into config/exact/clean-lines.tsv. As long
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 from homm4.clean import comments
-from homm4.core import tsv
+from homm4.core import image, tsv
 from homm4.core.project import ROOT, includes, sources
 
 #: The first number that takes three bytes.
@@ -31,15 +32,16 @@ LINE = re.compile(r"[ \t]*#[ \t]*line[ \t]+(\d+)")
 VA_H = re.compile(r'[ \t]*#[ \t]*include[ \t]*"(?:\.\./\.\./include/game/)?va\.h"[ \t]*')
 CLAIM = re.compile(r"([ \t]*)(?:VA|DATA_AT)\([^()\n]*\)[ \t]*")
 INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*[<"]([^>"]+)[>"]', re.M)
-NEEDED = ROOT / "config/exact/clean-lines.tsv"
+GAME, EDITOR = ROOT / "config/exact/clean-lines.tsv", ROOT / "config/exact/editor/clean-lines.tsv"
+NEEDED = GAME if image.IS_GAME else EDITOR
 NEEDED_HEAD = """GENERATED: `homm4 clean --without-lines --verify` makes it again. The files of the source branch whose copies in its exact
 build get empty lines, or the include of va.h (homm4.clean.exact_lines): those that `unit` reads, whose object is another one
 without them. Measured on all units; a table without rows says that no file needs them."""
 
 
-def needed() -> set[str] | None:
+def needed(table: Path = NEEDED) -> set[str] | None:
     """The files that get what `rows` finds for them; all of them as long as nobody has measured."""
-    return {row["file"] for row in tsv.read(NEEDED)} if NEEDED.is_file() else None
+    return {row["file"] for row in tsv.read(table)} if table.is_file() else None
 
 
 def read_by(unit: str) -> set[str]:

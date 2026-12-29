@@ -6,11 +6,13 @@ would: could we have written this in 2002? It finds what no search knows, such a
 says more than the code does, or a comment that the code contradicts.
 
 ```sh
-homm4 debt --unread        # the files that nobody has read whole yet, and how many are done
+homm4 debt --unread        # the files that nobody has read whole as they are now, and how many are done
+homm4 debt --read FILE...  # after reading them again: their rows get the hash of the present text
 ```
 
-**All files have been read whole**, 643 sources and 796 headers, from 25 to 27 December 2026. A file that is added counts as unread
-until it has its row.
+**All files have been read whole once**, 643 sources and 796 headers, from 25 to 27 December 2026. A file that is added counts as unread
+until it has its row, and one that changed since it was read counts as unread again. That holds for 900 files, 517 of them changed
+by the pass that wrote `NULL` for null pointers; the [second round](audit.md#the-second-round) reads them again.
 
 ## How a file is read
 
@@ -19,7 +21,7 @@ decides first: 10,486 of 12,986 functions have its size and all its calls at the
 what is left to judge is names, constants and comments. The others get the full look.
 
 - [config/reviews/files.tsv](../../config/reviews/files.tsv) has a row for each file that was read: its functions, how many
-  changed, and in a few words what is left. A file gets its row only when all of it was read.
+  changed, in a few words what is left, and the hash of its text. A file gets its row, or a new hash, only when all of it was read.
 - A verdict other than "natural" stands with its reason beside the function in `config/inlines/read`
   (`homm4 sema inlines FUNCTION --read --note "..."`).
 - What stays open, and why, goes into the table below.
@@ -33,7 +35,6 @@ what is left to judge is names, constants and comments. The others get the full 
 | `t_mini_map_renderer::t_impl::draw` | The local pointer `layer_map` is tested and used once, and the loop reads the member again. Nobody would take the trouble | Without it, or with it in the loop too, the function is not exact |
 | `k_team_view_nothing` in `map_renderer.cpp` and `mini_map_renderer.cpp` | The number is `k_max_players`: only `t_adventure_frame` gives it, under that name. Exact so in both | The two change in one commit, when `map_renderer.cpp` is free |
 | `t_mini_map_renderer::t_impl::draw` | The local pointer `tile_color_map` is tested and used once, and the loop reads the member again. Nobody would take the trouble | Without it, or with it in the loop too, the function is not exact |
-| `0x0077ed10` `t_map_renderer::t_impl::dirty` | The include of `surface_description.h` in `map_renderer.cpp`: nothing there needs the header | Without it the function is not exact. It lacks only symbols in front of it, and no function of 2002 is missing in the unit: [levers.md](levers.md) |
 | `k_view_cell_shift`, `k_view_cell_size` in `map_renderer.cpp` and `abstract_adventure_map.cpp` | Both files keep the size of a cell for themselves; `abstract_adventure_map.h` would be the place | `abstract_adventure_map.cpp` was in other hands, and every file that sees the header has to be compiled again |
 | `t_adventure_frame_listener`, the four empty functions | The Mac version has them between `on_frame_closed` and `stop_listening`, as `on_armies_changed`, `on_materials_changed`, `on_towns_changed`, `close_dialog`. Windows folds them, so its order says nothing | This review does not move definitions |
 | `t_ai_combat_data_cache::generate_attack_angles` | The point `start` is never used, and two whole numbers beside it hold what it should | With `start.row` and `start.column` in the loops 98.42 |

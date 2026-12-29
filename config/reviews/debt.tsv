@@ -45,8 +45,7 @@ bare block	src/game/network_manager.cpp	{	The lock ends there, before the messag
 bare block	src/game/window_paint_surface.cpp	{	The selector gives the old bitmap back there.
 bare block	src/game/main_menu.cpp	{	The lock ends there, before the game starts: its loop at 0x76f8e0 and 0x7719b2 runs before launch_game (0x76f8ff) and close (0x7719d5).
 bare block	src/game/windows_game.cpp	{	A case with a variable behind the test that leaves it.
-enum kept as int	*	m_modal_result = *	The result of a dialog is an int, and each dialog has its own enum for it.
-compiler expansion	src/game/adjusted_*_cache.cpp	if (m_data != 0)	The count goes to 0 only where there was something to delete.
+compiler expansion	src/game/adjusted_*_cache.cpp	if (m_data != NULL)	The count goes to 0 only where there was something to delete.
 device for the inliner	include/game/abstract_script_*.h	k_factory;	The compiler makes a static member of a template only where something names it.
 device for the inliner	src/game/bitmap_layer.cpp	int *pitch = dest.get_pitch();*	Nobody reads it, but ten functions of the debug build of 2002 have their size only with it, and two of the game their code.
 device for the inliner	src/game/adv_keymaster_tent.cpp	t_creature_array&*creatures*=*army->get_creatures();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -64,7 +63,6 @@ device for the inliner	src/game/castle_window.cpp	std::vector<t_creature_ability
 device for the inliner	src/game/combat_ai_melee_action.cpp	t_battlefield&*battlefield*=*creature.get_battlefield();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/combat_ai_ranged_area_action.cpp	t_battlefield&*battlefield*=*m_battlefield;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/combat_window.cpp	t_battlefield**battlefield*=*saved_combat.get_battlefield();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/dialog_caravan_creation.cpp	m_new_army = 0;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/dialog_combat_results.cpp	t_screen_point*origin(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/dialog_combat_results.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/dialog_magic_gem.cpp	std::string*text*=*m_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -126,12 +124,10 @@ declared in a source	src/game/adventure_map_window.cpp	k_spell_cursor	With battl
 declared in a source	src/game/adventure_spell.cpp	k_text_spells_*	With combat_spell_single_target.h the object has 16 initializers and not the 11 of the executable, so the original did not include it there.
 declared in a source	src/game/hero_portrait.cpp	initialize_available_portraits	The function stands behind its first caller in the executable, and no other unit calls it.
 declared in a source	src/game/windows_game.cpp	g_ignore_input	The variable itself is defined further down: .bss has it there.
-enum kept as int	src/game/*	pair.value = *	The number beside a keyword: the lists of all enums have the same pair.
-enum kept as int	src/game/spell_icon.cpp	definition.value = *	The number beside a keyword: the lists of all enums have the same pair.
-enum kept as int	src/game/combat_window.cpp	for (i = k_terrain_grass; *	The loop counts the elements of an array.
-enum kept as int	src/game/override_input_handler.cpp	code = key_code;	The code of an event is that of a key or a character.
-enum kept as int	src/game/puzzle_window.cpp	m_color = color;	The constructor gets the color as an int, as its name in the debug build says; -1 is none.
-enum kept as int	src/game/transition_calculator.cpp	return *	The debug build has int as the result of all priorities.
+enum kept as int	include/game/string_pair.h	*t_char_ptr_pair::value: *	The number beside a keyword: the lists of all enums have the same pair.
+enum kept as int	src/game/combat_window.cpp	*choose_center_point/i: *	The loop counts the elements of an array.
+enum kept as int	include/game/key_event.h	*t_key_event::code: *	The code of an event is that of a key or a character.
+enum kept as int	include/game/puzzle_window.h	*t_puzzle_window::m_color: *	The constructor gets the color as an int, as its name in the debug build says; -1 is none.
 number for an enum	src/game/adventure_ai.cpp	army->get_patrol_type() == -1*	A mistake of the game: the author meant the radius of the patrol, which is -1 without one.
 needless cast:step of an enum	src/game/adv_shrine.cpp	*get_alignment() + k_skill_life*	The debug build has no call of enum_add there.
 needless cast:step of an enum	src/game/ai_value.cpp	*k_skill_life + alignment*	The debug build has no call of enum_add there.
@@ -195,7 +191,7 @@ bare number:loop bound	src/game/creature_stack.cpp	s_costs?i? = 100;	A step on o
 bare number:loop bound	src/game/fireball.cpp	for (int i = 0; i < 4; i++)	To the north, the east, the south and the west.
 bare number:loop bound	src/game/hero_class_properties.cpp	costs?i? = 2000;	A price in gold; the others stand below it.
 bare number:loop bound	src/game/new_map_dialog.cpp	for (int column = 0; column < 7; column++)	A line for each column: the name and the six that can be hidden.
-enum kept as int	src/game/network_combat.cpp	int * = *->get_*	With int the function is exact with both compilers, that of Complete and that of the Chinese edition; with the enums, or without the variables, with neither (95.04 and 93.07).
+enum kept as int	src/game/network_combat.cpp	* send_combat_start/*	With int the function is exact with both compilers, that of Complete and that of the Chinese edition; with the enums, or without the variables, with neither (95.04 and 93.07).
 bare block	src/game/hero.cpp	{	derandomize destroys the list of unused heroes there, before initialize: 2002 has the call at the same place and no helper.
 bare block	src/game/army.cpp	{	set_owner takes the floating object back there, before on_owner_changed: 2002 has the call at the same place and no helper.
 bare block	src/game/abstract_adventure_map.cpp	{	init destroys each of its two row maps before it goes on: 2002 has the calls in the same order and no helper.
@@ -245,13 +241,11 @@ bare number:in code	*	*cmp(*	The length of the text beside it.
 bare number:in code	*	put<unsigned short>(stream, [0-9]*);	The version of the file that is written.
 bare number:in code	*	case [0-9]*:*	The switch says what is compared.
 bare number:in code	*	return *[0-9]*;*	The name of the function says what the number is.
-enum kept as int	src/game/adventure_events_set_owner.cpp	m_kind = *	An int in the file and in the class: a put of the enum would have been a function of its own in 2002, and there is none.
-enum kept as int	src/game/adventure_events_spells_effect.cpp	m_effect = *	An int in the file and in the class: a put of the enum would have been a function of its own in 2002, and there is none.
+enum kept as int	include/game/adventure_events_set_owner.h	*::m_kind: *	An int in the file and in the class: a put of the enum would have been a function of its own in 2002, and there is none.
+enum kept as int	include/game/adventure_events_spells_effect.h	*::m_effect: *	An int in the file and in the class: a put of the enum would have been a function of its own in 2002, and there is none.
 bare block	src/game/adventure_ai.cpp	{	PROFILE_BLOCK measures until the end of the block, and that is the whole move.
 bare block	src/game/new_map_dialog.cpp	{	t_directory_changer goes back to the old folder there.
 device for the inliner	src/game/adventure_ai.cpp	t_material_array*total_cost*=*option.cost***option.count;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/sorted_clip_list.cpp	bool*is_equal*=*false;*	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.
-device for the inliner	src/game/sorted_clip_list.cpp	int*next*=*count*1;*	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.
 warning of clang:conditional-uninitialized	src/game/adv_move_booster.cpp	stack.add_timed_bonus(stat,*	Never happens: this object has five kinds, and the switch has a case for each.
 warning of clang:conditional-uninitialized	src/game/adventure_ai.cpp	execute_best_purchase(best_option, best_index, *	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	*resources_layer->*	Not read before it has a value: the same test stands in front of the place that sets it.
@@ -300,7 +294,7 @@ warning of clang:conditional-uninitialized	src/game/simulated_combat.cpp	if (dis
 warning of clang:conditional-uninitialized	src/game/simulated_combat.cpp	*best_speed)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/skeleton_transformer_window.cpp	*get_traits(new_type)*	Never happens: every creature of the game has a level from 1 to 4, and the button of a hero is off.
 warning of clang:conditional-uninitialized	src/game/spellbook_window.cpp	if (tab == k_tab_count)	Not read before it has a value: the loop always runs at least once.
-warning of clang:sometimes-uninitialized	src/game/spellbook_window.cpp	*entry.artifact_icon != 0*	Never happens: each entry has both icons from the beginning.
+warning of clang:sometimes-uninitialized	src/game/spellbook_window.cpp	*entry.artifact_icon != NULL*	Never happens: each entry has both icons from the beginning.
 warning of clang:conditional-uninitialized	src/game/threat_footprint.cpp	*current_direction;	Retail bug, with a remark there.
 warning of clang:overloaded-virtual	include/game/combat_non_blocking_message_displayer.h	*	Meant so: this one has the time as well, and calls the one of the base.
 warning of clang:overloaded-virtual	include/game/creature.h	*add(t_creature const&*	Another function of the same name: this one joins stacks, that of the base takes an artifact.
@@ -330,9 +324,8 @@ warning of clang:implicit-fallthrough	src/game/adventure_frame.cpp	case k_messag
 warning of clang:return-stack-address	src/game/artifact_keyword.cpp	*	The string dies, but its letters live on in the map. The source says so.
 warning of clang:dangling-gsl	src/game/default_artifacts.cpp	*spell_name = *	The string dies, but its letters live on in the table of the spells. The source says so.
 warning of clang:dangling-assignment-gsl	src/game/quest_log_window.cpp	entry.text = *	The string dies, but its letters live on in the table of the texts. The source says so.
-warning of clang:tautological-undefined-compare	include/game/counted_object.h	if (this != 0)	The authors called it for null pointers, and the game has the test.
+warning of clang:tautological-undefined-compare	include/game/counted_object.h	if (this != NULL)	The authors called it for null pointers, and the game has the test.
 warning of clang:constant-conversion	src/game/compressed_filter.cpp	header[[]1] = gz_magic[[]1];	The second byte of every gzip file, 0x8b, in an array of char.
-warning of clang:unreachable-code	src/game/adventure_ai.cpp	m_map.is_game_over();	The flagged block of do_turn, see docs/cleanup/levers.md.
 warning of clang:unreachable-code	src/game/sorted_clip_list.cpp	int missing = 0;	The return in front switches the test off. The source says so.
 goto	src/game/draw_adventure_tile.cpp	*next_*_column*	Nothing of the column is to be drawn. The jump leaves two blocks and still counts the light for the next column, which continue would not.
 comma operator	src/game/compressed_filter.cpp	*deflate(*	The debug build of 2002 has one call of deflate and these distances; a loop that calls it at its head and tests in its body gives other code there and in the game.
@@ -347,8 +340,8 @@ true or false as number	src/game/override_input_handler.cpp	*flags[[]?] != true*
 true or false as number	src/game/adventure_map.cpp	*team_is_human[[]*	The map has the vector as one of unsigned char, and its elements say yes or no.
 true or false as number	src/game/battlefield.cpp	*memset(result, *k_direction_count)*	Fills an array of bool.
 true or false as number	include/game/abstract_tile.h	*m_has_rock_terrain_transition(false)*	A field of one bit.
-compiler expansion	src/game/font.cpp	if (m_characters != 0)	The debug build of 2002 is nine bytes longer than with the plain delete.
-compiler expansion	src/game/scroll_menu.cpp	if (m_animator != 0)	The debug build of 2002 is nine bytes longer than with the plain delete.
+compiler expansion	src/game/font.cpp	if (m_characters != NULL)	The debug build of 2002 is nine bytes longer than with the plain delete.
+compiler expansion	src/game/scroll_menu.cpp	if (m_animator != NULL)	The debug build of 2002 is nine bytes longer than with the plain delete.
 compiler expansion	include/game/simple_adv_object_image.h	*	The copy calls the constructor of the base without arguments, as the debug build of 2002 does; that of the compiler would copy the base.
 compiler expansion	include/game/quad.h	*	The first compiler of 1998 gives the code of the Chinese edition only with a written one.
 compiler expansion	include/game/counted_ptr.h	*	The code is the same with that of the compiler. The class is a template with a pointer that it counts, and its other constructors stand beside it.
@@ -358,7 +351,7 @@ device for the inliner	src/game/teleport_ability.cpp	t_battlefield&*battlefield*
 device for the inliner	src/game/seminary_window.cpp	t_skill*skill;	Nobody reads it, but the debug build of 2002 constructs it, and with it the function is exact with both compilers.
 device for the inliner	src/game/army_info_window.cpp	int*bonus*=*0;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/new_map_options_dialog.cpp	t_player_setup_controls&*controls*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-enum kept as int	src/game/battlefield.cpp	int*level*=*get_castle_level();	An index of the table; the debug build of 2002 has the variable.
+enum kept as int	src/game/battlefield.cpp	*::get_castle_wall_bonus/level: *	An index of the table; the debug build of 2002 has the variable.
 needless cast:step of an enum	src/game/skill_properties.cpp	*t_skill_mastery(mastery + 1)*	The debug build has no call of enum_add there.
 needless cast:step of an enum	src/game/town.cpp	*k_building_library_1 + i*	The debug build has no call of enum_add there.
 reinterpret_cast	src/game/network_manager.cpp	*unsigned long const[*]>(data)*	The numbers stand in front of the bytes of the message.
@@ -481,7 +474,7 @@ bare number:in code	src/game/combat_terrain_map.cpp	*.cost*	The cost of a step, 
 bare number:in code	src/game/combat_window.cpp	*high* 255*	The greatest height that a vertex can store.
 bare number:in code	src/game/fire_ring.cpp	radius = 24;	In sixteenths of a cell.
 bare number:in code	src/game/fire_ring.cpp	*distance *	In sixteenths of a cell.
-bare number:in code	src/game/fire_ring.cpp	get_basic_target_list(battlefield, position, 0, 3, targets);	The size of the creature in the middle; here none stands there.
+bare number:in code	src/game/fire_ring.cpp	get_basic_target_list(battlefield, position, NULL, 3, targets);	The size of the creature in the middle; here none stands there.
 bare number:in code	src/game/attack.cpp	*m_attacker_count + 9) / 10*	One of ten attackers, rounded up.
 bare number:in code	src/game/attack.cpp	k_combat_random_hypnotize) < 3	Three of the ten numbers of the roll.
 bare number:in code	src/game/attack.cpp	int *damage = m_attacker_count * 30;*	What the lightning of one creature does.
@@ -736,15 +729,13 @@ needless cast:same type	src/game/abstract_adventure_map.cpp	*static_cast<int>(ge
 placeholder	include/game/combat_random_number_generator.h	*k_combat_random_unknown_*	Nobody asks for it: only the number of the purposes says that it was there.
 same constant twice	src/game/*	*k_front_of_backpack *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
 declared in a source	src/game/*	k_text_*	can_cast and adventure_frame define these texts, and no header of theirs is known to have named them.
-device for the inliner:braces around one statement	include/game/vector_set.h	is_new = false;	Chosen, not proven: the remark above the function says what else fits.
 device for the inliner:only set	src/game/combat_obstacle_placer.cpp	t_map_point_2d *old_offset(-1, -1);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 assignment in a condition	src/game/adv_blacksmith.cpp	if ((value = ai_value_of_artifact(query) / cost) > 0.0f)	The value is a variable of the function and goes into the list. The game stores it and compares what it has stored.
 score in a comment:in evidence	include/game/artifact_props.h	*	The text of the game for the artifact.
 score in a comment	src/game/creature.cpp	*44% for a novice.	What the player meets, not how much is equal.
-enum kept as int:local or variable	src/game/army.cpp	int index = event_type;	An index of the array; the debug build copies the parameter.
-enum kept as int:local or variable	src/game/combat_window.cpp	int *index = terrain;	An index of the array; the debug build has room for the copy.
-enum kept as int:assignment	src/game/dialog_file.cpp	count = get<t_player_color>(stream);	A count, which an older game wrote as the color behind the last one.
-enum kept as int:result	src/game/network_message.cpp	return get<t_network_message_type>(?this);	The debug build has int as the result.
+enum kept as int	src/game/army.cpp	*::execute_script/index: *	An index of the array; the debug build copies the parameter.
+enum kept as int	src/game/combat_window.cpp	*_texture/index: *	An index of the array; the debug build has room for the copy.
+enum kept as int	src/game/dialog_file.cpp	* read/count: *	A count, which an older game wrote as the color behind the last one.
 true or false as number:stored	src/game/adventure_frame.cpp	put<unsigned char>(*message, *);	A flag of the message is one byte.
 true or false as number:compared	src/game/shared_file.cpp	if (result == true)	The game compares with 1 there, and with the plain condition its code would be another.
 call 2002 lacks	src/game/ai_value.cpp	set<t_spell>::*() const*	Complete has the loops in another form than the debug build. The remark above the function says so.

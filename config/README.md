@@ -11,7 +11,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `exact/checksum.tsv` | the adjustors of which LINK merges more or less than in the original, for the same: `rva unit name` | the same |
 | `exact/order.tsv` | functions, tables and type information that stand elsewhere in their object than in the original, for the same, a row for each block of them that stands together: `rva unit section name last behind was` | the same |
 | `exact/mark.tsv` | the descriptors `??_R3` whose attributes in our object are not the original's, for the same: `rva unit name ours original`. This kind changes a byte in the copy of an object, no order | `homm4 link --exact --write` |
-| `exact/clean-lines.tsv` | the files of the source branch that need the empty lines of its exact build, and a unit that shows it: `file unit`. Missing until it is measured; then every file gets them | `homm4 clean --without-lines --verify` |
+| `exact/clean-lines.tsv` | the files of the source branch that need the empty lines of its exact build, and a unit that shows it: `file unit`. `exact/editor/clean-lines.tsv` is that of the campaign editor. Missing until it is measured; then every file gets them | `homm4 clean --without-lines --verify` |
 | `exact/link_state.tsv` | `link_state.tsv` of the exact link | `homm4 link-diff --write --image build/link/exact` |
 | `match_baseline.tsv` | the banked scores, one row for each address | `homm4 status update` |
 | `match_baseline.editor.tsv` | the campaign editor's scores | `homm4 --image editor status update` |
@@ -32,8 +32,10 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `reviews/absent.tsv` | ordinary and static functions of the debug build that our source lacks: `unit name verdict ours reason` | hand |
 | `reviews/link-candidates.tsv` | functions that LINK may have seen and our objects lack or have as another kind: `question unit function size relocations place likely evidence`; [leads](../docs/todos/leads.md) | hand |
 | `reviews/debt.tsv` | places that `homm4 debt` finds and that stay, with the reason: `kind file text reason` | hand |
-| `reviews/files.tsv` | game files that were read whole and judged: `file functions changed left` | hand |
-| `reviews/name-review.tsv` | names of the source that no witness of the original has: `kind name file hint` | `homm4 name-review --write` |
+| `reviews/files.tsv` | game files that were read whole and judged, with the hash of the text that was read: `file functions changed left sha256` | hand, the hash by `homm4 debt --read FILE` |
+| `reviews/name-review.tsv`, `reviews/editor/name-review.tsv` | names of the source that no witness of the original has: `kind name file hint verdict why` | `homm4 name-review --write`, the last two columns by hand |
+| `reviews/enums.tsv`, `reviews/editor/enums.tsv` | every enumeration: `file enum values proof leads verdict why` | `homm4 enums --write`, the last two columns by hand |
+| `reviews/editor/toolkit-names.tsv` | our names in the header of the bought toolkit, with the name that its maker published: `kind name published basis` | hand |
 | `reviews/debug_map.tsv` | what Complete does otherwise than the debug build, with the reason: `cause unit name reason` | hand |
 | `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches in the code and the header, SafeDisc's decoys | hand |
 | `retail/marks.tsv` | the descriptors of the classes that have a base twice, with the unit whose copy the original has: `rva unit name` | `homm4 link --exact --write` |

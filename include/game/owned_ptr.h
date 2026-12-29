@@ -48,7 +48,7 @@ t_owned_ptr<t_type>::~t_owned_ptr()
 template <class t_type>
 t_owned_ptr<t_type>& t_owned_ptr<t_type>::operator=(std::auto_ptr<t_type> new_ptr)
 {
-	assert(new_ptr.get() == NULL || new_ptr.get() != m_ptr);
+	assert(new_ptr.get() == 0 || new_ptr.get() != m_ptr);
 	delete m_ptr;
 	m_ptr = new_ptr.release();
 	return *this;
@@ -84,7 +84,7 @@ t_type* t_owned_ptr<t_type>::release()
 template <class t_type>
 void t_owned_ptr<t_type>::reset(t_type* new_ptr)
 {
-	assert(new_ptr == NULL || new_ptr != m_ptr);
+	assert(new_ptr == 0 || new_ptr != m_ptr);
 	std::swap(m_ptr, new_ptr);
 	delete new_ptr;
 }
@@ -137,7 +137,7 @@ t_type* t_owned_array<t_type>::get() const
 template <class t_type>
 void t_owned_array<t_type>::reset(t_type* new_array)
 {
-	assert(new_array == NULL || new_array != m_array);
+	assert(new_array == 0 || new_array != m_array);
 	std::swap(m_array, new_array);
 	delete[] new_array;
 }

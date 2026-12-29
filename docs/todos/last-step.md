@@ -205,6 +205,8 @@ look for: something in the original that names all these classes once, in this o
 **`battlefield`**: `_Construct` of a `t_screen_rect` stood behind `copy_backward` of the castle's models, since only `set_transparency`
 asked for it. With `#include "rect_list_cache.h"` it stands where the original has it, and no function changes. Tried without success:
 `rects.insert(rects.end(), rect)` for `push_back` (the compiler expands `insert` then, and two functions of the object are gone).
+The line is gone again since 29 December 2026: `_Construct` stands at its place without it by now (compiled; which change did that was
+not looked for), and all the line still did was to put some of the type information in order.
 
 Its type information and adjustors are left to the table of the exact link: 71 sections stand elsewhere (44 and 27; 66 before the
 include), and no natural form was found. Tried, 26 December 2026, so that nobody does it again:
@@ -274,6 +276,11 @@ source needs in front of the own header, and took one or two needless ones out t
 gone (168 texts and one). Two keep their flagged line: `map_renderer` (`surface_description.h` for `t_impl::dirty`, 120 and 450
 texts) and `adv_object_type` (`adv_object_strings.h` for `read`, 29 and 12). In both every text that compiles leaves that one
 function and no other.
+On 29 December 2026 neither line was needed any more: other headers had changed since, and both functions are exact without them. And
+a plainer order was found for the two that had a header in front of their own. `adv_dwelling` reads the headers of the library first, then its
+own, then the others in the order of the alphabet: `read` is exact, and the table of the exact link needs 1 row for 7. (`adventure_ai` has the
+same order now, 4 rows for 9.) `adventure_frame` reads its own header first and that of its listeners behind it: `dig` is exact in both
+editions. [The lead](leads.md#order-of-the-headers) asks for the other units.
 
 **The rows of handlers have no source behind them.** The compiler makes these classes at the end of the file, in the order of their
 first use, 3 to 14 KB apart; in a table of 16 KB that is an order of chance. Read in the order of the original, their places in the

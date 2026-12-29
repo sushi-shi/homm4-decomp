@@ -62,7 +62,7 @@ inline bool t_script_unary_expression<t_expression, t_subexpression>::write(std:
 template <class t_expression, class t_subexpression>
 inline t_subexpression const& t_script_unary_expression<t_expression, t_subexpression>::get_subexpression() const
 {
-	assert(m_subexpression_ptr.get() != NULL);
+	assert(m_subexpression_ptr.get() != 0);
 	return *m_subexpression_ptr;
 }
 

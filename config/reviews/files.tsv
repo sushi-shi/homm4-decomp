@@ -458,7 +458,7 @@ src/game/combat_actor_model_cache.cpp	25	0	-	5885f781f36163b054ce64dba8c1a6961d9
 include/game/combat_actor_model_definition.h	7	0	-	eefb6415014f63eb98969e0217486b52fc1a7abacdd18991c2a646bd111f1f66
 src/game/combat_actor_model_definition.cpp	3	0	-	9891a0582e975e72d967a1a42b9330a2bbf359a981833b50c5bd51f3ccb5fef1
 include/game/combat_ai.h	2	0	read twice	4ecdec7b667ed2ce4b8188bfd1528355c658a9a1daf7e5ba8a35a03bc896180b
-src/game/combat_ai.cpp	23	0	read twice; read only, somebody else held it; layout: the namespace is not indented	36a139e0a5e342eac2f908209d86b51b06502f74c23dae7ad0bc18e48d01f3ac
+src/game/combat_ai.cpp	23	0	read twice; read only, somebody else held it; layout: the namespace is not indented	45b8a3e1c9bd12a3b03c312b7c2abc863abde0b1e5c71be698961538150e1b87
 src/game/combat_actor_model_cache.cpp	25	0	-	3fe037cc1ef5fd22e459dbb2a8de6b37f3d5d1919dbbdc402ede3e85cffad23c
 include/game/combat_actor_model_definition.h	7	0	-	489789c88740b0ec3b6471946b1a981b5a96c8fd329225d1ca96b4f29a9bf4c7
 src/game/combat_actor_model_definition.cpp	3	0	-	bb1dc6df89d95108260a38d7a8d2f66ef71255b8fc2c765cc645aa2d7dea24f1
@@ -713,7 +713,7 @@ src/game/dialog_caravan_initial.cpp	3	0	-	55e795e021754ed6137d4fe0e56ef1c53e9889
 include/game/dialog_caravan_view.h	0	0	-	45b30937832e88b49f1bd837166b213026b3b88bbeb1b8c784de6058fdee0d1c
 src/game/dialog_caravan_view.cpp	8	0	-	614499145900b2964904d20e473972a129d00c6c98f9aa02cfe36e2c7ea260f9
 include/game/dialog_charm.h	1	0	-	01e730959d410c2bc859f57dce81a9aa61d94bbf19423d6bc26b4c0be75e6ace
-src/game/dialog_charm.cpp	8	0	-	622c0569c359b916ea5a19d12a94324ba4577c87cb1eb18691b31965e62adc35
+src/game/dialog_charm.cpp	8	0	-	2f272d7a505be404e0e4faa06a8f2a82435db4ccc73c09f05979b852913c994e
 include/game/dialog_cheat.h	0	0	-	6bc791abb94990d171a378e2e22a539bdf8849852671b2cee87f19f383af9d01
 include/game/dialog_choose_lord.h	0	0	-	9cb640a28fe5bb36ebd7670055221f9f0f5186b649e58898d633f86fd83477c6
 src/game/dialog_choose_lord.cpp	10	0	read twice	e578b861c6fe2214d2b8d437c2367d4b616011b9100a55416c8bdd040353c672
@@ -850,7 +850,7 @@ src/game/gateway_base.cpp	13	0	teleport_army: 3 bytes in front of the first asse
 include/game/get_application_guid.h	0	0	-	d50dfc9a161518eeeaa3924829f2fc2dd2fd7fd98393e98d2343bbf53d16d909
 src/game/get_application_guid.cpp	2	0	-	996c3d398055c9e1732e86e5f604291f7dd5fd12e1f2683d49091d119ed0a082
 include/game/get_artifact_damage_modifier.h	0	0	-	5de6975e13080282c5f4a46a9dcd5703eb1fa7a198c4ddac727245e61bb5f609
-src/game/get_artifact_damage_modifier.cpp	73	0	get_artifact_damage: 7 bytes of the debug build, a constant in a local, are not explained	0ec186860b7bbd0388f26034b118855d28f3fbf3f6b6c656b00f752f2eb98f5e
+src/game/get_artifact_damage_modifier.cpp	73	0	get_artifact_damage: 7 bytes of the debug build, a constant in a local, are not explained	1335d97cc385a1852faca63b6ab39921d5175fe548be3011fda274161680111a
 include/game/global_event.h	7	0	-	da7c12d48c5bc92bc53afdd2a86cac25d96f1e58b1795848e2ee793bec06d211
 src/game/global_event.cpp	18	0	-	0a7db68cb797914f8e4b7cc95368c084775895280bf65cee779ec1fe55ff726c
 include/game/greatest_common_divisor.h	2	0	-	12b887f12965bc70f528803107660b0cb52ec610a92e597bde15cdb43d074444
@@ -921,7 +921,7 @@ include/game/main_menu.h	0	0		42d78bf100b2c59c9318ced8a97de725201c0ab84e090135e6
 src/game/main_menu.cpp	76	4	read_network_game, net_join and net_host are other functions in 2002; read twice	34a7f3e8212f81bf1e521fe41183bea32d1676d7b0205b5e37418e1f1329a12b
 include/game/main_window.h	0	0		e96c0e0d494a575d36a8b9ef9bd2111cd9dda9f4b31465764a5b5b68ead85f73
 include/game/mana_leech.h	0	0		a0f1ce3a62c0350a0554a4f480d9a1e45aed8627606886acdd311bdaf01ecbce
-src/game/mana_leech.cpp	7	0		a945ced7659430f45e17a220a3c222a2d2a8fa404cab3a03797e5d64f0005f9e
+src/game/mana_leech.cpp	7	0		58a18eaa0d30414fb59594a6be622d47146b852d9ea171aae6aed307c0dc3276
 include/game/mana_source.h	0	0		1835a7cc2e9b2868855496f4547d26e1ca4bd721dca6bf079f62314afd209a2b
 src/game/mana_source.cpp	8	1		8fb280bb2a7f1befc9d5d5049eef4adb9194b9e5bd733bf23bb1329be9e3cd51
 include/game/map_header.h	0	0		6cb979fb8bfb65dfd8c5154522ed6f7f833032acb7f2df817af9562ca9f9fd74
@@ -933,7 +933,7 @@ include/game/map_rect_2d.h	16	0		0bf9bef4d5dd5763d5fb13c5eaff58ef70e9df458efd4a8
 include/game/map_segment_overlay.h	4	0		e1931e425c5d034b2b53c35f236b334171eb8d63343a0d8a9f2515c4c06f5c9b
 include/game/map_size.h	0	0		4f1f7c2e82b643cfa7c613b7b58f13165249a342e572fb2f6517b75e3be18639
 include/game/martyr.h	0	0		f1ddd5fb786bb7e0857d0836c6580760f41e0f032d1cbb8b9537ab1454d37153
-src/game/martyr.cpp	12	0		da600c3d42b9870ebebd96f6385cb333a6a35f4988147e31c5d99efec18d9fc6
+src/game/martyr.cpp	12	0		f1cbf8a8b63ee828848101d9078a0c48129bbfcbe993f9b91bb212c37291ffaf
 include/game/mass_spell.h	0	0		dcd3b3892a6abb3e9d2b04798fb555b024bf69bc3bf1f1ca91b95f32512cf0ca
 src/game/mass_spell.cpp	53	0	read twice	861f711e38fc63d7c1006db59f1a7e3332bc38d57b192226e7ba856079528295
 include/game/material.h	0	0		f34a7ec537005efdfc44d987da8ac0cc0485d01a250627fb7aff106e28273636
@@ -1362,7 +1362,7 @@ src/game/spell_properties.cpp	22	0	get_ai_type calls the constructor of t_enum_m
 include/game/spell_set.h	0	0	-	e3016add07ef6bbd5c9881c06d7b74400508958fcc56e7a89c67475f274c55d2
 src/game/spell_set.cpp	3	0	read twice	f530537829b343e51959817855b713fd2f01ddc2a1198609d5f9e50051d727f3
 include/game/spell_sparks.h	0	0	-	e5801bedf7097762147b1c8ecb5d37618b14a8f2d3587bf0d2521530d6ca4929
-src/game/spell_sparks.cpp	18	1	read twice	19aab4705c354204382801f8f99a37d0318eb1168366c669da084bac5630ea11
+src/game/spell_sparks.cpp	18	1	read twice	8b490889be76932fe216389a2c17363bcd870fc7b851c40f575db8a275f503a0
 include/game/spellbook_window.h	1	0	-	39e87ca1aacd0fdf5a120132c4e1af79b40af99b850e369a4300531eff062497
 src/game/spellbook_window.cpp	52	0	add_artifact: one byte of the debug build is not explained; read twice	84c36c8f4c31140b99b9228cf4ba6d494b104fc6636f771b3cd9553d45b7743c
 include/game/split_creatures_dialog.h	2	0	-	0edf53b50a13a4978cbf5b84826549023bb175861dbfa642a22b7bc4691ee9c7
@@ -1381,7 +1381,7 @@ src/game/stationary_adventure_object.cpp	16	0	-	9be76cabd2fe654766216bda753cf652
 include/game/stationary_combat_object.h	4	0	-	90e5dbd50f9aeb01aefe9e7161cdfc8e572fe793de2c5560d010c75189ca119a
 src/game/stationary_combat_object.cpp	36	0	place_during_read: four calls more in 2002 are not known	5f43c7d4d54ea446acc53ee010a867fcac740e2787f8051842959e334a0f686d
 include/game/steal_enchantment.h	0	0	-	e02b057d812cd83b2a3386243bc2c330d927c068051ff0e39ab98a6200a3c23e
-src/game/steal_enchantment.cpp	10	0	-	1933ea3aa133849cb06d731f29679ad7f052dba5a066ead604601a221f1f2ffd
+src/game/steal_enchantment.cpp	10	0	-	b901c3d7420a1174cdd9a0ec81d082fdc4bcc82673c0f1ddbd9303ac2595809a
 include/game/stoning_animation.h	0	0	-	bde4b60a7492f2632664923d51148fec9648c08f8e386d0fdfaa6657f319493d
 src/game/stoning_animation.cpp	4	0	t_freeze_animation::on_idle: 35 bytes more in 2002 are not explained	92ee3173ccc1396829f95d00b618598387c0bb3d8f45a1f683ba326b6e656b02
 include/game/streambuf_adv_map_point.h	4	0	-	121ba71e1fc19d8ba0a5d52cd143102c08992ea13f137ac92443aeaf7e575485
@@ -1398,7 +1398,7 @@ include/game/string_vector.h	0	0	-	127c25aaa2f590fd8e577592e7820b182ebfe8686d131
 src/game/string_vector.cpp	4	0	-	369e255a7da40b97ba9a77765ac1bceb6293a4bc3d89dbbcf38b204713f0e438
 include/game/strip_resource_name.h	0	0	-	0096920401418a4123dfd47f2737c6f63f00274b8347349fc89f06b27aca6fe4
 src/game/strip_resource_name.cpp	8	1	-	5bb8f1a0b845a08e7aabcb67b119e60db467a9412670053423aa3084d1e3a560
-src/game/summon_obstacle.cpp	15	0	-	d4c7c749ee2fc6e35d09a2fea8a86e80e23e7a48b659bc9281713fd8c14126fb
+src/game/summon_obstacle.cpp	15	0	-	c5086db0bbf24a97cae3e32849f162d84be09ce20bbce164d7ea4bb1d9792db1
 include/game/summoning_spell.h	1	0	-	8f91eda93c05d1b60dae979957074f1aff849eaa0b320d1f6fef14ecf8fc8aca
 src/game/summoning_spell.cpp	14	1	get_summoning_value: 2002 copies one double more behind the comparison, which one is not known; read twice	15dd4e19f3e1227ce9319735bcd3c54082e1710ed71ddd95149193b354e6d312
 include/game/surface_description.h	3	0	-	2a2bbabec1d265f57f031fdfe8b712203421a25d211e40cc1ff35bbe02253ecf
@@ -1505,7 +1505,7 @@ src/game/obstacle_brush_layer_map.cpp	1	0	-	95e4dbf0baa03a2753cf0b4d60778cd0440c
 src/game/version.cpp	1	0	-	30e322037bf677fe4f6244da2e1524640ffa64894bed5ab0d29cddd56291ec15
 include/game/vector_set.h	15	0	-	aaebbc8403694515e9329c3a398c56b82efa0cdf4a4b2e5d672dbced62da0af2
 include/game/combat_window.h	12	0	names marked as guesses in the header stay so; nothing shows a better one	b199c1693064ed150bec9c00f7b9051396092ce8de54b8a37003ebb55e37bd33
-src/game/combat_window.cpp	119	0	auto_arrange: living_count is never different from own_stacks, what it was for is not known	8bf07fabae7c5aa098257a5a1d1e5ec8a5c55d79b30cd8a23542c9c963566977
+src/game/combat_window.cpp	119	0	auto_arrange: living_count is never different from own_stacks, what it was for is not known	cb9e6b6881ab49c684d2c7734db5b03f5aabacb644f743ea481ec4f90de784c0
 include/game/combat_header_obstacle_data.h	0	0		7c84a2887d02703d927b7e7552c7abab8569a40837cf256c7021dc9acdbaf909
 include/game/combat_path.h	4	0		f552931925d8de6494b3a9f6a1562babefa9d00125ce6aad0634578c1b47be5e
 include/game/random_number_generator.h	6	0		f1e7f51974c1198d2bb113b5a515d4e91cd9234d6f9f7c82feb080f53b2e4a4d

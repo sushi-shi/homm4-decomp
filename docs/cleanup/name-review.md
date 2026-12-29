@@ -15,9 +15,9 @@ The game:
 | classes | 1,714 | 1,650 | 2 | 62 | 5 |
 | enumerations | 158 | 116 | 3 | 39 | 6 |
 | values of enumerations | 2,629 | 6 | 1,533 | 1,090 | 126 |
-| constants and tables | 2,475 | 277 | 1,039 | 1,159 | 342 |
+| constants and tables | 2,475 | 277 | 1,037 | 1,161 | 329 |
 | global variables | 330 | 191 | 2 | 137 | 3 |
-| members | 5,043 | 33 | 805 | 4,205 | 429 |
+| members | 5,043 | 33 | 809 | 4,201 | 433 |
 <!-- names:end -->
 
 The campaign editor. "Proven" means its own type information, the game's map for what it derives from, or a class of MFC:

@@ -4232,11 +4232,11 @@ constant	k_parchment_text	src/game/artifact_properties.cpp	key: parchment.artifa
 constant	k_scroll_text	src/game/artifact_properties.cpp	key: scroll.artifact		
 constant	-::k_bits_per_byte	src/game/artifact_set.cpp	-		
 constant	-::k_version	src/game/artifact_set.cpp	as in battlefield_passablity_map		
+constant	k_combat_action_devour	src/game/attack.cpp	key: combat_action.devour		
+constant	k_combat_action_freeze_enemy	src/game/attack.cpp	key: combat_action.freeze_enemy		
+constant	k_combat_action_stone_gaze	src/game/attack.cpp	key: combat_action.stone_gaze		
+constant	k_combat_action_vampirism	src/game/attack.cpp	key: combat_action.vampirism		
 constant	k_max_attacker_rolls	src/game/attack.cpp	-		
-constant	k_text_devour	src/game/attack.cpp	key: combat_action.devour		
-constant	k_text_freeze	src/game/attack.cpp	key: combat_action.freeze_enemy		
-constant	k_text_stone_gaze	src/game/attack.cpp	key: combat_action.stone_gaze		
-constant	k_text_vampirism	src/game/attack.cpp	key: combat_action.vampirism		
 constant	k_text_rock	src/game/attackable_obstacle.cpp	key: rock.combat		
 constant	k_chaos_spells	src/game/automatic_spells.cpp	-	keep	the spells of that school, or of the demons, that get_automatic_spells offers with the skill
 constant	k_death_spells	src/game/automatic_spells.cpp	-	keep	the spells of that school, or of the demons, that get_automatic_spells offers with the skill
@@ -4296,7 +4296,7 @@ constant	k_text_shackles_prevent_retreat	src/game/battlefield.cpp	key: shackles_
 constant	k_text_strike_and_return	src/game/battlefield.cpp	key: strike_and_return.misc		
 constant	k_text_throw_boulder	src/game/battlefield.cpp	key: throw_boulder.combat		
 constant	k_text_town_too_close	src/game/battlefield.cpp	key: town_too_close.combat		
-constant	k_tower_cursor	src/game/battlefield.cpp	key: cursor.combat.tower		
+constant	k_tower_move_cursor	src/game/battlefield.cpp	-		
 constant	k_town_blocked_by_enemy_retreat	src/game/battlefield.cpp	key: town_blocked_by_enemy_retreat.combat		
 constant	k_town_blocked_by_enemy_surrender	src/game/battlefield.cpp	key: town_blocked_by_enemy_surrender.combat		
 constant	k_town_blocked_retreat	src/game/battlefield.cpp	key: town_blocked_retreat.combat		
@@ -4396,17 +4396,17 @@ constant	k_text_are_not_wounded	src/game/can_cast.cpp	key: not_wounded.are.spell
 constant	k_text_are_peaceful	src/game/can_cast.cpp	key: peaceful.are.spells	keep	the text "peaceful.are.spells", for check_song_of_peace and others
 constant	k_text_artifact_protection	src/game/can_cast.cpp	key: artifact_protection.misc	keep	the text "artifact_protection.misc", for check_protection
 constant	k_text_banish_too_weak	src/game/can_cast.cpp	key: banish_too_weak.misc	keep	the text "banish_too_weak.misc", for check_spell
-constant	k_text_blessing	src/game/can_cast.cpp	key: blessing.spells	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
+constant	k_text_blessing	src/game/can_cast.cpp	key: blessing.spells	unresolved	the text or the picture "blessing.spells" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_text_cannot_sacrifice_hypnotized	src/game/can_cast.cpp	key: cannot_sacrifice_hypnotized.spells	keep	the text "cannot_sacrifice_hypnotized.spells", for check_ownership
-constant	k_text_cannot_steal_has	src/game/can_cast.cpp	key: cannot_steal.has.spells	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
-constant	k_text_cannot_steal_have	src/game/can_cast.cpp	key: cannot_steal.have.spells	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
-constant	k_text_cant_affect_heroes	src/game/can_cast.cpp	key: cant_affect_heroes.misc	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
-constant	k_text_cast_on	src/game/can_cast.cpp	key: cast_on.spells	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
+constant	k_text_cannot_steal_has	src/game/can_cast.cpp	key: cannot_steal.has.spells	unresolved	the text or the picture "cannot_steal.has.spells" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
+constant	k_text_cannot_steal_have	src/game/can_cast.cpp	key: cannot_steal.have.spells	unresolved	the text or the picture "cannot_steal.have.spells" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
+constant	k_text_cant_affect_heroes	src/game/can_cast.cpp	key: cant_affect_heroes.misc	unresolved	the text or the picture "cant_affect_heroes.misc" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
+constant	k_text_cast_on	src/game/can_cast.cpp	key: cast_on.spells	unresolved	the text or the picture "cast_on.spells" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_text_create_illusion	src/game/can_cast.cpp	key: create_illusion.spells	keep	the text "create_illusion.spells", for check_illusion
-constant	k_text_curse	src/game/can_cast.cpp	key: curse.spells	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
-constant	k_text_drink	src/game/can_cast.cpp	key: drink.spells	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
+constant	k_text_curse	src/game/can_cast.cpp	key: curse.spells	unresolved	the text or the picture "curse.spells" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
+constant	k_text_drink	src/game/can_cast.cpp	key: drink.spells	unresolved	the text or the picture "drink.spells" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_text_evil_only	src/game/can_cast.cpp	key: evil_only.spells	keep	the text "evil_only.spells", for check_holy_water and others
-constant	k_text_exists	src/game/can_cast.cpp	key: exists.spells	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
+constant	k_text_exists	src/game/can_cast.cpp	key: exists.spells	unresolved	the text or the picture "exists.spells" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_text_flyers_only	src/game/can_cast.cpp	key: flyers_only.spells	keep	the text "flyers_only.spells", for check_spell
 constant	k_text_has_no_blessings	src/game/can_cast.cpp	key: no_blessings.has.spells	keep	the text "no_blessings.has.spells", for check_cancellation
 constant	k_text_has_no_curses	src/game/can_cast.cpp	key: no_curses.has.spells	keep	the text "no_curses.has.spells", for check_exorcism
@@ -4428,16 +4428,16 @@ constant	k_text_is_not_wounded	src/game/can_cast.cpp	key: not_wounded.is.spells	
 constant	k_text_is_peaceful	src/game/can_cast.cpp	key: peaceful.is.spells	keep	the text "peaceful.is.spells", for check_song_of_peace and others
 constant	k_text_no_effect	src/game/can_cast.cpp	key: no_effect.spells	keep	the text "no_effect.spells", for check_spell and others
 constant	k_text_no_room	src/game/can_cast.cpp	key: no_room.spells	keep	the text "no_room.spells", for t_adv_dwelling::visit and others
-constant	k_text_not_dead_are	src/game/can_cast.cpp	key: not_dead.are.spells	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
+constant	k_text_not_dead_are	src/game/can_cast.cpp	key: not_dead.are.spells	unresolved	the text or the picture "not_dead.are.spells" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_text_not_elemental	src/game/can_cast.cpp	key: not_elemental.spells	keep	the text "not_elemental.spells", for check_creature_type
 constant	k_text_not_illusion	src/game/can_cast.cpp	key: not_illusion.misc	keep	the text "not_illusion.misc", for check_creature_type
 constant	k_text_not_mechanical	src/game/can_cast.cpp	key: not_mechanical.spells	keep	the text "not_mechanical.spells", for check_creature_type
 constant	k_text_not_spellcaster	src/game/can_cast.cpp	key: not_spellcaster.misc	keep	the text "not_spellcaster.misc", for check_spell
 constant	k_text_not_summoned	src/game/can_cast.cpp	key: not_summoned.misc	keep	the text "not_summoned.misc", for check_spell
 constant	k_text_not_undead	src/game/can_cast.cpp	key: not_undead.spells	keep	the text "not_undead.spells", for check_creature_type
-constant	k_text_only_summoned	src/game/can_cast.cpp	key: only_summoned.spells	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
+constant	k_text_only_summoned	src/game/can_cast.cpp	key: only_summoned.spells	unresolved	the text or the picture "only_summoned.spells" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_text_permanently_dead	src/game/can_cast.cpp	key: permanently_dead.spells	keep	the text "permanently_dead.spells", for check_bodies
-constant	k_text_protected	src/game/can_cast.cpp	key: protected.spells	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
+constant	k_text_protected	src/game/can_cast.cpp	key: protected.spells	unresolved	the text or the picture "protected.spells" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_text_spell_protects	src/game/can_cast.cpp	key: spell_protects.spell_name	keep	the text "spell_protects.spell_name", for check_immunity and others
 constant	k_text_too_strong	src/game/can_cast.cpp	key: too_strong.spells	keep	the text "too_strong.spells", for check_illusion
 constant	k_caravan_version	src/game/caravan.cpp	-		
@@ -4508,7 +4508,7 @@ constant	k_height	src/game/cheats.cpp	-
 constant	k_width	src/game/cheats.cpp	-		
 constant	-::k_combat_actor_version	src/game/combat_actor.cpp	-		
 constant	-::k_definition_count	src/game/combat_actor_action.cpp	-		
-constant	k_text_forced_surrender	src/game/combat_ai.cpp	key: forced_surrender.combat	keep	the text "forced_surrender.combat", for request_surrender
+constant	k_forced_surrender	src/game/combat_ai.cpp	key: forced_surrender.combat	keep	the text "forced_surrender.combat", for request_surrender; k_text_forced_surrender does not fit the measured order of .bss, this does
 constant	k_text_request_surrender	src/game/combat_ai.cpp	key: request_surrender.misc	keep	the text "request_surrender.misc", for request_surrender
 constant	k_text_suggest_retreat	src/game/combat_ai.cpp	key: suggest_retreat.misc	keep	the text "suggest_retreat.misc", for suggest_retreat
 constant	k_text_suggest_retreat_after_refusal	src/game/combat_ai.cpp	key: suggest_retreat_after_refusal.misc	keep	the text "suggest_retreat_after_refusal.misc", for suggest_retreat
@@ -4516,9 +4516,9 @@ constant	k_text_suggest_retreat_instead	src/game/combat_ai.cpp	key: suggest_retr
 constant	k_text_suggest_surrender	src/game/combat_ai.cpp	key: suggest_surrender.misc	keep	the text "suggest_surrender.misc", for suggest_retreat
 constant	k_combat_action_bad_morale	src/game/combat_creature.cpp	key: combat_action.bad_morale		
 constant	k_combat_action_good_morale	src/game/combat_creature.cpp	key: combat_action.good_morale		
-constant	k_combat_action_guardian_angel	src/game/combat_creature.cpp	key: combat_action.guardian_angel_effect		
-constant	k_combat_action_guardian_robe	src/game/combat_creature.cpp	key: combat_action.guardian_robe_effect		
-constant	k_combat_action_martyr_protected	src/game/combat_creature.cpp	key: combat_action.martyr_protected_effect		
+constant	k_combat_action_guardian_angel_effect	src/game/combat_creature.cpp	key: combat_action.guardian_angel_effect		
+constant	k_combat_action_guardian_robe_effect	src/game/combat_creature.cpp	key: combat_action.guardian_robe_effect		
+constant	k_combat_action_martyr_protected_effect	src/game/combat_creature.cpp	key: combat_action.martyr_protected_effect		
 constant	k_combat_action_pain_mirror_effect	src/game/combat_creature.cpp	key: combat_action.pain_mirror_effect		
 constant	k_max_damage_rolls	src/game/combat_creature.cpp	-		
 constant	k_turn_time	src/game/combat_creature.cpp	-		
@@ -4605,13 +4605,13 @@ constant	k_text_are_cowardly	src/game/combat_user_action.cpp	key: are_cowardly.c
 constant	k_text_are_peaceful	src/game/combat_user_action.cpp	key: are_peaceful.combat	keep	the text "are_peaceful.combat", for check_song_of_peace and others
 constant	k_text_is_cowardly	src/game/combat_user_action.cpp	key: is_cowardly.combat	keep	the text "is_cowardly.combat", for check_target_ownership and others
 constant	k_text_is_peaceful	src/game/combat_user_action.cpp	key: is_peaceful.combat	keep	the text "is_peaceful.combat", for check_song_of_peace and others
-constant	-::k_chaos_lower_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_chaos_single_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_chaos_upper_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_death_lower_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_death_single_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_death_upper_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_evil_bridge	src/game/combat_window.cpp	-	keep	the picture "Bridge.normal.single" or "Bridge.evil.single"
+constant	-::k_chaos_lower_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_chaos_single_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_chaos_upper_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_death_lower_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_death_single_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_death_upper_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_evil_bridge	src/game/combat_window.cpp	-	unresolved	what it registers speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	-::k_hot_key_auto_combat	src/game/combat_window.cpp	-	keep	the text "auto_combat.hot_keys", for t_combat_window::create_buttons
 constant	-::k_hot_key_cast_spell_combat	src/game/combat_window.cpp	-	keep	the text "cast_spell_combat.hot_keys", for t_combat_window::create_buttons
 constant	-::k_hot_key_combat_grid_toggle	src/game/combat_window.cpp	-	keep	the text "combat_grid_toggle.hot_keys", for t_combat_window::key_down
@@ -4620,19 +4620,19 @@ constant	-::k_hot_key_defend	src/game/combat_window.cpp	-	keep	the text "defend.
 constant	-::k_hot_key_retreat	src/game/combat_window.cpp	-	keep	the text "retreat.hot_keys", for t_combat_window::create_buttons
 constant	-::k_hot_key_surrender	src/game/combat_window.cpp	-	keep	the text "surrender.hot_keys", for t_combat_window::create_buttons
 constant	-::k_hot_key_wait	src/game/combat_window.cpp	-	keep	the text "wait.hot_keys", for t_combat_window::create_buttons
-constant	-::k_life_lower_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_life_single_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_life_upper_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_might_lower_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_might_single_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_might_upper_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_nature_lower_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_nature_single_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_nature_upper_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_normal_bridge	src/game/combat_window.cpp	-	keep	the picture "Bridge.normal.single" or "Bridge.evil.single"
-constant	-::k_order_lower_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_order_single_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
-constant	-::k_order_upper_ship	src/game/combat_window.cpp	-	keep	the picture of a ship of this town: lower for the attacker, upper for the defender, single against land; get_battlefield_preset_map_resource_ functions return it
+constant	-::k_life_lower_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_life_single_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_life_upper_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_might_lower_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_might_single_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_might_upper_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_nature_lower_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_nature_single_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_nature_upper_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_normal_bridge	src/game/combat_window.cpp	-	unresolved	what it registers speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
+constant	-::k_order_lower_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_order_single_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
+constant	-::k_order_upper_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
 constant	k_any_distance	src/game/combat_window.cpp	-	keep	shift_creature stops at what stands in the way long before
 constant	k_arrange_order	src/game/combat_window.cpp	-	keep	auto_arrange tries the places of the army in this order
 constant	k_auto_combat_button	src/game/combat_window.cpp	key: button.combat.auto	keep	the text "button.combat.auto", for t_combat_window::create_buttons
@@ -4651,8 +4651,8 @@ constant	k_melee_button	src/game/combat_window.cpp	key: button.combat.melee	keep
 constant	k_move_button	src/game/combat_window.cpp	key: button.combat.move	keep	the text "button.combat.move", for t_combat_window::create_buttons
 constant	k_normal_height	src/game/combat_window.cpp	-	keep	the height of all corners at the edge of the battlefield and before the hills
 constant	k_options_button	src/game/combat_window.cpp	key: button.combat.options	keep	the text "button.combat.options", for t_combat_window::create_buttons
+constant	k_ranged_button	src/game/combat_window.cpp	-	keep	the picture "button.combat.shoot" with the help "ranged_mode"; k_shoot_button does not fit the measured order of .bss, this does
 constant	k_retreat_button	src/game/combat_window.cpp	key: button.combat.retreat	keep	the text "button.combat.retreat", for t_combat_window::create_buttons
-constant	k_shoot_button	src/game/combat_window.cpp	key: button.combat.shoot	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
 constant	k_start_sound	src/game/combat_window.cpp	-	keep	the sound "combat.start", which nobody plays
 constant	k_strike_and_return_button	src/game/combat_window.cpp	key: button.combat.strike_and_return	keep	the text "button.combat.strike_and_return", for t_combat_window::create_buttons
 constant	k_surrender_button	src/game/combat_window.cpp	key: button.combat.surrender	keep	the text "button.combat.surrender", for t_combat_window::create_buttons
@@ -4815,8 +4815,8 @@ constant	-::k_title_town	src/game/dialog_caravan_view.cpp	key: caravan_view.titl
 constant	-::k_today_right_click	src/game/dialog_caravan_view.cpp	key: caravan_view.today_right_click		
 constant	-::k_today_text	src/game/dialog_caravan_view.cpp	key: caravan_view.today_text		
 constant	-::k_view_bitmaps	src/game/dialog_caravan_view.cpp	-		
-constant	k_bitmaps_both	src/game/dialog_charm.cpp	-	keep	"dialog.charm_and_diplomacy", for creatures of both kinds
-constant	k_bitmaps_one	src/game/dialog_charm.cpp	-	keep	"dialog.charm_or_diplomacy", for creatures of one kind
+constant	k_bitmaps_charm_and_diplomacy	src/game/dialog_charm.cpp	-	keep	"dialog.charm_and_diplomacy", for creatures of both kinds; with this name and its sister the unit stands in the measured order of .bss
+constant	k_bitmaps_charm_or_diplomacy	src/game/dialog_charm.cpp	-	keep	"dialog.charm_or_diplomacy", for creatures of one kind; with this name and its sister the unit stands in the measured order of .bss
 constant	k_text_charm	src/game/dialog_charm.cpp	key: charm.charmdialog	keep	the text "charm.charmdialog", for t_dialog_charm::set_primary_text
 constant	k_text_charm_and_diplomacy	src/game/dialog_charm.cpp	key: charm_and_diplomacy.charmdialog	keep	the text "charm_and_diplomacy.charmdialog", for t_dialog_charm::set_primary_text
 constant	k_text_charm_but_not_diplomacy	src/game/dialog_charm.cpp	key: charm_but_not_diplomacy.misc	keep	the text "charm_but_not_diplomacy.misc", for t_dialog_charm::set_charm
@@ -4861,7 +4861,7 @@ constant	k_text_combat_options_show_deaths	src/game/dialog_combat_options.cpp	-	
 constant	k_text_combat_options_show_movement_shading	src/game/dialog_combat_options.cpp	key: combat_options_show_movement_shading.misc	keep	the text "combat_options_show_movement_shading.misc", for t_dialog_combat_options::t_dialog_combat_options
 constant	k_text_combat_options_show_other	src/game/dialog_combat_options.cpp	key: combat_options_show_other_numbers.misc	keep	the text "combat_options_show_other_numbers.misc", for t_dialog_combat_options::t_dialog_combat_options
 constant	k_text_combat_options_title	src/game/dialog_combat_options.cpp	key: combat_options_title.misc	keep	the text "combat_options_title.misc", for t_dialog_combat_options::t_dialog_combat_options
-constant	k_bitmaps	src/game/dialog_combat_results.cpp	-	unresolved	the text or the class speaks for the name, its place in .bss does not: config/reviews/bss-names.tsv; settled by a map or a symbol of the unit
+constant	k_bitmaps	src/game/dialog_combat_results.cpp	-	unresolved	the text or the picture "dialog.combat_results" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_both_died	src/game/dialog_combat_results.cpp	key: both_died.combat	keep	the text "both_died.combat", for t_combat_results_dialog::create_text
 constant	k_combat_results_title	src/game/dialog_combat_results.cpp	key: combat_results_title.combat	keep	the text "combat_results_title.combat", for t_combat_results_dialog::initialize
 constant	k_creatures_lost_loser	src/game/dialog_combat_results.cpp	key: creatures_lost_loser.combat	keep	the text "creatures_lost_loser.combat", for t_combat_results_dialog::create_text
@@ -4871,7 +4871,7 @@ constant	k_enemy_captures_town	src/game/dialog_combat_results.cpp	key: enemy_cap
 constant	k_enemy_heroes_gate	src/game/dialog_combat_results.cpp	key: enemy_heroes_gate.combat	keep	the text "enemy_heroes_gate.combat", for t_combat_results_dialog::create_text
 constant	k_enemy_retreats	src/game/dialog_combat_results.cpp	key: enemy_retreats.combat	keep	the text "enemy_retreats.combat", for t_combat_results_dialog::create_text
 constant	k_enemy_surrenders	src/game/dialog_combat_results.cpp	key: enemy_surrenders.combat	keep	the text "enemy_surrenders.combat", which nobody reads
-constant	k_lose_sound	src/game/dialog_combat_results.cpp	-	keep	the text "combat.lose", which nobody reads
+constant	k_lose_sound	src/game/dialog_combat_results.cpp	-	unresolved	the text or the picture "combat.lose" speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_one_hero_retreats	src/game/dialog_combat_results.cpp	key: one_hero_retreats.combat	keep	the text "one_hero_retreats.combat", for t_combat_results_dialog::create_text
 constant	k_player_heroes_gate	src/game/dialog_combat_results.cpp	key: player_heroes_gate.combat	keep	the text "player_heroes_gate.combat", for t_combat_results_dialog::create_text
 constant	k_player_loses_battle	src/game/dialog_combat_results.cpp	key: player_loses_battle.combat	keep	the text "player_loses_battle.combat", for t_combat_results_dialog::create_text
@@ -5092,9 +5092,9 @@ constant	k_help_balloon_delay	src/game/game_application.cpp	-
 constant	k_drop_shadow_distance	src/game/game_window.cpp	-		
 constant	k_drop_shadow_opacity	src/game/game_window.cpp	-		
 constant	-::k_map_version	src/game/gateway_base.cpp	-		
-constant	k_already_known	src/game/get_artifact_damage_modifier.cpp	key: damage_modifier_already_known.misc	keep	the text "damage_modifier_already_known.misc", for t_parchment_visitor::visit_spell
-constant	k_insufficient_skill	src/game/get_artifact_damage_modifier.cpp	key: damage_modifier_insufficient_skill.misc	keep	the text "damage_modifier_insufficient_skill.misc", for t_parchment_visitor::visit_spell
-constant	k_learned	src/game/get_artifact_damage_modifier.cpp	key: damage_modifier_learned.misc	keep	the text "damage_modifier_learned.misc", for t_parchment_visitor::visit_spell
+constant	k_text_already_known	src/game/get_artifact_damage_modifier.cpp	key: damage_modifier_already_known.misc	keep	the text "damage_modifier_already_known.misc", for visit_spell of the parchment; the three names so stand in the measured order of .bss
+constant	k_text_insufficient_skill	src/game/get_artifact_damage_modifier.cpp	key: damage_modifier_insufficient_skill.misc	keep	the text "damage_modifier_insufficient_skill.misc", for visit_spell of the parchment; the three names so stand in the measured order of .bss
+constant	k_text_learned	src/game/get_artifact_damage_modifier.cpp	key: damage_modifier_learned.misc	keep	the text "damage_modifier_learned.misc", for visit_spell of the parchment; the three names so stand in the measured order of .bss
 constant	-::continuous_event_details::k_map_format_version	src/game/global_event.cpp	-		
 constant	-::placed_event_details::k_first_player_filtered_map_format_version	src/game/global_event.cpp	-		
 constant	-::placed_event_details::k_first_player_filtered_version	src/game/global_event.cpp	-		
@@ -5324,7 +5324,7 @@ constant	k_main_menu_music	src/game/main_menu.cpp	key: main_menu
 constant	k_text_default_player_name	src/game/main_menu.cpp	-		
 constant	k_text_new_campaigns	src/game/main_menu.cpp	-		
 constant	k_text_password_entry_cancelled	src/game/main_menu.cpp	key: password_entry_cancelled		
-constant	k_text_mana_leech	src/game/mana_leech.cpp	key: combat_action.mana_leech_ability	keep	the text "combat_action.mana_leech_ability", for begin_mana_leech
+constant	k_combat_action_mana_leech_ability	src/game/mana_leech.cpp	key: combat_action.mana_leech_ability	keep	the whole key of its text, as in combat_spell and martyr
 constant	-::k_charge_rates	src/game/mana_source.cpp	-		
 constant	-::k_registration	src/game/mana_source.cpp	as in adv_altar		
 constant	-::k_current_version	src/game/map_header.cpp	-		
@@ -5341,10 +5341,10 @@ constant	-::k_team_view_nothing	src/game/map_renderer.cpp	-
 constant	-::k_view_cell_shift	src/game/map_renderer.cpp	-		
 constant	-::k_view_cell_size	src/game/map_renderer.cpp	-		
 constant	k_client_cursor	src/game/martyr.cpp	key: cursor.combat.martyr_client	keep	the text "cursor.combat.martyr_client", for t_spell_martyr::t_spell_martyr and others
+constant	k_combat_action_martyr_protector_effect	src/game/martyr.cpp	key: combat_action.martyr_protector_effect	keep	the whole key of its text, as in combat_spell; k_text_martyr_protector does not fit the measured order of .bss, this does
 constant	k_martyr_cursor	src/game/martyr.cpp	key: cursor.combat.martyr	keep	the text "cursor.combat.martyr", for t_spell_martyr::t_spell_martyr
 constant	k_registration	src/game/martyr.cpp	as in adv_altar	keep	registers t_spell_martyr for k_spell_martyr; the proven k_registration of adv_altar and seventeen other units does so for theirs
 constant	k_text_choose_client	src/game/martyr.cpp	key: choose_client.spells	keep	the text "choose_client.spells", for t_spell_martyr::left_click
-constant	k_text_martyr_protector	src/game/martyr.cpp	key: combat_action.martyr_protector_effect	keep	the text "combat_action.martyr_protector_effect", for t_martyr_action::operator()
 constant	k_text_protect_creatures	src/game/martyr.cpp	key: protect_creatures.spells	keep	the text "protect_creatures.spells", for t_spell_martyr::mouse_move
 constant	k_text_same_creature	src/game/martyr.cpp	key: same_creature.spells	keep	the text "same_creature.spells", for t_spell_martyr::mouse_move
 constant	-::k_divine_intervention_registration	src/game/mass_spell.cpp	-	keep	registers t_divine_intervention for k_spell_divine_intervention; the proven ones of combat_spell_single_target are named so
@@ -5661,8 +5661,8 @@ constant	-::k_version_1_conversion	src/game/spell_set.cpp	-
 constant	-::k_version_1_conversion_count	src/game/spell_set.cpp	-		
 constant	-::k_registration	src/game/spell_sparks.cpp	as in adv_altar	keep	registers t_spell_sparks for k_spell_burning_hands; the proven k_registration of adv_altar and seventeen other units does so for theirs
 constant	k_sparks_models	src/game/spell_sparks.cpp	-	keep	the text "spells.sparks", for t_spell_sparks::cast
-constant	k_text_no_angle	src/game/spell_sparks.cpp	key: no_angle.sparks	keep	the text "no_angle.sparks", for t_spell_sparks::mouse_move
-constant	k_text_too_far	src/game/spell_sparks.cpp	key: too_far.sparks	keep	the text "too_far.sparks", for t_spell_sparks::mouse_move
+constant	k_text_sparks_no_angle	src/game/spell_sparks.cpp	key: no_angle.sparks	keep	the text "no_angle.sparks", for mouse_move; the two names so stand in the measured order of .bss
+constant	k_text_sparks_too_far	src/game/spell_sparks.cpp	key: too_far.sparks	keep	the text "too_far.sparks", for mouse_move; the two names so stand in the measured order of .bss
 constant	-::k_hot_key_adventure	src/game/spellbook_window.cpp	-		
 constant	-::k_hot_key_all_spells	src/game/spellbook_window.cpp	-		
 constant	-::k_hot_key_artifacts	src/game/spellbook_window.cpp	-		
@@ -5685,14 +5685,14 @@ constant	k_font_name	src/game/standard_fonts.cpp	-
 constant	k_stationary_object_version	src/game/stationary_combat_object.cpp	-		
 constant	-::k_registration	src/game/steal_enchantment.cpp	as in adv_altar	keep	registers t_steal_enchantment for k_spell_steal_enchantment; the proven k_registration of adv_altar and seventeen other units does so for theirs
 constant	-::k_steal_all_registration	src/game/steal_enchantment.cpp	-	keep	registers t_steal_all for k_spell_steal_all_enchantments; the proven ones of combat_spell_single_target are named so
-constant	k_text_steal_enchantment	src/game/steal_enchantment.cpp	key: combat_action.steal_enchantment	keep	the text "combat_action.steal_enchantment", for t_steal_enchantment::steal
+constant	k_combat_action_steal_enchantment	src/game/steal_enchantment.cpp	key: combat_action.steal_enchantment	keep	the whole key of its text, as in combat_spell and martyr
+constant	-::k_rock_growth_registration	src/game/summon_obstacle.cpp	-	keep	registers t_summon_obstacle for k_spell_rock_growth; the proven ones of combat_spell_single_target are named so, and in the unnamed namespace it stands in the measured order of .bss
 constant	-::k_smoke_registration	src/game/summon_obstacle.cpp	-	keep	registers t_summon_smoke for k_spell_smoke; the proven ones of combat_spell_single_target are named so
-constant	k_rock_growth_registration	src/game/summon_obstacle.cpp	-	keep	registers t_summon_obstacle for k_spell_rock_growth; the proven ones of combat_spell_single_target are named so
 constant	k_text_too_close	src/game/summon_obstacle.cpp	key: too_close.spells	keep	the text "too_close.spells", for t_summon_obstacle::can_cast_here
-constant	-::k_clone_registration	src/game/summoning_spell.cpp	-	keep	registers t_summon_phantom for k_spell_clone; the proven ones of combat_spell_single_target are named so
-constant	-::k_phantom_registration	src/game/summoning_spell.cpp	-	keep	registers t_summon_phantom for k_spell_illusionary_ally; the proven ones of combat_spell_single_target are named so
+constant	-::k_clone_registration	src/game/summoning_spell.cpp	-	unresolved	what it registers speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
+constant	-::k_phantom_registration	src/game/summoning_spell.cpp	-	unresolved	what it registers speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_phantom_alpha	src/game/summoning_spell.cpp	-	keep	the alpha of an illusion that t_summon_phantom makes
-constant	k_summoning_registration	src/game/summoning_spell.cpp	-	keep	registers t_summoning_spell for k_summoning_spells, k_summoning_spell_count; the proven ones of combat_spell_single_target are named so
+constant	k_summoning_registration	src/game/summoning_spell.cpp	-	unresolved	what it registers speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_summoning_spell_count	src/game/summoning_spell.cpp	-	keep	the length of k_summoning_spells
 constant	k_summoning_spells	src/game/summoning_spell.cpp	-	keep	the spells of t_summoning_spell
 constant	k_text_no_room	src/game/summoning_spell.cpp	key: summoning_no_room.spell	keep	the text "summoning_no_room.spell", for t_adv_dwelling::visit and others
@@ -6086,7 +6086,6 @@ member	t_abstract_combat_creature::m_belongs_to_defender	include/game/abstract_c
 member	t_abstract_combat_creature::m_creature_stack	include/game/abstract_combat_creature.h	get_creature_stack		
 member	t_abstract_combat_creature::m_has_moved	include/game/abstract_combat_creature.h	has_moved		
 member	t_abstract_combat_creature::m_has_retaliated	include/game/abstract_combat_creature.h	has_retaliated		
-member	t_abstract_combat_creature::m_immunities	include/game/abstract_combat_creature.h	-		
 member	t_abstract_combat_creature::m_influence_immunities	include/game/abstract_combat_creature.h	-		
 member	t_abstract_combat_creature::m_magic_resistance	include/game/abstract_combat_creature.h	get_magic_resistance		
 member	t_abstract_combat_creature::m_number	include/game/abstract_combat_creature.h	get_number		
@@ -6094,6 +6093,7 @@ member	t_abstract_combat_creature::m_original_place	include/game/abstract_combat
 member	t_abstract_combat_creature::m_permanent_deaths	include/game/abstract_combat_creature.h	get_permanent_deaths		
 member	t_abstract_combat_creature::m_shots	include/game/abstract_combat_creature.h	get_shots		
 member	t_abstract_combat_creature::m_spell_effects	include/game/abstract_combat_creature.h	-		
+member	t_abstract_combat_creature::m_spell_immunities	include/game/abstract_combat_creature.h	-		
 member	t_abstract_combat_creature::m_spell_points	include/game/abstract_combat_creature.h	get_spell_points		
 member	t_abstract_combat_creature::t_spell_effect::duration	include/game/abstract_combat_creature.h	-		
 member	t_abstract_combat_creature::t_spell_effect::is_active	include/game/abstract_combat_creature.h	-		
@@ -6101,9 +6101,9 @@ member	t_abstract_combat_creature::t_spell_effect::power	include/game/abstract_c
 member	t_abstract_combat_creature::t_spell_effect::sources	include/game/abstract_combat_creature.h	-		
 member	t_abstract_combat_object::m_alpha	include/game/abstract_combat_object.h	get_alpha		
 member	t_abstract_combat_object::m_fader	include/game/abstract_combat_object.h	-		
-member	t_abstract_combat_object::m_is_on_draw_list	include/game/abstract_combat_object.h	is_on_draw_list		
 member	t_abstract_combat_object::m_list_position	include/game/abstract_combat_object.h	get_list_position		
 member	t_abstract_combat_object::m_maximum_alpha	include/game/abstract_combat_object.h	get_maximum_alpha		
+member	t_abstract_combat_object::m_on_draw_list	include/game/abstract_combat_object.h	is_on_draw_list		
 member	t_abstract_combat_object::m_screen_position	include/game/abstract_combat_object.h	get_screen_position		
 member	t_abstract_combat_object::m_shadow_displacement	include/game/abstract_combat_object.h	set_shadow_displacement		
 member	t_abstract_combat_object::m_shadow_screen_point	include/game/abstract_combat_object.h	get_shadow_screen_point		
@@ -7030,9 +7030,9 @@ member	t_attack_angle::angle	include/game/attack_angle.h	-
 member	t_attack_angle::distance	include/game/attack_angle.h	-		
 member	t_attack_angle::path_cost	include/game/attack_angle.h	-		
 member	t_attack_angle::position	include/game/attack_angle.h	-		
-member	t_attackable_object::m_damage_message	include/game/attackable_object.h	-		
 member	t_attackable_object::m_is_elevated	include/game/attackable_object.h	-		
 member	t_attackable_object::m_new_damage	include/game/attackable_object.h	get_new_damage		
+member	t_attackable_object::m_new_damage_message	include/game/attackable_object.h	-		
 member	t_attackable_obstacle::m_center_segment	include/game/attackable_obstacle.h	-		
 member	t_attackable_obstacle::m_hit_points	include/game/attackable_obstacle.h	-		
 member	t_automatic_spell_set::skills	include/game/automatic_spells.h	-	keep	the skills that the hero needs, filled in get_automatic_spells
@@ -7056,7 +7056,6 @@ member	t_battlefield::m_action_id	include/game/battlefield.h	-
 member	t_battlefield::m_action_is_announced	include/game/battlefield.h	-		
 member	t_battlefield::m_animation_count	include/game/battlefield.h	-		
 member	t_battlefield::m_animations	include/game/battlefield.h	-		
-member	t_battlefield::m_area_shader	include/game/battlefield.h	-		
 member	t_battlefield::m_armies	include/game/battlefield.h	get_armies		
 member	t_battlefield::m_attackable_obstacles	include/game/battlefield.h	-		
 member	t_battlefield::m_attacks	include/game/battlefield.h	-		
@@ -7067,6 +7066,8 @@ member	t_battlefield::m_castle_inside_row	include/game/battlefield.h	-
 member	t_battlefield::m_castle_level	include/game/battlefield.h	get_castle_level		
 member	t_battlefield::m_castle_objects	include/game/battlefield.h	-		
 member	t_battlefield::m_castle_row	include/game/battlefield.h	get_castle_row		
+member	t_battlefield::m_cell_map	include/game/battlefield.h	-		
+member	t_battlefield::m_cell_vertex_map	include/game/battlefield.h	-		
 member	t_battlefield::m_combat_window	include/game/battlefield.h	get_combat_window		
 member	t_battlefield::m_creature_dialog	include/game/battlefield.h	-		
 member	t_battlefield::m_creature_labels	include/game/battlefield.h	-		
@@ -7074,18 +7075,17 @@ member	t_battlefield::m_creatures	include/game/battlefield.h	-
 member	t_battlefield::m_cursor_mode	include/game/battlefield.h	set_cursor_mode		
 member	t_battlefield::m_data_cache	include/game/battlefield.h	get_data_cache		
 member	t_battlefield::m_default_spell	include/game/battlefield.h	get_default_spell		
-member	t_battlefield::m_delayed_actions	include/game/battlefield.h	-		
 member	t_battlefield::m_dialog_delay_callback	include/game/battlefield.h	-		
 member	t_battlefield::m_distance	include/game/battlefield.h	-		
 member	t_battlefield::m_drift_windows	include/game/battlefield.h	-		
 member	t_battlefield::m_end_animation_handler	include/game/battlefield.h	-		
 member	t_battlefield::m_escape_data	include/game/battlefield.h	-		
+member	t_battlefield::m_escaped_creatures	include/game/battlefield.h	-		
 member	t_battlefield::m_fly_cursor	include/game/battlefield.h	-		
 member	t_battlefield::m_gate	include/game/battlefield.h	get_gate		
 member	t_battlefield::m_grail_data	include/game/battlefield.h	get_grail_data		
 member	t_battlefield::m_help_text	include/game/battlefield.h	get_help_text		
 member	t_battlefield::m_info_cursor	include/game/battlefield.h	get_info_cursor		
-member	t_battlefield::m_initial_hits	include/game/battlefield.h	-		
 member	t_battlefield::m_is_dialog_delay	include/game/battlefield.h	-		
 member	t_battlefield::m_is_sea_battle	include/game/battlefield.h	is_sea_battle		
 member	t_battlefield::m_is_town_battle	include/game/battlefield.h	-		
@@ -7093,25 +7093,26 @@ member	t_battlefield::m_last_moused_creature	include/game/battlefield.h	-
 member	t_battlefield::m_last_side_is_defender	include/game/battlefield.h	-		
 member	t_battlefield::m_lost_remote_player	include/game/battlefield.h	lost_remote_player		
 member	t_battlefield::m_magic_dampener_bonus	include/game/battlefield.h	-		
-member	t_battlefield::m_map	include/game/battlefield.h	-		
 member	t_battlefield::m_melee_cursors	include/game/battlefield.h	-		
 member	t_battlefield::m_message_displayer	include/game/battlefield.h	-		
 member	t_battlefield::m_morale_changes	include/game/battlefield.h	-		
+member	t_battlefield::m_movement_shader	include/game/battlefield.h	-		
+member	t_battlefield::m_movement_shading_callback	include/game/battlefield.h	-		
 member	t_battlefield::m_next_battlefield_id	include/game/battlefield.h	-		
 member	t_battlefield::m_next_stationary_object_id	include/game/battlefield.h	-		
 member	t_battlefield::m_normal_cursor	include/game/battlefield.h	get_normal_cursor		
 member	t_battlefield::m_objects	include/game/battlefield.h	-		
+member	t_battlefield::m_original_hits	include/game/battlefield.h	-		
+member	t_battlefield::m_pending_actions	include/game/battlefield.h	-		
 member	t_battlefield::m_players	include/game/battlefield.h	get_players		
 member	t_battlefield::m_random	include/game/battlefield.h	-		
 member	t_battlefield::m_remote_action_id	include/game/battlefield.h	-		
-member	t_battlefield::m_removed_creatures	include/game/battlefield.h	-		
 member	t_battlefield::m_resolve_attacks_handler	include/game/battlefield.h	-		
 member	t_battlefield::m_retreat_checked	include/game/battlefield.h	get_retreat_checked		
 member	t_battlefield::m_sanctuary_speeds	include/game/battlefield.h	-		
 member	t_battlefield::m_sanctuary_turns	include/game/battlefield.h	-		
 member	t_battlefield::m_selected_creatures	include/game/battlefield.h	-		
 member	t_battlefield::m_sequence_loader	include/game/battlefield.h	-		
-member	t_battlefield::m_shading_callback	include/game/battlefield.h	-		
 member	t_battlefield::m_shading_creature	include/game/battlefield.h	-		
 member	t_battlefield::m_shoot_cursor	include/game/battlefield.h	-		
 member	t_battlefield::m_spell	include/game/battlefield.h	set_spell		
@@ -7123,15 +7124,14 @@ member	t_battlefield::m_state	include/game/battlefield.h	get_state
 member	t_battlefield::m_target	include/game/battlefield.h	-		
 member	t_battlefield::m_target_has_struck	include/game/battlefield.h	-		
 member	t_battlefield::m_target_position	include/game/battlefield.h	-		
-member	t_battlefield::m_tower_cursor	include/game/battlefield.h	-		
+member	t_battlefield::m_tower_move_cursor	include/game/battlefield.h	get_tower_move_cursor		
 member	t_battlefield::m_turn	include/game/battlefield.h	-		
 member	t_battlefield::m_used_town_gate	include/game/battlefield.h	-		
 member	t_battlefield::m_user_action	include/game/battlefield.h	-		
-member	t_battlefield::m_vertices	include/game/battlefield.h	-		
 member	t_battlefield::m_view_size	include/game/battlefield.h	get_view_size		
+member	t_battlefield::m_viewer	include/game/battlefield.h	-		
 member	t_battlefield::m_waits_for_remote_action	include/game/battlefield.h	-		
 member	t_battlefield::m_walk_cursor	include/game/battlefield.h	-		
-member	t_battlefield::m_window	include/game/battlefield.h	get_window		
 member	t_battlefield::t_end_damage_spell_data::m_creature	include/game/battlefield.h	get_creature		
 member	t_battlefield::t_end_damage_spell_data::m_message	include/game/battlefield.h	get_message		
 member	t_battlefield::t_end_damage_spell_data::m_spell	include/game/battlefield.h	get_spell		
@@ -7157,10 +7157,10 @@ member	t_battlefield_preset_map_in_game::m_bitmap_group	include/game/battlefield
 member	t_battlefield_preset_map_in_game::m_passability_map	include/game/battlefield_preset_map_in_game.h	get_passability_map		
 member	t_battlefield_terrain_map::m_impl	include/game/battlefield_terrain_map.h	-		
 member	t_battle_view_cells::m_size	include/game/battlefield_window.h	get_size		
-member	t_battlefield_window::m_area_shader	include/game/battlefield_window.h	-		
 member	t_battlefield_window::m_background	include/game/battlefield_window.h	-		
 member	t_battlefield_window::m_battlefield	include/game/battlefield_window.h	-		
 member	t_battlefield_window::m_cells	include/game/battlefield_window.h	-		
+member	t_battlefield_window::m_grid_shader	include/game/battlefield_window.h	-		
 member	t_battlefield_window::m_shadow_cells	include/game/battlefield_window.h	-		
 member	t_battlefield_window::m_time	include/game/battlefield_window.h	-		
 member	t_beastmaster_hut::m_allowed_skills	include/game/beastmaster_hut.h	-		
@@ -7467,12 +7467,12 @@ member	t_combat_actor::m_animation	include/game/combat_actor.h	get_animation
 member	t_combat_actor::m_brightness	include/game/combat_actor.h	get_brightness		
 member	t_combat_actor::m_current_action	include/game/combat_actor.h	get_current_action		
 member	t_combat_actor::m_current_direction	include/game/combat_actor.h	get_current_direction		
-member	t_combat_actor::m_current_frame	include/game/combat_actor.h	-		
+member	t_combat_actor::m_current_frame_num	include/game/combat_actor.h	get_current_frame_num		
 member	t_combat_actor::m_hue	include/game/combat_actor.h	-		
 member	t_combat_actor::m_hue_delta	include/game/combat_actor.h	get_hue_delta		
-member	t_combat_actor::m_is_shadow_enabled	include/game/combat_actor.h	-		
 member	t_combat_actor::m_model	include/game/combat_actor.h	get_model		
 member	t_combat_actor::m_saturation	include/game/combat_actor.h	get_saturation		
+member	t_combat_actor::m_shadow_enabled	include/game/combat_actor.h	-		
 member	t_combat_actor_model::m_scale	include/game/combat_actor_model.h	-		
 member	t_combat_actor_model::m_sequence	include/game/combat_actor_model.h	-		
 member	t_combat_actor_model_cache_set::m_caches	include/game/combat_actor_model_cache.h	-		
@@ -7534,8 +7534,10 @@ member	t_combat_creature::m_artifact_spell_cost	include/game/combat_creature.h	-
 member	t_combat_creature::m_battlefield	include/game/combat_creature.h	get_battlefield		
 member	t_combat_creature::m_battlefield_id	include/game/combat_creature.h	-		
 member	t_combat_creature::m_block_chance	include/game/combat_creature.h	set_block_chance		
+member	t_combat_creature::m_blocking	include/game/combat_creature.h	set_blocking		
 member	t_combat_creature::m_cheating_state	include/game/combat_creature.h	-		
 member	t_combat_creature::m_default_spell	include/game/combat_creature.h	get_default_spell		
+member	t_combat_creature::m_defending	include/game/combat_creature.h	set_defending		
 member	t_combat_creature::m_defense_bonus	include/game/combat_creature.h	get_defense_bonus		
 member	t_combat_creature::m_defense_factors	include/game/combat_creature.h	-		
 member	t_combat_creature::m_got_bad_luck	include/game/combat_creature.h	got_bad_luck		
@@ -7549,9 +7551,6 @@ member	t_combat_creature::m_in_water	include/game/combat_creature.h	-
 member	t_combat_creature::m_influence_set	include/game/combat_creature.h	-		
 member	t_combat_creature::m_influences_given	include/game/combat_creature.h	-		
 member	t_combat_creature::m_influences_received	include/game/combat_creature.h	-		
-member	t_combat_creature::m_is_blocking	include/game/combat_creature.h	-		
-member	t_combat_creature::m_is_defending	include/game/combat_creature.h	-		
-member	t_combat_creature::m_is_selected	include/game/combat_creature.h	is_selected		
 member	t_combat_creature::m_is_underlay	include/game/combat_creature.h	is_underlay		
 member	t_combat_creature::m_label	include/game/combat_creature.h	get_label		
 member	t_combat_creature::m_last_losses	include/game/combat_creature.h	-		
@@ -7576,6 +7575,7 @@ member	t_combat_creature::m_poison_checked	include/game/combat_creature.h	get_po
 member	t_combat_creature::m_preferred_action	include/game/combat_creature.h	get_preferred_action		
 member	t_combat_creature::m_retaliation_time	include/game/combat_creature.h	-		
 member	t_combat_creature::m_robe_blocked_damage	include/game/combat_creature.h	robe_blocked_damage		
+member	t_combat_creature::m_selected	include/game/combat_creature.h	is_selected		
 member	t_combat_creature::m_selection_shadow	include/game/combat_creature.h	set_selection_shadow		
 member	t_combat_creature::m_sounds	include/game/combat_creature.h	set_sounds		
 member	t_combat_creature::m_speed_bonus	include/game/combat_creature.h	-		
@@ -7655,10 +7655,10 @@ member	t_combat_label::m_font	include/game/combat_label.h	-
 member	t_combat_label::m_frame	include/game/combat_label.h	set_frame		
 member	t_combat_label::m_frames	include/game/combat_label.h	-		
 member	t_combat_label::m_health_bar	include/game/combat_label.h	-		
-member	t_combat_label::m_is_selected	include/game/combat_label.h	-		
 member	t_combat_label::m_layer	include/game/combat_label.h	-		
 member	t_combat_label::m_mana_bar	include/game/combat_label.h	-		
 member	t_combat_label::m_offset	include/game/combat_label.h	-		
+member	t_combat_label::m_selected	include/game/combat_label.h	set_selected		
 member	t_combat_label::m_status_bitmaps	include/game/combat_label.h	-		
 member	t_combat_label::m_status_offset	include/game/combat_label.h	-		
 member	t_combat_label::m_text_color	include/game/combat_label.h	-		
@@ -7811,11 +7811,11 @@ member	t_combat_window::m_termination_listeners	include/game/combat_window.h	-	k
 member	t_combat_window::m_terrain_map	include/game/combat_window.h	get_terrain_map	keep	the proven get_terrain_map() returns it
 member	t_combat_window::m_wait_button	include/game/combat_window.h	-	keep	create_buttons makes it at the layer of that name with the click handler of that name
 member	t_compound_object::m_is_animated	include/game/compound_object.h	-		
-member	t_compound_object::m_is_removed	include/game/compound_object.h	-		
 member	t_compound_object::m_is_underlay	include/game/compound_object.h	is_underlay		
 member	t_compound_object::m_model	include/game/compound_object.h	-		
 member	t_compound_object::m_model_name	include/game/compound_object.h	-		
 member	t_compound_object::m_position	include/game/compound_object.h	-		
+member	t_compound_object::m_removed	include/game/compound_object.h	-		
 member	t_compound_object::m_segments	include/game/compound_object.h	-		
 member	t_compound_object_model::m_footprint_size	include/game/compound_object_model.h	get_footprint_size		
 member	t_compound_object_model::m_segments	include/game/compound_object_model.h	get_segments		

@@ -727,9 +727,10 @@ static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player*
 // costs nothing.
 //
 // Evidence: the executable has no such function; the debug build has it, with a bool that nothing
-// in it reads. The four calls above take their arguments as those of an inline function are taken,
-// other than the two calls of retreat_army. With the bool it would cost the inliner one more than
-// what is free, and ~t_artifact would be called at the end of the function above, which it is not.
+// in it reads. Its four calls in post_process_apply_combat_surrender take their arguments as those
+// of an inline function are taken, other than the two calls of retreat_army there. With the bool it
+// would cost the inliner one more than what is free, and ~t_artifact would be called at the end of
+// that function, which it is not.
 static void surrender_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
                            unsigned int const& town_id, t_counted_ptr<t_army>& new_army)
 {

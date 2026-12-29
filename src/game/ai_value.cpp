@@ -2162,10 +2162,10 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		    && next_artifact.get_slot() != k_artifact_slot_potion && !best_query.is_rejected)
 		{
 			if (!hero->equip(next_artifact))
-				best_stack->add_to_backpack(artifact, 32000);
+				best_stack->add_to_backpack(artifact, k_front_of_backpack);
 		}
 		else
-			best_stack->add_to_backpack(artifact, 32000);
+			best_stack->add_to_backpack(artifact, k_front_of_backpack);
 	}
 
 	t_creature_stack* strongest = NULL;
@@ -2189,7 +2189,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 			if (strongest == NULL)
 				return result;
 		}
-		strongest->add_to_backpack(artifacts.back(), 32000);
+		strongest->add_to_backpack(artifacts.back(), k_front_of_backpack);
 		artifacts.pop_back();
 	}
 	return result;

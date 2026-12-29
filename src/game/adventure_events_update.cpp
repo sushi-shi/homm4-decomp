@@ -86,7 +86,7 @@ bool t_adventure_event_update::read(std::streambuf& stream, int version)
 
 	if (has_new_state != 0)
 		m_new_state->read(stream);
-	if (version < 55)
+	if (version < k_saved_game_version_with_new_model_flag)
 		m_has_new_model = true;
 	else
 		m_has_new_model = get<bool>(stream);

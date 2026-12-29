@@ -10,6 +10,7 @@
 #include "editor_army_stack_visitor.h"
 #include "hero_class_properties.h"
 #include "hero_portrait.h"
+#include "map_version.h"
 #include "spell_set.h"
 #include "streambuf_operators.h"
 #include "string_import_export.h"
@@ -19,8 +20,8 @@ extern t_hero_class const k_random_hero_class = k_hero_class_none;
 namespace
 {
 	int const k_gender_count = 2;
-	int const k_oldest_version = 8;
-	int const k_version = 10;
+	int const k_oldest_version = k_oldest_hero_map_version;
+	int const k_version = k_hero_map_version_with_small_bonuses;
 
 	class t_hero_read_failure
 	{

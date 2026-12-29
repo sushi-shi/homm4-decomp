@@ -489,7 +489,7 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	if (with_first_movie)
 		name = bink_info_array[result].name;
 	loop_name = bink_info_array[result].loop_name;
-	m_bink_window = new t_bink_window(point, name, loop_name, parent, 100, bink_info_array[result].loops, false, 0);
+	m_bink_window = new t_bink_window(point, name, loop_name, parent, k_full_volume, bink_info_array[result].loops, false, 0);
 
 	t_cached_ptr<t_bitmap_group> bitmaps;
 	t_bitmap_layer const*        layer;
@@ -531,7 +531,7 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	m_removed_cheat_menu = false;
 	m_enabled_shroud = false;
 	m_send_full_update = false;
-	m_team_view = k_max_players;
+	m_team_view = k_team_view_nothing;
 	m_map = map;
 	m_normal_map = NULL;
 	m_replay_map = NULL;
@@ -576,7 +576,7 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	// Chosen for the match, not proven: the debug build keeps the answer of this new in a local
 	// of 4 bytes that nothing reads; the name is ours.
 	t_animated_window* animation =
-		new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, m_sample_cursor);
+		new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), k_normal_animation_speed, m_sample_cursor);
 
 	set_cursor(m_sample_cursor);
 	suspend_idle_processing();
@@ -1368,7 +1368,7 @@ void t_adventure_frame::create_buttons()
 	t_screen_rect  animation_rect = m_end_turn_animation->front()->get_rect();
 	t_screen_point position = rect.top_left() - animation_rect.top_left() - origin;
 
-	m_end_turn_animation_window = new t_animated_window(m_end_turn_animation, position, 100, m_right_window);
+	m_end_turn_animation_window = new t_animated_window(m_end_turn_animation, position, k_normal_animation_speed, m_right_window);
 	m_end_turn_animation_window->set_visible(false);
 	m_end_turn_animation_window->enable_animation(false);
 	m_end_turn_animation_window->set_range(0, m_end_turn_animation->size(), false);
@@ -2364,7 +2364,7 @@ void t_adventure_frame::start_human_turn()
 		select_first_item();
 		update();
 		refresh_path();
-		if (m_map->get_day() != 0 && m_map->get_day() % 28 == 0)
+		if (m_map->get_day() != 0 && m_map->get_day() % k_days_in_month == 0)
 		{
 			std::string text
 				= replace_keywords(k_new_month_message, "%creature", get_traits(m_map->get_previous_month_creature()).name);
@@ -5857,7 +5857,7 @@ void t_adventure_frame::center_view_on_selected_creature()
 VA(0x004c6620, 0x9d)
 void t_adventure_frame::hide_player_info()
 {
-	set_team_view(k_max_players);
+	set_team_view(k_team_view_nothing);
 	set_view_level(0);
 	assert(m_map_window != NULL);
 	m_map_window->move_view(t_screen_point(0, 0));

@@ -71,7 +71,7 @@ bool t_adventure_event_remove::read(std::streambuf& stream, int version)
 
 	if (object_size != 0)
 		m_object->read(stream);
-	if (version >= 28)
+	if (version >= k_saved_game_version_with_removed_states)
 	{
 		int state_size = get<unsigned long>(stream);
 

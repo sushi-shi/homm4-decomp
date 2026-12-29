@@ -1,4 +1,5 @@
-// The commands of the menu bar that are no cheats, and the two menus.
+// The resources of the game: the icon, the cursor, the two menus, and the commands of the menu bar
+// that are no cheats.
 //
 // Evidence: the resources of the game have both menus with these numbers, and the texts New Game,
 // Load Game, Save Game, Exit, Suspend Animation, Resume Animation, Dump Entire Map Image and Verify
@@ -6,7 +7,9 @@
 #ifndef MENU_COMMANDS_H
 #define MENU_COMMANDS_H
 
+int const k_game_icon = 107;
 int const k_menu_with_cheats = 109;
+int const k_game_cursor = 132;
 int const k_menu_without_cheats = 133;
 
 enum t_menu_command

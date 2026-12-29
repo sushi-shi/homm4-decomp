@@ -5,6 +5,13 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 
+namespace
+{
+	int const k_version_with_base_point = 2;
+	int const k_version = k_version_with_base_point;
+	int const k_greatest_version = 10; // a greater number is the delay of a file without a version
+}
+
 DATA_AT(0x0097aa50)
 char const t_resource_traits<t_animation_24>::prefix[] = "animation";
 DATA_AT(0x0097aa5c)
@@ -20,8 +27,8 @@ t_animation_24::t_animation_24()
 	m_base_point.y = 0;
 }
 
-// The first files have no version, but the delay in its place, and end behind it. A delay is
-// greater than 10. Retail bug: the delay of such a file is lost, it becomes 0.
+// The first files have no version, but the delay in its place, and end behind it.
+// Retail bug: the delay of such a file is lost, it becomes 0.
 VA(0x0051f4e0, 0x379)
 bool t_animation_24::read(std::streambuf& stream, t_progress_handler* handler)
 {
@@ -30,7 +37,7 @@ bool t_animation_24::read(std::streambuf& stream, t_progress_handler* handler)
 
 	int version = get<unsigned short>(stream);
 
-	if (version > 10)
+	if (version > k_greatest_version)
 	{
 		version = 0;
 		m_frame_delay = version;
@@ -56,7 +63,7 @@ bool t_animation_24::read(std::streambuf& stream, t_progress_handler* handler)
 			::read(stream, m_frame_order.begin(), count * sizeof(int));
 		}
 	}
-	if (version < 2)
+	if (version < k_version_with_base_point)
 	{
 		m_x_is_valid = false;
 		m_y_is_valid = false;
@@ -77,7 +84,7 @@ bool t_animation_24::write(std::streambuf& stream) const
 {
 	if (!t_bitmap_group_24::write(stream))
 		return false;
-	put<unsigned short>(stream, 2);
+	put<unsigned short>(stream, k_version);
 	put<unsigned short>(stream, m_frame_delay);
 	put<int>(stream, m_frame_order.size());
 	::write(stream, m_frame_order.begin(), m_frame_order.size() * sizeof(int));

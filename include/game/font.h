@@ -1,7 +1,10 @@
 // The fonts of the game: a picture for each character of a row of characters.
 //
 // Evidence: m_base_line is measured in the 21 fonts of the game. In every one it is the number of
-// rows down to the lower edge of the letters that do not hang below the line, or one less.
+// rows down to the lower edge of the letters that do not hang below the line, or one less. So is
+// m_max_character_width: in the three small fonts, which are bitmaps, it is the width of the widest
+// character, and in the 18 others up to five more. Windows has such a number in tmMaxCharWidth; it
+// counts all characters of a font, also those that the game's file leaves out.
 #ifndef FONT_H
 #define FONT_H
 
@@ -48,7 +51,7 @@ class t_font
 {
 public:
 	t_font();
-	t_font(int first_character, int height, int unknown_10, int base_line, int character_count);
+	t_font(int first_character, int height, int max_character_width, int base_line, int character_count);
 	virtual ~t_font();
 
 	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, char const* text, unsigned short color,
@@ -107,7 +110,7 @@ protected:
 	int            m_base_line; // Dead in retail (never read): so many rows of a letter stand above the line
 	int            m_first_character;
 	int            m_height;
-	int            m_unknown_10; // Dead in retail (never read): grows with the height, 11 for 10 and 40 for 36
+	int            m_max_character_width; // Dead in retail (never read)
 	int            m_character_count;
 	t_font_bitmap* m_characters;
 }; // SIZE(t_font, 0x1c)

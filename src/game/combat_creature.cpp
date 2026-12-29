@@ -345,6 +345,8 @@ double t_combat_creature::get_ai_ranged_reduction() const
 	return 1.0 / best;
 }
 
+static int const k_turns_without_target = 5;
+
 VA(0x005ec2d0, 0x47)
 double t_combat_creature::get_ai_melee_reduction() const
 {
@@ -352,7 +354,7 @@ double t_combat_creature::get_ai_melee_reduction() const
 	int                time;
 
 	if (target == NULL)
-		time = 5;
+		time = k_turns_without_target;
 	else
 	{
 		t_battlefield&          battlefield = m_battlefield;
@@ -2254,7 +2256,7 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	length -= get_footprint_size() << 3;
 	length -= object.get_footprint_size() << 3;
 	length += 8;
-	return length >> 4;
+	return length >> k_subcell_shift;
 }
 
 // Retail bug: under the lowered bridge of an open gate lies the moat. Who stands there counts as
@@ -2720,6 +2722,8 @@ bool t_combat_creature::got_bad_morale() const
 	return m_got_bad_morale;
 }
 
+static int const k_morale_speed = 1000; // more than any speed
+
 // The order of the creatures in a round: all with bad morale come after the others, those with good
 // morale before, and creatures that wait act in the reverse order at the end.
 VA(0x005f3110, 0x62)
@@ -2728,9 +2732,9 @@ int t_combat_creature::get_adjusted_speed() const
 	int speed = get_speed();
 
 	if (!got_bad_morale())
-		speed += 1000;
+		speed += k_morale_speed;
 	if (got_good_morale())
-		speed += 1000;
+		speed += k_morale_speed;
 	if (is_waiting())
 		speed = -speed;
 	return speed;
@@ -3031,7 +3035,7 @@ void t_combat_creature::set_active_shadow(bool enabled)
 VA(0x005f44a0, 0x92)
 int t_combat_creature::get_edge_distance(t_map_point_2d const& position) const
 {
-	return get_edge_subcell_distance(get_cell_center(position)) >> 4;
+	return get_edge_subcell_distance(get_cell_center(position)) >> k_subcell_shift;
 }
 
 VA(0x005f4540, 0x6e)
@@ -3535,7 +3539,7 @@ bool t_combat_creature::interferes(t_map_point_2d const& center, int angle, t_co
 	offset = target_center - center;
 
 	int target_distance = sqrt(offset.row * offset.row + offset.column * offset.column) + 0.5;
-	int range = (get_attack_range() + 1) << 4;
+	int range = (get_attack_range() + 1) << k_subcell_shift;
 
 	if (target_distance > range + target.get_half_footprint_size() + get_half_footprint_size())
 		return false;
@@ -3694,7 +3698,7 @@ int t_combat_creature::get_depth() const
 	{
 		int excess = size - 4;
 
-		depth -= excess << 4;
+		depth -= excess << k_subcell_shift;
 	}
 	if (m_is_elevated && is_underlay())
 		depth -= k_underlay_depth;
@@ -3826,7 +3830,7 @@ void t_combat_creature::change_active_spell_effect()
 	t_screen_point position;
 
 	position = get_animation_position(m_active_spell_animation.get());
-	m_active_spell_window = new t_animated_window(m_active_spell_animation, position, 100, battlefield.get_window());
+	m_active_spell_window = new t_animated_window(m_active_spell_animation, position, k_normal_animation_speed, battlefield.get_window());
 }
 
 VA(0x005f7420, 0xce)
@@ -3930,8 +3934,8 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
 			attacker_first = true;
 			target_first = false;
 		}
-		// One step costs 100, so the attacker stood beside the target already.
-		if (!attacker_first && distance < 4)
+		// The attacker stood beside the target already.
+		if (!attacker_first && distance < k_first_strike_distance)
 			target_first = false;
 	}
 	get_melee_exchange_effect(target, distance, result, angle, position, retaliates, attacker_first, target_first);
@@ -4379,8 +4383,8 @@ double t_combat_creature::get_ai_move_value(int movement) const
 	int old_turns = (distance + turn_movement - 1) / turn_movement;
 
 	turn_movement += movement;
-	if (turn_movement < 100)
-		turn_movement = 100;
+	if (turn_movement < k_step_cost)
+		turn_movement = k_step_cost;
 
 	int new_turns = (distance + turn_movement - 1) / turn_movement;
 
@@ -4493,7 +4497,8 @@ t_combat_object_type t_combat_creature::get_object_type() const
 	return k_combat_object_creature;
 }
 
-static int const k_version = 3;
+static int const k_version_with_sanctuary_end = 3;
+static int const k_version = k_version_with_sanctuary_end;
 
 static bool read_abilities(std::streambuf& stream, bool* abilities)
 {
@@ -4615,7 +4620,8 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	else
 		m_is_elevated = false;
 	// In an older game the sanctuary had no end.
-	if (version < 3 && m_spell_effects[k_spell_sanctuary].is_active && m_spell_effects[k_spell_sanctuary].duration <= 0)
+	if (version < k_version_with_sanctuary_end && m_spell_effects[k_spell_sanctuary].is_active
+	    && m_spell_effects[k_spell_sanctuary].duration <= 0)
 		m_spell_effects[k_spell_sanctuary].duration = k_sanctuary_turns;
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{

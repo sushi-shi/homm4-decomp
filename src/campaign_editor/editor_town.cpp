@@ -9,6 +9,7 @@
 #include "editor_event_lists.h"
 #include "editor_script_action_io.h"
 #include "editor_script_enumeration_client.h"
+#include "map_version.h"
 #include "owned_ptr.h"
 #include "spell_set.h"
 #include "streambuf_bitset.h"
@@ -17,9 +18,9 @@
 
 namespace
 {
-	int const k_town_version = 4;
-	int const k_random_town_version = 7;
-	int const k_state_version = 8;
+	int const k_town_version = k_town_map_version_with_spells;
+	int const k_random_town_version = k_random_town_map_version_with_link;
+	int const k_state_version = k_abstract_town_map_version_with_ai_importance;
 
 	t_editor_adv_object_type_registration<t_editor_town> const        k_town_registration(k_adv_object_town);
 	t_editor_adv_object_type_registration<t_editor_random_town> const k_random_town_registration(k_adv_object_random_town);

@@ -25,6 +25,8 @@ namespace
 	// compiler keeps a constant only where its address is needed, as in put(). The name is ours.
 	DATA_AT(0x0097d084)
 	int const k_version = 1;
+
+	int const k_solid = 255; // the alpha of a cell through which nothing shines
 }
 
 // Dead in retail (never called), and without its user: tells of a picture which cells of an
@@ -104,7 +106,7 @@ t_alpha_iterator::t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect
 					if (data[source] == 0)
 						m_alpha[dest] = 0;
 					else
-						m_alpha[dest] = 255;
+						m_alpha[dest] = k_solid;
 					break;
 				case 4:
 					if (source & 1)
@@ -113,7 +115,7 @@ t_alpha_iterator::t_alpha_iterator(t_bitmap_layer_24 const& layer, t_screen_rect
 						m_alpha[dest] = (alpha_mask[source / 2] & 15) * 17;
 					break;
 				default:
-					m_alpha[dest] = 255;
+					m_alpha[dest] = k_solid;
 					break;
 				}
 			}
@@ -139,7 +141,7 @@ bool t_alpha_iterator::check_iso_cell_invisible(unsigned char alpha)
 // Chosen for the match, not proven: the comparison. Its number is above 127; != or < fit as well.
 bool t_alpha_iterator::check_iso_cell_alpha(unsigned char alpha)
 {
-	if (alpha == 255)
+	if (alpha == k_solid)
 		return true;
 	return false;
 }

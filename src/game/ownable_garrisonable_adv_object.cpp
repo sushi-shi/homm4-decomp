@@ -10,6 +10,7 @@
 #include "army.h"
 #include "dialog_garrison.h"
 #include "enum_operators.h"
+#include "map_version.h"
 #include "music.h"
 #include "player.h"
 #include "script_context.h"
@@ -27,8 +28,14 @@
 
 namespace
 {
-int const k_map_version = 2;
-int const k_version = 5;
+int const k_map_version = k_garrison_map_version_with_garrison;
+
+int const k_version_with_garrison = 1; // in a saved game
+int const k_version_with_events = 2;
+int const k_version_with_can_remove_garrison = 3;
+int const k_version_with_patrol = 4; // and with the place of the garrison
+int const k_version_with_creature_array_version = 5;
+int const k_version = k_version_with_creature_array_version;
 
 // The version of the base object that belongs to a version of this one.
 inline int to_owned_version(int version)
@@ -74,7 +81,7 @@ bool t_ownable_garrisonable_adv_object::read_data_from_map(std::streambuf& strea
 
 	t_player_color color;
 
-	if (version >= 1)
+	if (version >= k_garrison_map_version_with_owner)
 	{
 		color = static_cast<t_player_color>(get<unsigned char>(stream));
 		if (color < 0 || color >= k_player_color_count)
@@ -83,7 +90,7 @@ bool t_ownable_garrisonable_adv_object::read_data_from_map(std::streambuf& strea
 	else
 		color = k_player_gray;
 	set_player_color(color);
-	if (version >= 2 && color != k_player_gray)
+	if (version >= k_garrison_map_version_with_garrison && color != k_player_gray)
 		m_can_remove_garrison = get<unsigned char>(stream) != 0;
 	else
 		m_can_remove_garrison = true;
@@ -96,7 +103,7 @@ bool t_ownable_garrisonable_adv_object::read_built_in_events_from_map(std::strea
 {
 	int i;
 
-	if (version < 2)
+	if (version < k_garrison_map_version_with_garrison)
 		return true;
 	for (i = 0; i < k_garrison_scriptable_event_count; i++)
 	{
@@ -112,7 +119,7 @@ bool t_ownable_garrisonable_adv_object::read_continuous_events_from_map(std::str
 	unsigned short count;
 
 	m_continuous_events.clear();
-	if (version < 2)
+	if (version < k_garrison_map_version_with_garrison)
 		return true;
 	count = get<unsigned short>(stream);
 	m_continuous_events.reserve(count);
@@ -132,7 +139,7 @@ bool t_ownable_garrisonable_adv_object::read_garrison_from_map(std::streambuf& s
 {
 	bool has_garrison;
 
-	if (version < 2)
+	if (version < k_garrison_map_version_with_garrison)
 		has_garrison = false;
 	else
 		has_garrison = get<unsigned char>(stream) != 0;
@@ -152,7 +159,7 @@ bool t_ownable_garrisonable_adv_object::read_timed_events_from_map(std::streambu
 	unsigned short count;
 
 	m_timed_events.clear();
-	if (version < 2)
+	if (version < k_garrison_map_version_with_garrison)
 		return true;
 	count = get<unsigned short>(stream);
 	m_timed_events.reserve(count);
@@ -174,7 +181,7 @@ bool t_ownable_garrisonable_adv_object::read_triggerable_events_from_map(std::st
 	unsigned short count;
 
 	m_triggerable_events.clear();
-	if (version < 2)
+	if (version < k_garrison_map_version_with_garrison)
 		return true;
 	count = get<unsigned short>(stream);
 	m_triggerable_events.reserve(count);
@@ -205,14 +212,14 @@ bool t_ownable_garrisonable_adv_object::read_version(std::streambuf& stream, t_q
 		return false;
 	if (!t_owned_adv_object::read(stream, type, to_owned_version(version)))
 		return false;
-	if (version >= 1)
+	if (version >= k_version_with_garrison)
 	{
-		if (version < 4)
+		if (version < k_version_with_patrol)
 		{
 			if (!t_creature_array::read_version(stream, 0))
 				return false;
 		}
-		else if (version < 5)
+		else if (version < k_version_with_creature_array_version)
 		{
 			if (!t_creature_array::read_version(stream, 1))
 				return false;
@@ -220,9 +227,9 @@ bool t_ownable_garrisonable_adv_object::read_version(std::streambuf& stream, t_q
 		else if (!t_creature_array::read(stream))
 			return false;
 	}
-	if (version >= 2 && !read_events(stream, version))
+	if (version >= k_version_with_events && !read_events(stream, version))
 		return false;
-	if (version >= 3)
+	if (version >= k_version_with_can_remove_garrison)
 		m_can_remove_garrison = get<unsigned char>(stream) != 0;
 	else
 		m_can_remove_garrison = true;
@@ -359,7 +366,8 @@ void t_ownable_garrisonable_adv_object::read_postplacement(t_adventure_map& map)
 void t_ownable_garrisonable_adv_object::on_event_record_start()
 {
 	t_owned_adv_object::on_event_record_start();
-	if (m_map != NULL && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0
+	    && m_map->get_saved_game_version() < k_saved_game_version_with_object_states)
 		m_map->cache_adventure_object_state(this);
 }
 

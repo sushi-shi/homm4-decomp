@@ -29,7 +29,7 @@ namespace
 {
 enum t_combat_cinematic_result
 {
-	k_cinematic_unused,
+	k_cinematic_unused, // Dead in retail (never used): its row has the film of a captured town once more
 	k_cinematic_lose_battle,
 	k_cinematic_capture_town,
 	k_cinematic_surrender,
@@ -77,7 +77,7 @@ void play_combat_results_bink_file(t_combat_cinematic_result result, t_window* w
 		intro_name = bink_info_array[result].name;
 	loop_name = bink_info_array[result].loop_name;
 	// the parent keeps it
-	t_bink_window* bink = new t_bink_window(origin, intro_name, loop_name, window, 100, bink_info_array[result].loops, false, 0);
+	t_bink_window* bink = new t_bink_window(origin, intro_name, loop_name, window, k_full_volume, bink_info_array[result].loops, false, 0);
 }
 }
 

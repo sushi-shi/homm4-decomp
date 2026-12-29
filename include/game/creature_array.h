@@ -38,9 +38,12 @@ enum t_formation_type
 enum t_patrol_type
 {
 	k_patrol_none,  // no choice: it wanders freely
-	k_patrol_guard, // attacks what comes near and goes back; the radius is 3, or 1 where guards cannot move, whatever the map says
+	k_patrol_guard, // attacks what comes near and goes back, whatever radius the map gives
 	k_patrol_wander // stays inside the radius that the map gives
 };
+
+int const k_guard_radius = 3;           // in cells
+int const k_guard_radius_in_place = 1;  // where guards cannot move
 
 class t_creature_array : virtual public t_adv_object_map_info, private t_uncopyable
 {

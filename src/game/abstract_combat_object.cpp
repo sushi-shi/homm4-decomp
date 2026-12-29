@@ -34,7 +34,7 @@ t_combat_footprint const& t_combat_object_base::get_footprint() const
 VA(0x0040f340, 0x38)
 t_map_point_2d t_combat_object_base::get_footprint_center(t_map_point_2d const& position) const
 {
-	t_map_point_2d result = position << 4;
+	t_map_point_2d result = position << k_subcell_shift;
 	int            half_size = get_half_footprint_size();
 
 	result.row += half_size;
@@ -98,7 +98,7 @@ VA(0x0040f480, 0x33)
 int t_abstract_combat_object::get_depth() const
 {
 	int            footprint_size = get_footprint_size();
-	int            size = footprint_size << 4;
+	int            size = footprint_size << k_subcell_shift;
 	t_map_point_2d position = get_position();
 	int            depth = -(position.row + position.column + size);
 

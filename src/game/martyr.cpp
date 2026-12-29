@@ -182,7 +182,7 @@ t_martyr_action::t_martyr_action(t_counted_ptr<t_combat_creature> client, t_coun
 }
 
 DATA_AT(0x00abe670)
-static t_external_string const k_text_martyr_protector("combat_action.martyr_protector_effect");
+static t_external_string const k_combat_action_martyr_protector_effect("combat_action.martyr_protector_effect");
 
 VA(0x0078c490, 0x127)
 void t_martyr_action::operator()()
@@ -190,7 +190,7 @@ void t_martyr_action::operator()()
 	if (m_martyr->get_number() > 0)
 	{
 		t_battlefield&          battlefield = m_martyr->get_battlefield();
-		t_combat_action_message message(*m_martyr, k_text_martyr_protector, k_combat_action_message_priority_normal);
+		t_combat_action_message message(*m_martyr, k_combat_action_martyr_protector_effect, k_combat_action_message_priority_normal);
 
 		battlefield.start_animation(*m_martyr, k_spell_martyr, message);
 		m_martyr->add_damage(m_damage, NULL, false, m_is_permanent, message);

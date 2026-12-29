@@ -30,13 +30,13 @@ t_bitmap_group_window::t_bitmap_group_window(t_cached_ptr<t_bitmap_group> const&
 	: t_window(k_opaque, parent), m_bitmaps(bitmaps)
 {
 	t_screen_rect            rect = m_bitmaps->get_rect();
-	t_bitmap_group::iterator ptr;
+	t_bitmap_group::iterator layer;
 
 	if (bitmaps->get_alpha_depth() > 0)
 		m_transparency = k_transparent;
-	ptr = bitmaps->find_iterator(frame_name);
-	m_bitmap = ptr->get();
-	m_frame = ptr - bitmaps->begin();
+	layer = bitmaps->find_iterator(frame_name);
+	m_bitmap = layer->get();
+	m_frame = layer - bitmaps->begin();
 	m_origin = rect.top_left();
 	init(rect + point);
 }
@@ -109,11 +109,11 @@ void t_bitmap_group_window::set_frame(int frame)
 VA(0x00590400, 0xf9)
 void t_bitmap_group_window::set_frame(std::string const& frame_name)
 {
-	t_bitmap_group::iterator ptr = m_bitmaps->find_iterator(frame_name);
+	t_bitmap_group::iterator layer = m_bitmaps->find_iterator(frame_name);
 
-	if (ptr == m_bitmaps->end())
+	if (layer == m_bitmaps->end())
 		return;
-	set_frame(ptr - m_bitmaps->begin());
+	set_frame(layer - m_bitmaps->begin());
 }
 
 VA(0x00590500, 0xa9)

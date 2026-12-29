@@ -1,7 +1,7 @@
 // A combat in the coliseum of the adventure map.
 //
-// Evidence: a class of Complete; the names of the classes are those of homm4-symbols, the names of
-// the members are ours. t_saved_combat::read (0x0080daf0) gives the size, 0xe4 bytes.
+// Evidence: new in Complete, whose type information has the class. t_saved_combat::read
+// (0x0080daf0) gives the size, 0xe4 bytes.
 #ifndef COMBAT_CONTEXT_COLISEUM_H
 #define COMBAT_CONTEXT_COLISEUM_H
 
@@ -32,10 +32,10 @@ public:
 
 private:
 	t_counted_ptr<t_adv_coliseum>           m_coliseum;
-	t_counted_ptr<t_creature_array_wrapper> m_defenders;
-	t_counted_ptr<t_creature_array_wrapper> m_attackers;  // the hero alone
-	int                                     m_hero_index; // in the army and among the attackers
-	t_counted_ptr<t_army>                   m_army;       // has a copy of the hero until the combat ends
+	t_counted_ptr<t_creature_array_wrapper> m_defending_army;
+	t_counted_ptr<t_creature_array_wrapper> m_hero_army;      // the hero alone
+	int                                     m_hero_index;     // in both armies
+	t_counted_ptr<t_army>                   m_army;           // has a copy of the hero until the combat ends
 	t_counted_ptr<t_creature>               m_opponent;
 }; // SIZE(t_combat_context_coliseum, 0xe4)
 

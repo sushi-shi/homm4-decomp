@@ -7,6 +7,13 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 
+namespace
+{
+	int const k_version_with_type = 1;
+	int const k_version_with_columns = 2; // before, the footprint is a square
+	int const k_version = k_version_with_columns;
+}
+
 DATA_AT(0x00aa7098)
 bool t_combat_object_model_root::m_combat_has_changed;
 
@@ -36,10 +43,10 @@ bool t_combat_object_model_base::read(std::streambuf& stream)
 	{
 		int version = get<unsigned short>(stream);
 
-		if (version < 0 || version > 2)
+		if (version < 0 || version > k_version)
 			return false;
 
-		if (version < 2)
+		if (version < k_version_with_columns)
 		{
 			rows = get<unsigned char>(stream);
 			columns = rows;
@@ -54,7 +61,7 @@ bool t_combat_object_model_base::read(std::streambuf& stream)
 		frames_per_second = get<unsigned char>(stream);
 		is_underlay = get<unsigned char>(stream) != 0;
 
-		if (version < 1)
+		if (version < k_version_with_type)
 		{
 			m_blocks_movement = false;
 			m_can_be_destroyed = false;
@@ -105,7 +112,7 @@ bool t_combat_object_model_base::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, 2);
+		put<unsigned short>(stream, k_version);
 		put<unsigned char>(stream, m_footprint_size.row);
 		put<unsigned char>(stream, m_footprint_size.column);
 		put<unsigned char>(stream, get_height());

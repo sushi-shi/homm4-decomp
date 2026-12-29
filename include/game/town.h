@@ -37,6 +37,11 @@ extern std::bitset<k_spell_count> const k_town_default_potential_spells;
 
 int const k_dwelling_count = 8; // of a town, two for each level of creatures
 
+int const k_village_hall_gold = 500; // of a day
+int const k_town_hall_gold = 750;
+int const k_city_hall_gold = 1000;
+int const k_grail_gold = 3000;
+
 // The population of a dwelling is counted in parts of a creature: seven days of
 // growth, each in percent.
 int const k_population_scale = 700;

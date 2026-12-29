@@ -1005,8 +1005,6 @@ namespace
 		return random_town_has_building(building);
 	}
 
-	int const k_max_spell_level = 5;
-
 	// The buildings that teach spells.
 	enum t_spell_building
 	{
@@ -1306,7 +1304,7 @@ namespace
 	VA(0x00536a70, 0xa6)
 	void t_spells_page::init_level_box()
 	{
-		for (int level = 1; level <= k_max_spell_level; level++)
+		for (int level = 1; level <= k_spell_level_count; level++)
 			insert_item(m_level_box, format_string("%i", level), level);
 		select_item(m_level_box, 1);
 	}

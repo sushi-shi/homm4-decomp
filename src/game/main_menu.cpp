@@ -661,7 +661,7 @@ t_main_menu::t_main_menu(t_window* parent)
 
 	t_mouse_window* cursor = new t_mouse_window(t_screen_point(0, 0));
 
-	new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
+	new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), k_normal_animation_speed, cursor);
 	set_cursor(cursor);
 	set_resolution(rect.width());
 	move_memory_window_to_front();
@@ -1660,7 +1660,7 @@ void t_main_menu::net_host(bool is_new_game)
 		{
 			t_saved_game_header const& header = dialog->get_header();
 
-			if (header.version < 49)
+			if (header.version < k_saved_game_version_with_teams)
 			{
 				ok_dialog(k_text_old_saved_game_multiplayer);
 				return;
@@ -1870,7 +1870,7 @@ bool t_main_menu::net_async_connected(long result)
 	if (m_message_dialog)
 	{
 		get_network_manager()->suspend_messages(true);
-		if (result == 0)
+		if (result == DPN_OK)
 			m_message_dialog->close_click_result(NULL, k_result_connected);
 		else
 			m_message_dialog->close_click_result(

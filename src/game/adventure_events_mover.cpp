@@ -112,7 +112,7 @@ void t_adventure_event_mover::update()
 VA(0x0049af90, 0x224)
 bool t_adventure_event_mover::read(std::streambuf& stream, int version)
 {
-	if (version >= 30)
+	if (version >= k_saved_game_version_with_bridges_in_events)
 	{
 		stream >> m_start;
 		stream >> m_destination;
@@ -131,7 +131,7 @@ bool t_adventure_event_mover::read(std::streambuf& stream, int version)
 	}
 	m_first_direction = get<t_direction>(stream);
 	m_direction = get<t_direction>(stream);
-	if (version >= 42)
+	if (version >= k_saved_game_version_with_path_version)
 		m_path.read(stream);
 	else
 		m_path.read(stream, -1);

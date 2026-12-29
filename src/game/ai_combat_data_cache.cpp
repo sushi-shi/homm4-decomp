@@ -78,11 +78,11 @@ VA(0x0050bc10, 0x1f6)
 void t_ai_combat_data_cache::new_action()
 {
 	m_approximate_battle_length = -1;
-	m_unknown_10c.clear();
+	m_best_damages.clear();
 	m_unknown_11c.clear();
 	m_unknown_12c.clear();
 	m_unknown_1a8.clear();
-	m_unknown_1f0.clear();
+	m_turns_to_combat.clear();
 	m_creature_interferes_with.clear();
 	m_influence_map_is_valid = false;
 	m_interferes_with_creature.clear();
@@ -127,7 +127,7 @@ static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells
 	                                        context.get_location(), battlefield.is_sea_battle(), battlefield.get_grail_data(false),
 	                                        battlefield.get_magic_dampener_bonus(false), battlefield.get_grail_data(true),
 	                                        battlefield.get_magic_dampener_bonus(true), battlefield.get_escape_data());
-	t_simulated_creature_index       data;
+	t_simulated_creature_index       index;
 	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 
@@ -135,10 +135,10 @@ static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells
 	{
 		if ((*iter)->get_number() == 0)
 			continue;
-		data.creature = *iter;
-		data.simulated_creature = new t_simulated_combat_creature(*data.creature);
-		creatures.push_back(data);
-		combat.add(data.simulated_creature);
+		index.creature = *iter;
+		index.simulated_creature = new t_simulated_combat_creature(*index.creature);
+		creatures.push_back(index);
+		combat.add(index.simulated_creature);
 	}
 	combat.enable_spellcasting(false, attacker_casts_spells);
 	combat.enable_spellcasting(true, defender_casts_spells);
@@ -323,7 +323,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 		if (target.is_in_tower())
 		{
-			t_battlefield_cell&         cell = battlefield.get_cell(center >> 4);
+			t_battlefield_cell&         cell = battlefield.get_cell(center >> k_subcell_shift);
 			t_stationary_combat_object* tower = cell.get_obstacle(k_obstacle_castle_tower);
 
 			assert(tower != NULL);
@@ -367,7 +367,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 				if (!data.is_reached || data.is_obstacle)
 					continue;
-				vector = (point << 4) + half;
+				vector = (point << k_subcell_shift) + half;
 				vector = center - vector;
 				distance = vector.row * vector.row + vector.column * vector.column;
 				distance = sqrt(double(distance)) + 0.5;
@@ -541,7 +541,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 
 				std::pair<t_area_effect_point_set::iterator, bool> insertion(result.insert(area_point));
 
-				(*insertion.first)->add_point(target->get_footprint_center() >> 4);
+				(*insertion.first)->add_point(target->get_footprint_center() >> k_subcell_shift);
 			}
 		}
 		else

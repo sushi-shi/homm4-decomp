@@ -155,7 +155,7 @@ void t_mass_spell_base::initiate_remote_casting()
 VA(0x0078ce60, 0x13e)
 void t_mass_spell_base::execute(t_combat_creature&)
 {
-	t_counted_ptr<t_mass_spell_base> hold = this; // the battlefield forgets the spell now
+	t_counted_ptr<t_mass_spell_base> self = this; // the battlefield forgets the spell now
 
 	pay_cost();
 	m_battlefield.set_spell(NULL);

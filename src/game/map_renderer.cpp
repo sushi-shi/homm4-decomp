@@ -49,18 +49,10 @@
 
 namespace
 {
-	// No team has this number. Only the darkness is drawn for it. The frame of the game sets it
-	// while the screen belongs to no player.
-	int const k_team_view_nothing = k_max_players;
-
 	// The margins have two columns for each tile at the border: one for its left half
 	// and one for its right half.
 	int const k_margin_column_width = k_adventure_tile_width / 2;
 
-	// The map lists the pictures of the objects by square cells of this size. What is added in
-	// front of a shift rounds up.
-	int const k_view_cell_shift = 5;
-	int const k_view_cell_size = 1 << k_view_cell_shift;
 
 	class t_adventure_metatile_map : public t_metatile_map
 	{
@@ -700,13 +692,6 @@ namespace
 			size.x = source_width - source_x;
 	}
 
-	inline int positive_modulo(int value, int divisor)
-	{
-		if (value >= 0)
-			return value % divisor;
-		return divisor - (-1 - value) % divisor - 1;
-	}
-
 	template <class t_pixel>
 	void bit_blt(t_abstract_bitmap<t_pixel>& dest, t_screen_point dest_point, t_abstract_bitmap<t_pixel> const& src,
 	             t_screen_point source_point, t_screen_point size)
@@ -906,8 +891,14 @@ namespace
 
 		assert(source_size.x > 0);
 		assert(source_size.y > 0);
-		source_point.x = positive_modulo(source_point.x, source_size.x);
-		source_point.y = positive_modulo(source_point.y, source_size.y);
+		if (source_point.x >= 0)
+			source_point.x %= source_size.x;
+		else
+			source_point.x = source_size.x - (-source_point.x - 1) % source_size.x - 1;
+		if (source_point.y >= 0)
+			source_point.y %= source_size.y;
+		else
+			source_point.y = source_size.y - (-source_point.y - 1) % source_size.y - 1;
 
 		while (true)
 		{
@@ -1420,7 +1411,7 @@ namespace
 		void           init(int size);
 
 	private:
-		t_owned_array<t_pixel> m_data;
+		t_owned_array<t_pixel> m_data_ptr;
 		int                    m_size;
 	};
 
@@ -1433,13 +1424,13 @@ namespace
 	template <class t_pixel>
 	inline t_pixel const* t_bitmap_1d<t_pixel>::get_data_ptr() const
 	{
-		return m_data.get();
+		return m_data_ptr.get();
 	}
 
 	template <class t_pixel>
 	inline t_pixel* t_bitmap_1d<t_pixel>::get_data_ptr()
 	{
-		return m_data.get();
+		return m_data_ptr.get();
 	}
 
 	template <class t_pixel>
@@ -1452,7 +1443,7 @@ namespace
 	void t_bitmap_1d<t_pixel>::init(int size)
 	{
 		assert(size >= 0);
-		m_data.reset(new t_pixel[size]);
+		m_data_ptr.reset(new t_pixel[size]);
 		m_size = size;
 	}
 
@@ -1898,12 +1889,12 @@ public:
 	t_screen_point                                     m_origin;
 	t_owned_ptr<t_memory_bitmap<unsigned short> >      m_terrain_buffer;
 	t_owned_ptr<t_memory_bitmap<unsigned char> >       m_shroud_mask;
-	t_clip_list                                        m_dirty_list; // Dead in retail (never used)
+	t_clip_list                                        m_unknown_78; // Dead in retail (never used)
 	t_sorted_clip_list                                 m_sorted_dirty_list;
 	int                                                m_team_view; // less than 0 shows everything
 	bool                                               m_view_passability;
-	t_clip_list                                        m_terrain_dirty_list; // Dead in retail (never read)
-	t_clip_list                                        m_shroud_dirty_list; // Dead in retail (never used)
+	t_clip_list                                        m_unknown_114; // Dead in retail (never read)
+	t_clip_list                                        m_unknown_134; // Dead in retail (never used)
 	t_border_frame_layers                              m_border_frame;
 	t_margin_texture_layers                            m_margin_texture;
 	t_counted_ptr<t_obstacle_brush_layer_map>          m_obstacle_brush_layer_map;
@@ -1928,7 +1919,7 @@ void t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::operator()(t_draw_ter
 VA(0x0077d840, 0x38b)
 t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_client* client,
                                t_abstract_adventure_map const& adventure_map)
-	: t_idle_processor(1, 20), m_map_renderer(map_renderer), m_client(client), m_map(adventure_map),
+	: t_idle_processor(1, k_minimum_idle_delay), m_map_renderer(map_renderer), m_client(client), m_map(adventure_map),
 	  m_last_update_time(get_time()), m_view_grid(false), m_view_level(0), m_view_pos(0, -k_max_tile_height), m_view_size(0, 0),
 	  m_origin(0, 0), m_team_view(-1), m_view_passability(false)
 {
@@ -3506,7 +3497,7 @@ void t_map_renderer::t_impl::on_idle()
 {
 	unsigned long current_time = get_time();
 
-	m_terrain_dirty_list.clear();
+	m_unknown_114.clear();
 
 	t_screen_rect                     view_rect(t_screen_point(0, 0), m_view_size);
 	t_vector_set<int>::const_iterator object_id = m_animating_object_ids.begin();

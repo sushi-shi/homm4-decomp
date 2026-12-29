@@ -52,7 +52,7 @@ namespace
 	}; // SIZE(t_fader, 0x20)
 
 	t_fader::t_fader(t_puzzle_window* window)
-		: t_idle_processor(0, 20)
+		: t_idle_processor(0, k_minimum_idle_delay)
 	{
 		m_window = window;
 	}

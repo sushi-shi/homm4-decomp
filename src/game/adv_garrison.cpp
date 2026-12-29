@@ -26,7 +26,8 @@ namespace
 	t_object_registration<t_adv_garrison> g_garrison_registration(k_adv_object_garrison);
 }
 
-static int const k_version = 6;
+static int const k_version_with_base_version = 6; // the part of the base class has a version of its own
+static int const k_version = k_version_with_base_version;
 
 int t_adv_garrison::get_version() const
 {
@@ -38,8 +39,7 @@ bool t_adv_garrison::read(std::streambuf& stream, t_qualified_adv_object_type co
 {
 	if (version < 1)
 		return true;
-	// From 6 on the part of the base class has a version of its own.
-	if (version < 6)
+	if (version < k_version_with_base_version)
 		return read_version(stream, type, version - 1);
 	return t_ownable_garrisonable_adv_object::read(stream, type);
 }

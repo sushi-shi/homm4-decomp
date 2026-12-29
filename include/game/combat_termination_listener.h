@@ -1,6 +1,6 @@
 // Hears that a combat ends while something waits for an answer.
 //
-// Evidence: homm4-symbols has the names, which are guesses.
+// Evidence: the type information has the class.
 #ifndef COMBAT_TERMINATION_LISTENER_H
 #define COMBAT_TERMINATION_LISTENER_H
 

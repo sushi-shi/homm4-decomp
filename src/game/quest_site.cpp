@@ -31,7 +31,8 @@ namespace
 	// shared part. An object reads its base from a map with the base's version number, and
 	// to_base_map_format_version() gives the one that goes with a version of the object.
 	int const k_site_map_version = 1;
-	int const k_site_version = 3;
+	int const k_site_version_with_completed = 3;
+	int const k_site_version = k_site_version_with_completed;
 
 	namespace quest_gate_details
 	{
@@ -49,7 +50,8 @@ namespace
 	namespace quest_site_details
 	{
 		int const k_map_version = 2;
-		int const k_version = 3;
+		int const k_version_with_base_version = 3; // the part of the base class has a version of its own
+		int const k_version = k_version_with_base_version;
 
 		inline int to_base_map_format_version(int version)
 		{
@@ -62,7 +64,8 @@ namespace
 	namespace quest_guard_details
 	{
 		int const k_map_version = 2;
-		int const k_version = 3;
+		int const k_version_with_base_version = 3; // the part of the base class has a version of its own
+		int const k_version = k_version_with_base_version;
 
 		inline int to_base_map_format_version(int version)
 		{
@@ -76,8 +79,11 @@ namespace
 
 	namespace seers_hut_details
 	{
-		int const k_map_version = 2;
-		int const k_version = 3;
+		int const k_map_version_with_completion_script = 2; // before, it stands behind the text of the hut
+		int const k_map_version = k_map_version_with_completion_script;
+		int const k_version_with_completion_script = 2;
+		int const k_version_with_base_version = 3; // the part of the base class has a version of its own
+		int const k_version = k_version_with_base_version;
 
 		inline int to_base_map_format_version(int version)
 		{
@@ -144,7 +150,7 @@ bool t_quest_origin_site::read_version(std::streambuf& stream, int version, int*
 		if (visited & (1 << i))
 			m_visited.set(i);
 	}
-	if (version < 3)
+	if (version < k_site_version_with_completed)
 		completed = 0;
 	else
 		completed = get<unsigned short>(stream);
@@ -217,7 +223,8 @@ void t_quest_origin_site::initialize(t_adventure_map& map)
 void t_quest_origin_site::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();
-	if (m_map != NULL && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+	if (m_map != NULL && m_map->get_saved_game_version() >= 0
+	    && m_map->get_saved_game_version() < k_saved_game_version_with_object_states)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -550,7 +557,7 @@ bool t_quest_site::read_version(std::streambuf& stream, int version, int* script
 		if (!t_quest_origin_site::read_version(stream, 0, &new_script_version))
 			return false;
 	}
-	else if (version < 3)
+	else if (version < quest_site_details::k_version_with_base_version)
 	{
 		if (!t_quest_origin_site::read_version(stream, 1, &new_script_version))
 			return false;
@@ -618,7 +625,7 @@ VA(0x007ef770, 0x6c)
 bool t_quest_guard::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	assert(version >= 0 && version <= quest_guard_details::k_version);
-	if (version < 3)
+	if (version < quest_guard_details::k_version_with_base_version)
 		return read_version(stream, version, NULL);
 	return read_data(stream, NULL);
 }
@@ -661,7 +668,7 @@ bool t_seers_hut::read(std::streambuf& stream, t_qualified_adv_object_type const
 	int script_version;
 
 	assert(version >= 0 && version <= seers_hut_details::k_version);
-	if (version < 3)
+	if (version < seers_hut_details::k_version_with_base_version)
 	{
 		if (!read_version(stream, version, &script_version))
 			return false;
@@ -670,7 +677,8 @@ bool t_seers_hut::read(std::streambuf& stream, t_qualified_adv_object_type const
 		return false;
 	if (version < 1)
 		return true;
-	return read_string16(stream, m_completed_text) && (version >= 2 || read_completion_script(stream, script_version));
+	return read_string16(stream, m_completed_text)
+	       && (version >= seers_hut_details::k_version_with_completion_script || read_completion_script(stream, script_version));
 }
 
 VA(0x007efac0, 0x103)
@@ -684,7 +692,8 @@ bool t_seers_hut::read_from_map(std::streambuf& stream, t_progress_handler* hand
 		return false;
 	if (version < 1)
 		return true;
-	return read_string16(stream, m_completed_text) && (version >= 2 || read_completion_script_from_map(stream));
+	return read_string16(stream, m_completed_text)
+	       && (version >= seers_hut_details::k_map_version_with_completion_script || read_completion_script_from_map(stream));
 }
 
 VA(0x007efbd0, 0x113)

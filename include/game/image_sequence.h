@@ -5,9 +5,9 @@
 #ifndef IMAGE_SEQUENCE_H
 #define IMAGE_SEQUENCE_H
 
-// The library's headers stand first because in copy_backward of t_bitmap_layer_24 the compiler
-// evaluates size() before capacity() only if at least 1452 more symbols come before them than with
-// the headers of the game in front (docs/vc6/regalloc.md).
+// Evidence: the headers of the library stand in front of those of the game. In copy_backward of
+// t_bitmap_layer_24 the program has size() before capacity(), which the compiler does only with so
+// many names in front of the class (docs/vc6/regalloc.md).
 #include <assert.h>
 #include <list>
 #include <limits>
@@ -180,7 +180,7 @@ protected:
 	void                          resync_frames();
 
 	std::vector<t_image_sequence_frame_info> m_frame_info_vector;
-	std::vector<std::list<t_screen_rect> >   m_frame_rect_lists; // always empty
+	std::vector<std::list<t_screen_rect> >   m_frame_rect_lists; // Dead in retail (never read): always empty
 	t_screen_point                           m_offset;
 	t_screen_rect                            m_frame_extent;
 	t_screen_rect                            m_shadow_extent;

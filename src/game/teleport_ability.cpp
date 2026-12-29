@@ -9,7 +9,7 @@
 VA(0x0087e0c0, 0x181)
 t_teleport_ability::t_teleport_ability(t_combat_creature& creature, t_map_point_3d const& destination,
                                        t_handler_1<t_combat_creature&> handler)
-	: t_counted_idle_processor(20), t_counted_animation(creature.get_battlefield()), m_creature(creature)
+	: t_counted_idle_processor(k_minimum_idle_delay), t_counted_animation(creature.get_battlefield()), m_creature(creature)
 {
 	t_battlefield& battlefield = m_battlefield; // Dead in retail (never read)
 
@@ -54,7 +54,7 @@ void t_teleport_ability::on_idle()
 		battlefield.set_current_action(m_creature, k_combat_actor_action_postwalk);
 		set_delay(100000 / (m_creature.get_frames_per_second() * get_combat_animation_speed()));
 		m_creature.play_sound(k_combat_actor_action_postwalk, false);
-		if (battlefield.get_tower(m_destination >> 4, m_creature.get_footprint()) != NULL)
+		if (battlefield.get_tower(m_destination >> k_subcell_shift, m_creature.get_footprint()) != NULL)
 			m_creature.place_in_tower();
 		return;
 	}

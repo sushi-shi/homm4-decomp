@@ -245,7 +245,7 @@ void t_army_list_window::update()
 
 		if (value < army->get_next_step_cost())
 			value = 0;
-		text = replace_keywords(help.get_name("army_ring_distance"), "%distance", format_string("%i", value / 100));
+		text = replace_keywords(help.get_name("army_ring_distance"), "%distance", format_string("%i", value / k_basic_terrain_cost));
 		set_bar_height(value, k_max_movement, item.move_bar, item.move_image, item.move_window, text);
 		item.move_image->set_right_click_text(help.get_help("army_ring_distance"));
 

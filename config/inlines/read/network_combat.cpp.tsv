@@ -9,7 +9,6 @@ name	hash	note
 -::t_combat_context_remote::set_keeps_artifacts(bool)	0e8055ed971f	the stream operators for the places (two of ours went out) and for the boat's type; exact
 -::t_combat_context_remote::set_location(const t_adv_map_point &)	29f60c33856a	the stream operators for the places (two of ours went out) and for the boat's type; exact
 -::t_combat_context_remote::t_combat_context_remote()	9bbf9dc5417f	the stream operators for the places (two of ours went out) and for the boat's type; exact
--::t_combat_context_remote::was_cursor_visible() const	34875f9e6424	the stream operators for the places (two of ours went out) and for the boat's type; exact
 -::t_combat_context_remote::write(std::streambuf &) const	471923a36e09	the stream operators for the places (two of ours went out) and for the boat's type; exact
 -::t_creature_array_wrapper_with_grail_data::get_grail_data() const	771521d82772	the stream operators for the places (two of ours went out) and for the boat's type; exact
 -::t_creature_array_wrapper_with_grail_data::set_grail_data(const t_abstract_grail_data_source *)	84dd41ecb268	the stream operators for the places (two of ours went out) and for the boat's type; exact

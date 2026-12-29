@@ -287,11 +287,11 @@ void t_spellbook_window::adventure_spells_click(t_button* button)
 VA(0x0086a650, 0x15f)
 void t_spellbook_window::all_spells_click(t_button* button)
 {
-	// Chosen for the match, not proven: the debug build has 12 bytes here that nothing
-	// reads; the names are ours.
-	int first;
-	int last;
-	int count;
+	// Chosen for the match, not proven: the debug build has room for three numbers here that
+	// nothing sets or reads. They have the names of the counters in create_spell_icons().
+	int i;
+	int row;
+	int col;
 
 	if (button != NULL && !button->is_pressed())
 		return;

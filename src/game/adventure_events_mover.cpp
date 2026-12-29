@@ -70,9 +70,9 @@ void t_adventure_event_mover::preprocess_path(t_adventure_path const& path, t_le
 {
 	int size = path.size();
 	int index = -1;
-	// Chosen for the match, not proven: the debug build reads a global number into a local here
-	// that nothing uses; both are ours.
-	int width = k_tile_size.x;
+	// Chosen for the match, not proven: the debug build has a local here that nothing reads and
+	// that takes 8 bytes to set. `-size` and `size * 2` fit as well, and so does a global number.
+	int middle = size >> 1;
 	int i;
 
 	for (i = 0; i < size; i++)

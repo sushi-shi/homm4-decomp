@@ -45,7 +45,7 @@ void t_adv_treasure_chest::give_artifact(t_army* army, t_level_map_point_2d poin
 	artifact = get_default_artifact(m_artifact);
 	if (army->get_owner()->is_computer())
 	{
-		ai_give_artifact_to_army(*static_cast<t_creature_array*>(army), artifact);
+		ai_give_artifact_to_army(*army, artifact);
 		return;
 	}
 	army->add(artifact);

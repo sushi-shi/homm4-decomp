@@ -11,13 +11,13 @@ The game:
 <!-- names:start -->
 | Kind | All | Proven | Ours, with a hint | Ours, without | Of ours, judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| functions | 10,365 | 9,373 | 644 | 348 | 611 |
-| classes | 1,714 | 1,650 | 2 | 62 | 41 |
-| enumerations | 158 | 116 | 3 | 39 | 19 |
-| values of enumerations | 2,629 | 6 | 1,533 | 1,090 | 627 |
-| constants and tables | 2,764 | 277 | 1,043 | 1,444 | 1,278 |
-| global variables | 330 | 191 | 2 | 137 | 89 |
-| members | 5,043 | 33 | 820 | 4,190 | 2,530 |
+| functions | 10,365 | 9,373 | 644 | 348 | 756 |
+| classes | 1,714 | 1,650 | 2 | 62 | 43 |
+| enumerations | 158 | 116 | 3 | 39 | 23 |
+| values of enumerations | 2,629 | 6 | 1,533 | 1,090 | 926 |
+| constants and tables | 2,764 | 277 | 1,042 | 1,445 | 1,636 |
+| global variables | 330 | 191 | 2 | 137 | 102 |
+| members | 5,043 | 33 | 828 | 4,182 | 3,287 |
 <!-- names:end -->
 
 The campaign editor. "Proven" means its own type information, the game's map for what it derives from, or a class of MFC:

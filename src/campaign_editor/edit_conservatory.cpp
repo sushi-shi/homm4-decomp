@@ -384,10 +384,9 @@ void t_spells_pane::fill_alignment_box()
 	m_alignment_box.SetCurSel(0);
 }
 
-// Chosen for the match, not proven: bind the two spell flags to const references.
-//
-// Evidence: the two SetCheck calls reload bytes at esp+16 and esp+20.
-// Taking the values directly omits the stores.
+// FLAGGED FOR CLEANUP (accepted for 100%): the two const references to the flags, which nobody
+// needs. The original keeps each flag as a byte in the frame and reads it again for SetCheck. See
+// docs/cleanup/levers.editor.md.
 VA(0x00518b10, 0xf0)
 void t_spells_pane::check_spells()
 {

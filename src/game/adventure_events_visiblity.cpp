@@ -21,7 +21,7 @@ t_adventure_event_visiblity::t_adventure_event_visiblity(t_army* army, t_adv_map
                                                          t_adventure_object* object)
 	: t_adventure_event_base(k_adventure_event_visiblity)
 {
-	m_object_id = army->get_global_id();
+	m_global_id = army->get_global_id();
 	m_direction = direction;
 	m_point = point;
 	m_remover_id = object->get_global_id();
@@ -30,7 +30,7 @@ t_adventure_event_visiblity::t_adventure_event_visiblity(t_army* army, t_adv_map
 VA(0x0049eb20, 0xa2)
 void t_adventure_event_visiblity::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_global_id);
 	t_adventure_object* remover_object = map->get_adventure_object_with_gid(m_remover_id);
 
 	if (object == NULL || remover_object == NULL)

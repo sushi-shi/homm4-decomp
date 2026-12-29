@@ -387,7 +387,7 @@ namespace
 		t_handler_1<t_screen_point const&>              m_move_handler;
 		t_screen_point                                  m_viewport_pos; // on the map
 		t_zoom_level                                    m_zoom_level;
-		bool                                            m_is_dragging;
+		bool                                            m_dragging;
 		t_screen_point                                  m_drag_point; // where the mouse was, on the screen
 	}; // SIZE(t_map_pane, 0x104)
 
@@ -417,7 +417,7 @@ namespace
 		, m_move_handler(move_handler)
 		, m_viewport_pos(viewport_pos)
 		, m_zoom_level(k_zoom_4)
-		, m_is_dragging(false)
+		, m_dragging(false)
 	{
 		draw_map_to_buffer(t_screen_rect(t_screen_point(0, 0), t_screen_point(rect.width(), rect.height())));
 		create_icons();
@@ -466,7 +466,7 @@ namespace
 	{
 		if (capture_mouse())
 		{
-			m_is_dragging = true;
+			m_dragging = true;
 			m_drag_point = event.screen_point;
 		}
 	}
@@ -474,18 +474,18 @@ namespace
 	VA(0x006fe790, 0xbe)
 	void t_map_pane::left_button_up(t_mouse_event const& event)
 	{
-		if (m_is_dragging)
+		if (m_dragging)
 		{
 			drag(event.screen_point);
 			release_mouse();
-			m_is_dragging = false;
+			m_dragging = false;
 		}
 	}
 
 	VA(0x006fe850, 0xf9)
 	void t_map_pane::mouse_move(t_mouse_event const& event)
 	{
-		if (!m_is_dragging)
+		if (!m_dragging)
 			return;
 		if (event.left_button)
 		{
@@ -495,7 +495,7 @@ namespace
 		else
 		{
 			release_mouse();
-			m_is_dragging = false;
+			m_dragging = false;
 		}
 	}
 
@@ -864,7 +864,7 @@ namespace
 		void drag(t_screen_point const& point);
 
 		t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer;
-		bool                                         m_is_dragging;
+		bool                                         m_dragging;
 		t_handler_1<t_screen_point const&>           m_move_handler;
 		t_owned_ptr<t_mini_map_renderer>             m_renderer;
 	}; // SIZE(t_mini_map_pane, 0xe0)
@@ -875,7 +875,7 @@ namespace
 		: t_window(rect, k_opaque, parent)
 		, m_back_buffer(new t_dib_section<unsigned short>(rect.width(), rect.height(), g_red_16_bit_mask, g_green_16_bit_mask,
 	                                                      g_blue_16_bit_mask))
-		, m_is_dragging(false)
+		, m_dragging(false)
 		, m_move_handler(move_handler)
 		, m_renderer(new t_mini_map_renderer(*this, adventure_map, team))
 	{
@@ -894,7 +894,7 @@ namespace
 	{
 		if (capture_mouse())
 		{
-			m_is_dragging = true;
+			m_dragging = true;
 			drag(event.point);
 		}
 	}
@@ -902,17 +902,17 @@ namespace
 	VA(0x006ffe10, 0x1d)
 	void t_mini_map_pane::left_button_up(t_mouse_event const& event)
 	{
-		if (m_is_dragging)
+		if (m_dragging)
 		{
 			release_mouse();
-			m_is_dragging = false;
+			m_dragging = false;
 		}
 	}
 
 	VA(0x006ffe30, 0xdb)
 	void t_mini_map_pane::mouse_move(t_mouse_event const& event)
 	{
-		if (!m_is_dragging)
+		if (!m_dragging)
 			return;
 		if (event.left_button)
 		{
@@ -922,7 +922,7 @@ namespace
 		else
 		{
 			release_mouse();
-			m_is_dragging = false;
+			m_dragging = false;
 		}
 	}
 

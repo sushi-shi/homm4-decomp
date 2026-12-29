@@ -92,7 +92,7 @@ t_material_array get_initial_budget(t_difficulty difficulty)
 VA(0x007df650, 0x22d)
 t_player::t_player(t_adventure_map* map)
 	: m_map(map),
-	  m_is_computer(false),
+	  m_computer(false),
 	  m_replay_shroud(k_replay_shroud_block_size),
 	  m_replay_terrain(k_replay_terrain_block_size),
 	  m_team(0)
@@ -103,7 +103,7 @@ t_player::t_player(t_adventure_map* map)
 VA(0x007dfb10, 0x235)
 t_player::t_player(t_adventure_map* map, bool is_computer, int team)
 	: m_map(map),
-	  m_is_computer(is_computer),
+	  m_computer(is_computer),
 	  m_replay_shroud(k_replay_shroud_block_size),
 	  m_replay_terrain(k_replay_terrain_block_size),
 	  m_team(team)
@@ -116,7 +116,7 @@ void t_player::common_construct()
 {
 	int i;
 
-	m_is_local = true;
+	m_local = true;
 	m_lighthouse_count = 0;
 	m_network_id = 0;
 	m_armies = new t_army_array;
@@ -135,7 +135,7 @@ void t_player::common_construct()
 	m_battle_score = 0;
 	m_battles_won = 0;
 	m_ai_importance = k_ai_importance_normal;
-	m_is_eliminated = false;
+	m_eliminated = false;
 	m_force_elimination = false;
 	m_can_be_human = false;
 	m_last_event_tick = 0;
@@ -450,10 +450,10 @@ void t_player::record_replay_shroud()
 }
 
 VA(0x007e10a0, 0x12)
-void t_player::set_key(int color, bool value)
+void t_player::set_key(int color, bool has_key)
 {
 	assert(color < k_key_count);
-	m_keys[color] = value;
+	m_keys[color] = has_key;
 }
 
 VA(0x007e10c0, 0xe)
@@ -746,7 +746,7 @@ bool t_player::write(std::streambuf& stream) const
 	write_string16(stream, m_name);
 	put<unsigned char>(stream, m_color);
 	put<unsigned char>(stream, m_alignment);
-	put(stream, m_is_computer);
+	put(stream, m_computer);
 	::write(stream, &m_funds, sizeof(m_funds));
 	put<unsigned char>(stream, m_team);
 
@@ -761,7 +761,7 @@ bool t_player::write(std::streambuf& stream) const
 		put(stream, m_max_level);
 	put(stream, m_network_id);
 	put<unsigned char>(stream, m_ai_importance);
-	put(stream, m_is_eliminated);
+	put(stream, m_eliminated);
 	put(stream, m_force_elimination);
 	put_bitset(stream, m_seen_town_boosters);
 	put(stream, m_can_be_human);
@@ -800,7 +800,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 	}
 	else
 		m_alignment = get<t_town_type>(stream);
-	m_is_computer = get<bool>(stream);
+	m_computer = get<bool>(stream);
 	m_funds.read(stream);
 	m_team = get<unsigned char>(stream);
 	if (version < k_version_with_keys)
@@ -844,12 +844,12 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
 	if (version < k_version_with_elimination)
 	{
-		m_is_eliminated = false;
+		m_eliminated = false;
 		m_force_elimination = false;
 	}
 	else
 	{
-		m_is_eliminated = get<bool>(stream);
+		m_eliminated = get<bool>(stream);
 		m_force_elimination = get<bool>(stream);
 	}
 	if (version < k_version_with_town_boosters)
@@ -891,7 +891,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 VA(0x007e2c40, 0xd7)
 bool t_player::has_lost() const
 {
-	if (m_is_eliminated || m_force_elimination)
+	if (m_eliminated || m_force_elimination)
 		return true;
 	if (!m_towns->empty() || !m_caravans.empty())
 		return false;
@@ -925,7 +925,7 @@ bool t_player::has_lost() const
 VA(0x007e2d20, 0x7)
 bool t_player::is_eliminated() const
 {
-	return m_is_eliminated;
+	return m_eliminated;
 }
 
 VA(0x007e2d30, 0x4b)
@@ -1412,7 +1412,7 @@ void t_player::clear_map()
 VA(0x007e3b90, 0x160)
 void t_player::net_send_funds()
 {
-	if (m_map == NULL || m_is_local || m_is_computer || m_is_eliminated || !m_map->get_current_player().is_local())
+	if (m_map == NULL || m_local || m_computer || m_eliminated || !m_map->get_current_player().is_local())
 		return;
 	try
 	{
@@ -1551,7 +1551,7 @@ void t_player::set_to_computer()
 {
 	clear_password();
 	set_local_flag(true);
-	m_is_computer = true;
+	m_computer = true;
 }
 
 VA(0x007e4380, 0x13)
@@ -1696,7 +1696,7 @@ void t_player::force_elimination()
 VA(0x007e4880, 0xb2)
 void t_player::eliminate()
 {
-	m_is_eliminated = true;
+	m_eliminated = true;
 	clear_password();
 }
 

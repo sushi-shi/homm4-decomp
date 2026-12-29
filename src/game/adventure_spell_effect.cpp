@@ -82,7 +82,7 @@ t_screen_point get_base_point(t_animation const& animation)
 
 VA(0x00509310, 0xea)
 t_adventure_spell_effect::t_adventure_spell_effect(t_adventure_object const& object, bool is_underlay)
-	: m_done(true), m_object(object), m_is_underlay(is_underlay)
+	: m_done(true), m_object(object), m_underlay(is_underlay)
 {
 	set_event_recordable(false);
 }
@@ -213,7 +213,7 @@ VA(0x00509650, 0x6)
 bool t_adventure_spell_effect::subimage_is_underlay(int subimage) const
 {
 	assert(subimage == 0);
-	return m_is_underlay;
+	return m_underlay;
 }
 
 VA(0x00509660, 0x1e)
@@ -234,27 +234,27 @@ t_map_point_2d t_adventure_spell_effect::get_size() const
 	return t_map_point_2d(1, 1);
 }
 
-bool t_adventure_spell_effect::is_cell_flat(t_map_point_2d const& cell) const
+bool t_adventure_spell_effect::is_cell_flat(t_map_point_2d const& point) const
 {
 	return false;
 }
 
-bool t_adventure_spell_effect::is_cell_impassable(t_map_point_2d const& cell) const
+bool t_adventure_spell_effect::is_cell_impassable(t_map_point_2d const& point) const
 {
 	return false;
 }
 
-bool t_adventure_spell_effect::is_left_edge_trigger(t_map_point_2d const& cell) const
+bool t_adventure_spell_effect::is_left_edge_trigger(t_map_point_2d const& point) const
 {
 	return false;
 }
 
-bool t_adventure_spell_effect::is_right_edge_trigger(t_map_point_2d const& cell) const
+bool t_adventure_spell_effect::is_right_edge_trigger(t_map_point_2d const& point) const
 {
 	return false;
 }
 
-bool t_adventure_spell_effect::is_trigger_cell(t_map_point_2d const& cell) const
+bool t_adventure_spell_effect::is_trigger_cell(t_map_point_2d const& point) const
 {
 	return false;
 }

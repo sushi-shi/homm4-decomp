@@ -50,7 +50,6 @@
 #include "streambuf_operators.h"
 #include "string_import_export.h"
 #include "text_tag.h"
-#include "tile_size.h"
 #include "transition_calculator.h"
 
 namespace
@@ -155,7 +154,7 @@ namespace
 		return get_map().get_boolean_variable_names();
 	}
 
-	inline void collect_names(t_editor_name_set& all, t_editor_name_set const& names)
+	void collect_names(t_editor_name_set& all, t_editor_name_set const& names)
 	{
 		for (t_editor_name_set::const_iterator end = names.end(), name = names.begin(); name != end; ++name)
 			all.insert(*name);
@@ -168,13 +167,15 @@ namespace
 		if (m_campaign_hero_names.get() == NULL)
 		{
 			m_campaign_hero_names.reset(new t_editor_name_set);
-			for (int i = m_campaign.get_map_position(m_map_id); i > 0; )
-			{
-				int map_id = m_campaign.get_map_id(--i);
-				t_editor_name_set& all = *m_campaign_hero_names;
-				t_editor_name_set const& names = m_campaign.get_map(map_id).get_hero_names();
+			int position = m_campaign.get_map_position(m_map_id);
 
-				collect_names(all, names);
+			while (position > 0)
+			{
+				--position;
+
+				int map_id = m_campaign.get_map_id(position);
+
+				collect_names(*m_campaign_hero_names, m_campaign.get_map(map_id).get_hero_names());
 			}
 		}
 		return *m_campaign_hero_names;
@@ -502,6 +503,14 @@ namespace
 	//
 	// Evidence: !! and the loop initializer are choices. With != 0 or the count
 	// before the loop VC6 expands one more base constructor in the second catch.
+	void update_transitions(t_editor_campaign& campaign)
+	{
+		int count = campaign.get_map_count();
+
+		for (int i = 0; i < count; ++i)
+			update_transitions(campaign.get_map(campaign.get_map_id(i)));
+	}
+
 	VA(0x00462c20, 0x22c)
 	std::auto_ptr<t_editor_campaign> load_campaign(std::streambuf& stream, std::string const& name)
 	{
@@ -523,20 +532,15 @@ namespace
 			{
 				throw new t_campaign_file_invalid();
 			}
-			bool multiple = !!get<unsigned char>(stream);
+			bool multiple = get<unsigned char>(stream) != 0;
 
 			if (multiple)
 				campaign.reset(read_campaign<t_editor_multi_scenario_campaign>(stream).release());
 			else
 				campaign.reset(read_campaign<t_editor_single_scenario_campaign>(stream).release());
 
-			t_editor_campaign const& source = *campaign;
-			int                      count;
-			int                      i;
-
 			if (version < 22)
-				for (count = source.get_map_count(), i = 0; i < count; ++i)
-					update_transitions(campaign->get_map(source.get_map_id(i)));
+				update_transitions(*campaign);
 		}
 		catch (t_streambuf_read_failure const&)
 		{
@@ -625,7 +629,7 @@ namespace
 			throw new t_campaign_file_save_failure();
 		try
 		{
-			stream << int(k_file_version);
+			stream << k_file_version;
 			t_campaign_saver saver(stream, name);
 
 			saver.save(campaign);
@@ -1427,6 +1431,8 @@ void t_campaign_doc_body::t_impl::place_object_callback(t_place_object_callback_
 	params.object_id = place_map_object(map, params.object, params.pos);
 }
 
+// Evidence: the area is gone before the viewers hear of the change. It was no function's: VC6
+// copies none that has objects to destroy into one that has no others.
 VA(0x00464760, 0x29a)
 void t_campaign_doc_body::t_impl::update_transitions(int map_id, int level, t_vector_set<t_map_point_2d>& points)
 {
@@ -1702,6 +1708,10 @@ void t_campaign_doc_body::paint_obstacle_area(int map_id, t_obstacle_paint_brush
 }
 
 // With no new area selected, paint the last one again, removing its old obstacles first.
+//
+// FLAGGED FOR CLEANUP (accepted for 100%): the two statements of t_impl::set_modified, for the
+// inliner alone. With the call the function lacks 14 to 54 of its cost. See
+// docs/cleanup/levers.editor.md.
 VA(0x00465fc0, 0x468)
 void t_campaign_doc_body::paint_obstacles(t_map_window& window, int map_id, t_obstacle_paint_brush const& brush)
 {
@@ -1770,6 +1780,9 @@ void t_campaign_doc_body::paint_road(int map_id, t_road_type type, int level, t_
 }
 
 // Work on a copy so that the viewers can still find the objects that the rock will cover.
+//
+// Evidence: the area is gone before the last test. With the loop in a function the registers
+// and the frame are others.
 VA(0x004665c0, 0x5d0)
 void t_campaign_doc_body::paint_rock_terrain(int map_id, t_rock_terrain_type type, int level,
                                              t_vector_set<t_map_point_2d> const& points)
@@ -2322,7 +2335,10 @@ namespace
 		}
 
 		void add_undo_action(std::auto_ptr<t_action> action);
+		void insert_map(t_editor_adventure_map const& map, int position, int map_id);
+		void move_map(int map_id, int position);
 		void redo();
+		void remove_map(int map_id);
 		void save_undo_state();
 		void undo();
 
@@ -2478,10 +2494,7 @@ namespace
 	VA(0x00468450, 0x2f)
 	void t_multi_scenario_body_impl::t_insert_map_action::perform(t_multi_scenario_body_impl& impl) const
 	{
-		int map_id = m_map_id;
-
-		impl.m_campaign.insert_map(m_map, m_position, map_id);
-		notify(impl.m_viewers, t_on_map_inserted(map_id));
+		impl.insert_map(m_map, m_position, m_map_id);
 	}
 
 	t_multi_scenario_body_impl::t_remove_map_action::t_remove_map_action(int map_id)
@@ -2504,11 +2517,7 @@ namespace
 	VA(0x00468530, 0x38)
 	void t_multi_scenario_body_impl::t_remove_map_action::perform(t_multi_scenario_body_impl& impl) const
 	{
-		int map_id = m_map_id;
-
-		notify(impl.m_viewers, t_on_removing_map(map_id));
-		impl.m_campaign.remove_map(map_id);
-		impl.m_body.get_document().SetModifiedFlag();
+		impl.remove_map(m_map_id);
 	}
 
 	VA(0x00468570, 0xba)
@@ -2561,18 +2570,7 @@ namespace
 	VA(0x004689e0, 0x69)
 	void t_multi_scenario_body_impl::t_move_map_action::perform(t_multi_scenario_body_impl& impl) const
 	{
-		int new_position = m_position;
-
-		int map_id = m_map_id;
-
-		int old_position = impl.m_campaign.get_map_position(map_id);
-
-		if (old_position != new_position)
-		{
-			notify(impl.m_viewers, t_on_moving_map(map_id, old_position, new_position));
-			impl.m_campaign.move_map(map_id, new_position);
-			notify(impl.m_viewers, t_on_map_moved(map_id, old_position, new_position));
-		}
+		impl.move_map(m_map_id, m_position);
 	}
 
 	t_multi_scenario_body_impl::t_replace_map_action::t_replace_map_action(int map_id, t_editor_adventure_map const& map)
@@ -2711,6 +2709,35 @@ namespace
 	                                                       t_editor_multi_scenario_campaign& campaign)
 		: m_body(body), m_campaign(campaign), m_position(0), m_saved(k_no_saved_state)
 	{
+	}
+
+	// Evidence: the actions that call insert_map, move_map and remove_map read their members from
+	// the last to the first, as arguments are. The instances of notify stand in the order of
+	// these three (0x0046f060 to 0x0046f350) and not in that of the actions. LINK dropped the
+	// three. Their names are ours.
+	void t_multi_scenario_body_impl::insert_map(t_editor_adventure_map const& map, int position, int map_id)
+	{
+		m_campaign.insert_map(map, position, map_id);
+		notify(m_viewers, t_on_map_inserted(map_id));
+	}
+
+	void t_multi_scenario_body_impl::move_map(int map_id, int position)
+	{
+		int old_position = m_campaign.get_map_position(map_id);
+
+		if (old_position != position)
+		{
+			notify(m_viewers, t_on_moving_map(map_id, old_position, position));
+			m_campaign.move_map(map_id, position);
+			notify(m_viewers, t_on_map_moved(map_id, old_position, position));
+		}
+	}
+
+	void t_multi_scenario_body_impl::remove_map(int map_id)
+	{
+		notify(m_viewers, t_on_removing_map(map_id));
+		m_campaign.remove_map(map_id);
+		m_body.get_document().SetModifiedFlag();
 	}
 
 	VA(0x004693b0, 0x1d7)
@@ -2856,6 +2883,9 @@ void t_multi_scenario_campaign_doc_body::add_viewer(t_multi_scenario_campaign_do
 	impl.m_viewers.insert(&viewer);
 }
 
+// Evidence: the dialog is gone before the size is looked up, on both ways out of the test. A
+// function that shows it and returns whether OK was pressed gives a value that is kept and tested
+// again. The same in OnNewDocument.
 VA(0x00469f40, 0x222)
 int t_multi_scenario_campaign_doc_body::create_map()
 {
@@ -2989,8 +3019,8 @@ namespace
 	};
 }
 
-// Evidence: in the four import and export commands the file pointer and the spelling of
-// wait_cursor give the empty CWaitCursor its offset in the exception cleanup.
+// Evidence: in the four import and export commands the place of the empty CWaitCursor in the
+// exception cleanup counts one more local of four bytes than the file's guard has.
 VA(0x0046aa50, 0x2e5)
 void t_multi_scenario_campaign_doc_body::export_map(int map_id)
 {
@@ -3106,6 +3136,7 @@ t_editor_multi_scenario_campaign const& t_multi_scenario_campaign_doc_body::get_
 	return m_impl->m_campaign;
 }
 
+// Evidence: the file goes back to the document before the map is added to the campaign.
 VA(0x0046b090, 0x3b5)
 int t_multi_scenario_campaign_doc_body::import_map()
 {

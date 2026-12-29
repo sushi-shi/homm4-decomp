@@ -2,8 +2,11 @@
 //
 // Evidence: the names of the functions are ours, but for those that stand for one of MFC.
 //
-// The two bad_cast constructors in this object, at 0x005d05f0 and 0x005d17d0,
-// belong to the global class. VC6 selects it when <typeinfo.h> precedes <string>.
+// The two bad_cast constructors in this object, at 0x005d05f0 and 0x005d17d0, belong to the
+// global class. Only <typeinfo.h> has it. It shares its guard with <typeinfo>, which <string>
+// reads, so the first of the two counts and <typeinfo.h> was read before stdafx.h. No other unit
+// has the class. Which header brought it is not known: one of the toolkit's, which we lack,
+// would be the likely one.
 #include <typeinfo.h>
 
 #include "stdafx.h"
@@ -560,9 +563,10 @@ t_shared_ptr<CWnd> t_main_frame::get_tool_options(t_map_window_mode mode) const
 namespace
 {
 
-// Evidence: with a short-lived TEXTMETRIC, VC6 loads tmAveCharWidth into EDI just
-// after GetTextExtent at 0x005cd896. We use a helper for the measurement.
-// A local block in set_pane_sizes gives the same code.
+// Chosen, not proven: that this is a function, like the one for the width of a text.
+//
+// Evidence: VC6 loads tmAveCharWidth at 0x005cd896, behind GetTextExtent, which it does only when
+// the TEXTMETRIC is gone by then. A TEXTMETRIC in set_pane_sizes itself is read before that call.
 inline int get_average_char_width(CDC& dc)
 {
 	TEXTMETRIC metrics;

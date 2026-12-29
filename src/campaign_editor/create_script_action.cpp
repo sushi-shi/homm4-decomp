@@ -25,6 +25,7 @@
 #include "installed_expansion.h"
 #include "mfc_control_item_insert_failure.h"
 #include "mfc_dc_state.h"
+#include "mfc_screen_rect.h"
 #include "owned_ptr.h"
 #include "random_town_building_traits.h"
 #include "resource.h"
@@ -114,17 +115,14 @@ namespace
 		CComboBox        m_target_box;
 	}; // SIZE(t_targeted_action_dialog, 0xa4)
 
-	// Chosen for the match, not proven: break at the first valid target.
-	//
-	// Evidence: 0x4aae20 tests the first target before incrementing it. A while loop
-	// with a negated test also changes the exception construction at the end of the factory.
+	// Evidence: the dialogs for the actions and for the expressions both fit the comparison with
+	// false. A negation costs the inliner 3 less, which changes ten factories of the two files.
 	template <class t_target>
 	t_targeted_action_dialog<t_target>::t_targeted_action_dialog(t_script_context script_context)
 		: m_script_context(script_context), m_target(static_cast<t_target>(0))
 	{
-		for (;; enum_incr(m_target))
-			if (is_valid(m_script_context, m_target))
-				break;
+		while (is_valid(m_script_context, m_target) == false)
+			enum_incr(m_target);
 	}
 
 	template <class t_target>
@@ -453,6 +451,9 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
+		// Evidence: at 0x0049b6c0 the registers behind the call of the editor are one step behind a
+		// direct read of m_context. VC6 gives the result of a getter EAX without counting it. The
+		// same in t_set_variable_dialog.
 		t_edit_script_context_info const& get_context() const
 		{
 			return m_context;
@@ -878,40 +879,25 @@ namespace
 
 		int   add_action(t_editor_script_action const& action);
 		CSize get_item_size(CDC& dc, std::string const& text);
-		void  draw_panel(CDC& dc, CRect& rect, bool selected, bool focused);
-		void  draw_margin(CDC& dc, CRect& rect);
-		void  draw_shadow(CDC& dc, CRect& rect);
-		void  draw_text(CDC& dc, CRect const& rect, std::string const& text, bool selected);
+		void  draw_panel(CDC& dc, t_screen_rect& rect, bool selected, bool focused);
+		void  draw_margin(CDC& dc, t_screen_rect& rect);
+		void  draw_shadow(CDC& dc, t_screen_rect& rect);
+		void  draw_text(CDC& dc, t_screen_rect const& rect, std::string const& text, bool selected);
+		void  init_actions();
 		void  init_padding();
 
-		// Evidence: OnDrawItem at 0x49cf60 evaluates the four coordinates from
-		// bottom to left before the two flags. A row helper taking the coordinates
-		// individually gives that evaluation order and the spill of the left edge.
-		void draw_item(CDC& dc, int index, bool selected, bool focused,
-		               int left, int top, int right, int bottom)
+		// Evidence: 0x0049cf60 reads the rectangle, then the two flags from the last to the
+		// first, and stores the rectangle at last. A copy of a CRect in draw_panel and
+		// draw_text would call CopyRect.
+		void draw_item(CDC& dc, int index, t_screen_rect rect, bool selected, bool focused)
 		{
-			CRect rect(left, top, right, bottom);
-
 			draw_margin(dc, rect);
 			draw_shadow(dc, rect);
 			draw_panel(dc, rect, selected, focused);
 			draw_text(dc, rect, get_item_text(m_list, index), selected);
 		}
 
-		// Evidence: 0x49c1b0 copies each coordinate and insets each side separately.
-		// The MFC RECT constructor calls CopyRect and DeflateRect calls InflateRect.
-		static CRect make_rect(RECT const& rect)
-		{
-			CRect result;
-
-			result.left = rect.left;
-			result.top = rect.top;
-			result.right = rect.right;
-			result.bottom = rect.bottom;
-			return result;
-		}
-
-		static void inset(CRect& rect, CSize const& amount)
+		static void inset(t_screen_rect& rect, CSize const& amount)
 		{
 			rect.left += amount.cx;
 			rect.right -= amount.cx;
@@ -966,13 +952,21 @@ namespace
 		BOOL result = CDialog::OnInitDialog();
 
 		init_padding();
+		init_actions();
+		m_edit_button.EnableWindow(FALSE);
+		m_remove_button.EnableWindow(FALSE);
+		return result;
+	}
+
+	// Evidence: VC6 copies OnInitDialog into that of the dialog for a text (0x0049d9a0), and
+	// init_padding with the selection of the font into it. Its budget has room for both only if
+	// this loop is one call there.
+	void t_sequence_dialog_base::init_actions()
+	{
 		t_action_vector::iterator const end = m_actions.end();
 
 		for (t_action_vector::iterator i = m_actions.begin(); i != end; ++i)
 			add_action(**i);
-		m_edit_button.EnableWindow(FALSE);
-		m_remove_button.EnableWindow(FALSE);
-		return result;
 	}
 
 	VA(0x0049bfa0, 0xbf)
@@ -997,7 +991,7 @@ namespace
 	}
 
 	VA(0x0049c1b0, 0x1a1)
-	void t_sequence_dialog_base::draw_panel(CDC& dc, CRect& rect, bool selected, bool focused)
+	void t_sequence_dialog_base::draw_panel(CDC& dc, t_screen_rect& rect, bool selected, bool focused)
 	{
 		CPen pen(PS_SOLID, 1, GetSysColor(COLOR_WINDOWFRAME));
 		t_dc_selection<CPen> select_pen(dc, &pen);
@@ -1008,7 +1002,7 @@ namespace
 		inset(rect, k_border);
 		if (focused)
 		{
-			CRect focus_rect = make_rect(rect);
+			RECT focus_rect = rect;
 
 			dc.DrawFocusRect(&focus_rect);
 		}
@@ -1016,35 +1010,35 @@ namespace
 	}
 
 	VA(0x0049c360, 0x14e)
-	void t_sequence_dialog_base::draw_margin(CDC& dc, CRect& rect)
+	void t_sequence_dialog_base::draw_margin(CDC& dc, t_screen_rect& rect)
 	{
 		t_dc_selection<CBrush> brush(dc, &m_background);
 
-		dc.PatBlt(rect.left, rect.top, rect.Width(), k_margin.cy, PATCOPY);
-		dc.PatBlt(rect.left, rect.bottom - k_margin.cy, rect.Width(), k_margin.cy, PATCOPY);
-		dc.PatBlt(rect.left, rect.top + k_margin.cy, k_margin.cx, rect.Height() - 2 * k_margin.cy, PATCOPY);
+		dc.PatBlt(rect.left, rect.top, rect.width(), k_margin.cy, PATCOPY);
+		dc.PatBlt(rect.left, rect.bottom - k_margin.cy, rect.width(), k_margin.cy, PATCOPY);
+		dc.PatBlt(rect.left, rect.top + k_margin.cy, k_margin.cx, rect.height() - 2 * k_margin.cy, PATCOPY);
 		dc.PatBlt(rect.right - k_margin.cx, rect.top + k_margin.cy, k_margin.cx,
-		          rect.Height() - 2 * k_margin.cy, PATCOPY);
+		          rect.height() - 2 * k_margin.cy, PATCOPY);
 		inset(rect, k_margin);
 		dc.PatBlt(rect.left, rect.bottom - k_shadow.cy, k_shadow.cx, k_shadow.cy, PATCOPY);
 		dc.PatBlt(rect.right - k_shadow.cx, rect.top, k_shadow.cx, k_shadow.cy, PATCOPY);
 	}
 
 	VA(0x0049c4b0, 0x119)
-	void t_sequence_dialog_base::draw_shadow(CDC& dc, CRect& rect)
+	void t_sequence_dialog_base::draw_shadow(CDC& dc, t_screen_rect& rect)
 	{
 		CBrush brush(GetSysColor(COLOR_BTNSHADOW));
 		t_dc_selection<CBrush> select_brush(dc, &brush);
 
-		dc.PatBlt(rect.left + k_shadow.cx, rect.bottom - k_shadow.cy, rect.Width() - k_shadow.cx, k_shadow.cy, PATCOPY);
+		dc.PatBlt(rect.left + k_shadow.cx, rect.bottom - k_shadow.cy, rect.width() - k_shadow.cx, k_shadow.cy, PATCOPY);
 		dc.PatBlt(rect.right - k_shadow.cx, rect.top + k_shadow.cy, k_shadow.cx,
-		          rect.Height() - 2 * k_shadow.cy, PATCOPY);
+		          rect.height() - 2 * k_shadow.cy, PATCOPY);
 		rect.right -= k_shadow.cx;
 		rect.bottom -= k_shadow.cy;
 	}
 
 	VA(0x0049c5d0, 0x131)
-	void t_sequence_dialog_base::draw_text(CDC& dc, CRect const& rect, std::string const& text, bool selected)
+	void t_sequence_dialog_base::draw_text(CDC& dc, t_screen_rect const& rect, std::string const& text, bool selected)
 	{
 		t_dc_selection<CFont> font(dc, m_list.GetFont());
 		int foreground;
@@ -1062,29 +1056,25 @@ namespace
 		}
 		t_dc_text_color text_color(dc, GetSysColor(foreground));
 		t_dc_background_color background_color(dc, GetSysColor(background));
-		CRect bounds = make_rect(rect);
+		RECT bounds = rect;
 
 		dc.DrawText(text.c_str(), text.size(), &bounds, DT_NOPREFIX | DT_EXPANDTABS | DT_END_ELLIPSIS);
 	}
 
-	// Chosen for the match, not proven: select and restore the font through a CDC reference.
-	//
-	// Evidence: both calls at 0x49c710 use slot 0x28. Using t_dc_selection here changes
-	// the expansion of the sequence dialog initialization in 0x49d9a0.
 	VA(0x0049c710, 0xc1)
 	void t_sequence_dialog_base::init_padding()
 	{
-		CClientDC client_dc(&m_list);
-		CDC& dc = client_dc;
-		CFont* old_font = dc.SelectObject(m_list.GetFont());
+		CClientDC dc(&m_list);
+		t_dc_selection<CFont> font(dc, m_list.GetFont());
 		TEXTMETRIC metrics;
 
 		dc.GetTextMetrics(&metrics);
 		m_padding.cx = metrics.tmAveCharWidth / 2;
 		m_padding.cy = (metrics.tmHeight - metrics.tmInternalLeading) / 4;
-		dc.SelectObject(old_font);
 	}
 
+	// Evidence: the second loop is entered without a test (0x0049c900), so it tests at its end.
+	// Dropped has left out equal positions.
 	VA(0x0049c7e0, 0x229)
 	void t_sequence_dialog_base::on_drop(t_sequence_subaction_listbox& listbox, int destination)
 	{
@@ -1222,11 +1212,9 @@ namespace
 
 			if (index >= 0)
 			{
-				RECT const& item = lpDrawItemStruct->rcItem;
-
-				draw_item(dc, index, (lpDrawItemStruct->itemState & ODS_SELECTED) != 0,
-				          (lpDrawItemStruct->itemState & ODS_FOCUS) != 0,
-				          item.left, item.top, item.right, item.bottom);
+				draw_item(dc, index, to_screen_rect(lpDrawItemStruct->rcItem),
+				          (lpDrawItemStruct->itemState & ODS_SELECTED) != 0,
+				          (lpDrawItemStruct->itemState & ODS_FOCUS) != 0);
 			}
 			else
 			{
@@ -1541,6 +1529,9 @@ namespace
 
 	protected:
 		t_adjustment_action_dialog(t_script_context script_context, int minimum, int maximum);
+		// FLAGGED FOR CLEANUP (accepted for 100%): the references to an enumeration and an int, for
+		// the inliner alone. By value the constructor lacks 9 to 11 of its cost, and eleven
+		// factories copy other calls. See docs/cleanup/levers.editor.md.
 		t_adjustment_action_dialog(t_script_context const& script_context, int minimum, int maximum, t_target target,
 		                           int const& adjustment);
 
@@ -1567,10 +1558,6 @@ namespace
 	{
 	}
 
-	// Chosen for the match, not proven: the references to the context and adjustment.
-	//
-	// Evidence: a context by value changes the editing factories at 0x4ab640,
-	// 0x4ac310 and 0x4ac700. An adjustment by value also changes 0x4a6160.
 	template <class t_target>
 	t_adjustment_action_dialog<t_target>::t_adjustment_action_dialog(t_script_context const& script_context, int minimum,
 	                                                                 int maximum, t_target target, int const& adjustment)
@@ -1664,7 +1651,9 @@ namespace
 	{
 		BOOL result = t_base::OnInitDialog();
 
-		(m_is_permanent ? m_permanent_button : m_next_battle_button).SetCheck(BST_CHECKED);
+		CButton& button = m_is_permanent ? m_permanent_button : m_next_battle_button;
+
+		button.SetCheck(BST_CHECKED);
 		return result;
 	}
 
@@ -2959,6 +2948,8 @@ namespace
 			throw t_action_dialog::t_create_failure();
 	}
 
+	// Evidence: behind Fail the code goes on to the test of the same stack, so the message
+	// stands inside of the search.
 	VA(0x004a0660, 0x70)
 	void t_combat_troops_dialog::DoDataExchange(CDataExchange* pDX)
 	{
@@ -3630,6 +3621,8 @@ namespace
 	{
 	};
 
+	// Evidence: with the first factory as the type of the table the destructors lack one level, and
+	// 28 functions copy others.
 	class t_action_dialog_table : public t_action_dialog_factories<k_script_build_building>
 	{
 	};

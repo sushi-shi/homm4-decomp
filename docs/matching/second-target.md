@@ -235,7 +235,7 @@ after July 2002, and with the old form our text gives both old games:
 |---|---|
 | constructor of `t_adventure_event_base` 0x499980 | a handler where Complete has the pointer to the playback |
 | `t_army_mover::end_move` 0x5469d0, `do_movement` 0x545560 | `m_window` as a plain pointer |
-| `t_adventure_map_window::move_enemy_army` 0x4f8740 | `m_enemy_army = army;` as the first statement |
+| `t_adventure_map_window::move_enemy_army` 0x4f8740 | `m_attacking_army = army;` as the first statement |
 | `t_window::run_modal` 0x720c80 | `m_modal_result = 0;` in front of the loop |
 | `t_town_window::caravan_handle_arrivals` 0x8bc800 | other parameters of the constructor and of `init_dialog` |
 | `t_beastmaster_hut::activate_trigger` 0x58ae80 | other parameters of `learn_skill`, `update_class` and `ok_dialog` |

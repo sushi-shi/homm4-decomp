@@ -1,0 +1,380 @@
+# Written by `homm4 --image editor link --order` from the inputs of the last link. Do not edit.
+#
+# The objects of Visual C++'s libraries in the order in which LINK loads them, also those of which it drops all.
+# `elsewhere`: functions that LINK leaves out here because an object in front has one of the same name.
+# scripts/homm4/census/loading.py reads the original's code by it.
+library	member	elsewhere
+NAFXCW.LIB	nolib.obj	-
+NAFXCW.LIB	wincore.obj	??1CWaitCursor@@QAE@XZ ??3CObject@@SGXPAX@Z ?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	oledobj2.obj	??3CObject@@SGXPAX@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	cmdtarg.obj	??1CObject@@UAE@XZ
+NAFXCW.LIB	oledrop2.obj	?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	tooltip.obj	??3CObject@@SGXPAX@Z ?BeginModalState@CWnd@@UAEXXZ ?CreateObject@?$CThreadLocal@V_AFX_THREAD_STATE@@@@SGPAVCNoTrackObject@@XZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?GetOwner@CWnd@@QBEPAV1@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	wingdi.obj	??1CBrush@@UAE@XZ ??1CGdiObject@@UAE@XZ ??1CObject@@UAE@XZ ??1CPen@@UAE@XZ ??_GCBrush@@UAEPAXI@Z ??_GCGdiObject@@UAEPAXI@Z ??_GCPen@@UAEPAXI@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	oledobj1.obj	??3CObject@@SGXPAX@Z
+NAFXCW.LIB	winocc.obj	-
+NAFXCW.LIB	strcore.obj	-
+NAFXCW.LIB	oledrop1.obj	?AfxGetMainWnd@@YGPAVCWnd@@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	winmenu.obj	??1CMenu@@UAE@XZ ??1CObject@@UAE@XZ ??_GCMenu@@UAEPAXI@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	appui3.obj	-
+NAFXCW.LIB	afxstate.obj	?CreateObject@?$CThreadLocal@V_AFX_THREAD_STATE@@@@SGPAVCNoTrackObject@@XZ
+NAFXCW.LIB	dlgprop.obj	?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	dlgcore.obj	?AfxGetMainWnd@@YGPAVCWnd@@XZ ?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	winctrl1.obj	??_GCButton@@UAEPAXI@Z ??_GCComboBox@@UAEPAXI@Z ??_GCEdit@@UAEPAXI@Z ??_GCListBox@@UAEPAXI@Z ??_GCStatic@@UAEPAXI@Z ?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	winctrl2.obj	??1CGdiObject@@UAE@XZ ??1CObject@@UAE@XZ ??1CRgn@@UAE@XZ ??3CObject@@SGXPAX@Z ??_GCDragListBox@@UAEPAXI@Z ??_GCGdiObject@@UAEPAXI@Z ??_GCListCtrl@@UAEPAXI@Z ??_GCRgn@@UAEPAXI@Z ??_GCSliderCtrl@@UAEPAXI@Z ??_GCSpinButtonCtrl@@UAEPAXI@Z ??_GCTabCtrl@@UAEPAXI@Z ?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	dlgdata.obj	-
+NAFXCW.LIB	appui1.obj	?AfxGetMainWnd@@YGPAVCWnd@@XZ
+NAFXCW.LIB	doccore.obj	??1CException@@UAE@XZ ??1CFileException@@UAE@XZ ??1CWaitCursor@@QAE@XZ ??3CObject@@SGXPAX@Z ??_GCFileException@@UAEPAXI@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	except.obj	?CreateObject@?$CThreadLocal@V_AFX_THREAD_STATE@@@@SGPAVCNoTrackObject@@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	thrdcore.obj	??3CObject@@SGXPAX@Z ??_G_AFX_CTL3D_STATE@@UAEPAXI@Z ?AfxGetMainWnd@@YGPAVCWnd@@XZ ?CreateObject@?$CProcessLocal@V_AFX_CTL3D_STATE@@@@SGPAVCNoTrackObject@@XZ ?CreateObject@?$CThreadLocal@VAFX_MODULE_THREAD_STATE@@@@SGPAVCNoTrackObject@@XZ ?CreateObject@?$CThreadLocal@V_AFX_THREAD_STATE@@@@SGPAVCNoTrackObject@@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	filex.obj	??1CException@@UAE@XZ ??1CFileException@@UAE@XZ ??3CObject@@SGXPAX@Z ??_GCFileException@@UAEPAXI@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	appdlg.obj	-
+NAFXCW.LIB	appcore.obj	??1CNoTrackObject@@UAE@XZ ??1CObject@@UAE@XZ ?AfxGetMainWnd@@YGPAVCWnd@@XZ ?CreateObject@?$CThreadLocal@VAFX_MODULE_THREAD_STATE@@@@SGPAVCNoTrackObject@@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	winstr.obj	-
+NAFXCW.LIB	doctempl.obj	??3CObject@@SGXPAX@Z
+NAFXCW.LIB	docmulti.obj	??1CWaitCursor@@QAE@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	appui.obj	-
+NAFXCW.LIB	appui2.obj	??3CObject@@SGXPAX@Z
+NAFXCW.LIB	app3ds.obj	??_G_AFX_CTL3D_STATE@@UAEPAXI@Z ?CreateObject@?$CProcessLocal@V_AFX_CTL3D_STATE@@@@SGPAVCNoTrackObject@@XZ
+NAFXCW.LIB	occmgr.obj	??3CObject@@SGXPAX@Z
+NAFXCW.LIB	oleinit.obj	??3CObject@@SGXPAX@Z
+NAFXCW.LIB	viewcore.obj	??_9@$BOA@AE ?AfxGetMainWnd@@YGPAVCWnd@@XZ
+NAFXCW.LIB	winfrm.obj	??3CObject@@SGXPAX@Z ?AfxGetMainWnd@@YGPAVCWnd@@XZ ?CreateObject@?$CThreadLocal@VAFX_MODULE_THREAD_STATE@@@@SGPAVCNoTrackObject@@XZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	winmdi.obj	??1CPushRoutingFrame@@QAE@XZ ??3CObject@@SGXPAX@Z ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	winctrl3.obj	??1CBitmap@@UAE@XZ ??1CGdiObject@@UAE@XZ ??1CNoTrackObject@@UAE@XZ ??1CObject@@UAE@XZ ??_GCBitmap@@UAEPAXI@Z ??_GCGdiObject@@UAEPAXI@Z ?LoadBitmapA@CBitmap@@QAEHI@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	barcore.obj	?GetOwner@CWnd@@QBEPAV1@XZ
+NAFXCW.LIB	bardock.obj	??1CMiniDockFrameWnd@@UAE@XZ ??3CObject@@SGXPAX@Z ?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	array_p.obj	??1CObject@@UAE@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	objcore.obj	-
+NAFXCW.LIB	winmini.obj	??1CBrush@@UAE@XZ ??1CGdiObject@@UAE@XZ ??1CObject@@UAE@XZ ??3CObject@@SGXPAX@Z ??_GCBrush@@UAEPAXI@Z ??_GCGdiObject@@UAEPAXI@Z ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	winutil.obj	-
+NAFXCW.LIB	wingdix.obj	??0CGdiObject@@QAE@XZ ??1CGdiObject@@UAE@XZ ??1CObject@@UAE@XZ ??1CRgn@@UAE@XZ ??_GCGdiObject@@UAEPAXI@Z ??_GCRgn@@UAEPAXI@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	strex.obj	-
+NAFXCW.LIB	fileshrd.obj	?Serialize@CObject@@UAEXAAVCArchive@@@Z ?SetFilePath@CFile@@UAEXPBD@Z
+NAFXCW.LIB	filemem.obj	?Serialize@CObject@@UAEXAAVCArchive@@@Z ?SetFilePath@CFile@@UAEXPBD@Z
+NAFXCW.LIB	dockcont.obj	-
+NAFXCW.LIB	winfrm2.obj	??3CObject@@SGXPAX@Z
+NAFXCW.LIB	filecore.obj	??1CException@@UAE@XZ ??1CFileException@@UAE@XZ ??1CObject@@UAE@XZ ??_GCFileException@@UAEPAXI@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z ?SetFilePath@CFile@@UAEXPBD@Z
+NAFXCW.LIB	bartool.obj	??3CObject@@SGXPAX@Z ??_H@YGXPAXIHP6EX0@Z@Z ?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	dlgfile.obj	??1CCommonDialog@@UAE@XZ ??1CFileDialog@@UAE@XZ ?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	afxtls.obj	-
+NAFXCW.LIB	winhand.obj	?CreateObject@?$CThreadLocal@V_AFX_THREAD_STATE@@@@SGPAVCNoTrackObject@@XZ
+NAFXCW.LIB	map_pp.obj	??1CObject@@UAE@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	app3d.obj	??1CNoTrackObject@@UAE@XZ ??_G_AFX_CTL3D_STATE@@UAEPAXI@Z ??_G_AFX_CTL3D_THREAD@@UAEPAXI@Z ?CreateObject@?$CProcessLocal@V_AFX_CTL3D_STATE@@@@SGPAVCNoTrackObject@@XZ
+NAFXCW.LIB	auxdata.obj	-
+NAFXCW.LIB	afxdbcs.obj	-
+NAFXCW.LIB	olelock.obj	-
+NAFXCW.LIB	afxcrit.obj	-
+NAFXCW.LIB	fixalloc.obj	-
+NAFXCW.LIB	oledata.obj	-
+NAFXCW.LIB	oleunk.obj	-
+NAFXCW.LIB	olemisc.obj	??3CObject@@SGXPAX@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	olestrm.obj	??1CException@@UAE@XZ ??1CFileException@@UAE@XZ ??3CObject@@SGXPAX@Z ??_GCFileException@@UAEPAXI@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z ?SetFilePath@CFile@@UAEXPBD@Z
+NAFXCW.LIB	oleenum.obj	??3CObject@@SGXPAX@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	map_sp.obj	??1CObject@@UAE@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	list_p.obj	??1CObject@@UAE@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	dlgtempl.obj	-
+NAFXCW.LIB	ccdata.obj	-
+NAFXCW.LIB	arcstrm.obj	-
+NAFXCW.LIB	apphelp.obj	-
+NAFXCW.LIB	arcex.obj	??1CException@@UAE@XZ ??3CObject@@SGXPAX@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	filest.obj	-
+NAFXCW.LIB	arccore.obj	-
+NAFXCW.LIB	filelist.obj	-
+NAFXCW.LIB	docmgr.obj	??1CCommonDialog@@UAE@XZ ??1CFileDialog@@UAE@XZ ??1CObject@@UAE@XZ ??_9@$BME@AE ?AfxGetMainWnd@@YGPAVCWnd@@XZ ?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	occevent.obj	-
+NAFXCW.LIB	occcont.obj	??1CFont@@UAE@XZ ??1CGdiObject@@UAE@XZ ??1CObject@@UAE@XZ ??3CObject@@SGXPAX@Z ??_GCFont@@UAEPAXI@Z ??_GCGdiObject@@UAEPAXI@Z ?GetFont@CWnd@@QBEPAVCFont@@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	occsite.obj	??3CObject@@SGXPAX@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	occdlg.obj	-
+NAFXCW.LIB	olemsgf.obj	?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	occlock.obj	-
+NAFXCW.LIB	olefact.obj	?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	appinit.obj	-
+NAFXCW.LIB	dlgcomm.obj	?CreateObject@?$CThreadLocal@V_AFX_THREAD_STATE@@@@SGPAVCNoTrackObject@@XZ
+NAFXCW.LIB	plex.obj	-
+NAFXCW.LIB	olecnvrt.obj	-
+NAFXCW.LIB	timecore.obj	??5CArchive@@QAEAAV0@AAK@Z ??6CArchive@@QAEAAV0@K@Z
+NAFXCW.LIB	oledisp1.obj	??1CException@@UAE@XZ ??3CObject@@SGXPAX@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	olevar.obj	??1COleVariant@@QAE@XZ ??5CArchive@@QAEAAV0@AAE@Z ??5CArchive@@QAEAAV0@AAG@Z ??5CArchive@@QAEAAV0@AAK@Z ??6CArchive@@QAEAAV0@E@Z ??6CArchive@@QAEAAV0@G@Z ??6CArchive@@QAEAAV0@K@Z
+NAFXCW.LIB	oledisp2.obj	??3CObject@@SGXPAX@Z
+NAFXCW.LIB	oledlgs2.obj	?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	olereg.obj	-
+NAFXCW.LIB	olecall.obj	-
+NAFXCW.LIB	oletyplb.obj	??3CObject@@SGXPAX@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+LIBCMT.LIB	onexit.obj	-
+LIBCMT.LIB	typinfo.obj	-
+LIBCMT.LIB	trnsctrl.obj	-
+LIBCMT.LIB	exsup.obj	-
+LIBCMT.LIB	purevirt.obj	-
+LIBCMT.LIB	rand.obj	-
+LIBCMT.LIB	memmove.obj	-
+LIBCMT.LIB	throw.obj	-
+LIBCMT.LIB	stdexcpt.obj	-
+LIBCMT.LIB	fpinit.obj	-
+LIBCMT.LIB	ftol.obj	-
+LIBCMT.LIB	ehvecdtr.obj	-
+LIBCMT.LIB	ehvecctr.obj	-
+LIBCMT.LIB	rtti.obj	??0bad_cast@@QAE@ABQBD@Z ??0bad_cast@@QAE@ABV0@@Z ??1bad_cast@@UAE@XZ ??_Gbad_cast@@UAEPAXI@Z
+LIBCMT.LIB	strncpy.obj	-
+LIBCMT.LIB	fclose.obj	-
+LIBCMT.LIB	fwrite.obj	-
+LIBCMT.LIB	fputc.obj	-
+LIBCMT.LIB	fgetc.obj	-
+LIBCMT.LIB	ungetc.obj	-
+LIBCMT.LIB	fgetpos.obj	-
+LIBCMT.LIB	fseek.obj	-
+LIBCMT.LIB	fsetpos.obj	-
+LIBCMT.LIB	setvbuf.obj	-
+LIBCMT.LIB	fflush.obj	-
+LIBCMT.LIB	typname.obj	-
+LIBCMT.LIB	memchr.obj	-
+LIBCMT.LIB	_ctype.obj	-
+LIBCMT.LIB	atox.obj	-
+LIBCMT.LIB	splitpat.obj	-
+LIBCMT.LIB	strdup.obj	-
+LIBCMT.LIB	toupper.obj	-
+LIBCMT.LIB	lldiv.obj	-
+LIBCMT.LIB	llmul.obj	-
+LIBCMT.LIB	wcslen.obj	-
+LIBCMT.LIB	xtoa.obj	-
+LIBCMT.LIB	vsnprint.obj	-
+LIBCMT.LIB	stricmp.obj	-
+LIBCMT.LIB	chdir.obj	-
+LIBCMT.LIB	getcwd.obj	-
+LIBCMT.LIB	pow.obj	-
+LIBCMT.LIB	chkstk.obj	-
+LIBCMT.LIB	sprintf.obj	-
+LIBCMT.LIB	strstr.obj	-
+LIBCMT.LIB	time.obj	-
+LIBCMT.LIB	findfile.obj	-
+LIBCMT.LIB	fopen.obj	-
+LIBCMT.LIB	ftell.obj	-
+LIBCMT.LIB	fread.obj	-
+LIBCMT.LIB	memicmp.obj	-
+LIBCMT.LIB	lconv.obj	-
+LIBCMT.LIB	strcspn.obj	-
+LIBCMT.LIB	strtol.obj	-
+LIBCMT.LIB	dosmap.obj	-
+LIBCMT.LIB	wincrt0.obj	-
+LIBCMT.LIB	handler.obj	-
+LIBCMT.LIB	new_mode.obj	-
+LIBCMT.LIB	exsup3.obj	-
+LIBCMT.LIB	abort.obj	-
+LIBCMT.LIB	memset.obj	-
+LIBCMT.LIB	ehprolog.obj	-
+LIBCMT.LIB	memcpy.obj	-
+LIBCMT.LIB	memcmp.obj	-
+LIBCMT.LIB	abs.obj	-
+LIBCMT.LIB	mbschr.obj	-
+LIBCMT.LIB	mbspbrk.obj	-
+LIBCMT.LIB	mbsupr.obj	-
+LIBCMT.LIB	mbslwr.obj	-
+LIBCMT.LIB	mbsrev.obj	-
+LIBCMT.LIB	mbscmp.obj	-
+LIBCMT.LIB	threadex.obj	-
+LIBCMT.LIB	crt0dat.obj	-
+LIBCMT.LIB	mbsrchr.obj	-
+LIBCMT.LIB	mbsnbcmp.obj	-
+LIBCMT.LIB	mbsinc.obj	-
+LIBCMT.LIB	mbsstr.obj	-
+LIBCMT.LIB	mbsspn.obj	-
+LIBCMT.LIB	mbscspn.obj	-
+LIBCMT.LIB	vsprintf.obj	-
+LIBCMT.LIB	mbclen.obj	-
+LIBCMT.LIB	strlen.obj	-
+LIBCMT.LIB	ismbdgt.obj	-
+LIBCMT.LIB	ismbspc.obj	-
+LIBCMT.LIB	swprintf.obj	-
+LIBCMT.LIB	mbctype.obj	-
+LIBCMT.LIB	mbsdec.obj	-
+LIBCMT.LIB	wcscat.obj	-
+LIBCMT.LIB	wcsncpy.obj	-
+LIBCMT.LIB	mktime.obj	-
+LIBCMT.LIB	gmtime.obj	-
+LIBCMT.LIB	localtim.obj	-
+LIBCMT.LIB	strftime.obj	-
+LIBCMT.LIB	labs.obj	-
+LIBCMT.LIB	floor.obj	-
+LIBCMT.LIB	fabs.obj	-
+LIBCMT.LIB	ceil.obj	-
+LIBCMT.LIB	modf.obj	-
+LIBCMT.LIB	mlock.obj	-
+LIBCMT.LIB	strcmp.obj	-
+LIBCMT.LIB	frame.obj	-
+LIBCMT.LIB	lowhelpr.obj	-
+LIBCMT.LIB	tidtable.obj	-
+LIBCMT.LIB	hooks.obj	-
+LIBCMT.LIB	unhandld.obj	-
+LIBCMT.LIB	strcat.obj	-
+LIBCMT.LIB	fp8.obj	-
+LIBCMT.LIB	testfdiv.obj	-
+LIBCMT.LIB	cvt.obj	-
+LIBCMT.LIB	cmiscdat.obj	-
+LIBCMT.LIB	_file.obj	-
+LIBCMT.LIB	close.obj	-
+LIBCMT.LIB	_freebuf.obj	-
+LIBCMT.LIB	_flsbuf.obj	-
+LIBCMT.LIB	write.obj	-
+LIBCMT.LIB	_filbuf.obj	-
+LIBCMT.LIB	_getbuf.obj	-
+LIBCMT.LIB	ftelli64.obj	-
+LIBCMT.LIB	lseek.obj	-
+LIBCMT.LIB	fseeki64.obj	-
+LIBCMT.LIB	commit.obj	-
+LIBCMT.LIB	undname.obj	-
+LIBCMT.LIB	ctype.obj	-
+LIBCMT.LIB	isctype.obj	-
+LIBCMT.LIB	nlsdata1.obj	-
+LIBCMT.LIB	mbsnbcpy.obj	-
+LIBCMT.LIB	setlocal.obj	-
+LIBCMT.LIB	nlsdata2.obj	-
+LIBCMT.LIB	a_map.obj	-
+LIBCMT.LIB	ulldiv.obj	-
+LIBCMT.LIB	ullrem.obj	-
+LIBCMT.LIB	output.obj	-
+LIBCMT.LIB	tolower.obj	-
+LIBCMT.LIB	mbtoupr.obj	-
+LIBCMT.LIB	87tran.obj	-
+LIBCMT.LIB	87disp.obj	-
+LIBCMT.LIB	genexcep.obj	-
+LIBCMT.LIB	common.obj	-
+LIBCMT.LIB	powhlp.obj	-
+LIBCMT.LIB	strchr.obj	-
+LIBCMT.LIB	dtoxtime.obj	-
+LIBCMT.LIB	_open.obj	-
+LIBCMT.LIB	stream.obj	-
+LIBCMT.LIB	ioinit.obj	-
+LIBCMT.LIB	read.obj	-
+LIBCMT.LIB	winxfltr.obj	-
+LIBCMT.LIB	wincmdln.obj	-
+LIBCMT.LIB	stdenvp.obj	-
+LIBCMT.LIB	stdargv.obj	-
+LIBCMT.LIB	a_env.obj	-
+LIBCMT.LIB	heapinit.obj	-
+LIBCMT.LIB	crt0msg.obj	-
+LIBCMT.LIB	_newmode.obj	-
+LIBCMT.LIB	winsig.obj	-
+LIBCMT.LIB	strpbrk.obj	-
+LIBCMT.LIB	strrev.obj	-
+LIBCMT.LIB	crt0init.obj	-
+LIBCMT.LIB	strrchr.obj	-
+LIBCMT.LIB	strncmp.obj	-
+LIBCMT.LIB	strspn.obj	-
+LIBCMT.LIB	a_str.obj	-
+LIBCMT.LIB	woutput.obj	-
+LIBCMT.LIB	timeset.obj	-
+LIBCMT.LIB	tzset.obj	-
+LIBCMT.LIB	days.obj	-
+LIBCMT.LIB	fpexcept.obj	-
+LIBCMT.LIB	frnd.obj	-
+LIBCMT.LIB	util.obj	-
+LIBCMT.LIB	fpctrl.obj	-
+LIBCMT.LIB	ieeemisc.obj	-
+LIBCMT.LIB	validate.obj	-
+LIBCMT.LIB	ieee87.obj	-
+LIBCMT.LIB	intrncvt.obj	-
+LIBCMT.LIB	_fptostr.obj	-
+LIBCMT.LIB	cfout.obj	-
+LIBCMT.LIB	crt0fp.obj	-
+LIBCMT.LIB	closeall.obj	-
+LIBCMT.LIB	osfinfo.obj	-
+LIBCMT.LIB	isatty.obj	-
+LIBCMT.LIB	lseeki64.obj	-
+LIBCMT.LIB	inittime.obj	-
+LIBCMT.LIB	initnum.obj	-
+LIBCMT.LIB	initmon.obj	-
+LIBCMT.LIB	initctyp.obj	-
+LIBCMT.LIB	initcoll.obj	-
+LIBCMT.LIB	nlsdata3.obj	-
+LIBCMT.LIB	getqloc.obj	-
+LIBCMT.LIB	wctomb.obj	-
+LIBCMT.LIB	adj_fdiv.obj	-
+LIBCMT.LIB	87except.obj	-
+LIBCMT.LIB	open.obj	-
+LIBCMT.LIB	ncommode.obj	-
+LIBCMT.LIB	ismbbyte.obj	-
+LIBCMT.LIB	sbheap.obj	-
+LIBCMT.LIB	crtmbox.obj	-
+LIBCMT.LIB	mbtowc.obj	-
+LIBCMT.LIB	fputwc.obj	-
+LIBCMT.LIB	getenv.obj	-
+LIBCMT.LIB	matherr.obj	-
+LIBCMT.LIB	ldexp.obj	-
+LIBCMT.LIB	mantold.obj	-
+LIBCMT.LIB	strgtold.obj	-
+LIBCMT.LIB	x10fout.obj	-
+LIBCMT.LIB	inithelp.obj	-
+LIBCMT.LIB	w_str.obj	-
+LIBCMT.LIB	strnicmp.obj	-
+LIBCMT.LIB	chsize.obj	-
+LIBCMT.LIB	txtmode.obj	-
+LIBCMT.LIB	_flswbuf.obj	-
+LIBCMT.LIB	mbsnbico.obj	-
+LIBCMT.LIB	wtombenv.obj	-
+LIBCMT.LIB	tenpow.obj	-
+LIBCMT.LIB	w_loc.obj	-
+LIBCMT.LIB	a_loc.obj	-
+LIBCMT.LIB	setmode.obj	-
+LIBCMT.LIB	a_cmp.obj	-
+LIBCMT.LIB	setenv.obj	-
+LIBCMT.LIB	constpow.obj	-
+LIBCPMT.LIB	string.obj	??0logic_error@std@@QAE@ABV01@@Z ??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z ??0out_of_range@std@@QAE@ABV01@@Z ??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ ??1logic_error@std@@UAE@XZ ??1out_of_range@std@@UAE@XZ ??_Glogic_error@std@@UAEPAXI@Z ??_Gout_of_range@std@@UAEPAXI@Z ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z ?_Doraise@logic_error@std@@MBEXXZ ?_Doraise@out_of_range@std@@MBEXXZ ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z ?id@?$ctype@G@std@@$E ?what@logic_error@std@@UBEPBDXZ
+LIBCPMT.LIB	xlock.obj	-
+LIBCPMT.LIB	locale0.obj	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ ??1facet@locale@std@@UAE@XZ ??1locale@std@@QAE@XZ ??_Gfacet@locale@std@@UAEPAXI@Z ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z ?_Decref@facet@locale@std@@QAEPAV123@XZ ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z ?_Incref@facet@locale@std@@QAEXXZ ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z ?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHABV12@@Z ?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z ?id@?$collate@D@std@@$E ?id@?$ctype@G@std@@$E
+LIBCPMT.LIB	ios.obj	??0locale@std@@QAE@XZ ??0runtime_error@std@@QAE@ABV01@@Z ??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z ??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ ??1locale@std@@QAE@XZ ??1runtime_error@std@@UAE@XZ ??_Gios_base@std@@UAEPAXI@Z ??_Gruntime_error@std@@UAEPAXI@Z ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z ?_Decref@facet@locale@std@@QAEPAV123@XZ ?_Doraise@runtime_error@std@@MBEXXZ ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z ?_Incref@facet@locale@std@@QAEXXZ ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z ?what@runtime_error@std@@UBEPBDXZ
+LIBCPMT.LIB	fiopen.obj	?id@?$collate@D@std@@$E ?id@?$ctype@G@std@@$E
+LIBCPMT.LIB	locale.obj	??0?$codecvt@DDH@std@@QAE@I@Z ??0?$ctype@D@std@@QAE@PBF_NI@Z ??0?$numpunct@D@std@@QAE@I@Z ??0bad_cast@std@@QAE@ABV01@@Z ??0locale@std@@QAE@XZ ??0runtime_error@std@@QAE@ABV01@@Z ??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z ??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ ??1?$codecvt@DDH@std@@UAE@XZ ??1?$ctype@D@std@@UAE@XZ ??1?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@UAE@XZ ??1?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@UAE@XZ ??1?$numpunct@D@std@@UAE@XZ ??1bad_cast@std@@UAE@XZ ??1codecvt_base@std@@UAE@XZ ??1ctype_base@std@@UAE@XZ ??1facet@locale@std@@UAE@XZ ??1locale@std@@QAE@XZ ??1runtime_error@std@@UAE@XZ ??4?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@QAEAAV01@D@Z ??Bid@locale@std@@QAEIXZ ??_G?$codecvt@DDH@std@@UAEPAXI@Z ??_G?$ctype@D@std@@UAEPAXI@Z ??_G?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@UAEPAXI@Z ??_G?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@UAEPAXI@Z ??_G?$numpunct@D@std@@UAEPAXI@Z ??_G_Locimp@locale@std@@UAEPAXI@Z ??_Gbad_cast@std@@UAEPAXI@Z ??_Gfacet@locale@std@@UAEPAXI@Z ??_Gruntime_error@std@@UAEPAXI@Z ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z ?_Decref@facet@locale@std@@QAEPAV123@XZ ?_Doraise@bad_cast@std@@MBEXXZ ?_Doraise@runtime_error@std@@MBEXXZ ?_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBDII@Z ?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Getifld@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@CAHPADAAV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@1HABVlocale@2@@Z ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z ?_Inc@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@AAEXXZ ?_Incref@facet@locale@std@@QAEXXZ ?_Iput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@KA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPADI@Z ?_Maklocstr@std@@YAPADPBDPAD@Z ?_Peek@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@AAEDXZ ?_Save@?$_Tidyfac@V?$codecvt@DDH@std@@@std@@SAPAV?$codecvt@DDH@2@PAV32@@Z ?_Save@?$_Tidyfac@V?$ctype@D@std@@@std@@SAPAV?$ctype@D@2@PAV32@@Z ?_Save@?$_Tidyfac@V?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@SAPAV?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@2@PAV32@@Z ?_Save@?$_Tidyfac@V?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@SAPAV?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@2@PAV32@@Z ?_Save@?$_Tidyfac@V?$numpunct@D@std@@@std@@SAPAV?$numpunct@D@2@PAV32@@Z ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Term@?$ctype@D@std@@KAXXZ ?_Tidy@?$_Tidyfac@V?$codecvt@DDH@std@@@std@@SAXXZ ?_Tidy@?$_Tidyfac@V?$ctype@D@std@@@std@@SAXXZ ?_Tidy@?$_Tidyfac@V?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@SAXXZ ?_Tidy@?$_Tidyfac@V?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@SAXXZ ?_Tidy@?$_Tidyfac@V?$numpunct@D@std@@@std@@SAXXZ ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z ?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z ?do_always_noconv@codecvt_base@std@@MBE_NXZ ?do_decimal_point@?$numpunct@D@std@@MBEDXZ ?do_encoding@codecvt_base@std@@MBEHXZ ?do_falsename@?$numpunct@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAG@Z ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAI@Z ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAJ@Z ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAK@Z ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAM@Z ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAN@Z ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAO@Z ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAPAX@Z ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAA_N@Z ?do_grouping@?$numpunct@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ ?do_in@?$codecvt@DDH@std@@MBEHAAHPBD1AAPBDPAD3AAPAD@Z ?do_length@?$codecvt@DDH@std@@MBEHAAHPBD1I@Z ?do_max_length@codecvt_base@std@@MBEHXZ ?do_out@?$codecvt@DDH@std@@MBEHAAHPBD1AAPBDPAD3AAPAD@Z ?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DJ@Z ?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DK@Z ?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DN@Z ?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DO@Z ?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@DPBX@Z ?do_put@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AAVios_base@2@D_N@Z ?do_thousands_sep@?$numpunct@D@std@@MBEDXZ ?do_tolower@?$ctype@D@std@@MBEDD@Z ?do_tolower@?$ctype@D@std@@MBEPBDPADPBD@Z ?do_toupper@?$ctype@D@std@@MBEDD@Z ?do_toupper@?$ctype@D@std@@MBEPBDPADPBD@Z ?do_truename@?$numpunct@D@std@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ ?equal@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@QBE_NABV12@@Z ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z ?falsename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ ?getloc@ios_base@std@@QBE?AVlocale@2@XZ ?grouping@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ ?id@?$collate@D@std@@$E ?id@?$ctype@G@std@@$E ?sbumpc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ ?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ ?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHD@Z ?truename@?$numpunct@D@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ ?use_facet@std@@YAABV?$ctype@D@1@ABVlocale@1@PBV21@_N@Z ?use_facet@std@@YAABV?$numpunct@D@1@ABVlocale@1@PBV21@_N@Z ?what@runtime_error@std@@UBEPBDXZ
+LIBCPMT.LIB	xwctomb.obj	-
+LIBCPMT.LIB	iostream.obj	??0?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAE@PAU_iobuf@@@Z ??0?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z ??0?$fpos@H@std@@QAE@J@Z ??0locale@std@@QAE@XZ ??1?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAE@XZ ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ ??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAE@XZ ??1locale@std@@QAE@XZ ??3@YAXPAX0@Z ??_D?$basic_istream@DU?$char_traits@D@std@@@std@@QAEXXZ ??_D?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEXXZ ??_G?$basic_filebuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z ??_G?$basic_ios@DU?$char_traits@D@std@@@std@@UAEPAXI@Z ??_G?$basic_istream@DU?$char_traits@D@std@@@std@@UAEPAXI@Z ??_G?$basic_ostream@DU?$char_traits@D@std@@@std@@UAEPAXI@Z ??_G?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAEPAXI@Z ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z ?_Decref@facet@locale@std@@QAEPAV123@XZ ?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Gninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z ?_Incref@facet@locale@std@@QAEXXZ ?_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@12@@Z ?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXXZ ?_Pninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z ?close@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@XZ ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z ?id@?$collate@D@std@@$E ?id@?$ctype@G@std@@$E ?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEXABVlocale@2@@Z ?init@?$basic_ios@DU?$char_traits@D@std@@@std@@IAEXPAV?$basic_streambuf@DU?$char_traits@D@std@@@2@_N@Z ?overflow@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHH@Z ?overflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHH@Z ?pbackfail@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHH@Z ?pbackfail@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHH@Z ?seekoff@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAE?AV?$fpos@H@2@JW4seekdir@ios_base@2@H@Z ?seekoff@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAE?AV?$fpos@H@2@JW4seekdir@ios_base@2@H@Z ?seekpos@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAE?AV?$fpos@H@2@V32@H@Z ?seekpos@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAE?AV?$fpos@H@2@V32@H@Z ?setbuf@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEPAV?$basic_streambuf@DU?$char_traits@D@std@@@2@PADH@Z ?setbuf@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEPAV12@PADH@Z ?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ ?sync@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHXZ ?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ ?uflow@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHXZ ?uflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ ?underflow@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHXZ ?underflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ ?xsgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHPADH@Z ?xsputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHPBDH@Z
+LIBCPMT.LIB	wiostrea.obj	??0?$fpos@H@std@@QAE@J@Z ??0locale@std@@QAE@XZ ??1locale@std@@QAE@XZ ??3@YAXPAX0@Z ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z ?_Decref@facet@locale@std@@QAEPAV123@XZ ?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z ?_Incref@facet@locale@std@@QAEXXZ ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z ?_Ungetc@std@@YA_NABDPAU_iobuf@@I@Z ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z ?id@?$collate@D@std@@$E ?id@?$ctype@G@std@@$E
+LIBCPMT.LIB	uncaught.obj	-
+LIBCPMT.LIB	newop2.obj	-
+LIBCPMT.LIB	nomemory.obj	??0bad_alloc@std@@QAE@ABV01@@Z ??0bad_alloc@std@@QAE@PBD@Z ??1bad_alloc@std@@UAE@XZ ??_Gbad_alloc@std@@UAEPAXI@Z ?_Doraise@bad_alloc@std@@MBEXXZ
+LIBCPMT.LIB	_tolower.obj	-
+LIBCPMT.LIB	_toupper.obj	-
+LIBCPMT.LIB	xstod.obj	-
+LIBCPMT.LIB	wlocale.obj	??0?$ctype@D@std@@QAE@PBF_NI@Z ??0bad_cast@std@@QAE@ABV01@@Z ??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ ??1?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@XZ ??1?$ctype@D@std@@UAE@XZ ??1bad_cast@std@@UAE@XZ ??1codecvt_base@std@@UAE@XZ ??1ctype_base@std@@UAE@XZ ??1facet@locale@std@@UAE@XZ ??1locale@std@@QAE@XZ ??Bid@locale@std@@QAEIXZ ??_G?$ctype@D@std@@UAEPAXI@Z ??_Gbad_cast@std@@UAEPAXI@Z ??_Gfacet@locale@std@@UAEPAXI@Z ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z ?_Copy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXI@Z ?_Decref@facet@locale@std@@QAEPAV123@XZ ?_Doraise@bad_cast@std@@MBEXXZ ?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Gninc@?$basic_streambuf@GU?$char_traits@G@std@@@std@@IAEPAGXZ ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z ?_Grow@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAE_NI_N@Z ?_Incref@facet@locale@std@@QAEXXZ ?_Init@?$ctype@D@std@@IAEXABV_Locinfo@2@@Z ?_Maklocstr@std@@YAPADPBDPAD@Z ?_Pninc@?$basic_streambuf@GU?$char_traits@G@std@@@std@@IAEPAGXZ ?_Save@?$_Tidyfac@V?$ctype@D@std@@@std@@SAPAV?$ctype@D@2@PAV32@@Z ?_Split@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEXXZ ?_Term@?$ctype@D@std@@KAXXZ ?_Tidy@?$_Tidyfac@V?$ctype@D@std@@@std@@SAXXZ ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z ?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AAEX_N@Z ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z ?assign@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@ABV12@II@Z ?do_tolower@?$ctype@D@std@@MBEDD@Z ?do_tolower@?$ctype@D@std@@MBEPBDPADPBD@Z ?do_toupper@?$ctype@D@std@@MBEDD@Z ?do_toupper@?$ctype@D@std@@MBEPBDPADPBD@Z ?getloc@ios_base@std@@QBE?AVlocale@2@XZ ?id@?$collate@D@std@@$E ?isdigit@std@@YA_NDABVlocale@1@@Z ?use_facet@std@@YAABV?$ctype@D@1@ABVlocale@1@PBV21@_N@Z
+LIBCPMT.LIB	xlocale.obj	??0?$ctype@D@std@@QAE@PBF_NI@Z ??0bad_cast@std@@QAE@ABV01@@Z ??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ ??1?$ctype@D@std@@UAE@XZ ??1_Timevec@std@@QAE@XZ ??1bad_cast@std@@UAE@XZ ??1ctype_base@std@@UAE@XZ ??1facet@locale@std@@UAE@XZ ??1locale@std@@QAE@XZ ??1messages_base@std@@UAE@XZ ??1money_base@std@@UAE@XZ ??1time_base@std@@UAE@XZ ??4?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@QAEAAV01@D@Z ??Bid@locale@std@@QAEIXZ ??_G?$ctype@D@std@@UAEPAXI@Z ??_Gbad_cast@std@@UAEPAXI@Z ??_Gfacet@locale@std@@UAEPAXI@Z ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z ?_Decref@facet@locale@std@@QAEPAV123@XZ ?_Doraise@bad_cast@std@@MBEXXZ ?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Getdays@_Locinfo@std@@QBEPBDXZ ?_Getloctxt@std@@YAHAAV?$istreambuf_iterator@DU?$char_traits@D@std@@@1@0IPBD@Z ?_Getmonths@_Locinfo@std@@QBEPBDXZ ?_Gettnames@_Locinfo@std@@QBE?AV_Timevec@2@XZ ?_Gninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z ?_Inc@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@AAEXXZ ?_Incref@facet@locale@std@@QAEXXZ ?_Init@?$ctype@D@std@@IAEXABV_Locinfo@2@@Z ?_Maklocstr@std@@YAPADPBDPAD@Z ?_Peek@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@AAEDXZ ?_Pninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEPADXZ ?_Save@?$_Tidyfac@V?$ctype@D@std@@@std@@SAPAV?$ctype@D@2@PAV32@@Z ?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ ?_Term@?$ctype@D@std@@KAXXZ ?_Tidy@?$_Tidyfac@V?$ctype@D@std@@@std@@SAXXZ ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z ?do_tolower@?$ctype@D@std@@MBEDD@Z ?do_tolower@?$ctype@D@std@@MBEPBDPADPBD@Z ?do_toupper@?$ctype@D@std@@MBEDD@Z ?do_toupper@?$ctype@D@std@@MBEPBDPADPBD@Z ?equal@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@QBE_NABV12@@Z ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z ?getloc@ios_base@std@@QBE?AVlocale@2@XZ ?id@?$ctype@G@std@@$E ?resize@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z ?sbumpc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ ?sgetc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHXZ ?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHD@Z ?use_facet@std@@YAABV?$ctype@D@1@ABVlocale@1@PBV21@_N@Z
+LIBCPMT.LIB	xmbtowc.obj	-
+LIBCPMT.LIB	xstrcoll.obj	-
+CTL3D32S.LIB	CTL3D.OBJ	-
+NAFXCW.LIB	appmodul.obj	-
+NAFXCW.LIB	array_o.obj	??1CObject@@UAE@XZ
+NAFXCW.LIB	winfrmx.obj	-
+NAFXCW.LIB	dockstat.obj	??1CControlBarInfo@@QAE@XZ ??1CObject@@UAE@XZ ??3CObject@@SGXPAX@Z ??5CArchive@@QAEAAV0@AAG@Z ??5CArchive@@QAEAAV0@AAK@Z ??6CArchive@@QAEAAV0@G@Z ??6CArchive@@QAEAAV0@K@Z
+NAFXCW.LIB	arcobj.obj	??3CObject@@SGXPAX@Z ??5CArchive@@QAEAAV0@AAG@Z ??5CArchive@@QAEAAV0@AAK@Z ??6CArchive@@QAEAAV0@G@Z ??6CArchive@@QAEAAV0@K@Z
+NAFXCW.LIB	barcool.obj	?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?GetOwner@CWnd@@QBEPAV1@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	trckrect.obj	-
+NAFXCW.LIB	array_s.obj	??1CObject@@UAE@XZ
+NAFXCW.LIB	array_d.obj	??1CObject@@UAE@XZ
+NAFXCW.LIB	olecli1.obj	??1COleDataObject@@QAE@XZ ??5CArchive@@QAEAAV0@AAG@Z ??5CArchive@@QAEAAV0@AAK@Z ??6CArchive@@QAEAAV0@G@Z ??6CArchive@@QAEAAV0@K@Z
+NAFXCW.LIB	oledoc1.obj	??1CException@@UAE@XZ ??1CFileException@@UAE@XZ ??3CObject@@SGXPAX@Z ??5CArchive@@QAEAAV0@AAK@Z ??6CArchive@@QAEAAV0@K@Z ??_GCFileException@@UAEPAXI@Z ?IsModified@CDocument@@UAEHXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z ?SetModifiedFlag@CDocument@@UAEXH@Z
+NAFXCW.LIB	olecli3.obj	??1COleDataObject@@QAE@XZ ??3CObject@@SGXPAX@Z ?CreateObject@?$CProcessLocal@V_AFX_OLE_STATE@@@@SGPAVCNoTrackObject@@XZ
+NAFXCW.LIB	list_s.obj	??1CObject@@UAE@XZ
+NAFXCW.LIB	array_b.obj	??1CObject@@UAE@XZ
+NAFXCW.LIB	winmain.obj	-
+NAFXCW.LIB	olecli2.obj	??3CObject@@SGXPAX@Z ?AfxGetMainWnd@@YGPAVCWnd@@XZ ?CreateObject@?$CProcessLocal@V_AFX_OLE_STATE@@@@SGPAVCNoTrackObject@@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	oleui1.obj	??1CWaitCursor@@QAE@XZ
+NAFXCW.LIB	list_o.obj	??1CObject@@UAE@XZ
+NAFXCW.LIB	appterm.obj	-
+NAFXCW.LIB	oledoccl.obj	??1CMenu@@UAE@XZ ??1CObject@@UAE@XZ ??_GCMenu@@UAEPAXI@Z ?GetMenuStringA@CMenu@@QBEHIAAVCString@@I@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	oledoctg.obj	-
+NAFXCW.LIB	oledocob.obj	?AfxGetMainWnd@@YGPAVCWnd@@XZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	oledocvw.obj	??1CException@@UAE@XZ ??1CFileException@@UAE@XZ ??3CObject@@SGXPAX@Z ??_GCFileException@@UAEPAXI@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	oledocip.obj	??3CObject@@SGXPAX@Z ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	viewprnt.obj	??1CCommonDialog@@UAE@XZ ??1CFileDialog@@UAE@XZ ??3CObject@@SGXPAX@Z ?AfxGetMainWnd@@YGPAVCWnd@@XZ ?BeginModalState@CWnd@@UAEXXZ ?CreateObject@?$CProcessLocal@V_AFX_WIN_STATE@@@@SGPAVCNoTrackObject@@XZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	olesvr2.obj	??3CObject@@SGXPAX@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	olesvr1.obj	??1COleDataObject@@QAE@XZ ??3CObject@@SGXPAX@Z ?AfxGetMainWnd@@YGPAVCWnd@@XZ
+NAFXCW.LIB	oleipfrm.obj	??1CPushRoutingFrame@@QAE@XZ ??3CObject@@SGXPAX@Z ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	dlgprnt.obj	??1CCommonDialog@@UAE@XZ ??3CObject@@SGXPAX@Z ?BeginModalState@CWnd@@UAEXXZ ?DoDataExchange@CWnd@@MAEXPAVCDataExchange@@@Z ?EndModalState@CWnd@@UAEXXZ ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+NAFXCW.LIB	appprnt.obj	??1CPrintDialog@@UAE@XZ
+NAFXCW.LIB	olelink.obj	?IsModified@CDocument@@UAEHXZ ?SetModifiedFlag@CDocument@@UAEXH@Z
+NAFXCW.LIB	dcmeta.obj	?GrayStringA@CDC@@UAEHPAVCBrush@@P6GHPAUHDC__@@JH@ZJHHHHH@Z ?Serialize@CObject@@UAEXAAVCArchive@@@Z
+LIBCMT.LIB	ungetwc.obj	-
+LIBCMT.LIB	fgetwc.obj	-
+LIBCMT.LIB	strtod.obj	-
+LIBCMT.LIB	mbsicmp.obj	-
+LIBCMT.LIB	drive.obj	-
+LIBCMT.LIB	_filwbuf.obj	-
+LIBCMT.LIB	huge.obj	-
+LIBCMT.LIB	cfin.obj	-

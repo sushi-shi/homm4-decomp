@@ -170,6 +170,13 @@ t_adv_object_palette_metagroup_page::~t_adv_object_palette_metagroup_page()
 {
 }
 
+// Evidence: the table leads to 0x4326e0, where LINK keeps empty functions that are not
+// inline. That of CWnd is inline and stands at 0x428460.
+void t_adv_object_palette_metagroup_page::DoDataExchange(CDataExchange* pDX)
+{
+	CPropertyPage::DoDataExchange(pDX);
+}
+
 VA(0x00430aa0, 0x8a)
 void t_adv_object_palette_metagroup_page::on_edit(t_adv_object_palette_listbox& listbox, int index)
 {

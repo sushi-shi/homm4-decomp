@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <bitset>
+#include <ctype.h>
 
 #include "army_troops_dialog.h"
 #include "artifact_list_dialog.h"
@@ -244,20 +245,32 @@ namespace
 		}
 	};
 
+	// Evidence: the type information names this class. The table of t_simple_action_dialog is
+	// set before the window is created, so a constructor of the base cannot create it. The
+	// function is a choice.
+	class t_simple_action_dialog_base : public t_action_dialog
+	{
+	protected:
+		void create(CWnd* parent)
+		{
+			t_action_dialog::create(IDD_SCRIPT_SIMPLE, "", parent);
+		}
+	};
+
 	template <t_script_action_type t_type>
-	class t_simple_action_dialog : public t_action_dialog
+	class t_simple_action_dialog : public t_simple_action_dialog_base
 	{
 		typedef t_editor_script_simple_action<t_type> t_action;
 
 	public:
 		t_simple_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
 		{
-			create(IDD_SCRIPT_SIMPLE, "", parent);
+			create(parent);
 		}
 		t_simple_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
 		                       t_action const& action)
 		{
-			create(IDD_SCRIPT_SIMPLE, "", parent);
+			create(parent);
 		}
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const
@@ -555,6 +568,34 @@ namespace
 
 		set_window_text(m_question, m_text);
 		return result;
+	}
+
+	// Refuses what cannot stand in the name of a variable, as the class of the
+	// expression dialogs does.
+	//
+	// Dead in retail (never used): t_set_variable_dialog_base has a plain CEdit in its place.
+	//
+	// Evidence: the message map at 0x007277e0, between those of t_conditional_dialog and
+	// t_set_variable_dialog_base, handles WM_CHAR with the function at 0x004b5880. No table or type
+	// information of the class is there. LINK merged both copies of the function.
+	class t_variable_name_edit : public CEdit
+	{
+	protected:
+		afx_msg void OnChar(UINT ch, UINT repeat, UINT flags);
+
+		DECLARE_MESSAGE_MAP()
+	};
+
+	BEGIN_MESSAGE_MAP(t_variable_name_edit, CEdit)
+		ON_WM_CHAR()
+	END_MESSAGE_MAP()
+
+	void t_variable_name_edit::OnChar(UINT ch, UINT repeat, UINT flags)
+	{
+		if (isprint(ch) && !is_variable_name_char(static_cast<char>(ch)))
+			MessageBeep(-1);
+		else
+			CEdit::OnChar(ch, repeat, flags);
 	}
 
 	class t_set_variable_dialog_base : public t_action_dialog

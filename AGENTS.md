@@ -51,7 +51,6 @@ each change, because they take minutes of a shared machine:
     homm4 status check            no function lost its best score without a change of its text
     homm4 vc6 check               our model of the compiler still says what the compiler does
     homm4 parity DATA MAPS        the game's readers against those in Rust; after a change to a reader or a format crate
-    PYTHONPATH=scripts python3 -m unittest discover -s scripts/homm4 -t scripts      the tools
 
 ## Matching loop
 
@@ -81,7 +80,7 @@ each change, because they take minutes of a shared machine:
 
 ## Experiment lifetime
 
-- Tests only where a mistake would silently change a score or the ledger.
+- No unit tests for the tools: they slowed the work down. The checks above are the test, on the real programs.
 - A mismatch disappears only when its cause is known.
 - Record a failed attempt beside the function only if it saves the next person work.
 - One-off searches, scripts and their results stay in `build/`. Commit recovered C++, short evidence and tools

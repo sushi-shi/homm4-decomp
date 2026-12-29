@@ -23,11 +23,6 @@ namespace
 		{
 			k_count = k_scenario_cut_scene_image_count
 		};
-
-		static char const* get_suffix()
-		{
-			return ".cut_scene_image.camp_ed";
-		}
 	};
 
 	template <>
@@ -37,53 +32,51 @@ namespace
 		{
 			k_count = k_scenario_cut_scene_voice_over_count
 		};
-
-		static char const* get_suffix()
-		{
-			return ".cut_scene_vo.camp_ed";
-		}
 	};
 
-	// Fill the names from the last ID down to the first.
-	template <class t_id, int t_first>
-	class t_names : public t_names<t_id, t_first + 1>
+	// Both tables fill their names from the last ID down to the first.
+	//
+	// Evidence: 0x58b720 and 0x58bac0 call the copy constructor of the second name. That
+	// needs one inline call fewer in each constructor than a common template has, which
+	// would have to ask for its suffix. The constructors of the tables precede those of
+	// the names after the functions that use them, so the compiler made them.
+	template <t_scenario_cut_scene_image_id t_id>
+	class t_image_names : public t_image_names<static_cast<t_scenario_cut_scene_image_id>(t_id + 1)>
 	{
 	public:
-		// FLAGGED FOR CLEANUP (accepted for 100%): the bound check only affects inlining.
-		// The specialization at the count ends the recursion before it can fail.
-		//
-		// Evidence: without it VC6 inlines an extra string copy in 0x58b720 and 0x58bac0.
-		// No instruction in either table constructor proves a throw here.
-		t_names()
+		t_image_names()
 		{
-			if (t_first >= t_id_traits<t_id>::k_count)
-				throw t_editor_scenario_cut_scene_info::t_read_failure();
-			(*this)[t_first]
-				= t_external_string(get_keyword(static_cast<t_id>(t_first)) + t_id_traits<t_id>::get_suffix());
+			(*this)[t_id] = t_external_string(get_keyword(t_id) + ".cut_scene_image.camp_ed");
 		}
 	};
 
 	template <>
-	class t_names<t_scenario_cut_scene_image_id, k_scenario_cut_scene_image_count>
+	class t_image_names<k_scenario_cut_scene_image_count>
 		: public t_static_vector<std::string, k_scenario_cut_scene_image_count>
 	{
 	};
 
+	class t_image_name_table : public t_image_names<k_scenario_cut_scene_image_ambush>
+	{
+	};
+
+	template <t_scenario_cut_scene_voice_over_id t_id>
+	class t_voice_over_names : public t_voice_over_names<static_cast<t_scenario_cut_scene_voice_over_id>(t_id + 1)>
+	{
+	public:
+		t_voice_over_names()
+		{
+			(*this)[t_id] = t_external_string(get_keyword(t_id) + ".cut_scene_vo.camp_ed");
+		}
+	};
+
 	template <>
-	class t_names<t_scenario_cut_scene_voice_over_id, k_scenario_cut_scene_voice_over_count>
+	class t_voice_over_names<k_scenario_cut_scene_voice_over_count>
 		: public t_static_vector<std::string, k_scenario_cut_scene_voice_over_count>
 	{
 	};
 
-	// Evidence: both constructors precede the t_names constructors after the functions that
-	// use the tables. This order fits compiler-generated constructors.
-	class t_image_name_table :
-		public t_names<t_scenario_cut_scene_image_id, k_scenario_cut_scene_image_ambush>
-	{
-	};
-
-	class t_voice_over_name_table :
-		public t_names<t_scenario_cut_scene_voice_over_id, k_scenario_cut_scene_voice_over_chaos_a_prologue>
+	class t_voice_over_name_table : public t_voice_over_names<k_scenario_cut_scene_voice_over_chaos_a_prologue>
 	{
 	};
 

@@ -105,6 +105,10 @@ Commit the source, and not the tables of scores: `homm4 status update` writes th
   6,000 ordinary functions only five equal pairs are left. So the copy that a vftable or a call names also says
   whether the function was ordinary or inline. A call to a folded function may go to an address with another name. If
   the bodies are equal *and* there is a reason why ours was folded there, add a row to `config/retail/folds.tsv`.
+  The five pairs lead to a static variable or function of their own object, and such functions LINK never folds. So a pair that
+  stands twice has a static below it, and one that was folded has none. The copies of an inline function or of a template that
+  LINK kept in a later object than the first one that calls the address had another name than those in front: another type, or a
+  function of each file.
 - **A tier C name** in `config/symbols/functions.tsv` may be wrong. A claim in the source replaces it.
 - **`missing`** in one unit and **`extra`** in its neighbour can mean that the border between the two units in
   `config/retail/link-order.tsv` is wrong. Units without ordinary functions have uncertain borders.

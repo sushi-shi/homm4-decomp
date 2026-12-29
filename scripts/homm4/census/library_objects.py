@@ -52,7 +52,7 @@ import struct
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from homm4.census import eh, libraries
+from homm4.census import eh, libraries, loading
 from homm4.census.rtti import Types
 from homm4.core import coff, image, tables, tsv
 from homm4.core.pe import Pe
@@ -332,7 +332,7 @@ def main(argv: list[str] | None = None) -> int:
               f"size, {len(used)} with a class of the program derived from them, {sum(row[7] != '-' for row in rows)} with a "
               f"stretch of code in {max(row[10] for row in rows if row[10] != '-')} known objects")
         return 0
-    found = libraries.placed(program, program.text.rva, end)
+    found = loading.placed(program, program.text.rva, end)
     rows = stretches(found, tables.functions(), end)
     objects, functions, size, sure = defaultdict(set), Counter(), Counter(), Counter()
     for before, row, after in zip([None, *rows], rows, [*rows[1:], None]):

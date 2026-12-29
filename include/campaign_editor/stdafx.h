@@ -33,6 +33,17 @@
 // neither MFC nor this common header.
 #include <string>
 
+// The headers of the bought toolkit ask for its two libraries, as MFC's headers do for theirs. We
+// have none of them; objective_toolkit.h declares what the editor uses. The names of the files are
+// ours.
+//
+// Evidence: LINK looked through the toolkit behind the C++ runtime, which <string> asks for, and
+// in front of OLDNAMES.LIB, which the first object of the program asks for at its end: the Rich
+// header has the toolkit's compiler in front of the one of OLDNAMES.LIB. The Foundation Library's
+// objects stand behind the toolkit's, which first name them, so it was looked through before.
+#pragma comment(lib, "foundation.lib")
+#pragma comment(lib, "toolkit.lib")
+
 // Evidence: this one is ours, not the original's.
 #include "va.h"
 

@@ -1,7 +1,7 @@
-// Values for the script expression editor and for actions that use an expression.
+// The variable names of each kind of expression, and the expression that an action
+// starts with. The operand dialogs have default expressions of their own.
 //
-// Evidence: the editors call the same two constructors of default expressions,
-// 0x004b8ce0 and 0x004b9a50. The names come from different lists for each kind.
+// Evidence: the names come from different lists for each kind.
 #ifndef EDITOR_SCRIPT_EXPRESSION_TRAITS_H
 #define EDITOR_SCRIPT_EXPRESSION_TRAITS_H
 

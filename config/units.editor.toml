@@ -152,17 +152,13 @@ compiler = "msvc6-sp3"
 unit = "htmlhelp"
 source = "vendor/htmlhelp/htmlhelp.cpp"
 flags = "htmlhelp_o1_mt"
+compiler = "msvc5.0-rtm"
 
 [[unit]]
 unit = "shi_new"
 source = "vendor/smartheap-6.01/shi_new.cpp"
 flags = "smartheap_mfc_ox_gy_mt"
 compiler = "msvc5.0-rtm"
-
-[[unit]]
-unit = "afx_new"
-source = "vendor/smartheap-6.01/afx_new.cpp"
-flags = "smartheap_ox_gy_mt"
 
 [[unit]]
 unit = "shnew"
@@ -221,7 +217,7 @@ compiler = "msvc5.0-rtm"
 [[unit]]
 unit = "syswin32"
 source = "vendor/smartheap-6.01/syswin32.c"
-flags = "smartheap_ox_gy_mt"
+flags = "smartheap_mfc_ox_gy_mt"
 compiler = "msvc5.0-rtm"
 
 [[unit]]
@@ -1407,11 +1403,6 @@ source = "src/campaign_editor/minimization_noticer.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "missile_type"
-source = "src/game/missile_type.cpp"
-flags = "editor_o2_ob2_mt_gx_gr"
-
-[[unit]]
 unit = "named_event_list_dialog"
 source = "src/campaign_editor/named_event_list_dialog.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -1804,46 +1795,49 @@ unit = "conservatory_spell_counts"
 source = "src/game/conservatory_spell_counts.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
-# Nine other objects kept only the ctype<wchar_t>::id initializer. Compile the same
-# include separately for each. The addresses distinguish them until their names are known.
-# See docs/todos/editor-image.md.
+[[unit]]
+unit = "abstract_file"
+source = "src/game/abstract_file.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "color_count"
+source = "src/game/color_count.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "color_cube"
+source = "src/game/color_cube.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "color_sum"
+source = "src/game/color_sum.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "missile_type"
+source = "src/game/missile_type.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "palette_creator"
+source = "src/game/palette_creator.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "progress_handler"
+source = "src/game/progress_handler.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill"
+source = "src/game/skill.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+# The first object of the link is a second copy of stdafx. See docs/todos/editor-image.md.
 
 [[unit]]
 unit = "unit_1000"
-source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_c3c0"
-source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_94d10"
-source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_94d30"
-source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_94d50"
-source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_215c30"
-source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_218690"
-source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_22cf40"
 source = "src/campaign_editor/stdafx.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

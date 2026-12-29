@@ -64,6 +64,7 @@ public:
 	virtual void on_removing(t_adv_object_palette_group_listbox& listbox, int index);
 
 protected:
+	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();
 
 	afx_msg void on_group_selected();

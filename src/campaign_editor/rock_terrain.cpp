@@ -21,7 +21,30 @@
 
 namespace
 {
-	int const k_group_count = 12;
+	// A wall is named after the sides on which the rock ends. An end piece has
+	// the whole side and both of its corners free.
+	//
+	// Evidence: LINK kept three functions of the sets of these numbers in this
+	// object (0x61e660, 0x61eb40, 0x61eec0). For a set of int it would have kept
+	// those of campaign_doc and map_renderer, which stand in front of it. So the
+	// numbers have a type of their own. Its names are ours.
+	enum t_wall_shape
+	{
+		k_wall_north_east,
+		k_wall_south_east,
+		k_wall_south_west,
+		k_wall_north_west,
+		k_wall_east,
+		k_wall_east_end,
+		k_wall_south,
+		k_wall_south_end,
+		k_wall_west,
+		k_wall_west_end,
+		k_wall_north,
+		k_wall_north_end,
+		k_wall_shape_count
+	};
+
 	int const k_rock_count = k_rock_terrain_type_count - k_rock_cave;
 
 	// Each side has a bit for each end, in clockwise order.
@@ -55,7 +78,7 @@ namespace
 	unsigned char const k_masks_10[] = {0x40, 0x80, 0xc0};
 	unsigned char const k_masks_11[] = {0xe1};
 
-	t_mask_list const k_masks[k_group_count] = {
+	t_mask_list const k_masks[k_wall_shape_count] = {
 		{k_masks_00, sizeof(k_masks_00)},
 		{k_masks_01, sizeof(k_masks_01)},
 		{k_masks_02, sizeof(k_masks_02)},
@@ -77,7 +100,7 @@ namespace
 	};
 
 	// The order of the models is significant both for the shapes of the walls and for
-	// choosing a variation at random. Groups 1 and 2 have different numbers for stone.
+	// choosing a variation at random. The two southern corners have different numbers for stone.
 	char const* const k_cavern_05[] = {
 		"Internal.Walls.Cavern.05",
 		"Internal.Walls.Cavern.05a",
@@ -229,7 +252,7 @@ namespace
 		"Internal.Walls.Stone.11b",
 	};
 
-	t_model_list const k_cavern_models[k_group_count] = {
+	t_model_list const k_cavern_models[k_wall_shape_count] = {
 		{k_cavern_05, sizeof(k_cavern_05) / sizeof(k_cavern_05[0])},
 		{k_cavern_03, sizeof(k_cavern_03) / sizeof(k_cavern_03[0])},
 		{k_cavern_01, sizeof(k_cavern_01) / sizeof(k_cavern_01[0])},
@@ -244,7 +267,7 @@ namespace
 		{k_cavern_11, sizeof(k_cavern_11) / sizeof(k_cavern_11[0])},
 	};
 
-	t_model_list const k_stone_models[k_group_count] = {
+	t_model_list const k_stone_models[k_wall_shape_count] = {
 		{k_stone_05, sizeof(k_stone_05) / sizeof(k_stone_05[0])},
 		{k_stone_01, sizeof(k_stone_01) / sizeof(k_stone_01[0])},
 		{k_stone_03, sizeof(k_stone_03) / sizeof(k_stone_03[0])},
@@ -259,7 +282,7 @@ namespace
 		{k_stone_11, sizeof(k_stone_11) / sizeof(k_stone_11[0])},
 	};
 
-	typedef t_vector_set<int> t_wall_choices;
+	typedef t_vector_set<t_wall_shape> t_wall_choices;
 
 	typedef t_static_vector<t_wall_choices, k_mask_count> t_wall_masks;
 
@@ -281,15 +304,15 @@ namespace
 
 	void fill_masks(t_wall_masks& masks)
 	{
-		for (int i = 0; i < k_group_count; ++i)
+		for (t_wall_shape shape = k_wall_north_east; shape < k_wall_shape_count; enum_incr(shape))
 		{
-			t_mask_list const& group = k_masks[i];
+			t_mask_list const& list = k_masks[shape];
 
-			for (unsigned j = 0; j < group.count; ++j)
+			for (unsigned i = 0; i < list.count; ++i)
 			{
-				unsigned char mask = group.masks[j];
+				unsigned char mask = list.masks[i];
 
-				masks[mask].insert(i);
+				masks[mask].insert(shape);
 			}
 		}
 	}
@@ -311,10 +334,10 @@ namespace
 
 				if (choices.empty() && !has_diagonal_gap(static_cast<unsigned char>(mask)))
 				{
-					// The same two fallback groups serve both cave and stone walls.
+					// The same two shapes serve both cave and stone walls.
 					choices.reserve(2);
-					choices.insert(1);
-					choices.insert(2);
+					choices.insert(k_wall_south_east);
+					choices.insert(k_wall_south_west);
 				}
 			}
 			masks.swap(result);
@@ -337,12 +360,12 @@ namespace
 	{
 	};
 
-	struct t_group_models
+	struct t_shape_models
 	{
-		t_model_names names[k_group_count];
+		t_model_names names[k_wall_shape_count];
 	};
 
-	typedef t_static_vector<t_group_models, k_rock_count> t_wall_models;
+	typedef t_static_vector<t_shape_models, k_rock_count> t_wall_models;
 
 	struct t_model_lists
 	{
@@ -369,13 +392,13 @@ namespace
 			{
 				int index = type - k_rock_cave;
 
-				for (int j = 0; j < k_group_count; ++j)
+				for (int shape = 0; shape < k_wall_shape_count; ++shape)
 				{
-					t_model_list const& group = lists.m_lists[index][j];
-					t_model_names& names = (*result)[index].names[j];
+					t_model_list const& list = lists.m_lists[index][shape];
+					t_model_names& names = (*result)[index].names[shape];
 
-					names.resize(group.count);
-					std::copy(group.names, group.names + group.count, names.begin());
+					names.resize(list.count);
+					std::copy(list.names, list.names + list.count, names.begin());
 				}
 			}
 			models.swap(result);
@@ -383,23 +406,23 @@ namespace
 		return *models;
 	}
 
-	inline t_model_names const& get_model_names(t_rock_terrain_type type, int group)
+	inline t_model_names const& get_model_names(t_rock_terrain_type type, t_wall_shape shape)
 	{
 		static t_wall_models const& models = get_wall_models();
-		t_group_models const& groups = models[type - k_rock_cave];
+		t_shape_models const& shapes = models[type - k_rock_cave];
 
-		return groups.names[group];
+		return shapes.names[shape];
 	}
 
 	struct t_wall_info
 	{
-		t_wall_info(t_rock_terrain_type type, int group)
-			: m_type(type), m_group(group)
+		t_wall_info(t_rock_terrain_type type, t_wall_shape shape)
+			: m_type(type), m_shape(shape)
 		{
 		}
 
 		t_rock_terrain_type m_type;
-		int                 m_group;
+		t_wall_shape        m_shape;
 	};
 
 	// Evidence: get_wall_map at 0x61cb70 calls the tree constructor at
@@ -419,13 +442,13 @@ namespace
 
 			for (t_rock_terrain_type type = k_rock_cave; type < k_rock_terrain_type_count; enum_incr(type))
 			{
-				for (int group = 0; group < k_group_count; ++group)
+				for (t_wall_shape shape = k_wall_north_east; shape < k_wall_shape_count; enum_incr(shape))
 				{
-					t_model_names const& names = get_model_names(type, group);
+					t_model_names const& names = get_model_names(type, shape);
 					t_model_names::const_iterator end = names.end();
 
 					for (t_model_names::const_iterator it = names.begin(); it != end; ++it)
-						result->insert(std::make_pair(*it, t_wall_info(type, group)));
+						result->insert(std::make_pair(*it, t_wall_info(type, shape)));
 				}
 			}
 			walls.swap(result);
@@ -450,15 +473,15 @@ namespace
 
 		t_wall_choices const& choices = get_wall_choices(mask);
 
-		return choices.find(info.m_group) != choices.end();
+		return choices.find(info.m_shape) != choices.end();
 	}
 
 	VA(0x0061ce50, 0x1ab)
 	std::auto_ptr<t_editor_adv_object> create_wall(t_rock_terrain_type type, unsigned char mask)
 	{
 		t_wall_choices const& choices = get_wall_choices(mask);
-		int group = choices.begin()[rand() % choices.size()];
-		t_model_names const& names = get_model_names(type, group);
+		t_wall_shape shape = choices.begin()[rand() % choices.size()];
+		t_model_names const& names = get_model_names(type, shape);
 		std::string name = names.begin()[rand() % names.size()];
 
 		return std::auto_ptr<t_editor_adv_object>(new t_editor_rock_terrain_wall(name));
@@ -553,8 +576,8 @@ namespace
 		int                              m_shift;
 	};
 
-	// Look for the wall before choosing a model. A wall from any of the groups
-	// that fit the new shape can stay, without drawing another random number.
+	// Look for the wall before choosing a model. A wall of any shape
+	// that fits the new mask can stay, without drawing another random number.
 	//
 	// Evidence: the first creation is state 1, the visitor in the loop is state 2.
 	// VC6 uses EDX for the shift when the direction advances before next_side().

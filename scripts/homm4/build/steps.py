@@ -32,9 +32,10 @@ from collections.abc import Container, Iterator
 from functools import cached_property
 from typing import NamedTuple
 
+from homm4.build import stingray
 from homm4.census.link_order import in_order
 from homm4.compare.order import THUNK
-from homm4.core import tables, tsv
+from homm4.core import image, tables, tsv
 from homm4.core.pe import Pe
 from homm4.delink.targets import FUNCLETS
 
@@ -82,6 +83,8 @@ class Walk:
         """`beside` is homm4.build.beside.Beside: which function there is which one in ours."""
         self.beside, self.images = beside, beside.images
         self.library_start = next(unit.start for unit in tables.link_order() if unit.lib != "-")
+        self.staged = [] if image.IS_GAME else [part for part in stingray.apart(stingray.parts(), beside.theirs)
+                                                if part.name.startswith(".text") and not part.once]
         self.pairs: dict[int, int] = {}         # RVA there -> in ours, of functions and of cleanups
         self.there = self.their_items()
         self.here = self.our_items()
@@ -98,7 +101,17 @@ class Walk:
             first, last = min(rows), max(rows)
             starts[first[0]] = last[0] + last[1] - first[0], function
         self.cleanups = {function: sorted(rva for rva, _ in rows) for function, rows in cleanups.items()}
+        for part in self.staged:                # the bytes are the original's, and its functions have no names: each stretch is one item
+            starts = {rva: item for rva, item in starts.items() if rva not in part} | {part.start: (part.end - part.start, part.start)}
         return spans(starts, self.beside.theirs.text.end)
+
+    def staged_places(self) -> Iterator[tuple[stingray.Part, int]]:
+        """Each stretch that stingray.py took from the original, and where it stands in ours: as what of it has a name says."""
+        for part in self.staged:
+            known = (self.beside.place, self.beside.known)
+            votes = Counter(there[rva] - rva for there in known for rva in there if rva in part)
+            if votes:
+                yield part, part.start + votes.most_common(1)[0][0]
 
     def our_items(self) -> list[Item]:
         """The functions of LINK's map. Of a library the map also has labels inside functions, so only what lies beside one there."""
@@ -124,6 +137,10 @@ class Walk:
         for at, end in placed.items():
             if text.end > at > self.band and at not in starts:
                 starts[at] = end - at, 0
+        for part, at in self.staged_places():
+            size = part.end - part.start
+            starts = {rva: item for rva, item in starts.items() if not at <= rva < at + size} | {at: (size, at)}
+            self.pairs = {rva: here for rva, here in self.pairs.items() if rva not in part} | {part.start: at}
         return spans(starts, text.end)
 
     def our_cleanups(self, function: int | None) -> int | None:

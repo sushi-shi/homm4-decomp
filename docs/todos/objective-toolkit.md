@@ -26,9 +26,9 @@ page are RVAs in `campaign_editor.exe`.
   slots of an MFC class and have MFC's name; 2,481 are the toolkit's own and have none.
 - [toolkit-headers.tsv](../../config/retail/editor/toolkit-headers.tsv): the header of 31 classes.
 - [toolkit-names.tsv](../../config/reviews/editor/toolkit-names.tsv): the 399 names of ours in the editor's header of the toolkit, each with
-  the name in the vendor's published class reference. Five are settled without it, because `SECStatusBar` is MFC's `CStatusBar`
-  compiled anew. Twelve more have a lead, a function of MFC with the same parameters. The others need the reference; no
-  header or source of the vendor enters the repository.
+  the published name and its witness. 159 are in the vendor's class reference or user's guide, 19 are MFC's, because the toolkit
+  reworked MFC's functions. For the other 221 neither has a name; 93 of them have a lead. `differs:` in the last column marks the
+  74 places where our declaration contradicts the witness or the program. No header or source of the vendor enters the repository.
 - [library-objects.tsv](../../config/retail/editor/library-objects.tsv) and
   [library-zones.tsv](../../config/retail/editor/library-zones.tsv): what stands around the toolkit.
 
@@ -44,12 +44,14 @@ page are RVAs in `campaign_editor.exe`.
 | a message handler's message | the class's message map in the program | certain; the handler's name is ours |
 | keys, window messages, class names of windows | the texts that the code names: `ToolBarInfoEx`, `WM_SECTOOLBARWNDNOTIFY`, `Stingray::WM_SYSCOMMANDEX` | certain |
 | identifiers of resources | the numbers in the program's resources: dialogs from 20500, texts from 20526 and 43004 | the numbers certain, their names ours |
-| the header of a class, public members, which of them are virtual | the vendor's published class reference of a later version | likely: mark it so wherever it is used |
+| the header of a class, public members, which of them are virtual | the vendor's published class reference of a later version | likely, and certain where the function at the slot does what the reference says: `documented` in toolkit-names.tsv |
+| a function that the toolkit took from MFC and reworked | MFC's source, read beside it | certain for the code, likely for the name: `MFC equal` in toolkit-names.tsv |
 | everything else | ours | says so |
 
 Released DLLs of the toolkit, which other programs shipped, export their functions by number. They give the classes, sizes and
-virtual tables of 6.02, 6.03, 7.1, 7.11 and 8.01, which fixed the version, and no name of a member. A slot of the toolkit's own
-has therefore no proven name anywhere.
+virtual tables of 6.02, 6.03, 7.1, 7.11 and 8.01, which fixed the version, and no name of a member. The names of
+slots come from the class reference: for `SECListBoxEditor`, `SECShortcutBar` and `SECToolBarManager` it lists the virtual functions
+in the order of their slots.
 
 ## The classes in the order of the code
 

@@ -62,8 +62,10 @@ public:
 class t_string_table_const_iterator
 {
 public:
-	// The editor declares its search iterator before building the qualified key.
-	// As with a pointer, assign it a position before reading it.
+	// It has no place yet, like a pointer without a value.
+	//
+	// Evidence: nothing in the game uses it. translate_text of the campaign editor declares its
+	// result with it, and gives it a place inside of a block that ends the life of the name.
 	t_string_table_const_iterator()
 	{
 	}

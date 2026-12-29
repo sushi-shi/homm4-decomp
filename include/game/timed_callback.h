@@ -1,7 +1,7 @@
 // Calls a handler once, after some time.
 //
 // Evidence: t_battlefield starts and stops two of them; the constructor 0x0088c4f0 shows
-// the layout. The names of the functions are guesses.
+// the layout.
 #ifndef TIMED_CALLBACK_H
 #define TIMED_CALLBACK_H
 

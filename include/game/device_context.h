@@ -32,7 +32,7 @@ private:
 	HDC m_dc;
 };
 
-// The one of a window, or with 0 of the whole screen.
+// The one of a window, or with NULL of the whole screen.
 class t_client_dc : public t_auto_dc
 {
 public:

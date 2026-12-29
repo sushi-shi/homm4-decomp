@@ -20,7 +20,7 @@ void release_debug_open_log();
 // place on the stack only for a named one, but only the one in t_battlefield::end_combat reads it.
 // All 18 sources with such a place have the initializers of <iostream>. So most likely the others
 // used it in a message that the release dropped. What it said is not known: that we send the text
-// of the exception alone is a guess, and so is the name of the macro.
+// of the exception alone is chosen, and so is the name of the macro.
 #ifdef _DEBUG
 void do_debug_message(std::string const& place, char const* text);
 

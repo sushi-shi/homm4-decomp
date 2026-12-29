@@ -107,6 +107,14 @@ BOOL t_elevation_tool_options_dialog::OnInitDialog()
 	return TRUE;
 }
 
+void t_elevation_tool_options_dialog::OnOK()
+{
+}
+
+void t_elevation_tool_options_dialog::OnCancel()
+{
+}
+
 VA(0x005bdef0, 0xc)
 void t_elevation_tool_options_dialog::OnDestroy()
 {

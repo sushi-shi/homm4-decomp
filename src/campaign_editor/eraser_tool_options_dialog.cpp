@@ -73,6 +73,14 @@ void t_eraser_tool_options_dialog::on_brush_size_clicked()
 		m_client.on_brush_size_changed(*this, m_brush_size);
 }
 
+void t_eraser_tool_options_dialog::OnOK()
+{
+}
+
+void t_eraser_tool_options_dialog::OnCancel()
+{
+}
+
 VA(0x005bf570, 0x9)
 void t_eraser_tool_options_dialog::OnDestroy()
 {

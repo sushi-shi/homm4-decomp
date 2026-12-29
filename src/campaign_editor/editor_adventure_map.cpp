@@ -2627,6 +2627,16 @@ t_spell_ai_importance_map const& t_editor_adventure_map::get_scroll_ai_importanc
 	return *m_impl->m_properties->m_scroll_importance;
 }
 
+t_shroud_transition_map* t_editor_adventure_map::get_shroud_transition_map_ptr(int team)
+{
+	return NULL;
+}
+
+t_shroud_transition_map const* t_editor_adventure_map::get_shroud_transition_map_ptr(int team) const
+{
+	return NULL;
+}
+
 VA(0x0054b530, 0xd)
 t_editor_team_list const& t_editor_adventure_map::get_teams() const
 {

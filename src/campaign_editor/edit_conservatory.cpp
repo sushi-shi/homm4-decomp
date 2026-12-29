@@ -180,7 +180,12 @@ t_spells_pane::t_spells_pane(CWnd* parent, t_editor_conservatory_base& object)
 {
 	create_dialog_template(IDD_CONSERVATORY_SPELLS, "spells", m_template);
 	if (!CreateIndirect(m_template.get(), parent))
-		throw t_constructor_failure<t_spells_pane>();
+	{
+		// Retail bug: even the spells pane reports a failure to construct the link pane.
+		//
+		// Evidence: 0x517b73 and 0x5ca805 both name the exception record at 0x7a7ba0.
+		throw t_constructor_failure<t_linked_object_link_pane>();
+	}
 }
 
 inline bool t_spells_pane::apply()

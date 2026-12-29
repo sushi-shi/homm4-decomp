@@ -97,6 +97,11 @@ namespace
 	t_boolean_expression_subtype_factory<k_script_boolean_and> g_boolean_factories;
 }
 
+char const* t_failed_to_read_expression::what() const
+{
+	return "";
+}
+
 VA(0x005a8600, 0x1b4)
 std::string parenthesize(std::string const& text)
 {
@@ -590,6 +595,16 @@ t_editor_script_numeric_literal::t_editor_script_numeric_literal(std::streambuf&
 	{
 		throw t_failed_to_read_expression();
 	}
+}
+
+bool t_editor_script_numeric_variable::write_data(std::streambuf& stream) const
+{
+	return write_string16(stream, m_name);
+}
+
+bool t_editor_script_boolean_variable::write_data(std::streambuf& stream) const
+{
+	return write_string16(stream, m_name);
 }
 
 VA(0x005ac990, 0x8e)

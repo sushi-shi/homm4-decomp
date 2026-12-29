@@ -1170,7 +1170,7 @@ void t_adv_object_listing_window_base::OnPaint()
 
 	t_dc_selection<CBitmap> selection(dc, impl.m_back_buffer.get());
 	int                     size = region.GetRegionData(NULL, 0);
-	std::vector<char>       buffer(size);
+	std::vector<BYTE>       buffer(size);
 	RGNDATA*                data = reinterpret_cast<RGNDATA*>(&buffer[0]);
 
 	data->rdh.dwSize = sizeof(data->rdh);

@@ -6,6 +6,11 @@
 #include "editor_script_sequence.h"
 #include "streambuf_operators.h"
 
+char const* t_editor_script_event::t_read_failure::what() const
+{
+	return "";
+}
+
 VA(0x005a7730, 0x11)
 bool operator==(t_editor_script_event const& left, t_editor_script_event const& right)
 {

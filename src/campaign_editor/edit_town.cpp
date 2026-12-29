@@ -1532,13 +1532,7 @@ namespace
 		virtual void update_controls();
 
 	private:
-		static t_skill_set const& get_possible_skills()
-		{
-			static t_skill_set const skills =
-				get_possible_town_school_skills(k_town_order) | get_possible_town_school_skills(k_town_life);
-
-			return skills;
-		}
+		static t_skill_set const& get_possible_skills();
 	}; // SIZE(t_random_town_skills_page, 0x11c)
 
 	// Nobody knows yet which of the two schools the town has: there must be enough skills for both.
@@ -1606,6 +1600,14 @@ namespace
 				if (!m_skill_list.is_checked(i) && life_skills[m_skill_list.GetItemData(i)])
 					m_skill_list.Enable(i, FALSE);
 		}
+	}
+
+	t_skill_set const& t_random_town_skills_page::get_possible_skills()
+	{
+		static t_skill_set const skills =
+			get_possible_town_school_skills(k_town_order) | get_possible_town_school_skills(k_town_life);
+
+		return skills;
 	}
 
 	// The context of the town's scripts: that of the sheet, and the kind of the town.

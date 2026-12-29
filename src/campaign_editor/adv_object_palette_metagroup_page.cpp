@@ -69,10 +69,7 @@ public:
 	virtual BOOL on_removing(int index, CString text);
 
 	// A double-click or a character typed without Ctrl opens a palette. Groups have no such dialog.
-	virtual BOOL open_item(char key)
-	{
-		return FALSE;
-	}
+	virtual BOOL open_item(char key);
 
 private:
 	t_adv_object_palette_group_listbox_client* m_client;
@@ -144,6 +141,11 @@ BOOL t_adv_object_palette_group_listbox::on_removing(int index, CString text)
 	if (result)
 		m_client->on_removing(*this, index);
 	return result;
+}
+
+BOOL t_adv_object_palette_group_listbox::open_item(char key)
+{
+	return FALSE;
 }
 
 BEGIN_MESSAGE_MAP(t_adv_object_palette_metagroup_page, CPropertyPage)

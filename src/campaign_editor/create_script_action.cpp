@@ -40,7 +40,7 @@ namespace
 	// The context and the containing dialog each restrict which actions are offered.
 	typedef std::bitset<k_script_action_type_count> t_action_set;
 
-	t_action_set const& all_actions()
+	inline t_action_set const& all_actions()
 	{
 		static t_action_set const actions = t_action_set().set();
 
@@ -65,10 +65,7 @@ namespace
 		class t_create_failure : public std::exception
 		{
 		public:
-			virtual char const* what() const
-			{
-				return "";
-			}
+			virtual char const* what() const;
 		};
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const = 0;
@@ -79,6 +76,11 @@ namespace
 	private:
 		t_dialog_template m_template;
 	}; // SIZE(t_action_dialog, 0x60)
+
+	char const* t_action_dialog::t_create_failure::what() const
+	{
+		return "";
+	}
 
 	VA(0x0049a590, 0x104)
 	void t_action_dialog::create(UINT id, char const* table, CWnd* parent)
@@ -287,11 +289,7 @@ namespace
 			return *m_false_subaction;
 		}
 
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			DDX_Control(pDX, IDC_TRUE_SUBACTION, m_true_text);
-			DDX_Control(pDX, IDC_FALSE_SUBACTION, m_false_text);
-		}
+		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
 
 		afx_msg void on_edit_false();
@@ -330,6 +328,12 @@ namespace
 		: m_script_context(script_context), m_context(context),
 		  m_true_subaction(action.get_true_subaction().clone()), m_false_subaction(action.get_false_subaction().clone())
 	{
+	}
+
+	void t_branch_action_dialog_base::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_TRUE_SUBACTION, m_true_text);
+		DDX_Control(pDX, IDC_FALSE_SUBACTION, m_false_text);
 	}
 
 	VA(0x0049ae10, 0x165)
@@ -1200,55 +1204,57 @@ namespace
 		virtual BOOL OnInitDialog();
 
 	private:
-		static t_action_set const& allowed_actions()
-		{
-			static t_script_action_type const types[] = {
-				k_script_build_building,
-				k_script_decrease_cur_spell_points,
-				k_script_decrease_damage,
-				k_script_decrease_luck,
-				k_script_decrease_max_hit_points,
-				k_script_decrease_max_spell_points,
-				k_script_decrease_morale,
-				k_script_decrease_population,
-				k_script_decrease_speed,
-				k_script_give_artifacts,
-				k_script_give_creatures,
-				k_script_give_materials,
-				k_script_give_skill,
-				k_script_give_spell,
-				k_script_increase_cur_movement,
-				k_script_increase_cur_spell_points,
-				k_script_increase_damage,
-				k_script_increase_experience,
-				k_script_increase_experience_level,
-				k_script_increase_luck,
-				k_script_increase_max_hit_points,
-				k_script_increase_max_spell_points,
-				k_script_increase_morale,
-				k_script_increase_population,
-				k_script_increase_skill,
-				k_script_increase_speed,
-				k_script_no_op,
-				k_script_take_artifacts,
-				k_script_take_creatures,
-				k_script_take_materials,
-			};
-			static t_action_set allowed;
-			static bool initialized = false;
-
-			if (!initialized)
-			{
-				for (int i = 0; i < sizeof(types) / sizeof(types[0]); ++i)
-					allowed.set(types[i]);
-				initialized = true;
-			}
-			return allowed;
-		}
+		static t_action_set const& allowed_actions();
 
 		std::string m_text;
 		CEdit       m_text_edit;
 	}; // SIZE(t_display_text_dialog, 0x198)
+
+	t_action_set const& t_display_text_dialog::allowed_actions()
+	{
+		static t_script_action_type const types[] = {
+			k_script_build_building,
+			k_script_decrease_cur_spell_points,
+			k_script_decrease_damage,
+			k_script_decrease_luck,
+			k_script_decrease_max_hit_points,
+			k_script_decrease_max_spell_points,
+			k_script_decrease_morale,
+			k_script_decrease_population,
+			k_script_decrease_speed,
+			k_script_give_artifacts,
+			k_script_give_creatures,
+			k_script_give_materials,
+			k_script_give_skill,
+			k_script_give_spell,
+			k_script_increase_cur_movement,
+			k_script_increase_cur_spell_points,
+			k_script_increase_damage,
+			k_script_increase_experience,
+			k_script_increase_experience_level,
+			k_script_increase_luck,
+			k_script_increase_max_hit_points,
+			k_script_increase_max_spell_points,
+			k_script_increase_morale,
+			k_script_increase_population,
+			k_script_increase_skill,
+			k_script_increase_speed,
+			k_script_no_op,
+			k_script_take_artifacts,
+			k_script_take_creatures,
+			k_script_take_materials,
+		};
+		static t_action_set allowed;
+		static bool initialized = false;
+
+		if (!initialized)
+		{
+			for (int i = 0; i < sizeof(types) / sizeof(types[0]); ++i)
+				allowed.set(types[i]);
+			initialized = true;
+		}
+		return allowed;
+	}
 
 	VA(0x0049d7e0, 0x73)
 	std::auto_ptr<t_editor_script_action> t_display_text_dialog::get_action() const
@@ -3341,10 +3347,7 @@ namespace
 		class t_create_failure : public std::exception
 		{
 		public:
-			virtual char const* what() const
-			{
-				return "";
-			}
+			virtual char const* what() const;
 		};
 
 		t_action_pane(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
@@ -3374,6 +3377,11 @@ namespace
 		t_owned_ptr<t_action_dialog>       m_dialog;
 		CComboBox                          m_type_box;
 	}; // SIZE(t_action_pane, 0xb8)
+
+	char const* t_action_pane::t_create_failure::what() const
+	{
+		return "";
+	}
 
 	BEGIN_MESSAGE_MAP(t_action_pane, CDialog)
 		ON_CBN_SELCHANGE(IDC_ACTION_TYPE, on_type_changed)
@@ -3468,11 +3476,7 @@ namespace
 		                       t_owned_ptr<t_editor_script_action>& action, t_script_action_type type, t_action_set const& allowed);
 
 	protected:
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			if (pDX->m_bSaveAndValidate && !m_pane->UpdateData())
-				pDX->Fail();
-		}
+		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
 		virtual void OnOK();
 
@@ -3505,6 +3509,12 @@ namespace
 	{
 		create_dialog_template(IDD_CREATE_SCRIPT_ACTION, "create_script_action", m_template);
 		InitModalIndirect(m_template.get(), parent);
+	}
+
+	void t_create_action_dialog::DoDataExchange(CDataExchange* pDX)
+	{
+		if (pDX->m_bSaveAndValidate && !m_pane->UpdateData())
+			pDX->Fail();
 	}
 
 	VA(0x004a2200, 0xf0)

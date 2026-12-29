@@ -101,7 +101,7 @@ namespace
 		if (hero_class == k_random_hero_class)
 			description = k_hero_str;
 		else
-			get_class_description(hero_class).swap(description);
+			get_class_name(hero_class).swap(description);
 
 		t_gender gender = hero.get_gender();
 

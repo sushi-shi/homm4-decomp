@@ -35,10 +35,7 @@ namespace
 		class t_create_failure : public std::exception
 		{
 		public:
-			virtual char const* what() const
-			{
-				return "";
-			}
+			virtual char const* what() const;
 		};
 
 	protected:
@@ -47,6 +44,11 @@ namespace
 	private:
 		t_dialog_template m_template;
 	}; // SIZE(t_expression_dialog_base, 0x60)
+
+	char const* t_expression_dialog_base::t_create_failure::what() const
+	{
+		return "";
+	}
 
 	VA(0x004b5740, 0x104)
 	void t_expression_dialog_base::create(UINT id, char const* table, CWnd* parent)
@@ -2270,11 +2272,13 @@ namespace
 	class t_expression_pane_create_failure : public std::exception
 	{
 	public:
-		virtual char const* what() const
-		{
-			return "";
-		}
+		virtual char const* what() const;
 	};
+
+	char const* t_expression_pane_create_failure::what() const
+	{
+		return "";
+	}
 
 	template <class t_expression>
 	class t_expression_pane : public t_script_expression_pane<t_expression>

@@ -62,6 +62,11 @@ namespace
 	int const k_ellipsis_size = sizeof("...") - 1;
 }
 
+char const* t_failed_to_read_script_action::what() const
+{
+	return "";
+}
+
 VA(0x005993a0, 0x194)
 std::string indent_text(std::string const& text, int indent)
 {

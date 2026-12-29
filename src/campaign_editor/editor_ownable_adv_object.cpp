@@ -13,6 +13,11 @@ void t_editor_ownable_adv_object::set_owner(t_player_color owner)
 	m_owner = owner;
 }
 
+bool t_editor_abstract_playable_adv_object::is_playable() const
+{
+	return true;
+}
+
 VA(0x00580480, 0x24)
 t_editor_playable_adv_object::~t_editor_playable_adv_object()
 {

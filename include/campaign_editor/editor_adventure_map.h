@@ -188,14 +188,8 @@ public:
 	virtual int                                     get_prev_object_id(int object_id) const;
 	t_object_id_set const&                          get_recorded_obstacles() const;
 	t_spell_ai_importance_map const&                get_scroll_ai_importance_map() const;
-	virtual t_shroud_transition_map*                get_shroud_transition_map_ptr(int team)
-	{
-		return NULL;
-	}
-	virtual t_shroud_transition_map const* get_shroud_transition_map_ptr(int team) const
-	{
-		return NULL;
-	}
+	virtual t_shroud_transition_map*                get_shroud_transition_map_ptr(int team);
+	virtual t_shroud_transition_map const* get_shroud_transition_map_ptr(int team) const;
 	t_editor_team_list const&                               get_teams() const;
 	virtual t_abstract_adventure_tile const&                get_tile(t_level_map_point_2d point) const;
 	virtual t_abstract_adventure_tile&                      get_tile(t_level_map_point_2d point);

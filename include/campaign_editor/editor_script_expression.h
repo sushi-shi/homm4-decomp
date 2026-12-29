@@ -30,8 +30,14 @@ public:
 	virtual std::string                                       get_description() const = 0;
 	virtual t_script_numeric_expression_type                  get_type() const = 0;
 	virtual bool                                              has_text() const;
-	virtual bool                                              is_additive() const;
-	virtual bool                                              is_multiplicative() const;
+	virtual bool                                              is_additive() const
+	{
+		return false;
+	}
+	virtual bool                                              is_multiplicative() const
+	{
+		return false;
+	}
 	virtual void                                              import_text(std::istream& stream);
 
 	// The keyword of an expression in front of what belongs to it. Both stand in
@@ -59,7 +65,10 @@ public:
 	virtual t_script_boolean_expression_type                  get_type() const = 0;
 	virtual bool                                              has_text() const;
 	virtual void                                              import_text(std::istream& stream);
-	virtual bool                                              is_binary_logical() const;
+	virtual bool                                              is_binary_logical() const
+	{
+		return false;
+	}
 
 	static std::auto_ptr<t_editor_script_boolean_expression> read(std::streambuf& stream, int version);
 	bool                                                     write(std::streambuf& stream) const;

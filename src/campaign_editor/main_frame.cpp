@@ -266,6 +266,10 @@ inline void t_main_frame::remove_second_expansion_buttons()
 	}
 }
 
+void t_main_frame::PostNcDestroy()
+{
+}
+
 VA(0x005cc480, 0x3b0)
 int t_main_frame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {

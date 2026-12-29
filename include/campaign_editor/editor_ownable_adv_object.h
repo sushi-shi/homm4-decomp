@@ -44,10 +44,7 @@ public:
 	virtual t_editor_adv_object&       get_object() = 0;
 	virtual t_editor_adv_object const& get_object() const = 0;
 	virtual t_player_color             get_owner() const = 0;
-	virtual bool                       is_playable() const
-	{
-		return true;
-	}
+	virtual bool                       is_playable() const;
 	virtual void set_owner(t_player_color owner) = 0;
 
 protected:

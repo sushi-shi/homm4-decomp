@@ -1460,7 +1460,7 @@ namespace
 
 	// The tools that show a square of tiles at the mouse.
 	VA(0x005e7430, 0x4d)
-	t_mode_set const& get_brush_modes()
+	inline t_mode_set const& get_brush_modes()
 	{
 		static t_mode_set modes;
 		static bool       is_initialized = false;

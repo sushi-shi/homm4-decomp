@@ -932,6 +932,10 @@ BOOL t_campaign_view::PreCreateWindow(CREATESTRUCT& cs)
 	return result;
 }
 
+void t_campaign_view::PostNcDestroy()
+{
+}
+
 VA(0x004914a0, 0x22)
 void t_campaign_view::OnSize(UINT nType, int cx, int cy)
 {

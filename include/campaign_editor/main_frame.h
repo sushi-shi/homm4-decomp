@@ -120,9 +120,7 @@ public:
 protected:
 	virtual BOOL PreCreateWindow(CREATESTRUCT& cs);
 	// t_campaign_editor_app owns this window. CFrameWnd would delete it when the handle goes away.
-	virtual void PostNcDestroy()
-	{
-	}
+	virtual void PostNcDestroy();
 
 	afx_msg int     OnCreate(LPCREATESTRUCT lpCreateStruct);
 	afx_msg void    OnDestroy();

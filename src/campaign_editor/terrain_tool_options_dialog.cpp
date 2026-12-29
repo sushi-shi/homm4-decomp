@@ -326,6 +326,14 @@ void t_terrain_tool_options_dialog::on_type_selected()
 	m_impl->on_type_selected();
 }
 
+void t_terrain_tool_options_dialog::OnOK()
+{
+}
+
+void t_terrain_tool_options_dialog::OnCancel()
+{
+}
+
 void t_terrain_tool_options_dialog::OnDestroy()
 {
 	m_impl->on_destroy();
@@ -459,6 +467,14 @@ void t_road_tool_options_dialog::on_type_selected()
 	m_impl->on_type_selected();
 }
 
+void t_road_tool_options_dialog::OnOK()
+{
+}
+
+void t_road_tool_options_dialog::OnCancel()
+{
+}
+
 VA(0x00640b40, 0xc)
 void t_road_tool_options_dialog::OnDestroy()
 {
@@ -588,6 +604,14 @@ VA(0x00641060, 0x3a)
 void t_rock_terrain_tool_options_dialog::on_type_selected()
 {
 	m_impl->on_type_selected();
+}
+
+void t_rock_terrain_tool_options_dialog::OnOK()
+{
+}
+
+void t_rock_terrain_tool_options_dialog::OnCancel()
+{
 }
 
 void t_rock_terrain_tool_options_dialog::OnDestroy()

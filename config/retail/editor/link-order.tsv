@@ -137,7 +137,7 @@ edit_shrine	0x131ec0	-	class
 edit_sign	0x132cf0	-	class
 edit_town	0x133190	-	class
 editor_abstract_scriptable_army	0x13a2e0	-	ours
-editor_abstract_scriptable_hero	0x13c260	-	ours
+editor_abstract_scriptable_hero	0x13caf0	-	ours
 editor_adv_actor	0x13dea0	-	ours
 editor_adv_artifact	0x13e330	-	ours
 editor_adv_object	0x13e950	-	ours

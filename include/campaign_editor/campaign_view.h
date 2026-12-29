@@ -59,9 +59,7 @@ public:
 protected:
 	virtual BOOL PreCreateWindow(CREATESTRUCT& cs);
 	// t_child_frame owns this window. CView would delete it when the handle goes away.
-	virtual void PostNcDestroy()
-	{
-	}
+	virtual void PostNcDestroy();
 
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 	virtual BOOL OnCmdMsg(UINT nID, int nCode, void* pExtra, AFX_CMDHANDLERINFO* pHandlerInfo);

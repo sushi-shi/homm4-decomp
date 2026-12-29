@@ -18,10 +18,7 @@
 class t_failed_to_read_expression : public std::exception
 {
 public:
-	virtual char const* what() const
-	{
-		return "";
-	}
+	virtual char const* what() const;
 };
 
 template <class t_subexpression>
@@ -341,10 +338,7 @@ public:
 	}
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		return write_string16(stream, m_name);
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 
 private:
 	std::string m_name;
@@ -582,10 +576,7 @@ public:
 	}
 
 protected:
-	virtual bool write_data(std::streambuf& stream) const
-	{
-		return write_string16(stream, m_name);
-	}
+	virtual bool write_data(std::streambuf& stream) const;
 
 private:
 	std::string m_name;

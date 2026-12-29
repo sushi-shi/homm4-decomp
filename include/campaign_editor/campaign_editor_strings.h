@@ -2,10 +2,10 @@
 //
 // Evidence: without a precompiled header VC6 orders the variables by a number derived from the
 // name (docs/matching/README.md, What .bss says). 396 of 417 names fit that order, against one by
-// chance. 303 use k_<key>, 56 add _str and 12 add _fmt_str. The 14 slots use k_artifact_slot_<slot>_str.
-// Another 11 start with the part after the dot, as in k_edit_carryin_title or k_context_menu_delete_str.
+// chance. 303 use k_<key>, 56 add _str and 12 add _fmt_str. 14 use k_artifact_slot_<slot>_str.
+// 11 start with the part after the dot, as in k_edit_carryin_title or k_context_menu_delete_str.
 //
-// The 21 names below follow the same patterns but fall out of order. Their spellings are provisional.
+// The 21 names below follow these patterns but fall out of order. Their spellings are provisional.
 //
 //   k_edit_artifact_title_str, k_campaign_error_max_less_than_choices_str
 //   k_campaign_error_no_choice_text_str, k_campaign_error_no_carryin_names_str

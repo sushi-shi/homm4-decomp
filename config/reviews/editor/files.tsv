@@ -356,7 +356,7 @@ src/campaign_editor/editor_obelisk_reward.cpp	4	0		f2c2d4c81a6a343b13d47a01bd606
 include/campaign_editor/editor_team_list.h	1	0		df17457c6dc4a89f9bc8cd5abd6c1a37ec66bf11e50367eb0a593a6d222af031
 src/campaign_editor/editor_team_list.cpp	3	0	Verify the bit set stream extraction against another reader retaining the constructor call.	c5ffc880d59c5ab7cfa93c012d0837ca7c81ba7d8483075ea74b4d8f51846bad
 include/campaign_editor/editor_scenario_cut_scene_info.h	5	0	Check inequality against another caller of the scene comparison.	c36c6ddabc2b19d3c2f5df295a52b6cfe2df72f0f20978de8408723245584034
-src/campaign_editor/editor_scenario_cut_scene_info.cpp	15	1	Check the table bound against a build retaining the first two name constructors separately.	68738d1ab81756d17378db65386d6d8ef9ef8661371e7f38f367902dc9facf96
+src/campaign_editor/editor_scenario_cut_scene_info.cpp	15	1	Replace the flagged check when another build shows the first two name initializers separately.	029a6e37c54f4588944fca49d4ace7938de9f424f855c8269c7557bec16cb944
 include/campaign_editor/editor_adv_object_type_factory.h	5	0		5f444d8795d680426fe6bc67f68a59a576b4992a00decf40e3ec7b994531302c
 src/campaign_editor/editor_adv_object_type_factory.cpp	18	0		873cfc31be3f5dd97962e3e483bb87fd52bb0ae1dab81177d8e1bf4d7e15ee12
 include/campaign_editor/elevation_tool_options_dialog.h	2	0		0096fa0af7a77cef755e800826b69ca9878bd1ca0263c76e26e07468833af969
@@ -395,5 +395,5 @@ include/campaign_editor/campaign_editor.h	1	0		6c1b3f37504ff7c1b4732fe642f5dc358
 src/campaign_editor/campaign_editor.cpp	26	4	Check the splash CreateEx result in another MFC build.	a0df56ae3e6227e2e4491a294f6bf42e9d4cbea87df1bc92f4cc302172052d21
 include/campaign_editor/stdafx.h	0	0	Verify the AppWizard includes and common string initializer with an earlier editor object list.	2348c96f03c4712d0ef955e78cfb2c84401bfda7d31b445ff39e9d29fd1ab19d
 src/campaign_editor/stdafx.cpp	0	0		93169d8b687a1e249606e7fa3153c17a774585b2d3f82da7b3006e2998044e56
-include/campaign_editor/campaign_editor_strings.h	0	0	Look for native spellings of the 21 text names outside compiler address order.	fea08261c6c12235b46422bacbd2adee0a204b4876dd9a8b8b707d0b3ab26439
+include/campaign_editor/campaign_editor_strings.h	0	0	Look for native spellings of the 21 text names outside compiler address order.	b6142fd409f503a5cc5490beb7a876ff7bd139cd219110c29c8d46a3ed5bcd29
 src/campaign_editor/campaign_editor_strings.cpp	1	0		68a0e28dc51de4068156c4a42ebf8957e66fb8bff42e556d56f3fdbf0c8c70d6

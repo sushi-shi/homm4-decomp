@@ -1270,12 +1270,12 @@ void t_network_setup::store_player_setup()
 			t_player_setup* setup = m_player_setup;
 
 			m_panels[i + 1].get_setup(*setup);
-			for (i = 1; i < k_panel_count; i++)
+			for (int j = 1; j < k_panel_count; j++)
 			{
-				if (m_panels[i].get_network_id() != local_id)
+				if (m_panels[j].get_network_id() != local_id)
 				{
 					setup++;
-					m_panels[i].get_setup(*setup);
+					m_panels[j].get_setup(*setup);
 				}
 			}
 			return;

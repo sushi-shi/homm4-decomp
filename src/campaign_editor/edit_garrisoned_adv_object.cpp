@@ -292,23 +292,30 @@ namespace
 	{
 	public:
 		t_garrisoned_adv_object_properties_sheet(CWnd* parent, t_editor_garrisoned_adv_object& object,
-		                                         t_edit_adv_object_context const& context)
-			: t_garrisoned_adv_object_properties_sheet_base(
-				  parent, object, context, std::auto_ptr<t_garrison_page_base>(new t_garrison_page(object, context)))
-		{
-		}
+		                                         t_edit_adv_object_context const& context);
 	}; // SIZE(t_garrisoned_adv_object_properties_sheet, 0x90)
+
+
+	t_garrisoned_adv_object_properties_sheet::t_garrisoned_adv_object_properties_sheet(
+		CWnd* parent, t_editor_garrisoned_adv_object& object, t_edit_adv_object_context const& context)
+		: t_garrisoned_adv_object_properties_sheet_base(
+			  parent, object, context, std::auto_ptr<t_garrison_page_base>(new t_garrison_page(object, context)))
+	{
+	}
 
 	class t_ownable_garrisoned_adv_object_properties_sheet : public t_garrisoned_adv_object_properties_sheet_base
 	{
 	public:
 		t_ownable_garrisoned_adv_object_properties_sheet(CWnd* parent, t_editor_ownable_garrisoned_adv_object& object,
-		                                                 t_edit_adv_object_context const& context)
-			: t_garrisoned_adv_object_properties_sheet_base(
-				  parent, object, context, std::auto_ptr<t_garrison_page_base>(new t_ownable_garrison_page(object, context)))
-		{
-		}
+		                                                 t_edit_adv_object_context const& context);
 	}; // SIZE(t_ownable_garrisoned_adv_object_properties_sheet, 0x90)
+
+	t_ownable_garrisoned_adv_object_properties_sheet::t_ownable_garrisoned_adv_object_properties_sheet(
+		CWnd* parent, t_editor_ownable_garrisoned_adv_object& object, t_edit_adv_object_context const& context)
+		: t_garrisoned_adv_object_properties_sheet_base(
+			  parent, object, context, std::auto_ptr<t_garrison_page_base>(new t_ownable_garrison_page(object, context)))
+	{
+	}
 }
 
 VA(0x0051b3b0, 0x1bc)

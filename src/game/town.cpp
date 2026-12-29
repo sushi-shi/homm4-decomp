@@ -878,8 +878,8 @@ void t_town::init()
 	m_buildings.set(k_building_prison);
 	m_single_use_id = -1;
 	m_training_grounds_id = -1;
-	m_ai_data_cache.reset(new t_ai_town_data_cache);
-	m_treasury_income = 0;
+	m_ai_town_data_cache.reset(new t_ai_town_data_cache);
+	m_last_treasury_bonus = 0;
 	m_mana_vortex_delay = 0;
 	m_building_delay = 0;
 }
@@ -1734,7 +1734,7 @@ static t_external_string const k_unfreed_prisoner_separator("town_unfreed_prison
 VA(0x00897790, 0x8c5)
 void t_town::free_prisoners()
 {
-	if (m_prisoners.size() == 0)
+	if (m_prisoner_list.size() == 0)
 		return;
 	if (get_owner_number() < 0)
 		return;
@@ -1756,10 +1756,10 @@ void t_town::free_prisoners()
 
 	armies.reset(get_adjacent_armies());
 	army_count = armies->size();
-	i = m_prisoners.size();
+	i = m_prisoner_list.size();
 	while (i--)
 	{
-		int       player_number = m_prisoners[i].player_number;
+		int       player_number = m_prisoner_list[i].player_number;
 		t_player& player = get_map()->get_player(player_number);
 
 		int player_team = player.get_team();
@@ -1771,7 +1771,7 @@ void t_town::free_prisoners()
 
 		if (player.is_eliminated())
 			player_number = get_owner_number();
-		hero = m_prisoners[i].hero;
+		hero = m_prisoner_list[i].hero;
 		if (get_owner_number() == player_number && can_add_hero())
 		{
 			add(hero, -1);
@@ -1811,7 +1811,7 @@ void t_town::free_prisoners()
 		{
 			freed_message.add_hero(hero);
 			hero->set_imprisoned(false);
-			m_prisoners.erase(m_prisoners.begin() + i);
+			m_prisoner_list.erase(m_prisoner_list.begin() + i);
 			some_freed = true;
 		}
 		else
@@ -2081,10 +2081,10 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		                         format_string(format, double(grail_growth) / k_population_scale), "%Building", building_name);
 	}
 
-	double number = double(total_growth) / k_population_scale;
+	double growth = double(total_growth) / k_population_scale;
 
-	label = replace_keywords(k_text_icon_label, "%growth", format_string(format, number), "%creatures",
-	                         number > 1.0 ? creature_traits.plural_name : creature_traits.name);
+	label = replace_keywords(k_text_icon_label, "%growth", format_string(format, growth), "%creatures",
+	                         growth > 1.0 ? creature_traits.plural_name : creature_traits.name);
 
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(window);
 
@@ -2147,7 +2147,7 @@ void t_town::preprocess_new_day()
 			float income = gold * k_daily_interest;
 
 			income += 0.5;
-			m_treasury_income = income;
+			m_last_treasury_bonus = income;
 		}
 	}
 }
@@ -2374,7 +2374,7 @@ void t_town::process_new_day()
 	}
 	get_owner()->gain(k_gold, get_gold_production());
 	if (has(k_building_treasury))
-		get_owner()->fractional_gain(k_gold, m_treasury_income);
+		get_owner()->fractional_gain(k_gold, m_last_treasury_bonus);
 }
 
 VA(0x0089a2b0, 0x37)
@@ -2535,7 +2535,7 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 
 	m_temp_read_from_map_data->allowed_skills &= possible_skills;
 	m_temp_read_from_map_data->required_skills &= possible_skills;
-	m_treasury_income = 0;
+	m_last_treasury_bonus = 0;
 	m_mana_vortex_delay = 0;
 	visit_town(this);
 	return true;
@@ -2550,9 +2550,9 @@ bool t_town::preplacement(t_adventure_map& map, int pass)
 	{
 		if (m_name_is_custom)
 			map.add_mapped_name(get_name(), this);
-		for (i = 0; i < m_prisoners.size(); i++)
+		for (i = 0; i < m_prisoner_list.size(); i++)
 		{
-			t_counted_ptr<t_hero> hero = m_prisoners[i].hero;
+			t_counted_ptr<t_hero> hero = m_prisoner_list[i].hero;
 
 			if (hero->was_named_by_map())
 				map.add_mapped_name(hero->get_name(false), hero);
@@ -2573,7 +2573,7 @@ void t_town::set_owner(int player_number)
 
 	if (map != NULL && map->get_current_player().is_local())
 		process_timed_events(*get_map(), false);
-	m_treasury_income = 0;
+	m_last_treasury_bonus = 0;
 }
 
 VA(0x0089acb0, 0x73)
@@ -2669,14 +2669,14 @@ VA(0x0089b490, 0xfd)
 inline void add_random_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& possible_spells,
                              std::bitset<k_spell_count>& chosen_spells, t_adventure_map& map)
 {
-	int     number = random(possible_spells.count());
+	int     choice = random(possible_spells.count());
 	t_spell spell;
 
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
 		if (!possible_spells[spell])
 			continue;
-		if (number-- == 0)
+		if (choice-- == 0)
 			break;
 	}
 	add_spell(spell, spells, chosen_spells, map);
@@ -2893,17 +2893,17 @@ void t_town::setup_school_skills(t_skill_set allowed_skills, t_skill_set require
 		else
 			skills = &possible_skills;
 
-		unsigned int number = random(skills->count());
+		unsigned int choice = random(skills->count());
 		t_skill_type skill = static_cast<t_skill_type>(0);
 
 		while (!skills->at(skill))
 			enum_incr(skill);
-		while (number != 0)
+		while (choice != 0)
 		{
 			enum_incr(skill);
 			while (!skills->at(skill))
 				enum_incr(skill);
-			number--;
+			choice--;
 		}
 		m_school_skills.push_back(skill);
 		required_skills[skill] = false;
@@ -2941,13 +2941,13 @@ bool t_town::write(std::streambuf& stream) const
 		put(stream, m_single_use_id);
 	if (has(k_building_training_grounds))
 		put(stream, m_training_grounds_id);
-	put<unsigned char>(stream, m_prisoners.size());
-	for (i = 0; i < m_prisoners.size(); i++)
+	put<unsigned char>(stream, m_prisoner_list.size());
+	for (i = 0; i < m_prisoner_list.size(); i++)
 	{
-		put(stream, m_prisoners[i].player_number);
-		m_prisoners[i].hero->write(stream);
+		put(stream, m_prisoner_list[i].player_number);
+		m_prisoner_list[i].hero->write(stream);
 	}
-	put(stream, m_treasury_income);
+	put(stream, m_last_treasury_bonus);
 	put<unsigned char>(stream, m_mana_vortex_delay);
 	put<unsigned char>(stream, m_building_delay);
 	return true;
@@ -3109,12 +3109,12 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	}
 	if (version < k_version_with_prisoners)
 	{
-		m_prisoners.clear();
+		m_prisoner_list.clear();
 	}
 	else
 	{
 		count = get<unsigned char>(stream);
-		m_prisoners.clear();
+		m_prisoner_list.clear();
 		while (count--)
 		{
 			t_town_prisoner prisoner;
@@ -3123,16 +3123,16 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			prisoner.hero = hero;
 			prisoner.player_number = get<int>(stream);
 			prisoner.hero->read(stream);
-			m_prisoners.push_back(prisoner);
+			m_prisoner_list.push_back(prisoner);
 		}
 	}
 	if (version < k_version_with_treasury_income)
 	{
-		m_treasury_income = 0;
+		m_last_treasury_bonus = 0;
 	}
 	else
 	{
-		m_treasury_income = get<unsigned long>(stream);
+		m_last_treasury_bonus = get<unsigned long>(stream);
 	}
 	if (version < k_version_with_mana_vortex_delay)
 	{
@@ -3479,7 +3479,7 @@ VA(0x0089deb0, 0x1a1)
 void t_town::add_prisoner(t_town_prisoner* prisoner)
 {
 	prisoner->hero->set_imprisoned(true);
-	m_prisoners.push_back(*prisoner);
+	m_prisoner_list.push_back(*prisoner);
 }
 
 VA(0x0089e060, 0x133)
@@ -3490,9 +3490,9 @@ void t_town::read_postplacement(t_adventure_map& map)
 	t_abstract_town::read_postplacement(map);
 	if (m_name_is_custom)
 		map.add_mapped_name(get_name(), this);
-	for (i = 0; i < m_prisoners.size(); i++)
+	for (i = 0; i < m_prisoner_list.size(); i++)
 	{
-		t_counted_ptr<t_hero> hero = m_prisoners[i].hero;
+		t_counted_ptr<t_hero> hero = m_prisoner_list[i].hero;
 
 		if (hero->was_named_by_map())
 			map.add_mapped_name(hero->get_name(false), hero);
@@ -3803,7 +3803,7 @@ bool t_town::get_virtual_position(t_adv_map_point& result) const
 VA(0x008a0e00, 0x7)
 t_ai_town_data_cache* t_town::get_ai_town_data_cache() const
 {
-	return m_ai_data_cache.get();
+	return m_ai_town_data_cache.get();
 }
 
 // What a visit of the army is worth: for the owner the defense and the dead heroes that come back
@@ -3844,7 +3844,7 @@ float t_town::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 	}
 	if (has_dead_heroes)
 		value += army.ai_value_including_dead() - army.ai_value();
-	if (m_ai_data_cache->is_threatened() && m_ai_data_cache->get_value_drop() >= 1.0f)
+	if (m_ai_town_data_cache->is_threatened() && m_ai_town_data_cache->get_value_drop() >= 1.0f)
 	{
 		if (owner->get_town_count() == 1)
 			value = k_ai_town_value;

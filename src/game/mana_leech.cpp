@@ -15,7 +15,7 @@
 #include "missile_type.h"
 
 DATA_AT(0x00abe548)
-static t_external_string const k_text_mana_leech("combat_action.mana_leech_ability");
+static t_external_string const k_combat_action_mana_leech_ability("combat_action.mana_leech_ability");
 
 // The enemy with the least resistance, and of these the nearest one.
 static t_combat_creature* find_leech_target(t_battlefield& battlefield, t_combat_creature& creature)
@@ -185,7 +185,7 @@ bool begin_mana_leech(t_battlefield& battlefield)
 		return false;
 
 	t_handler_1<t_combat_creature&> end_handler;
-	t_combat_action_message         message(*creature, k_text_mana_leech, k_combat_action_message_priority_normal);
+	t_combat_action_message         message(*creature, k_combat_action_mana_leech_ability, k_combat_action_message_priority_normal);
 
 	handler = add_2nd_argument(add_3rd_argument(function_3_handler(execute_leech), message), target);
 	end_handler = discard_argument<t_combat_creature&>(bound_handler(battlefield, &t_battlefield::update_state));

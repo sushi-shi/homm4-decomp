@@ -57,13 +57,9 @@ namespace
 		{
 			m_location = location;
 		}
-		void set_keeps_artifacts(bool value)
+		void set_keeps_artifacts(bool keeps_artifacts)
 		{
-			m_keeps_artifacts = value;
-		}
-		bool was_cursor_visible() const
-		{
-			return m_was_cursor_visible;
+			m_keeps_artifacts = keeps_artifacts;
 		}
 
 	private:

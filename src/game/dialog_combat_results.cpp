@@ -29,7 +29,7 @@ namespace
 {
 enum t_combat_cinematic_result
 {
-	k_cinematic_unused,
+	k_cinematic_unused, // Dead in retail (never used): its row has the film of a captured town once more
 	k_cinematic_lose_battle,
 	k_cinematic_capture_town,
 	k_cinematic_surrender,

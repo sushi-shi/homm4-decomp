@@ -57,7 +57,8 @@ public:
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 
 	void add_termination_listener(t_combat_termination_listener* listener);
-	bool declined_retreat() const // the name is a guess, like the next one
+	// Whether the player at the other computer has answered that the army does not retreat.
+	bool declined_retreat() const
 	{
 		return m_declined_retreat;
 	}
@@ -97,27 +98,29 @@ public:
 	t_battlefield_terrain_map* get_terrain_map();
 	bool                       is_network_game() const
 	{
-		return m_is_network_game;
+		return m_is_networked_combat;
 	}
-	// Whether the side is played on this computer. The name is a guess.
+	// Whether the side is played on this computer.
 	bool is_local(bool defender) const
 	{
-		return defender ? m_is_defender || !m_is_network_game : !m_is_defender;
+		return defender ? m_is_remote_combat || !m_is_networked_combat : !m_is_remote_combat;
 	}
-	bool is_defender() const
+	// Whether the adventure map of the combat is at the computer of the attacker. Then the player
+	// here is the defender.
+	bool is_remote_combat() const
 	{
-		return m_is_defender;
+		return m_is_remote_combat;
 	}
-	// Whether the side is played on another computer. The name is a guess.
+	// Whether the side is played on another computer.
 	bool is_remote(bool defender) const
 	{
 		if (defender)
-			return !m_is_defender && m_is_network_game;
-		return m_is_defender;
+			return !m_is_remote_combat && m_is_networked_combat;
+		return m_is_remote_combat;
 	}
 	void load_game();
 	// For a summoned creature that found no room: the other computer leaves out a number for
-	// creatures too, so that both go on with the same ones. Our name, after the message.
+	// creatures too, so that both go on with the same ones.
 	void net_send_skip_creature_id();
 	bool net_request_surrender(); // true if the other player accepts
 	void net_send_retreat();
@@ -186,14 +189,14 @@ private:
 	void update_status_icons();
 	void wait_click(t_button* button);
 
-	t_displayer_list                         m_displayers; // that want m_message to be shown
-	t_combat_action_message                  m_message;
+	t_displayer_list                         m_action_displayers; // that want m_action_message to be shown
+	t_combat_action_message                  m_action_message;
 	t_text_window*                           m_action_text;
-	t_spell_icon_window*                     m_spell_icons[k_spell_icon_count];
+	t_spell_icon_window*                     m_active_spell_icons[k_spell_icon_count];
 	t_toggle_button*                         m_auto_combat_button;
 	t_counted_ptr<t_battlefield>             m_battlefield;
 	t_battlefield_window*                    m_battlefield_window;
-	t_cached_ptr<t_bitmap_group>             m_layout;
+	t_cached_ptr<t_bitmap_group>             m_bitmaps;
 	t_button*                                m_cancel_spell_button;
 	t_button*                                m_cast_spell_button;
 	t_counted_ptr<t_chat_window>             m_chat_window;
@@ -205,12 +208,12 @@ private:
 	bool                                     m_declined_retreat;
 	t_bitmap_layer_window*                   m_health_icon;
 	t_text_window*                           m_health_text;
-	bool                                     m_is_network_game;
-	bool                                     m_is_defender; // the player of this computer, in a network game
+	bool                                     m_is_networked_combat; // against a human at another computer
+	bool                                     m_is_remote_combat;
 	bool                                     m_is_message_processor;
 	t_counted_ptr<t_army>                    m_new_army;
 	t_button*                                m_options_button;
-	t_message_list                           m_messages; // that wait until the battlefield is ready
+	t_message_list                           m_pending_messages; // that wait until the battlefield is ready
 	t_counted_const_ptr<t_combat_creature>   m_ready_creature;
 	unsigned long                            m_remote_opponent_player_id;
 	t_combat_result                          m_result;

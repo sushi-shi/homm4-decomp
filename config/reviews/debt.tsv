@@ -412,7 +412,7 @@ bare number:in code	src/game/combat_ai_melee_action.cpp	*turns*[0-9]*	What the c
 bare number:in code	src/game/combat_ai_melee_action.cpp	m_attack_angle.path_cost = creature.get_combat_movement() * 10;	The ten turns of the target that it cannot reach.
 bare number:in code	src/game/*	*(angle.angle + 180) % 360;	The opposite angle, in degrees.
 bare number:in code	src/game/combat_area_shader.cpp	set_alpha(*battlefield, 5);	The opacity of the shader.
-bare number:in code	src/game/combat_context_coliseum.cpp	m_defenders->add(*	The place in the army.
+bare number:in code	src/game/combat_context_coliseum.cpp	m_defending_army->add(*	The place in the army.
 bare number:in code	src/game/combat_creature.cpp	m_block_chance = 30;	A percentage.
 bare number:in code	src/game/*	speed += 3;	What the spell in the line above gives.
 bare number:in code	src/game/*	luck += 5;	What the spell in the line above gives.
@@ -472,7 +472,7 @@ bare number:in code	src/game/creature_stack.cpp	result = 4;	What the damage of a
 bare number:in code	include/game/adv_object_model.h	m_right_edges_blocked(4, false)*	The four corners and edges of an object of one cell.
 bare number:in code	src/game/stoning_animation.cpp	saturation -= 16;	How much color each step takes.
 bare number:in code	src/game/simulated_combat.cpp	set_enchantment(spell, *	A percentage.
-bare number:in code	src/game/simulated_combat.cpp	other->set_first_casualty_time(100);	More turns than a fight has: this one lost nobody.
+bare number:in code	src/game/simulated_combat.cpp	creature->set_first_casualty_time(100);	More turns than a fight has: this one lost nobody.
 bare number:in code	src/game/sound.cpp	if (volume >= 100)	A percentage.
 bare number:in code	src/game/adv_abandoned_mine.cpp	income = *	What a mine of the material counts for in the income of the map.
 bare number:in code	src/game/adv_blacksmith.cpp	result.reserve(22);	About so many artifacts are found.
@@ -694,3 +694,7 @@ enum kept as int:assignment	src/game/image_sequence.cpp	m_sequence_type = k_sequ
 placeholder	include/game/adventure_path.h	*k_army_path_unknown_*	No place of the game gives it or asks for it; only the numbers of the others show that it was there.
 placeholder	include/game/combat_context.h	*k_combat_context_unknown_2*	Only the reader of a saved combat knows the number, and refuses it.
 placeholder	include/game/path_search_type.h	*k_path_search_unknown_*	The head of the file says who sets it and what was tried.
+enum kept as int:local	src/game/ai_combat_data_cache.cpp	*new_action/shape:*	The index of an array. The debug build has as many calls as this one, and enum_incr would be one more.
+enum kept as int:local	src/game/combat_window.cpp	*get_terrain/terrain_count:*	A count. The debug build has an int constant there, seven bytes of code.
+enum kept as int:local	src/game/combat_window.cpp	*set_cursor_mode/i:*	The index of the buttons. The debug build has the same length and the same calls, and enum_incr would be one more.
+enum kept as int:local	src/game/network_combat.cpp	*receive_combat_start/place:*	The code: with the enumeration the function is 98.30.

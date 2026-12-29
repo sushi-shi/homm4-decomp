@@ -64,7 +64,7 @@ public:
 
 private:
 	bool                           m_result;
-	t_battlefield&                 m_battlefield;
+	t_battlefield&                 m_battlefield; // Dead in retail (never read)
 	t_counted_ptr<t_combat_window> m_window;
 	bool                           m_done;
 	unsigned long                  m_player_id;
@@ -150,7 +150,7 @@ VA(0x005dfc30, 0x125)
 t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell,
                                                                      bool never_use, double weight)
 	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_battlefield_id(),
-                                  k_combat_random_ai_spell),
+	                              k_combat_random_ai_spell),
 	  m_spell(spell), m_unknown_28(std::numeric_limits<double>::quiet_NaN())
 {
 }
@@ -159,7 +159,7 @@ VA(0x005dfe00, 0x122)
 t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell,
                                                                      bool never_use, double weight, double unknown)
 	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_battlefield_id(),
-                                  k_combat_random_ai_spell),
+	                              k_combat_random_ai_spell),
 	  m_spell(spell), m_unknown_28(unknown)
 {
 }
@@ -556,7 +556,7 @@ static t_external_string const k_text_suggest_retreat("suggest_retreat.misc");
 DATA_AT(0x00aa6a70)
 static t_external_string const k_text_request_surrender("request_surrender.misc");
 DATA_AT(0x00aa6a58)
-static t_external_string const k_text_forced_surrender("forced_surrender.combat");
+static t_external_string const k_forced_surrender("forced_surrender.combat");
 
 // Asks the player of the other side whether the computer player may surrender.
 VA(0x005e1cb0, 0x3ab)
@@ -575,7 +575,7 @@ bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forc
 	{
 		replacer.add_hero(hero);
 		replacer.add_skill(skill);
-		text = replacer(k_text_forced_surrender);
+		text = replacer(k_forced_surrender);
 		ok_dialog(text);
 		return true;
 	}

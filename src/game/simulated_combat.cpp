@@ -412,8 +412,8 @@ t_simulated_combat::t_simulated_combat(t_creature_array& attacker, t_player* att
 
 		m_grail_data[i].reset(new t_cached_grail_data_source(grail_data));
 	}
-	m_casts_spells[0] = true;
-	m_casts_spells[1] = true;
+	m_spellcasting_enabled[0] = true;
+	m_spellcasting_enabled[1] = true;
 	m_players[0] = attacking_player;
 	m_players[1] = defending_player;
 	// Luck: each side fights with 85 to 115 percent of its strength.
@@ -445,8 +445,8 @@ t_simulated_combat::t_simulated_combat(t_creature_array** armies, t_player** pla
 	m_grail_data[1].reset(new t_cached_grail_data_source(defender_grail_data));
 	m_magic_dampener[0] = attacker_magic_dampener;
 	m_magic_dampener[1] = defender_magic_dampener;
-	m_casts_spells[0] = true;
-	m_casts_spells[1] = true;
+	m_spellcasting_enabled[0] = true;
+	m_spellcasting_enabled[1] = true;
 	m_keeps_artifacts = false;
 	for (i = 0; i < 2; i++)
 	{
@@ -654,7 +654,7 @@ bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 	t_simulated_combat_creature* spell_target = NULL;
 	t_simulated_combat_creature* second_target = NULL;
 
-	if (m_casts_spells[creature.get_controller()])
+	if (m_spellcasting_enabled[creature.get_controller()])
 	{
 		if (damage < choose_spell(creature, spell, spell_target, second_target))
 		{
@@ -1064,7 +1064,7 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 VA(0x008484b0, 0x1a6)
 void t_simulated_combat::initialize()
 {
-	t_simulated_combat_creature_list::iterator creature;
+	t_simulated_combat_creature_list::iterator iterator;
 	int                                        i;
 	t_town_image_level                         level;
 	bool                                       defender;
@@ -1077,13 +1077,13 @@ void t_simulated_combat::initialize()
 		m_offense[i] = 1.0;
 		m_defense[i] = 1.0;
 	}
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
+	for (iterator = m_creatures.begin(); iterator != m_creatures.end(); ++iterator)
 	{
-		t_simulated_combat_creature* other = *creature;
-		t_creature_stack*            stack = other->get_creature_stack();
+		t_simulated_combat_creature* creature = *iterator;
+		t_creature_stack*            stack = creature->get_creature_stack();
 
-		defender = other->belongs_to_defender();
-		if (other->casts_spells())
+		defender = creature->belongs_to_defender();
+		if (creature->casts_spells())
 			m_has_casters[defender] = true;
 
 		double offense = stack->get_tactics_offense_bonus(m_at_sea) * 0.01 + 1.0;
@@ -1099,16 +1099,16 @@ void t_simulated_combat::initialize()
 	level = m_armies[1]->get_castle_level();
 	m_defense[1] *= k_castle_bonus[level];
 	m_offense[1] *= k_castle_bonus[level];
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
+	for (iterator = m_creatures.begin(); iterator != m_creatures.end(); ++iterator)
 	{
-		t_simulated_combat_creature* other = *creature;
+		t_simulated_combat_creature* creature = *iterator;
 
 		// Heroes have no creature type: walls and Tactics help the creatures alone.
-		if (other->get_creature_type() == k_creature_none)
+		if (creature->get_creature_type() == k_creature_none)
 			continue;
-		defender = other->belongs_to_defender();
-		other->set_offense(m_offense[defender]);
-		other->set_defense(m_defense[defender]);
+		defender = creature->belongs_to_defender();
+		creature->set_offense(m_offense[defender]);
+		creature->set_defense(m_defense[defender]);
 	}
 }
 
@@ -1116,7 +1116,7 @@ VA(0x00848660, 0x105)
 void t_simulated_combat::run()
 {
 	bool                                       last_defender = true;
-	t_simulated_combat_creature_list::iterator creature;
+	t_simulated_combat_creature_list::iterator iterator;
 	t_simulated_combat_creature*               next;
 
 	initialize();
@@ -1125,8 +1125,8 @@ void t_simulated_combat::run()
 		next = select_next_creature(last_defender);
 		if (next == NULL)
 		{
-			for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
-				creature->get()->process_new_turn();
+			for (iterator = m_creatures.begin(); iterator != m_creatures.end(); ++iterator)
+				iterator->get()->process_new_turn();
 			next = select_next_creature(last_defender);
 			if (next == NULL)
 				break;
@@ -1139,18 +1139,18 @@ void t_simulated_combat::run()
 	bool defender_lives = false;
 
 	// Who still stands outlives the combat. A first casualty in turn 100 stands for none.
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
+	for (iterator = m_creatures.begin(); iterator != m_creatures.end(); iterator++)
 	{
-		t_simulated_combat_creature* other = *creature;
+		t_simulated_combat_creature* creature = *iterator;
 
-		if (other->get_number() <= 0)
+		if (creature->get_number() <= 0)
 			continue;
-		if (other->get_first_casualty_time() < 0)
-			other->set_first_casualty_time(100);
-		other->set_lifespan(m_turns + 1);
-		if (other->is_summoned())
+		if (creature->get_first_casualty_time() < 0)
+			creature->set_first_casualty_time(100);
+		creature->set_lifespan(m_turns + 1);
+		if (creature->is_summoned())
 			continue;
-		if (other->belongs_to_defender())
+		if (creature->belongs_to_defender())
 			defender_lives = true;
 		else
 			attacker_lives = true;
@@ -1199,7 +1199,7 @@ void t_simulated_combat::set_keeps_artifacts(bool keeps_artifacts)
 VA(0x008488e0, 0x102)
 void t_simulated_combat::record_results(t_adventure_frame* frame)
 {
-	t_simulated_combat_creature_list::iterator creature;
+	t_simulated_combat_creature_list::iterator iterator;
 	int                                        i;
 
 	// Without a human no hero dies, unless both sides lose everything: the fallen ones get one hit
@@ -1207,23 +1207,23 @@ void t_simulated_combat::record_results(t_adventure_frame* frame)
 	if ((m_players[0] == NULL || m_players[0]->is_computer()) && (m_players[1] == NULL || m_players[1]->is_computer())
 	    && m_result != k_combat_result_both_lost)
 	{
-		for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
+		for (iterator = m_creatures.begin(); iterator != m_creatures.end(); iterator++)
 		{
-			t_simulated_combat_creature* other = *creature;
+			t_simulated_combat_creature* creature = *iterator;
 
-			if (other->get_hero() == NULL)
+			if (creature->get_hero() == NULL)
 				continue;
-			other->resurrect(1);
+			creature->resurrect(1);
 		}
 	}
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
+	for (iterator = m_creatures.begin(); iterator != m_creatures.end(); iterator++)
 	{
-		t_simulated_combat_creature* other = *creature;
+		t_simulated_combat_creature* creature = *iterator;
 
 		if (!m_keeps_artifacts)
-			other->redistribute_artifacts(m_armies, m_artifacts);
-		other->record_losses(m_losses);
-		other->update_original_army(m_armies);
+			creature->redistribute_artifacts(m_armies, m_artifacts);
+		creature->record_losses(m_losses);
+		creature->update_original_army(m_armies);
 	}
 	for (i = 0; i < 2; i++)
 	{
@@ -1255,20 +1255,20 @@ void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* a
 VA(0x00848a80, 0x76)
 t_simulated_combat_creature* t_simulated_combat::select_next_creature(bool last_defender)
 {
-	t_simulated_combat_creature_list::iterator creature;
+	t_simulated_combat_creature_list::iterator iterator;
 	t_simulated_combat_creature*               best = NULL;
 	int                                        best_speed;
 
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
+	for (iterator = m_creatures.begin(); iterator != m_creatures.end(); ++iterator)
 	{
-		t_simulated_combat_creature* other = *creature;
+		t_simulated_combat_creature* creature = *iterator;
 
-		if (other->get_number() == 0)
+		if (creature->get_number() == 0)
 			continue;
-		if (other->has_moved())
+		if (creature->has_moved())
 			continue;
 
-		int speed = other->get_speed();
+		int speed = creature->get_speed();
 
 		if (best != NULL)
 		{
@@ -1278,7 +1278,7 @@ t_simulated_combat_creature* t_simulated_combat::select_next_creature(bool last_
 				continue;
 		}
 		best_speed = speed;
-		best = other;
+		best = creature;
 	}
 	return best;
 }
@@ -1286,30 +1286,30 @@ t_simulated_combat_creature* t_simulated_combat::select_next_creature(bool last_
 VA(0x00848b00, 0x3d)
 void t_simulated_combat::set_effectiveness(bool defender, double effectiveness)
 {
-	t_simulated_combat_creature_list::iterator creature;
+	t_simulated_combat_creature_list::iterator iterator;
 
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
+	for (iterator = m_creatures.begin(); iterator != m_creatures.end(); ++iterator)
 	{
-		t_simulated_combat_creature* other = *creature;
+		t_simulated_combat_creature* creature = *iterator;
 
-		if (other->belongs_to_defender() != defender)
+		if (creature->belongs_to_defender() != defender)
 			continue;
-		other->set_effectiveness(effectiveness);
+		creature->set_effectiveness(effectiveness);
 	}
 }
 
 VA(0x00848b40, 0x48)
 void t_simulated_combat::update_attacking_force()
 {
-	t_simulated_combat_creature_list::iterator creature;
+	t_simulated_combat_creature_list::iterator iterator;
 	int                                        i;
 
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
+	for (iterator = m_creatures.begin(); iterator != m_creatures.end(); iterator++)
 	{
-		t_simulated_combat_creature* other = *creature;
+		t_simulated_combat_creature* creature = *iterator;
 
-		if (!other->belongs_to_defender())
-			other->update_original_army(m_armies);
+		if (!creature->belongs_to_defender())
+			creature->update_original_army(m_armies);
 	}
 	for (i = 0; i < 2; i++)
 	{
@@ -1330,28 +1330,28 @@ float t_simulated_combat::query_combat_value() const
 	int                                              attacker_index = 0;
 	int                                              defender_index = 0;
 	t_creature_array                                 losses[2];
-	t_simulated_combat_creature_list::const_iterator creature;
+	t_simulated_combat_creature_list::const_iterator iterator;
 	float                                            result;
 	float                                            aggression;
 
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
+	for (iterator = m_creatures.begin(); iterator != m_creatures.end(); iterator++)
 	{
-		t_simulated_combat_creature const* other = *creature;
+		t_simulated_combat_creature const* creature = *iterator;
 
-		other->record_losses(losses);
-		if (other->get_number() == 0 || other->is_summoned())
+		creature->record_losses(losses);
+		if (creature->get_number() == 0 || creature->is_summoned())
 			continue;
-		if (other->belongs_to_defender())
+		if (creature->belongs_to_defender())
 		{
 			if (defender_index > t_creature_array::k_size - 1)
 			{
 				assert(false);
 				continue;
 			}
-			if (other->get_hero() != NULL)
-				defender.add(other->get_creature_stack(), defender_index++);
+			if (creature->get_hero() != NULL)
+				defender.add(creature->get_creature_stack(), defender_index++);
 			else
-				defender.add(other->get_creature_type(), other->get_number(), defender_index++);
+				defender.add(creature->get_creature_type(), creature->get_number(), defender_index++);
 		}
 		else
 		{
@@ -1360,10 +1360,10 @@ float t_simulated_combat::query_combat_value() const
 				assert(false);
 				continue;
 			}
-			if (other->get_hero() != NULL)
-				attacker.add(other->get_creature_stack(), attacker_index++);
+			if (creature->get_hero() != NULL)
+				attacker.add(creature->get_creature_stack(), attacker_index++);
 			else
-				attacker.add(other->get_creature_type(), other->get_number(), attacker_index++);
+				attacker.add(creature->get_creature_type(), creature->get_number(), attacker_index++);
 		}
 	}
 	aggression = ai.scale_for_combat_aggression(m_armies[0]->get_owner(), m_armies[1]->get_owner());
@@ -1398,21 +1398,21 @@ float t_simulated_combat::query_value_drop() const
 {
 	t_ai_army                                        survivors(m_armies[0]->get_map(), m_armies[0]->get_owner());
 	int                                              count = 0;
-	t_simulated_combat_creature_list::const_iterator creature;
+	t_simulated_combat_creature_list::const_iterator iterator;
 	float                                            value;
 
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
+	for (iterator = m_creatures.begin(); iterator != m_creatures.end(); iterator++)
 	{
-		t_simulated_combat_creature const* other = *creature;
+		t_simulated_combat_creature const* creature = *iterator;
 
-		if (other->belongs_to(true) || other->get_number() == 0 || other->is_summoned())
+		if (creature->belongs_to(true) || creature->get_number() == 0 || creature->is_summoned())
 			continue;
 		if (count > t_creature_array::k_size - 1)
 			break;
-		if (other->get_hero() != NULL)
-			survivors.add(other->get_creature_stack(), count++);
+		if (creature->get_hero() != NULL)
+			survivors.add(creature->get_creature_stack(), count++);
 		else
-			survivors.add(other->get_creature_type(), other->get_number(), count++);
+			survivors.add(creature->get_creature_type(), creature->get_number(), count++);
 	}
 	value = m_armies[0]->ai_value();
 	if (value == 0.0f)

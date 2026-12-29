@@ -25,7 +25,7 @@ class t_town;
 class t_window;
 struct t_adv_map_point;
 
-// The texts of the booty's dialog. Their names are ours.
+// The texts of the booty's dialog.
 extern t_external_string const k_text_booty_title;
 extern t_external_string const k_text_booty_singular;
 extern t_external_string const k_text_booty_plural;

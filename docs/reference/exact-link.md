@@ -138,7 +138,8 @@ made the sort itself another one, a mark changed the choices of all functions of
 `jmp a` and `jmp b` are equal once LINK has made one function of `a` and `b`. LINK goes through its sorted list twice, and a function
 takes in the later ones that are equal to it at that moment. So in a chain of such functions the order of the list decides how many
 of them become one, and a mark on the copy that stays is not enough. The model of this, [`homm4.build.turns`](../../scripts/homm4/build/turns.py),
-gives the same groups as LINK for all 3,781 functions of the editor that were merged on 29 December 2026.
+gives the same groups as LINK in both programs (29 December 2026): 3,796 functions of the editor and 5,260 of the game were merged.
+It also knows that a function which leads to a static of its object is equal to nothing.
 
 The editor has one case: the destructors of the 72 and 74 classes behind the names of the cut scenes, where each jumps to the ninth
 one behind it. In the original two levels of the pictures became one and eight of the voices, in ours the voices stopped after

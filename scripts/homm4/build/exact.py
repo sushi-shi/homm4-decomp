@@ -386,14 +386,19 @@ def needed(rows: list[tuple], choices: dict[int, tuple[Entry, list[Entry]]], lis
 def in_turn(decided: Decided, fold: list[tuple], listing: Listing) -> list[tuple]:
     """The rows of turn.tsv. `fold`: the rows of fold.tsv, whose functions stand in front of their equals already."""
     ours, marked = {row.unit for row in tables.link_order() if row.lib == "-"}, {(unit, name) for _, unit, name in fold}
-    order = sorted((key for key, entry in decided.functions.items() if listing.place(entry) is not None), key=lambda key: (
-        (entry := decided.functions[key]).length, (entry.unit, entry.name) not in marked, listing.place(entry)))
-    front = turns.first(order, decided.functions,
-                        {key: rva for key, rva in decided.there.items() if "/" not in decided.functions[key].unit and tables.unit_of(rva) in ours},
+    told = {(unit, name): int(rva, 16) for rva, unit, name in decided.checksum}         # LINK reads these checksums
+    # What leads to a static of its object is equal to nothing for LINK: five pairs of the game stand side by side for that reason.
+    functions = {key: entry._replace(own=(*entry.own[:2], told.get((entry.unit, entry.name), entry.own[2]), entry.own[3]), refers=tuple(
+        (offset, scope, name) if scope in ("-", "=") else (offset, *key) for offset, scope, name in entry.refers))
+                 for key, entry in decided.functions.items()}
+    order = sorted((key for key, entry in functions.items() if listing.place(entry) is not None), key=lambda key: (
+        (entry := functions[key]).length, (entry.unit, entry.name) not in marked, listing.place(entry)))
+    front = turns.first(order, functions,
+                        {key: rva for key, rva in decided.there.items() if "/" not in functions[key].unit and tables.unit_of(rva) in ours},
                         {rva: (kept.unit if kept.static else "-", kept.name) for rva, (kept, _) in decided.choices.items()})
     if front is None:
         print("[exact] no order of the equal functions was found that gives the original's groups")
-    return [(f"{decided.there[key]:#x}", decided.functions[key].unit, key[1]) for key in front or ()]
+    return [(f"{decided.there[key]:#x}", functions[key].unit, key[1]) for key in front or ()]
 
 
 def blocks(names: list[str]) -> list[int]:

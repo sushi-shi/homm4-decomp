@@ -83,12 +83,10 @@ public:
 	t_timed_event_list_dialog(UINT id, char const* table_name, CWnd* parent, t_script_context script_context,
 	                          t_edit_script_context_info const& context, t_event_vector& events);
 
-	virtual bool can_drop(t_timed_event_listbox& listbox, int source, int destination);
-	virtual void on_drop(t_timed_event_listbox& listbox, int source, int destination);
-
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();
+	virtual bool can_drop(t_timed_event_listbox& listbox, int source, int destination);
 	virtual void on_event_double_clicked();
 	virtual void on_edit_clicked();
 	virtual void on_new_clicked();
@@ -96,6 +94,7 @@ protected:
 	virtual void on_remove_all_clicked();
 	virtual void on_selection_changed();
 	virtual int  OnVKeyToItem(UINT nKey, CListBox* pListBox, UINT nIndex);
+	virtual void on_drop(t_timed_event_listbox& listbox, int source, int destination);
 
 private:
 	void fill_list();

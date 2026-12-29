@@ -47,14 +47,15 @@ public:
 
 protected:
 	virtual t_editor_ownable_built_in_event& get_event(int index);
-	virtual int get_event_count() const;
+	virtual int                              get_event_count() const;
 
 private:
 	t_editor_ownable_built_in_event* m_events;
 }; // SIZE(t_built_in_event_list_dialog, 0xdc)
 
 template <int t_count>
-t_built_in_event_list_dialog<t_count>::t_built_in_event_list_dialog(t_edit_script_context_info const& context, t_editor_ownable_built_in_event* events)
+t_built_in_event_list_dialog<t_count>::t_built_in_event_list_dialog(t_edit_script_context_info const& context,
+                                                                    t_editor_ownable_built_in_event* events)
 	: t_built_in_event_list_dialog_base(context), m_events(events)
 {
 }

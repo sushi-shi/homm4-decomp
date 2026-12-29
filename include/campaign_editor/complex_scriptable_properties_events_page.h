@@ -41,15 +41,15 @@ public:
 
 protected:
 	virtual t_script_context get_script_context(int index) const;
-	virtual std::string get_event_name(int index) const;
+	virtual std::string      get_event_name(int index) const;
 
 private:
 	t_dialog_template m_template;
 }; // SIZE(t_complex_scriptable_built_in_event_list_dialog, 0xe0)
 
 template <class t_object, int t_count>
-t_complex_scriptable_built_in_event_list_dialog<t_object, t_count>::t_complex_scriptable_built_in_event_list_dialog(CWnd* parent, t_edit_script_context_info const& context,
-                                                t_editor_ownable_built_in_event* events)
+t_complex_scriptable_built_in_event_list_dialog<t_object, t_count>::t_complex_scriptable_built_in_event_list_dialog(
+	CWnd* parent, t_edit_script_context_info const& context, t_editor_ownable_built_in_event* events)
 	: t_built_in_event_list_dialog<t_count>(context, events)
 {
 	typedef t_complex_scriptable_traits<t_object> t_traits;

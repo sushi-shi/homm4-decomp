@@ -59,8 +59,8 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
 - **Advanced Pathfinding is worth no more than Basic in combat.** A step on swamp, snow or sand costs the hero 1.25 with both, and
   one through brush there 1.75, where Advanced should make it 1 and 1.5. On the map it does. (read, `0x006257A0`)
 - **The window of a creature in combat always has the neutral pictures for morale and luck.** The numbers beside them are right, but
-  the game never tells the two pictures what they are to show. The window of an army on the map does. Hold the right mouse button on
-  a creature that has good or bad morale, in a fight. (read, `0x006A3490`)
+  the game never tells the two pictures what they are to show. The window of an army on the map does. Right-click a creature in a
+  fight that has good or bad morale. (read, `0x006A3490`)
 - **Resurrection promises one creature too many.** If the spell is strong enough for all the dead, the line of help counts one more:
   "Resurrect 6" for 5 dead ones, and 5 come back. Hold the mouse over a few dead creatures with the spell of a strong hero.
   (read, `0x00804360`)

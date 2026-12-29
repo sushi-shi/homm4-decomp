@@ -68,9 +68,15 @@ Use File to export text (Ctrl+E), edit it in a text editor, then import
 it into the same map or campaign (Ctrl+I). Keep the record order and the
 identifiers that accompany the text.
 
-Use Campaign for map properties, the campaign name and description, a second
-level, adding and removing scenarios, their order, and importing and exporting
-a scenario. An undo step remembers the selected scenario and the whole
+Use **Campaign → Map Properties** to change the title, descriptions, difficulty,
+multiplayer flag and win and loss conditions. **Player Specs** shows the players
+with towns or other starting objects. Set the human players, hero level caps,
+available alignments and AI priorities here. **Teams** groups players into
+alliances. Cancel discards all the pages together. OK makes one undo step.
+
+The Campaign menu also sets the campaign name and description, adds a second
+level, adds and removes scenarios, changes their order and imports and exports
+individual scenarios. An undo step remembers the selected scenario and the whole
 campaign. Save on an installed map asks where to write a copy. Writes finish
 in a separate file before replacing the destination. The editor reads earlier
 formats and saves in Complete's current format. Keep backups of valuable work.

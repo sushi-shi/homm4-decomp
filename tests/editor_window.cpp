@@ -104,7 +104,70 @@ namespace
 		return road;
 	}
 
-	void exercise_palettes(editor::t_editor_window& window, t_level_map_point_2d pos)
+	Page& tab(Dialog& dialog, i32 id)
+	{
+		auto& sheet = dynamic_cast<Sheet&>(dialog);
+
+		for (auto* page : sheet.pages())
+			if (page->id() == id)
+			{
+				sheet.setActivePage(*page);
+				check(!page->text().starts_with('%'), "Untranslated tab title " + std::to_string(id));
+				return *page;
+			}
+		throw std::runtime_error("Missing property page " + std::to_string(id));
+	}
+
+	void exercise_players(editor::t_editor_window& window, Script& player, t_editor_adv_object const& town,
+	                      t_level_map_point_2d pos)
+	{
+		auto& doc = *window.current();
+		auto& map = doc.map();
+
+		for (auto color : { k_player_red, k_player_blue })
+		{
+			auto copy = editor::copy_object(town);
+
+			editor::set_owner(*copy, color);
+			pos += t_map_point_2d(0, 7);
+			check(editor::place_object(doc, std::move(copy), pos) >= 0, "Could not add a player town.");
+		}
+		check(map.get_player_count() == 2, "Two towns should add two players.");
+		player.then([](Dialog& dialog) {
+			auto& teams = tab(dialog, IDD_MAP_PROPERTIES_TEAMS);
+
+			press(teams, IDC_ENABLE_TEAMS);
+			press(dialog, IDCANCEL);
+		});
+		check(window.command(ID_CAMPAIGN_MAP_PROPERTIES) && !map.has_player_teams(), "Cancel changed the teams.");
+		player.then([](Dialog& dialog) {
+			auto& players = tab(dialog, IDD_MAP_PROPERTIES_PLAYER);
+
+			if (!players.get<Button>(IDC_HAS_MAX_LEVEL).check())
+				press(players, IDC_HAS_MAX_LEVEL);
+			type(players, IDC_MAX_LEVEL, "17");
+			choose(players, IDC_AI_IMPORTANCE, k_ai_importance_vital);
+			choose(players, IDC_CHOICE_PLAYER, 1);
+			choose(players, IDC_CHOICE_PLAYER, 0);
+			check(players.control(IDC_MAX_LEVEL).text() == "17", "Switching players lost the hero level cap.");
+			auto& teams = tab(dialog, IDD_MAP_PROPERTIES_TEAMS);
+
+			press(teams, IDC_ENABLE_TEAMS);
+			check(teams.radio(IDC_TEAM_COUNT_1) == 0, "The two players should have one team.");
+			press(dialog, IDOK);
+		});
+		check(window.command(ID_CAMPAIGN_MAP_PROPERTIES), "The player pages did not open.");
+		auto const& red = map.get_player_info(k_player_red);
+
+		check(red.has_max_level() && red.get_max_level() == 17 && red.get_ai_importance() == k_ai_importance_vital,
+		      "Player settings were lost.");
+		check(map.has_player_teams() && map.get_teams().size() == 1, "The alliance was not applied.");
+		check(window.command(ID_EDIT_UNDO) && !doc.map().has_player_teams(), "Undo left the players allied.");
+		check(window.command(ID_EDIT_UNDO) && window.command(ID_EDIT_UNDO), "Could not undo the two towns.");
+		check(!doc.map().get_player_count(), "Undo left players without towns.");
+	}
+
+	void exercise_palettes(editor::t_editor_window& window, Script& player, t_level_map_point_2d pos)
 	{
 		t_adv_object_palette_metagroup palettes;
 
@@ -134,6 +197,7 @@ namespace
 		}
 		std::cout << objects << " objects\n";
 		check(first && objects, "There are no objects for the editor.");
+		exercise_players(window, player, *first, pos);
 		auto name = first->get_name();
 		std::cout << "Placing " << name << '\n';
 		i32 id = editor::place_object(doc, std::move(first), pos);
@@ -228,7 +292,7 @@ namespace
 		check(window.command(ID_CAMPAIGN_ADD_SECOND_LEVEL) && window.view().level() == 1, "Could not add the underground.");
 		auto road = exercise_brush(window);
 
-		exercise_palettes(window, road);
+		exercise_palettes(window, player, road);
 		exercise_obstacles(window);
 
 		player.then([](Dialog& dialog) {
@@ -237,6 +301,14 @@ namespace
 			type(page, IDC_NAME, "The gate");
 			type(page, IDC_MAP_DESCRIPTION, "At the castle\nunder the hill.");
 			press(page, IDC_MULTIPLAYER);
+			auto& conditions = tab(dialog, IDD_MAP_PROPERTIES_WINLOSS);
+
+			press(conditions, IDC_CUSTOM_VICTORY);
+			type(conditions, IDC_VICTORY_CONDITION, "Capture the gate.");
+			press(conditions, IDC_STANDARD_VICTORY);
+			auto& players = tab(dialog, IDD_MAP_PROPERTIES_PLAYER);
+
+			check(!players.control(IDC_MAX_LEVEL).isEnabled(), "A level cap was available with no players.");
 			press(dialog, IDOK);
 		});
 		check(window.command(ID_CAMPAIGN_MAP_PROPERTIES), "The general page failed.");
@@ -300,6 +372,8 @@ namespace
 		window.show_scenario(1);
 		check(doc->map().get_num_levels() == 2 && doc->map().get_map_name() == "The gate", "Map order or levels lost on save.");
 		check(doc->map().get_const_tile(road).get_road_type() == k_road_dirt, "The road disappeared on save.");
+		check(doc->map().get_custom_victory_condition_enabled() && !doc->map().is_standard_victory_condition_enabled()
+		      && doc->map().get_victory_condition() == "Capture the gate.", "Win conditions disappeared on save.");
 		player.then([](Dialog& dialog) { press(dialog, IDYES); });
 		check(window.command(ID_CAMPAIGN_REMOVE_SCENARIO) && doc->campaign().get_map_count() == 1,
 		      "Remove Scenario failed.");

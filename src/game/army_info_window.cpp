@@ -190,11 +190,11 @@ void t_army_info_window::create_buttons()
 }
 
 DATA_AT(0x00a99e50)
-static t_external_string const k_text_neutral_army("right_click_title.neutral_army");
+static t_external_string const k_text_right_click_neutral_army("right_click_title.neutral_army");
 DATA_AT(0x00a99e38)
-static t_external_string const k_text_your_army("right_click_title.your_army");
+static t_external_string const k_text_right_click_your_army("right_click_title.your_army");
 DATA_AT(0x00a99e20)
-static t_external_string const k_text_other_army("right_click_title.other_army");
+static t_external_string const k_text_right_click_other_army("right_click_title.other_army");
 
 // The title and the text windows for the statistics, each in the rectangle of its layer and,
 // except for the damage with 14, in a font as high as that rectangle. The title says whether
@@ -218,11 +218,11 @@ void t_army_info_window::create_text_windows()
 
 		assert(map != NULL);
 		if (owner < 0 || !map)
-			title = k_text_neutral_army;
+			title = k_text_right_click_neutral_army;
 		else if (owner == map->get_local_player_number())
-			title = k_text_your_army;
+			title = k_text_right_click_your_army;
 		else
-			title = replace_keywords(k_text_other_army, "%color",
+			title = replace_keywords(k_text_right_click_other_army, "%color",
 			                         get_player_color_name(map->get_player(owner).get_color()));
 	}
 	else
@@ -448,7 +448,7 @@ void t_army_info_window::show_stats()
 	int   artifact_damage = get_artifact_damage(*stack, is_ranged);
 	int   low_damage = stack->get_damage_low() + artifact_damage;
 	int   high_damage = stack->get_damage_high() + artifact_damage;
-	// Evidence: the debug map, 4 bytes in the frame and 7 of code
+	// Evidence: the debug build has 4 bytes in the frame for it and 7 of code.
 	int   bonus = 0; // Dead in retail (never read): the dialog of a creature in combat adds one here
 
 	if (low_damage < 1)

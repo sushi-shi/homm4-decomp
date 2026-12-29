@@ -9,7 +9,7 @@ void t_elevation_tool_options_dialog_client::on_brush_size_changed(t_elevation_t
 {
 }
 
-void t_elevation_tool_options_dialog_client::on_maximum_distance_changed(t_elevation_tool_options_dialog& dialog, int distance)
+void t_elevation_tool_options_dialog_client::on_max_distance_changed(t_elevation_tool_options_dialog& dialog, int distance)
 {
 }
 
@@ -26,8 +26,8 @@ END_MESSAGE_MAP()
 VA(0x005bd980, 0x1c3)
 t_elevation_tool_options_dialog::t_elevation_tool_options_dialog(CWnd* parent,
                                                                  t_elevation_tool_options_dialog_client& client,
-                                                                 int brush_size, int maximum_distance)
-	: m_initialized(false), m_client(client), m_brush_size(brush_size), m_maximum_distance(maximum_distance)
+                                                                 int brush_size, int max_distance)
+	: m_initialized(false), m_client(client), m_brush_size(brush_size), m_max_distance(max_distance)
 {
 	create_dialog_template(IDD_ELEVATION_TOOL, "elevation_tool", m_template);
 	if (!CreateIndirect(m_template.get(), parent))
@@ -53,11 +53,11 @@ void t_elevation_tool_options_dialog::set_brush_size(int size)
 }
 
 VA(0x005bdda0, 0x33)
-void t_elevation_tool_options_dialog::set_maximum_distance(int distance)
+void t_elevation_tool_options_dialog::set_max_distance(int distance)
 {
-	if (distance == m_maximum_distance)
+	if (distance == m_max_distance)
 		return;
-	m_maximum_distance = distance;
+	m_max_distance = distance;
 	if (m_initialized)
 		m_distance_slider.SetPos(distance);
 }
@@ -86,10 +86,10 @@ void t_elevation_tool_options_dialog::OnHScroll(UINT nSBCode, UINT nPos, CScroll
 	{
 		int distance = m_distance_slider.GetPos();
 
-		if (distance != m_maximum_distance)
+		if (distance != m_max_distance)
 		{
-			m_maximum_distance = distance;
-			m_client.on_maximum_distance_changed(*this, distance);
+			m_max_distance = distance;
+			m_client.on_max_distance_changed(*this, distance);
 		}
 	}
 }
@@ -98,10 +98,10 @@ VA(0x005bde80, 0x68)
 BOOL t_elevation_tool_options_dialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	m_brush_size_slider.SetRange(0, k_maximum_elevation_brush_size);
+	m_brush_size_slider.SetRange(0, k_max_elevation_brush_size);
 	m_brush_size_slider.SetPos(m_brush_size);
 	m_distance_slider.SetRange(0, k_unlimited_elevation_distance);
-	m_distance_slider.SetPos(m_maximum_distance);
+	m_distance_slider.SetPos(m_max_distance);
 	m_initialized = true;
 	return TRUE;
 }

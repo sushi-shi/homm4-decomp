@@ -1055,7 +1055,6 @@ class	-::t_sort_map_type	src/game/new_map_dialog.cpp	-	keep	the sister of the pr
 class	-::t_scale_info	src/game/scaled_adventure_map_drawer.cpp	-	keep	What get_factor and get_shift, proven names, return for a scale
 class	-::t_id_count	src/game/scenario_cut_scene_info.cpp	-		
 class	-::t_property_column	src/game/spell_properties.cpp	-		
-class	-::t_spell_conversion	src/game/spell_set.cpp	-		
 class	t_spellbook_window::create_buttons::t_tab_button	src/game/spellbook_window.cpp	-		
 class	t_key_code_pair	src/game/windows_game.cpp	-	keep	a key of Windows and the t_key_code for it
 enum	t_file_state	include/game/abstract_file.h	-		
@@ -4941,13 +4940,13 @@ constant	k_version_with_active_spells	src/game/creature_stack.cpp	-
 constant	k_version_with_exact_movement	src/game/creature_stack.cpp	-		
 constant	k_version_with_more_bonuses	src/game/creature_stack.cpp	-		
 constant	k_version_with_timed_bonuses	src/game/creature_stack.cpp	-		
+constant	-::k_abilities	src/game/creature_traits.cpp	-		
 constant	-::k_dwelling_creature_count	src/game/creature_traits.cpp	-		
 constant	-::k_dwelling_creatures	src/game/creature_traits.cpp	-		
 constant	-::k_gathering_storm_count	src/game/creature_traits.cpp	-		
 constant	-::k_gathering_storm_creatures	src/game/creature_traits.cpp	-		
 constant	-::k_winds_of_war_count	src/game/creature_traits.cpp	-		
 constant	-::k_winds_of_war_creatures	src/game/creature_traits.cpp	-		
-constant	k_abilities	src/game/creature_traits.cpp	-		
 constant	k_army_size_names	src/game/creature_traits.cpp	-		
 constant	k_portraits_52	src/game/creature_traits.cpp	-		
 constant	k_portraits_82	src/game/creature_traits.cpp	-		
@@ -5412,6 +5411,8 @@ constant	k_text_creature	src/game/hero_keyword_replacer.cpp	key: creature.hero
 constant	k_text_creatures	src/game/hero_keyword_replacer.cpp	key: creatures.hero		
 constant	k_text_life	src/game/hero_keyword_replacer.cpp	key: life.hero		
 constant	k_text_lives	src/game/hero_keyword_replacer.cpp	key: lives.hero		
+constant	-::k_large_icons	src/game/hero_portrait.cpp	-		
+constant	-::k_small_icons	src/game/hero_portrait.cpp	-		
 constant	k_gathering_storm_portraits	src/game/hero_portrait.cpp	-		
 constant	k_hero_portrait_count	src/game/hero_portrait.cpp	-		
 constant	k_portraits	src/game/hero_portrait.cpp	-		
@@ -5475,7 +5476,7 @@ constant	-::k_wait_without_processors	src/game/idle_processor.cpp	-
 constant	-::k_version	src/game/image_sequence.cpp	as in battlefield_passablity_map	keep	write puts it first; other units of the debug map have the name for this
 constant	-::k_version_with_sequence_type	src/game/image_sequence.cpp	-	keep	read makes up the type of the sequence below it
 constant	k_no_help	src/game/interface_help.cpp	-	keep	operator[] of t_help_block gives it back for a key that is not there; the name stands in the measured order of .bss
-constant	k_capitalize	src/game/keyword_replacer.cpp	key: %capitalize_		
+constant	k_capitalize_prefix	src/game/keyword_replacer.cpp	key: %capitalize_		
 constant	k_text_the	src/game/keyword_replacer.cpp	key: the.dialog		
 constant	-::k_ring_count	src/game/kingdom_overview_window.cpp	-	keep	which ring stands at each place of t_town_creature_window, and how many
 constant	-::k_ring_positions	src/game/kingdom_overview_window.cpp	-	keep	which ring stands at each place of t_town_creature_window, and how many
@@ -6215,7 +6216,7 @@ variable	adv_actor_model_cache_details::s_initializer	include/game/adv_actor_mod
 variable	t_network_setup::t_player_panel::g_alignment_frames	include/game/network_setup.h	-	keep	the names of the pictures in "icons.flags.38": Life, Red, team_1 and so on
 variable	t_network_setup::t_player_panel::g_color_frames	include/game/network_setup.h	-	keep	the names of the pictures in "icons.flags.38": Life, Red, team_1 and so on
 variable	t_network_setup::t_player_panel::g_team_frames	include/game/network_setup.h	-	keep	the names of the pictures in "icons.flags.38": Life, Red, team_1 and so on
-variable	g_highlight_animation	src/game/abstract_adv_actor.cpp	-		
+variable	g_highlight_ring	src/game/abstract_adv_actor.cpp	-		
 variable	-::g_tome_names	src/game/adv_artifact.cpp	-		
 variable	-::g_wand_names	src/game/adv_artifact.cpp	-		
 variable	-::g_weapon_names	src/game/adv_artifact.cpp	-		
@@ -6273,8 +6274,6 @@ variable	g_modal_window	src/game/game_window.cpp	-	keep	get_modal_window() of th
 variable	g_mouse_windows	src/game/game_window.cpp	-	unresolved	get_main_window(), close_help_balloon(), get_drag_object(), get_mouse_window() and get_keyboard_focus() of the map have the words, but the names do not stand in the measured order of .bss; settled by a map or a symbol of the unit
 variable	g_available_portraits	src/game/hero_portrait.cpp	-		
 variable	g_available_portraits_are_known	src/game/hero_portrait.cpp	-		
-variable	g_large_portraits	src/game/hero_portrait.cpp	-		
-variable	g_small_portraits	src/game/hero_portrait.cpp	-		
 variable	-::s_window	src/game/heroes4.cpp	-		
 variable	s_game	src/game/heroes4.cpp	-		
 variable	-::g_ring_names	src/game/kingdom_overview_window.cpp	-	keep	the layers of the rings in g_creature_rings, by row and column
@@ -6311,9 +6310,8 @@ variable	g_show_other_combat_text	src/game/options.cpp	-	keep	the proven get fun
 variable	g_markers	src/game/profile.cpp	-		
 variable	g_profiling_is_enabled	src/game/profile.cpp	-		
 variable	g_bitmaps	src/game/progress_bar.cpp	-	keep	The images "icons.progress_bar"
-variable	g_start_time	src/game/random.cpp	-		
+variable	g_random_seed	src/game/random.cpp	-		
 variable	-::g_directory	src/game/resource_dir.cpp	-		
-variable	-::g_read_mode	src/game/resource_dir.cpp	-		
 variable	g_cost_table	src/game/spell_artifact_cost.cpp	-		
 variable	g_is_initialized	src/game/spell_artifact_cost.cpp	-		
 variable	g_parchment_costs	src/game/spell_artifact_cost.cpp	-		
@@ -11262,8 +11260,6 @@ member	-::t_spell_properties::properties	src/game/spell_properties.cpp	-
 member	-::t_spell_properties::short_name	src/game/spell_properties.cpp	-		
 member	-::t_spell_properties::spellbook_text	src/game/spell_properties.cpp	-		
 member	-::t_spell_properties::summoned_creature	src/game/spell_properties.cpp	-		
-member	-::t_spell_conversion::old_spell	src/game/spell_set.cpp	-		
-member	-::t_spell_conversion::spell	src/game/spell_set.cpp	-		
 member	-::t_sparks_damage::m_attacker	src/game/spell_sparks.cpp	-	keep	set in the constructor, read in operator()
 member	-::t_sparks_damage::m_message	src/game/spell_sparks.cpp	-	keep	set in the constructor, read in operator()
 member	-::t_sparks_damage::m_power	src/game/spell_sparks.cpp	-	keep	set in the constructor, read in operator()

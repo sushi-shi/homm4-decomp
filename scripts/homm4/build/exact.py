@@ -494,6 +494,8 @@ def order(fold: list[tuple]) -> tuple[list[tuple[str, ...]], dict[tuple[str, str
     for unit in laid.beside.images.units:
         object_ = coff.Coff.read(cc.BASE / f"{unit.unit}.obj")
         found, functions, beside = defaultdict(list), [], defaultdict(dict)
+        # The section of a virtual table begins with the pointer to the type information, 4 bytes in front of the name.
+        into = {(symbol.section, exact_link.plain(symbol.name)): symbol.value for symbol in object_.symbols if symbol.section > 0}
         for number, section, name in parts(object_)[0]:
             beside[section].setdefault(name, len(beside[section]))      # its place among the sections of this name
             if section == ".text":
@@ -503,7 +505,9 @@ def order(fold: list[tuple]) -> tuple[list[tuple[str, ...]], dict[tuple[str, str
                 there = {kept[unit.unit, name]} if (unit.unit, name) in kept else laid.places.get(here, ())
                 mine_too = [rva for rva in there if tables.unit_of(rva) == unit.unit]
             else:
-                mine_too = [laid.data.moved[here]] if here in laid.data.moved and mine.sections[here][0] == unit.unit else ()
+                start = None if here is None else here - into.get((number, name), 0)
+                mine_too = [laid.data.moved[start] + here - start] if start in laid.data.moved and \
+                    mine.sections[start][0] == unit.unit else ()
             if len(mine_too) == 1:
                 found[section].append((*mine_too, name))
         for section, equal in found.items():

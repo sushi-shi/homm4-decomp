@@ -16,7 +16,7 @@ namespace
 	int const k_random_version = k_random_dwelling_map_version_with_events;
 
 	t_editor_adv_object_type_registration<t_editor_creature_dwelling> const k_registration(k_adv_object_creature_dwelling);
-	t_editor_adv_object_type_registration<t_editor_random_creature_dwelling> const k_random_registration(k_adv_object_random_creature_dwelling);
+	t_editor_adv_object_type_registration<t_editor_random_creature_dwelling> const k_random_dwelling_registration(k_adv_object_random_creature_dwelling);
 }
 
 // Evidence: the two functions are folded into one.

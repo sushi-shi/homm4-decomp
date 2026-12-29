@@ -254,9 +254,15 @@ first, 28 for the second. Complete's code is the same with all 64.
 
 The campaign editor has both functions and settles them, since it has `/Gr` too and was made from Complete's own source. Our
 `get_flag_animation` is equal there as it stands; the old games ask for 22 to 53 declarations more in front, the editor for 0 to 21 or
-54 to 63. So the text is right, and the headers in front of it changed. `get_town_type_name`, which has the text of `get_alignment_name`, asks
-for 16 to 51 in the editor, and `get_alignment_name` for 13 to 40 in the old games: here `town_properties` lacks some declarations of
-the original's.
+54 to 63. So the text is right, and the headers in front of it changed.
+
+`get_town_type_name` 0x647570 and `get_alignment_name` 0x6479c0 have the same text and differ in the two places of the frame. The
+strings tell them apart: the first one reads "Haven.town". With 20 to 45 names more in front both are the editor's, and the old games
+ask for 13 to 40 in front of `get_alignment_name`. So `town_properties` lacks 20 to 40 names of the original's, and it did in all
+versions: four editors, linked in April, June, September and December 2002, have the same two frames. What is missing has no static objects, since the
+numbers 14 and 16 of the guards are those of October 2002 and fit their places in `.bss`. Of the headers that `skill_properties` and
+`artifact_properties` read beside the same ones, `string_pair.h` or `pointer_cache.h` alone would do, but so would `<algorithm>`, `<bitset>`
+and about a third of all headers. Nothing in the unit uses one of them, so none is in the source.
 
 `set_requirements` 0x853f00 and `set_properties` 0x853850 have our code in Complete, in 1.0, in 1.1 and in the editor. Only the Chinese
 edition asks for more names in front, 7, 8 or 32, and it takes the same number for both. One form gives 7: `external_string.h` with

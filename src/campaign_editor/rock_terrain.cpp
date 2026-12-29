@@ -184,18 +184,18 @@ namespace
 		"Internal.Walls.Stone.05c",
 		"Internal.Walls.Stone.05d",
 	};
+	char const* const k_stone_03[] = {
+		"Internal.Walls.Stone.03",
+		"Internal.Walls.Stone.03a",
+		"Internal.Walls.Stone.03b",
+		"Internal.Walls.Stone.03c",
+	};
 	char const* const k_stone_01[] = {
 		"Internal.Walls.Stone.01",
 		"Internal.Walls.Stone.01a",
 		"Internal.Walls.Stone.01b",
 		"Internal.Walls.Stone.01c",
 		"Internal.Walls.Stone.01d",
-	};
-	char const* const k_stone_03[] = {
-		"Internal.Walls.Stone.03",
-		"Internal.Walls.Stone.03a",
-		"Internal.Walls.Stone.03b",
-		"Internal.Walls.Stone.03c",
 	};
 	char const* const k_stone_07[] = {
 		"Internal.Walls.Stone.07",
@@ -319,9 +319,9 @@ namespace
 	VA(0x0061c670, 0x299)
 	t_wall_masks const& get_wall_masks()
 	{
-		static t_owned_ptr<t_wall_masks> masks;
+		static t_owned_ptr<t_wall_masks> wall_mask_table;
 
-		if (!masks.get())
+		if (!wall_mask_table.get())
 		{
 			t_owned_ptr<t_wall_masks> result(new t_wall_masks);
 
@@ -339,12 +339,14 @@ namespace
 					choices.insert(k_wall_south_west);
 				}
 			}
-			masks.swap(result);
+			wall_mask_table.swap(result);
 		}
-		return *masks;
+		return *wall_mask_table;
 	}
 
-	t_wall_choices const& get_wall_choices(unsigned char mask)
+	// Evidence: its variables stand behind those of all units (0x85a6e0), where LINK puts the ones
+	// of inline functions. So do those of get_model_names.
+	inline t_wall_choices const& get_wall_choices(unsigned char mask)
 	{
 		static t_wall_masks const& masks = get_wall_masks();
 
@@ -403,7 +405,7 @@ namespace
 		return *models;
 	}
 
-	t_model_names const& get_model_names(t_rock_terrain_type type, t_wall_shape shape)
+	inline t_model_names const& get_model_names(t_rock_terrain_type type, t_wall_shape shape)
 	{
 		static t_wall_models const& models = get_wall_models();
 		t_shape_models const& shapes = models[type - k_rock_cave];
@@ -431,9 +433,9 @@ namespace
 	VA(0x0061cb70, 0x235)
 	t_wall_map const& get_wall_map()
 	{
-		static t_owned_ptr<t_wall_map> walls;
+		static t_owned_ptr<t_wall_map> map;
 
-		if (!walls.get())
+		if (!map.get())
 		{
 			t_owned_ptr<t_wall_map> result(new t_wall_map);
 
@@ -448,17 +450,17 @@ namespace
 						result->insert(std::make_pair(*it, t_wall_info(type, shape)));
 				}
 			}
-			walls.swap(result);
+			map.swap(result);
 		}
-		return *walls;
+		return *map;
 	}
 
 	VA(0x0061cdd0, 0x74)
 	t_wall_info const& get_wall_info(std::string const& name)
 	{
-		static t_wall_map const& walls = get_wall_map();
+		static t_wall_map const& k_walls = get_wall_map();
 
-		return walls.find(name)->second;
+		return k_walls.find(name)->second;
 	}
 
 	bool is_valid_wall(t_editor_rock_terrain_wall const& wall, t_rock_terrain_type type, unsigned char mask)

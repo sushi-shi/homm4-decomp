@@ -14,7 +14,7 @@ namespace
 	int const k_version = 1;
 	int const k_random_version = 2;
 
-	t_editor_adv_object_type_registration<t_editor_conservatory> const k_registration(k_adv_object_conservatory);
+	t_editor_adv_object_type_registration<t_editor_conservatory> const k_conservatory_registration(k_adv_object_conservatory);
 	t_editor_adv_object_type_registration<t_editor_random_conservatory> const k_random_registration(k_adv_object_random_conservatory);
 }
 

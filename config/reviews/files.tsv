@@ -1379,7 +1379,7 @@ src/game/town_list_window.cpp	19	0	update(): 2002 has 30 bytes more between its 
 include/game/town_prison_window.h	0	0	a member that nothing uses has no name	ea0a1f87a795d7919d0c3179418a5d143495d6b4ac5be41685afe19c15bbe541
 src/game/town_prison_window.cpp	8	0	-	ac72b594e9a0faf779387ad7dae0f27e256379101bc06fa4a4ea40323d4e6d32
 include/game/town_properties.h	0	0	-	b667f8db629ac10b8ecfb8ffbc65984d597ae7bf144e3798c64674ca6f122232
-src/game/town_properties.cpp	3	0	-	358ae0f60c3b77afcbf45913f2cec801fa54916202ac011e32741e18d783c3d2
+src/game/town_properties.cpp	3	0	-	d616633930e9cba37f32a76a30476470c354ba7e546f0f32cb961e55c32c5355
 include/game/town_school_skills.h	0	0	-	ea2bb965cc93266c40a145e27a87ce4773cd251530f67447ae85810fbf523d77
 src/game/town_school_skills.cpp	1	0	read twice	17023e55580560413c84008256de6304a981efeeb1fcdd13d0f1a5a58538f05d
 include/game/town_type.h	0	0	-	8231d07366524a667102e4d5f04b7dafbe82298952863690696ddaeeff27f4f3

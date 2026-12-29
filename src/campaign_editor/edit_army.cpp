@@ -228,7 +228,7 @@ namespace
 	{
 		insert_item(m_boat_type_box, k_none_str, k_town_none);
 		for (t_town_type type = k_town_life; type < k_town_type_count; enum_incr(type))
-			insert_item(m_boat_type_box, get_town_type_name(type), type);
+			insert_item(m_boat_type_box, get_alignment_name(type), type);
 		select_item(m_boat_type_box, m_boat_type);
 	}
 

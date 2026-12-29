@@ -153,7 +153,7 @@ int choose_set(t_full_terrain_type center, t_full_terrain_type neighbor)
 {
 	typedef std::bitset<k_terrain_count> t_terrain_set;
 
-	static t_terrain_set const k_water_terrains = (t_terrain_set(1) << k_terrain_water)
+	static t_terrain_set const water_terrains = (t_terrain_set(1) << k_terrain_water)
 	                                              | (t_terrain_set(1) << k_terrain_swamp)
 	                                              | (t_terrain_set(1) << k_terrain_river)
 	                                              | (t_terrain_set(1) << k_terrain_lava)
@@ -165,9 +165,9 @@ int choose_set(t_full_terrain_type center, t_full_terrain_type neighbor)
 			return select_land_to_water_set();
 		return select_water_to_land_set();
 	}
-	if (k_water_terrains[center])
+	if (water_terrains[center])
 		return select_land_to_water_set();
-	if (k_water_terrains[neighbor])
+	if (water_terrains[neighbor])
 		return select_water_to_land_set();
 	return select_land_set();
 }

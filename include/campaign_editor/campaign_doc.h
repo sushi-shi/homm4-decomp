@@ -32,6 +32,11 @@ class t_multi_scenario_campaign_doc_body;
 class t_obstacle_paint_brush;
 class t_single_scenario_campaign_doc_body;
 
+// The extension of a file with texts.
+//
+// Evidence: the page of the obstacle brushes reads the string of campaign_doc (0x722c40).
+extern char const k_text_file_extension[];
+
 // Learns what happens to the maps of a campaign. height_changes has for each object that now stands
 // at another height the new height less the old one. A vector of points has those of each level.
 class t_campaign_doc_body_viewer

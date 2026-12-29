@@ -189,9 +189,9 @@ namespace
 	t_texture_info const& get_road_texture_info(t_road_type type)
 	{
 		DATA_AT(0x00abfab4)
-		static t_road_texture_info_array& road_info_array = get_road_texture_info_array();
+		static t_road_texture_info_array& k_road_texture_info_array = get_road_texture_info_array();
 
-		return road_info_array[type - 1];
+		return k_road_texture_info_array[type - 1];
 	}
 
 	inline t_texture_info const& get_terrain_texture_info(t_terrain_type type, int subtype)

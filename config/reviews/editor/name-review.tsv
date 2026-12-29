@@ -188,7 +188,6 @@ function	enumerate_scripts	include/campaign_editor/editor_event_lists.h	-
 function	export_events	include/campaign_editor/editor_event_lists.h	-		
 function	have_text	include/campaign_editor/editor_event_lists.h	-		
 function	import_events	include/campaign_editor/editor_event_lists.h	-		
-function	write_events	include/campaign_editor/editor_event_lists.h	-		
 function	write_vector	include/campaign_editor/editor_event_lists.h	-		
 function	t_editor_garrisoned_adv_object::get_built_in_event	include/campaign_editor/editor_garrisoned_adv_object.h	-		
 function	t_editor_garrisoned_adv_object::get_continuous_events	include/campaign_editor/editor_garrisoned_adv_object.h	-		
@@ -1364,13 +1363,13 @@ function	get_event_category_name	src/campaign_editor/complex_scriptable_event_ca
 function	compute_crc	src/campaign_editor/compute_crc.cpp	-		
 function	add_carriage_returns	src/campaign_editor/convert_newlines.cpp	-		
 function	remove_carriage_returns	src/campaign_editor/convert_newlines.cpp	-		
+function	-::get_factories	src/campaign_editor/create_default_army.cpp	-		
 function	-::t_army_stack_factory::create	src/campaign_editor/create_default_army.cpp	-		
 function	-::t_creature_stack_factory::create	src/campaign_editor/create_default_army.cpp	-		
 function	-::t_hero_factory::create	src/campaign_editor/create_default_army.cpp	-		
 function	-::t_random_hero_factory::create	src/campaign_editor/create_default_army.cpp	-		
 function	create_default_army	src/campaign_editor/create_default_army.cpp	-		
 function	get_adv_model_name	src/campaign_editor/create_default_army.cpp	as get_adv_model_name		
-function	get_factories	src/campaign_editor/create_default_army.cpp	-		
 function	-::t_artifact_dialog::enable_controls	src/campaign_editor/create_editor_artifact.cpp	-		
 function	-::t_artifact_dialog::fill_list	src/campaign_editor/create_editor_artifact.cpp	-		
 function	-::t_artifact_dialog::on_artifact_double_clicked	src/campaign_editor/create_editor_artifact.cpp	-		
@@ -1459,8 +1458,8 @@ function	-::t_material_action_dialog_base::on_kill_focus_wood	src/campaign_edito
 function	-::t_question_dialog::get_action	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog::get_action	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::add_action	src/campaign_editor/create_script_action.cpp	as t_battlefield::add_action		
+function	-::t_sequence_dialog_base::draw_border	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::draw_item	src/campaign_editor/create_script_action.cpp	-		
-function	-::t_sequence_dialog_base::draw_margin	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::draw_panel	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::draw_shadow	src/campaign_editor/create_script_action.cpp	-		
 function	-::t_sequence_dialog_base::draw_text	src/campaign_editor/create_script_action.cpp	-		
@@ -1528,10 +1527,7 @@ function	-::t_expression_pane::on_type_changed	src/campaign_editor/create_script
 function	-::t_expression_pane::replace_dialog	src/campaign_editor/create_script_expression.cpp	-		
 function	-::t_expression_subtype_dialog_factory::create	src/campaign_editor/create_script_expression.cpp	-		
 function	-::t_expression_traits::default_expression	src/campaign_editor/create_script_expression.cpp	-		
-function	-::t_expression_traits::default_type	src/campaign_editor/create_script_expression.cpp	-		
-function	-::t_expression_traits::dialog_name	src/campaign_editor/create_script_expression.cpp	-		
 function	-::t_expression_traits::get_name	src/campaign_editor/create_script_expression.cpp	-		
-function	-::t_expression_traits::pane_name	src/campaign_editor/create_script_expression.cpp	-		
 function	-::t_has_artifact_dialog::get_expression	src/campaign_editor/create_script_expression.cpp	as t_script_set_variable::get_expression		
 function	-::t_has_artifact_dialog::init_target_box	src/campaign_editor/create_script_expression.cpp	-		
 function	-::t_has_artifact_dialog::on_change_clicked	src/campaign_editor/create_script_expression.cpp	-		
@@ -2068,6 +2064,7 @@ function	-::disable_checked	src/campaign_editor/edit_town.cpp	-
 function	-::disable_unchecked	src/campaign_editor/edit_town.cpp	-		
 function	-::enable_all	src/campaign_editor/edit_town.cpp	-		
 function	-::get_spell_building_name	src/campaign_editor/edit_town.cpp	-		
+function	-::get_state_images	src/campaign_editor/edit_town.cpp	-		
 function	-::load_small_icon	src/campaign_editor/edit_town.cpp	-		
 function	-::t_building_page_base::add_buildings	src/campaign_editor/edit_town.cpp	-		
 function	-::t_building_page_base::clear_states	src/campaign_editor/edit_town.cpp	-		
@@ -2155,6 +2152,7 @@ function	-::t_town_sheet_base::is_changed	src/campaign_editor/edit_town.cpp	-
 function	-::t_town_skills_page::update_controls	src/campaign_editor/edit_town.cpp	-		
 function	edit_town	src/campaign_editor/edit_town.cpp	-		
 function	-::read_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
+function	-::write_built_in_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	as t_army::write_built_in_events		
 function	t_editor_abstract_scriptable_army::enumerate_script_actions	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
 function	t_editor_abstract_scriptable_army::enumerate_triggerable_event_names	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
 function	t_editor_abstract_scriptable_army::get_script_context	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
@@ -2171,6 +2169,7 @@ function	t_editor_army_events::set_timed_events	src/campaign_editor/editor_abstr
 function	t_editor_army_events::set_triggerable_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
 function	t_editor_army_events::write	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
 function	-::read_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
+function	-::write_built_in_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	as t_army::write_built_in_events		
 function	t_editor_abstract_scriptable_hero::enumerate_script_actions	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
 function	t_editor_abstract_scriptable_hero::enumerate_triggerable_event_names	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
 function	t_editor_abstract_scriptable_hero::get_script_context	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
@@ -2202,19 +2201,19 @@ function	t_editor_adv_object::has_text	src/campaign_editor/editor_adv_object.cpp
 function	t_editor_adv_object::import_text	src/campaign_editor/editor_adv_object.cpp	-		
 function	t_editor_adv_object::read	src/campaign_editor/editor_adv_object.cpp	-		
 function	t_editor_adv_object::write	src/campaign_editor/editor_adv_object.cpp	-		
+function	-::read_army	src/campaign_editor/editor_adv_object_io.cpp	-		
+function	-::read_model_name	src/campaign_editor/editor_adv_object_io.cpp	-		
+function	-::read_stationary_adv_object	src/campaign_editor/editor_adv_object_io.cpp	-		
 function	-::t_editor_adv_object_writer::visit	src/campaign_editor/editor_adv_object_io.cpp	-		
 function	-::t_editor_adv_object_writer::write	src/campaign_editor/editor_adv_object_io.cpp	-		
-function	read_army	src/campaign_editor/editor_adv_object_io.cpp	-		
 function	read_editor_adv_object	src/campaign_editor/editor_adv_object_io.cpp	-		
-function	read_model_name	src/campaign_editor/editor_adv_object_io.cpp	-		
-function	read_stationary_adv_object	src/campaign_editor/editor_adv_object_io.cpp	-		
 function	write_editor_adv_object	src/campaign_editor/editor_adv_object_io.cpp	-		
+function	-::get_default_factory	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
+function	-::get_type_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	add_type	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	create_editor_adv_object	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	find_factory	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	find_type_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
-function	get_default_factory	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
-function	get_type_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	t_factory_entry::set	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	t_major_subtype_entry::find	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 function	t_major_subtype_entry::get_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
@@ -2439,9 +2438,9 @@ function	t_editor_adventure_map::swap_timed_events	src/campaign_editor/editor_ad
 function	t_editor_adventure_map::swap_triggerable_events	src/campaign_editor/editor_adventure_map.cpp	-		
 function	t_editor_adventure_map::write	src/campaign_editor/editor_adventure_map.cpp	-		
 function	t_editor_adventure_tile::is_blocked	src/campaign_editor/editor_adventure_map.cpp	-		
+function	-::get_actor_model	src/campaign_editor/editor_army.cpp	-		
 function	-::t_stack_model_name_getter::get	src/campaign_editor/editor_army.cpp	-		
 function	-::t_stack_model_name_getter::visit	src/campaign_editor/editor_army.cpp	-		
-function	get_model	src/campaign_editor/editor_army.cpp	-		
 function	get_model_name	src/campaign_editor/editor_army.cpp	-		
 function	read_patrol_info	src/campaign_editor/editor_army.cpp	-		
 function	t_editor_army::clone	src/campaign_editor/editor_army.cpp	-		
@@ -2487,6 +2486,7 @@ function	-::t_equivalency_tester::visit	src/campaign_editor/editor_army_stack_eq
 function	-::t_second_equivalency_tester::test	src/campaign_editor/editor_army_stack_equivalent.cpp	-		
 function	-::t_second_equivalency_tester::visit	src/campaign_editor/editor_army_stack_equivalent.cpp	-		
 function	equivalent	src/campaign_editor/editor_army_stack_equivalent.cpp	-		
+function	-::read_army_stack	src/campaign_editor/editor_army_troops.cpp	-		
 function	-::t_alignments_getter::get_alignments	src/campaign_editor/editor_army_troops.cpp	-		
 function	-::t_alignments_getter::visit	src/campaign_editor/editor_army_troops.cpp	-		
 function	-::t_stack_writer::visit	src/campaign_editor/editor_army_troops.cpp	-		
@@ -2497,7 +2497,6 @@ function	enumerate_triggerable_event_names	src/campaign_editor/editor_army_troop
 function	export_text	src/campaign_editor/editor_army_troops.cpp	-		
 function	has_text	src/campaign_editor/editor_army_troops.cpp	-		
 function	import_text	src/campaign_editor/editor_army_troops.cpp	-		
-function	read	src/campaign_editor/editor_army_troops.cpp	-		
 function	t_editor_army_troops::get_alignments	src/campaign_editor/editor_army_troops.cpp	-		
 function	t_editor_army_troops::is_empty	src/campaign_editor/editor_army_troops.cpp	as t_adventure_object_cache_manager::is_empty		
 function	t_editor_army_troops::move_stack	src/campaign_editor/editor_army_troops.cpp	-		
@@ -3466,8 +3465,8 @@ function	t_obstacle_brush_customize_page::on_export_brush_text_clicked	src/campa
 function	t_obstacle_brush_customize_page::on_import_brush_clicked	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
 function	t_obstacle_brush_customize_page::on_import_brush_text_clicked	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
 function	t_obstacle_brush_customize_page::on_reset_button_clicked	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
-function	-::add_menu_items	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
-function	-::get_object	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
+function	add_menu_items	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
+function	get_object	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
 function	t_obstacle_brush_layer_window::OnChangeWeight	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
 function	t_obstacle_brush_layer_window::get_adv_object	src/campaign_editor/obstacle_brush_layer_window.cpp	as t_adventure_map::get_adv_object		
 function	t_obstacle_brush_layer_window::get_image_size	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
@@ -3668,8 +3667,6 @@ class	t_counted_set	include/campaign_editor/counted_set.h	-
 class	t_counted_set::const_iterator	include/campaign_editor/counted_set.h	as std::_Tree::const_iterator		
 class	t_dialog_template	include/campaign_editor/dialog_template_data.h	-		
 class	t_discrete_event_properties_effects_page::t_material_controls	include/campaign_editor/discrete_event_properties_effects_page.h	-		
-class	t_editor_army_events::t_data	include/campaign_editor/editor_abstract_scriptable_army.h	as t_data_lock::t_data		
-class	t_editor_hero_events::t_data	include/campaign_editor/editor_abstract_scriptable_hero.h	as t_data_lock::t_data		
 class	t_adv_object_type_change_set	include/campaign_editor/editor_adv_object_io.h	-		
 class	t_editor_adv_object_type_entry	include/campaign_editor/editor_adv_object_type_factory.h	-		
 class	t_editor_adv_object_type_registration	include/campaign_editor/editor_adv_object_type_factory.h	-		
@@ -3701,9 +3698,8 @@ class	t_editor_team_list	include/campaign_editor/editor_team_list.h	-
 class	t_fixed_size_control_bar::t_creation_info	include/campaign_editor/fixed_size_control_bar.h	as t_creation_info		
 class	map_window_details::t_initializer	include/campaign_editor/map_window.h	as t_initializer		
 class	t_dc_color	include/campaign_editor/mfc_dc_state.h	-		
-class	t_dc_drawing_mode	include/campaign_editor/mfc_dc_state.h	-		
+class	t_dc_mode	include/campaign_editor/mfc_dc_state.h	-		
 class	t_dc_selection	include/campaign_editor/mfc_dc_state.h	-		
-class	t_dc_stretch_mode	include/campaign_editor/mfc_dc_state.h	-		
 class	t_dc_window_origin	include/campaign_editor/mfc_dc_state.h	-		
 class	t_event_name_less	include/campaign_editor/named_event_list_dialog.h	-		
 class	t_new_campaign_options	include/campaign_editor/new_campaign_dialog.h	-		
@@ -3747,7 +3743,6 @@ class	-::t_on_removing_multiple_adv_objects	src/campaign_editor/campaign_doc.cpp
 class	-::t_on_rock_terrain_changed	src/campaign_editor/campaign_doc.cpp	-		
 class	-::t_on_terrain_changed	src/campaign_editor/campaign_doc.cpp	-		
 class	-::t_on_terrain_changed_with_heights	src/campaign_editor/campaign_doc.cpp	-		
-class	-::t_dc_background_mode	src/campaign_editor/campaign_editor.cpp	-		
 class	-::t_new_handler	src/campaign_editor/campaign_editor.cpp	-		
 class	-::t_action_dialog_class	src/campaign_editor/create_script_action.cpp	-		
 class	-::t_action_dialog_factories	src/campaign_editor/create_script_action.cpp	-		
@@ -3768,6 +3763,8 @@ class	-::t_model_entry_less	src/campaign_editor/edit_adv_object_palette_dialog.c
 class	-::t_redraw_lock	src/campaign_editor/edit_adventure_map.cpp	-		
 class	t_complex_scriptable_traits	src/campaign_editor/edit_garrisoned_adv_object.cpp	-		
 class	t_complex_scriptable_traits	src/campaign_editor/edit_town.cpp	-		
+class	t_editor_army_events::t_data	src/campaign_editor/editor_abstract_scriptable_army.cpp	as t_data_lock::t_data		
+class	t_editor_hero_events::t_data	src/campaign_editor/editor_abstract_scriptable_hero.cpp	as t_data_lock::t_data		
 class	t_factory_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 class	t_major_subtype_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 class	t_type_entry	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
@@ -3784,6 +3781,7 @@ class	-::t_tile_map	src/campaign_editor/editor_adventure_map.cpp	-
 class	-::t_vertex_map	src/campaign_editor/editor_adventure_map.cpp	-		
 class	-::t_vertex_map::t_blocks	src/campaign_editor/editor_adventure_map.cpp	-		
 class	-::t_artifact_creator	src/campaign_editor/editor_artifact.cpp	-		
+class	-::t_artifact_impl	src/campaign_editor/editor_artifact.cpp	-		
 class	-::t_table_initializer	src/campaign_editor/editor_artifact.cpp	-		
 class	-::t_editor_building_traits	src/campaign_editor/editor_building_traits.cpp	-		
 class	-::t_position_restorer	src/campaign_editor/editor_campaign.cpp	-		
@@ -3830,6 +3828,7 @@ enum	t_adv_object_source	include/campaign_editor/bad_type_dialog.h	-
 enum	t_bad_type_answer	include/campaign_editor/bad_type_dialog.h	-		
 enum	t_event_category	include/campaign_editor/complex_scriptable_event_category.h	-		
 enum	t_editor_hero::t_bonus	include/campaign_editor/editor_hero.h	-		
+enum	t_gender	include/campaign_editor/editor_hero.h	-		
 enum	t_editor_hero_attribute	include/campaign_editor/editor_hero_attribute.h	-		
 enum	t_editor_patrol_info::t_type	include/campaign_editor/editor_patroller.h	-		
 enum	t_editor_town_base::t_building_state	include/campaign_editor/editor_town.h	-		
@@ -3877,6 +3876,9 @@ enumerator	t_editor_hero::t_bonus::k_bonus_count	include/campaign_editor/editor_
 enumerator	t_editor_hero::t_bonus::k_bonus_defense	include/campaign_editor/editor_hero.h	-		
 enumerator	t_editor_hero::t_bonus::k_bonus_speed	include/campaign_editor/editor_hero.h	-		
 enumerator	t_editor_hero::t_bonus::k_bonus_spell_points	include/campaign_editor/editor_hero.h	-		
+enumerator	t_gender::k_gender_female	include/campaign_editor/editor_hero.h	text: female		
+enumerator	t_gender::k_gender_male	include/campaign_editor/editor_hero.h	text: male		
+enumerator	t_gender::k_gender_unknown	include/campaign_editor/editor_hero.h	text: unknown		
 enumerator	t_editor_hero_attribute::k_hero_attribute_count	include/campaign_editor/editor_hero_attribute.h	-		
 enumerator	t_editor_hero_attribute::k_hero_attribute_damage	include/campaign_editor/editor_hero_attribute.h	-		
 enumerator	t_editor_hero_attribute::k_hero_attribute_max_hit_points	include/campaign_editor/editor_hero_attribute.h	-		
@@ -4012,18 +4014,16 @@ constant	k_obelisk_color_names	include/campaign_editor/obelisk_color_names.h	-
 constant	t_ownable_event_properties_general_page_base::k_player_button_ids	include/campaign_editor/ownable_event_properties_general_page.h	-		
 constant	t_ownable_event_properties_general_page_base::k_player_type_button_ids	include/campaign_editor/ownable_event_properties_general_page.h	-		
 constant	t_portrait_control::k_frame_size	include/campaign_editor/portrait_control.h	-		
-constant	t_portrait_control::k_portrait_offset	include/campaign_editor/portrait_control.h	-		
+constant	t_portrait_control::k_portrait_pos	include/campaign_editor/portrait_control.h	-	keep	by its place in .bss
 constant	t_portrait_control::k_portrait_size	include/campaign_editor/portrait_control.h	-		
 constant	-::k_scroll_delay	src/campaign_editor/adv_object_listing_window_base.cpp	-		
-constant	k_adv_object_thumbnail_size	src/campaign_editor/adv_object_listing_window_base.cpp	-		
-constant	t_adv_object_listing_window_base::t_impl::k_border_size	src/campaign_editor/adv_object_listing_window_base.cpp	-		
+constant	k_palette_thumbnail_size	src/campaign_editor/adv_object_listing_window_base.cpp	-	keep	by its place in .bss
+constant	t_adv_object_listing_window_base::t_impl::k_frame_size	src/campaign_editor/adv_object_listing_window_base.cpp	-	keep	by its place in .bss
 constant	t_adv_object_listing_window_base::t_impl::k_margin_size	src/campaign_editor/adv_object_listing_window_base.cpp	-		
 constant	t_adv_object_listing_window_base::t_impl::k_shadow_size	src/campaign_editor/adv_object_listing_window_base.cpp	-		
 constant	-::k_object_load_delay	src/campaign_editor/adv_object_palette.cpp	-		
 constant	-::k_version	src/campaign_editor/adv_object_palette.cpp	as in battlefield_passablity_map		
 constant	-::k_version	src/campaign_editor/adv_object_palette_group.cpp	as in battlefield_passablity_map		
-constant	-::k_registry_entry	src/campaign_editor/adv_object_palette_group_window.cpp	-		
-constant	-::k_registry_section	src/campaign_editor/adv_object_palette_group_window.cpp	-		
 constant	-::k_scroll_to_bar	src/campaign_editor/adv_object_palette_group_window.cpp	-		
 constant	-::k_vertical_bars	src/campaign_editor/adv_object_palette_group_window.cpp	-		
 constant	-::k_version	src/campaign_editor/adv_object_palette_metagroup.cpp	as in battlefield_passablity_map		
@@ -4038,20 +4038,27 @@ constant	-::k_no_blank_item	src/campaign_editor/adv_object_palette_metagroup_pag
 constant	-::k_open_on_char	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
 constant	-::k_show_buttons	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
 constant	-::k_show_tool_tips	src/campaign_editor/adv_object_palette_metagroup_page.cpp	-		
-constant	-::k_registry_entry	src/campaign_editor/adv_object_palette_metagroup_window.cpp	-		
-constant	-::k_registry_section	src/campaign_editor/adv_object_palette_metagroup_window.cpp	-		
 constant	-::k_tab_ctrl_id	src/campaign_editor/adv_object_palette_metagroup_window.cpp	-		
+constant	-::k_begin_tag	src/campaign_editor/campaign_doc.cpp	-		
+constant	-::k_campaign_carryin_name_tag	src/campaign_editor/campaign_doc.cpp	-		
+constant	-::k_campaign_description_tag	src/campaign_editor/campaign_doc.cpp	-		
+constant	-::k_campaign_name_tag	src/campaign_editor/campaign_doc.cpp	-		
+constant	-::k_campaign_position_choice_tag	src/campaign_editor/campaign_doc.cpp	-		
+constant	-::k_end_tag	src/campaign_editor/campaign_doc.cpp	-		
 constant	-::k_file_version	src/campaign_editor/campaign_doc.cpp	-		
 constant	-::k_first_file_version	src/campaign_editor/campaign_doc.cpp	-		
-constant	-::k_gathering_storm_required_error	src/campaign_editor/campaign_doc.cpp	key: gathering_storm_required_error		
+constant	-::k_gathering_storm_required_str	src/campaign_editor/campaign_doc.cpp	key: gathering_storm_required_error		
+constant	-::k_multi_tag	src/campaign_editor/campaign_doc.cpp	-		
 constant	-::k_signature	src/campaign_editor/campaign_doc.cpp	-		
-constant	-::k_x2_required_error	src/campaign_editor/campaign_doc.cpp	key: x2_required_error		
+constant	-::k_single_tag	src/campaign_editor/campaign_doc.cpp	-		
+constant	-::k_x2_required_str	src/campaign_editor/campaign_doc.cpp	key: x2_required_error		
+constant	k_text_file_extension	src/campaign_editor/campaign_doc.cpp	-		
 constant	-::k_blue_mask	src/campaign_editor/campaign_editor.cpp	-		
 constant	-::k_error_message_size	src/campaign_editor/campaign_editor.cpp	-		
 constant	-::k_green_mask	src/campaign_editor/campaign_editor.cpp	-		
 constant	-::k_no_dialog_texts_message	src/campaign_editor/campaign_editor.cpp	-		
 constant	-::k_red_mask	src/campaign_editor/campaign_editor.cpp	-		
-constant	k_advanced_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: advanced.edit_hero		
+constant	k_advanced_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: advanced.edit_hero	unresolved	its place in .bss is 265..270, and no common form of the five names fits
 constant	k_adventure_map_epilogue_page_title_str	src/campaign_editor/campaign_editor_strings.cpp	key: adventure_map_epilogue_page_title_str		
 constant	k_adventure_map_prologue_page_title_str	src/campaign_editor/campaign_editor_strings.cpp	key: adventure_map_prologue_page_title_str		
 constant	k_ai_importance_high_str	src/campaign_editor/campaign_editor_strings.cpp	key: ai_importance_high		
@@ -4062,6 +4069,7 @@ constant	k_army_event_lose_combat_str	src/campaign_editor/campaign_editor_string
 constant	k_army_event_win_combat_str	src/campaign_editor/campaign_editor_strings.cpp	key: army_event_win_combat_str		
 constant	k_army_properties_str	src/campaign_editor/campaign_editor_strings.cpp	key: army_properties_str		
 constant	k_artifact_ai_importance_format_str	src/campaign_editor/campaign_editor_strings.cpp	key: artifact_ai_importance_format		
+constant	k_artifact_dialog_edit_title_str	src/campaign_editor/campaign_editor_strings.cpp	-	keep	by its place in .bss
 constant	k_artifact_slot_bow_str	src/campaign_editor/campaign_editor_strings.cpp	-		
 constant	k_artifact_slot_feet_str	src/campaign_editor/campaign_editor_strings.cpp	-		
 constant	k_artifact_slot_head_str	src/campaign_editor/campaign_editor_strings.cpp	-		
@@ -4081,7 +4089,7 @@ constant	k_bad_type_load_from_brush_import_message_str	src/campaign_editor/campa
 constant	k_bad_type_load_from_brush_message_str	src/campaign_editor/campaign_editor_strings.cpp	key: bad_type_load_from_brush_message		
 constant	k_bad_type_load_from_file_message_str	src/campaign_editor/campaign_editor_strings.cpp	key: bad_type_load_from_file_message		
 constant	k_bad_type_paste_message_str	src/campaign_editor/campaign_editor_strings.cpp	key: bad_type_paste_message		
-constant	k_basic_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: basic.edit_hero		
+constant	k_basic_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: basic.edit_hero	unresolved	its place in .bss is 968..969, and no common form of the five names fits
 constant	k_brush_layer_depth_range_error	src/campaign_editor/campaign_editor_strings.cpp	key: brush_layer_depth_range_error		
 constant	k_brush_layer_extend_amount_range_error	src/campaign_editor/campaign_editor_strings.cpp	key: brush_layer_extend_amount_range_error		
 constant	k_brush_layer_fill_factor_range_error	src/campaign_editor/campaign_editor_strings.cpp	key: brush_layer_fill_factor_range_error		
@@ -4091,13 +4099,6 @@ constant	k_brush_size_large_str	src/campaign_editor/campaign_editor_strings.cpp	
 constant	k_brush_size_medium_str	src/campaign_editor/campaign_editor_strings.cpp	key: brush_size.medium		
 constant	k_brush_size_small_str	src/campaign_editor/campaign_editor_strings.cpp	key: brush_size.small		
 constant	k_built_in_event_type_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: built_in_event_type_name_str		
-constant	k_campaign_error_max_human_positions_range_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_max_human_positions_range		
-constant	k_campaign_error_max_less_than_choices_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_max_less_than_choices		
-constant	k_campaign_error_no_carryin_names_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_no_carryin_names		
-constant	k_campaign_error_no_choice_portrait_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_no_choice_portrait		
-constant	k_campaign_error_no_choice_text_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_no_choice_text		
-constant	k_campaign_error_no_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_no_name		
-constant	k_campaign_error_not_enough_choices_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_not_enough_choices		
 constant	k_campaign_file_invalid_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign_file_invalid		
 constant	k_campaign_properties_title	src/campaign_editor/campaign_editor_strings.cpp	key: campaign_properties_title		
 constant	k_cant_edit_object_str	src/campaign_editor/campaign_editor_strings.cpp	key: cant_edit_object		
@@ -4116,16 +4117,26 @@ constant	k_default_placed_event_name_str	src/campaign_editor/campaign_editor_str
 constant	k_default_timed_event_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: default_timed_event_name_str		
 constant	k_default_triggerable_event_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: default_triggerable_event_name_str		
 constant	k_delete_obstacle_brush_confirm	src/campaign_editor/campaign_editor_strings.cpp	key: delete_obstacle_brush_confirm		
-constant	k_edit_artifact_title_str	src/campaign_editor/campaign_editor_strings.cpp	-		
 constant	k_edit_carryin_caption	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.edit_carryin_caption		
 constant	k_edit_carryin_title	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.edit_carryin_title		
 constant	k_empty_slot_str	src/campaign_editor/campaign_editor_strings.cpp	key: empty_slot		
 constant	k_enter_string_min_max_error	src/campaign_editor/campaign_editor_strings.cpp	key: enter_string_min_max_error		
 constant	k_enter_weight_text	src/campaign_editor/campaign_editor_strings.cpp	key: obstacle_brush.enter_weight_text		
 constant	k_enter_weight_title	src/campaign_editor/campaign_editor_strings.cpp	key: obstacle_brush.enter_weight_title		
+constant	k_error_campaign_max_human_positions_range_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_max_human_positions_range	keep	by its place in .bss
+constant	k_error_campaign_max_less_than_choices_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_max_less_than_choices	keep	by its place in .bss
+constant	k_error_campaign_no_carryin_names_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_no_carryin_names	keep	by its place in .bss
+constant	k_error_campaign_no_choice_portrait_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_no_choice_portrait	keep	by its place in .bss
+constant	k_error_campaign_no_choice_text_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_no_choice_text	keep	by its place in .bss
+constant	k_error_campaign_no_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_no_name	keep	by its place in .bss
+constant	k_error_campaign_not_enough_choices_str	src/campaign_editor/campaign_editor_strings.cpp	key: campaign.error_not_enough_choices	keep	by its place in .bss
+constant	k_error_map_no_loss_condition_str	src/campaign_editor/campaign_editor_strings.cpp	key: map_properties_winloss.error_no_loss_condition	keep	by its place in .bss
+constant	k_error_map_no_victory_condition_str	src/campaign_editor/campaign_editor_strings.cpp	key: map_properties_winloss.error_no_victory_condition	keep	by its place in .bss
 constant	k_error_obelisk_needed_too_high_str	src/campaign_editor/campaign_editor_strings.cpp	-		
 constant	k_error_obelisk_needed_too_low_str	src/campaign_editor/campaign_editor_strings.cpp	-		
 constant	k_error_obelisk_no_reward_str	src/campaign_editor/campaign_editor_strings.cpp	-		
+constant	k_error_player_max_level_too_low_str	src/campaign_editor/campaign_editor_strings.cpp	key: player_properties.error_max_level_too_low	keep	by its place in .bss
+constant	k_error_player_no_humans_str	src/campaign_editor/campaign_editor_strings.cpp	key: player_properties.error_no_humans	keep	by its place in .bss
 constant	k_error_rereading_default_obstacle_brushes	src/campaign_editor/campaign_editor_strings.cpp	key: error_rereading_default_obstacle_brushes		
 constant	k_error_saving_obstacle_brushes	src/campaign_editor/campaign_editor_strings.cpp	key: error_saving_obstacle_brushes		
 constant	k_event_category_built_in_str	src/campaign_editor/campaign_editor_strings.cpp	key: event_category_built_in_str		
@@ -4133,7 +4144,7 @@ constant	k_event_category_continuous_str	src/campaign_editor/campaign_editor_str
 constant	k_event_category_placed_str	src/campaign_editor/campaign_editor_strings.cpp	key: event_category_placed_str		
 constant	k_event_category_timed_str	src/campaign_editor/campaign_editor_strings.cpp	key: event_category_timed_str		
 constant	k_event_category_triggerable_str	src/campaign_editor/campaign_editor_strings.cpp	key: event_category_triggerable_str		
-constant	k_expert_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: expert.edit_hero		
+constant	k_expert_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: expert.edit_hero	unresolved	its place in .bss is 546..554, and no common form of the five names fits
 constant	k_export_brush_filter_name	src/campaign_editor/campaign_editor_strings.cpp	key: export_brush_filter_name		
 constant	k_failed_to_import_text_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	key: failed_to_import_text_fmt		
 constant	k_failed_to_import_text_str	src/campaign_editor/campaign_editor_strings.cpp	key: failed_to_import_text		
@@ -4141,15 +4152,14 @@ constant	k_failed_to_load_campaign_file_str	src/campaign_editor/campaign_editor_
 constant	k_failed_to_paint_obstacles_warning	src/campaign_editor/campaign_editor_strings.cpp	key: failed_to_paint_obstacles_warning		
 constant	k_failed_to_register_clipboard_format_str	src/campaign_editor/campaign_editor_strings.cpp	key: failed_to_register_clipboard_format		
 constant	k_failed_to_save_campaign_file_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	key: failed_to_save_campaign_file		
-constant	k_failed_to_save_unnamed_campaign_file_str	src/campaign_editor/campaign_editor_strings.cpp	key: failed_to_save_unnamed_campaign_file		
+constant	k_failed_to_save_campaign_file_str	src/campaign_editor/campaign_editor_strings.cpp	key: failed_to_save_unnamed_campaign_file	keep	by its place in .bss
 constant	k_female_str	src/campaign_editor/campaign_editor_strings.cpp	key: female		
 constant	k_file_is_not_single_scenario_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	key: file_is_not_single_scenario_fmt_str		
-constant	k_first_library_edit_town_str	src/campaign_editor/campaign_editor_strings.cpp	key: first_library.edit_town		
 constant	k_garrison_event_begin_combat_str	src/campaign_editor/campaign_editor_strings.cpp	key: garrison_event.begin_combat		
 constant	k_garrison_event_entered_str	src/campaign_editor/campaign_editor_strings.cpp	key: garrison_event.entered		
 constant	k_garrison_event_lose_combat_str	src/campaign_editor/campaign_editor_strings.cpp	key: garrison_event.lose_combat		
 constant	k_garrison_event_win_combat_str	src/campaign_editor/campaign_editor_strings.cpp	key: garrison_event.win_combat		
-constant	k_grandmaster_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: grandmaster.edit_hero		
+constant	k_grandmaster_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: grandmaster.edit_hero	unresolved	its place in .bss is 381..382, and no common form of the five names fits
 constant	k_gray_player_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: gray_player_name		
 constant	k_hero_attribute_damage_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: hero_attribute_damage_name_str		
 constant	k_hero_attribute_max_hit_points_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: hero_attribute_max_hit_points_name_str		
@@ -4160,7 +4170,7 @@ constant	k_hero_event_lose_combat_str	src/campaign_editor/campaign_editor_string
 constant	k_hero_event_win_combat_str	src/campaign_editor/campaign_editor_strings.cpp	key: hero_event_win_combat_str		
 constant	k_hero_level_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	key: hero_level		
 constant	k_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: hero		
-constant	k_incorrect_campaign_file_version_str	src/campaign_editor/campaign_editor_strings.cpp	key: incorrect_campaign_file_version		
+constant	k_incorrect_campaign_version_str	src/campaign_editor/campaign_editor_strings.cpp	key: incorrect_campaign_file_version	keep	by its place in .bss
 constant	k_increase_str	src/campaign_editor/campaign_editor_strings.cpp	key: increase_str		
 constant	k_invalid_script_hero_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: invalid_script_hero_name_str		
 constant	k_invalid_script_town_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: invalid_script_town_name_str		
@@ -4168,12 +4178,9 @@ constant	k_invalid_script_variable_name_str	src/campaign_editor/campaign_editor_
 constant	k_level_coordinate_label_str	src/campaign_editor/campaign_editor_strings.cpp	key: level_coordinate_label_str		
 constant	k_leveled_hero_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	key: leveled_hero		
 constant	k_luck_str	src/campaign_editor/campaign_editor_strings.cpp	key: luck_str		
-constant	k_mage_guild_edit_town_str	src/campaign_editor/campaign_editor_strings.cpp	key: mage_guild.edit_town		
 constant	k_male_str	src/campaign_editor/campaign_editor_strings.cpp	key: male		
 constant	k_map_properties_str	src/campaign_editor/campaign_editor_strings.cpp	key: map_properties_str		
-constant	k_map_properties_winloss_error_no_loss_condition_str	src/campaign_editor/campaign_editor_strings.cpp	key: map_properties_winloss.error_no_loss_condition		
-constant	k_map_properties_winloss_error_no_victory_condition_str	src/campaign_editor/campaign_editor_strings.cpp	key: map_properties_winloss.error_no_victory_condition		
-constant	k_master_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: master.edit_hero		
+constant	k_master_edit_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: master.edit_hero	unresolved	its place in .bss is 874..878, and no common form of the five names fits
 constant	k_material_reward_create_title_str	src/campaign_editor/campaign_editor_strings.cpp	-		
 constant	k_material_reward_edit_title_str	src/campaign_editor/campaign_editor_strings.cpp	-		
 constant	k_menu_group_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: menu_group_name		
@@ -4190,6 +4197,7 @@ constant	k_new_stack_menu_creature_str	src/campaign_editor/campaign_editor_strin
 constant	k_new_stack_menu_hero_str	src/campaign_editor/campaign_editor_strings.cpp	key: hero.new_stack_menu		
 constant	k_no_more_artifacts_for_ai_importance_str	src/campaign_editor/campaign_editor_strings.cpp	key: no_more_artifacts_for_ai_importance		
 constant	k_no_obstacle_brushes_str	src/campaign_editor/campaign_editor_strings.cpp	key: no_obstacle_brushes		
+constant	k_no_players_str	src/campaign_editor/campaign_editor_strings.cpp	key: player_properties.no_players_message	keep	by its place in .bss
 constant	k_none_str	src/campaign_editor/campaign_editor_strings.cpp	key: none_str		
 constant	k_obelisk_object_message_str	src/campaign_editor/campaign_editor_strings.cpp	-		
 constant	k_obelisk_object_message_title_str	src/campaign_editor/campaign_editor_strings.cpp	-		
@@ -4204,9 +4212,6 @@ constant	k_palette_group_listbox_str	src/campaign_editor/campaign_editor_strings
 constant	k_palette_listbox_str	src/campaign_editor/campaign_editor_strings.cpp	key: palette_listbox		
 constant	k_placed_event_type_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: placed_event_type_name_str		
 constant	k_player_name_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	key: player_name		
-constant	k_player_properties_error_max_level_too_low_str	src/campaign_editor/campaign_editor_strings.cpp	key: player_properties.error_max_level_too_low		
-constant	k_player_properties_error_no_humans_str	src/campaign_editor/campaign_editor_strings.cpp	key: player_properties.error_no_humans		
-constant	k_player_properties_no_players_message_str	src/campaign_editor/campaign_editor_strings.cpp	key: player_properties.no_players_message		
 constant	k_prison_property_title	src/campaign_editor/campaign_editor_strings.cpp	key: prison_property_title		
 constant	k_query_create_second_level_str	src/campaign_editor/campaign_editor_strings.cpp	key: query_create_second_level_str		
 constant	k_query_destroy_second_level_str	src/campaign_editor/campaign_editor_strings.cpp	key: query_destroy_second_level_str		
@@ -4448,7 +4453,6 @@ constant	k_script_true_description_str	src/campaign_editor/campaign_editor_strin
 constant	k_script_week_description_str	src/campaign_editor/campaign_editor_strings.cpp	key: script_week_description_str		
 constant	k_script_week_of_month_description_str	src/campaign_editor/campaign_editor_strings.cpp	key: script_week_of_month_description_str		
 constant	k_script_win_description_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	key: script_win_description_fmt_str		
-constant	k_second_library_edit_town_str	src/campaign_editor/campaign_editor_strings.cpp	key: second_library.edit_town		
 constant	k_secondary_skill_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	key: secondary_skill		
 constant	k_sexed_hero_fmt_str	src/campaign_editor/campaign_editor_strings.cpp	key: sexed_hero		
 constant	k_splash_window_message_str	src/campaign_editor/campaign_editor_strings.cpp	key: splash_window_message		
@@ -4464,19 +4468,25 @@ constant	k_town_event_begin_combat_str	src/campaign_editor/campaign_editor_strin
 constant	k_town_event_entered_str	src/campaign_editor/campaign_editor_strings.cpp	key: town_event_entered_str		
 constant	k_town_event_lose_combat_str	src/campaign_editor/campaign_editor_strings.cpp	key: town_event_lose_combat_str		
 constant	k_town_event_win_combat_str	src/campaign_editor/campaign_editor_strings.cpp	key: town_event_win_combat_str		
+constant	k_town_properties_spell_first_library_str	src/campaign_editor/campaign_editor_strings.cpp	-	keep	by its place in .bss
+constant	k_town_properties_spell_mage_guild_str	src/campaign_editor/campaign_editor_strings.cpp	-	keep	by its place in .bss
+constant	k_town_properties_spell_second_library_str	src/campaign_editor/campaign_editor_strings.cpp	-	keep	by its place in .bss
 constant	k_triggerable_event_type_name_str	src/campaign_editor/campaign_editor_strings.cpp	key: triggerable_event_type_name_str		
 constant	k_triggered_script_str	src/campaign_editor/campaign_editor_strings.cpp	key: triggered_script_str		
 constant	k_unknown_str	src/campaign_editor/campaign_editor_strings.cpp	key: unknown		
 constant	k_unlimited_str	src/campaign_editor/campaign_editor_strings.cpp	key: unlimited		
 constant	-::k_tab_control_id	src/campaign_editor/campaign_view.cpp	-		
 constant	-::k_action_names	src/campaign_editor/create_script_action.cpp	-		
-constant	-::k_border	src/campaign_editor/create_script_action.cpp	-		
-constant	-::k_margin	src/campaign_editor/create_script_action.cpp	-		
+constant	-::k_border	src/campaign_editor/create_script_action.cpp	-	keep	by its place in .bss
+constant	-::k_margin	src/campaign_editor/create_script_action.cpp	-	keep	by its place in .bss
 constant	-::k_material_ids	src/campaign_editor/create_script_action.cpp	-		
 constant	-::k_shadow	src/campaign_editor/create_script_action.cpp	-		
 constant	-::k_boolean_names	src/campaign_editor/create_script_expression.cpp	-		
 constant	-::k_numeric_names	src/campaign_editor/create_script_expression.cpp	-		
 constant	-::k_script_number_digits	src/campaign_editor/create_script_expression.cpp	-		
+constant	-::t_expression_traits::k_default_type	src/campaign_editor/create_script_expression.cpp	-		
+constant	-::t_expression_traits::k_dialog_name	src/campaign_editor/create_script_expression.cpp	-		
+constant	-::t_expression_traits::k_pane_name	src/campaign_editor/create_script_expression.cpp	-		
 constant	-::k_check_state_count	src/campaign_editor/disabled_check_listbox.cpp	-		
 constant	-::k_windows_95_major_version	src/campaign_editor/disabled_check_listbox.cpp	-		
 constant	-::k_control_ids	src/campaign_editor/discrete_event_properties_effects_page.cpp	-		
@@ -4500,6 +4510,14 @@ constant	-::k_parchment_registration	src/campaign_editor/editor_adv_spell_artifa
 constant	-::k_scroll_registration	src/campaign_editor/editor_adv_spell_artifact.cpp	-		
 constant	-::k_version	src/campaign_editor/editor_adv_spell_artifact.cpp	as in battlefield_passablity_map		
 constant	-::k_bits_per_byte	src/campaign_editor/editor_adventure_map.cpp	-		
+constant	-::k_carryover_description_tag	src/campaign_editor/editor_adventure_map.cpp	-		
+constant	-::k_continuous_event_tag	src/campaign_editor/editor_adventure_map.cpp	-		
+constant	-::k_default_loss_condition	src/campaign_editor/editor_adventure_map.cpp	key: default_loss_condition		
+constant	-::k_default_victory_condition	src/campaign_editor/editor_adventure_map.cpp	key: default_victory_condition		
+constant	-::k_epilogue_info_tag	src/campaign_editor/editor_adventure_map.cpp	-		
+constant	-::k_loss_condition_tag	src/campaign_editor/editor_adventure_map.cpp	-		
+constant	-::k_map_description_tag	src/campaign_editor/editor_adventure_map.cpp	-		
+constant	-::k_map_name_tag	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_map_version	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_map_version_with_ai_importance	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_map_version_with_anti_stealth	src/campaign_editor/editor_adventure_map.cpp	-		
@@ -4537,12 +4555,15 @@ constant	-::k_old_script_event_version	src/campaign_editor/editor_adventure_map.
 constant	-::k_oldest_map_header_version	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_original_object_version	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_original_tile_version	src/campaign_editor/editor_adventure_map.cpp	-		
+constant	-::k_placed_event_tag	src/campaign_editor/editor_adventure_map.cpp	-		
+constant	-::k_prologue_info_tag	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_tile_version_with_anti_stealth	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_tile_version_with_new_terrain_types	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_tile_version_with_rock_terrain	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_tile_version_with_visibility	src/campaign_editor/editor_adventure_map.cpp	-		
-constant	k_default_loss_condition	src/campaign_editor/editor_adventure_map.cpp	key: default_loss_condition		
-constant	k_default_victory_condition	src/campaign_editor/editor_adventure_map.cpp	key: default_victory_condition		
+constant	-::k_timed_event_tag	src/campaign_editor/editor_adventure_map.cpp	-		
+constant	-::k_triggerable_event_tag	src/campaign_editor/editor_adventure_map.cpp	-		
+constant	-::k_victory_condition_tag	src/campaign_editor/editor_adventure_map.cpp	-		
 constant	-::k_version	src/campaign_editor/editor_army.cpp	as in battlefield_passablity_map		
 constant	k_file_version	src/campaign_editor/editor_army_troops.cpp	-		
 constant	-::k_traits	src/campaign_editor/editor_building_traits.cpp	-		
@@ -4553,11 +4574,11 @@ constant	-::k_position_choice_version	src/campaign_editor/editor_campaign.cpp	-
 constant	-::k_registration	src/campaign_editor/editor_carryover_hero.cpp	as in adv_altar		
 constant	-::k_version	src/campaign_editor/editor_carryover_hero.cpp	as in battlefield_passablity_map		
 constant	-::k_registration	src/campaign_editor/editor_coliseum.cpp	as in adv_altar		
+constant	-::k_conservatory_registration	src/campaign_editor/editor_conservatory.cpp	-	keep	by its place in .bss
 constant	-::k_random_registration	src/campaign_editor/editor_conservatory.cpp	as in adv_altar		
 constant	-::k_random_version	src/campaign_editor/editor_conservatory.cpp	-		
-constant	-::k_registration	src/campaign_editor/editor_conservatory.cpp	as in adv_altar		
 constant	-::k_version	src/campaign_editor/editor_conservatory.cpp	as in battlefield_passablity_map		
-constant	-::k_random_registration	src/campaign_editor/editor_creature_dwelling.cpp	as in adv_altar		
+constant	-::k_random_dwelling_registration	src/campaign_editor/editor_creature_dwelling.cpp	-	keep	by its place in .bss
 constant	-::k_random_version	src/campaign_editor/editor_creature_dwelling.cpp	-		
 constant	-::k_registration	src/campaign_editor/editor_creature_dwelling.cpp	as in adv_altar		
 constant	-::k_version	src/campaign_editor/editor_creature_dwelling.cpp	as in battlefield_passablity_map		
@@ -4567,9 +4588,9 @@ constant	-::k_version	src/campaign_editor/editor_deletion_marker.cpp	as in battl
 constant	-::k_built_in_event_context	src/campaign_editor/editor_garrisoned_adv_object.cpp	-		
 constant	-::k_registration	src/campaign_editor/editor_garrisoned_adv_object.cpp	as in adv_altar		
 constant	-::k_version	src/campaign_editor/editor_garrisoned_adv_object.cpp	as in battlefield_passablity_map		
+constant	-::k_entry_registration	src/campaign_editor/editor_gateway.cpp	-	keep	by its place in .bss
+constant	-::k_exit_registration	src/campaign_editor/editor_gateway.cpp	-	keep	by its place in .bss
 constant	-::k_gateway_registration	src/campaign_editor/editor_gateway.cpp	-		
-constant	-::k_teleporter_entrance_registration	src/campaign_editor/editor_gateway.cpp	-		
-constant	-::k_teleporter_exit_registration	src/campaign_editor/editor_gateway.cpp	-		
 constant	-::k_version	src/campaign_editor/editor_gateway.cpp	as in battlefield_passablity_map		
 constant	-::k_gender_count	src/campaign_editor/editor_hero.cpp	-		
 constant	-::k_oldest_version	src/campaign_editor/editor_hero.cpp	-		
@@ -4587,10 +4608,10 @@ constant	-::k_version	src/campaign_editor/editor_obelisk_reward.cpp	as in battle
 constant	-::k_registration	src/campaign_editor/editor_outpost.cpp	as in adv_altar		
 constant	-::k_version	src/campaign_editor/editor_outpost.cpp	as in battlefield_passablity_map		
 constant	-::k_garrison_registration	src/campaign_editor/editor_ownable_garrisoned_adv_object.cpp	-		
-constant	-::k_mine_registration	src/campaign_editor/editor_ownable_garrisoned_adv_object.cpp	as in mine		
+constant	-::k_registration	src/campaign_editor/editor_ownable_garrisoned_adv_object.cpp	as in adv_altar		
 constant	-::k_version	src/campaign_editor/editor_ownable_garrisoned_adv_object.cpp	as in battlefield_passablity_map		
 constant	-::k_event_trigger_registration	src/campaign_editor/editor_placed_event_trigger.cpp	-		
-constant	-::k_pandoras_box_registration	src/campaign_editor/editor_placed_event_trigger.cpp	-		
+constant	-::k_pandora_registration	src/campaign_editor/editor_placed_event_trigger.cpp	-	keep	by its place in .bss
 constant	-::k_version	src/campaign_editor/editor_placed_event_trigger.cpp	as in battlefield_passablity_map		
 constant	-::k_registration	src/campaign_editor/editor_prison.cpp	as in adv_altar		
 constant	-::k_version	src/campaign_editor/editor_prison.cpp	as in battlefield_passablity_map		
@@ -4613,26 +4634,27 @@ constant	-::k_version	src/campaign_editor/editor_scenario_cut_scene_info.cpp	as 
 constant	-::k_beastmasters_hut_registration	src/campaign_editor/editor_school_of_magic.cpp	-		
 constant	-::k_hut_skill_count	src/campaign_editor/editor_school_of_magic.cpp	-		
 constant	-::k_library_registration	src/campaign_editor/editor_school_of_magic.cpp	-		
-constant	-::k_magic_university_registration	src/campaign_editor/editor_school_of_magic.cpp	-		
+constant	-::k_military_institute_registration	src/campaign_editor/editor_school_of_magic.cpp	-	keep	by its place in .bss
 constant	-::k_school_of_magic_registration	src/campaign_editor/editor_school_of_magic.cpp	-		
-constant	-::k_school_of_war_registration	src/campaign_editor/editor_school_of_magic.cpp	as in school_of_magic		
 constant	-::k_school_skill_count	src/campaign_editor/editor_school_of_magic.cpp	-		
+constant	-::k_university_of_magic_registration	src/campaign_editor/editor_school_of_magic.cpp	-	keep	by its place in .bss
 constant	-::k_university_skill_count	src/campaign_editor/editor_school_of_magic.cpp	-		
 constant	-::k_version	src/campaign_editor/editor_school_of_magic.cpp	as in battlefield_passablity_map		
 constant	-::k_war_college_registration	src/campaign_editor/editor_school_of_magic.cpp	-		
-constant	-::k_war_institute_registration	src/campaign_editor/editor_school_of_magic.cpp	-		
-constant	-::k_witchs_hut_registration	src/campaign_editor/editor_school_of_magic.cpp	-		
+constant	-::k_war_school_registration	src/campaign_editor/editor_school_of_magic.cpp	-	keep	by its place in .bss
+constant	-::k_witch_hut_registration	src/campaign_editor/editor_school_of_magic.cpp	-	keep	by its place in .bss
 constant	-::k_version	src/campaign_editor/editor_script_action_io.cpp	as in battlefield_passablity_map		
+constant	-::k_ellipsis	src/campaign_editor/editor_script_action_subtypes.cpp	-		
 constant	-::k_ellipsis_size	src/campaign_editor/editor_script_action_subtypes.cpp	-		
 constant	-::k_indent_width	src/campaign_editor/editor_script_action_subtypes.cpp	-		
 constant	-::k_registration	src/campaign_editor/editor_shipyard.cpp	as in adv_altar		
 constant	-::k_version	src/campaign_editor/editor_shipyard.cpp	as in battlefield_passablity_map		
 constant	-::k_random_registration	src/campaign_editor/editor_shrine.cpp	as in adv_altar		
 constant	-::k_random_version	src/campaign_editor/editor_shrine.cpp	-		
-constant	-::k_registration	src/campaign_editor/editor_shrine.cpp	as in adv_altar		
+constant	-::k_shrine_of_magic_registration	src/campaign_editor/editor_shrine.cpp	-	keep	by its place in .bss
 constant	-::k_version	src/campaign_editor/editor_shrine.cpp	as in battlefield_passablity_map		
 constant	-::k_bottle_registration	src/campaign_editor/editor_sign.cpp	-		
-constant	-::k_registration	src/campaign_editor/editor_sign.cpp	as in adv_altar		
+constant	-::k_sign_registration	src/campaign_editor/editor_sign.cpp	-	keep	by its place in .bss
 constant	-::k_version	src/campaign_editor/editor_sign.cpp	as in battlefield_passablity_map		
 constant	-::k_version	src/campaign_editor/editor_team_list.cpp	as in battlefield_passablity_map		
 constant	-::k_maximum_day	src/campaign_editor/editor_timed_event.cpp	-		
@@ -4642,8 +4664,8 @@ constant	-::k_random_town_version	src/campaign_editor/editor_town.cpp	-
 constant	-::k_state_version	src/campaign_editor/editor_town.cpp	-		
 constant	-::k_town_registration	src/campaign_editor/editor_town.cpp	-		
 constant	-::k_town_version	src/campaign_editor/editor_town.cpp	-		
-constant	-::k_random_registration	src/campaign_editor/editor_weekly_material_generator.cpp	as in adv_altar		
-constant	-::k_registration	src/campaign_editor/editor_weekly_material_generator.cpp	as in adv_altar		
+constant	-::k_material_generator_registration	src/campaign_editor/editor_weekly_material_generator.cpp	-	keep	by its place in .bss
+constant	-::k_random_material_generator_registration	src/campaign_editor/editor_weekly_material_generator.cpp	-	keep	by its place in .bss
 constant	-::k_version	src/campaign_editor/editor_weekly_material_generator.cpp	as in battlefield_passablity_map		
 constant	-::k_registration	src/campaign_editor/editor_windmill.cpp	as in adv_altar		
 constant	-::k_version	src/campaign_editor/editor_windmill.cpp	as in battlefield_passablity_map		
@@ -4658,17 +4680,17 @@ constant	-::k_mini_map_id	src/campaign_editor/main_frame.cpp	-
 constant	-::k_second_expansion_commands	src/campaign_editor/main_frame.cpp	-		
 constant	-::k_status_bar_indicators	src/campaign_editor/main_frame.cpp	-		
 constant	-::k_tool_bar_window_created	src/campaign_editor/main_frame.cpp	-		
-constant	-::k_tool_bar_window_notify	src/campaign_editor/main_frame.cpp	-		
 constant	-::k_tool_options_id	src/campaign_editor/main_frame.cpp	-		
 constant	-::k_window_placement_key	src/campaign_editor/main_frame.cpp	-		
 constant	k_current_obstacle_brush_file_name	src/campaign_editor/main_frame.cpp	-		
 constant	k_default_obstacle_brush_file_name	src/campaign_editor/main_frame.cpp	-		
 constant	k_player_commands	src/campaign_editor/main_frame.cpp	-		
+constant	k_tool_bar_window_notify	src/campaign_editor/main_frame.cpp	-		
 constant	k_extra_large_map_size	src/campaign_editor/map_sizes.cpp	-		
 constant	k_sizes	src/campaign_editor/map_sizes.cpp	-		
 constant	-::k_e	src/campaign_editor/map_window.cpp	-		
 constant	-::k_elevation_brush_sizes	src/campaign_editor/map_window.cpp	-		
-constant	-::k_max_diagonal_rise	src/campaign_editor/map_window.cpp	-		
+constant	-::k_max_opposite_rise	src/campaign_editor/map_window.cpp	-	keep	by its place in .bss
 constant	-::k_max_side_rise	src/campaign_editor/map_window.cpp	-		
 constant	-::k_max_slope	src/campaign_editor/map_window.cpp	-		
 constant	-::k_scroll_step	src/campaign_editor/map_window.cpp	-		
@@ -4677,22 +4699,29 @@ constant	-::k_subtile_shift	src/campaign_editor/map_window.cpp	-
 constant	-::k_tile_side	src/campaign_editor/map_window.cpp	-		
 constant	k_message_prefix	src/campaign_editor/mfc_control_item_insert_failure.cpp	-		
 constant	-::k_mini_map_size	src/campaign_editor/mini_map_window.cpp	-		
-constant	-::k_black_str	src/campaign_editor/obelisk_color_names.cpp	key: black.obelisk_color		
-constant	-::k_blue_str	src/campaign_editor/obelisk_color_names.cpp	key: blue.obelisk_color		
-constant	-::k_bronze_str	src/campaign_editor/obelisk_color_names.cpp	key: bronze.obelisk_color		
-constant	-::k_brown_str	src/campaign_editor/obelisk_color_names.cpp	key: brown.obelisk_color		
-constant	-::k_gold_str	src/campaign_editor/obelisk_color_names.cpp	key: gold.obelisk_color		
-constant	-::k_green_str	src/campaign_editor/obelisk_color_names.cpp	key: green.obelisk_color		
-constant	-::k_orange_str	src/campaign_editor/obelisk_color_names.cpp	key: orange.obelisk_color		
-constant	-::k_purple_str	src/campaign_editor/obelisk_color_names.cpp	key: purple.obelisk_color		
-constant	-::k_red_str	src/campaign_editor/obelisk_color_names.cpp	key: red.obelisk_color		
-constant	-::k_silver_str	src/campaign_editor/obelisk_color_names.cpp	key: silver.obelisk_color		
-constant	-::k_white_str	src/campaign_editor/obelisk_color_names.cpp	key: white.obelisk_color		
-constant	-::k_yellow_str	src/campaign_editor/obelisk_color_names.cpp	key: yellow.obelisk_color		
+constant	-::t_mini_map_inner_window::k_extended_style	src/campaign_editor/mini_map_window.cpp	-		
+constant	-::t_mini_map_inner_window::k_style	src/campaign_editor/mini_map_window.cpp	-		
+constant	k_obelisk_color_black_str	src/campaign_editor/obelisk_color_names.cpp	key: black.obelisk_color	keep	by its place in .bss
+constant	k_obelisk_color_blue_str	src/campaign_editor/obelisk_color_names.cpp	key: blue.obelisk_color	keep	by its place in .bss
+constant	k_obelisk_color_bronze_str	src/campaign_editor/obelisk_color_names.cpp	key: bronze.obelisk_color	keep	by its place in .bss
+constant	k_obelisk_color_brown_str	src/campaign_editor/obelisk_color_names.cpp	key: brown.obelisk_color	keep	by its place in .bss
+constant	k_obelisk_color_gold_str	src/campaign_editor/obelisk_color_names.cpp	key: gold.obelisk_color	keep	by its place in .bss
+constant	k_obelisk_color_green_str	src/campaign_editor/obelisk_color_names.cpp	key: green.obelisk_color	keep	by its place in .bss
 constant	k_obelisk_color_names	src/campaign_editor/obelisk_color_names.cpp	-		
+constant	k_obelisk_color_orange_str	src/campaign_editor/obelisk_color_names.cpp	key: orange.obelisk_color	keep	by its place in .bss
+constant	k_obelisk_color_purple_str	src/campaign_editor/obelisk_color_names.cpp	key: purple.obelisk_color	keep	by its place in .bss
+constant	k_obelisk_color_red_str	src/campaign_editor/obelisk_color_names.cpp	key: red.obelisk_color	keep	by its place in .bss
+constant	k_obelisk_color_silver_str	src/campaign_editor/obelisk_color_names.cpp	key: silver.obelisk_color	keep	by its place in .bss
+constant	k_obelisk_color_white_str	src/campaign_editor/obelisk_color_names.cpp	key: white.obelisk_color	keep	by its place in .bss
+constant	k_obelisk_color_yellow_str	src/campaign_editor/obelisk_color_names.cpp	key: yellow.obelisk_color	keep	by its place in .bss
+constant	-::k_brush_description_tag	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
 constant	-::k_brush_file_extension	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
 constant	-::k_brush_file_signature	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
 constant	-::k_brush_file_version	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
+constant	-::k_brush_list_tag	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
+constant	-::k_brush_tag	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
+constant	-::k_brush_text_file_name	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
+constant	-::k_end_brush_list_tag	src/campaign_editor/obstacle_brush_customize_page.cpp	-		
 constant	-::k_weight_size	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
 constant	-::k_weight_text_capacity	src/campaign_editor/obstacle_brush_layer_window.cpp	-		
 constant	-::k_diagonal_distance	src/campaign_editor/obstacle_paint_brush.cpp	-		
@@ -4768,13 +4797,13 @@ variable	-::s_clipboard_format	src/campaign_editor/adv_object_listing_window_bas
 variable	-::g_view_infos	src/campaign_editor/adv_object_palette_window.cpp	-		
 variable	-::g_window_count	src/campaign_editor/adv_object_palette_window.cpp	as in game_window		
 variable	-::g_new_handler	src/campaign_editor/campaign_editor.cpp	-		
-variable	theApp	src/campaign_editor/campaign_editor.cpp	-		
+variable	g_app	src/campaign_editor/campaign_editor.cpp	-	keep	by its place in .bss
 variable	s_table	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 variable	-::g_stack_writer	src/campaign_editor/editor_army_troops.cpp	-		
 variable	-::g_factories	src/campaign_editor/editor_script_action_factory.cpp	-		
 variable	-::g_factories	src/campaign_editor/editor_script_action_subtypes.cpp	-		
-variable	-::g_boolean_factories	src/campaign_editor/editor_script_expression_factory.cpp	-		
-variable	-::g_numeric_factories	src/campaign_editor/editor_script_expression_factory.cpp	-		
+variable	-::g_boolean_script_expression_factories	src/campaign_editor/editor_script_expression_factory.cpp	-	keep	by its place in .bss
+variable	-::g_numeric_script_expression_factories	src/campaign_editor/editor_script_expression_factory.cpp	-	keep	by its place in .bss
 variable	-::g_boolean_factories	src/campaign_editor/editor_script_expression_subtypes.cpp	-		
 variable	-::g_numeric_factories	src/campaign_editor/editor_script_expression_subtypes.cpp	-		
 variable	-::s_adv_object_clipboard_format	src/campaign_editor/map_window.cpp	-		
@@ -4902,15 +4931,7 @@ member	t_edit_adv_object_palette_dialog::m_size	include/campaign_editor/edit_adv
 member	t_edit_adv_object_palette_dialog::m_template	include/campaign_editor/edit_adv_object_palette_dialog.h	-		
 member	t_edit_adv_object_palette_dialog::m_window	include/campaign_editor/edit_adv_object_palette_dialog.h	-		
 member	t_editor_army_events::m_data	include/campaign_editor/editor_abstract_scriptable_army.h	-		
-member	t_editor_army_events::t_data::m_built_in_events	include/campaign_editor/editor_abstract_scriptable_army.h	-		
-member	t_editor_army_events::t_data::m_continuous_events	include/campaign_editor/editor_abstract_scriptable_army.h	-		
-member	t_editor_army_events::t_data::m_timed_events	include/campaign_editor/editor_abstract_scriptable_army.h	-		
-member	t_editor_army_events::t_data::m_triggerable_events	include/campaign_editor/editor_abstract_scriptable_army.h	-		
 member	t_editor_hero_events::m_data	include/campaign_editor/editor_abstract_scriptable_hero.h	-		
-member	t_editor_hero_events::t_data::m_built_in_events	include/campaign_editor/editor_abstract_scriptable_hero.h	-		
-member	t_editor_hero_events::t_data::m_continuous_events	include/campaign_editor/editor_abstract_scriptable_hero.h	-		
-member	t_editor_hero_events::t_data::m_timed_events	include/campaign_editor/editor_abstract_scriptable_hero.h	-		
-member	t_editor_hero_events::t_data::m_triggerable_events	include/campaign_editor/editor_abstract_scriptable_hero.h	-		
 member	t_editor_adv_object_subtype_getter::m_object	include/campaign_editor/editor_adv_object_subtype_getter.h	-		
 member	t_editor_adv_object_type_registration::m_entry	include/campaign_editor/editor_adv_object_type_factory.h	-		
 member	t_editor_adv_object_type_registration::m_factory	include/campaign_editor/editor_adv_object_type_factory.h	-		
@@ -5148,12 +5169,10 @@ member	t_main_frame::m_view	include/campaign_editor/main_frame.h	-
 member	t_map_window::m_impl	include/campaign_editor/map_window.h	-		
 member	t_dc_color::m_dc	include/campaign_editor/mfc_dc_state.h	-		
 member	t_dc_color::m_old_color	include/campaign_editor/mfc_dc_state.h	-		
-member	t_dc_drawing_mode::m_dc	include/campaign_editor/mfc_dc_state.h	-		
-member	t_dc_drawing_mode::m_old_mode	include/campaign_editor/mfc_dc_state.h	-		
+member	t_dc_mode::m_dc	include/campaign_editor/mfc_dc_state.h	-		
+member	t_dc_mode::m_old_mode	include/campaign_editor/mfc_dc_state.h	-		
 member	t_dc_selection::m_dc	include/campaign_editor/mfc_dc_state.h	-		
 member	t_dc_selection::m_old_object	include/campaign_editor/mfc_dc_state.h	-		
-member	t_dc_stretch_mode::m_dc	include/campaign_editor/mfc_dc_state.h	-		
-member	t_dc_stretch_mode::m_old_mode	include/campaign_editor/mfc_dc_state.h	-		
 member	t_dc_window_origin::m_dc	include/campaign_editor/mfc_dc_state.h	-		
 member	t_dc_window_origin::m_old_origin	include/campaign_editor/mfc_dc_state.h	-		
 member	t_mfc_file_buffer::m_buffer	include/campaign_editor/mfc_file_buffer.h	-		
@@ -5388,12 +5407,6 @@ member	t_obstacle_paint_brush_layer::m_entries	include/campaign_editor/obstacle_
 member	t_obstacle_paint_brush_layer::m_fill_factor	include/campaign_editor/obstacle_paint_brush_layer.h	-		
 member	t_obstacle_paint_brush_layer::m_outer_extension	include/campaign_editor/obstacle_paint_brush_layer.h	-		
 member	t_obstacle_paint_brush_layer::m_width	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::height_changes	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::height_map	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::object	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::object_id	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::points	include/campaign_editor/obstacle_paint_brush_layer.h	-		
-member	t_place_object_callback_params::pos	include/campaign_editor/obstacle_paint_brush_layer.h	-		
 member	t_obstacle_paint_brush_layer_entry::m_frequency	include/campaign_editor/obstacle_paint_brush_layer_entry.h	-		
 member	t_obstacle_paint_brush_layer_entry::m_object	include/campaign_editor/obstacle_paint_brush_layer_entry.h	-		
 member	t_obstacle_paint_brush_list::m_brushes	include/campaign_editor/obstacle_paint_brush_list.h	-		
@@ -5434,6 +5447,12 @@ member	t_patrol_info_pane::m_template	include/campaign_editor/patrol_info_pane.h
 member	t_patrol_info_pane::m_type	include/campaign_editor/patrol_info_pane.h	-		
 member	t_patrol_info_pane::m_type_label	include/campaign_editor/patrol_info_pane.h	-		
 member	t_patrol_info_pane::m_wander_button	include/campaign_editor/patrol_info_pane.h	-		
+member	t_place_object_callback_params::height_changes	include/campaign_editor/place_object_callback_params.h	-		
+member	t_place_object_callback_params::height_map	include/campaign_editor/place_object_callback_params.h	-		
+member	t_place_object_callback_params::object	include/campaign_editor/place_object_callback_params.h	-		
+member	t_place_object_callback_params::object_id	include/campaign_editor/place_object_callback_params.h	-		
+member	t_place_object_callback_params::points	include/campaign_editor/place_object_callback_params.h	-		
+member	t_place_object_callback_params::pos	include/campaign_editor/place_object_callback_params.h	-		
 member	polymorphic_copy_on_write_ptr_details::t_body::copier	include/campaign_editor/polymorphic_copy_on_write_ptr.h	-		
 member	polymorphic_copy_on_write_ptr_details::t_body::count	include/campaign_editor/polymorphic_copy_on_write_ptr.h	-		
 member	polymorphic_copy_on_write_ptr_details::t_body::value	include/campaign_editor/polymorphic_copy_on_write_ptr.h	-		
@@ -5638,8 +5657,6 @@ member	t_single_scenario_campaign_doc_body::t_impl::m_position	src/campaign_edit
 member	t_single_scenario_campaign_doc_body::t_impl::m_saved	src/campaign_editor/campaign_doc.cpp	-		
 member	-::t_about_box::m_template	src/campaign_editor/campaign_editor.cpp	-		
 member	-::t_campaign_doc_template::m_main_frame	src/campaign_editor/campaign_editor.cpp	-		
-member	-::t_dc_background_mode::m_dc	src/campaign_editor/campaign_editor.cpp	-		
-member	-::t_dc_background_mode::m_old_mode	src/campaign_editor/campaign_editor.cpp	-		
 member	-::t_new_handler::m_old_handler	src/campaign_editor/campaign_editor.cpp	-		
 member	-::t_campaign_window::m_client	src/campaign_editor/campaign_view.cpp	-		
 member	-::t_campaign_window::m_doc_body	src/campaign_editor/campaign_view.cpp	-		
@@ -6472,6 +6489,14 @@ member	-::t_town_sheet_base::m_general_page	src/campaign_editor/edit_town.cpp	-
 member	-::t_town_sheet_base::m_ok_button	src/campaign_editor/edit_town.cpp	-		
 member	-::t_town_sheet_base::m_ok_button_disable_count	src/campaign_editor/edit_town.cpp	-		
 member	-::t_town_sheet_base::m_skills_page	src/campaign_editor/edit_town.cpp	-		
+member	t_editor_army_events::t_data::m_built_in_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
+member	t_editor_army_events::t_data::m_continuous_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
+member	t_editor_army_events::t_data::m_timed_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
+member	t_editor_army_events::t_data::m_triggerable_events	src/campaign_editor/editor_abstract_scriptable_army.cpp	-		
+member	t_editor_hero_events::t_data::m_built_in_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
+member	t_editor_hero_events::t_data::m_continuous_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
+member	t_editor_hero_events::t_data::m_timed_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
+member	t_editor_hero_events::t_data::m_triggerable_events	src/campaign_editor/editor_abstract_scriptable_hero.cpp	-		
 member	-::t_editor_adv_object_writer::m_stream	src/campaign_editor/editor_adv_object_io.cpp	-		
 member	t_factory_entry::m_factory	src/campaign_editor/editor_adv_object_type_factory.cpp	-		
 member	t_major_subtype_entry::m_minor_subtypes	src/campaign_editor/editor_adv_object_type_factory.cpp	-		

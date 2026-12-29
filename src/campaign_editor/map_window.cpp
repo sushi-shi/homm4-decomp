@@ -918,7 +918,8 @@ namespace
 	}
 
 	// A heap whose values know where they stand in it, so that a value can move up when it changes.
-	// t_functor tells which value comes first and keeps the index of each. update is for a value that comes earlier than before.
+	// t_functor tells which value comes first and keeps the index of each. update is for a value
+	// that comes earlier than before.
 	template <class t_type, class t_functor>
 	class t_indexed_heap
 	{

@@ -25,12 +25,7 @@ struct t_new_campaign_options : public t_new_map_options
 class t_new_map_dialog_base : public CDialog
 {
 protected:
-	t_new_map_dialog_base(UINT id, std::string const& table, CWnd* parent, t_new_map_options& options)
-		: m_options(options)
-	{
-		create_dialog_template(id, table, m_template);
-		InitModalIndirect(m_template.get(), parent);
-	}
+	t_new_map_dialog_base(UINT id, std::string const& table, CWnd* parent, t_new_map_options& options);
 
 	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();

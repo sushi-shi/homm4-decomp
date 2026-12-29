@@ -1,9 +1,9 @@
 // A layer of an obstacle brush: the obstacles that it places, and where. The first layer lies along
 // the border of the painted ground and each further one inside of the one before it.
 //
-// Evidence: the name of the layer is in the type information. The other names are ours; the settings are named after the labels of their dialog.
-// The unit stands between obstacle_brush_properties_dialog and obstacle_tool_options_dialog, where
-// the alphabet puts it.
+// Evidence: the name of the layer is in the type information. The other names are ours; the
+// settings are named after the labels of their dialog. The unit stands between
+// obstacle_brush_properties_dialog and obstacle_tool_options_dialog, where the alphabet puts it.
 #ifndef OBSTACLE_PAINT_BRUSH_LAYER_H
 #define OBSTACLE_PAINT_BRUSH_LAYER_H
 

@@ -118,14 +118,14 @@ public:
 	}
 	t_editor_hero& operator=(t_editor_hero const& other);
 	bool           read(std::streambuf& stream);
-	std::auto_ptr<t_editor_artifact> remove_artifact(t_artifact_slot slot) // empty if the slot was empty
-	{
-		return std::auto_ptr<t_editor_artifact>(m_artifacts[slot].release());
-	}
 	void set_ai_importance(t_ai_importance ai_importance);
 	void set_artifact(std::auto_ptr<t_editor_artifact> artifact, t_artifact_slot slot)
 	{
 		m_artifacts[slot] = artifact;
+	}
+	std::auto_ptr<t_editor_artifact> remove_artifact(t_artifact_slot slot) // empty if the slot was empty
+	{
+		return std::auto_ptr<t_editor_artifact>(m_artifacts[slot].release());
 	}
 	void set_biography(std::string const& biography)
 	{

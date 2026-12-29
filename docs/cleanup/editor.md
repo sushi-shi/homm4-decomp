@@ -141,9 +141,29 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   on the entry constructors. A new constant in the header changes `0x5e4ac0`. `b8a1ac216` restored the Weight
   command for an individual entry. The layer has a separate fill percentage. All 4,873 comparisons in the 67
   consumers of the command ID held.
-- **Next, script values and dialogs.** Compare action and expression reader limits with edit controls. Review the
-  two `is_valid(...) == false` loops alongside the script model. Take toolkit layout and map windows after their
-  current matching work.
+- **Map sizes, town choices and slots.** `182c15787` used the game's three size limits and kept 304 for an extra-large
+  map at `0x747758`. Keep the six distinct building rows at `0x741268`. The random town can have a guild even though
+  a Might town cannot. The stack description now includes the bow slot. All 1,307 comparisons held.
+- **Object visitors and palette lists.** `507187f01` recorded the 50 pairs of mutable and const visits at `0x7234e4`.
+  Keep the named result in the artifact clone for the copy call at `0x53e520`. `82f82a221` recovered the ten flags in
+  the palette list style from keyboard, drag, tooltip, drawing and button handlers. All 4,677 comparisons in 88 units
+  held. `f858c2d31` restored the hidden base visits and the script exceptions' `what()` overrides. When their parent
+  functions change, check the placements of the inlined and folded functions too.
+- **Script actions.** `f13d314e7` shared eight limits between controls and readers. A dwelling number of eight
+  fails at `0x5a1610` but passes in the game at `0x81f720`. Keep the building enum range. Including `town.h` just for
+  its dwelling count changes nine functions. Both first-target loops retain ordinary enum steps. The action loop
+  breaks on success to keep the exception path at `0x4aae20`. Retest the device context and adjustment references with any
+  further evidence for the factory declarations. All 1,124 comparisons held.
+- **Script expressions.** `ebe00c15d` shared the four operand operations across arithmetic, logical and relational
+  expressions. The dialogs take five digits through `SHRT_MAX`. Their map fields are 32-bit. Keep the long writers
+  at `0x5ac990` and `0x5acb40` and direct name table lookups in the factory constructors. Calling the traits getter
+  changes 17 functions. Preserve the missing parentheses after a minus at `0x5a8f20`. All 2,638 comparisons held.
+- **Selections and default armies.** `83d528b84` used enum ranges in the skill, spell, altar and artifact lists and
+  restored the existing change handlers when opening two dialogs. Keep the count guarded in `0x499630` and the
+  campaign portrait choice as the control's male flag. A direct `hero.h` include adds a global initializer.
+  Check the ship lookup against the next available town loop. All 159 comparisons held.
+- **Next, object and campaign readers.** Compare marker versions, the team bit set and cut-scene tables. Then
+  review terrain controls, palette windows, campaign I/O, frame and view lifetimes, and the string tables.
 
 Choose the next group from the inventory. A unit selects its source and same-named header from a scan across all files,
 so duplicates in other units remain visible.

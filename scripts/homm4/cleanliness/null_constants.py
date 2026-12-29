@@ -6,6 +6,8 @@
 
 As in homm3, ask for the file location of a token passed to a macro. Its expansion location
 would give the start of the macro instead. Never rewrite a zero that the macro itself supplies.
+
+A zero in an assert stays if the debug map has this text: `m_cache != 0` is how the original spelled it. The last line counts these.
 """
 from __future__ import annotations
 
@@ -14,6 +16,7 @@ import ctypes
 import re
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from functools import cache
 from pathlib import Path
 
 from clang import cindex
@@ -21,7 +24,7 @@ from clang.cindex import CursorKind as K
 from clang.cindex import TypeKind as T
 
 from homm4.compile import cc
-from homm4.core import clang, image
+from homm4.core import clang, image, tsv
 from homm4.core.project import ROOT, sources
 
 POINTERS = {T.POINTER, T.MEMBERPOINTER, T.BLOCKPOINTER}
@@ -131,15 +134,27 @@ def read(source: Path):
     return sites(unit, files), errors
 
 
+@cache
+def proven() -> re.Pattern:
+    """The asserts whose text the debug map has. It cuts a text after 32 characters and writes `...`; blanks may differ."""
+    found = []
+    for row in tsv.read(ROOT / "config/symbols/variables.tsv"):
+        if row["kind"] == "assert":
+            words = re.findall(r"\w+|\S", row["name"].removesuffix("..."))
+            found.append(r"\s*".join(map(re.escape, words)) + ("" if row["name"].endswith("...") else r"\s*\)"))
+    return re.compile(rf"\bassert\(\s*(?:{'|'.join(found)})".encode())
+
+
 def findings(data: bytes, conversions: dict[int, set[str]]):
     pointers = {kind.name for kind in POINTERS}
+    original = [match.span() for match in proven().finditer(data)]
     for offset, types in sorted(conversions.items()):
         token = TOKEN.match(data, offset)
         if not token:
             raise ValueError(f"source changed at offset {offset}")
         if types <= pointers:
             if token[0] == b"0":
-                yield offset, "zero-pointer"
+                yield offset, "proven" if any(start < offset < end for start, end in original) else "zero-pointer"
         elif types & pointers:
             yield offset, "mixed"
         elif token[0] == b"NULL":
@@ -176,6 +191,8 @@ def main(argv: list[str] | None = None) -> int:
         edits = []
         for offset, reason in findings(data, by_file[path]):
             counts[reason] += 1
+            if reason == "proven":
+                continue
             line = data.count(b"\n", 0, offset) + 1
             column = offset - data.rfind(b"\n", 0, offset)
             print(f"{path.relative_to(ROOT)}:{line}:{column} {reason}")
@@ -186,5 +203,6 @@ def main(argv: list[str] | None = None) -> int:
                 data = data[:offset] + b"NULL" + data[offset + 1:]
             path.write_bytes(data)
     print(f"[null-constants] {counts['zero-pointer']} pointer zeros{' changed' if args.fix else ''}, "
-          f"{counts['mixed']} mixed uses, {counts['check-NULL']} other NULL, {incomplete} of {len(files)} units read in part")
+          f"{counts['proven']} proven by an assert of the debug build, {counts['mixed']} mixed uses, {counts['check-NULL']} other NULL, "
+          f"{incomplete} of {len(files)} units read in part")
     return 0

@@ -525,8 +525,11 @@ void t_network_setup::t_player_panel::set_visible(bool visible)
 	m_window->set_visible(visible);
 }
 
-// Evidence: set_name_dimmed does the same as the last line, but read() shows in Complete and in the
-// Chinese edition that it is not called.
+// FLAGGED FOR CLEANUP (accepted for 100%): the last line, which is the body of set_name_dimmed().
+//
+// Evidence: with a call of it this function is the same, but read(), which has a copy of this one,
+// is 82.49 and keeps no resize() of its own. It asks for 6 to 11 tuples more than the call gives,
+// here or in one of the other functions that it copies.
 VA(0x006eafd0, 0xfc)
 void t_network_setup::t_player_panel::set_ready(bool ready)
 {

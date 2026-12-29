@@ -23,7 +23,7 @@ about = "Byte-exact Complete 3.0 reconstruction, evidence and matching tools"
 
 [branch.source]
 ref = "source-complete-3.0"
-about = "Generated C++ that reproduces the original game link. Never edit by hand."
+about = "Generated C++ of the game and its campaign editor that reproduces the original links. Never edit by hand."
 
 [branch.engine]
 ref = "engine-complete-3.0"
@@ -38,8 +38,8 @@ from = "decomp"
 to = "source"
 kind = "export"
 
-# The exact build ends with its own comparison; the digest is that of
-# [inputs.retail] in config/project.toml.
+# Each exact build ends with its own comparison; the digests are those of
+# [inputs.retail] and [inputs.editor-3_0] in config/project.toml.
 [[edge.check]]
 name = "byte-exact game"
 run = ["nix", "run", ".#exact", "--", "{exe:retail}"]
@@ -49,6 +49,20 @@ sha256 = "b7c2f6caeeba640b1c5f1d812b172938bb4dd4ec62e34ec93ad827bd1ffaec87"
 [[edge.check]]
 name = "default build"
 run = ["nix", "run", ".", "--", "{exe:retail}"]
+
+[[edge.check]]
+name = "default build of the campaign editor"
+run = ["nix", "run", ".", "--", "{exe:editor-3_0}"]
+needs = "src/campaign_editor"
+
+# This one fails, and the export with it, until `homm4 --image editor link
+# --exact` gives the original.
+[[edge.check]]
+name = "byte-exact campaign editor"
+run = ["nix", "run", ".#exact", "--", "{exe:editor-3_0}"]
+needs = "src/campaign_editor"
+output = "build/exact/src/campaign_editor/campaign_editor.exe"
+sha256 = "5deed9f176cc039c2465bceb4f6b84fa3d023848831834987d545284a2ced56f"
 
 [[edge]]
 from = "source"

@@ -85,13 +85,16 @@ runtime and of the 3D controls is read so, and of MFC everything except:
   them under that name, and the ten that differ call into the toolkit. Small pieces of `bartool.obj`, `viewform.obj` and
   `winsplit.obj` inside the toolkit's stretch are the same kind: 25 functions, 981 bytes.
 
-The names of 3,012 relocations of the placed sections stand at one address each in the program. 8 stand at several.
+The names of 3,015 relocations of the placed sections stand at one address each in the program. 6 stand at several.
 
 The toolchain release lacks HTML Help Workshop and the toolkit with its Foundation Library.
 The editor uses our [declaration](../../include/htmlhelp.h) and the two functions we recovered from the
 [linked HTML Help object](../../vendor/htmlhelp/htmlhelp.cpp). The first looks up ordinal 14 in the control.
-The second reads the control's registered path. VC6 with `/O1 /Oy-` gives both bodies, including the
-fallback to the bare file name and the failure path.
+The second reads the control's registered path. VC5 with `/O1 /Oy-` gives both bodies, including the
+fallback to the bare file name and the failure path. Its data say more of the source: the two texts are arrays of constants (0x34dd18 and
+0x34dd28, one section with an alignment of 8), and the three variables of `HtmlHelpA` stand 8 bytes apart (0x457a10, 0x457a18,
+0x457a20) in 24 bytes. So three others stand between them. Our source gives them to `HtmlHelpW`, which Microsoft's header has, too,
+and which LINK dropped.
 
 ## zlib and SmartHeap are the game's
 
@@ -227,8 +230,10 @@ archive that owns them.
   of which it has no more, brings the 18 objects of MFC's OLE documents, all of them without a function in the program.
 - The same table says which class the toolkit meant where LINK kept one body for several, for the whole body or for one call. The
   class of a call is that of the constructor of the member it is made on.
-- Three functions of the toolkit are equal to functions of MFC and of the runtime, and LINK kept the toolkit's. They are sections of
-  their own in the staged object, so LINK can merge them again.
+- Eight functions of the toolkit are equal to functions of MFC and of the runtime, one more is an inline function of MFC, and six are type
+  information of MFC's `CObArray`, `CDockState` and `CRectTracker`. The program has the toolkit's copy of each: calls, virtual tables and
+  records of the libraries lead into the toolkit's stretch. They are sections of their own in the staged object, so LINK decides
+  between them and the libraries' again.
 
 Direct transfers inside a section keep their displacements. Crossings get relative
 relocations. The absolute fields come from the census, the exception handlers and
@@ -243,14 +248,16 @@ The binary input never enters the repository or the source score. The
 [class and slot inventory](../todos/objective-toolkit.md) documents the interface
 used by the Windows sources. The portable editor uses its own dialog controls.
 
-## What LINK still chooses otherwise
+## Which of several equal functions LINK kept
 
-Where several functions have the same bytes, LINK keeps the first of a sorted list of all functions of the program. The sort is not
-stable, so which of the equal ones comes first depends on the whole list, the editor's own functions included. The objects of the
-libraries, their order and the imports are the original's, and still LINK keeps another copy in places: `link-diff --shifts` counts
-88 steps of the cause `fold` in the libraries for the stock link of 29 December 2026, and 47 for the link with the
-[tables](../../config/exact/editor/fold.tsv). The list of the editor's own functions is not the original's yet. Whether these
-choices come right with it is not known: the finished game needs 18 rows for its libraries in the same table.
+LINK makes one function of several only if they agree in the name and the flags of their section, in the rule for duplicates, in the
+checksum and in the bytes with what these lead to. At 3,578 places of the program names of the libraries lead to a function, and no two
+names of one place differ in the first three. So MFC's `ret` in `.text$AFX_CORE1` stays beside the one in `.text$AFX_CMNCTL`, and the toolkit has two of them for the
+libraries: one for functions that may be there once (`__fpclear`), one for those that every object can bring (`~COccManager`).
+
+The first of a sorted list of all functions stays. The sort is not stable, so the choice depends on the whole list, the editor's own
+functions included. Where the stock LINK keeps another copy, [fold.tsv](../../config/exact/editor/fold.tsv) has a row for the link with
+`--exact`. With these rows every function of the libraries stands at its address.
 
 ## What is not known
 

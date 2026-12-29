@@ -29,19 +29,25 @@ template <COLORREF (CDC::*t_set_color)(COLORREF)>
 class t_dc_color
 {
 public:
-	t_dc_color(CDC& dc, COLORREF color)
-		: m_dc(dc), m_old_color((dc.*t_set_color)(color))
-	{
-	}
-	~t_dc_color()
-	{
-		(m_dc.*t_set_color)(m_old_color);
-	}
+	t_dc_color(CDC& dc, COLORREF color);
+	~t_dc_color();
 
 private:
 	CDC&     m_dc;
 	COLORREF m_old_color;
 };
+
+template <COLORREF (CDC::*t_set_color)(COLORREF)>
+t_dc_color<t_set_color>::t_dc_color(CDC& dc, COLORREF color)
+	: m_dc(dc), m_old_color((dc.*t_set_color)(color))
+{
+}
+
+template <COLORREF (CDC::*t_set_color)(COLORREF)>
+t_dc_color<t_set_color>::~t_dc_color()
+{
+	(m_dc.*t_set_color)(m_old_color);
+}
 
 typedef t_dc_color<&CDC::SetBkColor>   t_dc_background_color;
 typedef t_dc_color<&CDC::SetTextColor> t_dc_text_color;

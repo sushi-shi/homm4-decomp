@@ -9,8 +9,8 @@
 
 `source-complete-3.0` is read-only, and it is the default branch of the
 repository. Each export removes the matching machinery and proves that a
-fresh checkout still reproduces the original game link. This checks the
-executable, including its original bugs.
+fresh checkout still reproduces the original links of the game and of the
+campaign editor. This checks both executables, including their original bugs.
 
 **Engine keeps Complete compatible.** Keep hand edits small: every line
 that differs from source can conflict with the next export. A stronger type
@@ -82,6 +82,8 @@ compiler variables cannot stand in for the flake's.
 |---|---|---|
 | decomp -> source | `nix run .#exact -- heroes4.exe` writes `heroes4-gog.exe` with the digest of the original | the exact build of a fresh clone gives the original, byte for byte |
 | decomp -> source | `nix run . -- heroes4.exe` | the usual build, which tells LINK nothing, links |
+| decomp -> source | `nix run . -- campaign_editor.exe` | so does that of the campaign editor, with nothing of the game's executable |
+| decomp -> source | `nix run .#exact -- campaign_editor.exe` writes `campaign_editor.exe` with the digest of the original | the exact build gives the original editor, byte for byte. It fails, and the export with it, until `homm4 --image editor link --exact` does |
 | source -> engine | `nix run . -- heroes4.exe` | the engine builds with Visual C++ 6.0 |
 | source -> engine | `nix run .#cxx17 -- heroes4.exe`, once the branch has it | and as C++17 |
 
@@ -118,8 +120,11 @@ homm4 ripple export [--push] [--fetch]
 ```
 
 Run it in a checkout of `decomp-complete-3.0` (the branch, not a lane
-branch or a detached HEAD) with nothing uncommitted or untracked, and with
-the tables that `homm4 clean` reads in `build/`. It:
+branch or a detached HEAD) with nothing uncommitted or untracked, with
+the tables that `homm4 clean` reads in `build/`, and with both executables
+staged and the editor's objects built (`homm4 --image editor build`): the
+[tables of its libraries](clean-source.md#the-campaign-editor) come from
+them. It:
 
 1. with `--push`, fetches decomp and source and refuses when the decomp
    commit is not on `origin` yet (push decomp first) or when `origin`'s
@@ -139,8 +144,8 @@ the tables that `homm4 clean` reads in `build/`. It:
    for inspection and exits 1.
 
 Output and check logs go to the terminal and to
-`build/ripple/export-<time>.log`. The checks compile the whole game twice
-under Wine; run it with `nice -n 19` on a shared machine and set
+`build/ripple/export-<time>.log`. The checks compile the game and the campaign
+editor twice under Wine; run it with `nice -n 19` on a shared machine and set
 `CMAKE_BUILD_PARALLEL_LEVEL` to bound the build. A run in a scratch clone
 whose `origin` is a bare repository beside it, with a file test in place of
 the two builds:

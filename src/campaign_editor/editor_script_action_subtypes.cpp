@@ -1,6 +1,6 @@
 #include "stdafx.h"
 
-#include "editor_script_action_values.h"
+#include "editor_script_action_subtypes.h"
 
 #include <map>
 
@@ -45,29 +45,35 @@ namespace
 	class t_action_subtype_factory : private t_editor_script_action_factory
 	{
 	public:
-		t_action_subtype_factory()
-			: t_editor_script_action_factory(t_type)
-		{
-		}
+		t_action_subtype_factory();
 
-		virtual std::auto_ptr<t_editor_script_action> read(std::streambuf& stream, int version) const
-		{
-			typedef typename t_editor_script_action_class<t_type>::t_class t_class;
-
-			try
-			{
-				return std::auto_ptr<t_editor_script_action>(new t_class(stream, version));
-			}
-			catch (t_failed_to_read_script_action const&)
-			{
-			}
-
-			return std::auto_ptr<t_editor_script_action>(NULL);
-		}
+		virtual std::auto_ptr<t_editor_script_action> read(std::streambuf& stream, int version) const;
 
 	private:
 		t_action_subtype_factory<static_cast<t_script_action_type>(t_type + 1)> m_next;
 	};
+
+	template <t_script_action_type t_type>
+	t_action_subtype_factory<t_type>::t_action_subtype_factory()
+		: t_editor_script_action_factory(t_type)
+	{
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_editor_script_action> t_action_subtype_factory<t_type>::read(std::streambuf& stream, int version) const
+	{
+		typedef typename t_editor_script_action_class<t_type>::t_class t_class;
+
+		try
+		{
+			return std::auto_ptr<t_editor_script_action>(new t_class(stream, version));
+		}
+		catch (t_failed_to_read_script_action const&)
+		{
+		}
+
+		return std::auto_ptr<t_editor_script_action>(NULL);
+	}
 
 	template <>
 	class t_action_subtype_factory<k_script_action_type_count>
@@ -722,6 +728,12 @@ std::string get_description(t_editor_script_set_player_message<k_script_set_vict
 	                               action.get_target(), action.get_text(), indent);
 }
 
+t_editor_script_player_action_base::t_editor_script_player_action_base(std::streambuf& stream, int version)
+{
+	if (!read(stream, version))
+		throw t_failed_to_read_script_action();
+}
+
 VA(0x0059e100, 0xfb)
 bool t_editor_script_player_action_base::read(std::streambuf& stream, int version)
 {
@@ -766,18 +778,17 @@ bool t_editor_script_branch_action_base::read(std::streambuf& stream, int versio
 	return true;
 }
 
+t_editor_script_conditional::t_editor_script_conditional(t_editor_script_conditional const& other)
+	: t_editor_script_action_subtype_base<k_script_conditional>(other), t_editor_script_branch_action_base(other),
+	  m_condition(other.m_condition->clone())
+{
+}
+
 VA(0x0059e4a0, 0xc2)
 t_editor_script_conditional::t_editor_script_conditional(
 	std::auto_ptr<t_editor_script_boolean_expression> condition, std::auto_ptr<t_editor_script_action> true_subaction,
 	std::auto_ptr<t_editor_script_action> false_subaction)
 	: t_editor_script_branch_action_base(true_subaction, false_subaction), m_condition(condition)
-{
-}
-
-VA(0x0059e570, 0x85)
-t_editor_script_branch_action_base::t_editor_script_branch_action_base(
-	std::auto_ptr<t_editor_script_action> true_subaction, std::auto_ptr<t_editor_script_action> false_subaction)
-	: m_true_subaction(true_subaction), m_false_subaction(false_subaction)
 {
 }
 
@@ -912,6 +923,12 @@ t_editor_script_sequence_base::t_editor_script_sequence_base(t_editor_script_seq
 		m_actions.push_back((*i)->clone());
 }
 
+t_editor_script_sequence_base::t_editor_script_sequence_base(std::streambuf& stream, int version)
+{
+	if (!read(stream, version))
+		throw t_failed_to_read_script_action();
+}
+
 VA(0x0059f290, 0x1ea)
 bool t_editor_script_sequence_base::read(std::streambuf& stream, int version)
 {
@@ -981,6 +998,11 @@ inline void t_editor_script_sequence_base::import_text(std::istream& stream)
 
 	for (t_action_vector::const_iterator i = m_actions.begin(); i != end; ++i)
 		(*i)->import_text(stream);
+}
+
+t_editor_script_sequence::t_editor_script_sequence(std::streambuf& stream, int version)
+	: t_editor_script_sequence_base(stream, version)
+{
 }
 
 VA(0x0059f5b0, 0x2f)

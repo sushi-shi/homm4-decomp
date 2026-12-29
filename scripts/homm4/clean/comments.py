@@ -52,7 +52,7 @@ STAR = re.compile(r"^ *\*(?!/)|^ *$")
 #: A sentence that says which part of the form is ours. What stands behind that is the reason.
 CHOICE = re.compile(r"^(?P<opening>(?:Evidence: )?(?:[Cc]hosen, n|N)ot proven: )|^(?:Evidence: )?(?P<what>.+?) (?P<verb>is|are) chosen(?:,| and) not proven\b")
 EVIDENCE = re.compile(r"^Evidence\b")
-SIZE = re.compile(r"^SIZE\(\w+, 0x[0-9a-f]+\)$")
+SIZE = re.compile(r"^SIZE\([\w:]+, 0x[0-9a-f]+\)(?: with .+)?$")
 #: The end of a sentence, and what divides one.
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z`\"0-9]|[a-z]+_\w)")
 CLAUSE = re.compile(r"(?<=[:;])\s+")

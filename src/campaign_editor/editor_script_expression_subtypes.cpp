@@ -29,29 +29,36 @@ namespace
 	class t_numeric_expression_subtype_factory : private t_editor_script_numeric_expression_factory
 	{
 	public:
-		t_numeric_expression_subtype_factory()
-			: t_editor_script_numeric_expression_factory(t_type)
-		{
-		}
+		t_numeric_expression_subtype_factory();
 
-		virtual std::auto_ptr<t_editor_script_numeric_expression> read(std::streambuf& stream, int version) const
-		{
-			typedef typename t_editor_script_numeric_expression_class<t_type>::t_class t_class;
-
-			try
-			{
-				return std::auto_ptr<t_editor_script_numeric_expression>(new t_class(stream, version));
-			}
-			catch (t_failed_to_read_expression const&)
-			{
-			}
-
-			return std::auto_ptr<t_editor_script_numeric_expression>(NULL);
-		}
+		virtual std::auto_ptr<t_editor_script_numeric_expression> read(std::streambuf& stream, int version) const;
 
 	private:
 		t_numeric_expression_subtype_factory<static_cast<t_script_numeric_expression_type>(t_type + 1)> m_next;
 	};
+
+	template <t_script_numeric_expression_type t_type>
+	t_numeric_expression_subtype_factory<t_type>::t_numeric_expression_subtype_factory()
+		: t_editor_script_numeric_expression_factory(t_type)
+	{
+	}
+
+	template <t_script_numeric_expression_type t_type>
+	std::auto_ptr<t_editor_script_numeric_expression>
+	t_numeric_expression_subtype_factory<t_type>::read(std::streambuf& stream, int version) const
+	{
+		typedef typename t_editor_script_numeric_expression_class<t_type>::t_class t_class;
+
+		try
+		{
+			return std::auto_ptr<t_editor_script_numeric_expression>(new t_class(stream, version));
+		}
+		catch (t_failed_to_read_expression const&)
+		{
+		}
+
+		return std::auto_ptr<t_editor_script_numeric_expression>(NULL);
+	}
 
 	template <>
 	class t_numeric_expression_subtype_factory<k_script_numeric_expression_type_count>
@@ -64,29 +71,36 @@ namespace
 	class t_boolean_expression_subtype_factory : private t_editor_script_boolean_expression_factory
 	{
 	public:
-		t_boolean_expression_subtype_factory()
-			: t_editor_script_boolean_expression_factory(t_type)
-		{
-		}
+		t_boolean_expression_subtype_factory();
 
-		virtual std::auto_ptr<t_editor_script_boolean_expression> read(std::streambuf& stream, int version) const
-		{
-			typedef typename t_editor_script_boolean_expression_class<t_type>::t_class t_class;
-
-			try
-			{
-				return std::auto_ptr<t_editor_script_boolean_expression>(new t_class(stream, version));
-			}
-			catch (t_failed_to_read_expression const&)
-			{
-			}
-
-			return std::auto_ptr<t_editor_script_boolean_expression>(NULL);
-		}
+		virtual std::auto_ptr<t_editor_script_boolean_expression> read(std::streambuf& stream, int version) const;
 
 	private:
 		t_boolean_expression_subtype_factory<static_cast<t_script_boolean_expression_type>(t_type + 1)> m_next;
 	};
+
+	template <t_script_boolean_expression_type t_type>
+	t_boolean_expression_subtype_factory<t_type>::t_boolean_expression_subtype_factory()
+		: t_editor_script_boolean_expression_factory(t_type)
+	{
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	std::auto_ptr<t_editor_script_boolean_expression>
+	t_boolean_expression_subtype_factory<t_type>::read(std::streambuf& stream, int version) const
+	{
+		typedef typename t_editor_script_boolean_expression_class<t_type>::t_class t_class;
+
+		try
+		{
+			return std::auto_ptr<t_editor_script_boolean_expression>(new t_class(stream, version));
+		}
+		catch (t_failed_to_read_expression const&)
+		{
+		}
+
+		return std::auto_ptr<t_editor_script_boolean_expression>(NULL);
+	}
 
 	template <>
 	class t_boolean_expression_subtype_factory<k_script_boolean_expression_type_count>
@@ -599,6 +613,28 @@ bool is_valid_variable_name(std::string const& name)
 	    && std::find_if(name.begin(), name.end(), is_invalid_variable_name_char) == name.end();
 }
 
+t_editor_script_numeric_variable::t_editor_script_numeric_variable(std::streambuf& stream, int version)
+{
+	if (!read_string16(stream, m_name))
+		throw t_failed_to_read_expression();
+}
+
+bool t_editor_script_numeric_variable::write_data(std::streambuf& stream) const
+{
+	return write_string16(stream, m_name);
+}
+
+t_editor_script_boolean_variable::t_editor_script_boolean_variable(std::streambuf& stream, int version)
+{
+	if (!read_string16(stream, m_name))
+		throw t_failed_to_read_expression();
+}
+
+bool t_editor_script_boolean_variable::write_data(std::streambuf& stream) const
+{
+	return write_string16(stream, m_name);
+}
+
 VA(0x005ac8f0, 0x9f)
 t_editor_script_numeric_literal::t_editor_script_numeric_literal(std::streambuf& stream, int version)
 {
@@ -610,16 +646,6 @@ t_editor_script_numeric_literal::t_editor_script_numeric_literal(std::streambuf&
 	{
 		throw t_failed_to_read_expression();
 	}
-}
-
-bool t_editor_script_numeric_variable::write_data(std::streambuf& stream) const
-{
-	return write_string16(stream, m_name);
-}
-
-bool t_editor_script_boolean_variable::write_data(std::streambuf& stream) const
-{
-	return write_string16(stream, m_name);
 }
 
 VA(0x005ac990, 0x8e)

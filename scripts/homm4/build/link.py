@@ -137,27 +137,6 @@ def causes(missing: dict[str, set[str]]) -> list[tuple[str, ...]]:
     return sorted(rows, key=lambda row: (CAUSES.index(row[0]), row[1]))
 
 
-def script_files(script: Path, original: list[resources.Resource]) -> dict[Path, bytes]:
-    """The binary inputs named by this script. Only the editor uses a res subfolder."""
-    kinds = {"ICON": resources.GROUP_ICON, "CURSOR": resources.GROUP_CURSOR, "BITMAP": resources.BITMAP, "TYPELIB": "TYPELIB"}
-    files = {}
-    pattern = r'^(\d+) (ICON|CURSOR|BITMAP|TYPELIB) "((?:res\\\\)?[\w.-]+)"$'
-    for number, statement, name in re.findall(pattern, script.read_text("latin-1"), re.M):
-        key = kinds[statement], int(number)
-        matches = [item for item in original if (item.kind, item.name) == key]
-        if len(matches) != 1:
-            raise SystemExit(f"[link] {script.name} needs one {statement} {number}, found {len(matches)}")
-        item, = matches
-        if statement == "BITMAP":
-            data = resources.bitmap_file(item)
-        elif statement == "TYPELIB":
-            data = item.data
-        else:
-            data = resources.picture_file(original, item)
-        files[Path(name.replace("\\\\", "/"))] = data
-    return files
-
-
 def compile_script() -> Path:
     """Run RC, then compare every compiled resource to the selected program."""
     folder, out, original = FOLDER / "rc", IMAGE.with_suffix(".res"), resources.of_image(Pe(VIEW))
@@ -170,7 +149,7 @@ def compile_script() -> Path:
         scripts.extend(TOOLKIT.glob("*.rc"))
         includes = [tree / "mfc/INCLUDE", *includes, TOOLKIT]
     for script in scripts:
-        for name, data in script_files(script, original).items():
+        for name, data in resources.script_files(script, original).items():
             (folder / name).parent.mkdir(exist_ok=True)
             (folder / name).write_bytes(data)
     out.unlink(missing_ok=True)

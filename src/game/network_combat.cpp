@@ -148,8 +148,11 @@ namespace
 
 // Evidence: the boat's type goes through the operator, its copy has a place of its own in the
 // frame; the copies that put() gets of the other values lie in the place of a parameter. The
-// inliner asks for 22 to 30 more than a function without the locals for the player, the castle and
-// the town's type. Which of them the original has is not known.
+// frame also shows the local for the player's number.
+//
+// Chosen for the match, not proven: the locals for the level of the castle and for the town's type,
+// written like the one for the player. The inliner asks for 22 to 30 more than a function without
+// all four, and with any one left out a call differs.
 VA(0x007a59c0, 0x632)
 bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, long seed,
                        t_saved_combat const* saved_combat)

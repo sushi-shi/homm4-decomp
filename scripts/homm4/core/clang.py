@@ -73,7 +73,7 @@ def message_maps(text: str) -> str:
 
 def descriptions(text: str) -> str:
     """VC6 looks up ::get_description when it instantiates the script subtype templates. Give clang the base overloads
-    of editor_script_action_values.h, editor_script_simple_boolean_expression.h and editor_script_expression_values.h
+    of editor_script_action_subtypes.h, editor_script_simple_boolean_expression.h and editor_script_expression_values.h
     as soon as the return type is known."""
     return text + """
 class t_editor_script_action;

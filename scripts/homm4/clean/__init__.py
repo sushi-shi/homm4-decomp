@@ -7,14 +7,20 @@
     homm4 clean --without-lines --verify    the same check on a tree without the empty lines of the exact build; it notes which
                                      files need them, and from then on only these get them
     homm4 clean --publish BRANCH     commit build/clean on the local branch; nothing is pushed
+    homm4 --image editor clean --verify, --usual, --without-lines --verify      the same checks for the campaign editor. The tree is one
+                                     for both programs, and `homm4 clean` needs the editor's objects: `homm4 --image editor build`
 
 docs/tooling/clean-source.md has the rules. The branch is never edited by hand: what is wrong there is put right here.
 """
 from __future__ import annotations
 
 import argparse
+import os
+import subprocess
+import sys
 
 from homm4.clean import publish, source, verify
+from homm4.core import image
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -24,12 +30,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--usual", action="store_true")
     parser.add_argument("--without-lines", action="store_true")
     parser.add_argument("--publish", metavar="BRANCH")
+    parser.add_argument("--write-only", action="store_true", help=argparse.SUPPRESS)        # with --without-lines, for `second`
     args = parser.parse_args(argv)
-    if args.publish:
-        publish.check(args.publish)
-    if args.without_lines and (args.publish or not args.verify):
+    if args.without_lines and (args.publish or not (args.verify or args.write_only)):
         raise SystemExit("[clean] --without-lines measures, with --verify: it writes a tree without the empty lines, compares its "
                          "objects and notes the files that need lines")
+    if not image.IS_GAME:
+        return second(args)
+    if args.publish:
+        publish.check(args.publish)
     count = source.generate(not args.without_lines)
     if args.sentences is not None:
         for rule, place, sentence in count.sentences:
@@ -44,3 +53,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.publish:
         publish.publish(args.publish)
     return 0
+
+
+def second(args: argparse.Namespace) -> int:
+    """The checks of the campaign editor. A process of the game writes the tree, since that is made of the game's tables, too."""
+    if args.publish or args.sentences is not None or not (args.verify or args.usual):
+        raise SystemExit("[clean] the tree is one for both programs, so `homm4 clean` writes it; here there are --verify and --usual")
+    command = [sys.executable, "-m", "homm4", "clean", *(["--without-lines"] if args.without_lines else []), "--write-only"]
+    if subprocess.run(command, env={**os.environ, image.ENV: image.GAME}, check=False).returncode:
+        return 1
+    measured = {rows[0][0] for _, _, rows in source.files(source.Count()) if rows} if args.without_lines else None
+    return (verify.run(measured) if args.verify else 0) or (verify.usual() if args.usual else 0)

@@ -27,6 +27,46 @@
 // fields. The member names are inferred.
 namespace
 {
+	// The dialogs live inside the expression pane. Their controls hold the values until
+	// the parent asks for an expression, at which time the dialog makes a new copy.
+	class t_expression_dialog_base : public CDialog
+	{
+	public:
+		class t_create_failure : public std::exception
+		{
+		public:
+			virtual char const* what() const;
+		};
+
+	protected:
+		void create(UINT id, char const* table, CWnd* parent);
+
+	private:
+		t_dialog_template m_template;
+	}; // SIZE(t_expression_dialog_base, 0x60)
+
+	char const* t_expression_dialog_base::t_create_failure::what() const
+	{
+		return "";
+	}
+
+	VA(0x004b5740, 0x104)
+	void t_expression_dialog_base::create(UINT id, char const* table, CWnd* parent)
+	{
+		create_dialog_template(id, table, m_template);
+		if (!CreateIndirect(m_template.get(), parent))
+			throw t_create_failure();
+	}
+
+	template <class t_expression>
+	class t_expression_dialog : public t_expression_dialog_base
+	{
+	public:
+		typedef t_expression t_value_type;
+
+		virtual std::auto_ptr<t_expression> get_expression() const = 0;
+	};
+
 	// What the pane and the dialog need to know of each kind of expression.
 	//
 	// Evidence: the default type, the names of the dialogs and those of the types stand in front of
@@ -156,46 +196,6 @@ namespace
 		return *k_boolean_names[type];
 	}
 
-	// The dialogs live inside the expression pane. Their controls hold the values until
-	// the parent asks for an expression, at which time the dialog makes a new copy.
-	class t_expression_dialog_base : public CDialog
-	{
-	public:
-		class t_create_failure : public std::exception
-		{
-		public:
-			virtual char const* what() const;
-		};
-
-	protected:
-		void create(UINT id, char const* table, CWnd* parent);
-
-	private:
-		t_dialog_template m_template;
-	}; // SIZE(t_expression_dialog_base, 0x60)
-
-	char const* t_expression_dialog_base::t_create_failure::what() const
-	{
-		return "";
-	}
-
-	VA(0x004b5740, 0x104)
-	void t_expression_dialog_base::create(UINT id, char const* table, CWnd* parent)
-	{
-		create_dialog_template(id, table, m_template);
-		if (!CreateIndirect(m_template.get(), parent))
-			throw t_create_failure();
-	}
-
-	template <class t_expression>
-	class t_expression_dialog : public t_expression_dialog_base
-	{
-	public:
-		typedef t_expression t_value_type;
-
-		virtual std::auto_ptr<t_expression> get_expression() const = 0;
-	};
-
 	class t_variable_name_edit : public CEdit
 	{
 	protected:
@@ -224,17 +224,9 @@ namespace
 	class t_numeric_literal_dialog : public t_expression_dialog<t_editor_script_numeric_expression>
 	{
 	public:
-		t_numeric_literal_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: m_value(0)
-		{
-			create(IDD_NUMERIC_LITERAL, "script_numeric_literal", parent);
-		}
+		t_numeric_literal_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_numeric_literal_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                         t_editor_script_numeric_literal const& expression)
-			: m_value(expression.get_value())
-		{
-			create(IDD_NUMERIC_LITERAL, "script_numeric_literal", parent);
-		}
+		                         t_editor_script_numeric_literal const& expression);
 
 		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const;
 
@@ -256,6 +248,21 @@ namespace
 	BEGIN_MESSAGE_MAP(t_numeric_literal_dialog, CDialog)
 		ON_EN_KILLFOCUS(IDC_LITERAL, on_kill_focus_literal)
 	END_MESSAGE_MAP()
+
+	t_numeric_literal_dialog::t_numeric_literal_dialog(CWnd* parent, t_script_context script_context,
+	                                                   t_edit_script_context_info const& context)
+		: m_value(0)
+	{
+		create(IDD_NUMERIC_LITERAL, "script_numeric_literal", parent);
+	}
+
+	t_numeric_literal_dialog::t_numeric_literal_dialog(CWnd* parent, t_script_context script_context,
+	                                                   t_edit_script_context_info const& context,
+	                                                   t_editor_script_numeric_literal const& expression)
+		: m_value(expression.get_value())
+	{
+		create(IDD_NUMERIC_LITERAL, "script_numeric_literal", parent);
+	}
 
 	VA(0x004b5970, 0x3f)
 	std::auto_ptr<t_editor_script_numeric_expression> t_numeric_literal_dialog::get_expression() const
@@ -298,6 +305,272 @@ namespace
 		limit_window_int(m_literal, 0, SHRT_MAX);
 	}
 
+	template <class t_expression>
+	bool edit_expression(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+	                     t_owned_ptr<t_expression>& expression);
+
+	class t_numeric_binary_expression_dialog_base : public t_expression_dialog<t_editor_script_numeric_expression>
+	{
+	protected:
+		afx_msg virtual void on_edit_left() = 0;
+		afx_msg virtual void on_edit_right() = 0;
+
+		DECLARE_MESSAGE_MAP()
+	};
+
+	BEGIN_MESSAGE_MAP(t_numeric_binary_expression_dialog_base, CDialog)
+		ON_BN_CLICKED(IDC_EDIT_LEFT_EXPRESSION, on_edit_left)
+		ON_BN_CLICKED(IDC_EDIT_RIGHT_EXPRESSION, on_edit_right)
+	END_MESSAGE_MAP()
+
+	class t_numeric_unary_expression_dialog_base : public t_expression_dialog<t_editor_script_numeric_expression>
+	{
+	protected:
+		afx_msg virtual void on_edit_operand() = 0;
+
+		DECLARE_MESSAGE_MAP()
+	};
+
+	BEGIN_MESSAGE_MAP(t_numeric_unary_expression_dialog_base, CDialog)
+		ON_BN_CLICKED(IDC_EDIT_SUBEXPRESSION, on_edit_operand)
+	END_MESSAGE_MAP()
+
+	template <class t_base, class t_operand>
+	class t_binary_expression_dialog_base : public t_base
+	{
+	public:
+		t_binary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context);
+		t_binary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context,
+		                                std::auto_ptr<t_operand> left, std::auto_ptr<t_operand> right);
+
+	protected:
+		void create_dialog(CWnd* parent, std::string const& op);
+
+		t_operand const& get_left() const
+		{
+			return *m_left;
+		}
+		t_operand const& get_right() const
+		{
+			return *m_right;
+		}
+
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual void on_edit_left();
+		virtual void on_edit_right();
+
+	private:
+		void edit_operand(t_owned_ptr<t_operand>& operand, CEdit& text);
+
+		t_script_context                  m_script_context;
+		t_edit_script_context_info const& m_context;
+		t_owned_ptr<t_operand>            m_left;
+		t_owned_ptr<t_operand>            m_right;
+		CStatic                           m_operator;
+		CEdit                             m_left_text;
+		CEdit                             m_right_text;
+	}; // SIZE(t_binary_expression_dialog_base, 0x124)
+
+	template <class t_base, class t_operand>
+	t_binary_expression_dialog_base<t_base, t_operand>::t_binary_expression_dialog_base(
+		t_script_context script_context, t_edit_script_context_info const& context)
+		: m_script_context(script_context), m_context(context),
+		  m_left(t_expression_traits<t_operand>::default_expression()),
+		  m_right(t_expression_traits<t_operand>::default_expression())
+	{
+	}
+
+	template <class t_base, class t_operand>
+	t_binary_expression_dialog_base<t_base, t_operand>::t_binary_expression_dialog_base(
+		t_script_context script_context, t_edit_script_context_info const& context, std::auto_ptr<t_operand> left,
+		std::auto_ptr<t_operand> right)
+		: m_script_context(script_context), m_context(context), m_left(left), m_right(right)
+	{
+	}
+
+	template <class t_base, class t_operand>
+	void t_binary_expression_dialog_base<t_base, t_operand>::create_dialog(CWnd* parent, std::string const& op)
+	{
+		create(IDD_BINARY_EXPRESSION, "binary_expression", parent);
+		set_window_text(m_operator, op);
+		set_window_text(m_left_text, m_left->get_description());
+		set_window_text(m_right_text, m_right->get_description());
+	}
+
+	template <class t_base, class t_operand>
+	void t_binary_expression_dialog_base<t_base, t_operand>::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_EXPRESSION_OPERATOR, m_operator);
+		DDX_Control(pDX, IDC_LEFT_EXPRESSION, m_left_text);
+		DDX_Control(pDX, IDC_RIGHT_EXPRESSION, m_right_text);
+	}
+
+	template <class t_base, class t_operand>
+	void t_binary_expression_dialog_base<t_base, t_operand>::on_edit_left()
+	{
+		edit_operand(m_left, m_left_text);
+	}
+
+	template <class t_base, class t_operand>
+	void t_binary_expression_dialog_base<t_base, t_operand>::on_edit_right()
+	{
+		edit_operand(m_right, m_right_text);
+	}
+
+	template <class t_base, class t_operand>
+	void t_binary_expression_dialog_base<t_base, t_operand>::edit_operand(t_owned_ptr<t_operand>& operand, CEdit& text)
+	{
+		if (edit_expression(this, m_script_context, m_context, operand))
+			set_window_text(text, operand->get_description());
+	}
+
+	template <class t_base, class t_operand>
+	class t_unary_expression_dialog_base : public t_base
+	{
+	public:
+		t_unary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context);
+		t_unary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context,
+		                               std::auto_ptr<t_operand> operand);
+
+	protected:
+		void create_dialog(CWnd* parent, std::string const& op);
+		t_operand const& get_operand() const
+		{
+			return *m_operand;
+		}
+
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual void on_edit_operand();
+
+	private:
+		t_script_context                  m_script_context;
+		t_edit_script_context_info const& m_context;
+		t_owned_ptr<t_operand>            m_operand;
+		CStatic                           m_operator;
+		CEdit                             m_operand_text;
+	}; // SIZE(t_unary_expression_dialog_base, 0xe4)
+
+	template <class t_base, class t_operand>
+	t_unary_expression_dialog_base<t_base, t_operand>::t_unary_expression_dialog_base(
+		t_script_context script_context, t_edit_script_context_info const& context)
+		: m_script_context(script_context), m_context(context),
+		  m_operand(t_expression_traits<t_operand>::default_expression())
+	{
+	}
+
+	template <class t_base, class t_operand>
+	t_unary_expression_dialog_base<t_base, t_operand>::t_unary_expression_dialog_base(
+		t_script_context script_context, t_edit_script_context_info const& context,
+		std::auto_ptr<t_operand> operand)
+		: m_script_context(script_context), m_context(context), m_operand(operand)
+	{
+	}
+
+	template <class t_base, class t_operand>
+	void t_unary_expression_dialog_base<t_base, t_operand>::create_dialog(CWnd* parent, std::string const& op)
+	{
+		create(IDD_UNARY_EXPRESSION, "", parent);
+		set_window_text(m_operator, op);
+		set_window_text(m_operand_text, m_operand->get_description());
+	}
+
+	template <class t_base, class t_operand>
+	void t_unary_expression_dialog_base<t_base, t_operand>::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_EXPRESSION_OPERATOR, m_operator);
+		DDX_Control(pDX, IDC_SUBEXPRESSION, m_operand_text);
+	}
+
+	template <class t_base, class t_operand>
+	void t_unary_expression_dialog_base<t_base, t_operand>::on_edit_operand()
+	{
+		if (edit_expression(this, m_script_context, m_context, m_operand))
+			set_window_text(m_operand_text, m_operand->get_description());
+	}
+
+	template <t_script_numeric_expression_type t_type>
+	class t_binary_arithmetic_expression_dialog :
+		public t_binary_expression_dialog_base<t_numeric_binary_expression_dialog_base, t_editor_script_numeric_expression>
+	{
+		typedef t_binary_expression_dialog_base<t_numeric_binary_expression_dialog_base, t_editor_script_numeric_expression> t_base;
+		typedef typename t_editor_script_numeric_expression_class<t_type>::t_class t_subtype;
+
+	public:
+		t_binary_arithmetic_expression_dialog(CWnd* parent, t_script_context script_context,
+		                                      t_edit_script_context_info const& context);
+		t_binary_arithmetic_expression_dialog(CWnd* parent, t_script_context script_context,
+		                                      t_edit_script_context_info const& context, t_subtype const& expression);
+
+		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const;
+	};
+
+	template <t_script_numeric_expression_type t_type>
+	t_binary_arithmetic_expression_dialog<t_type>::t_binary_arithmetic_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+		: t_base(script_context, context)
+	{
+		create_dialog(parent, *k_numeric_names[t_type]);
+	}
+
+	template <t_script_numeric_expression_type t_type>
+	t_binary_arithmetic_expression_dialog<t_type>::t_binary_arithmetic_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+		: t_base(script_context, context,
+		         expression.get_left_subexpression().clone(),
+		         expression.get_right_subexpression().clone())
+	{
+		create_dialog(parent, *k_numeric_names[t_type]);
+	}
+
+	template <t_script_numeric_expression_type t_type>
+	std::auto_ptr<t_editor_script_numeric_expression>
+	t_binary_arithmetic_expression_dialog<t_type>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_numeric_expression>(new t_subtype(get_left().clone(), get_right().clone()));
+	}
+
+	template <t_script_numeric_expression_type t_type>
+	class t_unary_arithmetic_expression_dialog :
+		public t_unary_expression_dialog_base<t_numeric_unary_expression_dialog_base, t_editor_script_numeric_expression>
+	{
+		typedef t_unary_expression_dialog_base<t_numeric_unary_expression_dialog_base, t_editor_script_numeric_expression> t_base;
+		typedef t_editor_script_unary_arithmetic_expression<t_type> t_subtype;
+
+	public:
+		t_unary_arithmetic_expression_dialog(CWnd* parent, t_script_context script_context,
+		                                     t_edit_script_context_info const& context);
+		t_unary_arithmetic_expression_dialog(CWnd* parent, t_script_context script_context,
+		                                     t_edit_script_context_info const& context, t_subtype const& expression);
+
+		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const;
+	};
+
+	template <t_script_numeric_expression_type t_type>
+	t_unary_arithmetic_expression_dialog<t_type>::t_unary_arithmetic_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+		: t_base(script_context, context)
+	{
+		create_dialog(parent, *k_numeric_names[t_type]);
+	}
+
+	template <t_script_numeric_expression_type t_type>
+	t_unary_arithmetic_expression_dialog<t_type>::t_unary_arithmetic_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+		: t_base(script_context, context,
+		         expression.get_subexpression().clone())
+	{
+		create_dialog(parent, *k_numeric_names[t_type]);
+	}
+
+	template <t_script_numeric_expression_type t_type>
+	std::auto_ptr<t_editor_script_numeric_expression>
+	t_unary_arithmetic_expression_dialog<t_type>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_numeric_expression>(new t_subtype(get_operand().clone()));
+	}
+
 	class t_random_number_dialog : public t_expression_dialog<t_editor_script_numeric_expression>
 	{
 	public:
@@ -331,15 +604,17 @@ namespace
 	END_MESSAGE_MAP()
 
 	VA(0x004b5af0, 0x16d)
-	t_random_number_dialog::t_random_number_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+	t_random_number_dialog::t_random_number_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
 		: m_min(0), m_max(0)
 	{
 		create(IDD_RANDOM_NUMBER, "script_random_number", parent);
 	}
 
 	VA(0x004b5d10, 0x17d)
-	t_random_number_dialog::t_random_number_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-	                                               t_editor_script_random_number const& expression)
+	t_random_number_dialog::t_random_number_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_editor_script_random_number const& expression)
 		: m_min(expression.get_min_value()), m_max(expression.get_max_value())
 	{
 		create(IDD_RANDOM_NUMBER, "script_random_number", parent);
@@ -399,30 +674,11 @@ namespace
 	class t_targeted_expression_dialog : public t_expression_dialog<t_expression>
 	{
 	protected:
-		explicit t_targeted_expression_dialog(t_script_context script_context)
-			: m_script_context(script_context), m_target(static_cast<t_target>(0))
-		{
-			while (!is_valid(m_script_context, get_target()))
-				enum_incr(m_target);
-		}
-		t_targeted_expression_dialog(t_script_context script_context, t_target target)
-			: m_script_context(script_context), m_target(target)
-		{
-		}
+		explicit t_targeted_expression_dialog(t_script_context script_context);
+		t_targeted_expression_dialog(t_script_context script_context, t_target target);
 
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			DDX_Control(pDX, IDC_SCRIPT_TARGET, m_target_box);
-			if (pDX->m_bSaveAndValidate)
-				m_target = static_cast<t_target>(m_target_box.GetItemData(m_target_box.GetCurSel()));
-		}
-		virtual BOOL OnInitDialog()
-		{
-			BOOL result = CDialog::OnInitDialog();
-
-			init_target_box();
-			return result;
-		}
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
 
 		t_target get_target() const
 		{
@@ -436,6 +692,38 @@ namespace
 		t_target         m_target;
 		CComboBox        m_target_box;
 	}; // SIZE(t_targeted_expression_dialog, 0xa4)
+
+	template <class t_expression, class t_target>
+	t_targeted_expression_dialog<t_expression, t_target>::t_targeted_expression_dialog(t_script_context script_context)
+		: m_script_context(script_context), m_target(static_cast<t_target>(0))
+	{
+		while (!is_valid(m_script_context, get_target()))
+			enum_incr(m_target);
+	}
+
+	template <class t_expression, class t_target>
+	t_targeted_expression_dialog<t_expression, t_target>::t_targeted_expression_dialog(t_script_context script_context,
+	                                                                                   t_target target)
+		: m_script_context(script_context), m_target(target)
+	{
+	}
+
+	template <class t_expression, class t_target>
+	void t_targeted_expression_dialog<t_expression, t_target>::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_SCRIPT_TARGET, m_target_box);
+		if (pDX->m_bSaveAndValidate)
+			m_target = static_cast<t_target>(m_target_box.GetItemData(m_target_box.GetCurSel()));
+	}
+
+	template <class t_expression, class t_target>
+	BOOL t_targeted_expression_dialog<t_expression, t_target>::OnInitDialog()
+	{
+		BOOL result = CDialog::OnInitDialog();
+
+		init_target_box();
+		return result;
+	}
 
 	template <class t_expression, class t_target>
 	void t_targeted_expression_dialog<t_expression, t_target>::init_target_box()
@@ -453,17 +741,9 @@ namespace
 		typedef t_targeted_expression_dialog<t_editor_script_numeric_expression, t_script_army_target> t_base;
 
 	public:
-		t_creatures_in_army_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context), m_creature_type(k_creature_air_elemental)
-		{
-			create(IDD_CREATURES_IN_ARMY, "script_creatures_in_army", parent);
-		}
+		t_creatures_in_army_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_creatures_in_army_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                           t_editor_script_creatures_in_army const& expression)
-			: t_base(script_context, expression.get_target()), m_creature_type(expression.get_creature_type())
-		{
-			create(IDD_CREATURES_IN_ARMY, "script_creatures_in_army", parent);
-		}
+		                           t_editor_script_creatures_in_army const& expression);
 
 		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const;
 
@@ -477,6 +757,21 @@ namespace
 		t_creature_type  m_creature_type;
 		CComboBox        m_creature_box;
 	}; // SIZE(t_creatures_in_army_dialog, 0xe4)
+
+	t_creatures_in_army_dialog::t_creatures_in_army_dialog(CWnd* parent, t_script_context script_context,
+	                                                       t_edit_script_context_info const& context)
+		: t_base(script_context), m_creature_type(k_creature_air_elemental)
+	{
+		create(IDD_CREATURES_IN_ARMY, "script_creatures_in_army", parent);
+	}
+
+	t_creatures_in_army_dialog::t_creatures_in_army_dialog(CWnd* parent, t_script_context script_context,
+	                                                       t_edit_script_context_info const& context,
+	                                                       t_editor_script_creatures_in_army const& expression)
+		: t_base(script_context, expression.get_target()), m_creature_type(expression.get_creature_type())
+	{
+		create(IDD_CREATURES_IN_ARMY, "script_creatures_in_army", parent);
+	}
 
 	VA(0x004b6130, 0x48)
 	std::auto_ptr<t_editor_script_numeric_expression> t_creatures_in_army_dialog::get_expression() const
@@ -517,19 +812,9 @@ namespace
 		typedef t_targeted_expression_dialog<t_editor_script_numeric_expression, t_script_hero_target> t_base;
 
 	public:
-		t_hero_skill_mastery_dialog(CWnd* parent, t_script_context script_context,
-		                            t_edit_script_context_info const& context)
-			: t_base(script_context), m_skill_type(k_skill_tactics)
-		{
-			create(IDD_HERO_SKILL_MASTERY, "script_hero_skill_mastery", parent);
-		}
-		t_hero_skill_mastery_dialog(CWnd* parent, t_script_context script_context,
-		                            t_edit_script_context_info const& context,
-		                            t_editor_script_hero_skill_mastery const& expression)
-			: t_base(script_context, expression.get_target()), m_skill_type(expression.get_skill_type())
-		{
-			create(IDD_HERO_SKILL_MASTERY, "script_hero_skill_mastery", parent);
-		}
+		t_hero_skill_mastery_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
+		t_hero_skill_mastery_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		                            t_editor_script_hero_skill_mastery const& expression);
 
 		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const;
 
@@ -543,6 +828,21 @@ namespace
 		t_skill_type     m_skill_type;
 		CComboBox        m_skill_box;
 	}; // SIZE(t_hero_skill_mastery_dialog, 0xe4)
+
+	t_hero_skill_mastery_dialog::t_hero_skill_mastery_dialog(CWnd* parent, t_script_context script_context,
+	                                                         t_edit_script_context_info const& context)
+		: t_base(script_context), m_skill_type(k_skill_tactics)
+	{
+		create(IDD_HERO_SKILL_MASTERY, "script_hero_skill_mastery", parent);
+	}
+
+	t_hero_skill_mastery_dialog::t_hero_skill_mastery_dialog(CWnd* parent, t_script_context script_context,
+	                                                         t_edit_script_context_info const& context,
+	                                                         t_editor_script_hero_skill_mastery const& expression)
+		: t_base(script_context, expression.get_target()), m_skill_type(expression.get_skill_type())
+	{
+		create(IDD_HERO_SKILL_MASTERY, "script_hero_skill_mastery", parent);
+	}
 
 	VA(0x004b63d0, 0x48)
 	std::auto_ptr<t_editor_script_numeric_expression> t_hero_skill_mastery_dialog::get_expression() const
@@ -583,17 +883,9 @@ namespace
 		typedef t_targeted_expression_dialog<t_editor_script_numeric_expression, t_script_player_target> t_base;
 
 	public:
-		t_material_quantity_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context), m_material(k_gold)
-		{
-			create(IDD_MATERIAL_QUANTITY, "script_material_quantity", parent);
-		}
+		t_material_quantity_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_material_quantity_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                           t_editor_script_material_quantity const& expression)
-			: t_base(script_context, expression.get_target()), m_material(expression.get_material())
-		{
-			create(IDD_MATERIAL_QUANTITY, "script_material_quantity", parent);
-		}
+		                           t_editor_script_material_quantity const& expression);
 
 		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const;
 
@@ -607,6 +899,21 @@ namespace
 		t_material       m_material;
 		CComboBox        m_material_box;
 	}; // SIZE(t_material_quantity_dialog, 0xe4)
+
+	t_material_quantity_dialog::t_material_quantity_dialog(CWnd* parent, t_script_context script_context,
+	                                                       t_edit_script_context_info const& context)
+		: t_base(script_context), m_material(k_gold)
+	{
+		create(IDD_MATERIAL_QUANTITY, "script_material_quantity", parent);
+	}
+
+	t_material_quantity_dialog::t_material_quantity_dialog(CWnd* parent, t_script_context script_context,
+	                                                       t_edit_script_context_info const& context,
+	                                                       t_editor_script_material_quantity const& expression)
+		: t_base(script_context, expression.get_target()), m_material(expression.get_material())
+	{
+		create(IDD_MATERIAL_QUANTITY, "script_material_quantity", parent);
+	}
 
 	VA(0x004b6670, 0x48)
 	std::auto_ptr<t_editor_script_numeric_expression> t_material_quantity_dialog::get_expression() const
@@ -649,11 +956,14 @@ namespace
 	class t_simple_expression_dialog_base : public t_expression_dialog<t_expression>
 	{
 	protected:
-		void create(CWnd* parent)
-		{
-			t_expression_dialog_base::create(IDD_SIMPLE_EXPRESSION, "", parent);
-		}
+		void create(CWnd* parent);
 	};
+
+	template <class t_expression>
+	void t_simple_expression_dialog_base<t_expression>::create(CWnd* parent)
+	{
+		t_expression_dialog_base::create(IDD_SIMPLE_EXPRESSION, "", parent);
+	}
 
 	template <t_script_numeric_expression_type t_type>
 	class t_simple_numeric_expression_dialog : public t_simple_expression_dialog_base<t_editor_script_numeric_expression>
@@ -662,22 +972,33 @@ namespace
 
 	public:
 		t_simple_numeric_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                   t_edit_script_context_info const& context)
-		{
-			create(parent);
-		}
+		                                   t_edit_script_context_info const& context);
 		t_simple_numeric_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                   t_edit_script_context_info const& context,
-		                                   t_subtype const& expression)
-		{
-			create(parent);
-		}
+		                                   t_edit_script_context_info const& context, t_subtype const& expression);
 
-		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_numeric_expression>(new t_subtype());
-		}
+		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const;
 	};
+
+	template <t_script_numeric_expression_type t_type>
+	t_simple_numeric_expression_dialog<t_type>::t_simple_numeric_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+	{
+		create(parent);
+	}
+
+	template <t_script_numeric_expression_type t_type>
+	t_simple_numeric_expression_dialog<t_type>::t_simple_numeric_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+	{
+		create(parent);
+	}
+
+	template <t_script_numeric_expression_type t_type>
+	std::auto_ptr<t_editor_script_numeric_expression> t_simple_numeric_expression_dialog<t_type>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_numeric_expression>(new t_subtype());
+	}
 
 	template <t_script_numeric_expression_type t_type, class t_target>
 	class t_simple_targeted_numeric_expression_dialog :
@@ -689,24 +1010,36 @@ namespace
 
 	public:
 		t_simple_targeted_numeric_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                            t_edit_script_context_info const& context)
-			: t_base(script_context)
-		{
-			create(IDD_SIMPLE_TARGETED_EXPRESSION, "script_simple_targeted_expression", parent);
-		}
+		                                            t_edit_script_context_info const& context);
 		t_simple_targeted_numeric_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                            t_edit_script_context_info const& context,
-		                                            t_subtype const& expression)
-			: t_base(script_context, expression.get_target())
-		{
-			create(IDD_SIMPLE_TARGETED_EXPRESSION, "script_simple_targeted_expression", parent);
-		}
+		                                            t_edit_script_context_info const& context, t_subtype const& expression);
 
-		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_numeric_expression>(new t_subtype(get_target()));
-		}
+		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const;
 	};
+
+	template <t_script_numeric_expression_type t_type, class t_target>
+	t_simple_targeted_numeric_expression_dialog<t_type, t_target>::t_simple_targeted_numeric_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+		: t_base(script_context)
+	{
+		create(IDD_SIMPLE_TARGETED_EXPRESSION, "script_simple_targeted_expression", parent);
+	}
+
+	template <t_script_numeric_expression_type t_type, class t_target>
+	t_simple_targeted_numeric_expression_dialog<t_type, t_target>::t_simple_targeted_numeric_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+		: t_base(script_context, expression.get_target())
+	{
+		create(IDD_SIMPLE_TARGETED_EXPRESSION, "script_simple_targeted_expression", parent);
+	}
+
+	template <t_script_numeric_expression_type t_type, class t_target>
+	std::auto_ptr<t_editor_script_numeric_expression>
+	t_simple_targeted_numeric_expression_dialog<t_type, t_target>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_numeric_expression>(new t_subtype(get_target()));
+	}
 
 	// Give a name typed into the combo box to the other dialogs as soon as the
 	// map maker moves the focus away, even before the expression is finished.
@@ -717,85 +1050,20 @@ namespace
 		typedef t_editor_script_expression_traits<t_expression> t_traits;
 
 	public:
-		t_variable_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: m_context(context)
-		{
-			create(IDD_SCRIPT_VARIABLE, "script_variable", parent);
-		}
+		t_variable_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_variable_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                  t_variable const& expression)
-			: m_context(context), m_name(expression.get_name())
-		{
-			create(IDD_SCRIPT_VARIABLE, "script_variable", parent);
-		}
+		                  t_variable const& expression);
 
-		virtual std::auto_ptr<t_expression> get_expression() const
-		{
-			return std::auto_ptr<t_expression>(new t_variable(m_name));
-		}
+		virtual std::auto_ptr<t_expression> get_expression() const;
 
 	protected:
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			if (pDX->m_bSaveAndValidate)
-			{
-				pDX->PrepareCtrl(IDC_VARIABLE_NAME);
-				get_window_text(m_name_box).swap(m_name);
-				if (!is_valid_variable_name(m_name))
-				{
-					AfxMessageBox(k_invalid_script_variable_name_str.c_str(), MB_ICONEXCLAMATION);
-					pDX->Fail();
-				}
-				add_name(m_name);
-			}
-			else
-				DDX_Control(pDX, IDC_VARIABLE_NAME, m_name_box);
-		}
-		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam)
-		{
-			if (t_base::OnCommand(wParam, lParam))
-				return TRUE;
-			if (lParam && LOWORD(wParam) == IDC_VARIABLE_NAME && HIWORD(wParam) == CBN_KILLFOCUS)
-			{
-				on_kill_focus_name();
-				return TRUE;
-			}
-			return FALSE;
-		}
-		virtual BOOL OnInitDialog()
-		{
-			BOOL result = t_base::OnInitDialog();
-
-			m_name_edit.SubclassWindow(m_name_box.GetWindow(GW_CHILD)->m_hWnd);
-
-			t_editor_name_set const& names = t_traits::get_names(m_context);
-			t_editor_name_set::const_iterator end = names.end();
-
-			for (t_editor_name_set::const_iterator i = names.begin(); i != end; ++i)
-				insert_item(m_name_box, *i, 0);
-			set_window_text(m_name_box, m_name);
-			return result;
-		}
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
+		virtual BOOL OnInitDialog();
 
 	private:
-		void add_name(std::string const& name)
-		{
-			t_editor_name_set const& names = t_traits::get_names(m_context);
-
-			if (names.find(name) == names.end())
-			{
-				t_traits::add_name(m_context, name);
-				insert_item(m_name_box, name, 0);
-			}
-		}
-		void on_kill_focus_name()
-		{
-			std::string name;
-
-			get_window_text(m_name_box).swap(name);
-			if (is_valid_variable_name(name))
-				add_name(name);
-		}
+		void add_name(std::string const& name);
+		void on_kill_focus_name();
 
 		t_edit_script_context_info const& m_context;
 		std::string                       m_name;
@@ -803,326 +1071,100 @@ namespace
 		t_variable_name_edit              m_name_edit;
 	}; // SIZE(t_variable_dialog, 0xec)
 
-	template <class t_expression>
-	bool edit_expression(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-	                     t_owned_ptr<t_expression>& expression);
-
-	class t_numeric_binary_expression_dialog_base : public t_expression_dialog<t_editor_script_numeric_expression>
+	template <class t_base, class t_variable>
+	t_variable_dialog<t_base, t_variable>::t_variable_dialog(CWnd* parent, t_script_context script_context,
+	                                                         t_edit_script_context_info const& context)
+		: m_context(context)
 	{
-	protected:
-		afx_msg virtual void on_edit_left() = 0;
-		afx_msg virtual void on_edit_right() = 0;
+		create(IDD_SCRIPT_VARIABLE, "script_variable", parent);
+	}
 
-		DECLARE_MESSAGE_MAP()
-	};
-
-	BEGIN_MESSAGE_MAP(t_numeric_binary_expression_dialog_base, CDialog)
-		ON_BN_CLICKED(IDC_EDIT_LEFT_EXPRESSION, on_edit_left)
-		ON_BN_CLICKED(IDC_EDIT_RIGHT_EXPRESSION, on_edit_right)
-	END_MESSAGE_MAP()
-
-	class t_numeric_unary_expression_dialog_base : public t_expression_dialog<t_editor_script_numeric_expression>
+	template <class t_base, class t_variable>
+	t_variable_dialog<t_base, t_variable>::t_variable_dialog(CWnd* parent, t_script_context script_context,
+	                                                         t_edit_script_context_info const& context,
+	                                                         t_variable const& expression)
+		: m_context(context), m_name(expression.get_name())
 	{
-	protected:
-		afx_msg virtual void on_edit_operand() = 0;
+		create(IDD_SCRIPT_VARIABLE, "script_variable", parent);
+	}
 
-		DECLARE_MESSAGE_MAP()
-	};
-
-	BEGIN_MESSAGE_MAP(t_numeric_unary_expression_dialog_base, CDialog)
-		ON_BN_CLICKED(IDC_EDIT_SUBEXPRESSION, on_edit_operand)
-	END_MESSAGE_MAP()
-
-	class t_boolean_binary_expression_dialog_base : public t_expression_dialog<t_editor_script_boolean_expression>
+	template <class t_base, class t_variable>
+	std::auto_ptr<t_variable_dialog<t_base, t_variable>::t_expression>
+	t_variable_dialog<t_base, t_variable>::get_expression() const
 	{
-	protected:
-		afx_msg virtual void on_edit_left() = 0;
-		afx_msg virtual void on_edit_right() = 0;
+		return std::auto_ptr<t_expression>(new t_variable(m_name));
+	}
 
-		DECLARE_MESSAGE_MAP()
-	};
-
-	BEGIN_MESSAGE_MAP(t_boolean_binary_expression_dialog_base, CDialog)
-		ON_BN_CLICKED(IDC_EDIT_LEFT_EXPRESSION, on_edit_left)
-		ON_BN_CLICKED(IDC_EDIT_RIGHT_EXPRESSION, on_edit_right)
-	END_MESSAGE_MAP()
-
-	class t_boolean_unary_expression_dialog_base : public t_expression_dialog<t_editor_script_boolean_expression>
+	template <class t_base, class t_variable>
+	void t_variable_dialog<t_base, t_variable>::DoDataExchange(CDataExchange* pDX)
 	{
-	protected:
-		afx_msg virtual void on_edit_operand() = 0;
+		if (pDX->m_bSaveAndValidate)
+		{
+			pDX->PrepareCtrl(IDC_VARIABLE_NAME);
+			get_window_text(m_name_box).swap(m_name);
+			if (!is_valid_variable_name(m_name))
+			{
+				AfxMessageBox(k_invalid_script_variable_name_str.c_str(), MB_ICONEXCLAMATION);
+				pDX->Fail();
+			}
+			add_name(m_name);
+		}
+		else
+			DDX_Control(pDX, IDC_VARIABLE_NAME, m_name_box);
+	}
 
-		DECLARE_MESSAGE_MAP()
-	};
-
-	BEGIN_MESSAGE_MAP(t_boolean_unary_expression_dialog_base, CDialog)
-		ON_BN_CLICKED(IDC_EDIT_SUBEXPRESSION, on_edit_operand)
-	END_MESSAGE_MAP()
-
-	template <class t_base, class t_operand>
-	class t_binary_expression_dialog_base : public t_base
+	template <class t_base, class t_variable>
+	BOOL t_variable_dialog<t_base, t_variable>::OnCommand(WPARAM wParam, LPARAM lParam)
 	{
-	public:
-		t_binary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context)
-			: m_script_context(script_context), m_context(context),
-			  m_left(t_expression_traits<t_operand>::default_expression()),
-			  m_right(t_expression_traits<t_operand>::default_expression())
+		if (t_base::OnCommand(wParam, lParam))
+			return TRUE;
+		if (lParam && LOWORD(wParam) == IDC_VARIABLE_NAME && HIWORD(wParam) == CBN_KILLFOCUS)
 		{
+			on_kill_focus_name();
+			return TRUE;
 		}
-		t_binary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context,
-		                                std::auto_ptr<t_operand> left, std::auto_ptr<t_operand> right)
-			: m_script_context(script_context), m_context(context), m_left(left), m_right(right)
-		{
-		}
+		return FALSE;
+	}
 
-	protected:
-		void create_dialog(CWnd* parent, std::string const& op)
-		{
-			create(IDD_BINARY_EXPRESSION, "binary_expression", parent);
-			set_window_text(m_operator, op);
-			set_window_text(m_left_text, m_left->get_description());
-			set_window_text(m_right_text, m_right->get_description());
-		}
-
-		t_operand const& get_left() const
-		{
-			return *m_left;
-		}
-		t_operand const& get_right() const
-		{
-			return *m_right;
-		}
-
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			DDX_Control(pDX, IDC_EXPRESSION_OPERATOR, m_operator);
-			DDX_Control(pDX, IDC_LEFT_EXPRESSION, m_left_text);
-			DDX_Control(pDX, IDC_RIGHT_EXPRESSION, m_right_text);
-		}
-		virtual void on_edit_left()
-		{
-			edit_operand(m_left, m_left_text);
-		}
-		virtual void on_edit_right()
-		{
-			edit_operand(m_right, m_right_text);
-		}
-
-	private:
-		void edit_operand(t_owned_ptr<t_operand>& operand, CEdit& text)
-		{
-			if (edit_expression(this, m_script_context, m_context, operand))
-				set_window_text(text, operand->get_description());
-		}
-
-		t_script_context                  m_script_context;
-		t_edit_script_context_info const& m_context;
-		t_owned_ptr<t_operand>            m_left;
-		t_owned_ptr<t_operand>            m_right;
-		CStatic                           m_operator;
-		CEdit                             m_left_text;
-		CEdit                             m_right_text;
-	}; // SIZE(t_binary_expression_dialog_base, 0x124)
-
-	template <class t_base, class t_operand>
-	class t_unary_expression_dialog_base : public t_base
+	template <class t_base, class t_variable>
+	BOOL t_variable_dialog<t_base, t_variable>::OnInitDialog()
 	{
-	public:
-		t_unary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context)
-			: m_script_context(script_context), m_context(context),
-			  m_operand(t_expression_traits<t_operand>::default_expression())
-		{
-		}
-		t_unary_expression_dialog_base(t_script_context script_context, t_edit_script_context_info const& context,
-		                               std::auto_ptr<t_operand> operand)
-			: m_script_context(script_context), m_context(context), m_operand(operand)
-		{
-		}
+		BOOL result = t_base::OnInitDialog();
 
-	protected:
-		void create_dialog(CWnd* parent, std::string const& op)
-		{
-			create(IDD_UNARY_EXPRESSION, "", parent);
-			set_window_text(m_operator, op);
-			set_window_text(m_operand_text, m_operand->get_description());
-		}
-		t_operand const& get_operand() const
-		{
-			return *m_operand;
-		}
+		m_name_edit.SubclassWindow(m_name_box.GetWindow(GW_CHILD)->m_hWnd);
 
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			DDX_Control(pDX, IDC_EXPRESSION_OPERATOR, m_operator);
-			DDX_Control(pDX, IDC_SUBEXPRESSION, m_operand_text);
-		}
-		virtual void on_edit_operand()
-		{
-			if (edit_expression(this, m_script_context, m_context, m_operand))
-				set_window_text(m_operand_text, m_operand->get_description());
-		}
+		t_editor_name_set const& names = t_traits::get_names(m_context);
+		t_editor_name_set::const_iterator end = names.end();
 
-	private:
-		t_script_context                  m_script_context;
-		t_edit_script_context_info const& m_context;
-		t_owned_ptr<t_operand>            m_operand;
-		CStatic                           m_operator;
-		CEdit                             m_operand_text;
-	}; // SIZE(t_unary_expression_dialog_base, 0xe4)
+		for (t_editor_name_set::const_iterator i = names.begin(); i != end; ++i)
+			insert_item(m_name_box, *i, 0);
+		set_window_text(m_name_box, m_name);
+		return result;
+	}
 
-	template <t_script_numeric_expression_type t_type>
-	class t_binary_arithmetic_expression_dialog :
-		public t_binary_expression_dialog_base<t_numeric_binary_expression_dialog_base, t_editor_script_numeric_expression>
+	template <class t_base, class t_variable>
+	void t_variable_dialog<t_base, t_variable>::add_name(std::string const& name)
 	{
-		typedef t_binary_expression_dialog_base<t_numeric_binary_expression_dialog_base, t_editor_script_numeric_expression> t_base;
-		typedef typename t_editor_script_numeric_expression_class<t_type>::t_class t_subtype;
+		t_editor_name_set const& names = t_traits::get_names(m_context);
 
-	public:
-		t_binary_arithmetic_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                      t_edit_script_context_info const& context)
-			: t_base(script_context, context)
+		if (names.find(name) == names.end())
 		{
-			create_dialog(parent, *k_numeric_names[t_type]);
+			t_traits::add_name(m_context, name);
+			insert_item(m_name_box, name, 0);
 		}
-		t_binary_arithmetic_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                      t_edit_script_context_info const& context,
-		                                      t_subtype const& expression)
-			: t_base(script_context, context,
-			         expression.get_left_subexpression().clone(),
-			         expression.get_right_subexpression().clone())
-		{
-			create_dialog(parent, *k_numeric_names[t_type]);
-		}
+	}
 
-		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_numeric_expression>(new t_subtype(get_left().clone(), get_right().clone()));
-		}
-	};
-
-	template <t_script_numeric_expression_type t_type>
-	class t_unary_arithmetic_expression_dialog :
-		public t_unary_expression_dialog_base<t_numeric_unary_expression_dialog_base, t_editor_script_numeric_expression>
+	template <class t_base, class t_variable>
+	void t_variable_dialog<t_base, t_variable>::on_kill_focus_name()
 	{
-		typedef t_unary_expression_dialog_base<t_numeric_unary_expression_dialog_base, t_editor_script_numeric_expression> t_base;
-		typedef t_editor_script_unary_arithmetic_expression<t_type> t_subtype;
+		std::string name;
 
-	public:
-		t_unary_arithmetic_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                     t_edit_script_context_info const& context)
-			: t_base(script_context, context)
-		{
-			create_dialog(parent, *k_numeric_names[t_type]);
-		}
-		t_unary_arithmetic_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                     t_edit_script_context_info const& context,
-		                                     t_subtype const& expression)
-			: t_base(script_context, context,
-			         expression.get_subexpression().clone())
-		{
-			create_dialog(parent, *k_numeric_names[t_type]);
-		}
-
-		virtual std::auto_ptr<t_editor_script_numeric_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_numeric_expression>(new t_subtype(get_operand().clone()));
-		}
-	};
-
-	template <t_script_boolean_expression_type t_type>
-	class t_binary_logical_expression_dialog :
-		public t_binary_expression_dialog_base<t_boolean_binary_expression_dialog_base, t_editor_script_boolean_expression>
-	{
-		typedef t_binary_expression_dialog_base<t_boolean_binary_expression_dialog_base, t_editor_script_boolean_expression> t_base;
-		typedef t_editor_script_binary_logical_expression<t_type> t_subtype;
-
-	public:
-		t_binary_logical_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                   t_edit_script_context_info const& context)
-			: t_base(script_context, context)
-		{
-			create_dialog(parent, *k_boolean_names[t_type]);
-		}
-		t_binary_logical_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                   t_edit_script_context_info const& context,
-		                                   t_subtype const& expression)
-			: t_base(script_context, context,
-			         expression.get_left_subexpression().clone(),
-			         expression.get_right_subexpression().clone())
-		{
-			create_dialog(parent, *k_boolean_names[t_type]);
-		}
-
-		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_left().clone(), get_right().clone()));
-		}
-	};
-
-	template <t_script_boolean_expression_type t_type>
-	class t_unary_logical_expression_dialog :
-		public t_unary_expression_dialog_base<t_boolean_unary_expression_dialog_base, t_editor_script_boolean_expression>
-	{
-		typedef t_unary_expression_dialog_base<t_boolean_unary_expression_dialog_base, t_editor_script_boolean_expression> t_base;
-		typedef t_editor_script_unary_logical_expression<t_type> t_subtype;
-
-	public:
-		t_unary_logical_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                  t_edit_script_context_info const& context)
-			: t_base(script_context, context)
-		{
-			create_dialog(parent, *k_boolean_names[t_type]);
-		}
-		t_unary_logical_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                  t_edit_script_context_info const& context,
-		                                  t_subtype const& expression)
-			: t_base(script_context, context,
-			         expression.get_subexpression().clone())
-		{
-			create_dialog(parent, *k_boolean_names[t_type]);
-		}
-
-		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_operand().clone()));
-		}
-	};
-
-	template <t_script_boolean_expression_type t_type>
-	class t_relational_expression_dialog :
-		public t_binary_expression_dialog_base<t_boolean_binary_expression_dialog_base, t_editor_script_numeric_expression>
-	{
-		typedef t_binary_expression_dialog_base<t_boolean_binary_expression_dialog_base, t_editor_script_numeric_expression> t_base;
-		typedef t_editor_script_relational_expression<t_type> t_subtype;
-
-	public:
-		t_relational_expression_dialog(CWnd* parent, t_script_context script_context,
-		                               t_edit_script_context_info const& context)
-			: t_base(script_context, context)
-		{
-			create_dialog(parent, *k_boolean_names[t_type]);
-		}
-		t_relational_expression_dialog(CWnd* parent, t_script_context script_context,
-		                               t_edit_script_context_info const& context,
-		                               t_subtype const& expression)
-			: t_base(script_context, context,
-			         expression.get_left_subexpression().clone(),
-			         expression.get_right_subexpression().clone())
-		{
-			create_dialog(parent, *k_boolean_names[t_type]);
-		}
-
-		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_left().clone(), get_right().clone()));
-		}
-	};
+		get_window_text(m_name_box).swap(name);
+		if (is_valid_variable_name(name))
+			add_name(name);
+	}
 
 	// Each factory creates the dialog with its defaults or with an existing expression.
-	//
-	// Evidence: defining these methods outside the class puts the string cleanup
-	// before the factories. VC6 then omits the extra exception states at 0x004b8d40,
-	// 0x004b9640, 0x004b9ac0 and 0x004ba380.
 	template <class t_expression>
 	class t_expression_dialog_factory
 	{
@@ -1139,203 +1181,135 @@ namespace
 		}
 	};
 
+	// Evidence: `create` stands beside the factories' constructors, for each type in turn, and
+	// not behind all of them (0x4b88b0 to 0x4c07f0), so its bodies are in the class. And the
+	// factories of both kinds for one type stand together, so each kind is one class
+	// template, whose arguments come from a table.
 	template <class t_expression, class t_subtype, class t_dialog>
 	class t_expression_subtype_dialog_factory : public t_expression_dialog_factory<t_expression>
 	{
 	public:
 		virtual std::auto_ptr<t_expression_dialog<t_expression> > create(
-			CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context) const;
+			CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context) const
+		{
+			return std::auto_ptr<t_expression_dialog<t_expression> >(new t_dialog(parent, script_context, context));
+		}
 		virtual std::auto_ptr<t_expression_dialog<t_expression> > create(
 			CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-			t_expression const& expression) const;
+			t_expression const& expression) const
+		{
+			return std::auto_ptr<t_expression_dialog<t_expression> >(
+				new t_dialog(parent, script_context, context, static_cast<t_subtype const&>(expression)));
+		}
 	};
-
-	template <class t_expression, class t_subtype, class t_dialog>
-	std::auto_ptr<t_expression_dialog<t_expression> >
-	t_expression_subtype_dialog_factory<t_expression, t_subtype, t_dialog>::create(
-		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context) const
-	{
-		return std::auto_ptr<t_expression_dialog<t_expression> >(new t_dialog(parent, script_context, context));
-	}
-
-	template <class t_expression, class t_subtype, class t_dialog>
-	std::auto_ptr<t_expression_dialog<t_expression> >
-	t_expression_subtype_dialog_factory<t_expression, t_subtype, t_dialog>::create(
-		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		t_expression const& expression) const
-	{
-		return std::auto_ptr<t_expression_dialog<t_expression> >(
-			new t_dialog(parent, script_context, context, static_cast<t_subtype const&>(expression)));
-	}
 
 	template <t_script_numeric_expression_type t_type>
-	class t_numeric_expression_subtype_dialog_factory;
-
-	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_creatures_in_army> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_creatures_in_army>::t_class,
-			t_creatures_in_army_dialog >
+	struct t_numeric_expression_dialog_class
 	{
+		typedef t_simple_numeric_expression_dialog<t_type> t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_day> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_day>::t_class,
-			t_simple_numeric_expression_dialog<k_script_numeric_day> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_creatures_in_army>
 	{
+		typedef t_creatures_in_army_dialog t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_day_of_week> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_day_of_week>::t_class,
-			t_simple_numeric_expression_dialog<k_script_numeric_day_of_week> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_divided_by>
 	{
+		typedef t_binary_arithmetic_expression_dialog<k_script_numeric_divided_by> t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_divided_by> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_divided_by>::t_class,
-			t_binary_arithmetic_expression_dialog<k_script_numeric_divided_by> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_hero_experience_level>
 	{
+		typedef t_simple_targeted_numeric_expression_dialog<k_script_numeric_hero_experience_level, t_script_hero_target> t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_hero_experience_level> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_hero_experience_level>::t_class,
-			t_simple_targeted_numeric_expression_dialog<k_script_numeric_hero_experience_level, t_script_hero_target> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_hero_skill_mastery>
 	{
+		typedef t_hero_skill_mastery_dialog t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_hero_skill_mastery> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_hero_skill_mastery>::t_class,
-			t_hero_skill_mastery_dialog >
+	struct t_numeric_expression_dialog_class<k_script_numeric_literal>
 	{
+		typedef t_numeric_literal_dialog t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_literal> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_literal>::t_class,
-			t_numeric_literal_dialog >
+	struct t_numeric_expression_dialog_class<k_script_numeric_material_quantity>
 	{
+		typedef t_material_quantity_dialog t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_material_quantity> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_material_quantity>::t_class,
-			t_material_quantity_dialog >
+	struct t_numeric_expression_dialog_class<k_script_numeric_minus>
 	{
+		typedef t_binary_arithmetic_expression_dialog<k_script_numeric_minus> t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_minus> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_minus>::t_class,
-			t_binary_arithmetic_expression_dialog<k_script_numeric_minus> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_negate>
 	{
+		typedef t_unary_arithmetic_expression_dialog<k_script_numeric_negate> t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_month> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_month>::t_class,
-			t_simple_numeric_expression_dialog<k_script_numeric_month> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_player_number>
 	{
+		typedef t_simple_targeted_numeric_expression_dialog<k_script_numeric_player_number, t_script_player_target> t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_negate> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_negate>::t_class,
-			t_unary_arithmetic_expression_dialog<k_script_numeric_negate> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_plus>
 	{
+		typedef t_binary_arithmetic_expression_dialog<k_script_numeric_plus> t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_player_number> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_player_number>::t_class,
-			t_simple_targeted_numeric_expression_dialog<k_script_numeric_player_number, t_script_player_target> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_random>
 	{
+		typedef t_random_number_dialog t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_plus> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_plus>::t_class,
-			t_binary_arithmetic_expression_dialog<k_script_numeric_plus> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_remainder>
 	{
+		typedef t_binary_arithmetic_expression_dialog<k_script_numeric_remainder> t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_random> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_random>::t_class,
-			t_random_number_dialog >
+	struct t_numeric_expression_dialog_class<k_script_numeric_times>
 	{
+		typedef t_binary_arithmetic_expression_dialog<k_script_numeric_times> t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_remainder> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_remainder>::t_class,
-			t_binary_arithmetic_expression_dialog<k_script_numeric_remainder> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_total_creatures_in_army>
 	{
+		typedef t_simple_targeted_numeric_expression_dialog<k_script_numeric_total_creatures_in_army, t_script_army_target> t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_times> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_times>::t_class,
-			t_binary_arithmetic_expression_dialog<k_script_numeric_times> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_total_heroes_in_army>
 	{
+		typedef t_simple_targeted_numeric_expression_dialog<k_script_numeric_total_heroes_in_army, t_script_army_target> t_dialog;
 	};
 
 	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_total_creatures_in_army> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_total_creatures_in_army>::t_class,
-			t_simple_targeted_numeric_expression_dialog<k_script_numeric_total_creatures_in_army, t_script_army_target> >
+	struct t_numeric_expression_dialog_class<k_script_numeric_variable>
 	{
+		typedef t_variable_dialog<t_expression_dialog<t_editor_script_numeric_expression>, t_editor_script_numeric_variable> t_dialog;
 	};
 
-	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_total_heroes_in_army> :
+	template <t_script_numeric_expression_type t_type>
+	class t_numeric_expression_subtype_dialog_factory :
 		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_total_heroes_in_army>::t_class,
-			t_simple_targeted_numeric_expression_dialog<k_script_numeric_total_heroes_in_army, t_script_army_target> >
-	{
-	};
-
-	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_variable> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_variable>::t_class,
-			t_variable_dialog<t_expression_dialog<t_editor_script_numeric_expression>, t_editor_script_numeric_variable> >
-	{
-	};
-
-	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_week> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_week>::t_class,
-			t_simple_numeric_expression_dialog<k_script_numeric_week> >
-	{
-	};
-
-	template <>
-	class t_numeric_expression_subtype_dialog_factory<k_script_numeric_week_of_month> :
-		public t_expression_subtype_dialog_factory<t_editor_script_numeric_expression,
-			t_editor_script_numeric_expression_class<k_script_numeric_week_of_month>::t_class,
-			t_simple_numeric_expression_dialog<k_script_numeric_week_of_month> >
+			typename t_editor_script_numeric_expression_class<t_type>::t_class,
+			typename t_numeric_expression_dialog_class<t_type>::t_dialog>
 	{
 	};
 
@@ -1361,7 +1335,11 @@ namespace
 		}
 	};
 
-	inline t_numeric_dialog_factory const* const* get_numeric_dialog_factories()
+	// Evidence: the table and its flag stand in the unit's own .bss, at 0x8349f4 and 0x834a48.
+	// So this is no inline function, although only get_dialog_factory calls it. That one is:
+	// its static and the guard stand among those that LINK merges (0x85ab98). The same holds
+	// for the Boolean pair below, at 0x834994, 0x834a49 and 0x85ab50.
+	t_numeric_dialog_factory const* const* get_numeric_dialog_factories()
 	{
 		static t_numeric_dialog_factory const* table[k_script_numeric_expression_type_count];
 		static bool initialized = false;
@@ -1399,18 +1377,168 @@ namespace
 		return get_dialog_factory(type).create(parent, script_context, context, expression);
 	}
 
+	class t_boolean_binary_expression_dialog_base : public t_expression_dialog<t_editor_script_boolean_expression>
+	{
+	protected:
+		afx_msg virtual void on_edit_left() = 0;
+		afx_msg virtual void on_edit_right() = 0;
+
+		DECLARE_MESSAGE_MAP()
+	};
+
+	BEGIN_MESSAGE_MAP(t_boolean_binary_expression_dialog_base, CDialog)
+		ON_BN_CLICKED(IDC_EDIT_LEFT_EXPRESSION, on_edit_left)
+		ON_BN_CLICKED(IDC_EDIT_RIGHT_EXPRESSION, on_edit_right)
+	END_MESSAGE_MAP()
+
+	class t_boolean_unary_expression_dialog_base : public t_expression_dialog<t_editor_script_boolean_expression>
+	{
+	protected:
+		afx_msg virtual void on_edit_operand() = 0;
+
+		DECLARE_MESSAGE_MAP()
+	};
+
+	BEGIN_MESSAGE_MAP(t_boolean_unary_expression_dialog_base, CDialog)
+		ON_BN_CLICKED(IDC_EDIT_SUBEXPRESSION, on_edit_operand)
+	END_MESSAGE_MAP()
+
+	template <t_script_boolean_expression_type t_type>
+	class t_binary_logical_expression_dialog :
+		public t_binary_expression_dialog_base<t_boolean_binary_expression_dialog_base, t_editor_script_boolean_expression>
+	{
+		typedef t_binary_expression_dialog_base<t_boolean_binary_expression_dialog_base, t_editor_script_boolean_expression> t_base;
+		typedef t_editor_script_binary_logical_expression<t_type> t_subtype;
+
+	public:
+		t_binary_logical_expression_dialog(CWnd* parent, t_script_context script_context,
+		                                   t_edit_script_context_info const& context);
+		t_binary_logical_expression_dialog(CWnd* parent, t_script_context script_context,
+		                                   t_edit_script_context_info const& context, t_subtype const& expression);
+
+		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const;
+	};
+
+	template <t_script_boolean_expression_type t_type>
+	t_binary_logical_expression_dialog<t_type>::t_binary_logical_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+		: t_base(script_context, context)
+	{
+		create_dialog(parent, *k_boolean_names[t_type]);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	t_binary_logical_expression_dialog<t_type>::t_binary_logical_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+		: t_base(script_context, context,
+		         expression.get_left_subexpression().clone(),
+		         expression.get_right_subexpression().clone())
+	{
+		create_dialog(parent, *k_boolean_names[t_type]);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	std::auto_ptr<t_editor_script_boolean_expression> t_binary_logical_expression_dialog<t_type>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_left().clone(), get_right().clone()));
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	class t_relational_expression_dialog :
+		public t_binary_expression_dialog_base<t_boolean_binary_expression_dialog_base, t_editor_script_numeric_expression>
+	{
+		typedef t_binary_expression_dialog_base<t_boolean_binary_expression_dialog_base, t_editor_script_numeric_expression> t_base;
+		typedef t_editor_script_relational_expression<t_type> t_subtype;
+
+	public:
+		t_relational_expression_dialog(CWnd* parent, t_script_context script_context,
+		                               t_edit_script_context_info const& context);
+		t_relational_expression_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		                               t_subtype const& expression);
+
+		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const;
+	};
+
+	template <t_script_boolean_expression_type t_type>
+	t_relational_expression_dialog<t_type>::t_relational_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+		: t_base(script_context, context)
+	{
+		create_dialog(parent, *k_boolean_names[t_type]);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	t_relational_expression_dialog<t_type>::t_relational_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+		: t_base(script_context, context,
+		         expression.get_left_subexpression().clone(),
+		         expression.get_right_subexpression().clone())
+	{
+		create_dialog(parent, *k_boolean_names[t_type]);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	std::auto_ptr<t_editor_script_boolean_expression> t_relational_expression_dialog<t_type>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_left().clone(), get_right().clone()));
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	class t_unary_logical_expression_dialog :
+		public t_unary_expression_dialog_base<t_boolean_unary_expression_dialog_base, t_editor_script_boolean_expression>
+	{
+		typedef t_unary_expression_dialog_base<t_boolean_unary_expression_dialog_base, t_editor_script_boolean_expression> t_base;
+		typedef t_editor_script_unary_logical_expression<t_type> t_subtype;
+
+	public:
+		t_unary_logical_expression_dialog(CWnd* parent, t_script_context script_context,
+		                                  t_edit_script_context_info const& context);
+		t_unary_logical_expression_dialog(CWnd* parent, t_script_context script_context,
+		                                  t_edit_script_context_info const& context, t_subtype const& expression);
+
+		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const;
+	};
+
+	template <t_script_boolean_expression_type t_type>
+	t_unary_logical_expression_dialog<t_type>::t_unary_logical_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+		: t_base(script_context, context)
+	{
+		create_dialog(parent, *k_boolean_names[t_type]);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	t_unary_logical_expression_dialog<t_type>::t_unary_logical_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+		: t_base(script_context, context,
+		         expression.get_subexpression().clone())
+	{
+		create_dialog(parent, *k_boolean_names[t_type]);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	std::auto_ptr<t_editor_script_boolean_expression> t_unary_logical_expression_dialog<t_type>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_operand().clone()));
+	}
+
 	class t_can_give_skill_dialog :
 		public t_targeted_expression_dialog<t_editor_script_boolean_expression, t_script_hero_target>
 	{
 		typedef t_targeted_expression_dialog<t_editor_script_boolean_expression, t_script_hero_target> t_base;
 
 	public:
-		t_can_give_skill_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context), m_skill_type(k_skill_tactics),
-			  m_mastery(k_mastery_basic)
-		{
-			create(IDD_CAN_GIVE_SKILL, "script_can_give_skill", parent);
-		}
+		t_can_give_skill_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
+
+		// Chosen for the match, not proven: the body in the class.
+		//
+		// Evidence: 0x4b9e00 has a copy of this constructor, and the deleting destructor
+		// at 0x4b6b70 shows that at least one of the two is an ordinary function. As one,
+		// this text costs too much for VC6 to keep a body for copies, as in
+		// t_give_skill_dialog of create_script_action. A cheaper text would do as well.
 		t_can_give_skill_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
 		                        t_editor_script_can_give_skill const& expression)
 			: t_base(script_context, expression.get_target()), m_skill_type(expression.get_skill_type()),
@@ -1433,6 +1561,14 @@ namespace
 		CComboBox        m_skill_box;
 		CButton          m_mastery_buttons[k_skill_mastery_count];
 	}; // SIZE(t_can_give_skill_dialog, 0x214)
+
+	t_can_give_skill_dialog::t_can_give_skill_dialog(CWnd* parent, t_script_context script_context,
+	                                                 t_edit_script_context_info const& context)
+		: t_base(script_context), m_skill_type(k_skill_tactics),
+		  m_mastery(k_mastery_basic)
+	{
+		create(IDD_CAN_GIVE_SKILL, "script_can_give_skill", parent);
+	}
 
 	VA(0x004b6c80, 0x51)
 	std::auto_ptr<t_editor_script_boolean_expression> t_can_give_skill_dialog::get_expression() const
@@ -1491,17 +1627,9 @@ namespace
 		typedef t_targeted_expression_dialog<t_editor_script_boolean_expression, t_script_player_target> t_base;
 
 	public:
-		t_player_is_color_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context), m_color(k_player_red)
-		{
-			create(IDD_SCRIPT_PLAYER_IS_COLOR, "script_player_is_color", parent);
-		}
+		t_player_is_color_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_player_is_color_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                         t_editor_script_player_is_color const& expression)
-			: t_base(script_context, expression.get_target()), m_color(expression.get_color())
-		{
-			create(IDD_SCRIPT_PLAYER_IS_COLOR, "script_player_is_color", parent);
-		}
+		                         t_editor_script_player_is_color const& expression);
 
 		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const;
 
@@ -1515,6 +1643,21 @@ namespace
 		t_player_color   m_color;
 		CComboBox        m_color_box;
 	}; // SIZE(t_player_is_color_dialog, 0xe4)
+
+	t_player_is_color_dialog::t_player_is_color_dialog(CWnd* parent, t_script_context script_context,
+	                                                   t_edit_script_context_info const& context)
+		: t_base(script_context), m_color(k_player_red)
+	{
+		create(IDD_SCRIPT_PLAYER_IS_COLOR, "script_player_is_color", parent);
+	}
+
+	t_player_is_color_dialog::t_player_is_color_dialog(CWnd* parent, t_script_context script_context,
+	                                                   t_edit_script_context_info const& context,
+	                                                   t_editor_script_player_is_color const& expression)
+		: t_base(script_context, expression.get_target()), m_color(expression.get_color())
+	{
+		create(IDD_SCRIPT_PLAYER_IS_COLOR, "script_player_is_color", parent);
+	}
 
 	VA(0x004b6fd0, 0x48)
 	std::auto_ptr<t_editor_script_boolean_expression> t_player_is_color_dialog::get_expression() const
@@ -1556,22 +1699,33 @@ namespace
 
 	public:
 		t_simple_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                   t_edit_script_context_info const& context)
-		{
-			create(parent);
-		}
+		                                   t_edit_script_context_info const& context);
 		t_simple_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                   t_edit_script_context_info const& context,
-		                                   t_subtype const& expression)
-		{
-			create(parent);
-		}
+		                                   t_edit_script_context_info const& context, t_subtype const& expression);
 
-		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype());
-		}
+		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const;
 	};
+
+	template <t_script_boolean_expression_type t_type>
+	t_simple_boolean_expression_dialog<t_type>::t_simple_boolean_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+	{
+		create(parent);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	t_simple_boolean_expression_dialog<t_type>::t_simple_boolean_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+	{
+		create(parent);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	std::auto_ptr<t_editor_script_boolean_expression> t_simple_boolean_expression_dialog<t_type>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype());
+	}
 
 	template <t_script_boolean_expression_type t_type>
 	class t_simple_player_boolean_expression_dialog :
@@ -1583,24 +1737,36 @@ namespace
 
 	public:
 		t_simple_player_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                          t_edit_script_context_info const& context)
-			: t_base(script_context)
-		{
-			create(IDD_SIMPLE_TARGETED_EXPRESSION, "script_simple_targeted_expression", parent);
-		}
+		                                          t_edit_script_context_info const& context);
 		t_simple_player_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                          t_edit_script_context_info const& context,
-		                                          t_subtype const& expression)
-			: t_base(script_context, expression.get_target())
-		{
-			create(IDD_SIMPLE_TARGETED_EXPRESSION, "script_simple_targeted_expression", parent);
-		}
+		                                          t_edit_script_context_info const& context, t_subtype const& expression);
 
-		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_target()));
-		}
+		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const;
 	};
+
+	template <t_script_boolean_expression_type t_type>
+	t_simple_player_boolean_expression_dialog<t_type>::t_simple_player_boolean_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+		: t_base(script_context)
+	{
+		create(IDD_SIMPLE_TARGETED_EXPRESSION, "script_simple_targeted_expression", parent);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	t_simple_player_boolean_expression_dialog<t_type>::t_simple_player_boolean_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+		: t_base(script_context, expression.get_target())
+	{
+		create(IDD_SIMPLE_TARGETED_EXPRESSION, "script_simple_targeted_expression", parent);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	std::auto_ptr<t_editor_script_boolean_expression>
+	t_simple_player_boolean_expression_dialog<t_type>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_target()));
+	}
 
 	class t_player_owns_town_dialog :
 		public t_targeted_expression_dialog<t_editor_script_boolean_expression, t_script_player_target>
@@ -1609,17 +1775,9 @@ namespace
 		typedef t_editor_script_player_owns_town t_subtype;
 
 	public:
-		t_player_owns_town_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context), m_context(context)
-		{
-			create(IDD_PLAYER_OWNS_TOWN, "script_player_owns_town", parent);
-		}
+		t_player_owns_town_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_player_owns_town_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                          t_subtype const& expression)
-			: t_base(script_context, expression.get_target()), m_context(context), m_name(expression.get_town_name())
-		{
-			create(IDD_PLAYER_OWNS_TOWN, "script_player_owns_town", parent);
-		}
+		                          t_subtype const& expression);
 
 		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const;
 
@@ -1634,6 +1792,21 @@ namespace
 		std::string                       m_name;
 		CComboBox                         m_name_box;
 	}; // SIZE(t_player_owns_town_dialog, 0xf4)
+
+	t_player_owns_town_dialog::t_player_owns_town_dialog(CWnd* parent, t_script_context script_context,
+	                                                     t_edit_script_context_info const& context)
+		: t_base(script_context), m_context(context)
+	{
+		create(IDD_PLAYER_OWNS_TOWN, "script_player_owns_town", parent);
+	}
+
+	t_player_owns_town_dialog::t_player_owns_town_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+		: t_base(script_context, expression.get_target()), m_context(context), m_name(expression.get_town_name())
+	{
+		create(IDD_PLAYER_OWNS_TOWN, "script_player_owns_town", parent);
+	}
 
 	VA(0x004b7250, 0x9a)
 	std::auto_ptr<t_editor_script_boolean_expression> t_player_owns_town_dialog::get_expression() const
@@ -1683,15 +1856,14 @@ namespace
 	class t_specific_hero_boolean_expression_dialog_base : public t_expression_dialog<t_editor_script_boolean_expression>
 	{
 	protected:
-		t_specific_hero_boolean_expression_dialog_base(t_edit_script_context_info const& context, std::string const& name)
-			: m_context(context), m_name(name)
-		{
-		}
+		t_specific_hero_boolean_expression_dialog_base(t_edit_script_context_info const& context, std::string const& name);
 
 		std::string const& get_hero_name() const
 		{
 			return m_name;
 		}
+
+		void create(CWnd* parent);
 
 		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
@@ -1703,6 +1875,20 @@ namespace
 		std::string                       m_name;
 		CComboBox                         m_name_box;
 	}; // SIZE(t_specific_hero_boolean_expression_dialog_base, 0xb0)
+
+	t_specific_hero_boolean_expression_dialog_base::t_specific_hero_boolean_expression_dialog_base(
+		t_edit_script_context_info const& context, std::string const& name)
+		: m_context(context), m_name(name)
+	{
+	}
+
+	// Evidence: the name of the template stands at 0x7f05e8, behind the type information of
+	// this class and in front of the next dialog. So an ordinary function of the base names it
+	// and not the class template.
+	void t_specific_hero_boolean_expression_dialog_base::create(CWnd* parent)
+	{
+		t_expression_dialog_base::create(IDD_SPECIFIC_HERO_EXPRESSION, "script_specific_hero_boolean_expression", parent);
+	}
 
 	VA(0x004b7690, 0xae)
 	void t_specific_hero_boolean_expression_dialog_base::DoDataExchange(CDataExchange* pDX)
@@ -1748,23 +1934,36 @@ namespace
 
 	public:
 		t_specific_hero_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                         t_edit_script_context_info const& context)
-			: t_specific_hero_boolean_expression_dialog_base(context, std::string())
-		{
-			create(IDD_SPECIFIC_HERO_EXPRESSION, "script_specific_hero_boolean_expression", parent);
-		}
+		                                          t_edit_script_context_info const& context);
 		t_specific_hero_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                         t_edit_script_context_info const& context, t_subtype const& expression)
-			: t_specific_hero_boolean_expression_dialog_base(context, expression.get_hero_name())
-		{
-			create(IDD_SPECIFIC_HERO_EXPRESSION, "script_specific_hero_boolean_expression", parent);
-		}
+		                                          t_edit_script_context_info const& context, t_subtype const& expression);
 
-		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_hero_name()));
-		}
+		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const;
 	};
+
+	template <t_script_boolean_expression_type t_type>
+	t_specific_hero_boolean_expression_dialog<t_type>::t_specific_hero_boolean_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+		: t_specific_hero_boolean_expression_dialog_base(context, std::string())
+	{
+		create(parent);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	t_specific_hero_boolean_expression_dialog<t_type>::t_specific_hero_boolean_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+		: t_specific_hero_boolean_expression_dialog_base(context, expression.get_hero_name())
+	{
+		create(parent);
+	}
+
+	template <t_script_boolean_expression_type t_type>
+	std::auto_ptr<t_editor_script_boolean_expression>
+	t_specific_hero_boolean_expression_dialog<t_type>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_hero_name()));
+	}
 
 	template <t_script_boolean_expression_type t_type, class t_target>
 	class t_targeted_specific_hero_boolean_expression_dialog :
@@ -1775,48 +1974,57 @@ namespace
 
 	public:
 		t_targeted_specific_hero_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                                   t_edit_script_context_info const& context)
-			: t_base(script_context), m_context(context)
-		{
-			create(IDD_TARGETED_HERO_EXPRESSION, "script_targeted_specific_hero_boolean_expression", parent);
-		}
+		                                                   t_edit_script_context_info const& context);
 		t_targeted_specific_hero_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
 		                                                   t_edit_script_context_info const& context,
-		                                                   t_subtype const& expression)
-			: t_base(script_context, expression.get_target()), m_context(context), m_name(expression.get_hero_name())
-		{
-			create(IDD_TARGETED_HERO_EXPRESSION, "script_targeted_specific_hero_boolean_expression", parent);
-		}
+		                                                   t_subtype const& expression);
 
-		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_target(), m_name));
-		}
+		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const;
 
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
 
 	private:
-		std::string read_name(CDataExchange* pDX)
-		{
-			pDX->PrepareCtrl(IDC_HERO_NAME);
-
-			std::string name;
-
-			get_window_text(m_name_box).swap(name);
-			if (name.empty())
-			{
-				AfxMessageBox(k_invalid_script_hero_name_str.c_str(), MB_ICONEXCLAMATION);
-				pDX->Fail();
-			}
-			return name;
-		}
+		std::string read_name(CDataExchange* pDX);
 
 		t_edit_script_context_info const& m_context;
 		std::string                       m_name;
 		CComboBox                         m_name_box;
 	}; // SIZE(t_targeted_specific_hero_boolean_expression_dialog, 0xf4)
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	t_targeted_specific_hero_boolean_expression_dialog<t_type, t_target>::t_targeted_specific_hero_boolean_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+		: t_base(script_context), m_context(context)
+	{
+		create(IDD_TARGETED_HERO_EXPRESSION, "script_targeted_specific_hero_boolean_expression", parent);
+	}
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	t_targeted_specific_hero_boolean_expression_dialog<t_type, t_target>::t_targeted_specific_hero_boolean_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+		: t_base(script_context, expression.get_target()), m_context(context), m_name(expression.get_hero_name())
+	{
+		create(IDD_TARGETED_HERO_EXPRESSION, "script_targeted_specific_hero_boolean_expression", parent);
+	}
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	std::auto_ptr<t_editor_script_boolean_expression>
+	t_targeted_specific_hero_boolean_expression_dialog<t_type, t_target>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_target(), m_name));
+	}
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	void t_targeted_specific_hero_boolean_expression_dialog<t_type, t_target>::DoDataExchange(CDataExchange* pDX)
+	{
+		t_base::DoDataExchange(pDX);
+		DDX_Control(pDX, IDC_HERO_NAME, m_name_box);
+		if (pDX->m_bSaveAndValidate)
+			read_name(pDX).swap(m_name);
+	}
 
 	template <t_script_boolean_expression_type t_type, class t_target>
 	BOOL t_targeted_specific_hero_boolean_expression_dialog<t_type, t_target>::OnInitDialog()
@@ -1832,12 +2040,19 @@ namespace
 	}
 
 	template <t_script_boolean_expression_type t_type, class t_target>
-	void t_targeted_specific_hero_boolean_expression_dialog<t_type, t_target>::DoDataExchange(CDataExchange* pDX)
+	std::string t_targeted_specific_hero_boolean_expression_dialog<t_type, t_target>::read_name(CDataExchange* pDX)
 	{
-		t_base::DoDataExchange(pDX);
-		DDX_Control(pDX, IDC_HERO_NAME, m_name_box);
-		if (pDX->m_bSaveAndValidate)
-			read_name(pDX).swap(m_name);
+		pDX->PrepareCtrl(IDC_HERO_NAME);
+
+		std::string name;
+
+		get_window_text(m_name_box).swap(name);
+		if (name.empty())
+		{
+			AfxMessageBox(k_invalid_script_hero_name_str.c_str(), MB_ICONEXCLAMATION);
+			pDX->Fail();
+		}
+		return name;
 	}
 
 	template <t_script_boolean_expression_type t_type, class t_target>
@@ -1849,38 +2064,55 @@ namespace
 
 	public:
 		t_targeted_alignment_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                               t_edit_script_context_info const& context)
-			: t_base(script_context), m_alignment(k_town_life)
-		{
-			create(IDD_TARGETED_ALIGNMENT_EXPRESSION, "script_targeted_alignment_boolean_expression", parent);
-		}
+		                                               t_edit_script_context_info const& context);
 		t_targeted_alignment_boolean_expression_dialog(CWnd* parent, t_script_context script_context,
-		                                               t_edit_script_context_info const& context, t_subtype const& expression)
-			: t_base(script_context, expression.get_target()), m_alignment(expression.get_alignment())
-		{
-			create(IDD_TARGETED_ALIGNMENT_EXPRESSION, "script_targeted_alignment_boolean_expression", parent);
-		}
+		                                               t_edit_script_context_info const& context, t_subtype const& expression);
 
-		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const
-		{
-			return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_target(), m_alignment));
-		}
+		virtual std::auto_ptr<t_editor_script_boolean_expression> get_expression() const;
 
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
 
 	private:
-		void init_alignment_box()
-		{
-			for (t_town_type type = k_town_life; type < k_town_type_count; enum_incr(type))
-				insert_item(m_alignment_box, get_alignment_name(type), type);
-			select_item(m_alignment_box, m_alignment);
-		}
+		void init_alignment_box();
 
 		t_town_type m_alignment;
 		CComboBox   m_alignment_box;
 	}; // SIZE(t_targeted_alignment_boolean_expression_dialog, 0xe4)
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	t_targeted_alignment_boolean_expression_dialog<t_type, t_target>::t_targeted_alignment_boolean_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+		: t_base(script_context), m_alignment(k_town_life)
+	{
+		create(IDD_TARGETED_ALIGNMENT_EXPRESSION, "script_targeted_alignment_boolean_expression", parent);
+	}
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	t_targeted_alignment_boolean_expression_dialog<t_type, t_target>::t_targeted_alignment_boolean_expression_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_subtype const& expression)
+		: t_base(script_context, expression.get_target()), m_alignment(expression.get_alignment())
+	{
+		create(IDD_TARGETED_ALIGNMENT_EXPRESSION, "script_targeted_alignment_boolean_expression", parent);
+	}
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	std::auto_ptr<t_editor_script_boolean_expression>
+	t_targeted_alignment_boolean_expression_dialog<t_type, t_target>::get_expression() const
+	{
+		return std::auto_ptr<t_editor_script_boolean_expression>(new t_subtype(get_target(), m_alignment));
+	}
+
+	template <t_script_boolean_expression_type t_type, class t_target>
+	void t_targeted_alignment_boolean_expression_dialog<t_type, t_target>::DoDataExchange(CDataExchange* pDX)
+	{
+		t_base::DoDataExchange(pDX);
+		DDX_Control(pDX, IDC_SCRIPT_ALIGNMENT, m_alignment_box);
+		if (pDX->m_bSaveAndValidate)
+			m_alignment = static_cast<t_town_type>(m_alignment_box.GetItemData(m_alignment_box.GetCurSel()));
+	}
 
 	template <t_script_boolean_expression_type t_type, class t_target>
 	BOOL t_targeted_alignment_boolean_expression_dialog<t_type, t_target>::OnInitDialog()
@@ -1892,12 +2124,11 @@ namespace
 	}
 
 	template <t_script_boolean_expression_type t_type, class t_target>
-	void t_targeted_alignment_boolean_expression_dialog<t_type, t_target>::DoDataExchange(CDataExchange* pDX)
+	void t_targeted_alignment_boolean_expression_dialog<t_type, t_target>::init_alignment_box()
 	{
-		t_base::DoDataExchange(pDX);
-		DDX_Control(pDX, IDC_SCRIPT_ALIGNMENT, m_alignment_box);
-		if (pDX->m_bSaveAndValidate)
-			m_alignment = static_cast<t_town_type>(m_alignment_box.GetItemData(m_alignment_box.GetCurSel()));
+		for (t_town_type type = k_town_life; type < k_town_type_count; enum_incr(type))
+			insert_item(m_alignment_box, get_alignment_name(type), type);
+		select_item(m_alignment_box, m_alignment);
 	}
 
 	class t_has_artifact_dialog : public t_expression_dialog<t_editor_script_boolean_expression>
@@ -1943,7 +2174,8 @@ namespace
 	END_MESSAGE_MAP()
 
 	VA(0x004b7910, 0x1c7)
-	t_has_artifact_dialog::t_has_artifact_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
+	t_has_artifact_dialog::t_has_artifact_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
 		: m_script_context(script_context), m_is_player_target(false),
 		  m_artifact(create_artifact(k_artifact_adamantine_armor))
 	{
@@ -1962,8 +2194,9 @@ namespace
 	}
 
 	VA(0x004b7b80, 0x198)
-	t_has_artifact_dialog::t_has_artifact_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-	                                             t_editor_script_has_artifact const& expression)
+	t_has_artifact_dialog::t_has_artifact_dialog(
+		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		t_editor_script_has_artifact const& expression)
 		: m_script_context(script_context), m_is_player_target(expression.is_player_target()),
 		  m_artifact(expression.get_artifact().clone())
 	{
@@ -2044,198 +2277,161 @@ namespace
 		                                             : MAKELONG(m_target.stack, k_stack_target));
 	}
 
+	// Chosen for the match, not proven: `t_target_type`, by which four entries complete the
+	// class of their expression, and the order of the entries, which is that of the
+	// descriptions in editor_script_expression_subtypes.cpp.
+	//
+	// Evidence: these four classes are complete in front of their dialogs, as `DoDataExchange`
+	// stands behind the members of the expression (0x4c2220, 0x4c26e0). The exceptions that
+	// two of them throw stand in front of the panes, that of k_script_boolean_player_owns_hero
+	// first (0x4c5490, 0x4c5770). Those of the two expressions about a hero alone do not.
 	template <t_script_boolean_expression_type t_type>
-	class t_boolean_expression_subtype_dialog_factory;
-
-	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_and> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_and>::t_class,
-			t_binary_logical_expression_dialog<k_script_boolean_and> >
+	struct t_boolean_expression_dialog_class
 	{
+		typedef t_simple_boolean_expression_dialog<t_type> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_army_has_alignment> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_army_has_alignment>::t_class,
-			t_targeted_alignment_boolean_expression_dialog<k_script_boolean_army_has_alignment, t_script_army_target> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_variable>
 	{
+		typedef t_variable_dialog<t_expression_dialog<t_editor_script_boolean_expression>, t_editor_script_boolean_variable> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_army_has_hero> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_army_has_hero>::t_class,
-			t_targeted_specific_hero_boolean_expression_dialog<k_script_boolean_army_has_hero, t_script_army_target> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_and>
 	{
+		typedef t_binary_logical_expression_dialog<k_script_boolean_and> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_can_give_skill> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_can_give_skill>::t_class,
-			t_can_give_skill_dialog >
+	struct t_boolean_expression_dialog_class<k_script_boolean_or>
 	{
+		typedef t_binary_logical_expression_dialog<k_script_boolean_or> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_equals> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_equals>::t_class,
-			t_relational_expression_dialog<k_script_boolean_equals> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_not>
 	{
+		typedef t_unary_logical_expression_dialog<k_script_boolean_not> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_false> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_false>::t_class,
-			t_simple_boolean_expression_dialog<k_script_boolean_false> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_equals>
 	{
+		typedef t_relational_expression_dialog<k_script_boolean_equals> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_greater_than> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_greater_than>::t_class,
-			t_relational_expression_dialog<k_script_boolean_greater_than> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_less_than>
 	{
+		typedef t_relational_expression_dialog<k_script_boolean_less_than> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_greater_than_or_equals> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_greater_than_or_equals>::t_class,
-			t_relational_expression_dialog<k_script_boolean_greater_than_or_equals> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_greater_than>
 	{
+		typedef t_relational_expression_dialog<k_script_boolean_greater_than> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_has_artifact> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_has_artifact>::t_class,
-			t_has_artifact_dialog >
+	struct t_boolean_expression_dialog_class<k_script_boolean_less_than_or_equals>
 	{
+		typedef t_relational_expression_dialog<k_script_boolean_less_than_or_equals> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_hero_is_dead> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_hero_is_dead>::t_class,
-			t_specific_hero_boolean_expression_dialog<k_script_boolean_hero_is_dead> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_greater_than_or_equals>
 	{
+		typedef t_relational_expression_dialog<k_script_boolean_greater_than_or_equals> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_hero_is_imprisoned> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_hero_is_imprisoned>::t_class,
-			t_specific_hero_boolean_expression_dialog<k_script_boolean_hero_is_imprisoned> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_can_give_skill>
 	{
+		typedef t_can_give_skill_dialog t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_less_than> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_less_than>::t_class,
-			t_relational_expression_dialog<k_script_boolean_less_than> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_player_is_computer>
 	{
+		typedef t_simple_player_boolean_expression_dialog<k_script_boolean_player_is_computer> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_less_than_or_equals> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_less_than_or_equals>::t_class,
-			t_relational_expression_dialog<k_script_boolean_less_than_or_equals> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_player_is_human>
 	{
+		typedef t_simple_player_boolean_expression_dialog<k_script_boolean_player_is_human> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_not> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_not>::t_class,
-			t_unary_logical_expression_dialog<k_script_boolean_not> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_player_is_eliminated>
 	{
+		typedef t_simple_player_boolean_expression_dialog<k_script_boolean_player_is_eliminated> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_or> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_or>::t_class,
-			t_binary_logical_expression_dialog<k_script_boolean_or> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_player_is_alignment>
 	{
+		typedef t_editor_script_boolean_expression_class<k_script_boolean_player_is_alignment>::t_class t_subtype;
+		typedef t_targeted_alignment_boolean_expression_dialog<k_script_boolean_player_is_alignment, t_subtype::t_target_type> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_player_is_alignment> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_player_is_alignment>::t_class,
-			t_targeted_alignment_boolean_expression_dialog<k_script_boolean_player_is_alignment, t_script_player_target> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_player_is_color>
 	{
+		typedef t_player_is_color_dialog t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_player_is_color> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_player_is_color>::t_class,
-			t_player_is_color_dialog >
+	struct t_boolean_expression_dialog_class<k_script_boolean_player_owns_hero>
 	{
+		typedef t_editor_script_boolean_expression_class<k_script_boolean_player_owns_hero>::t_class t_subtype;
+		typedef t_targeted_specific_hero_boolean_expression_dialog<k_script_boolean_player_owns_hero, t_subtype::t_target_type> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_player_is_computer> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_player_is_computer>::t_class,
-			t_simple_player_boolean_expression_dialog<k_script_boolean_player_is_computer> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_player_owns_town>
 	{
+		typedef t_player_owns_town_dialog t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_player_is_eliminated> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_player_is_eliminated>::t_class,
-			t_simple_player_boolean_expression_dialog<k_script_boolean_player_is_eliminated> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_hero_is_dead>
 	{
+		typedef t_specific_hero_boolean_expression_dialog<k_script_boolean_hero_is_dead> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_player_is_human> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_player_is_human>::t_class,
-			t_simple_player_boolean_expression_dialog<k_script_boolean_player_is_human> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_hero_is_imprisoned>
 	{
+		typedef t_specific_hero_boolean_expression_dialog<k_script_boolean_hero_is_imprisoned> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_player_owns_hero> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_player_owns_hero>::t_class,
-			t_targeted_specific_hero_boolean_expression_dialog<k_script_boolean_player_owns_hero, t_script_player_target> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_has_artifact>
 	{
+		typedef t_has_artifact_dialog t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_player_owns_town> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_player_owns_town>::t_class,
-			t_player_owns_town_dialog >
+	struct t_boolean_expression_dialog_class<k_script_boolean_army_has_alignment>
 	{
+		typedef t_editor_script_boolean_expression_class<k_script_boolean_army_has_alignment>::t_class t_subtype;
+		typedef t_targeted_alignment_boolean_expression_dialog<k_script_boolean_army_has_alignment, t_subtype::t_target_type> t_dialog;
 	};
 
 	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_true> :
-		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_true>::t_class,
-			t_simple_boolean_expression_dialog<k_script_boolean_true> >
+	struct t_boolean_expression_dialog_class<k_script_boolean_army_has_hero>
 	{
+		typedef t_editor_script_boolean_expression_class<k_script_boolean_army_has_hero>::t_class t_subtype;
+		typedef t_targeted_specific_hero_boolean_expression_dialog<k_script_boolean_army_has_hero, t_subtype::t_target_type> t_dialog;
 	};
 
-	template <>
-	class t_boolean_expression_subtype_dialog_factory<k_script_boolean_variable> :
+	template <t_script_boolean_expression_type t_type>
+	class t_boolean_expression_subtype_dialog_factory :
 		public t_expression_subtype_dialog_factory<t_editor_script_boolean_expression,
-			t_editor_script_boolean_expression_class<k_script_boolean_variable>::t_class,
-			t_variable_dialog<t_expression_dialog<t_editor_script_boolean_expression>, t_editor_script_boolean_variable> >
+			typename t_editor_script_boolean_expression_class<t_type>::t_class,
+			typename t_boolean_expression_dialog_class<t_type>::t_dialog>
 	{
 	};
 
@@ -2261,7 +2457,7 @@ namespace
 		}
 	};
 
-	inline t_boolean_dialog_factory const* const* get_boolean_dialog_factories()
+	t_boolean_dialog_factory const* const* get_boolean_dialog_factories()
 	{
 		static t_boolean_dialog_factory const* table[k_script_boolean_expression_type_count];
 		static bool initialized = false;
@@ -2318,87 +2514,21 @@ namespace
 		typedef t_expression_dialog<t_expression> t_dialog;
 
 	public:
-		t_expression_pane(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: m_script_context(script_context), m_context(context), m_expression(NULL), m_type(t_traits::k_default_type)
-		{
-			create(parent);
-		}
+		t_expression_pane(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_expression_pane(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                  t_expression const& expression)
-			: m_script_context(script_context), m_context(context), m_expression(&expression), m_type(expression.get_type())
-		{
-			create(parent);
-		}
+		                  t_expression const& expression);
 
-		virtual std::auto_ptr<t_expression> get_expression() const
-		{
-			return m_dialog->get_expression();
-		}
+		virtual std::auto_ptr<t_expression> get_expression() const;
 
 	protected:
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			DDX_Control(pDX, IDC_EXPRESSION_TYPE, m_type_box);
-			if (pDX->m_bSaveAndValidate && !m_dialog->UpdateData())
-				pDX->Fail();
-		}
-		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam)
-		{
-			if (lParam && LOWORD(wParam) == IDC_EXPRESSION_TYPE && HIWORD(wParam) == CBN_SELCHANGE)
-			{
-				on_type_changed();
-				return TRUE;
-			}
-			return CDialog::OnCommand(wParam, lParam);
-		}
-		virtual BOOL OnInitDialog()
-		{
-			BOOL result = CDialog::OnInitDialog();
-			std::auto_ptr<t_dialog> dialog;
-
-			if (m_expression)
-				dialog = create_expression_dialog(this, m_script_context, m_context, *m_expression);
-			else
-				dialog = create_expression_dialog(this, m_script_context, m_context, m_type);
-
-			for (t_type type = static_cast<t_type>(0); type < t_traits::k_count; enum_incr(type))
-				if (available(type, m_script_context))
-					insert_item(m_type_box, t_traits::get_name(type), type);
-			select_item(m_type_box, m_type);
-
-			CWnd* place = GetDlgItem(IDC_PANE);
-
-			replace_dialog(place, dialog);
-			place->DestroyWindow();
-			return result;
-		}
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
+		virtual BOOL OnInitDialog();
 
 	private:
-		void create(CWnd* parent)
-		{
-			create_dialog_template(t_traits::k_pane_id, t_traits::k_pane_name, m_template);
-			if (!CreateIndirect(m_template.get(), parent))
-				throw t_expression_pane_create_failure();
-		}
-		void on_type_changed()
-		{
-			t_type type = static_cast<t_type>(m_type_box.GetItemData(m_type_box.GetCurSel()));
-
-			if (type != m_type)
-			{
-				replace_dialog(m_dialog.get(), create_expression_dialog(this, m_script_context, m_context, type));
-				m_type = type;
-			}
-		}
-		void replace_dialog(CWnd* previous, std::auto_ptr<t_dialog> dialog)
-		{
-			CRect rect;
-
-			previous->GetWindowRect(&rect);
-			ScreenToClient(&rect);
-			dialog->SetWindowPos(previous, rect.left, rect.top, rect.Width(), rect.Height(), 0);
-			m_dialog = dialog;
-		}
+		void create(CWnd* parent);
+		void on_type_changed();
+		void replace_dialog(CWnd* previous, std::auto_ptr<t_dialog> dialog);
 
 		t_script_context                  m_script_context;
 		t_edit_script_context_info const& m_context;
@@ -2410,44 +2540,114 @@ namespace
 	}; // SIZE(t_expression_pane, 0xb0)
 
 	template <class t_expression>
+	t_expression_pane<t_expression>::t_expression_pane(CWnd* parent, t_script_context script_context,
+	                                                   t_edit_script_context_info const& context)
+		: m_script_context(script_context), m_context(context), m_expression(NULL), m_type(t_traits::k_default_type)
+	{
+		create(parent);
+	}
+
+	template <class t_expression>
+	t_expression_pane<t_expression>::t_expression_pane(CWnd* parent, t_script_context script_context,
+	                                                   t_edit_script_context_info const& context,
+	                                                   t_expression const& expression)
+		: m_script_context(script_context), m_context(context), m_expression(&expression), m_type(expression.get_type())
+	{
+		create(parent);
+	}
+
+	template <class t_expression>
+	std::auto_ptr<t_expression> t_expression_pane<t_expression>::get_expression() const
+	{
+		return m_dialog->get_expression();
+	}
+
+	template <class t_expression>
+	void t_expression_pane<t_expression>::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_EXPRESSION_TYPE, m_type_box);
+		if (pDX->m_bSaveAndValidate && !m_dialog->UpdateData())
+			pDX->Fail();
+	}
+
+	template <class t_expression>
+	BOOL t_expression_pane<t_expression>::OnCommand(WPARAM wParam, LPARAM lParam)
+	{
+		if (lParam && LOWORD(wParam) == IDC_EXPRESSION_TYPE && HIWORD(wParam) == CBN_SELCHANGE)
+		{
+			on_type_changed();
+			return TRUE;
+		}
+		return CDialog::OnCommand(wParam, lParam);
+	}
+
+	template <class t_expression>
+	BOOL t_expression_pane<t_expression>::OnInitDialog()
+	{
+		BOOL result = CDialog::OnInitDialog();
+		std::auto_ptr<t_dialog> dialog;
+
+		if (m_expression)
+			dialog = create_expression_dialog(this, m_script_context, m_context, *m_expression);
+		else
+			dialog = create_expression_dialog(this, m_script_context, m_context, m_type);
+
+		for (t_type type = static_cast<t_type>(0); type < t_traits::k_count; enum_incr(type))
+			if (available(type, m_script_context))
+				insert_item(m_type_box, t_traits::get_name(type), type);
+		select_item(m_type_box, m_type);
+
+		CWnd* place = GetDlgItem(IDC_PANE);
+
+		replace_dialog(place, dialog);
+		place->DestroyWindow();
+		return result;
+	}
+
+	template <class t_expression>
+	void t_expression_pane<t_expression>::create(CWnd* parent)
+	{
+		create_dialog_template(t_traits::k_pane_id, t_traits::k_pane_name, m_template);
+		if (!CreateIndirect(m_template.get(), parent))
+			throw t_expression_pane_create_failure();
+	}
+
+	template <class t_expression>
+	void t_expression_pane<t_expression>::on_type_changed()
+	{
+		t_type type = static_cast<t_type>(m_type_box.GetItemData(m_type_box.GetCurSel()));
+
+		if (type != m_type)
+		{
+			replace_dialog(m_dialog.get(), create_expression_dialog(this, m_script_context, m_context, type));
+			m_type = type;
+		}
+	}
+
+	template <class t_expression>
+	void t_expression_pane<t_expression>::replace_dialog(CWnd* previous, std::auto_ptr<t_dialog> dialog)
+	{
+		CRect rect;
+
+		previous->GetWindowRect(&rect);
+		ScreenToClient(&rect);
+		dialog->SetWindowPos(previous, rect.left, rect.top, rect.Width(), rect.Height(), 0);
+		m_dialog = dialog;
+	}
+
+	template <class t_expression>
 	class t_create_expression_dialog : public CDialog
 	{
 		typedef t_expression_pane<t_expression> t_pane;
 
 	public:
 		t_create_expression_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                           t_owned_ptr<t_expression>& expression)
-			: m_script_context(script_context), m_context(context), m_expression(expression)
-		{
-			create_dialog_template(t_expression_traits<t_expression>::k_dialog_id, t_expression_traits<t_expression>::k_dialog_name, m_template);
-			InitModalIndirect(m_template.get(), parent);
-		}
+		                           t_owned_ptr<t_expression>& expression);
 
 	protected:
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			if (pDX->m_bSaveAndValidate && !m_pane->UpdateData())
-				pDX->Fail();
-		}
-		virtual BOOL OnInitDialog()
-		{
-			BOOL result = CDialog::OnInitDialog();
-
-			if (m_expression.get())
-				m_pane.reset(new t_pane(this, m_script_context, m_context, *m_expression));
-			else
-				m_pane.reset(new t_pane(this, m_script_context, m_context));
-			replace_dlg_item(*this, IDC_PANE, *m_pane);
-			return result;
-		}
-		virtual void OnOK()
-		{
-			if (UpdateData())
-			{
-				EndDialog(IDOK);
-				m_expression = m_pane->get_expression();
-			}
-		}
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual void OnOK();
 
 	private:
 		t_script_context                  m_script_context;
@@ -2456,6 +2656,46 @@ namespace
 		t_owned_ptr<t_pane>               m_pane;
 		t_dialog_template                 m_template;
 	}; // SIZE(t_create_expression_dialog, 0x70)
+
+	template <class t_expression>
+	t_create_expression_dialog<t_expression>::t_create_expression_dialog(CWnd* parent, t_script_context script_context,
+	                                                                     t_edit_script_context_info const& context,
+	                                                                     t_owned_ptr<t_expression>& expression)
+		: m_script_context(script_context), m_context(context), m_expression(expression)
+	{
+		create_dialog_template(t_expression_traits<t_expression>::k_dialog_id, t_expression_traits<t_expression>::k_dialog_name, m_template);
+		InitModalIndirect(m_template.get(), parent);
+	}
+
+	template <class t_expression>
+	void t_create_expression_dialog<t_expression>::DoDataExchange(CDataExchange* pDX)
+	{
+		if (pDX->m_bSaveAndValidate && !m_pane->UpdateData())
+			pDX->Fail();
+	}
+
+	template <class t_expression>
+	BOOL t_create_expression_dialog<t_expression>::OnInitDialog()
+	{
+		BOOL result = CDialog::OnInitDialog();
+
+		if (m_expression.get())
+			m_pane.reset(new t_pane(this, m_script_context, m_context, *m_expression));
+		else
+			m_pane.reset(new t_pane(this, m_script_context, m_context));
+		replace_dlg_item(*this, IDC_PANE, *m_pane);
+		return result;
+	}
+
+	template <class t_expression>
+	void t_create_expression_dialog<t_expression>::OnOK()
+	{
+		if (UpdateData())
+		{
+			EndDialog(IDOK);
+			m_expression = m_pane->get_expression();
+		}
+	}
 
 	template <class t_expression>
 	bool edit_expression(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
@@ -2486,6 +2726,17 @@ bool edit_script_expression(CWnd* parent, t_script_context script_context, t_edi
                             t_owned_ptr<t_editor_script_boolean_expression>& expression)
 {
 	return edit_expression(parent, script_context, context, expression);
+}
+
+// Evidence: nobody calls it and LINK dropped it. But the numeric pane's functions stand in the
+// first round of templates, behind the Boolean pane's (0x4c1ac0, 0x4c5960). There only an
+// ordinary function can ask for them, and it stands between the two that open a dialog.
+std::auto_ptr<t_script_numeric_expression_pane> create_script_expression_pane(CWnd* parent, t_script_context script_context,
+                                                                              t_edit_script_context_info const& context,
+                                                                              t_editor_script_numeric_expression const& expression)
+{
+	return std::auto_ptr<t_script_numeric_expression_pane>(
+		new t_expression_pane<t_editor_script_numeric_expression>(parent, script_context, context, expression));
 }
 
 VA(0x004b87f0, 0x12)

@@ -1,8 +1,9 @@
 #include "precompiled.h"
 
-// Chosen for the match, not proven: the place of this line, in front of the own header.
-#include "adventure_frame_listener.h"
 #include "adventure_frame.h"
+// Evidence: with the header of its listeners read this early dig() has the code of Complete and of
+// the Chinese edition. At its place in the alphabet two values change places.
+#include "adventure_frame_listener.h"
 
 #include <algorithm>
 #include <assert.h>
@@ -5169,9 +5170,14 @@ void t_adventure_frame::net_send_begin_turn(int player_number)
 	}
 }
 
-// Evidence: the size has a scope of its own. It shares its place in the frame with a value of an
-// earlier statement, which a variable of the outer scope never does; a helper with the message as
-// argument gives other code.
+// FLAGGED FOR CLEANUP (accepted for 100%): the block around the size, its lines and the picture of
+// the map. That the size has a scope of its own is proven; what made the scope is not known.
+//
+// Evidence: the size shares its place in the frame with a value of an earlier statement, which a
+// variable of the outer scope never does. The same three steps stand in restore_map_image() and
+// nearly so in game_over(), but they are no helper: the constructor of t_streambuf_write_failure is
+// expanded, which costs 54, and in a helper with the three steps only 20 are left for it. Seven
+// forms of one were tried, the nearest gives 97.52. A macro with braces of its own fits as well.
 VA(0x004c2c40, 0x2ed)
 void t_adventure_frame::net_send_full_update(unsigned long player_id, bool returns_at_once)
 {

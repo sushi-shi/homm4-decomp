@@ -6,6 +6,7 @@
 #include "convert_newlines.h"
 #include "default_heroes.h"
 #include "dialog_template_data.h"
+#include "enum_operators.h"
 #include "enter_string.h"
 #include "expansion_version.h"
 #include "format_string.h"
@@ -108,7 +109,7 @@ namespace
 
 		bool validate(CPropertySheet& sheet) // shows what is wrong
 		{
-			if (m_hWnd != NULL && m_carryin_button.GetCheck() != 0 && m_carryin_campaigns.empty())
+			if (m_hWnd != NULL && m_carryin_button.GetCheck() != BST_UNCHECKED && m_carryin_campaigns.empty())
 			{
 				sheet.SetActivePage(this);
 				MessageBox(k_campaign_error_no_carryin_names_str.c_str(), NULL, MB_ICONERROR);
@@ -208,20 +209,20 @@ namespace
 	void t_cross_campaign_carryover_page::OnOK()
 	{
 		CPropertyPage::OnOK();
-		m_has_carryin = m_carryin_button.GetCheck() != 0;
+		m_has_carryin = m_carryin_button.GetCheck() != BST_UNCHECKED;
 		if (!m_has_carryin)
 			m_carryin_campaigns.clear();
-		m_has_carryout = m_carryout_button.GetCheck() != 0;
+		m_has_carryout = m_carryout_button.GetCheck() != BST_UNCHECKED;
 	}
 
 	VA(0x005138b0, 0xce)
 	void t_cross_campaign_carryover_page::update_controls()
 	{
-		if (m_carryin_button.GetCheck() != 0)
+		if (m_carryin_button.GetCheck() != BST_UNCHECKED)
 		{
-			m_carryin_label.EnableWindow(true);
-			m_carryin_list.EnableWindow(true);
-			m_new_button.EnableWindow(true);
+			m_carryin_label.EnableWindow();
+			m_carryin_list.EnableWindow();
+			m_new_button.EnableWindow();
 
 			bool has_selection = m_carryin_list.GetCurSel() >= 0;
 
@@ -230,11 +231,11 @@ namespace
 		}
 		else
 		{
-			m_carryin_label.EnableWindow(false);
-			m_carryin_list.EnableWindow(false);
-			m_new_button.EnableWindow(false);
-			m_edit_button.EnableWindow(false);
-			m_remove_button.EnableWindow(false);
+			m_carryin_label.EnableWindow(FALSE);
+			m_carryin_list.EnableWindow(FALSE);
+			m_new_button.EnableWindow(FALSE);
+			m_edit_button.EnableWindow(FALSE);
+			m_remove_button.EnableWindow(FALSE);
 		}
 	}
 
@@ -422,20 +423,20 @@ namespace
 	VA(0x00514360, 0x203)
 	void t_choose_position_page::write_position()
 	{
-		bool is_enabled = m_human_button.GetCheck() != 0;
+		bool is_enabled = m_human_button.GetCheck() != BST_UNCHECKED;
 
 		m_choice.set_enabled(m_color, is_enabled);
 		if (is_enabled)
 		{
 			t_hero_class            hero_class = static_cast<t_hero_class>(m_hero_class_box.GetItemData(m_hero_class_box.GetCurSel()));
-			bool                    is_male = m_gender_box.GetItemData(m_gender_box.GetCurSel()) == 1;
+			bool                    is_male = m_gender_box.GetItemData(m_gender_box.GetCurSel()) == TRUE;
 			std::vector<int> const& portrait_ids = get_portrait_ids(hero_class, is_male);
 
 			if (m_portrait_index >= 0 && m_portrait_index < portrait_ids.size())
 				m_choice.set_portrait(m_color, portrait_ids[m_portrait_index]);
 			else
 				m_choice.set_portrait(m_color, -1);
-			if (m_custom_text_button.GetCheck() != 0)
+			if (m_custom_text_button.GetCheck() != BST_UNCHECKED)
 				m_choice.set_custom_text(m_color, get_window_text(m_name_edit), get_window_text(m_biography_edit));
 			else
 				m_choice.clear_custom_text(m_color);
@@ -450,9 +451,9 @@ namespace
 	VA(0x00514570, 0x1ca)
 	void t_choose_position_page::update_controls()
 	{
-		bool is_choice_enabled = m_enable_button.GetCheck() != 0;
-		bool is_position_enabled = m_human_button.GetCheck() != 0;
-		bool has_custom_text = m_custom_text_button.GetCheck() != 0;
+		bool is_choice_enabled = m_enable_button.GetCheck() != BST_UNCHECKED;
+		bool is_position_enabled = m_human_button.GetCheck() != BST_UNCHECKED;
+		bool has_custom_text = m_custom_text_button.GetCheck() != BST_UNCHECKED;
 
 		m_text_edit.EnableWindow(is_choice_enabled);
 		m_text_label.EnableWindow(is_choice_enabled);
@@ -500,15 +501,15 @@ namespace
 		set_window_int(m_maximum_count_edit, m_choice.get_maximum_count());
 		create_portrait_control();
 		fill_hero_class_box();
-		insert_item(m_gender_box, k_male_str, 1);
-		insert_item(m_gender_box, k_female_str, 0);
+		insert_item(m_gender_box, k_male_str, TRUE);
+		insert_item(m_gender_box, k_female_str, FALSE);
 		m_gender_box.SetCurSel(0);
 		fill_player_box();
 		read_position();
 		update_controls();
 		m_maximum_count_spin.SetRange(1, k_max_players);
 		m_maximum_count_spin.SetPos(m_choice.get_maximum_count());
-		return true;
+		return TRUE;
 	}
 
 	VA(0x00514890, 0xcf)
@@ -516,7 +517,7 @@ namespace
 	{
 		CPropertyPage::OnOK();
 		write_position();
-		m_choice.set_enabled(m_enable_button.GetCheck() != 0);
+		m_choice.set_enabled(m_enable_button.GetCheck() != BST_UNCHECKED);
 		m_choice.set_text(get_window_text(m_text_edit));
 		m_choice.set_maximum_count(get_window_int(m_maximum_count_edit));
 	}
@@ -541,7 +542,7 @@ namespace
 
 		bool is_portrait_missing = true;
 
-		m_custom_text_button.SetCheck(0);
+		m_custom_text_button.SetCheck(BST_UNCHECKED);
 		if (m_choice.is_enabled(color))
 		{
 			int portrait_id = m_choice.get_portrait(color);
@@ -558,7 +559,7 @@ namespace
 					if (hero_class != k_hero_class_none)
 					{
 						select_item(m_hero_class_box, hero_class);
-						select_item(m_gender_box, is_male ? 1 : 0);
+						select_item(m_gender_box, is_male ? TRUE : FALSE);
 
 						std::vector<int> const& portrait_ids = get_portrait_ids(hero_class, is_male);
 
@@ -575,7 +576,7 @@ namespace
 			}
 			if (m_choice.has_custom_text(color))
 			{
-				m_custom_text_button.SetCheck(1);
+				m_custom_text_button.SetCheck(BST_CHECKED);
 				m_name_edit.SetWindowText(m_choice.get_name(color).c_str());
 				m_biography_edit.SetWindowText(m_choice.get_biography(color).c_str());
 			}
@@ -593,10 +594,10 @@ namespace
 	VA(0x00514b80, 0x2de)
 	void t_choose_position_page::update_portrait()
 	{
-		if (m_enable_button.GetCheck() != 0 && m_human_button.GetCheck() != 0)
+		if (m_enable_button.GetCheck() != BST_UNCHECKED && m_human_button.GetCheck() != BST_UNCHECKED)
 		{
 			t_hero_class            hero_class = static_cast<t_hero_class>(m_hero_class_box.GetItemData(m_hero_class_box.GetCurSel()));
-			bool                    is_male = m_gender_box.GetItemData(m_gender_box.GetCurSel()) == 1;
+			bool                    is_male = m_gender_box.GetItemData(m_gender_box.GetCurSel()) == TRUE;
 			std::vector<int> const& portrait_ids = get_portrait_ids(hero_class, is_male);
 
 			if (m_portrait_index < 0)
@@ -609,7 +610,7 @@ namespace
 			m_portrait_control->set_portrait(get_hero_portrait(portrait_id, t_portrait_control::k_portrait_size.y));
 			m_portrait_spin.SetRange(0, portrait_ids.size() - 1);
 			m_portrait_spin.SetPos(m_portrait_index);
-			if (m_custom_text_button.GetCheck() == 0)
+			if (m_custom_text_button.GetCheck() == BST_UNCHECKED)
 			{
 				std::string name;
 				int         biography_id = get_default_biography_id_from_portrait_id(portrait_id);
@@ -624,7 +625,7 @@ namespace
 		else
 		{
 			m_portrait_control->set_portrait(t_cached_ptr<t_bitmap_layer>());
-			m_custom_text_button.SetCheck(0);
+			m_custom_text_button.SetCheck(BST_UNCHECKED);
 			m_name_edit.SetWindowText("");
 			m_biography_edit.SetWindowText("");
 		}
@@ -633,16 +634,16 @@ namespace
 	VA(0x00514e60, 0xab)
 	void t_choose_position_page::fill_hero_class_box()
 	{
-		for (int i = 0; i < k_hero_class_basic_count; i++)
-			insert_item(m_hero_class_box, get_class_name(static_cast<t_hero_class>(i)), i);
+		for (t_hero_class hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
+			insert_item(m_hero_class_box, get_class_name(hero_class), hero_class);
 		m_hero_class_box.SetCurSel(0);
 	}
 
 	VA(0x00514f10, 0xab)
 	void t_choose_position_page::fill_player_box()
 	{
-		for (int i = 0; i < k_max_players; i++)
-			insert_item(m_player_box, get_player_color_name(static_cast<t_player_color>(i)), i);
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
+			insert_item(m_player_box, get_player_color_name(color), color);
 		m_player_box.SetCurSel(0);
 	}
 
@@ -668,7 +669,7 @@ namespace
 	VA(0x005150c0, 0x36e)
 	bool t_choose_position_page::validate(CPropertySheet& sheet)
 	{
-		if (m_hWnd == NULL || m_enable_button.GetCheck() == 0)
+		if (m_hWnd == NULL || m_enable_button.GetCheck() == BST_UNCHECKED)
 			return true;
 
 		std::string text = get_window_text(m_text_edit);
@@ -698,10 +699,8 @@ namespace
 
 		int count = 0;
 
-		for (int i = 0; i < k_max_players; i++)
+		for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 		{
-			t_player_color color = static_cast<t_player_color>(i);
-
 			if (m_choice.is_enabled(color))
 			{
 				count++;
@@ -771,7 +770,7 @@ namespace
 	{
 		BOOL result = CPropertySheet::OnInitDialog();
 
-		UpdateData(false);
+		UpdateData(FALSE);
 		return result;
 	}
 
@@ -781,8 +780,8 @@ namespace
 		if (LOWORD(wParam) == IDOK && HIWORD(wParam) == BN_CLICKED)
 		{
 			if (!m_name_page->validate(*this) || !m_carryover_page->validate(*this)
-			    || m_choose_position_page.get() != NULL && !m_choose_position_page->validate(*this))
-				return true;
+			    || (m_choose_position_page.get() != NULL && !m_choose_position_page->validate(*this)))
+				return TRUE;
 		}
 		return CPropertySheet::OnCommand(wParam, lParam);
 	}

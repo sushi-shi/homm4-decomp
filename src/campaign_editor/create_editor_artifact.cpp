@@ -9,6 +9,7 @@
 #include "artifact_slot.h"
 #include "campaign_editor_strings.h"
 #include "dialog_template_data.h"
+#include "enum_operators.h"
 #include "format_string.h"
 #include "mfc_control_item_insert_failure.h"
 #include "resource.h"
@@ -210,7 +211,7 @@ BOOL t_artifact_dialog::OnInitDialog()
 		list_rect |= amount_rect;
 		m_artifact_list.MoveWindow(&list_rect);
 	}
-	return true;
+	return TRUE;
 }
 
 VA(0x00499630, 0x1f0)
@@ -228,7 +229,7 @@ void t_artifact_dialog::OnOK()
 			return;
 	}
 
-	t_artifact_type                  type = t_artifact_type(m_artifact_list.GetItemData(m_artifact_list.GetCurSel()));
+	t_artifact_type                  type = static_cast<t_artifact_type>(m_artifact_list.GetItemData(m_artifact_list.GetCurSel()));
 	std::auto_ptr<t_editor_artifact> artifact = create_artifact(type);
 
 	if (m_artifact.get() != NULL)
@@ -265,12 +266,8 @@ void t_artifact_dialog::on_artifact_double_clicked()
 VA(0x00499860, 0x1a7)
 void t_artifact_dialog::fill_list()
 {
-	int i;
-
-	for (i = 0; i < k_artifact_type_count; i++)
+	for (t_artifact_type type = k_artifact_adamantine_armor; type < k_artifact_type_count; enum_incr(type))
 	{
-		t_artifact_type type = t_artifact_type(i);
-
 		if (is_cut(type))
 			continue;
 

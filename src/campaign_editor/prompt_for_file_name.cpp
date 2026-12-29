@@ -27,7 +27,7 @@ bool prompt_for_file_name(std::string const& default_name, std::string const& fi
 	filter += "|";
 
 	std::string         default_extension(extension, 1, std::string::npos);
-	CFileDialog         dialog(is_open, default_extension.c_str(), NULL, flags, filter.c_str(), NULL);
+	CFileDialog         dialog(is_open, default_extension.c_str(), NULL, flags, filter.c_str());
 	t_owned_array<char> file_name(new char[_MAX_PATH]);
 
 	if (strlen(default_name.c_str()) < _MAX_PATH)

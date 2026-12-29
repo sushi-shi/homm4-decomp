@@ -4,6 +4,7 @@
 
 #include "campaign_editor_strings.h"
 #include "dialog_template_data.h"
+#include "enum_operators.h"
 #include "mfc_control_item_insert_failure.h"
 #include "replace_keywords.h"
 #include "resource.h"
@@ -77,10 +78,10 @@ t_select_skill_dialog::t_select_skill_dialog(CWnd* parent, t_skill& skill, t_ski
 VA(0x0062b800, 0x51)
 void t_select_skill_dialog::DoDataExchange(CDataExchange* pDX)
 {
-	int mastery = m_mastery;
+	int mastery_index = m_mastery;
 
-	DDX_Radio(pDX, IDC_SELECT_SKILL_BASIC, mastery);
-	m_mastery = static_cast<t_skill_mastery>(mastery);
+	DDX_Radio(pDX, IDC_SELECT_SKILL_BASIC, mastery_index);
+	m_mastery = static_cast<t_skill_mastery>(mastery_index);
 	DDX_Control(pDX, IDOK, m_ok_button);
 	DDX_Control(pDX, IDC_SELECT_SKILL_SKILLS, m_skill_list);
 }
@@ -90,22 +91,16 @@ BOOL t_select_skill_dialog::OnInitDialog()
 {
 	m_mastery = k_mastery_basic;
 	CDialog::OnInitDialog();
-	for (int i = 0; i < k_primary_skill_count; i++)
+	for (t_skill_type primary_skill = k_skill_tactics; primary_skill < k_primary_skill_count; enum_incr(primary_skill))
 	{
-		t_skill_type primary_skill = static_cast<t_skill_type>(i);
-
 		if (m_allowed_skills.test(primary_skill))
 			insert_skill(m_skill_list, primary_skill);
-		for (int j = k_primary_skill_count; j < k_skill_type_count; j++)
-		{
-			t_skill_type skill = static_cast<t_skill_type>(j);
-
+		for (t_skill_type skill = k_primary_skill_count; skill < k_skill_type_count; enum_incr(skill))
 			if (m_allowed_skills.test(skill) && get_primary_skill(skill) == primary_skill)
 				insert_skill(m_skill_list, skill);
-		}
 	}
-	m_ok_button.EnableWindow(m_skill_list.GetCurSel() != LB_ERR);
-	return true;
+	on_skill_changed();
+	return TRUE;
 }
 
 VA(0x0062b930, 0x46)

@@ -3,6 +3,7 @@
 #include "edit_random_altar.h"
 
 #include "dialog_template_data.h"
+#include "enum_operators.h"
 #include "editor_random_altar.h"
 #include "linked_object_link_pane.h"
 #include "mfc_control_item_insert_failure.h"
@@ -66,18 +67,16 @@ void t_random_altar_properties_dialog::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_SKILLS, m_skill_list);
 }
 
-
 VA(0x0052f070, 0x20a)
 BOOL t_random_altar_properties_dialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 	m_skill_list.SetCheckStyle(BS_AUTOCHECKBOX);
 
-	for (int i = 0; i < k_primary_skill_count; i++)
+	for (t_skill_type skill = k_skill_tactics; skill < k_primary_skill_count; enum_incr(skill))
 	{
-		t_skill_type skill = static_cast<t_skill_type>(i);
-		std::string  name = get_name(skill);
-		int          index = m_skill_list.AddString(name.c_str());
+		std::string name = get_name(skill);
+		int         index = m_skill_list.AddString(name.c_str());
 
 		m_skill_list.SetItemData(index, skill);
 		m_skill_list.SetCheck(index, m_object.is_skill_allowed(skill));
@@ -87,7 +86,7 @@ BOOL t_random_altar_properties_dialog::OnInitDialog()
 	m_link_pane.reset(new t_linked_object_link_pane(this, m_object, m_context));
 	replace_dlg_item(*this, IDC_PANE, *m_link_pane);
 	m_link_pane->SetFocus();
-	return false;
+	return FALSE;
 }
 
 VA(0x0052f280, 0x106)
@@ -102,7 +101,7 @@ void t_random_altar_properties_dialog::OnOK()
 	for (int i = 0; i < count; i++)
 	{
 		t_skill_type skill = static_cast<t_skill_type>(m_skill_list.GetItemData(i));
-		bool         is_checked = m_skill_list.GetCheck(i) != 0;
+		bool         is_checked = m_skill_list.GetCheck(i) != BST_UNCHECKED;
 
 		if (is_checked != m_object.is_skill_allowed(skill))
 		{
@@ -122,7 +121,7 @@ void t_random_altar_properties_dialog::on_skill_checked()
 
 	for (i = 0; i < count; i++)
 	{
-		if (m_skill_list.GetCheck(i))
+		if (m_skill_list.GetCheck(i) != BST_UNCHECKED)
 			checked_count++;
 	}
 
@@ -130,10 +129,10 @@ void t_random_altar_properties_dialog::on_skill_checked()
 
 	for (i = 0; i < count; i++)
 	{
-		if (is_last && m_skill_list.GetCheck(i))
-			m_skill_list.Enable(i, false);
+		if (is_last && m_skill_list.GetCheck(i) != BST_UNCHECKED)
+			m_skill_list.Enable(i, FALSE);
 		else
-			m_skill_list.Enable(i, true);
+			m_skill_list.Enable(i);
 	}
 }
 

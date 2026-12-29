@@ -13,6 +13,7 @@
 #include "editor_army_stack.h"
 #include "editor_creature_stack.h"
 #include "editor_hero.h"
+#include "enum_operators.h"
 #include "hero_class.h"
 #include "hero_class_properties.h"
 #include "shared_ptr.h"
@@ -105,27 +106,28 @@ static t_factory_map const& get_factories()
 
 	if (!is_initialized)
 	{
-		int i;
+		t_creature_type type;
+		t_hero_class    hero_class;
 
-		for (i = 0; i < k_creature_count; i++)
+		for (type = k_creature_air_elemental; type < k_creature_count; enum_incr(type))
 		{
-			t_factory_ptr factory(new t_creature_stack_factory(t_creature_type(i)));
+			t_factory_ptr factory(new t_creature_stack_factory(type));
 			std::string   name;
 
-			map_adv_actor_model_name(get_adv_model_name(t_creature_type(i))).swap(name);
+			map_adv_actor_model_name(get_adv_model_name(type)).swap(name);
 			factories.insert(std::make_pair(name, factory));
 		}
-		for (i = 0; i < k_hero_class_basic_count; i++)
+		for (hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
 		{
-			t_factory_ptr male_factory(new t_hero_factory(t_hero_class(i), true));
-			t_factory_ptr female_factory(new t_hero_factory(t_hero_class(i), false));
+			t_factory_ptr male_factory(new t_hero_factory(hero_class, true));
+			t_factory_ptr female_factory(new t_hero_factory(hero_class, false));
 			std::string   male_name;
 
-			map_adv_actor_model_name(get_adv_model_name(t_hero_class(i), true)).swap(male_name);
+			map_adv_actor_model_name(get_adv_model_name(hero_class, true)).swap(male_name);
 
 			std::string female_name;
 
-			map_adv_actor_model_name(get_adv_model_name(t_hero_class(i), false)).swap(female_name);
+			map_adv_actor_model_name(get_adv_model_name(hero_class, false)).swap(female_name);
 			factories.insert(std::make_pair(male_name, male_factory));
 			factories.insert(std::make_pair(female_name, female_factory));
 		}
@@ -135,6 +137,8 @@ static t_factory_map const& get_factories()
 	return factories;
 }
 
+// Chosen for the match, not proven: the ship lookup returns on an unknown town inside the loop
+// and creates the army after the loop.
 VA(0x00497d20, 0x267)
 std::auto_ptr<t_editor_army> create_default_army(std::string const& model_name)
 {
@@ -143,18 +147,17 @@ std::auto_ptr<t_editor_army> create_default_army(std::string const& model_name)
 	if (string_insensitive_compare(std::string(model_name, 0, ship_prefix.length()), ship_prefix) == 0)
 	{
 		std::string alignment(model_name, ship_prefix.length(), std::string::npos);
-		int         i = 0;
+		t_town_type town = k_town_life;
 
-		// Chosen for the match, not proven: an ordinary for loop gives other code.
 		while (true)
 		{
-			if (i >= k_town_type_count)
+			if (town >= k_town_type_count)
 				return std::auto_ptr<t_editor_army>(NULL);
-			if (string_insensitive_compare(alignment, k_town_keyword[i]) == 0)
+			if (string_insensitive_compare(alignment, k_town_keyword[town]) == 0)
 				break;
-			i++;
+			enum_incr(town);
 		}
-		return std::auto_ptr<t_editor_army>(new t_editor_army(t_town_type(i)));
+		return std::auto_ptr<t_editor_army>(new t_editor_army(town));
 	}
 
 	static t_factory_map const&   factories = get_factories();

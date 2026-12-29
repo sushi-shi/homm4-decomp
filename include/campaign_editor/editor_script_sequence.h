@@ -10,6 +10,11 @@
 
 class t_failed_to_read_script_action : public std::exception
 {
+public:
+	virtual char const* what() const
+	{
+		return "";
+	}
 };
 
 // Also the second base of t_editor_script_display_text, whose list runs when its text was closed.

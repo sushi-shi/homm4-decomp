@@ -54,6 +54,12 @@ public:
 	virtual void on_moved(int old_index, int index, CString text, DWORD data);
 	virtual BOOL on_removing(int index, CString text);
 
+	// Groups have no properties dialog to open with Space or Backspace.
+	virtual BOOL open_item(char key)
+	{
+		return FALSE;
+	}
+
 private:
 	t_adv_object_palette_group_listbox_client* m_client;
 }; // SIZE(t_adv_object_palette_group_listbox, 0x154)

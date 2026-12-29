@@ -19,6 +19,11 @@ class t_editor_script_event
 public:
 	class t_read_failure : public std::exception
 	{
+	public:
+		virtual char const* what() const
+		{
+			return "";
+		}
 	};
 	typedef t_typed_import_text_error<t_editor_script_event, t_import_text_error> t_import_error;
 

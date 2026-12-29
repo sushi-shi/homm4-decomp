@@ -3184,7 +3184,7 @@ namespace
 		}
 
 	protected:
-		virtual void PostNcDestroy();
+		virtual void PreSubclassWindow();
 		afx_msg void OnEnable(BOOL bEnable);
 		afx_msg void OnPaint();
 		afx_msg void OnSize(UINT nType, int cx, int cy);
@@ -3315,9 +3315,9 @@ namespace
 	}
 
 	VA(0x004f4760, 0x11)
-	void t_cut_scene_image_static::PostNcDestroy()
+	void t_cut_scene_image_static::PreSubclassWindow()
 	{
-		CStatic::PostNcDestroy();
+		CStatic::PreSubclassWindow();
 		load_images();
 	}
 
@@ -3682,6 +3682,7 @@ namespace
 
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
 		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
 
 	private:
@@ -3767,6 +3768,15 @@ namespace
 		       || m_prologue_page->is_changed() || m_epilogue_page->is_changed()
 		       || m_artifact_ai_importance_page->is_changed()
 		       || (m_carryover_artifacts_page.get() != NULL && m_carryover_artifacts_page->is_changed());
+	}
+
+	// The same initialization as the campaign property sheet binds the OK button.
+	BOOL t_map_properties_sheet::OnInitDialog()
+	{
+		BOOL result = CPropertySheet::OnInitDialog();
+
+		UpdateData(FALSE);
+		return result;
 	}
 
 	VA(0x004f6370, 0x61)

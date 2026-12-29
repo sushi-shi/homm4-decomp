@@ -30,6 +30,7 @@ namespace
 		}
 
 	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
 		virtual void OnOK();
 
@@ -95,6 +96,12 @@ t_owner_page::t_owner_page(t_editor_random_creature_dwelling& object, t_edit_adv
 	create_dialog_template(IDD_RANDOM_DWELLING_OWNER, "random_dwelling_properties_owner", m_template);
 	m_psp.dwFlags |= PSP_DLGINDIRECT;
 	m_psp.pResource = m_template.get();
+}
+
+void t_owner_page::DoDataExchange(CDataExchange* pDX)
+{
+	if (pDX->m_bSaveAndValidate && !m_owner_pane->UpdateData())
+		pDX->Fail();
 }
 
 VA(0x0052f780, 0xb1)

@@ -17,6 +17,7 @@ public:
 	{
 	}
 
+	using t_abstract_stationary_adv_object::accept;
 	virtual void                                 accept(t_editor_adv_object_visitor& visitor);
 	virtual void                                 accept(t_editor_adv_object_visitor& visitor) const;
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;

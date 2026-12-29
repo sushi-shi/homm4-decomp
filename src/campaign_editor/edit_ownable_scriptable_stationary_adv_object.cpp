@@ -29,6 +29,7 @@ namespace
 		}
 
 	protected:
+		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
 		virtual void OnOK();
 
@@ -71,6 +72,12 @@ t_general_page::t_general_page(t_editor_ownable_scriptable_stationary_adv_object
 	create_dialog_template(IDD_OWNABLE_SCRIPTABLE_GENERAL, "ownable_scriptable_properties_general", m_template);
 	m_psp.dwFlags |= PSP_DLGINDIRECT;
 	m_psp.pResource = m_template.get();
+}
+
+void t_general_page::DoDataExchange(CDataExchange* pDX)
+{
+	if (pDX->m_bSaveAndValidate && !m_owner_pane->UpdateData())
+		pDX->Fail();
 }
 
 VA(0x0052b9e0, 0xb1)

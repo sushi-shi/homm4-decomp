@@ -64,6 +64,11 @@ namespace
 	public:
 		class t_create_failure : public std::exception
 		{
+		public:
+			virtual char const* what() const
+			{
+				return "";
+			}
 		};
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const = 0;
@@ -3331,6 +3336,11 @@ namespace
 	public:
 		class t_create_failure : public std::exception
 		{
+		public:
+			virtual char const* what() const
+			{
+				return "";
+			}
 		};
 
 		t_action_pane(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,

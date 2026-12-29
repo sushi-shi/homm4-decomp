@@ -4,3 +4,6 @@
 site_rva	value	why
 0xda31d	0x808080	a grey: mov eax, RGB(128, 128, 128) in the drawing of t_disabled_check_listbox, as in CCheckListBox::DrawItem
 0x236197	0x800000	k_spell_property_resisted in get_properties, the bit mask paired with k_column_resisted on the stack
+0x282f80	0x808080	RGB(128, 128, 128) for the drag window's pen
+0x2ae5f7	0x800000	WS_BORDER added to the style returned by CWnd::GetStyle
+0x2af1d3	0x800000	the border bit tested before the client rectangle is adjusted

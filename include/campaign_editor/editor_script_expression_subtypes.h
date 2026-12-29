@@ -17,6 +17,11 @@
 
 class t_failed_to_read_expression : public std::exception
 {
+public:
+	virtual char const* what() const
+	{
+		return "";
+	}
 };
 
 template <class t_subexpression>

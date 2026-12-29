@@ -18,6 +18,7 @@ class t_editor_adv_object_visitor;
 class t_editor_adv_object : public virtual t_abstract_adv_object
 {
 public:
+	using t_abstract_adv_object::accept;
 	virtual void        accept(t_editor_adv_object_visitor& visitor);
 	virtual void        accept(t_editor_adv_object_visitor& visitor) const;
 	virtual void        export_text(std::ostream& stream) const;

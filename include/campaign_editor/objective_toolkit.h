@@ -89,6 +89,10 @@ class SECControlBar : public CControlBar
 public:
 	SECControlBar();
 	virtual ~SECControlBar();
+	virtual int OnToolHitTest(CPoint point, TOOLINFO* info) const;
+	virtual CSize CalcFixedLayout(BOOL stretch, BOOL horizontal);
+	virtual CSize CalcDynamicLayout(int length, DWORD mode);
+	virtual void DoPaint(CDC* dc);
 
 	// The compiler gives functions of one name their places in the reverse order.
 	virtual BOOL Create(char const* class_name, char const* window_name, UINT id, DWORD style,
@@ -419,6 +423,7 @@ public:
 class SECDockBar : public CDockBar
 {
 	DECLARE_DYNCREATE(SECDockBar)
+	DECLARE_MESSAGE_MAP()
 
 public:
 	class Splitter;
@@ -532,6 +537,7 @@ public:
 class SECMDIFrameWnd : public CMDIFrameWnd
 {
 	DECLARE_DYNCREATE(SECMDIFrameWnd)
+	DECLARE_MESSAGE_MAP()
 
 public:
 	struct t_dock_share
@@ -543,6 +549,13 @@ public:
 
 	SECMDIFrameWnd();
 	virtual ~SECMDIFrameWnd();
+	virtual BOOL PreTranslateMessage(MSG* message);
+	virtual CFrameWnd* GetActiveFrame();
+	virtual void OnSetPreviewMode(BOOL preview, CPrintPreviewState* state);
+	virtual BOOL NegotiateBorderSpace(UINT command, LPRECT rect);
+	virtual BOOL OnCreateClient(LPCREATESTRUCT info, CCreateContext* context);
+	virtual void OnUpdateFrameTitle(BOOL add_to_title);
+	virtual void OnUpdateFrameMenu(HMENU menu);
 
 	virtual CDockBar* create_dock_bar();
 	virtual void dock_control_bar(CControlBar* bar, UINT dock_bar_id, int top, int left,
@@ -559,10 +572,7 @@ public:
 	virtual void save_bar_state(char const* profile_name) const;
 	virtual void virtual_73(int);
 	virtual void virtual_74(int);
-	virtual void* get_tool_bar_manager()
-	{
-		return m_tool_bar_manager;
-	}
+	virtual void* get_tool_bar_manager();
 	virtual void set_tool_bar_manager(void* manager);
 	virtual void create_menu_font(CFont* font);
 	virtual void create_menu_font_2(CFont* font);
@@ -593,6 +603,8 @@ public:
 	void ShowControlBar(CControlBar* bar, BOOL show, BOOL delay);
 
 protected:
+	virtual BOOL OnCommand(WPARAM wparam, LPARAM lparam);
+	virtual LRESULT DefWindowProc(UINT message, WPARAM wparam, LPARAM lparam);
 	virtual LRESULT WindowProc(UINT message, WPARAM wparam, LPARAM lparam);
 	afx_msg int OnCreate(CREATESTRUCT* info);
 
@@ -627,10 +639,14 @@ public:
 class SECMDIChildWnd : public CMDIChildWnd
 {
 	DECLARE_DYNCREATE(SECMDIChildWnd)
+	DECLARE_MESSAGE_MAP()
 
 public:
 	SECMDIChildWnd();
 	virtual ~SECMDIChildWnd();
+	virtual void OnUpdateFrameMenu(BOOL active, CWnd* activate, HMENU menu);
+	virtual void update_frame_menu(CWnd* activate);
+	virtual void virtual_64(DWORD flags);
 
 	virtual BOOL LoadFrame(UINT id, DWORD style, CWnd* parent, CCreateContext* context);
 
@@ -640,6 +656,7 @@ public:
 	int m_unknown_d4[5];
 
 protected:
+	virtual LRESULT DefWindowProc(UINT message, WPARAM wparam, LPARAM lparam);
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 }; // SIZE(SECMDIChildWnd, 0xe8)
 
@@ -649,10 +666,14 @@ class SECWorkbookClient;
 class SECWorkbook : public SECMDIFrameWnd
 {
 	DECLARE_DYNCREATE(SECWorkbook)
+	DECLARE_MESSAGE_MAP()
 
 public:
 	SECWorkbook();
 	virtual ~SECWorkbook();
+	virtual int OnToolHitTest(CPoint point, TOOLINFO* info) const;
+	virtual void RecalcLayout(BOOL notify = TRUE);
+	virtual BOOL CreateClient(LPCREATESTRUCT info, CMenu* menu);
 
 	virtual void virtual_94(int);
 	virtual void virtual_95(int);
@@ -697,11 +718,17 @@ public:
 class SECWorksheet : public SECMDIChildWnd
 {
 	DECLARE_DYNCREATE(SECWorksheet)
+	DECLARE_MESSAGE_MAP()
 
 public:
 	SECWorksheet();
 	virtual ~SECWorksheet();
+	virtual void OnUpdateFrameMenu(BOOL active, CWnd* activate, HMENU menu);
 
+protected:
+	virtual void OnUpdateFrameTitle(BOOL add_to_title);
+
+public:
 	virtual BOOL LoadFrame(UINT id, DWORD style, CWnd* parent, CCreateContext* context);
 
 	HICON m_icon;
@@ -713,9 +740,12 @@ public:
 // new item, for deleting and for moving one. The dialog's own list box is replaced by it.
 class SECListBoxEditor : public CWnd
 {
+	DECLARE_MESSAGE_MAP()
+
 public:
 	SECListBoxEditor();
 	virtual ~SECListBoxEditor();
+	virtual BOOL PreTranslateMessage(MSG* message);
 
 	// Takes the place of the parent's list box with this number. The compiler gives the two their
 	// places in the reverse order.
@@ -778,10 +808,12 @@ public:
 class SECShortcutBar : public CWnd
 {
 	DECLARE_DYNCREATE(SECShortcutBar)
+	DECLARE_MESSAGE_MAP()
 
 public:
 	SECShortcutBar();
 	virtual ~SECShortcutBar();
+	virtual BOOL PreTranslateMessage(MSG* message);
 
 	virtual BOOL Create(char const* class_name, char const* window_name, DWORD style, RECT const& rect,
 	                    CWnd* parent, UINT id, CCreateContext* context = NULL);

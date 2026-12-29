@@ -5,6 +5,15 @@
 # the function calls tells which one it is.
 rva	kind	unit	name
 0x2c6c1e	function	-	?SetStretchBltMode@CDC@@QAEHH@Z
+# SetWindowExtEx through the GDI import at 0x71e130, not OffsetWindowOrgEx.
+0x2c6e31	function	-	?SetWindowExt@CDC@@UAE?AVCSize@@HH@Z
+# Both routines install the CPtrArray table at 0x7510f8. The CUIntArray routines have the same fixed instructions.
+0x2bde83	function	-	??0CPtrArray@@QAE@XZ
+0x2bdeb6	function	-	??1CPtrArray@@UAE@XZ
+# These getters return class records at 0x7510d0, 0x751950 and 0x81dc18, each with its class name.
+0x2da0f2	function	-	?GetRuntimeClass@CPtrArray@@UBEPAUCRuntimeClass@@XZ
+0x2daac8	function	-	?GetRuntimeClass@CPtrList@@UBEPAUCRuntimeClass@@XZ
+0x2dbc93	function	-	?GetRuntimeClass@CObArray@@UBEPAUCRuntimeClass@@XZ
 # Both overloads call GDI's IntersectClipRect through 0x71e140. The library's ExcludeClipRect
 # has the same instructions outside of that field.
 0x2c6f67	function	-	?IntersectClipRect@CDC@@QAEHHHHH@Z
@@ -123,3 +132,5 @@ rva	kind	unit	name
 0x1e6240	function	-	??1?$pair@Ut_map_key@?%c:\work\campaign_editor\map_window.cpp@@V?$t_shared_ptr@Vt_internal_map_data@map_window_details@@@@@std@@QAE@XZ
 # The bad_cast catchable type at 0x7c5160 identifies this copy constructor at +0x18.
 0x1d17d0	function	-	??0bad_cast@@QAE@ABV0@@Z
+# SECControlBar's BEGIN_MESSAGE_MAP points back to the base class table in MFC.
+0x350bc0	data	-	?messageMap@CControlBar@@1UAFX_MSGMAP@@B

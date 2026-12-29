@@ -34,6 +34,11 @@ namespace
 	public:
 		class t_create_failure : public std::exception
 		{
+		public:
+			virtual char const* what() const
+			{
+				return "";
+			}
 		};
 
 	protected:
@@ -2267,6 +2272,11 @@ namespace
 
 	class t_expression_pane_create_failure : public std::exception
 	{
+	public:
+		virtual char const* what() const
+		{
+			return "";
+		}
 	};
 
 	template <class t_expression>

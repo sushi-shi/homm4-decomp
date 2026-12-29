@@ -12,6 +12,7 @@
 class t_editor_adv_actor : public t_editor_adv_object, public t_abstract_adv_actor
 {
 public:
+	using t_abstract_adv_actor::accept;
 	virtual void accept(t_editor_adv_object_visitor& visitor);
 	virtual void accept(t_editor_adv_object_visitor& visitor) const;
 	virtual void draw_shadow_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,

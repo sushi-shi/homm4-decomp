@@ -32,6 +32,14 @@ public:
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();
+	// Enter and Escape leave the tool window open.
+	virtual void OnOK()
+	{
+	}
+	virtual void OnCancel()
+	{
+	}
+
 	afx_msg void OnDestroy();
 	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
 	DECLARE_MESSAGE_MAP()

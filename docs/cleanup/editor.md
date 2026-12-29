@@ -118,19 +118,32 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   town name helper boundary if another build shows which side owns the custom-name check. `dc5096d4a` kept the
   creature and spell enums. In `0x518b10` both check flags use stack bytes. Keep the inferred const references until
   another declaration is available.
-- **Event dialogs and lists.** `6bf40d430` kept the six and seven player masks separate. Use the material type for
-  the range, but an integer for the control index in `0x4daaf0`. An enum step changes the string cleanup. In `85478966d`
-  all seven trials of generated event copy constructors changed a copy or sort. The triggerable, discrete and named
-  copies each affect `0x503230`. An absent script in an old town record succeeds at `0x5a7af0`. Keep the two list bugs
-  in `0x4fa560` and `0x4fb250`. A changed key participates in its own search. All 4,397 comparisons in 73 units held.
+- **Event dialogs and lists.** `6bf40d430` kept six colors on the global page and a seventh choice for nobody
+  on the ownable page. Use the material type for the range and an integer for the control index in `0x4daaf0`.
+  An enum step changes the string cleanup. In `85478966d` all seven trials of generated event copy constructors
+  changed a copy or sort. The triggerable, discrete and named copies each affect `0x503230`. An absent script in
+  an old town record succeeds at `0x5a7af0`. Keep the two list bugs in `0x4fa560` and `0x4fb250`. A changed key
+  participates in its own search. All 4,397 comparisons in 73 units held.
 - **Object controls and dialog templates.** `48b3efdd2` shared the creature creation handler and kept the owner
   conversion local. A direct return stores zero too early at `0x615ac0`. `2abc78a5d` paired `malloc` with `free`.
   LINK folded `free` and `operator delete` at `0x652870`. All 4,498 comparisons in 63 consumers held. Removing any one
   of the five remaining pairs of braces in `0x4d7880` introduces a call to `t_impl::get_item_count`. Revisit these
   when a second build shows the count accessor and the surrounding operation sizes.
-- **Next, scripts.** Trace the four hero attributes through the adjustment templates, both factory passes, the visitor
-  and `create_script_action`. Compare reader limits with edit controls. Review the two `is_valid(...) == false` loops
-  alongside the script model. Take toolkit layout, map windows and brush control flow after their current matching work.
+- **Script visitors and text.** `4d5443256` restored four hero attributes in eight actions. `519285d6b` shared the
+  variable action types and restored all inherited visits. The 108, 42 and 48 slots agree with the action, numeric and
+  Boolean enums. `6bee02969` removed the inferred line writer at `0x637bd0`. VC6 `STRING` returns the original stream.
+  Keep the empty string assignment at `0x5bf7a0` until another build shows what the branch was meant to do.
+- **Object streams and the clipboard.** `6993c2e69` shared object version 3 across seven writers and the expansion
+  test across nine clipboard checks. All 2,039 comparisons held. Keep the failed write that still returns success at
+  `0x53eba0`, the old palette's second load at `0x426730` and the expired clipboard reference at `0x571e00`.
+- **Obstacle brushes.** `4b5028f7f` kept the two jumps to the brush setter at `0x60e5e0`. Using the selected brush
+  getter removes one. Check the no-selection path before sharing that lookup. `1f269a794` kept both default weights
+  on the entry constructors. A new constant in the header changes `0x5e4ac0`. `b8a1ac216` restored the Weight
+  command for an individual entry. The layer has a separate fill percentage. All 4,873 comparisons in the 67
+  consumers of the command ID held.
+- **Next, script values and dialogs.** Compare action and expression reader limits with edit controls. Review the
+  two `is_valid(...) == false` loops alongside the script model. Take toolkit layout and map windows after their
+  current matching work.
 
 Choose the next group from the inventory. A unit selects its source and same-named header from a scan across all files,
 so duplicates in other units remain visible.

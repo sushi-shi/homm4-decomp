@@ -40,9 +40,6 @@
 #include "owned_ptr.h"
 #include "shroud_transition_map.h"
 #include "sorted_clip_list.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it
-// t_map_renderer::t_impl::dirty is the original's.
-#include "surface_description.h"
 #include "tile_size.h"
 #include "transitions.h"
 #include "uncopyable.h"

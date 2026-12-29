@@ -94,11 +94,6 @@
 #include "player.h"
 #include "pointer_cache.h"
 #include "random.h"
-// Chosen for the match, not proven: nothing here names this header. The original asks for
-// `_Construct` of a rectangle between the lists of handlers and the effects of artifacts, long
-// before `set_transparency` does, and the inline functions of this header ask there. Which
-// header brought them is not known.
-#include "rect_list_cache.h"
 #include "replace_keywords.h"
 #include "report_combat_results.h"
 #include "run_combat.h"

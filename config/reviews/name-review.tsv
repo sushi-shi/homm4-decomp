@@ -731,20 +731,19 @@ function	t_main_menu::net_password_cancelled	src/game/main_menu.cpp	proposed C
 function	t_main_menu::net_wrong_password	src/game/main_menu.cpp	-		
 function	t_main_menu::process_message	src/game/main_menu.cpp	proposed B		
 function	terminate_network	src/game/main_menu.cpp	-		
-function	-::draw_tile_color	src/game/map_renderer.cpp	proposed C		
-function	-::get_passability_color	src/game/map_renderer.cpp	-		
-function	-::positive_modulo	src/game/map_renderer.cpp	-		
-function	map_renderer_details::t_internal_map_data::clear_obstacle_brush_layer_map	src/game/map_renderer.cpp	-		
-function	map_renderer_details::t_internal_map_data::on_multiple_adv_objects_placed	src/game/map_renderer.cpp	-		
-function	map_renderer_details::t_internal_map_data::set_num_levels	src/game/map_renderer.cpp	proposed C		
-function	map_renderer_details::t_internal_map_data::set_obstacle_brush_layer_map	src/game/map_renderer.cpp	-		
-function	t_map_renderer::clear_obstacle_brush_layer_map	src/game/map_renderer.cpp	-		
-function	t_map_renderer::get_map_point	src/game/map_renderer.cpp	proposed C		
-function	t_map_renderer::on_multiple_adv_objects_placed	src/game/map_renderer.cpp	-		
-function	t_map_renderer::set_num_levels	src/game/map_renderer.cpp	-		
-function	t_map_renderer::set_obstacle_brush_layer_map	src/game/map_renderer.cpp	-		
-function	t_map_renderer::t_impl::draw_tile_colors	src/game/map_renderer.cpp	proposed C		
-function	t_map_renderer::t_impl::on_multiple_adv_objects_placed	src/game/map_renderer.cpp	-		
+function	-::draw_tile_color	src/game/map_renderer.cpp	proposed C	keep	Lays one of the colors over a tile, as draw_tile_passability does; only the editor reaches it
+function	-::get_passability_color	src/game/map_renderer.cpp	-	keep	The color on the screen for each t_passability_color; Complete changed its only caller, draw_tile_passability
+function	map_renderer_details::t_internal_map_data::clear_obstacle_brush_layer_map	src/game/map_renderer.cpp	-	keep	The other half of set_obstacle_brush_layer_map: takes the t_obstacle_brush_layer_map, a proven class of the editor, away again
+function	map_renderer_details::t_internal_map_data::on_multiple_adv_objects_placed	src/game/map_renderer.cpp	-	keep	The counterpart of the proven on_multiple_adv_objects_removed; the editor calls it when it places several objects
+function	map_renderer_details::t_internal_map_data::set_num_levels	src/game/map_renderer.cpp	proposed C	keep	Makes the metatiles and margins for that number of levels, which the proven get_num_levels returns
+function	map_renderer_details::t_internal_map_data::set_obstacle_brush_layer_map	src/game/map_renderer.cpp	-	keep	Shows the t_obstacle_brush_layer_map, a proven class of the editor
+function	t_map_renderer::clear_obstacle_brush_layer_map	src/game/map_renderer.cpp	-	keep	The other half of set_obstacle_brush_layer_map: takes the t_obstacle_brush_layer_map, a proven class of the editor, away again
+function	t_map_renderer::get_map_point	src/game/map_renderer.cpp	proposed C	keep	Calls the proven get_map_point of the map
+function	t_map_renderer::on_multiple_adv_objects_placed	src/game/map_renderer.cpp	-	keep	The counterpart of the proven on_multiple_adv_objects_removed; the editor calls it when it places several objects
+function	t_map_renderer::set_num_levels	src/game/map_renderer.cpp	-	keep	Makes the metatiles and margins for that number of levels, which the proven get_num_levels returns
+function	t_map_renderer::set_obstacle_brush_layer_map	src/game/map_renderer.cpp	-	keep	Shows the t_obstacle_brush_layer_map, a proven class of the editor
+function	t_map_renderer::t_impl::draw_tile_colors	src/game/map_renderer.cpp	proposed C	keep	Calls draw_tile_color for all tiles in the rectangle, as draw_passability does for its colors
+function	t_map_renderer::t_impl::on_multiple_adv_objects_placed	src/game/map_renderer.cpp	-	keep	The counterpart of the proven on_multiple_adv_objects_removed; the editor calls it when it places several objects
 function	t_spell_martyr::begin_remote_casting	src/game/martyr.cpp	proposed C		
 function	t_spell_martyr::initiate_remote_casting	src/game/martyr.cpp	proposed C		
 function	-::t_spell_sanctuary::begin_casting	src/game/mass_spell.cpp	map		
@@ -1051,7 +1050,7 @@ class	-::t_sort_by_server_name	src/game/dialog_network_join.cpp	-
 class	t_network_setup::t_player_panel::create_windows::t_layout	src/game/dialog_network_setup_player_panel.cpp	as t_creature_array_window::t_layout		
 class	t_diff_state	src/game/diff.cpp	-		
 class	-::t_connection_result_holder	src/game/main_menu.cpp	-		
-class	t_map_renderer::t_impl::t_draw_tile_color_func	src/game/map_renderer.cpp	-		
+class	t_map_renderer::t_impl::t_draw_tile_color_func	src/game/map_renderer.cpp	-	keep	Beside the proven t_draw_tile_passability_func, and of the same form
 class	t_default_pool_closer	src/game/memory_manager.cpp	-		
 class	-::t_sort_map_type	src/game/new_map_dialog.cpp	-		
 class	-::t_scale_info	src/game/scaled_adventure_map_drawer.cpp	-		
@@ -1092,7 +1091,7 @@ enum	-::t_button_state	src/game/buy_building_window.cpp	-
 enum	t_weight_section	src/game/combat_obstacle_placer.cpp	-		
 enum	-::t_creature_column	src/game/creature_traits.cpp	-		
 enum	-::t_layer_type	src/game/image_sequence.cpp	-		
-enum	-::t_passability_color	src/game/map_renderer.cpp	-		
+enum	-::t_passability_color	src/game/map_renderer.cpp	-	keep	What draw_tile_passability shows in a quarter of the tile
 enum	-::t_combat_place	src/game/network_combat.cpp	-		
 enum	t_color_channel	src/game/obstacle_brush_layer_colors.cpp	-		
 enum	t_artifact_points_column	src/game/score_computer.cpp	-		
@@ -3583,13 +3582,13 @@ enumerator	-::k_result_failed	src/game/main_menu.cpp	-
 enumerator	-::k_result_invalid_password	src/game/main_menu.cpp	-		
 enumerator	-::k_tcp_ip_payload	src/game/main_menu.cpp	-		
 enumerator	-::k_tcp_ip_port	src/game/main_menu.cpp	-		
-enumerator	-::t_map_margin_type::k_map_margin_bottom	src/game/map_renderer.cpp	text: bottom		
-enumerator	-::t_map_margin_type::k_map_margin_none	src/game/map_renderer.cpp	text: none		
-enumerator	-::t_map_margin_type::k_map_margin_top	src/game/map_renderer.cpp	text: top		
-enumerator	-::t_passability_color::k_passability_color_impassable	src/game/map_renderer.cpp	-		
-enumerator	-::t_passability_color::k_passability_color_none	src/game/map_renderer.cpp	text: none		
-enumerator	-::t_passability_color::k_passability_color_trigger	src/game/map_renderer.cpp	-		
-enumerator	-::t_passability_color::k_passability_color_water	src/game/map_renderer.cpp	text: water		
+enumerator	-::t_map_margin_type::k_map_margin_bottom	src/game/map_renderer.cpp	text: bottom	keep	The tile lies at the lower border, whose margin get_bottom_margin_height measures
+enumerator	-::t_map_margin_type::k_map_margin_none	src/game/map_renderer.cpp	text: none	keep	The tile lies at no border with a margin
+enumerator	-::t_map_margin_type::k_map_margin_top	src/game/map_renderer.cpp	text: top	keep	The tile lies at the upper border, whose margin get_top_margin_height measures
+enumerator	-::t_passability_color::k_passability_color_impassable	src/game/map_renderer.cpp	-	keep	Drawn with the proven g_impassable_color
+enumerator	-::t_passability_color::k_passability_color_none	src/game/map_renderer.cpp	text: none	keep	The quarter is left as it is
+enumerator	-::t_passability_color::k_passability_color_trigger	src/game/map_renderer.cpp	-	keep	Drawn with the proven g_trigger_color
+enumerator	-::t_passability_color::k_passability_color_water	src/game/map_renderer.cpp	text: water	keep	Drawn blue on water, which Complete added
 enumerator	-::t_combat_place::k_place_garrison	src/game/network_combat.cpp	text: garrison		
 enumerator	-::t_combat_place::k_place_other	src/game/network_combat.cpp	-		
 enumerator	-::t_combat_place::k_place_town	src/game/network_combat.cpp	text: town		
@@ -5270,10 +5269,10 @@ constant	-::k_version_with_cut_scenes	src/game/map_header.cpp	-
 constant	-::k_version_with_expansion	src/game/map_header.cpp	-		
 constant	-::k_version_with_multiplayer	src/game/map_header.cpp	-		
 constant	-::k_version_with_standard_victory_condition	src/game/map_header.cpp	-		
-constant	-::k_margin_column_width	src/game/map_renderer.cpp	-		
-constant	-::k_team_view_nothing	src/game/map_renderer.cpp	-		
-constant	-::k_view_cell_shift	src/game/map_renderer.cpp	-		
-constant	-::k_view_cell_size	src/game/map_renderer.cpp	-		
+constant	-::k_margin_column_width	src/game/map_renderer.cpp	-	keep	The width of a column of the margin; the proven margin_column_num counts them
+constant	-::k_team_view_nothing	src/game/map_renderer.cpp	-	keep	A view of this team draws only the darkness; t_adventure_frame passes it as k_max_players
+constant	-::k_view_cell_shift	src/game/map_renderer.cpp	-	keep	The size of the cells of the proven get_view_cell, as a power of 2
+constant	-::k_view_cell_size	src/game/map_renderer.cpp	-	keep	The size of the cells of the proven get_view_cell
 constant	k_client_cursor	src/game/martyr.cpp	key: cursor.combat.martyr_client		
 constant	k_martyr_cursor	src/game/martyr.cpp	key: cursor.combat.martyr		
 constant	k_registration	src/game/martyr.cpp	as in adv_altar		
@@ -5924,7 +5923,7 @@ variable	g_small_portraits	src/game/hero_portrait.cpp	-
 variable	-::s_window	src/game/heroes4.cpp	-		
 variable	s_game	src/game/heroes4.cpp	-		
 variable	-::g_ring_names	src/game/kingdom_overview_window.cpp	-		
-variable	-::g_water_color	src/game/map_renderer.cpp	-		
+variable	-::g_water_color	src/game/map_renderer.cpp	-	keep	Beside the proven g_impassable_color and g_trigger_color; its place in .bss fits the name
 variable	g_default_pool_closer	src/game/memory_manager.cpp	-		
 variable	g_default_pool_initializer	src/game/memory_manager.cpp	-		
 variable	g_unused_buffer	src/game/memory_manager.cpp	-		
@@ -10667,64 +10666,64 @@ member	-::t_campaign_file_name_getter::m_name	src/game/main_menu.cpp	-
 member	-::t_item_locker::m_items	src/game/main_menu.cpp	-		
 member	-::t_menu_button::m_index	src/game/main_menu.cpp	-		
 member	-::t_menu_button::m_menu	src/game/main_menu.cpp	-		
-member	-::t_adventure_metatile_map::t_adventure_map_adapter::m_map	src/game/map_renderer.cpp	-		
-member	-::t_bitmap_1d::m_data	src/game/map_renderer.cpp	-		
-member	-::t_bitmap_1d::m_size	src/game/map_renderer.cpp	get_size		
-member	-::t_border_frame_layers::m_bottom	src/game/map_renderer.cpp	get_bottom		
-member	-::t_border_frame_layers::m_corner	src/game/map_renderer.cpp	-		
-member	-::t_border_frame_layers::m_group	src/game/map_renderer.cpp	-		
-member	-::t_border_frame_layers::m_left	src/game/map_renderer.cpp	get_left		
-member	-::t_border_frame_layers::m_right	src/game/map_renderer.cpp	get_right		
-member	-::t_border_frame_layers::m_top	src/game/map_renderer.cpp	get_top		
-member	-::t_margin_texture_layers::m_group	src/game/map_renderer.cpp	-		
-member	-::t_tile_passability_info::bottom_left_edge_trigger	src/game/map_renderer.cpp	-		
-member	-::t_tile_passability_info::bottom_right_edge_trigger	src/game/map_renderer.cpp	-		
-member	-::t_tile_passability_info::is_impassable	src/game/map_renderer.cpp	-		
-member	-::t_tile_passability_info::is_water	src/game/map_renderer.cpp	-		
-member	-::t_tile_passability_info::top_left_edge_trigger	src/game/map_renderer.cpp	-		
-member	-::t_tile_passability_info::top_right_edge_trigger	src/game/map_renderer.cpp	-		
-member	map_renderer_details::t_internal_map_data::m_adventure_map	src/game/map_renderer.cpp	-		
-member	map_renderer_details::t_internal_map_data::m_map_renderers	src/game/map_renderer.cpp	-		
-member	map_renderer_details::t_internal_map_data::m_margin_point_heights	src/game/map_renderer.cpp	-		
-member	map_renderer_details::t_internal_map_data::m_metatile_map	src/game/map_renderer.cpp	get_metatile_map		
-member	map_renderer_details::t_internal_map_data::m_obstacle_brush_layer_map	src/game/map_renderer.cpp	-		
-member	map_renderer_details::t_internal_map_data::t_map_margin_point_heights::bottom	src/game/map_renderer.cpp	-		
-member	map_renderer_details::t_internal_map_data::t_map_margin_point_heights::top	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_animating_object_ids	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_back_buffer	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_border_frame	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_client	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_dirty_list	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_internal_map	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_internal_map_list	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_is_animation_enabled	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_last_update_time	src/game/map_renderer.cpp	get_last_update_time		
-member	t_map_renderer::t_impl::m_map	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_map_renderer	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_margin_texture	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_obstacle_brush_layer_map	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_origin	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_shroud_dirty_list	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_shroud_mask	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_sorted_dirty_list	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_team_view	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_terrain_buffer	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_terrain_dirty_list	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_view_grid	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_view_level	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_view_passability	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_view_pos	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::m_view_size	src/game/map_renderer.cpp	get_view_size		
-member	t_map_renderer::t_impl::t_draw_terrain_map_adapter::m_map_renderer	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::t_draw_tile_color_func::m_colors	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::t_draw_tile_color_func::m_dest	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::t_draw_tile_color_func::m_map	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::t_draw_tile_color_func::m_obstacle_brush_layer_map	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::t_draw_tile_passability_func::m_dest	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::t_draw_tile_passability_func::m_map	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::m_dest	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::m_map	src/game/map_renderer.cpp	-		
-member	t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::m_team_view	src/game/map_renderer.cpp	-		
+member	-::t_adventure_metatile_map::t_adventure_map_adapter::m_map	src/game/map_renderer.cpp	-	keep	The map that the adapter asks
+member	-::t_bitmap_1d::m_data_ptr	src/game/map_renderer.cpp	get_data_ptr	keep	get_data_ptr returns it
+member	-::t_bitmap_1d::m_size	src/game/map_renderer.cpp	get_size	keep	get_size returns it
+member	-::t_border_frame_layers::m_bottom	src/game/map_renderer.cpp	get_bottom	keep	get_bottom returns it
+member	-::t_border_frame_layers::m_corner	src/game/map_renderer.cpp	-	keep	get_top_left and the three others return it: one picture, "corner", has all four
+member	-::t_border_frame_layers::m_group	src/game/map_renderer.cpp	-	keep	Holds the images "map_frame", whose layers the others are
+member	-::t_border_frame_layers::m_left	src/game/map_renderer.cpp	get_left	keep	get_left returns it
+member	-::t_border_frame_layers::m_right	src/game/map_renderer.cpp	get_right	keep	get_right returns it
+member	-::t_border_frame_layers::m_top	src/game/map_renderer.cpp	get_top	keep	get_top returns it
+member	-::t_margin_texture_layers::m_group	src/game/map_renderer.cpp	-	keep	Holds the images "shroud"; its first layer is the texture
+member	-::t_tile_passability_info::bottom_left_edge_trigger	src/game/map_renderer.cpp	-	keep	Whether an object is set off over this edge: is_right_edge_trigger of the tile below
+member	-::t_tile_passability_info::bottom_right_edge_trigger	src/game/map_renderer.cpp	-	keep	Whether an object is set off over this edge: is_left_edge_trigger of the tile below
+member	-::t_tile_passability_info::is_impassable	src/game/map_renderer.cpp	-	keep	is_cell_impassable of an object on the tile, or lava
+member	-::t_tile_passability_info::is_water	src/game/map_renderer.cpp	-	keep	The terrain is not land
+member	-::t_tile_passability_info::top_left_edge_trigger	src/game/map_renderer.cpp	-	keep	Whether an object is set off over this edge: is_left_edge_trigger
+member	-::t_tile_passability_info::top_right_edge_trigger	src/game/map_renderer.cpp	-	keep	Whether an object is set off over this edge: is_right_edge_trigger
+member	map_renderer_details::t_internal_map_data::m_adventure_map	src/game/map_renderer.cpp	-	native	The assert "margin_point_num >= 0 && margin_point_num <= m_adventure_map.get_size()" of the debug map, whole by its length and checksum
+member	map_renderer_details::t_internal_map_data::m_map_renderers	src/game/map_renderer.cpp	-	keep	add_map_renderer and remove_map_renderer, proven names, change it
+member	map_renderer_details::t_internal_map_data::m_margin_point_heights	src/game/map_renderer.cpp	-	keep	get_top_margin_point_height and get_bottom_margin_point_height return them
+member	map_renderer_details::t_internal_map_data::m_metatile_map	src/game/map_renderer.cpp	get_metatile_map	keep	get_metatile_map returns it
+member	map_renderer_details::t_internal_map_data::m_obstacle_brush_layer_map	src/game/map_renderer.cpp	-	keep	The t_obstacle_brush_layer_map, a proven class of the editor, that all renderers of the map show
+member	map_renderer_details::t_internal_map_data::t_map_margin_point_heights::bottom	src/game/map_renderer.cpp	-	keep	get_bottom_margin_point_height returns it
+member	map_renderer_details::t_internal_map_data::t_map_margin_point_heights::top	src/game/map_renderer.cpp	-	keep	get_top_margin_point_height returns it
+member	t_map_renderer::t_impl::m_animating_object_ids	src/game/map_renderer.cpp	-	keep	add_animating_object_id and remove_animating_object_id, proven names, change it
+member	t_map_renderer::t_impl::m_back_buffer	src/game/map_renderer.cpp	-	keep	What create_back_buffer, a proven name, makes
+member	t_map_renderer::t_impl::m_border_frame	src/game/map_renderer.cpp	-	keep	A t_border_frame_layers, a proven class
+member	t_map_renderer::t_impl::m_client	src/game/map_renderer.cpp	-	keep	The t_map_renderer_client, or NULL if the renderer is its own
+member	t_map_renderer::t_impl::m_unknown_78	src/game/map_renderer.cpp	-	unresolved	A t_clip_list that only the constructor and the destructor show, in 2002 as well. A version that uses it would settle it
+member	t_map_renderer::t_impl::m_internal_map	src/game/map_renderer.cpp	-	keep	An entry of the proven get_internal_map_list; get_internal_map_data returns what it holds
+member	t_map_renderer::t_impl::m_internal_map_list	src/game/map_renderer.cpp	-	keep	What get_internal_map_list, a proven name, returns
+member	t_map_renderer::t_impl::m_is_animation_enabled	src/game/map_renderer.cpp	-	keep	enable_animation, a proven name, sets it
+member	t_map_renderer::t_impl::m_last_update_time	src/game/map_renderer.cpp	get_last_update_time	keep	get_last_update_time returns it for an object that moves
+member	t_map_renderer::t_impl::m_map	src/game/map_renderer.cpp	-	keep	The adventure map that is drawn; get_adventure_map returns it
+member	t_map_renderer::t_impl::m_map_renderer	src/game/map_renderer.cpp	-	keep	The t_map_renderer that this is the inside of
+member	t_map_renderer::t_impl::m_margin_texture	src/game/map_renderer.cpp	-	keep	A t_margin_texture_layers, a proven class
+member	t_map_renderer::t_impl::m_obstacle_brush_layer_map	src/game/map_renderer.cpp	-	keep	The one of t_internal_map_data, for draw_tile_colors
+member	t_map_renderer::t_impl::m_origin	src/game/map_renderer.cpp	-	keep	The place in the two buffers where the upper left corner of the view lies; move_view moves it
+member	t_map_renderer::t_impl::m_unknown_134	src/game/map_renderer.cpp	-	unresolved	A t_clip_list that only the constructor and the destructor show, in 2002 as well. A version that uses it would settle it
+member	t_map_renderer::t_impl::m_shroud_mask	src/game/map_renderer.cpp	-	keep	update_shroud_mask, a proven name, computes it
+member	t_map_renderer::t_impl::m_sorted_dirty_list	src/game/map_renderer.cpp	-	keep	The t_sorted_clip_list that dirty, a proven name, adds to
+member	t_map_renderer::t_impl::m_team_view	src/game/map_renderer.cpp	-	native	The assert "m_team_view >= 0" of the debug map, whole by its length and checksum
+member	t_map_renderer::t_impl::m_terrain_buffer	src/game/map_renderer.cpp	-	keep	update_terrain_buffer, a proven name, draws into it
+member	t_map_renderer::t_impl::m_unknown_114	src/game/map_renderer.cpp	-	unresolved	A t_clip_list that on_idle clears and nobody else touches. A version that uses it would settle it
+member	t_map_renderer::t_impl::m_view_grid	src/game/map_renderer.cpp	-	keep	get_view_grid returns it
+member	t_map_renderer::t_impl::m_view_level	src/game/map_renderer.cpp	-	keep	get_view_level returns it
+member	t_map_renderer::t_impl::m_view_passability	src/game/map_renderer.cpp	-	keep	get_view_passability returns it
+member	t_map_renderer::t_impl::m_view_pos	src/game/map_renderer.cpp	-	keep	get_view_pos returns it
+member	t_map_renderer::t_impl::m_view_size	src/game/map_renderer.cpp	get_view_size	keep	get_view_size returns it
+member	t_map_renderer::t_impl::t_draw_terrain_map_adapter::m_map_renderer	src/game/map_renderer.cpp	-	keep	The t_impl whose map the adapter shows
+member	t_map_renderer::t_impl::t_draw_tile_color_func::m_colors	src/game/map_renderer.cpp	-	keep	A color for each layer of the brush, by build_obstacle_brush_layer_colors
+member	t_map_renderer::t_impl::t_draw_tile_color_func::m_dest	src/game/map_renderer.cpp	-	keep	The bitmap that the tiles are drawn to
+member	t_map_renderer::t_impl::t_draw_tile_color_func::m_map	src/game/map_renderer.cpp	-	keep	The adventure map
+member	t_map_renderer::t_impl::t_draw_tile_color_func::m_obstacle_brush_layer_map	src/game/map_renderer.cpp	-	keep	The layer of the brush for each tile
+member	t_map_renderer::t_impl::t_draw_tile_passability_func::m_dest	src/game/map_renderer.cpp	-	keep	The bitmap that the tiles are drawn to
+member	t_map_renderer::t_impl::t_draw_tile_passability_func::m_map	src/game/map_renderer.cpp	-	keep	The adventure map
+member	t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::m_dest	src/game/map_renderer.cpp	-	keep	The mask that the tiles are drawn to
+member	t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::m_map	src/game/map_renderer.cpp	-	keep	The adventure map
+member	t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::m_team_view	src/game/map_renderer.cpp	-	native	The assert "m_team_view >= 0" of the debug map, whole by its length and checksum
 member	t_spell_martyr::m_client	src/game/martyr.cpp	-		
 member	t_spell_martyr::m_client_cursor	src/game/martyr.cpp	-		
 member	t_spell_martyr::m_is_choosing_martyr	src/game/martyr.cpp	-		

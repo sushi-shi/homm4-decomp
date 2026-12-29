@@ -1234,7 +1234,7 @@ src/game/scenario_info_window.cpp	5	0	-	0be62e24a3f0037e10ff6aeac214e701d99598bb
 src/game/school_of_magic.cpp	16	0	read twice	f6ade1ca7262c4eaf010a1f92b51e12de47389aa4444af033b451e7eabe61ddc
 src/game/score_computer.cpp	6	0	read twice	6b54af4ca562875601bf123b05946c810d51e275a60ec0e18682817fea025f38
 include/game/map_renderer.h	4	0	-	12de672603d85a41b8111ce7489b2e8564a3ee005e4a02a834119ee6efc297ba
-src/game/map_renderer.cpp	230	0	draw_tile_passability: two lines chosen against the debug build	13bddc3c0589680ac1cc980fb1101823a13b690c58003fd1603e91301acfea57
+src/game/map_renderer.cpp	230	0	draw_tile_passability: two lines chosen against the debug build	e9f3b35edc5e5cf2c65eddda04b2bc2e7a720319b5cdc287e0bc09e5cb8312f5
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-	28127e7d28f65426d1d4a28eef88f6fd44999fce481f2701fdc2b097b4f63902

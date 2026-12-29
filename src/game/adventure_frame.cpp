@@ -5169,9 +5169,17 @@ void t_adventure_frame::net_send_begin_turn(int player_number)
 	}
 }
 
-// Evidence: the size has a scope of its own. It shares its place in the frame with a value of an
-// earlier statement, which a variable of the outer scope never does; a helper with the message as
-// argument gives other code.
+// FLAGGED FOR CLEANUP (accepted for 100%): the block around the size, its lines and the picture of
+// the map. That the size has a scope of its own is proven; what made the scope is not known.
+//
+// Evidence: the size shares its place in the frame with a value of an earlier statement, which a
+// variable of the outer scope never does. The same three steps stand in restore_map_image() and
+// nearly so in game_over(), but they are no helper: in restore_map_image() the constructor of
+// t_streambuf_write_failure is expanded, which costs 54, and in a helper with the three steps only
+// 20 are left for it. Seven forms of such a helper were tried, with the stream, the message, its
+// pointer or the counted pointer as argument, as a member and as a static function; the nearest
+// gives 97.52 here and 99.00 there, each with a call of that constructor. A macro with braces of
+// its own fits as well as the block.
 VA(0x004c2c40, 0x2ed)
 void t_adventure_frame::net_send_full_update(unsigned long player_id, bool returns_at_once)
 {

@@ -44,7 +44,7 @@ t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char cons
 	window = new t_bitmap_layer_window(layer, origin, this);
 	m_progress = 0;
 	m_maximum = 0;
-	m_paint_time = get_time();
+	m_last_paint_time = get_time();
 	init(m_bitmaps->get_rect());
 }
 
@@ -64,9 +64,9 @@ void t_progress_bar::update_progress()
 		return;
 	rect.right = rect.left + width;
 	m_bar->move(rect);
-	if (elapsed_time(m_paint_time) > 100)
+	if (elapsed_time(m_last_paint_time) > 100)
 	{
 		::paint_windows();
-		m_paint_time = get_time();
+		m_last_paint_time = get_time();
 	}
 }

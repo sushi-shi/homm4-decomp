@@ -3,6 +3,7 @@
 #include "portrait_ids.h"
 
 #include "default_heroes.h"
+#include "enum_operators.h"
 
 VA(0x00618310, 0x2ac)
 std::vector<int> const& get_portrait_ids(t_hero_class hero_class, bool is_male)
@@ -14,15 +15,16 @@ std::vector<int> const& get_portrait_ids(t_hero_class hero_class, bool is_male)
 	{
 		t_default_hero_list hero_list;
 
-		for (int i = 0; i < k_hero_class_basic_count; i++)
+		for (t_hero_class current_class = k_hero_class_knight; current_class < k_hero_class_basic_count;
+		     enum_incr(current_class))
 		{
-			for (int j = 0; j < 2; j++)
+			for (int male = 0; male < 2; male++)
 			{
 				std::vector<t_default_hero> heroes;
 
-				hero_list.get_unused(static_cast<t_hero_class>(i), j != 0).swap(heroes);
+				hero_list.get_unused(current_class, male != 0).swap(heroes);
 
-				std::vector<int>& ids = portrait_ids[i][j];
+				std::vector<int>& ids = portrait_ids[current_class][male];
 
 				ids.resize(heroes.size());
 

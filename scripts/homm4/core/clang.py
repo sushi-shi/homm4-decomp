@@ -1,7 +1,7 @@
-"""homm4.core.clang - read a source of the game with libclang, for tools that ask what an expression is.
+"""homm4.core.clang - read C++ with libclang, for tools that ask what an expression is.
 
 The verdict on code is Visual C++'s; clang only finds places in the source. It reads the headers of VC6 from
-build/gen/clang-include: links to them by lower-case names, and patched copies of those that break the rules of C++ in a way
+the image's build folder, linked by lower-case names, with patched copies of those that break the rules of C++ in a way
 that clang does not allow. No patch changes what a name means.
 """
 from __future__ import annotations
@@ -14,11 +14,12 @@ from pathlib import Path
 
 from clang import cindex
 
-from homm4.core.project import ROOT, SPEC, directx, includes, toolchain
+from homm4.core import image
+from homm4.core.project import ROOT, SPEC, directx, includes, toolchain, toolchain_includes
 
-MIRROR = ROOT / "build/gen/clang-include"
+MIRROR = ROOT / image.path("build/gen/clang-include")
 #: Part of the mirror's stamp: raise it when a patch changes.
-VERSION = "2"
+VERSION = "4"
 
 DEFAULT_TRAITS = ("class _Tr = char_traits<_E> >", "class _Tr >")               # a default given twice
 
@@ -62,6 +63,14 @@ def vector(text: str) -> str:
     return text.replace("\t\tconst_iterator(const iterator& _X)\n\t\t\t: _Off(_X._Off), _Ptr(_X._Ptr) {}\n", "")
 
 
+def message_maps(text: str) -> str:
+    """Supply the class in &OnSize, which VC6 takes from the scope of _messageEntries."""
+    declare = "static const AFX_MSGMAP_ENTRY _messageEntries[];"
+    begin = "#define BEGIN_MESSAGE_MAP(theClass, baseClass)"
+    return text.replace(declare, "struct _MessageMapOwner; " + declare).replace(
+        begin, begin + " struct theClass::_MessageMapOwner { typedef theClass type; };")
+
+
 PATCHES = {
     "algorithm": lambda text: declared(text, "for_each", r"_[A-Z]\w*", "merge"),
     "xutility": lambda text: declared(text, "equal", "mismatch"),
@@ -78,12 +87,21 @@ PATCHES = {
                                       r"typename _Bfn::\1", text),
     "iterator": lambda text: text.replace("(_X, _C::iterator(_I))", "(_X, typename _C::iterator(_I))"),
     "sstream": string_streams, "fstream": file_streams, "deque": deque, "vector": vector,
+    "afxwin.h": message_maps,
+    "afxmsg_.h": lambda text: re.sub(r"&(?=memberFxn\b|On\w+)", "&_MessageMapOwner::type::", text),
+    "afxwin1.inl": lambda text: re.sub(r" CMenu::operator(?=[=!]=)", " BOOL CMenu::operator", text),
+    "afxcom_.h": lambda text: text.replace("::_CIP<_Interface, _IID>()", "::_CIP()"),
+    "ocidl.h": lambda text: text.replace("typedef __RPC_FAR *LPFONTEVENTS;", "typedef int __RPC_FAR *LPFONTEVENTS;"),
+    # The C runtime takes void*. VC6 lets both string literals through without a cast.
+    "assert.h": lambda text: text.replace("_assert(#exp, __FILE__,", "_assert((void*)#exp, (void*)__FILE__,"),
 }
 
 
 @cache
 def mirror() -> Path:
-    folders = [directx() / "include", toolchain(SPEC["toolchain"]["default"]) / "include"]        # in the compiler's order
+    compiler = SPEC["toolchain"]["default"]
+    vc = toolchain(compiler)
+    folders = [directx() / "include", vc / "include", *(vc / path for path in toolchain_includes(compiler))]
     stamp, wanted = MIRROR / ".stamp", "\n".join([*map(str, folders), VERSION, ""])
     if stamp.is_file() and stamp.read_text() == wanted:
         return MIRROR
@@ -161,17 +179,29 @@ def surroundings() -> list[bytes]:
     """What a tree depends on beside the texts of the game: this file, clang, and all headers that are not the game's."""
     folders = [path for path in includes() if path != ROOT / "include/game"]
     headers = sorted({file for folder in folders for file in folder.glob("*.h")})
-    names = [os.environ.get("LIBCLANG_PATH", ""), str(toolchain(SPEC["toolchain"]["default"])), str(directx())]
+    compiler = SPEC["toolchain"]["default"]
+    names = [os.environ.get("LIBCLANG_PATH", ""), str(toolchain(compiler)), str(directx()), *toolchain_includes(compiler)]
     return [Path(__file__).read_bytes(), "\n".join(names).encode(),
             *(part for file in headers for part in (str(file.relative_to(ROOT)).encode(), file.read_bytes()))]
 
 
-def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = ()) -> cindex.TranslationUnit:
+def project_texts(source: Path) -> dict[Path, str]:
+    """Both the editor's own headers and the game headers it reads may need the VC6 adaptations."""
+    from homm4.compile import cc
+
+    return {path: path.read_text("latin-1") for path in (source, *cc.headers(source))
+            if path.is_relative_to(ROOT / "src") or path.is_relative_to(ROOT / "include")}
+
+
+def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = (), *, assertions: bool = False) -> cindex.TranslationUnit:
     """The tree of a source. `texts` are the files of the game that it can reach, or one that is not on the disk."""
     changed = {path: new for path, text in texts.items() if (new := for_clang(text)) != text or path == source}
 
     def read() -> cindex.TranslationUnit:
-        return cindex.Index.create().parse(str(source), arguments(warnings),
+        flags = arguments(warnings)
+        if assertions:
+            flags.remove("-DNDEBUG")
+        return cindex.Index.create().parse(str(source), flags,
                                            [(str(path), text.encode("latin-1")) for path, text in changed.items()])
 
     unit = read()

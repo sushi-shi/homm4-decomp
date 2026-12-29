@@ -1,10 +1,8 @@
 // Visits an expression of a script by its class: the numbers and the conditions.
 //
-// Evidence: the tables that t_editor_script_crawler has for these bases hold 42 and 48 functions,
-// two for each of the 21 kinds of numbers and the 24 kinds of conditions, in the reverse order of
-// the enumerations in script_expression_type.h; the classes are named by the type information. As
-// in t_editor_script_action_visitor the functions for an expression that may be changed pass it on
-// as one that may not. The names of the members are ours.
+// Evidence: the 42 entries at 0x71f940 and the 48 at 0x71f9ec pair the 21 numbers and 24 conditions
+// in reverse order of the enums in script_expression_type.h. Each mutable visit calls the const
+// visit for the same expression. The crawler's base descriptors put these visitors at 4 and 8.
 #ifndef EDITOR_SCRIPT_EXPRESSION_VISITOR_H
 #define EDITOR_SCRIPT_EXPRESSION_VISITOR_H
 
@@ -204,7 +202,7 @@ protected:
 	~t_editor_script_numeric_expression_visitor()
 	{
 	}
-};
+}; // SIZE(t_editor_script_numeric_expression_visitor, 0x4)
 
 class t_editor_script_boolean_expression_visitor
 {

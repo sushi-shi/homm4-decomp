@@ -2485,7 +2485,7 @@ bool t_combat_window::menu_click(int item)
 				t_adventure_frame*             frame = m_context->get_adventure_frame();
 
 				if (frame != NULL)
-					frame->game_over(t_game_over_result(item == k_cheat_win_scenario),
+					frame->game_over(item == k_cheat_win_scenario ? k_game_over_won : k_game_over_lost,
 					                 frame->get_map()->get_local_player().get_team(), true);
 				return true;
 			}

@@ -850,7 +850,7 @@ VA(0x005b9b10, 0x250)
 bool t_editor_town::read(std::streambuf& stream)
 {
 	t_spell_set required_spells;
-	t_spell_set allowed_spells;
+	t_spell_set potential_spells;
 	int         version;
 
 	try
@@ -868,18 +868,18 @@ bool t_editor_town::read(std::streambuf& stream)
 
 	if (version >= k_town_map_version_with_spells)
 	{
-		if (!::read(stream, required_spells) || !::read(stream, allowed_spells) || !state.read(stream))
+		if (!::read(stream, required_spells) || !::read(stream, potential_spells) || !state.read(stream))
 			return false;
 	}
 	else
 	{
-		allowed_spells.set();
+		potential_spells.set();
 		if (!state.read(stream, version))
 			return false;
 	}
 	swap(state);
 	m_required_spells = required_spells;
-	m_allowed_spells = allowed_spells;
+	m_potential_spells = potential_spells;
 	return true;
 }
 
@@ -894,7 +894,7 @@ bool t_editor_town::write(std::streambuf& stream) const
 	{
 		return false;
 	}
-	return ::write(stream, m_required_spells) && ::write(stream, m_allowed_spells) && t_editor_town_base::write(stream);
+	return ::write(stream, m_required_spells) && ::write(stream, m_potential_spells) && t_editor_town_base::write(stream);
 }
 
 VA(0x005b9e40, 0x24)

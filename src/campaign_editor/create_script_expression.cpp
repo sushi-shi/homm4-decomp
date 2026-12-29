@@ -240,9 +240,9 @@ namespace
 
 	private:
 		int             m_value;
-		CEdit           m_literal;
-		CSpinButtonCtrl m_spin;
-		CButton         m_negative;
+		CEdit           m_value_edit;
+		CSpinButtonCtrl m_value_spin;
+		CButton         m_negative_button;
 	}; // SIZE(t_numeric_literal_dialog, 0x118)
 
 	BEGIN_MESSAGE_MAP(t_numeric_literal_dialog, CDialog)
@@ -273,14 +273,14 @@ namespace
 	VA(0x004b59b0, 0x79)
 	void t_numeric_literal_dialog::DoDataExchange(CDataExchange* pDX)
 	{
-		DDX_Control(pDX, IDC_LITERAL, m_literal);
-		DDX_Control(pDX, IDC_LITERAL_SPIN, m_spin);
-		DDX_Control(pDX, IDC_NEGATIVE, m_negative);
+		DDX_Control(pDX, IDC_LITERAL, m_value_edit);
+		DDX_Control(pDX, IDC_LITERAL_SPIN, m_value_spin);
+		DDX_Control(pDX, IDC_NEGATIVE, m_negative_button);
 		if (pDX->m_bSaveAndValidate)
 		{
-			bool negative = m_negative.GetCheck() != BST_UNCHECKED;
+			bool negative = m_negative_button.GetCheck() != BST_UNCHECKED;
 
-			m_value = get_window_int(m_literal, 0, SHRT_MAX);
+			m_value = get_window_int(m_value_edit, 0, SHRT_MAX);
 			if (negative)
 				m_value = -m_value;
 		}
@@ -290,19 +290,19 @@ namespace
 	BOOL t_numeric_literal_dialog::OnInitDialog()
 	{
 		BOOL result = CDialog::OnInitDialog();
-		int  value = m_value < 0 ? -m_value : m_value;
+		int  magnitude = m_value < 0 ? -m_value : m_value;
 
-		m_literal.LimitText(k_script_number_digits);
-		set_window_int(m_literal, value);
-		m_spin.SetRange(0, SHRT_MAX);
-		m_negative.SetCheck(m_value < 0 ? BST_CHECKED : BST_UNCHECKED);
+		m_value_edit.LimitText(k_script_number_digits);
+		set_window_int(m_value_edit, magnitude);
+		m_value_spin.SetRange(0, SHRT_MAX);
+		m_negative_button.SetCheck(m_value < 0 ? BST_CHECKED : BST_UNCHECKED);
 		return result;
 	}
 
 	VA(0x004b5ab0, 0x10)
 	void t_numeric_literal_dialog::on_kill_focus_literal()
 	{
-		limit_window_int(m_literal, 0, SHRT_MAX);
+		limit_window_int(m_value_edit, 0, SHRT_MAX);
 	}
 
 	template <class t_expression>
@@ -2224,13 +2224,13 @@ namespace
 		DDX_Control(pDX, IDC_SCRIPT_ARTIFACT, m_artifact_text);
 		if (pDX->m_bSaveAndValidate)
 		{
-			DWORD data = m_target_box.GetItemData(m_target_box.GetCurSel());
+			DWORD item_data = m_target_box.GetItemData(m_target_box.GetCurSel());
 
-			m_is_player_target = HIWORD(data) != k_stack_target;
+			m_is_player_target = HIWORD(item_data) != k_stack_target;
 			if (m_is_player_target)
-				m_target.player = static_cast<t_script_player_target>(LOWORD(data));
+				m_target.player = static_cast<t_script_player_target>(LOWORD(item_data));
 			else
-				m_target.stack = static_cast<t_script_stack_target>(LOWORD(data));
+				m_target.stack = static_cast<t_script_stack_target>(LOWORD(item_data));
 		}
 	}
 

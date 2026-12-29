@@ -294,7 +294,7 @@ inline bool is_empty(t_editor_script_action const& action)
 		return true;
 
 	t_editor_script_sequence const* sequence = dynamic_cast<t_editor_script_sequence const*>(&action);
-	return sequence && sequence->get_action_count() == 0;
+	return sequence && sequence->get_subaction_count() == 0;
 }
 
 VA(0x0059b760, 0x2ec)
@@ -348,7 +348,7 @@ std::string get_description(t_editor_script_sequence const& action,
                             t_edit_script_context_info const& context, int indent)
 {
 	std::string result;
-	int const   count = action.get_action_count();
+	int const   count = action.get_subaction_count();
 
 	if (count == 0)
 		return indent_text(k_script_no_op_description_str, indent);
@@ -357,7 +357,7 @@ std::string get_description(t_editor_script_sequence const& action,
 
 	for (;;)
 	{
-		result += action.get_action(i).get_description(context, indent);
+		result += action.get_subaction(i).get_description(context, indent);
 		if (++i >= count)
 			break;
 		result += '\n';
@@ -412,12 +412,12 @@ std::string get_description(t_editor_script_display_text const& action,
 	indent_text(replace_keywords(k_script_display_text_description_fmt_str,
 	                             "%text", first_line(action.get_text())), indent).swap(result);
 
-	int const count = action.get_action_count();
+	int const count = action.get_subaction_count();
 
 	for (int i = 0; i < count; ++i)
 	{
 		result += '\n';
-		result += action.get_action(i).get_description(context, indent + 1);
+		result += action.get_subaction(i).get_description(context, indent + 1);
 	}
 	return result;
 }
@@ -589,7 +589,7 @@ std::string get_description(t_editor_script_change_owner const& action,
                             t_edit_script_context_info const& context, int indent)
 {
 	return indent_text(replace_keywords(k_script_change_owner_description_fmt_str,
-	                                    "%player", get_editor_player_name(action.get_owner())), indent);
+	                                    "%player", get_editor_player_name(action.get_owner_color())), indent);
 }
 
 VA(0x0059cfc0, 0x289)
@@ -775,14 +775,14 @@ bool t_editor_script_branch_action_base::read(std::streambuf& stream, int versio
 
 	if (false_subaction.get() == NULL)
 		return false;
-	m_true_subaction.swap(true_subaction);
-	m_false_subaction.swap(false_subaction);
+	m_true_subaction_ptr.swap(true_subaction);
+	m_false_subaction_ptr.swap(false_subaction);
 	return true;
 }
 
 t_editor_script_conditional::t_editor_script_conditional(t_editor_script_conditional const& other)
 	: t_editor_script_action_subtype_base<k_script_conditional>(other), t_editor_script_branch_action_base(other),
-	  m_condition(other.m_condition->clone())
+	  m_condition_ptr(other.m_condition_ptr->clone())
 {
 }
 
@@ -790,15 +790,15 @@ VA(0x0059e4a0, 0xc2)
 t_editor_script_conditional::t_editor_script_conditional(
 	std::auto_ptr<t_editor_script_boolean_expression> condition, std::auto_ptr<t_editor_script_action> true_subaction,
 	std::auto_ptr<t_editor_script_action> false_subaction)
-	: t_editor_script_branch_action_base(true_subaction, false_subaction), m_condition(condition)
+	: t_editor_script_branch_action_base(true_subaction, false_subaction), m_condition_ptr(condition)
 {
 }
 
 VA(0x0059e600, 0xb5)
 t_editor_script_conditional::t_editor_script_conditional(std::streambuf& stream, int version)
-	: m_condition(t_editor_script_boolean_expression::read(stream, version))
+	: m_condition_ptr(t_editor_script_boolean_expression::read(stream, version))
 {
-	if (m_condition.get() == NULL || !t_editor_script_branch_action_base::read(stream, version))
+	if (m_condition_ptr.get() == NULL || !t_editor_script_branch_action_base::read(stream, version))
 		throw t_failed_to_read_script_action();
 }
 
@@ -807,7 +807,7 @@ void t_editor_script_conditional::export_text(std::ostream& stream) const
 {
 	t_editor_script_action::export_text(stream);
 	t_editor_script_branch_action_base::export_text(stream);
-	m_condition->export_text(stream);
+	m_condition_ptr->export_text(stream);
 }
 
 VA(0x0059e6f0, 0x3b)
@@ -815,7 +815,7 @@ bool t_editor_script_conditional::has_text() const
 {
 	return t_editor_script_action::has_text()
 	    || t_editor_script_branch_action_base::has_text()
-	    || m_condition->has_text();
+	    || m_condition_ptr->has_text();
 }
 
 VA(0x0059e730, 0xc9)
@@ -825,7 +825,7 @@ void t_editor_script_conditional::import_text(std::istream& stream)
 	{
 		t_editor_script_action::import_text(stream);
 		t_editor_script_branch_action_base::import_text(stream);
-		m_condition->import_text(stream);
+		m_condition_ptr->import_text(stream);
 	}
 	catch (t_import_text_error const&)
 	{
@@ -838,7 +838,7 @@ void t_editor_script_conditional::import_text(std::istream& stream)
 VA(0x0059e970, 0x40)
 bool t_editor_script_conditional::write_data(std::streambuf& stream) const
 {
-	return m_condition->write(stream) && t_editor_script_branch_action_base::write(stream);
+	return m_condition_ptr->write(stream) && t_editor_script_branch_action_base::write(stream);
 }
 
 VA(0x0059e9b0, 0xc3)
@@ -893,12 +893,12 @@ bool t_editor_script_question::write_data(std::streambuf& stream) const
 VA(0x0059eeb0, 0x93)
 bool operator==(t_editor_script_sequence_base const& left, t_editor_script_sequence_base const& right)
 {
-	int count = left.get_action_count();
+	int count = left.get_subaction_count();
 
-	if (right.get_action_count() != count)
+	if (right.get_subaction_count() != count)
 		return false;
 	for (int i = 0; i < count; ++i)
-		if (!left.get_action(i).equals(right.get_action(i)))
+		if (!left.get_subaction(i).equals(right.get_subaction(i)))
 			return false;
 	return true;
 }
@@ -906,23 +906,23 @@ bool operator==(t_editor_script_sequence_base const& left, t_editor_script_seque
 VA(0x0059ef50, 0x194)
 t_editor_script_sequence_base::t_editor_script_sequence_base(t_action_vector const& actions)
 {
-	m_actions.reserve(actions.size());
+	m_subactions.reserve(actions.size());
 
 	t_action_vector::const_iterator end = actions.end();
 
 	for (t_action_vector::const_iterator i = actions.begin(); i != end; ++i)
-		m_actions.push_back((*i)->clone());
+		m_subactions.push_back((*i)->clone());
 }
 
 VA(0x0059f0f0, 0x194)
 t_editor_script_sequence_base::t_editor_script_sequence_base(t_editor_script_sequence_base const& other)
 {
-	m_actions.reserve(other.m_actions.size());
+	m_subactions.reserve(other.m_subactions.size());
 
-	t_action_vector::const_iterator end = other.m_actions.end();
+	t_action_vector::const_iterator end = other.m_subactions.end();
 
-	for (t_action_vector::const_iterator i = other.m_actions.begin(); i != end; ++i)
-		m_actions.push_back((*i)->clone());
+	for (t_action_vector::const_iterator i = other.m_subactions.begin(); i != end; ++i)
+		m_subactions.push_back((*i)->clone());
 }
 
 t_editor_script_sequence_base::t_editor_script_sequence_base(std::streambuf& stream, int version)
@@ -938,14 +938,14 @@ bool t_editor_script_sequence_base::read(std::streambuf& stream, int version)
 	{
 		int count = get<unsigned short>(stream);
 
-		m_actions.reserve(count);
+		m_subactions.reserve(count);
 		while (count > 0)
 		{
 			std::auto_ptr<t_editor_script_action> action = t_editor_script_action::read(stream, version);
 
 			if (action.get() == NULL)
 				return false;
-			m_actions.push_back(action);
+			m_subactions.push_back(action);
 			--count;
 		}
 	}
@@ -961,11 +961,11 @@ bool t_editor_script_sequence_base::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, m_actions.size());
+		put<unsigned short>(stream, m_subactions.size());
 
-		t_action_vector::const_iterator end = m_actions.end();
+		t_action_vector::const_iterator end = m_subactions.end();
 
-		for (t_action_vector::const_iterator i = m_actions.begin(); i != end; ++i)
+		for (t_action_vector::const_iterator i = m_subactions.begin(); i != end; ++i)
 			if (!(*i)->write(stream))
 				return false;
 	}
@@ -978,17 +978,17 @@ bool t_editor_script_sequence_base::write(std::streambuf& stream) const
 
 inline void t_editor_script_sequence_base::export_text(std::ostream& stream) const
 {
-	t_action_vector::const_iterator end = m_actions.end();
+	t_action_vector::const_iterator end = m_subactions.end();
 
-	for (t_action_vector::const_iterator i = m_actions.begin(); i != end; ++i)
+	for (t_action_vector::const_iterator i = m_subactions.begin(); i != end; ++i)
 		(*i)->export_text(stream);
 }
 
 inline bool t_editor_script_sequence_base::has_text() const
 {
-	t_action_vector::const_iterator end = m_actions.end();
+	t_action_vector::const_iterator end = m_subactions.end();
 
-	for (t_action_vector::const_iterator i = m_actions.begin(); i != end; ++i)
+	for (t_action_vector::const_iterator i = m_subactions.begin(); i != end; ++i)
 		if ((*i)->has_text())
 			return true;
 	return false;
@@ -996,9 +996,9 @@ inline bool t_editor_script_sequence_base::has_text() const
 
 inline void t_editor_script_sequence_base::import_text(std::istream& stream)
 {
-	t_action_vector::const_iterator end = m_actions.end();
+	t_action_vector::const_iterator end = m_subactions.end();
 
-	for (t_action_vector::const_iterator i = m_actions.begin(); i != end; ++i)
+	for (t_action_vector::const_iterator i = m_subactions.begin(); i != end; ++i)
 		(*i)->import_text(stream);
 }
 
@@ -1334,8 +1334,8 @@ t_editor_script_change_owner::t_editor_script_change_owner(std::streambuf& strea
 {
 	try
 	{
-		m_owner = static_cast<t_player_color>(get<unsigned char>(stream));
-		if (m_owner < k_player_red || m_owner >= k_player_color_count)
+		m_owner_color = static_cast<t_player_color>(get<unsigned char>(stream));
+		if (m_owner_color < k_player_red || m_owner_color >= k_player_color_count)
 			throw t_failed_to_read_script_action();
 	}
 	catch (t_streambuf_read_failure const&)
@@ -1349,7 +1349,7 @@ bool t_editor_script_change_owner::write_data(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned char>(stream, m_owner);
+		put<unsigned char>(stream, m_owner_color);
 	}
 	catch (t_streambuf_write_failure const&)
 	{

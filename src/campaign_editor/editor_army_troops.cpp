@@ -12,7 +12,7 @@
 #include "editor_script_enumeration_client.h"
 #include "streambuf_operators.h"
 
-static int const k_file_version = 0;
+static int const k_version = 0;
 
 template <int t_stack_type, class t_stack>
 bool write_stack(std::streambuf& stream, t_stack const& stack);
@@ -231,7 +231,7 @@ bool t_editor_army_troops::read(std::streambuf& stream)
 	{
 		int const version = get<unsigned short>(stream);
 
-		if (version < 0 || version > k_file_version)
+		if (version < 0 || version > k_version)
 			return false;
 	}
 	catch (t_streambuf_read_failure const&)
@@ -289,7 +289,7 @@ bool t_editor_army_troops::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, k_file_version);
+		put<unsigned short>(stream, k_version);
 	}
 	catch (t_streambuf_write_failure const&)
 	{

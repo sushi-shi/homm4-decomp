@@ -40,14 +40,14 @@ VA(0x00579af0, 0x24)
 void t_editor_gateway::export_text(std::ostream& stream) const
 {
 	t_editor_stationary_adv_object::export_text(stream);
-	if (!m_name.empty())
-		::export_text(stream, m_name);
+	if (!m_custom_name.empty())
+		::export_text(stream, m_custom_name);
 }
 
 // Evidence: folded with the equal function of t_editor_sign at 0x005b55c0.
 bool t_editor_gateway::has_text() const
 {
-	return t_editor_stationary_adv_object::has_text() || !m_name.empty();
+	return t_editor_stationary_adv_object::has_text() || !m_custom_name.empty();
 }
 
 // A gateway without a name has no line in the file.
@@ -57,8 +57,8 @@ void t_editor_gateway::import_text(std::istream& stream)
 	try
 	{
 		t_editor_stationary_adv_object::import_text(stream);
-		if (!m_name.empty())
-			::import_text(stream).swap(m_name);
+		if (!m_custom_name.empty())
+			::import_text(stream).swap(m_custom_name);
 	}
 	catch (t_import_text_error const&)
 	{
@@ -85,7 +85,7 @@ bool t_editor_gateway::read(std::streambuf& stream)
 	{
 		return false;
 	}
-	m_name.swap(name);
+	m_custom_name.swap(name);
 	return true;
 }
 
@@ -95,7 +95,7 @@ bool t_editor_gateway::write(std::streambuf& stream) const
 	try
 	{
 		put<unsigned short>(stream, k_version);
-		if (!write_string16(stream, m_name))
+		if (!write_string16(stream, m_custom_name))
 			throw t_streambuf_write_failure();
 	}
 	catch (t_streambuf_write_failure const&)

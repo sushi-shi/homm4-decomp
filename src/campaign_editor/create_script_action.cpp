@@ -16,6 +16,7 @@
 #include "dialog_template_data.h"
 #include "drag_listbox.h"
 #include "edit_script_context_info.h"
+#include "editor_building_traits.h"
 #include "editor_player_name.h"
 #include "editor_script_action_subtypes.h"
 #include "editor_script_expression_traits.h"
@@ -592,7 +593,7 @@ namespace
 
 	private:
 		std::string m_text;
-		CEdit       m_question;
+		CEdit       m_text_edit;
 	}; // SIZE(t_question_dialog, 0x134)
 
 	t_question_dialog::t_question_dialog(CWnd* parent, t_script_context script_context,
@@ -620,9 +621,9 @@ namespace
 	void t_question_dialog::DoDataExchange(CDataExchange* pDX)
 	{
 		t_branch_action_dialog_base::DoDataExchange(pDX);
-		DDX_Control(pDX, IDC_SCRIPT_QUESTION, m_question);
+		DDX_Control(pDX, IDC_SCRIPT_QUESTION, m_text_edit);
 		if (pDX->m_bSaveAndValidate)
-			get_window_text(m_question).swap(m_text);
+			get_window_text(m_text_edit).swap(m_text);
 	}
 
 	VA(0x0049ba60, 0x21)
@@ -630,7 +631,7 @@ namespace
 	{
 		BOOL result = t_branch_action_dialog_base::OnInitDialog();
 
-		set_window_text(m_question, m_text);
+		set_window_text(m_text_edit, m_text);
 		return result;
 	}
 
@@ -904,16 +905,16 @@ namespace
 		                       t_action_set const& allowed, t_editor_script_sequence_base const& action)
 			: m_script_context(script_context), m_context(context), m_allowed(allowed), m_padding(0, 0), m_list(*this)
 		{
-			int count = action.get_action_count();
+			int count = action.get_subaction_count();
 
-			m_actions.reserve(count);
+			m_subactions.reserve(count);
 			for (int i = 0; i < count; ++i)
-				m_actions.push_back(action.get_action(i).clone());
+				m_subactions.push_back(action.get_subaction(i).clone());
 		}
 
-		t_action_vector const& get_actions() const
+		t_action_vector const& get_subactions() const
 		{
-			return m_actions;
+			return m_subactions;
 		}
 		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
@@ -968,7 +969,7 @@ namespace
 		t_script_context                  m_script_context;
 		t_edit_script_context_info const& m_context;
 		t_action_set const&               m_allowed;
-		t_action_vector                   m_actions;
+		t_action_vector                   m_subactions;
 		CSize                             m_padding;
 		t_sequence_subaction_listbox      m_list;
 		CBrush                            m_background;
@@ -1023,9 +1024,9 @@ namespace
 	// this loop is one call there.
 	void t_sequence_dialog_base::init_actions()
 	{
-		t_action_vector::iterator const end = m_actions.end();
+		t_action_vector::iterator const end = m_subactions.end();
 
-		for (t_action_vector::iterator i = m_actions.begin(); i != end; ++i)
+		for (t_action_vector::iterator i = m_subactions.begin(); i != end; ++i)
 			add_action(**i);
 	}
 
@@ -1146,13 +1147,13 @@ namespace
 		m_list.DeleteString(destination > source ? source : source + 1);
 		m_list.SetCurSel(destination);
 
-		t_shared_ptr<t_editor_script_action> action = m_actions[source];
+		t_shared_ptr<t_editor_script_action> action = m_subactions[source];
 
 		if (source < destination)
 		{
 			do
 			{
-				m_actions[source] = m_actions[source + 1];
+				m_subactions[source] = m_subactions[source + 1];
 				++source;
 			} while (source < destination);
 		}
@@ -1160,11 +1161,11 @@ namespace
 		{
 			do
 			{
-				m_actions[source] = m_actions[source - 1];
+				m_subactions[source] = m_subactions[source - 1];
 				--source;
 			} while (source > destination);
 		}
-		m_actions[destination] = action;
+		m_subactions[destination] = action;
 	}
 
 	VA(0x0049ca10, 0x27)
@@ -1178,7 +1179,7 @@ namespace
 	void t_sequence_dialog_base::on_edit_clicked()
 	{
 		int index = m_list.GetCurSel();
-		t_owned_ptr<t_editor_script_action> action(m_actions[index].release());
+		t_owned_ptr<t_editor_script_action> action(m_subactions[index].release());
 		bool changed;
 
 		try
@@ -1187,13 +1188,13 @@ namespace
 		}
 		catch (...)
 		{
-			m_actions[index] = action.release();
+			m_subactions[index] = action.release();
 			throw;
 		}
-		m_actions[index] = action.release();
+		m_subactions[index] = action.release();
 		if (changed)
 		{
-			insert_action(index + 1, *m_actions[index]);
+			insert_action(index + 1, *m_subactions[index]);
 			m_list.DeleteString(index);
 			m_list.SetCurSel(index);
 		}
@@ -1207,7 +1208,7 @@ namespace
 
 		if (action.get() != NULL)
 		{
-			m_actions.push_back(action);
+			m_subactions.push_back(action);
 			try
 			{
 				m_list.SetCurSel(add_action(*action));
@@ -1215,7 +1216,7 @@ namespace
 			}
 			catch (...)
 			{
-				m_actions.pop_back();
+				m_subactions.pop_back();
 				throw;
 			}
 		}
@@ -1227,7 +1228,7 @@ namespace
 		int index = m_list.GetCurSel();
 
 		m_list.DeleteString(index);
-		m_actions.erase(m_actions.begin() + index);
+		m_subactions.erase(m_subactions.begin() + index);
 		int count = m_list.GetCount();
 
 		if (count > 0)
@@ -1354,7 +1355,7 @@ namespace
 	VA(0x0049d5d0, 0x80)
 	std::auto_ptr<t_editor_script_action> t_sequence_dialog::get_action() const
 	{
-		return std::auto_ptr<t_editor_script_action>(new t_editor_script_sequence(get_actions()));
+		return std::auto_ptr<t_editor_script_action>(new t_editor_script_sequence(get_subactions()));
 	}
 
 	class t_display_text_dialog : public t_sequence_dialog_base
@@ -1379,7 +1380,7 @@ namespace
 
 	t_action_set const& t_display_text_dialog::allowed_actions()
 	{
-		static t_script_action_type const types[] = {
+		static t_script_action_type const k_types[] = {
 			k_script_build_building,
 			k_script_decrease_cur_spell_points,
 			k_script_decrease_damage,
@@ -1416,8 +1417,8 @@ namespace
 
 		if (!initialized)
 		{
-			for (int i = 0; i < sizeof(types) / sizeof(types[0]); ++i)
-				result.set(types[i]);
+			for (int i = 0; i < sizeof(k_types) / sizeof(k_types[0]); ++i)
+				result.set(k_types[i]);
 			initialized = true;
 		}
 		return result;
@@ -1441,7 +1442,7 @@ namespace
 	VA(0x0049d7e0, 0x73)
 	std::auto_ptr<t_editor_script_action> t_display_text_dialog::get_action() const
 	{
-		return std::auto_ptr<t_editor_script_action>(new t_editor_script_display_text(m_text, get_actions()));
+		return std::auto_ptr<t_editor_script_action>(new t_editor_script_display_text(m_text, get_subactions()));
 	}
 
 	VA(0x0049d860, 0x131)
@@ -1572,11 +1573,11 @@ namespace
 		return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_artifacts()));
 	}
 
-	int digit_count(int value)
+	int digit_count(int number)
 	{
 		int count = 0;
 
-		for (; value != 0; value /= 10)
+		for (; number != 0; number /= 10)
 			++count;
 		return count;
 	}
@@ -2073,7 +2074,7 @@ namespace
 		}
 		if (pDX->m_bSaveAndValidate)
 		{
-			bool any = false;
+			bool has_materials = false;
 
 			for (t_material material = k_gold; material < k_material_count; enum_incr(material))
 			{
@@ -2082,9 +2083,9 @@ namespace
 				int& amount = m_materials[material];
 				amount = get_window_int(m_edits[material], range.minimum, range.maximum);
 				if (amount > 0)
-					any = true;
+					has_materials = true;
 			}
-			if (!any)
+			if (!has_materials)
 			{
 				AfxMessageBox(k_script_action_requires_at_least_one_material_str.c_str(), MB_ICONEXCLAMATION);
 				pDX->PrepareEditCtrl(IDC_SCRIPT_GOLD);
@@ -2280,7 +2281,7 @@ namespace
 	t_change_owner_dialog::t_change_owner_dialog(CWnd* parent, t_script_context script_context,
 	                                             t_edit_script_context_info const& context,
 	                                             t_editor_script_change_owner const& action)
-		: m_owner(action.get_owner())
+		: m_owner(action.get_owner_color())
 	{
 		create(IDD_SCRIPT_CHANGE_OWNER, "script_change_owner", parent);
 	}
@@ -2877,7 +2878,7 @@ namespace
 		bool has_building(t_town_type town, t_town_building building) const
 		{
 			if (town != k_town_none)
-				return get_traits(town, building).layer_name != NULL;
+				return town_has_building(town, building);
 			return random_town_has_building(building);
 		}
 
@@ -3215,7 +3216,7 @@ namespace
 	VA(0x004a1230, 0xf4)
 	BOOL t_combat_dialog::OnInitDialog()
 	{
-		static t_external_string const* const labels[k_page_count] = {
+		static t_external_string const* const k_labels[k_page_count] = {
 			&k_script_combat_target_tab_label_str,
 			&k_script_combat_troops_tab_label_str,
 			&k_script_combat_subaction_tab_label_str
@@ -3228,7 +3229,7 @@ namespace
 			TCITEM item;
 
 			item.mask = TCIF_TEXT | TCIF_PARAM;
-			item.pszText = const_cast<char*>(labels[page]->c_str());
+			item.pszText = const_cast<char*>(k_labels[page]->c_str());
 			item.lParam = page;
 			m_tabs.InsertItem(m_tabs.GetItemCount(), &item);
 		}

@@ -99,6 +99,7 @@ namespace
 		return id;
 	}
 
+	VA(0x0058af90, 0xd6)
 	std::string read_keyword(std::streambuf& stream)
 	{
 		std::string result;

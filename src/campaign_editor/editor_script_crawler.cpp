@@ -13,10 +13,10 @@ inline void t_editor_script_crawler::crawl(t_editor_script_branch_action_base co
 
 inline void t_editor_script_crawler::crawl(t_editor_script_sequence_base const& action)
 {
-	int count = action.get_action_count();
+	int count = action.get_subaction_count();
 
 	for (int index = 0; index < count; index++)
-		action.get_action(index).accept(*this);
+		action.get_subaction(index).accept(*this);
 }
 
 inline void t_editor_script_crawler::crawl(t_editor_script_binary_expression<t_editor_script_numeric_expression> const& expression)

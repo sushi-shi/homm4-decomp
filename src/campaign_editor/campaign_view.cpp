@@ -78,10 +78,8 @@ protected:
 private:
 	t_campaign_window_client& m_client;
 	t_campaign_doc_body&      m_doc_body;
-	// Dead in retail (never read): the constructor clears both coordinates.
-	//
-	// Evidence: 0x48f1a0 writes zeros at offsets 0x50 and 0x54. Their meaning is unknown.
-	t_screen_point            m_unknown_50;
+	// Evidence: 0x48f1a0 writes zeros at offsets 0x50 and 0x54, and nothing reads them.
+	t_screen_point            m_unknown_50; // Dead in retail (never read): the constructor clears it
 	int                       m_minimized_count;
 }; // SIZE(t_campaign_window, 0x5c)
 

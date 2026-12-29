@@ -36,14 +36,14 @@ bool t_random_town::read_from_map(std::streambuf& stream, t_progress_handler* ha
 	{
 		if (!m_linkage_data.read_from_map(stream)
 		    || !read_map_data(stream, handler, m_has_custom_garrison, m_has_custom_buildings, m_has_custom_school_skills,
-		                      m_allowed_skills, m_required_skills))
+		                      m_potential_skills, m_required_skills))
 			return false;
 	}
 	else
 	{
 		m_linkage_data.reset();
 		if (!read_map_data(stream, handler, m_has_custom_garrison, m_has_custom_buildings, m_has_custom_school_skills,
-		                   m_allowed_skills, m_required_skills, version))
+		                   m_potential_skills, m_required_skills, version))
 			return false;
 	}
 	return true;
@@ -81,10 +81,10 @@ bool t_random_town::preplacement(t_adventure_map& map, int pass)
 		m_town->set_start_population();
 		if (!m_has_custom_school_skills)
 		{
-			m_allowed_skills.set();
+			m_potential_skills.set();
 			m_required_skills.reset();
 		}
-		m_town->setup_school_skills(m_allowed_skills, m_required_skills, map.get_allowed_skills());
+		m_town->setup_school_skills(m_potential_skills, m_required_skills, map.get_allowed_skills());
 	}
 	return m_town->preplacement(map, pass);
 }

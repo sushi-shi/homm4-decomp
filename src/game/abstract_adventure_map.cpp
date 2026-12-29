@@ -562,12 +562,12 @@ t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, i
 			points.insert(point + t_map_point_2d(0, 1));
 
 		// The four tiles that meet at the corner.
-		static t_map_point_2d const k_tile_offset[]
+		static t_map_point_2d const k_vertex_offset[]
 			= { t_map_point_2d(-1, -1), t_map_point_2d(-1, 0), t_map_point_2d(0, -1), t_map_point_2d(0, 0) };
 
-		for (int j = 0; j < ELEMENTS_OF(k_tile_offset); j++)
+		for (int j = 0; j < ELEMENTS_OF(k_vertex_offset); j++)
 		{
-			t_map_point_2d tile_point = point + k_tile_offset[j];
+			t_map_point_2d tile_point = point + k_vertex_offset[j];
 
 			if (!is_valid(tile_point))
 				continue;

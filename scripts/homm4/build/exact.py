@@ -59,6 +59,7 @@ from homm4.build import chosen, exact_page, link_diff, marks, merged, turns, ven
 from homm4.build.link import IMAGE, name_source, stale
 from homm4.build.beside import Beside
 from homm4.build.laid import Laid
+from homm4.census import eh, loading
 from homm4.census import libraries as census
 from homm4.census.link_order import in_order
 from homm4.compare.order import THUNK
@@ -103,7 +104,8 @@ class Entry(NamedTuple):
     section: int                                # from 1
     name: str                                   # as in symbol_names.tsv
     static: bool
-    own: tuple                                  # what must agree with another one: the flags, the kind, the checksum, the bytes
+    own: tuple                                  # what must agree with another one: the name and flags of the section, the kind, the
+                                                # checksum, the bytes
     refers: tuple[tuple[int, str, str], ...]    # (offset, and the key of what stands there)
 
     @property
@@ -122,7 +124,8 @@ def entries(unit: str, object_: coff.Coff) -> list[Entry]:
     for number, symbol, (checksum, _, kind) in exact_link.functions(object_):
         static, section = symbol.storage == coff.STATIC, object_.sections[number - 1]
         refers = tuple((fixup.offset, *key_of(unit, fixup.symbol)) for fixup in section.relocations)
-        found.append(Entry(unit, number, model.plain(symbol.name), static, (section.flags, 0 if static else kind, checksum, section.data), refers))
+        found.append(Entry(unit, number, model.plain(symbol.name), static,
+                           ((section.name, section.flags), 0 if static else kind, checksum, section.data), refers))
     return found
 
 
@@ -144,13 +147,17 @@ def objects(images: link_diff.Images) -> Iterator[tuple[str, coff.Coff]]:
     for unit in tables.link_order():
         if unit.unit in sources() and unit.lib == "-":
             yield unit.unit, coff.Coff.read(cc.BASE / f"{unit.unit}.obj")
+    # In the order of loading, for of functions with one name LINK takes the first that it meets.
+    order = {module: at for at, (module, _) in enumerate(chosen.taken(*chosen.command_line(images.folder)))}
     loaded, names = ({(symbol.library.lower(), getattr(symbol, what)) for symbol in images.symbols} for what in ("object", "name"))
+    found = []
     for library, path in runtime().items():
         for name, body in coff.members(path):
             object_, short = coff.Coff.parse(body, name), name.removesuffix(".obj")
             own = [symbol.name for symbol in object_.symbols if symbol.section > 0 and symbol.storage == coff.EXTERNAL]
             if (library, short) in loaded or own and all((library, other) in names for other in own):      # all merged into others
-                yield f"{library}/{short}", object_
+                found.append((f"{library}/{short}", object_))
+    yield from sorted(found, key=lambda member: order.get(member[0], len(order)))
 
 
 def archive(unit: tables.Unit) -> str:
@@ -254,6 +261,15 @@ def candidates(images: link_diff.Images) -> dict[Key, Entry]:
     return everything
 
 
+def standing(program: Pe) -> dict[int, tuple[str, int]]:
+    """The place of a library's function there -> its object and section, as the order of loading shows them (homm4.census.loading).
+    Nothing without a table of that order: the game's runtime has none."""
+    if not loading.TABLE.is_file():
+        return {}
+    return {place.at: (f"{Path(place.section.library).stem}/{Path(place.section.member).stem}".lower(), place.section.order)
+            for place in loading.placed(program, program.text.rva, eh.Band(program).start) if place.how == loading.ORDER}
+
+
 class Decided(NamedTuple):
     fold: list[tuple]
     checksum: list[tuple]
@@ -275,6 +291,9 @@ def decide() -> Decided:
         return known.get((scope, name), known.get(("-", name), (scope, name)))
 
     everything = candidates(images)
+    keys = {(entry.unit.lower(), entry.section): key for key, entry in everything.items() if "/" in entry.unit}
+    stands = {rva: keys[section] for rva, section in standing(images.theirs).items() if section in keys}
+    stands |= {int(match[1], 16): key for key in everything if (match := link_diff.STAGED.fullmatch(key[1]))}
     places = {key: place for key in everything if isinstance(place := one(*key), int)}
     while True:                                 # until nothing more becomes equal by what it calls
         like, learned = defaultdict(list), False
@@ -329,6 +348,8 @@ def decide() -> Decided:
         for rva, equal in there.items():
             _, kept = min(equal, key=lambda pair: (row.get(rva) != pair[1].section, pair[0] and "/" not in pair[1].unit,    # the tables
                                                    *strange(pair[1], rva), not_there(pair[1], rva), pair[1].section))  # have one name of
+            if rva in stands and any(entry is everything[stands[rva]] for _, entry in at[rva]):
+                kept = everything[stands[rva]]
             fold.append((rva, kept.unit, kept.name))                                                                    # the runtime's
             choices[rva] = kept, [entry for _, entry in at[rva]]
     apart = {rva for equal in like.values() if len(there := {places[key] for key in equal if key in places}) > 1 for rva in there}

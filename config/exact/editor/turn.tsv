@@ -6,9 +6,9 @@ rva	unit	name
 0x18ba50	editor_scenario_cut_scene_info	??1?$t_image_names@$0DI@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
 0x18bcf0	editor_scenario_cut_scene_info	??1?$t_voice_over_names@$09@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
 0x18bd10	editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0BB@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
+0x18c0c0	editor_scenario_cut_scene_info	??1?$t_image_names@$0DJ@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
 0x18d1b0	editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0BA@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
 0x18d410	editor_scenario_cut_scene_info	??1?$t_image_names@$0DG@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
-0x18c0c0	editor_scenario_cut_scene_info	??1?$t_image_names@$0DJ@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
 0x18cb30	editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0DM@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
 0x18cb10	editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0DD@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ
 0x18caf0	editor_scenario_cut_scene_info	??1?$t_voice_over_names@$0CK@@?%c:\work\campaign_editor\editor_scenario_cut_scene_info.cpp@@QAE@XZ

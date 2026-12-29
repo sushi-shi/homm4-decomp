@@ -801,8 +801,8 @@ t_map_point_2d t_abstract_adventure_map::get_map_point(t_screen_point point) con
 	return convert_screen_point_to_map(point, k_adventure_tile_height, get_view_size(), get_size());
 }
 
-// Chosen for the match, not proven: the cast, which changes nothing. Without it the copy of this
-// function in compute_object_shadow_extent() is too cheap, and stamp_object_image() differs.
+// FLAGGED FOR CLEANUP (accepted for 100%): the cast, which changes nothing. Without it the copy of
+// this function in compute_object_shadow_extent() is too cheap, and stamp_object_image() differs.
 //
 // Evidence: the original costs 1 to 5 tuples more than the plain line, and the debug build has the
 // size and the calls of that line, so an assert is out. A cast costs 1, `this` written as

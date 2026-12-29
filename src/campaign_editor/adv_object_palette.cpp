@@ -37,6 +37,147 @@ namespace
 	}; // SIZE(t_adv_object_loader, 0x44)
 }
 
+inline t_adv_object_palette::t_object_node::t_object_node()
+	: m_next(this),
+	  m_previous(this)
+{
+}
+
+inline t_adv_object_palette::t_object_node::t_object_node(std::auto_ptr<t_editor_adv_object> object)
+	: m_is_old(false),
+	  m_version(k_adv_object_version),
+	  m_object(object),
+	  m_next(this),
+	  m_previous(this)
+{
+}
+
+inline t_adv_object_palette::t_object_node::t_object_node(std::string const& text, bool is_old, int version)
+	: m_text(text),
+	  m_is_old(is_old),
+	  m_version(version),
+	  m_next(this),
+	  m_previous(this)
+{
+}
+
+inline t_adv_object_palette::t_object_node::~t_object_node()
+{
+	unlink();
+}
+
+// In front of another node of a ring.
+inline void t_adv_object_palette::t_object_node::link(t_object_node& next)
+{
+	unlink();
+	m_next = &next;
+	m_previous = next.m_previous;
+	next.m_previous = this;
+	m_previous->m_next = this;
+}
+
+inline void t_adv_object_palette::t_object_node::unlink()
+{
+	m_next->m_previous = m_previous;
+	m_previous->m_next = m_next;
+	m_next = this;
+	m_previous = this;
+}
+
+VA(0x00426500, 0x176)
+void t_adv_object_palette::t_object_node::load()
+{
+	std::stringbuf buffer(m_text);
+
+	m_object = read_editor_adv_object(buffer, k_adv_object_source_palette, m_version);
+	m_text = std::string();
+}
+
+inline t_adv_object_loader::t_adv_object_loader()
+	: t_idle_processor(1, k_object_load_delay),
+	  m_is_suspended(true)
+{
+}
+
+inline void t_adv_object_loader::add(t_adv_object_palette::t_object_node& node)
+{
+	if (m_is_suspended)
+	{
+		resume_idle_processing();
+		m_is_suspended = false;
+	}
+	node.link(m_head);
+}
+
+namespace
+{
+	inline t_adv_object_loader& get_loader()
+	{
+		static t_adv_object_loader s_loader;
+
+		return s_loader;
+	}
+}
+
+VA(0x00426730, 0x3c)
+void t_adv_object_loader::on_idle()
+{
+	t_adv_object_palette::t_object_node& node = m_head.get_next();
+
+	if (&node == &m_head)
+	{
+		suspend_idle_processing();
+		m_is_suspended = true;
+		return;
+	}
+	node.load();
+	node.unlink();
+}
+
+void t_adv_object_palette_viewer::on_adv_object_inserted(t_adv_object_palette& palette, int index)
+{
+}
+
+VA(0x00426770, 0x3)
+void t_adv_object_palette_viewer::on_adv_object_moved(t_adv_object_palette& palette, int old_index,
+                                                      int new_index)
+{
+}
+
+void t_adv_object_palette_viewer::on_adv_object_removed(t_adv_object_palette& palette,
+                                                        t_editor_adv_object& object)
+{
+}
+
+void t_adv_object_palette_viewer::on_adv_object_replaced(t_adv_object_palette& palette, int index)
+{
+}
+
+void t_adv_object_palette_viewer::on_cleared(t_adv_object_palette& palette)
+{
+}
+
+void t_adv_object_palette_viewer::on_clearing(t_adv_object_palette& palette)
+{
+}
+
+void t_adv_object_palette_viewer::on_destroyed(t_adv_object_palette& palette)
+{
+}
+
+void t_adv_object_palette_viewer::on_moving_adv_object(t_adv_object_palette& palette, int old_index,
+                                                       int new_index)
+{
+}
+
+void t_adv_object_palette_viewer::on_removing_adv_object(t_adv_object_palette& palette, int index)
+{
+}
+
+void t_adv_object_palette_viewer::on_replacing_adv_object(t_adv_object_palette& palette, int index)
+{
+}
+
 class t_adv_object_palette::t_impl
 {
 public:
@@ -178,147 +319,6 @@ namespace
 		if (ownable != NULL)
 			ownable->set_owner(k_player_gray);
 	}
-}
-
-inline t_adv_object_palette::t_object_node::t_object_node()
-	: m_next(this),
-	  m_previous(this)
-{
-}
-
-inline t_adv_object_palette::t_object_node::t_object_node(std::auto_ptr<t_editor_adv_object> object)
-	: m_is_old(false),
-	  m_version(k_adv_object_version),
-	  m_object(object),
-	  m_next(this),
-	  m_previous(this)
-{
-}
-
-inline t_adv_object_palette::t_object_node::t_object_node(std::string const& text, bool is_old, int version)
-	: m_text(text),
-	  m_is_old(is_old),
-	  m_version(version),
-	  m_next(this),
-	  m_previous(this)
-{
-}
-
-inline t_adv_object_palette::t_object_node::~t_object_node()
-{
-	unlink();
-}
-
-// In front of another node of a ring.
-inline void t_adv_object_palette::t_object_node::link(t_object_node& next)
-{
-	unlink();
-	m_next = &next;
-	m_previous = next.m_previous;
-	next.m_previous = this;
-	m_previous->m_next = this;
-}
-
-inline void t_adv_object_palette::t_object_node::unlink()
-{
-	m_next->m_previous = m_previous;
-	m_previous->m_next = m_next;
-	m_next = this;
-	m_previous = this;
-}
-
-VA(0x00426500, 0x176)
-void t_adv_object_palette::t_object_node::load()
-{
-	std::stringbuf buffer(m_text);
-
-	m_object = read_editor_adv_object(buffer, k_adv_object_source_palette, m_version);
-	m_text = std::string();
-}
-
-inline t_adv_object_loader::t_adv_object_loader()
-	: t_idle_processor(1, k_object_load_delay),
-	  m_is_suspended(true)
-{
-}
-
-inline void t_adv_object_loader::add(t_adv_object_palette::t_object_node& node)
-{
-	if (m_is_suspended)
-	{
-		resume_idle_processing();
-		m_is_suspended = false;
-	}
-	node.link(m_head);
-}
-
-namespace
-{
-	inline t_adv_object_loader& get_loader()
-	{
-		static t_adv_object_loader s_loader;
-
-		return s_loader;
-	}
-}
-
-VA(0x00426730, 0x3c)
-void t_adv_object_loader::on_idle()
-{
-	t_adv_object_palette::t_object_node& node = m_head.get_next();
-
-	if (&node == &m_head)
-	{
-		suspend_idle_processing();
-		m_is_suspended = true;
-		return;
-	}
-	node.load();
-	node.unlink();
-}
-
-void t_adv_object_palette_viewer::on_adv_object_inserted(t_adv_object_palette& palette, int index)
-{
-}
-
-VA(0x00426770, 0x3)
-void t_adv_object_palette_viewer::on_adv_object_moved(t_adv_object_palette& palette, int old_index,
-                                                      int new_index)
-{
-}
-
-void t_adv_object_palette_viewer::on_adv_object_removed(t_adv_object_palette& palette,
-                                                        t_editor_adv_object& object)
-{
-}
-
-void t_adv_object_palette_viewer::on_adv_object_replaced(t_adv_object_palette& palette, int index)
-{
-}
-
-void t_adv_object_palette_viewer::on_cleared(t_adv_object_palette& palette)
-{
-}
-
-void t_adv_object_palette_viewer::on_clearing(t_adv_object_palette& palette)
-{
-}
-
-void t_adv_object_palette_viewer::on_destroyed(t_adv_object_palette& palette)
-{
-}
-
-void t_adv_object_palette_viewer::on_moving_adv_object(t_adv_object_palette& palette, int old_index,
-                                                       int new_index)
-{
-}
-
-void t_adv_object_palette_viewer::on_removing_adv_object(t_adv_object_palette& palette, int index)
-{
-}
-
-void t_adv_object_palette_viewer::on_replacing_adv_object(t_adv_object_palette& palette, int index)
-{
 }
 
 inline t_adv_object_palette::t_impl::t_impl(t_adv_object_palette& palette, std::string const& name)

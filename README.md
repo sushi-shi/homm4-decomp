@@ -80,8 +80,8 @@ homm4 --image editor status functions --unit listbox_with_delete_handler
 
 | Score                   | Functions exact | Weighted by size |
 | :---------------------- | --------------: | ---------------: |
-| Per-function best (MAX) | 14,284 / 14,301 |           99.97% |
-| Last build (CUR)        | 14,283 / 14,301 |           99.97% |
+| Per-function best (MAX) | 14,301 / 14,301 |          100.00% |
+| Last build (CUR)        | 14,301 / 14,301 |          100.00% |
 
 <!-- editor-match-score:end -->
 

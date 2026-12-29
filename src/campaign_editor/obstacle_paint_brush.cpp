@@ -11,8 +11,10 @@ namespace
 {
 	unsigned short const k_version = 0;
 
-	// Two distances that differ by less are the same.
+	// Count a step even if rounding puts it just below one.
 	double const k_first_tile_distance = 0.99999;
+
+	// Stop updating a distance when the change is this small.
 	double const k_distance_tolerance = 0.000001;
 	double const k_diagonal_distance = pow(2.0, 0.5);
 }
@@ -23,8 +25,14 @@ void t_obstacle_paint_brush::add_layer(t_layer_list::iterator position)
 	m_layers.insert(position, t_obstacle_paint_brush_layer());
 }
 
-// Each tile of the area gets its distance to the nearest tile outside of it, and that tells the
-// layer.
+// A tile's distance to the nearest tile outside the area determines its layer.
+// Count a side step as one and a diagonal as the square root of two.
+//
+//     00000   Two layers one tile wide surround a third
+//     01110   that fills the rest of the area.
+//     01210
+//     01110
+//     00000
 VA(0x00609d00, 0x623)
 t_counted_ptr<t_obstacle_brush_layer_map>
 t_obstacle_paint_brush::create_layer_map(t_editor_adventure_map const& adventure_map, bool is_current) const

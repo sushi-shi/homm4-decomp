@@ -51,10 +51,10 @@ private:
 		}
 		else
 		{
-			m_delete_button.EnableWindow(TRUE);
-			m_change_button.EnableWindow(TRUE);
-			m_export_button.EnableWindow(TRUE);
-			m_copy_button.EnableWindow(TRUE);
+			m_delete_button.EnableWindow();
+			m_change_button.EnableWindow();
+			m_export_button.EnableWindow();
+			m_copy_button.EnableWindow();
 		}
 	}
 

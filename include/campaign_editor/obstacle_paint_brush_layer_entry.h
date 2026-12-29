@@ -17,8 +17,9 @@
 class t_obstacle_paint_brush_layer_entry
 {
 public:
-	t_obstacle_paint_brush_layer_entry(std::auto_ptr<t_editor_adv_object> object, int frequency);
-	t_obstacle_paint_brush_layer_entry(int frequency);
+	// A relative weight among the obstacles in this layer.
+	t_obstacle_paint_brush_layer_entry(std::auto_ptr<t_editor_adv_object> object, int frequency = 100);
+	t_obstacle_paint_brush_layer_entry(int frequency = 100);
 	t_obstacle_paint_brush_layer_entry(t_obstacle_paint_brush_layer_entry const& other);
 	~t_obstacle_paint_brush_layer_entry();
 

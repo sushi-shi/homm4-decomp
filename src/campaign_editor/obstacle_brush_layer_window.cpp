@@ -27,7 +27,7 @@
 
 namespace
 {
-	int const k_default_weight = 100;
+	int const k_weight_text_capacity = 100;
 
 	t_screen_point const k_weight_size(60, 10);
 
@@ -42,7 +42,7 @@ namespace
 	VA(0x00606fe0, 0x38)
 	void add_menu_items(CMenu* menu)
 	{
-		menu->AppendMenu(MF_STRING, ID_CHANGE_FILL_FACTOR, k_context_menu_weight_str.c_str());
+		menu->AppendMenu(MF_STRING, ID_CHANGE_WEIGHT, k_context_menu_weight_str.c_str());
 	}
 }
 
@@ -63,7 +63,7 @@ public:
 	t_abstract_bitmap<unsigned short> const& get_thumbnail(int index, bool is_selected);
 	void                                     insert(int index, std::auto_ptr<t_editor_adv_object> object);
 	void                                     move(int index, int new_index);
-	void                                     on_change_fill_factor();
+	void                                     on_change_weight();
 	void                                     remove(int index);
 	void                                     replace(int index, std::auto_ptr<t_editor_adv_object> object);
 
@@ -126,7 +126,7 @@ t_abstract_bitmap<unsigned short> const& t_obstacle_brush_layer_window::t_impl::
 		dc.CreateCompatibleDC(NULL);
 
 		t_dc_selection<CBitmap> image_selection(dc, &image);
-		char                    text[100];
+		char                    text[k_weight_text_capacity];
 
 		sprintf(text, "%d", get_layer().get_entry(index).get_frequency());
 
@@ -166,7 +166,7 @@ void t_obstacle_brush_layer_window::t_impl::insert(int index, std::auto_ptr<t_ed
 {
 	t_obstacle_paint_brush_layer::t_entry_list::iterator entry;
 
-	entry = m_layer.add_entry(index, t_obstacle_paint_brush_layer_entry(object, k_default_weight));
+	entry = m_layer.add_entry(index, t_obstacle_paint_brush_layer_entry(object));
 
 	m_thumbnails.insert(
 		m_thumbnails.begin() + index,
@@ -239,7 +239,7 @@ void t_obstacle_brush_layer_window::t_impl::move(int index, int new_index)
 }
 
 VA(0x00606870, 0x210)
-void t_obstacle_brush_layer_window::t_impl::on_change_fill_factor()
+void t_obstacle_brush_layer_window::t_impl::on_change_weight()
 {
 	int index = m_window.get_selection();
 
@@ -294,7 +294,7 @@ void t_obstacle_brush_layer_window::t_impl::replace(int index, std::auto_ptr<t_e
 }
 
 BEGIN_MESSAGE_MAP(t_obstacle_brush_layer_window, t_adv_object_listing_window_base)
-	ON_COMMAND(ID_CHANGE_FILL_FACTOR, OnChangeFillFactor)
+	ON_COMMAND(ID_CHANGE_WEIGHT, OnChangeWeight)
 END_MESSAGE_MAP()
 
 VA(0x00606e40, 0x195)
@@ -379,9 +379,9 @@ void t_obstacle_brush_layer_window::move_adv_object(int index, int new_index)
 }
 
 VA(0x00607440, 0x8)
-void t_obstacle_brush_layer_window::OnChangeFillFactor()
+void t_obstacle_brush_layer_window::OnChangeWeight()
 {
-	m_impl->on_change_fill_factor();
+	m_impl->on_change_weight();
 }
 
 VA(0x00607450, 0x10)

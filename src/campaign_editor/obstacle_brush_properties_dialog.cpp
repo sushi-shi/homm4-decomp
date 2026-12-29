@@ -103,7 +103,7 @@ void t_obstacle_brush_properties_dialog::OnOK()
 {
 	if (!save_layer())
 		return;
-	UpdateData(TRUE);
+	UpdateData();
 
 	CString name = m_name;
 
@@ -225,7 +225,7 @@ void t_obstacle_brush_properties_dialog::fill_layer_list()
 VA(0x00609530, 0x1c2)
 bool t_obstacle_brush_properties_dialog::save_layer()
 {
-	UpdateData(TRUE);
+	UpdateData();
 
 	int fill_factor = atoi(m_fill_factor);
 
@@ -242,6 +242,7 @@ bool t_obstacle_brush_properties_dialog::save_layer()
 		MessageBox(k_brush_layer_depth_range_error.c_str(), NULL, MB_ICONERROR);
 		return false;
 	}
+	// The spin control stops at SHRT_MAX. A typed width can use the full unsigned range.
 	if (width > USHRT_MAX)
 		width = USHRT_MAX;
 
@@ -267,6 +268,7 @@ bool t_obstacle_brush_properties_dialog::save_layer()
 	return true;
 }
 
+// Chosen for the match, not proven: the scope of the placeholder and its rectangle.
 VA(0x00609700, 0x2b3)
 void t_obstacle_brush_properties_dialog::show_layer()
 {

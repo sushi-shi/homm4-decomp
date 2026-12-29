@@ -319,7 +319,7 @@ bool t_obstacle_paint_brush_layer::read(std::streambuf& stream, unsigned short v
 	m_entries.clear();
 	for (; count != 0; --count)
 	{
-		m_entries.push_back(t_obstacle_paint_brush_layer_entry(100));
+		m_entries.push_back(t_obstacle_paint_brush_layer_entry());
 		if (!m_entries.back().read(stream, entry_version, object_version, source, accepted_changes))
 		{
 			m_entries.clear();

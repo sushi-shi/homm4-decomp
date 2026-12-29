@@ -7,7 +7,11 @@
 
 namespace
 {
-	t_editor_adv_object_type_registration<t_editor_rock_terrain_wall> const k_registration(k_adv_object_system_adv_object, 0);
+	// "wall" is the only major subtype of "system_object".
+	int const k_wall_subtype = 0;
+
+	t_editor_adv_object_type_registration<t_editor_rock_terrain_wall> const k_registration(
+		k_adv_object_system_adv_object, k_wall_subtype);
 }
 
 VA(0x0058aa30, 0x126)

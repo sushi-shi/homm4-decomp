@@ -2,9 +2,10 @@
 // name itself, read and write itself, and take part when the texts of a map are written out for
 // translation and read back.
 //
-// Evidence: the table of the class has eight functions, and the base is virtual. The names of
-// the members are ours; what the three functions of the texts do shows
-// t_editor_ownable_scriptable_stationary_adv_object, which hands them on to its events.
+// Evidence: the eight entries at 0x73d9d8 include the two editor visits. The shared
+// t_abstract_adv_object has its own table at 0x73d958, at offset 8 in the complete object.
+// t_editor_ownable_scriptable_stationary_adv_object delegates the three text operations to
+// its events. The member names are inferred.
 #ifndef EDITOR_ADV_OBJECT_H
 #define EDITOR_ADV_OBJECT_H
 
@@ -27,6 +28,6 @@ public:
 	virtual void        import_text(std::istream& stream);
 	virtual bool        read(std::streambuf& stream);
 	virtual bool        write(std::streambuf& stream) const;
-};
+}; // SIZE(t_editor_adv_object, 0xc)
 
 #endif

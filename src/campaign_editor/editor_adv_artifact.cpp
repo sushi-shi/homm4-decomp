@@ -25,6 +25,10 @@ void t_editor_adv_artifact::accept(t_editor_adv_object_visitor& visitor) const
 		t_editor_stationary_adv_object::accept(visitor);
 }
 
+// Chosen for the match, not proven: the named auto_ptr result.
+//
+// Evidence: the clone calls the editor object copy constructor at 0x53e520. Returning the
+// temporary directly inlines that copy and loses the separate constructor.
 VA(0x0053e410, 0x105)
 std::auto_ptr<t_abstract_adv_object> t_editor_adv_artifact::clone() const
 {

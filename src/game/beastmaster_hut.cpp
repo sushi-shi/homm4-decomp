@@ -17,6 +17,7 @@
 #include "player.h"
 #include "popup_window.h"
 #include "replace_keywords.h"
+#include "school_subtype.h"
 #include "select_skill_from_set.h"
 #include "simple_dialog.h"
 #include "skill.h"
@@ -29,8 +30,6 @@
 
 namespace
 {
-	int const k_witch_hut_subtype = 6;
-	int const k_beastmaster_hut_subtype = 7;
 	int const k_version = 1;
 
 	DATA_AT(0x00aa1448)

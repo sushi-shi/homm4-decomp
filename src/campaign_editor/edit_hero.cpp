@@ -18,6 +18,7 @@
 #include "edit_script_context_info.h"
 #include "editor_artifact.h"
 #include "editor_hero.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "handler.h"
 #include "hero_class_properties.h"
@@ -176,6 +177,10 @@ namespace
 		DDX_Control(pDX, IDC_BIOGRAPHY, m_biography_edit);
 	}
 
+	// Retail bug: the search runs past the last portrait if a custom ID is absent
+	// from the list for this class and gender. The map reader checks only the ID range.
+	//
+	// Chosen for the match, not proven: test the portrait inside the loop.
 	VA(0x005216c0, 0x201)
 	BOOL t_general_page::OnInitDialog()
 	{
@@ -192,7 +197,6 @@ namespace
 			if (m_has_custom_portrait)
 			{
 				m_portrait_index = 0;
-				// Chosen for the match, not proven: the condition inside the loop.
 				while (true)
 				{
 					if ((*m_portrait_ids)[m_portrait_index] == portrait_id)
@@ -222,7 +226,7 @@ namespace
 			m_biography_edit.SetReadOnly();
 		create_portrait_control();
 		m_is_initialized = true;
-		return true;
+		return TRUE;
 	}
 
 	VA(0x005218d0, 0x22e)
@@ -335,7 +339,7 @@ namespace
 		{
 			m_client.disable_ok_button();
 			set_window_text(m_biography_edit, std::string());
-			m_biography_edit.SetReadOnly(false);
+			m_biography_edit.SetReadOnly(FALSE);
 			m_has_valid_biography = false;
 			GotoDlgCtrl(&m_biography_edit);
 		}
@@ -361,13 +365,13 @@ namespace
 		if (m_has_custom_portrait)
 		{
 			show_portrait((*m_portrait_ids)[0]);
-			m_portrait_spin.EnableWindow(true);
+			m_portrait_spin.EnableWindow();
 			init_portrait_spin();
 		}
 		else
 		{
 			show_unknown_portrait();
-			m_portrait_spin.EnableWindow(false);
+			m_portrait_spin.EnableWindow(FALSE);
 		}
 	}
 
@@ -387,7 +391,7 @@ namespace
 		{
 			m_client.disable_ok_button();
 			set_window_text(m_name_edit, std::string());
-			m_name_edit.SetReadOnly(false);
+			m_name_edit.SetReadOnly(FALSE);
 			m_has_valid_name = false;
 			GotoDlgCtrl(&m_name_edit);
 		}
@@ -413,12 +417,12 @@ namespace
 				if (m_has_custom_portrait)
 					set_custom_portrait(false);
 				m_portrait_ids = NULL;
-				m_custom_portrait_button.EnableWindow(false);
+				m_custom_portrait_button.EnableWindow(FALSE);
 			}
 			else
 			{
 				m_portrait_ids = &get_portrait_ids(m_hero_class, m_gender == k_gender_male);
-				m_custom_portrait_button.EnableWindow(true);
+				m_custom_portrait_button.EnableWindow();
 			}
 			m_is_random = is_random;
 		}
@@ -508,8 +512,8 @@ namespace
 	void t_general_page::init_hero_class_box()
 	{
 		insert_item(m_hero_class_box, k_random_str, k_random_hero_class);
-		for (int i = 0; i < k_hero_class_basic_count; i++)
-			insert_item(m_hero_class_box, get_class_name(static_cast<t_hero_class>(i)), i);
+		for (t_hero_class hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
+			insert_item(m_hero_class_box, get_class_name(hero_class), hero_class);
 		select_item(m_hero_class_box, m_hero_class);
 		show_actual_class();
 	}
@@ -552,13 +556,13 @@ namespace
 			show_unknown_portrait();
 	}
 
+	// Retail bug: for a fixed class, the temporary class name is destroyed before
+	// SetWindowText reads the pointer returned by c_str().
 	VA(0x00522d70, 0xa9)
 	void t_general_page::show_actual_class()
 	{
 		char const* name;
 
-		// Retail bug: the text of a class that is not random does not exist any more when the
-		// window takes it.
 		if (m_actual_class != k_random_hero_class)
 			name = get_class_name(m_actual_class).c_str();
 		else
@@ -620,7 +624,7 @@ namespace
 		void read_button_texts();
 		void create_backpack_dialog();
 		void fill_slot_list();
-		void update_slot(int slot);
+		void update_slot(t_artifact_slot slot);
 		void write_artifacts();
 
 		t_editor_hero&                          m_hero;
@@ -679,9 +683,9 @@ namespace
 
 	bool t_artifacts_page::has_artifacts() const
 	{
-		for (int i = 0; i < k_artifact_slot_hero_count; i++)
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
-			if (m_artifacts[i].get() != NULL)
+			if (m_artifacts[slot].get() != NULL)
 				return true;
 		}
 		return false;
@@ -690,27 +694,25 @@ namespace
 	VA(0x00523350, 0x2a9)
 	BOOL t_artifacts_page::OnInitDialog()
 	{
-		int i;
-
 		m_changed = false;
-		for (i = 0; i < k_artifact_slot_hero_count; i++)
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
-			t_editor_artifact const* artifact = m_hero.get_artifact(static_cast<t_artifact_slot>(i));
+			t_editor_artifact const* artifact = m_hero.get_artifact(slot);
 
 			if (artifact != NULL)
-				m_artifacts[i] = artifact->clone();
+				m_artifacts[slot] = artifact->clone();
 			else
-				m_artifacts[i].reset(NULL);
+				m_artifacts[slot].reset();
 		}
 		CPropertyPage::OnInitDialog();
 		read_button_texts();
 		fill_slot_list();
 		set_window_text(m_new_edit_button, m_new_text);
-		m_new_edit_button.EnableWindow(false);
-		m_remove_button.EnableWindow(false);
+		m_new_edit_button.EnableWindow(FALSE);
+		m_remove_button.EnableWindow(FALSE);
 		m_remove_all_button.EnableWindow(has_artifacts());
 		create_backpack_dialog();
-		return true;
+		return TRUE;
 	}
 
 	void t_artifacts_page::create_backpack_dialog()
@@ -721,19 +723,19 @@ namespace
 
 	void t_artifacts_page::fill_slot_list()
 	{
-		int tab_stop = 70;
+		int artifact_tab_stop = 70;
 
-		m_slot_list.SetTabStops(1, &tab_stop);
-		for (int i = 0; i < k_artifact_slot_hero_count; i++)
-			insert_item(m_slot_list, get_slot_text(static_cast<t_artifact_slot>(i), m_artifacts[i].get()), i);
+		m_slot_list.SetTabStops(1, &artifact_tab_stop);
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
+			insert_item(m_slot_list, get_slot_text(slot, m_artifacts[slot].get()), slot);
 	}
 
 	bool t_artifacts_page::have_artifacts_changed() const
 	{
-		for (int i = 0; i < k_artifact_slot_hero_count; i++)
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
-			t_editor_artifact const* old_artifact = m_hero.get_artifact(static_cast<t_artifact_slot>(i));
-			t_editor_artifact const* artifact = m_artifacts[i].get();
+			t_editor_artifact const* old_artifact = m_hero.get_artifact(slot);
+			t_editor_artifact const* artifact = m_artifacts[slot].get();
 
 			if ((artifact != NULL) != (old_artifact != NULL))
 				return true;
@@ -796,8 +798,8 @@ namespace
 		{
 			update_slot(slot);
 			set_window_text(m_new_edit_button, m_edit_text);
-			m_remove_button.EnableWindow(true);
-			m_remove_all_button.EnableWindow(true);
+			m_remove_button.EnableWindow();
+			m_remove_all_button.EnableWindow();
 		}
 	}
 
@@ -815,25 +817,25 @@ namespace
 	{
 		t_artifact_slot slot = get_selected_slot();
 
-		m_artifacts[slot].reset(NULL);
+		m_artifacts[slot].reset();
 		update_slot(slot);
 		set_window_text(m_new_edit_button, m_new_text);
-		m_remove_button.EnableWindow(false);
+		m_remove_button.EnableWindow(FALSE);
 		m_remove_all_button.EnableWindow(has_artifacts());
 	}
 
 	VA(0x00523b90, 0x5f)
 	void t_artifacts_page::on_remove_all_clicked()
 	{
-		for (int i = 0; i < k_artifact_slot_hero_count; i++)
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
-			if (m_artifacts[i].get() != NULL)
-				m_artifacts[i].reset(NULL);
-			update_slot(i);
+			if (m_artifacts[slot].get() != NULL)
+				m_artifacts[slot].reset();
+			update_slot(slot);
 		}
 		set_window_text(m_new_edit_button, m_new_text);
-		m_remove_button.EnableWindow(false);
-		m_remove_all_button.EnableWindow(false);
+		m_remove_button.EnableWindow(FALSE);
+		m_remove_all_button.EnableWindow(FALSE);
 	}
 
 	VA(0x00523bf0, 0xd8)
@@ -845,24 +847,24 @@ namespace
 		{
 			int slot = m_slot_list.GetItemData(index);
 
-			m_new_edit_button.EnableWindow(true);
+			m_new_edit_button.EnableWindow();
 			if (m_artifacts[slot].get() != NULL)
 			{
 				set_window_text(m_new_edit_button, m_edit_text);
-				m_remove_button.EnableWindow(true);
+				m_remove_button.EnableWindow();
 			}
 			else
 			{
 				set_window_text(m_new_edit_button, m_new_text);
 				m_new_edit_button.EnableWindow(slot != k_artifact_slot_left_hand || !is_left_hand_blocked());
-				m_remove_button.EnableWindow(false);
+				m_remove_button.EnableWindow(FALSE);
 			}
 		}
 		else
 		{
 			set_window_text(m_new_edit_button, m_new_text);
-			m_new_edit_button.EnableWindow(false);
-			m_remove_button.EnableWindow(false);
+			m_new_edit_button.EnableWindow(FALSE);
+			m_remove_button.EnableWindow(FALSE);
 		}
 	}
 
@@ -880,25 +882,23 @@ namespace
 	VA(0x00523dd0, 0x70)
 	void t_artifacts_page::write_artifacts()
 	{
-		for (int i = 0; i < k_artifact_slot_hero_count; i++)
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
-			t_artifact_slot slot = static_cast<t_artifact_slot>(i);
-
-			if (m_artifacts[i].get() != NULL)
-				m_hero.set_artifact(std::auto_ptr<t_editor_artifact>(m_artifacts[i].release()), slot);
+			if (m_artifacts[slot].get() != NULL)
+				m_hero.set_artifact(std::auto_ptr<t_editor_artifact>(m_artifacts[slot].release()), slot);
 			else
 				m_hero.remove_artifact(slot);
 		}
 	}
 
 	VA(0x00523ed0, 0xe4)
-	void t_artifacts_page::update_slot(int slot)
+	void t_artifacts_page::update_slot(t_artifact_slot slot)
 	{
 		int  index = find_item(m_slot_list, slot);
 		bool is_selected = index == m_slot_list.GetCurSel();
 
 		m_slot_list.DeleteString(index);
-		index = insert_item(m_slot_list, index, get_slot_text(static_cast<t_artifact_slot>(slot), m_artifacts[slot].get()), slot);
+		index = insert_item(m_slot_list, index, get_slot_text(slot, m_artifacts[slot].get()), slot);
 		if (is_selected)
 			m_slot_list.SetCurSel(index);
 	}
@@ -948,11 +948,11 @@ namespace
 			{
 				if (m_hero_class == k_random_hero_class)
 				{
-					m_custom_skills_button.SetCheck(0);
-					m_custom_skills_button.EnableWindow(false);
+					m_custom_skills_button.SetCheck(BST_UNCHECKED);
+					m_custom_skills_button.EnableWindow(FALSE);
 				}
 				else
-					m_custom_skills_button.EnableWindow(true);
+					m_custom_skills_button.EnableWindow();
 				init_custom_skills_button();
 				fill_skill_list();
 				update_buttons();
@@ -1172,7 +1172,7 @@ namespace
 		if (m_has_custom_level)
 		{
 			set_window_int(m_level_edit, m_hero.get_level());
-			m_custom_level_button.SetCheck(1);
+			m_custom_level_button.SetCheck(BST_CHECKED);
 		}
 		else
 		{
@@ -1183,7 +1183,7 @@ namespace
 		fill_skill_list();
 		update_buttons();
 		m_is_initialized = true;
-		return true;
+		return TRUE;
 	}
 
 	void t_skills_page::init_custom_skills_button()
@@ -1236,9 +1236,9 @@ namespace
 	{
 		int result = 0;
 
-		for (int i = 0; i < k_primary_skill_count; i++)
+		for (t_skill_type primary = k_skill_tactics; primary < k_primary_skill_count; enum_incr(primary))
 		{
-			if (m_masteries[i] != k_mastery_none)
+			if (m_masteries[primary] != k_mastery_none)
 				result++;
 		}
 		return result;
@@ -1248,27 +1248,26 @@ namespace
 	t_skills_page::t_skill_set t_skills_page::get_allowed_skills() const
 	{
 		t_skill_set result;
-		int         i;
 
 		if (get_primary_skill_count() >= k_primary_skill_limit)
 		{
-			for (i = 0; i < k_primary_skill_count; i++)
+			for (t_skill_type primary = k_skill_tactics; primary < k_primary_skill_count; enum_incr(primary))
 			{
-				if (m_masteries[i] == k_mastery_none)
+				if (m_masteries[primary] == k_mastery_none)
 					continue;
-				for (int j = k_primary_skill_count; j < k_skill_type_count; j++)
+				for (t_skill_type secondary = k_skill_offense; secondary < k_skill_type_count; enum_incr(secondary))
 				{
-					if (get_primary_skill(static_cast<t_skill_type>(j)) == i && m_masteries[j] == k_mastery_none)
-						result.set(j);
+					if (get_primary_skill(secondary) == primary && m_masteries[secondary] == k_mastery_none)
+						result.set(secondary);
 				}
 			}
 		}
 		else
 		{
-			for (i = 0; i < k_skill_type_count; i++)
+			for (t_skill_type skill = k_skill_tactics; skill < k_skill_type_count; enum_incr(skill))
 			{
-				if (m_masteries[i] == k_mastery_none)
-					result.set(i);
+				if (m_masteries[skill] == k_mastery_none)
+					result.set(skill);
 			}
 		}
 		return result;
@@ -1286,20 +1285,19 @@ namespace
 	void t_skills_page::lower_skill(t_skill_type skill, t_skill_mastery mastery)
 	{
 		m_masteries[skill] = mastery;
-		for (int i = 0; i < k_skill_type_count; i++)
+		for (t_skill_type other_skill = k_skill_tactics; other_skill < k_skill_type_count; enum_incr(other_skill))
 		{
-			if (i == skill)
+			if (other_skill == skill)
 				continue;
 
-			t_skill_type other_skill = static_cast<t_skill_type>(i);
-			int          other_mastery = m_masteries[i];
+			t_skill_mastery other_mastery = m_masteries[other_skill];
 
-			if (can_have(other_skill, static_cast<t_skill_mastery>(other_mastery)))
+			if (can_have(other_skill, other_mastery))
 				continue;
 			do
-				other_mastery--;
-			while (!can_have(other_skill, static_cast<t_skill_mastery>(other_mastery)));
-			lower_skill(other_skill, static_cast<t_skill_mastery>(other_mastery));
+				enum_decr(other_mastery);
+			while (!can_have(other_skill, other_mastery));
+			lower_skill(other_skill, other_mastery);
 		}
 	}
 
@@ -1454,18 +1452,18 @@ namespace
 		if (!menu.CreatePopupMenu())
 			return;
 
-		t_skill_type skill = get_selected_skill();
-		int          first = get_starting_mastery(skill);
+		t_skill_type    skill = get_selected_skill();
+		t_skill_mastery first = get_starting_mastery(skill);
 
-		if (first < 0)
-			first = 0;
-		for (int i = first; i < k_skill_mastery_count; i++)
+		if (first < k_mastery_basic)
+			first = k_mastery_basic;
+		for (t_skill_mastery mastery = first; mastery < k_skill_mastery_count; enum_incr(mastery))
 		{
 			UINT flags = MF_STRING;
 
-			if (i == m_masteries[skill])
+			if (mastery == m_masteries[skill])
 				flags |= MF_CHECKED;
-			if (!menu.AppendMenu(flags, k_commands[i], k_names[i]->c_str()))
+			if (!menu.AppendMenu(flags, k_commands[mastery], k_names[mastery]->c_str()))
 				return;
 		}
 		menu.TrackPopupMenu(TPM_RIGHTBUTTON, position.x, position.y, this);
@@ -1502,13 +1500,13 @@ namespace
 	{
 		if (get_primary_skill_count() < k_primary_skill_limit)
 			return true;
-		for (int i = 0; i < k_primary_skill_count; i++)
+		for (t_skill_type primary = k_skill_tactics; primary < k_primary_skill_count; enum_incr(primary))
 		{
-			if (m_masteries[i] == k_mastery_none)
+			if (m_masteries[primary] == k_mastery_none)
 				continue;
-			for (int j = k_primary_skill_count; j < k_skill_type_count; j++)
+			for (t_skill_type secondary = k_skill_offense; secondary < k_skill_type_count; enum_incr(secondary))
 			{
-				if (get_primary_skill(static_cast<t_skill_type>(j)) == i && m_masteries[j] == k_mastery_none)
+				if (get_primary_skill(secondary) == primary && m_masteries[secondary] == k_mastery_none)
 					return true;
 			}
 		}
@@ -1517,9 +1515,9 @@ namespace
 
 	bool t_skills_page::can_remove_any() const
 	{
-		for (int i = 0; i < k_skill_type_count; i++)
+		for (t_skill_type skill = k_skill_tactics; skill < k_skill_type_count; enum_incr(skill))
 		{
-			if (can_remove(static_cast<t_skill_type>(i)))
+			if (can_remove(skill))
 				return true;
 		}
 		return false;
@@ -1537,16 +1535,16 @@ namespace
 
 			if (item != LB_ERR)
 			{
-				m_edit_button.EnableWindow(true);
+				m_edit_button.EnableWindow();
 				m_remove_button.EnableWindow(can_remove(static_cast<t_skill_type>(m_skill_list.GetItemData(item))));
 			}
 		}
 		else
 		{
-			m_new_button.EnableWindow(false);
-			m_edit_button.EnableWindow(false);
-			m_remove_button.EnableWindow(false);
-			m_remove_all_button.EnableWindow(false);
+			m_new_button.EnableWindow(FALSE);
+			m_edit_button.EnableWindow(FALSE);
+			m_remove_button.EnableWindow(FALSE);
+			m_remove_all_button.EnableWindow(FALSE);
 		}
 	}
 
@@ -1558,27 +1556,25 @@ namespace
 		if (m_hero_class == k_random_hero_class)
 		{
 			insert_item(m_skill_list, k_unknown_str, k_skill_none);
-			m_skill_list.EnableWindow(false);
+			m_skill_list.EnableWindow(FALSE);
 		}
-		for (int i = 0; i < k_primary_skill_count; i++)
+		for (t_skill_type primary = k_skill_tactics; primary < k_primary_skill_count; enum_incr(primary))
 		{
-			t_skill_mastery mastery = m_masteries[i];
+			t_skill_mastery mastery = m_masteries[primary];
 
 			if (mastery == k_mastery_none)
 				continue;
 
 			std::string text;
 
-			::get_name(t_skill(static_cast<t_skill_type>(i), mastery)).swap(text);
-			insert_item(m_skill_list, text, i);
-			for (int j = k_primary_skill_count; j < k_skill_type_count; j++)
+			::get_name(t_skill(primary, mastery)).swap(text);
+			insert_item(m_skill_list, text, primary);
+			for (t_skill_type secondary = k_skill_offense; secondary < k_skill_type_count; enum_incr(secondary))
 			{
-				t_skill_type skill = static_cast<t_skill_type>(j);
-
-				if (get_primary_skill(skill) != i || m_masteries[j] == k_mastery_none)
+				if (get_primary_skill(secondary) != primary || m_masteries[secondary] == k_mastery_none)
 					continue;
-				::get_name(t_skill(skill, m_masteries[j])).swap(text);
-				insert_item(m_skill_list, "    " + text, j);
+				::get_name(t_skill(secondary, m_masteries[secondary])).swap(text);
+				insert_item(m_skill_list, "    " + text, secondary);
 			}
 		}
 		m_skill_list.EnableWindow(m_has_custom_skills);
@@ -1644,7 +1640,7 @@ namespace
 	{
 		CPropertyPage::OnInitDialog();
 		init_spell_list();
-		return true;
+		return TRUE;
 	}
 
 	t_editor_hero::t_spell_set t_spells_page::get_checked_spells()
@@ -1680,16 +1676,14 @@ namespace
 
 		t_editor_hero::t_spell_set const& spells = m_hero.get_spells();
 
-		for (int i = 0; i < k_spell_count; i++)
+		for (t_spell spell = k_spell_acid; spell < k_spell_count; enum_incr(spell))
 		{
-			t_spell spell = static_cast<t_spell>(i);
-
 			if (!spell_is(spell, k_spell_property_teachable))
 				continue;
 
-			int index = insert_item(m_spell_list, get_spell_name(spell).c_str(), i);
+			int index = insert_item(m_spell_list, get_spell_name(spell).c_str(), spell);
 
-			m_spell_list.SetCheck(index, spells.test(i));
+			m_spell_list.SetCheck(index, spells.test(spell));
 		}
 	}
 
@@ -1781,7 +1775,7 @@ namespace
 		m_speed_edit.SetLimitText(2);
 		m_speed_spin.SetRange(0, k_maximum_hero_bonus);
 		set_window_int(m_speed_edit, m_hero.get_bonus(t_editor_hero::k_bonus_speed));
-		return false;
+		return FALSE;
 	}
 
 	VA(0x00526900, 0xe3)
@@ -1920,7 +1914,7 @@ namespace
 	{
 		BOOL result = CPropertySheet::OnInitDialog();
 
-		UpdateData(false);
+		UpdateData(FALSE);
 		m_ok_button_disable_count = 0;
 		if (!m_title.empty())
 			SetTitle(m_title.c_str());
@@ -1931,14 +1925,14 @@ namespace
 	void t_hero_sheet::disable_ok_button()
 	{
 		if (m_ok_button_disable_count++ == 0)
-			m_ok_button.EnableWindow(false);
+			m_ok_button.EnableWindow(FALSE);
 	}
 
 	VA(0x005271c0, 0x14)
 	void t_hero_sheet::enable_ok_button()
 	{
 		if (--m_ok_button_disable_count == 0)
-			m_ok_button.EnableWindow(true);
+			m_ok_button.EnableWindow();
 	}
 
 	VA(0x005271e0, 0xfb)

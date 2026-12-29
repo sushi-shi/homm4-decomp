@@ -54,7 +54,8 @@ t_town_type t_editor_shrine::get_alignment() const
 	return t_town_type(get_model().get_qualified_type().minor_subtype());
 }
 
-// Retail bug: a shrine whose type has no name should get that of its model, but nobody keeps it.
+// Retail bug: if the type has no name, the shrine fetches the model name
+// and discards it. The substitutions still use the empty string.
 VA(0x005b3e00, 0x2d5)
 std::string t_editor_shrine::get_name() const
 {
@@ -73,9 +74,8 @@ std::string t_editor_shrine::get_name() const
 	return name;
 }
 
-// The spells came with version 1, and more of them with version 2.
-//
-// Retail bug: nobody looks whether the spells could be read or written.
+// Version 1 stores the original spell set. Version 2 prefixes the set with its
+// own version. A short set throws t_streambuf_read_failure or t_streambuf_write_failure.
 VA(0x005b40e0, 0xec)
 bool t_editor_shrine::read(std::streambuf& stream)
 {
@@ -172,8 +172,7 @@ void t_editor_random_shrine::import_text(std::istream& stream)
 	}
 }
 
-// The spells came with version 1, more of them with version 2 and the link with version 3. Nobody
-// looks whether the spells could be read.
+// The random shrine uses the same two spell formats. Version 3 adds the link.
 VA(0x005b47a0, 0x243)
 bool t_editor_random_shrine::read(std::streambuf& stream)
 {

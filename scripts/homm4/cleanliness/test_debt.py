@@ -69,6 +69,23 @@ class EditorDebt(unittest.TestCase):
         self.assertEqual(list(found), [str(self.cpp)])
         self.assertEqual(defaults.without(self.cpp.read_text(), found[str(self.cpp)]), '#include "page.h"\nvoid f() { draw(3); }\n')
 
+    def test_only_the_synthetic_message_map_owner_has_no_class_or_size(self):
+        self.cpp.write_text(scan.clang.message_maps("""
+struct AFX_MSGMAP_ENTRY {};
+struct page { static const AFX_MSGMAP_ENTRY _messageEntries[]; };
+#define BEGIN_MESSAGE_MAP(theClass, baseClass)
+BEGIN_MESSAGE_MAP(page, parent)
+struct metadata { struct _MessageMapOwner { int flags; }; };
+"""))
+        with patch.object(scan.clang, "arguments", return_value=["-std=c++98"]):
+            facts = scan.facts("page")
+        self.assertEqual(facts["errors"], [])
+        for kind in "class", "size":
+            names = {name for record, name, *_ in facts["records"] if record == kind}
+            self.assertIn("page", names)
+            self.assertIn("metadata::_MessageMapOwner", names)
+            self.assertNotIn("page::_MessageMapOwner", names)
+
     def test_missing_and_changed_reviews_are_unread(self):
         relative = "src/campaign_editor/page.cpp"
         with redirect_stdout(io.StringIO()) as output:

@@ -106,7 +106,8 @@ void t_editor_linked_object::import_text(std::istream& stream)
 	}
 }
 
-// Retail bug: nobody looks whether the link itself could be read.
+// Retail bug: a short link keyword leaves the previous link type in place.
+// The town name is read or cleared according to that type even when read_link fails.
 VA(0x0057ded0, 0x151)
 bool t_editor_linked_object::read(std::streambuf& stream)
 {

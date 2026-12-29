@@ -14,6 +14,7 @@
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+#include "school_subtype.h"
 #include "select_skill_from_set.h"
 #include "seminary_window.h"
 #include "simple_dialog.h"
@@ -28,8 +29,6 @@
 namespace
 {
 	int const k_price = 2000;
-	int const k_magic_university_subtype = 0;
-	int const k_war_college_subtype = 1;
 	int const k_map_version = 1;
 	int const k_version = 2;
 

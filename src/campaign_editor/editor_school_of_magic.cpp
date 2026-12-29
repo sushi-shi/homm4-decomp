@@ -4,6 +4,7 @@
 
 #include "editor_adv_object_type_factory.h"
 #include "editor_adv_object_visitor.h"
+#include "school_subtype.h"
 #include "streambuf_operators.h"
 
 // Evidence: LINK folded the equal functions of the eight classes into one each; those without an
@@ -12,19 +13,34 @@ namespace
 {
 	int const k_version = 1;
 
-	t_editor_adv_object_type_registration<t_editor_magic_university> const k_magic_university_registration(k_adv_object_school, 0);
-	t_editor_adv_object_type_registration<t_editor_war_college> const k_war_college_registration(k_adv_object_school, 1);
-	t_editor_adv_object_type_registration<t_editor_school_of_magic> const k_school_of_magic_registration(k_adv_object_school, 2);
-	t_editor_adv_object_type_registration<t_editor_school_of_war> const k_school_of_war_registration(k_adv_object_school, 3);
-	t_editor_adv_object_type_registration<t_editor_library> const k_library_registration(k_adv_object_school, 4);
-	t_editor_adv_object_type_registration<t_editor_war_institute> const k_war_institute_registration(k_adv_object_school, 5);
-	t_editor_adv_object_type_registration<t_editor_witchs_hut> const k_witchs_hut_registration(k_adv_object_school, 6);
-	t_editor_adv_object_type_registration<t_editor_beastmasters_hut> const k_beastmasters_hut_registration(k_adv_object_school, 7);
+	// The university and college offer four secondary skills. The two schools teach
+	// two primary skills. A hut teaches one.
+	int const k_university_skill_count = 4;
+	int const k_school_skill_count = 2;
+	int const k_hut_skill_count = 1;
+
+	t_editor_adv_object_type_registration<t_editor_magic_university> const k_magic_university_registration(
+		k_adv_object_school, k_magic_university_subtype);
+	t_editor_adv_object_type_registration<t_editor_war_college> const k_war_college_registration(
+		k_adv_object_school, k_war_college_subtype);
+	t_editor_adv_object_type_registration<t_editor_school_of_magic> const k_school_of_magic_registration(
+		k_adv_object_school, k_school_of_magic_subtype);
+	t_editor_adv_object_type_registration<t_editor_school_of_war> const k_school_of_war_registration(
+		k_adv_object_school, k_school_of_war_subtype);
+	t_editor_adv_object_type_registration<t_editor_library> const k_library_registration(
+		k_adv_object_school, k_library_subtype);
+	t_editor_adv_object_type_registration<t_editor_war_institute> const k_war_institute_registration(
+		k_adv_object_school, k_war_institute_subtype);
+	t_editor_adv_object_type_registration<t_editor_witchs_hut> const k_witchs_hut_registration(
+		k_adv_object_school, k_witch_hut_subtype);
+	t_editor_adv_object_type_registration<t_editor_beastmasters_hut> const k_beastmasters_hut_registration(
+		k_adv_object_school, k_beastmaster_hut_subtype);
 }
 
-// The skills came with version 1.
+// Version 1 added the allowed and preferred skill sets.
 //
-// Retail bug: nobody looks whether the skills could be read or written.
+// Retail bug: an unsupported skill set version returns false without consuming
+// the set. The school continues reading as if both sets were valid.
 VA(0x00595b50, 0xc8)
 bool t_editor_school_base::read(std::streambuf& stream)
 {
@@ -87,12 +103,12 @@ std::auto_ptr<t_abstract_adv_object> t_editor_magic_university::clone() const
 
 int t_editor_magic_university::get_maximum_preferred_skills() const
 {
-	return 4;
+	return k_university_skill_count;
 }
 
 int t_editor_magic_university::get_minimum_allowed_skills() const
 {
-	return 4;
+	return k_university_skill_count;
 }
 
 VA(0x00595e70, 0xe)
@@ -123,13 +139,13 @@ std::auto_ptr<t_abstract_adv_object> t_editor_war_college::clone() const
 
 int t_editor_war_college::get_maximum_preferred_skills() const
 {
-	return 4;
+	return k_university_skill_count;
 }
 
 VA(0x00596020, 0x6)
 int t_editor_war_college::get_minimum_allowed_skills() const
 {
-	return 4;
+	return k_university_skill_count;
 }
 
 VA(0x00596030, 0xe)
@@ -160,12 +176,12 @@ std::auto_ptr<t_abstract_adv_object> t_editor_school_of_magic::clone() const
 
 int t_editor_school_of_magic::get_maximum_preferred_skills() const
 {
-	return 2;
+	return k_school_skill_count;
 }
 
 int t_editor_school_of_magic::get_minimum_allowed_skills() const
 {
-	return 2;
+	return k_school_skill_count;
 }
 
 t_skill_set const& t_editor_school_of_magic::get_default_available_skill_set() const
@@ -195,12 +211,12 @@ std::auto_ptr<t_abstract_adv_object> t_editor_school_of_war::clone() const
 
 int t_editor_school_of_war::get_maximum_preferred_skills() const
 {
-	return 2;
+	return k_school_skill_count;
 }
 
 int t_editor_school_of_war::get_minimum_allowed_skills() const
 {
-	return 2;
+	return k_school_skill_count;
 }
 
 t_skill_set const& t_editor_school_of_war::get_default_available_skill_set() const
@@ -303,12 +319,12 @@ std::auto_ptr<t_abstract_adv_object> t_editor_witchs_hut::clone() const
 
 int t_editor_witchs_hut::get_maximum_preferred_skills() const
 {
-	return 1;
+	return k_hut_skill_count;
 }
 
 int t_editor_witchs_hut::get_minimum_allowed_skills() const
 {
-	return 1;
+	return k_hut_skill_count;
 }
 
 VA(0x00596880, 0xe)
@@ -339,12 +355,12 @@ std::auto_ptr<t_abstract_adv_object> t_editor_beastmasters_hut::clone() const
 
 int t_editor_beastmasters_hut::get_maximum_preferred_skills() const
 {
-	return 1;
+	return k_hut_skill_count;
 }
 
 int t_editor_beastmasters_hut::get_minimum_allowed_skills() const
 {
-	return 1;
+	return k_hut_skill_count;
 }
 
 VA(0x00596a30, 0xe)

@@ -76,7 +76,6 @@ namespace
 	int const k_reward_artifact_value[k_reward_artifact_type_count] = {
 		250, 450, 500, 500, 500, 800, 900, 1500, 1600, 2000, 2500, 3000, 4000, 5000, 8000,
 	};
-	int const k_growth_scale = 256; // the table gives the growth in creatures
 
 	enum
 	{
@@ -102,7 +101,7 @@ namespace
 	{
 		std::vector<t_creature_type> creatures;
 		std::vector<int>             counts;
-		std::vector<int>             growth;
+		std::vector<int>             growth; // in a day; k_creature_unit is one creature
 		// The shares of the materials and of the artifacts in the reward of the start
 		// and in what comes to it.
 		t_material_array start_materials;
@@ -168,7 +167,7 @@ namespace
 
 				double growth = atof(cells[k_column_creatures + i * k_columns_of_creature + 1].c_str());
 
-				number = growth * k_growth_scale;
+				number = growth * k_creature_unit;
 				traits.growth.push_back(number);
 			}
 			for (i = 0; i < k_material_count; i++)

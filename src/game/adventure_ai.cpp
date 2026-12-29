@@ -1,7 +1,7 @@
 #include "precompiled.h"
 
-#include "adventure_ai.h"
-
+// Evidence: the headers of the library stand in front of the own header. So the exact link has to
+// move four parts of the object, and nine with the own header first.
 #include <algorithm>
 #include <bitset>
 #include <functional>
@@ -12,6 +12,7 @@
 // after it.
 #include <strstream>
 
+#include "adventure_ai.h"
 #include "adv_dwelling.h"
 #include "adv_shipyard.h"
 #include "adventure_frame.h"
@@ -538,29 +539,23 @@ static bool const k_shows_computer_turns = false;
 
 // FLAGGED FOR CLEANUP (accepted for 100%): what the two blocks under k_shows_computer_turns call.
 // That the blocks are there, how many calls they have and what the calls look like is proven; which
-// functions they call is not.
+// functions they call is not. docs/cleanup/levers.md has all that is known.
 //
-// Evidence: the debug build tests a constant that is false behind each flush of the log and keeps
-// the code: four calls behind the first and one behind the second. In front of the calls stand 7,
-// 12, 8, 40 and 7 bytes. So the first and the fifth are a function of an object near at hand with
-// one local variable as argument, and of all functions of 2002 that take one number or pointer and
-// that frame and progress_bar have, only set_team_view makes sense at both places. The second has
-// no arguments and belongs to m_map or another member; the third gets a small constant and belongs
-// to what the second returned. The three and the fifth stand here so that all of them lie where
-// they do there, and the window is the one new local variable that the places in front ask for. By
-// the bytes the argument is `color`, although the function takes a team.
+// Evidence: behind each flush of the log the debug build tests a constant that is false and keeps
+// the code, four calls behind the first and one behind the second. In front of the calls stand 7,
+// 12, 8, 40 and 7 bytes. Ours have the places of the first, second, third and fifth, and the window
+// is the new local that the places in front ask for. The fourth is left out: no function is known,
+// and with it the block is too dear in Complete.
 //
-// Evidence: the fourth call is left out. Its 40 bytes fit a virtual function of m_map, one of
-// Windows or one with several arguments, and with a fourth call the function is too dear in
-// Complete, which lacks 62 to 74 tuples without the blocks, with both compilers. So Complete's
-// block probably has less in it than the debug build's.
+// Evidence: the first and the fifth take one local variable. Of the functions of 2002 that frame
+// and progress_bar have, only set_team_view makes sense at both places. The local that fits is
+// `color`, although the function takes a team.
 //
-// Evidence: the marks of do_turn and start_turn lie 71 lines apart in the original, 19 more than
-// without the blocks. They are as old as version 1.0: there, in 1.x and in 2.2 the marks lie 68
+// Evidence: the blocks are as old as version 1.0, where the marks of do_turn and start_turn lie 68
 // lines apart, and Complete has three lines more in front of the first return. The Mac version has
 // nothing at these places. No object with a destructor is built there, for the exception table has
-// no state without an action. Functions that are empty in the release are out: beside five copies
-// of them no cost from 0 to 48 tuples gives the calls of the original.
+// no state without an action, and functions that are empty in the release are out: beside five
+// copies of them no cost gives the calls of the original.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {

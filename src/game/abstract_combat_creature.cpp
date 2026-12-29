@@ -64,10 +64,10 @@ void t_abstract_combat_creature::add_immunity(t_artifact_spell_immunity const& i
 {
 	t_immunity_map::iterator other;
 
-	other = m_immunities.find(immunity.spell);
-	if (other != m_immunities.end())
+	other = m_spell_immunities.find(immunity.spell);
+	if (other != m_spell_immunities.end())
 		return;
-	m_immunities[immunity.spell] = immunity;
+	m_spell_immunities[immunity.spell] = immunity;
 }
 
 VA(0x0040c780, 0x14)
@@ -345,8 +345,8 @@ bool t_abstract_combat_creature::has_artifact_immunity(t_spell spell, std::strin
 {
 	t_immunity_map::const_iterator immunity;
 
-	immunity = m_immunities.find(spell);
-	if (immunity == m_immunities.end())
+	immunity = m_spell_immunities.find(spell);
+	if (immunity == m_spell_immunities.end())
 		immunity = m_influence_immunities.find(spell);
 	if (immunity == m_influence_immunities.end())
 		return false;
@@ -522,7 +522,7 @@ bool t_abstract_combat_creature::read(std::streambuf& stream)
 	m_original_place = get<signed char>(stream);
 	m_permanent_deaths = get<unsigned long>(stream);
 	m_shots = get<unsigned short>(stream);
-	if (!read_immunity_map(stream, m_immunities))
+	if (!read_immunity_map(stream, m_spell_immunities))
 		return false;
 	m_spell_points = get<unsigned long>(stream);
 	::read(stream, m_spell_effects, sizeof(m_spell_effects));
@@ -548,10 +548,10 @@ bool t_abstract_combat_creature::write(std::streambuf& stream) const
 	put<signed char>(stream, m_original_place);
 	put<unsigned long>(stream, m_permanent_deaths);
 	put<unsigned short>(stream, m_shots);
-	if (!write_immunity_map(stream, m_immunities))
+	if (!write_immunity_map(stream, m_spell_immunities))
 		return false;
 	put<unsigned long>(stream, m_spell_points);
 	::write(stream, m_spell_effects, sizeof(m_spell_effects));
 	put<unsigned long>(stream, m_wounds);
-	return write_immunity_map(stream, m_immunities);
+	return write_immunity_map(stream, m_spell_immunities);
 }

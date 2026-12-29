@@ -28,7 +28,6 @@
 #include "expansion_version_visitor.h"
 #include "footprint.h"
 #include "idle_processor.h"
-#include "installed_expansion.h"
 #include "isometric_map.h"
 #include "main_frame.h"
 #include "map_renderer.h"
@@ -797,7 +796,7 @@ namespace
 
 		try
 		{
-			result->object = read_editor_adv_object(stream, k_adv_object_source_drag, 3);
+			result->object = read_editor_adv_object(stream, k_adv_object_source_drag, k_adv_object_version);
 			if (result->object.get() == NULL)
 				throw t_streambuf_read_failure();
 
@@ -3905,13 +3904,13 @@ void t_map_window::OnEditCopy()
 
 void t_map_window::OnUpdateEditCut(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(get_installed_expansion() >= 2 && m_impl->m_selected_object_id != -1);
+	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selected_object_id != -1);
 }
 
 VA(0x005ee3e0, 0x37)
 void t_map_window::OnUpdateEditCopy(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(get_installed_expansion() >= 2 && m_impl->m_selected_object_id != -1);
+	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selected_object_id != -1);
 }
 
 VA(0x005ee420, 0x2b)

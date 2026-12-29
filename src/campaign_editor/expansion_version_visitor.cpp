@@ -15,6 +15,7 @@
 #include "editor_creature_dwelling.h"
 #include "editor_creature_stack.h"
 #include "editor_hero.h"
+#include "expansion_version.h"
 #include "hero_portrait.h"
 #include "installed_expansion.h"
 
@@ -76,7 +77,7 @@ VA(0x005bfe70, 0x1e)
 bool t_expansion_version_visitor::visit(t_editor_conservatory const& object)
 {
 	if (m_is_supported)
-		m_is_supported = get_installed_expansion() >= 1;
+		m_is_supported = get_installed_expansion() >= k_gathering_storm;
 	return false;
 }
 
@@ -84,7 +85,7 @@ bool t_expansion_version_visitor::visit(t_editor_conservatory const& object)
 bool t_expansion_version_visitor::visit(t_editor_coliseum const& object)
 {
 	if (m_is_supported)
-		m_is_supported = get_installed_expansion() >= 1;
+		m_is_supported = get_installed_expansion() >= k_gathering_storm;
 	return false;
 }
 
@@ -119,14 +120,15 @@ VA(0x005bff30, 0x1e)
 bool t_expansion_version_visitor::visit(t_editor_random_conservatory const& object)
 {
 	if (m_is_supported)
-		m_is_supported = get_installed_expansion() >= 2;
+		m_is_supported = get_installed_expansion() >= k_winds_of_war;
 	return false;
 }
 
 VA(0x005bff50, 0x38)
 bool t_expansion_version_visitor::visit(t_editor_creature_dwelling const& object)
 {
-	if (m_is_supported && get_installed_expansion() < 2 && get_traits(object.get_creature_type()).expansion > 0)
+	if (m_is_supported && get_installed_expansion() < k_winds_of_war
+	    && get_traits(object.get_creature_type()).expansion > k_original_game)
 		m_is_supported = false;
 	return false;
 }

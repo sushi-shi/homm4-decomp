@@ -2,11 +2,11 @@
 
 #include "obstacle_paint_brush_list.h"
 
+#include "editor_adv_object_io.h"
 #include "streambuf_operators.h"
 
 namespace
 {
-	int const            k_object_version = 3;
 	unsigned short const k_version = 0;
 }
 
@@ -70,7 +70,7 @@ bool t_obstacle_paint_brush_list::write(std::streambuf& stream) const
 	put<unsigned short>(stream, t_obstacle_paint_brush::get_version());
 	put<unsigned short>(stream, t_obstacle_paint_brush_layer::get_version());
 	put<unsigned short>(stream, t_obstacle_paint_brush_layer_entry::get_version());
-	put<int>(stream, k_object_version);
+	put<int>(stream, k_adv_object_version);
 	put<int>(stream, m_brushes.size());
 	for (t_brush_list::const_iterator brush = m_brushes.begin(); brush != m_brushes.end(); ++brush)
 	{

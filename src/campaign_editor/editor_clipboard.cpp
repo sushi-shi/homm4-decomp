@@ -9,14 +9,11 @@
 #include "editor_adv_object.h"
 #include "editor_adv_object_io.h"
 #include "expansion_version_visitor.h"
-#include "installed_expansion.h"
 #include "mfc_file_buffer.h"
 #include "streambuf_operators.h"
 
 namespace
 {
-	int const k_version = 3;
-
 	class t_clipboard_closer
 	{
 	public:
@@ -27,8 +24,10 @@ namespace
 		}
 	};
 
-	// Retail bug: the reference is to the parameter of the constructor. It goes well because both
-	// are inline.
+	// Retail bug: the reference outlives the handle passed by value to the constructor.
+	//
+	// Evidence: at 0x571e00+0xed the guard keeps the address of a copy at [ebp-0x2c].
+	// Its cleanup at 0x5720b0 reads the handle through that address.
 	class t_global_unlocker
 	{
 	public:
@@ -47,12 +46,10 @@ namespace
 	};
 }
 
-// Evidence: the compiler gives t_clipboard_closer, which has no members, a place on the stack that
-// depends on the names of the local variables. Ours are chosen so that it is the original's.
 VA(0x00571c70, 0x176)
 bool copy_to_clipboard(CWnd& window, t_editor_adv_object const& object, unsigned int format)
 {
-	if (get_installed_expansion() < 2)
+	if (!supports_object_clipboard())
 		return false;
 
 	try
@@ -68,7 +65,7 @@ bool copy_to_clipboard(CWnd& window, t_editor_adv_object const& object, unsigned
 		CSharedFile       shared_file;
 		t_mfc_file_buffer stream(shared_file);
 
-		put<int>(stream, k_version);
+		put<int>(stream, k_adv_object_version);
 		if (!write_editor_adv_object(stream, object))
 			return false;
 		if (stream.pubsync() == -1)
@@ -90,7 +87,7 @@ bool copy_to_clipboard(CWnd& window, t_editor_adv_object const& object, unsigned
 VA(0x00571e00, 0x2a5)
 std::auto_ptr<t_editor_adv_object> paste_from_clipboard(CWnd& window, t_adv_object_source source, unsigned int format)
 {
-	if (get_installed_expansion() < 2)
+	if (!supports_object_clipboard())
 		return std::auto_ptr<t_editor_adv_object>(NULL);
 
 	try

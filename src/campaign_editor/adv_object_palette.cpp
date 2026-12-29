@@ -15,8 +15,8 @@
 
 namespace
 {
-	int const k_object_version = 3;
-	int const k_version = 3;
+	int const           k_version = 3;
+	unsigned long const k_object_load_delay = 20; // milliseconds between objects
 
 	typedef t_vector_set<t_adv_object_palette_viewer*> t_viewer_set;
 
@@ -170,7 +170,7 @@ inline t_adv_object_palette::t_object_node::t_object_node()
 
 inline t_adv_object_palette::t_object_node::t_object_node(std::auto_ptr<t_editor_adv_object> object)
 	: m_is_old(false),
-	  m_version(k_object_version),
+	  m_version(k_adv_object_version),
 	  m_object(object),
 	  m_next(this),
 	  m_previous(this)
@@ -219,7 +219,7 @@ void t_adv_object_palette::t_object_node::load()
 }
 
 inline t_adv_object_loader::t_adv_object_loader()
-	: t_idle_processor(1, 20),
+	: t_idle_processor(1, k_object_load_delay),
 	  m_is_suspended(true)
 {
 }
@@ -468,6 +468,9 @@ t_adv_object_palette::t_impl::replace(int index, std::auto_ptr<t_editor_adv_obje
 }
 
 // An object that nobody has asked for yet keeps its text, unless the text is of an older version.
+//
+// Retail bug: loading an old object here clears its text but leaves it in the loader's ring.
+// When the loader gets to it, it reads the empty text and discards the object.
 VA(0x004278a0, 0x2df)
 bool t_adv_object_palette::t_impl::write(std::streambuf& stream) const
 {
@@ -593,6 +596,7 @@ bool t_adv_object_palette::write(std::streambuf& stream) const
 	return m_impl->write(stream);
 }
 
+// Retail bug: a failed load leaves no object for the reference below.
 VA(0x004281f0, 0x2c)
 t_editor_adv_object& t_adv_object_palette::t_object_node::get_object()
 {

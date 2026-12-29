@@ -35,7 +35,6 @@ namespace
 std::string const k_brush_file_extension = "h4b";
 
 // A file with one brush.
-int const            k_object_version = 3;
 char const           k_brush_file_signature[] = "H4BRUSH";
 unsigned short const k_brush_file_version = 0;
 
@@ -286,7 +285,7 @@ void t_obstacle_brush_customize_page::on_export_brush_clicked()
 		put<unsigned short>(filter, t_obstacle_paint_brush::get_version());
 		put<unsigned short>(filter, t_obstacle_paint_brush_layer::get_version());
 		put<unsigned short>(filter, t_obstacle_paint_brush_layer_entry::get_version());
-		put<int>(filter, k_object_version);
+		put<int>(filter, k_adv_object_version);
 		if (!brush.write(filter))
 			throw t_streambuf_write_failure();
 	}

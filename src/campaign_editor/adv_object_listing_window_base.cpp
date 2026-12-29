@@ -21,7 +21,6 @@
 #include "editor_script_expression.h"
 #include "editor_script_variable_enumerator.h"
 #include "editor_scriptable_object.h"
-#include "installed_expansion.h"
 #include "mfc_dc_state.h"
 #include "mfc_dib_section.h"
 #include "mfc_file_buffer.h"
@@ -35,9 +34,6 @@ extern t_screen_point const k_adv_object_thumbnail_size(60, 60);
 
 namespace
 {
-
-// The version of write_editor_adv_object.
-int const k_adv_object_version = 3;
 
 // While an object is held over the first or the last row, in milliseconds.
 int const k_scroll_delay = 333;
@@ -1444,7 +1440,7 @@ t_editor_adv_object const* t_adv_object_listing_window_base::get_selected_object
 VA(0x00421510, 0x49)
 void t_adv_object_listing_window_base::OnEditCut()
 {
-	if (get_installed_expansion() < 2)
+	if (!supports_object_clipboard())
 		return;
 
 	t_impl& impl = *m_impl;
@@ -1458,13 +1454,13 @@ void t_adv_object_listing_window_base::OnEditCut()
 VA(0x00421560, 0x37)
 void t_adv_object_listing_window_base::OnUpdateEditCut(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(get_installed_expansion() >= 2 && m_impl->m_selection != -1);
+	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != -1);
 }
 
 VA(0x004215a0, 0x35)
 void t_adv_object_listing_window_base::OnEditCopy()
 {
-	if (get_installed_expansion() < 2)
+	if (!supports_object_clipboard())
 		return;
 
 	t_impl& impl = *m_impl;
@@ -1476,13 +1472,13 @@ void t_adv_object_listing_window_base::OnEditCopy()
 
 void t_adv_object_listing_window_base::OnUpdateEditCopy(CCmdUI* pCmdUI)
 {
-	pCmdUI->Enable(get_installed_expansion() >= 2 && m_impl->m_selection != -1);
+	pCmdUI->Enable(supports_object_clipboard() && m_impl->m_selection != -1);
 }
 
 VA(0x004215e0, 0x228)
 void t_adv_object_listing_window_base::OnEditPaste()
 {
-	if (get_installed_expansion() < 2)
+	if (!supports_object_clipboard())
 		return;
 
 	std::auto_ptr<t_editor_adv_object> object

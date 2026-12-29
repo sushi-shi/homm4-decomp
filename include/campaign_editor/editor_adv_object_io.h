@@ -15,11 +15,12 @@
 
 class t_editor_adv_object;
 
+// The object format written by write_editor_adv_object. Maps and palettes have their own versions.
+int const k_adv_object_version = 3;
+
 // The type that a model has now, and the one that an object with that model was stored under. The
 // set has those that the user wants to change without another question.
-typedef std::pair<t_qualified_adv_object_type, t_qualified_adv_object_type> t_adv_object_type_change;
-
-class t_adv_object_type_change_set : public std::set<t_adv_object_type_change>
+class t_adv_object_type_change_set : public std::set<std::pair<t_qualified_adv_object_type, t_qualified_adv_object_type> >
 {
 };
 

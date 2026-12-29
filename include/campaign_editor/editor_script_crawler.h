@@ -2,7 +2,7 @@
 // expression, it goes on to these. A derived class does something with what it is looking for.
 //
 // Evidence: the class is in the type information with its three bases, and its tables show which
-// kinds it has functions for. The names of the crawl overloads are ours. Each is expanded in its callers.
+// kinds it visits. The crawl overloads are expanded in their callers. Their names are ours.
 #ifndef EDITOR_SCRIPT_CRAWLER_H
 #define EDITOR_SCRIPT_CRAWLER_H
 

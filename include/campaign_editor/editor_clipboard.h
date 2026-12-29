@@ -8,9 +8,16 @@
 #include <memory>
 
 #include "bad_type_dialog.h"
+#include "expansion_version.h"
+#include "installed_expansion.h"
 
 class CWnd;
 class t_editor_adv_object;
+
+inline bool supports_object_clipboard()
+{
+	return get_installed_expansion() >= k_winds_of_war;
+}
 
 bool copy_to_clipboard(CWnd& window, t_editor_adv_object const& object, unsigned int format);
 

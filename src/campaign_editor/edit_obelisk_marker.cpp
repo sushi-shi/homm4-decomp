@@ -67,6 +67,8 @@ void t_marker_properties_dialog::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDOK, m_ok_button);
 }
 
+// Evidence: testing the range as in on_radius_change before choosing a bound puts
+// the negative case after the return. A single if / else if puts it first.
 VA(0x005282d0, 0x48)
 void t_marker_properties_dialog::OnOK()
 {
@@ -74,10 +76,14 @@ void t_marker_properties_dialog::OnOK()
 
 	int radius = atol(m_radius_text);
 
-	if (radius < 0)
-		radius = 0;
-	else if (radius > USHRT_MAX)
-		radius = USHRT_MAX;
+	if (radius < 0 || radius > USHRT_MAX)
+	{
+		if (radius < 0)
+			radius = 0;
+		else
+			radius = USHRT_MAX;
+	}
+
 	if (radius != m_object.get_radius())
 		m_changed = true;
 	m_object.set_radius(radius);

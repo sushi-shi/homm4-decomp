@@ -7,12 +7,14 @@
 
 #include <vector>
 
+#include "building_traits.h"
 #include "creature_type.h"
 #include "editor_artifact.h"
 #include "editor_hero_attribute.h"
 #include "editor_material_range.h"
 #include "editor_script_action_subtypes.h"
 #include "material.h"
+#include "random_town_building_traits.h"
 #include "shared_ptr.h"
 #include "skill.h"
 #include "spell.h"
@@ -92,11 +94,6 @@ protected:
 private:
 	t_script_player_target m_target;
 }; // SIZE(t_editor_script_player_action_base, 0x4)
-
-inline bool operator==(t_editor_script_player_action_base const& left, t_editor_script_player_action_base const& right)
-{
-	return left.get_target() == right.get_target();
-}
 
 template <>
 struct t_editor_script_action_class<k_script_clear_loss_condition_text>
@@ -372,12 +369,18 @@ class t_editor_script_adjust_cur_spell_points_base
 	: public t_editor_script_adjustment_action_base<t_script_hero_target, unsigned short>
 {
 public:
+	enum
+	{
+		k_maximum_adjustment = 99
+	};
+
 	t_editor_script_adjust_cur_spell_points_base(t_script_hero_target target, int adjustment)
 		: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned short>(target, adjustment)
 	{
 	}
 	t_editor_script_adjust_cur_spell_points_base(std::streambuf& stream, int version)
-		: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned short>(stream, version, 1, 99)
+		: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned short>(
+		      stream, version, 1, k_maximum_adjustment)
 	{
 	}
 }; // SIZE(t_editor_script_adjust_cur_spell_points_base, 0x8)
@@ -424,12 +427,18 @@ class t_editor_script_adjust_luck_or_morale_base
 	: public t_editor_script_adjustment_action_base<t_script_stack_target, unsigned char>
 {
 public:
+	enum
+	{
+		k_maximum_adjustment = 20
+	};
+
 	t_editor_script_adjust_luck_or_morale_base(t_script_stack_target target, int adjustment)
 		: t_editor_script_adjustment_action_base<t_script_stack_target, unsigned char>(target, adjustment)
 	{
 	}
 	t_editor_script_adjust_luck_or_morale_base(std::streambuf& stream, int version)
-		: t_editor_script_adjustment_action_base<t_script_stack_target, unsigned char>(stream, version, 1, 20)
+		: t_editor_script_adjustment_action_base<t_script_stack_target, unsigned char>(
+		      stream, version, 1, k_maximum_adjustment)
 	{
 	}
 }; // SIZE(t_editor_script_adjust_luck_or_morale_base, 0x8)
@@ -501,12 +510,18 @@ class t_editor_script_increase_cur_movement : public t_editor_script_action_subt
                                               public t_editor_script_adjustment_action_base<t_script_army_target, unsigned char>
 {
 public:
+	enum
+	{
+		k_maximum_adjustment = 50
+	};
+
 	t_editor_script_increase_cur_movement(t_script_army_target target, int adjustment)
 		: t_editor_script_adjustment_action_base<t_script_army_target, unsigned char>(target, adjustment)
 	{
 	}
 	t_editor_script_increase_cur_movement(std::streambuf& stream, int version)
-		: t_editor_script_adjustment_action_base<t_script_army_target, unsigned char>(stream, version, 1, 50)
+		: t_editor_script_adjustment_action_base<t_script_army_target, unsigned char>(
+		      stream, version, 1, k_maximum_adjustment)
 	{
 	}
 
@@ -530,12 +545,18 @@ class t_editor_script_increase_experience : public t_editor_script_action_subtyp
                                             public t_editor_script_adjustment_action_base<t_script_hero_target, unsigned long>
 {
 public:
+	enum
+	{
+		k_maximum_adjustment = 9999999
+	};
+
 	t_editor_script_increase_experience(t_script_hero_target target, int adjustment)
 		: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned long>(target, adjustment)
 	{
 	}
 	t_editor_script_increase_experience(std::streambuf& stream, int version)
-		: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned long>(stream, version, 1, 9999999)
+		: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned long>(
+		      stream, version, 1, k_maximum_adjustment)
 	{
 	}
 
@@ -559,12 +580,18 @@ class t_editor_script_increase_experience_level : public t_editor_script_action_
                                                   public t_editor_script_adjustment_action_base<t_script_hero_target, unsigned char>
 {
 public:
+	enum
+	{
+		k_maximum_adjustment = 70
+	};
+
 	t_editor_script_increase_experience_level(t_script_hero_target target, int adjustment)
 		: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned char>(target, adjustment)
 	{
 	}
 	t_editor_script_increase_experience_level(std::streambuf& stream, int version)
-		: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned char>(stream, version, 1, 70)
+		: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned char>(
+		      stream, version, 1, k_maximum_adjustment)
 	{
 	}
 
@@ -579,6 +606,11 @@ class t_editor_script_adjust_hero_attribute_base
 	: public t_editor_script_adjustment_action_base<t_script_hero_target, unsigned short>
 {
 public:
+	enum
+	{
+		k_maximum_adjustment = 99
+	};
+
 	t_editor_script_adjust_hero_attribute_base(t_script_hero_target target, int adjustment, bool is_permanent)
 		: t_editor_script_adjustment_action_base<t_script_hero_target, unsigned short>(target, adjustment),
 		  m_is_permanent(is_permanent)
@@ -687,7 +719,7 @@ public:
 	{
 	}
 	t_editor_script_adjust_hero_attribute(std::streambuf& stream, int version)
-		: t_editor_script_adjust_hero_attribute_base(stream, version, 99)
+		: t_editor_script_adjust_hero_attribute_base(stream, version, k_maximum_adjustment)
 	{
 	}
 
@@ -986,9 +1018,25 @@ inline bool operator==(t_editor_script_trigger_event const& left, t_editor_scrip
 	return left.get_event_name() == right.get_event_name();
 }
 
+// The script describes a building by the same name as the dialog offers it.
+inline std::string const& get_building_name(t_town_type town, t_town_building building)
+{
+	if (town != k_town_none)
+		return get_traits(town, building).name;
+	return get_random_town_building_name(building);
+}
+
 class t_editor_script_adjust_population_base
 {
 public:
+	enum
+	{
+		// The map stores the dwelling number from zero through seven.
+		k_dwelling_count = k_building_dwelling_8 - k_building_dwelling_1 + 1,
+		k_maximum_adjustment = 9999,
+		k_digit_count = 4
+	};
+
 	t_editor_script_adjust_population_base(int dwelling_number, int adjustment)
 		: m_dwelling_number(dwelling_number), m_adjustment(adjustment)
 	{
@@ -1060,6 +1108,12 @@ protected:
 class t_editor_script_creature_action_base
 {
 public:
+	enum
+	{
+		k_maximum_quantity = 9999,
+		k_digit_count = 4
+	};
+
 	t_editor_script_creature_action_base(t_script_army_target target, t_creature_type creature_type, int quantity)
 		: m_target(target), m_creature_type(creature_type), m_quantity(quantity)
 	{

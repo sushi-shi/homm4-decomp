@@ -135,6 +135,8 @@ void t_obstacle_brush_customize_page::OnOK()
 	}
 }
 
+// Evidence: the filter is gone before the page counts as changed. A function that reads the
+// brushes gets other calls.
 VA(0x006021b0, 0x32d)
 void t_obstacle_brush_customize_page::on_reset_button_clicked()
 {

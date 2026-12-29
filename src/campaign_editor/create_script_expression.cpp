@@ -694,7 +694,7 @@ namespace
 	t_targeted_expression_dialog<t_expression, t_target>::t_targeted_expression_dialog(t_script_context script_context)
 		: m_script_context(script_context), m_target(static_cast<t_target>(0))
 	{
-		while (!is_valid(m_script_context, get_target()))
+		while (is_valid(m_script_context, m_target) == false)
 			enum_incr(m_target);
 	}
 

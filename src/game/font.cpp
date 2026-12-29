@@ -84,20 +84,20 @@ bool t_font_bitmap::read(std::streambuf& stream, int version)
 	if (version == 0)
 	{
 		// The old fonts have only three colors.
-		unsigned char* ptr = m_data.begin();
+		unsigned char* pixel = m_data.begin();
 
-		while (ptr != m_data.end())
+		while (pixel != m_data.end())
 		{
-			switch (*ptr)
+			switch (*pixel)
 			{
 			case 1:
-				*ptr = 0xf;
+				*pixel = 0xf;
 				break;
 			case 2:
-				*ptr = 0xf0;
+				*pixel = 0xf0;
 				break;
 			}
-			ptr++;
+			pixel++;
 		}
 	}
 	return true;
@@ -122,11 +122,11 @@ t_font::t_font()
 }
 
 // Dead in retail (never called).
-t_font::t_font(int first_character, int height, int unknown_10, int base_line, int character_count)
+t_font::t_font(int first_character, int height, int max_character_width, int base_line, int character_count)
 {
 	m_first_character = first_character;
 	m_height = height;
-	m_unknown_10 = unknown_10;
+	m_max_character_width = max_character_width;
 	m_base_line = base_line;
 	m_characters = new t_font_bitmap[character_count];
 	m_character_count = character_count;
@@ -225,7 +225,7 @@ bool t_font::read(std::streambuf& stream)
 		m_first_character = stream.sbumpc();
 		m_height = stream.sbumpc();
 	}
-	m_unknown_10 = stream.sbumpc();
+	m_max_character_width = stream.sbumpc();
 	m_base_line = stream.sbumpc();
 	m_character_count = stream.sbumpc();
 
@@ -251,7 +251,7 @@ bool t_font::write(std::streambuf& stream) const
 	put<unsigned short>(stream, 1);
 	stream.sputc(m_first_character);
 	stream.sputc(m_height);
-	stream.sputc(m_unknown_10);
+	stream.sputc(m_max_character_width);
 	stream.sputc(m_base_line);
 	stream.sputc(m_character_count);
 	for (int i = 0; i < m_character_count; i++)

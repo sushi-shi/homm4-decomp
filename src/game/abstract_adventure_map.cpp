@@ -22,11 +22,6 @@ static t_external_string const k_default_map_name("default_map_name.misc");
 
 namespace
 {
-	// The objects are found by the part of the view that they are drawn in: the view is
-	// divided into square cells, and each cell has a list of the images in it, from the
-	// farthest to the nearest.
-	int const k_view_cell_shift = 5; // the size as a power of 2
-	int const k_view_cell_size = 1 << k_view_cell_shift; // in pixels
 	// The first row of cells lies above the view, because high ground lifts an
 	// object over its edge.
 	int const k_view_cell_top = -k_max_tile_height / k_view_cell_size - 1;

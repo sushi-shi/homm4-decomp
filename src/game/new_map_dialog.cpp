@@ -49,7 +49,6 @@ DATA_AT(0x00ac0478) static t_bitmap_group_cache const k_map_type_icons("icons.ma
 DATA_AT(0x00ac0460) extern t_external_string const k_map_needs_second_addition("x2_required_error");
 
 static int const k_line_count = 10;
-static int const k_drop_shadow_size = 5;
 
 namespace
 {
@@ -686,8 +685,8 @@ t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
 	m_sort_order = k_sort_order_count;
 	rect = m_bitmaps->get_rect();
 	rect += t_screen_point((parent_rect.width() - rect.width()) / 2, (parent_rect.height() - rect.height()) / 2);
-	rect.right += k_drop_shadow_size;
-	rect.bottom += k_drop_shadow_size;
+	rect.right += k_drop_shadow_distance;
+	rect.bottom += k_drop_shadow_distance;
 	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 	m_background->set_drop_shadow(true);
 	m_column_width = m_bitmaps->find("column_width")->get_width();

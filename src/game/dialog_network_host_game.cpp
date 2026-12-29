@@ -28,7 +28,6 @@ static char const* k_player_count_value = "Multiplayer_Player_Count";
 
 static int const k_min_players = 2;
 static int const k_max_players = 6;
-static int const k_drop_shadow_size = 5;
 
 DATA_AT(0x00ab95f8)
 static t_bitmap_group_cache k_host_game_bitmaps("dialog.multiplayer.host");
@@ -71,8 +70,8 @@ t_host_game::t_host_game(t_window* parent, bool hide_port)
 	t_screen_rect rect = m_bitmaps->get_rect();
 
 	rect += t_screen_point((parent_rect.width() - rect.width()) / 2, (parent_rect.height() - rect.height()) / 2);
-	rect.right += k_drop_shadow_size;
-	rect.bottom += k_drop_shadow_size;
+	rect.right += k_drop_shadow_distance;
+	rect.bottom += k_drop_shadow_distance;
 	init(rect);
 }
 

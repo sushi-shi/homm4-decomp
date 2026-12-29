@@ -49,18 +49,10 @@
 
 namespace
 {
-	// No team has this number. Only the darkness is drawn for it. The frame of the game sets it
-	// while the screen belongs to no player.
-	int const k_team_view_nothing = k_max_players;
-
 	// The margins have two columns for each tile at the border: one for its left half
 	// and one for its right half.
 	int const k_margin_column_width = k_adventure_tile_width / 2;
 
-	// The map lists the pictures of the objects by square cells of this size. What is added in
-	// front of a shift rounds up.
-	int const k_view_cell_shift = 5;
-	int const k_view_cell_size = 1 << k_view_cell_shift;
 
 	class t_adventure_metatile_map : public t_metatile_map
 	{

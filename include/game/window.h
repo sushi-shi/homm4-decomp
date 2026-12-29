@@ -21,6 +21,8 @@ class t_window;
 struct t_key_event;
 struct t_mouse_event;
 
+int const k_drop_shadow_distance = 5; // of a drop shadow from its window, to the right and down
+
 class t_window : public t_counted_object, private t_uncopyable
 {
 public:

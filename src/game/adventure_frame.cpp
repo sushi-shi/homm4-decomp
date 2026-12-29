@@ -531,7 +531,7 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	m_cheat_menu_removed = false;
 	m_shroud_turned_on = false;
 	m_full_update_needed = false;
-	m_team_view = k_max_players;
+	m_team_view = k_team_view_nothing;
 	m_map = map;
 	m_normal_map = NULL;
 	m_replay_map = NULL;
@@ -5857,7 +5857,7 @@ void t_adventure_frame::center_view_on_selected_creature()
 VA(0x004c6620, 0x9d)
 void t_adventure_frame::hide_player_info()
 {
-	set_team_view(k_max_players);
+	set_team_view(k_team_view_nothing);
 	set_view_level(0);
 	assert(m_map_window != NULL);
 	m_map_window->move_view(t_screen_point(0, 0));

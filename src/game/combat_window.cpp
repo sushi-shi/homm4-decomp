@@ -139,7 +139,6 @@ static t_terrain_texture const k_terrain_textures[] = {
 	{k_terrain_snow, 0, 1},     {k_terrain_sand, 0, 0},  {k_terrain_dirt, 0, 1},  {k_terrain_subterranean, 0, 1}};
 
 unsigned int const k_terrain_texture_count = ELEMENTS_OF(k_terrain_textures);
-int const          k_basic_terrain_count = k_terrain_subterranean + 1;
 
 namespace
 {

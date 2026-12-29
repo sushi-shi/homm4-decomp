@@ -23,8 +23,8 @@
 namespace
 {
 	// A square of the window has this many pixels in each direction, as a power of 2.
-	int const k_view_cell_shift = 5;
-	int const k_view_cell_size = 1 << k_view_cell_shift;
+	int const k_square_shift = 5;
+	int const k_square_size = 1 << k_square_shift;
 
 	int greatest_common_divisor(int left, int right)
 	{
@@ -236,8 +236,8 @@ t_battlefield_window::t_battlefield_window(t_screen_point const& position, t_win
 
 	t_screen_point cells_size;
 
-	cells_size.x = (get_width() + k_view_cell_size - 1) >> k_view_cell_shift;
-	cells_size.y = (get_height() + k_view_cell_size - 1) >> k_view_cell_shift;
+	cells_size.x = (get_width() + k_square_size - 1) >> k_square_shift;
+	cells_size.y = (get_height() + k_square_size - 1) >> k_square_shift;
 	m_shadow_cells.set_size(cells_size);
 	m_cells.set_size(cells_size);
 	battlefield->add_viewer(this);
@@ -315,10 +315,10 @@ void t_battlefield_window::draw_preset_background_onto(
 VA(0x005881a0, 0x6a)
 static void compute_view_rect(t_screen_rect const& rect, t_screen_rect& view_rect, t_screen_point const& size)
 {
-	view_rect.left = rect.left >> k_view_cell_shift;
-	view_rect.top = rect.top >> k_view_cell_shift;
-	view_rect.right = (rect.right + k_view_cell_size - 1) >> k_view_cell_shift;
-	view_rect.bottom = (rect.bottom + k_view_cell_size - 1) >> k_view_cell_shift;
+	view_rect.left = rect.left >> k_square_shift;
+	view_rect.top = rect.top >> k_square_shift;
+	view_rect.right = (rect.right + k_square_size - 1) >> k_square_shift;
+	view_rect.bottom = (rect.bottom + k_square_size - 1) >> k_square_shift;
 	if (view_rect.left < 0)
 		view_rect.left = 0;
 	if (view_rect.top < 0)
@@ -556,7 +556,7 @@ void t_battlefield_window::update_cursor(t_screen_point point)
 VA(0x00588b30, 0x2b)
 t_combat_object_list& t_battlefield_window::get_objects(t_screen_point const& point)
 {
-	return m_cells.get(point >> k_view_cell_shift);
+	return m_cells.get(point >> k_square_shift);
 }
 
 // Shows or hides the grid of the battlefield. Its two colours and its strength depend on the

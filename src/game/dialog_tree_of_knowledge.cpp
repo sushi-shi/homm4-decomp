@@ -28,7 +28,7 @@ static int const k_price_in_gems = 5;
 DATA_AT(0x00aba078)
 extern t_bitmap_group_cache const k_large_material_bitmaps("icons.materials.64");
 DATA_AT(0x00aba070)
-static t_bitmap_group_cache const k_bitmaps("dialog.tree_of_knowledge");
+static t_bitmap_group_cache const k_tree_of_knowledge_bitmaps("dialog.tree_of_knowledge");
 DATA_AT(0x00aba058)
 static t_external_string const k_text_plus_1_level("plus_1_level.tree_of_knowledge");
 
@@ -60,15 +60,15 @@ t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std:
 	t_help_block const&          material_help = get_help_block("material_display");
 	t_help_block const&          help = get_help_block("shared");
 
-	m_bitmaps = k_bitmaps.get();
+	m_bitmaps = k_tree_of_knowledge_bitmaps.get();
 	m_object = &object;
 	m_price_type = price_type;
 	m_price = 0;
 	m_player = army->get_owner();
 	if (m_price_type == k_tree_of_knowledge_price_gold)
-		m_funds = m_player->get_funds()[k_gold];
+		m_player_funds = m_player->get_funds()[k_gold];
 	else
-		m_funds = m_player->get_funds()[k_gems];
+		m_player_funds = m_player->get_funds()[k_gems];
 
 	layer = m_bitmaps->find("top");
 	window = new t_bitmap_layer_window(layer, origin, this);
@@ -189,7 +189,7 @@ void t_dialog_tree_of_knowledge::selection_change(t_creature_select_window* wind
 		}
 	}
 	m_price_window->set_text(format_string("%i", m_price));
-	if (m_price > m_funds || m_price == 0)
+	if (m_price > m_player_funds || m_price == 0)
 		m_buy_button->enable(false);
 	else
 		m_buy_button->enable(true);

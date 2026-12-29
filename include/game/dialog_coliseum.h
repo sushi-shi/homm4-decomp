@@ -19,8 +19,6 @@ class t_hero;
 class t_text_window;
 
 // A hero of the army in the dialog.
-//
-// Evidence: the names of the members are ours.
 struct t_coliseum_hero
 {
 	t_hero*     hero;

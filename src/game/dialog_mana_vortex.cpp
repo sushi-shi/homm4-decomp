@@ -238,7 +238,7 @@ void t_dialog_mana_vortex::hero_selection_change(t_creature_array_window* window
 	if (gain < 0)
 		gain = 0;
 
-	std::string number = format_string("%d", gain);
+	std::string gain_text = format_string("%d", gain);
 
-	m_gain_window->set_text(replace_keywords(k_text_gain, "%gain", number));
+	m_gain_window->set_text(replace_keywords(k_text_gain, "%gain", gain_text));
 }

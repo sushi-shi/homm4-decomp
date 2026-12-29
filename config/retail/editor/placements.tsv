@@ -8143,7 +8143,7 @@ rva	size	kind	name	unit	evidence
 0x1408d0	0xf4	function	??1?$pair@$$CBW4t_adv_object_type@@Ut_type_entry@@@std@@QAE@XZ	-	body
 0x1408d0	0xf4	function	??1?$pair@W4t_adv_object_type@@Ut_type_entry@@@std@@QAE@XZ	-	body
 0x140af0	0x9	function	??0?$t_editor_adv_object_type_factory@Vt_editor_stationary_adv_object@@@@QAE@XZ	-	referent
-0x140eb0	0xf3	function	??1t_type_table@@QAE@XZ	-	referent
+0x140eb0	0xf3	function	??1?$map@W4t_adv_object_type@@Ut_type_entry@@U?$less@W4t_adv_object_type@@@std@@V?$allocator@Ut_type_entry@@@4@@std@@QAE@XZ	-	referent
 0x1410a0	0xde	function	??1?$_Tree@HU?$pair@$$CBHUt_factory_entry@@@std@@U_Kfn@?$map@HUt_factory_entry@@U?$less@H@std@@V?$allocator@Ut_factory_entry@@@3@@2@U?$less@H@2@V?$allocator@Ut_factory_entry@@@2@@std@@QAE@XZ	-	referent
 0x141180	0xa8	function	??0?$map@HUt_major_subtype_entry@@U?$less@H@std@@V?$allocator@Ut_major_subtype_entry@@@3@@std@@QAE@ABU?$less@H@1@ABV?$allocator@Ut_major_subtype_entry@@@1@@Z	-	referent
 0x141230	0xe7	function	??1?$_Tree@HU?$pair@$$CBHUt_major_subtype_entry@@@std@@U_Kfn@?$map@HUt_major_subtype_entry@@U?$less@H@std@@V?$allocator@Ut_major_subtype_entry@@@3@@2@U?$less@H@2@V?$allocator@Ut_major_subtype_entry@@@2@@std@@QAE@XZ	-	referent

@@ -82,11 +82,7 @@ struct t_type_entry : public t_factory_entry
 	std::map<int, t_major_subtype_entry> m_major_subtypes;
 };
 
-// Chosen for the match, not proven: a class of its own. With a typedef add_type costs so little
-// that the first constructor of the entry gets a copy of it, and the program calls it.
-class t_type_table : public std::map<t_adv_object_type, t_type_entry>
-{
-};
+typedef std::map<t_adv_object_type, t_type_entry> t_type_table;
 
 // How many entries there are, and the table that they share.
 //

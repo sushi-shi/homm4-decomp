@@ -96,45 +96,48 @@ static std::string get_adv_model_name(t_hero_class hero_class, bool is_male)
 	return get_adv_model_name(get_alignment(hero_class), is_male, is_spellcaster(hero_class));
 }
 
-// The factory of each model that a creature or a hero has on the map. Several kinds of heroes share
-// a model, and then the first one stands for it.
-VA(0x004973a0, 0x683)
-static t_factory_map const& get_factories()
+namespace
 {
-	static t_factory_map factories;
-	static bool          is_initialized = false;
-
-	if (!is_initialized)
+	// The factory of each model that a creature or a hero has on the map. Several kinds of heroes
+	// share a model, and then the first one stands for it.
+	VA(0x004973a0, 0x683)
+	t_factory_map const& get_factories()
 	{
-		t_creature_type type;
-		t_hero_class    hero_class;
+		static t_factory_map factories;
+		static bool          is_initialized = false;
 
-		for (type = k_creature_air_elemental; type < k_creature_count; enum_incr(type))
+		if (!is_initialized)
 		{
-			t_factory_ptr factory(new t_creature_stack_factory(type));
-			std::string   name;
+			t_creature_type type;
+			t_hero_class    hero_class;
 
-			map_adv_actor_model_name(get_adv_model_name(type)).swap(name);
-			factories.insert(std::make_pair(name, factory));
+			for (type = k_creature_air_elemental; type < k_creature_count; enum_incr(type))
+			{
+				t_factory_ptr factory(new t_creature_stack_factory(type));
+				std::string   name;
+
+				map_adv_actor_model_name(get_adv_model_name(type)).swap(name);
+				factories.insert(std::make_pair(name, factory));
+			}
+			for (hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
+			{
+				t_factory_ptr male_factory(new t_hero_factory(hero_class, true));
+				t_factory_ptr female_factory(new t_hero_factory(hero_class, false));
+				std::string   male_name;
+
+				map_adv_actor_model_name(get_adv_model_name(hero_class, true)).swap(male_name);
+
+				std::string female_name;
+
+				map_adv_actor_model_name(get_adv_model_name(hero_class, false)).swap(female_name);
+				factories.insert(std::make_pair(male_name, male_factory));
+				factories.insert(std::make_pair(female_name, female_factory));
+			}
+			factories.insert(t_factory_map::value_type("hero.Random Hero", t_factory_ptr(new t_random_hero_factory)));
+			is_initialized = true;
 		}
-		for (hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
-		{
-			t_factory_ptr male_factory(new t_hero_factory(hero_class, true));
-			t_factory_ptr female_factory(new t_hero_factory(hero_class, false));
-			std::string   male_name;
-
-			map_adv_actor_model_name(get_adv_model_name(hero_class, true)).swap(male_name);
-
-			std::string female_name;
-
-			map_adv_actor_model_name(get_adv_model_name(hero_class, false)).swap(female_name);
-			factories.insert(std::make_pair(male_name, male_factory));
-			factories.insert(std::make_pair(female_name, female_factory));
-		}
-		factories.insert(t_factory_map::value_type("hero.Random Hero", t_factory_ptr(new t_random_hero_factory)));
-		is_initialized = true;
+		return factories;
 	}
-	return factories;
 }
 
 // Chosen for the match, not proven: the ship lookup returns on an unknown town inside the loop

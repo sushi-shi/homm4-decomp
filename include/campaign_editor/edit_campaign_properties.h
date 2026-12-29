@@ -4,9 +4,9 @@
 #include <string>
 
 #include "campaign_position_choice.h"
-#include "string_vector.h"
 
 class CWnd;
+class t_string_vector;
 
 // Shows the properties of a campaign in a dialog. False if the dialog was canceled.
 //

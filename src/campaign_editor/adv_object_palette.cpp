@@ -37,131 +37,6 @@ namespace
 	}; // SIZE(t_adv_object_loader, 0x44)
 }
 
-class t_adv_object_palette::t_impl
-{
-public:
-	t_impl(t_adv_object_palette& palette, std::string const& name);
-	~t_impl();
-
-	void                               add(std::auto_ptr<t_editor_adv_object> object);
-	void                               add_viewer(t_adv_object_palette_viewer* viewer);
-	void                               clear();
-	void                               insert(int index, std::auto_ptr<t_editor_adv_object> object);
-	void                               move(int old_index, int new_index);
-	bool                               read(std::streambuf& stream);
-	std::auto_ptr<t_editor_adv_object> remove(int index);
-	void                               remove_viewer(t_adv_object_palette_viewer* viewer);
-	std::auto_ptr<t_editor_adv_object> replace(int index, std::auto_ptr<t_editor_adv_object> object);
-	bool                               write(std::streambuf& stream) const;
-
-	typedef std::vector<t_shared_ptr<t_object_node> > t_object_list;
-
-	t_adv_object_palette& m_palette;
-	std::string           m_name;
-	t_viewer_set          m_viewers;
-	t_object_list         m_objects;
-}; // SIZE(t_adv_object_palette::t_impl, 0x34)
-
-namespace
-{
-	// What a viewer is told. The functions with an index or an object more are a part of the type.
-	class t_notification
-	{
-	public:
-		typedef void (t_adv_object_palette_viewer::*t_function)(t_adv_object_palette&);
-
-		t_notification(t_function function)
-			: m_function(function)
-		{
-		}
-
-		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
-		{
-			(viewer.*m_function)(palette);
-		}
-
-	private:
-		t_function m_function;
-	};
-
-	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int)>
-	class t_index_notification
-	{
-	public:
-		t_index_notification(int index)
-			: m_index(index)
-		{
-		}
-
-		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
-		{
-			(viewer.*k_function)(palette, m_index);
-		}
-
-	private:
-		int m_index;
-	};
-
-	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int, int)>
-	class t_move_notification
-	{
-	public:
-		t_move_notification(int old_index, int new_index)
-			: m_old_index(old_index),
-			  m_new_index(new_index)
-		{
-		}
-
-		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
-		{
-			(viewer.*k_function)(palette, m_old_index, m_new_index);
-		}
-
-	private:
-		int m_old_index;
-		int m_new_index;
-	};
-
-	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, t_editor_adv_object&)>
-	class t_object_notification
-	{
-	public:
-		t_object_notification(t_editor_adv_object& object)
-			: m_object(object)
-		{
-		}
-
-		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
-		{
-			(viewer.*k_function)(palette, m_object);
-		}
-
-	private:
-		t_editor_adv_object& m_object;
-	};
-
-	// The viewers may come and go while they are told, so this walks through a copy of the set.
-	template <class t_function>
-	void notify(t_viewer_set const& viewers, t_function function, t_adv_object_palette& palette)
-	{
-		std::vector<t_adv_object_palette_viewer*>           copy(viewers.size());
-		std::vector<t_adv_object_palette_viewer*>::iterator viewer;
-
-		std::copy(viewers.begin(), viewers.end(), copy.begin());
-		for (viewer = copy.begin(); viewer != copy.end(); ++viewer)
-			function(**viewer, palette);
-	}
-
-	// The objects of a palette belong to no player.
-	inline void remove_owner(t_editor_adv_object* object)
-	{
-		t_editor_ownable_adv_object* ownable = dynamic_cast<t_editor_ownable_adv_object*>(object);
-
-		if (ownable != NULL)
-			ownable->set_owner(k_player_gray);
-	}
-}
-
 inline t_adv_object_palette::t_object_node::t_object_node()
 	: m_next(this),
 	  m_previous(this)
@@ -301,6 +176,149 @@ void t_adv_object_palette_viewer::on_removing_adv_object(t_adv_object_palette& p
 
 void t_adv_object_palette_viewer::on_replacing_adv_object(t_adv_object_palette& palette, int index)
 {
+}
+
+class t_adv_object_palette::t_impl
+{
+public:
+	t_impl(t_adv_object_palette& palette, std::string const& name);
+	~t_impl();
+
+	void                               add(std::auto_ptr<t_editor_adv_object> object);
+	void                               add_viewer(t_adv_object_palette_viewer* viewer);
+	void                               clear();
+	void                               insert(int index, std::auto_ptr<t_editor_adv_object> object);
+	void                               move(int old_index, int new_index);
+	bool                               read(std::streambuf& stream);
+	std::auto_ptr<t_editor_adv_object> remove(int index);
+	void                               remove_viewer(t_adv_object_palette_viewer* viewer);
+	std::auto_ptr<t_editor_adv_object> replace(int index, std::auto_ptr<t_editor_adv_object> object);
+	bool                               write(std::streambuf& stream) const;
+
+	typedef std::vector<t_shared_ptr<t_object_node> > t_object_list;
+
+	t_adv_object_palette& m_palette;
+	std::string           m_name;
+	t_viewer_set          m_viewers;
+	t_object_list         m_objects;
+}; // SIZE(t_adv_object_palette::t_impl, 0x34)
+
+namespace
+{
+	// What a viewer is told. The functions with an index or an object more are a part of the type.
+	class t_notification
+	{
+	public:
+		typedef void (t_adv_object_palette_viewer::*t_function)(t_adv_object_palette&);
+
+		t_notification(t_function function)
+			: m_function(function)
+		{
+		}
+
+		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
+		{
+			(viewer.*m_function)(palette);
+		}
+
+	private:
+		t_function m_function;
+	};
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int)>
+	class t_index_notification
+	{
+	public:
+		t_index_notification(int index);
+
+		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const;
+
+	private:
+		int m_index;
+	};
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int)>
+	t_index_notification<k_function>::t_index_notification(int index)
+		: m_index(index)
+	{
+	}
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int)>
+	void t_index_notification<k_function>::operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
+	{
+		(viewer.*k_function)(palette, m_index);
+	}
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int, int)>
+	class t_move_notification
+	{
+	public:
+		t_move_notification(int old_index, int new_index);
+
+		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const;
+
+	private:
+		int m_old_index;
+		int m_new_index;
+	};
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int, int)>
+	t_move_notification<k_function>::t_move_notification(int old_index, int new_index)
+		: m_old_index(old_index),
+		  m_new_index(new_index)
+	{
+	}
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, int, int)>
+	void t_move_notification<k_function>::operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
+	{
+		(viewer.*k_function)(palette, m_old_index, m_new_index);
+	}
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, t_editor_adv_object&)>
+	class t_object_notification
+	{
+	public:
+		t_object_notification(t_editor_adv_object& object);
+
+		void operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const;
+
+	private:
+		t_editor_adv_object& m_object;
+	};
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, t_editor_adv_object&)>
+	t_object_notification<k_function>::t_object_notification(t_editor_adv_object& object)
+		: m_object(object)
+	{
+	}
+
+	template <void (t_adv_object_palette_viewer::*k_function)(t_adv_object_palette&, t_editor_adv_object&)>
+	void t_object_notification<k_function>::operator()(t_adv_object_palette_viewer& viewer, t_adv_object_palette& palette) const
+	{
+		(viewer.*k_function)(palette, m_object);
+	}
+
+	// The viewers may come and go while they are told, so this walks through a copy of the set.
+	template <class t_function>
+	void notify(t_viewer_set const& viewers, t_function function, t_adv_object_palette& palette)
+	{
+		std::vector<t_adv_object_palette_viewer*>           copy(viewers.size());
+		std::vector<t_adv_object_palette_viewer*>::iterator viewer;
+
+		std::copy(viewers.begin(), viewers.end(), copy.begin());
+		for (viewer = copy.begin(); viewer != copy.end(); ++viewer)
+			function(**viewer, palette);
+	}
+
+	// The objects of a palette belong to no player.
+	inline void remove_owner(t_editor_adv_object* object)
+	{
+		t_editor_ownable_adv_object* ownable = dynamic_cast<t_editor_ownable_adv_object*>(object);
+
+		if (ownable != NULL)
+			ownable->set_owner(k_player_gray);
+	}
 }
 
 inline t_adv_object_palette::t_impl::t_impl(t_adv_object_palette& palette, std::string const& name)

@@ -21,66 +21,84 @@ namespace
 	class t_simple_artifact_impl : public t_editor_simple_artifact
 	{
 	public:
-		virtual std::auto_ptr<t_editor_artifact> clone() const
-		{
-			return std::auto_ptr<t_editor_artifact>(new t_simple_artifact_impl(*this));
-		}
-		virtual t_artifact_type get_type() const
-		{
-			return t_artifact_type(t_type);
-		}
+		virtual std::auto_ptr<t_editor_artifact> clone() const;
+		virtual t_artifact_type get_type() const;
 	};
+
+	template <int t_type>
+	std::auto_ptr<t_editor_artifact> t_simple_artifact_impl<t_type>::clone() const
+	{
+		return std::auto_ptr<t_editor_artifact>(new t_simple_artifact_impl(*this));
+	}
+
+	template <int t_type>
+	t_artifact_type t_simple_artifact_impl<t_type>::get_type() const
+	{
+		return t_artifact_type(t_type);
+	}
 
 	template <int t_type>
 	class t_spell_artifact_impl : public t_editor_spell_artifact
 	{
 	public:
-		virtual std::auto_ptr<t_editor_artifact> clone() const
-		{
-			return std::auto_ptr<t_editor_artifact>(new t_spell_artifact_impl(*this));
-		}
-		virtual t_artifact_type get_type() const
-		{
-			return t_artifact_type(t_type);
-		}
+		virtual std::auto_ptr<t_editor_artifact> clone() const;
+		virtual t_artifact_type get_type() const;
+	};
+
+	template <int t_type>
+	std::auto_ptr<t_editor_artifact> t_spell_artifact_impl<t_type>::clone() const
+	{
+		return std::auto_ptr<t_editor_artifact>(new t_spell_artifact_impl(*this));
+	}
+
+	template <int t_type>
+	t_artifact_type t_spell_artifact_impl<t_type>::get_type() const
+	{
+		return t_artifact_type(t_type);
+	}
+
+	template <int t_type>
+	struct t_artifact_impl
+	{
+		typedef t_simple_artifact_impl<t_type> t_class;
+	};
+
+	template <>
+	struct t_artifact_impl<k_artifact_parchment>
+	{
+		typedef t_spell_artifact_impl<k_artifact_parchment> t_class;
+	};
+
+	template <>
+	struct t_artifact_impl<k_artifact_scroll>
+	{
+		typedef t_spell_artifact_impl<k_artifact_scroll> t_class;
 	};
 
 	template <int t_index>
 	struct t_artifact_creator
 	{
-		static std::auto_ptr<t_editor_artifact> create()
-		{
-			return std::auto_ptr<t_editor_artifact>(new t_simple_artifact_impl<t_index>);
-		}
+		static std::auto_ptr<t_editor_artifact> create();
 	};
 
-	template <>
-	struct t_artifact_creator<k_artifact_parchment>
+	template <int t_index>
+	std::auto_ptr<t_editor_artifact> t_artifact_creator<t_index>::create()
 	{
-		static std::auto_ptr<t_editor_artifact> create()
-		{
-			return std::auto_ptr<t_editor_artifact>(new t_spell_artifact_impl<k_artifact_parchment>);
-		}
-	};
-
-	template <>
-	struct t_artifact_creator<k_artifact_scroll>
-	{
-		static std::auto_ptr<t_editor_artifact> create()
-		{
-			return std::auto_ptr<t_editor_artifact>(new t_spell_artifact_impl<k_artifact_scroll>);
-		}
-	};
+		return std::auto_ptr<t_editor_artifact>(new t_artifact_impl<t_index>::t_class);
+	}
 
 	template <int t_index>
 	struct t_table_initializer
 	{
-		static void initialize(t_create_function* table)
-		{
-			*table = &t_artifact_creator<t_index>::create;
-			t_table_initializer<t_index + 1>::initialize(table + 1);
-		}
+		static void initialize(t_create_function* table);
 	};
+
+	template <int t_index>
+	void t_table_initializer<t_index>::initialize(t_create_function* table)
+	{
+		*table = &t_artifact_creator<t_index>::create;
+		t_table_initializer<t_index + 1>::initialize(table + 1);
+	}
 
 	template <>
 	struct t_table_initializer<k_artifact_type_count>
@@ -89,6 +107,10 @@ namespace
 		{
 		}
 	};
+}
+
+t_editor_artifact::t_editor_artifact()
+{
 }
 
 VA(0x00563d20, 0xd)

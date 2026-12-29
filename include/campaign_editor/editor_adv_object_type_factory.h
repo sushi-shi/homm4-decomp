@@ -74,18 +74,24 @@ template <class t_object>
 class t_editor_adv_object_type_registration
 {
 public:
-	t_editor_adv_object_type_registration(t_adv_object_type type)
-		: m_entry(m_factory, type)
-	{
-	}
-	t_editor_adv_object_type_registration(t_adv_object_type type, int major_subtype)
-		: m_entry(m_factory, type, major_subtype)
-	{
-	}
+	t_editor_adv_object_type_registration(t_adv_object_type type);
+	t_editor_adv_object_type_registration(t_adv_object_type type, int major_subtype);
 
 private:
 	t_editor_adv_object_type_factory<t_object> m_factory;
 	t_editor_adv_object_type_entry             m_entry;
 };
+
+template <class t_object>
+t_editor_adv_object_type_registration<t_object>::t_editor_adv_object_type_registration(t_adv_object_type type)
+	: m_entry(m_factory, type)
+{
+}
+
+template <class t_object>
+t_editor_adv_object_type_registration<t_object>::t_editor_adv_object_type_registration(t_adv_object_type type, int major_subtype)
+	: m_entry(m_factory, type, major_subtype)
+{
+}
 
 #endif

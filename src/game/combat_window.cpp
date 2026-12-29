@@ -2486,7 +2486,7 @@ bool t_combat_window::menu_click(int item)
 				t_adventure_frame*             frame = m_context->get_adventure_frame();
 
 				if (frame != NULL)
-					frame->game_over(t_game_over_result(item == k_cheat_win_scenario),
+					frame->game_over(item == k_cheat_win_scenario ? k_game_over_won : k_game_over_lost,
 					                 frame->get_map()->get_local_player().get_team(), true);
 				return true;
 			}
@@ -2795,7 +2795,7 @@ void t_combat_window::show_communications_failure()
 VA(0x00633c10, 0x25d)
 bool t_combat_window::process_message(t_counted_ptr<t_network_message> message)
 {
-	int type = message->get_type();
+	t_network_message_type type = message->get_type();
 
 	switch (type)
 	{
@@ -2912,7 +2912,7 @@ void t_combat_window::process_action_messages()
 
 			message->reset_for_read();
 
-			int type = message->get_type();
+			t_network_message_type type = message->get_type();
 
 			if (type == k_message_action_started || type == k_message_auto_combat_off)
 				return;

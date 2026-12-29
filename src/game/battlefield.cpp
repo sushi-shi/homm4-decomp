@@ -2179,7 +2179,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 		return true;
 	if (creature->is_active(k_spell_poison) && !creature->get_poison_checked())
 	{
-		t_combat_action_message message(*creature, get_short_spell_name(k_spell_poison), k_combat_action_message_priority_2);
+		t_combat_action_message message(*creature, get_short_spell_name(k_spell_poison), k_combat_action_message_priority_normal);
 
 		creature->set_poison_checked(true);
 		start_pre_action_animation(*creature, k_spell_poison, message);
@@ -2193,7 +2193,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 	}
 	if (creature->is_active(k_spell_plague) && !creature->get_plague_checked())
 	{
-		t_combat_action_message message(*creature, get_short_spell_name(k_spell_plague), k_combat_action_message_priority_2);
+		t_combat_action_message message(*creature, get_short_spell_name(k_spell_plague), k_combat_action_message_priority_normal);
 
 		creature->set_plague_checked(true);
 		start_pre_action_animation(*creature, k_spell_plague, message);
@@ -2212,7 +2212,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 			begin_action(false);
 
 			t_combat_action_message message(*creature, get_short_spell_name(k_incapacitating_spells[i]),
-			                                k_combat_action_message_priority_2);
+			                                k_combat_action_message_priority_normal);
 
 			start_animation(*creature, k_incapacitating_spells[i], message);
 			return true;
@@ -2299,7 +2299,7 @@ void t_battlefield::begin_ranged_attack(t_combat_creature& creature, t_map_point
 	t_counted_ptr<t_play_combat_animation> animation;
 	t_combat_action_message                message(creature,
 	                                               is_retaliation ? k_combat_action_ranged_retaliation : k_combat_action_ranged_attack,
-	                                               k_combat_action_message_priority_1);
+	                                               k_combat_action_message_priority_low);
 	t_direction                            direction = get_direction(creature.get_footprint_center(), target);
 
 	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_ranged, direction));
@@ -2321,7 +2321,7 @@ void t_battlefield::begin_ranged_attack(t_combat_creature& creature, t_combat_cr
 {
 	t_map_point_3d          position = target.get_footprint_center();
 	t_combat_action_message message(creature, is_retaliation ? k_combat_action_ranged_retaliation : k_combat_action_ranged_attack,
-	                                k_combat_action_message_priority_1);
+	                                k_combat_action_message_priority_low);
 
 	position.height += target.get_height() / 2;
 	begin_ranged_attack(creature, position, is_retaliation);
@@ -2406,7 +2406,7 @@ void t_battlefield::begin_area_effect_attack(t_combat_creature& creature, t_map_
 	t_combat_creature_list::iterator position;
 	t_combat_action_message          message(creature,
 	                                         is_retaliation ? k_combat_action_ranged_retaliation : k_combat_action_ranged_attack,
-	                                         k_combat_action_message_priority_1);
+	                                         k_combat_action_message_priority_low);
 
 	targets = get_area_targets(target, creature);
 	for (position = targets.begin(); position != targets.end(); position++)
@@ -2559,7 +2559,7 @@ void t_battlefield::create_missile(t_combat_creature& creature, t_map_point_3d t
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_map_point_3d                                                offset;
 	t_combat_action_message message(creature, is_retaliation ? k_combat_action_ranged_retaliation : k_combat_action_ranged_attack,
-	                                k_combat_action_message_priority_1);
+	                                k_combat_action_message_priority_low);
 	t_missile_strike_data   data(true, message);
 
 	handler = add_3rd_argument(bound_handler(*this, &t_battlefield::missile_strike), data);
@@ -2578,7 +2578,7 @@ void t_battlefield::launch_missile(t_missile_type type, t_combat_creature& creat
 	if (type != k_missile_none)
 		model = get_combat_actor_model(type, get_model_scale());
 	if (model != NULL)
-		missile = new t_unsaved_combat_actor(this, model, k_combat_actor_action_walk, t_direction(0));
+		missile = new t_unsaved_combat_actor(this, model, k_combat_actor_action_walk, k_direction_northeast);
 	if (missile == NULL)
 	{
 		handler(&creature, end);
@@ -2657,7 +2657,7 @@ void t_battlefield::missile_impact(t_combat_creature& creature, t_direction dire
 			message.clear();
 			message.set_creature(creature);
 			message.set_text(k_combat_action_block);
-			message.set_priority(k_combat_action_message_priority_2);
+			message.set_priority(k_combat_action_message_priority_normal);
 			new_direction = direction;
 			if (creature.has_action(k_combat_actor_action_block, new_direction))
 			{
@@ -2935,10 +2935,10 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 		creature.set_animation(animation);
 		return true;
 	}
-	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_prewalk, t_direction(path.back().direction)));
+	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_prewalk, path.back().direction));
 	for (unsigned int i = path.size() - 1; i-- != 0;)
-		m_sequence_loader.add(creature.get_cache(k_combat_actor_action_walk, t_direction(path[i].direction)));
-	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_postwalk, t_direction(path.front().direction)));
+		m_sequence_loader.add(creature.get_cache(k_combat_actor_action_walk, path[i].direction));
+	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_postwalk, path.front().direction));
 	if (!gate_is_open() && crosses_gate(*this, path, creature.get_footprint_size()))
 	{
 		t_counted_ptr<t_open_gate_animation> animation;
@@ -3277,7 +3277,7 @@ t_combat_flinch* t_battlefield::check_breath(t_combat_creature& creature, t_atta
 
 		if (other->has_ability(k_ability_fire_resistance))
 		{
-			t_combat_action_message resistance(*other, k_combat_action_fire_resistance, k_combat_action_message_priority_2);
+			t_combat_action_message resistance(*other, k_combat_action_fire_resistance, k_combat_action_message_priority_normal);
 
 			start_animation(*other, k_spell_fire_resistance, resistance);
 		}
@@ -3357,7 +3357,7 @@ void t_battlefield::begin_melee_attack(t_combat_creature& creature, t_attackable
 	t_handler_1<t_combat_creature&>        handler;
 	t_combat_action_message                message(creature,
 	                                               is_retaliation ? k_combat_action_melee_retaliation : k_combat_action_melee_attack,
-	                                               k_combat_action_message_priority_1);
+	                                               k_combat_action_message_priority_low);
 
 	assert(creature.is_alive());
 
@@ -4539,7 +4539,7 @@ static t_external_string const k_combat_action_defend("combat_action.defend");
 VA(0x00572ca0, 0xe7)
 void t_battlefield::defend()
 {
-	t_combat_action_message message(*m_acting_creature, k_combat_action_defend, k_combat_action_message_priority_0);
+	t_combat_action_message message(*m_acting_creature, k_combat_action_defend, k_combat_action_message_priority_lowest);
 
 	m_message_displayer->display_action_message(message, 1500);
 	m_action_is_announced = false;
@@ -4554,7 +4554,7 @@ static t_external_string const k_combat_action_wait("combat_action.wait");
 VA(0x00572ea0, 0xe3)
 void t_battlefield::wait_action()
 {
-	t_combat_action_message message(*m_acting_creature, k_combat_action_wait, k_combat_action_message_priority_0);
+	t_combat_action_message message(*m_acting_creature, k_combat_action_wait, k_combat_action_message_priority_lowest);
 
 	m_message_displayer->display_action_message(message, 1500);
 	m_action_is_announced = false;
@@ -4994,7 +4994,7 @@ void t_battlefield::begin_throw_potion(t_direction direction)
 {
 	t_handler_1<t_combat_creature&>        handler;
 	t_counted_ptr<t_play_combat_animation> animation;
-	t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_normal);
 	t_spell                 spell = get_potion_effect(m_spell->get_artifact_type());
 
 	start_animation(*m_acting_creature, spell, message);
@@ -5065,7 +5065,7 @@ void t_battlefield::begin_spell(t_map_point_2d const& target)
 		return;
 	}
 
-	t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_normal);
 
 	handler = bound_handler(*m_spell, &t_combat_spell::execute);
 	begin_spell(get_spell_direction(*m_acting_creature, position), handler, m_end_animation_handler, message);
@@ -5093,7 +5093,7 @@ void t_battlefield::begin_spell(t_combat_creature const* target)
 		}
 
 		t_handler_1<t_window*>  end_handler;
-		t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_2);
+		t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_normal);
 
 		m_acting_creature->set_animation(k_combat_actor_action_fidget);
 
@@ -5105,7 +5105,7 @@ void t_battlefield::begin_spell(t_combat_creature const* target)
 	}
 	else
 	{
-		t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_2);
+		t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_normal);
 
 		handler = bound_handler(*m_spell, &t_combat_spell::execute);
 		begin_spell(get_spell_direction(m_acting_creature, target), handler, m_end_animation_handler, message);
@@ -5278,7 +5278,7 @@ bool t_battlefield::check_resistance(t_combat_creature const& caster, t_combat_c
 
 	if (may_resist && roll >= caster.get_spell_chance(target, spell))
 	{
-		t_combat_action_message message(target, k_combat_action_magic_resistance, k_combat_action_message_priority_3);
+		t_combat_action_message message(target, k_combat_action_magic_resistance, k_combat_action_message_priority_high);
 
 		start_animation(target, k_spell_magic_resistance, message);
 		return false;
@@ -5702,7 +5702,7 @@ void t_battlefield::place_obstacle(t_combat_object_model_cache const& model, t_m
 VA(0x00577590, 0x1ad)
 void t_battlefield::use_town_gate()
 {
-	t_combat_action_message message(*m_acting_creature, get_short_spell_name(k_spell_town_gate), k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_acting_creature, get_short_spell_name(k_spell_town_gate), k_combat_action_message_priority_normal);
 	bool                    defender = m_acting_creature->get_controller();
 
 	assert(!m_used_town_gate[defender]);

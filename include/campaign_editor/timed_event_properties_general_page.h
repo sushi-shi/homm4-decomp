@@ -24,10 +24,7 @@ public:
 	{
 	}
 
-	bool is_changed() const
-	{
-		return t_base::is_changed() || m_changed;
-	}
+	bool is_changed() const;
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
@@ -54,6 +51,12 @@ private:
 	CEdit                 m_recurrence_interval_edit;
 	CSpinButtonCtrl       m_recurrence_interval_spin;
 };
+
+template <class t_base>
+bool t_timed_event_properties_general_page<t_base>::is_changed() const
+{
+	return t_base::is_changed() || m_changed;
+}
 
 template <class t_base>
 void t_timed_event_properties_general_page<t_base>::DoDataExchange(CDataExchange* pDX)

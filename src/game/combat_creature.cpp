@@ -1553,7 +1553,7 @@ void t_combat_creature::apply_damage(t_battlefield& battlefield, bool show)
 	{
 		t_combat_action_message poison_message(*m_new_poison_attacker, replace_keywords(k_combat_action_cause_effect, "%spell",
 		                                                                                 get_short_spell_name(k_spell_poison)),
-		                                       k_combat_action_message_priority_2);
+		                                       k_combat_action_message_priority_normal);
 
 		m_battlefield.start_animation(*this, k_spell_poison, poison_message);
 	}
@@ -2672,7 +2672,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 		damage -= martyr_damage;
 		if (martyr_damage > 0)
 		{
-			t_combat_action_message martyr_message(*this, k_combat_action_martyr_protected, k_combat_action_message_priority_2);
+			t_combat_action_message martyr_message(*this, k_combat_action_martyr_protected, k_combat_action_message_priority_normal);
 
 			m_battlefield.start_animation(*this, k_spell_martyr_client, martyr_message);
 			martyr_action = new t_martyr_action(this, m_martyr_protector, martyr_damage, is_permanent);
@@ -2788,7 +2788,7 @@ bool t_combat_creature::show_morale_animation()
 	m_morale_shown = true;
 	if (9 - m_morale_roll < -get_morale())
 	{
-		t_combat_action_message message(*this, k_combat_action_bad_morale, k_combat_action_message_priority_2);
+		t_combat_action_message message(*this, k_combat_action_bad_morale, k_combat_action_message_priority_normal);
 
 		m_got_bad_morale = true;
 		pre_action_flinch(message);
@@ -2797,7 +2797,7 @@ bool t_combat_creature::show_morale_animation()
 	}
 	if (m_morale_roll < get_morale())
 	{
-		t_combat_action_message message(*this, k_combat_action_good_morale, k_combat_action_message_priority_2);
+		t_combat_action_message message(*this, k_combat_action_good_morale, k_combat_action_message_priority_normal);
 
 		m_got_good_morale = true;
 		m_battlefield.start_pre_action_animation(*this, k_spell_spiritual_fervor, message);
@@ -2842,7 +2842,7 @@ bool t_combat_creature::check_guardian_robe()
 {
 	if (m_robe_blocked_damage)
 	{
-		t_combat_action_message message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_2);
+		t_combat_action_message message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_normal);
 
 		m_battlefield.start_animation(*this, k_spell_robe_of_the_guardian, message);
 		m_robe_blocked_damage = false;
@@ -2889,7 +2889,7 @@ void t_combat_creature::kill_permanently(int count, t_combat_action_message cons
 		if (m_robe_blocked_damage)
 			return;
 
-		t_combat_action_message robe_message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_2);
+		t_combat_action_message robe_message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_normal);
 
 		m_guardian_robe--;
 		battlefield.start_animation(*this, k_spell_robe_of_the_guardian, robe_message);
@@ -3177,7 +3177,7 @@ void t_combat_creature::use_guardian_angel()
 	int                     count = m_last_losses;
 	int                     bodies = get_salvageable_bodies();
 	t_handler_1<t_window*>  handler;
-	t_combat_action_message message(*this, k_combat_action_guardian_angel, k_combat_action_message_priority_2);
+	t_combat_action_message message(*this, k_combat_action_guardian_angel, k_combat_action_message_priority_normal);
 
 	if (count > m_spell_effects[k_spell_guardian_angel].power)
 		count = m_spell_effects[k_spell_guardian_angel].power;
@@ -3198,7 +3198,7 @@ void t_combat_creature::begin_rebirth()
 		return;
 	if (is_active(k_spell_guardian_angel))
 	{
-		t_combat_action_message message(*this, k_combat_action_guardian_angel, k_combat_action_message_priority_2);
+		t_combat_action_message message(*this, k_combat_action_guardian_angel, k_combat_action_message_priority_normal);
 
 		use_guardian_angel();
 		show_resurrection(message);
@@ -4786,7 +4786,7 @@ t_pain_mirror_action::t_pain_mirror_action(t_counted_ptr<t_combat_creature> crea
 VA(0x005fb190, 0x134)
 void t_pain_mirror_action::execute(t_window* window)
 {
-	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_normal);
 
 	m_attacker->add_damage(m_damage, NULL, false, m_is_permanent, message);
 	m_attacker->check_flinch(message);
@@ -4803,7 +4803,7 @@ void t_pain_mirror_action::operator()()
 	if (m_attacker->get_number() == 0 || m_damage <= 0)
 		return;
 
-	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_normal);
 
 	battlefield.start_animation(*m_creature, k_spell_pain_mirror, new t_delay_effect(this), message);
 }

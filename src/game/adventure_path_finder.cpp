@@ -300,7 +300,7 @@ bool t_adventure_path_finder::push(t_path_step& step)
 			if (!data.was_visited)
 				m_seeds->push_back(step.to);
 			break;
-		case k_path_search_14:
+		case k_path_search_unknown_14:
 			if (!data.was_visited)
 			{
 				// outside of the 5 x 5 cells around the start
@@ -748,14 +748,14 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 	case k_path_search_shown_danger:
 	case k_path_search_guard_danger:
 	case k_path_search_danger:
-	case k_path_search_14:
+	case k_path_search_unknown_14:
 		return validate_danger(point);
 	case k_path_search_value:
 		if (point.level != m_start.level || point.step_count > 2)
 			return false;
 		return true;
 	case k_path_search_destinations:
-	case k_path_search_10:
+	case k_path_search_unknown_10:
 	case k_path_search_wandering:
 		if (m_army->get_patrol_type() != k_patrol_none)
 		{

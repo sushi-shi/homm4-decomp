@@ -17,6 +17,7 @@
 #include "dialog_campaign.h"
 #include "difficulty.h"
 #include "directory_changer.h"
+#include "expansion_version.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "hero_portrait.h"
@@ -240,8 +241,8 @@ public:
 		if (left->is_folder() || right->is_folder())
 			return t_sort_name::operator()(left, right);
 
-		int left_value = get_map_header(*left).difficulty;
-		int right_value = get_map_header(*right).difficulty;
+		t_difficulty left_value = get_map_header(*left).difficulty;
+		t_difficulty right_value = get_map_header(*right).difficulty;
 
 		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
@@ -1086,7 +1087,7 @@ void t_new_map_dialog::file_double_clicked(int line)
 
 	if (expansion > get_installed_expansion())
 	{
-		if (expansion == 1)
+		if (expansion == k_gathering_storm)
 			ok_dialog(k_map_needs_addition);
 		else
 			ok_dialog(k_map_needs_second_addition);
@@ -1112,7 +1113,7 @@ void t_new_map_dialog::begin(t_button* button)
 
 	if (expansion > get_installed_expansion())
 	{
-		if (expansion == 1)
+		if (expansion == k_gathering_storm)
 			ok_dialog(k_map_needs_addition);
 		else
 			ok_dialog(k_map_needs_second_addition);

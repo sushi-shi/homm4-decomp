@@ -51,10 +51,10 @@ public:
 
 	explicit t_counted_set(t_less const& less = t_less(), t_allocator const& allocator = t_allocator());
 
-	const_iterator begin() const;
-	bool empty() const;
-	const_iterator end() const;
-	const_iterator find(t_key const& key) const;
+	const_iterator                  begin() const;
+	bool                            empty() const;
+	const_iterator                  end() const;
+	const_iterator                  find(t_key const& key) const;
 	size_t                          erase(t_key const& key); // how many keys were found, as std::set has it
 	std::pair<const_iterator, bool> insert(t_key const& key);
 

@@ -34,14 +34,6 @@ inline t_layer_list::iterator get_position(t_layer_list& layers, int index)
 
 }
 
-BEGIN_MESSAGE_MAP(t_obstacle_brush_properties_dialog, CDialog)
-	ON_CBN_SELCHANGE(IDC_OBSTACLE_BRUSH_LAYERS, on_layer_selected)
-	ON_BN_CLICKED(IDC_EXTEND_PAST_OUTER, on_extend_past_outer_clicked)
-	ON_BN_CLICKED(IDC_DELETE_LAYER, on_delete_layer_clicked)
-	ON_BN_CLICKED(IDC_ADD_LAYER, on_add_layer_clicked)
-	ON_BN_CLICKED(IDC_MOVE_LAYER, on_move_layer_clicked)
-END_MESSAGE_MAP()
-
 VA(0x006082a0, 0x2f3)
 t_obstacle_brush_properties_dialog::t_obstacle_brush_properties_dialog(CWnd* parent, t_obstacle_paint_brush& brush)
 	: m_layer(NULL), m_brush(brush), m_copy(brush)
@@ -76,6 +68,14 @@ void t_obstacle_brush_properties_dialog::DoDataExchange(CDataExchange* pDX)
 	DDX_Text(pDX, IDC_LAYER_FILL_FACTOR, m_fill_factor);
 	DDX_Text(pDX, IDC_LAYER_WIDTH, m_width);
 }
+
+BEGIN_MESSAGE_MAP(t_obstacle_brush_properties_dialog, CDialog)
+	ON_CBN_SELCHANGE(IDC_OBSTACLE_BRUSH_LAYERS, on_layer_selected)
+	ON_BN_CLICKED(IDC_EXTEND_PAST_OUTER, on_extend_past_outer_clicked)
+	ON_BN_CLICKED(IDC_DELETE_LAYER, on_delete_layer_clicked)
+	ON_BN_CLICKED(IDC_ADD_LAYER, on_add_layer_clicked)
+	ON_BN_CLICKED(IDC_MOVE_LAYER, on_move_layer_clicked)
+END_MESSAGE_MAP()
 
 VA(0x006089f0, 0x26b)
 BOOL t_obstacle_brush_properties_dialog::OnInitDialog()

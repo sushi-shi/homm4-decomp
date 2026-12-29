@@ -30,7 +30,7 @@ VA(0x0060f4f0, 0x17e)
 t_combat_saveable_object* t_combat_reader::read_object()
 {
 	int                       index = get<unsigned long>(m_stream);
-	int                       type;
+	t_combat_object_type      type;
 	t_combat_saveable_object* result;
 
 	if (index == 0)
@@ -41,10 +41,10 @@ t_combat_saveable_object* t_combat_reader::read_object()
 	assert(index == m_objects.size());
 	if (index != m_objects.size())
 		return NULL;
-	type = get<short>(m_stream);
+	type = static_cast<t_combat_object_type>(get<short>(m_stream));
 	if (type < 0 || type >= k_combat_object_type_count)
 		return NULL;
-	result = create_combat_object(m_battlefield, t_combat_object_type(type));
+	result = create_combat_object(m_battlefield, type);
 	if (result == NULL)
 		return NULL;
 	m_objects.push_back(result);

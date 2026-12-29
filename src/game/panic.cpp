@@ -134,7 +134,7 @@ bool t_combat_creature::begin_panic(t_combat_creature const& attacker)
 
 	t_handler_1<t_window*>  handler;
 	t_combat_action_message message(attacker, replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(k_spell_panic)),
-	                                k_combat_action_message_priority_2);
+	                                k_combat_action_message_priority_normal);
 
 	handler = new t_panic_move(this, path, message);
 	m_battlefield.start_animation(*this, k_spell_panic, handler, message);

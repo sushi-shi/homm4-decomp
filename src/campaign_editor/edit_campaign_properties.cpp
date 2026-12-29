@@ -23,6 +23,7 @@
 #include "portrait_ids.h"
 #include "replace_keywords.h"
 #include "resource.h"
+#include "string_vector.h"
 
 // Evidence: the names of the classes stand in the type information. The names of the functions and
 // of the members are ours.

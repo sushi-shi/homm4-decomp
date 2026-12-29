@@ -187,7 +187,7 @@ void t_spell_sparks::cast(t_counted_ptr<t_combat_creature> caster, t_direction d
 	double                  scale = m_battlefield.get_model_scale();
 	t_map_point_2d          position;
 	t_handler               handler;
-	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_normal);
 
 	play_sound();
 	handler = new t_sparks_damage(caster, targets, power, message);

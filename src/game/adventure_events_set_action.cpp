@@ -17,7 +17,7 @@ VA(0x0049c7f0, 0x22)
 t_adventure_event_set_action::t_adventure_event_set_action()
 	: t_adventure_event_base(k_adventure_event_set_action)
 {
-	m_action = t_adv_actor_action_id(0);
+	m_action = k_adv_actor_action_wait;
 }
 
 VA(0x0049c890, 0x2e)

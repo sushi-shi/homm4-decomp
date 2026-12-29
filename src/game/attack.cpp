@@ -89,7 +89,7 @@ namespace
 	VA(0x00552490, 0x170)
 	void t_devour::operator()()
 	{
-		t_combat_action_message message(m_attacker, k_text_devour, k_combat_action_message_priority_2);
+		t_combat_action_message message(m_attacker, k_text_devour, k_combat_action_message_priority_normal);
 		t_handler_1<t_window*>  handler = new t_devour_end(m_battlefield, m_target, m_count, message);
 
 		m_battlefield.start_animation(m_target, k_spell_devour, handler, message);
@@ -127,7 +127,7 @@ namespace
 	VA(0x00552930, 0x112)
 	void t_fire_shield::execute(t_window* window)
 	{
-		t_combat_action_message message(*m_source, get_short_spell_name(m_spell), k_combat_action_message_priority_2);
+		t_combat_action_message message(*m_source, get_short_spell_name(m_spell), k_combat_action_message_priority_normal);
 
 		m_target->add_damage(m_damage, m_source, false, false, message);
 		m_target->check_flinch(message);
@@ -142,7 +142,7 @@ namespace
 			return;
 
 		t_handler_1<t_window*>  handler;
-		t_combat_action_message message(*m_source, get_short_spell_name(m_spell), k_combat_action_message_priority_2);
+		t_combat_action_message message(*m_source, get_short_spell_name(m_spell), k_combat_action_message_priority_normal);
 
 		handler = new t_delay_effect(this);
 		m_battlefield.start_animation(*m_source, m_spell, handler, message);
@@ -154,7 +154,7 @@ static void start_freeze(t_counted_ptr<t_combat_creature> attacker, t_counted_pt
 {
 	if (target->get_number() > 0)
 	{
-		t_combat_action_message message(*attacker, k_text_freeze, k_combat_action_message_priority_2);
+		t_combat_action_message message(*attacker, k_text_freeze, k_combat_action_message_priority_normal);
 
 		target->set_spell(k_spell_frozen, message, 0, k_spell_source_cast);
 
@@ -253,7 +253,7 @@ static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counte
 		count = target->get_number();
 	if (count > 0)
 	{
-		t_combat_action_message            message(*attacker, k_text_stone_gaze, k_combat_action_message_priority_2);
+		t_combat_action_message            message(*attacker, k_text_stone_gaze, k_combat_action_message_priority_normal);
 		t_counted_ptr<t_stoning_animation> animation = new t_stoning_animation(*target, count);
 		t_battlefield&                     battlefield = target->get_battlefield();
 
@@ -410,7 +410,7 @@ void t_attack::resolve()
 
 			if (m_battlefield->get_random()(100, target_id, attacker_id, k_combat_random_stun) < m_damage * 100 / hits - 5)
 			{
-				t_combat_action_message message(*m_attacker, get_effect_text(k_spell_stun), k_combat_action_message_priority_2);
+				t_combat_action_message message(*m_attacker, get_effect_text(k_spell_stun), k_combat_action_message_priority_normal);
 
 				m_battlefield->start_animation(*target, k_spell_stun, message);
 				target->set_spell(k_spell_stun, message, 0, k_spell_source_cast);
@@ -470,7 +470,7 @@ void t_attack::resolve()
 		                                         k_combat_random_hypnotize) < 3
 		    && m_battlefield->check_resistance(*m_attacker, *target, k_spell_short_hypnotism))
 		{
-			t_combat_action_message message(*m_attacker, get_effect_text(k_spell_short_hypnotism), k_combat_action_message_priority_2);
+			t_combat_action_message message(*m_attacker, get_effect_text(k_spell_short_hypnotism), k_combat_action_message_priority_normal);
 
 			target->set_spell(k_spell_short_hypnotism, message, 0, k_spell_source_cast);
 			m_battlefield->start_animation(*target, k_spell_short_hypnotism, message);
@@ -480,7 +480,7 @@ void t_attack::resolve()
 		{
 			t_combat_action_message message(*m_attacker,
 			                                replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(k_spell_binding)),
-			                                k_combat_action_message_priority_2);
+			                                k_combat_action_message_priority_normal);
 
 			m_attacker->set_binding(*target, message);
 		}
@@ -562,7 +562,7 @@ void t_attack::check_vampirism()
 	}
 
 	t_handler_1<t_window*>  handler;
-	t_combat_action_message message(*m_attacker, k_text_vampirism, k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_attacker, k_text_vampirism, k_combat_action_message_priority_normal);
 
 	handler = new t_vampirism(*m_battlefield, *m_attacker, hits);
 	battlefield.start_animation(*m_attacker, k_spell_vampirism, handler, message);

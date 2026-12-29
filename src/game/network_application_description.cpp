@@ -48,7 +48,7 @@ t_network_application_description::t_network_application_description(unsigned lo
 
 VA(0x007a5620, 0xcc)
 void t_network_application_description::set_application_data(std::string const& map_name, std::string const& map_description,
-                                                             int map_difficulty, bool has_password, int expansion)
+                                                             t_difficulty map_difficulty, bool has_password, int expansion)
 {
 	int name_size = map_name.length() + 1;
 	int size = offsetof(t_network_application_data, text) + name_size + map_description.length() + 1;

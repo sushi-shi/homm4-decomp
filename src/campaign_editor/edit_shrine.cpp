@@ -6,6 +6,7 @@
 
 #include "dialog_template_data.h"
 #include "editor_shrine.h"
+#include "enum_operators.h"
 #include "linked_object_link_pane.h"
 #include "mfc_control_item_insert_failure.h"
 #include "owned_ptr.h"
@@ -118,7 +119,7 @@ BOOL t_shrine_properties_dialog_base::OnInitDialog()
 	CDialog::OnInitDialog();
 	fill_spell_list();
 	check_spells();
-	return true;
+	return TRUE;
 }
 
 VA(0x00532280, 0x4f)
@@ -143,7 +144,7 @@ VA(0x00532350, 0x172)
 void t_shrine_properties_dialog_base::on_spell_checked()
 {
 	int     index = m_spell_list.GetCurSel();
-	bool    is_checked = m_spell_list.GetCheck(index) != 0;
+	bool    is_checked = m_spell_list.GetCheck(index) != BST_UNCHECKED;
 	t_spell spell = static_cast<t_spell>(m_spell_list.GetItemData(index));
 
 	if (!is_checked && m_spells[spell])
@@ -151,18 +152,16 @@ void t_shrine_properties_dialog_base::on_spell_checked()
 		t_town_type alignment = get_spell_alignment(spell);
 		int         level = m_object.get_spell_level();
 
-		for (int i = 0; true; i++)
+		for (t_spell other = k_spell_acid; ; enum_incr(other))
 		{
-			if (i == spell)
+			if (other == spell)
 				continue;
-			if (i >= k_spell_count)
+			if (other >= k_spell_count)
 			{
 				is_checked = true;
-				m_spell_list.SetCheck(index, true);
+				m_spell_list.SetCheck(index, BST_CHECKED);
 				break;
 			}
-
-			t_spell other = static_cast<t_spell>(i);
 
 			if (get_spell_alignment(other) == alignment && get_spell_level(other) == level && is_teachable(other) &&
 			    m_spells[other])
@@ -177,10 +176,8 @@ void t_shrine_properties_dialog_base::fill_spell_list()
 {
 	int level = m_object.get_spell_level();
 
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell spell = k_spell_acid; spell < k_spell_count; enum_incr(spell))
 	{
-		t_spell spell = static_cast<t_spell>(i);
-
 		if (get_spell_level(spell) == level && m_alignments[get_spell_alignment(spell)] && is_teachable(spell))
 			insert_item(m_spell_list, get_spell_name(spell), spell);
 	}
@@ -192,7 +189,7 @@ BOOL t_random_shrine_properties_dialog::OnInitDialog()
 	t_shrine_properties_dialog_base::OnInitDialog();
 	m_link_pane.reset(new t_linked_object_link_pane(this, m_object, m_context));
 	replace_dlg_item(*this, IDC_PANE, *m_link_pane);
-	return true;
+	return TRUE;
 }
 
 VA(0x00532890, 0x62)

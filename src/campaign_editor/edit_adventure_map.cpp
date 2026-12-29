@@ -707,7 +707,7 @@ namespace
 		t_editor_adventure_map::t_triggerable_event_list m_triggerable_events;
 		t_editor_adventure_map::t_continuous_event_list  m_continuous_events;
 		t_editor_adventure_map::t_placed_event_list      m_placed_events;
-		int                                              m_category; // the list that can be seen
+		t_map_event_category                             m_category; // the list that can be seen
 		CComboBox                                        m_category_box;
 		t_owned_ptr<CDialog>                             m_event_lists[k_map_event_category_count];
 	}; // SIZE(t_events_page, 0x12c)
@@ -811,7 +811,7 @@ namespace
 	VA(0x004ed140, 0x64)
 	void t_events_page::on_category_selected()
 	{
-		int category = m_category_box.GetItemData(m_category_box.GetCurSel());
+		t_map_event_category category = static_cast<t_map_event_category>(m_category_box.GetItemData(m_category_box.GetCurSel()));
 
 		if (category != m_category)
 		{
@@ -824,8 +824,9 @@ namespace
 	VA(0x004ed1b0, 0xa6)
 	void t_events_page::init_category_box()
 	{
-		for (int i = 0; i < k_map_event_category_count; i++)
-			insert_item(m_category_box, get_map_event_category_name(static_cast<t_map_event_category>(i)), i);
+		for (t_map_event_category category = k_map_event_category_timed; category < k_map_event_category_count;
+		     enum_incr(category))
+			insert_item(m_category_box, get_map_event_category_name(category), category);
 		m_category = k_map_event_category_timed;
 		select_item(m_category_box, k_map_event_category_timed);
 	}

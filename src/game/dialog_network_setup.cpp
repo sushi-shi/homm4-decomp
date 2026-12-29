@@ -1170,6 +1170,9 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 	}
 }
 
+// Evidence: receive_name() has a copy of it. The game asks there whether the address of a panel that
+// it has just found is NULL, which only the answer of a function explains; with the loop written
+// out the function is 92.54.
 t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned long id)
 {
 	for (int i = 0; i < m_player_count; i++)
@@ -1199,6 +1202,9 @@ void t_network_setup::receive_name(t_counted_ptr<t_network_message> message)
 
 // Retail bug: nothing calls update_begin_button() here. If the only player who was not ready
 // leaves or is kicked, the host still cannot begin until somebody clicks on "ready" again.
+//
+// Evidence: this one does not call find_panel(). Its copy would ask here, too, whether the address
+// is NULL, and the game does not.
 VA(0x006e51c0, 0xaf)
 void t_network_setup::remove_player(unsigned long id)
 {
@@ -1325,6 +1331,12 @@ bool t_network_setup::send_setup(unsigned long id)
 	return get_network_manager()->send(id, message_ptr);
 }
 
+// Evidence: the message is read through a plain pointer, as send_setup() writes it. With the counted
+// pointer in its place the function has other calls (90.05).
+//
+// Chosen for the match, not proven: the name for the panel in the last loop, which is written like
+// the loop above it. With `m_panels[i].set_visible(false);` in both loops that hide panels the
+// function costs 6 to 32 tuples too little, with both compilers. The name can stand in either loop.
 VA(0x006e58f0, 0x418)
 bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr)
 {
@@ -1357,11 +1369,7 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr
 	if (m_player_count == 0)
 	{
 		for (int i = 1; i <= k_last_panel; i++)
-		{
-			t_player_panel& panel = m_panels[i];
-
-			panel.set_visible(false);
-		}
+			m_panels[i].set_visible(false);
 		return true;
 	}
 	for (int i = 0; i < m_player_count; i++)

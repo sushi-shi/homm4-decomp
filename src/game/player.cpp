@@ -723,7 +723,18 @@ void t_player::mark_visibility(int player_number, t_map_segment_overlay<t_tile_v
 		(*i)->mark_visibility(player_number, overlay);
 }
 
-static int const k_version = 12;
+// The versions of a player in a saved game, by what came with them.
+static int const k_version_with_keys = 3;
+static int const k_version_with_obelisks = 4;
+static int const k_version_with_max_level = 5;
+static int const k_version_with_network_id = 6;
+static int const k_version_with_ai_importance = 7;
+static int const k_version_with_elimination = 8;
+static int const k_version_with_town_boosters = 9;
+static int const k_version_with_can_be_human = 10;
+static int const k_version_with_replay = 11;
+static int const k_version_with_password = 12;
+static int const k_version = k_version_with_password;
 
 // Retail bug: the points for battles, the number of battles won and that of quests
 // completed are not saved. So the score at the end of a game counts only those that came
@@ -792,7 +803,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 	m_is_computer = get<bool>(stream);
 	m_funds.read(stream);
 	m_team = get<unsigned char>(stream);
-	if (version < 3)
+	if (version < k_version_with_keys)
 	{
 		for (i = 0; i < k_key_count; i++)
 			m_keys[i] = false;
@@ -802,7 +813,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		for (i = 0; i < k_key_count; i++)
 			m_keys[i] = get<bool>(stream);
 	}
-	if (version < 4)
+	if (version < k_version_with_obelisks)
 	{
 		for (i = 0; i < k_obelisk_color_count; i++)
 			m_obelisk_counts[i] = 0;
@@ -812,7 +823,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		for (i = 0; i < k_obelisk_color_count; i++)
 			m_obelisk_counts[i] = get<unsigned char>(stream);
 	}
-	if (version < 5)
+	if (version < k_version_with_max_level)
 	{
 		m_has_max_level = false;
 		m_max_level = std::numeric_limits<unsigned short>::max();
@@ -825,13 +836,13 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		else
 			m_max_level = std::numeric_limits<unsigned short>::max();
 	}
-	if (version >= 6)
+	if (version >= k_version_with_network_id)
 		m_network_id = get<unsigned long>(stream);
-	if (version < 7)
+	if (version < k_version_with_ai_importance)
 		m_ai_importance = k_ai_importance_normal;
 	else
 		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
-	if (version < 8)
+	if (version < k_version_with_elimination)
 	{
 		m_is_eliminated = false;
 		m_force_elimination = false;
@@ -841,15 +852,15 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		m_is_eliminated = get<bool>(stream);
 		m_force_elimination = get<bool>(stream);
 	}
-	if (version < 9)
+	if (version < k_version_with_town_boosters)
 		m_seen_town_boosters.reset();
 	else
 		m_seen_town_boosters = get_bitset<k_town_building_count>(stream);
-	if (version < 10)
+	if (version < k_version_with_can_be_human)
 		m_can_be_human = false;
 	else
 		m_can_be_human = get<bool>(stream);
-	if (version < 11)
+	if (version < k_version_with_replay)
 	{
 		m_last_event_tick = m_map->get_event_tick();
 		m_map->record_replay_shroud(m_replay_terrain, m_replay_shroud);
@@ -860,7 +871,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		if (!m_replay_shroud.read(stream) || !m_replay_terrain.read(stream))
 			return false;
 	}
-	if (version < 12)
+	if (version < k_version_with_password)
 	{
 		m_has_password = false;
 		m_password = "";

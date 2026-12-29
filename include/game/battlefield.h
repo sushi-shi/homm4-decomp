@@ -199,11 +199,10 @@ public:
 
 	virtual void on_idle();
 
-	// The distance is the cost of the path, 100 for a step. Each step beyond the fifth adds nearly
-	// three percent.
+	// The distance is the cost of the path. Each step beyond the fifth adds nearly three percent.
 	static void                         adjust_for_charging_bonus(int& damage, int distance)
 	{
-		if (distance > 500)
+		if (distance > 5 * k_step_cost)
 			damage = damage * (distance * 10 / 350 + 85) / 100;
 	}
 

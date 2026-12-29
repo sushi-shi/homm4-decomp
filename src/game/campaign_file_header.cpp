@@ -444,7 +444,7 @@ bool t_multi_scenario_campaign_file_header::has_been_completed() const
 VA(0x005a9c30, 0x5ee)
 bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progress_handler* handler)
 {
-	int const k_current_version = 3;
+	int const k_current_version = k_campaign_version_with_position_choice;
 	int       version = get<unsigned short>(stream);
 
 	if (version < 0 || version > k_current_version)
@@ -453,9 +453,9 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	std::string name;
 	std::string description;
 
-	if (!read_string16(stream, name) || (version >= 1 && !read_string16(stream, description)))
+	if (!read_string16(stream, name) || (version >= k_campaign_version_with_description && !read_string16(stream, description)))
 		return false;
-	if (version < 2)
+	if (version < k_campaign_version_with_carryover)
 	{
 		m_can_carry_out = false;
 		m_has_carry_in = false;
@@ -473,7 +473,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 			m_carry_in_campaigns.clear();
 		m_can_carry_out = get<bool>(stream);
 	}
-	if (version < 3)
+	if (version < k_campaign_version_with_position_choice)
 		m_position_choice.clear();
 	else if (!m_position_choice.read(stream))
 		return false;

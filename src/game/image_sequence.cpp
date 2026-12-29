@@ -22,6 +22,8 @@ bool g_disable_frames_drwaing = false;
 
 namespace
 {
+int const k_version_with_sequence_type = 3; // and with the numbers of the base frame and its shadow
+int const k_version = k_version_with_sequence_type;
 
 enum t_layer_type
 {
@@ -511,7 +513,7 @@ bool t_image_sequence_24::read(std::streambuf& stream)
 	try
 	{
 		version = get<unsigned short>(stream);
-		if (version >= 3)
+		if (version >= k_version_with_sequence_type)
 		{
 			m_sequence_type = get<unsigned short>(stream);
 			m_base_frame = get<short>(stream);
@@ -557,7 +559,7 @@ bool t_image_sequence_24::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<unsigned short>(stream, 3);
+		put<unsigned short>(stream, k_version);
 		put<unsigned short>(stream, m_sequence_type);
 		put<short>(stream, m_base_frame);
 		put<short>(stream, m_base_shadow);

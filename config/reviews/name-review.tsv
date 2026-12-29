@@ -3724,12 +3724,20 @@ enumerator	-::t_calculator_base::t_edge::k_edge_both	src/game/transition_calcula
 enumerator	-::t_calculator_base::t_edge::k_edge_corner	src/game/transition_calculator.cpp	text: corner		
 enumerator	-::t_calculator_base::t_edge::k_edge_left	src/game/transition_calculator.cpp	text: left		
 enumerator	-::t_calculator_base::t_edge::k_edge_right	src/game/transition_calculator.cpp	text: right		
+constant	k_team_view_nothing	include/game/abstract_adventure_map.h	-		
+constant	k_view_cell_shift	include/game/abstract_adventure_map.h	-	keep	compute_view_rect divides pixels by a square with it
+constant	k_view_cell_size	include/game/abstract_adventure_map.h	-	keep	compute_view_rect rounds up to a square with it
 constant	k_underlay_depth	include/game/abstract_combat_object.h	-	keep	get_depth adds it for is_underlay
+constant	k_current_script_version	include/game/abstract_script_action.h	-		
+constant	k_script_version_with_creature_array_version	include/game/abstract_script_action.h	-		
+constant	k_script_version_with_material	include/game/abstract_script_action.h	-		
+constant	k_script_version_with_message_text	include/game/abstract_script_action.h	-		
+constant	k_script_version_with_patrol	include/game/abstract_script_action.h	-		
 constant	k_max_tile_vertex_height	include/game/abstract_tile.h	-		
 constant	k_ship_gold_cost	include/game/adv_shipyard.h	-		
 constant	k_ship_wood_cost	include/game/adv_shipyard.h	-		
 constant	k_gold_minus_experience	include/game/adv_treasure_chest.h	-		
-constant	k_days_in_week	include/game/adventure_map.h	-		
+constant	k_normal_animation_speed	include/game/animated_window.h	-		
 constant	k_melee_cursor_count	include/game/battlefield.h	-	keep	the length of k_melee_cursors, one for each direction of a blow
 constant	k_battlefield_cell_size	include/game/battlefield_size.h	-	keep	nothing reads it; raw_cell_hit_test takes 32 to 16 for a cell
 constant	k_battlefield_height	include/game/battlefield_size.h	-	keep	the height of the largest view; get_battlefield_view_size divides by it
@@ -3739,25 +3747,116 @@ constant	k_battlefield_tile_size	include/game/battlefield_size.h	-	keep	nothing 
 constant	k_battlefield_width	include/game/battlefield_size.h	-	keep	the width of the largest view; get_model_scale divides by it
 constant	k_combat_tile_height	include/game/battlefield_size.h	-	keep	convert_map_point_to_screen gets it as the height of a cell
 constant	k_half_battlefield_cell	include/game/battlefield_size.h	-	keep	get_cell_center adds it to the corner of a cell
+constant	k_subcell_shift	include/game/battlefield_size.h	-		
+constant	k_full_volume	include/game/bink_window.h	-		
 constant	k_opaque_alpha	include/game/bitmap_layer.h	-		
+constant	k_selection_opacity	include/game/blend_window.h	-		
+constant	k_days_in_month	include/game/calendar.h	-		
+constant	k_days_in_week	include/game/calendar.h	-		
+constant	k_weeks_in_month	include/game/calendar.h	-		
+constant	k_caravan_block_size	include/game/caravan.h	-		
 constant	k_caravan_movement	include/game/caravan.h	-		
-constant	k_normal_brightness	include/game/combat_actor.h	-	keep	set_color changes nothing for it
-constant	k_normal_saturation	include/game/combat_actor.h	-	keep	set_saturation changes nothing for it
 constant	t_combat_area_shader_map::k_no_bounds	include/game/combat_area_shader_map.h	-	keep	the rectangle of a map in which no cell has been set
 constant	k_breath_range	include/game/combat_creature.h	-	keep	multi_attack adds it to the range of the attack for a breath
 constant	k_haste_movement	include/game/combat_creature.h	-	keep	get_combat_movement adds it for Haste
 constant	k_haste_speed	include/game/combat_creature.h	-	keep	get_speed adds it for Haste
 constant	k_sanctuary_turns	include/game/combat_creature.h	-	keep	set_spell makes it the duration of Sanctuary
-constant	k_basic_terrain_count	include/game/combat_obstacle_placer.h	-	keep	the length of t_obstacle_weighting::terrain, one for each basic terrain
-constant	k_step_cost	include/game/combat_path_finder_base.h	-	keep	push_first_point and initialize write it as the cost of a step
+constant	k_first_strike_distance	include/game/combat_path.h	-		
+constant	k_step_cost	include/game/combat_path.h	-	keep	push_first_point and initialize write it as the cost of a step
 constant	k_conservatory_level_count	include/game/conservatory_spell_counts.h	-		
 constant	k_conservatory_spell_counts	include/game/conservatory_spell_counts.h	-		
+constant	k_guard_radius	include/game/creature_array.h	-		
+constant	k_guard_radius_in_place	include/game/creature_array.h	-		
 constant	k_creature_array_wrapper_movement	include/game/creature_array_wrapper.h	-		
 constant	k_ring_columns	include/game/creature_rings.h	-		
 constant	k_ring_rows	include/game/creature_rings.h	-		
+constant	k_basic_terrain_cost	include/game/creature_stack.h	-		
+constant	k_front_of_backpack	include/game/creature_stack.h	-		
+constant	k_creature_unit	include/game/creature_traits.h	-		
+constant	k_normal_brightness	include/game/hue_pixel.h	-	keep	set_color changes nothing for it
+constant	k_normal_saturation	include/game/hue_pixel.h	-	keep	set_saturation changes nothing for it
+constant	k_minimum_idle_delay	include/game/idle_processor.h	-		
 constant	k_large_map_size	include/game/map_size.h	-		
 constant	k_medium_map_size	include/game/map_size.h	-		
 constant	k_small_map_size	include/game/map_size.h	-		
+constant	k_abstract_town_map_version_with_ai_importance	include/game/map_version.h	-		
+constant	k_abstract_town_map_version_with_buildings	include/game/map_version.h	-		
+constant	k_abstract_town_map_version_with_garrison	include/game/map_version.h	-		
+constant	k_abstract_town_map_version_with_owner	include/game/map_version.h	-		
+constant	k_abstract_town_map_version_with_school_skills	include/game/map_version.h	-		
+constant	k_abstract_town_map_version_with_separate_event_lists	include/game/map_version.h	-		
+constant	k_army_map_version_with_ai_importance	include/game/map_version.h	-		
+constant	k_army_map_version_with_all_stacks	include/game/map_version.h	-		
+constant	k_army_map_version_with_boat	include/game/map_version.h	-		
+constant	k_army_map_version_with_events	include/game/map_version.h	-		
+constant	k_army_map_version_with_optional_patrol	include/game/map_version.h	-		
+constant	k_army_map_version_with_owner	include/game/map_version.h	-		
+constant	k_army_map_version_with_patrol	include/game/map_version.h	-		
+constant	k_army_map_version_with_start_creatures	include/game/map_version.h	-		
+constant	k_campaign_version_with_carryover	include/game/map_version.h	-		
+constant	k_campaign_version_with_description	include/game/map_version.h	-		
+constant	k_campaign_version_with_position_choice	include/game/map_version.h	-		
+constant	k_current_map_version	include/game/map_version.h	-		
+constant	k_current_tile_version	include/game/map_version.h	-		
+constant	k_dwelling_map_version_with_events	include/game/map_version.h	-		
+constant	k_garrison_map_version_with_garrison	include/game/map_version.h	-		
+constant	k_garrison_map_version_with_owner	include/game/map_version.h	-		
+constant	k_hero_map_version_with_ai_importance	include/game/map_version.h	-		
+constant	k_hero_map_version_with_artifacts	include/game/map_version.h	-		
+constant	k_hero_map_version_with_events	include/game/map_version.h	-		
+constant	k_hero_map_version_with_level	include/game/map_version.h	-		
+constant	k_hero_map_version_with_skills	include/game/map_version.h	-		
+constant	k_hero_map_version_with_small_bonuses	include/game/map_version.h	-		
+constant	k_hero_map_version_with_spells	include/game/map_version.h	-		
+constant	k_map_version_with_ai_importance	include/game/map_version.h	-		
+constant	k_map_version_with_anti_stealth	include/game/map_version.h	-		
+constant	k_map_version_with_army_data	include/game/map_version.h	-		
+constant	k_map_version_with_carryover_artifacts	include/game/map_version.h	-		
+constant	k_map_version_with_carryover_description	include/game/map_version.h	-		
+constant	k_map_version_with_custom_conditions	include/game/map_version.h	-		
+constant	k_map_version_with_custom_lists	include/game/map_version.h	-		
+constant	k_map_version_with_cut_scenes	include/game/map_version.h	-		
+constant	k_map_version_with_cut_scenes_in_header	include/game/map_version.h	-		
+constant	k_map_version_with_description	include/game/map_version.h	-		
+constant	k_map_version_with_expansion	include/game/map_version.h	-		
+constant	k_map_version_with_multiplayer	include/game/map_version.h	-		
+constant	k_map_version_with_new_terrain_types	include/game/map_version.h	-		
+constant	k_map_version_with_obelisk_data	include/game/map_version.h	-		
+constant	k_map_version_with_object_data	include/game/map_version.h	-		
+constant	k_map_version_with_placed_events	include/game/map_version.h	-		
+constant	k_map_version_with_player_list	include/game/map_version.h	-		
+constant	k_map_version_with_player_options	include/game/map_version.h	-		
+constant	k_map_version_with_qualified_object_type	include/game/map_version.h	-		
+constant	k_map_version_with_rock_terrain	include/game/map_version.h	-		
+constant	k_map_version_with_script_events	include/game/map_version.h	-		
+constant	k_map_version_with_separate_event_lists	include/game/map_version.h	-		
+constant	k_map_version_with_standard_victory_option	include/game/map_version.h	-		
+constant	k_map_version_with_teams	include/game/map_version.h	-		
+constant	k_map_version_with_tile_visibility	include/game/map_version.h	-		
+constant	k_map_version_with_timed_events	include/game/map_version.h	-		
+constant	k_map_version_with_vertex_heights	include/game/map_version.h	-		
+constant	k_map_version_with_wide_size	include/game/map_version.h	-		
+constant	k_oldest_abstract_town_map_version	include/game/map_version.h	-		
+constant	k_oldest_hero_map_version	include/game/map_version.h	-		
+constant	k_oldest_map_header_version	include/game/map_version.h	-		
+constant	k_original_tile_version	include/game/map_version.h	-		
+constant	k_random_dwelling_map_version_with_events	include/game/map_version.h	-		
+constant	k_random_dwelling_map_version_with_link	include/game/map_version.h	-		
+constant	k_random_monster_map_version_with_events	include/game/map_version.h	-		
+constant	k_random_monster_map_version_with_link	include/game/map_version.h	-		
+constant	k_random_monster_map_version_with_patrol	include/game/map_version.h	-		
+constant	k_random_monster_map_version_with_strength	include/game/map_version.h	-		
+constant	k_random_shrine_map_version_with_link	include/game/map_version.h	-		
+constant	k_random_town_map_version_with_link	include/game/map_version.h	-		
+constant	k_shrine_map_version_with_spell_set_version	include/game/map_version.h	-		
+constant	k_shrine_map_version_with_spells	include/game/map_version.h	-		
+constant	k_tile_version_with_anti_stealth	include/game/map_version.h	-		
+constant	k_tile_version_with_new_terrain_types	include/game/map_version.h	-		
+constant	k_tile_version_with_rock_terrain	include/game/map_version.h	-		
+constant	k_tile_version_with_visibility	include/game/map_version.h	-		
+constant	k_town_map_version_with_spells	include/game/map_version.h	-		
+constant	k_game_cursor	include/game/menu_commands.h	-		
+constant	k_game_icon	include/game/menu_commands.h	-		
 constant	k_menu_with_cheats	include/game/menu_commands.h	-		
 constant	k_menu_without_cheats	include/game/menu_commands.h	-		
 constant	k_tiles_per_metatile	include/game/metatile_map.h	-		
@@ -3768,12 +3867,77 @@ constant	k_large_portrait_size	include/game/portrait_size.h	-
 constant	k_small_portrait_size	include/game/portrait_size.h	-		
 constant	k_free_rect_count	include/game/rect_list_cache.h	-		
 constant	k_max_free_rect_count	include/game/rect_list_cache.h	-		
+constant	k_first_saved_game_version_with_skipped_number	include/game/saved_game_version.h	-		
+constant	k_first_saved_game_version_with_states_last	include/game/saved_game_version.h	-		
+constant	k_last_saved_game_version_with_skipped_number	include/game/saved_game_version.h	-		
+constant	k_last_saved_game_version_with_states_last	include/game/saved_game_version.h	-		
+constant	k_last_saved_game_version_without_deletion_markers	include/game/saved_game_version.h	-		
+constant	k_last_saved_game_version_without_placed_events	include/game/saved_game_version.h	-		
+constant	k_last_saved_game_version_without_script_variables	include/game/saved_game_version.h	-		
+constant	k_last_saved_game_version_without_skipped_byte	include/game/saved_game_version.h	-		
+constant	k_oldest_saved_game_version	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_ai_data	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_ai_importance	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_allowed_lists	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_anti_stealth	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_bridges	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_bridges_in_events	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_campaign	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_caravan_caches	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_caravans	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_carry_out_data	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_carryover	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_combat	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_completed_obelisks	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_conditions	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_cut_scenes	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_defeated_heroes	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_difficulty	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_event_ticks	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_events	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_expansion	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_global_id_counter	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_global_ids	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_guards_can_move	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_monthly_creatures	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_multi_scenario	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_neutral_turn	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_new_model_flag	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_new_terrain_types	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_obelisk_artifacts	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_obelisk_data	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_obelisk_markers	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_obelisk_treasures	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_object_states	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_paired_gates	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_password	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_path_version	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_player_conditions	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_player_replays	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_players	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_position_choice	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_qualified_object_type	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_removed_states	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_replay_buffers	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_rock_terrain	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_scenario_scores	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_separate_event_lists	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_shroud_transitions	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_standard_victory_option	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_states_first	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_teams	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_tile_visibility	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_turn_duration	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_turn_limit	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_turn_time	include/game/saved_game_version.h	-		
+constant	k_saved_game_version_with_valid_difficulty	include/game/saved_game_version.h	-		
 constant	k_max_campaign_score	include/game/score_computer.h	-		
 constant	k_max_scenario_score	include/game/score_computer.h	-		
 constant	k_pi	include/game/screen_point.h	-		
 constant	k_game_graphics_mode_count	include/game/screen_resolution.h	-		
 constant	k_primary_skill_limit	include/game/skill.h	-		
 constant	k_silent	include/game/sound_configurations.h	-		
+constant	k_spell_level_count	include/game/spell_properties.h	-		
 constant	k_spell_property_adventure	include/game/spell_properties.h	-		
 constant	k_spell_property_affects_defense	include/game/spell_properties.h	-		
 constant	k_spell_property_affects_elementals	include/game/spell_properties.h	-		
@@ -3806,17 +3970,24 @@ constant	k_spell_property_teachable	include/game/spell_properties.h	-
 constant	k_max_luck	include/game/stat_type.h	-		
 constant	k_max_morale	include/game/stat_type.h	-		
 constant	k_terrain_subtype_max	include/game/terrain.h	-		
+constant	k_basic_terrain_count	include/game/terrain_type.h	-	keep	the length of t_obstacle_weighting::terrain, one for each basic terrain
 constant	k_max_tile_height	include/game/tile_height.h	-		
 constant	k_adventure_tile_height	include/game/tile_size.h	-		
 constant	k_adventure_tile_width	include/game/tile_size.h	-		
 constant	k_tile_size	include/game/tile_size.h	-		
+constant	k_text_drift_delay	include/game/timed_window.h	-		
+constant	k_text_duration	include/game/timed_window.h	-		
+constant	k_city_hall_gold	include/game/town.h	-		
 constant	k_dwelling_count	include/game/town.h	-		
+constant	k_grail_gold	include/game/town.h	-		
 constant	k_population_scale	include/game/town.h	-		
+constant	k_town_hall_gold	include/game/town.h	-		
+constant	k_village_hall_gold	include/game/town.h	-		
 constant	k_transition_code_count	include/game/transition_coordinates.h	-		
+constant	k_school_skill_count	include/game/university_diploma.h	-		
+constant	k_drop_shadow_distance	include/game/window.h	-		
 constant	k_suffix_count	src/game/abbreviate_number.cpp	-		
 constant	k_suffixes	src/game/abbreviate_number.cpp	-		
-constant	-::k_view_cell_shift	src/game/abstract_adventure_map.cpp	-		
-constant	-::k_view_cell_size	src/game/abstract_adventure_map.cpp	-		
 constant	-::k_view_cell_top	src/game/abstract_adventure_map.cpp	-		
 constant	k_default_map_name	src/game/abstract_adventure_map.cpp	key: default_map_name.misc		
 constant	k_no_artifact	src/game/abstract_combat_creature.cpp	-	keep	get_artifact gives it back for a summoned creature, which has none
@@ -3830,11 +4001,24 @@ constant	-::k_visibility_bits	src/game/abstract_tile.cpp	-
 constant	-::k_visibility_mask	src/game/abstract_tile.cpp	-		
 constant	k_map_version	src/game/abstract_town.cpp	-		
 constant	k_oldest_map_version	src/game/abstract_town.cpp	-		
+constant	k_version_with_ai_importance	src/game/abstract_town.cpp	-		
+constant	k_version_with_creature_array_version	src/game/abstract_town.cpp	-		
+constant	k_version_with_custom_name_flag	src/game/abstract_town.cpp	-		
+constant	k_version_with_event_versions	src/game/abstract_town.cpp	-		
+constant	k_version_with_events	src/game/abstract_town.cpp	-		
+constant	k_version_with_patrol	src/game/abstract_town.cpp	-		
 constant	-::k_experience	src/game/academy.cpp	-		
 constant	-::k_registration	src/game/academy.cpp	as in adv_altar		
+constant	-::k_version	src/game/actor_sequence.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_owners	src/game/actor_sequence.cpp	-		
 constant	-::k_map_version	src/game/adv_abandoned_mine.cpp	-		
 constant	-::k_maximum_loss	src/game/adv_abandoned_mine.cpp	-		
 constant	-::k_version	src/game/adv_abandoned_mine.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_creature_array_version	src/game/adv_abandoned_mine.cpp	-		
+constant	-::k_version	src/game/adv_actor_model_definition.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_flag_offset	src/game/adv_actor_model_definition.cpp	-		
+constant	-::k_version_with_offset	src/game/adv_actor_model_definition.cpp	-		
+constant	-::k_version_with_walk_lengths	src/game/adv_actor_model_definition.cpp	-		
 constant	-::k_base_value	src/game/adv_altar.cpp	-		
 constant	-::k_model_names	src/game/adv_altar.cpp	-		
 constant	-::k_random_map_version	src/game/adv_altar.cpp	-		
@@ -3881,8 +4065,13 @@ constant	-::k_old_population_unit	src/game/adv_dwelling.cpp	-
 constant	-::k_random_map_version	src/game/adv_dwelling.cpp	-		
 constant	-::k_text_no_room	src/game/adv_dwelling.cpp	key: no_room.dwelling		
 constant	-::k_version	src/game/adv_dwelling.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_creature_array	src/game/adv_dwelling.cpp	-		
+constant	-::k_version_with_creature_array_version	src/game/adv_dwelling.cpp	-		
+constant	-::k_version_with_events	src/game/adv_dwelling.cpp	-		
+constant	-::k_version_with_finer_population	src/game/adv_dwelling.cpp	-		
 constant	-::k_registration	src/game/adv_fountain.cpp	as in adv_altar		
 constant	k_version	src/game/adv_garrison.cpp	as in battlefield_passablity_map		
+constant	k_version_with_base_version	src/game/adv_garrison.cpp	-		
 constant	-::k_ai_value	src/game/adv_keymaster_tent.cpp	-		
 constant	-::k_registration	src/game/adv_keymaster_tent.cpp	as in adv_altar		
 constant	-::k_backpack_registration	src/game/adv_mages_chest.cpp	-		
@@ -3911,6 +4100,11 @@ constant	-::k_misc_buildings	src/game/adv_object_list_image.cpp	-
 constant	-::k_small_size	src/game/adv_object_list_image.cpp	-		
 constant	-::k_footprint_version	src/game/adv_object_model.cpp	-		
 constant	-::k_version	src/game/adv_object_model.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_blocked_edges	src/game/adv_object_model.cpp	-		
+constant	-::k_version_with_flag	src/game/adv_object_model.cpp	-		
+constant	-::k_version_with_flatness	src/game/adv_object_model.cpp	-		
+constant	-::k_version_with_footprint_version	src/game/adv_object_model.cpp	-		
+constant	-::k_version_with_type	src/game/adv_object_model.cpp	-		
 constant	k_random_artifact_level_count	src/game/adv_object_type.cpp	-		
 constant	-::k_registration	src/game/adv_ocean_bottle.cpp	as in adv_altar		
 constant	-::k_map_version	src/game/adv_prison.cpp	-		
@@ -3941,7 +4135,6 @@ constant	-::k_gems_cost	src/game/adv_tree_of_knowledge.cpp	-
 constant	-::k_gold_cost	src/game/adv_tree_of_knowledge.cpp	-		
 constant	-::k_version	src/game/adv_tree_of_knowledge.cpp	as in battlefield_passablity_map		
 constant	-::k_loss_divisor	src/game/adv_whirlpool.cpp	-		
-constant	-::k_days_in_week	src/game/adv_windmill.cpp	-		
 constant	-::k_map_version	src/game/adv_windmill.cpp	-		
 constant	-::k_registration	src/game/adv_windmill.cpp	as in adv_altar		
 constant	-::k_version	src/game/adv_windmill.cpp	as in battlefield_passablity_map		
@@ -3956,6 +4149,7 @@ constant	-::k_old_target_bonus	src/game/adventure_ai.cpp	-
 constant	-::k_safe_value	src/game/adventure_ai.cpp	-		
 constant	-::k_value_scale	src/game/adventure_ai.cpp	-		
 constant	k_direction_angles	src/game/adventure_ai.cpp	-		
+constant	k_direction_tolerance	src/game/adventure_ai.cpp	-		
 constant	k_forbidden_limit	src/game/adventure_ai.cpp	-		
 constant	k_half_pi	src/game/adventure_ai.cpp	-		
 constant	k_quarter_pi	src/game/adventure_ai.cpp	-		
@@ -3965,14 +4159,13 @@ constant	k_three_quarters_pi	src/game/adventure_ai.cpp	-
 constant	k_two_pi	src/game/adventure_ai.cpp	-		
 constant	k_unlimited_movement	src/game/adventure_ai.cpp	-		
 constant	k_wander_angle	src/game/adventure_ai.cpp	-		
+constant	k_wander_radius	src/game/adventure_ai.cpp	-		
+constant	k_sector_margin	src/game/adventure_enemy_marker.cpp	-		
 constant	-::k_compression	src/game/adventure_events_base.cpp	-		
-constant	-::k_block_size	src/game/adventure_events_create_caravan.cpp	-		
-constant	-::k_block_size	src/game/adventure_events_destroy_caravan.cpp	-		
 constant	-::k_duration	src/game/adventure_events_look_trigger.cpp	-		
 constant	-::k_text_cannot_act	src/game/adventure_events_playback.cpp	key: cannot_act_during_replay_turn.error		
 constant	-::k_duration	src/game/adventure_events_set_action.cpp	-		
 constant	-::k_new_model_duration	src/game/adventure_events_update.cpp	-		
-constant	-::k_block_size	src/game/adventure_events_update_caravan.cpp	-		
 constant	-::k_hot_key_cast_spell	src/game/adventure_frame.cpp	-		
 constant	-::k_hot_key_dig	src/game/adventure_frame.cpp	-		
 constant	-::k_hot_key_end_turn	src/game/adventure_frame.cpp	-		
@@ -4149,9 +4342,11 @@ constant	k_unexplored_text	src/game/adventure_map_window.cpp	key: unexplored.des
 constant	k_view_margin	src/game/adventure_map_window.cpp	-		
 constant	k_border_size	src/game/adventure_map_window_base.cpp	-		
 constant	k_top_border_size	src/game/adventure_map_window_base.cpp	-		
+constant	k_block_size	src/game/adventure_object_memory_cache.cpp	-		
 constant	k_barrier_weight	src/game/adventure_path_finder.cpp	-		
 constant	k_danger_weight	src/game/adventure_path_finder.cpp	-		
 constant	k_enemy_penalty	src/game/adventure_path_finder.cpp	-		
+constant	k_good_road_cost	src/game/adventure_path_finder.cpp	-		
 constant	k_path_data_version	src/game/adventure_path_finder.cpp	-		
 constant	k_path_point_version	src/game/adventure_path_finder.cpp	-		
 constant	k_path_version	src/game/adventure_path_finder.cpp	-		
@@ -4188,10 +4383,20 @@ constant	k_value_of_luck	src/game/ai_value.cpp	-
 constant	k_value_of_morale	src/game/ai_value.cpp	-		
 constant	k_value_of_normal_melee	src/game/ai_value.cpp	-		
 constant	k_value_of_ranged_attack	src/game/ai_value.cpp	-		
+constant	-::k_greatest_version	src/game/animation.cpp	-		
+constant	-::k_version	src/game/animation.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_base_point	src/game/animation.cpp	-		
 constant	-::k_charm_experience	src/game/army.cpp	-		
 constant	-::k_diplomacy_experience	src/game/army.cpp	-		
 constant	k_map_version	src/game/army.cpp	-		
 constant	k_version	src/game/army.cpp	as in battlefield_passablity_map		
+constant	k_version_with_ai_importance	src/game/army.cpp	-		
+constant	k_version_with_ai_wander_direction	src/game/army.cpp	-		
+constant	k_version_with_boat	src/game/army.cpp	-		
+constant	k_version_with_bridges	src/game/army.cpp	-		
+constant	k_version_with_creature_array_version	src/game/army.cpp	-		
+constant	k_version_with_events	src/game/army.cpp	-		
+constant	k_version_with_initial_strength	src/game/army.cpp	-		
 constant	k_text_army_right_click_text	src/game/army_dialog.cpp	key: army_right_click_text.misc		
 constant	-::k_hot_key_biography	src/game/army_dialog_base.cpp	-		
 constant	-::k_hot_key_cast_spell	src/game/army_dialog_base.cpp	-		
@@ -4254,6 +4459,10 @@ constant	k_text_spacing	src/game/basic_dialog.cpp	-
 constant	k_title_bitmaps	src/game/basic_dialog.cpp	-		
 constant	k_window_spacing	src/game/basic_dialog.cpp	-		
 constant	k_battlefield_version	src/game/battlefield.cpp	-	keep	write puts it first, read refuses a greater one
+constant	k_battlefield_version_with_cell_version	src/game/battlefield.cpp	-		
+constant	k_battlefield_version_with_magic_dampener	src/game/battlefield.cpp	-		
+constant	k_battlefield_version_with_object_version	src/game/battlefield.cpp	-		
+constant	k_battlefield_version_with_sanctuary_limits	src/game/battlefield.cpp	-		
 constant	k_blocked_cursor	src/game/battlefield.cpp	key: cursor.blocked	keep	the text or picture "cursor.blocked"
 constant	k_castle_wall_bonuses	src/game/battlefield.cpp	-	keep	get_castle_wall_bonus takes the one of the level
 constant	k_combat_action_block	src/game/battlefield.cpp	key: combat_action.block	keep	the text or picture "combat_action.block"
@@ -4266,8 +4475,10 @@ constant	k_combat_action_ranged_attack	src/game/battlefield.cpp	key: combat_acti
 constant	k_combat_action_ranged_retaliation	src/game/battlefield.cpp	key: combat_action.ranged_retaliation	keep	the text or picture "combat_action.ranged_retaliation"
 constant	k_combat_action_regenerate_ability	src/game/battlefield.cpp	key: combat_action.regenerate_ability	keep	the text or picture "combat_action.regenerate_ability"
 constant	k_combat_action_wait	src/game/battlefield.cpp	key: combat_action.wait	keep	the text or picture "combat_action.wait"
+constant	k_covering_alpha	src/game/battlefield.cpp	-		
 constant	k_fly_cursor	src/game/battlefield.cpp	key: cursor.combat.fly	keep	the text or picture "cursor.combat.fly"
 constant	k_garrison_castle	src/game/battlefield.cpp	key: garrison.garrison	keep	the castle "garrison.garrison", for a place that is no town
+constant	k_idle_check_delay	src/game/battlefield.cpp	-		
 constant	k_incapacitating_spells	src/game/battlefield.cpp	-	keep	set_acting shows the first of them that is active and lets the creature miss its turn
 constant	k_info_cursor	src/game/battlefield.cpp	key: cursor.combat.info	keep	the text or picture "cursor.combat.info"
 constant	k_melee_cursors	src/game/battlefield.cpp	-	keep	the pictures "cursor.combat.melee", one for each direction
@@ -4305,14 +4516,17 @@ constant	k_turns_without_sanctuary	src/game/battlefield.cpp	-	keep	sanctuary_end
 constant	k_walk_cursor	src/game/battlefield.cpp	key: cursor.combat.walk	keep	the text or picture "cursor.combat.walk"
 constant	k_wish_to_retreat	src/game/battlefield.cpp	key: wish_to_retreat.combat	keep	the text or picture "wish_to_retreat.combat"
 constant	k_wish_to_surrender	src/game/battlefield.cpp	key: wish_to_surrender.combat	keep	the text or picture "wish_to_surrender.combat"
+constant	-::k_solid	src/game/battlefield_preset_map.cpp	-		
 constant	-::k_version	src/game/battlefield_preset_map.cpp	as in battlefield_passablity_map	keep	write puts it first; other units of the debug map have the name for this
 constant	k_file_version	src/game/battlefield_terrain_map.cpp	-	keep	write puts it first, read refuses a greater one
 constant	k_river_height	src/game/battlefield_terrain_map.cpp	-	keep	set_river_height gives it to the corners of a river
 constant	k_tile_height	src/game/battlefield_terrain_map.cpp	-	keep	the constructor of t_impl gives it to both maps
-constant	k_tile_version	src/game/battlefield_terrain_map.cpp	-	keep	write puts it second; read passes the number to t_abstract_tile::read
-constant	-::k_view_cell_shift	src/game/battlefield_window.cpp	-	keep	compute_view_rect divides pixels by a square with it
-constant	-::k_view_cell_size	src/game/battlefield_window.cpp	-	keep	compute_view_rect rounds up to a square with it
+constant	-::k_square_shift	src/game/battlefield_window.cpp	-		
+constant	-::k_square_size	src/game/battlefield_window.cpp	-		
 constant	-::k_version	src/game/beastmaster_hut.cpp	as in battlefield_passablity_map		
+constant	-::k_alpha_bits	src/game/bitmap_layer.cpp	-		
+constant	-::k_block_shift	src/game/bitmap_layer.cpp	-		
+constant	-::k_block_size	src/game/bitmap_layer.cpp	-		
 constant	-::k_chaos_arms	src/game/blacksmith_window.cpp	-		
 constant	-::k_chaos_potions	src/game/blacksmith_window.cpp	-		
 constant	-::k_death_arms	src/game/blacksmith_window.cpp	-		
@@ -4441,10 +4655,15 @@ constant	k_text_protected	src/game/can_cast.cpp	key: protected.spells	unresolved
 constant	k_text_spell_protects	src/game/can_cast.cpp	key: spell_protects.spell_name	keep	the text "spell_protects.spell_name", for check_immunity and others
 constant	k_text_too_strong	src/game/can_cast.cpp	key: too_strong.spells	keep	the text "too_strong.spells", for check_illusion
 constant	k_caravan_version	src/game/caravan.cpp	-		
+constant	k_caravan_version_with_id	src/game/caravan.cpp	-		
 constant	k_version	src/game/caravan_memory_cache.cpp	as in battlefield_passablity_map		
 constant	-::k_artifact_version	src/game/carryover_data.cpp	-		
 constant	-::k_hero_version	src/game/carryover_data.cpp	-		
+constant	-::k_hero_version_with_player_color	src/game/carryover_data.cpp	-		
 constant	-::k_version	src/game/carryover_data.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_artifact_owner	src/game/carryover_data.cpp	-		
+constant	-::k_version_with_days	src/game/carryover_data.cpp	-		
+constant	-::k_version_with_scenario_scores	src/game/carryover_data.cpp	-		
 constant	k_damage_keyword	src/game/castle_gate.cpp	-	keep	get_gate_cache takes the keyword of the damage for the name of the model
 constant	k_file_version	src/game/castle_gate.cpp	-	keep	write puts it first, read refuses a greater one
 constant	k_hit_points	src/game/castle_gate.cpp	-	keep	the constructor takes the hit points of the level from it
@@ -4506,8 +4725,16 @@ constant	-::k_text_win_scenario	src/game/cheats.cpp	key: win_scenario.cheats
 constant	-::k_text_wolves	src/game/cheats.cpp	key: wolves.cheats		
 constant	k_height	src/game/cheats.cpp	-		
 constant	k_width	src/game/cheats.cpp	-		
+constant	k_first_delay	src/game/cloud_animation.cpp	-	keep	the delay that the idle processor starts with; both constructors replace it at once
 constant	-::k_combat_actor_version	src/game/combat_actor.cpp	-	keep	write puts it first, read refuses a greater one
 constant	-::k_definition_count	src/game/combat_actor_action.cpp	-	keep	the length of k_definitions, which the constructor of the map gets
+constant	-::k_version	src/game/combat_actor_model_definition.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_footprint_size	src/game/combat_actor_model_definition.cpp	-		
+constant	-::k_version_with_height	src/game/combat_actor_model_definition.cpp	-		
+constant	-::k_version_with_key_frames	src/game/combat_actor_model_definition.cpp	-		
+constant	-::k_version_with_missile_origins	src/game/combat_actor_model_definition.cpp	-		
+constant	-::k_version_with_offset	src/game/combat_actor_model_definition.cpp	-		
+constant	-::k_version_with_walk_lengths	src/game/combat_actor_model_definition.cpp	-		
 constant	k_forced_surrender	src/game/combat_ai.cpp	key: forced_surrender.combat	keep	the text "forced_surrender.combat", for request_surrender; k_text_forced_surrender does not fit the measured order of .bss, this does
 constant	k_text_request_surrender	src/game/combat_ai.cpp	key: request_surrender.misc	keep	the text "request_surrender.misc", for request_surrender
 constant	k_text_suggest_retreat	src/game/combat_ai.cpp	key: suggest_retreat.misc	keep	the text "suggest_retreat.misc", for suggest_retreat
@@ -4521,8 +4748,11 @@ constant	k_combat_action_guardian_robe_effect	src/game/combat_creature.cpp	key: 
 constant	k_combat_action_martyr_protected_effect	src/game/combat_creature.cpp	key: combat_action.martyr_protected_effect	keep	the text or picture "combat_action.martyr_protected_effect"
 constant	k_combat_action_pain_mirror_effect	src/game/combat_creature.cpp	key: combat_action.pain_mirror_effect	keep	the text or picture "combat_action.pain_mirror_effect"
 constant	k_max_damage_rolls	src/game/combat_creature.cpp	-	keep	get_damage rolls for at most so many creatures
+constant	k_morale_speed	src/game/combat_creature.cpp	-		
 constant	k_turn_time	src/game/combat_creature.cpp	-	keep	process_new_turn adds it to m_retaliation_time
+constant	k_turns_without_target	src/game/combat_creature.cpp	-		
 constant	k_version	src/game/combat_creature.cpp	as in battlefield_passablity_map	keep	write puts it first, read refuses a greater one; other units of the debug map have the name for this
+constant	k_version_with_sanctuary_end	src/game/combat_creature.cpp	-		
 constant	k_minimum_town_distance	src/game/combat_escape_data.cpp	-	keep	find_nearest_town refuses a nearer town, and the reason is k_escape_town_too_close
 constant	k_version	src/game/combat_escape_data.cpp	as in battlefield_passablity_map	keep	what the table or the number is for shows in t_abstract_combat_creature::read, t_abstract_combat_creature::write and others
 constant	k_bridge_keyword	src/game/combat_grid_colors.cpp	key: bridge	keep	the keyword "bridge" of the table, whose row gives g_bridge_colors
@@ -4532,8 +4762,12 @@ constant	k_odd_squares_column	src/game/combat_grid_colors.cpp	-	keep	the column 
 constant	k_terrain_colors_count	src/game/combat_grid_colors.cpp	-	keep	the length of g_terrain_colors, one for each basic terrain
 constant	k_yes_keyword	src/game/combat_grid_colors.cpp	key: yes	keep	the keyword "yes" of the table, for a color that is transparent
 constant	-::k_bitmap_count	src/game/combat_label.cpp	-	keep	one picture for each color of a player; set_creature goes through k_player_color_keyword with it
+constant	k_label_delay	src/game/combat_label.cpp	-		
 constant	k_label_depth	src/game/combat_label.cpp	-	keep	get_depth takes it off
 constant	k_label_height	src/game/combat_label.cpp	-	keep	compute_position adds it to the height of the creature
+constant	-::k_version	src/game/combat_object_model.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_columns	src/game/combat_object_model.cpp	-		
+constant	-::k_version_with_type	src/game/combat_object_model.cpp	-		
 constant	-::k_frequency_keywords	src/game/combat_obstacle_placer.cpp	-	keep	the keywords of t_frequency_type
 constant	k_adjacent_weights	src/game/combat_obstacle_placer.cpp	-	keep	read_adjacent_weights takes the weight of a frequency from it
 constant	k_chance	src/game/combat_obstacle_placer.cpp	-	keep	the constructor of t_obstacle_placer_data writes it
@@ -4611,7 +4845,7 @@ constant	-::k_chaos_upper_ship	src/game/combat_window.cpp	-	unresolved	the pictu
 constant	-::k_death_lower_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
 constant	-::k_death_single_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
 constant	-::k_death_upper_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
-constant	-::k_evil_bridge	src/game/combat_window.cpp	-	unresolved	what it registers speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
+constant	-::k_evil_bridge	src/game/combat_window.cpp	-	unresolved	the preset map of this bridge speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	-::k_hot_key_auto_combat	src/game/combat_window.cpp	-	keep	the text "auto_combat.hot_keys", for t_combat_window::create_buttons
 constant	-::k_hot_key_cast_spell_combat	src/game/combat_window.cpp	-	keep	the text "cast_spell_combat.hot_keys", for t_combat_window::create_buttons
 constant	-::k_hot_key_combat_grid_toggle	src/game/combat_window.cpp	-	keep	the text "combat_grid_toggle.hot_keys", for t_combat_window::key_down
@@ -4629,14 +4863,13 @@ constant	-::k_might_upper_ship	src/game/combat_window.cpp	-	unresolved	the pictu
 constant	-::k_nature_lower_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
 constant	-::k_nature_single_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
 constant	-::k_nature_upper_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
-constant	-::k_normal_bridge	src/game/combat_window.cpp	-	unresolved	what it registers speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
+constant	-::k_normal_bridge	src/game/combat_window.cpp	-	unresolved	the preset map of this bridge speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	-::k_order_lower_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
 constant	-::k_order_single_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
 constant	-::k_order_upper_ship	src/game/combat_window.cpp	-	unresolved	the picture of the ship of this town, lower for the attacker, upper for the defender. All 18 have one form, and this one does not stand in the measured order of .bss; settled by the form that does, see config/reviews/bss-names.tsv
 constant	k_any_distance	src/game/combat_window.cpp	-	keep	shift_creature stops at what stands in the way long before
 constant	k_arrange_order	src/game/combat_window.cpp	-	keep	auto_arrange tries the places of the army in this order
 constant	k_auto_combat_button	src/game/combat_window.cpp	key: button.combat.auto	keep	the text "button.combat.auto", for t_combat_window::create_buttons
-constant	k_basic_terrain_count	src/game/combat_window.cpp	-	keep	the arrays for the terrains up to k_terrain_subterranean have this length
 constant	k_bitmaps_1024	src/game/combat_window.cpp	-	keep	t_combat_window::initialize takes it for a window of this width
 constant	k_bitmaps_1280	src/game/combat_window.cpp	-	keep	t_combat_window::initialize takes it for a window of this width
 constant	k_bitmaps_800	src/game/combat_window.cpp	-	keep	t_combat_window::initialize takes it for a window of this width
@@ -4646,6 +4879,7 @@ constant	k_cells_per_adventure_tile	src/game/combat_window.cpp	-	keep	choose_ter
 constant	k_combat_music	src/game/combat_window.cpp	-	unresolved	the six pieces "combat.music.1" to 6, one of which initialize plays. The place in .bss does not fit the name: config/reviews/bss-names.tsv; settled by a map of the unit
 constant	k_defend_button	src/game/combat_window.cpp	key: button.combat.defend	keep	the text "button.combat.defend", for t_combat_window::create_buttons
 constant	k_elevation_factor	src/game/combat_window.cpp	-	keep	randomize_elevation gives each part of a rectangle this much of its range
+constant	k_greatest_height	src/game/combat_window.cpp	-	keep	the greatest height that a corner of the terrain can have, beside k_normal_height; the height is stored in a byte
 constant	k_height_shift	src/game/combat_window.cpp	-	keep	set_height and add_point allow 1 << 4 of height for each cell of distance
 constant	k_melee_button	src/game/combat_window.cpp	key: button.combat.melee	keep	the text "button.combat.melee", for t_combat_window::create_buttons
 constant	k_move_button	src/game/combat_window.cpp	key: button.combat.move	keep	the text "button.combat.move", for t_combat_window::create_buttons
@@ -4677,6 +4911,7 @@ constant	k_max_level_reached_multiple	src/game/creature_array.cpp	key: max_level
 constant	k_melee_slots	src/game/creature_array.cpp	-		
 constant	k_ranged_slots	src/game/creature_array.cpp	-		
 constant	k_version	src/game/creature_array.cpp	as in battlefield_passablity_map		
+constant	k_version_with_ai_importance	src/game/creature_array.cpp	-		
 constant	k_ring_names	src/game/creature_array_window.cpp	-		
 constant	k_ring_places	src/game/creature_array_window.cpp	-		
 constant	k_text_needs_movement_many	src/game/creature_array_window.cpp	-		
@@ -4689,15 +4924,24 @@ constant	-::k_maximum_start_days	src/game/creature_bank.cpp	-
 constant	-::k_reward_artifact_value	src/game/creature_bank.cpp	-		
 constant	-::k_value_of_experience	src/game/creature_bank.cpp	-		
 constant	-::k_version	src/game/creature_bank.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_creature_array_version	src/game/creature_bank.cpp	-		
+constant	-::k_version_with_patrol	src/game/creature_bank.cpp	-		
 constant	-::k_keyword_count	src/game/creature_bank_type.cpp	-		
 constant	k_layouts	src/game/creature_info_window.cpp	-		
 constant	k_ring_names	src/game/creature_info_window.cpp	-		
+constant	k_far_range	src/game/creature_stack.cpp	-		
+constant	k_far_short_range	src/game/creature_stack.cpp	-		
 constant	k_no_artifact	src/game/creature_stack.cpp	-		
+constant	k_old_bonus_count	src/game/creature_stack.cpp	-		
 constant	k_terrain_cost_count	src/game/creature_stack.cpp	-		
 constant	k_terrain_costs	src/game/creature_stack.cpp	-		
 constant	k_terrain_masteries	src/game/creature_stack.cpp	-		
 constant	k_terrain_mastery_count	src/game/creature_stack.cpp	-		
 constant	k_version	src/game/creature_stack.cpp	as in battlefield_passablity_map		
+constant	k_version_with_active_spells	src/game/creature_stack.cpp	-		
+constant	k_version_with_exact_movement	src/game/creature_stack.cpp	-		
+constant	k_version_with_more_bonuses	src/game/creature_stack.cpp	-		
+constant	k_version_with_timed_bonuses	src/game/creature_stack.cpp	-		
 constant	-::k_dwelling_creature_count	src/game/creature_traits.cpp	-		
 constant	-::k_dwelling_creatures	src/game/creature_traits.cpp	-		
 constant	-::k_gathering_storm_count	src/game/creature_traits.cpp	-		
@@ -4888,7 +5132,6 @@ constant	k_text_question	src/game/dialog_enemy_runs.cpp	key: enemy_runs_question
 constant	k_text_quick_combat	src/game/dialog_enemy_runs.cpp	key: enemy_runs_quick_combat.misc	keep	the text "enemy_runs_quick_combat.misc", for t_dialog_enemy_runs::t_dialog_enemy_runs and others
 constant	k_text_run	src/game/dialog_enemy_runs.cpp	key: enemy_runs_run.misc	keep	the text "enemy_runs_run.misc", for t_dialog_enemy_runs::t_dialog_enemy_runs
 constant	k_current_version	src/game/dialog_file.cpp	-		
-constant	k_oldest_version	src/game/dialog_file.cpp	-		
 constant	k_signature	src/game/dialog_file.cpp	-		
 constant	k_text_description	src/game/dialog_full_army.cpp	key: description.full_army		
 constant	k_text_new_army_allowed	src/game/dialog_full_army.cpp	key: new_army_allowed.full_army		
@@ -4917,7 +5160,6 @@ constant	k_text_necromancy	src/game/dialog_necromancy.cpp	key: necromancy.misc	k
 constant	k_text_resurrection	src/game/dialog_necromancy.cpp	key: resurrection.misc	keep	the text "resurrection.misc", for t_dialog_necromancy::create_resurrection
 constant	k_button	src/game/dialog_network_direct_connect.cpp	-		
 constant	k_direct_connect_bitmaps	src/game/dialog_network_direct_connect.cpp	-		
-constant	k_drop_shadow_size	src/game/dialog_network_direct_connect.cpp	-		
 constant	k_ip_address_value_name	src/game/dialog_network_direct_connect.cpp	-		
 constant	k_product_name	src/game/dialog_network_direct_connect.cpp	-		
 constant	k_text_cancel	src/game/dialog_network_direct_connect.cpp	key: directconnect_cancel		
@@ -4925,7 +5167,6 @@ constant	k_text_connect	src/game/dialog_network_direct_connect.cpp	key: directco
 constant	k_text_ip_address	src/game/dialog_network_direct_connect.cpp	key: directconnect_ip_address		
 constant	k_text_title	src/game/dialog_network_direct_connect.cpp	-		
 constant	k_button	src/game/dialog_network_host_game.cpp	-		
-constant	k_drop_shadow_size	src/game/dialog_network_host_game.cpp	-		
 constant	k_host_game_bitmaps	src/game/dialog_network_host_game.cpp	-		
 constant	k_max_players	src/game/dialog_network_host_game.cpp	-		
 constant	k_min_players	src/game/dialog_network_host_game.cpp	-		
@@ -5072,6 +5313,8 @@ constant	k_diff_end	src/game/diff.cpp	-
 constant	k_diff_same	src/game/diff.cpp	-		
 constant	k_match_size	src/game/diff.cpp	-		
 constant	k_search_window	src/game/diff.cpp	-		
+constant	-::k_mask_bits	src/game/draw_adventure_tile.cpp	-		
+constant	k_first_data_size	src/game/draw_adventure_tile.cpp	-		
 constant	-::k_file_name	src/game/dump_entire_map_image.cpp	-		
 constant	-::k_top_margin	src/game/dump_entire_map_image.cpp	-		
 constant	k_enemy_charm_result	src/game/enemy_charm_result.cpp	key: enemy_charm_result	keep	the text "enemy_charm_result", for show_enemy_charm_result
@@ -5088,8 +5331,8 @@ constant	-::k_fireball_registration	src/game/fireball.cpp	-	keep	registers t_fir
 constant	-::k_inferno_registration	src/game/fireball.cpp	-	keep	registers t_inferno for k_spell_inferno; the proven ones of combat_spell_single_target are named so
 constant	-::k_kreegan_fire_registration	src/game/fireball.cpp	-	keep	registers t_fireball for k_spell_kreegan_fire; the proven ones of combat_spell_single_target are named so
 constant	-::k_registration	src/game/flotsam.cpp	as in adv_altar		
+constant	-::k_version_limit	src/game/font.cpp	-		
 constant	k_help_balloon_delay	src/game/game_application.cpp	-		
-constant	k_drop_shadow_distance	src/game/game_window.cpp	-		
 constant	k_drop_shadow_opacity	src/game/game_window.cpp	-		
 constant	-::k_map_version	src/game/gateway_base.cpp	-		
 constant	k_text_already_known	src/game/get_artifact_damage_modifier.cpp	key: damage_modifier_already_known.misc	keep	the text "damage_modifier_already_known.misc", for visit_spell of the parchment; the three names so stand in the measured order of .bss
@@ -5112,7 +5355,6 @@ constant	k_combat_defense_reduction	src/game/hero.cpp	-
 constant	k_combat_offense	src/game/hero.cpp	-		
 constant	k_estates_income	src/game/hero.cpp	-		
 constant	k_experience_table	src/game/hero.cpp	-		
-constant	k_front_of_backpack	src/game/hero.cpp	-		
 constant	k_he	src/game/hero.cpp	key: he.hero		
 constant	k_her	src/game/hero.cpp	key: her.hero		
 constant	k_herself	src/game/hero.cpp	key: herself.hero		
@@ -5121,13 +5363,11 @@ constant	k_himself	src/game/hero.cpp	key: himself.hero
 constant	k_his	src/game/hero.cpp	key: his.hero		
 constant	k_magic_resistance	src/game/hero.cpp	-		
 constant	k_map_version	src/game/hero.cpp	-		
-constant	k_map_version_artifacts	src/game/hero.cpp	-		
 constant	k_max_level	src/game/hero.cpp	-		
 constant	k_mining_divisor	src/game/hero.cpp	-		
 constant	k_mining_income	src/game/hero.cpp	-		
 constant	k_necromancy_power	src/game/hero.cpp	-		
 constant	k_nobility_power	src/game/hero.cpp	-		
-constant	k_oldest_map_version	src/game/hero.cpp	-		
 constant	k_pathfinding_cost_reduction	src/game/hero.cpp	-		
 constant	k_pathfinding_move_bonus	src/game/hero.cpp	-		
 constant	k_resurrection_power	src/game/hero.cpp	-		
@@ -5145,6 +5385,23 @@ constant	k_summoned_creatures_2	src/game/hero.cpp	-
 constant	k_summoned_creatures_3	src/game/hero.cpp	-		
 constant	k_summoning_power	src/game/hero.cpp	-		
 constant	k_toughness_defense	src/game/hero.cpp	-		
+constant	k_version_with_ai_importance	src/game/hero.cpp	-		
+constant	k_version_with_biography_id	src/game/hero.cpp	-		
+constant	k_version_with_death	src/game/hero.cpp	-		
+constant	k_version_with_diplomas	src/game/hero.cpp	-		
+constant	k_version_with_eluded_armies	src/game/hero.cpp	-		
+constant	k_version_with_event_versions	src/game/hero.cpp	-		
+constant	k_version_with_events	src/game/hero.cpp	-		
+constant	k_version_with_experience_limit	src/game/hero.cpp	-		
+constant	k_version_with_imprisonment	src/game/hero.cpp	-		
+constant	k_version_with_map_name_flag	src/game/hero.cpp	-		
+constant	k_version_with_model_names	src/game/hero.cpp	-		
+constant	k_version_with_nobility_priority	src/game/hero.cpp	-		
+constant	k_version_with_nobility_town	src/game/hero.cpp	-		
+constant	k_version_with_nobility_town_id	src/game/hero.cpp	-		
+constant	k_version_with_spellcaster_model	src/game/hero.cpp	-		
+constant	k_version_with_summoning_points	src/game/hero.cpp	-		
+constant	k_version_with_toughness_offer	src/game/hero.cpp	-		
 constant	k_waiting_for_remote_player	src/game/hero.cpp	key: waiting_for_remote_player		
 constant	-::k_class_data	src/game/hero_class_properties.cpp	-		
 constant	-::k_magic_keyword	src/game/hero_class_properties.cpp	-		
@@ -5216,8 +5473,9 @@ constant	k_text_title	src/game/hire_hero_dialog.cpp	-
 constant	k_hue_blue	src/game/hue_pixel.cpp	-		
 constant	k_hue_green	src/game/hue_pixel.cpp	-		
 constant	k_hue_range	src/game/hue_pixel.cpp	-		
-constant	-::k_minimum_delay	src/game/idle_processor.cpp	-		
 constant	-::k_wait_without_processors	src/game/idle_processor.cpp	-		
+constant	-::k_version	src/game/image_sequence.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_sequence_type	src/game/image_sequence.cpp	-		
 constant	k_no_help	src/game/interface_help.cpp	-		
 constant	k_capitalize	src/game/keyword_replacer.cpp	key: %capitalize_		
 constant	k_text_the	src/game/keyword_replacer.cpp	key: the.dialog		
@@ -5257,7 +5515,6 @@ constant	k_mage_guild_bitmaps	src/game/mage_guild_window.cpp	-
 constant	k_mage_guild_close_button	src/game/mage_guild_window.cpp	-		
 constant	k_next_hero_button	src/game/mage_guild_window.cpp	-		
 constant	k_next_spell_button	src/game/mage_guild_window.cpp	-		
-constant	k_spell_level_count	src/game/mage_guild_window.cpp	-		
 constant	k_spell_positions	src/game/mage_guild_window.cpp	-		
 constant	k_text_level_spells	src/game/mage_guild_window.cpp	key: level_x_spells.mage_guild		
 constant	k_text_no_knowledge	src/game/mage_guild_window.cpp	key: no_knowledge.mage_guild		
@@ -5327,19 +5584,9 @@ constant	k_text_password_entry_cancelled	src/game/main_menu.cpp	key: password_en
 constant	k_combat_action_mana_leech_ability	src/game/mana_leech.cpp	key: combat_action.mana_leech_ability	keep	the whole key of its text, as in combat_spell and martyr
 constant	-::k_charge_rates	src/game/mana_source.cpp	-		
 constant	-::k_registration	src/game/mana_source.cpp	as in adv_altar		
-constant	-::k_current_version	src/game/map_header.cpp	-		
-constant	-::k_oldest_version	src/game/map_header.cpp	-		
 constant	-::k_progress	src/game/map_header.cpp	-		
 constant	-::k_team_version	src/game/map_header.cpp	-		
-constant	-::k_version_with_carryover_description	src/game/map_header.cpp	-		
-constant	-::k_version_with_cut_scenes	src/game/map_header.cpp	-		
-constant	-::k_version_with_expansion	src/game/map_header.cpp	-		
-constant	-::k_version_with_multiplayer	src/game/map_header.cpp	-		
-constant	-::k_version_with_standard_victory_condition	src/game/map_header.cpp	-		
 constant	-::k_margin_column_width	src/game/map_renderer.cpp	-		
-constant	-::k_team_view_nothing	src/game/map_renderer.cpp	-		
-constant	-::k_view_cell_shift	src/game/map_renderer.cpp	-		
-constant	-::k_view_cell_size	src/game/map_renderer.cpp	-		
 constant	k_client_cursor	src/game/martyr.cpp	key: cursor.combat.martyr_client	keep	the text "cursor.combat.martyr_client", for t_spell_martyr::t_spell_martyr and others
 constant	k_combat_action_martyr_protector_effect	src/game/martyr.cpp	key: combat_action.martyr_protector_effect	keep	the whole key of its text, as in combat_spell; k_text_martyr_protector does not fit the measured order of .bss, this does
 constant	k_martyr_cursor	src/game/martyr.cpp	key: cursor.combat.martyr	keep	the text "cursor.combat.martyr", for t_spell_martyr::t_spell_martyr
@@ -5363,8 +5610,6 @@ constant	k_text_sanctuary_in_timeout	src/game/mass_spell.cpp	key: sanctuary_in_t
 constant	-::k_model_names	src/game/material_pile.cpp	-		
 constant	-::k_random_registration	src/game/material_pile.cpp	as in adv_altar		
 constant	-::k_registration	src/game/material_pile.cpp	as in adv_altar		
-constant	-::k_text_drift_delay	src/game/material_pile.cpp	-		
-constant	-::k_text_duration	src/game/material_pile.cpp	-		
 constant	k_default_block_size	src/game/memory_buffer.cpp	-		
 constant	-::k_gold_income	src/game/mine.cpp	-		
 constant	-::k_material_income	src/game/mine.cpp	-		
@@ -5372,13 +5617,14 @@ constant	-::k_model_names	src/game/mine.cpp	-
 constant	-::k_production	src/game/mine.cpp	-		
 constant	-::k_right_model_names	src/game/mine.cpp	-		
 constant	-::k_version	src/game/mine.cpp	as in battlefield_passablity_map		
-constant	-::k_team_view_nothing	src/game/mini_map_renderer.cpp	-		
+constant	-::k_version_with_base_version	src/game/mine.cpp	-		
 constant	-::k_missile_keyword_count	src/game/missile_type.cpp	-	keep	the length of k_missile_keywords
 constant	-::k_missile_keywords	src/game/missile_type.cpp	-	keep	the keywords of t_missile_type
 constant	k_morale_help	src/game/morale_icon_window.cpp	key: morale.help		
 constant	k_neutral_morale_text	src/game/morale_icon_window.cpp	key: neutral_morale.dialog		
 constant	k_text_morale	src/game/morale_icon_window.cpp	key: morale.dialog		
 constant	-::k_text_cannot_act	src/game/network_event_playback.cpp	key: cannot_act_during_remote_player_turn.error		
+constant	k_max_payload	src/game/network_manager.cpp	-		
 constant	-::k_text_new_class	src/game/new_class_dialog.cpp	key: hero_new_class_text.misc		
 constant	k_bitmaps	src/game/new_game_details.cpp	-		
 constant	k_text_allies	src/game/new_game_details.cpp	key: allies		
@@ -5390,7 +5636,6 @@ constant	k_text_players	src/game/new_game_details.cpp	key: players
 constant	k_text_size	src/game/new_game_details.cpp	key: size		
 constant	k_text_title	src/game/new_game_details.cpp	key: details_title		
 constant	k_text_victory_conditions	src/game/new_game_details.cpp	key: victory_conditions		
-constant	k_drop_shadow_size	src/game/new_map_dialog.cpp	-		
 constant	k_line_count	src/game/new_map_dialog.cpp	-		
 constant	k_map_needs_second_addition	src/game/new_map_dialog.cpp	-		
 constant	k_map_type_icons	src/game/new_map_dialog.cpp	key: icons.map_type		
@@ -5404,7 +5649,6 @@ constant	k_title_height	src/game/new_map_dialog.cpp	-
 constant	k_title_margin	src/game/new_map_dialog.cpp	-		
 constant	k_arrow_bitmaps	src/game/new_map_options_dialog.cpp	-		
 constant	k_banners_16	src/game/new_map_options_dialog.cpp	-		
-constant	k_drop_shadow_size	src/game/new_map_options_dialog.cpp	-		
 constant	k_options_bitmaps	src/game/new_map_options_dialog.cpp	-		
 constant	k_text_alignment	src/game/new_map_options_dialog.cpp	key: Alignment.new_game		
 constant	k_text_color	src/game/new_map_options_dialog.cpp	key: Color.new_game		
@@ -5453,9 +5697,17 @@ constant	k_options_bitmaps	src/game/options_dialog.cpp	-
 constant	k_text_other_armies	src/game/options_dialog.cpp	key: Other_armies.options		
 constant	k_text_speed_off	src/game/options_dialog.cpp	key: speed_off.options		
 constant	k_text_your_armies	src/game/options_dialog.cpp	key: Your_armies.options		
+constant	-::k_version	src/game/overlay_adv_object_image.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_image_version	src/game/overlay_adv_object_image.cpp	-		
+constant	-::k_version_without_shadow_depths	src/game/overlay_adv_object_image.cpp	-		
 constant	-::k_map_format_version	src/game/ownable_event.cpp	-		
 constant	-::k_map_version	src/game/ownable_garrisonable_adv_object.cpp	-		
 constant	-::k_version	src/game/ownable_garrisonable_adv_object.cpp	as in battlefield_passablity_map		
+constant	-::k_version_with_can_remove_garrison	src/game/ownable_garrisonable_adv_object.cpp	-		
+constant	-::k_version_with_creature_array_version	src/game/ownable_garrisonable_adv_object.cpp	-		
+constant	-::k_version_with_events	src/game/ownable_garrisonable_adv_object.cpp	-		
+constant	-::k_version_with_garrison	src/game/ownable_garrisonable_adv_object.cpp	-		
+constant	-::k_version_with_patrol	src/game/ownable_garrisonable_adv_object.cpp	-		
 constant	k_version	src/game/owned_scriptable_adv_object.cpp	as in battlefield_passablity_map		
 constant	k_model_names	src/game/path_arrow.cpp	-		
 constant	k_version	src/game/persistant_grail_data_source.cpp	as in battlefield_passablity_map		
@@ -5466,9 +5718,20 @@ constant	k_initial_budget	src/game/player.cpp	-
 constant	k_replay_shroud_block_size	src/game/player.cpp	-		
 constant	k_replay_terrain_block_size	src/game/player.cpp	-		
 constant	k_version	src/game/player.cpp	as in battlefield_passablity_map		
+constant	k_version_with_ai_importance	src/game/player.cpp	-		
+constant	k_version_with_can_be_human	src/game/player.cpp	-		
+constant	k_version_with_elimination	src/game/player.cpp	-		
+constant	k_version_with_keys	src/game/player.cpp	-		
+constant	k_version_with_max_level	src/game/player.cpp	-		
+constant	k_version_with_network_id	src/game/player.cpp	-		
+constant	k_version_with_obelisks	src/game/player.cpp	-		
+constant	k_version_with_password	src/game/player.cpp	-		
+constant	k_version_with_replay	src/game/player.cpp	-		
+constant	k_version_with_town_boosters	src/game/player.cpp	-		
 constant	k_victory_points	src/game/player.cpp	-		
 constant	k_border_width	src/game/player_scroll_window.cpp	-		
 constant	k_text_player	src/game/player_scroll_window.cpp	key: multiplayer_player_scroll		
+constant	k_paint_delay	src/game/progress_bar.cpp	-		
 constant	-::k_text_intro	src/game/puzzle_window.cpp	key: puzzle_intro.misc		
 constant	-::k_text_puzzle_obelisk	src/game/puzzle_window.cpp	key: puzzle_obelisk.misc		
 constant	-::k_text_puzzle_visit	src/game/puzzle_window.cpp	key: puzzle_visit.misc		
@@ -5479,17 +5742,24 @@ constant	k_text_quest_log	src/game/quest_log_window.cpp	key: quest_log_title.mis
 constant	k_visible_quests	src/game/quest_log_window.cpp	-		
 constant	-::k_site_map_version	src/game/quest_site.cpp	-		
 constant	-::k_site_version	src/game/quest_site.cpp	-		
+constant	-::k_site_version_with_completed	src/game/quest_site.cpp	-		
 constant	-::quest_gate_details::k_map_version	src/game/quest_site.cpp	-		
 constant	-::quest_gate_details::k_version	src/game/quest_site.cpp	-		
 constant	-::quest_guard_details::k_map_version	src/game/quest_site.cpp	-		
 constant	-::quest_guard_details::k_version	src/game/quest_site.cpp	-		
+constant	-::quest_guard_details::k_version_with_base_version	src/game/quest_site.cpp	-		
 constant	-::quest_site_details::k_map_version	src/game/quest_site.cpp	-		
 constant	-::quest_site_details::k_version	src/game/quest_site.cpp	-		
+constant	-::quest_site_details::k_version_with_base_version	src/game/quest_site.cpp	-		
 constant	-::seers_hut_details::k_map_version	src/game/quest_site.cpp	-		
+constant	-::seers_hut_details::k_map_version_with_completion_script	src/game/quest_site.cpp	-		
 constant	-::seers_hut_details::k_version	src/game/quest_site.cpp	-		
+constant	-::seers_hut_details::k_version_with_base_version	src/game/quest_site.cpp	-		
+constant	-::seers_hut_details::k_version_with_completion_script	src/game/quest_site.cpp	-		
 constant	k_quicksand_cursor	src/game/quicksand.cpp	key: cursor.combat.quicksand	keep	the picture "cursor.combat.quicksand"
 constant	k_quicksand_registration	src/game/quicksand.cpp	-	keep	it registers t_quicksand_spell for k_spell_quicksand
 constant	k_text_cast_here	src/game/quicksand.cpp	key: cast_here.spells	keep	the text or picture "cast_here.spells"
+constant	-::k_level_limit	src/game/random_monster.cpp	-		
 constant	-::k_map_version	src/game/random_monster.cpp	-		
 constant	k_experience	src/game/random_monster_experience.cpp	-		
 constant	k_monster_count	src/game/random_monster_experience.cpp	-		
@@ -5513,9 +5783,13 @@ constant	k_text_booty_title	src/game/report_combat_results.cpp	key: post_combat_
 constant	k_text_prisoner	src/game/report_combat_results.cpp	key: combat_results_prisoner.misc	keep	the text "combat_results_prisoner.misc", for show_prisoner_message
 constant	k_text_retreat	src/game/report_combat_results.cpp	key: resurrect_heroes_post_retreat.misc	keep	the text "resurrect_heroes_post_retreat.misc", for post_process_combat_results
 constant	k_header_size	src/game/resource_file_dir.cpp	-		
+constant	k_last_version_without_compression_kind	src/game/resource_file_dir.cpp	-		
+constant	k_oldest_version	src/game/resource_file_dir.cpp	-		
 constant	k_signature	src/game/resource_file_dir.cpp	-		
 constant	k_signature_size	src/game/resource_file_dir.cpp	-		
 constant	k_unlimited	src/game/resource_file_dir.cpp	-		
+constant	k_version_with_aliases	src/game/resource_file_dir.cpp	-		
+constant	k_version_with_uncompressed_sizes	src/game/resource_file_dir.cpp	-		
 constant	-::k_daily_growth	src/game/respawn_point.cpp	-		
 constant	-::k_free_distance	src/game/respawn_point.cpp	-		
 constant	-::k_growth_rate	src/game/respawn_point.cpp	-		
@@ -5546,8 +5820,12 @@ constant	k_text_entry	src/game/sanctuary.cpp	key: sanctuary_entry.misc
 constant	k_text_resurrect	src/game/sanctuary.cpp	key: sanctuary_resurrect.misc		
 constant	k_text_resurrects_heroes	src/game/sanctuary.cpp	key: sanctuary_resurrects_heroes.misc		
 constant	k_version	src/game/sanctuary.cpp	as in battlefield_passablity_map		
+constant	k_version_with_creature_array_version	src/game/sanctuary.cpp	-		
 constant	k_attacking_player_not_local	src/game/saved_combat.cpp	key: attacking_player_not_local.error	keep	the text "attacking_player_not_local.error", for t_saved_combat::launch
 constant	k_no_humans_in_combat	src/game/saved_combat.cpp	key: no_humans_in_combat.error	keep	the text "no_humans_in_combat.error", for t_saved_combat::launch
+constant	k_version	src/game/saved_combat.cpp	as in battlefield_passablity_map	keep	the version that write() stores and the newest one that read() takes
+constant	k_version_with_escape_data	src/game/saved_combat.cpp	-	keep	read() makes up the escape data for anything older
+constant	k_version_with_seed	src/game/saved_combat.cpp	-	keep	read() draws a new m_seed for anything older
 constant	-::k_full_weight	src/game/scale_bitmap.cpp	-		
 constant	-::k_full_weight_shift	src/game/scale_bitmap.cpp	-		
 constant	-::k_scale_shift	src/game/scale_bitmap.cpp	-		
@@ -5583,7 +5861,6 @@ constant	k_points_per_quest	src/game/score_computer.cpp	-
 constant	k_points_per_town	src/game/score_computer.cpp	-		
 constant	k_time_bonus	src/game/score_computer.cpp	-		
 constant	k_weeks_per_period	src/game/score_computer.cpp	-		
-constant	-::k_front_of_backpack	src/game/script_combat.cpp	-		
 constant	k_animation_step	src/game/scroll_menu.cpp	-		
 constant	k_scroll_menu_bitmaps	src/game/scroll_menu.cpp	key: scroll_menu		
 constant	k_scroll_bitmaps	src/game/scroll_window.cpp	-		
@@ -5688,10 +5965,12 @@ constant	-::k_steal_all_registration	src/game/steal_enchantment.cpp	-	keep	regis
 constant	k_combat_action_steal_enchantment	src/game/steal_enchantment.cpp	key: combat_action.steal_enchantment	keep	the whole key of its text, as in combat_spell and martyr
 constant	-::k_rock_growth_registration	src/game/summon_obstacle.cpp	-	keep	registers t_summon_obstacle for k_spell_rock_growth; the proven ones of combat_spell_single_target are named so, and in the unnamed namespace it stands in the measured order of .bss
 constant	-::k_smoke_registration	src/game/summon_obstacle.cpp	-	keep	registers t_summon_smoke for k_spell_smoke; the proven ones of combat_spell_single_target are named so
+constant	k_free_distance	src/game/summon_obstacle.cpp	-	keep	the rock is refused, with the text "too_close.spells", when an enemy stands nearer
 constant	k_text_too_close	src/game/summon_obstacle.cpp	key: too_close.spells	keep	the text "too_close.spells", for t_summon_obstacle::can_cast_here
 constant	-::k_clone_registration	src/game/summoning_spell.cpp	-	unresolved	what it registers speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	-::k_phantom_registration	src/game/summoning_spell.cpp	-	unresolved	what it registers speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_phantom_alpha	src/game/summoning_spell.cpp	-	keep	the alpha of an illusion that t_summon_phantom makes
+constant	k_search_margin	src/game/summoning_spell.cpp	-	keep	the parameter tolerance of get_placement_points
 constant	k_summoning_registration	src/game/summoning_spell.cpp	-	unresolved	what it registers speaks for the name, its place in the measured order of .bss does not; settled by a map or a symbol of the unit
 constant	k_summoning_spell_count	src/game/summoning_spell.cpp	-	keep	the length of k_summoning_spells
 constant	k_summoning_spells	src/game/summoning_spell.cpp	-	keep	the spells of t_summoning_spell
@@ -5777,20 +6056,31 @@ constant	k_text_income	src/game/thieves_guild_window.cpp	key: thieves_guild_inco
 constant	k_text_introduction	src/game/thieves_guild_window.cpp	-		
 constant	k_text_title	src/game/thieves_guild_window.cpp	key: thieves_guild_title.misc		
 constant	k_text_towns	src/game/thieves_guild_window.cpp	key: thieves_guild_towns.misc		
-constant	k_idle_delay	src/game/timed_window.cpp	-		
+constant	-::k_academy_experience	src/game/town.cpp	-		
 constant	-::k_ai_town_value	src/game/town.cpp	-		
-constant	-::k_city_hall_gold	src/game/town.cpp	-		
+constant	-::k_arena_defense	src/game/town.cpp	-		
 constant	-::k_daily_interest	src/game/town.cpp	-		
 constant	-::k_daily_portal_experience	src/game/town.cpp	-		
-constant	-::k_grail_gold	src/game/town.cpp	-		
+constant	-::k_first_version_with_unused_flag	src/game/town.cpp	-		
+constant	-::k_grove_spell_points	src/game/town.cpp	-		
+constant	-::k_last_version_with_unused_flag	src/game/town.cpp	-		
 constant	-::k_library_types	src/game/town.cpp	-		
 constant	-::k_mage_guild_spell_points	src/game/town.cpp	-		
 constant	-::k_map_version	src/game/town.cpp	-		
-constant	-::k_max_spell_level	src/game/town.cpp	-		
 constant	-::k_start_portal_experience	src/game/town.cpp	-		
-constant	-::k_town_hall_gold	src/game/town.cpp	-		
+constant	-::k_training_grounds_attack	src/game/town.cpp	-		
 constant	-::k_version	src/game/town.cpp	as in battlefield_passablity_map		
-constant	-::k_village_hall_gold	src/game/town.cpp	-		
+constant	-::k_version_with_building_delay	src/game/town.cpp	-		
+constant	-::k_version_with_creature_portal	src/game/town.cpp	-		
+constant	-::k_version_with_finer_population	src/game/town.cpp	-		
+constant	-::k_version_with_mana_vortex_delay	src/game/town.cpp	-		
+constant	-::k_version_with_prisoners	src/game/town.cpp	-		
+constant	-::k_version_with_school_skills	src/game/town.cpp	-		
+constant	-::k_version_with_seminary_skills	src/game/town.cpp	-		
+constant	-::k_version_with_single_use_ids	src/game/town.cpp	-		
+constant	-::k_version_with_tavern_delay	src/game/town.cpp	-		
+constant	-::k_version_with_treasury_income	src/game/town.cpp	-		
+constant	-::k_version_with_university_skills	src/game/town.cpp	-		
 constant	-::k_weekly_interest	src/game/town.cpp	-		
 constant	-::k_weekly_portal_experience	src/game/town.cpp	-		
 constant	k_arrived_caravan_killed_both_loser	src/game/town.cpp	key: caravan_arrived.killed_both_loser		

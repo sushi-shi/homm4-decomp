@@ -35,6 +35,7 @@
 #include "format_string.h"
 #include "hero_keyword_replacer.h"
 #include "map_rect_2d.h"
+#include "map_version.h"
 #include "material_values.h"
 #include "music.h"
 #include "network_manager.h"
@@ -86,18 +87,32 @@ public:
 
 namespace
 {
-int const k_map_version = 4;
+int const k_map_version = k_town_map_version_with_spells;
+
+// The versions of a town in a saved game, by what came with them; abstract_town.cpp has
+// those of the common part.
+int const k_version_with_creature_portal = 1;
+int const k_version_with_tavern_delay = 2;
+int const k_version_with_seminary_skills = 3;
+int const k_version_with_university_skills = 4;
+int const k_version_with_single_use_ids = 7;
+int const k_first_version_with_unused_flag = 8;
+int const k_last_version_with_unused_flag = 9;
+int const k_version_with_school_skills = 11; // of the seminary and the university in one
+int const k_version_with_prisoners = 12;
+int const k_version_with_treasury_income = 13;
+int const k_version_with_mana_vortex_delay = 14;
+int const k_version_with_finer_population = 17;
+int const k_version_with_building_delay = 18;
 int const k_version = 19;
-int const k_max_spell_level = 5;
+// What four buildings give to each hero on the first visit.
+int const k_grove_spell_points = 3;
+int const k_arena_defense = 3;
+int const k_academy_experience = 1000;
+int const k_training_grounds_attack = 3;
 int const k_start_portal_experience = 350;
 int const k_daily_portal_experience = 100;
 int const k_weekly_portal_experience = k_daily_portal_experience * k_days_in_week;
-
-// The gold of a day.
-int const k_village_hall_gold = 500;
-int const k_town_hall_gold = 750;
-int const k_city_hall_gold = 1000;
-int const k_grail_gold = 3000;
 
 // What a town is worth for the computer.
 DATA_AT(0x00995d10)
@@ -107,12 +122,12 @@ float const k_ai_town_value = 1000000;
 DATA_AT(0x00995d18)
 double const k_weekly_interest = 0.1;
 DATA_AT(0x00acffe8)
-double const k_daily_interest = pow(1.0 + k_weekly_interest, 1.0 / 7.0) - 1.0;
+double const k_daily_interest = pow(1.0 + k_weekly_interest, 1.0 / k_days_in_week) - 1.0;
 
 // The part of their spell points that a visit gives back to the heroes, in percent, by the
 // level of the mage guild.
 DATA_AT(0x00995d20)
-int const k_mage_guild_spell_points[k_max_spell_level + 1] = { 0, 35, 50, 65, 80, 100 };
+int const k_mage_guild_spell_points[k_spell_level_count + 1] = { 0, 35, 50, 65, 80, 100 };
 
 // The towns whose magic each library teaches.
 DATA_AT(0x00995d38)
@@ -1253,16 +1268,16 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 				switch (building)
 				{
 				case k_building_grove:
-					add_to_spell_points(hero, 3);
+					add_to_spell_points(hero, k_grove_spell_points);
 					break;
 				case k_building_arena:
-					hero->add_bonus(k_stat_defense, 3);
+					hero->add_bonus(k_stat_defense, k_arena_defense);
 					break;
 				case k_building_academy:
-					hero->add_experience(1000);
+					hero->add_experience(k_academy_experience);
 					break;
 				case k_building_training_grounds:
-					hero->add_bonus(k_stat_attack, 3);
+					hero->add_bonus(k_stat_attack, k_training_grounds_attack);
 					break;
 				default:
 					assert(false);
@@ -1290,28 +1305,28 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 		{
 		case k_building_grove:
 			get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume());
-			dialog->add_spell_points(3);
+			dialog->add_spell_points(k_grove_spell_points);
 			key = "sacred_grove.";
 			keyword = "%spell_points";
 			amount = "3";
 			break;
 		case k_building_arena:
 			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume());
-			dialog->add_defense(3);
+			dialog->add_defense(k_arena_defense);
 			key = "arena_of_honor.";
 			keyword = "%defense";
 			amount = "3";
 			break;
 		case k_building_academy:
 			get_dialog_sound(k_dialog_sound_experience)->play(get_sound_volume());
-			dialog->add_experience(1000);
+			dialog->add_experience(k_academy_experience);
 			key = "battle_academy.";
 			keyword = "%experience";
 			amount = "1000";
 			break;
 		case k_building_training_grounds:
 			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume());
-			dialog->add_attack(3);
+			dialog->add_attack(k_training_grounds_attack);
 			key = "training_grounds.";
 			keyword = "%attack";
 			amount = "3";
@@ -1437,7 +1452,7 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 		}
 		else if (stat == k_stat_adventure_movement)
 		{
-			dialog->add_movement(amount / 100);
+			dialog->add_movement(amount / k_basic_terrain_cost);
 			get_dialog_sound(k_dialog_sound_stables)->play(get_sound_volume());
 		}
 		else
@@ -2487,7 +2502,7 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	if (version < 0 || version > k_map_version)
 		return false;
 	m_temp_read_from_map_data = std::auto_ptr<t_temp_read_from_map_data>(new t_temp_read_from_map_data);
-	if (version >= 4)
+	if (version >= k_town_map_version_with_spells)
 	{
 		if (!::read(stream, m_temp_read_from_map_data->required_spells)
 		    || !::read(stream, m_temp_read_from_map_data->allowed_spells)
@@ -2729,7 +2744,7 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 	t_spell                           spell;
 
 	chosen_spells.reset();
-	for (level = 1; level <= k_max_spell_level; level++)
+	for (level = 1; level <= k_spell_level_count; level++)
 	{
 		for (alignment = k_town_life; alignment < k_town_might; enum_incr(alignment))
 		{
@@ -2819,7 +2834,7 @@ void t_town::update_spells()
 	if (m_temp_read_from_map_data.get() != NULL)
 		return;
 	assert(!m_spells.empty());
-	for (level = k_max_spell_level; level > 0; level--)
+	for (level = k_spell_level_count; level > 0; level--)
 	{
 		if (has(static_cast<t_town_building>(k_building_mage_guild_1 + level - 1)))
 			break;
@@ -2827,7 +2842,7 @@ void t_town::update_spells()
 	if (level == 0)
 		return;
 	if (m_type == k_town_order && gets_global_grail_effects(k_town_order))
-		level = k_max_spell_level;
+		level = k_spell_level_count;
 	memset(has_library, 0, sizeof(has_library));
 	has_library[m_type] = true;
 	for (i = 0; i < 2; i++)
@@ -2863,7 +2878,7 @@ void t_town::setup_school_skills(t_skill_set allowed_skills, t_skill_set require
 
 	t_skill_set preferred_skills = allowed_skills & map_skills;
 
-	while (i < 4 && possible_skills.any())
+	while (i < k_school_skill_count && possible_skills.any())
 	{
 		t_skill_set const* skills;
 
@@ -2963,7 +2978,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	init();
 	t_abstract_town::read(stream, type, version);
 	::read(stream, m_population, sizeof(m_population));
-	if (version < 17)
+	if (version < k_version_with_finer_population)
 	{
 		// The unit was 1/256 of a creature.
 		for (i = 0; i < k_dwelling_count; i++)
@@ -2981,7 +2996,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		::read(stream, &spell, sizeof(spell));
 		m_spells.push_back(spell);
 	}
-	if (version < 1)
+	if (version < k_version_with_creature_portal)
 	{
 		m_portal_creature = k_creature_waspwort;
 		if (has(k_building_creature_portal))
@@ -2992,7 +3007,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		m_portal_creature = static_cast<t_creature_type>(get<short>(stream));
 		m_portal_experience = get<int>(stream);
 	}
-	if (version < 2)
+	if (version < k_version_with_tavern_delay)
 	{
 		m_tavern_delay = 0;
 	}
@@ -3000,13 +3015,13 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	{
 		m_tavern_delay = get<unsigned char>(stream);
 	}
-	if (version < 11)
+	if (version < k_version_with_school_skills)
 	{
 		// The seminary of Life and the university of Order each had their own skills.
 		std::vector<t_skill_type> seminary_skills;
 		bool                      has_seminary_skills;
 
-		if (version < 3)
+		if (version < k_version_with_seminary_skills)
 		{
 			has_seminary_skills = false;
 		}
@@ -3022,7 +3037,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		std::vector<t_skill_type> university_skills;
 		bool                      has_university_skills;
 
-		if (version < 4)
+		if (version < k_version_with_university_skills)
 		{
 			has_university_skills = false;
 		}
@@ -3076,7 +3091,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	assert(!has(k_building_grove) || !has(k_building_arena));
 	assert(!has(k_building_grove) || !has(k_building_academy));
 	assert(!has(k_building_arena) || !has(k_building_academy));
-	if (version < 7)
+	if (version < k_version_with_single_use_ids)
 	{
 		m_single_use_id = -1;
 		m_training_grounds_id = -1;
@@ -3088,11 +3103,11 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		if (has(k_building_training_grounds))
 			m_training_grounds_id = get<int>(stream);
 	}
-	if (version == 8 || version == 9)
+	if (version == k_first_version_with_unused_flag || version == k_last_version_with_unused_flag)
 	{
 		bool unused = get<bool>(stream); // Dead in retail (never read): only these two versions have it
 	}
-	if (version < 12)
+	if (version < k_version_with_prisoners)
 	{
 		m_prisoners.clear();
 	}
@@ -3111,7 +3126,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			m_prisoners.push_back(prisoner);
 		}
 	}
-	if (version < 13)
+	if (version < k_version_with_treasury_income)
 	{
 		m_treasury_income = 0;
 	}
@@ -3119,7 +3134,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	{
 		m_treasury_income = get<unsigned long>(stream);
 	}
-	if (version < 14)
+	if (version < k_version_with_mana_vortex_delay)
 	{
 		m_mana_vortex_delay = 0;
 	}
@@ -3127,7 +3142,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	{
 		m_mana_vortex_delay = get<unsigned char>(stream);
 	}
-	if (version < 18)
+	if (version < k_version_with_building_delay)
 	{
 		m_building_delay = 0;
 	}

@@ -438,7 +438,7 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 	int half_size = target.get_half_footprint_size();
 
 	center = position;
-	center <<= 4;
+	center <<= k_subcell_shift;
 	center.row += half_size;
 	center.column += target.get_half_footprint_size();
 	if (creature.is_friendly(target))
@@ -449,7 +449,7 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 		return 0.0;
 
 	int distance = creature.get_edge_subcell_distance(center);
-	int maximum_distance = ((creature.get_attack_range() + 1) << 4) + half_size;
+	int maximum_distance = ((creature.get_attack_range() + 1) << k_subcell_shift) + half_size;
 
 	if (distance > maximum_distance)
 		return 0.0;

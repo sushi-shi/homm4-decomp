@@ -12,11 +12,6 @@
 #include "script_context.h"
 #include "streambuf_operators.h"
 
-namespace
-{
-	int const k_front_of_backpack = 32000; // what lies behind the end goes to the front
-}
-
 // The combat between the creatures of the script, which attack, and the army.
 class t_combat_context_script : public t_combat_context
 {
@@ -65,9 +60,9 @@ bool t_script_combat::read(std::streambuf& stream, int version)
 	if (!t_script_branch_action::read(stream, version))
 		return false;
 	m_target = get<t_script_army_target>(stream);
-	if (version < 4)
+	if (version < k_script_version_with_patrol)
 		return m_opponents->read_version(stream, 0);
-	if (version < 5)
+	if (version < k_script_version_with_creature_array_version)
 		return m_opponents->read_version(stream, 1);
 	return m_opponents->read(stream);
 }

@@ -77,7 +77,7 @@ static bool find_panic_destination(t_battlefield& battlefield, t_combat_creature
 				continue;
 			if (data->blocked_cost > 0)
 				continue;
-			if (data->cost > 600)
+			if (data->cost > 6 * k_step_cost)
 				continue;
 
 			int point_angle = get_angle(position, point);

@@ -8,6 +8,7 @@
 #include "creature_stack.h"
 #include "creature_traits.h"
 #include "enum_operators.h"
+#include "map_version.h"
 #include "object_registration.h"
 #include "random.h"
 #include "random_monster_experience.h"
@@ -15,7 +16,8 @@
 
 namespace
 {
-	int const k_map_version = 4;
+	int const k_map_version = k_random_monster_map_version_with_strength;
+	int const k_level_limit = 5; // more than the level of any creature
 
 	t_object_registration<t_random_random_monster> k_registration(k_adv_object_random_random_monster);
 	t_object_registration<t_random_monster>        k_level_registration(k_adv_object_random_monster);
@@ -74,7 +76,7 @@ void add_random_helpers(t_army* army, bool in_water, int experience, int expansi
 	{
 		maximum_experience = experience;
 		minimum_level = 0;
-		maximum_level = 5;
+		maximum_level = k_level_limit;
 	}
 
 	t_creature_type type = choose_creature(leader.get_alignment(), in_water, maximum_experience, leader_type, minimum_level,
@@ -104,7 +106,7 @@ bool t_random_monster_base::read_from_map(std::streambuf& stream, t_progress_han
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (version >= 3 && get<signed char>(stream))
+	if (version >= k_random_monster_map_version_with_patrol && get<signed char>(stream))
 	{
 		m_patrol_type = static_cast<t_patrol_type>(get<signed char>(stream) + 1);
 		m_patrol_radius = get<signed char>(stream);
@@ -112,17 +114,17 @@ bool t_random_monster_base::read_from_map(std::streambuf& stream, t_progress_han
 	else
 		m_patrol_type = k_patrol_guard;
 	if (m_patrol_type == k_patrol_guard)
-		m_patrol_radius = 3;
-	if (version >= 2 && !m_events.read_from_map(stream, 0))
+		m_patrol_radius = k_guard_radius;
+	if (version >= k_random_monster_map_version_with_events && !m_events.read_from_map(stream, 0))
 		return false;
-	if (version >= 1)
+	if (version >= k_random_monster_map_version_with_link)
 	{
 		if (!m_linkage_data.read_from_map(stream))
 			return false;
 	}
 	else
 		m_linkage_data.reset();
-	if (version >= 4)
+	if (version >= k_random_monster_map_version_with_strength)
 	{
 		m_minimum_strength = get<unsigned long>(stream);
 		if (m_minimum_strength < 0)
@@ -197,7 +199,7 @@ bool t_random_monster_base::preplacement(t_adventure_map& map, int pass)
 	if (alignment == t_linkage_data::k_link_not_ready)
 		return true;
 	if (!map.guards_can_move() && m_patrol_type == k_patrol_guard)
-		m_patrol_radius = 1;
+		m_patrol_radius = k_guard_radius_in_place;
 	m_alignment = t_linkage_data::link_alignment_to_town_type(alignment);
 	return false;
 }
@@ -212,7 +214,7 @@ VA(0x007f3d40, 0x17)
 void t_random_random_monster::get_valid_creatue_levels(int& minimum, int& maximum) const
 {
 	minimum = 0;
-	maximum = 5;
+	maximum = k_level_limit;
 }
 
 VA(0x007f3d60, 0x1c)

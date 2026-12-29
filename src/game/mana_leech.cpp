@@ -113,7 +113,7 @@ static void receive_mana(t_counted_ptr<t_combat_creature> creature, t_map_point_
 {
 	t_battlefield& battlefield = creature->get_battlefield();
 
-	t_map_point_2d     map_point = position >> 4;
+	t_map_point_2d     map_point = position >> k_subcell_shift;
 	t_combat_creature* recipient = battlefield.get_creature(map_point);
 
 	recipient->change_spell_points(amount);

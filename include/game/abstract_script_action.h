@@ -16,6 +16,13 @@
 #include "script_context.h"
 #include "uncopyable.h"
 
+// The versions of the scripts in a saved game, by what came with them.
+int const k_script_version_with_material = 3; // before, a condition asks for gold only
+int const k_script_version_with_patrol = 4;   // of the creatures of a combat, and their place
+int const k_script_version_with_creature_array_version = 5;
+int const k_script_version_with_message_text = 6;
+int const k_current_script_version = k_script_version_with_message_text;
+
 class t_basic_dialog;
 class t_script_action_execution_context;
 

@@ -8,6 +8,8 @@
 #include "spell.h"
 #include "town_type.h"
 
+int const k_spell_level_count = 5; // from 1; a mage guild has a building for each
+
 // What is true for a spell, as bits. All but one are marks in the table of the spells.
 //
 // Evidence: the names are those of the functions below, which are known from the debug

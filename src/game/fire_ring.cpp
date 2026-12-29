@@ -132,7 +132,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 	offset.column = half_size;
 
 	int                                    circumference = static_cast<int>(radius * k_pi * 2.0);
-	int                                    count = circumference / actor->get_footprint_size() >> 4;
+	int                                    count = circumference / actor->get_footprint_size() >> k_subcell_shift;
 	t_map_point_2d                         position;
 	t_combat_action_message                message(target, get_action_text(false), k_combat_action_message_priority_normal);
 	t_counted_ptr<t_spell_actor_animation> animation;

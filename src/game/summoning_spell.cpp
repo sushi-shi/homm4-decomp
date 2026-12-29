@@ -57,6 +57,8 @@ static t_combat_spell_registration<t_summoning_spell> const k_summoning_registra
 DATA_AT(0x00acef08)
 static t_external_string const k_text_no_room("summoning_no_room.spell");
 
+static int const k_search_margin = 4 << k_subcell_shift; // places so much farther than the nearest one count too
+
 // Retail bug: north and northeast are neighbors, but their numbers differ by 7. So if a caster
 // that looks northeast has no room there, the new creature comes to the east, and the north is
 // the last choice.
@@ -72,18 +74,18 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	t_map_point_2d_list points;
 
 	offset.row = offset.column = creature->get_footprint_size() << 3;
-	points = battlefield.get_placement_points(center, *creature, 64);
+	points = battlefield.get_placement_points(center, *creature, k_search_margin);
 	if (points.empty())
 		return false;
 
 	t_map_point_2d_list::iterator iterator;
 	t_map_point_2d_list::iterator current;
-	int                           best = 7;
+	int                           best = k_direction_count - 1;
 
 	for (iterator = points.begin(); iterator != points.end(); iterator++)
 	{
 		cell = *iterator;
-		position = cell << 4;
+		position = cell << k_subcell_shift;
 		position += offset;
 
 		int difference = abs(get_direction(center, position) - direction);
@@ -100,7 +102,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 		current = iterator;
 		iterator++;
 		cell = *current;
-		position = cell << 4;
+		position = cell << k_subcell_shift;
 		position += offset;
 
 		int difference = abs(get_direction(center, position) - direction);
@@ -120,7 +122,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	}
 
 	t_map_point_2d chosen_cell = *iterator;
-	t_map_point_3d destination(chosen_cell << 4, 0);
+	t_map_point_3d destination(chosen_cell << k_subcell_shift, 0);
 
 	destination.height = battlefield.compute_terrain_height_under_object(*creature, destination);
 	creature->move(battlefield, destination);
@@ -251,7 +253,7 @@ double get_summoning_value(t_combat_creature const& caster, t_combat_creature co
 	double                           value = (creature->get_attacks(false) + 1) * damage * creature->get_offense(false) * 0.5;
 	int                              nearest = get_closest_enemy(*creature, target.get_cell_position());
 	int                              movement = creature->get_combat_movement();
-	int                              turns = (nearest * 100 + movement - 1) / movement;
+	int                              turns = (nearest * k_step_cost + movement - 1) / movement;
 
 	if (turns > 1)
 		value /= turns;

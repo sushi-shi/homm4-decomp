@@ -33,7 +33,8 @@ namespace
 	t_object_registration<t_mine>     k_mine_registration(k_adv_object_mine);
 	t_object_registration<t_adv_vein> k_vein_registration(k_adv_object_vein);
 
-	int const k_version = 5;
+	int const k_version_with_base_version = 5; // the part of the base class has a version of its own
+	int const k_version = k_version_with_base_version;
 
 	DATA_AT(0x0098cbb8)
 	int const k_production[k_material_count] = { 1000, 2, 2, 1, 1, 1, 1 };
@@ -325,8 +326,7 @@ int t_mine::get_version() const
 VA(0x0079d8f0, 0x2e)
 bool t_mine::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	// From 5 on the part of the base class has a version of its own.
-	if (version < 5)
+	if (version < k_version_with_base_version)
 		return read_version(stream, type, version);
 	return t_ownable_garrisonable_adv_object::read(stream, type);
 }

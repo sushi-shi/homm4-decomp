@@ -5,7 +5,9 @@
 #include <limits>
 
 #include "default_obelisk_rewards.h"
+#include "map_version.h"
 #include "obelisk_reward.h"
+#include "saved_game_version.h"
 #include "streambuf_operators.h"
 
 namespace
@@ -29,7 +31,7 @@ void t_obelisk_data::clear_needed_count()
 VA(0x007c60a0, 0x29a)
 bool t_obelisk_data::read(t_obelisk_color color, std::streambuf& stream, int saved_game_version)
 {
-	if (saved_game_version >= 10)
+	if (saved_game_version >= k_saved_game_version_with_obelisk_data)
 	{
 		unsigned short version = get<unsigned short>(stream);
 
@@ -62,7 +64,7 @@ bool t_obelisk_data::read(t_obelisk_color color, std::streambuf& stream, int sav
 VA(0x007c6340, 0x2cb)
 bool t_obelisk_data::read_from_map(t_obelisk_color color, std::streambuf& stream, int map_format_version)
 {
-	if (map_format_version < 13)
+	if (map_format_version < k_map_version_with_obelisk_data)
 	{
 		clear_needed_count();
 		set_reward_list_to_defaults(color);

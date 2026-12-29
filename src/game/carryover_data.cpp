@@ -13,8 +13,12 @@
 namespace
 {
 	short const k_artifact_version = 0;
-	int const   k_hero_version = 3;
-	int const   k_version = 5;
+	int const   k_hero_version_with_player_color = 3;
+	int const   k_hero_version = k_hero_version_with_player_color;
+	int const   k_version_with_scenario_scores = 3;
+	int const   k_version_with_days = 4;           // of each scenario
+	int const   k_version_with_artifact_owner = 5; // the color of the player who had it
+	int const   k_version = k_version_with_artifact_owner;
 
 	VA(0x005ba530, 0x20)
 	int get_power(t_hero_carryover_data const& hero)
@@ -321,7 +325,7 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 	}
 	else
 		std::fill(m_bonuses, m_bonuses + k_stat_type_count, 0);
-	if (version >= 3)
+	if (version >= k_hero_version_with_player_color)
 		m_player_color = static_cast<t_player_color>(get<unsigned char>(stream));
 	else
 		m_player_color = k_player_none;
@@ -469,7 +473,7 @@ bool t_carryover_data::append(std::streambuf& stream)
 	{
 		t_carryover_artifact artifact;
 
-		if (version >= 5)
+		if (version >= k_version_with_artifact_owner)
 		{
 			if (!artifact.read(stream))
 				return false;
@@ -495,7 +499,7 @@ bool t_carryover_data::append(std::streambuf& stream)
 	}
 	if (!read_hero_pool(stream, m_human_heroes, hero_version))
 		return false;
-	if (version >= 3)
+	if (version >= k_version_with_scenario_scores)
 	{
 		int count = get<unsigned short>(stream);
 
@@ -505,7 +509,7 @@ bool t_carryover_data::append(std::streambuf& stream)
 			t_scenario_score score;
 
 			score.score = get<long>(stream);
-			if (version >= 4)
+			if (version >= k_version_with_days)
 				score.days = get<long>(stream);
 			else
 				score.days = 0;

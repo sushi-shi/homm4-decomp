@@ -139,7 +139,6 @@ static t_terrain_texture const k_terrain_textures[] = {
 	{k_terrain_snow, 0, 1},     {k_terrain_sand, 0, 0},  {k_terrain_dirt, 0, 1},  {k_terrain_subterranean, 0, 1}};
 
 unsigned int const k_terrain_texture_count = ELEMENTS_OF(k_terrain_textures);
-int const          k_basic_terrain_count = k_terrain_subterranean + 1;
 
 namespace
 {
@@ -781,6 +780,7 @@ t_battlefield_terrain_map* t_combat_window::get_terrain_map()
 }
 
 int const k_normal_height = 30;
+int const k_greatest_height = 255;
 int const k_height_shift = 4; // neighboring corners differ by 16 at the most
 
 // Gives the corner halfway between two others their average height. Near the edge of
@@ -1178,8 +1178,8 @@ static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& r
 	height += add_point(map, rect.bottom_right, point, low, high);
 	if (low < 0)
 		low = 0;
-	if (high > 255)
-		high = 255;
+	if (high > k_greatest_height)
+		high = k_greatest_height;
 	height >>= 1;
 	if (range > high - low)
 		range = high - low;
@@ -1770,7 +1770,7 @@ static bool shift_creature(t_battlefield& battlefield, t_combat_creature& creatu
 	position -= offset;
 	if (position == start)
 		return false;
-	position <<= 4;
+	position <<= k_subcell_shift;
 	battlefield.move_object(creature, position);
 	return true;
 }
@@ -1816,7 +1816,7 @@ static void move_away_from_wall(t_battlefield& battlefield, t_combat_creature& c
 	}
 	if (position.row != start.row)
 	{
-		position <<= 4;
+		position <<= k_subcell_shift;
 		battlefield.move_object(creature, position);
 	}
 }
@@ -1873,7 +1873,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 		position = k_combat_start_position[formation][defender][i] - t_map_point_2d(size - 1, size - 1) / 2;
 		assert(!battlefield.off_map(*creature, position));
 		assert(battlefield.can_place(*creature, position, NULL));
-		battlefield.place_object(creature, position << 4);
+		battlefield.place_object(creature, position << k_subcell_shift);
 		creature->set_wait_animation();
 
 		int frame_count = creature->get_frame_count();

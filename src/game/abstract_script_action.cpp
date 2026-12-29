@@ -100,7 +100,7 @@ bool t_abstract_script_action::pending_removal()
 VA(0x00410d00, 0x6)
 int t_abstract_script_action::get_version()
 {
-	return 6;
+	return k_current_script_version;
 }
 
 VA(0x00410d10, 0x92)

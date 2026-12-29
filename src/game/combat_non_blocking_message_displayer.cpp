@@ -7,7 +7,7 @@
 
 VA(0x006064d0, 0x63)
 t_combat_non_blocking_message_displayer::t_combat_non_blocking_message_displayer(t_battlefield& battlefield)
-	: t_combat_action_message_displayer(battlefield), t_idle_processor(1, 20), m_is_active(false)
+	: t_combat_action_message_displayer(battlefield), t_idle_processor(1, k_minimum_idle_delay), m_is_active(false)
 {
 }
 

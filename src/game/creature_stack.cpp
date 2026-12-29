@@ -24,7 +24,14 @@
 #include "streambuf_operators.h"
 #include "terrain_type.h"
 
+// The versions of a stack in a saved game, for creatures and heroes alike, by what came with them.
+// hero.cpp has those of a hero.
+int const k_version_with_timed_bonuses = 6;
+int const k_version_with_more_bonuses = 7; // before, only the first ones of t_stat_type
+int const k_version_with_active_spells = 13;
+int const k_version_with_exact_movement = 18; // before, a whole number
 int const k_version = 23;
+int const k_old_bonus_count = 8; // before k_version_with_more_bonuses
 
 struct t_terrain_mastery
 {
@@ -98,6 +105,10 @@ t_abstract_creature::~t_abstract_creature()
 {
 }
 
+// In cells: from here on a shot has half of its effect.
+static int const k_far_range = 40;
+static int const k_far_short_range = 20; // of a creature with short range, which has a quarter from k_far_range on
+
 VA(0x00650dc0, 0x6d)
 int t_abstract_creature::get_range_effect(int range, bool is_obscured) const
 {
@@ -107,14 +118,14 @@ int t_abstract_creature::get_range_effect(int range, bool is_obscured) const
 		result = 1;
 	else if (has_ability(k_ability_short_range))
 	{
-		if (range >= 40)
+		if (range >= k_far_range)
 			result = 4;
-		else if (range >= 20)
+		else if (range >= k_far_short_range)
 			result = 2;
 		else
 			result = 1;
 	}
-	else if (range >= 40)
+	else if (range >= k_far_range)
 		result = 2;
 	else
 		result = 1;
@@ -291,7 +302,7 @@ int get_terrain_cost(t_terrain_type terrain)
 		int i;
 
 		for (i = 0; i < k_terrain_count; i++)
-			s_costs[i] = 100;
+			s_costs[i] = k_basic_terrain_cost;
 		s_costs_initialized = true;
 		for (i = 0; i < k_terrain_cost_count; i++)
 			s_costs[k_terrain_costs[i].terrain] = k_terrain_costs[i].cost;
@@ -978,14 +989,14 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, int& version)
 	version = get<unsigned short>(stream);
 	if (version > k_version)
 		return false;
-	if (version >= 7)
+	if (version >= k_version_with_more_bonuses)
 		::read(stream, m_bonuses, sizeof(m_bonuses));
 	else
 	{
 		memset(m_bonuses, 0, sizeof(m_bonuses));
-		::read(stream, m_bonuses, 8 * sizeof(int));
+		::read(stream, m_bonuses, k_old_bonus_count * sizeof(int));
 	}
-	if (version < 18)
+	if (version < k_version_with_exact_movement)
 		set_raw_adventure_movement(get<int>(stream));
 	else
 		set_raw_adventure_movement(get<float>(stream));
@@ -1001,7 +1012,7 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, int& version)
 		m_temporary_bonuses.push_back(bonus);
 	}
 	m_timed_bonuses.clear();
-	if (version >= 6)
+	if (version >= k_version_with_timed_bonuses)
 	{
 		t_timed_bonus timed_bonus;
 
@@ -1022,7 +1033,7 @@ bool t_stack_with_backpack::read_header(std::streambuf& stream, int& version)
 		if (!m_backpack.back().read(stream))
 			return false;
 	}
-	if (version >= 13 && !::read(stream, m_active_spells))
+	if (version >= k_version_with_active_spells && !::read(stream, m_active_spells))
 		return false;
 	return true;
 }

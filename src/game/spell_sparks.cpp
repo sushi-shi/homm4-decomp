@@ -70,7 +70,7 @@ t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_directi
 			}
 			if (iterator != end)
 				continue;
-			cell = (cell << 4) + k_half_battlefield_cell;
+			cell = (cell << k_subcell_shift) + k_half_battlefield_cell;
 
 			int difference = get_angle(center, cell);
 

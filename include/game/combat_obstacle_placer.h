@@ -20,8 +20,6 @@
 
 class t_battlefield;
 
-int const k_basic_terrain_count = k_terrain_subterranean + 1;
-
 // How well a kind of obstacle suits its surroundings, from the table combat_obstacles.
 struct t_obstacle_weighting
 {

@@ -123,6 +123,8 @@ void t_adv_path_map::clear()
 	m_data.resize(count);
 }
 
+static int const k_sector_margin = 2; // the enemies are marked so many cells beyond the sector on each side
+
 // The sector of a point. With mark_enemies the enemies that can reach it are marked first.
 VA(0x00497550, 0x180)
 t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool mark_enemies) const
@@ -138,8 +140,8 @@ t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool
 
 		start.row &= ~(t_adv_path_sector::k_size - 1);
 		start.column &= ~(t_adv_path_sector::k_size - 1);
-		start.row -= 2;
-		start.column -= 2;
+		start.row -= k_sector_margin;
+		start.column -= k_sector_margin;
 		sector->set_enemies_marked(true);
 
 		// The enemies on a bridge and those below it are marked together.
@@ -152,7 +154,7 @@ t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool
 		t_adv_path_sector* other_sector = m_data[index];
 
 		if (other_sector == NULL || !other_sector->enemies_are_marked())
-			m_parent->mark_enemies(start, t_adv_path_sector::k_size + 4, t_adv_path_sector::k_size + 4);
+			m_parent->mark_enemies(start, t_adv_path_sector::k_size + 2 * k_sector_margin, t_adv_path_sector::k_size + 2 * k_sector_margin);
 	}
 	return sector;
 }

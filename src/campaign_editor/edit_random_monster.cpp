@@ -339,10 +339,7 @@ namespace
 	class t_random_strength_page : public t_strength_page_base
 	{
 	public:
-		t_random_strength_page(t_editor_random_monster& object)
-			: t_strength_page_base(object), m_level(object.get_level())
-		{
-		}
+		t_random_strength_page(t_editor_random_monster& object);
 
 	protected:
 		virtual void get_strength_range(int& minimum, int& maximum) const;
@@ -351,6 +348,11 @@ namespace
 	private:
 		int m_level;
 	}; // SIZE(t_random_strength_page, 0x20c)
+
+	t_random_strength_page::t_random_strength_page(t_editor_random_monster& object)
+		: t_strength_page_base(object), m_level(object.get_level())
+	{
+	}
 
 	VA(0x00530c20, 0x17)
 	void t_random_strength_page::get_strength_range(int& minimum, int& maximum) const
@@ -367,15 +369,17 @@ namespace
 	class t_random_random_strength_page : public t_strength_page_base
 	{
 	public:
-		t_random_random_strength_page(t_editor_random_random_monster& object)
-			: t_strength_page_base(object)
-		{
-		}
+		t_random_random_strength_page(t_editor_random_random_monster& object);
 
 	protected:
 		virtual void get_strength_range(int& minimum, int& maximum) const;
 		virtual bool is_allowed(t_creature_type type) const;
 	}; // SIZE(t_random_random_strength_page, 0x208)
+
+	t_random_random_strength_page::t_random_random_strength_page(t_editor_random_random_monster& object)
+		: t_strength_page_base(object)
+	{
+	}
 
 	VA(0x00530d40, 0x16)
 	void t_random_random_strength_page::get_strength_range(int& minimum, int& maximum) const

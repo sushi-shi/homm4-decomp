@@ -134,10 +134,7 @@ class t_campaign_doc_template : public CMultiDocTemplate
 {
 public:
 	t_campaign_doc_template(UINT id, CRuntimeClass* doc_class, CRuntimeClass* frame_class, CRuntimeClass* view_class,
-	                        t_main_frame* main_frame)
-		: CMultiDocTemplate(id, doc_class, frame_class, view_class), m_main_frame(main_frame)
-	{
-	}
+	                        t_main_frame* main_frame);
 
 	virtual CDocument* CreateNewDocument();
 	virtual CFrameWnd* CreateNewFrame(CDocument* pDoc, CFrameWnd* pOther);
@@ -147,6 +144,12 @@ private:
 }; // SIZE(t_campaign_doc_template, 0x90)
 
 } // namespace
+
+t_campaign_doc_template::t_campaign_doc_template(UINT id, CRuntimeClass* doc_class, CRuntimeClass* frame_class,
+                                                 CRuntimeClass* view_class, t_main_frame* main_frame)
+	: CMultiDocTemplate(id, doc_class, frame_class, view_class), m_main_frame(main_frame)
+{
+}
 
 VA(0x00470340, 0x62)
 CDocument* t_campaign_doc_template::CreateNewDocument()

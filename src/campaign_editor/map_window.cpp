@@ -76,11 +76,7 @@ namespace map_window_details
 	class t_drop_target : public COleDropTarget
 	{
 	public:
-		t_drop_target(t_map_window* window)
-			: m_window(window)
-		{
-			Register(window);
-		}
+		t_drop_target(t_map_window* window);
 
 		virtual DROPEFFECT OnDragEnter(CWnd* pWnd, COleDataObject* pDataObject, DWORD dwKeyState, CPoint point);
 		virtual void       OnDragLeave(CWnd* pWnd);
@@ -521,6 +517,12 @@ inline void t_map_window::t_impl::on_undo_or_redo()
 		m_renderer->set_view_level(level);
 	}
 	m_renderer->set_num_levels(num_levels);
+}
+
+map_window_details::t_drop_target::t_drop_target(t_map_window* window)
+	: m_window(window)
+{
+	Register(window);
 }
 
 VA(0x005e4330, 0x22)

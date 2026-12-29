@@ -3168,9 +3168,7 @@ namespace
 	class t_cut_scene_image_static : public CStatic
 	{
 	public:
-		t_cut_scene_image_static() : m_image_id(k_scenario_cut_scene_image_count)
-		{
-		}
+		t_cut_scene_image_static();
 
 		// k_scenario_cut_scene_image_count for none
 		void set_image(t_scenario_cut_scene_image_id id)
@@ -3204,6 +3202,11 @@ namespace
 		ON_WM_PAINT()
 		ON_WM_SIZE()
 	END_MESSAGE_MAP()
+
+	t_cut_scene_image_static::t_cut_scene_image_static()
+		: m_image_id(k_scenario_cut_scene_image_count)
+	{
+	}
 
 	VA(0x004f40c0, 0x17d)
 	t_bitmap_group_cache& get_small_image(t_scenario_cut_scene_image_id id)
@@ -3517,15 +3520,17 @@ namespace
 	class t_prologue_info_page : public t_cut_scene_info_page_base
 	{
 	public:
-		t_prologue_info_page(t_editor_adventure_map& map)
-			: t_cut_scene_info_page_base(map, k_adventure_map_prologue_page_title_str)
-		{
-		}
+		t_prologue_info_page(t_editor_adventure_map& map);
 
 	protected:
 		virtual t_editor_scenario_cut_scene_info const* get_info(t_editor_adventure_map const& map) const;
 		virtual void set_info(t_editor_adventure_map& map, std::auto_ptr<t_editor_scenario_cut_scene_info> info) const;
 	}; // SIZE(t_prologue_info_page, 0x2f0)
+
+	t_prologue_info_page::t_prologue_info_page(t_editor_adventure_map& map)
+		: t_cut_scene_info_page_base(map, k_adventure_map_prologue_page_title_str)
+	{
+	}
 
 	VA(0x004f53d0, 0xc)
 	t_editor_scenario_cut_scene_info const* t_prologue_info_page::get_info(t_editor_adventure_map const& map) const
@@ -3543,15 +3548,17 @@ namespace
 	class t_epilogue_info_page : public t_cut_scene_info_page_base
 	{
 	public:
-		t_epilogue_info_page(t_editor_adventure_map& map)
-			: t_cut_scene_info_page_base(map, k_adventure_map_epilogue_page_title_str)
-		{
-		}
+		t_epilogue_info_page(t_editor_adventure_map& map);
 
 	protected:
 		virtual t_editor_scenario_cut_scene_info const* get_info(t_editor_adventure_map const& map) const;
 		virtual void set_info(t_editor_adventure_map& map, std::auto_ptr<t_editor_scenario_cut_scene_info> info) const;
 	}; // SIZE(t_epilogue_info_page, 0x2f0)
+
+	t_epilogue_info_page::t_epilogue_info_page(t_editor_adventure_map& map)
+		: t_cut_scene_info_page_base(map, k_adventure_map_epilogue_page_title_str)
+	{
+	}
 
 	VA(0x004f5540, 0xc)
 	t_editor_scenario_cut_scene_info const* t_epilogue_info_page::get_info(t_editor_adventure_map const& map) const

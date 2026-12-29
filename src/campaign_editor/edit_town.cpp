@@ -506,10 +506,7 @@ namespace
 	class t_building_tree_control : public CTreeCtrl
 	{
 	public:
-		t_building_tree_control(t_building_tree_control_client& client)
-			: m_client(client)
-		{
-		}
+		t_building_tree_control(t_building_tree_control_client& client);
 
 		HTREEITEM        find_item(DWORD data, HTREEITEM parent = TVI_ROOT) const;
 		t_building_state get_state(HTREEITEM item) const
@@ -558,6 +555,11 @@ namespace
 
 		return static_cast<HICON>(
 			::LoadImage(AfxGetResourceHandle(), MAKEINTRESOURCE(id), IMAGE_ICON, width, height, LR_DEFAULTCOLOR));
+	}
+
+	t_building_tree_control::t_building_tree_control(t_building_tree_control_client& client)
+		: m_client(client)
+	{
 	}
 
 	VA(0x005347c0, 0x176)
@@ -913,10 +915,7 @@ namespace
 	class t_town_building_page : public t_building_page_base
 	{
 	public:
-		t_town_building_page(t_editor_town& object)
-			: t_building_page_base(object), m_object(object)
-		{
-		}
+		t_town_building_page(t_editor_town& object);
 
 	protected:
 		virtual t_town_building get_alternative_building(t_town_building building) const;
@@ -927,6 +926,11 @@ namespace
 	private:
 		t_editor_town& m_object;
 	}; // SIZE(t_town_building_page, 0x158)
+
+	t_town_building_page::t_town_building_page(t_editor_town& object)
+		: t_building_page_base(object), m_object(object)
+	{
+	}
 
 	VA(0x00535a60, 0x19)
 	t_town_building t_town_building_page::get_alternative_building(t_town_building building) const
@@ -955,10 +959,7 @@ namespace
 	class t_random_town_building_page : public t_building_page_base
 	{
 	public:
-		t_random_town_building_page(t_editor_random_town& object)
-			: t_building_page_base(object)
-		{
-		}
+		t_random_town_building_page(t_editor_random_town& object);
 
 	protected:
 		virtual t_town_building get_alternative_building(t_town_building building) const;
@@ -966,6 +967,11 @@ namespace
 		virtual t_town_building get_base_building(t_town_building building) const;
 		virtual bool            has_building(t_town_building building) const;
 	}; // SIZE(t_random_town_building_page, 0x154)
+
+	t_random_town_building_page::t_random_town_building_page(t_editor_random_town& object)
+		: t_building_page_base(object)
+	{
+	}
 
 	VA(0x00535cc0, 0xc)
 	t_town_building t_random_town_building_page::get_alternative_building(t_town_building building) const
@@ -1523,10 +1529,7 @@ namespace
 	class t_random_town_skills_page : public t_skills_page_base
 	{
 	public:
-		t_random_town_skills_page(t_editor_random_town& object)
-			: t_skills_page_base(object, get_possible_skills(), "town_properties_skills_random")
-		{
-		}
+		t_random_town_skills_page(t_editor_random_town& object);
 
 	protected:
 		virtual void update_controls();
@@ -1534,6 +1537,11 @@ namespace
 	private:
 		static t_skill_set const& get_possible_skills();
 	}; // SIZE(t_random_town_skills_page, 0x11c)
+
+	t_random_town_skills_page::t_random_town_skills_page(t_editor_random_town& object)
+		: t_skills_page_base(object, get_possible_skills(), "town_properties_skills_random")
+	{
+	}
 
 	// Nobody knows yet which of the two schools the town has: there must be enough skills for both.
 	VA(0x005374b0, 0x35d)
@@ -1703,11 +1711,7 @@ namespace
 	class t_events_page : private t_events_page_base, public t_complex_scriptable_properties_events_page<t_editor_town_base>
 	{
 	public:
-		t_events_page(t_editor_town_base& object, t_edit_script_context_info const& context, t_town_type town_type)
-			: t_events_page_base(context, town_type),
-			  t_complex_scriptable_properties_events_page<t_editor_town_base>(object, t_events_page_base::m_context)
-		{
-		}
+		t_events_page(t_editor_town_base& object, t_edit_script_context_info const& context, t_town_type town_type);
 	}; // SIZE(t_events_page, 0x208)
 
 	class t_town_sheet_base : public CPropertySheet, public t_general_page_client
@@ -1746,6 +1750,12 @@ namespace
 		ON_WM_CREATE()
 		ON_WM_DESTROY()
 	END_MESSAGE_MAP()
+
+	t_events_page::t_events_page(t_editor_town_base& object, t_edit_script_context_info const& context, t_town_type town_type)
+		: t_events_page_base(context, town_type),
+		  t_complex_scriptable_properties_events_page<t_editor_town_base>(object, t_events_page_base::m_context)
+	{
+	}
 
 	VA(0x00537a60, 0x363)
 	t_town_sheet_base::t_town_sheet_base(CWnd* parent, t_editor_town_base& object, t_edit_adv_object_context const& context,

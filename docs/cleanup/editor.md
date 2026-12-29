@@ -109,11 +109,19 @@ independently verified change. Recheck earlier steps when a new fact changes a d
   held. `74ecad4bf` named the skill limits and corrected the failure paths. A short spell set throws. An unsupported
   skill set version returns false and leaves unread bytes. Keep the version 2 switch at `0x5730e0` until another build
   clarifies the branch. All 220 comparisons in the four changed units held.
-- **Next, quests.** Check the intermediate base of the guard and hut readers against their constructor calls.
-  Compare quest versions, message order, text import and completion scripts with `quest_site.cpp` and `edit_quest_site`.
-- **Then dialogs and scripts.** Review `edit_army` constructor warning C4355, the two `is_valid(...) == false` loops
-  in `create_script_action`, and the tree control casts in `edit_town`. Compare with MFC headers and the paired model.
-  Take toolkit layout, map windows and brush control flow after their current matching work.
+- **Quests.** `06a0979b7` kept the guard and hut base separate. Their unwind handlers call `0x585390`, while the
+  gate calls `0x585090`. A type alias loses `0x585390`. Keep the script comparison operator in `0x52d840`.
+  Calling `equals` there directly changes evaluation order. All 199 comparisons held.
+- **Army and town dialogs.** The page constructors in `48d5e64a4` only store the owner's address. An empty boat
+  starts with OK disabled. Selecting a boat can enable it. `808106ef6` restored `CTreeCtrl::GetItem` and `SetItem`
+  with the state enum. Retain the handle and state masks at `0x5349b0`. All 159 town comparisons held. Retest the
+  town name helper boundary if another build shows which side owns the custom-name check. `dc5096d4a` kept the
+  creature and spell enums. In `0x518b10` both check flags use stack bytes. Keep the inferred const references until
+  another declaration is available.
+- **Next, events and scripts.** Follow the player masks and day limits from the map to the property sheets and lists.
+  Check the event copy constructors against unwind targets. Then review the two `is_valid(...) == false` loops in
+  `create_script_action` alongside its script model. Take toolkit layout, map windows and brush control flow after
+  their current matching work.
 
 Choose the next group from the inventory. A unit selects its source and same-named header from a scan across all files,
 so duplicates in other units remain visible.

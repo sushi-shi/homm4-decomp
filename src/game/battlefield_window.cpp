@@ -241,8 +241,8 @@ t_battlefield_window::t_battlefield_window(t_screen_point const& position, t_win
 	m_shadow_cells.set_size(cells_size);
 	m_cells.set_size(cells_size);
 	battlefield->add_viewer(this);
-	m_area_shader = new t_combat_area_shader(battlefield);
-	battlefield->place_object(m_area_shader.get(), t_map_point_3d(0, 0, 0));
+	m_grid_shader = new t_combat_area_shader(battlefield);
+	battlefield->place_object(m_grid_shader.get(), t_map_point_3d(0, 0, 0));
 
 	t_combat_object_list::iterator object = m_battlefield->objects_begin();
 	t_combat_object_list::iterator end = m_battlefield->objects_end();
@@ -311,7 +311,6 @@ void t_battlefield_window::draw_preset_background_onto(
 }
 
 // The squares that a part of the window touches.
-
 VA(0x005881a0, 0x6a)
 static void compute_view_rect(t_screen_rect const& rect, t_screen_rect& view_rect, t_screen_point const& size)
 {
@@ -619,9 +618,9 @@ void t_battlefield_window::show_combat_grid(bool show)
 				map.set(point, color_numbers[index]);
 			}
 		}
-		m_area_shader->set_alpha(*m_battlefield, colors.alpha);
-		m_area_shader->set_area(map, *m_battlefield);
+		m_grid_shader->set_alpha(*m_battlefield, colors.alpha);
+		m_grid_shader->set_area(map, *m_battlefield);
 	}
 	else
-		m_area_shader->clear(*m_battlefield);
+		m_grid_shader->clear(*m_battlefield);
 }

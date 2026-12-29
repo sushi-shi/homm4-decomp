@@ -17,7 +17,7 @@
 #include "drag_listbox.h"
 #include "edit_script_context_info.h"
 #include "editor_player_name.h"
-#include "editor_script_action_values.h"
+#include "editor_script_action_subtypes.h"
 #include "editor_script_expression_traits.h"
 #include "editor_script_target_names.h"
 #include "enum_operators.h"
@@ -95,35 +95,11 @@ namespace
 	class t_targeted_action_dialog : public t_action_dialog
 	{
 	protected:
-		// Chosen for the match, not proven: break at the first valid target.
-		//
-		// Evidence: 0x4aae20 tests the first target before incrementing it. A while loop
-		// with a negated test also changes the exception construction at the end of the factory.
-		explicit t_targeted_action_dialog(t_script_context script_context)
-			: m_script_context(script_context), m_target(static_cast<t_target>(0))
-		{
-			for (;; enum_incr(m_target))
-				if (is_valid(m_script_context, m_target))
-					break;
-		}
-		t_targeted_action_dialog(t_script_context script_context, t_target target)
-			: m_script_context(script_context), m_target(target)
-		{
-		}
+		explicit t_targeted_action_dialog(t_script_context script_context);
+		t_targeted_action_dialog(t_script_context script_context, t_target target);
 
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			DDX_Control(pDX, IDC_SCRIPT_TARGET, m_target_box);
-			if (pDX->m_bSaveAndValidate)
-				m_target = static_cast<t_target>(m_target_box.GetItemData(m_target_box.GetCurSel()));
-		}
-		virtual BOOL OnInitDialog()
-		{
-			BOOL result = CDialog::OnInitDialog();
-
-			init_target_box();
-			return result;
-		}
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
 
 		t_target get_target() const
 		{
@@ -138,6 +114,42 @@ namespace
 		CComboBox        m_target_box;
 	}; // SIZE(t_targeted_action_dialog, 0xa4)
 
+	// Chosen for the match, not proven: break at the first valid target.
+	//
+	// Evidence: 0x4aae20 tests the first target before incrementing it. A while loop
+	// with a negated test also changes the exception construction at the end of the factory.
+	template <class t_target>
+	t_targeted_action_dialog<t_target>::t_targeted_action_dialog(t_script_context script_context)
+		: m_script_context(script_context), m_target(static_cast<t_target>(0))
+	{
+		for (;; enum_incr(m_target))
+			if (is_valid(m_script_context, m_target))
+				break;
+	}
+
+	template <class t_target>
+	t_targeted_action_dialog<t_target>::t_targeted_action_dialog(t_script_context script_context, t_target target)
+		: m_script_context(script_context), m_target(target)
+	{
+	}
+
+	template <class t_target>
+	void t_targeted_action_dialog<t_target>::DoDataExchange(CDataExchange* pDX)
+	{
+		DDX_Control(pDX, IDC_SCRIPT_TARGET, m_target_box);
+		if (pDX->m_bSaveAndValidate)
+			m_target = static_cast<t_target>(m_target_box.GetItemData(m_target_box.GetCurSel()));
+	}
+
+	template <class t_target>
+	BOOL t_targeted_action_dialog<t_target>::OnInitDialog()
+	{
+		BOOL result = CDialog::OnInitDialog();
+
+		init_target_box();
+		return result;
+	}
+
 	template <class t_target>
 	void t_targeted_action_dialog<t_target>::init_target_box()
 	{
@@ -151,15 +163,20 @@ namespace
 	class t_player_action_dialog_base : public t_targeted_action_dialog<t_script_player_target>
 	{
 	protected:
-		explicit t_player_action_dialog_base(t_script_context script_context)
-			: t_targeted_action_dialog<t_script_player_target>(script_context)
-		{
-		}
-		t_player_action_dialog_base(t_script_context script_context, t_editor_script_player_action_base const& action)
-			: t_targeted_action_dialog<t_script_player_target>(script_context, action.get_target())
-		{
-		}
+		explicit t_player_action_dialog_base(t_script_context script_context);
+		t_player_action_dialog_base(t_script_context script_context, t_editor_script_player_action_base const& action);
 	};
+
+	t_player_action_dialog_base::t_player_action_dialog_base(t_script_context script_context)
+		: t_targeted_action_dialog<t_script_player_target>(script_context)
+	{
+	}
+
+	t_player_action_dialog_base::t_player_action_dialog_base(t_script_context script_context,
+	                                                         t_editor_script_player_action_base const& action)
+		: t_targeted_action_dialog<t_script_player_target>(script_context, action.get_target())
+	{
+	}
 
 	template <t_script_action_type t_type>
 	class t_simple_player_action_dialog : public t_player_action_dialog_base
@@ -167,23 +184,35 @@ namespace
 		typedef t_editor_script_simple_player_action<t_type> t_action;
 
 	public:
-		t_simple_player_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_player_action_dialog_base(script_context)
-		{
-			create(IDD_SCRIPT_SIMPLE_PLAYER_ACTION, "script_simple_player_action", parent);
-		}
+		t_simple_player_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_simple_player_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                              t_action const& action)
-			: t_player_action_dialog_base(script_context, action)
-		{
-			create(IDD_SCRIPT_SIMPLE_PLAYER_ACTION, "script_simple_player_action", parent);
-		}
+		                              t_action const& action);
 
-		virtual std::auto_ptr<t_editor_script_action> get_action() const
-		{
-			return std::auto_ptr<t_editor_script_action>(new t_action(get_target()));
-		}
+		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 	};
+
+	template <t_script_action_type t_type>
+	t_simple_player_action_dialog<t_type>::t_simple_player_action_dialog(CWnd* parent, t_script_context script_context,
+	                                                                     t_edit_script_context_info const& context)
+		: t_player_action_dialog_base(script_context)
+	{
+		create(IDD_SCRIPT_SIMPLE_PLAYER_ACTION, "script_simple_player_action", parent);
+	}
+
+	template <t_script_action_type t_type>
+	t_simple_player_action_dialog<t_type>::t_simple_player_action_dialog(CWnd* parent, t_script_context script_context,
+	                                                                     t_edit_script_context_info const& context,
+	                                                                     t_action const& action)
+		: t_player_action_dialog_base(script_context, action)
+	{
+		create(IDD_SCRIPT_SIMPLE_PLAYER_ACTION, "script_simple_player_action", parent);
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_editor_script_action> t_simple_player_action_dialog<t_type>::get_action() const
+	{
+		return std::auto_ptr<t_editor_script_action>(new t_action(get_target()));
+	}
 
 	// Evidence: the type information names this class. The table of t_simple_action_dialog is
 	// set before the window is created, so a constructor of the base cannot create it. The
@@ -203,34 +232,39 @@ namespace
 		typedef t_editor_script_simple_action<t_type> t_action;
 
 	public:
-		t_simple_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-		{
-			create(parent);
-		}
+		t_simple_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_simple_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                       t_action const& action)
-		{
-			create(parent);
-		}
+		                       t_action const& action);
 
-		virtual std::auto_ptr<t_editor_script_action> get_action() const
-		{
-			return std::auto_ptr<t_editor_script_action>(new t_action());
-		}
+		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 	};
+
+	template <t_script_action_type t_type>
+	t_simple_action_dialog<t_type>::t_simple_action_dialog(CWnd* parent, t_script_context script_context,
+	                                                       t_edit_script_context_info const& context)
+	{
+		create(parent);
+	}
+
+	template <t_script_action_type t_type>
+	t_simple_action_dialog<t_type>::t_simple_action_dialog(CWnd* parent, t_script_context script_context,
+	                                                       t_edit_script_context_info const& context, t_action const& action)
+	{
+		create(parent);
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_editor_script_action> t_simple_action_dialog<t_type>::get_action() const
+	{
+		return std::auto_ptr<t_editor_script_action>(new t_action());
+	}
 
 	class t_set_player_message_dialog_base : public t_player_action_dialog_base
 	{
 	protected:
-		explicit t_set_player_message_dialog_base(t_script_context script_context)
-			: t_player_action_dialog_base(script_context)
-		{
-		}
+		explicit t_set_player_message_dialog_base(t_script_context script_context);
 		t_set_player_message_dialog_base(t_script_context script_context,
-		                                 t_editor_script_set_player_message_base const& action)
-			: t_player_action_dialog_base(script_context, action), m_text(action.get_text())
-		{
-		}
+		                                 t_editor_script_set_player_message_base const& action);
 
 		std::string const& get_text() const
 		{
@@ -243,6 +277,17 @@ namespace
 		std::string m_text;
 		CEdit       m_text_edit;
 	}; // SIZE(t_set_player_message_dialog_base, 0xf0)
+
+	t_set_player_message_dialog_base::t_set_player_message_dialog_base(t_script_context script_context)
+		: t_player_action_dialog_base(script_context)
+	{
+	}
+
+	t_set_player_message_dialog_base::t_set_player_message_dialog_base(t_script_context script_context,
+	                                                                   t_editor_script_set_player_message_base const& action)
+		: t_player_action_dialog_base(script_context, action), m_text(action.get_text())
+	{
+	}
 
 	VA(0x0049a830, 0x139)
 	void t_set_player_message_dialog_base::DoDataExchange(CDataExchange* pDX)
@@ -268,23 +313,35 @@ namespace
 		typedef t_editor_script_set_player_message<t_type> t_action;
 
 	public:
-		t_set_player_message_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_set_player_message_dialog_base(script_context)
-		{
-			create(IDD_SCRIPT_SET_CONDITION_TEXT, "script_set_condition_text", parent);
-		}
+		t_set_player_message_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_set_player_message_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                            t_action const& action)
-			: t_set_player_message_dialog_base(script_context, action)
-		{
-			create(IDD_SCRIPT_SET_CONDITION_TEXT, "script_set_condition_text", parent);
-		}
+		                            t_action const& action);
 
-		virtual std::auto_ptr<t_editor_script_action> get_action() const
-		{
-			return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_text()));
-		}
+		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 	};
+
+	template <t_script_action_type t_type>
+	t_set_player_message_dialog<t_type>::t_set_player_message_dialog(CWnd* parent, t_script_context script_context,
+	                                                                 t_edit_script_context_info const& context)
+		: t_set_player_message_dialog_base(script_context)
+	{
+		create(IDD_SCRIPT_SET_CONDITION_TEXT, "script_set_condition_text", parent);
+	}
+
+	template <t_script_action_type t_type>
+	t_set_player_message_dialog<t_type>::t_set_player_message_dialog(CWnd* parent, t_script_context script_context,
+	                                                                 t_edit_script_context_info const& context,
+	                                                                 t_action const& action)
+		: t_set_player_message_dialog_base(script_context, action)
+	{
+		create(IDD_SCRIPT_SET_CONDITION_TEXT, "script_set_condition_text", parent);
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_editor_script_action> t_set_player_message_dialog<t_type>::get_action() const
+	{
+		return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_text()));
+	}
 
 	class t_branch_action_dialog_base : public t_action_dialog
 	{
@@ -293,13 +350,13 @@ namespace
 		t_branch_action_dialog_base(t_script_context script_context, t_edit_script_context_info const& context,
 		                            t_editor_script_branch_action_base const& action);
 
-		t_editor_script_action const& get_true_subaction() const
-		{
-			return *m_true_subaction;
-		}
 		t_editor_script_action const& get_false_subaction() const
 		{
 			return *m_false_subaction;
+		}
+		t_editor_script_action const& get_true_subaction() const
+		{
+			return *m_true_subaction;
 		}
 
 		virtual void DoDataExchange(CDataExchange* pDX);
@@ -462,17 +519,9 @@ namespace
 	class t_question_dialog : public t_branch_action_dialog_base
 	{
 	public:
-		t_question_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_branch_action_dialog_base(script_context, context)
-		{
-			create(IDD_SCRIPT_QUESTION, "script_question", parent);
-		}
+		t_question_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_question_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                  t_editor_script_question const& action)
-			: t_branch_action_dialog_base(script_context, context, action), m_text(action.get_text())
-		{
-			create(IDD_SCRIPT_QUESTION, "script_question", parent);
-		}
+		                  t_editor_script_question const& action);
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 
@@ -484,6 +533,20 @@ namespace
 		std::string m_text;
 		CEdit       m_question;
 	}; // SIZE(t_question_dialog, 0x134)
+
+	t_question_dialog::t_question_dialog(CWnd* parent, t_script_context script_context,
+	                                     t_edit_script_context_info const& context)
+		: t_branch_action_dialog_base(script_context, context)
+	{
+		create(IDD_SCRIPT_QUESTION, "script_question", parent);
+	}
+
+	t_question_dialog::t_question_dialog(CWnd* parent, t_script_context script_context,
+	                                     t_edit_script_context_info const& context, t_editor_script_question const& action)
+		: t_branch_action_dialog_base(script_context, context, action), m_text(action.get_text())
+	{
+		create(IDD_SCRIPT_QUESTION, "script_question", parent);
+	}
 
 	VA(0x0049b8c0, 0xaf)
 	std::auto_ptr<t_editor_script_action> t_question_dialog::get_action() const
@@ -541,13 +604,8 @@ namespace
 	class t_set_variable_dialog_base : public t_action_dialog
 	{
 	protected:
-		t_set_variable_dialog_base()
-		{
-		}
-		explicit t_set_variable_dialog_base(t_editor_script_set_variable_base const& action)
-			: m_name(action.get_variable_name())
-		{
-		}
+		t_set_variable_dialog_base();
+		explicit t_set_variable_dialog_base(t_editor_script_set_variable_base const& action);
 
 		std::string const& get_name() const
 		{
@@ -575,6 +633,15 @@ namespace
 		ON_BN_CLICKED(IDC_EDIT_VARIABLE_EXPRESSION, on_edit_expression)
 		ON_CBN_KILLFOCUS(IDC_VARIABLE_NAME, on_kill_focus_name)
 	END_MESSAGE_MAP()
+
+	t_set_variable_dialog_base::t_set_variable_dialog_base()
+	{
+	}
+
+	t_set_variable_dialog_base::t_set_variable_dialog_base(t_editor_script_set_variable_base const& action)
+		: m_name(action.get_variable_name())
+	{
+	}
 
 	VA(0x0049bb70, 0x110)
 	void t_set_variable_dialog_base::DoDataExchange(CDataExchange* pDX)
@@ -626,42 +693,16 @@ namespace
 		typedef t_editor_script_expression_traits<t_expression> t_traits;
 
 	public:
-		t_set_variable_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: m_script_context(script_context), m_context(context), m_expression(t_traits::default_expression())
-		{
-			create(IDD_SCRIPT_SET_VARIABLE, "script_set_variable", parent);
-		}
+		t_set_variable_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_set_variable_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                      t_action const& action)
-			: t_set_variable_dialog_base(action), m_script_context(script_context),
-			  m_context(context), m_expression(action.get_expression().clone())
-		{
-			create(IDD_SCRIPT_SET_VARIABLE, "script_set_variable", parent);
-		}
+		                      t_action const& action);
 
-		virtual std::auto_ptr<t_editor_script_action> get_action() const
-		{
-			return std::auto_ptr<t_editor_script_action>(new t_action(get_name(), m_expression->clone()));
-		}
+		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 
 	protected:
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			t_set_variable_dialog_base::DoDataExchange(pDX);
-			DDX_Control(pDX, IDC_VARIABLE_EXPRESSION, m_expression_text);
-		}
-		virtual BOOL OnInitDialog()
-		{
-			BOOL result = t_set_variable_dialog_base::OnInitDialog();
-
-			set_window_text(m_expression_text, add_carriage_returns(m_expression->get_description()));
-			return result;
-		}
-		virtual void on_edit_expression()
-		{
-			if (edit_script_expression(this, m_script_context, get_context(), m_expression))
-				set_window_text(m_expression_text, add_carriage_returns(m_expression->get_description()));
-		}
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual void on_edit_expression();
+		virtual BOOL OnInitDialog();
 
 	private:
 		t_edit_script_context_info const& get_context() const
@@ -669,27 +710,80 @@ namespace
 			return m_context;
 		}
 
-		virtual bool add_name(std::string const& name)
-		{
-			t_editor_name_set const& names = t_traits::get_names(m_context);
-
-			if (names.find(name) == names.end())
-			{
-				t_traits::add_name(m_context, name);
-				return true;
-			}
-			return false;
-		}
-		virtual t_editor_name_set const& get_names() const
-		{
-			return t_traits::get_names(m_context);
-		}
+		virtual bool add_name(std::string const& name);
+		virtual t_editor_name_set const& get_names() const;
 
 		t_script_context                  m_script_context;
 		t_edit_script_context_info const& m_context;
 		t_owned_ptr<t_expression>         m_expression;
 		CEdit                             m_expression_text;
 	}; // SIZE(t_set_variable_dialog, 0x130)
+
+	template <t_script_action_type t_type, class t_expression>
+	t_set_variable_dialog<t_type, t_expression>::t_set_variable_dialog(CWnd* parent, t_script_context script_context,
+	                                                                   t_edit_script_context_info const& context)
+		: m_script_context(script_context), m_context(context), m_expression(t_traits::default_expression())
+	{
+		create(IDD_SCRIPT_SET_VARIABLE, "script_set_variable", parent);
+	}
+
+	template <t_script_action_type t_type, class t_expression>
+	t_set_variable_dialog<t_type, t_expression>::t_set_variable_dialog(CWnd* parent, t_script_context script_context,
+	                                                                   t_edit_script_context_info const& context,
+	                                                                   t_action const& action)
+		: t_set_variable_dialog_base(action), m_script_context(script_context),
+		  m_context(context), m_expression(action.get_expression().clone())
+	{
+		create(IDD_SCRIPT_SET_VARIABLE, "script_set_variable", parent);
+	}
+
+	template <t_script_action_type t_type, class t_expression>
+	std::auto_ptr<t_editor_script_action> t_set_variable_dialog<t_type, t_expression>::get_action() const
+	{
+		return std::auto_ptr<t_editor_script_action>(new t_action(get_name(), m_expression->clone()));
+	}
+
+	template <t_script_action_type t_type, class t_expression>
+	void t_set_variable_dialog<t_type, t_expression>::DoDataExchange(CDataExchange* pDX)
+	{
+		t_set_variable_dialog_base::DoDataExchange(pDX);
+		DDX_Control(pDX, IDC_VARIABLE_EXPRESSION, m_expression_text);
+	}
+
+	template <t_script_action_type t_type, class t_expression>
+	BOOL t_set_variable_dialog<t_type, t_expression>::OnInitDialog()
+	{
+		BOOL result = t_set_variable_dialog_base::OnInitDialog();
+
+		set_window_text(m_expression_text, add_carriage_returns(m_expression->get_description()));
+		return result;
+	}
+
+	template <t_script_action_type t_type, class t_expression>
+	void t_set_variable_dialog<t_type, t_expression>::on_edit_expression()
+	{
+		if (edit_script_expression(this, m_script_context, get_context(), m_expression))
+			set_window_text(m_expression_text, add_carriage_returns(m_expression->get_description()));
+	}
+
+	template <t_script_action_type t_type, class t_expression>
+	bool t_set_variable_dialog<t_type, t_expression>::add_name(std::string const& name)
+	{
+		t_editor_name_set const& names = t_traits::get_names(m_context);
+
+		if (names.find(name) == names.end())
+		{
+			t_traits::add_name(m_context, name);
+			return true;
+		}
+		return false;
+	}
+
+	template <t_script_action_type t_type, class t_expression>
+	t_editor_name_set const& t_set_variable_dialog<t_type, t_expression>::get_names() const
+	{
+		return t_traits::get_names(m_context);
+	}
 
 	class t_sequence_subaction_listbox;
 
@@ -731,12 +825,6 @@ namespace
 			m_client.on_drop(*this, destination);
 	}
 
-	// Each row has a raised panel around the action's description. Its height
-	// depends on the number of lines in the text.
-	CSize const k_margin(1, 1);
-	CSize const k_shadow(2, 2);
-	CSize const k_border(1, 1);
-
 	class t_sequence_dialog_base : public t_action_dialog, private t_sequence_subaction_listbox_client
 	{
 		typedef t_editor_script_sequence_base::t_action_vector t_action_vector;
@@ -750,8 +838,17 @@ namespace
 			: m_script_context(script_context), m_context(context), m_allowed(allowed), m_padding(0, 0), m_list(*this)
 		{
 		}
+		VA(0x004a92e0, 0x25c)
 		t_sequence_dialog_base(t_script_context script_context, t_edit_script_context_info const& context,
-		                       t_action_set const& allowed, t_editor_script_sequence_base const& action);
+		                       t_action_set const& allowed, t_editor_script_sequence_base const& action)
+			: m_script_context(script_context), m_context(context), m_allowed(allowed), m_padding(0, 0), m_list(*this)
+		{
+			int count = action.get_action_count();
+
+			m_actions.reserve(count);
+			for (int i = 0; i < count; ++i)
+				m_actions.push_back(action.get_action(i).clone());
+		}
 
 		t_action_vector const& get_actions() const
 		{
@@ -845,6 +942,12 @@ namespace
 		ON_WM_SYSCOLORCHANGE()
 		ON_WM_VKEYTOITEM()
 	END_MESSAGE_MAP()
+
+	// Each row has a raised panel around the action's description. Its height
+	// depends on the number of lines in the text.
+	CSize const k_margin(1, 1);
+	CSize const k_shadow(2, 2);
+	CSize const k_border(1, 1);
 
 	VA(0x0049bed0, 0x43)
 	void t_sequence_dialog_base::DoDataExchange(CDataExchange* pDX)
@@ -1175,23 +1278,6 @@ namespace
 		return CDialog::OnVKeyToItem(nKey, pListBox, nIndex);
 	}
 
-	// Evidence: the editing constructor follows its first use by a factory,
-	// after the ordinary dialog methods. The sequence constructors below
-	// precede the factory that builds an empty sequence. By then VC6 knows
-	// that CBrush construction cannot throw (0x4a9570).
-	VA(0x004a92e0, 0x25c)
-	inline t_sequence_dialog_base::t_sequence_dialog_base(
-	    t_script_context script_context, t_edit_script_context_info const& context,
-	    t_action_set const& allowed, t_editor_script_sequence_base const& action)
-		: m_script_context(script_context), m_context(context), m_allowed(allowed), m_padding(0, 0), m_list(*this)
-	{
-		int count = action.get_action_count();
-
-		m_actions.reserve(count);
-		for (int i = 0; i < count; ++i)
-			m_actions.push_back(action.get_action(i).clone());
-	}
-
 	class t_sequence_dialog : public t_sequence_dialog_base
 	{
 	public:
@@ -1226,17 +1312,9 @@ namespace
 	class t_display_text_dialog : public t_sequence_dialog_base
 	{
 	public:
-		t_display_text_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_sequence_dialog_base(script_context, context, allowed_actions())
-		{
-			create(IDD_SCRIPT_DISPLAY_TEXT, "script_display_text", parent);
-		}
+		t_display_text_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_display_text_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                      t_editor_script_display_text const& action)
-			: t_sequence_dialog_base(script_context, context, allowed_actions(), action), m_text(action.get_text())
-		{
-			create(IDD_SCRIPT_DISPLAY_TEXT, "script_display_text", parent);
-		}
+		                      t_editor_script_display_text const& action);
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 
@@ -1297,6 +1375,21 @@ namespace
 		return allowed;
 	}
 
+	t_display_text_dialog::t_display_text_dialog(CWnd* parent, t_script_context script_context,
+	                                             t_edit_script_context_info const& context)
+		: t_sequence_dialog_base(script_context, context, allowed_actions())
+	{
+		create(IDD_SCRIPT_DISPLAY_TEXT, "script_display_text", parent);
+	}
+
+	t_display_text_dialog::t_display_text_dialog(CWnd* parent, t_script_context script_context,
+	                                             t_edit_script_context_info const& context,
+	                                             t_editor_script_display_text const& action)
+		: t_sequence_dialog_base(script_context, context, allowed_actions(), action), m_text(action.get_text())
+	{
+		create(IDD_SCRIPT_DISPLAY_TEXT, "script_display_text", parent);
+	}
+
 	VA(0x0049d7e0, 0x73)
 	std::auto_ptr<t_editor_script_action> t_display_text_dialog::get_action() const
 	{
@@ -1327,10 +1420,7 @@ namespace
 		typedef t_editor_script_artifact_action_base::t_artifact_vector t_artifact_vector;
 
 	protected:
-		explicit t_artifact_action_dialog_base(t_script_context script_context)
-			: t_base(script_context)
-		{
-		}
+		explicit t_artifact_action_dialog_base(t_script_context script_context);
 		t_artifact_action_dialog_base(t_script_context script_context, t_editor_script_artifact_action_base const& action);
 
 		t_artifact_vector const& get_artifacts() const
@@ -1346,6 +1436,11 @@ namespace
 		t_artifact_vector                   m_artifacts;
 		t_owned_ptr<t_artifact_list_dialog> m_list;
 	}; // SIZE(t_artifact_action_dialog_base, 0xb8)
+
+	t_artifact_action_dialog_base::t_artifact_action_dialog_base(t_script_context script_context)
+		: t_base(script_context)
+	{
+	}
 
 	VA(0x0049dcd0, 0x20e)
 	t_artifact_action_dialog_base::t_artifact_action_dialog_base(t_script_context script_context,
@@ -1399,23 +1494,35 @@ namespace
 		typedef t_editor_script_artifact_action<t_type> t_action;
 
 	public:
-		t_artifact_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_artifact_action_dialog_base(script_context)
-		{
-			create(IDD_SCRIPT_ARTIFACT_ACTION, "artifact_action", parent);
-		}
+		t_artifact_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_artifact_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                         t_action const& action)
-			: t_artifact_action_dialog_base(script_context, action)
-		{
-			create(IDD_SCRIPT_ARTIFACT_ACTION, "artifact_action", parent);
-		}
+		                         t_action const& action);
 
-		virtual std::auto_ptr<t_editor_script_action> get_action() const
-		{
-			return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_artifacts()));
-		}
+		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 	};
+
+	template <t_script_action_type t_type>
+	t_artifact_action_dialog<t_type>::t_artifact_action_dialog(CWnd* parent, t_script_context script_context,
+	                                                           t_edit_script_context_info const& context)
+		: t_artifact_action_dialog_base(script_context)
+	{
+		create(IDD_SCRIPT_ARTIFACT_ACTION, "artifact_action", parent);
+	}
+
+	template <t_script_action_type t_type>
+	t_artifact_action_dialog<t_type>::t_artifact_action_dialog(CWnd* parent, t_script_context script_context,
+	                                                           t_edit_script_context_info const& context,
+	                                                           t_action const& action)
+		: t_artifact_action_dialog_base(script_context, action)
+	{
+		create(IDD_SCRIPT_ARTIFACT_ACTION, "artifact_action", parent);
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_editor_script_action> t_artifact_action_dialog<t_type>::get_action() const
+	{
+		return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_artifacts()));
+	}
 
 	int digit_count(int value)
 	{
@@ -1433,54 +1540,18 @@ namespace
 		typedef t_targeted_action_dialog<t_target> t_base;
 
 	protected:
-		t_adjustment_action_dialog(t_script_context script_context, int minimum, int maximum)
-			: t_base(script_context), m_minimum(minimum), m_maximum(maximum), m_adjustment(minimum)
-		{
-		}
-
-		// Chosen for the match, not proven: the references to the context and adjustment.
-		//
-		// Evidence: a context by value changes the editing factories at 0x4ab640,
-		// 0x4ac310 and 0x4ac700. An adjustment by value also changes 0x4a6160.
-		t_adjustment_action_dialog(t_script_context const& script_context, int minimum, int maximum,
-		                           t_target target, int const& adjustment)
-			: t_base(script_context, target), m_minimum(minimum), m_maximum(maximum), m_adjustment(adjustment)
-		{
-		}
+		t_adjustment_action_dialog(t_script_context script_context, int minimum, int maximum);
+		t_adjustment_action_dialog(t_script_context const& script_context, int minimum, int maximum, t_target target,
+		                           int const& adjustment);
 
 		int get_adjustment() const
 		{
 			return m_adjustment;
 		}
 
-		virtual void DoDataExchange(CDataExchange* pDX)
-		{
-			t_base::DoDataExchange(pDX);
-			DDX_Control(pDX, IDC_SCRIPT_ADJUSTMENT, m_edit);
-			DDX_Control(pDX, IDC_SCRIPT_ADJUSTMENT_SPIN, m_spin);
-			if (pDX->m_bSaveAndValidate)
-				m_adjustment = get_window_int(m_edit, m_minimum, m_maximum);
-		}
-		virtual BOOL OnInitDialog()
-		{
-			BOOL result = t_base::OnInitDialog();
-
-			m_edit.LimitText(digit_count(m_maximum));
-			m_spin.SetRange(m_minimum, __min(m_maximum, UD_MAXVAL));
-			set_window_int(m_edit, m_adjustment);
-			return result;
-		}
-		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam)
-		{
-			if (t_base::OnCommand(wParam, lParam))
-				return TRUE;
-			if (lParam && LOWORD(wParam) == IDC_SCRIPT_ADJUSTMENT && HIWORD(wParam) == EN_KILLFOCUS)
-			{
-				limit_window_int(m_edit, m_minimum, m_maximum);
-				return TRUE;
-			}
-			return FALSE;
-		}
+		virtual void DoDataExchange(CDataExchange* pDX);
+		virtual BOOL OnInitDialog();
+		virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
 
 	private:
 		int             m_minimum;
@@ -1490,102 +1561,65 @@ namespace
 		CSpinButtonCtrl m_spin;
 	}; // SIZE(t_adjustment_action_dialog, 0x128)
 
-	class t_adjust_cur_spell_points_dialog_base : public t_adjustment_action_dialog<t_script_hero_target>
+	template <class t_target>
+	t_adjustment_action_dialog<t_target>::t_adjustment_action_dialog(t_script_context script_context, int minimum, int maximum)
+		: t_base(script_context), m_minimum(minimum), m_maximum(maximum), m_adjustment(minimum)
 	{
-		typedef t_adjustment_action_dialog<t_script_hero_target> t_base;
+	}
 
-	protected:
-		explicit t_adjust_cur_spell_points_dialog_base(t_script_context script_context)
-			: t_base(script_context, 1, t_editor_script_adjust_cur_spell_points_base::k_maximum_adjustment)
-		{
-		}
-		t_adjust_cur_spell_points_dialog_base(t_script_context script_context, t_editor_script_adjust_cur_spell_points_base const& action)
-			: t_base(script_context, 1, t_editor_script_adjust_cur_spell_points_base::k_maximum_adjustment,
-			         action.get_target(), action.get_adjustment())
-		{
-		}
-	}; // SIZE(t_adjust_cur_spell_points_dialog_base, 0x128)
-
-	template <t_script_action_type t_type>
-	class t_adjust_cur_spell_points_dialog : public t_adjust_cur_spell_points_dialog_base
+	// Chosen for the match, not proven: the references to the context and adjustment.
+	//
+	// Evidence: a context by value changes the editing factories at 0x4ab640,
+	// 0x4ac310 and 0x4ac700. An adjustment by value also changes 0x4a6160.
+	template <class t_target>
+	t_adjustment_action_dialog<t_target>::t_adjustment_action_dialog(t_script_context const& script_context, int minimum,
+	                                                                 int maximum, t_target target, int const& adjustment)
+		: t_base(script_context, target), m_minimum(minimum), m_maximum(maximum), m_adjustment(adjustment)
 	{
-		typedef typename t_editor_script_action_class<t_type>::t_class t_action;
+	}
 
-	public:
-		t_adjust_cur_spell_points_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_adjust_cur_spell_points_dialog_base(script_context)
-		{
-			create(IDD_SCRIPT_ADJUST_CUR_SPELL_POINTS, "adjust_cur_spell_points", parent);
-		}
-		t_adjust_cur_spell_points_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                                 t_action const& action)
-			: t_adjust_cur_spell_points_dialog_base(script_context, action)
-		{
-			create(IDD_SCRIPT_ADJUST_CUR_SPELL_POINTS, "adjust_cur_spell_points", parent);
-		}
-
-		virtual std::auto_ptr<t_editor_script_action> get_action() const
-		{
-			return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_adjustment()));
-		}
-	};
-
-	class t_adjust_luck_or_morale_dialog_base : public t_adjustment_action_dialog<t_script_stack_target>
+	template <class t_target>
+	void t_adjustment_action_dialog<t_target>::DoDataExchange(CDataExchange* pDX)
 	{
-		typedef t_adjustment_action_dialog<t_script_stack_target> t_base;
+		t_base::DoDataExchange(pDX);
+		DDX_Control(pDX, IDC_SCRIPT_ADJUSTMENT, m_edit);
+		DDX_Control(pDX, IDC_SCRIPT_ADJUSTMENT_SPIN, m_spin);
+		if (pDX->m_bSaveAndValidate)
+			m_adjustment = get_window_int(m_edit, m_minimum, m_maximum);
+	}
 
-	protected:
-		explicit t_adjust_luck_or_morale_dialog_base(t_script_context script_context)
-			: t_base(script_context, 1, t_editor_script_adjust_luck_or_morale_base::k_maximum_adjustment)
-		{
-		}
-		t_adjust_luck_or_morale_dialog_base(t_script_context script_context, t_editor_script_adjust_luck_or_morale_base const& action)
-			: t_base(script_context, 1, t_editor_script_adjust_luck_or_morale_base::k_maximum_adjustment,
-			         action.get_target(), action.get_adjustment())
-		{
-		}
-	}; // SIZE(t_adjust_luck_or_morale_dialog_base, 0x128)
-
-	template <t_script_action_type t_type>
-	class t_adjust_luck_or_morale_dialog : public t_adjust_luck_or_morale_dialog_base
+	template <class t_target>
+	BOOL t_adjustment_action_dialog<t_target>::OnInitDialog()
 	{
-		typedef typename t_editor_script_action_class<t_type>::t_class t_action;
+		BOOL result = t_base::OnInitDialog();
 
-	public:
-		t_adjust_luck_or_morale_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_adjust_luck_or_morale_dialog_base(script_context)
-		{
-			create(IDD_SCRIPT_ADJUST_LUCK_OR_MORALE, "adjust_luck_or_morale", parent);
-		}
-		t_adjust_luck_or_morale_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                               t_action const& action)
-			: t_adjust_luck_or_morale_dialog_base(script_context, action)
-		{
-			create(IDD_SCRIPT_ADJUST_LUCK_OR_MORALE, "adjust_luck_or_morale", parent);
-		}
+		m_edit.LimitText(digit_count(m_maximum));
+		m_spin.SetRange(m_minimum, __min(m_maximum, UD_MAXVAL));
+		set_window_int(m_edit, m_adjustment);
+		return result;
+	}
 
-		virtual std::auto_ptr<t_editor_script_action> get_action() const
+	template <class t_target>
+	BOOL t_adjustment_action_dialog<t_target>::OnCommand(WPARAM wParam, LPARAM lParam)
+	{
+		if (t_base::OnCommand(wParam, lParam))
+			return TRUE;
+		if (lParam && LOWORD(wParam) == IDC_SCRIPT_ADJUSTMENT && HIWORD(wParam) == EN_KILLFOCUS)
 		{
-			return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_adjustment()));
+			limit_window_int(m_edit, m_minimum, m_maximum);
+			return TRUE;
 		}
-	};
+		return FALSE;
+	}
 
 	class t_adjust_hero_attribute_dialog_base : public t_adjustment_action_dialog<t_script_hero_target>
 	{
 		typedef t_adjustment_action_dialog<t_script_hero_target> t_base;
 
 	protected:
-		explicit t_adjust_hero_attribute_dialog_base(t_script_context script_context)
-			: t_base(script_context, 1, t_editor_script_adjust_hero_attribute_base::k_maximum_adjustment),
-			  m_is_permanent(false)
-		{
-		}
-		t_adjust_hero_attribute_dialog_base(t_script_context script_context, t_editor_script_adjust_hero_attribute_base const& action)
-			: t_base(script_context, 1, t_editor_script_adjust_hero_attribute_base::k_maximum_adjustment,
-			         action.get_target(), action.get_adjustment()),
-			  m_is_permanent(action.is_permanent())
-		{
-		}
+		explicit t_adjust_hero_attribute_dialog_base(t_script_context script_context);
+		t_adjust_hero_attribute_dialog_base(t_script_context script_context,
+		                                    t_editor_script_adjust_hero_attribute_base const& action);
 
 		bool is_permanent() const
 		{
@@ -1600,6 +1634,20 @@ namespace
 		CButton m_next_battle_button;
 		CButton m_permanent_button;
 	}; // SIZE(t_adjust_hero_attribute_dialog_base, 0x1a4)
+
+	t_adjust_hero_attribute_dialog_base::t_adjust_hero_attribute_dialog_base(t_script_context script_context)
+		: t_base(script_context, 1, t_editor_script_adjust_hero_attribute_base::k_maximum_adjustment),
+		  m_is_permanent(false)
+	{
+	}
+
+	t_adjust_hero_attribute_dialog_base::t_adjust_hero_attribute_dialog_base(t_script_context script_context,
+	                                                                         t_editor_script_adjust_hero_attribute_base const& action)
+		: t_base(script_context, 1, t_editor_script_adjust_hero_attribute_base::k_maximum_adjustment,
+		         action.get_target(), action.get_adjustment()),
+		  m_is_permanent(action.is_permanent())
+	{
+	}
 
 	VA(0x0049e230, 0xdc)
 	void t_adjust_hero_attribute_dialog_base::DoDataExchange(CDataExchange* pDX)
@@ -1626,44 +1674,123 @@ namespace
 		typedef typename t_editor_script_action_class<t_type>::t_class t_action;
 
 	public:
-		t_adjust_hero_attribute_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_adjust_hero_attribute_dialog_base(script_context)
-		{
-			create(IDD_SCRIPT_ADJUST_HERO_ATTRIBUTE, "adjust_hero_attribute", parent);
-		}
+		t_adjust_hero_attribute_dialog(CWnd* parent, t_script_context script_context,
+		                               t_edit_script_context_info const& context);
 		t_adjust_hero_attribute_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                               t_action const& action)
-			: t_adjust_hero_attribute_dialog_base(script_context, action)
-		{
-			create(IDD_SCRIPT_ADJUST_HERO_ATTRIBUTE, "adjust_hero_attribute", parent);
-		}
+		                               t_action const& action);
 
-		virtual std::auto_ptr<t_editor_script_action> get_action() const
-		{
-			return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_adjustment(), is_permanent()));
-		}
+		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 	};
+
+	template <t_script_action_type t_type>
+	t_adjust_hero_attribute_dialog<t_type>::t_adjust_hero_attribute_dialog(CWnd* parent, t_script_context script_context,
+	                                                                       t_edit_script_context_info const& context)
+		: t_adjust_hero_attribute_dialog_base(script_context)
+	{
+		create(IDD_SCRIPT_ADJUST_HERO_ATTRIBUTE, "adjust_hero_attribute", parent);
+	}
+
+	template <t_script_action_type t_type>
+	t_adjust_hero_attribute_dialog<t_type>::t_adjust_hero_attribute_dialog(CWnd* parent, t_script_context script_context,
+	                                                                       t_edit_script_context_info const& context,
+	                                                                       t_action const& action)
+		: t_adjust_hero_attribute_dialog_base(script_context, action)
+	{
+		create(IDD_SCRIPT_ADJUST_HERO_ATTRIBUTE, "adjust_hero_attribute", parent);
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_editor_script_action> t_adjust_hero_attribute_dialog<t_type>::get_action() const
+	{
+		return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_adjustment(), is_permanent()));
+	}
+
+	class t_adjust_cur_spell_points_dialog_base : public t_adjustment_action_dialog<t_script_hero_target>
+	{
+		typedef t_adjustment_action_dialog<t_script_hero_target> t_base;
+
+	protected:
+		explicit t_adjust_cur_spell_points_dialog_base(t_script_context script_context);
+		t_adjust_cur_spell_points_dialog_base(t_script_context script_context,
+		                                      t_editor_script_adjust_cur_spell_points_base const& action);
+	}; // SIZE(t_adjust_cur_spell_points_dialog_base, 0x128)
+
+	t_adjust_cur_spell_points_dialog_base::t_adjust_cur_spell_points_dialog_base(t_script_context script_context)
+		: t_base(script_context, 1, t_editor_script_adjust_cur_spell_points_base::k_maximum_adjustment)
+	{
+	}
+
+	t_adjust_cur_spell_points_dialog_base::t_adjust_cur_spell_points_dialog_base(t_script_context script_context,
+	                                                                             t_editor_script_adjust_cur_spell_points_base const& action)
+		: t_base(script_context, 1, t_editor_script_adjust_cur_spell_points_base::k_maximum_adjustment,
+		         action.get_target(), action.get_adjustment())
+	{
+	}
+
+	template <t_script_action_type t_type>
+	class t_adjust_cur_spell_points_dialog : public t_adjust_cur_spell_points_dialog_base
+	{
+		typedef typename t_editor_script_action_class<t_type>::t_class t_action;
+
+	public:
+		t_adjust_cur_spell_points_dialog(CWnd* parent, t_script_context script_context,
+		                                 t_edit_script_context_info const& context);
+		t_adjust_cur_spell_points_dialog(CWnd* parent, t_script_context script_context,
+		                                 t_edit_script_context_info const& context, t_action const& action);
+
+		virtual std::auto_ptr<t_editor_script_action> get_action() const;
+	};
+
+	template <t_script_action_type t_type>
+	t_adjust_cur_spell_points_dialog<t_type>::t_adjust_cur_spell_points_dialog(CWnd* parent, t_script_context script_context,
+	                                                                           t_edit_script_context_info const& context)
+		: t_adjust_cur_spell_points_dialog_base(script_context)
+	{
+		create(IDD_SCRIPT_ADJUST_CUR_SPELL_POINTS, "adjust_cur_spell_points", parent);
+	}
+
+	template <t_script_action_type t_type>
+	t_adjust_cur_spell_points_dialog<t_type>::t_adjust_cur_spell_points_dialog(CWnd* parent, t_script_context script_context,
+	                                                                           t_edit_script_context_info const& context,
+	                                                                           t_action const& action)
+		: t_adjust_cur_spell_points_dialog_base(script_context, action)
+	{
+		create(IDD_SCRIPT_ADJUST_CUR_SPELL_POINTS, "adjust_cur_spell_points", parent);
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_editor_script_action> t_adjust_cur_spell_points_dialog<t_type>::get_action() const
+	{
+		return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_adjustment()));
+	}
 
 	class t_increase_experience_dialog : public t_adjustment_action_dialog<t_script_hero_target>
 	{
 		typedef t_adjustment_action_dialog<t_script_hero_target> t_base;
 
 	public:
-		t_increase_experience_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context, 1, t_editor_script_increase_experience::k_maximum_adjustment)
-		{
-			create(IDD_SCRIPT_INCREASE_EXPERIENCE, "script_increase_experience", parent);
-		}
+		t_increase_experience_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_increase_experience_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                             t_editor_script_increase_experience const& action)
-			: t_base(script_context, 1, t_editor_script_increase_experience::k_maximum_adjustment,
-			         action.get_target(), action.get_adjustment())
-		{
-			create(IDD_SCRIPT_INCREASE_EXPERIENCE, "script_increase_experience", parent);
-		}
+		                             t_editor_script_increase_experience const& action);
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 	}; // SIZE(t_increase_experience_dialog, 0x128)
+
+	t_increase_experience_dialog::t_increase_experience_dialog(CWnd* parent, t_script_context script_context,
+	                                                           t_edit_script_context_info const& context)
+		: t_base(script_context, 1, t_editor_script_increase_experience::k_maximum_adjustment)
+	{
+		create(IDD_SCRIPT_INCREASE_EXPERIENCE, "script_increase_experience", parent);
+	}
+
+	t_increase_experience_dialog::t_increase_experience_dialog(CWnd* parent, t_script_context script_context,
+	                                                           t_edit_script_context_info const& context,
+	                                                           t_editor_script_increase_experience const& action)
+		: t_base(script_context, 1, t_editor_script_increase_experience::k_maximum_adjustment,
+		         action.get_target(), action.get_adjustment())
+	{
+		create(IDD_SCRIPT_INCREASE_EXPERIENCE, "script_increase_experience", parent);
+	}
 
 	VA(0x0049e4f0, 0x48)
 	std::auto_ptr<t_editor_script_action> t_increase_experience_dialog::get_action() const
@@ -1676,26 +1803,94 @@ namespace
 		typedef t_adjustment_action_dialog<t_script_hero_target> t_base;
 
 	public:
-		t_increase_experience_level_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context, 1, t_editor_script_increase_experience_level::k_maximum_adjustment)
-		{
-			create(IDD_SCRIPT_INCREASE_EXPERIENCE_LEVEL, "script_increase_experience_level", parent);
-		}
-		t_increase_experience_level_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                                   t_editor_script_increase_experience_level const& action)
-			: t_base(script_context, 1, t_editor_script_increase_experience_level::k_maximum_adjustment,
-			         action.get_target(), action.get_adjustment())
-		{
-			create(IDD_SCRIPT_INCREASE_EXPERIENCE_LEVEL, "script_increase_experience_level", parent);
-		}
+		t_increase_experience_level_dialog(CWnd* parent, t_script_context script_context,
+		                                   t_edit_script_context_info const& context);
+		t_increase_experience_level_dialog(CWnd* parent, t_script_context script_context,
+		                                   t_edit_script_context_info const& context,
+		                                   t_editor_script_increase_experience_level const& action);
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 	}; // SIZE(t_increase_experience_level_dialog, 0x128)
+
+	t_increase_experience_level_dialog::t_increase_experience_level_dialog(CWnd* parent, t_script_context script_context,
+	                                                                       t_edit_script_context_info const& context)
+		: t_base(script_context, 1, t_editor_script_increase_experience_level::k_maximum_adjustment)
+	{
+		create(IDD_SCRIPT_INCREASE_EXPERIENCE_LEVEL, "script_increase_experience_level", parent);
+	}
+
+	t_increase_experience_level_dialog::t_increase_experience_level_dialog(CWnd* parent, t_script_context script_context,
+	                                                                       t_edit_script_context_info const& context,
+	                                                                       t_editor_script_increase_experience_level const& action)
+		: t_base(script_context, 1, t_editor_script_increase_experience_level::k_maximum_adjustment,
+		         action.get_target(), action.get_adjustment())
+	{
+		create(IDD_SCRIPT_INCREASE_EXPERIENCE_LEVEL, "script_increase_experience_level", parent);
+	}
 
 	VA(0x0049e5f0, 0x48)
 	std::auto_ptr<t_editor_script_action> t_increase_experience_level_dialog::get_action() const
 	{
 		return std::auto_ptr<t_editor_script_action>(new t_editor_script_increase_experience_level(get_target(), get_adjustment()));
+	}
+
+	class t_adjust_luck_or_morale_dialog_base : public t_adjustment_action_dialog<t_script_stack_target>
+	{
+		typedef t_adjustment_action_dialog<t_script_stack_target> t_base;
+
+	protected:
+		explicit t_adjust_luck_or_morale_dialog_base(t_script_context script_context);
+		t_adjust_luck_or_morale_dialog_base(t_script_context script_context,
+		                                    t_editor_script_adjust_luck_or_morale_base const& action);
+	}; // SIZE(t_adjust_luck_or_morale_dialog_base, 0x128)
+
+	t_adjust_luck_or_morale_dialog_base::t_adjust_luck_or_morale_dialog_base(t_script_context script_context)
+		: t_base(script_context, 1, t_editor_script_adjust_luck_or_morale_base::k_maximum_adjustment)
+	{
+	}
+
+	t_adjust_luck_or_morale_dialog_base::t_adjust_luck_or_morale_dialog_base(t_script_context script_context,
+	                                                                         t_editor_script_adjust_luck_or_morale_base const& action)
+		: t_base(script_context, 1, t_editor_script_adjust_luck_or_morale_base::k_maximum_adjustment,
+		         action.get_target(), action.get_adjustment())
+	{
+	}
+
+	template <t_script_action_type t_type>
+	class t_adjust_luck_or_morale_dialog : public t_adjust_luck_or_morale_dialog_base
+	{
+		typedef typename t_editor_script_action_class<t_type>::t_class t_action;
+
+	public:
+		t_adjust_luck_or_morale_dialog(CWnd* parent, t_script_context script_context,
+		                               t_edit_script_context_info const& context);
+		t_adjust_luck_or_morale_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
+		                               t_action const& action);
+
+		virtual std::auto_ptr<t_editor_script_action> get_action() const;
+	};
+
+	template <t_script_action_type t_type>
+	t_adjust_luck_or_morale_dialog<t_type>::t_adjust_luck_or_morale_dialog(CWnd* parent, t_script_context script_context,
+	                                                                       t_edit_script_context_info const& context)
+		: t_adjust_luck_or_morale_dialog_base(script_context)
+	{
+		create(IDD_SCRIPT_ADJUST_LUCK_OR_MORALE, "adjust_luck_or_morale", parent);
+	}
+
+	template <t_script_action_type t_type>
+	t_adjust_luck_or_morale_dialog<t_type>::t_adjust_luck_or_morale_dialog(CWnd* parent, t_script_context script_context,
+	                                                                       t_edit_script_context_info const& context,
+	                                                                       t_action const& action)
+		: t_adjust_luck_or_morale_dialog_base(script_context, action)
+	{
+		create(IDD_SCRIPT_ADJUST_LUCK_OR_MORALE, "adjust_luck_or_morale", parent);
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_editor_script_action> t_adjust_luck_or_morale_dialog<t_type>::get_action() const
+	{
+		return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_adjustment()));
 	}
 
 	struct t_material_control_ids
@@ -1721,10 +1916,7 @@ namespace
 
 	protected:
 		explicit t_material_action_dialog_base(t_script_context script_context);
-		t_material_action_dialog_base(t_script_context script_context, t_editor_script_material_action_base const& action)
-			: t_base(script_context, action.get_target()), m_materials(action.get_materials())
-		{
-		}
+		t_material_action_dialog_base(t_script_context script_context, t_editor_script_material_action_base const& action);
 
 		t_materials const& get_materials() const
 		{
@@ -1755,16 +1947,6 @@ namespace
 		CEdit           m_edits[k_material_count];
 		CSpinButtonCtrl m_spins[k_material_count];
 	}; // SIZE(t_material_action_dialog_base, 0x408)
-
-	BEGIN_MESSAGE_MAP(t_material_action_dialog_base, t_base)
-		ON_EN_KILLFOCUS(IDC_SCRIPT_CRYSTAL, on_kill_focus_crystal)
-		ON_EN_KILLFOCUS(IDC_SCRIPT_GEMS, on_kill_focus_gems)
-		ON_EN_KILLFOCUS(IDC_SCRIPT_GOLD, on_kill_focus_gold)
-		ON_EN_KILLFOCUS(IDC_SCRIPT_MERCURY, on_kill_focus_mercury)
-		ON_EN_KILLFOCUS(IDC_SCRIPT_ORE, on_kill_focus_ore)
-		ON_EN_KILLFOCUS(IDC_SCRIPT_SULFUR, on_kill_focus_sulfur)
-		ON_EN_KILLFOCUS(IDC_SCRIPT_WOOD, on_kill_focus_wood)
-	END_MESSAGE_MAP()
 
 	VA(0x0049e6d0, 0x1d)
 	void t_material_action_dialog_base::on_kill_focus_crystal()
@@ -1808,11 +1990,27 @@ namespace
 		limit_amount(k_wood);
 	}
 
+	BEGIN_MESSAGE_MAP(t_material_action_dialog_base, t_base)
+		ON_EN_KILLFOCUS(IDC_SCRIPT_CRYSTAL, on_kill_focus_crystal)
+		ON_EN_KILLFOCUS(IDC_SCRIPT_GEMS, on_kill_focus_gems)
+		ON_EN_KILLFOCUS(IDC_SCRIPT_GOLD, on_kill_focus_gold)
+		ON_EN_KILLFOCUS(IDC_SCRIPT_MERCURY, on_kill_focus_mercury)
+		ON_EN_KILLFOCUS(IDC_SCRIPT_ORE, on_kill_focus_ore)
+		ON_EN_KILLFOCUS(IDC_SCRIPT_SULFUR, on_kill_focus_sulfur)
+		ON_EN_KILLFOCUS(IDC_SCRIPT_WOOD, on_kill_focus_wood)
+	END_MESSAGE_MAP()
+
 	VA(0x0049e7c0, 0x106)
 	t_material_action_dialog_base::t_material_action_dialog_base(t_script_context script_context)
 		: t_base(script_context)
 	{
 		std::fill(m_materials.begin(), m_materials.end(), 0);
+	}
+
+	t_material_action_dialog_base::t_material_action_dialog_base(t_script_context script_context,
+	                                                             t_editor_script_material_action_base const& action)
+		: t_base(script_context, action.get_target()), m_materials(action.get_materials())
+	{
 	}
 
 	VA(0x0049ea30, 0x117)
@@ -1868,40 +2066,44 @@ namespace
 		typedef t_editor_script_material_action<t_type> t_action;
 
 	public:
-		t_material_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_material_action_dialog_base(script_context)
-		{
-			create(IDD_SCRIPT_MATERIAL_ACTION, "script_material_action", parent);
-		}
+		t_material_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_material_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                         t_action const& action)
-			: t_material_action_dialog_base(script_context, action)
-		{
-			create(IDD_SCRIPT_MATERIAL_ACTION, "script_material_action", parent);
-		}
+		                         t_action const& action);
 
-		virtual std::auto_ptr<t_editor_script_action> get_action() const
-		{
-			return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_materials()));
-		}
+		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 	};
+
+	template <t_script_action_type t_type>
+	t_material_action_dialog<t_type>::t_material_action_dialog(CWnd* parent, t_script_context script_context,
+	                                                           t_edit_script_context_info const& context)
+		: t_material_action_dialog_base(script_context)
+	{
+		create(IDD_SCRIPT_MATERIAL_ACTION, "script_material_action", parent);
+	}
+
+	template <t_script_action_type t_type>
+	t_material_action_dialog<t_type>::t_material_action_dialog(CWnd* parent, t_script_context script_context,
+	                                                           t_edit_script_context_info const& context,
+	                                                           t_action const& action)
+		: t_material_action_dialog_base(script_context, action)
+	{
+		create(IDD_SCRIPT_MATERIAL_ACTION, "script_material_action", parent);
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_editor_script_action> t_material_action_dialog<t_type>::get_action() const
+	{
+		return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_materials()));
+	}
 
 	class t_give_spell_dialog : public t_targeted_action_dialog<t_script_hero_target>
 	{
 		typedef t_targeted_action_dialog<t_script_hero_target> t_base;
 
 	public:
-		t_give_spell_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context), m_spell(k_spell_bless)
-		{
-			create(IDD_SCRIPT_GIVE_SPELL, "script_give_spell", parent);
-		}
+		t_give_spell_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_give_spell_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                    t_editor_script_give_spell const& action)
-			: t_base(script_context, action.get_target()), m_spell(action.get_spell())
-		{
-			create(IDD_SCRIPT_GIVE_SPELL, "script_give_spell", parent);
-		}
+		                    t_editor_script_give_spell const& action);
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 
@@ -1915,6 +2117,21 @@ namespace
 		t_spell   m_spell;
 		CComboBox m_spell_box;
 	}; // SIZE(t_give_spell_dialog, 0xe4)
+
+	t_give_spell_dialog::t_give_spell_dialog(CWnd* parent, t_script_context script_context,
+	                                         t_edit_script_context_info const& context)
+		: t_base(script_context), m_spell(k_spell_bless)
+	{
+		create(IDD_SCRIPT_GIVE_SPELL, "script_give_spell", parent);
+	}
+
+	t_give_spell_dialog::t_give_spell_dialog(CWnd* parent, t_script_context script_context,
+	                                         t_edit_script_context_info const& context,
+	                                         t_editor_script_give_spell const& action)
+		: t_base(script_context, action.get_target()), m_spell(action.get_spell())
+	{
+		create(IDD_SCRIPT_GIVE_SPELL, "script_give_spell", parent);
+	}
 
 	VA(0x0049ecb0, 0x48)
 	std::auto_ptr<t_editor_script_action> t_give_spell_dialog::get_action() const
@@ -1954,21 +2171,29 @@ namespace
 		typedef t_adjustment_action_dialog<t_script_army_target> t_base;
 
 	public:
-		t_increase_cur_movement_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context, 1, t_editor_script_increase_cur_movement::k_maximum_adjustment)
-		{
-			create(IDD_SCRIPT_INCREASE_CUR_MOVEMENT, "script_increase_cur_movement", parent);
-		}
+		t_increase_cur_movement_dialog(CWnd* parent, t_script_context script_context,
+		                               t_edit_script_context_info const& context);
 		t_increase_cur_movement_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                               t_editor_script_increase_cur_movement const& action)
-			: t_base(script_context, 1, t_editor_script_increase_cur_movement::k_maximum_adjustment,
-			         action.get_target(), action.get_adjustment())
-		{
-			create(IDD_SCRIPT_INCREASE_CUR_MOVEMENT, "script_increase_cur_movement", parent);
-		}
+		                               t_editor_script_increase_cur_movement const& action);
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 	}; // SIZE(t_increase_cur_movement_dialog, 0x128)
+
+	t_increase_cur_movement_dialog::t_increase_cur_movement_dialog(CWnd* parent, t_script_context script_context,
+	                                                               t_edit_script_context_info const& context)
+		: t_base(script_context, 1, t_editor_script_increase_cur_movement::k_maximum_adjustment)
+	{
+		create(IDD_SCRIPT_INCREASE_CUR_MOVEMENT, "script_increase_cur_movement", parent);
+	}
+
+	t_increase_cur_movement_dialog::t_increase_cur_movement_dialog(CWnd* parent, t_script_context script_context,
+	                                                               t_edit_script_context_info const& context,
+	                                                               t_editor_script_increase_cur_movement const& action)
+		: t_base(script_context, 1, t_editor_script_increase_cur_movement::k_maximum_adjustment,
+		         action.get_target(), action.get_adjustment())
+	{
+		create(IDD_SCRIPT_INCREASE_CUR_MOVEMENT, "script_increase_cur_movement", parent);
+	}
 
 	VA(0x0049eff0, 0x48)
 	std::auto_ptr<t_editor_script_action> t_increase_cur_movement_dialog::get_action() const
@@ -1979,17 +2204,9 @@ namespace
 	class t_change_owner_dialog : public t_action_dialog
 	{
 	public:
-		t_change_owner_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: m_owner(k_player_gray)
-		{
-			create(IDD_SCRIPT_CHANGE_OWNER, "script_change_owner", parent);
-		}
+		t_change_owner_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_change_owner_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                      t_editor_script_change_owner const& action)
-			: m_owner(action.get_owner())
-		{
-			create(IDD_SCRIPT_CHANGE_OWNER, "script_change_owner", parent);
-		}
+		                      t_editor_script_change_owner const& action);
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 
@@ -2003,6 +2220,21 @@ namespace
 		t_player_color m_owner;
 		CComboBox      m_owner_box;
 	}; // SIZE(t_change_owner_dialog, 0xa0)
+
+	t_change_owner_dialog::t_change_owner_dialog(CWnd* parent, t_script_context script_context,
+	                                             t_edit_script_context_info const& context)
+		: m_owner(k_player_gray)
+	{
+		create(IDD_SCRIPT_CHANGE_OWNER, "script_change_owner", parent);
+	}
+
+	t_change_owner_dialog::t_change_owner_dialog(CWnd* parent, t_script_context script_context,
+	                                             t_edit_script_context_info const& context,
+	                                             t_editor_script_change_owner const& action)
+		: m_owner(action.get_owner())
+	{
+		create(IDD_SCRIPT_CHANGE_OWNER, "script_change_owner", parent);
+	}
 
 	VA(0x0049f0d0, 0x3f)
 	std::auto_ptr<t_editor_script_action> t_change_owner_dialog::get_action() const
@@ -2040,18 +2272,9 @@ namespace
 		typedef t_adjustment_action_dialog<t_script_hero_target> t_base;
 
 	public:
-		t_increase_skill_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context, 1, k_skill_mastery_count), m_skill_type(k_skill_tactics)
-		{
-			create(IDD_SCRIPT_INCREASE_SKILL, "script_increase_skill", parent);
-		}
+		t_increase_skill_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_increase_skill_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                        t_editor_script_increase_skill const& action)
-			: t_base(script_context, 1, k_skill_mastery_count, action.get_target(), action.get_adjustment()),
-			  m_skill_type(action.get_skill_type())
-		{
-			create(IDD_SCRIPT_INCREASE_SKILL, "script_increase_skill", parent);
-		}
+		                        t_editor_script_increase_skill const& action);
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 
@@ -2065,6 +2288,22 @@ namespace
 		t_skill_type m_skill_type;
 		CComboBox    m_skill_box;
 	}; // SIZE(t_increase_skill_dialog, 0x168)
+
+	t_increase_skill_dialog::t_increase_skill_dialog(CWnd* parent, t_script_context script_context,
+	                                                 t_edit_script_context_info const& context)
+		: t_base(script_context, 1, k_skill_mastery_count), m_skill_type(k_skill_tactics)
+	{
+		create(IDD_SCRIPT_INCREASE_SKILL, "script_increase_skill", parent);
+	}
+
+	t_increase_skill_dialog::t_increase_skill_dialog(CWnd* parent, t_script_context script_context,
+	                                                 t_edit_script_context_info const& context,
+	                                                 t_editor_script_increase_skill const& action)
+		: t_base(script_context, 1, k_skill_mastery_count, action.get_target(), action.get_adjustment()),
+		  m_skill_type(action.get_skill_type())
+	{
+		create(IDD_SCRIPT_INCREASE_SKILL, "script_increase_skill", parent);
+	}
 
 	VA(0x0049f2d0, 0x51)
 	std::auto_ptr<t_editor_script_action> t_increase_skill_dialog::get_action() const
@@ -2104,14 +2343,16 @@ namespace
 		typedef t_targeted_action_dialog<t_script_hero_target> t_base;
 
 	public:
-		t_give_skill_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_base(script_context), m_skill_type(k_skill_tactics),
-			  m_mastery(k_mastery_basic)
-		{
-			create(IDD_SCRIPT_GIVE_SKILL, "script_give_skill", parent);
-		}
+		t_give_skill_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
+
+		// Chosen for the match, not proven: the body in the class.
+		//
+		// Evidence: 0x4aaca0 has a copy of this constructor, and the deleting destructor
+		// at 0x49f570 shows that at least one of the two is an ordinary function. As one,
+		// this text costs 175, the first number at which VC6 keeps no body for copies. A
+		// cheaper text would do as well.
 		t_give_skill_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                        t_editor_script_give_skill const& action)
+		                    t_editor_script_give_skill const& action)
 			: t_base(script_context, action.get_target()), m_skill_type(action.get_skill_type()),
 			  m_mastery(action.get_mastery())
 		{
@@ -2132,6 +2373,14 @@ namespace
 		CComboBox        m_skill_box;
 		CButton          m_mastery_buttons[k_skill_mastery_count];
 	}; // SIZE(t_give_skill_dialog, 0x214)
+
+	t_give_skill_dialog::t_give_skill_dialog(CWnd* parent, t_script_context script_context,
+	                                         t_edit_script_context_info const& context)
+		: t_base(script_context), m_skill_type(k_skill_tactics),
+		  m_mastery(k_mastery_basic)
+	{
+		create(IDD_SCRIPT_GIVE_SKILL, "script_give_skill", parent);
+	}
 
 	VA(0x0049f620, 0x51)
 	std::auto_ptr<t_editor_script_action> t_give_skill_dialog::get_action() const
@@ -2189,15 +2438,8 @@ namespace
 		typedef t_targeted_action_dialog<t_script_army_target> t_base;
 
 	protected:
-		explicit t_creature_action_dialog_base(t_script_context script_context)
-			: t_base(script_context), m_creature_type(k_creature_air_elemental), m_quantity(1)
-		{
-		}
-		t_creature_action_dialog_base(t_script_context script_context, t_editor_script_creature_action_base const& action)
-			: t_base(script_context, action.get_target()), m_creature_type(action.get_creature_type()),
-			  m_quantity(action.get_quantity())
-		{
-		}
+		explicit t_creature_action_dialog_base(t_script_context script_context);
+		t_creature_action_dialog_base(t_script_context script_context, t_editor_script_creature_action_base const& action);
 
 		t_creature_type get_creature_type() const
 		{
@@ -2227,6 +2469,18 @@ namespace
 	BEGIN_MESSAGE_MAP(t_creature_action_dialog_base, t_base)
 		ON_EN_KILLFOCUS(IDC_CREATURE_QUANTITY, on_kill_focus_quantity)
 	END_MESSAGE_MAP()
+
+	t_creature_action_dialog_base::t_creature_action_dialog_base(t_script_context script_context)
+		: t_base(script_context), m_creature_type(k_creature_air_elemental), m_quantity(1)
+	{
+	}
+
+	t_creature_action_dialog_base::t_creature_action_dialog_base(t_script_context script_context,
+	                                                             t_editor_script_creature_action_base const& action)
+		: t_base(script_context, action.get_target()), m_creature_type(action.get_creature_type()),
+		  m_quantity(action.get_quantity())
+	{
+	}
 
 	VA(0x0049f920, 0xcd)
 	void t_creature_action_dialog_base::DoDataExchange(CDataExchange* pDX)
@@ -2275,38 +2529,42 @@ namespace
 		typedef t_editor_script_creature_action<t_type> t_action;
 
 	public:
-		t_creature_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_creature_action_dialog_base(script_context)
-		{
-			create(IDD_SCRIPT_CREATURE_ACTION, "script_creature_action", parent);
-		}
+		t_creature_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_creature_action_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                         t_action const& action)
-			: t_creature_action_dialog_base(script_context, action)
-		{
-			create(IDD_SCRIPT_CREATURE_ACTION, "script_creature_action", parent);
-		}
+		                         t_action const& action);
 
-		virtual std::auto_ptr<t_editor_script_action> get_action() const
-		{
-			return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_creature_type(), get_quantity()));
-		}
+		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 	};
+
+	template <t_script_action_type t_type>
+	t_creature_action_dialog<t_type>::t_creature_action_dialog(CWnd* parent, t_script_context script_context,
+	                                                           t_edit_script_context_info const& context)
+		: t_creature_action_dialog_base(script_context)
+	{
+		create(IDD_SCRIPT_CREATURE_ACTION, "script_creature_action", parent);
+	}
+
+	template <t_script_action_type t_type>
+	t_creature_action_dialog<t_type>::t_creature_action_dialog(CWnd* parent, t_script_context script_context,
+	                                                           t_edit_script_context_info const& context,
+	                                                           t_action const& action)
+		: t_creature_action_dialog_base(script_context, action)
+	{
+		create(IDD_SCRIPT_CREATURE_ACTION, "script_creature_action", parent);
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_editor_script_action> t_creature_action_dialog<t_type>::get_action() const
+	{
+		return std::auto_ptr<t_editor_script_action>(new t_action(get_target(), get_creature_type(), get_quantity()));
+	}
 
 	class t_delete_adv_objects_dialog : public t_action_dialog
 	{
 	public:
-		t_delete_adv_objects_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: m_context(context)
-		{
-			create(IDD_SCRIPT_DELETE_ADV_OBJECTS, "script_delete_adv_objects", parent);
-		}
+		t_delete_adv_objects_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_delete_adv_objects_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                            t_editor_script_delete_adv_objects const& action)
-			: m_context(context), m_name(action.get_marker_name())
-		{
-			create(IDD_SCRIPT_DELETE_ADV_OBJECTS, "script_delete_adv_objects", parent);
-		}
+		                            t_editor_script_delete_adv_objects const& action);
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 
@@ -2319,6 +2577,21 @@ namespace
 		std::string                       m_name;
 		CComboBox                         m_name_box;
 	}; // SIZE(t_delete_adv_objects_dialog, 0xb0)
+
+	t_delete_adv_objects_dialog::t_delete_adv_objects_dialog(CWnd* parent, t_script_context script_context,
+	                                                         t_edit_script_context_info const& context)
+		: m_context(context)
+	{
+		create(IDD_SCRIPT_DELETE_ADV_OBJECTS, "script_delete_adv_objects", parent);
+	}
+
+	t_delete_adv_objects_dialog::t_delete_adv_objects_dialog(CWnd* parent, t_script_context script_context,
+	                                                         t_edit_script_context_info const& context,
+	                                                         t_editor_script_delete_adv_objects const& action)
+		: m_context(context), m_name(action.get_marker_name())
+	{
+		create(IDD_SCRIPT_DELETE_ADV_OBJECTS, "script_delete_adv_objects", parent);
+	}
 
 	VA(0x0049fbf0, 0x91)
 	std::auto_ptr<t_editor_script_action> t_delete_adv_objects_dialog::get_action() const
@@ -2350,17 +2623,9 @@ namespace
 	class t_trigger_event_dialog : public t_action_dialog
 	{
 	public:
-		t_trigger_event_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: m_context(context)
-		{
-			create(IDD_SCRIPT_TRIGGER_EVENT, "script_trigger_event", parent);
-		}
+		t_trigger_event_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_trigger_event_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                       t_editor_script_trigger_event const& action)
-			: m_context(context), m_name(action.get_event_name())
-		{
-			create(IDD_SCRIPT_TRIGGER_EVENT, "script_trigger_event", parent);
-		}
+		                       t_editor_script_trigger_event const& action);
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 
@@ -2373,6 +2638,21 @@ namespace
 		std::string                       m_name;
 		CComboBox                         m_name_box;
 	}; // SIZE(t_trigger_event_dialog, 0xb0)
+
+	t_trigger_event_dialog::t_trigger_event_dialog(CWnd* parent, t_script_context script_context,
+	                                               t_edit_script_context_info const& context)
+		: m_context(context)
+	{
+		create(IDD_SCRIPT_TRIGGER_EVENT, "script_trigger_event", parent);
+	}
+
+	t_trigger_event_dialog::t_trigger_event_dialog(CWnd* parent, t_script_context script_context,
+	                                               t_edit_script_context_info const& context,
+	                                               t_editor_script_trigger_event const& action)
+		: m_context(context), m_name(action.get_event_name())
+	{
+		create(IDD_SCRIPT_TRIGGER_EVENT, "script_trigger_event", parent);
+	}
 
 	VA(0x0049feb0, 0x91)
 	std::auto_ptr<t_editor_script_action> t_trigger_event_dialog::get_action() const
@@ -2404,15 +2684,11 @@ namespace
 	class t_adjust_population_dialog_base : public t_action_dialog
 	{
 	protected:
-		explicit t_adjust_population_dialog_base(t_edit_script_context_info const& context)
-			: m_context(context), m_dwelling_number(0), m_adjustment(1)
-		{
-		}
+		explicit t_adjust_population_dialog_base(t_edit_script_context_info const& context);
 		t_adjust_population_dialog_base(t_edit_script_context_info const& context,
-		                                t_editor_script_adjust_population_base const& action)
-			: m_context(context), m_dwelling_number(action.get_dwelling_number()), m_adjustment(action.get_adjustment())
-		{
-		}
+		                                t_editor_script_adjust_population_base const& action);
+
+		void create(CWnd* parent);
 
 		int get_dwelling_number() const
 		{
@@ -2441,6 +2717,25 @@ namespace
 	BEGIN_MESSAGE_MAP(t_adjust_population_dialog_base, t_action_dialog)
 		ON_EN_KILLFOCUS(IDC_SCRIPT_ADJUSTMENT, on_kill_focus_adjustment)
 	END_MESSAGE_MAP()
+
+	t_adjust_population_dialog_base::t_adjust_population_dialog_base(t_edit_script_context_info const& context)
+		: m_context(context), m_dwelling_number(0), m_adjustment(1)
+	{
+	}
+
+	t_adjust_population_dialog_base::t_adjust_population_dialog_base(t_edit_script_context_info const& context,
+	                                                                 t_editor_script_adjust_population_base const& action)
+		: m_context(context), m_dwelling_number(action.get_dwelling_number()), m_adjustment(action.get_adjustment())
+	{
+	}
+
+	// Evidence: the name of the template stands at 0x7ea2b4, behind the type information of
+	// this class and in front of the next dialog. So an ordinary function of the base names it
+	// and not the class template.
+	void t_adjust_population_dialog_base::create(CWnd* parent)
+	{
+		t_action_dialog::create(IDD_SCRIPT_ADJUST_POPULATION, "adjust_population", parent);
+	}
 
 	VA(0x004a0170, 0x87)
 	void t_adjust_population_dialog_base::DoDataExchange(CDataExchange* pDX)
@@ -2486,42 +2781,42 @@ namespace
 		typedef t_editor_script_adjust_population<t_type> t_action;
 
 	public:
-		t_adjust_population_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: t_adjust_population_dialog_base(context)
-		{
-			create(IDD_SCRIPT_ADJUST_POPULATION, "adjust_population", parent);
-		}
+		t_adjust_population_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_adjust_population_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                           t_action const& action)
-			: t_adjust_population_dialog_base(context, action)
-		{
-			create(IDD_SCRIPT_ADJUST_POPULATION, "adjust_population", parent);
-		}
+		                           t_action const& action);
 
-		virtual std::auto_ptr<t_editor_script_action> get_action() const
-		{
-			return std::auto_ptr<t_editor_script_action>(new t_action(get_dwelling_number(), get_adjustment()));
-		}
+		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 	};
+
+	template <t_script_action_type t_type>
+	t_adjust_population_dialog<t_type>::t_adjust_population_dialog(CWnd* parent, t_script_context script_context,
+	                                                               t_edit_script_context_info const& context)
+		: t_adjust_population_dialog_base(context)
+	{
+		create(parent);
+	}
+
+	template <t_script_action_type t_type>
+	t_adjust_population_dialog<t_type>::t_adjust_population_dialog(CWnd* parent, t_script_context script_context,
+	                                                               t_edit_script_context_info const& context,
+	                                                               t_action const& action)
+		: t_adjust_population_dialog_base(context, action)
+	{
+		create(parent);
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_editor_script_action> t_adjust_population_dialog<t_type>::get_action() const
+	{
+		return std::auto_ptr<t_editor_script_action>(new t_action(get_dwelling_number(), get_adjustment()));
+	}
 
 	class t_build_building_dialog : public t_action_dialog
 	{
 	public:
-		t_build_building_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
-			: m_context(context), m_building(k_building_village_hall)
-		{
-			t_town_type town = m_context.get_town_type();
-
-			while (!has_building(town, m_building))
-				enum_incr(m_building);
-			create(IDD_SCRIPT_BUILD_BUILDING, "script_build_building", parent);
-		}
+		t_build_building_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context);
 		t_build_building_dialog(CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context,
-		                        t_editor_script_build_building const& action)
-			: m_context(context), m_building(action.get_building())
-		{
-			create(IDD_SCRIPT_BUILD_BUILDING, "script_build_building", parent);
-		}
+		                        t_editor_script_build_building const& action);
 
 		virtual std::auto_ptr<t_editor_script_action> get_action() const;
 
@@ -2541,6 +2836,25 @@ namespace
 		t_town_building                   m_building;
 		CComboBox                         m_building_box;
 	}; // SIZE(t_build_building_dialog, 0xa4)
+
+	t_build_building_dialog::t_build_building_dialog(CWnd* parent, t_script_context script_context,
+	                                                 t_edit_script_context_info const& context)
+		: m_context(context), m_building(k_building_village_hall)
+	{
+		t_town_type town = m_context.get_town_type();
+
+		while (!has_building(town, m_building))
+			enum_incr(m_building);
+		create(IDD_SCRIPT_BUILD_BUILDING, "script_build_building", parent);
+	}
+
+	t_build_building_dialog::t_build_building_dialog(CWnd* parent, t_script_context script_context,
+	                                                 t_edit_script_context_info const& context,
+	                                                 t_editor_script_build_building const& action)
+		: m_context(context), m_building(action.get_building())
+	{
+		create(IDD_SCRIPT_BUILD_BUILDING, "script_build_building", parent);
+	}
 
 	VA(0x004a0340, 0x3f)
 	std::auto_ptr<t_editor_script_action> t_build_building_dialog::get_action() const
@@ -2572,12 +2886,7 @@ namespace
 	class t_combat_target_dialog : public CDialog
 	{
 	public:
-		t_combat_target_dialog(CWnd* parent, t_script_context script_context, t_script_army_target& target)
-			: m_script_context(script_context), m_target(target)
-		{
-			if (Create(IDD_SCRIPT_COMBAT_TARGET, parent) == FALSE)
-				throw t_action_dialog::t_create_failure();
-		}
+		t_combat_target_dialog(CWnd* parent, t_script_context script_context, t_script_army_target& target);
 
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX);
@@ -2590,6 +2899,13 @@ namespace
 		t_script_army_target&  m_target;
 		CComboBox             m_target_box;
 	}; // SIZE(t_combat_target_dialog, 0xa0)
+
+	t_combat_target_dialog::t_combat_target_dialog(CWnd* parent, t_script_context script_context, t_script_army_target& target)
+		: m_script_context(script_context), m_target(target)
+	{
+		if (Create(IDD_SCRIPT_COMBAT_TARGET, parent) == FALSE)
+			throw t_action_dialog::t_create_failure();
+	}
 
 	VA(0x004a04c0, 0x4f)
 	void t_combat_target_dialog::DoDataExchange(CDataExchange* pDX)
@@ -2621,12 +2937,7 @@ namespace
 	class t_combat_troops_dialog : public CDialog
 	{
 	public:
-		t_combat_troops_dialog(CWnd* parent, t_edit_script_context_info const& context, t_editor_army_troops& troops)
-			: m_context(context), m_troops(troops)
-		{
-			if (Create(IDD_SCRIPT_COMBAT_TROOPS, parent) == FALSE)
-				throw t_action_dialog::t_create_failure();
-		}
+		t_combat_troops_dialog(CWnd* parent, t_edit_script_context_info const& context, t_editor_army_troops& troops);
 
 	protected:
 		virtual void DoDataExchange(CDataExchange* pDX);
@@ -2639,6 +2950,14 @@ namespace
 		t_editor_army_troops&             m_troops;
 		t_owned_ptr<t_army_troops_dialog> m_dialog;
 	}; // SIZE(t_combat_troops_dialog, 0x68)
+
+	t_combat_troops_dialog::t_combat_troops_dialog(CWnd* parent, t_edit_script_context_info const& context,
+	                                               t_editor_army_troops& troops)
+		: m_context(context), m_troops(troops)
+	{
+		if (Create(IDD_SCRIPT_COMBAT_TROOPS, parent) == FALSE)
+			throw t_action_dialog::t_create_failure();
+	}
 
 	VA(0x004a0660, 0x70)
 	void t_combat_troops_dialog::DoDataExchange(CDataExchange* pDX)
@@ -3265,31 +3584,45 @@ namespace
 
 	public:
 		virtual std::auto_ptr<t_action_dialog> create(CWnd* parent, t_script_context script_context,
-		                                              t_edit_script_context_info const& context) const
-		{
-			return std::auto_ptr<t_action_dialog>(new t_dialog(parent, script_context, context));
-		}
+		                                              t_edit_script_context_info const& context) const;
 		virtual std::auto_ptr<t_action_dialog> create(CWnd* parent, t_script_context script_context,
 		                                              t_edit_script_context_info const& context,
-		                                              t_editor_script_action const& action) const
-		{
-			return std::auto_ptr<t_action_dialog>(
-				new t_dialog(parent, script_context, context, static_cast<t_action const&>(action)));
-		}
+		                                              t_editor_script_action const& action) const;
 	};
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_action_dialog> t_action_subtype_dialog_factory<t_type>::create(CWnd* parent,
+	                                                                               t_script_context script_context,
+	                                                                               t_edit_script_context_info const& context) const
+	{
+		return std::auto_ptr<t_action_dialog>(new t_dialog(parent, script_context, context));
+	}
+
+	template <t_script_action_type t_type>
+	std::auto_ptr<t_action_dialog> t_action_subtype_dialog_factory<t_type>::create(CWnd* parent,
+	                                                                               t_script_context script_context,
+	                                                                               t_edit_script_context_info const& context,
+	                                                                               t_editor_script_action const& action) const
+	{
+		return std::auto_ptr<t_action_dialog>(
+			new t_dialog(parent, script_context, context, static_cast<t_action const&>(action)));
+	}
 
 	// The factories are installed from the last type down to the first.
 	template <t_script_action_type t_index>
 	class t_action_dialog_factories : public t_action_dialog_factories<static_cast<t_script_action_type>(t_index + 1)>
 	{
 	public:
-		t_action_dialog_factories()
-		{
-			static t_action_subtype_dialog_factory<t_index> const factory;
-
-			(*this)[t_index] = &factory;
-		}
+		t_action_dialog_factories();
 	};
+
+	template <t_script_action_type t_index>
+	t_action_dialog_factories<t_index>::t_action_dialog_factories()
+	{
+		static t_action_subtype_dialog_factory<t_index> const factory;
+
+		(*this)[t_index] = &factory;
+	}
 
 	template <>
 	class t_action_dialog_factories<k_script_action_type_count>
@@ -3407,6 +3740,7 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
+		void create(CWnd* parent);
 		void replace_dialog(CWnd* previous, std::auto_ptr<t_action_dialog> dialog);
 
 		t_dialog_template                  m_template;
@@ -3433,9 +3767,7 @@ namespace
 	                             t_editor_script_action const& action, t_action_set const& allowed)
 		: m_script_context(script_context), m_context(context), m_action(&action), m_type(action.get_type()), m_allowed(allowed)
 	{
-		create_dialog_template(IDD_SCRIPT_ACTION_PANE, "script_action_pane", m_template);
-		if (!CreateIndirect(m_template.get(), parent))
-			throw t_create_failure();
+		create(parent);
 	}
 
 	VA(0x004a1a70, 0x13f)
@@ -3443,9 +3775,7 @@ namespace
 	                             t_script_action_type type, t_action_set const& allowed)
 		: m_script_context(script_context), m_context(context), m_action(NULL), m_type(type), m_allowed(allowed)
 	{
-		create_dialog_template(IDD_SCRIPT_ACTION_PANE, "script_action_pane", m_template);
-		if (!CreateIndirect(m_template.get(), parent))
-			throw t_create_failure();
+		create(parent);
 	}
 
 	VA(0x004a1bb0, 0x21)
@@ -3483,6 +3813,15 @@ namespace
 		replace_dialog(place, dialog);
 		place->DestroyWindow();
 		return result;
+	}
+
+	// Evidence: the copy of the exception stands at 0x4a1dd0, behind OnInitDialog and not behind
+	// the two constructors that contain its throw. So an ordinary function here has it.
+	void t_action_pane::create(CWnd* parent)
+	{
+		create_dialog_template(IDD_SCRIPT_ACTION_PANE, "script_action_pane", m_template);
+		if (!CreateIndirect(m_template.get(), parent))
+			throw t_create_failure();
 	}
 
 	VA(0x004a1df0, 0x91)

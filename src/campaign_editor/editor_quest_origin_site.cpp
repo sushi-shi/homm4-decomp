@@ -5,7 +5,7 @@
 #include "editor_adv_object_type_factory.h"
 #include "editor_adv_object_visitor.h"
 #include "editor_script_action_io.h"
-#include "editor_script_sequence.h"
+#include "editor_script_action_subtypes.h"
 #include "editor_script_simple_boolean_expression.h"
 #include "streambuf_operators.h"
 #include "string_import_export.h"

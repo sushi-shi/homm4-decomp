@@ -400,7 +400,7 @@ namespace
 
 	typedef std::map<t_map_key, t_shared_ptr<map_window_details::t_internal_map_data>, t_info_less> t_internal_map_list;
 
-	t_internal_map_list& get_internal_map_list()
+	inline t_internal_map_list& get_internal_map_list()
 	{
 		static t_internal_map_list list;
 

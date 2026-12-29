@@ -25,7 +25,7 @@ namespace
 
 int const k_mini_map_size = 150;
 
-class t_mini_map_inner_window : public CWnd, public t_campaign_doc_body_viewer, public t_mini_map_renderer_client
+class t_mini_map_inner_window : public CWnd, private t_campaign_doc_body_viewer, private t_mini_map_renderer_client
 {
 public:
 	t_mini_map_inner_window(t_mini_map_window& window, t_mini_map_window_client& client);

@@ -230,7 +230,7 @@ namespace
 
 	typedef t_complex_scriptable_properties_events_page<t_editor_abstract_scriptable_hero> t_events_page;
 
-	class t_properties_sheet : public CPropertySheet, public t_general_page_client
+	class t_properties_sheet : public CPropertySheet, private t_general_page_client
 	{
 	public:
 		t_properties_sheet(CWnd* parent, t_editor_carryover_hero& object, t_edit_adv_object_context const& context);

@@ -42,7 +42,7 @@ namespace
 
 	// Each action registers a factory that has the next one as its only member.
 	template <t_script_action_type t_type>
-	class t_action_subtype_factory : public t_editor_script_action_factory
+	class t_action_subtype_factory : private t_editor_script_action_factory
 	{
 	public:
 		t_action_subtype_factory()

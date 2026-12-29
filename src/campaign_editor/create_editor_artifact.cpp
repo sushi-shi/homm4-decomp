@@ -20,7 +20,7 @@
 namespace
 {
 	// Asks for what the new artifact needs beside its type.
-	class t_artifact_setup_func : public t_editor_artifact_visitor
+	class t_artifact_setup_func : private t_editor_artifact_visitor
 	{
 	public:
 		t_artifact_setup_func(CWnd* parent)
@@ -43,7 +43,7 @@ namespace
 		bool  m_result;
 	};
 
-	class t_artifact_get_spell_type_func : public t_editor_artifact_visitor
+	class t_artifact_get_spell_type_func : private t_editor_artifact_visitor
 	{
 	public:
 		t_spell operator()(t_editor_artifact const& artifact)
@@ -59,7 +59,7 @@ namespace
 		t_spell m_spell;
 	};
 
-	class t_artifact_set_spell_type_func : public t_editor_artifact_visitor
+	class t_artifact_set_spell_type_func : private t_editor_artifact_visitor
 	{
 	public:
 		void operator()(t_editor_artifact& artifact, t_spell spell)

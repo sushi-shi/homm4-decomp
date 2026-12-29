@@ -708,7 +708,7 @@ namespace
 	CSize const k_shadow(2, 2);
 	CSize const k_border(1, 1);
 
-	class t_sequence_dialog_base : public t_action_dialog, public t_sequence_subaction_listbox_client
+	class t_sequence_dialog_base : public t_action_dialog, private t_sequence_subaction_listbox_client
 	{
 		typedef t_editor_script_sequence_base::t_action_vector t_action_vector;
 

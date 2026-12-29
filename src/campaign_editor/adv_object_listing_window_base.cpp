@@ -112,9 +112,9 @@ private:
 }; // SIZE(t_internal_edit_context, 0x74)
 
 class t_internal_edit_context::t_variable_enumerator
-	: public t_editor_script_variable_enumerator<t_internal_edit_context&>
-	, public t_editor_script_action_enumeration_client
-	, public t_editor_script_expression_enumeration_client
+	: private t_editor_script_variable_enumerator<t_internal_edit_context&>
+	, private t_editor_script_action_enumeration_client
+	, private t_editor_script_expression_enumeration_client
 {
 public:
 	t_variable_enumerator(t_internal_edit_context& context)
@@ -332,25 +332,21 @@ BOOL t_drop_target::OnDrop(CWnd* pWnd, COleDataObject* pDataObject, DROPEFFECT d
 VA(0x0041b770, 0x12)
 void t_internal_edit_context::t_variable_enumerator::receive(t_editor_script_action const& action, t_script_context context)
 {
-	action.accept(*this);
+	t_editor_script_variable_enumerator<t_internal_edit_context&>::enumerate(action);
 }
 
 VA(0x0041b790, 0x26)
 void t_internal_edit_context::t_variable_enumerator::receive(t_editor_script_boolean_expression const& expression,
                                                              t_script_context                          context)
 {
-	t_editor_script_crawler& visitor = *this;
-
-	expression.accept(visitor);
+	t_editor_script_variable_enumerator<t_internal_edit_context&>::enumerate(expression);
 }
 
 VA(0x0041b7c0, 0x26)
 void t_internal_edit_context::t_variable_enumerator::receive(t_editor_script_numeric_expression const& expression,
                                                              t_script_context                          context)
 {
-	t_editor_script_crawler& visitor = *this;
-
-	expression.accept(visitor);
+	t_editor_script_variable_enumerator<t_internal_edit_context&>::enumerate(expression);
 }
 
 VA(0x0041b7f0, 0x187)

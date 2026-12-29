@@ -10,7 +10,7 @@
 #include "editor_adv_object_visitor.h"
 
 template <class t_subtype>
-class t_editor_adv_object_subtype_getter : public t_editor_adv_object_visitor
+class t_editor_adv_object_subtype_getter : private t_editor_adv_object_visitor
 {
 public:
 	t_subtype const* get(t_editor_adv_object const& object)

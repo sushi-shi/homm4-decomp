@@ -75,7 +75,7 @@ std::string get_description(t_editor_timed_event const& event); // the name and 
 // The list keeps the vector in the order of the days. The user of the template declares edit_event
 // and create_event for its type of event.
 template <class t_event>
-class t_timed_event_list_dialog : public t_timed_event_list_dialog_base, public t_timed_event_listbox_client
+class t_timed_event_list_dialog : public t_timed_event_list_dialog_base, private t_timed_event_listbox_client
 {
 public:
 	typedef std::vector<t_event> t_event_vector;

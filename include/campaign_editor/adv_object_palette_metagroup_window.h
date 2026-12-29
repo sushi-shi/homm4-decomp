@@ -11,7 +11,7 @@
 
 class t_editor_adv_object;
 
-class t_adv_object_palette_metagroup_window : public CWnd, public t_adv_object_palette_metagroup_viewer
+class t_adv_object_palette_metagroup_window : public CWnd, private t_adv_object_palette_metagroup_viewer
 {
 public:
 	t_adv_object_palette_metagroup_window(CWnd* parent, t_adv_object_palette_metagroup& metagroup);

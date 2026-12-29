@@ -12,12 +12,25 @@
 #include "editor_script_expression_subtypes.h"
 
 template <class t_client>
-class t_editor_script_variable_enumerator : public t_editor_script_crawler
+class t_editor_script_variable_enumerator : private t_editor_script_crawler
 {
 public:
 	t_editor_script_variable_enumerator(t_client client);
 	virtual ~t_editor_script_variable_enumerator()
 	{
+	}
+
+	void enumerate(t_editor_script_action const& action)
+	{
+		action.accept(*this);
+	}
+	void enumerate(t_editor_script_boolean_expression const& expression)
+	{
+		expression.accept(*this);
+	}
+	void enumerate(t_editor_script_numeric_expression const& expression)
+	{
+		expression.accept(*this);
 	}
 
 	using t_editor_script_crawler::visit;

@@ -652,7 +652,7 @@ namespace
 		m_client.on_state_changed(*this, item, old_state, new_state);
 	}
 
-	class t_building_page_base : public CPropertyPage, public t_building_tree_control_client
+	class t_building_page_base : public CPropertyPage, private t_building_tree_control_client
 	{
 	public:
 		t_building_page_base(t_editor_town_base& object);
@@ -1710,7 +1710,7 @@ namespace
 		}
 	}; // SIZE(t_events_page, 0x208)
 
-	class t_town_sheet_base : public CPropertySheet, public t_general_page_client
+	class t_town_sheet_base : public CPropertySheet, protected t_general_page_client
 	{
 	public:
 		t_town_sheet_base(CWnd* parent, t_editor_town_base& object, t_edit_adv_object_context const& context,

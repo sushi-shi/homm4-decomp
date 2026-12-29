@@ -26,7 +26,7 @@
 namespace
 {
 	template <t_script_numeric_expression_type t_type>
-	class t_numeric_expression_subtype_factory : public t_editor_script_numeric_expression_factory
+	class t_numeric_expression_subtype_factory : private t_editor_script_numeric_expression_factory
 	{
 	public:
 		t_numeric_expression_subtype_factory()
@@ -61,7 +61,7 @@ namespace
 	t_numeric_expression_subtype_factory<k_script_numeric_creatures_in_army> g_numeric_factories;
 
 	template <t_script_boolean_expression_type t_type>
-	class t_boolean_expression_subtype_factory : public t_editor_script_boolean_expression_factory
+	class t_boolean_expression_subtype_factory : private t_editor_script_boolean_expression_factory
 	{
 	public:
 		t_boolean_expression_subtype_factory()

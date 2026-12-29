@@ -32,19 +32,19 @@ public:
 
 	t_subexpression& get_left_subexpression()
 	{
-		return *m_left_subexpression;
+		return *m_left_subexpression_ptr;
 	}
 	t_subexpression const& get_left_subexpression() const
 	{
-		return *m_left_subexpression;
+		return *m_left_subexpression_ptr;
 	}
 	t_subexpression& get_right_subexpression()
 	{
-		return *m_right_subexpression;
+		return *m_right_subexpression_ptr;
 	}
 	t_subexpression const& get_right_subexpression() const
 	{
-		return *m_right_subexpression;
+		return *m_right_subexpression_ptr;
 	}
 
 protected:
@@ -54,22 +54,22 @@ protected:
 	bool write_operands(std::streambuf& stream) const;
 
 private:
-	t_owned_ptr<t_subexpression> m_left_subexpression;
-	t_owned_ptr<t_subexpression> m_right_subexpression;
+	t_owned_ptr<t_subexpression> m_left_subexpression_ptr;
+	t_owned_ptr<t_subexpression> m_right_subexpression_ptr;
 }; // SIZE(t_editor_script_binary_expression, 0x8)
 
 template <class t_subexpression>
 t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(
 	std::auto_ptr<t_subexpression> left_subexpression, std::auto_ptr<t_subexpression> right_subexpression)
-	: m_left_subexpression(left_subexpression), m_right_subexpression(right_subexpression)
+	: m_left_subexpression_ptr(left_subexpression), m_right_subexpression_ptr(right_subexpression)
 {
 }
 
 template <class t_subexpression>
 t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(
 	t_editor_script_binary_expression const& other)
-	: m_left_subexpression(other.m_left_subexpression->clone()),
-	  m_right_subexpression(other.m_right_subexpression->clone())
+	: m_left_subexpression_ptr(other.m_left_subexpression_ptr->clone()),
+	  m_right_subexpression_ptr(other.m_right_subexpression_ptr->clone())
 {
 }
 
@@ -103,11 +103,11 @@ template <class t_subexpression>
 t_editor_script_binary_expression<t_subexpression>::t_editor_script_binary_expression(
 	std::streambuf& stream, int version)
 {
-	m_left_subexpression = t_subexpression::read(stream, version);
-	if (m_left_subexpression.get() == NULL)
+	m_left_subexpression_ptr = t_subexpression::read(stream, version);
+	if (m_left_subexpression_ptr.get() == NULL)
 		throw t_failed_to_read_expression();
-	m_right_subexpression = t_subexpression::read(stream, version);
-	if (m_right_subexpression.get() == NULL)
+	m_right_subexpression_ptr = t_subexpression::read(stream, version);
+	if (m_right_subexpression_ptr.get() == NULL)
 		throw t_failed_to_read_expression();
 }
 
@@ -129,36 +129,36 @@ public:
 
 	t_subexpression& get_subexpression()
 	{
-		return *m_subexpression;
+		return *m_subexpression_ptr;
 	}
 	t_subexpression const& get_subexpression() const
 	{
-		return *m_subexpression;
+		return *m_subexpression_ptr;
 	}
 
 private:
-	t_owned_ptr<t_subexpression> m_subexpression;
+	t_owned_ptr<t_subexpression> m_subexpression_ptr;
 }; // SIZE(t_editor_script_unary_expression, 0x4)
 
 template <class t_subexpression>
 t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_expression(
 	std::auto_ptr<t_subexpression> subexpression)
-	: m_subexpression(subexpression)
+	: m_subexpression_ptr(subexpression)
 {
 }
 
 template <class t_subexpression>
 t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_expression(std::streambuf& stream, int version)
 {
-	m_subexpression = t_subexpression::read(stream, version);
-	if (m_subexpression.get() == NULL)
+	m_subexpression_ptr = t_subexpression::read(stream, version);
+	if (m_subexpression_ptr.get() == NULL)
 		throw t_failed_to_read_expression();
 }
 
 template <class t_subexpression>
 t_editor_script_unary_expression<t_subexpression>::t_editor_script_unary_expression(
 	t_editor_script_unary_expression const& other)
-	: m_subexpression(other.m_subexpression->clone())
+	: m_subexpression_ptr(other.m_subexpression_ptr->clone())
 {
 }
 

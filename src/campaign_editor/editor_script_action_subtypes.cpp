@@ -775,14 +775,14 @@ bool t_editor_script_branch_action_base::read(std::streambuf& stream, int versio
 
 	if (false_subaction.get() == NULL)
 		return false;
-	m_true_subaction.swap(true_subaction);
-	m_false_subaction.swap(false_subaction);
+	m_true_subaction_ptr.swap(true_subaction);
+	m_false_subaction_ptr.swap(false_subaction);
 	return true;
 }
 
 t_editor_script_conditional::t_editor_script_conditional(t_editor_script_conditional const& other)
 	: t_editor_script_action_subtype_base<k_script_conditional>(other), t_editor_script_branch_action_base(other),
-	  m_condition(other.m_condition->clone())
+	  m_condition_ptr(other.m_condition_ptr->clone())
 {
 }
 
@@ -790,15 +790,15 @@ VA(0x0059e4a0, 0xc2)
 t_editor_script_conditional::t_editor_script_conditional(
 	std::auto_ptr<t_editor_script_boolean_expression> condition, std::auto_ptr<t_editor_script_action> true_subaction,
 	std::auto_ptr<t_editor_script_action> false_subaction)
-	: t_editor_script_branch_action_base(true_subaction, false_subaction), m_condition(condition)
+	: t_editor_script_branch_action_base(true_subaction, false_subaction), m_condition_ptr(condition)
 {
 }
 
 VA(0x0059e600, 0xb5)
 t_editor_script_conditional::t_editor_script_conditional(std::streambuf& stream, int version)
-	: m_condition(t_editor_script_boolean_expression::read(stream, version))
+	: m_condition_ptr(t_editor_script_boolean_expression::read(stream, version))
 {
-	if (m_condition.get() == NULL || !t_editor_script_branch_action_base::read(stream, version))
+	if (m_condition_ptr.get() == NULL || !t_editor_script_branch_action_base::read(stream, version))
 		throw t_failed_to_read_script_action();
 }
 
@@ -807,7 +807,7 @@ void t_editor_script_conditional::export_text(std::ostream& stream) const
 {
 	t_editor_script_action::export_text(stream);
 	t_editor_script_branch_action_base::export_text(stream);
-	m_condition->export_text(stream);
+	m_condition_ptr->export_text(stream);
 }
 
 VA(0x0059e6f0, 0x3b)
@@ -815,7 +815,7 @@ bool t_editor_script_conditional::has_text() const
 {
 	return t_editor_script_action::has_text()
 	    || t_editor_script_branch_action_base::has_text()
-	    || m_condition->has_text();
+	    || m_condition_ptr->has_text();
 }
 
 VA(0x0059e730, 0xc9)
@@ -825,7 +825,7 @@ void t_editor_script_conditional::import_text(std::istream& stream)
 	{
 		t_editor_script_action::import_text(stream);
 		t_editor_script_branch_action_base::import_text(stream);
-		m_condition->import_text(stream);
+		m_condition_ptr->import_text(stream);
 	}
 	catch (t_import_text_error const&)
 	{
@@ -838,7 +838,7 @@ void t_editor_script_conditional::import_text(std::istream& stream)
 VA(0x0059e970, 0x40)
 bool t_editor_script_conditional::write_data(std::streambuf& stream) const
 {
-	return m_condition->write(stream) && t_editor_script_branch_action_base::write(stream);
+	return m_condition_ptr->write(stream) && t_editor_script_branch_action_base::write(stream);
 }
 
 VA(0x0059e9b0, 0xc3)

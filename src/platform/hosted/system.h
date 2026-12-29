@@ -1,10 +1,4 @@
-// What Linux and the browser each do in a way of their own. The folders linux and web define all of this, and the
-// build takes one of them (docs/porting.md); no other file asks what it is compiled for.
-//
-//     the rest of the platform library
-//                system.h
-//           +-------+-------+
-//         linux            web
+// System services below the shared platform library. Linux and the Mac share the desktop sources.
 #ifndef PLATFORM_HOSTED_SYSTEM_H
 #define PLATFORM_HOSTED_SYSTEM_H
 
@@ -36,7 +30,7 @@ namespace platform::system
 
 	// --- Flows of control --------------------------------------------------------------------------------------
 
-	// A flow of control with a stack of its own: a thread on Linux, a fiber in a browser. One of them runs at a
+	// A flow of control with a stack of its own: a desktop thread, a fiber in a browser. One of them runs at a
 	// time, until it switches to another; the game's tasks (host.h) are built on them.
 	//
 	//     main  ---switch_to(a)          goes on---...

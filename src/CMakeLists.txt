@@ -20,5 +20,9 @@ target_compile_options(zlib PRIVATE -std=gnu89 -w)
 target_compile_definitions(zlib PUBLIC ZEXPORT=)
 target_include_directories(zlib PUBLIC ../vendor/zlib-1.1.3)
 
+if(COMMAND heroes4_configure_zlib)
+  heroes4_configure_zlib()
+endif()
+
 add_subdirectory(platform)
 add_subdirectory(game)

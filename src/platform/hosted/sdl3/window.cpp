@@ -1002,6 +1002,9 @@ void platform::open_screen(i32 width, i32 height, bool full_screen)
 			report("window", "SDL_CreateWindowAndRenderer: %s", SDL_GetError());
 			return;
 		}
+		// The driver may have registered its own shutdown while creating the renderer.
+		// Release the window before it runs, even on systems without a linker wrapper for exit.
+		std::atexit(take_down);
 		host::log("window %dx%d%s, renderer %s", width, height, fills ? " on the full screen" : "",
             SDL_GetRendererName(g_renderer));
 		// The window comes to the front, as Windows tells a program whose window is shown.

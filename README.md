@@ -1,6 +1,6 @@
 # Heroes of Might and Magic IV: New World
 
-Heroes IV Complete 3.0 for Linux and the browser, built from the
+Heroes IV Complete 3.0 for Linux, macOS and the browser, built from the
 reconstructed C++ source. It should feel like the original and uses the same
 maps, campaigns and saved games, and it fixes
 [many of its mistakes](docs/optional-fixes.md).
@@ -35,6 +35,22 @@ recording of what you did. Please attach it to your report.
 
 If Nix says that `nix-command` or `flakes` is disabled, add
 `--extra-experimental-features 'nix-command flakes'` after `nix`.
+
+## Run it on a Mac
+
+With the Apple command line tools, CMake and Ninja installed, run
+
+```sh
+tools/mac/build.sh
+open "build/mac/Heroes IV.app"
+```
+
+The build script downloads pinned releases of SDL3 and FFmpeg. Use
+`tools/mac/build.sh --universal` for an application with both Apple silicon
+and Intel code. On first start choose the installed Heroes IV folder. Saved
+games, settings and recordings go under `~/Library/Application Support/homm4`.
+
+This target has not been played on macOS yet.
 
 ## Run it in the browser
 

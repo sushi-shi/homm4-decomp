@@ -1,4 +1,4 @@
-# Heroes of Might and Magic IV Complete 3.0 for Linux and the browser: one build with Clang, C++20 and the host's
+# Heroes of Might and Magic IV Complete 3.0 for Linux, the Mac and the browser: one build with Clang, C++20 and the host's
 # standard library. docs/porting.md describes it.
 #
 #   cmake --preset linux && cmake --build --preset linux && ctest --preset linux
@@ -14,12 +14,14 @@ set(HOMM4_DATA "$ENV{HOMM4_DATA}" CACHE PATH "An installed Heroes IV Complete, f
 # The system the game is built for: a folder of src/platform (docs/porting.md).
 if(EMSCRIPTEN)
   set(HOMM4_PLATFORM web)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+  set(HOMM4_PLATFORM mac)
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   set(HOMM4_PLATFORM linux)
 else()
   message(FATAL_ERROR "No folder in src/platform for ${CMAKE_SYSTEM_NAME} yet (docs/porting.md, Layers).")
 endif()
-if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+if(NOT CMAKE_CXX_COMPILER_ID MATCHES "^(Apple)?Clang$")
   message(FATAL_ERROR "This build needs Clang, not ${CMAKE_CXX_COMPILER_ID}: the game relies on its floating-point options.")
 endif()
 

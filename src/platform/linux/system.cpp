@@ -1,13 +1,15 @@
 // Linux, and what else follows the XDG folders.
+#include "../desktop/desktop.h"
 #include "../hosted/host.h"
 #include "../hosted/system.h"
 
 #include <SDL3/SDL.h>
 
+#include <cstring>
+#include <fcntl.h>
 #include <filesystem>
-#include <fstream>
 #include <malloc.h>
-#include <thread>
+#include <unistd.h>
 
 namespace
 {
@@ -25,18 +27,6 @@ namespace
 
 		return (base.empty() ? home() / usual : fs::path(base)) / "homm4";
 	}
-
-	bool has_the_game(fs::path const& folder)
-	{
-		std::error_code error;
-
-		for (fs::directory_iterator at(folder, error), end; !error && at != end; at.increment(error))
-		{
-			if (SDL_strcasecmp(at->path().filename().c_str(), "data") == 0 && at->is_directory(error))
-				return true;
-		}
-		return false;
-	}
 }
 
 platform::system::t_window_kind const platform::system::k_window = {
@@ -45,53 +35,14 @@ platform::system::t_window_kind const platform::system::k_window = {
 	true,
 };
 
-void platform::system::sleep_until(std::chrono::steady_clock::time_point moment)
-{
-	std::this_thread::sleep_until(moment);
-}
-
-void platform::system::rest_until(std::chrono::steady_clock::time_point moment)
-{
-	auto const left = moment - std::chrono::steady_clock::now();
-
-	if (left <= std::chrono::nanoseconds(0))
-		return;
-	// SDL counts in whole milliseconds; the rest of the last one is slept.
-	auto const whole = std::chrono::duration_cast<std::chrono::milliseconds>(left).count();
-
-	if (whole == 0)
-		std::this_thread::sleep_until(moment);
-	else
-		SDL_WaitEventTimeout(nullptr, static_cast<Sint32>(whole));
-}
-
-// The system runs beside the program.
-void platform::system::give_turn()
-{
-}
-
-void platform::system::set_sdl_hints()
-{
-	// About 12 ms a block: a sound starts with what is seen.
-	SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, "512");
-}
-
 std::string platform::system::player_folder()
 {
 	return below("XDG_DATA_HOME", ".local/share").string();
 }
 
-// The folder that `nix run .#play` or an earlier start remembered, or the program's own.
-std::optional<std::string> platform::system::installed_game()
+fs::path platform::desktop::configuration_folder()
 {
-	std::ifstream remembered(below("XDG_CONFIG_HOME", ".config") / "installed-game");
-	std::string   folder;
-
-	if (std::getline(remembered, folder) && has_the_game(folder))
-		return folder;
-	if (char const* own = SDL_GetBasePath(); own != nullptr && has_the_game(own))
-		return std::string(own);
-	return std::nullopt;
+	return below("XDG_CONFIG_HOME", ".config");
 }
 
 u32 platform::system::allocated_memory()
@@ -99,4 +50,31 @@ u32 platform::system::allocated_memory()
 	struct mallinfo2 const info = mallinfo2();
 
 	return info.arena + info.hblkhd;
+}
+
+// The executable mappings place the addresses of the backtrace.
+void platform::desktop::describe_addresses(i32 descriptor)
+{
+	put(descriptor, "Executable mappings:\n");
+
+	i32 const   maps = open("/proc/self/maps", O_RDONLY);
+	static char line[1024];
+	std::size_t length = 0;
+
+	for (char byte; read(maps, &byte, 1) == 1;)
+	{
+		if (length + 1 < sizeof(line))
+			line[length++] = byte;
+		if (byte != '\n')
+			continue;
+		line[length] = 0;
+		length = 0;
+		// "start-end perms ...": the third letter of perms is x.
+		char const* permissions = std::strchr(line, ' ');
+
+		if (permissions != nullptr && std::strlen(permissions) > 3 && permissions[3] == 'x')
+			put(descriptor, line);
+	}
+	close(maps);
+	put(descriptor, "\naddr2line -f -C -e heroes4 <offset> names the lines.\n");
 }

@@ -1,7 +1,7 @@
 # New World
 
-This is the hand-edited `new-world` branch: Heroes IV Complete for Linux and
-the browser, with one build (CMake, Ninja, Clang, C++20). It must feel like
+This is the hand-edited `new-world` branch: Heroes IV Complete for Linux,
+macOS and the browser, with one build (CMake, Ninja, Clang, C++20). It must feel like
 the original, but it need not do the same to the last digit.
 [Porting](docs/porting.md) has the design.
 

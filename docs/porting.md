@@ -1,6 +1,6 @@
 # Porting
 
-New World moves the game from Win32 to Linux (x86_64) and the browser
+New World moves the game from Win32 to Linux (x86_64), macOS (Intel and Apple silicon) and the browser
 (wasm32). Both play Complete 3.0 as a player knows it: its feel, the rules
 a player sees, and its maps, campaigns and saved games, which open here.
 The last digit of a number, the order of equal things and the results of
@@ -21,8 +21,10 @@ src/platform/hosted/         that interface on every system: clock, tasks, files
                              replay and recording, the session folder
   sdl3/                      the window, input, the screen and the sound output through SDL3
   ffmpeg/                    Bink films and MP3 through FFmpeg
-  system.h                   what Linux and the browser each do in a way of their own
-src/platform/linux/          that for Linux: threads that take turns, folders, the crash report
+  system.h                   what each system does in its own way
+src/platform/desktop/        threads that take turns, the folder picker, the crash report
+src/platform/linux/          XDG folders, the allocator and the list of executable mappings
+src/platform/mac/            application bundles, Application Support and dyld addresses
 src/platform/web/            that for the browser: turns of the page, fibers, reads of the installed game
 
 web/                         the page, its JavaScript library, a server and the browser test
@@ -57,7 +59,7 @@ has a `platform.cmake`.
    (`HOMM4_PLATFORM`). `src/platform/<system>` holds all that is its own,
    with its `platform.cmake`. [system.h](../src/platform/hosted/system.h)
    is the complete list of what differs, and each folder defines all of
-   it. What Linux and the browser do alike is in `hosted`.
+   it. What all three systems do alike is in `hosted`.
 3. A header speaks of what the game wants, not of how a system does it. It
    says which part of the game uses it and what holds under a replay. A
    function that nobody calls goes out. No signature has a name of Windows;
@@ -353,6 +355,22 @@ for the end: the libraries that draw for SDL end themselves there, and
 nothing may be shown after them. On Linux the link sends every `exit()`
 through `src/platform/linux/exit.cpp`; in the browser
 `src/platform/web/page.cpp` has the same place.
+
+## The Mac
+
+The command `tools/mac/build.sh` follows Heroes III's Mac build. It verifies
+the source archives, builds the static libraries once for each requested
+architecture, and signs the app bundle locally. The preset `mac` uses
+Apple Clang and requires macOS 11 or later. Each renderer registers
+window teardown when it starts so that the host can release it before
+the graphics driver exits.
+
+The two desktop systems use SDL's folder picker when neither the environment,
+the last recorded path nor the program folder supplies an installed game.
+Unattended replays and requests with `HOMM4_DATA` set never open a picker.
+The Mac also checks the folder containing the application. Linux keeps the
+selection in its usual XDG configuration directory, the Mac in
+`~/Library/Application Support/homm4/installed-game`.
 
 ## The browser
 

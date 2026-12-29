@@ -13,6 +13,18 @@
       }
     },
     {
+      "name": "mac",
+      "displayName": "macOS (Intel or Apple silicon)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/mac",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_OSX_DEPLOYMENT_TARGET": "11.0",
+        "HOMM4_WARNINGS_AS_ERRORS": "ON",
+        "HOMM4_DATA": "$env{HOMM4_DATA}"
+      }
+    },
+    {
       "name": "web",
       "displayName": "Browser (wasm32), configured through emcmake",
       "generator": "Ninja",
@@ -40,11 +52,13 @@
   ],
   "buildPresets": [
     { "name": "linux", "configurePreset": "linux" },
+    { "name": "mac", "configurePreset": "mac" },
     { "name": "web", "configurePreset": "web" },
     { "name": "linux-asan", "configurePreset": "linux-asan" }
   ],
   "testPresets": [
     { "name": "linux", "configurePreset": "linux", "output": { "outputOnFailure": true } },
+    { "name": "mac", "configurePreset": "mac", "output": { "outputOnFailure": true } },
     { "name": "web", "configurePreset": "web", "output": { "outputOnFailure": true } },
     {
       "name": "linux-asan",

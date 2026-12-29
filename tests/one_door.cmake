@@ -7,7 +7,7 @@
 #                                         browser have alike; so the tests that look into that library
 #   all of them                           no #if that asks for a system or a compiler
 #
-# Only src/platform/linux and src/platform/web may name their system.
+# Only the platform implementation folders for each system may name it.
 #
 #   cmake -DSOURCE=<root of the tree> -P one_door.cmake
 set(standard

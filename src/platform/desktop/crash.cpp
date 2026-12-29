@@ -1,5 +1,7 @@
 // What a crash or a signal leaves in the session's folder (session.h). The handler uses only calls that are safe in
 // one.
+#include "desktop.h"
+
 #include "../hosted/host.h"
 #include "../hosted/session.h"
 #include "../hosted/system.h"
@@ -12,7 +14,7 @@
 #include <signal.h>
 #include <unistd.h>
 
-namespace
+namespace platform::desktop
 {
 	void put(i32 descriptor, char const* text)
 	{
@@ -47,37 +49,17 @@ namespace
 		}
 		put(descriptor, at);
 	}
+}
+
+namespace
+{
+	using namespace platform::desktop;
 
 	// The handler has only these.
 	char g_report_path[4096];
 	char g_screen_path[4096];
 	// A stack of its own, for a crash that ran out of the program's.
 	char g_stack[1 << 16];
-
-	// The executable mappings place the addresses of the backtrace.
-	void describe_addresses(i32 descriptor)
-	{
-		put(descriptor, "Executable mappings:\n");
-
-		i32 const   maps = open("/proc/self/maps", O_RDONLY);
-		static char line[1024];
-		std::size_t length = 0;
-
-		for (char byte; read(maps, &byte, 1) == 1;)
-		{
-			if (length + 1 < sizeof(line))
-				line[length++] = byte;
-			if (byte != '\n')
-				continue;
-			line[length] = 0;
-			length = 0;
-			// "start-end perms ...": the third letter of perms is x.
-			if (std::strchr(line, ' ')[3] == 'x')
-				put(descriptor, line);
-		}
-		close(maps);
-		put(descriptor, "\naddr2line -f -C -e heroes4 <offset> names the lines.\n");
-	}
 
 	void on_signal(i32 signal, siginfo_t* info, void*)
 	{

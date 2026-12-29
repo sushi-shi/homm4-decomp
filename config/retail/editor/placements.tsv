@@ -30695,7 +30695,7 @@ rva	size	kind	name	unit	evidence
 0x4171c0	0x0	data	_shi_noExtent$S8582	region	referent
 0x4174f0	0x0	data	?_afxPchNil@@3PBDB	-	referent
 0x41c890	0x0	data	?g_sec_moves_without_redraw@@3HA	-	referent
-0x41ddb8	0x0	data	_g_highlight_animation	abstract_adv_actor	referent
+0x41ddb8	0x0	data	_g_highlight_ring	abstract_adv_actor	referent
 0x41ddc8	0x0	data	_k_tile_size	abstract_adv_actor	referent
 0x41ddda	0x0	data	_?$S47@?4??compute_height@t_abstract_adventure_map@@UBEHABVt_abstract_adv_object@@ABUt_level_map_point_2d@@@Z@4EA	abstract_adventure_map	referent
 0x41dde0	0x0	data	_?k_tile_offset@?7??apply_height_map@t_abstract_adventure_map@@QAE?AUt_apply_height_map_result@2@HABV?$map@Ut_map_point_2d@@HU?$less@Ut_map_point_2d@@@std@@V?$allocator@H@3@@std@@@Z@4QBUt_map_point_2d@@B	abstract_adventure_map	referent

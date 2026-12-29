@@ -12,15 +12,12 @@ namespace
 	int const k_spell_count_version_0 = 184;
 	int const k_spell_count_version_1 = 186;
 
-	struct t_spell_conversion
-	{
-		int     old_spell;
-		t_spell spell;
-	};
-
-	// Two effects came between the spells.
+	// Two effects came between the spells. The columns of both tables are the number of a spell in the
+	// old version, and the spell.
+	//
+	// Evidence: the editor has this table at 0x00813cf4. An array of a structure has a place divisible by 8.
 	DATA_AT(0x00a83268)
-	static t_spell_conversion k_version_0_conversion[] = {
+	static int k_version_0_conversion[][2] = {
 		{ 0, k_spell_acid },
 		{ 1, k_spell_aging },
 		{ 2, k_spell_animate_dead },
@@ -210,7 +207,7 @@ namespace
 
 	// Two spells came at the end. The two effects are left out.
 	DATA_AT(0x00a83828)
-	static t_spell_conversion k_version_1_conversion[] = {
+	static int k_version_1_conversion[][2] = {
 		{ 0, k_spell_acid },
 		{ 1, k_spell_aging },
 		{ 2, k_spell_animate_dead },
@@ -412,8 +409,8 @@ bool read_version(std::streambuf& stream, std::bitset<k_spell_count>& spells, in
 		old_spells = get_bitset<k_spell_count_version_0>(stream);
 		for (i = 0; i < k_version_0_conversion_count; i++)
 		{
-			if (old_spells[k_version_0_conversion[i].old_spell])
-				spells.set(k_version_0_conversion[i].spell);
+			if (old_spells[k_version_0_conversion[i][0]])
+				spells.set(k_version_0_conversion[i][1]);
 		}
 		return true;
 	}
@@ -424,8 +421,8 @@ bool read_version(std::streambuf& stream, std::bitset<k_spell_count>& spells, in
 		old_spells = get_bitset<k_spell_count_version_1>(stream);
 		for (i = 0; i < k_version_1_conversion_count; i++)
 		{
-			if (old_spells[k_version_1_conversion[i].old_spell])
-				spells.set(k_version_1_conversion[i].spell);
+			if (old_spells[k_version_1_conversion[i][0]])
+				spells.set(k_version_1_conversion[i][1]);
 		}
 		return true;
 	}

@@ -1332,7 +1332,11 @@ namespace
 		}
 	};
 
-	inline t_numeric_dialog_factory const* const* get_numeric_dialog_factories()
+	// Evidence: the table and its flag stand in the unit's own .bss, at 0x8349f4 and 0x834a48.
+	// So this is no inline function, although only get_dialog_factory calls it. That one is:
+	// its static and the guard stand among those that LINK merges (0x85ab98). The same holds
+	// for the Boolean pair below, at 0x834994, 0x834a49 and 0x85ab50.
+	t_numeric_dialog_factory const* const* get_numeric_dialog_factories()
 	{
 		static t_numeric_dialog_factory const* table[k_script_numeric_expression_type_count];
 		static bool initialized = false;
@@ -1856,6 +1860,8 @@ namespace
 			return m_name;
 		}
 
+		void create(CWnd* parent);
+
 		virtual void DoDataExchange(CDataExchange* pDX);
 		virtual BOOL OnInitDialog();
 
@@ -1871,6 +1877,14 @@ namespace
 		t_edit_script_context_info const& context, std::string const& name)
 		: m_context(context), m_name(name)
 	{
+	}
+
+	// Evidence: the name of the template stands at 0x7f05e8, behind the type information of
+	// this class and in front of the next dialog. So an ordinary function of the base names it
+	// and not the class template.
+	void t_specific_hero_boolean_expression_dialog_base::create(CWnd* parent)
+	{
+		t_expression_dialog_base::create(IDD_SPECIFIC_HERO_EXPRESSION, "script_specific_hero_boolean_expression", parent);
 	}
 
 	VA(0x004b7690, 0xae)
@@ -1929,7 +1943,7 @@ namespace
 		CWnd* parent, t_script_context script_context, t_edit_script_context_info const& context)
 		: t_specific_hero_boolean_expression_dialog_base(context, std::string())
 	{
-		create(IDD_SPECIFIC_HERO_EXPRESSION, "script_specific_hero_boolean_expression", parent);
+		create(parent);
 	}
 
 	template <t_script_boolean_expression_type t_type>
@@ -1938,7 +1952,7 @@ namespace
 		t_subtype const& expression)
 		: t_specific_hero_boolean_expression_dialog_base(context, expression.get_hero_name())
 	{
-		create(IDD_SPECIFIC_HERO_EXPRESSION, "script_specific_hero_boolean_expression", parent);
+		create(parent);
 	}
 
 	template <t_script_boolean_expression_type t_type>
@@ -2440,7 +2454,7 @@ namespace
 		}
 	};
 
-	inline t_boolean_dialog_factory const* const* get_boolean_dialog_factories()
+	t_boolean_dialog_factory const* const* get_boolean_dialog_factories()
 	{
 		static t_boolean_dialog_factory const* table[k_script_boolean_expression_type_count];
 		static bool initialized = false;

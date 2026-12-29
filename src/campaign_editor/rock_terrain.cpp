@@ -515,12 +515,6 @@ namespace
 			return m_map;
 		}
 
-		void reset_mask()
-		{
-			m_mask = 0;
-			m_shift = 0;
-		}
-
 		t_rock_terrain_type get_type() const
 		{
 			return m_type;
@@ -577,12 +571,13 @@ namespace
 	// Look for the wall before choosing a model. A wall of any shape
 	// that fits the new mask can stay, without drawing another random number.
 	//
-	// Evidence: the first creation is state 1, the visitor in the loop is state 2.
-	// VC6 uses EDX for the shift when the direction advances before next_side().
+	// Evidence: the end of the list is tested inside of the search, and the wall is made there. The flag of the transition
+	// is read once, in front of the removal, so the second branch does not call clear_wall, which reads it behind.
 	VA(0x0061d0d0, 0x5f9)
 	bool t_rock_terrain_updater::update_wall()
 	{
-		reset_mask();
+		m_mask = 0;
+		m_shift = 0;
 
 		// One pair of bits per side, starting on the east. An open corner
 		// exposes that end of the wall. A gap between matching corners

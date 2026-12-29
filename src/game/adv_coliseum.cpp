@@ -28,6 +28,13 @@ extern t_external_string const k_map_needs_addition("gathering_storm_required_er
 
 namespace
 {
+	// The subtypes of the object, by their keywords in adv_object_type.cpp.
+	enum t_coliseum_type
+	{
+		k_coliseum_of_might,
+		k_coliseum_of_magic
+	};
+
 	DATA_AT(0x00a8ef54)
 	t_object_registration<t_adv_coliseum> const k_registration(k_adv_object_coliseum);
 }
@@ -181,7 +188,7 @@ void t_adv_coliseum::visit(t_hero* hero)
 VA(0x0043b590, 0xf7)
 t_counted_ptr<t_creature> t_adv_coliseum::get_opponent(t_creature_stack const& hero, bool is_human) const
 {
-	t_creature_type type = get_major_subtype() == 0 ? k_creature_black_dragon : k_creature_faerie_dragon;
+	t_creature_type type = get_major_subtype() == k_coliseum_of_might ? k_creature_black_dragon : k_creature_faerie_dragon;
 	double          experience = hero.get_experience_value(-1);
 	double          count = experience / get_traits(type).experience;
 

@@ -430,18 +430,18 @@ VA(0x00737ec0, 0x4e)
 bool is_spellcaster(t_hero_class hero_class)
 {
 	DATA_AT(0x00abaee0)
-	static bool s_is_spellcaster[k_hero_class_count];
+	static bool table[k_hero_class_count];
 	DATA_AT(0x00abd599)
 	static bool s_is_spellcaster_set = false;
 
 	if (!s_is_spellcaster_set)
 	{
 		s_is_spellcaster_set = true;
-		memset(s_is_spellcaster, 0, sizeof(s_is_spellcaster));
+		memset(table, 0, sizeof(table));
 		for (unsigned int i = 0; i < ELEMENTS_OF(k_spellcasters); i++)
-			s_is_spellcaster[k_spellcasters[i]] = true;
+			table[k_spellcasters[i]] = true;
 	}
-	return s_is_spellcaster[hero_class];
+	return table[hero_class];
 }
 
 VA(0x00737f10, 0x28b)

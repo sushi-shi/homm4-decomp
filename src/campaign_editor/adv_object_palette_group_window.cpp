@@ -13,9 +13,6 @@
 namespace
 {
 
-char const k_registry_section[] = "adv_object_palette";
-char const k_registry_entry[] = "bar";
-
 // Evidence: 0x680486 stores the low two bits separately. Bit 0 selects height
 // in layout at 0x6817fe. Bit 4 makes 0x6809a0 scroll between bars at 0x68163e.
 DWORD const k_vertical_bars = 0x1;
@@ -34,7 +31,7 @@ t_adv_object_palette_group_window::t_adv_object_palette_group_window(CWnd*      
 	m_font.CreateStockObject(DEFAULT_GUI_FONT);
 	insert_palettes();
 
-	int bar = AfxGetApp()->GetProfileInt(k_registry_section, k_registry_entry, 0);
+	int bar = AfxGetApp()->GetProfileInt("adv_object_palette", "bar", 0);
 
 	if (get_bar_count() <= bar)
 		bar = 0;
@@ -125,7 +122,7 @@ void t_adv_object_palette_group_window::on_removing_palette(t_adv_object_palette
 VA(0x0042bff0, 0x2f)
 BOOL t_adv_object_palette_group_window::can_select_bar(int index)
 {
-	AfxGetApp()->WriteProfileInt(k_registry_section, k_registry_entry, index);
+	AfxGetApp()->WriteProfileInt("adv_object_palette", "bar", index);
 	return SECShortcutBar::can_select_bar(index);
 }
 

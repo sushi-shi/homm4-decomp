@@ -116,12 +116,12 @@ class Images:
         self.titles = {symbol.rva: symbol.name for symbol in reversed(symbols)}
         self.folded = {rva for rva, count in Counter(symbol.rva for symbol in symbols).items() if count > 1}
         everywhere = {model.plain(symbol.name): symbol.rva for symbol in symbols}
-        statics = {(symbol.object, model.plain(symbol.name)): symbol.rva for symbol in symbols}
+        self.statics = {(symbol.object, model.plain(symbol.name)): symbol.rva for symbol in symbols}
         self.place: dict[int, int] = {}         # RVA in the executable -> in ours
         self.back: dict[int, set[int]] = defaultdict(set)   # RVA in ours -> each one in the executable that shares a name
         for function in tables.functions():
             found = [rva for scope, name in self.names[function.rva] if not NUMBERED.match(name)
-                     and (rva := everywhere.get(name) if scope == "-" else statics.get((scope, name))) is not None]
+                     and (rva := everywhere.get(name) if scope == "-" else self.statics.get((scope, name))) is not None]
             if found:
                 self.place[function.rva] = found[0]
                 for rva in found:
@@ -143,8 +143,13 @@ class Images:
         return sorted(path.stem for path in self.objects.glob("[!.]*.obj") if path.stat().st_mtime > linked)
 
     def pair_numbered(self) -> None:
-        """Pair what only its unit and its place there identify: the initializers, which the compiler numbers, and functions without
-        a name. Where the two sides have not equally many, their lengths decide."""
+        """Pair the initializers, which the compiler numbers, and functions without a name. The names of ours say of most
+        initializers where they belong, by the variable that each of them leads to. Of the rest only the unit and the place there are
+        known. Where the two sides have not equally many, their lengths decide."""
+        for function in tables.functions():
+            found = [self.statics[key] for key in self.names[function.rva] if NUMBERED.match(key[1]) and key in self.statics]
+            if found:
+                self.place.setdefault(function.rva, found[0])
         there, here = self.both_lengths()
         taken = set(self.place.values())
         for unit in self.here:

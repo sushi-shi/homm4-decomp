@@ -90,7 +90,7 @@ BOOL t_obstacle_brush_properties_dialog::OnInitDialog()
 	m_layer_index = 0;
 	show_layer();
 
-	t_adv_object_palette_metagroup& metagroup = theApp.get_main_frame()->get_adv_object_palette_metagroup();
+	t_adv_object_palette_metagroup& metagroup = g_app.get_main_frame()->get_adv_object_palette_metagroup();
 
 	m_palettes_window.reset(new t_adv_object_palette_metagroup_window(this, metagroup));
 	replace_dlg_item(*this, IDC_PALETTES_PANE, *m_palettes_window);

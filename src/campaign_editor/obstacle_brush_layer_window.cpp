@@ -94,11 +94,11 @@ t_obstacle_brush_layer_window::t_impl::t_impl(t_obstacle_brush_layer_window& win
 		m_thumbnails.push_back(
 			t_thumbnail_cache(add_1st_argument<t_obstacle_paint_brush_layer_entry const&, t_editor_adv_object const*&>(
 			                      function_2_handler(get_object), *entry),
-			                  false, k_adv_object_thumbnail_size));
+			                  false, k_palette_thumbnail_size));
 		m_selected_thumbnails.push_back(
 			t_thumbnail_cache(add_1st_argument<t_obstacle_paint_brush_layer_entry const&, t_editor_adv_object const*&>(
 			                      function_2_handler(get_object), *entry),
-			                  true, k_adv_object_thumbnail_size));
+			                  true, k_palette_thumbnail_size));
 	}
 	m_pictures.resize(entries.size());
 	m_selected_pictures.resize(entries.size());
@@ -111,7 +111,7 @@ t_abstract_bitmap<unsigned short> const& t_obstacle_brush_layer_window::t_impl::
 
 	if (picture.get() == NULL)
 	{
-		static t_screen_point const k_picture_size(k_adv_object_thumbnail_size + t_screen_point(0, k_weight_size.y));
+		static t_screen_point const k_picture_size(k_palette_thumbnail_size + t_screen_point(0, k_weight_size.y));
 
 		picture = new t_memory_bitmap<unsigned short>(k_picture_size.x, k_picture_size.y);
 
@@ -154,7 +154,7 @@ t_abstract_bitmap<unsigned short> const& t_obstacle_brush_layer_window::t_impl::
 		dc.SetTextColor(GetSysColor(is_selected ? COLOR_HIGHLIGHTTEXT : COLOR_WINDOWTEXT));
 		dc.ExtTextOut(k_weight_size.x / 2, 0, ETO_OPAQUE, &rect, text, strlen(text), NULL);
 
-		static t_screen_point const k_weight_pos(0, k_adv_object_thumbnail_size.y);
+		static t_screen_point const k_weight_pos(0, k_palette_thumbnail_size.y);
 
 		draw(*picture, k_weight_pos, image);
 	}
@@ -172,12 +172,12 @@ void t_obstacle_brush_layer_window::t_impl::insert(int index, std::auto_ptr<t_ed
 		m_thumbnails.begin() + index,
 		t_thumbnail_cache(add_1st_argument<t_obstacle_paint_brush_layer_entry const&, t_editor_adv_object const*&>(
 		                      function_2_handler(get_object), *entry),
-		                  false, k_adv_object_thumbnail_size));
+		                  false, k_palette_thumbnail_size));
 	m_selected_thumbnails.insert(
 		m_selected_thumbnails.begin() + index,
 		t_thumbnail_cache(add_1st_argument<t_obstacle_paint_brush_layer_entry const&, t_editor_adv_object const*&>(
 		                      function_2_handler(get_object), *entry),
-		                  true, k_adv_object_thumbnail_size));
+		                  true, k_palette_thumbnail_size));
 	m_pictures.insert(m_pictures.begin() + index);
 	m_selected_pictures.insert(m_selected_pictures.begin() + index);
 	if (index <= m_window.get_selection())
@@ -283,11 +283,11 @@ void t_obstacle_brush_layer_window::t_impl::replace(int index, std::auto_ptr<t_e
 	m_thumbnails[index] =
 		t_thumbnail_cache(add_1st_argument<t_obstacle_paint_brush_layer_entry const&, t_editor_adv_object const*&>(
 		                      function_2_handler(get_object), entry),
-		                  false, k_adv_object_thumbnail_size);
+		                  false, k_palette_thumbnail_size);
 	m_selected_thumbnails[index] =
 		t_thumbnail_cache(add_1st_argument<t_obstacle_paint_brush_layer_entry const&, t_editor_adv_object const*&>(
 		                      function_2_handler(get_object), entry),
-		                  true, k_adv_object_thumbnail_size);
+		                  true, k_palette_thumbnail_size);
 	m_pictures[index] = NULL;
 	m_selected_pictures[index] = NULL;
 	m_window.redraw();
@@ -326,7 +326,7 @@ t_editor_adv_object const& t_obstacle_brush_layer_window::get_adv_object(int ind
 VA(0x006071a0, 0x57)
 t_screen_point t_obstacle_brush_layer_window::get_image_size() const
 {
-	static t_screen_point const k_image_size = k_adv_object_thumbnail_size + t_screen_point(0, k_weight_size.y);
+	static t_screen_point const k_image_size = k_palette_thumbnail_size + t_screen_point(0, k_weight_size.y);
 
 	return k_image_size;
 }

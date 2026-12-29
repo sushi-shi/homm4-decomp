@@ -240,10 +240,10 @@ t_single_scenario_campaign_window::t_single_scenario_campaign_window(CWnd* paren
                                                                      int minimized_count)
 	: t_campaign_window(client, doc_body, minimized_count), m_doc_body(doc_body)
 {
-	static CString const s_class_name = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
+	static CString const s_class_string = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
 	CRect                rect;
 
-	if (!CreateEx(0, s_class_name, NULL, WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN, CRect(0, 0, 0, 0), parent, 0))
+	if (!CreateEx(0, s_class_string, NULL, WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN, CRect(0, 0, 0, 0), parent, 0))
 		throw t_constructor_failure<t_single_scenario_campaign_window>();
 	m_map_window = create_map_window(this, 0);
 	GetClientRect(&rect);
@@ -380,10 +380,10 @@ t_multi_scenario_campaign_window::t_multi_scenario_campaign_window(CWnd* parent,
 	: t_campaign_window(client, doc_body, minimized_count), m_doc_body(doc_body), m_campaign(doc_body.get_campaign()),
 	  m_map_id(-1), m_map_window(NULL)
 {
-	static CString const s_class_name = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
+	static CString const s_class_string = AfxRegisterWndClass(CS_DBLCLKS, LoadCursor(NULL, IDC_ARROW));
 	CRect                rect;
 
-	if (!CreateEx(0, s_class_name, NULL, WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN, CRect(0, 0, 0, 0), parent, 0))
+	if (!CreateEx(0, s_class_string, NULL, WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN, CRect(0, 0, 0, 0), parent, 0))
 		throw t_constructor_failure<t_multi_scenario_campaign_window>();
 	GetClientRect(&rect);
 	m_tab_control.reset(new CTabCtrl);

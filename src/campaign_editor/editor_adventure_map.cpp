@@ -48,13 +48,27 @@
 #include "tile_size.h"
 #include "town_type_set.h"
 
-DATA_AT(0x0083a2b8)
-static t_external_string const k_default_loss_condition("default_loss_condition");
-DATA_AT(0x0083a2a0)
-static t_external_string const k_default_victory_condition("default_victory_condition");
-
 namespace
 {
+	// The names are those of the same two texts in map_header.cpp of the game.
+	DATA_AT(0x0083a2b8)
+	t_external_string const k_default_loss_condition("default_loss_condition");
+	DATA_AT(0x0083a2a0)
+	t_external_string const k_default_victory_condition("default_victory_condition");
+
+	// The marks in the file with the texts of a map.
+	char const k_map_name_tag[] = "map_name";
+	char const k_map_description_tag[] = "map_description";
+	char const k_carryover_description_tag[] = "carryover_description";
+	char const k_timed_event_tag[] = "timed_event";
+	char const k_triggerable_event_tag[] = "triggerable_event";
+	char const k_continuous_event_tag[] = "continuous_event";
+	char const k_placed_event_tag[] = "placed_event";
+	char const k_loss_condition_tag[] = "loss_condition";
+	char const k_victory_condition_tag[] = "victory_condition";
+	char const k_prologue_info_tag[] = "prologue_info";
+	char const k_epilogue_info_tag[] = "epilogue_info";
+
 	int const k_no_object = -1;
 	int const k_bits_per_byte = 8;
 
@@ -1025,6 +1039,7 @@ namespace
 		{
 			holder.enumerate_hero_names(*this);
 		}
+
 		virtual void receive(std::string const& name);
 
 	private:
@@ -1053,6 +1068,7 @@ namespace
 		{
 			object.enumerate_triggerable_event_names(*this);
 		}
+
 		virtual void receive(std::string const& name);
 
 	private:
@@ -1084,6 +1100,7 @@ namespace
 			object.enumerate_script_actions(*this);
 			object.enumerate_script_expressions(*this);
 		}
+
 		virtual void receive(t_editor_script_boolean_expression const& expression, t_script_context context);
 		virtual void receive(t_editor_script_numeric_expression const& expression, t_script_context context);
 		virtual void receive(t_editor_script_action const& action, t_script_context context);
@@ -2196,52 +2213,52 @@ void t_editor_adventure_map::export_text(std::ostream& stream, t_text_tag tag) c
 
 	if (!map_name.empty())
 	{
-		write_text_tag(stream, make_text_tag("map_name", tag));
+		write_text_tag(stream, make_text_tag(k_map_name_tag, tag));
 		::export_text(stream, map_name);
 	}
 	std::string const& map_description = get_map_description();
 
 	if (!map_description.empty())
 	{
-		write_text_tag(stream, make_text_tag("map_description", tag));
+		write_text_tag(stream, make_text_tag(k_map_description_tag, tag));
 		::export_text(stream, map_description);
 	}
 	std::string const& carryover_description = get_carryover_description();
 
 	if (!carryover_description.empty())
 	{
-		write_text_tag(stream, make_text_tag("carryover_description", tag));
+		write_text_tag(stream, make_text_tag(k_carryover_description_tag, tag));
 		::export_text(stream, carryover_description);
 	}
 
 	t_impl::t_properties const& properties = *m_impl->m_properties;
 
-	export_events(stream, make_text_tag("timed_event", tag), *properties.m_timed_events);
-	export_events(stream, make_text_tag("triggerable_event", tag), *properties.m_triggerable_events);
-	export_events(stream, make_text_tag("continuous_event", tag), *properties.m_continuous_events);
-	export_events(stream, make_text_tag("placed_event", tag), *properties.m_placed_events);
+	export_events(stream, make_text_tag(k_timed_event_tag, tag), *properties.m_timed_events);
+	export_events(stream, make_text_tag(k_triggerable_event_tag, tag), *properties.m_triggerable_events);
+	export_events(stream, make_text_tag(k_continuous_event_tag, tag), *properties.m_continuous_events);
+	export_events(stream, make_text_tag(k_placed_event_tag, tag), *properties.m_placed_events);
 	std::string const& loss_condition = *properties.m_loss_condition;
 
 	if (!loss_condition.empty())
 	{
-		write_text_tag(stream, make_text_tag("loss_condition", tag));
+		write_text_tag(stream, make_text_tag(k_loss_condition_tag, tag));
 		::export_text(stream, loss_condition);
 	}
 	std::string const& victory_condition = *properties.m_victory_condition;
 
 	if (!victory_condition.empty())
 	{
-		write_text_tag(stream, make_text_tag("victory_condition", tag));
+		write_text_tag(stream, make_text_tag(k_victory_condition_tag, tag));
 		::export_text(stream, victory_condition);
 	}
 	if (properties.m_prologue.get() != NULL && properties.m_prologue->has_text())
 	{
-		write_text_tag(stream, make_text_tag("prologue_info", tag));
+		write_text_tag(stream, make_text_tag(k_prologue_info_tag, tag));
 		properties.m_prologue->export_text(stream);
 	}
 	if (properties.m_epilogue.get() != NULL && properties.m_epilogue->has_text())
 	{
-		write_text_tag(stream, make_text_tag("epilogue_info", tag));
+		write_text_tag(stream, make_text_tag(k_epilogue_info_tag, tag));
 		properties.m_epilogue->export_text(stream);
 	}
 	for (int id = get_first_object_id(); id != k_no_object; id = get_next_object_id(id))
@@ -2328,9 +2345,9 @@ t_skill_set const& t_editor_adventure_map::get_allowed_skills() const
 	if (properties.m_has_custom_skills)
 		return *properties.m_allowed_skills;
 
-	static t_skill_set const all_skills = ~t_skill_set();
+	static t_skill_set const allowed_skills = ~t_skill_set();
 
-	return all_skills;
+	return allowed_skills;
 }
 
 VA(0x0054ab50, 0x12)
@@ -2738,7 +2755,7 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 
 		if (!map_name.empty())
 		{
-			read_text_tag(stream, make_text_tag("map_name", tag));
+			read_text_tag(stream, make_text_tag(k_map_name_tag, tag));
 
 			std::string text;
 
@@ -2751,7 +2768,7 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 
 		if (!map_description.empty())
 		{
-			read_text_tag(stream, make_text_tag("map_description", tag));
+			read_text_tag(stream, make_text_tag(k_map_description_tag, tag));
 
 			std::string text;
 
@@ -2764,7 +2781,7 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 
 		if (!carryover_description.empty())
 		{
-			read_text_tag(stream, make_text_tag("carryover_description", tag));
+			read_text_tag(stream, make_text_tag(k_carryover_description_tag, tag));
 
 			std::string text;
 
@@ -2776,42 +2793,42 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 		t_impl::t_properties& properties = *m_impl->m_properties;
 
 		{
-			t_timed_event_list events = *properties.m_timed_events;
+			t_timed_event_list events(*properties.m_timed_events);
 
-			import_events(stream, make_text_tag("timed_event", tag), events);
+			import_events(stream, make_text_tag(k_timed_event_tag, tag), events);
 			swap_timed_events(events);
 		}
 		{
-			t_triggerable_event_list events = *properties.m_triggerable_events;
+			t_triggerable_event_list events(*properties.m_triggerable_events);
 
-			import_events(stream, make_text_tag("triggerable_event", tag), events);
+			import_events(stream, make_text_tag(k_triggerable_event_tag, tag), events);
 			swap_triggerable_events(events);
 		}
 		{
-			t_continuous_event_list events = *properties.m_continuous_events;
+			t_continuous_event_list events(*properties.m_continuous_events);
 
-			import_events(stream, make_text_tag("continuous_event", tag), events);
+			import_events(stream, make_text_tag(k_continuous_event_tag, tag), events);
 			swap_continuous_events(events);
 		}
 		{
-			t_placed_event_list events = *properties.m_placed_events;
+			t_placed_event_list events(*properties.m_placed_events);
 
-			import_events(stream, make_text_tag("placed_event", tag), events);
+			import_events(stream, make_text_tag(k_placed_event_tag, tag), events);
 			swap_placed_events(events);
 		}
 		if (!properties.m_loss_condition.get_const()->empty())
 		{
-			read_text_tag(stream, make_text_tag("loss_condition", tag));
+			read_text_tag(stream, make_text_tag(k_loss_condition_tag, tag));
 			::import_text(stream).swap(*properties.m_loss_condition);
 		}
 		if (!properties.m_victory_condition.get_const()->empty())
 		{
-			read_text_tag(stream, make_text_tag("victory_condition", tag));
+			read_text_tag(stream, make_text_tag(k_victory_condition_tag, tag));
 			::import_text(stream).swap(*properties.m_victory_condition);
 		}
 		if (properties.m_prologue.get() != NULL && properties.m_prologue->has_text())
 		{
-			read_text_tag(stream, make_text_tag("prologue_info", tag));
+			read_text_tag(stream, make_text_tag(k_prologue_info_tag, tag));
 
 			std::auto_ptr<t_editor_scenario_cut_scene_info> info(new t_editor_scenario_cut_scene_info(*properties.m_prologue));
 
@@ -2820,7 +2837,7 @@ void t_editor_adventure_map::import_text(std::istream& stream, t_text_tag tag)
 		}
 		if (properties.m_epilogue.get() != NULL && properties.m_epilogue->has_text())
 		{
-			read_text_tag(stream, make_text_tag("epilogue_info", tag));
+			read_text_tag(stream, make_text_tag(k_epilogue_info_tag, tag));
 
 			std::auto_ptr<t_editor_scenario_cut_scene_info> info(new t_editor_scenario_cut_scene_info(*properties.m_epilogue));
 

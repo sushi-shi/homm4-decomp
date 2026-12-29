@@ -124,12 +124,13 @@ inline t_obstacle_paint_brush const* t_obstacle_tool_options_dialog::get_selecte
 	return NULL;
 }
 
+// Evidence: both this handler and its expansion in refresh_brushes have separate jumps to
+// set_obstacle_brush. Calling get_selected_brush first merges the jumps.
 VA(0x0060e5e0, 0x48)
 void t_obstacle_tool_options_dialog::on_brush_selected()
 {
 	int index = m_brush_box.GetCurSel();
 
-	// Chosen for the match, not proven: a call for each case instead of get_selected_brush.
 	if (index >= 0)
 	{
 		t_obstacle_paint_brush_list::iterator brush = g_obstacle_paint_brushes.begin();
@@ -216,15 +217,17 @@ void t_obstacle_tool_options_dialog::fill_brush_box()
 		}
 		if (!is_found)
 			m_brush_box.SetCurSel(0);
-		m_brush_box.EnableWindow(TRUE);
-		m_brush_size_box.EnableWindow(TRUE);
-		m_paint_button.EnableWindow(TRUE);
-		m_erase_button.EnableWindow(TRUE);
-		m_info_button.EnableWindow(TRUE);
+		m_brush_box.EnableWindow();
+		m_brush_size_box.EnableWindow();
+		m_paint_button.EnableWindow();
+		m_erase_button.EnableWindow();
+		m_info_button.EnableWindow();
 	}
 	update_fill_button();
 }
 
+// Retail bug: after the last brush is deleted the combo box selects a placeholder.
+// on_brush_selected treats it as a brush and passes the address of the list terminator's value.
 VA(0x0060e9e0, 0x51)
 void t_obstacle_tool_options_dialog::refresh_brushes()
 {

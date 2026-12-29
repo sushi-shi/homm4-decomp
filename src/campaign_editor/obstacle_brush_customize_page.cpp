@@ -1,6 +1,3 @@
-// Evidence: the names of the functions are ours, but for those that stand for one of MFC. The
-// unwind code gives the wait cursor a place that depends on the names of the locals, and it agrees
-// with these (docs/vc6/regalloc.md).
 #include "stdafx.h"
 #include "obstacle_brush_customize_page.h"
 
@@ -110,7 +107,7 @@ void t_obstacle_brush_customize_page::OnOK()
 			if (file.open(file_name.c_str(), std::ios::out | std::ios::binary) == NULL)
 				throw t_streambuf_write_failure();
 			{
-				t_deflate_filter filter(file, 3);
+				t_deflate_filter filter(file);
 
 				if (!g_obstacle_paint_brushes.write(filter))
 					throw t_streambuf_write_failure();
@@ -151,7 +148,7 @@ void t_obstacle_brush_customize_page::on_reset_button_clicked()
 		if (file.open(k_default_obstacle_brush_file_name.c_str(), std::ios::in | std::ios::binary) != NULL)
 		{
 			{
-				t_inflate_filter             filter(file, 3);
+				t_inflate_filter             filter(file);
 				t_adv_object_type_change_set change_set;
 
 				if (!m_brushes.read(filter, k_adv_object_source_brush, change_set))
@@ -277,7 +274,7 @@ void t_obstacle_brush_customize_page::on_export_brush_clicked()
 	{
 		CWaitCursor       wait_cursor;
 		t_mfc_file_buffer buffer(file);
-		t_deflate_filter  filter(buffer, 3);
+		t_deflate_filter  filter(buffer);
 
 		if (!write(filter, k_brush_file_signature, sizeof(k_brush_file_signature)))
 			throw t_streambuf_write_failure();
@@ -327,7 +324,7 @@ void t_obstacle_brush_customize_page::on_import_brush_clicked()
 	{
 		CWaitCursor       wait_cursor;
 		t_mfc_file_buffer buffer(file);
-		t_inflate_filter  filter(buffer, 3);
+		t_inflate_filter  filter(buffer);
 		char              signature[sizeof(k_brush_file_signature)];
 
 		if (!read(filter, signature, sizeof(signature)))
@@ -525,8 +522,10 @@ void t_obstacle_brush_customize_page::on_import_brush_text_clicked()
 	Invalidate();
 }
 
-// Retail bug: without a chosen brush the dialog gets a brush that is not set. The button is off
-// then, but a double click into the empty list comes here too.
+// Retail bug: without a selection the dialog gets an uninitialized pointer. The disabled
+// Change button and the list's double-click handler share this path.
+//
+// Evidence: the negative selection branch at 0x6049e0+0x5c reads the untouched word at [esp+4].
 VA(0x006049e0, 0xbb)
 void t_obstacle_brush_customize_page::edit_brush()
 {
@@ -564,7 +563,7 @@ void t_obstacle_brush_customize_page::fill_brush_list()
 		m_brush_list.SetCurSel(0);
 	else
 		m_brush_list.SetCurSel(index);
-	SetRedraw(TRUE);
+	SetRedraw();
 	m_brush_list.Invalidate();
 	update_buttons();
 }

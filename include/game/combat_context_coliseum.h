@@ -32,10 +32,10 @@ public:
 
 private:
 	t_counted_ptr<t_adv_coliseum>           m_coliseum;
-	t_counted_ptr<t_creature_array_wrapper> m_defenders;
-	t_counted_ptr<t_creature_array_wrapper> m_attackers;  // the hero alone
-	int                                     m_hero_index; // in the army and among the attackers
-	t_counted_ptr<t_army>                   m_army;       // has a copy of the hero until the combat ends
+	t_counted_ptr<t_creature_array_wrapper> m_defending_army;
+	t_counted_ptr<t_creature_array_wrapper> m_hero_army;      // the hero alone
+	int                                     m_hero_index;     // in both armies
+	t_counted_ptr<t_army>                   m_army;           // has a copy of the hero until the combat ends
 	t_counted_ptr<t_creature>               m_opponent;
 }; // SIZE(t_combat_context_coliseum, 0xe4)
 

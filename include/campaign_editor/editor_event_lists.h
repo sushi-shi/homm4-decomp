@@ -47,9 +47,10 @@ void export_events(std::ostream& stream, t_events const& events)
 template <class t_events>
 void import_events(std::istream& stream, t_events& events)
 {
+	t_events::iterator event;
 	t_events::iterator end = events.end();
 
-	for (t_events::iterator event = events.begin(); event != end; ++event)
+	for (event = events.begin(); event != end; ++event)
 		event->import_text(stream);
 }
 

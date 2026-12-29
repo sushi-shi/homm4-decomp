@@ -1789,7 +1789,7 @@ rva	kind	unit	name
 0x697e98	data	adv_sea_chest	_k_tile_size
 0x697ea8	data	adv_shipyard	_k_tile_size
 0x697ec0	data	adv_shrine	_k_tile_size
-0x697ed0	data	-	_k_default_text
+0x697ed0	data	-	_k_text_blank_message
 0x697ee8	data	adv_sign	_k_tile_size
 0x697f00	data	adv_subterranean_gate	_k_tile_size
 0x697f08	data	-	?_Nil@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@2@@std@@1PAU_Node@12@A
@@ -2786,10 +2786,10 @@ rva	kind	unit	name
 0x6c3b08	data	script_variable_expression	_k_tile_size
 0x6c3b20	data	script_victory	_k_tile_size
 0x6c3bb0	data	seminary_window	_k_tile_size
-0x6c3bc0	data	shroud_removers	_k_magi_revisit_text
-0x6c3bd8	data	shroud_removers	_k_magi_first_visit_text
-0x6c3bf0	data	shroud_removers	_k_revisit_text
-0x6c3c08	data	shroud_removers	_k_first_visit_text
+0x6c3bc0	data	shroud_removers	_k_text_re_visit_magi
+0x6c3bd8	data	shroud_removers	_k_text_first_visit_magi
+0x6c3bf0	data	shroud_removers	_k_text_re_visit
+0x6c3c08	data	shroud_removers	_k_text_first_visit
 0x6c3c28	data	shroud_removers	_k_tile_size
 0x6c3c38	data	simulated_combat	_k_battlefield_subcell_size
 0x6c3c40	data	simulated_combat	_k_half_battlefield_cell

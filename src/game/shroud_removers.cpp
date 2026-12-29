@@ -36,10 +36,10 @@ namespace
 	DATA_AT(0x00ac3c1c)
 	t_object_registration<t_tower> const k_tower_registration(k_adv_object_tower);
 
-	t_external_string const k_first_visit_text("first_visit.shroud_removers");
-	t_external_string const k_revisit_text("re_visit.shroud_removers");
-	t_external_string const k_magi_first_visit_text("first_visit_magi.shroud_removers");
-	t_external_string const k_magi_revisit_text("re_visit_magi.shroud_removers");
+	t_external_string const k_text_first_visit("first_visit.shroud_removers");
+	t_external_string const k_text_re_visit("re_visit.shroud_removers");
+	t_external_string const k_text_first_visit_magi("first_visit_magi.shroud_removers");
+	t_external_string const k_text_re_visit_magi("re_visit_magi.shroud_removers");
 }
 
 VA(0x00841ef0, 0x11a)
@@ -150,9 +150,9 @@ void t_cartographer::show_dialog(bool visited, t_adv_map_point const& point)
 	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	if (!visited)
-		text = replace_keywords(k_first_visit_text, "%name", get_name());
+		text = replace_keywords(k_text_first_visit, "%name", get_name());
 	else
-		text = replace_keywords(k_revisit_text, "%name", get_name());
+		text = replace_keywords(k_text_re_visit, "%name", get_name());
 	dialog->set_text(text);
 	dialog->add_ok_button();
 	dialog->set_title(get_name());
@@ -293,9 +293,9 @@ void t_magi_hut::show_dialog(bool visited, t_adv_map_point const& point)
 	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	if (!visited)
-		text = k_magi_first_visit_text;
+		text = k_text_first_visit_magi;
 	else
-		text = k_magi_revisit_text;
+		text = k_text_re_visit_magi;
 	dialog->set_text(text);
 	dialog->add_ok_button();
 	dialog->set_title(get_name());
@@ -365,9 +365,9 @@ void t_tower::show_dialog(bool visited, t_adv_map_point const& point)
 	t_basic_dialog* dialog = new t_basic_dialog(NULL);
 
 	if (!visited)
-		text = replace_keywords(k_first_visit_text, "%name", get_name());
+		text = replace_keywords(k_text_first_visit, "%name", get_name());
 	else
-		text = replace_keywords(k_revisit_text, "%name", get_name());
+		text = replace_keywords(k_text_re_visit, "%name", get_name());
 	dialog->set_text(text);
 	dialog->add_ok_button();
 	dialog->set_title(get_name());

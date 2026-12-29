@@ -21,7 +21,7 @@
 namespace
 {
 	DATA_AT(0x00a8f4c0)
-	t_bitmap_group_cache const g_town_graph("town.graph");
+	t_bitmap_group_cache const k_town_graph("town.graph");
 
 	int const k_small_size = 89;
 	int const k_large_size = 140;
@@ -51,7 +51,7 @@ namespace
 VA(0x0044b9b0, 0x125)
 t_adv_object_list_image::t_adv_object_list_image(t_mode mode)
 {
-	m_bars = g_town_graph.get();
+	m_bars = k_town_graph.get();
 	m_mode = mode;
 }
 

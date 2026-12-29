@@ -64,7 +64,7 @@ public:
 
 private:
 	bool                           m_result;
-	t_battlefield&                 m_battlefield;
+	t_battlefield&                 m_battlefield; // Dead in retail (never read)
 	t_counted_ptr<t_combat_window> m_window;
 	bool                           m_done;
 	unsigned long                  m_player_id;

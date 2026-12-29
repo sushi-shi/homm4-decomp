@@ -20,8 +20,8 @@ public:
 
 private:
 	std::vector<t_direction> m_angles; // the direction to each cell, k_direction_count for one without threat
-	int                      m_arc;
-	t_direction              m_direction;
+	int                      m_arc;       // Dead in retail (never read), like the next one
+	t_direction              m_direction; // Dead in retail (never read)
 };
 
 t_threat_footprint const& get_threat_footprint(int size, t_direction direction, int arc);

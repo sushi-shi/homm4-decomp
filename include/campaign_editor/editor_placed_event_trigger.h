@@ -34,6 +34,6 @@ public:
 
 private:
 	std::string m_event_name;
-};
+}; // SIZE(t_editor_placed_event_trigger, 0x28)
 
 #endif

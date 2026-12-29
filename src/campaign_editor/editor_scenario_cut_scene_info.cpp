@@ -44,10 +44,13 @@ namespace
 		}
 	};
 
-	// The names of the ids from this one on.
+	// Fill the names from the last ID down to the first.
 	//
-	// Evidence: the levels ask for the budget of about 25 tuples more than the assignment has, and
-	// nothing is left of them. Chosen for the match, not proven: that they are this check.
+	// Chosen for the match, not proven: the count specialization ends the recursion before
+	// this check can fail. The original source of the check is unknown.
+	//
+	// Evidence: dropping the check changes the constructors at 0x58b720 and 0x58bac0.
+	// Using t_static_vector::at also changes the following pairs of initializers.
 	template <class t_id, int t_first>
 	class t_names : public t_names<t_id, t_first + 1>
 	{
@@ -73,13 +76,15 @@ namespace
 	{
 	};
 
-	// Evidence: the constructors of the two tables stand with the functions that use them, in
-	// front of those of t_names, so nobody wrote one.
-	class t_image_name_table : public t_names<t_scenario_cut_scene_image_id, 0>
+	// Evidence: both constructors precede the t_names constructors after the functions that
+	// use the tables. This order fits compiler-generated constructors.
+	class t_image_name_table :
+		public t_names<t_scenario_cut_scene_image_id, k_scenario_cut_scene_image_ambush>
 	{
 	};
 
-	class t_voice_over_name_table : public t_names<t_scenario_cut_scene_voice_over_id, 0>
+	class t_voice_over_name_table :
+		public t_names<t_scenario_cut_scene_voice_over_id, k_scenario_cut_scene_voice_over_chaos_a_prologue>
 	{
 	};
 
@@ -90,7 +95,7 @@ namespace
 	{
 		t_id id;
 
-		for (id = t_id(0); true; enum_incr(id))
+		for (id = static_cast<t_id>(0); true; enum_incr(id))
 		{
 			if (id >= t_id_traits<t_id>::k_count)
 				throw t_editor_scenario_cut_scene_info::t_read_failure();

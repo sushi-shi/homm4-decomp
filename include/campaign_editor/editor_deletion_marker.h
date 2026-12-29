@@ -35,6 +35,6 @@ public:
 
 private:
 	std::string m_name;
-};
+}; // SIZE(t_editor_deletion_marker, 0x28)
 
 #endif

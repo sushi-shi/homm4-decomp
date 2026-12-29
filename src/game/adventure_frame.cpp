@@ -261,7 +261,7 @@ static t_bitmap_group_cache g_win_lose_window_1280("dialog.win_lose.epilogue_128
 DATA_AT(0x00a98f30)
 static t_external_string const k_text_movement_left("movement_left.misc");
 DATA_AT(0x00a98f18)
-static t_external_string const k_text_eliminated("eliminated.adventure_map");
+static t_external_string const k_player_eliminated("eliminated.adventure_map");
 
 namespace
 {
@@ -5329,7 +5329,7 @@ void t_adventure_frame::net_player_eliminated(t_counted_ptr<t_network_message> m
 	if (!get_network_manager()->get_player_name(player.get_network_id(), name))
 		name = player.get_name();
 
-	std::string text = replace_keywords(k_text_eliminated, "%name", player.get_name(), "%color",
+	std::string text = replace_keywords(k_player_eliminated, "%name", player.get_name(), "%color",
 	                                    get_player_color_name(player.get_color()));
 
 	ok_dialog(text);
@@ -5478,7 +5478,7 @@ void t_adventure_frame::evaluate_victory_condition()
 			{
 				player.eliminate();
 
-				std::string message = k_text_eliminated;
+				std::string message = k_player_eliminated;
 				std::string name = k_default_name;
 				std::string color;
 

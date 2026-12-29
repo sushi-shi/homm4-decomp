@@ -201,7 +201,7 @@ namespace
 
 		bool has_artifacts = false;
 
-		for (t_artifact_type type = t_artifact_type(0); type < k_artifact_type_count; type = t_artifact_type(type + 1))
+		for (t_artifact_type type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 		{
 			if (is_cut(type))
 				continue;
@@ -3115,10 +3115,8 @@ namespace
 
 		t_artifact_set const& allowed_artifacts = m_map.get_allowed_artifacts();
 
-		for (int i = 0; i < k_artifact_type_count; i++)
+		for (t_artifact_type artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
 		{
-			t_artifact_type artifact = static_cast<t_artifact_type>(i);
-
 			if (!is_cut(artifact))
 			{
 				std::string name = ::get_name(artifact, false);
@@ -3666,10 +3664,8 @@ namespace
 	VA(0x004f5a30, 0x19a)
 	void fill_artifact_list(CCheckListBox& list, t_artifact_set const& artifacts)
 	{
-		for (int i = 0; i < k_artifact_type_count; i++)
+		for (t_artifact_type artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
 		{
-			t_artifact_type artifact = static_cast<t_artifact_type>(i);
-
 			if (!is_cut(artifact))
 			{
 				int index = insert_item(list, ::get_name(artifact, false), artifact);

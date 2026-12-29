@@ -2277,12 +2277,8 @@ t_artifact_set const& t_editor_adventure_map::get_allowed_artifacts() const
 	if (!is_initialized)
 	{
 		is_initialized = true;
-		for (int i = 0; i < k_artifact_type_count; i++)
-		{
-			t_artifact_type artifact = static_cast<t_artifact_type>(i);
-
-			default_artifacts.set(i, !is_cut(artifact) && allowed_by_default(artifact));
-		}
+		for (t_artifact_type artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
+			default_artifacts.set(artifact, !is_cut(artifact) && allowed_by_default(artifact));
 	}
 	return default_artifacts;
 }
